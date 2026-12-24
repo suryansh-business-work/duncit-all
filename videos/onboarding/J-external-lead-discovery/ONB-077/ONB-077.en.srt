@@ -1,0 +1,87 @@
+1
+00:00:05,851 --> 00:00:10,956
+The results workspace of one anchor shows
+its details, the research status,
+
+2
+00:00:10,976 --> 00:00:14,076
+a map and a table of the partners around
+it.
+
+3
+00:00:19,355 --> 00:00:23,605
+Staff judge new candidates by fit and
+distance, not by guess.
+
+4
+00:00:24,401 --> 00:00:26,064
+Onboarding managers.
+
+5
+00:00:26,857 --> 00:00:30,962
+At the top are the centre,
+the address, how the place was found,
+
+6
+00:00:30,982 --> 00:00:36,087
+and links to check the location again,
+to open directions, the partner record or
+
+7
+00:00:36,107 --> 00:00:37,557
+the CRM lead.
+
+8
+00:00:38,220 --> 00:00:40,395
+The research card follows it.
+
+9
+00:00:41,136 --> 00:00:45,761
+Further down are the map with the search
+circle and a table of the partners around,
+
+10
+00:00:45,799 --> 00:00:51,341
+with type, distance, driving time,
+past events, pricing, capacity and the two
+
+11
+00:00:51,361 --> 00:00:52,261
+scores.
+
+12
+00:00:52,811 --> 00:00:57,641
+This research stopped before finding
+anyone, so the table says nothing found
+
+13
+00:00:57,661 --> 00:00:58,561
+yet.
+
+14
+00:00:58,924 --> 00:01:02,161
+When a research finishes,
+the candidates fill it.
+
+15
+00:01:02,927 --> 00:01:06,957
+The assistant reads the results with
+strategic get research results,
+
+16
+00:01:06,977 --> 00:01:10,390
+nearby partners, connections and the map
+network.
+
+17
+00:01:11,052 --> 00:01:12,777
+All four only read.
+
+18
+00:01:13,452 --> 00:01:17,690
+Distances come as returned,
+and it says straight line or route.
+
+19
+00:01:19,500 --> 00:01:20,938
+Thanks for watching.

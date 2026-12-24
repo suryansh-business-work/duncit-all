@@ -1,0 +1,22 @@
+Sources panel: Drive, Library, Stock, Pixabay, Music, Upload, Voice
+MKT-063 · HI
+
+[0:05] यह क्या है
+बाईं ओर का sources panel वह जगह है जहाँ से clips आते हैं।
+
+[0:10] यह क्यों है
+क्यों? सारी footage एक जगह है, उसके licence के साथ।
+
+[0:16] कौन इस्तेमाल करता है
+Scenes बनाते समय आप इसे इस्तेमाल करते हैं।
+
+[0:20] आप क्या कर सकते हैं
+In this reel में वे clips, pictures और sounds हैं जिनसे editor काट सकता है; cross एक को हटाता है। Google Drive reel का folder पढ़ता है जब आप उसे studio के साथ share करके link जोड़ते हैं।
+Media Library और Stock आपकी brand files और stock videos या photos लाते हैं। Pixabay एक और free stock source है।
+Music Jamendo में ऐसे tracks खोजता है जिनका licence marketing reel की इजाज़त देता है; credit caption में रखें। Upload आपकी अपनी files जोड़ता है, और Voice voiceover बनाता है।
+
+[0:59] MCP से कैसे करें
+MCP से cafe में दोस्तों के stock clips माँगिए: marketing_reel_media_search उन्हें ढूँढता है, और marketing_reel_drive_status Drive folder check करता है। जोड़ना एक write है; clip हटाने पर confirm माँगा जाता है।
+
+[1:16] समापन
+अगले वीडियो में Networks के लिए Validate, Variants, Analytics और History। धन्यवाद।

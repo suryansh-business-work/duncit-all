@@ -1,0 +1,63 @@
+{
+  "id": "ADM-039",
+  "lang": "hi",
+  "duration": 85.66,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.35,
+      "text": "Change logs दिखाते हैं कि इस खाते का कौन-सा field किसने और कब बदला। एक tab में वह है जो व्यक्ति ने खुद बदला, और एक में वह जो admins ने बदला।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.02,
+      "end": 25.92,
+      "text": "क्यों? यह हर edit का audit trail है। Entries सिर्फ़ जुड़ती हैं, कभी overwrite नहीं होतीं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.58,
+      "end": 31.11,
+      "text": "Support, finance और security reviews इसे इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 31.76,
+      "end": 43.01,
+      "text": "हर row में field का नाम, old data और new data, action, तारीख़ें, किसने update किया और किस source से है: Native app, mWeb, Admin Portal या System।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.66,
+      "end": 51.97,
+      "text": "Field, value या बदलने वाले व्यक्ति को खोजने के लिए search box इस्तेमाल कीजिए। हर column का filter भी है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 52.62,
+      "end": 65.04,
+      "text": "Admin Change Logs tab सिर्फ़ वे बदलाव दिखाता है जो किसी admin ने किए, इस portal से या किसी और console से। इस खाते में अभी कोई नहीं है, इसलिए यही लिखा है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 65.69,
+      "end": 79.39,
+      "text": "MCP से करें। पूछिए कि phone number और email किसने बदले, old और new values के साथ। असिस्टेंट users user change logs table चलाता है। यह सिर्फ़ पढ़ता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 81.06,
+      "end": 83.16,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

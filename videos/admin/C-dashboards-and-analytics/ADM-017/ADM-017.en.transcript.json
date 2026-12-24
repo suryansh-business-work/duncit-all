@@ -1,0 +1,56 @@
+{
+  "id": "ADM-017",
+  "lang": "en",
+  "duration": 84.48,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.69,
+      "text": "This dashboard shows trends for email validation: how many addresses were valid, how many were risky, and how many were invalid."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.36,
+      "end": 22.75,
+      "text": "Why? Bad email data hurts the sending reputation, and this page shows bad data early."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.4,
+      "end": 26.02,
+      "text": "Marketing and support teams read it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.67,
+      "end": 43.2,
+      "text": "Choose a period at the top, and a Compare with option. The tiles show checks run, different addresses, the valid rate, and how many were valid, risky or invalid. Risky means the mail could be delivered but the address looks doubtful."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.39,
+      "end": 59.93,
+      "text": "Further down, Checks by console shows which console ran each check, such as CRM and Admin. Checks that failed lists the failing checks, and the ranking table shows the consoles that validate the most."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 60.59,
+      "end": 78.2,
+      "text": "Do it with MCP. Ask what share of email validations this month were valid, risky or invalid, and which check failed most. The assistant calls analytics entity analytics, and platform email validations table. Both only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 79.88,
+      "end": 81.45,
+      "text": "Thanks for watching."
+    }
+  ]
+}

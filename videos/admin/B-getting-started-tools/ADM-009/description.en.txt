@@ -1,0 +1,17 @@
+Working with tables: search, filters, columns, download
+
+The shared table that every Admin list uses. You see the search box, the filter on each column, sorting, the column chooser, the density switch and the Download menu on All Users. The GET API button is pointed at and never opened.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:29 Who uses it
+0:34 What you can do
+1:09 Do it with MCP
+1:28 Outro
+
+MCP tools: 
+Sample prompt: "No MCP tool for this feature"
+
+#Duncit #Admin #table #search #filters #columns #download #gettingstarted

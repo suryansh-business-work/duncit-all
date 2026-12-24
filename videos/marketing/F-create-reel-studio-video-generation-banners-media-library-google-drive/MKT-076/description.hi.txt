@@ -1,0 +1,17 @@
+Google Drive: browse, search और share
+
+Create › Google Drive › Browse: Drive किस account से पढ़ा जाता है, Look in (My Drive या shared drive), search, kind से filter (video, picture, sound, PDF, document, folder), और download, share और Media Library में import के साथ files table।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:24 कौन इस्तेमाल करता है
+0:29 आप क्या कर सकते हैं
+1:12 MCP से कैसे करें
+1:28 समापन
+
+MCP tools: marketing_google_drive_search (सिर्फ़ पढ़ना), marketing_google_shared_drives (सिर्फ़ पढ़ना), marketing_share_google_drive_file (बदलाव), marketing_import_google_drive_files_to_media_library (बदलाव)
+सैंपल प्रॉम्प्ट: "Find the Diwali videos in our Drive."
+
+#Duncit #Marketing #googledrive #browse #search #share

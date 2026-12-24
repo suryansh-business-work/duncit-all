@@ -1,0 +1,22 @@
+Networks के लिए Validate, Variants, Analytics और History
+MKT-064 · HI
+
+[0:05] यह क्या है
+Reel के आसपास उसकी checks हैं: Validate, Analytics और History।
+
+[0:11] यह क्यों है
+क्यों? ताकि network upload reject न करे, या reel पहले ही second में लोगों को न खो दे।
+
+[0:19] कौन इस्तेमाल करता है
+हर export से पहले इन्हें चलाइए।
+
+[0:22] आप क्या कर सकते हैं
+Validate बताता है कि हर network पर इस reel को क्या रोकेगा। Networks tick करें और Run checks। यहाँ 7 में से 6 pass हैं: hook fail है, क्योंकि पहले scene की शुरुआत में text नहीं है।
+Analytics बताता है कि post होने के बाद reel कैसा चला, और अगला reel recommend कर सकता है। यह अभी post नहीं हुआ।
+History हर version को Restore के साथ दिखाता है। Variants उसी reel के अलग cuts बनाता है।
+
+[0:55] MCP से कैसे करें
+MCP से पूछिए: क्या यह reel Instagram और Facebook पर pass होगा? marketing_validate_reel इसे check करता है, और marketing_reel_analytics numbers पढ़ता है। Variants और version restore confirm माँगते हैं।
+
+[1:12] समापन
+अगले वीडियो में Reel export करें और social पर post करें। धन्यवाद।

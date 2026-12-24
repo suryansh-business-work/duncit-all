@@ -1,0 +1,173 @@
+{
+  "id": "MKT-033",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "पब्लिशिंग और Pod प्रमोशन"
+  },
+  "order": 6,
+  "language": "hi",
+  "summary": "एक post के बारे में सब कुछ: synced insights वाला post drawer (network ने नए आँकड़े नहीं भेजे तो note बताता है), comments और AI analysis, और item actions Edit, Duplicate, Quality, drag करके Reschedule, और Delete।",
+  "covers": [
+    {
+      "topic": "Post drawer क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: post के बगल में नतीजे",
+      "start": 14.2,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: publish के बाद",
+      "start": 23.8,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Synced insights और comments",
+      "start": 27.4,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "Duplicate, Quality, Delete और drag",
+      "start": 44.6,
+      "time": "0:44",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: insights, post, update, delete",
+      "start": 64.5,
+      "time": "1:04",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 93.13,
+  "title": "Post drawer: insights, edit, duplicate और drag करके दिन बदलें",
+  "description": "एक post के बारे में सब कुछ: synced insights वाला post drawer (network ने नए आँकड़े नहीं भेजे तो note बताता है), comments और AI analysis, और item actions Edit, Duplicate, Quality, drag करके Reschedule, और Delete।",
+  "labels": [
+    "Marketing",
+    "post drawer",
+    "insights",
+    "duplicate",
+    "drag and drop"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 13.89,
+      "time": "0:13",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 23.5,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 27.12,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 64.19,
+      "time": "1:04",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 86.14,
+      "time": "1:26",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_post_insights",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_social_post",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_update_scheduled_social_post",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_delete_scheduled_social_post",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "How did last Friday's reel do on each account?",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-033.hi.1080p.mp4",
+    "MKT-033.hi.720p.mp4",
+    "MKT-033.hi.480p.mp4",
+    "MKT-033.hi.360p.mp4",
+    "MKT-033.hi.srt",
+    "MKT-033.hi.vtt",
+    "MKT-033.hi.transcript.txt",
+    "MKT-033.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-033.hi.1080p.mp4",
+      "bytes": 15362752
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-033.hi.720p.mp4",
+      "bytes": 6743292
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-033.hi.480p.mp4",
+      "bytes": 3746854
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-033.hi.360p.mp4",
+      "bytes": 2375588
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T19:31:35.151Z",
+  "playlist_dir": "D-publishing-and-pod-promotions"
+}

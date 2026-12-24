@@ -1,0 +1,20 @@
+Pod Expenses and missing bills
+FIN-056 · EN
+
+[0:05] What it is
+This is Pod Expenses. It records what Duncit spends to run each pod, and it shows which pods still have no bill.
+
+[0:15] Why it exists
+Why does it exist? Without the cost of a pod, you cannot know its real profit. And a cost without a bill is hard to defend later.
+
+[0:26] Who uses it
+The finance team uses it. Managers add and edit entries, and analysts read them.
+
+[0:33] What you can do
+Four cards sit on top. Total pod spend, with the number of entries recorded. Spent this month. Pods with expenses. And Bills uploaded, which says how many bills are in, and how many are still missing. Below are three tabs: All pods, With expenses, and Bill missing. The table lists each pod with its date, its Status, the number of Entries, the Bills uploaded out of the total, and the Total spent. Open a pod, and a drawer shows the pod header and its entries, where you can add, edit or delete an entry with its bill. Today none of the pods has an entry, so every figure is zero.
+
+[1:20] Do it with MCP
+The MCP way: ask Claude to list completed pods that have no expense bill. It uses finance_pod_expense_pods_table, finance_pod_expense_summary and finance_pod_expenses_table, which only read. Adding and editing an entry are writes with a reason, and deleting one needs your yes.
+
+[1:43] Outro
+Next, Employee Expenses: review and decide. Thanks for watching.

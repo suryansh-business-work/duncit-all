@@ -1,0 +1,22 @@
+The sources panel: Drive, Library, Stock, Pixabay, Music, Upload, Voice
+MKT-063 · EN
+
+[0:05] What it is
+The sources panel on the left is where clips come from.
+
+[0:09] Why it exists
+Why? All footage is in one place, with its licence beside it.
+
+[0:15] Who uses it
+You use it while building scenes.
+
+[0:18] What you can do
+In this reel lists the clips, pictures and sounds the editor can cut from; the cross removes one. Google Drive reads the reel's folder once you share it with the studio and add its link.
+Media Library and Stock bring in your brand files and stock videos or photos. Pixabay is another free stock source.
+Music searches Jamendo for tracks whose licence allows a marketing reel; keep the credit in the caption. Upload adds your own files, and Voice records a voiceover.
+
+[0:58] Do it with MCP
+With MCP, ask for stock clips of friends at a cafe: marketing_reel_media_search finds them, and marketing_reel_drive_status checks the Drive folder. Adding is a write; removing a clip asks you to confirm.
+
+[1:15] Outro
+Next, Validate for networks, Variants, Analytics and History. Thanks for watching.

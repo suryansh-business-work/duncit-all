@@ -1,0 +1,162 @@
+{
+  "id": "FIN-050",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "I",
+    "name": "किराये के आइटम"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "Rental Settings में वे नियम हैं जिनके तहत हर rented item चलता है: rentals चालू हैं या नहीं, मेहमान किन terms पर सहमत होते हैं, किराये पर Duncit की commission, मेहमान के pod छोड़ने पर क्या लौटाया जाता है, डिपॉज़िट लौटाने योग्य हैं या नहीं, renting कब बंद होती है और डिपॉज़िट कब छूटते हैं। बदलाव अगली बंद होने वाली rental पर लागू होता है। कुछ सेव नहीं किया गया।",
+  "covers": [
+    {
+      "topic": "हर rental के नियम",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "नियम एक बार तय करें",
+      "start": 19,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance manager",
+      "start": 33.3,
+      "time": "0:33",
+      "seg": "s03"
+    },
+    {
+      "topic": "हर सेटिंग",
+      "start": 39.3,
+      "time": "0:39",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: venues_rental_settings",
+      "start": 111.1,
+      "time": "1:51",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 134.5,
+  "title": "Rental Settings",
+  "description": "Rental Settings में वे नियम हैं जिनके तहत हर rented item चलता है: rentals चालू हैं या नहीं, मेहमान किन terms पर सहमत होते हैं, किराये पर Duncit की commission, मेहमान के pod छोड़ने पर क्या लौटाया जाता है, डिपॉज़िट लौटाने योग्य हैं या नहीं, renting कब बंद होती है और डिपॉज़िट कब छूटते हैं। बदलाव अगली बंद होने वाली rental पर लागू होता है। कुछ सेव नहीं किया गया।",
+  "labels": [
+    "Finance",
+    "rental settings",
+    "commission",
+    "deposit",
+    "rules",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 18.66,
+      "time": "0:18",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 33.01,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 39.04,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 110.76,
+      "time": "1:50",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 127.48,
+      "time": "2:07",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "venues_rental_settings",
+      "mode": "R"
+    },
+    {
+      "name": "venues_update_rental_settings",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "What are the rental settings right now (commission, cutoff hours, deposit days)?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-050.hi.1080p.mp4",
+    "FIN-050.hi.720p.mp4",
+    "FIN-050.hi.480p.mp4",
+    "FIN-050.hi.360p.mp4",
+    "FIN-050.hi.srt",
+    "FIN-050.hi.vtt",
+    "FIN-050.hi.transcript.txt",
+    "FIN-050.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-050.hi.1080p.mp4",
+      "bytes": 14491747
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-050.hi.720p.mp4",
+      "bytes": 7080575
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-050.hi.480p.mp4",
+      "bytes": 4038497
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-050.hi.360p.mp4",
+      "bytes": 2617670
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s04#3: anchor \"मेहमान छोड़े\" not found in the hi narration"
+    ]
+  },
+  "notes": [],
+  "needs_decision": "Save was only pointed at, never pressed: the rules apply to every rental on the live platform. Record on staging if a saved change must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T21:21:48.786Z",
+  "playlist_dir": "I-rented-items"
+}

@@ -1,0 +1,17 @@
+CRM MCP सुरक्षा: परमिशन, कारण, कन्फर्मेशन और लिमिट
+
+हर CRM tool call चलने से पहले जिन जाँचों से गुज़रता है: आपकी अपनी परमिशन, कॉल के साथ सेव होने वाला एक लाइन का कारण, delete से पहले आपकी हाँ, पोर्टल फ़ॉर्म जैसे ही field नियम, और injection guard। MCP कंसोल पर हम एक tool के नियम पढ़ते हैं, Activity में delete ढूँढते हैं जिनके कारण में यूज़र की मंज़ूरी लिखी है, रोके गए कॉल (Invalid, Denied, Blocked) फ़िल्टर करते हैं, एक खोलकर पढ़ते हैं कि कुछ सेव क्यों नहीं हुआ, और मैनेजर का kill switch बिना छुए देखते हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:30 कौन इस्तेमाल करता है
+0:42 आप क्या कर सकते हैं
+2:55 MCP से कैसे करें
+3:18 समापन
+
+MCP tools: mcp_my_usage (सिर्फ़ पढ़ना), mcp_describe_tool (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show what I changed through MCP today, and which of those needed confirmation."
+
+#Duncit #CRM #MCP #safety #permissions #mcpreason #mcpconfirm #injectionguard #activitylog #MCPconsole

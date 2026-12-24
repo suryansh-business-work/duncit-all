@@ -1,0 +1,17 @@
+Duncit Expenses: the list and adding an expense
+
+Duncit Expenses is the ledger of what the company spent, with summary chips and a table. This video explains the Gross, Refund and Net chips, the category totals, the table columns, and the New expense drawer with its fields: date, category, amount, related-from, vendor, paid by, payment method, reference, receipt and description. Nothing was added.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:26 Who uses it
+0:34 What you can do
+1:35 Do it with MCP
+2:04 Outro
+
+MCP tools: finance_expenses_table (read-only), finance_expense_summary (read-only), finance_expense_related_entities (read-only), finance_create_expense (writes), finance_update_expense (writes)
+Sample prompt: "Add an expense of Rs 1,200 for "venue deposit" in category Venue, paid by card, dated today. Ask me for anything missing."
+
+#Duncit #Finance #expenses #ledger #newexpense #receipt #MCP

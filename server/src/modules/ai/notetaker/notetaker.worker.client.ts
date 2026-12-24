@@ -1,9 +1,11 @@
 /**
- * The meeting worker (services/meeting-worker): a container on the staging host
- * with Chromium, PulseAudio and FFmpeg, reachable only from the API server. Its
- * address and key come from the Tech portal (MEETING_WORKER_URL, MEETING_WORKER_SECRET).
+ * The meeting worker (services/meeting-worker): a container beside the API server
+ * with Chromium, PulseAudio and FFmpeg, reachable only from it. Its address and
+ * key come from the Tech portal, or from the deploy's compose when Tech leaves
+ * them blank (MEETING_WORKER_URL, MEETING_WORKER_SECRET).
  */
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
+import { logs } from '@observability/log';
 
 export type WorkerState = 'LAUNCHING' | 'JOINING' | 'WAITING_ADMISSION' | 'IN_MEETING' | 'LEFT' | 'FAILED';
 
@@ -58,6 +60,8 @@ export class WorkerRefusal extends Error {
 }
 
 const TIMEOUT_MS = 20_000;
+/** A console asking "may I send the bot?" must not hang on a worker that does not answer. */
+const READY_TIMEOUT_MS = 3_000;
 
 async function endpoint(): Promise<{ url: string; secret: string } | null> {
   const [url, secret] = await Promise.all([getRuntimeEnvValue('MEETING_WORKER_URL'), getRuntimeEnvValue('MEETING_WORKER_SECRET')]);
@@ -66,7 +70,7 @@ async function endpoint(): Promise<{ url: string; secret: string } | null> {
 
 export const isWorkerConfigured = async (): Promise<boolean> => (await endpoint()) !== null;
 
-async function call(path: string, init: RequestInit = {}): Promise<Response> {
+async function call(path: string, init: RequestInit = {}, timeoutMs = TIMEOUT_MS): Promise<Response> {
   const target = await endpoint();
   if (!target) throw new WorkerRefusal('NOT_CONFIGURED', 'The meeting worker is not set up: add MEETING_WORKER_URL and MEETING_WORKER_SECRET in Tech › Environment.', 503);
   let res: Response;
@@ -74,7 +78,7 @@ async function call(path: string, init: RequestInit = {}): Promise<Response> {
     res = await fetch(`${target.url}${path}`, {
       ...init,
       headers: { Authorization: `Bearer ${target.secret}`, ...(init.body ? { 'Content-Type': 'application/json' } : {}) },
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
   } catch (error) {
     throw new WorkerRefusal('UNREACHABLE', `The meeting worker did not answer: ${(error as Error).message}`, 503);
@@ -84,10 +88,10 @@ async function call(path: string, init: RequestInit = {}): Promise<Response> {
   throw new WorkerRefusal(body.code ?? `HTTP_${res.status}`, body.message ?? `The meeting worker answered ${res.status}.`, res.status);
 }
 
-const json = async <T>(path: string, init?: RequestInit): Promise<T> => (await (await call(path, init)).json()) as T;
+const json = async <T>(path: string, init?: RequestInit, timeoutMs?: number): Promise<T> => (await (await call(path, init, timeoutMs)).json()) as T;
 
 export const meetingWorker = {
-  load: () => json<WorkerLoad>('/load'),
+  load: (timeoutMs?: number) => json<WorkerLoad>('/load', undefined, timeoutMs),
   start: (input: StartSession) => json<WorkerSession>('/sessions', { method: 'POST', body: JSON.stringify(input) }),
   session: (id: string) => json<WorkerSession>(`/sessions/${encodeURIComponent(id)}`),
   leave: (id: string) => json<WorkerSession>(`/sessions/${encodeURIComponent(id)}/leave`, { method: 'POST' }),
@@ -102,3 +106,18 @@ export const meetingWorker = {
     await call(`/sessions/${encodeURIComponent(id)}`, { method: 'DELETE' });
   },
 };
+
+/**
+ * Why the bot cannot be sent anywhere right now, in plain words, or '' when the worker
+ * is set up and answering. A busy or paused worker is not a reason: those only delay a join.
+ */
+export async function workerUnavailableReason(): Promise<string> {
+  if (!(await isWorkerConfigured())) return 'The meeting worker is not set up yet. Ask Tech to set it up.';
+  try {
+    await meetingWorker.load(READY_TIMEOUT_MS);
+    return '';
+  } catch (error) {
+    logs.server.warn('notetaker', 'worker-not-ready', { error });
+    return 'The meeting worker is not answering right now. Try again in a few minutes.';
+  }
+}

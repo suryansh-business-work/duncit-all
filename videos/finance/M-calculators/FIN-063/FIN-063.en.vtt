@@ -1,0 +1,127 @@
+WEBVTT
+
+1
+00:00:05.851 --> 00:00:09.964
+This is the Pod Profit Calculator,
+on its Single pod tab.
+
+2
+00:00:10.614 --> 00:00:14.956
+Enter a ticket price and a number of
+spots, and it shows what the venue,
+
+3
+00:00:14.976 --> 00:00:16.889
+the host and Duncit would earn.
+
+4
+00:00:17.684 --> 00:00:19.272
+Why does it exist?
+
+5
+00:00:19.934 --> 00:00:24.322
+You can test a price before you run a pod,
+and see who gets what.
+
+6
+00:00:25.009 --> 00:00:29.447
+It follows the live finance engine,
+so the answer is the real one.
+
+7
+00:00:30.244 --> 00:00:33.744
+Finance and city teams use it when they
+plan pods.
+
+8
+00:00:34.540 --> 00:00:39.745
+Pod pricing has the Ticket price per spot,
+with GST included, and the number of
+
+9
+00:00:39.765 --> 00:00:42.603
+spots, including the host’s own seat.
+
+10
+00:00:43.278 --> 00:00:47.953
+The host’s spot is free,
+so the maths runs on spots minus one.
+
+11
+00:00:48.615 --> 00:00:51.715
+Total number of pods multiplies the
+totals.
+
+12
+00:00:52.378 --> 00:00:57.420
+Then the percentages: GST,
+the platform fee, the venue fixed cost,
+
+13
+00:00:57.440 --> 00:01:00.728
+and the venue, host and club admin
+commissions.
+
+14
+00:01:01.390 --> 00:01:05.383
+They start from the live defaults,
+and you can change them here without
+
+15
+00:01:05.403 --> 00:01:06.728
+saving anything.
+
+16
+00:01:07.390 --> 00:01:12.483
+Expenses adds costs for one pod,
+and each cost comes off the side that
+
+17
+00:01:12.503 --> 00:01:13.527
+carries it.
+
+18
+00:01:14.140 --> 00:01:18.820
+Results show total Duncit revenue,
+the collection, the platform fee,
+
+19
+00:01:18.840 --> 00:01:23.958
+the three commissions, what the venue and
+the host receive, the GST that goes to the
+
+20
+00:01:23.977 --> 00:01:27.602
+government, and a check that it reconciles
+to the collection.
+
+21
+00:01:28.278 --> 00:01:33.003
+Charts below show where the money goes,
+and gross against net by party.
+
+22
+00:01:33.801 --> 00:01:36.926
+There is no MCP tool for this calculation.
+
+23
+00:01:37.614 --> 00:01:40.814
+The defaults it starts from can be read
+with finance_finance_settings.
+
+24
+00:01:42.639 --> 00:01:45.626
+Saved calculations are in the next video.
+
+25
+00:01:47.434 --> 00:01:52.572
+This feature has no MCP tool,
+so there is nothing to ask Claude here.
+
+26
+00:01:53.259 --> 00:01:55.672
+Next, the Multiple pods tab.
+
+27
+00:01:56.322 --> 00:01:57.759
+Thanks for watching.

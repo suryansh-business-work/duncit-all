@@ -1,0 +1,63 @@
+{
+  "id": "ADM-056",
+  "lang": "hi",
+  "duration": 96.37,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.92,
+      "text": "Subscribe for location उन लोगों की list है जिन्होंने कहा था कि शहर launch हो तो बताइए, और वह button जो उन्हें बताता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.57,
+      "end": 20.08,
+      "text": "क्यों? यह waitlist के sign ups को launch के दिन members में बदलता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.74,
+      "end": 24.01,
+      "text": "City leads इसे launch के दिन इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 24.66,
+      "end": 34.34,
+      "text": "Cities table हर शहर दिखाती है: launched है या नहीं, कितने लोगों ने subscribe किया, कितनों को बताया गया, और कितने अभी pending हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 35,
+      "end": 46.61,
+      "text": "किसी शहर को चुनिए तो नीचे उसके subscribers दिखते हैं, status Pending, Sent, Skipped या Failed के साथ। उनका WhatsApp number उनकी profile से आता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 47.27,
+      "end": 65.22,
+      "text": "Send launch message WhatsApp scenario City launched इस्तेमाल करता है, और हर व्यक्ति को एक ही बार message जाता है। यह confirm पूछता है और फिर messages queue करता है। Launched शहर पर यह असली लोगों तक पहुँचता है, इसलिए हम बस माउस रखते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 65.88,
+      "end": 90.1,
+      "text": "MCP से करें। पूछिए कि किन शहरों में launch subscribers pending हैं, और कितने। असिस्टेंट platform location subscription cities और platform location subscriptions table पढ़ता है। Launch message भेजना platform send location launch message है। यह असली लोगों तक पहुँचता है, इसलिए यह आपकी हाँ का इंतज़ार करता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 91.77,
+      "end": 93.87,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

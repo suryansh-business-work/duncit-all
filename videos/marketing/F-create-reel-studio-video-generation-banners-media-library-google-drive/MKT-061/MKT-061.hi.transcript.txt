@@ -1,0 +1,22 @@
+Timeline edit: scenes, trim, split, motion, transitions
+MKT-061 · HI
+
+[0:05] यह क्या है
+Timeline cutting table है: scenes क्रम में, फिर text, overlays और music की rows, ऊपर player।
+
+[0:13] यह क्यों है
+क्यों? यह वह बारीक control देता है जो सिर्फ़ शब्द नहीं दे सकते।
+
+[0:19] कौन इस्तेमाल करता है
+Editors यहाँ काम करते हैं।
+
+[0:22] आप क्या कर सकते हैं
+किसी scene को चुनने के लिए click कीजिए। फिर Edit उस scene को दिखाता है: उसकी footage, length, clip में कहाँ से शुरू होता है, speed और volume।
+Fit frame को भरता है या clip को उसके अंदर fit करता है। Motion धीमा zoom जोड़ता है या उसे still रखता है, और Arrives with transition तय करता है, जैसे cut।
+Toolbar playhead पर scene को split करता है, duplicate करता है, पहले या बाद में ले जाता है, delete करता है, और undo या redo। हर बदलाव तुरंत save होता है।
+
+[0:58] MCP से कैसे करें
+MCP से scenes उनकी lengths के साथ दिखाने को कहिए: marketing_reel_project उन्हें पढ़ता है। AI marketing_save_reel_spec से पूरा reel खुद भी लिख सकता है। Timeline पर drag का कोई tool नहीं।
+
+[1:14] समापन
+अगले वीडियो में Text, captions, logo, music और ending। धन्यवाद।

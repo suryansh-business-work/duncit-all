@@ -1,69 +1,46 @@
-import { useState } from 'react';
 import { Link as RouterLink } from 'react-router';
 import { useQuery } from '@apollo/client/react';
-import { Box, Button, Stack, TextField } from '@mui/material';
+import { Box, Button, Stack } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import { LearningWatch, useTranslation, type LearningWatchCopy } from '@duncit/shell';
-import { DuncitTabs, tabPanelProps, useTabParam } from '@duncit/tabs';
-import { PageHeader, useDebouncedValue } from '@duncit/ui';
-import { ALL_PLAYLISTS, inPlaylist, PLAYLIST_PARAM, playlistsOf, portalName, SEARCH_DEBOUNCE_MS } from '../../lib/learning';
-import { STAFF_LEARNING_PORTALS, type StaffLearningPortalsData } from '../../lib/queries';
-import { useStaffLearnings } from './useStaffLearnings';
+import { useTranslation } from '@duncit/shell';
+import { DuncitTabs, tabPanelProps, useTabParam, type DuncitTabItem } from '@duncit/tabs';
+import { PageHeader } from '@duncit/ui';
+import { useRegisterUploadDefaults } from '../../layout/uploadDefaults';
+import { portalName } from '../../lib/learning';
+import { STAFF_LEARNING_PORTALS } from '../../lib/queries';
+import type { StaffLearningPortalsData } from '../../lib/types';
+import ColleaguesPanel from '../compare/ColleaguesPanel';
+import PortalVideos from './PortalVideos';
 
-const TABS_ID = 'learning-playlists';
+type PortalTab = 'videos' | 'compare';
+const TAB_PREFIX = 'portal-learning';
 
 /**
- * One console's staff training (`/learn/:portal`): a search, a tab per
- * playlist (kept in `?playlist=`), and the shared player beside the playlist,
- * with each video's description and chapters.
+ * One console's training (`/p/:portal`): a Videos tab (a section per playlist,
+ * each with its own address, progress bar and check marks) and a Compare tab
+ * (your progress against your colleagues'). The open tab is in the URL.
  */
 export default function PortalLearningPage({ portal }: Readonly<{ portal: string }>) {
   const { t } = useTranslation();
-  const [text, setText] = useState('');
-  const search = useDebouncedValue(text.trim(), SEARCH_DEBOUNCE_MS);
+  useRegisterUploadDefaults(portal);
   const portals = useQuery<StaffLearningPortalsData>(STAFF_LEARNING_PORTALS);
   const entry = portals.data?.staffLearningPortals.find((candidate) => candidate.portal === portal);
   const name = portalName(t, entry ?? { portal });
-  const list = useStaffLearnings(portal, search);
-  const playlists = playlistsOf(list.rows);
-  const tabs = useTabParam({
-    items: [{ value: ALL_PLAYLISTS, label: t('learning.portal.allPlaylists') }, ...playlists],
-    fallback: ALL_PLAYLISTS,
-    param: PLAYLIST_PARAM,
-  });
-  const showTabs = playlists.length > 0;
-
-  const copy: LearningWatchCopy = {
-    heading: t('learning.portal.playlistLabel'),
-    nowPlaying: t('learning.portal.nowPlaying'),
-    showMore: t('learning.portal.showMore'),
-    loading: t('learning.portal.loading'),
-    empty: search ? t('learning.portal.emptySearch', { vars: { search } }) : t('learning.portal.empty'),
-    progress: ({ done, remaining }) => t('learning.portal.progress', { vars: { done, remaining } }),
-    chapters: t('learning.portal.chapters'),
-  };
+  const items: DuncitTabItem<PortalTab>[] = [
+    { value: 'videos', label: t('learning.portal.tabVideos'), testId: 'portal-tab-videos' },
+    { value: 'compare', label: t('learning.portal.tabCompare'), testId: 'portal-tab-compare' },
+  ];
+  const tabs = useTabParam<PortalTab>({ items, fallback: 'videos' });
 
   return (
     <Stack spacing={2}>
       <Button component={RouterLink} to="/" startIcon={<ArrowBackIcon />} sx={{ alignSelf: 'flex-start' }}>
         {t('learning.portal.back')}
       </Button>
-      <PageHeader
-        title={t('learning.portal.title', { vars: { portal: name } })}
-        subtitle={t('learning.portal.subtitle')}
-        actions={
-          <TextField
-            type="search"
-            size="small"
-            label={t('learning.portal.searchLabel')}
-            value={text}
-            onChange={(event) => setText(event.target.value)}
-          />
-        }
-      />
-      {showTabs && <DuncitTabs {...tabs} idPrefix={TABS_ID} aria-label={t('learning.portal.playlistsLabel')} searchable={false} />}
-      <Box {...(showTabs ? tabPanelProps(TABS_ID, tabs.value) : {})}>
-        <LearningWatch key={`${portal}|${search}|${tabs.value}`} list={{ ...list, rows: inPlaylist(list.rows, tabs.value) }} copy={copy} />
+      <PageHeader title={t('learning.portal.title', { vars: { portal: name } })} subtitle={t('learning.portal.subtitle')} />
+      <DuncitTabs {...tabs} idPrefix={TAB_PREFIX} searchable={false} variant="scrollable" aria-label={t('learning.portal.tabsLabel')} />
+      <Box {...tabPanelProps(TAB_PREFIX, tabs.value)}>
+        {tabs.value === 'compare' ? <ColleaguesPanel portal={portal} /> : <PortalVideos portal={portal} name={name} totalSeconds={entry?.total_seconds ?? 0} />}
       </Box>
     </Stack>
   );

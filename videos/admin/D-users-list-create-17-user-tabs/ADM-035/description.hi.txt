@@ -1,0 +1,17 @@
+Call और Email लॉग्स और कॉन्टैक्ट डायलॉग
+
+Staff ने व्यक्ति से जो calls और emails किए उनकी history। आप log table और उसके filters देखेंगे, फिर Call और Email dialogs, status, duration, recording link और notes के साथ (खोले और cancel किए, सेव कभी नहीं, कोई call नहीं किया)।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:11 यह क्यों है
+0:18 कौन इस्तेमाल करता है
+0:23 आप क्या कर सकते हैं
+1:15 MCP से कैसे करें
+1:42 समापन
+
+MCP tools: users_user_contact_actions_table (सिर्फ़ पढ़ना), users_record_user_contact_action (बदलाव), users_start_recorded_user_call (बदलाव)
+सैंपल प्रॉम्प्ट: "Log that I called Asha for 4 minutes, outcome Connected, note 'Confirmed new phone'."
+
+#Duncit #Admin #userdetails #calllogs #emaillogs #contact

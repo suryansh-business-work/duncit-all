@@ -1,0 +1,17 @@
+रिजल्ट्स वर्कस्पेस
+
+एक anchor का results workspace उसकी details, research status, एक map और उसके आसपास के partners की table दिखाता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:25 किस काम आता है
+0:27 आप क्या कर सकते हैं
+1:04 MCP से कैसे करें
+1:22 समापन
+
+MCP tools: strategic_get_research_results (सिर्फ़ पढ़ना), strategic_get_nearby_partners (सिर्फ़ पढ़ना), strategic_get_connections (सिर्फ़ पढ़ना), strategic_get_map_network (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show the top 10 results of the latest research for ANCHOR-DEMO-1 with compatibility and distance."
+
+#Duncit #Onboarding #ExternalLeadDiscovery #results #map #compatibility

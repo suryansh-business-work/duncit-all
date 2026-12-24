@@ -1,0 +1,21 @@
+टेबल के साथ काम: सर्च, फ़िल्टर, कॉलम, डाउनलोड
+ADM-009 · HI
+
+[0:05] यह क्या है
+यह वह साझा table है जो Admin की हर list इस्तेमाल करती है। हम उदाहरण के लिए All Users लेते हैं, पर Locations, Approvals और बाक़ी lists भी इसी तरह चलती हैं।
+
+[0:18] यह क्यों है
+क्यों? हर list के लिए सीखने का एक ही तरीका है। Search और sort server पर चलते हैं, इसलिए हज़ारों rows होने पर भी वे तेज़ रहते हैं।
+
+[0:29] कौन इस्तेमाल करता है
+जो भी lists पढ़ता है वह इसे इस्तेमाल करता है, support से finance तक।
+
+[0:35] आप क्या कर सकते हैं
+Row खोजने के लिए search box में लिखिए, यहाँ नाम, ईमेल या फ़ोन से। हर column header का अपना filter आइकन है, और header पर क्लिक करने से उस column से sort होता है।
+Columns से आप columns दिखा या छिपा सकते हैं। Density आइकन rows को compact करता है। Download table को CSV या JSON file में देता है। GET API बटन developers को वही डेटा लिंक के रूप में देता है, और हम उसे बंद ही रखते हैं।
+
+[1:10] MCP से कैसे करें
+Table के chrome के लिए कोई MCP tool नहीं है: column chooser और download पोर्टल का ही हिस्सा हैं। Tables के पीछे के read tools वही query लेते हैं, search, filters, sort, page और page size के साथ, इसलिए आप वही हिस्सा सादे शब्दों में माँग सकते हैं।
+
+[1:31] समापन
+देखने के लिए धन्यवाद।

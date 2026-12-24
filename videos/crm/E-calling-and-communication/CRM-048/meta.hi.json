@@ -1,0 +1,168 @@
+{
+  "id": "CRM-048",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "कॉलिंग और कम्युनिकेशन"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "लीड को AI वॉइस कॉल सेट करें, Start बटन तक।",
+  "covers": [
+    {
+      "topic": "AI कॉल क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "AI Call खोलें और prompt चुनें",
+      "start": 30.4,
+      "time": "0:30",
+      "seg": "s04"
+    },
+    {
+      "topic": "आवाज़, मॉडल और क़ीमत",
+      "start": 44.1,
+      "time": "0:44",
+      "seg": "s05"
+    },
+    {
+      "topic": "Start AI call",
+      "start": 66.4,
+      "time": "1:06",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: AI कॉल शुरू करें",
+      "start": 80.3,
+      "time": "1:20",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 104.63,
+  "title": "AI कॉल: प्रॉम्प्ट, आवाज़ और लाइव AI कॉल",
+  "description": "Call मेनू से AI Call डायलॉग: Static Content prompt चुनें, carrier और Real-time मोड, आवाज़ और AI मॉडल, उसकी क़ीमत और बंद होने की चेतावनी। Start AI call पर सिर्फ़ इशारा किया गया है; कोई AI कॉल नहीं लगाई गई।",
+  "labels": [
+    "CRM",
+    "AI call",
+    "voice agent",
+    "static content",
+    "Vobiz",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.79,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 22.61,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 30.07,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 79.98,
+      "time": "1:19",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 99.23,
+      "time": "1:39",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_ai_call_options",
+      "mode": "R"
+    },
+    {
+      "name": "crm_crm_call_prompts",
+      "mode": "R"
+    },
+    {
+      "name": "crm_start_crm_ai_call",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Start an AI call to this lead using the intro prompt.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-048.hi.1080p.mp4",
+    "CRM-048.hi.720p.mp4",
+    "CRM-048.hi.480p.mp4",
+    "CRM-048.hi.360p.mp4",
+    "CRM-048.hi.srt",
+    "CRM-048.hi.vtt",
+    "CRM-048.hi.transcript.txt",
+    "CRM-048.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-048.hi.1080p.mp4",
+      "bytes": 16300720
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-048.hi.720p.mp4",
+      "bytes": 7439587
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-048.hi.480p.mp4",
+      "bytes": 4040620
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-048.hi.360p.mp4",
+      "bytes": 2565684
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 12
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "needs_decision: Start AI call was not pressed: it puts an AI voice on a real venue phone. Record a live AI call on a test number if it must be shown."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T21:00:01.692Z",
+  "playlist_dir": "E-calling-and-communication"
+}

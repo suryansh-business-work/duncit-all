@@ -1,0 +1,102 @@
+1
+00:00:05,851 --> 00:00:08,263
+Each network has its own inbox.
+
+2
+00:00:08,926 --> 00:00:12,039
+On the left is the chat list,
+newest first.
+
+3
+00:00:12,830 --> 00:00:13,730
+Why?
+
+4
+00:00:14,205 --> 00:00:16,218
+To find the right chat fast.
+
+5
+00:00:16,880 --> 00:00:20,973
+Each row carries a chat score,
+such as Hot lead or Spam,
+
+6
+00:00:20,993 --> 00:00:23,855
+and a lead tag when the chat is linked to
+a lead.
+
+7
+00:00:24,649 --> 00:00:28,762
+Everyone who answers messages works from
+here every day.
+
+8
+00:00:29,540 --> 00:00:31,715
+Search by person or message.
+
+9
+00:00:32,377 --> 00:00:36,732
+The tabs show All chats,
+Unread ones, chats assigned to you under
+
+10
+00:00:36,753 --> 00:00:41,303
+Mine, and Flagged chats the AI or a
+hand-over sent to a person.
+
+11
+00:00:44,271 --> 00:00:47,296
+New message writes to someone from an
+account.
+
+12
+00:00:47,971 --> 00:00:52,701
+Meta lets an account message only people
+who wrote to it first, inside the
+
+13
+00:00:52,721 --> 00:00:57,071
+messaging window, so the To field takes
+their ID or username.
+
+14
+00:00:57,746 --> 00:01:02,596
+In the sidebar, the three-dot menu has
+Show unread and Mark all as read.
+
+15
+00:01:03,284 --> 00:01:05,834
+We close the dialog without sending.
+
+16
+00:01:06,630 --> 00:01:12,117
+With MCP, ask: list my unread Instagram
+chats, newest first.
+
+17
+00:01:12,780 --> 00:01:16,535
+The assistant reads
+marketing_social_conversations_table and
+
+18
+00:01:16,555 --> 00:01:17,455
+marketing_social_dm_summary.
+
+19
+00:01:19,455 --> 00:01:23,535
+marketing_mark_social_conversations_read
+marks them read, and
+
+20
+00:01:23,555 --> 00:01:29,230
+marketing_send_new_social_message reaches
+a real person, so it asks you to confirm.
+
+21
+00:01:31,020 --> 00:01:35,045
+Next, Working a chat: thread and composer
+basics.
+
+22
+00:01:35,708 --> 00:01:37,145
+Thanks for watching.

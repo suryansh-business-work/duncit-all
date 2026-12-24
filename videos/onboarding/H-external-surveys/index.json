@@ -1,0 +1,3593 @@
+{
+ "portal": "onboarding",
+ "playlist": {
+  "letter": "H",
+  "name": "External surveys"
+ },
+ "videos": [
+  {
+   "id": "ONB-056",
+   "playlist": "H",
+   "order": 1,
+   "path": "H-external-surveys/ONB-056",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "External surveys list and statuses",
+    "hi": "एक्सटर्नल सर्वे सूची और स्टेटस"
+   },
+   "duration_seconds": {
+    "en": 73.57,
+    "hi": 76.73
+   },
+   "summary": {
+    "en": "External Surveys lists the public surveys answered on duncit.com, anonymously or with a confirmed email.",
+    "hi": "External Surveys उन public surveys की list है जिनके जवाब duncit.com पर दिए जाते हैं, बिना नाम के या confirmed email के साथ।"
+   },
+   "tags": [
+    "Onboarding",
+    "external surveys",
+    "list",
+    "status",
+    "audiences"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_external_surveys_table",
+     "mode": "R"
+    },
+    {
+     "name": "onboarding_external_survey",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.95,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.04,
+      "time": "0:21",
+      "title": "What it is used for"
+     },
+     {
+      "start": 23.95,
+      "time": "0:23",
+      "title": "What you can do"
+     },
+     {
+      "start": 53.91,
+      "time": "0:53",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 68.68,
+      "time": "1:08",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.04,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.24,
+      "time": "0:23",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 26.2,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 56.87,
+      "time": "0:56",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 71.85,
+      "time": "1:11",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The External Surveys list",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: publish and close on purpose",
+      "start": 14.3,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 21.3,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Columns, status and audiences",
+      "start": 24.3,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "The row menu and New survey",
+      "start": 48.8,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_external_surveys_table, onboarding_external_survey",
+      "start": 54.2,
+      "time": "0:54",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The External Surveys list",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: publish and close on purpose",
+      "start": 15.3,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.5,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Columns, status and audiences",
+      "start": 26.5,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "The row menu and New survey",
+      "start": 51.4,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_external_surveys_table, onboarding_external_survey",
+      "start": 57.2,
+      "time": "0:57",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-057",
+   "playlist": "H",
+   "order": 2,
+   "path": "H-external-surveys/ONB-057",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Builder: survey settings and thank-you page",
+    "hi": "बिल्डर: सर्वे सेटिंग और थैंक-यू पेज"
+   },
+   "duration_seconds": {
+    "en": 81.07,
+    "hi": 83.73
+   },
+   "summary": {
+    "en": "The left column of the survey builder holds the survey settings: the title, description, who it is for, how people take it, a cover image, a progress bar, a close date and a response limit. Below them is the thank-you screen.",
+    "hi": "Survey builder के बाएँ column में survey settings हैं: title, description, who it is for, how people take it, cover image, progress bar, close date और response limit। उनके नीचे thank-you screen है।"
+   },
+   "tags": [
+    "Onboarding",
+    "external surveys",
+    "builder",
+    "settings",
+    "thank-you page"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_create_external_survey",
+     "mode": "W"
+    },
+    {
+     "name": "onboarding_update_external_survey",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 22,
+      "time": "0:21",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.08,
+      "time": "0:28",
+      "title": "What it is used for"
+     },
+     {
+      "start": 30.99,
+      "time": "0:30",
+      "title": "What you can do"
+     },
+     {
+      "start": 60.75,
+      "time": "1:00",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 76.18,
+      "time": "1:16",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.54,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.8,
+      "time": "0:27",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 30.76,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 63.4,
+      "time": "1:03",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 78.83,
+      "time": "1:18",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The settings column",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: who, until when, what at the end",
+      "start": 22.3,
+      "time": "0:22",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 28.4,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Title, audience, mode, cover and progress",
+      "start": 31.3,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "Close date, limit and the thank-you screen",
+      "start": 46.1,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_create_external_survey, onboarding_update_external_survey",
+      "start": 61.1,
+      "time": "1:01",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The settings column",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: who, until when, what at the end",
+      "start": 20.8,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 28.1,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Title, audience, mode, cover and progress",
+      "start": 31.1,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "Close date, limit and the thank-you screen",
+      "start": 48.4,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_create_external_survey, onboarding_update_external_survey",
+      "start": 63.7,
+      "time": "1:03",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-058",
+   "playlist": "H",
+   "order": 3,
+   "path": "H-external-surveys/ONB-058",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Question types (1): text and choice",
+    "hi": "प्रश्न प्रकार (1): टेक्स्ट और चॉइस"
+   },
+   "duration_seconds": {
+    "en": 77,
+    "hi": 79.7
+   },
+   "summary": {
+    "en": "The first group of question types is Short answer, Paragraph, Single choice, Multiple choice, Dropdown, Picture choice and Yes or No.",
+    "hi": "सवालों के पहले समूह में Short answer, Paragraph, Single choice, Multiple choice, Dropdown, Picture choice और Yes या No हैं।"
+   },
+   "tags": [
+    "Onboarding",
+    "external surveys",
+    "question types",
+    "choice",
+    "text"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_update_external_survey",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.94,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.5,
+      "time": "0:20",
+      "title": "What it is used for"
+     },
+     {
+      "start": 22.67,
+      "time": "0:22",
+      "title": "What you can do"
+     },
+     {
+      "start": 55.59,
+      "time": "0:55",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 72.1,
+      "time": "1:12",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.68,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 20.28,
+      "time": "0:20",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 22.61,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 58.28,
+      "time": "0:58",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 74.79,
+      "time": "1:14",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The text and choice types",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: the right type, easy analysis",
+      "start": 16.2,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20.8,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Free text and choices",
+      "start": 23,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "Yes or No, and Required",
+      "start": 41.7,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_update_external_survey",
+      "start": 55.9,
+      "time": "0:55",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The text and choice types",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: the right type, easy analysis",
+      "start": 16,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20.6,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Free text and choices",
+      "start": 22.9,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "Yes or No, and Required",
+      "start": 43.8,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_update_external_survey",
+      "start": 58.6,
+      "time": "0:58",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-059",
+   "playlist": "H",
+   "order": 4,
+   "path": "H-external-surveys/ONB-059",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Question types (2): scales, numbers and contact",
+    "hi": "प्रश्न प्रकार (2): स्केल, नंबर और संपर्क"
+   },
+   "duration_seconds": {
+    "en": 71.27,
+    "hi": 73.47
+   },
+   "summary": {
+    "en": "The second group of question types is Section, Rating, Net Promoter Score, Number, Email, Phone and Date.",
+    "hi": "सवालों के दूसरे समूह में Section, Rating, Net Promoter Score, Number, Email, Phone और Date हैं।"
+   },
+   "tags": [
+    "Onboarding",
+    "external surveys",
+    "question types",
+    "rating",
+    "NPS",
+    "contact"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_update_external_survey",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.99,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.8,
+      "time": "0:20",
+      "title": "What it is used for"
+     },
+     {
+      "start": 22.96,
+      "time": "0:22",
+      "title": "What you can do"
+     },
+     {
+      "start": 54.58,
+      "time": "0:54",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 66.38,
+      "time": "1:06",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.8,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 20.92,
+      "time": "0:20",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 23.25,
+      "time": "0:23",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 56.12,
+      "time": "0:56",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 68.56,
+      "time": "1:08",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The scale, number and contact types",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: clean numbers and contacts",
+      "start": 14.3,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 21.1,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Section, Rating, Net Promoter Score and Number",
+      "start": 23.3,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Email, Phone and Date",
+      "start": 45.2,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_update_external_survey",
+      "start": 54.9,
+      "time": "0:54",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The scale, number and contact types",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: clean numbers and contacts",
+      "start": 14.1,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 21.2,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Section, Rating, Net Promoter Score and Number",
+      "start": 23.6,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Email, Phone and Date",
+      "start": 45.6,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_update_external_survey",
+      "start": 56.4,
+      "time": "0:56",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-060",
+   "playlist": "H",
+   "order": 5,
+   "path": "H-external-surveys/ONB-060",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Builder canvas: palette, reorder and preview",
+    "hi": "बिल्डर कैनवास: पैलेट, रीऑर्डर और प्रीव्यू"
+   },
+   "duration_seconds": {
+    "en": 61.6,
+    "hi": 65.23
+   },
+   "summary": {
+    "en": "The builder has a question canvas in the middle, a palette of question types on the right, and a Preview dialog.",
+    "hi": "Builder में बीच में सवालों का canvas है, दाईं तरफ़ सवाल के types का palette, और एक Preview dialog।"
+   },
+   "tags": [
+    "Onboarding",
+    "external surveys",
+    "builder",
+    "canvas",
+    "palette",
+    "preview"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_update_external_survey",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.17,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 18.87,
+      "time": "0:18",
+      "title": "What it is used for"
+     },
+     {
+      "start": 21.04,
+      "time": "0:21",
+      "title": "What you can do"
+     },
+     {
+      "start": 43.48,
+      "time": "0:43",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 56.7,
+      "time": "0:56",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.26,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 20.15,
+      "time": "0:20",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 22.47,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 46.28,
+      "time": "0:46",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 60.32,
+      "time": "1:00",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Canvas, palette and Preview",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: arrange and preview",
+      "start": 13.5,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 19.2,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "Add and reorder questions",
+      "start": 21.3,
+      "time": "0:21",
+      "seg": "s04"
+     },
+     {
+      "topic": "The Preview dialog",
+      "start": 34.7,
+      "time": "0:34",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_update_external_survey",
+      "start": 43.8,
+      "time": "0:43",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Canvas, palette and Preview",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: arrange and preview",
+      "start": 13.6,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20.4,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Add and reorder questions",
+      "start": 22.8,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "The Preview dialog",
+      "start": 36.4,
+      "time": "0:36",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_update_external_survey",
+      "start": 46.6,
+      "time": "0:46",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-061",
+   "playlist": "H",
+   "order": 6,
+   "path": "H-external-surveys/ONB-061",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Save draft and publish",
+    "hi": "ड्राफ्ट सेव और पब्लिश"
+   },
+   "duration_seconds": {
+    "en": 68.37,
+    "hi": 72.7
+   },
+   "summary": {
+    "en": "The builder toolbar has a link back to External surveys, Preview, Save draft, and Save and publish.",
+    "hi": "Builder के toolbar में External surveys पर वापस जाने का link, Preview, Save draft, और Save and publish हैं।"
+   },
+   "tags": [
+    "Onboarding",
+    "external surveys",
+    "save draft",
+    "publish"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_update_external_survey",
+     "mode": "W"
+    },
+    {
+     "name": "onboarding_set_external_survey_status",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.31,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 19.31,
+      "time": "0:19",
+      "title": "What it is used for"
+     },
+     {
+      "start": 21.49,
+      "time": "0:21",
+      "title": "What you can do"
+     },
+     {
+      "start": 46.07,
+      "time": "0:46",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 63.45,
+      "time": "1:03",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.87,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 20.39,
+      "time": "0:20",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 22.72,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 49.95,
+      "time": "0:49",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 67.79,
+      "time": "1:07",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The toolbar actions",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: save and publish are separate",
+      "start": 13.6,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 19.6,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "Save draft",
+      "start": 21.8,
+      "time": "0:21",
+      "seg": "s04"
+     },
+     {
+      "topic": "Save and publish",
+      "start": 34,
+      "time": "0:33",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_update_external_survey, onboarding_set_external_survey_status",
+      "start": 46.4,
+      "time": "0:46",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The toolbar actions",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: save and publish are separate",
+      "start": 14.2,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20.7,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Save draft",
+      "start": 23,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Save and publish",
+      "start": 36.8,
+      "time": "0:36",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_update_external_survey, onboarding_set_external_survey_status",
+      "start": 50.3,
+      "time": "0:50",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-062",
+   "playlist": "H",
+   "order": 7,
+   "path": "H-external-surveys/ONB-062",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Share, copy link and duplicate a survey",
+    "hi": "शेयर, लिंक कॉपी और डुप्लिकेट"
+   },
+   "duration_seconds": {
+    "en": 63.07,
+    "hi": 68.5
+   },
+   "summary": {
+    "en": "Share shows the public link of a survey with a tracking hint. Copy link copies it. Duplicate clones a survey.",
+    "hi": "Share survey का public link tracking hint के साथ दिखाता है। Copy link उसे copy करता है। Duplicate survey की copy बनाता है।"
+   },
+   "tags": [
+    "Onboarding",
+    "external surveys",
+    "share",
+    "copy link",
+    "duplicate"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_external_survey",
+     "mode": "R"
+    },
+    {
+     "name": "onboarding_duplicate_external_survey",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.19,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.36,
+      "time": "0:20",
+      "title": "What it is used for"
+     },
+     {
+      "start": 23.27,
+      "time": "0:23",
+      "title": "What you can do"
+     },
+     {
+      "start": 44.38,
+      "time": "0:44",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 58.16,
+      "time": "0:58",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.99,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.78,
+      "time": "0:22",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 25.73,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 48.87,
+      "time": "0:48",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 63.61,
+      "time": "1:03",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The row menu of a survey",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: a link, and no rebuilding",
+      "start": 15.5,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20.7,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Share and Copy link",
+      "start": 23.6,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Duplicate with a new title",
+      "start": 34.5,
+      "time": "0:34",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_external_survey, onboarding_duplicate_external_survey",
+      "start": 44.7,
+      "time": "0:44",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The row menu of a survey",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: a link, and no rebuilding",
+      "start": 16.3,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.1,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Share and Copy link",
+      "start": 26,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Duplicate with a new title",
+      "start": 37.5,
+      "time": "0:37",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_external_survey, onboarding_duplicate_external_survey",
+      "start": 49.2,
+      "time": "0:49",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-063",
+   "playlist": "H",
+   "order": 8,
+   "path": "H-external-surveys/ONB-063",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Responses table",
+    "hi": "रिस्पॉन्स टेबल"
+   },
+   "duration_seconds": {
+    "en": 89.33,
+    "hi": 66
+   },
+   "summary": {
+    "en": "The Responses table lists everyone who started or finished one survey.",
+    "hi": "Responses table उन सभी को दिखाती है जिन्होंने एक survey शुरू या पूरा किया।"
+   },
+   "tags": [
+    "Onboarding",
+    "external surveys",
+    "responses",
+    "table"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_external_survey_responses_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 38.46,
+      "time": "0:38",
+      "title": "Why it exists"
+     },
+     {
+      "start": 44.02,
+      "time": "0:44",
+      "title": "What it is used for"
+     },
+     {
+      "start": 46.93,
+      "time": "0:46",
+      "title": "What you can do"
+     },
+     {
+      "start": 70.33,
+      "time": "1:10",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 84.43,
+      "time": "1:24",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.71,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 20.19,
+      "time": "0:20",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 23.14,
+      "time": "0:23",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 46.63,
+      "time": "0:46",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 61.1,
+      "time": "1:01",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Open the Responses table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: follow up and see drop-off",
+      "start": 38.8,
+      "time": "0:38",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 44.3,
+      "time": "0:44",
+      "seg": "s03"
+     },
+     {
+      "topic": "The columns",
+      "start": 47.2,
+      "time": "0:47",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search, sort and open a row",
+      "start": 62.6,
+      "time": "1:02",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_external_survey_responses_table",
+      "start": 70.6,
+      "time": "1:10",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Open the Responses table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: follow up and see drop-off",
+      "start": 14,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20.5,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "The columns",
+      "start": 23.4,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search, sort and open a row",
+      "start": 38.3,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_external_survey_responses_table",
+      "start": 46.9,
+      "time": "0:46",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-064",
+   "playlist": "H",
+   "order": 9,
+   "path": "H-external-surveys/ONB-064",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Response drawer",
+    "hi": "रिस्पॉन्स ड्रॉअर"
+   },
+   "duration_seconds": {
+    "en": 74.37,
+    "hi": 75.03
+   },
+   "summary": {
+    "en": "The response drawer shows one response: a summary, the CRM and user matches, the tracking and the answers.",
+    "hi": "Response drawer एक response दिखाता है: summary, CRM और user matches, tracking और जवाब।"
+   },
+   "tags": [
+    "Onboarding",
+    "external surveys",
+    "responses",
+    "drawer",
+    "CRM match"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_external_survey_response",
+     "mode": "R"
+    },
+    {
+     "name": "onboarding_delete_external_survey_response",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.37,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.35,
+      "time": "0:25",
+      "title": "What it is used for"
+     },
+     {
+      "start": 28.26,
+      "time": "0:28",
+      "title": "What you can do"
+     },
+     {
+      "start": 54.28,
+      "time": "0:54",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 69.45,
+      "time": "1:09",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.92,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.77,
+      "time": "0:25",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 28.73,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 55.08,
+      "time": "0:55",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 70.13,
+      "time": "1:10",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Open one response",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: match the answer to a person",
+      "start": 19.7,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 25.7,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Summary, matches, tracking and answers",
+      "start": 28.6,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Delete with a confirm dialog",
+      "start": 46.2,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_external_survey_response, onboarding_delete_external_survey_response",
+      "start": 54.6,
+      "time": "0:54",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Open one response",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: match the answer to a person",
+      "start": 18.2,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 26.1,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Summary, matches, tracking and answers",
+      "start": 29,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Delete with a confirm dialog",
+      "start": 45.7,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_external_survey_response, onboarding_delete_external_survey_response",
+      "start": 55.4,
+      "time": "0:55",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-065",
+   "playlist": "H",
+   "order": 10,
+   "path": "H-external-surveys/ONB-065",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Survey insights",
+    "hi": "सर्वे इनसाइट्स"
+   },
+   "duration_seconds": {
+    "en": 66.2,
+    "hi": 68.77
+   },
+   "summary": {
+    "en": "Survey Insights shows a funnel and a per question analysis of one survey.",
+    "hi": "Survey Insights एक survey का funnel और हर सवाल का विश्लेषण दिखाता है।"
+   },
+   "tags": [
+    "Onboarding",
+    "external surveys",
+    "insights",
+    "funnel",
+    "NPS"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_external_survey_insights",
+     "mode": "R"
+    },
+    {
+     "name": "onboarding_external_survey",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.45,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 17.93,
+      "time": "0:17",
+      "title": "What it is used for"
+     },
+     {
+      "start": 20.83,
+      "time": "0:20",
+      "title": "What you can do"
+     },
+     {
+      "start": 44.35,
+      "time": "0:44",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 61.3,
+      "time": "1:01",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.52,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 19.69,
+      "time": "0:19",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 22.65,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 45.63,
+      "time": "0:45",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 63.88,
+      "time": "1:03",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Open the Insights page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: which questions lose people",
+      "start": 13.7,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 18.2,
+      "time": "0:18",
+      "seg": "s03"
+     },
+     {
+      "topic": "Range, funnel tiles and the chart",
+      "start": 21.1,
+      "time": "0:21",
+      "seg": "s04"
+     },
+     {
+      "topic": "Per question cards",
+      "start": 35.2,
+      "time": "0:35",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_external_survey_insights, onboarding_external_survey",
+      "start": 44.7,
+      "time": "0:44",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Open the Insights page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: which questions lose people",
+      "start": 13.8,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "Range, funnel tiles and the chart",
+      "start": 22.9,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "Per question cards",
+      "start": 37.3,
+      "time": "0:37",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_external_survey_insights, onboarding_external_survey",
+      "start": 45.9,
+      "time": "0:45",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-066",
+   "playlist": "H",
+   "order": 11,
+   "path": "H-external-surveys/ONB-066",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Close, reopen, back to draft and delete",
+    "hi": "क्लोज़, रीओपन, ड्राफ्ट में वापस और डिलीट"
+   },
+   "duration_seconds": {
+    "en": 70.2,
+    "hi": 73.9
+   },
+   "summary": {
+    "en": "A survey moves through Publish, Close, Reopen and Back to draft, and it can be deleted. These actions sit in the row menu.",
+    "hi": "Survey Publish, Close, Reopen और Back to draft से गुज़रता है, और उसे delete भी किया जा सकता है। ये actions row menu में हैं।"
+   },
+   "tags": [
+    "Onboarding",
+    "external surveys",
+    "close",
+    "reopen",
+    "delete",
+    "status"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_set_external_survey_status",
+     "mode": "W"
+    },
+    {
+     "name": "onboarding_delete_external_survey",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.37,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.18,
+      "time": "0:23",
+      "title": "What it is used for"
+     },
+     {
+      "start": 26.1,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 50.84,
+      "time": "0:50",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 65.28,
+      "time": "1:05",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.96,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.44,
+      "time": "0:23",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 26.39,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 54.35,
+      "time": "0:54",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 68.98,
+      "time": "1:08",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The status actions in the row menu",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: close stops answers, delete removes data",
+      "start": 15.7,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.5,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Publish, Close, Reopen and Back to draft",
+      "start": 26.4,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Delete is permanent",
+      "start": 39.6,
+      "time": "0:39",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_set_external_survey_status, onboarding_delete_external_survey",
+      "start": 51.1,
+      "time": "0:51",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The status actions in the row menu",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: close stops answers, delete removes data",
+      "start": 16.3,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.7,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Publish, Close, Reopen and Back to draft",
+      "start": 26.7,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Delete is permanent",
+      "start": 41.4,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_set_external_survey_status, onboarding_delete_external_survey",
+      "start": 54.7,
+      "time": "0:54",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "The External Surveys list",
+   "language": "en",
+   "video": "ONB-056",
+   "title": "External surveys list and statuses",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: publish and close on purpose",
+   "language": "en",
+   "video": "ONB-056",
+   "title": "External surveys list and statuses",
+   "start": 14.3,
+   "time": "0:14",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-056",
+   "title": "External surveys list and statuses",
+   "start": 21.3,
+   "time": "0:21",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Columns, status and audiences",
+   "language": "en",
+   "video": "ONB-056",
+   "title": "External surveys list and statuses",
+   "start": 24.3,
+   "time": "0:24",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The row menu and New survey",
+   "language": "en",
+   "video": "ONB-056",
+   "title": "External surveys list and statuses",
+   "start": 48.8,
+   "time": "0:48",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_external_surveys_table, onboarding_external_survey",
+   "language": "en",
+   "video": "ONB-056",
+   "title": "External surveys list and statuses",
+   "start": 54.2,
+   "time": "0:54",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The External Surveys list",
+   "language": "hi",
+   "video": "ONB-056",
+   "title": "एक्सटर्नल सर्वे सूची और स्टेटस",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: publish and close on purpose",
+   "language": "hi",
+   "video": "ONB-056",
+   "title": "एक्सटर्नल सर्वे सूची और स्टेटस",
+   "start": 15.3,
+   "time": "0:15",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-056",
+   "title": "एक्सटर्नल सर्वे सूची और स्टेटस",
+   "start": 23.5,
+   "time": "0:23",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Columns, status and audiences",
+   "language": "hi",
+   "video": "ONB-056",
+   "title": "एक्सटर्नल सर्वे सूची और स्टेटस",
+   "start": 26.5,
+   "time": "0:26",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The row menu and New survey",
+   "language": "hi",
+   "video": "ONB-056",
+   "title": "एक्सटर्नल सर्वे सूची और स्टेटस",
+   "start": 51.4,
+   "time": "0:51",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_external_surveys_table, onboarding_external_survey",
+   "language": "hi",
+   "video": "ONB-056",
+   "title": "एक्सटर्नल सर्वे सूची और स्टेटस",
+   "start": 57.2,
+   "time": "0:57",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The settings column",
+   "language": "en",
+   "video": "ONB-057",
+   "title": "Builder: survey settings and thank-you page",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: who, until when, what at the end",
+   "language": "en",
+   "video": "ONB-057",
+   "title": "Builder: survey settings and thank-you page",
+   "start": 22.3,
+   "time": "0:22",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-057",
+   "title": "Builder: survey settings and thank-you page",
+   "start": 28.4,
+   "time": "0:28",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Title, audience, mode, cover and progress",
+   "language": "en",
+   "video": "ONB-057",
+   "title": "Builder: survey settings and thank-you page",
+   "start": 31.3,
+   "time": "0:31",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Close date, limit and the thank-you screen",
+   "language": "en",
+   "video": "ONB-057",
+   "title": "Builder: survey settings and thank-you page",
+   "start": 46.1,
+   "time": "0:46",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_create_external_survey, onboarding_update_external_survey",
+   "language": "en",
+   "video": "ONB-057",
+   "title": "Builder: survey settings and thank-you page",
+   "start": 61.1,
+   "time": "1:01",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The settings column",
+   "language": "hi",
+   "video": "ONB-057",
+   "title": "बिल्डर: सर्वे सेटिंग और थैंक-यू पेज",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: who, until when, what at the end",
+   "language": "hi",
+   "video": "ONB-057",
+   "title": "बिल्डर: सर्वे सेटिंग और थैंक-यू पेज",
+   "start": 20.8,
+   "time": "0:20",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-057",
+   "title": "बिल्डर: सर्वे सेटिंग और थैंक-यू पेज",
+   "start": 28.1,
+   "time": "0:28",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Title, audience, mode, cover and progress",
+   "language": "hi",
+   "video": "ONB-057",
+   "title": "बिल्डर: सर्वे सेटिंग और थैंक-यू पेज",
+   "start": 31.1,
+   "time": "0:31",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Close date, limit and the thank-you screen",
+   "language": "hi",
+   "video": "ONB-057",
+   "title": "बिल्डर: सर्वे सेटिंग और थैंक-यू पेज",
+   "start": 48.4,
+   "time": "0:48",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_create_external_survey, onboarding_update_external_survey",
+   "language": "hi",
+   "video": "ONB-057",
+   "title": "बिल्डर: सर्वे सेटिंग और थैंक-यू पेज",
+   "start": 63.7,
+   "time": "1:03",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The text and choice types",
+   "language": "en",
+   "video": "ONB-058",
+   "title": "Question types (1): text and choice",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: the right type, easy analysis",
+   "language": "en",
+   "video": "ONB-058",
+   "title": "Question types (1): text and choice",
+   "start": 16.2,
+   "time": "0:16",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-058",
+   "title": "Question types (1): text and choice",
+   "start": 20.8,
+   "time": "0:20",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Free text and choices",
+   "language": "en",
+   "video": "ONB-058",
+   "title": "Question types (1): text and choice",
+   "start": 23,
+   "time": "0:22",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Yes or No, and Required",
+   "language": "en",
+   "video": "ONB-058",
+   "title": "Question types (1): text and choice",
+   "start": 41.7,
+   "time": "0:41",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_update_external_survey",
+   "language": "en",
+   "video": "ONB-058",
+   "title": "Question types (1): text and choice",
+   "start": 55.9,
+   "time": "0:55",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The text and choice types",
+   "language": "hi",
+   "video": "ONB-058",
+   "title": "प्रश्न प्रकार (1): टेक्स्ट और चॉइस",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: the right type, easy analysis",
+   "language": "hi",
+   "video": "ONB-058",
+   "title": "प्रश्न प्रकार (1): टेक्स्ट और चॉइस",
+   "start": 16,
+   "time": "0:15",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-058",
+   "title": "प्रश्न प्रकार (1): टेक्स्ट और चॉइस",
+   "start": 20.6,
+   "time": "0:20",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Free text and choices",
+   "language": "hi",
+   "video": "ONB-058",
+   "title": "प्रश्न प्रकार (1): टेक्स्ट और चॉइस",
+   "start": 22.9,
+   "time": "0:22",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Yes or No, and Required",
+   "language": "hi",
+   "video": "ONB-058",
+   "title": "प्रश्न प्रकार (1): टेक्स्ट और चॉइस",
+   "start": 43.8,
+   "time": "0:43",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_update_external_survey",
+   "language": "hi",
+   "video": "ONB-058",
+   "title": "प्रश्न प्रकार (1): टेक्स्ट और चॉइस",
+   "start": 58.6,
+   "time": "0:58",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The scale, number and contact types",
+   "language": "en",
+   "video": "ONB-059",
+   "title": "Question types (2): scales, numbers and contact",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: clean numbers and contacts",
+   "language": "en",
+   "video": "ONB-059",
+   "title": "Question types (2): scales, numbers and contact",
+   "start": 14.3,
+   "time": "0:14",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-059",
+   "title": "Question types (2): scales, numbers and contact",
+   "start": 21.1,
+   "time": "0:21",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Section, Rating, Net Promoter Score and Number",
+   "language": "en",
+   "video": "ONB-059",
+   "title": "Question types (2): scales, numbers and contact",
+   "start": 23.3,
+   "time": "0:23",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Email, Phone and Date",
+   "language": "en",
+   "video": "ONB-059",
+   "title": "Question types (2): scales, numbers and contact",
+   "start": 45.2,
+   "time": "0:45",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_update_external_survey",
+   "language": "en",
+   "video": "ONB-059",
+   "title": "Question types (2): scales, numbers and contact",
+   "start": 54.9,
+   "time": "0:54",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The scale, number and contact types",
+   "language": "hi",
+   "video": "ONB-059",
+   "title": "प्रश्न प्रकार (2): स्केल, नंबर और संपर्क",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: clean numbers and contacts",
+   "language": "hi",
+   "video": "ONB-059",
+   "title": "प्रश्न प्रकार (2): स्केल, नंबर और संपर्क",
+   "start": 14.1,
+   "time": "0:14",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-059",
+   "title": "प्रश्न प्रकार (2): स्केल, नंबर और संपर्क",
+   "start": 21.2,
+   "time": "0:21",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Section, Rating, Net Promoter Score and Number",
+   "language": "hi",
+   "video": "ONB-059",
+   "title": "प्रश्न प्रकार (2): स्केल, नंबर और संपर्क",
+   "start": 23.6,
+   "time": "0:23",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Email, Phone and Date",
+   "language": "hi",
+   "video": "ONB-059",
+   "title": "प्रश्न प्रकार (2): स्केल, नंबर और संपर्क",
+   "start": 45.6,
+   "time": "0:45",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_update_external_survey",
+   "language": "hi",
+   "video": "ONB-059",
+   "title": "प्रश्न प्रकार (2): स्केल, नंबर और संपर्क",
+   "start": 56.4,
+   "time": "0:56",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Canvas, palette and Preview",
+   "language": "en",
+   "video": "ONB-060",
+   "title": "Builder canvas: palette, reorder and preview",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: arrange and preview",
+   "language": "en",
+   "video": "ONB-060",
+   "title": "Builder canvas: palette, reorder and preview",
+   "start": 13.5,
+   "time": "0:13",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-060",
+   "title": "Builder canvas: palette, reorder and preview",
+   "start": 19.2,
+   "time": "0:19",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Add and reorder questions",
+   "language": "en",
+   "video": "ONB-060",
+   "title": "Builder canvas: palette, reorder and preview",
+   "start": 21.3,
+   "time": "0:21",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The Preview dialog",
+   "language": "en",
+   "video": "ONB-060",
+   "title": "Builder canvas: palette, reorder and preview",
+   "start": 34.7,
+   "time": "0:34",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_update_external_survey",
+   "language": "en",
+   "video": "ONB-060",
+   "title": "Builder canvas: palette, reorder and preview",
+   "start": 43.8,
+   "time": "0:43",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Canvas, palette and Preview",
+   "language": "hi",
+   "video": "ONB-060",
+   "title": "बिल्डर कैनवास: पैलेट, रीऑर्डर और प्रीव्यू",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: arrange and preview",
+   "language": "hi",
+   "video": "ONB-060",
+   "title": "बिल्डर कैनवास: पैलेट, रीऑर्डर और प्रीव्यू",
+   "start": 13.6,
+   "time": "0:13",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-060",
+   "title": "बिल्डर कैनवास: पैलेट, रीऑर्डर और प्रीव्यू",
+   "start": 20.4,
+   "time": "0:20",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Add and reorder questions",
+   "language": "hi",
+   "video": "ONB-060",
+   "title": "बिल्डर कैनवास: पैलेट, रीऑर्डर और प्रीव्यू",
+   "start": 22.8,
+   "time": "0:22",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The Preview dialog",
+   "language": "hi",
+   "video": "ONB-060",
+   "title": "बिल्डर कैनवास: पैलेट, रीऑर्डर और प्रीव्यू",
+   "start": 36.4,
+   "time": "0:36",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_update_external_survey",
+   "language": "hi",
+   "video": "ONB-060",
+   "title": "बिल्डर कैनवास: पैलेट, रीऑर्डर और प्रीव्यू",
+   "start": 46.6,
+   "time": "0:46",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The toolbar actions",
+   "language": "en",
+   "video": "ONB-061",
+   "title": "Save draft and publish",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: save and publish are separate",
+   "language": "en",
+   "video": "ONB-061",
+   "title": "Save draft and publish",
+   "start": 13.6,
+   "time": "0:13",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-061",
+   "title": "Save draft and publish",
+   "start": 19.6,
+   "time": "0:19",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Save draft",
+   "language": "en",
+   "video": "ONB-061",
+   "title": "Save draft and publish",
+   "start": 21.8,
+   "time": "0:21",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Save and publish",
+   "language": "en",
+   "video": "ONB-061",
+   "title": "Save draft and publish",
+   "start": 34,
+   "time": "0:33",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_update_external_survey, onboarding_set_external_survey_status",
+   "language": "en",
+   "video": "ONB-061",
+   "title": "Save draft and publish",
+   "start": 46.4,
+   "time": "0:46",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The toolbar actions",
+   "language": "hi",
+   "video": "ONB-061",
+   "title": "ड्राफ्ट सेव और पब्लिश",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: save and publish are separate",
+   "language": "hi",
+   "video": "ONB-061",
+   "title": "ड्राफ्ट सेव और पब्लिश",
+   "start": 14.2,
+   "time": "0:14",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-061",
+   "title": "ड्राफ्ट सेव और पब्लिश",
+   "start": 20.7,
+   "time": "0:20",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Save draft",
+   "language": "hi",
+   "video": "ONB-061",
+   "title": "ड्राफ्ट सेव और पब्लिश",
+   "start": 23,
+   "time": "0:23",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Save and publish",
+   "language": "hi",
+   "video": "ONB-061",
+   "title": "ड्राफ्ट सेव और पब्लिश",
+   "start": 36.8,
+   "time": "0:36",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_update_external_survey, onboarding_set_external_survey_status",
+   "language": "hi",
+   "video": "ONB-061",
+   "title": "ड्राफ्ट सेव और पब्लिश",
+   "start": 50.3,
+   "time": "0:50",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The row menu of a survey",
+   "language": "en",
+   "video": "ONB-062",
+   "title": "Share, copy link and duplicate a survey",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: a link, and no rebuilding",
+   "language": "en",
+   "video": "ONB-062",
+   "title": "Share, copy link and duplicate a survey",
+   "start": 15.5,
+   "time": "0:15",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-062",
+   "title": "Share, copy link and duplicate a survey",
+   "start": 20.7,
+   "time": "0:20",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Share and Copy link",
+   "language": "en",
+   "video": "ONB-062",
+   "title": "Share, copy link and duplicate a survey",
+   "start": 23.6,
+   "time": "0:23",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Duplicate with a new title",
+   "language": "en",
+   "video": "ONB-062",
+   "title": "Share, copy link and duplicate a survey",
+   "start": 34.5,
+   "time": "0:34",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_external_survey, onboarding_duplicate_external_survey",
+   "language": "en",
+   "video": "ONB-062",
+   "title": "Share, copy link and duplicate a survey",
+   "start": 44.7,
+   "time": "0:44",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The row menu of a survey",
+   "language": "hi",
+   "video": "ONB-062",
+   "title": "शेयर, लिंक कॉपी और डुप्लिकेट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: a link, and no rebuilding",
+   "language": "hi",
+   "video": "ONB-062",
+   "title": "शेयर, लिंक कॉपी और डुप्लिकेट",
+   "start": 16.3,
+   "time": "0:16",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-062",
+   "title": "शेयर, लिंक कॉपी और डुप्लिकेट",
+   "start": 23.1,
+   "time": "0:23",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Share and Copy link",
+   "language": "hi",
+   "video": "ONB-062",
+   "title": "शेयर, लिंक कॉपी और डुप्लिकेट",
+   "start": 26,
+   "time": "0:26",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Duplicate with a new title",
+   "language": "hi",
+   "video": "ONB-062",
+   "title": "शेयर, लिंक कॉपी और डुप्लिकेट",
+   "start": 37.5,
+   "time": "0:37",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_external_survey, onboarding_duplicate_external_survey",
+   "language": "hi",
+   "video": "ONB-062",
+   "title": "शेयर, लिंक कॉपी और डुप्लिकेट",
+   "start": 49.2,
+   "time": "0:49",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Open the Responses table",
+   "language": "en",
+   "video": "ONB-063",
+   "title": "Responses table",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: follow up and see drop-off",
+   "language": "en",
+   "video": "ONB-063",
+   "title": "Responses table",
+   "start": 38.8,
+   "time": "0:38",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-063",
+   "title": "Responses table",
+   "start": 44.3,
+   "time": "0:44",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The columns",
+   "language": "en",
+   "video": "ONB-063",
+   "title": "Responses table",
+   "start": 47.2,
+   "time": "0:47",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Search, sort and open a row",
+   "language": "en",
+   "video": "ONB-063",
+   "title": "Responses table",
+   "start": 62.6,
+   "time": "1:02",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_external_survey_responses_table",
+   "language": "en",
+   "video": "ONB-063",
+   "title": "Responses table",
+   "start": 70.6,
+   "time": "1:10",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Open the Responses table",
+   "language": "hi",
+   "video": "ONB-063",
+   "title": "रिस्पॉन्स टेबल",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: follow up and see drop-off",
+   "language": "hi",
+   "video": "ONB-063",
+   "title": "रिस्पॉन्स टेबल",
+   "start": 14,
+   "time": "0:14",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-063",
+   "title": "रिस्पॉन्स टेबल",
+   "start": 20.5,
+   "time": "0:20",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The columns",
+   "language": "hi",
+   "video": "ONB-063",
+   "title": "रिस्पॉन्स टेबल",
+   "start": 23.4,
+   "time": "0:23",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Search, sort and open a row",
+   "language": "hi",
+   "video": "ONB-063",
+   "title": "रिस्पॉन्स टेबल",
+   "start": 38.3,
+   "time": "0:38",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_external_survey_responses_table",
+   "language": "hi",
+   "video": "ONB-063",
+   "title": "रिस्पॉन्स टेबल",
+   "start": 46.9,
+   "time": "0:46",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Open one response",
+   "language": "en",
+   "video": "ONB-064",
+   "title": "Response drawer",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: match the answer to a person",
+   "language": "en",
+   "video": "ONB-064",
+   "title": "Response drawer",
+   "start": 19.7,
+   "time": "0:19",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-064",
+   "title": "Response drawer",
+   "start": 25.7,
+   "time": "0:25",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Summary, matches, tracking and answers",
+   "language": "en",
+   "video": "ONB-064",
+   "title": "Response drawer",
+   "start": 28.6,
+   "time": "0:28",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Delete with a confirm dialog",
+   "language": "en",
+   "video": "ONB-064",
+   "title": "Response drawer",
+   "start": 46.2,
+   "time": "0:46",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_external_survey_response, onboarding_delete_external_survey_response",
+   "language": "en",
+   "video": "ONB-064",
+   "title": "Response drawer",
+   "start": 54.6,
+   "time": "0:54",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Open one response",
+   "language": "hi",
+   "video": "ONB-064",
+   "title": "रिस्पॉन्स ड्रॉअर",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: match the answer to a person",
+   "language": "hi",
+   "video": "ONB-064",
+   "title": "रिस्पॉन्स ड्रॉअर",
+   "start": 18.2,
+   "time": "0:18",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-064",
+   "title": "रिस्पॉन्स ड्रॉअर",
+   "start": 26.1,
+   "time": "0:26",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Summary, matches, tracking and answers",
+   "language": "hi",
+   "video": "ONB-064",
+   "title": "रिस्पॉन्स ड्रॉअर",
+   "start": 29,
+   "time": "0:29",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Delete with a confirm dialog",
+   "language": "hi",
+   "video": "ONB-064",
+   "title": "रिस्पॉन्स ड्रॉअर",
+   "start": 45.7,
+   "time": "0:45",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_external_survey_response, onboarding_delete_external_survey_response",
+   "language": "hi",
+   "video": "ONB-064",
+   "title": "रिस्पॉन्स ड्रॉअर",
+   "start": 55.4,
+   "time": "0:55",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Open the Insights page",
+   "language": "en",
+   "video": "ONB-065",
+   "title": "Survey insights",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: which questions lose people",
+   "language": "en",
+   "video": "ONB-065",
+   "title": "Survey insights",
+   "start": 13.7,
+   "time": "0:13",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-065",
+   "title": "Survey insights",
+   "start": 18.2,
+   "time": "0:18",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Range, funnel tiles and the chart",
+   "language": "en",
+   "video": "ONB-065",
+   "title": "Survey insights",
+   "start": 21.1,
+   "time": "0:21",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Per question cards",
+   "language": "en",
+   "video": "ONB-065",
+   "title": "Survey insights",
+   "start": 35.2,
+   "time": "0:35",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_external_survey_insights, onboarding_external_survey",
+   "language": "en",
+   "video": "ONB-065",
+   "title": "Survey insights",
+   "start": 44.7,
+   "time": "0:44",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Open the Insights page",
+   "language": "hi",
+   "video": "ONB-065",
+   "title": "सर्वे इनसाइट्स",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: which questions lose people",
+   "language": "hi",
+   "video": "ONB-065",
+   "title": "सर्वे इनसाइट्स",
+   "start": 13.8,
+   "time": "0:13",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-065",
+   "title": "सर्वे इनसाइट्स",
+   "start": 20,
+   "time": "0:19",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Range, funnel tiles and the chart",
+   "language": "hi",
+   "video": "ONB-065",
+   "title": "सर्वे इनसाइट्स",
+   "start": 22.9,
+   "time": "0:22",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Per question cards",
+   "language": "hi",
+   "video": "ONB-065",
+   "title": "सर्वे इनसाइट्स",
+   "start": 37.3,
+   "time": "0:37",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_external_survey_insights, onboarding_external_survey",
+   "language": "hi",
+   "video": "ONB-065",
+   "title": "सर्वे इनसाइट्स",
+   "start": 45.9,
+   "time": "0:45",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The status actions in the row menu",
+   "language": "en",
+   "video": "ONB-066",
+   "title": "Close, reopen, back to draft and delete",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: close stops answers, delete removes data",
+   "language": "en",
+   "video": "ONB-066",
+   "title": "Close, reopen, back to draft and delete",
+   "start": 15.7,
+   "time": "0:15",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-066",
+   "title": "Close, reopen, back to draft and delete",
+   "start": 23.5,
+   "time": "0:23",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Publish, Close, Reopen and Back to draft",
+   "language": "en",
+   "video": "ONB-066",
+   "title": "Close, reopen, back to draft and delete",
+   "start": 26.4,
+   "time": "0:26",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Delete is permanent",
+   "language": "en",
+   "video": "ONB-066",
+   "title": "Close, reopen, back to draft and delete",
+   "start": 39.6,
+   "time": "0:39",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_set_external_survey_status, onboarding_delete_external_survey",
+   "language": "en",
+   "video": "ONB-066",
+   "title": "Close, reopen, back to draft and delete",
+   "start": 51.1,
+   "time": "0:51",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The status actions in the row menu",
+   "language": "hi",
+   "video": "ONB-066",
+   "title": "क्लोज़, रीओपन, ड्राफ्ट में वापस और डिलीट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: close stops answers, delete removes data",
+   "language": "hi",
+   "video": "ONB-066",
+   "title": "क्लोज़, रीओपन, ड्राफ्ट में वापस और डिलीट",
+   "start": 16.3,
+   "time": "0:16",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-066",
+   "title": "क्लोज़, रीओपन, ड्राफ्ट में वापस और डिलीट",
+   "start": 23.7,
+   "time": "0:23",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Publish, Close, Reopen and Back to draft",
+   "language": "hi",
+   "video": "ONB-066",
+   "title": "क्लोज़, रीओपन, ड्राफ्ट में वापस और डिलीट",
+   "start": 26.7,
+   "time": "0:26",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Delete is permanent",
+   "language": "hi",
+   "video": "ONB-066",
+   "title": "क्लोज़, रीओपन, ड्राफ्ट में वापस और डिलीट",
+   "start": 41.4,
+   "time": "0:41",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_set_external_survey_status, onboarding_delete_external_survey",
+   "language": "hi",
+   "video": "ONB-066",
+   "title": "क्लोज़, रीओपन, ड्राफ्ट में वापस और डिलीट",
+   "start": 54.7,
+   "time": "0:54",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  }
+ ]
+}

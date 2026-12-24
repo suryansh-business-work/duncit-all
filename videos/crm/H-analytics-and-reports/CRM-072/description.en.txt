@@ -1,0 +1,17 @@
+Funnel: lost reasons, bottleneck and KPIs
+
+The totals row of the CRM Leads Funnel: leads, open, won, lost, win rate, lead to win, expected wins, days to win and stale leads, each with its meaning on hover. Then the Bottleneck chip, the banner for leads whose status is no longer a stage, the Lost leads card and the By lead type card.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:11 Why it exists
+0:14 Who uses it
+0:17 What you can do
+1:14 Do it with MCP
+1:33 Outro
+
+MCP tools: crm_crm_lead_funnel (read-only)
+Sample prompt: "What is the bottleneck stage and why do we lose leads?"
+
+#Duncit #CRM #LeadsFunnel #KPIs #bottleneck #lostleads #MCP

@@ -1,0 +1,21 @@
+DM Automation 2: hours, voice and knowledge, hand-over, chat care
+MKT-056 · EN
+
+[0:05] What it is
+The second half of DM Automation is the AI's personality and boundaries: when it answers, how it sounds, and when it hands over.
+
+[0:14] Why it exists
+Why? So every answer sounds like Duncit and says only what anyone may be told.
+
+[0:22] Who uses it
+Managers write it.
+
+[0:24] What you can do
+When the AI answers: any hour, or set hours, after which chats wait. The tone, and whether it bases answers on the chat history or your prompt. Auto-detect language writes in theirs. What the AI may also say holds public facts only, and the first line of its first answer can say it is an AI.
+Handing over: words that ask for a person pause the chat, mark it unread and Flagged, and send the message you write. Follow-up sends at most one message after some hours of quiet. Chat care reads sentiment after each message and maps chats to leads only on an exact handle, phone or email.
+
+[1:10] Do it with MCP
+With MCP, ask: show the current tone and hand-over keywords. The same two tools: marketing_social_dm_automation reads, and marketing_update_social_dm_automation replaces every setting after you confirm.
+
+[1:27] Outro
+Next, Reel Studio: the reels list and a new reel. Thanks for watching.

@@ -1,0 +1,17 @@
+Research history, progress, refresh and export
+
+An anchor's workspace holds its research history, a status card with live numbers, and the actions Refresh research, Download and Shortlists.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:19 Why it exists
+0:25 What it is used for
+0:27 What you can do
+1:06 Do it with MCP
+1:23 Outro
+
+MCP tools: strategic_get_research_status (read-only), strategic_refresh_research (writes), strategic_retry_research (writes), strategic_cancel_research (writes), strategic_export_report (read-only)
+Sample prompt: "How far along is the research on ANCHOR-DEMO-1 and what did the sources refuse?"
+
+#Duncit #Onboarding #ExternalLeadDiscovery #history #progress #refresh #export

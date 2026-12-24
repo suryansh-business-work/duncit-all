@@ -1,0 +1,17 @@
+Start a discovery job
+
+The Discover leads dialog asks the system to search Instagram and Google Maps for new leads: lead type, city and area, category, keywords, how many qualifying leads to find (1 to 100), a minimum score, the sources, and whether AI may quote evidence from public pages. Results go to the review queue, never straight into the CRM.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:16 Who uses it
+0:22 What you can do
+1:14 Do it with MCP
+1:31 Outro
+
+MCP tools: discover_external_leads (writes), crm_start_crm_lead_discovery (writes)
+Sample prompt: "Discover 10 host leads in Lucknow with score above 60."
+
+#Duncit #CRM #LeadResearch #discovery #Instagram #GoogleMaps #MCP

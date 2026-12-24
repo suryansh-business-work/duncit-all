@@ -1,0 +1,177 @@
+{
+  "id": "MKT-049",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  "order": 11,
+  "language": "en",
+  "summary": "Working one comment: assign an owner, AI Suggest reply, the reply form, mark Done or Spam, and delete on the network, which cannot be undone though our copy stays. Editors reply; managers and city admins delete.",
+  "covers": [
+    {
+      "topic": "Working one comment",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: answer in public, safely",
+      "start": 13.1,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: editors reply, managers delete",
+      "start": 20.1,
+      "time": "0:20",
+      "seg": "s03"
+    },
+    {
+      "topic": "Assign, Suggest reply, reply",
+      "start": 25.9,
+      "time": "0:25",
+      "seg": "s04"
+    },
+    {
+      "topic": "Done, Spam and delete",
+      "start": 44.6,
+      "time": "0:44",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: assign, status, suggest, reply, delete",
+      "start": 57.5,
+      "time": "0:57",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 88.77,
+  "title": "One comment: assign, AI draft, reply, mark done or delete",
+  "description": "Working one comment: assign an owner, AI Suggest reply, the reply form, mark Done or Spam, and delete on the network, which cannot be undone though our copy stays. Editors reply; managers and city admins delete.",
+  "labels": [
+    "Marketing",
+    "comments",
+    "reply",
+    "AI draft",
+    "moderation"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 12.79,
+      "time": "0:12",
+      "title": "Why it exists"
+    },
+    {
+      "start": 19.8,
+      "time": "0:19",
+      "title": "Who uses it"
+    },
+    {
+      "start": 25.59,
+      "time": "0:25",
+      "title": "What you can do"
+    },
+    {
+      "start": 57.15,
+      "time": "0:57",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 82.52,
+      "time": "1:22",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_assign_social_comment",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_set_social_comment_status",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_suggest_social_reply",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_reply_to_social_comment",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_delete_social_comment",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "Draft replies to the 3 oldest open comments; send none.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-049.en.1080p.mp4",
+    "MKT-049.en.720p.mp4",
+    "MKT-049.en.480p.mp4",
+    "MKT-049.en.360p.mp4",
+    "MKT-049.en.srt",
+    "MKT-049.en.vtt",
+    "MKT-049.en.transcript.txt",
+    "MKT-049.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-049.en.1080p.mp4",
+      "bytes": 13932008
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-049.en.720p.mp4",
+      "bytes": 6297939
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-049.en.480p.mp4",
+      "bytes": 3457494
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-049.en.360p.mp4",
+      "bytes": 2196599
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "The drawer of a real comment is opened and Suggest reply writes an AI draft, but Send, Assign, Mark done, Mark spam and Delete were not pressed: they change a real comment or post on the network.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T02:51:40.711Z",
+  "playlist_dir": "E-direct-messages-comments-followers-and-dm-automation"
+}

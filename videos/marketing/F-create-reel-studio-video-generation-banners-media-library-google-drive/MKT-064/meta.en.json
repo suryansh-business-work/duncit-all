@@ -1,0 +1,179 @@
+{
+  "id": "MKT-064",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  "order": 8,
+  "language": "en",
+  "summary": "Reel Studio › the checks around a reel: Validate (pre-export checks per network: duration, aspect, sound, text, hook, watermark), Analytics after posting with Recommend the next reel, and History with Restore.",
+  "covers": [
+    {
+      "topic": "What it is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why it matters",
+      "start": 11.2,
+      "time": "0:11",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s03"
+    },
+    {
+      "topic": "What you can do 1",
+      "start": 22.5,
+      "time": "0:22",
+      "seg": "s04"
+    },
+    {
+      "topic": "What you can do 2",
+      "start": 37.1,
+      "time": "0:37",
+      "seg": "s05"
+    },
+    {
+      "topic": "What you can do 3",
+      "start": 46.2,
+      "time": "0:46",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: marketing_validate_reel",
+      "start": 53.9,
+      "time": "0:53",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 77.6,
+  "title": "Validate for networks, Variants, Analytics and History",
+  "description": "Reel Studio › the checks around a reel: Validate (pre-export checks per network: duration, aspect, sound, text, hook, watermark), Analytics after posting with Recommend the next reel, and History with Restore.",
+  "labels": [
+    "Marketing",
+    "reel studio",
+    "validate",
+    "analytics",
+    "history"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 10.89,
+      "time": "0:10",
+      "title": "Why it exists"
+    },
+    {
+      "start": 19.07,
+      "time": "0:19",
+      "title": "Who uses it"
+    },
+    {
+      "start": 22.2,
+      "time": "0:22",
+      "title": "What you can do"
+    },
+    {
+      "start": 53.57,
+      "time": "0:53",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 70.79,
+      "time": "1:10",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_validate_reel",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_generate_reel_variants",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_reel_analytics",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_restore_reel_version",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "Will this reel pass on Instagram and Facebook?",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-064.en.1080p.mp4",
+    "MKT-064.en.720p.mp4",
+    "MKT-064.en.480p.mp4",
+    "MKT-064.en.360p.mp4",
+    "MKT-064.en.srt",
+    "MKT-064.en.vtt",
+    "MKT-064.en.transcript.txt",
+    "MKT-064.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-064.en.1080p.mp4",
+      "bytes": 17453234
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-064.en.720p.mp4",
+      "bytes": 7507529
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-064.en.480p.mp4",
+      "bytes": 3910873
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-064.en.360p.mp4",
+      "bytes": 2423909
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Run checks saves a new check result and Variants spends AI, so the video shows the last saved checks, Analytics and History without running them. Record on a test reel if a live run is wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T04:02:06.845Z",
+  "playlist_dir": "F-create-reel-studio-video-generation-banners-media-library-google-drive"
+}

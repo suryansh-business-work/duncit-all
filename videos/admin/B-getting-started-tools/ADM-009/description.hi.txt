@@ -1,0 +1,17 @@
+टेबल के साथ काम: सर्च, फ़िल्टर, कॉलम, डाउनलोड
+
+वह साझा table जो Admin की हर list इस्तेमाल करती है। All Users पर आप search box, हर column का filter, sorting, column chooser, density स्विच और Download menu देखेंगे। GET API बटन सिर्फ़ दिखाया जाता है, खोला नहीं जाता।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:29 कौन इस्तेमाल करता है
+0:35 आप क्या कर सकते हैं
+1:10 MCP से कैसे करें
+1:31 समापन
+
+MCP tools: 
+सैंपल प्रॉम्प्ट: "इस फीचर के लिए कोई MCP tool नहीं"
+
+#Duncit #Admin #table #search #filters #columns #download #gettingstarted

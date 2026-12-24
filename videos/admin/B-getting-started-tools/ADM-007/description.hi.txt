@@ -1,0 +1,17 @@
+आपकी प्रोफ़ाइल और सिक्योरिटी: पासवर्ड, authenticator, डिवाइस
+
+आपका अपना अकाउंट पेज: फ़ोटो, नाम, bio, भाषा, और Security tab जिसमें change password, authenticator app और सभी devices से sign out है, साथ में login activity और notification की पसंद। Security के बटन सिर्फ़ दिखाए जाते हैं, दबाए कभी नहीं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:25 कौन इस्तेमाल करता है
+0:32 आप क्या कर सकते हैं
+1:10 MCP से कैसे करें
+1:34 समापन
+
+MCP tools: account_update_my_profile (बदलाव)
+सैंपल प्रॉम्प्ट: "Update my profile bio to 'Platform admin, Lucknow'."
+
+#Duncit #Admin #profile #security #password #authenticator #loginactivity

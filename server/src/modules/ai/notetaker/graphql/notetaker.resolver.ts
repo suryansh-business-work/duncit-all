@@ -7,6 +7,8 @@ import { assertAnySource, assertSource, seesAll, visibleFilter } from '../noteta
 import { notetakerService } from '../notetaker.service';
 import { notetakerCalendar } from '../notetaker.calendar';
 import { notetakerHealth } from '../notetaker.health';
+import { workerUnavailableReason } from '../notetaker.worker.client';
+import { notetakerDeliveryService, toDeliveryView } from '../notetaker.delivery.service';
 import { notetakerSettingsService } from '../notetakerSettings.service';
 import { meetingLines, searchLines } from '../notetaker.transcript';
 import { exportMeeting, toView } from '../notetaker.view';
@@ -27,9 +29,11 @@ async function availability(ctx: GraphQLContext, source: NotetakerSource) {
   const [{ settings, row, on }, calendar] = await Promise.all([notetakerSettingsService.source(source), notetakerCalendar.get(user.id)]);
   let reason = '';
   if (!settings.enabled) reason = 'The Notetaker is switched off. Ask Tech to switch it on.';
-  else if (!row.enabled) reason = 'The Notetaker is switched off for this console. Ask Tech to switch it on.';
+  // Join now and Schedule follow this flag, in every portal and the app: with no worker answering they stay off, and say why.
+  else if (row.enabled) reason = await workerUnavailableReason();
+  else reason = 'The Notetaker is switched off for this console. Ask Tech to switch it on.';
   return {
-    enabled: on,
+    enabled: on && reason === '',
     reason,
     bot_name: row.bot_name,
     calendar_connected: !!calendar,
@@ -65,6 +69,9 @@ export const notetakerResolvers = {
       return exportMeeting(meeting, await meetingLines(meeting), args.format);
     },
     notetakerAvailability: (_: unknown, args: { source: NotetakerSource }, ctx: Ctx) => availability(ctx, args.source),
+    async notetakerDeliveries(_: unknown, args: { meeting_id: string }, ctx: Ctx) {
+      return (await notetakerDeliveryService.list(requireAuth(ctx), args.meeting_id)).map(toDeliveryView);
+    },
     async notetakerSettings(_: unknown, __: unknown, ctx: Ctx) {
       requireRole(ctx, NOTETAKER_ADMIN_ROLES);
       return settingsView(await notetakerSettingsService.get());
@@ -85,6 +92,8 @@ export const notetakerResolvers = {
     regenerateNotetakerNotes: async (_: unknown, args: Id, ctx: Ctx) => toView(await notetakerService.regenerate(requireAuth(ctx), args.id)),
     updateNotetakerNotes: async (_: unknown, args: Id & { notes: unknown }, ctx: Ctx) => toView(await notetakerService.updateNotes(requireAuth(ctx), args.id, args.notes)),
     reviewNotetakerNotes: async (_: unknown, args: Id & { save_to_crm: boolean }, ctx: Ctx) => toView(await notetakerService.review(requireAuth(ctx), args.id, args.save_to_crm)),
+    retryNotetakerDelivery: async (_: unknown, args: Id, ctx: Ctx) => toDeliveryView(await notetakerDeliveryService.retry(requireAuth(ctx), args.id)),
+    cancelNotetakerDelivery: async (_: unknown, args: Id, ctx: Ctx) => toDeliveryView(await notetakerDeliveryService.cancel(requireAuth(ctx), args.id)),
     deleteNotetakerMeeting: (_: unknown, args: Id, ctx: Ctx) => notetakerService.remove(requireAuth(ctx), args.id),
     connectNotetakerCalendar(_: unknown, args: { source: NotetakerSource }, ctx: Ctx) {
       const user = requireAuth(ctx);

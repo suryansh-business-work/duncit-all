@@ -1,0 +1,187 @@
+{
+  "id": "MKT-037",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "पब्लिशिंग और Pod प्रमोशन"
+  },
+  "order": 10,
+  "language": "hi",
+  "summary": "हाथ से एक Pod promotion बनाना: banner और caption देखने के लिए Preview for a pod, size, look और slides के साथ Make banners, एक slide दोबारा बनाना, फिर समय और accounts चुनकर schedule या अभी promote करना।",
+  "covers": [
+    {
+      "topic": "Manual promotion क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: पहले banner और caption देखें",
+      "start": 13.1,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: किसी खास pod को promote करना",
+      "start": 21.8,
+      "time": "0:21",
+      "seg": "s03"
+    },
+    {
+      "topic": "Pod का preview",
+      "start": 26.9,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Slides और caption",
+      "start": 40.3,
+      "time": "0:40",
+      "seg": "s05"
+    },
+    {
+      "topic": "Make banners, slides, schedule",
+      "start": 67.7,
+      "time": "1:07",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: candidates, preview, banners, schedule",
+      "start": 89.1,
+      "time": "1:29",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 125.17,
+  "title": "Pod promotions: pod preview, banners और schedule",
+  "description": "हाथ से एक Pod promotion बनाना: banner और caption देखने के लिए Preview for a pod, size, look और slides के साथ Make banners, एक slide दोबारा बनाना, फिर समय और accounts चुनकर schedule या अभी promote करना।",
+  "labels": [
+    "Marketing",
+    "pod promotions",
+    "banners",
+    "preview",
+    "schedule"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 12.79,
+      "time": "0:12",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 21.54,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 26.64,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 88.81,
+      "time": "1:28",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 116.07,
+      "time": "1:56",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_pod_promo_candidates",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_preview_pod_promo",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_generate_pod_banners",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_regenerate_pod_banner_slide",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_create_pod_promo",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_schedule_pod_promo",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Preview a promotion for the Saturday pod; do not schedule.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-037.hi.1080p.mp4",
+    "MKT-037.hi.720p.mp4",
+    "MKT-037.hi.480p.mp4",
+    "MKT-037.hi.360p.mp4",
+    "MKT-037.hi.srt",
+    "MKT-037.hi.vtt",
+    "MKT-037.hi.transcript.txt",
+    "MKT-037.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-037.hi.1080p.mp4",
+      "bytes": 18102827
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-037.hi.720p.mp4",
+      "bytes": 8384252
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-037.hi.480p.mp4",
+      "bytes": 4653080
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-037.hi.360p.mp4",
+      "bytes": 2951492
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Promote now and Schedule post to the brand accounts, so they were not pressed on production: the video runs a real Preview for a pod (park Run; it makes slides and an AI caption but schedules nothing) and explains Make banners, slides and scheduling.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T20:37:50.138Z",
+  "playlist_dir": "D-publishing-and-pod-promotions"
+}

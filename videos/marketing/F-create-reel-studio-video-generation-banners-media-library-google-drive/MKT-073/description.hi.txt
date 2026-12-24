@@ -1,0 +1,17 @@
+Banners: pod banner बनाएँ और manage करें
+
+Create › Banners: server द्वारा बनाए pod banners। Table, New banner (upcoming pod चुनें या link paste करें, size, look, headline, button, name और Media Library images) और banner page पर Download, Post to social और Delete।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:21 कौन इस्तेमाल करता है
+0:24 आप क्या कर सकते हैं
+3:34 MCP से कैसे करें
+3:50 समापन
+
+MCP tools: marketing_pod_banners_table (सिर्फ़ पढ़ना), marketing_pod_banner_target (सिर्फ़ पढ़ना), marketing_create_pod_banner (बदलाव), marketing_design_pod_banner (बदलाव), marketing_delete_pod_banner (बदलाव)
+सैंपल प्रॉम्प्ट: "Make a Story banner for the Sunday pod using our logo."
+
+#Duncit #Marketing #banners #podbanner #medialibrary #design

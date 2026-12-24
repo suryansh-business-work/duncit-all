@@ -1,0 +1,95 @@
+WEBVTT
+
+1
+00:00:05.855 --> 00:00:09.968
+Under the score, one line tells you how
+high this lead could go:
+
+2
+00:00:10.005 --> 00:00:13.655
+up to 100 if every pending item is
+verified.
+
+3
+00:00:14.317 --> 00:00:16.355
+That is its potential score.
+
+4
+00:00:17.150 --> 00:00:20.700
+You know exactly what to check next to
+raise a score.
+
+5
+00:00:21.504 --> 00:00:24.967
+Data owners improving weak or half-checked
+leads.
+
+6
+00:00:25.756 --> 00:00:28.269
+In the table, Pending rows are the gap.
+
+7
+00:00:28.931 --> 00:00:34.536
+Here Capacity and Independent Verification
+earned nothing yet, so 13 points are still
+
+8
+00:00:34.556 --> 00:00:35.456
+open.
+
+9
+00:00:36.035 --> 00:00:40.148
+Instagram findings show what the last deep
+verification read.
+
+10
+00:00:40.823 --> 00:00:46.002
+A finding never changes the score by
+itself; you record evidence from it where
+
+11
+00:00:46.022 --> 00:00:46.922
+it fits.
+
+12
+00:00:47.497 --> 00:00:49.360
+This lead has none yet.
+
+13
+00:00:50.154 --> 00:00:54.747
+History lists every change,
+newest first: the score going from 2 to
+
+14
+00:00:54.767 --> 00:00:59.659
+83, and each item moving from Pending to
+Verified with its evidence,
+
+15
+00:00:59.679 --> 00:01:02.617
+its public source link and who recorded
+it.
+
+16
+00:01:03.354 --> 00:01:08.242
+With MCP, ask: what is missing on this
+lead to reach 100?
+
+17
+00:01:08.892 --> 00:01:13.259
+crm_crm_lead_quality_history reads the
+same history, and
+
+18
+00:01:13.279 --> 00:01:18.429
+get_lead_verification_diagnostics tells
+you why automatic checks could not finish.
+
+19
+00:01:20.237 --> 00:01:24.762
+Next, Recalculate, Reverify and Deep
+verification.
+
+20
+00:01:25.437 --> 00:01:26.875
+Thanks for watching.

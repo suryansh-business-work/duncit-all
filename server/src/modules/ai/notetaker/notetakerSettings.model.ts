@@ -1,10 +1,51 @@
 import { Schema, model, type Types } from 'mongoose';
-import { DEFAULT_BOT_NAMES, NOTETAKER_SOURCES, type NotetakerSource } from './notetaker.constants';
+import {
+  DEFAULT_BOT_NAMES,
+  MOM_SECTIONS,
+  NOTETAKER_SOURCES,
+  type DeliveryChannel,
+  type DeliveryContent,
+  type DeliverySchedule,
+  type DeliveryTrigger,
+  type MomSection,
+  type NotetakerSource,
+  NOTES_LANGUAGES,
+} from './notetaker.constants';
+
+export type NotesLanguage = (typeof NOTES_LANGUAGES)[number];
+
+/** One standing instruction: send this much of a meeting's notes to these people, on this channel, at this moment. */
+export interface NotetakerDeliveryRule {
+  id: string;
+  label: string;
+  enabled: boolean;
+  channel: DeliveryChannel;
+  content: DeliveryContent;
+  /** Email addresses, Slack channels (id or #name) or WhatsApp numbers (country code, digits only), by channel. */
+  targets: string[];
+  /** Email only: the person who owns the meeting is a recipient too. */
+  include_owner: boolean;
+  trigger: DeliveryTrigger;
+  schedule: DeliverySchedule;
+  delay_minutes: number;
+  /** HH:mm in the app's time zone, for schedule AT_TIME. */
+  at_time: string;
+  /** WhatsApp only: the approved template (campaign) from the Communications portal. */
+  whatsapp_campaign: string;
+}
 
 export interface NotetakerSourceSetting {
   source: NotetakerSource;
   enabled: boolean;
   bot_name: string;
+  /** What this console's meetings are spoken in; blank follows the engine default. */
+  language: string;
+  notes_language: NotesLanguage;
+  /** What the bot says in the call's chat; blank follows the engine message. */
+  consent_message: string;
+  /** The sections its minutes of meeting hold. */
+  mom_sections: MomSection[];
+  deliveries: NotetakerDeliveryRule[];
 }
 
 export interface NotetakerSettingsValues {
@@ -30,7 +71,16 @@ export interface NotetakerSettingsValues {
  */
 export const NOTETAKER_DEFAULTS: NotetakerSettingsValues = {
   enabled: false,
-  sources: NOTETAKER_SOURCES.map((source) => ({ source, enabled: true, bot_name: DEFAULT_BOT_NAMES[source] })),
+  sources: NOTETAKER_SOURCES.map((source) => ({
+    source,
+    enabled: true,
+    bot_name: DEFAULT_BOT_NAMES[source],
+    language: '',
+    notes_language: 'same',
+    consent_message: '',
+    mom_sections: [...MOM_SECTIONS],
+    deliveries: [],
+  })),
   max_concurrent: 1,
   max_minutes: 120,
   segment_seconds: 300,

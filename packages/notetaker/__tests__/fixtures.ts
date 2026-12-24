@@ -1,4 +1,4 @@
-import type { NotetakerAvailability, NotetakerHealth, NotetakerMeetingDetail, NotetakerMeetingRow, NotetakerSettings } from '../src/operations';
+import type { NotetakerAvailability, NotetakerDeliveryRow, NotetakerHealth, NotetakerMeetingDetail, NotetakerMeetingRow, NotetakerSettings } from '../src/operations';
 
 /** A finished CRM meeting about a venue lead, with notes ready and not yet reviewed. */
 export const detail = (over: Partial<NotetakerMeetingDetail> = {}): NotetakerMeetingDetail => ({
@@ -89,13 +89,64 @@ export const health = (over: Partial<NotetakerHealth> = {}): NotetakerHealth => 
   ...over,
 });
 
+type SourceSetting = NotetakerSettings['sources'][number];
+type DeliveryRule = SourceSetting['deliveries'][number];
+
+/** A send rule: the full minutes by email to one address, once the owner reviewed them. */
+export const rule = (over: Partial<DeliveryRule> = {}): DeliveryRule => ({
+  id: 'rule-1',
+  label: 'Sales team email',
+  enabled: true,
+  channel: 'EMAIL',
+  content: 'MOM',
+  targets: ['sales@duncit.com'],
+  include_owner: true,
+  trigger: 'AFTER_REVIEW',
+  schedule: 'NOW',
+  delay_minutes: 30,
+  at_time: '18:00',
+  whatsapp_campaign: '',
+  ...over,
+});
+
+export const ALL_SECTIONS = ['summary', 'action_items', 'decisions', 'blockers', 'requirements', 'objections', 'commitments', 'follow_ups', 'completed_work', 'outputs'];
+
+const sourceSetting = (source: SourceSetting['source'], bot_name: string, enabled = true, over: Partial<SourceSetting> = {}): SourceSetting => ({
+  source,
+  enabled,
+  bot_name,
+  language: '',
+  notes_language: 'same',
+  consent_message: '',
+  mom_sections: ALL_SECTIONS,
+  deliveries: [],
+  ...over,
+});
+
+/** One message of a rule for one recipient. */
+export const delivery = (over: Partial<NotetakerDeliveryRow> = {}): NotetakerDeliveryRow => ({
+  id: 'd1',
+  meeting_id: 'm1',
+  rule_id: 'rule-1',
+  rule_label: 'Sales team email',
+  channel: 'EMAIL',
+  content: 'MOM',
+  target: 'sales@duncit.com',
+  run_at: '2026-12-22T10:00:00.000Z',
+  status: 'SENT',
+  attempts: 1,
+  error: '',
+  sent_at: '2026-12-22T10:00:05.000Z',
+  ...over,
+});
+
 export const settings = (over: Partial<NotetakerSettings> = {}): NotetakerSettings => ({
   enabled: true,
   sources: [
-    { source: 'AI', enabled: true, bot_name: 'Duncit AI Note Taker' },
-    { source: 'CRM', enabled: true, bot_name: 'Duncit CRM Note Taker' },
-    { source: 'ONBOARDING', enabled: false, bot_name: 'Duncit Onboarding Note Taker' },
-    { source: 'EMPLOYEE', enabled: true, bot_name: 'Duncit Employee Note Taker' },
+    sourceSetting('AI', 'Duncit AI Note Taker'),
+    sourceSetting('CRM', 'Duncit CRM Note Taker', true, { language: 'hi', notes_language: 'hinglish', consent_message: 'Recorded by Duncit CRM.', mom_sections: ['summary', 'action_items'], deliveries: [rule()] }),
+    sourceSetting('ONBOARDING', 'Duncit Onboarding Note Taker', false),
+    sourceSetting('EMPLOYEE', 'Duncit Employee Note Taker'),
   ],
   max_concurrent: 2,
   max_minutes: 90,

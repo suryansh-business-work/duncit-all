@@ -1,0 +1,171 @@
+{
+  "id": "FIN-056",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "K",
+    "name": "खर्चे"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "Pod Expenses दर्ज करता है कि हर pod चलाने में Duncit क्या ख़र्च करता है, और बिना बिल वाले pods खोजने में मदद करता है। इस वीडियो में चार KPI कार्ड, टैब All pods, With expenses और Bill missing, और pods टेबल समझाई गई है। Production पर अभी किसी pod का कोई expense दर्ज नहीं है, इसलिए आँकड़े शून्य हैं। कुछ जोड़ा नहीं गया।",
+  "covers": [
+    {
+      "topic": "हर pod पर Duncit का ख़र्च",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "बिल क्यों ज़रूरी हैं",
+      "start": 17.1,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance टीम",
+      "start": 28.2,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "KPI, टैब और pods टेबल",
+      "start": 36.4,
+      "time": "0:36",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_pod_expense_pods_table",
+      "start": 84.7,
+      "time": "1:24",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 116.53,
+  "title": "Pod Expenses और missing bills",
+  "description": "Pod Expenses दर्ज करता है कि हर pod चलाने में Duncit क्या ख़र्च करता है, और बिना बिल वाले pods खोजने में मदद करता है। इस वीडियो में चार KPI कार्ड, टैब All pods, With expenses और Bill missing, और pods टेबल समझाई गई है। Production पर अभी किसी pod का कोई expense दर्ज नहीं है, इसलिए आँकड़े शून्य हैं। कुछ जोड़ा नहीं गया।",
+  "labels": [
+    "Finance",
+    "pod expenses",
+    "missing bills",
+    "pod profit",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.82,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 27.92,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 36.08,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 84.41,
+      "time": "1:24",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 109.36,
+      "time": "1:49",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_pod_expense_pods_table",
+      "mode": "R"
+    },
+    {
+      "name": "finance_pod_expense_summary",
+      "mode": "R"
+    },
+    {
+      "name": "finance_pod_expenses_table",
+      "mode": "R"
+    },
+    {
+      "name": "finance_create_pod_expense",
+      "mode": "W"
+    },
+    {
+      "name": "finance_delete_pod_expense",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "List completed pods that have no expense bill recorded.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-056.hi.1080p.mp4",
+    "FIN-056.hi.720p.mp4",
+    "FIN-056.hi.480p.mp4",
+    "FIN-056.hi.360p.mp4",
+    "FIN-056.hi.srt",
+    "FIN-056.hi.vtt",
+    "FIN-056.hi.transcript.txt",
+    "FIN-056.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-056.hi.1080p.mp4",
+      "bytes": 13523287
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-056.hi.720p.mp4",
+      "bytes": 6578544
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-056.hi.480p.mp4",
+      "bytes": 3786099
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-056.hi.360p.mp4",
+      "bytes": 2465815
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "No pod has an expense entry on production, so the entry drawer, adding, editing and deleting an entry are explained by voice and not shown. Record on staging with test entries if they must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T19:39:03.740Z",
+  "playlist_dir": "K-expenses"
+}

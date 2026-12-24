@@ -1,0 +1,17 @@
+Expense Dashboard and filters
+
+The Expense Dashboard summarises all company expenses: total spend, what is still owed to the people who paid, this month against last month, the compensation states, and breakdowns by category, related entity and compensation method. Seven filters drive every tile together.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:24 Who uses it
+0:31 What you can do
+1:18 Do it with MCP
+1:37 Outro
+
+MCP tools: finance_expense_dashboard (read-only), finance_expense_summary (read-only)
+Sample prompt: "Summarise expenses this month by category and how much compensation is still owed."
+
+#Duncit #Finance #expenses #dashboard #filters #compensation #MCP

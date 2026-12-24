@@ -1,0 +1,63 @@
+{
+  "id": "CRM-069",
+  "lang": "hi",
+  "duration": 90.25,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.22,
+      "text": "Leads Dashboard CRM की हर लीड एक नज़र में दिखाता है: कितनी हैं, कहाँ से आईं, कहाँ खड़ी हैं और उन पर कौन काम करता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.88,
+      "end": 19.68,
+      "text": "मैनेजर हर पाइपलाइन की हालत एक नज़र में देखते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.34,
+      "end": 25.59,
+      "text": "मैनेजर, जो हर सुबह open, won, lost और overdue देखते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.25,
+      "end": 33.93,
+      "text": "टैब एक लीड टाइप चुनते हैं, या सभी एक साथ। यहाँ सिर्फ़ venue leads, फिर वापस सभी।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 37.16,
+      "end": 48.29,
+      "text": "बनने की तारीख़, लीड source, शहर, किसे सौंपी गई और priority से फ़िल्टर कीजिए, फिर Apply। Clear filters सब कुछ वापस दिखाता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 55.38,
+      "end": 73.45,
+      "text": "टाइल: total leads हर टाइप और WhatsApp लीड को जोड़ता है। फिर open, won, lost, conversion और win rate, औसत quality score, qualified, unassigned, high priority और overdue follow-ups। Refresh नंबर दोबारा लाता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 74.11,
+      "end": 82.47,
+      "text": "MCP में crm_crm_leads_dashboard वही नंबर, उन्हीं फ़िल्टर के लिए, देता है। यह सिर्फ़ पढ़ता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 84.13,
+      "end": 89.35,
+      "text": "अगले वीडियो में डैशबोर्ड के चार्ट और टेबल। धन्यवाद।"
+    }
+  ]
+}

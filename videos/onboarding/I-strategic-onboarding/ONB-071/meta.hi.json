@@ -1,0 +1,161 @@
+{
+  "id": "ONB-071",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "I",
+    "name": "स्ट्रैटेजिक ऑनबोर्डिंग"
+  },
+  "order": 5,
+  "language": "hi",
+  "summary": "Match का contact drawer उसका phone, उसका source, address, Instagram link और CRM status दिखाता है, CRM lead और directions खोलने वाले buttons के साथ।",
+  "covers": [
+    {
+      "topic": "The contact drawer",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: every read is audited",
+      "start": 32.8,
+      "time": "0:32",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 39,
+      "time": "0:38",
+      "seg": "s03"
+    },
+    {
+      "topic": "Phone, address, Instagram and links",
+      "start": 42.6,
+      "time": "0:42",
+      "seg": "s04"
+    },
+    {
+      "topic": "Messages and the audit log",
+      "start": 62.3,
+      "time": "1:02",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: onboarding_strategic_nearby_contact",
+      "start": 77.4,
+      "time": "1:17",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 96.17,
+  "title": "कॉन्टैक्ट ड्रॉअर",
+  "description": "Match का contact drawer उसका phone, उसका source, address, Instagram link और CRM status दिखाता है, CRM lead और directions खोलने वाले buttons के साथ।",
+  "labels": [
+    "Onboarding",
+    "Strategic Onboarding",
+    "contact",
+    "audit log",
+    "CRM"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 32.48,
+      "time": "0:32",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 38.67,
+      "time": "0:38",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 42.34,
+      "time": "0:42",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 77.14,
+      "time": "1:17",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 91.28,
+      "time": "1:31",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_strategic_nearby_contact",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show the website and CRM status of match MATCH-DEMO-1. Do not show the phone number.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-071.hi.1080p.mp4",
+    "ONB-071.hi.720p.mp4",
+    "ONB-071.hi.480p.mp4",
+    "ONB-071.hi.360p.mp4",
+    "ONB-071.hi.srt",
+    "ONB-071.hi.vtt",
+    "ONB-071.hi.transcript.txt",
+    "ONB-071.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-071.hi.1080p.mp4",
+      "bytes": 20455146
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-071.hi.720p.mp4",
+      "bytes": 8493612
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-071.hi.480p.mp4",
+      "bytes": 4250221
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-071.hi.360p.mp4",
+      "bytes": 2620561
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T02:18:35.559Z",
+  "playlist_dir": "I-strategic-onboarding",
+  "needs_decision": "Nothing was copied, called or messaged: the contact drawer was only opened once for a public business listing, which writes an audit entry."
+}

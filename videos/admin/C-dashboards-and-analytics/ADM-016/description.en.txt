@@ -1,0 +1,17 @@
+Real-Time Dashboard: TV mode and the shared page
+
+A one-screen board for a TV, and the page a share link opens. You see the Open in new tab button, which opens TV mode, and the full-screen board, then the link list with its views and expiry. The public shared page is described, not opened, so no real link is used.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:22 Who uses it
+0:26 What you can do
+0:59 Do it with MCP
+1:18 Outro
+
+MCP tools: analytics_live_dashboard_links (read-only)
+Sample prompt: "Which live dashboard links are active, and how many views has each had?"
+
+#Duncit #Admin #RealTimeDashboard #TVmode #sharedpage

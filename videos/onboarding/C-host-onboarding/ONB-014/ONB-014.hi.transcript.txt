@@ -1,0 +1,21 @@
+होस्ट रिव्यू (2): पेआउट, हिस्ट्री, फोटो और पुलिस वेरिफिकेशन
+ONB-014 · HI
+
+[0:05] यह क्या है
+Review dialog के दूसरे हिस्से में payout details, bank check, review history, passport photo और police verification हैं।
+
+[0:17] यह क्यों है
+पैसा सिर्फ़ verified account में और सही कागज़ात वाले host को जाना चाहिए।
+
+[0:23] किस काम आता है
+Onboarding managers और Finance staff जो payout की तैयारी जाँचते हैं।
+
+[0:29] आप क्या कर सकते हैं
+Payout block में account holder, account number, IFSC, UPI id और bank check का नतीजा दिखता है। Bank check एक रुपये का test transfer है, और मैं उसे यहाँ शुरू नहीं करता।
+Review history में हर पिछला फ़ैसला और note लिखा होता है। और नीचे, passport photo और police verification document क्लिक करने पर viewer में खुलते हैं।
+
+[0:54] MCP से कैसे करें
+पूछिए कि host का bank check pass हुआ या नहीं और police verification upload है या नहीं। असिस्टेंट host को hosts host से और check को finance record bank check से पढ़ता है। दोनों सिर्फ़ पढ़ते हैं। नया bank check पैसे भेजता है, इसलिए इस demo में नहीं है।
+
+[1:15] समापन
+देखने के लिए धन्यवाद।

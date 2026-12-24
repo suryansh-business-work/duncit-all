@@ -48,12 +48,12 @@
     },
     {
       "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
-      "start": 70.5,
-      "time": "1:10",
+      "start": 67.4,
+      "time": "1:07",
       "seg": "s07"
     }
   ],
-  "duration_seconds": 88.47,
+  "duration_seconds": 85.37,
   "title": "Verification 1: identity, address, e-mail, phone",
   "description": "Verification पेज के पहले cards: Identity document upload, Address, Email, Phone और WhatsApp codes, status chips और payouts से पहले admin approval क्यों ज़रूरी है।",
   "labels": [
@@ -85,18 +85,18 @@
       "title": "कौन इस्तेमाल करता है"
     },
     {
-      "start": 34.85,
+      "start": 34.86,
       "time": "0:34",
       "title": "आप क्या कर सकते हैं"
     },
     {
-      "start": 70.25,
-      "time": "1:10",
+      "start": 67.13,
+      "time": "1:07",
       "title": "MCP से कैसे करें"
     },
     {
-      "start": 83.57,
-      "time": "1:23",
+      "start": 80.45,
+      "time": "1:20",
       "title": "समापन"
     }
   ],
@@ -122,25 +122,25 @@
       "label": "1080p",
       "height": 1080,
       "file": "PAR-014.hi.1080p.mp4",
-      "bytes": 12275849
+      "bytes": 12403219
     },
     {
       "label": "720p",
       "height": 720,
       "file": "PAR-014.hi.720p.mp4",
-      "bytes": 5592623
+      "bytes": 5600456
     },
     {
       "label": "480p",
       "height": 480,
       "file": "PAR-014.hi.480p.mp4",
-      "bytes": 3174063
+      "bytes": 3175719
     },
     {
       "label": "360p",
       "height": 360,
       "file": "PAR-014.hi.360p.mp4",
-      "bytes": 2047363
+      "bytes": 2033252
     }
   ],
   "fps": 30,
@@ -156,6 +156,6 @@
     "ok": true,
     "errors": []
   },
-  "generated_at": "2026-12-23T15:11:29.298Z",
+  "generated_at": "2026-12-23T23:21:11.399Z",
   "playlist_dir": "B-shared-account-wallet-gigs-and-help"
 }

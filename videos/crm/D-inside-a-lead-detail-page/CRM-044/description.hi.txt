@@ -1,0 +1,17 @@
+लीड पर नियरबाय टैब
+
+लीड के पास Duncit के पहले से मौजूद hosts, venues, creators और communities। पैनल खोला गया; कोई खोज नहीं चलाई और कुछ जोड़ा नहीं गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:21 यह क्यों है
+0:27 कौन इस्तेमाल करता है
+0:32 आप क्या कर सकते हैं
+0:50 MCP से कैसे करें
+1:05 समापन
+
+MCP tools: onboarding_strategic_nearby_for_lead (सिर्फ़ पढ़ना), onboarding_strategic_nearby_matches_table (सिर्फ़ पढ़ना), onboarding_find_strategic_nearby (बदलाव)
+सैंपल प्रॉम्प्ट: "Who does Duncit already have within 2 km of this venue lead?"
+
+#Duncit #CRM #Nearby #map #shortlists #MCP

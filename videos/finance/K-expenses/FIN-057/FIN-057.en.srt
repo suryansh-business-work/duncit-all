@@ -1,0 +1,121 @@
+1
+00:00:05,846 --> 00:00:07,971
+This is Employee Expenses.
+
+2
+00:00:08,634 --> 00:00:12,401
+It lists the claims that employees paid
+out of their own pocket,
+
+3
+00:00:12,421 --> 00:00:14,759
+and asks finance for a decision.
+
+4
+00:00:15,421 --> 00:00:18,659
+An approved claim is money Duncit owes the
+person.
+
+5
+00:00:19,464 --> 00:00:21,052
+Why does it exist?
+
+6
+00:00:21,714 --> 00:00:26,269
+Before Duncit pays a colleague back,
+a second person checks the amount,
+
+7
+00:00:26,289 --> 00:00:27,864
+the bill and the reason.
+
+8
+00:00:28,659 --> 00:00:30,759
+Finance managers decide.
+
+9
+00:00:31,397 --> 00:00:33,484
+Analysts can read the claims.
+
+10
+00:00:34,286 --> 00:00:38,403
+The four cards show the amount Awaiting
+your decision, Approved,
+
+11
+00:00:38,424 --> 00:00:42,774
+Rejected, and Claimed all time across how
+many employees.
+
+12
+00:00:43,436 --> 00:00:47,491
+The tabs are Awaiting review,
+which opens first, Approved,
+
+13
+00:00:47,511 --> 00:00:49,473
+Rejected and All claims.
+
+14
+00:00:50,136 --> 00:00:54,228
+The columns are the Employee,
+the Status, what it was Spent on,
+
+15
+00:00:54,248 --> 00:00:57,161
+the Amount, the Bill, and the Spend date.
+
+16
+00:00:57,836 --> 00:01:02,211
+Click a claim, and a review dialog opens
+with its details and the bill.
+
+17
+00:01:02,873 --> 00:01:07,628
+Approve and Reject appear only for a
+pending claim, and a note is required to
+
+18
+00:01:07,648 --> 00:01:10,149
+reject, so the employee knows why.
+
+19
+00:01:10,824 --> 00:01:14,149
+Today there are no claims,
+and the screen says so.
+
+20
+00:01:14,925 --> 00:01:20,318
+The MCP way: ask Claude to list pending
+claims over five thousand rupees,
+
+21
+00:01:20,337 --> 00:01:22,762
+and to approve none until you say so.
+
+22
+00:01:23,413 --> 00:01:26,742
+It reads with
+employee_employee_expenses_table and the
+
+23
+00:01:26,762 --> 00:01:27,850
+summary tool.
+
+24
+00:01:28,512 --> 00:01:30,337
+The decision,
+employee_review_employee_expense,
+
+25
+00:01:31,788 --> 00:01:33,075
+needs your yes.
+
+26
+00:01:34,886 --> 00:01:39,136
+Next, Expense Settings:
+the options for every list.
+
+27
+00:01:39,799 --> 00:01:41,236
+Thanks for watching.

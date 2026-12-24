@@ -1,0 +1,22 @@
+Google Drive: browse, search और share
+MKT-076 · HI
+
+[0:05] यह क्या है
+Google Drive आपकी Drive को portal में लाता है: उन files को browse, search और share करें जिनसे आपके reels और Media Library बनते हैं।
+
+[0:16] यह क्यों है
+क्यों? Raw footage पहले से Drive पर है, इसलिए फिर से download और upload नहीं करना पड़ता।
+
+[0:24] कौन इस्तेमाल करता है
+Managers और editors इसे पढ़ते हैं; share करना managers का काम है।
+
+[0:29] आप क्या कर सकते हैं
+ऊपर का note बताता है कि Drive किस account से पढ़ा जाता है। यहाँ service account है, जो सिर्फ़ उसके साथ share की गई चीज़ें देखता है; पूरी Drive के लिए Google account connect करें।
+Look in से My Drive या shared drive चुनें। नाम से search करें, और kind से filter करें: video, picture, sound, PDF, document या folder।
+Table में name, kind, size और owner हैं। हर file download, किसी के साथ share, या Media Library में import की जा सकती है। इस account के साथ अभी कुछ share नहीं है, इसलिए table खाली है।
+
+[1:12] MCP से कैसे करें
+MCP से पूछिए: हमारी Drive में Diwali videos ढूँढो। marketing_google_drive_search इसे पढ़ता है। File share करने पर confirm माँगा जाता है, और import files को Media Library में डालता है।
+
+[1:28] समापन
+अगले वीडियो में Google Drive accounts: connect, default, service account। धन्यवाद।

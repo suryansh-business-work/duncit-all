@@ -1,0 +1,95 @@
+WEBVTT
+
+1
+00:00:05.852 --> 00:00:10.015
+Three more tabs: Message log,
+List updates and Settings.
+
+2
+00:00:10.809 --> 00:00:11.709
+Why?
+
+3
+00:00:12.184 --> 00:00:16.134
+To prove what was sent and to whom,
+and to keep within the limits.
+
+4
+00:00:17.388 --> 00:00:18.976
+Managers check them.
+
+5
+00:00:19.771 --> 00:00:24.388
+The Message log shows every message to a
+follower: queued, sending,
+
+6
+00:00:24.408 --> 00:00:28.708
+sent, failed or skipped,
+with why, who sent it and when.
+
+7
+00:00:29.371 --> 00:00:34.451
+List updates shows each read of a list:
+started, network, account,
+
+8
+00:00:34.471 --> 00:00:38.538
+whether it was the whole list or part,
+new, returned and left,
+
+9
+00:00:38.558 --> 00:00:41.459
+and who ran it, by hand or the schedule.
+
+10
+00:00:42.256 --> 00:00:47.661
+Settings decide whether lists update by
+themselves, whether to ask Instagram about
+
+11
+00:00:47.681 --> 00:00:51.086
+people who wrote to us,
+whether to read X followers,
+
+12
+00:00:51.106 --> 00:00:55.486
+which costs money, whether several people
+can be messaged at once,
+
+13
+00:00:55.506 --> 00:00:57.381
+the hours, and the limits.
+
+14
+00:00:58.031 --> 00:00:59.631
+We do not save here.
+
+15
+00:01:00.428 --> 00:01:05.128
+With MCP, ask for the last list updates
+and the follower settings.
+
+16
+00:01:05.791 --> 00:01:07.678
+The assistant reads
+marketing_social_follower_messages_table,
+
+17
+00:01:09.678 --> 00:01:13.116
+marketing_social_follower_reads_table and
+marketing_social_follower_settings.
+
+18
+00:01:15.391 --> 00:01:19.491
+marketing_update_social_follower_settings
+asks you to confirm.
+
+19
+00:01:21.290 --> 00:01:26.828
+Next, DM Automation 1: the AI auto-reply
+switches and caps.
+
+20
+00:01:27.490 --> 00:01:28.928
+Thanks for watching.

@@ -1,0 +1,17 @@
+डैशबोर्ड: स्टेटस कार्ड, ट्रेंड चार्ट और विजेट लेआउट
+
+Dashboard का निचला हिस्सा: Hosts, Venues और Brands की status के हिसाब से cards, छह महीने का onboarding trend, और widgets को कैसे हिलाएँ और resize करें। आप वह prompt भी देखेंगे जो यही breakdown पढ़ता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:25 किस काम आता है
+0:29 आप क्या कर सकते हैं
+0:57 MCP से कैसे करें
+1:14 समापन
+
+MCP tools: hosts_hosts_table (सिर्फ़ पढ़ना), venues_venues_table (सिर्फ़ पढ़ना), partner_brand_ecomm_brands_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show hosts and venues by status (draft, submitted, approved, rejected) and which month had the most new hosts."
+
+#Duncit #Onboarding #dashboard #status #trendchart #widgets

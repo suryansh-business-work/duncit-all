@@ -1,0 +1,17 @@
+Pod Profit Calculator: multiple pods, saved comparisons और reports
+
+Multiple pods टैब कई pods की साथ-साथ तुलना करता है और तुलना को पूरी finance टीम के लिए सेव करता है। इस वीडियो में सेव की गई तुलनाओं की टेबल दिखाई गई है, एक को खोलकर उसके pod कार्ड, grand total और चार्ट दिखाए गए हैं, और report actions समझाए गए हैं: Download PDF, Email report, Save और Delete। कुछ सेव, ईमेल या डिलीट नहीं हुआ।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:30 कौन इस्तेमाल करता है
+0:34 आप क्या कर सकते हैं
+1:36 MCP से कैसे करें
+2:06 समापन
+
+MCP tools: finance_pod_calculators (सिर्फ़ पढ़ना), finance_pod_calculator (सिर्फ़ पढ़ना), finance_create_pod_calculator (बदलाव), finance_delete_pod_calculator (बदलाव), finance_email_pod_calculator (बदलाव)
+सैंपल प्रॉम्प्ट: "Show my saved pod comparisons and the pricing of each pod."
+
+#Duncit #Finance #calculator #multiplepods #savedcomparisons #reports #MCP

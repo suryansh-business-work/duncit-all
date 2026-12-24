@@ -1,0 +1,17 @@
+Rentals बोर्ड और बुकिंग डिटेल ड्रॉअर
+
+Rented Items हर उस चीज़ की लिस्ट है जो मेहमानों ने pod के लिए किराये पर ली: क्या चुकाया गया, किराया कैसे बंद हुआ, मेहमान का क्या बकाया है और venue क्या कमाता है। इस वीडियो में कॉलम और डिटेल ड्रॉअर के सेक्शन समझाए गए हैं: rental, किसने किराये पर लिया, pod, कहाँ लौटाना है, पैसा, refund, payment और activity।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:32 कौन इस्तेमाल करता है
+0:38 आप क्या कर सकते हैं
+1:39 MCP से कैसे करें
+1:56 समापन
+
+MCP tools: venues_rental_bookings_table (सिर्फ़ पढ़ना), venues_rental_booking_detail (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show rental bookings with an outstanding refund."
+
+#Duncit #Finance #rentals #renteditems #bookingdetail #refundstatus #MCP

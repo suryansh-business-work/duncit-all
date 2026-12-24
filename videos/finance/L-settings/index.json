@@ -592,6 +592,206 @@
      "360p"
     ]
    }
+  },
+  {
+   "id": "FIN-062",
+   "playlist": "L",
+   "order": 4,
+   "path": "L-settings/FIN-062",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Slack alerts: one channel per money event",
+    "hi": "Slack alerts: हर मनी इवेंट का एक चैनल"
+   },
+   "duration_seconds": {
+    "en": 116.33,
+    "hi": 122.2
+   },
+   "summary": {
+    "en": "Slack alerts routes each Finance event to a Slack channel: withdrawals, failed payouts, payroll, refunds, payment claims, failed bookings, backout refunds and expense claims. This video explains the thirteen events, the channel picker, Send test, and what Off does. Nothing was saved and no test message was sent.",
+    "hi": "Slack alerts हर Finance इवेंट को एक Slack चैनल पर भेजता है: withdrawals, फ़ेल पेआउट, payroll, refunds, payment claims, फ़ेल बुकिंग, backout refunds और expense claims। इस वीडियो में तेरह इवेंट, चैनल चुनना, Send test और Off का मतलब समझाया गया है। कुछ सेव नहीं किया गया और कोई टेस्ट मैसेज नहीं भेजा गया।"
+   },
+   "tags": [
+    "Finance",
+    "Slack",
+    "alerts",
+    "notifications",
+    "settings",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "communications_slack_alert_settings",
+     "mode": "R"
+    },
+    {
+     "name": "communications_update_slack_alert_routes",
+     "mode": "W"
+    },
+    {
+     "name": "communications_send_slack_alert_test",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.57,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.54,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 35.99,
+      "time": "0:35",
+      "title": "What you can do"
+     },
+     {
+      "start": 88.59,
+      "time": "1:28",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 109.35,
+      "time": "1:49",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.77,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29.46,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.3,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 92.86,
+      "time": "1:32",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 115.38,
+      "time": "1:55",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Finance events to Slack",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why route events",
+      "start": 16.9,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who can edit",
+      "start": 27.8,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Thirteen events, channel and test",
+      "start": 36.3,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: communications_slack_alert_settings",
+      "start": 88.9,
+      "time": "1:28",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Finance इवेंट से Slack",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "इवेंट रूट क्यों करें",
+      "start": 19.1,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन बदल सकता है",
+      "start": 29.8,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "तेरह इवेंट, चैनल और टेस्ट",
+      "start": 38.6,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: communications_slack_alert_settings",
+      "start": 93.2,
+      "time": "1:33",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
   }
  ],
  "topics": [
@@ -890,6 +1090,106 @@
    "language": "hi",
    "video": "FIN-061",
    "title": "Food Menu Defaults: वेन्यू फ़ूड पर GST",
+   "start": 93.2,
+   "time": "1:33",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Finance events to Slack",
+   "language": "en",
+   "video": "FIN-062",
+   "title": "Slack alerts: one channel per money event",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Why route events",
+   "language": "en",
+   "video": "FIN-062",
+   "title": "Slack alerts: one channel per money event",
+   "start": 16.9,
+   "time": "0:16",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Who can edit",
+   "language": "en",
+   "video": "FIN-062",
+   "title": "Slack alerts: one channel per money event",
+   "start": 27.8,
+   "time": "0:27",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Thirteen events, channel and test",
+   "language": "en",
+   "video": "FIN-062",
+   "title": "Slack alerts: one channel per money event",
+   "start": 36.3,
+   "time": "0:36",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "MCP: communications_slack_alert_settings",
+   "language": "en",
+   "video": "FIN-062",
+   "title": "Slack alerts: one channel per money event",
+   "start": 88.9,
+   "time": "1:28",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Finance इवेंट से Slack",
+   "language": "hi",
+   "video": "FIN-062",
+   "title": "Slack alerts: हर मनी इवेंट का एक चैनल",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "इवेंट रूट क्यों करें",
+   "language": "hi",
+   "video": "FIN-062",
+   "title": "Slack alerts: हर मनी इवेंट का एक चैनल",
+   "start": 19.1,
+   "time": "0:19",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "कौन बदल सकता है",
+   "language": "hi",
+   "video": "FIN-062",
+   "title": "Slack alerts: हर मनी इवेंट का एक चैनल",
+   "start": 29.8,
+   "time": "0:29",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "तेरह इवेंट, चैनल और टेस्ट",
+   "language": "hi",
+   "video": "FIN-062",
+   "title": "Slack alerts: हर मनी इवेंट का एक चैनल",
+   "start": 38.6,
+   "time": "0:38",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "MCP: communications_slack_alert_settings",
+   "language": "hi",
+   "video": "FIN-062",
+   "title": "Slack alerts: हर मनी इवेंट का एक चैनल",
    "start": 93.2,
    "time": "1:33",
    "playlist": "L",

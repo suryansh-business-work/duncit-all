@@ -1,0 +1,17 @@
+Category dialog: media, gift card art and gallery
+
+The pictures that belong to a category. You see the gift card front and back images and the gallery box with one link per line (an example is typed, then the dialog is cancelled).
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:19 Who uses it
+0:22 What you can do
+0:48 Do it with MCP
+1:03 Outro
+
+MCP tools: pods_categories (read-only), pods_update_category (writes)
+Sample prompt: "Set the gift card front image of 'Pottery' to this link."
+
+#Duncit #Admin #categories #dialog #media #giftcard

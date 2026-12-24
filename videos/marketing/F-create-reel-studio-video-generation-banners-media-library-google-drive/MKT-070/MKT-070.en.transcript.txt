@@ -1,0 +1,21 @@
+Clips: draft vs final, queue, pick a take
+MKT-070 · EN
+
+[0:05] What it is
+Clips is the rendering step: each planned scene becomes a short clip.
+
+[0:10] Why it exists
+Why? Draft clips are quick and rough; you render Final only for the scenes you like, which saves hours.
+
+[0:19] Who uses it
+You come here after the plan.
+
+[0:21] What you can do
+Choose Draft or Final and the model, then generate all scenes or one. Each clip shows live progress and its place in the queue. Pick the take you like with Use this clip, download it, or cancel and retry.
+Rendering needs the bridge running on the paired computer. Here it is not, so generating is locked, and no clip is shown.
+
+[0:46] Do it with MCP
+With MCP, ask how long the draft clips will take: marketing_video_gen_estimate reads it. marketing_generate_video_gen_clips asks you to confirm, marketing_video_gen_jobs shows the queue, and cancelling asks again.
+
+[1:04] Outro
+Next, Edit and Final video: build the edit and export. Thanks for watching.

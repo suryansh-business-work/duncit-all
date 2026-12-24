@@ -1,0 +1,17 @@
+Record evidence with a source link
+
+How a person verifies a quality item: open Record evidence on the item, choose Verified, Not met or Clear decision, write what proves it, add the public source link and a note, then save. Saving rescores the lead.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:21 Who uses it
+0:26 What you can do
+1:25 Do it with MCP
+1:45 Outro
+
+MCP tools: verify_lead_evidence (writes), crm_record_crm_lead_evidence (writes)
+Sample prompt: "Record evidence that this venue seats 120 people, link: <public url>."
+
+#Duncit #CRM #leadquality #evidence #verification #sourcelink #MCP

@@ -1,0 +1,70 @@
+{
+  "id": "MKT-073",
+  "lang": "en",
+  "duration": 233.51,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.34,
+      "text": "Banners are pod artwork drawn by the server, from a Duncit style or a layout designed by an AI chat."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.99,
+      "end": 19.83,
+      "text": "Why? Every pod gets on-brand artwork in a minute, without a designer."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.5,
+      "end": 22.9,
+      "text": "It is for whoever promotes pods."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.56,
+      "end": 32.9,
+      "text": "The table lists each banner with its pod, size, what it was designed with and who made it. Search and filter by size or design."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 33.55,
+      "end": 56.64,
+      "text": "New banner: find the pod among the upcoming ones, or paste a link to its page. We pick the first upcoming pod. Choose the size, such as Portrait for feed posts, and the look; automatic picks it from the pod's category. A headline and button text are optional, and we name it Demo banner for the tutorial video."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 61.88,
+      "end": 80.77,
+      "text": "Your images come from the Media Library: a background, a photo, a sticker and up to three logos. Every slot is optional; an empty photo uses the pod's own. We leave them empty and press Make banner: the server draws it and opens the new banner's page."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 195.55,
+      "end": 209.64,
+      "text": "A banner's page shows the pod, size, images used, its tracking link and who made it, with Download, Post to social and Delete. One designed by an AI chat is changed by asking the chat."
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 210.3,
+      "end": 224.49,
+      "text": "With MCP, say: make a Story banner for the Sunday pod using our logo. marketing_pod_banner_target finds the pod and marketing_create_pod_banner makes it; deleting one asks you to confirm."
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 226.15,
+      "end": 232.61,
+      "text": "Next, Media Library: tabs, upload and edit. Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+Help: send a support request
+PAR-017 · EN
+
+[0:05] What it is
+Support is a contact form that sends your question straight to the Duncit team.
+
+[0:11] Why it exists
+Why? When an FAQ cannot fix it, a form gives your problem a tracked route instead of a lost message.
+
+[0:19] Who uses it
+Any partner with a problem: a venue request, a host application, a product listing, a payout, or something technical.
+
+[0:29] What you can do
+Your name and email are filled in for you. Pick a category, such as Payout or earning, so it reaches the right team.
+Write a short subject and a clear message: what happened, which pod or venue, and when. Send to support files it, and a green message confirms it. We stop here so no real request is sent.
+
+[0:53] Do it with MCP
+Ask: send a support message about a payout question. The assistant uses website submit contact form, a write that needs a reason. It asks you for every missing field, like the subject and message, and never makes them up.
+
+[1:11] Outro
+Thanks for watching.

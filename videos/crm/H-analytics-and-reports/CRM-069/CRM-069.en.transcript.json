@@ -1,0 +1,63 @@
+{
+  "id": "CRM-069",
+  "lang": "en",
+  "duration": 89.73,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15,
+      "text": "The Leads Dashboard shows every lead in the CRM at a glance: how many, where they come from, where they stand and who works on them."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.65,
+      "end": 19.64,
+      "text": "Managers see the health of every pipeline in one glance."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.31,
+      "end": 24.89,
+      "text": "Managers checking open, won, lost and overdue each morning."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.55,
+      "end": 33.06,
+      "text": "The tabs pick a lead type, or all of them together. Here, venue leads only, then back to all."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 36.54,
+      "end": 46.73,
+      "text": "Filter by created dates, lead source, city, who it is assigned to and priority, then Apply. Clear filters goes back to everything."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 54.34,
+      "end": 72.47,
+      "text": "The tiles: total leads adds every type and the WhatsApp leads. Then open, won, lost, conversion and win rate, the average quality score, qualified, unassigned, high priority and overdue follow-ups. Refresh reloads the numbers."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 73.13,
+      "end": 81.66,
+      "text": "With MCP, crm_crm_leads_dashboard returns the same numbers for the same filters. It only reads."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 83.32,
+      "end": 88.83,
+      "text": "Next, the charts and tables of the dashboard. Thanks for watching."
+    }
+  ]
+}

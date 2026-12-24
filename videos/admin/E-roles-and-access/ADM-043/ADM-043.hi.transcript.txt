@@ -1,0 +1,21 @@
+Portal Access: Jump-to-portal रिक्वेस्ट Approve या Deny करें
+ADM-043 · HI
+
+[0:05] यह क्या है
+Portal Access उन staff का inbox है जिन्होंने Jump to portal से दूसरा console खोलने की request की।
+
+[0:12] यह क्यों है
+क्यों? Access कोई व्यक्ति सोचकर देता है, किसी link पर click से नहीं मिलता।
+
+[0:19] कौन इस्तेमाल करता है
+Super Admins इसे इस्तेमाल करते हैं।
+
+[0:23] आप क्या कर सकते हैं
+चार buttons view बदलते हैं: Pending, Approved, Denied और All। Table में दिखता है कि किसने माँगा, किस portal के लिए, कब, और status क्या है।
+Pending row पर Approve व्यक्ति को उस portal का role देता है और email भेजता है। Deny request ठुकरा देता है। दोनों पहले confirm पूछते हैं। अभी कोई request नहीं है, इसलिए table यही बताती है।
+
+[0:54] MCP से कैसे करें
+MCP से करें। pending portal access requests माँगिए, और यह भी कि किसने क्या माँगा। असिस्टेंट users approval requests table पढ़ता है। Approve और deny अलग tools हैं, users approve request और users deny request, और दोनों आपकी हाँ का इंतज़ार करते हैं।
+
+[1:16] समापन
+देखने के लिए धन्यवाद।

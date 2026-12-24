@@ -1,0 +1,21 @@
+Callback hooks and deliveries
+ONB-091 · EN
+
+[0:05] What it is
+Callback hooks post applicant events to a partner's own web address. The deliveries table shows what was sent and lets you retry failures.
+
+[0:16] Why it exists
+Partners need the events in their own systems, and a way to recover when a delivery fails.
+
+[0:22] What it is used for
+Onboarding managers and partner developers.
+
+[0:26] What you can do
+Add callback hook opens the form. Give the hook a name and a public https address, tick the events it should receive, such as Meeting booked or Application approved, then switch it on and Save. I cancel here, because a saved hook posts real applicant events to that address.
+Each post is signed, and a retry carries the same key, so the partner never processes an event twice. Below, the Deliveries table lists every post with its status and attempts. Nothing has been sent yet, so it is empty. Failed rows can be filtered and retried, and a hook can be deleted.
+
+[1:09] Do it with MCP
+The assistant lists hooks and failed deliveries with onboarding onboarding callback hooks and deliveries table, which only read. Saving, testing and retrying post to a real address, so each one asks for your yes first.
+
+[1:26] Outro
+Thanks for watching.

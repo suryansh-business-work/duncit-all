@@ -1,0 +1,56 @@
+{
+  "id": "MKT-043",
+  "lang": "en",
+  "duration": 90.37,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.34,
+      "text": "Each chat has its own AI auto-reply switch: when it is on, the AI answers that chat by itself."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.99,
+      "end": 22.85,
+      "text": "Why? Automation is useful only with brakes. The AI stops by itself when a chat needs a person."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.5,
+      "end": 28.46,
+      "text": "Managers allow it; anyone working the chats can see it and take over."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.12,
+      "end": 49.2,
+      "text": "When the AI pauses a chat, a banner says why: the person asked for a person, someone tried to change its rules, the message was sensitive or unsafe, the AI was unsure, or the chat reached its limit. The chat is marked unread and Flagged, and Resume hands it back to the AI."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 49.86,
+      "end": 63.61,
+      "text": "The reply options set what the AI bases its answer on, the chat history or your own prompt, and the language. The defaults for every chat live on DM Automation, where the master switch is."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 64.27,
+      "end": 80.14,
+      "text": "With MCP, ask: show which chats have AI auto-reply on. The assistant reads marketing_social_dm_automation. marketing_set_social_auto_reply switches one chat, and asks you to confirm."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 81.81,
+      "end": 89.47,
+      "text": "Next, Chat details: assignee, status, chat score and sentiment. Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+यूज़र डिटेल्स ओवरव्यू: हेडर, समरी और टैब
+ADM-021 · HI
+
+[0:05] यह क्या है
+यह user details पेज है। इसमें एक व्यक्ति के बारे में सब कुछ एक जगह है: एक header, एक summary card, और सत्रह tabs।
+
+[0:15] यह क्यों है
+क्यों? किसी व्यक्ति के बारे में एक सवाल का जवाब देने के लिए support को पाँच consoles नहीं खोलने पड़ते।
+
+[0:24] कौन इस्तेमाल करता है
+Support, finance और city admins इसे इस्तेमाल करते हैं।
+
+[0:29] आप क्या कर सकते हैं
+Header में नाम और status है, और बटन Call, Email, Deactivate, Block और Delete। Summary card में ईमेल, फ़ोन, city, zone, last activity, और वे platforms हैं जो व्यक्ति इस्तेमाल करता है।
+नीचे tabs हैं। किसी पर क्लिक कीजिए, और web address selected tab में बदल जाता है, इसलिए आप ठीक उसी tab का link शेयर कर सकते हैं। Browser का back बटन भी काम करता है। Search box नाम से tab खोजता है।
+
+[1:04] MCP से कैसे करें
+MCP से करें। असिस्टेंट से कहिए कि किसी user का सार बताए: status, roles, city, last activity और platforms। वह users user चलाता है, जो सिर्फ़ पढ़ता है, और वही details देता है जो summary card में हैं।
+
+[1:23] समापन
+देखने के लिए धन्यवाद।

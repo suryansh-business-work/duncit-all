@@ -1,9 +1,10 @@
 # FINANCE playlist F: Cancellations and refunds
 
-4 of 5 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+5 of 5 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
+| FIN-030 | Cancellation Dashboard | Cancellation Dashboard | 1:49 | 1:50 | The Cancel and Refunds dashboard counts every cancelled pod: total, by hosts, by venues, by club admins, and the total refund amount, then lists each cancelled pod with who cancelled it, why, how many attendees were refunded, and the venue money involved. |
 | FIN-031 | Venue cancel and host cancel | Venue Cancel और Host Cancel | 1:44 | 1:56 | Two views split cancellations by cause. Host Cancel lists pods cancelled by their host, where every successful payment is refunded at cancel time. Venue Cancel lists pods that ended because the venue declined, where attendee refunds should always be zero. This video explains both and what to check in each row. |
 | FIN-032 | User Backout Refunds: list and detail | User Backout Refunds: लिस्ट और डिटेल | 1:58 | 2:03 | A backout is a member leaving a paid pod. The refund unlocks once the spot is filled by someone else. This video explains the Backout Refunds list (Backout ID, Member, Pod, Status, Backed out, Amount, Refund status) and the detail page: the pod, host and club, backout attempts, the member, the replacement, the payment, the refund with its deduction, and the timeline. Names are blurred. |
 | FIN-033 | Backout refund breakup: cash, coins and earn-revoke | Backout refund breakup: कैश, कॉइन और earn-revoke | 1:44 | 1:52 | When a backout refund is processed it is split into cash, coins and a reversal of coins the member earned on that booking. This video explains the three parts, the deduction, and the Actions column where a refund is processed. No refund was processed on the live portal. |
@@ -13,6 +14,11 @@
 
 | Feature or topic | Video | At |
 |---|---|---|
+| What the dashboard counts | FIN-030 | 0:05 |
+| Why cancellations need their own view | FIN-030 | 0:15 |
+| Who looks at it | FIN-030 | 0:28 |
+| The five cards and the table | FIN-030 | 0:35 |
+| MCP: finance_pod_cancellation_stats | FIN-030 | 1:26 |
 | Host Cancel | FIN-031 | 0:05 |
 | Why two views | FIN-031 | 0:15 |
 | Who uses them | FIN-031 | 0:29 |
@@ -35,6 +41,41 @@
 | MCP: finance_user_refunds_table | FIN-034 | 1:15 |
 
 ## Videos
+
+### FIN-030: Cancellation Dashboard
+
+Hindi title: Cancellation Dashboard
+
+Length: EN 1:49, HI 1:50. Tags: Finance, cancellations, refunds, dashboard, MCP.
+
+The Cancel and Refunds dashboard counts every cancelled pod: total, by hosts, by venues, by club admins, and the total refund amount, then lists each cancelled pod with who cancelled it, why, how many attendees were refunded, and the venue money involved.
+
+MCP tools: finance_pod_cancellation_stats (R), finance_pod_cancellations (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:15 Why it exists
+- 0:27 Who uses it
+- 0:35 What you can do
+- 1:26 Do it with MCP
+- 1:42 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:15 यह क्यों है
+- 0:26 कौन इस्तेमाल करता है
+- 0:34 आप क्या कर सकते हैं
+- 1:26 MCP से कैसे करें
+- 1:44 समापन
+
+Shown where (EN):
+- 0:05 What the dashboard counts
+- 0:15 Why cancellations need their own view
+- 0:28 Who looks at it
+- 0:35 The five cards and the table
+- 1:26 MCP: finance_pod_cancellation_stats
 
 ### FIN-031: Venue cancel and host cancel
 

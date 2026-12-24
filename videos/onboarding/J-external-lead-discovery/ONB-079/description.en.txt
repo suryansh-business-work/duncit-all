@@ -1,0 +1,17 @@
+Score and contact drawers
+
+Click a match in the table and a Selected partner panel opens. It holds the score drawer, called Why this score, and from it the contact drawer. They are the same in Strategic Onboarding and External Lead Discovery.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:42 Why it exists
+0:48 What it is used for
+0:50 What you can do
+2:08 Do it with MCP
+2:28 Outro
+
+MCP tools: strategic_get_score_evidence (read-only), strategic_check_duplicates (read-only), strategic_get_partner_contact (read-only), strategic_calculate_compatibility (writes), strategic_sync_crm (writes)
+Sample prompt: "Why did result RES-DEMO-1 score 72 for ANCHOR-DEMO-1, and is it already a CRM lead?"
+
+#Duncit #Onboarding #ExternalLeadDiscovery #score #contacts #duplicates

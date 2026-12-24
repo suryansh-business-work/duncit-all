@@ -1,0 +1,17 @@
+Expense Dashboard और फ़िल्टर
+
+Expense Dashboard कंपनी के सभी खर्चों का सार देता है: कुल ख़र्च, जिन लोगों ने अपनी जेब से दिया उन्हें अभी कितना देना है, इस महीने बनाम पिछले महीने, compensation की स्थितियाँ, और category, related entity और compensation method के हिसाब से बँटवारा। सात फ़िल्टर हर टाइल को साथ में चलाते हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:28 कौन इस्तेमाल करता है
+0:35 आप क्या कर सकते हैं
+1:21 MCP से कैसे करें
+1:41 समापन
+
+MCP tools: finance_expense_dashboard (सिर्फ़ पढ़ना), finance_expense_summary (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Summarise expenses this month by category and how much compensation is still owed."
+
+#Duncit #Finance #expenses #dashboard #filters #compensation #MCP

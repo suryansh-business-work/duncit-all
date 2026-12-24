@@ -1,0 +1,106 @@
+1
+00:00:05,856 --> 00:00:10,281
+Bulk check verifies a whole file of email
+addresses in one go.
+
+2
+00:00:10,931 --> 00:00:15,369
+Upload a CSV or Excel file that has a
+column named email.
+
+3
+00:00:16,171 --> 00:00:20,621
+Clean a list before a campaign,
+so the whole send does not bounce.
+
+4
+00:00:21,416 --> 00:00:25,454
+Sales ops, before they email many leads at
+once.
+
+5
+00:00:26,247 --> 00:00:29,310
+Choose CSV file opens your file picker.
+
+6
+00:00:29,985 --> 00:00:34,485
+The file needs a column named email,
+with up to five thousand addresses.
+
+7
+00:00:35,147 --> 00:00:38,777
+The check runs in the background,
+and you follow the progress from the
+
+8
+00:00:38,797 --> 00:00:39,697
+header.
+
+9
+00:00:40,122 --> 00:00:44,227
+We only point at the button,
+because a bulk check contacts a mail
+
+10
+00:00:44,247 --> 00:00:46,222
+server for every address.
+
+11
+00:00:47,023 --> 00:00:50,848
+Below, the history keeps single and bulk
+checks together.
+
+12
+00:00:51,523 --> 00:00:54,886
+The Source column says Single or Bulk CSV.
+
+13
+00:00:55,548 --> 00:00:59,728
+The toolbar has Columns to pick what to
+show, a density switch,
+
+14
+00:00:59,748 --> 00:01:04,148
+the change log, Download,
+Get API, and Refresh.
+
+15
+00:01:05,697 --> 00:01:11,209
+The funnel icons filter by email,
+status, source, or the day it was checked.
+
+16
+00:01:11,872 --> 00:01:17,152
+Source offers Single and Bulk CSV,
+so you can look at only the rows that came
+
+17
+00:01:17,172 --> 00:01:18,222
+from a file.
+
+18
+00:01:19,504 --> 00:01:23,367
+With MCP, ask: verify these emails.
+
+19
+00:01:24,029 --> 00:01:29,892
+crm_crm_verify_emails_bulk takes the file
+and starts the background check.
+
+20
+00:01:30,566 --> 00:01:35,672
+crm_crm_email_verifications_table reads
+this history, with search,
+
+21
+00:01:35,692 --> 00:01:39,142
+filters, sort and pages,
+and only reads.
+
+22
+00:01:40,943 --> 00:01:43,706
+Next, moving leads between types.
+
+23
+00:01:44,368 --> 00:01:45,806
+Thanks for watching.

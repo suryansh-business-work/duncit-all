@@ -1,0 +1,56 @@
+{
+  "id": "ONB-057",
+  "lang": "en",
+  "duration": 81.08,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 21.63,
+      "text": "The left column of the survey builder holds the survey settings: the title, description, who it is for, how people take it, a cover image, a progress bar, a close date and a response limit. Below them is the thank-you screen."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 22.3,
+      "end": 27.71,
+      "text": "These settings decide who can answer, until when, and what they see at the end."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.38,
+      "end": 30.63,
+      "text": "Onboarding and marketing staff."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 31.29,
+      "end": 45.48,
+      "text": "Set the title and description. Who it is for also decides the link. How people take it is anonymous, or with a confirmed email. Add a cover image, and switch on show progress to display a bar."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 46.15,
+      "end": 60.4,
+      "text": "Set a close date and a response limit, which stops answers after that many completed responses. The thank-you screen has a heading, a message, and a button label and link, shown after the last question."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 61.05,
+      "end": 74.81,
+      "text": "The assistant creates the draft with onboarding create external survey and edits it with onboarding update external survey. Both need a saved reason, and the survey stays a draft until it is published."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 76.48,
+      "end": 78.05,
+      "text": "Thanks for watching."
+    }
+  ]
+}

@@ -3,8 +3,10 @@ import { formatElapsedMs } from '@duncit/app-settings';
 export {
   isNotetakerInCall as isInCall,
   notetakerClockOf as clockOf,
+  notetakerDeliveryActions as deliveryActions,
   notetakerExportFileOf as exportFileOf,
   notetakerMeetingActions as meetingActions,
+  shouldPollNotetakerDeliveries as shouldPollDeliveries,
   shouldPollNotetakerMeeting as shouldPoll,
   type NotetakerMeetingActions as MeetingActions,
 } from '@duncit/utils';
@@ -23,6 +25,15 @@ export const STATUS_COLORS: StatusColorMap = {
   PROCESSING: 'secondary',
   COMPLETED: 'success',
   FAILED: 'error',
+  CANCELLED: 'default',
+};
+
+export const DELIVERY_STATUS_COLORS: StatusColorMap = {
+  PENDING: 'info',
+  SENDING: 'warning',
+  SENT: 'success',
+  FAILED: 'error',
+  SKIPPED: 'default',
   CANCELLED: 'default',
 };
 

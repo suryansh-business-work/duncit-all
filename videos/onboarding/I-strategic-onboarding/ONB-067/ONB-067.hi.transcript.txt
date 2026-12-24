@@ -1,0 +1,21 @@
+स्ट्रैटेजिक ऑनबोर्डिंग: एंकर और टैब
+ONB-067 · HI
+
+[0:05] यह क्या है
+Strategic Onboarding दिखाता है कि किसी host, venue या community के पास Duncit के पास पहले से कौन है। यह सिर्फ़ CRM, onboarded partners और Google Maps इस्तेमाल करता है।
+
+[0:18] यह क्यों है
+यह AI research पर पैसे खर्च किए बिना partners के clusters की योजना बनाने में मदद करता है, और अपने आप कोई lead नहीं जोड़ता।
+
+[0:28] किस काम आता है
+Onboarding managers, CRM managers, और city admins अपने शहर के लिए।
+
+[0:35] आप क्या कर सकते हैं
+तीन tabs हैं: Hosts, Venues और Communities। हर एक anchors की list है, यानी वे लोग या जगहें जिनके आसपास आप योजना बनाते हैं।
+Table में name, city, area, category, onboarding status, list का status, address, radius, matches की संख्या और आख़िरी update दिखता है। Ready का मतलब list बन चुकी है। Location verification required का मतलब जगह confirm नहीं हो पाई। Row menu nearby matches, partner या CRM lead खोलता है।
+
+[1:11] MCP से कैसे करें
+पूछिए कि किन host anchors की nearby list कभी नहीं बनी। असिस्टेंट उन्हें strategic list anchors और onboarding strategic nearby anchors table से पढ़ता है। दोनों सिर्फ़ पढ़ते हैं।
+
+[1:26] समापन
+देखने के लिए धन्यवाद।

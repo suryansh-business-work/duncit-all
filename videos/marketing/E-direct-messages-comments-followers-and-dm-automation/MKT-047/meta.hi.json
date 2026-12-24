@@ -1,0 +1,169 @@
+{
+  "id": "MKT-047",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "डायरेक्ट मैसेज, कमेंट, फॉलोअर और DM ऑटोमेशन"
+  },
+  "order": 9,
+  "language": "hi",
+  "summary": "Chats के साथ portal से बाहर जाना या उनका सार: Export chats dialog (period, CSV, JSON या text, आपके नाम से logged, सिर्फ़ managers) और किसी period की chats का AI review, saved summaries के साथ।",
+  "covers": [
+    {
+      "topic": "Export और AI review क्या हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: audit और सीख",
+      "start": 16,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: managers export करते हैं",
+      "start": 22.6,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "Export chats",
+      "start": 26,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Chats का AI review",
+      "start": 45.4,
+      "time": "0:45",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: export, review, summaries",
+      "start": 63.5,
+      "time": "1:03",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 92.23,
+  "title": "Chats export और period का AI review",
+  "description": "Chats के साथ portal से बाहर जाना या उनका सार: Export chats dialog (period, CSV, JSON या text, आपके नाम से logged, सिर्फ़ managers) और किसी period की chats का AI review, saved summaries के साथ।",
+  "labels": [
+    "Marketing",
+    "export",
+    "AI review",
+    "audit",
+    "DMs"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.68,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 22.33,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 25.71,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 63.24,
+      "time": "1:03",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 85.31,
+      "time": "1:25",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_export_social_chats",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_create_social_chat_summary",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_social_chat_summaries",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Review last week's Instagram chats; send nothing.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-047.hi.1080p.mp4",
+    "MKT-047.hi.720p.mp4",
+    "MKT-047.hi.480p.mp4",
+    "MKT-047.hi.360p.mp4",
+    "MKT-047.hi.srt",
+    "MKT-047.hi.vtt",
+    "MKT-047.hi.transcript.txt",
+    "MKT-047.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-047.hi.1080p.mp4",
+      "bytes": 11638784
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-047.hi.720p.mp4",
+      "bytes": 5440954
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-047.hi.480p.mp4",
+      "bytes": 3087548
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-047.hi.360p.mp4",
+      "bytes": 2001189
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "An export file holds people's private messages and is logged, and an AI review spends AI, so neither Download nor Review was pressed: the video opens both dialogs and closes them. No exported file is shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T23:34:21.446Z",
+  "playlist_dir": "E-direct-messages-comments-followers-and-dm-automation"
+}

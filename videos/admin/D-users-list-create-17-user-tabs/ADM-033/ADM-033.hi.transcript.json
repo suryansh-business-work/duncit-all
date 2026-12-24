@@ -1,0 +1,56 @@
+{
+  "id": "ADM-033",
+  "lang": "hi",
+  "duration": 82.49,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 15.69,
+      "text": "Activity tab बताता है कि व्यक्ति ने Duncit कब और कहाँ इस्तेमाल किया। सबसे ऊपर last activity और इस्तेमाल किए गए platforms हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.34,
+      "end": 24.83,
+      "text": "क्यों? जब कोई शिकायत करता है, तो support देख सकता है कि शिकायत असली इस्तेमाल से मेल खाती है या नहीं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.48,
+      "end": 28.94,
+      "text": "Support और engagement teams इसे इस्तेमाल करती हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.6,
+      "end": 43.53,
+      "text": "Time in app सिर्फ़ वह समय गिनता है जब app सामने खुला रहता है। Tiles में आज, पिछले 7 दिन, पिछले 30 दिन और इस महीने का समय है, साथ में प्रति दिन और प्रति session का औसत।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 44.18,
+      "end": 59.13,
+      "text": "और नीचे पहले session से अब तक का कुल समय है, और platform के हिसाब से बँटवारा, यहाँ Android app और mobile web। Chart पिछले 30 दिन का प्रति दिन का समय दिखाता है, और आप उसे monthly कर सकते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 59.79,
+      "end": 76.21,
+      "text": "MCP से करें। पूछिए कि किसी व्यक्ति ने इस महीने app में कितना समय बिताया, और वह आख़िरी बार कब active थी। असिस्टेंट analytics user app time और users user चलाता है। दोनों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 77.89,
+      "end": 79.99,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

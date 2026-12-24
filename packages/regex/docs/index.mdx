@@ -53,6 +53,7 @@ exports:
   - 'ISO_COUNTRY_CODE'
   - 'ISO_CURRENCY_CODE'
   - 'CLOCK_TIME'
+  - 'SLACK_CHANNEL'
   - 'VENUE_TABLE_LABEL'
   - 'HEX_COLOR'
   - 'SVG_PATH_DATA'
@@ -89,6 +90,7 @@ exports:
   - 'isIsoCountryCode'
   - 'isIsoCurrencyCode'
   - 'isClockTime'
+  - 'isSlackChannel'
   - 'isVenueTableLabel'
   - 'isHexColor'
   - 'isSvgPathData'
@@ -276,6 +278,7 @@ above holds for everything you can import.
 | `ISO_COUNTRY_CODE` | `/^[A-Z]{2}$/` | `isIsoCountryCode` | an ISO 3166-1 country — `IN` (Website → Careers → Settings) |
 | `ISO_CURRENCY_CODE` | `/^[A-Z]{3}$/` | `isIsoCurrencyCode` | an ISO 4217 currency — `INR` (Website → Careers, salary) |
 | `CLOCK_TIME` | `/^(?:[01]\d|2[0-3]):[0-5]\d$/` | `isClockTime` | a 24-hour time of day — `06:00`, `23:59` (Strategic Onboarding → Automatic update) |
+| `SLACK_CHANNEL` | `/^#?[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/` | `isSlackChannel` | a Slack channel id or name — `C0123ABCD`, `#sales-team` (Tech → Notetaker, send rules) |
 | `VENUE_TABLE_LABEL` | `/^[A-Za-z0-9][A-Za-z0-9 _-]*$/` | `isVenueTableLabel` | a Venue Smart table name — `T1`, `Patio 2`; trim first, 12 characters at most checked separately (Venue Studio → Tables) |
 | `HEX_COLOR` | `/^#(?:[\da-fA-F]{3}\|[\da-fA-F]{6})$/` | `isHexColor` | a colour in design data — `#FFD54F`, `#fa0`; no alpha, no named colours (Marketing → Occasions) |
 | `SVG_PATH_DATA` | `/^[MmLlHhVvCcSsQqTtAaZz\d\s.,eE+-]+$/` | `isSvgPathData` | an SVG path's `d` — `M12 2l2.2 7.8z`; a custom festive mark or flyer layer |

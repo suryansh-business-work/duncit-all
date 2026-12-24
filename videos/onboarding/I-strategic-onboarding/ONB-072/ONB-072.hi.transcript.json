@@ -1,0 +1,56 @@
+{
+  "id": "ONB-072",
+  "lang": "hi",
+  "duration": 84.08,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.92,
+      "text": "Import PDF एक PDF को workspace में पढ़ता है ताकि दिखे कि कौन पहले से Duncit में है। Download nearby list की PDF report या Excel sheet देता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 22.1,
+      "end": 26.17,
+      "text": "Staff बाहर की lists लाते हैं और नतीजा share करते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.83,
+      "end": 28.61,
+      "text": "Onboarding managers।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.26,
+      "end": 44.17,
+      "text": "Import PDF एक dialog खोलता है जहाँ आप PDF चुनते हैं। वह file के phones, emails और Instagram accounts पढ़ता है और दिखाता है कि कौन पहले से Duncit में है। CRM में कोई नहीं जुड़ता।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 44.82,
+      "end": 58.77,
+      "text": "Download PDF report या Excel sheet देता है। हर export एक निजी link देता है जो दस मिनट चलता है, और audit log में लिखा जाता है। मैं सिर्फ़ menu खोलता हूँ और कोई नहीं दबाता।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 59.42,
+      "end": 77.82,
+      "text": "असिस्टेंट list को strategic export mapping से export करता है, जो दस मिनट चलने वाला निजी link देता है और जिसका audit होता है। PDF को onboarding read strategic nearby pdf से पढ़ना बताता है कि Duncit के पास पहले से कौन है, और कुछ सेव नहीं करता।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 79.48,
+      "end": 81.57,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

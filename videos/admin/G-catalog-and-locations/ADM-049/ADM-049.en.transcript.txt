@@ -1,0 +1,22 @@
+Category dialog: general, icons and layout
+ADM-049 · EN
+
+[0:05] What it is
+Press Edit on a category to open its dialog. The first sections are General and Icon and look.
+
+[0:13] Why it exists
+Why? The name, the order and the look decide how the category appears to members.
+
+[0:20] Who uses it
+Catalog admins use it.
+
+[0:23] What you can do
+General holds the name, the sort order, the status Active or not, and a short description.
+In Icon and look, pick a Material icon, or an image. An image can have a dark mode version for dark mode and the selected tab.
+The colour contrast check tells you how well each image stands out, against every colour theme members can pick. An icon needs at least three to one. Below it, Icon layout sets the width and height next to the name, for mWeb and the native app separately.
+
+[0:59] Do it with MCP
+Do it with MCP. Ask the assistant to rename a sub-category and set its sort order. It reads pods categories to find it, then runs pods update category with a reason. Only the fields you name are changed.
+
+[1:16] Outro
+Thanks for watching.

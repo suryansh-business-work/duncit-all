@@ -1,0 +1,176 @@
+{
+  "id": "ADM-042",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "Roles and access"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "The short list of people who have every console open. You see the Super Admins panel with its root admin chip and the warning, and the search box for finding someone (typed, never selected).",
+  "covers": [
+    {
+      "topic": "The Super Admins panel",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: highest power, kept visible",
+      "start": 15.1,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 22.8,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "Root admin and the warning",
+      "start": 27.7,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "Search a person to grant",
+      "start": 42.5,
+      "time": "0:42",
+      "seg": "s05"
+    },
+    {
+      "topic": "Revoke with confirm",
+      "start": 55,
+      "time": "0:54",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: users_users, users_grant_admin_access, users_revoke_admin_access",
+      "start": 65.5,
+      "time": "1:05",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 91.97,
+  "title": "Super Admins panel: grant and revoke",
+  "description": "The short list of people who have every console open. You see the Super Admins panel with its root admin chip and the warning, and the search box for finding someone (typed, never selected).",
+  "labels": [
+    "Admin",
+    "roles",
+    "super admin",
+    "grant",
+    "revoke"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 14.83,
+      "time": "0:14",
+      "title": "Why it exists"
+    },
+    {
+      "start": 22.49,
+      "time": "0:22",
+      "title": "Who uses it"
+    },
+    {
+      "start": 27.4,
+      "time": "0:27",
+      "title": "What you can do"
+    },
+    {
+      "start": 65.19,
+      "time": "1:05",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 87.06,
+      "time": "1:27",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "users_users",
+      "mode": "R"
+    },
+    {
+      "name": "users_grant_admin_access",
+      "mode": "W"
+    },
+    {
+      "name": "users_revoke_admin_access",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Who are the Super Admins right now?",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ADM-042.en.1080p.mp4",
+    "ADM-042.en.720p.mp4",
+    "ADM-042.en.480p.mp4",
+    "ADM-042.en.360p.mp4",
+    "ADM-042.en.srt",
+    "ADM-042.en.vtt",
+    "ADM-042.en.transcript.txt",
+    "ADM-042.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-042.en.1080p.mp4",
+      "bytes": 12894443
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-042.en.720p.mp4",
+      "bytes": 6040189
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-042.en.480p.mp4",
+      "bytes": 3370496
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-042.en.360p.mp4",
+      "bytes": 2144048
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T04:34:42.794Z",
+  "playlist_dir": "E-roles-and-access",
+  "needs_decision": "Read only. Granting or revoking Super Admin sends a real email and changes a real person power, so no one is selected: the search box is typed in and cleared, and the grant and revoke steps are explained in the narration and on the MCP card."
+}

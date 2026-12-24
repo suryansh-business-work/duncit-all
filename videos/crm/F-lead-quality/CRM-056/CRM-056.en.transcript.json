@@ -1,0 +1,63 @@
+{
+  "id": "CRM-056",
+  "lang": "en",
+  "duration": 87.88,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.45,
+      "text": "Under the score, one line tells you how high this lead could go: up to 100 if every pending item is verified. That is its potential score."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.11,
+      "end": 20.8,
+      "text": "You know exactly what to check next to raise a score."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.46,
+      "end": 25.07,
+      "text": "Data owners improving weak or half-checked leads."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.72,
+      "end": 35.33,
+      "text": "In the table, Pending rows are the gap. Here Capacity and Independent Verification earned nothing yet, so 13 points are still open."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 35.99,
+      "end": 49.46,
+      "text": "Instagram findings show what the last deep verification read. A finding never changes the score by itself; you record evidence from it where it fits. This lead has none yet."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 50.11,
+      "end": 62.65,
+      "text": "History lists every change, newest first: the score going from 2 to 83, and each item moving from Pending to Verified with its evidence, its public source link and who recorded it."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 63.31,
+      "end": 78.53,
+      "text": "With MCP, ask: what is missing on this lead to reach 100? crm_crm_lead_quality_history reads the same history, and get_lead_verification_diagnostics tells you why automatic checks could not finish."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 80.2,
+      "end": 86.98,
+      "text": "Next, Recalculate, Reverify and Deep verification. Thanks for watching."
+    }
+  ]
+}

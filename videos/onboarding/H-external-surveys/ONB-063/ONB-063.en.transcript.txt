@@ -1,0 +1,21 @@
+Responses table
+ONB-063 · EN
+
+[0:05] What it is
+The Responses table lists everyone who started or finished one survey.
+
+[0:38] Why it exists
+Staff follow up with completed respondents and see where people drop off.
+
+[0:44] What it is used for
+Onboarding and marketing staff.
+
+[0:46] What you can do
+The columns show when it started, the status In progress or Completed, the progress, the name and email, whether the email is verified, matched leads, the time taken, when it was completed, the device and the UTM source.
+Search and sort narrow the table, and a click on a row opens the response drawer, which the next video shows.
+
+[1:10] Do it with MCP
+Ask how many responses a survey has and how many are completed and verified. The assistant reads them with onboarding external survey responses table, which only reads.
+
+[1:24] Outro
+Thanks for watching.

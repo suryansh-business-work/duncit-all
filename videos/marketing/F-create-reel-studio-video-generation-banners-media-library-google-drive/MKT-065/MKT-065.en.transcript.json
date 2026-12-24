@@ -1,0 +1,63 @@
+{
+  "id": "MKT-065",
+  "lang": "en",
+  "duration": 84.24,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 9.19,
+      "text": "Export turns the reel into an MP4 file."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 9.85,
+      "end": 16.77,
+      "text": "Why? There are two ways to render: in your browser, or in the cloud while you close the tab."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 17.42,
+      "end": 19.54,
+      "text": "It is the step before publishing."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 20.2,
+      "end": 35.3,
+      "text": "Export MP4 opens the options. The defaults make an MP4 every network accepts; change the file type, codec, quality, resolution, a part of the reel, or leave out the sound only when you need to."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 35.96,
+      "end": 47.99,
+      "text": "Exports lists the cloud renders. Render in the cloud takes a few minutes and you may close the tab. Each Ready file has Download, Copy link, Open and Delete."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 48.64,
+      "end": 55.68,
+      "text": "To publish, attach the exported MP4 in the post composer under Publishing, after the checks pass."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 56.34,
+      "end": 75.1,
+      "text": "With MCP, say: render this reel in the cloud and give me the MP4 link. marketing_request_reel_export starts it and marketing_reel_export is read until it is READY. The browser export has no tool. Deleting an export asks you to confirm."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 76.75,
+      "end": 83.34,
+      "text": "Next, Video Generation: the list, guide and a new video. Thanks for watching."
+    }
+  ]
+}

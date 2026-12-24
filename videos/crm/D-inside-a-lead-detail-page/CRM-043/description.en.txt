@@ -1,0 +1,17 @@
+Linked hosts and Custom fields tabs
+
+Host leads tied to a venue, and the extra fields an admin defined in Dynamic Fields. Both are shown without values for this lead.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:22 Who uses it
+0:26 What you can do
+0:48 Do it with MCP
+1:01 Outro
+
+MCP tools: crm_crm_dynamic_fields (read-only), crm_venue_lead (read-only)
+Sample prompt: "Show the custom field values for this lead."
+
+#Duncit #CRM #Linkedhosts #Customfields #DynamicFields #MCP

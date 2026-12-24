@@ -1,0 +1,63 @@
+{
+  "id": "MKT-061",
+  "lang": "hi",
+  "duration": 82.17,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.92,
+      "text": "Timeline cutting table है: scenes क्रम में, फिर text, overlays और music की rows, ऊपर player।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.58,
+      "end": 19.08,
+      "text": "क्यों? यह वह बारीक control देता है जो सिर्फ़ शब्द नहीं दे सकते।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.75,
+      "end": 21.76,
+      "text": "Editors यहाँ काम करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 22.43,
+      "end": 33.45,
+      "text": "किसी scene को चुनने के लिए click कीजिए। फिर Edit उस scene को दिखाता है: उसकी footage, length, clip में कहाँ से शुरू होता है, speed और volume।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 34.11,
+      "end": 45.85,
+      "text": "Fit frame को भरता है या clip को उसके अंदर fit करता है। Motion धीमा zoom जोड़ता है या उसे still रखता है, और Arrives with transition तय करता है, जैसे cut।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 46.51,
+      "end": 57.85,
+      "text": "Toolbar playhead पर scene को split करता है, duplicate करता है, पहले या बाद में ले जाता है, delete करता है, और undo या redo। हर बदलाव तुरंत save होता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 58.5,
+      "end": 73.11,
+      "text": "MCP से scenes उनकी lengths के साथ दिखाने को कहिए: marketing_reel_project उन्हें पढ़ता है। AI marketing_save_reel_spec से पूरा reel खुद भी लिख सकता है। Timeline पर drag का कोई tool नहीं।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 74.79,
+      "end": 81.27,
+      "text": "अगले वीडियो में Text, captions, logo, music और ending। धन्यवाद।"
+    }
+  ]
+}

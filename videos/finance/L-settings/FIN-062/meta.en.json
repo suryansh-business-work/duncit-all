@@ -1,0 +1,164 @@
+{
+  "id": "FIN-062",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "L",
+    "name": "Settings"
+  },
+  "order": 4,
+  "language": "en",
+  "summary": "Slack alerts routes each Finance event to a Slack channel: withdrawals, failed payouts, payroll, refunds, payment claims, failed bookings, backout refunds and expense claims. This video explains the thirteen events, the channel picker, Send test, and what Off does. Nothing was saved and no test message was sent.",
+  "covers": [
+    {
+      "topic": "Finance events to Slack",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why route events",
+      "start": 16.9,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who can edit",
+      "start": 27.8,
+      "time": "0:27",
+      "seg": "s03"
+    },
+    {
+      "topic": "Thirteen events, channel and test",
+      "start": 36.3,
+      "time": "0:36",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: communications_slack_alert_settings",
+      "start": 88.9,
+      "time": "1:28",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 116.33,
+  "title": "Slack alerts: one channel per money event",
+  "description": "Slack alerts routes each Finance event to a Slack channel: withdrawals, failed payouts, payroll, refunds, payment claims, failed bookings, backout refunds and expense claims. This video explains the thirteen events, the channel picker, Send test, and what Off does. Nothing was saved and no test message was sent.",
+  "labels": [
+    "Finance",
+    "Slack",
+    "alerts",
+    "notifications",
+    "settings",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 16.57,
+      "time": "0:16",
+      "title": "Why it exists"
+    },
+    {
+      "start": 27.54,
+      "time": "0:27",
+      "title": "Who uses it"
+    },
+    {
+      "start": 35.99,
+      "time": "0:35",
+      "title": "What you can do"
+    },
+    {
+      "start": 88.59,
+      "time": "1:28",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 109.35,
+      "time": "1:49",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "communications_slack_alert_settings",
+      "mode": "R"
+    },
+    {
+      "name": "communications_update_slack_alert_routes",
+      "mode": "W"
+    },
+    {
+      "name": "communications_send_slack_alert_test",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Which Slack channel gets each Finance alert? Do not change anything.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-062.en.1080p.mp4",
+    "FIN-062.en.720p.mp4",
+    "FIN-062.en.480p.mp4",
+    "FIN-062.en.360p.mp4",
+    "FIN-062.en.srt",
+    "FIN-062.en.vtt",
+    "FIN-062.en.transcript.txt",
+    "FIN-062.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-062.en.1080p.mp4",
+      "bytes": 15761610
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-062.en.720p.mp4",
+      "bytes": 7397895
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-062.en.480p.mp4",
+      "bytes": 4087574
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-062.en.360p.mp4",
+      "bytes": 2618625
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Send test posts a real message into a Slack channel and Save changes routing, so neither was pressed. All thirteen events show Off on production, so no channel picker was opened with real channel names. Record on staging with a private test channel if the picker and the test message must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T19:13:04.311Z",
+  "playlist_dir": "L-settings"
+}

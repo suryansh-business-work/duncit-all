@@ -35,6 +35,9 @@ import { PARTNER_ONBOARDING_DOCS } from './docs/partners-onboarding.docs';
 import { ACCESS_FINANCE_HR_DOCS } from './docs/access-finance-hr.docs';
 import { WHATSAPP_BOT_DOCS } from './docs/whatsapp-bots.docs';
 import { FINANCE_READ_DOCS } from './docs/finance-reads.docs';
+import { TUTORIAL_COMMENT_DOCS } from './docs/tutorial-comments.docs';
+import { LEARNING_ASK_DOCS } from './docs/learning-ask.docs';
+import { LEARNING_DOCS } from './docs/learning.docs';
 import type { JsonSchema, ToolInputSchema } from './json-schema';
 import type { OperationKind } from './risk';
 
@@ -109,6 +112,9 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
     ...ACCESS_FINANCE_HR_DOCS,
     ...WHATSAPP_BOT_DOCS,
     ...FINANCE_READ_DOCS,
+    ...TUTORIAL_COMMENT_DOCS,
+    ...LEARNING_ASK_DOCS,
+    ...LEARNING_DOCS,
   })
 );
 

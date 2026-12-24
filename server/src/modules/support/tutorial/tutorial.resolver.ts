@@ -8,14 +8,17 @@ import { tutorialService } from './tutorial.service';
 import { gateResolvers } from '@modules/platform/settings/featureFlag.gate';
 import { SUPPORT_FLAG } from '@modules/platform/settings/featureFlagKeys';
 import { tutorialEngagementService, type TutorialFeedArgs } from './tutorialEngagement.service';
+import { tutorialCommentResolvers } from './tutorialComment.resolver';
+import type { TutorialCommentsArgs } from './tutorialComment.service';
 import { tutorialInsightsService, type TutorialInsightsArgs } from './tutorialInsights.service';
 import { tutorialReactionService } from './tutorialReaction.service';
 import { tutorialSettingsService } from './tutorialSettings.service';
 import { tutorialSettingsInputSchema } from './tutorialSettings.validator';
 import type { TutorialAudience, TutorialStatus } from './tutorial.model';
 import { tutorialInputSchema, tutorialTopicInputSchema } from './tutorial.validator';
-import { TUTORIAL_ADMIN, TUTORIAL_RW, requireTutorialWriter } from './tutorial.access';
+import { TUTORIAL_ADMIN, TUTORIAL_RW, TUTORIAL_SETTINGS_READERS, requireTutorialWriter } from './tutorial.access';
 import { tutorialStaffService, type StaffLearningsArgs } from './tutorialStaff.service';
+import { uploadMetaFromContext } from '@modules/platform/uploadedFile/uploadedFile.origin';
 
 // Who may do what: tutorial.access (TUTORIAL_RW writes the videos, TUTORIAL_ADMIN runs Learnings,
 // LEARNING_MANAGER writes staff-only ones) and tutorial.audience (who watches a staff-only one).
@@ -47,11 +50,12 @@ const resolvers = {
       return tutorialService.topics(!!args.include_inactive);
     },
     // Anyone may read a published video's comments (duncit.com/apps); is_mine marks the signed-in member's own.
-    tutorialComments: (
-      _p: unknown,
-      args: { tutorial_id: string; page?: number | null; page_size?: number | null },
-      ctx: GraphQLContext
-    ) => tutorialEngagementService.comments(ctx.user?.id ?? '', args.tutorial_id, args.page, args.page_size, ctx.user?.roles ?? []),
+    // parent_id asks for the replies of one comment, sort for the order (newest first when left out).
+    tutorialComments: (_p: unknown, args: TutorialCommentsArgs & { tutorial_id: string }, ctx: GraphQLContext) =>
+      tutorialEngagementService.comments(ctx.user?.id ?? '', args.tutorial_id, args.page, args.page_size, ctx.user?.roles ?? [], {
+        parent_id: args.parent_id,
+        sort: args.sort,
+      }),
     // The Learning console: staff-only videos of the portals the person works in.
     staffLearnings: (_p: unknown, args: StaffLearningsArgs, ctx: GraphQLContext) => {
       const me = viewer(ctx);
@@ -70,8 +74,9 @@ const resolvers = {
       requireAuth(ctx);
       return tutorialSettingsService.get();
     },
+    // Read by the Learning console's upload dialog too (allowed formats, size limit); only Support changes them.
     tutorialSettings: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
-      requireRole(ctx, TUTORIAL_ADMIN);
+      requireRole(ctx, TUTORIAL_SETTINGS_READERS);
       return tutorialSettingsService.get();
     },
     tutorialInsights: (_p: unknown, args: TutorialInsightsArgs, ctx: GraphQLContext) => {
@@ -105,8 +110,9 @@ const resolvers = {
       return tutorialSettingsService.update(await validate(tutorialSettingsInputSchema, args.input), actor.id);
     },
     deleteTutorial: async (_p: unknown, args: { tutorial_id: string }, ctx: GraphQLContext) => {
-      await requireTutorialWriter(ctx, { tutorial_id: args.tutorial_id });
-      return tutorialService.remove(args.tutorial_id);
+      const actor = await requireTutorialWriter(ctx, { tutorial_id: args.tutorial_id });
+      const { origin, surface } = uploadMetaFromContext(ctx);
+      return tutorialService.remove(args.tutorial_id, { actorId: actor.id, origin, surface });
     },
     createTutorialTopic: async (_p: unknown, args: { input: unknown }, ctx: GraphQLContext) => {
       requireRole(ctx, TUTORIAL_ADMIN);
@@ -124,10 +130,11 @@ const resolvers = {
       const me = viewer(ctx);
       return tutorialEngagementService.toggleLike(me.id, args.tutorial_id, me.roles);
     },
-    addTutorialComment: (_p: unknown, args: { tutorial_id: string; text: string }, ctx: GraphQLContext) => {
+    addTutorialComment: (_p: unknown, args: { tutorial_id: string; text: string; parent_id?: string | null }, ctx: GraphQLContext) => {
       const me = viewer(ctx);
-      return tutorialEngagementService.addComment(me.id, args.tutorial_id, args.text, me.roles);
+      return tutorialEngagementService.addComment(me.id, args.tutorial_id, args.text, me.roles, args.parent_id);
     },
+    ...tutorialCommentResolvers.Mutation,
     deleteMyTutorialComment: (_p: unknown, args: { comment_id: string }, ctx: GraphQLContext) =>
       tutorialEngagementService.deleteMyComment(requireAuth(ctx).id, args.comment_id),
     markTutorialWatched: (
@@ -169,6 +176,9 @@ const resolvers = {
 export const TUTORIAL_MEMBER_OPERATIONS = [
   'toggleTutorialLike',
   'addTutorialComment',
+  'editTutorialComment',
+  'toggleTutorialCommentLike',
+  'recordTutorialCommentShare',
   'deleteMyTutorialComment',
   'markTutorialWatched',
   'toggleTutorialSave',

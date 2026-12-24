@@ -1,0 +1,56 @@
+{
+  "id": "MKT-034",
+  "lang": "en",
+  "duration": 92.26,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 10.94,
+      "text": "A quality check scores a post against a short checklist, out of a hundred."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 12.38,
+      "end": 17.79,
+      "text": "Why? It catches a weak post before it goes out, not after."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 18.45,
+      "end": 22.18,
+      "text": "Editors check their drafts, and reviewers read the report."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 22.84,
+      "end": 41.69,
+      "text": "The Quality view covers a period: average quality, posts checked out of all, how many are below seventy, and how many changed since their check. Check posts runs the check on all of them, one AI call each, so we do not press it. Nothing is checked yet."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.34,
+      "end": 61.51,
+      "text": "The checklist lives in Calendar settings: up to eight parameters, each one sentence about what a good post does, a set of ready-made ones, and the target score below which a post needs work. In the composer, Check quality scores one draft, and the failing items say what to fix."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 62.16,
+      "end": 82.29,
+      "text": "With MCP, ask: run a quality check on all drafts and list failures. The assistant reads marketing_social_quality_report and marketing_social_post_quality, and checks with marketing_check_social_posts_quality or marketing_check_social_draft_quality, one AI call per post."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 83.95,
+      "end": 91.36,
+      "text": "Next, Calendar settings: labels, weekly goals and best times. Thanks for watching."
+    }
+  ]
+}

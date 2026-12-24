@@ -1,0 +1,56 @@
+{
+  "id": "ONB-081",
+  "lang": "en",
+  "duration": 72.96,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 19.06,
+      "text": "The Compatibility weights drawer holds six weights: category and interests, distance, past events, price and budget, capacity, and contact and booking. They must add up to one hundred."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.71,
+      "end": 26.41,
+      "text": "The team decides what matters most in a good match, so the score follows the business and not a guess."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.07,
+      "end": 30.5,
+      "text": "Onboarding managers, or the CRM lead."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 31.15,
+      "end": 41.31,
+      "text": "Read the six weights. A higher weight makes that part count for more in every compatibility score, and the new weights apply from the next scoring."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41.96,
+      "end": 52.19,
+      "text": "Under the fields the drawer shows the total, here one hundred of one hundred. Save weights stores a change. I leave the weights as they are."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 52.84,
+      "end": 66.69,
+      "text": "The assistant reads the weights with onboarding strategic settings. Changing them with onboarding update strategic settings stops and asks for your yes, and the total must stay one hundred or the server refuses."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 68.36,
+      "end": 69.94,
+      "text": "Thanks for watching."
+    }
+  ]
+}

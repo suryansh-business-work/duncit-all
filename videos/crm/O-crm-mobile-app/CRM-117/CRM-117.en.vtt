@@ -1,0 +1,101 @@
+WEBVTT
+
+1
+00:00:05.848 --> 00:00:11.216
+The Download CRM App page,
+under CRM Mobile App, gives the newest
+
+2
+00:00:11.236 --> 00:00:17.736
+Duncit CRM builds: Android as an APK and
+an AAB, and iPhone as an IPA.
+
+3
+00:00:18.839 --> 00:00:22.402
+Staff work leads, reminders and calls from
+the phone.
+
+4
+00:00:23.064 --> 00:00:28.302
+On Android the app also logs every call
+and shows caller ID from the CRM.
+
+5
+00:00:29.636 --> 00:00:35.236
+Anyone on the CRM team installing the app,
+and testers who need a staging build.
+
+6
+00:00:36.040 --> 00:00:40.783
+The Android card shows the version,
+the build number, the size and when it was
+
+7
+00:00:40.803 --> 00:00:41.703
+built.
+
+8
+00:00:42.103 --> 00:00:45.453
+Download APK is the file a phone installs.
+
+9
+00:00:46.115 --> 00:00:49.715
+Download AAB is only for publishing on
+Google Play.
+
+10
+00:00:50.517 --> 00:00:54.555
+Copy link copies the APK address,
+to send to a phone.
+
+11
+00:00:55.217 --> 00:01:00.534
+Then follow the four install steps:
+download, allow installs from the browser,
+
+12
+00:01:00.555 --> 00:01:04.710
+sign in with your usual email and
+password, and allow phone,
+
+13
+00:01:04.730 --> 00:01:06.855
+call log and notifications.
+
+14
+00:01:07.649 --> 00:01:12.567
+On iPhone the same card holds the IPA,
+but an iPhone installs the app through
+
+15
+00:01:12.587 --> 00:01:18.986
+TestFlight: ask Tech to add your Apple ID,
+install TestFlight, open the invitation.
+
+16
+00:01:19.637 --> 00:01:24.599
+A staging card appears beside production
+once a staging build exists.
+
+17
+00:01:25.391 --> 00:01:29.829
+With MCP, ask: what is the newest CRM app
+build?
+
+18
+00:01:30.504 --> 00:01:35.059
+tech_crm_app_download returns the newest
+Android and iPhone builds,
+
+19
+00:01:35.078 --> 00:01:36.453
+with their file links.
+
+20
+00:01:38.263 --> 00:01:42.226
+Next, the app settings:
+Security Verification.
+
+21
+00:01:42.901 --> 00:01:44.338
+Thanks for watching.

@@ -1,0 +1,17 @@
+Strategic network tab: who is around this person
+
+A researched map and table of partners, CRM leads and businesses near a host, a venue or a community. You see the profile picker, the centre of the search, the links, the map filters and the table.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:18 Why it exists
+0:26 Who uses it
+0:29 What you can do
+1:18 Do it with MCP
+1:39 Outro
+
+MCP tools: onboarding_strategic_user_network (read-only), strategic_get_map_network (read-only), strategic_get_connections (read-only)
+Sample prompt: "Show the partners and CRM leads connected to host Asha, nearest first."
+
+#Duncit #Admin #userdetails #strategicnetwork #onboarding #map

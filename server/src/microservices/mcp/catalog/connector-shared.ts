@@ -225,16 +225,19 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       // CRM › Note Taker and a lead's Meetings tab (AI › Meeting Notetaker), on the portal and in the CRM app.
       // The resolvers keep each meeting to its owner's console and saving to a lead to CRM editors.
       'QUERY:notetakerAvailability',
+      'QUERY:notetakerDeliveries',
       'QUERY:notetakerExport',
       'QUERY:notetakerMeeting',
       'QUERY:notetakerMeetingsTable',
       'QUERY:notetakerTranscript',
+      'MUTATION:cancelNotetakerDelivery',
       'MUTATION:cancelNotetakerMeeting',
       'MUTATION:connectNotetakerCalendar',
       'MUTATION:deleteNotetakerMeeting',
       'MUTATION:disconnectNotetakerCalendar',
       'MUTATION:joinNotetakerNow',
       'MUTATION:regenerateNotetakerNotes',
+      'MUTATION:retryNotetakerDelivery',
       'MUTATION:retryNotetakerMeeting',
       'MUTATION:reviewNotetakerNotes',
       'MUTATION:scheduleNotetakerMeeting',
@@ -396,11 +399,44 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
     // The Learning console (learning.duncit.com): staff-only Learnings, filed under Support; their
     // subtitles under Website. Each resolver still keeps a person to the portals they work in.
     new Set([
+      // A video's comment thread (read, comment, reply, edit, like, share, delete your own; moderators remove).
+      'QUERY:tutorialComments',
+      'MUTATION:addTutorialComment',
+      'MUTATION:editTutorialComment',
+      'MUTATION:toggleTutorialCommentLike',
+      'MUTATION:recordTutorialCommentShare',
+      'MUTATION:deleteMyTutorialComment',
+      'MUTATION:removeTutorialComment',
       'QUERY:staffLearningPortals',
       'QUERY:staffLearnings',
       'QUERY:videoCaptions',
       'MUTATION:markTutorialWatched',
       'MUTATION:recordTutorialPlay',
+      // The player's like, save, share and download of a video, and the subtitles its editor saves.
+      'MUTATION:toggleTutorialLike',
+      'MUTATION:toggleTutorialSave',
+      'MUTATION:recordTutorialShare',
+      'MUTATION:downloadTutorial',
+      'MUTATION:saveVideoCaptions',
+      // Ask AI, answered only from the subtitles of videos the person may watch (the ones they watched first).
+      'MUTATION:askLearningAi',
+      'QUERY:learningAiThread',
+      'MUTATION:clearLearningAiThread',
+      // Learning platform: a person's own progress and dashboard, the managers' reports, the colleagues
+      // comparison, and the video library with its bulk actions (the player's heartbeat is not a tool).
+      // A manual tick (setLearningCompleted) stays on the Support connector until a screen sends it.
+      'QUERY:myLearningDashboard',
+      'QUERY:learningUserReport',
+      'QUERY:learningTeamOverview',
+      'QUERY:learningColleagues',
+      'QUERY:learningVideosTable',
+      'MUTATION:setLearningVideosStatus',
+      'MUTATION:reorderLearningPlaylist',
+      // The upload screen: the same writes the Website portal's Apps > Learning videos page makes
+      // (it publishes and unpublishes through setLearningVideosStatus).
+      'MUTATION:createTutorial',
+      'MUTATION:updateTutorial',
+      'MUTATION:deleteTutorial',
     ]),
   ],
   [
@@ -592,9 +628,11 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:publicUsersByIds',
       'QUERY:tutorials',
       'QUERY:videoCaptions',
+      'MUTATION:downloadTutorial',
       'MUTATION:markTutorialWatched',
       'MUTATION:moderateProductContent',
       'MUTATION:recordTutorialPlay',
+      'MUTATION:recordTutorialShare',
       'MUTATION:requestWithdrawal',
       'MUTATION:setMyPayoutCycle',
       'MUTATION:submitAdRequest',

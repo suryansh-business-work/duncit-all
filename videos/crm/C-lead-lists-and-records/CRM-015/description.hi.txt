@@ -1,0 +1,17 @@
+लिस्ट टूलबार से स्कोर दोबारा निकालें
+
+Venue Leads पर Recalculate scores बटन हर venue lead को published Lead Quality Score model से, बैकग्राउंड में, दोबारा स्कोर करता है। कन्फर्म डायलॉग बताता है कि क्या दोबारा चलता है और क्या नहीं; फिर जॉब Background tasks में दिखती है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:19 कौन इस्तेमाल करता है
+0:24 आप क्या कर सकते हैं
+0:56 MCP से कैसे करें
+1:10 समापन
+
+MCP tools: preview_lead_quality_recalculation (सिर्फ़ पढ़ना), recalculate_lead_scores (बदलाव)
+सैंपल प्रॉम्प्ट: "Preview a recalculation for venue leads, then recalculate their scores."
+
+#Duncit #CRM #VenueLeads #qualityscore #recalculate #backgroundtask #MCP

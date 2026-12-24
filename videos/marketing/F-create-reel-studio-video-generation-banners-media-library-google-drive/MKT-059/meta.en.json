@@ -1,0 +1,173 @@
+{
+  "id": "MKT-059",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "Reel Studio › Create: a four-step guided flow. Write the brief (what the reel is about, audience, tone, length), pick a concept, edit the script, and apply the storyboard to the timeline.",
+  "covers": [
+    {
+      "topic": "What it is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why it matters",
+      "start": 15.4,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 20.9,
+      "time": "0:20",
+      "seg": "s03"
+    },
+    {
+      "topic": "What you can do 1",
+      "start": 24.7,
+      "time": "0:24",
+      "seg": "s04"
+    },
+    {
+      "topic": "What you can do 2",
+      "start": 39.2,
+      "time": "0:39",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: marketing_generate_reel_ideas",
+      "start": 55.4,
+      "time": "0:55",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 82.37,
+  "title": "Create with AI: brief, concepts, script, storyboard",
+  "description": "Reel Studio › Create: a four-step guided flow. Write the brief (what the reel is about, audience, tone, length), pick a concept, edit the script, and apply the storyboard to the timeline.",
+  "labels": [
+    "Marketing",
+    "reel studio",
+    "create with ai",
+    "script",
+    "storyboard"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.12,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 20.62,
+      "time": "0:20",
+      "title": "Who uses it"
+    },
+    {
+      "start": 24.37,
+      "time": "0:24",
+      "title": "What you can do"
+    },
+    {
+      "start": 55.1,
+      "time": "0:55",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 73.96,
+      "time": "1:13",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_generate_reel_ideas",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_generate_reel_script",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_apply_reel_storyboard",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_recommend_next_reel",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Give me 3 reel concepts for a pod launch.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-059.en.1080p.mp4",
+    "MKT-059.en.720p.mp4",
+    "MKT-059.en.480p.mp4",
+    "MKT-059.en.360p.mp4",
+    "MKT-059.en.srt",
+    "MKT-059.en.vtt",
+    "MKT-059.en.transcript.txt",
+    "MKT-059.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-059.en.1080p.mp4",
+      "bytes": 18438576
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-059.en.720p.mp4",
+      "bytes": 8019427
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-059.en.480p.mp4",
+      "bytes": 4252222
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-059.en.360p.mp4",
+      "bytes": 2657665
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Find ideas, More ideas, the script and Apply storyboard all spend Duncit's AI credits and change the reel, so the video shows the four-step form without running it. Record on a test reel if a live run is wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T03:31:08.653Z",
+  "playlist_dir": "F-create-reel-studio-video-generation-banners-media-library-google-drive"
+}

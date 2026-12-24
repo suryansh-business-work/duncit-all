@@ -1,0 +1,63 @@
+{
+  "id": "ADM-052",
+  "lang": "en",
+  "duration": 89.08,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 13.17,
+      "text": "The cards at the top of the Categories page are the settings for the vibe tabs on the Home screen, on mWeb and in the app."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.82,
+      "end": 18.51,
+      "text": "Why? It controls the first thing members see on Home."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.16,
+      "end": 21.78,
+      "text": "Brand and catalog admins use it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 22.44,
+      "end": 40.62,
+      "text": "The All tab icon is the first tab. Set a light mode image, and optionally a dark mode image. Below it the colour contrast shows how well the icon stands out, and Icon layout places it on top, left, right or bottom, with a width and height."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41.27,
+      "end": 52.51,
+      "text": "Show all categories on Home decides if every category appears, even the ones with no pods yet. Off shows only categories that currently have pods."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 53.16,
+      "end": 67.55,
+      "text": "Vibe section heading sets the heading and the sub-heading over the category filter on Home. Leave a box empty and the app keeps its default words. Save applies it. We only point at it."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 68.21,
+      "end": 82.81,
+      "text": "Do it with MCP. Ask the assistant to set the Home vibe heading. It reads platform branding, then runs platform update branding with a reason. This saves to the live Branding, so every member sees it."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 84.48,
+      "end": 86.06,
+      "text": "Thanks for watching."
+    }
+  ]
+}

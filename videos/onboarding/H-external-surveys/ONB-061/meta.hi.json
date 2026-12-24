@@ -1,0 +1,164 @@
+{
+  "id": "ONB-061",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "एक्सटर्नल सर्वे"
+  },
+  "order": 6,
+  "language": "hi",
+  "summary": "Builder के toolbar में External surveys पर वापस जाने का link, Preview, Save draft, और Save and publish हैं।",
+  "covers": [
+    {
+      "topic": "The toolbar actions",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: save and publish are separate",
+      "start": 14.2,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 20.7,
+      "time": "0:20",
+      "seg": "s03"
+    },
+    {
+      "topic": "Save draft",
+      "start": 23,
+      "time": "0:23",
+      "seg": "s04"
+    },
+    {
+      "topic": "Save and publish",
+      "start": 36.8,
+      "time": "0:36",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: onboarding_update_external_survey, onboarding_set_external_survey_status",
+      "start": 50.3,
+      "time": "0:50",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 72.7,
+  "title": "ड्राफ्ट सेव और पब्लिश",
+  "description": "Builder के toolbar में External surveys पर वापस जाने का link, Preview, Save draft, और Save and publish हैं।",
+  "labels": [
+    "Onboarding",
+    "external surveys",
+    "save draft",
+    "publish"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 13.87,
+      "time": "0:13",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 20.39,
+      "time": "0:20",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 22.72,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 49.95,
+      "time": "0:49",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 67.79,
+      "time": "1:07",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_update_external_survey",
+      "mode": "W"
+    },
+    {
+      "name": "onboarding_set_external_survey_status",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Publish survey SURVEY-DEMO-1 now.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-061.hi.1080p.mp4",
+    "ONB-061.hi.720p.mp4",
+    "ONB-061.hi.480p.mp4",
+    "ONB-061.hi.360p.mp4",
+    "ONB-061.hi.srt",
+    "ONB-061.hi.vtt",
+    "ONB-061.hi.transcript.txt",
+    "ONB-061.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-061.hi.1080p.mp4",
+      "bytes": 9158798
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-061.hi.720p.mp4",
+      "bytes": 4375367
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-061.hi.480p.mp4",
+      "bytes": 2451306
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-061.hi.360p.mp4",
+      "bytes": 1582455
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T05:59:03.514Z",
+  "playlist_dir": "H-external-surveys",
+  "needs_decision": "Save draft and Save and publish were only hovered: publishing makes a survey public on duncit.com."
+}

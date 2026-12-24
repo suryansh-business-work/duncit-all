@@ -1,14 +1,31 @@
 import { z } from 'zod';
 import { validate } from '@utils/validate';
-import { LANGUAGES, NOTETAKER_SOURCES, type NotetakerSource } from './notetaker.constants';
-import { NOTETAKER_DEFAULTS, NotetakerSettingsModel, type NotetakerSettingsValues } from './notetakerSettings.model';
+import { LANGUAGES, MOM_SECTIONS, NOTES_LANGUAGES, NOTETAKER_SOURCES, type NotetakerSource } from './notetaker.constants';
+import { deliveryRulesInput, whatsappNumber } from './notetaker.delivery.rules';
+import { NOTETAKER_DEFAULTS, NotetakerSettingsModel, type NotetakerSettingsValues, type NotetakerSourceSetting } from './notetakerSettings.model';
 
 const int = (min: number, max: number) => z.number().int().min(min).max(max);
 
 export const settingsInput = z.object({
   enabled: z.boolean(),
   sources: z
-    .array(z.object({ source: z.enum(NOTETAKER_SOURCES), enabled: z.boolean(), bot_name: z.string().trim().min(1).max(60) }))
+    .array(
+      z.object({
+        source: z.enum(NOTETAKER_SOURCES),
+        enabled: z.boolean(),
+        bot_name: z.string().trim().min(1).max(60),
+        // The deeper settings are optional: a client that does not send them leaves what is saved as it is.
+        language: z.union([z.literal(''), z.enum(LANGUAGES)]).optional(),
+        notes_language: z.enum(NOTES_LANGUAGES).optional(),
+        consent_message: z.string().trim().max(500).optional(),
+        mom_sections: z
+          .array(z.enum(MOM_SECTIONS))
+          .min(1, 'Keep at least one section in the minutes of meeting.')
+          .refine((rows) => new Set(rows).size === rows.length, 'Each section may appear once.')
+          .optional(),
+        deliveries: deliveryRulesInput.optional(),
+      })
+    )
     .refine((rows) => new Set(rows.map((row) => row.source)).size === rows.length, 'Each console may appear once.'),
   max_concurrent: int(1, 4),
   max_minutes: int(5, 240),
@@ -24,11 +41,17 @@ export const settingsInput = z.object({
   consent_message: z.string().trim().min(1).max(500),
 });
 
-/** Stored values over the defaults; a console missing from the stored list keeps its default row. */
+/** Stored values over the defaults; a console missing from the stored list keeps its default row, and a row saved before the deeper settings existed keeps their defaults. */
 function merged(stored: Partial<NotetakerSettingsValues> | undefined): NotetakerSettingsValues {
   const values = { ...NOTETAKER_DEFAULTS, ...stored };
-  const sources = NOTETAKER_DEFAULTS.sources.map((fallback) => values.sources.find((row) => row.source === fallback.source) ?? fallback);
+  const sources = NOTETAKER_DEFAULTS.sources.map((fallback) => ({ ...fallback, ...values.sources.find((row) => row.source === fallback.source) }));
   return { ...values, sources };
+}
+
+/** A saved row: what was sent over what is already saved for that console, WhatsApp numbers kept as digits. */
+function savedRow(sent: z.infer<typeof settingsInput>['sources'][number], current: NotetakerSourceSetting): NotetakerSourceSetting {
+  const row: NotetakerSourceSetting = { ...current, ...Object.fromEntries(Object.entries(sent).filter(([, value]) => value !== undefined)) };
+  return { ...row, deliveries: row.deliveries.map((rule) => ({ ...rule, targets: rule.channel === 'WHATSAPP' ? rule.targets.map(whatsappNumber) : rule.targets })) };
 }
 
 export const notetakerSettingsService = {
@@ -38,7 +61,9 @@ export const notetakerSettingsService = {
   },
 
   async update(raw: unknown, by: string) {
-    const values = await validate(settingsInput, raw);
+    const input = await validate(settingsInput, raw);
+    const current = (await this.get()).sources;
+    const values = { ...input, sources: input.sources.map((row) => savedRow(row, current[NOTETAKER_SOURCES.indexOf(row.source)])) };
     await NotetakerSettingsModel.updateOne({ key: 'default' }, { $set: { values, updated_by: by } }, { upsert: true });
     return this.get();
   },

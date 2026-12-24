@@ -1,0 +1,159 @@
+{
+  "id": "ONB-084",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "K",
+    "name": "वेरिफिकेशन, कंटेंट और सेटिंग"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "Onboarding Questions वह table है जिसमें venues, hosts, club admins, brands और freelancers के जुड़ने से पहले के सवाल और Duncit के जवाब हैं।",
+  "covers": [
+    {
+      "topic": "The onboarding questions table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: the same answer every time",
+      "start": 16.4,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 25.1,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "Question, audience, sort order and status",
+      "start": 28.4,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "Search and the row actions",
+      "start": 42.4,
+      "time": "0:42",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: onboarding_onboarding_questions_table",
+      "start": 57.5,
+      "time": "0:57",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 76.2,
+  "title": "ऑनबोर्डिंग प्रश्न टेबल",
+  "description": "Onboarding Questions वह table है जिसमें venues, hosts, club admins, brands और freelancers के जुड़ने से पहले के सवाल और Duncit के जवाब हैं।",
+  "labels": [
+    "Onboarding",
+    "Onboarding Questions",
+    "table",
+    "search"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.09,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 24.77,
+      "time": "0:24",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 28.11,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 57.19,
+      "time": "0:57",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 71.31,
+      "time": "1:11",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_onboarding_questions_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Search onboarding questions about 'police verification'.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-084.hi.1080p.mp4",
+    "ONB-084.hi.720p.mp4",
+    "ONB-084.hi.480p.mp4",
+    "ONB-084.hi.360p.mp4",
+    "ONB-084.hi.srt",
+    "ONB-084.hi.vtt",
+    "ONB-084.hi.transcript.txt",
+    "ONB-084.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-084.hi.1080p.mp4",
+      "bytes": 12569277
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-084.hi.720p.mp4",
+      "bytes": 5614632
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-084.hi.480p.mp4",
+      "bytes": 3011940
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-084.hi.360p.mp4",
+      "bytes": 1861623
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T21:33:29.418Z",
+  "playlist_dir": "K-verification-content-and-settings"
+}

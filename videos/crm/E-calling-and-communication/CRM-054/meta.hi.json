@@ -1,0 +1,164 @@
+{
+  "id": "CRM-054",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "कॉलिंग और कम्युनिकेशन"
+  },
+  "order": 9,
+  "language": "hi",
+  "summary": "AI सुझाता है, आप तय करते हैं: action card देखें, बदलें या dismiss करें।",
+  "covers": [
+    {
+      "topic": "Action card",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "कोई action माँगें",
+      "start": 30.5,
+      "time": "0:30",
+      "seg": "s04"
+    },
+    {
+      "topic": "Create, Edit, Dismiss",
+      "start": 55.8,
+      "time": "0:55",
+      "seg": "s05"
+    },
+    {
+      "topic": "दूसरे कार्ड और बातचीत साफ़ करना",
+      "start": 70.7,
+      "time": "1:10",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: कार्ड का status",
+      "start": 87.7,
+      "time": "1:27",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 109.97,
+  "title": "Ask AI एक्शन कार्ड",
+  "description": "जब आप लीड assistant से कुछ करने को कहते हैं, तो वह उसे एक कार्ड के रूप में प्रस्तावित करता है (नया reminder, किसी reminder में बदलाव, ईमेल ड्राफ़्ट), Create, Edit और Dismiss के साथ। जब तक कोई व्यक्ति बटन न दबाए, कुछ नहीं चलता। यहाँ एक reminder कार्ड प्रस्तावित और dismiss किया गया।",
+  "labels": [
+    "CRM",
+    "Ask AI",
+    "action cards",
+    "reminder",
+    "human approval",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.43,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 23.84,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 30.18,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 87.39,
+      "time": "1:27",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 104.47,
+      "time": "1:44",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_set_crm_lead_ai_action_status",
+      "mode": "W"
+    },
+    {
+      "name": "crm_clear_crm_lead_ai_thread",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Mark that proposed reminder as done.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-054.hi.1080p.mp4",
+    "CRM-054.hi.720p.mp4",
+    "CRM-054.hi.480p.mp4",
+    "CRM-054.hi.360p.mp4",
+    "CRM-054.hi.srt",
+    "CRM-054.hi.vtt",
+    "CRM-054.hi.transcript.txt",
+    "CRM-054.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-054.hi.1080p.mp4",
+      "bytes": 20971597
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-054.hi.720p.mp4",
+      "bytes": 9355932
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-054.hi.480p.mp4",
+      "bytes": 4886072
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-054.hi.360p.mp4",
+      "bytes": 3052318
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "A reminder card was requested and then dismissed, so no reminder was created on the lead."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T23:03:13.972Z",
+  "playlist_dir": "E-calling-and-communication"
+}

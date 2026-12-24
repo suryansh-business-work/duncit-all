@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:05.851 --> 00:00:09.231
+When a guest leaves a pod,
+or a rental is cancelled,
+
+2
+00:00:09.251 --> 00:00:10.976
+the rent can be refunded.
+
+3
+00:00:11.639 --> 00:00:16.214
+In the rental drawer, the Refund section
+shows where that refund stands.
+
+4
+00:00:17.019 --> 00:00:18.607
+Why does it exist?
+
+5
+00:00:19.269 --> 00:00:22.157
+Razorpay’s record is the proof of a
+refund.
+
+6
+00:00:22.832 --> 00:00:27.894
+So a rental refund is paid through
+Razorpay, and is not marked paid by hand.
+
+7
+00:00:28.694 --> 00:00:32.032
+Only finance managers can send a rental
+refund.
+
+8
+00:00:32.719 --> 00:00:34.494
+The server checks the role.
+
+9
+00:00:35.288 --> 00:00:39.463
+In the Refund section you see the state,
+here Needs Finance review.
+
+10
+00:00:40.125 --> 00:00:43.376
+Refund eligible is what the guest may get
+back.
+
+11
+00:00:44.038 --> 00:00:49.213
+Refund pending, Refunded and Refund
+outstanding show how much is on its way,
+
+12
+00:00:49.250 --> 00:00:51.101
+done, and still to pay.
+
+13
+00:00:51.738 --> 00:00:54.713
+Why it needs review gives the reason in
+words.
+
+14
+00:00:55.376 --> 00:00:59.243
+Here the rental was marked refunded by
+hand with a typed reference,
+
+15
+00:00:59.263 --> 00:01:03.676
+before any Razorpay refund confirmed it,
+and the page flags that.
+
+16
+00:01:04.338 --> 00:01:08.218
+Below is Razorpay refunds,
+which lists the real refunds,
+
+17
+00:01:08.238 --> 00:01:09.751
+and says none yet.
+
+18
+00:01:10.413 --> 00:01:15.526
+The Send refund via Razorpay button pays
+the outstanding amount through Razorpay.
+
+19
+00:01:16.201 --> 00:01:18.301
+A confirmation comes first.
+
+20
+00:01:18.963 --> 00:01:21.901
+We only point at it, and never press it.
+
+21
+00:01:22.500 --> 00:01:26.713
+Proofs, such as notes and photos,
+are optional extras.
+
+22
+00:01:27.517 --> 00:01:33.330
+The MCP way: ask Claude to send the rental
+refund with a note, and to wait for you.
+
+23
+00:01:33.955 --> 00:01:35.242
+The tool is venues_send_rental_refund.
+
+24
+00:01:37.192 --> 00:01:41.410
+It is a write that moves money,
+so it stops, shows the guest and the
+
+25
+00:01:41.430 --> 00:01:44.130
+amount, and waits for your clear yes.
+
+26
+00:01:45.933 --> 00:01:48.046
+Next, Rental Settings.
+
+27
+00:01:48.708 --> 00:01:50.146
+Thanks for watching.

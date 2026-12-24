@@ -1,0 +1,20 @@
+Your profile page
+ONB-008 · EN
+
+[0:05] What it is
+The Profile page is the same in every Duncit portal. It shows who you are signed in as, and the access roles on your account.
+
+[0:15] Why it exists
+It lets you check your own account details and see which roles let you into this portal.
+
+[0:21] What it is used for
+Every staff member, after the first sign in, or whenever a detail changes.
+
+[0:27] What you can do
+Open it from your name at the top right. Read the account details and the access roles. Changing a phone number sends a code to that number, so I only look. When you are done, sign out from here.
+
+[0:43] Do it with MCP
+Ask the assistant to show your profile as Duncit MCP sees it. It calls mcp whoami. It only reads, so nothing about your account changes.
+
+[0:56] Outro
+Thanks for watching.

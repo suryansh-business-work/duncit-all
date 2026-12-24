@@ -1,0 +1,56 @@
+{
+  "id": "ONB-069",
+  "lang": "hi",
+  "duration": 96.15,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.04,
+      "text": "Anchor के nearby workspace में map search circle और हर match का pin दिखाता है। Match panel सीधी रेखा, driving और walking दूरी दिखाता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 21.23,
+      "end": 28.68,
+      "text": "सीधी रेखा सड़क नहीं होती। Visit की योजना से पहले staff को असली यात्रा की दूरी चाहिए।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.34,
+      "end": 32.32,
+      "text": "वे staff जो visits की योजना बनाते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.98,
+      "end": 47.89,
+      "text": "Legend रंगों के नाम बताती है: search centre, hosts, venues, creators और communities। Fit all हर pin को frame में लाता है। Hide map map को हटा देता है, और Show map उसे वापस लाता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.55,
+      "end": 73.7,
+      "text": "किसी match पर click कीजिए और उसका panel सीधी रेखा की दूरी देता है, जबकि driving और walking तब तक not measured कहते हैं जब तक कोई उन्हें नापे नहीं। Measure driving and walking Google Routes से पूछता है, जो एक paid lookup है, इसलिए मैं सिर्फ़ उसकी ओर इशारा करता हूँ। Rows tick करने पर Measure routes एक साथ कई नापता है, पच्चीस तक।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 74.35,
+      "end": 89.87,
+      "text": "असिस्टेंट matches को strategic get mapping results से पढ़ता है और strategic calculate distance से नापता है, जो Google Routes से पूछता है और सेव होने वाला reason माँगता है। वह बताता है कि दूरी सीधी रेखा है या route।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 91.55,
+      "end": 93.65,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

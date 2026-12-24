@@ -1,0 +1,56 @@
+{
+  "id": "ADM-017",
+  "lang": "hi",
+  "duration": 112.84,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 13.99,
+      "text": "यह dashboard ईमेल validation के trends दिखाता है: कितने addresses valid थे, कितने risky, और कितने invalid।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.65,
+      "end": 23.32,
+      "text": "क्यों? ख़राब ईमेल डेटा sending reputation को नुक़सान पहुँचाता है, और यह पेज ख़राब डेटा जल्दी दिखा देता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.97,
+      "end": 26.78,
+      "text": "Marketing और support teams इसे पढ़ती हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.43,
+      "end": 45.73,
+      "text": "ऊपर period चुनिए, और Compare with का विकल्प। Tiles दिखाते हैं कि कितने checks चले, कितने अलग addresses, valid rate क्या है, और कितने valid, risky या invalid थे। Risky का मतलब है कि मेल पहुँच सकता है पर address संदिग्ध लगता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 70.82,
+      "end": 86.61,
+      "text": "और नीचे Checks by console दिखाता है कि कौन से console ने हर check चलाया, जैसे CRM और Admin। Checks that failed fail हुए checks की सूची देता है, और ranking table सबसे ज़्यादा validate करने वाले consoles दिखाती है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 87.27,
+      "end": 106.57,
+      "text": "MCP से करें। पूछिए कि इस महीने के कितने ईमेल validations valid, risky या invalid थे, और कौन सा check सबसे ज़्यादा fail हुआ। असिस्टेंट analytics entity analytics, और platform email validations table चलाता है। दोनों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 108.24,
+      "end": 110.34,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

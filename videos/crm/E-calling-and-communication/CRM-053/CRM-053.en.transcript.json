@@ -1,0 +1,63 @@
+{
+  "id": "CRM-053",
+  "lang": "en",
+  "duration": 95.13,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.78,
+      "text": "Ask AI is a chat about one lead. It opens at the side of the lead page and answers with the lead data as its context."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.45,
+      "end": 19.65,
+      "text": "You get a short brief before a call without reading every tab."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.31,
+      "end": 23.43,
+      "text": "Sales staff preparing a call or an email."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 24.09,
+      "end": 34.53,
+      "text": "What the assistant knows shows how much of the lead it reads, in tokens and sources. Open it to see exactly which details are shared with the AI."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 35.19,
+      "end": 46.39,
+      "text": "Type a question at the bottom and press Send. Here we ask for a short summary and where we stand. The answer arrives in the chat in a few seconds."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 59.01,
+      "end": 70.93,
+      "text": "The microphone lets you speak instead of typing. The circle arrow at the top starts a new conversation: it clears this one at once, so use it only when you are done."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 71.58,
+      "end": 86.77,
+      "text": "With MCP, ask: what should I say to this lead? crm_ask_crm_lead_ai asks the same assistant with the same lead context, and crm_crm_lead_ai_thread reads the conversation so far."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 88.44,
+      "end": 94.23,
+      "text": "Next, the action cards Ask AI can offer. Thanks for watching."
+    }
+  ]
+}

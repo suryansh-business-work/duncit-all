@@ -1,0 +1,17 @@
+Change logs और Admin change logs
+
+खाते के किस field को किसने और कब बदला। आप User Change Logs table देखेंगे: old और new data, action, actor और source के साथ, फिर Admin Change Logs tab।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:26 कौन इस्तेमाल करता है
+0:31 आप क्या कर सकते हैं
+1:05 MCP से कैसे करें
+1:20 समापन
+
+MCP tools: users_user_change_logs_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show who changed Asha's phone number and email, with old and new values."
+
+#Duncit #Admin #userdetails #changelogs #audit

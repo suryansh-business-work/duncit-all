@@ -1,0 +1,161 @@
+{
+  "id": "ONB-058",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "एक्सटर्नल सर्वे"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "सवालों के पहले समूह में Short answer, Paragraph, Single choice, Multiple choice, Dropdown, Picture choice और Yes या No हैं।",
+  "covers": [
+    {
+      "topic": "The text and choice types",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: the right type, easy analysis",
+      "start": 16,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 20.6,
+      "time": "0:20",
+      "seg": "s03"
+    },
+    {
+      "topic": "Free text and choices",
+      "start": 22.9,
+      "time": "0:22",
+      "seg": "s04"
+    },
+    {
+      "topic": "Yes or No, and Required",
+      "start": 43.8,
+      "time": "0:43",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: onboarding_update_external_survey",
+      "start": 58.6,
+      "time": "0:58",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 79.7,
+  "title": "प्रश्न प्रकार (1): टेक्स्ट और चॉइस",
+  "description": "सवालों के पहले समूह में Short answer, Paragraph, Single choice, Multiple choice, Dropdown, Picture choice और Yes या No हैं।",
+  "labels": [
+    "Onboarding",
+    "external surveys",
+    "question types",
+    "choice",
+    "text"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.68,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 20.28,
+      "time": "0:20",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 22.61,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 58.28,
+      "time": "0:58",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 74.79,
+      "time": "1:14",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_update_external_survey",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Add a single-choice question 'Which city do you host in' with 4 options to survey SURVEY-DEMO-1.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-058.hi.1080p.mp4",
+    "ONB-058.hi.720p.mp4",
+    "ONB-058.hi.480p.mp4",
+    "ONB-058.hi.360p.mp4",
+    "ONB-058.hi.srt",
+    "ONB-058.hi.vtt",
+    "ONB-058.hi.transcript.txt",
+    "ONB-058.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-058.hi.1080p.mp4",
+      "bytes": 10048146
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-058.hi.720p.mp4",
+      "bytes": 4901772
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-058.hi.480p.mp4",
+      "bytes": 2754433
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-058.hi.360p.mp4",
+      "bytes": 1777106
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T06:22:55.059Z",
+  "playlist_dir": "H-external-surveys",
+  "needs_decision": "Questions were only added on the screen and the page was left without saving: no survey was created."
+}

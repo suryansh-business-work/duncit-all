@@ -1,0 +1,17 @@
+Pod promotions: the promotions list and funnel
+
+Publishing › Pod promotions: banners made from each upcoming pod and posted ahead of it with a tracking link. Summary counters from planned to revenue, the promotions table one row per pod, the drawer with funnel, and cancel.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:25 Who uses it
+0:28 What you can do
+1:00 Do it with MCP
+1:19 Outro
+
+MCP tools: marketing_pod_promo_summary (read-only), marketing_pod_promos_table (read-only), marketing_pod_promo (read-only), marketing_cancel_pod_promo (writes)
+Sample prompt: "Which pod promotions failed this week and why?"
+
+#Duncit #Marketing #podpromotions #banners #trackinglink #funnel

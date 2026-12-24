@@ -1,0 +1,17 @@
+प्रश्न प्रकार (2): स्केल, नंबर और संपर्क
+
+सवालों के दूसरे समूह में Section, Rating, Net Promoter Score, Number, Email, Phone और Date हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:20 किस काम आता है
+0:23 आप क्या कर सकते हैं
+0:56 MCP से कैसे करें
+1:08 समापन
+
+MCP tools: onboarding_update_external_survey (बदलाव)
+सैंपल प्रॉम्प्ट: "Add an NPS question 'How likely are you to recommend Duncit' to survey SURVEY-DEMO-1."
+
+#Duncit #Onboarding #externalsurveys #questiontypes #rating #NPS #contact

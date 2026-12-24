@@ -1,0 +1,22 @@
+Account Health: स्कोर, एडजस्ट और हिस्ट्री
+ADM-032 · HI
+
+[0:05] यह क्या है
+Account Health 0 से 100 का score है, red, yellow या green band के साथ। Ring में यह व्यक्ति 100 पर है।
+
+[0:14] यह क्यों है
+क्यों? यह अच्छे व्यवहार को reward करता है और बार-बार होने वाली problems को सीमित करता है।
+
+[0:22] कौन इस्तेमाल करता है
+Support और trust staff इसे इस्तेमाल करते हैं।
+
+[0:26] आप क्या कर सकते हैं
+Ring के नीचे की line में लिखा है: base 100, admin adjustment, और final score। नीचे की history में हर पुराना adjustment दिखता है। यहाँ अभी कोई नहीं है।
+Score बदलने के लिए Adjust दबाइए। Decrease या Increase चुनिए, size लिखिए, और एक remark लिखिए। व्यक्ति अपना meter दबाने पर remark देखता है, इसलिए उसे neutral रखिए। हम यहीं रुककर cancel करते हैं, इसलिए कुछ सेव नहीं होता।
+असली save के बाद adjustment history में दिखता है। आप वहीं उसे edit या delete कर सकते हैं, और delete करने पर confirm पूछा जाता है।
+
+[1:09] MCP से कैसे करें
+MCP से करें। कहिए कि किसी व्यक्ति की account health दस घटाओ, remark के साथ, और पहले preview दिखाओ। असिस्टेंट users user account health पढ़ता है, projected score दिखाता है, और आपकी हाँ का इंतज़ार करता है। उसके बाद ही users adjust health चलता है। Edit और delete adjustment भी इसी तरह चलते हैं।
+
+[1:34] समापन
+देखने के लिए धन्यवाद।

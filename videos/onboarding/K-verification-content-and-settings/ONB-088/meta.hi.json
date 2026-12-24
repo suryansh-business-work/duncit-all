@@ -1,0 +1,165 @@
+{
+  "id": "ONB-088",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "K",
+    "name": "वेरिफिकेशन, कंटेंट और सेटिंग"
+  },
+  "order": 7,
+  "language": "hi",
+  "summary": "Settings में rich-text intro है जो हर onboarding flow में सबसे पहले दिखता है: Host, Venue, Product और Club Admin। इसमें website का address भी है।",
+  "covers": [
+    {
+      "topic": "The intro text per role and the website",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: explain the journey",
+      "start": 17.9,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "Editors and Improve with AI",
+      "start": 30.8,
+      "time": "0:30",
+      "seg": "s04"
+    },
+    {
+      "topic": "The website address and Save",
+      "start": 49.4,
+      "time": "0:49",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: onboarding_onboarding_intro, onboarding_update_onboarding_intro",
+      "start": 65.9,
+      "time": "1:05",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 85.87,
+  "title": "सेटिंग: रोल-वार इंट्रो टेक्स्ट और वेबसाइट",
+  "description": "Settings में rich-text intro है जो हर onboarding flow में सबसे पहले दिखता है: Host, Venue, Product और Club Admin। इसमें website का address भी है।",
+  "labels": [
+    "Onboarding",
+    "Settings",
+    "intro text",
+    "rich text",
+    "website"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.65,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 28.03,
+      "time": "0:28",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 30.47,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 65.63,
+      "time": "1:05",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 80.96,
+      "time": "1:20",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_onboarding_intro",
+      "mode": "R"
+    },
+    {
+      "name": "onboarding_update_onboarding_intro",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show the current Host onboarding intro text.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-088.hi.1080p.mp4",
+    "ONB-088.hi.720p.mp4",
+    "ONB-088.hi.480p.mp4",
+    "ONB-088.hi.360p.mp4",
+    "ONB-088.hi.srt",
+    "ONB-088.hi.vtt",
+    "ONB-088.hi.transcript.txt",
+    "ONB-088.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-088.hi.1080p.mp4",
+      "bytes": 19695864
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-088.hi.720p.mp4",
+      "bytes": 8140322
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-088.hi.480p.mp4",
+      "bytes": 4179552
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-088.hi.360p.mp4",
+      "bytes": 2510091
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T20:15:07.184Z",
+  "playlist_dir": "K-verification-content-and-settings",
+  "needs_decision": "Save was not pressed: the intro text is the first screen every new applicant sees."
+}

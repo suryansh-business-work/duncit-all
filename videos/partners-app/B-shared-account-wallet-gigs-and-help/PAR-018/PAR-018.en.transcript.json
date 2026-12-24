@@ -1,0 +1,56 @@
+{
+  "id": "PAR-018",
+  "lang": "en",
+  "duration": 88.75,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.3,
+      "text": "Gig Jobs is a board of paid work around events: photographers, DJs, caterers, decorators and more, posted by hosts, venues and brands."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.96,
+      "end": 24.49,
+      "text": "Why? Event owners find help near them, and freelancers find work, without leaving Duncit."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.14,
+      "end": 34.66,
+      "text": "Hosts, venues, clubs and brands post gigs. Freelancers join with Join as a freelancer, which opens the Duncit app."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 37.88,
+      "end": 50.13,
+      "text": "Search gigs by words, then narrow by category and city. Each card shows the category, the event type and the title. Your own gigs carry a Your gig tag."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 50.78,
+      "end": 65.46,
+      "text": "Open a gig to read what is needed under Looking for. A freelancer presses express interest and adds a note. Contact details unlock only after that, with a notice about how Duncit charges for it."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 66.12,
+      "end": 82.48,
+      "text": "Ask: find photographer gigs in my city. The assistant calls gig jobs gig jobs and gig jobs gig job, which only read. Expressing interest uses gig jobs express gig interest, a write that needs a reason."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 84.15,
+      "end": 85.73,
+      "text": "Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "id": "CRM-052",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "कॉलिंग और कम्युनिकेशन"
+  },
+  "order": 7,
+  "language": "hi",
+  "summary": "कॉल को transcript, सारांश और अगले क़दम में बदलें।",
+  "covers": [
+    {
+      "topic": "Transcript और AI सारांश",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "सारांश पढ़ना",
+      "start": 31.1,
+      "time": "0:31",
+      "seg": "s04"
+    },
+    {
+      "topic": "Retry summary और Get transcript",
+      "start": 42.7,
+      "time": "0:42",
+      "seg": "s05"
+    },
+    {
+      "topic": "Follow-up reminder",
+      "start": 61,
+      "time": "1:01",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: सारांश और रिमाइंडर",
+      "start": 76.1,
+      "time": "1:16",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 101.6,
+  "title": "ट्रांसक्रिप्ट, AI सारांश और फ़ॉलो-अप रिमाइंडर",
+  "description": "रिकॉर्ड हुई कॉल कैसे टेक्स्ट और नोट बनती है: recording के नीचे transcript, AI summary कार्ड जिसमें sentiment, outcome, key points और follow-ups हैं, Retry summary, Get transcript, और वह follow-up reminder जो सारांश बना सकता है।",
+  "labels": [
+    "CRM",
+    "transcript",
+    "AI summary",
+    "follow-up",
+    "reminder",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.64,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 23.92,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 30.76,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 75.76,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 95.44,
+      "time": "1:35",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_request_communication_transcript",
+      "mode": "W"
+    },
+    {
+      "name": "crm_summarize_communication_log",
+      "mode": "W"
+    },
+    {
+      "name": "crm_create_crm_reminder",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Summarise the last call with this lead and add a follow-up reminder.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-052.hi.1080p.mp4",
+    "CRM-052.hi.720p.mp4",
+    "CRM-052.hi.480p.mp4",
+    "CRM-052.hi.360p.mp4",
+    "CRM-052.hi.srt",
+    "CRM-052.hi.vtt",
+    "CRM-052.hi.transcript.txt",
+    "CRM-052.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-052.hi.1080p.mp4",
+      "bytes": 14580243
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-052.hi.720p.mp4",
+      "bytes": 6566231
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-052.hi.480p.mp4",
+      "bytes": 3621493
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-052.hi.360p.mp4",
+      "bytes": 2310439
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "Retry summary was not pressed: it would replace the stored summary of a real call."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T22:18:59.157Z",
+  "playlist_dir": "E-calling-and-communication"
+}

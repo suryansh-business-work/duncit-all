@@ -6,6 +6,205 @@
  },
  "videos": [
   {
+   "id": "CRM-036",
+   "playlist": "D",
+   "order": 9,
+   "path": "D-inside-a-lead-detail-page/CRM-036",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Survey: share a public link, revoke and delete",
+    "hi": "सर्वे: पब्लिक लिंक शेयर, रद्द और डिलीट"
+   },
+   "duration_seconds": {
+    "en": 89.1,
+    "hi": 91.93
+   },
+   "summary": {
+    "en": "Share, revoke and delete a lead survey link, with MCP tools.",
+    "hi": "लीड सर्वे लिंक शेयर, रद्द और डिलीट करना, और MCP tool।"
+   },
+   "tags": [
+    "CRM",
+    "Survey",
+    "public link",
+    "revoke",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_generate_lead_survey_link",
+     "mode": "W"
+    },
+    {
+     "name": "onboarding_revoke_lead_survey_link",
+     "mode": "W"
+    },
+    {
+     "name": "onboarding_delete_lead_survey_entry",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.65,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 18.26,
+      "time": "0:18",
+      "title": "Who uses it"
+     },
+     {
+      "start": 22.43,
+      "time": "0:22",
+      "title": "What you can do"
+     },
+     {
+      "start": 70.94,
+      "time": "1:10",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 83.01,
+      "time": "1:23",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 12.07,
+      "time": "0:12",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 18.05,
+      "time": "0:18",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 22.49,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 74.35,
+      "time": "1:14",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 86.25,
+      "time": "1:26",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Generate link",
+      "start": 22.7,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "The public page",
+      "start": 33.9,
+      "time": "0:33",
+      "seg": "s05"
+     },
+     {
+      "topic": "Revoke a link",
+      "start": 45.4,
+      "time": "0:45",
+      "seg": "s06"
+     },
+     {
+      "topic": "Delete an entry",
+      "start": 57.5,
+      "time": "0:57",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: survey links",
+      "start": 71.2,
+      "time": "1:11",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Generate link",
+      "start": 22.8,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "पब्लिक पेज",
+      "start": 36.1,
+      "time": "0:36",
+      "seg": "s05"
+     },
+     {
+      "topic": "लिंक रद्द करें",
+      "start": 47,
+      "time": "0:46",
+      "seg": "s06"
+     },
+     {
+      "topic": "Entry डिलीट करें",
+      "start": 59.4,
+      "time": "0:59",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: सर्वे लिंक",
+      "start": 74.6,
+      "time": "1:14",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
    "id": "CRM-028",
    "playlist": "D",
    "order": 16,
@@ -2407,9 +2606,853 @@
      "360p"
     ]
    }
+  },
+  {
+   "id": "CRM-042",
+   "playlist": "D",
+   "order": 29,
+   "path": "D-inside-a-lead-detail-page/CRM-042",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Social chats tab",
+    "hi": "सोशल चैट टैब"
+   },
+   "duration_seconds": {
+    "en": 63.6,
+    "hi": 65.47
+   },
+   "summary": {
+    "en": "Reading social chats of a lead, with MCP tools.",
+    "hi": "लीड की सोशल चैट पढ़ना, और MCP tool।"
+   },
+   "tags": [
+    "CRM",
+    "Social chats",
+    "Instagram",
+    "messages",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_chat_history",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_social_chat_history_thread",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.44,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.12,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 23.89,
+      "time": "0:23",
+      "title": "What you can do"
+     },
+     {
+      "start": 44.34,
+      "time": "0:44",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 57.18,
+      "time": "0:57",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.65,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 21.89,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 26.21,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 46.8,
+      "time": "0:46",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 59.26,
+      "time": "0:59",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Social chats tab",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "How a chat is matched",
+      "start": 24.2,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "Communications tab",
+      "start": 36,
+      "time": "0:36",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: social chats",
+      "start": 44.6,
+      "time": "0:44",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Social chats टैब",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "चैट कैसे मिलाई जाती है",
+      "start": 26.5,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Communications टैब",
+      "start": 38.1,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: सोशल चैट",
+      "start": 47.1,
+      "time": "0:47",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-043",
+   "playlist": "D",
+   "order": 30,
+   "path": "D-inside-a-lead-detail-page/CRM-043",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Linked hosts and Custom fields tabs",
+    "hi": "लिंक्ड होस्ट और कस्टम फील्ड टैब"
+   },
+   "duration_seconds": {
+    "en": 66.8,
+    "hi": 68.77
+   },
+   "summary": {
+    "en": "Linked hosts and custom fields of a lead, with MCP tools.",
+    "hi": "लीड के linked hosts और custom fields, और MCP tool।"
+   },
+   "tags": [
+    "CRM",
+    "Linked hosts",
+    "Custom fields",
+    "Dynamic Fields",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_dynamic_fields",
+     "mode": "R"
+    },
+    {
+     "name": "crm_venue_lead",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.87,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.36,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.84,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 48.84,
+      "time": "0:48",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 61.3,
+      "time": "1:01",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.78,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.41,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 30.14,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 51.61,
+      "time": "0:51",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 63.58,
+      "time": "1:03",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Linked hosts",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Linked hosts tab",
+      "start": 27.1,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Custom fields tab",
+      "start": 37,
+      "time": "0:37",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: custom fields",
+      "start": 49.1,
+      "time": "0:49",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Linked hosts",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Linked hosts टैब",
+      "start": 30.4,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Custom fields टैब",
+      "start": 40.4,
+      "time": "0:40",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: custom fields",
+      "start": 51.9,
+      "time": "0:51",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-044",
+   "playlist": "D",
+   "order": 31,
+   "path": "D-inside-a-lead-detail-page/CRM-044",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Nearby tab on a lead",
+    "hi": "लीड पर नियरबाय टैब"
+   },
+   "duration_seconds": {
+    "en": 67.4,
+    "hi": 71.47
+   },
+   "summary": {
+    "en": "Finding who Duncit already has near a lead, with MCP tools.",
+    "hi": "लीड के पास Duncit के पास पहले से कौन है, यह ढूँढना, और MCP tool।"
+   },
+   "tags": [
+    "CRM",
+    "Nearby",
+    "map",
+    "shortlists",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_strategic_nearby_for_lead",
+     "mode": "R"
+    },
+    {
+     "name": "onboarding_strategic_nearby_matches_table",
+     "mode": "R"
+    },
+    {
+     "name": "onboarding_find_strategic_nearby",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.08,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.03,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 29.08,
+      "time": "0:29",
+      "title": "What you can do"
+     },
+     {
+      "start": 46.38,
+      "time": "0:46",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 61.26,
+      "time": "1:01",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 21.2,
+      "time": "0:21",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.21,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 32.18,
+      "time": "0:32",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 50.33,
+      "time": "0:50",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 65.79,
+      "time": "1:05",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Nearby tab",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Pick an address and radius",
+      "start": 29.4,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Shortlists and PDF",
+      "start": 38.2,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: nearby partners",
+      "start": 46.7,
+      "time": "0:46",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Nearby टैब",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "पता और radius चुनना",
+      "start": 32.5,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Shortlists और PDF",
+      "start": 41.3,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: पास के partners",
+      "start": 50.6,
+      "time": "0:50",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-045",
+   "playlist": "D",
+   "order": 32,
+   "path": "D-inside-a-lead-detail-page/CRM-045",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Strategic Network tab",
+    "hi": "स्ट्रैटेजिक नेटवर्क टैब"
+   },
+   "duration_seconds": {
+    "en": 70.93,
+    "hi": 74.6
+   },
+   "summary": {
+    "en": "Reading the strategic network of a lead, with MCP tools.",
+    "hi": "लीड का strategic network पढ़ना, और MCP tool।"
+   },
+   "tags": [
+    "CRM",
+    "Strategic Network",
+    "connections",
+    "evidence",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_strategic_lead_network",
+     "mode": "R"
+    },
+    {
+     "name": "strategic_get_connections",
+     "mode": "R"
+    },
+    {
+     "name": "strategic_get_score_evidence",
+     "mode": "R"
+    },
+    {
+     "name": "onboarding_sync_strategic_crm",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.74,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.3,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.45,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 46.82,
+      "time": "0:46",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 61.63,
+      "time": "1:01",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.22,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.11,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 27.9,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 51.77,
+      "time": "0:51",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 65.94,
+      "time": "1:05",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Strategic Network tab",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Not researched yet",
+      "start": 25.8,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Location and Open in Strategic Onboarding",
+      "start": 37,
+      "time": "0:37",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: connections with evidence",
+      "start": 47.1,
+      "time": "0:47",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Strategic Network टैब",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "अभी research नहीं हुई",
+      "start": 28.2,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Location और Open in Strategic Onboarding",
+      "start": 41.1,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: evidence के साथ connections",
+      "start": 52.1,
+      "time": "0:52",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
   }
  ],
  "topics": [
+  {
+   "topic": "Generate link",
+   "language": "en",
+   "video": "CRM-036",
+   "title": "Survey: share a public link, revoke and delete",
+   "start": 22.7,
+   "time": "0:22",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "The public page",
+   "language": "en",
+   "video": "CRM-036",
+   "title": "Survey: share a public link, revoke and delete",
+   "start": 33.9,
+   "time": "0:33",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Revoke a link",
+   "language": "en",
+   "video": "CRM-036",
+   "title": "Survey: share a public link, revoke and delete",
+   "start": 45.4,
+   "time": "0:45",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Delete an entry",
+   "language": "en",
+   "video": "CRM-036",
+   "title": "Survey: share a public link, revoke and delete",
+   "start": 57.5,
+   "time": "0:57",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: survey links",
+   "language": "en",
+   "video": "CRM-036",
+   "title": "Survey: share a public link, revoke and delete",
+   "start": 71.2,
+   "time": "1:11",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Generate link",
+   "language": "hi",
+   "video": "CRM-036",
+   "title": "सर्वे: पब्लिक लिंक शेयर, रद्द और डिलीट",
+   "start": 22.8,
+   "time": "0:22",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "पब्लिक पेज",
+   "language": "hi",
+   "video": "CRM-036",
+   "title": "सर्वे: पब्लिक लिंक शेयर, रद्द और डिलीट",
+   "start": 36.1,
+   "time": "0:36",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "लिंक रद्द करें",
+   "language": "hi",
+   "video": "CRM-036",
+   "title": "सर्वे: पब्लिक लिंक शेयर, रद्द और डिलीट",
+   "start": 47,
+   "time": "0:46",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Entry डिलीट करें",
+   "language": "hi",
+   "video": "CRM-036",
+   "title": "सर्वे: पब्लिक लिंक शेयर, रद्द और डिलीट",
+   "start": 59.4,
+   "time": "0:59",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: सर्वे लिंक",
+   "language": "hi",
+   "video": "CRM-036",
+   "title": "सर्वे: पब्लिक लिंक शेयर, रद्द और डिलीट",
+   "start": 74.6,
+   "time": "1:14",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
   {
    "topic": "Lead page: hero and tiles",
    "language": "en",
@@ -3447,6 +4490,326 @@
    "title": "कैंपेन टैब",
    "start": 43.6,
    "time": "0:43",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Social chats tab",
+   "language": "en",
+   "video": "CRM-042",
+   "title": "Social chats tab",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "How a chat is matched",
+   "language": "en",
+   "video": "CRM-042",
+   "title": "Social chats tab",
+   "start": 24.2,
+   "time": "0:24",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Communications tab",
+   "language": "en",
+   "video": "CRM-042",
+   "title": "Social chats tab",
+   "start": 36,
+   "time": "0:36",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: social chats",
+   "language": "en",
+   "video": "CRM-042",
+   "title": "Social chats tab",
+   "start": 44.6,
+   "time": "0:44",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Social chats टैब",
+   "language": "hi",
+   "video": "CRM-042",
+   "title": "सोशल चैट टैब",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "चैट कैसे मिलाई जाती है",
+   "language": "hi",
+   "video": "CRM-042",
+   "title": "सोशल चैट टैब",
+   "start": 26.5,
+   "time": "0:26",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Communications टैब",
+   "language": "hi",
+   "video": "CRM-042",
+   "title": "सोशल चैट टैब",
+   "start": 38.1,
+   "time": "0:38",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: सोशल चैट",
+   "language": "hi",
+   "video": "CRM-042",
+   "title": "सोशल चैट टैब",
+   "start": 47.1,
+   "time": "0:47",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Linked hosts",
+   "language": "en",
+   "video": "CRM-043",
+   "title": "Linked hosts and Custom fields tabs",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Linked hosts tab",
+   "language": "en",
+   "video": "CRM-043",
+   "title": "Linked hosts and Custom fields tabs",
+   "start": 27.1,
+   "time": "0:27",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Custom fields tab",
+   "language": "en",
+   "video": "CRM-043",
+   "title": "Linked hosts and Custom fields tabs",
+   "start": 37,
+   "time": "0:37",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: custom fields",
+   "language": "en",
+   "video": "CRM-043",
+   "title": "Linked hosts and Custom fields tabs",
+   "start": 49.1,
+   "time": "0:49",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Linked hosts",
+   "language": "hi",
+   "video": "CRM-043",
+   "title": "लिंक्ड होस्ट और कस्टम फील्ड टैब",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Linked hosts टैब",
+   "language": "hi",
+   "video": "CRM-043",
+   "title": "लिंक्ड होस्ट और कस्टम फील्ड टैब",
+   "start": 30.4,
+   "time": "0:30",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Custom fields टैब",
+   "language": "hi",
+   "video": "CRM-043",
+   "title": "लिंक्ड होस्ट और कस्टम फील्ड टैब",
+   "start": 40.4,
+   "time": "0:40",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: custom fields",
+   "language": "hi",
+   "video": "CRM-043",
+   "title": "लिंक्ड होस्ट और कस्टम फील्ड टैब",
+   "start": 51.9,
+   "time": "0:51",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Nearby tab",
+   "language": "en",
+   "video": "CRM-044",
+   "title": "Nearby tab on a lead",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Pick an address and radius",
+   "language": "en",
+   "video": "CRM-044",
+   "title": "Nearby tab on a lead",
+   "start": 29.4,
+   "time": "0:29",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Shortlists and PDF",
+   "language": "en",
+   "video": "CRM-044",
+   "title": "Nearby tab on a lead",
+   "start": 38.2,
+   "time": "0:38",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: nearby partners",
+   "language": "en",
+   "video": "CRM-044",
+   "title": "Nearby tab on a lead",
+   "start": 46.7,
+   "time": "0:46",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Nearby टैब",
+   "language": "hi",
+   "video": "CRM-044",
+   "title": "लीड पर नियरबाय टैब",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "पता और radius चुनना",
+   "language": "hi",
+   "video": "CRM-044",
+   "title": "लीड पर नियरबाय टैब",
+   "start": 32.5,
+   "time": "0:32",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Shortlists और PDF",
+   "language": "hi",
+   "video": "CRM-044",
+   "title": "लीड पर नियरबाय टैब",
+   "start": 41.3,
+   "time": "0:41",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: पास के partners",
+   "language": "hi",
+   "video": "CRM-044",
+   "title": "लीड पर नियरबाय टैब",
+   "start": 50.6,
+   "time": "0:50",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Strategic Network tab",
+   "language": "en",
+   "video": "CRM-045",
+   "title": "Strategic Network tab",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Not researched yet",
+   "language": "en",
+   "video": "CRM-045",
+   "title": "Strategic Network tab",
+   "start": 25.8,
+   "time": "0:25",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Location and Open in Strategic Onboarding",
+   "language": "en",
+   "video": "CRM-045",
+   "title": "Strategic Network tab",
+   "start": 37,
+   "time": "0:37",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: connections with evidence",
+   "language": "en",
+   "video": "CRM-045",
+   "title": "Strategic Network tab",
+   "start": 47.1,
+   "time": "0:47",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Strategic Network टैब",
+   "language": "hi",
+   "video": "CRM-045",
+   "title": "स्ट्रैटेजिक नेटवर्क टैब",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "अभी research नहीं हुई",
+   "language": "hi",
+   "video": "CRM-045",
+   "title": "स्ट्रैटेजिक नेटवर्क टैब",
+   "start": 28.2,
+   "time": "0:28",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Location और Open in Strategic Onboarding",
+   "language": "hi",
+   "video": "CRM-045",
+   "title": "स्ट्रैटेजिक नेटवर्क टैब",
+   "start": 41.1,
+   "time": "0:41",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: evidence के साथ connections",
+   "language": "hi",
+   "video": "CRM-045",
+   "title": "स्ट्रैटेजिक नेटवर्क टैब",
+   "start": 52.1,
+   "time": "0:52",
    "playlist": "D",
    "playlist_name": "Inside a lead (detail page)"
   }

@@ -1,0 +1,17 @@
+Rentals board and booking detail drawer
+
+Rented Items lists every item guests rented for a pod: what was paid, how the rental closed, what the guest is owed and what the venue earns. This video explains the columns and the detail drawer with its sections: rental, who rented it, the pod, where to return it, money, refund, payment and activity.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:30 Who uses it
+0:36 What you can do
+1:32 Do it with MCP
+1:47 Outro
+
+MCP tools: venues_rental_bookings_table (read-only), venues_rental_booking_detail (read-only)
+Sample prompt: "Show rental bookings with an outstanding refund."
+
+#Duncit #Finance #rentals #renteditems #bookingdetail #refundstatus #MCP

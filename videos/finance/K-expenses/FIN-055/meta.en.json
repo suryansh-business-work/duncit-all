@@ -1,0 +1,171 @@
+{
+  "id": "FIN-055",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "K",
+    "name": "Expenses"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "Open any expense to see two more ideas: compensation, which repays the person who paid out of pocket, and vendor refunds, which record money a vendor gave back. This video explains the compensation block, how its status is worked out, and the Refunds and timeline panel. Nothing was changed.",
+  "covers": [
+    {
+      "topic": "Repay the payer, record vendor refunds",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "What is still owed, what came back",
+      "start": 18.3,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "The finance team",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "The compensation block and the timeline",
+      "start": 34.9,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_update_expense",
+      "start": 85.1,
+      "time": "1:25",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 117.53,
+  "title": "Duncit Expenses: compensation, vendor refunds and the timeline",
+  "description": "Open any expense to see two more ideas: compensation, which repays the person who paid out of pocket, and vendor refunds, which record money a vendor gave back. This video explains the compensation block, how its status is worked out, and the Refunds and timeline panel. Nothing was changed.",
+  "labels": [
+    "Finance",
+    "expenses",
+    "compensation",
+    "vendor refund",
+    "timeline",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 18.04,
+      "time": "0:18",
+      "title": "Why it exists"
+    },
+    {
+      "start": 28.02,
+      "time": "0:28",
+      "title": "Who uses it"
+    },
+    {
+      "start": 34.61,
+      "time": "0:34",
+      "title": "What you can do"
+    },
+    {
+      "start": 84.83,
+      "time": "1:24",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 110.84,
+      "time": "1:50",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_update_expense",
+      "mode": "W"
+    },
+    {
+      "name": "finance_add_expense_refund",
+      "mode": "W"
+    },
+    {
+      "name": "finance_remove_expense_refund",
+      "mode": "W"
+    },
+    {
+      "name": "finance_delete_expense",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Mark expense <id> as fully compensated on today’s date by bank transfer reference <ref>.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-055.en.1080p.mp4",
+    "FIN-055.en.720p.mp4",
+    "FIN-055.en.480p.mp4",
+    "FIN-055.en.360p.mp4",
+    "FIN-055.en.srt",
+    "FIN-055.en.vtt",
+    "FIN-055.en.transcript.txt",
+    "FIN-055.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-055.en.1080p.mp4",
+      "bytes": 13971855
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-055.en.720p.mp4",
+      "bytes": 6799689
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-055.en.480p.mp4",
+      "bytes": 3877828
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-055.en.360p.mp4",
+      "bytes": 2529995
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s04#4: anchor \"reject\" not found in the en narration",
+      "s04#8: anchor \"record a refund\" not found in the en narration"
+    ]
+  },
+  "notes": [],
+  "needs_decision": "The expense shown was only read; Save, Add refund and delete were not pressed. The screen has Cancel and Save and an Add refund button on the expense drawer. A delete action did not appear in the drawer, so deleting is described only through the MCP tool, which needs your yes. Record on staging if a saved change or a delete must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T22:03:47.510Z",
+  "playlist_dir": "K-expenses"
+}

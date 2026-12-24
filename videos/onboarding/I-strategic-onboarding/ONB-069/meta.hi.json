@@ -1,0 +1,165 @@
+{
+  "id": "ONB-069",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "I",
+    "name": "स्ट्रैटेजिक ऑनबोर्डिंग"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "Anchor के nearby workspace में map search circle और हर match का pin दिखाता है। Match panel सीधी रेखा, driving और walking दूरी दिखाता है।",
+  "covers": [
+    {
+      "topic": "The map and the distances",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: real travel distance",
+      "start": 21.2,
+      "time": "0:21",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 29.3,
+      "time": "0:29",
+      "seg": "s03"
+    },
+    {
+      "topic": "The legend, Fit all and Hide map",
+      "start": 33,
+      "time": "0:32",
+      "seg": "s04"
+    },
+    {
+      "topic": "Measure driving and walking",
+      "start": 48.5,
+      "time": "0:48",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: strategic_get_mapping_results, strategic_calculate_distance",
+      "start": 74.4,
+      "time": "1:14",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 96.17,
+  "title": "मैप और दूरी नापना",
+  "description": "Anchor के nearby workspace में map search circle और हर match का pin दिखाता है। Match panel सीधी रेखा, driving और walking दूरी दिखाता है।",
+  "labels": [
+    "Onboarding",
+    "Strategic Onboarding",
+    "map",
+    "distance",
+    "routes"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 20.93,
+      "time": "0:20",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 29.04,
+      "time": "0:29",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 32.68,
+      "time": "0:32",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 74.05,
+      "time": "1:14",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 91.25,
+      "time": "1:31",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "strategic_get_mapping_results",
+      "mode": "R"
+    },
+    {
+      "name": "strategic_calculate_distance",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Measure the road distance from ANCHOR-DEMO-1 to its 5 nearest matches.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-069.hi.1080p.mp4",
+    "ONB-069.hi.720p.mp4",
+    "ONB-069.hi.480p.mp4",
+    "ONB-069.hi.360p.mp4",
+    "ONB-069.hi.srt",
+    "ONB-069.hi.vtt",
+    "ONB-069.hi.transcript.txt",
+    "ONB-069.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-069.hi.1080p.mp4",
+      "bytes": 24629608
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-069.hi.720p.mp4",
+      "bytes": 10239916
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-069.hi.480p.mp4",
+      "bytes": 5136697
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-069.hi.360p.mp4",
+      "bytes": 3087962
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T03:19:12.098Z",
+  "playlist_dir": "I-strategic-onboarding",
+  "needs_decision": "Measure driving and walking was shown but not run: it asks Google Routes, which is a paid lookup."
+}

@@ -1,0 +1,49 @@
+{
+  "id": "FIN-064",
+  "lang": "hi",
+  "duration": 133.3,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.92,
+      "text": "यह है Multiple pods टैब। जिस भी परिदृश्य की तुलना करनी हो उसके लिए एक pod जोड़िए। आख़िर के कुल सबको जोड़ देते हैं, और तुलना पूरी finance टीम के लिए सेव रहती है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.58,
+      "end": 30.3,
+      "text": "यह क्यों है? आप एक महीने के pods की योजना बनाते हैं, विचारों की तुलना करते हैं, और संख्याएँ टीम के साथ साझा करते हैं, बिना स्प्रेडशीट के।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.96,
+      "end": 34.33,
+      "text": "Finance और city टीमें इसे इस्तेमाल करती हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.99,
+      "end": 96.56,
+      "text": "सेव की गई तुलनाओं की टेबल हर एक को Name, Pods की संख्या, Duncit revenue, Venue और Host को क्या मिलता है, GST और कब Updated के साथ लिस्ट करती है। New comparison नई शुरू करता है। एक खोलिए। ऊपर आपको Back to saved comparisons दिखता है, और report actions: Download PDF, Email report, Delete और Save। फिर तुलना का नाम, और हर pod का एक कार्ड, उसके नाम, collection, Duncit revenue, venue और host के हिस्से और GST के साथ। कार्ड खोलिए तो वही इनपुट दिखते हैं जो single pod calculator में हैं। Add pod एक और जोड़ता है। सबसे नीचे Grand total सब pods को जोड़ देता है, चार्ट के साथ कि पैसा कहाँ जाता है और पक्ष के हिसाब से gross बनाम net। Email report असली ईमेल भेजता है, इसलिए हम उसे छोड़ देते हैं, और PDF व बाकी actions की तरफ़ सिर्फ़ इशारा है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 97.22,
+      "end": 125.54,
+      "text": "MCP से करने का तरीका: Claude से अपने सेव किए pod comparisons और हर pod की pricing माँगिए। यह finance_pod_calculators और finance_pod_calculator इस्तेमाल करता है, सिर्फ़ पढ़ने वाले। ये वही लौटाते हैं जो भरा गया था, और कुल रकम इसी पेज पर निकलती है। बनाना और बदलना writes हैं, हटाने के लिए आपकी हाँ चाहिए, और report ईमेल करना असली ईमेल भेजता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 127.2,
+      "end": 132.4,
+      "text": "यहाँ Finance पोर्टल की प्लेलिस्ट पूरी होती हैं। धन्यवाद।"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+Real-Time Dashboard: ग्रोथ, प्लेटफ़ॉर्म, मैप और डाउनलोड
+
+Real-Time Dashboard के KPI tiles के नीचे के panels: registration growth chart, platform के हिसाब से sign-ups का donut, city के हिसाब से members का map, store downloads panel, और filters और download वाली cities table।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:25 कौन इस्तेमाल करता है
+0:29 आप क्या कर सकते हैं
+1:01 MCP से कैसे करें
+1:22 समापन
+
+MCP tools: analytics_live_users_dashboard (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Which five cities had the most signups in the last 7 days, and what share came from iOS?"
+
+#Duncit #Admin #RealTimeDashboard #growth #platform #map #downloads

@@ -1,0 +1,74 @@
+1
+00:00:05,842 --> 00:00:10,847
+The decision on an acknowledged request:
+approve it, with optional notes shared
+
+2
+00:00:10,867 --> 00:00:13,730
+with the host, or reject it with a reason.
+
+3
+00:00:14,526 --> 00:00:19,888
+Extra access should be a deliberate,
+recorded choice, and the host is told why.
+
+4
+00:00:20,678 --> 00:00:24,016
+Onboarding managers, after the acknowledge
+call.
+
+5
+00:00:24,818 --> 00:00:28,043
+On an Acknowledged row,
+the menu offers Approve.
+
+6
+00:00:28,706 --> 00:00:32,768
+The dialog asks for optional notes,
+which the host can read.
+
+7
+00:00:33,431 --> 00:00:37,335
+Rejecting needs a reason,
+so the button stays off until you type
+
+8
+00:00:37,356 --> 00:00:38,256
+one.
+
+9
+00:00:43,113 --> 00:00:46,888
+A wrong request can be deleted through a
+confirm dialog.
+
+10
+00:00:47,563 --> 00:00:52,501
+Everything here asks you to confirm first,
+and I cancel each dialog,
+
+11
+00:00:52,563 --> 00:00:55,488
+because these decisions reach a real host.
+
+12
+00:01:10,022 --> 00:01:13,985
+The assistant can approve,
+reject or delete a request.
+
+13
+00:01:14,647 --> 00:01:19,452
+All three are consequential,
+so each one stops and asks you first,
+
+14
+00:01:19,472 --> 00:01:22,497
+and each saves a reason in the activity
+log.
+
+15
+00:01:23,172 --> 00:01:25,910
+Reject also needs the reason for the host.
+
+16
+00:01:27,716 --> 00:01:29,154
+Thanks for watching.

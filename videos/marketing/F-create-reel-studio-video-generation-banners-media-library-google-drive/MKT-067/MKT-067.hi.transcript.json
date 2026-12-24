@@ -1,0 +1,63 @@
+{
+  "id": "MKT-067",
+  "lang": "hi",
+  "duration": 98.63,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.47,
+      "text": "यह card वह computer है जो आपके clips बनाता है, bridge नाम के एक छोटे program से Duncit से जुड़ा हुआ।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.13,
+      "end": 22.51,
+      "text": "क्यों? Clips आपके अपने hardware पर बनते हैं, इसलिए portal को पता होना चाहिए कि वह computer क्या कर सकता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.17,
+      "end": 26.6,
+      "text": "जिसका computer है, वह यह एक बार करता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.25,
+      "end": 42.16,
+      "text": "Status पढ़िए: graphics card और उसकी free memory, processor, computer memory, compute power, ComfyUI connected है या नहीं, और bridge। यहाँ bridge connected नहीं है, इसलिए generating locked है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.82,
+      "end": 58.76,
+      "text": "Set up के लिए: ComfyUI Desktop install करके एक बार खोलें; Node.js 22 या नया install करें; फिर pairing code लें और जो command दिखे उसे उस computer पर चलाएँ, और clips बनते समय window खुली रखें।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 59.42,
+      "end": 70.3,
+      "text": "Remove this computer उसे unpair करता है; यह पहले पूछता है। Browser note याद दिलाता है कि generating paired computer पर होता है, browser पर नहीं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 70.96,
+      "end": 88.76,
+      "text": "MCP से पूछिए: क्या मेरा video computer तैयार है, और क्या कमी है? marketing_video_gen_setup इसे पढ़ता है। Pairing का कोई tool नहीं: code उसी computer पर बैठे व्यक्ति के लिए है। Computer हटाने पर confirm माँगा जाता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 90.43,
+      "end": 97.73,
+      "text": "अगले वीडियो में इस computer के models: recommended, installed, licence। धन्यवाद।"
+    }
+  ]
+}

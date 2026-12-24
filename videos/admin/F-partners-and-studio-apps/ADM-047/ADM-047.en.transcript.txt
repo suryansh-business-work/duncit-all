@@ -1,0 +1,21 @@
+Studio apps: Play Store and App Store status
+ADM-047 · EN
+
+[0:05] What it is
+Studio apps lists Duncit partner apps and the stores each one is live on: Venue, Host, Club Admin, Brand and Gig Jobs.
+
+[0:15] Why it exists
+Why? You see at a glance which app is live on which store. A store shows as live only once a version is out there.
+
+[0:25] Who uses it
+Operations and the tech team use it.
+
+[0:28] What you can do
+Each row is one app, with the studio it belongs to, the Google Play status and the App Store status. Right now all five are live on Google Play and none is live on the App Store yet.
+When a store is live, its status is a link that opens the store page. Filter by studio, or open Manage builds in Tech, where builds, releases and store listings live. We only point at that button.
+
+[0:57] Do it with MCP
+Do it with MCP. Ask which studio apps are live on Google Play and the App Store. The assistant calls tech studio apps. It only reads.
+
+[1:10] Outro
+Thanks for watching.

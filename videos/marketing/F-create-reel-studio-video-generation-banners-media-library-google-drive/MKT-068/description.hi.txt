@@ -1,0 +1,17 @@
+इस computer के models: recommended, installed, licence
+
+Video Generation › Models for this computer: आपकी graphics memory के लिए कौन सा model recommended है, कौन से installed हैं, हर एक का download size, clip length और licence, download के लिए ज़रूरी files और folders, और manager द्वारा switched off models।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:24 कौन इस्तेमाल करता है
+0:29 आप क्या कर सकते हैं
+1:16 MCP से कैसे करें
+1:33 समापन
+
+MCP tools: marketing_video_gen_setup (सिर्फ़ पढ़ना), marketing_calibrate_video_gen (बदलाव), marketing_update_video_gen_model (बदलाव)
+सैंपल प्रॉम्प्ट: "Which video model should this computer use?"
+
+#Duncit #Marketing #videogeneration #models #licence #comfyui

@@ -1,0 +1,56 @@
+{
+  "id": "ONB-010",
+  "lang": "hi",
+  "duration": 92.9,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.44,
+      "text": "Acknowledge host request का पहला कदम है। Staff मानते हैं कि उन्होंने request देखी और लिखते हैं कि host से किसने बात की।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.1,
+      "end": 24.11,
+      "text": "Host को पता चल जाता है कि request पर काम हो रहा है, और आगे बात करने वाले के लिए contact person का record रहता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.77,
+      "end": 28,
+      "text": "Onboarding staff जो host को पहला call करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.66,
+      "end": 35.74,
+      "text": "Requested row पर row menu खोलिए और Acknowledge चुनिए। एक छोटा contact dialog खुलता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 56.29,
+      "end": 70.62,
+      "text": "बात करने वाले व्यक्ति का contact name, email और phone भरिए, फिर save कीजिए। Status Acknowledged हो जाता है। मैं यहीं रुकता हूँ, क्योंकि save करने से असली host को सूचना जाती है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 71.28,
+      "end": 86.63,
+      "text": "असिस्टेंट से request को उसके number से acknowledge करने को कहिए। वह hosts acknowledge host request चलाता है, जिसे एक पंक्ति का reason चाहिए जो activity log में सेव होता है, फिर table पढ़कर नया status दिखाता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 88.3,
+      "end": 90.4,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

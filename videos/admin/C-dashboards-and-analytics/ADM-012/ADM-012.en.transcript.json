@@ -1,0 +1,63 @@
+{
+  "id": "ADM-012",
+  "lang": "en",
+  "duration": 95.49,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.41,
+      "text": "Under the period bar you find the widgets of the Users Dashboard: KPI tiles, trend charts, breakdowns, and a ranking table."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.07,
+      "end": 21.52,
+      "text": "Why? One tile shows you what moved. One click shows you who moved it."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.19,
+      "end": 26.21,
+      "text": "Operations reviewers who follow targets use it every week."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.87,
+      "end": 41.1,
+      "text": "Each KPI tile has a flag. Set a goal opens a small dialog where you type the target for that tile, so the tile can show how far you are. Here we open it and close it again without saving."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41.75,
+      "end": 57.42,
+      "text": "Scroll down for the charts. New sign-ups, Accounts over time, and How often members come back show trends. Members by city, age, gender and language show who your members are, and where they use Duncit."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 58.08,
+      "end": 68.75,
+      "text": "At the bottom is the ranking table, with members by days active. Search the ranking to find one person, and use the column filters to narrow the list."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 69.41,
+      "end": 89.22,
+      "text": "Do it with MCP. Ask which KPIs on the users dashboard are below target this month. The assistant calls analytics entity analytics, which only reads, and lists the tiles that are behind. Saving a target is done on the screen, as there is no MCP write for it."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 90.89,
+      "end": 92.47,
+      "text": "Thanks for watching."
+    }
+  ]
+}

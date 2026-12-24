@@ -1,0 +1,162 @@
+{
+  "id": "ADM-023",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (लिस्ट, क्रिएट, 17 user tabs)"
+  },
+  "order": 6,
+  "language": "hi",
+  "summary": "किसी व्यक्ति की profile का editable form। आप first और last name, ईमेल, phone और WhatsApp, address, zone, assigned city और zones, Save Changes बटन, और Update Photo picker देखेंगे। कुछ भी सेव नहीं होता।",
+  "covers": [
+    {
+      "topic": "The Profile tab",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: fix data in one save",
+      "start": 13.6,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who edits profiles",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s03"
+    },
+    {
+      "topic": "The profile form fields",
+      "start": 25.9,
+      "time": "0:25",
+      "seg": "s04"
+    },
+    {
+      "topic": "Update Photo picker",
+      "start": 49.6,
+      "time": "0:49",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: users_update_user",
+      "start": 62.8,
+      "time": "1:02",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 85.67,
+  "title": "Profile टैब: डिटेल्स एडिट करें और फ़ोटो बदलें",
+  "description": "किसी व्यक्ति की profile का editable form। आप first और last name, ईमेल, phone और WhatsApp, address, zone, assigned city और zones, Save Changes बटन, और Update Photo picker देखेंगे। कुछ भी सेव नहीं होता।",
+  "labels": [
+    "Admin",
+    "user details",
+    "profile",
+    "edit",
+    "photo"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 13.32,
+      "time": "0:13",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 19.91,
+      "time": "0:19",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 25.61,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 62.5,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 80.76,
+      "time": "1:20",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "users_update_user",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Change Asha's city to Kanpur and zone to Zone 2.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-023.hi.1080p.mp4",
+    "ADM-023.hi.720p.mp4",
+    "ADM-023.hi.480p.mp4",
+    "ADM-023.hi.360p.mp4",
+    "ADM-023.hi.srt",
+    "ADM-023.hi.vtt",
+    "ADM-023.hi.transcript.txt",
+    "ADM-023.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-023.hi.1080p.mp4",
+      "bytes": 11710744
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-023.hi.720p.mp4",
+      "bytes": 5660333
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-023.hi.480p.mp4",
+      "bytes": 2954872
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-023.hi.360p.mp4",
+      "bytes": 1857393
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T23:30:08.132Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "The form is scrolled and read, never edited or saved: this is the owner own profile. The photo picker is opened and closed without choosing a picture."
+}

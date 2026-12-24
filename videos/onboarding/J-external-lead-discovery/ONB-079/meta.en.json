@@ -1,0 +1,186 @@
+{
+  "id": "ONB-079",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "J",
+    "name": "External Lead Discovery"
+  },
+  "order": 6,
+  "language": "en",
+  "summary": "Click a match in the table and a Selected partner panel opens. It holds the score drawer, called Why this score, and from it the contact drawer. They are the same in Strategic Onboarding and External Lead Discovery.",
+  "covers": [
+    {
+      "topic": "The Selected partner panel",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: evidence and an audit trail",
+      "start": 42.5,
+      "time": "0:42",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 48.8,
+      "time": "0:48",
+      "seg": "s03"
+    },
+    {
+      "topic": "Two scores and the points",
+      "start": 51.3,
+      "time": "0:51",
+      "seg": "s04"
+    },
+    {
+      "topic": "What is not proven, and the contact drawer",
+      "start": 78.3,
+      "time": "1:18",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: strategic_get_score_evidence, strategic_check_duplicates, strategic_get_partner_contact, strategic_calculate_compatibility, strategic_sync_crm",
+      "start": 129.1,
+      "time": "2:09",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 153.37,
+  "title": "Score and contact drawers",
+  "description": "Click a match in the table and a Selected partner panel opens. It holds the score drawer, called Why this score, and from it the contact drawer. They are the same in Strategic Onboarding and External Lead Discovery.",
+  "labels": [
+    "Onboarding",
+    "External Lead Discovery",
+    "score",
+    "contacts",
+    "duplicates"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 42.18,
+      "time": "0:42",
+      "title": "Why it exists"
+    },
+    {
+      "start": 48.51,
+      "time": "0:48",
+      "title": "What it is used for"
+    },
+    {
+      "start": 50.98,
+      "time": "0:50",
+      "title": "What you can do"
+    },
+    {
+      "start": 128.79,
+      "time": "2:08",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 148.46,
+      "time": "2:28",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "strategic_get_score_evidence",
+      "mode": "R"
+    },
+    {
+      "name": "strategic_check_duplicates",
+      "mode": "R"
+    },
+    {
+      "name": "strategic_get_partner_contact",
+      "mode": "R"
+    },
+    {
+      "name": "strategic_calculate_compatibility",
+      "mode": "W"
+    },
+    {
+      "name": "strategic_sync_crm",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Why did result RES-DEMO-1 score 72 for ANCHOR-DEMO-1, and is it already a CRM lead?",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ONB-079.en.1080p.mp4",
+    "ONB-079.en.720p.mp4",
+    "ONB-079.en.480p.mp4",
+    "ONB-079.en.360p.mp4",
+    "ONB-079.en.srt",
+    "ONB-079.en.vtt",
+    "ONB-079.en.transcript.txt",
+    "ONB-079.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-079.en.1080p.mp4",
+      "bytes": 16802467
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-079.en.720p.mp4",
+      "bytes": 8335049
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-079.en.480p.mp4",
+      "bytes": 4841359
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-079.en.360p.mp4",
+      "bytes": 3172491
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s01#2 click: not found: {\"text\":\"Open nearby matches\",\"nth\":0,\"exact\":true}",
+      "s01#7 click: not found: {\"text\":\"The Coffee Crest\",\"nth\":0,\"exact\":true}",
+      "s04#0 zoom: not found: {\"text\":\"Quality score\",\"exact\":false}",
+      "s04#2 zoom: not found: {\"text\":\"Why this score\",\"exact\":false}",
+      "s05#0 zoom: not found: {\"text\":\"Not proven, so no points\",\"exact\":false}",
+      "s05#1 zoom: not found: {\"text\":\"No AI is used\",\"exact\":false}",
+      "s05#2 click: not found: {\"text\":\"View Contact\",\"nth\":0,\"exact\":true}",
+      "s05#4 zoom: not found: {\"text\":\"recorded in the audit log\",\"exact\":false}"
+    ]
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T01:36:23.617Z",
+  "playlist_dir": "J-external-lead-discovery",
+  "needs_decision": "Contact was opened once for a public business listing and nothing was copied or synced: opening contacts is written to the audit log."
+}

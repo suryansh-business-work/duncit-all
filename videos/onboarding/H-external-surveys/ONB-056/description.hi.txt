@@ -1,0 +1,17 @@
+एक्सटर्नल सर्वे सूची और स्टेटस
+
+External Surveys उन public surveys की list है जिनके जवाब duncit.com पर दिए जाते हैं, बिना नाम के या confirmed email के साथ।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:23 किस काम आता है
+0:26 आप क्या कर सकते हैं
+0:56 MCP से कैसे करें
+1:11 समापन
+
+MCP tools: onboarding_external_surveys_table (सिर्फ़ पढ़ना), onboarding_external_survey (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "List published external surveys with views and completions."
+
+#Duncit #Onboarding #externalsurveys #list #status #audiences

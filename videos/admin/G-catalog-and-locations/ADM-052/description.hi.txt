@@ -1,0 +1,17 @@
+Home vibe settings: All आइकन और हेडिंग
+
+Home screen के vibe tabs की settings। आप light और dark mode में All tab icon, colour contrast, icon layout, Show all categories switch, और heading तथा sub-heading boxes देखेंगे।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:12 यह क्यों है
+0:18 कौन इस्तेमाल करता है
+0:22 आप क्या कर सकते हैं
+1:11 MCP से कैसे करें
+1:29 समापन
+
+MCP tools: platform_branding (सिर्फ़ पढ़ना), platform_update_branding (बदलाव)
+सैंपल प्रॉम्प्ट: "Set the Home vibe heading to 'Pick your vibe'."
+
+#Duncit #Admin #categories #home #vibe #branding

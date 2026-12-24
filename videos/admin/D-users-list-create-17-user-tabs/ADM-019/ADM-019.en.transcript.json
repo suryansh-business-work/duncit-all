@@ -1,0 +1,56 @@
+{
+  "id": "ADM-019",
+  "lang": "en",
+  "duration": 81.09,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 15.17,
+      "text": "The Data Issues column flags accounts that have missing or clashing contact data. The row turns red, and a chip says what is wrong."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.83,
+      "end": 22.28,
+      "text": "Why? Bad contact data breaks one time passwords, campaigns and refunds."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.94,
+      "end": 26.81,
+      "text": "Support and onboarding teams check it before any outreach."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.47,
+      "end": 42.9,
+      "text": "Open the filter on the column. You can choose no name, no email, no phone, duplicate email, duplicate phone, or contact mismatch. Pick one and apply, and only those accounts stay in the table."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.9,
+      "end": 58.75,
+      "text": "Clear the filter, then open one person. Next to the email there is a Validate email button. It checks that the address can receive mail. We only point at it here, because it runs a real check."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 59.89,
+      "end": 74.82,
+      "text": "Do it with MCP. Ask for users with a duplicate phone number, and which accounts share each number. The assistant calls users users table with the data issues filter, which only reads, and groups the answer."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 76.49,
+      "end": 78.07,
+      "text": "Thanks for watching."
+    }
+  ]
+}

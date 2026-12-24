@@ -1,0 +1,17 @@
+स्कोर वेट
+
+Compatibility weights drawer में छह weights हैं: category and interests, distance, past events, price and budget, capacity, और contact and booking। इनका जोड़ सौ होना चाहिए।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:27 किस काम आता है
+0:31 आप क्या कर सकते हैं
+0:54 MCP से कैसे करें
+1:09 समापन
+
+MCP tools: onboarding_strategic_settings (सिर्फ़ पढ़ना), onboarding_update_strategic_settings (बदलाव)
+सैंपल प्रॉम्प्ट: "Show the six compatibility weights and raise proximity to 30 while lowering pricing so the total stays 100."
+
+#Duncit #Onboarding #ExternalLeadDiscovery #weights #compatibility

@@ -1,0 +1,56 @@
+{
+  "id": "ADM-021",
+  "lang": "hi",
+  "duration": 88.81,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.57,
+      "text": "यह user details पेज है। इसमें एक व्यक्ति के बारे में सब कुछ एक जगह है: एक header, एक summary card, और सत्रह tabs।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.23,
+      "end": 23.95,
+      "text": "क्यों? किसी व्यक्ति के बारे में एक सवाल का जवाब देने के लिए support को पाँच consoles नहीं खोलने पड़ते।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.62,
+      "end": 28.77,
+      "text": "Support, finance और city admins इसे इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.43,
+      "end": 44.74,
+      "text": "Header में नाम और status है, और बटन Call, Email, Deactivate, Block और Delete। Summary card में ईमेल, फ़ोन, city, zone, last activity, और वे platforms हैं जो व्यक्ति इस्तेमाल करता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.4,
+      "end": 61.95,
+      "text": "नीचे tabs हैं। किसी पर क्लिक कीजिए, और web address selected tab में बदल जाता है, इसलिए आप ठीक उसी tab का link शेयर कर सकते हैं। Browser का back बटन भी काम करता है। Search box नाम से tab खोजता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 65.06,
+      "end": 82.54,
+      "text": "MCP से करें। असिस्टेंट से कहिए कि किसी user का सार बताए: status, roles, city, last activity और platforms। वह users user चलाता है, जो सिर्फ़ पढ़ता है, और वही details देता है जो summary card में हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 84.21,
+      "end": 86.3,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

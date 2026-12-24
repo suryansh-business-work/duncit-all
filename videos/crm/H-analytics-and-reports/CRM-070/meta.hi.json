@@ -1,0 +1,159 @@
+{
+  "id": "CRM-070",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "एनालिटिक्स और रिपोर्ट"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "लीड टाइप और owner की एक पेज पर तुलना, और MCP डैशबोर्ड tool।",
+  "covers": [
+    {
+      "topic": "हफ़्तेवार ट्रेंड और लीड टाइप",
+      "start": 26.3,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "स्टेज, priority, quality",
+      "start": 37.1,
+      "time": "0:37",
+      "seg": "s05"
+    },
+    {
+      "topic": "Source, शहर, उम्र, WhatsApp",
+      "start": 45.4,
+      "time": "0:45",
+      "seg": "s06"
+    },
+    {
+      "topic": "टाइप और owner के हिसाब से",
+      "start": 60.3,
+      "time": "1:00",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: owner और overdue",
+      "start": 75.9,
+      "time": "1:15",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 94,
+  "title": "लीड्स डैशबोर्ड (2/2): टाइप, ओनर, ट्रेंड, WhatsApp",
+  "description": "टाइल के नीचे: हर हफ़्ते टाइप के हिसाब से जुड़ी लीड, टाइप के हिसाब से लीड, स्टेज के हिसाब से लीड की स्थिति, priority और quality score, source और टॉप शहर, open लीड के follow-ups और उम्र, contact details, स्टेज के हिसाब से WhatsApp लीड, और टाइप व owner की टेबल।",
+  "labels": [
+    "CRM",
+    "Leads Dashboard",
+    "charts",
+    "owners",
+    "WhatsApp",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.28,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 21.28,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 25.98,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 75.61,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 88.21,
+      "time": "1:28",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_leads_dashboard",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Which owner has the most overdue leads?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-070.hi.1080p.mp4",
+    "CRM-070.hi.720p.mp4",
+    "CRM-070.hi.480p.mp4",
+    "CRM-070.hi.360p.mp4",
+    "CRM-070.hi.srt",
+    "CRM-070.hi.vtt",
+    "CRM-070.hi.transcript.txt",
+    "CRM-070.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-070.hi.1080p.mp4",
+      "bytes": 18638596
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-070.hi.720p.mp4",
+      "bytes": 7707518
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-070.hi.480p.mp4",
+      "bytes": 4296875
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-070.hi.360p.mp4",
+      "bytes": 2695076
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only: the page is only scrolled. Numbers are the live production numbers on the day of recording. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T05:33:36.222Z",
+  "playlist_dir": "H-analytics-and-reports"
+}

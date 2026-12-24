@@ -1,0 +1,174 @@
+{
+  "id": "FIN-064",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "M",
+    "name": "Calculators"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "The Multiple pods tab compares several pods side by side and saves the comparison for the whole finance team. This video shows the saved comparisons table, opens one to see its pod cards, the grand total and the charts, and explains the report actions: Download PDF, Email report, Save and Delete. Nothing was saved, emailed or deleted.",
+  "covers": [
+    {
+      "topic": "Compare several pods and keep it",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Plan a month of pods",
+      "start": 19.3,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance and city teams",
+      "start": 29,
+      "time": "0:29",
+      "seg": "s03"
+    },
+    {
+      "topic": "Saved comparisons, the editor and the report actions",
+      "start": 32.2,
+      "time": "0:32",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_pod_calculators",
+      "start": 91.7,
+      "time": "1:31",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 124.37,
+  "title": "Pod Profit Calculator: multiple pods, saved comparisons and reports",
+  "description": "The Multiple pods tab compares several pods side by side and saves the comparison for the whole finance team. This video shows the saved comparisons table, opens one to see its pod cards, the grand total and the charts, and explains the report actions: Download PDF, Email report, Save and Delete. Nothing was saved, emailed or deleted.",
+  "labels": [
+    "Finance",
+    "calculator",
+    "multiple pods",
+    "saved comparisons",
+    "reports",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 19.02,
+      "time": "0:19",
+      "title": "Why it exists"
+    },
+    {
+      "start": 28.73,
+      "time": "0:28",
+      "title": "Who uses it"
+    },
+    {
+      "start": 31.9,
+      "time": "0:31",
+      "title": "What you can do"
+    },
+    {
+      "start": 91.41,
+      "time": "1:31",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 117.88,
+      "time": "1:57",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_pod_calculators",
+      "mode": "R"
+    },
+    {
+      "name": "finance_pod_calculator",
+      "mode": "R"
+    },
+    {
+      "name": "finance_create_pod_calculator",
+      "mode": "W"
+    },
+    {
+      "name": "finance_delete_pod_calculator",
+      "mode": "W"
+    },
+    {
+      "name": "finance_email_pod_calculator",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show my saved pod comparisons and the pricing of each pod.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-064.en.1080p.mp4",
+    "FIN-064.en.720p.mp4",
+    "FIN-064.en.480p.mp4",
+    "FIN-064.en.360p.mp4",
+    "FIN-064.en.srt",
+    "FIN-064.en.vtt",
+    "FIN-064.en.transcript.txt",
+    "FIN-064.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-064.en.1080p.mp4",
+      "bytes": 14468424
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-064.en.720p.mp4",
+      "bytes": 7117209
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-064.en.480p.mp4",
+      "bytes": 4065996
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-064.en.360p.mp4",
+      "bytes": 2648606
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s04#0: anchor \"columns\" not found in the en narration"
+    ]
+  },
+  "notes": [],
+  "needs_decision": "Email report sends a real email and Download PDF saves a file, so only their buttons were pointed at and the email dialog was never opened; New comparison, Save and Delete were not pressed either. The email dialog is explained by voice. Record on staging with an internal test inbox if it must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T01:52:58.142Z",
+  "playlist_dir": "M-calculators"
+}

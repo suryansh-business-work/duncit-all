@@ -1,0 +1,162 @@
+{
+  "id": "ADM-027",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (लिस्ट, क्रिएट, 17 user tabs)"
+  },
+  "order": 10,
+  "language": "hi",
+  "summary": "Review rows के नीचे का log। आप When, Check, Document, Vendor और Outcome वाली vendor checks table, filters वाली bank checks table, और past reviews, और किसने तय किया, देखेंगे। सब कुछ read only है।",
+  "covers": [
+    {
+      "topic": "The verification log",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: proof of answers and decisions",
+      "start": 13,
+      "time": "0:12",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses the log",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s03"
+    },
+    {
+      "topic": "Vendor checks and their filters",
+      "start": 24,
+      "time": "0:23",
+      "seg": "s04"
+    },
+    {
+      "topic": "Bank checks and past reviews",
+      "start": 37.1,
+      "time": "0:37",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: users_verification_logs_table",
+      "start": 52,
+      "time": "0:51",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 73.97,
+  "title": "Verification logs: वेंडर चेक और बैंक चेक",
+  "description": "Review rows के नीचे का log। आप When, Check, Document, Vendor और Outcome वाली vendor checks table, filters वाली bank checks table, और past reviews, और किसने तय किया, देखेंगे। सब कुछ read only है।",
+  "labels": [
+    "Admin",
+    "user details",
+    "verification logs",
+    "vendor check",
+    "bank check"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 12.67,
+      "time": "0:12",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 19.92,
+      "time": "0:19",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 23.66,
+      "time": "0:23",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 51.7,
+      "time": "0:51",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 69.05,
+      "time": "1:09",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "users_verification_logs_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show the last 10 verification vendor checks for Asha with their outcomes.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-027.hi.1080p.mp4",
+    "ADM-027.hi.720p.mp4",
+    "ADM-027.hi.480p.mp4",
+    "ADM-027.hi.360p.mp4",
+    "ADM-027.hi.srt",
+    "ADM-027.hi.vtt",
+    "ADM-027.hi.transcript.txt",
+    "ADM-027.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-027.hi.1080p.mp4",
+      "bytes": 8894790
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-027.hi.720p.mp4",
+      "bytes": 4251358
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-027.hi.480p.mp4",
+      "bytes": 2363929
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-027.hi.360p.mp4",
+      "bytes": 1521711
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T01:10:20.989Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "Read only. The owner account has no checks, so the tables are empty on screen; the narration explains the columns. Bank details and vendor responses would show unmasked for a real member: use dummy values only when filming more."
+}

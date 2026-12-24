@@ -1,0 +1,84 @@
+1
+00:00:05,848 --> 00:00:10,341
+Under the KPI tiles are the panels of the
+board: registration growth,
+
+2
+00:00:10,361 --> 00:00:16,073
+sign-ups by platform, members by city,
+store downloads, and a cities table.
+
+3
+00:00:16,871 --> 00:00:17,771
+Why?
+
+4
+00:00:18,246 --> 00:00:22,708
+They show where, on what device,
+and how fast members arrive.
+
+5
+00:00:23,509 --> 00:00:26,547
+Marketing and city teams read these
+panels.
+
+6
+00:00:27,344 --> 00:00:31,494
+The donut splits sign-ups by Android,
+iOS and mWeb.
+
+7
+00:00:32,157 --> 00:00:37,207
+An older account may have no recorded
+platform, and a note says how many.
+
+8
+00:00:37,882 --> 00:00:42,324
+The map shows members by city,
+and the store downloads panel shows
+
+9
+00:00:42,344 --> 00:00:44,394
+downloads from the app stores.
+
+10
+00:00:45,186 --> 00:00:49,853
+The cities table lists each city with its
+registered members, platforms,
+
+11
+00:00:49,873 --> 00:00:53,424
+new members in the period,
+growth, and active now.
+
+12
+00:00:54,086 --> 00:00:58,073
+It has column filters, a column chooser,
+and a download.
+
+13
+00:00:58,871 --> 00:01:00,184
+Do it with MCP.
+
+14
+00:01:00,421 --> 00:01:04,651
+Ask which five cities had the most sign
+ups in the last seven days,
+
+15
+00:01:04,671 --> 00:01:07,059
+and what share came from iOS.
+
+16
+00:01:07,709 --> 00:01:12,639
+The assistant calls analytics live users
+dashboard, which only reads,
+
+17
+00:01:12,658 --> 00:01:16,096
+and ranks the cities from the same data as
+the table.
+
+18
+00:01:17,887 --> 00:01:19,325
+Thanks for watching.

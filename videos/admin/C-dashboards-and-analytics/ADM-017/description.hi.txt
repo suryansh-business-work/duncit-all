@@ -1,0 +1,17 @@
+Email Validations डैशबोर्ड
+
+कितने ईमेल valid, risky या invalid थे, इसके trends। आप period बटन, Compare with menu, tiles, results over time chart, console के हिसाब से checks, जो checks fail हुए, और सबसे ज़्यादा validate करने वाले consoles देखेंगे।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:23 कौन इस्तेमाल करता है
+0:27 आप क्या कर सकते हैं
+1:26 MCP से कैसे करें
+1:47 समापन
+
+MCP tools: analytics_entity_analytics (सिर्फ़ पढ़ना), platform_email_validations_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "What share of email validations this month were valid, risky or invalid, and which check failed most?"
+
+#Duncit #Admin #EmailValidations #dashboard #valid #risky #invalid

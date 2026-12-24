@@ -1,0 +1,56 @@
+{
+  "id": "MKT-035",
+  "lang": "en",
+  "duration": 89.81,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 9.27,
+      "text": "Calendar settings are the team-wide rules of the calendar."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 10.82,
+      "end": 18.69,
+      "text": "Why? Everyone uses the same labels, goals and posting times, so the calendar stays consistent."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.35,
+      "end": 21.11,
+      "text": "Managers set them."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 21.76,
+      "end": 41.33,
+      "text": "First the quality parameters and the target score, and whether to check a post each time it is saved, which is one AI call each. Then posting times: when posts go out in a week. Add my best times fills them from your own results, and the composer offers the next free one."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41.98,
+      "end": 65.85,
+      "text": "Labels are offered in every post and narrow the calendar: Event, Community story, Tips, Promotion, Behind the scenes, Festival. Hashtag groups put a set of hashtags into a post at once. Weekly goals set how many posts each network should get in a week. Save settings stores them; we close without saving."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 66.5,
+      "end": 81.19,
+      "text": "With MCP, ask: set a goal of five Instagram posts a week. The assistant reads marketing_social_calendar_settings and saves with marketing_save_social_calendar_settings, keeping everything else as it is."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 82.84,
+      "end": 88.91,
+      "text": "Next, Pod promotions: the promotions list and funnel. Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "ADM-007",
+  "lang": "en",
+  "duration": 90.49,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.82,
+      "text": "This is your own account page. It holds your photo, name, bio and language, and the security settings of your seat."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.48,
+      "end": 24.02,
+      "text": "Why? An admin seat is powerful. This page keeps it safe, and shows every sign in made with it."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.68,
+      "end": 29.98,
+      "text": "Every admin should visit it after the first login, and again every few months."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.64,
+      "end": 51.9,
+      "text": "The Profile tab edits your photo, name, bio and language. Then open Security. Change password sends a code to your email. Set up authenticator app gives you ten recovery codes to save. Sign out of all devices ends every session. We only point at these buttons."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 52.55,
+      "end": 64.02,
+      "text": "Login activity lists every sign in, with the device and the time, so you can spot one that is not yours. Notifications lets you choose which messages reach you."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 64.68,
+      "end": 84.22,
+      "text": "Do it with MCP. Ask the assistant to update your profile bio. It calls account update my profile, which is a write, so it needs a reason. Only profile fields work this way. Passwords, codes, two factor and sessions are never available to the assistant."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 85.89,
+      "end": 87.47,
+      "text": "Thanks for watching."
+    }
+  ]
+}

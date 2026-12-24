@@ -1,0 +1,17 @@
+API कैटलॉग और API टेस्टर
+
+API & Test tab उन Onboarding endpoints की list है जिन्हें partners call कर सकते हैं, Configuration, Availability, Applicant और Meetings में बँटी हुई, हर एक के लिए tester के साथ।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:30 किस काम आता है
+0:34 आप क्या कर सकते हैं
+1:02 MCP से कैसे करें
+1:22 समापन
+
+MCP tools: onboarding_onboarding_api_catalogue (सिर्फ़ पढ़ना), onboarding_test_onboarding_api (बदलाव)
+सैंपल प्रॉम्प्ट: "List the Onboarding API endpoints and what each does."
+
+#Duncit #Onboarding #APIsIntegrations #API #catalogue #tester

@@ -1,0 +1,22 @@
+Venue dashboard
+PAR-022 · HI
+
+[0:05] यह क्या है
+Venue Dashboard venue owner का home page है: ऊपर चुने गए venue के numbers और अगले काम।
+
+[0:12] यह क्यों है
+क्यों? एक नज़र में पता चलता है कि आपने क्या कमाया, क्या book है और किसका जवाब बाकी है, किसी और पेज को खोले बिना।
+
+[0:22] कौन इस्तेमाल करता है
+हर venue owner, आमतौर पर दिन की शुरुआत में।
+
+[0:27] आप क्या कर सकते हैं
+Tiles earnings और bookings की गिनती दिखाते हैं। Quick actions से Venue Management, Workshop and Event Requests और Calendar पर जाते हैं। Upcoming bookings confirmed slots को आपके payout के साथ दिखाता है, और See more पूरी list खोलता है।
+नीचे, Publish your venue आपका page link, QR और poster downloads दिखाता है, और Page tracking: views, visitors, top sources और top cities।
+Customise layout से widgets खींचकर बड़े-छोटे कर सकते हैं, या reset कर सकते हैं। Download dashboard को picture के रूप में save करता है।
+
+[1:06] MCP से कैसे करें
+पूछिए: मेरे venue के numbers का summary दो। Assistant partner brand venue owner stats चलाता है, जो module के कारण partner brand में रखा है पर venue numbers पढ़ता है, और venues venue pods summary। दोनों सिर्फ़ पढ़ते हैं। Layout का कोई tool नहीं।
+
+[1:26] समापन
+देखने के लिए धन्यवाद।

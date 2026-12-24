@@ -1,0 +1,56 @@
+{
+  "id": "CRM-064",
+  "lang": "en",
+  "duration": 74.75,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.94,
+      "text": "Lead Research holds researched candidates before they become leads. Each one is already scored with the published Lead Quality model."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.6,
+      "end": 20.19,
+      "text": "Only checked leads enter the CRM, never raw search results."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.84,
+      "end": 25.47,
+      "text": "Sales ops, reviewing what the AI or a discovery found."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.13,
+      "end": 41.34,
+      "text": "Each row is one candidate: name and Instagram, lead type, score and qualification, city and contacts. Duplicate shows matches already in the CRM, and Missing evidence counts what is still unproven."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.71,
+      "end": 56.03,
+      "text": "Search by name, city, area, Instagram, website or category, and filter any column, here Qualification. Filters show only what you need to review now."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 56.68,
+      "end": 66.86,
+      "text": "With MCP, crm_crm_lead_candidates_table reads the same queue, with search, filters and sorting by score. It only reads."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 68.52,
+      "end": 73.85,
+      "text": "Next, approving or rejecting candidates. Thanks for watching."
+    }
+  ]
+}

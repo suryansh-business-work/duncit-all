@@ -1,0 +1,56 @@
+{
+  "id": "ONB-074",
+  "lang": "en",
+  "duration": 86.37,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 17.33,
+      "text": "External Lead Discovery is optional AI research that looks for new hosts, venues and communities that are not in Duncit yet. Nearby matching does not use it."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.99,
+      "end": 25.88,
+      "text": "It finds what the CRM does not know yet. Strategic Onboarding finds what Duncit already has."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.54,
+      "end": 33.98,
+      "text": "Onboarding and CRM managers. It needs the external lead discovery feature flag to be on."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.63,
+      "end": 54.5,
+      "text": "Three tabs hold the anchors: Hosts, Venues and Communities. The table shows the name, city, area, category, onboarding status, when it was last researched, the connections and the research status. Almost every anchor says not researched, one says failed."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 55.16,
+      "end": 70.47,
+      "text": "Tick several rows for bulk actions. The row menu has Open network, Start AI research, Open partner record and Open CRM lead. Repeating research and Compatibility weights sit at the top right."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 71.13,
+      "end": 80.1,
+      "text": "Ask for the venue anchors that were never researched. The assistant reads them with strategic list anchors, which only reads."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 81.77,
+      "end": 83.35,
+      "text": "Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+Builder: survey settings and thank-you page
+ONB-057 · EN
+
+[0:05] What it is
+The left column of the survey builder holds the survey settings: the title, description, who it is for, how people take it, a cover image, a progress bar, a close date and a response limit. Below them is the thank-you screen.
+
+[0:21] Why it exists
+These settings decide who can answer, until when, and what they see at the end.
+
+[0:28] What it is used for
+Onboarding and marketing staff.
+
+[0:30] What you can do
+Set the title and description. Who it is for also decides the link. How people take it is anonymous, or with a confirmed email. Add a cover image, and switch on show progress to display a bar.
+Set a close date and a response limit, which stops answers after that many completed responses. The thank-you screen has a heading, a message, and a button label and link, shown after the last question.
+
+[1:00] Do it with MCP
+The assistant creates the draft with onboarding create external survey and edits it with onboarding update external survey. Both need a saved reason, and the survey stays a draft until it is published.
+
+[1:16] Outro
+Thanks for watching.

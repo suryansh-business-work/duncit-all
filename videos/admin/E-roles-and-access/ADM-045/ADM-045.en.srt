@@ -1,0 +1,83 @@
+1
+00:00:05,855 --> 00:00:10,792
+Portal App Settings is a table of every
+registered portal, website and app.
+
+2
+00:00:11,418 --> 00:00:14,767
+It decides which header buttons each
+console shows.
+
+3
+00:00:15,566 --> 00:00:16,466
+Why?
+
+4
+00:00:16,941 --> 00:00:22,341
+One place turns the chat button or the
+Apps drawer on or off for a whole console.
+
+5
+00:00:23,146 --> 00:00:25,046
+Super Admins use it.
+
+6
+00:00:25,801 --> 00:00:30,039
+Each row is one portal,
+with its key, its type and its link.
+
+7
+00:00:30,714 --> 00:00:36,331
+The member app, mWeb, has no console
+header, so both switches show no console
+
+8
+00:00:36,351 --> 00:00:37,251
+header.
+
+9
+00:00:37,812 --> 00:00:42,562
+The Chat with a coworker switch shows or
+hides that button in the portal header.
+
+10
+00:00:43,237 --> 00:00:46,825
+Turning chat off also removes it from the
+Apps drawer.
+
+11
+00:00:47,500 --> 00:00:50,575
+The App switch shows or hides the Apps
+drawer.
+
+12
+00:00:51,250 --> 00:00:55,774
+A change applies the next time that
+console is opened or reloaded.
+
+13
+00:00:56,567 --> 00:00:57,780
+Do it with MCP.
+
+14
+00:00:58,004 --> 00:01:02,017
+Ask the assistant to turn off the Apps
+button on one portal.
+
+15
+00:01:02,680 --> 00:01:07,547
+It reads platform portal modes table,
+and then runs platform set portal app
+
+16
+00:01:07,567 --> 00:01:09,105
+features with a reason.
+
+17
+00:01:09,767 --> 00:01:14,905
+Each switch can be changed on its own,
+and it changes the header for everyone.
+
+18
+00:01:16,715 --> 00:01:18,153
+Thanks for watching.

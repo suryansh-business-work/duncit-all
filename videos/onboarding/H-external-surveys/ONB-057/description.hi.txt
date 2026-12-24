@@ -1,0 +1,17 @@
+बिल्डर: सर्वे सेटिंग और थैंक-यू पेज
+
+Survey builder के बाएँ column में survey settings हैं: title, description, who it is for, how people take it, cover image, progress bar, close date और response limit। उनके नीचे thank-you screen है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:20 यह क्यों है
+0:27 किस काम आता है
+0:30 आप क्या कर सकते हैं
+1:03 MCP से कैसे करें
+1:18 समापन
+
+MCP tools: onboarding_create_external_survey (बदलाव), onboarding_update_external_survey (बदलाव)
+सैंपल प्रॉम्प्ट: "Create a draft external survey 'Host feedback' for audience Host, authenticated mode, closing on 2027-02-01."
+
+#Duncit #Onboarding #externalsurveys #builder #settings #thankyoupage

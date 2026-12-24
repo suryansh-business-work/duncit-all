@@ -1,0 +1,21 @@
+Chat पर काम: thread और composer basics
+MKT-041 · HI
+
+[0:05] यह क्या है
+कोई chat चुनें और उसकी conversation बीच में खुलती है, दाईं ओर details के साथ।
+
+[0:12] यह क्यों है
+क्यों? आप एक ही जगह पढ़ते और जवाब देते हैं, व्यक्ति की history बगल में होती है।
+
+[0:19] कौन इस्तेमाल करता है
+Support और sales staff यहीं से reply करते हैं।
+
+[0:23] आप क्या कर सकते हैं
+हर message पर समय और three-dot menu है: text copy करें, या जहाँ network allow करे वहाँ delete करें; Instagram नहीं करता, X करता है। Editing को not supported दिखाया जाता है। Shared posts attachments की तरह दिखते हैं।
+नीचे window की स्थिति है। Meta, business को व्यक्ति के आखिरी message के बाद सिर्फ़ चौबीस घंटे reply करने देता है, या human agent reply चालू होने पर सात दिन। यह chat बंद है, इसलिए बताया गया है कि व्यक्ति ने आखिरी बार कब लिखा। खुली होने पर composer में character limit और emoji है, और Enter से message जाता है।
+
+[1:05] MCP से कैसे करें
+MCP से पूछिए: इस chat का सार बताओ और reply draft करो, भेजो मत। असिस्टेंट marketing_social_conversation पढ़ता है। marketing_send_social_chat_message और सिर्फ़ X के लिए marketing_delete_social_message, हर एक confirm माँगता है।
+
+[1:25] समापन
+अगले वीडियो में Composer extras: files, location, AI suggest reply और fill-in-the-blanks। धन्यवाद।

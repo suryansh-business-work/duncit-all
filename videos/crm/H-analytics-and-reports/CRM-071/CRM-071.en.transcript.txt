@@ -1,0 +1,23 @@
+CRM Leads Funnel: chart and stage table
+CRM-071 · EN
+
+[0:05] What it is
+The CRM Leads Funnel shows how many leads reach each stage, where they wait too long, and where they are lost.
+
+[0:13] Why it exists
+One picture tells you where the pipeline leaks.
+
+[0:17] Who uses it
+Sales managers and team leads.
+
+[0:20] What you can do
+Pick a lead type at the top, or keep All lead types. Below, filter by created date, lead source, city or owner, then press Apply.
+Each band is a stage. It shows how many leads reached it, how many are stale, and how many were lost there. Between bands, the share that moved on from the stage before.
+Scroll down for the rest. The brackets on the right group the stages into a Marketing half and a Sales half, ending at Won.
+Stage by stage puts it in a table: leads here now, reached, conversion, dropped, lost here, stale, average days, and win chance. You can search, choose columns and download it.
+
+[1:09] Do it with MCP
+With MCP, ask for the funnel of venue leads. crm_crm_lead_funnel answers per stage with reached, here now, lost and stale, plus the bottleneck. It only reads.
+
+[1:24] Outro
+Next, lost reasons, the bottleneck and the totals. Thanks for watching.

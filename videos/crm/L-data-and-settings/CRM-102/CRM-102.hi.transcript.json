@@ -1,0 +1,70 @@
+{
+  "id": "CRM-102",
+  "lang": "hi",
+  "duration": 135.52,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 17.14,
+      "text": "दो छोटी lists Venue lead form को भरती हैं। Amenities वे सुविधाएँ हैं जो venue दे सकता है, और Event Suitability वे events हैं जिनके लिए venue ठीक है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.8,
+      "end": 26.13,
+      "text": "सब एक ही विकल्पों में से चुनते हैं, इसलिए हर venue form एक ही तरह भरा जाता है और data को filter करना आसान रहता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.78,
+      "end": 30.75,
+      "text": "CRM managers, जो इन lists की देखभाल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 31.4,
+      "end": 48.36,
+      "text": "Amenities management में आज चौदह सुविधाएँ हैं, जैसे Parking, AC, Stage और Wi-Fi, हर एक के साथ order number। ये Venue lead form पर checkboxes की तरह दिखती हैं। Search box लिखते-लिखते list को छोटा करता जाता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 49.01,
+      "end": 63.51,
+      "text": "Add amenity सबसे ऊपर एक नई row खोलता है। उसमें अगला order number, name field, Active switch, और Save व Cancel होते हैं। हम एक नाम लिखकर cancel करते हैं, इसलिए कुछ नहीं जुड़ता।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 66.29,
+      "end": 85.37,
+      "text": "हर row पर Active switch किसी विकल्प को delete किए बिना form से छिपा देता है। Pencil order और name को वहीं edit करता है, और bin पूछकर विकल्प delete करता है। मौजूदा leads की entries बनी रहती हैं, सिर्फ़ यह list बदलती है। हम दोनों cancel करते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 89.38,
+      "end": 103.77,
+      "text": "Event Suitability management भी इसी तरह चलता है। इसमें वे event types हैं जिनके लिए venue ठीक है, जैसे Birthday Party, Workshop और Exhibition, और यह Venue lead form का suitability picker चलाता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 104.73,
+      "end": 128.37,
+      "text": "MCP में पूछिए: Rooftop amenity जोड़ो। crm_crm_managed_options किसी भी group की list देता है। crm_create_crm_managed_option उनमें से एक में नाम जोड़ता है, crm_update_crm_managed_option नाम बदलता या क्रम बदलता है, और crm_delete_crm_managed_option आपकी पुष्टि के बाद एक को delete करता है।"
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 130.04,
+      "end": 134.62,
+      "text": "अगले वीडियो में: dynamic fields। धन्यवाद।"
+    }
+  ]
+}

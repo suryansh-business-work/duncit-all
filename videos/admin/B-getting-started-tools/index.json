@@ -1,0 +1,1307 @@
+{
+ "portal": "admin",
+ "playlist": {
+  "letter": "B",
+  "name": "Getting started tools"
+ },
+ "videos": [
+  {
+   "id": "ADM-006",
+   "playlist": "B",
+   "order": 1,
+   "path": "B-getting-started-tools/ADM-006",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Header tools: search, dark mode, Apps and Jump to portal",
+    "hi": "हेडर टूल्स: सर्च, डार्क मोड, Apps और Jump to portal"
+   },
+   "duration_seconds": {
+    "en": 95.33,
+    "hi": 100.1
+   },
+   "summary": {
+    "en": "The top bar that every Duncit console shares. You see the global search, the light and dark switch, the Apps drawer, the Jump to portal list of every console you can open, and the chat with a coworker.",
+    "hi": "ऊपर की वह bar जो हर Duncit console में एक जैसी है। आप global search, light और dark स्विच, Apps drawer, उन सभी consoles की Jump to portal सूची जिन्हें आप खोल सकते हैं, और coworker के साथ chat देखेंगे।"
+   },
+   "tags": [
+    "Admin",
+    "header",
+    "search",
+    "dark mode",
+    "apps",
+    "jump to portal",
+    "getting started"
+   ],
+   "mcp_tools": [],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.69,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.24,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 33.84,
+      "time": "0:33",
+      "title": "What you can do"
+     },
+     {
+      "start": 74.24,
+      "time": "1:14",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 90.42,
+      "time": "1:30",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.93,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.14,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.03,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 78.66,
+      "time": "1:18",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 95.19,
+      "time": "1:35",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The shared top bar",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Same tools in the same place",
+      "start": 20,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses the header",
+      "start": 28.5,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Global search and the light and dark switch",
+      "start": 34.1,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Apps drawer and Jump to portal",
+      "start": 47.6,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "Chat with a coworker",
+      "start": 67.3,
+      "time": "1:07",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: no tool for this feature",
+      "start": 74.5,
+      "time": "1:14",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The shared top bar",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Same tools in the same place",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses the header",
+      "start": 28.4,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Global search and the light and dark switch",
+      "start": 34.3,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Apps drawer and Jump to portal",
+      "start": 48.5,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "Chat with a coworker",
+      "start": 71,
+      "time": "1:11",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
+      "start": 79,
+      "time": "1:18",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-007",
+   "playlist": "B",
+   "order": 2,
+   "path": "B-getting-started-tools/ADM-007",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Your profile and security: password, authenticator, devices",
+    "hi": "आपकी प्रोफ़ाइल और सिक्योरिटी: पासवर्ड, authenticator, डिवाइस"
+   },
+   "duration_seconds": {
+    "en": 90.5,
+    "hi": 99.17
+   },
+   "summary": {
+    "en": "Your own account page: photo, name, bio, language, and the Security tab with change password, authenticator app and sign out of all devices, plus the login activity and notification choices. Security buttons are pointed at, never pressed.",
+    "hi": "आपका अपना अकाउंट पेज: फ़ोटो, नाम, bio, भाषा, और Security tab जिसमें change password, authenticator app और सभी devices से sign out है, साथ में login activity और notification की पसंद। Security के बटन सिर्फ़ दिखाए जाते हैं, दबाए कभी नहीं।"
+   },
+   "tags": [
+    "Admin",
+    "profile",
+    "security",
+    "password",
+    "authenticator",
+    "login activity"
+   ],
+   "mcp_tools": [
+    {
+     "name": "account_update_my_profile",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.18,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 24.38,
+      "time": "0:24",
+      "title": "Who uses it"
+     },
+     {
+      "start": 30.34,
+      "time": "0:30",
+      "title": "What you can do"
+     },
+     {
+      "start": 64.38,
+      "time": "1:04",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 85.59,
+      "time": "1:25",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.91,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.99,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 32,
+      "time": "0:32",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 70.13,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 94.27,
+      "time": "1:34",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The profile page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: keep a powerful seat safe",
+      "start": 15.5,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who should visit and when",
+      "start": 24.7,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Profile and Security tabs",
+      "start": 30.6,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Login activity and notification choices",
+      "start": 52.6,
+      "time": "0:52",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: account_update_my_profile",
+      "start": 64.7,
+      "time": "1:04",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The profile page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: keep a powerful seat safe",
+      "start": 16.2,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who should visit and when",
+      "start": 26.3,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Profile and Security tabs",
+      "start": 32.3,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Login activity and notification choices",
+      "start": 56.4,
+      "time": "0:56",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: account_update_my_profile",
+      "start": 70.4,
+      "time": "1:10",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-008",
+   "playlist": "B",
+   "order": 3,
+   "path": "B-getting-started-tools/ADM-008",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Rearranging dashboards: edit mode, resize, reset",
+    "hi": "डैशबोर्ड सजाएँ: edit mode, resize, reset"
+   },
+   "duration_seconds": {
+    "en": 76.03,
+    "hi": 83.37
+   },
+   "summary": {
+    "en": "Every dashboard is a grid of widgets you can move and resize, saved per user. You see Customise layout, the move and resize handles, the Cancel, Reset to default and Save layout buttons, and the MCP tools that read, save and reset your layout.",
+    "hi": "हर dashboard widgets का एक grid है जिसे आप हिला और resize कर सकते हैं, और वह हर user के लिए अलग सेव होता है। आप Customise layout, move और resize handles, Cancel, Reset to default और Save layout बटन, और वे MCP tools देखेंगे जो आपका layout पढ़ते, सेव करते और reset करते हैं।"
+   },
+   "tags": [
+    "Admin",
+    "dashboard",
+    "layout",
+    "edit mode",
+    "widgets",
+    "getting started"
+   ],
+   "mcp_tools": [
+    {
+     "name": "platform_my_dashboard_layout",
+     "mode": "R"
+    },
+    {
+     "name": "platform_save_dashboard_layout",
+     "mode": "W"
+    },
+    {
+     "name": "platform_reset_dashboard_layout",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.36,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.67,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 30.35,
+      "time": "0:30",
+      "title": "What you can do"
+     },
+     {
+      "start": 50.14,
+      "time": "0:50",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 71.14,
+      "time": "1:11",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.13,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29.38,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.67,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 54.85,
+      "time": "0:54",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 78.47,
+      "time": "1:18",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "A dashboard is a grid of widgets",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: your numbers first, saved per user",
+      "start": 15.7,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who it helps",
+      "start": 26,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Edit mode: move, resize, cancel, save, reset",
+      "start": 30.7,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: platform_my_dashboard_layout, platform_save_dashboard_layout, platform_reset_dashboard_layout",
+      "start": 50.4,
+      "time": "0:50",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "A dashboard is a grid of widgets",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: your numbers first, saved per user",
+      "start": 16.4,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who it helps",
+      "start": 29.7,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Edit mode: move, resize, cancel, save, reset",
+      "start": 35,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: platform_my_dashboard_layout, platform_save_dashboard_layout, platform_reset_dashboard_layout",
+      "start": 55.1,
+      "time": "0:55",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-009",
+   "playlist": "B",
+   "order": 4,
+   "path": "B-getting-started-tools/ADM-009",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Working with tables: search, filters, columns, download",
+    "hi": "टेबल के साथ काम: सर्च, फ़िल्टर, कॉलम, डाउनलोड"
+   },
+   "duration_seconds": {
+    "en": 93.7,
+    "hi": 96.03
+   },
+   "summary": {
+    "en": "The shared table that every Admin list uses. You see the search box, the filter on each column, sorting, the column chooser, the density switch and the Download menu on All Users. The GET API button is pointed at and never opened.",
+    "hi": "वह साझा table जो Admin की हर list इस्तेमाल करती है। All Users पर आप search box, हर column का filter, sorting, column chooser, density स्विच और Download menu देखेंगे। GET API बटन सिर्फ़ दिखाया जाता है, खोला नहीं जाता।"
+   },
+   "tags": [
+    "Admin",
+    "table",
+    "search",
+    "filters",
+    "columns",
+    "download",
+    "getting started"
+   ],
+   "mcp_tools": [],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.2,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.12,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 34.1,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 69.43,
+      "time": "1:09",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 88.79,
+      "time": "1:28",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.3,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29.55,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 35.47,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 70.38,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 91.13,
+      "time": "1:31",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The shared table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one table everywhere",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who reads lists",
+      "start": 29.4,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Search, column filter and sort",
+      "start": 34.4,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Columns, density, Download and GET API",
+      "start": 50.9,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: no tool for this feature",
+      "start": 69.7,
+      "time": "1:09",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The shared table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one table everywhere",
+      "start": 18.6,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who reads lists",
+      "start": 29.9,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Search, column filter and sort",
+      "start": 35.8,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "Columns, density, Download and GET API",
+      "start": 51.9,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
+      "start": 70.7,
+      "time": "1:10",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "The shared top bar",
+   "language": "en",
+   "video": "ADM-006",
+   "title": "Header tools: search, dark mode, Apps and Jump to portal",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Same tools in the same place",
+   "language": "en",
+   "video": "ADM-006",
+   "title": "Header tools: search, dark mode, Apps and Jump to portal",
+   "start": 20,
+   "time": "0:19",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Who uses the header",
+   "language": "en",
+   "video": "ADM-006",
+   "title": "Header tools: search, dark mode, Apps and Jump to portal",
+   "start": 28.5,
+   "time": "0:28",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Global search and the light and dark switch",
+   "language": "en",
+   "video": "ADM-006",
+   "title": "Header tools: search, dark mode, Apps and Jump to portal",
+   "start": 34.1,
+   "time": "0:34",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Apps drawer and Jump to portal",
+   "language": "en",
+   "video": "ADM-006",
+   "title": "Header tools: search, dark mode, Apps and Jump to portal",
+   "start": 47.6,
+   "time": "0:47",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Chat with a coworker",
+   "language": "en",
+   "video": "ADM-006",
+   "title": "Header tools: search, dark mode, Apps and Jump to portal",
+   "start": 67.3,
+   "time": "1:07",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "MCP: no tool for this feature",
+   "language": "en",
+   "video": "ADM-006",
+   "title": "Header tools: search, dark mode, Apps and Jump to portal",
+   "start": 74.5,
+   "time": "1:14",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "The shared top bar",
+   "language": "hi",
+   "video": "ADM-006",
+   "title": "हेडर टूल्स: सर्च, डार्क मोड, Apps और Jump to portal",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Same tools in the same place",
+   "language": "hi",
+   "video": "ADM-006",
+   "title": "हेडर टूल्स: सर्च, डार्क मोड, Apps और Jump to portal",
+   "start": 20.2,
+   "time": "0:20",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Who uses the header",
+   "language": "hi",
+   "video": "ADM-006",
+   "title": "हेडर टूल्स: सर्च, डार्क मोड, Apps और Jump to portal",
+   "start": 28.4,
+   "time": "0:28",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Global search and the light and dark switch",
+   "language": "hi",
+   "video": "ADM-006",
+   "title": "हेडर टूल्स: सर्च, डार्क मोड, Apps और Jump to portal",
+   "start": 34.3,
+   "time": "0:34",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Apps drawer and Jump to portal",
+   "language": "hi",
+   "video": "ADM-006",
+   "title": "हेडर टूल्स: सर्च, डार्क मोड, Apps और Jump to portal",
+   "start": 48.5,
+   "time": "0:48",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Chat with a coworker",
+   "language": "hi",
+   "video": "ADM-006",
+   "title": "हेडर टूल्स: सर्च, डार्क मोड, Apps और Jump to portal",
+   "start": 71,
+   "time": "1:11",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
+   "language": "hi",
+   "video": "ADM-006",
+   "title": "हेडर टूल्स: सर्च, डार्क मोड, Apps और Jump to portal",
+   "start": 79,
+   "time": "1:18",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "The profile page",
+   "language": "en",
+   "video": "ADM-007",
+   "title": "Your profile and security: password, authenticator, devices",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Why: keep a powerful seat safe",
+   "language": "en",
+   "video": "ADM-007",
+   "title": "Your profile and security: password, authenticator, devices",
+   "start": 15.5,
+   "time": "0:15",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Who should visit and when",
+   "language": "en",
+   "video": "ADM-007",
+   "title": "Your profile and security: password, authenticator, devices",
+   "start": 24.7,
+   "time": "0:24",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Profile and Security tabs",
+   "language": "en",
+   "video": "ADM-007",
+   "title": "Your profile and security: password, authenticator, devices",
+   "start": 30.6,
+   "time": "0:30",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Login activity and notification choices",
+   "language": "en",
+   "video": "ADM-007",
+   "title": "Your profile and security: password, authenticator, devices",
+   "start": 52.6,
+   "time": "0:52",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "MCP: account_update_my_profile",
+   "language": "en",
+   "video": "ADM-007",
+   "title": "Your profile and security: password, authenticator, devices",
+   "start": 64.7,
+   "time": "1:04",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "The profile page",
+   "language": "hi",
+   "video": "ADM-007",
+   "title": "आपकी प्रोफ़ाइल और सिक्योरिटी: पासवर्ड, authenticator, डिवाइस",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Why: keep a powerful seat safe",
+   "language": "hi",
+   "video": "ADM-007",
+   "title": "आपकी प्रोफ़ाइल और सिक्योरिटी: पासवर्ड, authenticator, डिवाइस",
+   "start": 16.2,
+   "time": "0:16",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Who should visit and when",
+   "language": "hi",
+   "video": "ADM-007",
+   "title": "आपकी प्रोफ़ाइल और सिक्योरिटी: पासवर्ड, authenticator, डिवाइस",
+   "start": 26.3,
+   "time": "0:26",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Profile and Security tabs",
+   "language": "hi",
+   "video": "ADM-007",
+   "title": "आपकी प्रोफ़ाइल और सिक्योरिटी: पासवर्ड, authenticator, डिवाइस",
+   "start": 32.3,
+   "time": "0:32",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Login activity and notification choices",
+   "language": "hi",
+   "video": "ADM-007",
+   "title": "आपकी प्रोफ़ाइल और सिक्योरिटी: पासवर्ड, authenticator, डिवाइस",
+   "start": 56.4,
+   "time": "0:56",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "MCP: account_update_my_profile",
+   "language": "hi",
+   "video": "ADM-007",
+   "title": "आपकी प्रोफ़ाइल और सिक्योरिटी: पासवर्ड, authenticator, डिवाइस",
+   "start": 70.4,
+   "time": "1:10",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "A dashboard is a grid of widgets",
+   "language": "en",
+   "video": "ADM-008",
+   "title": "Rearranging dashboards: edit mode, resize, reset",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Why: your numbers first, saved per user",
+   "language": "en",
+   "video": "ADM-008",
+   "title": "Rearranging dashboards: edit mode, resize, reset",
+   "start": 15.7,
+   "time": "0:15",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Who it helps",
+   "language": "en",
+   "video": "ADM-008",
+   "title": "Rearranging dashboards: edit mode, resize, reset",
+   "start": 26,
+   "time": "0:25",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Edit mode: move, resize, cancel, save, reset",
+   "language": "en",
+   "video": "ADM-008",
+   "title": "Rearranging dashboards: edit mode, resize, reset",
+   "start": 30.7,
+   "time": "0:30",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "MCP: platform_my_dashboard_layout, platform_save_dashboard_layout, platform_reset_dashboard_layout",
+   "language": "en",
+   "video": "ADM-008",
+   "title": "Rearranging dashboards: edit mode, resize, reset",
+   "start": 50.4,
+   "time": "0:50",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "A dashboard is a grid of widgets",
+   "language": "hi",
+   "video": "ADM-008",
+   "title": "डैशबोर्ड सजाएँ: edit mode, resize, reset",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Why: your numbers first, saved per user",
+   "language": "hi",
+   "video": "ADM-008",
+   "title": "डैशबोर्ड सजाएँ: edit mode, resize, reset",
+   "start": 16.4,
+   "time": "0:16",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Who it helps",
+   "language": "hi",
+   "video": "ADM-008",
+   "title": "डैशबोर्ड सजाएँ: edit mode, resize, reset",
+   "start": 29.7,
+   "time": "0:29",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Edit mode: move, resize, cancel, save, reset",
+   "language": "hi",
+   "video": "ADM-008",
+   "title": "डैशबोर्ड सजाएँ: edit mode, resize, reset",
+   "start": 35,
+   "time": "0:34",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "MCP: platform_my_dashboard_layout, platform_save_dashboard_layout, platform_reset_dashboard_layout",
+   "language": "hi",
+   "video": "ADM-008",
+   "title": "डैशबोर्ड सजाएँ: edit mode, resize, reset",
+   "start": 55.1,
+   "time": "0:55",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "The shared table",
+   "language": "en",
+   "video": "ADM-009",
+   "title": "Working with tables: search, filters, columns, download",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Why one table everywhere",
+   "language": "en",
+   "video": "ADM-009",
+   "title": "Working with tables: search, filters, columns, download",
+   "start": 17.5,
+   "time": "0:17",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Who reads lists",
+   "language": "en",
+   "video": "ADM-009",
+   "title": "Working with tables: search, filters, columns, download",
+   "start": 29.4,
+   "time": "0:29",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Search, column filter and sort",
+   "language": "en",
+   "video": "ADM-009",
+   "title": "Working with tables: search, filters, columns, download",
+   "start": 34.4,
+   "time": "0:34",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Columns, density, Download and GET API",
+   "language": "en",
+   "video": "ADM-009",
+   "title": "Working with tables: search, filters, columns, download",
+   "start": 50.9,
+   "time": "0:50",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "MCP: no tool for this feature",
+   "language": "en",
+   "video": "ADM-009",
+   "title": "Working with tables: search, filters, columns, download",
+   "start": 69.7,
+   "time": "1:09",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "The shared table",
+   "language": "hi",
+   "video": "ADM-009",
+   "title": "टेबल के साथ काम: सर्च, फ़िल्टर, कॉलम, डाउनलोड",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Why one table everywhere",
+   "language": "hi",
+   "video": "ADM-009",
+   "title": "टेबल के साथ काम: सर्च, फ़िल्टर, कॉलम, डाउनलोड",
+   "start": 18.6,
+   "time": "0:18",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Who reads lists",
+   "language": "hi",
+   "video": "ADM-009",
+   "title": "टेबल के साथ काम: सर्च, फ़िल्टर, कॉलम, डाउनलोड",
+   "start": 29.9,
+   "time": "0:29",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Search, column filter and sort",
+   "language": "hi",
+   "video": "ADM-009",
+   "title": "टेबल के साथ काम: सर्च, फ़िल्टर, कॉलम, डाउनलोड",
+   "start": 35.8,
+   "time": "0:35",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "Columns, density, Download and GET API",
+   "language": "hi",
+   "video": "ADM-009",
+   "title": "टेबल के साथ काम: सर्च, फ़िल्टर, कॉलम, डाउनलोड",
+   "start": 51.9,
+   "time": "0:51",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  },
+  {
+   "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
+   "language": "hi",
+   "video": "ADM-009",
+   "title": "टेबल के साथ काम: सर्च, फ़िल्टर, कॉलम, डाउनलोड",
+   "start": 70.7,
+   "time": "1:10",
+   "playlist": "B",
+   "playlist_name": "Getting started tools"
+  }
+ ]
+}

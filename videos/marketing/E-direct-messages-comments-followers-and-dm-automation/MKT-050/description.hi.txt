@@ -1,0 +1,17 @@
+Comment automation settings
+
+Managers के लिए comment automation settings: automation switch, AI खुद क्या जवाब देता है, कौन से comments delete होते हैं और किस severity से, approval का इंतज़ार, रोज़ की delete limit और पिछले सात दिन।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:12 यह क्यों है
+0:20 कौन इस्तेमाल करता है
+0:23 आप क्या कर सकते हैं
+0:54 MCP से कैसे करें
+1:12 समापन
+
+MCP tools: marketing_social_comment_settings (सिर्फ़ पढ़ना), marketing_update_social_comment_settings (बदलाव)
+सैंपल प्रॉम्प्ट: "Show the comment automation settings and last 7 days."
+
+#Duncit #Marketing #commentautomation #moderation #AI #settings

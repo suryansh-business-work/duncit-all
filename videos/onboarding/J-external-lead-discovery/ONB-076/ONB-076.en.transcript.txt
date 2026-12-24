@@ -1,0 +1,21 @@
+Starting a research (2): filters and repeat
+ONB-076 · EN
+
+[0:05] What it is
+The lower half of the Start AI research form holds the filters: category, keywords, minimum quality and compatibility, capacity, highest price, repeat, and two require switches.
+
+[0:18] Why it exists
+Filters keep the result list short and useful.
+
+[0:22] What it is used for
+Onboarding managers.
+
+[0:25] What you can do
+Pick a super category, a category and a sub category, and add keywords, for example pottery or board games. Then set a minimum quality score, a minimum compatibility, a minimum and maximum capacity and the highest price.
+Repeat can run the research again every so often, or not at all. The two switches insist on a phone or email, or on proven past events. I close the form before starting.
+
+[0:56] Do it with MCP
+The assistant starts with strategic start research, with your filters and a saved reason, then follows it with strategic get research status. A start spends web searches.
+
+[1:09] Outro
+Thanks for watching.

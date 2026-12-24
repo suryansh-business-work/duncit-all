@@ -1,0 +1,49 @@
+{
+  "id": "FIN-062",
+  "lang": "en",
+  "duration": 116.34,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.22,
+      "text": "This is Slack alerts. For each money event, you pick the Slack channel where it is posted, with its details and a button that opens it in this portal."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.87,
+      "end": 27.18,
+      "text": "Why does it exist? The right people should hear about a refund, a failed payout or a payment claim at once, in the channel they already watch."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.84,
+      "end": 35.63,
+      "text": "Super admins, communications managers and finance managers can edit it. Everyone else can see it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 36.29,
+      "end": 88.23,
+      "text": "The page lists thirteen events, each with a plain description. Withdrawal requested, Withdrawal failed, Send Money failed, Payout reversed, Payment release requested, Payroll approved, Payroll payout failed, Refund needs reconciling, Refund refused, Payment claim, Booking failed after payment, Backout refund due, and Expense claim. Each row has a Slack channel picker. You choose a channel, or Off, and Off means the event is not posted. Records are always saved here first, so nothing is lost either way. Send test posts a sample message to the chosen channel, so use a private channel. Save stores the routes. Today every event is Off, and we do not press Send test or Save."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 88.89,
+      "end": 107.98,
+      "text": "The MCP way: ask Claude which Slack channel gets each Finance alert. It runs communications_slack_alert_settings, read only. Changing routes uses communications_update_slack_alert_routes, which needs your yes, and the test tool posts to Slack."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 109.65,
+      "end": 115.44,
+      "text": "Next, Pod Profit Calculator: single pod. Thanks for watching."
+    }
+  ]
+}

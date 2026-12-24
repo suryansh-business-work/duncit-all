@@ -1,0 +1,167 @@
+{
+  "id": "FIN-058",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "K",
+    "name": "खर्चे"
+  },
+  "order": 6,
+  "language": "hi",
+  "summary": "Expense Settings में वे सभी dropdown हैं जो expense स्क्रीन दिखाती हैं: Expense Related From, Expense Categories, Payment Methods और Compensation Methods। कोई विकल्प जोड़ना, बदलना, क्रम बदलना या बंद करना हर जगह बदल जाता है, बिना रिलीज़ के। इस वीडियो में चारों टैब और विकल्प टेबल समझाई गई है। कुछ बदला नहीं गया।",
+  "covers": [
+    {
+      "topic": "फ़ॉर्म के पीछे की लिस्ट",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "लिस्ट यहाँ क्यों बदलें",
+      "start": 14.6,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance manager",
+      "start": 25.5,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "चार टैब और विकल्प टेबल",
+      "start": 31.3,
+      "time": "0:31",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_expense_options",
+      "start": 83.7,
+      "time": "1:23",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 112.63,
+  "title": "Expense Settings: हर लिस्ट के विकल्प",
+  "description": "Expense Settings में वे सभी dropdown हैं जो expense स्क्रीन दिखाती हैं: Expense Related From, Expense Categories, Payment Methods और Compensation Methods। कोई विकल्प जोड़ना, बदलना, क्रम बदलना या बंद करना हर जगह बदल जाता है, बिना रिलीज़ के। इस वीडियो में चारों टैब और विकल्प टेबल समझाई गई है। कुछ बदला नहीं गया।",
+  "labels": [
+    "Finance",
+    "expense settings",
+    "categories",
+    "options",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.29,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 25.21,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 30.99,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 83.37,
+      "time": "1:23",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 105.17,
+      "time": "1:45",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_expense_options",
+      "mode": "R"
+    },
+    {
+      "name": "finance_expense_options_table",
+      "mode": "R"
+    },
+    {
+      "name": "finance_create_expense_option",
+      "mode": "W"
+    },
+    {
+      "name": "finance_delete_expense_option",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "List the expense categories and which are disabled.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-058.hi.1080p.mp4",
+    "FIN-058.hi.720p.mp4",
+    "FIN-058.hi.480p.mp4",
+    "FIN-058.hi.360p.mp4",
+    "FIN-058.hi.srt",
+    "FIN-058.hi.vtt",
+    "FIN-058.hi.transcript.txt",
+    "FIN-058.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-058.hi.1080p.mp4",
+      "bytes": 12813614
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-058.hi.720p.mp4",
+      "bytes": 6221952
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-058.hi.480p.mp4",
+      "bytes": 3578749
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-058.hi.360p.mp4",
+      "bytes": 2331746
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Add option, edit and delete were not pressed: an option change reaches every expense form on the live portal. Record on staging if a saved change must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T19:47:13.531Z",
+  "playlist_dir": "K-expenses"
+}

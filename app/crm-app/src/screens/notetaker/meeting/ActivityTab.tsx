@@ -20,6 +20,10 @@ const ACTION: Record<string, (t: Translate) => string> = {
   REVIEWED: (t) => t('notetaker.activity.action.REVIEWED'),
   SAVED_TO_CRM: (t) => t('notetaker.activity.action.SAVED_TO_CRM'),
   CANCELLED: (t) => t('notetaker.activity.action.CANCELLED'),
+  DELIVERED: (t) => t('notetaker.activity.action.DELIVERED'),
+  DELIVERY_FAILED: (t) => t('notetaker.activity.action.DELIVERY_FAILED'),
+  DELIVERY_RETRIED: (t) => t('notetaker.activity.action.DELIVERY_RETRIED'),
+  DELIVERY_CANCELLED: (t) => t('notetaker.activity.action.DELIVERY_CANCELLED'),
 };
 
 /** An event the app has no words for yet shows the server's own name for it. */

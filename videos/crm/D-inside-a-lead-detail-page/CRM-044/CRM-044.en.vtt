@@ -1,0 +1,71 @@
+WEBVTT
+
+1
+00:00:05.852 --> 00:00:10.682
+The Nearby tab shows hosts,
+venues, creators and communities Duncit
+
+2
+00:00:10.702 --> 00:00:12.615
+already has near this lead.
+
+3
+00:00:13.252 --> 00:00:18.652
+It uses only existing CRM leads and
+partners, and adds nothing new.
+
+4
+00:00:19.417 --> 00:00:24.580
+You can plan introductions between this
+lead and Duncit partners who are close by.
+
+5
+00:00:25.374 --> 00:00:28.624
+Onboarding people planning introductions
+near a lead.
+
+6
+00:00:29.421 --> 00:00:32.621
+The tab asks you to pick an address and a
+radius.
+
+7
+00:00:33.284 --> 00:00:37.396
+Search runs only when you press it,
+and we do not press it here.
+
+8
+00:00:38.199 --> 00:00:43.049
+Along the top are Import PDF,
+to check a list of people against Duncit,
+
+9
+00:00:43.087 --> 00:00:45.924
+and Shortlists, to keep the ones you like.
+
+10
+00:00:46.720 --> 00:00:50.488
+With MCP,
+onboarding_strategic_nearby_for_lead reads
+
+11
+00:00:50.508 --> 00:00:52.395
+the nearby list and
+onboarding_strategic_nearby_matches_table
+
+12
+00:00:54.083 --> 00:00:55.158
+filters it.
+
+13
+00:00:55.758 --> 00:00:59.783
+onboarding_find_strategic_nearby builds a
+new list and writes.
+
+14
+00:01:01.595 --> 00:01:04.295
+Next, the Strategic Network tab.
+
+15
+00:01:04.957 --> 00:01:06.395
+Thanks for watching.

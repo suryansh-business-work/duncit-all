@@ -1,0 +1,63 @@
+{
+  "id": "ADM-042",
+  "lang": "en",
+  "duration": 91.96,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.48,
+      "text": "At the top of the Roles page is the Super Admins panel. It is the short list of people who have every Duncit console open."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.13,
+      "end": 22.13,
+      "text": "Why? This is the highest power, so it is kept in plain view and every change is audited."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.79,
+      "end": 27.05,
+      "text": "Only the root super admin and other Super Admins use it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.7,
+      "end": 41.87,
+      "text": "Each chip is one Super Admin. The chip marked root is the first one, and it cannot be revoked. The warning reminds you never to share an admin account: each admin signs in with their own login."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.52,
+      "end": 54.31,
+      "text": "To grant, search for a person by name or email, and pick them. They get a welcome email. We only type in the box and clear it, so nobody is picked."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 54.96,
+      "end": 64.83,
+      "text": "To revoke, press the cross on a chip. It asks you to confirm, takes Super Admin away, keeps their other roles, and emails them."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 65.49,
+      "end": 85.68,
+      "text": "Do it with MCP. Ask who the Super Admins are right now. The assistant reads users users. To make someone a Super Admin it calls users grant admin access, and to take it away users revoke admin access. Both wait for your yes, and both send an email."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 87.36,
+      "end": 88.93,
+      "text": "Thanks for watching."
+    }
+  ]
+}

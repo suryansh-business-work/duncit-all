@@ -1,0 +1,21 @@
+Reviewing a host (2): payout, history, photo and police verification
+ONB-014 · EN
+
+[0:05] What it is
+The second half of the Review dialog holds the payout details, the bank check, the review history, the passport photo and the police verification.
+
+[0:17] Why it exists
+Money should only go to a verified account, and to a host with the right paperwork.
+
+[0:23] What it is used for
+Onboarding managers and Finance staff who check payout readiness.
+
+[0:28] What you can do
+The payout block shows the account holder, the account number, the IFSC, the UPI id and the result of the bank check. The bank check is the one rupee test transfer, and I do not start it here.
+Review history lists every earlier decision and note. Further down, the passport photo and the police verification document open in a viewer when clicked.
+
+[0:54] Do it with MCP
+Ask whether a host's bank check has passed and whether police verification is uploaded. The assistant reads the host with hosts host and the check with finance record bank check. Both only read. Starting a new bank check sends money, so it is kept out of this demo.
+
+[1:15] Outro
+Thanks for watching.

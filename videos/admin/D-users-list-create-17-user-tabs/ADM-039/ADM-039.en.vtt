@@ -1,0 +1,88 @@
+WEBVTT
+
+1
+00:00:05.842 --> 00:00:10.480
+The change logs show who changed which
+field of this account, and when.
+
+2
+00:00:11.167 --> 00:00:16.229
+There is one tab for what the person
+changed, and one for what admins changed.
+
+3
+00:00:17.026 --> 00:00:17.926
+Why?
+
+4
+00:00:18.401 --> 00:00:20.938
+It is the audit trail for every edit.
+
+5
+00:00:21.601 --> 00:00:24.639
+Entries are only added,
+never overwritten.
+
+6
+00:00:25.435 --> 00:00:29.098
+Support, finance and security reviews use
+it.
+
+7
+00:00:29.852 --> 00:00:33.820
+Each row has the field name,
+the old data and the new data,
+
+8
+00:00:33.840 --> 00:00:38.707
+the action, the dates, who updated it and
+from which source: Native app,
+
+9
+00:00:38.727 --> 00:00:41.352
+mWeb, Admin Portal or System.
+
+10
+00:00:42.144 --> 00:00:47.544
+Use the search box to look for a field,
+a value or the person who changed it.
+
+11
+00:00:48.157 --> 00:00:50.407
+Each column also has a filter.
+
+12
+00:00:51.212 --> 00:00:55.629
+The Admin Change Logs tab shows only
+changes made by an admin,
+
+13
+00:00:55.649 --> 00:00:58.262
+from this portal or another console.
+
+14
+00:00:58.924 --> 00:01:02.025
+This account has none yet,
+so it says so.
+
+15
+00:01:02.804 --> 00:01:04.029
+Do it with MCP.
+
+16
+00:01:04.229 --> 00:01:08.892
+Ask who changed a phone number and an
+email, with the old and new values.
+
+17
+00:01:09.554 --> 00:01:13.204
+The assistant calls users user change logs
+table.
+
+18
+00:01:13.879 --> 00:01:15.179
+It only reads.
+
+19
+00:01:16.993 --> 00:01:18.431
+Thanks for watching.

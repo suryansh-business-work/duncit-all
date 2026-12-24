@@ -1,0 +1,63 @@
+{
+  "id": "ADM-006",
+  "lang": "en",
+  "duration": 95.32,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 19.33,
+      "text": "This is the top bar that every Duncit console shares. Search, tasks, chat, the apps drawer, the light and dark switch, your account menu and the info icon are all in the same place."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.99,
+      "end": 27.88,
+      "text": "Why? So the same tools sit in the same place in every console, and nobody has to learn a new layout."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.54,
+      "end": 33.49,
+      "text": "Every admin uses it, all day, from the first page after login."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.14,
+      "end": 46.4,
+      "text": "The search box finds pages by keyword. Type a word and pick a result to jump there. The sun icon switches between light and dark mode, and the choice is remembered."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 47.63,
+      "end": 66.63,
+      "text": "The apps icon opens a drawer with File Manager, Chat with a coworker, Jump to Portal and Ask Bot. Jump to Portal lists every console you may open. If you open one you do not have, the portal sends an access request instead. Here we only look."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 67.29,
+      "end": 73.88,
+      "text": "The chat icon opens a chat with a coworker, so you can ask a quick question without leaving the page."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 74.54,
+      "end": 89.07,
+      "text": "There is no MCP tool for the header. It is part of the portal itself. If you ask for portal access through Jump to portal, that request later shows up in Portal Access, which a later video covers."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 90.72,
+      "end": 92.3,
+      "text": "Thanks for watching."
+    }
+  ]
+}

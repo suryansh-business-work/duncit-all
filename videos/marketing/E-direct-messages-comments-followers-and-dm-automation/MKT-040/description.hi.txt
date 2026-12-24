@@ -1,0 +1,17 @@
+Chat list: search, tabs, filters, new message और mark all read
+
+Instagram DMs chat list: व्यक्ति या message से search, All, Unread, Mine और Flagged tabs, chat score और lead tags, Meta के wrote-first नियम के साथ New message, और Show unread व Mark all as read वाला sidebar menu।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:12 यह क्यों है
+0:24 कौन इस्तेमाल करता है
+0:29 आप क्या कर सकते हैं
+1:04 MCP से कैसे करें
+1:29 समापन
+
+MCP tools: marketing_social_conversations_table (सिर्फ़ पढ़ना), marketing_social_dm_summary (सिर्फ़ पढ़ना), marketing_mark_social_conversations_read (बदलाव), marketing_send_new_social_message (बदलाव)
+सैंपल प्रॉम्प्ट: "List my unread Instagram chats, newest first."
+
+#Duncit #Marketing #chatlist #DMs #newmessage #unread

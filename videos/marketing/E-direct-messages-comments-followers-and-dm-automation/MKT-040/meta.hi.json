@@ -1,0 +1,173 @@
+{
+  "id": "MKT-040",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "डायरेक्ट मैसेज, कमेंट, फॉलोअर और DM ऑटोमेशन"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "Instagram DMs chat list: व्यक्ति या message से search, All, Unread, Mine और Flagged tabs, chat score और lead tags, Meta के wrote-first नियम के साथ New message, और Show unread व Mark all as read वाला sidebar menu।",
+  "covers": [
+    {
+      "topic": "Chat list क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: सही chat जल्दी मिले",
+      "start": 12.9,
+      "time": "0:12",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: रोज़ का inbox काम",
+      "start": 24.9,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "Search और चार tabs",
+      "start": 30,
+      "time": "0:30",
+      "seg": "s04"
+    },
+    {
+      "topic": "New message और wrote-first नियम",
+      "start": 43.7,
+      "time": "0:43",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: conversations, summary, read, new message",
+      "start": 65.2,
+      "time": "1:05",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 96.77,
+  "title": "Chat list: search, tabs, filters, new message और mark all read",
+  "description": "Instagram DMs chat list: व्यक्ति या message से search, All, Unread, Mine और Flagged tabs, chat score और lead tags, Meta के wrote-first नियम के साथ New message, और Show unread व Mark all as read वाला sidebar menu।",
+  "labels": [
+    "Marketing",
+    "chat list",
+    "DMs",
+    "new message",
+    "unread"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 12.56,
+      "time": "0:12",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 24.63,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 29.71,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 64.91,
+      "time": "1:04",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 89.63,
+      "time": "1:29",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_conversations_table",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_social_dm_summary",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_mark_social_conversations_read",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_send_new_social_message",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "List my unread Instagram chats, newest first.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-040.hi.1080p.mp4",
+    "MKT-040.hi.720p.mp4",
+    "MKT-040.hi.480p.mp4",
+    "MKT-040.hi.360p.mp4",
+    "MKT-040.hi.srt",
+    "MKT-040.hi.vtt",
+    "MKT-040.hi.transcript.txt",
+    "MKT-040.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-040.hi.1080p.mp4",
+      "bytes": 14382408
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-040.hi.720p.mp4",
+      "bytes": 6550934
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-040.hi.480p.mp4",
+      "bytes": 3642409
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-040.hi.360p.mp4",
+      "bytes": 2329839
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T21:37:06.432Z",
+  "playlist_dir": "E-direct-messages-comments-followers-and-dm-automation"
+}

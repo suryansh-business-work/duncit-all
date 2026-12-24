@@ -1,78 +1,77 @@
 1
-00:00:05,847 --> 00:00:10,827
+00:00:05,845 --> 00:00:10,825
 The lower cards of Verification are the
 KYC cards: Aadhaar, PAN,
 
 2
-00:00:10,847 --> 00:00:13,059
+00:00:10,845 --> 00:00:13,057
 and Bank account or UPI.
 
 3
-00:00:13,856 --> 00:00:14,756
+00:00:13,859 --> 00:00:14,759
 Why?
 
 4
-00:00:15,231 --> 00:00:20,099
+00:00:15,234 --> 00:00:20,102
 Payout rules need a real identity and a
 real account that belongs to you,
 
 5
-00:00:20,119 --> 00:00:22,631
+00:00:20,122 --> 00:00:22,634
 so money never goes to the wrong person.
 
 6
-00:00:23,435 --> 00:00:26,548
+00:00:23,433 --> 00:00:26,546
 Partners who withdraw money fill these in
 once.
 
 7
-00:00:27,223 --> 00:00:32,210
-Every number stays blurred in this video,
-and you should never share them in a chat.
+00:00:27,221 --> 00:00:29,833
+Never share these numbers in a chat.
 
 8
-00:00:33,012 --> 00:00:38,387
+00:00:30,637 --> 00:00:36,012
 Aadhaar takes the number or a card image
 with Choose card, then Submit for review.
 
 9
-00:00:39,037 --> 00:00:42,412
+00:00:36,662 --> 00:00:40,037
 An admin checks it before the chip turns
 Verified.
 
 10
-00:00:43,205 --> 00:00:47,593
+00:00:40,832 --> 00:00:45,220
 PAN works the same way:
 the number, a proof, and review.
 
 11
-00:00:48,384 --> 00:00:54,834
+00:00:46,015 --> 00:00:52,465
 Bank account or UPI asks for the account
 holder name and a UPI ID or bank details.
 
 12
-00:00:55,484 --> 00:01:00,947
+00:00:53,115 --> 00:00:58,578
 Verify with one rupee sends a single rupee
 to check the account is real and is yours.
 
 13
-00:01:01,609 --> 00:01:05,484
+00:00:59,240 --> 00:01:03,115
 Only a verified account appears in the
 Withdraw dialog.
 
 14
-00:01:06,275 --> 00:01:09,113
+00:01:03,910 --> 00:01:06,748
 There is no MCP tool for KYC.
 
 15
-00:01:09,800 --> 00:01:15,755
+00:01:07,435 --> 00:01:13,390
 Aadhaar, PAN, bank and UPI numbers and the
 one-rupee check stay out of AI chats on
 
 16
-00:01:15,775 --> 00:01:16,675
+00:01:13,410 --> 00:01:14,310
 purpose.
 
 17
-00:01:18,403 --> 00:01:19,841
+00:01:16,034 --> 00:01:17,472
 Thanks for watching.

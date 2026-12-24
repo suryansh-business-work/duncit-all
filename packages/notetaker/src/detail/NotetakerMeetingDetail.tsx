@@ -9,6 +9,7 @@ import { shouldPoll } from '../meeting';
 import { NOTETAKER_MEETING, type NotetakerMeetingDetail as Meeting } from '../operations';
 import ActivityPanel from './ActivityPanel';
 import DetailActions from './DetailActions';
+import DeliveriesPanel from './DeliveriesPanel';
 import DetailHeader from './DetailHeader';
 import NotesPanel from './NotesPanel';
 import TranscriptPanel from './TranscriptPanel';
@@ -20,8 +21,8 @@ export interface NotetakerMeetingDetailProps {
   basePath?: string;
 }
 
-type DetailTab = 'summary' | 'actionItems' | 'transcript' | 'activity';
-const TAB_KEYS: DetailTab[] = ['summary', 'actionItems', 'transcript', 'activity'];
+type DetailTab = 'summary' | 'actionItems' | 'transcript' | 'deliveries' | 'activity';
+const TAB_KEYS: DetailTab[] = ['summary', 'actionItems', 'transcript', 'deliveries', 'activity'];
 const TABS_ID = 'notetaker-meeting';
 /** While the bot is busy or the notes are being written, the page re-reads this often. */
 const POLL_MS = 5000;
@@ -61,6 +62,7 @@ export default function NotetakerMeetingDetail({ id, basePath = '/notetaker' }: 
             <Box {...tabPanelProps(TABS_ID, tabs.value)}>
               {(tabs.value === 'summary' || tabs.value === 'actionItems') && <NotesPanel meeting={meeting} part={tabs.value} />}
               {tabs.value === 'transcript' && <TranscriptPanel meeting={meeting} />}
+              {tabs.value === 'deliveries' && <DeliveriesPanel meetingId={meeting.id} />}
               {tabs.value === 'activity' && <ActivityPanel events={meeting.events} />}
             </Box>
           </Stack>

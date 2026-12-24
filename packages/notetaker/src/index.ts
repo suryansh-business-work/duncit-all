@@ -16,7 +16,7 @@ export { NotetakerScheduleForm, type NotetakerScheduleFormProps, type NotetakerS
 export { NotetakerNotesForm, type NotetakerNotesFormProps } from './forms/notetaker-notes';
 export { NotetakerActionItemsForm } from './forms/notetaker-action-items';
 export { NotetakerSettingsForm, type NotetakerSettingsFormProps } from './forms/notetaker-settings';
-export { clockOf, durationText, exportFileOf, isInCall, meetingActions, NOTES_STATUS_COLORS, shouldPoll, STATUS_COLORS, type MeetingActions } from './meeting';
+export { clockOf, deliveryActions, DELIVERY_STATUS_COLORS, durationText, exportFileOf, isInCall, meetingActions, NOTES_STATUS_COLORS, shouldPoll, shouldPollDeliveries, STATUS_COLORS, type MeetingActions } from './meeting';
 export { healthTiles, type HealthTile } from './tech/health';
 export { notetakerFallbackT, useTranslation as useNotetakerTranslation } from './i18n';
 export * from './operations';

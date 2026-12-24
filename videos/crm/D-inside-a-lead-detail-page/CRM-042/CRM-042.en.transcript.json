@@ -1,0 +1,56 @@
+{
+  "id": "CRM-042",
+  "lang": "en",
+  "duration": 63.59,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 14.08,
+      "text": "The Social chats tab shows direct messages this person had with the connected social accounts. It is view only."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.74,
+      "end": 19.76,
+      "text": "You see what the lead already told Duncit on Instagram before you reply."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.42,
+      "end": 23.53,
+      "text": "Sales and marketing people before a follow-up."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 24.19,
+      "end": 34.63,
+      "text": "A chat is matched by handle, by a phone or email written in the chat, or through a Marketing lead. This lead has no chats, and the tab says so."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 36.02,
+      "end": 43.99,
+      "text": "Calls and emails sent from the CRM are in the Communications tab instead, as a log you can filter by Email or Call."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 44.64,
+      "end": 55.81,
+      "text": "With MCP, marketing_social_chat_history lists the chats of a lead and marketing_social_chat_history_thread reads the messages of one. Both only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 57.48,
+      "end": 62.69,
+      "text": "Next, Linked hosts and Custom fields. Thanks for watching."
+    }
+  ]
+}

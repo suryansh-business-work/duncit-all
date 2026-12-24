@@ -24,6 +24,9 @@ exports:
   - 'NotetakerActionItemsForm'
   - 'NotetakerSettingsForm'
   - 'meetingActions'
+  - 'deliveryActions'
+  - 'DELIVERY_STATUS_COLORS'
+  - 'shouldPollDeliveries'
   - 'shouldPoll'
   - 'isInCall'
   - 'clockOf'
@@ -78,13 +81,23 @@ and Delete, which asks first. The page re-reads every 5 seconds while the bot is
 notes are being written (`shouldPoll`).
 
 The tabs are Summary and Action items (both edit the same notes, saved whole), Transcript (searched
-on the server) and Activity.
+on the server), Deliveries and Activity. **Deliveries** lists what the console's send rules sent (or will send) to
+others for this meeting: rule, channel, recipient, planned time, state, tries and what went wrong, with *Send again*
+(a message that is not waiting or on its way) and *Cancel* (one still waiting). It re-reads every 10 seconds while a
+message waits (`shouldPollDeliveries`).
 
 ## Tech
 
-`NotetakerTechPage` shows the worker and the server, re-read every 15 seconds, and the settings: the
-engine switch, each console's switch and bot name, the limits (the server's own bounds, see
-`NOTETAKER_SETTINGS_BOUNDS`), the default language and the consent line posted in the chat. A figure
+`NotetakerTechPage` shows the worker and the server, re-read every 15 seconds, and the settings in one form with a
+tab for the **Engine** (the main switch, the limits — the server's own bounds, see `NOTETAKER_SETTINGS_BOUNDS` —
+the default language and the consent line posted in the chat) and one tab per console (AI, CRM, Onboarding,
+Employee), each with its switch, bot name, **language spoken** (Hindi, English, Hindi + English, 9 more Indian
+languages, or detect), **language of the notes** (as spoken, English, Hindi, Hinglish), its own chat line, the **parts
+of the minutes of meeting** and its **send rules**: who gets the full minutes or one part of them (summary, action
+items, decisions, follow-ups), by email, a Slack channel or WhatsApp (an already approved template of the
+Communications portal), right after the owner reviews the notes (or as soon as they are written), straight away, after
+a wait or at a time of day. The transcript is never sent. A tab that holds a mistake opens on its own when Save is
+pressed. A figure
 the worker did not report reads *Not reported*, never 0.
 
 ## Copy

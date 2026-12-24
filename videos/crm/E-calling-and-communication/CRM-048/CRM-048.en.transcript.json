@@ -1,0 +1,63 @@
+{
+  "id": "CRM-048",
+  "lang": "en",
+  "duration": 99.26,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15,
+      "text": "An AI call lets a voice agent ring the lead for you. It follows a prompt you wrote in AI Call Prompts and talks in real time."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.66,
+      "end": 20.02,
+      "text": "First-touch calls can reach many leads without taking staff time."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.68,
+      "end": 26.16,
+      "text": "Sales operations trying an AI caller, usually on a test number first."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.83,
+      "end": 37.93,
+      "text": "Open the small arrow next to Call and choose AI Call. The dialog asks for a Static Content prompt. Here there is one, Normal Call."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 40.55,
+      "end": 60.18,
+      "text": "The call goes through Vobiz in Real-time mode: the agent listens and answers as the lead speaks. Pick the voice it speaks in and the AI model it thinks with. The price per million tokens is shown, and a yellow note warns that OpenAI retires this default model on 14 January."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 60.83,
+      "end": 72.5,
+      "text": "Start AI call dials the lead for real, so here we only point at it and cancel. The call then shows up in Communications like any other, with its transcript."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 73.15,
+      "end": 92.54,
+      "text": "With MCP, ask: start an AI call to this lead using the intro prompt. crm_crm_call_prompts and crm_crm_ai_call_options read the prompts, voices and models, and crm_start_crm_ai_call places the call only after you say yes."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 94.21,
+      "end": 98.36,
+      "text": "Next, emailing a lead. Thanks for watching."
+    }
+  ]
+}

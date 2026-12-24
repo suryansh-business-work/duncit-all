@@ -1,0 +1,17 @@
+Onboarding questions table
+
+Onboarding Questions is the table of what venues, hosts, club admins, brands and freelancers ask before they join, and what Duncit answers.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:23 What it is used for
+0:26 What you can do
+0:56 Do it with MCP
+1:10 Outro
+
+MCP tools: onboarding_onboarding_questions_table (read-only)
+Sample prompt: "Search onboarding questions about 'police verification'."
+
+#Duncit #Onboarding #OnboardingQuestions #table #search

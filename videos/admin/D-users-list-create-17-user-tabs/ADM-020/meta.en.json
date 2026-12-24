@@ -1,0 +1,167 @@
+{
+  "id": "ADM-020",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (list, create, 17 user tabs)"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "The form that opens an account for someone by hand. You see the Create User dialog: name, email, phone code and number, date of birth, the temporary password with its generate button, the roles, and the city and zone. The form is filled with example text and closed with Cancel, so no account is created.",
+  "covers": [
+    {
+      "topic": "The Create User button",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why accounts are made by hand",
+      "start": 14.3,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who can create users",
+      "start": 22.5,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "First name, last name and email with validation",
+      "start": 31.6,
+      "time": "0:31",
+      "seg": "s04"
+    },
+    {
+      "topic": "Phone, password, roles, city and zone",
+      "start": 45,
+      "time": "0:45",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: users_roles, users_create_user",
+      "start": 60.9,
+      "time": "1:00",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 88.83,
+  "title": "Create a user: roles, password and welcome message",
+  "description": "The form that opens an account for someone by hand. You see the Create User dialog: name, email, phone code and number, date of birth, the temporary password with its generate button, the roles, and the city and zone. The form is filled with example text and closed with Cancel, so no account is created.",
+  "labels": [
+    "Admin",
+    "All Users",
+    "create user",
+    "roles",
+    "password",
+    "welcome message"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.98,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 22.23,
+      "time": "0:22",
+      "title": "Who uses it"
+    },
+    {
+      "start": 31.34,
+      "time": "0:31",
+      "title": "What you can do"
+    },
+    {
+      "start": 60.56,
+      "time": "1:00",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 83.94,
+      "time": "1:23",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "users_roles",
+      "mode": "R"
+    },
+    {
+      "name": "users_create_user",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Create a member Asha Verma, asha@example.com, +91 phone, role USER, city Lucknow. I will give you the temporary password.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-020.en.1080p.mp4",
+    "ADM-020.en.720p.mp4",
+    "ADM-020.en.480p.mp4",
+    "ADM-020.en.360p.mp4",
+    "ADM-020.en.srt",
+    "ADM-020.en.vtt",
+    "ADM-020.en.transcript.txt",
+    "ADM-020.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-020.en.1080p.mp4",
+      "bytes": 11911455
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-020.en.720p.mp4",
+      "bytes": 5685550
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-020.en.480p.mp4",
+      "bytes": 3175595
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-020.en.360p.mp4",
+      "bytes": 2060715
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T22:42:56.068Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "The form is filled with example text only and closed with Cancel: pressing Create User would email a welcome message and a temporary password to a real address. The MCP card says so, and the assistant must ask for the password and never invent one."
+}

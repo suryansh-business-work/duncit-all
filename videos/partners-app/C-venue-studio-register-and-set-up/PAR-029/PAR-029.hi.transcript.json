@@ -1,0 +1,56 @@
+{
+  "id": "PAR-029",
+  "lang": "hi",
+  "duration": 76.44,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.06,
+      "text": "Amenities and Security बताता है कि आपका venue क्या देता है: सुविधा, facilities और सुरक्षा।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.71,
+      "end": 23.27,
+      "text": "क्यों? Hosts slot माँगने से पहले venues की तुलना करते हैं। Projector, parking या security guard फ़ैसला कर सकते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.93,
+      "end": 26.15,
+      "text": "Approved venues के owners।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.8,
+      "end": 46.63,
+      "text": "Amenities में AC, Wi-Fi, seating, washroom, food, music और lighting हैं। Facilities में parking, wheelchair access, green room और storage हैं। Venue Security में CCTV, guards, first aid, emergency exits और women safety trained staff हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 47.29,
+      "end": 59.41,
+      "text": "ऊपर search से chip जल्दी मिलता है। Chips पर tap करके चुनिए। कुछ नहीं मिला? लिखिए और Add दबाकर अपना जोड़िए। Save list रखता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 60.07,
+      "end": 70.18,
+      "text": "पूछिए: मेरे venue में Wi-Fi और CCTV जोड़ो। Assistant venues update venue setup चलाता है, एक write जिसे reason चाहिए।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 71.84,
+      "end": 73.94,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

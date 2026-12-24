@@ -1,25 +1,20 @@
-import { GraphQLError } from 'graphql';
 import { Types } from 'mongoose';
 import { escapedSearchRegex } from '@utils/table-query';
 import { TutorialModel, type ITutorial, type TutorialLanguage } from './tutorial.model';
 import {
-  TutorialCommentModel,
   TutorialLikeModel,
   TutorialRatingModel,
   TutorialSaveModel,
   TutorialViewModel,
-  type ITutorialComment,
 } from './tutorialEngagement.model';
 import { countDown, countOf, countUp, requirePublished } from './tutorial.access';
 import { clampPaging, isDuplicateKey, toObjectId, toTutorialPub, type ViewerFlags } from './tutorial.mappers';
-import { tutorialSettingsService } from './tutorialSettings.service';
-import { TUTORIAL_COMMENT_MAX } from './tutorial.validator';
+import { tutorialCommentService, type TutorialCommentsArgs } from './tutorialComment.service';
 import { PUBLIC_AUDIENCE } from './tutorial.audience';
+import { uniqueRows, withPairWatched } from './learningUnique';
 
 const FEED_PAGE_SIZE = 10;
 const FEED_MAX_PAGE_SIZE = 30;
-const COMMENT_PAGE_SIZE = 20;
-const COMMENT_MAX_PAGE_SIZE = 50;
 const APP_VIDEOS_PAGE_SIZE = 20;
 const APP_VIDEOS_MAX_PAGE_SIZE = 50;
 
@@ -27,6 +22,8 @@ export interface TutorialFeedArgs {
   search?: string | null;
   topic?: string | null;
   language?: TutorialLanguage | null;
+  /** One row per video (its English and Hindi recordings are one), the one in `language` (English when left out). */
+  unique?: boolean | null;
   /** Only the learnings listed under this duncit.com/apps id. */
   app?: string | null;
   /** Only what this member saved. */
@@ -79,15 +76,6 @@ async function withFocus(docs: ITutorial[], focus: string | null | undefined): P
   return [focused, ...docs.filter((doc) => String(doc._id) !== focus)];
 }
 
-const toCommentPub = (doc: ITutorialComment, viewerId: string) => ({
-  id: String(doc._id),
-  tutorial_id: String(doc.tutorial_id),
-  author_id: String(doc.user_id),
-  text: doc.text,
-  is_mine: String(doc.user_id) === viewerId,
-  created_at: doc.created_at.toISOString(),
-});
-
 /** Member side: the feed, likes, comments and "watched". */
 export const tutorialEngagementService = {
   async feed(viewerId: string, args: TutorialFeedArgs) {
@@ -100,21 +88,24 @@ export const tutorialEngagementService = {
     if (args.topic?.trim()) filter.topic = args.topic.trim();
     if (args.app?.trim()) filter.apps = args.app.trim();
     const conditions: Record<string, unknown>[] = [];
-    // Spoken in it, or with a version that is.
-    if (args.language) conditions.push({ $or: [{ language: args.language }, { 'audio_versions.language': args.language }] });
+    // Spoken in it, or with a version that is. One row per video only PREFERS the language (see uniqueRows).
+    if (args.language && !args.unique) conditions.push({ $or: [{ language: args.language }, { 'audio_versions.language': args.language }] });
     const search = args.search?.trim();
     if (search) {
       const regex = escapedSearchRegex(search);
       conditions.push({ $or: [{ title: regex }, { description: regex }] });
     }
     if (conditions.length > 0) filter.$and = conditions;
-    const [docs, total] = await Promise.all([
-      TutorialModel.find(filter).sort({ sort_order: 1, created_at: -1, _id: 1 }).skip(skip).limit(pageSize),
-      TutorialModel.countDocuments(filter),
-    ]);
+    const [docs, total] = args.unique
+      ? await uniqueRows({ filter, sort: { sort_order: 1, created_at: -1, _id: 1 }, skip, limit: pageSize, language: args.language })
+      : await Promise.all([
+          TutorialModel.find(filter).sort({ sort_order: 1, created_at: -1, _id: 1 }).skip(skip).limit(pageSize),
+          TutorialModel.countDocuments(filter),
+        ]);
     // A focused tutorial leads page 1 only; the clients drop the copy a later page repeats.
     const listed = page === 1 ? await withFocus(docs, args.focus) : docs;
-    const flags = await viewerFlags(viewer, listed.map((doc) => doc._id as Types.ObjectId));
+    const own = await viewerFlags(viewer, listed.map((doc) => doc._id as Types.ObjectId));
+    const flags = args.unique ? await withPairWatched(own, viewer, listed) : own;
     return {
       rows: listed.map((doc) => toTutorialPub(doc, flags)),
       total,
@@ -188,54 +179,25 @@ export const tutorialEngagementService = {
     return { tutorial_id: String(_id), watched: true, view_count: await countOf(_id, 'view_count') };
   },
 
-  async comments(
+  /** A video's comments: top-level, or the replies of `options.parent_id`. See tutorialComment.service. */
+  comments(
     viewerId: string,
     tutorialId: string,
     pageArg?: number | null,
     pageSizeArg?: number | null,
-    roles: readonly string[] = []
+    roles: readonly string[] = [],
+    options: Omit<TutorialCommentsArgs, 'page' | 'page_size'> = {}
   ) {
-    const _id = await requirePublished(tutorialId, roles);
-    const { page, pageSize, skip } = clampPaging(pageArg, pageSizeArg, COMMENT_PAGE_SIZE, COMMENT_MAX_PAGE_SIZE);
-    const filter = { tutorial_id: _id, deleted_at: null };
-    const [docs, total] = await Promise.all([
-      TutorialCommentModel.find(filter).sort({ created_at: -1, _id: -1 }).skip(skip).limit(pageSize),
-      TutorialCommentModel.countDocuments(filter),
-    ]);
-    return {
-      rows: docs.map((doc) => toCommentPub(doc, viewerId)),
-      total,
-      page,
-      page_size: pageSize,
-      has_more: skip + docs.length < total,
-    };
+    return tutorialCommentService.list(viewerId, tutorialId, { ...options, page: pageArg, page_size: pageSizeArg }, roles);
   },
 
-  async addComment(viewerId: string, tutorialId: string, rawText: string, roles: readonly string[] = []) {
-    const text = (rawText ?? '').trim();
-    if (!text) throw new GraphQLError('Write a comment first', { extensions: { code: 'BAD_USER_INPUT' } });
-    if (text.length > TUTORIAL_COMMENT_MAX) {
-      throw new GraphQLError(`Keep comments under ${TUTORIAL_COMMENT_MAX} characters`, {
-        extensions: { code: 'BAD_USER_INPUT' },
-      });
-    }
-    await tutorialSettingsService.assertAllowed('allow_comments');
-    const _id = await requirePublished(tutorialId, roles);
-    const doc = await TutorialCommentModel.create({ tutorial_id: _id, user_id: toObjectId(viewerId, 'user'), text });
-    await countUp(_id, 'comment_count');
-    return toCommentPub(doc, viewerId);
+  /** A comment, or a reply when `parentId` names the comment it answers. */
+  addComment(viewerId: string, tutorialId: string, rawText: string, roles: readonly string[] = [], parentId?: string | null) {
+    return tutorialCommentService.add(viewerId, tutorialId, rawText, roles, parentId);
   },
 
-  /** Soft-deletes the member's own live comment; the count drops only when one was stamped. */
-  async deleteMyComment(viewerId: string, commentId: string) {
-    const _id = toObjectId(commentId, 'comment_id');
-    const doc = await TutorialCommentModel.findOneAndUpdate(
-      { _id, user_id: toObjectId(viewerId, 'user'), deleted_at: null },
-      { $set: { deleted_at: new Date() } },
-      { new: true }
-    );
-    if (!doc) return false;
-    await countDown(doc.tutorial_id, 'comment_count');
-    return true;
+  /** Takes the member's own comment down; false when none of theirs was on show. */
+  deleteMyComment(viewerId: string, commentId: string) {
+    return tutorialCommentService.deleteMine(viewerId, commentId);
   },
 };

@@ -1,0 +1,56 @@
+{
+  "id": "ONB-068",
+  "lang": "hi",
+  "duration": 105.04,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 24.73,
+      "text": "हर anchor का अपना workspace है। Change address or radius से आप चुनते हैं कि कहाँ से नापना है, radius और क्या ढूँढना है तय करते हैं, और पास के matches ढूँढते हैं। सिर्फ़ मौजूदा CRM leads और partners इस्तेमाल होते हैं, कुछ नया नहीं जुड़ता।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 25.39,
+      "end": 33.36,
+      "text": "ग़लत centre ग़लत पड़ोसी देता है, इसलिए address सुझाए गए स्थानों में से व्यक्ति चुनता है, AI कभी टाइप नहीं करता।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 34.01,
+      "end": 36.68,
+      "text": "वे staff जो map manage कर सकते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 37.34,
+      "end": 55.74,
+      "text": "Change address or radius सुझाए गए addresses दिखाता है: onboarding address, CRM address, और Instagram posts से लिए गए स्थान। एक चुनिए। जब CRM address सिर्फ़ एक इलाक़ा हो, तो screen यह बताती है, और दूरियाँ अनुमानित होती हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 56.39,
+      "end": 78.74,
+      "text": "फिर radius तय कीजिए, एक से पचास किलोमीटर, tick कीजिए कि क्या ढूँढना है, और Find Nearby Matches दबाइए। मैं Cancel दबाता हूँ, क्योंकि find एक असली anchor के लिए list लिखता है। अगर Duncit जगह नहीं ढूँढ पाता, तो list कहती है Location verification required, और यह एक सही जवाब है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 79.39,
+      "end": 98.77,
+      "text": "असिस्टेंट centre को strategic resolve mapping centre से सुझाता है, और address आप चुनते हैं। फिर वह strategic find nearby records चलाता है, और दोबारा बनाने को strategic refresh mapping। हर एक को सेव होने वाला reason चाहिए, और वह खुद address टाइप नहीं कर सकता।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 100.44,
+      "end": 102.53,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

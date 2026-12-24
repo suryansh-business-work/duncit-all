@@ -1,6 +1,6 @@
 {
  "portal": "finance",
- "recorded": 51,
+ "recorded": 64,
  "planned": 64,
  "playlists": [
   {
@@ -36,7 +36,7 @@
   {
    "letter": "F",
    "name": "Cancellations and refunds",
-   "recorded": 4,
+   "recorded": 5,
    "planned": 5
   },
   {
@@ -54,7 +54,7 @@
   {
    "letter": "I",
    "name": "Rented items",
-   "recorded": 0,
+   "recorded": 3,
    "planned": 3
   },
   {
@@ -66,19 +66,19 @@
   {
    "letter": "K",
    "name": "Expenses",
-   "recorded": 0,
+   "recorded": 6,
    "planned": 6
   },
   {
    "letter": "L",
    "name": "Settings",
-   "recorded": 3,
+   "recorded": 4,
    "planned": 4
   },
   {
    "letter": "M",
    "name": "Calculators",
-   "recorded": 0,
+   "recorded": 2,
    "planned": 2
   }
  ],
@@ -4879,32 +4879,32 @@
       "title": "Intro"
      },
      {
-      "start": 5.52,
+      "start": 5.5,
       "time": "0:05",
       "title": "What it is"
      },
      {
-      "start": 13.37,
+      "start": 13.35,
       "time": "0:13",
       "title": "Why it exists"
      },
      {
-      "start": 23.76,
+      "start": 23.74,
       "time": "0:23",
       "title": "Who uses it"
      },
      {
-      "start": 34.66,
+      "start": 34.64,
       "time": "0:34",
       "title": "What you can do"
      },
      {
-      "start": 72.07,
+      "start": 72.04,
       "time": "1:12",
       "title": "Do it with MCP"
      },
      {
-      "start": 87.65,
+      "start": 87.63,
       "time": "1:27",
       "title": "Outro"
      }
@@ -4931,17 +4931,17 @@
       "title": "कौन इस्तेमाल करता है"
      },
      {
-      "start": 36.34,
+      "start": 36.33,
       "time": "0:36",
       "title": "आप क्या कर सकते हैं"
      },
      {
-      "start": 75.4,
+      "start": 75.38,
       "time": "1:15",
       "title": "MCP से कैसे करें"
      },
      {
-      "start": 92.86,
+      "start": 92.85,
       "time": "1:32",
       "title": "समापन"
      }
@@ -4963,19 +4963,19 @@
      },
      {
       "topic": "Who uses it",
-      "start": 24.1,
+      "start": 24,
       "time": "0:24",
       "seg": "s03"
      },
      {
       "topic": "Paste an ID and read the result",
-      "start": 35,
+      "start": 34.9,
       "time": "0:34",
       "seg": "s04"
      },
      {
       "topic": "MCP: finance_payment_trace",
-      "start": 72.4,
+      "start": 72.3,
       "time": "1:12",
       "seg": "s05"
      }
@@ -5629,8 +5629,8 @@
     "hi": "Failed Payments: रिफंड, रिव्यू और Not Refundable"
    },
    "duration_seconds": {
-    "en": 100.87,
-    "hi": 124.47
+    "en": 100.47,
+    "hi": 105.6
    },
    "summary": {
     "en": "A failed payment case ends in one of three decisions: refund the buyer, review it with a note, or mark it not refundable with a note. This video explains each, what the Refund button checks with Razorpay and the preview before it. No decision button was pressed on the live portal.",
@@ -5670,33 +5670,228 @@
       "title": "Intro"
      },
      {
-      "start": 5.5,
+      "start": 5.51,
       "time": "0:05",
       "title": "What it is"
      },
      {
-      "start": 16.52,
+      "start": 16.13,
       "time": "0:16",
       "title": "Why it exists"
      },
      {
-      "start": 27.44,
+      "start": 27.04,
       "time": "0:27",
       "title": "Who uses it"
      },
      {
-      "start": 35.05,
-      "time": "0:35",
+      "start": 34.65,
+      "time": "0:34",
       "title": "What you can do"
      },
      {
-      "start": 75.63,
+      "start": 75.22,
       "time": "1:15",
       "title": "Do it with MCP"
      },
      {
-      "start": 94.87,
+      "start": 94.46,
       "time": "1:34",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.89,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.15,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 35.38,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 79.22,
+      "time": "1:19",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 99.86,
+      "time": "1:39",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Three ways to close a case",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Every closure leaves a note",
+      "start": 16.4,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Only finance managers",
+      "start": 27.3,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Refund, Review and Not refundable",
+      "start": 34.9,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_failed_payment_refund_preview",
+      "start": 75.5,
+      "time": "1:15",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "केस बंद करने के तीन तरीके",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "हर क्लोज़र पर एक नोट",
+      "start": 16.2,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "सिर्फ़ finance manager",
+      "start": 27.5,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Refund, Review और Not refundable",
+      "start": 35.7,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_failed_payment_refund_preview",
+      "start": 79.5,
+      "time": "1:19",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-030",
+   "playlist": "F",
+   "order": 1,
+   "path": "F-cancellations-and-refunds/FIN-030",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Cancellation Dashboard",
+    "hi": "Cancellation Dashboard"
+   },
+   "duration_seconds": {
+    "en": 109.33,
+    "hi": 110.63
+   },
+   "summary": {
+    "en": "The Cancel and Refunds dashboard counts every cancelled pod: total, by hosts, by venues, by club admins, and the total refund amount, then lists each cancelled pod with who cancelled it, why, how many attendees were refunded, and the venue money involved.",
+    "hi": "Cancel and Refunds डैशबोर्ड हर रद्द pod गिनता है: कुल, hosts द्वारा, venues द्वारा, club admins द्वारा, और कुल refund रकम, और फिर हर रद्द pod की लिस्ट देता है: किसने रद्द किया, क्यों, कितने attendee को रिफंड हुआ, और venue का कितना पैसा जुड़ा।"
+   },
+   "tags": [
+    "Finance",
+    "cancellations",
+    "refunds",
+    "dashboard",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_pod_cancellation_stats",
+     "mode": "R"
+    },
+    {
+     "name": "finance_pod_cancellations",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.29,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.75,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 35.31,
+      "time": "0:35",
+      "title": "What you can do"
+     },
+     {
+      "start": 86.17,
+      "time": "1:26",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 102.94,
+      "time": "1:42",
       "title": "Outro"
      }
     ],
@@ -5712,28 +5907,28 @@
       "title": "यह क्या है"
      },
      {
-      "start": 34.75,
-      "time": "0:34",
+      "start": 15.44,
+      "time": "0:15",
       "title": "यह क्यों है"
      },
      {
-      "start": 46.01,
-      "time": "0:46",
+      "start": 26.9,
+      "time": "0:26",
       "title": "कौन इस्तेमाल करता है"
      },
      {
-      "start": 54.23,
-      "time": "0:54",
+      "start": 34.82,
+      "time": "0:34",
       "title": "आप क्या कर सकते हैं"
      },
      {
-      "start": 98.08,
-      "time": "1:38",
+      "start": 86.47,
+      "time": "1:26",
       "title": "MCP से कैसे करें"
      },
      {
-      "start": 118.73,
-      "time": "1:58",
+      "start": 104.11,
+      "time": "1:44",
       "title": "समापन"
      }
     ]
@@ -5741,65 +5936,65 @@
    "covers": {
     "en": [
      {
-      "topic": "Three ways to close a case",
+      "topic": "What the dashboard counts",
       "start": 5.8,
       "time": "0:05",
       "seg": "s01"
      },
      {
-      "topic": "Every closure leaves a note",
-      "start": 16.8,
-      "time": "0:16",
+      "topic": "Why cancellations need their own view",
+      "start": 15.6,
+      "time": "0:15",
       "seg": "s02"
      },
      {
-      "topic": "Only finance managers",
-      "start": 27.7,
-      "time": "0:27",
+      "topic": "Who looks at it",
+      "start": 28,
+      "time": "0:28",
       "seg": "s03"
      },
      {
-      "topic": "Refund, Review and Not refundable",
-      "start": 35.4,
+      "topic": "The five cards and the table",
+      "start": 35.6,
       "time": "0:35",
       "seg": "s04"
      },
      {
-      "topic": "MCP: finance_failed_payment_refund_preview",
-      "start": 75.9,
-      "time": "1:15",
+      "topic": "MCP: finance_pod_cancellation_stats",
+      "start": 86.5,
+      "time": "1:26",
       "seg": "s05"
      }
     ],
     "hi": [
      {
-      "topic": "केस बंद करने के तीन तरीके",
+      "topic": "डैशबोर्ड क्या गिनता है",
       "start": 5.8,
       "time": "0:05",
       "seg": "s01"
      },
      {
-      "topic": "हर क्लोज़र पर एक नोट",
-      "start": 35,
-      "time": "0:35",
+      "topic": "कैंसलेशन का अलग व्यू क्यों",
+      "start": 15.7,
+      "time": "0:15",
       "seg": "s02"
      },
      {
-      "topic": "सिर्फ़ finance manager",
-      "start": 46.3,
-      "time": "0:46",
+      "topic": "इसे कौन देखता है",
+      "start": 27.2,
+      "time": "0:27",
       "seg": "s03"
      },
      {
-      "topic": "Refund, Review और Not refundable",
-      "start": 54.5,
-      "time": "0:54",
+      "topic": "पाँच कार्ड और टेबल",
+      "start": 35.1,
+      "time": "0:35",
       "seg": "s04"
      },
      {
-      "topic": "MCP: finance_failed_payment_refund_preview",
-      "start": 98.4,
-      "time": "1:38",
+      "topic": "MCP: finance_pod_cancellation_stats",
+      "start": 86.8,
+      "time": "1:26",
       "seg": "s05"
      }
     ]
@@ -6219,8 +6414,8 @@
     "hi": "Backout refund breakup: कैश, कॉइन और earn-revoke"
    },
    "duration_seconds": {
-    "en": 104.87,
-    "hi": 112.9
+    "en": 104.9,
+    "hi": 112.93
    },
    "summary": {
     "en": "When a backout refund is processed it is split into cash, coins and a reversal of coins the member earned on that booking. This video explains the three parts, the deduction, and the Actions column where a refund is processed. No refund was processed on the live portal.",
@@ -6247,32 +6442,32 @@
       "title": "Intro"
      },
      {
-      "start": 5.5,
+      "start": 5.51,
       "time": "0:05",
       "title": "What it is"
      },
      {
-      "start": 18.68,
+      "start": 18.7,
       "time": "0:18",
       "title": "Why it exists"
      },
      {
-      "start": 32.13,
+      "start": 32.14,
       "time": "0:32",
       "title": "Who uses it"
      },
      {
-      "start": 41.22,
+      "start": 41.23,
       "time": "0:41",
       "title": "What you can do"
      },
      {
-      "start": 81.45,
+      "start": 81.47,
       "time": "1:21",
       "title": "Do it with MCP"
      },
      {
-      "start": 98.96,
+      "start": 98.99,
       "time": "1:38",
       "title": "Outro"
      }
@@ -6284,32 +6479,32 @@
       "title": "परिचय"
      },
      {
-      "start": 5.51,
+      "start": 5.52,
       "time": "0:05",
       "title": "यह क्या है"
      },
      {
-      "start": 18.55,
+      "start": 18.56,
       "time": "0:18",
       "title": "यह क्यों है"
      },
      {
-      "start": 32.34,
+      "start": 32.36,
       "time": "0:32",
       "title": "कौन इस्तेमाल करता है"
      },
      {
-      "start": 41.88,
+      "start": 41.89,
       "time": "0:41",
       "title": "आप क्या कर सकते हैं"
      },
      {
-      "start": 86.55,
+      "start": 86.56,
       "time": "1:26",
       "title": "MCP से कैसे करें"
      },
      {
-      "start": 107.23,
+      "start": 107.25,
       "time": "1:47",
       "title": "समापन"
      }
@@ -6357,13 +6552,13 @@
      },
      {
       "topic": "बाँटते क्यों हैं",
-      "start": 18.8,
+      "start": 18.9,
       "time": "0:18",
       "seg": "s02"
      },
      {
       "topic": "प्रोसेस सिर्फ़ finance manager करते हैं",
-      "start": 32.6,
+      "start": 32.7,
       "time": "0:32",
       "seg": "s03"
      },
@@ -6375,7 +6570,7 @@
      },
      {
       "topic": "MCP: pods_process_backout_refund",
-      "start": 86.8,
+      "start": 86.9,
       "time": "1:26",
       "seg": "s05"
      }
@@ -8765,7 +8960,7 @@
    ],
    "mcp_tools": [
     {
-     "name": "finance_payroll_runs",
+     "name": "hr_hr_payroll_runs_table",
      "mode": "R"
     }
    ],
@@ -8872,7 +9067,7 @@
       "seg": "s04"
      },
      {
-      "topic": "MCP: finance_payroll_runs",
+      "topic": "MCP: hr_hr_payroll_runs_table",
       "start": 70.5,
       "time": "1:10",
       "seg": "s05"
@@ -8904,7 +9099,7 @@
       "seg": "s04"
      },
      {
-      "topic": "MCP: finance_payroll_runs",
+      "topic": "MCP: hr_hr_payroll_runs_table",
       "start": 75.3,
       "time": "1:15",
       "seg": "s05"
@@ -8957,11 +9152,11 @@
    ],
    "mcp_tools": [
     {
-     "name": "finance_payroll_runs",
+     "name": "hr_hr_payroll_runs_table",
      "mode": "R"
     },
     {
-     "name": "finance_release_payroll",
+     "name": "finance_release_hr_payroll_run",
      "mode": "W"
     }
    ],
@@ -9068,7 +9263,7 @@
       "seg": "s04"
      },
      {
-      "topic": "MCP: finance_release_payroll",
+      "topic": "MCP: finance_release_hr_payroll_run",
       "start": 75.1,
       "time": "1:15",
       "seg": "s05"
@@ -9100,9 +9295,593 @@
       "seg": "s04"
      },
      {
-      "topic": "MCP: finance_release_payroll",
+      "topic": "MCP: finance_release_hr_payroll_run",
       "start": 74.9,
       "time": "1:14",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-048",
+   "playlist": "I",
+   "order": 1,
+   "path": "I-rented-items/FIN-048",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Rentals board and booking detail drawer",
+    "hi": "Rentals बोर्ड और बुकिंग डिटेल ड्रॉअर"
+   },
+   "duration_seconds": {
+    "en": 114.6,
+    "hi": 123.5
+   },
+   "summary": {
+    "en": "Rented Items lists every item guests rented for a pod: what was paid, how the rental closed, what the guest is owed and what the venue earns. This video explains the columns and the detail drawer with its sections: rental, who rented it, the pod, where to return it, money, refund, payment and activity.",
+    "hi": "Rented Items हर उस चीज़ की लिस्ट है जो मेहमानों ने pod के लिए किराये पर ली: क्या चुकाया गया, किराया कैसे बंद हुआ, मेहमान का क्या बकाया है और venue क्या कमाता है। इस वीडियो में कॉलम और डिटेल ड्रॉअर के सेक्शन समझाए गए हैं: rental, किसने किराये पर लिया, pod, कहाँ लौटाना है, पैसा, refund, payment और activity।"
+   },
+   "tags": [
+    "Finance",
+    "rentals",
+    "rented items",
+    "booking detail",
+    "refund status",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "venues_rental_bookings_table",
+     "mode": "R"
+    },
+    {
+     "name": "venues_rental_booking_detail",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.13,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.48,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 36.5,
+      "time": "0:36",
+      "title": "What you can do"
+     },
+     {
+      "start": 92.01,
+      "time": "1:32",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 107.2,
+      "time": "1:47",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.13,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 32.51,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.8,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 99.5,
+      "time": "1:39",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 116.13,
+      "time": "1:56",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Every rented item on the platform",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why finance follows rentals",
+      "start": 17.4,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "The finance team",
+      "start": 30.8,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Columns and the detail drawer",
+      "start": 36.8,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: venues_rental_bookings_table",
+      "start": 92.3,
+      "time": "1:32",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "प्लेटफ़ॉर्म की हर किराये की चीज़",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Finance rentals क्यों देखता है",
+      "start": 18.4,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance टीम",
+      "start": 32.8,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "कॉलम और डिटेल ड्रॉअर",
+      "start": 39.1,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: venues_rental_bookings_table",
+      "start": 99.8,
+      "time": "1:39",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-049",
+   "playlist": "I",
+   "order": 2,
+   "path": "I-rented-items/FIN-049",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Rental refunds: why a refund needs review",
+    "hi": "Rental refunds: रिफंड को रिव्यू क्यों चाहिए"
+   },
+   "duration_seconds": {
+    "en": 111.13,
+    "hi": 118.7
+   },
+   "summary": {
+    "en": "A rental refund is paid through Razorpay and never marked paid by hand. This video opens a rental whose refund needs Finance review and reads its Refund section: eligible, pending, refunded and outstanding amounts, why it needs review, the Razorpay refunds list and the Send refund via Razorpay button. The button was never pressed.",
+    "hi": "rental का रिफंड Razorpay से चुकाया जाता है और हाथ से paid नहीं माना जाता। इस वीडियो में ऐसी rental खोली गई है जिसका रिफंड Finance रिव्यू माँगता है, और उसका Refund सेक्शन पढ़ा गया है: eligible, pending, refunded और बकाया रकम, रिव्यू क्यों चाहिए, Razorpay refunds की लिस्ट और Send refund via Razorpay बटन। बटन कभी दबाया नहीं गया।"
+   },
+   "tags": [
+    "Finance",
+    "rentals",
+    "refund",
+    "Razorpay",
+    "review",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "venues_send_rental_refund",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.68,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.35,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 34.95,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 87.18,
+      "time": "1:27",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 105.59,
+      "time": "1:45",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.79,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 35.45,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 92.5,
+      "time": "1:32",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 113.41,
+      "time": "1:53",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The refund on a rental",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Razorpay is the proof",
+      "start": 17,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers",
+      "start": 28.7,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Read the amounts and the reason",
+      "start": 35.2,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: venues_send_rental_refund",
+      "start": 87.5,
+      "time": "1:27",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "rental का रिफंड",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Razorpay ही सबूत है",
+      "start": 18.1,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance manager",
+      "start": 29.3,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "रकम और कारण पढ़िए",
+      "start": 35.8,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: venues_send_rental_refund",
+      "start": 92.8,
+      "time": "1:32",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-050",
+   "playlist": "I",
+   "order": 3,
+   "path": "I-rented-items/FIN-050",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Rental Settings",
+    "hi": "Rental Settings"
+   },
+   "duration_seconds": {
+    "en": 126.87,
+    "hi": 134.5
+   },
+   "summary": {
+    "en": "Rental Settings holds the rules every rented item runs under: whether rentals are on, the terms guests agree to, Duncit’s commission on rent, what is refunded when a guest leaves the pod, whether deposits are refundable, when renting closes and when deposits are released. A change applies to the next rental that closes. Nothing was saved.",
+    "hi": "Rental Settings में वे नियम हैं जिनके तहत हर rented item चलता है: rentals चालू हैं या नहीं, मेहमान किन terms पर सहमत होते हैं, किराये पर Duncit की commission, मेहमान के pod छोड़ने पर क्या लौटाया जाता है, डिपॉज़िट लौटाने योग्य हैं या नहीं, renting कब बंद होती है और डिपॉज़िट कब छूटते हैं। बदलाव अगली बंद होने वाली rental पर लागू होता है। कुछ सेव नहीं किया गया।"
+   },
+   "tags": [
+    "Finance",
+    "rental settings",
+    "commission",
+    "deposit",
+    "rules",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "venues_rental_settings",
+     "mode": "R"
+    },
+    {
+     "name": "venues_update_rental_settings",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.85,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.29,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 36.27,
+      "time": "0:36",
+      "title": "What you can do"
+     },
+     {
+      "start": 103.97,
+      "time": "1:43",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 119.51,
+      "time": "1:59",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.66,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 33.01,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 39.04,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 110.76,
+      "time": "1:50",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 127.48,
+      "time": "2:07",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The rules for every rental",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Decide the rules once",
+      "start": 17.2,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers",
+      "start": 30.6,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Each setting",
+      "start": 36.6,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: venues_rental_settings",
+      "start": 104.3,
+      "time": "1:44",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "हर rental के नियम",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "नियम एक बार तय करें",
+      "start": 19,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance manager",
+      "start": 33.3,
+      "time": "0:33",
+      "seg": "s03"
+     },
+     {
+      "topic": "हर सेटिंग",
+      "start": 39.3,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: venues_rental_settings",
+      "start": 111.1,
+      "time": "1:51",
       "seg": "s05"
      }
     ]
@@ -9495,6 +10274,1223 @@
       "topic": "MCP: finance_finance_settings",
       "start": 84.9,
       "time": "1:24",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-053",
+   "playlist": "K",
+   "order": 1,
+   "path": "K-expenses/FIN-053",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Expense Dashboard and filters",
+    "hi": "Expense Dashboard और फ़िल्टर"
+   },
+   "duration_seconds": {
+    "en": 104.97,
+    "hi": 108.83
+   },
+   "summary": {
+    "en": "The Expense Dashboard summarises all company expenses: total spend, what is still owed to the people who paid, this month against last month, the compensation states, and breakdowns by category, related entity and compensation method. Seven filters drive every tile together.",
+    "hi": "Expense Dashboard कंपनी के सभी खर्चों का सार देता है: कुल ख़र्च, जिन लोगों ने अपनी जेब से दिया उन्हें अभी कितना देना है, इस महीने बनाम पिछले महीने, compensation की स्थितियाँ, और category, related entity और compensation method के हिसाब से बँटवारा। सात फ़िल्टर हर टाइल को साथ में चलाते हैं।"
+   },
+   "tags": [
+    "Finance",
+    "expenses",
+    "dashboard",
+    "filters",
+    "compensation",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_expense_dashboard",
+     "mode": "R"
+    },
+    {
+     "name": "finance_expense_summary",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.71,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 24.91,
+      "time": "0:24",
+      "title": "Who uses it"
+     },
+     {
+      "start": 31.22,
+      "time": "0:31",
+      "title": "What you can do"
+     },
+     {
+      "start": 78.25,
+      "time": "1:18",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 97.08,
+      "time": "1:37",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.35,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.11,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 35.26,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 81.8,
+      "time": "1:21",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 101.06,
+      "time": "1:41",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "A summary of company expenses",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why finance watches it",
+      "start": 15,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "The finance team",
+      "start": 25.2,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Filters, tiles and breakdowns",
+      "start": 31.5,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_expense_dashboard",
+      "start": 78.5,
+      "time": "1:18",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "कंपनी के खर्चों का सार",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Finance इसे क्यों देखता है",
+      "start": 16.7,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance टीम",
+      "start": 28.4,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "फ़िल्टर, टाइल और बँटवारा",
+      "start": 35.6,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_expense_dashboard",
+      "start": 82.1,
+      "time": "1:22",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-054",
+   "playlist": "K",
+   "order": 2,
+   "path": "K-expenses/FIN-054",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Duncit Expenses: the list and adding an expense",
+    "hi": "Duncit Expenses: लिस्ट और नया expense जोड़ना"
+   },
+   "duration_seconds": {
+    "en": 132.9,
+    "hi": 136.93
+   },
+   "summary": {
+    "en": "Duncit Expenses is the ledger of what the company spent, with summary chips and a table. This video explains the Gross, Refund and Net chips, the category totals, the table columns, and the New expense drawer with its fields: date, category, amount, related-from, vendor, paid by, payment method, reference, receipt and description. Nothing was added.",
+    "hi": "Duncit Expenses कंपनी के ख़र्च का बही-खाता है, सार चिप्स और टेबल के साथ। इस वीडियो में Gross, Refund और Net चिप्स, category के कुल, टेबल के कॉलम, और New expense ड्रॉअर के फ़ील्ड समझाए गए हैं: तारीख़, category, रकम, related-from, vendor, paid by, payment method, reference, रसीद और विवरण। कुछ जोड़ा नहीं गया।"
+   },
+   "tags": [
+    "Finance",
+    "expenses",
+    "ledger",
+    "new expense",
+    "receipt",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_expenses_table",
+     "mode": "R"
+    },
+    {
+     "name": "finance_expense_summary",
+     "mode": "R"
+    },
+    {
+     "name": "finance_expense_related_entities",
+     "mode": "R"
+    },
+    {
+     "name": "finance_create_expense",
+     "mode": "W"
+    },
+    {
+     "name": "finance_update_expense",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.48,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.54,
+      "time": "0:26",
+      "title": "Who uses it"
+     },
+     {
+      "start": 34.08,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 95.56,
+      "time": "1:35",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 124.04,
+      "time": "2:04",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.14,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.15,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 35.52,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 98.19,
+      "time": "1:38",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 128.47,
+      "time": "2:08",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The ledger of company spending",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Receipt, payer and category for every rupee",
+      "start": 15.8,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "The finance team",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Chips, table and the New expense drawer",
+      "start": 34.4,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_create_expense",
+      "start": 95.9,
+      "time": "1:35",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "कंपनी के ख़र्च का बही-खाता",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "हर रुपये का रसीद, भुगतानकर्ता और category",
+      "start": 16.4,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance टीम",
+      "start": 27.4,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "चिप्स, टेबल और New expense ड्रॉअर",
+      "start": 35.8,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_create_expense",
+      "start": 98.5,
+      "time": "1:38",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-055",
+   "playlist": "K",
+   "order": 3,
+   "path": "K-expenses/FIN-055",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Duncit Expenses: compensation, vendor refunds and the timeline",
+    "hi": "Duncit Expenses: compensation, vendor refunds और timeline"
+   },
+   "duration_seconds": {
+    "en": 117.53,
+    "hi": 124.4
+   },
+   "summary": {
+    "en": "Open any expense to see two more ideas: compensation, which repays the person who paid out of pocket, and vendor refunds, which record money a vendor gave back. This video explains the compensation block, how its status is worked out, and the Refunds and timeline panel. Nothing was changed.",
+    "hi": "कोई भी expense खोलिए तो दो और बातें दिखती हैं: compensation, जो अपनी जेब से देने वाले व्यक्ति को पैसा लौटाता है, और vendor refunds, जो वेंडर से लौटे पैसे को दर्ज करते हैं। इस वीडियो में compensation ब्लॉक, उसका स्टेटस कैसे निकलता है, और Refunds व timeline पैनल समझाया गया है। कुछ बदला नहीं गया।"
+   },
+   "tags": [
+    "Finance",
+    "expenses",
+    "compensation",
+    "vendor refund",
+    "timeline",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_update_expense",
+     "mode": "W"
+    },
+    {
+     "name": "finance_add_expense_refund",
+     "mode": "W"
+    },
+    {
+     "name": "finance_remove_expense_refund",
+     "mode": "W"
+    },
+    {
+     "name": "finance_delete_expense",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.04,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.02,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 34.61,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 84.83,
+      "time": "1:24",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 110.84,
+      "time": "1:50",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.35,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.55,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 37.66,
+      "time": "0:37",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 90.6,
+      "time": "1:30",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 118,
+      "time": "1:57",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Repay the payer, record vendor refunds",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "What is still owed, what came back",
+      "start": 18.3,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "The finance team",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "The compensation block and the timeline",
+      "start": 34.9,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_update_expense",
+      "start": 85.1,
+      "time": "1:25",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "भुगतानकर्ता को लौटाएँ, vendor refunds दर्ज करें",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्या बकाया है, क्या लौटा",
+      "start": 19.6,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance टीम",
+      "start": 30.9,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Compensation ब्लॉक और timeline",
+      "start": 38,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_update_expense",
+      "start": 90.9,
+      "time": "1:30",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-056",
+   "playlist": "K",
+   "order": 4,
+   "path": "K-expenses/FIN-056",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Pod Expenses and missing bills",
+    "hi": "Pod Expenses और missing bills"
+   },
+   "duration_seconds": {
+    "en": 110.7,
+    "hi": 116.53
+   },
+   "summary": {
+    "en": "Pod Expenses records what Duncit spends to run each pod and helps find pods with no bill. This video explains the four KPI cards, the tabs All pods, With expenses and Bill missing, and the pods table. No pod has an expense recorded on production yet, so the figures are zero. Nothing was added.",
+    "hi": "Pod Expenses दर्ज करता है कि हर pod चलाने में Duncit क्या ख़र्च करता है, और बिना बिल वाले pods खोजने में मदद करता है। इस वीडियो में चार KPI कार्ड, टैब All pods, With expenses और Bill missing, और pods टेबल समझाई गई है। Production पर अभी किसी pod का कोई expense दर्ज नहीं है, इसलिए आँकड़े शून्य हैं। कुछ जोड़ा नहीं गया।"
+   },
+   "tags": [
+    "Finance",
+    "pod expenses",
+    "missing bills",
+    "pod profit",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_pod_expense_pods_table",
+     "mode": "R"
+    },
+    {
+     "name": "finance_pod_expense_summary",
+     "mode": "R"
+    },
+    {
+     "name": "finance_pod_expenses_table",
+     "mode": "R"
+    },
+    {
+     "name": "finance_create_pod_expense",
+     "mode": "W"
+    },
+    {
+     "name": "finance_delete_pod_expense",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.3,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.62,
+      "time": "0:26",
+      "title": "Who uses it"
+     },
+     {
+      "start": 33.88,
+      "time": "0:33",
+      "title": "What you can do"
+     },
+     {
+      "start": 80.11,
+      "time": "1:20",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 103.34,
+      "time": "1:43",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.82,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.92,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 36.08,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 84.41,
+      "time": "1:24",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 109.36,
+      "time": "1:49",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Duncit spends on each pod",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why bills matter",
+      "start": 15.6,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "The finance team",
+      "start": 26.9,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "KPIs, tabs and the pods table",
+      "start": 34.2,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_pod_expense_pods_table",
+      "start": 80.4,
+      "time": "1:20",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "हर pod पर Duncit का ख़र्च",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "बिल क्यों ज़रूरी हैं",
+      "start": 17.1,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance टीम",
+      "start": 28.2,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "KPI, टैब और pods टेबल",
+      "start": 36.4,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_pod_expense_pods_table",
+      "start": 84.7,
+      "time": "1:24",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-057",
+   "playlist": "K",
+   "order": 5,
+   "path": "K-expenses/FIN-057",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Employee Expenses: review and decide",
+    "hi": "Employee Expenses: रिव्यू और फ़ैसला"
+   },
+   "duration_seconds": {
+    "en": 102.23,
+    "hi": 104.2
+   },
+   "summary": {
+    "en": "Employee Expenses lists claims that employees paid out of pocket and asks finance for a decision. This video explains the four KPI cards, the tabs Awaiting review, Approved, Rejected and All claims, the columns and the review rules: a reason is needed to reject, and only pending claims can be decided. No claims exist on production yet.",
+    "hi": "Employee Expenses उन claims की लिस्ट है जो कर्मचारियों ने अपनी जेब से चुकाए, और finance से फ़ैसला माँगती है। इस वीडियो में चार KPI कार्ड, टैब Awaiting review, Approved, Rejected और All claims, कॉलम और रिव्यू के नियम समझाए गए हैं: रिजेक्ट करने के लिए कारण चाहिए, और सिर्फ़ pending claims पर फ़ैसला हो सकता है। Production पर अभी कोई claim नहीं है।"
+   },
+   "tags": [
+    "Finance",
+    "employee expenses",
+    "claims",
+    "review",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "employee_employee_expenses_table",
+     "mode": "R"
+    },
+    {
+     "name": "employee_employee_expense_summary",
+     "mode": "R"
+    },
+    {
+     "name": "employee_review_employee_expense",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.12,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.32,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 33.95,
+      "time": "0:33",
+      "title": "What you can do"
+     },
+     {
+      "start": 74.58,
+      "time": "1:14",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 94.55,
+      "time": "1:34",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.39,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.36,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.23,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.37,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 97.12,
+      "time": "1:37",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Claims employees paid themselves",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "A second pair of eyes",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers decide",
+      "start": 28.6,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Cards, tabs, columns and the review",
+      "start": 34.2,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: employee_employee_expenses_table",
+      "start": 74.9,
+      "time": "1:14",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "कर्मचारियों के खुद चुकाए claims",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "दूसरी नज़र",
+      "start": 20.7,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance manager फ़ैसला करते हैं",
+      "start": 28.7,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "कार्ड, टैब, कॉलम और रिव्यू",
+      "start": 34.5,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: employee_employee_expenses_table",
+      "start": 75.7,
+      "time": "1:15",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-058",
+   "playlist": "K",
+   "order": 6,
+   "path": "K-expenses/FIN-058",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Expense Settings: the options for every list",
+    "hi": "Expense Settings: हर लिस्ट के विकल्प"
+   },
+   "duration_seconds": {
+    "en": 107.23,
+    "hi": 112.63
+   },
+   "summary": {
+    "en": "Expense Settings holds every dropdown that the expense screens show: Expense Related From, Expense Categories, Payment Methods and Compensation Methods. Add, reword, reorder or switch off an option and it changes everywhere with no release. This video explains the four tabs and the option table. Nothing was changed.",
+    "hi": "Expense Settings में वे सभी dropdown हैं जो expense स्क्रीन दिखाती हैं: Expense Related From, Expense Categories, Payment Methods और Compensation Methods। कोई विकल्प जोड़ना, बदलना, क्रम बदलना या बंद करना हर जगह बदल जाता है, बिना रिलीज़ के। इस वीडियो में चारों टैब और विकल्प टेबल समझाई गई है। कुछ बदला नहीं गया।"
+   },
+   "tags": [
+    "Finance",
+    "expense settings",
+    "categories",
+    "options",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_expense_options",
+     "mode": "R"
+    },
+    {
+     "name": "finance_expense_options_table",
+     "mode": "R"
+    },
+    {
+     "name": "finance_create_expense_option",
+     "mode": "W"
+    },
+    {
+     "name": "finance_delete_expense_option",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.89,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.12,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 30.82,
+      "time": "0:30",
+      "title": "What you can do"
+     },
+     {
+      "start": 80.31,
+      "time": "1:20",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 99.51,
+      "time": "1:39",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.29,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.21,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 30.99,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 83.37,
+      "time": "1:23",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 105.17,
+      "time": "1:45",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The lists behind the forms",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why edit lists here",
+      "start": 14.2,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers",
+      "start": 25.4,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Four tabs and the option table",
+      "start": 31.1,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_expense_options",
+      "start": 80.6,
+      "time": "1:20",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "फ़ॉर्म के पीछे की लिस्ट",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "लिस्ट यहाँ क्यों बदलें",
+      "start": 14.6,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance manager",
+      "start": 25.5,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "चार टैब और विकल्प टेबल",
+      "start": 31.3,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_expense_options",
+      "start": 83.7,
+      "time": "1:23",
       "seg": "s05"
      }
     ]
@@ -10083,6 +12079,605 @@
       "topic": "MCP: finance_food_tax_defaults",
       "start": 93.2,
       "time": "1:33",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-062",
+   "playlist": "L",
+   "order": 4,
+   "path": "L-settings/FIN-062",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Slack alerts: one channel per money event",
+    "hi": "Slack alerts: हर मनी इवेंट का एक चैनल"
+   },
+   "duration_seconds": {
+    "en": 116.33,
+    "hi": 122.2
+   },
+   "summary": {
+    "en": "Slack alerts routes each Finance event to a Slack channel: withdrawals, failed payouts, payroll, refunds, payment claims, failed bookings, backout refunds and expense claims. This video explains the thirteen events, the channel picker, Send test, and what Off does. Nothing was saved and no test message was sent.",
+    "hi": "Slack alerts हर Finance इवेंट को एक Slack चैनल पर भेजता है: withdrawals, फ़ेल पेआउट, payroll, refunds, payment claims, फ़ेल बुकिंग, backout refunds और expense claims। इस वीडियो में तेरह इवेंट, चैनल चुनना, Send test और Off का मतलब समझाया गया है। कुछ सेव नहीं किया गया और कोई टेस्ट मैसेज नहीं भेजा गया।"
+   },
+   "tags": [
+    "Finance",
+    "Slack",
+    "alerts",
+    "notifications",
+    "settings",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "communications_slack_alert_settings",
+     "mode": "R"
+    },
+    {
+     "name": "communications_update_slack_alert_routes",
+     "mode": "W"
+    },
+    {
+     "name": "communications_send_slack_alert_test",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.57,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.54,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 35.99,
+      "time": "0:35",
+      "title": "What you can do"
+     },
+     {
+      "start": 88.59,
+      "time": "1:28",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 109.35,
+      "time": "1:49",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.77,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29.46,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.3,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 92.86,
+      "time": "1:32",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 115.38,
+      "time": "1:55",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Finance events to Slack",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why route events",
+      "start": 16.9,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who can edit",
+      "start": 27.8,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Thirteen events, channel and test",
+      "start": 36.3,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: communications_slack_alert_settings",
+      "start": 88.9,
+      "time": "1:28",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Finance इवेंट से Slack",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "इवेंट रूट क्यों करें",
+      "start": 19.1,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन बदल सकता है",
+      "start": 29.8,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "तेरह इवेंट, चैनल और टेस्ट",
+      "start": 38.6,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: communications_slack_alert_settings",
+      "start": 93.2,
+      "time": "1:33",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-063",
+   "playlist": "M",
+   "order": 1,
+   "path": "M-calculators/FIN-063",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Pod Profit Calculator: single pod",
+    "hi": "Pod Profit Calculator: सिंगल pod"
+   },
+   "duration_seconds": {
+    "en": 118.77,
+    "hi": 125.93
+   },
+   "summary": {
+    "en": "The Pod Profit Calculator estimates the venue payout, host payout and Duncit revenue for a pod from ticket price and spots, using the same rules as the live finance engine. This video explains the inputs, the percentage settings, the expenses card, the results and the charts. Nothing was saved.",
+    "hi": "Pod Profit Calculator ticket की कीमत और spots से किसी pod का venue payout, host payout और Duncit revenue का अनुमान लगाता है, उन्हीं नियमों से जो live finance engine इस्तेमाल करता है। इस वीडियो में inputs, प्रतिशत सेटिंग, expenses कार्ड, नतीजे और चार्ट समझाए गए हैं। कुछ सेव नहीं किया गया।"
+   },
+   "tags": [
+    "Finance",
+    "calculator",
+    "pod profit",
+    "what-if",
+    "planning"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_finance_settings",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.34,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.9,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 34.2,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 93.46,
+      "time": "1:33",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 107.09,
+      "time": "1:47",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.23,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 32.72,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.6,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 99.22,
+      "time": "1:39",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 113.8,
+      "time": "1:53",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "A what-if for one pod",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Price a pod before you run it",
+      "start": 17.6,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance and city teams",
+      "start": 30.2,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Inputs, splits, expenses and results",
+      "start": 34.5,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: no tool for this",
+      "start": 93.8,
+      "time": "1:33",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "एक pod का what-if",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "चलाने से पहले pod की कीमत तय करें",
+      "start": 18.5,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance और city टीमें",
+      "start": 33,
+      "time": "0:33",
+      "seg": "s03"
+     },
+     {
+      "topic": "इनपुट, बँटवारा, expenses और नतीजे",
+      "start": 38.9,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: इसका कोई tool नहीं",
+      "start": 99.5,
+      "time": "1:39",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-064",
+   "playlist": "M",
+   "order": 2,
+   "path": "M-calculators/FIN-064",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Pod Profit Calculator: multiple pods, saved comparisons and reports",
+    "hi": "Pod Profit Calculator: multiple pods, saved comparisons और reports"
+   },
+   "duration_seconds": {
+    "en": 124.37,
+    "hi": 133.3
+   },
+   "summary": {
+    "en": "The Multiple pods tab compares several pods side by side and saves the comparison for the whole finance team. This video shows the saved comparisons table, opens one to see its pod cards, the grand total and the charts, and explains the report actions: Download PDF, Email report, Save and Delete. Nothing was saved, emailed or deleted.",
+    "hi": "Multiple pods टैब कई pods की साथ-साथ तुलना करता है और तुलना को पूरी finance टीम के लिए सेव करता है। इस वीडियो में सेव की गई तुलनाओं की टेबल दिखाई गई है, एक को खोलकर उसके pod कार्ड, grand total और चार्ट दिखाए गए हैं, और report actions समझाए गए हैं: Download PDF, Email report, Save और Delete। कुछ सेव, ईमेल या डिलीट नहीं हुआ।"
+   },
+   "tags": [
+    "Finance",
+    "calculator",
+    "multiple pods",
+    "saved comparisons",
+    "reports",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_pod_calculators",
+     "mode": "R"
+    },
+    {
+     "name": "finance_pod_calculator",
+     "mode": "R"
+    },
+    {
+     "name": "finance_create_pod_calculator",
+     "mode": "W"
+    },
+    {
+     "name": "finance_delete_pod_calculator",
+     "mode": "W"
+    },
+    {
+     "name": "finance_email_pod_calculator",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.02,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.73,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 31.9,
+      "time": "0:31",
+      "title": "What you can do"
+     },
+     {
+      "start": 91.41,
+      "time": "1:31",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 117.88,
+      "time": "1:57",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.28,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.66,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.69,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 96.92,
+      "time": "1:36",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 126.9,
+      "time": "2:06",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Compare several pods and keep it",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Plan a month of pods",
+      "start": 19.3,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance and city teams",
+      "start": 29,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Saved comparisons, the editor and the report actions",
+      "start": 32.2,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_pod_calculators",
+      "start": 91.7,
+      "time": "1:31",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "कई pods की तुलना और उसे सहेजना",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "एक महीने के pods की योजना",
+      "start": 19.6,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance और city टीमें",
+      "start": 31,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "सेव की गई तुलनाएँ, एडिटर और report actions",
+      "start": 35,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_pod_calculators",
+      "start": 97.2,
+      "time": "1:37",
       "seg": "s05"
      }
     ]

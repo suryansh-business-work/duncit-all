@@ -1,0 +1,56 @@
+{
+  "id": "MKT-054",
+  "lang": "en",
+  "duration": 89.93,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 10.11,
+      "text": "Three more tabs: Message log, List updates and Settings."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 10.77,
+      "end": 16.23,
+      "text": "Why? To prove what was sent and to whom, and to keep within the limits."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 17.35,
+      "end": 19.08,
+      "text": "Managers check them."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 19.73,
+      "end": 41.56,
+      "text": "The Message log shows every message to a follower: queued, sending, sent, failed or skipped, with why, who sent it and when. List updates shows each read of a list: started, network, account, whether it was the whole list or part, new, returned and left, and who ran it, by hand or the schedule."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.22,
+      "end": 59.73,
+      "text": "Settings decide whether lists update by themselves, whether to ask Instagram about people who wrote to us, whether to read X followers, which costs money, whether several people can be messaged at once, the hours, and the limits. We do not save here."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 60.39,
+      "end": 79.59,
+      "text": "With MCP, ask for the last list updates and the follower settings. The assistant reads marketing_social_follower_messages_table, marketing_social_follower_reads_table and marketing_social_follower_settings. marketing_update_social_follower_settings asks you to confirm."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 81.25,
+      "end": 89.03,
+      "text": "Next, DM Automation 1: the AI auto-reply switches and caps. Thanks for watching."
+    }
+  ]
+}

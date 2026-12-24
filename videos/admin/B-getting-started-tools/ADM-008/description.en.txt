@@ -1,0 +1,17 @@
+Rearranging dashboards: edit mode, resize, reset
+
+Every dashboard is a grid of widgets you can move and resize, saved per user. You see Customise layout, the move and resize handles, the Cancel, Reset to default and Save layout buttons, and the MCP tools that read, save and reset your layout.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:25 Who uses it
+0:30 What you can do
+0:50 Do it with MCP
+1:11 Outro
+
+MCP tools: platform_my_dashboard_layout (read-only), platform_save_dashboard_layout (writes), platform_reset_dashboard_layout (writes)
+Sample prompt: "Reset my Admin Hub layout to the default."
+
+#Duncit #Admin #dashboard #layout #editmode #widgets #gettingstarted

@@ -1,0 +1,172 @@
+{
+  "id": "ADM-049",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "कैटलॉग और लोकेशन"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "Category के पहले दो sections: basics और apps में category कैसी दिखती है। आप Edit Category dialog, icon के विकल्प, colour contrast check और icon layout देखेंगे (बिना सेव किए बंद)।",
+  "covers": [
+    {
+      "topic": "The category dialog",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: name, order and look",
+      "start": 14.1,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 21,
+      "time": "0:21",
+      "seg": "s03"
+    },
+    {
+      "topic": "General: name, order, status",
+      "start": 24.5,
+      "time": "0:24",
+      "seg": "s04"
+    },
+    {
+      "topic": "Icon: Material or image",
+      "start": 31.6,
+      "time": "0:31",
+      "seg": "s05"
+    },
+    {
+      "topic": "Contrast check and icon layout",
+      "start": 42.4,
+      "time": "0:42",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: pods_categories, pods_update_category",
+      "start": 61.1,
+      "time": "1:01",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 86.63,
+  "title": "Category डायलॉग: जनरल, आइकन और लेआउट",
+  "description": "Category के पहले दो sections: basics और apps में category कैसी दिखती है। आप Edit Category dialog, icon के विकल्प, colour contrast check और icon layout देखेंगे (बिना सेव किए बंद)।",
+  "labels": [
+    "Admin",
+    "categories",
+    "dialog",
+    "icons",
+    "layout"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 13.75,
+      "time": "0:13",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 20.75,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 24.24,
+      "time": "0:24",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 60.83,
+      "time": "1:00",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 81.75,
+      "time": "1:21",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "pods_categories",
+      "mode": "R"
+    },
+    {
+      "name": "pods_update_category",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Rename the subcategory 'Pottery' to 'Pottery and Clay' and set sort order 3.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-049.hi.1080p.mp4",
+    "ADM-049.hi.720p.mp4",
+    "ADM-049.hi.480p.mp4",
+    "ADM-049.hi.360p.mp4",
+    "ADM-049.hi.srt",
+    "ADM-049.hi.vtt",
+    "ADM-049.hi.transcript.txt",
+    "ADM-049.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-049.hi.1080p.mp4",
+      "bytes": 12068082
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-049.hi.720p.mp4",
+      "bytes": 5597922
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-049.hi.480p.mp4",
+      "bytes": 3109926
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-049.hi.360p.mp4",
+      "bytes": 2003134
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T05:45:55.514Z",
+  "playlist_dir": "G-catalog-and-locations",
+  "needs_decision": "The Edit Category dialog is opened on the real Creative category and cancelled without any change."
+}

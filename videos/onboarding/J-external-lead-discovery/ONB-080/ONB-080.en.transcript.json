@@ -1,0 +1,56 @@
+{
+  "id": "ONB-080",
+  "lang": "en",
+  "duration": 75.24,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 13.79,
+      "text": "The Repeating research drawer lists the researches that run again on their own, so you can see every schedule in one place."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.46,
+      "end": 19.63,
+      "text": "Regular research keeps the pipeline fresh without anyone starting it by hand."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.29,
+      "end": 22.09,
+      "text": "Onboarding managers."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 22.74,
+      "end": 37.88,
+      "text": "Each schedule shows its anchor, how often it runs, when it runs next and the last error, if there was one, so a failing schedule is easy to spot. Right now nothing repeats, so the drawer says no repeating research."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 38.54,
+      "end": 51.92,
+      "text": "To make one, open Start AI research on an anchor and pick how often it should repeat. Stopping a schedule asks you to confirm first. I leave the form without starting anything."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 52.57,
+      "end": 68.98,
+      "text": "The assistant lists schedules with onboarding strategic schedules, then creates one with strategic schedule research. Creating and deleting a schedule both ask for your yes first, because every run spends web searches and AI tokens."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 70.64,
+      "end": 72.22,
+      "text": "Thanks for watching."
+    }
+  ]
+}

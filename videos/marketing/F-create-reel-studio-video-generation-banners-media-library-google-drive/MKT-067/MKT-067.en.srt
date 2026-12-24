@@ -1,0 +1,104 @@
+1
+00:00:05,851 --> 00:00:10,831
+This card is the computer that renders
+your clips, joined to Duncit by a small
+
+2
+00:00:10,851 --> 00:00:12,551
+program called the bridge.
+
+3
+00:00:13,347 --> 00:00:14,247
+Why?
+
+4
+00:00:14,722 --> 00:00:19,002
+Clips render on your own hardware,
+so the portal needs to know what that
+
+5
+00:00:19,022 --> 00:00:20,410
+computer can do.
+
+6
+00:00:21,198 --> 00:00:24,023
+Whoever owns the computer does this once.
+
+7
+00:00:24,814 --> 00:00:29,519
+Read the status: the graphics card and its
+free memory, the processor,
+
+8
+00:00:29,539 --> 00:00:34,194
+the computer memory, compute power,
+whether ComfyUI is connected,
+
+9
+00:00:34,214 --> 00:00:35,202
+and the bridge.
+
+10
+00:00:35,877 --> 00:00:39,664
+Here the bridge is not connected,
+so generating is locked.
+
+11
+00:00:40,466 --> 00:00:46,966
+To set one up: install ComfyUI Desktop and
+open it once; install Node.js 22 or newer;
+
+12
+00:00:47,716 --> 00:00:51,758
+then get a pairing code and run the
+command it shows on that computer,
+
+13
+00:00:51,778 --> 00:00:54,466
+leaving the window open while clips
+render.
+
+14
+00:00:55,267 --> 00:00:59,217
+Remove this computer unpairs it;
+it asks you first.
+
+15
+00:00:59,880 --> 00:01:04,022
+A browser note reminds you that generating
+uses the paired computer,
+
+16
+00:01:04,042 --> 00:01:05,255
+not the browser.
+
+17
+00:01:06,050 --> 00:01:11,263
+With MCP, ask: is my video computer ready,
+and what is missing?
+
+18
+00:01:11,925 --> 00:01:14,575
+marketing_video_gen_setup reads it.
+
+19
+00:01:15,188 --> 00:01:19,438
+Pairing has no tool: the code is for the
+person at that computer.
+
+20
+00:01:20,100 --> 00:01:22,975
+Removing a computer asks you to confirm.
+
+21
+00:01:24,783 --> 00:01:29,126
+Next, Models for this computer:
+recommended, installed,
+
+22
+00:01:29,146 --> 00:01:30,108
+licence.
+
+23
+00:01:30,758 --> 00:01:32,196
+Thanks for watching.

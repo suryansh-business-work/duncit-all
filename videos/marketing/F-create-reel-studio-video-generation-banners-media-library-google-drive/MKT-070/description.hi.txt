@@ -1,0 +1,17 @@
+Clips: draft vs final, queue, take चुनें
+
+Video Generation › Clips: Draft या Final quality और model, सारे scenes या एक generate करें, live progress और queue position, use this clip, download, cancel और retry। Guide और computer card पर समझाया गया है, क्योंकि production पर अभी कोई video project नहीं है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:10 यह क्यों है
+0:20 कौन इस्तेमाल करता है
+0:23 आप क्या कर सकते हैं
+0:49 MCP से कैसे करें
+1:07 समापन
+
+MCP tools: marketing_video_gen_estimate (सिर्फ़ पढ़ना), marketing_generate_video_gen_clips (बदलाव), marketing_video_gen_jobs (सिर्फ़ पढ़ना), marketing_cancel_video_gen_job (बदलाव), marketing_retry_video_gen_job (बदलाव), marketing_pick_video_gen_take (बदलाव)
+सैंपल प्रॉम्प्ट: "How long will the draft clips take? Then generate them."
+
+#Duncit #Marketing #clips #draft #final #queue

@@ -1,0 +1,21 @@
+Google Drive insights and diagnostics
+MKT-078 · EN
+
+[0:05] What it is
+Insights and Diagnostics show the health of the Drive link.
+
+[0:09] Why it exists
+Why? To find wasted space and duplicate files, and to see at once why Drive stopped working.
+
+[0:17] Who uses it
+Managers check it now and then.
+
+[0:21] What you can do
+Storage shows the space used, in Drive and in the trash. What is in Drive counts files and size by kind and finds copies of the same file, through every folder; give a folder link, or leave it empty to count everything.
+Diagnostics explains why Drive works, or does not: the Google OAuth client, the service account, connected accounts, who Drive is read as, the access token, the Drive API and listing files. Here one warning says the service account cannot see anyone's My Drive, with what to do.
+
+[0:58] Do it with MCP
+With MCP, ask: find duplicate files in the Drive. marketing_google_drive_duplicates, the storage, media stats and diagnostics tools all only read.
+
+[1:12] Outro
+Next, Sequences: build a multi-step outreach. Thanks for watching.

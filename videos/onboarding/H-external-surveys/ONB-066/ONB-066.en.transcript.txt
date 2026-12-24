@@ -1,0 +1,21 @@
+Close, reopen, back to draft and delete
+ONB-066 · EN
+
+[0:05] What it is
+A survey moves through Publish, Close, Reopen and Back to draft, and it can be deleted. These actions sit in the row menu.
+
+[0:15] Why it exists
+A closed survey stops taking answers. A delete removes the survey together with its data.
+
+[0:23] What it is used for
+Onboarding and marketing staff.
+
+[0:26] What you can do
+A draft can be published. A published survey can be closed, which asks you to confirm. A closed survey can be reopened, and a published one can go back to a draft.
+Delete also asks you to confirm, and it cannot be undone. I only open the menu here, because each of these changes what real visitors can answer.
+
+[0:50] Do it with MCP
+The assistant changes the status with onboarding set external survey status, with a saved reason. Deleting with onboarding delete external survey stops and asks for your yes first.
+
+[1:05] Outro
+Thanks for watching.

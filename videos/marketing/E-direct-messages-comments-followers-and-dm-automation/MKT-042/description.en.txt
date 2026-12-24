@@ -1,0 +1,17 @@
+Composer extras: files, location, AI suggest reply and fill-in-the-blanks
+
+The composer's helpers: attach a file with each network's type and size checks, send a location, AI Suggest reply, the fill-in-the-blanks dialog when a message has missing parts, and tracked duncit.com links.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:20 Who uses it
+0:25 What you can do
+1:04 Do it with MCP
+1:26 Outro
+
+MCP tools: marketing_suggest_social_message (writes), marketing_send_social_chat_message (writes)
+Sample prompt: "Suggest a reply in Hindi, tell me which blanks are left."
+
+#Duncit #Marketing #composer #attachments #AIreply #trackedlinks

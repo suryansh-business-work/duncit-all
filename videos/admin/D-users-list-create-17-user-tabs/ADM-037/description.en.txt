@@ -1,0 +1,17 @@
+Payment and refund logs with coin ledger
+
+Money in, money back and Duncit Coins for one person. You see the four summary tiles, the Payments and Refunds tables and the coin ledger. Nothing here can move money.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:22 Who uses it
+0:26 What you can do
+1:12 Do it with MCP
+1:32 Outro
+
+MCP tools: finance_user_finance_summary (read-only), finance_payments_table (read-only), finance_user_refunds_table (read-only), loyalty_coin_transactions_table (read-only)
+Sample prompt: "What did Asha pay and get refunded in total, and what is her coin balance?"
+
+#Duncit #Admin #userdetails #payments #refunds #coins

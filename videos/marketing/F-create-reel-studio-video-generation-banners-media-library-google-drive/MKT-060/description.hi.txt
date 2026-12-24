@@ -1,0 +1,17 @@
+Reel finish: voiceover, subtitles और stock footage
+
+Reel Studio finishing: आपके शब्दों से server द्वारा बोला गया voiceover (voice और language), Captions से subtitles, और Stock tab से search की गई stock footage।
+
+अध्याय
+0:00 परिचय
+0:06 यह क्या है
+0:12 यह क्यों है
+0:22 कौन इस्तेमाल करता है
+0:25 आप क्या कर सकते हैं
+0:46 MCP से कैसे करें
+1:05 समापन
+
+MCP tools: marketing_generate_reel_voiceover (बदलाव), marketing_generate_reel_subtitles (बदलाव), marketing_add_reel_stock_assets (बदलाव)
+सैंपल प्रॉम्प्ट: "Add an English voiceover from the script, then subtitles."
+
+#Duncit #Marketing #reelstudio #voiceover #subtitles #stockfootage

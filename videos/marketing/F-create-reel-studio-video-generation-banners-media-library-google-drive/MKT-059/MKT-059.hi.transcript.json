@@ -1,0 +1,56 @@
+{
+  "id": "MKT-059",
+  "lang": "hi",
+  "duration": 82.35,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.17,
+      "text": "Create with AI एक guided flow है: brief से concepts बनते हैं, concept से script, और script timeline पर आ जाती है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.83,
+      "end": 19.97,
+      "text": "क्यों? यह आपको idea से storyboard तक मिनटों में ले जाता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.62,
+      "end": 24.34,
+      "text": "यह नया reel शुरू करने वाले content creators के लिए है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.01,
+      "end": 38.33,
+      "text": "पहला step Brief है: reel किस बारे में है, एक-दो line में, किसके लिए है, tone, जैसे Energetic, और length, जैसे 30 seconds। फिर Find ideas concepts सुझाता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 38.99,
+      "end": 55.56,
+      "text": "दूसरा step, Concepts: एक चुनें, या और ideas माँगें। तीसरा, Script: lines edit करें। चौथा, Apply: storyboard timeline पर आ जाता है, और progress bar से आप इसे रोक सकते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 56.22,
+      "end": 73.02,
+      "text": "MCP से pod launch के लिए तीन reel concepts माँगिए। marketing_generate_reel_ideas और marketing_generate_reel_script Duncit की AI key पर चलते हैं, इसलिए confirm माँगते हैं; marketing_apply_reel_storyboard नतीजा timeline पर रखता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 74.69,
+      "end": 81.45,
+      "text": "अगले वीडियो में Reel finish: voiceover, subtitles और stock footage। धन्यवाद।"
+    }
+  ]
+}

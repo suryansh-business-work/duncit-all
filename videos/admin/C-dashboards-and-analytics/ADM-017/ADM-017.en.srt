@@ -1,0 +1,94 @@
+1
+00:00:05,854 --> 00:00:11,184
+This dashboard shows trends for email
+validation: how many addresses were valid,
+
+2
+00:00:11,204 --> 00:00:14,592
+how many were risky, and how many were
+invalid.
+
+3
+00:00:15,396 --> 00:00:16,296
+Why?
+
+4
+00:00:16,771 --> 00:00:21,964
+Bad email data hurts the sending
+reputation, and this page shows bad data
+
+5
+00:00:21,984 --> 00:00:22,883
+early.
+
+6
+00:00:23,440 --> 00:00:25,965
+Marketing and support teams read it.
+
+7
+00:00:26,709 --> 00:00:30,147
+Choose a period at the top,
+and a Compare with option.
+
+8
+00:00:30,822 --> 00:00:35,027
+The tiles show checks run,
+different addresses, the valid rate,
+
+9
+00:00:35,047 --> 00:00:38,284
+and how many were valid,
+risky or invalid.
+
+10
+00:00:38,934 --> 00:00:43,097
+Risky means the mail could be delivered
+but the address looks doubtful.
+
+11
+00:00:45,427 --> 00:00:49,957
+Further down, Checks by console shows
+which console ran each check,
+
+12
+00:00:49,977 --> 00:00:52,377
+such as CRM and Admin.
+
+13
+00:00:53,052 --> 00:00:57,395
+Checks that failed lists the failing
+checks, and the ranking table shows the
+
+14
+00:00:57,415 --> 00:00:59,827
+consoles that validate the most.
+
+15
+00:01:00,627 --> 00:01:01,952
+Do it with MCP.
+
+16
+00:01:02,177 --> 00:01:07,457
+Ask what share of email validations this
+month were valid, risky or invalid,
+
+17
+00:01:07,477 --> 00:01:09,402
+and which check failed most.
+
+18
+00:01:10,065 --> 00:01:15,295
+The assistant calls analytics entity
+analytics, and platform email validations
+
+19
+00:01:15,315 --> 00:01:16,215
+table.
+
+20
+00:01:16,652 --> 00:01:18,102
+Both only read.
+
+21
+00:01:19,916 --> 00:01:21,354
+Thanks for watching.

@@ -1,0 +1,17 @@
+Edit और Final video: edit बनाएँ और export
+
+Video Generation › Edit और Final video: चुने हुए clips को एक edit में जोड़ें, उसे Reel Studio में खोलें, और export हुआ MP4 download करें। Guide पर समझाया गया है, क्योंकि production पर अभी कोई video project नहीं है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:11 यह क्यों है
+0:17 कौन इस्तेमाल करता है
+0:21 आप क्या कर सकते हैं
+0:44 MCP से कैसे करें
+0:58 समापन
+
+MCP tools: marketing_build_video_gen_reel (बदलाव), marketing_request_reel_export (बदलाव), marketing_reel_exports (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Build the edit from the chosen clips and export it."
+
+#Duncit #Marketing #edit #finalvideo #export #reelstudio

@@ -1,0 +1,56 @@
+{
+  "id": "ONB-056",
+  "lang": "hi",
+  "duration": 76.75,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 14.68,
+      "text": "External Surveys उन public surveys की list है जिनके जवाब duncit.com पर दिए जाते हैं, बिना नाम के या confirmed email के साथ।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.34,
+      "end": 22.89,
+      "text": "Public surveys leads और feedback इकट्ठा करते हैं, इसलिए हर एक को सोच-समझकर publish या close करना चाहिए।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.54,
+      "end": 25.84,
+      "text": "Onboarding और marketing staff।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.5,
+      "end": 50.76,
+      "text": "Table में title, किसके लिए, कैसे लिया जाता है, बिना नाम या sign in के साथ, status Draft, Published या Closed, views, सवालों की संख्या और update होने का समय दिखता है। For column में audience का नाम होता है: Venues, Hosts, E-commerce brands, Club admins, Freelancers, Creators, Communities, Members या Everyone।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 51.42,
+      "end": 56.51,
+      "text": "हर row का एक actions menu है, और New survey नया survey शुरू करता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 57.17,
+      "end": 70.49,
+      "text": "Published external surveys views और completions के साथ माँगिए। असिस्टेंट उन्हें onboarding external surveys table और onboarding external survey से पढ़ता है। दोनों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 72.15,
+      "end": 74.25,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

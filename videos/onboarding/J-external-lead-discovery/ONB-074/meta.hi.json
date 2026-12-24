@@ -1,0 +1,159 @@
+{
+  "id": "ONB-074",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "J",
+    "name": "एक्सटर्नल लीड डिस्कवरी"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "External Lead Discovery optional AI research है जो ऐसे नए hosts, venues और communities ढूँढता है जो अभी Duncit में नहीं हैं। Nearby matching इसका इस्तेमाल नहीं करता।",
+  "covers": [
+    {
+      "topic": "What External Lead Discovery is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: new businesses, not existing ones",
+      "start": 18.9,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 28.2,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "Tabs and columns",
+      "start": 36.3,
+      "time": "0:36",
+      "seg": "s04"
+    },
+    {
+      "topic": "Bulk select, the row menu and the top buttons",
+      "start": 56,
+      "time": "0:55",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: strategic_list_anchors",
+      "start": 72.1,
+      "time": "1:12",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 87.9,
+  "title": "एक्सटर्नल लीड डिस्कवरी: क्या करता है और एंकर टेबल",
+  "description": "External Lead Discovery optional AI research है जो ऐसे नए hosts, venues और communities ढूँढता है जो अभी Duncit में नहीं हैं। Nearby matching इसका इस्तेमाल नहीं करता।",
+  "labels": [
+    "Onboarding",
+    "External Lead Discovery",
+    "anchors",
+    "AI research"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 18.56,
+      "time": "0:18",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 27.85,
+      "time": "0:27",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 36.03,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 71.77,
+      "time": "1:11",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 83,
+      "time": "1:22",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "strategic_list_anchors",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "List my venue anchors that were never researched.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-074.hi.1080p.mp4",
+    "ONB-074.hi.720p.mp4",
+    "ONB-074.hi.480p.mp4",
+    "ONB-074.hi.360p.mp4",
+    "ONB-074.hi.srt",
+    "ONB-074.hi.vtt",
+    "ONB-074.hi.transcript.txt",
+    "ONB-074.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-074.hi.1080p.mp4",
+      "bytes": 10924601
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-074.hi.720p.mp4",
+      "bytes": 5231712
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-074.hi.480p.mp4",
+      "bytes": 2972424
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-074.hi.360p.mp4",
+      "bytes": 1948320
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T01:28:30.480Z",
+  "playlist_dir": "J-external-lead-discovery"
+}

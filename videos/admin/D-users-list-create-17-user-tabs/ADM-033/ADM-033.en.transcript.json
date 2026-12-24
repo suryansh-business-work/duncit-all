@@ -1,0 +1,56 @@
+{
+  "id": "ADM-033",
+  "lang": "en",
+  "duration": 73.91,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.52,
+      "text": "The Activity tab tells you when and where a person used Duncit. At the top are the last activity and the platforms used."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.18,
+      "end": 21.73,
+      "text": "Why? When someone complains, support can check if the complaint matches real usage."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.38,
+      "end": 25.07,
+      "text": "Support and engagement teams use it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.72,
+      "end": 38.14,
+      "text": "Time in app counts only the time the app is open in front. The tiles show today, the last 7 days, the last 30 days and this month, plus the average per day and per session."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 38.79,
+      "end": 52.53,
+      "text": "Further down are the total time since the first session, and the split by platform, here Android app and mobile web. The chart shows time per day for the last 30 days, and you can switch it to monthly."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 53.2,
+      "end": 67.64,
+      "text": "Do it with MCP. Ask how much time a person spent in the app this month, and when she was last active. The assistant calls analytics user app time and users user. Both only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 69.31,
+      "end": 70.89,
+      "text": "Thanks for watching."
+    }
+  ]
+}

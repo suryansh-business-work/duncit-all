@@ -1,0 +1,163 @@
+{
+  "id": "PAR-028",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "C",
+    "name": "Venue Studio: रजिस्टर और सेटअप"
+  },
+  "order": 7,
+  "language": "hi",
+  "summary": "Type, Capacity and Hours पेज: venue type, हर जगह की capacity entries, खुलने और बंद होने का समय, और weekly off days।",
+  "covers": [
+    {
+      "topic": "What this page is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: hosts filter by it",
+      "start": 15.3,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: approved venue owners",
+      "start": 24.3,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "Venue type and capacity entries",
+      "start": 29.8,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "Opening hours and weekly off days",
+      "start": 45.7,
+      "time": "0:45",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: venues_my_venue, venues_update_venue_setup",
+      "start": 60.8,
+      "time": "1:00",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 80,
+  "title": "Type, capacity और opening hours",
+  "description": "Type, Capacity and Hours पेज: venue type, हर जगह की capacity entries, खुलने और बंद होने का समय, और weekly off days।",
+  "labels": [
+    "Partners App",
+    "Venue Studio",
+    "capacity",
+    "opening hours"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.99,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 23.95,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 29.52,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 60.5,
+      "time": "1:00",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 75.1,
+      "time": "1:15",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "venues_my_venue",
+      "mode": "R"
+    },
+    {
+      "name": "venues_update_venue_setup",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Set the closing time to 11 pm on weekdays.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-028.hi.1080p.mp4",
+    "PAR-028.hi.720p.mp4",
+    "PAR-028.hi.480p.mp4",
+    "PAR-028.hi.360p.mp4",
+    "PAR-028.hi.srt",
+    "PAR-028.hi.vtt",
+    "PAR-028.hi.transcript.txt",
+    "PAR-028.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-028.hi.1080p.mp4",
+      "bytes": 13329579
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-028.hi.720p.mp4",
+      "bytes": 5963133
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-028.hi.480p.mp4",
+      "bytes": 3210854
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-028.hi.360p.mp4",
+      "bytes": 1994523
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T05:36:42.161Z",
+  "playlist_dir": "C-venue-studio-register-and-set-up"
+}

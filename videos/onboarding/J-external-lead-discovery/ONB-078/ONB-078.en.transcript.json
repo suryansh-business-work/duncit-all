@@ -1,0 +1,56 @@
+{
+  "id": "ONB-078",
+  "lang": "en",
+  "duration": 88.49,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.5,
+      "text": "An anchor's workspace holds its research history, a status card with live numbers, and the actions Refresh research, Download and Shortlists."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.48,
+      "end": 25.14,
+      "text": "Researches run on the server, so staff need to follow, stop or repeat them."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.8,
+      "end": 27.6,
+      "text": "Onboarding managers."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.26,
+      "end": 49.99,
+      "text": "The Show select lists every earlier research by date and radius, or all connections so far. The AI research card shows the status, and counts such as found, checked, duplicates, added to CRM and outside the radius, with the AI cost. This one failed, and it says why in plain words."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 50.65,
+      "end": 65.93,
+      "text": "Carry on appears for a research that stopped. Refresh research repeats it with current data, and Download gives a report. Shortlists lists the saved shortlists. I look at these and press none of them."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 66.58,
+      "end": 82.23,
+      "text": "The assistant reads the progress with strategic get research status and exports a report. Refresh and retry are writes with a saved reason. Cancel, strategic cancel research, stops and asks for your yes first."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 83.89,
+      "end": 85.47,
+      "text": "Thanks for watching."
+    }
+  ]
+}

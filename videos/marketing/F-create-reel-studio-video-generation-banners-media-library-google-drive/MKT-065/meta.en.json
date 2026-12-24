@@ -1,0 +1,179 @@
+{
+  "id": "MKT-065",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  "order": 9,
+  "language": "en",
+  "summary": "Reel Studio › export: Export MP4 in the browser with file type, codec, quality, resolution, part of the reel and sound, Render in the cloud, the Exports list (download, copy link, open, delete) and posting from the composer.",
+  "covers": [
+    {
+      "topic": "What it is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why it matters",
+      "start": 9.8,
+      "time": "0:09",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 17.4,
+      "time": "0:17",
+      "seg": "s03"
+    },
+    {
+      "topic": "What you can do 1",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s04"
+    },
+    {
+      "topic": "What you can do 2",
+      "start": 36,
+      "time": "0:35",
+      "seg": "s05"
+    },
+    {
+      "topic": "What you can do 3",
+      "start": 48.6,
+      "time": "0:48",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: marketing_request_reel_export",
+      "start": 56.3,
+      "time": "0:56",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 84.23,
+  "title": "Export a reel and post it to social",
+  "description": "Reel Studio › export: Export MP4 in the browser with file type, codec, quality, resolution, part of the reel and sound, Render in the cloud, the Exports list (download, copy link, open, delete) and posting from the composer.",
+  "labels": [
+    "Marketing",
+    "reel studio",
+    "export",
+    "mp4",
+    "post to social"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 9.54,
+      "time": "0:09",
+      "title": "Why it exists"
+    },
+    {
+      "start": 17.12,
+      "time": "0:17",
+      "title": "Who uses it"
+    },
+    {
+      "start": 19.9,
+      "time": "0:19",
+      "title": "What you can do"
+    },
+    {
+      "start": 56.04,
+      "time": "0:56",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 76.45,
+      "time": "1:16",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_request_reel_export",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_reel_export",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_reel_exports",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_delete_reel_export",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "Render this reel in the cloud and give me the MP4 link.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-065.en.1080p.mp4",
+    "MKT-065.en.720p.mp4",
+    "MKT-065.en.480p.mp4",
+    "MKT-065.en.360p.mp4",
+    "MKT-065.en.srt",
+    "MKT-065.en.vtt",
+    "MKT-065.en.transcript.txt",
+    "MKT-065.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-065.en.1080p.mp4",
+      "bytes": 16895543
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-065.en.720p.mp4",
+      "bytes": 7457933
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-065.en.480p.mp4",
+      "bytes": 3908901
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-065.en.360p.mp4",
+      "bytes": 2441754
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Starting an export renders on the server or in the browser and posting reaches a social network, so the video shows the export options, the cloud Exports list and Post to social without starting or posting. Record on a test reel if a live export is wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T04:08:37.350Z",
+  "playlist_dir": "F-create-reel-studio-video-generation-banners-media-library-google-drive"
+}

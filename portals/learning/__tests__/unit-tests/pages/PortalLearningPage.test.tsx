@@ -1,130 +1,181 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import PortalLearningPage from '../../../src/pages/portal/PortalLearningPage';
-import {
-  portalsAnswer,
-  renderScreen,
-  sentNamed,
-  staffPage,
-  staffRow,
-  type ScriptedAnswer,
-  type SentOperation,
-} from '../helpers/render';
+import { cardRow, colleaguesAnswer, progressOf } from '../helpers/fixtures';
+import { withUploadProbe } from '../helpers/uploadProbe';
+import { codedError, portalsAnswer, renderScreen, sentNamed, staffPage, STAY_PENDING, type ScriptedAnswer, type SentOperation } from '../helpers/render';
 
 const PORTALS = portalsAnswer([{ portal: 'crm', label: 'CRM & Calling', count: 4 }]);
-const BASE: Record<string, ScriptedAnswer> = {
-  StaffLearningPortals: PORTALS,
-  LearningCaptions: { videoCaptions: [] },
-  RecordLearningPlay: { recordTutorialPlay: { __typename: 'TutorialActivityResult', tutorial_id: 'x' } },
-  MarkLearningWatched: { markTutorialWatched: { __typename: 'TutorialWatchResult', tutorial_id: 'x', watched: true } },
-};
-
+const DONE = progressOf({ position_sec: 125, watched_pct: 100, completed: true, watch_seconds: 125 });
 const ROWS = [
-  staffRow('a', { playlist: 'Calling basics' }),
-  staffRow('b', { playlist: 'Follow-ups' }),
-  staffRow('c', { playlist: 'Calling basics' }),
-  staffRow('d'),
+  cardRow('a', { playlist: 'Calling basics', my_progress: DONE }),
+  cardRow('b', { playlist: 'Follow ups', watched_by_me: true }),
+  cardRow('c', { playlist: 'Calling basics', my_progress: progressOf({ position_sec: 30, watched_pct: 24, watch_seconds: 30 }) }),
+  cardRow('d'),
 ];
 
-const mount = (learnings: ScriptedAnswer, { portal = 'crm', route = `/learn/${portal}`, sent = [] as SentOperation[] } = {}) =>
-  renderScreen(<PortalLearningPage portal={portal} />, { ...BASE, StaffLearnings: learnings }, route, sent);
+const mount = (cards: ScriptedAnswer, { route = '/p/crm', sent = [] as SentOperation[] } = {}) =>
+  renderScreen(
+    <PortalLearningPage portal="crm" />,
+    { StaffLearningPortals: PORTALS, StaffLearningCards: cards, LearningColleagues: colleaguesAnswer() },
+    route,
+    sent,
+  );
 
-beforeEach(() => {
-  vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(() => Promise.resolve());
-  vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => undefined);
-});
-
-afterEach(() => {
-  vi.restoreAllMocks();
-});
-
-describe('A console’s training — header', () => {
-  it("names the console from the server's label, asks for its videos and links back to the dashboard", async () => {
-    const sent: SentOperation[] = [];
-    mount(staffPage([staffRow('a')]), { sent });
+describe('Portal learning page: videos', () => {
+  it("titles the console's training and holds the places while the videos load", async () => {
+    mount(STAY_PENDING);
 
     expect(await screen.findByRole('heading', { level: 1, name: 'CRM & Calling training' })).toBeTruthy();
-    expect(sentNamed(sent, 'StaffLearnings')[0]?.variables).toEqual({ portal: 'crm', search: null, page: 1, page_size: 30 });
-
-    fireEvent.click(screen.getByRole('link', { name: 'All training' }));
-    expect(screen.getByTestId('location').textContent).toBe('/');
+    expect(await screen.findByRole('status', { name: 'Loading videos' })).toBeTruthy();
   });
 
-  it("falls back to the console's shipped name when the server lists no label for it", async () => {
-    mount(staffPage([staffRow('a')]), { portal: 'finance' });
-
-    expect(await screen.findByRole('heading', { level: 1, name: 'Finance training' })).toBeTruthy();
-  });
-});
-
-describe('A console’s training — playlists', () => {
-  it('draws a tab per playlist after "All videos", and a tab shows only its videos', async () => {
+  it('shows a section per playlist with its progress, and the unfiled videos last', async () => {
     mount(staffPage(ROWS));
-    const strip = await screen.findByRole('tablist', { name: 'Playlists' });
 
-    expect(within(strip).getAllByRole('tab').map((tab) => tab.textContent)).toEqual(['All videos', 'Calling basics', 'Follow-ups']);
-    expect(within(screen.getByRole('list', { name: 'Videos' })).getAllByRole('button')).toHaveLength(4);
-
-    fireEvent.click(within(strip).getByRole('tab', { name: 'Calling basics' }));
-
-    expect(screen.getByTestId('location').textContent).toBe('/learn/crm?playlist=p-calling-basics');
-    const list = screen.getByRole('list', { name: 'Videos' });
-    expect(within(list).getAllByRole('button').map((item) => within(item).getByText(/^Video/).textContent)).toEqual(['Video a', 'Video c']);
-    expect(screen.getByTestId('learning-progress').textContent).toBe('0 done, 2 left');
-    expect(screen.getByRole('tabpanel')).toBeTruthy();
+    const basics = (await screen.findByRole('list', { name: 'Calling basics' })).closest('.MuiCard-root') as HTMLElement;
+    expect(within(basics).getByRole('progressbar', { name: 'Calling basics: 1 of 2 videos completed' })).toBeTruthy();
+    expect(within(basics).getByText('1 of 2 done')).toBeTruthy();
+    expect(within(basics).getByText('2 videos, 0.1 hr')).toBeTruthy();
+    expect(screen.getByRole('list', { name: 'Follow ups' })).toBeTruthy();
+    const headings = screen.getAllByRole('heading', { level: 6 }).map((heading) => heading.textContent);
+    expect(headings).toEqual(['Calling basics', 'Follow ups', 'Other videos']);
   });
 
-  it('opens the playlist a link names', async () => {
-    mount(staffPage(ROWS), { route: '/learn/crm?playlist=p-follow-ups' });
+  it('marks finished videos with a check, shows views, likes and comments, and links to the watch page', async () => {
+    mount(staffPage(ROWS));
 
-    expect(await screen.findByRole('heading', { level: 2, name: 'Video b' })).toBeTruthy();
-    expect(screen.getByRole('tab', { selected: true }).textContent).toBe('Follow-ups');
+    const first = await screen.findByTestId('video-card-a');
+    expect(within(first).getByTestId('video-done-a')).toBeTruthy();
+    expect(within(first).getByLabelText('1200 views')).toBeTruthy();
+    expect(within(first).getByLabelText('3 likes')).toBeTruthy();
+    expect(within(first).getByLabelText('1 comment')).toBeTruthy();
+    expect(within(first).getByRole('link', { name: /Video a/ }).getAttribute('href')).toBe('/watch/a?list=calling-basics&p=crm');
+    expect(within(screen.getByTestId('video-card-c')).queryByTestId('video-done-c')).toBeNull();
+    expect(within(screen.getByTestId('video-card-b')).getByTestId('video-done-b')).toBeTruthy();
   });
 
-  it('shows no tabs when no video is filed in a playlist', async () => {
-    mount(staffPage([staffRow('a'), staffRow('b')]));
+  it('shows the console bar over every video and offers each playlist as a page of its own', async () => {
+    mount(staffPage(ROWS));
 
-    expect(await screen.findByRole('heading', { level: 2, name: 'Video a' })).toBeTruthy();
-    expect(screen.queryByRole('tablist')).toBeNull();
-    expect(screen.queryByRole('tabpanel')).toBeNull();
+    expect(await screen.findByRole('progressbar', { name: 'CRM & Calling: 2 of 4 videos completed' })).toBeTruthy();
+    const open = screen.getAllByRole('link', { name: 'Open playlist' });
+    expect(open.map((link) => link.getAttribute('href'))).toEqual(['/p/crm/list/calling-basics', '/p/crm/list/follow-ups']);
+    expect(screen.getByRole('button', { name: 'Copy the link to the playlist Calling basics' })).toBeTruthy();
   });
 
-  it("shows the playing video's description and chapters", async () => {
-    mount(staffPage([staffRow('a', { chapters: [{ __typename: 'TutorialChapter', start_sec: 65, title: 'Log the call' }] })]));
-
-    expect(await screen.findByText('How a works')).toBeTruthy();
-    const chapters = screen.getByRole('list', { name: 'Chapters' });
-    expect(within(chapters).getByText('Log the call')).toBeTruthy();
-    expect(within(chapters).getByText('1:05')).toBeTruthy();
-  });
-
-  it('adds the next page of this console under the list', async () => {
+  it('asks for the unique videos in the chosen language and remembers the choice', async () => {
     const sent: SentOperation[] = [];
-    mount((vars) => (vars.page === 2 ? staffPage([staffRow('z')], false, 2) : staffPage([staffRow('a')], true)), { sent });
+    mount(staffPage(ROWS), { sent });
+    await screen.findByTestId('video-card-a');
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Show more videos' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Hindi' }));
 
-    expect(await within(screen.getByRole('list', { name: 'Videos' })).findByText('Video z')).toBeTruthy();
-    expect(sentNamed(sent, 'StaffLearnings').at(-1)?.variables).toEqual({ portal: 'crm', search: null, page: 2, page_size: 30 });
+    await waitFor(() => expect(sentNamed(sent, 'StaffLearningCards').at(-1)?.variables).toMatchObject({ portal: 'crm', language: 'hi', page: 1 }));
+    expect(localStorage.getItem('learning.language')).toBe('hi');
   });
-});
 
-describe('A console’s training — search and empty', () => {
-  it('says the console has no videos yet', async () => {
+  it('searches the console after the person stops typing, and says so when nothing matches', async () => {
+    const sent: SentOperation[] = [];
+    mount((variables) => (variables.search ? staffPage([]) : staffPage(ROWS)), { sent });
+    await screen.findByTestId('video-card-a');
+
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Search videos' }), { target: { value: 'zzz' } });
+
+    expect(await screen.findByText('No videos match "zzz".')).toBeTruthy();
+    expect(sentNamed(sent, 'StaffLearningCards').at(-1)?.variables).toMatchObject({ search: 'zzz' });
+  });
+
+  it('says so when the console has no videos', async () => {
     mount(staffPage([]));
 
     expect(await screen.findByText('There are no videos for this console yet.')).toBeTruthy();
   });
 
-  it('asks the server once the typing stops, and says when nothing matches', async () => {
+  it('says so when the server refuses the console to this person', async () => {
+    mount(codedError('FORBIDDEN'));
+
+    expect(await screen.findByText("You don't have training in this console.")).toBeTruthy();
+  });
+
+  it('offers a retry when the first page fails, and shows the videos once it works', async () => {
+    let calls = 0;
+    mount(() => {
+      calls += 1;
+      return calls === 1 ? new Error('Network down') : staffPage(ROWS);
+    });
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Try again' }));
+
+    expect(await screen.findByTestId('video-card-a')).toBeTruthy();
+  });
+
+  it('reads every page of a long console, one after another', async () => {
     const sent: SentOperation[] = [];
-    mount((vars) => (vars.search ? staffPage([]) : staffPage([staffRow('a')])), { sent });
-    await screen.findByRole('heading', { level: 2, name: 'Video a' });
+    mount((variables) => (variables.page === 1 ? staffPage([ROWS[0]], true, 1) : staffPage([ROWS[1]], false, 2)), { sent });
 
-    fireEvent.change(screen.getByRole('searchbox', { name: 'Search videos' }), { target: { value: '  refund ' } });
+    expect(await screen.findByTestId('video-card-b')).toBeTruthy();
+    expect(screen.getByTestId('video-card-a')).toBeTruthy();
+    expect(sentNamed(sent, 'StaffLearningCards').map((operation) => operation.variables.page)).toEqual([1, 2]);
+  });
 
-    expect(await screen.findByText('No videos match "refund".')).toBeTruthy();
-    await waitFor(() => expect(sentNamed(sent, 'StaffLearnings').at(-1)?.variables).toMatchObject({ portal: 'crm', search: 'refund', page: 1 }));
-    expect(sentNamed(sent, 'StaffLearnings').filter((operation) => operation.variables.search === '  refund ')).toEqual([]);
+  it('keeps what it has when a later page fails, and reads that page again on retry', async () => {
+    let pageTwoCalls = 0;
+    mount((variables) => {
+      if (variables.page === 1) return staffPage([ROWS[0]], true, 1);
+      pageTwoCalls += 1;
+      return pageTwoCalls === 1 ? new Error('Network down') : staffPage([ROWS[1]], false, 2);
+    });
+
+    expect(await screen.findByText("Some videos didn't load.")).toBeTruthy();
+    expect(screen.getByTestId('video-card-a')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+
+    expect(await screen.findByTestId('video-card-b')).toBeTruthy();
+    await waitFor(() => expect(screen.queryByText("Some videos didn't load.")).toBeNull());
+  });
+});
+
+describe('Portal learning page: compare tab', () => {
+  it('opens the comparison with colleagues from the Compare tab and keeps the tab in the address', async () => {
+    mount(staffPage(ROWS));
+    await screen.findByTestId('video-card-a');
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Compare' }));
+
+    expect(await screen.findByText('Your colleagues have finished 64% on average; you are at 41%.')).toBeTruthy();
+    expect(screen.getByTestId('location').textContent).toBe('/p/crm?selectedtab=compare');
+    expect(screen.queryByTestId('video-card-a')).toBeNull();
+  });
+
+  it('opens straight on the Compare tab from a shared address', async () => {
+    mount(staffPage(ROWS), { route: '/p/crm?selectedtab=compare' });
+
+    expect(await screen.findByTestId('colleagues-panel')).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'Compare' }).getAttribute('aria-selected')).toBe('true');
+  });
+});
+
+describe('Portal learning page: a console without a label', () => {
+  it('names it from its key', async () => {
+    renderScreen(
+      <PortalLearningPage portal="legal" />,
+      { StaffLearningPortals: portalsAnswer([]), StaffLearningCards: STAY_PENDING },
+      '/p/legal',
+    );
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'legal training' })).toBeTruthy();
+  });
+});
+
+describe('Portal learning page: Add upload defaults', () => {
+  it('files a new upload under the console the page shows, with no playlist', async () => {
+    renderScreen(
+      withUploadProbe(<PortalLearningPage portal="crm" />),
+      { StaffLearningPortals: PORTALS, StaffLearningCards: staffPage(ROWS), LearningColleagues: colleaguesAnswer() },
+      '/p/crm',
+    );
+
+    await waitFor(() => expect(screen.getByTestId('upload-defaults').textContent).toBe('{"portal":"crm"}'));
   });
 });

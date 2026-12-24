@@ -1,0 +1,17 @@
+Email a lead from the CRM
+
+The Email button on a lead opens a compose window: the sending provider, the To address with its deliverability check, Template, Simple Text and Rich Text modes, subject and message. The email is checked, written and then cancelled; nothing is sent.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:23 Who uses it
+0:28 What you can do
+1:24 Do it with MCP
+1:43 Outro
+
+MCP tools: crm_crm_email_templates (read-only), crm_email_venue_lead_contact (writes), crm_crm_email_statuses (read-only)
+Sample prompt: "Email this lead the intro template."
+
+#Duncit #CRM #email #compose #templates #emailverification #MCP

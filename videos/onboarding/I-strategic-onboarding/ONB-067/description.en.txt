@@ -1,0 +1,17 @@
+Strategic Onboarding: anchors and tabs
+
+Strategic Onboarding shows who Duncit already has near a host, a venue or a community. It uses only the CRM, the onboarded partners and Google Maps.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:18 Why it exists
+0:26 What it is used for
+0:32 What you can do
+1:10 Do it with MCP
+1:24 Outro
+
+MCP tools: strategic_list_anchors (read-only), onboarding_strategic_nearby_anchors_table (read-only)
+Sample prompt: "List my host anchors whose nearby status is Never."
+
+#Duncit #Onboarding #StrategicOnboarding #anchors #nearby #tabs

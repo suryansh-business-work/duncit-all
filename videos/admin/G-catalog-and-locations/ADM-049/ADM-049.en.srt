@@ -1,0 +1,90 @@
+1
+00:00:05,844 --> 00:00:09,031
+Press Edit on a category to open its
+dialog.
+
+2
+00:00:09,706 --> 00:00:13,069
+The first sections are General and Icon
+and look.
+
+3
+00:00:13,835 --> 00:00:14,735
+Why?
+
+4
+00:00:15,210 --> 00:00:20,123
+The name, the order and the look decide
+how the category appears to members.
+
+5
+00:00:20,927 --> 00:00:22,927
+Catalog admins use it.
+
+6
+00:00:23,690 --> 00:00:28,433
+General holds the name,
+the sort order, the status Active or not,
+
+7
+00:00:28,453 --> 00:00:30,140
+and a short description.
+
+8
+00:00:30,936 --> 00:00:34,899
+In Icon and look, pick a Material icon,
+or an image.
+
+9
+00:00:35,561 --> 00:00:40,099
+An image can have a dark mode version for
+dark mode and the selected tab.
+
+10
+00:00:40,904 --> 00:00:44,971
+The colour contrast check tells you how
+well each image stands out,
+
+11
+00:00:44,991 --> 00:00:47,929
+against every colour theme members can
+pick.
+
+12
+00:00:48,604 --> 00:00:51,229
+An icon needs at least three to one.
+
+13
+00:00:51,891 --> 00:00:56,121
+Below it, Icon layout sets the width and
+height next to the name,
+
+14
+00:00:56,141 --> 00:00:58,867
+for mWeb and the native app separately.
+
+15
+00:00:59,661 --> 00:01:00,886
+Do it with MCP.
+
+16
+00:01:01,136 --> 00:01:05,411
+Ask the assistant to rename a sub-category
+and set its sort order.
+
+17
+00:01:06,074 --> 00:01:11,216
+It reads pods categories to find it,
+then runs pods update category with a
+
+18
+00:01:11,236 --> 00:01:12,136
+reason.
+
+19
+00:01:12,636 --> 00:01:14,911
+Only the fields you name are changed.
+
+20
+00:01:16,725 --> 00:01:18,163
+Thanks for watching.

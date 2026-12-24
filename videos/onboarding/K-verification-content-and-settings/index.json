@@ -1,0 +1,2290 @@
+{
+ "portal": "onboarding",
+ "playlist": {
+  "letter": "K",
+  "name": "Verification, content and settings"
+ },
+ "videos": [
+  {
+   "id": "ONB-082",
+   "playlist": "K",
+   "order": 1,
+   "path": "K-verification-content-and-settings/ONB-082",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Verification logs",
+    "hi": "वेरिफिकेशन लॉग"
+   },
+   "duration_seconds": {
+    "en": 79.43,
+    "hi": 82.43
+   },
+   "summary": {
+    "en": "Verification Logs is the shared trail of every vendor check, every one rupee bank check, every admin review and every settings change, newest first.",
+    "hi": "Verification Logs हर vendor check, हर एक रुपये के bank check, हर admin review और हर settings बदलाव का साझा record है, सबसे नया पहले।"
+   },
+   "tags": [
+    "Onboarding",
+    "Verification",
+    "logs",
+    "KYC",
+    "bank check"
+   ],
+   "mcp_tools": [
+    {
+     "name": "users_verification_logs_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.51,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.68,
+      "time": "0:25",
+      "title": "What it is used for"
+     },
+     {
+      "start": 29.22,
+      "time": "0:29",
+      "title": "What you can do"
+     },
+     {
+      "start": 57.43,
+      "time": "0:57",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 74.54,
+      "time": "1:14",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.06,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.14,
+      "time": "0:27",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 30.66,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 59.07,
+      "time": "0:59",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 77.54,
+      "time": "1:17",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The shared verification trail",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: see passed, failed and attempted checks",
+      "start": 16.8,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 26,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Columns and the empty state",
+      "start": 29.5,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Filters",
+      "start": 48.2,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: users_verification_logs_table",
+      "start": 57.7,
+      "time": "0:57",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The shared verification trail",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: see passed, failed and attempted checks",
+      "start": 16.4,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 27.4,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Columns and the empty state",
+      "start": 31,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Filters",
+      "start": 48.9,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: users_verification_logs_table",
+      "start": 59.4,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-083",
+   "playlist": "K",
+   "order": 2,
+   "path": "K-verification-content-and-settings/ONB-083",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Verification settings: KYC vendor and daily caps",
+    "hi": "वेरिफिकेशन सेटिंग: KYC वेंडर और डेली कैप"
+   },
+   "duration_seconds": {
+    "en": 82.2,
+    "hi": 86.33
+   },
+   "summary": {
+    "en": "Verification Settings holds one choice and two numbers: which vendor checks PAN and Aadhaar, and how many checks one person may start in a day.",
+    "hi": "Verification Settings में एक चुनाव और दो नंबर हैं: PAN और Aadhaar कौन सा vendor जाँचेगा, और एक व्यक्ति दिन में कितने checks शुरू कर सकता है।"
+   },
+   "tags": [
+    "Onboarding",
+    "Verification",
+    "settings",
+    "KYC vendor",
+    "daily limits"
+   ],
+   "mcp_tools": [
+    {
+     "name": "users_verification_settings",
+     "mode": "R"
+    },
+    {
+     "name": "users_update_verification_settings",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.19,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.44,
+      "time": "0:23",
+      "title": "What it is used for"
+     },
+     {
+      "start": 27.76,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 62,
+      "time": "1:02",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 77.3,
+      "time": "1:17",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.89,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.44,
+      "time": "0:25",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 29.8,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 66.31,
+      "time": "1:06",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 81.43,
+      "time": "1:21",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The KYC vendor and the daily limits",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: cost and abuse control",
+      "start": 15.5,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.7,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "The vendor radio list",
+      "start": 28.1,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "The daily caps",
+      "start": 50.2,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: users_verification_settings, users_update_verification_settings",
+      "start": 62.3,
+      "time": "1:02",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The KYC vendor and the daily limits",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: cost and abuse control",
+      "start": 16.2,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 25.7,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "The vendor radio list",
+      "start": 30.1,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "The daily caps",
+      "start": 52.3,
+      "time": "0:52",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: users_verification_settings, users_update_verification_settings",
+      "start": 66.6,
+      "time": "1:06",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-084",
+   "playlist": "K",
+   "order": 3,
+   "path": "K-verification-content-and-settings/ONB-084",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Onboarding questions table",
+    "hi": "ऑनबोर्डिंग प्रश्न टेबल"
+   },
+   "duration_seconds": {
+    "en": 75,
+    "hi": 76.2
+   },
+   "summary": {
+    "en": "Onboarding Questions is the table of what venues, hosts, club admins, brands and freelancers ask before they join, and what Duncit answers.",
+    "hi": "Onboarding Questions वह table है जिसमें venues, hosts, club admins, brands और freelancers के जुड़ने से पहले के सवाल और Duncit के जवाब हैं।"
+   },
+   "tags": [
+    "Onboarding",
+    "Onboarding Questions",
+    "table",
+    "search"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_onboarding_questions_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.79,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.47,
+      "time": "0:23",
+      "title": "What it is used for"
+     },
+     {
+      "start": 26.97,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 56.19,
+      "time": "0:56",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 70.11,
+      "time": "1:10",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.09,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.77,
+      "time": "0:24",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 28.11,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 57.19,
+      "time": "0:57",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 71.31,
+      "time": "1:11",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The onboarding questions table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: the same answer every time",
+      "start": 16.1,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.8,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Question, audience, sort order and status",
+      "start": 27.3,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search and the row actions",
+      "start": 42.7,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_onboarding_questions_table",
+      "start": 56.5,
+      "time": "0:56",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The onboarding questions table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: the same answer every time",
+      "start": 16.4,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 25.1,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Question, audience, sort order and status",
+      "start": 28.4,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search and the row actions",
+      "start": 42.4,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_onboarding_questions_table",
+      "start": 57.5,
+      "time": "0:57",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-085",
+   "playlist": "K",
+   "order": 4,
+   "path": "K-verification-content-and-settings/ONB-085",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Adding and editing an onboarding question",
+    "hi": "ऑनबोर्डिंग प्रश्न जोड़ना और एडिट करना"
+   },
+   "duration_seconds": {
+    "en": 102.4,
+    "hi": 102.33
+   },
+   "summary": {
+    "en": "New question opens a dialog to add a question and its answer. The same dialog edits one that already exists.",
+    "hi": "New question एक dialog खोलता है जिसमें सवाल और उसका जवाब जोड़ा जाता है। वही dialog मौजूदा सवाल को edit भी करता है।"
+   },
+   "tags": [
+    "Onboarding",
+    "Onboarding Questions",
+    "form",
+    "create",
+    "edit",
+    "delete"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_create_onboarding_question",
+     "mode": "W"
+    },
+    {
+     "name": "onboarding_update_onboarding_question",
+     "mode": "W"
+    },
+    {
+     "name": "onboarding_delete_onboarding_question",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.71,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.94,
+      "time": "0:20",
+      "title": "What it is used for"
+     },
+     {
+      "start": 23.39,
+      "time": "0:23",
+      "title": "What you can do"
+     },
+     {
+      "start": 77.71,
+      "time": "1:17",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 97.52,
+      "time": "1:37",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.46,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.7,
+      "time": "0:22",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 25.14,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 78.27,
+      "time": "1:18",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 97.45,
+      "time": "1:37",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The new question dialog",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: good answers cut repeat questions",
+      "start": 15,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 21.2,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Kind, question, answer and tags",
+      "start": 23.7,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Save, edit and delete",
+      "start": 45.7,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_create_onboarding_question, onboarding_update_onboarding_question, onboarding_delete_onboarding_question",
+      "start": 78,
+      "time": "1:18",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The new question dialog",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: good answers cut repeat questions",
+      "start": 15.8,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Kind, question, answer and tags",
+      "start": 25.4,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Save, edit and delete",
+      "start": 47.6,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_create_onboarding_question, onboarding_update_onboarding_question, onboarding_delete_onboarding_question",
+      "start": 78.6,
+      "time": "1:18",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-086",
+   "playlist": "K",
+   "order": 5,
+   "path": "K-verification-content-and-settings/ONB-086",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "The onboarding Ask bot",
+    "hi": "ऑनबोर्डिंग Ask बॉट"
+   },
+   "duration_seconds": {
+    "en": 81.03,
+    "hi": 83.1
+   },
+   "summary": {
+    "en": "The Onboarding AI panel sits next to the table. It answers from the onboarding questions, so staff do not search by hand.",
+    "hi": "Onboarding AI panel table के बगल में है। यह onboarding questions से जवाब देता है, इसलिए staff को हाथ से खोजना नहीं पड़ता।"
+   },
+   "tags": [
+    "Onboarding",
+    "Onboarding Questions",
+    "Ask bot",
+    "AI"
+   ],
+   "mcp_tools": [
+    {
+     "name": "ai_ask_bot_chat",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.35,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.24,
+      "time": "0:22",
+      "title": "What it is used for"
+     },
+     {
+      "start": 28.32,
+      "time": "0:28",
+      "title": "What you can do"
+     },
+     {
+      "start": 60.93,
+      "time": "1:00",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 76.13,
+      "time": "1:16",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.72,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.58,
+      "time": "0:22",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 28.94,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 62.48,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 78.19,
+      "time": "1:18",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The Onboarding AI panel",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: an instant approved answer",
+      "start": 15.7,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 22.5,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Ask a question and read the answer",
+      "start": 28.6,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Questions not covered, Start over",
+      "start": 47.8,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: ai_ask_bot_chat",
+      "start": 61.2,
+      "time": "1:01",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The Onboarding AI panel",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: an instant approved answer",
+      "start": 16,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 22.9,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Ask a question and read the answer",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Questions not covered, Start over",
+      "start": 48.2,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: ai_ask_bot_chat",
+      "start": 62.8,
+      "time": "1:02",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-087",
+   "playlist": "K",
+   "order": 6,
+   "path": "K-verification-content-and-settings/ONB-087",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Earn with Duncit card images",
+    "hi": "Earn with Duncit कार्ड इमेज"
+   },
+   "duration_seconds": {
+    "en": 66.9,
+    "hi": 69.93
+   },
+   "summary": {
+    "en": "Earn with Duncit holds one featured image for each card: Host, Venue, E-Commerce Brand, Club Admin and Freelancer.",
+    "hi": "Earn with Duncit में हर card के लिए एक featured image है: Host, Venue, E-Commerce Brand, Club Admin और Freelancer।"
+   },
+   "tags": [
+    "Onboarding",
+    "Earn with Duncit",
+    "images",
+    "Pexels"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_onboarding_intro",
+     "mode": "R"
+    },
+    {
+     "name": "onboarding_update_onboarding_intro",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.88,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.71,
+      "time": "0:22",
+      "title": "What it is used for"
+     },
+     {
+      "start": 25.61,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 46.58,
+      "time": "0:46",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 62.01,
+      "time": "1:02",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.51,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.39,
+      "time": "0:22",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 25.34,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 48.16,
+      "time": "0:48",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 65.02,
+      "time": "1:05",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "One featured image for each card",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: staff can change the pictures",
+      "start": 15.2,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Pick an image for a card",
+      "start": 25.9,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Clear to the default, and Save",
+      "start": 36.8,
+      "time": "0:36",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_onboarding_intro, onboarding_update_onboarding_intro",
+      "start": 46.9,
+      "time": "0:46",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "One featured image for each card",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: staff can change the pictures",
+      "start": 14.8,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 22.7,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Pick an image for a card",
+      "start": 25.6,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Clear to the default, and Save",
+      "start": 36,
+      "time": "0:36",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_onboarding_intro, onboarding_update_onboarding_intro",
+      "start": 48.5,
+      "time": "0:48",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-088",
+   "playlist": "K",
+   "order": 7,
+   "path": "K-verification-content-and-settings/ONB-088",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Settings: intro text per role and website",
+    "hi": "सेटिंग: रोल-वार इंट्रो टेक्स्ट और वेबसाइट"
+   },
+   "duration_seconds": {
+    "en": 81.23,
+    "hi": 85.87
+   },
+   "summary": {
+    "en": "Settings holds the rich-text intro shown first on each onboarding flow: Host, Venue, Product and Club Admin. It also holds the website address.",
+    "hi": "Settings में rich-text intro है जो हर onboarding flow में सबसे पहले दिखता है: Host, Venue, Product और Club Admin। इसमें website का address भी है।"
+   },
+   "tags": [
+    "Onboarding",
+    "Settings",
+    "intro text",
+    "rich text",
+    "website"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_onboarding_intro",
+     "mode": "R"
+    },
+    {
+     "name": "onboarding_update_onboarding_intro",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.37,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.78,
+      "time": "0:26",
+      "title": "What it is used for"
+     },
+     {
+      "start": 29.25,
+      "time": "0:29",
+      "title": "What you can do"
+     },
+     {
+      "start": 62.56,
+      "time": "1:02",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 76.35,
+      "time": "1:16",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.65,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.03,
+      "time": "0:28",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 30.47,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 65.63,
+      "time": "1:05",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 80.96,
+      "time": "1:20",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The intro text per role and the website",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: explain the journey",
+      "start": 17.7,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 27.1,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Editors and Improve with AI",
+      "start": 29.5,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "The website address and Save",
+      "start": 47.8,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_onboarding_intro, onboarding_update_onboarding_intro",
+      "start": 62.9,
+      "time": "1:02",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The intro text per role and the website",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: explain the journey",
+      "start": 17.9,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Editors and Improve with AI",
+      "start": 30.8,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "The website address and Save",
+      "start": 49.4,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_onboarding_intro, onboarding_update_onboarding_intro",
+      "start": 65.9,
+      "time": "1:05",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "The shared verification trail",
+   "language": "en",
+   "video": "ONB-082",
+   "title": "Verification logs",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Why: see passed, failed and attempted checks",
+   "language": "en",
+   "video": "ONB-082",
+   "title": "Verification logs",
+   "start": 16.8,
+   "time": "0:16",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-082",
+   "title": "Verification logs",
+   "start": 26,
+   "time": "0:25",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Columns and the empty state",
+   "language": "en",
+   "video": "ONB-082",
+   "title": "Verification logs",
+   "start": 29.5,
+   "time": "0:29",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Filters",
+   "language": "en",
+   "video": "ONB-082",
+   "title": "Verification logs",
+   "start": 48.2,
+   "time": "0:48",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "MCP: users_verification_logs_table",
+   "language": "en",
+   "video": "ONB-082",
+   "title": "Verification logs",
+   "start": 57.7,
+   "time": "0:57",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "The shared verification trail",
+   "language": "hi",
+   "video": "ONB-082",
+   "title": "वेरिफिकेशन लॉग",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Why: see passed, failed and attempted checks",
+   "language": "hi",
+   "video": "ONB-082",
+   "title": "वेरिफिकेशन लॉग",
+   "start": 16.4,
+   "time": "0:16",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-082",
+   "title": "वेरिफिकेशन लॉग",
+   "start": 27.4,
+   "time": "0:27",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Columns and the empty state",
+   "language": "hi",
+   "video": "ONB-082",
+   "title": "वेरिफिकेशन लॉग",
+   "start": 31,
+   "time": "0:30",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Filters",
+   "language": "hi",
+   "video": "ONB-082",
+   "title": "वेरिफिकेशन लॉग",
+   "start": 48.9,
+   "time": "0:48",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "MCP: users_verification_logs_table",
+   "language": "hi",
+   "video": "ONB-082",
+   "title": "वेरिफिकेशन लॉग",
+   "start": 59.4,
+   "time": "0:59",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "The KYC vendor and the daily limits",
+   "language": "en",
+   "video": "ONB-083",
+   "title": "Verification settings: KYC vendor and daily caps",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Why: cost and abuse control",
+   "language": "en",
+   "video": "ONB-083",
+   "title": "Verification settings: KYC vendor and daily caps",
+   "start": 15.5,
+   "time": "0:15",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-083",
+   "title": "Verification settings: KYC vendor and daily caps",
+   "start": 23.7,
+   "time": "0:23",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "The vendor radio list",
+   "language": "en",
+   "video": "ONB-083",
+   "title": "Verification settings: KYC vendor and daily caps",
+   "start": 28.1,
+   "time": "0:28",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "The daily caps",
+   "language": "en",
+   "video": "ONB-083",
+   "title": "Verification settings: KYC vendor and daily caps",
+   "start": 50.2,
+   "time": "0:50",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "MCP: users_verification_settings, users_update_verification_settings",
+   "language": "en",
+   "video": "ONB-083",
+   "title": "Verification settings: KYC vendor and daily caps",
+   "start": 62.3,
+   "time": "1:02",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "The KYC vendor and the daily limits",
+   "language": "hi",
+   "video": "ONB-083",
+   "title": "वेरिफिकेशन सेटिंग: KYC वेंडर और डेली कैप",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Why: cost and abuse control",
+   "language": "hi",
+   "video": "ONB-083",
+   "title": "वेरिफिकेशन सेटिंग: KYC वेंडर और डेली कैप",
+   "start": 16.2,
+   "time": "0:16",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-083",
+   "title": "वेरिफिकेशन सेटिंग: KYC वेंडर और डेली कैप",
+   "start": 25.7,
+   "time": "0:25",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "The vendor radio list",
+   "language": "hi",
+   "video": "ONB-083",
+   "title": "वेरिफिकेशन सेटिंग: KYC वेंडर और डेली कैप",
+   "start": 30.1,
+   "time": "0:30",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "The daily caps",
+   "language": "hi",
+   "video": "ONB-083",
+   "title": "वेरिफिकेशन सेटिंग: KYC वेंडर और डेली कैप",
+   "start": 52.3,
+   "time": "0:52",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "MCP: users_verification_settings, users_update_verification_settings",
+   "language": "hi",
+   "video": "ONB-083",
+   "title": "वेरिफिकेशन सेटिंग: KYC वेंडर और डेली कैप",
+   "start": 66.6,
+   "time": "1:06",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "The onboarding questions table",
+   "language": "en",
+   "video": "ONB-084",
+   "title": "Onboarding questions table",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Why: the same answer every time",
+   "language": "en",
+   "video": "ONB-084",
+   "title": "Onboarding questions table",
+   "start": 16.1,
+   "time": "0:16",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-084",
+   "title": "Onboarding questions table",
+   "start": 23.8,
+   "time": "0:23",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Question, audience, sort order and status",
+   "language": "en",
+   "video": "ONB-084",
+   "title": "Onboarding questions table",
+   "start": 27.3,
+   "time": "0:27",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Search and the row actions",
+   "language": "en",
+   "video": "ONB-084",
+   "title": "Onboarding questions table",
+   "start": 42.7,
+   "time": "0:42",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "MCP: onboarding_onboarding_questions_table",
+   "language": "en",
+   "video": "ONB-084",
+   "title": "Onboarding questions table",
+   "start": 56.5,
+   "time": "0:56",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "The onboarding questions table",
+   "language": "hi",
+   "video": "ONB-084",
+   "title": "ऑनबोर्डिंग प्रश्न टेबल",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Why: the same answer every time",
+   "language": "hi",
+   "video": "ONB-084",
+   "title": "ऑनबोर्डिंग प्रश्न टेबल",
+   "start": 16.4,
+   "time": "0:16",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-084",
+   "title": "ऑनबोर्डिंग प्रश्न टेबल",
+   "start": 25.1,
+   "time": "0:25",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Question, audience, sort order and status",
+   "language": "hi",
+   "video": "ONB-084",
+   "title": "ऑनबोर्डिंग प्रश्न टेबल",
+   "start": 28.4,
+   "time": "0:28",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Search and the row actions",
+   "language": "hi",
+   "video": "ONB-084",
+   "title": "ऑनबोर्डिंग प्रश्न टेबल",
+   "start": 42.4,
+   "time": "0:42",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "MCP: onboarding_onboarding_questions_table",
+   "language": "hi",
+   "video": "ONB-084",
+   "title": "ऑनबोर्डिंग प्रश्न टेबल",
+   "start": 57.5,
+   "time": "0:57",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "The new question dialog",
+   "language": "en",
+   "video": "ONB-085",
+   "title": "Adding and editing an onboarding question",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Why: good answers cut repeat questions",
+   "language": "en",
+   "video": "ONB-085",
+   "title": "Adding and editing an onboarding question",
+   "start": 15,
+   "time": "0:15",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-085",
+   "title": "Adding and editing an onboarding question",
+   "start": 21.2,
+   "time": "0:21",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Kind, question, answer and tags",
+   "language": "en",
+   "video": "ONB-085",
+   "title": "Adding and editing an onboarding question",
+   "start": 23.7,
+   "time": "0:23",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Save, edit and delete",
+   "language": "en",
+   "video": "ONB-085",
+   "title": "Adding and editing an onboarding question",
+   "start": 45.7,
+   "time": "0:45",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "MCP: onboarding_create_onboarding_question, onboarding_update_onboarding_question, onboarding_delete_onboarding_question",
+   "language": "en",
+   "video": "ONB-085",
+   "title": "Adding and editing an onboarding question",
+   "start": 78,
+   "time": "1:18",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "The new question dialog",
+   "language": "hi",
+   "video": "ONB-085",
+   "title": "ऑनबोर्डिंग प्रश्न जोड़ना और एडिट करना",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Why: good answers cut repeat questions",
+   "language": "hi",
+   "video": "ONB-085",
+   "title": "ऑनबोर्डिंग प्रश्न जोड़ना और एडिट करना",
+   "start": 15.8,
+   "time": "0:15",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-085",
+   "title": "ऑनबोर्डिंग प्रश्न जोड़ना और एडिट करना",
+   "start": 23,
+   "time": "0:22",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Kind, question, answer and tags",
+   "language": "hi",
+   "video": "ONB-085",
+   "title": "ऑनबोर्डिंग प्रश्न जोड़ना और एडिट करना",
+   "start": 25.4,
+   "time": "0:25",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Save, edit and delete",
+   "language": "hi",
+   "video": "ONB-085",
+   "title": "ऑनबोर्डिंग प्रश्न जोड़ना और एडिट करना",
+   "start": 47.6,
+   "time": "0:47",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "MCP: onboarding_create_onboarding_question, onboarding_update_onboarding_question, onboarding_delete_onboarding_question",
+   "language": "hi",
+   "video": "ONB-085",
+   "title": "ऑनबोर्डिंग प्रश्न जोड़ना और एडिट करना",
+   "start": 78.6,
+   "time": "1:18",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "The Onboarding AI panel",
+   "language": "en",
+   "video": "ONB-086",
+   "title": "The onboarding Ask bot",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Why: an instant approved answer",
+   "language": "en",
+   "video": "ONB-086",
+   "title": "The onboarding Ask bot",
+   "start": 15.7,
+   "time": "0:15",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-086",
+   "title": "The onboarding Ask bot",
+   "start": 22.5,
+   "time": "0:22",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Ask a question and read the answer",
+   "language": "en",
+   "video": "ONB-086",
+   "title": "The onboarding Ask bot",
+   "start": 28.6,
+   "time": "0:28",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Questions not covered, Start over",
+   "language": "en",
+   "video": "ONB-086",
+   "title": "The onboarding Ask bot",
+   "start": 47.8,
+   "time": "0:47",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "MCP: ai_ask_bot_chat",
+   "language": "en",
+   "video": "ONB-086",
+   "title": "The onboarding Ask bot",
+   "start": 61.2,
+   "time": "1:01",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "The Onboarding AI panel",
+   "language": "hi",
+   "video": "ONB-086",
+   "title": "ऑनबोर्डिंग Ask बॉट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Why: an instant approved answer",
+   "language": "hi",
+   "video": "ONB-086",
+   "title": "ऑनबोर्डिंग Ask बॉट",
+   "start": 16,
+   "time": "0:16",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-086",
+   "title": "ऑनबोर्डिंग Ask बॉट",
+   "start": 22.9,
+   "time": "0:22",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Ask a question and read the answer",
+   "language": "hi",
+   "video": "ONB-086",
+   "title": "ऑनबोर्डिंग Ask बॉट",
+   "start": 29.2,
+   "time": "0:29",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Questions not covered, Start over",
+   "language": "hi",
+   "video": "ONB-086",
+   "title": "ऑनबोर्डिंग Ask बॉट",
+   "start": 48.2,
+   "time": "0:48",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "MCP: ai_ask_bot_chat",
+   "language": "hi",
+   "video": "ONB-086",
+   "title": "ऑनबोर्डिंग Ask बॉट",
+   "start": 62.8,
+   "time": "1:02",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "One featured image for each card",
+   "language": "en",
+   "video": "ONB-087",
+   "title": "Earn with Duncit card images",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Why: staff can change the pictures",
+   "language": "en",
+   "video": "ONB-087",
+   "title": "Earn with Duncit card images",
+   "start": 15.2,
+   "time": "0:15",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-087",
+   "title": "Earn with Duncit card images",
+   "start": 23,
+   "time": "0:23",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Pick an image for a card",
+   "language": "en",
+   "video": "ONB-087",
+   "title": "Earn with Duncit card images",
+   "start": 25.9,
+   "time": "0:25",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Clear to the default, and Save",
+   "language": "en",
+   "video": "ONB-087",
+   "title": "Earn with Duncit card images",
+   "start": 36.8,
+   "time": "0:36",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "MCP: onboarding_onboarding_intro, onboarding_update_onboarding_intro",
+   "language": "en",
+   "video": "ONB-087",
+   "title": "Earn with Duncit card images",
+   "start": 46.9,
+   "time": "0:46",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "One featured image for each card",
+   "language": "hi",
+   "video": "ONB-087",
+   "title": "Earn with Duncit कार्ड इमेज",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Why: staff can change the pictures",
+   "language": "hi",
+   "video": "ONB-087",
+   "title": "Earn with Duncit कार्ड इमेज",
+   "start": 14.8,
+   "time": "0:14",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-087",
+   "title": "Earn with Duncit कार्ड इमेज",
+   "start": 22.7,
+   "time": "0:22",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Pick an image for a card",
+   "language": "hi",
+   "video": "ONB-087",
+   "title": "Earn with Duncit कार्ड इमेज",
+   "start": 25.6,
+   "time": "0:25",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Clear to the default, and Save",
+   "language": "hi",
+   "video": "ONB-087",
+   "title": "Earn with Duncit कार्ड इमेज",
+   "start": 36,
+   "time": "0:36",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "MCP: onboarding_onboarding_intro, onboarding_update_onboarding_intro",
+   "language": "hi",
+   "video": "ONB-087",
+   "title": "Earn with Duncit कार्ड इमेज",
+   "start": 48.5,
+   "time": "0:48",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "The intro text per role and the website",
+   "language": "en",
+   "video": "ONB-088",
+   "title": "Settings: intro text per role and website",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Why: explain the journey",
+   "language": "en",
+   "video": "ONB-088",
+   "title": "Settings: intro text per role and website",
+   "start": 17.7,
+   "time": "0:17",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-088",
+   "title": "Settings: intro text per role and website",
+   "start": 27.1,
+   "time": "0:27",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Editors and Improve with AI",
+   "language": "en",
+   "video": "ONB-088",
+   "title": "Settings: intro text per role and website",
+   "start": 29.5,
+   "time": "0:29",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "The website address and Save",
+   "language": "en",
+   "video": "ONB-088",
+   "title": "Settings: intro text per role and website",
+   "start": 47.8,
+   "time": "0:47",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "MCP: onboarding_onboarding_intro, onboarding_update_onboarding_intro",
+   "language": "en",
+   "video": "ONB-088",
+   "title": "Settings: intro text per role and website",
+   "start": 62.9,
+   "time": "1:02",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "The intro text per role and the website",
+   "language": "hi",
+   "video": "ONB-088",
+   "title": "सेटिंग: रोल-वार इंट्रो टेक्स्ट और वेबसाइट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Why: explain the journey",
+   "language": "hi",
+   "video": "ONB-088",
+   "title": "सेटिंग: रोल-वार इंट्रो टेक्स्ट और वेबसाइट",
+   "start": 17.9,
+   "time": "0:17",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-088",
+   "title": "सेटिंग: रोल-वार इंट्रो टेक्स्ट और वेबसाइट",
+   "start": 28.3,
+   "time": "0:28",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "Editors and Improve with AI",
+   "language": "hi",
+   "video": "ONB-088",
+   "title": "सेटिंग: रोल-वार इंट्रो टेक्स्ट और वेबसाइट",
+   "start": 30.8,
+   "time": "0:30",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "The website address and Save",
+   "language": "hi",
+   "video": "ONB-088",
+   "title": "सेटिंग: रोल-वार इंट्रो टेक्स्ट और वेबसाइट",
+   "start": 49.4,
+   "time": "0:49",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  },
+  {
+   "topic": "MCP: onboarding_onboarding_intro, onboarding_update_onboarding_intro",
+   "language": "hi",
+   "video": "ONB-088",
+   "title": "सेटिंग: रोल-वार इंट्रो टेक्स्ट और वेबसाइट",
+   "start": 65.9,
+   "time": "1:05",
+   "playlist": "K",
+   "playlist_name": "Verification, content and settings"
+  }
+ ]
+}

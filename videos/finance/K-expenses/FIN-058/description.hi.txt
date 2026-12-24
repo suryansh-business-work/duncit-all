@@ -1,0 +1,17 @@
+Expense Settings: हर लिस्ट के विकल्प
+
+Expense Settings में वे सभी dropdown हैं जो expense स्क्रीन दिखाती हैं: Expense Related From, Expense Categories, Payment Methods और Compensation Methods। कोई विकल्प जोड़ना, बदलना, क्रम बदलना या बंद करना हर जगह बदल जाता है, बिना रिलीज़ के। इस वीडियो में चारों टैब और विकल्प टेबल समझाई गई है। कुछ बदला नहीं गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:25 कौन इस्तेमाल करता है
+0:30 आप क्या कर सकते हैं
+1:23 MCP से कैसे करें
+1:45 समापन
+
+MCP tools: finance_expense_options (सिर्फ़ पढ़ना), finance_expense_options_table (सिर्फ़ पढ़ना), finance_create_expense_option (बदलाव), finance_delete_expense_option (बदलाव)
+सैंपल प्रॉम्प्ट: "List the expense categories and which are disabled."
+
+#Duncit #Finance #expensesettings #categories #options #MCP

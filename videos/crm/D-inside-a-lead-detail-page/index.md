@@ -1,9 +1,10 @@
 # CRM playlist D: Inside a lead (detail page)
 
-13 of 18 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+18 of 18 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
+| CRM-036 | Survey: share a public link, revoke and delete | सर्वे: पब्लिक लिंक शेयर, रद्द और डिलीट | 1:29 | 1:31 | Share, revoke and delete a lead survey link, with MCP tools. |
 | CRM-028 | Lead detail page: hero, tiles and tabs | लीड डिटेल पेज: हीरो, टाइल और टैब | 1:19 | 1:21 | Hero card, stat tiles and the tab bar of a lead page, with MCP tools to read a lead. |
 | CRM-029 | Changing a lead stage safely | लीड स्टेज सुरक्षित तरीके से बदलना | 1:08 | 1:10 | How the Change stage menu works and the forward-only rule, with MCP tools to read and set a stage. |
 | CRM-030 | Overview, Commercial and Plans tabs | ओवरव्यू, कमर्शियल और प्लान्स टैब | 1:11 | 1:10 | Commercial terms of a venue lead, read before a call, with MCP tools to read the lead. |
@@ -17,11 +18,20 @@
 | CRM-039 | Reminders tab on a lead | लीड का रिमाइंडर टैब | 0:59 | 1:02 | How reminders work on a lead, with MCP tools. |
 | CRM-040 | Manual logs with @mentions | @मेंशन के साथ मैन्युअल लॉग | 1:12 | 1:15 | How manual logs work on a lead, with MCP tools. |
 | CRM-041 | Campaigns tab | कैंपेन टैब | 0:59 | 1:01 | Reading the campaign history of a lead, with MCP tools. |
+| CRM-042 | Social chats tab | सोशल चैट टैब | 1:03 | 1:05 | Reading social chats of a lead, with MCP tools. |
+| CRM-043 | Linked hosts and Custom fields tabs | लिंक्ड होस्ट और कस्टम फील्ड टैब | 1:06 | 1:08 | Linked hosts and custom fields of a lead, with MCP tools. |
+| CRM-044 | Nearby tab on a lead | लीड पर नियरबाय टैब | 1:07 | 1:11 | Finding who Duncit already has near a lead, with MCP tools. |
+| CRM-045 | Strategic Network tab | स्ट्रैटेजिक नेटवर्क टैब | 1:10 | 1:14 | Reading the strategic network of a lead, with MCP tools. |
 
 ## What is covered where
 
 | Feature or topic | Video | At |
 |---|---|---|
+| Generate link | CRM-036 | 0:22 |
+| The public page | CRM-036 | 0:33 |
+| Revoke a link | CRM-036 | 0:45 |
+| Delete an entry | CRM-036 | 0:57 |
+| MCP: survey links | CRM-036 | 1:11 |
 | Lead page: hero and tiles | CRM-028 | 0:05 |
 | The tab bar | CRM-028 | 0:34 |
 | Tabs follow the address | CRM-028 | 0:48 |
@@ -74,8 +84,59 @@
 | Summary figures | CRM-041 | 0:22 |
 | Open a campaign | CRM-041 | 0:33 |
 | MCP: lead campaigns | CRM-041 | 0:41 |
+| Social chats tab | CRM-042 | 0:05 |
+| How a chat is matched | CRM-042 | 0:24 |
+| Communications tab | CRM-042 | 0:36 |
+| MCP: social chats | CRM-042 | 0:44 |
+| Linked hosts | CRM-043 | 0:05 |
+| Linked hosts tab | CRM-043 | 0:27 |
+| Custom fields tab | CRM-043 | 0:37 |
+| MCP: custom fields | CRM-043 | 0:49 |
+| Nearby tab | CRM-044 | 0:05 |
+| Pick an address and radius | CRM-044 | 0:29 |
+| Shortlists and PDF | CRM-044 | 0:38 |
+| MCP: nearby partners | CRM-044 | 0:46 |
+| Strategic Network tab | CRM-045 | 0:05 |
+| Not researched yet | CRM-045 | 0:25 |
+| Location and Open in Strategic Onboarding | CRM-045 | 0:37 |
+| MCP: connections with evidence | CRM-045 | 0:47 |
 
 ## Videos
+
+### CRM-036: Survey: share a public link, revoke and delete
+
+Hindi title: सर्वे: पब्लिक लिंक शेयर, रद्द और डिलीट
+
+Length: EN 1:29, HI 1:31. Tags: CRM, Survey, public link, revoke, MCP.
+
+Share, revoke and delete a lead survey link, with MCP tools.
+
+MCP tools: onboarding_generate_lead_survey_link (W), onboarding_revoke_lead_survey_link (W), onboarding_delete_lead_survey_entry (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:12 Why it exists
+- 0:18 Who uses it
+- 0:22 What you can do
+- 1:10 Do it with MCP
+- 1:23 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:12 यह क्यों है
+- 0:18 कौन इस्तेमाल करता है
+- 0:22 आप क्या कर सकते हैं
+- 1:14 MCP से कैसे करें
+- 1:26 समापन
+
+Shown where (EN):
+- 0:22 Generate link
+- 0:33 The public page
+- 0:45 Revoke a link
+- 0:57 Delete an entry
+- 1:11 MCP: survey links
 
 ### CRM-028: Lead detail page: hero, tiles and tabs
 
@@ -518,4 +579,140 @@ Shown where (EN):
 - 0:22 Summary figures
 - 0:33 Open a campaign
 - 0:41 MCP: lead campaigns
+
+### CRM-042: Social chats tab
+
+Hindi title: सोशल चैट टैब
+
+Length: EN 1:03, HI 1:05. Tags: CRM, Social chats, Instagram, messages, MCP.
+
+Reading social chats of a lead, with MCP tools.
+
+MCP tools: marketing_social_chat_history (R), marketing_social_chat_history_thread (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:14 Why it exists
+- 0:20 Who uses it
+- 0:23 What you can do
+- 0:44 Do it with MCP
+- 0:57 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:14 यह क्यों है
+- 0:21 कौन इस्तेमाल करता है
+- 0:26 आप क्या कर सकते हैं
+- 0:46 MCP से कैसे करें
+- 0:59 समापन
+
+Shown where (EN):
+- 0:05 Social chats tab
+- 0:24 How a chat is matched
+- 0:36 Communications tab
+- 0:44 MCP: social chats
+
+### CRM-043: Linked hosts and Custom fields tabs
+
+Hindi title: लिंक्ड होस्ट और कस्टम फील्ड टैब
+
+Length: EN 1:06, HI 1:08. Tags: CRM, Linked hosts, Custom fields, Dynamic Fields, MCP.
+
+Linked hosts and custom fields of a lead, with MCP tools.
+
+MCP tools: crm_crm_dynamic_fields (R), crm_venue_lead (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:15 Why it exists
+- 0:22 Who uses it
+- 0:26 What you can do
+- 0:48 Do it with MCP
+- 1:01 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:16 यह क्यों है
+- 0:25 कौन इस्तेमाल करता है
+- 0:30 आप क्या कर सकते हैं
+- 0:51 MCP से कैसे करें
+- 1:03 समापन
+
+Shown where (EN):
+- 0:05 Linked hosts
+- 0:27 Linked hosts tab
+- 0:37 Custom fields tab
+- 0:49 MCP: custom fields
+
+### CRM-044: Nearby tab on a lead
+
+Hindi title: लीड पर नियरबाय टैब
+
+Length: EN 1:07, HI 1:11. Tags: CRM, Nearby, map, shortlists, MCP.
+
+Finding who Duncit already has near a lead, with MCP tools.
+
+MCP tools: onboarding_strategic_nearby_for_lead (R), onboarding_strategic_nearby_matches_table (R), onboarding_find_strategic_nearby (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:19 Why it exists
+- 0:25 Who uses it
+- 0:29 What you can do
+- 0:46 Do it with MCP
+- 1:01 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:21 यह क्यों है
+- 0:27 कौन इस्तेमाल करता है
+- 0:32 आप क्या कर सकते हैं
+- 0:50 MCP से कैसे करें
+- 1:05 समापन
+
+Shown where (EN):
+- 0:05 Nearby tab
+- 0:29 Pick an address and radius
+- 0:38 Shortlists and PDF
+- 0:46 MCP: nearby partners
+
+### CRM-045: Strategic Network tab
+
+Hindi title: स्ट्रैटेजिक नेटवर्क टैब
+
+Length: EN 1:10, HI 1:14. Tags: CRM, Strategic Network, connections, evidence, MCP.
+
+Reading the strategic network of a lead, with MCP tools.
+
+MCP tools: onboarding_strategic_lead_network (R), strategic_get_connections (R), strategic_get_score_evidence (R), onboarding_sync_strategic_crm (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:16 Why it exists
+- 0:21 Who uses it
+- 0:25 What you can do
+- 0:46 Do it with MCP
+- 1:01 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:17 यह क्यों है
+- 0:23 कौन इस्तेमाल करता है
+- 0:27 आप क्या कर सकते हैं
+- 0:51 MCP से कैसे करें
+- 1:05 समापन
+
+Shown where (EN):
+- 0:05 Strategic Network tab
+- 0:25 Not researched yet
+- 0:37 Location and Open in Strategic Onboarding
+- 0:47 MCP: connections with evidence
 

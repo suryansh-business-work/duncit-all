@@ -1,0 +1,168 @@
+{
+  "id": "ADM-046",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "पार्टनर्स और studio apps"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "वे सभी जिनके पास partner role है। आप partner list देखेंगे: type badges, search box, filters और phone तथा joined columns के साथ।",
+  "covers": [
+    {
+      "topic": "The partner list",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: a quick roster",
+      "start": 15,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 22.9,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "Partner types, phone and joined",
+      "start": 26.9,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Search and filter",
+      "start": 38.5,
+      "time": "0:38",
+      "seg": "s05"
+    },
+    {
+      "topic": "Open the user",
+      "start": 51.5,
+      "time": "0:51",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: users_partners_table",
+      "start": 59.5,
+      "time": "0:59",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 77.67,
+  "title": "Partners लिस्ट: होस्ट, वेन्यू, सेलर और क्लब एडमिन",
+  "description": "वे सभी जिनके पास partner role है। आप partner list देखेंगे: type badges, search box, filters और phone तथा joined columns के साथ।",
+  "labels": [
+    "Admin",
+    "partners",
+    "hosts",
+    "venues",
+    "club admins"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.69,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 22.6,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 26.57,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 59.21,
+      "time": "0:59",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 72.78,
+      "time": "1:12",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "users_partners_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "List new Host and Venue Partner accounts joined this month.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-046.hi.1080p.mp4",
+    "ADM-046.hi.720p.mp4",
+    "ADM-046.hi.480p.mp4",
+    "ADM-046.hi.360p.mp4",
+    "ADM-046.hi.srt",
+    "ADM-046.hi.vtt",
+    "ADM-046.hi.transcript.txt",
+    "ADM-046.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-046.hi.1080p.mp4",
+      "bytes": 9653552
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-046.hi.720p.mp4",
+      "bytes": 4555161
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-046.hi.480p.mp4",
+      "bytes": 2584874
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-046.hi.360p.mp4",
+      "bytes": 1670091
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T05:20:44.955Z",
+  "playlist_dir": "F-partners-and-studio-apps",
+  "needs_decision": "Read only, with real partner names and numbers on screen as the owner allowed. The Joined column is empty for every partner (ADM-B08)."
+}

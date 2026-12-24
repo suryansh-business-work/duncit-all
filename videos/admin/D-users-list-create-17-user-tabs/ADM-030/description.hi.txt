@@ -1,0 +1,17 @@
+Strategic network टैब: इस व्यक्ति के आस-पास कौन है
+
+किसी host, venue या community के आस-पास के partners, CRM leads और businesses का researched map और table। आप profile picker, search का centre, links, map filters और table देखेंगे।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:28 कौन इस्तेमाल करता है
+0:32 आप क्या कर सकते हैं
+1:26 MCP से कैसे करें
+1:48 समापन
+
+MCP tools: onboarding_strategic_user_network (सिर्फ़ पढ़ना), strategic_get_map_network (सिर्फ़ पढ़ना), strategic_get_connections (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show the partners and CRM leads connected to host Asha, nearest first."
+
+#Duncit #Admin #userdetails #strategicnetwork #onboarding #map

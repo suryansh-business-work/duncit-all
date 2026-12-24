@@ -1,0 +1,23 @@
+रिमाइंडर: जोड़ें, एडिट, डन, डिलीट
+CRM-100 · HI
+
+[0:05] यह क्या है
+Lead follow-ups के अलावा आप अपने reminders भी जोड़ सकते हैं, और हर एक drawer में खुलता है जहाँ आप उसे पूरा, edit या delete कर सकते हैं।
+
+[0:15] यह क्यों है
+Reminder किसी call या काम को भूलने से बचाता है, और वह आपके follow-ups वाले calendar पर ही दिखता है।
+
+[0:23] कौन इस्तेमाल करता है
+हर वह व्यक्ति जो leads पर काम करता है और सही दिन पर याद दिलाना चाहता है।
+
+[0:29] आप क्या कर सकते हैं
+Add से New reminder form खुलता है। उसे title और due date व time चाहिए, जो अभी के समय से शुरू होता है, और notes optional हैं। Title आने तक Save बंद रहता है। हम title और note लिखते हैं, Save की ओर इशारा करते हैं, और cancel कर देते हैं, इसलिए कुछ नहीं जुड़ता।
+Calendar पर किसी भी reminder पर click कीजिए तो उसका drawer खुलता है: title, due time, lead type, status, वह lead जिससे यह आया है, और आपके notes। Open lead उस lead पर ले जाता है।
+Edit वही form खोलता है जिसमें title, date और notes पहले से भरे होते हैं। जो चाहिए बदलिए, और Save reminder को update कर देता है। हम cancel करते हैं, इसलिए यह जैसा था वैसा ही रहता है।
+Mark done reminder को पूरा करता है, और calendar पर वह धूसर और कटा हुआ दिखता है। Delete उसे हटा देता है। ये असली reminders हैं, इसलिए हम दोनों buttons की ओर सिर्फ़ इशारा करते हैं।
+
+[1:36] MCP से कैसे करें
+MCP में पूछिए: Dimple के साथ मेरी call done कर दो। crm_create_crm_reminder एक जोड़ता है, और उसे title और due time चाहिए। crm_update_crm_reminder उसे edit करता है। crm_toggle_crm_reminder_done pending और done के बीच बदलता है। Reminder delete करना पहले आपकी पुष्टि माँगता है।
+
+[2:02] समापन
+अगले वीडियो में: Services Offered catalogue। धन्यवाद।

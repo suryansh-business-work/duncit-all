@@ -1,0 +1,20 @@
+Duncit Expenses: compensation, vendor refunds और timeline
+FIN-055 · HI
+
+[0:05] यह क्या है
+कोई expense खोलिए, और दो बातें मिलती हैं। Compensation, यानी अपनी जेब से देने वाले व्यक्ति को पैसा लौटाना। और vendor refunds, यानी वेंडर से लौटा पैसा।
+
+[0:19] यह क्यों है
+यह क्यों है? Finance देख सकता है कि भुगतान करने वाले का अभी क्या बकाया है, और वेंडर ने क्या लौटाया, ताकि असली net लागत सही रहे।
+
+[0:30] कौन इस्तेमाल करता है
+Finance टीम इसे इस्तेमाल करती है। Manager compensation और refunds दर्ज करते हैं।
+
+[0:37] आप क्या कर सकते हैं
+Compensation ब्लॉक में Compensation method, Compensated amount, Compensation date और reference या transaction id है। कोई स्टेटस सेट नहीं करना है। वह compensated रकम से बनता है, इसलिए pending, partial, full को अपने आप मिलाने की ज़रूरत नहीं। और नीचे का स्विच expense को रिजेक्ट करता है, यानी कोई उसे नहीं लौटाएगा। उसके नीचे Refunds and timeline है। वह Gross, Refunded और Net दिखाता है, और समय के क्रम की लिस्ट जो Expense recorded से शुरू होती है। vendor ने पैसा लौटाया यह दर्ज करने के लिए आप Refund date, Amount, अधिकतम दिखाई गई सीमा के साथ, और एक Note भरते हैं, और Add refund दबाते हैं। हम उसे नहीं दबाते। Cancel ड्रॉअर को बिना सेव किए बंद करता है।
+
+[1:30] MCP से कैसे करें
+MCP से करने का तरीका: Claude से कहिए कि expense को तारीख़ और reference के साथ fully compensated चिह्नित करे। यह finance_update_expense इस्तेमाल करता है, जिसे वजह चाहिए। vendor refund जोड़ना या हटाना, और expense हटाना, finance_add_expense_refund, finance_remove_expense_refund और finance_delete_expense हैं, और इन्हें आपकी साफ़ हाँ चाहिए।
+
+[1:57] समापन
+अगले वीडियो में Pod Expenses और missing bills। धन्यवाद।

@@ -11,7 +11,7 @@ Chapters
 1:10 Do it with MCP
 1:25 Outro
 
-MCP tools: finance_payroll_runs (read-only)
+MCP tools: hr_hr_payroll_runs_table (read-only)
 Sample prompt: "Which payroll runs are waiting for release, and for which month?"
 
 #Duncit #Finance #payroll #salaryrun #HR #MCP

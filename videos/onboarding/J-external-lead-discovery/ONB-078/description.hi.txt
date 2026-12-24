@@ -1,0 +1,17 @@
+रिसर्च हिस्ट्री, प्रोग्रेस, रिफ्रेश और एक्सपोर्ट
+
+Anchor के workspace में उसकी research history, live numbers वाला status card, और Refresh research, Download और Shortlists actions हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:26 किस काम आता है
+0:28 आप क्या कर सकते हैं
+1:09 MCP से कैसे करें
+1:26 समापन
+
+MCP tools: strategic_get_research_status (सिर्फ़ पढ़ना), strategic_refresh_research (बदलाव), strategic_retry_research (बदलाव), strategic_cancel_research (बदलाव), strategic_export_report (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "How far along is the research on ANCHOR-DEMO-1 and what did the sources refuse?"
+
+#Duncit #Onboarding #ExternalLeadDiscovery #history #progress #refresh #export

@@ -1,0 +1,102 @@
+WEBVTT
+
+1
+00:00:05.843 --> 00:00:10.186
+Subscribe for location lists the people
+who asked to be told when their city
+
+2
+00:00:10.206 --> 00:00:12.931
+launches, and the button that tells them.
+
+3
+00:00:13.732 --> 00:00:14.632
+Why?
+
+4
+00:00:15.107 --> 00:00:18.895
+It turns waitlist sign ups into members on
+launch day.
+
+5
+00:00:19.678 --> 00:00:22.191
+City leads use it on launch day.
+
+6
+00:00:22.981 --> 00:00:26.624
+The Cities table shows each city,
+whether it is launched,
+
+7
+00:00:26.644 --> 00:00:30.074
+how many people subscribed,
+how many were notified,
+
+8
+00:00:30.094 --> 00:00:32.168
+and how many are still pending.
+
+9
+00:00:32.971 --> 00:00:37.538
+Pick a city to see its subscribers below,
+with a status of Pending,
+
+10
+00:00:37.558 --> 00:00:39.534
+Sent, Skipped or Failed.
+
+11
+00:00:40.196 --> 00:00:43.021
+Their WhatsApp number comes from their
+profile.
+
+12
+00:00:43.822 --> 00:00:47.864
+Send launch message uses the WhatsApp
+scenario City launched,
+
+13
+00:00:47.884 --> 00:00:50.397
+and each person is messaged once.
+
+14
+00:00:51.060 --> 00:00:54.385
+It asks you to confirm and then queues the
+messages.
+
+15
+00:00:55.047 --> 00:00:59.910
+On a launched city it reaches real people,
+so we only point at it.
+
+16
+00:01:00.640 --> 00:01:01.928
+Do it with MCP.
+
+17
+00:01:02.115 --> 00:01:06.378
+Ask which cities have pending launch
+subscribers, and how many.
+
+18
+00:01:07.040 --> 00:01:11.908
+The assistant reads platform location
+subscription cities and platform location
+
+19
+00:01:11.928 --> 00:01:13.415
+subscriptions table.
+
+20
+00:01:14.090 --> 00:01:18.565
+Sending the launch message is platform
+send location launch message.
+
+21
+00:01:19.227 --> 00:01:22.790
+It reaches real people,
+so it waits for your yes.
+
+22
+00:01:24.607 --> 00:01:26.045
+Thanks for watching.

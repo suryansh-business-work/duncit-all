@@ -1,0 +1,56 @@
+{
+  "id": "MKT-059",
+  "lang": "en",
+  "duration": 82.36,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.76,
+      "text": "Create with AI is a guided flow: a brief becomes concepts, a concept becomes a script, and the script lands on the timeline."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.42,
+      "end": 20.26,
+      "text": "Why? It takes you from an idea to a storyboard in minutes."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.92,
+      "end": 24.02,
+      "text": "It is for content creators starting a new reel."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 24.67,
+      "end": 38.52,
+      "text": "Step one is the Brief: what the reel is about, in a line or two, who it is for, the tone, such as Energetic, and the length, such as 30 seconds. Find ideas then suggests concepts."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 39.17,
+      "end": 54.74,
+      "text": "Step two, Concepts: pick one, or ask for more ideas. Step three, Script: edit the lines. Step four, Apply: the storyboard lands on the timeline, and a progress bar lets you stop it."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 55.4,
+      "end": 72.59,
+      "text": "With MCP, ask for three reel concepts for a pod launch. marketing_generate_reel_ideas and marketing_generate_reel_script run on Duncit's AI key, so they ask you to confirm; marketing_apply_reel_storyboard puts the result on the timeline."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 74.26,
+      "end": 81.46,
+      "text": "Next, Finish the reel: voiceover, subtitles and stock footage. Thanks for watching."
+    }
+  ]
+}

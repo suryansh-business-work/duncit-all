@@ -1,0 +1,173 @@
+{
+  "id": "MKT-036",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Publishing and Pod promotions"
+  },
+  "order": 9,
+  "language": "en",
+  "summary": "Publishing › Pod promotions: banners made from each upcoming pod and posted ahead of it with a tracking link. Summary counters from planned to revenue, the promotions table one row per pod, the drawer with funnel, and cancel.",
+  "covers": [
+    {
+      "topic": "What Pod promotions are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: every pod promoted, no manual work",
+      "start": 15.8,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: marketing and city teams",
+      "start": 25.6,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "The counters: planned to revenue",
+      "start": 29,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "The table and the promotion drawer",
+      "start": 39.5,
+      "time": "0:39",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: summary, table, promotion, cancel",
+      "start": 61,
+      "time": "1:01",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 87.47,
+  "title": "Pod promotions: the promotions list and funnel",
+  "description": "Publishing › Pod promotions: banners made from each upcoming pod and posted ahead of it with a tracking link. Summary counters from planned to revenue, the promotions table one row per pod, the drawer with funnel, and cancel.",
+  "labels": [
+    "Marketing",
+    "pod promotions",
+    "banners",
+    "tracking link",
+    "funnel"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.54,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 25.34,
+      "time": "0:25",
+      "title": "Who uses it"
+    },
+    {
+      "start": 28.68,
+      "time": "0:28",
+      "title": "What you can do"
+    },
+    {
+      "start": 60.71,
+      "time": "1:00",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 79.06,
+      "time": "1:19",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_pod_promo_summary",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_pod_promos_table",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_pod_promo",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_cancel_pod_promo",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "Which pod promotions failed this week and why?",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-036.en.1080p.mp4",
+    "MKT-036.en.720p.mp4",
+    "MKT-036.en.480p.mp4",
+    "MKT-036.en.360p.mp4",
+    "MKT-036.en.srt",
+    "MKT-036.en.vtt",
+    "MKT-036.en.transcript.txt",
+    "MKT-036.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-036.en.1080p.mp4",
+      "bytes": 17456652
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-036.en.720p.mp4",
+      "bytes": 7615403
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-036.en.480p.mp4",
+      "bytes": 4051298
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-036.en.360p.mp4",
+      "bytes": 2518019
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "No pod has been promoted on production yet (all counters 0, table empty), so the promotion drawer with banner, caption, tracking link and funnel cannot be shown; cancelling is a delete. The video explains them over the empty page. Record after promotions exist if wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T20:39:31.421Z",
+  "playlist_dir": "D-publishing-and-pod-promotions"
+}

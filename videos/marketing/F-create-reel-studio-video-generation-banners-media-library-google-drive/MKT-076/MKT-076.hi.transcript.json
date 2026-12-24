@@ -1,0 +1,63 @@
+{
+  "id": "MKT-076",
+  "lang": "hi",
+  "duration": 97,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 6.06,
+      "end": 15.87,
+      "text": "Google Drive आपकी Drive को portal में लाता है: उन files को browse, search और share करें जिनसे आपके reels और Media Library बनते हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.53,
+      "end": 23.88,
+      "text": "क्यों? Raw footage पहले से Drive पर है, इसलिए फिर से download और upload नहीं करना पड़ता।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.53,
+      "end": 29.39,
+      "text": "Managers और editors इसे पढ़ते हैं; share करना managers का काम है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.05,
+      "end": 42.95,
+      "text": "ऊपर का note बताता है कि Drive किस account से पढ़ा जाता है। यहाँ service account है, जो सिर्फ़ उसके साथ share की गई चीज़ें देखता है; पूरी Drive के लिए Google account connect करें।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.61,
+      "end": 55.09,
+      "text": "Look in से My Drive या shared drive चुनें। नाम से search करें, और kind से filter करें: video, picture, sound, PDF, document या folder।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 57.02,
+      "end": 71.91,
+      "text": "Table में name, kind, size और owner हैं। हर file download, किसी के साथ share, या Media Library में import की जा सकती है। इस account के साथ अभी कुछ share नहीं है, इसलिए table खाली है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 72.57,
+      "end": 87.21,
+      "text": "MCP से पूछिए: हमारी Drive में Diwali videos ढूँढो। marketing_google_drive_search इसे पढ़ता है। File share करने पर confirm माँगा जाता है, और import files को Media Library में डालता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 88.88,
+      "end": 96.1,
+      "text": "अगले वीडियो में Google Drive accounts: connect, default, service account। धन्यवाद।"
+    }
+  ]
+}

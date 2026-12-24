@@ -1,0 +1,21 @@
+Help: support request भेजें
+PAR-017 · HI
+
+[0:05] यह क्या है
+Support एक contact form है जो आपका सवाल सीधे Duncit team तक भेजता है।
+
+[0:11] यह क्यों है
+क्यों? जब FAQ से हल न हो, तो form आपकी problem को tracked रास्ता देता है, खोया हुआ message नहीं।
+
+[0:20] कौन इस्तेमाल करता है
+कोई भी partner जिसे problem है: venue request, host application, product listing, payout, या कुछ technical।
+
+[0:29] आप क्या कर सकते हैं
+आपका नाम और email पहले से भरे होते हैं। एक category चुनिए, जैसे Payout or earning, ताकि यह सही team तक पहुँचे।
+छोटा subject और साफ़ message लिखिए: क्या हुआ, कौन सा pod या venue, और कब। Send to support उसे भेज देता है, और हरा message पुष्टि करता है। हम यहीं रुकते हैं ताकि कोई असली request न जाए।
+
+[0:56] MCP से कैसे करें
+पूछिए: payout के सवाल पर support message भेजो। Assistant website submit contact form चलाता है, एक write जिसे reason चाहिए। यह हर खाली field आपसे पूछता है, जैसे subject और message, और कभी खुद नहीं बनाता।
+
+[1:15] समापन
+देखने के लिए धन्यवाद।

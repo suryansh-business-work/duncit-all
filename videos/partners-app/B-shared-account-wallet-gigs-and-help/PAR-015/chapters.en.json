@@ -6,7 +6,7 @@
     "key": "intro"
   },
   {
-    "start": 5.51,
+    "start": 5.5,
     "time": "0:05",
     "title": "What it is",
     "key": "what"
@@ -24,20 +24,20 @@
     "key": "who"
   },
   {
-    "start": 32.67,
-    "time": "0:32",
+    "start": 30.3,
+    "time": "0:30",
     "title": "What you can do",
     "key": "do"
   },
   {
-    "start": 65.94,
-    "time": "1:05",
+    "start": 63.57,
+    "time": "1:03",
     "title": "Do it with MCP",
     "key": "mcp"
   },
   {
-    "start": 78.06,
-    "time": "1:18",
+    "start": 75.69,
+    "time": "1:15",
     "title": "Outro",
     "key": "outro"
   }

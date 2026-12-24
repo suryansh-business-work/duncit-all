@@ -1,0 +1,73 @@
+1
+00:00:05,846 --> 00:00:09,234
+Acknowledge is the first step on a host
+request.
+
+2
+00:00:09,896 --> 00:00:13,859
+Staff confirm they have seen it and note
+who spoke to the host.
+
+3
+00:00:14,665 --> 00:00:19,733
+The host knows the request is being worked
+on, and the contact person is on record
+
+4
+00:00:19,753 --> 00:00:21,828
+for anyone who follows up.
+
+5
+00:00:22,556 --> 00:00:25,919
+Onboarding staff who make the first call
+to the host.
+
+6
+00:00:26,713 --> 00:00:30,801
+On a Requested row, open the row menu and
+choose Acknowledge.
+
+7
+00:00:31,463 --> 00:00:34,038
+A small contact dialog opens.
+
+8
+00:00:54,400 --> 00:00:58,918
+Fill the contact name, email and phone of
+the person who spoke to the host,
+
+9
+00:00:58,938 --> 00:00:59,938
+then save.
+
+10
+00:01:00,600 --> 00:01:02,925
+The status turns to Acknowledged.
+
+11
+00:01:03,588 --> 00:01:07,338
+I stop here, because saving tells the real
+host.
+
+12
+00:01:08,142 --> 00:01:11,942
+Ask the assistant to acknowledge the
+request by its number.
+
+13
+00:01:12,642 --> 00:01:17,634
+It runs hosts acknowledge host request,
+which needs a one line reason that is
+
+14
+00:01:17,654 --> 00:01:21,660
+saved in the activity log,
+then reads the table to confirm the new
+
+15
+00:01:21,679 --> 00:01:22,580
+status.
+
+16
+00:01:24,360 --> 00:01:25,798
+Thanks for watching.

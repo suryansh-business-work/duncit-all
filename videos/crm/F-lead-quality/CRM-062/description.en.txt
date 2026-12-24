@@ -1,0 +1,17 @@
+Lead Quality Score settings: criteria, bands, qualification
+
+The scoring model editor, one model per lead type: criteria with weightage that must add up to 100%, the Enabled and Mandatory gate switches, guidance, sub-criteria with points and an automatic check; then the minimum qualifying score and the classification bands.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:18 Why it exists
+0:23 Who uses it
+0:27 What you can do
+1:23 Do it with MCP
+1:44 Outro
+
+MCP tools: get_lead_quality_settings (read-only), crm_crm_lead_quality_settings (read-only), crm_validate_crm_lead_quality_config (read-only)
+Sample prompt: "Show the venue lead scoring model and check that the draft is valid."
+
+#Duncit #CRM #leadquality #settings #criteria #bands #MCP

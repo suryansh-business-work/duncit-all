@@ -1,0 +1,49 @@
+{
+  "id": "FIN-056",
+  "lang": "en",
+  "duration": 110.69,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 14.93,
+      "text": "This is Pod Expenses. It records what Duncit spends to run each pod, and it shows which pods still have no bill."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.6,
+      "end": 26.27,
+      "text": "Why does it exist? Without the cost of a pod, you cannot know its real profit. And a cost without a bill is hard to defend later."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.92,
+      "end": 33.53,
+      "text": "The finance team uses it. Managers add and edit entries, and analysts read them."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.18,
+      "end": 79.75,
+      "text": "Four cards sit on top. Total pod spend, with the number of entries recorded. Spent this month. Pods with expenses. And Bills uploaded, which says how many bills are in, and how many are still missing. Below are three tabs: All pods, With expenses, and Bill missing. The table lists each pod with its date, its Status, the number of Entries, the Bills uploaded out of the total, and the Total spent. Open a pod, and a drawer shows the pod header and its entries, where you can add, edit or delete an entry with its bill. Today none of the pods has an entry, so every figure is zero."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 80.41,
+      "end": 101.96,
+      "text": "The MCP way: ask Claude to list completed pods that have no expense bill. It uses finance_pod_expense_pods_table, finance_pod_expense_summary and finance_pod_expenses_table, which only read. Adding and editing an entry are writes with a reason, and deleting one needs your yes."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 103.64,
+      "end": 109.79,
+      "text": "Next, Employee Expenses: review and decide. Thanks for watching."
+    }
+  ]
+}

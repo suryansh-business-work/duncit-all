@@ -1,0 +1,77 @@
+{
+  "id": "CRM-004",
+  "lang": "hi",
+  "duration": 208.5,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 19.13,
+      "text": "कोई भी CRM tool चलने से पहले कॉल उन्हीं जाँचों से गुज़रता है: आपकी अपनी परमिशन, एक वाक्य का कारण, जोखिम वाले काम के लिए आपकी हाँ, और पोर्टल फ़ॉर्म जैसे ही field नियम।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.79,
+      "end": 29.75,
+      "text": "क्यों? असिस्टेंट को कभी कोई लीड गढ़नी नहीं चाहिए, फ़ॉर्म का नियम छोड़ना नहीं चाहिए, या आपकी हाँ के बिना कुछ मिटाना नहीं चाहिए।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.4,
+      "end": 42.01,
+      "text": "यह किस पर लागू है? हर उस CRM यूज़र पर जो AI ऐप जोड़ता है। Activity में आपको अपने कॉल दिखते हैं; MCP मैनेजर सबके देखते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 42.66,
+      "end": 60.72,
+      "text": "एक tool खोलिए। mcp_reason बताता है कि कॉल क्यों किया गया, हर बदलाव के लिए ज़रूरी है और कॉल के साथ सेव होता है। mcp_guard injection guard है। delete पर mcp_confirm true होना चाहिए, और वह भी आपकी हाँ के बाद।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 61.38,
+      "end": 75.42,
+      "text": "Activity में हर कॉल दिखता है। crm_delete खोजिए: हर delete के साथ उसका कारण है, जो यूज़र की हाँ के बाद लिखा गया, जैसे user approved, host duplicate of an existing venue lead।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 76.07,
+      "end": 93.57,
+      "text": "अब crm खोजिए और Outcome में Invalid, Denied और Blocked चुनिए। Invalid मतलब field गलत या अधूरे। Denied मतलब आपका role या read-only कनेक्शन इसकी इजाज़त नहीं देता। Blocked मतलब guard को अंदर छिपे निर्देश मिले।"
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 104.9,
+      "end": 122.56,
+      "text": "रोका गया कॉल खोलिए। उसमें लिखा है कि कुछ सेव नहीं हुआ, और ठीक क्यों: इस venue के लिए पुष्टि का एक तरीका चाहिए था, जैसे Instagram, website, phone या email। असिस्टेंट को आपसे पूछना है, अंदाज़ा नहीं लगाना।"
+    },
+    {
+      "id": "s08",
+      "chapter": "do",
+      "start": 153.84,
+      "end": 174.8,
+      "text": "Settings MCP मैनेजर के लिए है। Allow write tools kill switch है: बंद करने पर सबके लिए हर बदलाव एक साथ रुक जाता है, पढ़ना चलता रहता है। डिफ़ॉल्ट guard Block है। हम यहाँ सिर्फ़ देखते हैं, और टेक टीम की तय की हुई रफ़्तार सीमा बहुत तेज़ कॉल करने वाले ऐप को धीमा करती है।"
+    },
+    {
+      "id": "s09",
+      "chapter": "mcp",
+      "start": 175.46,
+      "end": 197.26,
+      "text": "असिस्टेंट से, mcp_my_usage आपके अपने कॉल, error और blocked कॉल का जोड़ बताता है, और mcp_describe_tool बताता है कि किसी tool को आपकी हाँ चाहिए या नहीं। पूछिए: show what I changed through MCP today, and which of those needed confirmation. कॉल-दर-कॉल लिस्ट के लिए Activity खोलिए।"
+    },
+    {
+      "id": "s10",
+      "chapter": "outro",
+      "start": 198.93,
+      "end": 207.6,
+      "text": "अगले वीडियो में फ्लैगशिप प्रॉम्प्ट एक: AI से नई लीड खोजिए, रिव्यू कीजिए, फिर जोड़िए। धन्यवाद।"
+    }
+  ]
+}

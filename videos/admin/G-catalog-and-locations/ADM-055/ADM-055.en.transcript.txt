@@ -1,0 +1,22 @@
+Launch settings and launch media
+ADM-055 · EN
+
+[0:05] What it is
+Launch Settings decide whether a city is live in the app, and what its waitlist page shows while it is not.
+
+[0:13] Why it exists
+Why? The waitlist page, the WhatsApp group and the launch videos need to be set before the day a city goes live.
+
+[0:22] Who uses it
+City leads use it.
+
+[0:24] What you can do
+The launched switch makes a city live. While it is off, the city still shows in the location picker with a Coming soon badge, and opens its waitlist. The launch target is the number shown on the waitlist, and the city WhatsApp group link appears after someone adds their name.
+A city can override the launch page media with its own. Leave a field empty and the global media is used. We cancel here, and open the global Launch page media.
+Launch page media is the global set: a video and a backup image for the top live count, the Host section, the Venue Partner section and the Club Admin section. The backup image shows when the video cannot play.
+
+[1:12] Do it with MCP
+Do it with MCP. Ask the assistant to mark a city as not launched and set its launch target. It finds the city, then runs platform update location with a reason. The global launch media is part of Branding, with platform branding and platform update branding.
+
+[1:33] Outro
+Thanks for watching.

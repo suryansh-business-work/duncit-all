@@ -1,0 +1,22 @@
+CRM से लीड को ईमेल करें
+CRM-049 · HI
+
+[0:05] यह क्या है
+लीड पर Email साइड में एक compose window खोलता है, लीड के contact के पते के साथ, template चुनने और सादा या rich text लिखने की जगह के साथ।
+
+[0:16] यह क्यों है
+यहाँ से भेजा हर ईमेल लीड पर delivery status के साथ दर्ज होता है, ताकि टीम देखे किसे कब लिखा गया।
+
+[0:24] कौन इस्तेमाल करता है
+सेल्स स्टाफ़, जो CRM छोड़े बिना लीड से follow-up करते हैं।
+
+[0:29] आप क्या कर सकते हैं
+Provider वह mailbox है जिससे ईमेल जाएगा। To लीड का पता है। उसके पास वाला चिप Not checked कहता है: उस पर क्लिक करें तो verifier जाँचता है कि इस पते पर मेल पहुँच सकता है या नहीं।
+लिखने का तरीका चुनिए। Template कोई सहेजा हुआ ईमेल चुनता है; यहाँ लिखा है कि अभी कोई active template नहीं है, इसलिए पहले Email Templates में बनाना होगा। Simple Text सादा संदेश है, और Rich Text formatting जोड़ता है।
+Send email इसे सच में भेजता है और लीड पर status badge के साथ दर्ज करता है, जैसे delivered या bounced। यह असली venue है, इसलिए हम Cancel करते हैं।
+
+[1:21] MCP से कैसे करें
+MCP में पूछिए: इस लीड को intro template ईमेल करो। crm_crm_email_templates template ढूँढता है, crm_email_venue_lead_contact आपकी पुष्टि के बाद भेजता है, और crm_crm_email_statuses बाद में delivery status पढ़ता है।
+
+[1:40] समापन
+अगले वीडियो में लीड से WhatsApp। धन्यवाद।

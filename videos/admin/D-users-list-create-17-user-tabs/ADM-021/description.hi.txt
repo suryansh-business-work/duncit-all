@@ -1,0 +1,17 @@
+यूज़र डिटेल्स ओवरव्यू: हेडर, समरी और टैब
+
+एक व्यक्ति के बारे में सब कुछ एक पेज पर, 17 tabs में। आप बटनों वाला header, summary card, search box वाला tab bar, tab के साथ web address का बदलना, और back तीर देखेंगे।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:24 कौन इस्तेमाल करता है
+0:29 आप क्या कर सकते हैं
+1:04 MCP से कैसे करें
+1:23 समापन
+
+MCP tools: users_user (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Summarise user asha@example.com: status, roles, city, last activity and platforms."
+
+#Duncit #Admin #userdetails #tabs #summary #users

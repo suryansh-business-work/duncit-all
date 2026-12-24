@@ -1,0 +1,56 @@
+{
+  "id": "ADM-022",
+  "lang": "hi",
+  "duration": 87.81,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 11.41,
+      "text": "Status बटन हर user पेज के header में हैं: Deactivate, Block और Delete।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 12.07,
+      "end": 19.01,
+      "text": "क्यों? किसी ख़राब अकाउंट को जल्दी रोकने के लिए, या किसी अच्छे को वापस लाने के लिए।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.66,
+      "end": 22.94,
+      "text": "Support और City Admins इन्हें इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.6,
+      "end": 41.87,
+      "text": "Deactivate अकाउंट को बंद करता है, और बटन Activate बन जाता है। Block उसे suspend करता है, और बटन Unblock बन जाता है। सावधान रहिए: दोनों दबाते ही तुरंत काम करते हैं, कोई सवाल पूछे बिना। हम इन्हें सिर्फ़ दिखाते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.52,
+      "end": 57.37,
+      "text": "Delete अलग है। वह पहले पूछता है: यह action अकाउंट को हमेशा के लिए हटाता है और वापस नहीं हो सकता। Delete User सिर्फ़ किसी throwaway अकाउंट पर दबाइए। यहाँ हम cancel करते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 58.03,
+      "end": 81.55,
+      "text": "MCP से करें। असिस्टेंट से कहिए कि किसी user को suspend करे, और reason बताइए। वह users update user चलाता है, जो खुद कोई confirmation नहीं माँगता, इसलिए असिस्टेंट को पहले आपसे पूछना चाहिए। Delete अलग है: users delete user destructive है, और हमेशा आपकी हाँ का इंतज़ार करता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 83.21,
+      "end": 85.31,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

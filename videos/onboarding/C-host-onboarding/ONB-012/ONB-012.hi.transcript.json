@@ -1,0 +1,56 @@
+{
+  "id": "ONB-012",
+  "lang": "hi",
+  "duration": 82.65,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 11.06,
+      "text": "Onboarded Hosts हर host application और हर onboarded host की master list है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 11.72,
+      "end": 18.18,
+      "text": "एक जगह जहाँ host मिलता है, उसका status दिखता है और तय होता है कि आगे क्या खोलना है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 18.84,
+      "end": 22.96,
+      "text": "Onboarding managers जो applicants को search या filter करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.61,
+      "end": 38.59,
+      "text": "Columns में host number, link वाला name, contact, documents, categories, status, Active या Inactive chip, commission chip और submitted date दिखते हैं। Documents में वे proofs होते हैं जो host ने दिए।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 40.74,
+      "end": 54.82,
+      "text": "Search list को छोटा करता है, column header उसे sort करता है, और column chooser वह hide करता है जो नहीं चाहिए। Row menu में View, Edit, Review, Activate या Deactivate और Hard delete होते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 62,
+      "end": 76.38,
+      "text": "हाल में submit हुए hosts माँगिए और असिस्टेंट से कहिए कि ID numbers छोड़ दे। वह उन्हें hosts hosts table और hosts hosts से पढ़ता है। दोनों सिर्फ़ पढ़ते हैं, इसलिए कोई host नहीं बदलता।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 78.05,
+      "end": 80.15,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

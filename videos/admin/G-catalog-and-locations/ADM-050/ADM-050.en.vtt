@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:05.844 --> 00:00:10.162
+The Media section of the category dialog
+holds the pictures that belong to a
+
+2
+00:00:10.182 --> 00:00:13.381
+category: the gift card art and a gallery.
+
+3
+00:00:14.184 --> 00:00:15.084
+Why?
+
+4
+00:00:15.559 --> 00:00:19.134
+Gift cards and the category page need the
+right artwork.
+
+5
+00:00:19.926 --> 00:00:21.926
+Catalog admins use it.
+
+6
+00:00:22.679 --> 00:00:27.542
+Gift card artwork has two faces:
+a front image and a back image.
+
+7
+00:00:28.204 --> 00:00:32.404
+Leave both empty and the app keeps the
+generated gradient card.
+
+8
+00:00:33.197 --> 00:00:38.302
+The gallery box takes one link per line,
+for the photos and clips on the category
+
+9
+00:00:38.322 --> 00:00:39.222
+page.
+
+10
+00:00:39.710 --> 00:00:43.972
+We type an example, and then cancel,
+so nothing is saved.
+
+11
+00:00:44.647 --> 00:00:47.910
+After a real save, a toast confirms it.
+
+12
+00:00:48.664 --> 00:00:49.927
+Do it with MCP.
+
+13
+00:00:50.126 --> 00:00:54.456
+Give the assistant a link and ask it to
+set the gift card front image of a
+
+14
+00:00:54.476 --> 00:00:55.376
+category.
+
+15
+00:00:56.064 --> 00:01:00.681
+It finds the category with pods
+categories, and saves it with pods update
+
+16
+00:01:00.701 --> 00:01:02.364
+category and a reason.
+
+17
+00:01:04.168 --> 00:01:05.606
+Thanks for watching.

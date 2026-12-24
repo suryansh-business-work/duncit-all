@@ -17,6 +17,12 @@ const NO_FLAGS: ViewerFlags = { liked: new Set(), watched: new Set(), saved: new
 
 const count = (value: number | null | undefined) => Math.max(0, value ?? 0);
 
+/** The lower-quality copies of a video, best first. */
+export const toRenditionsPub = (renditions: ITutorial['renditions']) =>
+  [...(renditions ?? [])]
+    .sort((a, b) => b.height - a.height)
+    .map(({ label, height, url, size_bytes }) => ({ label, height, url, size_bytes: count(size_bytes) }));
+
 /** A tutorial as GraphQL returns it. The per-viewer flags default to false
  * (the Support table has no viewer). */
 export const toTutorialPub = (doc: ITutorial, flags: ViewerFlags = NO_FLAGS) => {
@@ -38,9 +44,13 @@ export const toTutorialPub = (doc: ITutorial, flags: ViewerFlags = NO_FLAGS) => 
     apps: doc.apps ?? [],
     // A row written before the field is a member video.
     audience: doc.audience ?? 'PUBLIC',
-    portal: doc.audience === 'STAFF' ? doc.portal : null,
+    // A member video can be filed under a staff portal too (Partners training): it then shows in the Learning console as well.
+    portal: doc.portal || null,
     playlist: doc.playlist || null,
     chapters: (doc.chapters ?? []).map(({ start_sec, title }) => ({ start_sec, title })),
+    pair_key: doc.pair_key || null,
+    renditions: toRenditionsPub(doc.renditions),
+    size_bytes: count(doc.size_bytes),
     sort_order: doc.sort_order ?? 0,
     like_count: count(doc.like_count),
     comment_count: count(doc.comment_count),

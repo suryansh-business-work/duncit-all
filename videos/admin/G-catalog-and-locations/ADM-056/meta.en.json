@@ -1,0 +1,176 @@
+{
+  "id": "ADM-056",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "Catalog and locations"
+  },
+  "order": 9,
+  "language": "en",
+  "summary": "The people waiting for a city, and the button that tells them it launched. You see the cities table with its counts, the subscribers of one city, and the Send launch message button (pointed at, never pressed).",
+  "covers": [
+    {
+      "topic": "Waiting for a city",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: waitlist into first day members",
+      "start": 13.7,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 19.6,
+      "time": "0:19",
+      "seg": "s03"
+    },
+    {
+      "topic": "Subscribers, notified and pending",
+      "start": 22.9,
+      "time": "0:22",
+      "seg": "s04"
+    },
+    {
+      "topic": "One city subscribers",
+      "start": 32.9,
+      "time": "0:32",
+      "seg": "s05"
+    },
+    {
+      "topic": "Send launch message",
+      "start": 43.8,
+      "time": "0:43",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: platform_location_subscription_cities, platform_location_subscriptions_table, platform_send_location_launch_message",
+      "start": 60.6,
+      "time": "1:00",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 89.17,
+  "title": "Subscribe for location: notify a launched city",
+  "description": "The people waiting for a city, and the button that tells them it launched. You see the cities table with its counts, the subscribers of one city, and the Send launch message button (pointed at, never pressed).",
+  "labels": [
+    "Admin",
+    "locations",
+    "subscriptions",
+    "launch",
+    "whatsapp"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.39,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 19.34,
+      "time": "0:19",
+      "title": "Who uses it"
+    },
+    {
+      "start": 22.64,
+      "time": "0:22",
+      "title": "What you can do"
+    },
+    {
+      "start": 60.3,
+      "time": "1:00",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 84.27,
+      "time": "1:24",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "platform_location_subscription_cities",
+      "mode": "R"
+    },
+    {
+      "name": "platform_location_subscriptions_table",
+      "mode": "R"
+    },
+    {
+      "name": "platform_send_location_launch_message",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Which cities have pending launch subscribers, and how many?",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ADM-056.en.1080p.mp4",
+    "ADM-056.en.720p.mp4",
+    "ADM-056.en.480p.mp4",
+    "ADM-056.en.360p.mp4",
+    "ADM-056.en.srt",
+    "ADM-056.en.vtt",
+    "ADM-056.en.transcript.txt",
+    "ADM-056.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-056.en.1080p.mp4",
+      "bytes": 10358018
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-056.en.720p.mp4",
+      "bytes": 4973353
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-056.en.480p.mp4",
+      "bytes": 2857294
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-056.en.360p.mp4",
+      "bytes": 1863886
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T06:29:52.488Z",
+  "playlist_dir": "G-catalog-and-locations",
+  "needs_decision": "Send launch message is never pressed: on a launched city it sends a real WhatsApp message to every waiting person. The page itself notes that the WhatsApp scenario City launched needs its template and campaign in the Communications portal first."
+}

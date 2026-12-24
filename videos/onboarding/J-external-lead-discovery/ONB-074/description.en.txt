@@ -1,0 +1,17 @@
+External Lead Discovery: what it does and the anchors table
+
+External Lead Discovery is optional AI research that looks for new hosts, venues and communities that are not in Duncit yet. Nearby matching does not use it.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:26 What it is used for
+0:34 What you can do
+1:10 Do it with MCP
+1:21 Outro
+
+MCP tools: strategic_list_anchors (read-only)
+Sample prompt: "List my venue anchors that were never researched."
+
+#Duncit #Onboarding #ExternalLeadDiscovery #anchors #AIresearch

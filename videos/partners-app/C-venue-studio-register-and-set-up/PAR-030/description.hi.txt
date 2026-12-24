@@ -1,0 +1,17 @@
+Leaves और holidays
+
+Leaves and Holidays पेज: तारीख चुनें, Add date, किसी को हटाएँ, और उन दिनों की list save करें जब आपका venue बंद रहता है और book नहीं होता।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:10 यह क्यों है
+0:19 कौन इस्तेमाल करता है
+0:23 आप क्या कर सकते हैं
+0:46 MCP से कैसे करें
+0:57 समापन
+
+MCP tools: venues_update_venue_settings (बदलाव)
+सैंपल प्रॉम्प्ट: "Mark 26 January as a holiday."
+
+#Duncit #PartnersApp #VenueStudio #holidays #leaves

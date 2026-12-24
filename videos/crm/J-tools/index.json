@@ -6,6 +6,395 @@
  },
  "videos": [
   {
+   "id": "CRM-096",
+   "playlist": "J",
+   "order": 8,
+   "path": "J-tools/CRM-096",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Email Verifier: single check",
+    "hi": "ईमेल वेरिफायर: सिंगल चेक"
+   },
+   "duration_seconds": {
+    "en": 121.27,
+    "hi": 132.1
+   },
+   "summary": {
+    "en": "Check one email address before you write to it.",
+    "hi": "लिखने से पहले एक email address जाँचिए।"
+   },
+   "tags": [
+    "CRM",
+    "email verifier",
+    "single check",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_verify_email",
+     "mode": "W"
+    },
+    {
+     "name": "crm_crm_email_verifications_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.15,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.07,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 27.5,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 88.75,
+      "time": "1:28",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 115.21,
+      "time": "1:55",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.45,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.3,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 30.34,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 97.56,
+      "time": "1:37",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 125.91,
+      "time": "2:05",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Email Verifier does",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Check one email and Verify",
+      "start": 27.8,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Verification history",
+      "start": 49.3,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "The four statuses",
+      "start": 67.7,
+      "time": "1:07",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: verify one address",
+      "start": 89.1,
+      "time": "1:29",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Email Verifier क्या करता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Check one email और Verify",
+      "start": 30.6,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Verification history",
+      "start": 52.8,
+      "time": "0:52",
+      "seg": "s05"
+     },
+     {
+      "topic": "चार statuses",
+      "start": 72.2,
+      "time": "1:12",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: एक address verify करना",
+      "start": 97.9,
+      "time": "1:37",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-097",
+   "playlist": "J",
+   "order": 9,
+   "path": "J-tools/CRM-097",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Email Verifier: bulk upload and history",
+    "hi": "ईमेल वेरिफायर: बल्क अपलोड और हिस्ट्री"
+   },
+   "duration_seconds": {
+    "en": 106.8,
+    "hi": 108.27
+   },
+   "summary": {
+    "en": "Clean a whole list of emails and browse every check.",
+    "hi": "पूरी email list साफ़ कीजिए और हर check देखिए।"
+   },
+   "tags": [
+    "CRM",
+    "email verifier",
+    "bulk",
+    "history",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_verify_emails_bulk",
+     "mode": "W"
+    },
+    {
+     "name": "crm_crm_email_verifications_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.83,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.08,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.91,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 79.16,
+      "time": "1:19",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 100.6,
+      "time": "1:40",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.6,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 21.23,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 26.53,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 79.95,
+      "time": "1:19",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 100.99,
+      "time": "1:40",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What bulk check does",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Choose CSV file and the file rules",
+      "start": 26.2,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "The history table and toolbar",
+      "start": 47,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "Filters: Status, Source, dates",
+      "start": 65.7,
+      "time": "1:05",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: bulk check and history",
+      "start": 79.5,
+      "time": "1:19",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Bulk check क्या करता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Choose CSV file और file के नियम",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "History table और toolbar",
+      "start": 48.2,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "Filters: Status, Source, dates",
+      "start": 66.8,
+      "time": "1:06",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: bulk check और history",
+      "start": 80.3,
+      "time": "1:20",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
    "id": "CRM-098",
    "playlist": "J",
    "order": 10,
@@ -213,6 +602,206 @@
   }
  ],
  "topics": [
+  {
+   "topic": "What Email Verifier does",
+   "language": "en",
+   "video": "CRM-096",
+   "title": "Email Verifier: single check",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "Check one email and Verify",
+   "language": "en",
+   "video": "CRM-096",
+   "title": "Email Verifier: single check",
+   "start": 27.8,
+   "time": "0:27",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "Verification history",
+   "language": "en",
+   "video": "CRM-096",
+   "title": "Email Verifier: single check",
+   "start": 49.3,
+   "time": "0:49",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "The four statuses",
+   "language": "en",
+   "video": "CRM-096",
+   "title": "Email Verifier: single check",
+   "start": 67.7,
+   "time": "1:07",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "MCP: verify one address",
+   "language": "en",
+   "video": "CRM-096",
+   "title": "Email Verifier: single check",
+   "start": 89.1,
+   "time": "1:29",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "Email Verifier क्या करता है",
+   "language": "hi",
+   "video": "CRM-096",
+   "title": "ईमेल वेरिफायर: सिंगल चेक",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "Check one email और Verify",
+   "language": "hi",
+   "video": "CRM-096",
+   "title": "ईमेल वेरिफायर: सिंगल चेक",
+   "start": 30.6,
+   "time": "0:30",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "Verification history",
+   "language": "hi",
+   "video": "CRM-096",
+   "title": "ईमेल वेरिफायर: सिंगल चेक",
+   "start": 52.8,
+   "time": "0:52",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "चार statuses",
+   "language": "hi",
+   "video": "CRM-096",
+   "title": "ईमेल वेरिफायर: सिंगल चेक",
+   "start": 72.2,
+   "time": "1:12",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "MCP: एक address verify करना",
+   "language": "hi",
+   "video": "CRM-096",
+   "title": "ईमेल वेरिफायर: सिंगल चेक",
+   "start": 97.9,
+   "time": "1:37",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "What bulk check does",
+   "language": "en",
+   "video": "CRM-097",
+   "title": "Email Verifier: bulk upload and history",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "Choose CSV file and the file rules",
+   "language": "en",
+   "video": "CRM-097",
+   "title": "Email Verifier: bulk upload and history",
+   "start": 26.2,
+   "time": "0:26",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "The history table and toolbar",
+   "language": "en",
+   "video": "CRM-097",
+   "title": "Email Verifier: bulk upload and history",
+   "start": 47,
+   "time": "0:46",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "Filters: Status, Source, dates",
+   "language": "en",
+   "video": "CRM-097",
+   "title": "Email Verifier: bulk upload and history",
+   "start": 65.7,
+   "time": "1:05",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "MCP: bulk check and history",
+   "language": "en",
+   "video": "CRM-097",
+   "title": "Email Verifier: bulk upload and history",
+   "start": 79.5,
+   "time": "1:19",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "Bulk check क्या करता है",
+   "language": "hi",
+   "video": "CRM-097",
+   "title": "ईमेल वेरिफायर: बल्क अपलोड और हिस्ट्री",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "Choose CSV file और file के नियम",
+   "language": "hi",
+   "video": "CRM-097",
+   "title": "ईमेल वेरिफायर: बल्क अपलोड और हिस्ट्री",
+   "start": 26.8,
+   "time": "0:26",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "History table और toolbar",
+   "language": "hi",
+   "video": "CRM-097",
+   "title": "ईमेल वेरिफायर: बल्क अपलोड और हिस्ट्री",
+   "start": 48.2,
+   "time": "0:48",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "Filters: Status, Source, dates",
+   "language": "hi",
+   "video": "CRM-097",
+   "title": "ईमेल वेरिफायर: बल्क अपलोड और हिस्ट्री",
+   "start": 66.8,
+   "time": "1:06",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "MCP: bulk check और history",
+   "language": "hi",
+   "video": "CRM-097",
+   "title": "ईमेल वेरिफायर: बल्क अपलोड और हिस्ट्री",
+   "start": 80.3,
+   "time": "1:20",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
   {
    "topic": "Move leads",
    "language": "en",

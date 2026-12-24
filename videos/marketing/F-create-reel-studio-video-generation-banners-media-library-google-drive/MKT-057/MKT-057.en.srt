@@ -1,0 +1,92 @@
+1
+00:00:05,853 --> 00:00:10,465
+Reel Studio is where you make short
+vertical videos inside the portal:
+
+2
+00:00:10,503 --> 00:00:15,240
+pick footage, tell the editor what to cut,
+and watch the reel change live.
+
+3
+00:00:16,037 --> 00:00:16,937
+Why?
+
+4
+00:00:17,412 --> 00:00:22,617
+Your footage, brand assets and posting all
+live in one place, so a reel goes from
+
+5
+00:00:22,637 --> 00:00:25,125
+idea to post without another app.
+
+6
+00:00:25,889 --> 00:00:27,827
+The content team works here.
+
+7
+00:00:28,603 --> 00:00:32,758
+The guide has three steps:
+start a reel and paste a Google Drive
+
+8
+00:00:32,778 --> 00:00:37,833
+folder link if your footage is there;
+create with AI, add stock or your own
+
+9
+00:00:37,853 --> 00:00:42,653
+files and cut on the timeline;
+then validate, export and post.
+
+10
+00:00:43,453 --> 00:00:47,620
+The table lists every reel,
+newest edit first: the cover,
+
+11
+00:00:47,640 --> 00:00:52,495
+the length, the last network check,
+such as Checks pass or Needs attention,
+
+12
+00:00:52,515 --> 00:00:55,016
+and the posts and views it has earned.
+
+13
+00:00:55,807 --> 00:01:00,744
+New reel asks for a name and,
+optionally, a Google Drive folder link.
+
+14
+00:01:01,407 --> 00:01:06,012
+The pencil opens a reel in the studio,
+and the bin deletes it after asking you
+
+15
+00:01:06,032 --> 00:01:06,932
+first.
+
+16
+00:01:07,612 --> 00:01:12,337
+With MCP, say: create a reel project named
+Diwali Teaser.
+
+17
+00:01:13,012 --> 00:01:18,292
+marketing_create_reel_project makes it;
+marketing_reel_projects lists your reels,
+
+18
+00:01:18,312 --> 00:01:20,937
+and deleting one asks you to confirm.
+
+19
+00:01:22,749 --> 00:01:27,749
+Next, Reel Studio Chat:
+describe the reel to the AI editor.
+
+20
+00:01:28,412 --> 00:01:29,849
+Thanks for watching.

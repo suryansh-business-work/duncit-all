@@ -1,0 +1,166 @@
+{
+  "id": "CRM-060",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Lead quality"
+  },
+  "order": 6,
+  "language": "en",
+  "summary": "See how good your leads are, per type and week by week.",
+  "covers": [
+    {
+      "topic": "Quality Analytics page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Lead type cards",
+      "start": 25.7,
+      "time": "0:25",
+      "seg": "s04"
+    },
+    {
+      "topic": "Type tabs",
+      "start": 39,
+      "time": "0:38",
+      "seg": "s05"
+    },
+    {
+      "topic": "Distribution and classifications",
+      "start": 47.8,
+      "time": "0:47",
+      "seg": "s06"
+    },
+    {
+      "topic": "Weekly trend",
+      "start": 63.5,
+      "time": "1:03",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: quality summary",
+      "start": 74,
+      "time": "1:13",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 95.13,
+  "title": "Quality Analytics (1/2): score, rate, distribution and trend",
+  "description": "Lead Quality Analytics: a card per lead type with the average score, qualified and not qualified counts, pending verification, failed gates and items to verify; type tabs; the score distribution and classifications charts with a table view; and the weekly trend.",
+  "labels": [
+    "CRM",
+    "lead quality",
+    "analytics",
+    "charts",
+    "trend",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.81,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 20.78,
+      "time": "0:20",
+      "title": "Who uses it"
+    },
+    {
+      "start": 25.35,
+      "time": "0:25",
+      "title": "What you can do"
+    },
+    {
+      "start": 73.67,
+      "time": "1:13",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 87.81,
+      "time": "1:27",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_lead_quality_analytics",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Give the lead quality summary for venue leads.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-060.en.1080p.mp4",
+    "CRM-060.en.720p.mp4",
+    "CRM-060.en.480p.mp4",
+    "CRM-060.en.360p.mp4",
+    "CRM-060.en.srt",
+    "CRM-060.en.vtt",
+    "CRM-060.en.transcript.txt",
+    "CRM-060.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-060.en.1080p.mp4",
+      "bytes": 15705495
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-060.en.720p.mp4",
+      "bytes": 6930580
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-060.en.480p.mp4",
+      "bytes": 3848334
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-060.en.360p.mp4",
+      "bytes": 2461633
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "Numbers are live production numbers on the day of recording."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T02:02:32.563Z",
+  "playlist_dir": "F-lead-quality"
+}

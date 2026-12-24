@@ -1,0 +1,21 @@
+Real-Time Dashboard: live board and filters
+ADM-013 · EN
+
+[0:05] What it is
+This is the Real-Time Dashboard. It is a live board of registered members, people active right now, and store downloads, updating as it happens.
+
+[0:16] Why it exists
+Why? You can watch a launch or a campaign land as it happens, instead of waiting for tomorrow report.
+
+[0:24] Who uses it
+Growth and marketing teams use it on launch days.
+
+[0:28] What you can do
+The green Live chip shows that the board is connected, with the time of the last sync. Below it are the KPI tiles: total registered, new registrations, new today, active now in the last five minutes, and growth. Then the registrations and downloads of each platform.
+Use the filters at the top: country, state, city and platform, and the time range. The numbers change with them, and the choices stay in the web address, so you can share the exact view. Refresh now pulls the latest numbers.
+
+[1:11] Do it with MCP
+Do it with MCP. Ask how many members signed up today in Lucknow, split by Android, iOS and mWeb, and how many are active now. The assistant calls analytics live users dashboard, which only reads, with the same filters as the board.
+
+[1:31] Outro
+Thanks for watching.

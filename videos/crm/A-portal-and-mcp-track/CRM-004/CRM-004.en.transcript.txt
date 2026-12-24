@@ -1,0 +1,24 @@
+CRM MCP safety: permissions, reason, confirmation and limits
+CRM-004 · EN
+
+[0:05] What it is
+Before any CRM tool runs, the call passes the same checks: your own permissions, a reason in one sentence, your yes for risky actions, and the same field rules as the portal form.
+
+[0:18] Why it exists
+Why? An assistant must never invent a lead, skip a form rule, or delete something without your yes.
+
+[0:27] Who uses it
+Who does this cover? Every CRM user who connects an AI app. Activity shows you your own calls; MCP managers see everyone.
+
+[0:39] What you can do
+Open a tool. mcp_reason says why the call is made, is required for every change and is saved with the call. mcp_guard is the injection guard. mcp_confirm must be true on a delete, and only after you agree.
+Activity lists every call. Search crm_delete: each delete carries its reason, written after the user said yes, such as user approved, host duplicate of an existing venue lead.
+Now search crm and filter Outcome to Invalid, Denied and Blocked. Invalid means wrong or missing fields. Denied means your role or a read-only connection does not allow it. Blocked means the guard found injected instructions.
+Open a refused call. It says nothing was saved, and exactly why: this venue needed one way to verify it, such as Instagram, website, phone or email. The assistant must ask you, never guess.
+Settings belongs to MCP managers. Allow write tools is the kill switch: off stops every change for everyone at once, while reading keeps working. The default guard is Block. We only look here, and a pace limit set by the tech team slows any app that calls too fast.
+
+[2:49] Do it with MCP
+From your assistant, mcp_my_usage sums up your own calls, errors and blocked calls, and mcp_describe_tool says whether a tool needs your yes. Ask: show what I changed through MCP today, and which of those needed confirmation. For the call-by-call list, open Activity.
+
+[3:11] Outro
+Next, flagship prompt one: find new leads with AI, review them, then add. Thanks for watching.

@@ -1,0 +1,21 @@
+External Lead Discovery: what it does and the anchors table
+ONB-074 · EN
+
+[0:05] What it is
+External Lead Discovery is optional AI research that looks for new hosts, venues and communities that are not in Duncit yet. Nearby matching does not use it.
+
+[0:17] Why it exists
+It finds what the CRM does not know yet. Strategic Onboarding finds what Duncit already has.
+
+[0:26] What it is used for
+Onboarding and CRM managers. It needs the external lead discovery feature flag to be on.
+
+[0:34] What you can do
+Three tabs hold the anchors: Hosts, Venues and Communities. The table shows the name, city, area, category, onboarding status, when it was last researched, the connections and the research status. Almost every anchor says not researched, one says failed.
+Tick several rows for bulk actions. The row menu has Open network, Start AI research, Open partner record and Open CRM lead. Repeating research and Compatibility weights sit at the top right.
+
+[1:10] Do it with MCP
+Ask for the venue anchors that were never researched. The assistant reads them with strategic list anchors, which only reads.
+
+[1:21] Outro
+Thanks for watching.

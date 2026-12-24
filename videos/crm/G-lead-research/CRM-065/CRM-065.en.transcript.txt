@@ -1,0 +1,22 @@
+Approve or reject candidates
+CRM-065 · EN
+
+[0:05] What it is
+From the review queue you decide in bulk: add candidates to the CRM as leads, or reject them.
+
+[0:12] Why it exists
+The CRM stays clean of weak or duplicate leads.
+
+[0:17] Who uses it
+Sales ops, clearing the queue after research.
+
+[0:21] What you can do
+Tick the rows you want. Two buttons appear in the toolbar, with the count: Reject and Add to CRM.
+Add to CRM adds only qualified candidates that are not already in the CRM, each with its own result. Add even if not qualified is for ones you checked yourself; duplicates are never added. We cancel here.
+Reject removes candidates from the queue without adding them. A short reason, up to 300 characters, is saved with the decision.
+
+[0:59] Do it with MCP
+With MCP, add_qualified_leads adds candidates and crm_reject_crm_lead_candidates rejects them. Both change data, so they ask for your confirmation and a reason.
+
+[1:13] Outro
+Next, the candidate drawer. Thanks for watching.

@@ -1,0 +1,56 @@
+{
+  "id": "PAR-019",
+  "lang": "hi",
+  "duration": 126.2,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 10.42,
+      "text": "Post a gig आपके event या workshop के लिए मदद hire करने का form है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 11.08,
+      "end": 19.54,
+      "text": "क्यों? आपके पास के freelancers gig देखते हैं और हाथ उठाते हैं, आपको इधर-उधर call नहीं करना पड़ता।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.19,
+      "end": 24.28,
+      "text": "Event वाले: hosts, venues, clubs और brands।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 24.93,
+      "end": 39.5,
+      "text": "जो roles चाहिए वे चुनिए और साफ़ title और details दीजिए। Event date, country, state और city, optional venue, rupees में budget और कितने लोग डालिए। फिर contact name और phone।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 40.16,
+      "end": 58.84,
+      "text": "Post gig उसे publish करता है। My gig posts आपके gigs दिखाता है। किसी को खोलकर Interested freelancers देखिए, और Edit gig या Close gig इस्तेमाल कीजिए। Closed gig फिर से खोला जा सकता है। यहाँ हम कुछ post या close नहीं करते।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 97.89,
+      "end": 119.93,
+      "text": "पूछिए: 12 January को Lucknow में decorator gig post करो। Assistant gig jobs create gig job चलाता है, एक write, और पहले जो कुछ बाकी है वह पूछता है, जैसे budget और contact। Close करने के लिए gig jobs set gig job status, और gig jobs gig job interests पढ़ता है कि कौन interested है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 121.6,
+      "end": 123.7,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

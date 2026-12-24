@@ -1,0 +1,56 @@
+{
+  "id": "ADM-014",
+  "lang": "en",
+  "duration": 82.45,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.17,
+      "text": "Under the KPI tiles are the panels of the board: registration growth, sign-ups by platform, members by city, store downloads, and a cities table."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.83,
+      "end": 22.81,
+      "text": "Why? They show where, on what device, and how fast members arrive."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.47,
+      "end": 26.65,
+      "text": "Marketing and city teams read these panels."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.3,
+      "end": 44.49,
+      "text": "The donut splits sign-ups by Android, iOS and mWeb. An older account may have no recorded platform, and a note says how many. The map shows members by city, and the store downloads panel shows downloads from the app stores."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.15,
+      "end": 58.17,
+      "text": "The cities table lists each city with its registered members, platforms, new members in the period, growth, and active now. It has column filters, a column chooser, and a download."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 58.83,
+      "end": 76.2,
+      "text": "Do it with MCP. Ask which five cities had the most sign ups in the last seven days, and what share came from iOS. The assistant calls analytics live users dashboard, which only reads, and ranks the cities from the same data as the table."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 77.85,
+      "end": 79.42,
+      "text": "Thanks for watching."
+    }
+  ]
+}

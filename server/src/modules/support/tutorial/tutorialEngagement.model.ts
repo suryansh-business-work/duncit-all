@@ -18,12 +18,33 @@ tutorialLikeSchema.index({ tutorial_id: 1, user_id: 1 }, { unique: true });
 
 export const TutorialLikeModel = model<ITutorialLike>('TutorialLike', tutorialLikeSchema);
 
-/** A member's comment. Deleting one stamps `deleted_at`; the row stays. */
+/** Replies nest this deep: 0 a comment, 1 a reply, 2 a reply to a reply. */
+export const TUTORIAL_COMMENT_MAX_DEPTH = 2;
+
+/**
+ * A member's comment or reply. Removing one that nobody answered stamps
+ * `deleted_at` and it vanishes; removing one that has replies stamps
+ * `removed_at` instead, so it stays as "removed" and its replies keep their
+ * place. A row written before replies existed has none of the new fields, which
+ * read as a live top-level comment with no likes.
+ */
 export interface ITutorialComment extends Document {
   tutorial_id: Types.ObjectId;
   user_id: Types.ObjectId;
   text: string;
+  /** The comment this answers, null for a top-level one; a reply to a depth-2 comment hangs on that comment's own parent. */
+  parent_id: Types.ObjectId | null;
+  depth: number;
+  /** Replies still on show (a removed one that has replies of its own counts until it goes). */
+  reply_count: number;
+  like_count: number;
+  share_count: number;
+  edited_at: Date | null;
   deleted_at: Date | null;
+  removed_at: Date | null;
+  /** Who removed it: its author, or the moderator's account. */
+  removed_by: Types.ObjectId | null;
+  removed_reason: string;
   created_at: Date;
   updated_at: Date;
 }
@@ -33,12 +54,25 @@ const tutorialCommentSchema = new Schema<ITutorialComment>(
     tutorial_id: { type: Schema.Types.ObjectId, ref: 'Tutorial', required: true },
     user_id: { type: Schema.Types.ObjectId, ref: 'User', required: true },
     text: { type: String, required: true, trim: true },
+    parent_id: { type: Schema.Types.ObjectId, ref: 'TutorialComment', default: null },
+    depth: { type: Number, default: 0, min: 0, max: TUTORIAL_COMMENT_MAX_DEPTH },
+    reply_count: { type: Number, default: 0, min: 0 },
+    like_count: { type: Number, default: 0, min: 0 },
+    share_count: { type: Number, default: 0, min: 0 },
+    edited_at: { type: Date, default: null },
     deleted_at: { type: Date, default: null },
+    removed_at: { type: Date, default: null },
+    removed_by: { type: Schema.Types.ObjectId, ref: 'User', default: null },
+    removed_reason: { type: String, default: '' },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
 // The comment drawer: one tutorial's live comments, newest first.
 tutorialCommentSchema.index({ tutorial_id: 1, deleted_at: 1, created_at: -1 });
+// One thread level (top-level is parent_id null, replies the parent's id), newest or oldest first.
+tutorialCommentSchema.index({ tutorial_id: 1, parent_id: 1, deleted_at: 1, created_at: -1 });
+// The same level, most liked first.
+tutorialCommentSchema.index({ tutorial_id: 1, parent_id: 1, deleted_at: 1, like_count: -1, created_at: -1 });
 
 export const TutorialCommentModel = model<ITutorialComment>('TutorialComment', tutorialCommentSchema);
 

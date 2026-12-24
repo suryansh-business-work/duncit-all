@@ -1,0 +1,17 @@
+फनल: लॉस्ट रीज़न, बॉटलनेक और KPI
+
+CRM Leads Funnel की टोटल वाली पंक्ति: लीड, open, won, lost, win rate, lead to win, expected wins, days to win और stale leads, हर एक का मतलब hover पर। फिर Bottleneck चिप, उन लीड का बैनर जिनका status अब कोई स्टेज नहीं है, Lost leads कार्ड और By lead type कार्ड।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:12 यह क्यों है
+0:16 कौन इस्तेमाल करता है
+0:20 आप क्या कर सकते हैं
+1:22 MCP से कैसे करें
+1:41 समापन
+
+MCP tools: crm_crm_lead_funnel (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "What is the bottleneck stage and why do we lose leads?"
+
+#Duncit #CRM #LeadsFunnel #KPIs #bottleneck #lostleads #MCP

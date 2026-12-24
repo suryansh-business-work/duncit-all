@@ -1,0 +1,21 @@
+Composer extras: files, location, AI suggest reply और fill-in-the-blanks
+MKT-042 · HI
+
+[0:05] यह क्या है
+Message box के नीचे composer के helpers हैं: attach, location, Suggest reply और tracked links।
+
+[0:13] यह क्यों है
+क्यों? Replies तेज़ होते हैं, और checks वह message रोक देते हैं जिसे network मना कर देता।
+
+[0:21] कौन इस्तेमाल करता है
+तस्वीर, जगह या link के साथ reply करने वाला हर व्यक्ति इन्हें इस्तेमाल करता है।
+
+[0:28] आप क्या कर सकते हैं
+Attach, file को network के हिसाब से जाँचता है: कौन से types और कितनी बड़ी। Location एक जगह भेजता है। आपका लिखा कोई भी duncit.com link tracked link बन जाता है, ताकि बाद में दिखे किसने click किया। Overview card बताता है कि हर network क्या allow करता है।
+Suggest reply chat के आधार पर AI से draft माँगता है, जिसे आप भेजने से पहले बदलते हैं। अगर draft में अब भी कुछ खाली है, जैसे तारीख या link, तो fill-in-the-blanks dialog भेजने से पहले उन्हें माँगता है। ये सिर्फ़ तब दिखते हैं जब chat की window खुली हो।
+
+[1:10] MCP से कैसे करें
+MCP से पूछिए: Hindi में reply suggest करो, और बताओ कौन से blanks बचे हैं। असिस्टेंट marketing_suggest_social_message से draft करता है, जो AI इस्तेमाल करता है। marketing_send_social_chat_message confirm माँगता है, और placeholders सिर्फ़ आपके कहने पर भेजता है।
+
+[1:32] समापन
+अगले वीडियो में AI pause banners, auto-reply switch और reply options। धन्यवाद।

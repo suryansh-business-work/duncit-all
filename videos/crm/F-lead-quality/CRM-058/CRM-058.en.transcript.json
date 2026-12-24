@@ -1,0 +1,63 @@
+{
+  "id": "CRM-058",
+  "lang": "en",
+  "duration": 86.15,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.44,
+      "text": "Under the three refresh buttons is Preview changes. It answers one question: what would a recheck change?"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.1,
+      "end": 18.44,
+      "text": "You see the impact first, and only then decide to store it."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.1,
+      "end": 22.73,
+      "text": "Data owners testing a recheck or a model change."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.39,
+      "end": 36.8,
+      "text": "Open it. The dialog shows the score now and after a recheck: 83 to 83, no change. When items would move, each one is listed with its status before and after."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 37.46,
+      "end": 50.1,
+      "text": "The first switch adds the Instagram, Google Maps and website checks. The second scores with the draft model instead of the published one, which helps before you publish a model change."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 50.76,
+      "end": 61.36,
+      "text": "The note at the bottom says it plainly: nothing has been saved. To apply it, use Recalculate or Reverify. Close the dialog."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 62.03,
+      "end": 78.28,
+      "text": "With MCP, ask: preview the score of this lead if recalculated. preview_lead_quality_recalculation gives the same dry run item by item, and crm_preview_crm_lead_quality can add the outside checks or the draft."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 79.94,
+      "end": 85.25,
+      "text": "Next, record evidence with a source link. Thanks for watching."
+    }
+  ]
+}

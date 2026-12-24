@@ -1,0 +1,21 @@
+Survey insights
+ONB-065 · EN
+
+[0:05] What it is
+Survey Insights shows a funnel and a per question analysis of one survey.
+
+[0:13] Why it exists
+It tells you which questions work and which ones lose people.
+
+[0:17] What it is used for
+Onboarding and marketing staff.
+
+[0:20] What you can do
+Choose a date range. The funnel tiles show views, starts, completions, verified, the average time and how many are still in progress. A daily chart shows the completions.
+Below are cards for each question: bars for each option, the average rating, the NPS split and sample text answers.
+
+[0:44] Do it with MCP
+Ask for the insights of a survey over thirty days. The assistant reads them with onboarding external survey insights and onboarding external survey, and names the question that loses the most people. Both only read.
+
+[1:01] Outro
+Thanks for watching.

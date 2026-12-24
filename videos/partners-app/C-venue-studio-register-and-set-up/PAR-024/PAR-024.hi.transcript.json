@@ -1,0 +1,63 @@
+{
+  "id": "PAR-024",
+  "lang": "hi",
+  "duration": 92.88,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.72,
+      "text": "यह venue registration form है। बाईं तरफ rail पाँच sections दिखाती है। सबसे पहले Venue Details आता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.38,
+      "end": 23.25,
+      "text": "यह क्यों ज़रूरी है? ये details आपकी public venue listing बनती हैं जिसे hosts और members देखते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.91,
+      "end": 28.44,
+      "text": "नए venue owners, या कोई owner जो एक और venue जोड़ रहा है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.1,
+      "end": 40.32,
+      "text": "Venue का नाम और दो हज़ार characters तक का description लिखिए। Media picker से cover image upload कीजिए, gallery images और video या YouTube link जोड़िए।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 40.97,
+      "end": 55.97,
+      "text": "Super category, category और sub category चुनिए, और Add category से और जोड़िए। फिर address: line one, country, state, city और locality। Open in Maps pin की जाँच करता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 56.63,
+      "end": 68.32,
+      "text": "Save and continue इस section को save करके Venue Documents पर ले जाता है। Rail से आप किसी भी section पर वापस आ सकते हैं। हम यहाँ save किए बिना रुकते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 68.98,
+      "end": 86.62,
+      "text": "पूछिए: Demo Cafe नाम का venue शुरू करो। Assistant venues venue registration config से allowed categories पढ़ता है, फिर venues submit venue step1 चलाता है, एक write। यह हर खाली field आपसे पूछता है और कभी address नहीं बनाता।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 88.28,
+      "end": 90.38,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

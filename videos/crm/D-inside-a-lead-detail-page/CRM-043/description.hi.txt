@@ -1,0 +1,17 @@
+लिंक्ड होस्ट और कस्टम फील्ड टैब
+
+venue से जुड़ी host लीड, और admin के Dynamic Fields में बनाए अतिरिक्त फ़ील्ड। इस लीड के लिए दोनों बिना मान के दिखाए गए।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:25 कौन इस्तेमाल करता है
+0:30 आप क्या कर सकते हैं
+0:51 MCP से कैसे करें
+1:03 समापन
+
+MCP tools: crm_crm_dynamic_fields (सिर्फ़ पढ़ना), crm_venue_lead (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show the custom field values for this lead."
+
+#Duncit #CRM #Linkedhosts #Customfields #DynamicFields #MCP

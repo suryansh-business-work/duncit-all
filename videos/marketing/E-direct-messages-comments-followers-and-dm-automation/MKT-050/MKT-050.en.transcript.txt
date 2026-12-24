@@ -1,0 +1,21 @@
+Comment automation settings
+MKT-050 · EN
+
+[0:05] What it is
+Comment automation lets the AI answer some comments, and take down abusive ones, by itself.
+
+[0:12] Why it exists
+Why? To keep up with many comments without losing control: limits and approvals stay in place.
+
+[0:20] Who uses it
+Only managers change it.
+
+[0:23] What you can do
+The automation switch turns it all on or off. Then the kinds of comment the AI may answer, such as a price or a link question, and the kinds it may delete, with the severity from which it acts.
+Wait for approval sends every automatic action to Approvals first. The delete cap limits take-downs per day, and the last seven days show what automation did. We close without saving.
+
+[0:52] Do it with MCP
+With MCP, ask: show the comment automation settings and the last seven days. The assistant reads marketing_social_comment_settings. marketing_update_social_comment_settings replaces every setting, so it asks you to confirm.
+
+[1:10] Outro
+Next, Followers: account cards, update the list, add a file. Thanks for watching.

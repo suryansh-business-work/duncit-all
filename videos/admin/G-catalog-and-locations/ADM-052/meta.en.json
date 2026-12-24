@@ -1,0 +1,172 @@
+{
+  "id": "ADM-052",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "Catalog and locations"
+  },
+  "order": 5,
+  "language": "en",
+  "summary": "The settings for the vibe tabs on the Home screen. You see the All tab icon in light and dark mode, the colour contrast, the icon layout, the Show all categories switch, and the heading and sub-heading boxes.",
+  "covers": [
+    {
+      "topic": "Home vibe settings",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: the first thing on Home",
+      "start": 13.8,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 19.2,
+      "time": "0:19",
+      "seg": "s03"
+    },
+    {
+      "topic": "The All tab icon",
+      "start": 22.4,
+      "time": "0:22",
+      "seg": "s04"
+    },
+    {
+      "topic": "Show all categories",
+      "start": 41.3,
+      "time": "0:41",
+      "seg": "s05"
+    },
+    {
+      "topic": "Heading and sub-heading",
+      "start": 53.2,
+      "time": "0:53",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: platform_branding, platform_update_branding",
+      "start": 68.2,
+      "time": "1:08",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 89.07,
+  "title": "Home vibe settings: the All icon and headings",
+  "description": "The settings for the vibe tabs on the Home screen. You see the All tab icon in light and dark mode, the colour contrast, the icon layout, the Show all categories switch, and the heading and sub-heading boxes.",
+  "labels": [
+    "Admin",
+    "categories",
+    "home",
+    "vibe",
+    "branding"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.52,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 18.86,
+      "time": "0:18",
+      "title": "Who uses it"
+    },
+    {
+      "start": 22.14,
+      "time": "0:22",
+      "title": "What you can do"
+    },
+    {
+      "start": 67.91,
+      "time": "1:07",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 84.18,
+      "time": "1:24",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "platform_branding",
+      "mode": "R"
+    },
+    {
+      "name": "platform_update_branding",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Set the Home vibe heading to 'Pick your vibe'.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-052.en.1080p.mp4",
+    "ADM-052.en.720p.mp4",
+    "ADM-052.en.480p.mp4",
+    "ADM-052.en.360p.mp4",
+    "ADM-052.en.srt",
+    "ADM-052.en.vtt",
+    "ADM-052.en.transcript.txt",
+    "ADM-052.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-052.en.1080p.mp4",
+      "bytes": 13009064
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-052.en.720p.mp4",
+      "bytes": 5985979
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-052.en.480p.mp4",
+      "bytes": 3271203
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-052.en.360p.mp4",
+      "bytes": 2068195
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T06:05:13.843Z",
+  "playlist_dir": "G-catalog-and-locations",
+  "needs_decision": "Read only: the Save buttons are pointed at and never pressed, because these settings change what every member sees on Home."
+}

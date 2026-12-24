@@ -1,0 +1,21 @@
+Verification logs
+ONB-082 · EN
+
+[0:05] What it is
+Verification Logs is the shared trail of every vendor check, every one rupee bank check, every admin review and every settings change, newest first.
+
+[0:16] Why it exists
+Staff can see which checks passed, failed or were attempted, and when. Numbers show only their last four digits.
+
+[0:25] What it is used for
+Onboarding managers and support staff.
+
+[0:29] What you can do
+The table has the time, the person, the check, the document, the vendor, the outcome, the mode, the details and who did it. The search box finds a message or the last four digits. On production no check has run yet, so the table says so.
+Each column has a filter: When, Check, Document, Vendor, Outcome and Mode. Use Outcome to find failures.
+
+[0:57] Do it with MCP
+Ask for failed verifications in the last seven days. The assistant reads the log with users verification logs table, which only reads. Numbers come as the last four digits, so no full ID leaves the system.
+
+[1:14] Outro
+Thanks for watching.

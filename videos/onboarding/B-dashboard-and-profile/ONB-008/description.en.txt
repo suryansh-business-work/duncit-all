@@ -1,0 +1,17 @@
+Your profile page
+
+The Profile page every Duncit portal shares. You see your account details, your access roles and where to sign out, and the MCP tools that show the same account.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:21 What it is used for
+0:27 What you can do
+0:43 Do it with MCP
+0:56 Outro
+
+MCP tools: mcp_whoami (read-only)
+Sample prompt: "Show my profile name, email and roles as Duncit MCP sees them."
+
+#Duncit #Onboarding #profile #account #roles #signout

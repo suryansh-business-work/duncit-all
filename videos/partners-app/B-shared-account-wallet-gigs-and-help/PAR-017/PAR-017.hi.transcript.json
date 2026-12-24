@@ -1,0 +1,56 @@
+{
+  "id": "PAR-017",
+  "lang": "hi",
+  "duration": 80.26,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 11.24,
+      "text": "Support एक contact form है जो आपका सवाल सीधे Duncit team तक भेजता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 11.9,
+      "end": 20.51,
+      "text": "क्यों? जब FAQ से हल न हो, तो form आपकी problem को tracked रास्ता देता है, खोया हुआ message नहीं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.16,
+      "end": 29.49,
+      "text": "कोई भी partner जिसे problem है: venue request, host application, product listing, payout, या कुछ technical।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.15,
+      "end": 39.49,
+      "text": "आपका नाम और email पहले से भरे होते हैं। एक category चुनिए, जैसे Payout or earning, ताकि यह सही team तक पहुँचे।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 40.15,
+      "end": 56.14,
+      "text": "छोटा subject और साफ़ message लिखिए: क्या हुआ, कौन सा pod या venue, और कब। Send to support उसे भेज देता है, और हरा message पुष्टि करता है। हम यहीं रुकते हैं ताकि कोई असली request न जाए।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 56.8,
+      "end": 73.98,
+      "text": "पूछिए: payout के सवाल पर support message भेजो। Assistant website submit contact form चलाता है, एक write जिसे reason चाहिए। यह हर खाली field आपसे पूछता है, जैसे subject और message, और कभी खुद नहीं बनाता।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 75.66,
+      "end": 77.76,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

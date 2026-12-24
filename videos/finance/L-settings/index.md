@@ -1,12 +1,13 @@
 # FINANCE playlist L: Settings
 
-3 of 4 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+4 of 4 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
 | FIN-059 | Default Deductions: platform fee and commissions | Default Deductions: प्लेटफ़ॉर्म फ़ी और कमीशन | 2:05 | 2:10 | Default Deductions holds the numbers that decide what Duncit keeps on every new order: platform fee, host commission, venue commission, venue offer pricing, product commission, club admin cut and the backout deduction. This video explains how pod money flows and each card. Nothing was saved. |
 | FIN-060 | GST Registration: charging GST on or off | GST Registration: GST चार्ज करना या नहीं | 1:52 | 1:53 | The GST card on Default Deductions says whether Duncit charges GST at all. This video explains the registered switch, the GSTIN, the GST percentage and the line that says if GST is being charged now. On production Duncit is shown as not registered, so no GST is charged on new bills. Nothing was toggled. |
 | FIN-061 | Food Menu Defaults: GST on venue food | Food Menu Defaults: वेन्यू फ़ूड पर GST | 1:53 | 2:01 | Food Menu Defaults sets how GST meets the food prices of venues that take QR orders: prices include GST or GST is added on top, and the GST percentage. Every venue follows it unless it sets its own. This video explains the choice, the limits and that a change only prices the next order. Nothing was saved. |
+| FIN-062 | Slack alerts: one channel per money event | Slack alerts: हर मनी इवेंट का एक चैनल | 1:56 | 2:02 | Slack alerts routes each Finance event to a Slack channel: withdrawals, failed payouts, payroll, refunds, payment claims, failed bookings, backout refunds and expense claims. This video explains the thirteen events, the channel picker, Send test, and what Off does. Nothing was saved and no test message was sent. |
 
 ## What is covered where
 
@@ -27,6 +28,11 @@
 | Finance managers | FIN-061 | 0:32 |
 | Included or added, and the rate | FIN-061 | 0:37 |
 | MCP: finance_food_tax_defaults | FIN-061 | 1:27 |
+| Finance events to Slack | FIN-062 | 0:05 |
+| Why route events | FIN-062 | 0:16 |
+| Who can edit | FIN-062 | 0:27 |
+| Thirteen events, channel and test | FIN-062 | 0:36 |
+| MCP: communications_slack_alert_settings | FIN-062 | 1:28 |
 
 ## Videos
 
@@ -134,4 +140,39 @@ Shown where (EN):
 - 0:32 Finance managers
 - 0:37 Included or added, and the rate
 - 1:27 MCP: finance_food_tax_defaults
+
+### FIN-062: Slack alerts: one channel per money event
+
+Hindi title: Slack alerts: हर मनी इवेंट का एक चैनल
+
+Length: EN 1:56, HI 2:02. Tags: Finance, Slack, alerts, notifications, settings, MCP.
+
+Slack alerts routes each Finance event to a Slack channel: withdrawals, failed payouts, payroll, refunds, payment claims, failed bookings, backout refunds and expense claims. This video explains the thirteen events, the channel picker, Send test, and what Off does. Nothing was saved and no test message was sent.
+
+MCP tools: communications_slack_alert_settings (R), communications_update_slack_alert_routes (W), communications_send_slack_alert_test (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:16 Why it exists
+- 0:27 Who uses it
+- 0:35 What you can do
+- 1:28 Do it with MCP
+- 1:49 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:18 यह क्यों है
+- 0:29 कौन इस्तेमाल करता है
+- 0:38 आप क्या कर सकते हैं
+- 1:32 MCP से कैसे करें
+- 1:55 समापन
+
+Shown where (EN):
+- 0:05 Finance events to Slack
+- 0:16 Why route events
+- 0:27 Who can edit
+- 0:36 Thirteen events, channel and test
+- 1:28 MCP: communications_slack_alert_settings
 

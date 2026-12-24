@@ -1,0 +1,17 @@
+Roles table: create, edit and delete a role
+
+The list of every role Duncit knows, system and custom. You see the table with key, name, portal and type, and the New Role dialog (filled with an example and cancelled, never saved).
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:12 Why it exists
+0:20 Who uses it
+0:22 What you can do
+1:06 Do it with MCP
+1:28 Outro
+
+MCP tools: users_roles_table (read-only), users_create_role (writes), users_update_role (writes), users_delete_role (writes)
+Sample prompt: "Create a custom role 'REGIONAL_REVIEWER' for the Admin portal, description 'Reviews city data'."
+
+#Duncit #Admin #roles #access #rbac

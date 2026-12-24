@@ -1,0 +1,21 @@
+Recalculate scores from the list toolbar
+CRM-015 · EN
+
+[0:05] What it is
+Recalculate scores, in the list toolbar, rescores every lead of this type with the published Lead Quality Score model.
+
+[0:14] Why it exists
+When the scoring model or the evidence changes, every score in the list stays true.
+
+[0:20] Who uses it
+CRM managers, after a new model is published.
+
+[0:25] What you can do
+Click it and read the dialog. Every venue lead is rescored in the background. Instagram, Google Maps and website checks are not rerun; for those, use Reverify on one lead.
+Recalculate would start the job. This would rescore every real lead, so here we cancel. A running job shows under Tasks at the top, and its progress is kept if you change pages.
+
+[0:53] Do it with MCP
+With MCP, preview_lead_quality_recalculation first shows what would change, without saving. Then recalculate_lead_scores runs it; that one writes and asks for a reason.
+
+[1:07] Outro
+Next, adding a venue lead. Thanks for watching.

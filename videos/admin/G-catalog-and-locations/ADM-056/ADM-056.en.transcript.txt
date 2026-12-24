@@ -1,0 +1,22 @@
+Subscribe for location: notify a launched city
+ADM-056 · EN
+
+[0:05] What it is
+Subscribe for location lists the people who asked to be told when their city launches, and the button that tells them.
+
+[0:13] Why it exists
+Why? It turns waitlist sign ups into members on launch day.
+
+[0:19] Who uses it
+City leads use it on launch day.
+
+[0:22] What you can do
+The Cities table shows each city, whether it is launched, how many people subscribed, how many were notified, and how many are still pending.
+Pick a city to see its subscribers below, with a status of Pending, Sent, Skipped or Failed. Their WhatsApp number comes from their profile.
+Send launch message uses the WhatsApp scenario City launched, and each person is messaged once. It asks you to confirm and then queues the messages. On a launched city it reaches real people, so we only point at it.
+
+[1:00] Do it with MCP
+Do it with MCP. Ask which cities have pending launch subscribers, and how many. The assistant reads platform location subscription cities and platform location subscriptions table. Sending the launch message is platform send location launch message. It reaches real people, so it waits for your yes.
+
+[1:24] Outro
+Thanks for watching.

@@ -1,0 +1,174 @@
+{
+  "id": "CRM-062",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Lead quality"
+  },
+  "order": 8,
+  "language": "en",
+  "summary": "Decide what a good lead means, per lead type.",
+  "covers": [
+    {
+      "topic": "One model per lead type",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Versions and the 100% rule",
+      "start": 28,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "A criterion: gate and switches",
+      "start": 42.4,
+      "time": "0:42",
+      "seg": "s05"
+    },
+    {
+      "topic": "Sub-criteria and automatic checks",
+      "start": 55.3,
+      "time": "0:55",
+      "seg": "s06"
+    },
+    {
+      "topic": "Qualification and bands",
+      "start": 69.3,
+      "time": "1:09",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: read and validate a model",
+      "start": 84,
+      "time": "1:24",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 111.63,
+  "title": "Lead Quality Score settings: criteria, bands, qualification",
+  "description": "The scoring model editor, one model per lead type: criteria with weightage that must add up to 100%, the Enabled and Mandatory gate switches, guidance, sub-criteria with points and an automatic check; then the minimum qualifying score and the classification bands.",
+  "labels": [
+    "CRM",
+    "lead quality",
+    "settings",
+    "criteria",
+    "bands",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 18.12,
+      "time": "0:18",
+      "title": "Why it exists"
+    },
+    {
+      "start": 23.89,
+      "time": "0:23",
+      "title": "Who uses it"
+    },
+    {
+      "start": 27.75,
+      "time": "0:27",
+      "title": "What you can do"
+    },
+    {
+      "start": 83.74,
+      "time": "1:23",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 104.45,
+      "time": "1:44",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "get_lead_quality_settings",
+      "mode": "R"
+    },
+    {
+      "name": "crm_crm_lead_quality_settings",
+      "mode": "R"
+    },
+    {
+      "name": "crm_validate_crm_lead_quality_config",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show the venue lead scoring model and check that the draft is valid.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-062.en.1080p.mp4",
+    "CRM-062.en.720p.mp4",
+    "CRM-062.en.480p.mp4",
+    "CRM-062.en.360p.mp4",
+    "CRM-062.en.srt",
+    "CRM-062.en.vtt",
+    "CRM-062.en.transcript.txt",
+    "CRM-062.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-062.en.1080p.mp4",
+      "bytes": 18196291
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-062.en.720p.mp4",
+      "bytes": 8063556
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-062.en.480p.mp4",
+      "bytes": 4420376
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-062.en.360p.mp4",
+      "bytes": 2786991
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "Nothing was edited or saved: the editor was only shown."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T02:18:12.375Z",
+  "playlist_dir": "F-lead-quality"
+}

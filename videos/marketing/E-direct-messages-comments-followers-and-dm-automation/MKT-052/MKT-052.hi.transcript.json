@@ -1,0 +1,56 @@
+{
+  "id": "MKT-052",
+  "lang": "hi",
+  "duration": 88.22,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 9.39,
+      "text": "Cards के नीचे list है, हर follower की एक row।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 10.06,
+      "end": 20.16,
+      "text": "क्यों? किसी को message किया जा सकता है या नहीं, यह एक जगह तय होता है, network के नियमों और हमारी अपनी do-not-message list से।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.82,
+      "end": 24.75,
+      "text": "यह उन लोगों तक पहुँचने के लिए है जिन्होंने हमें पहले लिखा।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.41,
+      "end": 42.45,
+      "text": "Chips से network चुनें, username या नाम search करें, या सिर्फ़ जिन्हें अभी message किया जा सकता है वह चालू करें। Columns में network, account, message हो सकता है या नहीं, status, हम उन्हें कहाँ से जानते हैं, और तारीखें हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.1,
+      "end": 55.9,
+      "text": "हर row पर Message, Open chat और Open profile हैं, और एक do-not-message switch ताकि automated और bulk messages उस व्यक्ति को हमेशा छोड़ दें। हम यहाँ किसी को message नहीं करते।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 56.56,
+      "end": 80.32,
+      "text": "MCP से पूछिए: वे followers दिखाओ जिन्हें अभी message किया जा सकता है। असिस्टेंट marketing_social_followers_table पढ़ता है। marketing_send_social_follower_message confirm माँगता है, marketing_record_social_follower_message कहीं और भेजे गए message को record करता है, और उसका bulk do-not-message tool एक बार में दो सौ तक लेता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 81.99,
+      "end": 87.33,
+      "text": "अगले वीडियो में कई followers को एक साथ message। धन्यवाद।"
+    }
+  ]
+}

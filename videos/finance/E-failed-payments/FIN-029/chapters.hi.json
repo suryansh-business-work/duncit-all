@@ -6,38 +6,38 @@
     "key": "intro"
   },
   {
-    "start": 5.51,
+    "start": 5.5,
     "time": "0:05",
     "title": "यह क्या है",
     "key": "what"
   },
   {
-    "start": 34.75,
-    "time": "0:34",
+    "start": 15.89,
+    "time": "0:15",
     "title": "यह क्यों है",
     "key": "why"
   },
   {
-    "start": 46.01,
-    "time": "0:46",
+    "start": 27.15,
+    "time": "0:27",
     "title": "कौन इस्तेमाल करता है",
     "key": "who"
   },
   {
-    "start": 54.23,
-    "time": "0:54",
+    "start": 35.38,
+    "time": "0:35",
     "title": "आप क्या कर सकते हैं",
     "key": "do"
   },
   {
-    "start": 98.08,
-    "time": "1:38",
+    "start": 79.22,
+    "time": "1:19",
     "title": "MCP से कैसे करें",
     "key": "mcp"
   },
   {
-    "start": 118.73,
-    "time": "1:58",
+    "start": 99.86,
+    "time": "1:39",
     "title": "समापन",
     "key": "outro"
   }

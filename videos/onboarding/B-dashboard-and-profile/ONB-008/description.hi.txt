@@ -1,0 +1,17 @@
+आपका प्रोफ़ाइल पेज
+
+Profile पेज जो हर Duncit portal में साझा है। आप अपना account detail, access roles और साइन आउट की जगह देखेंगे, और वे MCP tools जो वही account दिखाते हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:25 किस काम आता है
+0:31 आप क्या कर सकते हैं
+0:48 MCP से कैसे करें
+1:03 समापन
+
+MCP tools: mcp_whoami (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show my profile name, email and roles as Duncit MCP sees them."
+
+#Duncit #Onboarding #profile #account #roles #signout

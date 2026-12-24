@@ -1,0 +1,56 @@
+{
+  "id": "MKT-033",
+  "lang": "hi",
+  "duration": 93.13,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 13.54,
+      "text": "कोई भी post खोलें और एक drawer उसके बारे में सब दिखाता है: क्या post हुआ, कहाँ, और कैसा रहा।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.19,
+      "end": 22.62,
+      "text": "क्यों? नतीजे post के ठीक बगल में होते हैं, इसलिए बिना दूसरा पेज खोले आप सीखते हैं क्या चलता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.8,
+      "end": 26.75,
+      "text": "Editors post जाने के बाद इसे खोलते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.42,
+      "end": 43.95,
+      "text": "Drawer network से synced insights और उन्हें कब पढ़ा गया, दिखाता है। जब network ने नए आँकड़े नहीं भेजे, तो एक note यह बताता है। नीचे comments हैं, और AI analysis जो आप माँग सकते हैं, जो credits खर्च करता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 44.61,
+      "end": 63.84,
+      "text": "हर post के अपने actions हैं: Duplicate उसे नए post में कॉपी करता है, Quality उसे score करता है, और Delete उसे हटाता है, network से भी हटाने के विकल्प के साथ। Scheduled post को edit किया जा सकता है, या reschedule के लिए calendar पर दूसरे दिन drag किया जा सकता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 64.49,
+      "end": 84.77,
+      "text": "MCP से पूछिए: पिछले Friday का reel हर account पर कैसा रहा? असिस्टेंट marketing_social_post_insights और marketing_social_post पढ़ता है। marketing_update_scheduled_social_post किसी post को edit या move करता है, और marketing_delete_scheduled_social_post आपसे confirm माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 86.44,
+      "end": 92.23,
+      "text": "अगले वीडियो में Post quality checks और quality report। धन्यवाद।"
+    }
+  ]
+}

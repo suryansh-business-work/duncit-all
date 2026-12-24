@@ -1,0 +1,79 @@
+WEBVTT
+
+1
+00:00:05.850 --> 00:00:10.650
+These are the finishing touches:
+a voice, subtitles and extra footage.
+
+2
+00:00:11.450 --> 00:00:12.350
+Why?
+
+3
+00:00:12.825 --> 00:00:17.918
+Most people watch with the sound off,
+so subtitles matter, and a voice tells the
+
+4
+00:00:17.938 --> 00:00:19.713
+story when they do listen.
+
+5
+00:00:20.516 --> 00:00:23.216
+Every reel gets these before export.
+
+6
+00:00:24.008 --> 00:00:28.676
+In the Voice tab, write what should be
+said, pick a voice and a language,
+
+7
+00:00:28.696 --> 00:00:32.713
+and Generate voiceover:
+the server speaks it and adds the sound to
+
+8
+00:00:32.733 --> 00:00:33.633
+the reel.
+
+9
+00:00:34.261 --> 00:00:38.774
+The Stock tab searches stock videos and
+photos to add as footage.
+
+10
+00:00:39.424 --> 00:00:44.061
+Captions at the top makes subtitles from
+the voice and sets how they look.
+
+11
+00:00:44.854 --> 00:00:50.379
+With MCP, ask for an English voiceover
+from the script, then subtitles.
+
+12
+00:00:51.042 --> 00:00:55.909
+marketing_generate_reel_voiceover and
+marketing_generate_reel_subtitles run on
+
+13
+00:00:55.929 --> 00:01:00.154
+Duncit's AI key, so they ask you to
+confirm; marketing_add_reel_stock_assets
+
+14
+00:01:01.454 --> 00:01:02.867
+adds stock clips.
+
+15
+00:01:04.682 --> 00:01:09.625
+Next, Edit on the timeline:
+scenes, trim, split, motion,
+
+16
+00:01:09.645 --> 00:01:10.745
+transitions.
+
+17
+00:01:11.395 --> 00:01:12.832
+Thanks for watching.

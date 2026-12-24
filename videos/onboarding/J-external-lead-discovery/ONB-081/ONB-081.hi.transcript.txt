@@ -1,0 +1,21 @@
+स्कोर वेट
+ONB-081 · HI
+
+[0:05] यह क्या है
+Compatibility weights drawer में छह weights हैं: category and interests, distance, past events, price and budget, capacity, और contact and booking। इनका जोड़ सौ होना चाहिए।
+
+[0:19] यह क्यों है
+Team तय करती है कि अच्छे match में सबसे ज़रूरी क्या है, इसलिए score अंदाज़े पर नहीं, business पर चलता है।
+
+[0:27] किस काम आता है
+Onboarding managers, या CRM lead।
+
+[0:31] आप क्या कर सकते हैं
+छह weights पढ़िए। ज़्यादा weight उस हिस्से को हर compatibility score में ज़्यादा अहमियत देता है, और नए weights अगली scoring से लागू होते हैं।
+Fields के नीचे drawer total दिखाता है, यहाँ सौ में से सौ। Save weights बदलाव को सेव करता है। मैं weights को जैसा है वैसा छोड़ता हूँ।
+
+[0:54] MCP से कैसे करें
+असिस्टेंट weights को onboarding strategic settings से पढ़ता है। उन्हें onboarding update strategic settings से बदलना रुककर आपकी हाँ माँगता है, और total सौ रहना चाहिए वरना server मना कर देता है।
+
+[1:09] समापन
+देखने के लिए धन्यवाद।

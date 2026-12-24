@@ -1,0 +1,176 @@
+{
+  "id": "ADM-031",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (लिस्ट, क्रिएट, 17 user tabs)"
+  },
+  "order": 14,
+  "language": "hi",
+  "summary": "Strategic Network tab के काम के tools: map filters, contacts और proofs के table columns, shortlists और report export, और वे दो scores जिन्हें कभी मिलाना नहीं है।",
+  "covers": [
+    {
+      "topic": "The working tools",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: research into a shortlist, audited",
+      "start": 13.5,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 22,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "Filters",
+      "start": 25.4,
+      "time": "0:25",
+      "seg": "s04"
+    },
+    {
+      "topic": "Contacts, shortlist and export",
+      "start": 35,
+      "time": "0:34",
+      "seg": "s05"
+    },
+    {
+      "topic": "Quality and compatibility",
+      "start": 51.8,
+      "time": "0:51",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: strategic_get_partner_contact, strategic_get_score_evidence, strategic_export_report",
+      "start": 70.6,
+      "time": "1:10",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 100.33,
+  "title": "Strategic network: फ़िल्टर, कॉन्टैक्ट, शॉर्टलिस्ट और एक्सपोर्ट",
+  "description": "Strategic Network tab के काम के tools: map filters, contacts और proofs के table columns, shortlists और report export, और वे दो scores जिन्हें कभी मिलाना नहीं है।",
+  "labels": [
+    "Admin",
+    "user details",
+    "strategic network",
+    "shortlist",
+    "export"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 13.25,
+      "time": "0:13",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 21.75,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 25.11,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 70.31,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 95.44,
+      "time": "1:35",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "strategic_get_partner_contact",
+      "mode": "R"
+    },
+    {
+      "name": "strategic_get_score_evidence",
+      "mode": "R"
+    },
+    {
+      "name": "strategic_export_report",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Why did these two records get this compatibility score, and what is not proven?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-031.hi.1080p.mp4",
+    "ADM-031.hi.720p.mp4",
+    "ADM-031.hi.480p.mp4",
+    "ADM-031.hi.360p.mp4",
+    "ADM-031.hi.srt",
+    "ADM-031.hi.vtt",
+    "ADM-031.hi.transcript.txt",
+    "ADM-031.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-031.hi.1080p.mp4",
+      "bytes": 12216392
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-031.hi.720p.mp4",
+      "bytes": 5890658
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-031.hi.480p.mp4",
+      "bytes": 3289757
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-031.hi.360p.mp4",
+      "bytes": 2137488
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T02:00:48.901Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "Read only. The owner account has no completed research, so the contacts drawer, the shortlist and the export are explained and the matching table columns are shown, but nothing is opened or exported. Opening a business contact is written to the audit log."
+}

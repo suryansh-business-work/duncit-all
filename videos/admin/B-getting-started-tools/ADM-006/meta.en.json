@@ -1,0 +1,165 @@
+{
+  "id": "ADM-006",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "Getting started tools"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "The top bar that every Duncit console shares. You see the global search, the light and dark switch, the Apps drawer, the Jump to portal list of every console you can open, and the chat with a coworker.",
+  "covers": [
+    {
+      "topic": "The shared top bar",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Same tools in the same place",
+      "start": 20,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses the header",
+      "start": 28.5,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "Global search and the light and dark switch",
+      "start": 34.1,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "Apps drawer and Jump to portal",
+      "start": 47.6,
+      "time": "0:47",
+      "seg": "s05"
+    },
+    {
+      "topic": "Chat with a coworker",
+      "start": 67.3,
+      "time": "1:07",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: no tool for this feature",
+      "start": 74.5,
+      "time": "1:14",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 95.33,
+  "title": "Header tools: search, dark mode, Apps and Jump to portal",
+  "description": "The top bar that every Duncit console shares. You see the global search, the light and dark switch, the Apps drawer, the Jump to portal list of every console you can open, and the chat with a coworker.",
+  "labels": [
+    "Admin",
+    "header",
+    "search",
+    "dark mode",
+    "apps",
+    "jump to portal",
+    "getting started"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 19.69,
+      "time": "0:19",
+      "title": "Why it exists"
+    },
+    {
+      "start": 28.24,
+      "time": "0:28",
+      "title": "Who uses it"
+    },
+    {
+      "start": 33.84,
+      "time": "0:33",
+      "title": "What you can do"
+    },
+    {
+      "start": 74.24,
+      "time": "1:14",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 90.42,
+      "time": "1:30",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [],
+  "mcp_sample_prompt": "No MCP tool for this feature",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-006.en.1080p.mp4",
+    "ADM-006.en.720p.mp4",
+    "ADM-006.en.480p.mp4",
+    "ADM-006.en.360p.mp4",
+    "ADM-006.en.srt",
+    "ADM-006.en.vtt",
+    "ADM-006.en.transcript.txt",
+    "ADM-006.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-006.en.1080p.mp4",
+      "bytes": 9857660
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-006.en.720p.mp4",
+      "bytes": 4770769
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-006.en.480p.mp4",
+      "bytes": 2805823
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-006.en.360p.mp4",
+      "bytes": 1838465
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T18:38:24.354Z",
+  "playlist_dir": "B-getting-started-tools",
+  "needs_decision": "Jump to portal is only opened and closed here: pressing a portal card you cannot open would send a real access request to the admins. No MCP tool exists for the header (it is console chrome)."
+}

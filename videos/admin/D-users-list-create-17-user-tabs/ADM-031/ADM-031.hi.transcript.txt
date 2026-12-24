@@ -1,0 +1,22 @@
+Strategic network: फ़िल्टर, कॉन्टैक्ट, शॉर्टलिस्ट और एक्सपोर्ट
+ADM-031 · HI
+
+[0:05] यह क्या है
+यह Strategic Network tab का काम वाला हिस्सा है: filters, contacts, shortlists और export।
+
+[0:13] यह क्यों है
+क्यों? यह research को एक छोटी list में बदलता है, और हर contact पढ़ना audit log में लिखा जाता है।
+
+[0:21] कौन इस्तेमाल करता है
+Onboarding staff इसे इस्तेमाल करते हैं।
+
+[0:25] आप क्या कर सकते हैं
+Hosts, Venues और Communities filters से map और table में क्या दिखे यह छाँटिए, और Fit all से हर result वापस view में लाइए।
+Table में contact, CRM status और proofs के columns हैं। Contact खोलने पर एक drawer खुलता है, और वह पढ़ना log होता है। आप shortlist सेव कर सकते हैं, और Download report को PDF या Excel में export करता है।
+दो scores कभी मिलाए नहीं जाते। Quality score बताता है कि record कितना अच्छा है। Compatibility बताती है कि दो records एक-दूसरे को कितना सूट करते हैं। Score evidence दोनों के sources दिखाता है, और यह भी कि क्या साबित नहीं हुआ।
+
+[1:10] MCP से कैसे करें
+MCP से करें। पूछिए कि दो records को यह compatibility score क्यों मिला, और क्या साबित नहीं हुआ। असिस्टेंट strategic get score evidence चलाता है। किसी business का contact पढ़ने के लिए वह strategic get partner contact चलाता है, और वह पढ़ना audit होता है। strategic export report आपको file देता है।
+
+[1:35] समापन
+देखने के लिए धन्यवाद।

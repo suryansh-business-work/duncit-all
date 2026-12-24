@@ -1,0 +1,56 @@
+{
+  "id": "ONB-062",
+  "lang": "hi",
+  "duration": 68.51,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.64,
+      "text": "Share survey का public link tracking hint के साथ दिखाता है। Copy link उसे copy करता है। Duplicate survey की copy बनाता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.29,
+      "end": 22.42,
+      "text": "Surveys लोगों तक link से पहुँचते हैं, और duplicate दोबारा बनाने की मेहनत बचाता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.08,
+      "end": 25.37,
+      "text": "Onboarding और marketing staff।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.03,
+      "end": 36.8,
+      "text": "Share एक dialog खोलता है जिसमें public link है और link के अंत में source जैसी tracking जोड़ने का hint है। Copy link उसे आपके clipboard में रखता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 37.45,
+      "end": 48.51,
+      "text": "Duplicate नया title माँगता है, और copy Draft के रूप में शुरू होती है, इसलिए कुछ ग़लती से public नहीं होता। मैं इसे यहाँ cancel करता हूँ।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 49.17,
+      "end": 62.23,
+      "text": "असिस्टेंट onboarding duplicate external survey से duplicate करता है, जिसे सेव होने वाला reason चाहिए, और link को onboarding external survey से वापस पढ़ता है। Copy draft होती है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 63.91,
+      "end": 66.01,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

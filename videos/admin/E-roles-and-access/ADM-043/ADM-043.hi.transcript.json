@@ -1,0 +1,56 @@
+{
+  "id": "ADM-043",
+  "lang": "hi",
+  "duration": 81.37,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.62,
+      "text": "Portal Access उन staff का inbox है जिन्होंने Jump to portal से दूसरा console खोलने की request की।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.28,
+      "end": 19.56,
+      "text": "क्यों? Access कोई व्यक्ति सोचकर देता है, किसी link पर click से नहीं मिलता।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.22,
+      "end": 22.98,
+      "text": "Super Admins इसे इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.64,
+      "end": 34.9,
+      "text": "चार buttons view बदलते हैं: Pending, Approved, Denied और All। Table में दिखता है कि किसने माँगा, किस portal के लिए, कब, और status क्या है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 38.7,
+      "end": 54.28,
+      "text": "Pending row पर Approve व्यक्ति को उस portal का role देता है और email भेजता है। Deny request ठुकरा देता है। दोनों पहले confirm पूछते हैं। अभी कोई request नहीं है, इसलिए table यही बताती है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 54.93,
+      "end": 75.12,
+      "text": "MCP से करें। pending portal access requests माँगिए, और यह भी कि किसने क्या माँगा। असिस्टेंट users approval requests table पढ़ता है। Approve और deny अलग tools हैं, users approve request और users deny request, और दोनों आपकी हाँ का इंतज़ार करते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 76.77,
+      "end": 78.87,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

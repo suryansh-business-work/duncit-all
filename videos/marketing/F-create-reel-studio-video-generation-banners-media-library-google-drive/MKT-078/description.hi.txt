@@ -1,0 +1,17 @@
+Google Drive insights और diagnostics
+
+Google Drive › Insights और Diagnostics: इस्तेमाल हुआ और trash में storage, kind के हिसाब से files गिनना और duplicate copies ढूँढना, और वे checks जो बताते हैं कि Drive क्यों चलता है या नहीं (OAuth client, service account, Drive किससे पढ़ा जाता है, token, API, listing)।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:10 यह क्यों है
+0:18 कौन इस्तेमाल करता है
+0:21 आप क्या कर सकते हैं
+1:00 MCP से कैसे करें
+1:13 समापन
+
+MCP tools: marketing_google_drive_storage (सिर्फ़ पढ़ना), marketing_google_drive_media_stats (सिर्फ़ पढ़ना), marketing_google_drive_duplicates (सिर्फ़ पढ़ना), marketing_google_drive_diagnostics (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Find duplicate files in the Drive."
+
+#Duncit #Marketing #googledrive #insights #diagnostics #duplicates

@@ -1,9 +1,12 @@
 import {
+  deliveryActions,
+  deliveryTone,
   durationText,
   isInCall,
   meetingActions,
   NOTETAKER_BUCKETS,
   shouldPoll,
+  shouldPollDeliveries,
   statusTone,
   type MeetingFacts,
 } from '../meetingRules';
@@ -134,6 +137,32 @@ describe('shouldPoll and durationText', () => {
     expect(durationText(0)).toBeNull();
     expect(durationText(null)).toBeNull();
     expect(durationText(undefined)).toBeNull();
+  });
+});
+
+describe('deliveries', () => {
+  it('lets only a waiting message be cancelled and only a message not waiting or on its way be sent again', () => {
+    expect(deliveryActions('PENDING')).toEqual({ retry: false, cancel: true });
+    expect(deliveryActions('SENDING')).toEqual({ retry: false, cancel: false });
+    for (const status of ['SENT', 'FAILED', 'SKIPPED', 'CANCELLED'] as const) {
+      expect(deliveryActions(status)).toEqual({ retry: true, cancel: false });
+    }
+  });
+
+  it('reads the list again only while a message is waiting or on its way', () => {
+    expect(shouldPollDeliveries([{ status: 'SENT' }, { status: 'PENDING' }])).toBe(true);
+    expect(shouldPollDeliveries([{ status: 'SENDING' }])).toBe(true);
+    expect(shouldPollDeliveries([{ status: 'SENT' }, { status: 'FAILED' }])).toBe(false);
+    expect(shouldPollDeliveries([])).toBe(false);
+  });
+
+  it('colours each state as the portal’s chip does', () => {
+    expect(deliveryTone('PENDING')).toBe('info');
+    expect(deliveryTone('SENDING')).toBe('warning');
+    expect(deliveryTone('SENT')).toBe('success');
+    expect(deliveryTone('FAILED')).toBe('error');
+    expect(deliveryTone('SKIPPED')).toBe('default');
+    expect(deliveryTone('CANCELLED')).toBe('default');
   });
 });
 

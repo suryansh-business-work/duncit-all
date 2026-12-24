@@ -1,0 +1,179 @@
+{
+  "id": "MKT-063",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "क्रिएट: Reel Studio, वीडियो जनरेशन, बैनर, मीडिया लाइब्रेरी, Google Drive"
+  },
+  "order": 7,
+  "language": "hi",
+  "summary": "Reel Studio › sources panel: reel में पहले से मौजूद footage, और reel के Google Drive folder, Media Library, Stock, Pixabay, Jamendo music, अपने upload या generated voice से और जोड़ने के tabs।",
+  "covers": [
+    {
+      "topic": "यह क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों ज़रूरी है",
+      "start": 10.8,
+      "time": "0:10",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन इस्तेमाल करता है",
+      "start": 16.5,
+      "time": "0:16",
+      "seg": "s03"
+    },
+    {
+      "topic": "आप क्या कर सकते हैं 1",
+      "start": 20.4,
+      "time": "0:20",
+      "seg": "s04"
+    },
+    {
+      "topic": "आप क्या कर सकते हैं 2",
+      "start": 34.8,
+      "time": "0:34",
+      "seg": "s05"
+    },
+    {
+      "topic": "आप क्या कर सकते हैं 3",
+      "start": 45.9,
+      "time": "0:45",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: marketing_reel_media_search",
+      "start": 59.9,
+      "time": "0:59",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 84.57,
+  "title": "Sources panel: Drive, Library, Stock, Pixabay, Music, Upload, Voice",
+  "description": "Reel Studio › sources panel: reel में पहले से मौजूद footage, और reel के Google Drive folder, Media Library, Stock, Pixabay, Jamendo music, अपने upload या generated voice से और जोड़ने के tabs।",
+  "labels": [
+    "Marketing",
+    "reel studio",
+    "sources",
+    "drive",
+    "music"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 10.54,
+      "time": "0:10",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 16.2,
+      "time": "0:16",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 20.15,
+      "time": "0:20",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 59.61,
+      "time": "0:59",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 76.29,
+      "time": "1:16",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_reel_media_search",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_reel_drive_status",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_add_reel_drive_assets",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_remove_reel_asset",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "Find stock clips of friends at a cafe for this reel.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-063.hi.1080p.mp4",
+    "MKT-063.hi.720p.mp4",
+    "MKT-063.hi.480p.mp4",
+    "MKT-063.hi.360p.mp4",
+    "MKT-063.hi.srt",
+    "MKT-063.hi.vtt",
+    "MKT-063.hi.transcript.txt",
+    "MKT-063.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-063.hi.1080p.mp4",
+      "bytes": 21375090
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-063.hi.720p.mp4",
+      "bytes": 9121103
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-063.hi.480p.mp4",
+      "bytes": 4799868
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-063.hi.360p.mp4",
+      "bytes": 2977267
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Adding or removing footage changes the live reel and uploads files, so the video opens each sources tab and shows what it offers without adding or removing anything. Record on a test reel if live adds are wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T04:06:58.484Z",
+  "playlist_dir": "F-create-reel-studio-video-generation-banners-media-library-google-drive"
+}

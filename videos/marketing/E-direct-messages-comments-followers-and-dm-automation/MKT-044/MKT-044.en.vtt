@@ -1,0 +1,98 @@
+WEBVTT
+
+1
+00:00:05.855 --> 00:00:10.885
+On the right of a chat is its details
+pane: who it is, how the chat scores,
+
+2
+00:00:10.905 --> 00:00:13.080
+its mood, and who owns it.
+
+3
+00:00:13.821 --> 00:00:14.721
+Why?
+
+4
+00:00:15.196 --> 00:00:19.251
+At a glance you know whether the chat is
+hot, how the person feels,
+
+5
+00:00:19.271 --> 00:00:21.734
+and whether someone already has it.
+
+6
+00:00:22.469 --> 00:00:25.344
+It is how the team hands chats to each
+other.
+
+7
+00:00:26.135 --> 00:00:30.465
+The header shows the person,
+with copy, open on network and refresh for
+
+8
+00:00:30.485 --> 00:00:31.985
+their photo and name.
+
+9
+00:00:32.660 --> 00:00:37.885
+Chat score gives a label out of a hundred
+with the AI's reason and when it was read.
+
+10
+00:00:38.548 --> 00:00:41.573
+Score again asks the AI once more.
+
+11
+00:00:42.373 --> 00:00:46.966
+Sentiment shows the mood,
+urgency, emotion and how it changed,
+
+12
+00:00:46.986 --> 00:00:49.061
+with Analyse to read it again.
+
+13
+00:00:49.723 --> 00:00:54.648
+Assignee and status set who owns the chat
+and whether it is open or done.
+
+14
+00:00:55.323 --> 00:00:57.298
+This chat has nobody yet.
+
+15
+00:00:58.101 --> 00:01:03.551
+With MCP, ask: score my unread chats and
+assign the hot ones to me.
+
+16
+00:01:04.176 --> 00:01:08.006
+The assistant uses
+marketing_score_social_conversation and
+
+17
+00:01:08.026 --> 00:01:12.119
+marketing_analyse_social_conversation,
+which use AI, then
+
+18
+00:01:12.139 --> 00:01:15.464
+marketing_assign_social_conversation and
+marketing_set_social_conversation_status.
+
+19
+00:01:18.389 --> 00:01:22.826
+marketing_refresh_social_participant
+refreshes a photo and name.
+
+20
+00:01:24.635 --> 00:01:29.148
+Next, Map a chat to a CRM lead,
+or create a lead.
+
+21
+00:01:29.773 --> 00:01:31.210
+Thanks for watching.

@@ -219,6 +219,408 @@
      "360p"
     ]
    }
+  },
+  {
+   "id": "ONB-007",
+   "playlist": "B",
+   "order": 2,
+   "path": "B-dashboard-and-profile/ONB-007",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Dashboard: status cards, trend chart and widget layout",
+    "hi": "डैशबोर्ड: स्टेटस कार्ड, ट्रेंड चार्ट और विजेट लेआउट"
+   },
+   "duration_seconds": {
+    "en": 77,
+    "hi": 79.33
+   },
+   "summary": {
+    "en": "The lower half of the Dashboard: the Hosts, Venues and Brands by status cards, the six month onboarding trend, and how widgets can be moved and resized. You also see the prompt that reads the same breakdown.",
+    "hi": "Dashboard का निचला हिस्सा: Hosts, Venues और Brands की status के हिसाब से cards, छह महीने का onboarding trend, और widgets को कैसे हिलाएँ और resize करें। आप वह prompt भी देखेंगे जो यही breakdown पढ़ता है।"
+   },
+   "tags": [
+    "Onboarding",
+    "dashboard",
+    "status",
+    "trend chart",
+    "widgets"
+   ],
+   "mcp_tools": [
+    {
+     "name": "hosts_hosts_table",
+     "mode": "R"
+    },
+    {
+     "name": "venues_venues_table",
+     "mode": "R"
+    },
+    {
+     "name": "partner_brand_ecomm_brands_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.57,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.19,
+      "time": "0:25",
+      "title": "What it is used for"
+     },
+     {
+      "start": 28.79,
+      "time": "0:28",
+      "title": "What you can do"
+     },
+     {
+      "start": 55.1,
+      "time": "0:55",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 72.09,
+      "time": "1:12",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.99,
+      "time": "0:25",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 29.64,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 57.55,
+      "time": "0:57",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 74.43,
+      "time": "1:14",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Status cards, trend and account summary",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: pipeline movement and your own layout",
+      "start": 18.9,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 25.5,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Status cards and the 6-month trend",
+      "start": 29.1,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Drag and resize widgets",
+      "start": 44.5,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_hosts_table, venues_venues_table, partner_brand_ecomm_brands_table",
+      "start": 55.4,
+      "time": "0:55",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Status cards, trend and account summary",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: pipeline movement and your own layout",
+      "start": 18.3,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 26.3,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Status cards and the 6-month trend",
+      "start": 29.9,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Drag and resize widgets",
+      "start": 46.7,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_hosts_table, venues_venues_table, partner_brand_ecomm_brands_table",
+      "start": 57.9,
+      "time": "0:57",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-008",
+   "playlist": "B",
+   "order": 3,
+   "path": "B-dashboard-and-profile/ONB-008",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Your profile page",
+    "hi": "आपका प्रोफ़ाइल पेज"
+   },
+   "duration_seconds": {
+    "en": 61.4,
+    "hi": 68.87
+   },
+   "summary": {
+    "en": "The Profile page every Duncit portal shares. You see your account details, your access roles and where to sign out, and the MCP tools that show the same account.",
+    "hi": "Profile पेज जो हर Duncit portal में साझा है। आप अपना account detail, access roles और साइन आउट की जगह देखेंगे, और वे MCP tools जो वही account दिखाते हैं।"
+   },
+   "tags": [
+    "Onboarding",
+    "profile",
+    "account",
+    "roles",
+    "sign out"
+   ],
+   "mcp_tools": [
+    {
+     "name": "mcp_whoami",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.21,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.23,
+      "time": "0:21",
+      "title": "What it is used for"
+     },
+     {
+      "start": 27.52,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 43.16,
+      "time": "0:43",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 56.51,
+      "time": "0:56",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.42,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.31,
+      "time": "0:25",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 31.54,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 48.73,
+      "time": "0:48",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 63.96,
+      "time": "1:03",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The Profile page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: your details and roles",
+      "start": 15.5,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 21.5,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Account details, roles and sign out",
+      "start": 27.8,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: mcp_whoami",
+      "start": 43.5,
+      "time": "0:43",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The Profile page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: your details and roles",
+      "start": 16.7,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 25.6,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Account details, roles and sign out",
+      "start": 31.8,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: mcp_whoami",
+      "start": 49,
+      "time": "0:49",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
   }
  ],
  "topics": [
@@ -339,6 +741,226 @@
    "title": "डैशबोर्ड: KPI टाइल और मीटिंग रिक्वेस्ट स्ट्रिप",
    "start": 59.9,
    "time": "0:59",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "Status cards, trend and account summary",
+   "language": "en",
+   "video": "ONB-007",
+   "title": "Dashboard: status cards, trend chart and widget layout",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "Why: pipeline movement and your own layout",
+   "language": "en",
+   "video": "ONB-007",
+   "title": "Dashboard: status cards, trend chart and widget layout",
+   "start": 18.9,
+   "time": "0:18",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-007",
+   "title": "Dashboard: status cards, trend chart and widget layout",
+   "start": 25.5,
+   "time": "0:25",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "Status cards and the 6-month trend",
+   "language": "en",
+   "video": "ONB-007",
+   "title": "Dashboard: status cards, trend chart and widget layout",
+   "start": 29.1,
+   "time": "0:29",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "Drag and resize widgets",
+   "language": "en",
+   "video": "ONB-007",
+   "title": "Dashboard: status cards, trend chart and widget layout",
+   "start": 44.5,
+   "time": "0:44",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "MCP: hosts_hosts_table, venues_venues_table, partner_brand_ecomm_brands_table",
+   "language": "en",
+   "video": "ONB-007",
+   "title": "Dashboard: status cards, trend chart and widget layout",
+   "start": 55.4,
+   "time": "0:55",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "Status cards, trend and account summary",
+   "language": "hi",
+   "video": "ONB-007",
+   "title": "डैशबोर्ड: स्टेटस कार्ड, ट्रेंड चार्ट और विजेट लेआउट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "Why: pipeline movement and your own layout",
+   "language": "hi",
+   "video": "ONB-007",
+   "title": "डैशबोर्ड: स्टेटस कार्ड, ट्रेंड चार्ट और विजेट लेआउट",
+   "start": 18.3,
+   "time": "0:18",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-007",
+   "title": "डैशबोर्ड: स्टेटस कार्ड, ट्रेंड चार्ट और विजेट लेआउट",
+   "start": 26.3,
+   "time": "0:26",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "Status cards and the 6-month trend",
+   "language": "hi",
+   "video": "ONB-007",
+   "title": "डैशबोर्ड: स्टेटस कार्ड, ट्रेंड चार्ट और विजेट लेआउट",
+   "start": 29.9,
+   "time": "0:29",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "Drag and resize widgets",
+   "language": "hi",
+   "video": "ONB-007",
+   "title": "डैशबोर्ड: स्टेटस कार्ड, ट्रेंड चार्ट और विजेट लेआउट",
+   "start": 46.7,
+   "time": "0:46",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "MCP: hosts_hosts_table, venues_venues_table, partner_brand_ecomm_brands_table",
+   "language": "hi",
+   "video": "ONB-007",
+   "title": "डैशबोर्ड: स्टेटस कार्ड, ट्रेंड चार्ट और विजेट लेआउट",
+   "start": 57.9,
+   "time": "0:57",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "The Profile page",
+   "language": "en",
+   "video": "ONB-008",
+   "title": "Your profile page",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "Why: your details and roles",
+   "language": "en",
+   "video": "ONB-008",
+   "title": "Your profile page",
+   "start": 15.5,
+   "time": "0:15",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-008",
+   "title": "Your profile page",
+   "start": 21.5,
+   "time": "0:21",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "Account details, roles and sign out",
+   "language": "en",
+   "video": "ONB-008",
+   "title": "Your profile page",
+   "start": 27.8,
+   "time": "0:27",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "MCP: mcp_whoami",
+   "language": "en",
+   "video": "ONB-008",
+   "title": "Your profile page",
+   "start": 43.5,
+   "time": "0:43",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "The Profile page",
+   "language": "hi",
+   "video": "ONB-008",
+   "title": "आपका प्रोफ़ाइल पेज",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "Why: your details and roles",
+   "language": "hi",
+   "video": "ONB-008",
+   "title": "आपका प्रोफ़ाइल पेज",
+   "start": 16.7,
+   "time": "0:16",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-008",
+   "title": "आपका प्रोफ़ाइल पेज",
+   "start": 25.6,
+   "time": "0:25",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "Account details, roles and sign out",
+   "language": "hi",
+   "video": "ONB-008",
+   "title": "आपका प्रोफ़ाइल पेज",
+   "start": 31.8,
+   "time": "0:31",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "MCP: mcp_whoami",
+   "language": "hi",
+   "video": "ONB-008",
+   "title": "आपका प्रोफ़ाइल पेज",
+   "start": 49,
+   "time": "0:49",
    "playlist": "B",
    "playlist_name": "Dashboard and profile"
   }

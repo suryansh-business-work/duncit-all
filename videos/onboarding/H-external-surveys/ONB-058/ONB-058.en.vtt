@@ -1,0 +1,83 @@
+WEBVTT
+
+1
+00:00:05.848 --> 00:00:11.253
+The first group of question types is Short
+answer, Paragraph, Single choice,
+
+2
+00:00:11.273 --> 00:00:15.560
+Multiple choice, Dropdown,
+Picture choice and Yes or No.
+
+3
+00:00:16.282 --> 00:00:20.045
+Choosing the right type makes answers easy
+to analyse.
+
+4
+00:00:20.840 --> 00:00:22.215
+Survey authors.
+
+5
+00:00:23.010 --> 00:00:26.123
+Short answer and Paragraph take free text.
+
+6
+00:00:26.785 --> 00:00:31.490
+Single choice, Multiple choice and
+Dropdown take a list of options that you
+
+7
+00:00:31.510 --> 00:00:32.910
+add one by one.
+
+8
+00:00:33.573 --> 00:00:36.748
+Picture choice shows pictures instead of
+words.
+
+9
+00:00:37.410 --> 00:00:40.935
+Here I click Single choice to add one to
+the canvas.
+
+10
+00:00:41.736 --> 00:00:44.586
+Yes or No is a simple two way question.
+
+11
+00:00:45.261 --> 00:00:49.829
+Every question card has a Required switch,
+and the question can be moved,
+
+12
+00:00:49.849 --> 00:00:51.624
+duplicated or removed.
+
+13
+00:00:52.311 --> 00:00:55.136
+Nothing is saved until you press Save
+draft.
+
+14
+00:00:55.933 --> 00:01:00.951
+The assistant adds the question by sending
+the survey back through onboarding update
+
+15
+00:01:00.971 --> 00:01:03.608
+external survey, with a saved reason.
+
+16
+00:01:04.271 --> 00:01:09.551
+The same type rules as the builder apply,
+so a missing option list comes back as a
+
+17
+00:01:09.571 --> 00:01:10.633
+field error.
+
+18
+00:01:12.440 --> 00:01:13.878
+Thanks for watching.

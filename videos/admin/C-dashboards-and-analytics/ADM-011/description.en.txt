@@ -1,0 +1,17 @@
+Users Dashboard: periods, calendar and compare
+
+Member growth and activity for the period you choose. You see the 7 day, 30 day, 90 day and 12 month buttons, This month and Last month, the Month and Custom calendar choices, the Compare with menu, and the More details link.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:26 Who uses it
+0:31 What you can do
+1:14 Do it with MCP
+1:36 Outro
+
+MCP tools: analytics_entity_analytics (read-only)
+Sample prompt: "Compare new members this month with last month and tell me the biggest movers."
+
+#Duncit #Admin #UsersDashboard #analytics #period #compare

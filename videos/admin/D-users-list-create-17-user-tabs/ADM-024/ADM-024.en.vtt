@@ -1,0 +1,92 @@
+WEBVTT
+
+1
+00:00:05.845 --> 00:00:10.070
+The Access tab shows the roles this person
+holds, as chips.
+
+2
+00:00:10.745 --> 00:00:14.945
+The red Manage Roles button opens the
+dialog that changes them.
+
+3
+00:00:15.750 --> 00:00:16.650
+Why?
+
+4
+00:00:17.125 --> 00:00:20.388
+Roles decide which consoles a person can
+open.
+
+5
+00:00:21.177 --> 00:00:25.839
+Super Admins use it, because only they may
+give a role beyond User.
+
+6
+00:00:26.644 --> 00:00:29.181
+Manage Roles opens Portal Access.
+
+7
+00:00:29.844 --> 00:00:33.674
+There is one card for each portal,
+such as the Duncit App,
+
+8
+00:00:33.694 --> 00:00:37.132
+Admin, Ads, CRM and Finance.
+
+9
+00:00:37.794 --> 00:00:41.119
+Each card shows its address and its role
+switches.
+
+10
+00:00:41.782 --> 00:00:44.607
+Granting a portal gives full access to it.
+
+11
+00:00:45.336 --> 00:00:49.036
+The User role is locked,
+because everyone has it.
+
+12
+00:00:49.661 --> 00:00:52.986
+The link icon next to a portal opens that
+portal.
+
+13
+00:00:53.649 --> 00:00:57.399
+Flip a switch to give or take a role,
+and then press Save.
+
+14
+00:00:58.049 --> 00:01:00.974
+We press Cancel, so nothing changes.
+
+15
+00:01:01.770 --> 00:01:03.058
+Do it with MCP.
+
+16
+00:01:03.295 --> 00:01:09.158
+Ask the assistant to add the CRM manager
+role to someone and keep the other roles.
+
+17
+00:01:09.820 --> 00:01:15.263
+It reads the roles, then calls users add
+user role, which waits for your yes and a
+
+18
+00:01:15.283 --> 00:01:16.183
+reason.
+
+19
+00:01:16.682 --> 00:01:19.120
+Removing a role works the same way.
+
+20
+00:01:20.921 --> 00:01:22.359
+Thanks for watching.

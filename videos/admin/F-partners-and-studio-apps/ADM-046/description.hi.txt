@@ -1,0 +1,17 @@
+Partners लिस्ट: होस्ट, वेन्यू, सेलर और क्लब एडमिन
+
+वे सभी जिनके पास partner role है। आप partner list देखेंगे: type badges, search box, filters और phone तथा joined columns के साथ।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:22 कौन इस्तेमाल करता है
+0:26 आप क्या कर सकते हैं
+0:59 MCP से कैसे करें
+1:12 समापन
+
+MCP tools: users_partners_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "List new Host and Venue Partner accounts joined this month."
+
+#Duncit #Admin #partners #hosts #venues #clubadmins

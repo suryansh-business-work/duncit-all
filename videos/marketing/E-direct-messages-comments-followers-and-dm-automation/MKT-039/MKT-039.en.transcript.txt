@@ -1,0 +1,21 @@
+Direct Messages overview: all networks at a glance
+MKT-039 · EN
+
+[0:05] What it is
+Direct Messages opens on one card per network: Instagram, Facebook, Threads, YouTube, LinkedIn and X.
+
+[0:14] Why it exists
+Why? At a glance you see which inbox is ready, which has unread chats, and which cannot message at all.
+
+[0:23] Who uses it
+The team lead opens it every morning.
+
+[0:26] What you can do
+A ready card says Can message, with the unread and open counts, and lists what that network allows: the text length, images, video, audio, files, emoji, location and tracked links, and whether a sent message can be deleted or edited.
+Threads, YouTube and LinkedIn show No messages, with the reason: their APIs do not give messages. X says Not connected, with Connect. A ready card has Open chat, which takes you to that inbox.
+
+[0:59] Do it with MCP
+With MCP, ask: which networks can receive DMs right now, and how many are unread? The assistant runs marketing_social_chat_channels, which only reads.
+
+[1:13] Outro
+Next, The chat list: search, tabs, filters, new message and mark all read. Thanks for watching.

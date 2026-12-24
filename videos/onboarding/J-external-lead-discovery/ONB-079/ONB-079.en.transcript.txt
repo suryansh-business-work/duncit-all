@@ -1,0 +1,21 @@
+Score and contact drawers
+ONB-079 · EN
+
+[0:05] What it is
+Click a match in the table and a Selected partner panel opens. It holds the score drawer, called Why this score, and from it the contact drawer. They are the same in Strategic Onboarding and External Lead Discovery.
+
+[0:42] Why it exists
+A score without evidence cannot be trusted, and every contact read is audited.
+
+[0:48] What it is used for
+Onboarding managers.
+
+[0:50] What you can do
+The panel shows two scores, never mixed. Quality score is the published CRM lead quality. Compatibility is how well the two suit each other. Under Why this score every part has its points, for example distance from the centre, lead quality score, onboarding status and CRM status.
+What is not proven gets no points, and the panel says so, for example category not known. It is never guessed. The rules are fixed, and no AI is used. View Contact opens the contact drawer, which says that opening contacts is recorded in the audit log.
+
+[2:08] Do it with MCP
+The assistant reads the score with strategic get score evidence, which shows both scores with their sources, and checks duplicates. Reading a contact is written to the audit log. Strategic sync CRM adds a lead, so it stops and asks for your yes.
+
+[2:28] Outro
+Thanks for watching.

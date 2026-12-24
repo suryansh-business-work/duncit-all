@@ -1,0 +1,688 @@
+{
+ "portal": "admin",
+ "playlist": {
+  "letter": "F",
+  "name": "Partners and studio apps"
+ },
+ "videos": [
+  {
+   "id": "ADM-046",
+   "playlist": "F",
+   "order": 1,
+   "path": "F-partners-and-studio-apps/ADM-046",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Partners list: hosts, venues, sellers and club admins",
+    "hi": "Partners लिस्ट: होस्ट, वेन्यू, सेलर और क्लब एडमिन"
+   },
+   "duration_seconds": {
+    "en": 72.73,
+    "hi": 77.67
+   },
+   "summary": {
+    "en": "Everyone who holds a partner role. You see the partner list with its type badges, the search box, the filters and the phone and joined columns.",
+    "hi": "वे सभी जिनके पास partner role है। आप partner list देखेंगे: type badges, search box, filters और phone तथा joined columns के साथ।"
+   },
+   "tags": [
+    "Admin",
+    "partners",
+    "hosts",
+    "venues",
+    "club admins"
+   ],
+   "mcp_tools": [
+    {
+     "name": "users_partners_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.46,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 24.27,
+      "time": "0:24",
+      "title": "What you can do"
+     },
+     {
+      "start": 54.65,
+      "time": "0:54",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 67.84,
+      "time": "1:07",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.69,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.6,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 26.57,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 59.21,
+      "time": "0:59",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 72.78,
+      "time": "1:12",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The partner list",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: a quick roster",
+      "start": 14.8,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 21.3,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Partner types, phone and joined",
+      "start": 24.6,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search and filter",
+      "start": 36.9,
+      "time": "0:36",
+      "seg": "s05"
+     },
+     {
+      "topic": "Open the user",
+      "start": 48.8,
+      "time": "0:48",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: users_partners_table",
+      "start": 54.9,
+      "time": "0:54",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The partner list",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: a quick roster",
+      "start": 15,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 22.9,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Partner types, phone and joined",
+      "start": 26.9,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search and filter",
+      "start": 38.5,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "Open the user",
+      "start": 51.5,
+      "time": "0:51",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: users_partners_table",
+      "start": 59.5,
+      "time": "0:59",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-047",
+   "playlist": "F",
+   "order": 2,
+   "path": "F-partners-and-studio-apps/ADM-047",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Studio apps: Play Store and App Store status",
+    "hi": "Studio apps: Play Store और App Store स्टेटस"
+   },
+   "duration_seconds": {
+    "en": 75.4,
+    "hi": 78.93
+   },
+   "summary": {
+    "en": "The five partner Studio apps and the stores each one is live on. You see the table with Google Play and App Store columns and the Manage builds in Tech button.",
+    "hi": "पाँच partner Studio apps और वे stores जहाँ हर एक live है। आप Google Play और App Store columns वाली table और Manage builds in Tech button देखेंगे।"
+   },
+   "tags": [
+    "Admin",
+    "studio apps",
+    "play store",
+    "app store"
+   ],
+   "mcp_tools": [
+    {
+     "name": "tech_studio_apps",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.46,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.41,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 28.73,
+      "time": "0:28",
+      "title": "What you can do"
+     },
+     {
+      "start": 57.65,
+      "time": "0:57",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 70.49,
+      "time": "1:10",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.7,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.61,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 30.43,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 60.27,
+      "time": "1:00",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 74.04,
+      "time": "1:14",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The Studio apps",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: which app is live where",
+      "start": 15.8,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 25.7,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Google Play and App Store status",
+      "start": 29,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Filter and Manage builds",
+      "start": 42.5,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: tech_studio_apps",
+      "start": 58,
+      "time": "0:57",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The Studio apps",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: which app is live where",
+      "start": 16,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 26.9,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Google Play and App Store status",
+      "start": 30.7,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Filter and Manage builds",
+      "start": 43.8,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: tech_studio_apps",
+      "start": 60.6,
+      "time": "1:00",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "The partner list",
+   "language": "en",
+   "video": "ADM-046",
+   "title": "Partners list: hosts, venues, sellers and club admins",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Partners and studio apps"
+  },
+  {
+   "topic": "Why: a quick roster",
+   "language": "en",
+   "video": "ADM-046",
+   "title": "Partners list: hosts, venues, sellers and club admins",
+   "start": 14.8,
+   "time": "0:14",
+   "playlist": "F",
+   "playlist_name": "Partners and studio apps"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-046",
+   "title": "Partners list: hosts, venues, sellers and club admins",
+   "start": 21.3,
+   "time": "0:21",
+   "playlist": "F",
+   "playlist_name": "Partners and studio apps"
+  },
+  {
+   "topic": "Partner types, phone and joined",
+   "language": "en",
+   "video": "ADM-046",
+   "title": "Partners list: hosts, venues, sellers and club admins",
+   "start": 24.6,
+   "time": "0:24",
+   "playlist": "F",
+   "playlist_name": "Partners and studio apps"
+  },
+  {
+   "topic": "Search and filter",
+   "language": "en",
+   "video": "ADM-046",
+   "title": "Partners list: hosts, venues, sellers and club admins",
+   "start": 36.9,
+   "time": "0:36",
+   "playlist": "F",
+   "playlist_name": "Partners and studio apps"
+  },
+  {
+   "topic": "Open the user",
+   "language": "en",
+   "video": "ADM-046",
+   "title": "Partners list: hosts, venues, sellers and club admins",
+   "start": 48.8,
+   "time": "0:48",
+   "playlist": "F",
+   "playlist_name": "Partners and studio apps"
+  },
+  {
+   "topic": "MCP: users_partners_table",
+   "language": "en",
+   "video": "ADM-046",
+   "title": "Partners list: hosts, venues, sellers and club admins",
+   "start": 54.9,
+   "time": "0:54",
+   "playlist": "F",
+   "playlist_name": "Partners and studio apps"
+  },
+  {
+   "topic": "The partner list",
+   "language": "hi",
+   "video": "ADM-046",
+   "title": "Partners लिस्ट: होस्ट, वेन्यू, सेलर और क्लब एडमिन",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Partners and studio apps"
+  },
+  {
+   "topic": "Why: a quick roster",
+   "language": "hi",
+   "video": "ADM-046",
+   "title": "Partners लिस्ट: होस्ट, वेन्यू, सेलर और क्लब एडमिन",
+   "start": 15,
+   "time": "0:14",
+   "playlist": "F",
+   "playlist_name": "Partners and studio apps"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-046",
+   "title": "Partners लिस्ट: होस्ट, वेन्यू, सेलर और क्लब एडमिन",
+   "start": 22.9,
+   "time": "0:22",
+   "playlist": "F",
+   "playlist_name": "Partners and studio apps"
+  },
+  {
+   "topic": "Partner types, phone and joined",
+   "language": "hi",
+   "video": "ADM-046",
+   "title": "Partners लिस्ट: होस्ट, वेन्यू, सेलर और क्लब एडमिन",
+   "start": 26.9,
+   "time": "0:26",
+   "playlist": "F",
+   "playlist_name": "Partners and studio apps"
+  },
+  {
+   "topic": "Search and filter",
+   "language": "hi",
+   "video": "ADM-046",
+   "title": "Partners लिस्ट: होस्ट, वेन्यू, सेलर और क्लब एडमिन",
+   "start": 38.5,
+   "time": "0:38",
+   "playlist": "F",
+   "playlist_name": "Partners and studio apps"
+  },
+  {
+   "topic": "Open the user",
+   "language": "hi",
+   "video": "ADM-046",
+   "title": "Partners लिस्ट: होस्ट, वेन्यू, सेलर और क्लब एडमिन",
+   "start": 51.5,
+   "time": "0:51",
+   "playlist": "F",
+   "playlist_name": "Partners and studio apps"
+  },
+  {
+   "topic": "MCP: users_partners_table",
+   "language": "hi",
+   "video": "ADM-046",
+   "title": "Partners लिस्ट: होस्ट, वेन्यू, सेलर और क्लब एडमिन",
+   "start": 59.5,
+   "time": "0:59",
+   "playlist": "F",
+   "playlist_name": "Partners and studio apps"
+  },
+  {
+   "topic": "The Studio apps",
+   "language": "en",
+   "video": "ADM-047",
+   "title": "Studio apps: Play Store and App Store status",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Partners and studio apps"
+  },
+  {
+   "topic": "Why: which app is live where",
+   "language": "en",
+   "video": "ADM-047",
+   "title": "Studio apps: Play Store and App Store status",
+   "start": 15.8,
+   "time": "0:15",
+   "playlist": "F",
+   "playlist_name": "Partners and studio apps"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-047",
+   "title": "Studio apps: Play Store and App Store status",
+   "start": 25.7,
+   "time": "0:25",
+   "playlist": "F",
+   "playlist_name": "Partners and studio apps"
+  },
+  {
+   "topic": "Google Play and App Store status",
+   "language": "en",
+   "video": "ADM-047",
+   "title": "Studio apps: Play Store and App Store status",
+   "start": 29,
+   "time": "0:29",
+   "playlist": "F",
+   "playlist_name": "Partners and studio apps"
+  },
+  {
+   "topic": "Filter and Manage builds",
+   "language": "en",
+   "video": "ADM-047",
+   "title": "Studio apps: Play Store and App Store status",
+   "start": 42.5,
+   "time": "0:42",
+   "playlist": "F",
+   "playlist_name": "Partners and studio apps"
+  },
+  {
+   "topic": "MCP: tech_studio_apps",
+   "language": "en",
+   "video": "ADM-047",
+   "title": "Studio apps: Play Store and App Store status",
+   "start": 58,
+   "time": "0:57",
+   "playlist": "F",
+   "playlist_name": "Partners and studio apps"
+  },
+  {
+   "topic": "The Studio apps",
+   "language": "hi",
+   "video": "ADM-047",
+   "title": "Studio apps: Play Store और App Store स्टेटस",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Partners and studio apps"
+  },
+  {
+   "topic": "Why: which app is live where",
+   "language": "hi",
+   "video": "ADM-047",
+   "title": "Studio apps: Play Store और App Store स्टेटस",
+   "start": 16,
+   "time": "0:16",
+   "playlist": "F",
+   "playlist_name": "Partners and studio apps"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-047",
+   "title": "Studio apps: Play Store और App Store स्टेटस",
+   "start": 26.9,
+   "time": "0:26",
+   "playlist": "F",
+   "playlist_name": "Partners and studio apps"
+  },
+  {
+   "topic": "Google Play and App Store status",
+   "language": "hi",
+   "video": "ADM-047",
+   "title": "Studio apps: Play Store और App Store स्टेटस",
+   "start": 30.7,
+   "time": "0:30",
+   "playlist": "F",
+   "playlist_name": "Partners and studio apps"
+  },
+  {
+   "topic": "Filter and Manage builds",
+   "language": "hi",
+   "video": "ADM-047",
+   "title": "Studio apps: Play Store और App Store स्टेटस",
+   "start": 43.8,
+   "time": "0:43",
+   "playlist": "F",
+   "playlist_name": "Partners and studio apps"
+  },
+  {
+   "topic": "MCP: tech_studio_apps",
+   "language": "hi",
+   "video": "ADM-047",
+   "title": "Studio apps: Play Store और App Store स्टेटस",
+   "start": 60.6,
+   "time": "1:00",
+   "playlist": "F",
+   "playlist_name": "Partners and studio apps"
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+  "id": "MKT-075",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "क्रिएट: Reel Studio, वीडियो जनरेशन, बैनर, मीडिया लाइब्रेरी, Google Drive"
+  },
+  "order": 19,
+  "language": "hi",
+  "summary": "Media Library folders और stores: Kept on filter (every store, ImageKit, Duncit server), folder bar, और New folder (name, library folder या Google Drive folder, उसकी files कहाँ रखी जाएँ)।",
+  "covers": [
+    {
+      "topic": "Folders और stores क्या हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: files अलग stores में हैं",
+      "start": 14.9,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: admins",
+      "start": 25.3,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "Kept on filter",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "New folder",
+      "start": 38.7,
+      "time": "0:38",
+      "seg": "s05"
+    },
+    {
+      "topic": "Move और delete",
+      "start": 60.9,
+      "time": "1:00",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: marketing_create_media_folder",
+      "start": 71.8,
+      "time": "1:11",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 95.83,
+  "title": "Media Library folders और stores (ImageKit, VPS, Drive)",
+  "description": "Media Library folders और stores: Kept on filter (every store, ImageKit, Duncit server), folder bar, और New folder (name, library folder या Google Drive folder, उसकी files कहाँ रखी जाएँ)।",
+  "labels": [
+    "Marketing",
+    "media library",
+    "folders",
+    "imagekit",
+    "google drive"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.56,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 25.04,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 28.03,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 71.48,
+      "time": "1:11",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 88.79,
+      "time": "1:28",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_media_library_browse",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_create_media_folder",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_move_media_assets",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_delete_media_folder",
+      "mode": "D"
+    },
+    {
+      "name": "marketing_media_library_drive_status",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Make a folder called Diwali 2026 and move our logos into it.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-075.hi.1080p.mp4",
+    "MKT-075.hi.720p.mp4",
+    "MKT-075.hi.480p.mp4",
+    "MKT-075.hi.360p.mp4",
+    "MKT-075.hi.srt",
+    "MKT-075.hi.vtt",
+    "MKT-075.hi.transcript.txt",
+    "MKT-075.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-075.hi.1080p.mp4",
+      "bytes": 16110516
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-075.hi.720p.mp4",
+      "bytes": 7190140
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-075.hi.480p.mp4",
+      "bytes": 3943843
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-075.hi.360p.mp4",
+      "bytes": 2477775
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Each take (EN and HI) makes one empty library folder, \"Demo folder for the tutorial video\", so two demo folders stay in the Media Library. Renaming, moving files and deleting were not done.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T05:24:14.827Z",
+  "playlist_dir": "F-create-reel-studio-video-generation-banners-media-library-google-drive"
+}

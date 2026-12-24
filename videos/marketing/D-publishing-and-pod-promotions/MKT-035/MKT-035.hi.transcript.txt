@@ -1,0 +1,21 @@
+Calendar settings: labels, weekly goals और best times
+MKT-035 · HI
+
+[0:05] यह क्या है
+Calendar settings, calendar के पूरी टीम के नियम हैं।
+
+[0:10] यह क्यों है
+क्यों? सब एक जैसे labels, goals और posting times इस्तेमाल करते हैं, इसलिए calendar एक जैसा रहता है।
+
+[0:19] कौन इस्तेमाल करता है
+Managers इन्हें सेट करते हैं।
+
+[0:22] आप क्या कर सकते हैं
+पहले quality parameters और target score, और क्या हर save पर post check हो, जो हर बार एक AI call है। फिर posting times: हफ़्ते में posts कब जाते हैं। Add my best times इन्हें आपके अपने नतीजों से भरता है, और composer अगला खाली समय देता है।
+Labels हर post में मिलते हैं और calendar को छोटा करते हैं: Event, Community story, Tips, Promotion, Behind the scenes, Festival। Hashtag groups एक साथ hashtags का set post में डालते हैं। Weekly goals तय करते हैं कि हर network को हफ़्ते में कितने posts मिलें। Save settings इन्हें सेव करता है; हम बिना सेव किए बंद करते हैं।
+
+[1:08] MCP से कैसे करें
+MCP से पूछिए: Instagram के लिए हफ़्ते में पाँच posts का goal सेट करो। असिस्टेंट marketing_social_calendar_settings पढ़ता है और marketing_save_social_calendar_settings से सेव करता है, बाकी सब जैसा है वैसा रखते हुए।
+
+[1:26] समापन
+अगले वीडियो में Pod promotions: promotions list और funnel। धन्यवाद।

@@ -1,0 +1,22 @@
+Category डायलॉग: जनरल, आइकन और लेआउट
+ADM-049 · HI
+
+[0:05] यह क्या है
+किसी category पर Edit दबाने से उसका dialog खुलता है। पहले sections General और Icon and look हैं।
+
+[0:13] यह क्यों है
+क्यों? Name, order और look तय करते हैं कि category members को कैसी दिखे।
+
+[0:20] कौन इस्तेमाल करता है
+Catalog admins इसे इस्तेमाल करते हैं।
+
+[0:24] आप क्या कर सकते हैं
+General में name, sort order, status Active है या नहीं, और एक छोटा description है।
+Icon and look में Material icon चुनिए, या एक image। Image का एक dark mode version हो सकता है, जो dark mode और selected tab में दिखता है।
+Colour contrast check बताता है कि हर image उस हर colour theme पर कितनी उभरती है जो members चुन सकते हैं। Icon को कम से कम तीन से एक चाहिए। उसके नीचे Icon layout name के पास width और height तय करता है, mWeb और native app के लिए अलग-अलग।
+
+[1:00] MCP से कैसे करें
+MCP से करें। असिस्टेंट से कहिए कि किसी sub-category का नाम बदले और उसका sort order तय करे। वह उसे खोजने के लिए pods categories पढ़ता है, फिर reason के साथ pods update category चलाता है। सिर्फ़ वही fields बदलते हैं जो आप बताते हैं।
+
+[1:21] समापन
+देखने के लिए धन्यवाद।

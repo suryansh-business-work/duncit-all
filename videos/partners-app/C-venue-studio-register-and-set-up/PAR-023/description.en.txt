@@ -1,0 +1,17 @@
+Your venues and registration status
+
+The Your Venues table: every venue you registered with capacity, status, last update and availability, the status filter, columns, row actions and Register Venue.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:11 Why it exists
+0:21 Who uses it
+0:27 What you can do
+0:58 Do it with MCP
+1:11 Outro
+
+MCP tools: venues_my_venues_table (read-only)
+Sample prompt: "Which of my venues are rejected, and why?"
+
+#Duncit #PartnersApp #VenueStudio #venues #registration

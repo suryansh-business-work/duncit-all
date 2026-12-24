@@ -1,0 +1,22 @@
+Email Verifier: bulk upload and history
+CRM-097 · EN
+
+[0:05] What it is
+Bulk check verifies a whole file of email addresses in one go. Upload a CSV or Excel file that has a column named email.
+
+[0:15] Why it exists
+Clean a list before a campaign, so the whole send does not bounce.
+
+[0:21] Who uses it
+Sales ops, before they email many leads at once.
+
+[0:25] What you can do
+Choose CSV file opens your file picker. The file needs a column named email, with up to five thousand addresses. The check runs in the background, and you follow the progress from the header. We only point at the button, because a bulk check contacts a mail server for every address.
+Below, the history keeps single and bulk checks together. The Source column says Single or Bulk CSV. The toolbar has Columns to pick what to show, a density switch, the change log, Download, Get API, and Refresh.
+The funnel icons filter by email, status, source, or the day it was checked. Source offers Single and Bulk CSV, so you can look at only the rows that came from a file.
+
+[1:19] Do it with MCP
+With MCP, ask: verify these emails. crm_crm_verify_emails_bulk takes the file and starts the background check. crm_crm_email_verifications_table reads this history, with search, filters, sort and pages, and only reads.
+
+[1:40] Outro
+Next, moving leads between types. Thanks for watching.

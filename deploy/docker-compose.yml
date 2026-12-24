@@ -9,6 +9,8 @@ services:
       - /opt/duncit/server.env
       # The first key to the speech service, made on this host by the deploy.
       - /opt/duncit/whisper.env
+      # MEETING_WORKER_SECRET, shared with the `meeting-worker` service below (written by the deploy).
+      - /opt/duncit/meeting-worker.env
     environment:
       # Ship backend logs (console.* + GraphQL errors) to SignOz over the shared
       # signoz-net. otel.ts is gated on this var; unset = telemetry off.
@@ -33,6 +35,8 @@ services:
       SIMULATOR_RENDER_URL: http://simulator-render:2060
       # How the render worker reaches this server for private media.
       SIMULATOR_SERVER_URL: http://server:2001
+      # Meeting Notetaker capture worker (the `meeting-worker` service below), internal only.
+      MEETING_WORKER_URL: http://meeting-worker:2070
       # Set explicitly, not left to the cwd-relative default: the image's final
       # WORKDIR is /app/server, so the default would resolve inside the app
       # rather than onto the bind mount below.
@@ -71,6 +75,7 @@ services:
       - default
       - signoz-net
       - simulator-net
+      - meeting-net
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://localhost:2001/health || exit 1"]
       interval: 30s
@@ -678,9 +683,49 @@ services:
       - seccomp:/opt/duncit/simulator-seccomp.json
     stop_grace_period: 60s
 
+  # Meeting Notetaker capture worker (services/meeting-worker/README.md): joins a
+  # Google Meet call as a guest in a headful Chromium and records only the call's
+  # audio. No host port: the API server is its only client, on meeting-net, with
+  # the shared key from meeting-worker.env. Capped (no swap) so a call can never
+  # take the memory or processor of what runs beside it. One call at a time.
+  meeting-worker:
+    image: ${DOCKERHUB_USERNAME}/duncit-meeting-worker:${IMAGE_TAG:-latest}
+    container_name: duncit-meeting-worker
+    restart: unless-stopped
+    env_file:
+      - /opt/duncit/meeting-worker.env
+    environment:
+      MAX_SESSIONS: "1"
+    volumes:
+      - meeting-worker-work:/work
+    networks:
+      - meeting-net
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:2070/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    shm_size: "1gb"
+    mem_limit: 3g
+    memswap_limit: 3g
+    cpus: 2.0
+    pids_limit: 1024
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+      # The simulator's profile: Docker's own plus the user namespaces Chromium's sandbox is made of.
+      - seccomp:/opt/duncit/simulator-seccomp.json
+    # Long enough to leave the call and finish the last segment.
+    stop_grace_period: 60s
+
 networks:
   # The API server and the simulator workers, and nobody else.
   simulator-net:
+  # The API server and the meeting worker, and nobody else. Not `internal`: the
+  # worker needs ordinary outbound HTTPS and WebRTC to reach Google Meet.
+  meeting-net:
   # Implicit project network for the duncit stack.
   default:
   # SignOz's network (created by its own compose at /opt/signoz). The server
@@ -692,3 +737,4 @@ networks:
 volumes:
   simulator-work:
   simulator-render-work:
+  meeting-worker-work:

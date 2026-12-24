@@ -36,9 +36,10 @@ import { logs } from '@observability/log';
 import { isWorkerConfigured, meetingWorker, WorkerRefusal, type WorkerSession } from '../../notetaker.worker.client';
 import { syncAllCalendars } from '../../notetaker.calendar';
 import { NotetakerMeetingModel } from '../../notetaker.model';
+import { NotetakerDeliveryModel } from '../../notetakerDelivery.model';
 import { NotetakerSettingsModel, NOTETAKER_DEFAULTS, type NotetakerSettingsValues } from '../../notetakerSettings.model';
 import { notetakerSettingsService } from '../../notetakerSettings.service';
-import { follow, followLive, joinBlocker, queueDue, startNext, tick } from '../../notetaker.runner';
+import { expireQueued, follow, followLive, joinBlocker, queueDue, startNext, tick } from '../../notetaker.runner';
 import { applyRetention, deleteAudio, finishProcessing, makeNotes, purgeMeeting } from '../../notetaker.finish';
 import { canReadSegment, onSegmentCompleted, onSegmentFailed, storeAndTranscribe } from '../../notetaker.speech';
 import { meetingLines } from '../../notetaker.transcript';
@@ -110,6 +111,38 @@ describe('settings', () => {
     expect((await NotetakerSettingsModel.findOne({ key: 'default' }).lean())?.updated_by).toBe('tech-1');
   });
 
+  it('saves the deeper settings of a console, keeps what a later save leaves out, and stores WhatsApp numbers as digits', async () => {
+    const { sources, ...rest } = NOTETAKER_DEFAULTS;
+    const rule = { id: 'ops-mail', label: 'Minutes', enabled: true, channel: 'EMAIL', content: 'MOM', targets: ['ops@duncit.com'], include_owner: false, trigger: 'AFTER_NOTES', schedule: 'NOW', delay_minutes: 30, at_time: '18:00', whatsapp_campaign: '' };
+    const wa = { ...rule, id: 'wa', channel: 'WHATSAPP', targets: ['+91 98765-43210'], whatsapp_campaign: 'notetaker_mom' };
+    const crm = sources[1];
+    await notetakerSettingsService.update(
+      { ...rest, sources: [{ ...crm, language: 'hi', notes_language: 'hinglish', consent_message: 'Recording', mom_sections: ['summary', 'decisions'], deliveries: [rule, wa] }] },
+      'tech-1'
+    );
+    const saved = (await notetakerSettingsService.source('CRM')).row;
+    expect(saved).toMatchObject({ language: 'hi', notes_language: 'hinglish', consent_message: 'Recording', mom_sections: ['summary', 'decisions'] });
+    expect(saved.deliveries.map((d) => d.targets)).toEqual([['ops@duncit.com'], ['919876543210']]);
+    await notetakerSettingsService.update({ ...rest, sources: [{ source: 'CRM', enabled: false, bot_name: 'Sales bot' }] }, 'tech-1');
+    expect((await notetakerSettingsService.source('CRM')).row).toMatchObject({ enabled: false, bot_name: 'Sales bot', language: 'hi', notes_language: 'hinglish', deliveries: [expect.objectContaining({ id: 'ops-mail' }), expect.objectContaining({ id: 'wa' })] });
+    expect((await notetakerSettingsService.source('AI')).row).toMatchObject({ language: '', notes_language: 'same', consent_message: '', deliveries: [] });
+  });
+
+  it('gives a console saved before the deeper settings existed their defaults', async () => {
+    await NotetakerSettingsModel.create({ key: 'default', values: { enabled: true, sources: [{ source: 'AI', enabled: true, bot_name: 'Old bot' }] } });
+    expect((await notetakerSettingsService.source('AI')).row).toEqual({ ...NOTETAKER_DEFAULTS.sources[0], bot_name: 'Old bot' });
+  });
+
+  it('refuses a language that is not on the list, an empty or repeated section list, and a rule that cannot be carried out', async () => {
+    const { sources, ...rest } = NOTETAKER_DEFAULTS;
+    const save = (over: Record<string, unknown>) => notetakerSettingsService.update({ ...rest, sources: [{ ...sources[0], ...over }] }, 't');
+    await expect(save({ language: 'klingon' })).rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT' } });
+    await expect(save({ notes_language: 'fr' })).rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT' } });
+    await expect(save({ mom_sections: [] })).rejects.toMatchObject({ extensions: { errors: [expect.stringContaining('at least one section')] } });
+    await expect(save({ mom_sections: ['summary', 'summary'] })).rejects.toMatchObject({ extensions: { errors: [expect.stringContaining('Each section may appear once')] } });
+    await expect(save({ deliveries: [{ ...{ id: 'ops-mail', label: 'Minutes', enabled: true, channel: 'EMAIL', content: 'MOM', targets: ['ops@duncit.com'], include_owner: false, trigger: 'AFTER_NOTES', schedule: 'NOW', delay_minutes: 30, at_time: '18:00', whatsapp_campaign: '' }, targets: ['not-an-email'] }] })).rejects.toMatchObject({ extensions: { errors: [expect.stringContaining('not an email address')] } });
+  });
+
   it('refuses limits outside their range and a console listed twice', async () => {
     await expect(notetakerSettingsService.update({ ...NOTETAKER_DEFAULTS, max_concurrent: 9 }, 't')).rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT' } });
     const twice = [NOTETAKER_DEFAULTS.sources[0], NOTETAKER_DEFAULTS.sources[0]];
@@ -149,6 +182,50 @@ describe('queue and join', () => {
     expect(worker.start).not.toHaveBeenCalled();
   });
 
+  it('says on the waiting meeting why it waits, once per wait, whatever held it back', async () => {
+    const m = await createMeeting({ status: 'QUEUED', scheduled_at: new Date() });
+    mockHost.cpu = 95;
+    expect(await startNext(ON)).toBe('PAUSED');
+    mockHost.cpu = 96;
+    expect(await startNext(ON)).toBe('PAUSED');
+    const held = (await reloadMeeting(m._id)).events.filter((e) => e.action === 'WAITING');
+    expect(held).toHaveLength(1);
+    expect(held[0]).toMatchObject({ by: 'system', note: 'The server CPU is at 95% (limit 85%).' });
+    const refused = await createMeeting({ status: 'QUEUED', scheduled_at: new Date(Date.now() - 60_000) });
+    mockHost.cpu = 10;
+    worker.start.mockRejectedValue(new WorkerRefusal('AT_CAPACITY', 'The worker is full.', 429));
+    expect(await startNext(ON)).toBe('PAUSED');
+    expect(await startNext(ON)).toBe('PAUSED');
+    worker.start.mockReset();
+    expect((await reloadMeeting(refused._id)).events.filter((e) => e.action === 'WAITING').map((e) => e.note)).toEqual(['The worker is full.']);
+  });
+
+  it('fails a meeting that waited past its time, with the reason it was held back, and leaves the rest', async () => {
+    const old = new Date(Date.now() - 31 * 60_000);
+    const held = await createMeeting({ status: 'QUEUED', scheduled_at: old, events: [{ at: old, action: 'WAITING', by: 'system', note: 'The meeting worker is not reachable.' }] });
+    const bare = await createMeeting({ status: 'QUEUED', scheduled_at: old });
+    const fresh = await createMeeting({ status: 'QUEUED', scheduled_at: new Date(Date.now() - 29 * 60_000) });
+    const scheduled = await createMeeting({ status: 'SCHEDULED', scheduled_at: old });
+    const recording = await createMeeting({ status: 'RECORDING', scheduled_at: old });
+    expect(await expireQueued()).toBe(2);
+    const failed = await reloadMeeting(held._id);
+    expect(failed).toMatchObject({ status: 'FAILED', failure_code: 'QUEUE_EXPIRED', failure_reason: 'The bot could not join: the meeting waited 30 minutes in the queue. The meeting worker is not reachable.' });
+    expect(failed.events.at(-1)).toMatchObject({ action: 'FAILED', by: 'system' });
+    expect((await reloadMeeting(bare._id)).failure_reason).toBe('The bot could not join: the meeting waited 30 minutes in the queue.');
+    expect([(await reloadMeeting(fresh._id)).status, (await reloadMeeting(scheduled._id)).status, (await reloadMeeting(recording._id)).status]).toEqual(['QUEUED', 'SCHEDULED', 'RECORDING']);
+    expect(await expireQueued()).toBe(0);
+  });
+
+  it('does not fail a meeting that was sent to the bot while the expiry was looking', async () => {
+    const m = await createMeeting({ status: 'QUEUED', scheduled_at: new Date(Date.now() - 31 * 60_000) });
+    const snapshot = await NotetakerMeetingModel.findById(m._id).lean();
+    await NotetakerMeetingModel.updateOne({ _id: m._id }, { $set: { status: 'JOINING' } });
+    const find = jest.spyOn(NotetakerMeetingModel, 'find').mockReturnValueOnce({ lean: async () => [snapshot] } as never);
+    expect(await expireQueued()).toBe(0);
+    find.mockRestore();
+    expect((await reloadMeeting(m._id)).status).toBe('JOINING');
+  });
+
   it('sends the bot to the oldest queued meeting under its console name', async () => {
     const first = await createMeeting({ status: 'QUEUED', scheduled_at: new Date(Date.now() - 60_000), join_attempts: 1 });
     await createMeeting({ status: 'QUEUED', scheduled_at: new Date() });
@@ -166,6 +243,14 @@ describe('queue and join', () => {
     const after = await reloadMeeting(first._id);
     expect(after).toMatchObject({ status: 'JOINING', session_id: `${String(first._id)}-2`, join_attempts: 2 });
     expect(after.events.at(-1)).toMatchObject({ action: 'JOIN', note: 'Joining as "Duncit AI Note Taker".' });
+  });
+
+  it('says the console’s own consent line when it has one, and the engine’s when it has none', async () => {
+    await createMeeting({ source: 'CRM', status: 'QUEUED', scheduled_at: new Date() });
+    worker.start.mockResolvedValueOnce(session());
+    const own = { ...ON, sources: ON.sources.map((s) => (s.source === 'CRM' ? { ...s, consent_message: 'Namaste, this call is recorded.' } : s)) };
+    await startNext(own);
+    expect(worker.start).toHaveBeenCalledWith(expect.objectContaining({ consent_message: 'Namaste, this call is recorded.' }));
   });
 
   it('keeps the meeting queued when the worker is full, out of disk or unreachable', async () => {
@@ -324,6 +409,17 @@ describe('following the bot', () => {
     await tick();
     expect((await reloadMeeting(due._id)).status).toBe('JOINING');
   });
+
+  it('lets a long-waiting meeting expire on the same tick, before the bot is sent to anyone', async () => {
+    await NotetakerSettingsModel.create({ key: 'default', values: ON });
+    const stale = await createMeeting({ status: 'QUEUED', scheduled_at: new Date(Date.now() - 45 * 60_000) });
+    const live = await createMeeting({ status: 'QUEUED', scheduled_at: new Date() });
+    worker.start.mockResolvedValueOnce(session());
+    await tick();
+    expect((await reloadMeeting(stale._id)).failure_code).toBe('QUEUE_EXPIRED');
+    expect((await reloadMeeting(live._id)).status).toBe('JOINING');
+    expect(worker.start).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe('speech integration', () => {
@@ -402,6 +498,23 @@ describe('transcript and notes', () => {
     expect(chat).toHaveBeenCalledWith(expect.objectContaining({ task: 'notetaker.notes', detail: 'CRM', json: true, user_id: String(OWNER), messages: [{ role: 'system', content: 'PROMPT' }] }));
   });
 
+  it('tells the prompt which language the console wants the notes in', async () => {
+    const { sources, ...rest } = NOTETAKER_DEFAULTS;
+    const lines = [{ start_ms: 0, end_ms: 1000, speaker: '', text: 'Namaste' }];
+    await writeNotes(await createMeeting(), lines);
+    await notetakerSettingsService.update({ ...rest, sources: [{ ...sources[0], notes_language: 'hi' }] }, 't');
+    await writeNotes(await createMeeting(), lines);
+    await notetakerSettingsService.update({ ...rest, sources: [{ ...sources[0], notes_language: 'hinglish' }] }, 't');
+    await writeNotes(await createMeeting(), lines);
+    await notetakerSettingsService.update({ ...rest, sources: [{ ...sources[0], notes_language: 'en' }] }, 't');
+    await writeNotes(await createMeeting(), lines);
+    const said = prompt.mock.calls.map((c) => c[1].notes_language as string);
+    expect(said[0]).toMatch(/language the people mostly spoke/);
+    expect(said[1]).toMatch(/Hindi, in Devanagari/);
+    expect(said[2]).toMatch(/Hinglish/);
+    expect(said[3]).toBe('Write the notes in clear English.');
+  });
+
   it('labels onboarding, unlabelled and unlinked meetings and cuts the middle of a long one', async () => {
     const long = 'x'.repeat(70_000);
     const lines = [{ start_ms: 0, end_ms: 1000, speaker: '', text: long }];
@@ -438,6 +551,19 @@ describe('finishing', () => {
     expect(done).toMatchObject({ status: 'COMPLETED', notes_status: 'READY', notes: expect.objectContaining({ summary: 'Agreed.' }) });
     expect(done.events.at(-1)).toMatchObject({ action: 'NOTES_READY', by: 'system' });
     expect((await reloadMeeting(waiting._id)).status).toBe('PROCESSING');
+  });
+
+  it('plans the rules that send as soon as the notes are made, once, and not when the notes fail', async () => {
+    const { sources, ...rest } = NOTETAKER_DEFAULTS;
+    await notetakerSettingsService.update({ ...rest, sources: [{ ...sources[0], deliveries: [{ id: 'ops-mail', label: 'Minutes', enabled: true, channel: 'EMAIL', content: 'MOM', targets: ['ops@duncit.com'], include_owner: false, trigger: 'AFTER_NOTES', schedule: 'NOW', delay_minutes: 30, at_time: '18:00', whatsapp_campaign: '' }] }] }, 't');
+    const t = await transcript({ text: 'We ship Monday', duration_ms: 2000 });
+    const m = await createMeeting({ status: 'PROCESSING', segments: [piece(0, { transcript_id: String(t._id) })] });
+    await makeNotes(m);
+    await makeNotes(await reloadMeeting(m._id));
+    expect(await NotetakerDeliveryModel.find({ meeting_id: m._id }).lean()).toEqual([expect.objectContaining({ target: 'ops@duncit.com', status: 'PENDING', channel: 'EMAIL' })]);
+    const silent = await createMeeting({ status: 'PROCESSING' });
+    await makeNotes(silent);
+    expect(await NotetakerDeliveryModel.countDocuments({ meeting_id: silent._id })).toBe(0);
   });
 
   it('completes with failed notes and the reason, and logs a crash without stopping', async () => {

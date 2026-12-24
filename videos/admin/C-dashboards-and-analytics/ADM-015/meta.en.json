@@ -1,0 +1,170 @@
+{
+  "id": "ADM-015",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Dashboards and analytics"
+  },
+  "order": 6,
+  "language": "en",
+  "summary": "A link that opens the live board for someone else. You see the Share live dashboard dialog: the name, the three access modes, the expiry, and the list of links with views. The Create link and Revoke buttons are pointed at, never pressed.",
+  "covers": [
+    {
+      "topic": "What a share link is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: show numbers without an account",
+      "start": 13,
+      "time": "0:12",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who creates links",
+      "start": 20.8,
+      "time": "0:20",
+      "seg": "s03"
+    },
+    {
+      "topic": "The Share live dashboard dialog",
+      "start": 25.1,
+      "time": "0:25",
+      "seg": "s04"
+    },
+    {
+      "topic": "Link list, copy and revoke",
+      "start": 42.9,
+      "time": "0:42",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: analytics_live_dashboard_links, analytics_create_live_dashboard_link, analytics_revoke_live_dashboard_link",
+      "start": 56.6,
+      "time": "0:56",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 80.43,
+  "title": "Real-Time Dashboard: share links and access modes",
+  "description": "A link that opens the live board for someone else. You see the Share live dashboard dialog: the name, the three access modes, the expiry, and the list of links with views. The Create link and Revoke buttons are pointed at, never pressed.",
+  "labels": [
+    "Admin",
+    "Real-Time Dashboard",
+    "share link",
+    "access mode",
+    "expiry"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 12.68,
+      "time": "0:12",
+      "title": "Why it exists"
+    },
+    {
+      "start": 20.47,
+      "time": "0:20",
+      "title": "Who uses it"
+    },
+    {
+      "start": 24.81,
+      "time": "0:24",
+      "title": "What you can do"
+    },
+    {
+      "start": 56.3,
+      "time": "0:56",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 75.53,
+      "time": "1:15",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "analytics_live_dashboard_links",
+      "mode": "R"
+    },
+    {
+      "name": "analytics_create_live_dashboard_link",
+      "mode": "W"
+    },
+    {
+      "name": "analytics_revoke_live_dashboard_link",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Create a live dashboard link called 'Board review', signed-in only, expiring in 7 days.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ADM-015.en.1080p.mp4",
+    "ADM-015.en.720p.mp4",
+    "ADM-015.en.480p.mp4",
+    "ADM-015.en.360p.mp4",
+    "ADM-015.en.srt",
+    "ADM-015.en.vtt",
+    "ADM-015.en.transcript.txt",
+    "ADM-015.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-015.en.1080p.mp4",
+      "bytes": 10697774
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-015.en.720p.mp4",
+      "bytes": 5003486
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-015.en.480p.mp4",
+      "bytes": 2838806
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-015.en.360p.mp4",
+      "bytes": 1837162
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T21:03:19.267Z",
+  "playlist_dir": "C-dashboards-and-analytics",
+  "needs_decision": "A new live link is never created and no existing link is revoked: the list shows a real link that people may be using. The create form is filled only as far as the name and left unsaved. Both MCP writes (create and revoke a live dashboard link) ask for confirmation."
+}

@@ -1,0 +1,44 @@
+import { describe, expect, it, vi } from 'vitest';
+import { screen } from '@testing-library/react';
+import WatchHeader from '../../../src/pages/watch/WatchHeader';
+import type { StaffLearning } from '../../../src/lib/queries';
+import { renderScreen } from '../helpers/render';
+
+vi.mock('@duncit/shell', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@duncit/shell')>()),
+  LearningEngagementBar: (await import('../helpers/fakeShell')).FakeLearningEngagementBar,
+}));
+
+const video = (over: Partial<StaffLearning> = {}) =>
+  ({
+    id: 'a',
+    title: 'Making a call',
+    description: 'Line one.\nLine two.',
+    playlist: 'Calling basics',
+    view_count: 2500,
+    like_count: 40,
+    comment_count: 6,
+    ...over,
+  }) as StaffLearning;
+
+describe('WatchHeader', () => {
+  it('names the video, where it is filed, how many saw, liked and commented, and shares its address', () => {
+    renderScreen(<WatchHeader video={video()} portalLabel="CRM" videoUrl="https://learning.test/watch/a" />, {});
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Making a call' })).toBeTruthy();
+    expect(screen.getByText('CRM · Calling basics')).toBeTruthy();
+    expect(screen.getByLabelText('2500 views').textContent).toBe('2.5K');
+    expect(screen.getByLabelText('40 likes')).toBeTruthy();
+    expect(screen.getByLabelText('6 comments')).toBeTruthy();
+    expect(screen.getByTestId('engagement').getAttribute('data-share')).toBe('https://learning.test/watch/a');
+    expect(screen.getByText(/Line one\./).textContent).toBe('Line one.\nLine two.');
+  });
+
+  it('leaves out the filing line and the description when there are none', () => {
+    renderScreen(<WatchHeader video={video({ playlist: null, description: '' })} portalLabel="" videoUrl="https://learning.test/watch/a" />, {});
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Making a call' })).toBeTruthy();
+    expect(screen.queryByText(/·/)).toBeNull();
+    expect(screen.queryByText(/Line one/)).toBeNull();
+  });
+});

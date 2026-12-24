@@ -1,0 +1,159 @@
+{
+  "id": "ONB-074",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "J",
+    "name": "External Lead Discovery"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "External Lead Discovery is optional AI research that looks for new hosts, venues and communities that are not in Duncit yet. Nearby matching does not use it.",
+  "covers": [
+    {
+      "topic": "What External Lead Discovery is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: new businesses, not existing ones",
+      "start": 18,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 26.5,
+      "time": "0:26",
+      "seg": "s03"
+    },
+    {
+      "topic": "Tabs and columns",
+      "start": 34.6,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "Bulk select, the row menu and the top buttons",
+      "start": 55.2,
+      "time": "0:55",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: strategic_list_anchors",
+      "start": 71.1,
+      "time": "1:11",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 86.37,
+  "title": "External Lead Discovery: what it does and the anchors table",
+  "description": "External Lead Discovery is optional AI research that looks for new hosts, venues and communities that are not in Duncit yet. Nearby matching does not use it.",
+  "labels": [
+    "Onboarding",
+    "External Lead Discovery",
+    "anchors",
+    "AI research"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 17.69,
+      "time": "0:17",
+      "title": "Why it exists"
+    },
+    {
+      "start": 26.24,
+      "time": "0:26",
+      "title": "What it is used for"
+    },
+    {
+      "start": 34.33,
+      "time": "0:34",
+      "title": "What you can do"
+    },
+    {
+      "start": 70.83,
+      "time": "1:10",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 81.47,
+      "time": "1:21",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "strategic_list_anchors",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "List my venue anchors that were never researched.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-074.en.1080p.mp4",
+    "ONB-074.en.720p.mp4",
+    "ONB-074.en.480p.mp4",
+    "ONB-074.en.360p.mp4",
+    "ONB-074.en.srt",
+    "ONB-074.en.vtt",
+    "ONB-074.en.transcript.txt",
+    "ONB-074.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-074.en.1080p.mp4",
+      "bytes": 10593017
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-074.en.720p.mp4",
+      "bytes": 5076451
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-074.en.480p.mp4",
+      "bytes": 2900733
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-074.en.360p.mp4",
+      "bytes": 1905771
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T01:10:15.490Z",
+  "playlist_dir": "J-external-lead-discovery"
+}

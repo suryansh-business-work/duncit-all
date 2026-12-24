@@ -1,0 +1,21 @@
+Acknowledge a host request
+ONB-010 · EN
+
+[0:05] What it is
+Acknowledge is the first step on a host request. Staff confirm they have seen it and note who spoke to the host.
+
+[0:14] Why it exists
+The host knows the request is being worked on, and the contact person is on record for anyone who follows up.
+
+[0:22] What it is used for
+Onboarding staff who make the first call to the host.
+
+[0:26] What you can do
+On a Requested row, open the row menu and choose Acknowledge. A small contact dialog opens.
+Fill the contact name, email and phone of the person who spoke to the host, then save. The status turns to Acknowledged. I stop here, because saving tells the real host.
+
+[1:07] Do it with MCP
+Ask the assistant to acknowledge the request by its number. It runs hosts acknowledge host request, which needs a one line reason that is saved in the activity log, then reads the table to confirm the new status.
+
+[1:24] Outro
+Thanks for watching.

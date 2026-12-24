@@ -35,7 +35,7 @@
       "seg": "s04"
     },
     {
-      "topic": "MCP: finance_release_payroll",
+      "topic": "MCP: finance_release_hr_payroll_run",
       "start": 74.9,
       "time": "1:14",
       "seg": "s05"
@@ -91,15 +91,15 @@
   ],
   "mcp_tools": [
     {
-      "name": "finance_payroll_runs",
+      "name": "hr_hr_payroll_runs_table",
       "mode": "R"
     },
     {
-      "name": "finance_release_payroll",
+      "name": "finance_release_hr_payroll_run",
       "mode": "W"
     }
   ],
-  "mcp_sample_prompt": "Release the payroll run for <month>. Show me the totals and wait for my yes.",
+  "mcp_sample_prompt": "Release the payroll run for <month>, paid on <date>. Show me the totals and wait for my yes.",
   "mcp_confirm_shown": true,
   "files": [
     "FIN-047.hi.1080p.mp4",
@@ -120,25 +120,25 @@
       "label": "1080p",
       "height": 1080,
       "file": "FIN-047.hi.1080p.mp4",
-      "bytes": 9181385
+      "bytes": 9189609
     },
     {
       "label": "720p",
       "height": 720,
       "file": "FIN-047.hi.720p.mp4",
-      "bytes": 4571949
+      "bytes": 4584686
     },
     {
       "label": "480p",
       "height": 480,
       "file": "FIN-047.hi.480p.mp4",
-      "bytes": 2703761
+      "bytes": 2717013
     },
     {
       "label": "360p",
       "height": 360,
       "file": "FIN-047.hi.360p.mp4",
-      "bytes": 1823049
+      "bytes": 1826683
     }
   ],
   "fps": 30,
@@ -155,6 +155,6 @@
     "ok": true,
     "errors": []
   },
-  "generated_at": "2026-12-23T11:46:18.775Z",
+  "generated_at": "2026-12-24T00:14:34.167Z",
   "playlist_dir": "H-money-out-withdrawals-bank-checks-send-money-payroll"
 }

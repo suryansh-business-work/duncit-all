@@ -1,0 +1,159 @@
+{
+  "id": "PAR-023",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "C",
+    "name": "Venue Studio: रजिस्टर और सेटअप"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "Your Venues table: आपके हर registered venue का capacity, status, last update और availability, status filter, columns, row actions और Register Venue।",
+  "covers": [
+    {
+      "topic": "What Your Venues is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: track each venue's review",
+      "start": 12.4,
+      "time": "0:12",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: owners with one or more venues",
+      "start": 22.1,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "Columns, status and filters",
+      "start": 28.5,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "Row actions and Register Venue",
+      "start": 42.3,
+      "time": "0:42",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: venues_my_venues_table",
+      "start": 59.9,
+      "time": "0:59",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 78.5,
+  "title": "आपके venues और registration status",
+  "description": "Your Venues table: आपके हर registered venue का capacity, status, last update और availability, status filter, columns, row actions और Register Venue।",
+  "labels": [
+    "Partners App",
+    "Venue Studio",
+    "venues",
+    "registration"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 12.09,
+      "time": "0:12",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 21.8,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 28.17,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 59.55,
+      "time": "0:59",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 73.6,
+      "time": "1:13",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "venues_my_venues_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Which of my venues are rejected, and why?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-023.hi.1080p.mp4",
+    "PAR-023.hi.720p.mp4",
+    "PAR-023.hi.480p.mp4",
+    "PAR-023.hi.360p.mp4",
+    "PAR-023.hi.srt",
+    "PAR-023.hi.vtt",
+    "PAR-023.hi.transcript.txt",
+    "PAR-023.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-023.hi.1080p.mp4",
+      "bytes": 10993384
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-023.hi.720p.mp4",
+      "bytes": 5064072
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-023.hi.480p.mp4",
+      "bytes": 2824790
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-023.hi.360p.mp4",
+      "bytes": 1812237
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T03:29:12.779Z",
+  "playlist_dir": "C-venue-studio-register-and-set-up"
+}

@@ -1,0 +1,22 @@
+क्वालिटी एनालिटिक्स (2/2): शहर, ओरिजिन, गैप, टॉप लीड
+CRM-061 · HI
+
+[0:05] यह क्या है
+उसी पेज पर नीचे, Top leads हर type की सबसे ज़्यादा स्कोर वाली लीड दिखाता है, शहर, स्कोर और qualification के साथ। हर नाम लीड खोलता है।
+
+[0:17] यह क्यों है
+आप डेटा वहाँ सुधारते हैं जहाँ सबसे ज़्यादा ज़रूरत है, हर जगह एक साथ नहीं।
+
+[0:24] कौन इस्तेमाल करता है
+Managers, जो तय करते हैं कि आगे डेटा कहाँ सुधारना है।
+
+[0:29] आप क्या कर सकते हैं
+Cities सबसे ज़्यादा scored लीड वाली जगहें दिखाता है, average score और qualified rate के साथ। बड़ा शहर और कम rate, यानी सुधार की जगह। Conversion by classification दिखाता है कि हर band की कितनी लीड won हुईं।
+Research vs manual, Lead Research से आई लीड की तुलना हाथ से डाली लीड से करता है: research वाली लीड का स्कोर ज़्यादा होता है और वे ज़्यादा qualify करती हैं। Research queue candidates को status से गिनता है।
+Evidence gaps हर lead type के लिए वे criteria दिखाता है जो सबसे ज़्यादा बिना verify रह गए, और कितनी CRM लीड duplicate check में fail हुईं। Verify करने का काम इस list के ऊपर से शुरू कीजिए।
+
+[1:17] MCP से कैसे करें
+MCP में पूछिए: किन शहरों की lead quality सबसे कम है? crm_crm_lead_quality_analytics इस पेज के पीछे के शहर, origins और evidence gaps देता है।
+
+[1:30] समापन
+अगले वीडियो में Lead Quality Score settings। धन्यवाद।

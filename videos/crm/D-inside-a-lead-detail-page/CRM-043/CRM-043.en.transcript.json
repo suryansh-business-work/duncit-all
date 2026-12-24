@@ -1,0 +1,56 @@
+{
+  "id": "CRM-043",
+  "lang": "en",
+  "duration": 66.8,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 15.51,
+      "text": "Linked hosts lists host leads tied to a venue. Custom fields shows extra fields your admin defined in Settings, Dynamic Fields."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.17,
+      "end": 22,
+      "text": "You connect a venue with the hosts who run there, and read the extra data your team chose to keep."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.66,
+      "end": 26.48,
+      "text": "Onboarding people checking venue and host relationships."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.14,
+      "end": 36.38,
+      "text": "Open Linked hosts. Hosts are linked from the lead Edit form, in its Linked Hosts step. This venue has none yet."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 37.04,
+      "end": 48.49,
+      "text": "Open Custom fields. Each field has a label and a value, and a dash means it is not filled. Examples here are Instagram channel and Reels."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 49.14,
+      "end": 59.92,
+      "text": "With MCP, crm_crm_dynamic_fields lists the field definitions and crm_venue_lead reads the values of a lead. Both only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 61.6,
+      "end": 65.9,
+      "text": "Next, the Nearby tab. Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+Earn with Duncit card images
+ONB-087 · EN
+
+[0:05] What it is
+Earn with Duncit holds one featured image for each card: Host, Venue, E-Commerce Brand, Club Admin and Freelancer.
+
+[0:14] Why it exists
+The cards on the Earn website and in the apps need good pictures, and staff can change them without a developer.
+
+[0:22] What it is used for
+Onboarding and marketing staff.
+
+[0:25] What you can do
+Each card has a field for the image address, with a button to pick an image from the device or from Pexels, a link to open it, and a preview with the address below.
+Clear an image to go back to the Duncit default. Save stays grey until something changes. I look and change nothing.
+
+[0:46] Do it with MCP
+The assistant reads each card image with onboarding onboarding intro. Changing one uses onboarding update onboarding intro, which saves a reason. It only changes the image field you name.
+
+[1:02] Outro
+Thanks for watching.

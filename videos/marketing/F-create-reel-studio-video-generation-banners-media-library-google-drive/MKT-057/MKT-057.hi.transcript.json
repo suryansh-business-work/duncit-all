@@ -1,0 +1,63 @@
+{
+  "id": "MKT-057",
+  "lang": "hi",
+  "duration": 91.8,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.42,
+      "text": "Reel Studio में आप portal के अंदर छोटे vertical videos बनाते हैं: footage चुनिए, editor को बताइए क्या काटना है, और reel को live बदलते देखिए।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.08,
+      "end": 27.04,
+      "text": "क्यों? आपकी footage, brand assets और posting सब एक जगह हैं, इसलिए reel बिना किसी दूसरे app के idea से post तक जाता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.7,
+      "end": 29.92,
+      "text": "Content team यहाँ काम करती है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.57,
+      "end": 45.2,
+      "text": "Guide में तीन steps हैं: reel शुरू करें और footage Google Drive पर हो तो folder link paste करें; AI से बनाइए, stock या अपनी files जोड़िए और timeline पर काटिए; फिर validate, export और post।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.85,
+      "end": 56.41,
+      "text": "Table में हर reel है, सबसे नया edit पहले: cover, length, last network check, जैसे Checks pass या Needs attention, और उसकी posts और views।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 57.07,
+      "end": 67.91,
+      "text": "New reel एक नाम और, चाहें तो, Google Drive folder link माँगता है। Pencil reel को studio में खोलता है, और bin पहले पूछकर उसे delete करता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 68.57,
+      "end": 82.67,
+      "text": "MCP से कहिए: Diwali Teaser नाम का reel project बनाओ। marketing_create_reel_project उसे बनाता है; marketing_reel_projects आपके reels list करता है, और delete करने पर confirm माँगा जाता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 84.33,
+      "end": 90.9,
+      "text": "अगले वीडियो में Reel Studio Chat: AI editor को reel बताएँ। धन्यवाद।"
+    }
+  ]
+}

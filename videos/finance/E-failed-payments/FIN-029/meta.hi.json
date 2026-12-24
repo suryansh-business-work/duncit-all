@@ -18,30 +18,30 @@
     },
     {
       "topic": "हर क्लोज़र पर एक नोट",
-      "start": 35,
-      "time": "0:35",
+      "start": 16.2,
+      "time": "0:16",
       "seg": "s02"
     },
     {
       "topic": "सिर्फ़ finance manager",
-      "start": 46.3,
-      "time": "0:46",
+      "start": 27.5,
+      "time": "0:27",
       "seg": "s03"
     },
     {
       "topic": "Refund, Review और Not refundable",
-      "start": 54.5,
-      "time": "0:54",
+      "start": 35.7,
+      "time": "0:35",
       "seg": "s04"
     },
     {
       "topic": "MCP: finance_failed_payment_refund_preview",
-      "start": 98.4,
-      "time": "1:38",
+      "start": 79.5,
+      "time": "1:19",
       "seg": "s05"
     }
   ],
-  "duration_seconds": 124.47,
+  "duration_seconds": 105.6,
   "title": "Failed Payments: रिफंड, रिव्यू और Not Refundable",
   "description": "किसी failed payment केस का अंत तीन फ़ैसलों में से एक पर होता है: ख़रीदार को रिफंड, नोट के साथ review, या नोट के साथ not refundable मार्क करना। इस वीडियो में हर एक समझाया गया है, Refund बटन Razorpay से क्या जाँचता है और उससे पहले का preview। लाइव पोर्टल पर कोई फ़ैसले का बटन नहीं दबाया गया।",
   "labels": [
@@ -59,33 +59,33 @@
       "title": "परिचय"
     },
     {
-      "start": 5.51,
+      "start": 5.5,
       "time": "0:05",
       "title": "यह क्या है"
     },
     {
-      "start": 34.75,
-      "time": "0:34",
+      "start": 15.89,
+      "time": "0:15",
       "title": "यह क्यों है"
     },
     {
-      "start": 46.01,
-      "time": "0:46",
+      "start": 27.15,
+      "time": "0:27",
       "title": "कौन इस्तेमाल करता है"
     },
     {
-      "start": 54.23,
-      "time": "0:54",
+      "start": 35.38,
+      "time": "0:35",
       "title": "आप क्या कर सकते हैं"
     },
     {
-      "start": 98.08,
-      "time": "1:38",
+      "start": 79.22,
+      "time": "1:19",
       "title": "MCP से कैसे करें"
     },
     {
-      "start": 118.73,
-      "time": "1:58",
+      "start": 99.86,
+      "time": "1:39",
       "title": "समापन"
     }
   ],
@@ -128,25 +128,25 @@
       "label": "1080p",
       "height": 1080,
       "file": "FIN-029.hi.1080p.mp4",
-      "bytes": 12265625
+      "bytes": 11979110
     },
     {
       "label": "720p",
       "height": 720,
       "file": "FIN-029.hi.720p.mp4",
-      "bytes": 6164295
+      "bytes": 5867250
     },
     {
       "label": "480p",
       "height": 480,
       "file": "FIN-029.hi.480p.mp4",
-      "bytes": 3662051
+      "bytes": 3394337
     },
     {
       "label": "360p",
       "height": 360,
       "file": "FIN-029.hi.360p.mp4",
-      "bytes": 2397127
+      "bytes": 2179040
     }
   ],
   "fps": 30,
@@ -156,7 +156,6 @@
     "read_only": true,
     "mutations_blocked": {},
     "step_warnings": [
-      "ready after click {\"text\":\"Potluck picnic\",\"nth\":0,\"exact\":false}: page not ready after 25000 ms {\"inflight\":1,\"sk\":0,\"cp\":1,\"lp\":1,\"busy\":0,\"fonts\":\"loaded\",\"rs\":\"complete\",\"url\":\"https://finance.duncit.com/failed-payments/6b1fb0a15af455a0c7a297e7\"}",
       "s04#1: anchor \"Re-verify\" not found in the hi narration"
     ]
   },
@@ -166,6 +165,6 @@
     "ok": true,
     "errors": []
   },
-  "generated_at": "2026-12-23T01:15:52.436Z",
+  "generated_at": "2026-12-23T23:58:34.190Z",
   "playlist_dir": "E-failed-payments"
 }

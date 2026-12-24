@@ -1,0 +1,56 @@
+{
+  "id": "PAR-021",
+  "lang": "en",
+  "duration": 88.98,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.87,
+      "text": "The Change Requests page has two halves. Waiting on you holds pods that need your answer. Your requests holds what you asked for."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.54,
+      "end": 23.29,
+      "text": "Why? Every change gets one clear decision, recorded, so nobody is left guessing."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.94,
+      "end": 31.93,
+      "text": "The side that receives the request: a host asked to take a pod, a venue asked for a new slot, or a club admin."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.59,
+      "end": 45.34,
+      "text": "When something waits on you, its card shows the pod, the reason and the attendees. Approve it and the pod becomes yours, or pass it on. Both ask you to confirm first."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 46,
+      "end": 64.43,
+      "text": "Under Your requests, an open request can be withdrawn. This one is already marked Withdrawn. For venue changes, a takeover window lets another venue step in before the time runs out. The same page exists in Venue and Club Admin Studio."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 65.08,
+      "end": 82.71,
+      "text": "Ask: show the change requests waiting for me. The assistant calls pods pod change requests, which only reads. Offering uses pods offer pod change, and withdrawing your own uses pods withdraw pod change, which waits for your yes."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 84.39,
+      "end": 85.96,
+      "text": "Thanks for watching."
+    }
+  ]
+}

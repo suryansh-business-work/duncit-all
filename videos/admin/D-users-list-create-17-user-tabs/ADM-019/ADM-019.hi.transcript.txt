@@ -1,0 +1,21 @@
+Data issues: रेड रो, फ़िल्टर और Validate email
+ADM-019 · HI
+
+[0:05] यह क्या है
+Data Issues column ऐसे अकाउंट को flag करता है जिनका contact डेटा कम है या टकराता है। Row लाल हो जाती है, और एक chip बताती है कि क्या गड़बड़ है।
+
+[0:17] यह क्यों है
+क्यों? ख़राब contact डेटा one time passwords, campaigns और refunds तोड़ देता है।
+
+[0:24] कौन इस्तेमाल करता है
+Support और onboarding teams किसी भी outreach से पहले इसे जाँचती हैं।
+
+[0:30] आप क्या कर सकते हैं
+Column का filter खोलिए। आप no name, no email, no phone, duplicate email, duplicate phone, या contact mismatch चुन सकते हैं। एक चुनकर apply कीजिए, और table में सिर्फ़ वही अकाउंट रहते हैं।
+Filter हटाइए, फिर किसी एक व्यक्ति को खोलिए। ईमेल के पास Validate email बटन है। वह जाँचता है कि address पर मेल पहुँच सकता है। हम इसे यहाँ सिर्फ़ दिखाते हैं, क्योंकि यह असली जाँच चलाता है।
+
+[1:03] MCP से कैसे करें
+MCP से करें। पूछिए कि किन users का phone number duplicate है, और हर number किन अकाउंट के बीच साझा है। असिस्टेंट data issues filter के साथ users users table चलाता है, जो सिर्फ़ पढ़ता है, और जवाब को group करता है।
+
+[1:22] समापन
+देखने के लिए धन्यवाद।

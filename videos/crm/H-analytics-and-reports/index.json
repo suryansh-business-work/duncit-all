@@ -1,0 +1,1145 @@
+{
+ "portal": "crm",
+ "playlist": {
+  "letter": "H",
+  "name": "Analytics and reports"
+ },
+ "videos": [
+  {
+   "id": "CRM-069",
+   "playlist": "H",
+   "order": 1,
+   "path": "H-analytics-and-reports/CRM-069",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Leads Dashboard (1/2): filters and tiles",
+    "hi": "लीड्स डैशबोर्ड (1/2): फ़िल्टर और टाइल"
+   },
+   "duration_seconds": {
+    "en": 89.73,
+    "hi": 90.27
+   },
+   "summary": {
+    "en": "Read the health of every pipeline in one glance, plus the MCP dashboard tool.",
+    "hi": "हर पाइपलाइन की हालत एक नज़र में, और MCP डैशबोर्ड tool।"
+   },
+   "tags": [
+    "CRM",
+    "Leads Dashboard",
+    "filters",
+    "tiles",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_leads_dashboard",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.35,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.01,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.25,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 72.83,
+      "time": "1:12",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 83.02,
+      "time": "1:23",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.58,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 20.04,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 25.95,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 73.81,
+      "time": "1:13",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 83.83,
+      "time": "1:23",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Lead type tabs",
+      "start": 25.5,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Filters",
+      "start": 36.5,
+      "time": "0:36",
+      "seg": "s05"
+     },
+     {
+      "topic": "The tiles and Refresh",
+      "start": 54.3,
+      "time": "0:54",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: the dashboard",
+      "start": 73.1,
+      "time": "1:13",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "लीड टाइप टैब",
+      "start": 26.3,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "फ़िल्टर",
+      "start": 37.2,
+      "time": "0:37",
+      "seg": "s05"
+     },
+     {
+      "topic": "टाइल और Refresh",
+      "start": 55.4,
+      "time": "0:55",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: डैशबोर्ड",
+      "start": 74.1,
+      "time": "1:14",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-070",
+   "playlist": "H",
+   "order": 2,
+   "path": "H-analytics-and-reports/CRM-070",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Leads Dashboard (2/2): types, owners, trend, WhatsApp",
+    "hi": "लीड्स डैशबोर्ड (2/2): टाइप, ओनर, ट्रेंड, WhatsApp"
+   },
+   "duration_seconds": {
+    "en": 90.17,
+    "hi": 94
+   },
+   "summary": {
+    "en": "Compare lead types and owners fairly on one page, plus the MCP dashboard tool.",
+    "hi": "लीड टाइप और owner की एक पेज पर तुलना, और MCP डैशबोर्ड tool।"
+   },
+   "tags": [
+    "CRM",
+    "Leads Dashboard",
+    "charts",
+    "owners",
+    "WhatsApp",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_leads_dashboard",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.49,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 19.42,
+      "time": "0:19",
+      "title": "Who uses it"
+     },
+     {
+      "start": 23.28,
+      "time": "0:23",
+      "title": "What you can do"
+     },
+     {
+      "start": 71.52,
+      "time": "1:11",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 84.13,
+      "time": "1:24",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.28,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 21.28,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 25.98,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.61,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 88.21,
+      "time": "1:28",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Weekly trend and lead types",
+      "start": 23.6,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Stages, priority, quality",
+      "start": 34.4,
+      "time": "0:34",
+      "seg": "s05"
+     },
+     {
+      "topic": "Sources, cities, age, WhatsApp",
+      "start": 43.2,
+      "time": "0:43",
+      "seg": "s06"
+     },
+     {
+      "topic": "By type and by owner",
+      "start": 56.6,
+      "time": "0:56",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: owners and overdue",
+      "start": 71.8,
+      "time": "1:11",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "हफ़्तेवार ट्रेंड और लीड टाइप",
+      "start": 26.3,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "स्टेज, priority, quality",
+      "start": 37.1,
+      "time": "0:37",
+      "seg": "s05"
+     },
+     {
+      "topic": "Source, शहर, उम्र, WhatsApp",
+      "start": 45.4,
+      "time": "0:45",
+      "seg": "s06"
+     },
+     {
+      "topic": "टाइप और owner के हिसाब से",
+      "start": 60.3,
+      "time": "1:00",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: owner और overdue",
+      "start": 75.9,
+      "time": "1:15",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-071",
+   "playlist": "H",
+   "order": 3,
+   "path": "H-analytics-and-reports/CRM-071",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "CRM Leads Funnel: chart and stage table",
+    "hi": "CRM लीड्स फनल: चार्ट और स्टेज टेबल"
+   },
+   "duration_seconds": {
+    "en": 92.17,
+    "hi": 100.3
+   },
+   "summary": {
+    "en": "Read the funnel chart and the stage table, plus the MCP funnel tool.",
+    "hi": "फनल चार्ट और स्टेज टेबल पढ़ना, और MCP फनल tool।"
+   },
+   "tags": [
+    "CRM",
+    "Leads Funnel",
+    "stages",
+    "conversion",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_lead_funnel",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.78,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 17.54,
+      "time": "0:17",
+      "title": "Who uses it"
+     },
+     {
+      "start": 20.65,
+      "time": "0:20",
+      "title": "What you can do"
+     },
+     {
+      "start": 69.65,
+      "time": "1:09",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 84.97,
+      "time": "1:24",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.47,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 19.06,
+      "time": "0:19",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 22.08,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 77.57,
+      "time": "1:17",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 93.28,
+      "time": "1:33",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Lead type tabs and filters",
+      "start": 21,
+      "time": "0:20",
+      "seg": "s04"
+     },
+     {
+      "topic": "Reading a funnel band",
+      "start": 32.2,
+      "time": "0:32",
+      "seg": "s05"
+     },
+     {
+      "topic": "Marketing and Sales halves",
+      "start": 45.7,
+      "time": "0:45",
+      "seg": "s06"
+     },
+     {
+      "topic": "Stage by stage table",
+      "start": 55.2,
+      "time": "0:55",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: the funnel tool",
+      "start": 70,
+      "time": "1:09",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "लीड टाइप टैब और फ़िल्टर",
+      "start": 22.4,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "फनल की एक पट्टी पढ़ना",
+      "start": 34.8,
+      "time": "0:34",
+      "seg": "s05"
+     },
+     {
+      "topic": "Marketing और Sales हिस्से",
+      "start": 49.9,
+      "time": "0:49",
+      "seg": "s06"
+     },
+     {
+      "topic": "Stage by stage टेबल",
+      "start": 60.2,
+      "time": "1:00",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: फनल tool",
+      "start": 77.9,
+      "time": "1:17",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-072",
+   "playlist": "H",
+   "order": 4,
+   "path": "H-analytics-and-reports/CRM-072",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Funnel: lost reasons, bottleneck and KPIs",
+    "hi": "फनल: लॉस्ट रीज़न, बॉटलनेक और KPI"
+   },
+   "duration_seconds": {
+    "en": 99.97,
+    "hi": 107.97
+   },
+   "summary": {
+    "en": "Read the funnel totals, the bottleneck and where leads are lost, plus the MCP funnel tool.",
+    "hi": "फनल के कुल आँकड़े, bottleneck और लीड कहाँ छूटती हैं, और MCP फनल tool।"
+   },
+   "tags": [
+    "CRM",
+    "Leads Funnel",
+    "KPIs",
+    "bottleneck",
+    "lost leads",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_lead_funnel",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 11.5,
+      "time": "0:11",
+      "title": "Why it exists"
+     },
+     {
+      "start": 14.36,
+      "time": "0:14",
+      "title": "Who uses it"
+     },
+     {
+      "start": 17.9,
+      "time": "0:17",
+      "title": "What you can do"
+     },
+     {
+      "start": 74.74,
+      "time": "1:14",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 93.76,
+      "time": "1:33",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 12.72,
+      "time": "0:12",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 16.8,
+      "time": "0:16",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 20.68,
+      "time": "0:20",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 82.4,
+      "time": "1:22",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 101.98,
+      "time": "1:41",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Leads, won, lost and the two rates",
+      "start": 18.2,
+      "time": "0:18",
+      "seg": "s04"
+     },
+     {
+      "topic": "Expected wins, days to win, stale",
+      "start": 31.8,
+      "time": "0:31",
+      "seg": "s05"
+     },
+     {
+      "topic": "Bottleneck and the warning banner",
+      "start": 46.8,
+      "time": "0:46",
+      "seg": "s06"
+     },
+     {
+      "topic": "Lost leads and By lead type",
+      "start": 59.2,
+      "time": "0:59",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: bottleneck and losses",
+      "start": 75,
+      "time": "1:15",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "लीड, won, lost और दो rate",
+      "start": 21,
+      "time": "0:20",
+      "seg": "s04"
+     },
+     {
+      "topic": "Expected wins, days to win, stale",
+      "start": 35.4,
+      "time": "0:35",
+      "seg": "s05"
+     },
+     {
+      "topic": "Bottleneck और चेतावनी बैनर",
+      "start": 52.1,
+      "time": "0:52",
+      "seg": "s06"
+     },
+     {
+      "topic": "Lost leads और By lead type",
+      "start": 65.7,
+      "time": "1:05",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: bottleneck और नुक़सान",
+      "start": 82.7,
+      "time": "1:22",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "Lead type tabs",
+   "language": "en",
+   "video": "CRM-069",
+   "title": "Leads Dashboard (1/2): filters and tiles",
+   "start": 25.5,
+   "time": "0:25",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "Filters",
+   "language": "en",
+   "video": "CRM-069",
+   "title": "Leads Dashboard (1/2): filters and tiles",
+   "start": 36.5,
+   "time": "0:36",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "The tiles and Refresh",
+   "language": "en",
+   "video": "CRM-069",
+   "title": "Leads Dashboard (1/2): filters and tiles",
+   "start": 54.3,
+   "time": "0:54",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "MCP: the dashboard",
+   "language": "en",
+   "video": "CRM-069",
+   "title": "Leads Dashboard (1/2): filters and tiles",
+   "start": 73.1,
+   "time": "1:13",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "लीड टाइप टैब",
+   "language": "hi",
+   "video": "CRM-069",
+   "title": "लीड्स डैशबोर्ड (1/2): फ़िल्टर और टाइल",
+   "start": 26.3,
+   "time": "0:26",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "फ़िल्टर",
+   "language": "hi",
+   "video": "CRM-069",
+   "title": "लीड्स डैशबोर्ड (1/2): फ़िल्टर और टाइल",
+   "start": 37.2,
+   "time": "0:37",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "टाइल और Refresh",
+   "language": "hi",
+   "video": "CRM-069",
+   "title": "लीड्स डैशबोर्ड (1/2): फ़िल्टर और टाइल",
+   "start": 55.4,
+   "time": "0:55",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "MCP: डैशबोर्ड",
+   "language": "hi",
+   "video": "CRM-069",
+   "title": "लीड्स डैशबोर्ड (1/2): फ़िल्टर और टाइल",
+   "start": 74.1,
+   "time": "1:14",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "Weekly trend and lead types",
+   "language": "en",
+   "video": "CRM-070",
+   "title": "Leads Dashboard (2/2): types, owners, trend, WhatsApp",
+   "start": 23.6,
+   "time": "0:23",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "Stages, priority, quality",
+   "language": "en",
+   "video": "CRM-070",
+   "title": "Leads Dashboard (2/2): types, owners, trend, WhatsApp",
+   "start": 34.4,
+   "time": "0:34",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "Sources, cities, age, WhatsApp",
+   "language": "en",
+   "video": "CRM-070",
+   "title": "Leads Dashboard (2/2): types, owners, trend, WhatsApp",
+   "start": 43.2,
+   "time": "0:43",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "By type and by owner",
+   "language": "en",
+   "video": "CRM-070",
+   "title": "Leads Dashboard (2/2): types, owners, trend, WhatsApp",
+   "start": 56.6,
+   "time": "0:56",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "MCP: owners and overdue",
+   "language": "en",
+   "video": "CRM-070",
+   "title": "Leads Dashboard (2/2): types, owners, trend, WhatsApp",
+   "start": 71.8,
+   "time": "1:11",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "हफ़्तेवार ट्रेंड और लीड टाइप",
+   "language": "hi",
+   "video": "CRM-070",
+   "title": "लीड्स डैशबोर्ड (2/2): टाइप, ओनर, ट्रेंड, WhatsApp",
+   "start": 26.3,
+   "time": "0:26",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "स्टेज, priority, quality",
+   "language": "hi",
+   "video": "CRM-070",
+   "title": "लीड्स डैशबोर्ड (2/2): टाइप, ओनर, ट्रेंड, WhatsApp",
+   "start": 37.1,
+   "time": "0:37",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "Source, शहर, उम्र, WhatsApp",
+   "language": "hi",
+   "video": "CRM-070",
+   "title": "लीड्स डैशबोर्ड (2/2): टाइप, ओनर, ट्रेंड, WhatsApp",
+   "start": 45.4,
+   "time": "0:45",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "टाइप और owner के हिसाब से",
+   "language": "hi",
+   "video": "CRM-070",
+   "title": "लीड्स डैशबोर्ड (2/2): टाइप, ओनर, ट्रेंड, WhatsApp",
+   "start": 60.3,
+   "time": "1:00",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "MCP: owner और overdue",
+   "language": "hi",
+   "video": "CRM-070",
+   "title": "लीड्स डैशबोर्ड (2/2): टाइप, ओनर, ट्रेंड, WhatsApp",
+   "start": 75.9,
+   "time": "1:15",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "Lead type tabs and filters",
+   "language": "en",
+   "video": "CRM-071",
+   "title": "CRM Leads Funnel: chart and stage table",
+   "start": 21,
+   "time": "0:20",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "Reading a funnel band",
+   "language": "en",
+   "video": "CRM-071",
+   "title": "CRM Leads Funnel: chart and stage table",
+   "start": 32.2,
+   "time": "0:32",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "Marketing and Sales halves",
+   "language": "en",
+   "video": "CRM-071",
+   "title": "CRM Leads Funnel: chart and stage table",
+   "start": 45.7,
+   "time": "0:45",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "Stage by stage table",
+   "language": "en",
+   "video": "CRM-071",
+   "title": "CRM Leads Funnel: chart and stage table",
+   "start": 55.2,
+   "time": "0:55",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "MCP: the funnel tool",
+   "language": "en",
+   "video": "CRM-071",
+   "title": "CRM Leads Funnel: chart and stage table",
+   "start": 70,
+   "time": "1:09",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "लीड टाइप टैब और फ़िल्टर",
+   "language": "hi",
+   "video": "CRM-071",
+   "title": "CRM लीड्स फनल: चार्ट और स्टेज टेबल",
+   "start": 22.4,
+   "time": "0:22",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "फनल की एक पट्टी पढ़ना",
+   "language": "hi",
+   "video": "CRM-071",
+   "title": "CRM लीड्स फनल: चार्ट और स्टेज टेबल",
+   "start": 34.8,
+   "time": "0:34",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "Marketing और Sales हिस्से",
+   "language": "hi",
+   "video": "CRM-071",
+   "title": "CRM लीड्स फनल: चार्ट और स्टेज टेबल",
+   "start": 49.9,
+   "time": "0:49",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "Stage by stage टेबल",
+   "language": "hi",
+   "video": "CRM-071",
+   "title": "CRM लीड्स फनल: चार्ट और स्टेज टेबल",
+   "start": 60.2,
+   "time": "1:00",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "MCP: फनल tool",
+   "language": "hi",
+   "video": "CRM-071",
+   "title": "CRM लीड्स फनल: चार्ट और स्टेज टेबल",
+   "start": 77.9,
+   "time": "1:17",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "Leads, won, lost and the two rates",
+   "language": "en",
+   "video": "CRM-072",
+   "title": "Funnel: lost reasons, bottleneck and KPIs",
+   "start": 18.2,
+   "time": "0:18",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "Expected wins, days to win, stale",
+   "language": "en",
+   "video": "CRM-072",
+   "title": "Funnel: lost reasons, bottleneck and KPIs",
+   "start": 31.8,
+   "time": "0:31",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "Bottleneck and the warning banner",
+   "language": "en",
+   "video": "CRM-072",
+   "title": "Funnel: lost reasons, bottleneck and KPIs",
+   "start": 46.8,
+   "time": "0:46",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "Lost leads and By lead type",
+   "language": "en",
+   "video": "CRM-072",
+   "title": "Funnel: lost reasons, bottleneck and KPIs",
+   "start": 59.2,
+   "time": "0:59",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "MCP: bottleneck and losses",
+   "language": "en",
+   "video": "CRM-072",
+   "title": "Funnel: lost reasons, bottleneck and KPIs",
+   "start": 75,
+   "time": "1:15",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "लीड, won, lost और दो rate",
+   "language": "hi",
+   "video": "CRM-072",
+   "title": "फनल: लॉस्ट रीज़न, बॉटलनेक और KPI",
+   "start": 21,
+   "time": "0:20",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "Expected wins, days to win, stale",
+   "language": "hi",
+   "video": "CRM-072",
+   "title": "फनल: लॉस्ट रीज़न, बॉटलनेक और KPI",
+   "start": 35.4,
+   "time": "0:35",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "Bottleneck और चेतावनी बैनर",
+   "language": "hi",
+   "video": "CRM-072",
+   "title": "फनल: लॉस्ट रीज़न, बॉटलनेक और KPI",
+   "start": 52.1,
+   "time": "0:52",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "Lost leads और By lead type",
+   "language": "hi",
+   "video": "CRM-072",
+   "title": "फनल: लॉस्ट रीज़न, बॉटलनेक और KPI",
+   "start": 65.7,
+   "time": "1:05",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "MCP: bottleneck और नुक़सान",
+   "language": "hi",
+   "video": "CRM-072",
+   "title": "फनल: लॉस्ट रीज़न, बॉटलनेक और KPI",
+   "start": 82.7,
+   "time": "1:22",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  }
+ ]
+}

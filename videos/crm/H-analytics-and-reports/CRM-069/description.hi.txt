@@ -1,0 +1,17 @@
+लीड्स डैशबोर्ड (1/2): फ़िल्टर और टाइल
+
+Leads Dashboard CRM की हर लीड एक नज़र में दिखाता है। टैब लीड टाइप चुनते हैं, फ़िल्टर बनने की तारीख़, source, शहर, owner और priority से छाँटते हैं, और टाइल कुल, CRM और WhatsApp लीड, open, won, lost, conversion, win rate, औसत quality score, qualified, unassigned, high priority और overdue follow-ups गिनती हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:20 कौन इस्तेमाल करता है
+0:25 आप क्या कर सकते हैं
+1:13 MCP से कैसे करें
+1:23 समापन
+
+MCP tools: crm_crm_leads_dashboard (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Give me the leads dashboard for the last 30 days."
+
+#Duncit #CRM #LeadsDashboard #filters #tiles #MCP

@@ -1,0 +1,17 @@
+Interests and Badges tabs
+
+What a person likes and the badges they earned. You see the interest chips grouped by level, Super category, Category and Subcategory, and then the grid of badges the person was awarded. Both tabs are read only.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:12 Why it exists
+0:19 Who uses it
+0:22 What you can do
+0:43 Do it with MCP
+0:58 Outro
+
+MCP tools: users_user (read-only), engagement_user_badges (read-only)
+Sample prompt: "Which badges has Asha earned, and when?"
+
+#Duncit #Admin #userdetails #interests #badges

@@ -1,0 +1,17 @@
+Question types (1): text and choice
+
+The first group of question types is Short answer, Paragraph, Single choice, Multiple choice, Dropdown, Picture choice and Yes or No.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:20 What it is used for
+0:22 What you can do
+0:55 Do it with MCP
+1:12 Outro
+
+MCP tools: onboarding_update_external_survey (writes)
+Sample prompt: "Add a single-choice question 'Which city do you host in' with 4 options to survey SURVEY-DEMO-1."
+
+#Duncit #Onboarding #externalsurveys #questiontypes #choice #text

@@ -1,0 +1,126 @@
+1
+00:00:05,849 --> 00:00:11,179
+Banners are pod artwork drawn by the
+server, from a Duncit style or a layout
+
+2
+00:00:11,199 --> 00:00:13,237
+designed by an AI chat.
+
+3
+00:00:14,031 --> 00:00:14,931
+Why?
+
+4
+00:00:15,406 --> 00:00:19,731
+Every pod gets on-brand artwork in a
+minute, without a designer.
+
+5
+00:00:20,536 --> 00:00:22,798
+It is for whoever promotes pods.
+
+6
+00:00:23,600 --> 00:00:28,655
+The table lists each banner with its pod,
+size, what it was designed with and who
+
+7
+00:00:28,675 --> 00:00:29,575
+made it.
+
+8
+00:00:30,125 --> 00:00:32,800
+Search and filter by size or design.
+
+9
+00:00:33,595 --> 00:00:38,562
+New banner: find the pod among the
+upcoming ones, or paste a link to its
+
+10
+00:00:38,582 --> 00:00:39,482
+page.
+
+11
+00:00:39,895 --> 00:00:42,207
+We pick the first upcoming pod.
+
+12
+00:00:42,895 --> 00:00:48,362
+Choose the size, such as Portrait for feed
+posts, and the look; automatic picks it
+
+13
+00:00:48,382 --> 00:00:49,957
+from the pod's category.
+
+14
+00:00:50,658 --> 00:00:55,162
+A headline and button text are optional,
+and we name it Demo banner for the
+
+15
+00:00:55,182 --> 00:00:56,545
+tutorial video.
+
+16
+00:01:01,923 --> 00:01:07,853
+Your images come from the Media Library:
+a background, a photo, a sticker and up to
+
+17
+00:01:07,873 --> 00:01:09,061
+three logos.
+
+18
+00:01:09,723 --> 00:01:14,148
+Every slot is optional;
+an empty photo uses the pod's own.
+
+19
+00:01:14,810 --> 00:01:19,466
+We leave them empty and press Make banner:
+the server draws it and opens the new
+
+20
+00:01:19,486 --> 00:01:20,673
+banner's page.
+
+21
+00:03:15,586 --> 00:03:20,754
+A banner's page shows the pod,
+size, images used, its tracking link and
+
+22
+00:03:20,774 --> 00:03:24,674
+who made it, with Download,
+Post to social and Delete.
+
+23
+00:03:25,349 --> 00:03:29,536
+One designed by an AI chat is changed by
+asking the chat.
+
+24
+00:03:30,335 --> 00:03:35,810
+With MCP, say: make a Story banner for the
+Sunday pod using our logo.
+
+25
+00:03:36,473 --> 00:03:41,953
+marketing_pod_banner_target finds the pod
+and marketing_create_pod_banner makes it;
+
+26
+00:03:41,973 --> 00:03:44,385
+deleting one asks you to confirm.
+
+27
+00:03:46,186 --> 00:03:50,411
+Next, Media Library: tabs,
+upload and edit.
+
+28
+00:03:51,074 --> 00:03:52,511
+Thanks for watching.

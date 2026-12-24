@@ -1,0 +1,159 @@
+{
+  "id": "PAR-017",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "B",
+    "name": "Shared: account, wallet, gigs and help"
+  },
+  "order": 8,
+  "language": "en",
+  "summary": "The Support page of the Partners console: your name and email prefilled, a category, a subject and a message, and the Send to support button.",
+  "covers": [
+    {
+      "topic": "What the Support page is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: a tracked route to the team",
+      "start": 11.4,
+      "time": "0:11",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: any partner with a problem",
+      "start": 19.9,
+      "time": "0:19",
+      "seg": "s03"
+    },
+    {
+      "topic": "Name, email and category",
+      "start": 29.3,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "Subject, message and Send",
+      "start": 38,
+      "time": "0:38",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: website_submit_contact_form",
+      "start": 53.5,
+      "time": "0:53",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 76.37,
+  "title": "Help: send a support request",
+  "description": "The Support page of the Partners console: your name and email prefilled, a category, a subject and a message, and the Send to support button.",
+  "labels": [
+    "Partners App",
+    "support",
+    "help",
+    "contact"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 11.06,
+      "time": "0:11",
+      "title": "Why it exists"
+    },
+    {
+      "start": 19.62,
+      "time": "0:19",
+      "title": "Who uses it"
+    },
+    {
+      "start": 29.03,
+      "time": "0:29",
+      "title": "What you can do"
+    },
+    {
+      "start": 53.17,
+      "time": "0:53",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 71.45,
+      "time": "1:11",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "website_submit_contact_form",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Send a support message about a payout question.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-017.en.1080p.mp4",
+    "PAR-017.en.720p.mp4",
+    "PAR-017.en.480p.mp4",
+    "PAR-017.en.360p.mp4",
+    "PAR-017.en.srt",
+    "PAR-017.en.vtt",
+    "PAR-017.en.transcript.txt",
+    "PAR-017.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-017.en.1080p.mp4",
+      "bytes": 8667486
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-017.en.720p.mp4",
+      "bytes": 4158016
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-017.en.480p.mp4",
+      "bytes": 2377570
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-017.en.360p.mp4",
+      "bytes": 1558785
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T19:48:38.665Z",
+  "playlist_dir": "B-shared-account-wallet-gigs-and-help"
+}

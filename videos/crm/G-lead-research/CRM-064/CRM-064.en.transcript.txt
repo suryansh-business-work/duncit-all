@@ -1,0 +1,21 @@
+Lead Research: the review queue
+CRM-064 · EN
+
+[0:05] What it is
+Lead Research holds researched candidates before they become leads. Each one is already scored with the published Lead Quality model.
+
+[0:15] Why it exists
+Only checked leads enter the CRM, never raw search results.
+
+[0:20] Who uses it
+Sales ops, reviewing what the AI or a discovery found.
+
+[0:25] What you can do
+Each row is one candidate: name and Instagram, lead type, score and qualification, city and contacts. Duplicate shows matches already in the CRM, and Missing evidence counts what is still unproven.
+Search by name, city, area, Instagram, website or category, and filter any column, here Qualification. Filters show only what you need to review now.
+
+[0:56] Do it with MCP
+With MCP, crm_crm_lead_candidates_table reads the same queue, with search, filters and sorting by score. It only reads.
+
+[1:08] Outro
+Next, approving or rejecting candidates. Thanks for watching.

@@ -7,9 +7,9 @@ Chapters
 0:05 What it is
 0:13 Why it exists
 0:23 Who uses it
-0:32 What you can do
-1:05 Do it with MCP
-1:18 Outro
+0:30 What you can do
+1:03 Do it with MCP
+1:15 Outro
 
 MCP tools: 
 Sample prompt: "No MCP tool for this feature"

@@ -1,0 +1,21 @@
+कई followers को एक साथ message
+MKT-053 · HI
+
+[0:05] यह क्या है
+कई followers पर tick करें और queue के ज़रिए उन्हें एक message भेजें।
+
+[0:11] यह क्यों है
+क्यों? Queue सुरक्षित रफ़्तार से, network की limits के अंदर भेजती है, ताकि account कभी spam न माना जाए।
+
+[0:20] कौन इस्तेमाल करता है
+यह उन लोगों को announcements के लिए है जिन्होंने पहले हमें लिखा।
+
+[0:25] आप क्या कर सकते हैं
+लोगों पर tick करें। Bar दिखाता है कितने चुने गए, और कौन छूटा और क्यों: messaging window के बाहर, opt-out किया, या do-not-message list पर। इस list में अभी किसी को message नहीं किया जा सकता।
+Message में name variable हर व्यक्ति का नाम डालता है, और duncit.com links track होते हैं। Queue उन्हें एक-एक करके भेजती है, और Message log हर एक दिखाता है; queued send cancel हो सकता है। हम यहाँ कुछ queue नहीं करते।
+
+[0:58] MCP से कैसे करें
+MCP से पूछिए: जिन तक पहुँचा जा सकता है उन सबके लिए message का preview दो, queue मत करो। असिस्टेंट marketing_social_follower_bulk_preview पढ़ता है। marketing_queue_social_follower_messages और marketing_cancel_social_follower_messages हर एक confirm माँगता है।
+
+[1:18] समापन
+अगले वीडियो में Followers: message log, list updates log और settings। धन्यवाद।

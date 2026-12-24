@@ -1,0 +1,56 @@
+{
+  "id": "ADM-038",
+  "lang": "hi",
+  "duration": 70.75,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.62,
+      "text": "Shop Orders tab इस व्यक्ति के pod shop के product orders दिखाता है, जैसे किसी pod के साथ ख़रीदी गई t-shirt।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.29,
+      "end": 20.67,
+      "text": "क्यों? यह order, delivery और refund के सवालों का जवाब एक ही जगह देता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.33,
+      "end": 23.58,
+      "text": "Support इसे इस्तेमाल करता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 24.24,
+      "end": 32.96,
+      "text": "हर row दिखाती है कि order कब दिया गया, order number, items, total, और status, जैसे awaiting shipment या cancelled।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 33.62,
+      "end": 50.63,
+      "text": "आख़िरी columns में delivery की तारीख़, refund और उसकी स्थिति, और cancel reason दिखते हैं। एक order तक पहुँचने के लिए order number से search कीजिए। ये pod shop के orders हैं, ecomm.duncit.com के store orders नहीं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 51.29,
+      "end": 64.48,
+      "text": "MCP से करें। किसी व्यक्ति के shop orders और उनका delivery status माँगिए। असिस्टेंट partner brand user product orders table चलाता है। यह सिर्फ़ पढ़ता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 66.15,
+      "end": 68.25,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "id": "MKT-039",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "Direct Messages › All networks: one card per network with unread and open counts, whether the account can message, what each network allows (text length, media, location, tracked links, delete, edit), and Open chat or Connect.",
+  "covers": [
+    {
+      "topic": "What the overview is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: see which inbox is ready",
+      "start": 15.1,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: the team lead each morning",
+      "start": 23.8,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Can message, and what the network allows",
+      "start": 27.1,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "No messages, not connected, Open chat",
+      "start": 44.3,
+      "time": "0:44",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: marketing_social_chat_channels",
+      "start": 60.2,
+      "time": "1:00",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 83.33,
+  "title": "Direct Messages overview: all networks at a glance",
+  "description": "Direct Messages › All networks: one card per network with unread and open counts, whether the account can message, what each network allows (text length, media, location, tracked links, delete, edit), and Open chat or Connect.",
+  "labels": [
+    "Marketing",
+    "direct messages",
+    "inbox",
+    "networks",
+    "overview"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 14.79,
+      "time": "0:14",
+      "title": "Why it exists"
+    },
+    {
+      "start": 23.53,
+      "time": "0:23",
+      "title": "Who uses it"
+    },
+    {
+      "start": 26.83,
+      "time": "0:26",
+      "title": "What you can do"
+    },
+    {
+      "start": 59.9,
+      "time": "0:59",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 73.78,
+      "time": "1:13",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_chat_channels",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Which networks can receive DMs right now and how many are unread?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-039.en.1080p.mp4",
+    "MKT-039.en.720p.mp4",
+    "MKT-039.en.480p.mp4",
+    "MKT-039.en.360p.mp4",
+    "MKT-039.en.srt",
+    "MKT-039.en.vtt",
+    "MKT-039.en.transcript.txt",
+    "MKT-039.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-039.en.1080p.mp4",
+      "bytes": 18298604
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-039.en.720p.mp4",
+      "bytes": 7999763
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-039.en.480p.mp4",
+      "bytes": 4222084
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-039.en.360p.mp4",
+      "bytes": 2649557
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T20:52:20.198Z",
+  "playlist_dir": "E-direct-messages-comments-followers-and-dm-automation"
+}

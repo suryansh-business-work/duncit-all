@@ -1,0 +1,17 @@
+The map and measuring distance
+
+In an anchor's nearby workspace a map shows the search circle and a pin for every match. A match panel shows the straight line, driving and walking distance.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:21 Why it exists
+0:29 What it is used for
+0:31 What you can do
+1:07 Do it with MCP
+1:23 Outro
+
+MCP tools: strategic_get_mapping_results (read-only), strategic_calculate_distance (writes)
+Sample prompt: "Measure the road distance from ANCHOR-DEMO-1 to its 5 nearest matches."
+
+#Duncit #Onboarding #StrategicOnboarding #map #distance #routes

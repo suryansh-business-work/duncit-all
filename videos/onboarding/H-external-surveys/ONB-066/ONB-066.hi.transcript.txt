@@ -1,0 +1,21 @@
+क्लोज़, रीओपन, ड्राफ्ट में वापस और डिलीट
+ONB-066 · HI
+
+[0:05] यह क्या है
+Survey Publish, Close, Reopen और Back to draft से गुज़रता है, और उसे delete भी किया जा सकता है। ये actions row menu में हैं।
+
+[0:15] यह क्यों है
+Closed survey जवाब लेना बंद कर देता है। Delete survey को उसके data के साथ हटा देता है।
+
+[0:23] किस काम आता है
+Onboarding और marketing staff।
+
+[0:26] आप क्या कर सकते हैं
+Draft को publish किया जा सकता है। Published survey को close किया जा सकता है, जो confirm माँगता है। Closed survey दोबारा खोला जा सकता है, और published को वापस draft किया जा सकता है।
+Delete भी confirm माँगता है, और उसे वापस नहीं किया जा सकता। मैं यहाँ सिर्फ़ menu खोलता हूँ, क्योंकि इनमें से हर एक बदलता है कि असली visitors क्या जवाब दे सकते हैं।
+
+[0:54] MCP से कैसे करें
+असिस्टेंट status को onboarding set external survey status से बदलता है, सेव होने वाले reason के साथ। onboarding delete external survey से delete करना रुककर पहले आपकी हाँ माँगता है।
+
+[1:08] समापन
+देखने के लिए धन्यवाद।

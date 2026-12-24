@@ -1,0 +1,56 @@
+{
+  "id": "ADM-024",
+  "lang": "en",
+  "duration": 85.48,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 15.04,
+      "text": "The Access tab shows the roles this person holds, as chips. The red Manage Roles button opens the dialog that changes them."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.71,
+      "end": 20.49,
+      "text": "Why? Roles decide which consoles a person can open."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.14,
+      "end": 25.94,
+      "text": "Super Admins use it, because only they may give a role beyond User."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.6,
+      "end": 44.63,
+      "text": "Manage Roles opens Portal Access. There is one card for each portal, such as the Duncit App, Admin, Ads, CRM and Finance. Each card shows its address and its role switches. Granting a portal gives full access to it."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.3,
+      "end": 61.07,
+      "text": "The User role is locked, because everyone has it. The link icon next to a portal opens that portal. Flip a switch to give or take a role, and then press Save. We press Cancel, so nothing changes."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 61.73,
+      "end": 79.21,
+      "text": "Do it with MCP. Ask the assistant to add the CRM manager role to someone and keep the other roles. It reads the roles, then calls users add user role, which waits for your yes and a reason. Removing a role works the same way."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 80.88,
+      "end": 82.46,
+      "text": "Thanks for watching."
+    }
+  ]
+}

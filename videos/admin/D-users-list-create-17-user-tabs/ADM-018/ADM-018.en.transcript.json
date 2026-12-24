@@ -1,0 +1,56 @@
+{
+  "id": "ADM-018",
+  "lang": "en",
+  "duration": 81.66,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.35,
+      "text": "All Users is the list of every account on Duncit. Members, hosts, venue owners and staff all appear here."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.01,
+      "end": 22.14,
+      "text": "Why? One searchable place answers support, city and finance questions about a person."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.8,
+      "end": 26.33,
+      "text": "Support and city admins use it many times a day."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.98,
+      "end": 43.03,
+      "text": "Search by name, email or phone number. The columns tell the story of an account: who the person is, how to reach them, which roles they hold, how they sign in, their status, the platforms they use, and when they were last active."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.69,
+      "end": 56.86,
+      "text": "Click a row to open the person. Their whole page opens, with all the details and tabs. The back arrow brings you to the list again, and Download exports the rows you see as a file."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 60.2,
+      "end": 75.4,
+      "text": "Do it with MCP. Ask for users named Priya in Lucknow who signed in with Google, newest first. The assistant calls users users table, which only reads, with the same search, filters and sort as this table."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 77.06,
+      "end": 78.63,
+      "text": "Thanks for watching."
+    }
+  ]
+}

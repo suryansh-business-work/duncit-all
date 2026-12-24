@@ -29,7 +29,7 @@ export function toView(meeting: LeanNotetakerMeeting) {
   };
 }
 
-const SECTIONS: { key: Exclude<keyof NotetakerNotes, 'summary' | 'action_items'>; title: string }[] = [
+export const SECTIONS: { key: Exclude<keyof NotetakerNotes, 'summary' | 'action_items'>; title: string }[] = [
   { key: 'decisions', title: 'Decisions' },
   { key: 'blockers', title: 'Blockers' },
   { key: 'requirements', title: 'Requirements' },
@@ -40,7 +40,7 @@ const SECTIONS: { key: Exclude<keyof NotetakerNotes, 'summary' | 'action_items'>
   { key: 'outputs', title: 'Outputs' },
 ];
 
-const actionLine = (item: NotetakerNotes['action_items'][number]): string =>
+export const actionLine = (item: NotetakerNotes['action_items'][number]): string =>
   [item.text, item.owner && `owner: ${item.owner}`, item.due && `due: ${item.due}`].filter(Boolean).join(' · ');
 
 /** The notes as Markdown (markdown = true) or plain text, sections with nothing in them left out. */

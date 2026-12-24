@@ -1,0 +1,17 @@
+लीड्स डैशबोर्ड (2/2): टाइप, ओनर, ट्रेंड, WhatsApp
+
+टाइल के नीचे: हर हफ़्ते टाइप के हिसाब से जुड़ी लीड, टाइप के हिसाब से लीड, स्टेज के हिसाब से लीड की स्थिति, priority और quality score, source और टॉप शहर, open लीड के follow-ups और उम्र, contact details, स्टेज के हिसाब से WhatsApp लीड, और टाइप व owner की टेबल।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:21 कौन इस्तेमाल करता है
+0:25 आप क्या कर सकते हैं
+1:15 MCP से कैसे करें
+1:28 समापन
+
+MCP tools: crm_crm_leads_dashboard (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Which owner has the most overdue leads?"
+
+#Duncit #CRM #LeadsDashboard #charts #owners #WhatsApp #MCP

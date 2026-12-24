@@ -1,0 +1,63 @@
+{
+  "id": "MKT-061",
+  "lang": "en",
+  "duration": 79.93,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.66,
+      "text": "The timeline is the cutting table: scenes in order, then rows for text, overlays and music, with the player above."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.32,
+      "end": 19.31,
+      "text": "Why? It gives you fine control that words alone cannot."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.96,
+      "end": 21.59,
+      "text": "Editors work here."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 22.25,
+      "end": 31.49,
+      "text": "Click a scene to select it. Edit then shows that scene: its footage, length, where it starts in the clip, speed and volume."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 32.15,
+      "end": 42.81,
+      "text": "Fit fills the frame or fits the clip inside it. Motion adds a slow zoom or keeps it still, and Arrives with sets the transition, such as a cut."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 43.48,
+      "end": 55.05,
+      "text": "The toolbar splits a scene at the playhead, duplicates it, moves it earlier or later, deletes it, and undoes or redoes. Every change is saved at once."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 55.71,
+      "end": 70.69,
+      "text": "With MCP, ask to show the scenes with their lengths: marketing_reel_project reads them. The AI may also write the whole reel itself with marketing_save_reel_spec. Dragging on the timeline has no tool."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 72.35,
+      "end": 79.03,
+      "text": "Next, Text, captions, logo, music and the ending. Thanks for watching."
+    }
+  ]
+}

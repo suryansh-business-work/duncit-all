@@ -1,0 +1,163 @@
+{
+  "id": "ADM-014",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Dashboards and analytics"
+  },
+  "order": 5,
+  "language": "en",
+  "summary": "The panels under the KPI tiles of the Real-Time Dashboard: the registration growth chart, the sign-ups by platform donut, the members by city map, the store downloads panel, and the cities table with its filters and download.",
+  "covers": [
+    {
+      "topic": "Growth chart and platform donut",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: where, on what, how fast",
+      "start": 16.8,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who reads the panels",
+      "start": 23.5,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Platform donut, map and store downloads",
+      "start": 27.3,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "Cities table: filter, columns",
+      "start": 45.1,
+      "time": "0:45",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: analytics_live_users_dashboard",
+      "start": 58.8,
+      "time": "0:58",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 82.43,
+  "title": "Real-Time Dashboard: growth, platform, map and downloads",
+  "description": "The panels under the KPI tiles of the Real-Time Dashboard: the registration growth chart, the sign-ups by platform donut, the members by city map, the store downloads panel, and the cities table with its filters and download.",
+  "labels": [
+    "Admin",
+    "Real-Time Dashboard",
+    "growth",
+    "platform",
+    "map",
+    "downloads"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 16.53,
+      "time": "0:16",
+      "title": "Why it exists"
+    },
+    {
+      "start": 23.17,
+      "time": "0:23",
+      "title": "Who uses it"
+    },
+    {
+      "start": 27,
+      "time": "0:27",
+      "title": "What you can do"
+    },
+    {
+      "start": 58.53,
+      "time": "0:58",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 77.55,
+      "time": "1:17",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "analytics_live_users_dashboard",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Which five cities had the most signups in the last 7 days, and what share came from iOS?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-014.en.1080p.mp4",
+    "ADM-014.en.720p.mp4",
+    "ADM-014.en.480p.mp4",
+    "ADM-014.en.360p.mp4",
+    "ADM-014.en.srt",
+    "ADM-014.en.vtt",
+    "ADM-014.en.transcript.txt",
+    "ADM-014.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-014.en.1080p.mp4",
+      "bytes": 12278876
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-014.en.720p.mp4",
+      "bytes": 5626467
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-014.en.480p.mp4",
+      "bytes": 3108303
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-014.en.360p.mp4",
+      "bytes": 1984828
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T20:30:13.214Z",
+  "playlist_dir": "C-dashboards-and-analytics",
+  "needs_decision": "Read only. The map panel needs the Google Maps key (set in the Tech portal); if it is missing the panel shows a note instead of the map. The unknown platform note appears because older accounts have no recorded sign-up platform."
+}

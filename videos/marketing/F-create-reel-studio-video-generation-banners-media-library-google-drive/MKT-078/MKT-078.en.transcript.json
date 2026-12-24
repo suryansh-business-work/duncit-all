@@ -1,0 +1,56 @@
+{
+  "id": "MKT-078",
+  "lang": "en",
+  "duration": 79.51,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 9.5,
+      "text": "Insights and Diagnostics show the health of the Drive link."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 10.15,
+      "end": 17.58,
+      "text": "Why? To find wasted space and duplicate files, and to see at once why Drive stopped working."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 18.25,
+      "end": 20.73,
+      "text": "Managers check it now and then."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 21.4,
+      "end": 36.72,
+      "text": "Storage shows the space used, in Drive and in the trash. What is in Drive counts files and size by kind and finds copies of the same file, through every folder; give a folder link, or leave it empty to count everything."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 37.37,
+      "end": 57.85,
+      "text": "Diagnostics explains why Drive works, or does not: the Google OAuth client, the service account, connected accounts, who Drive is read as, the access token, the Drive API and listing files. Here one warning says the service account cannot see anyone's My Drive, with what to do."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 58.5,
+      "end": 70.69,
+      "text": "With MCP, ask: find duplicate files in the Drive. marketing_google_drive_duplicates, the storage, media stats and diagnostics tools all only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 72.36,
+      "end": 78.61,
+      "text": "Next, Sequences: build a multi-step outreach. Thanks for watching."
+    }
+  ]
+}

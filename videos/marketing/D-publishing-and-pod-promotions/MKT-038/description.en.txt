@@ -1,0 +1,17 @@
+Pod promotion settings: which pods, when, approval, audience
+
+The Promotion settings card for managers: promote pods automatically, posts need approval, days before the pod, the hour, banner shape, accounts, call to action, campaign prefix, and which pods by city, club, category, price and start.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:19 Who uses it
+0:22 What you can do
+1:01 Do it with MCP
+1:16 Outro
+
+MCP tools: marketing_pod_promo_settings (read-only), marketing_update_pod_promo_settings (writes)
+Sample prompt: "Show pod promotion settings."
+
+#Duncit #Marketing #podpromotions #settings #approval #automation

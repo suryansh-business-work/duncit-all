@@ -1,0 +1,49 @@
+{
+  "id": "FIN-054",
+  "lang": "en",
+  "duration": 132.88,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.11,
+      "text": "This is Duncit Expenses, the ledger of what the company spent. A row is one expense. Click a row to open it."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.78,
+      "end": 26.18,
+      "text": "Why does it exist? Every rupee spent needs a category, a person who paid it and a receipt. That is what makes the books defensible."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.84,
+      "end": 33.72,
+      "text": "The finance team uses it. Managers add and edit expenses, and analysts read them."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.38,
+      "end": 94.14,
+      "text": "At the top, chips show Gross, the Refund that vendors gave back, and Net, with the number of expenses, followed by the total for each category. Below is the table, with the Date, Category, what the expense was Related From, the Vendor, the Gross amount, the Compensated amount, the Compensation status and the Net. Now the New expense button. The drawer asks for the Date, the Category, the Amount, and Expense Related From, a pod, a host, a venue or a club, with the Related entity. Then the Vendor or payee, who Paid by, the Payment method, a Reference or transaction id, and the receipt. You can paste a link or upload an image or a PDF. A Description closes the form, and a compensation block records if someone must be paid back. Add expense saves it. We cancel, instead."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 95.86,
+      "end": 122.67,
+      "text": "The MCP way: ask Claude to add an expense with the amount, the category, the payment method and the date. If something required is missing, it asks you, and never guesses. It uses finance_create_expense, finance_update_expense and the read tools finance_expenses_table, finance_expense_summary and finance_expense_related_entities. A write needs a reason."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 124.34,
+      "end": 131.98,
+      "text": "Next, Duncit Expenses: compensation, vendor refunds and the timeline. Thanks for watching."
+    }
+  ]
+}

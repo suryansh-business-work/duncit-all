@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:05.841 --> 00:00:09.871
+Besides lead follow-ups,
+you can add reminders of your own,
+
+2
+00:00:09.891 --> 00:00:14.928
+and each one opens in a drawer where you
+can finish it, edit it or delete it.
+
+3
+00:00:15.662 --> 00:00:20.655
+A reminder keeps a call or a task from
+being forgotten, and it sits on the same
+
+4
+00:00:20.675 --> 00:00:22.687
+calendar as your follow-ups.
+
+5
+00:00:23.490 --> 00:00:26.915
+Anyone who works leads and wants a nudge
+on the day.
+
+6
+00:00:27.705 --> 00:00:29.942
+Add opens the New reminder form.
+
+7
+00:00:30.605 --> 00:00:35.360
+It needs a title and a due date and time,
+which starts at now, and notes are
+
+8
+00:00:35.380 --> 00:00:36.280
+optional.
+
+9
+00:00:36.793 --> 00:00:39.530
+Save stays off until there is a title.
+
+10
+00:00:40.192 --> 00:00:44.323
+We type a title and a note,
+point at Save, and cancel,
+
+11
+00:00:44.343 --> 00:00:45.830
+so nothing is added.
+
+12
+00:00:49.187 --> 00:00:53.754
+Click any reminder on the calendar and its
+drawer opens, with the title,
+
+13
+00:00:53.774 --> 00:00:58.029
+the due time, the lead type,
+the status, the lead it comes from,
+
+14
+00:00:58.049 --> 00:00:59.100
+and your notes.
+
+15
+00:00:59.762 --> 00:01:01.887
+Open lead jumps to that lead.
+
+16
+00:01:02.666 --> 00:01:07.741
+Edit opens the same form with the title,
+date and notes already filled in.
+
+17
+00:01:08.354 --> 00:01:11.554
+Change what you need and Save updates the
+reminder.
+
+18
+00:01:12.229 --> 00:01:15.479
+We cancel, so this one stays as it was.
+
+19
+00:01:16.726 --> 00:01:21.169
+Mark done finishes the reminder,
+and it turns grey and struck through on
+
+20
+00:01:21.188 --> 00:01:22.101
+the calendar.
+
+21
+00:01:22.776 --> 00:01:24.389
+Delete removes it.
+
+22
+00:01:25.039 --> 00:01:29.326
+These are real reminders,
+so we only point at both buttons.
+
+23
+00:01:30.123 --> 00:01:34.411
+With MCP, ask: mark my call with Dimple
+done.
+
+24
+00:01:35.086 --> 00:01:40.511
+crm_create_crm_reminder adds one,
+and needs a title and a due time.
+
+25
+00:01:41.173 --> 00:01:44.448
+crm_update_crm_reminder edits one.
+
+26
+00:01:45.111 --> 00:01:49.261
+crm_toggle_crm_reminder_done flips pending
+and done.
+
+27
+00:01:49.936 --> 00:01:53.536
+Deleting a reminder asks for your
+confirmation first.
+
+28
+00:01:55.347 --> 00:01:58.247
+Next, the Services Offered catalogue.
+
+29
+00:01:58.910 --> 00:02:00.347
+Thanks for watching.

@@ -1,0 +1,56 @@
+{
+  "id": "ADM-014",
+  "lang": "hi",
+  "duration": 87.44,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.47,
+      "text": "KPI tiles के नीचे board के panels हैं: registration growth, platform के हिसाब से sign-ups, city के हिसाब से members, store downloads, और एक cities table।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.12,
+      "end": 25.46,
+      "text": "क्यों? ये दिखाते हैं कि members कहाँ से, किस device पर, और कितनी तेज़ी से आ रहे हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.11,
+      "end": 29.23,
+      "text": "Marketing और city teams ये panels पढ़ती हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.88,
+      "end": 47.82,
+      "text": "Donut sign-ups को Android, iOS और mWeb में बाँटता है। पुराने अकाउंट का platform दर्ज न हो सकता है, और एक note बताता है कि कितने हैं। Map city के हिसाब से members दिखाता है, और store downloads panel app stores से हुए downloads।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.47,
+      "end": 61.27,
+      "text": "Cities table हर city को उसके registered members, platforms, period में नए members, growth और active now के साथ दिखाती है। इसमें column filters, column chooser और download है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 61.93,
+      "end": 81.19,
+      "text": "MCP से करें। पूछिए कि पिछले सात दिनों में किन पाँच cities में सबसे ज़्यादा sign up हुए, और कितना हिस्सा iOS से आया। असिस्टेंट analytics live users dashboard चलाता है, जो सिर्फ़ पढ़ता है, और table वाले डेटा से cities को क्रम में रखता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 82.84,
+      "end": 84.94,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

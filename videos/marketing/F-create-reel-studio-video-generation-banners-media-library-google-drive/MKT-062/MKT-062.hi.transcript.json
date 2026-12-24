@@ -1,0 +1,63 @@
+{
+  "id": "MKT-062",
+  "lang": "hi",
+  "duration": 73.32,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 9.08,
+      "text": "Reel settings पूरे reel का look control करती हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 9.74,
+      "end": 16.02,
+      "text": "क्यों? हर reel brand के मुताबिक रहता है: वही रंग, logo और ending।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 16.67,
+      "end": 19.55,
+      "text": "यह export से पहले का polish step है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 20.21,
+      "end": 29.69,
+      "text": "Frame चुनिए, जैसे Portrait 9 by 16, caption style, plain, pill या word by word, और pills व highlights के लिए brand colour।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 30.34,
+      "end": 40.01,
+      "text": "नीचे: watermark, name strips जो एक तरफ़ text की line दिखाते हैं, और closing card headline, button, address और logo के साथ।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 40.67,
+      "end": 48.72,
+      "text": "Timeline पर Add text screen पर style और animation के साथ शब्द रखता है, और Music reel के नीचे एक track बिछाता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 49.38,
+      "end": 61.44,
+      "text": "MCP से कहिए: closing card में Duncit logo और pill captions लगाओ। marketing_save_reel_spec इसे save करता है, और marketing_set_reel_cover cover picture set करता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 63.11,
+      "end": 72.42,
+      "text": "अगले वीडियो में Sources panel: Drive, Library, Stock, Pixabay, Music, Upload, Voice। धन्यवाद।"
+    }
+  ]
+}

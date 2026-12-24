@@ -1,0 +1,70 @@
+{
+  "id": "CRM-060",
+  "lang": "hi",
+  "duration": 94,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.63,
+      "text": "Leads के अंदर Lead Quality Analytics दिखाता है कि CRM की लीड published model से कैसा स्कोर करती हैं, हर लीड पर रखे स्कोर से निकालकर।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.29,
+      "end": 21.87,
+      "text": "आप देखते हैं कि डेटा की quality हफ़्ते दर हफ़्ते बेहतर हो रही है या नहीं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.52,
+      "end": 26.83,
+      "text": "CRM managers, जो हर हफ़्ते lead quality देखते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.49,
+      "end": 40.11,
+      "text": "हर card एक lead type है: ring में average score, कितनी scored हैं, qualified और not qualified, pending verification, gate में fail, और कितने items अभी verify होने बाकी हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 40.76,
+      "end": 48.29,
+      "text": "ऊपर के tabs एक type पर ध्यान देते हैं। Venue lead चुनिए: अब पूरा पेज सिर्फ़ venue लीड गिनता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 49.11,
+      "end": 63.65,
+      "text": "Score distribution हर 20-point band में लीड गिनता है; ज़्यादातर venue लीड 60 से 79 के बीच हैं। Classifications उन्हें band के नाम से गिनता है। Show table chart को numbers में बदल देता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 64.31,
+      "end": 74.23,
+      "text": "Weekly trend पिछले बारह हफ़्तों में हर हफ़्ते बनी लीड का average score दिखाता है। गिरावट का मतलब है कि उस हफ़्ते कमज़ोर लीड आईं।"
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 74.88,
+      "end": 85.51,
+      "text": "MCP में पूछिए: venue लीड का quality सारांश दो। crm_crm_lead_quality_analytics एक lead type या पाँचों के लिए वही numbers देता है।"
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 87.18,
+      "end": 93.1,
+      "text": "अगले वीडियो में शहर, origins, gaps और top leads। धन्यवाद।"
+    }
+  ]
+}

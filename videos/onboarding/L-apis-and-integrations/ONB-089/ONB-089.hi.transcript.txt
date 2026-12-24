@@ -1,0 +1,21 @@
+API कैटलॉग और API टेस्टर
+ONB-089 · HI
+
+[0:05] यह क्या है
+API & Test tab उन Onboarding endpoints की list है जिन्हें partners call कर सकते हैं, Configuration, Availability, Applicant और Meetings में बँटी हुई, हर एक के लिए tester के साथ।
+
+[0:18] यह क्यों है
+Partners तेज़ी से जुड़ते हैं जब endpoints list में हों और test किए जा सकें। सब एक ही base path के नीचे हैं, और partner key x-api-key header में जाती है।
+
+[0:30] किस काम आता है
+Onboarding managers और partner developers।
+
+[0:34] आप क्या कर सकते हैं
+हर card में method, path और उसका काम दिखता है। Card खोलिए, यहाँ GET types, उसका scope, parameters और example response देखने के लिए।
+Test API दबाकर उस endpoint को sample parameters के साथ चलाइए, फिर response पढ़िए। Tester एक read-only endpoint को ठीक वैसे चलाता है जैसे partner का request चलाता, इसलिए कुछ book, change या email नहीं होता।
+
+[1:02] MCP से कैसे करें
+असिस्टेंट endpoints की list onboarding onboarding api catalogue से देता है, जो सिर्फ़ पढ़ता है। Onboarding test onboarding api एक read-only endpoint को ठीक वैसे चलाता है जैसे partner का request चलाता, इसलिए कुछ book, change या email नहीं होता।
+
+[1:22] समापन
+देखने के लिए धन्यवाद।

@@ -1,0 +1,49 @@
+{
+  "id": "FIN-064",
+  "lang": "en",
+  "duration": 124.36,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 18.67,
+      "text": "This is the Multiple pods tab. Add a pod for every scenario you want to compare. The totals at the end add them all up, and the comparison is saved for the whole finance team."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.32,
+      "end": 28.38,
+      "text": "Why does it exist? You plan a month of pods, compare the ideas, and share the numbers with the team, with no spreadsheet."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.03,
+      "end": 31.54,
+      "text": "Finance and city teams use it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.2,
+      "end": 91.05,
+      "text": "The table of saved comparisons lists each one by Name, the number of Pods, Duncit revenue, what the Venue and the Host receive, GST and when it was Updated. New comparison starts a fresh one. Open one. At the top you see Back to saved comparisons, and the report actions: Download PDF, Email report, Delete and Save. Then the comparison name, and a card for each pod with its name, collection, Duncit revenue, venue and host share and GST. Open a card and the same inputs as the single pod calculator appear. Add pod adds another. At the bottom, the Grand total adds all the pods up, with charts of where the money goes and gross against net by party. Email report sends a real email, so we leave it, and the PDF and the other actions are only pointed at."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 91.71,
+      "end": 116.51,
+      "text": "The MCP way: ask Claude for your saved pod comparisons and the pricing of each pod. It uses finance_pod_calculators and finance_pod_calculator, read only. They return what was entered, and the totals are worked out on this page. Creating and updating are writes, deleting needs your yes, and emailing a report sends a real email."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 118.18,
+      "end": 123.46,
+      "text": "That completes the Finance portal playlists. Thanks for watching."
+    }
+  ]
+}

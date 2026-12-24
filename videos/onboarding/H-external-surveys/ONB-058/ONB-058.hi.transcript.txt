@@ -1,0 +1,21 @@
+प्रश्न प्रकार (1): टेक्स्ट और चॉइस
+ONB-058 · HI
+
+[0:05] यह क्या है
+सवालों के पहले समूह में Short answer, Paragraph, Single choice, Multiple choice, Dropdown, Picture choice और Yes या No हैं।
+
+[0:15] यह क्यों है
+सही type चुनने से जवाबों का विश्लेषण आसान होता है।
+
+[0:20] किस काम आता है
+Survey बनाने वाले।
+
+[0:22] आप क्या कर सकते हैं
+Short answer और Paragraph खुला text लेते हैं। Single choice, Multiple choice और Dropdown options की list लेते हैं, जिसे आप एक-एक करके जोड़ते हैं। Picture choice शब्दों की जगह तस्वीरें दिखाता है। यहाँ मैं Single choice पर क्लिक करके उसे canvas पर जोड़ता हूँ।
+Yes या No दो विकल्पों वाला सादा सवाल है। हर सवाल के card पर Required switch है, और सवाल को move, duplicate या remove किया जा सकता है। Save draft दबाने तक कुछ सेव नहीं होता।
+
+[0:58] MCP से कैसे करें
+असिस्टेंट survey को onboarding update external survey से वापस भेजकर सवाल जोड़ता है, सेव होने वाले reason के साथ। Builder वाले type के नियम लागू होते हैं, इसलिए options की list न हो तो field error लौटता है।
+
+[1:14] समापन
+देखने के लिए धन्यवाद।

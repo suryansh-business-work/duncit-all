@@ -1,0 +1,21 @@
+Pod promotion settings: कौन से pods, कब, approval, audience
+MKT-038 · HI
+
+[0:05] यह क्या है
+Promotion settings automatic planner के नियम हैं। ये उन pods पर लागू होते हैं जिन्हें अभी promote नहीं किया गया।
+
+[0:14] यह क्यों है
+क्यों? आप इन्हें एक बार सेट करते हैं, और planner हर दिन खुद चलता है।
+
+[0:21] कौन इस्तेमाल करता है
+ये settings managers के हाथ में हैं।
+
+[0:24] आप क्या कर सकते हैं
+Promotions चालू करें, और चुनें कि posts को approval चाहिए या नहीं। फिर pod से कितने दिन पहले post जाए, Asia Kolkata में घंटा, banner shape, जहाँ portrait Instagram feed के लिए सबसे अच्छा है, accounts, banner call to action और tracking links के लिए campaign prefix।
+Which pods इसे cities, clubs और categories से छोटा करता है, जहाँ खाली मतलब सब, price से, paid या free, और बहुत जल्दी शुरू होने वाले pods छोड़ देता है। Save settings इन्हें सेव करता है, और ऊपर का guide और Start tour flow समझाते हैं। हम यहाँ सेव नहीं करते।
+
+[1:05] MCP से कैसे करें
+MCP से पूछिए: pod promotion settings दिखाओ। असिस्टेंट marketing_pod_promo_settings पढ़ता है, और marketing_update_pod_promo_settings इन्हें इसी card जैसी limits के साथ बदलता है।
+
+[1:20] समापन
+अगले वीडियो में Direct Messages overview: सारे networks एक नज़र में। धन्यवाद।

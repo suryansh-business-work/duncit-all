@@ -1,0 +1,17 @@
+Home vibe settings: the All icon and headings
+
+The settings for the vibe tabs on the Home screen. You see the All tab icon in light and dark mode, the colour contrast, the icon layout, the Show all categories switch, and the heading and sub-heading boxes.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:18 Who uses it
+0:22 What you can do
+1:07 Do it with MCP
+1:24 Outro
+
+MCP tools: platform_branding (read-only), platform_update_branding (writes)
+Sample prompt: "Set the Home vibe heading to 'Pick your vibe'."
+
+#Duncit #Admin #categories #home #vibe #branding

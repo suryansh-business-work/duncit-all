@@ -1,0 +1,21 @@
+मैप और दूरी नापना
+ONB-069 · HI
+
+[0:05] यह क्या है
+Anchor के nearby workspace में map search circle और हर match का pin दिखाता है। Match panel सीधी रेखा, driving और walking दूरी दिखाता है।
+
+[0:20] यह क्यों है
+सीधी रेखा सड़क नहीं होती। Visit की योजना से पहले staff को असली यात्रा की दूरी चाहिए।
+
+[0:29] किस काम आता है
+वे staff जो visits की योजना बनाते हैं।
+
+[0:32] आप क्या कर सकते हैं
+Legend रंगों के नाम बताती है: search centre, hosts, venues, creators और communities। Fit all हर pin को frame में लाता है। Hide map map को हटा देता है, और Show map उसे वापस लाता है।
+किसी match पर click कीजिए और उसका panel सीधी रेखा की दूरी देता है, जबकि driving और walking तब तक not measured कहते हैं जब तक कोई उन्हें नापे नहीं। Measure driving and walking Google Routes से पूछता है, जो एक paid lookup है, इसलिए मैं सिर्फ़ उसकी ओर इशारा करता हूँ। Rows tick करने पर Measure routes एक साथ कई नापता है, पच्चीस तक।
+
+[1:14] MCP से कैसे करें
+असिस्टेंट matches को strategic get mapping results से पढ़ता है और strategic calculate distance से नापता है, जो Google Routes से पूछता है और सेव होने वाला reason माँगता है। वह बताता है कि दूरी सीधी रेखा है या route।
+
+[1:31] समापन
+देखने के लिए धन्यवाद।

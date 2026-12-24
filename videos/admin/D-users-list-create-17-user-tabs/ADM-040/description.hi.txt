@@ -1,0 +1,17 @@
+Chats टैब: व्यक्ति से मैच हुए सोशल DMs पढ़ें
+
+Handle, phone या email से इस व्यक्ति से मैच हुए social direct messages, सिर्फ़ पढ़ने के लिए। आप Chats tab और उसकी खाली स्थिति देखेंगे, और मैच हुआ thread कैसे खुलता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:22 कौन इस्तेमाल करता है
+0:26 आप क्या कर सकते हैं
+0:49 MCP से कैसे करें
+1:07 समापन
+
+MCP tools: marketing_social_chat_history (सिर्फ़ पढ़ना), marketing_social_chat_history_thread (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show the social chats matched to Asha and summarise the last thread."
+
+#Duncit #Admin #userdetails #chats #social #directmessages

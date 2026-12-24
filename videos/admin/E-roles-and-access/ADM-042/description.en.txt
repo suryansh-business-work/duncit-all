@@ -1,0 +1,17 @@
+Super Admins panel: grant and revoke
+
+The short list of people who have every console open. You see the Super Admins panel with its root admin chip and the warning, and the search box for finding someone (typed, never selected).
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:22 Who uses it
+0:27 What you can do
+1:05 Do it with MCP
+1:27 Outro
+
+MCP tools: users_users (read-only), users_grant_admin_access (writes), users_revoke_admin_access (writes)
+Sample prompt: "Who are the Super Admins right now?"
+
+#Duncit #Admin #roles #superadmin #grant #revoke

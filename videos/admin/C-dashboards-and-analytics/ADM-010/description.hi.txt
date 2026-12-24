@@ -1,0 +1,17 @@
+डैशबोर्ड: समरी टाइल्स और super-category फ़िल्टर
+
+Duncit के landing numbers: users, pods, clubs, venues, hosts और support tickets। आप छह summary tiles, Super Category filter, और super category के हिसाब से Pods और Clubs के doughnuts देखेंगे। Pods और Clubs tiles सिर्फ़ दिखाए जाते हैं, खोले नहीं जाते।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:29 कौन इस्तेमाल करता है
+0:32 आप क्या कर सकते हैं
+1:06 MCP से कैसे करें
+1:26 समापन
+
+MCP tools: analytics_dashboard_totals (सिर्फ़ पढ़ना), pods_categories (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Give me dashboard totals for the For You super category: users, pods, clubs, venues, hosts and support tickets."
+
+#Duncit #Admin #dashboard #summarytiles #supercategory #analytics

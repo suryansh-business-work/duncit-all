@@ -1,0 +1,56 @@
+{
+  "id": "ONB-011",
+  "lang": "en",
+  "duration": 92.28,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 13.83,
+      "text": "The decision on an acknowledged request: approve it, with optional notes shared with the host, or reject it with a reason."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.49,
+      "end": 19.99,
+      "text": "Extra access should be a deliberate, recorded choice, and the host is told why."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.64,
+      "end": 24.12,
+      "text": "Onboarding managers, after the acknowledge call."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 24.78,
+      "end": 38.09,
+      "text": "On an Acknowledged row, the menu offers Approve. The dialog asks for optional notes, which the host can read. Rejecting needs a reason, so the button stays off until you type one."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.07,
+      "end": 55.59,
+      "text": "A wrong request can be deleted through a confirm dialog. Everything here asks you to confirm first, and I cancel each dialog, because these decisions reach a real host."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 69.98,
+      "end": 86.01,
+      "text": "The assistant can approve, reject or delete a request. All three are consequential, so each one stops and asks you first, and each saves a reason in the activity log. Reject also needs the reason for the host."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 87.68,
+      "end": 89.25,
+      "text": "Thanks for watching."
+    }
+  ]
+}

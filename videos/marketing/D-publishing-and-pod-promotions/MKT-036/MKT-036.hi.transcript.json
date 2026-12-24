@@ -1,0 +1,56 @@
+{
+  "id": "MKT-036",
+  "lang": "hi",
+  "duration": 91.07,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.42,
+      "text": "Pod promotions आने वाले pods के लिए automatic posts हैं: pod की अपनी जानकारी से बना banner, उससे पहले एक छोटे tracking link के साथ post होता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.08,
+      "end": 26.19,
+      "text": "क्यों? हर pod बिना किसी के हाथ से post लिखे promote होता है, और tracking link बताता है कि हर promotion से क्या आया।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.84,
+      "end": 29.78,
+      "text": "Marketing और city teams इसे देखती हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.44,
+      "end": 40.97,
+      "text": "Counters एक promotion को शुरू से पैसे तक दिखाते हैं: planned, scheduled, published और failed, फिर link clicks, bookings, payments और revenue।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41.63,
+      "end": 64.6,
+      "text": "Promotions table में हर pod की एक row है, सबसे पास वाला पहले, उसके status, banner, clicks, bookings और revenue के साथ। Row खोलने पर banner, caption, कॉपी करने के लिए tracking link, और funnel दिखता है। Promotion को confirm के बाद cancel किया जा सकता है। अभी तक कोई pod promote नहीं हुआ।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 65.26,
+      "end": 81.89,
+      "text": "MCP से पूछिए: इस हफ़्ते कौन से pod promotions fail हुए और क्यों? असिस्टेंट marketing_pod_promo_summary, marketing_pod_promos_table और marketing_pod_promo पढ़ता है। marketing_cancel_pod_promo आपसे confirm माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 83.56,
+      "end": 90.17,
+      "text": "अगले वीडियो में Pod promotions: pod preview, banners और schedule। धन्यवाद।"
+    }
+  ]
+}

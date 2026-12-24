@@ -1,0 +1,17 @@
+Settings: intro text per role and website
+
+Settings holds the rich-text intro shown first on each onboarding flow: Host, Venue, Product and Club Admin. It also holds the website address.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:26 What it is used for
+0:29 What you can do
+1:02 Do it with MCP
+1:16 Outro
+
+MCP tools: onboarding_onboarding_intro (read-only), onboarding_update_onboarding_intro (writes)
+Sample prompt: "Show the current Host onboarding intro text."
+
+#Duncit #Onboarding #Settings #introtext #richtext #website

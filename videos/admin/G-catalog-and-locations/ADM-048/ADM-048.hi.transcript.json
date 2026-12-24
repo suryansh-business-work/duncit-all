@@ -1,0 +1,56 @@
+{
+  "id": "ADM-048",
+  "lang": "hi",
+  "duration": 85.24,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.39,
+      "text": "Categories तीन columns का tree है: Super categories, फिर Categories, फिर Sub-categories। Apps के हर pod, host और filter में यही tree इस्तेमाल होता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.06,
+      "end": 23.75,
+      "text": "क्यों? एक tree apps, hosts और badges को एक साथ चलाता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.41,
+      "end": 27.85,
+      "text": "Catalog और onboarding teams इसे इस्तेमाल करती हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.51,
+      "end": 40.07,
+      "text": "एक super category चुनिए, यहाँ For You। दूसरे column में उसकी categories दिखती हैं। Inactive chip का मतलब है कि members वह category नहीं देख सकते।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 40.72,
+      "end": 59.08,
+      "text": "एक category चुनिए, यहाँ Creative, तो तीसरे column में उसकी sub-categories दिखती हैं: Art, Dance, Music और बाक़ी। हर item पर Edit और Delete icons हैं, और New button उसी level पर नया item जोड़ता है। हम इन पर सिर्फ़ माउस रखते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 59.73,
+      "end": 78.98,
+      "text": "MCP से करें। असिस्टेंट से कहिए कि कोई super category उसकी categories और sub-categories के साथ दिखाए। वह pods categories चलाता है। Create और update category के लिए सिर्फ़ reason चाहिए। Delete category के लिए आपकी हाँ भी चाहिए।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 80.64,
+      "end": 82.74,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

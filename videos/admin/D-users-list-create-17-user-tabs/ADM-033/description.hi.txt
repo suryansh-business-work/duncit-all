@@ -1,0 +1,17 @@
+Activity टैब: लास्ट एक्टिविटी और टाइम इन ऐप
+
+व्यक्ति ने Duncit कब और कहाँ इस्तेमाल किया। आप last activity और platforms, आज, 7 दिन, 30 दिन और महीने के Time in app tiles, और daily chart देखेंगे।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:25 कौन इस्तेमाल करता है
+0:29 आप क्या कर सकते हैं
+0:59 MCP से कैसे करें
+1:17 समापन
+
+MCP tools: analytics_user_app_time (सिर्फ़ पढ़ना), users_user (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "How much time has Asha spent in the app this month, and when was she last active?"
+
+#Duncit #Admin #userdetails #activity #timeinapp

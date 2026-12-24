@@ -1,0 +1,17 @@
+CRM MCP safety: permissions, reason, confirmation and limits
+
+The checks every CRM tool call passes before anything runs: your own permissions, a one-line reason saved with the call, your yes before a delete, the same field rules as the portal form, and the injection guard. On the MCP console we read a tool's rules, find deletes in Activity with the user's approval in the reason, filter the refused calls (Invalid, Denied, Blocked), open one to read exactly why nothing was saved, and look at the managers' kill switch without touching it.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:18 Why it exists
+0:27 Who uses it
+0:39 What you can do
+2:49 Do it with MCP
+3:11 Outro
+
+MCP tools: mcp_my_usage (read-only), mcp_describe_tool (read-only)
+Sample prompt: "Show what I changed through MCP today, and which of those needed confirmation."
+
+#Duncit #CRM #MCP #safety #permissions #mcpreason #mcpconfirm #injectionguard #activitylog #MCPconsole

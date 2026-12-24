@@ -1,0 +1,3171 @@
+{
+ "portal": "admin",
+ "playlist": {
+  "letter": "G",
+  "name": "Catalog and locations"
+ },
+ "videos": [
+  {
+   "id": "ADM-048",
+   "playlist": "G",
+   "order": 1,
+   "path": "G-catalog-and-locations/ADM-048",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Categories: the three-column tree",
+    "hi": "Categories: तीन-कॉलम ट्री"
+   },
+   "duration_seconds": {
+    "en": 79,
+    "hi": 85.23
+   },
+   "summary": {
+    "en": "The Super category, Category and Sub-category tree that every pod, host and filter uses. You see the three columns, drill into a category, and the edit and delete icons (pointed at, never pressed).",
+    "hi": "Super category, Category और Sub-category का tree जो हर pod, host और filter इस्तेमाल करता है। आप तीन columns देखेंगे, एक category में drill करेंगे, और edit तथा delete icons (दिखाए जाते हैं, दबाए कभी नहीं)।"
+   },
+   "tags": [
+    "Admin",
+    "categories",
+    "catalog",
+    "tree"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_categories",
+     "mode": "R"
+    },
+    {
+     "name": "pods_create_category",
+     "mode": "W"
+    },
+    {
+     "name": "pods_update_category",
+     "mode": "W"
+    },
+    {
+     "name": "pods_delete_category",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.55,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.73,
+      "time": "0:23",
+      "title": "Who uses it"
+     },
+     {
+      "start": 27.32,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 55.56,
+      "time": "0:55",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 74.1,
+      "time": "1:14",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.76,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.11,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 28.21,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 59.43,
+      "time": "0:59",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 80.34,
+      "time": "1:20",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The category tree",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one tree for everything",
+      "start": 17.8,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 24,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Pick a super category",
+      "start": 27.6,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Drill into a category",
+      "start": 38.7,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_categories, pods_create_category, pods_update_category, pods_delete_category",
+      "start": 55.9,
+      "time": "0:55",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The category tree",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one tree for everything",
+      "start": 18.1,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 24.4,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Pick a super category",
+      "start": 28.5,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Drill into a category",
+      "start": 40.7,
+      "time": "0:40",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_categories, pods_create_category, pods_update_category, pods_delete_category",
+      "start": 59.7,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-049",
+   "playlist": "G",
+   "order": 2,
+   "path": "G-catalog-and-locations/ADM-049",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Category dialog: general, icons and layout",
+    "hi": "Category डायलॉग: जनरल, आइकन और लेआउट"
+   },
+   "duration_seconds": {
+    "en": 81.3,
+    "hi": 86.63
+   },
+   "summary": {
+    "en": "The first two sections of a category: the basics and how the category looks in the apps. You see the Edit Category dialog, the icon choices, the colour contrast check and the icon layout (closed without saving).",
+    "hi": "Category के पहले दो sections: basics और apps में category कैसी दिखती है। आप Edit Category dialog, icon के विकल्प, colour contrast check और icon layout देखेंगे (बिना सेव किए बंद)।"
+   },
+   "tags": [
+    "Admin",
+    "categories",
+    "dialog",
+    "icons",
+    "layout"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_categories",
+     "mode": "R"
+    },
+    {
+     "name": "pods_update_category",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.49,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.59,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 23.35,
+      "time": "0:23",
+      "title": "What you can do"
+     },
+     {
+      "start": 59.32,
+      "time": "0:59",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 76.39,
+      "time": "1:16",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.75,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 20.75,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 24.24,
+      "time": "0:24",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 60.83,
+      "time": "1:00",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 81.75,
+      "time": "1:21",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The category dialog",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: name, order and look",
+      "start": 13.8,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20.9,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "General: name, order, status",
+      "start": 23.7,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Icon: Material or image",
+      "start": 30.9,
+      "time": "0:30",
+      "seg": "s05"
+     },
+     {
+      "topic": "Contrast check and icon layout",
+      "start": 40.9,
+      "time": "0:40",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: pods_categories, pods_update_category",
+      "start": 59.6,
+      "time": "0:59",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The category dialog",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: name, order and look",
+      "start": 14.1,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 21,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "General: name, order, status",
+      "start": 24.5,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "Icon: Material or image",
+      "start": 31.6,
+      "time": "0:31",
+      "seg": "s05"
+     },
+     {
+      "topic": "Contrast check and icon layout",
+      "start": 42.4,
+      "time": "0:42",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: pods_categories, pods_update_category",
+      "start": 61.1,
+      "time": "1:01",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-050",
+   "playlist": "G",
+   "order": 3,
+   "path": "G-catalog-and-locations/ADM-050",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Category dialog: media, gift card art and gallery",
+    "hi": "Category डायलॉग: मीडिया, गिफ़्ट कार्ड आर्ट और गैलरी"
+   },
+   "duration_seconds": {
+    "en": 68.73,
+    "hi": 71.37
+   },
+   "summary": {
+    "en": "The pictures that belong to a category. You see the gift card front and back images and the gallery box with one link per line (an example is typed, then the dialog is cancelled).",
+    "hi": "Category से जुड़ी pictures। आप gift card की front और back images और gallery box देखेंगे, जिसमें हर line में एक link होता है (एक example टाइप किया जाता है, फिर dialog cancel होता है)।"
+   },
+   "tags": [
+    "Admin",
+    "categories",
+    "dialog",
+    "media",
+    "gift card"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_categories",
+     "mode": "R"
+    },
+    {
+     "name": "pods_update_category",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.84,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 19.59,
+      "time": "0:19",
+      "title": "Who uses it"
+     },
+     {
+      "start": 22.34,
+      "time": "0:22",
+      "title": "What you can do"
+     },
+     {
+      "start": 48.32,
+      "time": "0:48",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 63.83,
+      "time": "1:03",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.02,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 18.9,
+      "time": "0:18",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 22.39,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 49.06,
+      "time": "0:49",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 66.46,
+      "time": "1:06",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Category media",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: right artwork",
+      "start": 14.1,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 19.9,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "Gift card front and back",
+      "start": 22.6,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "Gallery links",
+      "start": 33.2,
+      "time": "0:33",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_categories, pods_update_category",
+      "start": 48.6,
+      "time": "0:48",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Category media",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: right artwork",
+      "start": 13.3,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 19.2,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "Gift card front and back",
+      "start": 22.7,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "Gallery links",
+      "start": 33,
+      "time": "0:33",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_categories, pods_update_category",
+      "start": 49.4,
+      "time": "0:49",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-051",
+   "playlist": "G",
+   "order": 4,
+   "path": "G-catalog-and-locations/ADM-051",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Category dialog: hosting rules and challenge tools",
+    "hi": "Category डायलॉग: होस्टिंग रूल्स और challenge tools"
+   },
+   "duration_seconds": {
+    "en": 89.63,
+    "hi": 94.57
+   },
+   "summary": {
+    "en": "The hosting rules of a sub-category. You see the group size and co-hosts section, the minimum people setting, the co-hosts switch, and the Challenge Tools section (closed without saving).",
+    "hi": "Sub-category के hosting rules। आप group size और co-hosts section, minimum people setting, co-hosts switch और Challenge Tools section देखेंगे (बिना सेव किए बंद)।"
+   },
+   "tags": [
+    "Admin",
+    "categories",
+    "hosting",
+    "co-hosts",
+    "challenge tools"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_categories",
+     "mode": "R"
+    },
+    {
+     "name": "pods_update_category",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.61,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.94,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.12,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 67.1,
+      "time": "1:07",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 84.75,
+      "time": "1:24",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.86,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 26.68,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 70.77,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 89.67,
+      "time": "1:29",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The Hosting section",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: people and co-hosts",
+      "start": 15.9,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.2,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Minimum people",
+      "start": 26.4,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Co-hosts",
+      "start": 41.8,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "Challenge Tools",
+      "start": 48.4,
+      "time": "0:48",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: pods_categories, pods_update_category",
+      "start": 67.4,
+      "time": "1:07",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The Hosting section",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: people and co-hosts",
+      "start": 15.3,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.2,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Minimum people",
+      "start": 27,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Co-hosts",
+      "start": 44.8,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "Challenge Tools",
+      "start": 52.2,
+      "time": "0:52",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: pods_categories, pods_update_category",
+      "start": 71.1,
+      "time": "1:11",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-052",
+   "playlist": "G",
+   "order": 5,
+   "path": "G-catalog-and-locations/ADM-052",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Home vibe settings: the All icon and headings",
+    "hi": "Home vibe settings: All आइकन और हेडिंग"
+   },
+   "duration_seconds": {
+    "en": 89.07,
+    "hi": 94.5
+   },
+   "summary": {
+    "en": "The settings for the vibe tabs on the Home screen. You see the All tab icon in light and dark mode, the colour contrast, the icon layout, the Show all categories switch, and the heading and sub-heading boxes.",
+    "hi": "Home screen के vibe tabs की settings। आप light और dark mode में All tab icon, colour contrast, icon layout, Show all categories switch, और heading तथा sub-heading boxes देखेंगे।"
+   },
+   "tags": [
+    "Admin",
+    "categories",
+    "home",
+    "vibe",
+    "branding"
+   ],
+   "mcp_tools": [
+    {
+     "name": "platform_branding",
+     "mode": "R"
+    },
+    {
+     "name": "platform_update_branding",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.52,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 18.86,
+      "time": "0:18",
+      "title": "Who uses it"
+     },
+     {
+      "start": 22.14,
+      "time": "0:22",
+      "title": "What you can do"
+     },
+     {
+      "start": 67.91,
+      "time": "1:07",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 84.18,
+      "time": "1:24",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 12.4,
+      "time": "0:12",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 18.75,
+      "time": "0:18",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 22.81,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 71.18,
+      "time": "1:11",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 89.59,
+      "time": "1:29",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Home vibe settings",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: the first thing on Home",
+      "start": 13.8,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 19.2,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "The All tab icon",
+      "start": 22.4,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "Show all categories",
+      "start": 41.3,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "Heading and sub-heading",
+      "start": 53.2,
+      "time": "0:53",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: platform_branding, platform_update_branding",
+      "start": 68.2,
+      "time": "1:08",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Home vibe settings",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: the first thing on Home",
+      "start": 12.7,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 19.1,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "The All tab icon",
+      "start": 23.1,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Show all categories",
+      "start": 42.6,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "Heading and sub-heading",
+      "start": 55.9,
+      "time": "0:55",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: platform_branding, platform_update_branding",
+      "start": 71.5,
+      "time": "1:11",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-053",
+   "playlist": "G",
+   "order": 6,
+   "path": "G-catalog-and-locations/ADM-053",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Locations: add and edit a city",
+    "hi": "Locations: शहर जोड़ें और एडिट करें"
+   },
+   "duration_seconds": {
+    "en": 84.37,
+    "hi": 89.43
+   },
+   "summary": {
+    "en": "The list of cities Duncit knows. You see the table with its launch status, the New Location dialog with the Country, State and City pickers, and the Edit dialog (both closed without saving).",
+    "hi": "Duncit जिन शहरों को जानता है उनकी list। आप launch status वाली table, Country, State और City pickers वाला New Location dialog, और Edit dialog देखेंगे (दोनों बिना सेव किए बंद)।"
+   },
+   "tags": [
+    "Admin",
+    "locations",
+    "cities",
+    "catalog"
+   ],
+   "mcp_tools": [
+    {
+     "name": "platform_locations_table",
+     "mode": "R"
+    },
+    {
+     "name": "platform_create_location",
+     "mode": "W"
+    },
+    {
+     "name": "platform_update_location",
+     "mode": "W"
+    },
+    {
+     "name": "platform_delete_location",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.07,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 19.12,
+      "time": "0:19",
+      "title": "Who uses it"
+     },
+     {
+      "start": 22.4,
+      "time": "0:22",
+      "title": "What you can do"
+     },
+     {
+      "start": 62.81,
+      "time": "1:02",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 79.48,
+      "time": "1:19",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.74,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 20.55,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 24.71,
+      "time": "0:24",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 66.33,
+      "time": "1:06",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 84.54,
+      "time": "1:24",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The cities list",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: where things happen",
+      "start": 13.4,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "Cities and launch status",
+      "start": 22.7,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "New Location dialog",
+      "start": 38.2,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "Edit a city",
+      "start": 52.2,
+      "time": "0:52",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: platform_locations_table, platform_create_location, platform_update_location, platform_delete_location",
+      "start": 63.1,
+      "time": "1:03",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The cities list",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: where things happen",
+      "start": 14,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20.9,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Cities and launch status",
+      "start": 25,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "New Location dialog",
+      "start": 41.2,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "Edit a city",
+      "start": 55.5,
+      "time": "0:55",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: platform_locations_table, platform_create_location, platform_update_location, platform_delete_location",
+      "start": 66.6,
+      "time": "1:06",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-054",
+   "playlist": "G",
+   "order": 7,
+   "path": "G-catalog-and-locations/ADM-054",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Localities and Fill with AI",
+    "hi": "Localities और Fill with AI"
+   },
+   "duration_seconds": {
+    "en": 74.9,
+    "hi": 79.97
+   },
+   "summary": {
+    "en": "The neighbourhoods and pin codes of a city. You see the localities editor in the New Location dialog, the Add Area row, and the Fill with AI button (pointed at, never pressed).",
+    "hi": "किसी शहर के neighbourhoods और pin codes। आप New Location dialog में localities editor, Add Area row, और Fill with AI button देखेंगे (दिखाया जाता है, दबाया कभी नहीं)।"
+   },
+   "tags": [
+    "Admin",
+    "locations",
+    "localities",
+    "ai"
+   ],
+   "mcp_tools": [
+    {
+     "name": "ai_ai_fill_location_areas",
+     "mode": "W"
+    },
+    {
+     "name": "platform_update_location",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.93,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 19.05,
+      "time": "0:19",
+      "title": "Who uses it"
+     },
+     {
+      "start": 21.5,
+      "time": "0:21",
+      "title": "What you can do"
+     },
+     {
+      "start": 50.34,
+      "time": "0:50",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 70.01,
+      "time": "1:10",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.71,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 19.6,
+      "time": "0:19",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 22.83,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 53.41,
+      "time": "0:53",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 75.07,
+      "time": "1:15",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The localities editor",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: matching by locality",
+      "start": 14.2,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "Add and remove a row",
+      "start": 21.8,
+      "time": "0:21",
+      "seg": "s04"
+     },
+     {
+      "topic": "Fill with AI",
+      "start": 33.9,
+      "time": "0:33",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: ai_ai_fill_location_areas, platform_update_location",
+      "start": 50.6,
+      "time": "0:50",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The localities editor",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: matching by locality",
+      "start": 14,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 19.9,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "Add and remove a row",
+      "start": 23.1,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Fill with AI",
+      "start": 35.7,
+      "time": "0:35",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: ai_ai_fill_location_areas, platform_update_location",
+      "start": 53.7,
+      "time": "0:53",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-055",
+   "playlist": "G",
+   "order": 8,
+   "path": "G-catalog-and-locations/ADM-055",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Launch settings and launch media",
+    "hi": "Launch settings और launch media"
+   },
+   "duration_seconds": {
+    "en": 97.97,
+    "hi": 103
+   },
+   "summary": {
+    "en": "What turns a city from waitlist to live. You see the Launch Settings in the city dialog and the global Launch page media dialog, with its video and backup image for each section (both closed without saving).",
+    "hi": "जो किसी शहर को waitlist से live बनाता है। आप city dialog की Launch Settings और global Launch page media dialog देखेंगे, हर section के video और backup image के साथ (दोनों बिना सेव किए बंद)।"
+   },
+   "tags": [
+    "Admin",
+    "locations",
+    "launch",
+    "waitlist",
+    "media"
+   ],
+   "mcp_tools": [
+    {
+     "name": "platform_locations_table",
+     "mode": "R"
+    },
+    {
+     "name": "platform_update_location",
+     "mode": "W"
+    },
+    {
+     "name": "platform_branding",
+     "mode": "R"
+    },
+    {
+     "name": "platform_update_branding",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.28,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.05,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 24.47,
+      "time": "0:24",
+      "title": "What you can do"
+     },
+     {
+      "start": 72.29,
+      "time": "1:12",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 93.08,
+      "time": "1:33",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.88,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.92,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 27.1,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.63,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 98.1,
+      "time": "1:38",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Launch settings",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: set up before launch day",
+      "start": 13.6,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 22.4,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Switch, target and group link",
+      "start": 24.8,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "Per city override",
+      "start": 44.2,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "Launch page media",
+      "start": 57.3,
+      "time": "0:57",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: platform_locations_table, platform_update_location, platform_branding, platform_update_branding",
+      "start": 72.6,
+      "time": "1:12",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Launch settings",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: set up before launch day",
+      "start": 15.2,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 24.2,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Switch, target and group link",
+      "start": 27.4,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Per city override",
+      "start": 46.7,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "Launch page media",
+      "start": 61.3,
+      "time": "1:01",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: platform_locations_table, platform_update_location, platform_branding, platform_update_branding",
+      "start": 75.9,
+      "time": "1:15",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-056",
+   "playlist": "G",
+   "order": 9,
+   "path": "G-catalog-and-locations/ADM-056",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Subscribe for location: notify a launched city",
+    "hi": "Subscribe for location: लॉन्च हुए शहर को notify करें"
+   },
+   "duration_seconds": {
+    "en": 89.17,
+    "hi": 96.37
+   },
+   "summary": {
+    "en": "The people waiting for a city, and the button that tells them it launched. You see the cities table with its counts, the subscribers of one city, and the Send launch message button (pointed at, never pressed).",
+    "hi": "वे लोग जो किसी शहर का इंतज़ार कर रहे हैं, और वह button जो उन्हें बताता है कि शहर launch हो गया। आप counts वाली cities table, एक शहर के subscribers, और Send launch message button देखेंगे (दिखाया जाता है, दबाया कभी नहीं)।"
+   },
+   "tags": [
+    "Admin",
+    "locations",
+    "subscriptions",
+    "launch",
+    "whatsapp"
+   ],
+   "mcp_tools": [
+    {
+     "name": "platform_location_subscription_cities",
+     "mode": "R"
+    },
+    {
+     "name": "platform_location_subscriptions_table",
+     "mode": "R"
+    },
+    {
+     "name": "platform_send_location_launch_message",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.39,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 19.34,
+      "time": "0:19",
+      "title": "Who uses it"
+     },
+     {
+      "start": 22.64,
+      "time": "0:22",
+      "title": "What you can do"
+     },
+     {
+      "start": 60.3,
+      "time": "1:00",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 84.27,
+      "time": "1:24",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.27,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 20.44,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 24.36,
+      "time": "0:24",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 65.58,
+      "time": "1:05",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 91.47,
+      "time": "1:31",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Waiting for a city",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: waitlist into first day members",
+      "start": 13.7,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 19.6,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "Subscribers, notified and pending",
+      "start": 22.9,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "One city subscribers",
+      "start": 32.9,
+      "time": "0:32",
+      "seg": "s05"
+     },
+     {
+      "topic": "Send launch message",
+      "start": 43.8,
+      "time": "0:43",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: platform_location_subscription_cities, platform_location_subscriptions_table, platform_send_location_launch_message",
+      "start": 60.6,
+      "time": "1:00",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Waiting for a city",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: waitlist into first day members",
+      "start": 14.6,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20.7,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Subscribers, notified and pending",
+      "start": 24.7,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "One city subscribers",
+      "start": 35,
+      "time": "0:35",
+      "seg": "s05"
+     },
+     {
+      "topic": "Send launch message",
+      "start": 47.3,
+      "time": "0:47",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: platform_location_subscription_cities, platform_location_subscriptions_table, platform_send_location_launch_message",
+      "start": 65.9,
+      "time": "1:05",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "The category tree",
+   "language": "en",
+   "video": "ADM-048",
+   "title": "Categories: the three-column tree",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: one tree for everything",
+   "language": "en",
+   "video": "ADM-048",
+   "title": "Categories: the three-column tree",
+   "start": 17.8,
+   "time": "0:17",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-048",
+   "title": "Categories: the three-column tree",
+   "start": 24,
+   "time": "0:24",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Pick a super category",
+   "language": "en",
+   "video": "ADM-048",
+   "title": "Categories: the three-column tree",
+   "start": 27.6,
+   "time": "0:27",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Drill into a category",
+   "language": "en",
+   "video": "ADM-048",
+   "title": "Categories: the three-column tree",
+   "start": 38.7,
+   "time": "0:38",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: pods_categories, pods_create_category, pods_update_category, pods_delete_category",
+   "language": "en",
+   "video": "ADM-048",
+   "title": "Categories: the three-column tree",
+   "start": 55.9,
+   "time": "0:55",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "The category tree",
+   "language": "hi",
+   "video": "ADM-048",
+   "title": "Categories: तीन-कॉलम ट्री",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: one tree for everything",
+   "language": "hi",
+   "video": "ADM-048",
+   "title": "Categories: तीन-कॉलम ट्री",
+   "start": 18.1,
+   "time": "0:18",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-048",
+   "title": "Categories: तीन-कॉलम ट्री",
+   "start": 24.4,
+   "time": "0:24",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Pick a super category",
+   "language": "hi",
+   "video": "ADM-048",
+   "title": "Categories: तीन-कॉलम ट्री",
+   "start": 28.5,
+   "time": "0:28",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Drill into a category",
+   "language": "hi",
+   "video": "ADM-048",
+   "title": "Categories: तीन-कॉलम ट्री",
+   "start": 40.7,
+   "time": "0:40",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: pods_categories, pods_create_category, pods_update_category, pods_delete_category",
+   "language": "hi",
+   "video": "ADM-048",
+   "title": "Categories: तीन-कॉलम ट्री",
+   "start": 59.7,
+   "time": "0:59",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "The category dialog",
+   "language": "en",
+   "video": "ADM-049",
+   "title": "Category dialog: general, icons and layout",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: name, order and look",
+   "language": "en",
+   "video": "ADM-049",
+   "title": "Category dialog: general, icons and layout",
+   "start": 13.8,
+   "time": "0:13",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-049",
+   "title": "Category dialog: general, icons and layout",
+   "start": 20.9,
+   "time": "0:20",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "General: name, order, status",
+   "language": "en",
+   "video": "ADM-049",
+   "title": "Category dialog: general, icons and layout",
+   "start": 23.7,
+   "time": "0:23",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Icon: Material or image",
+   "language": "en",
+   "video": "ADM-049",
+   "title": "Category dialog: general, icons and layout",
+   "start": 30.9,
+   "time": "0:30",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Contrast check and icon layout",
+   "language": "en",
+   "video": "ADM-049",
+   "title": "Category dialog: general, icons and layout",
+   "start": 40.9,
+   "time": "0:40",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: pods_categories, pods_update_category",
+   "language": "en",
+   "video": "ADM-049",
+   "title": "Category dialog: general, icons and layout",
+   "start": 59.6,
+   "time": "0:59",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "The category dialog",
+   "language": "hi",
+   "video": "ADM-049",
+   "title": "Category डायलॉग: जनरल, आइकन और लेआउट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: name, order and look",
+   "language": "hi",
+   "video": "ADM-049",
+   "title": "Category डायलॉग: जनरल, आइकन और लेआउट",
+   "start": 14.1,
+   "time": "0:14",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-049",
+   "title": "Category डायलॉग: जनरल, आइकन और लेआउट",
+   "start": 21,
+   "time": "0:21",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "General: name, order, status",
+   "language": "hi",
+   "video": "ADM-049",
+   "title": "Category डायलॉग: जनरल, आइकन और लेआउट",
+   "start": 24.5,
+   "time": "0:24",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Icon: Material or image",
+   "language": "hi",
+   "video": "ADM-049",
+   "title": "Category डायलॉग: जनरल, आइकन और लेआउट",
+   "start": 31.6,
+   "time": "0:31",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Contrast check and icon layout",
+   "language": "hi",
+   "video": "ADM-049",
+   "title": "Category डायलॉग: जनरल, आइकन और लेआउट",
+   "start": 42.4,
+   "time": "0:42",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: pods_categories, pods_update_category",
+   "language": "hi",
+   "video": "ADM-049",
+   "title": "Category डायलॉग: जनरल, आइकन और लेआउट",
+   "start": 61.1,
+   "time": "1:01",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Category media",
+   "language": "en",
+   "video": "ADM-050",
+   "title": "Category dialog: media, gift card art and gallery",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: right artwork",
+   "language": "en",
+   "video": "ADM-050",
+   "title": "Category dialog: media, gift card art and gallery",
+   "start": 14.1,
+   "time": "0:14",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-050",
+   "title": "Category dialog: media, gift card art and gallery",
+   "start": 19.9,
+   "time": "0:19",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Gift card front and back",
+   "language": "en",
+   "video": "ADM-050",
+   "title": "Category dialog: media, gift card art and gallery",
+   "start": 22.6,
+   "time": "0:22",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Gallery links",
+   "language": "en",
+   "video": "ADM-050",
+   "title": "Category dialog: media, gift card art and gallery",
+   "start": 33.2,
+   "time": "0:33",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: pods_categories, pods_update_category",
+   "language": "en",
+   "video": "ADM-050",
+   "title": "Category dialog: media, gift card art and gallery",
+   "start": 48.6,
+   "time": "0:48",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Category media",
+   "language": "hi",
+   "video": "ADM-050",
+   "title": "Category डायलॉग: मीडिया, गिफ़्ट कार्ड आर्ट और गैलरी",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: right artwork",
+   "language": "hi",
+   "video": "ADM-050",
+   "title": "Category डायलॉग: मीडिया, गिफ़्ट कार्ड आर्ट और गैलरी",
+   "start": 13.3,
+   "time": "0:13",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-050",
+   "title": "Category डायलॉग: मीडिया, गिफ़्ट कार्ड आर्ट और गैलरी",
+   "start": 19.2,
+   "time": "0:19",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Gift card front and back",
+   "language": "hi",
+   "video": "ADM-050",
+   "title": "Category डायलॉग: मीडिया, गिफ़्ट कार्ड आर्ट और गैलरी",
+   "start": 22.7,
+   "time": "0:22",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Gallery links",
+   "language": "hi",
+   "video": "ADM-050",
+   "title": "Category डायलॉग: मीडिया, गिफ़्ट कार्ड आर्ट और गैलरी",
+   "start": 33,
+   "time": "0:33",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: pods_categories, pods_update_category",
+   "language": "hi",
+   "video": "ADM-050",
+   "title": "Category डायलॉग: मीडिया, गिफ़्ट कार्ड आर्ट और गैलरी",
+   "start": 49.4,
+   "time": "0:49",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "The Hosting section",
+   "language": "en",
+   "video": "ADM-051",
+   "title": "Category dialog: hosting rules and challenge tools",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: people and co-hosts",
+   "language": "en",
+   "video": "ADM-051",
+   "title": "Category dialog: hosting rules and challenge tools",
+   "start": 15.9,
+   "time": "0:15",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-051",
+   "title": "Category dialog: hosting rules and challenge tools",
+   "start": 23.2,
+   "time": "0:23",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Minimum people",
+   "language": "en",
+   "video": "ADM-051",
+   "title": "Category dialog: hosting rules and challenge tools",
+   "start": 26.4,
+   "time": "0:26",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Co-hosts",
+   "language": "en",
+   "video": "ADM-051",
+   "title": "Category dialog: hosting rules and challenge tools",
+   "start": 41.8,
+   "time": "0:41",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Challenge Tools",
+   "language": "en",
+   "video": "ADM-051",
+   "title": "Category dialog: hosting rules and challenge tools",
+   "start": 48.4,
+   "time": "0:48",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: pods_categories, pods_update_category",
+   "language": "en",
+   "video": "ADM-051",
+   "title": "Category dialog: hosting rules and challenge tools",
+   "start": 67.4,
+   "time": "1:07",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "The Hosting section",
+   "language": "hi",
+   "video": "ADM-051",
+   "title": "Category डायलॉग: होस्टिंग रूल्स और challenge tools",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: people and co-hosts",
+   "language": "hi",
+   "video": "ADM-051",
+   "title": "Category डायलॉग: होस्टिंग रूल्स और challenge tools",
+   "start": 15.3,
+   "time": "0:15",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-051",
+   "title": "Category डायलॉग: होस्टिंग रूल्स और challenge tools",
+   "start": 23.2,
+   "time": "0:23",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Minimum people",
+   "language": "hi",
+   "video": "ADM-051",
+   "title": "Category डायलॉग: होस्टिंग रूल्स और challenge tools",
+   "start": 27,
+   "time": "0:26",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Co-hosts",
+   "language": "hi",
+   "video": "ADM-051",
+   "title": "Category डायलॉग: होस्टिंग रूल्स और challenge tools",
+   "start": 44.8,
+   "time": "0:44",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Challenge Tools",
+   "language": "hi",
+   "video": "ADM-051",
+   "title": "Category डायलॉग: होस्टिंग रूल्स और challenge tools",
+   "start": 52.2,
+   "time": "0:52",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: pods_categories, pods_update_category",
+   "language": "hi",
+   "video": "ADM-051",
+   "title": "Category डायलॉग: होस्टिंग रूल्स और challenge tools",
+   "start": 71.1,
+   "time": "1:11",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Home vibe settings",
+   "language": "en",
+   "video": "ADM-052",
+   "title": "Home vibe settings: the All icon and headings",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: the first thing on Home",
+   "language": "en",
+   "video": "ADM-052",
+   "title": "Home vibe settings: the All icon and headings",
+   "start": 13.8,
+   "time": "0:13",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-052",
+   "title": "Home vibe settings: the All icon and headings",
+   "start": 19.2,
+   "time": "0:19",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "The All tab icon",
+   "language": "en",
+   "video": "ADM-052",
+   "title": "Home vibe settings: the All icon and headings",
+   "start": 22.4,
+   "time": "0:22",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Show all categories",
+   "language": "en",
+   "video": "ADM-052",
+   "title": "Home vibe settings: the All icon and headings",
+   "start": 41.3,
+   "time": "0:41",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Heading and sub-heading",
+   "language": "en",
+   "video": "ADM-052",
+   "title": "Home vibe settings: the All icon and headings",
+   "start": 53.2,
+   "time": "0:53",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: platform_branding, platform_update_branding",
+   "language": "en",
+   "video": "ADM-052",
+   "title": "Home vibe settings: the All icon and headings",
+   "start": 68.2,
+   "time": "1:08",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Home vibe settings",
+   "language": "hi",
+   "video": "ADM-052",
+   "title": "Home vibe settings: All आइकन और हेडिंग",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: the first thing on Home",
+   "language": "hi",
+   "video": "ADM-052",
+   "title": "Home vibe settings: All आइकन और हेडिंग",
+   "start": 12.7,
+   "time": "0:12",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-052",
+   "title": "Home vibe settings: All आइकन और हेडिंग",
+   "start": 19.1,
+   "time": "0:19",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "The All tab icon",
+   "language": "hi",
+   "video": "ADM-052",
+   "title": "Home vibe settings: All आइकन और हेडिंग",
+   "start": 23.1,
+   "time": "0:23",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Show all categories",
+   "language": "hi",
+   "video": "ADM-052",
+   "title": "Home vibe settings: All आइकन और हेडिंग",
+   "start": 42.6,
+   "time": "0:42",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Heading and sub-heading",
+   "language": "hi",
+   "video": "ADM-052",
+   "title": "Home vibe settings: All आइकन और हेडिंग",
+   "start": 55.9,
+   "time": "0:55",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: platform_branding, platform_update_branding",
+   "language": "hi",
+   "video": "ADM-052",
+   "title": "Home vibe settings: All आइकन और हेडिंग",
+   "start": 71.5,
+   "time": "1:11",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "The cities list",
+   "language": "en",
+   "video": "ADM-053",
+   "title": "Locations: add and edit a city",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: where things happen",
+   "language": "en",
+   "video": "ADM-053",
+   "title": "Locations: add and edit a city",
+   "start": 13.4,
+   "time": "0:13",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-053",
+   "title": "Locations: add and edit a city",
+   "start": 19.4,
+   "time": "0:19",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Cities and launch status",
+   "language": "en",
+   "video": "ADM-053",
+   "title": "Locations: add and edit a city",
+   "start": 22.7,
+   "time": "0:22",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "New Location dialog",
+   "language": "en",
+   "video": "ADM-053",
+   "title": "Locations: add and edit a city",
+   "start": 38.2,
+   "time": "0:38",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Edit a city",
+   "language": "en",
+   "video": "ADM-053",
+   "title": "Locations: add and edit a city",
+   "start": 52.2,
+   "time": "0:52",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: platform_locations_table, platform_create_location, platform_update_location, platform_delete_location",
+   "language": "en",
+   "video": "ADM-053",
+   "title": "Locations: add and edit a city",
+   "start": 63.1,
+   "time": "1:03",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "The cities list",
+   "language": "hi",
+   "video": "ADM-053",
+   "title": "Locations: शहर जोड़ें और एडिट करें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: where things happen",
+   "language": "hi",
+   "video": "ADM-053",
+   "title": "Locations: शहर जोड़ें और एडिट करें",
+   "start": 14,
+   "time": "0:14",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-053",
+   "title": "Locations: शहर जोड़ें और एडिट करें",
+   "start": 20.9,
+   "time": "0:20",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Cities and launch status",
+   "language": "hi",
+   "video": "ADM-053",
+   "title": "Locations: शहर जोड़ें और एडिट करें",
+   "start": 25,
+   "time": "0:25",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "New Location dialog",
+   "language": "hi",
+   "video": "ADM-053",
+   "title": "Locations: शहर जोड़ें और एडिट करें",
+   "start": 41.2,
+   "time": "0:41",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Edit a city",
+   "language": "hi",
+   "video": "ADM-053",
+   "title": "Locations: शहर जोड़ें और एडिट करें",
+   "start": 55.5,
+   "time": "0:55",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: platform_locations_table, platform_create_location, platform_update_location, platform_delete_location",
+   "language": "hi",
+   "video": "ADM-053",
+   "title": "Locations: शहर जोड़ें और एडिट करें",
+   "start": 66.6,
+   "time": "1:06",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "The localities editor",
+   "language": "en",
+   "video": "ADM-054",
+   "title": "Localities and Fill with AI",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: matching by locality",
+   "language": "en",
+   "video": "ADM-054",
+   "title": "Localities and Fill with AI",
+   "start": 14.2,
+   "time": "0:14",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-054",
+   "title": "Localities and Fill with AI",
+   "start": 19.4,
+   "time": "0:19",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Add and remove a row",
+   "language": "en",
+   "video": "ADM-054",
+   "title": "Localities and Fill with AI",
+   "start": 21.8,
+   "time": "0:21",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Fill with AI",
+   "language": "en",
+   "video": "ADM-054",
+   "title": "Localities and Fill with AI",
+   "start": 33.9,
+   "time": "0:33",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: ai_ai_fill_location_areas, platform_update_location",
+   "language": "en",
+   "video": "ADM-054",
+   "title": "Localities and Fill with AI",
+   "start": 50.6,
+   "time": "0:50",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "The localities editor",
+   "language": "hi",
+   "video": "ADM-054",
+   "title": "Localities और Fill with AI",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: matching by locality",
+   "language": "hi",
+   "video": "ADM-054",
+   "title": "Localities और Fill with AI",
+   "start": 14,
+   "time": "0:14",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-054",
+   "title": "Localities और Fill with AI",
+   "start": 19.9,
+   "time": "0:19",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Add and remove a row",
+   "language": "hi",
+   "video": "ADM-054",
+   "title": "Localities और Fill with AI",
+   "start": 23.1,
+   "time": "0:23",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Fill with AI",
+   "language": "hi",
+   "video": "ADM-054",
+   "title": "Localities और Fill with AI",
+   "start": 35.7,
+   "time": "0:35",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: ai_ai_fill_location_areas, platform_update_location",
+   "language": "hi",
+   "video": "ADM-054",
+   "title": "Localities और Fill with AI",
+   "start": 53.7,
+   "time": "0:53",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Launch settings",
+   "language": "en",
+   "video": "ADM-055",
+   "title": "Launch settings and launch media",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: set up before launch day",
+   "language": "en",
+   "video": "ADM-055",
+   "title": "Launch settings and launch media",
+   "start": 13.6,
+   "time": "0:13",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-055",
+   "title": "Launch settings and launch media",
+   "start": 22.4,
+   "time": "0:22",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Switch, target and group link",
+   "language": "en",
+   "video": "ADM-055",
+   "title": "Launch settings and launch media",
+   "start": 24.8,
+   "time": "0:24",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Per city override",
+   "language": "en",
+   "video": "ADM-055",
+   "title": "Launch settings and launch media",
+   "start": 44.2,
+   "time": "0:44",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Launch page media",
+   "language": "en",
+   "video": "ADM-055",
+   "title": "Launch settings and launch media",
+   "start": 57.3,
+   "time": "0:57",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: platform_locations_table, platform_update_location, platform_branding, platform_update_branding",
+   "language": "en",
+   "video": "ADM-055",
+   "title": "Launch settings and launch media",
+   "start": 72.6,
+   "time": "1:12",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Launch settings",
+   "language": "hi",
+   "video": "ADM-055",
+   "title": "Launch settings और launch media",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: set up before launch day",
+   "language": "hi",
+   "video": "ADM-055",
+   "title": "Launch settings और launch media",
+   "start": 15.2,
+   "time": "0:15",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-055",
+   "title": "Launch settings और launch media",
+   "start": 24.2,
+   "time": "0:24",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Switch, target and group link",
+   "language": "hi",
+   "video": "ADM-055",
+   "title": "Launch settings और launch media",
+   "start": 27.4,
+   "time": "0:27",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Per city override",
+   "language": "hi",
+   "video": "ADM-055",
+   "title": "Launch settings और launch media",
+   "start": 46.7,
+   "time": "0:46",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Launch page media",
+   "language": "hi",
+   "video": "ADM-055",
+   "title": "Launch settings और launch media",
+   "start": 61.3,
+   "time": "1:01",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: platform_locations_table, platform_update_location, platform_branding, platform_update_branding",
+   "language": "hi",
+   "video": "ADM-055",
+   "title": "Launch settings और launch media",
+   "start": 75.9,
+   "time": "1:15",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Waiting for a city",
+   "language": "en",
+   "video": "ADM-056",
+   "title": "Subscribe for location: notify a launched city",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: waitlist into first day members",
+   "language": "en",
+   "video": "ADM-056",
+   "title": "Subscribe for location: notify a launched city",
+   "start": 13.7,
+   "time": "0:13",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-056",
+   "title": "Subscribe for location: notify a launched city",
+   "start": 19.6,
+   "time": "0:19",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Subscribers, notified and pending",
+   "language": "en",
+   "video": "ADM-056",
+   "title": "Subscribe for location: notify a launched city",
+   "start": 22.9,
+   "time": "0:22",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "One city subscribers",
+   "language": "en",
+   "video": "ADM-056",
+   "title": "Subscribe for location: notify a launched city",
+   "start": 32.9,
+   "time": "0:32",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Send launch message",
+   "language": "en",
+   "video": "ADM-056",
+   "title": "Subscribe for location: notify a launched city",
+   "start": 43.8,
+   "time": "0:43",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: platform_location_subscription_cities, platform_location_subscriptions_table, platform_send_location_launch_message",
+   "language": "en",
+   "video": "ADM-056",
+   "title": "Subscribe for location: notify a launched city",
+   "start": 60.6,
+   "time": "1:00",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Waiting for a city",
+   "language": "hi",
+   "video": "ADM-056",
+   "title": "Subscribe for location: लॉन्च हुए शहर को notify करें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: waitlist into first day members",
+   "language": "hi",
+   "video": "ADM-056",
+   "title": "Subscribe for location: लॉन्च हुए शहर को notify करें",
+   "start": 14.6,
+   "time": "0:14",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-056",
+   "title": "Subscribe for location: लॉन्च हुए शहर को notify करें",
+   "start": 20.7,
+   "time": "0:20",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Subscribers, notified and pending",
+   "language": "hi",
+   "video": "ADM-056",
+   "title": "Subscribe for location: लॉन्च हुए शहर को notify करें",
+   "start": 24.7,
+   "time": "0:24",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "One city subscribers",
+   "language": "hi",
+   "video": "ADM-056",
+   "title": "Subscribe for location: लॉन्च हुए शहर को notify करें",
+   "start": 35,
+   "time": "0:35",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Send launch message",
+   "language": "hi",
+   "video": "ADM-056",
+   "title": "Subscribe for location: लॉन्च हुए शहर को notify करें",
+   "start": 47.3,
+   "time": "0:47",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: platform_location_subscription_cities, platform_location_subscriptions_table, platform_send_location_launch_message",
+   "language": "hi",
+   "video": "ADM-056",
+   "title": "Subscribe for location: लॉन्च हुए शहर को notify करें",
+   "start": 65.9,
+   "time": "1:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  }
+ ]
+}

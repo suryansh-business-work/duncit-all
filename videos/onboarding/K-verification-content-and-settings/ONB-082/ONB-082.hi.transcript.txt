@@ -1,0 +1,21 @@
+वेरिफिकेशन लॉग
+ONB-082 · HI
+
+[0:05] यह क्या है
+Verification Logs हर vendor check, हर एक रुपये के bank check, हर admin review और हर settings बदलाव का साझा record है, सबसे नया पहले।
+
+[0:16] यह क्यों है
+Staff देख सकते हैं कि कौन से checks पास हुए, फ़ेल हुए या आज़माए गए, और कब। नंबर सिर्फ़ आख़िरी चार अंकों के साथ दिखते हैं।
+
+[0:27] किस काम आता है
+Onboarding managers और support staff।
+
+[0:30] आप क्या कर सकते हैं
+Table में समय, व्यक्ति, check, document, vendor, outcome, mode, details और किसने किया यह है। Search box message या आख़िरी चार अंक खोजता है। Production में अभी कोई check नहीं चला, इसलिए table यही बताता है।
+हर column का filter है: When, Check, Document, Vendor, Outcome और Mode। Failures खोजने के लिए Outcome इस्तेमाल कीजिए।
+
+[0:59] MCP से कैसे करें
+पूछिए कि पिछले सात दिनों में कौन से verifications फ़ेल हुए। असिस्टेंट log को users verification logs table से पढ़ता है, जो सिर्फ़ पढ़ता है। नंबर आख़िरी चार अंकों में आते हैं, इसलिए कोई पूरा ID बाहर नहीं जाता।
+
+[1:17] समापन
+देखने के लिए धन्यवाद।

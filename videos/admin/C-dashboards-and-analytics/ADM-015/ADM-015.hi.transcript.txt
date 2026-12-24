@@ -1,0 +1,21 @@
+Real-Time Dashboard: शेयर लिंक और एक्सेस मोड
+ADM-015 · HI
+
+[0:05] यह क्या है
+Share link, किसी और के लिए live board खोलता है। आप इसे Share link बटन से बनाते हैं।
+
+[0:13] यह क्यों है
+क्यों? आप numbers किसी partner को, या TV पर, बिना उन्हें अकाउंट दिए दिखा सकते हैं।
+
+[0:21] कौन इस्तेमाल करता है
+Super Admins और operations leads ये links बनाते हैं।
+
+[0:25] आप क्या कर सकते हैं
+Dialog में link को एक नाम दीजिए, और चुनिए कि उसे कौन खोल सकता है। Anyone with the link को कुछ नहीं चाहिए। Anyone with the password पासवर्ड माँगता है। Signed in staff को सामान्य login चाहिए। फिर तय कीजिए कि वह कब expire होगा।
+नीचे की सूची हर link को उसके views, access mode और expiry के साथ दिखाती है। Copy link उसे copy करता है, और Revoke उसे खत्म करता है। हम dialog को बिना कुछ बनाए बंद कर देते हैं।
+
+[1:00] MCP से कैसे करें
+MCP से करें। असिस्टेंट से कहिए कि Board review नाम का live dashboard link बनाए, सिर्फ़ signed in staff के लिए, सात दिन का। वह पहले मौजूदा links की सूची पढ़ता है, फिर link बनाने से पहले आपकी हाँ का इंतज़ार करता है। Link revoke करना भी इसी तरह चलता है।
+
+[1:22] समापन
+देखने के लिए धन्यवाद।

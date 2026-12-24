@@ -1,0 +1,21 @@
+Starting a research (1): radius, targets and sources
+ONB-075 · EN
+
+[0:05] What it is
+The Start AI research form begins with three choices: the radius, what to look for, and what to include. It is opened from an anchor's row menu.
+
+[0:17] Why it exists
+Radius and targets decide the cost and the relevance. The server finds the place itself, so nobody types an address.
+
+[0:26] What it is used for
+Onboarding managers.
+
+[0:28] What you can do
+The form says the place, the distances and the contacts are found for you, so there is nothing to type. Choose a radius, here five kilometres, and choose to look for hosts, venues, communities, or all three.
+Include decides what the research may use: onboarded partners, CRM leads, and new public places from the web. New places are the part that spends searches. I do not start it here.
+
+[0:59] Do it with MCP
+The assistant first shows where the server resolved the place with strategic resolve location, then starts with strategic start research. Both need a saved reason, and a start spends web searches. It never types an address or a distance.
+
+[1:18] Outro
+Thanks for watching.

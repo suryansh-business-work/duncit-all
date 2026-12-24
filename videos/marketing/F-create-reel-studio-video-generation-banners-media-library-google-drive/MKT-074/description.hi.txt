@@ -1,0 +1,17 @@
+Media Library: tabs, upload और edit
+
+Create › Media Library: वे shared files जिनसे banners और reels बनते हैं, kind के हिसाब से (logos, backgrounds, photos, stickers, videos, sound), table, और Add a file form (name, किसके लिए, कहाँ रखी है, upload या link, tags)।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:22 कौन इस्तेमाल करता है
+0:26 आप क्या कर सकते हैं
+1:13 MCP से कैसे करें
+1:31 समापन
+
+MCP tools: marketing_media_assets_table (सिर्फ़ पढ़ना), marketing_media_asset (सिर्फ़ पढ़ना), marketing_add_media_asset (बदलाव), marketing_update_media_asset (बदलाव), marketing_delete_media_asset (बदलाव)
+सैंपल प्रॉम्प्ट: "Add this logo to the Media Library: https://example.com/logo.png"
+
+#Duncit #Marketing #medialibrary #assets #upload #logos

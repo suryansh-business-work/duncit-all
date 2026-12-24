@@ -1,0 +1,56 @@
+{
+  "id": "PAR-016",
+  "lang": "hi",
+  "duration": 74.73,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.93,
+      "text": "Help में पढ़ने के दो पेज हैं। FAQs आम partner सवालों के जवाब देता है, और Policies में वे नियम हैं जिन पर partners सहमत होते हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.59,
+      "end": 24.72,
+      "text": "क्यों? ज़्यादातर सवालों का जवाब पहले से है। यहाँ ढूँढना support का इंतज़ार करने से तेज़ है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.38,
+      "end": 29.8,
+      "text": "कोई भी partner जिसके मन में सवाल है, किसी भी studio से।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.47,
+      "end": 40.34,
+      "text": "Search FAQs में लिखिए, या topic chip चुनिए: All, Venue, Host या Products। किसी सवाल पर click करके उसका जवाब खोलिए।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41,
+      "end": 52.55,
+      "text": "Policies बाईं तरफ हर policy की list दिखाता है, age restriction policy से लेकर refund and cancellation और terms and conditions तक। किसी पर click करके पूरा पढ़िए।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 53.2,
+      "end": 68.46,
+      "text": "पूछिए: partners के लिए refund and cancellation policy क्या है? Assistant legal public policies और legal policy by slug चलाता है, और FAQs के लिए support public partner faqs। तीनों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 70.13,
+      "end": 72.23,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

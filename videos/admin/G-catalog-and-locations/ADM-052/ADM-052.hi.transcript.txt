@@ -1,0 +1,22 @@
+Home vibe settings: All आइकन और हेडिंग
+ADM-052 · HI
+
+[0:05] यह क्या है
+Categories page के ऊपर के cards, mWeb और app की Home screen के vibe tabs की settings हैं।
+
+[0:12] यह क्यों है
+क्यों? यह तय करता है कि members को Home पर सबसे पहले क्या दिखे।
+
+[0:18] कौन इस्तेमाल करता है
+Brand और catalog admins इसे इस्तेमाल करते हैं।
+
+[0:22] आप क्या कर सकते हैं
+All tab icon पहला tab है। एक light mode image लगाइए, और चाहें तो dark mode image भी। उसके नीचे colour contrast दिखाता है कि icon कितना उभरता है, और Icon layout उसे ऊपर, बाएँ, दाएँ या नीचे रखता है, width और height के साथ।
+Show all categories on Home तय करता है कि हर category दिखे या नहीं, उनमें भी जिनमें अभी pods नहीं हैं। Off होने पर सिर्फ़ वही categories दिखती हैं जिनमें अभी pods हैं।
+Vibe section heading Home पर category filter के ऊपर का heading और sub-heading तय करता है। कोई box खाली छोड़ें तो app अपने default शब्द रखता है। Save इसे लागू करता है। हम बस माउस रखते हैं।
+
+[1:11] MCP से कैसे करें
+MCP से करें। असिस्टेंट से कहिए कि Home vibe heading तय करे। वह platform branding पढ़ता है, फिर reason के साथ platform update branding चलाता है। यह live Branding में सेव होता है, इसलिए हर member इसे देखता है।
+
+[1:29] समापन
+देखने के लिए धन्यवाद।

@@ -1,0 +1,56 @@
+{
+  "id": "ONB-085",
+  "lang": "hi",
+  "duration": 102.35,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.1,
+      "text": "New question एक dialog खोलता है जिसमें सवाल और उसका जवाब जोड़ा जाता है। वही dialog मौजूदा सवाल को edit भी करता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.76,
+      "end": 22.34,
+      "text": "अच्छे जवाब बार-बार के support सवाल घटाते हैं, और एक entry staff और bot दोनों के काम आती है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23,
+      "end": 24.77,
+      "text": "Onboarding managers।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.44,
+      "end": 37.99,
+      "text": "Kind चुनिए: कोई audience जैसे Host या Venue, या General। सवाल और जवाब लिखिए, और tags जोड़िए। मैं साफ़ नाम वाली एक demo entry लिखता हूँ।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 47.56,
+      "end": 65.98,
+      "text": "Sort order तय कीजिए, और Active बंद कर दीजिए ताकि bot demo को इस्तेमाल न करे। Save entry को table में जोड़ता है। Edit और Delete row actions में हैं, और Delete confirm माँगता है। मैं अपनी demo हटा देता हूँ ताकि table साफ़ रहे।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 78.57,
+      "end": 96.07,
+      "text": "असिस्टेंट entry को onboarding create onboarding question से बनाता है, form वाली ही जाँचों के साथ, और onboarding update onboarding question से बदलता है। दोनों reason सेव करते हैं। Onboarding delete onboarding question रुककर पहले आपकी हाँ माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 97.75,
+      "end": 99.85,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

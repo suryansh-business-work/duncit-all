@@ -1,0 +1,49 @@
+{
+  "id": "ADM-008",
+  "lang": "en",
+  "duration": 76.04,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15,
+      "text": "Every dashboard in the Admin portal is a grid of widgets. You can move them, resize them, and put them in the order you like."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.66,
+      "end": 25.31,
+      "text": "Why? Put the numbers you check first at the top. The arrangement is saved for you alone, so nobody else sees your changes."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.97,
+      "end": 29.99,
+      "text": "Anyone who reads a dashboard every day will want this."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.65,
+      "end": 49.78,
+      "text": "Press Customise layout to enter edit mode. Each widget now shows a handle to move it and a corner to resize it. Cancel leaves edit mode and throws the changes away. Save layout keeps them. Reset to default brings back the built in arrangement."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 50.44,
+      "end": 69.77,
+      "text": "Do it with MCP. Ask the assistant to reset your Admin Hub layout to the default. It reads your saved layout with platform my dashboard layout. Platform save dashboard layout stores a new one. The reset tool is destructive, so it waits for your yes."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 71.44,
+      "end": 73.01,
+      "text": "Thanks for watching."
+    }
+  ]
+}

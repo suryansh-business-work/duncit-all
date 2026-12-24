@@ -1,0 +1,21 @@
+User details overview: header, summary and tabs
+ADM-021 · EN
+
+[0:05] What it is
+This is the user details page. It holds everything about one person in one place: a header, a summary card, and seventeen tabs.
+
+[0:16] Why it exists
+Why? Support never has to open five consoles to answer one question about a person.
+
+[0:23] Who uses it
+Support, finance and city admins use it.
+
+[0:27] What you can do
+The header shows the name and status, with the buttons Call, Email, Deactivate, Block and Delete. The summary card lists the email, phone, city, zone, last activity, and the platforms the person uses.
+Below are the tabs. Click one, and the web address changes to selected tab, so you can share a link to exactly that tab. The browser back button works, too. The search box finds a tab by name.
+
+[1:03] Do it with MCP
+Do it with MCP. Ask the assistant to summarise a user: status, roles, city, last activity and platforms. It calls users user, which only reads, and gives you the same details as the summary card.
+
+[1:21] Outro
+Thanks for watching.

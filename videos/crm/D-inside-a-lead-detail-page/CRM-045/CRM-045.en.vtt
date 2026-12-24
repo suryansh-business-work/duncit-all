@@ -1,0 +1,79 @@
+WEBVTT
+
+1
+00:00:05.845 --> 00:00:10.257
+The Strategic Network tab shows the
+partners connected to this lead.
+
+2
+00:00:10.907 --> 00:00:13.095
+Opening it starts no research.
+
+3
+00:00:13.770 --> 00:00:16.282
+For this lead it says Not researched.
+
+4
+00:00:17.082 --> 00:00:20.870
+You understand why two records fit and how
+far apart they are.
+
+5
+00:00:21.635 --> 00:00:24.998
+Onboarding people deciding whom to
+introduce to whom.
+
+6
+00:00:25.793 --> 00:00:31.111
+The tab needs a verified place first,
+so it says no verified location yet and
+
+7
+00:00:31.131 --> 00:00:32.456
+nothing is searched.
+
+8
+00:00:33.118 --> 00:00:36.268
+Check location again retries the place
+only.
+
+9
+00:00:37.059 --> 00:00:42.097
+Open in Strategic Onboarding takes you to
+the full tool, where research is started.
+
+10
+00:00:42.747 --> 00:00:46.359
+There each connection has a score with its
+evidence and a map.
+
+11
+00:00:47.158 --> 00:00:50.825
+With MCP,
+onboarding_strategic_lead_network reads
+
+12
+00:00:50.845 --> 00:00:54.013
+the network and
+strategic_get_score_evidence shows the
+
+13
+00:00:54.033 --> 00:00:54.933
+evidence.
+
+14
+00:00:55.508 --> 00:01:00.158
+onboarding_sync_strategic_crm writes,
+so it asks you to confirm.
+
+15
+00:01:01.967 --> 00:01:04.555
+That completes the lead detail page.
+
+16
+00:01:05.217 --> 00:01:07.805
+Next, calling and communication.
+
+17
+00:01:08.492 --> 00:01:09.930
+Thanks for watching.

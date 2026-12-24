@@ -1,0 +1,21 @@
+Access टैब: 38 पोर्टल्स में रोल मैनेज करें
+ADM-024 · HI
+
+[0:05] यह क्या है
+Access tab दिखाता है कि इस व्यक्ति के पास कौन से roles हैं, chips के रूप में। लाल Manage Roles बटन वह dialog खोलता है जो उन्हें बदलता है।
+
+[0:16] यह क्यों है
+क्यों? Roles तय करते हैं कि व्यक्ति कौन से consoles खोल सकता है।
+
+[0:23] कौन इस्तेमाल करता है
+Super Admins इसे इस्तेमाल करते हैं, क्योंकि User के अलावा कोई role सिर्फ़ वही दे सकते हैं।
+
+[0:30] आप क्या कर सकते हैं
+Manage Roles, Portal Access खोलता है। हर portal का एक card है, जैसे Duncit App, Admin, Ads, CRM और Finance। हर card अपना address और role switches दिखाता है। Portal देने का मतलब उस पर पूरा access देना है।
+User role locked है, क्योंकि यह सबके पास होता है। Portal के पास का link आइकन उस portal को खोलता है। Role देने या हटाने के लिए switch पलटिए, फिर Save दबाइए। हम Cancel दबाते हैं, इसलिए कुछ नहीं बदलता।
+
+[1:06] MCP से कैसे करें
+MCP से करें। असिस्टेंट से कहिए कि किसी को CRM manager role जोड़े और बाक़ी roles रहने दे। वह roles पढ़ता है, फिर users add user role चलाता है, जो आपकी हाँ और reason का इंतज़ार करता है। Role हटाना भी इसी तरह चलता है।
+
+[1:27] समापन
+देखने के लिए धन्यवाद।

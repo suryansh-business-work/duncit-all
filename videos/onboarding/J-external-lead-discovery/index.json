@@ -1,0 +1,2657 @@
+{
+ "portal": "onboarding",
+ "playlist": {
+  "letter": "J",
+  "name": "External Lead Discovery"
+ },
+ "videos": [
+  {
+   "id": "ONB-074",
+   "playlist": "J",
+   "order": 1,
+   "path": "J-external-lead-discovery/ONB-074",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "External Lead Discovery: what it does and the anchors table",
+    "hi": "एक्सटर्नल लीड डिस्कवरी: क्या करता है और एंकर टेबल"
+   },
+   "duration_seconds": {
+    "en": 86.37,
+    "hi": 87.9
+   },
+   "summary": {
+    "en": "External Lead Discovery is optional AI research that looks for new hosts, venues and communities that are not in Duncit yet. Nearby matching does not use it.",
+    "hi": "External Lead Discovery optional AI research है जो ऐसे नए hosts, venues और communities ढूँढता है जो अभी Duncit में नहीं हैं। Nearby matching इसका इस्तेमाल नहीं करता।"
+   },
+   "tags": [
+    "Onboarding",
+    "External Lead Discovery",
+    "anchors",
+    "AI research"
+   ],
+   "mcp_tools": [
+    {
+     "name": "strategic_list_anchors",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.69,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.24,
+      "time": "0:26",
+      "title": "What it is used for"
+     },
+     {
+      "start": 34.33,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 70.83,
+      "time": "1:10",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 81.47,
+      "time": "1:21",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.56,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.85,
+      "time": "0:27",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 36.03,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 71.77,
+      "time": "1:11",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 83,
+      "time": "1:22",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What External Lead Discovery is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: new businesses, not existing ones",
+      "start": 18,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 26.5,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Tabs and columns",
+      "start": 34.6,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Bulk select, the row menu and the top buttons",
+      "start": 55.2,
+      "time": "0:55",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_list_anchors",
+      "start": 71.1,
+      "time": "1:11",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What External Lead Discovery is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: new businesses, not existing ones",
+      "start": 18.9,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 28.2,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Tabs and columns",
+      "start": 36.3,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Bulk select, the row menu and the top buttons",
+      "start": 56,
+      "time": "0:55",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_list_anchors",
+      "start": 72.1,
+      "time": "1:12",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-075",
+   "playlist": "J",
+   "order": 2,
+   "path": "J-external-lead-discovery/ONB-075",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Starting a research (1): radius, targets and sources",
+    "hi": "रिसर्च शुरू करना (1): रेडियस, टार्गेट और सोर्स"
+   },
+   "duration_seconds": {
+    "en": 82.97,
+    "hi": 87
+   },
+   "summary": {
+    "en": "The Start AI research form begins with three choices: the radius, what to look for, and what to include. It is opened from an anchor's row menu.",
+    "hi": "Start AI research form तीन चुनावों से शुरू होता है: radius, क्या ढूँढना है, और क्या शामिल करना है। यह anchor के row menu से खुलता है।"
+   },
+   "tags": [
+    "Onboarding",
+    "External Lead Discovery",
+    "research",
+    "radius",
+    "sources"
+   ],
+   "mcp_tools": [
+    {
+     "name": "strategic_resolve_location",
+     "mode": "W"
+    },
+    {
+     "name": "strategic_start_research",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.16,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.51,
+      "time": "0:26",
+      "title": "What it is used for"
+     },
+     {
+      "start": 28.98,
+      "time": "0:28",
+      "title": "What you can do"
+     },
+     {
+      "start": 59.38,
+      "time": "0:59",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 78.08,
+      "time": "1:18",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.47,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.76,
+      "time": "0:26",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 29.2,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 62.01,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 82.11,
+      "time": "1:22",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Open the research form",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: cost, relevance and no typed address",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Radius and what to look for",
+      "start": 29.3,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Include: partners, CRM leads and new places",
+      "start": 44.6,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_resolve_location, strategic_start_research",
+      "start": 59.7,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Open the research form",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: cost, relevance and no typed address",
+      "start": 17.8,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 27.1,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Radius and what to look for",
+      "start": 29.5,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Include: partners, CRM leads and new places",
+      "start": 46.1,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_resolve_location, strategic_start_research",
+      "start": 62.3,
+      "time": "1:02",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-076",
+   "playlist": "J",
+   "order": 3,
+   "path": "J-external-lead-discovery/ONB-076",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Starting a research (2): filters and repeat",
+    "hi": "रिसर्च शुरू करना (2): फ़िल्टर और रिपीट"
+   },
+   "duration_seconds": {
+    "en": 74.87,
+    "hi": 78.53
+   },
+   "summary": {
+    "en": "The lower half of the Start AI research form holds the filters: category, keywords, minimum quality and compatibility, capacity, highest price, repeat, and two require switches.",
+    "hi": "Start AI research form के निचले हिस्से में filters हैं: category, keywords, minimum quality और compatibility, capacity, सबसे ऊँची price, repeat, और दो require switches।"
+   },
+   "tags": [
+    "Onboarding",
+    "External Lead Discovery",
+    "research",
+    "filters",
+    "repeat"
+   ],
+   "mcp_tools": [
+    {
+     "name": "strategic_start_research",
+     "mode": "W"
+    },
+    {
+     "name": "strategic_get_research_status",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.95,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.91,
+      "time": "0:22",
+      "title": "What it is used for"
+     },
+     {
+      "start": 25.38,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 56.03,
+      "time": "0:56",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 69.96,
+      "time": "1:09",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.32,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.68,
+      "time": "0:23",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 26.12,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 58.53,
+      "time": "0:58",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 73.64,
+      "time": "1:13",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The filters half",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: a short useful list",
+      "start": 19.3,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.2,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Category, keywords, quality and capacity",
+      "start": 25.7,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Repeat and the require switches",
+      "start": 42.3,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_start_research, strategic_get_research_status",
+      "start": 56.3,
+      "time": "0:56",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The filters half",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: a short useful list",
+      "start": 19.6,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 24,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Category, keywords, quality and capacity",
+      "start": 26.4,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Repeat and the require switches",
+      "start": 43.2,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_start_research, strategic_get_research_status",
+      "start": 58.8,
+      "time": "0:58",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-077",
+   "playlist": "J",
+   "order": 4,
+   "path": "J-external-lead-discovery/ONB-077",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "The results workspace",
+    "hi": "रिजल्ट्स वर्कस्पेस"
+   },
+   "duration_seconds": {
+    "en": 84.07,
+    "hi": 87.67
+   },
+   "summary": {
+    "en": "The results workspace of one anchor shows its details, the research status, a map and a table of the partners around it.",
+    "hi": "एक anchor का results workspace उसकी details, research status, एक map और उसके आसपास के partners की table दिखाता है।"
+   },
+   "tags": [
+    "Onboarding",
+    "External Lead Discovery",
+    "results",
+    "map",
+    "compatibility"
+   ],
+   "mcp_tools": [
+    {
+     "name": "strategic_get_research_results",
+     "mode": "R"
+    },
+    {
+     "name": "strategic_get_nearby_partners",
+     "mode": "R"
+    },
+    {
+     "name": "strategic_get_connections",
+     "mode": "R"
+    },
+    {
+     "name": "strategic_get_map_network",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.02,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 24.06,
+      "time": "0:24",
+      "title": "What it is used for"
+     },
+     {
+      "start": 26.52,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 62.59,
+      "time": "1:02",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 79.16,
+      "time": "1:19",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.21,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.03,
+      "time": "0:25",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 27.46,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 64.86,
+      "time": "1:04",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 82.78,
+      "time": "1:22",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The results workspace",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: judge by fit and distance",
+      "start": 19.3,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 24.4,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "The details and the links",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "The map and the partners table",
+      "start": 41.1,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_get_research_results, strategic_get_nearby_partners, strategic_get_connections, strategic_get_map_network",
+      "start": 62.9,
+      "time": "1:02",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The results workspace",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: judge by fit and distance",
+      "start": 19.5,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 25.3,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "The details and the links",
+      "start": 27.8,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "The map and the partners table",
+      "start": 41.5,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_get_research_results, strategic_get_nearby_partners, strategic_get_connections, strategic_get_map_network",
+      "start": 65.2,
+      "time": "1:05",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-078",
+   "playlist": "J",
+   "order": 5,
+   "path": "J-external-lead-discovery/ONB-078",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Research history, progress, refresh and export",
+    "hi": "रिसर्च हिस्ट्री, प्रोग्रेस, रिफ्रेश और एक्सपोर्ट"
+   },
+   "duration_seconds": {
+    "en": 88.5,
+    "hi": 91.6
+   },
+   "summary": {
+    "en": "An anchor's workspace holds its research history, a status card with live numbers, and the actions Refresh research, Download and Shortlists.",
+    "hi": "Anchor के workspace में उसकी research history, live numbers वाला status card, और Refresh research, Download और Shortlists actions हैं।"
+   },
+   "tags": [
+    "Onboarding",
+    "External Lead Discovery",
+    "history",
+    "progress",
+    "refresh",
+    "export"
+   ],
+   "mcp_tools": [
+    {
+     "name": "strategic_get_research_status",
+     "mode": "R"
+    },
+    {
+     "name": "strategic_refresh_research",
+     "mode": "W"
+    },
+    {
+     "name": "strategic_retry_research",
+     "mode": "W"
+    },
+    {
+     "name": "strategic_cancel_research",
+     "mode": "W"
+    },
+    {
+     "name": "strategic_export_report",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.18,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.5,
+      "time": "0:25",
+      "title": "What it is used for"
+     },
+     {
+      "start": 27.96,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 66.28,
+      "time": "1:06",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 83.59,
+      "time": "1:23",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.9,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.3,
+      "time": "0:26",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 28.73,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 69.53,
+      "time": "1:09",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 86.71,
+      "time": "1:26",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The anchor workspace",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: follow, stop or repeat",
+      "start": 19.5,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 25.8,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "History, status and counts",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Carry on, refresh, download and shortlists",
+      "start": 50.7,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_get_research_status, strategic_refresh_research, strategic_retry_research, strategic_cancel_research, strategic_export_report",
+      "start": 66.6,
+      "time": "1:06",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The anchor workspace",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: follow, stop or repeat",
+      "start": 19.2,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 26.6,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "History, status and counts",
+      "start": 29,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Carry on, refresh, download and shortlists",
+      "start": 51.7,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_get_research_status, strategic_refresh_research, strategic_retry_research, strategic_cancel_research, strategic_export_report",
+      "start": 69.8,
+      "time": "1:09",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-079",
+   "playlist": "J",
+   "order": 6,
+   "path": "J-external-lead-discovery/ONB-079",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Score and contact drawers",
+    "hi": "स्कोर और कॉन्टैक्ट ड्रॉअर"
+   },
+   "duration_seconds": {
+    "en": 153.37,
+    "hi": 155.47
+   },
+   "summary": {
+    "en": "Click a match in the table and a Selected partner panel opens. It holds the score drawer, called Why this score, and from it the contact drawer. They are the same in Strategic Onboarding and External Lead Discovery.",
+    "hi": "Table में किसी match पर click कीजिए और Selected partner panel खुलता है। इसमें Why this score वाला score drawer है, और उसी से contact drawer खुलता है। ये Strategic Onboarding और External Lead Discovery में एक जैसे हैं।"
+   },
+   "tags": [
+    "Onboarding",
+    "External Lead Discovery",
+    "score",
+    "contacts",
+    "duplicates"
+   ],
+   "mcp_tools": [
+    {
+     "name": "strategic_get_score_evidence",
+     "mode": "R"
+    },
+    {
+     "name": "strategic_check_duplicates",
+     "mode": "R"
+    },
+    {
+     "name": "strategic_get_partner_contact",
+     "mode": "R"
+    },
+    {
+     "name": "strategic_calculate_compatibility",
+     "mode": "W"
+    },
+    {
+     "name": "strategic_sync_crm",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 42.18,
+      "time": "0:42",
+      "title": "Why it exists"
+     },
+     {
+      "start": 48.51,
+      "time": "0:48",
+      "title": "What it is used for"
+     },
+     {
+      "start": 50.98,
+      "time": "0:50",
+      "title": "What you can do"
+     },
+     {
+      "start": 128.79,
+      "time": "2:08",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 148.46,
+      "time": "2:28",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 42.25,
+      "time": "0:42",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 49.78,
+      "time": "0:49",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 52.22,
+      "time": "0:52",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 130.26,
+      "time": "2:10",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 150.57,
+      "time": "2:30",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The Selected partner panel",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: evidence and an audit trail",
+      "start": 42.5,
+      "time": "0:42",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 48.8,
+      "time": "0:48",
+      "seg": "s03"
+     },
+     {
+      "topic": "Two scores and the points",
+      "start": 51.3,
+      "time": "0:51",
+      "seg": "s04"
+     },
+     {
+      "topic": "What is not proven, and the contact drawer",
+      "start": 78.3,
+      "time": "1:18",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_get_score_evidence, strategic_check_duplicates, strategic_get_partner_contact, strategic_calculate_compatibility, strategic_sync_crm",
+      "start": 129.1,
+      "time": "2:09",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The Selected partner panel",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: evidence and an audit trail",
+      "start": 42.6,
+      "time": "0:42",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 50.1,
+      "time": "0:50",
+      "seg": "s03"
+     },
+     {
+      "topic": "Two scores and the points",
+      "start": 52.5,
+      "time": "0:52",
+      "seg": "s04"
+     },
+     {
+      "topic": "What is not proven, and the contact drawer",
+      "start": 79.8,
+      "time": "1:19",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_get_score_evidence, strategic_check_duplicates, strategic_get_partner_contact, strategic_calculate_compatibility, strategic_sync_crm",
+      "start": 130.6,
+      "time": "2:10",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-080",
+   "playlist": "J",
+   "order": 7,
+   "path": "J-external-lead-discovery/ONB-080",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Research schedules",
+    "hi": "रिसर्च शेड्यूल"
+   },
+   "duration_seconds": {
+    "en": 75.23,
+    "hi": 78.9
+   },
+   "summary": {
+    "en": "The Repeating research drawer lists the researches that run again on their own, so you can see every schedule in one place.",
+    "hi": "Repeating research drawer उन researches को दिखाता है जो अपने आप दोबारा चलती हैं, ताकि हर schedule एक जगह दिखे।"
+   },
+   "tags": [
+    "Onboarding",
+    "External Lead Discovery",
+    "schedules",
+    "repeating research"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_strategic_schedules",
+     "mode": "R"
+    },
+    {
+     "name": "strategic_schedule_research",
+     "mode": "W"
+    },
+    {
+     "name": "onboarding_delete_strategic_schedule",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.16,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 19.98,
+      "time": "0:19",
+      "title": "What it is used for"
+     },
+     {
+      "start": 22.44,
+      "time": "0:22",
+      "title": "What you can do"
+     },
+     {
+      "start": 52.27,
+      "time": "0:52",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 70.34,
+      "time": "1:10",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.4,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 20.55,
+      "time": "0:20",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 22.98,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 56.26,
+      "time": "0:56",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 74.01,
+      "time": "1:14",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The Repeating research drawer",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: fresh without manual starts",
+      "start": 14.5,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20.3,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "What a schedule shows",
+      "start": 22.7,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "Where a schedule is created",
+      "start": 38.5,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_strategic_schedules, strategic_schedule_research, onboarding_delete_strategic_schedule",
+      "start": 52.6,
+      "time": "0:52",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The Repeating research drawer",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: fresh without manual starts",
+      "start": 14.7,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20.9,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "What a schedule shows",
+      "start": 23.3,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Where a schedule is created",
+      "start": 41.8,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_strategic_schedules, strategic_schedule_research, onboarding_delete_strategic_schedule",
+      "start": 56.6,
+      "time": "0:56",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-081",
+   "playlist": "J",
+   "order": 8,
+   "path": "J-external-lead-discovery/ONB-081",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Score weights",
+    "hi": "स्कोर वेट"
+   },
+   "duration_seconds": {
+    "en": 72.97,
+    "hi": 74
+   },
+   "summary": {
+    "en": "The Compatibility weights drawer holds six weights: category and interests, distance, past events, price and budget, capacity, and contact and booking. They must add up to one hundred.",
+    "hi": "Compatibility weights drawer में छह weights हैं: category and interests, distance, past events, price and budget, capacity, और contact and booking। इनका जोड़ सौ होना चाहिए।"
+   },
+   "tags": [
+    "Onboarding",
+    "External Lead Discovery",
+    "weights",
+    "compatibility"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_strategic_settings",
+     "mode": "R"
+    },
+    {
+     "name": "onboarding_update_strategic_settings",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.41,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.77,
+      "time": "0:26",
+      "title": "What it is used for"
+     },
+     {
+      "start": 30.85,
+      "time": "0:30",
+      "title": "What you can do"
+     },
+     {
+      "start": 52.54,
+      "time": "0:52",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 68.06,
+      "time": "1:08",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.12,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.61,
+      "time": "0:27",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 31.44,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 54.32,
+      "time": "0:54",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 69.08,
+      "time": "1:09",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The weights drawer",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: the team decides what matters",
+      "start": 19.7,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 27.1,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "The six weights",
+      "start": 31.2,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "The total must be one hundred",
+      "start": 42,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_strategic_settings, onboarding_update_strategic_settings",
+      "start": 52.8,
+      "time": "0:52",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The weights drawer",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: the team decides what matters",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 27.9,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "The six weights",
+      "start": 31.7,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "The total must be one hundred",
+      "start": 42.6,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_strategic_settings, onboarding_update_strategic_settings",
+      "start": 54.6,
+      "time": "0:54",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "What External Lead Discovery is",
+   "language": "en",
+   "video": "ONB-074",
+   "title": "External Lead Discovery: what it does and the anchors table",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Why: new businesses, not existing ones",
+   "language": "en",
+   "video": "ONB-074",
+   "title": "External Lead Discovery: what it does and the anchors table",
+   "start": 18,
+   "time": "0:17",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-074",
+   "title": "External Lead Discovery: what it does and the anchors table",
+   "start": 26.5,
+   "time": "0:26",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Tabs and columns",
+   "language": "en",
+   "video": "ONB-074",
+   "title": "External Lead Discovery: what it does and the anchors table",
+   "start": 34.6,
+   "time": "0:34",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Bulk select, the row menu and the top buttons",
+   "language": "en",
+   "video": "ONB-074",
+   "title": "External Lead Discovery: what it does and the anchors table",
+   "start": 55.2,
+   "time": "0:55",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "MCP: strategic_list_anchors",
+   "language": "en",
+   "video": "ONB-074",
+   "title": "External Lead Discovery: what it does and the anchors table",
+   "start": 71.1,
+   "time": "1:11",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "What External Lead Discovery is",
+   "language": "hi",
+   "video": "ONB-074",
+   "title": "एक्सटर्नल लीड डिस्कवरी: क्या करता है और एंकर टेबल",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Why: new businesses, not existing ones",
+   "language": "hi",
+   "video": "ONB-074",
+   "title": "एक्सटर्नल लीड डिस्कवरी: क्या करता है और एंकर टेबल",
+   "start": 18.9,
+   "time": "0:18",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-074",
+   "title": "एक्सटर्नल लीड डिस्कवरी: क्या करता है और एंकर टेबल",
+   "start": 28.2,
+   "time": "0:28",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Tabs and columns",
+   "language": "hi",
+   "video": "ONB-074",
+   "title": "एक्सटर्नल लीड डिस्कवरी: क्या करता है और एंकर टेबल",
+   "start": 36.3,
+   "time": "0:36",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Bulk select, the row menu and the top buttons",
+   "language": "hi",
+   "video": "ONB-074",
+   "title": "एक्सटर्नल लीड डिस्कवरी: क्या करता है और एंकर टेबल",
+   "start": 56,
+   "time": "0:55",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "MCP: strategic_list_anchors",
+   "language": "hi",
+   "video": "ONB-074",
+   "title": "एक्सटर्नल लीड डिस्कवरी: क्या करता है और एंकर टेबल",
+   "start": 72.1,
+   "time": "1:12",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Open the research form",
+   "language": "en",
+   "video": "ONB-075",
+   "title": "Starting a research (1): radius, targets and sources",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Why: cost, relevance and no typed address",
+   "language": "en",
+   "video": "ONB-075",
+   "title": "Starting a research (1): radius, targets and sources",
+   "start": 17.5,
+   "time": "0:17",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-075",
+   "title": "Starting a research (1): radius, targets and sources",
+   "start": 26.8,
+   "time": "0:26",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Radius and what to look for",
+   "language": "en",
+   "video": "ONB-075",
+   "title": "Starting a research (1): radius, targets and sources",
+   "start": 29.3,
+   "time": "0:29",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Include: partners, CRM leads and new places",
+   "language": "en",
+   "video": "ONB-075",
+   "title": "Starting a research (1): radius, targets and sources",
+   "start": 44.6,
+   "time": "0:44",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "MCP: strategic_resolve_location, strategic_start_research",
+   "language": "en",
+   "video": "ONB-075",
+   "title": "Starting a research (1): radius, targets and sources",
+   "start": 59.7,
+   "time": "0:59",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Open the research form",
+   "language": "hi",
+   "video": "ONB-075",
+   "title": "रिसर्च शुरू करना (1): रेडियस, टार्गेट और सोर्स",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Why: cost, relevance and no typed address",
+   "language": "hi",
+   "video": "ONB-075",
+   "title": "रिसर्च शुरू करना (1): रेडियस, टार्गेट और सोर्स",
+   "start": 17.8,
+   "time": "0:17",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-075",
+   "title": "रिसर्च शुरू करना (1): रेडियस, टार्गेट और सोर्स",
+   "start": 27.1,
+   "time": "0:27",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Radius and what to look for",
+   "language": "hi",
+   "video": "ONB-075",
+   "title": "रिसर्च शुरू करना (1): रेडियस, टार्गेट और सोर्स",
+   "start": 29.5,
+   "time": "0:29",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Include: partners, CRM leads and new places",
+   "language": "hi",
+   "video": "ONB-075",
+   "title": "रिसर्च शुरू करना (1): रेडियस, टार्गेट और सोर्स",
+   "start": 46.1,
+   "time": "0:46",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "MCP: strategic_resolve_location, strategic_start_research",
+   "language": "hi",
+   "video": "ONB-075",
+   "title": "रिसर्च शुरू करना (1): रेडियस, टार्गेट और सोर्स",
+   "start": 62.3,
+   "time": "1:02",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The filters half",
+   "language": "en",
+   "video": "ONB-076",
+   "title": "Starting a research (2): filters and repeat",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Why: a short useful list",
+   "language": "en",
+   "video": "ONB-076",
+   "title": "Starting a research (2): filters and repeat",
+   "start": 19.3,
+   "time": "0:19",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-076",
+   "title": "Starting a research (2): filters and repeat",
+   "start": 23.2,
+   "time": "0:23",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Category, keywords, quality and capacity",
+   "language": "en",
+   "video": "ONB-076",
+   "title": "Starting a research (2): filters and repeat",
+   "start": 25.7,
+   "time": "0:25",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Repeat and the require switches",
+   "language": "en",
+   "video": "ONB-076",
+   "title": "Starting a research (2): filters and repeat",
+   "start": 42.3,
+   "time": "0:42",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "MCP: strategic_start_research, strategic_get_research_status",
+   "language": "en",
+   "video": "ONB-076",
+   "title": "Starting a research (2): filters and repeat",
+   "start": 56.3,
+   "time": "0:56",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The filters half",
+   "language": "hi",
+   "video": "ONB-076",
+   "title": "रिसर्च शुरू करना (2): फ़िल्टर और रिपीट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Why: a short useful list",
+   "language": "hi",
+   "video": "ONB-076",
+   "title": "रिसर्च शुरू करना (2): फ़िल्टर और रिपीट",
+   "start": 19.6,
+   "time": "0:19",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-076",
+   "title": "रिसर्च शुरू करना (2): फ़िल्टर और रिपीट",
+   "start": 24,
+   "time": "0:23",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Category, keywords, quality and capacity",
+   "language": "hi",
+   "video": "ONB-076",
+   "title": "रिसर्च शुरू करना (2): फ़िल्टर और रिपीट",
+   "start": 26.4,
+   "time": "0:26",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Repeat and the require switches",
+   "language": "hi",
+   "video": "ONB-076",
+   "title": "रिसर्च शुरू करना (2): फ़िल्टर और रिपीट",
+   "start": 43.2,
+   "time": "0:43",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "MCP: strategic_start_research, strategic_get_research_status",
+   "language": "hi",
+   "video": "ONB-076",
+   "title": "रिसर्च शुरू करना (2): फ़िल्टर और रिपीट",
+   "start": 58.8,
+   "time": "0:58",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The results workspace",
+   "language": "en",
+   "video": "ONB-077",
+   "title": "The results workspace",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Why: judge by fit and distance",
+   "language": "en",
+   "video": "ONB-077",
+   "title": "The results workspace",
+   "start": 19.3,
+   "time": "0:19",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-077",
+   "title": "The results workspace",
+   "start": 24.4,
+   "time": "0:24",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The details and the links",
+   "language": "en",
+   "video": "ONB-077",
+   "title": "The results workspace",
+   "start": 26.8,
+   "time": "0:26",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The map and the partners table",
+   "language": "en",
+   "video": "ONB-077",
+   "title": "The results workspace",
+   "start": 41.1,
+   "time": "0:41",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "MCP: strategic_get_research_results, strategic_get_nearby_partners, strategic_get_connections, strategic_get_map_network",
+   "language": "en",
+   "video": "ONB-077",
+   "title": "The results workspace",
+   "start": 62.9,
+   "time": "1:02",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The results workspace",
+   "language": "hi",
+   "video": "ONB-077",
+   "title": "रिजल्ट्स वर्कस्पेस",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Why: judge by fit and distance",
+   "language": "hi",
+   "video": "ONB-077",
+   "title": "रिजल्ट्स वर्कस्पेस",
+   "start": 19.5,
+   "time": "0:19",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-077",
+   "title": "रिजल्ट्स वर्कस्पेस",
+   "start": 25.3,
+   "time": "0:25",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The details and the links",
+   "language": "hi",
+   "video": "ONB-077",
+   "title": "रिजल्ट्स वर्कस्पेस",
+   "start": 27.8,
+   "time": "0:27",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The map and the partners table",
+   "language": "hi",
+   "video": "ONB-077",
+   "title": "रिजल्ट्स वर्कस्पेस",
+   "start": 41.5,
+   "time": "0:41",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "MCP: strategic_get_research_results, strategic_get_nearby_partners, strategic_get_connections, strategic_get_map_network",
+   "language": "hi",
+   "video": "ONB-077",
+   "title": "रिजल्ट्स वर्कस्पेस",
+   "start": 65.2,
+   "time": "1:05",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The anchor workspace",
+   "language": "en",
+   "video": "ONB-078",
+   "title": "Research history, progress, refresh and export",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Why: follow, stop or repeat",
+   "language": "en",
+   "video": "ONB-078",
+   "title": "Research history, progress, refresh and export",
+   "start": 19.5,
+   "time": "0:19",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-078",
+   "title": "Research history, progress, refresh and export",
+   "start": 25.8,
+   "time": "0:25",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "History, status and counts",
+   "language": "en",
+   "video": "ONB-078",
+   "title": "Research history, progress, refresh and export",
+   "start": 28.3,
+   "time": "0:28",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Carry on, refresh, download and shortlists",
+   "language": "en",
+   "video": "ONB-078",
+   "title": "Research history, progress, refresh and export",
+   "start": 50.7,
+   "time": "0:50",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "MCP: strategic_get_research_status, strategic_refresh_research, strategic_retry_research, strategic_cancel_research, strategic_export_report",
+   "language": "en",
+   "video": "ONB-078",
+   "title": "Research history, progress, refresh and export",
+   "start": 66.6,
+   "time": "1:06",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The anchor workspace",
+   "language": "hi",
+   "video": "ONB-078",
+   "title": "रिसर्च हिस्ट्री, प्रोग्रेस, रिफ्रेश और एक्सपोर्ट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Why: follow, stop or repeat",
+   "language": "hi",
+   "video": "ONB-078",
+   "title": "रिसर्च हिस्ट्री, प्रोग्रेस, रिफ्रेश और एक्सपोर्ट",
+   "start": 19.2,
+   "time": "0:19",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-078",
+   "title": "रिसर्च हिस्ट्री, प्रोग्रेस, रिफ्रेश और एक्सपोर्ट",
+   "start": 26.6,
+   "time": "0:26",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "History, status and counts",
+   "language": "hi",
+   "video": "ONB-078",
+   "title": "रिसर्च हिस्ट्री, प्रोग्रेस, रिफ्रेश और एक्सपोर्ट",
+   "start": 29,
+   "time": "0:29",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Carry on, refresh, download and shortlists",
+   "language": "hi",
+   "video": "ONB-078",
+   "title": "रिसर्च हिस्ट्री, प्रोग्रेस, रिफ्रेश और एक्सपोर्ट",
+   "start": 51.7,
+   "time": "0:51",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "MCP: strategic_get_research_status, strategic_refresh_research, strategic_retry_research, strategic_cancel_research, strategic_export_report",
+   "language": "hi",
+   "video": "ONB-078",
+   "title": "रिसर्च हिस्ट्री, प्रोग्रेस, रिफ्रेश और एक्सपोर्ट",
+   "start": 69.8,
+   "time": "1:09",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The Selected partner panel",
+   "language": "en",
+   "video": "ONB-079",
+   "title": "Score and contact drawers",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Why: evidence and an audit trail",
+   "language": "en",
+   "video": "ONB-079",
+   "title": "Score and contact drawers",
+   "start": 42.5,
+   "time": "0:42",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-079",
+   "title": "Score and contact drawers",
+   "start": 48.8,
+   "time": "0:48",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Two scores and the points",
+   "language": "en",
+   "video": "ONB-079",
+   "title": "Score and contact drawers",
+   "start": 51.3,
+   "time": "0:51",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "What is not proven, and the contact drawer",
+   "language": "en",
+   "video": "ONB-079",
+   "title": "Score and contact drawers",
+   "start": 78.3,
+   "time": "1:18",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "MCP: strategic_get_score_evidence, strategic_check_duplicates, strategic_get_partner_contact, strategic_calculate_compatibility, strategic_sync_crm",
+   "language": "en",
+   "video": "ONB-079",
+   "title": "Score and contact drawers",
+   "start": 129.1,
+   "time": "2:09",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The Selected partner panel",
+   "language": "hi",
+   "video": "ONB-079",
+   "title": "स्कोर और कॉन्टैक्ट ड्रॉअर",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Why: evidence and an audit trail",
+   "language": "hi",
+   "video": "ONB-079",
+   "title": "स्कोर और कॉन्टैक्ट ड्रॉअर",
+   "start": 42.6,
+   "time": "0:42",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-079",
+   "title": "स्कोर और कॉन्टैक्ट ड्रॉअर",
+   "start": 50.1,
+   "time": "0:50",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Two scores and the points",
+   "language": "hi",
+   "video": "ONB-079",
+   "title": "स्कोर और कॉन्टैक्ट ड्रॉअर",
+   "start": 52.5,
+   "time": "0:52",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "What is not proven, and the contact drawer",
+   "language": "hi",
+   "video": "ONB-079",
+   "title": "स्कोर और कॉन्टैक्ट ड्रॉअर",
+   "start": 79.8,
+   "time": "1:19",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "MCP: strategic_get_score_evidence, strategic_check_duplicates, strategic_get_partner_contact, strategic_calculate_compatibility, strategic_sync_crm",
+   "language": "hi",
+   "video": "ONB-079",
+   "title": "स्कोर और कॉन्टैक्ट ड्रॉअर",
+   "start": 130.6,
+   "time": "2:10",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The Repeating research drawer",
+   "language": "en",
+   "video": "ONB-080",
+   "title": "Research schedules",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Why: fresh without manual starts",
+   "language": "en",
+   "video": "ONB-080",
+   "title": "Research schedules",
+   "start": 14.5,
+   "time": "0:14",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-080",
+   "title": "Research schedules",
+   "start": 20.3,
+   "time": "0:20",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "What a schedule shows",
+   "language": "en",
+   "video": "ONB-080",
+   "title": "Research schedules",
+   "start": 22.7,
+   "time": "0:22",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Where a schedule is created",
+   "language": "en",
+   "video": "ONB-080",
+   "title": "Research schedules",
+   "start": 38.5,
+   "time": "0:38",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "MCP: onboarding_strategic_schedules, strategic_schedule_research, onboarding_delete_strategic_schedule",
+   "language": "en",
+   "video": "ONB-080",
+   "title": "Research schedules",
+   "start": 52.6,
+   "time": "0:52",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The Repeating research drawer",
+   "language": "hi",
+   "video": "ONB-080",
+   "title": "रिसर्च शेड्यूल",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Why: fresh without manual starts",
+   "language": "hi",
+   "video": "ONB-080",
+   "title": "रिसर्च शेड्यूल",
+   "start": 14.7,
+   "time": "0:14",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-080",
+   "title": "रिसर्च शेड्यूल",
+   "start": 20.9,
+   "time": "0:20",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "What a schedule shows",
+   "language": "hi",
+   "video": "ONB-080",
+   "title": "रिसर्च शेड्यूल",
+   "start": 23.3,
+   "time": "0:23",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Where a schedule is created",
+   "language": "hi",
+   "video": "ONB-080",
+   "title": "रिसर्च शेड्यूल",
+   "start": 41.8,
+   "time": "0:41",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "MCP: onboarding_strategic_schedules, strategic_schedule_research, onboarding_delete_strategic_schedule",
+   "language": "hi",
+   "video": "ONB-080",
+   "title": "रिसर्च शेड्यूल",
+   "start": 56.6,
+   "time": "0:56",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The weights drawer",
+   "language": "en",
+   "video": "ONB-081",
+   "title": "Score weights",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Why: the team decides what matters",
+   "language": "en",
+   "video": "ONB-081",
+   "title": "Score weights",
+   "start": 19.7,
+   "time": "0:19",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-081",
+   "title": "Score weights",
+   "start": 27.1,
+   "time": "0:27",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The six weights",
+   "language": "en",
+   "video": "ONB-081",
+   "title": "Score weights",
+   "start": 31.2,
+   "time": "0:31",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The total must be one hundred",
+   "language": "en",
+   "video": "ONB-081",
+   "title": "Score weights",
+   "start": 42,
+   "time": "0:41",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "MCP: onboarding_strategic_settings, onboarding_update_strategic_settings",
+   "language": "en",
+   "video": "ONB-081",
+   "title": "Score weights",
+   "start": 52.8,
+   "time": "0:52",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The weights drawer",
+   "language": "hi",
+   "video": "ONB-081",
+   "title": "स्कोर वेट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Why: the team decides what matters",
+   "language": "hi",
+   "video": "ONB-081",
+   "title": "स्कोर वेट",
+   "start": 19.4,
+   "time": "0:19",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-081",
+   "title": "स्कोर वेट",
+   "start": 27.9,
+   "time": "0:27",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The six weights",
+   "language": "hi",
+   "video": "ONB-081",
+   "title": "स्कोर वेट",
+   "start": 31.7,
+   "time": "0:31",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The total must be one hundred",
+   "language": "hi",
+   "video": "ONB-081",
+   "title": "स्कोर वेट",
+   "start": 42.6,
+   "time": "0:42",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "MCP: onboarding_strategic_settings, onboarding_update_strategic_settings",
+   "language": "hi",
+   "video": "ONB-081",
+   "title": "स्कोर वेट",
+   "start": 54.6,
+   "time": "0:54",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  }
+ ]
+}

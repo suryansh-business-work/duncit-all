@@ -1,0 +1,17 @@
+Reel Studio: reels list और नया reel
+
+Create › Reel Studio: हर reel, सबसे नया edit पहले, cover, length, last network check, posts और views के साथ; optional Google Drive folder link के साथ New reel; edit और delete; तीन steps का guide।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:27 कौन इस्तेमाल करता है
+0:30 आप क्या कर सकते हैं
+1:08 MCP से कैसे करें
+1:24 समापन
+
+MCP tools: marketing_reel_projects (सिर्फ़ पढ़ना), marketing_create_reel_project (बदलाव), marketing_delete_reel_project (बदलाव)
+सैंपल प्रॉम्प्ट: "Create a reel project named Diwali Teaser."
+
+#Duncit #Marketing #reelstudio #reels #newreel #video

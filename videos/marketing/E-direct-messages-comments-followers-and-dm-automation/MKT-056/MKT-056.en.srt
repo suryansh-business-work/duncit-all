@@ -1,0 +1,92 @@
+1
+00:00:05,854 --> 00:00:10,584
+The second half of DM Automation is the
+AI's personality and boundaries:
+
+2
+00:00:10,604 --> 00:00:14,479
+when it answers, how it sounds,
+and when it hands over.
+
+3
+00:00:15,281 --> 00:00:16,181
+Why?
+
+4
+00:00:16,656 --> 00:00:21,769
+So every answer sounds like Duncit and
+says only what anyone may be told.
+
+5
+00:00:22,568 --> 00:00:24,168
+Managers write it.
+
+6
+00:00:24,887 --> 00:00:30,737
+When the AI answers: any hour,
+or set hours, after which chats wait.
+
+7
+00:00:31,412 --> 00:00:36,437
+The tone, and whether it bases answers on
+the chat history or your prompt.
+
+8
+00:00:37,100 --> 00:00:39,625
+Auto-detect language writes in theirs.
+
+9
+00:00:40,287 --> 00:00:45,604
+What the AI may also say holds public
+facts only, and the first line of its
+
+10
+00:00:45,625 --> 00:00:48,425
+first answer can say it is an AI.
+
+11
+00:00:49,228 --> 00:00:54,095
+Handing over: words that ask for a person
+pause the chat, mark it unread and
+
+12
+00:00:54,116 --> 00:00:56,678
+Flagged, and send the message you write.
+
+13
+00:00:57,353 --> 00:01:01,528
+Follow-up sends at most one message after
+some hours of quiet.
+
+14
+00:01:02,215 --> 00:01:07,371
+Chat care reads sentiment after each
+message and maps chats to leads only on an
+
+15
+00:01:07,391 --> 00:01:09,840
+exact handle, phone or email.
+
+16
+00:01:10,640 --> 00:01:15,227
+With MCP, ask: show the current tone and
+hand-over keywords.
+
+17
+00:01:15,890 --> 00:01:19,932
+The same two tools:
+marketing_social_dm_automation reads,
+
+18
+00:01:19,952 --> 00:01:25,765
+and marketing_update_social_dm_automation
+replaces every setting after you confirm.
+
+19
+00:01:27,574 --> 00:01:31,524
+Next, Reel Studio: the reels list and a
+new reel.
+
+20
+00:01:32,187 --> 00:01:33,624
+Thanks for watching.

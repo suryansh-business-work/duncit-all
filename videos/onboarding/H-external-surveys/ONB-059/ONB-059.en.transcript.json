@@ -1,0 +1,56 @@
+{
+  "id": "ONB-059",
+  "lang": "en",
+  "duration": 71.28,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.63,
+      "text": "The second group of question types is Section, Rating, Net Promoter Score, Number, Email, Phone and Date."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.29,
+      "end": 20.44,
+      "text": "These types keep answers in a fixed shape, so numbers and contact details stay clean."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.1,
+      "end": 22.61,
+      "text": "Survey authors."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.26,
+      "end": 37.78,
+      "text": "A Section groups questions under a heading. Rating shows stars, and the card lets you pick the scale. Net Promoter Score asks how likely someone is to recommend. Number takes a number."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.24,
+      "end": 54.21,
+      "text": "Email and Phone take contact details, and Date takes a calendar date. Each one is a card on the canvas that you can mark Required."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 54.88,
+      "end": 65.02,
+      "text": "The assistant adds an NPS question through onboarding update external survey with a saved reason. The type rules of the builder apply here too."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 66.68,
+      "end": 68.25,
+      "text": "Thanks for watching."
+    }
+  ]
+}

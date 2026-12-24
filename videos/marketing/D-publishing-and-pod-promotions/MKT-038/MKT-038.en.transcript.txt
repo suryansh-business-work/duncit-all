@@ -1,0 +1,21 @@
+Pod promotion settings: which pods, when, approval, audience
+MKT-038 · EN
+
+[0:05] What it is
+Promotion settings are the rules of the automatic planner. They apply to pods it has not promoted yet.
+
+[0:13] Why it exists
+Why? You set them once, and the planner runs every day on its own.
+
+[0:19] Who uses it
+Managers own these settings.
+
+[0:22] What you can do
+Switch promotions on, and choose whether posts need approval. Then how many days before the pod the post goes out, the hour in Asia Kolkata, the banner shape, where portrait suits the Instagram feed, the accounts, the banner call to action and the campaign prefix for the tracking links.
+Which pods narrows it by cities, clubs and categories, where empty means all, by price, paid or free, and skips pods starting too soon. Save settings stores them, and the guide and Start tour at the top explain the flow. We do not save here.
+
+[1:01] Do it with MCP
+With MCP, ask: show pod promotion settings. The assistant reads marketing_pod_promo_settings, and marketing_update_pod_promo_settings changes them with the same limits as this card.
+
+[1:16] Outro
+Next, Direct Messages overview: all networks at a glance. Thanks for watching.

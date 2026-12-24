@@ -1,0 +1,21 @@
+Register a venue 2: documents, GSTIN and PAN
+PAR-025 · EN
+
+[0:05] What it is
+Venue Documents is step two of the registration form: the papers that prove the venue is yours and may run events.
+
+[0:13] Why it exists
+Why? Duncit approves a venue only with paperwork, so members are safe and payouts are legal.
+
+[0:21] Who uses it
+Every new owner. Owners registered for GST or with a business PAN fill those parts too.
+
+[0:29] What you can do
+Each row is a document type and a file, such as a trade licence or a rent agreement. Add a row for every proof you have.
+Turn on GSTIN if you are registered, then type the number and attach the certificate. Turn on PAN the same way. These numbers are never typed into an AI chat.
+
+[0:52] Do it with MCP
+Ask: add a licence document to my draft venue. The assistant uses venues submit venue step2, a write. Upload the files and type GSTIN or PAN in the console yourself, never in the chat.
+
+[1:08] Outro
+Thanks for watching.

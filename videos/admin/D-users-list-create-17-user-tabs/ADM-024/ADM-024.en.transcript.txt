@@ -1,0 +1,21 @@
+Access tab: Manage Roles across 38 portals
+ADM-024 · EN
+
+[0:05] What it is
+The Access tab shows the roles this person holds, as chips. The red Manage Roles button opens the dialog that changes them.
+
+[0:15] Why it exists
+Why? Roles decide which consoles a person can open.
+
+[0:20] Who uses it
+Super Admins use it, because only they may give a role beyond User.
+
+[0:26] What you can do
+Manage Roles opens Portal Access. There is one card for each portal, such as the Duncit App, Admin, Ads, CRM and Finance. Each card shows its address and its role switches. Granting a portal gives full access to it.
+The User role is locked, because everyone has it. The link icon next to a portal opens that portal. Flip a switch to give or take a role, and then press Save. We press Cancel, so nothing changes.
+
+[1:01] Do it with MCP
+Do it with MCP. Ask the assistant to add the CRM manager role to someone and keep the other roles. It reads the roles, then calls users add user role, which waits for your yes and a reason. Removing a role works the same way.
+
+[1:20] Outro
+Thanks for watching.

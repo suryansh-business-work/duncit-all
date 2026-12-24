@@ -51,6 +51,8 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['recordAppEvents', 'reported by the apps as a person uses them'],
   ['recordAppEvent', 'reported by the apps as a person uses them'],
   ['recordActivePing', 'reported by the apps as a person uses them'],
+  // The Learning player's beat while a video plays. An agent watches nothing, and these figures judge staff learning.
+  ['reportLearningHeartbeat', 'reported by the Learning player as a person watches; an agent watches nothing, so its time would be made up'],
   // The pet store and table ordering: the page that opened Razorpay's sheet hands back
   // the signature the payer's own browser received. An agent never holds one, so a call
   // would only probe signatures. Staff may still place an order (risk.ts asks for a yes).

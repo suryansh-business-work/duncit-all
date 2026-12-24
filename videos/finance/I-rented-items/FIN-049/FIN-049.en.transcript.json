@@ -1,0 +1,49 @@
+{
+  "id": "FIN-049",
+  "lang": "en",
+  "duration": 111.15,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.31,
+      "text": "When a guest leaves a pod, or a rental is cancelled, the rent can be refunded. In the rental drawer, the Refund section shows where that refund stands."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.98,
+      "end": 27.99,
+      "text": "Why does it exist? Razorpay’s record is the proof of a refund. So a rental refund is paid through Razorpay, and is not marked paid by hand."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.65,
+      "end": 34.59,
+      "text": "Only finance managers can send a rental refund. The server checks the role."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 35.25,
+      "end": 86.81,
+      "text": "In the Refund section you see the state, here Needs Finance review. Refund eligible is what the guest may get back. Refund pending, Refunded and Refund outstanding show how much is on its way, done, and still to pay. Why it needs review gives the reason in words. Here the rental was marked refunded by hand with a typed reference, before any Razorpay refund confirmed it, and the page flags that. Below is Razorpay refunds, which lists the real refunds, and says none yet. The Send refund via Razorpay button pays the outstanding amount through Razorpay. A confirmation comes first. We only point at it, and never press it. Proofs, such as notes and photos, are optional extras."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 87.48,
+      "end": 104.23,
+      "text": "The MCP way: ask Claude to send the rental refund with a note, and to wait for you. The tool is venues_send_rental_refund. It is a write that moves money, so it stops, shows the guest and the amount, and waits for your clear yes."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 105.89,
+      "end": 110.25,
+      "text": "Next, Rental Settings. Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+1
+00:00:05,849 --> 00:00:10,561
+Portal Access is the inbox of staff who
+asked to open another console,
+
+2
+00:00:10,599 --> 00:00:12,287
+using Jump to portal.
+
+3
+00:00:13,090 --> 00:00:13,990
+Why?
+
+4
+00:00:14,465 --> 00:00:19,078
+Access is given by a person who decides,
+not by a click on a link.
+
+5
+00:00:19,883 --> 00:00:21,783
+Super Admins use it.
+
+6
+00:00:22,528 --> 00:00:27,066
+Four buttons switch the view:
+Pending, Approved, Denied and All.
+
+7
+00:00:27,728 --> 00:00:31,108
+The table shows who asked,
+for which portal, when,
+
+8
+00:00:31,128 --> 00:00:32,353
+and the status.
+
+9
+00:00:38,581 --> 00:00:43,744
+On a pending row, Approve gives the person
+the role for that portal and emails them.
+
+10
+00:00:44,418 --> 00:00:46,569
+Deny turns the request down.
+
+11
+00:00:47,244 --> 00:00:49,494
+Both ask you to confirm first.
+
+12
+00:00:50,168 --> 00:00:53,919
+There are no requests right now,
+so the table says so.
+
+13
+00:00:54,660 --> 00:00:55,898
+Do it with MCP.
+
+14
+00:00:56,147 --> 00:01:00,448
+Ask for the pending portal access
+requests, and who asked for what.
+
+15
+00:01:01,110 --> 00:01:04,610
+The assistant reads users approval
+requests table.
+
+16
+00:01:05,285 --> 00:01:10,340
+Approve and deny are separate tools,
+users approve request and users deny
+
+17
+00:01:10,360 --> 00:01:13,135
+request, and both wait for your yes.
+
+18
+00:01:14,944 --> 00:01:16,382
+Thanks for watching.

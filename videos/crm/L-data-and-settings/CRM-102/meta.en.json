@@ -1,0 +1,177 @@
+{
+  "id": "CRM-102",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "L",
+    "name": "Data and settings"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "Keep the venue form choices consistent.",
+  "covers": [
+    {
+      "topic": "Amenities and Event Suitability",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "The amenities list and search",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "Add amenity row",
+      "start": 46.2,
+      "time": "0:46",
+      "seg": "s05"
+    },
+    {
+      "topic": "Active, edit and delete",
+      "start": 63.6,
+      "time": "1:03",
+      "seg": "s06"
+    },
+    {
+      "topic": "Event Suitability",
+      "start": 86.6,
+      "time": "1:26",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: list, create, update, delete",
+      "start": 101.7,
+      "time": "1:41",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 131.07,
+  "title": "Venue amenities and event suitability options",
+  "description": "Two small lists feed the Venue lead form: Amenities, the facilities a venue can offer, and Event Suitability, the kinds of event a venue suits. This video shows search, the add row, inline edit, the Active switch and delete.",
+  "labels": [
+    "CRM",
+    "venues",
+    "amenities",
+    "event suitability",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 16.52,
+      "time": "0:16",
+      "title": "Why it exists"
+    },
+    {
+      "start": 25.02,
+      "time": "0:25",
+      "title": "Who uses it"
+    },
+    {
+      "start": 28.86,
+      "time": "0:28",
+      "title": "What you can do"
+    },
+    {
+      "start": 101.36,
+      "time": "1:41",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 125.4,
+      "time": "2:05",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_managed_options",
+      "mode": "R"
+    },
+    {
+      "name": "crm_create_crm_managed_option",
+      "mode": "W"
+    },
+    {
+      "name": "crm_update_crm_managed_option",
+      "mode": "W"
+    },
+    {
+      "name": "crm_delete_crm_managed_option",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Add amenity Rooftop.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-102.en.1080p.mp4",
+    "CRM-102.en.720p.mp4",
+    "CRM-102.en.480p.mp4",
+    "CRM-102.en.360p.mp4",
+    "CRM-102.en.srt",
+    "CRM-102.en.vtt",
+    "CRM-102.en.transcript.txt",
+    "CRM-102.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-102.en.1080p.mp4",
+      "bytes": 15903490
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-102.en.720p.mp4",
+      "bytes": 7480519
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-102.en.480p.mp4",
+      "bytes": 4327140
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-102.en.360p.mp4",
+      "bytes": 2799068
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "These are the real production option lists. The search box only filters the view. In the add row a name was typed and Cancel was pressed; the pencil and the bin were pressed to show the edit row and the delete confirmation, and Cancel was pressed on both: nothing was added, changed or deleted."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T20:14:39.722Z",
+  "playlist_dir": "L-data-and-settings"
+}

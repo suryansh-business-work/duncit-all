@@ -1,0 +1,167 @@
+{
+  "id": "FIN-058",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "K",
+    "name": "Expenses"
+  },
+  "order": 6,
+  "language": "en",
+  "summary": "Expense Settings holds every dropdown that the expense screens show: Expense Related From, Expense Categories, Payment Methods and Compensation Methods. Add, reword, reorder or switch off an option and it changes everywhere with no release. This video explains the four tabs and the option table. Nothing was changed.",
+  "covers": [
+    {
+      "topic": "The lists behind the forms",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why edit lists here",
+      "start": 14.2,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance managers",
+      "start": 25.4,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "Four tabs and the option table",
+      "start": 31.1,
+      "time": "0:31",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_expense_options",
+      "start": 80.6,
+      "time": "1:20",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 107.23,
+  "title": "Expense Settings: the options for every list",
+  "description": "Expense Settings holds every dropdown that the expense screens show: Expense Related From, Expense Categories, Payment Methods and Compensation Methods. Add, reword, reorder or switch off an option and it changes everywhere with no release. This video explains the four tabs and the option table. Nothing was changed.",
+  "labels": [
+    "Finance",
+    "expense settings",
+    "categories",
+    "options",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.89,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 25.12,
+      "time": "0:25",
+      "title": "Who uses it"
+    },
+    {
+      "start": 30.82,
+      "time": "0:30",
+      "title": "What you can do"
+    },
+    {
+      "start": 80.31,
+      "time": "1:20",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 99.51,
+      "time": "1:39",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_expense_options",
+      "mode": "R"
+    },
+    {
+      "name": "finance_expense_options_table",
+      "mode": "R"
+    },
+    {
+      "name": "finance_create_expense_option",
+      "mode": "W"
+    },
+    {
+      "name": "finance_delete_expense_option",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "List the expense categories and which are disabled.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-058.en.1080p.mp4",
+    "FIN-058.en.720p.mp4",
+    "FIN-058.en.480p.mp4",
+    "FIN-058.en.360p.mp4",
+    "FIN-058.en.srt",
+    "FIN-058.en.vtt",
+    "FIN-058.en.transcript.txt",
+    "FIN-058.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-058.en.1080p.mp4",
+      "bytes": 12409958
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-058.en.720p.mp4",
+      "bytes": 5980309
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-058.en.480p.mp4",
+      "bytes": 3424700
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-058.en.360p.mp4",
+      "bytes": 2224847
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Add option, edit and delete were not pressed: an option change reaches every expense form on the live portal. Record on staging if a saved change must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T19:46:22.153Z",
+  "playlist_dir": "K-expenses"
+}

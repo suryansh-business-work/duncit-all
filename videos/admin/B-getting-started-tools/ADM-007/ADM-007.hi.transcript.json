@@ -1,0 +1,56 @@
+{
+  "id": "ADM-007",
+  "lang": "hi",
+  "duration": 99.17,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.55,
+      "text": "यह आपका अपना अकाउंट पेज है। इसमें आपकी फ़ोटो, नाम, bio और भाषा है, और आपकी seat की security settings।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.21,
+      "end": 25.64,
+      "text": "क्यों? Admin seat बहुत ताक़तवर होती है। यह पेज उसे सुरक्षित रखता है, और उससे हुआ हर sign in दिखाता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.29,
+      "end": 31.64,
+      "text": "हर admin को पहले login के बाद यहाँ आना चाहिए, और फिर हर कुछ महीनों में।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.3,
+      "end": 55.71,
+      "text": "Profile tab आपकी फ़ोटो, नाम, bio और भाषा बदलता है। फिर Security खोलिए। Change password आपके ईमेल पर कोड भेजता है। Set up authenticator app दस recovery codes देता है जिन्हें सेव करना है। Sign out of all devices हर session खत्म करता है। हम इन बटनों को सिर्फ़ दिखाते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 56.37,
+      "end": 69.77,
+      "text": "Login activity हर sign in दिखाती है, device और समय के साथ, ताकि आप वह पकड़ सकें जो आपका नहीं है। Notifications में आप चुनते हैं कि कौन से मैसेज आप तक पहुँचें।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 70.43,
+      "end": 92.89,
+      "text": "MCP से करें। असिस्टेंट से कहिए कि आपकी profile bio बदल दे। वह account update my profile चलाता है, जो एक write है, इसलिए उसे reason चाहिए। इस तरह सिर्फ़ profile fields बदलते हैं। Passwords, codes, two factor और sessions असिस्टेंट के लिए कभी उपलब्ध नहीं होते।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 94.57,
+      "end": 96.67,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

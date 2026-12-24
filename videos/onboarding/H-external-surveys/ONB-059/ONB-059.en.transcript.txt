@@ -1,0 +1,21 @@
+Question types (2): scales, numbers and contact
+ONB-059 · EN
+
+[0:05] What it is
+The second group of question types is Section, Rating, Net Promoter Score, Number, Email, Phone and Date.
+
+[0:13] Why it exists
+These types keep answers in a fixed shape, so numbers and contact details stay clean.
+
+[0:20] What it is used for
+Survey authors.
+
+[0:22] What you can do
+A Section groups questions under a heading. Rating shows stars, and the card lets you pick the scale. Net Promoter Score asks how likely someone is to recommend. Number takes a number.
+Email and Phone take contact details, and Date takes a calendar date. Each one is a card on the canvas that you can mark Required.
+
+[0:54] Do it with MCP
+The assistant adds an NPS question through onboarding update external survey with a saved reason. The type rules of the builder apply here too.
+
+[1:06] Outro
+Thanks for watching.

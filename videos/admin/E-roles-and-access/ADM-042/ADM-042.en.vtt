@@ -1,0 +1,106 @@
+WEBVTT
+
+1
+00:00:05.851 --> 00:00:09.463
+At the top of the Roles page is the Super
+Admins panel.
+
+2
+00:00:10.126 --> 00:00:14.376
+It is the short list of people who have
+every Duncit console open.
+
+3
+00:00:15.171 --> 00:00:16.071
+Why?
+
+4
+00:00:16.546 --> 00:00:20.689
+This is the highest power,
+so it is kept in plain view and every
+
+5
+00:00:20.709 --> 00:00:22.034
+change is audited.
+
+6
+00:00:22.828 --> 00:00:27.016
+Only the root super admin and other Super
+Admins use it.
+
+7
+00:00:27.744 --> 00:00:29.994
+Each chip is one Super Admin.
+
+8
+00:00:30.669 --> 00:00:34.807
+The chip marked root is the first one,
+and it cannot be revoked.
+
+9
+00:00:35.482 --> 00:00:40.524
+The warning reminds you never to share an
+admin account: each admin signs in with
+
+10
+00:00:40.544 --> 00:00:41.769
+their own login.
+
+11
+00:00:42.562 --> 00:00:46.987
+To grant, search for a person by name or
+email, and pick them.
+
+12
+00:00:47.649 --> 00:00:49.425
+They get a welcome email.
+
+13
+00:00:50.087 --> 00:00:54.212
+We only type in the box and clear it,
+so nobody is picked.
+
+14
+00:00:55.004 --> 00:00:57.679
+To revoke, press the cross on a chip.
+
+15
+00:00:58.367 --> 00:01:01.809
+It asks you to confirm,
+takes Super Admin away,
+
+16
+00:01:01.829 --> 00:01:04.729
+keeps their other roles,
+and emails them.
+
+17
+00:01:05.532 --> 00:01:06.795
+Do it with MCP.
+
+18
+00:01:07.007 --> 00:01:09.632
+Ask who the Super Admins are right now.
+
+19
+00:01:10.270 --> 00:01:12.882
+The assistant reads users users.
+
+20
+00:01:13.545 --> 00:01:18.125
+To make someone a Super Admin it calls
+users grant admin access,
+
+21
+00:01:18.145 --> 00:01:21.532
+and to take it away users revoke admin
+access.
+
+22
+00:01:22.195 --> 00:01:25.582
+Both wait for your yes,
+and both send an email.
+
+23
+00:01:27.397 --> 00:01:28.835
+Thanks for watching.

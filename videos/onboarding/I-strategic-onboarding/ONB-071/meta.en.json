@@ -1,0 +1,161 @@
+{
+  "id": "ONB-071",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "I",
+    "name": "Strategic Onboarding"
+  },
+  "order": 5,
+  "language": "en",
+  "summary": "The contact drawer of a match shows its phone, its source, the address, the Instagram link and the CRM status, with buttons to open the CRM lead and the directions.",
+  "covers": [
+    {
+      "topic": "The contact drawer",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: every read is audited",
+      "start": 33.2,
+      "time": "0:33",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 39,
+      "time": "0:39",
+      "seg": "s03"
+    },
+    {
+      "topic": "Phone, address, Instagram and links",
+      "start": 42.4,
+      "time": "0:42",
+      "seg": "s04"
+    },
+    {
+      "topic": "Messages and the audit log",
+      "start": 61.7,
+      "time": "1:01",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: onboarding_strategic_nearby_contact",
+      "start": 75.4,
+      "time": "1:15",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 93.67,
+  "title": "The contact drawer",
+  "description": "The contact drawer of a match shows its phone, its source, the address, the Instagram link and the CRM status, with buttons to open the CRM lead and the directions.",
+  "labels": [
+    "Onboarding",
+    "Strategic Onboarding",
+    "contact",
+    "audit log",
+    "CRM"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 32.91,
+      "time": "0:32",
+      "title": "Why it exists"
+    },
+    {
+      "start": 38.72,
+      "time": "0:38",
+      "title": "What it is used for"
+    },
+    {
+      "start": 42.07,
+      "time": "0:42",
+      "title": "What you can do"
+    },
+    {
+      "start": 75.14,
+      "time": "1:15",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 88.76,
+      "time": "1:28",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_strategic_nearby_contact",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show the website and CRM status of match MATCH-DEMO-1. Do not show the phone number.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-071.en.1080p.mp4",
+    "ONB-071.en.720p.mp4",
+    "ONB-071.en.480p.mp4",
+    "ONB-071.en.360p.mp4",
+    "ONB-071.en.srt",
+    "ONB-071.en.vtt",
+    "ONB-071.en.transcript.txt",
+    "ONB-071.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-071.en.1080p.mp4",
+      "bytes": 19914087
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-071.en.720p.mp4",
+      "bytes": 8262252
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-071.en.480p.mp4",
+      "bytes": 4187294
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-071.en.360p.mp4",
+      "bytes": 2558778
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T02:15:28.369Z",
+  "playlist_dir": "I-strategic-onboarding",
+  "needs_decision": "Nothing was copied, called or messaged: the contact drawer was only opened once for a public business listing, which writes an audit entry."
+}

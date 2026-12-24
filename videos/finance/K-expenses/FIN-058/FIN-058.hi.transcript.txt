@@ -1,0 +1,20 @@
+Expense Settings: हर लिस्ट के विकल्प
+FIN-058 · HI
+
+[0:05] यह क्या है
+यह है Expense Settings। expense स्क्रीन जो भी dropdown दिखाती हैं, वे इसी पेज की लिस्ट से आते हैं।
+
+[0:14] यह क्यों है
+यह क्यों है? category और method एक जैसे रहने चाहिए। यहाँ लिस्ट बदलने से वह हर स्क्रीन पर बदल जाती है, बिना रिलीज़ के।
+
+[0:25] कौन इस्तेमाल करता है
+Finance manager लिस्ट बदलते हैं। Analyst उन्हें पढ़ सकते हैं।
+
+[0:30] आप क्या कर सकते हैं
+चार टैब हैं: Expense Related From, Expense Categories, Payment Methods और Compensation Methods। हर टैब में एक टेबल विकल्पों को लिस्ट करती है: विकल्प का नाम, पहले टैब में उसकी Entity list, उसका Status, वह कितने expenses में Used by है, और उसका Origin, जो बताता है कि Built-in है या आपने जोड़ा। Actions से आप विकल्प बदल या हटा सकते हैं। एक नोट सुरक्षित तरीका बताता है। विकल्प बंद करने से वह फ़ॉर्म से हट जाता है, और उसके नीचे पहले से दर्ज हर expense पर लेबल बना रहता है, इसलिए हटाने की जगह बंद कीजिए। Add option नया बनाता है। यहाँ पहला टैब Club, Club Admin, Host, Pod और Venue दिखाता है। हम Add option या कोई action नहीं दबाते।
+
+[1:23] MCP से कैसे करें
+MCP से करने का तरीका: Claude से expense categories और कौन-सी बंद हैं यह लिस्ट करने को कहिए। यह finance_expense_options और finance_expense_options_table इस्तेमाल करता है, सिर्फ़ पढ़ने वाले। विकल्प जोड़ना वजह के साथ एक write है, और हटाने के लिए आपकी हाँ चाहिए।
+
+[1:45] समापन
+अगले वीडियो में Default Deductions: platform fee और commissions। धन्यवाद।

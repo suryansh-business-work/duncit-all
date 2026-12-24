@@ -1,0 +1,168 @@
+{
+  "id": "CRM-048",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "Calling and communication"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "Set up an AI voice call to a lead, up to the Start button.",
+  "covers": [
+    {
+      "topic": "What an AI call is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Open AI Call and pick a prompt",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Voice, model and price",
+      "start": 40.6,
+      "time": "0:40",
+      "seg": "s05"
+    },
+    {
+      "topic": "Start AI call",
+      "start": 60.8,
+      "time": "1:00",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: start an AI call",
+      "start": 73.1,
+      "time": "1:13",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 99.27,
+  "title": "AI Call: prompt, voice and a live AI call",
+  "description": "The AI Call dialog from the Call menu: pick a Static Content prompt, the carrier and Real-time mode, the voice and the AI model with its price and retirement warning. Start AI call is only pointed at; no AI call is placed.",
+  "labels": [
+    "CRM",
+    "AI call",
+    "voice agent",
+    "static content",
+    "Vobiz",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.36,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 20.38,
+      "time": "0:20",
+      "title": "Who uses it"
+    },
+    {
+      "start": 26.53,
+      "time": "0:26",
+      "title": "What you can do"
+    },
+    {
+      "start": 72.85,
+      "time": "1:12",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 93.91,
+      "time": "1:33",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_ai_call_options",
+      "mode": "R"
+    },
+    {
+      "name": "crm_crm_call_prompts",
+      "mode": "R"
+    },
+    {
+      "name": "crm_start_crm_ai_call",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Start an AI call to this lead using the intro prompt.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-048.en.1080p.mp4",
+    "CRM-048.en.720p.mp4",
+    "CRM-048.en.480p.mp4",
+    "CRM-048.en.360p.mp4",
+    "CRM-048.en.srt",
+    "CRM-048.en.vtt",
+    "CRM-048.en.transcript.txt",
+    "CRM-048.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-048.en.1080p.mp4",
+      "bytes": 15473068
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-048.en.720p.mp4",
+      "bytes": 6992689
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-048.en.480p.mp4",
+      "bytes": 3811088
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-048.en.360p.mp4",
+      "bytes": 2424320
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 12
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "needs_decision: Start AI call was not pressed: it puts an AI voice on a real venue phone. Record a live AI call on a test number if it must be shown."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T20:59:50.334Z",
+  "playlist_dir": "E-calling-and-communication"
+}

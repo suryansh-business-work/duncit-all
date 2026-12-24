@@ -330,6 +330,10 @@ export function isIsoCurrencyCode(value: string): boolean;
 export const CLOCK_TIME: RegExp;
 /** Time-of-day shape check. */
 export function isClockTime(value: string): boolean;
+/** A Slack channel to post to: its id (`C0123ABCD`) or its name with or without the `#`; letters, digits, `.`, `_`, `-`, 80 at most. */
+export const SLACK_CHANNEL: RegExp;
+/** Slack-channel shape check. Trim before calling it. */
+export function isSlackChannel(value: string): boolean;
 /** A Venue Smart table's name (`T1`, `Patio 2`): letters, digits, spaces, `-`, `_`; starts with a letter or digit. Trim first; cap 12 separately. */
 export const VENUE_TABLE_LABEL: RegExp;
 /** Table-name shape check. */

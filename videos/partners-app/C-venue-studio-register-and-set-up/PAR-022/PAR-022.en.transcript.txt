@@ -1,0 +1,22 @@
+Venue dashboard
+PAR-022 · EN
+
+[0:05] What it is
+The Venue Dashboard is the venue owner's home page: numbers and next actions for the venue picked at the top.
+
+[0:13] Why it exists
+Why? One look tells you what you earned, what is booked and what needs an answer, before you open any other page.
+
+[0:22] Who uses it
+Every venue owner, usually first thing in the day.
+
+[0:26] What you can do
+The tiles show earnings and booking counts. Quick actions jump to Venue Management, Workshop and Event Requests and the Calendar. Upcoming bookings lists confirmed slots with your payout, and See more opens the full list.
+Further down, Publish your venue shows your page link, QR and poster downloads, and Page tracking: views, visitors, top sources and top cities.
+Customise layout lets you drag and resize the widgets, or reset them. Download saves the dashboard as a picture to share.
+
+[1:03] Do it with MCP
+Ask: summarise my venue numbers. The assistant calls partner brand venue owner stats, which is filed under partner brand by module but reads venue numbers, and venues venue pods summary. Both only read. The layout itself has no tool.
+
+[1:24] Outro
+Thanks for watching.

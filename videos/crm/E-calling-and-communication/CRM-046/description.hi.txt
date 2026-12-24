@@ -1,0 +1,17 @@
+कॉल विंडो से कॉल शुरू करें
+
+लीड पर Call बटन एक floating call window खोलता है: carrier, आप कहाँ से बात करेंगे (यह browser या आपका फ़ोन), माइक और स्पीकर, लीड को दिखने वाला नंबर, और Recorded व Live transcript चिप। Start Call पर सिर्फ़ इशारा किया गया है; कोई कॉल नहीं लगाई गई।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:25 कौन इस्तेमाल करता है
+0:32 आप क्या कर सकते हैं
+1:26 MCP से कैसे करें
+1:46 समापन
+
+MCP tools: crm_crm_call_setup (सिर्फ़ पढ़ना), crm_call_venue_lead_contact (बदलाव), crm_start_crm_portal_call (बदलाव)
+सैंपल प्रॉम्प्ट: "Call the owner of this venue lead."
+
+#Duncit #CRM #calling #callwindow #Vobiz #browsercalling #MCP

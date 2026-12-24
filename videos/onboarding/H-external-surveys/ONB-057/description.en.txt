@@ -1,0 +1,17 @@
+Builder: survey settings and thank-you page
+
+The left column of the survey builder holds the survey settings: the title, description, who it is for, how people take it, a cover image, a progress bar, a close date and a response limit. Below them is the thank-you screen.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:21 Why it exists
+0:28 What it is used for
+0:30 What you can do
+1:00 Do it with MCP
+1:16 Outro
+
+MCP tools: onboarding_create_external_survey (writes), onboarding_update_external_survey (writes)
+Sample prompt: "Create a draft external survey 'Host feedback' for audience Host, authenticated mode, closing on 2027-02-01."
+
+#Duncit #Onboarding #externalsurveys #builder #settings #thankyoupage

@@ -1,0 +1,167 @@
+{
+  "id": "PAR-016",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "B",
+    "name": "Shared: account, wallet, gigs and help"
+  },
+  "order": 7,
+  "language": "en",
+  "summary": "The Help pages of the Partners console: FAQs with search and topic chips, and Policies with every partner policy in one list.",
+  "covers": [
+    {
+      "topic": "What the Help pages are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: answers without waiting",
+      "start": 15.6,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: any partner",
+      "start": 24.3,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "Search, topic chips and answers",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "Policies list and reading a policy",
+      "start": 38.9,
+      "time": "0:38",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_public_partner_faqs, legal_public_policies, legal_policy_by_slug",
+      "start": 50.6,
+      "time": "0:50",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 72.3,
+  "title": "Help: FAQs and Policies",
+  "description": "The Help pages of the Partners console: FAQs with search and topic chips, and Policies with every partner policy in one list.",
+  "labels": [
+    "Partners App",
+    "help",
+    "FAQs",
+    "policies"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.31,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 24,
+      "time": "0:24",
+      "title": "Who uses it"
+    },
+    {
+      "start": 27.98,
+      "time": "0:27",
+      "title": "What you can do"
+    },
+    {
+      "start": 50.3,
+      "time": "0:50",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 67.39,
+      "time": "1:07",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_public_partner_faqs",
+      "mode": "R"
+    },
+    {
+      "name": "legal_public_policies",
+      "mode": "R"
+    },
+    {
+      "name": "legal_policy_by_slug",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "What is the refund and cancellation policy for partners?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-016.en.1080p.mp4",
+    "PAR-016.en.720p.mp4",
+    "PAR-016.en.480p.mp4",
+    "PAR-016.en.360p.mp4",
+    "PAR-016.en.srt",
+    "PAR-016.en.vtt",
+    "PAR-016.en.transcript.txt",
+    "PAR-016.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-016.en.1080p.mp4",
+      "bytes": 10010602
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-016.en.720p.mp4",
+      "bytes": 4579540
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-016.en.480p.mp4",
+      "bytes": 2529451
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-016.en.360p.mp4",
+      "bytes": 1629052
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T18:57:07.573Z",
+  "playlist_dir": "B-shared-account-wallet-gigs-and-help"
+}

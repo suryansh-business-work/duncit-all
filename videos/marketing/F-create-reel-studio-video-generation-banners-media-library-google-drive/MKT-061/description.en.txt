@@ -1,0 +1,17 @@
+Edit on the timeline: scenes, trim, split, motion, transitions
+
+Reel Studio › the timeline: the player, the scenes, text, overlays and music tracks, selecting a scene to set its length, start, speed, volume, fit, motion and transition, and the split, duplicate, move, delete, undo and redo buttons.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:19 Who uses it
+0:21 What you can do
+0:55 Do it with MCP
+1:12 Outro
+
+MCP tools: marketing_reel_project (read-only), marketing_save_reel_spec (writes)
+Sample prompt: "Show the scenes of the Diwali teaser with their lengths."
+
+#Duncit #Marketing #reelstudio #timeline #scenes #trim

@@ -1,0 +1,21 @@
+Onboarding questions table
+ONB-084 · EN
+
+[0:05] What it is
+Onboarding Questions is the table of what venues, hosts, club admins, brands and freelancers ask before they join, and what Duncit answers.
+
+[0:15] Why it exists
+Staff and the Ask bot answer applicants the same way every time, so nobody improvises on a call.
+
+[0:23] What it is used for
+Onboarding managers and the support team.
+
+[0:26] What you can do
+Each row has the question with its answer and tags, the audience chip, the sort order, and a status of Active or Hidden. Only Active entries are used by the bot. Filters sit on every column.
+Search looks inside questions, answers and tags, which is handy during a call. Type a word and the table narrows at once. The row actions let you edit or delete an entry.
+
+[0:56] Do it with MCP
+Ask for the questions about police verification. The assistant searches with onboarding onboarding questions table, which only reads. Nothing in the table changes.
+
+[1:10] Outro
+Thanks for watching.

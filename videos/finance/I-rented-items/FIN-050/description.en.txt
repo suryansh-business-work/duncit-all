@@ -1,0 +1,17 @@
+Rental Settings
+
+Rental Settings holds the rules every rented item runs under: whether rentals are on, the terms guests agree to, Duncit’s commission on rent, what is refunded when a guest leaves the pod, whether deposits are refundable, when renting closes and when deposits are released. A change applies to the next rental that closes. Nothing was saved.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:30 Who uses it
+0:36 What you can do
+1:43 Do it with MCP
+1:59 Outro
+
+MCP tools: venues_rental_settings (read-only), venues_update_rental_settings (writes)
+Sample prompt: "What are the rental settings right now (commission, cutoff hours, deposit days)?"
+
+#Duncit #Finance #rentalsettings #commission #deposit #rules #MCP

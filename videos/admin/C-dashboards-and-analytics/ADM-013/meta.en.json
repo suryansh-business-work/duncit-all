@@ -1,0 +1,162 @@
+{
+  "id": "ADM-013",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Dashboards and analytics"
+  },
+  "order": 4,
+  "language": "en",
+  "summary": "A live board of sign-ups, active members and store downloads. You see the Live chip and the last synced time, the Country, State, City, Platform and Time range filters, the KPI tiles, and the Refresh button.",
+  "covers": [
+    {
+      "topic": "A live board with a synced time",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: watch a launch land",
+      "start": 17,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it on launch days",
+      "start": 25.2,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "Live chip and KPI tiles",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "Filters, time range and refresh",
+      "start": 48.6,
+      "time": "0:48",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: analytics_live_users_dashboard",
+      "start": 72.1,
+      "time": "1:12",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 96.27,
+  "title": "Real-Time Dashboard: live board and filters",
+  "description": "A live board of sign-ups, active members and store downloads. You see the Live chip and the last synced time, the Country, State, City, Platform and Time range filters, the KPI tiles, and the Refresh button.",
+  "labels": [
+    "Admin",
+    "Real-Time Dashboard",
+    "live",
+    "filters",
+    "analytics"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 16.73,
+      "time": "0:16",
+      "title": "Why it exists"
+    },
+    {
+      "start": 24.88,
+      "time": "0:24",
+      "title": "Who uses it"
+    },
+    {
+      "start": 28.93,
+      "time": "0:28",
+      "title": "What you can do"
+    },
+    {
+      "start": 71.81,
+      "time": "1:11",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 91.37,
+      "time": "1:31",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "analytics_live_users_dashboard",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "How many members signed up today in Lucknow, split by Android, iOS and mWeb, and how many are active now?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-013.en.1080p.mp4",
+    "ADM-013.en.720p.mp4",
+    "ADM-013.en.480p.mp4",
+    "ADM-013.en.360p.mp4",
+    "ADM-013.en.srt",
+    "ADM-013.en.vtt",
+    "ADM-013.en.transcript.txt",
+    "ADM-013.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-013.en.1080p.mp4",
+      "bytes": 13471944
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-013.en.720p.mp4",
+      "bytes": 6334117
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-013.en.480p.mp4",
+      "bytes": 3542292
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-013.en.360p.mp4",
+      "bytes": 2280503
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T22:22:35.850Z",
+  "playlist_dir": "C-dashboards-and-analytics",
+  "needs_decision": "Filters are changed on the screen only and put back: nothing is saved. The Real-Time board says 121 total registered while the main Dashboard tile and All Users say 141: logged as a bug for the owner to look at (see BUGS.md)."
+}

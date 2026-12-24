@@ -1,0 +1,169 @@
+{
+  "id": "ADM-012",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "डैशबोर्ड और एनालिटिक्स"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "Period bar के नीचे के widgets: Set a goal flag वाले KPI tiles, trend charts, city, age, gender और language के breakdowns, और search box वाली members की ranking table। Goal dialog खोला और बिना सेव किए बंद किया जाता है।",
+  "covers": [
+    {
+      "topic": "KPI tiles, charts and ranking",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: what moved, then who",
+      "start": 15.8,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who follows targets",
+      "start": 23.6,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Set a goal on a KPI tile",
+      "start": 30.2,
+      "time": "0:30",
+      "seg": "s04"
+    },
+    {
+      "topic": "Trend charts and breakdowns",
+      "start": 47.2,
+      "time": "0:47",
+      "seg": "s05"
+    },
+    {
+      "topic": "Search the ranking table",
+      "start": 65.8,
+      "time": "1:05",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: analytics_entity_analytics",
+      "start": 80.2,
+      "time": "1:20",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 108,
+  "title": "Users Dashboard: KPI टारगेट, चार्ट और लीडरबोर्ड",
+  "description": "Period bar के नीचे के widgets: Set a goal flag वाले KPI tiles, trend charts, city, age, gender और language के breakdowns, और search box वाली members की ranking table। Goal dialog खोला और बिना सेव किए बंद किया जाता है।",
+  "labels": [
+    "Admin",
+    "Users Dashboard",
+    "KPI",
+    "targets",
+    "charts",
+    "leaderboard"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.52,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 23.31,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 29.93,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 79.94,
+      "time": "1:19",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 103.1,
+      "time": "1:43",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "analytics_entity_analytics",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Which KPIs on the users dashboard are below target this month?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-012.hi.1080p.mp4",
+    "ADM-012.hi.720p.mp4",
+    "ADM-012.hi.480p.mp4",
+    "ADM-012.hi.360p.mp4",
+    "ADM-012.hi.srt",
+    "ADM-012.hi.vtt",
+    "ADM-012.hi.transcript.txt",
+    "ADM-012.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-012.hi.1080p.mp4",
+      "bytes": 15081107
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-012.hi.720p.mp4",
+      "bytes": 7128413
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-012.hi.480p.mp4",
+      "bytes": 3982797
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-012.hi.360p.mp4",
+      "bytes": 2557178
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T20:08:41.439Z",
+  "playlist_dir": "C-dashboards-and-analytics",
+  "needs_decision": "Set a goal is opened and closed with Escape, never saved: a real KPI target would change what the whole team sees. No MCP tool for saving a KPI target was found in the Admin sources; the read tool analytics_entity_analytics is not served on the Admin connector (see ADM-011)."
+}

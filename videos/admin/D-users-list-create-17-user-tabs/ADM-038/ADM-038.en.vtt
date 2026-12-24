@@ -1,0 +1,78 @@
+WEBVTT
+
+1
+00:00:05.843 --> 00:00:10.473
+The Shop Orders tab lists the pod shop
+product orders this person placed,
+
+2
+00:00:10.493 --> 00:00:13.193
+for example a t-shirt bought with a pod.
+
+3
+00:00:13.987 --> 00:00:14.887
+Why?
+
+4
+00:00:15.362 --> 00:00:19.675
+It answers order, delivery and refund
+questions in one place.
+
+5
+00:00:20.475 --> 00:00:22.037
+Support uses it.
+
+6
+00:00:22.756 --> 00:00:27.036
+Each row shows when it was placed,
+the order number, the items,
+
+7
+00:00:27.056 --> 00:00:31.124
+the total, and the status,
+for example awaiting shipment or
+
+8
+00:00:31.144 --> 00:00:32.044
+cancelled.
+
+9
+00:00:32.815 --> 00:00:36.882
+The last columns show when it was
+delivered, the refund and its state,
+
+10
+00:00:36.902 --> 00:00:38.428
+and the cancel reason.
+
+11
+00:00:39.103 --> 00:00:42.165
+Search by order number to jump to one
+order.
+
+12
+00:00:42.840 --> 00:00:47.153
+These are pod shop orders,
+not store orders from ecomm.duncit.com.
+
+13
+00:00:49.145 --> 00:00:50.408
+Do it with MCP.
+
+14
+00:00:50.620 --> 00:00:54.295
+Ask for a person shop orders and their
+delivery status.
+
+15
+00:00:54.957 --> 00:00:59.058
+The assistant calls partner brand user
+product orders table.
+
+16
+00:00:59.732 --> 00:01:01.033
+It only reads.
+
+17
+00:01:02.845 --> 00:01:04.283
+Thanks for watching.

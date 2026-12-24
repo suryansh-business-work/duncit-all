@@ -1,0 +1,17 @@
+कैंडिडेट अप्रूव या रिजेक्ट करें
+
+रिव्यू क्यू में कैंडिडेट टिक कीजिए, फिर Add to CRM या Reject। सिर्फ़ qualified और बिना डुप्लीकेट वाले कैंडिडेट जुड़ते हैं, जब तक आप Add even if not qualified न टिक करें; डुप्लीकेट कभी नहीं जुड़ते। Reject में कारण वैकल्पिक है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:18 कौन इस्तेमाल करता है
+0:22 आप क्या कर सकते हैं
+1:01 MCP से कैसे करें
+1:15 समापन
+
+MCP tools: add_qualified_leads (बदलाव), crm_reject_crm_lead_candidates (बदलाव)
+सैंपल प्रॉम्प्ट: "Approve the qualified non-duplicate candidates."
+
+#Duncit #CRM #LeadResearch #approve #reject #duplicates #MCP

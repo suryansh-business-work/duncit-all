@@ -1,0 +1,17 @@
+Reel Studio Chat: describe the reel to the AI editor
+
+Reel Studio › Chat: say what to change and the reel updates when the editor replies; pick the AI provider, model and effort; saved prompts; every applied change can be restored from the chat or History.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:24 Who uses it
+0:28 What you can do
+1:03 Do it with MCP
+1:23 Outro
+
+MCP tools: marketing_send_reel_message (writes), marketing_restore_reel_version (writes)
+Sample prompt: "Make the first scene shorter."
+
+#Duncit #Marketing #reelstudio #chat #aieditor #versions

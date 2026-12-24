@@ -1,0 +1,21 @@
+The chat list: search, tabs, filters, new message and mark all read
+MKT-040 · EN
+
+[0:05] What it is
+Each network has its own inbox. On the left is the chat list, newest first.
+
+[0:12] Why it exists
+Why? To find the right chat fast. Each row carries a chat score, such as Hot lead or Spam, and a lead tag when the chat is linked to a lead.
+
+[0:24] Who uses it
+Everyone who answers messages works from here every day.
+
+[0:29] What you can do
+Search by person or message. The tabs show All chats, Unread ones, chats assigned to you under Mine, and Flagged chats the AI or a hand-over sent to a person.
+New message writes to someone from an account. Meta lets an account message only people who wrote to it first, inside the messaging window, so the To field takes their ID or username. In the sidebar, the three-dot menu has Show unread and Mark all as read. We close the dialog without sending.
+
+[1:06] Do it with MCP
+With MCP, ask: list my unread Instagram chats, newest first. The assistant reads marketing_social_conversations_table and marketing_social_dm_summary. marketing_mark_social_conversations_read marks them read, and marketing_send_new_social_message reaches a real person, so it asks you to confirm.
+
+[1:30] Outro
+Next, Working a chat: thread and composer basics. Thanks for watching.

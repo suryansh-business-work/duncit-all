@@ -1,0 +1,21 @@
+Leaves और holidays
+PAR-030 · HI
+
+[0:05] यह क्या है
+Leaves and Holidays उन तारीखों की list है जब आपका venue बंद रहता है।
+
+[0:10] यह क्यों है
+क्यों? बंद दिन कभी book नहीं हो सकता, इसलिए कोई host बंद दरवाज़े पर pod plan नहीं करता।
+
+[0:19] कौन इस्तेमाल करता है
+त्योहार, मरम्मत या छुट्टी की planning करने वाले owners।
+
+[0:23] आप क्या कर सकते हैं
+Picker में तारीख चुनिए और Add date दबाइए। यह नीचे list में जुड़ जाती है। Plan बदले तो हर saved date के पास remove button है।
+Save leaves & holidays list रखता है। इसके लिए venue की details पहले save होनी चाहिए। बंद दिन Calendar पर भी अपने रंग में दिखते हैं।
+
+[0:46] MCP से कैसे करें
+पूछिए: 26 January को holiday mark करो। Assistant venues update venue settings चलाता है, एक write जिसे reason चाहिए।
+
+[0:57] समापन
+देखने के लिए धन्यवाद।

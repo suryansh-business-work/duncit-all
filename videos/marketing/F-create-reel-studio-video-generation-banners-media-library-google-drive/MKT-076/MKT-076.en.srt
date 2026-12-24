@@ -1,0 +1,97 @@
+1
+00:00:05,850 --> 00:00:10,843
+Google Drive brings your Drive into the
+portal: browse, search and share the files
+
+2
+00:00:10,863 --> 00:00:13,813
+your reels and Media Library are made
+from.
+
+3
+00:00:14,611 --> 00:00:15,511
+Why?
+
+4
+00:00:15,986 --> 00:00:21,274
+Raw footage already lives on Drive,
+so there is no download and upload again.
+
+5
+00:00:22,071 --> 00:00:25,884
+Managers and editors read it;
+sharing is for managers.
+
+6
+00:00:26,679 --> 00:00:30,292
+The note on top says which account Drive
+is read as.
+
+7
+00:00:30,954 --> 00:00:35,521
+Here it is the service account,
+which sees only what is shared with it;
+
+8
+00:00:35,542 --> 00:00:38,492
+connect a Google account to reach a whole
+Drive.
+
+9
+00:00:39,282 --> 00:00:42,120
+Look in picks My Drive or a shared drive.
+
+10
+00:00:42,782 --> 00:00:48,312
+Search by name, and filter by kind:
+video, picture, sound, PDF,
+
+11
+00:00:48,332 --> 00:00:50,032
+document or folder.
+
+12
+00:00:52,528 --> 00:00:55,966
+The table lists name, kind,
+size and owner.
+
+13
+00:00:56,666 --> 00:01:00,921
+Each file can be downloaded,
+shared with someone, or imported into the
+
+14
+00:01:00,941 --> 00:01:02,253
+Media Library.
+
+15
+00:01:02,941 --> 00:01:06,916
+Nothing is shared with this account yet,
+so the table is empty.
+
+16
+00:01:07,718 --> 00:01:12,143
+With MCP, ask: find the Diwali videos in
+our Drive.
+
+17
+00:01:12,806 --> 00:01:15,543
+marketing_google_drive_search reads it.
+
+18
+00:01:16,143 --> 00:01:20,736
+Sharing a file asks you to confirm,
+and import puts files into the Media
+
+19
+00:01:20,756 --> 00:01:21,693
+Library.
+
+20
+00:01:23,510 --> 00:01:28,748
+Next, Google Drive accounts:
+connect, default, service account.
+
+21
+00:01:29,423 --> 00:01:30,860
+Thanks for watching.

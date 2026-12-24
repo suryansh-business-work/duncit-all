@@ -1,0 +1,21 @@
+DM Automation 1: the AI auto-reply switches and caps
+MKT-055 · EN
+
+[0:05] What it is
+DM Automation sets how the AI answers chats by itself, and what is kept tidy without anyone pressing a button.
+
+[0:14] Why it exists
+Why? Chats get answers around the clock, inside fixed limits. Some rules cannot be switched off: the AI knows only public pods, FAQs and your notes, and messages that try to change its rules are never answered.
+
+[0:31] Who uses it
+Managers edit it; everyone else can read it.
+
+[0:36] What you can do
+AI auto-reply allowed is the master switch: off stops the AI in every chat at once. Auto-reply in every chat turns it on everywhere, except chats someone switched off. Answer new chats covers chats that start from now on. Ask before sending makes each answer wait in Approvals.
+Wait before answering lets several messages in a row get one answer. Answers per chat in twenty-four hours hands the chat to a person past the cap, and answers per account caps every chat of one account together. We do not save here.
+
+[1:16] Do it with MCP
+With MCP, ask: show the DM automation switches and caps. The assistant reads marketing_social_dm_automation. marketing_update_social_dm_automation replaces every setting, so the assistant must read first, resend all of them, and ask you to confirm.
+
+[1:38] Outro
+Next, DM Automation 2: hours, voice and knowledge, hand-over, chat care. Thanks for watching.

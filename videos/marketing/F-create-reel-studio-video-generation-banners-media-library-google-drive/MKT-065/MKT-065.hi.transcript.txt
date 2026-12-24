@@ -1,0 +1,22 @@
+Reel export करें और social पर post करें
+MKT-065 · HI
+
+[0:05] यह क्या है
+Export reel को एक MP4 file में बदलता है।
+
+[0:09] यह क्यों है
+क्यों? Render के दो तरीके हैं: आपके browser में, या cloud में जब आप tab बंद कर दें।
+
+[0:17] कौन इस्तेमाल करता है
+यह publishing से पहले का step है।
+
+[0:20] आप क्या कर सकते हैं
+Export MP4 options खोलता है। Defaults ऐसा MP4 बनाते हैं जो हर network लेता है; file type, codec, quality, resolution, reel का हिस्सा, या बिना sound, सिर्फ़ ज़रूरत हो तब बदलें।
+Exports में cloud renders हैं। Render in the cloud कुछ मिनट लेता है और आप tab बंद कर सकते हैं। हर Ready file पर Download, Copy link, Open और Delete है।
+Publish करने के लिए, checks pass होने के बाद exported MP4 को Publishing के post composer में attach करें।
+
+[0:57] MCP से कैसे करें
+MCP से कहिए: इस reel को cloud में render करो और MP4 link दो। marketing_request_reel_export इसे शुरू करता है और READY होने तक marketing_reel_export पढ़ा जाता है। Browser export का कोई tool नहीं। Export delete करने पर confirm माँगा जाता है।
+
+[1:18] समापन
+अगले वीडियो में Video Generation: list, guide और नया video। धन्यवाद।

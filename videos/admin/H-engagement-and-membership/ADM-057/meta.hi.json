@@ -1,0 +1,179 @@
+{
+  "id": "ADM-057",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "एंगेजमेंट और मेंबरशिप"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "वे badges जो members कमा सकते हैं। आप card grid, New badge dialog (title, image, condition और threshold के साथ, एक example भरकर cancel किया), और हर card पर Edit तथा Delete icons देखेंगे।",
+  "covers": [
+    {
+      "topic": "The badge grid",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: rewards that bring members back",
+      "start": 16,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 21.5,
+      "time": "0:21",
+      "seg": "s03"
+    },
+    {
+      "topic": "Cards, conditions and thresholds",
+      "start": 24.8,
+      "time": "0:24",
+      "seg": "s04"
+    },
+    {
+      "topic": "New badge dialog, cancelled",
+      "start": 43.6,
+      "time": "0:43",
+      "seg": "s05"
+    },
+    {
+      "topic": "Edit and delete",
+      "start": 67,
+      "time": "1:07",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: engagement_badges, engagement_create_badge, engagement_update_badge, engagement_delete_badge",
+      "start": 78.8,
+      "time": "1:18",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 104.87,
+  "title": "Badges: बनाएँ, एडिट और डिलीट करें",
+  "description": "वे badges जो members कमा सकते हैं। आप card grid, New badge dialog (title, image, condition और threshold के साथ, एक example भरकर cancel किया), और हर card पर Edit तथा Delete icons देखेंगे।",
+  "labels": [
+    "Admin",
+    "badges",
+    "engagement",
+    "rewards"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.74,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 21.18,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 24.53,
+      "time": "0:24",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 78.48,
+      "time": "1:18",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 99.96,
+      "time": "1:39",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "engagement_badges",
+      "mode": "R"
+    },
+    {
+      "name": "engagement_create_badge",
+      "mode": "W"
+    },
+    {
+      "name": "engagement_update_badge",
+      "mode": "W"
+    },
+    {
+      "name": "engagement_delete_badge",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Create a badge 'Early Explorer' awarded after joining 3 pods.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ADM-057.hi.1080p.mp4",
+    "ADM-057.hi.720p.mp4",
+    "ADM-057.hi.480p.mp4",
+    "ADM-057.hi.360p.mp4",
+    "ADM-057.hi.srt",
+    "ADM-057.hi.vtt",
+    "ADM-057.hi.transcript.txt",
+    "ADM-057.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-057.hi.1080p.mp4",
+      "bytes": 12659199
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-057.hi.720p.mp4",
+      "bytes": 6035340
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-057.hi.480p.mp4",
+      "bytes": 3410987
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-057.hi.360p.mp4",
+      "bytes": 2225693
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T06:37:12.099Z",
+  "playlist_dir": "H-engagement-and-membership",
+  "needs_decision": "The New badge dialog is filled with an example and cancelled, so no badge is created. Edit and Delete are pointed at, never pressed, because members already hold these badges."
+}

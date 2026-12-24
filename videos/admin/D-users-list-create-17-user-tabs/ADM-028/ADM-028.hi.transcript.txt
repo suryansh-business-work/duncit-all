@@ -1,0 +1,21 @@
+Interests और Badges टैब
+ADM-028 · HI
+
+[0:05] यह क्या है
+Interests tab दिखाता है कि व्यक्ति को क्या पसंद है, और Badges tab दिखाता है कि उसने कौन से badges कमाए।
+
+[0:13] यह क्यों है
+क्यों? ये समझाते हैं कि app क्या सुझाता है, और व्यक्ति को कौन से rewards मिले।
+
+[0:21] कौन इस्तेमाल करता है
+Support और engagement teams इन्हें देखती हैं।
+
+[0:25] आप क्या कर सकते हैं
+Interests tab तीन levels पर chips दिखाता है: Super category, Category और Subcategory। एक व्यक्ति कई को follow कर सकता है।
+Badges tab व्यक्ति को मिले badges का grid दिखाता है। हर badge का एक नाम और एक image है, और खाली grid का मतलब है कि अभी कोई नहीं मिला।
+
+[0:46] MCP से कैसे करें
+MCP से करें। पूछिए कि किसी व्यक्ति ने कौन से badges कब कमाए। असिस्टेंट व्यक्ति के लिए users user और badges के लिए engagement user badges चलाता है। दोनों सिर्फ़ पढ़ते हैं।
+
+[1:02] समापन
+देखने के लिए धन्यवाद।

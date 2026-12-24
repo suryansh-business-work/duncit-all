@@ -1,0 +1,63 @@
+{
+  "id": "CRM-057",
+  "lang": "hi",
+  "duration": 96.16,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.64,
+      "text": "Quality Score टैब के दाईं ओर तीन बटन हैं जो स्कोर ताज़ा करते हैं, हल्के से भारी तक: Recalculate, Reverify और Deep verification।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.3,
+      "end": 24.7,
+      "text": "सबूत बदलते रहते हैं। स्कोर ताज़ा सबूत के हिसाब से होना चाहिए, पिछले महीने के नहीं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.35,
+      "end": 30.12,
+      "text": "डेटा owner, जो pitch से पहले किसी ज़रूरी लीड को ताज़ा करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.78,
+      "end": 45.26,
+      "text": "Recalculate लीड को published model और पहले से रखे सबूत से फिर से स्कोर करता है। यह तेज़ है और कोई बाहरी service नहीं बुलाता। Scored का समय बदल जाता है; स्कोर 83 ही रहता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.91,
+      "end": 56.05,
+      "text": "Reverify भी यही करता है और साथ में Instagram, Google Maps और website checks फिर से चलाता है, जिससे items Verified या Not met हो सकते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 56.71,
+      "end": 70.35,
+      "text": "Deep verification लीड का Instagram ज़्यादा posts के साथ फिर से पढ़ता है और जो दिखे उसे findings में रखता है। यह Instagram API quota खर्च करता है, इसलिए इसे ज़रूरी लीड पर ही चलाइए।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 71.01,
+      "end": 87.78,
+      "text": "MCP में पूछिए: इस लीड को re-verify करो और नया स्कोर बताओ। calculate_lead_quality_score एक लीड को published model से दोबारा स्कोर करता है, और crm_recalculate_crm_lead_quality बाहरी checks भी फिर से चला सकता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 89.44,
+      "end": 95.26,
+      "text": "अगले वीडियो में सहेजने से पहले स्कोर बदलाव का प्रीव्यू। धन्यवाद।"
+    }
+  ]
+}

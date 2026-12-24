@@ -1,0 +1,22 @@
+इस computer के models: recommended, installed, licence
+MKT-068 · HI
+
+[0:05] यह क्या है
+Models for this computer में video models हैं, आपका graphics card क्या चला सकता है, और क्या पहले से installed है।
+
+[0:14] यह क्यों है
+क्यों? सही model आपकी graphics memory पर निर्भर है। Card के लिए बहुत बड़ा model fail होता है या बहुत धीरे चलता है।
+
+[0:24] कौन इस्तेमाल करता है
+पहली बार इसे देखें, और नया card लगाने के बाद फिर।
+
+[0:29] आप क्या कर सकते हैं
+Wan 2.2 TI2V 5B पर Recommended और Installed लिखा है। Wan 2.1 T2V 1.3B भी installed है: 8 GB cards के लिए सुरक्षित choice। हर row में download size और clip length दिखती है।
+Post करने से पहले licence पढ़ें: Apache 2.0 commercial use allow करता है, LTX-Video का अपना licence है। जो model installed नहीं है उसकी हर file, उसका ComfyUI folder और Download button दिखता है।
+MiniMax H3 sound के साथ video बनाता है, पर manager के चालू करने तक यह Switched off है: इसका licence सीमित करता है कि post कहाँ दिख सकती है, और यह 16 GB card भर देता है।
+
+[1:16] MCP से कैसे करें
+MCP से पूछिए: इस computer को कौन सा video model इस्तेमाल करना चाहिए? यह marketing_video_gen_setup पढ़ता है। Computer measure करना और model बदलना writes हैं, और दोनों confirm माँगते हैं।
+
+[1:33] समापन
+अगले वीडियो में Deep Think: strategy, scenes, caption, CTA। धन्यवाद।

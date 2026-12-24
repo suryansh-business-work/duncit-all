@@ -11,7 +11,7 @@ Finance manager किसी approved payroll रन को रिलीज़ �
 1:14 MCP से कैसे करें
 1:29 समापन
 
-MCP tools: finance_payroll_runs (सिर्फ़ पढ़ना), finance_release_payroll (बदलाव)
-सैंपल प्रॉम्प्ट: "Release the payroll run for <month>. Show me the totals and wait for my yes."
+MCP tools: hr_hr_payroll_runs_table (सिर्फ़ पढ़ना), finance_release_hr_payroll_run (बदलाव)
+सैंपल प्रॉम्प्ट: "Release the payroll run for <month>, paid on <date>. Show me the totals and wait for my yes."
 
 #Duncit #Finance #payroll #release #sendback #payheld #MCP

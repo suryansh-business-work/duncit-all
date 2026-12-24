@@ -1,0 +1,49 @@
+{
+  "id": "FIN-030",
+  "lang": "en",
+  "duration": 109.34,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.93,
+      "text": "This is the Cancel and Refunds dashboard. It shows every cancelled pod: who cancelled it, why, and where the money went."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.59,
+      "end": 27.39,
+      "text": "Why does it exist? A cancelled pod touches attendees, the host and the venue. Finance needs one place that shows the count, the cause, and the refunds."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.05,
+      "end": 34.95,
+      "text": "Finance managers and analysts look at it, and so do support staff who answer cancelled pod questions."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 35.61,
+      "end": 85.81,
+      "text": "Five cards sit at the top. Total pod cancels, then how many were cancelled by hosts, by venues and by club admins. And Total refund amount, the money returned to attendees. Below is the table. Pod is the title. Cancelled by says who ended it, the host, the venue, a club admin, or the system itself, which happens when a pod does not get enough paid guests by the booking cutoff. Reason is the text they gave. Attendees says how many people were booked, and Attendee refunds says how many were refunded. The last two columns show the venue, and the money tied to the venue booking. You can download the page or customise the layout, as on the other dashboards."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 86.47,
+      "end": 101.56,
+      "text": "The MCP way: ask Claude how many pods were cancelled this month and how many attendee refunds are still unrefunded. It uses finance_pod_cancellation_stats and finance_pod_cancellations, both read only."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 103.24,
+      "end": 108.44,
+      "text": "Next, Venue cancel and host cancel. Thanks for watching."
+    }
+  ]
+}

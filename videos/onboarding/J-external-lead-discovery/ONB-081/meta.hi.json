@@ -1,0 +1,164 @@
+{
+  "id": "ONB-081",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "J",
+    "name": "एक्सटर्नल लीड डिस्कवरी"
+  },
+  "order": 8,
+  "language": "hi",
+  "summary": "Compatibility weights drawer में छह weights हैं: category and interests, distance, past events, price and budget, capacity, और contact and booking। इनका जोड़ सौ होना चाहिए।",
+  "covers": [
+    {
+      "topic": "The weights drawer",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: the team decides what matters",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 27.9,
+      "time": "0:27",
+      "seg": "s03"
+    },
+    {
+      "topic": "The six weights",
+      "start": 31.7,
+      "time": "0:31",
+      "seg": "s04"
+    },
+    {
+      "topic": "The total must be one hundred",
+      "start": 42.6,
+      "time": "0:42",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: onboarding_strategic_settings, onboarding_update_strategic_settings",
+      "start": 54.6,
+      "time": "0:54",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 74,
+  "title": "स्कोर वेट",
+  "description": "Compatibility weights drawer में छह weights हैं: category and interests, distance, past events, price and budget, capacity, और contact and booking। इनका जोड़ सौ होना चाहिए।",
+  "labels": [
+    "Onboarding",
+    "External Lead Discovery",
+    "weights",
+    "compatibility"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 19.12,
+      "time": "0:19",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 27.61,
+      "time": "0:27",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 31.44,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 54.32,
+      "time": "0:54",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 69.08,
+      "time": "1:09",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_strategic_settings",
+      "mode": "R"
+    },
+    {
+      "name": "onboarding_update_strategic_settings",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show the six compatibility weights and raise proximity to 30 while lowering pricing so the total stays 100.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ONB-081.hi.1080p.mp4",
+    "ONB-081.hi.720p.mp4",
+    "ONB-081.hi.480p.mp4",
+    "ONB-081.hi.360p.mp4",
+    "ONB-081.hi.srt",
+    "ONB-081.hi.vtt",
+    "ONB-081.hi.transcript.txt",
+    "ONB-081.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-081.hi.1080p.mp4",
+      "bytes": 9188618
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-081.hi.720p.mp4",
+      "bytes": 4274266
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-081.hi.480p.mp4",
+      "bytes": 2412754
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-081.hi.360p.mp4",
+      "bytes": 1580733
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T22:16:18.288Z",
+  "playlist_dir": "J-external-lead-discovery",
+  "needs_decision": "Save weights was not pressed: new weights change every compatibility score afterwards."
+}

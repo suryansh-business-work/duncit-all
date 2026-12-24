@@ -1,0 +1,49 @@
+{
+  "id": "FIN-057",
+  "lang": "en",
+  "duration": 102.24,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.76,
+      "text": "This is Employee Expenses. It lists the claims that employees paid out of their own pocket, and asks finance for a decision. An approved claim is money Duncit owes the person."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.42,
+      "end": 27.96,
+      "text": "Why does it exist? Before Duncit pays a colleague back, a second person checks the amount, the bill and the reason."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.62,
+      "end": 33.58,
+      "text": "Finance managers decide. Analysts can read the claims."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.25,
+      "end": 74.22,
+      "text": "The four cards show the amount Awaiting your decision, Approved, Rejected, and Claimed all time across how many employees. The tabs are Awaiting review, which opens first, Approved, Rejected and All claims. The columns are the Employee, the Status, what it was Spent on, the Amount, the Bill, and the Spend date. Click a claim, and a review dialog opens with its details and the bill. Approve and Reject appear only for a pending claim, and a note is required to reject, so the employee knows why. Today there are no claims, and the screen says so."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 74.88,
+      "end": 93.17,
+      "text": "The MCP way: ask Claude to list pending claims over five thousand rupees, and to approve none until you say so. It reads with employee_employee_expenses_table and the summary tool. The decision, employee_review_employee_expense, needs your yes."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 94.85,
+      "end": 101.34,
+      "text": "Next, Expense Settings: the options for every list. Thanks for watching."
+    }
+  ]
+}

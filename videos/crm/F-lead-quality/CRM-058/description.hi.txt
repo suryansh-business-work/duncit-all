@@ -1,0 +1,17 @@
+स्कोर बदलाव का प्रीव्यू
+
+Preview changes एक लीड की सूखी (dry) जाँच चलाता है और पहले और बाद का स्कोर, item दर item, दिखाता है, कुछ भी सहेजे बिना। Switches से बाहरी checks जोड़ सकते हैं या draft model से स्कोर कर सकते हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:20 कौन इस्तेमाल करता है
+0:25 आप क्या कर सकते हैं
+1:05 MCP से कैसे करें
+1:23 समापन
+
+MCP tools: preview_lead_quality_recalculation (सिर्फ़ पढ़ना), crm_preview_crm_lead_quality (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Preview the score of this lead if recalculated."
+
+#Duncit #CRM #leadquality #preview #dryrun #MCP

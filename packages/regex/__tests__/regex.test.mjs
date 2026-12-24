@@ -57,6 +57,8 @@ import {
   isIsoCurrencyCode,
   CLOCK_TIME,
   isClockTime,
+  SLACK_CHANNEL,
+  isSlackChannel,
   VENUE_TABLE_LABEL,
   isVenueTableLabel,
   HEX_COLOR,
@@ -981,6 +983,21 @@ describe('CLOCK_TIME', () => {
   it('refuses a time that does not exist, one digit short, seconds, am/pm and blanks', () => {
     for (const time of ['', '24:00', '29:00', '12:60', '6:00', '06:0', '06:00:00', '06:00 AM', ' 06:00', '0600']) {
       expect(isClockTime(time)).toBe(false);
+    }
+  });
+});
+
+describe('SLACK_CHANNEL', () => {
+  it('accepts a channel id and a name, with or without the hash', () => {
+    for (const channel of ['C0123ABCD', '#sales', 'sales-team', '#team.ops_2', 'a', 'a'.repeat(80)]) {
+      expect(isSlackChannel(channel)).toBe(true);
+      expect(SLACK_CHANNEL.test(channel)).toBe(true);
+    }
+  });
+
+  it('refuses a blank, spaces, a second hash, a leading dash, symbols and a name past 80 characters', () => {
+    for (const channel of ['', '#', 'two words', '##sales', '-sales', '#sales!', 'sales@team', '#sales\n', 'a'.repeat(81)]) {
+      expect(isSlackChannel(channel)).toBe(false);
     }
   });
 });

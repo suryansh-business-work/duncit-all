@@ -1,0 +1,56 @@
+{
+  "id": "ONB-007",
+  "lang": "en",
+  "duration": 76.99,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.22,
+      "text": "The lower half of the Dashboard has a card for Hosts by status, one for Venues, and one for brands when e-commerce is on, then the onboarding trend of the last six months, and an account summary."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.87,
+      "end": 24.83,
+      "text": "It shows how the pipeline is moving, and lets each manager arrange the screen the way they work."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.49,
+      "end": 28.43,
+      "text": "Managers who review progress each week."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.09,
+      "end": 43.88,
+      "text": "Each card splits Draft, Submitted, Approved and Rejected. Click a part, or the card, to open the list. The trend chart counts hosts, venues, brands and club admins by month of submission."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 44.53,
+      "end": 54.73,
+      "text": "The widgets can be dragged and resized, and the layout is yours alone. When e-commerce is switched off, the brand tile, card and trend line disappear."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 55.4,
+      "end": 70.72,
+      "text": "The assistant reads the same breakdown with hosts hosts table, venues venues table and partner brand ecomm brands table. They only read. The widget layout is a screen setting, and has no MCP tool."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 72.39,
+      "end": 73.97,
+      "text": "Thanks for watching."
+    }
+  ]
+}

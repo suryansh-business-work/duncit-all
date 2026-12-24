@@ -61,9 +61,10 @@ describe('learningKeyHandler', () => {
 describe('useLearningVideo before its <video> is on the page', () => {
   it('does nothing, and keeps nothing, for a control pressed before the element exists', () => {
     const onPlay = vi.fn();
-    const { result, rerender } = renderHook(({ rate }) => useLearningVideo({ rate, onPlay, onTime: vi.fn(), onEnded: vi.fn() }), {
-      initialProps: { rate: 1 },
-    });
+    const { result, rerender } = renderHook(
+      ({ rate }) => useLearningVideo({ rate, preservePitch: true, volume: 1, muted: false, onPlay, onTime: vi.fn(), onEnded: vi.fn() }),
+      { initialProps: { rate: 1 } },
+    );
 
     act(() => {
       result.current.toggle();

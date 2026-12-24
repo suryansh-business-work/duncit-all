@@ -1,0 +1,56 @@
+{
+  "id": "MKT-060",
+  "lang": "en",
+  "duration": 73.83,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 10.75,
+      "text": "These are the finishing touches: a voice, subtitles and extra footage."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 11.41,
+      "end": 19.81,
+      "text": "Why? Most people watch with the sound off, so subtitles matter, and a voice tells the story when they do listen."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.48,
+      "end": 23.32,
+      "text": "Every reel gets these before export."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.97,
+      "end": 33.56,
+      "text": "In the Voice tab, write what should be said, pick a voice and a language, and Generate voiceover: the server speaks it and adds the sound to the reel."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 34.22,
+      "end": 44.16,
+      "text": "The Stock tab searches stock videos and photos to add as footage. Captions at the top makes subtitles from the voice and sets how they look."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 44.81,
+      "end": 62.97,
+      "text": "With MCP, ask for an English voiceover from the script, then subtitles. marketing_generate_reel_voiceover and marketing_generate_reel_subtitles run on Duncit's AI key, so they ask you to confirm; marketing_add_reel_stock_assets adds stock clips."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 64.64,
+      "end": 72.93,
+      "text": "Next, Edit on the timeline: scenes, trim, split, motion, transitions. Thanks for watching."
+    }
+  ]
+}

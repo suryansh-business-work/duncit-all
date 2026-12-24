@@ -1,0 +1,56 @@
+{
+  "id": "ONB-061",
+  "lang": "en",
+  "duration": 68.35,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.95,
+      "text": "The builder toolbar has a link back to External surveys, Preview, Save draft, and Save and publish."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.61,
+      "end": 18.96,
+      "text": "Publishing makes the survey public, so saving and publishing are separate actions."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.61,
+      "end": 21.13,
+      "text": "Survey authors."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 21.79,
+      "end": 33.29,
+      "text": "Save draft keeps your work private. Nothing is public and no one can answer. I only hover over it here, because a new draft would be a real survey."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 33.96,
+      "end": 45.71,
+      "text": "Save and publish saves and makes the survey live in one step, and the status in the list turns to Published. I only hover over it, because a published survey is public."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 46.37,
+      "end": 62.09,
+      "text": "The assistant saves with onboarding update external survey and changes the status with onboarding set external survey status. No confirmation is asked, but the survey becomes public, so ask the assistant to check with you first."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 63.75,
+      "end": 65.33,
+      "text": "Thanks for watching."
+    }
+  ]
+}

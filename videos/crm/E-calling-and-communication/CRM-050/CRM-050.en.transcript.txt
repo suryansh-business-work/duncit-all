@@ -1,0 +1,22 @@
+WhatsApp from a lead
+CRM-050 · EN
+
+[0:05] What it is
+The WhatsApp button sits next to Call in every lead header. One click opens a chat with the lead number in WhatsApp, on the web or in the app.
+
+[0:16] Why it exists
+Many venues and hosts answer WhatsApp faster than a call or an email.
+
+[0:21] Who uses it
+Sales staff reaching a lead on the channel they prefer.
+
+[0:25] What you can do
+The button builds a wa.me link from the lead phone, so you type and send from your own WhatsApp. It does not send anything by itself, and it opens outside the portal, so we only point at it here.
+To know first whether a number is on WhatsApp, open WhatsApp Leads and a person in it. Check on WhatsApp asks the linked WhatsApp number and saves the answer on the lead.
+Messages to many people at once are sent from WhatsApp Leads with safety limits, which the WhatsApp Leads playlist covers.
+
+[1:08] Do it with MCP
+With MCP, ask: is this lead number on WhatsApp? crm_wa_check_number answers yes or no. crm_wa_send_message sends one message from the linked number, and asks you to confirm first.
+
+[1:24] Outro
+Next, the Communications tab. Thanks for watching.

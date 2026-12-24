@@ -1,0 +1,167 @@
+{
+  "id": "CRM-066",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "लीड रिसर्च"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "कैंडिडेट के स्कोर पर भरोसा, क्योंकि उसका सबूत दिखता है, और MCP tool।",
+  "covers": [
+    {
+      "topic": "विवरण और source",
+      "start": 31.7,
+      "time": "0:31",
+      "seg": "s04"
+    },
+    {
+      "topic": "स्कोर ब्रेकडाउन",
+      "start": 48.3,
+      "time": "0:48",
+      "seg": "s05"
+    },
+    {
+      "topic": "सबूत और बाक़ी सबूत",
+      "start": 63.5,
+      "time": "1:03",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: स्कोर समझाएँ",
+      "start": 97.7,
+      "time": "1:37",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 120.67,
+  "title": "कैंडिडेट ड्रॉअर: एविडेंस और स्कोर",
+  "description": "Review एक कैंडिडेट को ड्रॉअर में खोलता है: स्कोर और qualification, विवरण, वह कहाँ मिला, हर criterion का स्कोर, हर सबूत उसके source और दर्ज करने वाले के साथ, और जो सबूत अभी बाक़ी है।",
+  "labels": [
+    "CRM",
+    "Lead Research",
+    "candidate",
+    "evidence",
+    "score breakdown",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 20.75,
+      "time": "0:20",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 25.72,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 31.41,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 97.37,
+      "time": "1:37",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 115.04,
+      "time": "1:55",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_lead_candidate",
+      "mode": "R"
+    },
+    {
+      "name": "get_lead_quality_details",
+      "mode": "R"
+    },
+    {
+      "name": "verify_lead_evidence",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Why is this candidate scored 85?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-066.hi.1080p.mp4",
+    "CRM-066.hi.720p.mp4",
+    "CRM-066.hi.480p.mp4",
+    "CRM-066.hi.360p.mp4",
+    "CRM-066.hi.srt",
+    "CRM-066.hi.vtt",
+    "CRM-066.hi.transcript.txt",
+    "CRM-066.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-066.hi.1080p.mp4",
+      "bytes": 25000839
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-066.hi.720p.mp4",
+      "bytes": 11032693
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-066.hi.480p.mp4",
+      "bytes": 5713242
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-066.hi.360p.mp4",
+      "bytes": 3576355
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": [
+      "s01#0 click: not found: {\"selector\":\"button[aria-label='Review Sterling Panda Gifting']\",\"nth\":0,\"exact\":false}",
+      "s04#1 hover: not found: {\"text\":\"Found on\",\"nth\":0,\"exact\":true}",
+      "s05#0 hover: not found: {\"text\":\"Score breakdown\",\"nth\":0,\"exact\":true}",
+      "s06#6 hover: not found: {\"text\":\"Add to CRM\",\"nth\":0,\"exact\":true}",
+      "s06#8 click: not found: {\"text\":\"Close\",\"nth\":0,\"exact\":true}"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only: one candidate drawer is opened, scrolled and closed. Add to CRM and Reject are only pointed at. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T03:44:26.147Z",
+  "playlist_dir": "G-lead-research"
+}

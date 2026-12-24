@@ -1,0 +1,168 @@
+{
+  "id": "PAR-021",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "B",
+    "name": "साझा: अकाउंट, wallet, gigs और help"
+  },
+  "order": 12,
+  "language": "hi",
+  "summary": "Change requests का जवाब देने वाला हिस्सा: Waiting on you, approve या pass, अपनी request withdraw करना, और venue takeover window।",
+  "covers": [
+    {
+      "topic": "What the two halves are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: one clear, recorded decision",
+      "start": 17.2,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: the receiving side",
+      "start": 26.1,
+      "time": "0:26",
+      "seg": "s03"
+    },
+    {
+      "topic": "Approve or pass",
+      "start": 35.4,
+      "time": "0:35",
+      "seg": "s04"
+    },
+    {
+      "topic": "Withdraw yours, takeover window, other studios",
+      "start": 49.6,
+      "time": "0:49",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: pods_pod_change_requests, pods_offer_pod_change, pods_withdraw_pod_change",
+      "start": 67.5,
+      "time": "1:07",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 92.47,
+  "title": "Change requests 2: approve, pass, withdraw, takeover",
+  "description": "Change requests का जवाब देने वाला हिस्सा: Waiting on you, approve या pass, अपनी request withdraw करना, और venue takeover window।",
+  "labels": [
+    "Partners App",
+    "change requests",
+    "approve",
+    "withdraw"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.92,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 25.75,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 35.06,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 67.19,
+      "time": "1:07",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 87.56,
+      "time": "1:27",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "pods_pod_change_requests",
+      "mode": "R"
+    },
+    {
+      "name": "pods_offer_pod_change",
+      "mode": "W"
+    },
+    {
+      "name": "pods_withdraw_pod_change",
+      "mode": "W+C"
+    }
+  ],
+  "mcp_sample_prompt": "Show the change requests waiting for me.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "PAR-021.hi.1080p.mp4",
+    "PAR-021.hi.720p.mp4",
+    "PAR-021.hi.480p.mp4",
+    "PAR-021.hi.360p.mp4",
+    "PAR-021.hi.srt",
+    "PAR-021.hi.vtt",
+    "PAR-021.hi.transcript.txt",
+    "PAR-021.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-021.hi.1080p.mp4",
+      "bytes": 11369388
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-021.hi.720p.mp4",
+      "bytes": 5218934
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-021.hi.480p.mp4",
+      "bytes": 3017912
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-021.hi.360p.mp4",
+      "bytes": 1962563
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T02:25:12.556Z",
+  "playlist_dir": "B-shared-account-wallet-gigs-and-help",
+  "needs_decision": "Nothing was waiting on the recording account, so approve, pass, withdraw and takeover buttons are described, not clicked; each is a write."
+}

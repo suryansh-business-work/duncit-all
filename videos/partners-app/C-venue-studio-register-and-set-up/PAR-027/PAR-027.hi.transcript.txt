@@ -1,0 +1,21 @@
+Venue register 4: review, submit, resubmit
+PAR-027 · HI
+
+[0:05] यह क्या है
+Review and Submit आखिरी section है। यह आपकी भरी हर चीज़ का summary दिखाता है।
+
+[0:12] यह क्यों है
+क्यों? एक submit से पहले एक जाँच। Submit करने पर venue Duncit के review में जाता है।
+
+[0:20] कौन इस्तेमाल करता है
+नया venue पूरा करने वाले owners, या rejected venue ठीक करने वाले।
+
+[0:26] आप क्या कर सकते हैं
+Summary पढ़िए, rail से कोई भी section ठीक कीजिए, फिर Submit for review दबाइए। Status chip submitted हो जाती है और banner बताता है कि review चल रहा है।
+Your Venues पर वापस, status approved या rejected दिखता है। Rejected venue admin का note और Edit and resubmit दिखाता है। Approved venue अपनी details का एक सुरक्षित हिस्सा अभी भी edit कर सकता है।
+
+[0:59] MCP से कैसे करें
+पूछिए: मेरा draft venue review के लिए submit करो। Assistant venues my venue से उसे पढ़ता है, फिर venues submit venue final चलाता है, एक write जिसे reason चाहिए।
+
+[1:13] समापन
+देखने के लिए धन्यवाद।

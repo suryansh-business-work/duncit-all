@@ -1,0 +1,63 @@
+{
+  "id": "MKT-065",
+  "lang": "hi",
+  "duration": 86.1,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 9.31,
+      "text": "Export reel को एक MP4 file में बदलता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 9.97,
+      "end": 17.1,
+      "text": "क्यों? Render के दो तरीके हैं: आपके browser में, या cloud में जब आप tab बंद कर दें।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 17.75,
+      "end": 20.31,
+      "text": "यह publishing से पहले का step है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 20.98,
+      "end": 36.5,
+      "text": "Export MP4 options खोलता है। Defaults ऐसा MP4 बनाते हैं जो हर network लेता है; file type, codec, quality, resolution, reel का हिस्सा, या बिना sound, सिर्फ़ ज़रूरत हो तब बदलें।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 37.15,
+      "end": 49.17,
+      "text": "Exports में cloud renders हैं। Render in the cloud कुछ मिनट लेता है और आप tab बंद कर सकते हैं। हर Ready file पर Download, Copy link, Open और Delete है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 49.82,
+      "end": 57.24,
+      "text": "Publish करने के लिए, checks pass होने के बाद exported MP4 को Publishing के post composer में attach करें।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 57.89,
+      "end": 77.2,
+      "text": "MCP से कहिए: इस reel को cloud में render करो और MP4 link दो। marketing_request_reel_export इसे शुरू करता है और READY होने तक marketing_reel_export पढ़ा जाता है। Browser export का कोई tool नहीं। Export delete करने पर confirm माँगा जाता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 78.85,
+      "end": 85.2,
+      "text": "अगले वीडियो में Video Generation: list, guide और नया video। धन्यवाद।"
+    }
+  ]
+}

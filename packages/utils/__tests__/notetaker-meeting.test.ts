@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest';
 import {
   isNotetakerInCall,
   notetakerClockOf,
+  notetakerDeliveryActions,
   notetakerExportFileOf,
   notetakerMeetingActions,
+  shouldPollNotetakerDeliveries,
   shouldPollNotetakerMeeting,
   type NotetakerMeetingFacts,
 } from '../src/notetaker-meeting';
@@ -103,5 +105,27 @@ describe('notetakerExportFileOf', () => {
   it('names the file by the meeting, with the format’s extension and type', () => {
     expect(notetakerExportFileOf('m1', 'MARKDOWN')).toEqual({ filename: 'notetaker-m1.md', mime: 'text/markdown' });
     expect(notetakerExportFileOf('m1', 'TEXT')).toEqual({ filename: 'notetaker-m1.txt', mime: 'text/plain' });
+  });
+});
+
+describe('notetakerDeliveryActions', () => {
+  it('lets only a waiting message be cancelled', () => {
+    expect(notetakerDeliveryActions('PENDING').cancel).toBe(true);
+    for (const status of ['SENDING', 'SENT', 'FAILED', 'SKIPPED', 'CANCELLED'] as const) expect(notetakerDeliveryActions(status).cancel).toBe(false);
+  });
+
+  it('lets a message be sent again unless it is waiting or on its way', () => {
+    expect(notetakerDeliveryActions('PENDING').retry).toBe(false);
+    expect(notetakerDeliveryActions('SENDING').retry).toBe(false);
+    for (const status of ['SENT', 'FAILED', 'SKIPPED', 'CANCELLED'] as const) expect(notetakerDeliveryActions(status).retry).toBe(true);
+  });
+});
+
+describe('shouldPollNotetakerDeliveries', () => {
+  it('asks again while a message is waiting or on its way, not once all are settled or there are none', () => {
+    expect(shouldPollNotetakerDeliveries([{ status: 'SENT' }, { status: 'PENDING' }])).toBe(true);
+    expect(shouldPollNotetakerDeliveries([{ status: 'SENDING' }])).toBe(true);
+    expect(shouldPollNotetakerDeliveries([{ status: 'SENT' }, { status: 'FAILED' }, { status: 'SKIPPED' }, { status: 'CANCELLED' }])).toBe(false);
+    expect(shouldPollNotetakerDeliveries([])).toBe(false);
   });
 });

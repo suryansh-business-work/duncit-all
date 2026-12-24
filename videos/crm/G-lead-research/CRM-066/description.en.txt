@@ -1,0 +1,17 @@
+The candidate drawer: evidence and score
+
+Review opens one candidate in a drawer: score and qualification, details, where it was found, the score breakdown by criterion, every piece of evidence with its source and who recorded it, and the evidence still missing.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:20 Why it exists
+0:24 Who uses it
+0:30 What you can do
+1:35 Do it with MCP
+1:52 Outro
+
+MCP tools: crm_crm_lead_candidate (read-only), get_lead_quality_details (read-only), verify_lead_evidence (writes)
+Sample prompt: "Why is this candidate scored 85?"
+
+#Duncit #CRM #LeadResearch #candidate #evidence #scorebreakdown #MCP

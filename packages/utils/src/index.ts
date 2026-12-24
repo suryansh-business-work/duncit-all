@@ -4070,9 +4070,12 @@ export {
 export {
   isNotetakerInCall,
   notetakerClockOf,
+  notetakerDeliveryActions,
   notetakerExportFileOf,
   notetakerMeetingActions,
+  shouldPollNotetakerDeliveries,
   shouldPollNotetakerMeeting,
+  type NotetakerDeliveryActions,
   type NotetakerMeetingActions,
   type NotetakerMeetingFacts,
 } from './notetaker-meeting';

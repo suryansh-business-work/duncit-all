@@ -1,0 +1,17 @@
+Builder canvas: palette, reorder and preview
+
+The builder has a question canvas in the middle, a palette of question types on the right, and a Preview dialog.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:18 What it is used for
+0:21 What you can do
+0:43 Do it with MCP
+0:56 Outro
+
+MCP tools: onboarding_update_external_survey (writes)
+Sample prompt: "Move question 3 to the top of survey SURVEY-DEMO-1 and keep everything else the same."
+
+#Duncit #Onboarding #externalsurveys #builder #canvas #palette #preview

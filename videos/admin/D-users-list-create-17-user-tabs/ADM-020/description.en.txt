@@ -1,0 +1,17 @@
+Create a user: roles, password and welcome message
+
+The form that opens an account for someone by hand. You see the Create User dialog: name, email, phone code and number, date of birth, the temporary password with its generate button, the roles, and the city and zone. The form is filled with example text and closed with Cancel, so no account is created.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:22 Who uses it
+0:31 What you can do
+1:00 Do it with MCP
+1:23 Outro
+
+MCP tools: users_roles (read-only), users_create_user (writes)
+Sample prompt: "Create a member Asha Verma, asha@example.com, +91 phone, role USER, city Lucknow. I will give you the temporary password."
+
+#Duncit #Admin #AllUsers #createuser #roles #password #welcomemessage

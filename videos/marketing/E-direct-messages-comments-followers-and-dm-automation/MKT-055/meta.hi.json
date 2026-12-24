@@ -1,0 +1,165 @@
+{
+  "id": "MKT-055",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "डायरेक्ट मैसेज, कमेंट, फॉलोअर और DM ऑटोमेशन"
+  },
+  "order": 17,
+  "language": "hi",
+  "summary": "DM Automation, भाग 1: वे नियम जो AI कभी नहीं तोड़ सकता, AI auto-reply का master switch, हर chat में auto-reply, नई chats का जवाब, भेजने से पहले पूछना, जवाब से पहले इंतज़ार, और हर chat और हर account की 24 घंटे की limits।",
+  "covers": [
+    {
+      "topic": "DM Automation क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: हर समय जवाब, limits के अंदर",
+      "start": 14.9,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: managers बदलते हैं, बाकी पढ़ते हैं",
+      "start": 33.5,
+      "time": "0:33",
+      "seg": "s03"
+    },
+    {
+      "topic": "Switches",
+      "start": 38.1,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "Wait और 24 घंटे की limits",
+      "start": 61.2,
+      "time": "1:01",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: DM automation पढ़ना और बदलना",
+      "start": 79.4,
+      "time": "1:19",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 110.03,
+  "title": "DM Automation 1: AI auto-reply switches और caps",
+  "description": "DM Automation, भाग 1: वे नियम जो AI कभी नहीं तोड़ सकता, AI auto-reply का master switch, हर chat में auto-reply, नई chats का जवाब, भेजने से पहले पूछना, जवाब से पहले इंतज़ार, और हर chat और हर account की 24 घंटे की limits।",
+  "labels": [
+    "Marketing",
+    "DM automation",
+    "AI auto-reply",
+    "limits",
+    "approvals"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.62,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 33.21,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 37.78,
+      "time": "0:37",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 79.05,
+      "time": "1:19",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 101.29,
+      "time": "1:41",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_dm_automation",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_update_social_dm_automation",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show the DM automation switches and caps.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-055.hi.1080p.mp4",
+    "MKT-055.hi.720p.mp4",
+    "MKT-055.hi.480p.mp4",
+    "MKT-055.hi.360p.mp4",
+    "MKT-055.hi.srt",
+    "MKT-055.hi.vtt",
+    "MKT-055.hi.transcript.txt",
+    "MKT-055.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-055.hi.1080p.mp4",
+      "bytes": 22294877
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-055.hi.720p.mp4",
+      "bytes": 9714786
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-055.hi.480p.mp4",
+      "bytes": 5113242
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-055.hi.360p.mp4",
+      "bytes": 3170681
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T03:12:37.903Z",
+  "playlist_dir": "E-direct-messages-comments-followers-and-dm-automation"
+}

@@ -1,0 +1,17 @@
+स्कोर और कॉन्टैक्ट ड्रॉअर
+
+Table में किसी match पर click कीजिए और Selected partner panel खुलता है। इसमें Why this score वाला score drawer है, और उसी से contact drawer खुलता है। ये Strategic Onboarding और External Lead Discovery में एक जैसे हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:42 यह क्यों है
+0:49 किस काम आता है
+0:52 आप क्या कर सकते हैं
+2:10 MCP से कैसे करें
+2:30 समापन
+
+MCP tools: strategic_get_score_evidence (सिर्फ़ पढ़ना), strategic_check_duplicates (सिर्फ़ पढ़ना), strategic_get_partner_contact (सिर्फ़ पढ़ना), strategic_calculate_compatibility (बदलाव), strategic_sync_crm (बदलाव)
+सैंपल प्रॉम्प्ट: "Why did result RES-DEMO-1 score 72 for ANCHOR-DEMO-1, and is it already a CRM lead?"
+
+#Duncit #Onboarding #ExternalLeadDiscovery #score #contacts #duplicates

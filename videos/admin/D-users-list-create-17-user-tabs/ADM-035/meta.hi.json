@@ -1,0 +1,176 @@
+{
+  "id": "ADM-035",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (लिस्ट, क्रिएट, 17 user tabs)"
+  },
+  "order": 18,
+  "language": "hi",
+  "summary": "Staff ने व्यक्ति से जो calls और emails किए उनकी history। आप log table और उसके filters देखेंगे, फिर Call और Email dialogs, status, duration, recording link और notes के साथ (खोले और cancel किए, सेव कभी नहीं, कोई call नहीं किया)।",
+  "covers": [
+    {
+      "topic": "Call and email history",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: context before a call",
+      "start": 11.9,
+      "time": "0:11",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 19.2,
+      "time": "0:19",
+      "seg": "s03"
+    },
+    {
+      "topic": "The log table",
+      "start": 23.3,
+      "time": "0:23",
+      "seg": "s04"
+    },
+    {
+      "topic": "Call dialog, cancelled",
+      "start": 36.3,
+      "time": "0:36",
+      "seg": "s05"
+    },
+    {
+      "topic": "Email dialog, cancelled",
+      "start": 60.8,
+      "time": "1:00",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: users_user_contact_actions_table, users_record_user_contact_action, users_start_recorded_user_call",
+      "start": 76.1,
+      "time": "1:16",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 107.07,
+  "title": "Call और Email लॉग्स और कॉन्टैक्ट डायलॉग",
+  "description": "Staff ने व्यक्ति से जो calls और emails किए उनकी history। आप log table और उसके filters देखेंगे, फिर Call और Email dialogs, status, duration, recording link और notes के साथ (खोले और cancel किए, सेव कभी नहीं, कोई call नहीं किया)।",
+  "labels": [
+    "Admin",
+    "user details",
+    "call logs",
+    "email logs",
+    "contact"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 11.65,
+      "time": "0:11",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 18.94,
+      "time": "0:18",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 23,
+      "time": "0:23",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 75.78,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 102.17,
+      "time": "1:42",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "users_user_contact_actions_table",
+      "mode": "R"
+    },
+    {
+      "name": "users_record_user_contact_action",
+      "mode": "W"
+    },
+    {
+      "name": "users_start_recorded_user_call",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Log that I called Asha for 4 minutes, outcome Connected, note 'Confirmed new phone'.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-035.hi.1080p.mp4",
+    "ADM-035.hi.720p.mp4",
+    "ADM-035.hi.480p.mp4",
+    "ADM-035.hi.360p.mp4",
+    "ADM-035.hi.srt",
+    "ADM-035.hi.vtt",
+    "ADM-035.hi.transcript.txt",
+    "ADM-035.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-035.hi.1080p.mp4",
+      "bytes": 14244887
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-035.hi.720p.mp4",
+      "bytes": 6676288
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-035.hi.480p.mp4",
+      "bytes": 3609790
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-035.hi.360p.mp4",
+      "bytes": 2290649
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T02:31:57.249Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "No call is placed and nothing is saved: Start Recorded Call, Open Dialer, Open Email and Save Log are only pointed at. The owner own account has no contact logs yet, so the table shows its empty state."
+}

@@ -1,0 +1,17 @@
+External surveys list and statuses
+
+External Surveys lists the public surveys answered on duncit.com, anonymously or with a confirmed email.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:21 What it is used for
+0:23 What you can do
+0:53 Do it with MCP
+1:08 Outro
+
+MCP tools: onboarding_external_surveys_table (read-only), onboarding_external_survey (read-only)
+Sample prompt: "List published external surveys with views and completions."
+
+#Duncit #Onboarding #externalsurveys #list #status #audiences

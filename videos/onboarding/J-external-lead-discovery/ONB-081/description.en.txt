@@ -1,0 +1,17 @@
+Score weights
+
+The Compatibility weights drawer holds six weights: category and interests, distance, past events, price and budget, capacity, and contact and booking. They must add up to one hundred.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:19 Why it exists
+0:26 What it is used for
+0:30 What you can do
+0:52 Do it with MCP
+1:08 Outro
+
+MCP tools: onboarding_strategic_settings (read-only), onboarding_update_strategic_settings (writes)
+Sample prompt: "Show the six compatibility weights and raise proximity to 30 while lowering pricing so the total stays 100."
+
+#Duncit #Onboarding #ExternalLeadDiscovery #weights #compatibility

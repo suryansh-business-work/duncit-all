@@ -1,0 +1,63 @@
+{
+  "id": "CRM-049",
+  "lang": "en",
+  "duration": 109.3,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.3,
+      "text": "Email on a lead opens a compose window at the side, already addressed to the lead contact, with a template picker and a plain or rich text editor."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.96,
+      "end": 23.35,
+      "text": "Every email sent from here is logged on the lead with a delivery status, so the team sees who was written to and when."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.01,
+      "end": 28.52,
+      "text": "Sales staff following up with a lead without leaving the CRM."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.19,
+      "end": 41.93,
+      "text": "Provider is the mailbox the email goes from. To is the lead address. The chip next to it says Not checked: click it and the verifier checks whether the address can receive mail."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 56.55,
+      "end": 71.88,
+      "text": "Choose how to write. Template picks a saved email; here it says no active template yet, so one must be made under Email Templates first. Simple Text is a plain message, and Rich Text adds formatting."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 73.24,
+      "end": 84.13,
+      "text": "Send email sends it for real and logs it on the lead with a status badge, such as delivered or bounced. This is a real venue, so we cancel instead."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 84.79,
+      "end": 102.24,
+      "text": "With MCP, ask: email this lead the intro template. crm_crm_email_templates finds the template, crm_email_venue_lead_contact sends it after you confirm, and crm_crm_email_statuses reads the delivery status later."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 103.91,
+      "end": 108.4,
+      "text": "Next, WhatsApp from a lead. Thanks for watching."
+    }
+  ]
+}

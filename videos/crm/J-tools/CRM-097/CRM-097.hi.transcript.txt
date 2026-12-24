@@ -1,0 +1,22 @@
+ईमेल वेरिफायर: बल्क अपलोड और हिस्ट्री
+CRM-097 · HI
+
+[0:05] यह क्या है
+Bulk check email addresses की पूरी file एक बार में verify करता है। email नाम के column वाली CSV या Excel file upload कीजिए।
+
+[0:15] यह क्यों है
+Campaign से पहले list साफ़ कीजिए, ताकि पूरा send bounce न हो।
+
+[0:21] कौन इस्तेमाल करता है
+Sales ops, कई leads को एक साथ email भेजने से पहले।
+
+[0:26] आप क्या कर सकते हैं
+Choose CSV file आपका file picker खोलता है। File में email नाम का column चाहिए, और पाँच हज़ार तक addresses। Check background में चलता है, और progress आप header से देखते हैं। हम button की ओर सिर्फ़ इशारा करते हैं, क्योंकि bulk check हर address के लिए mail server तक जाता है।
+नीचे history में single और bulk checks साथ रखे जाते हैं। Source column बताता है Single या Bulk CSV। Toolbar में Columns है कि क्या दिखे, density switch, change log, Download, Get API और Refresh।
+Funnel icons email, status, source या check की तारीख़ से filter करते हैं। Source में Single और Bulk CSV हैं, इसलिए आप सिर्फ़ file से आई rows देख सकते हैं।
+
+[1:19] MCP से कैसे करें
+MCP में पूछिए: ये emails verify करो। crm_crm_verify_emails_bulk file लेकर background check शुरू करता है। crm_crm_email_verifications_table यही history पढ़ता है, search, filters, sort और pages के साथ, और सिर्फ़ पढ़ता है।
+
+[1:40] समापन
+अगले वीडियो में: leads को एक type से दूसरे में move करना। धन्यवाद।

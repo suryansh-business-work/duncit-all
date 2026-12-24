@@ -327,6 +327,16 @@ describe('meeting tabs', () => {
     expect(within(list).getByText(formatDateTime('2026-12-22T09:50:00.000Z'))).toBeInTheDocument();
   });
 
+  it('words what happened to the messages sent to others', () => {
+    const events = ['DELIVERED', 'DELIVERY_FAILED', 'DELIVERY_RETRIED', 'DELIVERY_CANCELLED'].map((action) => ({ at: '2026-12-22T10:00:00.000Z', action, by: '', note: '' }));
+    showMeeting({ events }, '/notetaker/m1?selectedtab=activity');
+    const list = screen.getByTestId('notetaker-activity');
+    for (const action of ['DELIVERED', 'DELIVERY_FAILED', 'DELIVERY_RETRIED', 'DELIVERY_CANCELLED']) {
+      expect(within(list).getByText(en(`notetaker.activity.action.${action}`))).toBeInTheDocument();
+    }
+    expect(within(list).queryByText('DELIVERY_FAILED')).not.toBeInTheDocument();
+  });
+
   it('says there is no activity yet', () => {
     showMeeting({ events: [] }, '/notetaker/m1?selectedtab=activity');
     expect(screen.getByText(en('notetaker.activity.empty'))).toBeInTheDocument();

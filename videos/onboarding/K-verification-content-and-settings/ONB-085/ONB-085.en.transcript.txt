@@ -1,0 +1,21 @@
+Adding and editing an onboarding question
+ONB-085 · EN
+
+[0:05] What it is
+New question opens a dialog to add a question and its answer. The same dialog edits one that already exists.
+
+[0:14] Why it exists
+Good answers cut repeat support questions, and one entry serves staff and the bot.
+
+[0:20] What it is used for
+Onboarding managers.
+
+[0:23] What you can do
+Choose the kind: an audience such as Host or Venue, or General. Write the question and the answer, and add tags. I write a clearly named demo entry.
+Set a sort order, and switch Active off so the bot does not use the demo. Save adds the entry to the table. Edit and Delete sit in the row actions, and Delete asks you to confirm. I delete my demo so the table stays clean.
+
+[1:17] Do it with MCP
+The assistant creates the entry with onboarding create onboarding question, using the same checks as the form, and updates it with onboarding update onboarding question. Both save a reason. Onboarding delete onboarding question stops and asks for your yes first.
+
+[1:37] Outro
+Thanks for watching.

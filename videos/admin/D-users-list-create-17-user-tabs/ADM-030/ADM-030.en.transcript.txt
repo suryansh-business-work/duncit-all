@@ -1,0 +1,22 @@
+Strategic network tab: who is around this person
+ADM-030 · EN
+
+[0:05] What it is
+The Strategic Network tab shows who is around this person: partners, CRM leads and businesses near a host, a venue or a community. It is read only.
+
+[0:18] Why it exists
+Why? The onboarding team finds neighbours fast, and avoids adding someone Duncit already knows.
+
+[0:26] Who uses it
+The onboarding and city teams use it.
+
+[0:29] What you can do
+At the top you pick a profile. This person is a Host. Under it you read the centre of the search, the address, and how the location was found, so you know how exact the map is.
+The links under it are Check location again, Directions, Open partner record, and Open in Strategic Onboarding. Refresh research would start a new research run, so we only point at it. Opening this tab never starts research.
+Then come the map, with filters for Hosts, Venues and Communities, and the table of partners around this person with name, type, distance, driving time, quality and compatibility. Here nothing is researched yet, so it says nothing found.
+
+[1:18] Do it with MCP
+Do it with MCP. Ask for the partners and CRM leads connected to a host, nearest first. The assistant calls onboarding strategic user network, strategic get map network, and strategic get connections. All three only read, and none of them starts research.
+
+[1:39] Outro
+Thanks for watching.

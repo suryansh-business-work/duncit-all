@@ -1,0 +1,98 @@
+1
+00:00:05,853 --> 00:00:09,165
+Calendar settings are the team-wide rules
+of the calendar.
+
+2
+00:00:10,864 --> 00:00:11,764
+Why?
+
+3
+00:00:12,239 --> 00:00:16,282
+Everyone uses the same labels,
+goals and posting times,
+
+4
+00:00:16,302 --> 00:00:18,589
+so the calendar stays consistent.
+
+5
+00:00:19,392 --> 00:00:21,005
+Managers set them.
+
+6
+00:00:21,804 --> 00:00:26,434
+First the quality parameters and the
+target score, and whether to check a post
+
+7
+00:00:26,454 --> 00:00:30,216
+each time it is saved, which is one AI
+call each.
+
+8
+00:00:30,892 --> 00:00:34,392
+Then posting times: when posts go out in a
+week.
+
+9
+00:00:35,054 --> 00:00:40,334
+Add my best times fills them from your own
+results, and the composer offers the next
+
+10
+00:00:40,354 --> 00:00:41,254
+free one.
+
+11
+00:00:42,022 --> 00:00:46,527
+Labels are offered in every post and
+narrow the calendar: Event,
+
+12
+00:00:46,547 --> 00:00:51,310
+Community story, Tips, Promotion,
+Behind the scenes, Festival.
+
+13
+00:00:51,972 --> 00:00:56,197
+Hashtag groups put a set of hashtags into
+a post at once.
+
+14
+00:00:56,860 --> 00:01:01,397
+Weekly goals set how many posts each
+network should get in a week.
+
+15
+00:01:02,072 --> 00:01:05,747
+Save settings stores them;
+we close without saving.
+
+16
+00:01:06,539 --> 00:01:11,464
+With MCP, ask: set a goal of five
+Instagram posts a week.
+
+17
+00:01:12,152 --> 00:01:15,532
+The assistant reads
+marketing_social_calendar_settings and
+
+18
+00:01:15,551 --> 00:01:16,877
+saves with
+marketing_save_social_calendar_settings,
+
+19
+00:01:18,739 --> 00:01:21,114
+keeping everything else as it is.
+
+20
+00:01:22,881 --> 00:01:26,706
+Next, Pod promotions: the promotions list
+and funnel.
+
+21
+00:01:27,369 --> 00:01:28,806
+Thanks for watching.

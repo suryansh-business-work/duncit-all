@@ -1,0 +1,56 @@
+{
+  "id": "ONB-064",
+  "lang": "en",
+  "duration": 74.35,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 13.78,
+      "text": "The response drawer shows one response: a summary, the CRM and user matches, the tracking and the answers."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.67,
+      "end": 24.99,
+      "text": "Staff connect an answer to a person already in Duncit and see where it came from."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.65,
+      "end": 27.9,
+      "text": "Onboarding and marketing staff."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.56,
+      "end": 45.5,
+      "text": "A response can be opened directly with a deep link. Read the summary, then the CRM and user matches, which show a lead or account that already exists. Then where it came from, with its UTM values, and the answers."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 46.16,
+      "end": 53.93,
+      "text": "A response can be deleted through a confirm dialog. I cancel it, because it removes a real answer."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 54.58,
+      "end": 68.08,
+      "text": "The assistant reads a response and its CRM match with onboarding external survey response. Deleting one is onboarding delete external survey response, which stops and asks for your yes first."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 69.75,
+      "end": 71.33,
+      "text": "Thanks for watching."
+    }
+  ]
+}

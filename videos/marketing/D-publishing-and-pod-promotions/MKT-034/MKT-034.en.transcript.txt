@@ -1,0 +1,21 @@
+Post quality checks and the quality report
+MKT-034 · EN
+
+[0:05] What it is
+A quality check scores a post against a short checklist, out of a hundred.
+
+[0:12] Why it exists
+Why? It catches a weak post before it goes out, not after.
+
+[0:18] Who uses it
+Editors check their drafts, and reviewers read the report.
+
+[0:22] What you can do
+The Quality view covers a period: average quality, posts checked out of all, how many are below seventy, and how many changed since their check. Check posts runs the check on all of them, one AI call each, so we do not press it. Nothing is checked yet.
+The checklist lives in Calendar settings: up to eight parameters, each one sentence about what a good post does, a set of ready-made ones, and the target score below which a post needs work. In the composer, Check quality scores one draft, and the failing items say what to fix.
+
+[1:01] Do it with MCP
+With MCP, ask: run a quality check on all drafts and list failures. The assistant reads marketing_social_quality_report and marketing_social_post_quality, and checks with marketing_check_social_posts_quality or marketing_check_social_draft_quality, one AI call per post.
+
+[1:23] Outro
+Next, Calendar settings: labels, weekly goals and best times. Thanks for watching.

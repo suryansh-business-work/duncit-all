@@ -1,0 +1,159 @@
+{
+  "id": "PAR-030",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "C",
+    "name": "Venue Studio: रजिस्टर और सेटअप"
+  },
+  "order": 9,
+  "language": "hi",
+  "summary": "Leaves and Holidays पेज: तारीख चुनें, Add date, किसी को हटाएँ, और उन दिनों की list save करें जब आपका venue बंद रहता है और book नहीं होता।",
+  "covers": [
+    {
+      "topic": "What this page is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: no booking on a closed day",
+      "start": 11.1,
+      "time": "0:11",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: owners planning breaks",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s03"
+    },
+    {
+      "topic": "Pick and add a date",
+      "start": 24.1,
+      "time": "0:24",
+      "seg": "s04"
+    },
+    {
+      "topic": "Save, and see them on the Calendar",
+      "start": 35.1,
+      "time": "0:35",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: venues_update_venue_settings",
+      "start": 46.3,
+      "time": "0:46",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 62.3,
+  "title": "Leaves और holidays",
+  "description": "Leaves and Holidays पेज: तारीख चुनें, Add date, किसी को हटाएँ, और उन दिनों की list save करें जब आपका venue बंद रहता है और book नहीं होता।",
+  "labels": [
+    "Partners App",
+    "Venue Studio",
+    "holidays",
+    "leaves"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 10.81,
+      "time": "0:10",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 19.05,
+      "time": "0:19",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 23.82,
+      "time": "0:23",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 46.02,
+      "time": "0:46",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 57.41,
+      "time": "0:57",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "venues_update_venue_settings",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Mark 26 January as a holiday.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-030.hi.1080p.mp4",
+    "PAR-030.hi.720p.mp4",
+    "PAR-030.hi.480p.mp4",
+    "PAR-030.hi.360p.mp4",
+    "PAR-030.hi.srt",
+    "PAR-030.hi.vtt",
+    "PAR-030.hi.transcript.txt",
+    "PAR-030.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-030.hi.1080p.mp4",
+      "bytes": 8987059
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-030.hi.720p.mp4",
+      "bytes": 4055772
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-030.hi.480p.mp4",
+      "bytes": 2255899
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-030.hi.360p.mp4",
+      "bytes": 1450878
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T06:01:26.321Z",
+  "playlist_dir": "C-venue-studio-register-and-set-up"
+}

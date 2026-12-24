@@ -1,0 +1,21 @@
+Message several followers at once
+MKT-053 · EN
+
+[0:05] What it is
+Tick several followers and send them one message, through a queue.
+
+[0:10] Why it exists
+Why? The queue sends at a safe pace, within the network's limits, so the account is never flagged as spam.
+
+[0:19] Who uses it
+It is for announcements to people who already wrote to us.
+
+[0:23] What you can do
+Tick the people. The bar shows how many are chosen, and who is left out and why: outside the messaging window, opted out, or on the do-not-message list. Nobody on this list can be messaged right now.
+In the message, the name variable puts in each person's name, and duncit.com links are tracked. Queue sends them one by one, and the Message log shows each one; a queued send can be cancelled. We do not queue anything here.
+
+[0:56] Do it with MCP
+With MCP, ask: preview a message to everyone who can be reached, and do not queue. The assistant reads marketing_social_follower_bulk_preview. marketing_queue_social_follower_messages and marketing_cancel_social_follower_messages each ask you to confirm.
+
+[1:16] Outro
+Next, Followers: message log, list updates log and settings. Thanks for watching.

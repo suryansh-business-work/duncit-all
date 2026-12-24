@@ -1,0 +1,164 @@
+{
+  "id": "CRM-051",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "Calling and communication"
+  },
+  "order": 6,
+  "language": "en",
+  "summary": "Read a lead contact history: calls, emails, recordings and costs.",
+  "covers": [
+    {
+      "topic": "Communication Log",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Filters and search",
+      "start": 30,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "One call: status, cost, recording",
+      "start": 41.4,
+      "time": "0:41",
+      "seg": "s05"
+    },
+    {
+      "topic": "Calls without a recording",
+      "start": 58.1,
+      "time": "0:58",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: recent calls",
+      "start": 67.3,
+      "time": "1:07",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 92.4,
+  "title": "Communications tab: call and email log, recordings",
+  "description": "The Communications tab of a lead lists every call and email: All, Email and Call filters, a search box, and for each call the number, status, carrier, cost, billed seconds, hangup cause, recording player and transcript.",
+  "labels": [
+    "CRM",
+    "communications",
+    "call log",
+    "email log",
+    "recording",
+    "transcript",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 16.41,
+      "time": "0:16",
+      "title": "Why it exists"
+    },
+    {
+      "start": 24.04,
+      "time": "0:24",
+      "title": "Who uses it"
+    },
+    {
+      "start": 29.69,
+      "time": "0:29",
+      "title": "What you can do"
+    },
+    {
+      "start": 66.96,
+      "time": "1:06",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 85.84,
+      "time": "1:25",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_communication_logs",
+      "mode": "R"
+    },
+    {
+      "name": "crm_communication_log",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show calls to this lead in the last 7 days.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-051.en.1080p.mp4",
+    "CRM-051.en.720p.mp4",
+    "CRM-051.en.480p.mp4",
+    "CRM-051.en.360p.mp4",
+    "CRM-051.en.srt",
+    "CRM-051.en.vtt",
+    "CRM-051.en.transcript.txt",
+    "CRM-051.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-051.en.1080p.mp4",
+      "bytes": 14449363
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-051.en.720p.mp4",
+      "bytes": 6689850
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-051.en.480p.mp4",
+      "bytes": 3597680
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-051.en.360p.mp4",
+      "bytes": 2303762
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T22:12:35.592Z",
+  "playlist_dir": "E-calling-and-communication"
+}

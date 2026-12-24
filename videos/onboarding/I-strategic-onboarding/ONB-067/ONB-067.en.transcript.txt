@@ -1,0 +1,21 @@
+Strategic Onboarding: anchors and tabs
+ONB-067 · EN
+
+[0:05] What it is
+Strategic Onboarding shows who Duncit already has near a host, a venue or a community. It uses only the CRM, the onboarded partners and Google Maps.
+
+[0:18] Why it exists
+It helps plan clusters of partners without paying for AI research, and it never adds a lead by itself.
+
+[0:26] What it is used for
+Onboarding managers, CRM managers, and city admins for their own city.
+
+[0:32] What you can do
+There are three tabs: Hosts, Venues and Communities. Each lists the anchors, the people or places you plan around.
+The table shows the name, city, area, category, onboarding status, the list status, the address, the radius, the number of matches and the last update. Ready means the list exists. Location verification required means the place could not be confirmed. The row menu opens the nearby matches, the partner or the CRM lead.
+
+[1:10] Do it with MCP
+Ask for the host anchors whose nearby list was never made. The assistant reads them with strategic list anchors and onboarding strategic nearby anchors table. Both only read.
+
+[1:24] Outro
+Thanks for watching.

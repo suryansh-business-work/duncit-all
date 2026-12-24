@@ -1,0 +1,17 @@
+सेटिंग: रोल-वार इंट्रो टेक्स्ट और वेबसाइट
+
+Settings में rich-text intro है जो हर onboarding flow में सबसे पहले दिखता है: Host, Venue, Product और Club Admin। इसमें website का address भी है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:28 किस काम आता है
+0:30 आप क्या कर सकते हैं
+1:05 MCP से कैसे करें
+1:20 समापन
+
+MCP tools: onboarding_onboarding_intro (सिर्फ़ पढ़ना), onboarding_update_onboarding_intro (बदलाव)
+सैंपल प्रॉम्प्ट: "Show the current Host onboarding intro text."
+
+#Duncit #Onboarding #Settings #introtext #richtext #website

@@ -1,0 +1,610 @@
+{
+ "portal": "finance",
+ "playlist": {
+  "letter": "M",
+  "name": "Calculators"
+ },
+ "videos": [
+  {
+   "id": "FIN-063",
+   "playlist": "M",
+   "order": 1,
+   "path": "M-calculators/FIN-063",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Pod Profit Calculator: single pod",
+    "hi": "Pod Profit Calculator: सिंगल pod"
+   },
+   "duration_seconds": {
+    "en": 118.77,
+    "hi": 125.93
+   },
+   "summary": {
+    "en": "The Pod Profit Calculator estimates the venue payout, host payout and Duncit revenue for a pod from ticket price and spots, using the same rules as the live finance engine. This video explains the inputs, the percentage settings, the expenses card, the results and the charts. Nothing was saved.",
+    "hi": "Pod Profit Calculator ticket की कीमत और spots से किसी pod का venue payout, host payout और Duncit revenue का अनुमान लगाता है, उन्हीं नियमों से जो live finance engine इस्तेमाल करता है। इस वीडियो में inputs, प्रतिशत सेटिंग, expenses कार्ड, नतीजे और चार्ट समझाए गए हैं। कुछ सेव नहीं किया गया।"
+   },
+   "tags": [
+    "Finance",
+    "calculator",
+    "pod profit",
+    "what-if",
+    "planning"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_finance_settings",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.34,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.9,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 34.2,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 93.46,
+      "time": "1:33",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 107.09,
+      "time": "1:47",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.23,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 32.72,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.6,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 99.22,
+      "time": "1:39",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 113.8,
+      "time": "1:53",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "A what-if for one pod",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Price a pod before you run it",
+      "start": 17.6,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance and city teams",
+      "start": 30.2,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Inputs, splits, expenses and results",
+      "start": 34.5,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: no tool for this",
+      "start": 93.8,
+      "time": "1:33",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "एक pod का what-if",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "चलाने से पहले pod की कीमत तय करें",
+      "start": 18.5,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance और city टीमें",
+      "start": 33,
+      "time": "0:33",
+      "seg": "s03"
+     },
+     {
+      "topic": "इनपुट, बँटवारा, expenses और नतीजे",
+      "start": 38.9,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: इसका कोई tool नहीं",
+      "start": 99.5,
+      "time": "1:39",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-064",
+   "playlist": "M",
+   "order": 2,
+   "path": "M-calculators/FIN-064",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Pod Profit Calculator: multiple pods, saved comparisons and reports",
+    "hi": "Pod Profit Calculator: multiple pods, saved comparisons और reports"
+   },
+   "duration_seconds": {
+    "en": 124.37,
+    "hi": 133.3
+   },
+   "summary": {
+    "en": "The Multiple pods tab compares several pods side by side and saves the comparison for the whole finance team. This video shows the saved comparisons table, opens one to see its pod cards, the grand total and the charts, and explains the report actions: Download PDF, Email report, Save and Delete. Nothing was saved, emailed or deleted.",
+    "hi": "Multiple pods टैब कई pods की साथ-साथ तुलना करता है और तुलना को पूरी finance टीम के लिए सेव करता है। इस वीडियो में सेव की गई तुलनाओं की टेबल दिखाई गई है, एक को खोलकर उसके pod कार्ड, grand total और चार्ट दिखाए गए हैं, और report actions समझाए गए हैं: Download PDF, Email report, Save और Delete। कुछ सेव, ईमेल या डिलीट नहीं हुआ।"
+   },
+   "tags": [
+    "Finance",
+    "calculator",
+    "multiple pods",
+    "saved comparisons",
+    "reports",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_pod_calculators",
+     "mode": "R"
+    },
+    {
+     "name": "finance_pod_calculator",
+     "mode": "R"
+    },
+    {
+     "name": "finance_create_pod_calculator",
+     "mode": "W"
+    },
+    {
+     "name": "finance_delete_pod_calculator",
+     "mode": "W"
+    },
+    {
+     "name": "finance_email_pod_calculator",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.02,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.73,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 31.9,
+      "time": "0:31",
+      "title": "What you can do"
+     },
+     {
+      "start": 91.41,
+      "time": "1:31",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 117.88,
+      "time": "1:57",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.28,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.66,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.69,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 96.92,
+      "time": "1:36",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 126.9,
+      "time": "2:06",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Compare several pods and keep it",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Plan a month of pods",
+      "start": 19.3,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance and city teams",
+      "start": 29,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Saved comparisons, the editor and the report actions",
+      "start": 32.2,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_pod_calculators",
+      "start": 91.7,
+      "time": "1:31",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "कई pods की तुलना और उसे सहेजना",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "एक महीने के pods की योजना",
+      "start": 19.6,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance और city टीमें",
+      "start": 31,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "सेव की गई तुलनाएँ, एडिटर और report actions",
+      "start": 35,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_pod_calculators",
+      "start": 97.2,
+      "time": "1:37",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "A what-if for one pod",
+   "language": "en",
+   "video": "FIN-063",
+   "title": "Pod Profit Calculator: single pod",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "Price a pod before you run it",
+   "language": "en",
+   "video": "FIN-063",
+   "title": "Pod Profit Calculator: single pod",
+   "start": 17.6,
+   "time": "0:17",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "Finance and city teams",
+   "language": "en",
+   "video": "FIN-063",
+   "title": "Pod Profit Calculator: single pod",
+   "start": 30.2,
+   "time": "0:30",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "Inputs, splits, expenses and results",
+   "language": "en",
+   "video": "FIN-063",
+   "title": "Pod Profit Calculator: single pod",
+   "start": 34.5,
+   "time": "0:34",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "MCP: no tool for this",
+   "language": "en",
+   "video": "FIN-063",
+   "title": "Pod Profit Calculator: single pod",
+   "start": 93.8,
+   "time": "1:33",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "एक pod का what-if",
+   "language": "hi",
+   "video": "FIN-063",
+   "title": "Pod Profit Calculator: सिंगल pod",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "चलाने से पहले pod की कीमत तय करें",
+   "language": "hi",
+   "video": "FIN-063",
+   "title": "Pod Profit Calculator: सिंगल pod",
+   "start": 18.5,
+   "time": "0:18",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "Finance और city टीमें",
+   "language": "hi",
+   "video": "FIN-063",
+   "title": "Pod Profit Calculator: सिंगल pod",
+   "start": 33,
+   "time": "0:33",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "इनपुट, बँटवारा, expenses और नतीजे",
+   "language": "hi",
+   "video": "FIN-063",
+   "title": "Pod Profit Calculator: सिंगल pod",
+   "start": 38.9,
+   "time": "0:38",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "MCP: इसका कोई tool नहीं",
+   "language": "hi",
+   "video": "FIN-063",
+   "title": "Pod Profit Calculator: सिंगल pod",
+   "start": 99.5,
+   "time": "1:39",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "Compare several pods and keep it",
+   "language": "en",
+   "video": "FIN-064",
+   "title": "Pod Profit Calculator: multiple pods, saved comparisons and reports",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "Plan a month of pods",
+   "language": "en",
+   "video": "FIN-064",
+   "title": "Pod Profit Calculator: multiple pods, saved comparisons and reports",
+   "start": 19.3,
+   "time": "0:19",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "Finance and city teams",
+   "language": "en",
+   "video": "FIN-064",
+   "title": "Pod Profit Calculator: multiple pods, saved comparisons and reports",
+   "start": 29,
+   "time": "0:29",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "Saved comparisons, the editor and the report actions",
+   "language": "en",
+   "video": "FIN-064",
+   "title": "Pod Profit Calculator: multiple pods, saved comparisons and reports",
+   "start": 32.2,
+   "time": "0:32",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "MCP: finance_pod_calculators",
+   "language": "en",
+   "video": "FIN-064",
+   "title": "Pod Profit Calculator: multiple pods, saved comparisons and reports",
+   "start": 91.7,
+   "time": "1:31",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "कई pods की तुलना और उसे सहेजना",
+   "language": "hi",
+   "video": "FIN-064",
+   "title": "Pod Profit Calculator: multiple pods, saved comparisons और reports",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "एक महीने के pods की योजना",
+   "language": "hi",
+   "video": "FIN-064",
+   "title": "Pod Profit Calculator: multiple pods, saved comparisons और reports",
+   "start": 19.6,
+   "time": "0:19",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "Finance और city टीमें",
+   "language": "hi",
+   "video": "FIN-064",
+   "title": "Pod Profit Calculator: multiple pods, saved comparisons और reports",
+   "start": 31,
+   "time": "0:30",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "सेव की गई तुलनाएँ, एडिटर और report actions",
+   "language": "hi",
+   "video": "FIN-064",
+   "title": "Pod Profit Calculator: multiple pods, saved comparisons और reports",
+   "start": 35,
+   "time": "0:34",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "MCP: finance_pod_calculators",
+   "language": "hi",
+   "video": "FIN-064",
+   "title": "Pod Profit Calculator: multiple pods, saved comparisons और reports",
+   "start": 97.2,
+   "time": "1:37",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  }
+ ]
+}

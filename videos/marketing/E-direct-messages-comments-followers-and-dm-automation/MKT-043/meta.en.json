@@ -1,0 +1,165 @@
+{
+  "id": "MKT-043",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  "order": 5,
+  "language": "en",
+  "summary": "The AI answering one chat: the AI auto-reply section of a chat, why the AI pauses (asked for a person, an attempt to change its rules, a sensitive or unsure message, a limit reached) and Resume, the per-chat switch, and the reply options.",
+  "covers": [
+    {
+      "topic": "What AI auto-reply in a chat is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: automation with brakes",
+      "start": 14,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: managers turn it on",
+      "start": 23.5,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Pause reasons and Resume",
+      "start": 29.1,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "Reply options and the automation page",
+      "start": 49.9,
+      "time": "0:49",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: automation and the chat switch",
+      "start": 64.3,
+      "time": "1:04",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 90.37,
+  "title": "AI pause banners, the auto-reply switch and reply options",
+  "description": "The AI answering one chat: the AI auto-reply section of a chat, why the AI pauses (asked for a person, an attempt to change its rules, a sensitive or unsure message, a limit reached) and Resume, the per-chat switch, and the reply options.",
+  "labels": [
+    "Marketing",
+    "AI auto-reply",
+    "pause",
+    "reply options",
+    "DMs"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.69,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 23.2,
+      "time": "0:23",
+      "title": "Who uses it"
+    },
+    {
+      "start": 28.82,
+      "time": "0:28",
+      "title": "What you can do"
+    },
+    {
+      "start": 63.97,
+      "time": "1:03",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 81.51,
+      "time": "1:21",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_dm_automation",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_set_social_auto_reply",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show which chats have AI auto-reply on.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-043.en.1080p.mp4",
+    "MKT-043.en.720p.mp4",
+    "MKT-043.en.480p.mp4",
+    "MKT-043.en.360p.mp4",
+    "MKT-043.en.srt",
+    "MKT-043.en.vtt",
+    "MKT-043.en.transcript.txt",
+    "MKT-043.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-043.en.1080p.mp4",
+      "bytes": 16052469
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-043.en.720p.mp4",
+      "bytes": 7225496
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-043.en.480p.mp4",
+      "bytes": 3865971
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-043.en.360p.mp4",
+      "bytes": 2407573
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "No chat on production is paused by the AI and switching a chat's auto-reply is a write, so the pause banners and the switch are explained over the AI auto-reply section of a closed chat and the DM Automation page. Record on a test account if wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T21:26:35.757Z",
+  "playlist_dir": "E-direct-messages-comments-followers-and-dm-automation"
+}

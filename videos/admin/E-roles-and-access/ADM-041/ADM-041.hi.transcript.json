@@ -1,0 +1,63 @@
+{
+  "id": "ADM-041",
+  "lang": "hi",
+  "duration": 100.53,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.69,
+      "text": "Roles page Duncit के हर role की list है: built in system roles और वे custom roles जो आप जोड़ते हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.35,
+      "end": 20.97,
+      "text": "क्यों? Role तय करता है कि कौन-सा portal कौन खोल सकता है, इसलिए access यहीं design होता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.64,
+      "end": 24.4,
+      "text": "Super Admins इसे इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.06,
+      "end": 36.97,
+      "text": "हर row में key, name, वह portal जो role खोलता है, description, और type है: System या Custom। System roles locked हैं, इन्हें delete नहीं किया जा सकता।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 37.62,
+      "end": 54.89,
+      "text": "New Role एक dialog खोलता है। Key capital letters में एक slug है, शब्दों के बीच underscore के साथ। Name दो से एक सौ बीस characters का है, और description पाँच सौ तक हो सकती है। हम एक example भरकर cancel करते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 55.55,
+      "end": 70.6,
+      "text": "Custom role पर Edit से name, portal link और description बदलते हैं, पर key locked रहती है। Delete पर confirm पूछा जाता है। जिन लोगों के पास deleted role पहले से है, उनके account पर key बनी रहती है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 71.25,
+      "end": 94.26,
+      "text": "MCP से करें। असिस्टेंट से कहिए कि Admin portal के लिए description के साथ एक custom role बनाए। वह users roles table पढ़ता है, फिर reason के साथ users create role चलाता है। नया role तब तक कुछ नहीं देता जब तक उसे लोगों को न दिया जाए। Update और delete role के लिए भी आपकी हाँ चाहिए।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 95.93,
+      "end": 98.03,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "ONB-076",
+  "lang": "hi",
+  "duration": 78.54,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 18.97,
+      "text": "Start AI research form के निचले हिस्से में filters हैं: category, keywords, minimum quality और compatibility, capacity, सबसे ऊँची price, repeat, और दो require switches।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.62,
+      "end": 23.32,
+      "text": "Filters result list को छोटी और काम की रखते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.98,
+      "end": 25.76,
+      "text": "Onboarding managers।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.42,
+      "end": 42.54,
+      "text": "Super category, category और sub category चुनिए, और keywords जोड़िए, जैसे pottery या board games। फिर minimum quality score, minimum compatibility, minimum और maximum capacity और सबसे ऊँची price तय कीजिए।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.2,
+      "end": 58.17,
+      "text": "Repeat research को हर कुछ समय में दोबारा चला सकता है, या बिल्कुल नहीं। दोनों switches phone या email, या साबित हुए past events को ज़रूरी बनाते हैं। मैं शुरू करने से पहले form बंद कर देता हूँ।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 58.83,
+      "end": 72.29,
+      "text": "असिस्टेंट आपके filters और सेव होने वाले reason के साथ strategic start research से शुरू करता है, फिर strategic get research status से उसे follow करता है। Start करने से web searches खर्च होती हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 73.94,
+      "end": 76.04,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+Verification tab: approve or reject KYC
+ADM-026 · EN
+
+[0:05] What it is
+The Verification tab lists the checks of a person: identity, address, email, phone, WhatsApp, Aadhaar, PAN and the bank account.
+
+[0:15] Why it exists
+Why? It ties payouts and trust to an identity that was checked.
+
+[0:21] Who uses it
+Onboarding and support reviewers use it.
+
+[0:25] What you can do
+Each row has a status: not verified, under review, approved or rejected. Open the document link to see what was sent, and read the result of the vendor check in Details.
+In the Review column, a reviewer presses Approve, or Reject with a reason. The reason is required for a rejection. We never press these on a real account.
+
+[0:50] Do it with MCP
+Do it with MCP. Ask the assistant to show the verification rows that are under review. It calls users user verifications table, which only reads. Approving or rejecting uses users review verification, which has no confirmation step of its own, so ask before it runs.
+
+[1:12] Outro
+Thanks for watching.

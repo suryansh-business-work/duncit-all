@@ -1,0 +1,56 @@
+{
+  "id": "MKT-041",
+  "lang": "hi",
+  "duration": 95.08,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 11.81,
+      "text": "कोई chat चुनें और उसकी conversation बीच में खुलती है, दाईं ओर details के साथ।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 12.69,
+      "end": 19.28,
+      "text": "क्यों? आप एक ही जगह पढ़ते और जवाब देते हैं, व्यक्ति की history बगल में होती है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.94,
+      "end": 23.16,
+      "text": "Support और sales staff यहीं से reply करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.82,
+      "end": 40.31,
+      "text": "हर message पर समय और three-dot menu है: text copy करें, या जहाँ network allow करे वहाँ delete करें; Instagram नहीं करता, X करता है। Editing को not supported दिखाया जाता है। Shared posts attachments की तरह दिखते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 40.97,
+      "end": 65.12,
+      "text": "नीचे window की स्थिति है। Meta, business को व्यक्ति के आखिरी message के बाद सिर्फ़ चौबीस घंटे reply करने देता है, या human agent reply चालू होने पर सात दिन। यह chat बंद है, इसलिए बताया गया है कि व्यक्ति ने आखिरी बार कब लिखा। खुली होने पर composer में character limit और emoji है, और Enter से message जाता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 65.79,
+      "end": 83.69,
+      "text": "MCP से पूछिए: इस chat का सार बताओ और reply draft करो, भेजो मत। असिस्टेंट marketing_social_conversation पढ़ता है। marketing_send_social_chat_message और सिर्फ़ X के लिए marketing_delete_social_message, हर एक confirm माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 85.36,
+      "end": 94.18,
+      "text": "अगले वीडियो में Composer extras: files, location, AI suggest reply और fill-in-the-blanks। धन्यवाद।"
+    }
+  ]
+}

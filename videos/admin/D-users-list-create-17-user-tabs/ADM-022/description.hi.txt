@@ -1,0 +1,17 @@
+अकाउंट Activate, Deactivate, Block और Delete करें
+
+User header के status बटन। आप Deactivate और Activate, Block और Unblock, और Delete का confirmation dialog देखेंगे, जो खोला और cancel किया जाता है। Deactivate और Block सिर्फ़ दिखाए जाते हैं: वे बिना confirmation के तुरंत असर करते हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:11 यह क्यों है
+0:19 कौन इस्तेमाल करता है
+0:23 आप क्या कर सकते हैं
+0:57 MCP से कैसे करें
+1:22 समापन
+
+MCP tools: users_update_user (बदलाव), users_delete_user (बदलाव)
+सैंपल प्रॉम्प्ट: "Suspend user dummy@example.com. I will tell you the reason."
+
+#Duncit #Admin #userdetails #status #deactivate #block #delete

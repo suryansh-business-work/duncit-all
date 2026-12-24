@@ -1,0 +1,167 @@
+{
+  "id": "ADM-022",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (list, create, 17 user tabs)"
+  },
+  "order": 5,
+  "language": "en",
+  "summary": "The status buttons in the user header. You see Deactivate and Activate, Block and Unblock, and the Delete confirmation dialog, which is opened and cancelled. Deactivate and Block are only pointed at: they act at once, with no confirmation.",
+  "covers": [
+    {
+      "topic": "The status buttons",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: stop or restore fast",
+      "start": 12.6,
+      "time": "0:12",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses them",
+      "start": 18.8,
+      "time": "0:18",
+      "seg": "s03"
+    },
+    {
+      "topic": "Deactivate and Block act at once",
+      "start": 22,
+      "time": "0:21",
+      "seg": "s04"
+    },
+    {
+      "topic": "Delete confirmation, cancelled",
+      "start": 39.8,
+      "time": "0:39",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: users_update_user, users_delete_user",
+      "start": 54.2,
+      "time": "0:54",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 81.07,
+  "title": "Activate, deactivate, block and delete an account",
+  "description": "The status buttons in the user header. You see Deactivate and Activate, Block and Unblock, and the Delete confirmation dialog, which is opened and cancelled. Deactivate and Block are only pointed at: they act at once, with no confirmation.",
+  "labels": [
+    "Admin",
+    "user details",
+    "status",
+    "deactivate",
+    "block",
+    "delete"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 12.32,
+      "time": "0:12",
+      "title": "Why it exists"
+    },
+    {
+      "start": 18.46,
+      "time": "0:18",
+      "title": "Who uses it"
+    },
+    {
+      "start": 21.69,
+      "time": "0:21",
+      "title": "What you can do"
+    },
+    {
+      "start": 53.9,
+      "time": "0:53",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 76.17,
+      "time": "1:16",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "users_update_user",
+      "mode": "W"
+    },
+    {
+      "name": "users_delete_user",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Suspend user dummy@example.com. I will tell you the reason.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ADM-022.en.1080p.mp4",
+    "ADM-022.en.720p.mp4",
+    "ADM-022.en.480p.mp4",
+    "ADM-022.en.360p.mp4",
+    "ADM-022.en.srt",
+    "ADM-022.en.vtt",
+    "ADM-022.en.transcript.txt",
+    "ADM-022.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-022.en.1080p.mp4",
+      "bytes": 9722709
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-022.en.720p.mp4",
+      "bytes": 4750647
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-022.en.480p.mp4",
+      "bytes": 2553941
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-022.en.360p.mp4",
+      "bytes": 1642688
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T23:14:43.137Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "Deactivate and Block are NEVER pressed: they change the status at once with no confirmation (finding ADM-B05, QA-90), and this is the owner own account. The Delete dialog is opened and cancelled. Owner decision: add a confirmation to Deactivate and Block."
+}

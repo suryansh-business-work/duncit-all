@@ -1,0 +1,56 @@
+{
+  "id": "ADM-044",
+  "lang": "hi",
+  "duration": 84.67,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.27,
+      "text": "Approvals page हर उस request का inbox है जो अलग-अलग portals से आकर admin के फ़ैसले का इंतज़ार करती है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.93,
+      "end": 20.19,
+      "text": "क्यों? Mail threads से एक queue आसान है, और हर फ़ैसला record में रहता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.86,
+      "end": 25.56,
+      "text": "जो admins requests approve करते हैं वे इसे इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.22,
+      "end": 38.7,
+      "text": "Pending, Approved, Denied और All के बीच बदलिए। Columns में subject, request का kind, वह portal जहाँ से आई, किसने माँगा, कब, और status दिखता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.65,
+      "end": 58.4,
+      "text": "Review करने के लिए pending row खोलिए। Approve request को पूरा करता है। Deny के लिए reason ज़रूरी है, जिसे माँगने वाला व्यक्ति पढ़ सकता है। अभी कुछ इंतज़ार में नहीं है, इसलिए table यही बताती है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 59.05,
+      "end": 78.4,
+      "text": "MCP से करें। तीन दिन से पुराने pending approvals माँगिए, सबसे पुराने पहले। असिस्टेंट users approval requests table पढ़ता है। फ़ैसले के लिए वह users approve request या users deny request इस्तेमाल करता है, और दोनों आपकी हाँ का इंतज़ार करते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 80.07,
+      "end": 82.17,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

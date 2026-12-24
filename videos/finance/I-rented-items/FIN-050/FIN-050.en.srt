@@ -1,0 +1,141 @@
+1
+00:00:05,849 --> 00:00:07,624
+This is Rental Settings.
+
+2
+00:00:08,287 --> 00:00:13,487
+It holds the rules every rented item runs
+under: the terms guests agree to,
+
+3
+00:00:13,512 --> 00:00:16,399
+Duncit’s commission and what is refunded
+when.
+
+4
+00:00:17,192 --> 00:00:18,780
+Why does it exist?
+
+5
+00:00:19,442 --> 00:00:25,217
+You decide commission, refund and deposit
+rules once, and every rental follows them.
+
+6
+00:00:25,892 --> 00:00:29,855
+A rental that is already closed keeps the
+rules it closed with.
+
+7
+00:00:30,626 --> 00:00:33,401
+Finance managers change these rules.
+
+8
+00:00:34,076 --> 00:00:35,814
+Analysts can read them.
+
+9
+00:00:36,607 --> 00:00:39,082
+Rentals are on is the main switch.
+
+10
+00:00:39,744 --> 00:00:45,299
+Off hides Pod Rent everywhere and refuses
+new rentals, while rentals already paid
+
+11
+00:00:45,319 --> 00:00:46,532
+for carry on.
+
+12
+00:00:47,194 --> 00:00:52,012
+Terms and conditions is rich text that
+every guest agrees to before renting,
+
+13
+00:00:52,032 --> 00:00:54,770
+and Improve with AI can help word it.
+
+14
+00:00:55,369 --> 00:00:59,662
+Duncit commission on rent is a percent,
+taken from the rent only,
+
+15
+00:00:59,682 --> 00:01:01,244
+never from a deposit.
+
+16
+00:01:01,907 --> 00:01:06,200
+Refund rent when a guest leaves the pod
+applies when their spot is filled,
+
+17
+00:01:06,220 --> 00:01:09,920
+and a cancelled pod always refunds rent
+and deposits.
+
+18
+00:01:10,582 --> 00:01:15,170
+Deposits are refundable decides if the
+guest gets the deposit back.
+
+19
+00:01:15,832 --> 00:01:21,512
+When it is on, Duncit refunds the deposit,
+less any damage claim, through Razorpay
+
+20
+00:01:21,532 --> 00:01:23,357
+once the item is back.
+
+21
+00:01:24,020 --> 00:01:28,369
+When it is off, the whole deposit goes to
+the venue in its payout.
+
+22
+00:01:29,045 --> 00:01:32,220
+Renting closes sets the hours before the
+pod.
+
+23
+00:01:32,882 --> 00:01:37,887
+And Auto-release deposits after sets the
+days after the pod when an unmarked item
+
+24
+00:01:37,907 --> 00:01:39,319
+counts as returned.
+
+25
+00:01:39,994 --> 00:01:41,982
+Save is only pointed at.
+
+26
+00:01:44,309 --> 00:01:48,784
+The MCP way: ask Claude for the rental
+settings right now.
+
+27
+00:01:49,409 --> 00:01:52,709
+It runs venues_rental_settings,
+read only.
+
+28
+00:01:53,384 --> 00:01:55,159
+A change uses
+venues_update_rental_settings,
+
+29
+00:01:56,596 --> 00:01:58,047
+which needs a reason.
+
+30
+00:01:59,853 --> 00:02:03,753
+Next, Business Identity and the live
+invoice preview.
+
+31
+00:02:04,416 --> 00:02:05,853
+Thanks for watching.

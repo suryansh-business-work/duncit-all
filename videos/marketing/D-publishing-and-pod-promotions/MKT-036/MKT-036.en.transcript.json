@@ -1,0 +1,56 @@
+{
+  "id": "MKT-036",
+  "lang": "en",
+  "duration": 87.48,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.19,
+      "text": "Pod promotions are automatic posts for upcoming pods: a banner made from the pod's own details, posted ahead of it with a short tracking link."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.84,
+      "end": 24.98,
+      "text": "Why? Every pod gets promoted without anyone writing a post by hand, and the tracking link shows what each promotion brought in."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.64,
+      "end": 28.32,
+      "text": "The marketing and city teams watch it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.98,
+      "end": 38.81,
+      "text": "The counters follow a promotion from start to money: planned, scheduled, published and failed, then link clicks, bookings, payments and revenue."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 39.47,
+      "end": 60.34,
+      "text": "The Promotions table has one row per pod, soonest first, with its status, banner, clicks, bookings and revenue. Opening a row shows the banner, the caption, the tracking link to copy, and the funnel. A promotion can be cancelled after a confirm. No pods have been promoted yet."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 61.01,
+      "end": 77.7,
+      "text": "With MCP, ask: which pod promotions failed this week and why? The assistant reads marketing_pod_promo_summary, marketing_pod_promos_table and marketing_pod_promo. marketing_cancel_pod_promo asks you to confirm."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 79.36,
+      "end": 86.58,
+      "text": "Next, Pod promotions: preview a pod, make banners and schedule. Thanks for watching."
+    }
+  ]
+}

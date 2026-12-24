@@ -1,0 +1,56 @@
+{
+  "id": "ONB-064",
+  "lang": "hi",
+  "duration": 75.03,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.96,
+      "text": "Response drawer एक response दिखाता है: summary, CRM और user matches, tracking और जवाब।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.22,
+      "end": 25.4,
+      "text": "Staff जवाब को Duncit में पहले से मौजूद व्यक्ति से जोड़ते हैं और देखते हैं कि वह कहाँ से आया।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.07,
+      "end": 28.36,
+      "text": "Onboarding और marketing staff।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.03,
+      "end": 45.02,
+      "text": "Response को deep link से सीधे खोला जा सकता है। Summary पढ़िए, फिर CRM और user matches, जो पहले से मौजूद lead या account दिखाते हैं। फिर UTM values के साथ यह कहाँ से आया, और जवाब।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.67,
+      "end": 54.72,
+      "text": "Response को confirm dialog से delete किया जा सकता है। मैं उसे cancel करता हूँ, क्योंकि वह असली जवाब हटा देता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 55.38,
+      "end": 68.76,
+      "text": "असिस्टेंट response और उसके CRM match को onboarding external survey response से पढ़ता है। उसे delete करना onboarding delete external survey response है, जो रुककर पहले आपकी हाँ माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 70.43,
+      "end": 72.53,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

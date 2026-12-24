@@ -1,0 +1,187 @@
+{
+  "id": "CRM-004",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "पोर्टल और MCP ट्रैक"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "हर tool पर mcp_reason, mcp_confirm और mcp_guard; Activity में रोके गए कॉल (Invalid, Denied, Blocked) और उनका सही कारण; Settings में write kill switch और injection guard।",
+  "covers": [
+    {
+      "topic": "हर CRM tool call की जाँचें",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "tool के नियम: mcp_reason, mcp_confirm, mcp_guard",
+      "start": 42.7,
+      "time": "0:42",
+      "seg": "s04"
+    },
+    {
+      "topic": "Activity: delete के साथ आपकी हाँ और कारण",
+      "start": 61.4,
+      "time": "1:01",
+      "seg": "s05"
+    },
+    {
+      "topic": "रोके गए कॉल: Invalid, Denied, Blocked",
+      "start": 76.1,
+      "time": "1:16",
+      "seg": "s06"
+    },
+    {
+      "topic": "कॉल क्यों रुका: कुछ सेव नहीं, यूज़र से पूछिए",
+      "start": 104.9,
+      "time": "1:44",
+      "seg": "s07"
+    },
+    {
+      "topic": "Settings: write kill switch और injection guard (मैनेजर)",
+      "start": 153.8,
+      "time": "2:33",
+      "seg": "s08"
+    },
+    {
+      "topic": "MCP: आपका अपना इस्तेमाल और tool के नियम",
+      "start": 175.5,
+      "time": "2:55",
+      "seg": "s09"
+    }
+  ],
+  "duration_seconds": 208.5,
+  "title": "CRM MCP सुरक्षा: परमिशन, कारण, कन्फर्मेशन और लिमिट",
+  "description": "हर CRM tool call चलने से पहले जिन जाँचों से गुज़रता है: आपकी अपनी परमिशन, कॉल के साथ सेव होने वाला एक लाइन का कारण, delete से पहले आपकी हाँ, पोर्टल फ़ॉर्म जैसे ही field नियम, और injection guard। MCP कंसोल पर हम एक tool के नियम पढ़ते हैं, Activity में delete ढूँढते हैं जिनके कारण में यूज़र की मंज़ूरी लिखी है, रोके गए कॉल (Invalid, Denied, Blocked) फ़िल्टर करते हैं, एक खोलकर पढ़ते हैं कि कुछ सेव क्यों नहीं हुआ, और मैनेजर का kill switch बिना छुए देखते हैं।",
+  "labels": [
+    "CRM",
+    "MCP",
+    "safety",
+    "permissions",
+    "mcp_reason",
+    "mcp_confirm",
+    "injection guard",
+    "activity log",
+    "MCP console"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 19.49,
+      "time": "0:19",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 30.1,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 42.36,
+      "time": "0:42",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 175.16,
+      "time": "2:55",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 198.63,
+      "time": "3:18",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "mcp_my_usage",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_describe_tool",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show what I changed through MCP today, and which of those needed confirmation.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-004.hi.1080p.mp4",
+    "CRM-004.hi.720p.mp4",
+    "CRM-004.hi.480p.mp4",
+    "CRM-004.hi.360p.mp4",
+    "CRM-004.hi.srt",
+    "CRM-004.hi.vtt",
+    "CRM-004.hi.transcript.txt",
+    "CRM-004.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-004.hi.1080p.mp4",
+      "bytes": 23087397
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-004.hi.720p.mp4",
+      "bytes": 11296259
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-004.hi.480p.mp4",
+      "bytes": 6548956
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-004.hi.360p.mp4",
+      "bytes": 4232754
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s06#18 hover: not found: {\"text\":\"Invalid\",\"nth\":0,\"exact\":true}",
+      "s07#0 click: not found: {\"text\":\"Pre-screen independent Lucknow prospects for duplicates, no import.\",\"nth\":0,\"exact\":true}",
+      "s07#1 waitFor: not found: {\"text\":\"Error message\",\"exact\":false}",
+      "s07#2 zoom: not found: {\"text\":\"Nothing was saved\",\"exact\":false}",
+      "s07#3 hover: not found: {\"text\":\"Nothing was saved\",\"nth\":0,\"exact\":false}"
+    ]
+  },
+  "notes": [
+    "Recorded on the live MCP console (mcp.duncit.com), read-only, signed in as the super admin. Only searching, filtering and opening rows were done; no MCP setting was changed or saved, and no connection was touched.",
+    "The refused calls shown are real earlier calls from the activity log, not test calls made for this video.",
+    "needs_decision: the plan names a fixed 30 writes per minute limit. The server takes its MCP pace limit from the Rate Limiting console, so the video does not quote a number.",
+    "mcp_my_usage returns totals (calls, errors, blocked calls, most-used tools, apps, calls per day), not a call-by-call list; the narration says so and points to Activity for the list."
+  ],
+  "validation": {
+    "ok": false,
+    "errors": [
+      "duration 208.5 > 180"
+    ]
+  },
+  "generated_at": "2026-12-24T01:36:45.674Z",
+  "playlist_dir": "A-portal-and-mcp-track"
+}

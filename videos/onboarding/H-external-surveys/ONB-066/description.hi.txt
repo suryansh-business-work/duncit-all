@@ -1,0 +1,17 @@
+क्लोज़, रीओपन, ड्राफ्ट में वापस और डिलीट
+
+Survey Publish, Close, Reopen और Back to draft से गुज़रता है, और उसे delete भी किया जा सकता है। ये actions row menu में हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:23 किस काम आता है
+0:26 आप क्या कर सकते हैं
+0:54 MCP से कैसे करें
+1:08 समापन
+
+MCP tools: onboarding_set_external_survey_status (बदलाव), onboarding_delete_external_survey (बदलाव)
+सैंपल प्रॉम्प्ट: "Close survey SURVEY-DEMO-1. Do not delete it."
+
+#Duncit #Onboarding #externalsurveys #close #reopen #delete #status

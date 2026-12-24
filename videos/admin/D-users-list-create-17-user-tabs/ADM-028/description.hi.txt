@@ -1,0 +1,17 @@
+Interests और Badges टैब
+
+व्यक्ति को क्या पसंद है और उसने कौन से badges कमाए। आप level के हिसाब से interest chips, Super category, Category और Subcategory, और फिर व्यक्ति को मिले badges का grid देखेंगे। दोनों tabs read only हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:21 कौन इस्तेमाल करता है
+0:25 आप क्या कर सकते हैं
+0:46 MCP से कैसे करें
+1:02 समापन
+
+MCP tools: users_user (सिर्फ़ पढ़ना), engagement_user_badges (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Which badges has Asha earned, and when?"
+
+#Duncit #Admin #userdetails #interests #badges

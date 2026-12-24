@@ -1,0 +1,179 @@
+{
+  "id": "MKT-066",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  "order": 10,
+  "language": "en",
+  "summary": "Create › Video Generation: AI video rendered on your own graphics card through ComfyUI, the four-step guide, the paired computer card, the New video dialog (idea, audience, platform, aspect) and the videos table.",
+  "covers": [
+    {
+      "topic": "What Video Generation is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: no cloud video bill",
+      "start": 13.6,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: marketers with an NVIDIA computer",
+      "start": 21.7,
+      "time": "0:21",
+      "seg": "s03"
+    },
+    {
+      "topic": "The four steps",
+      "start": 27.1,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "The computer card and the lock",
+      "start": 41.5,
+      "time": "0:41",
+      "seg": "s05"
+    },
+    {
+      "topic": "New video and the table",
+      "start": 52.6,
+      "time": "0:52",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: marketing_video_gen_setup",
+      "start": 67.8,
+      "time": "1:07",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 93.73,
+  "title": "Video Generation: the list, guide and a new video",
+  "description": "Create › Video Generation: AI video rendered on your own graphics card through ComfyUI, the four-step guide, the paired computer card, the New video dialog (idea, audience, platform, aspect) and the videos table.",
+  "labels": [
+    "Marketing",
+    "video generation",
+    "comfyui",
+    "ai video",
+    "new video"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.29,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 21.45,
+      "time": "0:21",
+      "title": "Who uses it"
+    },
+    {
+      "start": 26.75,
+      "time": "0:26",
+      "title": "What you can do"
+    },
+    {
+      "start": 67.46,
+      "time": "1:07",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 84.86,
+      "time": "1:24",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_video_gen_projects",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_video_gen_setup",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_create_video_gen_project",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_delete_video_gen_project",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "Can I generate a video now? If not, why?",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-066.en.1080p.mp4",
+    "MKT-066.en.720p.mp4",
+    "MKT-066.en.480p.mp4",
+    "MKT-066.en.360p.mp4",
+    "MKT-066.en.srt",
+    "MKT-066.en.vtt",
+    "MKT-066.en.transcript.txt",
+    "MKT-066.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-066.en.1080p.mp4",
+      "bytes": 19738473
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-066.en.720p.mp4",
+      "bytes": 8627708
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-066.en.480p.mp4",
+      "bytes": 4451041
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-066.en.360p.mp4",
+      "bytes": 2707552
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T04:21:32.905Z",
+  "playlist_dir": "F-create-reel-studio-video-generation-banners-media-library-google-drive"
+}

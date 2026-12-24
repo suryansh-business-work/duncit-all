@@ -1,0 +1,17 @@
+Super Admins पैनल: Grant और Revoke
+
+उन लोगों की छोटी list जिनके लिए हर console खुला है। आप Super Admins panel देखेंगे: root admin chip और warning के साथ, और किसी को खोजने का search box (टाइप किया, चुना कभी नहीं)।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:23 कौन इस्तेमाल करता है
+0:29 आप क्या कर सकते हैं
+1:11 MCP से कैसे करें
+1:34 समापन
+
+MCP tools: users_users (सिर्फ़ पढ़ना), users_grant_admin_access (बदलाव), users_revoke_admin_access (बदलाव)
+सैंपल प्रॉम्प्ट: "Who are the Super Admins right now?"
+
+#Duncit #Admin #roles #superadmin #grant #revoke

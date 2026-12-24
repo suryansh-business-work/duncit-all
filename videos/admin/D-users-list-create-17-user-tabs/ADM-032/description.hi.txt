@@ -1,0 +1,17 @@
+Account Health: स्कोर, एडजस्ट और हिस्ट्री
+
+0 से 100 का standing score, red, yellow या green band के साथ। आप ring और उसके base, adjustment और final numbers, Adjust dialog (खोला और cancel किया, सेव कभी नहीं) और adjustment history देखेंगे।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:22 कौन इस्तेमाल करता है
+0:26 आप क्या कर सकते हैं
+1:09 MCP से कैसे करें
+1:34 समापन
+
+MCP tools: users_user_account_health (सिर्फ़ पढ़ना), users_adjust_health (बदलाव), users_edit_adjustment (बदलाव), users_delete_adjustment (बदलाव)
+सैंपल प्रॉम्प्ट: "Reduce Asha's account health by 10 with the remark 'Repeated late cancellations'. Preview first."
+
+#Duncit #Admin #userdetails #accounthealth #adjust #history

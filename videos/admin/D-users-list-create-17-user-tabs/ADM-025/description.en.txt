@@ -1,0 +1,17 @@
+Host categories editor for HOST users
+
+The list of Super category, Category and Sub category that a host is approved for. You see the Host role switch in Portal Access, which opens the editor, the category rows, and why the list limits which pods a host can create. The dialog is closed without saving. Filmed on a real approved host, read-only.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:21 Who uses it
+0:24 What you can do
+0:58 Do it with MCP
+1:20 Outro
+
+MCP tools: hosts_host_by_user (read-only), hosts_admin_set_host_categories (writes)
+Sample prompt: "Show which categories host Asha is approved for, then add Pottery."
+
+#Duncit #Admin #userdetails #access #hostcategories #HOST

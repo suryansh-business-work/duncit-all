@@ -1,0 +1,17 @@
+Email Verifier: bulk upload and history
+
+Bulk check verifies a whole CSV or Excel file of email addresses in the background, up to five thousand at a time. The Verification history keeps single and bulk checks together, with search, filters and column choices.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:21 Who uses it
+0:25 What you can do
+1:19 Do it with MCP
+1:40 Outro
+
+MCP tools: crm_crm_verify_emails_bulk (writes), crm_crm_email_verifications_table (read-only)
+Sample prompt: "Verify these emails."
+
+#Duncit #CRM #emailverifier #bulk #history #MCP

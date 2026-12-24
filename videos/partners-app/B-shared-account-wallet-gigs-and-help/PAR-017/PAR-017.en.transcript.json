@@ -1,0 +1,56 @@
+{
+  "id": "PAR-017",
+  "lang": "en",
+  "duration": 76.35,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 10.71,
+      "text": "Support is a contact form that sends your question straight to the Duncit team."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 11.36,
+      "end": 19.26,
+      "text": "Why? When an FAQ cannot fix it, a form gives your problem a tracked route instead of a lost message."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.92,
+      "end": 28.68,
+      "text": "Any partner with a problem: a venue request, a host application, a product listing, a payout, or something technical."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.33,
+      "end": 37.36,
+      "text": "Your name and email are filled in for you. Pick a category, such as Payout or earning, so it reaches the right team."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 38.02,
+      "end": 52.8,
+      "text": "Write a short subject and a clear message: what happened, which pod or venue, and when. Send to support files it, and a green message confirms it. We stop here so no real request is sent."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 53.47,
+      "end": 70.08,
+      "text": "Ask: send a support message about a payout question. The assistant uses website submit contact form, a write that needs a reason. It asks you for every missing field, like the subject and message, and never makes them up."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 71.75,
+      "end": 73.33,
+      "text": "Thanks for watching."
+    }
+  ]
+}

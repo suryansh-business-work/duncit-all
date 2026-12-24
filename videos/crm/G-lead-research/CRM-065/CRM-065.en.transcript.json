@@ -1,0 +1,63 @@
+{
+  "id": "CRM-065",
+  "lang": "en",
+  "duration": 79.02,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 12.47,
+      "text": "From the review queue you decide in bulk: add candidates to the CRM as leads, or reject them."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.13,
+      "end": 17.05,
+      "text": "The CRM stays clean of weak or duplicate leads."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 17.72,
+      "end": 21.32,
+      "text": "Sales ops, clearing the queue after research."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 21.98,
+      "end": 29.55,
+      "text": "Tick the rows you want. Two buttons appear in the toolbar, with the count: Reject and Add to CRM."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 30.21,
+      "end": 46.68,
+      "text": "Add to CRM adds only qualified candidates that are not already in the CRM, each with its own result. Add even if not qualified is for ones you checked yourself; duplicates are never added. We cancel here."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 47.35,
+      "end": 57.14,
+      "text": "Reject removes candidates from the queue without adding them. A short reason, up to 300 characters, is saved with the decision."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 59.41,
+      "end": 72.01,
+      "text": "With MCP, add_qualified_leads adds candidates and crm_reject_crm_lead_candidates rejects them. Both change data, so they ask for your confirmation and a reason."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 73.68,
+      "end": 78.12,
+      "text": "Next, the candidate drawer. Thanks for watching."
+    }
+  ]
+}

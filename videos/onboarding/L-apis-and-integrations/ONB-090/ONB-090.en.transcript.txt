@@ -1,0 +1,21 @@
+Integrations: built-in channels and partner API clients
+ONB-090 · EN
+
+[0:05] What it is
+The Integrations tab lists the built-in channels, which are Email, Duncit MCP, OpenWA and the website, and below them the partner API clients.
+
+[0:16] Why it exists
+Switching a channel off stops applicants on it at once, so it is tightly controlled.
+
+[0:23] What it is used for
+Onboarding managers.
+
+[0:25] What you can do
+Each built-in channel has an on and off switch, and shows its last success and last failure. Turning one off asks you to confirm. I only read the switches.
+Below, Partner API clients lists each partner with a key. Add API client opens the form: the partner's name, the scopes it may use and its requests per minute. The key is shown once when it is created, so it is never recorded here. A key can be rotated and a client revoked, each after a confirm. I cancel the form.
+
+[1:03] Do it with MCP
+The assistant reads channels and clients with onboarding onboarding integrations. Switching a channel with onboarding update onboarding integration, and revoking a client with onboarding revoke onboarding api client, both ask for your yes. Creating or rotating a key has no tool, because the key is shown only once.
+
+[1:26] Outro
+Thanks for watching.

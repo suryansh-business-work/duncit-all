@@ -13,10 +13,10 @@ All partners, before their first withdrawal. It is the same page in every studio
 [0:32] What you can do
 Identity takes a photo or PDF of an ID document, up to 4 megabytes, through Upload document. An admin reviews it, and AI Monitoring checks the file.
 Address asks for two lines, state, city and pincode, then Submit address. Email is verified by the app when you signed up.
-Phone number and WhatsApp number each use Send code: a code arrives, you type it in, and the chip turns Verified. Your numbers stay blurred here.
+Phone number and WhatsApp number each use Send code: a code arrives, you type it in, and the chip turns Verified.
 
-[1:06] Do it with MCP
+[1:04] Do it with MCP
 There is no MCP tool for verification on the Partners connector. Documents and codes are for the person only; the read-only account health tool only shows your standing.
 
-[1:20] Outro
+[1:17] Outro
 Thanks for watching.

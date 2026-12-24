@@ -1,0 +1,164 @@
+{
+  "id": "PAR-031",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "C",
+    "name": "Venue Studio: रजिस्टर और सेटअप"
+  },
+  "order": 10,
+  "language": "hi",
+  "summary": "Fees and Minimum Spend पेज: minimum guests, response time, प्रति booking अपेक्षित business, minimum spend, free booking और auto-accept वाले booking offers, फिर deposit, cleaning, pet fee और GST वाला fees card।",
+  "covers": [
+    {
+      "topic": "What this page is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: clear terms first",
+      "start": 16.9,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: approved venues",
+      "start": 23.4,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Booking offers card",
+      "start": 26.2,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Fees card and GST",
+      "start": 48,
+      "time": "0:48",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: venues_update_venue_settings, venues_update_venue_pricing",
+      "start": 61.6,
+      "time": "1:01",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 78.93,
+  "title": "Fees और minimum spend (booking offers)",
+  "description": "Fees and Minimum Spend पेज: minimum guests, response time, प्रति booking अपेक्षित business, minimum spend, free booking और auto-accept वाले booking offers, फिर deposit, cleaning, pet fee और GST वाला fees card।",
+  "labels": [
+    "Partners App",
+    "Venue Studio",
+    "fees",
+    "minimum spend",
+    "GST"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.59,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 23.06,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 25.93,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 61.3,
+      "time": "1:01",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 74.03,
+      "time": "1:14",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "venues_update_venue_settings",
+      "mode": "W"
+    },
+    {
+      "name": "venues_update_venue_pricing",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Set the minimum guests to 10.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-031.hi.1080p.mp4",
+    "PAR-031.hi.720p.mp4",
+    "PAR-031.hi.480p.mp4",
+    "PAR-031.hi.360p.mp4",
+    "PAR-031.hi.srt",
+    "PAR-031.hi.vtt",
+    "PAR-031.hi.transcript.txt",
+    "PAR-031.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-031.hi.1080p.mp4",
+      "bytes": 15418356
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-031.hi.720p.mp4",
+      "bytes": 6381534
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-031.hi.480p.mp4",
+      "bytes": 3485949
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-031.hi.360p.mp4",
+      "bytes": 2149312
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T06:33:00.681Z",
+  "playlist_dir": "C-venue-studio-register-and-set-up"
+}

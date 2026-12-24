@@ -1,0 +1,56 @@
+{
+  "id": "MKT-056",
+  "lang": "hi",
+  "duration": 99.02,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.05,
+      "text": "DM Automation का दूसरा हिस्सा AI का स्वभाव और सीमाएँ हैं: वह कब जवाब देता है, कैसा सुनाई देता है, और कब इंसान को सौंपता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.7,
+      "end": 24.08,
+      "text": "क्यों? ताकि हर जवाब Duncit जैसा लगे और सिर्फ़ वही कहे जो किसी को भी बताया जा सकता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.73,
+      "end": 26.73,
+      "text": "Managers इसे लिखते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.38,
+      "end": 52.01,
+      "text": "AI कब जवाब दे: किसी भी समय, या तय घंटों में, जिसके बाद chats इंतज़ार करती हैं। Tone, और क्या वह जवाब chat history या आपके prompt पर आधारित करे। Auto-detect language उनकी भाषा में लिखता है। What the AI may also say में सिर्फ़ public facts होते हैं, और उसके पहले जवाब की पहली line बता सकती है कि वह AI है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 52.66,
+      "end": 74.83,
+      "text": "Handing over: इंसान माँगने वाले words chat रोकते हैं, उसे unread और Flagged करते हैं, और आपका लिखा message भेजते हैं। Follow-up कुछ घंटे चुप्पी के बाद ज़्यादा से ज़्यादा एक message भेजता है। Chat care हर message के बाद sentiment पढ़ता है और chats को leads से सिर्फ़ सटीक handle, phone या email पर map करता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 75.5,
+      "end": 90.6,
+      "text": "MCP से पूछिए: अभी का tone और hand-over keywords दिखाओ। वही दो tools: marketing_social_dm_automation पढ़ता है, और marketing_update_social_dm_automation आपके confirm के बाद हर setting बदलता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 92.27,
+      "end": 98.12,
+      "text": "अगले वीडियो में Reel Studio: reels list और नया reel। धन्यवाद।"
+    }
+  ]
+}

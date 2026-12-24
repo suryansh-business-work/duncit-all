@@ -1,0 +1,88 @@
+1
+00:00:05,853 --> 00:00:11,808
+Host Requests is the list of hosts who ask
+for extra access or extra categories after
+
+2
+00:00:11,828 --> 00:00:13,653
+they are already onboarded.
+
+3
+00:00:14,328 --> 00:00:17,846
+Each row is one request,
+with its request number,
+
+4
+00:00:17,866 --> 00:00:20,915
+the host, the category path and the
+status.
+
+5
+00:00:21,712 --> 00:00:26,980
+Extra categories change what a host may
+run on Duncit, so staff must see every
+
+6
+00:00:27,000 --> 00:00:29,475
+request and decide it on purpose.
+
+7
+00:00:30,276 --> 00:00:33,964
+Onboarding managers who handle host
+support requests.
+
+8
+00:00:34,759 --> 00:00:39,347
+Read the table: request number,
+host name, category path,
+
+9
+00:00:39,372 --> 00:00:42,671
+requested on, status and the action menu.
+
+10
+00:00:43,334 --> 00:00:48,171
+The search box finds a request by number,
+name, email or phone.
+
+11
+00:00:53,557 --> 00:00:55,257
+There are four statuses.
+
+12
+00:00:55,932 --> 00:00:57,432
+Requested is new.
+
+13
+00:00:58,082 --> 00:01:01,095
+Acknowledged means staff have called the
+host.
+
+14
+00:01:01,769 --> 00:01:04,845
+Approved and Rejected are the final
+answers.
+
+15
+00:01:05,507 --> 00:01:09,607
+The three dot menu on a row holds the
+actions for that status.
+
+16
+00:01:10,412 --> 00:01:14,312
+Ask for the requests still in Requested,
+oldest first.
+
+17
+00:01:14,975 --> 00:01:20,787
+The assistant reads them with hosts host
+requests table and hosts host requests.
+
+18
+00:01:21,450 --> 00:01:25,200
+Both only read, so no request changes
+status.
+
+19
+00:01:27,008 --> 00:01:28,446
+Thanks for watching.

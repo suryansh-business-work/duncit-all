@@ -1,0 +1,89 @@
+1
+00:00:05,846 --> 00:00:10,471
+On the right of the Quality Score tab are
+three buttons that refresh the score,
+
+2
+00:00:10,496 --> 00:00:15,708
+from light to heavy: Recalculate,
+Reverify and Deep verification.
+
+3
+00:00:16,510 --> 00:00:18,010
+Evidence changes.
+
+4
+00:00:18,673 --> 00:00:22,648
+A score must follow the latest proof,
+not last month's.
+
+5
+00:00:23,452 --> 00:00:27,277
+Data owners refreshing an important lead
+before a pitch.
+
+6
+00:00:28,079 --> 00:00:32,972
+Recalculate scores the lead again with the
+published model and the evidence already
+
+7
+00:00:32,992 --> 00:00:33,892
+stored.
+
+8
+00:00:34,354 --> 00:00:37,192
+It is quick and calls no outside service.
+
+9
+00:00:37,867 --> 00:00:41,629
+The scored time updates;
+the score stays 83.
+
+10
+00:00:42,428 --> 00:00:48,458
+Reverify does the same and also reruns the
+Instagram, Google Maps and website checks,
+
+11
+00:00:48,478 --> 00:00:51,928
+so it can move items to Verified or Not
+met.
+
+12
+00:00:52,733 --> 00:00:57,425
+Deep verification reads the lead's
+Instagram again with more posts and keeps
+
+13
+00:00:57,445 --> 00:00:59,333
+what it shows as findings.
+
+14
+00:01:00,008 --> 00:01:04,896
+It uses Instagram API quota,
+so use it for leads that matter.
+
+15
+00:01:05,693 --> 00:01:10,793
+With MCP, ask: re-verify this lead and
+tell me the new score.
+
+16
+00:01:11,481 --> 00:01:16,011
+calculate_lead_quality_score rescores one
+lead with the published model,
+
+17
+00:01:16,031 --> 00:01:21,393
+and crm_recalculate_crm_lead_quality can
+also rerun the outside checks.
+
+18
+00:01:23,198 --> 00:01:26,786
+Next, preview a score change before you
+save it.
+
+19
+00:01:27,386 --> 00:01:28,823
+Thanks for watching.

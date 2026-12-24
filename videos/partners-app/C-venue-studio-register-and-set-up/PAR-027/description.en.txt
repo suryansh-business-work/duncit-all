@@ -1,0 +1,17 @@
+Register a venue 4: review, submit, resubmit
+
+The Review and Submit section, Submit for review, the status chip and the under-review, approved and rejected-with-notes states, and fixing and resubmitting.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:12 Why it exists
+0:20 Who uses it
+0:25 What you can do
+0:57 Do it with MCP
+1:10 Outro
+
+MCP tools: venues_submit_venue_final (writes), venues_my_venue (read-only)
+Sample prompt: "Submit my draft venue for review."
+
+#Duncit #PartnersApp #VenueStudio #registervenue #submit #review

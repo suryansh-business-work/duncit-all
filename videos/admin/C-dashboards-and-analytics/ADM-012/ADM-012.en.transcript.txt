@@ -1,0 +1,22 @@
+Users Dashboard: KPI targets, charts and leaderboard
+ADM-012 · EN
+
+[0:05] What it is
+Under the period bar you find the widgets of the Users Dashboard: KPI tiles, trend charts, breakdowns, and a ranking table.
+
+[0:14] Why it exists
+Why? One tile shows you what moved. One click shows you who moved it.
+
+[0:21] Who uses it
+Operations reviewers who follow targets use it every week.
+
+[0:26] What you can do
+Each KPI tile has a flag. Set a goal opens a small dialog where you type the target for that tile, so the tile can show how far you are. Here we open it and close it again without saving.
+Scroll down for the charts. New sign-ups, Accounts over time, and How often members come back show trends. Members by city, age, gender and language show who your members are, and where they use Duncit.
+At the bottom is the ranking table, with members by days active. Search the ranking to find one person, and use the column filters to narrow the list.
+
+[1:09] Do it with MCP
+Do it with MCP. Ask which KPIs on the users dashboard are below target this month. The assistant calls analytics entity analytics, which only reads, and lists the tiles that are behind. Saving a target is done on the screen, as there is no MCP write for it.
+
+[1:30] Outro
+Thanks for watching.

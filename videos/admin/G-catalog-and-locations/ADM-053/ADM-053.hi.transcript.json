@@ -1,0 +1,63 @@
+{
+  "id": "ADM-053",
+  "lang": "hi",
+  "duration": 89.44,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.38,
+      "text": "Locations उन शहरों की list है जिन्हें Duncit जानता है, उनके state, localities और launch status के साथ।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.04,
+      "end": 20.19,
+      "text": "क्यों? शहर तय करते हैं कि pods, partners और launches कहाँ होंगे।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.85,
+      "end": 24.35,
+      "text": "City और operations teams इसे इस्तेमाल करती हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.01,
+      "end": 40.5,
+      "text": "हर row में शहर की image, शहर और state, कुछ localities pin codes के साथ, Active है या नहीं, और Launched है या नहीं दिखता है। जो शहर launch नहीं हुआ, उसके लिए app feed की जगह waitlist दिखाता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41.17,
+      "end": 54.89,
+      "text": "New Location एक dialog खोलता है। Lists से पहले country, फिर state, फिर city चुनिए। Active switch शहर को दिखाता या छिपाता है। हम इसे खोलकर cancel करते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 55.55,
+      "end": 64.71,
+      "text": "Edit उसी dialog को मौजूदा शहर के लिए खोलता है। Delete confirm पूछता है। हम Edit खोलकर cancel करते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 66.63,
+      "end": 83.17,
+      "text": "MCP से करें। पूछिए कि कौन-से शहर अभी launch नहीं हुए। असिस्टेंट platform locations table पढ़ता है। Create और update location के लिए reason चाहिए। Delete location के लिए आपकी हाँ भी चाहिए।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 84.84,
+      "end": 86.94,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

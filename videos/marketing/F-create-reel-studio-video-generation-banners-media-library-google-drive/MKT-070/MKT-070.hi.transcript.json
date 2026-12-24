@@ -1,0 +1,56 @@
+{
+  "id": "MKT-070",
+  "lang": "hi",
+  "duration": 75.29,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 10.25,
+      "text": "Clips rendering step है: हर planned scene एक छोटा clip बनता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 10.91,
+      "end": 19.87,
+      "text": "क्यों? Draft clips जल्दी और कच्चे बनते हैं; Final सिर्फ़ पसंद के scenes का बनाते हैं, जिससे घंटे बचते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.53,
+      "end": 22.82,
+      "text": "Plan के बाद आप यहाँ आते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.47,
+      "end": 39.26,
+      "text": "Draft या Final और model चुनें, फिर सारे scenes या एक generate करें। हर clip का live progress और queue में जगह दिखती है। पसंद का take Use this clip से चुनें, download करें, या cancel करके retry करें।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 39.92,
+      "end": 49.29,
+      "text": "Rendering के लिए paired computer पर bridge चलना चाहिए। यहाँ नहीं चल रहा, इसलिए generating locked है, और कोई clip नहीं दिखाया गया।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 49.95,
+      "end": 66.29,
+      "text": "MCP से पूछिए कि draft clips में कितना समय लगेगा: marketing_video_gen_estimate इसे पढ़ता है। marketing_generate_video_gen_clips confirm माँगता है, marketing_video_gen_jobs queue दिखाता है, और cancel करने पर फिर पूछा जाता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 67.96,
+      "end": 74.39,
+      "text": "अगले वीडियो में Edit और Final video: edit बनाएँ और export। धन्यवाद।"
+    }
+  ]
+}

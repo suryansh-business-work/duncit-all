@@ -1,0 +1,56 @@
+{
+  "id": "ONB-070",
+  "lang": "hi",
+  "duration": 107.44,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 21.54,
+      "text": "Matches table पास के records को उनके type, दूरी, CRM status, उन पर कौन काम कर रहा है, contact, category और दो scores के साथ दिखाती है। Rows tick करके routes नापिए या उन्हें shortlist में सेव कीजिए।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 33.9,
+      "end": 38.56,
+      "text": "Staff सबसे अच्छे candidates को follow up के लिए एक जगह रखते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 39.22,
+      "end": 40.99,
+      "text": "Onboarding managers।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 41.65,
+      "end": 57.21,
+      "text": "हर row live CRM status और यह दिखाती है कि उस lead पर कोई पहले से काम कर रहा है या नहीं। दोनों scores तय नियमों के points हैं, AI का अंदाज़ा कभी नहीं, और हर score को match panel से समझाया जा सकता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 57.87,
+      "end": 79.34,
+      "text": "Rows tick कीजिए, और दो buttons दिखते हैं: Measure routes और Shortlist। Shortlist tick किए partners को एक list के रूप में सेव करता है, दो सौ तक। Shortlists drawer सेव की हुई lists दिखाता है। मैं दो rows tick करता हूँ, Shortlist की ओर इशारा करता हूँ, और कुछ सेव नहीं करता।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 89.18,
+      "end": 101.18,
+      "text": "असिस्टेंट matches और उनके rule scores पढ़ता है, फिर strategic save shortlist से top तीन सेव करता है, सेव होने वाले reason के साथ। वह कभी कोई lead नहीं जोड़ता।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 102.84,
+      "end": 104.94,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

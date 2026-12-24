@@ -1,0 +1,17 @@
+Help: support request भेजें
+
+Partners console का Support पेज: आपका नाम और email पहले से भरा, category, subject और message, और Send to support button।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:11 यह क्यों है
+0:20 कौन इस्तेमाल करता है
+0:29 आप क्या कर सकते हैं
+0:56 MCP से कैसे करें
+1:15 समापन
+
+MCP tools: website_submit_contact_form (बदलाव)
+सैंपल प्रॉम्प्ट: "Send a support message about a payout question."
+
+#Duncit #PartnersApp #support #help #contact

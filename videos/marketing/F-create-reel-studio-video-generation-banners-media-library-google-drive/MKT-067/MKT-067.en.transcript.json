@@ -1,0 +1,63 @@
+{
+  "id": "MKT-067",
+  "lang": "en",
+  "duration": 93.2,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.65,
+      "text": "This card is the computer that renders your clips, joined to Duncit by a small program called the bridge."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.31,
+      "end": 20.5,
+      "text": "Why? Clips render on your own hardware, so the portal needs to know what that computer can do."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.16,
+      "end": 24.12,
+      "text": "Whoever owns the computer does this once."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 24.77,
+      "end": 39.76,
+      "text": "Read the status: the graphics card and its free memory, the processor, the computer memory, compute power, whether ComfyUI is connected, and the bridge. Here the bridge is not connected, so generating is locked."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 40.43,
+      "end": 54.57,
+      "text": "To set one up: install ComfyUI Desktop and open it once; install Node.js 22 or newer; then get a pairing code and run the command it shows on that computer, leaving the window open while clips render."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 55.23,
+      "end": 65.35,
+      "text": "Remove this computer unpairs it; it asks you first. A browser note reminds you that generating uses the paired computer, not the browser."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 66.01,
+      "end": 83.08,
+      "text": "With MCP, ask: is my video computer ready, and what is missing? marketing_video_gen_setup reads it. Pairing has no tool: the code is for the person at that computer. Removing a computer asks you to confirm."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 84.74,
+      "end": 92.3,
+      "text": "Next, Models for this computer: recommended, installed, licence. Thanks for watching."
+    }
+  ]
+}

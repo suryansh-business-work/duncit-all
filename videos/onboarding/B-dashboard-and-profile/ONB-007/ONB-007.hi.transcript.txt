@@ -1,0 +1,21 @@
+डैशबोर्ड: स्टेटस कार्ड, ट्रेंड चार्ट और विजेट लेआउट
+ONB-007 · HI
+
+[0:05] यह क्या है
+Dashboard के निचले हिस्से में Hosts by status का card है, Venues का, और e-commerce चालू हो तो brands का, फिर पिछले छह महीनों का onboarding trend, और account summary।
+
+[0:17] यह क्यों है
+यह दिखाता है कि pipeline कैसे आगे बढ़ रही है, और हर manager को screen अपने तरीके से सजाने देता है।
+
+[0:25] किस काम आता है
+Managers जो हर हफ़्ते प्रगति देखते हैं।
+
+[0:29] आप क्या कर सकते हैं
+हर card Draft, Submitted, Approved और Rejected में बाँटता है। किसी हिस्से या card पर क्लिक कीजिए, list खुल जाती है। Trend chart hosts, venues, brands और club admins को submission के महीने के हिसाब से गिनता है।
+Widgets को खींचा और resize किया जा सकता है, और layout सिर्फ़ आपका है। E-commerce बंद हो तो brand tile, card और trend line गायब हो जाते हैं।
+
+[0:57] MCP से कैसे करें
+असिस्टेंट वही breakdown hosts hosts table, venues venues table और partner brand ecomm brands table से पढ़ता है। वे सिर्फ़ पढ़ते हैं। Widget layout screen की सेटिंग है, और उसका कोई MCP tool नहीं है।
+
+[1:14] समापन
+देखने के लिए धन्यवाद।

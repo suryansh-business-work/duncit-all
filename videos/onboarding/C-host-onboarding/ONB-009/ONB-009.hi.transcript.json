@@ -1,0 +1,56 @@
+{
+  "id": "ONB-009",
+  "lang": "hi",
+  "duration": 93.16,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 19.48,
+      "text": "Host Requests उन hosts की list है जो onboarding के बाद extra access या extra categories माँगते हैं। हर row एक request है, जिसमें request number, host, category path और status होता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 20.14,
+      "end": 29.36,
+      "text": "Extra categories तय करती हैं कि host Duncit पर क्या चला सकता है, इसलिए staff को हर request देखकर सोच-समझकर फ़ैसला करना होता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.02,
+      "end": 34.21,
+      "text": "Onboarding managers जो hosts की support requests संभालते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.86,
+      "end": 49.01,
+      "text": "Table पढ़िए: request number, host name, category path, requested on, status और action menu। Search box से request number, name, email या phone के ज़रिए request मिल जाती है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 54.1,
+      "end": 69.88,
+      "text": "चार status हैं। Requested नई request है। Acknowledged यानी staff ने host से बात कर ली। Approved और Rejected आख़िरी जवाब हैं। Row के तीन dots वाले menu में उस status की actions होती हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 70.54,
+      "end": 86.89,
+      "text": "पूछिए कि कौन सी requests अभी Requested में हैं, सबसे पुरानी पहले। असिस्टेंट उन्हें hosts host requests table और hosts host requests से पढ़ता है। दोनों सिर्फ़ पढ़ते हैं, इसलिए किसी request का status नहीं बदलता।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 88.56,
+      "end": 90.66,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

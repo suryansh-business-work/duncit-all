@@ -1,0 +1,91 @@
+WEBVTT
+
+1
+00:00:05.851 --> 00:00:09.919
+Two buttons at the top:
+Export takes chats out of the portal as a
+
+2
+00:00:09.939 --> 00:00:14.076
+file, and AI review summarises the chats
+of a period.
+
+3
+00:00:14.874 --> 00:00:15.774
+Why?
+
+4
+00:00:16.249 --> 00:00:19.612
+For audits, and to learn what people keep
+asking.
+
+5
+00:00:20.407 --> 00:00:22.607
+Only managers can export.
+
+6
+00:00:23.402 --> 00:00:28.765
+Export chats asks for a period,
+from today to all time or custom dates,
+
+7
+00:00:28.815 --> 00:00:32.615
+and a file type: a spreadsheet,
+JSON or text.
+
+8
+00:00:33.277 --> 00:00:38.665
+The file holds people's private messages,
+and every export is logged with your name.
+
+9
+00:00:39.340 --> 00:00:41.540
+We close it without downloading.
+
+10
+00:00:42.339 --> 00:00:47.531
+AI review picks a day or custom dates,
+and the AI writes a summary of those
+
+11
+00:00:47.552 --> 00:00:52.039
+chats: what people asked,
+what went well and what to fix.
+
+12
+00:00:52.701 --> 00:00:56.414
+Each review is saved, so it can be read
+again later.
+
+13
+00:00:57.076 --> 00:00:59.377
+We close it without starting one.
+
+14
+00:01:00.169 --> 00:01:06.057
+With MCP, ask: review last week's
+Instagram chats, and send nothing.
+
+15
+00:01:06.719 --> 00:01:08.744
+The assistant uses
+marketing_create_social_chat_summary,
+
+16
+00:01:10.532 --> 00:01:13.357
+which uses AI, and reads
+marketing_social_chat_summaries.
+
+17
+00:01:15.594 --> 00:01:20.207
+marketing_export_social_chats asks you to
+confirm, and is logged.
+
+18
+00:01:22.007 --> 00:01:25.857
+Next, The Comments queue:
+tabs, cards and table.
+
+19
+00:01:26.520 --> 00:01:27.957
+Thanks for watching.

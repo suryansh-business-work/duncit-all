@@ -1,0 +1,17 @@
+अपना computer set up करें: ComfyUI, Node 22, pairing code
+
+Video Generation › paired computer: graphics card, graphics memory, processor, memory, compute power, ComfyUI और bridge status, generating locked क्यों है, और ComfyUI Desktop, Node.js 22 व pairing code के साथ तीन setup steps।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:22 कौन इस्तेमाल करता है
+0:26 आप क्या कर सकते हैं
+1:10 MCP से कैसे करें
+1:30 समापन
+
+MCP tools: marketing_video_gen_setup (सिर्फ़ पढ़ना), marketing_remove_video_gen_device (बदलाव)
+सैंपल प्रॉम्प्ट: "Is my video computer ready? What is missing?"
+
+#Duncit #Marketing #videogeneration #comfyui #pairing #setup

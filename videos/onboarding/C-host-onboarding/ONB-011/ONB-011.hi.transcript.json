@@ -1,0 +1,56 @@
+{
+  "id": "ONB-011",
+  "lang": "hi",
+  "duration": 96.18,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.7,
+      "text": "Acknowledged request पर फ़ैसला: approve करना, host के साथ share होने वाले optional notes के साथ, या reason देकर reject करना।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.36,
+      "end": 22.53,
+      "text": "Extra access एक सोचा-समझा और दर्ज किया गया फ़ैसला होना चाहिए, और host को कारण बताया जाता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.19,
+      "end": 26.55,
+      "text": "Onboarding managers, acknowledge call के बाद।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.21,
+      "end": 40.76,
+      "text": "Acknowledged row के menu में Approve मिलता है। Dialog optional notes माँगता है, जिन्हें host पढ़ सकता है। Reject के लिए reason ज़रूरी है, इसलिए reason लिखने तक button बंद रहता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.54,
+      "end": 58.69,
+      "text": "ग़लत request को confirm dialog से delete किया जा सकता है। यहाँ हर काम पहले confirm माँगता है, और मैं हर dialog cancel कर देता हूँ, क्योंकि ये फ़ैसले असली host तक पहुँचते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 72.55,
+      "end": 89.91,
+      "text": "असिस्टेंट request को approve, reject या delete कर सकता है। तीनों बड़े असर वाले हैं, इसलिए हर एक रुककर पहले आपसे पूछता है, और हर एक activity log में reason सेव करता है। Reject के लिए host को बताने वाला कारण भी चाहिए।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 91.58,
+      "end": 93.68,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

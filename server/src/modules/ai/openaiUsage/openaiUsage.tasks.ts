@@ -662,6 +662,13 @@ export const OPENAI_TASKS = {
     description: "The AI option of a table's search box turns what a person types (Hindi, Hinglish or English) into the table's own column filters and a keyword.",
     when_off: "The table's AI search says AI is switched off and searches the typed words as an ordinary keyword search.",
   },
+  'learning.ask': {
+    label: 'Learning: ask AI about the videos',
+    module: 'Learning',
+    description:
+      "Answers a staff member's question in the Learning portal's Ask AI chat from the saved subtitles of the Learning videos they may watch, the ones they watched first, in the language of the question.",
+    when_off: 'The Ask AI chat says AI is switched off; the videos, the transcript search and everything else in the Learning portal keep working.',
+  },
 } as const satisfies Record<string, OpenAiTaskMeta>;
 
 export type OpenAiTaskKey = keyof typeof OPENAI_TASKS;

@@ -1,0 +1,169 @@
+{
+  "id": "ONB-090",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "L",
+    "name": "API और इंटीग्रेशन"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "Integrations tab में built-in channels की list है, यानी Email, Duncit MCP, OpenWA और website, और उनके नीचे partner API clients।",
+  "covers": [
+    {
+      "topic": "Built-in channels and partner API clients",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: a switch affects applicants at once",
+      "start": 16.8,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 24.6,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "The channel switches",
+      "start": 27,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "Add a client, a key shown once, rotate and revoke",
+      "start": 40.1,
+      "time": "0:40",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: onboarding_onboarding_integrations, onboarding_update_onboarding_integration, onboarding_revoke_onboarding_api_client",
+      "start": 69.3,
+      "time": "1:09",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 97.23,
+  "title": "इंटीग्रेशन: बिल्ट-इन चैनल और पार्टनर API क्लाइंट",
+  "description": "Integrations tab में built-in channels की list है, यानी Email, Duncit MCP, OpenWA और website, और उनके नीचे partner API clients।",
+  "labels": [
+    "Onboarding",
+    "APIs & Integrations",
+    "channels",
+    "API clients",
+    "keys"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.5,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 24.26,
+      "time": "0:24",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 26.7,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 69,
+      "time": "1:08",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 92.34,
+      "time": "1:32",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_onboarding_integrations",
+      "mode": "R"
+    },
+    {
+      "name": "onboarding_update_onboarding_integration",
+      "mode": "W"
+    },
+    {
+      "name": "onboarding_revoke_onboarding_api_client",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Which Onboarding channels are on and which API clients exist?",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ONB-090.hi.1080p.mp4",
+    "ONB-090.hi.720p.mp4",
+    "ONB-090.hi.480p.mp4",
+    "ONB-090.hi.360p.mp4",
+    "ONB-090.hi.srt",
+    "ONB-090.hi.vtt",
+    "ONB-090.hi.transcript.txt",
+    "ONB-090.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-090.hi.1080p.mp4",
+      "bytes": 13412335
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-090.hi.720p.mp4",
+      "bytes": 6056339
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-090.hi.480p.mp4",
+      "bytes": 3398243
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-090.hi.360p.mp4",
+      "bytes": 2160226
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T19:48:57.306Z",
+  "playlist_dir": "L-apis-and-integrations",
+  "needs_decision": "No channel was switched off, no client created, and no key rotated or revoked: switching a channel off stops applicants on it at once, and a key is shown only once."
+}

@@ -1,0 +1,72 @@
+1
+00:00:05,852 --> 00:00:10,240
+Any duncit.com link you send in a chat
+becomes a tracked link.
+
+2
+00:00:12,339 --> 00:00:13,239
+Why?
+
+3
+00:00:13,714 --> 00:00:17,282
+You learn whether the message worked:
+did they open the link,
+
+4
+00:00:17,302 --> 00:00:18,202
+and when.
+
+5
+00:00:18,977 --> 00:00:22,390
+Sales staff use it to decide when to
+follow up.
+
+6
+00:00:23,108 --> 00:00:27,113
+Each message with a link gets link
+insights: how many clicks,
+
+7
+00:00:27,133 --> 00:00:30,458
+where they came from, and on what device
+or browser.
+
+8
+00:00:31,257 --> 00:00:33,620
+The who-clicked table lists each click.
+
+9
+00:00:34,282 --> 00:00:39,270
+When the person has not allowed tracking,
+no name is shown, only the click.
+
+10
+00:00:39,920 --> 00:00:42,470
+This chat has no tracked links yet.
+
+11
+00:00:43,263 --> 00:00:47,276
+With MCP, ask: who opened the link in this
+chat?
+
+12
+00:00:47,938 --> 00:00:51,668
+The assistant reads
+marketing_social_chat_link_insights and
+
+13
+00:00:51,688 --> 00:00:52,588
+marketing_social_chat_link_clicks.
+
+14
+00:00:54,813 --> 00:00:56,263
+Both only read.
+
+15
+00:00:58,079 --> 00:01:01,942
+Next, Export chats and AI review of a
+period.
+
+16
+00:01:02,616 --> 00:01:04,054
+Thanks for watching.

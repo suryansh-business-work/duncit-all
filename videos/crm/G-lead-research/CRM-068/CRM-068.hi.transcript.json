@@ -1,0 +1,63 @@
+{
+  "id": "CRM-068",
+  "lang": "hi",
+  "duration": 99.96,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.08,
+      "text": "Discoveries टैब हर discovery जॉब को, सबसे नई पहले, उसकी प्रगति और failures के साथ दिखाता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.74,
+      "end": 20.21,
+      "text": "Discovery कुछ देर चल सकती है; आप उसे यहाँ फ़ॉलो करते हैं, पेज बदलने के बाद भी।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.87,
+      "end": 25.41,
+      "text": "सेल्स ऑप्स, किसी लंबी चलने वाली जॉब पर नज़र रखते हुए।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.07,
+      "end": 42.88,
+      "text": "हर कार्ड बताता है कि क्या माँगा गया, कब शुरू और ख़त्म हुआ, और टारगेट के मुक़ाबले कितनी qualifying लीड मिलीं। नीचे गिनतियाँ हैं: found, queued, qualifying, duplicates, already queued, refused और चली हुई searches।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 49.71,
+      "end": 60.56,
+      "text": "चिप्स माँग दोहराते हैं। Planned searches वे सटीक searches खोलता है जो चलीं। Fail हुई searches सर्च provider के कारण के साथ दिखती हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 61.22,
+      "end": 75.18,
+      "text": "Show candidates रिव्यू क्यू को इसी जॉब के लिए फ़िल्टर करके खोलता है। Run again वही माँग दोहराता है। जॉब चलते समय Cancel उसे मौजूदा search के बाद रोकता है और जो मिला उसे रखता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 75.83,
+      "end": 93.23,
+      "text": "MCP में पूछिए कि आपकी discovery कैसी चल रही है। get_lead_search_job_status और crm_crm_lead_discovery_jobs प्रगति पढ़ते हैं। cancel_lead_search_job आपकी पुष्टि माँगता है; retry_lead_search_job उसे फिर चलाता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 94.89,
+      "end": 99.06,
+      "text": "अगले वीडियो में Leads Dashboard। धन्यवाद।"
+    }
+  ]
+}

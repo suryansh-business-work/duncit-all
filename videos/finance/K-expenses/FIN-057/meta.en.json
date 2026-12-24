@@ -1,0 +1,165 @@
+{
+  "id": "FIN-057",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "K",
+    "name": "Expenses"
+  },
+  "order": 5,
+  "language": "en",
+  "summary": "Employee Expenses lists claims that employees paid out of pocket and asks finance for a decision. This video explains the four KPI cards, the tabs Awaiting review, Approved, Rejected and All claims, the columns and the review rules: a reason is needed to reject, and only pending claims can be decided. No claims exist on production yet.",
+  "covers": [
+    {
+      "topic": "Claims employees paid themselves",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "A second pair of eyes",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance managers decide",
+      "start": 28.6,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "Cards, tabs, columns and the review",
+      "start": 34.2,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: employee_employee_expenses_table",
+      "start": 74.9,
+      "time": "1:14",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 102.23,
+  "title": "Employee Expenses: review and decide",
+  "description": "Employee Expenses lists claims that employees paid out of pocket and asks finance for a decision. This video explains the four KPI cards, the tabs Awaiting review, Approved, Rejected and All claims, the columns and the review rules: a reason is needed to reject, and only pending claims can be decided. No claims exist on production yet.",
+  "labels": [
+    "Finance",
+    "employee expenses",
+    "claims",
+    "review",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 19.12,
+      "time": "0:19",
+      "title": "Why it exists"
+    },
+    {
+      "start": 28.32,
+      "time": "0:28",
+      "title": "Who uses it"
+    },
+    {
+      "start": 33.95,
+      "time": "0:33",
+      "title": "What you can do"
+    },
+    {
+      "start": 74.58,
+      "time": "1:14",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 94.55,
+      "time": "1:34",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "employee_employee_expenses_table",
+      "mode": "R"
+    },
+    {
+      "name": "employee_employee_expense_summary",
+      "mode": "R"
+    },
+    {
+      "name": "employee_review_employee_expense",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "List pending employee expense claims over Rs 5,000. Approve none until I say so.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-057.en.1080p.mp4",
+    "FIN-057.en.720p.mp4",
+    "FIN-057.en.480p.mp4",
+    "FIN-057.en.360p.mp4",
+    "FIN-057.en.srt",
+    "FIN-057.en.vtt",
+    "FIN-057.en.transcript.txt",
+    "FIN-057.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-057.en.1080p.mp4",
+      "bytes": 10418669
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-057.en.720p.mp4",
+      "bytes": 5167902
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-057.en.480p.mp4",
+      "bytes": 3026157
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-057.en.360p.mp4",
+      "bytes": 2010731
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s04#6: anchor \"empty\" not found in the en narration"
+    ]
+  },
+  "notes": [],
+  "needs_decision": "There are no employee claims on production, and claims carry names and receipts, so the review dialog and the Approve and Reject buttons were not shown. They are explained by voice over the empty list. Record on staging with test claims if they must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T19:21:01.557Z",
+  "playlist_dir": "K-expenses"
+}

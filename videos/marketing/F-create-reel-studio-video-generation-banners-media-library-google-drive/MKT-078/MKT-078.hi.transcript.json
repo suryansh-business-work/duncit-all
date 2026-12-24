@@ -1,0 +1,56 @@
+{
+  "id": "MKT-078",
+  "lang": "hi",
+  "duration": 80.73,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 9.79,
+      "text": "Insights और Diagnostics Drive link की सेहत दिखाते हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 10.44,
+      "end": 17.98,
+      "text": "क्यों? बर्बाद जगह और duplicate files ढूँढने, और तुरंत देखने के लिए कि Drive क्यों बंद हुआ।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 18.64,
+      "end": 21.46,
+      "text": "Managers इसे समय-समय पर देखते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 22.12,
+      "end": 38.4,
+      "text": "Storage इस्तेमाल हुई जगह दिखाता है, Drive में और trash में। What is in Drive kind के हिसाब से files और size गिनता है और एक ही file की copies ढूँढता है, हर folder में; folder link दें, या सब गिनने के लिए खाली छोड़ें।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 39.05,
+      "end": 59.68,
+      "text": "Diagnostics बताता है कि Drive क्यों चलता है, या नहीं: Google OAuth client, service account, connected accounts, Drive किससे पढ़ा जाता है, access token, Drive API और files listing। यहाँ एक warning कहता है कि service account किसी का My Drive नहीं देख सकता, और क्या करें।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 60.34,
+      "end": 71.97,
+      "text": "MCP से पूछिए: Drive में duplicate files ढूँढो। marketing_google_drive_duplicates, storage, media stats और diagnostics tools सब सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 73.65,
+      "end": 79.83,
+      "text": "अगले वीडियो में Sequences: multi-step outreach बनाएँ। धन्यवाद।"
+    }
+  ]
+}

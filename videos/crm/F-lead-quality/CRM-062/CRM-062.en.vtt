@@ -1,0 +1,115 @@
+WEBVTT
+
+1
+00:00:05.847 --> 00:00:10.910
+Leads, Settings, Lead Quality Score is
+where the scoring model is edited.
+
+2
+00:00:11.560 --> 00:00:15.990
+There is one model per lead type:
+host, venue, community,
+
+3
+00:00:16.010 --> 00:00:17.659
+creator and ecomm.
+
+4
+00:00:18.464 --> 00:00:23.464
+Managers decide what a good lead means,
+and everyone is scored the same way.
+
+5
+00:00:24.231 --> 00:00:27.293
+CRM managers who own lead quality.
+
+6
+00:00:28.085 --> 00:00:29.248
+Pick Venue lead.
+
+7
+00:00:29.910 --> 00:00:34.685
+The line at the top shows the published
+version and any draft being edited.
+
+8
+00:00:35.348 --> 00:00:41.673
+Enabled criteria must add up to exactly
+100%; the green bar confirms it.
+
+9
+00:00:42.424 --> 00:00:45.187
+Each criterion has a name and a weightage.
+
+10
+00:00:45.849 --> 00:00:47.887
+Enabled counts it in the score.
+
+11
+00:00:48.549 --> 00:00:53.592
+Mandatory gate means the lead cannot
+qualify until at least one of its items is
+
+12
+00:00:53.612 --> 00:00:54.512
+verified.
+
+13
+00:00:55.309 --> 00:00:59.822
+Sub-criteria split the weightage into
+points, and must add up to it.
+
+14
+00:01:00.409 --> 00:01:05.802
+Each can be a gate of its own and has an
+automatic check, or Verified by a person,
+
+15
+00:01:05.822 --> 00:01:08.522
+plus guidance on what to check and where.
+
+16
+00:01:09.313 --> 00:01:15.813
+At the end: the minimum qualifying score,
+here 61, or a switch to qualify on gates
+
+17
+00:01:16.013 --> 00:01:16.913
+only.
+
+18
+00:01:17.388 --> 00:01:21.568
+Then the classification bands:
+a lead takes the band with the highest
+
+19
+00:01:21.588 --> 00:01:23.276
+start its score reaches.
+
+20
+00:01:24.078 --> 00:01:30.116
+With MCP, ask: show the venue lead scoring
+model and check that the draft is valid.
+
+21
+00:01:30.766 --> 00:01:34.046
+get_lead_quality_settings reads the
+published model,
+
+22
+00:01:34.066 --> 00:01:38.183
+crm_crm_lead_quality_settings adds the
+draft, and
+
+23
+00:01:38.203 --> 00:01:42.978
+crm_validate_crm_lead_quality_config
+checks it without saving.
+
+24
+00:01:44.788 --> 00:01:48.526
+Next, draft, publish, discard and restore.
+
+25
+00:01:49.201 --> 00:01:50.638
+Thanks for watching.

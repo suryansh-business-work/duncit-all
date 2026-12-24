@@ -1,0 +1,164 @@
+{
+  "id": "ONB-087",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "K",
+    "name": "वेरिफिकेशन, कंटेंट और सेटिंग"
+  },
+  "order": 6,
+  "language": "hi",
+  "summary": "Earn with Duncit में हर card के लिए एक featured image है: Host, Venue, E-Commerce Brand, Club Admin और Freelancer।",
+  "covers": [
+    {
+      "topic": "One featured image for each card",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: staff can change the pictures",
+      "start": 14.8,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 22.7,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "Pick an image for a card",
+      "start": 25.6,
+      "time": "0:25",
+      "seg": "s04"
+    },
+    {
+      "topic": "Clear to the default, and Save",
+      "start": 36,
+      "time": "0:36",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: onboarding_onboarding_intro, onboarding_update_onboarding_intro",
+      "start": 48.5,
+      "time": "0:48",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 69.93,
+  "title": "Earn with Duncit कार्ड इमेज",
+  "description": "Earn with Duncit में हर card के लिए एक featured image है: Host, Venue, E-Commerce Brand, Club Admin और Freelancer।",
+  "labels": [
+    "Onboarding",
+    "Earn with Duncit",
+    "images",
+    "Pexels"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.51,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 22.39,
+      "time": "0:22",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 25.34,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 48.16,
+      "time": "0:48",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 65.02,
+      "time": "1:05",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_onboarding_intro",
+      "mode": "R"
+    },
+    {
+      "name": "onboarding_update_onboarding_intro",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show which image each Earn with Duncit card uses now.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-087.hi.1080p.mp4",
+    "ONB-087.hi.720p.mp4",
+    "ONB-087.hi.480p.mp4",
+    "ONB-087.hi.360p.mp4",
+    "ONB-087.hi.srt",
+    "ONB-087.hi.vtt",
+    "ONB-087.hi.transcript.txt",
+    "ONB-087.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-087.hi.1080p.mp4",
+      "bytes": 10243493
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-087.hi.720p.mp4",
+      "bytes": 4562430
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-087.hi.480p.mp4",
+      "bytes": 2472212
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-087.hi.360p.mp4",
+      "bytes": 1572568
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T20:33:21.059Z",
+  "playlist_dir": "K-verification-content-and-settings",
+  "needs_decision": "No image was picked or cleared and Save was not pressed: the cards show on the live Earn website and in the apps."
+}

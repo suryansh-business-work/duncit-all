@@ -1,0 +1,166 @@
+{
+  "id": "ADM-025",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (लिस्ट, क्रिएट, 17 user tabs)"
+  },
+  "order": 8,
+  "language": "hi",
+  "summary": "Super category, Category और Sub category की वह list जिसके लिए host approved है। आप Portal Access में Host role switch देखेंगे, जो editor खोलता है, category rows, और यह कि यह list तय करती है कि host कौन से pods बना सकता है। Dialog बिना सेव किए बंद होता है।",
+  "covers": [
+    {
+      "topic": "What host categories are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: limit which pods a host creates",
+      "start": 16.3,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who sets it",
+      "start": 22,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "Host switch and the category editor",
+      "start": 26.3,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Add rows, save; Cancel",
+      "start": 45.3,
+      "time": "0:45",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: hosts_host_by_user, hosts_admin_set_host_categories",
+      "start": 62,
+      "time": "1:02",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 89.8,
+  "title": "HOST यूज़र के लिए Host categories एडिटर",
+  "description": "Super category, Category और Sub category की वह list जिसके लिए host approved है। आप Portal Access में Host role switch देखेंगे, जो editor खोलता है, category rows, और यह कि यह list तय करती है कि host कौन से pods बना सकता है। Dialog बिना सेव किए बंद होता है।",
+  "labels": [
+    "Admin",
+    "user details",
+    "access",
+    "host categories",
+    "HOST"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.96,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 21.73,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 25.97,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 61.72,
+      "time": "1:01",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 84.9,
+      "time": "1:24",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "hosts_host_by_user",
+      "mode": "R"
+    },
+    {
+      "name": "hosts_admin_set_host_categories",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show which categories host Asha is approved for, then add Pottery.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-025.hi.1080p.mp4",
+    "ADM-025.hi.720p.mp4",
+    "ADM-025.hi.480p.mp4",
+    "ADM-025.hi.360p.mp4",
+    "ADM-025.hi.srt",
+    "ADM-025.hi.vtt",
+    "ADM-025.hi.transcript.txt",
+    "ADM-025.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-025.hi.1080p.mp4",
+      "bytes": 12136771
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-025.hi.720p.mp4",
+      "bytes": 5788284
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-025.hi.480p.mp4",
+      "bytes": 3091084
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-025.hi.360p.mp4",
+      "bytes": 1950987
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T01:56:35.325Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "Categories are looked at and never added or saved: the list limits which pods a real host can create. The MCP write replaces the whole list, so the card tells the assistant to read the current rows first."
+}

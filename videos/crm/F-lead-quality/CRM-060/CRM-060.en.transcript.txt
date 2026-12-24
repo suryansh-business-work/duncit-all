@@ -1,0 +1,23 @@
+Quality Analytics (1/2): score, rate, distribution and trend
+CRM-060 · EN
+
+[0:05] What it is
+Lead Quality Analytics, under Leads, shows how CRM leads score with the published model, worked out from the score stored on each lead.
+
+[0:15] Why it exists
+You see whether data quality is getting better, week by week.
+
+[0:20] Who uses it
+CRM managers reviewing lead quality every week.
+
+[0:25] What you can do
+Each card is one lead type: the average score in the ring, how many are scored, qualified and not qualified, pending verification, failed a gate, and how many items are still to verify.
+The tabs at the top focus on one type. Choose Venue lead: the whole page now counts venue leads only.
+Score distribution counts leads in each 20-point band; most venue leads sit between 60 and 79. Classifications counts them by band name. Show table turns a chart into numbers.
+Weekly trend shows the average score of the leads created each week, for the last twelve weeks. A dip means a week of weaker leads came in.
+
+[1:13] Do it with MCP
+With MCP, ask: give the lead quality summary for venue leads. crm_crm_lead_quality_analytics returns the same numbers for one lead type or all five.
+
+[1:27] Outro
+Next, cities, origins, gaps and top leads. Thanks for watching.

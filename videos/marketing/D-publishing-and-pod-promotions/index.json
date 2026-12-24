@@ -1077,6 +1077,1300 @@
      "360p"
     ]
    }
+  },
+  {
+   "id": "MKT-033",
+   "playlist": "D",
+   "order": 6,
+   "path": "D-publishing-and-pod-promotions/MKT-033",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Post drawer: insights, edit, duplicate and drag to another day",
+    "hi": "Post drawer: insights, edit, duplicate और drag करके दिन बदलें"
+   },
+   "duration_seconds": {
+    "en": 89.37,
+    "hi": 93.13
+   },
+   "summary": {
+    "en": "Everything about one post: the post drawer with synced insights (a note says when the network has not reported newer figures), comments and AI analysis, and the item actions Edit, Duplicate, Quality, Reschedule by dragging, and Delete.",
+    "hi": "एक post के बारे में सब कुछ: synced insights वाला post drawer (network ने नए आँकड़े नहीं भेजे तो note बताता है), comments और AI analysis, और item actions Edit, Duplicate, Quality, drag करके Reschedule, और Delete।"
+   },
+   "tags": [
+    "Marketing",
+    "post drawer",
+    "insights",
+    "duplicate",
+    "drag and drop"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_post_insights",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_social_post",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_update_scheduled_social_post",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_delete_scheduled_social_post",
+     "mode": "D"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.82,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.5,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.26,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 60.13,
+      "time": "1:00",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 82.26,
+      "time": "1:22",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.89,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.5,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 27.12,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 64.19,
+      "time": "1:04",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 86.14,
+      "time": "1:26",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the post drawer is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: results beside the post",
+      "start": 13.1,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: after publishing",
+      "start": 22.8,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Synced insights and comments",
+      "start": 26.6,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Duplicate, Quality, Delete and drag",
+      "start": 43,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: insights, post, update, delete",
+      "start": 60.4,
+      "time": "1:00",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Post drawer क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: post के बगल में नतीजे",
+      "start": 14.2,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: publish के बाद",
+      "start": 23.8,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Synced insights और comments",
+      "start": 27.4,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Duplicate, Quality, Delete और drag",
+      "start": 44.6,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: insights, post, update, delete",
+      "start": 64.5,
+      "time": "1:04",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-034",
+   "playlist": "D",
+   "order": 7,
+   "path": "D-publishing-and-pod-promotions/MKT-034",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Post quality checks and the quality report",
+    "hi": "Post quality checks और quality report"
+   },
+   "duration_seconds": {
+    "en": 92.27,
+    "hi": 93.4
+   },
+   "summary": {
+    "en": "Post quality: the checklist each post is scored against, the Quality view with average score, posts checked, below 70 and changed since the check, Check quality in the composer, and where the parameters come from.",
+    "hi": "Post quality: वह checklist जिस पर हर post score होता है, Quality view में average score, posts checked, 70 से नीचे और check के बाद बदले posts, composer में Check quality, और parameters कहाँ से आते हैं।"
+   },
+   "tags": [
+    "Marketing",
+    "quality check",
+    "quality report",
+    "AI",
+    "checklist"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_post_quality",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_social_quality_report",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_check_social_posts_quality",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_check_social_draft_quality",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.08,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 18.15,
+      "time": "0:18",
+      "title": "Who uses it"
+     },
+     {
+      "start": 22.54,
+      "time": "0:22",
+      "title": "What you can do"
+     },
+     {
+      "start": 61.86,
+      "time": "1:01",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 83.65,
+      "time": "1:23",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 11.88,
+      "time": "0:11",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 18.18,
+      "time": "0:18",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 23.18,
+      "time": "0:23",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 63.26,
+      "time": "1:03",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 85.02,
+      "time": "1:25",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What a quality check is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: catch weak posts first",
+      "start": 12.4,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: editors and reviewers",
+      "start": 18.4,
+      "time": "0:18",
+      "seg": "s03"
+     },
+     {
+      "topic": "The Quality view",
+      "start": 22.8,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "Where the parameters come from",
+      "start": 42.3,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: quality report and checks",
+      "start": 62.2,
+      "time": "1:02",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Quality check क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: कमज़ोर posts पहले पकड़ें",
+      "start": 12.2,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: editors और reviewers",
+      "start": 18.5,
+      "time": "0:18",
+      "seg": "s03"
+     },
+     {
+      "topic": "Quality view",
+      "start": 23.5,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Parameters कहाँ से आते हैं",
+      "start": 42.8,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: quality report और checks",
+      "start": 63.6,
+      "time": "1:03",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-035",
+   "playlist": "D",
+   "order": 8,
+   "path": "D-publishing-and-pod-promotions/MKT-035",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Calendar settings: labels, weekly goals and best times",
+    "hi": "Calendar settings: labels, weekly goals और best times"
+   },
+   "duration_seconds": {
+    "en": 89.8,
+    "hi": 93.03
+   },
+   "summary": {
+    "en": "Calendar settings for managers: quality parameters and target score, posting times and best times, labels, hashtag groups and weekly goals per network.",
+    "hi": "Managers के लिए Calendar settings: quality parameters और target score, posting times और best times, labels, hashtag groups और हर network के weekly goals।"
+   },
+   "tags": [
+    "Marketing",
+    "calendar settings",
+    "weekly goals",
+    "labels",
+    "posting times"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_calendar_settings",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_save_social_calendar_settings",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 10.52,
+      "time": "0:10",
+      "title": "Why it exists"
+     },
+     {
+      "start": 19.05,
+      "time": "0:19",
+      "title": "Who uses it"
+     },
+     {
+      "start": 21.46,
+      "time": "0:21",
+      "title": "What you can do"
+     },
+     {
+      "start": 66.2,
+      "time": "1:06",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 82.54,
+      "time": "1:22",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 10.52,
+      "time": "0:10",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 19.66,
+      "time": "0:19",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 22.5,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 68.35,
+      "time": "1:08",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 86.04,
+      "time": "1:26",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Calendar settings hold",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: same labels and goals for everyone",
+      "start": 10.8,
+      "time": "0:10",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: managers",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "Parameters, target score, posting times",
+      "start": 21.8,
+      "time": "0:21",
+      "seg": "s04"
+     },
+     {
+      "topic": "Labels, hashtag groups, weekly goals",
+      "start": 42,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: read and save calendar settings",
+      "start": 66.5,
+      "time": "1:06",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Calendar settings में क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: सबके लिए एक जैसे labels और goals",
+      "start": 10.8,
+      "time": "0:10",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: managers",
+      "start": 20,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "Parameters, target score, posting times",
+      "start": 22.8,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "Labels, hashtag groups, weekly goals",
+      "start": 42.5,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: calendar settings पढ़ना और सेव करना",
+      "start": 68.6,
+      "time": "1:08",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-036",
+   "playlist": "D",
+   "order": 9,
+   "path": "D-publishing-and-pod-promotions/MKT-036",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Pod promotions: the promotions list and funnel",
+    "hi": "Pod promotions: promotions list और funnel"
+   },
+   "duration_seconds": {
+    "en": 87.47,
+    "hi": 91.07
+   },
+   "summary": {
+    "en": "Publishing › Pod promotions: banners made from each upcoming pod and posted ahead of it with a tracking link. Summary counters from planned to revenue, the promotions table one row per pod, the drawer with funnel, and cancel.",
+    "hi": "Publishing › Pod promotions: हर आने वाले pod से बने banners, tracking link के साथ उससे पहले post होते हैं। Planned से revenue तक के counters, हर pod की एक row वाली promotions table, funnel वाला drawer, और cancel।"
+   },
+   "tags": [
+    "Marketing",
+    "pod promotions",
+    "banners",
+    "tracking link",
+    "funnel"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_pod_promo_summary",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_pod_promos_table",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_pod_promo",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_cancel_pod_promo",
+     "mode": "D"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.54,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.34,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 28.68,
+      "time": "0:28",
+      "title": "What you can do"
+     },
+     {
+      "start": 60.71,
+      "time": "1:00",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 79.06,
+      "time": "1:19",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.78,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.54,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 30.14,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 64.96,
+      "time": "1:04",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 83.26,
+      "time": "1:23",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Pod promotions are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: every pod promoted, no manual work",
+      "start": 15.8,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: marketing and city teams",
+      "start": 25.6,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "The counters: planned to revenue",
+      "start": 29,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "The table and the promotion drawer",
+      "start": 39.5,
+      "time": "0:39",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: summary, table, promotion, cancel",
+      "start": 61,
+      "time": "1:01",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Pod promotions क्या हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: हर pod promote, बिना हाथ के काम",
+      "start": 17.1,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: marketing और city teams",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Counters: planned से revenue तक",
+      "start": 30.4,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Table और promotion drawer",
+      "start": 41.6,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: summary, table, promotion, cancel",
+      "start": 65.3,
+      "time": "1:05",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-037",
+   "playlist": "D",
+   "order": 10,
+   "path": "D-publishing-and-pod-promotions/MKT-037",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Pod promotions: preview a pod, make banners and schedule",
+    "hi": "Pod promotions: pod preview, banners और schedule"
+   },
+   "duration_seconds": {
+    "en": 117.87,
+    "hi": 125.17
+   },
+   "summary": {
+    "en": "Building one Pod promotion by hand: Preview for a pod to check the banner and caption, Make banners with size, look and slides, regenerate a slide, then set the time and accounts and schedule or promote now.",
+    "hi": "हाथ से एक Pod promotion बनाना: banner और caption देखने के लिए Preview for a pod, size, look और slides के साथ Make banners, एक slide दोबारा बनाना, फिर समय और accounts चुनकर schedule या अभी promote करना।"
+   },
+   "tags": [
+    "Marketing",
+    "pod promotions",
+    "banners",
+    "preview",
+    "schedule"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_pod_promo_candidates",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_preview_pod_promo",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_generate_pod_banners",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_regenerate_pod_banner_slide",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_create_pod_promo",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_schedule_pod_promo",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.42,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.44,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.2,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 82.65,
+      "time": "1:22",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 108.81,
+      "time": "1:48",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 12.79,
+      "time": "0:12",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 21.54,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 26.64,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 88.81,
+      "time": "1:28",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 116.07,
+      "time": "1:56",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What a manual promotion is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: check banner and caption first",
+      "start": 12.7,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: promoting a special pod",
+      "start": 20.7,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Preview a pod",
+      "start": 25.5,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Slides and caption",
+      "start": 38.8,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "Make banners, slides, schedule",
+      "start": 63.2,
+      "time": "1:03",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: candidates, preview, banners, schedule",
+      "start": 83,
+      "time": "1:22",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Manual promotion क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: पहले banner और caption देखें",
+      "start": 13.1,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: किसी खास pod को promote करना",
+      "start": 21.8,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Pod का preview",
+      "start": 26.9,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Slides और caption",
+      "start": 40.3,
+      "time": "0:40",
+      "seg": "s05"
+     },
+     {
+      "topic": "Make banners, slides, schedule",
+      "start": 67.7,
+      "time": "1:07",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: candidates, preview, banners, schedule",
+      "start": 89.1,
+      "time": "1:29",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-038",
+   "playlist": "D",
+   "order": 11,
+   "path": "D-publishing-and-pod-promotions/MKT-038",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Pod promotion settings: which pods, when, approval, audience",
+    "hi": "Pod promotion settings: कौन से pods, कब, approval, audience"
+   },
+   "duration_seconds": {
+    "en": 85,
+    "hi": 88.4
+   },
+   "summary": {
+    "en": "The Promotion settings card for managers: promote pods automatically, posts need approval, days before the pod, the hour, banner shape, accounts, call to action, campaign prefix, and which pods by city, club, category, price and start.",
+    "hi": "Managers के लिए Promotion settings card: pods को automatically promote करना, posts को approval चाहिए, pod से कितने दिन पहले, घंटा, banner shape, accounts, call to action, campaign prefix, और city, club, category, price और start के हिसाब से कौन से pods।"
+   },
+   "tags": [
+    "Marketing",
+    "pod promotions",
+    "settings",
+    "approval",
+    "automation"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_pod_promo_settings",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_update_pod_promo_settings",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.58,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 19.95,
+      "time": "0:19",
+      "title": "Who uses it"
+     },
+     {
+      "start": 22.91,
+      "time": "0:22",
+      "title": "What you can do"
+     },
+     {
+      "start": 61.72,
+      "time": "1:01",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 76.95,
+      "time": "1:16",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.45,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 21.01,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 24.12,
+      "time": "0:24",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 65.13,
+      "time": "1:05",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 80.38,
+      "time": "1:20",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Promotion settings are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: set once, runs daily",
+      "start": 13.9,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: managers",
+      "start": 20.3,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "When and where it posts",
+      "start": 23.2,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Which pods",
+      "start": 43.2,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: read and update promotion settings",
+      "start": 62,
+      "time": "1:02",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Promotion settings क्या हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: एक बार सेट, रोज़ चलता है",
+      "start": 14.7,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: managers",
+      "start": 21.3,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "कब और कहाँ post होता है",
+      "start": 24.4,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "कौन से pods",
+      "start": 44.7,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: promotion settings पढ़ना और बदलना",
+      "start": 65.4,
+      "time": "1:05",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
   }
  ],
  "topics": [
@@ -1677,6 +2971,746 @@
    "title": "Bulk actions: posts चुनें, labels, reschedule, drafts, delete",
    "start": 67,
    "time": "1:06",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "What the post drawer is",
+   "language": "en",
+   "video": "MKT-033",
+   "title": "Post drawer: insights, edit, duplicate and drag to another day",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Why: results beside the post",
+   "language": "en",
+   "video": "MKT-033",
+   "title": "Post drawer: insights, edit, duplicate and drag to another day",
+   "start": 13.1,
+   "time": "0:13",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Who: after publishing",
+   "language": "en",
+   "video": "MKT-033",
+   "title": "Post drawer: insights, edit, duplicate and drag to another day",
+   "start": 22.8,
+   "time": "0:22",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Synced insights and comments",
+   "language": "en",
+   "video": "MKT-033",
+   "title": "Post drawer: insights, edit, duplicate and drag to another day",
+   "start": 26.6,
+   "time": "0:26",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Duplicate, Quality, Delete and drag",
+   "language": "en",
+   "video": "MKT-033",
+   "title": "Post drawer: insights, edit, duplicate and drag to another day",
+   "start": 43,
+   "time": "0:43",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "MCP: insights, post, update, delete",
+   "language": "en",
+   "video": "MKT-033",
+   "title": "Post drawer: insights, edit, duplicate and drag to another day",
+   "start": 60.4,
+   "time": "1:00",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Post drawer क्या है",
+   "language": "hi",
+   "video": "MKT-033",
+   "title": "Post drawer: insights, edit, duplicate और drag करके दिन बदलें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "क्यों: post के बगल में नतीजे",
+   "language": "hi",
+   "video": "MKT-033",
+   "title": "Post drawer: insights, edit, duplicate और drag करके दिन बदलें",
+   "start": 14.2,
+   "time": "0:14",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "कौन: publish के बाद",
+   "language": "hi",
+   "video": "MKT-033",
+   "title": "Post drawer: insights, edit, duplicate और drag करके दिन बदलें",
+   "start": 23.8,
+   "time": "0:23",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Synced insights और comments",
+   "language": "hi",
+   "video": "MKT-033",
+   "title": "Post drawer: insights, edit, duplicate और drag करके दिन बदलें",
+   "start": 27.4,
+   "time": "0:27",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Duplicate, Quality, Delete और drag",
+   "language": "hi",
+   "video": "MKT-033",
+   "title": "Post drawer: insights, edit, duplicate और drag करके दिन बदलें",
+   "start": 44.6,
+   "time": "0:44",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "MCP: insights, post, update, delete",
+   "language": "hi",
+   "video": "MKT-033",
+   "title": "Post drawer: insights, edit, duplicate और drag करके दिन बदलें",
+   "start": 64.5,
+   "time": "1:04",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "What a quality check is",
+   "language": "en",
+   "video": "MKT-034",
+   "title": "Post quality checks and the quality report",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Why: catch weak posts first",
+   "language": "en",
+   "video": "MKT-034",
+   "title": "Post quality checks and the quality report",
+   "start": 12.4,
+   "time": "0:12",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Who: editors and reviewers",
+   "language": "en",
+   "video": "MKT-034",
+   "title": "Post quality checks and the quality report",
+   "start": 18.4,
+   "time": "0:18",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "The Quality view",
+   "language": "en",
+   "video": "MKT-034",
+   "title": "Post quality checks and the quality report",
+   "start": 22.8,
+   "time": "0:22",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Where the parameters come from",
+   "language": "en",
+   "video": "MKT-034",
+   "title": "Post quality checks and the quality report",
+   "start": 42.3,
+   "time": "0:42",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "MCP: quality report and checks",
+   "language": "en",
+   "video": "MKT-034",
+   "title": "Post quality checks and the quality report",
+   "start": 62.2,
+   "time": "1:02",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Quality check क्या है",
+   "language": "hi",
+   "video": "MKT-034",
+   "title": "Post quality checks और quality report",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "क्यों: कमज़ोर posts पहले पकड़ें",
+   "language": "hi",
+   "video": "MKT-034",
+   "title": "Post quality checks और quality report",
+   "start": 12.2,
+   "time": "0:12",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "कौन: editors और reviewers",
+   "language": "hi",
+   "video": "MKT-034",
+   "title": "Post quality checks और quality report",
+   "start": 18.5,
+   "time": "0:18",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Quality view",
+   "language": "hi",
+   "video": "MKT-034",
+   "title": "Post quality checks और quality report",
+   "start": 23.5,
+   "time": "0:23",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Parameters कहाँ से आते हैं",
+   "language": "hi",
+   "video": "MKT-034",
+   "title": "Post quality checks और quality report",
+   "start": 42.8,
+   "time": "0:42",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "MCP: quality report और checks",
+   "language": "hi",
+   "video": "MKT-034",
+   "title": "Post quality checks और quality report",
+   "start": 63.6,
+   "time": "1:03",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "What Calendar settings hold",
+   "language": "en",
+   "video": "MKT-035",
+   "title": "Calendar settings: labels, weekly goals and best times",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Why: same labels and goals for everyone",
+   "language": "en",
+   "video": "MKT-035",
+   "title": "Calendar settings: labels, weekly goals and best times",
+   "start": 10.8,
+   "time": "0:10",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Who: managers",
+   "language": "en",
+   "video": "MKT-035",
+   "title": "Calendar settings: labels, weekly goals and best times",
+   "start": 19.4,
+   "time": "0:19",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Parameters, target score, posting times",
+   "language": "en",
+   "video": "MKT-035",
+   "title": "Calendar settings: labels, weekly goals and best times",
+   "start": 21.8,
+   "time": "0:21",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Labels, hashtag groups, weekly goals",
+   "language": "en",
+   "video": "MKT-035",
+   "title": "Calendar settings: labels, weekly goals and best times",
+   "start": 42,
+   "time": "0:41",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "MCP: read and save calendar settings",
+   "language": "en",
+   "video": "MKT-035",
+   "title": "Calendar settings: labels, weekly goals and best times",
+   "start": 66.5,
+   "time": "1:06",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Calendar settings में क्या है",
+   "language": "hi",
+   "video": "MKT-035",
+   "title": "Calendar settings: labels, weekly goals और best times",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "क्यों: सबके लिए एक जैसे labels और goals",
+   "language": "hi",
+   "video": "MKT-035",
+   "title": "Calendar settings: labels, weekly goals और best times",
+   "start": 10.8,
+   "time": "0:10",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "कौन: managers",
+   "language": "hi",
+   "video": "MKT-035",
+   "title": "Calendar settings: labels, weekly goals और best times",
+   "start": 20,
+   "time": "0:19",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Parameters, target score, posting times",
+   "language": "hi",
+   "video": "MKT-035",
+   "title": "Calendar settings: labels, weekly goals और best times",
+   "start": 22.8,
+   "time": "0:22",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Labels, hashtag groups, weekly goals",
+   "language": "hi",
+   "video": "MKT-035",
+   "title": "Calendar settings: labels, weekly goals और best times",
+   "start": 42.5,
+   "time": "0:42",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "MCP: calendar settings पढ़ना और सेव करना",
+   "language": "hi",
+   "video": "MKT-035",
+   "title": "Calendar settings: labels, weekly goals और best times",
+   "start": 68.6,
+   "time": "1:08",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "What Pod promotions are",
+   "language": "en",
+   "video": "MKT-036",
+   "title": "Pod promotions: the promotions list and funnel",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Why: every pod promoted, no manual work",
+   "language": "en",
+   "video": "MKT-036",
+   "title": "Pod promotions: the promotions list and funnel",
+   "start": 15.8,
+   "time": "0:15",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Who: marketing and city teams",
+   "language": "en",
+   "video": "MKT-036",
+   "title": "Pod promotions: the promotions list and funnel",
+   "start": 25.6,
+   "time": "0:25",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "The counters: planned to revenue",
+   "language": "en",
+   "video": "MKT-036",
+   "title": "Pod promotions: the promotions list and funnel",
+   "start": 29,
+   "time": "0:28",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "The table and the promotion drawer",
+   "language": "en",
+   "video": "MKT-036",
+   "title": "Pod promotions: the promotions list and funnel",
+   "start": 39.5,
+   "time": "0:39",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "MCP: summary, table, promotion, cancel",
+   "language": "en",
+   "video": "MKT-036",
+   "title": "Pod promotions: the promotions list and funnel",
+   "start": 61,
+   "time": "1:01",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Pod promotions क्या हैं",
+   "language": "hi",
+   "video": "MKT-036",
+   "title": "Pod promotions: promotions list और funnel",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "क्यों: हर pod promote, बिना हाथ के काम",
+   "language": "hi",
+   "video": "MKT-036",
+   "title": "Pod promotions: promotions list और funnel",
+   "start": 17.1,
+   "time": "0:17",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "कौन: marketing और city teams",
+   "language": "hi",
+   "video": "MKT-036",
+   "title": "Pod promotions: promotions list और funnel",
+   "start": 26.8,
+   "time": "0:26",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Counters: planned से revenue तक",
+   "language": "hi",
+   "video": "MKT-036",
+   "title": "Pod promotions: promotions list और funnel",
+   "start": 30.4,
+   "time": "0:30",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Table और promotion drawer",
+   "language": "hi",
+   "video": "MKT-036",
+   "title": "Pod promotions: promotions list और funnel",
+   "start": 41.6,
+   "time": "0:41",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "MCP: summary, table, promotion, cancel",
+   "language": "hi",
+   "video": "MKT-036",
+   "title": "Pod promotions: promotions list और funnel",
+   "start": 65.3,
+   "time": "1:05",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "What a manual promotion is",
+   "language": "en",
+   "video": "MKT-037",
+   "title": "Pod promotions: preview a pod, make banners and schedule",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Why: check banner and caption first",
+   "language": "en",
+   "video": "MKT-037",
+   "title": "Pod promotions: preview a pod, make banners and schedule",
+   "start": 12.7,
+   "time": "0:12",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Who: promoting a special pod",
+   "language": "en",
+   "video": "MKT-037",
+   "title": "Pod promotions: preview a pod, make banners and schedule",
+   "start": 20.7,
+   "time": "0:20",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Preview a pod",
+   "language": "en",
+   "video": "MKT-037",
+   "title": "Pod promotions: preview a pod, make banners and schedule",
+   "start": 25.5,
+   "time": "0:25",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Slides and caption",
+   "language": "en",
+   "video": "MKT-037",
+   "title": "Pod promotions: preview a pod, make banners and schedule",
+   "start": 38.8,
+   "time": "0:38",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Make banners, slides, schedule",
+   "language": "en",
+   "video": "MKT-037",
+   "title": "Pod promotions: preview a pod, make banners and schedule",
+   "start": 63.2,
+   "time": "1:03",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "MCP: candidates, preview, banners, schedule",
+   "language": "en",
+   "video": "MKT-037",
+   "title": "Pod promotions: preview a pod, make banners and schedule",
+   "start": 83,
+   "time": "1:22",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Manual promotion क्या है",
+   "language": "hi",
+   "video": "MKT-037",
+   "title": "Pod promotions: pod preview, banners और schedule",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "क्यों: पहले banner और caption देखें",
+   "language": "hi",
+   "video": "MKT-037",
+   "title": "Pod promotions: pod preview, banners और schedule",
+   "start": 13.1,
+   "time": "0:13",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "कौन: किसी खास pod को promote करना",
+   "language": "hi",
+   "video": "MKT-037",
+   "title": "Pod promotions: pod preview, banners और schedule",
+   "start": 21.8,
+   "time": "0:21",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Pod का preview",
+   "language": "hi",
+   "video": "MKT-037",
+   "title": "Pod promotions: pod preview, banners और schedule",
+   "start": 26.9,
+   "time": "0:26",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Slides और caption",
+   "language": "hi",
+   "video": "MKT-037",
+   "title": "Pod promotions: pod preview, banners और schedule",
+   "start": 40.3,
+   "time": "0:40",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Make banners, slides, schedule",
+   "language": "hi",
+   "video": "MKT-037",
+   "title": "Pod promotions: pod preview, banners और schedule",
+   "start": 67.7,
+   "time": "1:07",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "MCP: candidates, preview, banners, schedule",
+   "language": "hi",
+   "video": "MKT-037",
+   "title": "Pod promotions: pod preview, banners और schedule",
+   "start": 89.1,
+   "time": "1:29",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "What Promotion settings are",
+   "language": "en",
+   "video": "MKT-038",
+   "title": "Pod promotion settings: which pods, when, approval, audience",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Why: set once, runs daily",
+   "language": "en",
+   "video": "MKT-038",
+   "title": "Pod promotion settings: which pods, when, approval, audience",
+   "start": 13.9,
+   "time": "0:13",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Who: managers",
+   "language": "en",
+   "video": "MKT-038",
+   "title": "Pod promotion settings: which pods, when, approval, audience",
+   "start": 20.3,
+   "time": "0:20",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "When and where it posts",
+   "language": "en",
+   "video": "MKT-038",
+   "title": "Pod promotion settings: which pods, when, approval, audience",
+   "start": 23.2,
+   "time": "0:23",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Which pods",
+   "language": "en",
+   "video": "MKT-038",
+   "title": "Pod promotion settings: which pods, when, approval, audience",
+   "start": 43.2,
+   "time": "0:43",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "MCP: read and update promotion settings",
+   "language": "en",
+   "video": "MKT-038",
+   "title": "Pod promotion settings: which pods, when, approval, audience",
+   "start": 62,
+   "time": "1:02",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Promotion settings क्या हैं",
+   "language": "hi",
+   "video": "MKT-038",
+   "title": "Pod promotion settings: कौन से pods, कब, approval, audience",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "क्यों: एक बार सेट, रोज़ चलता है",
+   "language": "hi",
+   "video": "MKT-038",
+   "title": "Pod promotion settings: कौन से pods, कब, approval, audience",
+   "start": 14.7,
+   "time": "0:14",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "कौन: managers",
+   "language": "hi",
+   "video": "MKT-038",
+   "title": "Pod promotion settings: कौन से pods, कब, approval, audience",
+   "start": 21.3,
+   "time": "0:21",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "कब और कहाँ post होता है",
+   "language": "hi",
+   "video": "MKT-038",
+   "title": "Pod promotion settings: कौन से pods, कब, approval, audience",
+   "start": 24.4,
+   "time": "0:24",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "कौन से pods",
+   "language": "hi",
+   "video": "MKT-038",
+   "title": "Pod promotion settings: कौन से pods, कब, approval, audience",
+   "start": 44.7,
+   "time": "0:44",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "MCP: promotion settings पढ़ना और बदलना",
+   "language": "hi",
+   "video": "MKT-038",
+   "title": "Pod promotion settings: कौन से pods, कब, approval, audience",
+   "start": 65.4,
+   "time": "1:05",
    "playlist": "D",
    "playlist_name": "Publishing and Pod promotions"
   }

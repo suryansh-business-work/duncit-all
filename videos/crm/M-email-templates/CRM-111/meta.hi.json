@@ -1,0 +1,167 @@
+{
+  "id": "CRM-111",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "M",
+    "name": "ईमेल टेम्पलेट"
+  },
+  "order": 9,
+  "language": "hi",
+  "summary": "AI CRM emails कैसे लिखे, यह नियंत्रित कीजिए।",
+  "covers": [
+    {
+      "topic": "Email settings, Prompt Injection tab",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Instructions for the AI",
+      "start": 45,
+      "time": "0:45",
+      "seg": "s04"
+    },
+    {
+      "topic": "Reset to default और Save prompt",
+      "start": 66.5,
+      "time": "1:06",
+      "seg": "s05"
+    },
+    {
+      "topic": "Request format और placeholders",
+      "start": 81.4,
+      "time": "1:21",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: AI prompts पढ़ना, update, reset",
+      "start": 99.8,
+      "time": "1:39",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 126.1,
+  "title": "ईमेल सेटिंग: AI प्रॉम्प्ट",
+  "description": "Prompt Injection tab वे instructions रखता है जिन्हें AI किसी CRM email को लिखते समय follow करता है, और वह request format जो manager की request, audience, brand images और मौजूदा template को AI तक पहुँचाता है।",
+  "labels": [
+    "CRM",
+    "email templates",
+    "email settings",
+    "AI prompts",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 21.93,
+      "time": "0:21",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 38.96,
+      "time": "0:38",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 44.75,
+      "time": "0:44",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 99.52,
+      "time": "1:39",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 120.14,
+      "time": "2:00",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_email_ai_prompts",
+      "mode": "R"
+    },
+    {
+      "name": "crm_update_crm_email_ai_prompt",
+      "mode": "W"
+    },
+    {
+      "name": "crm_reset_crm_email_ai_prompt",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show the email AI prompts.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-111.hi.1080p.mp4",
+    "CRM-111.hi.720p.mp4",
+    "CRM-111.hi.480p.mp4",
+    "CRM-111.hi.360p.mp4",
+    "CRM-111.hi.srt",
+    "CRM-111.hi.vtt",
+    "CRM-111.hi.transcript.txt",
+    "CRM-111.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-111.hi.1080p.mp4",
+      "bytes": 27288413
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-111.hi.720p.mp4",
+      "bytes": 12029590
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-111.hi.480p.mp4",
+      "bytes": 6118937
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-111.hi.360p.mp4",
+      "bytes": 3760899
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "Both prompts on production still match the Duncit default. Nothing was edited: the text boxes, Reset to default and Save prompt were only pointed at."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T18:42:06.618Z",
+  "playlist_dir": "M-email-templates"
+}

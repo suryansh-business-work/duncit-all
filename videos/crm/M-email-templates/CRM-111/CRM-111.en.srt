@@ -1,0 +1,114 @@
+1
+00:00:05,850 --> 00:00:10,393
+The third tab of Email settings,
+Prompt Injection, holds the instructions
+
+2
+00:00:10,413 --> 00:00:14,025
+the AI follows when it writes a CRM email.
+
+3
+00:00:14,688 --> 00:00:20,750
+They run behind Seed MJML with AI and
+Create with AI in the template editor.
+
+4
+00:00:21,546 --> 00:00:26,501
+Writing the rules once keeps every AI
+email on brand: one card,
+
+5
+00:00:26,521 --> 00:00:31,559
+your theme colours, only approved images,
+and no extra header or footer.
+
+6
+00:00:32,221 --> 00:00:36,559
+Communications and Marketing have their
+own, separate instructions.
+
+7
+00:00:37,358 --> 00:00:41,933
+CRM managers who look after how the AI
+writes the emails.
+
+8
+00:00:42,734 --> 00:00:47,726
+Instructions for the AI is the main
+prompt, up to eight thousand characters,
+
+9
+00:00:47,747 --> 00:00:49,359
+with a counter underneath.
+
+10
+00:00:50,021 --> 00:00:55,271
+It tells the AI to return strict JSON,
+keep the single six hundred pixel card,
+
+11
+00:00:55,296 --> 00:01:00,114
+use only colours already in the template
+and only approved brand images,
+
+12
+00:01:00,134 --> 00:01:03,021
+and never add a logo, header or footer.
+
+13
+00:01:03,815 --> 00:01:07,490
+Reset to default brings back the standard
+instructions.
+
+14
+00:01:08,153 --> 00:01:11,477
+Save prompt stays grey until you change
+the text.
+
+15
+00:01:12,140 --> 00:01:16,853
+We press neither here, because the live
+prompt still matches the default.
+
+16
+00:01:17,647 --> 00:01:20,260
+Request format is the second box.
+
+17
+00:01:20,922 --> 00:01:26,065
+It is the message the AI gets with each
+request, and four placeholders are filled
+
+18
+00:01:26,084 --> 00:01:31,552
+in every time: the instruction a manager
+types, the audience, the brand images,
+
+19
+00:01:31,572 --> 00:01:33,460
+and the template being edited.
+
+20
+00:01:35,966 --> 00:01:40,129
+With MCP, ask: show the email AI prompts.
+
+21
+00:01:40,791 --> 00:01:44,341
+crm_crm_email_ai_prompts reads both.
+
+22
+00:01:45,004 --> 00:01:50,304
+crm_update_crm_email_ai_prompt changes
+one, and crm_reset_crm_email_ai_prompt
+
+23
+00:01:52,541 --> 00:01:55,454
+puts the default back, after you confirm.
+
+24
+00:01:57,266 --> 00:02:00,029
+Next, the AI call prompts.
+
+25
+00:02:00,691 --> 00:02:02,129
+Thanks for watching.

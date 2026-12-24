@@ -1,0 +1,79 @@
+WEBVTT
+
+1
+00:00:05.846 --> 00:00:10.008
+New question opens a dialog to add a
+question and its answer.
+
+2
+00:00:10.696 --> 00:00:14.259
+The same dialog edits one that already
+exists.
+
+3
+00:00:15.051 --> 00:00:20.476
+Good answers cut repeat support questions,
+and one entry serves staff and the bot.
+
+4
+00:00:21.275 --> 00:00:22.938
+Onboarding managers.
+
+5
+00:00:23.728 --> 00:00:28.366
+Choose the kind: an audience such as Host
+or Venue, or General.
+
+6
+00:00:29.028 --> 00:00:32.341
+Write the question and the answer,
+and add tags.
+
+7
+00:00:33.003 --> 00:00:35.516
+I write a clearly named demo entry.
+
+8
+00:00:45.770 --> 00:00:50.783
+Set a sort order, and switch Active off so
+the bot does not use the demo.
+
+9
+00:00:51.445 --> 00:00:53.795
+Save adds the entry to the table.
+
+10
+00:00:54.457 --> 00:00:58.945
+Edit and Delete sit in the row actions,
+and Delete asks you to confirm.
+
+11
+00:00:59.607 --> 00:01:02.758
+I delete my demo so the table stays clean.
+
+12
+00:01:18.052 --> 00:01:22.527
+The assistant creates the entry with
+onboarding create onboarding question,
+
+13
+00:01:22.615 --> 00:01:27.007
+using the same checks as the form,
+and updates it with onboarding update
+
+14
+00:01:27.027 --> 00:01:28.415
+onboarding question.
+
+15
+00:01:29.090 --> 00:01:30.640
+Both save a reason.
+
+16
+00:01:31.302 --> 00:01:36.052
+Onboarding delete onboarding question
+stops and asks for your yes first.
+
+17
+00:01:37.855 --> 00:01:39.293
+Thanks for watching.

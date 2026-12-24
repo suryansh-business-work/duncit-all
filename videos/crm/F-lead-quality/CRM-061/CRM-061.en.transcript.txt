@@ -1,0 +1,22 @@
+Quality Analytics (2/2): cities, origins, gaps, top leads
+CRM-061 · EN
+
+[0:05] What it is
+Lower down the same page, Top leads lists the highest-scored leads of every type, with city, score and qualification. Each name opens the lead.
+
+[0:16] Why it exists
+You clean data where it hurts most, not everywhere at once.
+
+[0:22] Who uses it
+Managers planning where to clean data next.
+
+[0:26] What you can do
+Cities lists the places with the most scored leads, with average score and qualified rate. A big city with a low rate is a clean-up target. Conversion by classification shows how many leads in each band were won.
+Research vs manual compares leads from Lead Research with leads entered by hand: researched leads score higher and qualify more often. Research queue counts candidates by status.
+Evidence gaps lists the criteria most often left unverified, per lead type, and how many CRM leads failed the duplicate check. Start your verification work at the top of this list.
+
+[1:10] Do it with MCP
+With MCP, ask: which cities have the lowest lead quality? crm_crm_lead_quality_analytics returns the cities, origins and evidence gaps behind this page.
+
+[1:24] Outro
+Next, the Lead Quality Score settings. Thanks for watching.

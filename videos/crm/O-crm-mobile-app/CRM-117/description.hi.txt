@@ -1,0 +1,17 @@
+CRM ऐप डाउनलोड और इंस्टॉल
+
+Download CRM App पेज Duncit CRM के सबसे नए builds देता है: Android के लिए APK और AAB और iPhone के लिए IPA, हर एक के साथ version, build number, size और build की तारीख, Copy link बटन, और हर फ़ोन के install steps।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:28 कौन इस्तेमाल करता है
+0:35 आप क्या कर सकते हैं
+1:25 MCP से कैसे करें
+1:39 समापन
+
+MCP tools: tech_crm_app_download (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "What is the newest CRM app build?"
+
+#Duncit #CRM #CRMmobileapp #download #APK #iPhone #MCP

@@ -1,0 +1,56 @@
+{
+  "id": "ONB-065",
+  "lang": "en",
+  "duration": 66.2,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 10.97,
+      "text": "Survey Insights shows a funnel and a per question analysis of one survey."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.75,
+      "end": 17.56,
+      "text": "It tells you which questions work and which ones lose people."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 18.23,
+      "end": 20.48,
+      "text": "Onboarding and marketing staff."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 21.13,
+      "end": 34.55,
+      "text": "Choose a date range. The funnel tiles show views, starts, completions, verified, the average time and how many are still in progress. A daily chart shows the completions."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 35.21,
+      "end": 44,
+      "text": "Below are cards for each question: bars for each option, the average rating, the NPS split and sample text answers."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 44.65,
+      "end": 59.93,
+      "text": "Ask for the insights of a survey over thirty days. The assistant reads them with onboarding external survey insights and onboarding external survey, and names the question that loses the most people. Both only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 61.6,
+      "end": 63.18,
+      "text": "Thanks for watching."
+    }
+  ]
+}

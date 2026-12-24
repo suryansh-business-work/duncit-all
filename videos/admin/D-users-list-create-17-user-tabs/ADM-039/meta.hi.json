@@ -1,0 +1,167 @@
+{
+  "id": "ADM-039",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (लिस्ट, क्रिएट, 17 user tabs)"
+  },
+  "order": 22,
+  "language": "hi",
+  "summary": "खाते के किस field को किसने और कब बदला। आप User Change Logs table देखेंगे: old और new data, action, actor और source के साथ, फिर Admin Change Logs tab।",
+  "covers": [
+    {
+      "topic": "Change logs",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: audit trail",
+      "start": 18,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 26.6,
+      "time": "0:26",
+      "seg": "s03"
+    },
+    {
+      "topic": "Field, old and new data, source",
+      "start": 31.8,
+      "time": "0:31",
+      "seg": "s04"
+    },
+    {
+      "topic": "Search and filters",
+      "start": 43.7,
+      "time": "0:43",
+      "seg": "s05"
+    },
+    {
+      "topic": "Admin Change Logs",
+      "start": 52.6,
+      "time": "0:52",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: users_user_change_logs_table",
+      "start": 65.7,
+      "time": "1:05",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 85.67,
+  "title": "Change logs और Admin change logs",
+  "description": "खाते के किस field को किसने और कब बदला। आप User Change Logs table देखेंगे: old और new data, action, actor और source के साथ, फिर Admin Change Logs tab।",
+  "labels": [
+    "Admin",
+    "user details",
+    "change logs",
+    "audit"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.71,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 26.28,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 31.46,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 65.39,
+      "time": "1:05",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 80.76,
+      "time": "1:20",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "users_user_change_logs_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show who changed Asha's phone number and email, with old and new values.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-039.hi.1080p.mp4",
+    "ADM-039.hi.720p.mp4",
+    "ADM-039.hi.480p.mp4",
+    "ADM-039.hi.360p.mp4",
+    "ADM-039.hi.srt",
+    "ADM-039.hi.vtt",
+    "ADM-039.hi.transcript.txt",
+    "ADM-039.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-039.hi.1080p.mp4",
+      "bytes": 12973226
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-039.hi.720p.mp4",
+      "bytes": 6009508
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-039.hi.480p.mp4",
+      "bytes": 3113911
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-039.hi.360p.mp4",
+      "bytes": 1938981
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T03:40:59.578Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "Read only, on the owner own account. The Admin Change Logs tab is empty for this account, so it shows its empty state; the narration explains what appears when an admin edits an account."
+}

@@ -1,0 +1,21 @@
+Comment automation settings
+MKT-050 · HI
+
+[0:05] यह क्या है
+Comment automation, AI को कुछ comments का खुद जवाब देने, और गलत comments हटाने देता है।
+
+[0:12] यह क्यों है
+क्यों? Control खोए बिना बहुत सारे comments संभालने के लिए: limits और approvals बने रहते हैं।
+
+[0:20] कौन इस्तेमाल करता है
+सिर्फ़ managers इसे बदलते हैं।
+
+[0:23] आप क्या कर सकते हैं
+Automation switch सब कुछ चालू या बंद करता है। फिर वे comments जिनका AI जवाब दे सकता है, जैसे price या link का सवाल, और वे जिन्हें delete कर सकता है, उस severity के साथ जिससे वह कदम उठाता है।
+Wait for approval हर automatic कदम को पहले Approvals में भेजता है। Delete cap रोज़ के take-downs सीमित करता है, और पिछले सात दिन दिखाते हैं कि automation ने क्या किया। हम बिना सेव किए बंद करते हैं।
+
+[0:54] MCP से कैसे करें
+MCP से पूछिए: comment automation settings और पिछले सात दिन दिखाओ। असिस्टेंट marketing_social_comment_settings पढ़ता है। marketing_update_social_comment_settings हर setting बदल देता है, इसलिए confirm माँगता है।
+
+[1:12] समापन
+अगले वीडियो में Followers: account cards, list update और file जोड़ना। धन्यवाद।

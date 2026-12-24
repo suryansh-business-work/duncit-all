@@ -1,0 +1,21 @@
+Tracked links: who clicked from a chat
+MKT-046 · EN
+
+[0:05] What it is
+Any duncit.com link you send in a chat becomes a tracked link.
+
+[0:11] Why it exists
+Why? You learn whether the message worked: did they open the link, and when.
+
+[0:18] Who uses it
+Sales staff use it to decide when to follow up.
+
+[0:22] What you can do
+Each message with a link gets link insights: how many clicks, where they came from, and on what device or browser.
+The who-clicked table lists each click. When the person has not allowed tracking, no name is shown, only the click. This chat has no tracked links yet.
+
+[0:42] Do it with MCP
+With MCP, ask: who opened the link in this chat? The assistant reads marketing_social_chat_link_insights and marketing_social_chat_link_clicks. Both only read.
+
+[0:57] Outro
+Next, Export chats and AI review of a period. Thanks for watching.

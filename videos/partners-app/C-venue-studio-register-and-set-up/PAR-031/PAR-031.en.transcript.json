@@ -1,0 +1,56 @@
+{
+  "id": "PAR-031",
+  "lang": "en",
+  "duration": 76.25,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.98,
+      "text": "Fees and Minimum Spend sets what a host must bring and pay to book your venue. It has two cards, saved separately."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.64,
+      "end": 20.01,
+      "text": "Why? Clear terms before a pod avoid arguments after it."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.66,
+      "end": 22.87,
+      "text": "Owners of approved venues."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.52,
+      "end": 44.11,
+      "text": "Booking offers: minimum guests, and how many hours you take to respond. Business you expect per booking lets you add amounts by model. Then minimum spend per booking, a switch for free venue booking, and Auto-accept offers that meet your minimums. Save booking offers keeps this card."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 44.77,
+      "end": 58.09,
+      "text": "The Fees card holds a refundable deposit, a cleaning fee and a pet fee, and the switch Charge GST on my price. Its own Save keeps it. We do not save anything here."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 58.74,
+      "end": 69.97,
+      "text": "Ask: set the minimum guests to 10. The assistant uses venues update venue settings or venues update venue pricing, both writes that need a reason."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 71.65,
+      "end": 73.22,
+      "text": "Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+Reel Studio Chat: AI editor को reel बताएँ
+MKT-058 · HI
+
+[0:05] यह क्या है
+Chat tab एक AI editor है। आप बताते हैं क्या बदलना है, और editor के जवाब देते ही reel update होता है।
+
+[0:14] यह क्यों है
+क्यों? आप शब्दों से edit करते हैं: opening को तेज़ करो, music बदलो, scene तीन छोटा करो, timeline छुए बिना।
+
+[0:24] कौन इस्तेमाल करता है
+Reel का draft बनाने या ठीक करने का यह सबसे तेज़ तरीका है।
+
+[0:29] आप क्या कर सकते हैं
+Message the editor में लिखिए और भेजने के लिए Enter दबाइए। उसके ऊपर AI provider, model और effort चुनते हैं।
+Editor का हर लागू बदलाव एक version के रूप में रहता है, साथ में Restore this version। यहाँ पहले एक storyboard लागू हुआ था, और बाद की एक request एक message के साथ fail हुई जो वजह बताता है।
+Box के नीचे के buttons एक picture attach करते हैं और बार-बार इस्तेमाल होने वाला prompt save करते हैं; saved prompts AI Library में भी दिखते हैं। ऊपर का History button भी हर version दिखाता है।
+
+[1:07] MCP से कैसे करें
+MCP से कहिए: पहला scene छोटा करो। marketing_send_reel_message Duncit की AI key पर चलता है, इसलिए असिस्टेंट पहले पूछता है; या marketing_save_reel_spec से बदलाव खुद लिखता है। Version restore करने पर confirm माँगा जाता है।
+
+[1:26] समापन
+अगले वीडियो में Create with AI: brief, concepts, script, storyboard। धन्यवाद।

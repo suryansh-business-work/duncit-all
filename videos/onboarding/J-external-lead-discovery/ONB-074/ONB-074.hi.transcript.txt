@@ -1,0 +1,21 @@
+एक्सटर्नल लीड डिस्कवरी: क्या करता है और एंकर टेबल
+ONB-074 · HI
+
+[0:05] यह क्या है
+External Lead Discovery optional AI research है जो ऐसे नए hosts, venues और communities ढूँढता है जो अभी Duncit में नहीं हैं। Nearby matching इसका इस्तेमाल नहीं करता।
+
+[0:18] यह क्यों है
+यह वह ढूँढता है जो CRM अभी नहीं जानता। Strategic Onboarding वह ढूँढता है जो Duncit के पास पहले से है।
+
+[0:27] किस काम आता है
+Onboarding और CRM managers। इसके लिए external lead discovery feature flag चालू होना चाहिए।
+
+[0:36] आप क्या कर सकते हैं
+तीन tabs में anchors हैं: Hosts, Venues और Communities। Table में name, city, area, category, onboarding status, आख़िरी research कब हुई, connections और research status दिखता है। लगभग हर anchor पर not researched लिखा है, एक पर failed।
+कई rows tick करके bulk actions किए जा सकते हैं। Row menu में Open network, Start AI research, Open partner record और Open CRM lead हैं। Repeating research और Compatibility weights ऊपर दाईं ओर हैं।
+
+[1:11] MCP से कैसे करें
+पूछिए कि कौन से venue anchors की research कभी नहीं हुई। असिस्टेंट उन्हें strategic list anchors से पढ़ता है, जो सिर्फ़ पढ़ता है।
+
+[1:22] समापन
+देखने के लिए धन्यवाद।

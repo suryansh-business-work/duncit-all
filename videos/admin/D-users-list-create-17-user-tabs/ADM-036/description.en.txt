@@ -1,0 +1,17 @@
+Campaigns and WhatsApp tabs: what we sent a person
+
+Every marketing message and WhatsApp message a person received. You see the campaigns list with an opened entry and its timeline, then the WhatsApp table with status and the reason a send failed.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:20 Who uses it
+0:23 What you can do
+0:51 Do it with MCP
+1:13 Outro
+
+MCP tools: marketing_user_campaigns (read-only), marketing_user_campaign_summary (read-only), communications_user_whatsapp_message_logs (read-only)
+Sample prompt: "What campaigns and WhatsApp messages was Asha sent in the last 30 days, and which links did she click?"
+
+#Duncit #Admin #userdetails #campaigns #whatsapp #messages

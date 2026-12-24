@@ -1,0 +1,160 @@
+{
+  "id": "FIN-050",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "I",
+    "name": "Rented items"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "Rental Settings holds the rules every rented item runs under: whether rentals are on, the terms guests agree to, Duncit’s commission on rent, what is refunded when a guest leaves the pod, whether deposits are refundable, when renting closes and when deposits are released. A change applies to the next rental that closes. Nothing was saved.",
+  "covers": [
+    {
+      "topic": "The rules for every rental",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Decide the rules once",
+      "start": 17.2,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance managers",
+      "start": 30.6,
+      "time": "0:30",
+      "seg": "s03"
+    },
+    {
+      "topic": "Each setting",
+      "start": 36.6,
+      "time": "0:36",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: venues_rental_settings",
+      "start": 104.3,
+      "time": "1:44",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 126.87,
+  "title": "Rental Settings",
+  "description": "Rental Settings holds the rules every rented item runs under: whether rentals are on, the terms guests agree to, Duncit’s commission on rent, what is refunded when a guest leaves the pod, whether deposits are refundable, when renting closes and when deposits are released. A change applies to the next rental that closes. Nothing was saved.",
+  "labels": [
+    "Finance",
+    "rental settings",
+    "commission",
+    "deposit",
+    "rules",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 16.85,
+      "time": "0:16",
+      "title": "Why it exists"
+    },
+    {
+      "start": 30.29,
+      "time": "0:30",
+      "title": "Who uses it"
+    },
+    {
+      "start": 36.27,
+      "time": "0:36",
+      "title": "What you can do"
+    },
+    {
+      "start": 103.97,
+      "time": "1:43",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 119.51,
+      "time": "1:59",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "venues_rental_settings",
+      "mode": "R"
+    },
+    {
+      "name": "venues_update_rental_settings",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "What are the rental settings right now (commission, cutoff hours, deposit days)?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-050.en.1080p.mp4",
+    "FIN-050.en.720p.mp4",
+    "FIN-050.en.480p.mp4",
+    "FIN-050.en.360p.mp4",
+    "FIN-050.en.srt",
+    "FIN-050.en.vtt",
+    "FIN-050.en.transcript.txt",
+    "FIN-050.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-050.en.1080p.mp4",
+      "bytes": 13662310
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-050.en.720p.mp4",
+      "bytes": 6695605
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-050.en.480p.mp4",
+      "bytes": 3811604
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-050.en.360p.mp4",
+      "bytes": 2462321
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Save was only pointed at, never pressed: the rules apply to every rental on the live platform. Record on staging if a saved change must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T21:21:37.518Z",
+  "playlist_dir": "I-rented-items"
+}

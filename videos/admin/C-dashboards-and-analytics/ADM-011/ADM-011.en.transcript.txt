@@ -1,0 +1,21 @@
+Users Dashboard: periods, calendar and compare
+ADM-011 · EN
+
+[0:05] What it is
+This is the Users Dashboard. It shows how many members Duncit has, how many are new, how many are active, and how that compares with an earlier period.
+
+[0:17] Why it exists
+Why? It answers the question: are we growing? And you do not need to export anything to find out.
+
+[0:26] Who uses it
+City leads and founders use it in their weekly reviews.
+
+[0:31] What you can do
+Pick a period with the buttons at the top: seven days, thirty days, ninety days, or twelve months. Every tile and chart follows the period you choose, and each tile shows the change against the period before.
+For calendar periods, choose This month, Last month, a single Month, or Custom to pick two dates. Compare with lets you set what to compare against, for example the period before. More details opens the full analytics page.
+
+[1:14] Do it with MCP
+Do it with MCP. Ask the assistant to compare new members this month with last month and name the biggest movers. It calls analytics entity analytics, which only reads, for each period and compares the tiles. This tool lives on the analytics connector and on the gateway.
+
+[1:36] Outro
+Thanks for watching.

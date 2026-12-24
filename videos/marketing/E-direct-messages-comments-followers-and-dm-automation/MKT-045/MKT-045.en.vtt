@@ -1,0 +1,96 @@
+WEBVTT
+
+1
+00:00:05.852 --> 00:00:08.827
+Lead and mapping links a chat to a lead in
+the CRM.
+
+2
+00:00:12.432 --> 00:00:13.332
+Why?
+
+3
+00:00:13.807 --> 00:00:18.220
+So the lead has one history,
+whether the person wrote on Instagram,
+
+4
+00:00:18.257 --> 00:00:21.420
+WhatsApp or was called by the CRM team.
+
+5
+00:00:22.219 --> 00:00:25.594
+Super Admins and Marketing Managers map
+chats.
+
+6
+00:00:26.388 --> 00:00:30.493
+The section looks for a lead with the same
+handle, phone or email,
+
+7
+00:00:30.513 --> 00:00:36.251
+across Venue, Host, Ecomm,
+Creator, Community and WhatsApp leads.
+
+8
+00:00:36.913 --> 00:00:40.638
+Map links it; you can change it or unmap
+it later.
+
+9
+00:00:41.301 --> 00:00:43.451
+Matching is never by name alone.
+
+10
+00:00:44.246 --> 00:00:47.359
+With no match, create a lead from the
+chat.
+
+11
+00:00:48.021 --> 00:00:52.209
+A lead that is only in the marketing
+pipeline can be added to the CRM,
+
+12
+00:00:52.634 --> 00:00:54.884
+and a mapped chat has Open in CRM.
+
+13
+00:00:55.259 --> 00:00:58.959
+Chats tagged In the lead pipeline in the
+list are such leads.
+
+14
+00:00:59.754 --> 00:01:05.492
+With MCP, ask: find the lead for this chat
+and map it, do not create one.
+
+15
+00:01:06.154 --> 00:01:09.709
+The assistant reads
+marketing_social_chat_lead_options and
+
+16
+00:01:09.729 --> 00:01:11.104
+maps with
+marketing_map_social_conversation.
+
+17
+00:01:13.467 --> 00:01:16.392
+Unmap, create a lead, and
+marketing_promote_marketing_lead_to_crm,
+
+18
+00:01:18.442 --> 00:01:21.592
+which asks you to confirm,
+are separate tools.
+
+19
+00:01:23.398 --> 00:01:26.711
+Next, Tracked links: who clicked from a
+chat.
+
+20
+00:01:27.373 --> 00:01:28.811
+Thanks for watching.

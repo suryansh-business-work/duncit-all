@@ -1,0 +1,84 @@
+WEBVTT
+
+1
+00:00:05.843 --> 00:00:11.148
+From the review queue you decide in bulk:
+add candidates to the CRM as leads,
+
+2
+00:00:11.168 --> 00:00:12.368
+or reject them.
+
+3
+00:00:13.168 --> 00:00:16.956
+The CRM stays clean of weak or duplicate
+leads.
+
+4
+00:00:17.758 --> 00:00:21.221
+Sales ops, clearing the queue after
+research.
+
+5
+00:00:22.015 --> 00:00:23.578
+Tick the rows you want.
+
+6
+00:00:24.240 --> 00:00:28.915
+Two buttons appear in the toolbar,
+with the count: Reject and Add to CRM.
+
+7
+00:00:30.246 --> 00:00:35.734
+Add to CRM adds only qualified candidates
+that are not already in the CRM,
+
+8
+00:00:36.371 --> 00:00:38.121
+each with its own result.
+
+9
+00:00:38.784 --> 00:00:43.963
+Add even if not qualified is for ones you
+checked yourself; duplicates are never
+
+10
+00:00:43.984 --> 00:00:44.884
+added.
+
+11
+00:00:45.296 --> 00:00:46.584
+We cancel here.
+
+12
+00:00:47.386 --> 00:00:51.186
+Reject removes candidates from the queue
+without adding them.
+
+13
+00:00:51.874 --> 00:00:57.036
+A short reason, up to 300 characters,
+is saved with the decision.
+
+14
+00:00:59.448 --> 00:01:03.203
+With MCP, add_qualified_leads adds
+candidates and
+
+15
+00:01:03.223 --> 00:01:06.923
+crm_reject_crm_lead_candidates rejects
+them.
+
+16
+00:01:07.598 --> 00:01:11.910
+Both change data, so they ask for your
+confirmation and a reason.
+
+17
+00:01:13.719 --> 00:01:15.882
+Next, the candidate drawer.
+
+18
+00:01:16.582 --> 00:01:18.019
+Thanks for watching.

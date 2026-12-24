@@ -1,6 +1,15 @@
 import { z } from 'zod';
 import { GOOGLE_MEET_URL } from '@duncit/regex';
 
+import {
+  NOTETAKER_DELIVERY_LIMITS,
+  NOTETAKER_MOM_SECTIONS,
+  NOTETAKER_NOTES_LANGUAGES,
+  makeNotetakerDeliveryRuleSchema,
+  toDeliveryRuleValues,
+  type NotetakerDeliveryRuleValues,
+  type NotetakerStoredDeliveryRule,
+} from './notetaker-deliveries';
 import type { Translate } from './translate';
 
 /**
@@ -12,8 +21,8 @@ import type { Translate } from './translate';
  * kept here so the form refuses what the API would.
  */
 
-/** auto = Whisper detects it, mixed = Hindi + English in one call. */
-export const NOTETAKER_LANGUAGES = ['auto', 'mixed', 'hi', 'en'] as const;
+/** auto = Whisper detects it, mixed = Hindi + English in one call, the rest are one spoken language. */
+export const NOTETAKER_LANGUAGES = ['auto', 'mixed', 'hi', 'en', 'ta', 'te', 'bn', 'mr', 'gu', 'kn', 'ml', 'pa', 'ur'] as const;
 export type NotetakerLanguage = (typeof NOTETAKER_LANGUAGES)[number];
 
 export const NOTETAKER_SOURCE_KEYS = ['AI', 'CRM', 'ONBOARDING', 'EMPLOYEE'] as const;
@@ -195,6 +204,7 @@ export function makeNotetakerSettingsSchema(t: Translate) {
     NotetakerSettingsNumberField,
     ReturnType<typeof bounded>
   >;
+  const deliveryRule = makeNotetakerDeliveryRuleSchema(t);
   return z.object({
     enabled: z.boolean(),
     sources: z.array(
@@ -202,6 +212,13 @@ export function makeNotetakerSettingsSchema(t: Translate) {
         source: z.enum(NOTETAKER_SOURCE_KEYS),
         enabled: z.boolean(),
         bot_name: z.string().trim().min(1, required(t)).max(NOTETAKER_LIMITS.botNameMax, tooLong(t, NOTETAKER_LIMITS.botNameMax)),
+        /** '' = follow the engine's default language. */
+        language: z.enum(['', ...NOTETAKER_LANGUAGES]),
+        notes_language: z.enum(NOTETAKER_NOTES_LANGUAGES),
+        /** '' = follow the engine's chat line. */
+        consent_message: text(t, NOTETAKER_LIMITS.consentMessageMax),
+        mom_sections: z.array(z.enum(NOTETAKER_MOM_SECTIONS)).min(1, t('notetaker.validation.sections')),
+        deliveries: z.array(deliveryRule).max(NOTETAKER_DELIVERY_LIMITS.rulesMax, t('notetaker.validation.rules.tooMany', { vars: { max: NOTETAKER_DELIVERY_LIMITS.rulesMax } })),
       }),
     ),
     ...numbers,
@@ -218,12 +235,23 @@ export type NotetakerSettingsOutput = z.output<ReturnType<typeof makeNotetakerSe
 /** The settings as the API returns them (`NotetakerSettings`). */
 export type NotetakerStoredSettings = Record<NotetakerSettingsNumberField, number> & {
   enabled: boolean;
-  sources: ReadonlyArray<{ source: NotetakerSourceKey; enabled: boolean; bot_name: string }>;
+  sources: ReadonlyArray<{
+    source: NotetakerSourceKey;
+    enabled: boolean;
+    bot_name: string;
+    language: string;
+    notes_language: string;
+    consent_message: string;
+    mom_sections: readonly string[];
+    deliveries: readonly NotetakerStoredDeliveryRule[];
+  }>;
   default_language: string;
   consent_message: string;
 };
 
 const isLanguage = (value: string): value is NotetakerLanguage => (NOTETAKER_LANGUAGES as readonly string[]).includes(value);
+const isNotesLanguage = (value: string): value is (typeof NOTETAKER_NOTES_LANGUAGES)[number] => (NOTETAKER_NOTES_LANGUAGES as readonly string[]).includes(value);
+const isSection = (value: string): value is (typeof NOTETAKER_MOM_SECTIONS)[number] => (NOTETAKER_MOM_SECTIONS as readonly string[]).includes(value);
 
 /** The stored settings the form opens on. A language the form does not offer opens as auto. */
 export function toNotetakerSettingsValues(settings: NotetakerStoredSettings): NotetakerSettingsValues {
@@ -233,7 +261,16 @@ export function toNotetakerSettingsValues(settings: NotetakerStoredSettings): No
   >;
   return {
     enabled: settings.enabled,
-    sources: settings.sources.map(({ source, enabled, bot_name }) => ({ source, enabled, bot_name })),
+    sources: settings.sources.map((row) => ({
+      source: row.source,
+      enabled: row.enabled,
+      bot_name: row.bot_name,
+      language: isLanguage(row.language) ? row.language : '',
+      notes_language: isNotesLanguage(row.notes_language) ? row.notes_language : 'same',
+      consent_message: row.consent_message,
+      mom_sections: row.mom_sections.filter(isSection),
+      deliveries: row.deliveries.map(toDeliveryRuleValues),
+    })),
     ...numbers,
     default_language: isLanguage(settings.default_language) ? settings.default_language : 'auto',
     consent_message: settings.consent_message,

@@ -1,0 +1,21 @@
+Your venues and registration status
+PAR-023 · EN
+
+[0:05] What it is
+Your Venues lists every venue registration you made, with where each one stands.
+
+[0:11] Why it exists
+Why? A venue goes from draft to submitted to approved or rejected. Here you see each step and what to do next.
+
+[0:21] Who uses it
+Owners with one or several venues, and anyone fixing a rejected registration.
+
+[0:27] What you can do
+Each row shows the venue, capacity, status, when it was updated and its availability. Use the filter on Status to see only drafts, approved or rejected ones, and Columns to show hidden columns.
+Row actions open a venue: View shows it read-only, Edit opens the form, and a rejected one offers Edit and resubmit with the admin's note. Availability opens its slots. Register Venue starts a new one.
+
+[0:58] Do it with MCP
+Ask: which of my venues are rejected, and why? The assistant calls venues my venues table, which only reads, and returns status and the admin's note.
+
+[1:11] Outro
+Thanks for watching.

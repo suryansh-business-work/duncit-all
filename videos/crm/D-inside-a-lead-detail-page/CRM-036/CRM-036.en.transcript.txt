@@ -1,0 +1,23 @@
+Survey: share a public link, revoke and delete
+CRM-036 · EN
+
+[0:05] What it is
+A survey link is a public page where a lead answers the survey on their own, without logging in.
+
+[0:12] Why it exists
+The lead answers when it suits them, and the answers land straight on the lead.
+
+[0:18] Who uses it
+Onboarding people who send the link by chat or email.
+
+[0:22] What you can do
+Click Generate link. A new row appears with source LINK and status Pending, and the link is copied for you. The copy icon copies it again.
+This is what the person sees: no login, the lead name, the questions and a Submit button. After they submit, the link only says Already submitted.
+Back on the lead, Revoke stops a link at once. A revoked or wrong link only shows: this survey link is invalid or has been revoked.
+Delete removes an entry from the log after you confirm. Every generation is logged, so delete only test or wrong entries.
+
+[1:10] Do it with MCP
+With MCP, onboarding_generate_lead_survey_link makes a link. Revoke and delete are destructive, so they ask for your confirmation and a reason.
+
+[1:23] Outro
+Next, the External Surveys tab. Thanks for watching.

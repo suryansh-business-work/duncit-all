@@ -1,0 +1,56 @@
+{
+  "id": "MKT-071",
+  "lang": "en",
+  "duration": 65.78,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 11.66,
+      "text": "Edit and Final video are the last steps: the chosen clips are joined into one video."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 12.31,
+      "end": 17.97,
+      "text": "Why? So you get one video ready to post, not a folder of clips."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 18.63,
+      "end": 21.25,
+      "text": "It is the last step of every video."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 21.91,
+      "end": 30.42,
+      "text": "Build the edit from the clips you picked. Open it in Reel Studio to add text, music and captions, like any reel."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 31.08,
+      "end": 42.26,
+      "text": "Final video lists the exports, with a Download MP4 button for each. No video exists here yet, so these tabs are not shown on this account."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 42.92,
+      "end": 56.19,
+      "text": "With MCP, marketing_build_video_gen_reel builds the edit; it replaces the reel's scenes, so it asks you to confirm. Then the Reel Studio export tools render and list the MP4."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 57.86,
+      "end": 64.88,
+      "text": "Next, Share page, public or private, and video insights. Thanks for watching."
+    }
+  ]
+}

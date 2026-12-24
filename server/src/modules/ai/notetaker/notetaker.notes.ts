@@ -9,7 +9,9 @@ import { resolvePrompt } from '@modules/ai/prompt/prompt.service';
 import { openaiChat } from '@services/openai/openai.client';
 import { appFormat, getAppTimeZone } from '@utils/app-time';
 import { NOTETAKER_NOTES_TASK } from './notetaker.constants';
+import { notetakerSettingsService } from './notetakerSettings.service';
 import type { LeanNotetakerMeeting, NotetakerNotes } from './notetaker.model';
+import type { NotesLanguage } from './notetakerSettings.model';
 import { asText, stamp, type MeetingLine } from './notetaker.transcript';
 
 const MAX_CHARS = 60_000;
@@ -32,6 +34,14 @@ export const notesReply = z.object({
   completed_work: list,
   outputs: list,
 });
+
+/** What the prompt is told about the language of the notes, by the console's setting. */
+export const NOTES_LANGUAGE_RULE: Record<NotesLanguage, string> = {
+  same: 'Write the notes in the language the people mostly spoke; when they mixed Hindi and English, write clear English.',
+  en: 'Write the notes in clear English.',
+  hi: 'Write the notes in clear Hindi, in Devanagari script.',
+  hinglish: 'Write the notes in Hinglish: Hindi words in Roman letters mixed with English, the way the team speaks.',
+};
 
 function clipped(text: string): string {
   if (text.length <= MAX_CHARS) return text;
@@ -69,6 +79,7 @@ export async function writeNotes(meeting: LeanNotetakerMeeting, lines: readonly 
     linked: linkedLabel(meeting),
     duration: stamp(lines[lines.length - 1].end_ms),
     speakers: lines.some((l) => l.speaker) ? 'Some lines start with who said them; the rest are not known. Never attribute an unnamed line to a person.' : 'Who said which line is NOT known. Never attribute a line to a person.',
+    notes_language: NOTES_LANGUAGE_RULE[(await notetakerSettingsService.source(meeting.source)).row.notes_language],
     transcript: clipped(asText(lines)),
   });
   const res = await openaiChat({

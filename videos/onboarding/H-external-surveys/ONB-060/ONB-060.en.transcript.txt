@@ -1,0 +1,21 @@
+Builder canvas: palette, reorder and preview
+ONB-060 · EN
+
+[0:05] What it is
+The builder has a question canvas in the middle, a palette of question types on the right, and a Preview dialog.
+
+[0:13] Why it exists
+Authors need to arrange questions and see exactly what an applicant will see.
+
+[0:18] What it is used for
+Survey authors.
+
+[0:21] What you can do
+Drag a type from the palette onto the canvas, or just click it to add it at the end. Each question card has a drag handle, and move up, move down, duplicate and remove buttons.
+Preview opens a dialog that shows the survey as an applicant will see it, so you can check the order and the wording before you publish.
+
+[0:43] Do it with MCP
+The assistant reorders questions through onboarding update external survey with a saved reason. Dragging, duplicating and the preview dialog exist only on the screen.
+
+[0:56] Outro
+Thanks for watching.

@@ -16,15 +16,18 @@ import {
   TutorialSaveModel,
   TutorialViewModel,
 } from './tutorialEngagement.model';
+import { TutorialCommentLikeModel, TutorialCommentShareModel } from './tutorialCommentEngagement.model';
 import { isDuplicateKey, notFound, toObjectId, toTopicPub, toTutorialPub } from './tutorial.mappers';
 import { assertTutorialRules } from './tutorial.rules';
 import { tutorialSettingsService } from './tutorialSettings.service';
 import { requestVideoCaptions } from '@modules/content/videoCaption/videoCaption.service';
 import { VideoCaptionModel } from '@modules/content/videoCaption/videoCaption.model';
 import type { TutorialInput, TutorialTopicInput } from './tutorial.validator';
+import type { DeleteAttribution } from '@modules/platform/uploadedFile/uploadedFile.recorder';
+import { removeTutorialFiles } from './learningFiles';
 
 /** Allowlists for the shared table engine (tutorialsTable — DUNCIT TABLE CONTRACT v1). */
-const TUTORIAL_TABLE_CONFIG: TableEntityConfig = {
+export const TUTORIAL_TABLE_CONFIG: TableEntityConfig = {
   searchFields: ['title', 'description'],
   sortFields: {
     title: 'title',
@@ -109,13 +112,22 @@ const tutorialFields = (input: TutorialInput) => ({
  * builds from before these fields send none.
  */
 function staffFields(input: TutorialInput) {
-  const audience = input.audience ? { audience: input.audience, portal: input.audience === 'STAFF' ? input.portal : null } : {};
   return {
-    ...audience,
+    ...(input.audience ? { audience: input.audience } : {}),
+    // A member video may be filed under a portal too (Partners training), so the portal follows only what was sent: '' or null clears it.
+    ...(input.portal === undefined ? {} : { portal: input.portal || null }),
     ...(input.playlist === undefined ? {} : { playlist: input.playlist }),
     ...(input.chapters ? { chapters: input.chapters } : {}),
+    ...learningFields(input),
   };
 }
+
+/** The key pairing its two languages, its lower-quality copies and its size; each kept as stored when left out. */
+const learningFields = (input: TutorialInput) => ({
+  ...(input.pair_key === undefined ? {} : { pair_key: input.pair_key || null }),
+  ...(input.renditions ? { renditions: [...input.renditions].sort((a, b) => b.height - a.height) } : {}),
+  ...(input.size_bytes === undefined ? {} : { size_bytes: input.size_bytes }),
+});
 
 /** A new video has its subtitles made; a refused request never fails the save. */
 const captionVideo = (doc: ITutorial, actorId: string) =>
@@ -148,8 +160,15 @@ export const tutorialService = {
       current.video_url,
       ...(current.audio_versions ?? []).map((version) => version.video_url),
     ]);
-    // The other languages are the old video spoken again: a new video leaves without them unless the edit brings its own.
-    const stale = input.video_url === current.video_url || input.audio_versions ? {} : { audio_versions: [] };
+    // The other languages, the lower-quality copies and the size belong to the old video: a new video leaves without them unless the edit brings its own.
+    const stale =
+      input.video_url === current.video_url
+        ? {}
+        : {
+            ...(input.audio_versions ? {} : { audio_versions: [] }),
+            ...(input.renditions ? {} : { renditions: [] }),
+            ...(input.size_bytes === undefined ? { size_bytes: 0 } : {}),
+          };
     const doc = await TutorialModel.findByIdAndUpdate(_id, { $set: { ...tutorialFields(input), ...stale } }, { new: true });
     if (!doc) throw notFound('Tutorial');
     if (doc.video_url !== current.video_url) await captionVideo(doc, actorId);
@@ -164,20 +183,23 @@ export const tutorialService = {
     return toTutorialPub(doc);
   },
 
-  /** Removes the tutorial and everything members did with it. */
-  async remove(id: string) {
+  /** Removes the tutorial, everything members did with it, and the files uploaded for it that no other video uses. */
+  async remove(id: string, who: DeleteAttribution = {}) {
     const _id = toObjectId(id, 'tutorial_id');
-    const result = await TutorialModel.deleteOne({ _id });
-    if (result.deletedCount === 0) return false;
+    const deleted = await TutorialModel.findOneAndDelete({ _id }).lean();
+    if (!deleted) return false;
     await Promise.all([
       TutorialLikeModel.deleteMany({ tutorial_id: _id }),
       TutorialCommentModel.deleteMany({ tutorial_id: _id }),
+      TutorialCommentLikeModel.deleteMany({ tutorial_id: _id }),
+      TutorialCommentShareModel.deleteMany({ tutorial_id: _id }),
       TutorialViewModel.deleteMany({ tutorial_id: _id }),
       TutorialSaveModel.deleteMany({ tutorial_id: _id }),
       TutorialRatingModel.deleteMany({ tutorial_id: _id }),
       TutorialActivityModel.deleteMany({ tutorial_id: _id }),
       VideoCaptionModel.deleteMany({ owner_kind: 'TUTORIAL', owner_id: String(_id) }),
     ]);
+    await removeTutorialFiles(deleted, who);
     return true;
   },
 

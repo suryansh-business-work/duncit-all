@@ -1,0 +1,22 @@
+Settings: draft, publish, discard and restore
+CRM-063 · EN
+
+[0:05] What it is
+Changes to a model never go live directly. You edit a draft; the published version keeps scoring leads until the draft is published.
+
+[0:15] Why it exists
+Every change is reviewed before every lead is rescored, and can be rolled back.
+
+[0:21] Who uses it
+CRM managers releasing or rolling back a model change.
+
+[0:26] What you can do
+At the bottom of the editor, write a change note. Save draft keeps your edits without touching any score. Publish asks first: every venue lead is rescored with the new version in the background, and the old one is archived. We cancel.
+Version history lists every version with its status, who published it, when, and the change note. Restore as draft brings an older version back as the draft, replacing the current draft; it also asks first.
+The settings change log records every draft saved, version published and draft discarded. Discard draft, at the top, throws a draft away after asking; the published version stays in use.
+
+[1:15] Do it with MCP
+With MCP, ask: save a draft that raises the venue minimum score to 65, then tell me what publishing would do. crm_save_crm_lead_quality_draft saves it, and crm_publish_crm_lead_quality_config publishes only after you confirm. Discard and restore have their own tools.
+
+[1:39] Outro
+Next, Lead Research and its review queue. Thanks for watching.

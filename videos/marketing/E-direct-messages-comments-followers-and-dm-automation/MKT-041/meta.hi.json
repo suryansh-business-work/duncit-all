@@ -1,0 +1,169 @@
+{
+  "id": "MKT-041",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "डायरेक्ट मैसेज, कमेंट, फॉलोअर और DM ऑटोमेशन"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "एक chat पर काम: हर message के menu वाला thread (copy, जहाँ network allow करे वहाँ delete), chat header, messaging window की स्थिति और बंद window क्यों reply रोकती है, और composer basics।",
+  "covers": [
+    {
+      "topic": "Conversation view क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: जहाँ पढ़ें वहीं जवाब",
+      "start": 12.7,
+      "time": "0:12",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: support और sales replies",
+      "start": 19.9,
+      "time": "0:19",
+      "seg": "s03"
+    },
+    {
+      "topic": "Messages और उनका menu",
+      "start": 23.8,
+      "time": "0:23",
+      "seg": "s04"
+    },
+    {
+      "topic": "Messaging window और composer",
+      "start": 41,
+      "time": "0:40",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: पढ़ना, भेजना, delete",
+      "start": 65.8,
+      "time": "1:05",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 95.07,
+  "title": "Chat पर काम: thread और composer basics",
+  "description": "एक chat पर काम: हर message के menu वाला thread (copy, जहाँ network allow करे वहाँ delete), chat header, messaging window की स्थिति और बंद window क्यों reply रोकती है, और composer basics।",
+  "labels": [
+    "Marketing",
+    "chat thread",
+    "composer",
+    "messaging window",
+    "DMs"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 12.39,
+      "time": "0:12",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 19.64,
+      "time": "0:19",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 23.52,
+      "time": "0:23",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 65.49,
+      "time": "1:05",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 85.06,
+      "time": "1:25",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_conversation",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_send_social_chat_message",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_delete_social_message",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "Summarise this chat and draft a reply; do not send.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-041.hi.1080p.mp4",
+    "MKT-041.hi.720p.mp4",
+    "MKT-041.hi.480p.mp4",
+    "MKT-041.hi.360p.mp4",
+    "MKT-041.hi.srt",
+    "MKT-041.hi.vtt",
+    "MKT-041.hi.transcript.txt",
+    "MKT-041.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-041.hi.1080p.mp4",
+      "bytes": 18025185
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-041.hi.720p.mp4",
+      "bytes": 8064782
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-041.hi.480p.mp4",
+      "bytes": 4270938
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-041.hi.360p.mp4",
+      "bytes": 2647733
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Every open chat on production belongs to a real person, so the video works in one already-read chat whose messages are only shared posts; its messaging window is closed, so typing and sending are explained, not shown. Record on a test account if wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T21:06:50.211Z",
+  "playlist_dir": "E-direct-messages-comments-followers-and-dm-automation"
+}

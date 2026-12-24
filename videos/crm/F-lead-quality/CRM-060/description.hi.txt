@@ -1,0 +1,17 @@
+क्वालिटी एनालिटिक्स (1/2): स्कोर, रेट, डिस्ट्रीब्यूशन, ट्रेंड
+
+Lead Quality Analytics: हर lead type का एक card, जिसमें average score, qualified और not qualified गिनती, pending verification, failed gates और verify करने वाले items हैं; type tabs; score distribution और classifications charts, table view के साथ; और weekly trend।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:22 कौन इस्तेमाल करता है
+0:27 आप क्या कर सकते हैं
+1:14 MCP से कैसे करें
+1:26 समापन
+
+MCP tools: crm_crm_lead_quality_analytics (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Give the lead quality summary for venue leads."
+
+#Duncit #CRM #leadquality #analytics #charts #trend #MCP

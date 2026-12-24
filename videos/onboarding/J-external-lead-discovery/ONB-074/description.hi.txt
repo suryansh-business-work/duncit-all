@@ -1,0 +1,17 @@
+एक्सटर्नल लीड डिस्कवरी: क्या करता है और एंकर टेबल
+
+External Lead Discovery optional AI research है जो ऐसे नए hosts, venues और communities ढूँढता है जो अभी Duncit में नहीं हैं। Nearby matching इसका इस्तेमाल नहीं करता।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:27 किस काम आता है
+0:36 आप क्या कर सकते हैं
+1:11 MCP से कैसे करें
+1:22 समापन
+
+MCP tools: strategic_list_anchors (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "List my venue anchors that were never researched."
+
+#Duncit #Onboarding #ExternalLeadDiscovery #anchors #AIresearch

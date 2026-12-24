@@ -1,0 +1,17 @@
+Campaigns और WhatsApp टैब: हमने क्या भेजा
+
+व्यक्ति को मिला हर marketing message और WhatsApp message। आप campaigns की list और एक खुली entry उसकी timeline के साथ देखेंगे, फिर WhatsApp table, status और send fail होने की वजह के साथ।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:21 कौन इस्तेमाल करता है
+0:25 आप क्या कर सकते हैं
+0:54 MCP से कैसे करें
+1:18 समापन
+
+MCP tools: marketing_user_campaigns (सिर्फ़ पढ़ना), marketing_user_campaign_summary (सिर्फ़ पढ़ना), communications_user_whatsapp_message_logs (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "What campaigns and WhatsApp messages was Asha sent in the last 30 days, and which links did she click?"
+
+#Duncit #Admin #userdetails #campaigns #whatsapp #messages

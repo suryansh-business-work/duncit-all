@@ -1,0 +1,21 @@
+Verification टैब: KYC Approve या Reject करें
+ADM-026 · HI
+
+[0:05] यह क्या है
+Verification tab व्यक्ति के checks की सूची है: identity, address, ईमेल, फ़ोन, WhatsApp, Aadhaar, PAN और bank account।
+
+[0:15] यह क्यों है
+क्यों? यह payouts और भरोसे को ऐसी identity से जोड़ता है जिसकी जाँच हो चुकी है।
+
+[0:23] कौन इस्तेमाल करता है
+Onboarding और support reviewers इसे इस्तेमाल करते हैं।
+
+[0:27] आप क्या कर सकते हैं
+हर row का एक status है: not verified, under review, approved या rejected। भेजा गया document देखने के लिए document link खोलिए, और Details में vendor check का नतीजा पढ़िए।
+Review column में reviewer Approve दबाता है, या reason के साथ Reject। Reject के लिए reason ज़रूरी है। हम ये बटन किसी असली अकाउंट पर कभी नहीं दबाते।
+
+[0:53] MCP से कैसे करें
+MCP से करें। असिस्टेंट से कहिए कि under review वाली verification rows दिखाए। वह users user verifications table चलाता है, जो सिर्फ़ पढ़ता है। Approve या reject के लिए users review verification है, जिसमें अपनी कोई confirmation step नहीं है, इसलिए चलाने से पहले पूछिए।
+
+[1:16] समापन
+देखने के लिए धन्यवाद।

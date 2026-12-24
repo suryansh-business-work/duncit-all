@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:05.845 --> 00:00:10.157
+Host categories is the list of categories
+a host is approved for.
+
+2
+00:00:10.820 --> 00:00:15.250
+It is a Super category,
+a Category, and a Sub category on each
+
+3
+00:00:15.270 --> 00:00:16.170
+row.
+
+4
+00:00:16.572 --> 00:00:17.472
+Why?
+
+5
+00:00:17.947 --> 00:00:20.635
+It limits which pods a host can create.
+
+6
+00:00:21.440 --> 00:00:24.440
+Onboarding staff and Super Admins set it.
+
+7
+00:00:25.180 --> 00:00:28.493
+In Manage Roles, the Host role switch is
+the key.
+
+8
+00:00:29.193 --> 00:00:34.193
+When Host is on, the category editor
+appears at the bottom of the dialog.
+
+9
+00:00:34.855 --> 00:00:39.455
+Each row is a path from Super category to
+Category to Sub category.
+
+10
+00:00:44.333 --> 00:00:48.496
+Add a row for each category the host may
+use, and press Save.
+
+11
+00:00:49.158 --> 00:00:53.696
+If the person has no host profile yet,
+an info note says so.
+
+12
+00:00:54.333 --> 00:00:58.521
+We close the dialog with Cancel,
+so no category changes.
+
+13
+00:00:59.313 --> 00:01:00.613
+Do it with MCP.
+
+14
+00:01:00.851 --> 00:01:05.176
+Ask which categories a host is approved
+for, then to add one.
+
+15
+00:01:05.838 --> 00:01:09.950
+The assistant reads the current rows with
+hosts host by user.
+
+16
+00:01:10.638 --> 00:01:15.568
+The write, hosts admin set host
+categories, replaces the whole list,
+
+17
+00:01:15.588 --> 00:01:19.451
+so it must send the old rows back together
+with the new one.
+
+18
+00:01:21.250 --> 00:01:22.688
+Thanks for watching.

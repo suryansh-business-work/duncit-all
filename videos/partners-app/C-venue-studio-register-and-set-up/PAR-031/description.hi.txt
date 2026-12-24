@@ -1,0 +1,17 @@
+Fees और minimum spend (booking offers)
+
+Fees and Minimum Spend पेज: minimum guests, response time, प्रति booking अपेक्षित business, minimum spend, free booking और auto-accept वाले booking offers, फिर deposit, cleaning, pet fee और GST वाला fees card।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:23 कौन इस्तेमाल करता है
+0:25 आप क्या कर सकते हैं
+1:01 MCP से कैसे करें
+1:14 समापन
+
+MCP tools: venues_update_venue_settings (बदलाव), venues_update_venue_pricing (बदलाव)
+सैंपल प्रॉम्प्ट: "Set the minimum guests to 10."
+
+#Duncit #PartnersApp #VenueStudio #fees #minimumspend #GST

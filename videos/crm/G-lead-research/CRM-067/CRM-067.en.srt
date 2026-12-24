@@ -1,0 +1,85 @@
+1
+00:00:05,847 --> 00:00:11,097
+Discover leads asks the system to search
+for new leads for you, in the background.
+
+2
+00:00:13,402 --> 00:00:16,440
+It fills the pipeline without searching by
+hand.
+
+3
+00:00:17,237 --> 00:00:22,124
+Sales ops growing a city,
+with a target count and a minimum score.
+
+4
+00:00:22,920 --> 00:00:27,195
+Pick the lead type; it is scored with that
+type's published model.
+
+5
+00:00:27,857 --> 00:00:33,387
+Then the city, an area if you want,
+a category and keywords to add to every
+
+6
+00:00:33,408 --> 00:00:34,308
+search.
+
+7
+00:00:39,766 --> 00:00:44,079
+Qualifying leads to find is the target,
+from 1 to 100.
+
+8
+00:00:44,754 --> 00:00:49,929
+The search keeps going until it finds that
+many, or runs out of searches.
+
+9
+00:00:50,579 --> 00:00:54,366
+Minimum score counts only candidates at or
+above it.
+
+10
+00:00:55,107 --> 00:01:00,007
+Choose Instagram, Google Maps,
+or leave both for the usual sources.
+
+11
+00:01:00,670 --> 00:01:06,087
+With the AI switch on, AI quotes only what
+a candidate's own pages say,
+
+12
+00:01:06,107 --> 00:01:07,007
+with the link.
+
+13
+00:01:07,657 --> 00:01:11,507
+Start discovery would begin the job;
+here we cancel.
+
+14
+00:01:14,469 --> 00:01:20,457
+With MCP, ask: discover 10 host leads in
+Lucknow with score above 60.
+
+15
+00:01:21,132 --> 00:01:26,644
+discover_external_leads starts the same
+job and returns a job id to follow.
+
+16
+00:01:27,319 --> 00:01:29,869
+It writes, so it asks for a reason.
+
+17
+00:01:31,683 --> 00:01:35,333
+Next, following a discovery in the
+Discoveries tab.
+
+18
+00:01:35,983 --> 00:01:37,421
+Thanks for watching.

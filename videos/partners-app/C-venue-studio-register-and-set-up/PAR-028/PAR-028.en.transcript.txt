@@ -1,0 +1,21 @@
+Type, capacity and opening hours
+PAR-028 · EN
+
+[0:05] What it is
+Type, Capacity and Hours says what kind of venue this is, how many people each space holds, and when it is open.
+
+[0:14] Why it exists
+Why? Hosts filter venues by type and size, and no pod can be booked outside your hours.
+
+[0:22] Who uses it
+Owners of approved venues, once at setup and whenever the space changes.
+
+[0:27] What you can do
+Pick the venue type. Under Capacity, each entry says what the capacity is for, like seated or standing, and how many people. Add capacity entry adds another space, and the total is counted for you.
+Opening hours sets Opens at and Closes at. Under Weekly off days, tap the days you are always closed, such as Monday. Save keeps all of it. We do not save here.
+
+[0:57] Do it with MCP
+Ask: set the closing time to 11 pm on weekdays. The assistant reads the venue with venues my venue, then uses venues update venue setup, a write that needs a reason.
+
+[1:12] Outro
+Thanks for watching.

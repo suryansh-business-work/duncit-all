@@ -1,0 +1,1726 @@
+{
+ "portal": "admin",
+ "playlist": {
+  "letter": "E",
+  "name": "Roles and access"
+ },
+ "videos": [
+  {
+   "id": "ADM-041",
+   "playlist": "E",
+   "order": 1,
+   "path": "E-roles-and-access/ADM-041",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Roles table: create, edit and delete a role",
+    "hi": "Roles टेबल: रोल बनाएँ, एडिट और डिलीट करें"
+   },
+   "duration_seconds": {
+    "en": 93.67,
+    "hi": 100.53
+   },
+   "summary": {
+    "en": "The list of every role Duncit knows, system and custom. You see the table with key, name, portal and type, and the New Role dialog (filled with an example and cancelled, never saved).",
+    "hi": "Duncit के हर role की list, system और custom। आप key, name, portal और type वाली table देखेंगे, और New Role dialog (एक example भरकर cancel किया, सेव कभी नहीं)।"
+   },
+   "tags": [
+    "Admin",
+    "roles",
+    "access",
+    "rbac"
+   ],
+   "mcp_tools": [
+    {
+     "name": "users_roles_table",
+     "mode": "R"
+    },
+    {
+     "name": "users_create_role",
+     "mode": "W"
+    },
+    {
+     "name": "users_update_role",
+     "mode": "W"
+    },
+    {
+     "name": "users_delete_role",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.79,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.07,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 22.71,
+      "time": "0:22",
+      "title": "What you can do"
+     },
+     {
+      "start": 66.58,
+      "time": "1:06",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 88.78,
+      "time": "1:28",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.04,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 21.34,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 24.76,
+      "time": "0:24",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 70.95,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 95.63,
+      "time": "1:35",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The roles table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: roles decide portal access",
+      "start": 13.1,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20.4,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Key, name, portal and type",
+      "start": 23,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "New Role dialog, cancelled",
+      "start": 34.9,
+      "time": "0:34",
+      "seg": "s05"
+     },
+     {
+      "topic": "Edit and delete",
+      "start": 52.2,
+      "time": "0:52",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: users_roles_table, users_create_role, users_update_role, users_delete_role",
+      "start": 66.9,
+      "time": "1:06",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The roles table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: roles decide portal access",
+      "start": 13.3,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 21.6,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Key, name, portal and type",
+      "start": 25.1,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "New Role dialog, cancelled",
+      "start": 37.6,
+      "time": "0:37",
+      "seg": "s05"
+     },
+     {
+      "topic": "Edit and delete",
+      "start": 55.6,
+      "time": "0:55",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: users_roles_table, users_create_role, users_update_role, users_delete_role",
+      "start": 71.3,
+      "time": "1:11",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-042",
+   "playlist": "E",
+   "order": 2,
+   "path": "E-roles-and-access/ADM-042",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Super Admins panel: grant and revoke",
+    "hi": "Super Admins पैनल: Grant और Revoke"
+   },
+   "duration_seconds": {
+    "en": 91.97,
+    "hi": 99.53
+   },
+   "summary": {
+    "en": "The short list of people who have every console open. You see the Super Admins panel with its root admin chip and the warning, and the search box for finding someone (typed, never selected).",
+    "hi": "उन लोगों की छोटी list जिनके लिए हर console खुला है। आप Super Admins panel देखेंगे: root admin chip और warning के साथ, और किसी को खोजने का search box (टाइप किया, चुना कभी नहीं)।"
+   },
+   "tags": [
+    "Admin",
+    "roles",
+    "super admin",
+    "grant",
+    "revoke"
+   ],
+   "mcp_tools": [
+    {
+     "name": "users_users",
+     "mode": "R"
+    },
+    {
+     "name": "users_grant_admin_access",
+     "mode": "W"
+    },
+    {
+     "name": "users_revoke_admin_access",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.83,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.49,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 27.4,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 65.19,
+      "time": "1:05",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 87.06,
+      "time": "1:27",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.15,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.78,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.28,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 71.01,
+      "time": "1:11",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 94.62,
+      "time": "1:34",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The Super Admins panel",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: highest power, kept visible",
+      "start": 15.1,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 22.8,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Root admin and the warning",
+      "start": 27.7,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search a person to grant",
+      "start": 42.5,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "Revoke with confirm",
+      "start": 55,
+      "time": "0:54",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: users_users, users_grant_admin_access, users_revoke_admin_access",
+      "start": 65.5,
+      "time": "1:05",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The Super Admins panel",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: highest power, kept visible",
+      "start": 15.5,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 24.1,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Root admin and the warning",
+      "start": 29.6,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search a person to grant",
+      "start": 45.6,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "Revoke with confirm",
+      "start": 59.5,
+      "time": "0:59",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: users_users, users_grant_admin_access, users_revoke_admin_access",
+      "start": 71.3,
+      "time": "1:11",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-043",
+   "playlist": "E",
+   "order": 3,
+   "path": "E-roles-and-access/ADM-043",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Portal Access: approve or deny Jump-to-portal requests",
+    "hi": "Portal Access: Jump-to-portal रिक्वेस्ट Approve या Deny करें"
+   },
+   "duration_seconds": {
+    "en": 79.5,
+    "hi": 81.37
+   },
+   "summary": {
+    "en": "The inbox of staff asking to open another console. You see the Pending, Approved, Denied and All views and the table columns. Approve and Deny are explained, never pressed.",
+    "hi": "उन staff का inbox जो दूसरा console खोलने की request करते हैं। आप Pending, Approved, Denied और All views और table columns देखेंगे। Approve और Deny समझाए जाते हैं, दबाए कभी नहीं।"
+   },
+   "tags": [
+    "Admin",
+    "portal access",
+    "approvals",
+    "jump to portal"
+   ],
+   "mcp_tools": [
+    {
+     "name": "users_approval_requests_table",
+     "mode": "R"
+    },
+    {
+     "name": "users_approve_request",
+     "mode": "W"
+    },
+    {
+     "name": "users_deny_request",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.75,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 19.54,
+      "time": "0:19",
+      "title": "Who uses it"
+     },
+     {
+      "start": 22.19,
+      "time": "0:22",
+      "title": "What you can do"
+     },
+     {
+      "start": 54.32,
+      "time": "0:54",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 74.6,
+      "time": "1:14",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 12.98,
+      "time": "0:12",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 19.92,
+      "time": "0:19",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 23.34,
+      "time": "0:23",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 54.63,
+      "time": "0:54",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 76.47,
+      "time": "1:16",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Portal access requests",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: a person decides",
+      "start": 13.1,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 19.8,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "Pending, Approved, Denied and All",
+      "start": 22.5,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "Approve and Deny",
+      "start": 38.5,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: users_approval_requests_table, users_approve_request, users_deny_request",
+      "start": 54.6,
+      "time": "0:54",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Portal access requests",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: a person decides",
+      "start": 13.3,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Pending, Approved, Denied and All",
+      "start": 23.6,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Approve and Deny",
+      "start": 38.7,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: users_approval_requests_table, users_approve_request, users_deny_request",
+      "start": 54.9,
+      "time": "0:54",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-044",
+   "playlist": "E",
+   "order": 4,
+   "path": "E-roles-and-access/ADM-044",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Approvals inbox: review and decide",
+    "hi": "Approvals इनबॉक्स: रिव्यू करें और फ़ैसला दें"
+   },
+   "duration_seconds": {
+    "en": 80.57,
+    "hi": 84.67
+   },
+   "summary": {
+    "en": "Every request waiting for an admin decision. You see the Pending, Approved, Denied and All views and the columns subject, kind, source portal and requested by. Approve and Deny are explained, never pressed.",
+    "hi": "हर request जो admin के फ़ैसले का इंतज़ार कर रही है। आप Pending, Approved, Denied और All views और subject, kind, source portal और requested by columns देखेंगे। Approve और Deny समझाए जाते हैं, दबाए कभी नहीं।"
+   },
+   "tags": [
+    "Admin",
+    "approvals",
+    "inbox",
+    "requests"
+   ],
+   "mcp_tools": [
+    {
+     "name": "users_approval_requests_table",
+     "mode": "R"
+    },
+    {
+     "name": "users_approve_request",
+     "mode": "W"
+    },
+    {
+     "name": "users_deny_request",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.53,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.8,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 24.23,
+      "time": "0:24",
+      "title": "What you can do"
+     },
+     {
+      "start": 56.13,
+      "time": "0:56",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 75.67,
+      "time": "1:15",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.63,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 20.55,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 25.92,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 58.75,
+      "time": "0:58",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 79.77,
+      "time": "1:19",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The approvals inbox",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one queue instead of mail",
+      "start": 13.8,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 21.1,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Views and columns",
+      "start": 24.5,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "Review, approve or deny",
+      "start": 41.8,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: users_approval_requests_table, users_approve_request, users_deny_request",
+      "start": 56.4,
+      "time": "0:56",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The approvals inbox",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one queue instead of mail",
+      "start": 13.9,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20.9,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Views and columns",
+      "start": 26.2,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Review, approve or deny",
+      "start": 42.6,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: users_approval_requests_table, users_approve_request, users_deny_request",
+      "start": 59.1,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-045",
+   "playlist": "E",
+   "order": 5,
+   "path": "E-roles-and-access/ADM-045",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Portal App Setting: chat and Apps buttons per portal",
+    "hi": "Portal App Setting: हर पोर्टल के लिए Chat और Apps बटन"
+   },
+   "duration_seconds": {
+    "en": 81.27,
+    "hi": 85.33
+   },
+   "summary": {
+    "en": "A table of every registered portal, website and app, with a switch for the Chat with a coworker button and one for the Apps drawer. You see the table and its switches. No switch is flipped.",
+    "hi": "हर registered portal, website और app की table, Chat with a coworker button और Apps drawer के switch के साथ। आप table और उसके switches देखेंगे। कोई switch पलटा नहीं जाता।"
+   },
+   "tags": [
+    "Admin",
+    "portal app settings",
+    "chat",
+    "apps drawer"
+   ],
+   "mcp_tools": [
+    {
+     "name": "platform_portal_modes_table",
+     "mode": "R"
+    },
+    {
+     "name": "platform_set_portal_app_features",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.23,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.81,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.46,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 56.23,
+      "time": "0:56",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 76.38,
+      "time": "1:16",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.92,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.78,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 27.2,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 59.18,
+      "time": "0:59",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 80.43,
+      "time": "1:20",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Portal App Settings",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one place for header buttons",
+      "start": 15.5,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.1,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Portals, keys and types",
+      "start": 25.8,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Chat and App switches",
+      "start": 37.8,
+      "time": "0:37",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: platform_portal_modes_table, platform_set_portal_app_features",
+      "start": 56.5,
+      "time": "0:56",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Portal App Settings",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one place for header buttons",
+      "start": 16.2,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 24.1,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Portals, keys and types",
+      "start": 27.5,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Chat and App switches",
+      "start": 40.5,
+      "time": "0:40",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: platform_portal_modes_table, platform_set_portal_app_features",
+      "start": 59.5,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "The roles table",
+   "language": "en",
+   "video": "ADM-041",
+   "title": "Roles table: create, edit and delete a role",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Why: roles decide portal access",
+   "language": "en",
+   "video": "ADM-041",
+   "title": "Roles table: create, edit and delete a role",
+   "start": 13.1,
+   "time": "0:13",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-041",
+   "title": "Roles table: create, edit and delete a role",
+   "start": 20.4,
+   "time": "0:20",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Key, name, portal and type",
+   "language": "en",
+   "video": "ADM-041",
+   "title": "Roles table: create, edit and delete a role",
+   "start": 23,
+   "time": "0:23",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "New Role dialog, cancelled",
+   "language": "en",
+   "video": "ADM-041",
+   "title": "Roles table: create, edit and delete a role",
+   "start": 34.9,
+   "time": "0:34",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Edit and delete",
+   "language": "en",
+   "video": "ADM-041",
+   "title": "Roles table: create, edit and delete a role",
+   "start": 52.2,
+   "time": "0:52",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "MCP: users_roles_table, users_create_role, users_update_role, users_delete_role",
+   "language": "en",
+   "video": "ADM-041",
+   "title": "Roles table: create, edit and delete a role",
+   "start": 66.9,
+   "time": "1:06",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "The roles table",
+   "language": "hi",
+   "video": "ADM-041",
+   "title": "Roles टेबल: रोल बनाएँ, एडिट और डिलीट करें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Why: roles decide portal access",
+   "language": "hi",
+   "video": "ADM-041",
+   "title": "Roles टेबल: रोल बनाएँ, एडिट और डिलीट करें",
+   "start": 13.3,
+   "time": "0:13",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-041",
+   "title": "Roles टेबल: रोल बनाएँ, एडिट और डिलीट करें",
+   "start": 21.6,
+   "time": "0:21",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Key, name, portal and type",
+   "language": "hi",
+   "video": "ADM-041",
+   "title": "Roles टेबल: रोल बनाएँ, एडिट और डिलीट करें",
+   "start": 25.1,
+   "time": "0:25",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "New Role dialog, cancelled",
+   "language": "hi",
+   "video": "ADM-041",
+   "title": "Roles टेबल: रोल बनाएँ, एडिट और डिलीट करें",
+   "start": 37.6,
+   "time": "0:37",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Edit and delete",
+   "language": "hi",
+   "video": "ADM-041",
+   "title": "Roles टेबल: रोल बनाएँ, एडिट और डिलीट करें",
+   "start": 55.6,
+   "time": "0:55",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "MCP: users_roles_table, users_create_role, users_update_role, users_delete_role",
+   "language": "hi",
+   "video": "ADM-041",
+   "title": "Roles टेबल: रोल बनाएँ, एडिट और डिलीट करें",
+   "start": 71.3,
+   "time": "1:11",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "The Super Admins panel",
+   "language": "en",
+   "video": "ADM-042",
+   "title": "Super Admins panel: grant and revoke",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Why: highest power, kept visible",
+   "language": "en",
+   "video": "ADM-042",
+   "title": "Super Admins panel: grant and revoke",
+   "start": 15.1,
+   "time": "0:15",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-042",
+   "title": "Super Admins panel: grant and revoke",
+   "start": 22.8,
+   "time": "0:22",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Root admin and the warning",
+   "language": "en",
+   "video": "ADM-042",
+   "title": "Super Admins panel: grant and revoke",
+   "start": 27.7,
+   "time": "0:27",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Search a person to grant",
+   "language": "en",
+   "video": "ADM-042",
+   "title": "Super Admins panel: grant and revoke",
+   "start": 42.5,
+   "time": "0:42",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Revoke with confirm",
+   "language": "en",
+   "video": "ADM-042",
+   "title": "Super Admins panel: grant and revoke",
+   "start": 55,
+   "time": "0:54",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "MCP: users_users, users_grant_admin_access, users_revoke_admin_access",
+   "language": "en",
+   "video": "ADM-042",
+   "title": "Super Admins panel: grant and revoke",
+   "start": 65.5,
+   "time": "1:05",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "The Super Admins panel",
+   "language": "hi",
+   "video": "ADM-042",
+   "title": "Super Admins पैनल: Grant और Revoke",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Why: highest power, kept visible",
+   "language": "hi",
+   "video": "ADM-042",
+   "title": "Super Admins पैनल: Grant और Revoke",
+   "start": 15.5,
+   "time": "0:15",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-042",
+   "title": "Super Admins पैनल: Grant और Revoke",
+   "start": 24.1,
+   "time": "0:24",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Root admin and the warning",
+   "language": "hi",
+   "video": "ADM-042",
+   "title": "Super Admins पैनल: Grant और Revoke",
+   "start": 29.6,
+   "time": "0:29",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Search a person to grant",
+   "language": "hi",
+   "video": "ADM-042",
+   "title": "Super Admins पैनल: Grant और Revoke",
+   "start": 45.6,
+   "time": "0:45",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Revoke with confirm",
+   "language": "hi",
+   "video": "ADM-042",
+   "title": "Super Admins पैनल: Grant और Revoke",
+   "start": 59.5,
+   "time": "0:59",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "MCP: users_users, users_grant_admin_access, users_revoke_admin_access",
+   "language": "hi",
+   "video": "ADM-042",
+   "title": "Super Admins पैनल: Grant और Revoke",
+   "start": 71.3,
+   "time": "1:11",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Portal access requests",
+   "language": "en",
+   "video": "ADM-043",
+   "title": "Portal Access: approve or deny Jump-to-portal requests",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Why: a person decides",
+   "language": "en",
+   "video": "ADM-043",
+   "title": "Portal Access: approve or deny Jump-to-portal requests",
+   "start": 13.1,
+   "time": "0:13",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-043",
+   "title": "Portal Access: approve or deny Jump-to-portal requests",
+   "start": 19.8,
+   "time": "0:19",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Pending, Approved, Denied and All",
+   "language": "en",
+   "video": "ADM-043",
+   "title": "Portal Access: approve or deny Jump-to-portal requests",
+   "start": 22.5,
+   "time": "0:22",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Approve and Deny",
+   "language": "en",
+   "video": "ADM-043",
+   "title": "Portal Access: approve or deny Jump-to-portal requests",
+   "start": 38.5,
+   "time": "0:38",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "MCP: users_approval_requests_table, users_approve_request, users_deny_request",
+   "language": "en",
+   "video": "ADM-043",
+   "title": "Portal Access: approve or deny Jump-to-portal requests",
+   "start": 54.6,
+   "time": "0:54",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Portal access requests",
+   "language": "hi",
+   "video": "ADM-043",
+   "title": "Portal Access: Jump-to-portal रिक्वेस्ट Approve या Deny करें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Why: a person decides",
+   "language": "hi",
+   "video": "ADM-043",
+   "title": "Portal Access: Jump-to-portal रिक्वेस्ट Approve या Deny करें",
+   "start": 13.3,
+   "time": "0:13",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-043",
+   "title": "Portal Access: Jump-to-portal रिक्वेस्ट Approve या Deny करें",
+   "start": 20.2,
+   "time": "0:20",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Pending, Approved, Denied and All",
+   "language": "hi",
+   "video": "ADM-043",
+   "title": "Portal Access: Jump-to-portal रिक्वेस्ट Approve या Deny करें",
+   "start": 23.6,
+   "time": "0:23",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Approve and Deny",
+   "language": "hi",
+   "video": "ADM-043",
+   "title": "Portal Access: Jump-to-portal रिक्वेस्ट Approve या Deny करें",
+   "start": 38.7,
+   "time": "0:38",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "MCP: users_approval_requests_table, users_approve_request, users_deny_request",
+   "language": "hi",
+   "video": "ADM-043",
+   "title": "Portal Access: Jump-to-portal रिक्वेस्ट Approve या Deny करें",
+   "start": 54.9,
+   "time": "0:54",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "The approvals inbox",
+   "language": "en",
+   "video": "ADM-044",
+   "title": "Approvals inbox: review and decide",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Why: one queue instead of mail",
+   "language": "en",
+   "video": "ADM-044",
+   "title": "Approvals inbox: review and decide",
+   "start": 13.8,
+   "time": "0:13",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-044",
+   "title": "Approvals inbox: review and decide",
+   "start": 21.1,
+   "time": "0:21",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Views and columns",
+   "language": "en",
+   "video": "ADM-044",
+   "title": "Approvals inbox: review and decide",
+   "start": 24.5,
+   "time": "0:24",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Review, approve or deny",
+   "language": "en",
+   "video": "ADM-044",
+   "title": "Approvals inbox: review and decide",
+   "start": 41.8,
+   "time": "0:41",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "MCP: users_approval_requests_table, users_approve_request, users_deny_request",
+   "language": "en",
+   "video": "ADM-044",
+   "title": "Approvals inbox: review and decide",
+   "start": 56.4,
+   "time": "0:56",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "The approvals inbox",
+   "language": "hi",
+   "video": "ADM-044",
+   "title": "Approvals इनबॉक्स: रिव्यू करें और फ़ैसला दें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Why: one queue instead of mail",
+   "language": "hi",
+   "video": "ADM-044",
+   "title": "Approvals इनबॉक्स: रिव्यू करें और फ़ैसला दें",
+   "start": 13.9,
+   "time": "0:13",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-044",
+   "title": "Approvals इनबॉक्स: रिव्यू करें और फ़ैसला दें",
+   "start": 20.9,
+   "time": "0:20",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Views and columns",
+   "language": "hi",
+   "video": "ADM-044",
+   "title": "Approvals इनबॉक्स: रिव्यू करें और फ़ैसला दें",
+   "start": 26.2,
+   "time": "0:26",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Review, approve or deny",
+   "language": "hi",
+   "video": "ADM-044",
+   "title": "Approvals इनबॉक्स: रिव्यू करें और फ़ैसला दें",
+   "start": 42.6,
+   "time": "0:42",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "MCP: users_approval_requests_table, users_approve_request, users_deny_request",
+   "language": "hi",
+   "video": "ADM-044",
+   "title": "Approvals इनबॉक्स: रिव्यू करें और फ़ैसला दें",
+   "start": 59.1,
+   "time": "0:59",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Portal App Settings",
+   "language": "en",
+   "video": "ADM-045",
+   "title": "Portal App Setting: chat and Apps buttons per portal",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Why: one place for header buttons",
+   "language": "en",
+   "video": "ADM-045",
+   "title": "Portal App Setting: chat and Apps buttons per portal",
+   "start": 15.5,
+   "time": "0:15",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-045",
+   "title": "Portal App Setting: chat and Apps buttons per portal",
+   "start": 23.1,
+   "time": "0:23",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Portals, keys and types",
+   "language": "en",
+   "video": "ADM-045",
+   "title": "Portal App Setting: chat and Apps buttons per portal",
+   "start": 25.8,
+   "time": "0:25",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Chat and App switches",
+   "language": "en",
+   "video": "ADM-045",
+   "title": "Portal App Setting: chat and Apps buttons per portal",
+   "start": 37.8,
+   "time": "0:37",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "MCP: platform_portal_modes_table, platform_set_portal_app_features",
+   "language": "en",
+   "video": "ADM-045",
+   "title": "Portal App Setting: chat and Apps buttons per portal",
+   "start": 56.5,
+   "time": "0:56",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Portal App Settings",
+   "language": "hi",
+   "video": "ADM-045",
+   "title": "Portal App Setting: हर पोर्टल के लिए Chat और Apps बटन",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Why: one place for header buttons",
+   "language": "hi",
+   "video": "ADM-045",
+   "title": "Portal App Setting: हर पोर्टल के लिए Chat और Apps बटन",
+   "start": 16.2,
+   "time": "0:16",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-045",
+   "title": "Portal App Setting: हर पोर्टल के लिए Chat और Apps बटन",
+   "start": 24.1,
+   "time": "0:24",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Portals, keys and types",
+   "language": "hi",
+   "video": "ADM-045",
+   "title": "Portal App Setting: हर पोर्टल के लिए Chat और Apps बटन",
+   "start": 27.5,
+   "time": "0:27",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "Chat and App switches",
+   "language": "hi",
+   "video": "ADM-045",
+   "title": "Portal App Setting: हर पोर्टल के लिए Chat और Apps बटन",
+   "start": 40.5,
+   "time": "0:40",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  },
+  {
+   "topic": "MCP: platform_portal_modes_table, platform_set_portal_app_features",
+   "language": "hi",
+   "video": "ADM-045",
+   "title": "Portal App Setting: हर पोर्टल के लिए Chat और Apps बटन",
+   "start": 59.5,
+   "time": "0:59",
+   "playlist": "E",
+   "playlist_name": "Roles and access"
+  }
+ ]
+}

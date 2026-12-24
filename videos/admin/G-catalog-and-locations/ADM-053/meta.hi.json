@@ -1,0 +1,179 @@
+{
+  "id": "ADM-053",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "कैटलॉग और लोकेशन"
+  },
+  "order": 6,
+  "language": "hi",
+  "summary": "Duncit जिन शहरों को जानता है उनकी list। आप launch status वाली table, Country, State और City pickers वाला New Location dialog, और Edit dialog देखेंगे (दोनों बिना सेव किए बंद)।",
+  "covers": [
+    {
+      "topic": "The cities list",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: where things happen",
+      "start": 14,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 20.9,
+      "time": "0:20",
+      "seg": "s03"
+    },
+    {
+      "topic": "Cities and launch status",
+      "start": 25,
+      "time": "0:25",
+      "seg": "s04"
+    },
+    {
+      "topic": "New Location dialog",
+      "start": 41.2,
+      "time": "0:41",
+      "seg": "s05"
+    },
+    {
+      "topic": "Edit a city",
+      "start": 55.5,
+      "time": "0:55",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: platform_locations_table, platform_create_location, platform_update_location, platform_delete_location",
+      "start": 66.6,
+      "time": "1:06",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 89.43,
+  "title": "Locations: शहर जोड़ें और एडिट करें",
+  "description": "Duncit जिन शहरों को जानता है उनकी list। आप launch status वाली table, Country, State और City pickers वाला New Location dialog, और Edit dialog देखेंगे (दोनों बिना सेव किए बंद)।",
+  "labels": [
+    "Admin",
+    "locations",
+    "cities",
+    "catalog"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 13.74,
+      "time": "0:13",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 20.55,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 24.71,
+      "time": "0:24",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 66.33,
+      "time": "1:06",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 84.54,
+      "time": "1:24",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "platform_locations_table",
+      "mode": "R"
+    },
+    {
+      "name": "platform_create_location",
+      "mode": "W"
+    },
+    {
+      "name": "platform_update_location",
+      "mode": "W"
+    },
+    {
+      "name": "platform_delete_location",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show all cities that are not launched yet.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ADM-053.hi.1080p.mp4",
+    "ADM-053.hi.720p.mp4",
+    "ADM-053.hi.480p.mp4",
+    "ADM-053.hi.360p.mp4",
+    "ADM-053.hi.srt",
+    "ADM-053.hi.vtt",
+    "ADM-053.hi.transcript.txt",
+    "ADM-053.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-053.hi.1080p.mp4",
+      "bytes": 12257621
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-053.hi.720p.mp4",
+      "bytes": 5758406
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-053.hi.480p.mp4",
+      "bytes": 3185341
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-053.hi.360p.mp4",
+      "bytes": 2081215
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T06:09:06.793Z",
+  "playlist_dir": "G-catalog-and-locations",
+  "needs_decision": "Read only: New Location and Edit Location are opened and cancelled. Nothing is created, changed or deleted, because pods, partners and launches depend on these cities."
+}

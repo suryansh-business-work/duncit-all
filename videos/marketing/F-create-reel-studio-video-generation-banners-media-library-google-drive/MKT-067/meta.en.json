@@ -1,0 +1,171 @@
+{
+  "id": "MKT-067",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  "order": 11,
+  "language": "en",
+  "summary": "Video Generation › the paired computer: graphics card, graphics memory, processor, memory, compute power, ComfyUI and bridge status, why generating is locked, and the three setup steps with ComfyUI Desktop, Node.js 22 and a pairing code.",
+  "covers": [
+    {
+      "topic": "What the computer card is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: clips render locally",
+      "start": 13.3,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: one-time setup",
+      "start": 21.2,
+      "time": "0:21",
+      "seg": "s03"
+    },
+    {
+      "topic": "Read the status",
+      "start": 24.8,
+      "time": "0:24",
+      "seg": "s04"
+    },
+    {
+      "topic": "Set up your computer",
+      "start": 40.4,
+      "time": "0:40",
+      "seg": "s05"
+    },
+    {
+      "topic": "Remove this computer",
+      "start": 55.2,
+      "time": "0:55",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: marketing_video_gen_setup",
+      "start": 66,
+      "time": "1:06",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 93.2,
+  "title": "Set up your computer: ComfyUI, Node 22, pairing code",
+  "description": "Video Generation › the paired computer: graphics card, graphics memory, processor, memory, compute power, ComfyUI and bridge status, why generating is locked, and the three setup steps with ComfyUI Desktop, Node.js 22 and a pairing code.",
+  "labels": [
+    "Marketing",
+    "video generation",
+    "comfyui",
+    "pairing",
+    "setup"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.01,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 20.86,
+      "time": "0:20",
+      "title": "Who uses it"
+    },
+    {
+      "start": 24.47,
+      "time": "0:24",
+      "title": "What you can do"
+    },
+    {
+      "start": 65.71,
+      "time": "1:05",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 84.44,
+      "time": "1:24",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_video_gen_setup",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_remove_video_gen_device",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "Is my video computer ready? What is missing?",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-067.en.1080p.mp4",
+    "MKT-067.en.720p.mp4",
+    "MKT-067.en.480p.mp4",
+    "MKT-067.en.360p.mp4",
+    "MKT-067.en.srt",
+    "MKT-067.en.vtt",
+    "MKT-067.en.transcript.txt",
+    "MKT-067.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-067.en.1080p.mp4",
+      "bytes": 20568648
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-067.en.720p.mp4",
+      "bytes": 8602577
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-067.en.480p.mp4",
+      "bytes": 4482368
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-067.en.360p.mp4",
+      "bytes": 2753641
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T04:14:41.827Z",
+  "playlist_dir": "F-create-reel-studio-video-generation-banners-media-library-google-drive"
+}

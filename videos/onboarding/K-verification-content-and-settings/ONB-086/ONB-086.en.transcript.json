@@ -1,0 +1,56 @@
+{
+  "id": "ONB-086",
+  "lang": "en",
+  "duration": 81.03,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15,
+      "text": "The Onboarding AI panel sits next to the table. It answers from the onboarding questions, so staff do not search by hand."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.65,
+      "end": 21.88,
+      "text": "Staff get an instant answer in the middle of a call, and the answer comes from the approved entries."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.54,
+      "end": 27.97,
+      "text": "Onboarding and support staff. It needs the AI backend to be on."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.62,
+      "end": 41.9,
+      "text": "Type a question in the box and press Send. The answer is built from the active entries. Read it, then compare it with the source entry in the table, so you know the answer is grounded."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 47.83,
+      "end": 60.57,
+      "text": "Ask something the entries do not cover and the bot should say it does not know, not invent an answer. Start over clears the chat. Voice typing is there for hands-free use."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 61.23,
+      "end": 74.77,
+      "text": "The assistant asks the bot with ai ask bot chat. It is listed as a write only because the chat is saved in your history. It reads the entries and changes nothing in the onboarding data."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 76.43,
+      "end": 78.01,
+      "text": "Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+Verification logs: वेंडर चेक और बैंक चेक
+
+Review rows के नीचे का log। आप When, Check, Document, Vendor और Outcome वाली vendor checks table, filters वाली bank checks table, और past reviews, और किसने तय किया, देखेंगे। सब कुछ read only है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:12 यह क्यों है
+0:19 कौन इस्तेमाल करता है
+0:23 आप क्या कर सकते हैं
+0:51 MCP से कैसे करें
+1:09 समापन
+
+MCP tools: users_verification_logs_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show the last 10 verification vendor checks for Asha with their outcomes."
+
+#Duncit #Admin #userdetails #verificationlogs #vendorcheck #bankcheck

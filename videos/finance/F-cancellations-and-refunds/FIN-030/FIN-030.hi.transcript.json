@@ -1,0 +1,49 @@
+{
+  "id": "FIN-030",
+  "lang": "hi",
+  "duration": 110.63,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.07,
+      "text": "यह है Cancel and Refunds डैशबोर्ड। यह हर रद्द pod दिखाता है: किसने रद्द किया, क्यों, और पैसा कहाँ गया।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.74,
+      "end": 26.55,
+      "text": "यह क्यों है? रद्द pod attendee, host और venue तीनों को छूता है। Finance को एक जगह चाहिए जो गिनती, कारण और रिफंड दिखाए।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.2,
+      "end": 34.46,
+      "text": "इसे Finance manager और analyst देखते हैं, और वे support स्टाफ़ भी जो रद्द pod के सवाल सँभालते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 35.12,
+      "end": 85.81,
+      "text": "ऊपर पाँच कार्ड हैं। Total pod cancels, फिर कितने hosts ने, venues ने और club admins ने रद्द किए। और Total refund amount, यानी attendee को लौटाया गया पैसा। नीचे टेबल है। Pod टाइटल है। Cancelled by बताता है कि किसने ख़त्म किया, host, venue, club admin, या सिस्टम ने खुद, जो तब होता है जब booking cutoff तक pod को पर्याप्त paid guests नहीं मिलते। Reason वह टेक्स्ट है जो उन्होंने दिया। Attendees बताता है कितने लोग बुक थे, और Attendee refunds बताता है कितनों को रिफंड मिला। आख़िरी दो कॉलम venue और venue booking से जुड़ा पैसा दिखाते हैं। दूसरे डैशबोर्ड की तरह आप पेज डाउनलोड कर सकते हैं या layout बदल सकते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 86.77,
+      "end": 102.73,
+      "text": "MCP से करने का तरीका: Claude से पूछिए कि इस महीने कितने pods रद्द हुए और कितने attendee रिफंड अभी बाकी हैं। यह finance_pod_cancellation_stats और finance_pod_cancellations इस्तेमाल करता है, दोनों सिर्फ़ पढ़ने वाले।"
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 104.41,
+      "end": 109.73,
+      "text": "अगले वीडियो में Venue Cancel और Host Cancel। धन्यवाद।"
+    }
+  ]
+}

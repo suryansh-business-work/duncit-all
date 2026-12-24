@@ -1,0 +1,160 @@
+{
+  "id": "CRM-061",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "लीड क्वालिटी"
+  },
+  "order": 7,
+  "language": "hi",
+  "summary": "देखें कि lead quality कहाँ कमज़ोर है और पहले वहीं सुधारें।",
+  "covers": [
+    {
+      "topic": "Top leads",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "शहर और conversion",
+      "start": 30.1,
+      "time": "0:30",
+      "seg": "s04"
+    },
+    {
+      "topic": "Research बनाम manual, research queue",
+      "start": 47.3,
+      "time": "0:47",
+      "seg": "s05"
+    },
+    {
+      "topic": "Evidence gaps",
+      "start": 62.6,
+      "time": "1:02",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: सबसे कमज़ोर शहर",
+      "start": 77.4,
+      "time": "1:17",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 97,
+  "title": "क्वालिटी एनालिटिक्स (2/2): शहर, ओरिजिन, गैप, टॉप लीड",
+  "description": "Lead Quality Analytics का निचला हिस्सा: सबसे ज़्यादा स्कोर वाली लीड, सबसे ज़्यादा scored लीड वाले शहर, classification के हिसाब से conversion, Lead Research से आई लीड बनाम हाथ से डाली लीड, research queue, और evidence gaps: वे criteria जो सबसे ज़्यादा बिना verify रह जाते हैं।",
+  "labels": [
+    "CRM",
+    "lead quality",
+    "analytics",
+    "cities",
+    "evidence gaps",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.49,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 24.58,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 29.83,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 77.11,
+      "time": "1:17",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 91,
+      "time": "1:30",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_lead_quality_analytics",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Which cities have the lowest lead quality?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-061.hi.1080p.mp4",
+    "CRM-061.hi.720p.mp4",
+    "CRM-061.hi.480p.mp4",
+    "CRM-061.hi.360p.mp4",
+    "CRM-061.hi.srt",
+    "CRM-061.hi.vtt",
+    "CRM-061.hi.transcript.txt",
+    "CRM-061.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-061.hi.1080p.mp4",
+      "bytes": 15918389
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-061.hi.720p.mp4",
+      "bytes": 7207458
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-061.hi.480p.mp4",
+      "bytes": 3854741
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-061.hi.360p.mp4",
+      "bytes": 2436073
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "Numbers are live production numbers on the day of recording."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T02:08:48.757Z",
+  "playlist_dir": "F-lead-quality"
+}

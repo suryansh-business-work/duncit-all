@@ -1,0 +1,173 @@
+{
+  "id": "MKT-034",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "पब्लिशिंग और Pod प्रमोशन"
+  },
+  "order": 7,
+  "language": "hi",
+  "summary": "Post quality: वह checklist जिस पर हर post score होता है, Quality view में average score, posts checked, 70 से नीचे और check के बाद बदले posts, composer में Check quality, और parameters कहाँ से आते हैं।",
+  "covers": [
+    {
+      "topic": "Quality check क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: कमज़ोर posts पहले पकड़ें",
+      "start": 12.2,
+      "time": "0:12",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: editors और reviewers",
+      "start": 18.5,
+      "time": "0:18",
+      "seg": "s03"
+    },
+    {
+      "topic": "Quality view",
+      "start": 23.5,
+      "time": "0:23",
+      "seg": "s04"
+    },
+    {
+      "topic": "Parameters कहाँ से आते हैं",
+      "start": 42.8,
+      "time": "0:42",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: quality report और checks",
+      "start": 63.6,
+      "time": "1:03",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 93.4,
+  "title": "Post quality checks और quality report",
+  "description": "Post quality: वह checklist जिस पर हर post score होता है, Quality view में average score, posts checked, 70 से नीचे और check के बाद बदले posts, composer में Check quality, और parameters कहाँ से आते हैं।",
+  "labels": [
+    "Marketing",
+    "quality check",
+    "quality report",
+    "AI",
+    "checklist"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 11.88,
+      "time": "0:11",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 18.18,
+      "time": "0:18",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 23.18,
+      "time": "0:23",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 63.26,
+      "time": "1:03",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 85.02,
+      "time": "1:25",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_post_quality",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_social_quality_report",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_check_social_posts_quality",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_check_social_draft_quality",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Run a quality check on all drafts and list failures.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-034.hi.1080p.mp4",
+    "MKT-034.hi.720p.mp4",
+    "MKT-034.hi.480p.mp4",
+    "MKT-034.hi.360p.mp4",
+    "MKT-034.hi.srt",
+    "MKT-034.hi.vtt",
+    "MKT-034.hi.transcript.txt",
+    "MKT-034.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-034.hi.1080p.mp4",
+      "bytes": 13253607
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-034.hi.720p.mp4",
+      "bytes": 6154344
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-034.hi.480p.mp4",
+      "bytes": 3433033
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-034.hi.360p.mp4",
+      "bytes": 2223723
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "No post on production has been quality-checked and every check is an AI call, so no check was run: the video shows the Quality view with its counters and the parameters, and explains the failing items. Record after a staging check if wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T19:59:31.477Z",
+  "playlist_dir": "D-publishing-and-pod-promotions"
+}

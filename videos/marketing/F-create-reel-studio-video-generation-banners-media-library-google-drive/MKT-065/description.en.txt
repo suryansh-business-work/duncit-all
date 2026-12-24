@@ -1,0 +1,17 @@
+Export a reel and post it to social
+
+Reel Studio › export: Export MP4 in the browser with file type, codec, quality, resolution, part of the reel and sound, Render in the cloud, the Exports list (download, copy link, open, delete) and posting from the composer.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:09 Why it exists
+0:17 Who uses it
+0:19 What you can do
+0:56 Do it with MCP
+1:16 Outro
+
+MCP tools: marketing_request_reel_export (writes), marketing_reel_export (read-only), marketing_reel_exports (read-only), marketing_delete_reel_export (writes)
+Sample prompt: "Render this reel in the cloud and give me the MP4 link."
+
+#Duncit #Marketing #reelstudio #export #mp4 #posttosocial

@@ -1,0 +1,94 @@
+1
+00:00:05,847 --> 00:00:08,284
+This is the venue registration form.
+
+2
+00:00:08,947 --> 00:00:11,709
+A rail on the left shows five sections.
+
+3
+00:00:12,372 --> 00:00:14,459
+Venue Details comes first.
+
+4
+00:00:15,264 --> 00:00:16,726
+Why does it matter?
+
+5
+00:00:17,389 --> 00:00:22,177
+These details become your public venue
+listing that hosts and members see.
+
+6
+00:00:22,942 --> 00:00:26,655
+New venue owners, or an owner adding
+another venue.
+
+7
+00:00:27,456 --> 00:00:31,744
+Type the venue name and a description of
+up to two thousand characters.
+
+8
+00:00:32,394 --> 00:00:37,374
+Upload a cover image, add gallery images
+and a video or YouTube link through the
+
+9
+00:00:37,394 --> 00:00:38,469
+media picker.
+
+10
+00:00:39,262 --> 00:00:42,829
+Pick the super category,
+category and sub category,
+
+11
+00:00:42,849 --> 00:00:44,899
+and add more with Add category.
+
+12
+00:00:45,587 --> 00:00:50,812
+Then the address: line one,
+country, state, city and locality.
+
+13
+00:00:51,462 --> 00:00:53,437
+Open in Maps checks the pin.
+
+14
+00:00:54,232 --> 00:00:58,470
+Save and continue saves this section and
+moves to Venue Documents.
+
+15
+00:00:59,132 --> 00:01:02,120
+You can come back to any section from the
+rail.
+
+16
+00:01:02,782 --> 00:01:05,107
+We stop here without saving.
+
+17
+00:01:05,897 --> 00:01:09,022
+Ask: start a venue called Demo Cafe.
+
+18
+00:01:09,710 --> 00:01:13,602
+The assistant reads venues venue
+registration config for the allowed
+
+19
+00:01:13,622 --> 00:01:18,097
+categories, then uses venues submit venue
+step1, a write.
+
+20
+00:01:18,760 --> 00:01:22,922
+It asks you for every missing field and
+never invents an address.
+
+21
+00:01:24,729 --> 00:01:26,167
+Thanks for watching.

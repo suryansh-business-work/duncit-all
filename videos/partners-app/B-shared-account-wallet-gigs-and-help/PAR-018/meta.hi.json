@@ -1,0 +1,169 @@
+{
+  "id": "PAR-018",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "B",
+    "name": "साझा: अकाउंट, wallet, gigs और help"
+  },
+  "order": 9,
+  "language": "hi",
+  "summary": "Gig Jobs board: search, category और city filters, किसी gig का detail पेज, और freelancers कैसे interest दिखाते हैं और contact details देखते हैं।",
+  "covers": [
+    {
+      "topic": "What Gig Jobs is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: help and work in one board",
+      "start": 17.4,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who posts and who joins",
+      "start": 25.5,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "Search, filters and gig cards",
+      "start": 38.1,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "A gig's detail and expressing interest",
+      "start": 50.8,
+      "time": "0:50",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: gig_jobs_gig_jobs, gig_jobs_gig_job, gig_jobs_express_gig_interest",
+      "start": 66.2,
+      "time": "1:06",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 89.2,
+  "title": "Gig Jobs: browse करें और interest दिखाएँ",
+  "description": "Gig Jobs board: search, category और city filters, किसी gig का detail पेज, और freelancers कैसे interest दिखाते हैं और contact details देखते हैं।",
+  "labels": [
+    "Partners App",
+    "gig jobs",
+    "freelancer",
+    "events"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.11,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 25.15,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 37.84,
+      "time": "0:37",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 65.89,
+      "time": "1:05",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 84.31,
+      "time": "1:24",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "gig_jobs_gig_jobs",
+      "mode": "R"
+    },
+    {
+      "name": "gig_jobs_gig_job",
+      "mode": "R"
+    },
+    {
+      "name": "gig_jobs_express_gig_interest",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Find photographer gigs in my city.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-018.hi.1080p.mp4",
+    "PAR-018.hi.720p.mp4",
+    "PAR-018.hi.480p.mp4",
+    "PAR-018.hi.360p.mp4",
+    "PAR-018.hi.srt",
+    "PAR-018.hi.vtt",
+    "PAR-018.hi.transcript.txt",
+    "PAR-018.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-018.hi.1080p.mp4",
+      "bytes": 11227098
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-018.hi.720p.mp4",
+      "bytes": 5213011
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-018.hi.480p.mp4",
+      "bytes": 2967523
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-018.hi.360p.mp4",
+      "bytes": 1918518
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s03#0 zoom: not found: {\"text\":\"Join as a freelancer\",\"exact\":false}"
+    ]
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T22:15:59.247Z",
+  "playlist_dir": "B-shared-account-wallet-gigs-and-help"
+}

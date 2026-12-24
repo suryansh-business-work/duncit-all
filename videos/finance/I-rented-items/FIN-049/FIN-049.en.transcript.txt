@@ -1,0 +1,20 @@
+Rental refunds: why a refund needs review
+FIN-049 · EN
+
+[0:05] What it is
+When a guest leaves a pod, or a rental is cancelled, the rent can be refunded. In the rental drawer, the Refund section shows where that refund stands.
+
+[0:16] Why it exists
+Why does it exist? Razorpay’s record is the proof of a refund. So a rental refund is paid through Razorpay, and is not marked paid by hand.
+
+[0:28] Who uses it
+Only finance managers can send a rental refund. The server checks the role.
+
+[0:34] What you can do
+In the Refund section you see the state, here Needs Finance review. Refund eligible is what the guest may get back. Refund pending, Refunded and Refund outstanding show how much is on its way, done, and still to pay. Why it needs review gives the reason in words. Here the rental was marked refunded by hand with a typed reference, before any Razorpay refund confirmed it, and the page flags that. Below is Razorpay refunds, which lists the real refunds, and says none yet. The Send refund via Razorpay button pays the outstanding amount through Razorpay. A confirmation comes first. We only point at it, and never press it. Proofs, such as notes and photos, are optional extras.
+
+[1:27] Do it with MCP
+The MCP way: ask Claude to send the rental refund with a note, and to wait for you. The tool is venues_send_rental_refund. It is a write that moves money, so it stops, shows the guest and the amount, and waits for your clear yes.
+
+[1:45] Outro
+Next, Rental Settings. Thanks for watching.

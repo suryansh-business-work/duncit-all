@@ -30,30 +30,30 @@
     },
     {
       "topic": "Aadhaar",
-      "start": 35.6,
-      "time": "0:35",
+      "start": 33.8,
+      "time": "0:33",
       "seg": "s04"
     },
     {
       "topic": "PAN",
-      "start": 46,
-      "time": "0:45",
+      "start": 44.2,
+      "time": "0:44",
       "seg": "s05"
     },
     {
       "topic": "Bank or UPI and the one-rupee check",
-      "start": 51.7,
-      "time": "0:51",
+      "start": 49.9,
+      "time": "0:49",
       "seg": "s06"
     },
     {
       "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
-      "start": 69.2,
-      "time": "1:09",
+      "start": 67.3,
+      "time": "1:07",
       "seg": "s07"
     }
   ],
-  "duration_seconds": 87.03,
+  "duration_seconds": 85.2,
   "title": "Verification 2: Aadhaar, PAN और bank या UPI",
   "description": "Verification पेज के KYC cards: Aadhaar, PAN, और एक रुपये वाली bank account या UPI जाँच, और payouts के लिए ये क्यों ज़रूरी हैं।",
   "labels": [
@@ -81,23 +81,23 @@
       "title": "यह क्यों है"
     },
     {
-      "start": 24.3,
+      "start": 24.31,
       "time": "0:24",
       "title": "कौन इस्तेमाल करता है"
     },
     {
-      "start": 35.33,
-      "time": "0:35",
+      "start": 33.49,
+      "time": "0:33",
       "title": "आप क्या कर सकते हैं"
     },
     {
-      "start": 68.85,
-      "time": "1:08",
+      "start": 67.01,
+      "time": "1:07",
       "title": "MCP से कैसे करें"
     },
     {
-      "start": 82.15,
-      "time": "1:22",
+      "start": 80.3,
+      "time": "1:20",
       "title": "समापन"
     }
   ],
@@ -123,25 +123,25 @@
       "label": "1080p",
       "height": 1080,
       "file": "PAR-015.hi.1080p.mp4",
-      "bytes": 10580183
+      "bytes": 10809960
     },
     {
       "label": "720p",
       "height": 720,
       "file": "PAR-015.hi.720p.mp4",
-      "bytes": 5060507
+      "bytes": 5084349
     },
     {
       "label": "480p",
       "height": 480,
       "file": "PAR-015.hi.480p.mp4",
-      "bytes": 2878502
+      "bytes": 2886607
     },
     {
       "label": "360p",
       "height": 360,
       "file": "PAR-015.hi.360p.mp4",
-      "bytes": 1852061
+      "bytes": 1833010
     }
   ],
   "fps": 30,
@@ -157,6 +157,6 @@
     "ok": true,
     "errors": []
   },
-  "generated_at": "2026-12-23T17:00:58.489Z",
+  "generated_at": "2026-12-24T01:23:33.506Z",
   "playlist_dir": "B-shared-account-wallet-gigs-and-help"
 }

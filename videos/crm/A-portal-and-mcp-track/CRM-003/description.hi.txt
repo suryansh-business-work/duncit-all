@@ -1,0 +1,17 @@
+Claude या ChatGPT में CRM MCP कनेक्टर जोड़ें
+
+MCP कंसोल (mcp.duncit.com) पर CRM कनेक्टर का पता कहाँ है, उसे कैसे कॉपी करें, Claude और ChatGPT में जोड़ने के स्टेप, Connections लिस्ट जिसमें हर मंज़ूर ऐप read only या read and write के साथ दिखता है, और Tools पेज जो बताता है कि कौन से CRM tool सिर्फ़ पढ़ते हैं और कौन से डेटा बदलते हैं। अंत में वे चार read-only MCP tool हैं जो यही काम आपके असिस्टेंट से करते हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:33 कौन इस्तेमाल करता है
+0:47 आप क्या कर सकते हैं
+2:10 MCP से कैसे करें
+2:26 समापन
+
+MCP tools: mcp_whoami (सिर्फ़ पढ़ना), mcp_list_tools (सिर्फ़ पढ़ना), mcp_search_tools (सिर्फ़ पढ़ना), mcp_describe_tool (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "List the CRM tools I can use and tell me which ones change data."
+
+#Duncit #CRM #MCP #connector #Claude #ChatGPT #MCPconsole #connections #tools #gettingstarted

@@ -1,0 +1,21 @@
+Nearby settings: auto-refresh
+ONB-073 · EN
+
+[0:05] What it is
+The Automatic update drawer shows when the nearby lists were last updated and when the next update runs, and it holds the switch, the number of days, the time and the radius for a new list.
+
+[0:17] Why it exists
+Lists stay fresh without anyone pressing Refresh.
+
+[0:22] What it is used for
+Onboarding managers.
+
+[0:24] What you can do
+At the top you read the next update and the last update, with how many lists were updated and how many failed. That tells you at a glance whether the schedule is healthy.
+Update automatically is the switch. Every how many days sets the rhythm, Time sets the hour, and Radius for a new list sets the size, with presets from one to fifty kilometres. Save stores it. I only read the drawer.
+
+[0:54] Do it with MCP
+The assistant reads the settings, then changes them with onboarding update strategic nearby settings. That update stops and asks for your yes first, and a reason is saved.
+
+[1:07] Outro
+Thanks for watching.

@@ -1,0 +1,17 @@
+फाइंडिंग, हिस्ट्री और पोटेंशियल स्कोर
+
+Quality Score टैब का बाकी हिस्सा: अगर हर pending item verify हो जाए तो potential score, पिछले deep verification की Instagram findings, और हर स्कोर बदलाव और सबूत के फ़ैसले की history, source link के साथ।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:23 कौन इस्तेमाल करता है
+0:28 आप क्या कर सकते हैं
+1:09 MCP से कैसे करें
+1:26 समापन
+
+MCP tools: crm_crm_lead_quality_history (सिर्फ़ पढ़ना), get_lead_verification_diagnostics (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "What is missing on this lead to reach 100?"
+
+#Duncit #CRM #leadquality #history #potentialscore #evidence #MCP

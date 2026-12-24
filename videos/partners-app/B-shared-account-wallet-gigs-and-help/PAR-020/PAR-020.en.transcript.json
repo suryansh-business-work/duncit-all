@@ -1,0 +1,56 @@
+{
+  "id": "PAR-020",
+  "lang": "en",
+  "duration": 86.57,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.13,
+      "text": "A change request is the formal way to change a pod that is already live: its host, venue, date or time."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.79,
+      "end": 22.69,
+      "text": "Why? Members have already booked. A request protects them and the other side, instead of a silent edit."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.36,
+      "end": 31.62,
+      "text": "Hosts, venues and club admins use it. Each studio has its own Change Requests page under Requests."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 35.98,
+      "end": 50.72,
+      "text": "Open the actions menu of an upcoming pod. Request Change Host is one of the options, next to Cancel pod. The dialog asks for the reason and shows the Account Health penalty and that attendees are told."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 51.38,
+      "end": 65.43,
+      "text": "Sent requests appear on Change Requests under Your requests, with the request id, date, attendees, health points and the reason. A request can end as withdrawn, approved or passed."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 66.08,
+      "end": 80.3,
+      "text": "Ask: request moving my pod to Saturday. The assistant reads pods pod change candidates and pods pod change venue quote, then sends pods request pod change, a write that needs your reason."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 81.97,
+      "end": 83.55,
+      "text": "Thanks for watching."
+    }
+  ]
+}

@@ -25,6 +25,17 @@ describe('riskOf', () => {
   });
 });
 
+describe('the Meeting Notetaker', () => {
+  it('asks first before notes or settings can reach people outside Duncit, and says it reaches outside when it sends', () => {
+    for (const name of ['reviewNotetakerNotes', 'retryNotetakerDelivery', 'updateNotetakerSettings']) expect(needsConfirmation('MUTATION', name)).toBe(true);
+    expect(reachesOutside('MUTATION', 'reviewNotetakerNotes')).toBe(true);
+    expect(reachesOutside('MUTATION', 'retryNotetakerDelivery')).toBe(true);
+    expect(reachesOutside('MUTATION', 'updateNotetakerSettings')).toBe(false);
+    expect(needsConfirmation('MUTATION', 'cancelNotetakerDelivery')).toBe(true);
+    expect(needsConfirmation('QUERY', 'notetakerDeliveries')).toBe(false);
+  });
+});
+
 describe('needsConfirmation', () => {
   it('requires confirmation for every destructive mutation', () => {
     expect(needsConfirmation('MUTATION', 'deletePod')).toBe(true);

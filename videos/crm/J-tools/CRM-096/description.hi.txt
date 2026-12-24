@@ -1,0 +1,17 @@
+ईमेल वेरिफायर: सिंगल चेक
+
+Email Verifier mail server से पूछता है कि कोई address सच में मौजूद है या नहीं, आपके उसे लिखने से पहले। एक address लिखिए, Verify दबाइए, और नतीजा Verification history में status के साथ रखा जाता है: Verified, Risky, Invalid या Unknown।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:24 कौन इस्तेमाल करता है
+0:30 आप क्या कर सकते हैं
+1:37 MCP से कैसे करें
+2:05 समापन
+
+MCP tools: crm_crm_verify_email (बदलाव), crm_crm_email_verifications_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Verify this email."
+
+#Duncit #CRM #emailverifier #singlecheck #MCP

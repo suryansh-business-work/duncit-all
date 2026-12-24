@@ -1,0 +1,17 @@
+लीड से WhatsApp
+
+लीड header का WhatsApp बटन लीड के नंबर के साथ WhatsApp में wa.me chat खोलता है। WhatsApp Leads में Check on WhatsApp जुड़े हुए WhatsApp नंबर से पूछता है कि कोई फ़ोन WhatsApp पर है या नहीं। कोई संदेश नहीं भेजा गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:22 कौन इस्तेमाल करता है
+0:27 आप क्या कर सकते हैं
+1:08 MCP से कैसे करें
+1:25 समापन
+
+MCP tools: crm_wa_check_number (बदलाव), crm_wa_send_message (बदलाव)
+सैंपल प्रॉम्प्ट: "Is this lead number on WhatsApp?"
+
+#Duncit #CRM #WhatsApp #wame #checknumber #MCP

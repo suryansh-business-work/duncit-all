@@ -1,0 +1,17 @@
+Payment और Refund लॉग्स, कॉइन लेजर के साथ
+
+एक व्यक्ति के लिए आया पैसा, लौटा पैसा और Duncit Coins। आप चार summary tiles, Payments और Refunds tables और coin ledger देखेंगे। यहाँ से पैसा हिल नहीं सकता।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:23 कौन इस्तेमाल करता है
+0:27 आप क्या कर सकते हैं
+1:15 MCP से कैसे करें
+1:37 समापन
+
+MCP tools: finance_user_finance_summary (सिर्फ़ पढ़ना), finance_payments_table (सिर्फ़ पढ़ना), finance_user_refunds_table (सिर्फ़ पढ़ना), loyalty_coin_transactions_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "What did Asha pay and get refunded in total, and what is her coin balance?"
+
+#Duncit #Admin #userdetails #payments #refunds #coins

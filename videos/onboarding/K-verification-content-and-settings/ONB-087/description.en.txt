@@ -1,0 +1,17 @@
+Earn with Duncit card images
+
+Earn with Duncit holds one featured image for each card: Host, Venue, E-Commerce Brand, Club Admin and Freelancer.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:22 What it is used for
+0:25 What you can do
+0:46 Do it with MCP
+1:02 Outro
+
+MCP tools: onboarding_onboarding_intro (read-only), onboarding_update_onboarding_intro (writes)
+Sample prompt: "Show which image each Earn with Duncit card uses now."
+
+#Duncit #Onboarding #EarnwithDuncit #images #Pexels

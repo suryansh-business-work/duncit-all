@@ -1,0 +1,20 @@
+Pod Expenses और missing bills
+FIN-056 · HI
+
+[0:05] यह क्या है
+यह है Pod Expenses। यह दर्ज करता है कि हर pod चलाने में Duncit क्या ख़र्च करता है, और दिखाता है कि किन pods का अभी बिल नहीं है।
+
+[0:16] यह क्यों है
+यह क्यों है? किसी pod की लागत के बिना उसका असली मुनाफ़ा पता नहीं चलता। और बिना बिल की लागत का बाद में बचाव करना मुश्किल है।
+
+[0:27] कौन इस्तेमाल करता है
+Finance टीम इसे इस्तेमाल करती है। Manager entries जोड़ते और बदलते हैं, और analyst पढ़ते हैं।
+
+[0:36] आप क्या कर सकते हैं
+ऊपर चार कार्ड हैं। Total pod spend, दर्ज entries की संख्या के साथ। Spent this month। Pods with expenses। और Bills uploaded, जो बताता है कि कितने बिल आ चुके हैं और कितने अभी बाकी हैं। नीचे तीन टैब हैं: All pods, With expenses और Bill missing। टेबल हर pod को उसकी तारीख़, Status, Entries की संख्या, कुल में से Bills uploaded, और Total spent के साथ लिस्ट करती है। किसी pod को खोलिए, और एक drawer pod का हेडर और उसकी entries दिखाता है, जहाँ आप बिल के साथ entry जोड़, बदल या हटा सकते हैं। आज किसी pod की कोई entry नहीं है, इसलिए हर आँकड़ा शून्य है।
+
+[1:24] MCP से कैसे करें
+MCP से करने का तरीका: Claude से उन पूरे हुए pods की लिस्ट माँगिए जिनका expense बिल नहीं है। यह finance_pod_expense_pods_table, finance_pod_expense_summary और finance_pod_expenses_table इस्तेमाल करता है, जो सिर्फ़ पढ़ते हैं। entry जोड़ना और बदलना वजह के साथ writes हैं, और हटाने के लिए आपकी हाँ चाहिए।
+
+[1:49] समापन
+अगले वीडियो में Employee Expenses: रिव्यू और फ़ैसला। धन्यवाद।

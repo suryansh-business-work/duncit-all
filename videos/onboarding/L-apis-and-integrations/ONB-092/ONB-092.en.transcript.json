@@ -1,0 +1,56 @@
+{
+  "id": "ONB-092",
+  "lang": "en",
+  "duration": 86.29,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.61,
+      "text": "Event channels is the map of how each applicant event is sent: by email, and through OpenWA on WhatsApp when its switch is on."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.26,
+      "end": 20.99,
+      "text": "Applicant messages should go through the right sender, with the right number, and never twice."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.64,
+      "end": 25.77,
+      "text": "Onboarding managers, together with the Communications team."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.42,
+      "end": 46.41,
+      "text": "At the top, the OpenWA number is the connected number that onboarding messages go out from. Each row is one event, such as Application created or Meeting booked. Email always goes; the OpenWA switch adds a WhatsApp message. The email code is email only."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 47.07,
+      "end": 65.86,
+      "text": "Where OpenWA replaces AiSensy, the AiSensy message stops, so nobody gets it twice. Changing a switch and pressing Save moves real applicant messages to another sender, so check with Communications first. I only read the screen and do not save."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 66.52,
+      "end": 80.02,
+      "text": "The assistant reads the map with onboarding onboarding channel settings. Saving a change with onboarding save onboarding channel settings moves real applicant messages, so it stops and asks for your yes."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 81.69,
+      "end": 83.27,
+      "text": "Thanks for watching."
+    }
+  ]
+}

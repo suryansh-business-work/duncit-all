@@ -103,7 +103,7 @@ export const TUTORIAL_PLAY_SECONDS = 3;
 export const TUTORIAL_WATCHED_RATIO = 0.9;
 
 /** Longest comment the server accepts — the forms check the same number. */
-export const TUTORIAL_COMMENT_MAX = 500;
+export const TUTORIAL_COMMENT_MAX = 1000;
 
 /** Tutorials per feed page. */
 export const TUTORIAL_PAGE_SIZE = 10;

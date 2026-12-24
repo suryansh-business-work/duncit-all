@@ -1,0 +1,21 @@
+Change requests 2: approve, pass, withdraw, takeover
+PAR-021 · HI
+
+[0:05] यह क्या है
+Change Requests पेज के दो हिस्से हैं। Waiting on you में वे pods हैं जिन्हें आपका जवाब चाहिए। Your requests में वह है जो आपने माँगा।
+
+[0:16] यह क्यों है
+क्यों? हर बदलाव पर एक साफ़ फ़ैसला होता है, जो record होता है, ताकि कोई अंदाज़ा न लगाए।
+
+[0:25] कौन इस्तेमाल करता है
+वह side जिसे request मिलती है: host जिसे pod लेने को कहा गया, venue जिससे नया slot माँगा गया, या club admin।
+
+[0:35] आप क्या कर सकते हैं
+जब कुछ आपका इंतज़ार कर रहा हो, उसका card pod, reason और attendees दिखाता है। Approve करें तो pod आपका हो जाता है, या pass कर दें। दोनों पहले confirm माँगते हैं।
+Your requests में खुली request withdraw की जा सकती है। यह वाली पहले से Withdrawn है। Venue बदलने पर, takeover window दूसरे venue को समय खत्म होने से पहले आगे आने देती है। यही पेज Venue और Club Admin Studio में भी है।
+
+[1:07] MCP से कैसे करें
+पूछिए: मेरा इंतज़ार कर रहे change requests दिखाओ। Assistant pods pod change requests चलाता है, जो सिर्फ़ पढ़ता है। Offer के लिए pods offer pod change, और अपनी request withdraw करने के लिए pods withdraw pod change, जो आपकी हाँ का इंतज़ार करता है।
+
+[1:27] समापन
+देखने के लिए धन्यवाद।

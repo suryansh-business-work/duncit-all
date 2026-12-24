@@ -1,0 +1,56 @@
+{
+  "id": "MKT-044",
+  "lang": "en",
+  "duration": 92.21,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.13,
+      "text": "On the right of a chat is its details pane: who it is, how the chat scores, its mood, and who owns it."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.78,
+      "end": 21.77,
+      "text": "Why? At a glance you know whether the chat is hot, how the person feels, and whether someone already has it."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.43,
+      "end": 25.44,
+      "text": "It is how the team hands chats to each other."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.1,
+      "end": 41.67,
+      "text": "The header shows the person, with copy, open on network and refresh for their photo and name. Chat score gives a label out of a hundred with the AI's reason and when it was read. Score again asks the AI once more."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.33,
+      "end": 57.4,
+      "text": "Sentiment shows the mood, urgency, emotion and how it changed, with Analyse to read it again. Assignee and status set who owns the chat and whether it is open or done. This chat has nobody yet."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 58.06,
+      "end": 82.93,
+      "text": "With MCP, ask: score my unread chats and assign the hot ones to me. The assistant uses marketing_score_social_conversation and marketing_analyse_social_conversation, which use AI, then marketing_assign_social_conversation and marketing_set_social_conversation_status. marketing_refresh_social_participant refreshes a photo and name."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 84.6,
+      "end": 91.31,
+      "text": "Next, Map a chat to a CRM lead, or create a lead. Thanks for watching."
+    }
+  ]
+}

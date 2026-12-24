@@ -1,0 +1,114 @@
+1
+00:00:05,847 --> 00:00:09,484
+Badges are the rewards members can earn on
+Duncit.
+
+2
+00:00:10,147 --> 00:00:14,384
+This page is the grid of every badge,
+with what it asks for.
+
+3
+00:00:15,150 --> 00:00:16,050
+Why?
+
+4
+00:00:16,525 --> 00:00:19,550
+Rewards keep members coming back to pods.
+
+5
+00:00:20,349 --> 00:00:22,612
+The engagement team uses it.
+
+6
+00:00:23,352 --> 00:00:27,507
+Each card shows the badge name,
+the condition and its threshold,
+
+7
+00:00:27,527 --> 00:00:29,177
+and a short description.
+
+8
+00:00:29,852 --> 00:00:32,565
+Legend asks for ten pods attended.
+
+9
+00:00:33,215 --> 00:00:37,265
+Duncit Host Partner is given when a
+partner role is granted.
+
+10
+00:00:37,927 --> 00:00:40,327
+An inactive badge carries a chip.
+
+11
+00:00:41,120 --> 00:00:45,250
+New badge opens a dialog:
+a title, a description,
+
+12
+00:00:45,270 --> 00:00:49,983
+a square badge image, a condition,
+a threshold and a sort order.
+
+13
+00:00:50,658 --> 00:00:55,562
+The condition is one of eleven kinds,
+such as pods attended, pods in one
+
+14
+00:00:55,582 --> 00:00:58,195
+category, or a partner role granted.
+
+15
+00:00:58,858 --> 00:01:01,633
+Active badges are checked automatically.
+
+16
+00:01:02,320 --> 00:01:04,595
+We fill an example and cancel.
+
+17
+00:01:05,393 --> 00:01:09,631
+The pencil icon on a card opens the same
+dialog to edit it.
+
+18
+00:01:10,230 --> 00:01:13,743
+The bin icon deletes it,
+and asks you to confirm.
+
+19
+00:01:14,405 --> 00:01:16,068
+We only point at them.
+
+20
+00:01:16,858 --> 00:01:18,058
+Do it with MCP.
+
+21
+00:01:18,296 --> 00:01:22,958
+Ask the assistant to create a badge
+awarded after joining three pods.
+
+22
+00:01:23,621 --> 00:01:28,001
+It reads engagement badges,
+then runs engagement create badge with a
+
+23
+00:01:28,021 --> 00:01:28,921
+reason.
+
+24
+00:01:29,421 --> 00:01:31,758
+Update badge works the same way.
+
+25
+00:01:32,421 --> 00:01:35,008
+Delete badge also needs your yes.
+
+26
+00:01:36,824 --> 00:01:38,262
+Thanks for watching.

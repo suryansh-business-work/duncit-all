@@ -1,0 +1,56 @@
+{
+  "id": "ONB-070",
+  "lang": "en",
+  "duration": 95.32,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 20.51,
+      "text": "The matches table lists the nearby records with their type, distance, CRM status, who is working on them, contact, category and two scores. Tick rows to measure routes or to save them as a shortlist."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 26.1,
+      "end": 30.15,
+      "text": "Staff keep the best candidates for follow up in one place."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.81,
+      "end": 32.61,
+      "text": "Onboarding managers."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 33.27,
+      "end": 47.16,
+      "text": "Each row shows the live CRM status and whether somebody is already working on that lead. The two scores are fixed rule points, never an AI guess, and every score can be explained from the match panel."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 47.82,
+      "end": 65.86,
+      "text": "Tick rows, and two buttons appear: Measure routes and Shortlist. Shortlist saves the ticked partners as one list, up to two hundred. The Shortlists drawer lists the saved ones. I tick two rows, point at Shortlist, and save nothing."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 78.59,
+      "end": 89.07,
+      "text": "The assistant reads the matches and their rule scores, then saves the top three with strategic save shortlist, with a saved reason. It never adds a lead."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 90.72,
+      "end": 92.3,
+      "text": "Thanks for watching."
+    }
+  ]
+}

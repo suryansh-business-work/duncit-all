@@ -1,0 +1,56 @@
+{
+  "id": "ONB-079",
+  "lang": "hi",
+  "duration": 155.47,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 21.3,
+      "text": "Table में किसी match पर click कीजिए और Selected partner panel खुलता है। इसमें Why this score वाला score drawer है, और उसी से contact drawer खुलता है। ये Strategic Onboarding और External Lead Discovery में एक जैसे हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 42.55,
+      "end": 49.43,
+      "text": "बिना evidence का score भरोसे लायक नहीं होता, और हर contact का पढ़ा जाना audit में दर्ज होता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 50.08,
+      "end": 51.86,
+      "text": "Onboarding managers।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 52.52,
+      "end": 74.87,
+      "text": "Panel दो scores दिखाता है, जो कभी मिलाए नहीं जाते। Quality score प्रकाशित CRM lead quality है। Compatibility यह कि दोनों एक-दूसरे के कितने अनुकूल हैं। Why this score के नीचे हर हिस्से के points हैं, जैसे centre से दूरी, lead quality score, onboarding status और CRM status।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 79.8,
+      "end": 101,
+      "text": "जो साबित नहीं है उसे points नहीं मिलते, और panel यह बताता है, जैसे category मालूम नहीं। अंदाज़ा कभी नहीं लगाया जाता। नियम तय हैं, और AI इस्तेमाल नहीं होता। View Contact contact drawer खोलता है, जो बताता है कि contacts खोलना audit log में दर्ज होता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 130.56,
+      "end": 149.22,
+      "text": "असिस्टेंट score को strategic get score evidence से पढ़ता है, जो दोनों scores उनके sources के साथ दिखाता है, और duplicates जाँचता है। Contact पढ़ना audit log में लिखा जाता है। Strategic sync CRM lead जोड़ता है, इसलिए रुककर आपकी हाँ माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 150.88,
+      "end": 152.97,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

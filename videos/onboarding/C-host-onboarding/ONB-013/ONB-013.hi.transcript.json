@@ -1,0 +1,56 @@
+{
+  "id": "ONB-013",
+  "lang": "hi",
+  "duration": 84.75,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 18.02,
+      "text": "Review dialog में host application की जाँच होती है। इसके पहले हिस्से में host ने क्या भेजा, उनसे कैसे बात करें और वे अपनी पहचान क्या बताते हैं, यह दिखता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.67,
+      "end": 24.7,
+      "text": "Approval साफ़ identity check पर निर्भर है, इसलिए dialog हर proof एक जगह रखता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.36,
+      "end": 28.7,
+      "text": "Onboarding managers जो identity review करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.36,
+      "end": 41.83,
+      "text": "पहले application और contact block पढ़िए। फिर identity block: date of birth, Aadhaar और PAN numbers, और document images, जो क्लिक करने पर viewer में खुलती हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.48,
+      "end": 57.81,
+      "text": "नीचे बाक़ी ID documents हैं, Driving Licence, Voter ID, Passport और Electricity bill, जिन्हें Aadhaar से बेहतर माना जाता है, और address। जो collect नहीं हुआ, उस पर Not collected लिखा होता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 60.63,
+      "end": 78.49,
+      "text": "पूछिए कि किसी host के कौन से identity proofs नहीं हैं, और असिस्टेंट से कहिए कि पूरे ID numbers जवाब में न दे। वह host को hosts host से और Earn with Duncit के जवाब crm user survey responses से पढ़ता है। दोनों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 80.15,
+      "end": 82.25,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

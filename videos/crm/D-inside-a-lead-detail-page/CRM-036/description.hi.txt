@@ -1,0 +1,17 @@
+सर्वे: पब्लिक लिंक शेयर, रद्द और डिलीट
+
+लीड पर पब्लिक सर्वे लिंक बनाइए, वह पेज देखिए जो व्यक्ति बिना लॉगिन खोलता है, लिंक रद्द कीजिए ताकि वह काम करना बंद कर दे, और पक्का करके entry को लॉग से हटाइए।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:12 यह क्यों है
+0:18 कौन इस्तेमाल करता है
+0:22 आप क्या कर सकते हैं
+1:14 MCP से कैसे करें
+1:26 समापन
+
+MCP tools: onboarding_generate_lead_survey_link (बदलाव), onboarding_revoke_lead_survey_link (बदलाव), onboarding_delete_lead_survey_entry (बदलाव)
+सैंपल प्रॉम्प्ट: "Generate a survey link for this lead."
+
+#Duncit #CRM #Survey #publiclink #revoke #MCP

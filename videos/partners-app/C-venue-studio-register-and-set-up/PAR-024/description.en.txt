@@ -1,0 +1,17 @@
+Register a venue 1: details, photos, category, address
+
+Step one of the venue registration form: the section rail, venue name and description, cover image, gallery and video, the category tree, the address with state, city and locality, and Save and continue.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:22 Who uses it
+0:27 What you can do
+1:05 Do it with MCP
+1:24 Outro
+
+MCP tools: venues_venue_registration_config (read-only), venues_submit_venue_step1 (writes)
+Sample prompt: "Start a venue called Demo Cafe."
+
+#Duncit #PartnersApp #VenueStudio #registervenue #venuedetails

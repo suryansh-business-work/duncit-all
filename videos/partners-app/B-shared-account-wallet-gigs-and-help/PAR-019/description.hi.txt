@@ -1,0 +1,17 @@
+Gig Jobs: अपना gig post और manage करें
+
+Gig post करना: roles needed, title, details, event date, जगह, budget, openings और contact; फिर My gig posts, edit, close और reopen, और interested freelancers की list।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:10 यह क्यों है
+0:19 कौन इस्तेमाल करता है
+0:24 आप क्या कर सकते हैं
+1:37 MCP से कैसे करें
+2:01 समापन
+
+MCP tools: gig_jobs_create_gig_job (बदलाव), gig_jobs_set_gig_job_status (बदलाव), gig_jobs_gig_job_interests (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Post a decorator gig for 12 January in Lucknow."
+
+#Duncit #PartnersApp #gigjobs #postagig #hiring

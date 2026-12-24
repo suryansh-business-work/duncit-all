@@ -1,0 +1,21 @@
+शेयर, लिंक कॉपी और डुप्लिकेट
+ONB-062 · HI
+
+[0:05] यह क्या है
+Share survey का public link tracking hint के साथ दिखाता है। Copy link उसे copy करता है। Duplicate survey की copy बनाता है।
+
+[0:15] यह क्यों है
+Surveys लोगों तक link से पहुँचते हैं, और duplicate दोबारा बनाने की मेहनत बचाता है।
+
+[0:22] किस काम आता है
+Onboarding और marketing staff।
+
+[0:25] आप क्या कर सकते हैं
+Share एक dialog खोलता है जिसमें public link है और link के अंत में source जैसी tracking जोड़ने का hint है। Copy link उसे आपके clipboard में रखता है।
+Duplicate नया title माँगता है, और copy Draft के रूप में शुरू होती है, इसलिए कुछ ग़लती से public नहीं होता। मैं इसे यहाँ cancel करता हूँ।
+
+[0:48] MCP से कैसे करें
+असिस्टेंट onboarding duplicate external survey से duplicate करता है, जिसे सेव होने वाला reason चाहिए, और link को onboarding external survey से वापस पढ़ता है। Copy draft होती है।
+
+[1:03] समापन
+देखने के लिए धन्यवाद।

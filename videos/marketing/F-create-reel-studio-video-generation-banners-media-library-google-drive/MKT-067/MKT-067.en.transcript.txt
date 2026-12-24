@@ -1,0 +1,22 @@
+Set up your computer: ComfyUI, Node 22, pairing code
+MKT-067 · EN
+
+[0:05] What it is
+This card is the computer that renders your clips, joined to Duncit by a small program called the bridge.
+
+[0:13] Why it exists
+Why? Clips render on your own hardware, so the portal needs to know what that computer can do.
+
+[0:20] Who uses it
+Whoever owns the computer does this once.
+
+[0:24] What you can do
+Read the status: the graphics card and its free memory, the processor, the computer memory, compute power, whether ComfyUI is connected, and the bridge. Here the bridge is not connected, so generating is locked.
+To set one up: install ComfyUI Desktop and open it once; install Node.js 22 or newer; then get a pairing code and run the command it shows on that computer, leaving the window open while clips render.
+Remove this computer unpairs it; it asks you first. A browser note reminds you that generating uses the paired computer, not the browser.
+
+[1:05] Do it with MCP
+With MCP, ask: is my video computer ready, and what is missing? marketing_video_gen_setup reads it. Pairing has no tool: the code is for the person at that computer. Removing a computer asks you to confirm.
+
+[1:24] Outro
+Next, Models for this computer: recommended, installed, licence. Thanks for watching.

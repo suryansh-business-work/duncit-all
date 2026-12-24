@@ -1,0 +1,163 @@
+{
+  "id": "CRM-097",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "J",
+    "name": "Tools"
+  },
+  "order": 9,
+  "language": "en",
+  "summary": "Clean a whole list of emails and browse every check.",
+  "covers": [
+    {
+      "topic": "What bulk check does",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Choose CSV file and the file rules",
+      "start": 26.2,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "The history table and toolbar",
+      "start": 47,
+      "time": "0:46",
+      "seg": "s05"
+    },
+    {
+      "topic": "Filters: Status, Source, dates",
+      "start": 65.7,
+      "time": "1:05",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: bulk check and history",
+      "start": 79.5,
+      "time": "1:19",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 106.8,
+  "title": "Email Verifier: bulk upload and history",
+  "description": "Bulk check verifies a whole CSV or Excel file of email addresses in the background, up to five thousand at a time. The Verification history keeps single and bulk checks together, with search, filters and column choices.",
+  "labels": [
+    "CRM",
+    "email verifier",
+    "bulk",
+    "history",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.83,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 21.08,
+      "time": "0:21",
+      "title": "Who uses it"
+    },
+    {
+      "start": 25.91,
+      "time": "0:25",
+      "title": "What you can do"
+    },
+    {
+      "start": 79.16,
+      "time": "1:19",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 100.6,
+      "time": "1:40",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_verify_emails_bulk",
+      "mode": "W"
+    },
+    {
+      "name": "crm_crm_email_verifications_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Verify these emails.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-097.en.1080p.mp4",
+    "CRM-097.en.720p.mp4",
+    "CRM-097.en.480p.mp4",
+    "CRM-097.en.360p.mp4",
+    "CRM-097.en.srt",
+    "CRM-097.en.vtt",
+    "CRM-097.en.transcript.txt",
+    "CRM-097.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-097.en.1080p.mp4",
+      "bytes": 14615972
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-097.en.720p.mp4",
+      "bytes": 6787079
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-097.en.480p.mp4",
+      "bytes": 3796717
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-097.en.360p.mp4",
+      "bytes": 2410288
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "This is the real production tool. No file was chosen and no check was started: Choose CSV file was only pointed at. The table was only searched, filtered and its columns menu opened, nothing was changed or downloaded."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T22:33:18.358Z",
+  "playlist_dir": "J-tools"
+}

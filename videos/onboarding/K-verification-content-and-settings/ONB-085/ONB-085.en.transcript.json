@@ -1,0 +1,56 @@
+{
+  "id": "ONB-085",
+  "lang": "en",
+  "duration": 102.42,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.36,
+      "text": "New question opens a dialog to add a question and its answer. The same dialog edits one that already exists."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.01,
+      "end": 20.58,
+      "text": "Good answers cut repeat support questions, and one entry serves staff and the bot."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.24,
+      "end": 23.04,
+      "text": "Onboarding managers."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.69,
+      "end": 35.62,
+      "text": "Choose the kind: an audience such as Host or Venue, or General. Write the question and the answer, and add tags. I write a clearly named demo entry."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.73,
+      "end": 62.86,
+      "text": "Set a sort order, and switch Active off so the bot does not use the demo. Save adds the entry to the table. Edit and Delete sit in the row actions, and Delete asks you to confirm. I delete my demo so the table stays clean."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 78.01,
+      "end": 96.15,
+      "text": "The assistant creates the entry with onboarding create onboarding question, using the same checks as the form, and updates it with onboarding update onboarding question. Both save a reason. Onboarding delete onboarding question stops and asks for your yes first."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 97.82,
+      "end": 99.39,
+      "text": "Thanks for watching."
+    }
+  ]
+}

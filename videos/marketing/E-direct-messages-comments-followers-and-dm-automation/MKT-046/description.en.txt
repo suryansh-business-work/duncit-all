@@ -1,0 +1,17 @@
+Tracked links: who clicked from a chat
+
+Tracked links in a chat: every duncit.com link inside a message is tracked, with link insights per message, clicks, where they came from and on what device, and a who-clicked table that shows no name when tracking was not allowed.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:11 Why it exists
+0:18 Who uses it
+0:22 What you can do
+0:42 Do it with MCP
+0:57 Outro
+
+MCP tools: marketing_social_chat_link_insights (read-only), marketing_social_chat_link_clicks (read-only)
+Sample prompt: "Who opened the link in this chat?"
+
+#Duncit #Marketing #trackedlinks #clicks #DMs #salesfollowup

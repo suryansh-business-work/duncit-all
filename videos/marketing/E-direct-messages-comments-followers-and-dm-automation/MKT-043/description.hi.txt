@@ -1,0 +1,17 @@
+AI pause banners, auto-reply switch और reply options
+
+एक chat में AI का जवाब देना: chat का AI auto-reply हिस्सा, AI क्यों रुकता है (किसी इंसान को माँगा, नियम बदलने की कोशिश, sensitive या अनिश्चित message, limit पूरी) और Resume, हर chat का switch, और reply options।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:12 यह क्यों है
+0:22 कौन इस्तेमाल करता है
+0:29 आप क्या कर सकते हैं
+1:05 MCP से कैसे करें
+1:22 समापन
+
+MCP tools: marketing_social_dm_automation (सिर्फ़ पढ़ना), marketing_set_social_auto_reply (बदलाव)
+सैंपल प्रॉम्प्ट: "Show which chats have AI auto-reply on."
+
+#Duncit #Marketing #AIautoreply #pause #replyoptions #DMs

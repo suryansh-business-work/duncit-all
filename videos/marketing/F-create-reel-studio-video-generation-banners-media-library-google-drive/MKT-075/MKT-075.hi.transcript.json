@@ -1,0 +1,63 @@
+{
+  "id": "MKT-075",
+  "lang": "hi",
+  "duration": 95.85,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.21,
+      "text": "Folders library को व्यवस्थित करते हैं, और हर file एक store में रखी होती है: ImageKit, Duncit server, या Google Drive।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.86,
+      "end": 24.69,
+      "text": "क्यों? छोटी pictures ImageKit में ठीक हैं, बड़े videos Duncit server पर बेहतर हैं, और raw footage अक्सर पहले से Drive पर होती है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.34,
+      "end": 27.67,
+      "text": "Admins folders set up करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.33,
+      "end": 38.02,
+      "text": "Kept on library को store से filter करता है, या सारे stores एक साथ दिखाता है। Table का Kept on column बताता है कि हर file कहाँ है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 38.68,
+      "end": 60.24,
+      "text": "New folder 60 characters तक का नाम माँगता है और वह क्या है: library folder जो आपकी जोड़ी files रखता है, या Google Drive folder। Keep it on तय करता है कि उसकी files कहाँ रखी जाएँ। हम Demo folder for the tutorial video नाम का एक खाली library folder बनाते हैं, और वह folder bar में दिखता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 60.89,
+      "end": 71.12,
+      "text": "Bar से folder खोलकर उसके अंदर काम करें, files को folders के बीच move करें, या folder rename और delete करें; delete से पहले पूछा जाता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 71.78,
+      "end": 87.43,
+      "text": "MCP से कहिए: Diwali 2026 नाम का folder बनाओ और हमारे logos उसमें move करो। marketing_create_media_folder और marketing_move_media_assets यह करते हैं; folder delete करने पर confirm माँगा जाता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 89.09,
+      "end": 94.95,
+      "text": "अगले वीडियो में Google Drive: browse, search और share। धन्यवाद।"
+    }
+  ]
+}

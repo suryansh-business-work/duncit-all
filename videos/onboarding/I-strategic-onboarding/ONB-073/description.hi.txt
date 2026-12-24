@@ -1,0 +1,17 @@
+नियरबाय सेटिंग: ऑटो-रिफ्रेश
+
+Automatic update drawer दिखाता है कि nearby lists आख़िरी बार कब update हुईं और अगला update कब चलेगा, और इसमें switch, दिनों की संख्या, समय और नई list का radius है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:22 किस काम आता है
+0:24 आप क्या कर सकते हैं
+0:57 MCP से कैसे करें
+1:10 समापन
+
+MCP tools: onboarding_strategic_nearby_settings (सिर्फ़ पढ़ना), onboarding_update_strategic_nearby_settings (बदलाव)
+सैंपल प्रॉम्प्ट: "Show the nearby auto-refresh settings and set it to every 7 days."
+
+#Duncit #Onboarding #StrategicOnboarding #settings #autorefresh

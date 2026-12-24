@@ -1,0 +1,17 @@
+Social chats tab
+
+Direct messages with the connected social accounts, matched to the lead by handle, phone or email. View only; no chat exists for this lead.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:20 Who uses it
+0:23 What you can do
+0:44 Do it with MCP
+0:57 Outro
+
+MCP tools: marketing_social_chat_history (read-only), marketing_social_chat_history_thread (read-only)
+Sample prompt: "Show the social chats of this lead."
+
+#Duncit #CRM #Socialchats #Instagram #messages #MCP

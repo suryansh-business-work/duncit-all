@@ -1,0 +1,17 @@
+Header tools: search, dark mode, Apps and Jump to portal
+
+The top bar that every Duncit console shares. You see the global search, the light and dark switch, the Apps drawer, the Jump to portal list of every console you can open, and the chat with a coworker.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:19 Why it exists
+0:28 Who uses it
+0:33 What you can do
+1:14 Do it with MCP
+1:30 Outro
+
+MCP tools: 
+Sample prompt: "No MCP tool for this feature"
+
+#Duncit #Admin #header #search #darkmode #apps #jumptoportal #gettingstarted

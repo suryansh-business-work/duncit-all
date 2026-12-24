@@ -1,0 +1,166 @@
+{
+  "id": "ADM-029",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (list, create, 17 user tabs)"
+  },
+  "order": 12,
+  "language": "en",
+  "summary": "The read only answers from the venue and host onboarding surveys and the surveys on duncit.com. You see the Surveys tab and its External surveys table.",
+  "covers": [
+    {
+      "topic": "Survey answers",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: see what a partner told us",
+      "start": 12.6,
+      "time": "0:12",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s03"
+    },
+    {
+      "topic": "Onboarding answers",
+      "start": 23.2,
+      "time": "0:23",
+      "seg": "s04"
+    },
+    {
+      "topic": "External surveys table",
+      "start": 33.9,
+      "time": "0:33",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: crm_user_survey_responses, onboarding_user_external_survey_responses",
+      "start": 48.5,
+      "time": "0:48",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 71.4,
+  "title": "Surveys tab: onboarding and external surveys",
+  "description": "The read only answers from the venue and host onboarding surveys and the surveys on duncit.com. You see the Surveys tab and its External surveys table.",
+  "labels": [
+    "Admin",
+    "user details",
+    "surveys",
+    "onboarding",
+    "external surveys"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 12.32,
+      "time": "0:12",
+      "title": "Why it exists"
+    },
+    {
+      "start": 19.12,
+      "time": "0:19",
+      "title": "Who uses it"
+    },
+    {
+      "start": 22.94,
+      "time": "0:22",
+      "title": "What you can do"
+    },
+    {
+      "start": 48.2,
+      "time": "0:48",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 66.51,
+      "time": "1:06",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_user_survey_responses",
+      "mode": "R"
+    },
+    {
+      "name": "onboarding_user_external_survey_responses",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show Asha's host onboarding survey answers and any external survey responses.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-029.en.1080p.mp4",
+    "ADM-029.en.720p.mp4",
+    "ADM-029.en.480p.mp4",
+    "ADM-029.en.360p.mp4",
+    "ADM-029.en.srt",
+    "ADM-029.en.vtt",
+    "ADM-029.en.transcript.txt",
+    "ADM-029.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-029.en.1080p.mp4",
+      "bytes": 9415161
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-029.en.720p.mp4",
+      "bytes": 4500681
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-029.en.480p.mp4",
+      "bytes": 2376359
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-029.en.360p.mp4",
+      "bytes": 1506052
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T01:31:16.064Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "Read only. The owner account has no survey answers, so the tab shows only its External surveys heading; the narration explains what appears for a partner. Free text answers can hold personal details."
+}

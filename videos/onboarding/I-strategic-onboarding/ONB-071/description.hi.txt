@@ -1,0 +1,17 @@
+कॉन्टैक्ट ड्रॉअर
+
+Match का contact drawer उसका phone, उसका source, address, Instagram link और CRM status दिखाता है, CRM lead और directions खोलने वाले buttons के साथ।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:32 यह क्यों है
+0:38 किस काम आता है
+0:42 आप क्या कर सकते हैं
+1:17 MCP से कैसे करें
+1:31 समापन
+
+MCP tools: onboarding_strategic_nearby_contact (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show the website and CRM status of match MATCH-DEMO-1. Do not show the phone number."
+
+#Duncit #Onboarding #StrategicOnboarding #contact #auditlog #CRM

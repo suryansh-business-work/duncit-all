@@ -1,0 +1,63 @@
+{
+  "id": "ADM-056",
+  "lang": "en",
+  "duration": 89.17,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 13.03,
+      "text": "Subscribe for location lists the people who asked to be told when their city launches, and the button that tells them."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.69,
+      "end": 18.98,
+      "text": "Why? It turns waitlist sign ups into members on launch day."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.64,
+      "end": 22.29,
+      "text": "City leads use it on launch day."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 22.94,
+      "end": 32.27,
+      "text": "The Cities table shows each city, whether it is launched, how many people subscribed, how many were notified, and how many are still pending."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 32.93,
+      "end": 43.12,
+      "text": "Pick a city to see its subscribers below, with a status of Pending, Sent, Skipped or Failed. Their WhatsApp number comes from their profile."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 43.78,
+      "end": 59.95,
+      "text": "Send launch message uses the WhatsApp scenario City launched, and each person is messaged once. It asks you to confirm and then queues the messages. On a launched city it reaches real people, so we only point at it."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 60.6,
+      "end": 82.89,
+      "text": "Do it with MCP. Ask which cities have pending launch subscribers, and how many. The assistant reads platform location subscription cities and platform location subscriptions table. Sending the launch message is platform send location launch message. It reaches real people, so it waits for your yes."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 84.57,
+      "end": 86.14,
+      "text": "Thanks for watching."
+    }
+  ]
+}

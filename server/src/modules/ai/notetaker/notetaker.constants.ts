@@ -38,7 +38,37 @@ export type NotesStatus = (typeof NOTES_STATUSES)[number];
 /** A Google Meet meeting link, the only kind the worker joins. */
 export const MEET_URL = /^https:\/\/meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3}(\?[^\s#]*)?$/;
 
-export const LANGUAGES = ['auto', 'mixed', 'hi', 'en'] as const;
+/**
+ * What the meeting is spoken in, as the speech service takes it: `auto` finds one language, `mixed`
+ * follows people switching between languages phrase by phrase (Hinglish), the rest are language codes.
+ */
+export const LANGUAGES = ['auto', 'mixed', 'hi', 'en', 'ta', 'te', 'bn', 'mr', 'gu', 'kn', 'ml', 'pa', 'ur'] as const;
+
+/** The language the notes are written in: the same as the meeting, or one fixed language. */
+export const NOTES_LANGUAGES = ['same', 'en', 'hi', 'hinglish'] as const;
+
+/** Where a finished meeting's notes can be sent. */
+export const DELIVERY_CHANNELS = ['EMAIL', 'SLACK', 'WHATSAPP'] as const;
+export type DeliveryChannel = (typeof DELIVERY_CHANNELS)[number];
+
+/** What is sent: the whole minutes of meeting, or one pointer of it. */
+export const DELIVERY_CONTENTS = ['MOM', 'SUMMARY', 'ACTION_ITEMS', 'DECISIONS', 'FOLLOW_UPS'] as const;
+export type DeliveryContent = (typeof DELIVERY_CONTENTS)[number];
+
+/** Which moment plans the send: a person reviewed the notes (the safe default), or they were just written. */
+export const DELIVERY_TRIGGERS = ['AFTER_REVIEW', 'AFTER_NOTES'] as const;
+export type DeliveryTrigger = (typeof DELIVERY_TRIGGERS)[number];
+
+/** When it goes once planned: at once, a while later, or at a fixed time of day. */
+export const DELIVERY_SCHEDULES = ['NOW', 'DELAY', 'AT_TIME'] as const;
+export type DeliverySchedule = (typeof DELIVERY_SCHEDULES)[number];
+
+/** The sections a minutes of meeting can hold, in the order they are written. */
+export const MOM_SECTIONS = ['summary', 'action_items', 'decisions', 'blockers', 'requirements', 'objections', 'commitments', 'follow_ups', 'completed_work', 'outputs'] as const;
+export type MomSection = (typeof MOM_SECTIONS)[number];
+
+export const DELIVERY_STATUSES = ['PENDING', 'SENDING', 'SENT', 'FAILED', 'SKIPPED', 'CANCELLED'] as const;
+export type DeliveryStatus = (typeof DELIVERY_STATUSES)[number];
 
 /** The name each console's bot joins under, until Tech renames it. */
 export const DEFAULT_BOT_NAMES: Record<NotetakerSource, string> = {
@@ -46,6 +76,14 @@ export const DEFAULT_BOT_NAMES: Record<NotetakerSource, string> = {
   CRM: 'Duncit CRM Note Taker',
   ONBOARDING: 'Duncit Onboarding Note Taker',
   EMPLOYEE: 'Duncit Employee Note Taker',
+};
+
+/** The Product Domains key of each console's address: where its Notetaker page lives. */
+export const CONSOLE_URL_KEY: Record<NotetakerSource, 'aiUrl' | 'crmUrl' | 'onboardingUrl' | 'employeeUrl'> = {
+  AI: 'aiUrl',
+  CRM: 'crmUrl',
+  ONBOARDING: 'onboardingUrl',
+  EMPLOYEE: 'employeeUrl',
 };
 
 /** Who runs the engine: settings, health, every console's meetings. */
@@ -63,6 +101,13 @@ export const SOURCE_ROLES: Record<NotetakerSource, { use: readonly string[]; all
   ONBOARDING: { use: ['ONBOARDING_MANAGER'], all: [] },
   EMPLOYEE: { use: ['EMPLOYEE', 'HR_MANAGER'], all: ['HR_MANAGER'] },
 };
+
+/**
+ * How long a meeting may wait in the queue past its time. Past it, the bot could only
+ * arrive late (or, with a recurring link, in a different meeting), so the meeting fails
+ * with the reason it waited and the person can try again.
+ */
+export const QUEUE_EXPIRY_MS = 30 * 60_000;
 
 /** The speech integration the recorded audio is transcribed under. */
 export const NOTETAKER_SPEECH = 'notetaker';

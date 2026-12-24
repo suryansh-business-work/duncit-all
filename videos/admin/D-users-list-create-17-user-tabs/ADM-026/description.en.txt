@@ -1,0 +1,17 @@
+Verification tab: approve or reject KYC
+
+The rows for Identity, Address, Email, Phone, WhatsApp, Aadhaar, PAN and Bank account. You see the Type, Status, Details and Review columns, the statuses Not verified, Under review, Approved and Rejected, and where Approve and Reject sit. No verification is approved or rejected.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:21 Who uses it
+0:25 What you can do
+0:50 Do it with MCP
+1:12 Outro
+
+MCP tools: users_user_verifications_table (read-only), users_review_verification (writes)
+Sample prompt: "Show Asha's verification rows that are under review."
+
+#Duncit #Admin #userdetails #verification #KYC #approve #reject

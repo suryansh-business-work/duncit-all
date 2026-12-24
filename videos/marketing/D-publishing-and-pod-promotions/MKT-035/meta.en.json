@@ -1,0 +1,165 @@
+{
+  "id": "MKT-035",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Publishing and Pod promotions"
+  },
+  "order": 8,
+  "language": "en",
+  "summary": "Calendar settings for managers: quality parameters and target score, posting times and best times, labels, hashtag groups and weekly goals per network.",
+  "covers": [
+    {
+      "topic": "What Calendar settings hold",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: same labels and goals for everyone",
+      "start": 10.8,
+      "time": "0:10",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: managers",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s03"
+    },
+    {
+      "topic": "Parameters, target score, posting times",
+      "start": 21.8,
+      "time": "0:21",
+      "seg": "s04"
+    },
+    {
+      "topic": "Labels, hashtag groups, weekly goals",
+      "start": 42,
+      "time": "0:41",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: read and save calendar settings",
+      "start": 66.5,
+      "time": "1:06",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 89.8,
+  "title": "Calendar settings: labels, weekly goals and best times",
+  "description": "Calendar settings for managers: quality parameters and target score, posting times and best times, labels, hashtag groups and weekly goals per network.",
+  "labels": [
+    "Marketing",
+    "calendar settings",
+    "weekly goals",
+    "labels",
+    "posting times"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 10.52,
+      "time": "0:10",
+      "title": "Why it exists"
+    },
+    {
+      "start": 19.05,
+      "time": "0:19",
+      "title": "Who uses it"
+    },
+    {
+      "start": 21.46,
+      "time": "0:21",
+      "title": "What you can do"
+    },
+    {
+      "start": 66.2,
+      "time": "1:06",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 82.54,
+      "time": "1:22",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_calendar_settings",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_save_social_calendar_settings",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Set a goal of 5 Instagram posts a week.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-035.en.1080p.mp4",
+    "MKT-035.en.720p.mp4",
+    "MKT-035.en.480p.mp4",
+    "MKT-035.en.360p.mp4",
+    "MKT-035.en.srt",
+    "MKT-035.en.vtt",
+    "MKT-035.en.transcript.txt",
+    "MKT-035.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-035.en.1080p.mp4",
+      "bytes": 18486502
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-035.en.720p.mp4",
+      "bytes": 8034833
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-035.en.480p.mp4",
+      "bytes": 4264869
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-035.en.360p.mp4",
+      "bytes": 2657255
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T20:18:41.724Z",
+  "playlist_dir": "D-publishing-and-pod-promotions"
+}

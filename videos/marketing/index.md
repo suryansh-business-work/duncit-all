@@ -1,15 +1,15 @@
 # MARKETING portal: master video index
 
-32 of 143 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+77 of 143 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
 | A | Portal and MCP track | 6 | 6 |
 | B | Overview: Dashboard, Tasks, Approvals, Activity | 6 | 6 |
 | C | Social accounts and integrations | 15 | 15 |
-| D | Publishing and Pod promotions | 5 | 11 |
-| E | Direct Messages, Comments, Followers and DM Automation | 0 | 18 |
-| F | Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive | 0 | 22 |
+| D | Publishing and Pod promotions | 11 | 11 |
+| E | Direct Messages, Comments, Followers and DM Automation | 18 | 18 |
+| F | Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive | 21 | 22 |
 | G | Outreach and Automation | 0 | 4 |
 | H | Campaigns | 0 | 23 |
 | I | Website experience: Website Campaigns and Website Occasions | 0 | 10 |
@@ -54,6 +54,51 @@
 | MKT-030 | D | Schedule, publish now, save a draft or send for approval | Schedule, अभी publish, draft या approval के लिए भेजें | 1:41 | 1:46 |
 | MKT-031 | D | Approval flow for editors and managers | Editors और managers का approval flow | 1:19 | 1:20 |
 | MKT-032 | D | Bulk actions: select posts, labels, reschedule, drafts, delete | Bulk actions: posts चुनें, labels, reschedule, drafts, delete | 1:36 | 1:41 |
+| MKT-033 | D | Post drawer: insights, edit, duplicate and drag to another day | Post drawer: insights, edit, duplicate और drag करके दिन बदलें | 1:29 | 1:33 |
+| MKT-034 | D | Post quality checks and the quality report | Post quality checks और quality report | 1:32 | 1:33 |
+| MKT-035 | D | Calendar settings: labels, weekly goals and best times | Calendar settings: labels, weekly goals और best times | 1:29 | 1:33 |
+| MKT-036 | D | Pod promotions: the promotions list and funnel | Pod promotions: promotions list और funnel | 1:27 | 1:31 |
+| MKT-037 | D | Pod promotions: preview a pod, make banners and schedule | Pod promotions: pod preview, banners और schedule | 1:57 | 2:05 |
+| MKT-038 | D | Pod promotion settings: which pods, when, approval, audience | Pod promotion settings: कौन से pods, कब, approval, audience | 1:25 | 1:28 |
+| MKT-039 | E | Direct Messages overview: all networks at a glance | Direct Messages overview: सारे networks एक नज़र में | 1:23 | 1:25 |
+| MKT-040 | E | The chat list: search, tabs, filters, new message and mark all read | Chat list: search, tabs, filters, new message और mark all read | 1:38 | 1:36 |
+| MKT-041 | E | Working a chat: thread and composer basics | Chat पर काम: thread और composer basics | 1:33 | 1:35 |
+| MKT-042 | E | Composer extras: files, location, AI suggest reply and fill-in-the-blanks | Composer extras: files, location, AI suggest reply और fill-in-the-blanks | 1:35 | 1:40 |
+| MKT-043 | E | AI pause banners, the auto-reply switch and reply options | AI pause banners, auto-reply switch और reply options | 1:30 | 1:30 |
+| MKT-044 | E | Chat details: assignee, status, chat score and sentiment | Chat details: assignee, status, chat score और sentiment | 1:32 | 1:37 |
+| MKT-045 | E | Map a chat to a CRM lead, or create a lead | Chat को CRM lead से map करें या lead बनाएँ | 1:29 | 1:31 |
+| MKT-046 | E | Tracked links: who clicked from a chat | Tracked links: chat से किसने click किया | 1:05 | 1:07 |
+| MKT-047 | E | Export chats and AI review of a period | Chats export और period का AI review | 1:28 | 1:32 |
+| MKT-048 | E | The Comments queue: tabs, cards and table | Comments queue: tabs, cards और table | 1:26 | 1:26 |
+| MKT-049 | E | One comment: assign, AI draft, reply, mark done or delete | एक comment: assign, AI draft, reply, done या delete | 1:28 | 1:33 |
+| MKT-050 | E | Comment automation settings | Comment automation settings | 1:19 | 1:20 |
+| MKT-051 | E | Followers: account cards, update the list, add a file | Followers: account cards, list update और file जोड़ना | 1:32 | 1:38 |
+| MKT-052 | E | The followers table: message one, open chat, do-not-message | Followers table: एक को message, open chat, do-not-message | 1:22 | 1:28 |
+| MKT-053 | E | Message several followers at once | कई followers को एक साथ message | 1:24 | 1:26 |
+| MKT-054 | E | Followers: message log, list updates log and settings | Followers: message log, list updates log और settings | 1:29 | 1:31 |
+| MKT-055 | E | DM Automation 1: the AI auto-reply switches and caps | DM Automation 1: AI auto-reply switches और caps | 1:47 | 1:50 |
+| MKT-056 | E | DM Automation 2: hours, voice and knowledge, hand-over, chat care | DM Automation 2: hours, voice, hand-over और chat care | 1:34 | 1:39 |
+| MKT-057 | F | Reel Studio: the reels list and a new reel | Reel Studio: reels list और नया reel | 1:30 | 1:31 |
+| MKT-058 | F | Reel Studio Chat: describe the reel to the AI editor | Reel Studio Chat: AI editor को reel बताएँ | 1:32 | 1:35 |
+| MKT-059 | F | Create with AI: brief, concepts, script, storyboard | Create with AI: brief, concepts, script, storyboard | 1:22 | 1:22 |
+| MKT-060 | F | Finish the reel: voiceover, subtitles and stock footage | Reel finish: voiceover, subtitles और stock footage | 1:13 | 1:14 |
+| MKT-061 | F | Edit on the timeline: scenes, trim, split, motion, transitions | Timeline edit: scenes, trim, split, motion, transitions | 1:19 | 1:22 |
+| MKT-062 | F | Text, captions, logo, music and the ending | Text, captions, logo, music और ending | 1:14 | 1:13 |
+| MKT-063 | F | The sources panel: Drive, Library, Stock, Pixabay, Music, Upload, Voice | Sources panel: Drive, Library, Stock, Pixabay, Music, Upload, Voice | 1:23 | 1:24 |
+| MKT-064 | F | Validate for networks, Variants, Analytics and History | Networks के लिए Validate, Variants, Analytics और History | 1:17 | 1:19 |
+| MKT-065 | F | Export a reel and post it to social | Reel export करें और social पर post करें | 1:24 | 1:26 |
+| MKT-066 | F | Video Generation: the list, guide and a new video | Video Generation: list, guide और नया video | 1:33 | 1:37 |
+| MKT-067 | F | Set up your computer: ComfyUI, Node 22, pairing code | अपना computer set up करें: ComfyUI, Node 22, pairing code | 1:33 | 1:38 |
+| MKT-068 | F | Models for this computer: recommended, installed, licence | इस computer के models: recommended, installed, licence | 1:37 | 1:41 |
+| MKT-069 | F | Deep Think: strategy, scenes, caption, CTA | Deep Think: strategy, scenes, caption, CTA | 1:14 | 1:15 |
+| MKT-070 | F | Clips: draft vs final, queue, pick a take | Clips: draft vs final, queue, take चुनें | 1:12 | 1:15 |
+| MKT-071 | F | Edit and Final video: build the edit and export | Edit और Final video: edit बनाएँ और export | 1:05 | 1:06 |
+| MKT-072 | F | Share page, public or private, and video insights | Share page, public या private और video insights | 1:08 | 1:09 |
+| MKT-073 | F | Banners: make a pod banner and manage it | Banners: pod banner बनाएँ और manage करें | 3:53 | 3:57 |
+| MKT-074 | F | Media Library: tabs, upload and edit | Media Library: tabs, upload और edit | 1:40 | 1:40 |
+| MKT-075 | F | Media Library folders and stores (ImageKit, VPS, Drive) | Media Library folders और stores (ImageKit, VPS, Drive) | 1:32 | 1:35 |
+| MKT-076 | F | Google Drive: browse, search and share | Google Drive: browse, search और share | 1:31 | 1:37 |
+| MKT-078 | F | Google Drive insights and diagnostics | Google Drive insights और diagnostics | 1:19 | 1:20 |
 
 ## What is covered where (all playlists)
 
@@ -256,3 +301,289 @@
 | Pick posts, the bulk bar appears | MKT-032 | 0:28 |
 | Labels, reschedule, drafts, quality, delete | MKT-032 | 0:39 |
 | MCP: bulk tools | MKT-032 | 1:01 |
+| What the post drawer is | MKT-033 | 0:05 |
+| Why: results beside the post | MKT-033 | 0:13 |
+| Who: after publishing | MKT-033 | 0:22 |
+| Synced insights and comments | MKT-033 | 0:26 |
+| Duplicate, Quality, Delete and drag | MKT-033 | 0:43 |
+| MCP: insights, post, update, delete | MKT-033 | 1:00 |
+| What a quality check is | MKT-034 | 0:05 |
+| Why: catch weak posts first | MKT-034 | 0:12 |
+| Who: editors and reviewers | MKT-034 | 0:18 |
+| The Quality view | MKT-034 | 0:22 |
+| Where the parameters come from | MKT-034 | 0:42 |
+| MCP: quality report and checks | MKT-034 | 1:02 |
+| What Calendar settings hold | MKT-035 | 0:05 |
+| Why: same labels and goals for everyone | MKT-035 | 0:10 |
+| Who: managers | MKT-035 | 0:19 |
+| Parameters, target score, posting times | MKT-035 | 0:21 |
+| Labels, hashtag groups, weekly goals | MKT-035 | 0:41 |
+| MCP: read and save calendar settings | MKT-035 | 1:06 |
+| What Pod promotions are | MKT-036 | 0:05 |
+| Why: every pod promoted, no manual work | MKT-036 | 0:15 |
+| Who: marketing and city teams | MKT-036 | 0:25 |
+| The counters: planned to revenue | MKT-036 | 0:28 |
+| The table and the promotion drawer | MKT-036 | 0:39 |
+| MCP: summary, table, promotion, cancel | MKT-036 | 1:01 |
+| What a manual promotion is | MKT-037 | 0:05 |
+| Why: check banner and caption first | MKT-037 | 0:12 |
+| Who: promoting a special pod | MKT-037 | 0:20 |
+| Preview a pod | MKT-037 | 0:25 |
+| Slides and caption | MKT-037 | 0:38 |
+| Make banners, slides, schedule | MKT-037 | 1:03 |
+| MCP: candidates, preview, banners, schedule | MKT-037 | 1:22 |
+| What Promotion settings are | MKT-038 | 0:05 |
+| Why: set once, runs daily | MKT-038 | 0:13 |
+| Who: managers | MKT-038 | 0:20 |
+| When and where it posts | MKT-038 | 0:23 |
+| Which pods | MKT-038 | 0:43 |
+| MCP: read and update promotion settings | MKT-038 | 1:02 |
+| What the overview is | MKT-039 | 0:05 |
+| Why: see which inbox is ready | MKT-039 | 0:15 |
+| Who: the team lead each morning | MKT-039 | 0:23 |
+| Can message, and what the network allows | MKT-039 | 0:27 |
+| No messages, not connected, Open chat | MKT-039 | 0:44 |
+| MCP: marketing_social_chat_channels | MKT-039 | 1:00 |
+| What the chat list is | MKT-040 | 0:05 |
+| Why: find the right chat fast | MKT-040 | 0:12 |
+| Who: daily inbox work | MKT-040 | 0:24 |
+| Search and the four tabs | MKT-040 | 0:29 |
+| New message and the wrote-first rule | MKT-040 | 0:44 |
+| MCP: conversations, summary, read, new message | MKT-040 | 1:06 |
+| What the conversation view is | MKT-041 | 0:05 |
+| Why: reply where you read | MKT-041 | 0:12 |
+| Who: support and sales replies | MKT-041 | 0:19 |
+| Messages and their menu | MKT-041 | 0:23 |
+| The messaging window and the composer | MKT-041 | 0:39 |
+| MCP: read, send, delete | MKT-041 | 1:04 |
+| What the composer helpers are | MKT-042 | 0:05 |
+| Why: faster, safer replies | MKT-042 | 0:13 |
+| Who: replies with media or links | MKT-042 | 0:21 |
+| Attach, location and tracked links | MKT-042 | 0:26 |
+| Suggest reply and the blanks dialog | MKT-042 | 0:45 |
+| MCP: suggest and send | MKT-042 | 1:05 |
+| What AI auto-reply in a chat is | MKT-043 | 0:05 |
+| Why: automation with brakes | MKT-043 | 0:13 |
+| Who: managers turn it on | MKT-043 | 0:23 |
+| Pause reasons and Resume | MKT-043 | 0:29 |
+| Reply options and the automation page | MKT-043 | 0:49 |
+| MCP: automation and the chat switch | MKT-043 | 1:04 |
+| What the details pane is | MKT-044 | 0:05 |
+| Why: ownership and mood at a glance | MKT-044 | 0:13 |
+| Who: team handoffs | MKT-044 | 0:22 |
+| Header, chat score and Score again | MKT-044 | 0:26 |
+| Sentiment, assignee and status | MKT-044 | 0:42 |
+| MCP: assign, status, score, analyse | MKT-044 | 0:58 |
+| What mapping is | MKT-045 | 0:05 |
+| Why: one history across DMs and CRM | MKT-045 | 0:12 |
+| Who: Super Admins and Marketing Managers | MKT-045 | 0:22 |
+| Match, map, change, unmap | MKT-045 | 0:26 |
+| Create a lead, add to CRM, open in CRM | MKT-045 | 0:44 |
+| MCP: lead options, map, create, promote | MKT-045 | 0:59 |
+| What tracked links are | MKT-046 | 0:05 |
+| Why: know if the message worked | MKT-046 | 0:12 |
+| Who: sales follow-up | MKT-046 | 0:18 |
+| Link insights per message | MKT-046 | 0:23 |
+| Who clicked | MKT-046 | 0:31 |
+| MCP: link insights and clicks | MKT-046 | 0:43 |
+| What export and AI review are | MKT-047 | 0:05 |
+| Why: audit and learning | MKT-047 | 0:14 |
+| Who: managers export | MKT-047 | 0:20 |
+| Export chats | MKT-047 | 0:23 |
+| AI review of the chats | MKT-047 | 0:42 |
+| MCP: export, review, summaries | MKT-047 | 1:00 |
+| What the Comments queue is | MKT-048 | 0:05 |
+| Why: no comment is missed | MKT-048 | 0:14 |
+| Who: the community team | MKT-048 | 0:22 |
+| Tabs and cards as filters | MKT-048 | 0:26 |
+| The table | MKT-048 | 0:39 |
+| MCP: inbox tables, summary, comment | MKT-048 | 0:55 |
+| Working one comment | MKT-049 | 0:05 |
+| Why: answer in public, safely | MKT-049 | 0:13 |
+| Who: editors reply, managers delete | MKT-049 | 0:20 |
+| Assign, Suggest reply, reply | MKT-049 | 0:25 |
+| Done, Spam and delete | MKT-049 | 0:44 |
+| MCP: assign, status, suggest, reply, delete | MKT-049 | 0:57 |
+| What comment automation is | MKT-050 | 0:05 |
+| Why: scale without losing control | MKT-050 | 0:13 |
+| Who: managers | MKT-050 | 0:21 |
+| Switch, AI categories, delete categories | MKT-050 | 0:24 |
+| Approval, delete cap, last 7 days | MKT-050 | 0:38 |
+| MCP: read and update comment settings | MKT-050 | 0:52 |
+| What Followers is | MKT-051 | 0:05 |
+| Why: who can be messaged now | MKT-051 | 0:12 |
+| Who: managers | MKT-051 | 0:23 |
+| The account cards | MKT-051 | 0:26 |
+| Update list and Add file | MKT-051 | 0:42 |
+| MCP: accounts, read, import | MKT-051 | 1:03 |
+| What the followers table is | MKT-052 | 0:05 |
+| Why: reach rules in one place | MKT-052 | 0:10 |
+| Who: outreach to people who wrote | MKT-052 | 0:19 |
+| Filters and columns | MKT-052 | 0:24 |
+| Row actions and do-not-message | MKT-052 | 0:40 |
+| MCP: table, message, record, do-not-message | MKT-052 | 0:52 |
+| What a bulk message is | MKT-053 | 0:05 |
+| Why: a safe pace, no spam | MKT-053 | 0:10 |
+| Who: announcements | MKT-053 | 0:19 |
+| Pick people, see who is left out | MKT-053 | 0:23 |
+| {name}, tracked links and the queue | MKT-053 | 0:39 |
+| MCP: preview, queue, cancel | MKT-053 | 0:56 |
+| The paper trail and the limits | MKT-054 | 0:05 |
+| Why: prove what was sent | MKT-054 | 0:10 |
+| Who: managers | MKT-054 | 0:17 |
+| Message log and List updates | MKT-054 | 0:19 |
+| Settings | MKT-054 | 0:42 |
+| MCP: logs and settings | MKT-054 | 1:00 |
+| What DM Automation is | MKT-055 | 0:05 |
+| Why: answer around the clock, inside limits | MKT-055 | 0:14 |
+| Who: managers edit, others read | MKT-055 | 0:32 |
+| The switches | MKT-055 | 0:36 |
+| Wait and the 24-hour caps | MKT-055 | 0:59 |
+| MCP: read and update DM automation | MKT-055 | 1:16 |
+| The AI's personality and boundaries | MKT-056 | 0:05 |
+| Why: on brand, public facts only | MKT-056 | 0:15 |
+| Who: managers | MKT-056 | 0:22 |
+| Hours, tone, basis, language, knowledge | MKT-056 | 0:24 |
+| Hand-over, follow-up and chat care | MKT-056 | 0:49 |
+| MCP: the same pair of tools | MKT-056 | 1:10 |
+| What Reel Studio is | MKT-057 | 0:05 |
+| Why: reels without another app | MKT-057 | 0:15 |
+| Who: the content team | MKT-057 | 0:25 |
+| The three steps | MKT-057 | 0:28 |
+| The reels table | MKT-057 | 0:43 |
+| New reel, edit and delete | MKT-057 | 0:55 |
+| MCP: marketing_create_reel_project | MKT-057 | 1:07 |
+| What it is | MKT-058 | 0:05 |
+| Why it matters | MKT-058 | 0:15 |
+| Who uses it | MKT-058 | 0:24 |
+| What you can do 1 | MKT-058 | 0:28 |
+| What you can do 2 | MKT-058 | 0:37 |
+| What you can do 3 | MKT-058 | 0:51 |
+| MCP: marketing_send_reel_message | MKT-058 | 1:04 |
+| What it is | MKT-059 | 0:05 |
+| Why it matters | MKT-059 | 0:15 |
+| Who uses it | MKT-059 | 0:20 |
+| What you can do 1 | MKT-059 | 0:24 |
+| What you can do 2 | MKT-059 | 0:39 |
+| MCP: marketing_generate_reel_ideas | MKT-059 | 0:55 |
+| What it is | MKT-060 | 0:05 |
+| Why it matters | MKT-060 | 0:11 |
+| Who uses it | MKT-060 | 0:20 |
+| What you can do 1 | MKT-060 | 0:23 |
+| What you can do 2 | MKT-060 | 0:34 |
+| MCP: marketing_generate_reel_voiceover | MKT-060 | 0:44 |
+| What it is | MKT-061 | 0:05 |
+| Why it matters | MKT-061 | 0:14 |
+| Who uses it | MKT-061 | 0:19 |
+| What you can do 1 | MKT-061 | 0:22 |
+| What you can do 2 | MKT-061 | 0:32 |
+| What you can do 3 | MKT-061 | 0:43 |
+| MCP: marketing_reel_project | MKT-061 | 0:55 |
+| What it is | MKT-062 | 0:05 |
+| Why it matters | MKT-062 | 0:09 |
+| Who uses it | MKT-062 | 0:16 |
+| What you can do 1 | MKT-062 | 0:19 |
+| What you can do 2 | MKT-062 | 0:30 |
+| What you can do 3 | MKT-062 | 0:41 |
+| MCP: marketing_save_reel_spec | MKT-062 | 0:49 |
+| What it is | MKT-063 | 0:05 |
+| Why it matters | MKT-063 | 0:10 |
+| Who uses it | MKT-063 | 0:16 |
+| What you can do 1 | MKT-063 | 0:19 |
+| What you can do 2 | MKT-063 | 0:32 |
+| What you can do 3 | MKT-063 | 0:43 |
+| MCP: marketing_reel_media_search | MKT-063 | 0:58 |
+| What it is | MKT-064 | 0:05 |
+| Why it matters | MKT-064 | 0:11 |
+| Who uses it | MKT-064 | 0:19 |
+| What you can do 1 | MKT-064 | 0:22 |
+| What you can do 2 | MKT-064 | 0:37 |
+| What you can do 3 | MKT-064 | 0:46 |
+| MCP: marketing_validate_reel | MKT-064 | 0:53 |
+| What it is | MKT-065 | 0:05 |
+| Why it matters | MKT-065 | 0:09 |
+| Who uses it | MKT-065 | 0:17 |
+| What you can do 1 | MKT-065 | 0:20 |
+| What you can do 2 | MKT-065 | 0:35 |
+| What you can do 3 | MKT-065 | 0:48 |
+| MCP: marketing_request_reel_export | MKT-065 | 0:56 |
+| What Video Generation is | MKT-066 | 0:05 |
+| Why: no cloud video bill | MKT-066 | 0:13 |
+| Who: marketers with an NVIDIA computer | MKT-066 | 0:21 |
+| The four steps | MKT-066 | 0:27 |
+| The computer card and the lock | MKT-066 | 0:41 |
+| New video and the table | MKT-066 | 0:52 |
+| MCP: marketing_video_gen_setup | MKT-066 | 1:07 |
+| What the computer card is | MKT-067 | 0:05 |
+| Why: clips render locally | MKT-067 | 0:13 |
+| Who: one-time setup | MKT-067 | 0:21 |
+| Read the status | MKT-067 | 0:24 |
+| Set up your computer | MKT-067 | 0:40 |
+| Remove this computer | MKT-067 | 0:55 |
+| MCP: marketing_video_gen_setup | MKT-067 | 1:06 |
+| What the models list is | MKT-068 | 0:05 |
+| Why: the right model for your memory | MKT-068 | 0:13 |
+| Who: on the first run | MKT-068 | 0:23 |
+| Recommended and installed | MKT-068 | 0:27 |
+| Licence and download | MKT-068 | 0:44 |
+| Switched off by a manager | MKT-068 | 1:00 |
+| MCP: marketing_video_gen_setup | MKT-068 | 1:13 |
+| What Deep Think is | MKT-069 | 0:05 |
+| Why it matters | MKT-069 | 0:14 |
+| Who uses it | MKT-069 | 0:21 |
+| What you can do | MKT-069 | 0:24 |
+| On this account | MKT-069 | 0:37 |
+| MCP: marketing_plan_video_gen | MKT-069 | 0:46 |
+| What Clips is | MKT-070 | 0:05 |
+| Why it matters | MKT-070 | 0:10 |
+| Who uses it | MKT-070 | 0:19 |
+| What you can do | MKT-070 | 0:22 |
+| On this account | MKT-070 | 0:37 |
+| MCP: marketing_video_gen_estimate | MKT-070 | 0:47 |
+| What Final video is | MKT-071 | 0:05 |
+| Why it matters | MKT-071 | 0:12 |
+| Who uses it | MKT-071 | 0:18 |
+| What you can do | MKT-071 | 0:21 |
+| On this account | MKT-071 | 0:31 |
+| MCP: marketing_build_video_gen_reel | MKT-071 | 0:42 |
+| What A share page is | MKT-072 | 0:05 |
+| Why it matters | MKT-072 | 0:11 |
+| Who uses it | MKT-072 | 0:17 |
+| What you can do | MKT-072 | 0:20 |
+| On this account | MKT-072 | 0:32 |
+| MCP: marketing_video_gen_shares | MKT-072 | 0:44 |
+| What Banners is | MKT-073 | 0:05 |
+| Why: consistent artwork, fast | MKT-073 | 0:13 |
+| Who: whoever promotes pods | MKT-073 | 0:20 |
+| The banners table | MKT-073 | 0:23 |
+| New banner: pod, size and look | MKT-073 | 0:33 |
+| Your images | MKT-073 | 1:01 |
+| A banner's page | MKT-073 | 3:15 |
+| MCP: marketing_create_pod_banner | MKT-073 | 3:30 |
+| What the Media Library is | MKT-074 | 0:05 |
+| Why: approved assets in one place | MKT-074 | 0:15 |
+| Who: designers and editors | MKT-074 | 0:22 |
+| Tabs by kind | MKT-074 | 0:26 |
+| The files table | MKT-074 | 0:41 |
+| Add a file | MKT-074 | 0:56 |
+| MCP: marketing_add_media_asset | MKT-074 | 1:14 |
+| What folders and stores are | MKT-075 | 0:05 |
+| Why: files live in different stores | MKT-075 | 0:14 |
+| Who: admins | MKT-075 | 0:24 |
+| The Kept on filter | MKT-075 | 0:27 |
+| New folder | MKT-075 | 0:37 |
+| Move and delete | MKT-075 | 0:58 |
+| MCP: marketing_create_media_folder | MKT-075 | 1:08 |
+| What Google Drive is here | MKT-076 | 0:05 |
+| Why: footage already lives there | MKT-076 | 0:14 |
+| Who: managers and editors | MKT-076 | 0:22 |
+| Read as the service account | MKT-076 | 0:26 |
+| Look in, search and kinds | MKT-076 | 0:39 |
+| The files table | MKT-076 | 0:52 |
+| MCP: marketing_google_drive_search | MKT-076 | 1:07 |
+| What Insights and Diagnostics are | MKT-078 | 0:05 |
+| Why: find waste and breakage | MKT-078 | 0:10 |
+| Who: managers | MKT-078 | 0:18 |
+| Storage and What is in Drive | MKT-078 | 0:21 |
+| Diagnostics | MKT-078 | 0:37 |
+| MCP: marketing_google_drive_duplicates | MKT-078 | 0:58 |

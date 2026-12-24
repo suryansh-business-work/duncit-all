@@ -1,0 +1,164 @@
+{
+  "id": "CRM-053",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "Calling and communication"
+  },
+  "order": 8,
+  "language": "en",
+  "summary": "Get a quick AI brief on one lead before you call.",
+  "covers": [
+    {
+      "topic": "The Ask AI drawer",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "What the assistant knows",
+      "start": 24.1,
+      "time": "0:24",
+      "seg": "s04"
+    },
+    {
+      "topic": "Ask a question",
+      "start": 35.2,
+      "time": "0:35",
+      "seg": "s05"
+    },
+    {
+      "topic": "Voice typing and a new conversation",
+      "start": 59,
+      "time": "0:59",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: ask about a lead",
+      "start": 71.6,
+      "time": "1:11",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 95.13,
+  "title": "Ask AI about a lead: chat with context",
+  "description": "The Ask AI drawer on a lead: what the assistant knows (the lead data it reads), asking a question by typing or voice, the answer, and starting a new conversation.",
+  "labels": [
+    "CRM",
+    "Ask AI",
+    "lead assistant",
+    "context",
+    "voice typing",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.14,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 20.01,
+      "time": "0:20",
+      "title": "Who uses it"
+    },
+    {
+      "start": 23.79,
+      "time": "0:23",
+      "title": "What you can do"
+    },
+    {
+      "start": 71.28,
+      "time": "1:11",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 88.14,
+      "time": "1:28",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_ask_crm_lead_ai",
+      "mode": "W"
+    },
+    {
+      "name": "crm_crm_lead_ai_thread",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "What should I say to this lead?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-053.en.1080p.mp4",
+    "CRM-053.en.720p.mp4",
+    "CRM-053.en.480p.mp4",
+    "CRM-053.en.360p.mp4",
+    "CRM-053.en.srt",
+    "CRM-053.en.vtt",
+    "CRM-053.en.transcript.txt",
+    "CRM-053.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-053.en.1080p.mp4",
+      "bytes": 16156901
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-053.en.720p.mp4",
+      "bytes": 7156028
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-053.en.480p.mp4",
+      "bytes": 3846830
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-053.en.360p.mp4",
+      "bytes": 2423082
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "One real question was asked on this lead (it adds to the lead AI conversation and uses a little AI budget)."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T22:25:06.497Z",
+  "playlist_dir": "E-calling-and-communication"
+}

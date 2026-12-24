@@ -1,0 +1,22 @@
+Super Admins panel: grant and revoke
+ADM-042 · EN
+
+[0:05] What it is
+At the top of the Roles page is the Super Admins panel. It is the short list of people who have every Duncit console open.
+
+[0:14] Why it exists
+Why? This is the highest power, so it is kept in plain view and every change is audited.
+
+[0:22] Who uses it
+Only the root super admin and other Super Admins use it.
+
+[0:27] What you can do
+Each chip is one Super Admin. The chip marked root is the first one, and it cannot be revoked. The warning reminds you never to share an admin account: each admin signs in with their own login.
+To grant, search for a person by name or email, and pick them. They get a welcome email. We only type in the box and clear it, so nobody is picked.
+To revoke, press the cross on a chip. It asks you to confirm, takes Super Admin away, keeps their other roles, and emails them.
+
+[1:05] Do it with MCP
+Do it with MCP. Ask who the Super Admins are right now. The assistant reads users users. To make someone a Super Admin it calls users grant admin access, and to take it away users revoke admin access. Both wait for your yes, and both send an email.
+
+[1:27] Outro
+Thanks for watching.

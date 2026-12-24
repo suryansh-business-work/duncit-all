@@ -1,0 +1,56 @@
+{
+  "id": "MKT-052",
+  "lang": "en",
+  "duration": 82.63,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 9.71,
+      "text": "Under the cards is the list itself, one row per follower."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 10.37,
+      "end": 19.15,
+      "text": "Why? Whether someone can be messaged is decided in one place, by the network's rules and by our own do-not-message list."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.8,
+      "end": 23.65,
+      "text": "It is used for outreach to people who already wrote to us."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 24.31,
+      "end": 39.48,
+      "text": "Pick a network with the chips, search a username or name, or switch on only who can be messaged now. The columns show the network, the account, whether they can be messaged, the status, where we know them from, and the dates."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 40.13,
+      "end": 52.07,
+      "text": "Each row has Message, Open chat and Open profile, and a do-not-message switch so automated and bulk messages skip that person for good. We do not message anyone here."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 52.74,
+      "end": 74.58,
+      "text": "With MCP, ask: list followers who can be messaged now. The assistant reads marketing_social_followers_table. marketing_send_social_follower_message asks you to confirm, marketing_record_social_follower_message records one sent elsewhere, and its bulk do-not-message tool takes up to two hundred at once."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 76.26,
+      "end": 81.73,
+      "text": "Next, Message several followers at once. Thanks for watching."
+    }
+  ]
+}

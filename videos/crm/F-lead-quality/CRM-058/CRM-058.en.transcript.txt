@@ -1,0 +1,22 @@
+Preview a score change
+CRM-058 · EN
+
+[0:05] What it is
+Under the three refresh buttons is Preview changes. It answers one question: what would a recheck change?
+
+[0:13] Why it exists
+You see the impact first, and only then decide to store it.
+
+[0:18] Who uses it
+Data owners testing a recheck or a model change.
+
+[0:23] What you can do
+Open it. The dialog shows the score now and after a recheck: 83 to 83, no change. When items would move, each one is listed with its status before and after.
+The first switch adds the Instagram, Google Maps and website checks. The second scores with the draft model instead of the published one, which helps before you publish a model change.
+The note at the bottom says it plainly: nothing has been saved. To apply it, use Recalculate or Reverify. Close the dialog.
+
+[1:01] Do it with MCP
+With MCP, ask: preview the score of this lead if recalculated. preview_lead_quality_recalculation gives the same dry run item by item, and crm_preview_crm_lead_quality can add the outside checks or the draft.
+
+[1:19] Outro
+Next, record evidence with a source link. Thanks for watching.

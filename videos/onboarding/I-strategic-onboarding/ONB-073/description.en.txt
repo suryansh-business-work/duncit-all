@@ -1,0 +1,17 @@
+Nearby settings: auto-refresh
+
+The Automatic update drawer shows when the nearby lists were last updated and when the next update runs, and it holds the switch, the number of days, the time and the radius for a new list.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:22 What it is used for
+0:24 What you can do
+0:54 Do it with MCP
+1:07 Outro
+
+MCP tools: onboarding_strategic_nearby_settings (read-only), onboarding_update_strategic_nearby_settings (writes)
+Sample prompt: "Show the nearby auto-refresh settings and set it to every 7 days."
+
+#Duncit #Onboarding #StrategicOnboarding #settings #autorefresh

@@ -1,0 +1,169 @@
+{
+  "id": "ADM-044",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "Roles and access"
+  },
+  "order": 4,
+  "language": "en",
+  "summary": "Every request waiting for an admin decision. You see the Pending, Approved, Denied and All views and the columns subject, kind, source portal and requested by. Approve and Deny are explained, never pressed.",
+  "covers": [
+    {
+      "topic": "The approvals inbox",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: one queue instead of mail",
+      "start": 13.8,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 21.1,
+      "time": "0:21",
+      "seg": "s03"
+    },
+    {
+      "topic": "Views and columns",
+      "start": 24.5,
+      "time": "0:24",
+      "seg": "s04"
+    },
+    {
+      "topic": "Review, approve or deny",
+      "start": 41.8,
+      "time": "0:41",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: users_approval_requests_table, users_approve_request, users_deny_request",
+      "start": 56.4,
+      "time": "0:56",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 80.57,
+  "title": "Approvals inbox: review and decide",
+  "description": "Every request waiting for an admin decision. You see the Pending, Approved, Denied and All views and the columns subject, kind, source portal and requested by. Approve and Deny are explained, never pressed.",
+  "labels": [
+    "Admin",
+    "approvals",
+    "inbox",
+    "requests"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.53,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 20.8,
+      "time": "0:20",
+      "title": "Who uses it"
+    },
+    {
+      "start": 24.23,
+      "time": "0:24",
+      "title": "What you can do"
+    },
+    {
+      "start": 56.13,
+      "time": "0:56",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 75.67,
+      "time": "1:15",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "users_approval_requests_table",
+      "mode": "R"
+    },
+    {
+      "name": "users_approve_request",
+      "mode": "W"
+    },
+    {
+      "name": "users_deny_request",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "List pending approvals older than 3 days, oldest first.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ADM-044.en.1080p.mp4",
+    "ADM-044.en.720p.mp4",
+    "ADM-044.en.480p.mp4",
+    "ADM-044.en.360p.mp4",
+    "ADM-044.en.srt",
+    "ADM-044.en.vtt",
+    "ADM-044.en.transcript.txt",
+    "ADM-044.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-044.en.1080p.mp4",
+      "bytes": 8998335
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-044.en.720p.mp4",
+      "bytes": 4304534
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-044.en.480p.mp4",
+      "bytes": 2502073
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-044.en.360p.mp4",
+      "bytes": 1641377
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T04:46:51.941Z",
+  "playlist_dir": "E-roles-and-access",
+  "needs_decision": "There are no approval requests on production right now, so every view shows its empty state. Approve and Deny act on real requests, so they are explained only."
+}

@@ -1,0 +1,70 @@
+{
+  "id": "CRM-062",
+  "lang": "en",
+  "duration": 111.64,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.76,
+      "text": "Leads, Settings, Lead Quality Score is where the scoring model is edited. There is one model per lead type: host, venue, community, creator and ecomm."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.42,
+      "end": 23.54,
+      "text": "Managers decide what a good lead means, and everyone is scored the same way."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.19,
+      "end": 27.39,
+      "text": "CRM managers who own lead quality."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.05,
+      "end": 41.72,
+      "text": "Pick Venue lead. The line at the top shows the published version and any draft being edited. Enabled criteria must add up to exactly 100%; the green bar confirms it."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.38,
+      "end": 54.61,
+      "text": "Each criterion has a name and a weightage. Enabled counts it in the score. Mandatory gate means the lead cannot qualify until at least one of its items is verified."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 55.27,
+      "end": 68.62,
+      "text": "Sub-criteria split the weightage into points, and must add up to it. Each can be a gate of its own and has an automatic check, or Verified by a person, plus guidance on what to check and where."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 69.27,
+      "end": 83.38,
+      "text": "At the end: the minimum qualifying score, here 61, or a switch to qualify on gates only. Then the classification bands: a lead takes the band with the highest start its score reaches."
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 84.04,
+      "end": 103.08,
+      "text": "With MCP, ask: show the venue lead scoring model and check that the draft is valid. get_lead_quality_settings reads the published model, crm_crm_lead_quality_settings adds the draft, and crm_validate_crm_lead_quality_config checks it without saving."
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 104.75,
+      "end": 110.74,
+      "text": "Next, draft, publish, discard and restore. Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+Video Generation: the list, guide and a new video
+MKT-066 · EN
+
+[0:05] What it is
+Video Generation plans a marketing video and renders its clips on your own graphics card, through ComfyUI.
+
+[0:13] Why it exists
+Why? Clips are rendered on the computer you pair, never in the cloud, so there is no cloud video bill.
+
+[0:21] Who uses it
+It is for marketers who have a computer with an NVIDIA graphics card.
+
+[0:26] What you can do
+The guide has four steps: pair the computer ComfyUI runs on; describe the video and let Deep Think plan the scenes; generate drafts, then final clips of the scenes you like; and edit, export and share.
+Below is the paired computer. Here it says Generating is locked: the bridge on that computer is not running, so start it again before you generate.
+New video asks for the idea, the audience, the platform, such as Reels, Shorts or LinkedIn, and the aspect. Your videos then appear in the table with their scenes and prompt score; none exist yet.
+
+[1:07] Do it with MCP
+With MCP, ask: can I generate a video now, and if not, why? The assistant reads marketing_video_gen_setup and the projects list. Creating a video is a write, and deleting one asks you to confirm.
+
+[1:24] Outro
+Next, Set up your computer: ComfyUI, Node 22, pairing code. Thanks for watching.

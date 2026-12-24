@@ -1,0 +1,22 @@
+Register a venue 1: details, photos, category, address
+PAR-024 · EN
+
+[0:05] What it is
+This is the venue registration form. A rail on the left shows five sections. Venue Details comes first.
+
+[0:14] Why it exists
+Why does it matter? These details become your public venue listing that hosts and members see.
+
+[0:22] Who uses it
+New venue owners, or an owner adding another venue.
+
+[0:27] What you can do
+Type the venue name and a description of up to two thousand characters. Upload a cover image, add gallery images and a video or YouTube link through the media picker.
+Pick the super category, category and sub category, and add more with Add category. Then the address: line one, country, state, city and locality. Open in Maps checks the pin.
+Save and continue saves this section and moves to Venue Documents. You can come back to any section from the rail. We stop here without saving.
+
+[1:05] Do it with MCP
+Ask: start a venue called Demo Cafe. The assistant reads venues venue registration config for the allowed categories, then uses venues submit venue step1, a write. It asks you for every missing field and never invents an address.
+
+[1:24] Outro
+Thanks for watching.

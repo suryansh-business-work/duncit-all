@@ -1,0 +1,17 @@
+Ask AI action cards
+
+When you ask the lead assistant to do something, it proposes it as a card (a new reminder, a change to a reminder, an email draft) with Create, Edit and Dismiss. Nothing runs until a person presses the button. Here a reminder card is proposed and dismissed.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:21 Who uses it
+0:25 What you can do
+1:22 Do it with MCP
+1:40 Outro
+
+MCP tools: crm_set_crm_lead_ai_action_status (writes), crm_clear_crm_lead_ai_thread (writes)
+Sample prompt: "Mark that proposed reminder as done."
+
+#Duncit #CRM #AskAI #actioncards #reminder #humanapproval #MCP

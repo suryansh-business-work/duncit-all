@@ -1,0 +1,22 @@
+क्वालिटी स्कोर टैब: रिंग, ब्रेकडाउन और गेट
+CRM-055 · HI
+
+[0:05] यह क्या है
+हर लीड को 100 में से एक quality score मिलता है, जो उसके lead type के published scoring model से निकलता है। उसे देखने के लिए Quality Score टैब खोलिए।
+
+[0:17] यह क्यों है
+मेहनत पहले मज़बूत लीड पर लगती है, और कमज़ोर लीड आसानी से दिखती हैं।
+
+[0:23] कौन इस्तेमाल करता है
+सेल्स स्टाफ़ जो लीड की रैंकिंग करते हैं, और डेटा owner जो डेटा सही रखते हैं।
+
+[0:29] आप क्या कर सकते हैं
+रिंग 83 दिखाती है, Excellent band में। Qualified का मतलब है कि यह हर gate और 61 का minimum score पार कर चुकी है। नीचे गिनती है: 15 item verified, 3 pending, कोई fail नहीं।
+Mandatory gates ज़रूरी जाँचें हैं, जैसे असली Instagram profile, verified contact और सही पता। कोई भी gate fail हो, तो स्कोर कितना भी हो, लीड qualify नहीं करती।
+टेबल में हर criterion है: उसके maximum points, इस लीड ने कितने कमाए, और status। किसी row को खोलकर हर item देखिए। Contact Verification ने 20 में से 16 कमाए, क्योंकि email अभी pending है।
+
+[1:15] MCP से कैसे करें
+MCP में पूछिए: यह लीड 83 क्यों आई, समझाओ। get_lead_quality_details वही टेबल, gates और हर item उसके सबूत के साथ देता है। crm_crm_lead_quality यह भी बताता है कि किस model version से स्कोर हुआ।
+
+[1:35] समापन
+अगले वीडियो में findings, history और potential score। धन्यवाद।

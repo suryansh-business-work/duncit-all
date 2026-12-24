@@ -1,0 +1,23 @@
+Leads Dashboard (2/2): types, owners, trend, WhatsApp
+CRM-070 · EN
+
+[0:05] What it is
+Below the tiles, the dashboard breaks leads down by type, stage, owner and time, and adds a WhatsApp leads widget.
+
+[0:14] Why it exists
+You compare owners and lead types fairly, on one page.
+
+[0:19] Who uses it
+Managers coaching the team in a weekly review.
+
+[0:23] What you can do
+Leads added over time has a bar per week, coloured by lead type. Leads by type shows the share of each type, WhatsApp leads included.
+Where leads stand counts leads in each stage. Next to it, the priority split and the quality score bands.
+Then lead sources, top cities and follow-ups, the age of open leads, how many have a phone, email, Instagram or website, and WhatsApp leads by stage, with how many have replied.
+Last, two tables. Leads by type shows leads, open, won, lost, conversion and average score per type. Leads by owner shows each person's leads, open, won and overdue.
+
+[1:11] Do it with MCP
+With MCP, ask which owner has the most overdue leads. crm_crm_leads_dashboard reads the same tables. It only reads.
+
+[1:24] Outro
+Next, the CRM Leads Funnel. Thanks for watching.

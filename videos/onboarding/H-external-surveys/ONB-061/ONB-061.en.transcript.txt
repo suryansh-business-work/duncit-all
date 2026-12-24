@@ -1,0 +1,21 @@
+Save draft and publish
+ONB-061 · EN
+
+[0:05] What it is
+The builder toolbar has a link back to External surveys, Preview, Save draft, and Save and publish.
+
+[0:13] Why it exists
+Publishing makes the survey public, so saving and publishing are separate actions.
+
+[0:19] What it is used for
+Survey authors.
+
+[0:21] What you can do
+Save draft keeps your work private. Nothing is public and no one can answer. I only hover over it here, because a new draft would be a real survey.
+Save and publish saves and makes the survey live in one step, and the status in the list turns to Published. I only hover over it, because a published survey is public.
+
+[0:46] Do it with MCP
+The assistant saves with onboarding update external survey and changes the status with onboarding set external survey status. No confirmation is asked, but the survey becomes public, so ask the assistant to check with you first.
+
+[1:03] Outro
+Thanks for watching.

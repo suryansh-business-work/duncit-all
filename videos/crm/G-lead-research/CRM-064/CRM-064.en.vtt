@@ -1,0 +1,75 @@
+WEBVTT
+
+1
+00:00:05.849 --> 00:00:10.087
+Lead Research holds researched candidates
+before they become leads.
+
+2
+00:00:10.749 --> 00:00:14.837
+Each one is already scored with the
+published Lead Quality model.
+
+3
+00:00:15.638 --> 00:00:20.088
+Only checked leads enter the CRM,
+never raw search results.
+
+4
+00:00:20.881 --> 00:00:25.369
+Sales ops, reviewing what the AI or a
+discovery found.
+
+5
+00:00:26.169 --> 00:00:30.474
+Each row is one candidate:
+name and Instagram, lead type,
+
+6
+00:00:30.494 --> 00:00:33.894
+score and qualification,
+city and contacts.
+
+7
+00:00:34.544 --> 00:00:39.987
+Duplicate shows matches already in the
+CRM, and Missing evidence counts what is
+
+8
+00:00:40.007 --> 00:00:41.244
+still unproven.
+
+9
+00:00:43.753 --> 00:00:49.145
+Search by name, city, area,
+Instagram, website or category,
+
+10
+00:00:49.165 --> 00:00:52.203
+and filter any column, here Qualification.
+
+11
+00:00:52.866 --> 00:00:55.928
+Filters show only what you need to review
+now.
+
+12
+00:00:56.724 --> 00:01:02.692
+With MCP, crm_crm_lead_candidates_table
+reads the same queue, with search,
+
+13
+00:01:02.712 --> 00:01:04.787
+filters and sorting by score.
+
+14
+00:01:05.462 --> 00:01:06.762
+It only reads.
+
+15
+00:01:08.564 --> 00:01:11.652
+Next, approving or rejecting candidates.
+
+16
+00:01:12.314 --> 00:01:13.752
+Thanks for watching.

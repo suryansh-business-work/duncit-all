@@ -1,0 +1,21 @@
+आपके venues और registration status
+PAR-023 · HI
+
+[0:05] यह क्या है
+Your Venues आपके हर venue registration की list है, हर एक की मौजूदा स्थिति के साथ।
+
+[0:12] यह क्यों है
+क्यों? Venue draft से submitted और फिर approved या rejected होता है। यहाँ आप हर कदम और अगला काम देखते हैं।
+
+[0:21] कौन इस्तेमाल करता है
+एक या कई venues वाले owners, और कोई भी जो rejected registration ठीक कर रहा है।
+
+[0:28] आप क्या कर सकते हैं
+हर row में venue, capacity, status, कब update हुआ और availability है। Status के filter से सिर्फ़ drafts, approved या rejected देखिए, और Columns से छुपे columns दिखाइए।
+Row actions से venue खुलता है: View उसे सिर्फ़ पढ़ने के लिए दिखाता है, Edit form खोलता है, और rejected venue पर admin के note के साथ Edit and resubmit मिलता है। Availability उसके slots खोलता है। Register Venue नया शुरू करता है।
+
+[0:59] MCP से कैसे करें
+पूछिए: मेरे कौन से venues rejected हैं, और क्यों? Assistant venues my venues table चलाता है, जो सिर्फ़ पढ़ता है, और status व admin का note लौटाता है।
+
+[1:13] समापन
+देखने के लिए धन्यवाद।

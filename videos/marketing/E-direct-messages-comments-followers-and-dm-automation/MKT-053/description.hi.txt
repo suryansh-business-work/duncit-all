@@ -1,0 +1,17 @@
+कई followers को एक साथ message
+
+कई followers को एक साथ message: लोगों पर tick करें, bar दिखाता है कितने चुने गए और कौन छूटा और क्यों, {name} variable और tracked links, और एक queue जो सुरक्षित रफ़्तार से भेजती है और cancel हो सकती है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:11 यह क्यों है
+0:20 कौन इस्तेमाल करता है
+0:25 आप क्या कर सकते हैं
+0:58 MCP से कैसे करें
+1:18 समापन
+
+MCP tools: marketing_social_follower_bulk_preview (सिर्फ़ पढ़ना), marketing_queue_social_follower_messages (बदलाव), marketing_cancel_social_follower_messages (बदलाव)
+सैंपल प्रॉम्प्ट: "Preview a message to everyone who can be reached; do not queue."
+
+#Duncit #Marketing #bulkmessage #followers #queue #outreach

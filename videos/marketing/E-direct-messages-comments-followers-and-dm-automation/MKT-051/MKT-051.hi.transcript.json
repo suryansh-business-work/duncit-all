@@ -1,0 +1,56 @@
+{
+  "id": "MKT-051",
+  "lang": "hi",
+  "duration": 98.25,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.09,
+      "text": "Followers दिखाता है कि हमारे हर account को कौन follow करता है, network के हिसाब से, और उन्हें भेजे गए messages।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.75,
+      "end": 25.51,
+      "text": "क्यों? Networks सिर्फ़ कुछ followers को, और सिर्फ़ कुछ समय पर message करने देते हैं। List बताती है कि अभी किसे message किया जा सकता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.17,
+      "end": 28.98,
+      "text": "Managers lists को अप-टू-डेट रखते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.63,
+      "end": 46.48,
+      "text": "हर account का एक card है: कितने follow करते हैं, कितने यहाँ listed हैं, कितनों को अभी message किया जा सकता है, और list आखिरी बार कब update हुई। Instagram पूरी list नहीं देता; सिर्फ़ उन लोगों के बारे में बताता है जिन्होंने आपको लिखा।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 47.13,
+      "end": 68.71,
+      "text": "Update list, जहाँ हो सके, network से फिर पूछता है। बाकी सबके लिए, Add file network की दी हुई followers file लेता है, जैसे Instagram की followers JSON, CSV या plain text, साथ में यह बताने का box कि इसमें हर follower है और एक how-to। हम यहाँ update या upload नहीं करते।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 69.36,
+      "end": 87.96,
+      "text": "MCP से पूछिए: अभी कितने followers को message कर सकते हैं? असिस्टेंट marketing_social_follower_accounts पढ़ता है। marketing_read_social_followers, जो X पर हर follower का पैसा लेता है, और marketing_import_social_followers हर एक confirm माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 89.63,
+      "end": 97.35,
+      "text": "अगले वीडियो में Followers table: एक को message, open chat, do-not-message। धन्यवाद।"
+    }
+  ]
+}

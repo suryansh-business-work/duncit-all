@@ -1,0 +1,17 @@
+रिस्पॉन्स ड्रॉअर
+
+Response drawer एक response दिखाता है: summary, CRM और user matches, tracking और जवाब।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:25 किस काम आता है
+0:28 आप क्या कर सकते हैं
+0:55 MCP से कैसे करें
+1:10 समापन
+
+MCP tools: onboarding_external_survey_response (सिर्फ़ पढ़ना), onboarding_delete_external_survey_response (बदलाव)
+सैंपल प्रॉम्प्ट: "Show response RESP-DEMO-1 and any matching CRM lead."
+
+#Duncit #Onboarding #externalsurveys #responses #drawer #CRMmatch

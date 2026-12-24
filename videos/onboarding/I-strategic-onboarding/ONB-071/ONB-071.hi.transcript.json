@@ -1,0 +1,56 @@
+{
+  "id": "ONB-071",
+  "lang": "hi",
+  "duration": 96.18,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 17.29,
+      "text": "Match का contact drawer उसका phone, उसका source, address, Instagram link और CRM status दिखाता है, CRM lead और directions खोलने वाले buttons के साथ।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 32.78,
+      "end": 38.32,
+      "text": "Contact details संवेदनशील हैं, इसलिए हर पढ़ना audit log में लिखा जाता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 38.97,
+      "end": 41.98,
+      "text": "सिर्फ़ staff, सही access के साथ।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 42.64,
+      "end": 61.62,
+      "text": "Phone दिखाता है कि वह कहाँ से आया, यहाँ एक CRM lead, source के link और Copy phone button के साथ। नीचे address, Instagram link और CRM status हैं। Open CRM lead उस lead पर ले जाता है, और Directions route को Google Maps में खोलता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 62.28,
+      "end": 76.79,
+      "text": "Call, WhatsApp और email CRM lead से जाते हैं, इसलिए हर message वहीं दर्ज होता है। और drawer बताता है कि contacts खोलना audit log में दर्ज होता है, इसलिए हर बार देखना ट्रेस हो सकता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 77.44,
+      "end": 89.92,
+      "text": "असिस्टेंट एक match को onboarding strategic nearby contact से पढ़ता है। यह सिर्फ़ पढ़ता है, और यह पढ़ना audit log में लिखा जाता है। उससे कहिए कि phone number न दे।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 91.58,
+      "end": 93.68,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

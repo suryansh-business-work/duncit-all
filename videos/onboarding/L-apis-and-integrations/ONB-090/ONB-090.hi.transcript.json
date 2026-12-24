@@ -1,0 +1,56 @@
+{
+  "id": "ONB-090",
+  "lang": "hi",
+  "duration": 97.24,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.14,
+      "text": "Integrations tab में built-in channels की list है, यानी Email, Duncit MCP, OpenWA और website, और उनके नीचे partner API clients।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.8,
+      "end": 23.9,
+      "text": "किसी channel को बंद करने से उस पर मौजूद applicants तुरंत रुक जाते हैं, इसलिए इस पर कड़ा नियंत्रण है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.56,
+      "end": 26.34,
+      "text": "Onboarding managers।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27,
+      "end": 39.47,
+      "text": "हर built-in channel की on और off switch है, और वह अपना last success और last failure दिखाता है। किसी को बंद करना confirm माँगता है। मैं सिर्फ़ switches पढ़ता हूँ।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 40.13,
+      "end": 68.65,
+      "text": "नीचे Partner API clients हर partner को उसकी key के साथ list करता है। Add API client फ़ॉर्म खोलता है: partner का नाम, scopes जो वह इस्तेमाल कर सकता है, और requests per minute। Key बनते समय सिर्फ़ एक बार दिखती है, इसलिए यहाँ कभी record नहीं होती। Key rotate की जा सकती है और client revoke किया जा सकता है, हर एक confirm के बाद। मैं फ़ॉर्म cancel करता हूँ।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 69.3,
+      "end": 90.96,
+      "text": "असिस्टेंट channels और clients को onboarding onboarding integrations से पढ़ता है। Channel बदलना onboarding update onboarding integration से, और client revoke करना onboarding revoke onboarding api client से, दोनों आपकी हाँ माँगते हैं। Key बनाने या rotate करने का tool नहीं है, क्योंकि key सिर्फ़ एक बार दिखती है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 92.64,
+      "end": 94.74,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

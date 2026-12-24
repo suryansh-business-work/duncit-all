@@ -1,0 +1,79 @@
+1
+00:00:05,845 --> 00:00:10,113
+The matches table lists the nearby records
+with their type, distance,
+
+2
+00:00:10,133 --> 00:00:15,820
+CRM status, who is working on them,
+contact, category and two scores.
+
+3
+00:00:16,470 --> 00:00:20,408
+Tick rows to measure routes or to save
+them as a shortlist.
+
+4
+00:00:26,141 --> 00:00:30,054
+Staff keep the best candidates for follow
+up in one place.
+
+5
+00:00:30,849 --> 00:00:32,512
+Onboarding managers.
+
+6
+00:00:33,305 --> 00:00:38,535
+Each row shows the live CRM status and
+whether somebody is already working on
+
+7
+00:00:38,555 --> 00:00:39,455
+that lead.
+
+8
+00:00:39,980 --> 00:00:45,173
+The two scores are fixed rule points,
+never an AI guess, and every score can be
+
+9
+00:00:45,193 --> 00:00:47,055
+explained from the match panel.
+
+10
+00:00:47,857 --> 00:00:52,170
+Tick rows, and two buttons appear:
+Measure routes and Shortlist.
+
+11
+00:00:52,832 --> 00:00:57,457
+Shortlist saves the ticked partners as one
+list, up to two hundred.
+
+12
+00:00:58,132 --> 00:01:01,170
+The Shortlists drawer lists the saved
+ones.
+
+13
+00:01:01,832 --> 00:01:05,757
+I tick two rows, point at Shortlist,
+and save nothing.
+
+14
+00:01:18,632 --> 00:01:23,450
+The assistant reads the matches and their
+rule scores, then saves the top three with
+
+15
+00:01:23,470 --> 00:01:26,745
+strategic save shortlist,
+with a saved reason.
+
+16
+00:01:27,407 --> 00:01:28,982
+It never adds a lead.
+
+17
+00:01:30,760 --> 00:01:32,198
+Thanks for watching.

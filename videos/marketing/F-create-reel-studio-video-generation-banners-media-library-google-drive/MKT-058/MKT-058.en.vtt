@@ -1,0 +1,103 @@
+WEBVTT
+
+1
+00:00:05.852 --> 00:00:08.452
+The Chat tab is an AI editor.
+
+2
+00:00:09.115 --> 00:00:13.370
+You say what to change,
+and the reel updates as soon as the editor
+
+3
+00:00:13.390 --> 00:00:14.290
+replies.
+
+4
+00:00:15.079 --> 00:00:15.979
+Why?
+
+5
+00:00:16.454 --> 00:00:20.747
+You edit by words: make the opening
+punchier, swap the music,
+
+6
+00:00:20.767 --> 00:00:24.054
+shorten scene three, without touching the
+timeline.
+
+7
+00:00:24.858 --> 00:00:27.845
+It is the quickest way to draft or fix a
+reel.
+
+8
+00:00:28.637 --> 00:00:31.950
+Type in Message the editor and press Enter
+to send.
+
+9
+00:00:32.637 --> 00:00:36.775
+Above it you pick the AI provider,
+the model and the effort.
+
+10
+00:00:37.576 --> 00:00:42.468
+Each change the editor applies is kept as
+a version, with Restore this version
+
+11
+00:00:42.488 --> 00:00:43.551
+beside it.
+
+12
+00:00:44.126 --> 00:00:48.781
+Here an earlier storyboard was applied,
+and one later request failed with a
+
+13
+00:00:48.801 --> 00:00:50.263
+message saying why.
+
+14
+00:00:51.055 --> 00:00:55.843
+The buttons under the box attach a picture
+and save a prompt you use often;
+
+15
+00:00:55.868 --> 00:00:59.168
+saved prompts also show in the AI Library.
+
+16
+00:00:59.830 --> 00:01:03.368
+The History button at the top lists every
+version too.
+
+17
+00:01:04.161 --> 00:01:08.099
+With MCP, say: make the first scene
+shorter.
+
+18
+00:01:08.761 --> 00:01:13.941
+marketing_send_reel_message runs on
+Duncit's AI key, so the assistant asks
+
+19
+00:01:13.961 --> 00:01:17.486
+first; or it writes the change itself with
+marketing_save_reel_spec.
+
+20
+00:01:19.336 --> 00:01:22.136
+Restoring a version asks you to confirm.
+
+21
+00:01:23.928 --> 00:01:29.416
+Next, Create with AI: brief,
+concepts, script, storyboard.
+
+22
+00:01:30.078 --> 00:01:31.516
+Thanks for watching.

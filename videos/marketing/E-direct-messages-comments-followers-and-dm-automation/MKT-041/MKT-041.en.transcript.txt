@@ -1,0 +1,21 @@
+Working a chat: thread and composer basics
+MKT-041 · EN
+
+[0:05] What it is
+Pick a chat and its conversation opens in the middle, with the details on the right.
+
+[0:12] Why it exists
+Why? You read and reply in the same place, with the person's history beside it.
+
+[0:19] Who uses it
+Support and sales staff reply from here.
+
+[0:23] What you can do
+Each message has a time and a three-dot menu: copy the text, or delete it where the network allows; Instagram does not, X does. Editing is shown as not supported. Shared posts show as attachments.
+At the bottom, the window state. Meta lets a business reply only for twenty-four hours after the person's last message, or seven days for a human agent reply when that is switched on. This chat is closed, so it says when the person last wrote. When open, the composer has a character limit and emoji, and Enter sends.
+
+[1:03] Do it with MCP
+With MCP, ask: summarise this chat and draft a reply, do not send. The assistant reads marketing_social_conversation. marketing_send_social_chat_message and marketing_delete_social_message, for X only, each ask you to confirm.
+
+[1:23] Outro
+Next, Composer extras: files, location, AI suggest reply and fill-in-the-blanks. Thanks for watching.

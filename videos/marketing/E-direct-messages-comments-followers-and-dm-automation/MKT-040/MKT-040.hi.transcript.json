@@ -1,0 +1,56 @@
+{
+  "id": "MKT-040",
+  "lang": "hi",
+  "duration": 96.76,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.2,
+      "text": "हर network का अपना inbox है। बाईं ओर chat list है, सबसे नई पहले।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 12.86,
+      "end": 24.28,
+      "text": "क्यों? सही chat जल्दी ढूँढने के लिए। हर row पर एक chat score है, जैसे Hot lead या Spam, और lead tag जब chat किसी lead से जुड़ी हो।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.93,
+      "end": 29.35,
+      "text": "Messages का जवाब देने वाला हर व्यक्ति रोज़ यहीं से काम करता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.01,
+      "end": 41.47,
+      "text": "व्यक्ति या message से search करें। Tabs में All chats, Unread, आपको दिए गए chats Mine में, और Flagged chats जिन्हें AI या hand-over ने इंसान को भेजा।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.72,
+      "end": 64.56,
+      "text": "New message किसी account से किसी को लिखता है। Meta सिर्फ़ उन्हीं को message करने देता है जिन्होंने पहले लिखा हो, messaging window के अंदर, इसलिए To में उनकी ID या username आता है। Sidebar के three-dot menu में Show unread और Mark all as read हैं। हम dialog बिना भेजे बंद करते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 65.21,
+      "end": 88.27,
+      "text": "MCP से पूछिए: मेरी unread Instagram chats दिखाओ, सबसे नई पहले। असिस्टेंट marketing_social_conversations_table और marketing_social_dm_summary पढ़ता है। marketing_mark_social_conversations_read उन्हें read करता है, और marketing_send_new_social_message असली व्यक्ति तक पहुँचता है, इसलिए यह confirm माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 89.93,
+      "end": 95.86,
+      "text": "अगले वीडियो में Chat पर काम: thread और composer basics। धन्यवाद।"
+    }
+  ]
+}

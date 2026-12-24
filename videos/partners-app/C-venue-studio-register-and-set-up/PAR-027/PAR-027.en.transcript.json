@@ -1,0 +1,56 @@
+{
+  "id": "PAR-027",
+  "lang": "en",
+  "duration": 75,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 11.97,
+      "text": "Review and Submit is the last section. It shows a summary of everything you entered."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 12.63,
+      "end": 20.02,
+      "text": "Why? One check before one submit. Submitting sends the venue to Duncit for review."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.68,
+      "end": 24.71,
+      "text": "Owners finishing a new venue, or fixing a rejected one."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.37,
+      "end": 35.97,
+      "text": "Read the summary, fix any section from the rail, then press Submit for review. The status chip changes to submitted and a banner says it is under review."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 36.63,
+      "end": 50.44,
+      "text": "Back on Your Venues, the status shows approved or rejected. A rejected venue shows the admin's note and Edit and resubmit. An approved venue can still edit a safe subset of its details."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 57.37,
+      "end": 68.72,
+      "text": "Ask: submit my draft venue for review. The assistant reads it with venues my venue, then uses venues submit venue final, a write that needs a reason."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 70.4,
+      "end": 71.97,
+      "text": "Thanks for watching."
+    }
+  ]
+}

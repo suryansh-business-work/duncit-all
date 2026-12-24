@@ -1,0 +1,116 @@
+WEBVTT
+
+1
+00:00:05.846 --> 00:00:09.033
+The call window rings a lead from inside
+the CRM.
+
+2
+00:00:09.421 --> 00:00:14.289
+Duncit dials through the carrier your team
+has set up, and you talk from this browser
+
+3
+00:00:14.308 --> 00:00:15.859
+or from your own phone.
+
+4
+00:00:16.657 --> 00:00:21.225
+Every call made here is logged on the lead
+by itself, with its status,
+
+5
+00:00:21.245 --> 00:00:23.282
+length, cost and recording.
+
+6
+00:00:24.072 --> 00:00:29.022
+Sales and onboarding staff who call
+venues, hosts and creators every day.
+
+7
+00:00:29.795 --> 00:00:31.620
+Click Call in the lead header.
+
+8
+00:00:32.295 --> 00:00:34.683
+A small window opens at the side.
+
+9
+00:00:35.345 --> 00:00:39.583
+It names the carrier, here Vobiz,
+and says Ready to call.
+
+10
+00:00:53.732 --> 00:00:56.082
+Talk from decides where you speak.
+
+11
+00:00:56.757 --> 00:00:59.970
+This browser uses your headset and
+microphone.
+
+12
+00:01:00.632 --> 00:01:04.507
+My phone rings your own phone first,
+then connects the lead.
+
+13
+00:01:05.182 --> 00:01:09.637
+Below are the microphone and speaker
+pickers, the number the lead will see,
+
+14
+00:01:09.657 --> 00:01:11.320
+and the number being called.
+
+15
+00:01:12.121 --> 00:01:16.801
+The Recorded and Live transcript chips
+tell you what is kept, and the lead hears
+
+16
+00:01:16.821 --> 00:01:18.559
+a recording notice first.
+
+17
+00:01:19.221 --> 00:01:23.896
+Start Call places a real call,
+so here we only point at it.
+
+18
+00:01:24.496 --> 00:01:28.751
+If no carrier is set up,
+the window shows a notice instead of this
+
+19
+00:01:28.771 --> 00:01:29.671
+button.
+
+20
+00:01:30.265 --> 00:01:34.515
+With MCP, ask: call the owner of this
+venue lead.
+
+21
+00:01:35.178 --> 00:01:40.945
+crm_crm_call_setup reads the carrier,
+then crm_call_venue_lead_contact or
+
+22
+00:01:40.965 --> 00:01:44.540
+crm_start_crm_portal_call places the call.
+
+23
+00:01:45.215 --> 00:01:48.503
+Both call tools ask for your yes before
+they dial.
+
+24
+00:01:50.316 --> 00:01:53.491
+Next, what happens during and after a
+call.
+
+25
+00:01:54.166 --> 00:01:55.604
+Thanks for watching.

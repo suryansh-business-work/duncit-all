@@ -1,0 +1,165 @@
+{
+  "id": "ADM-045",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "Roles and access"
+  },
+  "order": 5,
+  "language": "en",
+  "summary": "A table of every registered portal, website and app, with a switch for the Chat with a coworker button and one for the Apps drawer. You see the table and its switches. No switch is flipped.",
+  "covers": [
+    {
+      "topic": "Portal App Settings",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: one place for header buttons",
+      "start": 15.5,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 23.1,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Portals, keys and types",
+      "start": 25.8,
+      "time": "0:25",
+      "seg": "s04"
+    },
+    {
+      "topic": "Chat and App switches",
+      "start": 37.8,
+      "time": "0:37",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: platform_portal_modes_table, platform_set_portal_app_features",
+      "start": 56.5,
+      "time": "0:56",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 81.27,
+  "title": "Portal App Setting: chat and Apps buttons per portal",
+  "description": "A table of every registered portal, website and app, with a switch for the Chat with a coworker button and one for the Apps drawer. You see the table and its switches. No switch is flipped.",
+  "labels": [
+    "Admin",
+    "portal app settings",
+    "chat",
+    "apps drawer"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.23,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 22.81,
+      "time": "0:22",
+      "title": "Who uses it"
+    },
+    {
+      "start": 25.46,
+      "time": "0:25",
+      "title": "What you can do"
+    },
+    {
+      "start": 56.23,
+      "time": "0:56",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 76.38,
+      "time": "1:16",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "platform_portal_modes_table",
+      "mode": "R"
+    },
+    {
+      "name": "platform_set_portal_app_features",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Turn off the Apps button on the Marketing portal.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-045.en.1080p.mp4",
+    "ADM-045.en.720p.mp4",
+    "ADM-045.en.480p.mp4",
+    "ADM-045.en.360p.mp4",
+    "ADM-045.en.srt",
+    "ADM-045.en.vtt",
+    "ADM-045.en.transcript.txt",
+    "ADM-045.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-045.en.1080p.mp4",
+      "bytes": 9935605
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-045.en.720p.mp4",
+      "bytes": 4799245
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-045.en.480p.mp4",
+      "bytes": 2735845
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-045.en.360p.mp4",
+      "bytes": 1765952
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T04:52:51.922Z",
+  "playlist_dir": "E-roles-and-access",
+  "needs_decision": "Read only: no switch is pressed, because a switch changes the header of a console for everyone who uses it."
+}

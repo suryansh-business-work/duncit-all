@@ -1,0 +1,17 @@
+Amenities and security
+
+The Amenities and Security page: search, the Amenities, Facilities and Venue Security chips, adding your own, and Save.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:12 Why it exists
+0:22 Who uses it
+0:25 What you can do
+1:00 Do it with MCP
+1:12 Outro
+
+MCP tools: venues_update_venue_setup (writes)
+Sample prompt: "Add Wi-Fi and CCTV to my venue."
+
+#Duncit #PartnersApp #VenueStudio #amenities #security

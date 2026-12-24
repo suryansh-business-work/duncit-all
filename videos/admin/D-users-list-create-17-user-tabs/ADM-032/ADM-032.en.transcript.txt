@@ -1,0 +1,22 @@
+Account Health: score, adjust and history
+ADM-032 · EN
+
+[0:05] What it is
+Account Health is a score from 0 to 100, with a red, yellow or green band. The ring shows this person at 100.
+
+[0:15] Why it exists
+Why? It rewards good behaviour and limits repeat problems.
+
+[0:21] Who uses it
+Support and trust staff use it.
+
+[0:24] What you can do
+The line under the ring reads: base 100, admin adjustment, and the final score. The history below lists every past adjustment. Here there are none yet.
+Press Adjust to change the score. Choose Decrease or Increase, enter a size, and write a remark. The person sees the remark when they tap their meter, so keep it neutral. We stop here and cancel, so nothing is saved.
+After a real save, the adjustment appears in the history. You can edit it or delete it there, and deleting asks you to confirm.
+
+[1:04] Do it with MCP
+Do it with MCP. Ask to reduce a person account health by ten, with a remark, and to preview first. The assistant reads users user account health, shows the projected score, and waits for your yes. Only then does users adjust health run. Edit and delete adjustment work the same way.
+
+[1:27] Outro
+Thanks for watching.

@@ -1,0 +1,17 @@
+Media Library folders and stores (ImageKit, VPS, Drive)
+
+Media Library folders and stores: the Kept on filter (every store, ImageKit, the Duncit server), the folder bar, and New folder (name, library folder or Google Drive folder, where its files are kept).
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:24 Who uses it
+0:27 What you can do
+1:08 Do it with MCP
+1:25 Outro
+
+MCP tools: marketing_media_library_browse (read-only), marketing_create_media_folder (writes), marketing_move_media_assets (writes), marketing_delete_media_folder (writes), marketing_media_library_drive_status (read-only)
+Sample prompt: "Make a folder called Diwali 2026 and move our logos into it."
+
+#Duncit #Marketing #medialibrary #folders #imagekit #googledrive

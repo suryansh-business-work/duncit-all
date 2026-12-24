@@ -1,0 +1,21 @@
+Approvals इनबॉक्स: रिव्यू करें और फ़ैसला दें
+ADM-044 · HI
+
+[0:05] यह क्या है
+Approvals page हर उस request का inbox है जो अलग-अलग portals से आकर admin के फ़ैसले का इंतज़ार करती है।
+
+[0:13] यह क्यों है
+क्यों? Mail threads से एक queue आसान है, और हर फ़ैसला record में रहता है।
+
+[0:20] कौन इस्तेमाल करता है
+जो admins requests approve करते हैं वे इसे इस्तेमाल करते हैं।
+
+[0:25] आप क्या कर सकते हैं
+Pending, Approved, Denied और All के बीच बदलिए। Columns में subject, request का kind, वह portal जहाँ से आई, किसने माँगा, कब, और status दिखता है।
+Review करने के लिए pending row खोलिए। Approve request को पूरा करता है। Deny के लिए reason ज़रूरी है, जिसे माँगने वाला व्यक्ति पढ़ सकता है। अभी कुछ इंतज़ार में नहीं है, इसलिए table यही बताती है।
+
+[0:58] MCP से कैसे करें
+MCP से करें। तीन दिन से पुराने pending approvals माँगिए, सबसे पुराने पहले। असिस्टेंट users approval requests table पढ़ता है। फ़ैसले के लिए वह users approve request या users deny request इस्तेमाल करता है, और दोनों आपकी हाँ का इंतज़ार करते हैं।
+
+[1:19] समापन
+देखने के लिए धन्यवाद।

@@ -1,0 +1,21 @@
+Activate, deactivate, block and delete an account
+ADM-022 · EN
+
+[0:05] What it is
+The status buttons sit in the header of every user page: Deactivate, Block and Delete.
+
+[0:12] Why it exists
+Why? To stop a bad account fast, or to bring a good one back.
+
+[0:18] Who uses it
+Support and City Admins use them.
+
+[0:21] What you can do
+Deactivate switches an account off, and the button becomes Activate. Block suspends it, and the button becomes Unblock. Be careful: both work at once, when you press them, with no question asked. We only point at them.
+Delete is different. It asks first: this action permanently removes the account and cannot be undone. Only press Delete User on a throwaway account. Here we cancel.
+
+[0:53] Do it with MCP
+Do it with MCP. Ask the assistant to suspend a user and give the reason. It calls users update user, which asks for no confirmation by itself, so the assistant should ask you first. Deleting is separate: users delete user is destructive, and always waits for your yes.
+
+[1:16] Outro
+Thanks for watching.

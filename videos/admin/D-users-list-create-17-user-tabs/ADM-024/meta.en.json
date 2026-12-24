@@ -1,0 +1,171 @@
+{
+  "id": "ADM-024",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (list, create, 17 user tabs)"
+  },
+  "order": 7,
+  "language": "en",
+  "summary": "The roles a person holds and the dialog that changes them. You see the role chips, the Manage Roles dialog called Portal Access, one card for each portal with its role switches, the locked User role, the portal links, and the Cancel and Save buttons. The dialog is closed with Cancel.",
+  "covers": [
+    {
+      "topic": "The role chips and Manage Roles",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: roles decide the consoles",
+      "start": 15.7,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who changes roles",
+      "start": 21.1,
+      "time": "0:21",
+      "seg": "s03"
+    },
+    {
+      "topic": "Portal Access dialog: one card per portal",
+      "start": 26.6,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Locked User role, Cancel",
+      "start": 45.3,
+      "time": "0:45",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: users_roles, users_add_user_role, users_remove_user_role",
+      "start": 61.7,
+      "time": "1:01",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 85.47,
+  "title": "Access tab: Manage Roles across 38 portals",
+  "description": "The roles a person holds and the dialog that changes them. You see the role chips, the Manage Roles dialog called Portal Access, one card for each portal with its role switches, the locked User role, the portal links, and the Cancel and Save buttons. The dialog is closed with Cancel.",
+  "labels": [
+    "Admin",
+    "user details",
+    "access",
+    "roles",
+    "manage roles",
+    "portals"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.41,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 20.84,
+      "time": "0:20",
+      "title": "Who uses it"
+    },
+    {
+      "start": 26.3,
+      "time": "0:26",
+      "title": "What you can do"
+    },
+    {
+      "start": 61.43,
+      "time": "1:01",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 80.58,
+      "time": "1:20",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "users_roles",
+      "mode": "R"
+    },
+    {
+      "name": "users_add_user_role",
+      "mode": "W"
+    },
+    {
+      "name": "users_remove_user_role",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Add the CRM_MANAGER role to Asha and keep her other roles.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ADM-024.en.1080p.mp4",
+    "ADM-024.en.720p.mp4",
+    "ADM-024.en.480p.mp4",
+    "ADM-024.en.360p.mp4",
+    "ADM-024.en.srt",
+    "ADM-024.en.vtt",
+    "ADM-024.en.transcript.txt",
+    "ADM-024.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-024.en.1080p.mp4",
+      "bytes": 11428784
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-024.en.720p.mp4",
+      "bytes": 5332170
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-024.en.480p.mp4",
+      "bytes": 2879619
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-024.en.360p.mp4",
+      "bytes": 1831330
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T23:38:01.614Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "No switch is flipped and Save is never pressed: giving or removing a role changes what a real person can open. Only a Super Admin may give a role beyond User."
+}

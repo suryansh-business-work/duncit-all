@@ -1,0 +1,17 @@
+Your profile and security: password, authenticator, devices
+
+Your own account page: photo, name, bio, language, and the Security tab with change password, authenticator app and sign out of all devices, plus the login activity and notification choices. Security buttons are pointed at, never pressed.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:24 Who uses it
+0:30 What you can do
+1:04 Do it with MCP
+1:25 Outro
+
+MCP tools: account_update_my_profile (writes)
+Sample prompt: "Update my profile bio to 'Platform admin, Lucknow'."
+
+#Duncit #Admin #profile #security #password #authenticator #loginactivity

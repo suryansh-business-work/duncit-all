@@ -1,0 +1,63 @@
+{
+  "id": "CRM-111",
+  "lang": "hi",
+  "duration": 126.09,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 21.57,
+      "text": "Email settings का तीसरा tab, Prompt Injection, वे instructions रखता है जिन्हें AI किसी CRM email को लिखते समय follow करता है। ये template editor में Seed MJML with AI और Create with AI के पीछे चलते हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 22.23,
+      "end": 38.6,
+      "text": "नियम एक बार लिख देने से हर AI email brand के हिसाब से रहता है: एक card, आपकी theme के colours, सिर्फ़ मंज़ूर images, और कोई अतिरिक्त header या footer नहीं। Communications और Marketing के अपने, अलग instructions हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 39.26,
+      "end": 44.39,
+      "text": "CRM managers, जो देखते हैं कि AI emails कैसे लिखे।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 45.05,
+      "end": 65.85,
+      "text": "Instructions for the AI मुख्य prompt है, आठ हज़ार characters तक, नीचे एक counter के साथ। यह AI को बताता है कि strict JSON लौटाए, छह सौ pixel का एक ही card रखे, सिर्फ़ template के मौजूदा colours और मंज़ूर brand images इस्तेमाल करे, और कभी logo, header या footer न जोड़े।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 66.5,
+      "end": 80.75,
+      "text": "Reset to default मानक instructions वापस ले आता है। Save prompt तब तक grey रहता है जब तक आप text नहीं बदलते। हम यहाँ दोनों नहीं दबाते, क्योंकि live prompt अभी default जैसा ही है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 81.4,
+      "end": 97.69,
+      "text": "Request format दूसरा box है। यह वह message है जो AI को हर request के साथ मिलता है, और चार placeholders हर बार भरे जाते हैं: manager का typed instruction, audience, brand images, और जो template edit हो रहा है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 99.82,
+      "end": 118.76,
+      "text": "MCP में पूछिए: email AI prompts दिखाओ। crm_crm_email_ai_prompts दोनों पढ़ता है। crm_update_crm_email_ai_prompt एक को बदलता है, और crm_reset_crm_email_ai_prompt आपकी पुष्टि के बाद default वापस रखता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 120.44,
+      "end": 125.19,
+      "text": "अगले वीडियो में: AI call prompts। धन्यवाद।"
+    }
+  ]
+}

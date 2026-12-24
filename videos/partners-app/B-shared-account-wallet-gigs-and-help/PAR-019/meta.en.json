@@ -1,0 +1,172 @@
+{
+  "id": "PAR-019",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "B",
+    "name": "Shared: account, wallet, gigs and help"
+  },
+  "order": 10,
+  "language": "en",
+  "summary": "Posting a gig: roles needed, title, details, event date, place, budget, openings and contact; then My gig posts, edit, close and reopen, and the interested freelancers list.",
+  "covers": [
+    {
+      "topic": "What the Post a gig form is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: freelancers come to you",
+      "start": 10.6,
+      "time": "0:10",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: event owners",
+      "start": 18.3,
+      "time": "0:18",
+      "seg": "s03"
+    },
+    {
+      "topic": "Fill in the gig form",
+      "start": 23.1,
+      "time": "0:23",
+      "seg": "s04"
+    },
+    {
+      "topic": "My gig posts: edit, close, reopen, interested",
+      "start": 38.3,
+      "time": "0:38",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: gig_jobs_create_gig_job, gig_jobs_set_gig_job_status, gig_jobs_gig_job_interests",
+      "start": 95.2,
+      "time": "1:35",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 122.67,
+  "title": "Gig Jobs: post and manage your gigs",
+  "description": "Posting a gig: roles needed, title, details, event date, place, budget, openings and contact; then My gig posts, edit, close and reopen, and the interested freelancers list.",
+  "labels": [
+    "Partners App",
+    "gig jobs",
+    "post a gig",
+    "hiring"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 10.35,
+      "time": "0:10",
+      "title": "Why it exists"
+    },
+    {
+      "start": 17.97,
+      "time": "0:17",
+      "title": "Who uses it"
+    },
+    {
+      "start": 22.81,
+      "time": "0:22",
+      "title": "What you can do"
+    },
+    {
+      "start": 94.93,
+      "time": "1:34",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 117.78,
+      "time": "1:57",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "gig_jobs_create_gig_job",
+      "mode": "W"
+    },
+    {
+      "name": "gig_jobs_set_gig_job_status",
+      "mode": "W"
+    },
+    {
+      "name": "gig_jobs_gig_job_interests",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Post a decorator gig for 12 January in Lucknow.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-019.en.1080p.mp4",
+    "PAR-019.en.720p.mp4",
+    "PAR-019.en.480p.mp4",
+    "PAR-019.en.360p.mp4",
+    "PAR-019.en.srt",
+    "PAR-019.en.vtt",
+    "PAR-019.en.transcript.txt",
+    "PAR-019.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-019.en.1080p.mp4",
+      "bytes": 11480828
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-019.en.720p.mp4",
+      "bytes": 5689219
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-019.en.480p.mp4",
+      "bytes": 3418879
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-019.en.360p.mp4",
+      "bytes": 2247448
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s05#4 click: not found: {\"text\":\"Need a photographer for my venue\",\"nth\":0,\"exact\":false}",
+      "s05#7 hover: not found: {\"text\":\"Edit gig\",\"nth\":0,\"exact\":false}",
+      "s05#8 hover: not found: {\"text\":\"Close gig\",\"nth\":0,\"exact\":false}",
+      "s05#9 zoom: not found: {\"text\":\"Interested freelancers\",\"exact\":false}"
+    ]
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T01:43:18.208Z",
+  "playlist_dir": "B-shared-account-wallet-gigs-and-help"
+}

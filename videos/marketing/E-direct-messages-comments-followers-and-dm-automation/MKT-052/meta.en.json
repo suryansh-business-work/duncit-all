@@ -1,0 +1,173 @@
+{
+  "id": "MKT-052",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  "order": 14,
+  "language": "en",
+  "summary": "The followers table: network filter, search, only who can be messaged now, the columns for reach, status, where they are known from and dates, and the row actions Message, Open chat, Open profile and Do-not-message.",
+  "covers": [
+    {
+      "topic": "What the followers table is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: reach rules in one place",
+      "start": 10.4,
+      "time": "0:10",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: outreach to people who wrote",
+      "start": 19.8,
+      "time": "0:19",
+      "seg": "s03"
+    },
+    {
+      "topic": "Filters and columns",
+      "start": 24.3,
+      "time": "0:24",
+      "seg": "s04"
+    },
+    {
+      "topic": "Row actions and do-not-message",
+      "start": 40.1,
+      "time": "0:40",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: table, message, record, do-not-message",
+      "start": 52.7,
+      "time": "0:52",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 82.63,
+  "title": "The followers table: message one, open chat, do-not-message",
+  "description": "The followers table: network filter, search, only who can be messaged now, the columns for reach, status, where they are known from and dates, and the row actions Message, Open chat, Open profile and Do-not-message.",
+  "labels": [
+    "Marketing",
+    "followers",
+    "outreach",
+    "do not message",
+    "table"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 10.07,
+      "time": "0:10",
+      "title": "Why it exists"
+    },
+    {
+      "start": 19.5,
+      "time": "0:19",
+      "title": "Who uses it"
+    },
+    {
+      "start": 24.01,
+      "time": "0:24",
+      "title": "What you can do"
+    },
+    {
+      "start": 52.44,
+      "time": "0:52",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 75.96,
+      "time": "1:15",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_followers_table",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_send_social_follower_message",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_record_social_follower_message",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_set_social_followers_do_not_message",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "List followers who can be messaged now.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-052.en.1080p.mp4",
+    "MKT-052.en.720p.mp4",
+    "MKT-052.en.480p.mp4",
+    "MKT-052.en.360p.mp4",
+    "MKT-052.en.srt",
+    "MKT-052.en.vtt",
+    "MKT-052.en.transcript.txt",
+    "MKT-052.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-052.en.1080p.mp4",
+      "bytes": 16547827
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-052.en.720p.mp4",
+      "bytes": 7219061
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-052.en.480p.mp4",
+      "bytes": 3857422
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-052.en.360p.mp4",
+      "bytes": 2401644
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T02:58:22.426Z",
+  "playlist_dir": "E-direct-messages-comments-followers-and-dm-automation"
+}

@@ -1,0 +1,77 @@
+1
+00:00:05,853 --> 00:00:10,065
+External Surveys lists the public surveys
+answered on duncit.com,
+
+2
+00:00:10,753 --> 00:00:13,503
+anonymously or with a confirmed email.
+
+3
+00:00:14,294 --> 00:00:19,749
+Public surveys collect leads and feedback,
+so each one must be published or closed on
+
+4
+00:00:19,769 --> 00:00:20,669
+purpose.
+
+5
+00:00:21,382 --> 00:00:23,495
+Onboarding and marketing staff.
+
+6
+00:00:24,295 --> 00:00:28,450
+The table shows the title,
+who it is for, how it is taken,
+
+7
+00:00:28,470 --> 00:00:33,050
+anonymous or signed in,
+the status Draft, Published or Closed,
+
+8
+00:00:33,070 --> 00:00:36,870
+the views, the number of questions and
+when it was updated.
+
+9
+00:00:37,520 --> 00:00:42,312
+The For column names the audience:
+Venues, Hosts, E-commerce brands,
+
+10
+00:00:42,332 --> 00:00:47,100
+Club admins, Freelancers,
+Creators, Communities, Members or
+
+11
+00:00:47,120 --> 00:00:48,020
+Everyone.
+
+12
+00:00:48,816 --> 00:00:53,454
+Each row has an actions menu,
+and New survey starts a fresh one.
+
+13
+00:00:54,247 --> 00:00:58,410
+Ask for the published external surveys
+with views and completions.
+
+14
+00:00:59,072 --> 00:01:03,739
+The assistant reads them with onboarding
+external surveys table and onboarding
+
+15
+00:01:03,759 --> 00:01:05,060
+external survey.
+
+16
+00:01:05,759 --> 00:01:07,209
+Both only read.
+
+17
+00:01:09,016 --> 00:01:10,454
+Thanks for watching.

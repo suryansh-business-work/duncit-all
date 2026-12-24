@@ -1,0 +1,179 @@
+{
+  "id": "MKT-064",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "क्रिएट: Reel Studio, वीडियो जनरेशन, बैनर, मीडिया लाइब्रेरी, Google Drive"
+  },
+  "order": 8,
+  "language": "hi",
+  "summary": "Reel Studio › reel के आसपास की checks: Validate (हर network के लिए pre-export checks: duration, aspect, sound, text, hook, watermark), post करने के बाद Analytics और Recommend the next reel, और Restore के साथ History।",
+  "covers": [
+    {
+      "topic": "यह क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों ज़रूरी है",
+      "start": 11.7,
+      "time": "0:11",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन इस्तेमाल करता है",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s03"
+    },
+    {
+      "topic": "आप क्या कर सकते हैं 1",
+      "start": 22.7,
+      "time": "0:22",
+      "seg": "s04"
+    },
+    {
+      "topic": "आप क्या कर सकते हैं 2",
+      "start": 38.2,
+      "time": "0:38",
+      "seg": "s05"
+    },
+    {
+      "topic": "आप क्या कर सकते हैं 3",
+      "start": 47.9,
+      "time": "0:47",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: marketing_validate_reel",
+      "start": 55.5,
+      "time": "0:55",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 79.23,
+  "title": "Networks के लिए Validate, Variants, Analytics और History",
+  "description": "Reel Studio › reel के आसपास की checks: Validate (हर network के लिए pre-export checks: duration, aspect, sound, text, hook, watermark), post करने के बाद Analytics और Recommend the next reel, और Restore के साथ History।",
+  "labels": [
+    "Marketing",
+    "reel studio",
+    "validate",
+    "analytics",
+    "history"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 11.38,
+      "time": "0:11",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 19.05,
+      "time": "0:19",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 22.45,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 55.21,
+      "time": "0:55",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 72.15,
+      "time": "1:12",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_validate_reel",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_generate_reel_variants",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_reel_analytics",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_restore_reel_version",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "Will this reel pass on Instagram and Facebook?",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-064.hi.1080p.mp4",
+    "MKT-064.hi.720p.mp4",
+    "MKT-064.hi.480p.mp4",
+    "MKT-064.hi.360p.mp4",
+    "MKT-064.hi.srt",
+    "MKT-064.hi.vtt",
+    "MKT-064.hi.transcript.txt",
+    "MKT-064.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-064.hi.1080p.mp4",
+      "bytes": 17894142
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-064.hi.720p.mp4",
+      "bytes": 7679742
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-064.hi.480p.mp4",
+      "bytes": 4020749
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-064.hi.360p.mp4",
+      "bytes": 2471139
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Run checks saves a new check result and Variants spends AI, so the video shows the last saved checks, Analytics and History without running them. Record on a test reel if a live run is wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T04:03:39.637Z",
+  "playlist_dir": "F-create-reel-studio-video-generation-banners-media-library-google-drive"
+}

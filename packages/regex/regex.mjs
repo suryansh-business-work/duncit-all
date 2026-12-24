@@ -674,6 +674,14 @@ export const CLOCK_TIME = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 export const isClockTime = (v) => CLOCK_TIME.test(v);
 
 /**
+ * A Slack channel to post to: its id (`C0123ABCD`) or its name with or without the `#` (`#sales-team`).
+ * Starts with a letter or digit, then letters, digits, `.`, `_` or `-`, 80 at most. One bounded class — linear.
+ */
+export const SLACK_CHANNEL = /^#?[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/;
+/** Slack-channel shape check. Trim before calling it. */
+export const isSlackChannel = (v) => SLACK_CHANNEL.test(v);
+
+/**
  * A Venue Smart table's name as staff call it and guests see it on the QR:
  * `T1`, `Patio 2`, `Bar-3`. Starts with a letter or digit, then letters,
  * digits, spaces, `-` or `_`. Trim first; the length cap (12) is checked

@@ -1,0 +1,17 @@
+Gig Jobs: browse करें और interest दिखाएँ
+
+Gig Jobs board: search, category और city filters, किसी gig का detail पेज, और freelancers कैसे interest दिखाते हैं और contact details देखते हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:25 कौन इस्तेमाल करता है
+0:37 आप क्या कर सकते हैं
+1:05 MCP से कैसे करें
+1:24 समापन
+
+MCP tools: gig_jobs_gig_jobs (सिर्फ़ पढ़ना), gig_jobs_gig_job (सिर्फ़ पढ़ना), gig_jobs_express_gig_interest (बदलाव)
+सैंपल प्रॉम्प्ट: "Find photographer gigs in my city."
+
+#Duncit #PartnersApp #gigjobs #freelancer #events

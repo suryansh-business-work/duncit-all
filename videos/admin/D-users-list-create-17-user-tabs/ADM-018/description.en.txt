@@ -1,0 +1,17 @@
+All Users: find anyone with the table
+
+The list of every account on Duncit. You see the search box, the User, Contact, Roles, Login Method, Status, Platforms and Last Activity columns, how a row opens the person, and the Download menu.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:22 Who uses it
+0:26 What you can do
+0:59 Do it with MCP
+1:16 Outro
+
+MCP tools: users_users_table (read-only)
+Sample prompt: "Find users named Priya in Lucknow who signed in with Google, newest first."
+
+#Duncit #Admin #AllUsers #table #search #users

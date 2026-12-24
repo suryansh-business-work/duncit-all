@@ -1,0 +1,17 @@
+डिस्कवरी जॉब शुरू करें
+
+Discover leads डायलॉग सिस्टम से Instagram और Google Maps पर नई लीड खोजने को कहता है: लीड टाइप, शहर और इलाक़ा, कैटेगरी, keywords, कितनी qualifying लीड चाहिए (1 से 100), न्यूनतम स्कोर, source, और क्या AI public पेजों से सबूत quote कर सकता है। नतीजे रिव्यू क्यू में जाते हैं, कभी सीधे CRM में नहीं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:12 यह क्यों है
+0:15 कौन इस्तेमाल करता है
+0:23 आप क्या कर सकते हैं
+1:14 MCP से कैसे करें
+1:32 समापन
+
+MCP tools: discover_external_leads (बदलाव), crm_start_crm_lead_discovery (बदलाव)
+सैंपल प्रॉम्प्ट: "Discover 10 host leads in Lucknow with score above 60."
+
+#Duncit #CRM #LeadResearch #discovery #Instagram #GoogleMaps #MCP

@@ -1,0 +1,80 @@
+1
+00:00:05,847 --> 00:00:10,035
+The Activity tab tells you when and where
+a person used Duncit.
+
+2
+00:00:10,697 --> 00:00:14,422
+At the top are the last activity and the
+platforms used.
+
+3
+00:00:15,215 --> 00:00:16,115
+Why?
+
+4
+00:00:16,590 --> 00:00:20,520
+When someone complains,
+support can check if the complaint matches
+
+5
+00:00:20,540 --> 00:00:21,628
+real usage.
+
+6
+00:00:22,423 --> 00:00:25,036
+Support and engagement teams use it.
+
+7
+00:00:25,764 --> 00:00:29,677
+Time in app counts only the time the app
+is open in front.
+
+8
+00:00:30,352 --> 00:00:35,414
+The tiles show today, the last 7 days,
+the last 30 days and this month,
+
+9
+00:00:35,477 --> 00:00:38,039
+plus the average per day and per session.
+
+10
+00:00:38,832 --> 00:00:43,899
+Further down are the total time since the
+first session, and the split by platform,
+
+11
+00:00:43,919 --> 00:00:46,445
+here Android app and mobile web.
+
+12
+00:00:47,119 --> 00:00:52,432
+The chart shows time per day for the last
+30 days, and you can switch it to monthly.
+
+13
+00:00:53,237 --> 00:00:54,537
+Do it with MCP.
+
+14
+00:00:54,737 --> 00:00:59,642
+Ask how much time a person spent in the
+app this month, and when she was last
+
+15
+00:00:59,662 --> 00:01:00,562
+active.
+
+16
+00:01:01,074 --> 00:01:05,437
+The assistant calls analytics user app
+time and users user.
+
+17
+00:01:06,087 --> 00:01:07,537
+Both only read.
+
+18
+00:01:09,350 --> 00:01:10,788
+Thanks for watching.

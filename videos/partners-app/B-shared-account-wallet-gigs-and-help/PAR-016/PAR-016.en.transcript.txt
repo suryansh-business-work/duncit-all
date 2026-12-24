@@ -1,0 +1,21 @@
+Help: FAQs and Policies
+PAR-016 · EN
+
+[0:05] What it is
+Help has two reading pages. FAQs answers common partner questions, and Policies holds the rules partners agree to.
+
+[0:15] Why it exists
+Why? Most questions already have an answer. Finding it here is faster than waiting for support.
+
+[0:24] Who uses it
+Any partner with a doubt, from any studio.
+
+[0:27] What you can do
+Type in Search FAQs, or pick a topic chip: All, Venue, Host or Products. Click a question to open its answer.
+Policies lists every policy on the left, from the age restriction policy to refund and cancellation and the terms and conditions. Click one to read it in full.
+
+[0:50] Do it with MCP
+Ask: what is the refund and cancellation policy for partners? The assistant calls legal public policies and legal policy by slug, and for FAQs support public partner faqs. All three only read.
+
+[1:07] Outro
+Thanks for watching.

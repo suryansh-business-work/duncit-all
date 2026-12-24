@@ -1,0 +1,179 @@
+{
+  "id": "MKT-076",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  "order": 20,
+  "language": "en",
+  "summary": "Create › Google Drive › Browse: the account Drive is read as, Look in (My Drive or a shared drive), search, filter by kind (video, picture, sound, PDF, document, folder), and the files table with download, share and import into the Media Library.",
+  "covers": [
+    {
+      "topic": "What Google Drive is here",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: footage already lives there",
+      "start": 14.6,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: managers and editors",
+      "start": 22,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "Read as the service account",
+      "start": 26.6,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Look in, search and kinds",
+      "start": 39.2,
+      "time": "0:39",
+      "seg": "s05"
+    },
+    {
+      "topic": "The files table",
+      "start": 52.5,
+      "time": "0:52",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: marketing_google_drive_search",
+      "start": 67.7,
+      "time": "1:07",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 91.87,
+  "title": "Google Drive: browse, search and share",
+  "description": "Create › Google Drive › Browse: the account Drive is read as, Look in (My Drive or a shared drive), search, filter by kind (video, picture, sound, PDF, document, folder), and the files table with download, share and import into the Media Library.",
+  "labels": [
+    "Marketing",
+    "google drive",
+    "browse",
+    "search",
+    "share"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 14.27,
+      "time": "0:14",
+      "title": "Why it exists"
+    },
+    {
+      "start": 21.73,
+      "time": "0:21",
+      "title": "Who uses it"
+    },
+    {
+      "start": 26.34,
+      "time": "0:26",
+      "title": "What you can do"
+    },
+    {
+      "start": 67.38,
+      "time": "1:07",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 83.17,
+      "time": "1:23",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_google_drive_search",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_google_shared_drives",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_share_google_drive_file",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_import_google_drive_files_to_media_library",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Find the Diwali videos in our Drive.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-076.en.1080p.mp4",
+    "MKT-076.en.720p.mp4",
+    "MKT-076.en.480p.mp4",
+    "MKT-076.en.360p.mp4",
+    "MKT-076.en.srt",
+    "MKT-076.en.vtt",
+    "MKT-076.en.transcript.txt",
+    "MKT-076.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-076.en.1080p.mp4",
+      "bytes": 12396179
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-076.en.720p.mp4",
+      "bytes": 5797452
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-076.en.480p.mp4",
+      "bytes": 3240730
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-076.en.360p.mp4",
+      "bytes": 2091927
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Drive is read as a service account that has nothing shared with it, so Browse is empty: search, kinds and Look in are shown, but download, share and import into the Media Library are explained, not done (share reaches a person, import writes). Share a test folder with the service account to record them.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T05:53:31.669Z",
+  "playlist_dir": "F-create-reel-studio-video-generation-banners-media-library-google-drive"
+}

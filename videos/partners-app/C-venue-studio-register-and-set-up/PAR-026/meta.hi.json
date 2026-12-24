@@ -1,0 +1,161 @@
+{
+  "id": "PAR-026",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "C",
+    "name": "Venue Studio: रजिस्टर और सेटअप"
+  },
+  "order": 5,
+  "language": "hi",
+  "summary": "Owner Details section, जहाँ slot requests आते हैं, और bank या UPI वाला Payout method section, जो approval के बाद lock हो जाता है।",
+  "covers": [
+    {
+      "topic": "What owner and payout sections are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: requests and money reach the right place",
+      "start": 16.1,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: new owners",
+      "start": 23.1,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Owner name, contact and address",
+      "start": 26.4,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Bank or UPI, locked after approval",
+      "start": 36.4,
+      "time": "0:36",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: venues_submit_venue_step3",
+      "start": 52.1,
+      "time": "0:52",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 74.7,
+  "title": "Venue register 3: owner details और payout method",
+  "description": "Owner Details section, जहाँ slot requests आते हैं, और bank या UPI वाला Payout method section, जो approval के बाद lock हो जाता है।",
+  "labels": [
+    "Partners App",
+    "Venue Studio",
+    "register venue",
+    "owner",
+    "payout"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.77,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 22.77,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 26.08,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 51.85,
+      "time": "0:51",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 69.82,
+      "time": "1:09",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "venues_submit_venue_step3",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Save the owner contact on my draft venue.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-026.hi.1080p.mp4",
+    "PAR-026.hi.720p.mp4",
+    "PAR-026.hi.480p.mp4",
+    "PAR-026.hi.360p.mp4",
+    "PAR-026.hi.srt",
+    "PAR-026.hi.vtt",
+    "PAR-026.hi.transcript.txt",
+    "PAR-026.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-026.hi.1080p.mp4",
+      "bytes": 13037572
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-026.hi.720p.mp4",
+      "bytes": 5753596
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-026.hi.480p.mp4",
+      "bytes": 3108919
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-026.hi.360p.mp4",
+      "bytes": 1950738
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T04:58:03.037Z",
+  "playlist_dir": "C-venue-studio-register-and-set-up",
+  "needs_decision": "Shown on an unsaved new form; no owner or bank detail is typed or saved on production."
+}

@@ -1,0 +1,56 @@
+{
+  "id": "CRM-045",
+  "lang": "en",
+  "duration": 70.93,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 16.38,
+      "text": "The Strategic Network tab shows the partners connected to this lead. Opening it starts no research. For this lead it says Not researched."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.04,
+      "end": 20.93,
+      "text": "You understand why two records fit and how far apart they are."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.6,
+      "end": 25.1,
+      "text": "Onboarding people deciding whom to introduce to whom."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.75,
+      "end": 36.37,
+      "text": "The tab needs a verified place first, so it says no verified location yet and nothing is searched. Check location again retries the place only."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 37.02,
+      "end": 46.46,
+      "text": "Open in Strategic Onboarding takes you to the full tool, where research is started. There each connection has a score with its evidence and a map."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 47.12,
+      "end": 60.26,
+      "text": "With MCP, onboarding_strategic_lead_network reads the network and strategic_get_score_evidence shows the evidence. onboarding_sync_strategic_crm writes, so it asks you to confirm."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 61.93,
+      "end": 70.03,
+      "text": "That completes the lead detail page. Next, calling and communication. Thanks for watching."
+    }
+  ]
+}

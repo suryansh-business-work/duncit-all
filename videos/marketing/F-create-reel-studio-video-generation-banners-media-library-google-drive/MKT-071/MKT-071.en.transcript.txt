@@ -1,0 +1,21 @@
+Edit and Final video: build the edit and export
+MKT-071 · EN
+
+[0:05] What it is
+Edit and Final video are the last steps: the chosen clips are joined into one video.
+
+[0:12] Why it exists
+Why? So you get one video ready to post, not a folder of clips.
+
+[0:18] Who uses it
+It is the last step of every video.
+
+[0:21] What you can do
+Build the edit from the clips you picked. Open it in Reel Studio to add text, music and captions, like any reel.
+Final video lists the exports, with a Download MP4 button for each. No video exists here yet, so these tabs are not shown on this account.
+
+[0:42] Do it with MCP
+With MCP, marketing_build_video_gen_reel builds the edit; it replaces the reel's scenes, so it asks you to confirm. Then the Reel Studio export tools render and list the MP4.
+
+[0:57] Outro
+Next, Share page, public or private, and video insights. Thanks for watching.

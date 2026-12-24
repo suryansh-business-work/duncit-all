@@ -1,0 +1,17 @@
+Data issues: रेड रो, फ़िल्टर और Validate email
+
+एक column जो कम या टकराते contact डेटा वाले अकाउंट को flag करता है। आप लाल rows और chips, छह विकल्पों वाला Data Issues filter, और user पेज पर Validate email बटन देखेंगे, जो सिर्फ़ दिखाया जाता है, दबाया नहीं जाता।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:24 कौन इस्तेमाल करता है
+0:30 आप क्या कर सकते हैं
+1:03 MCP से कैसे करें
+1:22 समापन
+
+MCP tools: users_users_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "List users with a duplicate phone number and tell me which accounts share each number."
+
+#Duncit #Admin #AllUsers #dataissues #redrows #validateemail

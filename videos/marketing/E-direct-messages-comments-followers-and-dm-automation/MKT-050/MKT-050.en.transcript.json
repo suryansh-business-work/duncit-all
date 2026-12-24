@@ -1,0 +1,56 @@
+{
+  "id": "MKT-050",
+  "lang": "en",
+  "duration": 79.06,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.48,
+      "text": "Comment automation lets the AI answer some comments, and take down abusive ones, by itself."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.13,
+      "end": 20.64,
+      "text": "Why? To keep up with many comments without losing control: limits and approvals stay in place."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.29,
+      "end": 23.39,
+      "text": "Only managers change it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 24.06,
+      "end": 37.62,
+      "text": "The automation switch turns it all on or off. Then the kinds of comment the AI may answer, such as a price or a link question, and the kinds it may delete, with the severity from which it acts."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 38.27,
+      "end": 51.79,
+      "text": "Wait for approval sends every automatic action to Approvals first. The delete cap limits take-downs per day, and the last seven days show what automation did. We close without saving."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 52.44,
+      "end": 69.12,
+      "text": "With MCP, ask: show the comment automation settings and the last seven days. The assistant reads marketing_social_comment_settings. marketing_update_social_comment_settings replaces every setting, so it asks you to confirm."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 70.78,
+      "end": 78.16,
+      "text": "Next, Followers: account cards, update the list, add a file. Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "id": "ADM-038",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (लिस्ट, क्रिएट, 17 user tabs)"
+  },
+  "order": 21,
+  "language": "hi",
+  "summary": "व्यक्ति ने pod shop के जो product orders दिए। आप table देखेंगे: order number, items, total, status, delivery, refund और cancel reason, और order number से search।",
+  "covers": [
+    {
+      "topic": "Pod shop orders",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: order, delivery, refund answers",
+      "start": 14.3,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 21.3,
+      "time": "0:21",
+      "seg": "s03"
+    },
+    {
+      "topic": "Order, items, total, status",
+      "start": 24.2,
+      "time": "0:24",
+      "seg": "s04"
+    },
+    {
+      "topic": "Delivery, refund and cancel reason",
+      "start": 33.6,
+      "time": "0:33",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: partner_brand_user_product_orders_table",
+      "start": 51.3,
+      "time": "0:51",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 70.77,
+  "title": "Shop orders टैब",
+  "description": "व्यक्ति ने pod shop के जो product orders दिए। आप table देखेंगे: order number, items, total, status, delivery, refund और cancel reason, और order number से search।",
+  "labels": [
+    "Admin",
+    "user details",
+    "shop orders",
+    "pod shop"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 13.99,
+      "time": "0:13",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 21.03,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 23.94,
+      "time": "0:23",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 50.99,
+      "time": "0:50",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 65.85,
+      "time": "1:05",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "partner_brand_user_product_orders_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "List Asha's shop orders and their delivery status.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-038.hi.1080p.mp4",
+    "ADM-038.hi.720p.mp4",
+    "ADM-038.hi.480p.mp4",
+    "ADM-038.hi.360p.mp4",
+    "ADM-038.hi.srt",
+    "ADM-038.hi.vtt",
+    "ADM-038.hi.transcript.txt",
+    "ADM-038.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-038.hi.1080p.mp4",
+      "bytes": 9779481
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-038.hi.720p.mp4",
+      "bytes": 4636602
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-038.hi.480p.mp4",
+      "bytes": 2436248
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-038.hi.360p.mp4",
+      "bytes": 1537884
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T03:22:19.501Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "Read only, on the owner own account. These are pod shop product orders; they are separate from the store orders on ecomm.duncit.com."
+}

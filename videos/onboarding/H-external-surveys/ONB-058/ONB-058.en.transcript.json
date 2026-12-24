@@ -1,0 +1,56 @@
+{
+  "id": "ONB-058",
+  "lang": "en",
+  "duration": 77,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.59,
+      "text": "The first group of question types is Short answer, Paragraph, Single choice, Multiple choice, Dropdown, Picture choice and Yes or No."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.24,
+      "end": 20.14,
+      "text": "Choosing the right type makes answers easy to analyse."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.8,
+      "end": 22.32,
+      "text": "Survey authors."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 22.97,
+      "end": 41.04,
+      "text": "Short answer and Paragraph take free text. Single choice, Multiple choice and Dropdown take a list of options that you add one by one. Picture choice shows pictures instead of words. Here I click Single choice to add one to the canvas."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41.7,
+      "end": 55.24,
+      "text": "Yes or No is a simple two way question. Every question card has a Required switch, and the question can be moved, duplicated or removed. Nothing is saved until you press Save draft."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 55.89,
+      "end": 70.73,
+      "text": "The assistant adds the question by sending the survey back through onboarding update external survey, with a saved reason. The same type rules as the builder apply, so a missing option list comes back as a field error."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 72.4,
+      "end": 73.98,
+      "text": "Thanks for watching."
+    }
+  ]
+}

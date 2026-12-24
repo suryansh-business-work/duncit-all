@@ -1,0 +1,159 @@
+{
+  "id": "PAR-023",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "C",
+    "name": "Venue Studio: register and set up"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "The Your Venues table: every venue you registered with capacity, status, last update and availability, the status filter, columns, row actions and Register Venue.",
+  "covers": [
+    {
+      "topic": "What Your Venues is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: track each venue's review",
+      "start": 11.9,
+      "time": "0:11",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: owners with one or more venues",
+      "start": 21.7,
+      "time": "0:21",
+      "seg": "s03"
+    },
+    {
+      "topic": "Columns, status and filters",
+      "start": 27.7,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "Row actions and Register Venue",
+      "start": 42.7,
+      "time": "0:42",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: venues_my_venues_table",
+      "start": 59,
+      "time": "0:59",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 76.67,
+  "title": "Your venues and registration status",
+  "description": "The Your Venues table: every venue you registered with capacity, status, last update and availability, the status filter, columns, row actions and Register Venue.",
+  "labels": [
+    "Partners App",
+    "Venue Studio",
+    "venues",
+    "registration"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 11.61,
+      "time": "0:11",
+      "title": "Why it exists"
+    },
+    {
+      "start": 21.42,
+      "time": "0:21",
+      "title": "Who uses it"
+    },
+    {
+      "start": 27.43,
+      "time": "0:27",
+      "title": "What you can do"
+    },
+    {
+      "start": 58.74,
+      "time": "0:58",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 71.77,
+      "time": "1:11",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "venues_my_venues_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Which of my venues are rejected, and why?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-023.en.1080p.mp4",
+    "PAR-023.en.720p.mp4",
+    "PAR-023.en.480p.mp4",
+    "PAR-023.en.360p.mp4",
+    "PAR-023.en.srt",
+    "PAR-023.en.vtt",
+    "PAR-023.en.transcript.txt",
+    "PAR-023.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-023.en.1080p.mp4",
+      "bytes": 10934085
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-023.en.720p.mp4",
+      "bytes": 4991288
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-023.en.480p.mp4",
+      "bytes": 2777892
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-023.en.360p.mp4",
+      "bytes": 1775770
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T03:27:36.289Z",
+  "playlist_dir": "C-venue-studio-register-and-set-up"
+}

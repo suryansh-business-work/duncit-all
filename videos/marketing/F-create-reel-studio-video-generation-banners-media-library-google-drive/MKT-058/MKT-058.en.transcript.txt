@@ -1,0 +1,22 @@
+Reel Studio Chat: describe the reel to the AI editor
+MKT-058 · EN
+
+[0:05] What it is
+The Chat tab is an AI editor. You say what to change, and the reel updates as soon as the editor replies.
+
+[0:14] Why it exists
+Why? You edit by words: make the opening punchier, swap the music, shorten scene three, without touching the timeline.
+
+[0:24] Who uses it
+It is the quickest way to draft or fix a reel.
+
+[0:28] What you can do
+Type in Message the editor and press Enter to send. Above it you pick the AI provider, the model and the effort.
+Each change the editor applies is kept as a version, with Restore this version beside it. Here an earlier storyboard was applied, and one later request failed with a message saying why.
+The buttons under the box attach a picture and save a prompt you use often; saved prompts also show in the AI Library. The History button at the top lists every version too.
+
+[1:03] Do it with MCP
+With MCP, say: make the first scene shorter. marketing_send_reel_message runs on Duncit's AI key, so the assistant asks first; or it writes the change itself with marketing_save_reel_spec. Restoring a version asks you to confirm.
+
+[1:23] Outro
+Next, Create with AI: brief, concepts, script, storyboard. Thanks for watching.

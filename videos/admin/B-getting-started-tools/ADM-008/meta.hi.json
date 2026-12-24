@@ -1,0 +1,165 @@
+{
+  "id": "ADM-008",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "शुरुआती टूल्स"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "हर dashboard widgets का एक grid है जिसे आप हिला और resize कर सकते हैं, और वह हर user के लिए अलग सेव होता है। आप Customise layout, move और resize handles, Cancel, Reset to default और Save layout बटन, और वे MCP tools देखेंगे जो आपका layout पढ़ते, सेव करते और reset करते हैं।",
+  "covers": [
+    {
+      "topic": "A dashboard is a grid of widgets",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: your numbers first, saved per user",
+      "start": 16.4,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who it helps",
+      "start": 29.7,
+      "time": "0:29",
+      "seg": "s03"
+    },
+    {
+      "topic": "Edit mode: move, resize, cancel, save, reset",
+      "start": 35,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: platform_my_dashboard_layout, platform_save_dashboard_layout, platform_reset_dashboard_layout",
+      "start": 55.1,
+      "time": "0:55",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 83.37,
+  "title": "डैशबोर्ड सजाएँ: edit mode, resize, reset",
+  "description": "हर dashboard widgets का एक grid है जिसे आप हिला और resize कर सकते हैं, और वह हर user के लिए अलग सेव होता है। आप Customise layout, move और resize handles, Cancel, Reset to default और Save layout बटन, और वे MCP tools देखेंगे जो आपका layout पढ़ते, सेव करते और reset करते हैं।",
+  "labels": [
+    "Admin",
+    "dashboard",
+    "layout",
+    "edit mode",
+    "widgets",
+    "getting started"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.13,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 29.38,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 34.67,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 54.85,
+      "time": "0:54",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 78.47,
+      "time": "1:18",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "platform_my_dashboard_layout",
+      "mode": "R"
+    },
+    {
+      "name": "platform_save_dashboard_layout",
+      "mode": "W"
+    },
+    {
+      "name": "platform_reset_dashboard_layout",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Reset my Admin Hub layout to the default.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ADM-008.hi.1080p.mp4",
+    "ADM-008.hi.720p.mp4",
+    "ADM-008.hi.480p.mp4",
+    "ADM-008.hi.360p.mp4",
+    "ADM-008.hi.srt",
+    "ADM-008.hi.vtt",
+    "ADM-008.hi.transcript.txt",
+    "ADM-008.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-008.hi.1080p.mp4",
+      "bytes": 9089210
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-008.hi.720p.mp4",
+      "bytes": 4407481
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-008.hi.480p.mp4",
+      "bytes": 2590325
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-008.hi.360p.mp4",
+      "bytes": 1718763
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T19:02:18.849Z",
+  "playlist_dir": "B-getting-started-tools",
+  "needs_decision": "Edit mode is entered and left with Cancel, so the owner layout is never changed. Reset to default and Save layout are pointed at and never pressed. The layout is personal to each signed-in user. The MCP reset tool is destructive and asks for confirmation."
+}

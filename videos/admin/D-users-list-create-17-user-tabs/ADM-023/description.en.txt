@@ -1,0 +1,17 @@
+Profile tab: edit details and update the photo
+
+The editable form of a person profile. You see the first and last name, email, phone and WhatsApp, address, zone, assigned city and zones, the Save Changes button, and the Update Photo picker. Nothing is saved.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:19 Who uses it
+0:24 What you can do
+1:00 Do it with MCP
+1:17 Outro
+
+MCP tools: users_update_user (writes)
+Sample prompt: "Change Asha's city to Kanpur and zone to Zone 2."
+
+#Duncit #Admin #userdetails #profile #edit #photo

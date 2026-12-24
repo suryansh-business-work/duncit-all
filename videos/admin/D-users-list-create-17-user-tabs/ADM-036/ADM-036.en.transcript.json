@@ -1,0 +1,56 @@
+{
+  "id": "ADM-036",
+  "lang": "en",
+  "duration": 78.11,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.7,
+      "text": "The Campaigns and WhatsApp tabs show every marketing message and every WhatsApp message this person received from Duncit."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.35,
+      "end": 19.77,
+      "text": "Why? It answers \"why did I get this message?\" in seconds."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.43,
+      "end": 23.01,
+      "text": "Support and marketing teams use it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.68,
+      "end": 35.08,
+      "text": "Each campaign is a row with its channel, status and date. Open one to see its event timeline: sent, delivered, opened, and any links the person clicked."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 35.73,
+      "end": 51.32,
+      "text": "The WhatsApp tab is a table: when, message, campaign, number, status and why. SENT means it went out. A FAILED row states the reason, for example a WhatsApp campaign that does not exist yet."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 51.98,
+      "end": 71.84,
+      "text": "Do it with MCP. Ask which campaigns and WhatsApp messages a person got in the last thirty days, and which links she clicked. The assistant calls marketing user campaigns, marketing user campaign summary, and communications user whatsapp message logs. All three only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 73.51,
+      "end": 75.09,
+      "text": "Thanks for watching."
+    }
+  ]
+}

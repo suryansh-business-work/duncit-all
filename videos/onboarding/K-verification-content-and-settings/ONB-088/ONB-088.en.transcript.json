@@ -1,0 +1,56 @@
+{
+  "id": "ONB-088",
+  "lang": "en",
+  "duration": 81.25,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.01,
+      "text": "Settings holds the rich-text intro shown first on each onboarding flow: Host, Venue, Product and Club Admin. It also holds the website address."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.67,
+      "end": 26.42,
+      "text": "The first screen should explain the journey. A section left blank is skipped, and the applicant goes straight to the category picker."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.08,
+      "end": 28.88,
+      "text": "Onboarding managers."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.55,
+      "end": 47.13,
+      "text": "Each role has its own editor with bold, italic, headings, lists, links, a table and pictures. Improve with AI rewrites your draft. Write the Host intro here, then the Venue, Product and Club Admin intros in the sections below."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 47.78,
+      "end": 62.2,
+      "text": "Set the website address at the bottom. Social networks are not here, they live in Marketing under Profile Links. Save appears only when something changed. I leave everything as it is."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 62.86,
+      "end": 74.97,
+      "text": "The assistant reads the intro text with onboarding onboarding intro. Changing it uses onboarding update onboarding intro, which saves a reason and changes only the section you name."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 76.65,
+      "end": 78.22,
+      "text": "Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+1
+00:00:05,844 --> 00:00:08,019
+This is the Real-Time Dashboard.
+
+2
+00:00:08,669 --> 00:00:12,962
+It is a live board of registered members,
+people active right now,
+
+3
+00:00:12,982 --> 00:00:16,269
+and store downloads, updating as it
+happens.
+
+4
+00:00:17,068 --> 00:00:17,968
+Why?
+
+5
+00:00:18,443 --> 00:00:23,198
+You can watch a launch or a campaign land
+as it happens, instead of waiting for
+
+6
+00:00:23,218 --> 00:00:24,418
+tomorrow report.
+
+7
+00:00:25,219 --> 00:00:28,482
+Growth and marketing teams use it on
+launch days.
+
+8
+00:00:29,271 --> 00:00:33,639
+The green Live chip shows that the board
+is connected, with the time of the last
+
+9
+00:00:33,659 --> 00:00:34,559
+sync.
+
+10
+00:00:34,971 --> 00:00:39,588
+Below it are the KPI tiles:
+total registered, new registrations,
+
+11
+00:00:39,609 --> 00:00:43,821
+new today, active now in the last five
+minutes, and growth.
+
+12
+00:00:44,484 --> 00:00:47,884
+Then the registrations and downloads of
+each platform.
+
+13
+00:00:48,677 --> 00:00:53,357
+Use the filters at the top:
+country, state, city and platform,
+
+14
+00:00:53,377 --> 00:00:54,752
+and the time range.
+
+15
+00:00:55,415 --> 00:00:59,770
+The numbers change with them,
+and the choices stay in the web address,
+
+16
+00:00:59,790 --> 00:01:01,902
+so you can share the exact view.
+
+17
+00:01:02,552 --> 00:01:05,327
+Refresh now pulls the latest numbers.
+
+18
+00:01:12,152 --> 00:01:13,414
+Do it with MCP.
+
+19
+00:01:13,614 --> 00:01:18,420
+Ask how many members signed up today in
+Lucknow, split by Android,
+
+20
+00:01:18,440 --> 00:01:22,027
+iOS and mWeb, and how many are active now.
+
+21
+00:01:22,690 --> 00:01:27,694
+The assistant calls analytics live users
+dashboard, which only reads,
+
+22
+00:01:27,714 --> 00:01:29,902
+with the same filters as the board.
+
+23
+00:01:31,711 --> 00:01:33,149
+Thanks for watching.

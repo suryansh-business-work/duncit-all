@@ -1,0 +1,159 @@
+{
+  "id": "CRM-042",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "लीड के अंदर (डिटेल पेज)"
+  },
+  "order": 29,
+  "language": "hi",
+  "summary": "लीड की सोशल चैट पढ़ना, और MCP tool।",
+  "covers": [
+    {
+      "topic": "Social chats टैब",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "चैट कैसे मिलाई जाती है",
+      "start": 26.5,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Communications टैब",
+      "start": 38.1,
+      "time": "0:38",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: सोशल चैट",
+      "start": 47.1,
+      "time": "0:47",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 65.47,
+  "title": "सोशल चैट टैब",
+  "description": "कनेक्टेड सोशल अकाउंट के साथ direct मैसेज, handle, फ़ोन या ईमेल से लीड से मिलाए गए। सिर्फ़ देखने के लिए; इस लीड की कोई चैट नहीं।",
+  "labels": [
+    "CRM",
+    "Social chats",
+    "Instagram",
+    "messages",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.65,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 21.89,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 26.21,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 46.8,
+      "time": "0:46",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 59.26,
+      "time": "0:59",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_chat_history",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_social_chat_history_thread",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show the social chats of this lead.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-042.hi.1080p.mp4",
+    "CRM-042.hi.720p.mp4",
+    "CRM-042.hi.480p.mp4",
+    "CRM-042.hi.360p.mp4",
+    "CRM-042.hi.srt",
+    "CRM-042.hi.vtt",
+    "CRM-042.hi.transcript.txt",
+    "CRM-042.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-042.hi.1080p.mp4",
+      "bytes": 9328283
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-042.hi.720p.mp4",
+      "bytes": 4157752
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-042.hi.480p.mp4",
+      "bytes": 2308575
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-042.hi.360p.mp4",
+      "bytes": 1483081
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": [
+      "s01#0: anchor \"lead\" not found in the hi narration",
+      "s04#0: anchor \"Chats\" not found in the hi narration"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only, on one existing venue lead. Tabs are opened and pointed at; nothing is saved, added, generated or deleted. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T19:03:38.676Z",
+  "playlist_dir": "D-inside-a-lead-detail-page"
+}

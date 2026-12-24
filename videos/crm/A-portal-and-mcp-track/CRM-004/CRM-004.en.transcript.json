@@ -1,0 +1,77 @@
+{
+  "id": "CRM-004",
+  "lang": "en",
+  "duration": 201.52,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.59,
+      "text": "Before any CRM tool runs, the call passes the same checks: your own permissions, a reason in one sentence, your yes for risky actions, and the same field rules as the portal form."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.25,
+      "end": 27.38,
+      "text": "Why? An assistant must never invent a lead, skip a form rule, or delete something without your yes."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.04,
+      "end": 39.39,
+      "text": "Who does this cover? Every CRM user who connects an AI app. Activity shows you your own calls; MCP managers see everyone."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 40.05,
+      "end": 56.72,
+      "text": "Open a tool. mcp_reason says why the call is made, is required for every change and is saved with the call. mcp_guard is the injection guard. mcp_confirm must be true on a delete, and only after you agree."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 57.37,
+      "end": 71.01,
+      "text": "Activity lists every call. Search crm_delete: each delete carries its reason, written after the user said yes, such as user approved, host duplicate of an existing venue lead."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 71.67,
+      "end": 89.11,
+      "text": "Now search crm and filter Outcome to Invalid, Denied and Blocked. Invalid means wrong or missing fields. Denied means your role or a read-only connection does not allow it. Blocked means the guard found injected instructions."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 100.31,
+      "end": 116.02,
+      "text": "Open a refused call. It says nothing was saved, and exactly why: this venue needed one way to verify it, such as Instagram, website, phone or email. The assistant must ask you, never guess."
+    },
+    {
+      "id": "s08",
+      "chapter": "do",
+      "start": 148.82,
+      "end": 169.46,
+      "text": "Settings belongs to MCP managers. Allow write tools is the kill switch: off stops every change for everyone at once, while reading keeps working. The default guard is Block. We only look here, and a pace limit set by the tech team slows any app that calls too fast."
+    },
+    {
+      "id": "s09",
+      "chapter": "mcp",
+      "start": 170.11,
+      "end": 190.5,
+      "text": "From your assistant, mcp_my_usage sums up your own calls, errors and blocked calls, and mcp_describe_tool says whether a tool needs your yes. Ask: show what I changed through MCP today, and which of those needed confirmation. For the call-by-call list, open Activity."
+    },
+    {
+      "id": "s10",
+      "chapter": "outro",
+      "start": 192.18,
+      "end": 200.62,
+      "text": "Next, flagship prompt one: find new leads with AI, review them, then add. Thanks for watching."
+    }
+  ]
+}

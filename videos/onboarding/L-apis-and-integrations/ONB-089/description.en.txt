@@ -1,0 +1,17 @@
+API catalogue and the API tester
+
+The API and Test tab lists the Onboarding endpoints partners can call, grouped as Configuration, Availability, Applicant and Meetings, with a tester for each.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:28 What it is used for
+0:32 What you can do
+1:00 Do it with MCP
+1:18 Outro
+
+MCP tools: onboarding_onboarding_api_catalogue (read-only), onboarding_test_onboarding_api (writes)
+Sample prompt: "List the Onboarding API endpoints and what each does."
+
+#Duncit #Onboarding #APIsIntegrations #API #catalogue #tester

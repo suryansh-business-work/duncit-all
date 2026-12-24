@@ -1,0 +1,21 @@
+Response drawer
+ONB-064 · EN
+
+[0:05] What it is
+The response drawer shows one response: a summary, the CRM and user matches, the tracking and the answers.
+
+[0:19] Why it exists
+Staff connect an answer to a person already in Duncit and see where it came from.
+
+[0:25] What it is used for
+Onboarding and marketing staff.
+
+[0:28] What you can do
+A response can be opened directly with a deep link. Read the summary, then the CRM and user matches, which show a lead or account that already exists. Then where it came from, with its UTM values, and the answers.
+A response can be deleted through a confirm dialog. I cancel it, because it removes a real answer.
+
+[0:54] Do it with MCP
+The assistant reads a response and its CRM match with onboarding external survey response. Deleting one is onboarding delete external survey response, which stops and asks for your yes first.
+
+[1:09] Outro
+Thanks for watching.

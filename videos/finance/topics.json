@@ -2546,7 +2546,7 @@
    "language": "en",
    "video": "FIN-025",
    "title": "Payment Trace: find any payment by ID",
-   "start": 24.1,
+   "start": 24,
    "time": "0:24",
    "playlist": "D",
    "playlist_name": "Payments"
@@ -2556,7 +2556,7 @@
    "language": "en",
    "video": "FIN-025",
    "title": "Payment Trace: find any payment by ID",
-   "start": 35,
+   "start": 34.9,
    "time": "0:34",
    "playlist": "D",
    "playlist_name": "Payments"
@@ -2566,7 +2566,7 @@
    "language": "en",
    "video": "FIN-025",
    "title": "Payment Trace: find any payment by ID",
-   "start": 72.4,
+   "start": 72.3,
    "time": "1:12",
    "playlist": "D",
    "playlist_name": "Payments"
@@ -2936,7 +2936,7 @@
    "language": "en",
    "video": "FIN-029",
    "title": "Failed Payments: refund, review and not refundable",
-   "start": 16.8,
+   "start": 16.4,
    "time": "0:16",
    "playlist": "E",
    "playlist_name": "Failed payments"
@@ -2946,7 +2946,7 @@
    "language": "en",
    "video": "FIN-029",
    "title": "Failed Payments: refund, review and not refundable",
-   "start": 27.7,
+   "start": 27.3,
    "time": "0:27",
    "playlist": "E",
    "playlist_name": "Failed payments"
@@ -2956,8 +2956,8 @@
    "language": "en",
    "video": "FIN-029",
    "title": "Failed Payments: refund, review and not refundable",
-   "start": 35.4,
-   "time": "0:35",
+   "start": 34.9,
+   "time": "0:34",
    "playlist": "E",
    "playlist_name": "Failed payments"
   },
@@ -2966,7 +2966,7 @@
    "language": "en",
    "video": "FIN-029",
    "title": "Failed Payments: refund, review and not refundable",
-   "start": 75.9,
+   "start": 75.5,
    "time": "1:15",
    "playlist": "E",
    "playlist_name": "Failed payments"
@@ -2986,8 +2986,8 @@
    "language": "hi",
    "video": "FIN-029",
    "title": "Failed Payments: रिफंड, रिव्यू और Not Refundable",
-   "start": 35,
-   "time": "0:35",
+   "start": 16.2,
+   "time": "0:16",
    "playlist": "E",
    "playlist_name": "Failed payments"
   },
@@ -2996,8 +2996,8 @@
    "language": "hi",
    "video": "FIN-029",
    "title": "Failed Payments: रिफंड, रिव्यू और Not Refundable",
-   "start": 46.3,
-   "time": "0:46",
+   "start": 27.5,
+   "time": "0:27",
    "playlist": "E",
    "playlist_name": "Failed payments"
   },
@@ -3006,8 +3006,8 @@
    "language": "hi",
    "video": "FIN-029",
    "title": "Failed Payments: रिफंड, रिव्यू और Not Refundable",
-   "start": 54.5,
-   "time": "0:54",
+   "start": 35.7,
+   "time": "0:35",
    "playlist": "E",
    "playlist_name": "Failed payments"
   },
@@ -3016,10 +3016,110 @@
    "language": "hi",
    "video": "FIN-029",
    "title": "Failed Payments: रिफंड, रिव्यू और Not Refundable",
-   "start": 98.4,
-   "time": "1:38",
+   "start": 79.5,
+   "time": "1:19",
    "playlist": "E",
    "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "What the dashboard counts",
+   "language": "en",
+   "video": "FIN-030",
+   "title": "Cancellation Dashboard",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Why cancellations need their own view",
+   "language": "en",
+   "video": "FIN-030",
+   "title": "Cancellation Dashboard",
+   "start": 15.6,
+   "time": "0:15",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Who looks at it",
+   "language": "en",
+   "video": "FIN-030",
+   "title": "Cancellation Dashboard",
+   "start": 28,
+   "time": "0:28",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "The five cards and the table",
+   "language": "en",
+   "video": "FIN-030",
+   "title": "Cancellation Dashboard",
+   "start": 35.6,
+   "time": "0:35",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "MCP: finance_pod_cancellation_stats",
+   "language": "en",
+   "video": "FIN-030",
+   "title": "Cancellation Dashboard",
+   "start": 86.5,
+   "time": "1:26",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "डैशबोर्ड क्या गिनता है",
+   "language": "hi",
+   "video": "FIN-030",
+   "title": "Cancellation Dashboard",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "कैंसलेशन का अलग व्यू क्यों",
+   "language": "hi",
+   "video": "FIN-030",
+   "title": "Cancellation Dashboard",
+   "start": 15.7,
+   "time": "0:15",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "इसे कौन देखता है",
+   "language": "hi",
+   "video": "FIN-030",
+   "title": "Cancellation Dashboard",
+   "start": 27.2,
+   "time": "0:27",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "पाँच कार्ड और टेबल",
+   "language": "hi",
+   "video": "FIN-030",
+   "title": "Cancellation Dashboard",
+   "start": 35.1,
+   "time": "0:35",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "MCP: finance_pod_cancellation_stats",
+   "language": "hi",
+   "video": "FIN-030",
+   "title": "Cancellation Dashboard",
+   "start": 86.8,
+   "time": "1:26",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
   },
   {
    "topic": "Host Cancel",
@@ -3286,7 +3386,7 @@
    "language": "hi",
    "video": "FIN-033",
    "title": "Backout refund breakup: कैश, कॉइन और earn-revoke",
-   "start": 18.8,
+   "start": 18.9,
    "time": "0:18",
    "playlist": "F",
    "playlist_name": "Cancellations and refunds"
@@ -3296,7 +3396,7 @@
    "language": "hi",
    "video": "FIN-033",
    "title": "Backout refund breakup: कैश, कॉइन और earn-revoke",
-   "start": 32.6,
+   "start": 32.7,
    "time": "0:32",
    "playlist": "F",
    "playlist_name": "Cancellations and refunds"
@@ -3316,7 +3416,7 @@
    "language": "hi",
    "video": "FIN-033",
    "title": "Backout refund breakup: कैश, कॉइन और earn-revoke",
-   "start": 86.8,
+   "start": 86.9,
    "time": "1:26",
    "playlist": "F",
    "playlist_name": "Cancellations and refunds"
@@ -4562,7 +4662,7 @@
    "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
   },
   {
-   "topic": "MCP: finance_payroll_runs",
+   "topic": "MCP: hr_hr_payroll_runs_table",
    "language": "en",
    "video": "FIN-046",
    "title": "Payroll part 1: runs, tabs and run detail",
@@ -4612,7 +4712,7 @@
    "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
   },
   {
-   "topic": "MCP: finance_payroll_runs",
+   "topic": "MCP: hr_hr_payroll_runs_table",
    "language": "hi",
    "video": "FIN-046",
    "title": "Payroll भाग 1: रन, टैब और रन डिटेल",
@@ -4662,7 +4762,7 @@
    "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
   },
   {
-   "topic": "MCP: finance_release_payroll",
+   "topic": "MCP: finance_release_hr_payroll_run",
    "language": "en",
    "video": "FIN-047",
    "title": "Payroll part 2: release, send back and pay held",
@@ -4712,7 +4812,7 @@
    "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
   },
   {
-   "topic": "MCP: finance_release_payroll",
+   "topic": "MCP: finance_release_hr_payroll_run",
    "language": "hi",
    "video": "FIN-047",
    "title": "Payroll भाग 2: रिलीज़, send back और pay held",
@@ -4720,6 +4820,306 @@
    "time": "1:14",
    "playlist": "H",
    "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Every rented item on the platform",
+   "language": "en",
+   "video": "FIN-048",
+   "title": "Rentals board and booking detail drawer",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "Why finance follows rentals",
+   "language": "en",
+   "video": "FIN-048",
+   "title": "Rentals board and booking detail drawer",
+   "start": 17.4,
+   "time": "0:17",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "The finance team",
+   "language": "en",
+   "video": "FIN-048",
+   "title": "Rentals board and booking detail drawer",
+   "start": 30.8,
+   "time": "0:30",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "Columns and the detail drawer",
+   "language": "en",
+   "video": "FIN-048",
+   "title": "Rentals board and booking detail drawer",
+   "start": 36.8,
+   "time": "0:36",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "MCP: venues_rental_bookings_table",
+   "language": "en",
+   "video": "FIN-048",
+   "title": "Rentals board and booking detail drawer",
+   "start": 92.3,
+   "time": "1:32",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "प्लेटफ़ॉर्म की हर किराये की चीज़",
+   "language": "hi",
+   "video": "FIN-048",
+   "title": "Rentals बोर्ड और बुकिंग डिटेल ड्रॉअर",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "Finance rentals क्यों देखता है",
+   "language": "hi",
+   "video": "FIN-048",
+   "title": "Rentals बोर्ड और बुकिंग डिटेल ड्रॉअर",
+   "start": 18.4,
+   "time": "0:18",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "Finance टीम",
+   "language": "hi",
+   "video": "FIN-048",
+   "title": "Rentals बोर्ड और बुकिंग डिटेल ड्रॉअर",
+   "start": 32.8,
+   "time": "0:32",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "कॉलम और डिटेल ड्रॉअर",
+   "language": "hi",
+   "video": "FIN-048",
+   "title": "Rentals बोर्ड और बुकिंग डिटेल ड्रॉअर",
+   "start": 39.1,
+   "time": "0:39",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "MCP: venues_rental_bookings_table",
+   "language": "hi",
+   "video": "FIN-048",
+   "title": "Rentals बोर्ड और बुकिंग डिटेल ड्रॉअर",
+   "start": 99.8,
+   "time": "1:39",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "The refund on a rental",
+   "language": "en",
+   "video": "FIN-049",
+   "title": "Rental refunds: why a refund needs review",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "Razorpay is the proof",
+   "language": "en",
+   "video": "FIN-049",
+   "title": "Rental refunds: why a refund needs review",
+   "start": 17,
+   "time": "0:16",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "Finance managers",
+   "language": "en",
+   "video": "FIN-049",
+   "title": "Rental refunds: why a refund needs review",
+   "start": 28.7,
+   "time": "0:28",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "Read the amounts and the reason",
+   "language": "en",
+   "video": "FIN-049",
+   "title": "Rental refunds: why a refund needs review",
+   "start": 35.2,
+   "time": "0:35",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "MCP: venues_send_rental_refund",
+   "language": "en",
+   "video": "FIN-049",
+   "title": "Rental refunds: why a refund needs review",
+   "start": 87.5,
+   "time": "1:27",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "rental का रिफंड",
+   "language": "hi",
+   "video": "FIN-049",
+   "title": "Rental refunds: रिफंड को रिव्यू क्यों चाहिए",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "Razorpay ही सबूत है",
+   "language": "hi",
+   "video": "FIN-049",
+   "title": "Rental refunds: रिफंड को रिव्यू क्यों चाहिए",
+   "start": 18.1,
+   "time": "0:18",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "Finance manager",
+   "language": "hi",
+   "video": "FIN-049",
+   "title": "Rental refunds: रिफंड को रिव्यू क्यों चाहिए",
+   "start": 29.3,
+   "time": "0:29",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "रकम और कारण पढ़िए",
+   "language": "hi",
+   "video": "FIN-049",
+   "title": "Rental refunds: रिफंड को रिव्यू क्यों चाहिए",
+   "start": 35.8,
+   "time": "0:35",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "MCP: venues_send_rental_refund",
+   "language": "hi",
+   "video": "FIN-049",
+   "title": "Rental refunds: रिफंड को रिव्यू क्यों चाहिए",
+   "start": 92.8,
+   "time": "1:32",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "The rules for every rental",
+   "language": "en",
+   "video": "FIN-050",
+   "title": "Rental Settings",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "Decide the rules once",
+   "language": "en",
+   "video": "FIN-050",
+   "title": "Rental Settings",
+   "start": 17.2,
+   "time": "0:17",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "Finance managers",
+   "language": "en",
+   "video": "FIN-050",
+   "title": "Rental Settings",
+   "start": 30.6,
+   "time": "0:30",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "Each setting",
+   "language": "en",
+   "video": "FIN-050",
+   "title": "Rental Settings",
+   "start": 36.6,
+   "time": "0:36",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "MCP: venues_rental_settings",
+   "language": "en",
+   "video": "FIN-050",
+   "title": "Rental Settings",
+   "start": 104.3,
+   "time": "1:44",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "हर rental के नियम",
+   "language": "hi",
+   "video": "FIN-050",
+   "title": "Rental Settings",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "नियम एक बार तय करें",
+   "language": "hi",
+   "video": "FIN-050",
+   "title": "Rental Settings",
+   "start": 19,
+   "time": "0:18",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "Finance manager",
+   "language": "hi",
+   "video": "FIN-050",
+   "title": "Rental Settings",
+   "start": 33.3,
+   "time": "0:33",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "हर सेटिंग",
+   "language": "hi",
+   "video": "FIN-050",
+   "title": "Rental Settings",
+   "start": 39.3,
+   "time": "0:39",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "MCP: venues_rental_settings",
+   "language": "hi",
+   "video": "FIN-050",
+   "title": "Rental Settings",
+   "start": 111.1,
+   "time": "1:51",
+   "playlist": "I",
+   "playlist_name": "Rented items"
   },
   {
    "topic": "The identity on every invoice",
@@ -4920,6 +5320,606 @@
    "time": "1:24",
    "playlist": "J",
    "playlist_name": "Invoices"
+  },
+  {
+   "topic": "A summary of company expenses",
+   "language": "en",
+   "video": "FIN-053",
+   "title": "Expense Dashboard and filters",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "Why finance watches it",
+   "language": "en",
+   "video": "FIN-053",
+   "title": "Expense Dashboard and filters",
+   "start": 15,
+   "time": "0:15",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "The finance team",
+   "language": "en",
+   "video": "FIN-053",
+   "title": "Expense Dashboard and filters",
+   "start": 25.2,
+   "time": "0:25",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "Filters, tiles and breakdowns",
+   "language": "en",
+   "video": "FIN-053",
+   "title": "Expense Dashboard and filters",
+   "start": 31.5,
+   "time": "0:31",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "MCP: finance_expense_dashboard",
+   "language": "en",
+   "video": "FIN-053",
+   "title": "Expense Dashboard and filters",
+   "start": 78.5,
+   "time": "1:18",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "कंपनी के खर्चों का सार",
+   "language": "hi",
+   "video": "FIN-053",
+   "title": "Expense Dashboard और फ़िल्टर",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "Finance इसे क्यों देखता है",
+   "language": "hi",
+   "video": "FIN-053",
+   "title": "Expense Dashboard और फ़िल्टर",
+   "start": 16.7,
+   "time": "0:16",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "Finance टीम",
+   "language": "hi",
+   "video": "FIN-053",
+   "title": "Expense Dashboard और फ़िल्टर",
+   "start": 28.4,
+   "time": "0:28",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "फ़िल्टर, टाइल और बँटवारा",
+   "language": "hi",
+   "video": "FIN-053",
+   "title": "Expense Dashboard और फ़िल्टर",
+   "start": 35.6,
+   "time": "0:35",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "MCP: finance_expense_dashboard",
+   "language": "hi",
+   "video": "FIN-053",
+   "title": "Expense Dashboard और फ़िल्टर",
+   "start": 82.1,
+   "time": "1:22",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "The ledger of company spending",
+   "language": "en",
+   "video": "FIN-054",
+   "title": "Duncit Expenses: the list and adding an expense",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "Receipt, payer and category for every rupee",
+   "language": "en",
+   "video": "FIN-054",
+   "title": "Duncit Expenses: the list and adding an expense",
+   "start": 15.8,
+   "time": "0:15",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "The finance team",
+   "language": "en",
+   "video": "FIN-054",
+   "title": "Duncit Expenses: the list and adding an expense",
+   "start": 26.8,
+   "time": "0:26",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "Chips, table and the New expense drawer",
+   "language": "en",
+   "video": "FIN-054",
+   "title": "Duncit Expenses: the list and adding an expense",
+   "start": 34.4,
+   "time": "0:34",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "MCP: finance_create_expense",
+   "language": "en",
+   "video": "FIN-054",
+   "title": "Duncit Expenses: the list and adding an expense",
+   "start": 95.9,
+   "time": "1:35",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "कंपनी के ख़र्च का बही-खाता",
+   "language": "hi",
+   "video": "FIN-054",
+   "title": "Duncit Expenses: लिस्ट और नया expense जोड़ना",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "हर रुपये का रसीद, भुगतानकर्ता और category",
+   "language": "hi",
+   "video": "FIN-054",
+   "title": "Duncit Expenses: लिस्ट और नया expense जोड़ना",
+   "start": 16.4,
+   "time": "0:16",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "Finance टीम",
+   "language": "hi",
+   "video": "FIN-054",
+   "title": "Duncit Expenses: लिस्ट और नया expense जोड़ना",
+   "start": 27.4,
+   "time": "0:27",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "चिप्स, टेबल और New expense ड्रॉअर",
+   "language": "hi",
+   "video": "FIN-054",
+   "title": "Duncit Expenses: लिस्ट और नया expense जोड़ना",
+   "start": 35.8,
+   "time": "0:35",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "MCP: finance_create_expense",
+   "language": "hi",
+   "video": "FIN-054",
+   "title": "Duncit Expenses: लिस्ट और नया expense जोड़ना",
+   "start": 98.5,
+   "time": "1:38",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "Repay the payer, record vendor refunds",
+   "language": "en",
+   "video": "FIN-055",
+   "title": "Duncit Expenses: compensation, vendor refunds and the timeline",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "What is still owed, what came back",
+   "language": "en",
+   "video": "FIN-055",
+   "title": "Duncit Expenses: compensation, vendor refunds and the timeline",
+   "start": 18.3,
+   "time": "0:18",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "The finance team",
+   "language": "en",
+   "video": "FIN-055",
+   "title": "Duncit Expenses: compensation, vendor refunds and the timeline",
+   "start": 28.3,
+   "time": "0:28",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "The compensation block and the timeline",
+   "language": "en",
+   "video": "FIN-055",
+   "title": "Duncit Expenses: compensation, vendor refunds and the timeline",
+   "start": 34.9,
+   "time": "0:34",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "MCP: finance_update_expense",
+   "language": "en",
+   "video": "FIN-055",
+   "title": "Duncit Expenses: compensation, vendor refunds and the timeline",
+   "start": 85.1,
+   "time": "1:25",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "भुगतानकर्ता को लौटाएँ, vendor refunds दर्ज करें",
+   "language": "hi",
+   "video": "FIN-055",
+   "title": "Duncit Expenses: compensation, vendor refunds और timeline",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "क्या बकाया है, क्या लौटा",
+   "language": "hi",
+   "video": "FIN-055",
+   "title": "Duncit Expenses: compensation, vendor refunds और timeline",
+   "start": 19.6,
+   "time": "0:19",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "Finance टीम",
+   "language": "hi",
+   "video": "FIN-055",
+   "title": "Duncit Expenses: compensation, vendor refunds और timeline",
+   "start": 30.9,
+   "time": "0:30",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "Compensation ब्लॉक और timeline",
+   "language": "hi",
+   "video": "FIN-055",
+   "title": "Duncit Expenses: compensation, vendor refunds और timeline",
+   "start": 38,
+   "time": "0:37",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "MCP: finance_update_expense",
+   "language": "hi",
+   "video": "FIN-055",
+   "title": "Duncit Expenses: compensation, vendor refunds और timeline",
+   "start": 90.9,
+   "time": "1:30",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "What Duncit spends on each pod",
+   "language": "en",
+   "video": "FIN-056",
+   "title": "Pod Expenses and missing bills",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "Why bills matter",
+   "language": "en",
+   "video": "FIN-056",
+   "title": "Pod Expenses and missing bills",
+   "start": 15.6,
+   "time": "0:15",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "The finance team",
+   "language": "en",
+   "video": "FIN-056",
+   "title": "Pod Expenses and missing bills",
+   "start": 26.9,
+   "time": "0:26",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "KPIs, tabs and the pods table",
+   "language": "en",
+   "video": "FIN-056",
+   "title": "Pod Expenses and missing bills",
+   "start": 34.2,
+   "time": "0:34",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "MCP: finance_pod_expense_pods_table",
+   "language": "en",
+   "video": "FIN-056",
+   "title": "Pod Expenses and missing bills",
+   "start": 80.4,
+   "time": "1:20",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "हर pod पर Duncit का ख़र्च",
+   "language": "hi",
+   "video": "FIN-056",
+   "title": "Pod Expenses और missing bills",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "बिल क्यों ज़रूरी हैं",
+   "language": "hi",
+   "video": "FIN-056",
+   "title": "Pod Expenses और missing bills",
+   "start": 17.1,
+   "time": "0:17",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "Finance टीम",
+   "language": "hi",
+   "video": "FIN-056",
+   "title": "Pod Expenses और missing bills",
+   "start": 28.2,
+   "time": "0:28",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "KPI, टैब और pods टेबल",
+   "language": "hi",
+   "video": "FIN-056",
+   "title": "Pod Expenses और missing bills",
+   "start": 36.4,
+   "time": "0:36",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "MCP: finance_pod_expense_pods_table",
+   "language": "hi",
+   "video": "FIN-056",
+   "title": "Pod Expenses और missing bills",
+   "start": 84.7,
+   "time": "1:24",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "Claims employees paid themselves",
+   "language": "en",
+   "video": "FIN-057",
+   "title": "Employee Expenses: review and decide",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "A second pair of eyes",
+   "language": "en",
+   "video": "FIN-057",
+   "title": "Employee Expenses: review and decide",
+   "start": 19.4,
+   "time": "0:19",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "Finance managers decide",
+   "language": "en",
+   "video": "FIN-057",
+   "title": "Employee Expenses: review and decide",
+   "start": 28.6,
+   "time": "0:28",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "Cards, tabs, columns and the review",
+   "language": "en",
+   "video": "FIN-057",
+   "title": "Employee Expenses: review and decide",
+   "start": 34.2,
+   "time": "0:34",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "MCP: employee_employee_expenses_table",
+   "language": "en",
+   "video": "FIN-057",
+   "title": "Employee Expenses: review and decide",
+   "start": 74.9,
+   "time": "1:14",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "कर्मचारियों के खुद चुकाए claims",
+   "language": "hi",
+   "video": "FIN-057",
+   "title": "Employee Expenses: रिव्यू और फ़ैसला",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "दूसरी नज़र",
+   "language": "hi",
+   "video": "FIN-057",
+   "title": "Employee Expenses: रिव्यू और फ़ैसला",
+   "start": 20.7,
+   "time": "0:20",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "Finance manager फ़ैसला करते हैं",
+   "language": "hi",
+   "video": "FIN-057",
+   "title": "Employee Expenses: रिव्यू और फ़ैसला",
+   "start": 28.7,
+   "time": "0:28",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "कार्ड, टैब, कॉलम और रिव्यू",
+   "language": "hi",
+   "video": "FIN-057",
+   "title": "Employee Expenses: रिव्यू और फ़ैसला",
+   "start": 34.5,
+   "time": "0:34",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "MCP: employee_employee_expenses_table",
+   "language": "hi",
+   "video": "FIN-057",
+   "title": "Employee Expenses: रिव्यू और फ़ैसला",
+   "start": 75.7,
+   "time": "1:15",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "The lists behind the forms",
+   "language": "en",
+   "video": "FIN-058",
+   "title": "Expense Settings: the options for every list",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "Why edit lists here",
+   "language": "en",
+   "video": "FIN-058",
+   "title": "Expense Settings: the options for every list",
+   "start": 14.2,
+   "time": "0:14",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "Finance managers",
+   "language": "en",
+   "video": "FIN-058",
+   "title": "Expense Settings: the options for every list",
+   "start": 25.4,
+   "time": "0:25",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "Four tabs and the option table",
+   "language": "en",
+   "video": "FIN-058",
+   "title": "Expense Settings: the options for every list",
+   "start": 31.1,
+   "time": "0:31",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "MCP: finance_expense_options",
+   "language": "en",
+   "video": "FIN-058",
+   "title": "Expense Settings: the options for every list",
+   "start": 80.6,
+   "time": "1:20",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "फ़ॉर्म के पीछे की लिस्ट",
+   "language": "hi",
+   "video": "FIN-058",
+   "title": "Expense Settings: हर लिस्ट के विकल्प",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "लिस्ट यहाँ क्यों बदलें",
+   "language": "hi",
+   "video": "FIN-058",
+   "title": "Expense Settings: हर लिस्ट के विकल्प",
+   "start": 14.6,
+   "time": "0:14",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "Finance manager",
+   "language": "hi",
+   "video": "FIN-058",
+   "title": "Expense Settings: हर लिस्ट के विकल्प",
+   "start": 25.5,
+   "time": "0:25",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "चार टैब और विकल्प टेबल",
+   "language": "hi",
+   "video": "FIN-058",
+   "title": "Expense Settings: हर लिस्ट के विकल्प",
+   "start": 31.3,
+   "time": "0:31",
+   "playlist": "K",
+   "playlist_name": "Expenses"
+  },
+  {
+   "topic": "MCP: finance_expense_options",
+   "language": "hi",
+   "video": "FIN-058",
+   "title": "Expense Settings: हर लिस्ट के विकल्प",
+   "start": 83.7,
+   "time": "1:23",
+   "playlist": "K",
+   "playlist_name": "Expenses"
   },
   {
    "topic": "The defaults for every new order",
@@ -5220,6 +6220,306 @@
    "time": "1:33",
    "playlist": "L",
    "playlist_name": "Settings"
+  },
+  {
+   "topic": "Finance events to Slack",
+   "language": "en",
+   "video": "FIN-062",
+   "title": "Slack alerts: one channel per money event",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Why route events",
+   "language": "en",
+   "video": "FIN-062",
+   "title": "Slack alerts: one channel per money event",
+   "start": 16.9,
+   "time": "0:16",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Who can edit",
+   "language": "en",
+   "video": "FIN-062",
+   "title": "Slack alerts: one channel per money event",
+   "start": 27.8,
+   "time": "0:27",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Thirteen events, channel and test",
+   "language": "en",
+   "video": "FIN-062",
+   "title": "Slack alerts: one channel per money event",
+   "start": 36.3,
+   "time": "0:36",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "MCP: communications_slack_alert_settings",
+   "language": "en",
+   "video": "FIN-062",
+   "title": "Slack alerts: one channel per money event",
+   "start": 88.9,
+   "time": "1:28",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Finance इवेंट से Slack",
+   "language": "hi",
+   "video": "FIN-062",
+   "title": "Slack alerts: हर मनी इवेंट का एक चैनल",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "इवेंट रूट क्यों करें",
+   "language": "hi",
+   "video": "FIN-062",
+   "title": "Slack alerts: हर मनी इवेंट का एक चैनल",
+   "start": 19.1,
+   "time": "0:19",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "कौन बदल सकता है",
+   "language": "hi",
+   "video": "FIN-062",
+   "title": "Slack alerts: हर मनी इवेंट का एक चैनल",
+   "start": 29.8,
+   "time": "0:29",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "तेरह इवेंट, चैनल और टेस्ट",
+   "language": "hi",
+   "video": "FIN-062",
+   "title": "Slack alerts: हर मनी इवेंट का एक चैनल",
+   "start": 38.6,
+   "time": "0:38",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "MCP: communications_slack_alert_settings",
+   "language": "hi",
+   "video": "FIN-062",
+   "title": "Slack alerts: हर मनी इवेंट का एक चैनल",
+   "start": 93.2,
+   "time": "1:33",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "A what-if for one pod",
+   "language": "en",
+   "video": "FIN-063",
+   "title": "Pod Profit Calculator: single pod",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "Price a pod before you run it",
+   "language": "en",
+   "video": "FIN-063",
+   "title": "Pod Profit Calculator: single pod",
+   "start": 17.6,
+   "time": "0:17",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "Finance and city teams",
+   "language": "en",
+   "video": "FIN-063",
+   "title": "Pod Profit Calculator: single pod",
+   "start": 30.2,
+   "time": "0:30",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "Inputs, splits, expenses and results",
+   "language": "en",
+   "video": "FIN-063",
+   "title": "Pod Profit Calculator: single pod",
+   "start": 34.5,
+   "time": "0:34",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "MCP: no tool for this",
+   "language": "en",
+   "video": "FIN-063",
+   "title": "Pod Profit Calculator: single pod",
+   "start": 93.8,
+   "time": "1:33",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "एक pod का what-if",
+   "language": "hi",
+   "video": "FIN-063",
+   "title": "Pod Profit Calculator: सिंगल pod",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "चलाने से पहले pod की कीमत तय करें",
+   "language": "hi",
+   "video": "FIN-063",
+   "title": "Pod Profit Calculator: सिंगल pod",
+   "start": 18.5,
+   "time": "0:18",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "Finance और city टीमें",
+   "language": "hi",
+   "video": "FIN-063",
+   "title": "Pod Profit Calculator: सिंगल pod",
+   "start": 33,
+   "time": "0:33",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "इनपुट, बँटवारा, expenses और नतीजे",
+   "language": "hi",
+   "video": "FIN-063",
+   "title": "Pod Profit Calculator: सिंगल pod",
+   "start": 38.9,
+   "time": "0:38",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "MCP: इसका कोई tool नहीं",
+   "language": "hi",
+   "video": "FIN-063",
+   "title": "Pod Profit Calculator: सिंगल pod",
+   "start": 99.5,
+   "time": "1:39",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "Compare several pods and keep it",
+   "language": "en",
+   "video": "FIN-064",
+   "title": "Pod Profit Calculator: multiple pods, saved comparisons and reports",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "Plan a month of pods",
+   "language": "en",
+   "video": "FIN-064",
+   "title": "Pod Profit Calculator: multiple pods, saved comparisons and reports",
+   "start": 19.3,
+   "time": "0:19",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "Finance and city teams",
+   "language": "en",
+   "video": "FIN-064",
+   "title": "Pod Profit Calculator: multiple pods, saved comparisons and reports",
+   "start": 29,
+   "time": "0:29",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "Saved comparisons, the editor and the report actions",
+   "language": "en",
+   "video": "FIN-064",
+   "title": "Pod Profit Calculator: multiple pods, saved comparisons and reports",
+   "start": 32.2,
+   "time": "0:32",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "MCP: finance_pod_calculators",
+   "language": "en",
+   "video": "FIN-064",
+   "title": "Pod Profit Calculator: multiple pods, saved comparisons and reports",
+   "start": 91.7,
+   "time": "1:31",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "कई pods की तुलना और उसे सहेजना",
+   "language": "hi",
+   "video": "FIN-064",
+   "title": "Pod Profit Calculator: multiple pods, saved comparisons और reports",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "एक महीने के pods की योजना",
+   "language": "hi",
+   "video": "FIN-064",
+   "title": "Pod Profit Calculator: multiple pods, saved comparisons और reports",
+   "start": 19.6,
+   "time": "0:19",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "Finance और city टीमें",
+   "language": "hi",
+   "video": "FIN-064",
+   "title": "Pod Profit Calculator: multiple pods, saved comparisons और reports",
+   "start": 31,
+   "time": "0:30",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "सेव की गई तुलनाएँ, एडिटर और report actions",
+   "language": "hi",
+   "video": "FIN-064",
+   "title": "Pod Profit Calculator: multiple pods, saved comparisons और reports",
+   "start": 35,
+   "time": "0:34",
+   "playlist": "M",
+   "playlist_name": "Calculators"
+  },
+  {
+   "topic": "MCP: finance_pod_calculators",
+   "language": "hi",
+   "video": "FIN-064",
+   "title": "Pod Profit Calculator: multiple pods, saved comparisons और reports",
+   "start": 97.2,
+   "time": "1:37",
+   "playlist": "M",
+   "playlist_name": "Calculators"
   }
  ]
 }

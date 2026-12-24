@@ -1,0 +1,167 @@
+{
+  "id": "PAR-027",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "C",
+    "name": "Venue Studio: register and set up"
+  },
+  "order": 6,
+  "language": "en",
+  "summary": "The Review and Submit section, Submit for review, the status chip and the under-review, approved and rejected-with-notes states, and fixing and resubmitting.",
+  "covers": [
+    {
+      "topic": "What Review and Submit is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: one check, one submit",
+      "start": 12.6,
+      "time": "0:12",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: owners finishing or fixing",
+      "start": 20.7,
+      "time": "0:20",
+      "seg": "s03"
+    },
+    {
+      "topic": "Read, fix and submit",
+      "start": 25.4,
+      "time": "0:25",
+      "seg": "s04"
+    },
+    {
+      "topic": "Statuses, notes and resubmit",
+      "start": 36.6,
+      "time": "0:36",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: venues_submit_venue_final, venues_my_venue",
+      "start": 57.4,
+      "time": "0:57",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 75,
+  "title": "Register a venue 4: review, submit, resubmit",
+  "description": "The Review and Submit section, Submit for review, the status chip and the under-review, approved and rejected-with-notes states, and fixing and resubmitting.",
+  "labels": [
+    "Partners App",
+    "Venue Studio",
+    "register venue",
+    "submit",
+    "review"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 12.33,
+      "time": "0:12",
+      "title": "Why it exists"
+    },
+    {
+      "start": 20.38,
+      "time": "0:20",
+      "title": "Who uses it"
+    },
+    {
+      "start": 25.07,
+      "time": "0:25",
+      "title": "What you can do"
+    },
+    {
+      "start": 57.07,
+      "time": "0:57",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 70.1,
+      "time": "1:10",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "venues_submit_venue_final",
+      "mode": "W"
+    },
+    {
+      "name": "venues_my_venue",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Submit my draft venue for review.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-027.en.1080p.mp4",
+    "PAR-027.en.720p.mp4",
+    "PAR-027.en.480p.mp4",
+    "PAR-027.en.360p.mp4",
+    "PAR-027.en.srt",
+    "PAR-027.en.vtt",
+    "PAR-027.en.transcript.txt",
+    "PAR-027.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-027.en.1080p.mp4",
+      "bytes": 12630216
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-027.en.720p.mp4",
+      "bytes": 5555029
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-027.en.480p.mp4",
+      "bytes": 3014616
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-027.en.360p.mp4",
+      "bytes": 1882765
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s05#3 zoom: not found: {\"text\":\"Status\",\"exact\":false}"
+    ]
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T05:13:38.885Z",
+  "playlist_dir": "C-venue-studio-register-and-set-up",
+  "needs_decision": "Submit is not pressed on production; the review section is shown on a new form and statuses on the Your Venues table."
+}

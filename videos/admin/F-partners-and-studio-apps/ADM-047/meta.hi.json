@@ -1,0 +1,161 @@
+{
+  "id": "ADM-047",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "पार्टनर्स और studio apps"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "पाँच partner Studio apps और वे stores जहाँ हर एक live है। आप Google Play और App Store columns वाली table और Manage builds in Tech button देखेंगे।",
+  "covers": [
+    {
+      "topic": "The Studio apps",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: which app is live where",
+      "start": 16,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 26.9,
+      "time": "0:26",
+      "seg": "s03"
+    },
+    {
+      "topic": "Google Play and App Store status",
+      "start": 30.7,
+      "time": "0:30",
+      "seg": "s04"
+    },
+    {
+      "topic": "Filter and Manage builds",
+      "start": 43.8,
+      "time": "0:43",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: tech_studio_apps",
+      "start": 60.6,
+      "time": "1:00",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 78.93,
+  "title": "Studio apps: Play Store और App Store स्टेटस",
+  "description": "पाँच partner Studio apps और वे stores जहाँ हर एक live है। आप Google Play और App Store columns वाली table और Manage builds in Tech button देखेंगे।",
+  "labels": [
+    "Admin",
+    "studio apps",
+    "play store",
+    "app store"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.7,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 26.61,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 30.43,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 60.27,
+      "time": "1:00",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 74.04,
+      "time": "1:14",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "tech_studio_apps",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Which studio apps are live on Google Play and the App Store?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-047.hi.1080p.mp4",
+    "ADM-047.hi.720p.mp4",
+    "ADM-047.hi.480p.mp4",
+    "ADM-047.hi.360p.mp4",
+    "ADM-047.hi.srt",
+    "ADM-047.hi.vtt",
+    "ADM-047.hi.transcript.txt",
+    "ADM-047.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-047.hi.1080p.mp4",
+      "bytes": 8080023
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-047.hi.720p.mp4",
+      "bytes": 3979514
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-047.hi.480p.mp4",
+      "bytes": 2338646
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-047.hi.360p.mp4",
+      "bytes": 1532860
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T05:31:10.196Z",
+  "playlist_dir": "F-partners-and-studio-apps",
+  "needs_decision": "Read only. Manage builds in Tech is only pointed at, because it opens another console. All five apps show Live on Google Play and Not live yet on the App Store at recording time."
+}

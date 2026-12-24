@@ -1,0 +1,17 @@
+Verification logs
+
+Verification Logs is the shared trail of every vendor check, every one rupee bank check, every admin review and every settings change, newest first.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:25 What it is used for
+0:29 What you can do
+0:57 Do it with MCP
+1:14 Outro
+
+MCP tools: users_verification_logs_table (read-only)
+Sample prompt: "Show failed verifications in the last 7 days without any ID numbers."
+
+#Duncit #Onboarding #Verification #logs #KYC #bankcheck

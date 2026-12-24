@@ -14,6 +14,7 @@ import type { NotetakerSettingsValues } from './notetakerSettings.model';
 import { meetingLines } from './notetaker.transcript';
 import { writeNotes } from './notetaker.notes';
 import { event, updateWithEvent } from './notetaker.events';
+import { planSafely } from './notetaker.delivery.plan';
 
 const HOUR_MS = 3_600_000;
 const DAY_MS = 24 * HOUR_MS;
@@ -24,6 +25,7 @@ export async function makeNotes(meeting: LeanNotetakerMeeting, by = 'system'): P
   const result = await writeNotes(meeting, await meetingLines(meeting));
   if (result.ok) {
     await updateWithEvent(meeting._id, { status: 'COMPLETED', notes: result.notes, notes_status: 'READY', notes_error: '' }, event('NOTES_READY', by));
+    await planSafely({ ...meeting, notes: result.notes }, 'AFTER_NOTES');
   } else {
     await updateWithEvent(meeting._id, { status: 'COMPLETED', notes_status: 'FAILED', notes_error: result.message }, event('NOTES_FAILED', by, result.message));
   }

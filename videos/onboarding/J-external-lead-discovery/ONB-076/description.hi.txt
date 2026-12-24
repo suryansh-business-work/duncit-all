@@ -1,0 +1,17 @@
+रिसर्च शुरू करना (2): फ़िल्टर और रिपीट
+
+Start AI research form के निचले हिस्से में filters हैं: category, keywords, minimum quality और compatibility, capacity, सबसे ऊँची price, repeat, और दो require switches।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:23 किस काम आता है
+0:26 आप क्या कर सकते हैं
+0:58 MCP से कैसे करें
+1:13 समापन
+
+MCP tools: strategic_start_research (बदलाव), strategic_get_research_status (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Research ANCHOR-DEMO-1 for venues with capacity 30-80, minimum quality 60, contact required."
+
+#Duncit #Onboarding #ExternalLeadDiscovery #research #filters #repeat

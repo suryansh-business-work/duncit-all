@@ -1,0 +1,158 @@
+{
+  "id": "CRM-042",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Inside a lead (detail page)"
+  },
+  "order": 29,
+  "language": "en",
+  "summary": "Reading social chats of a lead, with MCP tools.",
+  "covers": [
+    {
+      "topic": "Social chats tab",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "How a chat is matched",
+      "start": 24.2,
+      "time": "0:24",
+      "seg": "s04"
+    },
+    {
+      "topic": "Communications tab",
+      "start": 36,
+      "time": "0:36",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: social chats",
+      "start": 44.6,
+      "time": "0:44",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 63.6,
+  "title": "Social chats tab",
+  "description": "Direct messages with the connected social accounts, matched to the lead by handle, phone or email. View only; no chat exists for this lead.",
+  "labels": [
+    "CRM",
+    "Social chats",
+    "Instagram",
+    "messages",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 14.44,
+      "time": "0:14",
+      "title": "Why it exists"
+    },
+    {
+      "start": 20.12,
+      "time": "0:20",
+      "title": "Who uses it"
+    },
+    {
+      "start": 23.89,
+      "time": "0:23",
+      "title": "What you can do"
+    },
+    {
+      "start": 44.34,
+      "time": "0:44",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 57.18,
+      "time": "0:57",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_chat_history",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_social_chat_history_thread",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show the social chats of this lead.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-042.en.1080p.mp4",
+    "CRM-042.en.720p.mp4",
+    "CRM-042.en.480p.mp4",
+    "CRM-042.en.360p.mp4",
+    "CRM-042.en.srt",
+    "CRM-042.en.vtt",
+    "CRM-042.en.transcript.txt",
+    "CRM-042.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-042.en.1080p.mp4",
+      "bytes": 8979791
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-042.en.720p.mp4",
+      "bytes": 4036745
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-042.en.480p.mp4",
+      "bytes": 2232465
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-042.en.360p.mp4",
+      "bytes": 1444216
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": [
+      "s01#0: anchor \"lead\" not found in the en narration"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only, on one existing venue lead. Tabs are opened and pointed at; nothing is saved, added, generated or deleted. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T19:03:28.671Z",
+  "playlist_dir": "D-inside-a-lead-detail-page"
+}

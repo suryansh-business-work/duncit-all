@@ -1,0 +1,22 @@
+Badges: बनाएँ, एडिट और डिलीट करें
+ADM-057 · HI
+
+[0:05] यह क्या है
+Badges वे rewards हैं जो members Duncit पर कमा सकते हैं। यह page हर badge का grid है, और यह कि उसके लिए क्या करना पड़ता है।
+
+[0:15] यह क्यों है
+क्यों? Rewards members को बार-बार pods में लौटाते हैं।
+
+[0:21] कौन इस्तेमाल करता है
+Engagement team इसे इस्तेमाल करती है।
+
+[0:24] आप क्या कर सकते हैं
+हर card पर badge का नाम, condition और उसकी threshold, और एक छोटा description दिखता है। Legend के लिए दस pods attend करना चाहिए। Duncit Host Partner तब मिलता है जब partner role दिया जाए। Inactive badge पर एक chip लगा होता है।
+New badge एक dialog खोलता है: title, description, square badge image, condition, threshold और sort order। Condition ग्यारह तरह के हैं, जैसे pods attended, किसी एक category के pods, या partner role granted। Active badges अपने आप जाँचे जाते हैं। हम एक example भरकर cancel करते हैं।
+Card का pencil icon वही dialog edit के लिए खोलता है। Bin icon उसे delete करता है, और confirm पूछता है। हम इन पर सिर्फ़ माउस रखते हैं।
+
+[1:18] MCP से कैसे करें
+MCP से करें। असिस्टेंट से कहिए कि तीन pods join करने पर मिलने वाला badge बनाए। वह engagement badges पढ़ता है, फिर reason के साथ engagement create badge चलाता है। Update badge भी इसी तरह चलता है। Delete badge के लिए आपकी हाँ भी चाहिए।
+
+[1:39] समापन
+देखने के लिए धन्यवाद।

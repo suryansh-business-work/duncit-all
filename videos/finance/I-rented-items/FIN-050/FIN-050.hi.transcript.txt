@@ -1,0 +1,20 @@
+Rental Settings
+FIN-050 · HI
+
+[0:05] यह क्या है
+यह है Rental Settings। इसमें वे नियम हैं जिनके तहत हर rented item चलता है: मेहमान किन terms पर सहमत होते हैं, Duncit की commission, और कब क्या लौटाया जाता है।
+
+[0:18] यह क्यों है
+यह क्यों है? आप commission, refund और डिपॉज़िट के नियम एक बार तय करते हैं, और हर rental उन्हें मानती है। जो rental पहले से बंद है वह उन्हीं नियमों पर रहती है जिन पर बंद हुई थी।
+
+[0:33] कौन इस्तेमाल करता है
+Finance manager ये नियम बदलते हैं। Analyst इन्हें पढ़ सकते हैं।
+
+[0:39] आप क्या कर सकते हैं
+Rentals are on मुख्य स्विच है। बंद करने पर Pod Rent हर जगह छिप जाता है और नई rentals मना हो जाती हैं, जबकि पहले से चुकाई rentals चलती रहती हैं। Terms and conditions rich text है जिस पर हर मेहमान किराये से पहले सहमत होता है, और Improve with AI उसे शब्द देने में मदद कर सकता है। Duncit commission on rent एक प्रतिशत है, जो सिर्फ़ किराये से कटता है, डिपॉज़िट से कभी नहीं। Refund rent when a guest leaves the pod तब लागू होता है जब उनकी जगह भर जाए, और रद्द pod हमेशा किराया और डिपॉज़िट लौटाता है। Deposits are refundable तय करता है कि मेहमान को डिपॉज़िट वापस मिले या नहीं। चालू होने पर, चीज़ लौटने के बाद Duncit डिपॉज़िट, नुक़सान के दावे को घटाकर, Razorpay से लौटाता है। बंद होने पर पूरा डिपॉज़िट venue के payout में जाता है। Renting closes pod से पहले के घंटे तय करता है। और Auto-release deposits after pod के बाद के वे दिन तय करता है जब बिना चिह्नित चीज़ लौटी मानी जाती है। Save की तरफ़ सिर्फ़ इशारा है।
+
+[1:50] MCP से कैसे करें
+MCP से करने का तरीका: Claude से अभी की rental settings माँगिए। यह venues_rental_settings चलाता है, सिर्फ़ पढ़ने के लिए। बदलाव venues_update_rental_settings से होता है, जिसे वजह चाहिए।
+
+[2:07] समापन
+अगले वीडियो में Business Identity और live इनवॉइस प्रीव्यू। धन्यवाद।

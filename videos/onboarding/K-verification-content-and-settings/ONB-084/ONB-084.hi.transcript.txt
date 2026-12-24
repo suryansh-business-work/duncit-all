@@ -1,0 +1,21 @@
+ऑनबोर्डिंग प्रश्न टेबल
+ONB-084 · HI
+
+[0:05] यह क्या है
+Onboarding Questions वह table है जिसमें venues, hosts, club admins, brands और freelancers के जुड़ने से पहले के सवाल और Duncit के जवाब हैं।
+
+[0:16] यह क्यों है
+Staff और Ask bot applicants को हर बार एक ही तरह जवाब देते हैं, इसलिए call पर कोई अंदाज़े से नहीं बोलता।
+
+[0:24] किस काम आता है
+Onboarding managers और support team।
+
+[0:28] आप क्या कर सकते हैं
+हर row में सवाल अपने जवाब और tags के साथ, audience chip, sort order, और Active या Hidden status है। सिर्फ़ Active entries bot इस्तेमाल करता है। हर column पर filter है।
+Search सवालों, जवाबों और tags के अंदर खोजता है, जो call के दौरान काम आता है। एक शब्द टाइप कीजिए और table तुरंत छोटी हो जाती है। Row actions से entry edit या delete होती है।
+
+[0:57] MCP से कैसे करें
+पूछिए कि police verification के बारे में कौन से सवाल हैं। असिस्टेंट onboarding onboarding questions table से खोजता है, जो सिर्फ़ पढ़ता है। Table में कुछ नहीं बदलता।
+
+[1:11] समापन
+देखने के लिए धन्यवाद।

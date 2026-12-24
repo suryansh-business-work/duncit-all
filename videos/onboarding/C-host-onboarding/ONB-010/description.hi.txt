@@ -1,0 +1,17 @@
+होस्ट अनुरोध को एकनॉलेज करें
+
+Acknowledge host request का पहला कदम है। Staff मानते हैं कि उन्होंने request देखी और लिखते हैं कि host से किसने बात की।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:24 किस काम आता है
+0:28 आप क्या कर सकते हैं
+1:10 MCP से कैसे करें
+1:27 समापन
+
+MCP tools: hosts_acknowledge_host_request (बदलाव), hosts_host_requests_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Acknowledge the host request with request number HR-DEMO-1."
+
+#Duncit #Onboarding #hostrequests #acknowledge #contact

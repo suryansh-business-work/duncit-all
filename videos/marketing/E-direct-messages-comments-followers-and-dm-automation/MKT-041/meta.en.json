@@ -1,0 +1,169 @@
+{
+  "id": "MKT-041",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "Working one chat: the thread with each message's menu (copy, delete where the network allows), the chat header, the messaging window state and why a closed window stops replies, and the composer basics.",
+  "covers": [
+    {
+      "topic": "What the conversation view is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: reply where you read",
+      "start": 13,
+      "time": "0:12",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: support and sales replies",
+      "start": 20,
+      "time": "0:19",
+      "seg": "s03"
+    },
+    {
+      "topic": "Messages and their menu",
+      "start": 23.7,
+      "time": "0:23",
+      "seg": "s04"
+    },
+    {
+      "topic": "The messaging window and the composer",
+      "start": 40,
+      "time": "0:39",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: read, send, delete",
+      "start": 64,
+      "time": "1:04",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 93.83,
+  "title": "Working a chat: thread and composer basics",
+  "description": "Working one chat: the thread with each message's menu (copy, delete where the network allows), the chat header, the messaging window state and why a closed window stops replies, and the composer basics.",
+  "labels": [
+    "Marketing",
+    "chat thread",
+    "composer",
+    "messaging window",
+    "DMs"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 12.7,
+      "time": "0:12",
+      "title": "Why it exists"
+    },
+    {
+      "start": 19.68,
+      "time": "0:19",
+      "title": "Who uses it"
+    },
+    {
+      "start": 23.36,
+      "time": "0:23",
+      "title": "What you can do"
+    },
+    {
+      "start": 63.74,
+      "time": "1:03",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 83.6,
+      "time": "1:23",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_conversation",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_send_social_chat_message",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_delete_social_message",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "Summarise this chat and draft a reply; do not send.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-041.en.1080p.mp4",
+    "MKT-041.en.720p.mp4",
+    "MKT-041.en.480p.mp4",
+    "MKT-041.en.360p.mp4",
+    "MKT-041.en.srt",
+    "MKT-041.en.vtt",
+    "MKT-041.en.transcript.txt",
+    "MKT-041.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-041.en.1080p.mp4",
+      "bytes": 17889189
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-041.en.720p.mp4",
+      "bytes": 7957233
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-041.en.480p.mp4",
+      "bytes": 4205968
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-041.en.360p.mp4",
+      "bytes": 2621159
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Every open chat on production belongs to a real person, so the video works in one already-read chat whose messages are only shared posts; its messaging window is closed, so typing and sending are explained, not shown. Record on a test account if wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T21:05:04.431Z",
+  "playlist_dir": "E-direct-messages-comments-followers-and-dm-automation"
+}

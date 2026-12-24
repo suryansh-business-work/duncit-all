@@ -1,0 +1,22 @@
+Communications tab: call and email log, recordings
+CRM-051 · EN
+
+[0:05] What it is
+The Communications tab is the full contact history of one lead. Every call and every email made from the CRM lands here, newest first.
+
+[0:16] Why it exists
+Anyone on the team can see who called, when, for how long and what it cost, with the recording as proof.
+
+[0:24] Who uses it
+Sales people before a follow-up, and managers reviewing contact quality.
+
+[0:29] What you can do
+The chips filter the list: All, Email or Call, each with its count. The search box finds a call or email by number, name or subject.
+Each call shows the number dialled, the status, and the carrier, here Vobiz. Below are the calling number, the cost, the billed seconds and why the call ended. The player plays the recording, and the transcript sits under it.
+A call made from your own phone has no carrier bill, and shows No recording yet until a recording is synced from the CRM app.
+
+[1:06] Do it with MCP
+With MCP, ask: show calls to this lead in the last 7 days. crm_communication_logs filters by lead, type and dates, and crm_communication_log opens one entry with its transcript and summary. Both only read.
+
+[1:25] Outro
+Next, transcripts and AI summaries. Thanks for watching.

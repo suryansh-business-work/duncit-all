@@ -1,0 +1,21 @@
+Real-Time Dashboard: ग्रोथ, प्लेटफ़ॉर्म, मैप और डाउनलोड
+ADM-014 · HI
+
+[0:05] यह क्या है
+KPI tiles के नीचे board के panels हैं: registration growth, platform के हिसाब से sign-ups, city के हिसाब से members, store downloads, और एक cities table।
+
+[0:17] यह क्यों है
+क्यों? ये दिखाते हैं कि members कहाँ से, किस device पर, और कितनी तेज़ी से आ रहे हैं।
+
+[0:25] कौन इस्तेमाल करता है
+Marketing और city teams ये panels पढ़ती हैं।
+
+[0:29] आप क्या कर सकते हैं
+Donut sign-ups को Android, iOS और mWeb में बाँटता है। पुराने अकाउंट का platform दर्ज न हो सकता है, और एक note बताता है कि कितने हैं। Map city के हिसाब से members दिखाता है, और store downloads panel app stores से हुए downloads।
+Cities table हर city को उसके registered members, platforms, period में नए members, growth और active now के साथ दिखाती है। इसमें column filters, column chooser और download है।
+
+[1:01] MCP से कैसे करें
+MCP से करें। पूछिए कि पिछले सात दिनों में किन पाँच cities में सबसे ज़्यादा sign up हुए, और कितना हिस्सा iOS से आया। असिस्टेंट analytics live users dashboard चलाता है, जो सिर्फ़ पढ़ता है, और table वाले डेटा से cities को क्रम में रखता है।
+
+[1:22] समापन
+देखने के लिए धन्यवाद।

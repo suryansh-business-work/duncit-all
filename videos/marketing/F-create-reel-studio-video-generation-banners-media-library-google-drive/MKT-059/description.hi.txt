@@ -1,0 +1,17 @@
+Create with AI: brief, concepts, script, storyboard
+
+Reel Studio › Create: चार steps का guided flow। Brief लिखें (reel किस बारे में है, audience, tone, length), concept चुनें, script edit करें, और storyboard को timeline पर apply करें।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:20 कौन इस्तेमाल करता है
+0:24 आप क्या कर सकते हैं
+0:55 MCP से कैसे करें
+1:14 समापन
+
+MCP tools: marketing_generate_reel_ideas (बदलाव), marketing_generate_reel_script (बदलाव), marketing_apply_reel_storyboard (बदलाव), marketing_recommend_next_reel (बदलाव)
+सैंपल प्रॉम्प्ट: "Give me 3 reel concepts for a pod launch."
+
+#Duncit #Marketing #reelstudio #createwithai #script #storyboard

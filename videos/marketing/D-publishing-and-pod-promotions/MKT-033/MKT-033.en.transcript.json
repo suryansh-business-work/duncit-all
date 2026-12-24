@@ -1,0 +1,56 @@
+{
+  "id": "MKT-033",
+  "lang": "en",
+  "duration": 89.35,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 12.46,
+      "text": "Open any post and a drawer shows everything about it: what was posted, where, and how it did."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.12,
+      "end": 20.7,
+      "text": "Why? The results sit right beside the post, so you learn what works without opening another page."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.8,
+      "end": 25.91,
+      "text": "Editors open it after a post has gone out."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.56,
+      "end": 42.38,
+      "text": "The drawer shows the insights synced from the network and when they were read. When the network has not reported newer figures, a note says so. Below are the comments, and the AI analysis you can ask for, which uses credits."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.03,
+      "end": 59.77,
+      "text": "Each post has its actions: Duplicate copies it into a new post, Quality scores it, and Delete removes it, with a choice to delete it from the network too. A scheduled post can be edited, or dragged to another day on the calendar to reschedule it."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 60.43,
+      "end": 80.91,
+      "text": "With MCP, ask: how did last Friday's reel do on each account? The assistant reads marketing_social_post_insights and marketing_social_post. marketing_update_scheduled_social_post edits or moves a post, and marketing_delete_scheduled_social_post asks you to confirm."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 82.56,
+      "end": 88.45,
+      "text": "Next, Post quality checks and the quality report. Thanks for watching."
+    }
+  ]
+}

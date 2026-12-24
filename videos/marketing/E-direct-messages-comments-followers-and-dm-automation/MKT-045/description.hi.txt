@@ -1,0 +1,17 @@
+Chat को CRM lead से map करें या lead बनाएँ
+
+Chat में Lead and mapping: handle, phone या email से chat को Venue, Host, Ecomm, Creator, Community या WhatsApp lead से मिलाना, map, बदलना या unmap करना, lead बनाना, pipeline lead को CRM में जोड़ना और CRM में खोलना।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:12 यह क्यों है
+0:22 कौन इस्तेमाल करता है
+0:26 आप क्या कर सकते हैं
+1:01 MCP से कैसे करें
+1:24 समापन
+
+MCP tools: marketing_social_chat_lead_options (सिर्फ़ पढ़ना), marketing_map_social_conversation (बदलाव), marketing_unmap_social_conversation (बदलाव), marketing_create_lead_from_social_conversation (बदलाव), marketing_promote_marketing_lead_to_crm (बदलाव)
+सैंपल प्रॉम्प्ट: "Find the lead for this chat and map it; do not create one."
+
+#Duncit #Marketing #CRM #leadmapping #DMs #leads

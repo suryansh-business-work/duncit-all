@@ -1,0 +1,17 @@
+Starting a research (1): radius, targets and sources
+
+The Start AI research form begins with three choices: the radius, what to look for, and what to include. It is opened from an anchor's row menu.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:26 What it is used for
+0:28 What you can do
+0:59 Do it with MCP
+1:18 Outro
+
+MCP tools: strategic_resolve_location (writes), strategic_start_research (writes)
+Sample prompt: "Start research around ANCHOR-DEMO-1 for venues within 5 km. Show me where it resolved the place first."
+
+#Duncit #Onboarding #ExternalLeadDiscovery #research #radius #sources

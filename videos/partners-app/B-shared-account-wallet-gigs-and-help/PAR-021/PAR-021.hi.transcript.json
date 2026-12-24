@@ -1,0 +1,56 @@
+{
+  "id": "PAR-021",
+  "lang": "hi",
+  "duration": 92.46,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.56,
+      "text": "Change Requests पेज के दो हिस्से हैं। Waiting on you में वे pods हैं जिन्हें आपका जवाब चाहिए। Your requests में वह है जो आपने माँगा।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.22,
+      "end": 25.39,
+      "text": "क्यों? हर बदलाव पर एक साफ़ फ़ैसला होता है, जो record होता है, ताकि कोई अंदाज़ा न लगाए।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.05,
+      "end": 34.7,
+      "text": "वह side जिसे request मिलती है: host जिसे pod लेने को कहा गया, venue जिससे नया slot माँगा गया, या club admin।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 35.36,
+      "end": 48.91,
+      "text": "जब कुछ आपका इंतज़ार कर रहा हो, उसका card pod, reason और attendees दिखाता है। Approve करें तो pod आपका हो जाता है, या pass कर दें। दोनों पहले confirm माँगते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 49.57,
+      "end": 66.83,
+      "text": "Your requests में खुली request withdraw की जा सकती है। यह वाली पहले से Withdrawn है। Venue बदलने पर, takeover window दूसरे venue को समय खत्म होने से पहले आगे आने देती है। यही पेज Venue और Club Admin Studio में भी है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 67.49,
+      "end": 86.19,
+      "text": "पूछिए: मेरा इंतज़ार कर रहे change requests दिखाओ। Assistant pods pod change requests चलाता है, जो सिर्फ़ पढ़ता है। Offer के लिए pods offer pod change, और अपनी request withdraw करने के लिए pods withdraw pod change, जो आपकी हाँ का इंतज़ार करता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 87.86,
+      "end": 89.96,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

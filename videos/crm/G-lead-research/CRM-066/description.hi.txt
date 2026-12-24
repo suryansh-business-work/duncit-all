@@ -1,0 +1,17 @@
+कैंडिडेट ड्रॉअर: एविडेंस और स्कोर
+
+Review एक कैंडिडेट को ड्रॉअर में खोलता है: स्कोर और qualification, विवरण, वह कहाँ मिला, हर criterion का स्कोर, हर सबूत उसके source और दर्ज करने वाले के साथ, और जो सबूत अभी बाक़ी है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:20 यह क्यों है
+0:25 कौन इस्तेमाल करता है
+0:31 आप क्या कर सकते हैं
+1:37 MCP से कैसे करें
+1:55 समापन
+
+MCP tools: crm_crm_lead_candidate (सिर्फ़ पढ़ना), get_lead_quality_details (सिर्फ़ पढ़ना), verify_lead_evidence (बदलाव)
+सैंपल प्रॉम्प्ट: "Why is this candidate scored 85?"
+
+#Duncit #CRM #LeadResearch #candidate #evidence #scorebreakdown #MCP

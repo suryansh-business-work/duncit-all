@@ -1,0 +1,17 @@
+स्ट्रैटेजिक नेटवर्क टैब
+
+venue, host या community से जुड़े partners, score evidence और मैप के साथ। टैब खोलने से कोई research शुरू नहीं होती; इस लीड की research अभी नहीं हुई।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:23 कौन इस्तेमाल करता है
+0:27 आप क्या कर सकते हैं
+0:51 MCP से कैसे करें
+1:05 समापन
+
+MCP tools: onboarding_strategic_lead_network (सिर्फ़ पढ़ना), strategic_get_connections (सिर्फ़ पढ़ना), strategic_get_score_evidence (सिर्फ़ पढ़ना), onboarding_sync_strategic_crm (बदलाव)
+सैंपल प्रॉम्प्ट: "Show strategic connections for this lead with evidence."
+
+#Duncit #CRM #StrategicNetwork #connections #evidence #MCP

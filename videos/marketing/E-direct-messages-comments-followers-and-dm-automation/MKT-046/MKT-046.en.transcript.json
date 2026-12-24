@@ -1,0 +1,56 @@
+{
+  "id": "MKT-046",
+  "lang": "en",
+  "duration": 65.05,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 10.34,
+      "text": "Any duncit.com link you send in a chat becomes a tracked link."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 12.3,
+      "end": 18.28,
+      "text": "Why? You learn whether the message worked: did they open the link, and when."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 18.94,
+      "end": 22.41,
+      "text": "Sales staff use it to decide when to follow up."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.07,
+      "end": 30.56,
+      "text": "Each message with a link gets link insights: how many clicks, where they came from, and on what device or browser."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 31.22,
+      "end": 42.57,
+      "text": "The who-clicked table lists each click. When the person has not allowed tracking, no name is shown, only the click. This chat has no tracked links yet."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 43.22,
+      "end": 56.36,
+      "text": "With MCP, ask: who opened the link in this chat? The assistant reads marketing_social_chat_link_insights and marketing_social_chat_link_clicks. Both only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 58.04,
+      "end": 64.15,
+      "text": "Next, Export chats and AI review of a period. Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+Portal App Setting: chat and Apps buttons per portal
+
+A table of every registered portal, website and app, with a switch for the Chat with a coworker button and one for the Apps drawer. You see the table and its switches. No switch is flipped.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:22 Who uses it
+0:25 What you can do
+0:56 Do it with MCP
+1:16 Outro
+
+MCP tools: platform_portal_modes_table (read-only), platform_set_portal_app_features (writes)
+Sample prompt: "Turn off the Apps button on the Marketing portal."
+
+#Duncit #Admin #portalappsettings #chat #appsdrawer

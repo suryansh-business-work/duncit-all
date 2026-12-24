@@ -1,0 +1,112 @@
+WEBVTT
+
+1
+00:00:05.849 --> 00:00:10.342
+The totals row and the two cards under the
+chart tell you how the whole funnel is
+
+2
+00:00:10.362 --> 00:00:11.262
+doing.
+
+3
+00:00:11.838 --> 00:00:13.901
+You know where to act first.
+
+4
+00:00:14.701 --> 00:00:17.451
+Sales managers, in the weekly review.
+
+5
+00:00:18.244 --> 00:00:22.219
+Leads, Open, Won and Lost count the leads
+in this view.
+
+6
+00:00:22.857 --> 00:00:27.182
+Win rate is won out of every lead that
+closed, won or lost.
+
+7
+00:00:27.857 --> 00:00:31.007
+Lead to win is won out of every lead in
+the funnel.
+
+8
+00:00:31.797 --> 00:00:36.297
+Expected wins counts every open lead at
+its stage's win chance.
+
+9
+00:00:36.960 --> 00:00:41.260
+Days to win runs from the day a lead was
+added to the day it was won.
+
+10
+00:00:41.922 --> 00:00:46.022
+Stale leads are open leads waiting longer
+than their stage allows.
+
+11
+00:00:46.824 --> 00:00:51.012
+The Bottleneck chip marks the stage that
+holds leads back the most.
+
+12
+00:00:51.674 --> 00:00:56.479
+The yellow banner warns when some leads
+have a status that is no longer a stage,
+
+13
+00:00:56.499 --> 00:00:58.412
+so the chart cannot draw them.
+
+14
+00:00:59.209 --> 00:01:04.552
+Under the chart, Lost leads counts lost
+leads per lost stage, the reason they were
+
+15
+00:01:04.572 --> 00:01:05.472
+closed.
+
+16
+00:01:06.009 --> 00:01:09.409
+Here all of them sit under one stage,
+Lost.
+
+17
+00:01:10.084 --> 00:01:14.284
+By lead type shows leads,
+won and lead to win for each type.
+
+18
+00:01:15.081 --> 00:01:19.994
+With MCP, ask which stage is the
+bottleneck and why leads are lost.
+
+19
+00:01:20.669 --> 00:01:25.211
+crm_crm_lead_funnel returns the
+bottleneck, the lost counts and the
+
+20
+00:01:25.231 --> 00:01:26.131
+totals.
+
+21
+00:01:26.768 --> 00:01:30.331
+When there is nothing to divide,
+it says not enough data.
+
+22
+00:01:30.994 --> 00:01:32.294
+It only reads.
+
+23
+00:01:34.101 --> 00:01:36.851
+Next, AI insights on the funnel.
+
+24
+00:01:37.514 --> 00:01:38.951
+Thanks for watching.

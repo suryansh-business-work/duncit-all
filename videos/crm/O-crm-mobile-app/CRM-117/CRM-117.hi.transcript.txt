@@ -1,0 +1,22 @@
+CRM ऐप डाउनलोड और इंस्टॉल
+CRM-117 · HI
+
+[0:05] यह क्या है
+CRM Mobile App के नीचे Download CRM App पेज Duncit CRM के सबसे नए builds देता है: Android के लिए APK और AAB, और iPhone के लिए IPA।
+
+[0:17] यह क्यों है
+स्टाफ़ फ़ोन से leads, reminders और calls सँभालता है। Android पर app हर call log भी करता है और CRM से caller ID दिखाता है।
+
+[0:28] कौन इस्तेमाल करता है
+CRM टीम का हर व्यक्ति जो app install करता है, और testers जिन्हें staging build चाहिए।
+
+[0:35] आप क्या कर सकते हैं
+Android card में version, build number, size और build की तारीख दिखती है। Download APK वह file है जो फ़ोन में install होती है। Download AAB सिर्फ़ Google Play पर publish करने के लिए है।
+Copy link APK का पता copy करता है, फ़ोन पर भेजने के लिए। फिर चार install steps चलिए: download, browser से installs की अनुमति, अपने सामान्य email और password से sign in, और phone, call log और notifications की अनुमति।
+iPhone पर उसी card में IPA है, लेकिन iPhone app को TestFlight से install करता है: Tech से अपनी Apple ID जुड़वाइए, TestFlight install कीजिए, invitation खोलिए। Staging build बनने पर staging card production के बग़ल में दिखता है।
+
+[1:25] MCP से कैसे करें
+MCP में पूछिए: CRM app का सबसे नया build कौन सा है? tech_crm_app_download सबसे नए Android और iPhone builds, उनके file links के साथ देता है।
+
+[1:39] समापन
+अगले वीडियो में app settings: Security Verification। धन्यवाद।

@@ -1,0 +1,49 @@
+{
+  "id": "FIN-054",
+  "lang": "hi",
+  "duration": 136.95,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.78,
+      "text": "यह है Duncit Expenses, कंपनी के ख़र्च का बही-खाता। एक पंक्ति एक expense है। खोलने के लिए पंक्ति पर क्लिक कीजिए।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.44,
+      "end": 26.79,
+      "text": "यह क्यों है? ख़र्च हुए हर रुपये के लिए category, भुगतान करने वाला व्यक्ति और रसीद चाहिए। यही बही-खाते को भरोसेमंद बनाता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.45,
+      "end": 35.17,
+      "text": "Finance टीम इसे इस्तेमाल करती है। Manager expenses जोड़ते और बदलते हैं, और analyst पढ़ते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 35.82,
+      "end": 96.48,
+      "text": "ऊपर चिप्स Gross, वेंडर से लौटा Refund, और Net दिखाते हैं, expenses की संख्या के साथ, और फिर हर category का कुल। नीचे टेबल है, जिसमें Date, Category, expense किससे जुड़ा है Related From, Vendor, Gross रकम, Compensated रकम, Compensation status और Net हैं। अब New expense बटन। ड्रॉअर Date, Category, Amount, और Expense Related From माँगता है, यानी pod, host, venue या club, Related entity के साथ। फिर Vendor या payee, किसने भुगतान किया Paid by, Payment method, Reference या transaction id, और रसीद। आप लिंक चिपका सकते हैं या इमेज या PDF अपलोड कर सकते हैं। Description फ़ॉर्म को पूरा करता है, और एक compensation ब्लॉक दर्ज करता है कि किसी को पैसा लौटाना है या नहीं। Add expense उसे सेव करता है। हम उसकी जगह Cancel करते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 98.49,
+      "end": 127.1,
+      "text": "MCP से करने का तरीका: Claude से कहिए कि रकम, category, payment method और तारीख़ के साथ expense जोड़े। अगर कुछ ज़रूरी छूटा है तो वह आपसे पूछता है, और कभी अंदाज़ा नहीं लगाता। यह finance_create_expense, finance_update_expense और पढ़ने वाले tools finance_expenses_table, finance_expense_summary व finance_expense_related_entities इस्तेमाल करता है। write को वजह चाहिए।"
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 128.77,
+      "end": 136.05,
+      "text": "अगले वीडियो में Duncit Expenses: compensation, vendor refunds और timeline। धन्यवाद।"
+    }
+  ]
+}

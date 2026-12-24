@@ -1,0 +1,56 @@
+{
+  "id": "PAR-025",
+  "lang": "en",
+  "duration": 73.38,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.31,
+      "text": "Venue Documents is step two of the registration form: the papers that prove the venue is yours and may run events."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.97,
+      "end": 21.43,
+      "text": "Why? Duncit approves a venue only with paperwork, so members are safe and payouts are legal."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.08,
+      "end": 29.22,
+      "text": "Every new owner. Owners registered for GST or with a business PAN fill those parts too."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.89,
+      "end": 38.68,
+      "text": "Each row is a document type and a file, such as a trade licence or a rent agreement. Add a row for every proof you have."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 39.34,
+      "end": 51.68,
+      "text": "Turn on GSTIN if you are registered, then type the number and attach the certificate. Turn on PAN the same way. These numbers are never typed into an AI chat."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 52.33,
+      "end": 67.12,
+      "text": "Ask: add a licence document to my draft venue. The assistant uses venues submit venue step2, a write. Upload the files and type GSTIN or PAN in the console yourself, never in the chat."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 68.78,
+      "end": 70.36,
+      "text": "Thanks for watching."
+    }
+  ]
+}

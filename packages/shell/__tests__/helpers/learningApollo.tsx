@@ -6,6 +6,7 @@
  */
 import type { ReactElement } from 'react';
 import { render } from '@testing-library/react';
+import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { ApolloClient, ApolloLink, InMemoryCache } from '@apollo/client';
 import { ApolloProvider } from '@apollo/client/react';
 import { Observable } from '@apollo/client/utilities';
@@ -45,7 +46,12 @@ export function scriptedLink(answers: Readonly<Record<string, ScriptedAnswer>>, 
 /** Renders `ui` under a client answering from `answers`; `sent` collects every operation. */
 export function renderWithLearningApollo(ui: ReactElement, answers: Readonly<Record<string, ScriptedAnswer>>, sent: SentOperation[] = []) {
   const client = new ApolloClient({ link: scriptedLink(answers, sent), cache: new InMemoryCache() });
-  return render(<ApolloProvider client={client}>{ui}</ApolloProvider>);
+  // The player reads the theme (breakpoints), as it always has inside a console.
+  return render(
+    <ThemeProvider theme={createTheme()}>
+      <ApolloProvider client={client}>{ui}</ApolloProvider>
+    </ThemeProvider>,
+  );
 }
 
 /** A Learning row as the server sends it. */

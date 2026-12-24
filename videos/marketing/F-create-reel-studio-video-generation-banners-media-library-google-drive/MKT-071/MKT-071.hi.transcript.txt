@@ -1,0 +1,21 @@
+Edit और Final video: edit बनाएँ और export
+MKT-071 · HI
+
+[0:05] यह क्या है
+Edit और Final video आखिरी steps हैं: चुने हुए clips एक video में जुड़ते हैं।
+
+[0:11] यह क्यों है
+क्यों? ताकि post करने लायक एक video मिले, clips का folder नहीं।
+
+[0:17] कौन इस्तेमाल करता है
+यह हर video का आखिरी step है।
+
+[0:21] आप क्या कर सकते हैं
+आपके चुने clips से edit बनाइए। Text, music और captions जोड़ने के लिए उसे Reel Studio में खोलिए, किसी भी reel की तरह।
+Final video में exports की list है, हर एक के लिए Download MP4 button के साथ। यहाँ अभी कोई video नहीं है, इसलिए ये tabs इस account पर नहीं दिखाए गए।
+
+[0:44] MCP से कैसे करें
+MCP से marketing_build_video_gen_reel edit बनाता है; यह reel के scenes बदल देता है, इसलिए confirm माँगता है। फिर Reel Studio के export tools MP4 render करके list करते हैं।
+
+[0:58] समापन
+अगले वीडियो में Share page, public या private और video insights। धन्यवाद।

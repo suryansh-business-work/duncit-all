@@ -1,0 +1,56 @@
+{
+  "id": "ONB-083",
+  "lang": "hi",
+  "duration": 86.33,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 15.53,
+      "text": "Verification Settings में एक चुनाव और दो नंबर हैं: PAN और Aadhaar कौन सा vendor जाँचेगा, और एक व्यक्ति दिन में कितने checks शुरू कर सकता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.19,
+      "end": 25.08,
+      "text": "एक समय में सिर्फ़ एक vendor चालू रह सकता है। चुनाव और caps असली KYC में cost और misuse को नियंत्रित करते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.74,
+      "end": 29.43,
+      "text": "Onboarding managers, tech team की सहमति के साथ।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.1,
+      "end": 51.67,
+      "text": "Radio list में None है, यानी admin हर card हाथ से देखता है, फिर Sandbox, Cashfree और Surepass। जिस vendor की keys नहीं हैं वह धुँधला रहता है और note बताता है: पहले Tech, Environment, KYC verification में keys जोड़ें। Keys खुद Tech portal में रहती हैं, यहाँ कभी नहीं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 52.33,
+      "end": 65.95,
+      "text": "उसके नीचे KYC और bank check के daily caps हैं। Save तब तक धुँधला रहता है जब तक कुछ बदलता नहीं। मैं screen पढ़ता हूँ और सब कुछ जैसा है वैसा छोड़ता हूँ।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 66.61,
+      "end": 80.06,
+      "text": "असिस्टेंट vendor और caps को users verification settings से पढ़ता है। उन्हें users update verification settings से बदलना रुककर आपकी हाँ माँगता है, क्योंकि इससे असली KYC बदलता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 81.73,
+      "end": 83.83,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

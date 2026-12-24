@@ -1,0 +1,56 @@
+{
+  "id": "ADM-054",
+  "lang": "hi",
+  "duration": 79.97,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.36,
+      "text": "Location dialog के अंदर Localities and Areas editor है: शहर के neighbourhoods, हर एक pin code के साथ।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.01,
+      "end": 19.23,
+      "text": "क्यों? Pods और partners locality के हिसाब से मिलाए जाते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.9,
+      "end": 22.47,
+      "text": "City teams इसे इस्तेमाल करती हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.13,
+      "end": 35.02,
+      "text": "Add Area एक row जोड़ता है: locality का नाम और उसका pin code लिखिए। Row का remove icon उसे फिर हटा देता है। List शहर के साथ ही सेव होती है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 35.67,
+      "end": 53.05,
+      "text": "Fill with AI शहर के लिए localities सुझाता है। यह AI call करता है और list भर देता है, इसलिए सेव करने से पहले नतीजा जाँचिए। Save दबाने तक कुछ सेव नहीं होता। हम बस माउस रखते हैं, और cancel करते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 53.71,
+      "end": 73.7,
+      "text": "MCP से करें। असिस्टेंट से कहिए कि किसी शहर की localities सुझाए और सेव करने से पहले दिखाए। वह ai ai fill location areas चलाता है, जो सिर्फ़ सुझाव देता है। जब तक reason के साथ platform update location न चले, कुछ सेव नहीं होता।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 75.37,
+      "end": 77.47,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

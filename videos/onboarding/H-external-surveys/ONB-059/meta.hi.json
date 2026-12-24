@@ -1,0 +1,164 @@
+{
+  "id": "ONB-059",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "एक्सटर्नल सर्वे"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "सवालों के दूसरे समूह में Section, Rating, Net Promoter Score, Number, Email, Phone और Date हैं।",
+  "covers": [
+    {
+      "topic": "The scale, number and contact types",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: clean numbers and contacts",
+      "start": 14.1,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 21.2,
+      "time": "0:21",
+      "seg": "s03"
+    },
+    {
+      "topic": "Section, Rating, Net Promoter Score and Number",
+      "start": 23.6,
+      "time": "0:23",
+      "seg": "s04"
+    },
+    {
+      "topic": "Email, Phone and Date",
+      "start": 45.6,
+      "time": "0:45",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: onboarding_update_external_survey",
+      "start": 56.4,
+      "time": "0:56",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 73.47,
+  "title": "प्रश्न प्रकार (2): स्केल, नंबर और संपर्क",
+  "description": "सवालों के दूसरे समूह में Section, Rating, Net Promoter Score, Number, Email, Phone और Date हैं।",
+  "labels": [
+    "Onboarding",
+    "external surveys",
+    "question types",
+    "rating",
+    "NPS",
+    "contact"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 13.8,
+      "time": "0:13",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 20.92,
+      "time": "0:20",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 23.25,
+      "time": "0:23",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 56.12,
+      "time": "0:56",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 68.56,
+      "time": "1:08",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_update_external_survey",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Add an NPS question 'How likely are you to recommend Duncit' to survey SURVEY-DEMO-1.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-059.hi.1080p.mp4",
+    "ONB-059.hi.720p.mp4",
+    "ONB-059.hi.480p.mp4",
+    "ONB-059.hi.360p.mp4",
+    "ONB-059.hi.srt",
+    "ONB-059.hi.vtt",
+    "ONB-059.hi.transcript.txt",
+    "ONB-059.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-059.hi.1080p.mp4",
+      "bytes": 9170919
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-059.hi.720p.mp4",
+      "bytes": 4487237
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-059.hi.480p.mp4",
+      "bytes": 2534868
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-059.hi.360p.mp4",
+      "bytes": 1636480
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s04#4 hover: not found: {\"text\":\"Scale\",\"nth\":0,\"exact\":false}"
+    ]
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T06:12:25.706Z",
+  "playlist_dir": "H-external-surveys",
+  "needs_decision": "Questions were only added on the screen and the page was left without saving: no survey was created."
+}

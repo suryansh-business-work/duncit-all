@@ -1,0 +1,56 @@
+{
+  "id": "ADM-009",
+  "lang": "en",
+  "duration": 93.69,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 16.84,
+      "text": "This is the shared table that every Admin list uses. We use All Users as the example, but Locations, Approvals and the other lists work the same way."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.5,
+      "end": 28.76,
+      "text": "Why? There is one learning curve for every list. The search and the sort run on the server, so they stay fast, even with many thousands of rows."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.42,
+      "end": 33.75,
+      "text": "Anyone who reads lists uses it, from support to finance."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.4,
+      "end": 45.77,
+      "text": "Type in the search box to find a row, here by name, email or phone. Every column header has its own filter icon, and a click on the header sorts by that column."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 50.94,
+      "end": 69.07,
+      "text": "Columns lets you show or hide columns. The density icon makes rows compact. Download offers the table as a CSV or a JSON file. The GET API button gives developers the same data as a link, and we leave it closed."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 69.73,
+      "end": 87.42,
+      "text": "There is no MCP tool for the table chrome: the column chooser and the download are part of the portal. The read tools behind the tables take the same query, with search, filters, sort, page and page size, so you can ask for the same slice in plain words."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 89.09,
+      "end": 90.67,
+      "text": "Thanks for watching."
+    }
+  ]
+}

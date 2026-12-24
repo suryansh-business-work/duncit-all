@@ -1,0 +1,17 @@
+Help: FAQs और Policies
+
+Partners console के Help पेज: search और topic chips वाले FAQs, और Policies जिनमें हर partner policy एक list में है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:25 कौन इस्तेमाल करता है
+0:30 आप क्या कर सकते हैं
+0:52 MCP से कैसे करें
+1:09 समापन
+
+MCP tools: support_public_partner_faqs (सिर्फ़ पढ़ना), legal_public_policies (सिर्फ़ पढ़ना), legal_policy_by_slug (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "What is the refund and cancellation policy for partners?"
+
+#Duncit #PartnersApp #help #FAQs #policies

@@ -1,0 +1,20 @@
+Cancellation Dashboard
+FIN-030 · EN
+
+[0:05] What it is
+This is the Cancel and Refunds dashboard. It shows every cancelled pod: who cancelled it, why, and where the money went.
+
+[0:15] Why it exists
+Why does it exist? A cancelled pod touches attendees, the host and the venue. Finance needs one place that shows the count, the cause, and the refunds.
+
+[0:27] Who uses it
+Finance managers and analysts look at it, and so do support staff who answer cancelled pod questions.
+
+[0:35] What you can do
+Five cards sit at the top. Total pod cancels, then how many were cancelled by hosts, by venues and by club admins. And Total refund amount, the money returned to attendees. Below is the table. Pod is the title. Cancelled by says who ended it, the host, the venue, a club admin, or the system itself, which happens when a pod does not get enough paid guests by the booking cutoff. Reason is the text they gave. Attendees says how many people were booked, and Attendee refunds says how many were refunded. The last two columns show the venue, and the money tied to the venue booking. You can download the page or customise the layout, as on the other dashboards.
+
+[1:26] Do it with MCP
+The MCP way: ask Claude how many pods were cancelled this month and how many attendee refunds are still unrefunded. It uses finance_pod_cancellation_stats and finance_pod_cancellations, both read only.
+
+[1:42] Outro
+Next, Venue cancel and host cancel. Thanks for watching.

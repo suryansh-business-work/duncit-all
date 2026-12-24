@@ -1,0 +1,56 @@
+{
+  "id": "ONB-062",
+  "lang": "en",
+  "duration": 63.06,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 14.83,
+      "text": "Share shows the public link of a survey with a tracking hint. Copy link copies it. Duplicate clones a survey."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.49,
+      "end": 19.99,
+      "text": "Surveys reach people by link, and a duplicate saves rebuilding."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.66,
+      "end": 22.91,
+      "text": "Onboarding and marketing staff."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.57,
+      "end": 33.8,
+      "text": "Share opens a dialog with the public link and a hint on adding tracking, such as a source, to the end of the link. Copy link puts it on your clipboard."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 34.46,
+      "end": 44.02,
+      "text": "Duplicate asks for a new title, and the copy starts as a Draft, so nothing becomes public by accident. I cancel it here."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 44.68,
+      "end": 56.79,
+      "text": "The assistant duplicates with onboarding duplicate external survey, which needs a saved reason, and reads the link back with onboarding external survey. The copy is a draft."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 58.46,
+      "end": 60.04,
+      "text": "Thanks for watching."
+    }
+  ]
+}

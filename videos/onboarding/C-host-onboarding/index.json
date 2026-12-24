@@ -1,0 +1,1977 @@
+{
+ "portal": "onboarding",
+ "playlist": {
+  "letter": "C",
+  "name": "Host onboarding"
+ },
+ "videos": [
+  {
+   "id": "ONB-009",
+   "playlist": "C",
+   "order": 1,
+   "path": "C-host-onboarding/ONB-009",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Host additional requests: list, search and statuses",
+    "hi": "होस्ट अतिरिक्त अनुरोध: सूची, खोज और स्टेटस"
+   },
+   "duration_seconds": {
+    "en": 91.57,
+    "hi": 93.17
+   },
+   "summary": {
+    "en": "Host Requests is the list of hosts who ask for extra access or extra categories after they are already onboarded. Each row is one request, with its request number, the host, the category path and the status.",
+    "hi": "Host Requests उन hosts की list है जो onboarding के बाद extra access या extra categories माँगते हैं। हर row एक request है, जिसमें request number, host, category path और status होता है।"
+   },
+   "tags": [
+    "Onboarding",
+    "host requests",
+    "table",
+    "search",
+    "status"
+   ],
+   "mcp_tools": [
+    {
+     "name": "hosts_host_requests_table",
+     "mode": "R"
+    },
+    {
+     "name": "hosts_host_requests",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 21.37,
+      "time": "0:21",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.94,
+      "time": "0:29",
+      "title": "What it is used for"
+     },
+     {
+      "start": 34.42,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 70.07,
+      "time": "1:10",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 86.67,
+      "time": "1:26",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.84,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29.72,
+      "time": "0:29",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 34.56,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 70.24,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 88.26,
+      "time": "1:28",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The Host Requests list",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: each request needs a decision",
+      "start": 21.7,
+      "time": "0:21",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 30.2,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Columns and search",
+      "start": 34.7,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Four statuses and the row menu",
+      "start": 53.5,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_host_requests_table, hosts_host_requests",
+      "start": 70.4,
+      "time": "1:10",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The Host Requests list",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: each request needs a decision",
+      "start": 20.1,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 30,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Columns and search",
+      "start": 34.9,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Four statuses and the row menu",
+      "start": 54.1,
+      "time": "0:54",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_host_requests_table, hosts_host_requests",
+      "start": 70.5,
+      "time": "1:10",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-010",
+   "playlist": "C",
+   "order": 2,
+   "path": "C-host-onboarding/ONB-010",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Acknowledge a host request",
+    "hi": "होस्ट अनुरोध को एकनॉलेज करें"
+   },
+   "duration_seconds": {
+    "en": 88.93,
+    "hi": 92.9
+   },
+   "summary": {
+    "en": "Acknowledge is the first step on a host request. Staff confirm they have seen it and note who spoke to the host.",
+    "hi": "Acknowledge host request का पहला कदम है। Staff मानते हैं कि उन्होंने request देखी और लिखते हैं कि host से किसने बात की।"
+   },
+   "tags": [
+    "Onboarding",
+    "host requests",
+    "acknowledge",
+    "contact"
+   ],
+   "mcp_tools": [
+    {
+     "name": "hosts_acknowledge_host_request",
+     "mode": "W"
+    },
+    {
+     "name": "hosts_host_requests_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.32,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.22,
+      "time": "0:22",
+      "title": "What it is used for"
+     },
+     {
+      "start": 26.37,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 67.8,
+      "time": "1:07",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 84.02,
+      "time": "1:24",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.8,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.47,
+      "time": "0:24",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 28.36,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 70.98,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 88,
+      "time": "1:27",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Acknowledge is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: host and team both know",
+      "start": 14.6,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 22.5,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Open Acknowledge from the row menu",
+      "start": 26.7,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Fill the contact, stop before saving",
+      "start": 54.4,
+      "time": "0:54",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_acknowledge_host_request, hosts_host_requests_table",
+      "start": 68.1,
+      "time": "1:08",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What Acknowledge is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: host and team both know",
+      "start": 16.1,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 24.8,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Open Acknowledge from the row menu",
+      "start": 28.7,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Fill the contact, stop before saving",
+      "start": 56.3,
+      "time": "0:56",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_acknowledge_host_request, hosts_host_requests_table",
+      "start": 71.3,
+      "time": "1:11",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-011",
+   "playlist": "C",
+   "order": 3,
+   "path": "C-host-onboarding/ONB-011",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Approve or reject a host request",
+    "hi": "होस्ट अनुरोध को अप्रूव या रिजेक्ट करें"
+   },
+   "duration_seconds": {
+    "en": 92.27,
+    "hi": 96.17
+   },
+   "summary": {
+    "en": "The decision on an acknowledged request: approve it, with optional notes shared with the host, or reject it with a reason.",
+    "hi": "Acknowledged request पर फ़ैसला: approve करना, host के साथ share होने वाले optional notes के साथ, या reason देकर reject करना।"
+   },
+   "tags": [
+    "Onboarding",
+    "host requests",
+    "approve",
+    "reject",
+    "delete"
+   ],
+   "mcp_tools": [
+    {
+     "name": "hosts_approve_host_request",
+     "mode": "W"
+    },
+    {
+     "name": "hosts_reject_host_request",
+     "mode": "W"
+    },
+    {
+     "name": "hosts_delete_host_request",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.19,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.34,
+      "time": "0:20",
+      "title": "What it is used for"
+     },
+     {
+      "start": 24.48,
+      "time": "0:24",
+      "title": "What you can do"
+     },
+     {
+      "start": 69.68,
+      "time": "1:09",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 87.38,
+      "time": "1:27",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.06,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.89,
+      "time": "0:22",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 26.91,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 72.25,
+      "time": "1:12",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 91.28,
+      "time": "1:31",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The decision on a request",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: a recorded choice",
+      "start": 14.5,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20.6,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Approve with notes",
+      "start": 24.8,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "Reject needs a reason, delete confirms",
+      "start": 43.1,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_approve_host_request, hosts_reject_host_request, hosts_delete_host_request",
+      "start": 70,
+      "time": "1:09",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The decision on a request",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: a recorded choice",
+      "start": 15.4,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.2,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Approve with notes",
+      "start": 27.2,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Reject needs a reason, delete confirms",
+      "start": 45.5,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_approve_host_request, hosts_reject_host_request, hosts_delete_host_request",
+      "start": 72.5,
+      "time": "1:12",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-012",
+   "playlist": "C",
+   "order": 4,
+   "path": "C-host-onboarding/ONB-012",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Onboarded hosts table",
+    "hi": "ऑनबोर्डेड होस्ट्स टेबल"
+   },
+   "duration_seconds": {
+    "en": 81.6,
+    "hi": 82.67
+   },
+   "summary": {
+    "en": "Onboarded Hosts is the master list of every host application and every host already onboarded.",
+    "hi": "Onboarded Hosts हर host application और हर onboarded host की master list है।"
+   },
+   "tags": [
+    "Onboarding",
+    "hosts",
+    "table",
+    "columns",
+    "search"
+   ],
+   "mcp_tools": [
+    {
+     "name": "hosts_hosts_table",
+     "mode": "R"
+    },
+    {
+     "name": "hosts_hosts",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.87,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 18.74,
+      "time": "0:18",
+      "title": "What it is used for"
+     },
+     {
+      "start": 23.18,
+      "time": "0:23",
+      "title": "What you can do"
+     },
+     {
+      "start": 61.13,
+      "time": "1:01",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 76.69,
+      "time": "1:16",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 11.42,
+      "time": "0:11",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 18.54,
+      "time": "0:18",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 23.31,
+      "time": "0:23",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 61.7,
+      "time": "1:01",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 77.75,
+      "time": "1:17",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The Onboarded Hosts table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one place for every host",
+      "start": 13.2,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 19,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "The columns",
+      "start": 23.5,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search, sort and the row menu",
+      "start": 40.6,
+      "time": "0:40",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_hosts_table, hosts_hosts",
+      "start": 61.4,
+      "time": "1:01",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The Onboarded Hosts table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one place for every host",
+      "start": 11.7,
+      "time": "0:11",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 18.8,
+      "time": "0:18",
+      "seg": "s03"
+     },
+     {
+      "topic": "The columns",
+      "start": 23.6,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search, sort and the row menu",
+      "start": 40.7,
+      "time": "0:40",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_hosts_table, hosts_hosts",
+      "start": 62,
+      "time": "1:01",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-013",
+   "playlist": "C",
+   "order": 5,
+   "path": "C-host-onboarding/ONB-013",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Reviewing a host (1): application, contact and identity",
+    "hi": "होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान"
+   },
+   "duration_seconds": {
+    "en": 83.17,
+    "hi": 84.77
+   },
+   "summary": {
+    "en": "The Review dialog is where a host application is checked. Its first half shows what the host submitted, how to reach them and who they say they are.",
+    "hi": "Review dialog में host application की जाँच होती है। इसके पहले हिस्से में host ने क्या भेजा, उनसे कैसे बात करें और वे अपनी पहचान क्या बताते हैं, यह दिखता है।"
+   },
+   "tags": [
+    "Onboarding",
+    "hosts",
+    "review",
+    "identity",
+    "KYC"
+   ],
+   "mcp_tools": [
+    {
+     "name": "hosts_host",
+     "mode": "R"
+    },
+    {
+     "name": "crm_user_survey_responses",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.05,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.89,
+      "time": "0:23",
+      "title": "What it is used for"
+     },
+     {
+      "start": 27.82,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 59.42,
+      "time": "0:59",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 78.25,
+      "time": "1:18",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.37,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.06,
+      "time": "0:25",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 29.06,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 60.33,
+      "time": "1:00",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 79.85,
+      "time": "1:19",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Open the Review dialog",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: every proof in one place",
+      "start": 17.4,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 24.2,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Application, contact and identity",
+      "start": 28.1,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Other ID documents and the address",
+      "start": 42,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_host, crm_user_survey_responses",
+      "start": 59.7,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Open the Review dialog",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: every proof in one place",
+      "start": 18.7,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 25.4,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Application, contact and identity",
+      "start": 29.4,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Other ID documents and the address",
+      "start": 42.5,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_host, crm_user_survey_responses",
+      "start": 60.6,
+      "time": "1:00",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-014",
+   "playlist": "C",
+   "order": 6,
+   "path": "C-host-onboarding/ONB-014",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Reviewing a host (2): payout, history, photo and police verification",
+    "hi": "होस्ट रिव्यू (2): पेआउट, हिस्ट्री, फोटो और पुलिस वेरिफिकेशन"
+   },
+   "duration_seconds": {
+    "en": 80.33,
+    "hi": 80.43
+   },
+   "summary": {
+    "en": "The second half of the Review dialog holds the payout details, the bank check, the review history, the passport photo and the police verification.",
+    "hi": "Review dialog के दूसरे हिस्से में payout details, bank check, review history, passport photo और police verification हैं।"
+   },
+   "tags": [
+    "Onboarding",
+    "hosts",
+    "review",
+    "payout",
+    "bank check",
+    "police verification"
+   ],
+   "mcp_tools": [
+    {
+     "name": "hosts_host",
+     "mode": "R"
+    },
+    {
+     "name": "finance_record_bank_check",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.46,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.45,
+      "time": "0:23",
+      "title": "What it is used for"
+     },
+     {
+      "start": 28.37,
+      "time": "0:28",
+      "title": "What you can do"
+     },
+     {
+      "start": 54.52,
+      "time": "0:54",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 75.42,
+      "time": "1:15",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.8,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.81,
+      "time": "0:23",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 29.23,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 54.52,
+      "time": "0:54",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 75.54,
+      "time": "1:15",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Open the lower half of Review",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: money goes to verified accounts",
+      "start": 17.8,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.8,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Payout block and bank check",
+      "start": 28.7,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "History, photo and police verification",
+      "start": 43.5,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_host, finance_record_bank_check",
+      "start": 54.8,
+      "time": "0:54",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Open the lower half of Review",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: money goes to verified accounts",
+      "start": 18.1,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 24.1,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Payout block and bank check",
+      "start": 29.5,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "History, photo and police verification",
+      "start": 43.6,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_host, finance_record_bank_check",
+      "start": 54.8,
+      "time": "0:54",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "The Host Requests list",
+   "language": "en",
+   "video": "ONB-009",
+   "title": "Host additional requests: list, search and statuses",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Why: each request needs a decision",
+   "language": "en",
+   "video": "ONB-009",
+   "title": "Host additional requests: list, search and statuses",
+   "start": 21.7,
+   "time": "0:21",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-009",
+   "title": "Host additional requests: list, search and statuses",
+   "start": 30.2,
+   "time": "0:30",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Columns and search",
+   "language": "en",
+   "video": "ONB-009",
+   "title": "Host additional requests: list, search and statuses",
+   "start": 34.7,
+   "time": "0:34",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Four statuses and the row menu",
+   "language": "en",
+   "video": "ONB-009",
+   "title": "Host additional requests: list, search and statuses",
+   "start": 53.5,
+   "time": "0:53",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "MCP: hosts_host_requests_table, hosts_host_requests",
+   "language": "en",
+   "video": "ONB-009",
+   "title": "Host additional requests: list, search and statuses",
+   "start": 70.4,
+   "time": "1:10",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "The Host Requests list",
+   "language": "hi",
+   "video": "ONB-009",
+   "title": "होस्ट अतिरिक्त अनुरोध: सूची, खोज और स्टेटस",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Why: each request needs a decision",
+   "language": "hi",
+   "video": "ONB-009",
+   "title": "होस्ट अतिरिक्त अनुरोध: सूची, खोज और स्टेटस",
+   "start": 20.1,
+   "time": "0:20",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-009",
+   "title": "होस्ट अतिरिक्त अनुरोध: सूची, खोज और स्टेटस",
+   "start": 30,
+   "time": "0:30",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Columns and search",
+   "language": "hi",
+   "video": "ONB-009",
+   "title": "होस्ट अतिरिक्त अनुरोध: सूची, खोज और स्टेटस",
+   "start": 34.9,
+   "time": "0:34",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Four statuses and the row menu",
+   "language": "hi",
+   "video": "ONB-009",
+   "title": "होस्ट अतिरिक्त अनुरोध: सूची, खोज और स्टेटस",
+   "start": 54.1,
+   "time": "0:54",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "MCP: hosts_host_requests_table, hosts_host_requests",
+   "language": "hi",
+   "video": "ONB-009",
+   "title": "होस्ट अतिरिक्त अनुरोध: सूची, खोज और स्टेटस",
+   "start": 70.5,
+   "time": "1:10",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "What Acknowledge is",
+   "language": "en",
+   "video": "ONB-010",
+   "title": "Acknowledge a host request",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Why: host and team both know",
+   "language": "en",
+   "video": "ONB-010",
+   "title": "Acknowledge a host request",
+   "start": 14.6,
+   "time": "0:14",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-010",
+   "title": "Acknowledge a host request",
+   "start": 22.5,
+   "time": "0:22",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Open Acknowledge from the row menu",
+   "language": "en",
+   "video": "ONB-010",
+   "title": "Acknowledge a host request",
+   "start": 26.7,
+   "time": "0:26",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Fill the contact, stop before saving",
+   "language": "en",
+   "video": "ONB-010",
+   "title": "Acknowledge a host request",
+   "start": 54.4,
+   "time": "0:54",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "MCP: hosts_acknowledge_host_request, hosts_host_requests_table",
+   "language": "en",
+   "video": "ONB-010",
+   "title": "Acknowledge a host request",
+   "start": 68.1,
+   "time": "1:08",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "What Acknowledge is",
+   "language": "hi",
+   "video": "ONB-010",
+   "title": "होस्ट अनुरोध को एकनॉलेज करें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Why: host and team both know",
+   "language": "hi",
+   "video": "ONB-010",
+   "title": "होस्ट अनुरोध को एकनॉलेज करें",
+   "start": 16.1,
+   "time": "0:16",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-010",
+   "title": "होस्ट अनुरोध को एकनॉलेज करें",
+   "start": 24.8,
+   "time": "0:24",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Open Acknowledge from the row menu",
+   "language": "hi",
+   "video": "ONB-010",
+   "title": "होस्ट अनुरोध को एकनॉलेज करें",
+   "start": 28.7,
+   "time": "0:28",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Fill the contact, stop before saving",
+   "language": "hi",
+   "video": "ONB-010",
+   "title": "होस्ट अनुरोध को एकनॉलेज करें",
+   "start": 56.3,
+   "time": "0:56",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "MCP: hosts_acknowledge_host_request, hosts_host_requests_table",
+   "language": "hi",
+   "video": "ONB-010",
+   "title": "होस्ट अनुरोध को एकनॉलेज करें",
+   "start": 71.3,
+   "time": "1:11",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "The decision on a request",
+   "language": "en",
+   "video": "ONB-011",
+   "title": "Approve or reject a host request",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Why: a recorded choice",
+   "language": "en",
+   "video": "ONB-011",
+   "title": "Approve or reject a host request",
+   "start": 14.5,
+   "time": "0:14",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-011",
+   "title": "Approve or reject a host request",
+   "start": 20.6,
+   "time": "0:20",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Approve with notes",
+   "language": "en",
+   "video": "ONB-011",
+   "title": "Approve or reject a host request",
+   "start": 24.8,
+   "time": "0:24",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Reject needs a reason, delete confirms",
+   "language": "en",
+   "video": "ONB-011",
+   "title": "Approve or reject a host request",
+   "start": 43.1,
+   "time": "0:43",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "MCP: hosts_approve_host_request, hosts_reject_host_request, hosts_delete_host_request",
+   "language": "en",
+   "video": "ONB-011",
+   "title": "Approve or reject a host request",
+   "start": 70,
+   "time": "1:09",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "The decision on a request",
+   "language": "hi",
+   "video": "ONB-011",
+   "title": "होस्ट अनुरोध को अप्रूव या रिजेक्ट करें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Why: a recorded choice",
+   "language": "hi",
+   "video": "ONB-011",
+   "title": "होस्ट अनुरोध को अप्रूव या रिजेक्ट करें",
+   "start": 15.4,
+   "time": "0:15",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-011",
+   "title": "होस्ट अनुरोध को अप्रूव या रिजेक्ट करें",
+   "start": 23.2,
+   "time": "0:23",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Approve with notes",
+   "language": "hi",
+   "video": "ONB-011",
+   "title": "होस्ट अनुरोध को अप्रूव या रिजेक्ट करें",
+   "start": 27.2,
+   "time": "0:27",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Reject needs a reason, delete confirms",
+   "language": "hi",
+   "video": "ONB-011",
+   "title": "होस्ट अनुरोध को अप्रूव या रिजेक्ट करें",
+   "start": 45.5,
+   "time": "0:45",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "MCP: hosts_approve_host_request, hosts_reject_host_request, hosts_delete_host_request",
+   "language": "hi",
+   "video": "ONB-011",
+   "title": "होस्ट अनुरोध को अप्रूव या रिजेक्ट करें",
+   "start": 72.5,
+   "time": "1:12",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "The Onboarded Hosts table",
+   "language": "en",
+   "video": "ONB-012",
+   "title": "Onboarded hosts table",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Why: one place for every host",
+   "language": "en",
+   "video": "ONB-012",
+   "title": "Onboarded hosts table",
+   "start": 13.2,
+   "time": "0:13",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-012",
+   "title": "Onboarded hosts table",
+   "start": 19,
+   "time": "0:19",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "The columns",
+   "language": "en",
+   "video": "ONB-012",
+   "title": "Onboarded hosts table",
+   "start": 23.5,
+   "time": "0:23",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Search, sort and the row menu",
+   "language": "en",
+   "video": "ONB-012",
+   "title": "Onboarded hosts table",
+   "start": 40.6,
+   "time": "0:40",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "MCP: hosts_hosts_table, hosts_hosts",
+   "language": "en",
+   "video": "ONB-012",
+   "title": "Onboarded hosts table",
+   "start": 61.4,
+   "time": "1:01",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "The Onboarded Hosts table",
+   "language": "hi",
+   "video": "ONB-012",
+   "title": "ऑनबोर्डेड होस्ट्स टेबल",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Why: one place for every host",
+   "language": "hi",
+   "video": "ONB-012",
+   "title": "ऑनबोर्डेड होस्ट्स टेबल",
+   "start": 11.7,
+   "time": "0:11",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-012",
+   "title": "ऑनबोर्डेड होस्ट्स टेबल",
+   "start": 18.8,
+   "time": "0:18",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "The columns",
+   "language": "hi",
+   "video": "ONB-012",
+   "title": "ऑनबोर्डेड होस्ट्स टेबल",
+   "start": 23.6,
+   "time": "0:23",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Search, sort and the row menu",
+   "language": "hi",
+   "video": "ONB-012",
+   "title": "ऑनबोर्डेड होस्ट्स टेबल",
+   "start": 40.7,
+   "time": "0:40",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "MCP: hosts_hosts_table, hosts_hosts",
+   "language": "hi",
+   "video": "ONB-012",
+   "title": "ऑनबोर्डेड होस्ट्स टेबल",
+   "start": 62,
+   "time": "1:01",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Open the Review dialog",
+   "language": "en",
+   "video": "ONB-013",
+   "title": "Reviewing a host (1): application, contact and identity",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Why: every proof in one place",
+   "language": "en",
+   "video": "ONB-013",
+   "title": "Reviewing a host (1): application, contact and identity",
+   "start": 17.4,
+   "time": "0:17",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-013",
+   "title": "Reviewing a host (1): application, contact and identity",
+   "start": 24.2,
+   "time": "0:24",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Application, contact and identity",
+   "language": "en",
+   "video": "ONB-013",
+   "title": "Reviewing a host (1): application, contact and identity",
+   "start": 28.1,
+   "time": "0:28",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Other ID documents and the address",
+   "language": "en",
+   "video": "ONB-013",
+   "title": "Reviewing a host (1): application, contact and identity",
+   "start": 42,
+   "time": "0:41",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "MCP: hosts_host, crm_user_survey_responses",
+   "language": "en",
+   "video": "ONB-013",
+   "title": "Reviewing a host (1): application, contact and identity",
+   "start": 59.7,
+   "time": "0:59",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Open the Review dialog",
+   "language": "hi",
+   "video": "ONB-013",
+   "title": "होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Why: every proof in one place",
+   "language": "hi",
+   "video": "ONB-013",
+   "title": "होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान",
+   "start": 18.7,
+   "time": "0:18",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-013",
+   "title": "होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान",
+   "start": 25.4,
+   "time": "0:25",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Application, contact and identity",
+   "language": "hi",
+   "video": "ONB-013",
+   "title": "होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान",
+   "start": 29.4,
+   "time": "0:29",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Other ID documents and the address",
+   "language": "hi",
+   "video": "ONB-013",
+   "title": "होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान",
+   "start": 42.5,
+   "time": "0:42",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "MCP: hosts_host, crm_user_survey_responses",
+   "language": "hi",
+   "video": "ONB-013",
+   "title": "होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान",
+   "start": 60.6,
+   "time": "1:00",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Open the lower half of Review",
+   "language": "en",
+   "video": "ONB-014",
+   "title": "Reviewing a host (2): payout, history, photo and police verification",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Why: money goes to verified accounts",
+   "language": "en",
+   "video": "ONB-014",
+   "title": "Reviewing a host (2): payout, history, photo and police verification",
+   "start": 17.8,
+   "time": "0:17",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-014",
+   "title": "Reviewing a host (2): payout, history, photo and police verification",
+   "start": 23.8,
+   "time": "0:23",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Payout block and bank check",
+   "language": "en",
+   "video": "ONB-014",
+   "title": "Reviewing a host (2): payout, history, photo and police verification",
+   "start": 28.7,
+   "time": "0:28",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "History, photo and police verification",
+   "language": "en",
+   "video": "ONB-014",
+   "title": "Reviewing a host (2): payout, history, photo and police verification",
+   "start": 43.5,
+   "time": "0:43",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "MCP: hosts_host, finance_record_bank_check",
+   "language": "en",
+   "video": "ONB-014",
+   "title": "Reviewing a host (2): payout, history, photo and police verification",
+   "start": 54.8,
+   "time": "0:54",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Open the lower half of Review",
+   "language": "hi",
+   "video": "ONB-014",
+   "title": "होस्ट रिव्यू (2): पेआउट, हिस्ट्री, फोटो और पुलिस वेरिफिकेशन",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Why: money goes to verified accounts",
+   "language": "hi",
+   "video": "ONB-014",
+   "title": "होस्ट रिव्यू (2): पेआउट, हिस्ट्री, फोटो और पुलिस वेरिफिकेशन",
+   "start": 18.1,
+   "time": "0:18",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-014",
+   "title": "होस्ट रिव्यू (2): पेआउट, हिस्ट्री, फोटो और पुलिस वेरिफिकेशन",
+   "start": 24.1,
+   "time": "0:24",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Payout block and bank check",
+   "language": "hi",
+   "video": "ONB-014",
+   "title": "होस्ट रिव्यू (2): पेआउट, हिस्ट्री, फोटो और पुलिस वेरिफिकेशन",
+   "start": 29.5,
+   "time": "0:29",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "History, photo and police verification",
+   "language": "hi",
+   "video": "ONB-014",
+   "title": "होस्ट रिव्यू (2): पेआउट, हिस्ट्री, फोटो और पुलिस वेरिफिकेशन",
+   "start": 43.6,
+   "time": "0:43",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "MCP: hosts_host, finance_record_bank_check",
+   "language": "hi",
+   "video": "ONB-014",
+   "title": "होस्ट रिव्यू (2): पेआउट, हिस्ट्री, फोटो और पुलिस वेरिफिकेशन",
+   "start": 54.8,
+   "time": "0:54",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  }
+ ]
+}

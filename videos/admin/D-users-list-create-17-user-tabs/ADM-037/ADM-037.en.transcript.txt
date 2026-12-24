@@ -1,0 +1,22 @@
+Payment and refund logs with coin ledger
+ADM-037 · EN
+
+[0:05] What it is
+The Payment and Refund Logs tab shows money in, money back and Duncit Coins for one person. It only shows; nothing here moves money.
+
+[0:16] Why it exists
+Why? Support can settle a payment question without opening the Finance console.
+
+[0:22] Who uses it
+Support and finance teams use it.
+
+[0:26] What you can do
+Four tiles sit at the top. Net business is paid minus refunded. Total paid counts every captured payment, with the number of failed payments. Refunded shows how many refunds. Coin balance shows the coins this person holds.
+The Payments table lists each payment with its Razorpay order, the Duncit reference, what it was for, the amount, the status and the coins used. The Refunds table below it shows each refund with the reason and who made it.
+At the bottom is the Duncit Coin ledger: each credit or debit, the balance after it, the source, and a note. It needs permission to read coins.
+
+[1:12] Do it with MCP
+Do it with MCP. Ask what a person paid, what was refunded, and the coin balance. The assistant calls finance user finance summary, finance payments table, finance user refunds table, and loyalty coin transactions table. All four only read.
+
+[1:32] Outro
+Thanks for watching.

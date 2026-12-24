@@ -78,6 +78,10 @@ const CONFIRM_WORDS = new Set([
  * `enableAiPromptPublicShare` makes a prompt readable by anyone with the link.
  */
 const CONFIRM_FIELDS = new Set([
+  // Learning: ticks a video as watched by hand (a claim about the person's own training that shows up
+  // in their report) and publishes or unpublishes up to 500 videos at once.
+  'setLearningCompleted',
+  'setLearningVideosStatus',
   // Sends ₹1 to a partner's saved bank account or UPI ID through Razorpay: real money leaves Duncit.
   'startRecordBankCheck',
   // Rings a partner's own phone through Duncit's line, recorded: a real call to a real person.
@@ -480,6 +484,11 @@ const CONFIRM_FIELDS = new Set([
   'saveOnboardingCallbackHook',
   'testOnboardingCallbackHook',
   'retryOnboardingDelivery',
+  // Meeting Notetaker: a review and a resend message people outside Duncit (email, Slack, WhatsApp) with
+  // the meeting's notes, and the settings decide who gets them from then on.
+  'reviewNotetakerNotes',
+  'retryNotetakerDelivery',
+  'updateNotetakerSettings',
   // MCP coverage audit (2026-12-11): each of these reaches a real person outside Duncit or moves
   // value, yet asked nobody. A lead's call or email dials or mails that person for real (an AI
   // call puts an AI voice on the line); a notification can push to every member's phone at once;
@@ -630,6 +639,9 @@ const OUTWARD_FIELDS = new Set([
   // Onboarding: a test posts to the partner's URL; a retry posts or sends a WhatsApp message again.
   'testOnboardingCallbackHook',
   'retryOnboardingDelivery',
+  // Meeting Notetaker: a review sends the console's rules, a resend sends one message again.
+  'reviewNotetakerNotes',
+  'retryNotetakerDelivery',
 ]);
 
 export function riskOf(kind: OperationKind, fieldName: string): ToolRisk {

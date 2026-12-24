@@ -1,0 +1,162 @@
+{
+  "id": "ADM-018",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (list, create, 17 user tabs)"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "The list of every account on Duncit. You see the search box, the User, Contact, Roles, Login Method, Status, Platforms and Last Activity columns, how a row opens the person, and the Download menu.",
+  "covers": [
+    {
+      "topic": "The list of every account",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why one searchable place",
+      "start": 15,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 22.8,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "Search and read the columns",
+      "start": 27,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Open a person, go back, download",
+      "start": 43.7,
+      "time": "0:43",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: users_users_table",
+      "start": 60.2,
+      "time": "1:00",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 81.67,
+  "title": "All Users: find anyone with the table",
+  "description": "The list of every account on Duncit. You see the search box, the User, Contact, Roles, Login Method, Status, Platforms and Last Activity columns, how a row opens the person, and the Download menu.",
+  "labels": [
+    "Admin",
+    "All Users",
+    "table",
+    "search",
+    "users"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 14.71,
+      "time": "0:14",
+      "title": "Why it exists"
+    },
+    {
+      "start": 22.5,
+      "time": "0:22",
+      "title": "Who uses it"
+    },
+    {
+      "start": 26.68,
+      "time": "0:26",
+      "title": "What you can do"
+    },
+    {
+      "start": 59.9,
+      "time": "0:59",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 76.76,
+      "time": "1:16",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "users_users_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Find users named Priya in Lucknow who signed in with Google, newest first.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-018.en.1080p.mp4",
+    "ADM-018.en.720p.mp4",
+    "ADM-018.en.480p.mp4",
+    "ADM-018.en.360p.mp4",
+    "ADM-018.en.srt",
+    "ADM-018.en.vtt",
+    "ADM-018.en.transcript.txt",
+    "ADM-018.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-018.en.1080p.mp4",
+      "bytes": 13419664
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-018.en.720p.mp4",
+      "bytes": 6133548
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-018.en.480p.mp4",
+      "bytes": 3299447
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-018.en.360p.mp4",
+      "bytes": 2100422
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T21:51:42.940Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "Real names, emails and phones appear on screen as they are, no blur, as the owner allowed. Nothing is changed: search and open only. Download is opened to show the choices and never pressed."
+}

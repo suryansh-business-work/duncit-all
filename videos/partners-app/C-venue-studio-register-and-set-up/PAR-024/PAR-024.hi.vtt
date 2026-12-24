@@ -1,0 +1,92 @@
+WEBVTT
+
+1
+00:00:05.847 --> 00:00:08.075
+यह venue registration form है।
+
+2
+00:00:08.621 --> 00:00:11.636
+बाईं तरफ rail पाँच sections दिखाती है।
+
+3
+00:00:12.140 --> 00:00:14.703
+सबसे पहले Venue Details आता है।
+
+4
+00:00:15.416 --> 00:00:16.938
+यह क्यों ज़रूरी है?
+
+5
+00:00:17.426 --> 00:00:23.219
+ये details आपकी public venue listing बनती
+हैं जिसे hosts और members देखते हैं।
+
+6
+00:00:23.946 --> 00:00:28.431
+नए venue owners, या कोई owner जो एक और
+venue जोड़ रहा है।
+
+7
+00:00:29.141 --> 00:00:33.323
+Venue का नाम और दो हज़ार characters तक का
+description लिखिए।
+
+8
+00:00:33.917 --> 00:00:39.464
+Media picker से cover image upload कीजिए,
+gallery images और video या YouTube link
+
+9
+00:00:39.485 --> 00:00:40.384
+जोड़िए।
+
+10
+00:00:41.013 --> 00:00:47.104
+Super category, category और sub category
+चुनिए, और Add category से और जोड़िए।
+
+11
+00:00:47.699 --> 00:00:52.841
+फिर address: line one, country,
+state, city और locality।
+
+12
+00:00:53.428 --> 00:00:55.957
+Open in Maps pin की जाँच करता है।
+
+13
+00:00:56.674 --> 00:01:01.287
+Save and continue इस section को save करके
+Venue Documents पर ले जाता है।
+
+14
+00:01:01.809 --> 00:01:05.380
+Rail से आप किसी भी section पर वापस आ सकते
+हैं।
+
+15
+00:01:05.930 --> 00:01:08.285
+हम यहाँ save किए बिना रुकते हैं।
+
+16
+00:01:09.017 --> 00:01:12.319
+पूछिए: Demo Cafe नाम का venue शुरू करो।
+
+17
+00:01:12.902 --> 00:01:17.558
+Assistant venues venue registration config
+से allowed categories पढ़ता है,
+
+18
+00:01:17.578 --> 00:01:21.447
+फिर venues submit venue step1 चलाता है,
+एक write।
+
+19
+00:01:22.046 --> 00:01:26.517
+यह हर खाली field आपसे पूछता है और कभी
+address नहीं बनाता।
+
+20
+00:01:28.323 --> 00:01:30.282
+देखने के लिए धन्यवाद।

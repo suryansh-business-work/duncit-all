@@ -6,6 +6,849 @@
  },
  "videos": [
   {
+   "id": "ONB-089",
+   "playlist": "L",
+   "order": 1,
+   "path": "L-apis-and-integrations/ONB-089",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "API catalogue and the API tester",
+    "hi": "API कैटलॉग और API टेस्टर"
+   },
+   "duration_seconds": {
+    "en": 83.6,
+    "hi": 87.17
+   },
+   "summary": {
+    "en": "The API and Test tab lists the Onboarding endpoints partners can call, grouped as Configuration, Availability, Applicant and Meetings, with a tester for each.",
+    "hi": "API & Test tab उन Onboarding endpoints की list है जिन्हें partners call कर सकते हैं, Configuration, Availability, Applicant और Meetings में बँटी हुई, हर एक के लिए tester के साथ।"
+   },
+   "tags": [
+    "Onboarding",
+    "APIs & Integrations",
+    "API",
+    "catalogue",
+    "tester"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_onboarding_api_catalogue",
+     "mode": "R"
+    },
+    {
+     "name": "onboarding_test_onboarding_api",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.37,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.76,
+      "time": "0:28",
+      "title": "What it is used for"
+     },
+     {
+      "start": 32.52,
+      "time": "0:32",
+      "title": "What you can do"
+     },
+     {
+      "start": 60.1,
+      "time": "1:00",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 78.7,
+      "time": "1:18",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.54,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.93,
+      "time": "0:30",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 34.75,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 62.96,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 82.26,
+      "time": "1:22",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The Onboarding API catalogue",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: listed and testable endpoints",
+      "start": 17.7,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 29.1,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Endpoint cards",
+      "start": 32.8,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Run a test and read the response",
+      "start": 44.6,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_onboarding_api_catalogue, onboarding_test_onboarding_api",
+      "start": 60.4,
+      "time": "1:00",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The Onboarding API catalogue",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: listed and testable endpoints",
+      "start": 18.8,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 31.2,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Endpoint cards",
+      "start": 35.1,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "Run a test and read the response",
+      "start": 46.6,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_onboarding_api_catalogue, onboarding_test_onboarding_api",
+      "start": 63.3,
+      "time": "1:03",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-090",
+   "playlist": "L",
+   "order": 2,
+   "path": "L-apis-and-integrations/ONB-090",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Integrations: built-in channels and partner API clients",
+    "hi": "इंटीग्रेशन: बिल्ट-इन चैनल और पार्टनर API क्लाइंट"
+   },
+   "duration_seconds": {
+    "en": 91.9,
+    "hi": 97.23
+   },
+   "summary": {
+    "en": "The Integrations tab lists the built-in channels, which are Email, Duncit MCP, OpenWA and the website, and below them the partner API clients.",
+    "hi": "Integrations tab में built-in channels की list है, यानी Email, Duncit MCP, OpenWA और website, और उनके नीचे partner API clients।"
+   },
+   "tags": [
+    "Onboarding",
+    "APIs & Integrations",
+    "channels",
+    "API clients",
+    "keys"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_onboarding_integrations",
+     "mode": "R"
+    },
+    {
+     "name": "onboarding_update_onboarding_integration",
+     "mode": "W"
+    },
+    {
+     "name": "onboarding_revoke_onboarding_api_client",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.85,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.17,
+      "time": "0:23",
+      "title": "What it is used for"
+     },
+     {
+      "start": 25.62,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 63.48,
+      "time": "1:03",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 86.99,
+      "time": "1:26",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.5,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.26,
+      "time": "0:24",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 26.7,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 69,
+      "time": "1:08",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 92.34,
+      "time": "1:32",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Built-in channels and partner API clients",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: a switch affects applicants at once",
+      "start": 17.2,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.5,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "The channel switches",
+      "start": 25.9,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Add a client, a key shown once, rotate and revoke",
+      "start": 38.3,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_onboarding_integrations, onboarding_update_onboarding_integration, onboarding_revoke_onboarding_api_client",
+      "start": 63.8,
+      "time": "1:03",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Built-in channels and partner API clients",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: a switch affects applicants at once",
+      "start": 16.8,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 24.6,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "The channel switches",
+      "start": 27,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Add a client, a key shown once, rotate and revoke",
+      "start": 40.1,
+      "time": "0:40",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_onboarding_integrations, onboarding_update_onboarding_integration, onboarding_revoke_onboarding_api_client",
+      "start": 69.3,
+      "time": "1:09",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-091",
+   "playlist": "L",
+   "order": 3,
+   "path": "L-apis-and-integrations/ONB-091",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Callback hooks and deliveries",
+    "hi": "कॉलबैक हुक और डिलीवरी"
+   },
+   "duration_seconds": {
+    "en": 91.6,
+    "hi": 97.6
+   },
+   "summary": {
+    "en": "Callback hooks post applicant events to a partner's own web address. The deliveries table shows what was sent and lets you retry failures.",
+    "hi": "Callback hooks applicant events को partner के अपने web address पर भेजते हैं। Deliveries table दिखाती है कि क्या भेजा गया और failures को retry करने देती है।"
+   },
+   "tags": [
+    "Onboarding",
+    "APIs & Integrations",
+    "callback hooks",
+    "deliveries"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_onboarding_callback_hooks",
+     "mode": "R"
+    },
+    {
+     "name": "onboarding_onboarding_deliveries_table",
+     "mode": "R"
+    },
+    {
+     "name": "onboarding_save_onboarding_callback_hook",
+     "mode": "W"
+    },
+    {
+     "name": "onboarding_test_onboarding_callback_hook",
+     "mode": "W"
+    },
+    {
+     "name": "onboarding_retry_onboarding_delivery",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.21,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.76,
+      "time": "0:22",
+      "title": "What it is used for"
+     },
+     {
+      "start": 26.53,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 69.74,
+      "time": "1:09",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 86.69,
+      "time": "1:26",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.17,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.55,
+      "time": "0:24",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 28.37,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.05,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 92.71,
+      "time": "1:32",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Callback hooks and deliveries",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: events in the partner system, with recovery",
+      "start": 16.5,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.1,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Add a hook: name, address and events",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "The deliveries table and retry",
+      "start": 47.8,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_onboarding_callback_hooks, onboarding_onboarding_deliveries_table, onboarding_save_onboarding_callback_hook, onboarding_test_onboarding_callback_hook, onboarding_retry_onboarding_delivery",
+      "start": 70,
+      "time": "1:10",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Callback hooks and deliveries",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: events in the partner system, with recovery",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 24.8,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Add a hook: name, address and events",
+      "start": 28.7,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "The deliveries table and retry",
+      "start": 51.5,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_onboarding_callback_hooks, onboarding_onboarding_deliveries_table, onboarding_save_onboarding_callback_hook, onboarding_test_onboarding_callback_hook, onboarding_retry_onboarding_delivery",
+      "start": 75.3,
+      "time": "1:15",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-092",
+   "playlist": "L",
+   "order": 4,
+   "path": "L-apis-and-integrations/ONB-092",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Event channels",
+    "hi": "इवेंट चैनल"
+   },
+   "duration_seconds": {
+    "en": 86.3,
+    "hi": 93.27
+   },
+   "summary": {
+    "en": "Event channels is the map of how each applicant event is sent: by email, and through OpenWA on WhatsApp when its switch is on.",
+    "hi": "Event channels यह map है कि हर applicant event कैसे भेजा जाता है: email से, और OpenWA की switch चालू हो तो WhatsApp पर OpenWA से भी।"
+   },
+   "tags": [
+    "Onboarding",
+    "APIs & Integrations",
+    "event channels",
+    "AiSensy",
+    "OpenWA"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_onboarding_channel_settings",
+     "mode": "R"
+    },
+    {
+     "name": "onboarding_save_onboarding_channel_settings",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.96,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.34,
+      "time": "0:21",
+      "title": "What it is used for"
+     },
+     {
+      "start": 26.12,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 66.22,
+      "time": "1:06",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 81.39,
+      "time": "1:21",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.42,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.6,
+      "time": "0:23",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 27.92,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 71.16,
+      "time": "1:11",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 88.36,
+      "time": "1:28",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The event channel map",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: the right sender",
+      "start": 15.3,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 21.6,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Reading the event rows",
+      "start": 26.4,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Change a switch and Save",
+      "start": 47.1,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_onboarding_channel_settings, onboarding_save_onboarding_channel_settings",
+      "start": 66.5,
+      "time": "1:06",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The event channel map",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: the right sender",
+      "start": 16.7,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.9,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Reading the event rows",
+      "start": 28.2,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Change a switch and Save",
+      "start": 48.9,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_onboarding_channel_settings, onboarding_save_onboarding_channel_settings",
+      "start": 71.5,
+      "time": "1:11",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
    "id": "ONB-093",
    "playlist": "L",
    "order": 5,
@@ -433,6 +1276,486 @@
   }
  ],
  "topics": [
+  {
+   "topic": "The Onboarding API catalogue",
+   "language": "en",
+   "video": "ONB-089",
+   "title": "API catalogue and the API tester",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Why: listed and testable endpoints",
+   "language": "en",
+   "video": "ONB-089",
+   "title": "API catalogue and the API tester",
+   "start": 17.7,
+   "time": "0:17",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-089",
+   "title": "API catalogue and the API tester",
+   "start": 29.1,
+   "time": "0:29",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Endpoint cards",
+   "language": "en",
+   "video": "ONB-089",
+   "title": "API catalogue and the API tester",
+   "start": 32.8,
+   "time": "0:32",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Run a test and read the response",
+   "language": "en",
+   "video": "ONB-089",
+   "title": "API catalogue and the API tester",
+   "start": 44.6,
+   "time": "0:44",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "MCP: onboarding_onboarding_api_catalogue, onboarding_test_onboarding_api",
+   "language": "en",
+   "video": "ONB-089",
+   "title": "API catalogue and the API tester",
+   "start": 60.4,
+   "time": "1:00",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "The Onboarding API catalogue",
+   "language": "hi",
+   "video": "ONB-089",
+   "title": "API कैटलॉग और API टेस्टर",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Why: listed and testable endpoints",
+   "language": "hi",
+   "video": "ONB-089",
+   "title": "API कैटलॉग और API टेस्टर",
+   "start": 18.8,
+   "time": "0:18",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-089",
+   "title": "API कैटलॉग और API टेस्टर",
+   "start": 31.2,
+   "time": "0:31",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Endpoint cards",
+   "language": "hi",
+   "video": "ONB-089",
+   "title": "API कैटलॉग और API टेस्टर",
+   "start": 35.1,
+   "time": "0:35",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Run a test and read the response",
+   "language": "hi",
+   "video": "ONB-089",
+   "title": "API कैटलॉग और API टेस्टर",
+   "start": 46.6,
+   "time": "0:46",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "MCP: onboarding_onboarding_api_catalogue, onboarding_test_onboarding_api",
+   "language": "hi",
+   "video": "ONB-089",
+   "title": "API कैटलॉग और API टेस्टर",
+   "start": 63.3,
+   "time": "1:03",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Built-in channels and partner API clients",
+   "language": "en",
+   "video": "ONB-090",
+   "title": "Integrations: built-in channels and partner API clients",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Why: a switch affects applicants at once",
+   "language": "en",
+   "video": "ONB-090",
+   "title": "Integrations: built-in channels and partner API clients",
+   "start": 17.2,
+   "time": "0:17",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-090",
+   "title": "Integrations: built-in channels and partner API clients",
+   "start": 23.5,
+   "time": "0:23",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "The channel switches",
+   "language": "en",
+   "video": "ONB-090",
+   "title": "Integrations: built-in channels and partner API clients",
+   "start": 25.9,
+   "time": "0:25",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Add a client, a key shown once, rotate and revoke",
+   "language": "en",
+   "video": "ONB-090",
+   "title": "Integrations: built-in channels and partner API clients",
+   "start": 38.3,
+   "time": "0:38",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "MCP: onboarding_onboarding_integrations, onboarding_update_onboarding_integration, onboarding_revoke_onboarding_api_client",
+   "language": "en",
+   "video": "ONB-090",
+   "title": "Integrations: built-in channels and partner API clients",
+   "start": 63.8,
+   "time": "1:03",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Built-in channels and partner API clients",
+   "language": "hi",
+   "video": "ONB-090",
+   "title": "इंटीग्रेशन: बिल्ट-इन चैनल और पार्टनर API क्लाइंट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Why: a switch affects applicants at once",
+   "language": "hi",
+   "video": "ONB-090",
+   "title": "इंटीग्रेशन: बिल्ट-इन चैनल और पार्टनर API क्लाइंट",
+   "start": 16.8,
+   "time": "0:16",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-090",
+   "title": "इंटीग्रेशन: बिल्ट-इन चैनल और पार्टनर API क्लाइंट",
+   "start": 24.6,
+   "time": "0:24",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "The channel switches",
+   "language": "hi",
+   "video": "ONB-090",
+   "title": "इंटीग्रेशन: बिल्ट-इन चैनल और पार्टनर API क्लाइंट",
+   "start": 27,
+   "time": "0:27",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Add a client, a key shown once, rotate and revoke",
+   "language": "hi",
+   "video": "ONB-090",
+   "title": "इंटीग्रेशन: बिल्ट-इन चैनल और पार्टनर API क्लाइंट",
+   "start": 40.1,
+   "time": "0:40",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "MCP: onboarding_onboarding_integrations, onboarding_update_onboarding_integration, onboarding_revoke_onboarding_api_client",
+   "language": "hi",
+   "video": "ONB-090",
+   "title": "इंटीग्रेशन: बिल्ट-इन चैनल और पार्टनर API क्लाइंट",
+   "start": 69.3,
+   "time": "1:09",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Callback hooks and deliveries",
+   "language": "en",
+   "video": "ONB-091",
+   "title": "Callback hooks and deliveries",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Why: events in the partner system, with recovery",
+   "language": "en",
+   "video": "ONB-091",
+   "title": "Callback hooks and deliveries",
+   "start": 16.5,
+   "time": "0:16",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-091",
+   "title": "Callback hooks and deliveries",
+   "start": 23.1,
+   "time": "0:23",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Add a hook: name, address and events",
+   "language": "en",
+   "video": "ONB-091",
+   "title": "Callback hooks and deliveries",
+   "start": 26.8,
+   "time": "0:26",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "The deliveries table and retry",
+   "language": "en",
+   "video": "ONB-091",
+   "title": "Callback hooks and deliveries",
+   "start": 47.8,
+   "time": "0:47",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "MCP: onboarding_onboarding_callback_hooks, onboarding_onboarding_deliveries_table, onboarding_save_onboarding_callback_hook, onboarding_test_onboarding_callback_hook, onboarding_retry_onboarding_delivery",
+   "language": "en",
+   "video": "ONB-091",
+   "title": "Callback hooks and deliveries",
+   "start": 70,
+   "time": "1:10",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Callback hooks and deliveries",
+   "language": "hi",
+   "video": "ONB-091",
+   "title": "कॉलबैक हुक और डिलीवरी",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Why: events in the partner system, with recovery",
+   "language": "hi",
+   "video": "ONB-091",
+   "title": "कॉलबैक हुक और डिलीवरी",
+   "start": 17.5,
+   "time": "0:17",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-091",
+   "title": "कॉलबैक हुक और डिलीवरी",
+   "start": 24.8,
+   "time": "0:24",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Add a hook: name, address and events",
+   "language": "hi",
+   "video": "ONB-091",
+   "title": "कॉलबैक हुक और डिलीवरी",
+   "start": 28.7,
+   "time": "0:28",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "The deliveries table and retry",
+   "language": "hi",
+   "video": "ONB-091",
+   "title": "कॉलबैक हुक और डिलीवरी",
+   "start": 51.5,
+   "time": "0:51",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "MCP: onboarding_onboarding_callback_hooks, onboarding_onboarding_deliveries_table, onboarding_save_onboarding_callback_hook, onboarding_test_onboarding_callback_hook, onboarding_retry_onboarding_delivery",
+   "language": "hi",
+   "video": "ONB-091",
+   "title": "कॉलबैक हुक और डिलीवरी",
+   "start": 75.3,
+   "time": "1:15",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "The event channel map",
+   "language": "en",
+   "video": "ONB-092",
+   "title": "Event channels",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Why: the right sender",
+   "language": "en",
+   "video": "ONB-092",
+   "title": "Event channels",
+   "start": 15.3,
+   "time": "0:15",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-092",
+   "title": "Event channels",
+   "start": 21.6,
+   "time": "0:21",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Reading the event rows",
+   "language": "en",
+   "video": "ONB-092",
+   "title": "Event channels",
+   "start": 26.4,
+   "time": "0:26",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Change a switch and Save",
+   "language": "en",
+   "video": "ONB-092",
+   "title": "Event channels",
+   "start": 47.1,
+   "time": "0:47",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "MCP: onboarding_onboarding_channel_settings, onboarding_save_onboarding_channel_settings",
+   "language": "en",
+   "video": "ONB-092",
+   "title": "Event channels",
+   "start": 66.5,
+   "time": "1:06",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "The event channel map",
+   "language": "hi",
+   "video": "ONB-092",
+   "title": "इवेंट चैनल",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Why: the right sender",
+   "language": "hi",
+   "video": "ONB-092",
+   "title": "इवेंट चैनल",
+   "start": 16.7,
+   "time": "0:16",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-092",
+   "title": "इवेंट चैनल",
+   "start": 23.9,
+   "time": "0:23",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Reading the event rows",
+   "language": "hi",
+   "video": "ONB-092",
+   "title": "इवेंट चैनल",
+   "start": 28.2,
+   "time": "0:28",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "Change a switch and Save",
+   "language": "hi",
+   "video": "ONB-092",
+   "title": "इवेंट चैनल",
+   "start": 48.9,
+   "time": "0:48",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
+  {
+   "topic": "MCP: onboarding_onboarding_channel_settings, onboarding_save_onboarding_channel_settings",
+   "language": "hi",
+   "video": "ONB-092",
+   "title": "इवेंट चैनल",
+   "start": 71.5,
+   "time": "1:11",
+   "playlist": "L",
+   "playlist_name": "APIs and integrations"
+  },
   {
    "topic": "Health and validation",
    "language": "en",

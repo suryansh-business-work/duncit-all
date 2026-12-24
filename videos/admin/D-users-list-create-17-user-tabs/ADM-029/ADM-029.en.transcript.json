@@ -1,0 +1,56 @@
+{
+  "id": "ADM-029",
+  "lang": "en",
+  "duration": 71.41,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 11.96,
+      "text": "The Surveys tab shows the answers a person gave in surveys. It is read only."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 12.62,
+      "end": 18.76,
+      "text": "Why? You can see what a partner told us when they joined, without asking again."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.42,
+      "end": 22.58,
+      "text": "The onboarding and CRM teams use it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.24,
+      "end": 33.21,
+      "text": "At the top are the onboarding answers: for a host or a venue, the survey they filled in while joining. Each question is shown with the answer given."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 33.88,
+      "end": 47.84,
+      "text": "Below is the External surveys table. It lists responses to the surveys on duncit.com, with the survey, the date and the answers. A person with no response shows an empty table."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 48.5,
+      "end": 65.14,
+      "text": "Do it with MCP. Ask for a person onboarding survey answers and any external survey responses. The assistant calls crm user survey responses, and onboarding user external survey responses. Both only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 66.81,
+      "end": 68.39,
+      "text": "Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "ONB-013",
+  "lang": "en",
+  "duration": 83.15,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.77,
+      "text": "The Review dialog is where a host application is checked. Its first half shows what the host submitted, how to reach them and who they say they are."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.35,
+      "end": 23.53,
+      "text": "Approval depends on a clean identity check, so the dialog puts every proof in one place."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.19,
+      "end": 27.48,
+      "text": "Onboarding managers doing the identity review."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.13,
+      "end": 41.31,
+      "text": "Read the application and the contact block first. Then the identity block: date of birth, the Aadhaar and PAN numbers, and the document images, which open in a viewer when you click them."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41.96,
+      "end": 55.35,
+      "text": "Below are the other ID documents, Driving Licence, Voter ID, Passport and Electricity bill, which are preferred over Aadhaar, and the address. Anything not collected says Not collected."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 59.72,
+      "end": 76.88,
+      "text": "Ask which identity proofs are missing for a host, and tell the assistant to keep full ID numbers out of the answer. It reads the host with hosts host, and the Earn with Duncit answers with crm user survey responses. Both only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 78.55,
+      "end": 80.13,
+      "text": "Thanks for watching."
+    }
+  ]
+}

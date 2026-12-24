@@ -1,0 +1,21 @@
+Gig Jobs: post and manage your gigs
+PAR-019 · EN
+
+[0:05] What it is
+Post a gig is the form for hiring help for your event or workshop.
+
+[0:10] Why it exists
+Why? Freelancers near you see the gig and raise their hand, so you are not calling around.
+
+[0:17] Who uses it
+Event owners: hosts, venues, clubs and brands.
+
+[0:22] What you can do
+Pick the roles you need and give a clear title and details. Add the event date, country, state and city, an optional venue, a budget in rupees and how many people. Then the contact name and phone.
+Post gig publishes it. My gig posts lists your gigs. Open one to see Interested freelancers, and use Edit gig or Close gig. A closed gig can be reopened. We do not post or close anything here.
+
+[1:34] Do it with MCP
+Ask: post a decorator gig for 12 January in Lucknow. The assistant uses gig jobs create gig job, a write, and first asks you for anything missing, like budget and contact. Closing uses gig jobs set gig job status, and gig jobs gig job interests reads who is interested.
+
+[1:57] Outro
+Thanks for watching.

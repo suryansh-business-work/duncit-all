@@ -1,0 +1,63 @@
+{
+  "id": "CRM-066",
+  "lang": "hi",
+  "duration": 120.67,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.55,
+      "text": "Review एक कैंडिडेट को ड्रॉअर में खोलता है, उसके स्कोर, source, ब्रेकडाउन और सबूत के साथ।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 21.05,
+      "end": 25.38,
+      "text": "स्कोर पर भरोसा तब होता है जब उसके पीछे का सबूत दिखे।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.02,
+      "end": 31.05,
+      "text": "सेल्स ऑप्स, हाथ में सबूत लेकर एक कैंडिडेट पर फ़ैसला करते हुए।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 31.71,
+      "end": 45.29,
+      "text": "ऊपर स्कोर और qualification, फिर विवरण: जगह, कैटेगरी, फ़ोन, ईमेल, वेबसाइट और Instagram। Found on वे पेज बताता है जहाँ यह मिला, हर एक लिंक के साथ।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.31,
+      "end": 57.56,
+      "text": "स्कोर ब्रेकडाउन हर criterion को उसके points और status के साथ दिखाता है: Verified, Partial या Pending, और उसके अंदर के items।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 63.5,
+      "end": 77.06,
+      "text": "नीचे हर सबूत, उसके source लिंक और दर्ज करने वाले के साथ: AI असिस्टेंट, कोई व्यक्ति, या अपने-आप हुई जाँच। Missing evidence बताता है कि क्या अभी साबित नहीं हुआ।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 97.67,
+      "end": 113.66,
+      "text": "MCP में पूछिए कि कैंडिडेट का स्कोर 85 क्यों है। crm_crm_lead_candidate और get_lead_quality_details वही ब्रेकडाउन पढ़ते हैं। verify_lead_evidence नया सबूत, public लिंक के साथ, दर्ज करता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 115.34,
+      "end": 119.77,
+      "text": "अगले वीडियो में discovery शुरू करना। धन्यवाद।"
+    }
+  ]
+}

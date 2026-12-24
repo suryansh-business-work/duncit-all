@@ -1,0 +1,21 @@
+Share page, public या private और video insights
+MKT-072 · HI
+
+[0:05] यह क्या है
+Share page बने हुए video का watch page है, अपने link के साथ।
+
+[0:10] यह क्यों है
+क्यों? Video को कहीं upload किए बिना partners के साथ share कर सकते हैं।
+
+[0:16] कौन इस्तेमाल करता है
+यह partners और team के साथ share करने के लिए है।
+
+[0:20] आप क्या कर सकते हैं
+Share बनाइए, फिर public या private set कीजिए; public करने के लिए manager की approval चाहिए। Watch link या short link copy करें, और हर link के stats देखें।
+Insights में views, watch time, retention और clicks दिखते हैं, और आप share हटा सकते हैं। यहाँ अभी कोई video नहीं है, इसलिए कोई share page नहीं दिखाया गया।
+
+[0:46] MCP से कैसे करें
+MCP से पूछिए कि shared teaser कैसा चल रहा है: marketing_video_gen_shares insights के साथ pages पढ़ता है। Page public करना बाहर तक पहुँचता है, इसलिए confirm माँगता है, और हटाने पर भी।
+
+[1:01] समापन
+अगले वीडियो में Banners: pod banner बनाएँ और manage करें। धन्यवाद।

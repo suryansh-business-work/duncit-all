@@ -1,0 +1,134 @@
+WEBVTT
+
+1
+00:00:05.848 --> 00:00:11.191
+Email Verifier checks whether an email
+address really exists, before you write to
+
+2
+00:00:11.211 --> 00:00:12.111
+it.
+
+3
+00:00:12.490 --> 00:00:17.015
+A wrong address bounces,
+and bounces hurt your sender reputation.
+
+4
+00:00:17.678 --> 00:00:21.615
+A check takes a few seconds,
+and every result is kept.
+
+5
+00:00:22.406 --> 00:00:27.044
+Anyone who types an address by hand,
+before sending an email to a lead.
+
+6
+00:00:27.835 --> 00:00:31.748
+In Check one email, type the address in
+the Email box.
+
+7
+00:00:32.410 --> 00:00:33.660
+It is required.
+
+8
+00:00:34.323 --> 00:00:38.940
+Verify asks the mail server directly,
+which takes a few seconds,
+
+9
+00:00:38.960 --> 00:00:41.423
+and up to a minute for slow servers.
+
+10
+00:00:42.098 --> 00:00:47.515
+We type a demo address and only point at
+Verify, because a check reaches a real
+
+11
+00:00:47.535 --> 00:00:48.548
+mail server.
+
+12
+00:00:49.350 --> 00:00:54.180
+Every check lands in the Verification
+history below, and the latest result shows
+
+13
+00:00:54.200 --> 00:00:56.600
+beside that email across the CRM.
+
+14
+00:00:57.125 --> 00:01:01.417
+Each row has the address,
+a status badge, whether it was a single
+
+15
+00:01:01.437 --> 00:01:03.700
+check, who checked it, and when.
+
+16
+00:01:04.363 --> 00:01:06.888
+Search finds an address checked before.
+
+17
+00:01:07.692 --> 00:01:12.680
+There are four statuses:
+Verified, Risky, Invalid and Unknown.
+
+18
+00:01:13.342 --> 00:01:17.385
+Risky is an address that answers but
+cannot be fully trusted,
+
+19
+00:01:17.405 --> 00:01:20.880
+for example when the domain accepts every
+address.
+
+20
+00:01:21.542 --> 00:01:25.255
+Unknown means the mail server could not be
+reached to confirm.
+
+21
+00:01:25.930 --> 00:01:28.305
+The Status filter lists all four.
+
+22
+00:01:29.095 --> 00:01:32.337
+With MCP, ask: verify this email.
+
+23
+00:01:32.357 --> 00:01:38.633
+crm_crm_verify_email checks one address
+the same way, and needs only the address.
+
+24
+00:01:39.283 --> 00:01:43.025
+It tells you the status,
+and whether the address is disposable,
+
+25
+00:01:43.045 --> 00:01:47.525
+a role address like info,
+or a catch-all, with a spelling suggestion
+
+26
+00:01:47.545 --> 00:01:49.158
+if it looks mistyped.
+
+27
+00:01:49.820 --> 00:01:53.758
+It reaches a real mail server,
+so it is not run here.
+
+28
+00:01:55.551 --> 00:01:58.139
+Next, bulk upload and history.
+
+29
+00:01:58.826 --> 00:02:00.264
+Thanks for watching.

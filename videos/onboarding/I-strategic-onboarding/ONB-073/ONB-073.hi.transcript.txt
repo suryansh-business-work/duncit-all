@@ -1,0 +1,21 @@
+नियरबाय सेटिंग: ऑटो-रिफ्रेश
+ONB-073 · HI
+
+[0:05] यह क्या है
+Automatic update drawer दिखाता है कि nearby lists आख़िरी बार कब update हुईं और अगला update कब चलेगा, और इसमें switch, दिनों की संख्या, समय और नई list का radius है।
+
+[0:18] यह क्यों है
+Lists बिना किसी के Refresh दबाए ताज़ा रहती हैं।
+
+[0:22] किस काम आता है
+Onboarding managers।
+
+[0:24] आप क्या कर सकते हैं
+सबसे ऊपर आप अगला update और आख़िरी update पढ़ते हैं, कितनी lists update हुईं और कितनी फ़ेल हुईं, इसके साथ। इससे एक नज़र में पता चलता है कि schedule ठीक चल रहा है या नहीं।
+Update automatically switch है। Every how many days rhythm तय करता है, Time घंटा, और Radius for a new list नई list का आकार, एक से पचास किलोमीटर के presets के साथ। Save इसे सेव करता है। मैं सिर्फ़ drawer पढ़ता हूँ।
+
+[0:57] MCP से कैसे करें
+असिस्टेंट settings पढ़ता है, फिर onboarding update strategic nearby settings से बदलता है। वह update रुककर पहले आपकी हाँ माँगता है, और reason सेव होता है।
+
+[1:10] समापन
+देखने के लिए धन्यवाद।

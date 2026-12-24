@@ -1,0 +1,21 @@
+Followers: message log, list updates log and settings
+MKT-054 · EN
+
+[0:05] What it is
+Three more tabs: Message log, List updates and Settings.
+
+[0:10] Why it exists
+Why? To prove what was sent and to whom, and to keep within the limits.
+
+[0:17] Who uses it
+Managers check them.
+
+[0:19] What you can do
+The Message log shows every message to a follower: queued, sending, sent, failed or skipped, with why, who sent it and when. List updates shows each read of a list: started, network, account, whether it was the whole list or part, new, returned and left, and who ran it, by hand or the schedule.
+Settings decide whether lists update by themselves, whether to ask Instagram about people who wrote to us, whether to read X followers, which costs money, whether several people can be messaged at once, the hours, and the limits. We do not save here.
+
+[1:00] Do it with MCP
+With MCP, ask for the last list updates and the follower settings. The assistant reads marketing_social_follower_messages_table, marketing_social_follower_reads_table and marketing_social_follower_settings. marketing_update_social_follower_settings asks you to confirm.
+
+[1:20] Outro
+Next, DM Automation 1: the AI auto-reply switches and caps. Thanks for watching.

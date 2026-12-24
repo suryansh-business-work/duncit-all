@@ -1,0 +1,21 @@
+Create a user: roles, password and welcome message
+ADM-020 · EN
+
+[0:05] What it is
+Create User is a form that opens an account for someone by hand. It sits at the top right of All Users.
+
+[0:13] Why it exists
+Why? Staff, partners and test accounts sometimes need an account without going through the app signup.
+
+[0:22] Who uses it
+Super Admins, City Admins and Zonal Admins use it. City and Zonal Admins can only give the User role.
+
+[0:31] What you can do
+Fill in the first name, last name and email. The email gets a welcome message, so use a real inbox. If the address is not valid, the form says so at once.
+Add the phone code and number, and the date of birth. The temporary password is filled in for you, at least eight characters, and you can generate a new one. Then choose at least one role, and set the city and zone.
+
+[1:00] Do it with MCP
+Do it with MCP. Ask the assistant to create a member with a name, email, phone and role. It reads the roles first, then asks you for the missing values, such as the phone and the temporary password. It never invents them. The write sends a real welcome message, so say yes only when you mean it.
+
+[1:23] Outro
+Thanks for watching.

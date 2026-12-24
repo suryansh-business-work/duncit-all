@@ -1,0 +1,21 @@
+Change requests 2: approve, pass, withdraw, takeover
+PAR-021 · EN
+
+[0:05] What it is
+The Change Requests page has two halves. Waiting on you holds pods that need your answer. Your requests holds what you asked for.
+
+[0:16] Why it exists
+Why? Every change gets one clear decision, recorded, so nobody is left guessing.
+
+[0:23] Who uses it
+The side that receives the request: a host asked to take a pod, a venue asked for a new slot, or a club admin.
+
+[0:32] What you can do
+When something waits on you, its card shows the pod, the reason and the attendees. Approve it and the pod becomes yours, or pass it on. Both ask you to confirm first.
+Under Your requests, an open request can be withdrawn. This one is already marked Withdrawn. For venue changes, a takeover window lets another venue step in before the time runs out. The same page exists in Venue and Club Admin Studio.
+
+[1:04] Do it with MCP
+Ask: show the change requests waiting for me. The assistant calls pods pod change requests, which only reads. Offering uses pods offer pod change, and withdrawing your own uses pods withdraw pod change, which waits for your yes.
+
+[1:24] Outro
+Thanks for watching.

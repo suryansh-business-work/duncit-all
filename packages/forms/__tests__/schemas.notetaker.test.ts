@@ -5,6 +5,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  NOTETAKER_LANGUAGES,
   NOTETAKER_SETTINGS_BOUNDS,
   makeNotetakerNotesSchema,
   makeNotetakerScheduleSchema,
@@ -134,12 +135,26 @@ describe('the notes form', () => {
   });
 });
 
+const SECTIONS = ['summary', 'action_items', 'decisions'] as const;
+const RULE = {
+  id: 'rule-1',
+  label: 'Sales team email',
+  enabled: true,
+  channel: 'EMAIL',
+  content: 'MOM',
+  targets: ['sales@duncit.com'],
+  include_owner: true,
+  trigger: 'AFTER_REVIEW',
+  schedule: 'NOW',
+  delay_minutes: 30,
+  at_time: '18:00',
+  whatsapp_campaign: '',
+} as const;
+const AI = { source: 'AI', enabled: true, bot_name: 'Duncit AI Note Taker', language: '', notes_language: 'same', consent_message: '', mom_sections: [...SECTIONS], deliveries: [] } as const;
+const CRM = { ...AI, source: 'CRM', enabled: false, bot_name: 'Duncit CRM Note Taker', language: 'hi', notes_language: 'hinglish', consent_message: 'Recorded.', deliveries: [RULE] } as const;
 const STORED: NotetakerStoredSettings = {
   enabled: true,
-  sources: [
-    { source: 'AI', enabled: true, bot_name: 'Duncit AI Note Taker' },
-    { source: 'CRM', enabled: false, bot_name: 'Duncit CRM Note Taker' },
-  ],
+  sources: [AI, CRM],
   max_concurrent: 2,
   max_minutes: 90,
   segment_seconds: 300,
@@ -156,11 +171,41 @@ const STORED: NotetakerStoredSettings = {
 
 describe('the Tech settings form', () => {
   const schema = makeNotetakerSettingsSchema(t);
+  /** What the form holds: the recipients of a rule as one text box. */
+  const INPUT = toNotetakerSettingsValues(STORED);
 
   it('opens the stored settings and gives back exactly what the API takes', () => {
     const values = toNotetakerSettingsValues({ ...STORED, sources: STORED.sources.map((row) => ({ ...row, __typename: 'NotetakerSourceSetting' }) as never) });
-    expect(values.sources[0]).toEqual({ source: 'AI', enabled: true, bot_name: 'Duncit AI Note Taker' });
+    expect(values.sources[0]).toEqual({ ...AI, mom_sections: [...SECTIONS], deliveries: [] });
+    expect(values.sources[1].deliveries).toEqual([{ ...RULE, targets: 'sales@duncit.com' }]);
     expect(schema.parse(values)).toEqual(STORED);
+  });
+
+  it('opens a language, a notes language or a section it does not offer as the default', () => {
+    const odd = { ...AI, language: 'fr', notes_language: 'de', mom_sections: ['summary', 'gossip', 'outputs'] };
+    const [row] = toNotetakerSettingsValues({ ...STORED, sources: [odd] }).sources;
+    expect(row).toMatchObject({ language: '', notes_language: 'same', mom_sections: ['summary', 'outputs'] });
+  });
+
+  it('offers every spoken language the server knows', () => {
+    expect(NOTETAKER_LANGUAGES).toEqual(['auto', 'mixed', 'hi', 'en', 'ta', 'te', 'bn', 'mr', 'gu', 'kn', 'ml', 'pa', 'ur']);
+    expect(issuesOf(schema.safeParse({ ...INPUT, sources: [{ ...AI, language: 'ta' }] }))).toEqual([]);
+    expect(issuesOf(schema.safeParse({ ...INPUT, sources: [{ ...AI, language: 'fr' }] }))).toHaveLength(1);
+  });
+
+  it('keeps at least one section of the minutes of meeting', () => {
+    expect(issuesOf(schema.safeParse({ ...INPUT, sources: [{ ...AI, mom_sections: [] }] }))).toEqual(['sources.0.mom_sections=notetaker.validation.sections']);
+  });
+
+  it('keeps a console’s own chat line to 500 characters and lets it be empty', () => {
+    expect(issuesOf(schema.safeParse({ ...INPUT, sources: [{ ...AI, consent_message: '' }] }))).toEqual([]);
+    expect(issuesOf(schema.safeParse({ ...INPUT, sources: [{ ...AI, consent_message: 'x'.repeat(501) }] }))).toEqual(['sources.0.consent_message=notetaker.validation.tooLong:{"max":500}']);
+  });
+
+  it('allows twenty rules in a console, not twenty-one', () => {
+    const rules = (n: number) => Array.from({ length: n }, (_, i) => ({ ...RULE, id: `rule-${i + 1}`, targets: 'a@duncit.com' }));
+    expect(issuesOf(schema.safeParse({ ...INPUT, sources: [{ ...AI, deliveries: rules(20) }] }))).toEqual([]);
+    expect(issuesOf(schema.safeParse({ ...INPUT, sources: [{ ...AI, deliveries: rules(21) }] }))).toEqual(['sources.0.deliveries=notetaker.validation.rules.tooMany:{"max":20}']);
   });
 
   it('opens a language it does not offer as auto', () => {
@@ -168,26 +213,26 @@ describe('the Tech settings form', () => {
   });
 
   it('turns typed numbers into numbers', () => {
-    expect(schema.parse({ ...STORED, max_minutes: '120' }).max_minutes).toBe(120);
+    expect(schema.parse({ ...INPUT, max_minutes: '120' }).max_minutes).toBe(120);
   });
 
   it.each(Object.entries(NOTETAKER_SETTINGS_BOUNDS))('holds %s to its bounds, whole numbers only', (field, [min, max]) => {
     const message = `${field}=notetaker.validation.number:${JSON.stringify({ min, max })}`;
-    expect(issuesOf(schema.safeParse({ ...STORED, [field]: min }))).toEqual([]);
-    expect(issuesOf(schema.safeParse({ ...STORED, [field]: max }))).toEqual([]);
-    expect(issuesOf(schema.safeParse({ ...STORED, [field]: min - 1 }))).toEqual([message]);
-    expect(issuesOf(schema.safeParse({ ...STORED, [field]: max + 1 }))).toEqual([message]);
-    expect(issuesOf(schema.safeParse({ ...STORED, [field]: min + 0.5 }))).toEqual([message]);
-    expect(issuesOf(schema.safeParse({ ...STORED, [field]: 'abc' }))).toEqual([message]);
+    expect(issuesOf(schema.safeParse({ ...INPUT, [field]: min }))).toEqual([]);
+    expect(issuesOf(schema.safeParse({ ...INPUT, [field]: max }))).toEqual([]);
+    expect(issuesOf(schema.safeParse({ ...INPUT, [field]: min - 1 }))).toEqual([message]);
+    expect(issuesOf(schema.safeParse({ ...INPUT, [field]: max + 1 }))).toEqual([message]);
+    expect(issuesOf(schema.safeParse({ ...INPUT, [field]: min + 0.5 }))).toEqual([message]);
+    expect(issuesOf(schema.safeParse({ ...INPUT, [field]: 'abc' }))).toEqual([message]);
   });
 
   it('needs a bot name of at most 60 characters and a consent message of at most 500', () => {
-    const sources = [{ source: 'AI', enabled: true, bot_name: ' ' }];
-    expect(issuesOf(schema.safeParse({ ...STORED, sources, consent_message: '' }))).toEqual([
+    const sources = [{ ...AI, bot_name: ' ' }];
+    expect(issuesOf(schema.safeParse({ ...INPUT, sources, consent_message: '' }))).toEqual([
       'sources.0.bot_name=notetaker.validation.required',
       'consent_message=notetaker.validation.required',
     ]);
-    expect(issuesOf(schema.safeParse({ ...STORED, sources: [{ ...sources[0], bot_name: 'x'.repeat(61) }], consent_message: 'y'.repeat(501) }))).toEqual([
+    expect(issuesOf(schema.safeParse({ ...INPUT, sources: [{ ...sources[0], bot_name: 'x'.repeat(61) }], consent_message: 'y'.repeat(501) }))).toEqual([
       'sources.0.bot_name=notetaker.validation.tooLong:{"max":60}',
       'consent_message=notetaker.validation.tooLong:{"max":500}',
     ]);

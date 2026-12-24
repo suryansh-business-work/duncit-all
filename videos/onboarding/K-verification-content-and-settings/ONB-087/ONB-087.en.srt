@@ -1,0 +1,68 @@
+1
+00:00:05,850 --> 00:00:10,962
+Earn with Duncit holds one featured image
+for each card: Host, Venue,
+
+2
+00:00:11,000 --> 00:00:14,412
+E-Commerce Brand, Club Admin and
+Freelancer.
+
+3
+00:00:15,217 --> 00:00:19,172
+The cards on the Earn website and in the
+apps need good pictures,
+
+4
+00:00:19,192 --> 00:00:22,255
+and staff can change them without a
+developer.
+
+5
+00:00:23,050 --> 00:00:25,163
+Onboarding and marketing staff.
+
+6
+00:00:25,954 --> 00:00:30,209
+Each card has a field for the image
+address, with a button to pick an image
+
+7
+00:00:30,229 --> 00:00:34,997
+from the device or from Pexels,
+a link to open it, and a preview with the
+
+8
+00:00:35,017 --> 00:00:36,042
+address below.
+
+9
+00:00:36,842 --> 00:00:40,067
+Clear an image to go back to the Duncit
+default.
+
+10
+00:00:40,742 --> 00:00:43,704
+Save stays grey until something changes.
+
+11
+00:00:44,367 --> 00:00:46,117
+I look and change nothing.
+
+12
+00:00:46,918 --> 00:00:51,368
+The assistant reads each card image with
+onboarding onboarding intro.
+
+13
+00:00:52,031 --> 00:00:57,118
+Changing one uses onboarding update
+onboarding intro, which saves a reason.
+
+14
+00:00:57,781 --> 00:01:00,531
+It only changes the image field you name.
+
+15
+00:01:02,347 --> 00:01:03,784
+Thanks for watching.

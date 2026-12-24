@@ -1,0 +1,176 @@
+{
+  "id": "ONB-091",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "L",
+    "name": "API और इंटीग्रेशन"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "Callback hooks applicant events को partner के अपने web address पर भेजते हैं। Deliveries table दिखाती है कि क्या भेजा गया और failures को retry करने देती है।",
+  "covers": [
+    {
+      "topic": "Callback hooks and deliveries",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: events in the partner system, with recovery",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 24.8,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "Add a hook: name, address and events",
+      "start": 28.7,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "The deliveries table and retry",
+      "start": 51.5,
+      "time": "0:51",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: onboarding_onboarding_callback_hooks, onboarding_onboarding_deliveries_table, onboarding_save_onboarding_callback_hook, onboarding_test_onboarding_callback_hook, onboarding_retry_onboarding_delivery",
+      "start": 75.3,
+      "time": "1:15",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 97.6,
+  "title": "कॉलबैक हुक और डिलीवरी",
+  "description": "Callback hooks applicant events को partner के अपने web address पर भेजते हैं। Deliveries table दिखाती है कि क्या भेजा गया और failures को retry करने देती है।",
+  "labels": [
+    "Onboarding",
+    "APIs & Integrations",
+    "callback hooks",
+    "deliveries"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.17,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 24.55,
+      "time": "0:24",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 28.37,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 75.05,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 92.71,
+      "time": "1:32",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_onboarding_callback_hooks",
+      "mode": "R"
+    },
+    {
+      "name": "onboarding_onboarding_deliveries_table",
+      "mode": "R"
+    },
+    {
+      "name": "onboarding_save_onboarding_callback_hook",
+      "mode": "W"
+    },
+    {
+      "name": "onboarding_test_onboarding_callback_hook",
+      "mode": "W"
+    },
+    {
+      "name": "onboarding_retry_onboarding_delivery",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show failed hook deliveries in the last 24 hours.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ONB-091.hi.1080p.mp4",
+    "ONB-091.hi.720p.mp4",
+    "ONB-091.hi.480p.mp4",
+    "ONB-091.hi.360p.mp4",
+    "ONB-091.hi.srt",
+    "ONB-091.hi.vtt",
+    "ONB-091.hi.transcript.txt",
+    "ONB-091.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-091.hi.1080p.mp4",
+      "bytes": 12518666
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-091.hi.720p.mp4",
+      "bytes": 5749412
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-091.hi.480p.mp4",
+      "bytes": 3256145
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-091.hi.360p.mp4",
+      "bytes": 2090055
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T18:49:08.037Z",
+  "playlist_dir": "L-apis-and-integrations",
+  "needs_decision": "No hook was saved, tested or retried and none was deleted: a saved hook, a test and a retry post to a real address."
+}

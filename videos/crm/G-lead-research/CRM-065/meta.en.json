@@ -1,0 +1,157 @@
+{
+  "id": "CRM-065",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "Lead Research"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "Bulk decisions on queued candidates, plus the MCP approve and reject tools.",
+  "covers": [
+    {
+      "topic": "Tick rows",
+      "start": 22,
+      "time": "0:21",
+      "seg": "s04"
+    },
+    {
+      "topic": "Add to CRM dialog",
+      "start": 30.2,
+      "time": "0:30",
+      "seg": "s05"
+    },
+    {
+      "topic": "Reject with a reason",
+      "start": 47.3,
+      "time": "0:47",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: approve, reject",
+      "start": 59.4,
+      "time": "0:59",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 79.03,
+  "title": "Approve or reject candidates",
+  "description": "Tick candidates in the review queue, then Add to CRM or Reject. Only qualified, non-duplicate candidates are added unless you tick Add even if not qualified; duplicates are never added. Reject takes an optional reason.",
+  "labels": [
+    "CRM",
+    "Lead Research",
+    "approve",
+    "reject",
+    "duplicates",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 12.83,
+      "time": "0:12",
+      "title": "Why it exists"
+    },
+    {
+      "start": 17.42,
+      "time": "0:17",
+      "title": "Who uses it"
+    },
+    {
+      "start": 21.68,
+      "time": "0:21",
+      "title": "What you can do"
+    },
+    {
+      "start": 59.11,
+      "time": "0:59",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 73.38,
+      "time": "1:13",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "add_qualified_leads",
+      "mode": "W"
+    },
+    {
+      "name": "crm_reject_crm_lead_candidates",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Approve the qualified non-duplicate candidates.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-065.en.1080p.mp4",
+    "CRM-065.en.720p.mp4",
+    "CRM-065.en.480p.mp4",
+    "CRM-065.en.360p.mp4",
+    "CRM-065.en.srt",
+    "CRM-065.en.vtt",
+    "CRM-065.en.transcript.txt",
+    "CRM-065.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-065.en.1080p.mp4",
+      "bytes": 16239036
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-065.en.720p.mp4",
+      "bytes": 6977910
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-065.en.480p.mp4",
+      "bytes": 3700631
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-065.en.360p.mp4",
+      "bytes": 2304139
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Both dialogs are opened and cancelled, so no candidate was added to the CRM or rejected; the narration says what each button does. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T03:14:37.235Z",
+  "playlist_dir": "G-lead-research"
+}

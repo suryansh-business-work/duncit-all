@@ -1,0 +1,17 @@
+Slack alerts: one channel per money event
+
+Slack alerts routes each Finance event to a Slack channel: withdrawals, failed payouts, payroll, refunds, payment claims, failed bookings, backout refunds and expense claims. This video explains the thirteen events, the channel picker, Send test, and what Off does. Nothing was saved and no test message was sent.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:27 Who uses it
+0:35 What you can do
+1:28 Do it with MCP
+1:49 Outro
+
+MCP tools: communications_slack_alert_settings (read-only), communications_update_slack_alert_routes (writes), communications_send_slack_alert_test (writes)
+Sample prompt: "Which Slack channel gets each Finance alert? Do not change anything."
+
+#Duncit #Finance #Slack #alerts #notifications #settings #MCP

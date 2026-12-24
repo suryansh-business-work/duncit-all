@@ -1,0 +1,161 @@
+{
+  "id": "PAR-026",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "C",
+    "name": "Venue Studio: register and set up"
+  },
+  "order": 5,
+  "language": "en",
+  "summary": "The Owner Details section, where slot requests arrive, and the Payout method section with bank or UPI, locked after approval.",
+  "covers": [
+    {
+      "topic": "What owner and payout sections are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: requests and money reach the right place",
+      "start": 15.4,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: new owners",
+      "start": 23.1,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Owner name, contact and address",
+      "start": 25.8,
+      "time": "0:25",
+      "seg": "s04"
+    },
+    {
+      "topic": "Bank or UPI, locked after approval",
+      "start": 35.8,
+      "time": "0:35",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: venues_submit_venue_step3",
+      "start": 49.2,
+      "time": "0:49",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 70.97,
+  "title": "Register a venue 3: owner details and payout method",
+  "description": "The Owner Details section, where slot requests arrive, and the Payout method section with bank or UPI, locked after approval.",
+  "labels": [
+    "Partners App",
+    "Venue Studio",
+    "register venue",
+    "owner",
+    "payout"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.15,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 22.84,
+      "time": "0:22",
+      "title": "Who uses it"
+    },
+    {
+      "start": 25.54,
+      "time": "0:25",
+      "title": "What you can do"
+    },
+    {
+      "start": 48.86,
+      "time": "0:48",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 66.06,
+      "time": "1:06",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "venues_submit_venue_step3",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Save the owner contact on my draft venue.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-026.en.1080p.mp4",
+    "PAR-026.en.720p.mp4",
+    "PAR-026.en.480p.mp4",
+    "PAR-026.en.360p.mp4",
+    "PAR-026.en.srt",
+    "PAR-026.en.vtt",
+    "PAR-026.en.transcript.txt",
+    "PAR-026.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-026.en.1080p.mp4",
+      "bytes": 12138509
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-026.en.720p.mp4",
+      "bytes": 5401785
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-026.en.480p.mp4",
+      "bytes": 2911736
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-026.en.360p.mp4",
+      "bytes": 1824018
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T04:56:38.139Z",
+  "playlist_dir": "C-venue-studio-register-and-set-up",
+  "needs_decision": "Shown on an unsaved new form; no owner or bank detail is typed or saved on production."
+}

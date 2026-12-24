@@ -206,6 +206,221 @@
      "360p"
     ]
    }
+  },
+  {
+   "id": "CRM-100",
+   "playlist": "K",
+   "order": 2,
+   "path": "K-reminders/CRM-100",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Reminders: add, edit, done, delete",
+    "hi": "रिमाइंडर: जोड़ें, एडिट, डन, डिलीट"
+   },
+   "duration_seconds": {
+    "en": 121.33,
+    "hi": 129.3
+   },
+   "summary": {
+    "en": "Add, edit, finish and delete a reminder.",
+    "hi": "Reminder जोड़िए, edit, पूरा और delete कीजिए।"
+   },
+   "tags": [
+    "CRM",
+    "reminders",
+    "add",
+    "edit",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_create_crm_reminder",
+     "mode": "W"
+    },
+    {
+     "name": "crm_update_crm_reminder",
+     "mode": "W"
+    },
+    {
+     "name": "crm_toggle_crm_reminder_done",
+     "mode": "W"
+    },
+    {
+     "name": "crm_delete_crm_reminder",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.32,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.15,
+      "time": "0:23",
+      "title": "Who uses it"
+     },
+     {
+      "start": 27.36,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 89.78,
+      "time": "1:29",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 115.01,
+      "time": "1:55",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.58,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.48,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.31,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 96.69,
+      "time": "1:36",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 122.94,
+      "time": "2:02",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Reminders you add yourself",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "The New reminder form",
+      "start": 27.7,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "The reminder drawer and Open lead",
+      "start": 49.1,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "Edit a reminder",
+      "start": 62.6,
+      "time": "1:02",
+      "seg": "s06"
+     },
+     {
+      "topic": "Mark done and Delete",
+      "start": 76.7,
+      "time": "1:16",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: create, update, done, delete",
+      "start": 90.1,
+      "time": "1:30",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "आपके अपने reminders",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "New reminder form",
+      "start": 29.6,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Reminder drawer और Open lead",
+      "start": 51.3,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "Reminder edit करना",
+      "start": 66.3,
+      "time": "1:06",
+      "seg": "s06"
+     },
+     {
+      "topic": "Mark done और Delete",
+      "start": 81.9,
+      "time": "1:21",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: create, update, done, delete",
+      "start": 97,
+      "time": "1:36",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
   }
  ],
  "topics": [
@@ -326,6 +541,126 @@
    "title": "रिमाइंडर कैलेंडर: व्यू और फ़िल्टर",
    "start": 108.9,
    "time": "1:48",
+   "playlist": "K",
+   "playlist_name": "Reminders"
+  },
+  {
+   "topic": "Reminders you add yourself",
+   "language": "en",
+   "video": "CRM-100",
+   "title": "Reminders: add, edit, done, delete",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Reminders"
+  },
+  {
+   "topic": "The New reminder form",
+   "language": "en",
+   "video": "CRM-100",
+   "title": "Reminders: add, edit, done, delete",
+   "start": 27.7,
+   "time": "0:27",
+   "playlist": "K",
+   "playlist_name": "Reminders"
+  },
+  {
+   "topic": "The reminder drawer and Open lead",
+   "language": "en",
+   "video": "CRM-100",
+   "title": "Reminders: add, edit, done, delete",
+   "start": 49.1,
+   "time": "0:49",
+   "playlist": "K",
+   "playlist_name": "Reminders"
+  },
+  {
+   "topic": "Edit a reminder",
+   "language": "en",
+   "video": "CRM-100",
+   "title": "Reminders: add, edit, done, delete",
+   "start": 62.6,
+   "time": "1:02",
+   "playlist": "K",
+   "playlist_name": "Reminders"
+  },
+  {
+   "topic": "Mark done and Delete",
+   "language": "en",
+   "video": "CRM-100",
+   "title": "Reminders: add, edit, done, delete",
+   "start": 76.7,
+   "time": "1:16",
+   "playlist": "K",
+   "playlist_name": "Reminders"
+  },
+  {
+   "topic": "MCP: create, update, done, delete",
+   "language": "en",
+   "video": "CRM-100",
+   "title": "Reminders: add, edit, done, delete",
+   "start": 90.1,
+   "time": "1:30",
+   "playlist": "K",
+   "playlist_name": "Reminders"
+  },
+  {
+   "topic": "आपके अपने reminders",
+   "language": "hi",
+   "video": "CRM-100",
+   "title": "रिमाइंडर: जोड़ें, एडिट, डन, डिलीट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Reminders"
+  },
+  {
+   "topic": "New reminder form",
+   "language": "hi",
+   "video": "CRM-100",
+   "title": "रिमाइंडर: जोड़ें, एडिट, डन, डिलीट",
+   "start": 29.6,
+   "time": "0:29",
+   "playlist": "K",
+   "playlist_name": "Reminders"
+  },
+  {
+   "topic": "Reminder drawer और Open lead",
+   "language": "hi",
+   "video": "CRM-100",
+   "title": "रिमाइंडर: जोड़ें, एडिट, डन, डिलीट",
+   "start": 51.3,
+   "time": "0:51",
+   "playlist": "K",
+   "playlist_name": "Reminders"
+  },
+  {
+   "topic": "Reminder edit करना",
+   "language": "hi",
+   "video": "CRM-100",
+   "title": "रिमाइंडर: जोड़ें, एडिट, डन, डिलीट",
+   "start": 66.3,
+   "time": "1:06",
+   "playlist": "K",
+   "playlist_name": "Reminders"
+  },
+  {
+   "topic": "Mark done और Delete",
+   "language": "hi",
+   "video": "CRM-100",
+   "title": "रिमाइंडर: जोड़ें, एडिट, डन, डिलीट",
+   "start": 81.9,
+   "time": "1:21",
+   "playlist": "K",
+   "playlist_name": "Reminders"
+  },
+  {
+   "topic": "MCP: create, update, done, delete",
+   "language": "hi",
+   "video": "CRM-100",
+   "title": "रिमाइंडर: जोड़ें, एडिट, डन, डिलीट",
+   "start": 97,
+   "time": "1:36",
    "playlist": "K",
    "playlist_name": "Reminders"
   }

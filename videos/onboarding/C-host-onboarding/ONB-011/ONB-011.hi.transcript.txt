@@ -1,0 +1,21 @@
+होस्ट अनुरोध को अप्रूव या रिजेक्ट करें
+ONB-011 · HI
+
+[0:05] यह क्या है
+Acknowledged request पर फ़ैसला: approve करना, host के साथ share होने वाले optional notes के साथ, या reason देकर reject करना।
+
+[0:15] यह क्यों है
+Extra access एक सोचा-समझा और दर्ज किया गया फ़ैसला होना चाहिए, और host को कारण बताया जाता है।
+
+[0:22] किस काम आता है
+Onboarding managers, acknowledge call के बाद।
+
+[0:26] आप क्या कर सकते हैं
+Acknowledged row के menu में Approve मिलता है। Dialog optional notes माँगता है, जिन्हें host पढ़ सकता है। Reject के लिए reason ज़रूरी है, इसलिए reason लिखने तक button बंद रहता है।
+ग़लत request को confirm dialog से delete किया जा सकता है। यहाँ हर काम पहले confirm माँगता है, और मैं हर dialog cancel कर देता हूँ, क्योंकि ये फ़ैसले असली host तक पहुँचते हैं।
+
+[1:12] MCP से कैसे करें
+असिस्टेंट request को approve, reject या delete कर सकता है। तीनों बड़े असर वाले हैं, इसलिए हर एक रुककर पहले आपसे पूछता है, और हर एक activity log में reason सेव करता है। Reject के लिए host को बताने वाला कारण भी चाहिए।
+
+[1:31] समापन
+देखने के लिए धन्यवाद।

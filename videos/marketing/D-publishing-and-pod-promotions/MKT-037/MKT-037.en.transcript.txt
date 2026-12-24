@@ -1,0 +1,22 @@
+Pod promotions: preview a pod, make banners and schedule
+MKT-037 · EN
+
+[0:05] What it is
+Besides the automatic planner, you can build one promotion by hand, for a pod of your choice.
+
+[0:12] Why it exists
+Why? You see the banner and the caption before anything posts, which matters for a special pod.
+
+[0:20] Who uses it
+The marketing team uses it for launches and special pods.
+
+[0:25] What you can do
+Preview for a pod lists the upcoming pods. Here we pick the park Run pod. The banner slides and the caption are made with AI, so the preview takes a few seconds.
+The preview shows the slides: the cover, what is included, the host, the venue and book now. Below is the caption written by AI, with its hashtags. The yellow note says this pod starts within a day, so the planner skips it. Nothing is scheduled. Promote now would post it to the brand accounts, so we close the preview.
+Make banners builds the banner set: choose the size and the look, see the slides as a grid or a strip, and regenerate any one slide you do not like. Then set the time and the accounts, and Schedule it, or promote it now. Both post to the brand, so we do not press them here.
+
+[1:22] Do it with MCP
+With MCP, ask: preview a promotion for the Saturday pod, and do not schedule. The assistant reads marketing_pod_promo_candidates and marketing_preview_pod_promo. marketing_generate_pod_banners and marketing_regenerate_pod_banner_slide make images, and marketing_create_pod_promo and marketing_schedule_pod_promo post, so they wait for your yes.
+
+[1:48] Outro
+Next, Pod promotion settings: which pods, when, approval, audience. Thanks for watching.

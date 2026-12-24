@@ -1,0 +1,160 @@
+{
+  "id": "CRM-067",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "लीड रिसर्च"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "हाथ से खोजे बिना पाइपलाइन भरना, और MCP discovery tool।",
+  "covers": [
+    {
+      "topic": "लीड टाइप और जगह",
+      "start": 23.4,
+      "time": "0:23",
+      "seg": "s04"
+    },
+    {
+      "topic": "टारगेट और न्यूनतम स्कोर",
+      "start": 40.1,
+      "time": "0:40",
+      "seg": "s05"
+    },
+    {
+      "topic": "Source और AI सबूत",
+      "start": 55.8,
+      "time": "0:55",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: लीड खोजें",
+      "start": 75.2,
+      "time": "1:15",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 98.93,
+  "title": "डिस्कवरी जॉब शुरू करें",
+  "description": "Discover leads डायलॉग सिस्टम से Instagram और Google Maps पर नई लीड खोजने को कहता है: लीड टाइप, शहर और इलाक़ा, कैटेगरी, keywords, कितनी qualifying लीड चाहिए (1 से 100), न्यूनतम स्कोर, source, और क्या AI public पेजों से सबूत quote कर सकता है। नतीजे रिव्यू क्यू में जाते हैं, कभी सीधे CRM में नहीं।",
+  "labels": [
+    "CRM",
+    "Lead Research",
+    "discovery",
+    "Instagram",
+    "Google Maps",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 12.1,
+      "time": "0:12",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 15.99,
+      "time": "0:15",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 23.15,
+      "time": "0:23",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 74.89,
+      "time": "1:14",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 92.05,
+      "time": "1:32",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "discover_external_leads",
+      "mode": "W"
+    },
+    {
+      "name": "crm_start_crm_lead_discovery",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Discover 10 host leads in Lucknow with score above 60.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-067.hi.1080p.mp4",
+    "CRM-067.hi.720p.mp4",
+    "CRM-067.hi.480p.mp4",
+    "CRM-067.hi.360p.mp4",
+    "CRM-067.hi.srt",
+    "CRM-067.hi.vtt",
+    "CRM-067.hi.transcript.txt",
+    "CRM-067.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-067.hi.1080p.mp4",
+      "bytes": 14457780
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-067.hi.720p.mp4",
+      "bytes": 6624447
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-067.hi.480p.mp4",
+      "bytes": 3651991
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-067.hi.360p.mp4",
+      "bytes": 2343410
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": [
+      "s06#0 click: not found: {\"text\":\"Instagram\",\"nth\":0,\"exact\":true,\"within\":\"[role=dialog]\"}"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal. The dialog is filled and closed with Cancel, so no discovery was started. MCP tool names were checked against the live tool list.",
+    "needs_decision: discoveries on production currently fail (Gemini key not set, Serper free plan refuses the queries, see B-012), so a real run would only show failures."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T04:12:55.976Z",
+  "playlist_dir": "G-lead-research"
+}

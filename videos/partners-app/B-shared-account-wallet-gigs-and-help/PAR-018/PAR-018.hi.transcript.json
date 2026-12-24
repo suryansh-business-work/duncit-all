@@ -1,0 +1,56 @@
+{
+  "id": "PAR-018",
+  "lang": "hi",
+  "duration": 89.21,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.76,
+      "text": "Gig Jobs events से जुड़े paid काम का board है: photographers, DJs, caterers, decorators और भी, जिन्हें hosts, venues और brands post करते हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.41,
+      "end": 24.8,
+      "text": "क्यों? Event वाले अपने पास मदद ढूँढते हैं, और freelancers काम, Duncit छोड़े बिना।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.45,
+      "end": 35.2,
+      "text": "Hosts, venues, clubs और brands gigs post करते हैं। Freelancers Join as a freelancer से जुड़ते हैं, जो Duncit app खोलता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 38.14,
+      "end": 50.14,
+      "text": "Search gigs में शब्द लिखिए, फिर category और city से छाँटिए। हर card category, event type और title दिखाता है। आपके अपने gigs पर Your gig tag होता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 50.81,
+      "end": 65.53,
+      "text": "किसी gig को खोलकर Looking for में पढ़िए कि क्या चाहिए। Freelancer express interest दबाकर एक note जोड़ता है। Contact details उसके बाद ही खुलती हैं, Duncit कैसे charge करता है उस notice के साथ।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 66.19,
+      "end": 82.95,
+      "text": "पूछिए: मेरे शहर में photographer gigs ढूँढो। Assistant gig jobs gig jobs और gig jobs gig job चलाता है, जो सिर्फ़ पढ़ते हैं। Interest दिखाने के लिए gig jobs express gig interest चलता है, एक write जिसे reason चाहिए।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 84.61,
+      "end": 86.71,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

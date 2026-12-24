@@ -1,0 +1,17 @@
+Response drawer
+
+The response drawer shows one response: a summary, the CRM and user matches, the tracking and the answers.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:19 Why it exists
+0:25 What it is used for
+0:28 What you can do
+0:54 Do it with MCP
+1:09 Outro
+
+MCP tools: onboarding_external_survey_response (read-only), onboarding_delete_external_survey_response (writes)
+Sample prompt: "Show response RESP-DEMO-1 and any matching CRM lead."
+
+#Duncit #Onboarding #externalsurveys #responses #drawer #CRMmatch

@@ -1,0 +1,173 @@
+{
+  "id": "MKT-072",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  "order": 16,
+  "language": "en",
+  "summary": "Video Generation › Share: a watch page for a finished video, public or private with manager approval, the watch and short links, link stats and Insights (views, watch time, retention, clicks). Explained over the guide, because no video project exists on production yet.",
+  "covers": [
+    {
+      "topic": "What A share page is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why it matters",
+      "start": 11,
+      "time": "0:11",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 17.4,
+      "time": "0:17",
+      "seg": "s03"
+    },
+    {
+      "topic": "What you can do",
+      "start": 20.8,
+      "time": "0:20",
+      "seg": "s04"
+    },
+    {
+      "topic": "On this account",
+      "start": 32.9,
+      "time": "0:32",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: marketing_video_gen_shares",
+      "start": 44.2,
+      "time": "0:44",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 68,
+  "title": "Share page, public or private, and video insights",
+  "description": "Video Generation › Share: a watch page for a finished video, public or private with manager approval, the watch and short links, link stats and Insights (views, watch time, retention, clicks). Explained over the guide, because no video project exists on production yet.",
+  "labels": [
+    "Marketing",
+    "share page",
+    "watch page",
+    "insights",
+    "short link"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 10.74,
+      "time": "0:10",
+      "title": "Why it exists"
+    },
+    {
+      "start": 17.07,
+      "time": "0:17",
+      "title": "Who uses it"
+    },
+    {
+      "start": 20.51,
+      "time": "0:20",
+      "title": "What you can do"
+    },
+    {
+      "start": 43.87,
+      "time": "0:43",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 60.62,
+      "time": "1:00",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_video_gen_shares",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_create_video_gen_share",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_set_video_gen_share_visibility",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_delete_video_gen_share",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "How is the shared Diwali teaser doing?",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-072.en.1080p.mp4",
+    "MKT-072.en.720p.mp4",
+    "MKT-072.en.480p.mp4",
+    "MKT-072.en.360p.mp4",
+    "MKT-072.en.srt",
+    "MKT-072.en.vtt",
+    "MKT-072.en.transcript.txt",
+    "MKT-072.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-072.en.1080p.mp4",
+      "bytes": 12198111
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-072.en.720p.mp4",
+      "bytes": 5421601
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-072.en.480p.mp4",
+      "bytes": 2875949
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-072.en.360p.mp4",
+      "bytes": 1767407
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "There is no Video Generation project on production and the paired computer's bridge is offline, so this step cannot be shown without creating a project and running AI and GPU work (both writes). The video explains it over the Video Generation page and its guide. Record with a prepared test project on a paired computer.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T05:10:45.216Z",
+  "playlist_dir": "F-create-reel-studio-video-generation-banners-media-library-google-drive"
+}

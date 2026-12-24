@@ -1,0 +1,85 @@
+1
+00:00:05,856 --> 00:00:10,286
+The Start AI research form begins with
+three choices: the radius,
+
+2
+00:00:10,306 --> 00:00:13,019
+what to look for, and what to include.
+
+3
+00:00:13,694 --> 00:00:16,206
+It is opened from an anchor's row menu.
+
+4
+00:00:17,496 --> 00:00:21,059
+Radius and targets decide the cost and the
+relevance.
+
+5
+00:00:21,709 --> 00:00:26,059
+The server finds the place itself,
+so nobody types an address.
+
+6
+00:00:26,852 --> 00:00:28,515
+Onboarding managers.
+
+7
+00:00:29,320 --> 00:00:33,275
+The form says the place,
+the distances and the contacts are found
+
+8
+00:00:33,295 --> 00:00:35,658
+for you, so there is nothing to type.
+
+9
+00:00:36,333 --> 00:00:40,938
+Choose a radius, here five kilometres,
+and choose to look for hosts,
+
+10
+00:00:40,958 --> 00:00:43,795
+venues, communities, or all three.
+
+11
+00:00:44,592 --> 00:00:50,355
+Include decides what the research may use:
+onboarded partners, CRM leads,
+
+12
+00:00:50,380 --> 00:00:52,755
+and new public places from the web.
+
+13
+00:00:53,417 --> 00:00:56,467
+New places are the part that spends
+searches.
+
+14
+00:00:57,130 --> 00:00:58,917
+I do not start it here.
+
+15
+00:00:59,718 --> 00:01:04,536
+The assistant first shows where the server
+resolved the place with strategic resolve
+
+16
+00:01:04,555 --> 00:01:08,406
+location, then starts with strategic start
+research.
+
+17
+00:01:09,081 --> 00:01:13,243
+Both need a saved reason,
+and a start spends web searches.
+
+18
+00:01:13,893 --> 00:01:16,618
+It never types an address or a distance.
+
+19
+00:01:18,418 --> 00:01:19,856
+Thanks for watching.

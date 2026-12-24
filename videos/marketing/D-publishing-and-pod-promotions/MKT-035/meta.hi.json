@@ -1,0 +1,165 @@
+{
+  "id": "MKT-035",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "पब्लिशिंग और Pod प्रमोशन"
+  },
+  "order": 8,
+  "language": "hi",
+  "summary": "Managers के लिए Calendar settings: quality parameters और target score, posting times और best times, labels, hashtag groups और हर network के weekly goals।",
+  "covers": [
+    {
+      "topic": "Calendar settings में क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: सबके लिए एक जैसे labels और goals",
+      "start": 10.8,
+      "time": "0:10",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: managers",
+      "start": 20,
+      "time": "0:19",
+      "seg": "s03"
+    },
+    {
+      "topic": "Parameters, target score, posting times",
+      "start": 22.8,
+      "time": "0:22",
+      "seg": "s04"
+    },
+    {
+      "topic": "Labels, hashtag groups, weekly goals",
+      "start": 42.5,
+      "time": "0:42",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: calendar settings पढ़ना और सेव करना",
+      "start": 68.6,
+      "time": "1:08",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 93.03,
+  "title": "Calendar settings: labels, weekly goals और best times",
+  "description": "Managers के लिए Calendar settings: quality parameters और target score, posting times और best times, labels, hashtag groups और हर network के weekly goals।",
+  "labels": [
+    "Marketing",
+    "calendar settings",
+    "weekly goals",
+    "labels",
+    "posting times"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 10.52,
+      "time": "0:10",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 19.66,
+      "time": "0:19",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 22.5,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 68.35,
+      "time": "1:08",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 86.04,
+      "time": "1:26",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_calendar_settings",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_save_social_calendar_settings",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Set a goal of 5 Instagram posts a week.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-035.hi.1080p.mp4",
+    "MKT-035.hi.720p.mp4",
+    "MKT-035.hi.480p.mp4",
+    "MKT-035.hi.360p.mp4",
+    "MKT-035.hi.srt",
+    "MKT-035.hi.vtt",
+    "MKT-035.hi.transcript.txt",
+    "MKT-035.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-035.hi.1080p.mp4",
+      "bytes": 19073662
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-035.hi.720p.mp4",
+      "bytes": 8308254
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-035.hi.480p.mp4",
+      "bytes": 4427728
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-035.hi.360p.mp4",
+      "bytes": 2744721
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T20:20:30.888Z",
+  "playlist_dir": "D-publishing-and-pod-promotions"
+}

@@ -1,0 +1,21 @@
+Campaigns and WhatsApp tabs: what we sent a person
+ADM-036 · EN
+
+[0:05] What it is
+The Campaigns and WhatsApp tabs show every marketing message and every WhatsApp message this person received from Duncit.
+
+[0:14] Why it exists
+Why? It answers "why did I get this message?" in seconds.
+
+[0:20] Who uses it
+Support and marketing teams use it.
+
+[0:23] What you can do
+Each campaign is a row with its channel, status and date. Open one to see its event timeline: sent, delivered, opened, and any links the person clicked.
+The WhatsApp tab is a table: when, message, campaign, number, status and why. SENT means it went out. A FAILED row states the reason, for example a WhatsApp campaign that does not exist yet.
+
+[0:51] Do it with MCP
+Do it with MCP. Ask which campaigns and WhatsApp messages a person got in the last thirty days, and which links she clicked. The assistant calls marketing user campaigns, marketing user campaign summary, and communications user whatsapp message logs. All three only read.
+
+[1:13] Outro
+Thanks for watching.

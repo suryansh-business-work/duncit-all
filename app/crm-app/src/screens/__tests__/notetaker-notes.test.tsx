@@ -303,6 +303,10 @@ describe('Status and event words', () => {
     'REVIEWED',
     'SAVED_TO_CRM',
     'CANCELLED',
+    'DELIVERED',
+    'DELIVERY_FAILED',
+    'DELIVERY_RETRIED',
+    'DELIVERY_CANCELLED',
   ];
 
   it('names every status in the portal’s words, each its own', () => {
@@ -321,6 +325,21 @@ describe('Status and event words', () => {
       expect(words[i]).not.toContain('notetaker.');
     });
     expect(new Set(words).size).toBe(EVENTS.length);
+  });
+});
+
+describe('Deliveries tab', () => {
+  it('opens from the meeting’s tabs and reads that meeting’s deliveries', async () => {
+    const original = request.getMockImplementation();
+    request.mockImplementation(async (doc: unknown, vars: Record<string, unknown> = {}) =>
+      doc === docs.CrmAppNotetakerDeliveriesDocument
+        ? { notetakerDeliveries: [] }
+        : original?.(doc, vars),
+    );
+    renderWithTheme(<NotetakerMeetingScreen />);
+    await openTab('deliveries');
+    expect(await screen.findByText(fallbackT('notetaker.delivery.panelEmpty'))).toBeOnTheScreen();
+    expect(callsTo(docs.CrmAppNotetakerDeliveriesDocument)[0]?.[1]).toEqual({ meeting_id: 'm1' });
   });
 });
 

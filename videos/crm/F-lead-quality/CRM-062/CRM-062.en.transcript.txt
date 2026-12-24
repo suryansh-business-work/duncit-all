@@ -1,0 +1,23 @@
+Lead Quality Score settings: criteria, bands, qualification
+CRM-062 · EN
+
+[0:05] What it is
+Leads, Settings, Lead Quality Score is where the scoring model is edited. There is one model per lead type: host, venue, community, creator and ecomm.
+
+[0:18] Why it exists
+Managers decide what a good lead means, and everyone is scored the same way.
+
+[0:23] Who uses it
+CRM managers who own lead quality.
+
+[0:27] What you can do
+Pick Venue lead. The line at the top shows the published version and any draft being edited. Enabled criteria must add up to exactly 100%; the green bar confirms it.
+Each criterion has a name and a weightage. Enabled counts it in the score. Mandatory gate means the lead cannot qualify until at least one of its items is verified.
+Sub-criteria split the weightage into points, and must add up to it. Each can be a gate of its own and has an automatic check, or Verified by a person, plus guidance on what to check and where.
+At the end: the minimum qualifying score, here 61, or a switch to qualify on gates only. Then the classification bands: a lead takes the band with the highest start its score reaches.
+
+[1:23] Do it with MCP
+With MCP, ask: show the venue lead scoring model and check that the draft is valid. get_lead_quality_settings reads the published model, crm_crm_lead_quality_settings adds the draft, and crm_validate_crm_lead_quality_config checks it without saving.
+
+[1:44] Outro
+Next, draft, publish, discard and restore. Thanks for watching.

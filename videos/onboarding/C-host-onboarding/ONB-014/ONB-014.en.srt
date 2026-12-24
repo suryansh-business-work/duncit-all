@@ -1,0 +1,83 @@
+1
+00:00:05,852 --> 00:00:10,607
+The second half of the Review dialog holds
+the payout details, the bank check,
+
+2
+00:00:10,627 --> 00:00:15,089
+the review history, the passport photo and
+the police verification.
+
+3
+00:00:17,800 --> 00:00:22,080
+Money should only go to a verified
+account, and to a host with the right
+
+4
+00:00:22,100 --> 00:00:23,000
+paperwork.
+
+5
+00:00:23,791 --> 00:00:27,903
+Onboarding managers and Finance staff who
+check payout readiness.
+
+6
+00:00:28,707 --> 00:00:34,075
+The payout block shows the account holder,
+the account number, the IFSC,
+
+7
+00:00:34,095 --> 00:00:37,332
+the UPI id and the result of the bank
+check.
+
+8
+00:00:37,995 --> 00:00:42,707
+The bank check is the one rupee test
+transfer, and I do not start it here.
+
+9
+00:00:43,503 --> 00:00:47,078
+Review history lists every earlier
+decision and note.
+
+10
+00:00:47,753 --> 00:00:52,795
+Further down, the passport photo and the
+police verification document open in a
+
+11
+00:00:52,815 --> 00:00:54,065
+viewer when clicked.
+
+12
+00:00:54,859 --> 00:00:59,489
+Ask whether a host's bank check has passed
+and whether police verification is
+
+13
+00:00:59,509 --> 00:01:00,409
+uploaded.
+
+14
+00:01:00,984 --> 00:01:05,577
+The assistant reads the host with hosts
+host and the check with finance record
+
+15
+00:01:05,596 --> 00:01:06,547
+bank check.
+
+16
+00:01:07,209 --> 00:01:08,659
+Both only read.
+
+17
+00:01:09,322 --> 00:01:13,947
+Starting a new bank check sends money,
+so it is kept out of this demo.
+
+18
+00:01:15,757 --> 00:01:17,195
+Thanks for watching.

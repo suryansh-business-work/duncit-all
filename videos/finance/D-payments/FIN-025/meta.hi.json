@@ -74,17 +74,17 @@
       "title": "कौन इस्तेमाल करता है"
     },
     {
-      "start": 36.34,
+      "start": 36.33,
       "time": "0:36",
       "title": "आप क्या कर सकते हैं"
     },
     {
-      "start": 75.4,
+      "start": 75.38,
       "time": "1:15",
       "title": "MCP से कैसे करें"
     },
     {
-      "start": 92.86,
+      "start": 92.85,
       "time": "1:32",
       "title": "समापन"
     }
@@ -116,25 +116,25 @@
       "label": "1080p",
       "height": 1080,
       "file": "FIN-025.hi.1080p.mp4",
-      "bytes": 8930963
+      "bytes": 11087027
     },
     {
       "label": "720p",
       "height": 720,
       "file": "FIN-025.hi.720p.mp4",
-      "bytes": 4476980
+      "bytes": 5224588
     },
     {
       "label": "480p",
       "height": 480,
       "file": "FIN-025.hi.480p.mp4",
-      "bytes": 2670415
+      "bytes": 2977049
     },
     {
       "label": "360p",
       "height": 360,
       "file": "FIN-025.hi.360p.mp4",
-      "bytes": 1782669
+      "bytes": 1936569
     }
   ],
   "fps": 30,
@@ -143,9 +143,7 @@
     "target": "prod",
     "read_only": true,
     "mutations_blocked": {},
-    "step_warnings": [
-      "s04#0 type: not found: {\"selector\":\"input[placeholder=\\\"Payment, order, refund or invoice id\\\"]\",\"nth\":0,\"exact\":false}"
-    ]
+    "step_warnings": []
   },
   "notes": [],
   "needs_decision": null,
@@ -153,6 +151,6 @@
     "ok": true,
     "errors": []
   },
-  "generated_at": "2026-12-23T00:22:40.457Z",
+  "generated_at": "2026-12-23T23:48:53.058Z",
   "playlist_dir": "D-payments"
 }

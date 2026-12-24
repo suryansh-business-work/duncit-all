@@ -1,0 +1,56 @@
+{
+  "id": "PAR-029",
+  "lang": "en",
+  "duration": 77.24,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.36,
+      "text": "Amenities and Security lists what your venue offers: comfort, facilities and safety."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.02,
+      "end": 22.62,
+      "text": "Why? Hosts compare venues before they ask for a slot. A projector, parking or a security guard can decide it."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.28,
+      "end": 25.48,
+      "text": "Owners of approved venues."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.15,
+      "end": 47.12,
+      "text": "Amenities covers AC, Wi-Fi, seating, washroom, food, music and lighting. Facilities covers parking, wheelchair access, a green room and storage. Venue Security covers CCTV, guards, first aid, emergency exits and women safety trained staff."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 47.78,
+      "end": 60.58,
+      "text": "Search at the top finds a chip fast. Tap chips to select them. Missing something? Type it and press Add to add your own. Save keeps the list."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 61.23,
+      "end": 70.97,
+      "text": "Ask: add Wi-Fi and CCTV to my venue. The assistant uses venues update venue setup, a write that needs a reason."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 72.64,
+      "end": 74.22,
+      "text": "Thanks for watching."
+    }
+  ]
+}

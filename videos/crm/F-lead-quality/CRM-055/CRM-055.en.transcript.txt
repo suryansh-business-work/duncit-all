@@ -1,0 +1,22 @@
+Quality Score tab: ring, breakdown and gates
+CRM-055 · EN
+
+[0:05] What it is
+Every lead gets a quality score out of 100, worked out by the published scoring model for its lead type. Open the Quality Score tab to see it.
+
+[0:16] Why it exists
+Effort goes to strong leads first, and weak ones are easy to spot.
+
+[0:22] Who uses it
+Sales staff ranking leads, and data owners keeping the data honest.
+
+[0:27] What you can do
+The ring shows 83, in the Excellent band. Qualified means it passed every gate and the minimum score of 61. Below, the counts: 15 items verified, 3 pending, none failed.
+Mandatory gates are must-pass checks, such as a real Instagram profile, verified contacts and an exact address. If any gate fails, the lead cannot qualify, whatever its score.
+The table lists every criterion with its maximum points, what this lead earned and the status. Open a row to see each item. Contact Verification earned 16 of 20, because the email is still pending.
+
+[1:13] Do it with MCP
+With MCP, ask: explain why this lead scored 83. get_lead_quality_details returns the same table, the gates and every item with its evidence. crm_crm_lead_quality also gives the model version it was scored with.
+
+[1:32] Outro
+Next, findings, history and the potential score. Thanks for watching.

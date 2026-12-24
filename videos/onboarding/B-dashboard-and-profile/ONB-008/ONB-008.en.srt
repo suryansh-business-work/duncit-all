@@ -1,0 +1,59 @@
+1
+00:00:05,848 --> 00:00:09,436
+The Profile page is the same in every
+Duncit portal.
+
+2
+00:00:10,098 --> 00:00:14,748
+It shows who you are signed in as,
+and the access roles on your account.
+
+3
+00:00:15,546 --> 00:00:20,064
+It lets you check your own account details
+and see which roles let you into this
+
+4
+00:00:20,084 --> 00:00:20,984
+portal.
+
+5
+00:00:21,569 --> 00:00:27,069
+Every staff member, after the first sign
+in, or whenever a detail changes.
+
+6
+00:00:27,865 --> 00:00:30,353
+Open it from your name at the top right.
+
+7
+00:00:31,040 --> 00:00:34,165
+Read the account details and the access
+roles.
+
+8
+00:00:34,828 --> 00:00:39,315
+Changing a phone number sends a code to
+that number, so I only look.
+
+9
+00:00:39,978 --> 00:00:42,703
+When you are done, sign out from here.
+
+10
+00:00:43,496 --> 00:00:48,034
+Ask the assistant to show your profile as
+Duncit MCP sees it.
+
+11
+00:00:48,634 --> 00:00:50,571
+It calls mcp whoami.
+
+12
+00:00:51,271 --> 00:00:55,034
+It only reads, so nothing about your
+account changes.
+
+13
+00:00:56,849 --> 00:00:58,287
+Thanks for watching.

@@ -1,0 +1,21 @@
+Clips: draft vs final, queue, take चुनें
+MKT-070 · HI
+
+[0:05] यह क्या है
+Clips rendering step है: हर planned scene एक छोटा clip बनता है।
+
+[0:10] यह क्यों है
+क्यों? Draft clips जल्दी और कच्चे बनते हैं; Final सिर्फ़ पसंद के scenes का बनाते हैं, जिससे घंटे बचते हैं।
+
+[0:20] कौन इस्तेमाल करता है
+Plan के बाद आप यहाँ आते हैं।
+
+[0:23] आप क्या कर सकते हैं
+Draft या Final और model चुनें, फिर सारे scenes या एक generate करें। हर clip का live progress और queue में जगह दिखती है। पसंद का take Use this clip से चुनें, download करें, या cancel करके retry करें।
+Rendering के लिए paired computer पर bridge चलना चाहिए। यहाँ नहीं चल रहा, इसलिए generating locked है, और कोई clip नहीं दिखाया गया।
+
+[0:49] MCP से कैसे करें
+MCP से पूछिए कि draft clips में कितना समय लगेगा: marketing_video_gen_estimate इसे पढ़ता है। marketing_generate_video_gen_clips confirm माँगता है, marketing_video_gen_jobs queue दिखाता है, और cancel करने पर फिर पूछा जाता है।
+
+[1:07] समापन
+अगले वीडियो में Edit और Final video: edit बनाएँ और export। धन्यवाद।

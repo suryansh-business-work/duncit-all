@@ -1,0 +1,165 @@
+{
+  "id": "ONB-075",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "J",
+    "name": "एक्सटर्नल लीड डिस्कवरी"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "Start AI research form तीन चुनावों से शुरू होता है: radius, क्या ढूँढना है, और क्या शामिल करना है। यह anchor के row menu से खुलता है।",
+  "covers": [
+    {
+      "topic": "Open the research form",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: cost, relevance and no typed address",
+      "start": 17.8,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 27.1,
+      "time": "0:27",
+      "seg": "s03"
+    },
+    {
+      "topic": "Radius and what to look for",
+      "start": 29.5,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "Include: partners, CRM leads and new places",
+      "start": 46.1,
+      "time": "0:46",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: strategic_resolve_location, strategic_start_research",
+      "start": 62.3,
+      "time": "1:02",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 87,
+  "title": "रिसर्च शुरू करना (1): रेडियस, टार्गेट और सोर्स",
+  "description": "Start AI research form तीन चुनावों से शुरू होता है: radius, क्या ढूँढना है, और क्या शामिल करना है। यह anchor के row menu से खुलता है।",
+  "labels": [
+    "Onboarding",
+    "External Lead Discovery",
+    "research",
+    "radius",
+    "sources"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.47,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 26.76,
+      "time": "0:26",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 29.2,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 62.01,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 82.11,
+      "time": "1:22",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "strategic_resolve_location",
+      "mode": "W"
+    },
+    {
+      "name": "strategic_start_research",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Start research around ANCHOR-DEMO-1 for venues within 5 km. Show me where it resolved the place first.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-075.hi.1080p.mp4",
+    "ONB-075.hi.720p.mp4",
+    "ONB-075.hi.480p.mp4",
+    "ONB-075.hi.360p.mp4",
+    "ONB-075.hi.srt",
+    "ONB-075.hi.vtt",
+    "ONB-075.hi.transcript.txt",
+    "ONB-075.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-075.hi.1080p.mp4",
+      "bytes": 12842272
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-075.hi.720p.mp4",
+      "bytes": 5813647
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-075.hi.480p.mp4",
+      "bytes": 3264841
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-075.hi.360p.mp4",
+      "bytes": 2074062
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T00:03:53.217Z",
+  "playlist_dir": "J-external-lead-discovery",
+  "needs_decision": "Start AI research was not pressed: it spends web searches and AI tokens for a real anchor."
+}

@@ -1,0 +1,165 @@
+{
+  "id": "ADM-054",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "Catalog and locations"
+  },
+  "order": 7,
+  "language": "en",
+  "summary": "The neighbourhoods and pin codes of a city. You see the localities editor in the New Location dialog, the Add Area row, and the Fill with AI button (pointed at, never pressed).",
+  "covers": [
+    {
+      "topic": "The localities editor",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: matching by locality",
+      "start": 14.2,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s03"
+    },
+    {
+      "topic": "Add and remove a row",
+      "start": 21.8,
+      "time": "0:21",
+      "seg": "s04"
+    },
+    {
+      "topic": "Fill with AI",
+      "start": 33.9,
+      "time": "0:33",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: ai_ai_fill_location_areas, platform_update_location",
+      "start": 50.6,
+      "time": "0:50",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 74.9,
+  "title": "Localities and Fill with AI",
+  "description": "The neighbourhoods and pin codes of a city. You see the localities editor in the New Location dialog, the Add Area row, and the Fill with AI button (pointed at, never pressed).",
+  "labels": [
+    "Admin",
+    "locations",
+    "localities",
+    "ai"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.93,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 19.05,
+      "time": "0:19",
+      "title": "Who uses it"
+    },
+    {
+      "start": 21.5,
+      "time": "0:21",
+      "title": "What you can do"
+    },
+    {
+      "start": 50.34,
+      "time": "0:50",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 70.01,
+      "time": "1:10",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "ai_ai_fill_location_areas",
+      "mode": "W"
+    },
+    {
+      "name": "platform_update_location",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Suggest localities for Kanpur and show them before saving.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-054.en.1080p.mp4",
+    "ADM-054.en.720p.mp4",
+    "ADM-054.en.480p.mp4",
+    "ADM-054.en.360p.mp4",
+    "ADM-054.en.srt",
+    "ADM-054.en.vtt",
+    "ADM-054.en.transcript.txt",
+    "ADM-054.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-054.en.1080p.mp4",
+      "bytes": 9489327
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-054.en.720p.mp4",
+      "bytes": 4502282
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-054.en.480p.mp4",
+      "bytes": 2531944
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-054.en.360p.mp4",
+      "bytes": 1660699
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T06:12:16.460Z",
+  "playlist_dir": "G-catalog-and-locations",
+  "needs_decision": "Fill with AI is only pointed at, never pressed, because it makes an AI call and can replace a list. The dialog is cancelled, so no locality is saved."
+}

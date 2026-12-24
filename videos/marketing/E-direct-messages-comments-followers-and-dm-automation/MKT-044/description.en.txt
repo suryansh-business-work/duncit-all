@@ -1,0 +1,17 @@
+Chat details: assignee, status, chat score and sentiment
+
+The chat details pane: the person header with refresh, chat score and Score again, sentiment, assignee and status, the messaging window and AI auto-reply. Score again and Analyse use AI and are not pressed.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:22 Who uses it
+0:25 What you can do
+0:57 Do it with MCP
+1:24 Outro
+
+MCP tools: marketing_assign_social_conversation (writes), marketing_set_social_conversation_status (writes), marketing_score_social_conversation (writes), marketing_analyse_social_conversation (writes), marketing_refresh_social_participant (writes)
+Sample prompt: "Score my unread chats and assign the hot ones to me."
+
+#Duncit #Marketing #chatdetails #assignee #chatscore #sentiment

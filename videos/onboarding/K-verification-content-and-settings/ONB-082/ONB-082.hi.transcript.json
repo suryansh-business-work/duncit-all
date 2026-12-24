@@ -1,0 +1,56 @@
+{
+  "id": "ONB-082",
+  "lang": "hi",
+  "duration": 82.44,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 15.7,
+      "text": "Verification Logs हर vendor check, हर एक रुपये के bank check, हर admin review और हर settings बदलाव का साझा record है, सबसे नया पहले।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.36,
+      "end": 26.78,
+      "text": "Staff देख सकते हैं कि कौन से checks पास हुए, फ़ेल हुए या आज़माए गए, और कब। नंबर सिर्फ़ आख़िरी चार अंकों के साथ दिखते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.44,
+      "end": 30.3,
+      "text": "Onboarding managers और support staff।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.96,
+      "end": 48.2,
+      "text": "Table में समय, व्यक्ति, check, document, vendor, outcome, mode, details और किसने किया यह है। Search box message या आख़िरी चार अंक खोजता है। Production में अभी कोई check नहीं चला, इसलिए table यही बताता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.86,
+      "end": 58.72,
+      "text": "हर column का filter है: When, Check, Document, Vendor, Outcome और Mode। Failures खोजने के लिए Outcome इस्तेमाल कीजिए।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 59.37,
+      "end": 76.18,
+      "text": "पूछिए कि पिछले सात दिनों में कौन से verifications फ़ेल हुए। असिस्टेंट log को users verification logs table से पढ़ता है, जो सिर्फ़ पढ़ता है। नंबर आख़िरी चार अंकों में आते हैं, इसलिए कोई पूरा ID बाहर नहीं जाता।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 77.84,
+      "end": 79.94,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

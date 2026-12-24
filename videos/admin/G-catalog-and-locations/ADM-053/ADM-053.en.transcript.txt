@@ -1,0 +1,22 @@
+Locations: add and edit a city
+ADM-053 · EN
+
+[0:05] What it is
+Locations is the list of cities Duncit knows, with their state, their localities and their launch status.
+
+[0:13] Why it exists
+Why? Cities decide where pods, partners and launches happen.
+
+[0:19] Who uses it
+City and operations teams use it.
+
+[0:22] What you can do
+Each row shows the city image, the city and state, a few localities with their pin codes, whether it is Active, and whether it is Launched. A city that is not launched shows a waitlist in the app instead of the feed.
+New Location opens a dialog. Pick the country, then the state, then the city from the lists. Use the Active switch to show or hide the city. We open it and cancel.
+Edit opens the same dialog for a city that already exists. Delete asks you to confirm. We open Edit and cancel.
+
+[1:02] Do it with MCP
+Do it with MCP. Ask which cities are not launched yet. The assistant reads platform locations table. Create and update location need a reason. Delete location also needs your yes.
+
+[1:19] Outro
+Thanks for watching.

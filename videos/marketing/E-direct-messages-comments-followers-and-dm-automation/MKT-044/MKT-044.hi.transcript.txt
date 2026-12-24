@@ -1,0 +1,21 @@
+Chat details: assignee, status, chat score और sentiment
+MKT-044 · HI
+
+[0:05] यह क्या है
+Chat के दाईं ओर उसका details pane है: कौन है, chat का score क्या है, उसका mood, और उसका मालिक कौन।
+
+[0:14] यह क्यों है
+क्यों? एक नज़र में पता चलता है कि chat hot है या नहीं, व्यक्ति कैसा महसूस करता है, और क्या कोई पहले से इसे देख रहा है।
+
+[0:24] कौन इस्तेमाल करता है
+इसी से टीम chats एक दूसरे को सौंपती है।
+
+[0:28] आप क्या कर सकते हैं
+Header में व्यक्ति है, copy, network पर खोलने और उनकी photo और नाम refresh करने के साथ। Chat score सौ में से एक label देता है, AI की वजह और कब पढ़ा गया के साथ। Score again AI से फिर पूछता है।
+Sentiment में mood, urgency, emotion और वह कैसे बदला, यह दिखता है, दोबारा पढ़ने के लिए Analyse के साथ। Assignee और status तय करते हैं कि chat किसकी है और खुली है या done। इस chat का अभी कोई नहीं है।
+
+[1:02] MCP से कैसे करें
+MCP से पूछिए: मेरी unread chats score करो और hot वाली मुझे assign करो। असिस्टेंट marketing_score_social_conversation और marketing_analyse_social_conversation इस्तेमाल करता है, जो AI इस्तेमाल करते हैं, फिर marketing_assign_social_conversation और marketing_set_social_conversation_status। marketing_refresh_social_participant photo और नाम refresh करता है।
+
+[1:29] समापन
+अगले वीडियो में Chat को CRM lead से map करें या lead बनाएँ। धन्यवाद।

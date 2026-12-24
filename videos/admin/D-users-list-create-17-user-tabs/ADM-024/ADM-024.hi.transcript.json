@@ -1,0 +1,56 @@
+{
+  "id": "ADM-024",
+  "lang": "hi",
+  "duration": 92.16,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.36,
+      "text": "Access tab दिखाता है कि इस व्यक्ति के पास कौन से roles हैं, chips के रूप में। लाल Manage Roles बटन वह dialog खोलता है जो उन्हें बदलता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.02,
+      "end": 22.75,
+      "text": "क्यों? Roles तय करते हैं कि व्यक्ति कौन से consoles खोल सकता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.41,
+      "end": 29.84,
+      "text": "Super Admins इसे इस्तेमाल करते हैं, क्योंकि User के अलावा कोई role सिर्फ़ वही दे सकते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.5,
+      "end": 48.78,
+      "text": "Manage Roles, Portal Access खोलता है। हर portal का एक card है, जैसे Duncit App, Admin, Ads, CRM और Finance। हर card अपना address और role switches दिखाता है। Portal देने का मतलब उस पर पूरा access देना है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 49.44,
+      "end": 66.54,
+      "text": "User role locked है, क्योंकि यह सबके पास होता है। Portal के पास का link आइकन उस portal को खोलता है। Role देने या हटाने के लिए switch पलटिए, फिर Save दबाइए। हम Cancel दबाते हैं, इसलिए कुछ नहीं बदलता।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 67.2,
+      "end": 85.9,
+      "text": "MCP से करें। असिस्टेंट से कहिए कि किसी को CRM manager role जोड़े और बाक़ी roles रहने दे। वह roles पढ़ता है, फिर users add user role चलाता है, जो आपकी हाँ और reason का इंतज़ार करता है। Role हटाना भी इसी तरह चलता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 87.56,
+      "end": 89.66,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+Pod promotions: promotions list और funnel
+
+Publishing › Pod promotions: हर आने वाले pod से बने banners, tracking link के साथ उससे पहले post होते हैं। Planned से revenue तक के counters, हर pod की एक row वाली promotions table, funnel वाला drawer, और cancel।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:26 कौन इस्तेमाल करता है
+0:30 आप क्या कर सकते हैं
+1:04 MCP से कैसे करें
+1:23 समापन
+
+MCP tools: marketing_pod_promo_summary (सिर्फ़ पढ़ना), marketing_pod_promos_table (सिर्फ़ पढ़ना), marketing_pod_promo (सिर्फ़ पढ़ना), marketing_cancel_pod_promo (बदलाव)
+सैंपल प्रॉम्प्ट: "Which pod promotions failed this week and why?"
+
+#Duncit #Marketing #podpromotions #banners #trackinglink #funnel

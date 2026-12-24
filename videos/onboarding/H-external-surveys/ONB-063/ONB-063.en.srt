@@ -1,0 +1,59 @@
+1
+00:00:05,851 --> 00:00:10,513
+The Responses table lists everyone who
+started or finished one survey.
+
+2
+00:00:38,796 --> 00:00:43,571
+Staff follow up with completed respondents
+and see where people drop off.
+
+3
+00:00:44,365 --> 00:00:46,478
+Onboarding and marketing staff.
+
+4
+00:00:47,271 --> 00:00:51,738
+The columns show when it started,
+the status In progress or Completed,
+
+5
+00:00:51,759 --> 00:00:56,001
+the progress, the name and email,
+whether the email is verified,
+
+6
+00:00:56,021 --> 00:01:00,538
+matched leads, the time taken,
+when it was completed, the device and the
+
+7
+00:01:00,558 --> 00:01:01,884
+UTM source.
+
+8
+00:01:02,679 --> 00:01:07,184
+Search and sort narrow the table,
+and a click on a row opens the response
+
+9
+00:01:07,204 --> 00:01:09,867
+drawer, which the next video shows.
+
+10
+00:01:10,669 --> 00:01:16,081
+Ask how many responses a survey has and
+how many are completed and verified.
+
+11
+00:01:16,756 --> 00:01:21,536
+The assistant reads them with onboarding
+external survey responses table,
+
+12
+00:01:21,556 --> 00:01:22,956
+which only reads.
+
+13
+00:01:24,765 --> 00:01:26,203
+Thanks for watching.

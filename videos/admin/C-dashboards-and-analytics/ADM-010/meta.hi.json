@@ -1,0 +1,166 @@
+{
+  "id": "ADM-010",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "डैशबोर्ड और एनालिटिक्स"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "Duncit के landing numbers: users, pods, clubs, venues, hosts और support tickets। आप छह summary tiles, Super Category filter, और super category के हिसाब से Pods और Clubs के doughnuts देखेंगे। Pods और Clubs tiles सिर्फ़ दिखाए जाते हैं, खोले नहीं जाते।",
+  "covers": [
+    {
+      "topic": "Six summary tiles",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why a ten second health check",
+      "start": 17.1,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who starts here",
+      "start": 29.7,
+      "time": "0:29",
+      "seg": "s03"
+    },
+    {
+      "topic": "Super Category filter",
+      "start": 33.1,
+      "time": "0:33",
+      "seg": "s04"
+    },
+    {
+      "topic": "Doughnuts by super category",
+      "start": 48,
+      "time": "0:47",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: analytics_dashboard_totals, pods_categories",
+      "start": 66.4,
+      "time": "1:06",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 90.9,
+  "title": "डैशबोर्ड: समरी टाइल्स और super-category फ़िल्टर",
+  "description": "Duncit के landing numbers: users, pods, clubs, venues, hosts और support tickets। आप छह summary tiles, Super Category filter, और super category के हिसाब से Pods और Clubs के doughnuts देखेंगे। Pods और Clubs tiles सिर्फ़ दिखाए जाते हैं, खोले नहीं जाते।",
+  "labels": [
+    "Admin",
+    "dashboard",
+    "summary tiles",
+    "super category",
+    "analytics"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.81,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 29.37,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 32.82,
+      "time": "0:32",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 66.15,
+      "time": "1:06",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 86,
+      "time": "1:26",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "analytics_dashboard_totals",
+      "mode": "R"
+    },
+    {
+      "name": "pods_categories",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Give me dashboard totals for the For You super category: users, pods, clubs, venues, hosts and support tickets.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-010.hi.1080p.mp4",
+    "ADM-010.hi.720p.mp4",
+    "ADM-010.hi.480p.mp4",
+    "ADM-010.hi.360p.mp4",
+    "ADM-010.hi.srt",
+    "ADM-010.hi.vtt",
+    "ADM-010.hi.transcript.txt",
+    "ADM-010.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-010.hi.1080p.mp4",
+      "bytes": 9168154
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-010.hi.720p.mp4",
+      "bytes": 4613274
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-010.hi.480p.mp4",
+      "bytes": 2732260
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-010.hi.360p.mp4",
+      "bytes": 1819998
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T19:36:56.562Z",
+  "playlist_dir": "C-dashboards-and-analytics",
+  "needs_decision": "The Pods and Clubs tiles link to routes that do not exist in the Admin portal and fall back to the Hub, so they are never clicked (Plan decision 5). The Super Category choices are For You and For Your Pet on screen; the plan calls them Human and Pet."
+}

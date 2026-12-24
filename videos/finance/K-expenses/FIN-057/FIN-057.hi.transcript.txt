@@ -1,0 +1,20 @@
+Employee Expenses: रिव्यू और फ़ैसला
+FIN-057 · HI
+
+[0:05] यह क्या है
+यह है Employee Expenses। यह उन claims की लिस्ट है जो कर्मचारियों ने अपनी जेब से चुकाए, और finance से फ़ैसला माँगती है। approved claim वह पैसा है जो Duncit उस व्यक्ति को देता है।
+
+[0:20] यह क्यों है
+यह क्यों है? साथी को पैसा लौटाने से पहले दूसरा व्यक्ति रकम, बिल और कारण जाँचता है।
+
+[0:28] कौन इस्तेमाल करता है
+Finance manager फ़ैसला करते हैं। Analyst claims पढ़ सकते हैं।
+
+[0:34] आप क्या कर सकते हैं
+चार कार्ड Awaiting your decision, Approved, Rejected और Claimed all time की रकम दिखाते हैं, कितने कर्मचारियों में। टैब हैं Awaiting review, जो पहले खुलता है, Approved, Rejected और All claims। कॉलम हैं Employee, Status, किस पर ख़र्च हुआ Spent on, Amount, Bill और Spend date। किसी claim पर क्लिक कीजिए, और ब्योरे और बिल के साथ एक review डायलॉग खुलता है। Approve और Reject सिर्फ़ pending claim के लिए दिखते हैं, और रिजेक्ट करने के लिए नोट चाहिए, ताकि कर्मचारी को कारण पता चले। आज कोई claim नहीं है, और स्क्रीन यह बताती है।
+
+[1:15] MCP से कैसे करें
+MCP से करने का तरीका: Claude से पाँच हज़ार रुपये से ऊपर के pending claims लिस्ट करने को कहिए, और जब तक आप न कहें कोई अप्रूव न करे। यह employee_employee_expenses_table और summary tool से पढ़ता है। फ़ैसला, employee_review_employee_expense, को आपकी हाँ चाहिए।
+
+[1:37] समापन
+अगले वीडियो में Expense Settings: हर लिस्ट के विकल्प। धन्यवाद।

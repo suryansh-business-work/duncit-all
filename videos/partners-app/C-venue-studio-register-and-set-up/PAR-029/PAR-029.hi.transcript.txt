@@ -1,0 +1,21 @@
+Amenities और security
+PAR-029 · HI
+
+[0:05] यह क्या है
+Amenities and Security बताता है कि आपका venue क्या देता है: सुविधा, facilities और सुरक्षा।
+
+[0:13] यह क्यों है
+क्यों? Hosts slot माँगने से पहले venues की तुलना करते हैं। Projector, parking या security guard फ़ैसला कर सकते हैं।
+
+[0:23] कौन इस्तेमाल करता है
+Approved venues के owners।
+
+[0:26] आप क्या कर सकते हैं
+Amenities में AC, Wi-Fi, seating, washroom, food, music और lighting हैं। Facilities में parking, wheelchair access, green room और storage हैं। Venue Security में CCTV, guards, first aid, emergency exits और women safety trained staff हैं।
+ऊपर search से chip जल्दी मिलता है। Chips पर tap करके चुनिए। कुछ नहीं मिला? लिखिए और Add दबाकर अपना जोड़िए। Save list रखता है।
+
+[0:59] MCP से कैसे करें
+पूछिए: मेरे venue में Wi-Fi और CCTV जोड़ो। Assistant venues update venue setup चलाता है, एक write जिसे reason चाहिए।
+
+[1:11] समापन
+देखने के लिए धन्यवाद।

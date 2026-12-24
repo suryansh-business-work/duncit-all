@@ -1,0 +1,17 @@
+Change requests 2: approve, pass, withdraw, takeover
+
+The answering side of change requests: Waiting on you, approve or pass, withdrawing your own request, and the venue takeover window.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:23 Who uses it
+0:32 What you can do
+1:04 Do it with MCP
+1:24 Outro
+
+MCP tools: pods_pod_change_requests (read-only), pods_offer_pod_change (writes), pods_withdraw_pod_change (writes)
+Sample prompt: "Show the change requests waiting for me."
+
+#Duncit #PartnersApp #changerequests #approve #withdraw

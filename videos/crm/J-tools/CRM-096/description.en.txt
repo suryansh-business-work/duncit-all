@@ -1,0 +1,17 @@
+Email Verifier: single check
+
+Email Verifier asks the mail server whether an address really exists, before you write to it. Type one address, press Verify, and the result is kept in the Verification history with a status of Verified, Risky, Invalid or Unknown.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:12 Why it exists
+0:22 Who uses it
+0:27 What you can do
+1:28 Do it with MCP
+1:55 Outro
+
+MCP tools: crm_crm_verify_email (writes), crm_crm_email_verifications_table (read-only)
+Sample prompt: "Verify this email."
+
+#Duncit #CRM #emailverifier #singlecheck #MCP

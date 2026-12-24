@@ -1,0 +1,91 @@
+1
+00:00:05,848 --> 00:00:08,148
+This is the user details page.
+
+2
+00:00:08,836 --> 00:00:14,091
+It holds everything about one person in
+one place: a header, a summary card,
+
+3
+00:00:14,111 --> 00:00:15,748
+and seventeen tabs.
+
+4
+00:00:16,550 --> 00:00:17,450
+Why?
+
+5
+00:00:17,925 --> 00:00:23,238
+Support never has to open five consoles to
+answer one question about a person.
+
+6
+00:00:24,033 --> 00:00:27,383
+Support, finance and city admins use it.
+
+7
+00:00:28,123 --> 00:00:32,403
+The header shows the name and status,
+with the buttons Call, Email,
+
+8
+00:00:32,423 --> 00:00:34,648
+Deactivate, Block and Delete.
+
+9
+00:00:35,323 --> 00:00:40,853
+The summary card lists the email,
+phone, city, zone, last activity,
+
+10
+00:00:40,873 --> 00:00:43,261
+and the platforms the person uses.
+
+11
+00:00:44,065 --> 00:00:45,578
+Below are the tabs.
+
+12
+00:00:46,240 --> 00:00:51,482
+Click one, and the web address changes to
+selected tab, so you can share a link to
+
+13
+00:00:51,503 --> 00:00:53,003
+exactly that tab.
+
+14
+00:00:53,652 --> 00:00:56,228
+The browser back button works,
+too.
+
+15
+00:00:56,890 --> 00:00:59,515
+The search box finds a tab by name.
+
+16
+00:01:04,034 --> 00:01:05,322
+Do it with MCP.
+
+17
+00:01:05,572 --> 00:01:11,964
+Ask the assistant to summarise a user:
+status, roles, city, last activity and
+
+18
+00:01:11,984 --> 00:01:12,959
+platforms.
+
+19
+00:01:13,622 --> 00:01:18,914
+It calls users user, which only reads,
+and gives you the same details as the
+
+20
+00:01:18,934 --> 00:01:20,034
+summary card.
+
+21
+00:01:21,836 --> 00:01:23,274
+Thanks for watching.

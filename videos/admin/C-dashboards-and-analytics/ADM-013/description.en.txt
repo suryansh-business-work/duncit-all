@@ -1,0 +1,17 @@
+Real-Time Dashboard: live board and filters
+
+A live board of sign-ups, active members and store downloads. You see the Live chip and the last synced time, the Country, State, City, Platform and Time range filters, the KPI tiles, and the Refresh button.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:24 Who uses it
+0:28 What you can do
+1:11 Do it with MCP
+1:31 Outro
+
+MCP tools: analytics_live_users_dashboard (read-only)
+Sample prompt: "How many members signed up today in Lucknow, split by Android, iOS and mWeb, and how many are active now?"
+
+#Duncit #Admin #RealTimeDashboard #live #filters #analytics

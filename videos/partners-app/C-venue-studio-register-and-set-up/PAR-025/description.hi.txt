@@ -1,0 +1,17 @@
+Venue register 2: documents, GSTIN और PAN
+
+Venue Documents section: document type और file rows, number और proof के साथ GSTIN switch, और number और proof के साथ PAN switch।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:24 कौन इस्तेमाल करता है
+0:32 आप क्या कर सकते हैं
+0:55 MCP से कैसे करें
+1:12 समापन
+
+MCP tools: venues_submit_venue_step2 (बदलाव)
+सैंपल प्रॉम्प्ट: "Add a licence document to my draft venue."
+
+#Duncit #PartnersApp #VenueStudio #registervenue #documents #GSTIN #PAN

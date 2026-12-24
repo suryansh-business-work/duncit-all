@@ -1,0 +1,17 @@
+Subscribe for location: notify a launched city
+
+The people waiting for a city, and the button that tells them it launched. You see the cities table with its counts, the subscribers of one city, and the Send launch message button (pointed at, never pressed).
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:19 Who uses it
+0:22 What you can do
+1:00 Do it with MCP
+1:24 Outro
+
+MCP tools: platform_location_subscription_cities (read-only), platform_location_subscriptions_table (read-only), platform_send_location_launch_message (writes)
+Sample prompt: "Which cities have pending launch subscribers, and how many?"
+
+#Duncit #Admin #locations #subscriptions #launch #whatsapp

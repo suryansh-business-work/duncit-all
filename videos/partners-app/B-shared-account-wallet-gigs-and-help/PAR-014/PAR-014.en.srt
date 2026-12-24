@@ -1,91 +1,87 @@
 1
-00:00:05,841 --> 00:00:09,978
+00:00:05,848 --> 00:00:09,985
 Verification holds the proofs Duncit needs
 before paying you.
 
 2
-00:00:10,541 --> 00:00:15,154
+00:00:10,548 --> 00:00:15,160
 Each card shows a status chip,
 like Not Verified or Verified.
 
 3
-00:00:15,944 --> 00:00:16,844
+00:00:15,956 --> 00:00:16,856
 Why?
 
 4
-00:00:17,319 --> 00:00:20,044
+00:00:17,331 --> 00:00:20,056
 Duncit pays only verified people.
 
 5
-00:00:20,707 --> 00:00:24,982
+00:00:20,719 --> 00:00:24,994
 It protects members, partners and the
 money that moves between them.
 
 6
-00:00:25,772 --> 00:00:28,922
+00:00:25,784 --> 00:00:28,934
 All partners, before their first
 withdrawal.
 
 7
-00:00:29,585 --> 00:00:32,135
+00:00:29,597 --> 00:00:32,147
 It is the same page in every studio.
 
 8
-00:00:32,934 --> 00:00:38,539
+00:00:32,940 --> 00:00:38,545
 Identity takes a photo or PDF of an ID
 document, up to 4 megabytes,
 
 9
-00:00:38,559 --> 00:00:40,247
+00:00:38,565 --> 00:00:40,253
 through Upload document.
 
 10
-00:00:40,909 --> 00:00:44,834
+00:00:40,915 --> 00:00:44,840
 An admin reviews it, and AI Monitoring
 checks the file.
 
 11
-00:00:45,633 --> 00:00:49,650
+00:00:45,629 --> 00:00:49,646
 Address asks for two lines,
 state, city and pincode,
 
 12
-00:00:49,671 --> 00:00:51,308
+00:00:49,667 --> 00:00:51,304
 then Submit address.
 
 13
-00:00:51,970 --> 00:00:55,221
+00:00:51,967 --> 00:00:55,217
 Email is verified by the app when you
 signed up.
 
 14
-00:00:55,919 --> 00:01:00,674
+00:00:55,912 --> 00:01:00,667
 Phone number and WhatsApp number each use
 Send code: a code arrives,
 
 15
-00:01:00,694 --> 00:01:03,782
+00:01:00,687 --> 00:01:03,775
 you type it in, and the chip turns
 Verified.
 
 16
-00:01:04,444 --> 00:01:06,469
-Your numbers stay blurred here.
-
-17
-00:01:07,271 --> 00:01:11,809
+00:01:04,573 --> 00:01:09,111
 There is no MCP tool for verification on
 the Partners connector.
 
-18
-00:01:12,483 --> 00:01:17,176
+17
+00:01:09,786 --> 00:01:14,478
 Documents and codes are for the person
 only; the read-only account health tool
 
-19
-00:01:17,196 --> 00:01:18,946
+18
+00:01:14,498 --> 00:01:16,248
 only shows your standing.
 
-20
-00:01:20,763 --> 00:01:22,201
+19
+00:01:18,053 --> 00:01:19,491
 Thanks for watching.

@@ -1,0 +1,17 @@
+AI pause banners, the auto-reply switch and reply options
+
+The AI answering one chat: the AI auto-reply section of a chat, why the AI pauses (asked for a person, an attempt to change its rules, a sensitive or unsure message, a limit reached) and Resume, the per-chat switch, and the reply options.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:23 Who uses it
+0:28 What you can do
+1:03 Do it with MCP
+1:21 Outro
+
+MCP tools: marketing_social_dm_automation (read-only), marketing_set_social_auto_reply (writes)
+Sample prompt: "Show which chats have AI auto-reply on."
+
+#Duncit #Marketing #AIautoreply #pause #replyoptions #DMs

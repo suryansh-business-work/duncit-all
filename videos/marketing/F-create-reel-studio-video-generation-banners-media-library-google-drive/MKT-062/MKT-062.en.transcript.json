@@ -1,0 +1,63 @@
+{
+  "id": "MKT-062",
+  "lang": "en",
+  "duration": 74.01,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 8.93,
+      "text": "Reel settings control the look of the whole reel."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 9.76,
+      "end": 15.7,
+      "text": "Why? Every reel stays on brand: the same colour, logo and ending."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 16.37,
+      "end": 19,
+      "text": "It is the polish step before export."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 19.66,
+      "end": 29.79,
+      "text": "Choose the frame, such as Portrait 9 by 16, the caption style, plain, pill or word by word, and the brand colour used for pills and highlights."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 30.45,
+      "end": 40.77,
+      "text": "Further down: the watermark, name strips that show a line of text on one side, and the closing card with a headline, a button, an address and the logo."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 41.43,
+      "end": 48.98,
+      "text": "On the timeline, Add text places words on screen with a style and animation, and Music lays a track under the reel."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 49.64,
+      "end": 61.93,
+      "text": "With MCP, say: use the Duncit logo in the closing card and pill captions. marketing_save_reel_spec saves it, and marketing_set_reel_cover sets the cover picture."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 63.6,
+      "end": 73.11,
+      "text": "Next, The sources panel: Drive, Library, Stock, Pixabay, Music, Upload, Voice. Thanks for watching."
+    }
+  ]
+}

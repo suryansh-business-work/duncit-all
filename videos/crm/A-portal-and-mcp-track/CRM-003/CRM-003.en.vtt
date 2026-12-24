@@ -1,0 +1,162 @@
+WEBVTT
+
+1
+00:00:05.858 --> 00:00:10.796
+The CRM connector is a private address on
+the Duncit MCP console.
+
+2
+00:00:11.458 --> 00:00:16.101
+Add it to an AI assistant,
+such as Claude or ChatGPT,
+
+3
+00:00:16.121 --> 00:00:19.583
+and the assistant can use CRM tools as
+you.
+
+4
+00:00:20.419 --> 00:00:22.007
+Why does it exist?
+
+5
+00:00:22.669 --> 00:00:26.757
+You ask in plain words instead of clicking
+through five pages.
+
+6
+00:00:27.419 --> 00:00:31.774
+Every tool runs with your own permissions,
+history and notifications,
+
+7
+00:00:31.794 --> 00:00:33.582
+exactly like the portal.
+
+8
+00:00:34.375 --> 00:00:35.675
+Who uses it?
+
+9
+00:00:36.262 --> 00:00:41.887
+CRM staff who hold the MCP user role;
+a super admin passes too.
+
+10
+00:00:42.550 --> 00:00:46.913
+When you approve the app,
+you choose read only, or read and write.
+
+11
+00:00:47.712 --> 00:00:51.675
+The gateway address at the top reaches
+every console you have.
+
+12
+00:00:52.337 --> 00:00:56.575
+The CRM address gives the app only the CRM
+tools.
+
+13
+00:00:57.225 --> 00:00:59.650
+Press copy on the CRM row.
+
+14
+00:01:00.419 --> 00:01:03.307
+Set up your AI app lists the steps.
+
+15
+00:01:03.957 --> 00:01:08.224
+In Claude, open Settings,
+then Connectors, add a custom connector
+
+16
+00:01:08.244 --> 00:01:10.807
+named Duncit and paste the address.
+
+17
+00:01:11.482 --> 00:01:15.882
+Choose Connect, sign in with your normal
+Duncit login and approve.
+
+18
+00:01:16.532 --> 00:01:21.824
+In ChatGPT, turn on Developer mode if
+needed, create a connector and choose
+
+19
+00:01:21.844 --> 00:01:22.744
+OAuth.
+
+20
+00:01:23.243 --> 00:01:27.461
+Once approved, the app shows under
+Connections: who approved it,
+
+21
+00:01:27.481 --> 00:01:31.468
+read only or read and write,
+and when it was last used.
+
+22
+00:01:32.131 --> 00:01:35.043
+You can end a connection here at any time.
+
+23
+00:01:35.846 --> 00:01:39.071
+The Tools page shows what each connector
+offers.
+
+24
+00:01:39.746 --> 00:01:42.434
+Pick CRM and search venue lead.
+
+25
+00:01:43.096 --> 00:01:44.896
+Read tools only look.
+
+26
+00:01:45.559 --> 00:01:47.346
+Write tools change data.
+
+27
+00:01:48.009 --> 00:01:51.771
+Destructive ones delete,
+and they need your OK first.
+
+28
+00:01:53.093 --> 00:01:57.011
+Open a tool to read what it does,
+whether it needs your OK,
+
+29
+00:01:57.031 --> 00:02:01.306
+and every field it takes,
+including the reason it must carry.
+
+30
+00:02:01.993 --> 00:02:04.531
+Your assistant reads the same page.
+
+31
+00:02:05.320 --> 00:02:10.750
+From your assistant, four read-only tools
+do the same: who am I, list tools,
+
+32
+00:02:10.770 --> 00:02:13.520
+search tools, and describe one tool.
+
+33
+00:02:14.183 --> 00:02:19.458
+Ask: list the CRM tools I can use and tell
+me which ones change data.
+
+34
+00:02:21.274 --> 00:02:27.774
+Next, CRM MCP safety: permissions,
+the reason, confirmation and limits.
+
+35
+00:02:28.474 --> 00:02:29.912
+Thanks for watching.

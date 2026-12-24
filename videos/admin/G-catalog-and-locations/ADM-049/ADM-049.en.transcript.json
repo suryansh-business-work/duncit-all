@@ -1,0 +1,63 @@
+{
+  "id": "ADM-049",
+  "lang": "en",
+  "duration": 81.29,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 13.14,
+      "text": "Press Edit on a category to open its dialog. The first sections are General and Icon and look."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.79,
+      "end": 20.22,
+      "text": "Why? The name, the order and the look decide how the category appears to members."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.89,
+      "end": 22.99,
+      "text": "Catalog admins use it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.65,
+      "end": 30.24,
+      "text": "General holds the name, the sort order, the status Active or not, and a short description."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 30.9,
+      "end": 40.2,
+      "text": "In Icon and look, pick a Material icon, or an image. An image can have a dark mode version for dark mode and the selected tab."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 40.86,
+      "end": 58.97,
+      "text": "The colour contrast check tells you how well each image stands out, against every colour theme members can pick. An icon needs at least three to one. Below it, Icon layout sets the width and height next to the name, for mWeb and the native app separately."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 59.62,
+      "end": 75.01,
+      "text": "Do it with MCP. Ask the assistant to rename a sub-category and set its sort order. It reads pods categories to find it, then runs pods update category with a reason. Only the fields you name are changed."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 76.69,
+      "end": 78.26,
+      "text": "Thanks for watching."
+    }
+  ]
+}

@@ -131,6 +131,7 @@ const REASONS_BY_CLASS: Readonly<Record<ExposureClass, readonly string[]>> = {
     'reported by the AI portal as people use a prompt',
     'reported by the Duncit CRM app for a call its phone made',
     'reported by the CRM web or app about its own calling sign-in',
+    'reported by the Learning player as a person watches; an agent watches nothing, so its time would be made up',
     'reported by the app as a member sees or taps a campaign',
     'reported by the apps as a person uses them',
     'reported by the store as a shopper opens a product',

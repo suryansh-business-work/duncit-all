@@ -1,0 +1,17 @@
+Access tab: Manage Roles across 38 portals
+
+The roles a person holds and the dialog that changes them. You see the role chips, the Manage Roles dialog called Portal Access, one card for each portal with its role switches, the locked User role, the portal links, and the Cancel and Save buttons. The dialog is closed with Cancel.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:20 Who uses it
+0:26 What you can do
+1:01 Do it with MCP
+1:20 Outro
+
+MCP tools: users_roles (read-only), users_add_user_role (writes), users_remove_user_role (writes)
+Sample prompt: "Add the CRM_MANAGER role to Asha and keep her other roles."
+
+#Duncit #Admin #userdetails #access #roles #manageroles #portals

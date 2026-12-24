@@ -1,0 +1,21 @@
+होस्ट अनुरोध को एकनॉलेज करें
+ONB-010 · HI
+
+[0:05] यह क्या है
+Acknowledge host request का पहला कदम है। Staff मानते हैं कि उन्होंने request देखी और लिखते हैं कि host से किसने बात की।
+
+[0:15] यह क्यों है
+Host को पता चल जाता है कि request पर काम हो रहा है, और आगे बात करने वाले के लिए contact person का record रहता है।
+
+[0:24] किस काम आता है
+Onboarding staff जो host को पहला call करते हैं।
+
+[0:28] आप क्या कर सकते हैं
+Requested row पर row menu खोलिए और Acknowledge चुनिए। एक छोटा contact dialog खुलता है।
+बात करने वाले व्यक्ति का contact name, email और phone भरिए, फिर save कीजिए। Status Acknowledged हो जाता है। मैं यहीं रुकता हूँ, क्योंकि save करने से असली host को सूचना जाती है।
+
+[1:10] MCP से कैसे करें
+असिस्टेंट से request को उसके number से acknowledge करने को कहिए। वह hosts acknowledge host request चलाता है, जिसे एक पंक्ति का reason चाहिए जो activity log में सेव होता है, फिर table पढ़कर नया status दिखाता है।
+
+[1:27] समापन
+देखने के लिए धन्यवाद।

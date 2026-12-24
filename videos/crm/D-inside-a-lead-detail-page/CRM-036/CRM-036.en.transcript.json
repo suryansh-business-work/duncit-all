@@ -1,0 +1,70 @@
+{
+  "id": "CRM-036",
+  "lang": "en",
+  "duration": 89.1,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.28,
+      "text": "A survey link is a public page where a lead answers the survey on their own, without logging in."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 12.95,
+      "end": 17.9,
+      "text": "The lead answers when it suits them, and the answers land straight on the lead."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 18.56,
+      "end": 22.08,
+      "text": "Onboarding people who send the link by chat or email."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 22.73,
+      "end": 33.26,
+      "text": "Click Generate link. A new row appears with source LINK and status Pending, and the link is copied for you. The copy icon copies it again."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 33.91,
+      "end": 44.77,
+      "text": "This is what the person sees: no login, the lead name, the questions and a Submit button. After they submit, the link only says Already submitted."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 45.42,
+      "end": 55.83,
+      "text": "Back on the lead, Revoke stops a link at once. A revoked or wrong link only shows: this survey link is invalid or has been revoked."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 57.5,
+      "end": 66.71,
+      "text": "Delete removes an entry from the log after you confirm. Every generation is logged, so delete only test or wrong entries."
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 71.24,
+      "end": 81.64,
+      "text": "With MCP, onboarding_generate_lead_survey_link makes a link. Revoke and delete are destructive, so they ask for your confirmation and a reason."
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 83.31,
+      "end": 88.2,
+      "text": "Next, the External Surveys tab. Thanks for watching."
+    }
+  ]
+}

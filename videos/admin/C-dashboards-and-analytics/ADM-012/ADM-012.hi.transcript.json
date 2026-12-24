@@ -1,0 +1,63 @@
+{
+  "id": "ADM-012",
+  "lang": "hi",
+  "duration": 108,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.16,
+      "text": "Period bar के नीचे आपको Users Dashboard के widgets मिलते हैं: KPI tiles, trend charts, breakdowns, और एक ranking table।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.82,
+      "end": 22.95,
+      "text": "क्यों? एक tile दिखाता है कि क्या बदला। एक क्लिक दिखाता है कि किसने बदला।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.61,
+      "end": 29.57,
+      "text": "जो operations reviewers targets पर नज़र रखते हैं, वे इसे हर हफ़्ते इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.23,
+      "end": 46.56,
+      "text": "हर KPI tile पर एक flag है। Set a goal एक छोटा dialog खोलता है जहाँ आप उस tile का target लिखते हैं, ताकि tile दिखा सके कि आप कितना पीछे या आगे हैं। यहाँ हम उसे खोलकर बिना सेव किए बंद कर देते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 47.21,
+      "end": 65.15,
+      "text": "Charts के लिए नीचे scroll कीजिए। New sign-ups, Accounts over time और How often members come back trends दिखाते हैं। Members by city, age, gender और language दिखाते हैं कि आपके members कौन हैं, और वे Duncit कहाँ इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 65.81,
+      "end": 79.59,
+      "text": "सबसे नीचे ranking table है, जिसमें members days active के हिसाब से हैं। किसी एक व्यक्ति को खोजने के लिए ranking में search कीजिए, और सूची छोटी करने के लिए column filters इस्तेमाल कीजिए।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 80.24,
+      "end": 101.73,
+      "text": "MCP से करें। पूछिए कि users dashboard के कौन से KPIs इस महीने target से पीछे हैं। असिस्टेंट analytics entity analytics चलाता है, जो सिर्फ़ पढ़ता है, और पीछे चल रहे tiles गिनाता है। Target सेव करना स्क्रीन पर होता है, क्योंकि इसके लिए कोई MCP write नहीं है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 103.4,
+      "end": 105.5,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

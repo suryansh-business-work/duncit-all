@@ -1,0 +1,20 @@
+डैशबोर्ड सजाएँ: edit mode, resize, reset
+ADM-008 · HI
+
+[0:05] यह क्या है
+Admin पोर्टल का हर dashboard widgets का एक grid है। आप उन्हें हिला सकते हैं, resize कर सकते हैं, और अपनी पसंद के क्रम में रख सकते हैं।
+
+[0:16] यह क्यों है
+क्यों? जिन numbers को आप सबसे पहले देखते हैं उन्हें ऊपर रखिए। यह arrangement सिर्फ़ आपके लिए सेव होता है, इसलिए कोई और आपके बदलाव नहीं देखता।
+
+[0:29] कौन इस्तेमाल करता है
+जो भी रोज़ किसी dashboard को पढ़ता है, उसे यह काम आएगा।
+
+[0:34] आप क्या कर सकते हैं
+Edit mode में जाने के लिए Customise layout दबाइए। अब हर widget पर उसे हिलाने का handle और resize करने का कोना दिखता है। Cancel edit mode से निकलकर बदलाव छोड़ देता है। Save layout उन्हें रखता है। Reset to default बनी-बनाई arrangement लौटा देता है।
+
+[0:54] MCP से कैसे करें
+MCP से करें। असिस्टेंट से कहिए कि आपका Admin Hub layout default पर reset कर दे। वह platform my dashboard layout से आपका सेव किया layout पढ़ता है। Platform save dashboard layout नया layout सेव करता है। Reset tool destructive है, इसलिए वह आपकी हाँ का इंतज़ार करता है।
+
+[1:18] समापन
+देखने के लिए धन्यवाद।

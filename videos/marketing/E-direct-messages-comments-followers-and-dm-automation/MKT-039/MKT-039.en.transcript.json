@@ -1,0 +1,56 @@
+{
+  "id": "MKT-039",
+  "lang": "en",
+  "duration": 83.33,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.44,
+      "text": "Direct Messages opens on one card per network: Instagram, Facebook, Threads, YouTube, LinkedIn and X."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.09,
+      "end": 23.17,
+      "text": "Why? At a glance you see which inbox is ready, which has unread chats, and which cannot message at all."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.83,
+      "end": 26.47,
+      "text": "The team lead opens it every morning."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.13,
+      "end": 43.59,
+      "text": "A ready card says Can message, with the unread and open counts, and lists what that network allows: the text length, images, video, audio, files, emoji, location and tracked links, and whether a sent message can be deleted or edited."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 44.26,
+      "end": 59.55,
+      "text": "Threads, YouTube and LinkedIn show No messages, with the reason: their APIs do not give messages. X says Not connected, with Connect. A ready card has Open chat, which takes you to that inbox."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 60.2,
+      "end": 72.41,
+      "text": "With MCP, ask: which networks can receive DMs right now, and how many are unread? The assistant runs marketing_social_chat_channels, which only reads."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 74.08,
+      "end": 82.43,
+      "text": "Next, The chat list: search, tabs, filters, new message and mark all read. Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+Subscribe for location: लॉन्च हुए शहर को notify करें
+
+वे लोग जो किसी शहर का इंतज़ार कर रहे हैं, और वह button जो उन्हें बताता है कि शहर launch हो गया। आप counts वाली cities table, एक शहर के subscribers, और Send launch message button देखेंगे (दिखाया जाता है, दबाया कभी नहीं)।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:20 कौन इस्तेमाल करता है
+0:24 आप क्या कर सकते हैं
+1:05 MCP से कैसे करें
+1:31 समापन
+
+MCP tools: platform_location_subscription_cities (सिर्फ़ पढ़ना), platform_location_subscriptions_table (सिर्फ़ पढ़ना), platform_send_location_launch_message (बदलाव)
+सैंपल प्रॉम्प्ट: "Which cities have pending launch subscribers, and how many?"
+
+#Duncit #Admin #locations #subscriptions #launch #whatsapp

@@ -10,7 +10,7 @@ Why does it exist? Closing a case without a record leads to repeat questions. Ea
 [0:27] Who uses it
 Only finance managers can decide. The server checks it again, whatever the screen shows.
 
-[0:35] What you can do
+[0:34] What you can do
 The Refund button first shows a preview: how much Razorpay says can be sent back, and why. The refund only sends money that Razorpay captured and no booking used, so a double refund is not possible. Review stores a decision and a note on the case, for example when evidence is missing. Not refundable closes the case with a required note, such as: no debit at the bank. A closed case shows who closed it and when. Each of these asks for a confirmation. In this recording we never press them, because they change real cases and real money.
 
 [1:15] Do it with MCP

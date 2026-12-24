@@ -1,0 +1,21 @@
+Your profile and security: password, authenticator, devices
+ADM-007 · EN
+
+[0:05] What it is
+This is your own account page. It holds your photo, name, bio and language, and the security settings of your seat.
+
+[0:15] Why it exists
+Why? An admin seat is powerful. This page keeps it safe, and shows every sign in made with it.
+
+[0:24] Who uses it
+Every admin should visit it after the first login, and again every few months.
+
+[0:30] What you can do
+The Profile tab edits your photo, name, bio and language. Then open Security. Change password sends a code to your email. Set up authenticator app gives you ten recovery codes to save. Sign out of all devices ends every session. We only point at these buttons.
+Login activity lists every sign in, with the device and the time, so you can spot one that is not yours. Notifications lets you choose which messages reach you.
+
+[1:04] Do it with MCP
+Do it with MCP. Ask the assistant to update your profile bio. It calls account update my profile, which is a write, so it needs a reason. Only profile fields work this way. Passwords, codes, two factor and sessions are never available to the assistant.
+
+[1:25] Outro
+Thanks for watching.

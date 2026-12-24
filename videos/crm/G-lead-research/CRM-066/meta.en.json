@@ -1,0 +1,167 @@
+{
+  "id": "CRM-066",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "Lead Research"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "Trust a candidate score because you can see its proof, plus MCP tools.",
+  "covers": [
+    {
+      "topic": "Details and sources",
+      "start": 30.5,
+      "time": "0:30",
+      "seg": "s04"
+    },
+    {
+      "topic": "Score breakdown",
+      "start": 47.1,
+      "time": "0:47",
+      "seg": "s05"
+    },
+    {
+      "topic": "Evidence and missing evidence",
+      "start": 62.3,
+      "time": "1:02",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: explain a score",
+      "start": 95.9,
+      "time": "1:35",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 118.6,
+  "title": "The candidate drawer: evidence and score",
+  "description": "Review opens one candidate in a drawer: score and qualification, details, where it was found, the score breakdown by criterion, every piece of evidence with its source and who recorded it, and the evidence still missing.",
+  "labels": [
+    "CRM",
+    "Lead Research",
+    "candidate",
+    "evidence",
+    "score breakdown",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 20.72,
+      "time": "0:20",
+      "title": "Why it exists"
+    },
+    {
+      "start": 24.94,
+      "time": "0:24",
+      "title": "Who uses it"
+    },
+    {
+      "start": 30.22,
+      "time": "0:30",
+      "title": "What you can do"
+    },
+    {
+      "start": 95.57,
+      "time": "1:35",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 112.75,
+      "time": "1:52",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_lead_candidate",
+      "mode": "R"
+    },
+    {
+      "name": "get_lead_quality_details",
+      "mode": "R"
+    },
+    {
+      "name": "verify_lead_evidence",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Why is this candidate scored 85?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-066.en.1080p.mp4",
+    "CRM-066.en.720p.mp4",
+    "CRM-066.en.480p.mp4",
+    "CRM-066.en.360p.mp4",
+    "CRM-066.en.srt",
+    "CRM-066.en.vtt",
+    "CRM-066.en.transcript.txt",
+    "CRM-066.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-066.en.1080p.mp4",
+      "bytes": 24567736
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-066.en.720p.mp4",
+      "bytes": 10704132
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-066.en.480p.mp4",
+      "bytes": 5602654
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-066.en.360p.mp4",
+      "bytes": 3492118
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": [
+      "s01#0 click: not found: {\"selector\":\"button[aria-label='Review Sterling Panda Gifting']\",\"nth\":0,\"exact\":false}",
+      "s04#1 hover: not found: {\"text\":\"Found on\",\"nth\":0,\"exact\":true}",
+      "s05#0 hover: not found: {\"text\":\"Score breakdown\",\"nth\":0,\"exact\":true}",
+      "s06#6 hover: not found: {\"text\":\"Add to CRM\",\"nth\":0,\"exact\":true}",
+      "s06#8 click: not found: {\"text\":\"Close\",\"nth\":0,\"exact\":true}"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only: one candidate drawer is opened, scrolled and closed. Add to CRM and Reject are only pointed at. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T03:44:12.481Z",
+  "playlist_dir": "G-lead-research"
+}

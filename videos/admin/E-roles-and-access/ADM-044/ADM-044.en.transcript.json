@@ -1,0 +1,56 @@
+{
+  "id": "ADM-044",
+  "lang": "en",
+  "duration": 80.57,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.18,
+      "text": "The Approvals page is the inbox of every request that waits for an admin decision, from across the portals."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.83,
+      "end": 20.44,
+      "text": "Why? One queue is easier than mail threads, and every decision is on record."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.1,
+      "end": 23.88,
+      "text": "Admins who approve requests use it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 24.53,
+      "end": 36.33,
+      "text": "Switch between Pending, Approved, Denied and All. The columns show the subject, the kind of request, the portal it came from, who asked, when, and the status."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41.84,
+      "end": 55.77,
+      "text": "Open a pending row to review it. Approve carries out the request. Deny needs a reason, which the person who asked can read. Nothing is waiting right now, so the table says so."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 56.43,
+      "end": 74.29,
+      "text": "Do it with MCP. Ask for pending approvals older than three days, oldest first. The assistant reads users approval requests table. To decide, it uses users approve request or users deny request, and both wait for your yes."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 75.97,
+      "end": 77.55,
+      "text": "Thanks for watching."
+    }
+  ]
+}

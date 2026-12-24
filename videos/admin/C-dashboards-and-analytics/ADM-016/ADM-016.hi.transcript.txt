@@ -1,0 +1,21 @@
+Real-Time Dashboard: TV मोड और शेयर्ड पेज
+ADM-016 · HI
+
+[0:05] यह क्या है
+TV mode दीवार की display के लिए एक-स्क्रीन board है। और shared link किसी मेहमान के लिए उसी board का public view खोलता है।
+
+[0:14] यह क्यों है
+क्यों? यह numbers को दीवार की display पर, या किसी मेहमान के सामने रखता है, बिना अकाउंट के।
+
+[0:23] कौन इस्तेमाल करता है
+Office के TVs और review meetings इसे इस्तेमाल करते हैं।
+
+[0:27] आप क्या कर सकते हैं
+Share link के पास का Open in new tab दबाइए। वह TV mode खोलता है: live board अपने अलग पेज पर, ऊपर filters, tiles, charts और members का map। क्लिक करने को कुछ नहीं है, क्योंकि यह देखने के लिए बना है।
+Share link इसी तरह का public पेज खोलता है। Password वाले links पहले पासवर्ड माँगते हैं, और expired या revoked link numbers की जगह notice दिखाता है। Links की सूची हर link को उसके views के साथ दिखाती है।
+
+[1:01] MCP से कैसे करें
+MCP से करें। पूछिए कि कौन से live dashboard links active हैं, और हर एक के कितने views हुए। असिस्टेंट analytics live dashboard links चलाता है, जो सिर्फ़ पढ़ता है। Shared page खुद screen पढ़ती है, कोई tool नहीं।
+
+[1:20] समापन
+देखने के लिए धन्यवाद।

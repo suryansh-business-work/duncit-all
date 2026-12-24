@@ -1,0 +1,17 @@
+Category डायलॉग: जनरल, आइकन और लेआउट
+
+Category के पहले दो sections: basics और apps में category कैसी दिखती है। आप Edit Category dialog, icon के विकल्प, colour contrast check और icon layout देखेंगे (बिना सेव किए बंद)।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:20 कौन इस्तेमाल करता है
+0:24 आप क्या कर सकते हैं
+1:00 MCP से कैसे करें
+1:21 समापन
+
+MCP tools: pods_categories (सिर्फ़ पढ़ना), pods_update_category (बदलाव)
+सैंपल प्रॉम्प्ट: "Rename the subcategory 'Pottery' to 'Pottery and Clay' and set sort order 3."
+
+#Duncit #Admin #categories #dialog #icons #layout

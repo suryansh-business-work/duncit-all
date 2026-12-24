@@ -1,0 +1,85 @@
+1
+00:00:05,854 --> 00:00:10,568
+Reel Studio में आप portal के अंदर छोटे
+vertical videos बनाते हैं:
+
+2
+00:00:10,588 --> 00:00:16,320
+footage चुनिए, editor को बताइए क्या काटना
+है, और reel को live बदलते देखिए।
+
+3
+00:00:17,123 --> 00:00:18,023
+क्यों?
+
+4
+00:00:18,450 --> 00:00:24,738
+आपकी footage, brand assets और posting सब
+एक जगह हैं, इसलिए reel बिना किसी दूसरे app
+
+5
+00:00:24,758 --> 00:00:27,021
+के idea से post तक जाता है।
+
+6
+00:00:27,742 --> 00:00:29,947
+Content team यहाँ काम करती है।
+
+7
+00:00:30,614 --> 00:00:35,258
+Guide में तीन steps हैं:
+reel शुरू करें और footage Google Drive पर
+
+8
+00:00:35,278 --> 00:00:40,860
+हो तो folder link paste करें;
+AI से बनाइए, stock या अपनी files जोड़िए और
+
+9
+00:00:40,880 --> 00:00:45,096
+timeline पर काटिए; फिर validate,
+export और post।
+
+10
+00:00:45,895 --> 00:00:51,940
+Table में हर reel है, सबसे नया edit पहले:
+cover, length, last network check,
+
+11
+00:00:51,960 --> 00:00:56,315
+जैसे Checks pass या Needs attention,
+और उसकी posts और views।
+
+12
+00:00:57,113 --> 00:01:02,096
+New reel एक नाम और, चाहें तो,
+Google Drive folder link माँगता है।
+
+13
+00:01:02,595 --> 00:01:07,902
+Pencil reel को studio में खोलता है,
+और bin पहले पूछकर उसे delete करता है।
+
+14
+00:01:08,609 --> 00:01:13,230
+MCP से कहिए: Diwali Teaser नाम का reel
+project बनाओ।
+
+15
+00:01:13,825 --> 00:01:18,794
+marketing_create_reel_project उसे बनाता
+है; marketing_reel_projects आपके reels
+
+16
+00:01:18,814 --> 00:01:22,651
+list करता है, और delete करने पर confirm
+माँगा जाता है।
+
+17
+00:01:24,372 --> 00:01:29,040
+अगले वीडियो में Reel Studio Chat:
+AI editor को reel बताएँ।
+
+18
+00:01:29,635 --> 00:01:30,795
+धन्यवाद।

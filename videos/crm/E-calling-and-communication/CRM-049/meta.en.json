@@ -1,0 +1,168 @@
+{
+  "id": "CRM-049",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "Calling and communication"
+  },
+  "order": 4,
+  "language": "en",
+  "summary": "Compose an email to a lead without leaving the CRM.",
+  "covers": [
+    {
+      "topic": "The compose window",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Provider, To and the email check",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "Template, Simple Text, Rich Text",
+      "start": 56.6,
+      "time": "0:56",
+      "seg": "s05"
+    },
+    {
+      "topic": "Send and the status badge",
+      "start": 73.2,
+      "time": "1:13",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: email a lead",
+      "start": 84.8,
+      "time": "1:24",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 109.3,
+  "title": "Email a lead from the CRM",
+  "description": "The Email button on a lead opens a compose window: the sending provider, the To address with its deliverability check, Template, Simple Text and Rich Text modes, subject and message. The email is checked, written and then cancelled; nothing is sent.",
+  "labels": [
+    "CRM",
+    "email",
+    "compose",
+    "templates",
+    "email verification",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.66,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 23.71,
+      "time": "0:23",
+      "title": "Who uses it"
+    },
+    {
+      "start": 28.89,
+      "time": "0:28",
+      "title": "What you can do"
+    },
+    {
+      "start": 84.49,
+      "time": "1:24",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 103.61,
+      "time": "1:43",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_email_templates",
+      "mode": "R"
+    },
+    {
+      "name": "crm_email_venue_lead_contact",
+      "mode": "W"
+    },
+    {
+      "name": "crm_crm_email_statuses",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Email this lead the intro template.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-049.en.1080p.mp4",
+    "CRM-049.en.720p.mp4",
+    "CRM-049.en.480p.mp4",
+    "CRM-049.en.360p.mp4",
+    "CRM-049.en.srt",
+    "CRM-049.en.vtt",
+    "CRM-049.en.transcript.txt",
+    "CRM-049.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-049.en.1080p.mp4",
+      "bytes": 16122180
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-049.en.720p.mp4",
+      "bytes": 7428838
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-049.en.480p.mp4",
+      "bytes": 4088948
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-049.en.360p.mp4",
+      "bytes": 2631908
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 12
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "The To address was checked with the email verifier (a harmless check). needs_decision: production has no active email template, so the Template mode shows its empty state; Send email was not pressed (it would email a real venue)."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T21:59:16.174Z",
+  "playlist_dir": "E-calling-and-communication"
+}

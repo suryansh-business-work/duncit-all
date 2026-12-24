@@ -1,0 +1,165 @@
+{
+  "id": "FIN-057",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "K",
+    "name": "खर्चे"
+  },
+  "order": 5,
+  "language": "hi",
+  "summary": "Employee Expenses उन claims की लिस्ट है जो कर्मचारियों ने अपनी जेब से चुकाए, और finance से फ़ैसला माँगती है। इस वीडियो में चार KPI कार्ड, टैब Awaiting review, Approved, Rejected और All claims, कॉलम और रिव्यू के नियम समझाए गए हैं: रिजेक्ट करने के लिए कारण चाहिए, और सिर्फ़ pending claims पर फ़ैसला हो सकता है। Production पर अभी कोई claim नहीं है।",
+  "covers": [
+    {
+      "topic": "कर्मचारियों के खुद चुकाए claims",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "दूसरी नज़र",
+      "start": 20.7,
+      "time": "0:20",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance manager फ़ैसला करते हैं",
+      "start": 28.7,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "कार्ड, टैब, कॉलम और रिव्यू",
+      "start": 34.5,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: employee_employee_expenses_table",
+      "start": 75.7,
+      "time": "1:15",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 104.2,
+  "title": "Employee Expenses: रिव्यू और फ़ैसला",
+  "description": "Employee Expenses उन claims की लिस्ट है जो कर्मचारियों ने अपनी जेब से चुकाए, और finance से फ़ैसला माँगती है। इस वीडियो में चार KPI कार्ड, टैब Awaiting review, Approved, Rejected और All claims, कॉलम और रिव्यू के नियम समझाए गए हैं: रिजेक्ट करने के लिए कारण चाहिए, और सिर्फ़ pending claims पर फ़ैसला हो सकता है। Production पर अभी कोई claim नहीं है।",
+  "labels": [
+    "Finance",
+    "employee expenses",
+    "claims",
+    "review",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 20.39,
+      "time": "0:20",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 28.36,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 34.23,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 75.37,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 97.12,
+      "time": "1:37",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "employee_employee_expenses_table",
+      "mode": "R"
+    },
+    {
+      "name": "employee_employee_expense_summary",
+      "mode": "R"
+    },
+    {
+      "name": "employee_review_employee_expense",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "List pending employee expense claims over Rs 5,000. Approve none until I say so.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-057.hi.1080p.mp4",
+    "FIN-057.hi.720p.mp4",
+    "FIN-057.hi.480p.mp4",
+    "FIN-057.hi.360p.mp4",
+    "FIN-057.hi.srt",
+    "FIN-057.hi.vtt",
+    "FIN-057.hi.transcript.txt",
+    "FIN-057.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-057.hi.1080p.mp4",
+      "bytes": 10584606
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-057.hi.720p.mp4",
+      "bytes": 5250572
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-057.hi.480p.mp4",
+      "bytes": 3073206
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-057.hi.360p.mp4",
+      "bytes": 2041917
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s04#6: anchor \"ख़ाली\" not found in the hi narration"
+    ]
+  },
+  "notes": [],
+  "needs_decision": "There are no employee claims on production, and claims carry names and receipts, so the review dialog and the Approve and Reject buttons were not shown. They are explained by voice over the empty list. Record on staging with test claims if they must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T19:21:12.129Z",
+  "playlist_dir": "K-expenses"
+}

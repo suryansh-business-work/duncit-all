@@ -1,0 +1,166 @@
+{
+  "id": "ONB-013",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "होस्ट ऑनबोर्डिंग"
+  },
+  "order": 5,
+  "language": "hi",
+  "summary": "Review dialog में host application की जाँच होती है। इसके पहले हिस्से में host ने क्या भेजा, उनसे कैसे बात करें और वे अपनी पहचान क्या बताते हैं, यह दिखता है।",
+  "covers": [
+    {
+      "topic": "Open the Review dialog",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: every proof in one place",
+      "start": 18.7,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 25.4,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "Application, contact and identity",
+      "start": 29.4,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "Other ID documents and the address",
+      "start": 42.5,
+      "time": "0:42",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: hosts_host, crm_user_survey_responses",
+      "start": 60.6,
+      "time": "1:00",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 84.77,
+  "title": "होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान",
+  "description": "Review dialog में host application की जाँच होती है। इसके पहले हिस्से में host ने क्या भेजा, उनसे कैसे बात करें और वे अपनी पहचान क्या बताते हैं, यह दिखता है।",
+  "labels": [
+    "Onboarding",
+    "hosts",
+    "review",
+    "identity",
+    "KYC"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 18.37,
+      "time": "0:18",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 25.06,
+      "time": "0:25",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 29.06,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 60.33,
+      "time": "1:00",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 79.85,
+      "time": "1:19",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "hosts_host",
+      "mode": "R"
+    },
+    {
+      "name": "crm_user_survey_responses",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Open host HOST-DEMO-1 and tell me which identity proofs are missing. Do not show full ID numbers.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-013.hi.1080p.mp4",
+    "ONB-013.hi.720p.mp4",
+    "ONB-013.hi.480p.mp4",
+    "ONB-013.hi.360p.mp4",
+    "ONB-013.hi.srt",
+    "ONB-013.hi.vtt",
+    "ONB-013.hi.transcript.txt",
+    "ONB-013.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-013.hi.1080p.mp4",
+      "bytes": 11601567
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-013.hi.720p.mp4",
+      "bytes": 5409617
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-013.hi.480p.mp4",
+      "bytes": 3025944
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-013.hi.360p.mp4",
+      "bytes": 1958427
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s05#1 zoom: not found: {\"text\":\"Not collected\",\"exact\":false}"
+    ]
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T04:19:45.491Z",
+  "playlist_dir": "C-host-onboarding"
+}

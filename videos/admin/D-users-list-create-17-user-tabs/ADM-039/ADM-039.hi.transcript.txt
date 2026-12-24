@@ -1,0 +1,22 @@
+Change logs और Admin change logs
+ADM-039 · HI
+
+[0:05] यह क्या है
+Change logs दिखाते हैं कि इस खाते का कौन-सा field किसने और कब बदला। एक tab में वह है जो व्यक्ति ने खुद बदला, और एक में वह जो admins ने बदला।
+
+[0:17] यह क्यों है
+क्यों? यह हर edit का audit trail है। Entries सिर्फ़ जुड़ती हैं, कभी overwrite नहीं होतीं।
+
+[0:26] कौन इस्तेमाल करता है
+Support, finance और security reviews इसे इस्तेमाल करते हैं।
+
+[0:31] आप क्या कर सकते हैं
+हर row में field का नाम, old data और new data, action, तारीख़ें, किसने update किया और किस source से है: Native app, mWeb, Admin Portal या System।
+Field, value या बदलने वाले व्यक्ति को खोजने के लिए search box इस्तेमाल कीजिए। हर column का filter भी है।
+Admin Change Logs tab सिर्फ़ वे बदलाव दिखाता है जो किसी admin ने किए, इस portal से या किसी और console से। इस खाते में अभी कोई नहीं है, इसलिए यही लिखा है।
+
+[1:05] MCP से कैसे करें
+MCP से करें। पूछिए कि phone number और email किसने बदले, old और new values के साथ। असिस्टेंट users user change logs table चलाता है। यह सिर्फ़ पढ़ता है।
+
+[1:20] समापन
+देखने के लिए धन्यवाद।

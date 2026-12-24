@@ -1,0 +1,17 @@
+The followers table: message one, open chat, do-not-message
+
+The followers table: network filter, search, only who can be messaged now, the columns for reach, status, where they are known from and dates, and the row actions Message, Open chat, Open profile and Do-not-message.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:10 Why it exists
+0:19 Who uses it
+0:24 What you can do
+0:52 Do it with MCP
+1:15 Outro
+
+MCP tools: marketing_social_followers_table (read-only), marketing_send_social_follower_message (writes), marketing_record_social_follower_message (writes), marketing_set_social_followers_do_not_message (writes)
+Sample prompt: "List followers who can be messaged now."
+
+#Duncit #Marketing #followers #outreach #donotmessage #table

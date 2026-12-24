@@ -26,6 +26,9 @@ export const HTTP_URLS_IN_TEXT = /https?:\/\/[^\s<>"']+/gi;
 export const EMAILS_IN_TEXT = /[^\s@<>(),;:"']{1,64}@[a-z\d-]{1,63}(?:\.[a-z\d-]{1,63}){1,4}/gi;
 export const PHONES_IN_TEXT = /\+?\d[\d ()-]{6,18}\d/g;
 
+/** A Slack channel to post to: its id or its name with or without the `#`. Mirrors `@duncit/regex`'s `SLACK_CHANNEL`. */
+export const SLACK_CHANNEL = /^#?[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/;
+
 /** A time of day as the pickers keep it, 00:00 to 23:59. Mirrors `@duncit/forms`' `TIME_OF_DAY_PATTERN`. */
 export const TIME_OF_DAY = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 
@@ -61,3 +64,10 @@ export const BARCODE = /^[!-~]{1,64}$/;
 
 /** A calendar day as YYYY-MM-DD. Anchored, fixed length: linear. */
 export const YMD_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * An HTML tag, opening, closing or a comment, inside text that must stay plain
+ * (a comment under a Learning video). `a < b` and `x > y` are not tags: a letter,
+ * a slash or a bang must follow the `<`. Linear: the run stops at the next angle bracket.
+ */
+export const HTML_TAG_IN_TEXT = /<\/?[a-z!][^<>]*>/i;

@@ -88,7 +88,7 @@ describe('staffLearnings', () => {
 describe('staffLearningPortals', () => {
   it('counts the published staff videos of each portal the person may watch', async () => {
     await library();
-    expect(await Query.staffLearningPortals({}, {}, as('CRM_MANAGER'))).toEqual([{ portal: 'crm', label: 'CRM', count: 3 }]);
+    expect(await Query.staffLearningPortals({}, {}, as('CRM_MANAGER'))).toEqual([{ portal: 'crm', label: 'CRM', count: 3, row_count: 3, total_seconds: 0, total_bytes: 0 }]);
     const all = await Query.staffLearningPortals({}, {}, as('SUPER_ADMIN'));
     expect(all.map(({ portal, count }) => [portal, count])).toEqual([
       ['crm', 3],
@@ -161,7 +161,10 @@ describe('writing staff-only videos', () => {
     const created = await Mutation.createTutorial({}, { input: staffInput({ portal: 'Finance', playlist: 'Money' }) }, support);
     expect(created).toMatchObject({ audience: 'STAFF', portal: 'finance' });
     const opened = await Mutation.updateTutorial({}, { tutorial_id: created.id, input: input({ audience: 'PUBLIC', playlist: '', chapters: [] }) }, support);
-    expect(opened).toMatchObject({ audience: 'PUBLIC', portal: null, playlist: null, chapters: [] });
+    // Left unsent the portal stays (a member video may be filed under one, the Partners training); sent empty it is cleared.
+    expect(opened).toMatchObject({ audience: 'PUBLIC', portal: 'finance', playlist: null, chapters: [] });
+    const cleared = await Mutation.updateTutorial({}, { tutorial_id: created.id, input: input({ audience: 'PUBLIC', portal: '' }) }, support);
+    expect(cleared.portal).toBeNull();
   });
 });
 
@@ -172,12 +175,11 @@ describe('the rules of a staff video', () => {
     return error.extensions.errors as string[];
   };
 
-  it('needs a portal from the list for a staff video, and none for a member one', async () => {
+  it('needs a portal from the list for a staff video, and a member video may be filed under one too', async () => {
     expect(await errorsOf({ audience: 'STAFF' })).toContain('Pick the portal this staff video is for');
     expect(await errorsOf({ audience: 'STAFF', portal: '' })).toContain('Pick the portal this staff video is for');
     expect(await errorsOf({ audience: 'STAFF', portal: 'mweb' })).toContain('Pick the portal from the list');
-    expect(await errorsOf({ portal: 'crm' })).toContain('Only a staff video is filed under a portal');
-    expect(await errorsOf({ audience: 'PUBLIC', portal: 'crm' })).toContain('Only a staff video is filed under a portal');
+    expect(await errorsOf({ audience: 'PUBLIC', portal: 'mweb' })).toContain('Pick the portal from the list');
     expect((await errorsOf({ audience: 'EVERYONE' })).some((message) => message.includes('PUBLIC, STAFF'))).toBe(true);
   });
 

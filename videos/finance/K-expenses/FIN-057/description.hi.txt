@@ -1,0 +1,17 @@
+Employee Expenses: रिव्यू और फ़ैसला
+
+Employee Expenses उन claims की लिस्ट है जो कर्मचारियों ने अपनी जेब से चुकाए, और finance से फ़ैसला माँगती है। इस वीडियो में चार KPI कार्ड, टैब Awaiting review, Approved, Rejected और All claims, कॉलम और रिव्यू के नियम समझाए गए हैं: रिजेक्ट करने के लिए कारण चाहिए, और सिर्फ़ pending claims पर फ़ैसला हो सकता है। Production पर अभी कोई claim नहीं है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:20 यह क्यों है
+0:28 कौन इस्तेमाल करता है
+0:34 आप क्या कर सकते हैं
+1:15 MCP से कैसे करें
+1:37 समापन
+
+MCP tools: employee_employee_expenses_table (सिर्फ़ पढ़ना), employee_employee_expense_summary (सिर्फ़ पढ़ना), employee_review_employee_expense (बदलाव)
+सैंपल प्रॉम्प्ट: "List pending employee expense claims over Rs 5,000. Approve none until I say so."
+
+#Duncit #Finance #employeeexpenses #claims #review #MCP

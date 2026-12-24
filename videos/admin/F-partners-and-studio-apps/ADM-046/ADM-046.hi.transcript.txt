@@ -1,0 +1,22 @@
+Partners लिस्ट: होस्ट, वेन्यू, सेलर और क्लब एडमिन
+ADM-046 · HI
+
+[0:05] यह क्या है
+Partners page उन सभी की list है जिनके पास partner role है: hosts, venue partners, product sellers और club admins।
+
+[0:14] यह क्यों है
+क्यों? यह जल्दी से देखने की roster है कि Duncit पर कौन events चलाता है और कौन बेचता है।
+
+[0:22] कौन इस्तेमाल करता है
+Onboarding और support teams इसे इस्तेमाल करती हैं।
+
+[0:26] आप क्या कर सकते हैं
+हर row एक partner है: नाम और email, हर partner type का एक badge, phone number और joined date। कुछ लोगों के पास एक से ज़्यादा type होते हैं।
+नाम, email या phone से search कीजिए, और किसी column के filter का इस्तेमाल कीजिए, जैसे Partner type। Columns button और Download बाक़ी हर table की तरह काम करते हैं।
+किसी partner पर click करने से उसका user page खुलता है, जहाँ वे सभी tabs मिलते हैं जो हमने देखे।
+
+[0:59] MCP से कैसे करें
+MCP से करें। इस महीने जुड़े नए host और venue partner accounts माँगिए। असिस्टेंट users partners table चलाता है। यह सिर्फ़ पढ़ता है।
+
+[1:12] समापन
+देखने के लिए धन्यवाद।

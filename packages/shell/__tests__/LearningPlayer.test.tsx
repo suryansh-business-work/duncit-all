@@ -1,98 +1,144 @@
 /**
- * The shared Learning player (Partners app › Learning, the Learning console):
- * play / pause, the seek bar, Next, a failed video, the EN / HI audio switch at
- * the same second, subtitles, speed, the keyboard, and the chapter list.
+ * The shared Learning player (Partners app › Learning, the Learning console) as
+ * a viewer meets it: a click on the picture, the keys, resuming, the live EN /
+ * HI switch at the same moment, subtitles, the transcript, chapters, a failed
+ * video, what comes up next, Share and Download, and the floating mini player.
  */
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
-import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import LearningPlayer from '../src/learning-player/LearningPlayer';
-import { LEARNING_LOGGER } from '../src/learning-player/learning';
 import type { LearningVideo } from '../src/learning-player/types';
+import { LEARNING_PREFS_KEY } from '../src/learning-player/learningPrefs';
+import { CONTROLS_IDLE_MS } from '../src/learning-player/useLearningIdleControls';
 import { playerVideo, renderWithLearningApollo, setReadOnly, type ScriptedAnswer } from './helpers/learningApollo';
+import { learning, progress } from './helpers/learningPlayerHarness';
 
-const LEARNING: LearningVideo = {
-  id: 'l1',
-  title: 'Set your venue timings',
-  description: 'Open hours, breaks and holidays.',
-  language: 'en',
-  video_url: 'https://cdn.test/l1-en.mp4',
-  thumbnail_url: 'https://cdn.test/l1.jpg',
-  duration_sec: 120,
-  watched_by_me: false,
-  audio_versions: [{ language: 'hi', video_url: 'https://cdn.test/l1-hi.mp4' }],
-};
-
-const CHAPTERS = [
+const ENGLISH_CHAPTERS = [
   { start_sec: 0, title: 'Open the studio' },
   { start_sec: 30, title: 'Set the hours' },
   { start_sec: 75, title: 'Save' },
 ];
 
-const TRACKS = {
-  videoCaptions: [
+/** The English video, with a Hindi recording of its own length and chapters. */
+const BILINGUAL: LearningVideo = learning({
+  duration_sec: 120,
+  chapters: ENGLISH_CHAPTERS,
+  language_versions: [
     {
-      __typename: 'VideoCaptionTrack',
-      language: 'en',
-      cues: [{ __typename: 'VideoCaptionCue', start_ms: 1000, end_ms: 4000, text: 'Open the Venue Studio' }],
-    },
-    {
-      __typename: 'VideoCaptionTrack',
+      id: 'l1-hi',
       language: 'hi',
-      cues: [{ __typename: 'VideoCaptionCue', start_ms: 1000, end_ms: 4000, text: 'वेन्यू स्टूडियो खोलें' }],
+      title: 'वेन्यू का समय तय करें',
+      video_url: 'https://cdn.test/l1-hi.mp4',
+      thumbnail_url: 'https://cdn.test/l1-hi.jpg',
+      duration_sec: 200,
+      chapters: [
+        { start_sec: 0, title: 'स्टूडियो खोलें' },
+        { start_sec: 100, title: 'घंटे तय करें' },
+        { start_sec: 150, title: 'सहेजें' },
+      ],
+      renditions: [],
     },
   ],
+});
+
+const cue = (text: string) => ({ __typename: 'VideoCaptionCue', start_ms: 1000, end_ms: 4000, text });
+const TRACKS = {
+  videoCaptions: [
+    { __typename: 'VideoCaptionTrack', language: 'en', cues: [cue('Open the Venue Studio')] },
+    { __typename: 'VideoCaptionTrack', language: 'hi', cues: [cue('वेन्यू स्टूडियो खोलें')] },
+  ],
 };
+const BEAT = { reportLearningHeartbeat: { __typename: 'LearningHeartbeatResult', completed: false, watched_pct: 0, position_sec: 0 } };
 
 interface Options {
-  learning?: LearningVideo;
+  video?: LearningVideo;
   captions?: ScriptedAnswer;
   onNext?: () => void;
+  next?: { title: string };
   chaptersLabel?: string;
+  showDetails?: boolean;
+  onLanguageChange?: (language: 'en' | 'hi') => void;
 }
 
-const mount = ({ learning = LEARNING, captions = TRACKS, onNext, chaptersLabel }: Options = {}) => {
+const mount = ({ video = learning(), captions = TRACKS, onNext, next, chaptersLabel, showDetails, onLanguageChange }: Options = {}) => {
   const callbacks = { onPlay: vi.fn(), onTime: vi.fn(), onEnded: vi.fn() };
   renderWithLearningApollo(
-    <LearningPlayer learning={learning} autoPlay={false} onNext={onNext} chaptersLabel={chaptersLabel} {...callbacks} />,
-    { LearningCaptions: captions },
+    <LearningPlayer
+      learning={video}
+      autoPlay={false}
+      onNext={onNext}
+      next={next}
+      chaptersLabel={chaptersLabel}
+      showDetails={showDetails}
+      onLanguageChange={onLanguageChange}
+      {...callbacks}
+    />,
+    { LearningCaptions: captions, ReportLearningHeartbeat: BEAT },
   );
   return callbacks;
 };
 
 const videoEl = () => playerVideo(screen.getByTestId('learning-player'));
+/** The video as loaded: its length known, as the browser tells it after the metadata. */
+const loaded = (seconds: number) => {
+  const video = videoEl();
+  setReadOnly(video, 'duration', seconds);
+  fireEvent.loadedMetadata(video);
+  return video;
+};
+const picture = () => screen.getByTestId('learning-tap-layer');
 
 let play: MockInstance<HTMLMediaElement['play']>;
 let pause: MockInstance<HTMLMediaElement['pause']>;
 let load: MockInstance<HTMLMediaElement['load']>;
+const requestFullscreen = vi.fn(() => Promise.resolve());
 
 beforeEach(() => {
+  localStorage.removeItem(LEARNING_PREFS_KEY);
   play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(() => Promise.resolve());
   pause = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => undefined);
   load = vi.spyOn(HTMLMediaElement.prototype, 'load').mockImplementation(() => undefined);
+  Object.defineProperty(HTMLElement.prototype, 'requestFullscreen', { configurable: true, value: requestFullscreen });
 });
 
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  requestFullscreen.mockClear();
+  Reflect.deleteProperty(HTMLElement.prototype, 'requestFullscreen');
+  vi.unstubAllGlobals();
 });
 
-describe('LearningPlayer — playing', () => {
-  it('names the video for screen readers and shows its title, description and poster', () => {
+describe('LearningPlayer — the video and what is said about it', () => {
+  it('names the video for screen readers and shows its title, description, poster and file', () => {
     mount();
 
-    expect(screen.getByRole('toolbar', { name: 'Learning video: Set your venue timings' })).toBeTruthy();
+    expect(screen.getByRole('group', { name: 'Learning video: Set your venue timings' })).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Set your venue timings' })).toBeTruthy();
     expect(screen.getByText('Open hours, breaks and holidays.')).toBeTruthy();
     expect(videoEl().getAttribute('poster')).toBe('https://cdn.test/l1.jpg');
+    expect(videoEl().getAttribute('src')).toBe('https://cdn.test/l1-en.mp4');
   });
 
-  it('leaves the description out when there is none', () => {
-    mount({ learning: { ...LEARNING, description: '' } });
+  it('draws no title or description when the page draws its own', () => {
+    mount({ showDetails: false });
 
+    expect(screen.queryByRole('heading', { name: 'Set your venue timings' })).toBeNull();
     expect(screen.queryByText('Open hours, breaks and holidays.')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Share' })).toBeNull();
   });
 
-  it('plays, shows Pause while playing, and pauses again', () => {
+  it('offers Share and Download under the title', () => {
+    mount();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Share' }));
+    expect(screen.getByRole('menuitem', { name: 'Copy link' })).toBeTruthy();
+    expect(screen.getByRole('menuitem', { name: 'WhatsApp' })).toBeTruthy();
+  });
+});
+
+describe('LearningPlayer — playing and pausing', () => {
+  it('plays from the button, shows Pause while playing, and pauses again', () => {
     const { onPlay } = mount();
     fireEvent.click(screen.getByRole('button', { name: 'Play' }));
     expect(play).toHaveBeenCalledTimes(1);
@@ -108,227 +154,498 @@ describe('LearningPlayer — playing', () => {
     expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy();
   });
 
-  it('still answers the Play button when the browser refuses to start, and logs it quietly', async () => {
-    const debug = vi.spyOn(LEARNING_LOGGER, 'debug');
-    play.mockImplementation(() => Promise.reject(new DOMException('Autoplay refused', 'NotAllowedError')));
+  it('plays on a click on the picture and shows the mark for it; the next click pauses', () => {
+    mount();
+    fireEvent.click(picture(), { detail: 1 });
+    expect(play).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('learning-tap-flash').getAttribute('data-kind')).toBe('play');
+
+    const video = videoEl();
+    fireEvent.play(video);
+    setReadOnly(video, 'paused', false);
+    fireEvent.click(picture(), { detail: 1 });
+    expect(pause).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('learning-tap-flash').getAttribute('data-kind')).toBe('pause');
+  });
+
+  it('goes full screen on a double click on the picture', () => {
     mount();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+    fireEvent.click(picture(), { detail: 1 });
+    fireEvent.click(picture(), { detail: 2 });
 
-    await waitFor(() => expect(debug).toHaveBeenCalledWith('LearningPage', 'play', { message: expect.stringContaining('Autoplay refused') }));
-    expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy();
+    expect(requestFullscreen).toHaveBeenCalledTimes(1);
+  });
+
+  it('skips ten seconds from the right edge on a double tap', () => {
+    mount();
+    const video = loaded(120);
+    picture().getBoundingClientRect = () => ({ left: 0, top: 0, right: 300, bottom: 200, width: 300, height: 200, x: 0, y: 0, toJSON: () => ({}) });
+    const tap = () => {
+      fireEvent.touchStart(picture(), { touches: [{ clientX: 280, clientY: 20 }] });
+      fireEvent.touchEnd(picture(), { changedTouches: [{ clientX: 280, clientY: 20 }] });
+    };
+
+    tap();
+    tap();
+
+    expect(video.currentTime).toBe(10);
+    expect(play).not.toHaveBeenCalled();
+  });
+
+  it('plays and pauses from the Space key on the player, and not from a key on a button inside it', () => {
+    mount();
+    const group = screen.getByRole('group', { name: 'Learning video: Set your venue timings' });
+
+    fireEvent.keyDown(group, { key: ' ' });
+    expect(play).toHaveBeenCalledTimes(1);
+
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Play' }), { key: ' ' });
+    expect(play).toHaveBeenCalledTimes(1);
   });
 
   it('reports the playhead and the end of the video', () => {
     const { onTime, onEnded } = mount();
-    const video = videoEl();
-    setReadOnly(video, 'duration', 120);
-    fireEvent.loadedMetadata(video);
-    video.currentTime = 30;
+    const video = loaded(120);
+
+    video.currentTime = 12;
     fireEvent.timeUpdate(video);
-
-    expect(onTime).toHaveBeenCalledWith(30, 120);
-    expect(screen.getByText('0:30 of 2:00')).toBeTruthy();
-
     fireEvent.ended(video);
+
+    expect(onTime).toHaveBeenCalledWith(12, 120);
     expect(onEnded).toHaveBeenCalledTimes(1);
   });
+});
 
-  it('keeps the seek bar idle until the length is known, then seeks within it', () => {
-    mount();
-    expect(screen.getByRole('slider', { name: 'Position in the video' })).toHaveProperty('disabled', true);
+describe('LearningPlayer — resuming', () => {
+  it('opens where the viewer left off, says so, and starts over on request', async () => {
+    mount({ video: learning({ my_progress: progress({ position_sec: 40 }) }) });
 
-    const video = videoEl();
-    setReadOnly(video, 'duration', Number.NaN);
+    expect(await screen.findByText('Continuing from 0:40')).toBeTruthy();
+    const video = loaded(100);
+    expect(video.currentTime).toBe(40);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Start over' }));
+    expect(video.currentTime).toBe(0);
+  });
+});
+
+describe('LearningPlayer — language', () => {
+  it('switches to Hindi at the same moment of the same chapter and carries on playing', () => {
+    const onLanguageChange = vi.fn();
+    mount({ video: BILINGUAL, onLanguageChange });
+    const video = loaded(120);
+    video.currentTime = 15;
+    setReadOnly(video, 'paused', false);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Hindi' }));
+
+    expect(video.getAttribute('src')).toBe('https://cdn.test/l1-hi.mp4');
+    expect(screen.getByRole('heading', { name: 'वेन्यू का समय तय करें' })).toBeTruthy();
+    expect(onLanguageChange).toHaveBeenCalledWith('hi');
+    expect(screen.getByText('Now playing in Hindi')).toBeTruthy();
+
+    setReadOnly(video, 'duration', 200);
     fireEvent.loadedMetadata(video);
-    expect(screen.getByText('0:00 of 0:00')).toBeTruthy();
-
-    setReadOnly(video, 'duration', 120);
-    fireEvent.loadedMetadata(video);
-    fireEvent.change(screen.getByRole('slider', { name: 'Position in the video' }), { target: { value: 45 } });
-
-    expect(video.currentTime).toBe(45);
-    expect(screen.getByText('0:45 of 2:00')).toBeTruthy();
+    // Halfway through the English first chapter (0-30) is halfway through the Hindi one (0-100).
+    expect(video.currentTime).toBe(50);
+    expect(play).toHaveBeenCalledTimes(1);
   });
 
-  it('says when the video cannot be played, and loads it again on Play', () => {
+  it('switches while paused without starting the video', () => {
+    mount({ video: BILINGUAL });
+    const video = loaded(120);
+    video.currentTime = 15;
+
+    fireEvent.click(screen.getByRole('button', { name: 'Hindi' }));
+    setReadOnly(video, 'duration', 200);
+    fireEvent.loadedMetadata(video);
+
+    expect(video.currentTime).toBe(50);
+    expect(play).not.toHaveBeenCalled();
+  });
+
+  it('offers no language switch for a video in one language', () => {
+    mount();
+
+    expect(screen.queryByRole('group', { name: 'Language' })).toBeNull();
+  });
+});
+
+describe('LearningPlayer — subtitles and transcript', () => {
+  it('shows the subtitle line at the playhead', async () => {
+    mount();
+    const video = loaded(120);
+
+    video.currentTime = 2;
+    fireEvent.timeUpdate(video);
+
+    expect((await screen.findByTestId('learning-caption')).textContent).toBe('Open the Venue Studio');
+  });
+
+  it('draws no subtitle when there are none, and no subtitles button', () => {
+    mount({ captions: { videoCaptions: [] } });
+    const video = loaded(120);
+    video.currentTime = 2;
+    fireEvent.timeUpdate(video);
+
+    expect(screen.queryByTestId('learning-caption')).toBeNull();
+    expect(screen.queryByRole('button', { name: /^Subtitles:/ })).toBeNull();
+  });
+
+  it('opens the transcript from its button and jumps to a line that is clicked', async () => {
+    mount();
+    const video = loaded(120);
+    await screen.findByRole('button', { name: /^Subtitles:/ });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Transcript' }));
+    const transcript = await screen.findByTestId('learning-transcript');
+    await within(transcript).findByText('Open the Venue Studio');
+    fireEvent.click(within(transcript).getByText('Open the Venue Studio'));
+
+    expect(video.currentTime).toBe(1);
+  });
+});
+
+describe('LearningPlayer — chapters', () => {
+  it('lists each chapter and jumps to the one that is clicked', () => {
+    mount({ video: BILINGUAL, chaptersLabel: 'Chapters' });
+    const video = loaded(120);
+    const chapters = screen.getByRole('list', { name: 'Chapters' });
+
+    fireEvent.click(within(chapters).getByText('Set the hours'));
+
+    expect(video.currentTime).toBe(30);
+  });
+
+  it('draws no chapter list without a heading for it, or for a video with no chapters', () => {
+    mount({ video: BILINGUAL });
+    expect(screen.queryByRole('list', { name: 'Chapters' })).toBeNull();
+    cleanup();
+
+    mount({ chaptersLabel: 'Chapters' });
+    expect(screen.queryByRole('list', { name: 'Chapters' })).toBeNull();
+  });
+});
+
+describe('LearningPlayer — when it cannot play, and what comes next', () => {
+  it('says when the video cannot be played and loads it again on Try again', () => {
     mount();
     fireEvent.error(videoEl());
 
     expect(screen.getByText("This video couldn't be played.")).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
 
     expect(load).toHaveBeenCalledTimes(1);
     expect(play).toHaveBeenCalledTimes(1);
     expect(screen.queryByText("This video couldn't be played.")).toBeNull();
   });
 
-  it('turns Next off on the last video and moves on when there is one', () => {
+  it('still answers Play when the browser refuses to start it', async () => {
+    play.mockImplementation(() => Promise.reject(new Error('NotAllowedError')));
+    mount();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+
+    await waitFor(() => expect(play).toHaveBeenCalledTimes(1));
+    expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy();
+  });
+
+  it('turns Next off on the last video and offers it when there is one', () => {
+    mount();
+    expect(screen.getByRole('button', { name: 'Next video' })).toHaveProperty('disabled', true);
+    cleanup();
+
     const onNext = vi.fn();
     mount({ onNext });
     fireEvent.click(screen.getByRole('button', { name: 'Next video' }));
     expect(onNext).toHaveBeenCalledTimes(1);
+  });
 
-    cleanup();
-    mount();
-    expect(screen.getByRole('button', { name: 'Next video' })).toHaveProperty('disabled', true);
+  it('shows the next video when this one ends, and plays it on request', () => {
+    const onNext = vi.fn();
+    mount({ onNext, next: { title: 'Video b' } });
+
+    fireEvent.ended(videoEl());
+    const card = screen.getByRole('dialog', { name: 'Up next' });
+    expect(within(card).getByText('Video b')).toBeTruthy();
+    fireEvent.click(within(card).getByRole('button', { name: 'Play now' }));
+
+    expect(onNext).toHaveBeenCalledTimes(1);
   });
 });
 
-describe('LearningPlayer — language, subtitles and speed', () => {
-  it('switches the audio to Hindi at the same second, carrying on playing', () => {
+describe('LearningPlayer — the mini player', () => {
+  type Entry = { isIntersecting: boolean; intersectionRatio: number };
+  let report: (entry: Entry) => void = () => undefined;
+
+  class FakeObserver {
+    constructor(callback: (entries: Entry[]) => void) {
+      report = (entry) => act(() => callback([entry]));
+    }
+
+    observe() {}
+
+    disconnect() {}
+  }
+
+  it('floats once the player has scrolled out of view while it plays, on the very same video', () => {
+    vi.stubGlobal('IntersectionObserver', FakeObserver);
     mount();
     const video = videoEl();
-    video.currentTime = 42;
+    fireEvent.play(video);
     setReadOnly(video, 'paused', false);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Audio: English' }));
+    report({ isIntersecting: false, intersectionRatio: 0 });
 
-    expect(video.getAttribute('src')).toBe('https://cdn.test/l1-hi.mp4');
-    expect(screen.getByRole('button', { name: 'Audio: Hindi' })).toBeTruthy();
-    video.currentTime = 0;
-    setReadOnly(video, 'duration', 120);
-    fireEvent.loadedMetadata(video);
-    expect(video.currentTime).toBe(42);
-    expect(play).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('learning-mini-note').textContent).toBe('Playing in the mini player');
+    expect(videoEl()).toBe(video);
+    expect(screen.queryByTestId('learning-controls')).toBeNull();
+
+    report({ isIntersecting: true, intersectionRatio: 1 });
+    expect(screen.queryByTestId('learning-mini-note')).toBeNull();
+    expect(videoEl()).toBe(video);
   });
 
-  it('switches the audio while paused without starting it', () => {
+  it('stays in its place before the viewer has started it', () => {
+    vi.stubGlobal('IntersectionObserver', FakeObserver);
+    mount();
+
+    report({ isIntersecting: false, intersectionRatio: 0 });
+
+    expect(screen.queryByTestId('learning-mini-note')).toBeNull();
+  });
+
+  it('closes from its own button: the video pauses and the player is back in its place', () => {
+    vi.stubGlobal('IntersectionObserver', FakeObserver);
     mount();
     const video = videoEl();
-    video.currentTime = 10;
+    fireEvent.play(video);
+    setReadOnly(video, 'paused', false);
+    report({ isIntersecting: false, intersectionRatio: 0 });
+    expect(screen.getByTestId('learning-mini-note')).toBeTruthy();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Audio: English' }));
-    fireEvent.loadedMetadata(video);
+    fireEvent.click(screen.getByRole('button', { name: 'Close the mini player' }));
 
+    expect(pause).toHaveBeenCalledTimes(1);
+    expect(screen.queryByTestId('learning-mini-note')).toBeNull();
+    expect(screen.getByTestId('learning-controls')).toBeTruthy();
+  });
+});
+
+describe('LearningPlayer — the control bar', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('skips ten seconds forward and back from its buttons', () => {
+    mount();
+    const video = loaded(120);
+    const press = (name: string) => fireEvent.click(screen.getByRole('button', { name, hidden: true }));
+
+    press('Forward 10 seconds');
+    press('Forward 10 seconds');
+    expect(video.currentTime).toBe(20);
+    press('Back 10 seconds');
     expect(video.currentTime).toBe(10);
-    expect(play).not.toHaveBeenCalled();
   });
 
-  it('offers no audio switch for a video heard in one language', () => {
-    mount({ learning: { ...LEARNING, audio_versions: [] } });
-
-    expect(screen.queryByRole('button', { name: /^Audio:/ })).toBeNull();
-  });
-
-  it('shows the subtitle line at the playhead and cycles English, Hindi, off', async () => {
+  it('sets the volume from the slider, and counts a slider at zero as muted', () => {
     mount();
-    const video = videoEl();
+    const slider = () => screen.getByRole('slider', { name: 'Volume', hidden: true });
+
+    fireEvent.change(slider(), { target: { value: '50' } });
+    expect(slider()).toHaveValue('50');
+    expect(screen.getByRole('button', { name: 'Mute' })).toHaveAttribute('aria-pressed', 'false');
+
+    fireEvent.change(slider(), { target: { value: '0' } });
+    expect(screen.getByRole('button', { name: 'Unmute' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('cycles the subtitles through each language and then off, from its button', async () => {
+    mount();
+    const video = loaded(120);
     video.currentTime = 2;
     fireEvent.timeUpdate(video);
+    const caption = () => screen.getByTestId('learning-caption').textContent;
+    const button = () => screen.getByRole('button', { name: /^Subtitles:/ });
+    await waitFor(() => expect(caption()).toBe('Open the Venue Studio'));
+    expect(button()).toHaveAttribute('aria-pressed', 'true');
 
-    const cc = await screen.findByRole('button', { name: 'Subtitles: English' });
-    expect(cc.getAttribute('aria-pressed')).toBe('true');
-    expect(screen.getByTestId('learning-caption').textContent).toBe('Open the Venue Studio');
+    fireEvent.click(button());
+    await waitFor(() => expect(caption()).toBe('वेन्यू स्टूडियो खोलें'));
 
-    fireEvent.click(cc);
-    expect(screen.getByTestId('learning-caption').textContent).toBe('वेन्यू स्टूडियो खोलें');
-
-    fireEvent.click(screen.getByRole('button', { name: 'Subtitles: हिन्दी' }));
-    expect(screen.queryByTestId('learning-caption')).toBeNull();
-    expect(screen.getByRole('button', { name: 'Subtitles: Off' }).getAttribute('aria-pressed')).toBe('false');
+    fireEvent.click(button());
+    expect(button()).toHaveAttribute('aria-pressed', 'false');
+    await waitFor(() => expect(screen.queryByTestId('learning-caption')).toBeNull());
   });
 
-  it('offers no subtitles button while the video has none, and logs subtitles that fail to load', async () => {
-    const warn = vi.spyOn(LEARNING_LOGGER, 'warn');
-    mount({ captions: new Error('Captions down') });
-
-    await waitFor(() => expect(warn).toHaveBeenCalledWith('LearningPage', 'captions', { message: expect.stringContaining('Captions down') }));
-    expect(screen.queryByRole('button', { name: /^Subtitles/ })).toBeNull();
-    expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy();
-  });
-
-  it('sets the speed from the menu', () => {
+  it('opens the speed choices from the speed button', () => {
     mount();
-    fireEvent.click(screen.getByRole('button', { name: 'Playback speed: 1×' }));
-    const menu = screen.getByRole('menu');
-    expect(within(menu).getAllByRole('menuitem').map((item) => item.textContent)).toEqual(['0.5×', '0.75×', '1×', '1.25×', '1.5×', '2×']);
 
-    fireEvent.click(within(menu).getByRole('menuitem', { name: '1.5×' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Playback speed/ }));
 
-    expect(videoEl().playbackRate).toBe(1.5);
-    expect(videoEl().defaultPlaybackRate).toBe(1.5);
-    expect(screen.getByRole('button', { name: 'Playback speed: 1.5×' })).toBeTruthy();
+    expect(screen.getByRole('group', { name: 'Speed presets' })).toBeTruthy();
   });
 
-  it('closes the speed menu without a change', async () => {
+  it('opens the first page of the settings from the gear', () => {
     mount();
-    fireEvent.click(screen.getByRole('button', { name: 'Playback speed: 1×' }));
-    fireEvent.keyDown(screen.getByRole('menu'), { key: 'Escape' });
 
-    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
-    expect(videoEl().playbackRate).toBe(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+
+    expect(screen.getByRole('list', { name: 'Settings' })).toBeTruthy();
+  });
+
+  it('keeps the controls up while focus is inside them, and lets them fade once it leaves', () => {
+    vi.useFakeTimers();
+    mount();
+    const video = videoEl();
+    fireEvent.play(video);
+    setReadOnly(video, 'paused', false);
+    const controls = screen.getByTestId('learning-controls');
+    const pauseButton = screen.getByRole('button', { name: 'Pause' });
+    const settingsButton = screen.getByRole('button', { name: 'Settings' });
+    const settle = () =>
+      act(() => {
+        vi.advanceTimersByTime(CONTROLS_IDLE_MS + 100);
+      });
+
+    fireEvent.focus(pauseButton);
+    settle();
+    expect(controls).toHaveAttribute('data-visible', 'true');
+
+    // Focus moving to another control of the bar is still inside it.
+    fireEvent.blur(pauseButton, { relatedTarget: settingsButton });
+    settle();
+    expect(controls).toHaveAttribute('data-visible', 'true');
+
+    fireEvent.blur(settingsButton, { relatedTarget: document.body });
+    settle();
+    expect(controls).toHaveAttribute('data-visible', 'false');
   });
 });
 
-describe('LearningPlayer — keyboard', () => {
-  it('plays, seeks, restarts, changes speed and subtitles from the keys on the player', async () => {
+describe('LearningPlayer — picture in picture, theater mode and full screen', () => {
+  const requestPictureInPicture = vi.fn(() => Promise.resolve({}));
+  const frame = () => screen.getByTestId('learning-player').parentElement as HTMLElement;
+
+  beforeEach(() => {
+    Object.defineProperty(document, 'pictureInPictureEnabled', { configurable: true, value: true });
+    Object.defineProperty(HTMLVideoElement.prototype, 'requestPictureInPicture', { configurable: true, value: requestPictureInPicture });
+  });
+
+  afterEach(() => {
+    Reflect.deleteProperty(document, 'pictureInPictureEnabled');
+    Reflect.deleteProperty(HTMLVideoElement.prototype, 'requestPictureInPicture');
+    Reflect.deleteProperty(document, 'fullscreenElement');
+    requestPictureInPicture.mockClear();
+  });
+
+  it('floats the video out of the page from its button, and shows it pressed once it is out', () => {
     mount();
-    const player = screen.getByTestId('learning-player');
+    const button = () => screen.getByRole('button', { name: 'Picture in picture', hidden: true });
+
+    fireEvent.click(button());
+    expect(requestPictureInPicture).toHaveBeenCalledTimes(1);
+    expect(button()).toHaveAttribute('aria-pressed', 'false');
+
+    fireEvent(videoEl(), new Event('enterpictureinpicture'));
+    expect(button()).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('switches to theater mode and back from its button', () => {
+    mount();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Theater mode', hidden: true }));
+    expect(screen.getByRole('button', { name: 'Exit theater mode', hidden: true })).toHaveAttribute('aria-pressed', 'true');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Exit theater mode', hidden: true }));
+    expect(screen.getByRole('button', { name: 'Theater mode', hidden: true })).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('goes full screen from its button, and offers the way out once the player is the full screen element', () => {
+    mount();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Full screen' }));
+    expect(requestFullscreen).toHaveBeenCalledTimes(1);
+
+    Object.defineProperty(document, 'fullscreenElement', { configurable: true, value: frame() });
+    act(() => {
+      document.dispatchEvent(new Event('fullscreenchange'));
+    });
+    expect(screen.getByRole('button', { name: 'Exit full screen' })).toBeTruthy();
+  });
+});
+
+describe('LearningPlayer — what is drawn over the picture', () => {
+  const player = () => screen.getByRole('group', { name: 'Learning video: Set your venue timings' });
+
+  it('shows a spinner while the video waits for data, and takes it away once it plays', () => {
+    mount();
     const video = videoEl();
-    setReadOnly(video, 'duration', 120);
-    fireEvent.loadedMetadata(video);
-    await screen.findByRole('button', { name: 'Subtitles: English' });
 
-    fireEvent.keyDown(player, { key: 'k' });
-    expect(play).toHaveBeenCalledTimes(1);
+    fireEvent.waiting(video);
+    expect(screen.getByRole('progressbar', { name: 'Loading the video' })).toBeTruthy();
 
-    video.currentTime = 30;
+    fireEvent.playing(video);
+    expect(screen.queryByRole('progressbar', { name: 'Loading the video' })).toBeNull();
+  });
+
+  it('shows the numbers of the playing file on V, and hides them on the next V', () => {
+    mount();
+
+    fireEvent.keyDown(player(), { key: 'v' });
+    expect(screen.getByTestId('learning-stats').textContent).toContain('Original');
+
+    fireEvent.keyDown(player(), { key: 'v' });
+    expect(screen.queryByTestId('learning-stats')).toBeNull();
+  });
+
+  it('shows the volume as 0% in those numbers while the sound is muted, and 100% once it is back', () => {
+    mount();
+    const volumeRow = () => within(screen.getByTestId('learning-stats')).getByText('Volume').nextElementSibling?.textContent;
+
+    fireEvent.keyDown(player(), { key: 'v' });
+    expect(volumeRow()).toBe('100%');
+
+    fireEvent.keyDown(player(), { key: 'm' });
+    expect(volumeRow()).toBe('0%');
+
+    fireEvent.keyDown(player(), { key: 'm' });
+    expect(volumeRow()).toBe('100%');
+  });
+
+  it('names the smaller copy in those numbers when Auto picked one', () => {
+    mount({ video: learning({ renditions: [{ label: '720p', height: 720, url: 'https://cdn.test/l1-720.mp4', size_bytes: 1000 }] }) });
+
+    fireEvent.keyDown(player(), { key: 'v' });
+
+    expect(screen.getByTestId('learning-stats').textContent).toContain('720p');
+  });
+
+  it('opens the keyboard shortcuts on ? and closes them from their own button', async () => {
+    mount();
+
+    fireEvent.keyDown(player(), { key: '?' });
+    const dialog = await screen.findByRole('dialog', { name: 'Keyboard shortcuts' });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
+
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Keyboard shortcuts' })).toBeNull());
+  });
+
+  it('plays the video again from the start from the card shown at its end', () => {
+    mount({ onNext: vi.fn() });
+    const video = loaded(120);
+    video.currentTime = 118;
     fireEvent.timeUpdate(video);
-    fireEvent.keyDown(player, { key: 'ArrowRight' });
-    expect(video.currentTime).toBe(35);
-    fireEvent.keyDown(player, { key: 'j' });
-    expect(video.currentTime).toBe(30);
-    fireEvent.keyDown(player, { key: 'Home' });
+    fireEvent.ended(video);
+    const card = screen.getByRole('dialog', { name: 'Up next' });
+    expect(within(card).getByText('Next video')).toBeTruthy();
+
+    fireEvent.click(within(card).getByRole('button', { name: 'Watch again' }));
+
     expect(video.currentTime).toBe(0);
-
-    fireEvent.keyDown(player, { key: '>' });
-    expect(video.playbackRate).toBe(1.25);
-    fireEvent.keyDown(player, { key: '<' });
-    expect(video.playbackRate).toBe(1);
-
-    fireEvent.keyDown(player, { key: 'c' });
-    expect(screen.getByRole('button', { name: 'Subtitles: हिन्दी' })).toBeTruthy();
-  });
-});
-
-describe('LearningPlayer — chapters', () => {
-  it('lists each chapter with its start, marks the one playing and follows the playhead', () => {
-    mount({ learning: { ...LEARNING, chapters: CHAPTERS }, chaptersLabel: 'Chapters' });
-    const list = screen.getByRole('list', { name: 'Chapters' });
-    const items = within(list).getAllByRole('button');
-
-    expect(screen.getByRole('heading', { name: 'Chapters' })).toBeTruthy();
-    expect(items.map((item) => item.textContent)).toEqual(['0:00Open the studio', '0:30Set the hours', '1:15Save']);
-    expect(items[0]?.getAttribute('aria-current')).toBe('true');
-
-    const video = videoEl();
-    video.currentTime = 40;
-    fireEvent.timeUpdate(video);
-
-    expect(items[0]?.getAttribute('aria-current')).toBeNull();
-    expect(items[1]?.getAttribute('aria-current')).toBe('true');
-  });
-
-  it('jumps to a chapter when it is clicked', () => {
-    mount({ learning: { ...LEARNING, chapters: CHAPTERS }, chaptersLabel: 'Chapters' });
-    const video = videoEl();
-    setReadOnly(video, 'duration', 120);
-    fireEvent.loadedMetadata(video);
-
-    fireEvent.click(screen.getByRole('button', { name: /Save/ }));
-
-    expect(video.currentTime).toBe(75);
-    expect(screen.getByText('1:15 of 2:00')).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Save/ }).getAttribute('aria-current')).toBe('true');
-  });
-
-  it('draws no chapter list without a heading for it, or for a video with no chapters', () => {
-    mount({ learning: { ...LEARNING, chapters: CHAPTERS } });
-    expect(screen.queryByRole('list', { name: 'Chapters' })).toBeNull();
-
-    cleanup();
-    mount({ learning: { ...LEARNING, chapters: null }, chaptersLabel: 'Chapters' });
-    expect(screen.queryByRole('list', { name: 'Chapters' })).toBeNull();
+    expect(play).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('dialog', { name: 'Up next' })).toBeNull();
   });
 });

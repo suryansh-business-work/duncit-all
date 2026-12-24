@@ -1,0 +1,17 @@
+Post drawer: insights, edit, duplicate and drag to another day
+
+Everything about one post: the post drawer with synced insights (a note says when the network has not reported newer figures), comments and AI analysis, and the item actions Edit, Duplicate, Quality, Reschedule by dragging, and Delete.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:12 Why it exists
+0:22 Who uses it
+0:26 What you can do
+1:00 Do it with MCP
+1:22 Outro
+
+MCP tools: marketing_social_post_insights (read-only), marketing_social_post (read-only), marketing_update_scheduled_social_post (writes), marketing_delete_scheduled_social_post (writes)
+Sample prompt: "How did last Friday's reel do on each account?"
+
+#Duncit #Marketing #postdrawer #insights #duplicate #draganddrop

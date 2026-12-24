@@ -1,0 +1,17 @@
+DM Automation 2: hours, voice, hand-over और chat care
+
+DM Automation, भाग 2: AI कब जवाब देता है, tone, chat history या आपके prompt पर आधारित, भाषा, AI और क्या कह सकता है (सिर्फ़ public facts), AI होने की पहली line, hand-over words और message, एक follow-up और chat care।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:24 कौन इस्तेमाल करता है
+0:27 आप क्या कर सकते हैं
+1:15 MCP से कैसे करें
+1:31 समापन
+
+MCP tools: marketing_social_dm_automation (सिर्फ़ पढ़ना), marketing_update_social_dm_automation (बदलाव)
+सैंपल प्रॉम्प्ट: "Show current tone and hand-over keywords."
+
+#Duncit #Marketing #DMautomation #tone #handover #chatcare

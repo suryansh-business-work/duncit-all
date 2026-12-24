@@ -1,0 +1,173 @@
+{
+  "id": "MKT-052",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "डायरेक्ट मैसेज, कमेंट, फॉलोअर और DM ऑटोमेशन"
+  },
+  "order": 14,
+  "language": "hi",
+  "summary": "Followers table: network filter, search, only who can be messaged now, reach, status, कहाँ से जाने गए और तारीखों के columns, और row actions Message, Open chat, Open profile और Do-not-message।",
+  "covers": [
+    {
+      "topic": "Followers table क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: reach के नियम एक जगह",
+      "start": 10.1,
+      "time": "0:10",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: जिन्होंने लिखा उन तक पहुँच",
+      "start": 20.8,
+      "time": "0:20",
+      "seg": "s03"
+    },
+    {
+      "topic": "Filters और columns",
+      "start": 25.4,
+      "time": "0:25",
+      "seg": "s04"
+    },
+    {
+      "topic": "Row actions और do-not-message",
+      "start": 43.1,
+      "time": "0:43",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: table, message, record, do-not-message",
+      "start": 56.6,
+      "time": "0:56",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 88.23,
+  "title": "Followers table: एक को message, open chat, do-not-message",
+  "description": "Followers table: network filter, search, only who can be messaged now, reach, status, कहाँ से जाने गए और तारीखों के columns, और row actions Message, Open chat, Open profile और Do-not-message।",
+  "labels": [
+    "Marketing",
+    "followers",
+    "outreach",
+    "do not message",
+    "table"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 9.76,
+      "time": "0:09",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 20.52,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 25.11,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 56.27,
+      "time": "0:56",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 81.69,
+      "time": "1:21",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_followers_table",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_send_social_follower_message",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_record_social_follower_message",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_set_social_followers_do_not_message",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "List followers who can be messaged now.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-052.hi.1080p.mp4",
+    "MKT-052.hi.720p.mp4",
+    "MKT-052.hi.480p.mp4",
+    "MKT-052.hi.360p.mp4",
+    "MKT-052.hi.srt",
+    "MKT-052.hi.vtt",
+    "MKT-052.hi.transcript.txt",
+    "MKT-052.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-052.hi.1080p.mp4",
+      "bytes": 17090718
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-052.hi.720p.mp4",
+      "bytes": 7511079
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-052.hi.480p.mp4",
+      "bytes": 3994683
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-052.hi.360p.mp4",
+      "bytes": 2513089
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T03:00:00.137Z",
+  "playlist_dir": "E-direct-messages-comments-followers-and-dm-automation"
+}

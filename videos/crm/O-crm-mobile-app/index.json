@@ -6,6 +6,198 @@
  },
  "videos": [
   {
+   "id": "CRM-117",
+   "playlist": "O",
+   "order": 1,
+   "path": "O-crm-mobile-app/CRM-117",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Download and install the CRM app",
+    "hi": "CRM ऐप डाउनलोड और इंस्टॉल"
+   },
+   "duration_seconds": {
+    "en": 105.33,
+    "hi": 106.73
+   },
+   "summary": {
+    "en": "Find the newest CRM app build and install it on Android or iPhone.",
+    "hi": "CRM app का सबसे नया build ढूँढिए और Android या iPhone पर install कीजिए।"
+   },
+   "tags": [
+    "CRM",
+    "CRM mobile app",
+    "download",
+    "APK",
+    "iPhone",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "tech_crm_app_download",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.5,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.3,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 35.7,
+      "time": "0:35",
+      "title": "What you can do"
+     },
+     {
+      "start": 85.05,
+      "time": "1:25",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 97.92,
+      "time": "1:37",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.66,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 35.75,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 86,
+      "time": "1:25",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 99.81,
+      "time": "1:39",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Download CRM App page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Android build: APK, AAB and details",
+      "start": 36,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Copy link and install on Android",
+      "start": 50.5,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "iPhone build and TestFlight",
+      "start": 67.6,
+      "time": "1:07",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: newest build",
+      "start": 85.4,
+      "time": "1:25",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Download CRM App पेज",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Android build: APK, AAB और जानकारी",
+      "start": 36,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Copy link और Android पर install",
+      "start": 50.8,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "iPhone build और TestFlight",
+      "start": 69.1,
+      "time": "1:09",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: सबसे नया build",
+      "start": 86.3,
+      "time": "1:26",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
    "id": "CRM-118",
    "playlist": "O",
    "order": 2,
@@ -399,6 +591,106 @@
   }
  ],
  "topics": [
+  {
+   "topic": "Download CRM App page",
+   "language": "en",
+   "video": "CRM-117",
+   "title": "Download and install the CRM app",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "Android build: APK, AAB and details",
+   "language": "en",
+   "video": "CRM-117",
+   "title": "Download and install the CRM app",
+   "start": 36,
+   "time": "0:36",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "Copy link and install on Android",
+   "language": "en",
+   "video": "CRM-117",
+   "title": "Download and install the CRM app",
+   "start": 50.5,
+   "time": "0:50",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "iPhone build and TestFlight",
+   "language": "en",
+   "video": "CRM-117",
+   "title": "Download and install the CRM app",
+   "start": 67.6,
+   "time": "1:07",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "MCP: newest build",
+   "language": "en",
+   "video": "CRM-117",
+   "title": "Download and install the CRM app",
+   "start": 85.4,
+   "time": "1:25",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "Download CRM App पेज",
+   "language": "hi",
+   "video": "CRM-117",
+   "title": "CRM ऐप डाउनलोड और इंस्टॉल",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "Android build: APK, AAB और जानकारी",
+   "language": "hi",
+   "video": "CRM-117",
+   "title": "CRM ऐप डाउनलोड और इंस्टॉल",
+   "start": 36,
+   "time": "0:36",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "Copy link और Android पर install",
+   "language": "hi",
+   "video": "CRM-117",
+   "title": "CRM ऐप डाउनलोड और इंस्टॉल",
+   "start": 50.8,
+   "time": "0:50",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "iPhone build और TestFlight",
+   "language": "hi",
+   "video": "CRM-117",
+   "title": "CRM ऐप डाउनलोड और इंस्टॉल",
+   "start": 69.1,
+   "time": "1:09",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "MCP: सबसे नया build",
+   "language": "hi",
+   "video": "CRM-117",
+   "title": "CRM ऐप डाउनलोड और इंस्टॉल",
+   "start": 86.3,
+   "time": "1:26",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
   {
    "topic": "Sign-in security switch",
    "language": "en",

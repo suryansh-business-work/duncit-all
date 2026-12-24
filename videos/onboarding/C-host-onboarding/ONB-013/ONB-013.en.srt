@@ -1,0 +1,90 @@
+1
+00:00:05,852 --> 00:00:09,602
+The Review dialog is where a host
+application is checked.
+
+2
+00:00:10,265 --> 00:00:14,670
+Its first half shows what the host
+submitted, how to reach them and who they
+
+3
+00:00:14,689 --> 00:00:15,677
+say they are.
+
+4
+00:00:17,391 --> 00:00:22,446
+Approval depends on a clean identity
+check, so the dialog puts every proof in
+
+5
+00:00:22,466 --> 00:00:23,429
+one place.
+
+6
+00:00:24,225 --> 00:00:27,375
+Onboarding managers doing the identity
+review.
+
+7
+00:00:28,165 --> 00:00:31,515
+Read the application and the contact block
+first.
+
+8
+00:00:32,178 --> 00:00:36,220
+Then the identity block:
+date of birth, the Aadhaar and PAN
+
+9
+00:00:36,240 --> 00:00:40,607
+numbers, and the document images,
+which open in a viewer when you click
+
+10
+00:00:40,628 --> 00:00:41,527
+them.
+
+11
+00:00:42,005 --> 00:00:46,672
+Below are the other ID documents,
+Driving Licence, Voter ID,
+
+12
+00:00:46,692 --> 00:00:50,572
+Passport and Electricity bill,
+which are preferred over Aadhaar,
+
+13
+00:00:50,592 --> 00:00:51,817
+and the address.
+
+14
+00:00:52,480 --> 00:00:55,255
+Anything not collected says Not collected.
+
+15
+00:00:59,758 --> 00:01:04,751
+Ask which identity proofs are missing for
+a host, and tell the assistant to keep
+
+16
+00:01:04,771 --> 00:01:07,108
+full ID numbers out of the answer.
+
+17
+00:01:07,783 --> 00:01:12,701
+It reads the host with hosts host,
+and the Earn with Duncit answers with crm
+
+18
+00:01:12,721 --> 00:01:14,670
+user survey responses.
+
+19
+00:01:15,333 --> 00:01:16,783
+Both only read.
+
+20
+00:01:18,593 --> 00:01:20,031
+Thanks for watching.

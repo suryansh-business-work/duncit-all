@@ -1,0 +1,56 @@
+{
+  "id": "MKT-043",
+  "lang": "hi",
+  "duration": 90.74,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.59,
+      "text": "हर chat का अपना AI auto-reply switch है: चालू होने पर AI उस chat का जवाब खुद देता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.25,
+      "end": 22.36,
+      "text": "क्यों? Automation तभी काम का है जब उसमें brakes हों। जब chat को इंसान चाहिए, AI खुद रुक जाता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.01,
+      "end": 29.36,
+      "text": "Managers इसे allow करते हैं; chats पर काम करने वाला कोई भी इसे देख और संभाल सकता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.02,
+      "end": 50.99,
+      "text": "जब AI किसी chat को रोकता है, एक banner वजह बताता है: व्यक्ति ने इंसान माँगा, किसी ने उसके नियम बदलने की कोशिश की, message sensitive या unsafe था, AI अनिश्चित था, या chat अपनी limit पर पहुँच गई। Chat unread और Flagged हो जाती है, और Resume उसे वापस AI को देता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 51.64,
+      "end": 64.97,
+      "text": "Reply options तय करते हैं कि AI जवाब किस पर आधारित करे, chat history या आपका अपना prompt, और भाषा। हर chat के defaults DM Automation पर हैं, जहाँ master switch है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 65.63,
+      "end": 80.63,
+      "text": "MCP से पूछिए: किन chats में AI auto-reply चालू है? असिस्टेंट marketing_social_dm_automation पढ़ता है। marketing_set_social_auto_reply एक chat का switch बदलता है, और confirm माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 82.31,
+      "end": 89.84,
+      "text": "अगले वीडियो में Chat details: assignee, status, chat score और sentiment। धन्यवाद।"
+    }
+  ]
+}

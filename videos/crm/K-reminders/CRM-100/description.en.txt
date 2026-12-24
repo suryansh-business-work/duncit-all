@@ -1,0 +1,17 @@
+Reminders: add, edit, done, delete
+
+Add a reminder with Add, open any reminder in its drawer, jump to its lead, edit it, mark it done, or delete it. The New reminder form needs a title and a due date and time, and notes are optional.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:23 Who uses it
+0:27 What you can do
+1:29 Do it with MCP
+1:55 Outro
+
+MCP tools: crm_create_crm_reminder (writes), crm_update_crm_reminder (writes), crm_toggle_crm_reminder_done (writes), crm_delete_crm_reminder (writes)
+Sample prompt: "Mark my call with Dimple done."
+
+#Duncit #CRM #reminders #add #edit #MCP

@@ -1,0 +1,63 @@
+{
+  "id": "MKT-058",
+  "lang": "en",
+  "duration": 92.52,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.38,
+      "text": "The Chat tab is an AI editor. You say what to change, and the reel updates as soon as the editor replies."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.04,
+      "end": 24.15,
+      "text": "Why? You edit by words: make the opening punchier, swap the music, shorten scene three, without touching the timeline."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.82,
+      "end": 27.95,
+      "text": "It is the quickest way to draft or fix a reel."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.6,
+      "end": 36.88,
+      "text": "Type in Message the editor and press Enter to send. Above it you pick the AI provider, the model and the effort."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 37.54,
+      "end": 50.36,
+      "text": "Each change the editor applies is kept as a version, with Restore this version beside it. Here an earlier storyboard was applied, and one later request failed with a message saying why."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 51.02,
+      "end": 63.47,
+      "text": "The buttons under the box attach a picture and save a prompt you use often; saved prompts also show in the AI Library. The History button at the top lists every version too."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 64.12,
+      "end": 82.24,
+      "text": "With MCP, say: make the first scene shorter. marketing_send_reel_message runs on Duncit's AI key, so the assistant asks first; or it writes the change itself with marketing_save_reel_spec. Restoring a version asks you to confirm."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 83.89,
+      "end": 91.62,
+      "text": "Next, Create with AI: brief, concepts, script, storyboard. Thanks for watching."
+    }
+  ]
+}

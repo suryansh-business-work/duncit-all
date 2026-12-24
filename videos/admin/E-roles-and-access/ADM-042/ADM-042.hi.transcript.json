@@ -1,0 +1,63 @@
+{
+  "id": "ADM-042",
+  "lang": "hi",
+  "duration": 99.52,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 14.78,
+      "text": "Roles page के सबसे ऊपर Super Admins panel है। यह उन लोगों की छोटी list है जिनके लिए Duncit का हर console खुला है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.45,
+      "end": 23.43,
+      "text": "क्यों? यह सबसे ऊँची power है, इसलिए इसे सामने रखा जाता है और हर बदलाव audit होता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.08,
+      "end": 28.92,
+      "text": "इसे सिर्फ़ root super admin और दूसरे Super Admins इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.58,
+      "end": 44.94,
+      "text": "हर chip एक Super Admin है। जिस chip पर root लिखा है वह पहला है, और उसे revoke नहीं किया जा सकता। Warning याद दिलाती है कि admin account कभी साझा मत कीजिए: हर admin अपने login से sign in करे।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.59,
+      "end": 58.86,
+      "text": "Grant करने के लिए नाम या email से व्यक्ति खोजिए और उन्हें चुनिए। उन्हें welcome email मिलता है। हम सिर्फ़ box में टाइप करते हैं और clear करते हैं, इसलिए कोई चुना नहीं जाता।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 59.52,
+      "end": 70.66,
+      "text": "Revoke करने के लिए chip के cross को दबाइए। यह confirm पूछता है, Super Admin हटा देता है, उनके बाक़ी roles रखता है, और उन्हें email भेजता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 71.31,
+      "end": 93.26,
+      "text": "MCP से करें। पूछिए कि अभी Super Admins कौन हैं। असिस्टेंट users users पढ़ता है। किसी को Super Admin बनाने के लिए वह users grant admin access चलाता है, और हटाने के लिए users revoke admin access। दोनों आपकी हाँ का इंतज़ार करते हैं, और दोनों email भेजते हैं।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 94.92,
+      "end": 97.02,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

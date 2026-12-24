@@ -1,0 +1,165 @@
+{
+  "id": "ADM-054",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "कैटलॉग और लोकेशन"
+  },
+  "order": 7,
+  "language": "hi",
+  "summary": "किसी शहर के neighbourhoods और pin codes। आप New Location dialog में localities editor, Add Area row, और Fill with AI button देखेंगे (दिखाया जाता है, दबाया कभी नहीं)।",
+  "covers": [
+    {
+      "topic": "The localities editor",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: matching by locality",
+      "start": 14,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 19.9,
+      "time": "0:19",
+      "seg": "s03"
+    },
+    {
+      "topic": "Add and remove a row",
+      "start": 23.1,
+      "time": "0:23",
+      "seg": "s04"
+    },
+    {
+      "topic": "Fill with AI",
+      "start": 35.7,
+      "time": "0:35",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: ai_ai_fill_location_areas, platform_update_location",
+      "start": 53.7,
+      "time": "0:53",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 79.97,
+  "title": "Localities और Fill with AI",
+  "description": "किसी शहर के neighbourhoods और pin codes। आप New Location dialog में localities editor, Add Area row, और Fill with AI button देखेंगे (दिखाया जाता है, दबाया कभी नहीं)।",
+  "labels": [
+    "Admin",
+    "locations",
+    "localities",
+    "ai"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 13.71,
+      "time": "0:13",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 19.6,
+      "time": "0:19",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 22.83,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 53.41,
+      "time": "0:53",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 75.07,
+      "time": "1:15",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "ai_ai_fill_location_areas",
+      "mode": "W"
+    },
+    {
+      "name": "platform_update_location",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Suggest localities for Kanpur and show them before saving.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-054.hi.1080p.mp4",
+    "ADM-054.hi.720p.mp4",
+    "ADM-054.hi.480p.mp4",
+    "ADM-054.hi.360p.mp4",
+    "ADM-054.hi.srt",
+    "ADM-054.hi.vtt",
+    "ADM-054.hi.transcript.txt",
+    "ADM-054.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-054.hi.1080p.mp4",
+      "bytes": 10095636
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-054.hi.720p.mp4",
+      "bytes": 4808846
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-054.hi.480p.mp4",
+      "bytes": 2699213
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-054.hi.360p.mp4",
+      "bytes": 1764489
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T06:12:19.131Z",
+  "playlist_dir": "G-catalog-and-locations",
+  "needs_decision": "Fill with AI is only pointed at, never pressed, because it makes an AI call and can replace a list. The dialog is cancelled, so no locality is saved."
+}

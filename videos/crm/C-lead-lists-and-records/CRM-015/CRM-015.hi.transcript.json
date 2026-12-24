@@ -1,0 +1,56 @@
+{
+  "id": "CRM-015",
+  "lang": "hi",
+  "duration": 76.33,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.58,
+      "text": "लिस्ट टूलबार का Recalculate scores इस टाइप की हर लीड को published Lead Quality Score model से दोबारा स्कोर करता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.23,
+      "end": 19.63,
+      "text": "जब स्कोरिंग model या सबूत बदलते हैं, तो लिस्ट का हर स्कोर सही बना रहता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.29,
+      "end": 24.19,
+      "text": "CRM मैनेजर, नया model publish होने के बाद।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 24.85,
+      "end": 40.53,
+      "text": "इसे दबाइए और डायलॉग पढ़िए। हर venue lead बैकग्राउंड में दोबारा स्कोर होती है। Instagram, Google Maps और website की जाँच दोबारा नहीं चलती; उनके लिए किसी एक लीड पर Reverify इस्तेमाल कीजिए।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41.18,
+      "end": 55.7,
+      "text": "Recalculate जॉब शुरू कर देता। यह हर असली लीड को दोबारा स्कोर करता, इसलिए यहाँ हम cancel करते हैं। चलती जॉब ऊपर Tasks में दिखती है, और पेज बदलने पर भी उसकी प्रगति बनी रहती है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 56.35,
+      "end": 69.43,
+      "text": "MCP में पहले preview_lead_quality_recalculation दिखाता है कि क्या बदलेगा, बिना सेव किए। फिर recalculate_lead_scores उसे चलाता है; यह लिखता है और कारण माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 71.1,
+      "end": 75.43,
+      "text": "अगले वीडियो में venue lead जोड़ना। धन्यवाद।"
+    }
+  ]
+}

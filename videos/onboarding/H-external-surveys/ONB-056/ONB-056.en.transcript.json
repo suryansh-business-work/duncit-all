@@ -1,0 +1,56 @@
+{
+  "id": "ONB-056",
+  "lang": "en",
+  "duration": 73.58,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.6,
+      "text": "External Surveys lists the public surveys answered on duncit.com, anonymously or with a confirmed email."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.25,
+      "end": 20.68,
+      "text": "Public surveys collect leads and feedback, so each one must be published or closed on purpose."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.34,
+      "end": 23.6,
+      "text": "Onboarding and marketing staff."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 24.25,
+      "end": 48.12,
+      "text": "The table shows the title, who it is for, how it is taken, anonymous or signed in, the status Draft, Published or Closed, the views, the number of questions and when it was updated. The For column names the audience: Venues, Hosts, E-commerce brands, Club admins, Freelancers, Creators, Communities, Members or Everyone."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.78,
+      "end": 53.55,
+      "text": "Each row has an actions menu, and New survey starts a fresh one."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 54.21,
+      "end": 67.31,
+      "text": "Ask for the published external surveys with views and completions. The assistant reads them with onboarding external surveys table and onboarding external survey. Both only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 68.98,
+      "end": 70.55,
+      "text": "Thanks for watching."
+    }
+  ]
+}

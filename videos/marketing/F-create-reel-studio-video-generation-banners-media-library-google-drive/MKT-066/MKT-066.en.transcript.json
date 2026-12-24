@@ -1,0 +1,63 @@
+{
+  "id": "MKT-066",
+  "lang": "en",
+  "duration": 93.73,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.93,
+      "text": "Video Generation plans a marketing video and renders its clips on your own graphics card, through ComfyUI."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.59,
+      "end": 21.09,
+      "text": "Why? Clips are rendered on the computer you pair, never in the cloud, so there is no cloud video bill."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.75,
+      "end": 26.39,
+      "text": "It is for marketers who have a computer with an NVIDIA graphics card."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.05,
+      "end": 40.84,
+      "text": "The guide has four steps: pair the computer ComfyUI runs on; describe the video and let Deep Think plan the scenes; generate drafts, then final clips of the scenes you like; and edit, export and share."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41.5,
+      "end": 51.97,
+      "text": "Below is the paired computer. Here it says Generating is locked: the bridge on that computer is not running, so start it again before you generate."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 52.63,
+      "end": 67.11,
+      "text": "New video asks for the idea, the audience, the platform, such as Reels, Shorts or LinkedIn, and the aspect. Your videos then appear in the table with their scenes and prompt score; none exist yet."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 67.76,
+      "end": 83.49,
+      "text": "With MCP, ask: can I generate a video now, and if not, why? The assistant reads marketing_video_gen_setup and the projects list. Creating a video is a write, and deleting one asks you to confirm."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 85.16,
+      "end": 92.83,
+      "text": "Next, Set up your computer: ComfyUI, Node 22, pairing code. Thanks for watching."
+    }
+  ]
+}

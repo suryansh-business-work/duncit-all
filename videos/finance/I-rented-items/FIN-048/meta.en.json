@@ -1,0 +1,160 @@
+{
+  "id": "FIN-048",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "I",
+    "name": "Rented items"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "Rented Items lists every item guests rented for a pod: what was paid, how the rental closed, what the guest is owed and what the venue earns. This video explains the columns and the detail drawer with its sections: rental, who rented it, the pod, where to return it, money, refund, payment and activity.",
+  "covers": [
+    {
+      "topic": "Every rented item on the platform",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why finance follows rentals",
+      "start": 17.4,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "The finance team",
+      "start": 30.8,
+      "time": "0:30",
+      "seg": "s03"
+    },
+    {
+      "topic": "Columns and the detail drawer",
+      "start": 36.8,
+      "time": "0:36",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: venues_rental_bookings_table",
+      "start": 92.3,
+      "time": "1:32",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 114.6,
+  "title": "Rentals board and booking detail drawer",
+  "description": "Rented Items lists every item guests rented for a pod: what was paid, how the rental closed, what the guest is owed and what the venue earns. This video explains the columns and the detail drawer with its sections: rental, who rented it, the pod, where to return it, money, refund, payment and activity.",
+  "labels": [
+    "Finance",
+    "rentals",
+    "rented items",
+    "booking detail",
+    "refund status",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 17.13,
+      "time": "0:17",
+      "title": "Why it exists"
+    },
+    {
+      "start": 30.48,
+      "time": "0:30",
+      "title": "Who uses it"
+    },
+    {
+      "start": 36.5,
+      "time": "0:36",
+      "title": "What you can do"
+    },
+    {
+      "start": 92.01,
+      "time": "1:32",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 107.2,
+      "time": "1:47",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "venues_rental_bookings_table",
+      "mode": "R"
+    },
+    {
+      "name": "venues_rental_booking_detail",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show rental bookings with an outstanding refund.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-048.en.1080p.mp4",
+    "FIN-048.en.720p.mp4",
+    "FIN-048.en.480p.mp4",
+    "FIN-048.en.360p.mp4",
+    "FIN-048.en.srt",
+    "FIN-048.en.vtt",
+    "FIN-048.en.transcript.txt",
+    "FIN-048.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-048.en.1080p.mp4",
+      "bytes": 11740912
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-048.en.720p.mp4",
+      "bytes": 5855556
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-048.en.480p.mp4",
+      "bytes": 3410879
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-048.en.360p.mp4",
+      "bytes": 2245630
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T20:45:24.477Z",
+  "playlist_dir": "I-rented-items"
+}

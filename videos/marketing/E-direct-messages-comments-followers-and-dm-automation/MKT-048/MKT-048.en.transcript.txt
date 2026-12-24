@@ -1,0 +1,21 @@
+The Comments queue: tabs, cards and table
+MKT-048 · EN
+
+[0:05] What it is
+Comments is one queue for every comment and Threads reply from every connected account, with the direct messages listed beside them.
+
+[0:14] Why it exists
+Why? So no comment is missed: each one is read, handed to someone, answered and closed.
+
+[0:22] Who uses it
+The community team works it every day.
+
+[0:26] What you can do
+Tabs split All, Comments and Threads replies. The cards count open items, those the AI flagged, those nobody owns, and yours, and each card filters the table.
+The table shows the kind, comment or DM, the message, the AI's sentiment, any AI action, the network, the account, the status, the assignee and the last activity. Show open only hides closed items.
+
+[0:55] Do it with MCP
+With MCP, ask: show open negative comments nobody owns. The assistant reads marketing_social_inbox_summary, marketing_social_inbox_table and marketing_social_inbox_items_table, and marketing_social_inbox_comment for one. All only read.
+
+[1:17] Outro
+Next, One comment: assign, AI draft, reply, mark done or delete. Thanks for watching.

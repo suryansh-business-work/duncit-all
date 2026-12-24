@@ -1,0 +1,169 @@
+{
+  "id": "ADM-043",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "रोल्स और एक्सेस"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "उन staff का inbox जो दूसरा console खोलने की request करते हैं। आप Pending, Approved, Denied और All views और table columns देखेंगे। Approve और Deny समझाए जाते हैं, दबाए कभी नहीं।",
+  "covers": [
+    {
+      "topic": "Portal access requests",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: a person decides",
+      "start": 13.3,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s03"
+    },
+    {
+      "topic": "Pending, Approved, Denied and All",
+      "start": 23.6,
+      "time": "0:23",
+      "seg": "s04"
+    },
+    {
+      "topic": "Approve and Deny",
+      "start": 38.7,
+      "time": "0:38",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: users_approval_requests_table, users_approve_request, users_deny_request",
+      "start": 54.9,
+      "time": "0:54",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 81.37,
+  "title": "Portal Access: Jump-to-portal रिक्वेस्ट Approve या Deny करें",
+  "description": "उन staff का inbox जो दूसरा console खोलने की request करते हैं। आप Pending, Approved, Denied और All views और table columns देखेंगे। Approve और Deny समझाए जाते हैं, दबाए कभी नहीं।",
+  "labels": [
+    "Admin",
+    "portal access",
+    "approvals",
+    "jump to portal"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 12.98,
+      "time": "0:12",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 19.92,
+      "time": "0:19",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 23.34,
+      "time": "0:23",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 54.63,
+      "time": "0:54",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 76.47,
+      "time": "1:16",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "users_approval_requests_table",
+      "mode": "R"
+    },
+    {
+      "name": "users_approve_request",
+      "mode": "W"
+    },
+    {
+      "name": "users_deny_request",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show pending portal access requests and tell me who asked for what.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ADM-043.hi.1080p.mp4",
+    "ADM-043.hi.720p.mp4",
+    "ADM-043.hi.480p.mp4",
+    "ADM-043.hi.360p.mp4",
+    "ADM-043.hi.srt",
+    "ADM-043.hi.vtt",
+    "ADM-043.hi.transcript.txt",
+    "ADM-043.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-043.hi.1080p.mp4",
+      "bytes": 8507962
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-043.hi.720p.mp4",
+      "bytes": 4134242
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-043.hi.480p.mp4",
+      "bytes": 2444287
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-043.hi.360p.mp4",
+      "bytes": 1602912
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T04:41:05.341Z",
+  "playlist_dir": "E-roles-and-access",
+  "needs_decision": "There are no portal access requests on production right now, so every view shows its empty state. Approve gives a real role and sends an email, so it is explained only. Owner decision: if you want to film a real approve, create a test request first."
+}

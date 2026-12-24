@@ -1,0 +1,21 @@
+यूज़र बनाएँ: रोल, पासवर्ड और वेलकम मैसेज
+ADM-020 · HI
+
+[0:05] यह क्या है
+Create User एक form है जो किसी के लिए हाथ से अकाउंट खोलता है। यह All Users के ऊपर दाईं तरफ़ है।
+
+[0:14] यह क्यों है
+क्यों? Staff, partners और test accounts को कभी-कभी app signup के बिना अकाउंट चाहिए होता है।
+
+[0:22] कौन इस्तेमाल करता है
+Super Admins, City Admins और Zonal Admins इसे इस्तेमाल करते हैं। City और Zonal Admins सिर्फ़ User role दे सकते हैं।
+
+[0:32] आप क्या कर सकते हैं
+First name, last name और ईमेल भरिए। ईमेल पर welcome message जाता है, इसलिए असली inbox इस्तेमाल कीजिए। Address सही न हो तो form तुरंत बता देता है।
+Phone code और number, और जन्म तारीख़ भरिए। Temporary password आपके लिए भरा हुआ है, कम से कम आठ अक्षरों का, और आप नया generate कर सकते हैं। फिर कम से कम एक role चुनिए, और city और zone तय कीजिए।
+
+[1:02] MCP से कैसे करें
+MCP से करें। असिस्टेंट से कहिए कि नाम, ईमेल, phone और role के साथ एक member बनाए। वह पहले roles पढ़ता है, फिर कम पड़ी values आपसे माँगता है, जैसे phone और temporary password। वह उन्हें कभी गढ़ता नहीं। यह write असली welcome message भेजता है, इसलिए हाँ तभी कहिए जब आप सच में यही चाहते हों।
+
+[1:29] समापन
+देखने के लिए धन्यवाद।

@@ -1,0 +1,63 @@
+{
+  "id": "ADM-057",
+  "lang": "en",
+  "duration": 101.38,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.46,
+      "text": "Badges are the rewards members can earn on Duncit. This page is the grid of every badge, with what it asks for."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.11,
+      "end": 19.65,
+      "text": "Why? Rewards keep members coming back to pods."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.31,
+      "end": 22.65,
+      "text": "The engagement team uses it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.31,
+      "end": 40.43,
+      "text": "Each card shows the badge name, the condition and its threshold, and a short description. Legend asks for ten pods attended. Duncit Host Partner is given when a partner role is granted. An inactive badge carries a chip."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41.08,
+      "end": 64.69,
+      "text": "New badge opens a dialog: a title, a description, a square badge image, a condition, a threshold and a sort order. The condition is one of eleven kinds, such as pods attended, pods in one category, or a partner role granted. Active badges are checked automatically. We fill an example and cancel."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 65.35,
+      "end": 76.17,
+      "text": "The pencil icon on a card opens the same dialog to edit it. The bin icon deletes it, and asks you to confirm. We only point at them."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 76.82,
+      "end": 95.11,
+      "text": "Do it with MCP. Ask the assistant to create a badge awarded after joining three pods. It reads engagement badges, then runs engagement create badge with a reason. Update badge works the same way. Delete badge also needs your yes."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 96.78,
+      "end": 98.36,
+      "text": "Thanks for watching."
+    }
+  ]
+}

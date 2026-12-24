@@ -1,0 +1,179 @@
+{
+  "id": "ADM-053",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "Catalog and locations"
+  },
+  "order": 6,
+  "language": "en",
+  "summary": "The list of cities Duncit knows. You see the table with its launch status, the New Location dialog with the Country, State and City pickers, and the Edit dialog (both closed without saving).",
+  "covers": [
+    {
+      "topic": "The cities list",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: where things happen",
+      "start": 13.4,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s03"
+    },
+    {
+      "topic": "Cities and launch status",
+      "start": 22.7,
+      "time": "0:22",
+      "seg": "s04"
+    },
+    {
+      "topic": "New Location dialog",
+      "start": 38.2,
+      "time": "0:38",
+      "seg": "s05"
+    },
+    {
+      "topic": "Edit a city",
+      "start": 52.2,
+      "time": "0:52",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: platform_locations_table, platform_create_location, platform_update_location, platform_delete_location",
+      "start": 63.1,
+      "time": "1:03",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 84.37,
+  "title": "Locations: add and edit a city",
+  "description": "The list of cities Duncit knows. You see the table with its launch status, the New Location dialog with the Country, State and City pickers, and the Edit dialog (both closed without saving).",
+  "labels": [
+    "Admin",
+    "locations",
+    "cities",
+    "catalog"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.07,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 19.12,
+      "time": "0:19",
+      "title": "Who uses it"
+    },
+    {
+      "start": 22.4,
+      "time": "0:22",
+      "title": "What you can do"
+    },
+    {
+      "start": 62.81,
+      "time": "1:02",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 79.48,
+      "time": "1:19",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "platform_locations_table",
+      "mode": "R"
+    },
+    {
+      "name": "platform_create_location",
+      "mode": "W"
+    },
+    {
+      "name": "platform_update_location",
+      "mode": "W"
+    },
+    {
+      "name": "platform_delete_location",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show all cities that are not launched yet.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ADM-053.en.1080p.mp4",
+    "ADM-053.en.720p.mp4",
+    "ADM-053.en.480p.mp4",
+    "ADM-053.en.360p.mp4",
+    "ADM-053.en.srt",
+    "ADM-053.en.vtt",
+    "ADM-053.en.transcript.txt",
+    "ADM-053.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-053.en.1080p.mp4",
+      "bytes": 11550769
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-053.en.720p.mp4",
+      "bytes": 5433468
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-053.en.480p.mp4",
+      "bytes": 3010468
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-053.en.360p.mp4",
+      "bytes": 1964777
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T06:09:04.109Z",
+  "playlist_dir": "G-catalog-and-locations",
+  "needs_decision": "Read only: New Location and Edit Location are opened and cancelled. Nothing is created, changed or deleted, because pods, partners and launches depend on these cities."
+}

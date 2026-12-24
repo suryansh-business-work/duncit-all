@@ -1,0 +1,171 @@
+{
+  "id": "FIN-055",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "K",
+    "name": "खर्चे"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "कोई भी expense खोलिए तो दो और बातें दिखती हैं: compensation, जो अपनी जेब से देने वाले व्यक्ति को पैसा लौटाता है, और vendor refunds, जो वेंडर से लौटे पैसे को दर्ज करते हैं। इस वीडियो में compensation ब्लॉक, उसका स्टेटस कैसे निकलता है, और Refunds व timeline पैनल समझाया गया है। कुछ बदला नहीं गया।",
+  "covers": [
+    {
+      "topic": "भुगतानकर्ता को लौटाएँ, vendor refunds दर्ज करें",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्या बकाया है, क्या लौटा",
+      "start": 19.6,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance टीम",
+      "start": 30.9,
+      "time": "0:30",
+      "seg": "s03"
+    },
+    {
+      "topic": "Compensation ब्लॉक और timeline",
+      "start": 38,
+      "time": "0:37",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_update_expense",
+      "start": 90.9,
+      "time": "1:30",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 124.4,
+  "title": "Duncit Expenses: compensation, vendor refunds और timeline",
+  "description": "कोई भी expense खोलिए तो दो और बातें दिखती हैं: compensation, जो अपनी जेब से देने वाले व्यक्ति को पैसा लौटाता है, और vendor refunds, जो वेंडर से लौटे पैसे को दर्ज करते हैं। इस वीडियो में compensation ब्लॉक, उसका स्टेटस कैसे निकलता है, और Refunds व timeline पैनल समझाया गया है। कुछ बदला नहीं गया।",
+  "labels": [
+    "Finance",
+    "expenses",
+    "compensation",
+    "vendor refund",
+    "timeline",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 19.35,
+      "time": "0:19",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 30.55,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 37.66,
+      "time": "0:37",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 90.6,
+      "time": "1:30",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 118,
+      "time": "1:57",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_update_expense",
+      "mode": "W"
+    },
+    {
+      "name": "finance_add_expense_refund",
+      "mode": "W"
+    },
+    {
+      "name": "finance_remove_expense_refund",
+      "mode": "W"
+    },
+    {
+      "name": "finance_delete_expense",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Mark expense <id> as fully compensated on today’s date by bank transfer reference <ref>.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-055.hi.1080p.mp4",
+    "FIN-055.hi.720p.mp4",
+    "FIN-055.hi.480p.mp4",
+    "FIN-055.hi.360p.mp4",
+    "FIN-055.hi.srt",
+    "FIN-055.hi.vtt",
+    "FIN-055.hi.transcript.txt",
+    "FIN-055.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-055.hi.1080p.mp4",
+      "bytes": 14589986
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-055.hi.720p.mp4",
+      "bytes": 7160483
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-055.hi.480p.mp4",
+      "bytes": 4086145
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-055.hi.360p.mp4",
+      "bytes": 2674937
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s04#3: anchor \"स्टेटस नहीं\" not found in the hi narration",
+      "s04#8: anchor \"refund दर्ज\" not found in the hi narration"
+    ]
+  },
+  "notes": [],
+  "needs_decision": "The expense shown was only read; Save, Add refund and delete were not pressed. The screen has Cancel and Save and an Add refund button on the expense drawer. A delete action did not appear in the drawer, so deleting is described only through the MCP tool, which needs your yes. Record on staging if a saved change or a delete must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T22:03:58.480Z",
+  "playlist_dir": "K-expenses"
+}

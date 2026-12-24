@@ -1,0 +1,49 @@
+{
+  "id": "FIN-053",
+  "lang": "en",
+  "duration": 104.96,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.34,
+      "text": "This is the Expense Dashboard. It sums up all company expenses, and shows what has come back to the people who paid."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.01,
+      "end": 24.55,
+      "text": "Why does it exist? You see how much is spent, how much is still owed to the people who paid out of pocket, and where it goes by category."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.21,
+      "end": 30.87,
+      "text": "The finance team uses it. Managers and analysts can both read it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 31.52,
+      "end": 77.89,
+      "text": "At the top are the filters: From and To dates, Category, Expense Related From and Related entity, Compensation status and method, and Paid by. Clear filters resets all of them, and every tile and every breakdown follows the same filter. Total expenses shows the amount and the count. Total compensation is what was paid back. Pending compensation is what is not yet paid back and not rejected. This month sits next to last month. Then the four states: pending, partially compensated, fully compensated and rejected. Below, the breakdowns by category, by related entity type and by compensation method."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 78.55,
+      "end": 95.71,
+      "text": "The MCP way: ask Claude to summarise this month’s expenses by category and how much compensation is still owed. It uses finance_expense_dashboard and finance_expense_summary, both read only, with the same filters as the screen."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 97.38,
+      "end": 104.06,
+      "text": "Next, Duncit Expenses: the list and adding an expense. Thanks for watching."
+    }
+  ]
+}

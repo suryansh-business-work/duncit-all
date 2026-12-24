@@ -1,0 +1,177 @@
+1
+00:00:05,855 --> 00:00:10,485
+Before any CRM tool runs,
+the call passes the same checks:
+
+2
+00:00:10,505 --> 00:00:15,622
+your own permissions, a reason in one
+sentence, your yes for risky actions,
+
+3
+00:00:15,642 --> 00:00:18,493
+and the same field rules as the portal
+form.
+
+4
+00:00:19,289 --> 00:00:20,189
+Why?
+
+5
+00:00:20,664 --> 00:00:25,894
+An assistant must never invent a lead,
+skip a form rule, or delete something
+
+6
+00:00:25,914 --> 00:00:27,277
+without your yes.
+
+7
+00:00:28,079 --> 00:00:29,554
+Who does this cover?
+
+8
+00:00:30,217 --> 00:00:33,654
+Every CRM user who connects an AI app.
+
+9
+00:00:34,304 --> 00:00:39,292
+Activity shows you your own calls;
+MCP managers see everyone.
+
+10
+00:00:40,092 --> 00:00:41,192
+Open a tool.
+
+11
+00:00:41,855 --> 00:00:47,259
+mcp_reason says why the call is made,
+is required for every change and is saved
+
+12
+00:00:47,280 --> 00:00:48,192
+with the call.
+
+13
+00:00:48,855 --> 00:00:51,329
+mcp_guard is the injection guard.
+
+14
+00:00:52,005 --> 00:00:56,617
+mcp_confirm must be true on a delete,
+and only after you agree.
+
+15
+00:00:57,411 --> 00:00:59,599
+Activity lists every call.
+
+16
+00:01:00,261 --> 00:01:06,254
+Search crm_delete: each delete carries its
+reason, written after the user said yes,
+
+17
+00:01:06,274 --> 00:01:10,911
+such as user approved, host duplicate of
+an existing venue lead.
+
+18
+00:01:11,712 --> 00:01:16,600
+Now search crm and filter Outcome to
+Invalid, Denied and Blocked.
+
+19
+00:01:17,262 --> 00:01:19,987
+Invalid means wrong or missing fields.
+
+20
+00:01:20,662 --> 00:01:24,987
+Denied means your role or a read-only
+connection does not allow it.
+
+21
+00:01:25,575 --> 00:01:29,012
+Blocked means the guard found injected
+instructions.
+
+22
+00:01:40,353 --> 00:01:42,041
+Open a refused call.
+
+23
+00:01:42,703 --> 00:01:47,508
+It says nothing was saved,
+and exactly why: this venue needed one way
+
+24
+00:01:47,528 --> 00:01:52,241
+to verify it, such as Instagram,
+website, phone or email.
+
+25
+00:01:52,903 --> 00:01:55,916
+The assistant must ask you,
+never guess.
+
+26
+00:02:28,857 --> 00:02:31,807
+Settings belongs to MCP managers.
+
+27
+00:02:32,470 --> 00:02:37,312
+Allow write tools is the kill switch:
+off stops every change for everyone at
+
+28
+00:02:37,332 --> 00:02:39,770
+once, while reading keeps working.
+
+29
+00:02:40,432 --> 00:02:42,457
+The default guard is Block.
+
+30
+00:02:43,132 --> 00:02:48,562
+We only look here, and a pace limit set by
+the tech team slows any app that calls too
+
+31
+00:02:48,582 --> 00:02:49,482
+fast.
+
+32
+00:02:50,154 --> 00:02:56,109
+From your assistant, mcp_my_usage sums up
+your own calls, errors and blocked calls,
+
+33
+00:02:56,129 --> 00:03:00,291
+and mcp_describe_tool says whether a tool
+needs your yes.
+
+34
+00:03:00,954 --> 00:03:05,647
+Ask: show what I changed through MCP
+today, and which of those needed
+
+35
+00:03:05,667 --> 00:03:06,704
+confirmation.
+
+36
+00:03:07,367 --> 00:03:10,404
+For the call-by-call list,
+open Activity.
+
+37
+00:03:12,215 --> 00:03:16,433
+Next, flagship prompt one:
+find new leads with AI,
+
+38
+00:03:16,453 --> 00:03:18,415
+review them, then add.
+
+39
+00:03:19,078 --> 00:03:20,515
+Thanks for watching.

@@ -1,0 +1,56 @@
+{
+  "id": "ADM-025",
+  "lang": "en",
+  "duration": 85.81,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 15.87,
+      "text": "Host categories is the list of categories a host is approved for. It is a Super category, a Category, and a Sub category on each row."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.53,
+      "end": 20.73,
+      "text": "Why? It limits which pods a host can create."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.4,
+      "end": 24.48,
+      "text": "Onboarding staff and Super Admins set it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.14,
+      "end": 39.55,
+      "text": "In Manage Roles, the Host role switch is the key. When Host is on, the category editor appears at the bottom of the dialog. Each row is a path from Super category to Category to Sub category."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 44.29,
+      "end": 58.62,
+      "text": "Add a row for each category the host may use, and press Save. If the person has no host profile yet, an info note says so. We close the dialog with Cancel, so no category changes."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 59.27,
+      "end": 79.55,
+      "text": "Do it with MCP. Ask which categories a host is approved for, then to add one. The assistant reads the current rows with hosts host by user. The write, hosts admin set host categories, replaces the whole list, so it must send the old rows back together with the new one."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 81.21,
+      "end": 82.79,
+      "text": "Thanks for watching."
+    }
+  ]
+}

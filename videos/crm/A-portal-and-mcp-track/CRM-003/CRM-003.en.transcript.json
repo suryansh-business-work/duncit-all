@@ -1,0 +1,77 @@
+{
+  "id": "CRM-003",
+  "lang": "en",
+  "duration": 150.91,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 19.6,
+      "text": "The CRM connector is a private address on the Duncit MCP console. Add it to an AI assistant, such as Claude or ChatGPT, and the assistant can use CRM tools as you."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 20.38,
+      "end": 33.68,
+      "text": "Why does it exist? You ask in plain words instead of clicking through five pages. Every tool runs with your own permissions, history and notifications, exactly like the portal."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 34.33,
+      "end": 47.01,
+      "text": "Who uses it? CRM staff who hold the MCP user role; a super admin passes too. When you approve the app, you choose read only, or read and write."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 47.67,
+      "end": 59.72,
+      "text": "The gateway address at the top reaches every console you have. The CRM address gives the app only the CRM tools. Press copy on the CRM row."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 60.38,
+      "end": 82.54,
+      "text": "Set up your AI app lists the steps. In Claude, open Settings, then Connectors, add a custom connector named Duncit and paste the address. Choose Connect, sign in with your normal Duncit login and approve. In ChatGPT, turn on Developer mode if needed, create a connector and choose OAuth."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 83.2,
+      "end": 95.14,
+      "text": "Once approved, the app shows under Connections: who approved it, read only or read and write, and when it was last used. You can end a connection here at any time."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 95.81,
+      "end": 111.87,
+      "text": "The Tools page shows what each connector offers. Pick CRM and search venue lead. Read tools only look. Write tools change data. Destructive ones delete, and they need your OK first."
+    },
+    {
+      "id": "s08",
+      "chapter": "do",
+      "start": 113.05,
+      "end": 124.63,
+      "text": "Open a tool to read what it does, whether it needs your OK, and every field it takes, including the reason it must carry. Your assistant reads the same page."
+    },
+    {
+      "id": "s09",
+      "chapter": "mcp",
+      "start": 125.28,
+      "end": 139.56,
+      "text": "From your assistant, four read-only tools do the same: who am I, list tools, search tools, and describe one tool. Ask: list the CRM tools I can use and tell me which ones change data."
+    },
+    {
+      "id": "s10",
+      "chapter": "outro",
+      "start": 141.23,
+      "end": 150.01,
+      "text": "Next, CRM MCP safety: permissions, the reason, confirmation and limits. Thanks for watching."
+    }
+  ]
+}

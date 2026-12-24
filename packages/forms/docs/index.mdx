@@ -1830,7 +1830,12 @@ the consent box, which must be ticked; `toNotetakerScheduleInput(values, source,
 `NotetakerScheduleInput`. **Notes**: the summary and every list (`NOTETAKER_NOTE_LISTS`) plus the action
 items, each line within its limit; `toNotetakerNotesInput` trims and drops empty lines. **Settings**: every
 limit inside the server's own bounds (`NOTETAKER_SETTINGS_BOUNDS`), a bot name per console and the consent
-line; `toNotetakerSettingsValues` opens a stored record in the form.
+line; `toNotetakerSettingsValues` opens a stored record in the form. Each console also has a spoken language (13 codes,
+`NOTETAKER_LANGUAGES`, or the engine's), a notes language (`NOTETAKER_NOTES_LANGUAGES`), its own chat line, the sections of
+the minutes of meeting (`NOTETAKER_MOM_SECTIONS`, at least one) and up to 20 send rules (`makeNotetakerDeliveryRuleSchema`):
+channel (email, Slack, WhatsApp), what to send, recipients (one per line; each judged by `EMAIL`, `SLACK_CHANNEL` or
+`WHATSAPP_NUMBER` from `@duncit/regex`, no repeats, at most 20), when (now, after a wait of 1 minute to 7 days, or at HH:mm),
+and for WhatsApp the approved template made in the Communications portal. `blankDeliveryRule` is a new rule (off, to nobody).
 
 ### A website banner — `makeWebsiteBannerSchema`
 

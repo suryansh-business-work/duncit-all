@@ -1,0 +1,169 @@
+{
+  "id": "MKT-069",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  "order": 13,
+  "language": "en",
+  "summary": "Video Generation › Deep Think: the AI plans a video before any clip is rendered: strategy and score, scenes, caption, call to action and pacing, and you can edit the scenes. Explained over the guide, because no video project exists on production yet.",
+  "covers": [
+    {
+      "topic": "What Deep Think is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why it matters",
+      "start": 14.6,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 21.9,
+      "time": "0:21",
+      "seg": "s03"
+    },
+    {
+      "topic": "What you can do",
+      "start": 24.6,
+      "time": "0:24",
+      "seg": "s04"
+    },
+    {
+      "topic": "On this account",
+      "start": 37.3,
+      "time": "0:37",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: marketing_plan_video_gen",
+      "start": 46.6,
+      "time": "0:46",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 74.37,
+  "title": "Deep Think: strategy, scenes, caption, CTA",
+  "description": "Video Generation › Deep Think: the AI plans a video before any clip is rendered: strategy and score, scenes, caption, call to action and pacing, and you can edit the scenes. Explained over the guide, because no video project exists on production yet.",
+  "labels": [
+    "Marketing",
+    "deep think",
+    "video plan",
+    "scenes",
+    "caption"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 14.34,
+      "time": "0:14",
+      "title": "Why it exists"
+    },
+    {
+      "start": 21.64,
+      "time": "0:21",
+      "title": "Who uses it"
+    },
+    {
+      "start": 24.3,
+      "time": "0:24",
+      "title": "What you can do"
+    },
+    {
+      "start": 46.32,
+      "time": "0:46",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 66.45,
+      "time": "1:06",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_plan_video_gen",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_video_gen_project",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_save_video_gen_scenes",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Plan the Diwali teaser video with Deep Think.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-069.en.1080p.mp4",
+    "MKT-069.en.720p.mp4",
+    "MKT-069.en.480p.mp4",
+    "MKT-069.en.360p.mp4",
+    "MKT-069.en.srt",
+    "MKT-069.en.vtt",
+    "MKT-069.en.transcript.txt",
+    "MKT-069.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-069.en.1080p.mp4",
+      "bytes": 12964184
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-069.en.720p.mp4",
+      "bytes": 5789064
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-069.en.480p.mp4",
+      "bytes": 3068286
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-069.en.360p.mp4",
+      "bytes": 1908641
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "There is no Video Generation project on production and the paired computer's bridge is offline, so this step cannot be shown without creating a project and running AI and GPU work (both writes). The video explains it over the Video Generation page and its guide. Record with a prepared test project on a paired computer.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T04:42:23.414Z",
+  "playlist_dir": "F-create-reel-studio-video-generation-banners-media-library-google-drive"
+}

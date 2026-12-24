@@ -52,11 +52,13 @@ describe('NotetakerTechPage', () => {
     expect(screen.getAllByTestId('loader')).toHaveLength(2);
   });
 
-  it('opens the settings as stored and says when they were last saved', () => {
+  it('opens the settings as stored and says when they were last saved', async () => {
+    const user = userEvent.setup();
     showTech();
     expect(screen.getByText(en('notetaker.tech.settings.updatedAt', { vars: { time: formatDateTime('2026-12-20T08:00:00.000Z') } }))).toBeInTheDocument();
     expect(screen.getByRole('spinbutton', { name: new RegExp(en('notetaker.tech.settings.max_concurrent')) })).toHaveValue(2);
-    expect(within(screen.getByTestId('notetaker-source-ONBOARDING')).getByRole('switch')).not.toBeChecked();
+    await user.click(screen.getByRole('tab', { name: en('notetaker.console.title.ONBOARDING') }));
+    expect(within(screen.getByTestId('notetaker-source-ONBOARDING')).getAllByRole('switch')[0]).not.toBeChecked();
   });
 
   it('leaves out the stamp for settings never saved', () => {

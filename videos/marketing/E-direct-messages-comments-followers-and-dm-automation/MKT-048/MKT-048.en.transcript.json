@@ -1,0 +1,56 @@
+{
+  "id": "MKT-048",
+  "lang": "en",
+  "duration": 86.73,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.13,
+      "text": "Comments is one queue for every comment and Threads reply from every connected account, with the direct messages listed beside them."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.79,
+      "end": 22.17,
+      "text": "Why? So no comment is missed: each one is read, handed to someone, answered and closed."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.83,
+      "end": 25.73,
+      "text": "The community team works it every day."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.39,
+      "end": 38.78,
+      "text": "Tabs split All, Comments and Threads replies. The cards count open items, those the AI flagged, those nobody owns, and yours, and each card filters the table."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 39.44,
+      "end": 55.32,
+      "text": "The table shows the kind, comment or DM, the message, the AI's sentiment, any AI action, the network, the account, the status, the assignee and the last activity. Show open only hides closed items."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 55.97,
+      "end": 75.65,
+      "text": "With MCP, ask: show open negative comments nobody owns. The assistant reads marketing_social_inbox_summary, marketing_social_inbox_table and marketing_social_inbox_items_table, and marketing_social_inbox_comment for one. All only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 77.32,
+      "end": 85.84,
+      "text": "Next, One comment: assign, AI draft, reply, mark done or delete. Thanks for watching."
+    }
+  ]
+}

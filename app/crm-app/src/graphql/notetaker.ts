@@ -138,3 +138,24 @@ export const CrmAppNotetakerSyncCalendarDocument = gql(`
     syncNotetakerCalendar(source: $source)
   }
 `);
+
+/** What the CRM console's send rules sent (or will send) to others for one meeting. */
+export const CrmAppNotetakerDeliveriesDocument = gql(`
+  query CrmAppNotetakerDeliveries($meeting_id: ID!) {
+    notetakerDeliveries(meeting_id: $meeting_id) {
+      id rule_id rule_label channel content target run_at status attempts error sent_at
+    }
+  }
+`);
+
+export const CrmAppNotetakerDeliveryRetryDocument = gql(`
+  mutation CrmAppNotetakerDeliveryRetry($id: ID!) {
+    retryNotetakerDelivery(id: $id) { id status attempts error run_at }
+  }
+`);
+
+export const CrmAppNotetakerDeliveryCancelDocument = gql(`
+  mutation CrmAppNotetakerDeliveryCancel($id: ID!) {
+    cancelNotetakerDelivery(id: $id) { id status attempts error run_at }
+  }
+`);

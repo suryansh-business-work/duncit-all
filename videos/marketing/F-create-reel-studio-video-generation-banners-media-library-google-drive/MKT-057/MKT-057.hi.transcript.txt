@@ -1,0 +1,22 @@
+Reel Studio: reels list और नया reel
+MKT-057 · HI
+
+[0:05] यह क्या है
+Reel Studio में आप portal के अंदर छोटे vertical videos बनाते हैं: footage चुनिए, editor को बताइए क्या काटना है, और reel को live बदलते देखिए।
+
+[0:16] यह क्यों है
+क्यों? आपकी footage, brand assets और posting सब एक जगह हैं, इसलिए reel बिना किसी दूसरे app के idea से post तक जाता है।
+
+[0:27] कौन इस्तेमाल करता है
+Content team यहाँ काम करती है।
+
+[0:30] आप क्या कर सकते हैं
+Guide में तीन steps हैं: reel शुरू करें और footage Google Drive पर हो तो folder link paste करें; AI से बनाइए, stock या अपनी files जोड़िए और timeline पर काटिए; फिर validate, export और post।
+Table में हर reel है, सबसे नया edit पहले: cover, length, last network check, जैसे Checks pass या Needs attention, और उसकी posts और views।
+New reel एक नाम और, चाहें तो, Google Drive folder link माँगता है। Pencil reel को studio में खोलता है, और bin पहले पूछकर उसे delete करता है।
+
+[1:08] MCP से कैसे करें
+MCP से कहिए: Diwali Teaser नाम का reel project बनाओ। marketing_create_reel_project उसे बनाता है; marketing_reel_projects आपके reels list करता है, और delete करने पर confirm माँगा जाता है।
+
+[1:24] समापन
+अगले वीडियो में Reel Studio Chat: AI editor को reel बताएँ। धन्यवाद।

@@ -1,0 +1,17 @@
+The sources panel: Drive, Library, Stock, Pixabay, Music, Upload, Voice
+
+Reel Studio › the sources panel: footage already in the reel, and tabs to add more from the reel's Google Drive folder, the Media Library, Stock, Pixabay, Jamendo music, your own upload or a generated voice.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:09 Why it exists
+0:15 Who uses it
+0:18 What you can do
+0:58 Do it with MCP
+1:15 Outro
+
+MCP tools: marketing_reel_media_search (read-only), marketing_reel_drive_status (read-only), marketing_add_reel_drive_assets (writes), marketing_remove_reel_asset (writes)
+Sample prompt: "Find stock clips of friends at a cafe for this reel."
+
+#Duncit #Marketing #reelstudio #sources #drive #music

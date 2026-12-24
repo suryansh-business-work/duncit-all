@@ -1,0 +1,17 @@
+Sources panel: Drive, Library, Stock, Pixabay, Music, Upload, Voice
+
+Reel Studio › sources panel: reel में पहले से मौजूद footage, और reel के Google Drive folder, Media Library, Stock, Pixabay, Jamendo music, अपने upload या generated voice से और जोड़ने के tabs।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:10 यह क्यों है
+0:16 कौन इस्तेमाल करता है
+0:20 आप क्या कर सकते हैं
+0:59 MCP से कैसे करें
+1:16 समापन
+
+MCP tools: marketing_reel_media_search (सिर्फ़ पढ़ना), marketing_reel_drive_status (सिर्फ़ पढ़ना), marketing_add_reel_drive_assets (बदलाव), marketing_remove_reel_asset (बदलाव)
+सैंपल प्रॉम्प्ट: "Find stock clips of friends at a cafe for this reel."
+
+#Duncit #Marketing #reelstudio #sources #drive #music

@@ -1,0 +1,181 @@
+{
+  "id": "MKT-070",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "क्रिएट: Reel Studio, वीडियो जनरेशन, बैनर, मीडिया लाइब्रेरी, Google Drive"
+  },
+  "order": 14,
+  "language": "hi",
+  "summary": "Video Generation › Clips: Draft या Final quality और model, सारे scenes या एक generate करें, live progress और queue position, use this clip, download, cancel और retry। Guide और computer card पर समझाया गया है, क्योंकि production पर अभी कोई video project नहीं है।",
+  "covers": [
+    {
+      "topic": "Clips क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों ज़रूरी है",
+      "start": 10.9,
+      "time": "0:10",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन इस्तेमाल करता है",
+      "start": 20.5,
+      "time": "0:20",
+      "seg": "s03"
+    },
+    {
+      "topic": "आप क्या कर सकते हैं",
+      "start": 23.5,
+      "time": "0:23",
+      "seg": "s04"
+    },
+    {
+      "topic": "इस account पर",
+      "start": 39.9,
+      "time": "0:39",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: marketing_video_gen_estimate",
+      "start": 49.9,
+      "time": "0:49",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 75.3,
+  "title": "Clips: draft vs final, queue, take चुनें",
+  "description": "Video Generation › Clips: Draft या Final quality और model, सारे scenes या एक generate करें, live progress और queue position, use this clip, download, cancel और retry। Guide और computer card पर समझाया गया है, क्योंकि production पर अभी कोई video project नहीं है।",
+  "labels": [
+    "Marketing",
+    "clips",
+    "draft",
+    "final",
+    "queue"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 10.61,
+      "time": "0:10",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 20.23,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 23.17,
+      "time": "0:23",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 49.65,
+      "time": "0:49",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 67.66,
+      "time": "1:07",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_video_gen_estimate",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_generate_video_gen_clips",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_video_gen_jobs",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_cancel_video_gen_job",
+      "mode": "D"
+    },
+    {
+      "name": "marketing_retry_video_gen_job",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_pick_video_gen_take",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "How long will the draft clips take? Then generate them.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-070.hi.1080p.mp4",
+    "MKT-070.hi.720p.mp4",
+    "MKT-070.hi.480p.mp4",
+    "MKT-070.hi.360p.mp4",
+    "MKT-070.hi.srt",
+    "MKT-070.hi.vtt",
+    "MKT-070.hi.transcript.txt",
+    "MKT-070.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-070.hi.1080p.mp4",
+      "bytes": 13267161
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-070.hi.720p.mp4",
+      "bytes": 5917936
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-070.hi.480p.mp4",
+      "bytes": 3135172
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-070.hi.360p.mp4",
+      "bytes": 1954772
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "There is no Video Generation project on production and the paired computer's bridge is offline, so this step cannot be shown without creating a project and running AI and GPU work (both writes). The video explains it over the Video Generation page and its guide. Record with a prepared test project on a paired computer.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T04:49:36.946Z",
+  "playlist_dir": "F-create-reel-studio-video-generation-banners-media-library-google-drive"
+}

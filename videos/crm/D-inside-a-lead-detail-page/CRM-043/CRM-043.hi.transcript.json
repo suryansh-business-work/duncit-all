@@ -1,0 +1,56 @@
+{
+  "id": "CRM-043",
+  "lang": "hi",
+  "duration": 68.78,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.42,
+      "text": "Linked hosts venue से जुड़ी host लीड दिखाता है। Custom fields वे अतिरिक्त फ़ील्ड दिखाता है जो आपके admin ने Settings, Dynamic Fields में बनाए।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.08,
+      "end": 25.05,
+      "text": "आप venue को वहाँ चलाने वाले hosts से जोड़ते हैं, और वह अतिरिक्त डेटा पढ़ते हैं जो आपकी टीम ने रखना चुना।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.71,
+      "end": 29.79,
+      "text": "ऑनबोर्डिंग के लोग जो venue और host के संबंध जाँचते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.44,
+      "end": 39.71,
+      "text": "Linked hosts खोलिए। Hosts लीड के Edit फ़ॉर्म के Linked Hosts स्टेप से जोड़े जाते हैं। इस venue के अभी कोई नहीं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 40.36,
+      "end": 51.25,
+      "text": "Custom fields खोलिए। हर फ़ील्ड का लेबल और मान है, और डैश का मतलब भरा नहीं है। यहाँ उदाहरण हैं Instagram channel और Reels।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 51.91,
+      "end": 62.21,
+      "text": "MCP में crm_crm_dynamic_fields फ़ील्ड की परिभाषाएँ दिखाता है और crm_venue_lead लीड के मान पढ़ता है। दोनों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 63.88,
+      "end": 67.88,
+      "text": "अगले वीडियो में Nearby टैब। धन्यवाद।"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+ड्राफ्ट सेव और पब्लिश
+ONB-061 · HI
+
+[0:05] यह क्या है
+Builder के toolbar में External surveys पर वापस जाने का link, Preview, Save draft, और Save and publish हैं।
+
+[0:13] यह क्यों है
+Publish करने से survey public हो जाता है, इसलिए save और publish अलग actions हैं।
+
+[0:20] किस काम आता है
+Survey बनाने वाले।
+
+[0:22] आप क्या कर सकते हैं
+Save draft आपका काम निजी रखता है। कुछ public नहीं होता और कोई जवाब नहीं दे सकता। मैं यहाँ उस पर सिर्फ़ hover करता हूँ, क्योंकि नया draft एक असली survey होगा।
+Save and publish एक ही कदम में सेव करता है और survey को live कर देता है, और list में status Published हो जाता है। मैं उस पर सिर्फ़ hover करता हूँ, क्योंकि published survey public होता है।
+
+[0:49] MCP से कैसे करें
+असिस्टेंट onboarding update external survey से सेव करता है और onboarding set external survey status से status बदलता है। Confirmation नहीं पूछा जाता, पर survey public हो जाता है, इसलिए असिस्टेंट से कहिए कि पहले आपसे पूछे।
+
+[1:07] समापन
+देखने के लिए धन्यवाद।

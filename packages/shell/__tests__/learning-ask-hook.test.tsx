@@ -115,7 +115,7 @@ describe('reading the chat', () => {
     h.client.query.mockResolvedValue({ data: undefined });
     const { result } = renderHook(() => useLearningAsk({}));
     await waitFor(() => expect(result.current.load).toBe('error'));
-    expect(LEARNING_LOGGER.warn).toHaveBeenCalledWith('LearningPage', 'askThreadLoad', { message: 'The chat came back empty' });
+    expect(LEARNING_LOGGER.warn).toHaveBeenCalledWith('LearningPage', 'askThreadLoad', { message: 'learning-ask-thread-empty' });
   });
 });
 
@@ -228,7 +228,7 @@ describe('asking', () => {
       await result.current.ask('Question');
     });
     expect(result.current.failed?.question).toBe('Question');
-    expect(LEARNING_LOGGER.warn).toHaveBeenCalledWith('LearningPage', 'askAi', { message: 'The server sent no answer' });
+    expect(LEARNING_LOGGER.warn).toHaveBeenCalledWith('LearningPage', 'askAi', { message: 'learning-no-answer' });
 
     await act(async () => {
       await result.current.ask('Question');
@@ -362,7 +362,7 @@ describe('clearing the chat', () => {
 
     expect(result.current.lines).toHaveLength(2);
     expect(h.notifyError).toHaveBeenCalledWith("We couldn't clear the chat.");
-    expect(LEARNING_LOGGER.warn).toHaveBeenCalledWith('LearningPage', 'askClear', { message: 'The server did not clear the chat' });
+    expect(LEARNING_LOGGER.warn).toHaveBeenCalledWith('LearningPage', 'askClear', { message: 'learning-ask-clear-refused' });
   });
 
   it('keeps the chat and says so when the request fails', async () => {

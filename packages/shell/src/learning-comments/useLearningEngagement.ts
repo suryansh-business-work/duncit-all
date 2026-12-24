@@ -64,7 +64,7 @@ export function useLearningEngagement(video: LearningEngagementSource, shareUrl?
   const send = useCallback(
     async <TData>(mutation: DocumentNode): Promise<TData> => {
       const { data } = await client.mutate<TData>({ mutation, variables: { tutorial_id: id } });
-      if (!data) throw new Error('The server sent no answer');
+      if (!data) throw new Error('learning-no-answer');
       return data;
     },
     [client, id],

@@ -43,7 +43,7 @@ export function useCommentThread(tutorialId: string, sort: LearningCommentSort, 
           },
           fetchPolicy: 'network-only',
         });
-        if (!data) throw new Error('The comments came back empty');
+        if (!data) throw new Error('learning-comments-empty');
         if (mine === epoch.current) dispatch({ type: 'loaded', key, result: data.tutorialComments });
         return data.tutorialComments;
       } catch (error) {

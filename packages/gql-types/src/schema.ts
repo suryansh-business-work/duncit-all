@@ -26087,6 +26087,64 @@ export type LeaderboardSettings = {
   updated_at?: Maybe<Scalars['String']['output']>;
 };
 
+export type LearningAiAnswer = {
+  __typename?: 'LearningAiAnswer';
+  answer: Scalars['String']['output'];
+  follow_ups: Array<Scalars['String']['output']>;
+  /** The excerpts the answer relies on; empty when the videos do not cover the question. */
+  sources: Array<LearningAiSource>;
+  thread_id: Scalars['ID']['output'];
+  /** True when every video it relies on is one the person has watched. */
+  used_watched_only: Scalars['Boolean']['output'];
+};
+
+export type LearningAiAskInput = {
+  /** en or hi: the language of the page, used when the question does not make its own clear. */
+  language?: InputMaybe<Scalars['String']['input']>;
+  /** Only the videos of this portal (crm, finance, support, marketing, onboarding, admin, partners). Must be one the person may watch. */
+  portal?: InputMaybe<Scalars['String']['input']>;
+  /** What to ask, in Hindi, Hinglish or English. Its length is checked by the server. */
+  question: Scalars['String']['input'];
+  /** The chat to add this question to, from an earlier answer. Left out, the person's chat for this portal or video. */
+  thread_id?: InputMaybe<Scalars['ID']['input']>;
+  /** Only this video, which the person must be able to watch. Wins over portal. */
+  tutorial_id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+export type LearningAiMessage = {
+  __typename?: 'LearningAiMessage';
+  content: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  follow_ups: Array<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  /** user or assistant. */
+  role: Scalars['String']['output'];
+  sources: Array<LearningAiSource>;
+  used_watched_only: Scalars['Boolean']['output'];
+};
+
+/** Where in a video an answer came from. */
+export type LearningAiSource = {
+  __typename?: 'LearningAiSource';
+  portal: Scalars['String']['output'];
+  /** The words said there. */
+  snippet: Scalars['String']['output'];
+  start_sec: Scalars['Int']['output'];
+  title: Scalars['String']['output'];
+  /** The recording whose second start_sec is; open it at that second. */
+  tutorial_id: Scalars['ID']['output'];
+  /** Whether the person has watched this video (either language). */
+  watched: Scalars['Boolean']['output'];
+};
+
+export type LearningAiThread = {
+  __typename?: 'LearningAiThread';
+  messages: Array<LearningAiMessage>;
+  portal?: Maybe<Scalars['String']['output']>;
+  thread_id: Scalars['ID']['output'];
+  tutorial_id?: Maybe<Scalars['ID']['output']>;
+};
+
 export type LearningColleaguePage = {
   __typename?: 'LearningColleaguePage';
   average_percent_complete: Scalars['Float']['output'];
@@ -30054,6 +30112,14 @@ export type Mutation = {
   askBotChat: AskBotReply;
   /**  Ask about a lead; the question and answer are saved to the agent's thread.  */
   askCrmLeadAi: CrmLeadAiReply;
+  /**
+   * Ask a question about the Learning videos. Answered ONLY from the saved
+   * subtitles of videos the signed-in person may watch, the ones they have
+   * watched first; it says plainly when the videos do not cover the question.
+   * Counts against the person's AI usage limits and the "Learning: ask AI"
+   * switch in AI Features, and a short per-person rate limit.
+   */
+  askLearningAi: LearningAiAnswer;
   /** Replace the set of clubs this admin runs. Other admins of those clubs are untouched. */
   assignClubAdminClubs: ClubAdminProfile;
   /** Assign an employee their goals for a month. One target per employee per month (CONFLICT otherwise). */
@@ -30294,6 +30360,8 @@ export type Mutation = {
   clearCrmLeadAiThread: Scalars['Boolean']['output'];
   /** Hide every finished job; returns how many. */
   clearFinishedBackgroundJobs: Scalars['Int']['output'];
+  /** Deletes one of the person's own Ask AI chats and starts over. Cannot be undone. */
+  clearLearningAiThread: Scalars['Boolean']['output'];
   /** Forget every stored match — the undo for having allowed contact access. */
   clearMyContacts: Scalars['Boolean']['output'];
   /** Delete every recorded breach. Returns how many rows went. */
@@ -34975,6 +35043,11 @@ export type MutationAskCrmLeadAiArgs = {
 };
 
 
+export type MutationAskLearningAiArgs = {
+  input: LearningAiAskInput;
+};
+
+
 export type MutationAssignClubAdminClubsArgs = {
   club_ids: Array<Scalars['ID']['input']>;
   id: Scalars['ID']['input'];
@@ -35500,6 +35573,11 @@ export type MutationClearClickstreamEmergencyArgs = {
 export type MutationClearCrmLeadAiThreadArgs = {
   entity: CrmEntityType;
   lead_id: Scalars['ID']['input'];
+};
+
+
+export type MutationClearLearningAiThreadArgs = {
+  thread_id: Scalars['ID']['input'];
 };
 
 
@@ -56457,6 +56535,12 @@ export type Query = {
   /** Admin > Leaderboard > Settings & Rewards. */
   leaderboardSettings: LeaderboardSettings;
   /**
+   * The signed-in person's Ask AI chat: the one named by thread_id, else the
+   * chat for the portal or video named, else the one for all their videos.
+   * Null when there is none yet. Their own chat only.
+   */
+  learningAiThread?: Maybe<LearningAiThread>;
+  /**
    * Compare with colleagues: the staff who may watch the same portal as you, each
    * with the share of videos they completed, hours, study days, streak and when
    * they were last active, ranked, with the team's average and median and your own
@@ -62231,6 +62315,13 @@ export type QueryLeaderboardArgs = {
 
 export type QueryLeaderboardPointsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryLearningAiThreadArgs = {
+  portal?: InputMaybe<Scalars['String']['input']>;
+  thread_id?: InputMaybe<Scalars['ID']['input']>;
+  tutorial_id?: InputMaybe<Scalars['ID']['input']>;
 };
 
 

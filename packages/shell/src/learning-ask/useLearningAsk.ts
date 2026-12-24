@@ -53,7 +53,7 @@ export function useLearningAsk({ portal, tutorialId, language }: Readonly<Learni
           variables: { portal: portal ?? null, tutorial_id: tutorialId ?? null },
           fetchPolicy: 'network-only',
         });
-        if (!data) throw new Error('The chat came back empty');
+        if (!data) throw new Error('learning-ask-thread-empty');
         if (mine !== epoch.current) return;
         setThreadId(data.learningAiThread?.thread_id ?? null);
         setLines(data.learningAiThread?.messages ?? []);
@@ -82,7 +82,7 @@ export function useLearningAsk({ portal, tutorialId, language }: Readonly<Learni
       try {
         const input = { question, portal, tutorial_id: tutorialId, language, thread_id: threadId };
         const { data } = await client.mutate<AskLearningAiData>({ mutation: ASK_LEARNING_AI, variables: { input } });
-        if (!data) throw new Error('The server sent no answer');
+        if (!data) throw new Error('learning-no-answer');
         return { answer: data.askLearningAi };
       } catch (error) {
         LEARNING_LOGGER.warn(LEARNING_LOG_PAGE, 'askAi', { message: messageOf(error) });
@@ -132,7 +132,7 @@ export function useLearningAsk({ portal, tutorialId, language }: Readonly<Learni
     if (!sure) return;
     try {
       const { data } = await client.mutate<ClearLearningAiThreadData>({ mutation: CLEAR_LEARNING_AI_THREAD, variables: { thread_id: threadId } });
-      if (!data?.clearLearningAiThread) throw new Error('The server did not clear the chat');
+      if (!data?.clearLearningAiThread) throw new Error('learning-ask-clear-refused');
       setLines([]);
       setThreadId(null);
       setFailed(null);

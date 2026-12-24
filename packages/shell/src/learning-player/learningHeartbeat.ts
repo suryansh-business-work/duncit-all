@@ -85,5 +85,5 @@ export function buildBeat(since: BeatWindow, now: BeatWindow, context: BeatConte
 /** One id for one mounted player: the server de-duplicates beats on (session, seq). */
 export function newSessionId(random: () => number = Math.random, uuid: (() => string) | undefined = globalThis.crypto?.randomUUID?.bind(globalThis.crypto)): string {
   if (uuid) return uuid();
-  return `s${Date.now().toString(36)}${Math.floor(random() * 36 ** 8).toString(36)}`;
+  return ['s', Date.now().toString(36), Math.floor(random() * 36 ** 8).toString(36)].join('');
 }

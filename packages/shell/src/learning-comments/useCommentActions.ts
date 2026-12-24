@@ -54,7 +54,7 @@ export function useCommentActions({ tutorialId, sort, dispatch }: Readonly<Optio
   const send = useCallback(
     async <TData>(mutation: DocumentNode, variables: Record<string, unknown>): Promise<TData> => {
       const { data } = await client.mutate<TData>({ mutation, variables });
-      if (!data) throw new Error('The server sent no answer');
+      if (!data) throw new Error('learning-no-answer');
       return data;
     },
     [client],
@@ -150,7 +150,7 @@ export function useCommentActions({ tutorialId, sort, dispatch }: Readonly<Optio
       if (!sure) return;
       try {
         const data = await send<{ deleteMyTutorialComment: boolean }>(DELETE_MY_LEARNING_COMMENT, { comment_id: comment.id });
-        if (!data.deleteMyTutorialComment) throw new Error('The server did not delete the comment');
+        if (!data.deleteMyTutorialComment) throw new Error('learning-comment-delete-refused');
         dispatch(comment.reply_count > 0 ? { type: 'patch', id: comment.id, patch: asRemoved(comment) } : { type: 'dropped', id: comment.id });
         bumpCount(-1);
         setAnnouncement(t('learning.comments.deleted'));
@@ -166,7 +166,7 @@ export function useCommentActions({ tutorialId, sort, dispatch }: Readonly<Optio
     async (comment: LearningCommentItem, reason: string): Promise<boolean> => {
       try {
         const data = await send<{ removeTutorialComment: boolean }>(REMOVE_LEARNING_COMMENT, { comment_id: comment.id, reason: reason || null });
-        if (!data.removeTutorialComment) throw new Error('The server did not remove the comment');
+        if (!data.removeTutorialComment) throw new Error('learning-comment-remove-refused');
         dispatch({ type: 'patch', id: comment.id, patch: asRemoved(comment) });
         bumpCount(-1);
         setAnnouncement(t('learning.comments.removedOk'));

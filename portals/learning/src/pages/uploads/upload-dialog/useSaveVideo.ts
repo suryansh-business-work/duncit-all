@@ -51,7 +51,7 @@ export function useSaveVideo({ video, onSaved }: Readonly<Options>) {
           await client.mutate({ mutation: UPDATE_LEARNING_VIDEO, variables: { tutorial_id: id, input } });
         } else {
           const { data } = await client.mutate<{ createTutorial: { id: string } }>({ mutation: CREATE_LEARNING_VIDEO, variables: { input } });
-          if (!data) throw new Error('The server sent no answer');
+          if (!data) throw new Error('learning-no-answer');
           id = data.createTutorial.id;
         }
         const captionsKept = captions ? await saveCaptions(id, values.language, captions) : true;

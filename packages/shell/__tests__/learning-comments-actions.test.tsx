@@ -108,7 +108,7 @@ describe('posting', () => {
     });
     expect(posted).toBe(false);
     expect(dispatch).not.toHaveBeenCalled();
-    expect(LEARNING_LOGGER.warn).toHaveBeenCalledWith('LearningPage', 'commentAdd', { message: 'The server sent no answer' });
+    expect(LEARNING_LOGGER.warn).toHaveBeenCalledWith('LearningPage', 'commentAdd', { message: 'learning-no-answer' });
   });
 });
 

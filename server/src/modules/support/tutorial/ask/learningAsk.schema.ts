@@ -1,8 +1,6 @@
-import { ASK_RATE_LIMIT, ASK_RATE_WINDOW_MS, QUESTION_MAX, QUESTION_MIN } from './learningAsk.constants';
-
 export const learningAskTypeDefs = /* GraphQL */ `
   input LearningAiAskInput {
-    "What to ask, ${QUESTION_MIN} to ${QUESTION_MAX} characters, in Hindi, Hinglish or English."
+    "What to ask, in Hindi, Hinglish or English. Its length is checked by the server."
     question: String!
     "Only the videos of this portal (crm, finance, support, marketing, onboarding, admin, partners). Must be one the person may watch."
     portal: String
@@ -70,7 +68,7 @@ export const learningAskTypeDefs = /* GraphQL */ `
     subtitles of videos the signed-in person may watch, the ones they have
     watched first; it says plainly when the videos do not cover the question.
     Counts against the person's AI usage limits and the "Learning: ask AI"
-    switch in AI Features, and at most ${ASK_RATE_LIMIT} questions every ${ASK_RATE_WINDOW_MS / 60_000} minutes.
+    switch in AI Features, and a short per-person rate limit.
     """
     askLearningAi(input: LearningAiAskInput!): LearningAiAnswer!
     "Deletes one of the person's own Ask AI chats and starts over. Cannot be undone."

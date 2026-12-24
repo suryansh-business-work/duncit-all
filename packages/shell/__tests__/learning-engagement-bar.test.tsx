@@ -98,7 +98,7 @@ describe('like and save', () => {
     vi.spyOn(client, 'mutate').mockResolvedValueOnce({ data: undefined });
     await user.click(screen.getByRole('button', { name: 'Like 3' }));
     await waitFor(() => expect(h.notifyError).toHaveBeenCalledWith("We couldn't save your like."));
-    expect(LEARNING_LOGGER.warn).toHaveBeenCalledWith('LearningPage', 'engagementLike', { message: 'The server sent no answer' });
+    expect(LEARNING_LOGGER.warn).toHaveBeenCalledWith('LearningPage', 'engagementLike', { message: 'learning-no-answer' });
   });
 });
 

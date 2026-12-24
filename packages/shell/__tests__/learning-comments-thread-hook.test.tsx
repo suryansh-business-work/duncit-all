@@ -57,7 +57,7 @@ describe('reading the top level', () => {
     h.client.query.mockResolvedValue({ data: undefined });
     const { result } = renderHook(() => useCommentThread('tut1', 'TOP'));
     await waitFor(() => expect(result.current.thread.branches['']?.status).toBe('error'));
-    expect(LEARNING_LOGGER.warn).toHaveBeenCalledWith('LearningPage', 'commentsLoad', expect.objectContaining({ message: 'The comments came back empty' }));
+    expect(LEARNING_LOGGER.warn).toHaveBeenCalledWith('LearningPage', 'commentsLoad', expect.objectContaining({ message: 'learning-comments-empty' }));
   });
 
   it('starts again for a new order, and ignores an answer meant for the old one', async () => {

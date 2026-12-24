@@ -7,7 +7,7 @@
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { setupUser } from './helpers/clipboard';
 import { ApolloClient, ApolloLink, InMemoryCache } from '@apollo/client';
 import { ApolloProvider } from '@apollo/client/react';
 import { Observable } from '@apollo/client/utilities';
@@ -51,7 +51,7 @@ function renderAsk(answers: Record<string, Script>, props: Partial<LearningAskAi
       <LearningAskAi onOpenSource={onOpenSource} {...props} />
     </ApolloProvider>,
   );
-  return { onOpenSource, user: userEvent.setup() };
+  return { onOpenSource, user: setupUser() };
 }
 
 const source = (id: string, over: Record<string, unknown> = {}) => ({
@@ -127,7 +127,7 @@ describe('the first look', () => {
     let calls = 0;
     renderAsk({ LearningAiThread: () => (++calls === 1 ? new Error('offline') : chatOf([line('m1', 'user', 'Back again')])) });
     expect(await screen.findByText("We couldn't load your chat.")).toBeInTheDocument();
-    await userEvent.setup().click(screen.getByRole('button', { name: 'Try again' }));
+    await setupUser().click(screen.getByRole('button', { name: 'Try again' }));
     expect(await screen.findByText('Back again')).toBeInTheDocument();
     expect(screen.queryByText("We couldn't load your chat.")).not.toBeInTheDocument();
   });

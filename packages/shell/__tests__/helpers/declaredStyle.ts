@@ -22,3 +22,17 @@ export function declaredStyle(element: Element, property: string): string {
   }
   return value;
 }
+
+/**
+ * A value as the style sheet will hold it. jsdom writes `#fff` as `rgb(255, 255, 255)` and
+ * `calc(0.9 * 1rem)` as `calc(0.9rem)`, so an expectation built from the theme is
+ * passed through the same parser before it is compared with what was declared.
+ */
+export function asDeclared(property: string, value: string): string {
+  const probe = document.createElement('div');
+  probe.style.setProperty(property, value);
+  const parsed = probe.style.getPropertyValue(property);
+  // A value the parser drops would read as empty on both sides and pass without proving anything.
+  if (!parsed) throw new Error('jsdom cannot parse "' + value + '" for ' + property);
+  return parsed;
+}

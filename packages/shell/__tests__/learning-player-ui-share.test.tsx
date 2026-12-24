@@ -6,6 +6,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { setupUser } from './helpers/clipboard';
 import LearningShareMenu, { type LearningShareMenuProps } from '../src/learning-player/LearningShareMenu';
 import { LEARNING_LOGGER } from '../src/learning-player/learning';
 import { renderWithLearningApollo, type ScriptedAnswer, type SentOperation } from './helpers/learningApollo';
@@ -37,7 +38,7 @@ function mount(props: Partial<LearningShareMenuProps> = {}, answers: Record<stri
     answers,
     sent,
   );
-  return { sent, user: userEvent.setup() };
+  return { sent, user: setupUser() };
 }
 
 const recorded = (sent: readonly SentOperation[]) => sent.filter((operation) => operation.name === 'RecordLearningShare');

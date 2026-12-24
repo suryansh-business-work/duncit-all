@@ -12,7 +12,7 @@ import LearningStatsOverlay from '../src/learning-player/LearningStatsOverlay';
 import LearningTapFlash, { type FlashKind } from '../src/learning-player/LearningTapFlash';
 import { DEFAULT_CAPTION_STYLE, type CaptionStyle } from '../src/learning-player/learningStyle';
 import { scrim } from '../src/learning-player/learningStyles';
-import { declaredStyle } from './helpers/declaredStyle';
+import { asDeclared, declaredStyle } from './helpers/declaredStyle';
 
 const theme = createTheme();
 
@@ -49,7 +49,7 @@ describe('LearningCaptionOverlay', () => {
     ['green', theme.palette.success.light],
   ] as const)('colours the %s line from the theme', (color, expected) => {
     const { caption } = mount({ color });
-    expect(declaredStyle(caption, 'color')).toBe(expected);
+    expect(declaredStyle(caption, 'color')).toBe(asDeclared('color', expected));
   });
 
   it('puts a dim wash behind the line, and no shadow', () => {
@@ -60,7 +60,7 @@ describe('LearningCaptionOverlay', () => {
 
   it('puts a solid black behind the line, and no shadow', () => {
     const { caption } = mount({ background: 'solid' });
-    expect(declaredStyle(caption, 'background-color')).toBe(theme.palette.common.black);
+    expect(declaredStyle(caption, 'background-color')).toBe(asDeclared('background-color', theme.palette.common.black));
     expect(declaredStyle(caption, 'text-shadow')).toBe('none');
   });
 
@@ -77,12 +77,13 @@ describe('LearningCaptionOverlay', () => {
     ['xl', 2],
   ] as const)('sizes the %s line as %s times body text', (size, scale) => {
     const { caption } = mount({ size });
-    expect(declaredStyle(caption, 'font-size')).toBe(`calc(${scale} * ${theme.typography.body1.fontSize})`);
+    expect(declaredStyle(caption, 'font-size')).toBe(asDeclared('font-size', `calc(${scale} * ${theme.typography.body1.fontSize})`));
   });
 
   it('shrinks the line in the floating player', () => {
     const { caption } = mount({ size: 'lg' }, { compact: true });
-    const scale = Number(/calc\(([\d.]+) \*/.exec(declaredStyle(caption, 'font-size'))?.[1]);
+    const scale = Number(/calc\(([\d.]+)rem\)/.exec(declaredStyle(caption, 'font-size'))?.[1]);
+    expect(theme.typography.body1.fontSize).toBe('1rem');
     expect(scale).toBeCloseTo(1.5 * 0.6);
   });
 

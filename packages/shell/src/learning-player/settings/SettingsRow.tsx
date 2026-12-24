@@ -16,7 +16,8 @@ interface Props {
 export default function SettingsRow({ icon, label, value, onClick, checked }: Readonly<Props>) {
   const isSwitch = checked !== undefined;
   return (
-    <ListItemButton onClick={onClick} role={isSwitch ? 'switch' : undefined} aria-checked={isSwitch ? checked : undefined}>
+    // A real <button>: MUI no longer gives a div the button role, and a row people tab to and press needs one.
+    <ListItemButton component="button" onClick={onClick} role={isSwitch ? 'switch' : undefined} aria-checked={isSwitch ? checked : undefined}>
       <ListItemIcon sx={{ minWidth: (theme) => theme.spacing(5) }}>{icon}</ListItemIcon>
       <ListItemText primary={label} secondary={value} />
       {isSwitch ? <Switch edge="end" checked={checked} tabIndex={-1} slotProps={{ input: { 'aria-hidden': true } }} /> : <ChevronRightIcon fontSize="small" />}

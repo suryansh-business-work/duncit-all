@@ -4,7 +4,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { setupUser } from './helpers/clipboard';
 import LearningEngagementBar from '../src/learning-comments/LearningEngagementBar';
 import { LEARNING_LOGGER } from '../src/learning-player/learning';
 import { commentsClient } from './helpers/commentsTestkit';
@@ -27,7 +27,7 @@ function setup(answers: Parameters<typeof commentsClient>[0] = {}, props: Partia
   const sent: SentOperation[] = [];
   const { client, wrapper } = commentsClient(answers, sent);
   const view = render(<LearningEngagementBar video={VIDEO} {...props} />, { wrapper });
-  return { ...view, client, sent, user: userEvent.setup() };
+  return { ...view, client, sent, user: setupUser() };
 }
 
 afterEach(() => vi.restoreAllMocks());

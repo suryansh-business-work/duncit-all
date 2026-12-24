@@ -102,7 +102,8 @@ describe('LearningSettingsMenu', () => {
     expect(screen.queryByRole('button', { name: 'Back' })).not.toBeInTheDocument();
     expect(screen.queryByRole('heading')).not.toBeInTheDocument();
     expect(model.setSettingsView).toHaveBeenLastCalledWith('main');
-    expect(model.setSettingsAnchor).not.toHaveBeenCalled();
+    // Opening it set the anchor to the gear; going back must not have cleared it again.
+    expect(model.setSettingsAnchor).not.toHaveBeenCalledWith(null);
   });
 
   it('carries a change made on the Picture page back to the first page\'s summary', async () => {

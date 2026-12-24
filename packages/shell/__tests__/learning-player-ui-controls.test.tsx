@@ -72,7 +72,8 @@ describe('LearningIconButton', () => {
     );
     const button = screen.getByRole('button', { name: 'Next video' });
     expect(button).toBeDisabled();
-    await userEvent.click(button);
+    // A disabled button has pointer-events: none, which is the point of the test; let the click through.
+    await userEvent.setup({ pointerEventsCheck: 0 }).click(button);
     expect(onClick).not.toHaveBeenCalled();
   });
 

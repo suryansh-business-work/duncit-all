@@ -26,8 +26,9 @@ export default function LearningShortcutsDialog({ open, onClose }: Readonly<Prop
       // The dialog's keys are its own: Space must not also pause the video behind it.
       onKeyDown={(event) => event.stopPropagation()}
     >
-      <DialogTitle id="learning-shortcuts-title" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        {t('learning.player.shortcuts')}
+      <DialogTitle id="learning-shortcuts-heading" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        {/* The dialog is named by the words alone, not by the close button beside them. */}
+        <span id="learning-shortcuts-title">{t('learning.player.shortcuts')}</span>
         <LearningIconButton label={t('learning.player.close')} onClick={onClose} sx={{ color: 'text.primary' }}>
           <CloseIcon />
         </LearningIconButton>

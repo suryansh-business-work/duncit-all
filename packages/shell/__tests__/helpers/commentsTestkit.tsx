@@ -8,6 +8,9 @@ import { ApolloProvider } from '@apollo/client/react';
 import { renderWithLearningApollo, scriptedLink, type ScriptedAnswer, type SentOperation } from './learningApollo';
 import type { LearningCommentItem } from '../../src/learning-comments/types';
 
+// jsdom has no scrollIntoView, which a highlighted comment calls on itself.
+Element.prototype.scrollIntoView ??= () => undefined;
+
 export const TUTORIAL = 'tut1';
 
 /** The admin's clock in every suite: comments are aged against this instant. */

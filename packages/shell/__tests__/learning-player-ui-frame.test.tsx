@@ -13,7 +13,8 @@ import LearningShortcutsDialog from '../src/learning-player/LearningShortcutsDia
 import LearningWatchTabs, { type LearningWatchTab } from '../src/learning-player/LearningWatchTabs';
 import { LEARNING_SHORTCUT_GROUPS } from '../src/learning-player/learningKeys';
 import { LearningStageContext } from '../src/learning-player/learningStage';
-import { declaredStyle } from './helpers/declaredStyle';
+import { createTheme } from '@mui/material/styles';
+import { declaredInMedia, declaredStyle } from './helpers/declaredStyle';
 
 describe('LearningShortcutsDialog', () => {
   const GROUP_TITLES: Record<string, string> = { playback: 'Playback', seeking: 'Moving around', sound: 'Sound', view: 'View' };
@@ -127,6 +128,14 @@ describe('LearningMiniPlayerHost', () => {
     expect(frame).toHaveAttribute('data-mini', 'true');
     expect(declaredStyle(frame, 'position')).toBe('fixed');
     expect(screen.getByTestId('learning-mini-note')).toHaveTextContent('Playing in the mini player');
+  });
+
+  it('sizes the floating frame by the screen: most of a phone, a fixed width from a tablet up', () => {
+    const props = hostProps({ mini: true });
+    render(<LearningMiniPlayerHost {...props}>content</LearningMiniPlayerHost>);
+    const frame = props.frameRef.current as HTMLDivElement;
+    expect(declaredInMedia(frame, 'width', /min-width:\s*0px/)).toBe('60vw');
+    expect(declaredInMedia(frame, 'width', /min-width:\s*600px/)).toBe(createTheme().spacing(44));
   });
 
   it('offers Pause while it plays, and Play while it is paused', () => {

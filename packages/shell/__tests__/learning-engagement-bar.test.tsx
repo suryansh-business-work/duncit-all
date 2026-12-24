@@ -93,6 +93,31 @@ describe('like and save', () => {
     expect(screen.getByRole('button', { name: 'Save 1' })).toHaveAttribute('aria-pressed', 'false');
   });
 
+  it('takes a like back and shows the server\'s count, and never counts below zero', async () => {
+    const unliked = { LearningEngagementLike: { toggleTutorialLike: { __typename: 'TutorialLikeResult', tutorial_id: 'vid1', liked: false, like_count: 1 } } };
+    const first = setup(unliked, { video: { ...VIDEO, liked_by_me: true } });
+    await first.user.click(screen.getByRole('button', { name: 'Liked 3' }));
+    expect(await screen.findByRole('button', { name: 'Like 1' })).toHaveAttribute('aria-pressed', 'false');
+    first.unmount();
+
+    const { user } = setup({ LearningEngagementLike: STAY_PENDING }, { video: { ...VIDEO, liked_by_me: true, like_count: 0 } });
+    await user.click(screen.getByRole('button', { name: 'Liked 0' }));
+    expect(await screen.findByRole('button', { name: 'Like 0' })).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('takes a save back at once, and puts it back when the server refuses', async () => {
+    const pending = setup({ LearningEngagementSave: STAY_PENDING }, { video: { ...VIDEO, saved_by_me: true } });
+    await pending.user.click(screen.getByRole('button', { name: 'Saved 1' }));
+    expect(await screen.findByRole('button', { name: 'Save 0' })).toHaveAttribute('aria-pressed', 'false');
+    pending.unmount();
+
+    const { user } = setup({ LearningEngagementSave: new Error('offline') }, { video: { ...VIDEO, saved_by_me: true } });
+    await user.click(screen.getByRole('button', { name: 'Saved 1' }));
+    await waitFor(() => expect(h.notifyError).toHaveBeenCalledWith("We couldn't save this video."));
+    expect(screen.getByRole('button', { name: 'Saved 1' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+
   it('treats an answer with no data as a refusal', async () => {
     const { user, client } = setup();
     vi.spyOn(client, 'mutate').mockResolvedValueOnce({ data: undefined });

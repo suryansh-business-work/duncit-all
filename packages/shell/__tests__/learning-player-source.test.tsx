@@ -117,6 +117,24 @@ describe('useLearningSource — which recording', () => {
     expect(mocks.keepPlace).toHaveBeenCalledWith(100);
   });
 
+  it("uses the length the browser measured when the video does not say how long it is", () => {
+    const unstated = learning({ duration_sec: 0, language_versions: [HINDI_ROW] });
+    const { result, mocks } = mount({ learning: unstated, loadedDuration: 80 }, 40);
+
+    act(() => result.current.chooseLanguage('hi'));
+
+    // Halfway through the 80 measured seconds is halfway through the 200 s Hindi recording.
+    expect(mocks.keepPlace).toHaveBeenCalledWith(100);
+  });
+
+  it('starts the other recording from the beginning when there is no video to read the playhead from', () => {
+    const { result, mocks } = mount({ videoRef: { current: null } });
+
+    act(() => result.current.chooseLanguage('hi'));
+
+    expect(mocks.keepPlace).toHaveBeenCalledWith(0);
+  });
+
   it('keeps the same second for a voice-over of the same timeline', () => {
     const dubbed = learning({ audio_versions: [{ language: 'hi', video_url: 'https://cdn.test/l1-hi.mp4' }] });
     const { result, mocks } = mount({ learning: dubbed }, 50);

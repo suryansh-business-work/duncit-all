@@ -1,5 +1,5 @@
 import type { ReactNode, RefObject } from 'react';
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, useTheme } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import OpenInFullIcon from '@mui/icons-material/OpenInFull';
 import PauseIcon from '@mui/icons-material/Pause';
@@ -35,6 +35,8 @@ export interface LearningMiniPlayerHostProps {
  */
 export default function LearningMiniPlayerHost({ placeRef, frameRef, mini, playing, onToggle, onClose, onBack, theater = false, children }: Readonly<LearningMiniPlayerHostProps>) {
   const { t } = useTranslation();
+  // Read here, not in an sx callback: MUI never calls a callback given for one breakpoint.
+  const { spacing } = useTheme();
   return (
     <Box
       ref={placeRef}
@@ -57,7 +59,7 @@ export default function LearningMiniPlayerHost({ placeRef, frameRef, mini, playi
                 position: 'fixed',
                 right: (theme) => `max(${theme.spacing(2)}, env(safe-area-inset-right))`,
                 bottom: (theme) => `max(${theme.spacing(2)}, env(safe-area-inset-bottom))`,
-                width: { xs: '60vw', sm: (theme) => theme.spacing(44) },
+                width: { xs: '60vw', sm: spacing(44) },
                 aspectRatio: '16 / 9',
                 zIndex: (theme) => theme.zIndex.fab,
                 boxShadow: (theme) => theme.shadows[8],

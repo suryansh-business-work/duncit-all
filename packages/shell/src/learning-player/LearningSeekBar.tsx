@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { Box, Typography } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import { tokens } from '@duncit/theme';
@@ -35,28 +35,27 @@ const percent = (seconds: number, duration: number) => `${duration > 0 ? Math.mi
  * would land and seeks once, on release; the keys seek at once.
  */
 export default function LearningSeekBar({ position, duration, buffered, chapters, loop, onSeek, label, valueText }: Readonly<Props>) {
-  const bar = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<number | null>(null);
   const [drag, setDrag] = useState<number | null>(null);
   const shown = drag ?? position;
   const known = duration > 0;
-  const secondsAt = (clientX: number) => fractionOfBar(clientX, bar.current?.getBoundingClientRect() ?? { left: 0, width: 0 }) * duration;
+  const secondsAt = (event: PointerEvent<HTMLElement>) => fractionOfBar(event.clientX, event.currentTarget.getBoundingClientRect()) * duration;
 
   const onPointerDown = (event: PointerEvent<HTMLElement>) => {
     if (!known) return;
     event.currentTarget.setPointerCapture?.(event.pointerId);
-    setDrag(secondsAt(event.clientX));
+    setDrag(secondsAt(event));
   };
   const onPointerMove = (event: PointerEvent<HTMLElement>) => {
     if (!known) return;
-    const at = secondsAt(event.clientX);
+    const at = secondsAt(event);
     setHover(at);
     if (drag !== null) setDrag(at);
   };
   const onPointerUp = (event: PointerEvent<HTMLElement>) => {
     if (drag === null) return;
     setDrag(null);
-    onSeek(secondsAt(event.clientX));
+    onSeek(secondsAt(event));
   };
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     const target = known ? seekBarKeyTarget(event.key, position, duration, KEY_STEP_SEC) : null;
@@ -69,7 +68,6 @@ export default function LearningSeekBar({ position, duration, buffered, chapters
   const chapter = hover === null ? -1 : activeChapterIndex(chapters, hover);
   return (
     <Box
-      ref={bar}
       role="slider"
       tabIndex={0}
       aria-label={label}

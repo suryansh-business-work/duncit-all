@@ -9,6 +9,7 @@ import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-libra
 import LearningPlayer from '../src/learning-player/LearningPlayer';
 import type { LearningVideo } from '../src/learning-player/types';
 import { LEARNING_PREFS_KEY } from '../src/learning-player/learningPrefs';
+import { CONTROLS_IDLE_MS } from '../src/learning-player/useLearningIdleControls';
 import { playerVideo, renderWithLearningApollo, setReadOnly, type ScriptedAnswer } from './helpers/learningApollo';
 import { learning, progress } from './helpers/learningPlayerHarness';
 
@@ -413,5 +414,224 @@ describe('LearningPlayer — the mini player', () => {
     report({ isIntersecting: false, intersectionRatio: 0 });
 
     expect(screen.queryByTestId('learning-mini-note')).toBeNull();
+  });
+
+  it('closes from its own button: the video pauses and the player is back in its place', () => {
+    vi.stubGlobal('IntersectionObserver', FakeObserver);
+    mount();
+    const video = videoEl();
+    fireEvent.play(video);
+    setReadOnly(video, 'paused', false);
+    report({ isIntersecting: false, intersectionRatio: 0 });
+    expect(screen.getByTestId('learning-mini-note')).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Close the mini player' }));
+
+    expect(pause).toHaveBeenCalledTimes(1);
+    expect(screen.queryByTestId('learning-mini-note')).toBeNull();
+    expect(screen.getByTestId('learning-controls')).toBeTruthy();
+  });
+});
+
+describe('LearningPlayer — the control bar', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('skips ten seconds forward and back from its buttons', () => {
+    mount();
+    const video = loaded(120);
+    const press = (name: string) => fireEvent.click(screen.getByRole('button', { name, hidden: true }));
+
+    press('Forward 10 seconds');
+    press('Forward 10 seconds');
+    expect(video.currentTime).toBe(20);
+    press('Back 10 seconds');
+    expect(video.currentTime).toBe(10);
+  });
+
+  it('sets the volume from the slider, and counts a slider at zero as muted', () => {
+    mount();
+    const slider = () => screen.getByRole('slider', { name: 'Volume', hidden: true });
+
+    fireEvent.change(slider(), { target: { value: '50' } });
+    expect(slider()).toHaveValue('50');
+    expect(screen.getByRole('button', { name: 'Mute' })).toHaveAttribute('aria-pressed', 'false');
+
+    fireEvent.change(slider(), { target: { value: '0' } });
+    expect(screen.getByRole('button', { name: 'Unmute' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('cycles the subtitles through each language and then off, from its button', async () => {
+    mount();
+    const video = loaded(120);
+    video.currentTime = 2;
+    fireEvent.timeUpdate(video);
+    const caption = () => screen.getByTestId('learning-caption').textContent;
+    const button = () => screen.getByRole('button', { name: /^Subtitles:/ });
+    await waitFor(() => expect(caption()).toBe('Open the Venue Studio'));
+    expect(button()).toHaveAttribute('aria-pressed', 'true');
+
+    fireEvent.click(button());
+    await waitFor(() => expect(caption()).toBe('वेन्यू स्टूडियो खोलें'));
+
+    fireEvent.click(button());
+    expect(button()).toHaveAttribute('aria-pressed', 'false');
+    await waitFor(() => expect(screen.queryByTestId('learning-caption')).toBeNull());
+  });
+
+  it('opens the speed choices from the speed button', () => {
+    mount();
+
+    fireEvent.click(screen.getByRole('button', { name: /^Playback speed/ }));
+
+    expect(screen.getByRole('group', { name: 'Speed presets' })).toBeTruthy();
+  });
+
+  it('opens the first page of the settings from the gear', () => {
+    mount();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+
+    expect(screen.getByRole('list', { name: 'Settings' })).toBeTruthy();
+  });
+
+  it('keeps the controls up while focus is inside them, and lets them fade once it leaves', () => {
+    vi.useFakeTimers();
+    mount();
+    const video = videoEl();
+    fireEvent.play(video);
+    setReadOnly(video, 'paused', false);
+    const controls = screen.getByTestId('learning-controls');
+    const pauseButton = screen.getByRole('button', { name: 'Pause' });
+    const settingsButton = screen.getByRole('button', { name: 'Settings' });
+    const settle = () =>
+      act(() => {
+        vi.advanceTimersByTime(CONTROLS_IDLE_MS + 100);
+      });
+
+    fireEvent.focus(pauseButton);
+    settle();
+    expect(controls).toHaveAttribute('data-visible', 'true');
+
+    // Focus moving to another control of the bar is still inside it.
+    fireEvent.blur(pauseButton, { relatedTarget: settingsButton });
+    settle();
+    expect(controls).toHaveAttribute('data-visible', 'true');
+
+    fireEvent.blur(settingsButton, { relatedTarget: document.body });
+    settle();
+    expect(controls).toHaveAttribute('data-visible', 'false');
+  });
+});
+
+describe('LearningPlayer — picture in picture, theater mode and full screen', () => {
+  const requestPictureInPicture = vi.fn(() => Promise.resolve({}));
+  const frame = () => screen.getByTestId('learning-player').parentElement as HTMLElement;
+
+  beforeEach(() => {
+    Object.defineProperty(document, 'pictureInPictureEnabled', { configurable: true, value: true });
+    Object.defineProperty(HTMLVideoElement.prototype, 'requestPictureInPicture', { configurable: true, value: requestPictureInPicture });
+  });
+
+  afterEach(() => {
+    Reflect.deleteProperty(document, 'pictureInPictureEnabled');
+    Reflect.deleteProperty(HTMLVideoElement.prototype, 'requestPictureInPicture');
+    Reflect.deleteProperty(document, 'fullscreenElement');
+    requestPictureInPicture.mockClear();
+  });
+
+  it('floats the video out of the page from its button, and shows it pressed once it is out', () => {
+    mount();
+    const button = () => screen.getByRole('button', { name: 'Picture in picture', hidden: true });
+
+    fireEvent.click(button());
+    expect(requestPictureInPicture).toHaveBeenCalledTimes(1);
+    expect(button()).toHaveAttribute('aria-pressed', 'false');
+
+    fireEvent(videoEl(), new Event('enterpictureinpicture'));
+    expect(button()).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('switches to theater mode and back from its button', () => {
+    mount();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Theater mode', hidden: true }));
+    expect(screen.getByRole('button', { name: 'Exit theater mode', hidden: true })).toHaveAttribute('aria-pressed', 'true');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Exit theater mode', hidden: true }));
+    expect(screen.getByRole('button', { name: 'Theater mode', hidden: true })).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('goes full screen from its button, and offers the way out once the player is the full screen element', () => {
+    mount();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Full screen' }));
+    expect(requestFullscreen).toHaveBeenCalledTimes(1);
+
+    Object.defineProperty(document, 'fullscreenElement', { configurable: true, value: frame() });
+    act(() => {
+      document.dispatchEvent(new Event('fullscreenchange'));
+    });
+    expect(screen.getByRole('button', { name: 'Exit full screen' })).toBeTruthy();
+  });
+});
+
+describe('LearningPlayer — what is drawn over the picture', () => {
+  const player = () => screen.getByRole('group', { name: 'Learning video: Set your venue timings' });
+
+  it('shows a spinner while the video waits for data, and takes it away once it plays', () => {
+    mount();
+    const video = videoEl();
+
+    fireEvent.waiting(video);
+    expect(screen.getByRole('progressbar', { name: 'Loading the video' })).toBeTruthy();
+
+    fireEvent.playing(video);
+    expect(screen.queryByRole('progressbar', { name: 'Loading the video' })).toBeNull();
+  });
+
+  it('shows the numbers of the playing file on V, and hides them on the next V', () => {
+    mount();
+
+    fireEvent.keyDown(player(), { key: 'v' });
+    expect(screen.getByTestId('learning-stats').textContent).toContain('Original');
+
+    fireEvent.keyDown(player(), { key: 'v' });
+    expect(screen.queryByTestId('learning-stats')).toBeNull();
+  });
+
+  it('names the smaller copy in those numbers when Auto picked one', () => {
+    mount({ video: learning({ renditions: [{ label: '720p', height: 720, url: 'https://cdn.test/l1-720.mp4', size_bytes: 1000 }] }) });
+
+    fireEvent.keyDown(player(), { key: 'v' });
+
+    expect(screen.getByTestId('learning-stats').textContent).toContain('720p');
+  });
+
+  it('opens the keyboard shortcuts on ? and closes them from their own button', async () => {
+    mount();
+
+    fireEvent.keyDown(player(), { key: '?' });
+    const dialog = await screen.findByRole('dialog', { name: 'Keyboard shortcuts' });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
+
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Keyboard shortcuts' })).toBeNull());
+  });
+
+  it('plays the video again from the start from the card shown at its end', () => {
+    mount({ onNext: vi.fn() });
+    const video = loaded(120);
+    video.currentTime = 118;
+    fireEvent.timeUpdate(video);
+    fireEvent.ended(video);
+    const card = screen.getByRole('dialog', { name: 'Up next' });
+    expect(within(card).getByText('Next video')).toBeTruthy();
+
+    fireEvent.click(within(card).getByRole('button', { name: 'Watch again' }));
+
+    expect(video.currentTime).toBe(0);
+    expect(play).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('dialog', { name: 'Up next' })).toBeNull();
   });
 });

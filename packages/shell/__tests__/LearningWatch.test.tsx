@@ -369,6 +369,47 @@ describe('LearningWatch — a page that decides the video', () => {
   });
 });
 
+describe('LearningWatch — on a phone', () => {
+  const rows = [row('a'), row('b')];
+  const COMMENTS = { key: 'comments', label: 'Comments', content: <p>The comment thread</p> };
+
+  beforeEach(() => {
+    // MUI reads the screen through matchMedia; every query matches here, so the layout is the narrow one.
+    vi.stubGlobal('matchMedia', (media: string) => ({ matches: true, media, addEventListener: vi.fn(), removeEventListener: vi.fn(), addListener: vi.fn(), removeListener: vi.fn() }));
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("puts the playlist first among the page's tabs instead of beside the player", async () => {
+    mountList(rows, { extraTabs: [COMMENTS] });
+
+    expect(await screen.findByRole('tab', { name: 'Videos' })).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'Comments' })).toBeTruthy();
+    expect(screen.getAllByRole('list', { name: 'Videos' })).toHaveLength(1);
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Comments' }));
+    expect(screen.getByText('The comment thread')).toBeTruthy();
+    expect(screen.queryByRole('list', { name: 'Videos' })).toBeNull();
+  });
+
+  it('keeps the playlist as its own block when the page adds no tabs', async () => {
+    mountList(rows);
+
+    expect(await screen.findByRole('list', { name: 'Videos' })).toBeTruthy();
+    expect(screen.queryByRole('tab')).toBeNull();
+  });
+
+  it("leaves a page's own sidebar in place and adds only the page's tabs", async () => {
+    mountList(rows, { sidebar: <p>Page sidebar</p>, extraTabs: [COMMENTS] });
+
+    expect(await screen.findByText('Page sidebar')).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'Comments' })).toBeTruthy();
+    expect(screen.queryByRole('tab', { name: 'Videos' })).toBeNull();
+  });
+});
+
 describe('LearningWatch — what the server says is done', () => {
   const DONE = { reportLearningHeartbeat: { __typename: 'LearningHeartbeatResult', completed: true, watched_pct: 100, position_sec: 125 } };
 

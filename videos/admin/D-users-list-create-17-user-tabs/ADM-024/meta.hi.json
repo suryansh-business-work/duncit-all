@@ -1,0 +1,171 @@
+{
+  "id": "ADM-024",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (लिस्ट, क्रिएट, 17 user tabs)"
+  },
+  "order": 7,
+  "language": "hi",
+  "summary": "व्यक्ति के पास कौन से roles हैं और उन्हें बदलने वाला dialog। आप role chips, Portal Access नाम का Manage Roles dialog, हर portal का card और उसके role switches, locked User role, portal links, और Cancel और Save बटन देखेंगे। Dialog को Cancel से बंद किया जाता है।",
+  "covers": [
+    {
+      "topic": "The role chips and Manage Roles",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: roles decide the consoles",
+      "start": 17,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who changes roles",
+      "start": 23.4,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Portal Access dialog: one card per portal",
+      "start": 30.5,
+      "time": "0:30",
+      "seg": "s04"
+    },
+    {
+      "topic": "Locked User role, Cancel",
+      "start": 49.4,
+      "time": "0:49",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: users_roles, users_add_user_role, users_remove_user_role",
+      "start": 67.2,
+      "time": "1:07",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 92.17,
+  "title": "Access टैब: 38 पोर्टल्स में रोल मैनेज करें",
+  "description": "व्यक्ति के पास कौन से roles हैं और उन्हें बदलने वाला dialog। आप role chips, Portal Access नाम का Manage Roles dialog, हर portal का card और उसके role switches, locked User role, portal links, और Cancel और Save बटन देखेंगे। Dialog को Cancel से बंद किया जाता है।",
+  "labels": [
+    "Admin",
+    "user details",
+    "access",
+    "roles",
+    "manage roles",
+    "portals"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.72,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 23.11,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 30.2,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 66.9,
+      "time": "1:06",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 87.26,
+      "time": "1:27",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "users_roles",
+      "mode": "R"
+    },
+    {
+      "name": "users_add_user_role",
+      "mode": "W"
+    },
+    {
+      "name": "users_remove_user_role",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Add the CRM_MANAGER role to Asha and keep her other roles.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ADM-024.hi.1080p.mp4",
+    "ADM-024.hi.720p.mp4",
+    "ADM-024.hi.480p.mp4",
+    "ADM-024.hi.360p.mp4",
+    "ADM-024.hi.srt",
+    "ADM-024.hi.vtt",
+    "ADM-024.hi.transcript.txt",
+    "ADM-024.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-024.hi.1080p.mp4",
+      "bytes": 12198221
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-024.hi.720p.mp4",
+      "bytes": 5725437
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-024.hi.480p.mp4",
+      "bytes": 3098105
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-024.hi.360p.mp4",
+      "bytes": 1980707
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T23:38:04.346Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "No switch is flipped and Save is never pressed: giving or removing a role changes what a real person can open. Only a Super Admin may give a role beyond User."
+}

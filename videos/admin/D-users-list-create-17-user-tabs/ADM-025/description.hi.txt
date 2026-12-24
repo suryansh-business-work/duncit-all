@@ -1,0 +1,17 @@
+HOST यूज़र के लिए Host categories एडिटर
+
+Super category, Category और Sub category की वह list जिसके लिए host approved है। आप Portal Access में Host role switch देखेंगे, जो editor खोलता है, category rows, और यह कि यह list तय करती है कि host कौन से pods बना सकता है। Dialog बिना सेव किए बंद होता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:21 कौन इस्तेमाल करता है
+0:25 आप क्या कर सकते हैं
+0:56 MCP से कैसे करें
+1:19 समापन
+
+MCP tools: hosts_host_by_user (सिर्फ़ पढ़ना), hosts_admin_set_host_categories (बदलाव)
+सैंपल प्रॉम्प्ट: "Show which categories host Asha is approved for, then add Pottery."
+
+#Duncit #Admin #userdetails #access #hostcategories #HOST

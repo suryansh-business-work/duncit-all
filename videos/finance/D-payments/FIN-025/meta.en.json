@@ -24,19 +24,19 @@
     },
     {
       "topic": "Who uses it",
-      "start": 24.1,
+      "start": 24,
       "time": "0:24",
       "seg": "s03"
     },
     {
       "topic": "Paste an ID and read the result",
-      "start": 35,
+      "start": 34.9,
       "time": "0:34",
       "seg": "s04"
     },
     {
       "topic": "MCP: finance_payment_trace",
-      "start": 72.4,
+      "start": 72.3,
       "time": "1:12",
       "seg": "s05"
     }
@@ -59,32 +59,32 @@
       "title": "Intro"
     },
     {
-      "start": 5.52,
+      "start": 5.5,
       "time": "0:05",
       "title": "What it is"
     },
     {
-      "start": 13.37,
+      "start": 13.35,
       "time": "0:13",
       "title": "Why it exists"
     },
     {
-      "start": 23.76,
+      "start": 23.74,
       "time": "0:23",
       "title": "Who uses it"
     },
     {
-      "start": 34.66,
+      "start": 34.64,
       "time": "0:34",
       "title": "What you can do"
     },
     {
-      "start": 72.07,
+      "start": 72.04,
       "time": "1:12",
       "title": "Do it with MCP"
     },
     {
-      "start": 87.65,
+      "start": 87.63,
       "time": "1:27",
       "title": "Outro"
     }
@@ -116,25 +116,25 @@
       "label": "1080p",
       "height": 1080,
       "file": "FIN-025.en.1080p.mp4",
-      "bytes": 8484543
+      "bytes": 10551142
     },
     {
       "label": "720p",
       "height": 720,
       "file": "FIN-025.en.720p.mp4",
-      "bytes": 4273562
+      "bytes": 4958804
     },
     {
       "label": "480p",
       "height": 480,
       "file": "FIN-025.en.480p.mp4",
-      "bytes": 2552064
+      "bytes": 2845902
     },
     {
       "label": "360p",
       "height": 360,
       "file": "FIN-025.en.360p.mp4",
-      "bytes": 1704198
+      "bytes": 1838288
     }
   ],
   "fps": 30,
@@ -143,9 +143,7 @@
     "target": "prod",
     "read_only": true,
     "mutations_blocked": {},
-    "step_warnings": [
-      "s04#0 type: not found: {\"selector\":\"input[placeholder=\\\"Payment, order, refund or invoice id\\\"]\",\"nth\":0,\"exact\":false}"
-    ]
+    "step_warnings": []
   },
   "notes": [],
   "needs_decision": null,
@@ -153,6 +151,6 @@
     "ok": true,
     "errors": []
   },
-  "generated_at": "2026-12-23T00:22:30.134Z",
+  "generated_at": "2026-12-23T23:48:42.938Z",
   "playlist_dir": "D-payments"
 }

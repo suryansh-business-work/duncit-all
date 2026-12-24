@@ -1,0 +1,17 @@
+रिसर्च शुरू करना (1): रेडियस, टार्गेट और सोर्स
+
+Start AI research form तीन चुनावों से शुरू होता है: radius, क्या ढूँढना है, और क्या शामिल करना है। यह anchor के row menu से खुलता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:26 किस काम आता है
+0:29 आप क्या कर सकते हैं
+1:02 MCP से कैसे करें
+1:22 समापन
+
+MCP tools: strategic_resolve_location (बदलाव), strategic_start_research (बदलाव)
+सैंपल प्रॉम्प्ट: "Start research around ANCHOR-DEMO-1 for venues within 5 km. Show me where it resolved the place first."
+
+#Duncit #Onboarding #ExternalLeadDiscovery #research #radius #sources

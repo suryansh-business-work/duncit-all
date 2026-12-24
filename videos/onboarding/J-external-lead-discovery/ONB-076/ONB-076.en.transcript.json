@@ -1,0 +1,56 @@
+{
+  "id": "ONB-076",
+  "lang": "en",
+  "duration": 74.86,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 18.54,
+      "text": "The lower half of the Start AI research form holds the filters: category, keywords, minimum quality and compatibility, capacity, highest price, repeat, and two require switches."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.25,
+      "end": 22.55,
+      "text": "Filters keep the result list short and useful."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.21,
+      "end": 25.01,
+      "text": "Onboarding managers."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.68,
+      "end": 41.67,
+      "text": "Pick a super category, a category and a sub category, and add keywords, for example pottery or board games. Then set a minimum quality score, a minimum compatibility, a minimum and maximum capacity and the highest price."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.33,
+      "end": 55.68,
+      "text": "Repeat can run the research again every so often, or not at all. The two switches insist on a phone or email, or on proven past events. I close the form before starting."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 56.33,
+      "end": 68.6,
+      "text": "The assistant starts with strategic start research, with your filters and a saved reason, then follows it with strategic get research status. A start spends web searches."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 70.26,
+      "end": 71.84,
+      "text": "Thanks for watching."
+    }
+  ]
+}

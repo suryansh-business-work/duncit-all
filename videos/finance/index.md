@@ -50,7 +50,7 @@
 | FIN-026 | E | Failed Payments: the queue and row colours | Failed Payments: क्यू और रो के रंग | 1:50 | 1:56 |
 | FIN-027 | E | Failed Payment Detail: the AI recommendation | Failed Payment Detail: AI सिफ़ारिश | 2:03 | 2:07 |
 | FIN-028 | E | Failed Payment Detail: evidence, verification and timeline | Failed Payment Detail: एविडेंस, वेरिफिकेशन और टाइमलाइन | 1:56 | 1:54 |
-| FIN-029 | E | Failed Payments: refund, review and not refundable | Failed Payments: रिफंड, रिव्यू और Not Refundable | 1:40 | 2:04 |
+| FIN-029 | E | Failed Payments: refund, review and not refundable | Failed Payments: रिफंड, रिव्यू और Not Refundable | 1:40 | 1:45 |
 | FIN-030 | F | Cancellation Dashboard | Cancellation Dashboard | 1:49 | 1:50 |
 | FIN-031 | F | Venue cancel and host cancel | Venue Cancel और Host Cancel | 1:44 | 1:56 |
 | FIN-032 | F | User Backout Refunds: list and detail | User Backout Refunds: लिस्ट और डिटेल | 1:58 | 2:03 |
@@ -240,7 +240,7 @@
 | Three ways to close a case | FIN-029 | 0:05 |
 | Every closure leaves a note | FIN-029 | 0:16 |
 | Only finance managers | FIN-029 | 0:27 |
-| Refund, Review and Not refundable | FIN-029 | 0:35 |
+| Refund, Review and Not refundable | FIN-029 | 0:34 |
 | MCP: finance_failed_payment_refund_preview | FIN-029 | 1:15 |
 | What the dashboard counts | FIN-030 | 0:05 |
 | Why cancellations need their own view | FIN-030 | 0:15 |

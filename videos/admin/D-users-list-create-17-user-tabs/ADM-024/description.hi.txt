@@ -1,0 +1,17 @@
+Access टैब: 38 पोर्टल्स में रोल मैनेज करें
+
+व्यक्ति के पास कौन से roles हैं और उन्हें बदलने वाला dialog। आप role chips, Portal Access नाम का Manage Roles dialog, हर portal का card और उसके role switches, locked User role, portal links, और Cancel और Save बटन देखेंगे। Dialog को Cancel से बंद किया जाता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:23 कौन इस्तेमाल करता है
+0:30 आप क्या कर सकते हैं
+1:06 MCP से कैसे करें
+1:27 समापन
+
+MCP tools: users_roles (सिर्फ़ पढ़ना), users_add_user_role (बदलाव), users_remove_user_role (बदलाव)
+सैंपल प्रॉम्प्ट: "Add the CRM_MANAGER role to Asha and keep her other roles."
+
+#Duncit #Admin #userdetails #access #roles #manageroles #portals

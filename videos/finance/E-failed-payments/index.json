@@ -606,8 +606,8 @@
     "hi": "Failed Payments: रिफंड, रिव्यू और Not Refundable"
    },
    "duration_seconds": {
-    "en": 100.87,
-    "hi": 124.47
+    "en": 100.47,
+    "hi": 105.6
    },
    "summary": {
     "en": "A failed payment case ends in one of three decisions: refund the buyer, review it with a note, or mark it not refundable with a note. This video explains each, what the Refund button checks with Razorpay and the preview before it. No decision button was pressed on the live portal.",
@@ -647,32 +647,32 @@
       "title": "Intro"
      },
      {
-      "start": 5.5,
+      "start": 5.51,
       "time": "0:05",
       "title": "What it is"
      },
      {
-      "start": 16.52,
+      "start": 16.13,
       "time": "0:16",
       "title": "Why it exists"
      },
      {
-      "start": 27.44,
+      "start": 27.04,
       "time": "0:27",
       "title": "Who uses it"
      },
      {
-      "start": 35.05,
-      "time": "0:35",
+      "start": 34.65,
+      "time": "0:34",
       "title": "What you can do"
      },
      {
-      "start": 75.63,
+      "start": 75.22,
       "time": "1:15",
       "title": "Do it with MCP"
      },
      {
-      "start": 94.87,
+      "start": 94.46,
       "time": "1:34",
       "title": "Outro"
      }
@@ -684,33 +684,33 @@
       "title": "परिचय"
      },
      {
-      "start": 5.51,
+      "start": 5.5,
       "time": "0:05",
       "title": "यह क्या है"
      },
      {
-      "start": 34.75,
-      "time": "0:34",
+      "start": 15.89,
+      "time": "0:15",
       "title": "यह क्यों है"
      },
      {
-      "start": 46.01,
-      "time": "0:46",
+      "start": 27.15,
+      "time": "0:27",
       "title": "कौन इस्तेमाल करता है"
      },
      {
-      "start": 54.23,
-      "time": "0:54",
+      "start": 35.38,
+      "time": "0:35",
       "title": "आप क्या कर सकते हैं"
      },
      {
-      "start": 98.08,
-      "time": "1:38",
+      "start": 79.22,
+      "time": "1:19",
       "title": "MCP से कैसे करें"
      },
      {
-      "start": 118.73,
-      "time": "1:58",
+      "start": 99.86,
+      "time": "1:39",
       "title": "समापन"
      }
     ]
@@ -725,25 +725,25 @@
      },
      {
       "topic": "Every closure leaves a note",
-      "start": 16.8,
+      "start": 16.4,
       "time": "0:16",
       "seg": "s02"
      },
      {
       "topic": "Only finance managers",
-      "start": 27.7,
+      "start": 27.3,
       "time": "0:27",
       "seg": "s03"
      },
      {
       "topic": "Refund, Review and Not refundable",
-      "start": 35.4,
-      "time": "0:35",
+      "start": 34.9,
+      "time": "0:34",
       "seg": "s04"
      },
      {
       "topic": "MCP: finance_failed_payment_refund_preview",
-      "start": 75.9,
+      "start": 75.5,
       "time": "1:15",
       "seg": "s05"
      }
@@ -757,26 +757,26 @@
      },
      {
       "topic": "हर क्लोज़र पर एक नोट",
-      "start": 35,
-      "time": "0:35",
+      "start": 16.2,
+      "time": "0:16",
       "seg": "s02"
      },
      {
       "topic": "सिर्फ़ finance manager",
-      "start": 46.3,
-      "time": "0:46",
+      "start": 27.5,
+      "time": "0:27",
       "seg": "s03"
      },
      {
       "topic": "Refund, Review और Not refundable",
-      "start": 54.5,
-      "time": "0:54",
+      "start": 35.7,
+      "time": "0:35",
       "seg": "s04"
      },
      {
       "topic": "MCP: finance_failed_payment_refund_preview",
-      "start": 98.4,
-      "time": "1:38",
+      "start": 79.5,
+      "time": "1:19",
       "seg": "s05"
      }
     ]
@@ -1113,7 +1113,7 @@
    "language": "en",
    "video": "FIN-029",
    "title": "Failed Payments: refund, review and not refundable",
-   "start": 16.8,
+   "start": 16.4,
    "time": "0:16",
    "playlist": "E",
    "playlist_name": "Failed payments"
@@ -1123,7 +1123,7 @@
    "language": "en",
    "video": "FIN-029",
    "title": "Failed Payments: refund, review and not refundable",
-   "start": 27.7,
+   "start": 27.3,
    "time": "0:27",
    "playlist": "E",
    "playlist_name": "Failed payments"
@@ -1133,8 +1133,8 @@
    "language": "en",
    "video": "FIN-029",
    "title": "Failed Payments: refund, review and not refundable",
-   "start": 35.4,
-   "time": "0:35",
+   "start": 34.9,
+   "time": "0:34",
    "playlist": "E",
    "playlist_name": "Failed payments"
   },
@@ -1143,7 +1143,7 @@
    "language": "en",
    "video": "FIN-029",
    "title": "Failed Payments: refund, review and not refundable",
-   "start": 75.9,
+   "start": 75.5,
    "time": "1:15",
    "playlist": "E",
    "playlist_name": "Failed payments"
@@ -1163,8 +1163,8 @@
    "language": "hi",
    "video": "FIN-029",
    "title": "Failed Payments: रिफंड, रिव्यू और Not Refundable",
-   "start": 35,
-   "time": "0:35",
+   "start": 16.2,
+   "time": "0:16",
    "playlist": "E",
    "playlist_name": "Failed payments"
   },
@@ -1173,8 +1173,8 @@
    "language": "hi",
    "video": "FIN-029",
    "title": "Failed Payments: रिफंड, रिव्यू और Not Refundable",
-   "start": 46.3,
-   "time": "0:46",
+   "start": 27.5,
+   "time": "0:27",
    "playlist": "E",
    "playlist_name": "Failed payments"
   },
@@ -1183,8 +1183,8 @@
    "language": "hi",
    "video": "FIN-029",
    "title": "Failed Payments: रिफंड, रिव्यू और Not Refundable",
-   "start": 54.5,
-   "time": "0:54",
+   "start": 35.7,
+   "time": "0:35",
    "playlist": "E",
    "playlist_name": "Failed payments"
   },
@@ -1193,8 +1193,8 @@
    "language": "hi",
    "video": "FIN-029",
    "title": "Failed Payments: रिफंड, रिव्यू और Not Refundable",
-   "start": 98.4,
-   "time": "1:38",
+   "start": 79.5,
+   "time": "1:19",
    "playlist": "E",
    "playlist_name": "Failed payments"
   }

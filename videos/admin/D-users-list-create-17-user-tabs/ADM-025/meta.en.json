@@ -1,0 +1,166 @@
+{
+  "id": "ADM-025",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (list, create, 17 user tabs)"
+  },
+  "order": 8,
+  "language": "en",
+  "summary": "The list of Super category, Category and Sub category that a host is approved for. You see the Host role switch in Portal Access, which opens the editor, the category rows, and why the list limits which pods a host can create. The dialog is closed without saving.",
+  "covers": [
+    {
+      "topic": "What host categories are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: limit which pods a host creates",
+      "start": 16.5,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who sets it",
+      "start": 21.4,
+      "time": "0:21",
+      "seg": "s03"
+    },
+    {
+      "topic": "Host switch and the category editor",
+      "start": 25.1,
+      "time": "0:25",
+      "seg": "s04"
+    },
+    {
+      "topic": "Add rows, save; Cancel",
+      "start": 40.2,
+      "time": "0:40",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: hosts_host_by_user, hosts_admin_set_host_categories",
+      "start": 55.2,
+      "time": "0:55",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 81.7,
+  "title": "Host categories editor for HOST users",
+  "description": "The list of Super category, Category and Sub category that a host is approved for. You see the Host role switch in Portal Access, which opens the editor, the category rows, and why the list limits which pods a host can create. The dialog is closed without saving.",
+  "labels": [
+    "Admin",
+    "user details",
+    "access",
+    "host categories",
+    "HOST"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 16.22,
+      "time": "0:16",
+      "title": "Why it exists"
+    },
+    {
+      "start": 21.09,
+      "time": "0:21",
+      "title": "Who uses it"
+    },
+    {
+      "start": 24.82,
+      "time": "0:24",
+      "title": "What you can do"
+    },
+    {
+      "start": 54.86,
+      "time": "0:54",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 76.81,
+      "time": "1:16",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "hosts_host_by_user",
+      "mode": "R"
+    },
+    {
+      "name": "hosts_admin_set_host_categories",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show which categories host Asha is approved for, then add Pottery.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-025.en.1080p.mp4",
+    "ADM-025.en.720p.mp4",
+    "ADM-025.en.480p.mp4",
+    "ADM-025.en.360p.mp4",
+    "ADM-025.en.srt",
+    "ADM-025.en.vtt",
+    "ADM-025.en.transcript.txt",
+    "ADM-025.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-025.en.1080p.mp4",
+      "bytes": 10859899
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-025.en.720p.mp4",
+      "bytes": 5165581
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-025.en.480p.mp4",
+      "bytes": 2766651
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-025.en.360p.mp4",
+      "bytes": 1756522
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T00:04:34.052Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "Categories are looked at and never added or saved: the list limits which pods a real host can create. The MCP write replaces the whole list, so the card tells the assistant to read the current rows first."
+}

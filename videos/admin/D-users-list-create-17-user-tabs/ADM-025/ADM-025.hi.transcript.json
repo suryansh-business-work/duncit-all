@@ -1,0 +1,56 @@
+{
+  "id": "ADM-025",
+  "lang": "hi",
+  "duration": 84.73,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.61,
+      "text": "Host categories उन categories की list है जिनके लिए host approved है। हर row में एक Super category, एक Category और एक Sub category है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.27,
+      "end": 21.39,
+      "text": "क्यों? यह तय करती है कि host कौन से pods बना सकता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.05,
+      "end": 25.63,
+      "text": "Onboarding staff और Super Admins इसे तय करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.29,
+      "end": 39.48,
+      "text": "Manage Roles में Host role का switch ही कुंजी है। Host चालू हो तो dialog के नीचे category editor दिखता है। हर row Super category से Category और फिर Sub category तक का रास्ता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 40.26,
+      "end": 56.3,
+      "text": "हर उस category की एक row जोड़िए जिसे host इस्तेमाल कर सकता है, और Save दबाइए। व्यक्ति की host profile न हो तो एक info note यह बताता है। हम Cancel से dialog बंद करते हैं, इसलिए कोई category नहीं बदलती।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 56.96,
+      "end": 78.46,
+      "text": "MCP से करें। पूछिए कि host किन categories के लिए approved है, फिर एक जोड़ने को कहिए। असिस्टेंट hosts host by user से मौजूदा rows पढ़ता है। Write, hosts admin set host categories, पूरी list बदल देता है, इसलिए उसे पुरानी rows नई के साथ वापस भेजनी होती हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 80.13,
+      "end": 82.23,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

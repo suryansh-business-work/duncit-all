@@ -1,0 +1,165 @@
+{
+  "id": "ONB-076",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "J",
+    "name": "एक्सटर्नल लीड डिस्कवरी"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "Start AI research form के निचले हिस्से में filters हैं: category, keywords, minimum quality और compatibility, capacity, सबसे ऊँची price, repeat, और दो require switches।",
+  "covers": [
+    {
+      "topic": "The filters half",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: a short useful list",
+      "start": 19.6,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 24,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Category, keywords, quality and capacity",
+      "start": 26.4,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Repeat and the require switches",
+      "start": 43.2,
+      "time": "0:43",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: strategic_start_research, strategic_get_research_status",
+      "start": 58.8,
+      "time": "0:58",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 78.53,
+  "title": "रिसर्च शुरू करना (2): फ़िल्टर और रिपीट",
+  "description": "Start AI research form के निचले हिस्से में filters हैं: category, keywords, minimum quality और compatibility, capacity, सबसे ऊँची price, repeat, और दो require switches।",
+  "labels": [
+    "Onboarding",
+    "External Lead Discovery",
+    "research",
+    "filters",
+    "repeat"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 19.32,
+      "time": "0:19",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 23.68,
+      "time": "0:23",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 26.12,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 58.53,
+      "time": "0:58",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 73.64,
+      "time": "1:13",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "strategic_start_research",
+      "mode": "W"
+    },
+    {
+      "name": "strategic_get_research_status",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Research ANCHOR-DEMO-1 for venues with capacity 30-80, minimum quality 60, contact required.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-076.hi.1080p.mp4",
+    "ONB-076.hi.720p.mp4",
+    "ONB-076.hi.480p.mp4",
+    "ONB-076.hi.360p.mp4",
+    "ONB-076.hi.srt",
+    "ONB-076.hi.vtt",
+    "ONB-076.hi.transcript.txt",
+    "ONB-076.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-076.hi.1080p.mp4",
+      "bytes": 12145753
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-076.hi.720p.mp4",
+      "bytes": 5399940
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-076.hi.480p.mp4",
+      "bytes": 2985651
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-076.hi.360p.mp4",
+      "bytes": 1901586
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T23:38:12.319Z",
+  "playlist_dir": "J-external-lead-discovery",
+  "needs_decision": "Start AI research was not pressed: it spends web searches and AI tokens for a real anchor."
+}

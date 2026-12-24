@@ -1,0 +1,56 @@
+{
+  "id": "ONB-075",
+  "lang": "en",
+  "duration": 82.98,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 16.31,
+      "text": "The Start AI research form begins with three choices: the radius, what to look for, and what to include. It is opened from an anchor's row menu."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.46,
+      "end": 26.16,
+      "text": "Radius and targets decide the cost and the relevance. The server finds the place itself, so nobody types an address."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.81,
+      "end": 28.62,
+      "text": "Onboarding managers."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.28,
+      "end": 43.9,
+      "text": "The form says the place, the distances and the contacts are found for you, so there is nothing to type. Choose a radius, here five kilometres, and choose to look for hosts, venues, communities, or all three."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 44.55,
+      "end": 59.02,
+      "text": "Include decides what the research may use: onboarded partners, CRM leads, and new public places from the web. New places are the part that spends searches. I do not start it here."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 59.68,
+      "end": 76.72,
+      "text": "The assistant first shows where the server resolved the place with strategic resolve location, then starts with strategic start research. Both need a saved reason, and a start spends web searches. It never types an address or a distance."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 78.38,
+      "end": 79.96,
+      "text": "Thanks for watching."
+    }
+  ]
+}

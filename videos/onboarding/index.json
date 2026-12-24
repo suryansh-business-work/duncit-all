@@ -1,6 +1,6 @@
 {
  "portal": "onboarding",
- "recorded": 28,
+ "recorded": 30,
  "planned": 95,
  "playlists": [
   {
@@ -60,7 +60,7 @@
   {
    "letter": "J",
    "name": "External Lead Discovery",
-   "recorded": 4,
+   "recorded": 6,
    "planned": 8
   },
   {
@@ -2384,6 +2384,420 @@
       "topic": "MCP: hosts_approve_host_request, hosts_reject_host_request, hosts_delete_host_request",
       "start": 72.5,
       "time": "1:12",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-075",
+   "playlist": "J",
+   "order": 2,
+   "path": "J-external-lead-discovery/ONB-075",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Starting a research (1): radius, targets and sources",
+    "hi": "रिसर्च शुरू करना (1): रेडियस, टार्गेट और सोर्स"
+   },
+   "duration_seconds": {
+    "en": 82.97,
+    "hi": 87
+   },
+   "summary": {
+    "en": "The Start AI research form begins with three choices: the radius, what to look for, and what to include. It is opened from an anchor's row menu.",
+    "hi": "Start AI research form तीन चुनावों से शुरू होता है: radius, क्या ढूँढना है, और क्या शामिल करना है। यह anchor के row menu से खुलता है।"
+   },
+   "tags": [
+    "Onboarding",
+    "External Lead Discovery",
+    "research",
+    "radius",
+    "sources"
+   ],
+   "mcp_tools": [
+    {
+     "name": "strategic_resolve_location",
+     "mode": "W"
+    },
+    {
+     "name": "strategic_start_research",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.16,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.51,
+      "time": "0:26",
+      "title": "What it is used for"
+     },
+     {
+      "start": 28.98,
+      "time": "0:28",
+      "title": "What you can do"
+     },
+     {
+      "start": 59.38,
+      "time": "0:59",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 78.08,
+      "time": "1:18",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.47,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.76,
+      "time": "0:26",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 29.2,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 62.01,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 82.11,
+      "time": "1:22",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Open the research form",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: cost, relevance and no typed address",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Radius and what to look for",
+      "start": 29.3,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Include: partners, CRM leads and new places",
+      "start": 44.6,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_resolve_location, strategic_start_research",
+      "start": 59.7,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Open the research form",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: cost, relevance and no typed address",
+      "start": 17.8,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 27.1,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Radius and what to look for",
+      "start": 29.5,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Include: partners, CRM leads and new places",
+      "start": 46.1,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_resolve_location, strategic_start_research",
+      "start": 62.3,
+      "time": "1:02",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-076",
+   "playlist": "J",
+   "order": 3,
+   "path": "J-external-lead-discovery/ONB-076",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Starting a research (2): filters and repeat",
+    "hi": "रिसर्च शुरू करना (2): फ़िल्टर और रिपीट"
+   },
+   "duration_seconds": {
+    "en": 74.87,
+    "hi": 78.53
+   },
+   "summary": {
+    "en": "The lower half of the Start AI research form holds the filters: category, keywords, minimum quality and compatibility, capacity, highest price, repeat, and two require switches.",
+    "hi": "Start AI research form के निचले हिस्से में filters हैं: category, keywords, minimum quality और compatibility, capacity, सबसे ऊँची price, repeat, और दो require switches।"
+   },
+   "tags": [
+    "Onboarding",
+    "External Lead Discovery",
+    "research",
+    "filters",
+    "repeat"
+   ],
+   "mcp_tools": [
+    {
+     "name": "strategic_start_research",
+     "mode": "W"
+    },
+    {
+     "name": "strategic_get_research_status",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.95,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.91,
+      "time": "0:22",
+      "title": "What it is used for"
+     },
+     {
+      "start": 25.38,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 56.03,
+      "time": "0:56",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 69.96,
+      "time": "1:09",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.32,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.68,
+      "time": "0:23",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 26.12,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 58.53,
+      "time": "0:58",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 73.64,
+      "time": "1:13",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The filters half",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: a short useful list",
+      "start": 19.3,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.2,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Category, keywords, quality and capacity",
+      "start": 25.7,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Repeat and the require switches",
+      "start": 42.3,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_start_research, strategic_get_research_status",
+      "start": 56.3,
+      "time": "0:56",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The filters half",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: a short useful list",
+      "start": 19.6,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 24,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Category, keywords, quality and capacity",
+      "start": 26.4,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Repeat and the require switches",
+      "start": 43.2,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_start_research, strategic_get_research_status",
+      "start": 58.8,
+      "time": "0:58",
       "seg": "s06"
      }
     ]

@@ -1,13 +1,13 @@
 {
   "id": "FIN-025",
   "lang": "hi",
-  "duration": 99.61,
+  "duration": 99.6,
   "segments": [
     {
       "id": "s01",
       "chapter": "what",
       "start": 5.81,
-      "end": 13.25,
+      "end": 13.24,
       "text": "यह है Payment Trace। यह एक सर्च बॉक्स है जो किसी रेफ़रेंस को पूरे सिस्टम में फ़ॉलो करता है।"
     },
     {
@@ -27,22 +27,22 @@
     {
       "id": "s04",
       "chapter": "do",
-      "start": 36.64,
-      "end": 75.05,
+      "start": 36.63,
+      "end": 75.03,
       "text": "आप Duncit रेफ़रेंस, इनवॉइस नंबर, या Razorpay का payment, order या refund ID पेस्ट कर सकते हैं। यह exact match होना चाहिए। Trace दबाइए। अब एड्रेस में रेफ़रेंस आ जाता है, इसलिए आप लिंक शेयर कर सकते हैं। नतीजे की शुरुआत उन पेमेंट से होती है जिनकी वह ID है। उनके नीचे आते हैं सिस्टम के चलाए Steps, Events, Razorpay के भेजे Webhooks, कोई Cases, Refunds, और कोई Shop या Food ऑर्डर। अगर कुछ मैच नहीं होता तो पेज साफ़ बता देता है, और अंदाज़ा नहीं लगाता।"
     },
     {
       "id": "s05",
       "chapter": "mcp",
-      "start": 75.7,
-      "end": 91.49,
+      "start": 75.68,
+      "end": 91.47,
       "text": "MCP से करने का तरीका: Claude से कहिए कि कोई Razorpay payment ID ट्रेस करे और steps, webhooks व refunds का सार बताए। यह finance_payment_trace चलाता है, सिर्फ़ पढ़ने के लिए, उसी exact-match नियम के साथ।"
     },
     {
       "id": "s06",
       "chapter": "outro",
-      "start": 93.16,
-      "end": 98.71,
+      "start": 93.15,
+      "end": 98.7,
       "text": "अगले वीडियो में Failed Payments: क्यू और रो के रंग। धन्यवाद।"
     }
   ]

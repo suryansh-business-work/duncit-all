@@ -1,13 +1,13 @@
 # ADMIN portal: master video index
 
-23 of 74 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+25 of 74 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
 | A | Portal tour and MCP track | 5 | 5 |
 | B | Getting started tools | 4 | 4 |
 | C | Dashboards and analytics | 8 | 8 |
-| D | Users (list, create, 17 user tabs) | 6 | 23 |
+| D | Users (list, create, 17 user tabs) | 8 | 23 |
 | E | Roles and access | 0 | 5 |
 | F | Partners and studio apps | 0 | 2 |
 | G | Catalog and locations | 0 | 9 |
@@ -41,6 +41,8 @@
 | ADM-021 | D | User details overview: header, summary and tabs | यूज़र डिटेल्स ओवरव्यू: हेडर, समरी और टैब | 1:26 | 1:28 |
 | ADM-022 | D | Activate, deactivate, block and delete an account | अकाउंट Activate, Deactivate, Block और Delete करें | 1:21 | 1:27 |
 | ADM-023 | D | Profile tab: edit details and update the photo | Profile टैब: डिटेल्स एडिट करें और फ़ोटो बदलें | 1:22 | 1:25 |
+| ADM-024 | D | Access tab: Manage Roles across 38 portals | Access टैब: 38 पोर्टल्स में रोल मैनेज करें | 1:25 | 1:32 |
+| ADM-025 | D | Host categories editor for HOST users | HOST यूज़र के लिए Host categories एडिटर | 1:21 | 1:24 |
 
 ## What is covered where (all playlists)
 
@@ -188,3 +190,15 @@
 | The profile form fields | ADM-023 | 0:24 |
 | Update Photo picker | ADM-023 | 0:46 |
 | MCP: users_update_user | ADM-023 | 1:01 |
+| The role chips and Manage Roles | ADM-024 | 0:05 |
+| Why: roles decide the consoles | ADM-024 | 0:15 |
+| Who changes roles | ADM-024 | 0:21 |
+| Portal Access dialog: one card per portal | ADM-024 | 0:26 |
+| Locked User role, Cancel | ADM-024 | 0:45 |
+| MCP: users_roles, users_add_user_role, users_remove_user_role | ADM-024 | 1:01 |
+| What host categories are | ADM-025 | 0:05 |
+| Why: limit which pods a host creates | ADM-025 | 0:16 |
+| Who sets it | ADM-025 | 0:21 |
+| Host switch and the category editor | ADM-025 | 0:25 |
+| Add rows, save; Cancel | ADM-025 | 0:40 |
+| MCP: hosts_host_by_user, hosts_admin_set_host_categories | ADM-025 | 0:55 |

@@ -1,0 +1,56 @@
+{
+  "id": "ONB-075",
+  "lang": "hi",
+  "duration": 87.01,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.69,
+      "text": "Start AI research form तीन चुनावों से शुरू होता है: radius, क्या ढूँढना है, और क्या शामिल करना है। यह anchor के row menu से खुलता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.77,
+      "end": 26.4,
+      "text": "Radius और targets cost और relevance तय करते हैं। Server जगह खुद ढूँढता है, इसलिए कोई address टाइप नहीं करता।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.06,
+      "end": 28.84,
+      "text": "Onboarding managers।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.5,
+      "end": 45.46,
+      "text": "Form बताता है कि जगह, दूरियाँ और contacts आपके लिए खुद ढूँढे जाते हैं, इसलिए कुछ टाइप नहीं करना। Radius चुनिए, यहाँ पाँच किलोमीटर, और चुनिए कि hosts, venues, communities, या तीनों ढूँढने हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 46.12,
+      "end": 61.65,
+      "text": "Include तय करता है कि research क्या इस्तेमाल कर सकती है: onboarded partners, CRM leads, और web के नए public places। नए places वाला हिस्सा searches खर्च करता है। मैं इसे यहाँ शुरू नहीं करता।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 62.31,
+      "end": 80.76,
+      "text": "असिस्टेंट पहले strategic resolve location से दिखाता है कि server ने जगह कहाँ मानी, फिर strategic start research से शुरू करता है। दोनों को सेव होने वाला reason चाहिए, और start करने से web searches खर्च होती हैं। वह कभी address या दूरी टाइप नहीं करता।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 82.41,
+      "end": 84.51,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

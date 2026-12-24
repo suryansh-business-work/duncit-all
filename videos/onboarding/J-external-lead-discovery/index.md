@@ -1,9 +1,11 @@
 # ONBOARDING playlist J: External Lead Discovery
 
-4 of 8 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+6 of 8 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
+| ONB-075 | Starting a research (1): radius, targets and sources | रिसर्च शुरू करना (1): रेडियस, टार्गेट और सोर्स | 1:22 | 1:27 | The Start AI research form begins with three choices: the radius, what to look for, and what to include. It is opened from an anchor's row menu. |
+| ONB-076 | Starting a research (2): filters and repeat | रिसर्च शुरू करना (2): फ़िल्टर और रिपीट | 1:14 | 1:18 | The lower half of the Start AI research form holds the filters: category, keywords, minimum quality and compatibility, capacity, highest price, repeat, and two require switches. |
 | ONB-077 | The results workspace | रिजल्ट्स वर्कस्पेस | 1:24 | 1:27 | The results workspace of one anchor shows its details, the research status, a map and a table of the partners around it. |
 | ONB-078 | Research history, progress, refresh and export | रिसर्च हिस्ट्री, प्रोग्रेस, रिफ्रेश और एक्सपोर्ट | 1:28 | 1:31 | An anchor's workspace holds its research history, a status card with live numbers, and the actions Refresh research, Download and Shortlists. |
 | ONB-080 | Research schedules | रिसर्च शेड्यूल | 1:15 | 1:18 | The Repeating research drawer lists the researches that run again on their own, so you can see every schedule in one place. |
@@ -13,6 +15,18 @@
 
 | Feature or topic | Video | At |
 |---|---|---|
+| Open the research form | ONB-075 | 0:05 |
+| Why: cost, relevance and no typed address | ONB-075 | 0:17 |
+| Who uses it | ONB-075 | 0:26 |
+| Radius and what to look for | ONB-075 | 0:29 |
+| Include: partners, CRM leads and new places | ONB-075 | 0:44 |
+| MCP: strategic_resolve_location, strategic_start_research | ONB-075 | 0:59 |
+| The filters half | ONB-076 | 0:05 |
+| Why: a short useful list | ONB-076 | 0:19 |
+| Who uses it | ONB-076 | 0:23 |
+| Category, keywords, quality and capacity | ONB-076 | 0:25 |
+| Repeat and the require switches | ONB-076 | 0:42 |
+| MCP: strategic_start_research, strategic_get_research_status | ONB-076 | 0:56 |
 | The results workspace | ONB-077 | 0:05 |
 | Why: judge by fit and distance | ONB-077 | 0:19 |
 | Who uses it | ONB-077 | 0:24 |
@@ -39,6 +53,78 @@
 | MCP: onboarding_strategic_settings, onboarding_update_strategic_settings | ONB-081 | 0:52 |
 
 ## Videos
+
+### ONB-075: Starting a research (1): radius, targets and sources
+
+Hindi title: रिसर्च शुरू करना (1): रेडियस, टार्गेट और सोर्स
+
+Length: EN 1:22, HI 1:27. Tags: Onboarding, External Lead Discovery, research, radius, sources.
+
+The Start AI research form begins with three choices: the radius, what to look for, and what to include. It is opened from an anchor's row menu.
+
+MCP tools: strategic_resolve_location (W), strategic_start_research (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:17 Why it exists
+- 0:26 What it is used for
+- 0:28 What you can do
+- 0:59 Do it with MCP
+- 1:18 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:17 यह क्यों है
+- 0:26 किस काम आता है
+- 0:29 आप क्या कर सकते हैं
+- 1:02 MCP से कैसे करें
+- 1:22 समापन
+
+Shown where (EN):
+- 0:05 Open the research form
+- 0:17 Why: cost, relevance and no typed address
+- 0:26 Who uses it
+- 0:29 Radius and what to look for
+- 0:44 Include: partners, CRM leads and new places
+- 0:59 MCP: strategic_resolve_location, strategic_start_research
+
+### ONB-076: Starting a research (2): filters and repeat
+
+Hindi title: रिसर्च शुरू करना (2): फ़िल्टर और रिपीट
+
+Length: EN 1:14, HI 1:18. Tags: Onboarding, External Lead Discovery, research, filters, repeat.
+
+The lower half of the Start AI research form holds the filters: category, keywords, minimum quality and compatibility, capacity, highest price, repeat, and two require switches.
+
+MCP tools: strategic_start_research (W), strategic_get_research_status (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:18 Why it exists
+- 0:22 What it is used for
+- 0:25 What you can do
+- 0:56 Do it with MCP
+- 1:09 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:19 यह क्यों है
+- 0:23 किस काम आता है
+- 0:26 आप क्या कर सकते हैं
+- 0:58 MCP से कैसे करें
+- 1:13 समापन
+
+Shown where (EN):
+- 0:05 The filters half
+- 0:19 Why: a short useful list
+- 0:23 Who uses it
+- 0:25 Category, keywords, quality and capacity
+- 0:42 Repeat and the require switches
+- 0:56 MCP: strategic_start_research, strategic_get_research_status
 
 ### ONB-077: The results workspace
 

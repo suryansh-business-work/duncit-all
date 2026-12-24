@@ -1,0 +1,17 @@
+Starting a research (2): filters and repeat
+
+The lower half of the Start AI research form holds the filters: category, keywords, minimum quality and compatibility, capacity, highest price, repeat, and two require switches.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:18 Why it exists
+0:22 What it is used for
+0:25 What you can do
+0:56 Do it with MCP
+1:09 Outro
+
+MCP tools: strategic_start_research (writes), strategic_get_research_status (read-only)
+Sample prompt: "Research ANCHOR-DEMO-1 for venues with capacity 30-80, minimum quality 60, contact required."
+
+#Duncit #Onboarding #ExternalLeadDiscovery #research #filters #repeat

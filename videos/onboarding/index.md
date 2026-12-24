@@ -1,6 +1,6 @@
 # ONBOARDING portal: master video index
 
-28 of 95 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+30 of 95 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
@@ -13,7 +13,7 @@
 | G | Internal surveys | 0 | 6 |
 | H | External surveys | 0 | 11 |
 | I | Strategic Onboarding | 0 | 7 |
-| J | External Lead Discovery | 4 | 8 |
+| J | External Lead Discovery | 6 | 8 |
 | K | Verification, content and settings | 7 | 7 |
 | L | APIs and integrations | 6 | 6 |
 | M | Onboarding Note Taker | 0 | 1 |
@@ -33,6 +33,8 @@
 | ONB-009 | C | Host additional requests: list, search and statuses | होस्ट अतिरिक्त अनुरोध: सूची, खोज और स्टेटस | 1:31 | 1:33 |
 | ONB-010 | C | Acknowledge a host request | होस्ट अनुरोध को एकनॉलेज करें | 1:28 | 1:32 |
 | ONB-011 | C | Approve or reject a host request | होस्ट अनुरोध को अप्रूव या रिजेक्ट करें | 1:32 | 1:36 |
+| ONB-075 | J | Starting a research (1): radius, targets and sources | रिसर्च शुरू करना (1): रेडियस, टार्गेट और सोर्स | 1:22 | 1:27 |
+| ONB-076 | J | Starting a research (2): filters and repeat | रिसर्च शुरू करना (2): फ़िल्टर और रिपीट | 1:14 | 1:18 |
 | ONB-077 | J | The results workspace | रिजल्ट्स वर्कस्पेस | 1:24 | 1:27 |
 | ONB-078 | J | Research history, progress, refresh and export | रिसर्च हिस्ट्री, प्रोग्रेस, रिफ्रेश और एक्सपोर्ट | 1:28 | 1:31 |
 | ONB-080 | J | Research schedules | रिसर्च शेड्यूल | 1:15 | 1:18 |
@@ -121,6 +123,18 @@
 | Approve with notes | ONB-011 | 0:24 |
 | Reject needs a reason, delete confirms | ONB-011 | 0:43 |
 | MCP: hosts_approve_host_request, hosts_reject_host_request, hosts_delete_host_request | ONB-011 | 1:09 |
+| Open the research form | ONB-075 | 0:05 |
+| Why: cost, relevance and no typed address | ONB-075 | 0:17 |
+| Who uses it | ONB-075 | 0:26 |
+| Radius and what to look for | ONB-075 | 0:29 |
+| Include: partners, CRM leads and new places | ONB-075 | 0:44 |
+| MCP: strategic_resolve_location, strategic_start_research | ONB-075 | 0:59 |
+| The filters half | ONB-076 | 0:05 |
+| Why: a short useful list | ONB-076 | 0:19 |
+| Who uses it | ONB-076 | 0:23 |
+| Category, keywords, quality and capacity | ONB-076 | 0:25 |
+| Repeat and the require switches | ONB-076 | 0:42 |
+| MCP: strategic_start_research, strategic_get_research_status | ONB-076 | 0:56 |
 | The results workspace | ONB-077 | 0:05 |
 | Why: judge by fit and distance | ONB-077 | 0:19 |
 | Who uses it | ONB-077 | 0:24 |

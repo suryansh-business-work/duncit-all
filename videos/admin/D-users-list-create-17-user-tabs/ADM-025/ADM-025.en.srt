@@ -1,0 +1,83 @@
+1
+00:00:05,847 --> 00:00:10,159
+Host categories is the list of categories
+a host is approved for.
+
+2
+00:00:10,822 --> 00:00:15,252
+It is a Super category,
+a Category, and a Sub category on each
+
+3
+00:00:15,272 --> 00:00:16,172
+row.
+
+4
+00:00:16,563 --> 00:00:17,463
+Why?
+
+5
+00:00:17,938 --> 00:00:20,626
+It limits which pods a host can create.
+
+6
+00:00:21,427 --> 00:00:24,427
+Onboarding staff and Super Admins set it.
+
+7
+00:00:25,156 --> 00:00:28,469
+In Manage Roles, the Host role switch is
+the key.
+
+8
+00:00:29,169 --> 00:00:34,169
+When Host is on, the category editor
+appears at the bottom of the dialog.
+
+9
+00:00:34,831 --> 00:00:39,431
+Each row is a path from Super category to
+Category to Sub category.
+
+10
+00:00:40,221 --> 00:00:44,384
+Add a row for each category the host may
+use, and press Save.
+
+11
+00:00:45,046 --> 00:00:49,584
+If the person has no host profile yet,
+an info note says so.
+
+12
+00:00:50,221 --> 00:00:54,409
+We close the dialog with Cancel,
+so no category changes.
+
+13
+00:00:55,203 --> 00:00:56,503
+Do it with MCP.
+
+14
+00:00:56,741 --> 00:01:01,066
+Ask which categories a host is approved
+for, then to add one.
+
+15
+00:01:01,728 --> 00:01:05,840
+The assistant reads the current rows with
+hosts host by user.
+
+16
+00:01:06,528 --> 00:01:11,458
+The write, hosts admin set host
+categories, replaces the whole list,
+
+17
+00:01:11,478 --> 00:01:15,341
+so it must send the old rows back together
+with the new one.
+
+18
+00:01:17,148 --> 00:01:18,586
+Thanks for watching.

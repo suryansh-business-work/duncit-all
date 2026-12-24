@@ -1,6 +1,6 @@
 # ADMIN playlist D: Users (list, create, 17 user tabs)
 
-6 of 23 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+8 of 23 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
@@ -10,6 +10,8 @@
 | ADM-021 | User details overview: header, summary and tabs | यूज़र डिटेल्स ओवरव्यू: हेडर, समरी और टैब | 1:26 | 1:28 | One page with everything about a person, in 17 tabs. You see the header with its buttons, the summary card, the tab bar with its search box, how the web address changes with the tab, and the back arrow. |
 | ADM-022 | Activate, deactivate, block and delete an account | अकाउंट Activate, Deactivate, Block और Delete करें | 1:21 | 1:27 | The status buttons in the user header. You see Deactivate and Activate, Block and Unblock, and the Delete confirmation dialog, which is opened and cancelled. Deactivate and Block are only pointed at: they act at once, with no confirmation. |
 | ADM-023 | Profile tab: edit details and update the photo | Profile टैब: डिटेल्स एडिट करें और फ़ोटो बदलें | 1:22 | 1:25 | The editable form of a person profile. You see the first and last name, email, phone and WhatsApp, address, zone, assigned city and zones, the Save Changes button, and the Update Photo picker. Nothing is saved. |
+| ADM-024 | Access tab: Manage Roles across 38 portals | Access टैब: 38 पोर्टल्स में रोल मैनेज करें | 1:25 | 1:32 | The roles a person holds and the dialog that changes them. You see the role chips, the Manage Roles dialog called Portal Access, one card for each portal with its role switches, the locked User role, the portal links, and the Cancel and Save buttons. The dialog is closed with Cancel. |
+| ADM-025 | Host categories editor for HOST users | HOST यूज़र के लिए Host categories एडिटर | 1:21 | 1:24 | The list of Super category, Category and Sub category that a host is approved for. You see the Host role switch in Portal Access, which opens the editor, the category rows, and why the list limits which pods a host can create. The dialog is closed without saving. |
 
 ## What is covered where
 
@@ -51,6 +53,18 @@
 | The profile form fields | ADM-023 | 0:24 |
 | Update Photo picker | ADM-023 | 0:46 |
 | MCP: users_update_user | ADM-023 | 1:01 |
+| The role chips and Manage Roles | ADM-024 | 0:05 |
+| Why: roles decide the consoles | ADM-024 | 0:15 |
+| Who changes roles | ADM-024 | 0:21 |
+| Portal Access dialog: one card per portal | ADM-024 | 0:26 |
+| Locked User role, Cancel | ADM-024 | 0:45 |
+| MCP: users_roles, users_add_user_role, users_remove_user_role | ADM-024 | 1:01 |
+| What host categories are | ADM-025 | 0:05 |
+| Why: limit which pods a host creates | ADM-025 | 0:16 |
+| Who sets it | ADM-025 | 0:21 |
+| Host switch and the category editor | ADM-025 | 0:25 |
+| Add rows, save; Cancel | ADM-025 | 0:40 |
+| MCP: hosts_host_by_user, hosts_admin_set_host_categories | ADM-025 | 0:55 |
 
 ## Videos
 
@@ -269,4 +283,76 @@ Shown where (EN):
 - 0:24 The profile form fields
 - 0:46 Update Photo picker
 - 1:01 MCP: users_update_user
+
+### ADM-024: Access tab: Manage Roles across 38 portals
+
+Hindi title: Access टैब: 38 पोर्टल्स में रोल मैनेज करें
+
+Length: EN 1:25, HI 1:32. Tags: Admin, user details, access, roles, manage roles, portals.
+
+The roles a person holds and the dialog that changes them. You see the role chips, the Manage Roles dialog called Portal Access, one card for each portal with its role switches, the locked User role, the portal links, and the Cancel and Save buttons. The dialog is closed with Cancel.
+
+MCP tools: users_roles (R), users_add_user_role (W), users_remove_user_role (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:15 Why it exists
+- 0:20 Who uses it
+- 0:26 What you can do
+- 1:01 Do it with MCP
+- 1:20 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:16 यह क्यों है
+- 0:23 कौन इस्तेमाल करता है
+- 0:30 आप क्या कर सकते हैं
+- 1:06 MCP से कैसे करें
+- 1:27 समापन
+
+Shown where (EN):
+- 0:05 The role chips and Manage Roles
+- 0:15 Why: roles decide the consoles
+- 0:21 Who changes roles
+- 0:26 Portal Access dialog: one card per portal
+- 0:45 Locked User role, Cancel
+- 1:01 MCP: users_roles, users_add_user_role, users_remove_user_role
+
+### ADM-025: Host categories editor for HOST users
+
+Hindi title: HOST यूज़र के लिए Host categories एडिटर
+
+Length: EN 1:21, HI 1:24. Tags: Admin, user details, access, host categories, HOST.
+
+The list of Super category, Category and Sub category that a host is approved for. You see the Host role switch in Portal Access, which opens the editor, the category rows, and why the list limits which pods a host can create. The dialog is closed without saving.
+
+MCP tools: hosts_host_by_user (R), hosts_admin_set_host_categories (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:16 Why it exists
+- 0:21 Who uses it
+- 0:24 What you can do
+- 0:54 Do it with MCP
+- 1:16 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:15 यह क्यों है
+- 0:21 कौन इस्तेमाल करता है
+- 0:25 आप क्या कर सकते हैं
+- 0:56 MCP से कैसे करें
+- 1:19 समापन
+
+Shown where (EN):
+- 0:05 What host categories are
+- 0:16 Why: limit which pods a host creates
+- 0:21 Who sets it
+- 0:25 Host switch and the category editor
+- 0:40 Add rows, save; Cancel
+- 0:55 MCP: hosts_host_by_user, hosts_admin_set_host_categories
 

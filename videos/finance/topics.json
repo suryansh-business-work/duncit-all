@@ -2546,7 +2546,7 @@
    "language": "en",
    "video": "FIN-025",
    "title": "Payment Trace: find any payment by ID",
-   "start": 24.1,
+   "start": 24,
    "time": "0:24",
    "playlist": "D",
    "playlist_name": "Payments"
@@ -2556,7 +2556,7 @@
    "language": "en",
    "video": "FIN-025",
    "title": "Payment Trace: find any payment by ID",
-   "start": 35,
+   "start": 34.9,
    "time": "0:34",
    "playlist": "D",
    "playlist_name": "Payments"
@@ -2566,7 +2566,7 @@
    "language": "en",
    "video": "FIN-025",
    "title": "Payment Trace: find any payment by ID",
-   "start": 72.4,
+   "start": 72.3,
    "time": "1:12",
    "playlist": "D",
    "playlist_name": "Payments"
@@ -2936,7 +2936,7 @@
    "language": "en",
    "video": "FIN-029",
    "title": "Failed Payments: refund, review and not refundable",
-   "start": 16.8,
+   "start": 16.4,
    "time": "0:16",
    "playlist": "E",
    "playlist_name": "Failed payments"
@@ -2946,7 +2946,7 @@
    "language": "en",
    "video": "FIN-029",
    "title": "Failed Payments: refund, review and not refundable",
-   "start": 27.7,
+   "start": 27.3,
    "time": "0:27",
    "playlist": "E",
    "playlist_name": "Failed payments"
@@ -2956,8 +2956,8 @@
    "language": "en",
    "video": "FIN-029",
    "title": "Failed Payments: refund, review and not refundable",
-   "start": 35.4,
-   "time": "0:35",
+   "start": 34.9,
+   "time": "0:34",
    "playlist": "E",
    "playlist_name": "Failed payments"
   },
@@ -2966,7 +2966,7 @@
    "language": "en",
    "video": "FIN-029",
    "title": "Failed Payments: refund, review and not refundable",
-   "start": 75.9,
+   "start": 75.5,
    "time": "1:15",
    "playlist": "E",
    "playlist_name": "Failed payments"
@@ -2986,8 +2986,8 @@
    "language": "hi",
    "video": "FIN-029",
    "title": "Failed Payments: रिफंड, रिव्यू और Not Refundable",
-   "start": 35,
-   "time": "0:35",
+   "start": 16.2,
+   "time": "0:16",
    "playlist": "E",
    "playlist_name": "Failed payments"
   },
@@ -2996,8 +2996,8 @@
    "language": "hi",
    "video": "FIN-029",
    "title": "Failed Payments: रिफंड, रिव्यू और Not Refundable",
-   "start": 46.3,
-   "time": "0:46",
+   "start": 27.5,
+   "time": "0:27",
    "playlist": "E",
    "playlist_name": "Failed payments"
   },
@@ -3006,8 +3006,8 @@
    "language": "hi",
    "video": "FIN-029",
    "title": "Failed Payments: रिफंड, रिव्यू और Not Refundable",
-   "start": 54.5,
-   "time": "0:54",
+   "start": 35.7,
+   "time": "0:35",
    "playlist": "E",
    "playlist_name": "Failed payments"
   },
@@ -3016,8 +3016,8 @@
    "language": "hi",
    "video": "FIN-029",
    "title": "Failed Payments: रिफंड, रिव्यू और Not Refundable",
-   "start": 98.4,
-   "time": "1:38",
+   "start": 79.5,
+   "time": "1:19",
    "playlist": "E",
    "playlist_name": "Failed payments"
   },

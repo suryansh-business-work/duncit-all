@@ -51,12 +51,22 @@ afterEach(() => {
 
 const waCalls = (event: string) => (whatsappService.send as unknown as jest.Mock).mock.calls.filter(([input]) => input.event === event);
 
+/**
+ * The venue accepts. The copies go out after the move returns, so they are
+ * waited for here: left running, they would land in the next test's spies.
+ */
+async function accept(w: World, slotId: string): Promise<void> {
+  const send = jest.spyOn(agreementNotify, 'sendVenueAgreement');
+  await venueSlotService.approveRequest(w.ownerId, slotId, 1);
+  await Promise.allSettled(send.mock.results.map((result) => result.value));
+}
+
 /** The host's offer, accepted by the venue as it stands, with the host's minimum of paid guests on the pod. */
 async function agreedWorld(minPaid: number | null = 8): Promise<{ w: World; slotId: string }> {
   const w = await seedWorld();
   await PodModel.updateOne({ _id: w.podId }, { $set: { min_paid_guests: minPaid } });
   const slotId = await placeOffer(messages, w);
-  await venueSlotService.approveRequest(w.ownerId, slotId, 1);
+  await accept(w, slotId);
   return { w, slotId };
 }
 
@@ -158,7 +168,7 @@ describe('the venue accepts the host’s offer', () => {
     const w = await seedWorld();
     await PodModel.updateOne({ _id: w.podId }, { $set: { pod_type: 'FREE', pod_amount: 0 } });
     const slotId = await placeOffer(messages, w);
-    await venueSlotService.approveRequest(w.ownerId, slotId, 1);
+    await accept(w, slotId);
     expect(await agreementOf(w.podId)).toMatchObject({
       ticket_price: 0,
       host_payout_min: 0,

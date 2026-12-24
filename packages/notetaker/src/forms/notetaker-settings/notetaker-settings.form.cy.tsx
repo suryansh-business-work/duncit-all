@@ -6,6 +6,9 @@ import { rule, settings } from '../../../__tests__/fixtures';
 import type { NotetakerSettings } from '../../operations';
 import NotetakerSettingsForm from './notetaker-settings.form';
 
+// Every test mounts the whole settings form (and one mounts twenty rule cards): a shared CI runner needs more than the 5 s default.
+vi.setConfig({ testTimeout: 30_000 });
+
 const number = (key: string) => screen.getByRole('spinbutton', { name: new RegExp(en(`notetaker.tech.settings.${key}`).replace(/[()%]/g, '\\$&')) });
 const save = () => userEvent.click(screen.getByRole('button', { name: en('notetaker.tech.settings.save') }));
 const openTab = (user: ReturnType<typeof userEvent.setup>, source: string) => user.click(screen.getByRole('tab', { name: en(`notetaker.console.title.${source}`) }));

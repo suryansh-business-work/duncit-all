@@ -88,8 +88,8 @@ export const tutorialEngagementService = {
     if (args.topic?.trim()) filter.topic = args.topic.trim();
     if (args.app?.trim()) filter.apps = args.app.trim();
     const conditions: Record<string, unknown>[] = [];
-    // Spoken in it, or with a version that is.
-    if (args.language) conditions.push({ $or: [{ language: args.language }, { 'audio_versions.language': args.language }] });
+    // Spoken in it, or with a version that is. One row per video only PREFERS the language (see uniqueRows).
+    if (args.language && !args.unique) conditions.push({ $or: [{ language: args.language }, { 'audio_versions.language': args.language }] });
     const search = args.search?.trim();
     if (search) {
       const regex = escapedSearchRegex(search);

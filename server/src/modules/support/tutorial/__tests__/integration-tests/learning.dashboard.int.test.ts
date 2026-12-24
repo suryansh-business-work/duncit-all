@@ -147,6 +147,8 @@ describe('myLearningDashboard: the figures', () => {
     expect(dashboard).toMatchObject({ videos_total: 0, percent_complete: 0, hours_total_content: 0, bytes_total: 0, playlists: [] });
     expect(dashboard.portals).toEqual([
       { portal: 'support', label: 'Support', videos_total: 0, videos_completed: 0, seconds_total: 0, seconds_watched: 0, bytes_total: 0 },
+      // A support seat opens the Admin console too, so its training is theirs to watch.
+      { portal: 'admin', label: 'Admin', videos_total: 0, videos_completed: 0, seconds_total: 0, seconds_watched: 0, bytes_total: 0 },
     ]);
   });
 

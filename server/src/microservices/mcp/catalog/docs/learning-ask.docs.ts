@@ -11,6 +11,7 @@ export const LEARNING_ASK_DOCS: FieldDocs = {
   'MUTATION:askLearningAi': {
     summary: `Asks the Learning videos a question and answers ONLY from the saved subtitles of videos the signed-in person may watch, the ones they have watched first. It says plainly when the videos do not cover the question, and returns the video seconds the answer came from. It spends the person’s AI allowance and is limited to ${ASK_RATE_LIMIT} questions every ${ASK_RATE_WINDOW_MS / 60_000} minutes. The question is added to the person’s chat.`,
     args: {
+      input: 'The question and, optionally, where to look for the answer and which chat it belongs to.',
       'input.question': {
         text: `The user’s own question, in Hindi, Hinglish or English, ${QUESTION_MIN} to ${QUESTION_MAX} characters. Use their words; never write a question for them. The answer is in the language it is asked in.`,
         minLength: QUESTION_MIN,

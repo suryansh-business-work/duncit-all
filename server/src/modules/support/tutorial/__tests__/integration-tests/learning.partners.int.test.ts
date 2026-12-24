@@ -5,6 +5,7 @@
  */
 import { makeContext } from '@test/harness';
 import { enableSupport } from '@test/feature-flags';
+import { TutorialTopicModel } from '../../tutorial.model';
 import { tutorialResolvers } from '../../tutorial.resolver';
 import { newId, refusal, tutorial } from './tutorial.helpers';
 
@@ -54,6 +55,10 @@ describe('a member video filed under Partners', () => {
 });
 
 describe('saving a member video under a portal', () => {
+  beforeEach(async () => {
+    await TutorialTopicModel.create({ key: 'joining', label: 'Joining pods' });
+  });
+
   const input = (over: Record<string, unknown> = {}) => ({
     title: 'Open your venue',
     topic: 'joining',

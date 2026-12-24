@@ -1,0 +1,17 @@
+Verification logs: vendor checks and bank checks
+
+The log under the review rows. You see the vendor checks table with When, Check, Document, Vendor and Outcome, the bank checks table with its filters, and the past reviews, with who decided. Everything is read only.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:19 Who uses it
+0:22 What you can do
+0:48 Do it with MCP
+1:04 Outro
+
+MCP tools: users_verification_logs_table (read-only)
+Sample prompt: "Show the last 10 verification vendor checks for Asha with their outcomes."
+
+#Duncit #Admin #userdetails #verificationlogs #vendorcheck #bankcheck

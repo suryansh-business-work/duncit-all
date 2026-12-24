@@ -1,0 +1,100 @@
+1
+00:00:05,852 --> 00:00:10,920
+Followers shows who follows each of our
+accounts, by network, and the messages
+
+2
+00:00:10,940 --> 00:00:11,990
+sent to them.
+
+3
+00:00:12,786 --> 00:00:13,686
+Why?
+
+4
+00:00:14,161 --> 00:00:19,061
+Networks let you message only some
+followers, and only at some times.
+
+5
+00:00:19,774 --> 00:00:22,261
+The list says who can be messaged now.
+
+6
+00:00:23,057 --> 00:00:25,457
+Managers keep the lists up to date.
+
+7
+00:00:26,252 --> 00:00:30,495
+Each account has a card:
+how many follow it, how many are listed
+
+8
+00:00:30,515 --> 00:00:35,365
+here, how many can be messaged now,
+and when the list was last updated.
+
+9
+00:00:36,015 --> 00:00:40,832
+Instagram gives no full list;
+it answers only about people who wrote to
+
+10
+00:00:40,852 --> 00:00:41,752
+you.
+
+11
+00:00:42,150 --> 00:00:45,450
+Update list asks the network again where
+it can.
+
+12
+00:00:46,113 --> 00:00:51,055
+For everyone else, Add file takes the
+followers file the network gives you,
+
+13
+00:00:51,075 --> 00:00:57,118
+such as Instagram's followers JSON,
+a CSV or plain text, with a box to say it
+
+14
+00:00:57,138 --> 00:00:59,525
+holds every follower and a how-to.
+
+15
+00:01:00,188 --> 00:01:02,600
+We do not update or upload here.
+
+16
+00:01:03,392 --> 00:01:08,317
+With MCP, ask: how many followers can we
+message right now?
+
+17
+00:01:08,967 --> 00:01:10,917
+The assistant reads
+marketing_social_follower_accounts.
+
+18
+00:01:13,242 --> 00:01:17,647
+marketing_read_social_followers,
+which on X charges per follower,
+
+19
+00:01:17,667 --> 00:01:21,905
+and marketing_import_social_followers each
+ask you to confirm.
+
+20
+00:01:23,699 --> 00:01:28,092
+Next, The followers table:
+message one, open chat,
+
+21
+00:01:28,112 --> 00:01:29,324
+do-not-message.
+
+22
+00:01:29,974 --> 00:01:31,412
+Thanks for watching.

@@ -1,0 +1,17 @@
+The Comments queue: tabs, cards and table
+
+Direct Messages › Comments: every comment and Threads reply from every connected account in one queue, the All, Comments and Threads replies tabs, the Open, Flagged, Unassigned and Mine cards as filters, and the table with kind, sentiment, AI action, network, status and last activity.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:22 Who uses it
+0:26 What you can do
+0:55 Do it with MCP
+1:17 Outro
+
+MCP tools: marketing_social_inbox_table (read-only), marketing_social_inbox_items_table (read-only), marketing_social_inbox_summary (read-only), marketing_social_inbox_comment (read-only)
+Sample prompt: "Show open negative comments nobody owns."
+
+#Duncit #Marketing #comments #queue #sentiment #community

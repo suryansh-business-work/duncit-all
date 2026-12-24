@@ -1,0 +1,180 @@
+{
+  "id": "ADM-037",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (लिस्ट, क्रिएट, 17 user tabs)"
+  },
+  "order": 20,
+  "language": "hi",
+  "summary": "एक व्यक्ति के लिए आया पैसा, लौटा पैसा और Duncit Coins। आप चार summary tiles, Payments और Refunds tables और coin ledger देखेंगे। यहाँ से पैसा हिल नहीं सकता।",
+  "covers": [
+    {
+      "topic": "Money in, money back, coins",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: settle questions fast",
+      "start": 17,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 23.8,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "The four tiles",
+      "start": 27.8,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "Payments and refunds",
+      "start": 47.7,
+      "time": "0:47",
+      "seg": "s05"
+    },
+    {
+      "topic": "The coin ledger",
+      "start": 64.2,
+      "time": "1:04",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: finance_user_finance_summary, finance_payments_table, finance_user_refunds_table, loyalty_coin_transactions_table",
+      "start": 75.8,
+      "time": "1:15",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 102.67,
+  "title": "Payment और Refund लॉग्स, कॉइन लेजर के साथ",
+  "description": "एक व्यक्ति के लिए आया पैसा, लौटा पैसा और Duncit Coins। आप चार summary tiles, Payments और Refunds tables और coin ledger देखेंगे। यहाँ से पैसा हिल नहीं सकता।",
+  "labels": [
+    "Admin",
+    "user details",
+    "payments",
+    "refunds",
+    "coins"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.73,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 23.48,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 27.5,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 75.54,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 97.77,
+      "time": "1:37",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_user_finance_summary",
+      "mode": "R"
+    },
+    {
+      "name": "finance_payments_table",
+      "mode": "R"
+    },
+    {
+      "name": "finance_user_refunds_table",
+      "mode": "R"
+    },
+    {
+      "name": "loyalty_coin_transactions_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "What did Asha pay and get refunded in total, and what is her coin balance?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-037.hi.1080p.mp4",
+    "ADM-037.hi.720p.mp4",
+    "ADM-037.hi.480p.mp4",
+    "ADM-037.hi.360p.mp4",
+    "ADM-037.hi.srt",
+    "ADM-037.hi.vtt",
+    "ADM-037.hi.transcript.txt",
+    "ADM-037.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-037.hi.1080p.mp4",
+      "bytes": 15543015
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-037.hi.720p.mp4",
+      "bytes": 7248404
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-037.hi.480p.mp4",
+      "bytes": 3786531
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-037.hi.360p.mp4",
+      "bytes": 2355644
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T02:44:34.274Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "Read only, on the owner own account, so the payment and order ids on screen belong to test bookings. The tab has no refund or payout button. Refunds are made in the Finance console, never from here."
+}

@@ -1,0 +1,177 @@
+{
+  "id": "MKT-049",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "डायरेक्ट मैसेज, कमेंट, फॉलोअर और DM ऑटोमेशन"
+  },
+  "order": 11,
+  "language": "hi",
+  "summary": "एक comment पर काम: owner assign करना, AI Suggest reply, reply form, Done या Spam mark करना, और network पर delete, जो वापस नहीं होता पर हमारी copy रहती है। Editors reply करते हैं; managers और city admins delete करते हैं।",
+  "covers": [
+    {
+      "topic": "एक comment पर काम",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: सबके सामने, सुरक्षित जवाब",
+      "start": 14.8,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: editors reply, managers delete",
+      "start": 23.5,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Assign, Suggest reply, reply",
+      "start": 30.2,
+      "time": "0:30",
+      "seg": "s04"
+    },
+    {
+      "topic": "Done, Spam और delete",
+      "start": 48.4,
+      "time": "0:48",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: assign, status, suggest, reply, delete",
+      "start": 62.4,
+      "time": "1:02",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 93.27,
+  "title": "एक comment: assign, AI draft, reply, done या delete",
+  "description": "एक comment पर काम: owner assign करना, AI Suggest reply, reply form, Done या Spam mark करना, और network पर delete, जो वापस नहीं होता पर हमारी copy रहती है। Editors reply करते हैं; managers और city admins delete करते हैं।",
+  "labels": [
+    "Marketing",
+    "comments",
+    "reply",
+    "AI draft",
+    "moderation"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.53,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 23.21,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 29.86,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 62.05,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 87.33,
+      "time": "1:27",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_assign_social_comment",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_set_social_comment_status",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_suggest_social_reply",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_reply_to_social_comment",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_delete_social_comment",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "Draft replies to the 3 oldest open comments; send none.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-049.hi.1080p.mp4",
+    "MKT-049.hi.720p.mp4",
+    "MKT-049.hi.480p.mp4",
+    "MKT-049.hi.360p.mp4",
+    "MKT-049.hi.srt",
+    "MKT-049.hi.vtt",
+    "MKT-049.hi.transcript.txt",
+    "MKT-049.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-049.hi.1080p.mp4",
+      "bytes": 14128358
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-049.hi.720p.mp4",
+      "bytes": 6411466
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-049.hi.480p.mp4",
+      "bytes": 3517271
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-049.hi.360p.mp4",
+      "bytes": 2254670
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "The drawer of a real comment is opened and Suggest reply writes an AI draft, but Send, Assign, Mark done, Mark spam and Delete were not pressed: they change a real comment or post on the network.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T02:53:21.216Z",
+  "playlist_dir": "E-direct-messages-comments-followers-and-dm-automation"
+}

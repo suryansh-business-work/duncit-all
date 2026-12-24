@@ -1,0 +1,17 @@
+Shop orders टैब
+
+व्यक्ति ने pod shop के जो product orders दिए। आप table देखेंगे: order number, items, total, status, delivery, refund और cancel reason, और order number से search।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:21 कौन इस्तेमाल करता है
+0:23 आप क्या कर सकते हैं
+0:50 MCP से कैसे करें
+1:05 समापन
+
+MCP tools: partner_brand_user_product_orders_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "List Asha's shop orders and their delivery status."
+
+#Duncit #Admin #userdetails #shoporders #podshop

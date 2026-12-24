@@ -1,0 +1,17 @@
+Survey: share a public link, revoke and delete
+
+Generate a public survey link on a lead, see the page the person opens without a login, revoke the link so it stops working, and delete the entry from the log after confirming.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:12 Why it exists
+0:18 Who uses it
+0:22 What you can do
+1:10 Do it with MCP
+1:23 Outro
+
+MCP tools: onboarding_generate_lead_survey_link (writes), onboarding_revoke_lead_survey_link (writes), onboarding_delete_lead_survey_entry (writes)
+Sample prompt: "Generate a survey link for this lead."
+
+#Duncit #CRM #Survey #publiclink #revoke #MCP

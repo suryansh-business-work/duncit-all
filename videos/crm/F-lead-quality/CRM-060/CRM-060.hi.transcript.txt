@@ -1,0 +1,23 @@
+क्वालिटी एनालिटिक्स (1/2): स्कोर, रेट, डिस्ट्रीब्यूशन, ट्रेंड
+CRM-060 · HI
+
+[0:05] यह क्या है
+Leads के अंदर Lead Quality Analytics दिखाता है कि CRM की लीड published model से कैसा स्कोर करती हैं, हर लीड पर रखे स्कोर से निकालकर।
+
+[0:15] यह क्यों है
+आप देखते हैं कि डेटा की quality हफ़्ते दर हफ़्ते बेहतर हो रही है या नहीं।
+
+[0:22] कौन इस्तेमाल करता है
+CRM managers, जो हर हफ़्ते lead quality देखते हैं।
+
+[0:27] आप क्या कर सकते हैं
+हर card एक lead type है: ring में average score, कितनी scored हैं, qualified और not qualified, pending verification, gate में fail, और कितने items अभी verify होने बाकी हैं।
+ऊपर के tabs एक type पर ध्यान देते हैं। Venue lead चुनिए: अब पूरा पेज सिर्फ़ venue लीड गिनता है।
+Score distribution हर 20-point band में लीड गिनता है; ज़्यादातर venue लीड 60 से 79 के बीच हैं। Classifications उन्हें band के नाम से गिनता है। Show table chart को numbers में बदल देता है।
+Weekly trend पिछले बारह हफ़्तों में हर हफ़्ते बनी लीड का average score दिखाता है। गिरावट का मतलब है कि उस हफ़्ते कमज़ोर लीड आईं।
+
+[1:14] MCP से कैसे करें
+MCP में पूछिए: venue लीड का quality सारांश दो। crm_crm_lead_quality_analytics एक lead type या पाँचों के लिए वही numbers देता है।
+
+[1:26] समापन
+अगले वीडियो में शहर, origins, gaps और top leads। धन्यवाद।

@@ -1,0 +1,56 @@
+{
+  "id": "MKT-054",
+  "lang": "hi",
+  "duration": 91.59,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 10.1,
+      "text": "तीन और tabs: Message log, List updates और Settings।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 10.76,
+      "end": 17.09,
+      "text": "क्यों? साबित करने के लिए कि क्या और किसे भेजा गया, और limits में रहने के लिए।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 18.39,
+      "end": 20.44,
+      "text": "Managers इन्हें देखते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 21.1,
+      "end": 43.6,
+      "text": "Message log follower को भेजा हर message दिखाता है: queued, sending, sent, failed या skipped, वजह, किसने भेजा और कब के साथ। List updates हर list read दिखाता है: कब शुरू हुआ, network, account, पूरी list थी या हिस्सा, नए, लौटे और गए, और किसने चलाया, हाथ से या schedule ने।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 44.25,
+      "end": 63.54,
+      "text": "Settings तय करती हैं कि lists खुद update हों या नहीं, जिन्होंने हमें लिखा उनके बारे में Instagram से पूछें या नहीं, X followers पढ़ें या नहीं, जिसमें पैसा लगता है, कई लोगों को एक साथ message हो सकता है या नहीं, hours, और limits। हम यहाँ सेव नहीं करते।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 64.2,
+      "end": 82.06,
+      "text": "MCP से आखिरी list updates और follower settings माँगिए। असिस्टेंट marketing_social_follower_messages_table, marketing_social_follower_reads_table और marketing_social_follower_settings पढ़ता है। marketing_update_social_follower_settings confirm माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 83.72,
+      "end": 90.69,
+      "text": "अगले वीडियो में DM Automation 1: AI auto-reply switches और caps। धन्यवाद।"
+    }
+  ]
+}

@@ -1,0 +1,1646 @@
+{
+ "portal": "onboarding",
+ "playlist": {
+  "letter": "I",
+  "name": "Strategic Onboarding"
+ },
+ "videos": [
+  {
+   "id": "ONB-069",
+   "playlist": "I",
+   "order": 3,
+   "path": "I-strategic-onboarding/ONB-069",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "The map and measuring distance",
+    "hi": "मैप और दूरी नापना"
+   },
+   "duration_seconds": {
+    "en": 88.63,
+    "hi": 96.17
+   },
+   "summary": {
+    "en": "In an anchor's nearby workspace a map shows the search circle and a pin for every match. A match panel shows the straight line, driving and walking distance.",
+    "hi": "Anchor के nearby workspace में map search circle और हर match का pin दिखाता है। Match panel सीधी रेखा, driving और walking दूरी दिखाता है।"
+   },
+   "tags": [
+    "Onboarding",
+    "Strategic Onboarding",
+    "map",
+    "distance",
+    "routes"
+   ],
+   "mcp_tools": [
+    {
+     "name": "strategic_get_mapping_results",
+     "mode": "R"
+    },
+    {
+     "name": "strategic_calculate_distance",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 21.87,
+      "time": "0:21",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.26,
+      "time": "0:29",
+      "title": "What it is used for"
+     },
+     {
+      "start": 31.89,
+      "time": "0:31",
+      "title": "What you can do"
+     },
+     {
+      "start": 67.7,
+      "time": "1:07",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 83.74,
+      "time": "1:23",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.93,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29.04,
+      "time": "0:29",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 32.68,
+      "time": "0:32",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 74.05,
+      "time": "1:14",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 91.25,
+      "time": "1:31",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The map and the distances",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: real travel distance",
+      "start": 22.2,
+      "time": "0:22",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 29.6,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "The legend, Fit all and Hide map",
+      "start": 32.2,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Measure driving and walking",
+      "start": 46.7,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_get_mapping_results, strategic_calculate_distance",
+      "start": 68,
+      "time": "1:07",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The map and the distances",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: real travel distance",
+      "start": 21.2,
+      "time": "0:21",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 29.3,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "The legend, Fit all and Hide map",
+      "start": 33,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Measure driving and walking",
+      "start": 48.5,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_get_mapping_results, strategic_calculate_distance",
+      "start": 74.4,
+      "time": "1:14",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-070",
+   "playlist": "I",
+   "order": 4,
+   "path": "I-strategic-onboarding/ONB-070",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Matches table and shortlists",
+    "hi": "मैच टेबल और शॉर्टलिस्ट"
+   },
+   "duration_seconds": {
+    "en": 95.33,
+    "hi": 107.43
+   },
+   "summary": {
+    "en": "The matches table lists the nearby records with their type, distance, CRM status, who is working on them, contact, category and two scores. Tick rows to measure routes or to save them as a shortlist.",
+    "hi": "Matches table पास के records को उनके type, दूरी, CRM status, उन पर कौन काम कर रहा है, contact, category और दो scores के साथ दिखाती है। Rows tick करके routes नापिए या उन्हें shortlist में सेव कीजिए।"
+   },
+   "tags": [
+    "Onboarding",
+    "Strategic Onboarding",
+    "matches",
+    "shortlist",
+    "scores"
+   ],
+   "mcp_tools": [
+    {
+     "name": "strategic_get_mapping_results",
+     "mode": "R"
+    },
+    {
+     "name": "strategic_calculate_rule_compatibility",
+     "mode": "R"
+    },
+    {
+     "name": "strategic_save_shortlist",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 25.8,
+      "time": "0:25",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.51,
+      "time": "0:30",
+      "title": "What it is used for"
+     },
+     {
+      "start": 32.97,
+      "time": "0:32",
+      "title": "What you can do"
+     },
+     {
+      "start": 78.29,
+      "time": "1:18",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 90.42,
+      "time": "1:30",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 33.6,
+      "time": "0:33",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 38.92,
+      "time": "0:38",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 41.35,
+      "time": "0:41",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 88.88,
+      "time": "1:28",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 102.54,
+      "time": "1:42",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The matches table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one saved list",
+      "start": 26.1,
+      "time": "0:26",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 30.8,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Live status and rule scores",
+      "start": 33.3,
+      "time": "0:33",
+      "seg": "s04"
+     },
+     {
+      "topic": "Tick rows and the Shortlists drawer",
+      "start": 47.8,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_get_mapping_results, strategic_calculate_rule_compatibility, strategic_save_shortlist",
+      "start": 78.6,
+      "time": "1:18",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The matches table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one saved list",
+      "start": 33.9,
+      "time": "0:33",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 39.2,
+      "time": "0:39",
+      "seg": "s03"
+     },
+     {
+      "topic": "Live status and rule scores",
+      "start": 41.7,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "Tick rows and the Shortlists drawer",
+      "start": 57.9,
+      "time": "0:57",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_get_mapping_results, strategic_calculate_rule_compatibility, strategic_save_shortlist",
+      "start": 89.2,
+      "time": "1:29",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-071",
+   "playlist": "I",
+   "order": 5,
+   "path": "I-strategic-onboarding/ONB-071",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "The contact drawer",
+    "hi": "कॉन्टैक्ट ड्रॉअर"
+   },
+   "duration_seconds": {
+    "en": 93.67,
+    "hi": 96.17
+   },
+   "summary": {
+    "en": "The contact drawer of a match shows its phone, its source, the address, the Instagram link and the CRM status, with buttons to open the CRM lead and the directions.",
+    "hi": "Match का contact drawer उसका phone, उसका source, address, Instagram link और CRM status दिखाता है, CRM lead और directions खोलने वाले buttons के साथ।"
+   },
+   "tags": [
+    "Onboarding",
+    "Strategic Onboarding",
+    "contact",
+    "audit log",
+    "CRM"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_strategic_nearby_contact",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 32.91,
+      "time": "0:32",
+      "title": "Why it exists"
+     },
+     {
+      "start": 38.72,
+      "time": "0:38",
+      "title": "What it is used for"
+     },
+     {
+      "start": 42.07,
+      "time": "0:42",
+      "title": "What you can do"
+     },
+     {
+      "start": 75.14,
+      "time": "1:15",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 88.76,
+      "time": "1:28",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 32.48,
+      "time": "0:32",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 38.67,
+      "time": "0:38",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 42.34,
+      "time": "0:42",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 77.14,
+      "time": "1:17",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 91.28,
+      "time": "1:31",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The contact drawer",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: every read is audited",
+      "start": 33.2,
+      "time": "0:33",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 39,
+      "time": "0:39",
+      "seg": "s03"
+     },
+     {
+      "topic": "Phone, address, Instagram and links",
+      "start": 42.4,
+      "time": "0:42",
+      "seg": "s04"
+     },
+     {
+      "topic": "Messages and the audit log",
+      "start": 61.7,
+      "time": "1:01",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_strategic_nearby_contact",
+      "start": 75.4,
+      "time": "1:15",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The contact drawer",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: every read is audited",
+      "start": 32.8,
+      "time": "0:32",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 39,
+      "time": "0:38",
+      "seg": "s03"
+     },
+     {
+      "topic": "Phone, address, Instagram and links",
+      "start": 42.6,
+      "time": "0:42",
+      "seg": "s04"
+     },
+     {
+      "topic": "Messages and the audit log",
+      "start": 62.3,
+      "time": "1:02",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_strategic_nearby_contact",
+      "start": 77.4,
+      "time": "1:17",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-072",
+   "playlist": "I",
+   "order": 6,
+   "path": "I-strategic-onboarding/ONB-072",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Import a PDF and export",
+    "hi": "PDF इम्पोर्ट और एक्सपोर्ट"
+   },
+   "duration_seconds": {
+    "en": 80.37,
+    "hi": 84.07
+   },
+   "summary": {
+    "en": "Import PDF reads a PDF into the workspace to show who is already in Duncit. Download gives a PDF report or an Excel sheet of the nearby list.",
+    "hi": "Import PDF एक PDF को workspace में पढ़ता है ताकि दिखे कि कौन पहले से Duncit में है। Download nearby list की PDF report या Excel sheet देता है।"
+   },
+   "tags": [
+    "Onboarding",
+    "Strategic Onboarding",
+    "import",
+    "export",
+    "PDF",
+    "Excel"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_read_strategic_nearby_pdf",
+     "mode": "W"
+    },
+    {
+     "name": "strategic_export_mapping",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 20.95,
+      "time": "0:20",
+      "title": "Why it exists"
+     },
+     {
+      "start": 24.98,
+      "time": "0:24",
+      "title": "What it is used for"
+     },
+     {
+      "start": 27.45,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 57.28,
+      "time": "0:57",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 75.45,
+      "time": "1:15",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 21.8,
+      "time": "0:21",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.53,
+      "time": "0:26",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 28.96,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 59.12,
+      "time": "0:59",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 79.18,
+      "time": "1:19",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Import and Download in the workspace",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: bring lists in, share results out",
+      "start": 21.2,
+      "time": "0:21",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 25.3,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Import a PDF",
+      "start": 27.7,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Download as PDF or Excel",
+      "start": 43,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_read_strategic_nearby_pdf, strategic_export_mapping",
+      "start": 57.6,
+      "time": "0:57",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Import and Download in the workspace",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: bring lists in, share results out",
+      "start": 22.1,
+      "time": "0:22",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Import a PDF",
+      "start": 29.3,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Download as PDF or Excel",
+      "start": 44.8,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_read_strategic_nearby_pdf, strategic_export_mapping",
+      "start": 59.4,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-073",
+   "playlist": "I",
+   "order": 7,
+   "path": "I-strategic-onboarding/ONB-073",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Nearby settings: auto-refresh",
+    "hi": "नियरबाय सेटिंग: ऑटो-रिफ्रेश"
+   },
+   "duration_seconds": {
+    "en": 72.6,
+    "hi": 75.53
+   },
+   "summary": {
+    "en": "The Automatic update drawer shows when the nearby lists were last updated and when the next update runs, and it holds the switch, the number of days, the time and the radius for a new list.",
+    "hi": "Automatic update drawer दिखाता है कि nearby lists आख़िरी बार कब update हुईं और अगला update कब चलेगा, और इसमें switch, दिनों की संख्या, समय और नई list का radius है।"
+   },
+   "tags": [
+    "Onboarding",
+    "Strategic Onboarding",
+    "settings",
+    "auto-refresh"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_strategic_nearby_settings",
+     "mode": "R"
+    },
+    {
+     "name": "onboarding_update_strategic_nearby_settings",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.86,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.18,
+      "time": "0:22",
+      "title": "What it is used for"
+     },
+     {
+      "start": 24.64,
+      "time": "0:24",
+      "title": "What you can do"
+     },
+     {
+      "start": 54.05,
+      "time": "0:54",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 67.69,
+      "time": "1:07",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.26,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.39,
+      "time": "0:22",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 24.83,
+      "time": "0:24",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 57.61,
+      "time": "0:57",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 70.62,
+      "time": "1:10",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The Automatic update drawer",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: lists stay fresh",
+      "start": 18.2,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 22.5,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Next update, last update and the counts",
+      "start": 24.9,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "The switch, days, time and radius",
+      "start": 36.8,
+      "time": "0:36",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_strategic_nearby_settings, onboarding_update_strategic_nearby_settings",
+      "start": 54.4,
+      "time": "0:54",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The Automatic update drawer",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: lists stay fresh",
+      "start": 18.6,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 22.7,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Next update, last update and the counts",
+      "start": 25.1,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "The switch, days, time and radius",
+      "start": 39.9,
+      "time": "0:39",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_strategic_nearby_settings, onboarding_update_strategic_nearby_settings",
+      "start": 57.9,
+      "time": "0:57",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "The map and the distances",
+   "language": "en",
+   "video": "ONB-069",
+   "title": "The map and measuring distance",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Why: real travel distance",
+   "language": "en",
+   "video": "ONB-069",
+   "title": "The map and measuring distance",
+   "start": 22.2,
+   "time": "0:22",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-069",
+   "title": "The map and measuring distance",
+   "start": 29.6,
+   "time": "0:29",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "The legend, Fit all and Hide map",
+   "language": "en",
+   "video": "ONB-069",
+   "title": "The map and measuring distance",
+   "start": 32.2,
+   "time": "0:32",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Measure driving and walking",
+   "language": "en",
+   "video": "ONB-069",
+   "title": "The map and measuring distance",
+   "start": 46.7,
+   "time": "0:46",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "MCP: strategic_get_mapping_results, strategic_calculate_distance",
+   "language": "en",
+   "video": "ONB-069",
+   "title": "The map and measuring distance",
+   "start": 68,
+   "time": "1:07",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "The map and the distances",
+   "language": "hi",
+   "video": "ONB-069",
+   "title": "मैप और दूरी नापना",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Why: real travel distance",
+   "language": "hi",
+   "video": "ONB-069",
+   "title": "मैप और दूरी नापना",
+   "start": 21.2,
+   "time": "0:21",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-069",
+   "title": "मैप और दूरी नापना",
+   "start": 29.3,
+   "time": "0:29",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "The legend, Fit all and Hide map",
+   "language": "hi",
+   "video": "ONB-069",
+   "title": "मैप और दूरी नापना",
+   "start": 33,
+   "time": "0:32",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Measure driving and walking",
+   "language": "hi",
+   "video": "ONB-069",
+   "title": "मैप और दूरी नापना",
+   "start": 48.5,
+   "time": "0:48",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "MCP: strategic_get_mapping_results, strategic_calculate_distance",
+   "language": "hi",
+   "video": "ONB-069",
+   "title": "मैप और दूरी नापना",
+   "start": 74.4,
+   "time": "1:14",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "The matches table",
+   "language": "en",
+   "video": "ONB-070",
+   "title": "Matches table and shortlists",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Why: one saved list",
+   "language": "en",
+   "video": "ONB-070",
+   "title": "Matches table and shortlists",
+   "start": 26.1,
+   "time": "0:26",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-070",
+   "title": "Matches table and shortlists",
+   "start": 30.8,
+   "time": "0:30",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Live status and rule scores",
+   "language": "en",
+   "video": "ONB-070",
+   "title": "Matches table and shortlists",
+   "start": 33.3,
+   "time": "0:33",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Tick rows and the Shortlists drawer",
+   "language": "en",
+   "video": "ONB-070",
+   "title": "Matches table and shortlists",
+   "start": 47.8,
+   "time": "0:47",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "MCP: strategic_get_mapping_results, strategic_calculate_rule_compatibility, strategic_save_shortlist",
+   "language": "en",
+   "video": "ONB-070",
+   "title": "Matches table and shortlists",
+   "start": 78.6,
+   "time": "1:18",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "The matches table",
+   "language": "hi",
+   "video": "ONB-070",
+   "title": "मैच टेबल और शॉर्टलिस्ट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Why: one saved list",
+   "language": "hi",
+   "video": "ONB-070",
+   "title": "मैच टेबल और शॉर्टलिस्ट",
+   "start": 33.9,
+   "time": "0:33",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-070",
+   "title": "मैच टेबल और शॉर्टलिस्ट",
+   "start": 39.2,
+   "time": "0:39",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Live status and rule scores",
+   "language": "hi",
+   "video": "ONB-070",
+   "title": "मैच टेबल और शॉर्टलिस्ट",
+   "start": 41.7,
+   "time": "0:41",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Tick rows and the Shortlists drawer",
+   "language": "hi",
+   "video": "ONB-070",
+   "title": "मैच टेबल और शॉर्टलिस्ट",
+   "start": 57.9,
+   "time": "0:57",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "MCP: strategic_get_mapping_results, strategic_calculate_rule_compatibility, strategic_save_shortlist",
+   "language": "hi",
+   "video": "ONB-070",
+   "title": "मैच टेबल और शॉर्टलिस्ट",
+   "start": 89.2,
+   "time": "1:29",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "The contact drawer",
+   "language": "en",
+   "video": "ONB-071",
+   "title": "The contact drawer",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Why: every read is audited",
+   "language": "en",
+   "video": "ONB-071",
+   "title": "The contact drawer",
+   "start": 33.2,
+   "time": "0:33",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-071",
+   "title": "The contact drawer",
+   "start": 39,
+   "time": "0:39",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Phone, address, Instagram and links",
+   "language": "en",
+   "video": "ONB-071",
+   "title": "The contact drawer",
+   "start": 42.4,
+   "time": "0:42",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Messages and the audit log",
+   "language": "en",
+   "video": "ONB-071",
+   "title": "The contact drawer",
+   "start": 61.7,
+   "time": "1:01",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "MCP: onboarding_strategic_nearby_contact",
+   "language": "en",
+   "video": "ONB-071",
+   "title": "The contact drawer",
+   "start": 75.4,
+   "time": "1:15",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "The contact drawer",
+   "language": "hi",
+   "video": "ONB-071",
+   "title": "कॉन्टैक्ट ड्रॉअर",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Why: every read is audited",
+   "language": "hi",
+   "video": "ONB-071",
+   "title": "कॉन्टैक्ट ड्रॉअर",
+   "start": 32.8,
+   "time": "0:32",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-071",
+   "title": "कॉन्टैक्ट ड्रॉअर",
+   "start": 39,
+   "time": "0:38",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Phone, address, Instagram and links",
+   "language": "hi",
+   "video": "ONB-071",
+   "title": "कॉन्टैक्ट ड्रॉअर",
+   "start": 42.6,
+   "time": "0:42",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Messages and the audit log",
+   "language": "hi",
+   "video": "ONB-071",
+   "title": "कॉन्टैक्ट ड्रॉअर",
+   "start": 62.3,
+   "time": "1:02",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "MCP: onboarding_strategic_nearby_contact",
+   "language": "hi",
+   "video": "ONB-071",
+   "title": "कॉन्टैक्ट ड्रॉअर",
+   "start": 77.4,
+   "time": "1:17",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Import and Download in the workspace",
+   "language": "en",
+   "video": "ONB-072",
+   "title": "Import a PDF and export",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Why: bring lists in, share results out",
+   "language": "en",
+   "video": "ONB-072",
+   "title": "Import a PDF and export",
+   "start": 21.2,
+   "time": "0:21",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-072",
+   "title": "Import a PDF and export",
+   "start": 25.3,
+   "time": "0:25",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Import a PDF",
+   "language": "en",
+   "video": "ONB-072",
+   "title": "Import a PDF and export",
+   "start": 27.7,
+   "time": "0:27",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Download as PDF or Excel",
+   "language": "en",
+   "video": "ONB-072",
+   "title": "Import a PDF and export",
+   "start": 43,
+   "time": "0:43",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "MCP: onboarding_read_strategic_nearby_pdf, strategic_export_mapping",
+   "language": "en",
+   "video": "ONB-072",
+   "title": "Import a PDF and export",
+   "start": 57.6,
+   "time": "0:57",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Import and Download in the workspace",
+   "language": "hi",
+   "video": "ONB-072",
+   "title": "PDF इम्पोर्ट और एक्सपोर्ट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Why: bring lists in, share results out",
+   "language": "hi",
+   "video": "ONB-072",
+   "title": "PDF इम्पोर्ट और एक्सपोर्ट",
+   "start": 22.1,
+   "time": "0:22",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-072",
+   "title": "PDF इम्पोर्ट और एक्सपोर्ट",
+   "start": 26.8,
+   "time": "0:26",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Import a PDF",
+   "language": "hi",
+   "video": "ONB-072",
+   "title": "PDF इम्पोर्ट और एक्सपोर्ट",
+   "start": 29.3,
+   "time": "0:29",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Download as PDF or Excel",
+   "language": "hi",
+   "video": "ONB-072",
+   "title": "PDF इम्पोर्ट और एक्सपोर्ट",
+   "start": 44.8,
+   "time": "0:44",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "MCP: onboarding_read_strategic_nearby_pdf, strategic_export_mapping",
+   "language": "hi",
+   "video": "ONB-072",
+   "title": "PDF इम्पोर्ट और एक्सपोर्ट",
+   "start": 59.4,
+   "time": "0:59",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "The Automatic update drawer",
+   "language": "en",
+   "video": "ONB-073",
+   "title": "Nearby settings: auto-refresh",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Why: lists stay fresh",
+   "language": "en",
+   "video": "ONB-073",
+   "title": "Nearby settings: auto-refresh",
+   "start": 18.2,
+   "time": "0:18",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-073",
+   "title": "Nearby settings: auto-refresh",
+   "start": 22.5,
+   "time": "0:22",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Next update, last update and the counts",
+   "language": "en",
+   "video": "ONB-073",
+   "title": "Nearby settings: auto-refresh",
+   "start": 24.9,
+   "time": "0:24",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "The switch, days, time and radius",
+   "language": "en",
+   "video": "ONB-073",
+   "title": "Nearby settings: auto-refresh",
+   "start": 36.8,
+   "time": "0:36",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "MCP: onboarding_strategic_nearby_settings, onboarding_update_strategic_nearby_settings",
+   "language": "en",
+   "video": "ONB-073",
+   "title": "Nearby settings: auto-refresh",
+   "start": 54.4,
+   "time": "0:54",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "The Automatic update drawer",
+   "language": "hi",
+   "video": "ONB-073",
+   "title": "नियरबाय सेटिंग: ऑटो-रिफ्रेश",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Why: lists stay fresh",
+   "language": "hi",
+   "video": "ONB-073",
+   "title": "नियरबाय सेटिंग: ऑटो-रिफ्रेश",
+   "start": 18.6,
+   "time": "0:18",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-073",
+   "title": "नियरबाय सेटिंग: ऑटो-रिफ्रेश",
+   "start": 22.7,
+   "time": "0:22",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Next update, last update and the counts",
+   "language": "hi",
+   "video": "ONB-073",
+   "title": "नियरबाय सेटिंग: ऑटो-रिफ्रेश",
+   "start": 25.1,
+   "time": "0:25",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "The switch, days, time and radius",
+   "language": "hi",
+   "video": "ONB-073",
+   "title": "नियरबाय सेटिंग: ऑटो-रिफ्रेश",
+   "start": 39.9,
+   "time": "0:39",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "MCP: onboarding_strategic_nearby_settings, onboarding_update_strategic_nearby_settings",
+   "language": "hi",
+   "video": "ONB-073",
+   "title": "नियरबाय सेटिंग: ऑटो-रिफ्रेश",
+   "start": 57.9,
+   "time": "0:57",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  }
+ ]
+}

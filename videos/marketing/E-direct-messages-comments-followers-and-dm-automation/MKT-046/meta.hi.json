@@ -1,0 +1,165 @@
+{
+  "id": "MKT-046",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "डायरेक्ट मैसेज, कमेंट, फॉलोअर और DM ऑटोमेशन"
+  },
+  "order": 8,
+  "language": "hi",
+  "summary": "Chat में tracked links: message के अंदर हर duncit.com link track होता है, हर message की link insights, clicks, कहाँ से आए और किस device पर, और who-clicked table जो tracking की अनुमति न होने पर नाम नहीं दिखाती।",
+  "covers": [
+    {
+      "topic": "Tracked links क्या हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: पता चले message काम आया",
+      "start": 12.6,
+      "time": "0:12",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: sales follow-up",
+      "start": 20.9,
+      "time": "0:20",
+      "seg": "s03"
+    },
+    {
+      "topic": "हर message की link insights",
+      "start": 25.6,
+      "time": "0:25",
+      "seg": "s04"
+    },
+    {
+      "topic": "किसने click किया",
+      "start": 33.9,
+      "time": "0:33",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: link insights और clicks",
+      "start": 46.4,
+      "time": "0:46",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 67.23,
+  "title": "Tracked links: chat से किसने click किया",
+  "description": "Chat में tracked links: message के अंदर हर duncit.com link track होता है, हर message की link insights, clicks, कहाँ से आए और किस device पर, और who-clicked table जो tracking की अनुमति न होने पर नाम नहीं दिखाती।",
+  "labels": [
+    "Marketing",
+    "tracked links",
+    "clicks",
+    "DMs",
+    "sales follow-up"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 12.32,
+      "time": "0:12",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 20.56,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 25.29,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 46.1,
+      "time": "0:46",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 60.26,
+      "time": "1:00",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_chat_link_insights",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_social_chat_link_clicks",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Who opened the link in this chat?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-046.hi.1080p.mp4",
+    "MKT-046.hi.720p.mp4",
+    "MKT-046.hi.480p.mp4",
+    "MKT-046.hi.360p.mp4",
+    "MKT-046.hi.srt",
+    "MKT-046.hi.vtt",
+    "MKT-046.hi.transcript.txt",
+    "MKT-046.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-046.hi.1080p.mp4",
+      "bytes": 13398465
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-046.hi.720p.mp4",
+      "bytes": 5940880
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-046.hi.480p.mp4",
+      "bytes": 3125014
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-046.hi.360p.mp4",
+      "bytes": 1945891
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "No tracked link has been sent in a chat that can be shown without exposing a real person, so link insights and the who-clicked table are explained over the Tracked links section (\"None sent\"). Record after a test chat with a tracked link if wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T01:07:29.308Z",
+  "playlist_dir": "E-direct-messages-comments-followers-and-dm-automation"
+}

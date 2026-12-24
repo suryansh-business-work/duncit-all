@@ -1,0 +1,63 @@
+{
+  "id": "ADM-031",
+  "lang": "hi",
+  "duration": 100.34,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.89,
+      "text": "यह Strategic Network tab का काम वाला हिस्सा है: filters, contacts, shortlists और export।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.55,
+      "end": 21.4,
+      "text": "क्यों? यह research को एक छोटी list में बदलता है, और हर contact पढ़ना audit log में लिखा जाता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.05,
+      "end": 24.76,
+      "text": "Onboarding staff इसे इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.41,
+      "end": 34.3,
+      "text": "Hosts, Venues और Communities filters से map और table में क्या दिखे यह छाँटिए, और Fit all से हर result वापस view में लाइए।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 34.96,
+      "end": 51.16,
+      "text": "Table में contact, CRM status और proofs के columns हैं। Contact खोलने पर एक drawer खुलता है, और वह पढ़ना log होता है। आप shortlist सेव कर सकते हैं, और Download report को PDF या Excel में export करता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 51.81,
+      "end": 69.96,
+      "text": "दो scores कभी मिलाए नहीं जाते। Quality score बताता है कि record कितना अच्छा है। Compatibility बताती है कि दो records एक-दूसरे को कितना सूट करते हैं। Score evidence दोनों के sources दिखाता है, और यह भी कि क्या साबित नहीं हुआ।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 70.61,
+      "end": 94.07,
+      "text": "MCP से करें। पूछिए कि दो records को यह compatibility score क्यों मिला, और क्या साबित नहीं हुआ। असिस्टेंट strategic get score evidence चलाता है। किसी business का contact पढ़ने के लिए वह strategic get partner contact चलाता है, और वह पढ़ना audit होता है। strategic export report आपको file देता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 95.74,
+      "end": 97.84,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

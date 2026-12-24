@@ -1,0 +1,63 @@
+{
+  "id": "MKT-057",
+  "lang": "en",
+  "duration": 90.85,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.34,
+      "text": "Reel Studio is where you make short vertical videos inside the portal: pick footage, tell the editor what to cut, and watch the reel change live."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16,
+      "end": 25.19,
+      "text": "Why? Your footage, brand assets and posting all live in one place, so a reel goes from idea to post without another app."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.85,
+      "end": 27.91,
+      "text": "The content team works here."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.56,
+      "end": 42.75,
+      "text": "The guide has three steps: start a reel and paste a Google Drive folder link if your footage is there; create with AI, add stock or your own files and cut on the timeline; then validate, export and post."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.41,
+      "end": 55.12,
+      "text": "The table lists every reel, newest edit first: the cover, the length, the last network check, such as Checks pass or Needs attention, and the posts and views it has earned."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 55.77,
+      "end": 66.92,
+      "text": "New reel asks for a name and, optionally, a Google Drive folder link. The pencil opens a reel in the studio, and the bin deletes it after asking you first."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 67.57,
+      "end": 81.04,
+      "text": "With MCP, say: create a reel project named Diwali Teaser. marketing_create_reel_project makes it; marketing_reel_projects lists your reels, and deleting one asks you to confirm."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 82.71,
+      "end": 89.95,
+      "text": "Next, Reel Studio Chat: describe the reel to the AI editor. Thanks for watching."
+    }
+  ]
+}

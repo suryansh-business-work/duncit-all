@@ -1,7 +1,7 @@
 {
   "id": "PAR-015",
   "lang": "hi",
-  "duration": 87.05,
+  "duration": 85.2,
   "segments": [
     {
       "id": "s01",
@@ -20,43 +20,43 @@
     {
       "id": "s03",
       "chapter": "who",
-      "start": 24.6,
-      "end": 34.97,
-      "text": "जो partners पैसा withdraw करते हैं, वे इन्हें एक बार भरते हैं। इस वीडियो में हर number धुंधला है, और इन्हें कभी किसी chat में share मत कीजिए।"
+      "start": 24.61,
+      "end": 33.14,
+      "text": "जो partners पैसा withdraw करते हैं, वे इन्हें एक बार भरते हैं। इन numbers को कभी किसी chat में share मत कीजिए।"
     },
     {
       "id": "s04",
       "chapter": "do",
-      "start": 35.63,
-      "end": 45.33,
+      "start": 33.79,
+      "end": 43.49,
       "text": "Aadhaar में number या Choose card से card की image डालकर Submit for review दबाते हैं। Chip Verified होने से पहले admin इसकी जाँच करता है।"
     },
     {
       "id": "s05",
       "chapter": "do",
-      "start": 45.98,
-      "end": 51.07,
+      "start": 44.15,
+      "end": 49.24,
       "text": "PAN भी ऐसे ही काम करता है: number, एक proof, और review।"
     },
     {
       "id": "s06",
       "chapter": "do",
-      "start": 51.72,
-      "end": 68.49,
+      "start": 49.89,
+      "end": 66.66,
       "text": "Bank account या UPI में account holder का नाम और UPI ID या bank details डालते हैं। Verify with ₹1 एक रुपया भेजकर जाँचता है कि account असली है और आपका है। सिर्फ़ verified account ही Withdraw dialog में दिखता है।"
     },
     {
       "id": "s07",
       "chapter": "mcp",
-      "start": 69.15,
-      "end": 80.77,
+      "start": 67.31,
+      "end": 78.93,
       "text": "KYC का कोई MCP tool नहीं है। Aadhaar, PAN, bank और UPI numbers और एक रुपये वाली जाँच जानबूझकर AI chat से बाहर रखी गई है।"
     },
     {
       "id": "s08",
       "chapter": "outro",
-      "start": 82.45,
-      "end": 84.55,
+      "start": 80.6,
+      "end": 82.7,
       "text": "देखने के लिए धन्यवाद।"
     }
   ]

@@ -1,0 +1,21 @@
+ऑनबोर्डेड होस्ट्स टेबल
+ONB-012 · HI
+
+[0:05] यह क्या है
+Onboarded Hosts हर host application और हर onboarded host की master list है।
+
+[0:11] यह क्यों है
+एक जगह जहाँ host मिलता है, उसका status दिखता है और तय होता है कि आगे क्या खोलना है।
+
+[0:18] किस काम आता है
+Onboarding managers जो applicants को search या filter करते हैं।
+
+[0:23] आप क्या कर सकते हैं
+Columns में host number, link वाला name, contact, documents, categories, status, Active या Inactive chip, commission chip और submitted date दिखते हैं। Documents में वे proofs होते हैं जो host ने दिए।
+Search list को छोटा करता है, column header उसे sort करता है, और column chooser वह hide करता है जो नहीं चाहिए। Row menu में View, Edit, Review, Activate या Deactivate और Hard delete होते हैं।
+
+[1:01] MCP से कैसे करें
+हाल में submit हुए hosts माँगिए और असिस्टेंट से कहिए कि ID numbers छोड़ दे। वह उन्हें hosts hosts table और hosts hosts से पढ़ता है। दोनों सिर्फ़ पढ़ते हैं, इसलिए कोई host नहीं बदलता।
+
+[1:17] समापन
+देखने के लिए धन्यवाद।

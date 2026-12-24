@@ -1,0 +1,63 @@
+{
+  "id": "ADM-030",
+  "lang": "hi",
+  "duration": 113.73,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.59,
+      "text": "Strategic Network tab दिखाता है कि इस व्यक्ति के आस-पास कौन है: किसी host, venue या community के पास के partners, CRM leads और businesses। यह read only है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.25,
+      "end": 28.54,
+      "text": "क्यों? Onboarding team पड़ोसियों को जल्दी ढूँढ लेती है, और ऐसे किसी को दोबारा नहीं जोड़ती जिसे Duncit पहले से जानता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.2,
+      "end": 32.48,
+      "text": "Onboarding और city teams इसे इस्तेमाल करती हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 33.14,
+      "end": 47.72,
+      "text": "सबसे ऊपर आप profile चुनते हैं। यह व्यक्ति एक Host है। उसके नीचे आप search का centre, address, और location कैसे मिली, यह पढ़ते हैं, ताकि पता रहे कि map कितना सटीक है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.38,
+      "end": 66.92,
+      "text": "उसके नीचे links हैं: Check location again, Directions, Open partner record, और Open in Strategic Onboarding। Refresh research नया research run शुरू करेगा, इसलिए हम सिर्फ़ उस पर माउस रखते हैं। यह tab खोलने से research कभी शुरू नहीं होता।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 67.58,
+      "end": 86.35,
+      "text": "फिर map है, जिसमें Hosts, Venues और Communities के filters हैं, और इस व्यक्ति के आस-पास के partners की table है: नाम, type, दूरी, driving time, quality और compatibility के साथ। यहाँ अभी research नहीं हुई, इसलिए लिखा है कि कुछ नहीं मिला।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 87,
+      "end": 107.46,
+      "text": "MCP से करें। किसी host से जुड़े partners और CRM leads माँगिए, सबसे पास वाले पहले। असिस्टेंट onboarding strategic user network, strategic get map network, और strategic get connections चलाता है। तीनों सिर्फ़ पढ़ते हैं, और कोई research शुरू नहीं करता।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 109.13,
+      "end": 111.23,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

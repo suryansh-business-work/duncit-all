@@ -1,0 +1,76 @@
+1
+00:00:05,856 --> 00:00:10,624
+The Verification tab lists the checks of a
+person: identity, address,
+
+2
+00:00:10,644 --> 00:00:15,506
+email, phone, WhatsApp,
+Aadhaar, PAN and the bank account.
+
+3
+00:00:16,299 --> 00:00:17,199
+Why?
+
+4
+00:00:17,674 --> 00:00:21,374
+It ties payouts and trust to an identity
+that was checked.
+
+5
+00:00:22,173 --> 00:00:24,861
+Onboarding and support reviewers use it.
+
+6
+00:00:25,613 --> 00:00:31,226
+Each row has a status: not verified,
+under review, approved or rejected.
+
+7
+00:00:31,888 --> 00:00:36,468
+Open the document link to see what was
+sent, and read the result of the vendor
+
+8
+00:00:36,488 --> 00:00:37,826
+check in Details.
+
+9
+00:00:38,621 --> 00:00:43,321
+In the Review column, a reviewer presses
+Approve, or Reject with a reason.
+
+10
+00:00:43,984 --> 00:00:46,559
+The reason is required for a rejection.
+
+11
+00:00:47,221 --> 00:00:49,934
+We never press these on a real account.
+
+12
+00:00:50,730 --> 00:00:52,030
+Do it with MCP.
+
+13
+00:00:52,280 --> 00:00:56,505
+Ask the assistant to show the verification
+rows that are under review.
+
+14
+00:00:57,168 --> 00:01:01,680
+It calls users user verifications table,
+which only reads.
+
+15
+00:01:02,330 --> 00:01:07,560
+Approving or rejecting uses users review
+verification, which has no confirmation
+
+16
+00:01:07,580 --> 00:01:10,730
+step of its own, so ask before it runs.
+
+17
+00:01:12,533 --> 00:01:13,971
+Thanks for watching.

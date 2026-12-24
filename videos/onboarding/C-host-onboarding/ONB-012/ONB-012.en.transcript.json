@@ -1,0 +1,56 @@
+{
+  "id": "ONB-012",
+  "lang": "en",
+  "duration": 81.59,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.52,
+      "text": "Onboarded Hosts is the master list of every host application and every host already onboarded."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.17,
+      "end": 18.39,
+      "text": "One place to find a host, see their status and decide what to open next."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.04,
+      "end": 22.82,
+      "text": "Onboarding managers who search or filter applicants."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.48,
+      "end": 38.25,
+      "text": "The columns show the host number, the name as a link, contact, documents, categories, status, the Active or Inactive chip, the commission chip and the submitted date. Documents list the proofs a host gave."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 40.55,
+      "end": 53.73,
+      "text": "Search narrows the list, a column header sorts it, and the column chooser hides what you do not need. The row menu holds View, Edit, Review, Activate or Deactivate, and Hard delete."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 61.43,
+      "end": 75.31,
+      "text": "Ask for the hosts submitted lately and tell the assistant to leave ID numbers out. It reads them with hosts hosts table and hosts hosts. Both only read, so no host changes."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 76.99,
+      "end": 78.56,
+      "text": "Thanks for watching."
+    }
+  ]
+}

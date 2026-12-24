@@ -1,0 +1,176 @@
+{
+  "id": "ADM-034",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (लिस्ट, क्रिएट, 17 user tabs)"
+  },
+  "order": 17,
+  "language": "hi",
+  "summary": "App visits का साल भर का calendar और एक दिन की step by step journey। आप App Visit Activity calendar, year picker, date box और Delete day तथा Delete year buttons (कभी दबाए नहीं जाते) देखेंगे।",
+  "covers": [
+    {
+      "topic": "Visit calendar",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: reproduce what the user did",
+      "start": 17.3,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 24.6,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "Pick a year",
+      "start": 28.5,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "A day journey",
+      "start": 39.8,
+      "time": "0:39",
+      "seg": "s05"
+    },
+    {
+      "topic": "Delete day and Delete year",
+      "start": 56.1,
+      "time": "0:56",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: analytics_user_activity_year, analytics_user_clickstream, analytics_delete_user_activity_day",
+      "start": 67.8,
+      "time": "1:07",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 93.7,
+  "title": "Activity टैब: विज़िट कैलेंडर और यूज़र जर्नी",
+  "description": "App visits का साल भर का calendar और एक दिन की step by step journey। आप App Visit Activity calendar, year picker, date box और Delete day तथा Delete year buttons (कभी दबाए नहीं जाते) देखेंगे।",
+  "labels": [
+    "Admin",
+    "user details",
+    "activity",
+    "calendar",
+    "journey"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.01,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 24.3,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 28.17,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 67.46,
+      "time": "1:07",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 88.79,
+      "time": "1:28",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "analytics_user_activity_year",
+      "mode": "R"
+    },
+    {
+      "name": "analytics_user_clickstream",
+      "mode": "R"
+    },
+    {
+      "name": "analytics_delete_user_activity_day",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show what Asha did in the app on 12 March, step by step.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ADM-034.hi.1080p.mp4",
+    "ADM-034.hi.720p.mp4",
+    "ADM-034.hi.480p.mp4",
+    "ADM-034.hi.360p.mp4",
+    "ADM-034.hi.srt",
+    "ADM-034.hi.vtt",
+    "ADM-034.hi.transcript.txt",
+    "ADM-034.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-034.hi.1080p.mp4",
+      "bytes": 12366373
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-034.hi.720p.mp4",
+      "bytes": 5963162
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-034.hi.480p.mp4",
+      "bytes": 3203270
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-034.hi.360p.mp4",
+      "bytes": 2035715
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T02:21:59.398Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "Read only. Delete day and Delete year erase a real activity record for good, so they are only pointed at and never pressed. The click on a day to open its journey is explained in the narration; the journey shows a real person screens, so the owner own account is used."
+}

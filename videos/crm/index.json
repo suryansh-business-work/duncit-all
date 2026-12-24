@@ -1,12 +1,12 @@
 {
  "portal": "crm",
- "recorded": 71,
+ "recorded": 85,
  "planned": 119,
  "playlists": [
   {
    "letter": "A",
    "name": "Portal and MCP track",
-   "recorded": 4,
+   "recorded": 6,
    "planned": 6
   },
   {
@@ -18,13 +18,13 @@
   {
    "letter": "C",
    "name": "Lead lists and records",
-   "recorded": 10,
+   "recorded": 11,
    "planned": 15
   },
   {
    "letter": "D",
    "name": "Inside a lead (detail page)",
-   "recorded": 17,
+   "recorded": 18,
    "planned": 18
   },
   {
@@ -36,13 +36,13 @@
   {
    "letter": "F",
    "name": "Lead quality",
-   "recorded": 1,
+   "recorded": 9,
    "planned": 9
   },
   {
    "letter": "G",
    "name": "Lead Research",
-   "recorded": 0,
+   "recorded": 2,
    "planned": 5
   },
   {
@@ -542,6 +542,460 @@
       "start": 98.1,
       "time": "1:38",
       "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-003",
+   "playlist": "A",
+   "order": 3,
+   "path": "A-portal-and-mcp-track/CRM-003",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Connect the CRM MCP connector in Claude or ChatGPT",
+    "hi": "Claude या ChatGPT में CRM MCP कनेक्टर जोड़ें"
+   },
+   "duration_seconds": {
+    "en": 150.9,
+    "hi": 156.43
+   },
+   "summary": {
+    "en": "Copy the CRM connector URL, add it in Claude or ChatGPT, approve read only or read and write, check Connections, and read the CRM tools by risk.",
+    "hi": "CRM कनेक्टर URL कॉपी करें, Claude या ChatGPT में जोड़ें, read only या read and write मंज़ूर करें, Connections देखें, और CRM tool को उनके risk से समझें।"
+   },
+   "tags": [
+    "CRM",
+    "MCP",
+    "connector",
+    "Claude",
+    "ChatGPT",
+    "MCP console",
+    "connections",
+    "tools",
+    "getting started"
+   ],
+   "mcp_tools": [
+    {
+     "name": "mcp_whoami",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_list_tools",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_search_tools",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_describe_tool",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 20.08,
+      "time": "0:20",
+      "title": "Why it exists"
+     },
+     {
+      "start": 34.03,
+      "time": "0:34",
+      "title": "Who uses it"
+     },
+     {
+      "start": 47.37,
+      "time": "0:47",
+      "title": "What you can do"
+     },
+     {
+      "start": 124.98,
+      "time": "2:04",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 140.93,
+      "time": "2:20",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.19,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 33.22,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 47.4,
+      "time": "0:47",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 130.9,
+      "time": "2:10",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 146.94,
+      "time": "2:26",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The CRM connector address",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Copy the CRM URL from the Connect page",
+      "start": 47.7,
+      "time": "0:47",
+      "seg": "s04"
+     },
+     {
+      "topic": "Add it in Claude or ChatGPT and approve",
+      "start": 60.4,
+      "time": "1:00",
+      "seg": "s05"
+     },
+     {
+      "topic": "Connections: read only or read and write",
+      "start": 83.2,
+      "time": "1:23",
+      "seg": "s06"
+     },
+     {
+      "topic": "Tools page: which CRM tools read, write or delete",
+      "start": 95.8,
+      "time": "1:35",
+      "seg": "s07"
+     },
+     {
+      "topic": "Open a tool to read its rules",
+      "start": 113.1,
+      "time": "1:53",
+      "seg": "s08"
+     },
+     {
+      "topic": "MCP: whoami, list, search and describe tools",
+      "start": 125.3,
+      "time": "2:05",
+      "seg": "s09"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "CRM कनेक्टर का पता",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Connect पेज से CRM URL कॉपी करना",
+      "start": 47.7,
+      "time": "0:47",
+      "seg": "s04"
+     },
+     {
+      "topic": "Claude या ChatGPT में जोड़ना और मंज़ूर करना",
+      "start": 60.9,
+      "time": "1:00",
+      "seg": "s05"
+     },
+     {
+      "topic": "Connections: read only या read and write",
+      "start": 85.5,
+      "time": "1:25",
+      "seg": "s06"
+     },
+     {
+      "topic": "Tools पेज: कौन से CRM tool पढ़ते, लिखते या मिटाते हैं",
+      "start": 98.4,
+      "time": "1:38",
+      "seg": "s07"
+     },
+     {
+      "topic": "किसी tool को खोलकर उसके नियम पढ़ना",
+      "start": 116.1,
+      "time": "1:56",
+      "seg": "s08"
+     },
+     {
+      "topic": "MCP: whoami, list, search और describe tools",
+      "start": 131.2,
+      "time": "2:11",
+      "seg": "s09"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-004",
+   "playlist": "A",
+   "order": 4,
+   "path": "A-portal-and-mcp-track/CRM-004",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "CRM MCP safety: permissions, reason, confirmation and limits",
+    "hi": "CRM MCP सुरक्षा: परमिशन, कारण, कन्फर्मेशन और लिमिट"
+   },
+   "duration_seconds": {
+    "en": 201.5,
+    "hi": 208.5
+   },
+   "summary": {
+    "en": "mcp_reason, mcp_confirm and mcp_guard on every tool; refused calls in Activity (Invalid, Denied, Blocked) with the exact reason; the write kill switch and injection guard in Settings.",
+    "hi": "हर tool पर mcp_reason, mcp_confirm और mcp_guard; Activity में रोके गए कॉल (Invalid, Denied, Blocked) और उनका सही कारण; Settings में write kill switch और injection guard।"
+   },
+   "tags": [
+    "CRM",
+    "MCP",
+    "safety",
+    "permissions",
+    "mcp_reason",
+    "mcp_confirm",
+    "injection guard",
+    "activity log",
+    "MCP console"
+   ],
+   "mcp_tools": [
+    {
+     "name": "mcp_my_usage",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_describe_tool",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.95,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.74,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 39.75,
+      "time": "0:39",
+      "title": "What you can do"
+     },
+     {
+      "start": 169.81,
+      "time": "2:49",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 191.88,
+      "time": "3:11",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.49,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.1,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 42.36,
+      "time": "0:42",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 175.16,
+      "time": "2:55",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 198.63,
+      "time": "3:18",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The checks every CRM tool call passes",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "A tool's rules: mcp_reason, mcp_confirm, mcp_guard",
+      "start": 40.1,
+      "time": "0:40",
+      "seg": "s04"
+     },
+     {
+      "topic": "Activity: deletes carry your yes and a reason",
+      "start": 57.4,
+      "time": "0:57",
+      "seg": "s05"
+     },
+     {
+      "topic": "Refused calls: Invalid, Denied, Blocked",
+      "start": 71.7,
+      "time": "1:11",
+      "seg": "s06"
+     },
+     {
+      "topic": "Why a call was refused: nothing saved, ask the user",
+      "start": 100.3,
+      "time": "1:40",
+      "seg": "s07"
+     },
+     {
+      "topic": "Settings: write kill switch and injection guard (managers)",
+      "start": 148.8,
+      "time": "2:28",
+      "seg": "s08"
+     },
+     {
+      "topic": "MCP: your own usage and a tool's rules",
+      "start": 170.1,
+      "time": "2:50",
+      "seg": "s09"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "हर CRM tool call की जाँचें",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "tool के नियम: mcp_reason, mcp_confirm, mcp_guard",
+      "start": 42.7,
+      "time": "0:42",
+      "seg": "s04"
+     },
+     {
+      "topic": "Activity: delete के साथ आपकी हाँ और कारण",
+      "start": 61.4,
+      "time": "1:01",
+      "seg": "s05"
+     },
+     {
+      "topic": "रोके गए कॉल: Invalid, Denied, Blocked",
+      "start": 76.1,
+      "time": "1:16",
+      "seg": "s06"
+     },
+     {
+      "topic": "कॉल क्यों रुका: कुछ सेव नहीं, यूज़र से पूछिए",
+      "start": 104.9,
+      "time": "1:44",
+      "seg": "s07"
+     },
+     {
+      "topic": "Settings: write kill switch और injection guard (मैनेजर)",
+      "start": 153.8,
+      "time": "2:33",
+      "seg": "s08"
+     },
+     {
+      "topic": "MCP: आपका अपना इस्तेमाल और tool के नियम",
+      "start": 175.5,
+      "time": "2:55",
+      "seg": "s09"
      }
     ]
    },
@@ -2610,6 +3064,190 @@
    }
   },
   {
+   "id": "CRM-015",
+   "playlist": "C",
+   "order": 3,
+   "path": "C-lead-lists-and-records/CRM-015",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Recalculate scores from the list toolbar",
+    "hi": "लिस्ट टूलबार से स्कोर दोबारा निकालें"
+   },
+   "duration_seconds": {
+    "en": 73.53,
+    "hi": 76.33
+   },
+   "summary": {
+    "en": "Rescore all leads of a type with the published model, plus the MCP preview and recalculate tools.",
+    "hi": "एक टाइप की सारी लीड को published model से दोबारा स्कोर करना, और MCP preview व recalculate tool।"
+   },
+   "tags": [
+    "CRM",
+    "Venue Leads",
+    "quality score",
+    "recalculate",
+    "background task",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "preview_lead_quality_recalculation",
+     "mode": "R"
+    },
+    {
+     "name": "recalculate_lead_scores",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.11,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.26,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.05,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 53.64,
+      "time": "0:53",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 67.93,
+      "time": "1:07",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.93,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 19.99,
+      "time": "0:19",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 24.55,
+      "time": "0:24",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 56.05,
+      "time": "0:56",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 70.8,
+      "time": "1:10",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Recalculate scores",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "The confirm dialog",
+      "start": 25.4,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Background tasks",
+      "start": 39.9,
+      "time": "0:39",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: preview, then recalculate",
+      "start": 53.9,
+      "time": "0:53",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Recalculate scores",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "कन्फर्म डायलॉग",
+      "start": 24.9,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "Background tasks",
+      "start": 41.2,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: पहले preview, फिर recalculate",
+      "start": 56.4,
+      "time": "0:56",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
    "id": "CRM-016",
    "playlist": "C",
    "order": 4,
@@ -4121,6 +4759,205 @@
       "start": 56,
       "time": "0:55",
       "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-036",
+   "playlist": "D",
+   "order": 9,
+   "path": "D-inside-a-lead-detail-page/CRM-036",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Survey: share a public link, revoke and delete",
+    "hi": "सर्वे: पब्लिक लिंक शेयर, रद्द और डिलीट"
+   },
+   "duration_seconds": {
+    "en": 89.1,
+    "hi": 91.93
+   },
+   "summary": {
+    "en": "Share, revoke and delete a lead survey link, with MCP tools.",
+    "hi": "लीड सर्वे लिंक शेयर, रद्द और डिलीट करना, और MCP tool।"
+   },
+   "tags": [
+    "CRM",
+    "Survey",
+    "public link",
+    "revoke",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_generate_lead_survey_link",
+     "mode": "W"
+    },
+    {
+     "name": "onboarding_revoke_lead_survey_link",
+     "mode": "W"
+    },
+    {
+     "name": "onboarding_delete_lead_survey_entry",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.65,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 18.26,
+      "time": "0:18",
+      "title": "Who uses it"
+     },
+     {
+      "start": 22.43,
+      "time": "0:22",
+      "title": "What you can do"
+     },
+     {
+      "start": 70.94,
+      "time": "1:10",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 83.01,
+      "time": "1:23",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 12.07,
+      "time": "0:12",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 18.05,
+      "time": "0:18",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 22.49,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 74.35,
+      "time": "1:14",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 86.25,
+      "time": "1:26",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Generate link",
+      "start": 22.7,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "The public page",
+      "start": 33.9,
+      "time": "0:33",
+      "seg": "s05"
+     },
+     {
+      "topic": "Revoke a link",
+      "start": 45.4,
+      "time": "0:45",
+      "seg": "s06"
+     },
+     {
+      "topic": "Delete an entry",
+      "start": 57.5,
+      "time": "0:57",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: survey links",
+      "start": 71.2,
+      "time": "1:11",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Generate link",
+      "start": 22.8,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "पब्लिक पेज",
+      "start": 36.1,
+      "time": "0:36",
+      "seg": "s05"
+     },
+     {
+      "topic": "लिंक रद्द करें",
+      "start": 47,
+      "time": "0:46",
+      "seg": "s06"
+     },
+     {
+      "topic": "Entry डिलीट करें",
+      "start": 59.4,
+      "time": "0:59",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: सर्वे लिंक",
+      "start": 74.6,
+      "time": "1:14",
+      "seg": "s08"
      }
     ]
    },
@@ -9236,6 +10073,1965 @@
       "topic": "MCP: स्कोर समझाएँ",
       "start": 76.3,
       "time": "1:16",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-056",
+   "playlist": "F",
+   "order": 2,
+   "path": "F-lead-quality/CRM-056",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Findings, history and potential score",
+    "hi": "फाइंडिंग, हिस्ट्री और पोटेंशियल स्कोर"
+   },
+   "duration_seconds": {
+    "en": 87.87,
+    "hi": 94.33
+   },
+   "summary": {
+    "en": "See what is left to verify, and how the score got here.",
+    "hi": "देखें कि क्या verify करना बाकी है, और स्कोर यहाँ तक कैसे पहुँचा।"
+   },
+   "tags": [
+    "CRM",
+    "lead quality",
+    "history",
+    "potential score",
+    "evidence",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_lead_quality_history",
+     "mode": "R"
+    },
+    {
+     "name": "get_lead_verification_diagnostics",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.81,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.16,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.42,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 63.01,
+      "time": "1:03",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 79.9,
+      "time": "1:19",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.76,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.25,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 28.37,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 69.34,
+      "time": "1:09",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 86.78,
+      "time": "1:26",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Potential score",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Pending items",
+      "start": 25.7,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Instagram findings",
+      "start": 36,
+      "time": "0:35",
+      "seg": "s05"
+     },
+     {
+      "topic": "History with sources",
+      "start": 50.1,
+      "time": "0:50",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: what is missing",
+      "start": 63.3,
+      "time": "1:03",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Potential score",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Pending items",
+      "start": 28.7,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Instagram findings",
+      "start": 39.3,
+      "time": "0:39",
+      "seg": "s05"
+     },
+     {
+      "topic": "Sources के साथ history",
+      "start": 55.1,
+      "time": "0:55",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: क्या बाकी है",
+      "start": 69.6,
+      "time": "1:09",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-057",
+   "playlist": "F",
+   "order": 3,
+   "path": "F-lead-quality/CRM-057",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Recalculate, Re-verify and Deep verify",
+    "hi": "रीकैलकुलेट, री-वेरिफाई और डीप वेरिफाई"
+   },
+   "duration_seconds": {
+    "en": 89.83,
+    "hi": 96.17
+   },
+   "summary": {
+    "en": "Keep a score true to the latest evidence.",
+    "hi": "स्कोर को ताज़ा सबूत के हिसाब से सही रखें।"
+   },
+   "tags": [
+    "CRM",
+    "lead quality",
+    "recalculate",
+    "reverify",
+    "deep verification",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "calculate_lead_quality_score",
+     "mode": "W"
+    },
+    {
+     "name": "crm_recalculate_crm_lead_quality",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.17,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.11,
+      "time": "0:23",
+      "title": "Who uses it"
+     },
+     {
+      "start": 27.74,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 65.35,
+      "time": "1:05",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 82.86,
+      "time": "1:22",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.05,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 30.48,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 70.71,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 89.14,
+      "time": "1:29",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Three refresh levels",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Recalculate",
+      "start": 28,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Reverify",
+      "start": 42.4,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "Deep verification",
+      "start": 52.7,
+      "time": "0:52",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: rescore a lead",
+      "start": 65.7,
+      "time": "1:05",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "ताज़ा करने के तीन स्तर",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Recalculate",
+      "start": 30.8,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Reverify",
+      "start": 45.9,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "Deep verification",
+      "start": 56.7,
+      "time": "0:56",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: लीड का स्कोर दोबारा",
+      "start": 71,
+      "time": "1:11",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-058",
+   "playlist": "F",
+   "order": 4,
+   "path": "F-lead-quality/CRM-058",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Preview a score change",
+    "hi": "स्कोर बदलाव का प्रीव्यू"
+   },
+   "duration_seconds": {
+    "en": 86.13,
+    "hi": 90.47
+   },
+   "summary": {
+    "en": "See what a recheck would change before it is stored.",
+    "hi": "सहेजने से पहले देखें कि दोबारा जाँच से क्या बदलेगा।"
+   },
+   "tags": [
+    "CRM",
+    "lead quality",
+    "preview",
+    "dry run",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "preview_lead_quality_recalculation",
+     "mode": "R"
+    },
+    {
+     "name": "crm_preview_crm_lead_quality",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.8,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 18.8,
+      "time": "0:18",
+      "title": "Who uses it"
+     },
+     {
+      "start": 23.09,
+      "time": "0:23",
+      "title": "What you can do"
+     },
+     {
+      "start": 61.73,
+      "time": "1:01",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 79.64,
+      "time": "1:19",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.65,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 20.64,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 25.78,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 65.6,
+      "time": "1:05",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 83.81,
+      "time": "1:23",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Preview changes",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Before and after",
+      "start": 23.4,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Outside checks and the draft model",
+      "start": 37.5,
+      "time": "0:37",
+      "seg": "s05"
+     },
+     {
+      "topic": "Nothing is saved",
+      "start": 50.8,
+      "time": "0:50",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: preview a recheck",
+      "start": 62,
+      "time": "1:02",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Preview changes",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "पहले और बाद",
+      "start": 26.1,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "बाहरी checks और draft model",
+      "start": 41.8,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "कुछ सहेजा नहीं जाता",
+      "start": 54.8,
+      "time": "0:54",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: जाँच का प्रीव्यू",
+      "start": 65.9,
+      "time": "1:05",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-059",
+   "playlist": "F",
+   "order": 5,
+   "path": "F-lead-quality/CRM-059",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Record evidence with a source link",
+    "hi": "सोर्स लिंक के साथ एविडेंस दर्ज करें"
+   },
+   "duration_seconds": {
+    "en": 110.9,
+    "hi": 113.07
+   },
+   "summary": {
+    "en": "Prove a criterion with evidence and a public link.",
+    "hi": "सबूत और public link से किसी criterion को साबित करें।"
+   },
+   "tags": [
+    "CRM",
+    "lead quality",
+    "evidence",
+    "verification",
+    "source link",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "verify_lead_evidence",
+     "mode": "W"
+    },
+    {
+     "name": "crm_record_crm_lead_evidence",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.36,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.33,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.23,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 85.82,
+      "time": "1:25",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 105.1,
+      "time": "1:45",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.28,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.33,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 28.07,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 88.17,
+      "time": "1:28",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 107.49,
+      "time": "1:47",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Record evidence",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Open the dialog",
+      "start": 26.5,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Verified, Not met, Clear",
+      "start": 35.1,
+      "time": "0:35",
+      "seg": "s05"
+     },
+     {
+      "topic": "Evidence, source and note",
+      "start": 66.1,
+      "time": "1:06",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: record evidence",
+      "start": 86.1,
+      "time": "1:26",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Record evidence",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Dialog खोलें",
+      "start": 28.4,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Verified, Not met, Clear",
+      "start": 37.1,
+      "time": "0:37",
+      "seg": "s05"
+     },
+     {
+      "topic": "सबूत, source और note",
+      "start": 68.4,
+      "time": "1:08",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: सबूत दर्ज करें",
+      "start": 88.5,
+      "time": "1:28",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-060",
+   "playlist": "F",
+   "order": 6,
+   "path": "F-lead-quality/CRM-060",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Quality Analytics (1/2): score, rate, distribution and trend",
+    "hi": "क्वालिटी एनालिटिक्स (1/2): स्कोर, रेट, डिस्ट्रीब्यूशन, ट्रेंड"
+   },
+   "duration_seconds": {
+    "en": 95.13,
+    "hi": 94
+   },
+   "summary": {
+    "en": "See how good your leads are, per type and week by week.",
+    "hi": "देखें कि आपकी लीड कितनी अच्छी हैं, हर type में और हफ़्ते दर हफ़्ते।"
+   },
+   "tags": [
+    "CRM",
+    "lead quality",
+    "analytics",
+    "charts",
+    "trend",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_lead_quality_analytics",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.81,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.78,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.35,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 73.67,
+      "time": "1:13",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 87.81,
+      "time": "1:27",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.99,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.22,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 27.19,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 74.58,
+      "time": "1:14",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 86.88,
+      "time": "1:26",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Quality Analytics page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Lead type cards",
+      "start": 25.7,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Type tabs",
+      "start": 39,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "Distribution and classifications",
+      "start": 47.8,
+      "time": "0:47",
+      "seg": "s06"
+     },
+     {
+      "topic": "Weekly trend",
+      "start": 63.5,
+      "time": "1:03",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: quality summary",
+      "start": 74,
+      "time": "1:13",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Quality Analytics पेज",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Lead type cards",
+      "start": 27.5,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Type tabs",
+      "start": 40.8,
+      "time": "0:40",
+      "seg": "s05"
+     },
+     {
+      "topic": "Distribution और classifications",
+      "start": 49.1,
+      "time": "0:49",
+      "seg": "s06"
+     },
+     {
+      "topic": "Weekly trend",
+      "start": 64.3,
+      "time": "1:04",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: quality सारांश",
+      "start": 74.9,
+      "time": "1:14",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-061",
+   "playlist": "F",
+   "order": 7,
+   "path": "F-lead-quality/CRM-061",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Quality Analytics (2/2): cities, origins, gaps, top leads",
+    "hi": "क्वालिटी एनालिटिक्स (2/2): शहर, ओरिजिन, गैप, टॉप लीड"
+   },
+   "duration_seconds": {
+    "en": 91,
+    "hi": 97
+   },
+   "summary": {
+    "en": "Find where lead quality is weak and clean up there first.",
+    "hi": "देखें कि lead quality कहाँ कमज़ोर है और पहले वहीं सुधारें।"
+   },
+   "tags": [
+    "CRM",
+    "lead quality",
+    "analytics",
+    "cities",
+    "evidence gaps",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_lead_quality_analytics",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.89,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.22,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.1,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 70.48,
+      "time": "1:10",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 84.58,
+      "time": "1:24",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.49,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.58,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.83,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 77.11,
+      "time": "1:17",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 91,
+      "time": "1:30",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Top leads",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Cities and conversion",
+      "start": 26.4,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Research vs manual, research queue",
+      "start": 42.6,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "Evidence gaps",
+      "start": 56.6,
+      "time": "0:56",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: weakest cities",
+      "start": 70.8,
+      "time": "1:10",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Top leads",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "शहर और conversion",
+      "start": 30.1,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Research बनाम manual, research queue",
+      "start": 47.3,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "Evidence gaps",
+      "start": 62.6,
+      "time": "1:02",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: सबसे कमज़ोर शहर",
+      "start": 77.4,
+      "time": "1:17",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-062",
+   "playlist": "F",
+   "order": 8,
+   "path": "F-lead-quality/CRM-062",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Lead Quality Score settings: criteria, bands, qualification",
+    "hi": "लीड क्वालिटी स्कोर सेटिंग: क्राइटेरिया, बैंड, क्वालिफिकेशन"
+   },
+   "duration_seconds": {
+    "en": 111.63,
+    "hi": 117.67
+   },
+   "summary": {
+    "en": "Decide what a good lead means, per lead type.",
+    "hi": "हर lead type के लिए तय करें कि अच्छी लीड का मतलब क्या है।"
+   },
+   "tags": [
+    "CRM",
+    "lead quality",
+    "settings",
+    "criteria",
+    "bands",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "get_lead_quality_settings",
+     "mode": "R"
+    },
+    {
+     "name": "crm_crm_lead_quality_settings",
+     "mode": "R"
+    },
+    {
+     "name": "crm_validate_crm_lead_quality_config",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.12,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.89,
+      "time": "0:23",
+      "title": "Who uses it"
+     },
+     {
+      "start": 27.75,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 83.74,
+      "time": "1:23",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 104.45,
+      "time": "1:44",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.84,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.41,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.92,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 90.18,
+      "time": "1:30",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 110.67,
+      "time": "1:50",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "One model per lead type",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Versions and the 100% rule",
+      "start": 28,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "A criterion: gate and switches",
+      "start": 42.4,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "Sub-criteria and automatic checks",
+      "start": 55.3,
+      "time": "0:55",
+      "seg": "s06"
+     },
+     {
+      "topic": "Qualification and bands",
+      "start": 69.3,
+      "time": "1:09",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: read and validate a model",
+      "start": 84,
+      "time": "1:24",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "हर lead type का एक model",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Versions और 100% का नियम",
+      "start": 30.2,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "एक criterion: gate और switches",
+      "start": 44.1,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "Sub-criteria और automatic checks",
+      "start": 58.2,
+      "time": "0:58",
+      "seg": "s06"
+     },
+     {
+      "topic": "Qualification और bands",
+      "start": 74.9,
+      "time": "1:14",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: model पढ़ें और जाँचें",
+      "start": 90.5,
+      "time": "1:30",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-063",
+   "playlist": "F",
+   "order": 9,
+   "path": "F-lead-quality/CRM-063",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Settings: draft, publish, discard and restore",
+    "hi": "सेटिंग: ड्राफ्ट, पब्लिश, डिसकार्ड और रिस्टोर"
+   },
+   "duration_seconds": {
+    "en": 105.97,
+    "hi": 109.07
+   },
+   "summary": {
+    "en": "Change the scoring model safely, and roll back when needed.",
+    "hi": "Scoring model सुरक्षित तरीके से बदलें, और ज़रूरत हो तो वापस लाएँ।"
+   },
+   "tags": [
+    "CRM",
+    "lead quality",
+    "settings",
+    "versions",
+    "publish",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_save_crm_lead_quality_draft",
+     "mode": "W"
+    },
+    {
+     "name": "crm_publish_crm_lead_quality_config",
+     "mode": "W"
+    },
+    {
+     "name": "crm_delete_crm_lead_quality_draft",
+     "mode": "W"
+    },
+    {
+     "name": "crm_start_crm_lead_quality_draft_from_version",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.84,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.89,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.8,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 75.88,
+      "time": "1:15",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 99.43,
+      "time": "1:39",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.96,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.41,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.57,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 79.87,
+      "time": "1:19",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 102.51,
+      "time": "1:42",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Draft and published",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Save draft and Publish",
+      "start": 27.1,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Version history and restore",
+      "start": 45.6,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "Change log and discard",
+      "start": 61.5,
+      "time": "1:01",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: draft and publish",
+      "start": 76.2,
+      "time": "1:16",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Draft और published",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Save draft और Publish",
+      "start": 29.9,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Version history और restore",
+      "start": 49.6,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "Change log और discard",
+      "start": 66.2,
+      "time": "1:06",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: draft और publish",
+      "start": 80.2,
+      "time": "1:20",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-064",
+   "playlist": "G",
+   "order": 1,
+   "path": "G-lead-research/CRM-064",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Lead Research: the review queue",
+    "hi": "लीड रिसर्च: रिव्यू क्यू"
+   },
+   "duration_seconds": {
+    "en": 74.77,
+    "hi": 79.57
+   },
+   "summary": {
+    "en": "Read the queue of researched candidates before they become leads, plus the MCP table tool.",
+    "hi": "लीड बनने से पहले रिसर्च किए गए कैंडिडेट की क्यू पढ़ना, और MCP टेबल tool।"
+   },
+   "tags": [
+    "CRM",
+    "Lead Research",
+    "review queue",
+    "candidates",
+    "duplicates",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_lead_candidates_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.3,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.54,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.83,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 56.38,
+      "time": "0:56",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 68.22,
+      "time": "1:08",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.76,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.1,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 28.25,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 60.9,
+      "time": "1:00",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 72.85,
+      "time": "1:12",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The review queue",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Columns, duplicates, missing evidence",
+      "start": 26.1,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search and filters",
+      "start": 43.7,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: the queue",
+      "start": 56.7,
+      "time": "0:56",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "रिव्यू क्यू",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "कॉलम, डुप्लीकेट, बाक़ी सबूत",
+      "start": 28.5,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "सर्च और फ़िल्टर",
+      "start": 46.3,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: क्यू",
+      "start": 61.2,
+      "time": "1:01",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-065",
+   "playlist": "G",
+   "order": 2,
+   "path": "G-lead-research/CRM-065",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Approve or reject candidates",
+    "hi": "कैंडिडेट अप्रूव या रिजेक्ट करें"
+   },
+   "duration_seconds": {
+    "en": 79.03,
+    "hi": 81.3
+   },
+   "summary": {
+    "en": "Bulk decisions on queued candidates, plus the MCP approve and reject tools.",
+    "hi": "क्यू के कैंडिडेट पर एक साथ फ़ैसले, और MCP approve व reject tool।"
+   },
+   "tags": [
+    "CRM",
+    "Lead Research",
+    "approve",
+    "reject",
+    "duplicates",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "add_qualified_leads",
+     "mode": "W"
+    },
+    {
+     "name": "crm_reject_crm_lead_candidates",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.83,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 17.42,
+      "time": "0:17",
+      "title": "Who uses it"
+     },
+     {
+      "start": 21.68,
+      "time": "0:21",
+      "title": "What you can do"
+     },
+     {
+      "start": 59.11,
+      "time": "0:59",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 73.38,
+      "time": "1:13",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 18.4,
+      "time": "0:18",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 22.89,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 61.22,
+      "time": "1:01",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 75.78,
+      "time": "1:15",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Tick rows",
+      "start": 22,
+      "time": "0:21",
+      "seg": "s04"
+     },
+     {
+      "topic": "Add to CRM dialog",
+      "start": 30.2,
+      "time": "0:30",
+      "seg": "s05"
+     },
+     {
+      "topic": "Reject with a reason",
+      "start": 47.3,
+      "time": "0:47",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: approve, reject",
+      "start": 59.4,
+      "time": "0:59",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "पंक्तियाँ टिक करें",
+      "start": 23.2,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Add to CRM डायलॉग",
+      "start": 32.6,
+      "time": "0:32",
+      "seg": "s05"
+     },
+     {
+      "topic": "कारण के साथ Reject",
+      "start": 50.5,
+      "time": "0:50",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: approve, reject",
+      "start": 61.5,
+      "time": "1:01",
       "seg": "s07"
      }
     ]

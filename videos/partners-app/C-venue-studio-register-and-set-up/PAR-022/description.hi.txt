@@ -1,0 +1,17 @@
+Venue dashboard
+
+Venue Dashboard: venue filter, earnings और bookings tiles, quick actions, upcoming bookings, page tracking वाला publish card, और customise, reset और download।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:12 यह क्यों है
+0:22 कौन इस्तेमाल करता है
+0:27 आप क्या कर सकते हैं
+1:06 MCP से कैसे करें
+1:26 समापन
+
+MCP tools: partner_brand_venue_owner_stats (सिर्फ़ पढ़ना), venues_venue_pods_summary (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Summarise my venue numbers."
+
+#Duncit #PartnersApp #VenueStudio #dashboard #insights

@@ -1,0 +1,17 @@
+Comments queue: tabs, cards और table
+
+Direct Messages › Comments: हर connected account के हर comment और Threads reply एक queue में, All, Comments और Threads replies tabs, filters के रूप में Open, Flagged, Unassigned और Mine cards, और kind, sentiment, AI action, network, status और last activity वाली table।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:22 कौन इस्तेमाल करता है
+0:26 आप क्या कर सकते हैं
+0:55 MCP से कैसे करें
+1:17 समापन
+
+MCP tools: marketing_social_inbox_table (सिर्फ़ पढ़ना), marketing_social_inbox_items_table (सिर्फ़ पढ़ना), marketing_social_inbox_summary (सिर्फ़ पढ़ना), marketing_social_inbox_comment (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show open negative comments nobody owns."
+
+#Duncit #Marketing #comments #queue #sentiment #community

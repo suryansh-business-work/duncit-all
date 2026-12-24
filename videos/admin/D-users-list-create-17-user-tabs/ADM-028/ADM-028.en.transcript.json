@@ -1,0 +1,56 @@
+{
+  "id": "ADM-028",
+  "lang": "en",
+  "duration": 63.11,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 11.91,
+      "text": "The Interests tab shows what a person likes, and the Badges tab shows the badges they earned."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 12.56,
+      "end": 19.03,
+      "text": "Why? They help explain what the app recommends, and what rewards the person received."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.69,
+      "end": 22.49,
+      "text": "Support and engagement teams look at them."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.14,
+      "end": 32.3,
+      "text": "The Interests tab lists the chips at three levels: Super category, Category and Subcategory. A person may follow many."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 32.96,
+      "end": 42.7,
+      "text": "The Badges tab shows a grid of the badges the person was awarded. Each badge has a name and an image, and an empty grid means none were earned yet."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 43.35,
+      "end": 56.84,
+      "text": "Do it with MCP. Ask which badges a person has earned, and when. The assistant calls users user for the person and engagement user badges for the badges. Both only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 58.51,
+      "end": 60.09,
+      "text": "Thanks for watching."
+    }
+  ]
+}

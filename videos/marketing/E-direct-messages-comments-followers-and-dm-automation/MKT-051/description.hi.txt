@@ -1,0 +1,17 @@
+Followers: account cards, list update और file जोड़ना
+
+Direct Messages › Followers: हर account का एक card, followers, listed, can be messaged now और last update के साथ, जहाँ network list दे वहाँ Update list, और network की दी हुई followers file के लिए Add file।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:25 कौन इस्तेमाल करता है
+0:29 आप क्या कर सकते हैं
+1:09 MCP से कैसे करें
+1:29 समापन
+
+MCP tools: marketing_social_follower_accounts (सिर्फ़ पढ़ना), marketing_read_social_followers (बदलाव), marketing_import_social_followers (बदलाव)
+सैंपल प्रॉम्प्ट: "How many followers can we message right now?"
+
+#Duncit #Marketing #followers #audience #Instagram #import

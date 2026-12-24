@@ -1,0 +1,169 @@
+{
+  "id": "MKT-053",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  "order": 15,
+  "language": "en",
+  "summary": "Messaging several followers at once: tick people, the bar shows how many are chosen and who is left out and why, the {name} variable and tracked links, and a queue that sends at a safe pace and can be cancelled.",
+  "covers": [
+    {
+      "topic": "What a bulk message is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: a safe pace, no spam",
+      "start": 10.7,
+      "time": "0:10",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: announcements",
+      "start": 19.5,
+      "time": "0:19",
+      "seg": "s03"
+    },
+    {
+      "topic": "Pick people, see who is left out",
+      "start": 23.8,
+      "time": "0:23",
+      "seg": "s04"
+    },
+    {
+      "topic": "{name}, tracked links and the queue",
+      "start": 39.1,
+      "time": "0:39",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: preview, queue, cancel",
+      "start": 56.6,
+      "time": "0:56",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 84.83,
+  "title": "Message several followers at once",
+  "description": "Messaging several followers at once: tick people, the bar shows how many are chosen and who is left out and why, the {name} variable and tracked links, and a queue that sends at a safe pace and can be cancelled.",
+  "labels": [
+    "Marketing",
+    "bulk message",
+    "followers",
+    "queue",
+    "outreach"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 10.45,
+      "time": "0:10",
+      "title": "Why it exists"
+    },
+    {
+      "start": 19.17,
+      "time": "0:19",
+      "title": "Who uses it"
+    },
+    {
+      "start": 23.46,
+      "time": "0:23",
+      "title": "What you can do"
+    },
+    {
+      "start": 56.29,
+      "time": "0:56",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 76.53,
+      "time": "1:16",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_follower_bulk_preview",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_queue_social_follower_messages",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_cancel_social_follower_messages",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "Preview a message to everyone who can be reached; do not queue.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-053.en.1080p.mp4",
+    "MKT-053.en.720p.mp4",
+    "MKT-053.en.480p.mp4",
+    "MKT-053.en.360p.mp4",
+    "MKT-053.en.srt",
+    "MKT-053.en.vtt",
+    "MKT-053.en.transcript.txt",
+    "MKT-053.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-053.en.1080p.mp4",
+      "bytes": 14235691
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-053.en.720p.mp4",
+      "bytes": 6376657
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-053.en.480p.mp4",
+      "bytes": 3501580
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-053.en.360p.mp4",
+      "bytes": 2201826
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Nobody on the production list can be messaged now (0 of 2) and queueing a bulk message would reach real people, so the bulk bar and the send dialog were not used: the video explains the queued send over the table. Record with test followers on staging if wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T03:03:42.100Z",
+  "playlist_dir": "E-direct-messages-comments-followers-and-dm-automation"
+}

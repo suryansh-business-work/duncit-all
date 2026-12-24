@@ -85,7 +85,7 @@
 | FIN-061 | L | Food Menu Defaults: GST on venue food | Food Menu Defaults: वेन्यू फ़ूड पर GST | 1:53 | 2:01 |
 | FIN-062 | L | Slack alerts: one channel per money event | Slack alerts: हर मनी इवेंट का एक चैनल | 1:56 | 2:02 |
 | FIN-063 | M | Pod Profit Calculator: single pod | Pod Profit Calculator: सिंगल pod | 1:58 | 2:05 |
-| FIN-064 | M | Pod Profit Calculator: multiple pods, saved comparisons and reports | Pod Profit Calculator: multiple pods, saved comparisons और reports | 2:03 | 2:11 |
+| FIN-064 | M | Pod Profit Calculator: multiple pods, saved comparisons and reports | Pod Profit Calculator: multiple pods, saved comparisons और reports | 2:04 | 2:13 |
 
 ## What is covered where (all playlists)
 
@@ -331,7 +331,7 @@
 | Why release is a separate step | FIN-047 | 0:13 |
 | Finance managers only | FIN-047 | 0:23 |
 | Release, send back and pay held | FIN-047 | 0:32 |
-| MCP: finance_release_payroll | FIN-047 | 1:15 |
+| MCP: finance_release_hr_payroll_run | FIN-047 | 1:15 |
 | Every rented item on the platform | FIN-048 | 0:05 |
 | Why finance follows rentals | FIN-048 | 0:17 |
 | The finance team | FIN-048 | 0:30 |

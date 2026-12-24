@@ -1,13 +1,13 @@
 # ADMIN portal: master video index
 
-25 of 74 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+39 of 74 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
 | A | Portal tour and MCP track | 5 | 5 |
 | B | Getting started tools | 4 | 4 |
 | C | Dashboards and analytics | 8 | 8 |
-| D | Users (list, create, 17 user tabs) | 8 | 23 |
+| D | Users (list, create, 17 user tabs) | 22 | 23 |
 | E | Roles and access | 0 | 5 |
 | F | Partners and studio apps | 0 | 2 |
 | G | Catalog and locations | 0 | 9 |
@@ -42,7 +42,21 @@
 | ADM-022 | D | Activate, deactivate, block and delete an account | अकाउंट Activate, Deactivate, Block और Delete करें | 1:21 | 1:27 |
 | ADM-023 | D | Profile tab: edit details and update the photo | Profile टैब: डिटेल्स एडिट करें और फ़ोटो बदलें | 1:22 | 1:25 |
 | ADM-024 | D | Access tab: Manage Roles across 38 portals | Access टैब: 38 पोर्टल्स में रोल मैनेज करें | 1:25 | 1:32 |
-| ADM-025 | D | Host categories editor for HOST users | HOST यूज़र के लिए Host categories एडिटर | 1:21 | 1:24 |
+| ADM-025 | D | Host categories editor for HOST users | HOST यूज़र के लिए Host categories एडिटर | 1:25 | 1:29 |
+| ADM-026 | D | Verification tab: approve or reject KYC | Verification टैब: KYC Approve या Reject करें | 1:17 | 1:21 |
+| ADM-027 | D | Verification logs: vendor checks and bank checks | Verification logs: वेंडर चेक और बैंक चेक | 1:09 | 1:13 |
+| ADM-028 | D | Interests and Badges tabs | Interests और Badges टैब | 1:03 | 1:07 |
+| ADM-029 | D | Surveys tab: onboarding and external surveys | Surveys टैब: ऑनबोर्डिंग और एक्सटर्नल सर्वे | 1:11 | 1:15 |
+| ADM-030 | D | Strategic network tab: who is around this person | Strategic network टैब: इस व्यक्ति के आस-पास कौन है | 1:44 | 1:53 |
+| ADM-031 | D | Strategic network: filters, contacts, shortlists and export | Strategic network: फ़िल्टर, कॉन्टैक्ट, शॉर्टलिस्ट और एक्सपोर्ट | 1:33 | 1:40 |
+| ADM-032 | D | Account Health: score, adjust and history | Account Health: स्कोर, एडजस्ट और हिस्ट्री | 1:32 | 1:39 |
+| ADM-033 | D | Activity tab: last activity and time in app | Activity टैब: लास्ट एक्टिविटी और टाइम इन ऐप | 1:13 | 1:22 |
+| ADM-034 | D | Activity tab: visit calendar and user journey | Activity टैब: विज़िट कैलेंडर और यूज़र जर्नी | 1:25 | 1:33 |
+| ADM-035 | D | Call and Email logs and the contact dialog | Call और Email लॉग्स और कॉन्टैक्ट डायलॉग | 1:39 | 1:47 |
+| ADM-036 | D | Campaigns and WhatsApp tabs: what we sent a person | Campaigns और WhatsApp टैब: हमने क्या भेजा | 1:18 | 1:22 |
+| ADM-037 | D | Payment and refund logs with coin ledger | Payment और Refund लॉग्स, कॉइन लेजर के साथ | 1:37 | 1:42 |
+| ADM-038 | D | Shop orders tab | Shop orders टैब | 1:07 | 1:10 |
+| ADM-039 | D | Change logs and Admin change logs | Change logs और Admin change logs | 1:21 | 1:25 |
 
 ## What is covered where (all playlists)
 
@@ -200,5 +214,96 @@
 | Why: limit which pods a host creates | ADM-025 | 0:16 |
 | Who sets it | ADM-025 | 0:21 |
 | Host switch and the category editor | ADM-025 | 0:25 |
-| Add rows, save; Cancel | ADM-025 | 0:40 |
-| MCP: hosts_host_by_user, hosts_admin_set_host_categories | ADM-025 | 0:55 |
+| Add rows, save; Cancel | ADM-025 | 0:44 |
+| MCP: hosts_host_by_user, hosts_admin_set_host_categories | ADM-025 | 0:59 |
+| The verification rows | ADM-026 | 0:05 |
+| Why: payouts follow checked identity | ADM-026 | 0:16 |
+| Who reviews | ADM-026 | 0:22 |
+| Status, document and vendor result | ADM-026 | 0:25 |
+| Approve, or Reject with a reason | ADM-026 | 0:38 |
+| MCP: users_user_verifications_table, users_review_verification | ADM-026 | 0:50 |
+| The verification log | ADM-027 | 0:05 |
+| Why: proof of answers and decisions | ADM-027 | 0:13 |
+| Who uses the log | ADM-027 | 0:19 |
+| Vendor checks and their filters | ADM-027 | 0:22 |
+| Bank checks and past reviews | ADM-027 | 0:35 |
+| MCP: users_verification_logs_table | ADM-027 | 0:48 |
+| Interests and badges | ADM-028 | 0:05 |
+| Why: explain recommendations and rewards | ADM-028 | 0:12 |
+| Who looks | ADM-028 | 0:19 |
+| Interest chips by level | ADM-028 | 0:23 |
+| The badges grid | ADM-028 | 0:32 |
+| MCP: users_user, engagement_user_badges | ADM-028 | 0:43 |
+| Survey answers | ADM-029 | 0:05 |
+| Why: see what a partner told us | ADM-029 | 0:12 |
+| Who uses it | ADM-029 | 0:19 |
+| Onboarding answers | ADM-029 | 0:23 |
+| External surveys table | ADM-029 | 0:33 |
+| MCP: crm_user_survey_responses, onboarding_user_external_survey_responses | ADM-029 | 0:48 |
+| Strategic network | ADM-030 | 0:05 |
+| Why: find neighbours, avoid duplicates | ADM-030 | 0:18 |
+| Who uses it | ADM-030 | 0:26 |
+| Profile and centre of the search | ADM-030 | 0:29 |
+| Links and Refresh research | ADM-030 | 0:43 |
+| Map and table | ADM-030 | 1:00 |
+| MCP: onboarding_strategic_user_network, strategic_get_map_network, strategic_get_connections | ADM-030 | 1:18 |
+| The working tools | ADM-031 | 0:05 |
+| Why: research into a shortlist, audited | ADM-031 | 0:13 |
+| Who uses it | ADM-031 | 0:21 |
+| Filters | ADM-031 | 0:24 |
+| Contacts, shortlist and export | ADM-031 | 0:33 |
+| Quality and compatibility | ADM-031 | 0:49 |
+| MCP: strategic_get_partner_contact, strategic_get_score_evidence, strategic_export_report | ADM-031 | 1:05 |
+| Account Health score | ADM-032 | 0:05 |
+| Why: reward good, limit repeats | ADM-032 | 0:15 |
+| Who uses it | ADM-032 | 0:21 |
+| Base, adjustment and final | ADM-032 | 0:24 |
+| Adjust dialog, cancelled | ADM-032 | 0:37 |
+| History: edit or delete | ADM-032 | 0:54 |
+| MCP: users_user_account_health, users_adjust_health, users_edit_adjustment, users_delete_adjustment | ADM-032 | 1:04 |
+| Last activity and platforms | ADM-033 | 0:05 |
+| Why: check a complaint against usage | ADM-033 | 0:15 |
+| Who uses it | ADM-033 | 0:22 |
+| Time in app tiles | ADM-033 | 0:25 |
+| Total time, platforms and chart | ADM-033 | 0:38 |
+| MCP: analytics_user_app_time, users_user | ADM-033 | 0:53 |
+| Visit calendar | ADM-034 | 0:05 |
+| Why: reproduce what the user did | ADM-034 | 0:16 |
+| Who uses it | ADM-034 | 0:23 |
+| Pick a year | ADM-034 | 0:26 |
+| A day journey | ADM-034 | 0:37 |
+| Delete day and Delete year | ADM-034 | 0:52 |
+| MCP: analytics_user_activity_year, analytics_user_clickstream, analytics_delete_user_activity_day | ADM-034 | 1:01 |
+| Call and email history | ADM-035 | 0:05 |
+| Why: context before a call | ADM-035 | 0:12 |
+| Who uses it | ADM-035 | 0:19 |
+| The log table | ADM-035 | 0:22 |
+| Call dialog, cancelled | ADM-035 | 0:34 |
+| Email dialog, cancelled | ADM-035 | 0:57 |
+| MCP: users_user_contact_actions_table, users_record_user_contact_action, users_start_recorded_user_call | ADM-035 | 1:12 |
+| What we sent | ADM-036 | 0:05 |
+| Why: answer why did I get this | ADM-036 | 0:14 |
+| Who uses it | ADM-036 | 0:20 |
+| Campaigns and the event timeline | ADM-036 | 0:23 |
+| WhatsApp table and failures | ADM-036 | 0:35 |
+| MCP: marketing_user_campaigns, marketing_user_campaign_summary, communications_user_whatsapp_message_logs | ADM-036 | 0:51 |
+| Money in, money back, coins | ADM-037 | 0:05 |
+| Why: settle questions fast | ADM-037 | 0:16 |
+| Who uses it | ADM-037 | 0:23 |
+| The four tiles | ADM-037 | 0:26 |
+| Payments and refunds | ADM-037 | 0:45 |
+| The coin ledger | ADM-037 | 1:01 |
+| MCP: finance_user_finance_summary, finance_payments_table, finance_user_refunds_table, loyalty_coin_transactions_table | ADM-037 | 1:12 |
+| Pod shop orders | ADM-038 | 0:05 |
+| Why: order, delivery, refund answers | ADM-038 | 0:13 |
+| Who uses it | ADM-038 | 0:20 |
+| Order, items, total, status | ADM-038 | 0:22 |
+| Delivery, refund and cancel reason | ADM-038 | 0:32 |
+| MCP: partner_brand_user_product_orders_table | ADM-038 | 0:49 |
+| Change logs | ADM-039 | 0:05 |
+| Why: audit trail | ADM-039 | 0:16 |
+| Who uses it | ADM-039 | 0:25 |
+| Field, old and new data, source | ADM-039 | 0:29 |
+| Search and filters | ADM-039 | 0:42 |
+| Admin Change Logs | ADM-039 | 0:51 |
+| MCP: users_user_change_logs_table | ADM-039 | 1:02 |

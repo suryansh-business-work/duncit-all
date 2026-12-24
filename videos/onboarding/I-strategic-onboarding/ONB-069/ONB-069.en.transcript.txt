@@ -1,0 +1,21 @@
+The map and measuring distance
+ONB-069 · EN
+
+[0:05] What it is
+In an anchor's nearby workspace a map shows the search circle and a pin for every match. A match panel shows the straight line, driving and walking distance.
+
+[0:21] Why it exists
+A straight line is not a road. Staff need the real travel distance before they plan a visit.
+
+[0:29] What it is used for
+Staff who plan visits.
+
+[0:31] What you can do
+The legend names the colours: the search centre, hosts, venues, creators and communities. Fit all frames every pin. Hide map folds the map away, and Show map brings it back.
+Click a match and its panel gives the straight line distance, while driving and walking say not measured until somebody measures them. Measure driving and walking asks Google Routes, which is a paid lookup, so I only point at it. With rows ticked, Measure routes does several at once, up to twenty five.
+
+[1:07] Do it with MCP
+The assistant reads the matches with strategic get mapping results and measures with strategic calculate distance, which asks Google Routes and needs a saved reason. It says whether a distance is a straight line or a route.
+
+[1:23] Outro
+Thanks for watching.

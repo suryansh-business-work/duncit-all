@@ -1,0 +1,17 @@
+मैच टेबल और शॉर्टलिस्ट
+
+Matches table पास के records को उनके type, दूरी, CRM status, उन पर कौन काम कर रहा है, contact, category और दो scores के साथ दिखाती है। Rows tick करके routes नापिए या उन्हें shortlist में सेव कीजिए।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:33 यह क्यों है
+0:38 किस काम आता है
+0:41 आप क्या कर सकते हैं
+1:28 MCP से कैसे करें
+1:42 समापन
+
+MCP tools: strategic_get_mapping_results (सिर्फ़ पढ़ना), strategic_calculate_rule_compatibility (सिर्फ़ पढ़ना), strategic_save_shortlist (बदलाव)
+सैंपल प्रॉम्प्ट: "Save the top 3 matches of ANCHOR-DEMO-1 as a shortlist named 'First visits'."
+
+#Duncit #Onboarding #StrategicOnboarding #matches #shortlist #scores

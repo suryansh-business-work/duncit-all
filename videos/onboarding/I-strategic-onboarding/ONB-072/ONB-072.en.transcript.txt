@@ -1,0 +1,21 @@
+Import a PDF and export
+ONB-072 · EN
+
+[0:05] What it is
+Import PDF reads a PDF into the workspace to show who is already in Duncit. Download gives a PDF report or an Excel sheet of the nearby list.
+
+[0:20] Why it exists
+Staff bring in outside lists and share the result.
+
+[0:24] What it is used for
+Onboarding managers.
+
+[0:27] What you can do
+Import PDF opens a dialog where you choose a PDF. It reads the phones, emails and Instagram accounts in the file and shows who is already in Duncit. Nobody is added to the CRM.
+Download offers a PDF report or an Excel sheet. Each export gives a private link that lasts ten minutes, and it is written to the audit log. I only open the menu and press neither.
+
+[0:57] Do it with MCP
+The assistant exports the list with strategic export mapping, which gives a private link that lasts ten minutes and is audited. Reading a PDF with onboarding read strategic nearby pdf says which people Duncit already has, and saves nothing.
+
+[1:15] Outro
+Thanks for watching.

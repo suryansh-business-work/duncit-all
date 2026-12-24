@@ -1,0 +1,167 @@
+{
+  "id": "ADM-026",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (list, create, 17 user tabs)"
+  },
+  "order": 9,
+  "language": "en",
+  "summary": "The rows for Identity, Address, Email, Phone, WhatsApp, Aadhaar, PAN and Bank account. You see the Type, Status, Details and Review columns, the statuses Not verified, Under review, Approved and Rejected, and where Approve and Reject sit. No verification is approved or rejected.",
+  "covers": [
+    {
+      "topic": "The verification rows",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: payouts follow checked identity",
+      "start": 16.3,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who reviews",
+      "start": 22.1,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "Status, document and vendor result",
+      "start": 25.6,
+      "time": "0:25",
+      "seg": "s04"
+    },
+    {
+      "topic": "Approve, or Reject with a reason",
+      "start": 38.6,
+      "time": "0:38",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: users_user_verifications_table, users_review_verification",
+      "start": 50.7,
+      "time": "0:50",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 77.1,
+  "title": "Verification tab: approve or reject KYC",
+  "description": "The rows for Identity, Address, Email, Phone, WhatsApp, Aadhaar, PAN and Bank account. You see the Type, Status, Details and Review columns, the statuses Not verified, Under review, Approved and Rejected, and where Approve and Reject sit. No verification is approved or rejected.",
+  "labels": [
+    "Admin",
+    "user details",
+    "verification",
+    "KYC",
+    "approve",
+    "reject"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.96,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 21.83,
+      "time": "0:21",
+      "title": "Who uses it"
+    },
+    {
+      "start": 25.27,
+      "time": "0:25",
+      "title": "What you can do"
+    },
+    {
+      "start": 50.39,
+      "time": "0:50",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 72.19,
+      "time": "1:12",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "users_user_verifications_table",
+      "mode": "R"
+    },
+    {
+      "name": "users_review_verification",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show Asha's verification rows that are under review.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-026.en.1080p.mp4",
+    "ADM-026.en.720p.mp4",
+    "ADM-026.en.480p.mp4",
+    "ADM-026.en.360p.mp4",
+    "ADM-026.en.srt",
+    "ADM-026.en.vtt",
+    "ADM-026.en.transcript.txt",
+    "ADM-026.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-026.en.1080p.mp4",
+      "bytes": 11408980
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-026.en.720p.mp4",
+      "bytes": 5123761
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-026.en.480p.mp4",
+      "bytes": 2847635
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-026.en.360p.mp4",
+      "bytes": 1809816
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T01:36:11.327Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "Approve and Reject are never pressed: approving a real KYC row ties payouts to an identity (the owner rule says never KYC-approve real users). Details show unmasked in the console. Owner decision: users_review_verification approves or rejects without mcp_confirm (plan decision 1, same as S-002)."
+}

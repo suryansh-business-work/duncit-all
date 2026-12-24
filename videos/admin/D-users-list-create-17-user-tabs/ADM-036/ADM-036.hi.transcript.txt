@@ -1,0 +1,21 @@
+Campaigns और WhatsApp टैब: हमने क्या भेजा
+ADM-036 · HI
+
+[0:05] यह क्या है
+Campaigns और WhatsApp tabs दिखाते हैं कि इस व्यक्ति को Duncit से कौन-कौन से marketing messages और WhatsApp messages मिले।
+
+[0:14] यह क्यों है
+क्यों? यह "मुझे यह message क्यों आया?" का जवाब सेकंडों में देता है।
+
+[0:21] कौन इस्तेमाल करता है
+Support और marketing teams इसे इस्तेमाल करती हैं।
+
+[0:25] आप क्या कर सकते हैं
+हर campaign एक row है, channel, status और तारीख़ के साथ। एक खोलिए तो उसकी event timeline दिखती है: sent, delivered, opened, और person ने कौन-से links दबाए।
+WhatsApp tab एक table है: when, message, campaign, number, status और why। SENT मतलब message चला गया। FAILED row में वजह लिखी होती है, जैसे कोई WhatsApp campaign जो अभी बना ही नहीं।
+
+[0:54] MCP से कैसे करें
+MCP से करें। पूछिए कि किसी व्यक्ति को पिछले तीस दिन में कौन-से campaigns और WhatsApp messages मिले, और उसने कौन-से links दबाए। असिस्टेंट marketing user campaigns, marketing user campaign summary, और communications user whatsapp message logs चलाता है। तीनों सिर्फ़ पढ़ते हैं।
+
+[1:18] समापन
+देखने के लिए धन्यवाद।

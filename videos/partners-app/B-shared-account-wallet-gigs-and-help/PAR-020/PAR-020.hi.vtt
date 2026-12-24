@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:05.842 --> 00:00:10.868
+Change request किसी live pod को बदलने का
+formal तरीका है: उसका host,
+
+2
+00:00:10.888 --> 00:00:12.871
+venue, date या time।
+
+3
+00:00:13.665 --> 00:00:14.565
+क्यों?
+
+4
+00:00:14.992 --> 00:00:17.336
+Members पहले ही book कर चुके हैं।
+
+5
+00:00:17.874 --> 00:00:23.097
+Request उन्हें और दूसरी side को बचाता है,
+चुपचाप edit करने की बजाय।
+
+6
+00:00:23.888 --> 00:00:27.864
+Hosts, venues और club admins इसे इस्तेमाल
+करते हैं।
+
+7
+00:00:28.410 --> 00:00:32.640
+हर studio का अपना Change Requests पेज
+Requests के अंदर है।
+
+8
+00:00:36.616 --> 00:00:39.744
+किसी upcoming pod का actions menu खोलिए।
+
+9
+00:00:40.351 --> 00:00:44.903
+Request Change Host उनमें से एक option है,
+Cancel pod के पास।
+
+10
+00:00:45.501 --> 00:00:51.210
+Dialog reason पूछता है और Account Health
+penalty दिखाता है, और यह भी कि attendees
+
+11
+00:00:51.230 --> 00:00:52.588
+को बताया जाएगा।
+
+12
+00:00:53.380 --> 00:00:57.365
+भेजे गए requests Change Requests पर Your
+requests में दिखते हैं,
+
+13
+00:00:57.385 --> 00:01:02.666
+request id, date, attendees,
+health points और reason के साथ।
+
+14
+00:01:03.261 --> 00:01:07.757
+Request withdrawn, approved या passed के
+रूप में खत्म हो सकता है।
+
+15
+00:01:08.461 --> 00:01:12.689
+पूछिए: मेरे pod को Saturday पर ले जाने की
+request करो।
+
+16
+00:01:13.284 --> 00:01:18.287
+Assistant pods pod change candidates और
+pods pod change venue quote पढ़ता है,
+
+17
+00:01:18.307 --> 00:01:23.704
+फिर pods request pod change भेजता है,
+एक write जिसे आपका reason चाहिए।
+
+18
+00:01:25.517 --> 00:01:27.476
+देखने के लिए धन्यवाद।

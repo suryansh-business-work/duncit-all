@@ -1,0 +1,102 @@
+WEBVTT
+
+1
+00:00:05.849 --> 00:00:10.979
+Lead Quality Analytics,
+under Leads, shows how CRM leads score
+
+2
+00:00:10.999 --> 00:00:14.792
+with the published model,
+worked out from the score stored on each
+
+3
+00:00:14.811 --> 00:00:15.712
+lead.
+
+4
+00:00:16.153 --> 00:00:20.328
+You see whether data quality is getting
+better, week by week.
+
+5
+00:00:21.118 --> 00:00:24.893
+CRM managers reviewing lead quality every
+week.
+
+6
+00:00:25.691 --> 00:00:29.296
+Each card is one lead type:
+the average score in the ring,
+
+7
+00:00:29.316 --> 00:00:34.246
+how many are scored, qualified and not
+qualified, pending verification,
+
+8
+00:00:34.266 --> 00:00:38.241
+failed a gate, and how many items are
+still to verify.
+
+9
+00:00:39.036 --> 00:00:41.799
+The tabs at the top focus on one type.
+
+10
+00:00:42.486 --> 00:00:47.036
+Choose Venue lead: the whole page now
+counts venue leads only.
+
+11
+00:00:47.840 --> 00:00:52.907
+Score distribution counts leads in each
+20-point band; most venue leads sit
+
+12
+00:00:52.927 --> 00:00:55.728
+between 60 and 79.
+
+13
+00:00:56.390 --> 00:00:59.265
+Classifications counts them by band name.
+
+14
+00:00:59.927 --> 00:01:02.715
+Show table turns a chart into numbers.
+
+15
+00:01:03.510 --> 00:01:07.840
+Weekly trend shows the average score of
+the leads created each week,
+
+16
+00:01:07.860 --> 00:01:09.598
+for the last twelve weeks.
+
+17
+00:01:10.260 --> 00:01:13.273
+A dip means a week of weaker leads came
+in.
+
+18
+00:01:14.015 --> 00:01:18.878
+With MCP, ask: give the lead quality
+summary for venue leads.
+
+19
+00:01:19.540 --> 00:01:25.608
+crm_crm_lead_quality_analytics returns the
+same numbers for one lead type or all
+
+20
+00:01:25.628 --> 00:01:26.528
+five.
+
+21
+00:01:28.146 --> 00:01:32.021
+Next, cities, origins, gaps and top leads.
+
+22
+00:01:32.684 --> 00:01:34.121
+Thanks for watching.

@@ -1,0 +1,81 @@
+1
+00:00:05,841 --> 00:00:11,154
+Your Venues lists every venue registration
+you made, with where each one stands.
+
+2
+00:00:11,951 --> 00:00:12,851
+Why?
+
+3
+00:00:13,326 --> 00:00:17,339
+A venue goes from draft to submitted to
+approved or rejected.
+
+4
+00:00:18,026 --> 00:00:20,964
+Here you see each step and what to do
+next.
+
+5
+00:00:21,763 --> 00:00:26,975
+Owners with one or several venues,
+and anyone fixing a rejected registration.
+
+6
+00:00:27,767 --> 00:00:32,560
+Each row shows the venue,
+capacity, status, when it was updated and
+
+7
+00:00:32,580 --> 00:00:33,830
+its availability.
+
+8
+00:00:34,505 --> 00:00:39,647
+Use the filter on Status to see only
+drafts, approved or rejected ones,
+
+9
+00:00:39,667 --> 00:00:41,930
+and Columns to show hidden columns.
+
+10
+00:00:42,720 --> 00:00:46,250
+Row actions open a venue:
+View shows it read-only,
+
+11
+00:00:46,270 --> 00:00:51,338
+Edit opens the form, and a rejected one
+offers Edit and resubmit with the admin's
+
+12
+00:00:51,358 --> 00:00:52,258
+note.
+
+13
+00:00:52,658 --> 00:00:55,145
+Availability opens its slots.
+
+14
+00:00:55,808 --> 00:00:58,283
+Register Venue starts a new one.
+
+15
+00:00:59,081 --> 00:01:02,681
+Ask: which of my venues are rejected,
+and why?
+
+16
+00:01:03,344 --> 00:01:07,474
+The assistant calls venues my venues
+table, which only reads,
+
+17
+00:01:07,494 --> 00:01:10,306
+and returns status and the admin's note.
+
+18
+00:01:12,109 --> 00:01:13,547
+Thanks for watching.

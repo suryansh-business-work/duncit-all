@@ -1,0 +1,56 @@
+{
+  "id": "ONB-074",
+  "lang": "hi",
+  "duration": 87.9,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.19,
+      "text": "External Lead Discovery optional AI research है जो ऐसे नए hosts, venues और communities ढूँढता है जो अभी Duncit में नहीं हैं। Nearby matching इसका इस्तेमाल नहीं करता।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.86,
+      "end": 27.49,
+      "text": "यह वह ढूँढता है जो CRM अभी नहीं जानता। Strategic Onboarding वह ढूँढता है जो Duncit के पास पहले से है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.15,
+      "end": 35.67,
+      "text": "Onboarding और CRM managers। इसके लिए external lead discovery feature flag चालू होना चाहिए।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 36.33,
+      "end": 55.32,
+      "text": "तीन tabs में anchors हैं: Hosts, Venues और Communities। Table में name, city, area, category, onboarding status, आख़िरी research कब हुई, connections और research status दिखता है। लगभग हर anchor पर not researched लिखा है, एक पर failed।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 55.98,
+      "end": 71.42,
+      "text": "कई rows tick करके bulk actions किए जा सकते हैं। Row menu में Open network, Start AI research, Open partner record और Open CRM lead हैं। Repeating research और Compatibility weights ऊपर दाईं ओर हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 72.07,
+      "end": 81.63,
+      "text": "पूछिए कि कौन से venue anchors की research कभी नहीं हुई। असिस्टेंट उन्हें strategic list anchors से पढ़ता है, जो सिर्फ़ पढ़ता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 83.3,
+      "end": 85.4,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

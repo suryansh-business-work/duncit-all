@@ -1,0 +1,84 @@
+1
+00:00:05,848 --> 00:00:10,481
+External Lead Discovery optional AI
+research है जो ऐसे नए hosts,
+
+2
+00:00:10,501 --> 00:00:15,044
+venues और communities ढूँढता है जो अभी
+Duncit में नहीं हैं।
+
+3
+00:00:15,404 --> 00:00:18,093
+Nearby matching इसका इस्तेमाल नहीं करता।
+
+4
+00:00:18,898 --> 00:00:22,246
+यह वह ढूँढता है जो CRM अभी नहीं जानता।
+
+5
+00:00:22,841 --> 00:00:27,488
+Strategic Onboarding वह ढूँढता है जो
+Duncit के पास पहले से है।
+
+6
+00:00:28,194 --> 00:00:30,697
+Onboarding और CRM managers।
+
+7
+00:00:31,292 --> 00:00:35,566
+इसके लिए external lead discovery feature
+flag चालू होना चाहिए।
+
+8
+00:00:36,368 --> 00:00:40,885
+तीन tabs में anchors हैं:
+Hosts, Venues और Communities।
+
+9
+00:00:41,480 --> 00:00:46,113
+Table में name, city, area,
+category, onboarding status,
+
+10
+00:00:46,133 --> 00:00:50,572
+आख़िरी research कब हुई,
+connections और research status दिखता है।
+
+11
+00:00:51,052 --> 00:00:55,222
+लगभग हर anchor पर not researched लिखा है,
+एक पर failed।
+
+12
+00:00:56,021 --> 00:00:59,326
+कई rows tick करके bulk actions किए जा सकते
+हैं।
+
+13
+00:00:59,848 --> 00:01:04,805
+Row menu में Open network,
+Start AI research, Open partner record और
+
+14
+00:01:04,825 --> 00:01:06,602
+Open CRM lead हैं।
+
+15
+00:01:07,175 --> 00:01:11,336
+Repeating research और Compatibility
+weights ऊपर दाईं ओर हैं।
+
+16
+00:01:12,111 --> 00:01:16,096
+पूछिए कि कौन से venue anchors की research
+कभी नहीं हुई।
+
+17
+00:01:16,691 --> 00:01:21,616
+असिस्टेंट उन्हें strategic list anchors से
+पढ़ता है, जो सिर्फ़ पढ़ता है।
+
+18
+00:01:23,338 --> 00:01:25,297
+देखने के लिए धन्यवाद।

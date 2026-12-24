@@ -1,0 +1,56 @@
+{
+  "id": "MKT-048",
+  "lang": "hi",
+  "duration": 86.23,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.89,
+      "text": "Comments हर connected account के हर comment और Threads reply की एक queue है, साथ में direct messages भी।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.55,
+      "end": 22.6,
+      "text": "क्यों? ताकि कोई comment न छूटे: हर एक पढ़ा जाए, किसी को सौंपा जाए, जवाब दिया जाए और बंद हो।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.26,
+      "end": 26.1,
+      "text": "Community टीम इस पर रोज़ काम करती है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.76,
+      "end": 40.38,
+      "text": "Tabs All, Comments और Threads replies अलग करते हैं। Cards खुले items, AI के flag किए, जिनका कोई मालिक नहीं, और आपके, गिनते हैं, और हर card table को filter करता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41.03,
+      "end": 55.41,
+      "text": "Table में kind, comment या DM, message, AI का sentiment, कोई AI action, network, account, status, assignee और last activity है। Show open only बंद items छिपाता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 56.07,
+      "end": 75.96,
+      "text": "MCP से पूछिए: खुले negative comments दिखाओ जिनका कोई मालिक नहीं। असिस्टेंट marketing_social_inbox_summary, marketing_social_inbox_table और marketing_social_inbox_items_table पढ़ता है, और एक के लिए marketing_social_inbox_comment। सब सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 77.64,
+      "end": 85.33,
+      "text": "अगले वीडियो में एक comment: assign, AI draft, reply, done या delete। धन्यवाद।"
+    }
+  ]
+}

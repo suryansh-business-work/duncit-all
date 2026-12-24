@@ -1,0 +1,56 @@
+{
+  "id": "ONB-073",
+  "lang": "en",
+  "duration": 72.59,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.5,
+      "text": "The Automatic update drawer shows when the nearby lists were last updated and when the next update runs, and it holds the switch, the number of days, the time and the radius for a new list."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.16,
+      "end": 21.82,
+      "text": "Lists stay fresh without anyone pressing Refresh."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.48,
+      "end": 24.28,
+      "text": "Onboarding managers."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 24.94,
+      "end": 36.13,
+      "text": "At the top you read the next update and the last update, with how many lists were updated and how many failed. That tells you at a glance whether the schedule is healthy."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 36.78,
+      "end": 53.7,
+      "text": "Update automatically is the switch. Every how many days sets the rhythm, Time sets the hour, and Radius for a new list sets the size, with presets from one to fifty kilometres. Save stores it. I only read the drawer."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 54.35,
+      "end": 66.32,
+      "text": "The assistant reads the settings, then changes them with onboarding update strategic nearby settings. That update stops and asks for your yes first, and a reason is saved."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 67.99,
+      "end": 69.57,
+      "text": "Thanks for watching."
+    }
+  ]
+}

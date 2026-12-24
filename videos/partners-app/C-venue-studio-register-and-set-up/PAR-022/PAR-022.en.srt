@@ -1,0 +1,95 @@
+1
+00:00:05,847 --> 00:00:11,065
+The Venue Dashboard is the venue owner's
+home page: numbers and next actions for
+
+2
+00:00:11,085 --> 00:00:12,722
+the venue picked at the top.
+
+3
+00:00:13,518 --> 00:00:14,418
+Why?
+
+4
+00:00:14,893 --> 00:00:19,361
+One look tells you what you earned,
+what is booked and what needs an answer,
+
+5
+00:00:19,381 --> 00:00:21,581
+before you open any other page.
+
+6
+00:00:22,376 --> 00:00:25,851
+Every venue owner, usually first thing in
+the day.
+
+7
+00:00:26,641 --> 00:00:29,466
+The tiles show earnings and booking
+counts.
+
+8
+00:00:30,129 --> 00:00:34,859
+Quick actions jump to Venue Management,
+Workshop and Event Requests and the
+
+9
+00:00:34,879 --> 00:00:35,779
+Calendar.
+
+10
+00:00:36,429 --> 00:00:41,333
+Upcoming bookings lists confirmed slots
+with your payout, and See more opens the
+
+11
+00:00:41,354 --> 00:00:42,253
+full list.
+
+12
+00:00:43,016 --> 00:00:48,521
+Further down, Publish your venue shows
+your page link, QR and poster downloads,
+
+13
+00:00:48,541 --> 00:00:53,516
+and Page tracking: views,
+visitors, top sources and top cities.
+
+14
+00:00:54,314 --> 00:00:59,239
+Customise layout lets you drag and resize
+the widgets, or reset them.
+
+15
+00:00:59,901 --> 00:01:03,426
+Download saves the dashboard as a picture
+to share.
+
+16
+00:01:04,224 --> 00:01:07,111
+Ask: summarise my venue numbers.
+
+17
+00:01:07,787 --> 00:01:12,829
+The assistant calls partner brand venue
+owner stats, which is filed under partner
+
+18
+00:01:12,849 --> 00:01:17,786
+brand by module but reads venue numbers,
+and venues venue pods summary.
+
+19
+00:01:18,474 --> 00:01:19,924
+Both only read.
+
+20
+00:01:20,587 --> 00:01:22,874
+The layout itself has no tool.
+
+21
+00:01:24,687 --> 00:01:26,125
+Thanks for watching.

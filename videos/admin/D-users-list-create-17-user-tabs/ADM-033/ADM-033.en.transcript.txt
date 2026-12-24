@@ -1,0 +1,21 @@
+Activity tab: last activity and time in app
+ADM-033 · EN
+
+[0:05] What it is
+The Activity tab tells you when and where a person used Duncit. At the top are the last activity and the platforms used.
+
+[0:14] Why it exists
+Why? When someone complains, support can check if the complaint matches real usage.
+
+[0:22] Who uses it
+Support and engagement teams use it.
+
+[0:25] What you can do
+Time in app counts only the time the app is open in front. The tiles show today, the last 7 days, the last 30 days and this month, plus the average per day and per session.
+Further down are the total time since the first session, and the split by platform, here Android app and mobile web. The chart shows time per day for the last 30 days, and you can switch it to monthly.
+
+[0:52] Do it with MCP
+Do it with MCP. Ask how much time a person spent in the app this month, and when she was last active. The assistant calls analytics user app time and users user. Both only read.
+
+[1:09] Outro
+Thanks for watching.

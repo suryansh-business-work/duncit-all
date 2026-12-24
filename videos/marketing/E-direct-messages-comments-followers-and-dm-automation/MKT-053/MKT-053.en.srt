@@ -1,0 +1,96 @@
+1
+00:00:05,854 --> 00:00:09,991
+Tick several followers and send them one
+message, through a queue.
+
+2
+00:00:10,789 --> 00:00:11,689
+Why?
+
+3
+00:00:12,164 --> 00:00:15,969
+The queue sends at a safe pace,
+within the network's limits,
+
+4
+00:00:15,989 --> 00:00:18,702
+so the account is never flagged as spam.
+
+5
+00:00:19,506 --> 00:00:23,019
+It is for announcements to people who
+already wrote to us.
+
+6
+00:00:23,801 --> 00:00:24,926
+Tick the people.
+
+7
+00:00:25,589 --> 00:00:29,769
+The bar shows how many are chosen,
+and who is left out and why:
+
+8
+00:00:29,789 --> 00:00:34,614
+outside the messaging window,
+opted out, or on the do-not-message list.
+
+9
+00:00:35,276 --> 00:00:38,389
+Nobody on this list can be messaged right
+now.
+
+10
+00:00:39,178 --> 00:00:44,908
+In the message, the name variable puts in
+each person's name, and duncit.com links
+
+11
+00:00:44,928 --> 00:00:45,828
+are tracked.
+
+12
+00:00:46,466 --> 00:00:50,995
+Queue sends them one by one,
+and the Message log shows each one;
+
+13
+00:00:51,015 --> 00:00:53,103
+a queued send can be cancelled.
+
+14
+00:00:53,790 --> 00:00:55,841
+We do not queue anything here.
+
+15
+00:00:56,626 --> 00:01:01,619
+With MCP, ask: preview a message to
+everyone who can be reached,
+
+16
+00:01:01,639 --> 00:01:02,914
+and do not queue.
+
+17
+00:01:03,564 --> 00:01:05,501
+The assistant reads
+marketing_social_follower_bulk_preview.
+
+18
+00:01:08,014 --> 00:01:10,669
+marketing_queue_social_follower_messages
+and
+
+19
+00:01:10,689 --> 00:01:15,064
+marketing_cancel_social_follower_messages
+each ask you to confirm.
+
+20
+00:01:16,867 --> 00:01:21,742
+Next, Followers: message log,
+list updates log and settings.
+
+21
+00:01:22,405 --> 00:01:23,842
+Thanks for watching.

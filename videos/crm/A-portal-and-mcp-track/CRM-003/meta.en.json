@@ -1,0 +1,185 @@
+{
+  "id": "CRM-003",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "Portal and MCP track"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "Copy the CRM connector URL, add it in Claude or ChatGPT, approve read only or read and write, check Connections, and read the CRM tools by risk.",
+  "covers": [
+    {
+      "topic": "The CRM connector address",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Copy the CRM URL from the Connect page",
+      "start": 47.7,
+      "time": "0:47",
+      "seg": "s04"
+    },
+    {
+      "topic": "Add it in Claude or ChatGPT and approve",
+      "start": 60.4,
+      "time": "1:00",
+      "seg": "s05"
+    },
+    {
+      "topic": "Connections: read only or read and write",
+      "start": 83.2,
+      "time": "1:23",
+      "seg": "s06"
+    },
+    {
+      "topic": "Tools page: which CRM tools read, write or delete",
+      "start": 95.8,
+      "time": "1:35",
+      "seg": "s07"
+    },
+    {
+      "topic": "Open a tool to read its rules",
+      "start": 113.1,
+      "time": "1:53",
+      "seg": "s08"
+    },
+    {
+      "topic": "MCP: whoami, list, search and describe tools",
+      "start": 125.3,
+      "time": "2:05",
+      "seg": "s09"
+    }
+  ],
+  "duration_seconds": 150.9,
+  "title": "Connect the CRM MCP connector in Claude or ChatGPT",
+  "description": "Where the CRM connector address lives on the MCP console (mcp.duncit.com), how to copy it, the setup steps for Claude and ChatGPT, the Connections list that shows every approved app with read only or read and write access, and the Tools page that tells you which CRM tools only read and which change data. The video ends with the four read-only MCP tools that do the same from your assistant.",
+  "labels": [
+    "CRM",
+    "MCP",
+    "connector",
+    "Claude",
+    "ChatGPT",
+    "MCP console",
+    "connections",
+    "tools",
+    "getting started"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 20.08,
+      "time": "0:20",
+      "title": "Why it exists"
+    },
+    {
+      "start": 34.03,
+      "time": "0:34",
+      "title": "Who uses it"
+    },
+    {
+      "start": 47.37,
+      "time": "0:47",
+      "title": "What you can do"
+    },
+    {
+      "start": 124.98,
+      "time": "2:04",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 140.93,
+      "time": "2:20",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "mcp_whoami",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_list_tools",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_search_tools",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_describe_tool",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "List the CRM tools I can use and tell me which ones change data.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-003.en.1080p.mp4",
+    "CRM-003.en.720p.mp4",
+    "CRM-003.en.480p.mp4",
+    "CRM-003.en.360p.mp4",
+    "CRM-003.en.srt",
+    "CRM-003.en.vtt",
+    "CRM-003.en.transcript.txt",
+    "CRM-003.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-003.en.1080p.mp4",
+      "bytes": 19155336
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-003.en.720p.mp4",
+      "bytes": 8982705
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-003.en.480p.mp4",
+      "bytes": 5048399
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-003.en.360p.mp4",
+      "bytes": 3245464
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live MCP console (mcp.duncit.com), read-only, signed in as the super admin. Copying the URL and filtering the tool list are the only actions; no connection is approved, revoked or changed.",
+    "The approval screen only appears inside a real connect flow started by an AI app, so it is described in the narration, and the Connections page shows the read only and read and write choice that results from it."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T00:00:09.743Z",
+  "playlist_dir": "A-portal-and-mcp-track"
+}

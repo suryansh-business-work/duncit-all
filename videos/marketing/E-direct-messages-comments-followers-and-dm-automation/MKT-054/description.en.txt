@@ -1,0 +1,17 @@
+Followers: message log, list updates log and settings
+
+The paper trail and limits of Followers: the Message log with queued, sending, sent, failed and skipped, the List updates log with whole, partial and failed reads, and the Settings for automatic updates, asking Instagram, X followers, sending to several, hours and limits.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:10 Why it exists
+0:17 Who uses it
+0:19 What you can do
+1:00 Do it with MCP
+1:20 Outro
+
+MCP tools: marketing_social_follower_messages_table (read-only), marketing_social_follower_reads_table (read-only), marketing_social_follower_settings (read-only), marketing_update_social_follower_settings (writes)
+Sample prompt: "Show the last list updates and the follower settings."
+
+#Duncit #Marketing #followers #messagelog #listupdates #settings

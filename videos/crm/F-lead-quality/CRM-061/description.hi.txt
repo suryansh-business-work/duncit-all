@@ -1,0 +1,17 @@
+क्वालिटी एनालिटिक्स (2/2): शहर, ओरिजिन, गैप, टॉप लीड
+
+Lead Quality Analytics का निचला हिस्सा: सबसे ज़्यादा स्कोर वाली लीड, सबसे ज़्यादा scored लीड वाले शहर, classification के हिसाब से conversion, Lead Research से आई लीड बनाम हाथ से डाली लीड, research queue, और evidence gaps: वे criteria जो सबसे ज़्यादा बिना verify रह जाते हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:24 कौन इस्तेमाल करता है
+0:29 आप क्या कर सकते हैं
+1:17 MCP से कैसे करें
+1:30 समापन
+
+MCP tools: crm_crm_lead_quality_analytics (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Which cities have the lowest lead quality?"
+
+#Duncit #CRM #leadquality #analytics #cities #evidencegaps #MCP

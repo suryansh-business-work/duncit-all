@@ -1983,11 +1983,11 @@
    ],
    "mcp_tools": [
     {
-     "name": "finance_payroll_runs",
+     "name": "hr_hr_payroll_runs_table",
      "mode": "R"
     },
     {
-     "name": "finance_release_payroll",
+     "name": "finance_release_hr_payroll_run",
      "mode": "W"
     }
    ],
@@ -2094,7 +2094,7 @@
       "seg": "s04"
      },
      {
-      "topic": "MCP: finance_release_payroll",
+      "topic": "MCP: finance_release_hr_payroll_run",
       "start": 75.1,
       "time": "1:15",
       "seg": "s05"
@@ -2126,7 +2126,7 @@
       "seg": "s04"
      },
      {
-      "topic": "MCP: finance_release_payroll",
+      "topic": "MCP: finance_release_hr_payroll_run",
       "start": 74.9,
       "time": "1:14",
       "seg": "s05"
@@ -3191,7 +3191,7 @@
    "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
   },
   {
-   "topic": "MCP: finance_release_payroll",
+   "topic": "MCP: finance_release_hr_payroll_run",
    "language": "en",
    "video": "FIN-047",
    "title": "Payroll part 2: release, send back and pay held",
@@ -3241,7 +3241,7 @@
    "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
   },
   {
-   "topic": "MCP: finance_release_payroll",
+   "topic": "MCP: finance_release_hr_payroll_run",
    "language": "hi",
    "video": "FIN-047",
    "title": "Payroll भाग 2: रिलीज़, send back और pay held",

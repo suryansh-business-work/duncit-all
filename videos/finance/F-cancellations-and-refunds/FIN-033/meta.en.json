@@ -41,7 +41,7 @@
       "seg": "s05"
     }
   ],
-  "duration_seconds": 104.87,
+  "duration_seconds": 104.9,
   "title": "Backout refund breakup: cash, coins and earn-revoke",
   "description": "When a backout refund is processed it is split into cash, coins and a reversal of coins the member earned on that booking. This video explains the three parts, the deduction, and the Actions column where a refund is processed. No refund was processed on the live portal.",
   "labels": [
@@ -58,32 +58,32 @@
       "title": "Intro"
     },
     {
-      "start": 5.5,
+      "start": 5.51,
       "time": "0:05",
       "title": "What it is"
     },
     {
-      "start": 18.68,
+      "start": 18.7,
       "time": "0:18",
       "title": "Why it exists"
     },
     {
-      "start": 32.13,
+      "start": 32.14,
       "time": "0:32",
       "title": "Who uses it"
     },
     {
-      "start": 41.22,
+      "start": 41.23,
       "time": "0:41",
       "title": "What you can do"
     },
     {
-      "start": 81.45,
+      "start": 81.47,
       "time": "1:21",
       "title": "Do it with MCP"
     },
     {
-      "start": 98.96,
+      "start": 98.99,
       "time": "1:38",
       "title": "Outro"
     }
@@ -115,25 +115,25 @@
       "label": "1080p",
       "height": 1080,
       "file": "FIN-033.en.1080p.mp4",
-      "bytes": 12593102
+      "bytes": 13915000
     },
     {
       "label": "720p",
       "height": 720,
       "file": "FIN-033.en.720p.mp4",
-      "bytes": 6086827
+      "bytes": 6634097
     },
     {
       "label": "480p",
       "height": 480,
       "file": "FIN-033.en.480p.mp4",
-      "bytes": 3413130
+      "bytes": 3652150
     },
     {
       "label": "360p",
       "height": 360,
       "file": "FIN-033.en.360p.mp4",
-      "bytes": 2213654
+      "bytes": 2350808
     }
   ],
   "fps": 30,
@@ -150,6 +150,6 @@
     "ok": true,
     "errors": []
   },
-  "generated_at": "2026-12-23T01:51:11.388Z",
+  "generated_at": "2026-12-24T01:15:42.136Z",
   "playlist_dir": "F-cancellations-and-refunds"
 }

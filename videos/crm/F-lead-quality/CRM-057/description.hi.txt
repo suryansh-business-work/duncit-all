@@ -1,0 +1,17 @@
+रीकैलकुलेट, री-वेरिफाई और डीप वेरिफाई
+
+लीड का स्कोर ताज़ा करने के तीन तरीके: Recalculate रखे हुए सबूत से दोबारा स्कोर करता है, Reverify साथ में Instagram, Google Maps और website checks फिर से चलाता है, और Deep verification Instagram profile को ज़्यादा posts के साथ फिर से पढ़ता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:25 कौन इस्तेमाल करता है
+0:30 आप क्या कर सकते हैं
+1:10 MCP से कैसे करें
+1:29 समापन
+
+MCP tools: calculate_lead_quality_score (बदलाव), crm_recalculate_crm_lead_quality (बदलाव)
+सैंपल प्रॉम्प्ट: "Re-verify this lead and tell me the new score."
+
+#Duncit #CRM #leadquality #recalculate #reverify #deepverification #MCP

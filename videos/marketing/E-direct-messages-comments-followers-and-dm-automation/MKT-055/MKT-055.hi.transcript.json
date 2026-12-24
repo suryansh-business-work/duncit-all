@@ -1,0 +1,56 @@
+{
+  "id": "MKT-055",
+  "lang": "hi",
+  "duration": 110.05,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.25,
+      "text": "DM Automation तय करता है कि AI chats का जवाब खुद कैसे दे, और बिना किसी के button दबाए क्या साफ़ रखा जाए।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.92,
+      "end": 32.84,
+      "text": "क्यों? Chats को हर समय जवाब मिलता है, तय limits के अंदर। कुछ नियम बंद नहीं हो सकते: AI सिर्फ़ public pods, FAQs और आपके notes जानता है, और जो messages उसके नियम बदलने की कोशिश करें उनका कभी जवाब नहीं दिया जाता।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 33.51,
+      "end": 37.41,
+      "text": "Managers इसे बदलते हैं; बाकी सब पढ़ सकते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 38.08,
+      "end": 60.52,
+      "text": "AI auto-reply allowed master switch है: बंद करने पर AI हर chat में एक साथ रुक जाता है। Auto-reply in every chat इसे हर जगह चालू करता है, सिवाय उन chats के जिन्हें किसी ने बंद किया। Answer new chats अब से शुरू होने वाली chats के लिए है। Ask before sending हर जवाब को Approvals में रोकता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 61.18,
+      "end": 78.69,
+      "text": "Wait before answering से लगातार कई messages का एक जवाब बनता है। Answers per chat in twenty-four hours, limit पार होने पर chat इंसान को देता है, और answers per account एक account की सारी chats को मिलाकर सीमित करता है। हम यहाँ सेव नहीं करते।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 79.35,
+      "end": 99.92,
+      "text": "MCP से पूछिए: DM automation के switches और limits दिखाओ। असिस्टेंट marketing_social_dm_automation पढ़ता है। marketing_update_social_dm_automation हर setting बदल देता है, इसलिए असिस्टेंट को पहले पढ़ना, सब दोबारा भेजना, और आपसे confirm माँगना होता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 101.59,
+      "end": 109.15,
+      "text": "अगले वीडियो में DM Automation 2: hours, voice, hand-over और chat care। धन्यवाद।"
+    }
+  ]
+}

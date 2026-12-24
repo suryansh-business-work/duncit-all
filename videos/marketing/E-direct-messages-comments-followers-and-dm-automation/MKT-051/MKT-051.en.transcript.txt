@@ -1,0 +1,21 @@
+Followers: account cards, update the list, add a file
+MKT-051 · EN
+
+[0:05] What it is
+Followers shows who follows each of our accounts, by network, and the messages sent to them.
+
+[0:12] Why it exists
+Why? Networks let you message only some followers, and only at some times. The list says who can be messaged now.
+
+[0:22] Who uses it
+Managers keep the lists up to date.
+
+[0:25] What you can do
+Each account has a card: how many follow it, how many are listed here, how many can be messaged now, and when the list was last updated. Instagram gives no full list; it answers only about people who wrote to you.
+Update list asks the network again where it can. For everyone else, Add file takes the followers file the network gives you, such as Instagram's followers JSON, a CSV or plain text, with a box to say it holds every follower and a how-to. We do not update or upload here.
+
+[1:03] Do it with MCP
+With MCP, ask: how many followers can we message right now? The assistant reads marketing_social_follower_accounts. marketing_read_social_followers, which on X charges per follower, and marketing_import_social_followers each ask you to confirm.
+
+[1:23] Outro
+Next, The followers table: message one, open chat, do-not-message. Thanks for watching.

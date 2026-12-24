@@ -1,0 +1,101 @@
+WEBVTT
+
+1
+00:00:05.852 --> 00:00:10.720
+Opening a row of the queue works that one
+comment: who owns it, the answer,
+
+2
+00:00:10.740 --> 00:00:12.327
+and how it is closed.
+
+3
+00:00:13.128 --> 00:00:14.028
+Why?
+
+4
+00:00:14.503 --> 00:00:18.546
+A comment reply is public,
+so it should be right, on brand and
+
+5
+00:00:18.566 --> 00:00:19.466
+recorded.
+
+6
+00:00:20.136 --> 00:00:21.549
+Editors reply.
+
+7
+00:00:22.224 --> 00:00:25.136
+Only managers and city admins can delete.
+
+8
+00:00:25.932 --> 00:00:28.407
+In the drawer, assign an owner.
+
+9
+00:00:29.082 --> 00:00:34.475
+Suggest reply asks the AI for a draft,
+which you edit in the reply form,
+
+10
+00:00:34.495 --> 00:00:36.482
+then send it on the network.
+
+11
+00:00:37.145 --> 00:00:40.420
+Here we ask for a draft and do not send
+it.
+
+12
+00:00:41.032 --> 00:00:43.882
+Every reply is recorded on Activity.
+
+13
+00:00:44.683 --> 00:00:48.071
+Mark it Done or Spam when no reply is
+needed.
+
+14
+00:00:48.733 --> 00:00:52.008
+Delete removes the comment on the network
+itself.
+
+15
+00:00:52.671 --> 00:00:56.696
+That cannot be undone, though our own copy
+stays in the portal.
+
+16
+00:00:57.493 --> 00:01:03.831
+With MCP, ask: draft replies to the three
+oldest open comments, and send none.
+
+17
+00:01:04.493 --> 00:01:06.768
+The assistant drafts with
+marketing_suggest_social_reply.
+
+18
+00:01:09.143 --> 00:01:13.986
+marketing_assign_social_comment and
+marketing_set_social_comment_status change
+
+19
+00:01:14.006 --> 00:01:17.336
+the queue, and
+marketing_reply_to_social_comment and
+
+20
+00:01:17.355 --> 00:01:21.056
+marketing_delete_social_comment each ask
+you to confirm.
+
+21
+00:01:22.860 --> 00:01:25.660
+Next, Comment automation settings.
+
+22
+00:01:26.323 --> 00:01:27.760
+Thanks for watching.

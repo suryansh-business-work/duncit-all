@@ -1,0 +1,17 @@
+Activity टैब: विज़िट कैलेंडर और यूज़र जर्नी
+
+App visits का साल भर का calendar और एक दिन की step by step journey। आप App Visit Activity calendar, year picker, date box और Delete day तथा Delete year buttons (कभी दबाए नहीं जाते) देखेंगे।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:24 कौन इस्तेमाल करता है
+0:28 आप क्या कर सकते हैं
+1:07 MCP से कैसे करें
+1:28 समापन
+
+MCP tools: analytics_user_activity_year (सिर्फ़ पढ़ना), analytics_user_clickstream (सिर्फ़ पढ़ना), analytics_delete_user_activity_day (बदलाव)
+सैंपल प्रॉम्प्ट: "Show what Asha did in the app on 12 March, step by step."
+
+#Duncit #Admin #userdetails #activity #calendar #journey

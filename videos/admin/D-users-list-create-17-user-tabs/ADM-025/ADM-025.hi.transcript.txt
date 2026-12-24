@@ -14,8 +14,8 @@ Onboarding staff और Super Admins इसे तय करते हैं।
 Manage Roles में Host role का switch ही कुंजी है। Host चालू हो तो dialog के नीचे category editor दिखता है। हर row Super category से Category और फिर Sub category तक का रास्ता है।
 हर उस category की एक row जोड़िए जिसे host इस्तेमाल कर सकता है, और Save दबाइए। व्यक्ति की host profile न हो तो एक info note यह बताता है। हम Cancel से dialog बंद करते हैं, इसलिए कोई category नहीं बदलती।
 
-[0:56] MCP से कैसे करें
+[1:01] MCP से कैसे करें
 MCP से करें। पूछिए कि host किन categories के लिए approved है, फिर एक जोड़ने को कहिए। असिस्टेंट hosts host by user से मौजूदा rows पढ़ता है। Write, hosts admin set host categories, पूरी list बदल देता है, इसलिए उसे पुरानी rows नई के साथ वापस भेजनी होती हैं।
 
-[1:19] समापन
+[1:24] समापन
 देखने के लिए धन्यवाद।

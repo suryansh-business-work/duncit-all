@@ -1,0 +1,166 @@
+{
+  "id": "ONB-072",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "I",
+    "name": "स्ट्रैटेजिक ऑनबोर्डिंग"
+  },
+  "order": 6,
+  "language": "hi",
+  "summary": "Import PDF एक PDF को workspace में पढ़ता है ताकि दिखे कि कौन पहले से Duncit में है। Download nearby list की PDF report या Excel sheet देता है।",
+  "covers": [
+    {
+      "topic": "Import and Download in the workspace",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: bring lists in, share results out",
+      "start": 22.1,
+      "time": "0:22",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s03"
+    },
+    {
+      "topic": "Import a PDF",
+      "start": 29.3,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "Download as PDF or Excel",
+      "start": 44.8,
+      "time": "0:44",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: onboarding_read_strategic_nearby_pdf, strategic_export_mapping",
+      "start": 59.4,
+      "time": "0:59",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 84.07,
+  "title": "PDF इम्पोर्ट और एक्सपोर्ट",
+  "description": "Import PDF एक PDF को workspace में पढ़ता है ताकि दिखे कि कौन पहले से Duncit में है। Download nearby list की PDF report या Excel sheet देता है।",
+  "labels": [
+    "Onboarding",
+    "Strategic Onboarding",
+    "import",
+    "export",
+    "PDF",
+    "Excel"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 21.8,
+      "time": "0:21",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 26.53,
+      "time": "0:26",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 28.96,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 59.12,
+      "time": "0:59",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 79.18,
+      "time": "1:19",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_read_strategic_nearby_pdf",
+      "mode": "W"
+    },
+    {
+      "name": "strategic_export_mapping",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Export the nearby list of ANCHOR-DEMO-1 as Excel.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-072.hi.1080p.mp4",
+    "ONB-072.hi.720p.mp4",
+    "ONB-072.hi.480p.mp4",
+    "ONB-072.hi.360p.mp4",
+    "ONB-072.hi.srt",
+    "ONB-072.hi.vtt",
+    "ONB-072.hi.transcript.txt",
+    "ONB-072.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-072.hi.1080p.mp4",
+      "bytes": 17031238
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-072.hi.720p.mp4",
+      "bytes": 7408970
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-072.hi.480p.mp4",
+      "bytes": 3863109
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-072.hi.360p.mp4",
+      "bytes": 2371687
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T02:08:59.871Z",
+  "playlist_dir": "I-strategic-onboarding",
+  "needs_decision": "No PDF was chosen and no export was created: an export makes a private link and is written to the audit log."
+}

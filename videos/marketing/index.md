@@ -1,6 +1,6 @@
 # MARKETING portal: master video index
 
-46 of 143 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+59 of 143 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
@@ -8,8 +8,8 @@
 | B | Overview: Dashboard, Tasks, Approvals, Activity | 6 | 6 |
 | C | Social accounts and integrations | 15 | 15 |
 | D | Publishing and Pod promotions | 11 | 11 |
-| E | Direct Messages, Comments, Followers and DM Automation | 8 | 18 |
-| F | Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive | 0 | 22 |
+| E | Direct Messages, Comments, Followers and DM Automation | 18 | 18 |
+| F | Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive | 3 | 22 |
 | G | Outreach and Automation | 0 | 4 |
 | H | Campaigns | 0 | 23 |
 | I | Website experience: Website Campaigns and Website Occasions | 0 | 10 |
@@ -67,7 +67,20 @@
 | MKT-043 | E | AI pause banners, the auto-reply switch and reply options | AI pause banners, auto-reply switch और reply options | 1:30 | 1:30 |
 | MKT-044 | E | Chat details: assignee, status, chat score and sentiment | Chat details: assignee, status, chat score और sentiment | 1:32 | 1:37 |
 | MKT-045 | E | Map a chat to a CRM lead, or create a lead | Chat को CRM lead से map करें या lead बनाएँ | 1:29 | 1:31 |
+| MKT-046 | E | Tracked links: who clicked from a chat | Tracked links: chat से किसने click किया | 1:05 | 1:07 |
 | MKT-047 | E | Export chats and AI review of a period | Chats export और period का AI review | 1:28 | 1:32 |
+| MKT-048 | E | The Comments queue: tabs, cards and table | Comments queue: tabs, cards और table | 1:26 | 1:26 |
+| MKT-049 | E | One comment: assign, AI draft, reply, mark done or delete | एक comment: assign, AI draft, reply, done या delete | 1:28 | 1:33 |
+| MKT-050 | E | Comment automation settings | Comment automation settings | 1:19 | 1:20 |
+| MKT-051 | E | Followers: account cards, update the list, add a file | Followers: account cards, list update और file जोड़ना | 1:32 | 1:38 |
+| MKT-052 | E | The followers table: message one, open chat, do-not-message | Followers table: एक को message, open chat, do-not-message | 1:22 | 1:28 |
+| MKT-053 | E | Message several followers at once | कई followers को एक साथ message | 1:24 | 1:26 |
+| MKT-054 | E | Followers: message log, list updates log and settings | Followers: message log, list updates log और settings | 1:29 | 1:31 |
+| MKT-055 | E | DM Automation 1: the AI auto-reply switches and caps | DM Automation 1: AI auto-reply switches और caps | 1:47 | 1:50 |
+| MKT-056 | E | DM Automation 2: hours, voice and knowledge, hand-over, chat care | DM Automation 2: hours, voice, hand-over और chat care | 1:34 | 1:39 |
+| MKT-057 | F | Reel Studio: the reels list and a new reel | Reel Studio: reels list और नया reel | 1:30 | 1:31 |
+| MKT-058 | F | Reel Studio Chat: describe the reel to the AI editor | Reel Studio Chat: AI editor को reel बताएँ | 1:32 | 1:35 |
+| MKT-059 | F | Create with AI: brief, concepts, script, storyboard | Create with AI: brief, concepts, script, storyboard | 1:22 | 1:22 |
 
 ## What is covered where (all playlists)
 
@@ -349,9 +362,89 @@
 | Match, map, change, unmap | MKT-045 | 0:26 |
 | Create a lead, add to CRM, open in CRM | MKT-045 | 0:44 |
 | MCP: lead options, map, create, promote | MKT-045 | 0:59 |
+| What tracked links are | MKT-046 | 0:05 |
+| Why: know if the message worked | MKT-046 | 0:12 |
+| Who: sales follow-up | MKT-046 | 0:18 |
+| Link insights per message | MKT-046 | 0:23 |
+| Who clicked | MKT-046 | 0:31 |
+| MCP: link insights and clicks | MKT-046 | 0:43 |
 | What export and AI review are | MKT-047 | 0:05 |
 | Why: audit and learning | MKT-047 | 0:14 |
 | Who: managers export | MKT-047 | 0:20 |
 | Export chats | MKT-047 | 0:23 |
 | AI review of the chats | MKT-047 | 0:42 |
 | MCP: export, review, summaries | MKT-047 | 1:00 |
+| What the Comments queue is | MKT-048 | 0:05 |
+| Why: no comment is missed | MKT-048 | 0:14 |
+| Who: the community team | MKT-048 | 0:22 |
+| Tabs and cards as filters | MKT-048 | 0:26 |
+| The table | MKT-048 | 0:39 |
+| MCP: inbox tables, summary, comment | MKT-048 | 0:55 |
+| Working one comment | MKT-049 | 0:05 |
+| Why: answer in public, safely | MKT-049 | 0:13 |
+| Who: editors reply, managers delete | MKT-049 | 0:20 |
+| Assign, Suggest reply, reply | MKT-049 | 0:25 |
+| Done, Spam and delete | MKT-049 | 0:44 |
+| MCP: assign, status, suggest, reply, delete | MKT-049 | 0:57 |
+| What comment automation is | MKT-050 | 0:05 |
+| Why: scale without losing control | MKT-050 | 0:13 |
+| Who: managers | MKT-050 | 0:21 |
+| Switch, AI categories, delete categories | MKT-050 | 0:24 |
+| Approval, delete cap, last 7 days | MKT-050 | 0:38 |
+| MCP: read and update comment settings | MKT-050 | 0:52 |
+| What Followers is | MKT-051 | 0:05 |
+| Why: who can be messaged now | MKT-051 | 0:12 |
+| Who: managers | MKT-051 | 0:23 |
+| The account cards | MKT-051 | 0:26 |
+| Update list and Add file | MKT-051 | 0:42 |
+| MCP: accounts, read, import | MKT-051 | 1:03 |
+| What the followers table is | MKT-052 | 0:05 |
+| Why: reach rules in one place | MKT-052 | 0:10 |
+| Who: outreach to people who wrote | MKT-052 | 0:19 |
+| Filters and columns | MKT-052 | 0:24 |
+| Row actions and do-not-message | MKT-052 | 0:40 |
+| MCP: table, message, record, do-not-message | MKT-052 | 0:52 |
+| What a bulk message is | MKT-053 | 0:05 |
+| Why: a safe pace, no spam | MKT-053 | 0:10 |
+| Who: announcements | MKT-053 | 0:19 |
+| Pick people, see who is left out | MKT-053 | 0:23 |
+| {name}, tracked links and the queue | MKT-053 | 0:39 |
+| MCP: preview, queue, cancel | MKT-053 | 0:56 |
+| The paper trail and the limits | MKT-054 | 0:05 |
+| Why: prove what was sent | MKT-054 | 0:10 |
+| Who: managers | MKT-054 | 0:17 |
+| Message log and List updates | MKT-054 | 0:19 |
+| Settings | MKT-054 | 0:42 |
+| MCP: logs and settings | MKT-054 | 1:00 |
+| What DM Automation is | MKT-055 | 0:05 |
+| Why: answer around the clock, inside limits | MKT-055 | 0:14 |
+| Who: managers edit, others read | MKT-055 | 0:32 |
+| The switches | MKT-055 | 0:36 |
+| Wait and the 24-hour caps | MKT-055 | 0:59 |
+| MCP: read and update DM automation | MKT-055 | 1:16 |
+| The AI's personality and boundaries | MKT-056 | 0:05 |
+| Why: on brand, public facts only | MKT-056 | 0:15 |
+| Who: managers | MKT-056 | 0:22 |
+| Hours, tone, basis, language, knowledge | MKT-056 | 0:24 |
+| Hand-over, follow-up and chat care | MKT-056 | 0:49 |
+| MCP: the same pair of tools | MKT-056 | 1:10 |
+| What Reel Studio is | MKT-057 | 0:05 |
+| Why: reels without another app | MKT-057 | 0:15 |
+| Who: the content team | MKT-057 | 0:25 |
+| The three steps | MKT-057 | 0:28 |
+| The reels table | MKT-057 | 0:43 |
+| New reel, edit and delete | MKT-057 | 0:55 |
+| MCP: marketing_create_reel_project | MKT-057 | 1:07 |
+| What it is | MKT-058 | 0:05 |
+| Why it matters | MKT-058 | 0:15 |
+| Who uses it | MKT-058 | 0:24 |
+| What you can do 1 | MKT-058 | 0:28 |
+| What you can do 2 | MKT-058 | 0:37 |
+| What you can do 3 | MKT-058 | 0:51 |
+| MCP: marketing_send_reel_message | MKT-058 | 1:04 |
+| What it is | MKT-059 | 0:05 |
+| Why it matters | MKT-059 | 0:15 |
+| Who uses it | MKT-059 | 0:20 |
+| What you can do 1 | MKT-059 | 0:24 |
+| What you can do 2 | MKT-059 | 0:39 |
+| MCP: marketing_generate_reel_ideas | MKT-059 | 0:55 |

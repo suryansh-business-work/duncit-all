@@ -1,0 +1,17 @@
+Approve or reject candidates
+
+Tick candidates in the review queue, then Add to CRM or Reject. Only qualified, non-duplicate candidates are added unless you tick Add even if not qualified; duplicates are never added. Reject takes an optional reason.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:12 Why it exists
+0:17 Who uses it
+0:21 What you can do
+0:59 Do it with MCP
+1:13 Outro
+
+MCP tools: add_qualified_leads (writes), crm_reject_crm_lead_candidates (writes)
+Sample prompt: "Approve the qualified non-duplicate candidates."
+
+#Duncit #CRM #LeadResearch #approve #reject #duplicates #MCP

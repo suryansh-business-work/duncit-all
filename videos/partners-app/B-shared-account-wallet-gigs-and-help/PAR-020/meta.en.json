@@ -1,0 +1,170 @@
+{
+  "id": "PAR-020",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "B",
+    "name": "Shared: account, wallet, gigs and help"
+  },
+  "order": 11,
+  "language": "en",
+  "summary": "How a host, venue or club admin formally asks to change a live pod: the request from the pod's row menu, the reason, and the penalty and attendee notices, then the Change Requests page.",
+  "covers": [
+    {
+      "topic": "What a change request is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: protects members and partners",
+      "start": 13.8,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: hosts, venues, club admins",
+      "start": 23.4,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Request a change from the pod menu",
+      "start": 36,
+      "time": "0:35",
+      "seg": "s04"
+    },
+    {
+      "topic": "Your requests on the Change Requests page",
+      "start": 51.4,
+      "time": "0:51",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: pods_pod_change_candidates, pods_pod_change_venue_quote, pods_request_pod_change",
+      "start": 66.1,
+      "time": "1:06",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 86.57,
+  "title": "Change requests 1: ask to change a pod",
+  "description": "How a host, venue or club admin formally asks to change a live pod: the request from the pod's row menu, the reason, and the penalty and attendee notices, then the Change Requests page.",
+  "labels": [
+    "Partners App",
+    "change requests",
+    "pods",
+    "host"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.49,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 23.05,
+      "time": "0:23",
+      "title": "Who uses it"
+    },
+    {
+      "start": 35.68,
+      "time": "0:35",
+      "title": "What you can do"
+    },
+    {
+      "start": 65.78,
+      "time": "1:05",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 81.67,
+      "time": "1:21",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "pods_pod_change_candidates",
+      "mode": "R"
+    },
+    {
+      "name": "pods_pod_change_venue_quote",
+      "mode": "R"
+    },
+    {
+      "name": "pods_request_pod_change",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Request moving my pod to Saturday.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-020.en.1080p.mp4",
+    "PAR-020.en.720p.mp4",
+    "PAR-020.en.480p.mp4",
+    "PAR-020.en.360p.mp4",
+    "PAR-020.en.srt",
+    "PAR-020.en.vtt",
+    "PAR-020.en.transcript.txt",
+    "PAR-020.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-020.en.1080p.mp4",
+      "bytes": 10163926
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-020.en.720p.mp4",
+      "bytes": 4783522
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-020.en.480p.mp4",
+      "bytes": 2762720
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-020.en.360p.mp4",
+      "bytes": 1791043
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s03#0 hover: not found: {\"text\":\"Change Requests\",\"nth\":0,\"exact\":false}"
+    ]
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T02:13:36.243Z",
+  "playlist_dir": "B-shared-account-wallet-gigs-and-help",
+  "needs_decision": "The request dialog is opened and closed without sending; a real change request would reach real attendees on production."
+}

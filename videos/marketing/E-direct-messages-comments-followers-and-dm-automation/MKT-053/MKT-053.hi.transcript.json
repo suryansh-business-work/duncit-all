@@ -1,0 +1,56 @@
+{
+  "id": "MKT-053",
+  "lang": "hi",
+  "duration": 86.58,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 10.81,
+      "text": "कई followers पर tick करें और queue के ज़रिए उन्हें एक message भेजें।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 11.46,
+      "end": 20.21,
+      "text": "क्यों? Queue सुरक्षित रफ़्तार से, network की limits के अंदर भेजती है, ताकि account कभी spam न माना जाए।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.87,
+      "end": 25.09,
+      "text": "यह उन लोगों को announcements के लिए है जिन्होंने पहले हमें लिखा।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.75,
+      "end": 40.93,
+      "text": "लोगों पर tick करें। Bar दिखाता है कितने चुने गए, और कौन छूटा और क्यों: messaging window के बाहर, opt-out किया, या do-not-message list पर। इस list में अभी किसी को message नहीं किया जा सकता।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41.58,
+      "end": 57.67,
+      "text": "Message में name variable हर व्यक्ति का नाम डालता है, और duncit.com links track होते हैं। Queue उन्हें एक-एक करके भेजती है, और Message log हर एक दिखाता है; queued send cancel हो सकता है। हम यहाँ कुछ queue नहीं करते।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 58.32,
+      "end": 77.1,
+      "text": "MCP से पूछिए: जिन तक पहुँचा जा सकता है उन सबके लिए message का preview दो, queue मत करो। असिस्टेंट marketing_social_follower_bulk_preview पढ़ता है। marketing_queue_social_follower_messages और marketing_cancel_social_follower_messages हर एक confirm माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 78.77,
+      "end": 85.68,
+      "text": "अगले वीडियो में Followers: message log, list updates log और settings। धन्यवाद।"
+    }
+  ]
+}

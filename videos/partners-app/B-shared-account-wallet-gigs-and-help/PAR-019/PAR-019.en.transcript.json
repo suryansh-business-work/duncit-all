@@ -1,0 +1,56 @@
+{
+  "id": "PAR-019",
+  "lang": "en",
+  "duration": 122.68,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 10,
+      "text": "Post a gig is the form for hiring help for your event or workshop."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 10.65,
+      "end": 17.61,
+      "text": "Why? Freelancers near you see the gig and raise their hand, so you are not calling around."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 18.27,
+      "end": 22.45,
+      "text": "Event owners: hosts, venues, clubs and brands."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.11,
+      "end": 37.67,
+      "text": "Pick the roles you need and give a clear title and details. Add the event date, country, state and city, an optional venue, a budget in rupees and how many people. Then the contact name and phone."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 38.33,
+      "end": 55.18,
+      "text": "Post gig publishes it. My gig posts lists your gigs. Open one to see Interested freelancers, and use Edit gig or Close gig. A closed gig can be reopened. We do not post or close anything here."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 95.23,
+      "end": 116.41,
+      "text": "Ask: post a decorator gig for 12 January in Lucknow. The assistant uses gig jobs create gig job, a write, and first asks you for anything missing, like budget and contact. Closing uses gig jobs set gig job status, and gig jobs gig job interests reads who is interested."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 118.08,
+      "end": 119.65,
+      "text": "Thanks for watching."
+    }
+  ]
+}

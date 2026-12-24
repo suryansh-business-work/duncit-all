@@ -11,7 +11,7 @@ Chapters
 1:14 Do it with MCP
 1:27 Outro
 
-MCP tools: finance_payroll_runs (read-only), finance_release_payroll (writes)
-Sample prompt: "Release the payroll run for <month>. Show me the totals and wait for my yes."
+MCP tools: hr_hr_payroll_runs_table (read-only), finance_release_hr_payroll_run (writes)
+Sample prompt: "Release the payroll run for <month>, paid on <date>. Show me the totals and wait for my yes."
 
 #Duncit #Finance #payroll #release #sendback #payheld #MCP

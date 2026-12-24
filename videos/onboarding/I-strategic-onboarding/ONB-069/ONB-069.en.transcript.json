@@ -1,0 +1,56 @@
+{
+  "id": "ONB-069",
+  "lang": "en",
+  "duration": 88.64,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 16.99,
+      "text": "In an anchor's nearby workspace a map shows the search circle and a pin for every match. A match panel shows the straight line, driving and walking distance."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 22.17,
+      "end": 28.9,
+      "text": "A straight line is not a road. Staff need the real travel distance before they plan a visit."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.56,
+      "end": 31.53,
+      "text": "Staff who plan visits."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.19,
+      "end": 46.01,
+      "text": "The legend names the colours: the search centre, hosts, venues, creators and communities. Fit all frames every pin. Hide map folds the map away, and Show map brings it back."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 46.67,
+      "end": 67.33,
+      "text": "Click a match and its panel gives the straight line distance, while driving and walking say not measured until somebody measures them. Measure driving and walking asks Google Routes, which is a paid lookup, so I only point at it. With rows ticked, Measure routes does several at once, up to twenty five."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 68,
+      "end": 82.38,
+      "text": "The assistant reads the matches with strategic get mapping results and measures with strategic calculate distance, which asks Google Routes and needs a saved reason. It says whether a distance is a straight line or a route."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 84.04,
+      "end": 85.62,
+      "text": "Thanks for watching."
+    }
+  ]
+}

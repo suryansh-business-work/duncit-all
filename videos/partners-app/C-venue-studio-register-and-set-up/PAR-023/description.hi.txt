@@ -1,0 +1,17 @@
+आपके venues और registration status
+
+Your Venues table: आपके हर registered venue का capacity, status, last update और availability, status filter, columns, row actions और Register Venue।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:12 यह क्यों है
+0:21 कौन इस्तेमाल करता है
+0:28 आप क्या कर सकते हैं
+0:59 MCP से कैसे करें
+1:13 समापन
+
+MCP tools: venues_my_venues_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Which of my venues are rejected, and why?"
+
+#Duncit #PartnersApp #VenueStudio #venues #registration

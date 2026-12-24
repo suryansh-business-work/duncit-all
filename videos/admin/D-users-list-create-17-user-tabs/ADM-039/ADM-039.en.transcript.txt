@@ -1,0 +1,22 @@
+Change logs and Admin change logs
+ADM-039 · EN
+
+[0:05] What it is
+The change logs show who changed which field of this account, and when. There is one tab for what the person changed, and one for what admins changed.
+
+[0:16] Why it exists
+Why? It is the audit trail for every edit. Entries are only added, never overwritten.
+
+[0:25] Who uses it
+Support, finance and security reviews use it.
+
+[0:29] What you can do
+Each row has the field name, the old data and the new data, the action, the dates, who updated it and from which source: Native app, mWeb, Admin Portal or System.
+Use the search box to look for a field, a value or the person who changed it. Each column also has a filter.
+The Admin Change Logs tab shows only changes made by an admin, from this portal or another console. This account has none yet, so it says so.
+
+[1:02] Do it with MCP
+Do it with MCP. Ask who changed a phone number and an email, with the old and new values. The assistant calls users user change logs table. It only reads.
+
+[1:16] Outro
+Thanks for watching.

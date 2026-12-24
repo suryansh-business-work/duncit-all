@@ -6,6 +6,208 @@
  },
  "videos": [
   {
+   "id": "ONB-074",
+   "playlist": "J",
+   "order": 1,
+   "path": "J-external-lead-discovery/ONB-074",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "External Lead Discovery: what it does and the anchors table",
+    "hi": "एक्सटर्नल लीड डिस्कवरी: क्या करता है और एंकर टेबल"
+   },
+   "duration_seconds": {
+    "en": 86.37,
+    "hi": 87.9
+   },
+   "summary": {
+    "en": "External Lead Discovery is optional AI research that looks for new hosts, venues and communities that are not in Duncit yet. Nearby matching does not use it.",
+    "hi": "External Lead Discovery optional AI research है जो ऐसे नए hosts, venues और communities ढूँढता है जो अभी Duncit में नहीं हैं। Nearby matching इसका इस्तेमाल नहीं करता।"
+   },
+   "tags": [
+    "Onboarding",
+    "External Lead Discovery",
+    "anchors",
+    "AI research"
+   ],
+   "mcp_tools": [
+    {
+     "name": "strategic_list_anchors",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.69,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.24,
+      "time": "0:26",
+      "title": "What it is used for"
+     },
+     {
+      "start": 34.33,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 70.83,
+      "time": "1:10",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 81.47,
+      "time": "1:21",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.56,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.85,
+      "time": "0:27",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 36.03,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 71.77,
+      "time": "1:11",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 83,
+      "time": "1:22",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What External Lead Discovery is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: new businesses, not existing ones",
+      "start": 18,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 26.5,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Tabs and columns",
+      "start": 34.6,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Bulk select, the row menu and the top buttons",
+      "start": 55.2,
+      "time": "0:55",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_list_anchors",
+      "start": 71.1,
+      "time": "1:11",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What External Lead Discovery is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: new businesses, not existing ones",
+      "start": 18.9,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 28.2,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Tabs and columns",
+      "start": 36.3,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Bulk select, the row menu and the top buttons",
+      "start": 56,
+      "time": "0:55",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_list_anchors",
+      "start": 72.1,
+      "time": "1:12",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
    "id": "ONB-075",
    "playlist": "J",
    "order": 2,
@@ -855,6 +1057,225 @@
    }
   },
   {
+   "id": "ONB-079",
+   "playlist": "J",
+   "order": 6,
+   "path": "J-external-lead-discovery/ONB-079",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Score and contact drawers",
+    "hi": "स्कोर और कॉन्टैक्ट ड्रॉअर"
+   },
+   "duration_seconds": {
+    "en": 153.37,
+    "hi": 155.47
+   },
+   "summary": {
+    "en": "Click a match in the table and a Selected partner panel opens. It holds the score drawer, called Why this score, and from it the contact drawer. They are the same in Strategic Onboarding and External Lead Discovery.",
+    "hi": "Table में किसी match पर click कीजिए और Selected partner panel खुलता है। इसमें Why this score वाला score drawer है, और उसी से contact drawer खुलता है। ये Strategic Onboarding और External Lead Discovery में एक जैसे हैं।"
+   },
+   "tags": [
+    "Onboarding",
+    "External Lead Discovery",
+    "score",
+    "contacts",
+    "duplicates"
+   ],
+   "mcp_tools": [
+    {
+     "name": "strategic_get_score_evidence",
+     "mode": "R"
+    },
+    {
+     "name": "strategic_check_duplicates",
+     "mode": "R"
+    },
+    {
+     "name": "strategic_get_partner_contact",
+     "mode": "R"
+    },
+    {
+     "name": "strategic_calculate_compatibility",
+     "mode": "W"
+    },
+    {
+     "name": "strategic_sync_crm",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 42.18,
+      "time": "0:42",
+      "title": "Why it exists"
+     },
+     {
+      "start": 48.51,
+      "time": "0:48",
+      "title": "What it is used for"
+     },
+     {
+      "start": 50.98,
+      "time": "0:50",
+      "title": "What you can do"
+     },
+     {
+      "start": 128.79,
+      "time": "2:08",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 148.46,
+      "time": "2:28",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 42.25,
+      "time": "0:42",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 49.78,
+      "time": "0:49",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 52.22,
+      "time": "0:52",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 130.26,
+      "time": "2:10",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 150.57,
+      "time": "2:30",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The Selected partner panel",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: evidence and an audit trail",
+      "start": 42.5,
+      "time": "0:42",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 48.8,
+      "time": "0:48",
+      "seg": "s03"
+     },
+     {
+      "topic": "Two scores and the points",
+      "start": 51.3,
+      "time": "0:51",
+      "seg": "s04"
+     },
+     {
+      "topic": "What is not proven, and the contact drawer",
+      "start": 78.3,
+      "time": "1:18",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_get_score_evidence, strategic_check_duplicates, strategic_get_partner_contact, strategic_calculate_compatibility, strategic_sync_crm",
+      "start": 129.1,
+      "time": "2:09",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The Selected partner panel",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: evidence and an audit trail",
+      "start": 42.6,
+      "time": "0:42",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 50.1,
+      "time": "0:50",
+      "seg": "s03"
+     },
+     {
+      "topic": "Two scores and the points",
+      "start": 52.5,
+      "time": "0:52",
+      "seg": "s04"
+     },
+     {
+      "topic": "What is not proven, and the contact drawer",
+      "start": 79.8,
+      "time": "1:19",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_get_score_evidence, strategic_check_duplicates, strategic_get_partner_contact, strategic_calculate_compatibility, strategic_sync_crm",
+      "start": 130.6,
+      "time": "2:10",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
    "id": "ONB-080",
    "playlist": "J",
    "order": 7,
@@ -1272,6 +1693,126 @@
   }
  ],
  "topics": [
+  {
+   "topic": "What External Lead Discovery is",
+   "language": "en",
+   "video": "ONB-074",
+   "title": "External Lead Discovery: what it does and the anchors table",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Why: new businesses, not existing ones",
+   "language": "en",
+   "video": "ONB-074",
+   "title": "External Lead Discovery: what it does and the anchors table",
+   "start": 18,
+   "time": "0:17",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-074",
+   "title": "External Lead Discovery: what it does and the anchors table",
+   "start": 26.5,
+   "time": "0:26",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Tabs and columns",
+   "language": "en",
+   "video": "ONB-074",
+   "title": "External Lead Discovery: what it does and the anchors table",
+   "start": 34.6,
+   "time": "0:34",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Bulk select, the row menu and the top buttons",
+   "language": "en",
+   "video": "ONB-074",
+   "title": "External Lead Discovery: what it does and the anchors table",
+   "start": 55.2,
+   "time": "0:55",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "MCP: strategic_list_anchors",
+   "language": "en",
+   "video": "ONB-074",
+   "title": "External Lead Discovery: what it does and the anchors table",
+   "start": 71.1,
+   "time": "1:11",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "What External Lead Discovery is",
+   "language": "hi",
+   "video": "ONB-074",
+   "title": "एक्सटर्नल लीड डिस्कवरी: क्या करता है और एंकर टेबल",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Why: new businesses, not existing ones",
+   "language": "hi",
+   "video": "ONB-074",
+   "title": "एक्सटर्नल लीड डिस्कवरी: क्या करता है और एंकर टेबल",
+   "start": 18.9,
+   "time": "0:18",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-074",
+   "title": "एक्सटर्नल लीड डिस्कवरी: क्या करता है और एंकर टेबल",
+   "start": 28.2,
+   "time": "0:28",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Tabs and columns",
+   "language": "hi",
+   "video": "ONB-074",
+   "title": "एक्सटर्नल लीड डिस्कवरी: क्या करता है और एंकर टेबल",
+   "start": 36.3,
+   "time": "0:36",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Bulk select, the row menu and the top buttons",
+   "language": "hi",
+   "video": "ONB-074",
+   "title": "एक्सटर्नल लीड डिस्कवरी: क्या करता है और एंकर टेबल",
+   "start": 56,
+   "time": "0:55",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "MCP: strategic_list_anchors",
+   "language": "hi",
+   "video": "ONB-074",
+   "title": "एक्सटर्नल लीड डिस्कवरी: क्या करता है और एंकर टेबल",
+   "start": 72.1,
+   "time": "1:12",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
   {
    "topic": "Open the research form",
    "language": "en",
@@ -1749,6 +2290,126 @@
    "title": "रिसर्च हिस्ट्री, प्रोग्रेस, रिफ्रेश और एक्सपोर्ट",
    "start": 69.8,
    "time": "1:09",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The Selected partner panel",
+   "language": "en",
+   "video": "ONB-079",
+   "title": "Score and contact drawers",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Why: evidence and an audit trail",
+   "language": "en",
+   "video": "ONB-079",
+   "title": "Score and contact drawers",
+   "start": 42.5,
+   "time": "0:42",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-079",
+   "title": "Score and contact drawers",
+   "start": 48.8,
+   "time": "0:48",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Two scores and the points",
+   "language": "en",
+   "video": "ONB-079",
+   "title": "Score and contact drawers",
+   "start": 51.3,
+   "time": "0:51",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "What is not proven, and the contact drawer",
+   "language": "en",
+   "video": "ONB-079",
+   "title": "Score and contact drawers",
+   "start": 78.3,
+   "time": "1:18",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "MCP: strategic_get_score_evidence, strategic_check_duplicates, strategic_get_partner_contact, strategic_calculate_compatibility, strategic_sync_crm",
+   "language": "en",
+   "video": "ONB-079",
+   "title": "Score and contact drawers",
+   "start": 129.1,
+   "time": "2:09",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The Selected partner panel",
+   "language": "hi",
+   "video": "ONB-079",
+   "title": "स्कोर और कॉन्टैक्ट ड्रॉअर",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Why: evidence and an audit trail",
+   "language": "hi",
+   "video": "ONB-079",
+   "title": "स्कोर और कॉन्टैक्ट ड्रॉअर",
+   "start": 42.6,
+   "time": "0:42",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-079",
+   "title": "स्कोर और कॉन्टैक्ट ड्रॉअर",
+   "start": 50.1,
+   "time": "0:50",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Two scores and the points",
+   "language": "hi",
+   "video": "ONB-079",
+   "title": "स्कोर और कॉन्टैक्ट ड्रॉअर",
+   "start": 52.5,
+   "time": "0:52",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "What is not proven, and the contact drawer",
+   "language": "hi",
+   "video": "ONB-079",
+   "title": "स्कोर और कॉन्टैक्ट ड्रॉअर",
+   "start": 79.8,
+   "time": "1:19",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "MCP: strategic_get_score_evidence, strategic_check_duplicates, strategic_get_partner_contact, strategic_calculate_compatibility, strategic_sync_crm",
+   "language": "hi",
+   "video": "ONB-079",
+   "title": "स्कोर और कॉन्टैक्ट ड्रॉअर",
+   "start": 130.6,
+   "time": "2:10",
    "playlist": "J",
    "playlist_name": "External Lead Discovery"
   },

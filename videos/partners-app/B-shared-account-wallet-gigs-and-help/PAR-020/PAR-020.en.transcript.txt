@@ -1,0 +1,21 @@
+Change requests 1: ask to change a pod
+PAR-020 · EN
+
+[0:05] What it is
+A change request is the formal way to change a pod that is already live: its host, venue, date or time.
+
+[0:13] Why it exists
+Why? Members have already booked. A request protects them and the other side, instead of a silent edit.
+
+[0:23] Who uses it
+Hosts, venues and club admins use it. Each studio has its own Change Requests page under Requests.
+
+[0:35] What you can do
+Open the actions menu of an upcoming pod. Request Change Host is one of the options, next to Cancel pod. The dialog asks for the reason and shows the Account Health penalty and that attendees are told.
+Sent requests appear on Change Requests under Your requests, with the request id, date, attendees, health points and the reason. A request can end as withdrawn, approved or passed.
+
+[1:05] Do it with MCP
+Ask: request moving my pod to Saturday. The assistant reads pods pod change candidates and pods pod change venue quote, then sends pods request pod change, a write that needs your reason.
+
+[1:21] Outro
+Thanks for watching.

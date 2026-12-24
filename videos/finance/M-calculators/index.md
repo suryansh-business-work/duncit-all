@@ -5,7 +5,7 @@
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
 | FIN-063 | Pod Profit Calculator: single pod | Pod Profit Calculator: सिंगल pod | 1:58 | 2:05 | The Pod Profit Calculator estimates the venue payout, host payout and Duncit revenue for a pod from ticket price and spots, using the same rules as the live finance engine. This video explains the inputs, the percentage settings, the expenses card, the results and the charts. Nothing was saved. |
-| FIN-064 | Pod Profit Calculator: multiple pods, saved comparisons and reports | Pod Profit Calculator: multiple pods, saved comparisons और reports | 2:03 | 2:11 | The Multiple pods tab compares several pods side by side and saves the comparison for the whole finance team. This video shows the saved comparisons table, opens one to see its pod cards, the grand total and the charts, and explains the report actions: Download PDF, Email report, Save and Delete. Nothing was saved, emailed or deleted. |
+| FIN-064 | Pod Profit Calculator: multiple pods, saved comparisons and reports | Pod Profit Calculator: multiple pods, saved comparisons और reports | 2:04 | 2:13 | The Multiple pods tab compares several pods side by side and saves the comparison for the whole finance team. This video shows the saved comparisons table, opens one to see its pod cards, the grand total and the charts, and explains the report actions: Download PDF, Email report, Save and Delete. Nothing was saved, emailed or deleted. |
 
 ## What is covered where
 
@@ -63,7 +63,7 @@ Shown where (EN):
 
 Hindi title: Pod Profit Calculator: multiple pods, saved comparisons और reports
 
-Length: EN 2:03, HI 2:11. Tags: Finance, calculator, multiple pods, saved comparisons, reports, MCP.
+Length: EN 2:04, HI 2:13. Tags: Finance, calculator, multiple pods, saved comparisons, reports, MCP.
 
 The Multiple pods tab compares several pods side by side and saves the comparison for the whole finance team. This video shows the saved comparisons table, opens one to see its pod cards, the grand total and the charts, and explains the report actions: Download PDF, Email report, Save and Delete. Nothing was saved, emailed or deleted.
 
@@ -85,7 +85,7 @@ Chapters (HI):
 - 0:30 कौन इस्तेमाल करता है
 - 0:34 आप क्या कर सकते हैं
 - 1:36 MCP से कैसे करें
-- 2:04 समापन
+- 2:06 समापन
 
 Shown where (EN):
 - 0:05 Compare several pods and keep it

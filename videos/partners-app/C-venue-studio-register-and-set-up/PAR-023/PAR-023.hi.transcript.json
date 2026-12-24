@@ -1,0 +1,56 @@
+{
+  "id": "PAR-023",
+  "lang": "hi",
+  "duration": 78.5,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 11.72,
+      "text": "Your Venues आपके हर venue registration की list है, हर एक की मौजूदा स्थिति के साथ।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 12.39,
+      "end": 21.44,
+      "text": "क्यों? Venue draft से submitted और फिर approved या rejected होता है। यहाँ आप हर कदम और अगला काम देखते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.1,
+      "end": 27.82,
+      "text": "एक या कई venues वाले owners, और कोई भी जो rejected registration ठीक कर रहा है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.47,
+      "end": 41.65,
+      "text": "हर row में venue, capacity, status, कब update हुआ और availability है। Status के filter से सिर्फ़ drafts, approved या rejected देखिए, और Columns से छुपे columns दिखाइए।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.3,
+      "end": 59.2,
+      "text": "Row actions से venue खुलता है: View उसे सिर्फ़ पढ़ने के लिए दिखाता है, Edit form खोलता है, और rejected venue पर admin के note के साथ Edit and resubmit मिलता है। Availability उसके slots खोलता है। Register Venue नया शुरू करता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 59.85,
+      "end": 72.22,
+      "text": "पूछिए: मेरे कौन से venues rejected हैं, और क्यों? Assistant venues my venues table चलाता है, जो सिर्फ़ पढ़ता है, और status व admin का note लौटाता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 73.9,
+      "end": 76,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+लीड रिसर्च: रिव्यू क्यू
+
+Lead Research का रिव्यू क्यू: रिसर्च किए गए कैंडिडेट यहाँ इंतज़ार करते हैं, published Lead Quality model से स्कोर होकर, जब तक कोई उन्हें CRM में न जोड़े या रिजेक्ट न करे। कॉलम, सर्च, फ़िल्टर, डुप्लीकेट मिलान और बाक़ी सबूत।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:22 कौन इस्तेमाल करता है
+0:28 आप क्या कर सकते हैं
+1:00 MCP से कैसे करें
+1:12 समापन
+
+MCP tools: crm_crm_lead_candidates_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show candidates waiting for review with score above 60."
+
+#Duncit #CRM #LeadResearch #reviewqueue #candidates #duplicates #MCP

@@ -1,0 +1,17 @@
+Change requests 1: ask to change a pod
+
+How a host, venue or club admin formally asks to change a live pod: the request from the pod's row menu, the reason, and the penalty and attendee notices, then the Change Requests page.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:23 Who uses it
+0:35 What you can do
+1:05 Do it with MCP
+1:21 Outro
+
+MCP tools: pods_pod_change_candidates (read-only), pods_pod_change_venue_quote (read-only), pods_request_pod_change (writes)
+Sample prompt: "Request moving my pod to Saturday."
+
+#Duncit #PartnersApp #changerequests #pods #host

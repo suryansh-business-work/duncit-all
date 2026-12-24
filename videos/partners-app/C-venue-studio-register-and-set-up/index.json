@@ -1,0 +1,691 @@
+{
+ "portal": "partners-app",
+ "playlist": {
+  "letter": "C",
+  "name": "Venue Studio: register and set up"
+ },
+ "videos": [
+  {
+   "id": "PAR-022",
+   "playlist": "C",
+   "order": 1,
+   "path": "C-venue-studio-register-and-set-up/PAR-022",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Venue dashboard",
+    "hi": "Venue dashboard"
+   },
+   "duration_seconds": {
+    "en": 89.23,
+    "hi": 91.83
+   },
+   "summary": {
+    "en": "The Venue Dashboard: the venue filter, earnings and bookings tiles, quick actions, upcoming bookings, the publish card with page tracking, and customise, reset and download.",
+    "hi": "Venue Dashboard: venue filter, earnings और bookings tiles, quick actions, upcoming bookings, page tracking वाला publish card, और customise, reset और download।"
+   },
+   "tags": [
+    "Partners App",
+    "Venue Studio",
+    "dashboard",
+    "insights"
+   ],
+   "mcp_tools": [
+    {
+     "name": "partner_brand_venue_owner_stats",
+     "mode": "R"
+    },
+    {
+     "name": "venues_venue_pods_summary",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.18,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.04,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.3,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 63.88,
+      "time": "1:03",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 84.35,
+      "time": "1:24",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 12.47,
+      "time": "0:12",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.82,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 27.04,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 66.02,
+      "time": "1:06",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 86.94,
+      "time": "1:26",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the Venue Dashboard is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: earnings, bookings and actions at a glance",
+      "start": 13.5,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: venue owners daily",
+      "start": 22.3,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Tiles, quick actions and upcoming bookings",
+      "start": 26.6,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Publish card and page tracking",
+      "start": 43,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "Customise layout and download",
+      "start": 54.3,
+      "time": "0:54",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: partner_brand_venue_owner_stats, venues_venue_pods_summary",
+      "start": 64.2,
+      "time": "1:04",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What the Venue Dashboard is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: earnings, bookings and actions at a glance",
+      "start": 12.8,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: venue owners daily",
+      "start": 23.1,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Tiles, quick actions and upcoming bookings",
+      "start": 27.3,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Publish card and page tracking",
+      "start": 44.6,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "Customise layout and download",
+      "start": 56.1,
+      "time": "0:56",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: partner_brand_venue_owner_stats, venues_venue_pods_summary",
+      "start": 66.3,
+      "time": "1:06",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "PAR-023",
+   "playlist": "C",
+   "order": 2,
+   "path": "C-venue-studio-register-and-set-up/PAR-023",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Your venues and registration status",
+    "hi": "आपके venues और registration status"
+   },
+   "duration_seconds": {
+    "en": 76.67,
+    "hi": 78.5
+   },
+   "summary": {
+    "en": "The Your Venues table: every venue you registered with capacity, status, last update and availability, the status filter, columns, row actions and Register Venue.",
+    "hi": "Your Venues table: आपके हर registered venue का capacity, status, last update और availability, status filter, columns, row actions और Register Venue।"
+   },
+   "tags": [
+    "Partners App",
+    "Venue Studio",
+    "venues",
+    "registration"
+   ],
+   "mcp_tools": [
+    {
+     "name": "venues_my_venues_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 11.61,
+      "time": "0:11",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.42,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 27.43,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 58.74,
+      "time": "0:58",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 71.77,
+      "time": "1:11",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 12.09,
+      "time": "0:12",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 21.8,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 28.17,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 59.55,
+      "time": "0:59",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 73.6,
+      "time": "1:13",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Your Venues is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: track each venue's review",
+      "start": 11.9,
+      "time": "0:11",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: owners with one or more venues",
+      "start": 21.7,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Columns, status and filters",
+      "start": 27.7,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Row actions and Register Venue",
+      "start": 42.7,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: venues_my_venues_table",
+      "start": 59,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What Your Venues is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: track each venue's review",
+      "start": 12.4,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: owners with one or more venues",
+      "start": 22.1,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Columns, status and filters",
+      "start": 28.5,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Row actions and Register Venue",
+      "start": 42.3,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: venues_my_venues_table",
+      "start": 59.9,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "What the Venue Dashboard is",
+   "language": "en",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Why: earnings, bookings and actions at a glance",
+   "language": "en",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 13.5,
+   "time": "0:13",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Who: venue owners daily",
+   "language": "en",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 22.3,
+   "time": "0:22",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Tiles, quick actions and upcoming bookings",
+   "language": "en",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 26.6,
+   "time": "0:26",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Publish card and page tracking",
+   "language": "en",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 43,
+   "time": "0:42",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Customise layout and download",
+   "language": "en",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 54.3,
+   "time": "0:54",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "MCP: partner_brand_venue_owner_stats, venues_venue_pods_summary",
+   "language": "en",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 64.2,
+   "time": "1:04",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "What the Venue Dashboard is",
+   "language": "hi",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Why: earnings, bookings and actions at a glance",
+   "language": "hi",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 12.8,
+   "time": "0:12",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Who: venue owners daily",
+   "language": "hi",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 23.1,
+   "time": "0:23",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Tiles, quick actions and upcoming bookings",
+   "language": "hi",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 27.3,
+   "time": "0:27",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Publish card and page tracking",
+   "language": "hi",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 44.6,
+   "time": "0:44",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Customise layout and download",
+   "language": "hi",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 56.1,
+   "time": "0:56",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "MCP: partner_brand_venue_owner_stats, venues_venue_pods_summary",
+   "language": "hi",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 66.3,
+   "time": "1:06",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "What Your Venues is",
+   "language": "en",
+   "video": "PAR-023",
+   "title": "Your venues and registration status",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Why: track each venue's review",
+   "language": "en",
+   "video": "PAR-023",
+   "title": "Your venues and registration status",
+   "start": 11.9,
+   "time": "0:11",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Who: owners with one or more venues",
+   "language": "en",
+   "video": "PAR-023",
+   "title": "Your venues and registration status",
+   "start": 21.7,
+   "time": "0:21",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Columns, status and filters",
+   "language": "en",
+   "video": "PAR-023",
+   "title": "Your venues and registration status",
+   "start": 27.7,
+   "time": "0:27",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Row actions and Register Venue",
+   "language": "en",
+   "video": "PAR-023",
+   "title": "Your venues and registration status",
+   "start": 42.7,
+   "time": "0:42",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "MCP: venues_my_venues_table",
+   "language": "en",
+   "video": "PAR-023",
+   "title": "Your venues and registration status",
+   "start": 59,
+   "time": "0:59",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "What Your Venues is",
+   "language": "hi",
+   "video": "PAR-023",
+   "title": "आपके venues और registration status",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Why: track each venue's review",
+   "language": "hi",
+   "video": "PAR-023",
+   "title": "आपके venues और registration status",
+   "start": 12.4,
+   "time": "0:12",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Who: owners with one or more venues",
+   "language": "hi",
+   "video": "PAR-023",
+   "title": "आपके venues और registration status",
+   "start": 22.1,
+   "time": "0:22",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Columns, status and filters",
+   "language": "hi",
+   "video": "PAR-023",
+   "title": "आपके venues और registration status",
+   "start": 28.5,
+   "time": "0:28",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Row actions and Register Venue",
+   "language": "hi",
+   "video": "PAR-023",
+   "title": "आपके venues और registration status",
+   "start": 42.3,
+   "time": "0:42",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "MCP: venues_my_venues_table",
+   "language": "hi",
+   "video": "PAR-023",
+   "title": "आपके venues और registration status",
+   "start": 59.9,
+   "time": "0:59",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  }
+ ]
+}

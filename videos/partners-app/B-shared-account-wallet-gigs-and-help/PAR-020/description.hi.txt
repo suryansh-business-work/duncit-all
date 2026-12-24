@@ -1,0 +1,17 @@
+Change requests 1: pod में बदलाव माँगें
+
+Host, venue या club admin किसी live pod में बदलाव कैसे माँगते हैं: pod के row menu से request, reason, penalty और attendee notices, फिर Change Requests पेज।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:23 कौन इस्तेमाल करता है
+0:36 आप क्या कर सकते हैं
+1:08 MCP से कैसे करें
+1:25 समापन
+
+MCP tools: pods_pod_change_candidates (सिर्फ़ पढ़ना), pods_pod_change_venue_quote (सिर्फ़ पढ़ना), pods_request_pod_change (बदलाव)
+सैंपल प्रॉम्प्ट: "Request moving my pod to Saturday."
+
+#Duncit #PartnersApp #changerequests #pods #host

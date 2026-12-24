@@ -1,0 +1,17 @@
+सेटिंग: ड्राफ्ट, पब्लिश, डिसकार्ड और रिस्टोर
+
+Scoring model बदलने का सुरक्षित तरीका: draft बदलिए और Save draft कीजिए, उसे Publish कीजिए (उस type की हर लीड दोबारा स्कोर होती है), draft Discard कीजिए, या किसी पुराने version को draft के रूप में Restore कीजिए। हर क़दम पहले पूछता है। Version history और settings change log सब दर्ज रखते हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:23 कौन इस्तेमाल करता है
+0:29 आप क्या कर सकते हैं
+1:19 MCP से कैसे करें
+1:42 समापन
+
+MCP tools: crm_save_crm_lead_quality_draft (बदलाव), crm_publish_crm_lead_quality_config (बदलाव), crm_delete_crm_lead_quality_draft (बदलाव), crm_start_crm_lead_quality_draft_from_version (बदलाव)
+सैंपल प्रॉम्प्ट: "Save a draft that raises the venue minimum score to 65, then tell me what publishing would do."
+
+#Duncit #CRM #leadquality #settings #versions #publish #MCP

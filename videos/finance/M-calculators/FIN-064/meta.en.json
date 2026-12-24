@@ -41,7 +41,7 @@
       "seg": "s05"
     }
   ],
-  "duration_seconds": 123.93,
+  "duration_seconds": 124.37,
   "title": "Pod Profit Calculator: multiple pods, saved comparisons and reports",
   "description": "The Multiple pods tab compares several pods side by side and saves the comparison for the whole finance team. This video shows the saved comparisons table, opens one to see its pod cards, the grand total and the charts, and explains the report actions: Download PDF, Email report, Save and Delete. Nothing was saved, emailed or deleted.",
   "labels": [
@@ -59,32 +59,32 @@
       "title": "Intro"
     },
     {
-      "start": 5.51,
+      "start": 5.5,
       "time": "0:05",
       "title": "What it is"
     },
     {
-      "start": 19.03,
+      "start": 19.02,
       "time": "0:19",
       "title": "Why it exists"
     },
     {
-      "start": 28.75,
+      "start": 28.73,
       "time": "0:28",
       "title": "Who uses it"
     },
     {
-      "start": 31.92,
+      "start": 31.9,
       "time": "0:31",
       "title": "What you can do"
     },
     {
-      "start": 91.44,
+      "start": 91.41,
       "time": "1:31",
       "title": "Do it with MCP"
     },
     {
-      "start": 117.47,
+      "start": 117.88,
       "time": "1:57",
       "title": "Outro"
     }
@@ -111,7 +111,7 @@
       "mode": "W"
     }
   ],
-  "mcp_sample_prompt": "Show my saved pod calculators and the total profit across them.",
+  "mcp_sample_prompt": "Show my saved pod comparisons and the pricing of each pod.",
   "mcp_confirm_shown": true,
   "files": [
     "FIN-064.en.1080p.mp4",
@@ -132,25 +132,25 @@
       "label": "1080p",
       "height": 1080,
       "file": "FIN-064.en.1080p.mp4",
-      "bytes": 14497109
+      "bytes": 14468424
     },
     {
       "label": "720p",
       "height": 720,
       "file": "FIN-064.en.720p.mp4",
-      "bytes": 7103092
+      "bytes": 7117209
     },
     {
       "label": "480p",
       "height": 480,
       "file": "FIN-064.en.480p.mp4",
-      "bytes": 4057470
+      "bytes": 4065996
     },
     {
       "label": "360p",
       "height": 360,
       "file": "FIN-064.en.360p.mp4",
-      "bytes": 2653729
+      "bytes": 2648606
     }
   ],
   "fps": 30,
@@ -169,6 +169,6 @@
     "ok": true,
     "errors": []
   },
-  "generated_at": "2026-12-23T21:48:18.575Z",
+  "generated_at": "2026-12-24T01:52:58.142Z",
   "playlist_dir": "M-calculators"
 }

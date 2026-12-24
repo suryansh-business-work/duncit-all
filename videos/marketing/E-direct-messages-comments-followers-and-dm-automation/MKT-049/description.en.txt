@@ -1,0 +1,17 @@
+One comment: assign, AI draft, reply, mark done or delete
+
+Working one comment: assign an owner, AI Suggest reply, the reply form, mark Done or Spam, and delete on the network, which cannot be undone though our copy stays. Editors reply; managers and city admins delete.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:12 Why it exists
+0:19 Who uses it
+0:25 What you can do
+0:57 Do it with MCP
+1:22 Outro
+
+MCP tools: marketing_assign_social_comment (writes), marketing_set_social_comment_status (writes), marketing_suggest_social_reply (writes), marketing_reply_to_social_comment (writes), marketing_delete_social_comment (writes)
+Sample prompt: "Draft replies to the 3 oldest open comments; send none."
+
+#Duncit #Marketing #comments #reply #AIdraft #moderation

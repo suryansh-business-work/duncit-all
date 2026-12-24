@@ -1,0 +1,63 @@
+{
+  "id": "ADM-035",
+  "lang": "hi",
+  "duration": 107.07,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 11.28,
+      "text": "Call & Email Logs tab इस व्यक्ति के साथ staff के हर call और email की history है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 11.95,
+      "end": 18.58,
+      "text": "क्यों? किसी को भी एक ही member को बिना पुरानी बात जाने दो बार call नहीं करना चाहिए।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.24,
+      "end": 22.64,
+      "text": "Support और onboarding teams इसे इस्तेमाल करती हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.3,
+      "end": 35.65,
+      "text": "Table में type, target, status, notes और when दिखते हैं। हर column का filter है। इस व्यक्ति का अभी कोई log नहीं है, इसलिए table यही बताती है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 36.3,
+      "end": 60.16,
+      "text": "ऊपर का Call button Call dialog खोलता है। Status चुनिए, seconds में duration, recording link और notes जोड़िए। Open Dialer आपके phone पर call शुरू करता है। Start Recorded Call असली call करता है, इसलिए हम सिर्फ़ उस पर माउस रखते हैं। Save Log entry सेव करता है। हम यहाँ cancel करते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 60.81,
+      "end": 75.42,
+      "text": "Email button उसी तरह Email dialog खोलता है: subject, status और notes। Open Email आपका mail app खोलता है, और Save Log दर्ज करता है कि email भेजा गया। यहाँ भी हम cancel करते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 76.08,
+      "end": 100.8,
+      "text": "MCP से करें। असिस्टेंट को बताइए कि आपने किसी व्यक्ति को चार मिनट call किया, और एक note जोड़िए। वह users user contact actions table से पुराने logs पढ़ता है, और users record user contact action से आपका log सेव करता है। users start recorded user call असली call करता है, इसलिए वह हमेशा पहले पूछता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 102.47,
+      "end": 104.56,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

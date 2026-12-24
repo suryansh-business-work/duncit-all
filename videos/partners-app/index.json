@@ -1,6 +1,6 @@
 {
  "portal": "partners-app",
- "recorded": 18,
+ "recorded": 23,
  "planned": null,
  "playlists": [
   {
@@ -12,7 +12,13 @@
   {
    "letter": "B",
    "name": "Shared: account, wallet, gigs and help",
-   "recorded": 9,
+   "recorded": 12,
+   "planned": null
+  },
+  {
+   "letter": "C",
+   "name": "Venue Studio: register and set up",
+   "recorded": 2,
    "planned": null
   }
  ],
@@ -3006,8 +3012,8 @@
     "hi": "Verification 2: Aadhaar, PAN और bank या UPI"
    },
    "duration_seconds": {
-    "en": 82.97,
-    "hi": 87.03
+    "en": 80.6,
+    "hi": 85.2
    },
    "summary": {
     "en": "The KYC cards of the Verification page: Aadhaar, PAN, and the bank account or UPI check with one rupee, and why payouts need them.",
@@ -3030,7 +3036,7 @@
       "title": "Intro"
      },
      {
-      "start": 5.51,
+      "start": 5.5,
       "time": "0:05",
       "title": "What it is"
      },
@@ -3045,18 +3051,18 @@
       "title": "Who uses it"
      },
      {
-      "start": 32.67,
-      "time": "0:32",
+      "start": 30.3,
+      "time": "0:30",
       "title": "What you can do"
      },
      {
-      "start": 65.94,
-      "time": "1:05",
+      "start": 63.57,
+      "time": "1:03",
       "title": "Do it with MCP"
      },
      {
-      "start": 78.06,
-      "time": "1:18",
+      "start": 75.69,
+      "time": "1:15",
       "title": "Outro"
      }
     ],
@@ -3077,23 +3083,23 @@
       "title": "यह क्यों है"
      },
      {
-      "start": 24.3,
+      "start": 24.31,
       "time": "0:24",
       "title": "कौन इस्तेमाल करता है"
      },
      {
-      "start": 35.33,
-      "time": "0:35",
+      "start": 33.49,
+      "time": "0:33",
       "title": "आप क्या कर सकते हैं"
      },
      {
-      "start": 68.85,
-      "time": "1:08",
+      "start": 67.01,
+      "time": "1:07",
       "title": "MCP से कैसे करें"
      },
      {
-      "start": 82.15,
-      "time": "1:22",
+      "start": 80.3,
+      "time": "1:20",
       "title": "समापन"
      }
     ]
@@ -3120,26 +3126,26 @@
      },
      {
       "topic": "Aadhaar",
-      "start": 33,
-      "time": "0:32",
+      "start": 30.6,
+      "time": "0:30",
       "seg": "s04"
      },
      {
       "topic": "PAN",
-      "start": 43.2,
-      "time": "0:43",
+      "start": 40.8,
+      "time": "0:40",
       "seg": "s05"
      },
      {
       "topic": "Bank or UPI and the one-rupee check",
-      "start": 48.3,
-      "time": "0:48",
+      "start": 46,
+      "time": "0:45",
       "seg": "s06"
      },
      {
       "topic": "MCP: no tool for this feature",
-      "start": 66.2,
-      "time": "1:06",
+      "start": 63.9,
+      "time": "1:03",
       "seg": "s07"
      }
     ],
@@ -3164,26 +3170,26 @@
      },
      {
       "topic": "Aadhaar",
-      "start": 35.6,
-      "time": "0:35",
+      "start": 33.8,
+      "time": "0:33",
       "seg": "s04"
      },
      {
       "topic": "PAN",
-      "start": 46,
-      "time": "0:45",
+      "start": 44.2,
+      "time": "0:44",
       "seg": "s05"
      },
      {
       "topic": "Bank or UPI and the one-rupee check",
-      "start": 51.7,
-      "time": "0:51",
+      "start": 49.9,
+      "time": "0:49",
       "seg": "s06"
      },
      {
       "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
-      "start": 69.2,
-      "time": "1:09",
+      "start": 67.3,
+      "time": "1:07",
       "seg": "s07"
      }
     ]
@@ -3806,6 +3812,1056 @@
       "topic": "MCP: gig_jobs_gig_jobs, gig_jobs_gig_job, gig_jobs_express_gig_interest",
       "start": 66.2,
       "time": "1:06",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "PAR-019",
+   "playlist": "B",
+   "order": 10,
+   "path": "B-shared-account-wallet-gigs-and-help/PAR-019",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Gig Jobs: post and manage your gigs",
+    "hi": "Gig Jobs: अपना gig post और manage करें"
+   },
+   "duration_seconds": {
+    "en": 122.67,
+    "hi": 126.2
+   },
+   "summary": {
+    "en": "Posting a gig: roles needed, title, details, event date, place, budget, openings and contact; then My gig posts, edit, close and reopen, and the interested freelancers list.",
+    "hi": "Gig post करना: roles needed, title, details, event date, जगह, budget, openings और contact; फिर My gig posts, edit, close और reopen, और interested freelancers की list।"
+   },
+   "tags": [
+    "Partners App",
+    "gig jobs",
+    "post a gig",
+    "hiring"
+   ],
+   "mcp_tools": [
+    {
+     "name": "gig_jobs_create_gig_job",
+     "mode": "W"
+    },
+    {
+     "name": "gig_jobs_set_gig_job_status",
+     "mode": "W"
+    },
+    {
+     "name": "gig_jobs_gig_job_interests",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 10.35,
+      "time": "0:10",
+      "title": "Why it exists"
+     },
+     {
+      "start": 17.97,
+      "time": "0:17",
+      "title": "Who uses it"
+     },
+     {
+      "start": 22.81,
+      "time": "0:22",
+      "title": "What you can do"
+     },
+     {
+      "start": 94.93,
+      "time": "1:34",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 117.78,
+      "time": "1:57",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 10.78,
+      "time": "0:10",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 19.89,
+      "time": "0:19",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 24.63,
+      "time": "0:24",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 97.59,
+      "time": "1:37",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 121.3,
+      "time": "2:01",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the Post a gig form is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: freelancers come to you",
+      "start": 10.6,
+      "time": "0:10",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: event owners",
+      "start": 18.3,
+      "time": "0:18",
+      "seg": "s03"
+     },
+     {
+      "topic": "Fill in the gig form",
+      "start": 23.1,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "My gig posts: edit, close, reopen, interested",
+      "start": 38.3,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: gig_jobs_create_gig_job, gig_jobs_set_gig_job_status, gig_jobs_gig_job_interests",
+      "start": 95.2,
+      "time": "1:35",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What the Post a gig form is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: freelancers come to you",
+      "start": 11.1,
+      "time": "0:11",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: event owners",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Fill in the gig form",
+      "start": 24.9,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "My gig posts: edit, close, reopen, interested",
+      "start": 40.2,
+      "time": "0:40",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: gig_jobs_create_gig_job, gig_jobs_set_gig_job_status, gig_jobs_gig_job_interests",
+      "start": 97.9,
+      "time": "1:37",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "PAR-020",
+   "playlist": "B",
+   "order": 11,
+   "path": "B-shared-account-wallet-gigs-and-help/PAR-020",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Change requests 1: ask to change a pod",
+    "hi": "Change requests 1: pod में बदलाव माँगें"
+   },
+   "duration_seconds": {
+    "en": 86.57,
+    "hi": 90.07
+   },
+   "summary": {
+    "en": "How a host, venue or club admin formally asks to change a live pod: the request from the pod's row menu, the reason, and the penalty and attendee notices, then the Change Requests page.",
+    "hi": "Host, venue या club admin किसी live pod में बदलाव कैसे माँगते हैं: pod के row menu से request, reason, penalty और attendee notices, फिर Change Requests पेज।"
+   },
+   "tags": [
+    "Partners App",
+    "change requests",
+    "pods",
+    "host"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_pod_change_candidates",
+     "mode": "R"
+    },
+    {
+     "name": "pods_pod_change_venue_quote",
+     "mode": "R"
+    },
+    {
+     "name": "pods_request_pod_change",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.49,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.05,
+      "time": "0:23",
+      "title": "Who uses it"
+     },
+     {
+      "start": 35.68,
+      "time": "0:35",
+      "title": "What you can do"
+     },
+     {
+      "start": 65.78,
+      "time": "1:05",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 81.67,
+      "time": "1:21",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.32,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.55,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 36.28,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 68.12,
+      "time": "1:08",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 85.18,
+      "time": "1:25",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What a change request is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: protects members and partners",
+      "start": 13.8,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: hosts, venues, club admins",
+      "start": 23.4,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Request a change from the pod menu",
+      "start": 36,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "Your requests on the Change Requests page",
+      "start": 51.4,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_pod_change_candidates, pods_pod_change_venue_quote, pods_request_pod_change",
+      "start": 66.1,
+      "time": "1:06",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What a change request is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: protects members and partners",
+      "start": 13.6,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: hosts, venues, club admins",
+      "start": 23.8,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Request a change from the pod menu",
+      "start": 36.6,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Your requests on the Change Requests page",
+      "start": 53.3,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_pod_change_candidates, pods_pod_change_venue_quote, pods_request_pod_change",
+      "start": 68.4,
+      "time": "1:08",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "PAR-021",
+   "playlist": "B",
+   "order": 12,
+   "path": "B-shared-account-wallet-gigs-and-help/PAR-021",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Change requests 2: approve, pass, withdraw, takeover",
+    "hi": "Change requests 2: approve, pass, withdraw, takeover"
+   },
+   "duration_seconds": {
+    "en": 89,
+    "hi": 92.47
+   },
+   "summary": {
+    "en": "The answering side of change requests: Waiting on you, approve or pass, withdrawing your own request, and the venue takeover window.",
+    "hi": "Change requests का जवाब देने वाला हिस्सा: Waiting on you, approve या pass, अपनी request withdraw करना, और venue takeover window।"
+   },
+   "tags": [
+    "Partners App",
+    "change requests",
+    "approve",
+    "withdraw"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_pod_change_requests",
+     "mode": "R"
+    },
+    {
+     "name": "pods_offer_pod_change",
+     "mode": "W"
+    },
+    {
+     "name": "pods_withdraw_pod_change",
+     "mode": "W+C"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.23,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.64,
+      "time": "0:23",
+      "title": "Who uses it"
+     },
+     {
+      "start": 32.29,
+      "time": "0:32",
+      "title": "What you can do"
+     },
+     {
+      "start": 64.78,
+      "time": "1:04",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 84.09,
+      "time": "1:24",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.92,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.75,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 35.06,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 67.19,
+      "time": "1:07",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 87.56,
+      "time": "1:27",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the two halves are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one clear, recorded decision",
+      "start": 16.5,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: the receiving side",
+      "start": 23.9,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Approve or pass",
+      "start": 32.6,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Withdraw yours, takeover window, other studios",
+      "start": 46,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_pod_change_requests, pods_offer_pod_change, pods_withdraw_pod_change",
+      "start": 65.1,
+      "time": "1:05",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What the two halves are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one clear, recorded decision",
+      "start": 17.2,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: the receiving side",
+      "start": 26.1,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Approve or pass",
+      "start": 35.4,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "Withdraw yours, takeover window, other studios",
+      "start": 49.6,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_pod_change_requests, pods_offer_pod_change, pods_withdraw_pod_change",
+      "start": 67.5,
+      "time": "1:07",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "PAR-022",
+   "playlist": "C",
+   "order": 1,
+   "path": "C-venue-studio-register-and-set-up/PAR-022",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Venue dashboard",
+    "hi": "Venue dashboard"
+   },
+   "duration_seconds": {
+    "en": 89.23,
+    "hi": 91.83
+   },
+   "summary": {
+    "en": "The Venue Dashboard: the venue filter, earnings and bookings tiles, quick actions, upcoming bookings, the publish card with page tracking, and customise, reset and download.",
+    "hi": "Venue Dashboard: venue filter, earnings और bookings tiles, quick actions, upcoming bookings, page tracking वाला publish card, और customise, reset और download।"
+   },
+   "tags": [
+    "Partners App",
+    "Venue Studio",
+    "dashboard",
+    "insights"
+   ],
+   "mcp_tools": [
+    {
+     "name": "partner_brand_venue_owner_stats",
+     "mode": "R"
+    },
+    {
+     "name": "venues_venue_pods_summary",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.18,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.04,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.3,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 63.88,
+      "time": "1:03",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 84.35,
+      "time": "1:24",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 12.47,
+      "time": "0:12",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.82,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 27.04,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 66.02,
+      "time": "1:06",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 86.94,
+      "time": "1:26",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the Venue Dashboard is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: earnings, bookings and actions at a glance",
+      "start": 13.5,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: venue owners daily",
+      "start": 22.3,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Tiles, quick actions and upcoming bookings",
+      "start": 26.6,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Publish card and page tracking",
+      "start": 43,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "Customise layout and download",
+      "start": 54.3,
+      "time": "0:54",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: partner_brand_venue_owner_stats, venues_venue_pods_summary",
+      "start": 64.2,
+      "time": "1:04",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What the Venue Dashboard is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: earnings, bookings and actions at a glance",
+      "start": 12.8,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: venue owners daily",
+      "start": 23.1,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Tiles, quick actions and upcoming bookings",
+      "start": 27.3,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Publish card and page tracking",
+      "start": 44.6,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "Customise layout and download",
+      "start": 56.1,
+      "time": "0:56",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: partner_brand_venue_owner_stats, venues_venue_pods_summary",
+      "start": 66.3,
+      "time": "1:06",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "PAR-023",
+   "playlist": "C",
+   "order": 2,
+   "path": "C-venue-studio-register-and-set-up/PAR-023",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Your venues and registration status",
+    "hi": "आपके venues और registration status"
+   },
+   "duration_seconds": {
+    "en": 76.67,
+    "hi": 78.5
+   },
+   "summary": {
+    "en": "The Your Venues table: every venue you registered with capacity, status, last update and availability, the status filter, columns, row actions and Register Venue.",
+    "hi": "Your Venues table: आपके हर registered venue का capacity, status, last update और availability, status filter, columns, row actions और Register Venue।"
+   },
+   "tags": [
+    "Partners App",
+    "Venue Studio",
+    "venues",
+    "registration"
+   ],
+   "mcp_tools": [
+    {
+     "name": "venues_my_venues_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 11.61,
+      "time": "0:11",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.42,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 27.43,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 58.74,
+      "time": "0:58",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 71.77,
+      "time": "1:11",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 12.09,
+      "time": "0:12",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 21.8,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 28.17,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 59.55,
+      "time": "0:59",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 73.6,
+      "time": "1:13",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Your Venues is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: track each venue's review",
+      "start": 11.9,
+      "time": "0:11",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: owners with one or more venues",
+      "start": 21.7,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Columns, status and filters",
+      "start": 27.7,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Row actions and Register Venue",
+      "start": 42.7,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: venues_my_venues_table",
+      "start": 59,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What Your Venues is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: track each venue's review",
+      "start": 12.4,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: owners with one or more venues",
+      "start": 22.1,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Columns, status and filters",
+      "start": 28.5,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Row actions and Register Venue",
+      "start": 42.3,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: venues_my_venues_table",
+      "start": 59.9,
+      "time": "0:59",
       "seg": "s06"
      }
     ]

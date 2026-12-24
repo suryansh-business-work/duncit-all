@@ -1,0 +1,165 @@
+{
+  "id": "ADM-033",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (लिस्ट, क्रिएट, 17 user tabs)"
+  },
+  "order": 16,
+  "language": "hi",
+  "summary": "व्यक्ति ने Duncit कब और कहाँ इस्तेमाल किया। आप last activity और platforms, आज, 7 दिन, 30 दिन और महीने के Time in app tiles, और daily chart देखेंगे।",
+  "covers": [
+    {
+      "topic": "Last activity and platforms",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: check a complaint against usage",
+      "start": 16.3,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 25.5,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "Time in app tiles",
+      "start": 29.6,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "Total time, platforms and chart",
+      "start": 44.2,
+      "time": "0:44",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: analytics_user_app_time, users_user",
+      "start": 59.8,
+      "time": "0:59",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 82.5,
+  "title": "Activity टैब: लास्ट एक्टिविटी और टाइम इन ऐप",
+  "description": "व्यक्ति ने Duncit कब और कहाँ इस्तेमाल किया। आप last activity और platforms, आज, 7 दिन, 30 दिन और महीने के Time in app tiles, और daily chart देखेंगे।",
+  "labels": [
+    "Admin",
+    "user details",
+    "activity",
+    "time in app"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.04,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 25.18,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 29.3,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 59.49,
+      "time": "0:59",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 77.59,
+      "time": "1:17",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "analytics_user_app_time",
+      "mode": "R"
+    },
+    {
+      "name": "users_user",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "How much time has Asha spent in the app this month, and when was she last active?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-033.hi.1080p.mp4",
+    "ADM-033.hi.720p.mp4",
+    "ADM-033.hi.480p.mp4",
+    "ADM-033.hi.360p.mp4",
+    "ADM-033.hi.srt",
+    "ADM-033.hi.vtt",
+    "ADM-033.hi.transcript.txt",
+    "ADM-033.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-033.hi.1080p.mp4",
+      "bytes": 11136939
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-033.hi.720p.mp4",
+      "bytes": 5310199
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-033.hi.480p.mp4",
+      "bytes": 2855300
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-033.hi.360p.mp4",
+      "bytes": 1821984
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T02:12:10.350Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "Read only. This is the owner own account, so the usage numbers shown belong to the owner."
+}

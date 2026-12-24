@@ -1,0 +1,63 @@
+{
+  "id": "ADM-030",
+  "lang": "en",
+  "duration": 104.46,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.7,
+      "text": "The Strategic Network tab shows who is around this person: partners, CRM leads and businesses near a host, a venue or a community. It is read only."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.36,
+      "end": 25.87,
+      "text": "Why? The onboarding team finds neighbours fast, and avoids adding someone Duncit already knows."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.53,
+      "end": 29.22,
+      "text": "The onboarding and city teams use it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.88,
+      "end": 42.86,
+      "text": "At the top you pick a profile. This person is a Host. Under it you read the centre of the search, the address, and how the location was found, so you know how exact the map is."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.51,
+      "end": 60.21,
+      "text": "The links under it are Check location again, Directions, Open partner record, and Open in Strategic Onboarding. Refresh research would start a new research run, so we only point at it. Opening this tab never starts research."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 60.87,
+      "end": 78.01,
+      "text": "Then come the map, with filters for Hosts, Venues and Communities, and the table of partners around this person with name, type, distance, driving time, quality and compatibility. Here nothing is researched yet, so it says nothing found."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 78.66,
+      "end": 98.19,
+      "text": "Do it with MCP. Ask for the partners and CRM leads connected to a host, nearest first. The assistant calls onboarding strategic user network, strategic get map network, and strategic get connections. All three only read, and none of them starts research."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 99.86,
+      "end": 101.44,
+      "text": "Thanks for watching."
+    }
+  ]
+}

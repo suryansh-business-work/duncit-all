@@ -1,0 +1,164 @@
+{
+  "id": "CRM-057",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Lead quality"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "Keep a score true to the latest evidence.",
+  "covers": [
+    {
+      "topic": "Three refresh levels",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Recalculate",
+      "start": 28,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "Reverify",
+      "start": 42.4,
+      "time": "0:42",
+      "seg": "s05"
+    },
+    {
+      "topic": "Deep verification",
+      "start": 52.7,
+      "time": "0:52",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: rescore a lead",
+      "start": 65.7,
+      "time": "1:05",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 89.83,
+  "title": "Recalculate, Re-verify and Deep verify",
+  "description": "Three ways to refresh a lead's score: Recalculate rescores from the stored evidence, Reverify also reruns the Instagram, Google Maps and website checks, and Deep verification reads the Instagram profile again with more posts.",
+  "labels": [
+    "CRM",
+    "lead quality",
+    "recalculate",
+    "reverify",
+    "deep verification",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 16.17,
+      "time": "0:16",
+      "title": "Why it exists"
+    },
+    {
+      "start": 23.11,
+      "time": "0:23",
+      "title": "Who uses it"
+    },
+    {
+      "start": 27.74,
+      "time": "0:27",
+      "title": "What you can do"
+    },
+    {
+      "start": 65.35,
+      "time": "1:05",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 82.86,
+      "time": "1:22",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "calculate_lead_quality_score",
+      "mode": "W"
+    },
+    {
+      "name": "crm_recalculate_crm_lead_quality",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Re-verify this lead and tell me the new score.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-057.en.1080p.mp4",
+    "CRM-057.en.720p.mp4",
+    "CRM-057.en.480p.mp4",
+    "CRM-057.en.360p.mp4",
+    "CRM-057.en.srt",
+    "CRM-057.en.vtt",
+    "CRM-057.en.transcript.txt",
+    "CRM-057.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-057.en.1080p.mp4",
+      "bytes": 15315397
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-057.en.720p.mp4",
+      "bytes": 6793142
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-057.en.480p.mp4",
+      "bytes": 3635166
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-057.en.360p.mp4",
+      "bytes": 2290358
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "Recalculate was pressed once (it rescored from the stored evidence; the score stayed 83). Reverify and Deep verification were only pointed at: they call Instagram, Google Maps and the website and use API quota."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T01:20:27.678Z",
+  "playlist_dir": "F-lead-quality"
+}

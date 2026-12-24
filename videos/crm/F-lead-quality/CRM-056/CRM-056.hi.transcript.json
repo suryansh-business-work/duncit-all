@@ -1,0 +1,63 @@
+{
+  "id": "CRM-056",
+  "lang": "hi",
+  "duration": 94.34,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 17.4,
+      "text": "स्कोर के नीचे एक लाइन बताती है कि यह लीड कितनी ऊपर जा सकती है: अगर हर pending item verify हो जाए तो 100 तक। यही इसका potential score है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.06,
+      "end": 22.9,
+      "text": "आपको ठीक-ठीक पता होता है कि स्कोर बढ़ाने के लिए आगे क्या जाँचना है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.55,
+      "end": 28.02,
+      "text": "डेटा owner, जो कमज़ोर या आधी जाँची लीड सुधारते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.67,
+      "end": 38.63,
+      "text": "टेबल में Pending वाली rows ही कमी हैं। यहाँ Capacity और Independent Verification ने अभी कुछ नहीं कमाया, इसलिए 13 points अभी खुले हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 39.29,
+      "end": 54.48,
+      "text": "Instagram findings दिखाती हैं कि पिछले deep verification ने क्या पढ़ा। कोई finding अपने-आप स्कोर नहीं बदलती; जहाँ ठीक लगे, उससे सबूत दर्ज कीजिए। इस लीड पर अभी कोई finding नहीं है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 55.14,
+      "end": 68.99,
+      "text": "History हर बदलाव दिखाती है, नया सबसे ऊपर: स्कोर का 2 से 83 होना, और हर item का Pending से Verified होना, उसके सबूत, public source link और किसने दर्ज किया, उसके साथ।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 69.64,
+      "end": 85.41,
+      "text": "MCP में पूछिए: इस लीड को 100 तक पहुँचने के लिए क्या बाकी है? crm_crm_lead_quality_history वही history पढ़ता है, और get_lead_verification_diagnostics बताता है कि automatic checks पूरे क्यों नहीं हो पाए।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 87.08,
+      "end": 93.44,
+      "text": "अगले वीडियो में Recalculate, Reverify और Deep verification। धन्यवाद।"
+    }
+  ]
+}

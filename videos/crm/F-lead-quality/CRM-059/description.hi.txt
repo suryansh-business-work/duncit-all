@@ -1,0 +1,17 @@
+सोर्स लिंक के साथ एविडेंस दर्ज करें
+
+कोई व्यक्ति quality item कैसे verify करता है: item पर Record evidence खोलिए, Verified, Not met या Clear decision चुनिए, लिखिए कि क्या साबित करता है, public source link और note जोड़िए, फिर save कीजिए। Save करने पर लीड का स्कोर दोबारा बनता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:22 कौन इस्तेमाल करता है
+0:28 आप क्या कर सकते हैं
+1:28 MCP से कैसे करें
+1:47 समापन
+
+MCP tools: verify_lead_evidence (बदलाव), crm_record_crm_lead_evidence (बदलाव)
+सैंपल प्रॉम्प्ट: "Record evidence that this venue seats 120 people, link: <public url>."
+
+#Duncit #CRM #leadquality #evidence #verification #sourcelink #MCP

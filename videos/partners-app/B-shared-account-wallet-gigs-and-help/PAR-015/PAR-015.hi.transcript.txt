@@ -8,15 +8,15 @@ Verification के नीचे वाले cards KYC cards हैं: Aadhaar
 क्यों? Payout के नियमों के लिए असली पहचान और आपका अपना असली account चाहिए, ताकि पैसा कभी गलत व्यक्ति के पास न जाए।
 
 [0:24] कौन इस्तेमाल करता है
-जो partners पैसा withdraw करते हैं, वे इन्हें एक बार भरते हैं। इस वीडियो में हर number धुंधला है, और इन्हें कभी किसी chat में share मत कीजिए।
+जो partners पैसा withdraw करते हैं, वे इन्हें एक बार भरते हैं। इन numbers को कभी किसी chat में share मत कीजिए।
 
-[0:35] आप क्या कर सकते हैं
+[0:33] आप क्या कर सकते हैं
 Aadhaar में number या Choose card से card की image डालकर Submit for review दबाते हैं। Chip Verified होने से पहले admin इसकी जाँच करता है।
 PAN भी ऐसे ही काम करता है: number, एक proof, और review।
 Bank account या UPI में account holder का नाम और UPI ID या bank details डालते हैं। Verify with ₹1 एक रुपया भेजकर जाँचता है कि account असली है और आपका है। सिर्फ़ verified account ही Withdraw dialog में दिखता है।
 
-[1:08] MCP से कैसे करें
+[1:07] MCP से कैसे करें
 KYC का कोई MCP tool नहीं है। Aadhaar, PAN, bank और UPI numbers और एक रुपये वाली जाँच जानबूझकर AI chat से बाहर रखी गई है।
 
-[1:22] समापन
+[1:20] समापन
 देखने के लिए धन्यवाद।

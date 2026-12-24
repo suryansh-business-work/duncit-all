@@ -1,0 +1,63 @@
+{
+  "id": "CRM-059",
+  "lang": "en",
+  "duration": 110.91,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 13.91,
+      "text": "Some items cannot be checked automatically, like capacity. A person verifies them with Record evidence."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.66,
+      "end": 20.97,
+      "text": "A score is only as good as its proof, and every proof has a public source."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.63,
+      "end": 25.87,
+      "text": "Data owners proving a criterion after a call or a visit."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.53,
+      "end": 34.48,
+      "text": "Click Record evidence on the item. The dialog names the item and its points: Capacity, 8 points."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 35.14,
+      "end": 48.18,
+      "text": "Pick a decision. Verified earns the points and needs evidence. Not met records that it failed, with the reason. Clear decision takes an old decision back to pending."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 66.1,
+      "end": 78.1,
+      "text": "Write what proves it, add the public page that shows it, and a note for the team. Save stores it and rescores the lead. This is a sample, so we cancel."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 86.12,
+      "end": 103.73,
+      "text": "With MCP, ask: record evidence that this venue seats 120 people, with the link. verify_lead_evidence and crm_record_crm_lead_evidence save the decision and rescore. Over MCP the source link is required."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 105.4,
+      "end": 110.01,
+      "text": "Next, Quality Analytics. Thanks for watching."
+    }
+  ]
+}

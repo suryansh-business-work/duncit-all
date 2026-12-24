@@ -41,7 +41,7 @@
       "seg": "s05"
     }
   ],
-  "duration_seconds": 131.03,
+  "duration_seconds": 133.3,
   "title": "Pod Profit Calculator: multiple pods, saved comparisons और reports",
   "description": "Multiple pods टैब कई pods की साथ-साथ तुलना करता है और तुलना को पूरी finance टीम के लिए सेव करता है। इस वीडियो में सेव की गई तुलनाओं की टेबल दिखाई गई है, एक को खोलकर उसके pod कार्ड, grand total और चार्ट दिखाए गए हैं, और report actions समझाए गए हैं: Download PDF, Email report, Save और Delete। कुछ सेव, ईमेल या डिलीट नहीं हुआ।",
   "labels": [
@@ -74,18 +74,18 @@
       "title": "कौन इस्तेमाल करता है"
     },
     {
-      "start": 34.68,
+      "start": 34.69,
       "time": "0:34",
       "title": "आप क्या कर सकते हैं"
     },
     {
-      "start": 96.91,
+      "start": 96.92,
       "time": "1:36",
       "title": "MCP से कैसे करें"
     },
     {
-      "start": 124.65,
-      "time": "2:04",
+      "start": 126.9,
+      "time": "2:06",
       "title": "समापन"
     }
   ],
@@ -111,7 +111,7 @@
       "mode": "W"
     }
   ],
-  "mcp_sample_prompt": "Show my saved pod calculators and the total profit across them.",
+  "mcp_sample_prompt": "Show my saved pod comparisons and the pricing of each pod.",
   "mcp_confirm_shown": true,
   "files": [
     "FIN-064.hi.1080p.mp4",
@@ -132,25 +132,25 @@
       "label": "1080p",
       "height": 1080,
       "file": "FIN-064.hi.1080p.mp4",
-      "bytes": 15236258
+      "bytes": 15536524
     },
     {
       "label": "720p",
       "height": 720,
       "file": "FIN-064.hi.720p.mp4",
-      "bytes": 7526562
+      "bytes": 7591353
     },
     {
       "label": "480p",
       "height": 480,
       "file": "FIN-064.hi.480p.mp4",
-      "bytes": 4318706
+      "bytes": 4379353
     },
     {
       "label": "360p",
       "height": 360,
       "file": "FIN-064.hi.360p.mp4",
-      "bytes": 2807843
+      "bytes": 2845710
     }
   ],
   "fps": 30,
@@ -169,6 +169,6 @@
     "ok": true,
     "errors": []
   },
-  "generated_at": "2026-12-23T21:48:29.850Z",
+  "generated_at": "2026-12-24T01:53:09.532Z",
   "playlist_dir": "M-calculators"
 }

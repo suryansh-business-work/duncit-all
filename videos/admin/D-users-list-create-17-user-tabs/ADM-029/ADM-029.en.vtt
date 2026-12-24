@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:05.851 --> 00:00:09.851
+The Surveys tab shows the answers a person
+gave in surveys.
+
+2
+00:00:10.514 --> 00:00:11.864
+It is read only.
+
+3
+00:00:12.664 --> 00:00:13.564
+Why?
+
+4
+00:00:14.039 --> 00:00:18.664
+You can see what a partner told us when
+they joined, without asking again.
+
+5
+00:00:19.455 --> 00:00:22.543
+The onboarding and CRM teams use it.
+
+6
+00:00:23.276 --> 00:00:28.106
+At the top are the onboarding answers:
+for a host or a venue, the survey they
+
+7
+00:00:28.126 --> 00:00:29.726
+filled in while joining.
+
+8
+00:00:30.389 --> 00:00:33.114
+Each question is shown with the answer
+given.
+
+9
+00:00:33.918 --> 00:00:36.493
+Below is the External surveys table.
+
+10
+00:00:37.156 --> 00:00:41.981
+It lists responses to the surveys on
+duncit.com, with the survey,
+
+11
+00:00:42.018 --> 00:00:43.818
+the date and the answers.
+
+12
+00:00:44.468 --> 00:00:47.743
+A person with no response shows an empty
+table.
+
+13
+00:00:48.541 --> 00:00:49.804
+Do it with MCP.
+
+14
+00:00:50.028 --> 00:00:55.454
+Ask for a person onboarding survey answers
+and any external survey responses.
+
+15
+00:00:56.116 --> 00:01:01.396
+The assistant calls crm user survey
+responses, and onboarding user external
+
+16
+00:01:01.416 --> 00:01:02.929
+survey responses.
+
+17
+00:01:03.591 --> 00:01:05.041
+Both only read.
+
+18
+00:01:06.848 --> 00:01:08.286
+Thanks for watching.

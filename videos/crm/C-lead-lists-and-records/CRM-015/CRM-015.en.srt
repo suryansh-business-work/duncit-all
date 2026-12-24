@@ -1,0 +1,81 @@
+1
+00:00:05,842 --> 00:00:11,147
+Recalculate scores, in the list toolbar,
+rescores every lead of this type with the
+
+2
+00:00:11,167 --> 00:00:13,642
+published Lead Quality Score model.
+
+3
+00:00:14,445 --> 00:00:19,175
+When the scoring model or the evidence
+changes, every score in the list stays
+
+4
+00:00:19,195 --> 00:00:20,095
+true.
+
+5
+00:00:20,601 --> 00:00:24,589
+CRM managers, after a new model is
+published.
+
+6
+00:00:25,392 --> 00:00:27,442
+Click it and read the dialog.
+
+7
+00:00:28,105 --> 00:00:31,117
+Every venue lead is rescored in the
+background.
+
+8
+00:00:31,792 --> 00:00:36,759
+Instagram, Google Maps and website checks
+are not rerun; for those,
+
+9
+00:00:36,780 --> 00:00:38,992
+use Reverify on one lead.
+
+10
+00:00:39,939 --> 00:00:42,177
+Recalculate would start the job.
+
+11
+00:00:42,839 --> 00:00:46,751
+This would rescore every real lead,
+so here we cancel.
+
+12
+00:00:47,401 --> 00:00:51,956
+A running job shows under Tasks at the
+top, and its progress is kept if you
+
+13
+00:00:51,976 --> 00:00:53,176
+change pages.
+
+14
+00:00:53,978 --> 00:00:57,920
+With MCP,
+preview_lead_quality_recalculation first
+
+15
+00:00:57,940 --> 00:01:00,591
+shows what would change,
+without saving.
+
+16
+00:01:01,253 --> 00:01:06,465
+Then recalculate_lead_scores runs it;
+that one writes and asks for a reason.
+
+17
+00:01:08,268 --> 00:01:10,443
+Next, adding a venue lead.
+
+18
+00:01:11,093 --> 00:01:12,531
+Thanks for watching.

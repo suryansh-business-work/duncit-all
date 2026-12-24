@@ -1,0 +1,170 @@
+{
+  "id": "PAR-020",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "B",
+    "name": "साझा: अकाउंट, wallet, gigs और help"
+  },
+  "order": 11,
+  "language": "hi",
+  "summary": "Host, venue या club admin किसी live pod में बदलाव कैसे माँगते हैं: pod के row menu से request, reason, penalty और attendee notices, फिर Change Requests पेज।",
+  "covers": [
+    {
+      "topic": "What a change request is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: protects members and partners",
+      "start": 13.6,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: hosts, venues, club admins",
+      "start": 23.8,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Request a change from the pod menu",
+      "start": 36.6,
+      "time": "0:36",
+      "seg": "s04"
+    },
+    {
+      "topic": "Your requests on the Change Requests page",
+      "start": 53.3,
+      "time": "0:53",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: pods_pod_change_candidates, pods_pod_change_venue_quote, pods_request_pod_change",
+      "start": 68.4,
+      "time": "1:08",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 90.07,
+  "title": "Change requests 1: pod में बदलाव माँगें",
+  "description": "Host, venue या club admin किसी live pod में बदलाव कैसे माँगते हैं: pod के row menu से request, reason, penalty और attendee notices, फिर Change Requests पेज।",
+  "labels": [
+    "Partners App",
+    "change requests",
+    "pods",
+    "host"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 13.32,
+      "time": "0:13",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 23.55,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 36.28,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 68.12,
+      "time": "1:08",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 85.18,
+      "time": "1:25",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "pods_pod_change_candidates",
+      "mode": "R"
+    },
+    {
+      "name": "pods_pod_change_venue_quote",
+      "mode": "R"
+    },
+    {
+      "name": "pods_request_pod_change",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Request moving my pod to Saturday.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-020.hi.1080p.mp4",
+    "PAR-020.hi.720p.mp4",
+    "PAR-020.hi.480p.mp4",
+    "PAR-020.hi.360p.mp4",
+    "PAR-020.hi.srt",
+    "PAR-020.hi.vtt",
+    "PAR-020.hi.transcript.txt",
+    "PAR-020.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-020.hi.1080p.mp4",
+      "bytes": 10618154
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-020.hi.720p.mp4",
+      "bytes": 4977727
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-020.hi.480p.mp4",
+      "bytes": 2883183
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-020.hi.360p.mp4",
+      "bytes": 1882946
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s03#0 hover: not found: {\"text\":\"Change Requests\",\"nth\":0,\"exact\":false}"
+    ]
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T02:15:10.506Z",
+  "playlist_dir": "B-shared-account-wallet-gigs-and-help",
+  "needs_decision": "The request dialog is opened and closed without sending; a real change request would reach real attendees on production."
+}

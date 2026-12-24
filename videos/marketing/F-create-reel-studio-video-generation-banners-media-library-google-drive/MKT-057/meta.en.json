@@ -1,0 +1,175 @@
+{
+  "id": "MKT-057",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "Create › Reel Studio: every reel, newest edit first, with its cover, length, last network check, posts and views; New reel with an optional Google Drive folder link; edit and delete; the three-step guide.",
+  "covers": [
+    {
+      "topic": "What Reel Studio is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: reels without another app",
+      "start": 16,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: the content team",
+      "start": 25.8,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "The three steps",
+      "start": 28.6,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "The reels table",
+      "start": 43.4,
+      "time": "0:43",
+      "seg": "s05"
+    },
+    {
+      "topic": "New reel, edit and delete",
+      "start": 55.8,
+      "time": "0:55",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: marketing_create_reel_project",
+      "start": 67.6,
+      "time": "1:07",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 90.83,
+  "title": "Reel Studio: the reels list and a new reel",
+  "description": "Create › Reel Studio: every reel, newest edit first, with its cover, length, last network check, posts and views; New reel with an optional Google Drive folder link; edit and delete; the three-step guide.",
+  "labels": [
+    "Marketing",
+    "reel studio",
+    "reels",
+    "new reel",
+    "video"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.7,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 25.55,
+      "time": "0:25",
+      "title": "Who uses it"
+    },
+    {
+      "start": 28.26,
+      "time": "0:28",
+      "title": "What you can do"
+    },
+    {
+      "start": 67.27,
+      "time": "1:07",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 82.41,
+      "time": "1:22",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_reel_projects",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_create_reel_project",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_delete_reel_project",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "Create a reel project named Diwali Teaser.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-057.en.1080p.mp4",
+    "MKT-057.en.720p.mp4",
+    "MKT-057.en.480p.mp4",
+    "MKT-057.en.360p.mp4",
+    "MKT-057.en.srt",
+    "MKT-057.en.vtt",
+    "MKT-057.en.transcript.txt",
+    "MKT-057.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-057.en.1080p.mp4",
+      "bytes": 15452180
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-057.en.720p.mp4",
+      "bytes": 7082711
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-057.en.480p.mp4",
+      "bytes": 3836751
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-057.en.360p.mp4",
+      "bytes": 2436248
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T03:24:11.494Z",
+  "playlist_dir": "F-create-reel-studio-video-generation-banners-media-library-google-drive"
+}

@@ -1,0 +1,163 @@
+{
+  "id": "CRM-056",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "लीड क्वालिटी"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "देखें कि क्या verify करना बाकी है, और स्कोर यहाँ तक कैसे पहुँचा।",
+  "covers": [
+    {
+      "topic": "Potential score",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Pending items",
+      "start": 28.7,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "Instagram findings",
+      "start": 39.3,
+      "time": "0:39",
+      "seg": "s05"
+    },
+    {
+      "topic": "Sources के साथ history",
+      "start": 55.1,
+      "time": "0:55",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: क्या बाकी है",
+      "start": 69.6,
+      "time": "1:09",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 94.33,
+  "title": "फाइंडिंग, हिस्ट्री और पोटेंशियल स्कोर",
+  "description": "Quality Score टैब का बाकी हिस्सा: अगर हर pending item verify हो जाए तो potential score, पिछले deep verification की Instagram findings, और हर स्कोर बदलाव और सबूत के फ़ैसले की history, source link के साथ।",
+  "labels": [
+    "CRM",
+    "lead quality",
+    "history",
+    "potential score",
+    "evidence",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.76,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 23.25,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 28.37,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 69.34,
+      "time": "1:09",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 86.78,
+      "time": "1:26",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_lead_quality_history",
+      "mode": "R"
+    },
+    {
+      "name": "get_lead_verification_diagnostics",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "What is missing on this lead to reach 100?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-056.hi.1080p.mp4",
+    "CRM-056.hi.720p.mp4",
+    "CRM-056.hi.480p.mp4",
+    "CRM-056.hi.360p.mp4",
+    "CRM-056.hi.srt",
+    "CRM-056.hi.vtt",
+    "CRM-056.hi.transcript.txt",
+    "CRM-056.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-056.hi.1080p.mp4",
+      "bytes": 19789162
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-056.hi.720p.mp4",
+      "bytes": 8497413
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-056.hi.480p.mp4",
+      "bytes": 4385627
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-056.hi.360p.mp4",
+      "bytes": 2636643
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T01:10:39.010Z",
+  "playlist_dir": "F-lead-quality"
+}

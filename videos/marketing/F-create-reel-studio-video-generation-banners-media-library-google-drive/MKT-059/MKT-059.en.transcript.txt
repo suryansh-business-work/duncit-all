@@ -1,0 +1,21 @@
+Create with AI: brief, concepts, script, storyboard
+MKT-059 · EN
+
+[0:05] What it is
+Create with AI is a guided flow: a brief becomes concepts, a concept becomes a script, and the script lands on the timeline.
+
+[0:15] Why it exists
+Why? It takes you from an idea to a storyboard in minutes.
+
+[0:20] Who uses it
+It is for content creators starting a new reel.
+
+[0:24] What you can do
+Step one is the Brief: what the reel is about, in a line or two, who it is for, the tone, such as Energetic, and the length, such as 30 seconds. Find ideas then suggests concepts.
+Step two, Concepts: pick one, or ask for more ideas. Step three, Script: edit the lines. Step four, Apply: the storyboard lands on the timeline, and a progress bar lets you stop it.
+
+[0:55] Do it with MCP
+With MCP, ask for three reel concepts for a pod launch. marketing_generate_reel_ideas and marketing_generate_reel_script run on Duncit's AI key, so they ask you to confirm; marketing_apply_reel_storyboard puts the result on the timeline.
+
+[1:13] Outro
+Next, Finish the reel: voiceover, subtitles and stock footage. Thanks for watching.

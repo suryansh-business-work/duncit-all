@@ -1,0 +1,1068 @@
+{
+ "portal": "marketing",
+ "playlist": {
+  "letter": "F",
+  "name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+ },
+ "videos": [
+  {
+   "id": "MKT-057",
+   "playlist": "F",
+   "order": 1,
+   "path": "F-create-reel-studio-video-generation-banners-media-library-google-drive/MKT-057",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Reel Studio: the reels list and a new reel",
+    "hi": "Reel Studio: reels list और नया reel"
+   },
+   "duration_seconds": {
+    "en": 90.83,
+    "hi": 91.8
+   },
+   "summary": {
+    "en": "Create › Reel Studio: every reel, newest edit first, with its cover, length, last network check, posts and views; New reel with an optional Google Drive folder link; edit and delete; the three-step guide.",
+    "hi": "Create › Reel Studio: हर reel, सबसे नया edit पहले, cover, length, last network check, posts और views के साथ; optional Google Drive folder link के साथ New reel; edit और delete; तीन steps का guide।"
+   },
+   "tags": [
+    "Marketing",
+    "reel studio",
+    "reels",
+    "new reel",
+    "video"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_reel_projects",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_create_reel_project",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_delete_reel_project",
+     "mode": "D"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.7,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.55,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 28.26,
+      "time": "0:28",
+      "title": "What you can do"
+     },
+     {
+      "start": 67.27,
+      "time": "1:07",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 82.41,
+      "time": "1:22",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.78,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.4,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 30.27,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 68.27,
+      "time": "1:08",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 84.03,
+      "time": "1:24",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Reel Studio is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: reels without another app",
+      "start": 16,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: the content team",
+      "start": 25.8,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "The three steps",
+      "start": 28.6,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "The reels table",
+      "start": 43.4,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "New reel, edit and delete",
+      "start": 55.8,
+      "time": "0:55",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_create_reel_project",
+      "start": 67.6,
+      "time": "1:07",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Reel Studio क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: दूसरे app के बिना reels",
+      "start": 17.1,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: content team",
+      "start": 27.7,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "तीन steps",
+      "start": 30.6,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Reels table",
+      "start": 45.9,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "New reel, edit और delete",
+      "start": 57.1,
+      "time": "0:57",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_create_reel_project",
+      "start": 68.6,
+      "time": "1:08",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-058",
+   "playlist": "F",
+   "order": 2,
+   "path": "F-create-reel-studio-video-generation-banners-media-library-google-drive/MKT-058",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Reel Studio Chat: describe the reel to the AI editor",
+    "hi": "Reel Studio Chat: AI editor को reel बताएँ"
+   },
+   "duration_seconds": {
+    "en": 92.5,
+    "hi": 95.67
+   },
+   "summary": {
+    "en": "Reel Studio › Chat: say what to change and the reel updates when the editor replies; pick the AI provider, model and effort; saved prompts; every applied change can be restored from the chat or History.",
+    "hi": "Reel Studio › Chat: बताइए क्या बदलना है और editor के जवाब देते ही reel update होता है; AI provider, model और effort चुनें; saved prompts; हर लागू बदलाव chat या History से restore हो सकता है।"
+   },
+   "tags": [
+    "Marketing",
+    "reel studio",
+    "chat",
+    "ai editor",
+    "versions"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_send_reel_message",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_restore_reel_version",
+     "mode": "D"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.74,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 24.52,
+      "time": "0:24",
+      "title": "Who uses it"
+     },
+     {
+      "start": 28.3,
+      "time": "0:28",
+      "title": "What you can do"
+     },
+     {
+      "start": 63.82,
+      "time": "1:03",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 83.59,
+      "time": "1:23",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.53,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.67,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.67,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 67.6,
+      "time": "1:07",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 86.96,
+      "time": "1:26",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What it is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why it matters",
+      "start": 15,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 24.8,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "What you can do 1",
+      "start": 28.6,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "What you can do 2",
+      "start": 37.5,
+      "time": "0:37",
+      "seg": "s05"
+     },
+     {
+      "topic": "What you can do 3",
+      "start": 51,
+      "time": "0:51",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_send_reel_message",
+      "start": 64.1,
+      "time": "1:04",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "यह क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों ज़रूरी है",
+      "start": 14.8,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन इस्तेमाल करता है",
+      "start": 25,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "आप क्या कर सकते हैं 1",
+      "start": 30,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "आप क्या कर सकते हैं 2",
+      "start": 39.2,
+      "time": "0:39",
+      "seg": "s05"
+     },
+     {
+      "topic": "आप क्या कर सकते हैं 3",
+      "start": 53.7,
+      "time": "0:53",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_send_reel_message",
+      "start": 67.9,
+      "time": "1:07",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-059",
+   "playlist": "F",
+   "order": 3,
+   "path": "F-create-reel-studio-video-generation-banners-media-library-google-drive/MKT-059",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Create with AI: brief, concepts, script, storyboard",
+    "hi": "Create with AI: brief, concepts, script, storyboard"
+   },
+   "duration_seconds": {
+    "en": 82.37,
+    "hi": 82.37
+   },
+   "summary": {
+    "en": "Reel Studio › Create: a four-step guided flow. Write the brief (what the reel is about, audience, tone, length), pick a concept, edit the script, and apply the storyboard to the timeline.",
+    "hi": "Reel Studio › Create: चार steps का guided flow। Brief लिखें (reel किस बारे में है, audience, tone, length), concept चुनें, script edit करें, और storyboard को timeline पर apply करें।"
+   },
+   "tags": [
+    "Marketing",
+    "reel studio",
+    "create with ai",
+    "script",
+    "storyboard"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_generate_reel_ideas",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_generate_reel_script",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_apply_reel_storyboard",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_recommend_next_reel",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.12,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.62,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 24.37,
+      "time": "0:24",
+      "title": "What you can do"
+     },
+     {
+      "start": 55.1,
+      "time": "0:55",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 73.96,
+      "time": "1:13",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.53,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 20.32,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 24.71,
+      "time": "0:24",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 55.92,
+      "time": "0:55",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 74.39,
+      "time": "1:14",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What it is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why it matters",
+      "start": 15.4,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20.9,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "What you can do 1",
+      "start": 24.7,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "What you can do 2",
+      "start": 39.2,
+      "time": "0:39",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: marketing_generate_reel_ideas",
+      "start": 55.4,
+      "time": "0:55",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "यह क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों ज़रूरी है",
+      "start": 14.8,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन इस्तेमाल करता है",
+      "start": 20.6,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "आप क्या कर सकते हैं 1",
+      "start": 25,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "आप क्या कर सकते हैं 2",
+      "start": 39,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: marketing_generate_reel_ideas",
+      "start": 56.2,
+      "time": "0:56",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "What Reel Studio is",
+   "language": "en",
+   "video": "MKT-057",
+   "title": "Reel Studio: the reels list and a new reel",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "Why: reels without another app",
+   "language": "en",
+   "video": "MKT-057",
+   "title": "Reel Studio: the reels list and a new reel",
+   "start": 16,
+   "time": "0:15",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "Who: the content team",
+   "language": "en",
+   "video": "MKT-057",
+   "title": "Reel Studio: the reels list and a new reel",
+   "start": 25.8,
+   "time": "0:25",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "The three steps",
+   "language": "en",
+   "video": "MKT-057",
+   "title": "Reel Studio: the reels list and a new reel",
+   "start": 28.6,
+   "time": "0:28",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "The reels table",
+   "language": "en",
+   "video": "MKT-057",
+   "title": "Reel Studio: the reels list and a new reel",
+   "start": 43.4,
+   "time": "0:43",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "New reel, edit and delete",
+   "language": "en",
+   "video": "MKT-057",
+   "title": "Reel Studio: the reels list and a new reel",
+   "start": 55.8,
+   "time": "0:55",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "MCP: marketing_create_reel_project",
+   "language": "en",
+   "video": "MKT-057",
+   "title": "Reel Studio: the reels list and a new reel",
+   "start": 67.6,
+   "time": "1:07",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "Reel Studio क्या है",
+   "language": "hi",
+   "video": "MKT-057",
+   "title": "Reel Studio: reels list और नया reel",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "क्यों: दूसरे app के बिना reels",
+   "language": "hi",
+   "video": "MKT-057",
+   "title": "Reel Studio: reels list और नया reel",
+   "start": 17.1,
+   "time": "0:17",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "कौन: content team",
+   "language": "hi",
+   "video": "MKT-057",
+   "title": "Reel Studio: reels list और नया reel",
+   "start": 27.7,
+   "time": "0:27",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "तीन steps",
+   "language": "hi",
+   "video": "MKT-057",
+   "title": "Reel Studio: reels list और नया reel",
+   "start": 30.6,
+   "time": "0:30",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "Reels table",
+   "language": "hi",
+   "video": "MKT-057",
+   "title": "Reel Studio: reels list और नया reel",
+   "start": 45.9,
+   "time": "0:45",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "New reel, edit और delete",
+   "language": "hi",
+   "video": "MKT-057",
+   "title": "Reel Studio: reels list और नया reel",
+   "start": 57.1,
+   "time": "0:57",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "MCP: marketing_create_reel_project",
+   "language": "hi",
+   "video": "MKT-057",
+   "title": "Reel Studio: reels list और नया reel",
+   "start": 68.6,
+   "time": "1:08",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "What it is",
+   "language": "en",
+   "video": "MKT-058",
+   "title": "Reel Studio Chat: describe the reel to the AI editor",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "Why it matters",
+   "language": "en",
+   "video": "MKT-058",
+   "title": "Reel Studio Chat: describe the reel to the AI editor",
+   "start": 15,
+   "time": "0:15",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "MKT-058",
+   "title": "Reel Studio Chat: describe the reel to the AI editor",
+   "start": 24.8,
+   "time": "0:24",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "What you can do 1",
+   "language": "en",
+   "video": "MKT-058",
+   "title": "Reel Studio Chat: describe the reel to the AI editor",
+   "start": 28.6,
+   "time": "0:28",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "What you can do 2",
+   "language": "en",
+   "video": "MKT-058",
+   "title": "Reel Studio Chat: describe the reel to the AI editor",
+   "start": 37.5,
+   "time": "0:37",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "What you can do 3",
+   "language": "en",
+   "video": "MKT-058",
+   "title": "Reel Studio Chat: describe the reel to the AI editor",
+   "start": 51,
+   "time": "0:51",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "MCP: marketing_send_reel_message",
+   "language": "en",
+   "video": "MKT-058",
+   "title": "Reel Studio Chat: describe the reel to the AI editor",
+   "start": 64.1,
+   "time": "1:04",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "यह क्या है",
+   "language": "hi",
+   "video": "MKT-058",
+   "title": "Reel Studio Chat: AI editor को reel बताएँ",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "क्यों ज़रूरी है",
+   "language": "hi",
+   "video": "MKT-058",
+   "title": "Reel Studio Chat: AI editor को reel बताएँ",
+   "start": 14.8,
+   "time": "0:14",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "कौन इस्तेमाल करता है",
+   "language": "hi",
+   "video": "MKT-058",
+   "title": "Reel Studio Chat: AI editor को reel बताएँ",
+   "start": 25,
+   "time": "0:24",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "आप क्या कर सकते हैं 1",
+   "language": "hi",
+   "video": "MKT-058",
+   "title": "Reel Studio Chat: AI editor को reel बताएँ",
+   "start": 30,
+   "time": "0:29",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "आप क्या कर सकते हैं 2",
+   "language": "hi",
+   "video": "MKT-058",
+   "title": "Reel Studio Chat: AI editor को reel बताएँ",
+   "start": 39.2,
+   "time": "0:39",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "आप क्या कर सकते हैं 3",
+   "language": "hi",
+   "video": "MKT-058",
+   "title": "Reel Studio Chat: AI editor को reel बताएँ",
+   "start": 53.7,
+   "time": "0:53",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "MCP: marketing_send_reel_message",
+   "language": "hi",
+   "video": "MKT-058",
+   "title": "Reel Studio Chat: AI editor को reel बताएँ",
+   "start": 67.9,
+   "time": "1:07",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "What it is",
+   "language": "en",
+   "video": "MKT-059",
+   "title": "Create with AI: brief, concepts, script, storyboard",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "Why it matters",
+   "language": "en",
+   "video": "MKT-059",
+   "title": "Create with AI: brief, concepts, script, storyboard",
+   "start": 15.4,
+   "time": "0:15",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "MKT-059",
+   "title": "Create with AI: brief, concepts, script, storyboard",
+   "start": 20.9,
+   "time": "0:20",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "What you can do 1",
+   "language": "en",
+   "video": "MKT-059",
+   "title": "Create with AI: brief, concepts, script, storyboard",
+   "start": 24.7,
+   "time": "0:24",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "What you can do 2",
+   "language": "en",
+   "video": "MKT-059",
+   "title": "Create with AI: brief, concepts, script, storyboard",
+   "start": 39.2,
+   "time": "0:39",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "MCP: marketing_generate_reel_ideas",
+   "language": "en",
+   "video": "MKT-059",
+   "title": "Create with AI: brief, concepts, script, storyboard",
+   "start": 55.4,
+   "time": "0:55",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "यह क्या है",
+   "language": "hi",
+   "video": "MKT-059",
+   "title": "Create with AI: brief, concepts, script, storyboard",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "क्यों ज़रूरी है",
+   "language": "hi",
+   "video": "MKT-059",
+   "title": "Create with AI: brief, concepts, script, storyboard",
+   "start": 14.8,
+   "time": "0:14",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "कौन इस्तेमाल करता है",
+   "language": "hi",
+   "video": "MKT-059",
+   "title": "Create with AI: brief, concepts, script, storyboard",
+   "start": 20.6,
+   "time": "0:20",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "आप क्या कर सकते हैं 1",
+   "language": "hi",
+   "video": "MKT-059",
+   "title": "Create with AI: brief, concepts, script, storyboard",
+   "start": 25,
+   "time": "0:25",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "आप क्या कर सकते हैं 2",
+   "language": "hi",
+   "video": "MKT-059",
+   "title": "Create with AI: brief, concepts, script, storyboard",
+   "start": 39,
+   "time": "0:38",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  {
+   "topic": "MCP: marketing_generate_reel_ideas",
+   "language": "hi",
+   "video": "MKT-059",
+   "title": "Create with AI: brief, concepts, script, storyboard",
+   "start": 56.2,
+   "time": "0:56",
+   "playlist": "F",
+   "playlist_name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  }
+ ]
+}

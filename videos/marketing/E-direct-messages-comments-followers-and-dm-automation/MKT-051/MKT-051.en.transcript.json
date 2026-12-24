@@ -1,0 +1,56 @@
+{
+  "id": "MKT-051",
+  "lang": "en",
+  "duration": 92.41,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.09,
+      "text": "Followers shows who follows each of our accounts, by network, and the messages sent to them."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 12.75,
+      "end": 22.36,
+      "text": "Why? Networks let you message only some followers, and only at some times. The list says who can be messaged now."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.02,
+      "end": 25.56,
+      "text": "Managers keep the lists up to date."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.21,
+      "end": 41.45,
+      "text": "Each account has a card: how many follow it, how many are listed here, how many can be messaged now, and when the list was last updated. Instagram gives no full list; it answers only about people who wrote to you."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.11,
+      "end": 62.7,
+      "text": "Update list asks the network again where it can. For everyone else, Add file takes the followers file the network gives you, such as Instagram's followers JSON, a CSV or plain text, with a box to say it holds every follower and a how-to. We do not update or upload here."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 63.35,
+      "end": 82,
+      "text": "With MCP, ask: how many followers can we message right now? The assistant reads marketing_social_follower_accounts. marketing_read_social_followers, which on X charges per follower, and marketing_import_social_followers each ask you to confirm."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 83.66,
+      "end": 91.51,
+      "text": "Next, The followers table: message one, open chat, do-not-message. Thanks for watching."
+    }
+  ]
+}

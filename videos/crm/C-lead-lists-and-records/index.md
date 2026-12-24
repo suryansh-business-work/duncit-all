@@ -1,11 +1,12 @@
 # CRM playlist C: Lead lists and records
 
-10 of 15 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+11 of 15 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
 | CRM-013 | Venue Leads list: columns, filters and row actions | वेन्यू लीड सूची: कॉलम, फ़िल्टर और रो एक्शन | 1:35 | 1:40 | Columns, column filters and row actions of the Venue Leads list, and the MCP prompt for follow-ups due this week. |
 | CRM-014 | Nearby search: find leads near me or near a place | नज़दीकी सर्च: मेरे पास या किसी जगह के पास की लीड | 1:20 | 1:29 | Nearby leads panel: My location or A city or area, radius 1 to 50 km, nearest first. |
+| CRM-015 | Recalculate scores from the list toolbar | लिस्ट टूलबार से स्कोर दोबारा निकालें | 1:13 | 1:16 | Rescore all leads of a type with the published model, plus the MCP preview and recalculate tools. |
 | CRM-016 | Add a venue lead (1/2): Details, Location, Contacts, Suitability | वेन्यू लीड जोड़ें (1/2): डिटेल, लोकेशन, कॉन्टैक्ट, सूटेबिलिटी | 1:41 | 1:40 | Sections 1 to 4 of the New Venue Lead form and the required fields, plus the MCP create tool. |
 | CRM-017 | Add a venue lead (2/2): Availability to Tracking | वेन्यू लीड जोड़ें (2/2): अवेलेबिलिटी से ट्रैकिंग तक | 1:40 | 1:40 | Sections 5 to 15 of the New Venue Lead form and the Create buttons. |
 | CRM-022 | Host Leads list and toolbar | होस्ट लीड सूची और टूलबार | 1:24 | 1:29 | Host Leads columns, the Type filter and the toolbar, with the MCP prompt for host leads in Delhi not yet contacted. |
@@ -28,6 +29,10 @@
 | Panel: My location or a city or area | CRM-014 | 0:26 |
 | Radius 1 to 50 km and Find leads | CRM-014 | 0:41 |
 | MCP: leads near a place | CRM-014 | 0:57 |
+| Recalculate scores | CRM-015 | 0:05 |
+| The confirm dialog | CRM-015 | 0:25 |
+| Background tasks | CRM-015 | 0:39 |
+| MCP: preview, then recalculate | CRM-015 | 0:53 |
 | New Venue Lead form: what it is | CRM-016 | 0:05 |
 | 1. Venue Details and required fields | CRM-016 | 0:31 |
 | 2. Location | CRM-016 | 0:45 |
@@ -134,6 +139,40 @@ Shown where (EN):
 - 0:26 Panel: My location or a city or area
 - 0:41 Radius 1 to 50 km and Find leads
 - 0:57 MCP: leads near a place
+
+### CRM-015: Recalculate scores from the list toolbar
+
+Hindi title: लिस्ट टूलबार से स्कोर दोबारा निकालें
+
+Length: EN 1:13, HI 1:16. Tags: CRM, Venue Leads, quality score, recalculate, background task, MCP.
+
+Rescore all leads of a type with the published model, plus the MCP preview and recalculate tools.
+
+MCP tools: preview_lead_quality_recalculation (R), recalculate_lead_scores (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:14 Why it exists
+- 0:20 Who uses it
+- 0:25 What you can do
+- 0:53 Do it with MCP
+- 1:07 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:13 यह क्यों है
+- 0:19 कौन इस्तेमाल करता है
+- 0:24 आप क्या कर सकते हैं
+- 0:56 MCP से कैसे करें
+- 1:10 समापन
+
+Shown where (EN):
+- 0:05 Recalculate scores
+- 0:25 The confirm dialog
+- 0:39 Background tasks
+- 0:53 MCP: preview, then recalculate
 
 ### CRM-016: Add a venue lead (1/2): Details, Location, Contacts, Suitability
 

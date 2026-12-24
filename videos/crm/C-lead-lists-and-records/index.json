@@ -393,6 +393,190 @@
    }
   },
   {
+   "id": "CRM-015",
+   "playlist": "C",
+   "order": 3,
+   "path": "C-lead-lists-and-records/CRM-015",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Recalculate scores from the list toolbar",
+    "hi": "लिस्ट टूलबार से स्कोर दोबारा निकालें"
+   },
+   "duration_seconds": {
+    "en": 73.53,
+    "hi": 76.33
+   },
+   "summary": {
+    "en": "Rescore all leads of a type with the published model, plus the MCP preview and recalculate tools.",
+    "hi": "एक टाइप की सारी लीड को published model से दोबारा स्कोर करना, और MCP preview व recalculate tool।"
+   },
+   "tags": [
+    "CRM",
+    "Venue Leads",
+    "quality score",
+    "recalculate",
+    "background task",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "preview_lead_quality_recalculation",
+     "mode": "R"
+    },
+    {
+     "name": "recalculate_lead_scores",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.11,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.26,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.05,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 53.64,
+      "time": "0:53",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 67.93,
+      "time": "1:07",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.93,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 19.99,
+      "time": "0:19",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 24.55,
+      "time": "0:24",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 56.05,
+      "time": "0:56",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 70.8,
+      "time": "1:10",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Recalculate scores",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "The confirm dialog",
+      "start": 25.4,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Background tasks",
+      "start": 39.9,
+      "time": "0:39",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: preview, then recalculate",
+      "start": 53.9,
+      "time": "0:53",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Recalculate scores",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "कन्फर्म डायलॉग",
+      "start": 24.9,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "Background tasks",
+      "start": 41.2,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: पहले preview, फिर recalculate",
+      "start": 56.4,
+      "time": "0:56",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
    "id": "CRM-016",
    "playlist": "C",
    "order": 4,
@@ -2101,6 +2285,86 @@
    "title": "नज़दीकी सर्च: मेरे पास या किसी जगह के पास की लीड",
    "start": 66.1,
    "time": "1:06",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "Recalculate scores",
+   "language": "en",
+   "video": "CRM-015",
+   "title": "Recalculate scores from the list toolbar",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "The confirm dialog",
+   "language": "en",
+   "video": "CRM-015",
+   "title": "Recalculate scores from the list toolbar",
+   "start": 25.4,
+   "time": "0:25",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "Background tasks",
+   "language": "en",
+   "video": "CRM-015",
+   "title": "Recalculate scores from the list toolbar",
+   "start": 39.9,
+   "time": "0:39",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "MCP: preview, then recalculate",
+   "language": "en",
+   "video": "CRM-015",
+   "title": "Recalculate scores from the list toolbar",
+   "start": 53.9,
+   "time": "0:53",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "Recalculate scores",
+   "language": "hi",
+   "video": "CRM-015",
+   "title": "लिस्ट टूलबार से स्कोर दोबारा निकालें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "कन्फर्म डायलॉग",
+   "language": "hi",
+   "video": "CRM-015",
+   "title": "लिस्ट टूलबार से स्कोर दोबारा निकालें",
+   "start": 24.9,
+   "time": "0:24",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "Background tasks",
+   "language": "hi",
+   "video": "CRM-015",
+   "title": "लिस्ट टूलबार से स्कोर दोबारा निकालें",
+   "start": 41.2,
+   "time": "0:41",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "MCP: पहले preview, फिर recalculate",
+   "language": "hi",
+   "video": "CRM-015",
+   "title": "लिस्ट टूलबार से स्कोर दोबारा निकालें",
+   "start": 56.4,
+   "time": "0:56",
    "playlist": "C",
    "playlist_name": "Lead lists and records"
   },

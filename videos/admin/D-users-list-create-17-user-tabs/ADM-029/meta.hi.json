@@ -1,0 +1,166 @@
+{
+  "id": "ADM-029",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (लिस्ट, क्रिएट, 17 user tabs)"
+  },
+  "order": 12,
+  "language": "hi",
+  "summary": "Venue और host onboarding surveys और duncit.com के surveys के read only जवाब। आप Surveys tab और उसकी External surveys table देखेंगे।",
+  "covers": [
+    {
+      "topic": "Survey answers",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: see what a partner told us",
+      "start": 13,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 21,
+      "time": "0:20",
+      "seg": "s03"
+    },
+    {
+      "topic": "Onboarding answers",
+      "start": 25.2,
+      "time": "0:25",
+      "seg": "s04"
+    },
+    {
+      "topic": "External surveys table",
+      "start": 36.3,
+      "time": "0:36",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: crm_user_survey_responses, onboarding_user_external_survey_responses",
+      "start": 51.7,
+      "time": "0:51",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 75.6,
+  "title": "Surveys टैब: ऑनबोर्डिंग और एक्सटर्नल सर्वे",
+  "description": "Venue और host onboarding surveys और duncit.com के surveys के read only जवाब। आप Surveys tab और उसकी External surveys table देखेंगे।",
+  "labels": [
+    "Admin",
+    "user details",
+    "surveys",
+    "onboarding",
+    "external surveys"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 12.72,
+      "time": "0:12",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 20.65,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 24.91,
+      "time": "0:24",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 51.35,
+      "time": "0:51",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 70.71,
+      "time": "1:10",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_user_survey_responses",
+      "mode": "R"
+    },
+    {
+      "name": "onboarding_user_external_survey_responses",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show Asha's host onboarding survey answers and any external survey responses.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-029.hi.1080p.mp4",
+    "ADM-029.hi.720p.mp4",
+    "ADM-029.hi.480p.mp4",
+    "ADM-029.hi.360p.mp4",
+    "ADM-029.hi.srt",
+    "ADM-029.hi.vtt",
+    "ADM-029.hi.transcript.txt",
+    "ADM-029.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-029.hi.1080p.mp4",
+      "bytes": 9805771
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-029.hi.720p.mp4",
+      "bytes": 4730988
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-029.hi.480p.mp4",
+      "bytes": 2489573
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-029.hi.360p.mp4",
+      "bytes": 1585549
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T01:31:38.597Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "Read only. The owner account has no survey answers, so the tab shows only its External surveys heading; the narration explains what appears for a partner. Free text answers can hold personal details."
+}

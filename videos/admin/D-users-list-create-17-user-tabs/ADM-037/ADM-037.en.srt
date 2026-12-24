@@ -1,0 +1,102 @@
+1
+00:00:05,853 --> 00:00:11,008
+The Payment and Refund Logs tab shows
+money in, money back and Duncit Coins for
+
+2
+00:00:11,028 --> 00:00:12,053
+one person.
+
+3
+00:00:12,716 --> 00:00:15,715
+It only shows; nothing here moves money.
+
+4
+00:00:16,508 --> 00:00:17,408
+Why?
+
+5
+00:00:17,883 --> 00:00:22,470
+Support can settle a payment question
+without opening the Finance console.
+
+6
+00:00:23,264 --> 00:00:25,777
+Support and finance teams use it.
+
+7
+00:00:26,519 --> 00:00:28,531
+Four tiles sit at the top.
+
+8
+00:00:29,194 --> 00:00:31,807
+Net business is paid minus refunded.
+
+9
+00:00:32,469 --> 00:00:37,482
+Total paid counts every captured payment,
+with the number of failed payments.
+
+10
+00:00:38,144 --> 00:00:40,669
+Refunded shows how many refunds.
+
+11
+00:00:41,319 --> 00:00:44,557
+Coin balance shows the coins this person
+holds.
+
+12
+00:00:45,348 --> 00:00:50,841
+The Payments table lists each payment with
+its Razorpay order, the Duncit reference,
+
+13
+00:00:50,861 --> 00:00:55,098
+what it was for, the amount,
+the status and the coins used.
+
+14
+00:00:55,773 --> 00:01:00,673
+The Refunds table below it shows each
+refund with the reason and who made it.
+
+15
+00:01:01,402 --> 00:01:06,632
+At the bottom is the Duncit Coin ledger:
+each credit or debit, the balance after
+
+16
+00:01:06,652 --> 00:01:08,815
+it, the source, and a note.
+
+17
+00:01:09,489 --> 00:01:11,802
+It needs permission to read coins.
+
+18
+00:01:12,603 --> 00:01:13,828
+Do it with MCP.
+
+19
+00:01:13,991 --> 00:01:18,453
+Ask what a person paid,
+what was refunded, and the coin balance.
+
+20
+00:01:19,116 --> 00:01:24,158
+The assistant calls finance user finance
+summary, finance payments table,
+
+21
+00:01:24,178 --> 00:01:28,878
+finance user refunds table,
+and loyalty coin transactions table.
+
+22
+00:01:29,541 --> 00:01:31,266
+All four only read.
+
+23
+00:01:33,075 --> 00:01:34,513
+Thanks for watching.

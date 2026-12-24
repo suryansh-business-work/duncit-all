@@ -1,0 +1,56 @@
+{
+  "id": "ONB-079",
+  "lang": "en",
+  "duration": 153.36,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 20.68,
+      "text": "Click a match in the table and a Selected partner panel opens. It holds the score drawer, called Why this score, and from it the contact drawer. They are the same in Strategic Onboarding and External Lead Discovery."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 42.48,
+      "end": 48.15,
+      "text": "A score without evidence cannot be trusted, and every contact read is audited."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 48.81,
+      "end": 50.61,
+      "text": "Onboarding managers."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 51.27,
+      "end": 73.28,
+      "text": "The panel shows two scores, never mixed. Quality score is the published CRM lead quality. Compatibility is how well the two suit each other. Under Why this score every part has its points, for example distance from the centre, lead quality score, onboarding status and CRM status."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 78.34,
+      "end": 98.22,
+      "text": "What is not proven gets no points, and the panel says so, for example category not known. It is never guessed. The rules are fixed, and no AI is used. View Contact opens the contact drawer, which says that opening contacts is recorded in the audit log."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 129.09,
+      "end": 147.1,
+      "text": "The assistant reads the score with strategic get score evidence, which shows both scores with their sources, and checks duplicates. Reading a contact is written to the audit log. Strategic sync CRM adds a lead, so it stops and asks for your yes."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 148.76,
+      "end": 150.34,
+      "text": "Thanks for watching."
+    }
+  ]
+}

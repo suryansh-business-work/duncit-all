@@ -1,0 +1,21 @@
+Interests and Badges tabs
+ADM-028 · EN
+
+[0:05] What it is
+The Interests tab shows what a person likes, and the Badges tab shows the badges they earned.
+
+[0:12] Why it exists
+Why? They help explain what the app recommends, and what rewards the person received.
+
+[0:19] Who uses it
+Support and engagement teams look at them.
+
+[0:22] What you can do
+The Interests tab lists the chips at three levels: Super category, Category and Subcategory. A person may follow many.
+The Badges tab shows a grid of the badges the person was awarded. Each badge has a name and an image, and an empty grid means none were earned yet.
+
+[0:43] Do it with MCP
+Do it with MCP. Ask which badges a person has earned, and when. The assistant calls users user for the person and engagement user badges for the badges. Both only read.
+
+[0:58] Outro
+Thanks for watching.

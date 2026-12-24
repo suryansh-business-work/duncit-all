@@ -6,6 +6,205 @@
  },
  "videos": [
   {
+   "id": "CRM-036",
+   "playlist": "D",
+   "order": 9,
+   "path": "D-inside-a-lead-detail-page/CRM-036",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Survey: share a public link, revoke and delete",
+    "hi": "सर्वे: पब्लिक लिंक शेयर, रद्द और डिलीट"
+   },
+   "duration_seconds": {
+    "en": 89.1,
+    "hi": 91.93
+   },
+   "summary": {
+    "en": "Share, revoke and delete a lead survey link, with MCP tools.",
+    "hi": "लीड सर्वे लिंक शेयर, रद्द और डिलीट करना, और MCP tool।"
+   },
+   "tags": [
+    "CRM",
+    "Survey",
+    "public link",
+    "revoke",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_generate_lead_survey_link",
+     "mode": "W"
+    },
+    {
+     "name": "onboarding_revoke_lead_survey_link",
+     "mode": "W"
+    },
+    {
+     "name": "onboarding_delete_lead_survey_entry",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.65,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 18.26,
+      "time": "0:18",
+      "title": "Who uses it"
+     },
+     {
+      "start": 22.43,
+      "time": "0:22",
+      "title": "What you can do"
+     },
+     {
+      "start": 70.94,
+      "time": "1:10",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 83.01,
+      "time": "1:23",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 12.07,
+      "time": "0:12",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 18.05,
+      "time": "0:18",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 22.49,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 74.35,
+      "time": "1:14",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 86.25,
+      "time": "1:26",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Generate link",
+      "start": 22.7,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "The public page",
+      "start": 33.9,
+      "time": "0:33",
+      "seg": "s05"
+     },
+     {
+      "topic": "Revoke a link",
+      "start": 45.4,
+      "time": "0:45",
+      "seg": "s06"
+     },
+     {
+      "topic": "Delete an entry",
+      "start": 57.5,
+      "time": "0:57",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: survey links",
+      "start": 71.2,
+      "time": "1:11",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Generate link",
+      "start": 22.8,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "पब्लिक पेज",
+      "start": 36.1,
+      "time": "0:36",
+      "seg": "s05"
+     },
+     {
+      "topic": "लिंक रद्द करें",
+      "start": 47,
+      "time": "0:46",
+      "seg": "s06"
+     },
+     {
+      "topic": "Entry डिलीट करें",
+      "start": 59.4,
+      "time": "0:59",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: सर्वे लिंक",
+      "start": 74.6,
+      "time": "1:14",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
    "id": "CRM-028",
    "playlist": "D",
    "order": 16,
@@ -3154,6 +3353,106 @@
   }
  ],
  "topics": [
+  {
+   "topic": "Generate link",
+   "language": "en",
+   "video": "CRM-036",
+   "title": "Survey: share a public link, revoke and delete",
+   "start": 22.7,
+   "time": "0:22",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "The public page",
+   "language": "en",
+   "video": "CRM-036",
+   "title": "Survey: share a public link, revoke and delete",
+   "start": 33.9,
+   "time": "0:33",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Revoke a link",
+   "language": "en",
+   "video": "CRM-036",
+   "title": "Survey: share a public link, revoke and delete",
+   "start": 45.4,
+   "time": "0:45",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Delete an entry",
+   "language": "en",
+   "video": "CRM-036",
+   "title": "Survey: share a public link, revoke and delete",
+   "start": 57.5,
+   "time": "0:57",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: survey links",
+   "language": "en",
+   "video": "CRM-036",
+   "title": "Survey: share a public link, revoke and delete",
+   "start": 71.2,
+   "time": "1:11",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Generate link",
+   "language": "hi",
+   "video": "CRM-036",
+   "title": "सर्वे: पब्लिक लिंक शेयर, रद्द और डिलीट",
+   "start": 22.8,
+   "time": "0:22",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "पब्लिक पेज",
+   "language": "hi",
+   "video": "CRM-036",
+   "title": "सर्वे: पब्लिक लिंक शेयर, रद्द और डिलीट",
+   "start": 36.1,
+   "time": "0:36",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "लिंक रद्द करें",
+   "language": "hi",
+   "video": "CRM-036",
+   "title": "सर्वे: पब्लिक लिंक शेयर, रद्द और डिलीट",
+   "start": 47,
+   "time": "0:46",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Entry डिलीट करें",
+   "language": "hi",
+   "video": "CRM-036",
+   "title": "सर्वे: पब्लिक लिंक शेयर, रद्द और डिलीट",
+   "start": 59.4,
+   "time": "0:59",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: सर्वे लिंक",
+   "language": "hi",
+   "video": "CRM-036",
+   "title": "सर्वे: पब्लिक लिंक शेयर, रद्द और डिलीट",
+   "start": 74.6,
+   "time": "1:14",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
   {
    "topic": "Lead page: hero and tiles",
    "language": "en",

@@ -1,0 +1,56 @@
+{
+  "id": "ADM-038",
+  "lang": "en",
+  "duration": 67.41,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 13.29,
+      "text": "The Shop Orders tab lists the pod shop product orders this person placed, for example a t-shirt bought with a pod."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.95,
+      "end": 19.77,
+      "text": "Why? It answers order, delivery and refund questions in one place."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.43,
+      "end": 22.06,
+      "text": "Support uses it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 22.72,
+      "end": 32.12,
+      "text": "Each row shows when it was placed, the order number, the items, the total, and the status, for example awaiting shipment or cancelled."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 32.77,
+      "end": 48.44,
+      "text": "The last columns show when it was delivered, the refund and its state, and the cancel reason. Search by order number to jump to one order. These are pod shop orders, not store orders from ecomm.duncit.com."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 49.1,
+      "end": 61.13,
+      "text": "Do it with MCP. Ask for a person shop orders and their delivery status. The assistant calls partner brand user product orders table. It only reads."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 62.8,
+      "end": 64.38,
+      "text": "Thanks for watching."
+    }
+  ]
+}

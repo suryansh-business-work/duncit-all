@@ -1,0 +1,56 @@
+{
+  "id": "ADM-026",
+  "lang": "hi",
+  "duration": 81.45,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.63,
+      "text": "Verification tab व्यक्ति के checks की सूची है: identity, address, ईमेल, फ़ोन, WhatsApp, Aadhaar, PAN और bank account।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.28,
+      "end": 23.29,
+      "text": "क्यों? यह payouts और भरोसे को ऐसी identity से जोड़ता है जिसकी जाँच हो चुकी है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.94,
+      "end": 27.49,
+      "text": "Onboarding और support reviewers इसे इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.15,
+      "end": 41.22,
+      "text": "हर row का एक status है: not verified, under review, approved या rejected। भेजा गया document देखने के लिए document link खोलिए, और Details में vendor check का नतीजा पढ़िए।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41.87,
+      "end": 53.23,
+      "text": "Review column में reviewer Approve दबाता है, या reason के साथ Reject। Reject के लिए reason ज़रूरी है। हम ये बटन किसी असली अकाउंट पर कभी नहीं दबाते।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 53.89,
+      "end": 75.17,
+      "text": "MCP से करें। असिस्टेंट से कहिए कि under review वाली verification rows दिखाए। वह users user verifications table चलाता है, जो सिर्फ़ पढ़ता है। Approve या reject के लिए users review verification है, जिसमें अपनी कोई confirmation step नहीं है, इसलिए चलाने से पहले पूछिए।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 76.85,
+      "end": 78.95,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

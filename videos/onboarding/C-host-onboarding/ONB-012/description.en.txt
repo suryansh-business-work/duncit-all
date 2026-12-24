@@ -1,0 +1,17 @@
+Onboarded hosts table
+
+Onboarded Hosts is the master list of every host application and every host already onboarded.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:12 Why it exists
+0:18 What it is used for
+0:23 What you can do
+1:01 Do it with MCP
+1:16 Outro
+
+MCP tools: hosts_hosts_table (read-only), hosts_hosts (read-only)
+Sample prompt: "Show hosts submitted in the last 14 days, with city and category, without any ID numbers."
+
+#Duncit #Onboarding #hosts #table #columns #search

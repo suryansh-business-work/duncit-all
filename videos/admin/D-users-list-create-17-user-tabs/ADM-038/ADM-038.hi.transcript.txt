@@ -1,0 +1,21 @@
+Shop orders टैब
+ADM-038 · HI
+
+[0:05] यह क्या है
+Shop Orders tab इस व्यक्ति के pod shop के product orders दिखाता है, जैसे किसी pod के साथ ख़रीदी गई t-shirt।
+
+[0:13] यह क्यों है
+क्यों? यह order, delivery और refund के सवालों का जवाब एक ही जगह देता है।
+
+[0:21] कौन इस्तेमाल करता है
+Support इसे इस्तेमाल करता है।
+
+[0:23] आप क्या कर सकते हैं
+हर row दिखाती है कि order कब दिया गया, order number, items, total, और status, जैसे awaiting shipment या cancelled।
+आख़िरी columns में delivery की तारीख़, refund और उसकी स्थिति, और cancel reason दिखते हैं। एक order तक पहुँचने के लिए order number से search कीजिए। ये pod shop के orders हैं, ecomm.duncit.com के store orders नहीं।
+
+[0:50] MCP से कैसे करें
+MCP से करें। किसी व्यक्ति के shop orders और उनका delivery status माँगिए। असिस्टेंट partner brand user product orders table चलाता है। यह सिर्फ़ पढ़ता है।
+
+[1:05] समापन
+देखने के लिए धन्यवाद।

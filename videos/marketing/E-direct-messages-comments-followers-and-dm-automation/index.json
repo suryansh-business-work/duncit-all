@@ -1487,6 +1487,213 @@
    }
   },
   {
+   "id": "MKT-046",
+   "playlist": "E",
+   "order": 8,
+   "path": "E-direct-messages-comments-followers-and-dm-automation/MKT-046",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Tracked links: who clicked from a chat",
+    "hi": "Tracked links: chat से किसने click किया"
+   },
+   "duration_seconds": {
+    "en": 65.07,
+    "hi": 67.23
+   },
+   "summary": {
+    "en": "Tracked links in a chat: every duncit.com link inside a message is tracked, with link insights per message, clicks, where they came from and on what device, and a who-clicked table that shows no name when tracking was not allowed.",
+    "hi": "Chat में tracked links: message के अंदर हर duncit.com link track होता है, हर message की link insights, clicks, कहाँ से आए और किस device पर, और who-clicked table जो tracking की अनुमति न होने पर नाम नहीं दिखाती।"
+   },
+   "tags": [
+    "Marketing",
+    "tracked links",
+    "clicks",
+    "DMs",
+    "sales follow-up"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_chat_link_insights",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_social_chat_link_clicks",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12,
+      "time": "0:11",
+      "title": "Why it exists"
+     },
+     {
+      "start": 18.64,
+      "time": "0:18",
+      "title": "Who uses it"
+     },
+     {
+      "start": 22.77,
+      "time": "0:22",
+      "title": "What you can do"
+     },
+     {
+      "start": 42.92,
+      "time": "0:42",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 57.74,
+      "time": "0:57",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 12.32,
+      "time": "0:12",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 20.56,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 25.29,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 46.1,
+      "time": "0:46",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 60.26,
+      "time": "1:00",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What tracked links are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: know if the message worked",
+      "start": 12.3,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: sales follow-up",
+      "start": 18.9,
+      "time": "0:18",
+      "seg": "s03"
+     },
+     {
+      "topic": "Link insights per message",
+      "start": 23.1,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Who clicked",
+      "start": 31.2,
+      "time": "0:31",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: link insights and clicks",
+      "start": 43.2,
+      "time": "0:43",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Tracked links क्या हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: पता चले message काम आया",
+      "start": 12.6,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: sales follow-up",
+      "start": 20.9,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "हर message की link insights",
+      "start": 25.6,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "किसने click किया",
+      "start": 33.9,
+      "time": "0:33",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: link insights और clicks",
+      "start": 46.4,
+      "time": "0:46",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
    "id": "MKT-047",
    "playlist": "E",
    "order": 9,
@@ -1678,6 +1885,1913 @@
       "topic": "MCP: export, review, summaries",
       "start": 63.5,
       "time": "1:03",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-048",
+   "playlist": "E",
+   "order": 10,
+   "path": "E-direct-messages-comments-followers-and-dm-automation/MKT-048",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "The Comments queue: tabs, cards and table",
+    "hi": "Comments queue: tabs, cards और table"
+   },
+   "duration_seconds": {
+    "en": 86.73,
+    "hi": 86.23
+   },
+   "summary": {
+    "en": "Direct Messages › Comments: every comment and Threads reply from every connected account in one queue, the All, Comments and Threads replies tabs, the Open, Flagged, Unassigned and Mine cards as filters, and the table with kind, sentiment, AI action, network, status and last activity.",
+    "hi": "Direct Messages › Comments: हर connected account के हर comment और Threads reply एक queue में, All, Comments और Threads replies tabs, filters के रूप में Open, Flagged, Unassigned और Mine cards, और kind, sentiment, AI action, network, status और last activity वाली table।"
+   },
+   "tags": [
+    "Marketing",
+    "comments",
+    "queue",
+    "sentiment",
+    "community"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_inbox_table",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_social_inbox_items_table",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_social_inbox_summary",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_social_inbox_comment",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.49,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.53,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.09,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 55.67,
+      "time": "0:55",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 77.02,
+      "time": "1:17",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.25,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.96,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 26.46,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 55.77,
+      "time": "0:55",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 77.34,
+      "time": "1:17",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the Comments queue is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: no comment is missed",
+      "start": 14.8,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: the community team",
+      "start": 22.8,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Tabs and cards as filters",
+      "start": 26.4,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "The table",
+      "start": 39.4,
+      "time": "0:39",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: inbox tables, summary, comment",
+      "start": 56,
+      "time": "0:55",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Comments queue क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: कोई comment न छूटे",
+      "start": 13.6,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: community टीम",
+      "start": 23.3,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Tabs और filters वाले cards",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Table",
+      "start": 41,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: inbox tables, summary, comment",
+      "start": 56.1,
+      "time": "0:56",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-049",
+   "playlist": "E",
+   "order": 11,
+   "path": "E-direct-messages-comments-followers-and-dm-automation/MKT-049",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "One comment: assign, AI draft, reply, mark done or delete",
+    "hi": "एक comment: assign, AI draft, reply, done या delete"
+   },
+   "duration_seconds": {
+    "en": 88.77,
+    "hi": 93.27
+   },
+   "summary": {
+    "en": "Working one comment: assign an owner, AI Suggest reply, the reply form, mark Done or Spam, and delete on the network, which cannot be undone though our copy stays. Editors reply; managers and city admins delete.",
+    "hi": "एक comment पर काम: owner assign करना, AI Suggest reply, reply form, Done या Spam mark करना, और network पर delete, जो वापस नहीं होता पर हमारी copy रहती है। Editors reply करते हैं; managers और city admins delete करते हैं।"
+   },
+   "tags": [
+    "Marketing",
+    "comments",
+    "reply",
+    "AI draft",
+    "moderation"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_assign_social_comment",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_set_social_comment_status",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_suggest_social_reply",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_reply_to_social_comment",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_delete_social_comment",
+     "mode": "D"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.79,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 19.8,
+      "time": "0:19",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.59,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 57.15,
+      "time": "0:57",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 82.52,
+      "time": "1:22",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.53,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.21,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.86,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 62.05,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 87.33,
+      "time": "1:27",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Working one comment",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: answer in public, safely",
+      "start": 13.1,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: editors reply, managers delete",
+      "start": 20.1,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Assign, Suggest reply, reply",
+      "start": 25.9,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Done, Spam and delete",
+      "start": 44.6,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: assign, status, suggest, reply, delete",
+      "start": 57.5,
+      "time": "0:57",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "एक comment पर काम",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: सबके सामने, सुरक्षित जवाब",
+      "start": 14.8,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: editors reply, managers delete",
+      "start": 23.5,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Assign, Suggest reply, reply",
+      "start": 30.2,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Done, Spam और delete",
+      "start": 48.4,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: assign, status, suggest, reply, delete",
+      "start": 62.4,
+      "time": "1:02",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-050",
+   "playlist": "E",
+   "order": 12,
+   "path": "E-direct-messages-comments-followers-and-dm-automation/MKT-050",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Comment automation settings",
+    "hi": "Comment automation settings"
+   },
+   "duration_seconds": {
+    "en": 79.07,
+    "hi": 80.9
+   },
+   "summary": {
+    "en": "The comment automation settings for managers: the automation switch, what the AI answers by itself, which kinds of comments are deleted and from what severity, waiting for approval, the daily delete cap and the last seven days.",
+    "hi": "Managers के लिए comment automation settings: automation switch, AI खुद क्या जवाब देता है, कौन से comments delete होते हैं और किस severity से, approval का इंतज़ार, रोज़ की delete limit और पिछले सात दिन।"
+   },
+   "tags": [
+    "Marketing",
+    "comment automation",
+    "moderation",
+    "AI",
+    "settings"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_comment_settings",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_update_social_comment_settings",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.83,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.99,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 23.76,
+      "time": "0:23",
+      "title": "What you can do"
+     },
+     {
+      "start": 52.14,
+      "time": "0:52",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 70.48,
+      "time": "1:10",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 12.74,
+      "time": "0:12",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 20.71,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 23.79,
+      "time": "0:23",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 54.79,
+      "time": "0:54",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 72.59,
+      "time": "1:12",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What comment automation is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: scale without losing control",
+      "start": 13.1,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: managers",
+      "start": 21.3,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Switch, AI categories, delete categories",
+      "start": 24.1,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "Approval, delete cap, last 7 days",
+      "start": 38.3,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: read and update comment settings",
+      "start": 52.4,
+      "time": "0:52",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Comment automation क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: control खोए बिना बढ़ना",
+      "start": 13,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: managers",
+      "start": 21,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Switch, AI categories, delete categories",
+      "start": 24.1,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "Approval, delete cap, पिछले 7 दिन",
+      "start": 39.3,
+      "time": "0:39",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: comment settings पढ़ना और बदलना",
+      "start": 55.1,
+      "time": "0:55",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-051",
+   "playlist": "E",
+   "order": 13,
+   "path": "E-direct-messages-comments-followers-and-dm-automation/MKT-051",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Followers: account cards, update the list, add a file",
+    "hi": "Followers: account cards, list update और file जोड़ना"
+   },
+   "duration_seconds": {
+    "en": 92.4,
+    "hi": 98.27
+   },
+   "summary": {
+    "en": "Direct Messages › Followers: one card per account with followers, listed, can be messaged now and last update, Update list where the network gives one, and Add file for the followers file the network gives you.",
+    "hi": "Direct Messages › Followers: हर account का एक card, followers, listed, can be messaged now और last update के साथ, जहाँ network list दे वहाँ Update list, और network की दी हुई followers file के लिए Add file।"
+   },
+   "tags": [
+    "Marketing",
+    "followers",
+    "audience",
+    "Instagram",
+    "import"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_follower_accounts",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_read_social_followers",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_import_social_followers",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.45,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.72,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.91,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 63.05,
+      "time": "1:03",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 83.36,
+      "time": "1:23",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.45,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.87,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.33,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 69.06,
+      "time": "1:09",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 89.33,
+      "time": "1:29",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Followers is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: who can be messaged now",
+      "start": 12.7,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: managers",
+      "start": 23,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "The account cards",
+      "start": 26.2,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Update list and Add file",
+      "start": 42.1,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: accounts, read, import",
+      "start": 63.4,
+      "time": "1:03",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Followers क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: अभी किसे message कर सकते हैं",
+      "start": 14.7,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: managers",
+      "start": 26.2,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Account cards",
+      "start": 29.6,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Update list और Add file",
+      "start": 47.1,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: accounts, read, import",
+      "start": 69.4,
+      "time": "1:09",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-052",
+   "playlist": "E",
+   "order": 14,
+   "path": "E-direct-messages-comments-followers-and-dm-automation/MKT-052",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "The followers table: message one, open chat, do-not-message",
+    "hi": "Followers table: एक को message, open chat, do-not-message"
+   },
+   "duration_seconds": {
+    "en": 82.63,
+    "hi": 88.23
+   },
+   "summary": {
+    "en": "The followers table: network filter, search, only who can be messaged now, the columns for reach, status, where they are known from and dates, and the row actions Message, Open chat, Open profile and Do-not-message.",
+    "hi": "Followers table: network filter, search, only who can be messaged now, reach, status, कहाँ से जाने गए और तारीखों के columns, और row actions Message, Open chat, Open profile और Do-not-message।"
+   },
+   "tags": [
+    "Marketing",
+    "followers",
+    "outreach",
+    "do not message",
+    "table"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_followers_table",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_send_social_follower_message",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_record_social_follower_message",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_set_social_followers_do_not_message",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 10.07,
+      "time": "0:10",
+      "title": "Why it exists"
+     },
+     {
+      "start": 19.5,
+      "time": "0:19",
+      "title": "Who uses it"
+     },
+     {
+      "start": 24.01,
+      "time": "0:24",
+      "title": "What you can do"
+     },
+     {
+      "start": 52.44,
+      "time": "0:52",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 75.96,
+      "time": "1:15",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 9.76,
+      "time": "0:09",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 20.52,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 25.11,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 56.27,
+      "time": "0:56",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 81.69,
+      "time": "1:21",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the followers table is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: reach rules in one place",
+      "start": 10.4,
+      "time": "0:10",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: outreach to people who wrote",
+      "start": 19.8,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "Filters and columns",
+      "start": 24.3,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "Row actions and do-not-message",
+      "start": 40.1,
+      "time": "0:40",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: table, message, record, do-not-message",
+      "start": 52.7,
+      "time": "0:52",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Followers table क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: reach के नियम एक जगह",
+      "start": 10.1,
+      "time": "0:10",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: जिन्होंने लिखा उन तक पहुँच",
+      "start": 20.8,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Filters और columns",
+      "start": 25.4,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Row actions और do-not-message",
+      "start": 43.1,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: table, message, record, do-not-message",
+      "start": 56.6,
+      "time": "0:56",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-053",
+   "playlist": "E",
+   "order": 15,
+   "path": "E-direct-messages-comments-followers-and-dm-automation/MKT-053",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Message several followers at once",
+    "hi": "कई followers को एक साथ message"
+   },
+   "duration_seconds": {
+    "en": 84.83,
+    "hi": 86.6
+   },
+   "summary": {
+    "en": "Messaging several followers at once: tick people, the bar shows how many are chosen and who is left out and why, the {name} variable and tracked links, and a queue that sends at a safe pace and can be cancelled.",
+    "hi": "कई followers को एक साथ message: लोगों पर tick करें, bar दिखाता है कितने चुने गए और कौन छूटा और क्यों, {name} variable और tracked links, और एक queue जो सुरक्षित रफ़्तार से भेजती है और cancel हो सकती है।"
+   },
+   "tags": [
+    "Marketing",
+    "bulk message",
+    "followers",
+    "queue",
+    "outreach"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_follower_bulk_preview",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_queue_social_follower_messages",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_cancel_social_follower_messages",
+     "mode": "D"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 10.45,
+      "time": "0:10",
+      "title": "Why it exists"
+     },
+     {
+      "start": 19.17,
+      "time": "0:19",
+      "title": "Who uses it"
+     },
+     {
+      "start": 23.46,
+      "time": "0:23",
+      "title": "What you can do"
+     },
+     {
+      "start": 56.29,
+      "time": "0:56",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 76.53,
+      "time": "1:16",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 11.16,
+      "time": "0:11",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 20.57,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 25.45,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 58.02,
+      "time": "0:58",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 78.47,
+      "time": "1:18",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What a bulk message is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: a safe pace, no spam",
+      "start": 10.7,
+      "time": "0:10",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: announcements",
+      "start": 19.5,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "Pick people, see who is left out",
+      "start": 23.8,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "{name}, tracked links and the queue",
+      "start": 39.1,
+      "time": "0:39",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: preview, queue, cancel",
+      "start": 56.6,
+      "time": "0:56",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Bulk message क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: सुरक्षित रफ़्तार, spam नहीं",
+      "start": 11.5,
+      "time": "0:11",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: announcements",
+      "start": 20.9,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "लोग चुनें, देखें कौन छूटा",
+      "start": 25.8,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "{name}, tracked links और queue",
+      "start": 41.6,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: preview, queue, cancel",
+      "start": 58.3,
+      "time": "0:58",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-054",
+   "playlist": "E",
+   "order": 16,
+   "path": "E-direct-messages-comments-followers-and-dm-automation/MKT-054",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Followers: message log, list updates log and settings",
+    "hi": "Followers: message log, list updates log और settings"
+   },
+   "duration_seconds": {
+    "en": 89.93,
+    "hi": 91.6
+   },
+   "summary": {
+    "en": "The paper trail and limits of Followers: the Message log with queued, sending, sent, failed and skipped, the List updates log with whole, partial and failed reads, and the Settings for automatic updates, asking Instagram, X followers, sending to several, hours and limits.",
+    "hi": "Followers का record और limits: queued, sending, sent, failed और skipped वाला Message log, whole, partial और failed reads वाला List updates log, और automatic updates, Instagram से पूछना, X followers, कई लोगों को भेजना, hours और limits की Settings।"
+   },
+   "tags": [
+    "Marketing",
+    "followers",
+    "message log",
+    "list updates",
+    "settings"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_follower_messages_table",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_social_follower_reads_table",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_social_follower_settings",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_update_social_follower_settings",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 10.47,
+      "time": "0:10",
+      "title": "Why it exists"
+     },
+     {
+      "start": 17.05,
+      "time": "0:17",
+      "title": "Who uses it"
+     },
+     {
+      "start": 19.43,
+      "time": "0:19",
+      "title": "What you can do"
+     },
+     {
+      "start": 60.09,
+      "time": "1:00",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 80.95,
+      "time": "1:20",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 10.46,
+      "time": "0:10",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 18.09,
+      "time": "0:18",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 20.8,
+      "time": "0:20",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 63.9,
+      "time": "1:03",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 83.42,
+      "time": "1:23",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The paper trail and the limits",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: prove what was sent",
+      "start": 10.8,
+      "time": "0:10",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: managers",
+      "start": 17.3,
+      "time": "0:17",
+      "seg": "s03"
+     },
+     {
+      "topic": "Message log and List updates",
+      "start": 19.7,
+      "time": "0:19",
+      "seg": "s04"
+     },
+     {
+      "topic": "Settings",
+      "start": 42.2,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: logs and settings",
+      "start": 60.4,
+      "time": "1:00",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Record और limits",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: साबित करें क्या भेजा",
+      "start": 10.8,
+      "time": "0:10",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: managers",
+      "start": 18.4,
+      "time": "0:18",
+      "seg": "s03"
+     },
+     {
+      "topic": "Message log और List updates",
+      "start": 21.1,
+      "time": "0:21",
+      "seg": "s04"
+     },
+     {
+      "topic": "Settings",
+      "start": 44.3,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: logs और settings",
+      "start": 64.2,
+      "time": "1:04",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-055",
+   "playlist": "E",
+   "order": 17,
+   "path": "E-direct-messages-comments-followers-and-dm-automation/MKT-055",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "DM Automation 1: the AI auto-reply switches and caps",
+    "hi": "DM Automation 1: AI auto-reply switches और caps"
+   },
+   "duration_seconds": {
+    "en": 107.6,
+    "hi": 110.03
+   },
+   "summary": {
+    "en": "DM Automation, part 1: the rules the AI can never break, the AI auto-reply master switch, auto-reply in every chat, answer new chats, ask before sending, the wait before answering, and the per-chat and per-account 24-hour caps.",
+    "hi": "DM Automation, भाग 1: वे नियम जो AI कभी नहीं तोड़ सकता, AI auto-reply का master switch, हर chat में auto-reply, नई chats का जवाब, भेजने से पहले पूछना, जवाब से पहले इंतज़ार, और हर chat और हर account की 24 घंटे की limits।"
+   },
+   "tags": [
+    "Marketing",
+    "DM automation",
+    "AI auto-reply",
+    "limits",
+    "approvals"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_dm_automation",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_update_social_dm_automation",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.39,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 31.84,
+      "time": "0:31",
+      "title": "Who uses it"
+     },
+     {
+      "start": 36.16,
+      "time": "0:36",
+      "title": "What you can do"
+     },
+     {
+      "start": 76.47,
+      "time": "1:16",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 98.14,
+      "time": "1:38",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.62,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 33.21,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 37.78,
+      "time": "0:37",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 79.05,
+      "time": "1:19",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 101.29,
+      "time": "1:41",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What DM Automation is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: answer around the clock, inside limits",
+      "start": 14.7,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: managers edit, others read",
+      "start": 32.1,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "The switches",
+      "start": 36.5,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Wait and the 24-hour caps",
+      "start": 59.2,
+      "time": "0:59",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: read and update DM automation",
+      "start": 76.8,
+      "time": "1:16",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "DM Automation क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: हर समय जवाब, limits के अंदर",
+      "start": 14.9,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: managers बदलते हैं, बाकी पढ़ते हैं",
+      "start": 33.5,
+      "time": "0:33",
+      "seg": "s03"
+     },
+     {
+      "topic": "Switches",
+      "start": 38.1,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Wait और 24 घंटे की limits",
+      "start": 61.2,
+      "time": "1:01",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: DM automation पढ़ना और बदलना",
+      "start": 79.4,
+      "time": "1:19",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-056",
+   "playlist": "E",
+   "order": 18,
+   "path": "E-direct-messages-comments-followers-and-dm-automation/MKT-056",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "DM Automation 2: hours, voice and knowledge, hand-over, chat care",
+    "hi": "DM Automation 2: hours, voice, hand-over और chat care"
+   },
+   "duration_seconds": {
+    "en": 94.63,
+    "hi": 99.03
+   },
+   "summary": {
+    "en": "DM Automation, part 2: the hours the AI answers, tone, based on chat history or your prompt, language, what the AI may also say (public facts only), the AI disclosure line, hand-over words and message, one follow-up and chat care.",
+    "hi": "DM Automation, भाग 2: AI कब जवाब देता है, tone, chat history या आपके prompt पर आधारित, भाषा, AI और क्या कह सकता है (सिर्फ़ public facts), AI होने की पहली line, hand-over words और message, एक follow-up और chat care।"
+   },
+   "tags": [
+    "Marketing",
+    "DM automation",
+    "tone",
+    "hand-over",
+    "chat care"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_dm_automation",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_update_social_dm_automation",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.94,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.23,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 24.55,
+      "time": "0:24",
+      "title": "What you can do"
+     },
+     {
+      "start": 70.3,
+      "time": "1:10",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 87.23,
+      "time": "1:27",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.4,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.43,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 27.08,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.2,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 91.97,
+      "time": "1:31",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The AI's personality and boundaries",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: on brand, public facts only",
+      "start": 15.2,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: managers",
+      "start": 22.5,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Hours, tone, basis, language, knowledge",
+      "start": 24.8,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "Hand-over, follow-up and chat care",
+      "start": 49.2,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: the same pair of tools",
+      "start": 70.6,
+      "time": "1:10",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "AI का स्वभाव और सीमाएँ",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: brand के मुताबिक, सिर्फ़ public facts",
+      "start": 16.7,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: managers",
+      "start": 24.7,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Hours, tone, basis, भाषा, knowledge",
+      "start": 27.4,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Hand-over, follow-up और chat care",
+      "start": 52.7,
+      "time": "0:52",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: वही दो tools",
+      "start": 75.5,
+      "time": "1:15",
       "seg": "s06"
      }
     ]
@@ -2540,6 +4654,126 @@
    "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
   },
   {
+   "topic": "What tracked links are",
+   "language": "en",
+   "video": "MKT-046",
+   "title": "Tracked links: who clicked from a chat",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Why: know if the message worked",
+   "language": "en",
+   "video": "MKT-046",
+   "title": "Tracked links: who clicked from a chat",
+   "start": 12.3,
+   "time": "0:12",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Who: sales follow-up",
+   "language": "en",
+   "video": "MKT-046",
+   "title": "Tracked links: who clicked from a chat",
+   "start": 18.9,
+   "time": "0:18",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Link insights per message",
+   "language": "en",
+   "video": "MKT-046",
+   "title": "Tracked links: who clicked from a chat",
+   "start": 23.1,
+   "time": "0:23",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Who clicked",
+   "language": "en",
+   "video": "MKT-046",
+   "title": "Tracked links: who clicked from a chat",
+   "start": 31.2,
+   "time": "0:31",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: link insights and clicks",
+   "language": "en",
+   "video": "MKT-046",
+   "title": "Tracked links: who clicked from a chat",
+   "start": 43.2,
+   "time": "0:43",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Tracked links क्या हैं",
+   "language": "hi",
+   "video": "MKT-046",
+   "title": "Tracked links: chat से किसने click किया",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "क्यों: पता चले message काम आया",
+   "language": "hi",
+   "video": "MKT-046",
+   "title": "Tracked links: chat से किसने click किया",
+   "start": 12.6,
+   "time": "0:12",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "कौन: sales follow-up",
+   "language": "hi",
+   "video": "MKT-046",
+   "title": "Tracked links: chat से किसने click किया",
+   "start": 20.9,
+   "time": "0:20",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "हर message की link insights",
+   "language": "hi",
+   "video": "MKT-046",
+   "title": "Tracked links: chat से किसने click किया",
+   "start": 25.6,
+   "time": "0:25",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "किसने click किया",
+   "language": "hi",
+   "video": "MKT-046",
+   "title": "Tracked links: chat से किसने click किया",
+   "start": 33.9,
+   "time": "0:33",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: link insights और clicks",
+   "language": "hi",
+   "video": "MKT-046",
+   "title": "Tracked links: chat से किसने click किया",
+   "start": 46.4,
+   "time": "0:46",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
    "topic": "What export and AI review are",
    "language": "en",
    "video": "MKT-047",
@@ -2656,6 +4890,1086 @@
    "title": "Chats export और period का AI review",
    "start": 63.5,
    "time": "1:03",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "What the Comments queue is",
+   "language": "en",
+   "video": "MKT-048",
+   "title": "The Comments queue: tabs, cards and table",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Why: no comment is missed",
+   "language": "en",
+   "video": "MKT-048",
+   "title": "The Comments queue: tabs, cards and table",
+   "start": 14.8,
+   "time": "0:14",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Who: the community team",
+   "language": "en",
+   "video": "MKT-048",
+   "title": "The Comments queue: tabs, cards and table",
+   "start": 22.8,
+   "time": "0:22",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Tabs and cards as filters",
+   "language": "en",
+   "video": "MKT-048",
+   "title": "The Comments queue: tabs, cards and table",
+   "start": 26.4,
+   "time": "0:26",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "The table",
+   "language": "en",
+   "video": "MKT-048",
+   "title": "The Comments queue: tabs, cards and table",
+   "start": 39.4,
+   "time": "0:39",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: inbox tables, summary, comment",
+   "language": "en",
+   "video": "MKT-048",
+   "title": "The Comments queue: tabs, cards and table",
+   "start": 56,
+   "time": "0:55",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Comments queue क्या है",
+   "language": "hi",
+   "video": "MKT-048",
+   "title": "Comments queue: tabs, cards और table",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "क्यों: कोई comment न छूटे",
+   "language": "hi",
+   "video": "MKT-048",
+   "title": "Comments queue: tabs, cards और table",
+   "start": 13.6,
+   "time": "0:13",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "कौन: community टीम",
+   "language": "hi",
+   "video": "MKT-048",
+   "title": "Comments queue: tabs, cards और table",
+   "start": 23.3,
+   "time": "0:23",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Tabs और filters वाले cards",
+   "language": "hi",
+   "video": "MKT-048",
+   "title": "Comments queue: tabs, cards और table",
+   "start": 26.8,
+   "time": "0:26",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Table",
+   "language": "hi",
+   "video": "MKT-048",
+   "title": "Comments queue: tabs, cards और table",
+   "start": 41,
+   "time": "0:41",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: inbox tables, summary, comment",
+   "language": "hi",
+   "video": "MKT-048",
+   "title": "Comments queue: tabs, cards और table",
+   "start": 56.1,
+   "time": "0:56",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Working one comment",
+   "language": "en",
+   "video": "MKT-049",
+   "title": "One comment: assign, AI draft, reply, mark done or delete",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Why: answer in public, safely",
+   "language": "en",
+   "video": "MKT-049",
+   "title": "One comment: assign, AI draft, reply, mark done or delete",
+   "start": 13.1,
+   "time": "0:13",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Who: editors reply, managers delete",
+   "language": "en",
+   "video": "MKT-049",
+   "title": "One comment: assign, AI draft, reply, mark done or delete",
+   "start": 20.1,
+   "time": "0:20",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Assign, Suggest reply, reply",
+   "language": "en",
+   "video": "MKT-049",
+   "title": "One comment: assign, AI draft, reply, mark done or delete",
+   "start": 25.9,
+   "time": "0:25",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Done, Spam and delete",
+   "language": "en",
+   "video": "MKT-049",
+   "title": "One comment: assign, AI draft, reply, mark done or delete",
+   "start": 44.6,
+   "time": "0:44",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: assign, status, suggest, reply, delete",
+   "language": "en",
+   "video": "MKT-049",
+   "title": "One comment: assign, AI draft, reply, mark done or delete",
+   "start": 57.5,
+   "time": "0:57",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "एक comment पर काम",
+   "language": "hi",
+   "video": "MKT-049",
+   "title": "एक comment: assign, AI draft, reply, done या delete",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "क्यों: सबके सामने, सुरक्षित जवाब",
+   "language": "hi",
+   "video": "MKT-049",
+   "title": "एक comment: assign, AI draft, reply, done या delete",
+   "start": 14.8,
+   "time": "0:14",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "कौन: editors reply, managers delete",
+   "language": "hi",
+   "video": "MKT-049",
+   "title": "एक comment: assign, AI draft, reply, done या delete",
+   "start": 23.5,
+   "time": "0:23",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Assign, Suggest reply, reply",
+   "language": "hi",
+   "video": "MKT-049",
+   "title": "एक comment: assign, AI draft, reply, done या delete",
+   "start": 30.2,
+   "time": "0:30",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Done, Spam और delete",
+   "language": "hi",
+   "video": "MKT-049",
+   "title": "एक comment: assign, AI draft, reply, done या delete",
+   "start": 48.4,
+   "time": "0:48",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: assign, status, suggest, reply, delete",
+   "language": "hi",
+   "video": "MKT-049",
+   "title": "एक comment: assign, AI draft, reply, done या delete",
+   "start": 62.4,
+   "time": "1:02",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "What comment automation is",
+   "language": "en",
+   "video": "MKT-050",
+   "title": "Comment automation settings",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Why: scale without losing control",
+   "language": "en",
+   "video": "MKT-050",
+   "title": "Comment automation settings",
+   "start": 13.1,
+   "time": "0:13",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Who: managers",
+   "language": "en",
+   "video": "MKT-050",
+   "title": "Comment automation settings",
+   "start": 21.3,
+   "time": "0:21",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Switch, AI categories, delete categories",
+   "language": "en",
+   "video": "MKT-050",
+   "title": "Comment automation settings",
+   "start": 24.1,
+   "time": "0:24",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Approval, delete cap, last 7 days",
+   "language": "en",
+   "video": "MKT-050",
+   "title": "Comment automation settings",
+   "start": 38.3,
+   "time": "0:38",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: read and update comment settings",
+   "language": "en",
+   "video": "MKT-050",
+   "title": "Comment automation settings",
+   "start": 52.4,
+   "time": "0:52",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Comment automation क्या है",
+   "language": "hi",
+   "video": "MKT-050",
+   "title": "Comment automation settings",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "क्यों: control खोए बिना बढ़ना",
+   "language": "hi",
+   "video": "MKT-050",
+   "title": "Comment automation settings",
+   "start": 13,
+   "time": "0:13",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "कौन: managers",
+   "language": "hi",
+   "video": "MKT-050",
+   "title": "Comment automation settings",
+   "start": 21,
+   "time": "0:21",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Switch, AI categories, delete categories",
+   "language": "hi",
+   "video": "MKT-050",
+   "title": "Comment automation settings",
+   "start": 24.1,
+   "time": "0:24",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Approval, delete cap, पिछले 7 दिन",
+   "language": "hi",
+   "video": "MKT-050",
+   "title": "Comment automation settings",
+   "start": 39.3,
+   "time": "0:39",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: comment settings पढ़ना और बदलना",
+   "language": "hi",
+   "video": "MKT-050",
+   "title": "Comment automation settings",
+   "start": 55.1,
+   "time": "0:55",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "What Followers is",
+   "language": "en",
+   "video": "MKT-051",
+   "title": "Followers: account cards, update the list, add a file",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Why: who can be messaged now",
+   "language": "en",
+   "video": "MKT-051",
+   "title": "Followers: account cards, update the list, add a file",
+   "start": 12.7,
+   "time": "0:12",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Who: managers",
+   "language": "en",
+   "video": "MKT-051",
+   "title": "Followers: account cards, update the list, add a file",
+   "start": 23,
+   "time": "0:23",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "The account cards",
+   "language": "en",
+   "video": "MKT-051",
+   "title": "Followers: account cards, update the list, add a file",
+   "start": 26.2,
+   "time": "0:26",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Update list and Add file",
+   "language": "en",
+   "video": "MKT-051",
+   "title": "Followers: account cards, update the list, add a file",
+   "start": 42.1,
+   "time": "0:42",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: accounts, read, import",
+   "language": "en",
+   "video": "MKT-051",
+   "title": "Followers: account cards, update the list, add a file",
+   "start": 63.4,
+   "time": "1:03",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Followers क्या है",
+   "language": "hi",
+   "video": "MKT-051",
+   "title": "Followers: account cards, list update और file जोड़ना",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "क्यों: अभी किसे message कर सकते हैं",
+   "language": "hi",
+   "video": "MKT-051",
+   "title": "Followers: account cards, list update और file जोड़ना",
+   "start": 14.7,
+   "time": "0:14",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "कौन: managers",
+   "language": "hi",
+   "video": "MKT-051",
+   "title": "Followers: account cards, list update और file जोड़ना",
+   "start": 26.2,
+   "time": "0:26",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Account cards",
+   "language": "hi",
+   "video": "MKT-051",
+   "title": "Followers: account cards, list update और file जोड़ना",
+   "start": 29.6,
+   "time": "0:29",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Update list और Add file",
+   "language": "hi",
+   "video": "MKT-051",
+   "title": "Followers: account cards, list update और file जोड़ना",
+   "start": 47.1,
+   "time": "0:47",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: accounts, read, import",
+   "language": "hi",
+   "video": "MKT-051",
+   "title": "Followers: account cards, list update और file जोड़ना",
+   "start": 69.4,
+   "time": "1:09",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "What the followers table is",
+   "language": "en",
+   "video": "MKT-052",
+   "title": "The followers table: message one, open chat, do-not-message",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Why: reach rules in one place",
+   "language": "en",
+   "video": "MKT-052",
+   "title": "The followers table: message one, open chat, do-not-message",
+   "start": 10.4,
+   "time": "0:10",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Who: outreach to people who wrote",
+   "language": "en",
+   "video": "MKT-052",
+   "title": "The followers table: message one, open chat, do-not-message",
+   "start": 19.8,
+   "time": "0:19",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Filters and columns",
+   "language": "en",
+   "video": "MKT-052",
+   "title": "The followers table: message one, open chat, do-not-message",
+   "start": 24.3,
+   "time": "0:24",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Row actions and do-not-message",
+   "language": "en",
+   "video": "MKT-052",
+   "title": "The followers table: message one, open chat, do-not-message",
+   "start": 40.1,
+   "time": "0:40",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: table, message, record, do-not-message",
+   "language": "en",
+   "video": "MKT-052",
+   "title": "The followers table: message one, open chat, do-not-message",
+   "start": 52.7,
+   "time": "0:52",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Followers table क्या है",
+   "language": "hi",
+   "video": "MKT-052",
+   "title": "Followers table: एक को message, open chat, do-not-message",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "क्यों: reach के नियम एक जगह",
+   "language": "hi",
+   "video": "MKT-052",
+   "title": "Followers table: एक को message, open chat, do-not-message",
+   "start": 10.1,
+   "time": "0:10",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "कौन: जिन्होंने लिखा उन तक पहुँच",
+   "language": "hi",
+   "video": "MKT-052",
+   "title": "Followers table: एक को message, open chat, do-not-message",
+   "start": 20.8,
+   "time": "0:20",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Filters और columns",
+   "language": "hi",
+   "video": "MKT-052",
+   "title": "Followers table: एक को message, open chat, do-not-message",
+   "start": 25.4,
+   "time": "0:25",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Row actions और do-not-message",
+   "language": "hi",
+   "video": "MKT-052",
+   "title": "Followers table: एक को message, open chat, do-not-message",
+   "start": 43.1,
+   "time": "0:43",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: table, message, record, do-not-message",
+   "language": "hi",
+   "video": "MKT-052",
+   "title": "Followers table: एक को message, open chat, do-not-message",
+   "start": 56.6,
+   "time": "0:56",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "What a bulk message is",
+   "language": "en",
+   "video": "MKT-053",
+   "title": "Message several followers at once",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Why: a safe pace, no spam",
+   "language": "en",
+   "video": "MKT-053",
+   "title": "Message several followers at once",
+   "start": 10.7,
+   "time": "0:10",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Who: announcements",
+   "language": "en",
+   "video": "MKT-053",
+   "title": "Message several followers at once",
+   "start": 19.5,
+   "time": "0:19",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Pick people, see who is left out",
+   "language": "en",
+   "video": "MKT-053",
+   "title": "Message several followers at once",
+   "start": 23.8,
+   "time": "0:23",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "{name}, tracked links and the queue",
+   "language": "en",
+   "video": "MKT-053",
+   "title": "Message several followers at once",
+   "start": 39.1,
+   "time": "0:39",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: preview, queue, cancel",
+   "language": "en",
+   "video": "MKT-053",
+   "title": "Message several followers at once",
+   "start": 56.6,
+   "time": "0:56",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Bulk message क्या है",
+   "language": "hi",
+   "video": "MKT-053",
+   "title": "कई followers को एक साथ message",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "क्यों: सुरक्षित रफ़्तार, spam नहीं",
+   "language": "hi",
+   "video": "MKT-053",
+   "title": "कई followers को एक साथ message",
+   "start": 11.5,
+   "time": "0:11",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "कौन: announcements",
+   "language": "hi",
+   "video": "MKT-053",
+   "title": "कई followers को एक साथ message",
+   "start": 20.9,
+   "time": "0:20",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "लोग चुनें, देखें कौन छूटा",
+   "language": "hi",
+   "video": "MKT-053",
+   "title": "कई followers को एक साथ message",
+   "start": 25.8,
+   "time": "0:25",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "{name}, tracked links और queue",
+   "language": "hi",
+   "video": "MKT-053",
+   "title": "कई followers को एक साथ message",
+   "start": 41.6,
+   "time": "0:41",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: preview, queue, cancel",
+   "language": "hi",
+   "video": "MKT-053",
+   "title": "कई followers को एक साथ message",
+   "start": 58.3,
+   "time": "0:58",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "The paper trail and the limits",
+   "language": "en",
+   "video": "MKT-054",
+   "title": "Followers: message log, list updates log and settings",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Why: prove what was sent",
+   "language": "en",
+   "video": "MKT-054",
+   "title": "Followers: message log, list updates log and settings",
+   "start": 10.8,
+   "time": "0:10",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Who: managers",
+   "language": "en",
+   "video": "MKT-054",
+   "title": "Followers: message log, list updates log and settings",
+   "start": 17.3,
+   "time": "0:17",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Message log and List updates",
+   "language": "en",
+   "video": "MKT-054",
+   "title": "Followers: message log, list updates log and settings",
+   "start": 19.7,
+   "time": "0:19",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Settings",
+   "language": "en",
+   "video": "MKT-054",
+   "title": "Followers: message log, list updates log and settings",
+   "start": 42.2,
+   "time": "0:42",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: logs and settings",
+   "language": "en",
+   "video": "MKT-054",
+   "title": "Followers: message log, list updates log and settings",
+   "start": 60.4,
+   "time": "1:00",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Record और limits",
+   "language": "hi",
+   "video": "MKT-054",
+   "title": "Followers: message log, list updates log और settings",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "क्यों: साबित करें क्या भेजा",
+   "language": "hi",
+   "video": "MKT-054",
+   "title": "Followers: message log, list updates log और settings",
+   "start": 10.8,
+   "time": "0:10",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "कौन: managers",
+   "language": "hi",
+   "video": "MKT-054",
+   "title": "Followers: message log, list updates log और settings",
+   "start": 18.4,
+   "time": "0:18",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Message log और List updates",
+   "language": "hi",
+   "video": "MKT-054",
+   "title": "Followers: message log, list updates log और settings",
+   "start": 21.1,
+   "time": "0:21",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Settings",
+   "language": "hi",
+   "video": "MKT-054",
+   "title": "Followers: message log, list updates log और settings",
+   "start": 44.3,
+   "time": "0:44",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: logs और settings",
+   "language": "hi",
+   "video": "MKT-054",
+   "title": "Followers: message log, list updates log और settings",
+   "start": 64.2,
+   "time": "1:04",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "What DM Automation is",
+   "language": "en",
+   "video": "MKT-055",
+   "title": "DM Automation 1: the AI auto-reply switches and caps",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Why: answer around the clock, inside limits",
+   "language": "en",
+   "video": "MKT-055",
+   "title": "DM Automation 1: the AI auto-reply switches and caps",
+   "start": 14.7,
+   "time": "0:14",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Who: managers edit, others read",
+   "language": "en",
+   "video": "MKT-055",
+   "title": "DM Automation 1: the AI auto-reply switches and caps",
+   "start": 32.1,
+   "time": "0:32",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "The switches",
+   "language": "en",
+   "video": "MKT-055",
+   "title": "DM Automation 1: the AI auto-reply switches and caps",
+   "start": 36.5,
+   "time": "0:36",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Wait and the 24-hour caps",
+   "language": "en",
+   "video": "MKT-055",
+   "title": "DM Automation 1: the AI auto-reply switches and caps",
+   "start": 59.2,
+   "time": "0:59",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: read and update DM automation",
+   "language": "en",
+   "video": "MKT-055",
+   "title": "DM Automation 1: the AI auto-reply switches and caps",
+   "start": 76.8,
+   "time": "1:16",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "DM Automation क्या है",
+   "language": "hi",
+   "video": "MKT-055",
+   "title": "DM Automation 1: AI auto-reply switches और caps",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "क्यों: हर समय जवाब, limits के अंदर",
+   "language": "hi",
+   "video": "MKT-055",
+   "title": "DM Automation 1: AI auto-reply switches और caps",
+   "start": 14.9,
+   "time": "0:14",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "कौन: managers बदलते हैं, बाकी पढ़ते हैं",
+   "language": "hi",
+   "video": "MKT-055",
+   "title": "DM Automation 1: AI auto-reply switches और caps",
+   "start": 33.5,
+   "time": "0:33",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Switches",
+   "language": "hi",
+   "video": "MKT-055",
+   "title": "DM Automation 1: AI auto-reply switches और caps",
+   "start": 38.1,
+   "time": "0:38",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Wait और 24 घंटे की limits",
+   "language": "hi",
+   "video": "MKT-055",
+   "title": "DM Automation 1: AI auto-reply switches और caps",
+   "start": 61.2,
+   "time": "1:01",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: DM automation पढ़ना और बदलना",
+   "language": "hi",
+   "video": "MKT-055",
+   "title": "DM Automation 1: AI auto-reply switches और caps",
+   "start": 79.4,
+   "time": "1:19",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "The AI's personality and boundaries",
+   "language": "en",
+   "video": "MKT-056",
+   "title": "DM Automation 2: hours, voice and knowledge, hand-over, chat care",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Why: on brand, public facts only",
+   "language": "en",
+   "video": "MKT-056",
+   "title": "DM Automation 2: hours, voice and knowledge, hand-over, chat care",
+   "start": 15.2,
+   "time": "0:15",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Who: managers",
+   "language": "en",
+   "video": "MKT-056",
+   "title": "DM Automation 2: hours, voice and knowledge, hand-over, chat care",
+   "start": 22.5,
+   "time": "0:22",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Hours, tone, basis, language, knowledge",
+   "language": "en",
+   "video": "MKT-056",
+   "title": "DM Automation 2: hours, voice and knowledge, hand-over, chat care",
+   "start": 24.8,
+   "time": "0:24",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Hand-over, follow-up and chat care",
+   "language": "en",
+   "video": "MKT-056",
+   "title": "DM Automation 2: hours, voice and knowledge, hand-over, chat care",
+   "start": 49.2,
+   "time": "0:49",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: the same pair of tools",
+   "language": "en",
+   "video": "MKT-056",
+   "title": "DM Automation 2: hours, voice and knowledge, hand-over, chat care",
+   "start": 70.6,
+   "time": "1:10",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "AI का स्वभाव और सीमाएँ",
+   "language": "hi",
+   "video": "MKT-056",
+   "title": "DM Automation 2: hours, voice, hand-over और chat care",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "क्यों: brand के मुताबिक, सिर्फ़ public facts",
+   "language": "hi",
+   "video": "MKT-056",
+   "title": "DM Automation 2: hours, voice, hand-over और chat care",
+   "start": 16.7,
+   "time": "0:16",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "कौन: managers",
+   "language": "hi",
+   "video": "MKT-056",
+   "title": "DM Automation 2: hours, voice, hand-over और chat care",
+   "start": 24.7,
+   "time": "0:24",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Hours, tone, basis, भाषा, knowledge",
+   "language": "hi",
+   "video": "MKT-056",
+   "title": "DM Automation 2: hours, voice, hand-over और chat care",
+   "start": 27.4,
+   "time": "0:27",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Hand-over, follow-up और chat care",
+   "language": "hi",
+   "video": "MKT-056",
+   "title": "DM Automation 2: hours, voice, hand-over और chat care",
+   "start": 52.7,
+   "time": "0:52",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: वही दो tools",
+   "language": "hi",
+   "video": "MKT-056",
+   "title": "DM Automation 2: hours, voice, hand-over और chat care",
+   "start": 75.5,
+   "time": "1:15",
    "playlist": "E",
    "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
   }

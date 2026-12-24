@@ -1,0 +1,169 @@
+{
+  "id": "MKT-051",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "डायरेक्ट मैसेज, कमेंट, फॉलोअर और DM ऑटोमेशन"
+  },
+  "order": 13,
+  "language": "hi",
+  "summary": "Direct Messages › Followers: हर account का एक card, followers, listed, can be messaged now और last update के साथ, जहाँ network list दे वहाँ Update list, और network की दी हुई followers file के लिए Add file।",
+  "covers": [
+    {
+      "topic": "Followers क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: अभी किसे message कर सकते हैं",
+      "start": 14.7,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: managers",
+      "start": 26.2,
+      "time": "0:26",
+      "seg": "s03"
+    },
+    {
+      "topic": "Account cards",
+      "start": 29.6,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "Update list और Add file",
+      "start": 47.1,
+      "time": "0:47",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: accounts, read, import",
+      "start": 69.4,
+      "time": "1:09",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 98.27,
+  "title": "Followers: account cards, list update और file जोड़ना",
+  "description": "Direct Messages › Followers: हर account का एक card, followers, listed, can be messaged now और last update के साथ, जहाँ network list दे वहाँ Update list, और network की दी हुई followers file के लिए Add file।",
+  "labels": [
+    "Marketing",
+    "followers",
+    "audience",
+    "Instagram",
+    "import"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.45,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 25.87,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 29.33,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 69.06,
+      "time": "1:09",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 89.33,
+      "time": "1:29",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_follower_accounts",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_read_social_followers",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_import_social_followers",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "How many followers can we message right now?",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-051.hi.1080p.mp4",
+    "MKT-051.hi.720p.mp4",
+    "MKT-051.hi.480p.mp4",
+    "MKT-051.hi.360p.mp4",
+    "MKT-051.hi.srt",
+    "MKT-051.hi.vtt",
+    "MKT-051.hi.transcript.txt",
+    "MKT-051.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-051.hi.1080p.mp4",
+      "bytes": 14946450
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-051.hi.720p.mp4",
+      "bytes": 6821473
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-051.hi.480p.mp4",
+      "bytes": 3759959
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-051.hi.360p.mp4",
+      "bytes": 2397972
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T02:56:48.996Z",
+  "playlist_dir": "E-direct-messages-comments-followers-and-dm-automation"
+}

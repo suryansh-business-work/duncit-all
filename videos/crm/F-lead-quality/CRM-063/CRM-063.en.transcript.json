@@ -1,0 +1,63 @@
+{
+  "id": "CRM-063",
+  "lang": "en",
+  "duration": 105.98,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 15.48,
+      "text": "Changes to a model never go live directly. You edit a draft; the published version keeps scoring leads until the draft is published."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.14,
+      "end": 21.54,
+      "text": "Every change is reviewed before every lead is rescored, and can be rolled back."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.19,
+      "end": 26.45,
+      "text": "CRM managers releasing or rolling back a model change."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.1,
+      "end": 44.98,
+      "text": "At the bottom of the editor, write a change note. Save draft keeps your edits without touching any score. Publish asks first: every venue lead is rescored with the new version in the background, and the old one is archived. We cancel."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.64,
+      "end": 60.85,
+      "text": "Version history lists every version with its status, who published it, when, and the change note. Restore as draft brings an older version back as the draft, replacing the current draft; it also asks first."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 61.5,
+      "end": 75.38,
+      "text": "The settings change log records every draft saved, version published and draft discarded. Discard draft, at the top, throws a draft away after asking; the published version stays in use."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 76.18,
+      "end": 98.07,
+      "text": "With MCP, ask: save a draft that raises the venue minimum score to 65, then tell me what publishing would do. crm_save_crm_lead_quality_draft saves it, and crm_publish_crm_lead_quality_config publishes only after you confirm. Discard and restore have their own tools."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 99.73,
+      "end": 105.08,
+      "text": "Next, Lead Research and its review queue. Thanks for watching."
+    }
+  ]
+}

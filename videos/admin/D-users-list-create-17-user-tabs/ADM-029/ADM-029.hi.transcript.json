@@ -1,0 +1,56 @@
+{
+  "id": "ADM-029",
+  "lang": "hi",
+  "duration": 75.61,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.36,
+      "text": "Surveys tab दिखाता है कि व्यक्ति ने surveys में क्या जवाब दिए। यह read only है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.02,
+      "end": 20.3,
+      "text": "क्यों? आप देख सकते हैं कि partner ने जुड़ते समय क्या बताया था, फिर से पूछे बिना।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.95,
+      "end": 24.54,
+      "text": "Onboarding और CRM teams इसे इस्तेमाल करती हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.21,
+      "end": 35.66,
+      "text": "सबसे ऊपर onboarding के जवाब हैं: host या venue के लिए, वह survey जो उन्होंने जुड़ते समय भरा था। हर सवाल जवाब के साथ दिखता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 36.32,
+      "end": 50.99,
+      "text": "नीचे External surveys table है। वह duncit.com के surveys के responses दिखाती है, survey, तारीख़ और जवाबों के साथ। जिस व्यक्ति का कोई response न हो उसकी table खाली दिखती है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 51.65,
+      "end": 69.34,
+      "text": "MCP से करें। किसी व्यक्ति के onboarding survey के जवाब और कोई भी external survey responses माँगिए। असिस्टेंट crm user survey responses, और onboarding user external survey responses चलाता है। दोनों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 71.01,
+      "end": 73.11,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

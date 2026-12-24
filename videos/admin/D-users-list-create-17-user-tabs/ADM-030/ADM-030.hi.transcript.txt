@@ -1,0 +1,22 @@
+Strategic network टैब: इस व्यक्ति के आस-पास कौन है
+ADM-030 · HI
+
+[0:05] यह क्या है
+Strategic Network tab दिखाता है कि इस व्यक्ति के आस-पास कौन है: किसी host, venue या community के पास के partners, CRM leads और businesses। यह read only है।
+
+[0:18] यह क्यों है
+क्यों? Onboarding team पड़ोसियों को जल्दी ढूँढ लेती है, और ऐसे किसी को दोबारा नहीं जोड़ती जिसे Duncit पहले से जानता है।
+
+[0:28] कौन इस्तेमाल करता है
+Onboarding और city teams इसे इस्तेमाल करती हैं।
+
+[0:32] आप क्या कर सकते हैं
+सबसे ऊपर आप profile चुनते हैं। यह व्यक्ति एक Host है। उसके नीचे आप search का centre, address, और location कैसे मिली, यह पढ़ते हैं, ताकि पता रहे कि map कितना सटीक है।
+उसके नीचे links हैं: Check location again, Directions, Open partner record, और Open in Strategic Onboarding। Refresh research नया research run शुरू करेगा, इसलिए हम सिर्फ़ उस पर माउस रखते हैं। यह tab खोलने से research कभी शुरू नहीं होता।
+फिर map है, जिसमें Hosts, Venues और Communities के filters हैं, और इस व्यक्ति के आस-पास के partners की table है: नाम, type, दूरी, driving time, quality और compatibility के साथ। यहाँ अभी research नहीं हुई, इसलिए लिखा है कि कुछ नहीं मिला।
+
+[1:26] MCP से कैसे करें
+MCP से करें। किसी host से जुड़े partners और CRM leads माँगिए, सबसे पास वाले पहले। असिस्टेंट onboarding strategic user network, strategic get map network, और strategic get connections चलाता है। तीनों सिर्फ़ पढ़ते हैं, और कोई research शुरू नहीं करता।
+
+[1:48] समापन
+देखने के लिए धन्यवाद।

@@ -1,0 +1,162 @@
+{
+  "id": "ADM-027",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (list, create, 17 user tabs)"
+  },
+  "order": 10,
+  "language": "en",
+  "summary": "The log under the review rows. You see the vendor checks table with When, Check, Document, Vendor and Outcome, the bank checks table with its filters, and the past reviews, with who decided. Everything is read only.",
+  "covers": [
+    {
+      "topic": "The verification log",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: proof of answers and decisions",
+      "start": 13.5,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses the log",
+      "start": 19.7,
+      "time": "0:19",
+      "seg": "s03"
+    },
+    {
+      "topic": "Vendor checks and their filters",
+      "start": 22.6,
+      "time": "0:22",
+      "seg": "s04"
+    },
+    {
+      "topic": "Bank checks and past reviews",
+      "start": 35.2,
+      "time": "0:35",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: users_verification_logs_table",
+      "start": 48.4,
+      "time": "0:48",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 69.4,
+  "title": "Verification logs: vendor checks and bank checks",
+  "description": "The log under the review rows. You see the vendor checks table with When, Check, Document, Vendor and Outcome, the bank checks table with its filters, and the past reviews, with who decided. Everything is read only.",
+  "labels": [
+    "Admin",
+    "user details",
+    "verification logs",
+    "vendor check",
+    "bank check"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.19,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 19.42,
+      "time": "0:19",
+      "title": "Who uses it"
+    },
+    {
+      "start": 22.32,
+      "time": "0:22",
+      "title": "What you can do"
+    },
+    {
+      "start": 48.12,
+      "time": "0:48",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 64.49,
+      "time": "1:04",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "users_verification_logs_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show the last 10 verification vendor checks for Asha with their outcomes.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-027.en.1080p.mp4",
+    "ADM-027.en.720p.mp4",
+    "ADM-027.en.480p.mp4",
+    "ADM-027.en.360p.mp4",
+    "ADM-027.en.srt",
+    "ADM-027.en.vtt",
+    "ADM-027.en.transcript.txt",
+    "ADM-027.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-027.en.1080p.mp4",
+      "bytes": 8444462
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-027.en.720p.mp4",
+      "bytes": 4037777
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-027.en.480p.mp4",
+      "bytes": 2239856
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-027.en.360p.mp4",
+      "bytes": 1443085
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T01:10:08.360Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "Read only. The owner account has no checks, so the tables are empty on screen; the narration explains the columns. Bank details and vendor responses would show unmasked for a real member: use dummy values only when filming more."
+}

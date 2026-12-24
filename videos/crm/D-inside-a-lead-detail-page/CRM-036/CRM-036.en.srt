@@ -1,0 +1,99 @@
+1
+00:00:05,846 --> 00:00:10,751
+A survey link is a public page where a
+lead answers the survey on their own,
+
+2
+00:00:10,771 --> 00:00:12,259
+without logging in.
+
+3
+00:00:12,986 --> 00:00:17,799
+The lead answers when it suits them,
+and the answers land straight on the lead.
+
+4
+00:00:18,595 --> 00:00:21,983
+Onboarding people who send the link by
+chat or email.
+
+5
+00:00:22,775 --> 00:00:24,163
+Click Generate link.
+
+6
+00:00:24,825 --> 00:00:29,555
+A new row appears with source LINK and
+status Pending, and the link is copied for
+
+7
+00:00:29,575 --> 00:00:30,475
+you.
+
+8
+00:00:30,737 --> 00:00:33,163
+The copy icon copies it again.
+
+9
+00:00:33,954 --> 00:00:37,771
+This is what the person sees:
+no login, the lead name,
+
+10
+00:00:37,792 --> 00:00:40,004
+the questions and a Submit button.
+
+11
+00:00:40,679 --> 00:00:44,667
+After they submit, the link only says
+Already submitted.
+
+12
+00:00:45,458 --> 00:00:49,008
+Back on the lead, Revoke stops a link at
+once.
+
+13
+00:00:49,646 --> 00:00:54,963
+A revoked or wrong link only shows:
+this survey link is invalid or has been
+
+14
+00:00:54,983 --> 00:00:55,883
+revoked.
+
+15
+00:00:57,544 --> 00:01:01,144
+Delete removes an entry from the log after
+you confirm.
+
+16
+00:01:01,807 --> 00:01:06,607
+Every generation is logged,
+so delete only test or wrong entries.
+
+17
+00:01:11,279 --> 00:01:15,034
+With MCP,
+onboarding_generate_lead_survey_link makes
+
+18
+00:01:15,054 --> 00:01:15,954
+a link.
+
+19
+00:01:16,404 --> 00:01:20,784
+Revoke and delete are destructive,
+so they ask for your confirmation and a
+
+20
+00:01:20,804 --> 00:01:21,704
+reason.
+
+21
+00:01:23,348 --> 00:01:25,998
+Next, the External Surveys tab.
+
+22
+00:01:26,661 --> 00:01:28,098
+Thanks for watching.

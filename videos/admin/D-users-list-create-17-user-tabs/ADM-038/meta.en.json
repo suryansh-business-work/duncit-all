@@ -1,0 +1,161 @@
+{
+  "id": "ADM-038",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (list, create, 17 user tabs)"
+  },
+  "order": 21,
+  "language": "en",
+  "summary": "The pod shop product orders a person placed. You see the table with the order number, items, total, status, delivery, refund and cancel reason, and the search by order number.",
+  "covers": [
+    {
+      "topic": "Pod shop orders",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: order, delivery, refund answers",
+      "start": 13.9,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 20.4,
+      "time": "0:20",
+      "seg": "s03"
+    },
+    {
+      "topic": "Order, items, total, status",
+      "start": 22.7,
+      "time": "0:22",
+      "seg": "s04"
+    },
+    {
+      "topic": "Delivery, refund and cancel reason",
+      "start": 32.8,
+      "time": "0:32",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: partner_brand_user_product_orders_table",
+      "start": 49.1,
+      "time": "0:49",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 67.4,
+  "title": "Shop orders tab",
+  "description": "The pod shop product orders a person placed. You see the table with the order number, items, total, status, delivery, refund and cancel reason, and the search by order number.",
+  "labels": [
+    "Admin",
+    "user details",
+    "shop orders",
+    "pod shop"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.65,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 20.13,
+      "time": "0:20",
+      "title": "Who uses it"
+    },
+    {
+      "start": 22.42,
+      "time": "0:22",
+      "title": "What you can do"
+    },
+    {
+      "start": 48.8,
+      "time": "0:48",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 62.51,
+      "time": "1:02",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "partner_brand_user_product_orders_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "List Asha's shop orders and their delivery status.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-038.en.1080p.mp4",
+    "ADM-038.en.720p.mp4",
+    "ADM-038.en.480p.mp4",
+    "ADM-038.en.360p.mp4",
+    "ADM-038.en.srt",
+    "ADM-038.en.vtt",
+    "ADM-038.en.transcript.txt",
+    "ADM-038.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-038.en.1080p.mp4",
+      "bytes": 9556445
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-038.en.720p.mp4",
+      "bytes": 4526198
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-038.en.480p.mp4",
+      "bytes": 2359586
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-038.en.360p.mp4",
+      "bytes": 1485735
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T03:22:16.864Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "Read only, on the owner own account. These are pod shop product orders; they are separate from the store orders on ecomm.duncit.com."
+}

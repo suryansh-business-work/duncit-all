@@ -1,0 +1,97 @@
+WEBVTT
+
+1
+00:00:05.844 --> 00:00:09.657
+Below the time tiles is the App Visit
+Activity calendar.
+
+2
+00:00:10.319 --> 00:00:15.112
+It shows a whole year of visits,
+one square per day, and the journey of any
+
+3
+00:00:15.131 --> 00:00:16.119
+single day.
+
+4
+00:00:16.889 --> 00:00:17.789
+Why?
+
+5
+00:00:18.264 --> 00:00:22.452
+You can reproduce what a user did just
+before they wrote to support.
+
+6
+00:00:23.257 --> 00:00:25.595
+Support and product teams use it.
+
+7
+00:00:26.351 --> 00:00:28.426
+Pick a year with the year box.
+
+8
+00:00:29.089 --> 00:00:32.326
+A darker square means more activity that
+day.
+
+9
+00:00:32.989 --> 00:00:37.226
+The number above the calendar counts all
+activities in that year.
+
+10
+00:00:37.945 --> 00:00:42.425
+Click a day to open its journey:
+every page and action, in order,
+
+11
+00:00:42.445 --> 00:00:46.120
+with filters for page and action and a
+chart of the steps.
+
+12
+00:00:46.770 --> 00:00:51.432
+We only describe it here,
+because it shows a real person screens.
+
+13
+00:00:52.234 --> 00:00:54.997
+At the bottom are Delete day and Delete
+year.
+
+14
+00:00:55.596 --> 00:00:57.759
+They erase activity for good.
+
+15
+00:00:58.409 --> 00:01:00.896
+We point at them and never press them.
+
+16
+00:01:01.674 --> 00:01:02.887
+Do it with MCP.
+
+17
+00:01:03.062 --> 00:01:07.262
+Ask what a person did in the app on one
+date, step by step.
+
+18
+00:01:07.924 --> 00:01:12.892
+The assistant calls analytics user
+activity year, then analytics user
+
+19
+00:01:12.912 --> 00:01:13.849
+clickstream.
+
+20
+00:01:14.512 --> 00:01:19.187
+Deleting a day is a separate destructive
+tool, and it needs your yes.
+
+21
+00:01:20.998 --> 00:01:22.436
+Thanks for watching.

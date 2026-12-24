@@ -1,0 +1,21 @@
+Shop orders tab
+ADM-038 · EN
+
+[0:05] What it is
+The Shop Orders tab lists the pod shop product orders this person placed, for example a t-shirt bought with a pod.
+
+[0:13] Why it exists
+Why? It answers order, delivery and refund questions in one place.
+
+[0:20] Who uses it
+Support uses it.
+
+[0:22] What you can do
+Each row shows when it was placed, the order number, the items, the total, and the status, for example awaiting shipment or cancelled.
+The last columns show when it was delivered, the refund and its state, and the cancel reason. Search by order number to jump to one order. These are pod shop orders, not store orders from ecomm.duncit.com.
+
+[0:48] Do it with MCP
+Do it with MCP. Ask for a person shop orders and their delivery status. The assistant calls partner brand user product orders table. It only reads.
+
+[1:02] Outro
+Thanks for watching.

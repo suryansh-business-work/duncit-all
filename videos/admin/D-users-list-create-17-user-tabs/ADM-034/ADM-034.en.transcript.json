@@ -1,0 +1,63 @@
+{
+  "id": "ADM-034",
+  "lang": "en",
+  "duration": 85.56,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 16.19,
+      "text": "Below the time tiles is the App Visit Activity calendar. It shows a whole year of visits, one square per day, and the journey of any single day."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.85,
+      "end": 22.55,
+      "text": "Why? You can reproduce what a user did just before they wrote to support."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.22,
+      "end": 25.66,
+      "text": "Support and product teams use it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.31,
+      "end": 37.24,
+      "text": "Pick a year with the year box. A darker square means more activity that day. The number above the calendar counts all activities in that year."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 37.9,
+      "end": 51.53,
+      "text": "Click a day to open its journey: every page and action, in order, with filters for page and action and a chart of the steps. We only describe it here, because it shows a real person screens."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 52.19,
+      "end": 60.98,
+      "text": "At the bottom are Delete day and Delete year. They erase activity for good. We point at them and never press them."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 61.63,
+      "end": 79.29,
+      "text": "Do it with MCP. Ask what a person did in the app on one date, step by step. The assistant calls analytics user activity year, then analytics user clickstream. Deleting a day is a separate destructive tool, and it needs your yes."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 80.96,
+      "end": 82.54,
+      "text": "Thanks for watching."
+    }
+  ]
+}

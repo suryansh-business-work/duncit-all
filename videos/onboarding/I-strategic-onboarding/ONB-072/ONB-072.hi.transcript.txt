@@ -1,0 +1,21 @@
+PDF इम्पोर्ट और एक्सपोर्ट
+ONB-072 · HI
+
+[0:05] यह क्या है
+Import PDF एक PDF को workspace में पढ़ता है ताकि दिखे कि कौन पहले से Duncit में है। Download nearby list की PDF report या Excel sheet देता है।
+
+[0:21] यह क्यों है
+Staff बाहर की lists लाते हैं और नतीजा share करते हैं।
+
+[0:26] किस काम आता है
+Onboarding managers।
+
+[0:28] आप क्या कर सकते हैं
+Import PDF एक dialog खोलता है जहाँ आप PDF चुनते हैं। वह file के phones, emails और Instagram accounts पढ़ता है और दिखाता है कि कौन पहले से Duncit में है। CRM में कोई नहीं जुड़ता।
+Download PDF report या Excel sheet देता है। हर export एक निजी link देता है जो दस मिनट चलता है, और audit log में लिखा जाता है। मैं सिर्फ़ menu खोलता हूँ और कोई नहीं दबाता।
+
+[0:59] MCP से कैसे करें
+असिस्टेंट list को strategic export mapping से export करता है, जो दस मिनट चलने वाला निजी link देता है और जिसका audit होता है। PDF को onboarding read strategic nearby pdf से पढ़ना बताता है कि Duncit के पास पहले से कौन है, और कुछ सेव नहीं करता।
+
+[1:19] समापन
+देखने के लिए धन्यवाद।

@@ -1,0 +1,63 @@
+{
+  "id": "MKT-058",
+  "lang": "hi",
+  "duration": 95.65,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.17,
+      "text": "Chat tab एक AI editor है। आप बताते हैं क्या बदलना है, और editor के जवाब देते ही reel update होता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.83,
+      "end": 24.31,
+      "text": "क्यों? आप शब्दों से edit करते हैं: opening को तेज़ करो, music बदलो, scene तीन छोटा करो, timeline छुए बिना।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.97,
+      "end": 29.31,
+      "text": "Reel का draft बनाने या ठीक करने का यह सबसे तेज़ तरीका है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.97,
+      "end": 38.56,
+      "text": "Message the editor में लिखिए और भेजने के लिए Enter दबाइए। उसके ऊपर AI provider, model और effort चुनते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 39.22,
+      "end": 53.03,
+      "text": "Editor का हर लागू बदलाव एक version के रूप में रहता है, साथ में Restore this version। यहाँ पहले एक storyboard लागू हुआ था, और बाद की एक request एक message के साथ fail हुई जो वजह बताता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 53.7,
+      "end": 67.25,
+      "text": "Box के नीचे के buttons एक picture attach करते हैं और बार-बार इस्तेमाल होने वाला prompt save करते हैं; saved prompts AI Library में भी दिखते हैं। ऊपर का History button भी हर version दिखाता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 67.9,
+      "end": 85.61,
+      "text": "MCP से कहिए: पहला scene छोटा करो। marketing_send_reel_message Duncit की AI key पर चलता है, इसलिए असिस्टेंट पहले पूछता है; या marketing_save_reel_spec से बदलाव खुद लिखता है। Version restore करने पर confirm माँगा जाता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 87.26,
+      "end": 94.75,
+      "text": "अगले वीडियो में Create with AI: brief, concepts, script, storyboard। धन्यवाद।"
+    }
+  ]
+}

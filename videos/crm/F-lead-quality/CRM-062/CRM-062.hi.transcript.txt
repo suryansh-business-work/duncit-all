@@ -1,0 +1,23 @@
+लीड क्वालिटी स्कोर सेटिंग: क्राइटेरिया, बैंड, क्वालिफिकेशन
+CRM-062 · HI
+
+[0:05] यह क्या है
+Leads, Settings, Lead Quality Score में scoring model बदला जाता है। हर lead type का एक model है: host, venue, community, creator और ecomm।
+
+[0:17] यह क्यों है
+Managers तय करते हैं कि अच्छी लीड का मतलब क्या है, और सबका स्कोर एक ही तरीके से बनता है।
+
+[0:25] कौन इस्तेमाल करता है
+CRM managers, जिनके ज़िम्मे lead quality है।
+
+[0:29] आप क्या कर सकते हैं
+Venue lead चुनिए। ऊपर की लाइन published version और बदले जा रहे draft को दिखाती है। Enabled criteria का कुल ठीक 100% होना चाहिए; हरी पट्टी इसकी पुष्टि करती है।
+हर criterion का एक नाम और weightage होता है। Enabled उसे स्कोर में गिनता है। Mandatory gate का मतलब है कि जब तक उसका कम से कम एक item verify न हो, लीड qualify नहीं करती।
+Sub-criteria weightage को points में बाँटते हैं, और उनका कुल weightage के बराबर होना चाहिए। हर एक अपना gate हो सकता है और उसका एक automatic check होता है, या Verified by a person, साथ में guidance कि क्या और कहाँ जाँचना है।
+आख़िर में: minimum qualifying score, यहाँ 61, या सिर्फ़ gates पर qualify करने का switch। फिर classification bands: लीड को वह band मिलता है जिसकी शुरुआत तक उसका स्कोर पहुँचता है, सबसे ऊँचा।
+
+[1:30] MCP से कैसे करें
+MCP में पूछिए: venue lead का scoring model दिखाओ और जाँचो कि draft सही है। get_lead_quality_settings published model पढ़ता है, crm_crm_lead_quality_settings draft भी देता है, और crm_validate_crm_lead_quality_config बिना सहेजे उसे जाँचता है।
+
+[1:50] समापन
+अगले वीडियो में draft, publish, discard और restore। धन्यवाद।

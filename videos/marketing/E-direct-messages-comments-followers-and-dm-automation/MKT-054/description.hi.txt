@@ -1,0 +1,17 @@
+Followers: message log, list updates log और settings
+
+Followers का record और limits: queued, sending, sent, failed और skipped वाला Message log, whole, partial और failed reads वाला List updates log, और automatic updates, Instagram से पूछना, X followers, कई लोगों को भेजना, hours और limits की Settings।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:10 यह क्यों है
+0:18 कौन इस्तेमाल करता है
+0:20 आप क्या कर सकते हैं
+1:03 MCP से कैसे करें
+1:23 समापन
+
+MCP tools: marketing_social_follower_messages_table (सिर्फ़ पढ़ना), marketing_social_follower_reads_table (सिर्फ़ पढ़ना), marketing_social_follower_settings (सिर्फ़ पढ़ना), marketing_update_social_follower_settings (बदलाव)
+सैंपल प्रॉम्प्ट: "Show the last list updates and the follower settings."
+
+#Duncit #Marketing #followers #messagelog #listupdates #settings

@@ -1,0 +1,173 @@
+{
+  "id": "MKT-048",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "डायरेक्ट मैसेज, कमेंट, फॉलोअर और DM ऑटोमेशन"
+  },
+  "order": 10,
+  "language": "hi",
+  "summary": "Direct Messages › Comments: हर connected account के हर comment और Threads reply एक queue में, All, Comments और Threads replies tabs, filters के रूप में Open, Flagged, Unassigned और Mine cards, और kind, sentiment, AI action, network, status और last activity वाली table।",
+  "covers": [
+    {
+      "topic": "Comments queue क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: कोई comment न छूटे",
+      "start": 13.6,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: community टीम",
+      "start": 23.3,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Tabs और filters वाले cards",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Table",
+      "start": 41,
+      "time": "0:41",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: inbox tables, summary, comment",
+      "start": 56.1,
+      "time": "0:56",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 86.23,
+  "title": "Comments queue: tabs, cards और table",
+  "description": "Direct Messages › Comments: हर connected account के हर comment और Threads reply एक queue में, All, Comments और Threads replies tabs, filters के रूप में Open, Flagged, Unassigned और Mine cards, और kind, sentiment, AI action, network, status और last activity वाली table।",
+  "labels": [
+    "Marketing",
+    "comments",
+    "queue",
+    "sentiment",
+    "community"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 13.25,
+      "time": "0:13",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 22.96,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 26.46,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 55.77,
+      "time": "0:55",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 77.34,
+      "time": "1:17",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_inbox_table",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_social_inbox_items_table",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_social_inbox_summary",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_social_inbox_comment",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show open negative comments nobody owns.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-048.hi.1080p.mp4",
+    "MKT-048.hi.720p.mp4",
+    "MKT-048.hi.480p.mp4",
+    "MKT-048.hi.360p.mp4",
+    "MKT-048.hi.srt",
+    "MKT-048.hi.vtt",
+    "MKT-048.hi.transcript.txt",
+    "MKT-048.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-048.hi.1080p.mp4",
+      "bytes": 17146401
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-048.hi.720p.mp4",
+      "bytes": 7555952
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-048.hi.480p.mp4",
+      "bytes": 4011627
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-048.hi.360p.mp4",
+      "bytes": 2477575
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T01:02:50.208Z",
+  "playlist_dir": "E-direct-messages-comments-followers-and-dm-automation"
+}

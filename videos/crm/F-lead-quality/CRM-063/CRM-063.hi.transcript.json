@@ -1,0 +1,63 @@
+{
+  "id": "CRM-063",
+  "lang": "hi",
+  "duration": 109.07,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.6,
+      "text": "Model के बदलाव सीधे लागू नहीं होते। आप एक draft बदलते हैं; draft publish होने तक published version ही लीड का स्कोर बनाता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.25,
+      "end": 23.05,
+      "text": "हर लीड के दोबारा स्कोर होने से पहले हर बदलाव जाँचा जाता है, और वापस भी लिया जा सकता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.71,
+      "end": 29.21,
+      "text": "CRM managers, जो model का बदलाव लागू करते हैं या वापस लेते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.87,
+      "end": 48.98,
+      "text": "Editor के नीचे एक change note लिखिए। Save draft आपके बदलाव रखता है, किसी स्कोर को छुए बिना। Publish पहले पूछता है: हर venue लीड नए version से background में दोबारा स्कोर होती है, और पुराना archive हो जाता है। हम cancel करते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 49.64,
+      "end": 65.51,
+      "text": "Version history हर version दिखाता है: status, किसने publish किया, कब, और change note। Restore as draft किसी पुराने version को draft के रूप में वापस लाता है, अभी के draft की जगह; यह भी पहले पूछता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 66.17,
+      "end": 78.1,
+      "text": "Settings change log हर saved draft, published version और discarded draft दर्ज करता है। ऊपर Discard draft पूछकर draft हटा देता है; published version चलता रहता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 80.17,
+      "end": 101.13,
+      "text": "MCP में पूछिए: venue का minimum score 65 करके draft सहेजो, फिर बताओ publish करने से क्या होगा। crm_save_crm_lead_quality_draft उसे सहेजता है, और crm_publish_crm_lead_quality_config आपकी पुष्टि के बाद ही publish करता है। Discard और restore के अपने tools हैं।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 102.81,
+      "end": 108.17,
+      "text": "अगले वीडियो में Lead Research और उसकी review queue। धन्यवाद।"
+    }
+  ]
+}

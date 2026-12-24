@@ -1,0 +1,22 @@
+Reel Studio: the reels list and a new reel
+MKT-057 · EN
+
+[0:05] What it is
+Reel Studio is where you make short vertical videos inside the portal: pick footage, tell the editor what to cut, and watch the reel change live.
+
+[0:15] Why it exists
+Why? Your footage, brand assets and posting all live in one place, so a reel goes from idea to post without another app.
+
+[0:25] Who uses it
+The content team works here.
+
+[0:28] What you can do
+The guide has three steps: start a reel and paste a Google Drive folder link if your footage is there; create with AI, add stock or your own files and cut on the timeline; then validate, export and post.
+The table lists every reel, newest edit first: the cover, the length, the last network check, such as Checks pass or Needs attention, and the posts and views it has earned.
+New reel asks for a name and, optionally, a Google Drive folder link. The pencil opens a reel in the studio, and the bin deletes it after asking you first.
+
+[1:07] Do it with MCP
+With MCP, say: create a reel project named Diwali Teaser. marketing_create_reel_project makes it; marketing_reel_projects lists your reels, and deleting one asks you to confirm.
+
+[1:22] Outro
+Next, Reel Studio Chat: describe the reel to the AI editor. Thanks for watching.

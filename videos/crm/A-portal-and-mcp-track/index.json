@@ -471,6 +471,460 @@
    }
   },
   {
+   "id": "CRM-003",
+   "playlist": "A",
+   "order": 3,
+   "path": "A-portal-and-mcp-track/CRM-003",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Connect the CRM MCP connector in Claude or ChatGPT",
+    "hi": "Claude या ChatGPT में CRM MCP कनेक्टर जोड़ें"
+   },
+   "duration_seconds": {
+    "en": 150.9,
+    "hi": 156.43
+   },
+   "summary": {
+    "en": "Copy the CRM connector URL, add it in Claude or ChatGPT, approve read only or read and write, check Connections, and read the CRM tools by risk.",
+    "hi": "CRM कनेक्टर URL कॉपी करें, Claude या ChatGPT में जोड़ें, read only या read and write मंज़ूर करें, Connections देखें, और CRM tool को उनके risk से समझें।"
+   },
+   "tags": [
+    "CRM",
+    "MCP",
+    "connector",
+    "Claude",
+    "ChatGPT",
+    "MCP console",
+    "connections",
+    "tools",
+    "getting started"
+   ],
+   "mcp_tools": [
+    {
+     "name": "mcp_whoami",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_list_tools",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_search_tools",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_describe_tool",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 20.08,
+      "time": "0:20",
+      "title": "Why it exists"
+     },
+     {
+      "start": 34.03,
+      "time": "0:34",
+      "title": "Who uses it"
+     },
+     {
+      "start": 47.37,
+      "time": "0:47",
+      "title": "What you can do"
+     },
+     {
+      "start": 124.98,
+      "time": "2:04",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 140.93,
+      "time": "2:20",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.19,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 33.22,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 47.4,
+      "time": "0:47",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 130.9,
+      "time": "2:10",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 146.94,
+      "time": "2:26",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The CRM connector address",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Copy the CRM URL from the Connect page",
+      "start": 47.7,
+      "time": "0:47",
+      "seg": "s04"
+     },
+     {
+      "topic": "Add it in Claude or ChatGPT and approve",
+      "start": 60.4,
+      "time": "1:00",
+      "seg": "s05"
+     },
+     {
+      "topic": "Connections: read only or read and write",
+      "start": 83.2,
+      "time": "1:23",
+      "seg": "s06"
+     },
+     {
+      "topic": "Tools page: which CRM tools read, write or delete",
+      "start": 95.8,
+      "time": "1:35",
+      "seg": "s07"
+     },
+     {
+      "topic": "Open a tool to read its rules",
+      "start": 113.1,
+      "time": "1:53",
+      "seg": "s08"
+     },
+     {
+      "topic": "MCP: whoami, list, search and describe tools",
+      "start": 125.3,
+      "time": "2:05",
+      "seg": "s09"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "CRM कनेक्टर का पता",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Connect पेज से CRM URL कॉपी करना",
+      "start": 47.7,
+      "time": "0:47",
+      "seg": "s04"
+     },
+     {
+      "topic": "Claude या ChatGPT में जोड़ना और मंज़ूर करना",
+      "start": 60.9,
+      "time": "1:00",
+      "seg": "s05"
+     },
+     {
+      "topic": "Connections: read only या read and write",
+      "start": 85.5,
+      "time": "1:25",
+      "seg": "s06"
+     },
+     {
+      "topic": "Tools पेज: कौन से CRM tool पढ़ते, लिखते या मिटाते हैं",
+      "start": 98.4,
+      "time": "1:38",
+      "seg": "s07"
+     },
+     {
+      "topic": "किसी tool को खोलकर उसके नियम पढ़ना",
+      "start": 116.1,
+      "time": "1:56",
+      "seg": "s08"
+     },
+     {
+      "topic": "MCP: whoami, list, search और describe tools",
+      "start": 131.2,
+      "time": "2:11",
+      "seg": "s09"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-004",
+   "playlist": "A",
+   "order": 4,
+   "path": "A-portal-and-mcp-track/CRM-004",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "CRM MCP safety: permissions, reason, confirmation and limits",
+    "hi": "CRM MCP सुरक्षा: परमिशन, कारण, कन्फर्मेशन और लिमिट"
+   },
+   "duration_seconds": {
+    "en": 201.5,
+    "hi": 208.5
+   },
+   "summary": {
+    "en": "mcp_reason, mcp_confirm and mcp_guard on every tool; refused calls in Activity (Invalid, Denied, Blocked) with the exact reason; the write kill switch and injection guard in Settings.",
+    "hi": "हर tool पर mcp_reason, mcp_confirm और mcp_guard; Activity में रोके गए कॉल (Invalid, Denied, Blocked) और उनका सही कारण; Settings में write kill switch और injection guard।"
+   },
+   "tags": [
+    "CRM",
+    "MCP",
+    "safety",
+    "permissions",
+    "mcp_reason",
+    "mcp_confirm",
+    "injection guard",
+    "activity log",
+    "MCP console"
+   ],
+   "mcp_tools": [
+    {
+     "name": "mcp_my_usage",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_describe_tool",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.95,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.74,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 39.75,
+      "time": "0:39",
+      "title": "What you can do"
+     },
+     {
+      "start": 169.81,
+      "time": "2:49",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 191.88,
+      "time": "3:11",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.49,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.1,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 42.36,
+      "time": "0:42",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 175.16,
+      "time": "2:55",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 198.63,
+      "time": "3:18",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The checks every CRM tool call passes",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "A tool's rules: mcp_reason, mcp_confirm, mcp_guard",
+      "start": 40.1,
+      "time": "0:40",
+      "seg": "s04"
+     },
+     {
+      "topic": "Activity: deletes carry your yes and a reason",
+      "start": 57.4,
+      "time": "0:57",
+      "seg": "s05"
+     },
+     {
+      "topic": "Refused calls: Invalid, Denied, Blocked",
+      "start": 71.7,
+      "time": "1:11",
+      "seg": "s06"
+     },
+     {
+      "topic": "Why a call was refused: nothing saved, ask the user",
+      "start": 100.3,
+      "time": "1:40",
+      "seg": "s07"
+     },
+     {
+      "topic": "Settings: write kill switch and injection guard (managers)",
+      "start": 148.8,
+      "time": "2:28",
+      "seg": "s08"
+     },
+     {
+      "topic": "MCP: your own usage and a tool's rules",
+      "start": 170.1,
+      "time": "2:50",
+      "seg": "s09"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "हर CRM tool call की जाँचें",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "tool के नियम: mcp_reason, mcp_confirm, mcp_guard",
+      "start": 42.7,
+      "time": "0:42",
+      "seg": "s04"
+     },
+     {
+      "topic": "Activity: delete के साथ आपकी हाँ और कारण",
+      "start": 61.4,
+      "time": "1:01",
+      "seg": "s05"
+     },
+     {
+      "topic": "रोके गए कॉल: Invalid, Denied, Blocked",
+      "start": 76.1,
+      "time": "1:16",
+      "seg": "s06"
+     },
+     {
+      "topic": "कॉल क्यों रुका: कुछ सेव नहीं, यूज़र से पूछिए",
+      "start": 104.9,
+      "time": "1:44",
+      "seg": "s07"
+     },
+     {
+      "topic": "Settings: write kill switch और injection guard (मैनेजर)",
+      "start": 153.8,
+      "time": "2:33",
+      "seg": "s08"
+     },
+     {
+      "topic": "MCP: आपका अपना इस्तेमाल और tool के नियम",
+      "start": 175.5,
+      "time": "2:55",
+      "seg": "s09"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
    "id": "CRM-005",
    "playlist": "A",
    "order": 5,
@@ -1209,6 +1663,286 @@
    "title": "CRM शेल टूल: सर्च, ऐप्स ड्रॉअर, थीम, स्टाफ चैट और अकाउंट मेन्यू",
    "start": 98.1,
    "time": "1:38",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "The CRM connector address",
+   "language": "en",
+   "video": "CRM-003",
+   "title": "Connect the CRM MCP connector in Claude or ChatGPT",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Copy the CRM URL from the Connect page",
+   "language": "en",
+   "video": "CRM-003",
+   "title": "Connect the CRM MCP connector in Claude or ChatGPT",
+   "start": 47.7,
+   "time": "0:47",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Add it in Claude or ChatGPT and approve",
+   "language": "en",
+   "video": "CRM-003",
+   "title": "Connect the CRM MCP connector in Claude or ChatGPT",
+   "start": 60.4,
+   "time": "1:00",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Connections: read only or read and write",
+   "language": "en",
+   "video": "CRM-003",
+   "title": "Connect the CRM MCP connector in Claude or ChatGPT",
+   "start": 83.2,
+   "time": "1:23",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Tools page: which CRM tools read, write or delete",
+   "language": "en",
+   "video": "CRM-003",
+   "title": "Connect the CRM MCP connector in Claude or ChatGPT",
+   "start": 95.8,
+   "time": "1:35",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Open a tool to read its rules",
+   "language": "en",
+   "video": "CRM-003",
+   "title": "Connect the CRM MCP connector in Claude or ChatGPT",
+   "start": 113.1,
+   "time": "1:53",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: whoami, list, search and describe tools",
+   "language": "en",
+   "video": "CRM-003",
+   "title": "Connect the CRM MCP connector in Claude or ChatGPT",
+   "start": 125.3,
+   "time": "2:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "CRM कनेक्टर का पता",
+   "language": "hi",
+   "video": "CRM-003",
+   "title": "Claude या ChatGPT में CRM MCP कनेक्टर जोड़ें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Connect पेज से CRM URL कॉपी करना",
+   "language": "hi",
+   "video": "CRM-003",
+   "title": "Claude या ChatGPT में CRM MCP कनेक्टर जोड़ें",
+   "start": 47.7,
+   "time": "0:47",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Claude या ChatGPT में जोड़ना और मंज़ूर करना",
+   "language": "hi",
+   "video": "CRM-003",
+   "title": "Claude या ChatGPT में CRM MCP कनेक्टर जोड़ें",
+   "start": 60.9,
+   "time": "1:00",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Connections: read only या read and write",
+   "language": "hi",
+   "video": "CRM-003",
+   "title": "Claude या ChatGPT में CRM MCP कनेक्टर जोड़ें",
+   "start": 85.5,
+   "time": "1:25",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Tools पेज: कौन से CRM tool पढ़ते, लिखते या मिटाते हैं",
+   "language": "hi",
+   "video": "CRM-003",
+   "title": "Claude या ChatGPT में CRM MCP कनेक्टर जोड़ें",
+   "start": 98.4,
+   "time": "1:38",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "किसी tool को खोलकर उसके नियम पढ़ना",
+   "language": "hi",
+   "video": "CRM-003",
+   "title": "Claude या ChatGPT में CRM MCP कनेक्टर जोड़ें",
+   "start": 116.1,
+   "time": "1:56",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: whoami, list, search और describe tools",
+   "language": "hi",
+   "video": "CRM-003",
+   "title": "Claude या ChatGPT में CRM MCP कनेक्टर जोड़ें",
+   "start": 131.2,
+   "time": "2:11",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "The checks every CRM tool call passes",
+   "language": "en",
+   "video": "CRM-004",
+   "title": "CRM MCP safety: permissions, reason, confirmation and limits",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "A tool's rules: mcp_reason, mcp_confirm, mcp_guard",
+   "language": "en",
+   "video": "CRM-004",
+   "title": "CRM MCP safety: permissions, reason, confirmation and limits",
+   "start": 40.1,
+   "time": "0:40",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Activity: deletes carry your yes and a reason",
+   "language": "en",
+   "video": "CRM-004",
+   "title": "CRM MCP safety: permissions, reason, confirmation and limits",
+   "start": 57.4,
+   "time": "0:57",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Refused calls: Invalid, Denied, Blocked",
+   "language": "en",
+   "video": "CRM-004",
+   "title": "CRM MCP safety: permissions, reason, confirmation and limits",
+   "start": 71.7,
+   "time": "1:11",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Why a call was refused: nothing saved, ask the user",
+   "language": "en",
+   "video": "CRM-004",
+   "title": "CRM MCP safety: permissions, reason, confirmation and limits",
+   "start": 100.3,
+   "time": "1:40",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Settings: write kill switch and injection guard (managers)",
+   "language": "en",
+   "video": "CRM-004",
+   "title": "CRM MCP safety: permissions, reason, confirmation and limits",
+   "start": 148.8,
+   "time": "2:28",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: your own usage and a tool's rules",
+   "language": "en",
+   "video": "CRM-004",
+   "title": "CRM MCP safety: permissions, reason, confirmation and limits",
+   "start": 170.1,
+   "time": "2:50",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "हर CRM tool call की जाँचें",
+   "language": "hi",
+   "video": "CRM-004",
+   "title": "CRM MCP सुरक्षा: परमिशन, कारण, कन्फर्मेशन और लिमिट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "tool के नियम: mcp_reason, mcp_confirm, mcp_guard",
+   "language": "hi",
+   "video": "CRM-004",
+   "title": "CRM MCP सुरक्षा: परमिशन, कारण, कन्फर्मेशन और लिमिट",
+   "start": 42.7,
+   "time": "0:42",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Activity: delete के साथ आपकी हाँ और कारण",
+   "language": "hi",
+   "video": "CRM-004",
+   "title": "CRM MCP सुरक्षा: परमिशन, कारण, कन्फर्मेशन और लिमिट",
+   "start": 61.4,
+   "time": "1:01",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "रोके गए कॉल: Invalid, Denied, Blocked",
+   "language": "hi",
+   "video": "CRM-004",
+   "title": "CRM MCP सुरक्षा: परमिशन, कारण, कन्फर्मेशन और लिमिट",
+   "start": 76.1,
+   "time": "1:16",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "कॉल क्यों रुका: कुछ सेव नहीं, यूज़र से पूछिए",
+   "language": "hi",
+   "video": "CRM-004",
+   "title": "CRM MCP सुरक्षा: परमिशन, कारण, कन्फर्मेशन और लिमिट",
+   "start": 104.9,
+   "time": "1:44",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Settings: write kill switch और injection guard (मैनेजर)",
+   "language": "hi",
+   "video": "CRM-004",
+   "title": "CRM MCP सुरक्षा: परमिशन, कारण, कन्फर्मेशन और लिमिट",
+   "start": 153.8,
+   "time": "2:33",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: आपका अपना इस्तेमाल और tool के नियम",
+   "language": "hi",
+   "video": "CRM-004",
+   "title": "CRM MCP सुरक्षा: परमिशन, कारण, कन्फर्मेशन और लिमिट",
+   "start": 175.5,
+   "time": "2:55",
    "playlist": "A",
    "playlist_name": "Portal and MCP track"
   },

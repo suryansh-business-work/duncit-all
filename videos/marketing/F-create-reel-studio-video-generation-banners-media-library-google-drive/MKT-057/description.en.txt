@@ -1,0 +1,17 @@
+Reel Studio: the reels list and a new reel
+
+Create › Reel Studio: every reel, newest edit first, with its cover, length, last network check, posts and views; New reel with an optional Google Drive folder link; edit and delete; the three-step guide.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:25 Who uses it
+0:28 What you can do
+1:07 Do it with MCP
+1:22 Outro
+
+MCP tools: marketing_reel_projects (read-only), marketing_create_reel_project (writes), marketing_delete_reel_project (writes)
+Sample prompt: "Create a reel project named Diwali Teaser."
+
+#Duncit #Marketing #reelstudio #reels #newreel #video

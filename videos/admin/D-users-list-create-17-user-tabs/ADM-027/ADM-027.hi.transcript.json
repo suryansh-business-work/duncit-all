@@ -1,0 +1,56 @@
+{
+  "id": "ADM-027",
+  "lang": "hi",
+  "duration": 73.95,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 12.31,
+      "text": "Review rows के नीचे इस व्यक्ति के लिए हुए हर check का log है: vendor checks, और bank checks।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 12.97,
+      "end": 19.56,
+      "text": "क्यों? यह साबित करता है कि vendor ने क्या जवाब दिया, और हर फ़ैसला किसने लिया।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.22,
+      "end": 23.29,
+      "text": "Reviewers और auditors इसे इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.96,
+      "end": 36.43,
+      "text": "Vendor checks table बताती है कि हर check कब चला, कौन सा check था, document, vendor, outcome और mode। किसी एक outcome तक सीमित करने के लिए filters इस्तेमाल कीजिए।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 37.08,
+      "end": 51.33,
+      "text": "Bank checks table वह एक रुपये का छोटा test payment दिखाती है जो account की पुष्टि के लिए भेजा जाता है, उसके message या आख़िरी चार अंकों के साथ। Past reviews outcome और फ़ैसला करने वाले को दिखाते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 52,
+      "end": 67.68,
+      "text": "MCP से करें। किसी व्यक्ति के आख़िरी दस verification vendor checks उनके outcome के साथ माँगिए। असिस्टेंट users verification logs table चलाता है, जो सिर्फ़ पढ़ता है, इसी table वाली query के साथ।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 69.35,
+      "end": 71.45,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

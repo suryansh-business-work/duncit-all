@@ -1,0 +1,56 @@
+{
+  "id": "MKT-055",
+  "lang": "en",
+  "duration": 107.59,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.03,
+      "text": "DM Automation sets how the AI answers chats by itself, and what is kept tidy without anyone pressing a button."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.69,
+      "end": 31.49,
+      "text": "Why? Chats get answers around the clock, inside fixed limits. Some rules cannot be switched off: the AI knows only public pods, FAQs and your notes, and messages that try to change its rules are never answered."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 32.14,
+      "end": 35.81,
+      "text": "Managers edit it; everyone else can read it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 36.46,
+      "end": 58.5,
+      "text": "AI auto-reply allowed is the master switch: off stops the AI in every chat at once. Auto-reply in every chat turns it on everywhere, except chats someone switched off. Answer new chats covers chats that start from now on. Ask before sending makes each answer wait in Approvals."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 59.16,
+      "end": 76.11,
+      "text": "Wait before answering lets several messages in a row get one answer. Answers per chat in twenty-four hours hands the chat to a person past the cap, and answers per account caps every chat of one account together. We do not save here."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 76.77,
+      "end": 96.77,
+      "text": "With MCP, ask: show the DM automation switches and caps. The assistant reads marketing_social_dm_automation. marketing_update_social_dm_automation replaces every setting, so the assistant must read first, resend all of them, and ask you to confirm."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 98.44,
+      "end": 106.69,
+      "text": "Next, DM Automation 2: hours, voice and knowledge, hand-over, chat care. Thanks for watching."
+    }
+  ]
+}

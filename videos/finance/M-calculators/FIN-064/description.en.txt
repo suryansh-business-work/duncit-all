@@ -12,6 +12,6 @@ Chapters
 1:57 Outro
 
 MCP tools: finance_pod_calculators (read-only), finance_pod_calculator (read-only), finance_create_pod_calculator (writes), finance_delete_pod_calculator (writes), finance_email_pod_calculator (writes)
-Sample prompt: "Show my saved pod calculators and the total profit across them."
+Sample prompt: "Show my saved pod comparisons and the pricing of each pod."
 
 #Duncit #Finance #calculator #multiplepods #savedcomparisons #reports #MCP

@@ -1,0 +1,63 @@
+{
+  "id": "ADM-039",
+  "lang": "en",
+  "duration": 81.55,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 16.33,
+      "text": "The change logs show who changed which field of this account, and when. There is one tab for what the person changed, and one for what admins changed."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.99,
+      "end": 24.74,
+      "text": "Why? It is the audit trail for every edit. Entries are only added, never overwritten."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.39,
+      "end": 29.15,
+      "text": "Support, finance and security reviews use it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.81,
+      "end": 41.45,
+      "text": "Each row has the field name, the old data and the new data, the action, the dates, who updated it and from which source: Native app, mWeb, Admin Portal or System."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.1,
+      "end": 50.51,
+      "text": "Use the search box to look for a field, a value or the person who changed it. Each column also has a filter."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 51.17,
+      "end": 62.1,
+      "text": "The Admin Change Logs tab shows only changes made by an admin, from this portal or another console. This account has none yet, so it says so."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 62.76,
+      "end": 75.28,
+      "text": "Do it with MCP. Ask who changed a phone number and an email, with the old and new values. The assistant calls users user change logs table. It only reads."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 76.95,
+      "end": 78.53,
+      "text": "Thanks for watching."
+    }
+  ]
+}

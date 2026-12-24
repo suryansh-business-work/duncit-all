@@ -1,0 +1,63 @@
+{
+  "id": "CRM-061",
+  "lang": "hi",
+  "duration": 97.01,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.14,
+      "text": "उसी पेज पर नीचे, Top leads हर type की सबसे ज़्यादा स्कोर वाली लीड दिखाता है, शहर, स्कोर और qualification के साथ। हर नाम लीड खोलता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.79,
+      "end": 24.22,
+      "text": "आप डेटा वहाँ सुधारते हैं जहाँ सबसे ज़्यादा ज़रूरत है, हर जगह एक साथ नहीं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.88,
+      "end": 29.47,
+      "text": "Managers, जो तय करते हैं कि आगे डेटा कहाँ सुधारना है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.13,
+      "end": 46.63,
+      "text": "Cities सबसे ज़्यादा scored लीड वाली जगहें दिखाता है, average score और qualified rate के साथ। बड़ा शहर और कम rate, यानी सुधार की जगह। Conversion by classification दिखाता है कि हर band की कितनी लीड won हुईं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 47.29,
+      "end": 61.95,
+      "text": "Research vs manual, Lead Research से आई लीड की तुलना हाथ से डाली लीड से करता है: research वाली लीड का स्कोर ज़्यादा होता है और वे ज़्यादा qualify करती हैं। Research queue candidates को status से गिनता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 62.6,
+      "end": 76.75,
+      "text": "Evidence gaps हर lead type के लिए वे criteria दिखाता है जो सबसे ज़्यादा बिना verify रह गए, और कितनी CRM लीड duplicate check में fail हुईं। Verify करने का काम इस list के ऊपर से शुरू कीजिए।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 77.41,
+      "end": 89.63,
+      "text": "MCP में पूछिए: किन शहरों की lead quality सबसे कम है? crm_crm_lead_quality_analytics इस पेज के पीछे के शहर, origins और evidence gaps देता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 91.3,
+      "end": 96.11,
+      "text": "अगले वीडियो में Lead Quality Score settings। धन्यवाद।"
+    }
+  ]
+}

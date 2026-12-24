@@ -8,8 +8,8 @@ Super category, Category और Sub category की वह list जिसके 
 0:15 यह क्यों है
 0:21 कौन इस्तेमाल करता है
 0:25 आप क्या कर सकते हैं
-0:56 MCP से कैसे करें
-1:19 समापन
+1:01 MCP से कैसे करें
+1:24 समापन
 
 MCP tools: hosts_host_by_user (सिर्फ़ पढ़ना), hosts_admin_set_host_categories (बदलाव)
 सैंपल प्रॉम्प्ट: "Show which categories host Asha is approved for, then add Pottery."

@@ -1,0 +1,21 @@
+The followers table: message one, open chat, do-not-message
+MKT-052 · EN
+
+[0:05] What it is
+Under the cards is the list itself, one row per follower.
+
+[0:10] Why it exists
+Why? Whether someone can be messaged is decided in one place, by the network's rules and by our own do-not-message list.
+
+[0:19] Who uses it
+It is used for outreach to people who already wrote to us.
+
+[0:24] What you can do
+Pick a network with the chips, search a username or name, or switch on only who can be messaged now. The columns show the network, the account, whether they can be messaged, the status, where we know them from, and the dates.
+Each row has Message, Open chat and Open profile, and a do-not-message switch so automated and bulk messages skip that person for good. We do not message anyone here.
+
+[0:52] Do it with MCP
+With MCP, ask: list followers who can be messaged now. The assistant reads marketing_social_followers_table. marketing_send_social_follower_message asks you to confirm, marketing_record_social_follower_message records one sent elsewhere, and its bulk do-not-message tool takes up to two hundred at once.
+
+[1:15] Outro
+Next, Message several followers at once. Thanks for watching.

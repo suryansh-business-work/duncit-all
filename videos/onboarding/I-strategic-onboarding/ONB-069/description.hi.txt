@@ -1,0 +1,17 @@
+मैप और दूरी नापना
+
+Anchor के nearby workspace में map search circle और हर match का pin दिखाता है। Match panel सीधी रेखा, driving और walking दूरी दिखाता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:20 यह क्यों है
+0:29 किस काम आता है
+0:32 आप क्या कर सकते हैं
+1:14 MCP से कैसे करें
+1:31 समापन
+
+MCP tools: strategic_get_mapping_results (सिर्फ़ पढ़ना), strategic_calculate_distance (बदलाव)
+सैंपल प्रॉम्प्ट: "Measure the road distance from ANCHOR-DEMO-1 to its 5 nearest matches."
+
+#Duncit #Onboarding #StrategicOnboarding #map #distance #routes

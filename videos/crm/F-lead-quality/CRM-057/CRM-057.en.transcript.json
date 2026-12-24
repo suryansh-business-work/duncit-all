@@ -1,0 +1,63 @@
+{
+  "id": "CRM-057",
+  "lang": "en",
+  "duration": 89.82,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.81,
+      "text": "On the right of the Quality Score tab are three buttons that refresh the score, from light to heavy: Recalculate, Reverify and Deep verification."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.47,
+      "end": 22.75,
+      "text": "Evidence changes. A score must follow the latest proof, not last month's."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.41,
+      "end": 27.38,
+      "text": "Data owners refreshing an important lead before a pitch."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.04,
+      "end": 41.73,
+      "text": "Recalculate scores the lead again with the published model and the evidence already stored. It is quick and calls no outside service. The scored time updates; the score stays 83."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.39,
+      "end": 52.03,
+      "text": "Reverify does the same and also reruns the Instagram, Google Maps and website checks, so it can move items to Verified or Not met."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 52.69,
+      "end": 65,
+      "text": "Deep verification reads the lead's Instagram again with more posts and keeps what it shows as findings. It uses Instagram API quota, so use it for leads that matter."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 65.65,
+      "end": 81.49,
+      "text": "With MCP, ask: re-verify this lead and tell me the new score. calculate_lead_quality_score rescores one lead with the published model, and crm_recalculate_crm_lead_quality can also rerun the outside checks."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 83.16,
+      "end": 88.92,
+      "text": "Next, preview a score change before you save it. Thanks for watching."
+    }
+  ]
+}

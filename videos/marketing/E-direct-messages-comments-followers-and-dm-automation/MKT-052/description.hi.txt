@@ -1,0 +1,17 @@
+Followers table: एक को message, open chat, do-not-message
+
+Followers table: network filter, search, only who can be messaged now, reach, status, कहाँ से जाने गए और तारीखों के columns, और row actions Message, Open chat, Open profile और Do-not-message।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:09 यह क्यों है
+0:20 कौन इस्तेमाल करता है
+0:25 आप क्या कर सकते हैं
+0:56 MCP से कैसे करें
+1:21 समापन
+
+MCP tools: marketing_social_followers_table (सिर्फ़ पढ़ना), marketing_send_social_follower_message (बदलाव), marketing_record_social_follower_message (बदलाव), marketing_set_social_followers_do_not_message (बदलाव)
+सैंपल प्रॉम्प्ट: "List followers who can be messaged now."
+
+#Duncit #Marketing #followers #outreach #donotmessage #table

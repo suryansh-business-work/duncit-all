@@ -1,0 +1,22 @@
+Recalculate, Re-verify and Deep verify
+CRM-057 · EN
+
+[0:05] What it is
+On the right of the Quality Score tab are three buttons that refresh the score, from light to heavy: Recalculate, Reverify and Deep verification.
+
+[0:16] Why it exists
+Evidence changes. A score must follow the latest proof, not last month's.
+
+[0:23] Who uses it
+Data owners refreshing an important lead before a pitch.
+
+[0:27] What you can do
+Recalculate scores the lead again with the published model and the evidence already stored. It is quick and calls no outside service. The scored time updates; the score stays 83.
+Reverify does the same and also reruns the Instagram, Google Maps and website checks, so it can move items to Verified or Not met.
+Deep verification reads the lead's Instagram again with more posts and keeps what it shows as findings. It uses Instagram API quota, so use it for leads that matter.
+
+[1:05] Do it with MCP
+With MCP, ask: re-verify this lead and tell me the new score. calculate_lead_quality_score rescores one lead with the published model, and crm_recalculate_crm_lead_quality can also rerun the outside checks.
+
+[1:22] Outro
+Next, preview a score change before you save it. Thanks for watching.

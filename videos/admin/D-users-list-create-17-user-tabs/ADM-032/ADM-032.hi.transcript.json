@@ -1,0 +1,63 @@
+{
+  "id": "ADM-032",
+  "lang": "hi",
+  "duration": 99.4,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.55,
+      "text": "Account Health 0 से 100 का score है, red, yellow या green band के साथ। Ring में यह व्यक्ति 100 पर है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.2,
+      "end": 22.21,
+      "text": "क्यों? यह अच्छे व्यवहार को reward करता है और बार-बार होने वाली problems को सीमित करता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.87,
+      "end": 25.99,
+      "text": "Support और trust staff इसे इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.64,
+      "end": 39.33,
+      "text": "Ring के नीचे की line में लिखा है: base 100, admin adjustment, और final score। नीचे की history में हर पुराना adjustment दिखता है। यहाँ अभी कोई नहीं है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 39.98,
+      "end": 58.44,
+      "text": "Score बदलने के लिए Adjust दबाइए। Decrease या Increase चुनिए, size लिखिए, और एक remark लिखिए। व्यक्ति अपना meter दबाने पर remark देखता है, इसलिए उसे neutral रखिए। हम यहीं रुककर cancel करते हैं, इसलिए कुछ सेव नहीं होता।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 59.1,
+      "end": 68.65,
+      "text": "असली save के बाद adjustment history में दिखता है। आप वहीं उसे edit या delete कर सकते हैं, और delete करने पर confirm पूछा जाता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 69.31,
+      "end": 93.13,
+      "text": "MCP से करें। कहिए कि किसी व्यक्ति की account health दस घटाओ, remark के साथ, और पहले preview दिखाओ। असिस्टेंट users user account health पढ़ता है, projected score दिखाता है, और आपकी हाँ का इंतज़ार करता है। उसके बाद ही users adjust health चलता है। Edit और delete adjustment भी इसी तरह चलते हैं।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 94.8,
+      "end": 96.9,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

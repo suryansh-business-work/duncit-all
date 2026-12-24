@@ -1,0 +1,165 @@
+{
+  "id": "MKT-056",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "डायरेक्ट मैसेज, कमेंट, फॉलोअर और DM ऑटोमेशन"
+  },
+  "order": 18,
+  "language": "hi",
+  "summary": "DM Automation, भाग 2: AI कब जवाब देता है, tone, chat history या आपके prompt पर आधारित, भाषा, AI और क्या कह सकता है (सिर्फ़ public facts), AI होने की पहली line, hand-over words और message, एक follow-up और chat care।",
+  "covers": [
+    {
+      "topic": "AI का स्वभाव और सीमाएँ",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: brand के मुताबिक, सिर्फ़ public facts",
+      "start": 16.7,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: managers",
+      "start": 24.7,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "Hours, tone, basis, भाषा, knowledge",
+      "start": 27.4,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "Hand-over, follow-up और chat care",
+      "start": 52.7,
+      "time": "0:52",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: वही दो tools",
+      "start": 75.5,
+      "time": "1:15",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 99.03,
+  "title": "DM Automation 2: hours, voice, hand-over और chat care",
+  "description": "DM Automation, भाग 2: AI कब जवाब देता है, tone, chat history या आपके prompt पर आधारित, भाषा, AI और क्या कह सकता है (सिर्फ़ public facts), AI होने की पहली line, hand-over words और message, एक follow-up और chat care।",
+  "labels": [
+    "Marketing",
+    "DM automation",
+    "tone",
+    "hand-over",
+    "chat care"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.4,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 24.43,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 27.08,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 75.2,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 91.97,
+      "time": "1:31",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_dm_automation",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_update_social_dm_automation",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show current tone and hand-over keywords.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-056.hi.1080p.mp4",
+    "MKT-056.hi.720p.mp4",
+    "MKT-056.hi.480p.mp4",
+    "MKT-056.hi.360p.mp4",
+    "MKT-056.hi.srt",
+    "MKT-056.hi.vtt",
+    "MKT-056.hi.transcript.txt",
+    "MKT-056.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-056.hi.1080p.mp4",
+      "bytes": 21744223
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-056.hi.720p.mp4",
+      "bytes": 9090210
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-056.hi.480p.mp4",
+      "bytes": 4758786
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-056.hi.360p.mp4",
+      "bytes": 2911154
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T03:18:56.165Z",
+  "playlist_dir": "E-direct-messages-comments-followers-and-dm-automation"
+}

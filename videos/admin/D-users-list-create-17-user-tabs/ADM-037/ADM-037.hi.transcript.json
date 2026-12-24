@@ -1,0 +1,63 @@
+{
+  "id": "ADM-037",
+  "lang": "hi",
+  "duration": 102.67,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.38,
+      "text": "Payment & Refund Logs tab एक व्यक्ति का आया पैसा, लौटा पैसा और Duncit Coins दिखाता है। यह सिर्फ़ दिखाता है; यहाँ से पैसा नहीं हिलता।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.03,
+      "end": 23.13,
+      "text": "क्यों? Support Finance console खोले बिना payment का सवाल सुलझा सकता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.79,
+      "end": 27.13,
+      "text": "Support और finance teams इसे इस्तेमाल करती हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.8,
+      "end": 47.07,
+      "text": "ऊपर चार tiles हैं। Net business मतलब paid में से refunded घटाकर। Total paid हर captured payment गिनता है, failed payments की संख्या के साथ। Refunded बताता है कितने refunds हुए। Coin balance बताता है इस व्यक्ति के पास कितने coins हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 47.73,
+      "end": 63.58,
+      "text": "Payments table हर payment दिखाती है: उसका Razorpay order, Duncit reference, किसलिए था, amount, status और इस्तेमाल हुए coins। उसके नीचे Refunds table हर refund को वजह और करने वाले के नाम के साथ दिखाती है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 64.24,
+      "end": 75.17,
+      "text": "सबसे नीचे Duncit Coin ledger है: हर credit या debit, उसके बाद का balance, source और एक note। इसे पढ़ने के लिए coins की permission चाहिए।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 75.84,
+      "end": 96.41,
+      "text": "MCP से करें। पूछिए कि किसी व्यक्ति ने कितना दिया, कितना refund हुआ, और coin balance क्या है। असिस्टेंट finance user finance summary, finance payments table, finance user refunds table, और loyalty coin transactions table चलाता है। चारों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 98.07,
+      "end": 100.17,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

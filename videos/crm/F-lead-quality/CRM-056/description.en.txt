@@ -1,0 +1,17 @@
+Findings, history and potential score
+
+The rest of the Quality Score tab: the potential score if every pending item is verified, the Instagram findings from the last deep verification, and the history of every score change and evidence decision with its source link.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:21 Who uses it
+0:25 What you can do
+1:03 Do it with MCP
+1:19 Outro
+
+MCP tools: crm_crm_lead_quality_history (read-only), get_lead_verification_diagnostics (read-only)
+Sample prompt: "What is missing on this lead to reach 100?"
+
+#Duncit #CRM #leadquality #history #potentialscore #evidence #MCP

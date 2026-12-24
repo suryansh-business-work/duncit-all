@@ -1,0 +1,22 @@
+Activity tab: visit calendar and user journey
+ADM-034 · EN
+
+[0:05] What it is
+Below the time tiles is the App Visit Activity calendar. It shows a whole year of visits, one square per day, and the journey of any single day.
+
+[0:16] Why it exists
+Why? You can reproduce what a user did just before they wrote to support.
+
+[0:22] Who uses it
+Support and product teams use it.
+
+[0:26] What you can do
+Pick a year with the year box. A darker square means more activity that day. The number above the calendar counts all activities in that year.
+Click a day to open its journey: every page and action, in order, with filters for page and action and a chart of the steps. We only describe it here, because it shows a real person screens.
+At the bottom are Delete day and Delete year. They erase activity for good. We point at them and never press them.
+
+[1:01] Do it with MCP
+Do it with MCP. Ask what a person did in the app on one date, step by step. The assistant calls analytics user activity year, then analytics user clickstream. Deleting a day is a separate destructive tool, and it needs your yes.
+
+[1:20] Outro
+Thanks for watching.

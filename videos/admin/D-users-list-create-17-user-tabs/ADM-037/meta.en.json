@@ -1,0 +1,180 @@
+{
+  "id": "ADM-037",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (list, create, 17 user tabs)"
+  },
+  "order": 20,
+  "language": "en",
+  "summary": "Money in, money back and Duncit Coins for one person. You see the four summary tiles, the Payments and Refunds tables and the coin ledger. Nothing here can move money.",
+  "covers": [
+    {
+      "topic": "Money in, money back, coins",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: settle questions fast",
+      "start": 16.5,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 23.2,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "The four tiles",
+      "start": 26.5,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Payments and refunds",
+      "start": 45.3,
+      "time": "0:45",
+      "seg": "s05"
+    },
+    {
+      "topic": "The coin ledger",
+      "start": 61.4,
+      "time": "1:01",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: finance_user_finance_summary, finance_payments_table, finance_user_refunds_table, loyalty_coin_transactions_table",
+      "start": 72.6,
+      "time": "1:12",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 97.63,
+  "title": "Payment and refund logs with coin ledger",
+  "description": "Money in, money back and Duncit Coins for one person. You see the four summary tiles, the Payments and Refunds tables and the coin ledger. Nothing here can move money.",
+  "labels": [
+    "Admin",
+    "user details",
+    "payments",
+    "refunds",
+    "coins"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 16.17,
+      "time": "0:16",
+      "title": "Why it exists"
+    },
+    {
+      "start": 22.92,
+      "time": "0:22",
+      "title": "Who uses it"
+    },
+    {
+      "start": 26.18,
+      "time": "0:26",
+      "title": "What you can do"
+    },
+    {
+      "start": 72.26,
+      "time": "1:12",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 92.74,
+      "time": "1:32",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_user_finance_summary",
+      "mode": "R"
+    },
+    {
+      "name": "finance_payments_table",
+      "mode": "R"
+    },
+    {
+      "name": "finance_user_refunds_table",
+      "mode": "R"
+    },
+    {
+      "name": "loyalty_coin_transactions_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "What did Asha pay and get refunded in total, and what is her coin balance?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-037.en.1080p.mp4",
+    "ADM-037.en.720p.mp4",
+    "ADM-037.en.480p.mp4",
+    "ADM-037.en.360p.mp4",
+    "ADM-037.en.srt",
+    "ADM-037.en.vtt",
+    "ADM-037.en.transcript.txt",
+    "ADM-037.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-037.en.1080p.mp4",
+      "bytes": 15077291
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-037.en.720p.mp4",
+      "bytes": 7032596
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-037.en.480p.mp4",
+      "bytes": 3651647
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-037.en.360p.mp4",
+      "bytes": 2277867
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T02:44:31.735Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "Read only, on the owner own account, so the payment and order ids on screen belong to test bookings. The tab has no refund or payout button. Refunds are made in the Finance console, never from here."
+}

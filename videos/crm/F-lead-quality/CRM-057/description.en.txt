@@ -1,0 +1,17 @@
+Recalculate, Re-verify and Deep verify
+
+Three ways to refresh a lead's score: Recalculate rescores from the stored evidence, Reverify also reruns the Instagram, Google Maps and website checks, and Deep verification reads the Instagram profile again with more posts.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:23 Who uses it
+0:27 What you can do
+1:05 Do it with MCP
+1:22 Outro
+
+MCP tools: calculate_lead_quality_score (writes), crm_recalculate_crm_lead_quality (writes)
+Sample prompt: "Re-verify this lead and tell me the new score."
+
+#Duncit #CRM #leadquality #recalculate #reverify #deepverification #MCP

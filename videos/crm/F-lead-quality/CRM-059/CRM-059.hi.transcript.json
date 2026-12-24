@@ -1,0 +1,63 @@
+{
+  "id": "CRM-059",
+  "lang": "hi",
+  "duration": 113.07,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 14.28,
+      "text": "कुछ items अपने-आप नहीं जाँचे जा सकते, जैसे capacity। उन्हें कोई व्यक्ति Record evidence से verify करता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.58,
+      "end": 21.97,
+      "text": "स्कोर उतना ही अच्छा है जितना उसका सबूत, और हर सबूत का एक public source होता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.63,
+      "end": 27.72,
+      "text": "डेटा owner, जो कॉल या visit के बाद किसी criterion को साबित करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.37,
+      "end": 36.4,
+      "text": "Item पर Record evidence दबाइए। Dialog item और उसके points बताता है: Capacity, 8 points।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 37.06,
+      "end": 51.49,
+      "text": "फ़ैसला चुनिए। Verified से points मिलते हैं और सबूत ज़रूरी है। Not met दर्ज करता है कि यह fail हुआ, कारण के साथ। Clear decision पुराने फ़ैसले को फिर pending कर देता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 68.39,
+      "end": 83.64,
+      "text": "लिखिए कि क्या साबित करता है, वह public page जोड़िए जो इसे दिखाता है, और टीम के लिए एक note। Save उसे सहेजता है और लीड को दोबारा स्कोर करता है। यह नमूना है, इसलिए हम cancel करते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 88.47,
+      "end": 106.11,
+      "text": "MCP में पूछिए: दर्ज करो कि इस venue में 120 लोग बैठ सकते हैं, link के साथ। verify_lead_evidence और crm_record_crm_lead_evidence फ़ैसला सहेजते हैं और दोबारा स्कोर करते हैं। MCP में source link ज़रूरी है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 107.79,
+      "end": 112.17,
+      "text": "अगले वीडियो में Quality Analytics। धन्यवाद।"
+    }
+  ]
+}

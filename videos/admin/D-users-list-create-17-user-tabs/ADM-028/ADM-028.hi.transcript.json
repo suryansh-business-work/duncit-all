@@ -1,0 +1,56 @@
+{
+  "id": "ADM-028",
+  "lang": "hi",
+  "duration": 67.57,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.55,
+      "text": "Interests tab दिखाता है कि व्यक्ति को क्या पसंद है, और Badges tab दिखाता है कि उसने कौन से badges कमाए।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.2,
+      "end": 21.11,
+      "text": "क्यों? ये समझाते हैं कि app क्या सुझाता है, और व्यक्ति को कौन से rewards मिले।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.78,
+      "end": 24.84,
+      "text": "Support और engagement teams इन्हें देखती हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.49,
+      "end": 34.99,
+      "text": "Interests tab तीन levels पर chips दिखाता है: Super category, Category और Subcategory। एक व्यक्ति कई को follow कर सकता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 35.64,
+      "end": 45.88,
+      "text": "Badges tab व्यक्ति को मिले badges का grid दिखाता है। हर badge का एक नाम और एक image है, और खाली grid का मतलब है कि अभी कोई नहीं मिला।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 46.53,
+      "end": 61.29,
+      "text": "MCP से करें। पूछिए कि किसी व्यक्ति ने कौन से badges कब कमाए। असिस्टेंट व्यक्ति के लिए users user और badges के लिए engagement user badges चलाता है। दोनों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 62.97,
+      "end": 65.07,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

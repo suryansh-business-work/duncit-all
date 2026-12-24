@@ -210,8 +210,8 @@
     "hi": "Pod Profit Calculator: multiple pods, saved comparisons और reports"
    },
    "duration_seconds": {
-    "en": 123.93,
-    "hi": 131.03
+    "en": 124.37,
+    "hi": 133.3
    },
    "summary": {
     "en": "The Multiple pods tab compares several pods side by side and saves the comparison for the whole finance team. This video shows the saved comparisons table, opens one to see its pod cards, the grand total and the charts, and explains the report actions: Download PDF, Email report, Save and Delete. Nothing was saved, emailed or deleted.",
@@ -255,32 +255,32 @@
       "title": "Intro"
      },
      {
-      "start": 5.51,
+      "start": 5.5,
       "time": "0:05",
       "title": "What it is"
      },
      {
-      "start": 19.03,
+      "start": 19.02,
       "time": "0:19",
       "title": "Why it exists"
      },
      {
-      "start": 28.75,
+      "start": 28.73,
       "time": "0:28",
       "title": "Who uses it"
      },
      {
-      "start": 31.92,
+      "start": 31.9,
       "time": "0:31",
       "title": "What you can do"
      },
      {
-      "start": 91.44,
+      "start": 91.41,
       "time": "1:31",
       "title": "Do it with MCP"
      },
      {
-      "start": 117.47,
+      "start": 117.88,
       "time": "1:57",
       "title": "Outro"
      }
@@ -307,18 +307,18 @@
       "title": "कौन इस्तेमाल करता है"
      },
      {
-      "start": 34.68,
+      "start": 34.69,
       "time": "0:34",
       "title": "आप क्या कर सकते हैं"
      },
      {
-      "start": 96.91,
+      "start": 96.92,
       "time": "1:36",
       "title": "MCP से कैसे करें"
      },
      {
-      "start": 124.65,
-      "time": "2:04",
+      "start": 126.9,
+      "time": "2:06",
       "title": "समापन"
      }
     ]

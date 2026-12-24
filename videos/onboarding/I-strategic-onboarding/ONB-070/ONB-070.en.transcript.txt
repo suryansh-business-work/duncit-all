@@ -1,0 +1,21 @@
+Matches table and shortlists
+ONB-070 · EN
+
+[0:05] What it is
+The matches table lists the nearby records with their type, distance, CRM status, who is working on them, contact, category and two scores. Tick rows to measure routes or to save them as a shortlist.
+
+[0:25] Why it exists
+Staff keep the best candidates for follow up in one place.
+
+[0:30] What it is used for
+Onboarding managers.
+
+[0:32] What you can do
+Each row shows the live CRM status and whether somebody is already working on that lead. The two scores are fixed rule points, never an AI guess, and every score can be explained from the match panel.
+Tick rows, and two buttons appear: Measure routes and Shortlist. Shortlist saves the ticked partners as one list, up to two hundred. The Shortlists drawer lists the saved ones. I tick two rows, point at Shortlist, and save nothing.
+
+[1:18] Do it with MCP
+The assistant reads the matches and their rule scores, then saves the top three with strategic save shortlist, with a saved reason. It never adds a lead.
+
+[1:30] Outro
+Thanks for watching.

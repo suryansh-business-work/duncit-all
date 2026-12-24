@@ -1,0 +1,63 @@
+{
+  "id": "ADM-035",
+  "lang": "en",
+  "duration": 99.73,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 11.9,
+      "text": "The Call and Email Logs tab is the history of every call and email staff had with this person."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 12.56,
+      "end": 18.79,
+      "text": "Why? Nobody should call the same member twice without knowing what was said before."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.45,
+      "end": 22.08,
+      "text": "Support and onboarding teams use it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 22.73,
+      "end": 33.66,
+      "text": "The table shows type, target, status, notes and when. Each column has a filter. This person has no logs yet, so it says so."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 34.32,
+      "end": 56.65,
+      "text": "The Call button at the top opens the Call dialog. Pick a status, add the duration in seconds, a recording link and notes. Open Dialer starts the call on your phone. Start Recorded Call places a real call, so we only point at it. Save Log keeps the entry. We cancel here."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 57.3,
+      "end": 71.72,
+      "text": "The Email button opens the Email dialog in the same way: subject, status and notes. Open Email opens your mail app, and Save Log records that the email was sent. We cancel here too."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 72.38,
+      "end": 93.47,
+      "text": "Do it with MCP. Tell the assistant you called a person for four minutes and add a note. It reads the earlier logs with users user contact actions table, and saves yours with users record user contact action. users start recorded user call places a real call, so it always asks first."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 95.13,
+      "end": 96.71,
+      "text": "Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+Strategic network: filters, contacts, shortlists and export
+ADM-031 · EN
+
+[0:05] What it is
+This is the working side of the Strategic Network tab: filters, contacts, shortlists and export.
+
+[0:13] Why it exists
+Why? It turns research into a short list, and every contact read is written to an audit log.
+
+[0:21] Who uses it
+Onboarding staff use it.
+
+[0:23] What you can do
+Use the Hosts, Venues and Communities filters to narrow what the map and table show, and Fit all to bring every result back into view.
+The table has columns for contact, CRM status and proofs. Opening a contact opens a drawer, and that read is logged. You can save a shortlist, and Download exports a report as PDF or Excel.
+Two scores are never mixed. Quality score is how good the record is. Compatibility is how well two records suit each other. Score evidence shows the sources behind both, and what is not proven.
+
+[1:05] Do it with MCP
+Do it with MCP. Ask why two records got a compatibility score, and what is not proven. The assistant calls strategic get score evidence. To read a business contact it calls strategic get partner contact, and that read is audited. strategic export report gives you the file.
+
+[1:28] Outro
+Thanks for watching.

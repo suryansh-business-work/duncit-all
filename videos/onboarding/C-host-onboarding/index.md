@@ -1,12 +1,13 @@
 # ONBOARDING playlist C: Host onboarding
 
-3 of 13 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+4 of 13 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
 | ONB-009 | Host additional requests: list, search and statuses | होस्ट अतिरिक्त अनुरोध: सूची, खोज और स्टेटस | 1:31 | 1:33 | Host Requests is the list of hosts who ask for extra access or extra categories after they are already onboarded. Each row is one request, with its request number, the host, the category path and the status. |
 | ONB-010 | Acknowledge a host request | होस्ट अनुरोध को एकनॉलेज करें | 1:28 | 1:32 | Acknowledge is the first step on a host request. Staff confirm they have seen it and note who spoke to the host. |
 | ONB-011 | Approve or reject a host request | होस्ट अनुरोध को अप्रूव या रिजेक्ट करें | 1:32 | 1:36 | The decision on an acknowledged request: approve it, with optional notes shared with the host, or reject it with a reason. |
+| ONB-012 | Onboarded hosts table | ऑनबोर्डेड होस्ट्स टेबल | 1:21 | 1:22 | Onboarded Hosts is the master list of every host application and every host already onboarded. |
 
 ## What is covered where
 
@@ -30,6 +31,12 @@
 | Approve with notes | ONB-011 | 0:24 |
 | Reject needs a reason, delete confirms | ONB-011 | 0:43 |
 | MCP: hosts_approve_host_request, hosts_reject_host_request, hosts_delete_host_request | ONB-011 | 1:09 |
+| The Onboarded Hosts table | ONB-012 | 0:05 |
+| Why: one place for every host | ONB-012 | 0:13 |
+| Who uses it | ONB-012 | 0:19 |
+| The columns | ONB-012 | 0:23 |
+| Search, sort and the row menu | ONB-012 | 0:40 |
+| MCP: hosts_hosts_table, hosts_hosts | ONB-012 | 1:01 |
 
 ## Videos
 
@@ -140,4 +147,40 @@ Shown where (EN):
 - 0:24 Approve with notes
 - 0:43 Reject needs a reason, delete confirms
 - 1:09 MCP: hosts_approve_host_request, hosts_reject_host_request, hosts_delete_host_request
+
+### ONB-012: Onboarded hosts table
+
+Hindi title: ऑनबोर्डेड होस्ट्स टेबल
+
+Length: EN 1:21, HI 1:22. Tags: Onboarding, hosts, table, columns, search.
+
+Onboarded Hosts is the master list of every host application and every host already onboarded.
+
+MCP tools: hosts_hosts_table (R), hosts_hosts (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:12 Why it exists
+- 0:18 What it is used for
+- 0:23 What you can do
+- 1:01 Do it with MCP
+- 1:16 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:11 यह क्यों है
+- 0:18 किस काम आता है
+- 0:23 आप क्या कर सकते हैं
+- 1:01 MCP से कैसे करें
+- 1:17 समापन
+
+Shown where (EN):
+- 0:05 The Onboarded Hosts table
+- 0:13 Why: one place for every host
+- 0:19 Who uses it
+- 0:23 The columns
+- 0:40 Search, sort and the row menu
+- 1:01 MCP: hosts_hosts_table, hosts_hosts
 

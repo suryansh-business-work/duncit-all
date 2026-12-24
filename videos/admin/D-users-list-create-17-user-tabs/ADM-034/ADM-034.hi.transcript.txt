@@ -1,0 +1,22 @@
+Activity टैब: विज़िट कैलेंडर और यूज़र जर्नी
+ADM-034 · HI
+
+[0:05] यह क्या है
+Time tiles के नीचे App Visit Activity calendar है। उसमें पूरे साल के visits दिखते हैं, हर दिन का एक चौकोर, और किसी भी एक दिन की journey।
+
+[0:17] यह क्यों है
+क्यों? आप देख सकते हैं कि user ने support को लिखने से ठीक पहले क्या किया था।
+
+[0:24] कौन इस्तेमाल करता है
+Support और product teams इसे इस्तेमाल करती हैं।
+
+[0:28] आप क्या कर सकते हैं
+Year box से साल चुनिए। गहरा चौकोर मतलब उस दिन ज़्यादा activity। Calendar के ऊपर का number उस साल की सारी activities गिनता है।
+किसी दिन पर click करने से उसकी journey खुलती है: हर page और action, क्रम में, page और action के filters और steps के chart के साथ। हम इसे यहाँ सिर्फ़ बताते हैं, क्योंकि यह किसी असली व्यक्ति की screens दिखाता है।
+सबसे नीचे Delete day और Delete year हैं। ये activity हमेशा के लिए मिटा देते हैं। हम इन पर सिर्फ़ माउस रखते हैं, दबाते कभी नहीं।
+
+[1:07] MCP से कैसे करें
+MCP से करें। पूछिए कि किसी व्यक्ति ने एक तारीख़ को app में क्या किया, step by step। असिस्टेंट analytics user activity year चलाता है, फिर analytics user clickstream। किसी दिन को delete करना अलग destructive tool है, और उसके लिए आपकी हाँ चाहिए।
+
+[1:28] समापन
+देखने के लिए धन्यवाद।

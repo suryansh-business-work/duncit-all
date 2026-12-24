@@ -1,0 +1,17 @@
+Surveys टैब: ऑनबोर्डिंग और एक्सटर्नल सर्वे
+
+Venue और host onboarding surveys और duncit.com के surveys के read only जवाब। आप Surveys tab और उसकी External surveys table देखेंगे।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:12 यह क्यों है
+0:20 कौन इस्तेमाल करता है
+0:24 आप क्या कर सकते हैं
+0:51 MCP से कैसे करें
+1:10 समापन
+
+MCP tools: crm_user_survey_responses (सिर्फ़ पढ़ना), onboarding_user_external_survey_responses (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show Asha's host onboarding survey answers and any external survey responses."
+
+#Duncit #Admin #userdetails #surveys #onboarding #externalsurveys

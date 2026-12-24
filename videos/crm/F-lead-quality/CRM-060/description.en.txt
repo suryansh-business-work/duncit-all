@@ -1,0 +1,17 @@
+Quality Analytics (1/2): score, rate, distribution and trend
+
+Lead Quality Analytics: a card per lead type with the average score, qualified and not qualified counts, pending verification, failed gates and items to verify; type tabs; the score distribution and classifications charts with a table view; and the weekly trend.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:20 Who uses it
+0:25 What you can do
+1:13 Do it with MCP
+1:27 Outro
+
+MCP tools: crm_crm_lead_quality_analytics (read-only)
+Sample prompt: "Give the lead quality summary for venue leads."
+
+#Duncit #CRM #leadquality #analytics #charts #trend #MCP

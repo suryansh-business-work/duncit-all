@@ -1,0 +1,163 @@
+{
+  "id": "CRM-058",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "लीड क्वालिटी"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "सहेजने से पहले देखें कि दोबारा जाँच से क्या बदलेगा।",
+  "covers": [
+    {
+      "topic": "Preview changes",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "पहले और बाद",
+      "start": 26.1,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "बाहरी checks और draft model",
+      "start": 41.8,
+      "time": "0:41",
+      "seg": "s05"
+    },
+    {
+      "topic": "कुछ सहेजा नहीं जाता",
+      "start": 54.8,
+      "time": "0:54",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: जाँच का प्रीव्यू",
+      "start": 65.9,
+      "time": "1:05",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 90.47,
+  "title": "स्कोर बदलाव का प्रीव्यू",
+  "description": "Preview changes एक लीड की सूखी (dry) जाँच चलाता है और पहले और बाद का स्कोर, item दर item, दिखाता है, कुछ भी सहेजे बिना। Switches से बाहरी checks जोड़ सकते हैं या draft model से स्कोर कर सकते हैं।",
+  "labels": [
+    "CRM",
+    "lead quality",
+    "preview",
+    "dry run",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.65,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 20.64,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 25.78,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 65.6,
+      "time": "1:05",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 83.81,
+      "time": "1:23",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "preview_lead_quality_recalculation",
+      "mode": "R"
+    },
+    {
+      "name": "crm_preview_crm_lead_quality",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Preview the score of this lead if recalculated.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-058.hi.1080p.mp4",
+    "CRM-058.hi.720p.mp4",
+    "CRM-058.hi.480p.mp4",
+    "CRM-058.hi.360p.mp4",
+    "CRM-058.hi.srt",
+    "CRM-058.hi.vtt",
+    "CRM-058.hi.transcript.txt",
+    "CRM-058.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-058.hi.1080p.mp4",
+      "bytes": 13578898
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-058.hi.720p.mp4",
+      "bytes": 6171599
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-058.hi.480p.mp4",
+      "bytes": 3341663
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-058.hi.360p.mp4",
+      "bytes": 2140258
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "Preview is a read: nothing was saved."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T01:36:58.809Z",
+  "playlist_dir": "F-lead-quality"
+}

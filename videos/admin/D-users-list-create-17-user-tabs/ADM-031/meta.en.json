@@ -1,0 +1,176 @@
+{
+  "id": "ADM-031",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (list, create, 17 user tabs)"
+  },
+  "order": 14,
+  "language": "en",
+  "summary": "The working tools of the Strategic Network tab: the map filters, the table columns for contacts and proofs, shortlists and the report export, and the two scores that must never be mixed.",
+  "covers": [
+    {
+      "topic": "The working tools",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: research into a shortlist, audited",
+      "start": 13.6,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 21.5,
+      "time": "0:21",
+      "seg": "s03"
+    },
+    {
+      "topic": "Filters",
+      "start": 24.2,
+      "time": "0:24",
+      "seg": "s04"
+    },
+    {
+      "topic": "Contacts, shortlist and export",
+      "start": 33.6,
+      "time": "0:33",
+      "seg": "s05"
+    },
+    {
+      "topic": "Quality and compatibility",
+      "start": 49.9,
+      "time": "0:49",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: strategic_get_partner_contact, strategic_get_score_evidence, strategic_export_report",
+      "start": 66,
+      "time": "1:05",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 93.37,
+  "title": "Strategic network: filters, contacts, shortlists and export",
+  "description": "The working tools of the Strategic Network tab: the map filters, the table columns for contacts and proofs, shortlists and the report export, and the two scores that must never be mixed.",
+  "labels": [
+    "Admin",
+    "user details",
+    "strategic network",
+    "shortlist",
+    "export"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.34,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 21.21,
+      "time": "0:21",
+      "title": "Who uses it"
+    },
+    {
+      "start": 23.88,
+      "time": "0:23",
+      "title": "What you can do"
+    },
+    {
+      "start": 65.68,
+      "time": "1:05",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 88.46,
+      "time": "1:28",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "strategic_get_partner_contact",
+      "mode": "R"
+    },
+    {
+      "name": "strategic_get_score_evidence",
+      "mode": "R"
+    },
+    {
+      "name": "strategic_export_report",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Why did these two records get this compatibility score, and what is not proven?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-031.en.1080p.mp4",
+    "ADM-031.en.720p.mp4",
+    "ADM-031.en.480p.mp4",
+    "ADM-031.en.360p.mp4",
+    "ADM-031.en.srt",
+    "ADM-031.en.vtt",
+    "ADM-031.en.transcript.txt",
+    "ADM-031.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-031.en.1080p.mp4",
+      "bytes": 11634593
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-031.en.720p.mp4",
+      "bytes": 5601771
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-031.en.480p.mp4",
+      "bytes": 3076329
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-031.en.360p.mp4",
+      "bytes": 2001833
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T02:00:16.378Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "Read only. The owner account has no completed research, so the contacts drawer, the shortlist and the export are explained and the matching table columns are shown, but nothing is opened or exported. Opening a business contact is written to the audit log."
+}

@@ -1,0 +1,21 @@
+One comment: assign, AI draft, reply, mark done or delete
+MKT-049 · EN
+
+[0:05] What it is
+Opening a row of the queue works that one comment: who owns it, the answer, and how it is closed.
+
+[0:12] Why it exists
+Why? A comment reply is public, so it should be right, on brand and recorded.
+
+[0:19] Who uses it
+Editors reply. Only managers and city admins can delete.
+
+[0:25] What you can do
+In the drawer, assign an owner. Suggest reply asks the AI for a draft, which you edit in the reply form, then send it on the network. Here we ask for a draft and do not send it. Every reply is recorded on Activity.
+Mark it Done or Spam when no reply is needed. Delete removes the comment on the network itself. That cannot be undone, though our own copy stays in the portal.
+
+[0:57] Do it with MCP
+With MCP, ask: draft replies to the three oldest open comments, and send none. The assistant drafts with marketing_suggest_social_reply. marketing_assign_social_comment and marketing_set_social_comment_status change the queue, and marketing_reply_to_social_comment and marketing_delete_social_comment each ask you to confirm.
+
+[1:22] Outro
+Next, Comment automation settings. Thanks for watching.

@@ -1,0 +1,22 @@
+Findings, history and potential score
+CRM-056 · EN
+
+[0:05] What it is
+Under the score, one line tells you how high this lead could go: up to 100 if every pending item is verified. That is its potential score.
+
+[0:16] Why it exists
+You know exactly what to check next to raise a score.
+
+[0:21] Who uses it
+Data owners improving weak or half-checked leads.
+
+[0:25] What you can do
+In the table, Pending rows are the gap. Here Capacity and Independent Verification earned nothing yet, so 13 points are still open.
+Instagram findings show what the last deep verification read. A finding never changes the score by itself; you record evidence from it where it fits. This lead has none yet.
+History lists every change, newest first: the score going from 2 to 83, and each item moving from Pending to Verified with its evidence, its public source link and who recorded it.
+
+[1:03] Do it with MCP
+With MCP, ask: what is missing on this lead to reach 100? crm_crm_lead_quality_history reads the same history, and get_lead_verification_diagnostics tells you why automatic checks could not finish.
+
+[1:19] Outro
+Next, Recalculate, Reverify and Deep verification. Thanks for watching.

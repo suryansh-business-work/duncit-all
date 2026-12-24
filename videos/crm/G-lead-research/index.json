@@ -1,0 +1,535 @@
+{
+ "portal": "crm",
+ "playlist": {
+  "letter": "G",
+  "name": "Lead Research"
+ },
+ "videos": [
+  {
+   "id": "CRM-064",
+   "playlist": "G",
+   "order": 1,
+   "path": "G-lead-research/CRM-064",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Lead Research: the review queue",
+    "hi": "लीड रिसर्च: रिव्यू क्यू"
+   },
+   "duration_seconds": {
+    "en": 74.77,
+    "hi": 79.57
+   },
+   "summary": {
+    "en": "Read the queue of researched candidates before they become leads, plus the MCP table tool.",
+    "hi": "लीड बनने से पहले रिसर्च किए गए कैंडिडेट की क्यू पढ़ना, और MCP टेबल tool।"
+   },
+   "tags": [
+    "CRM",
+    "Lead Research",
+    "review queue",
+    "candidates",
+    "duplicates",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_lead_candidates_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.3,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.54,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.83,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 56.38,
+      "time": "0:56",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 68.22,
+      "time": "1:08",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.76,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.1,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 28.25,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 60.9,
+      "time": "1:00",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 72.85,
+      "time": "1:12",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The review queue",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Columns, duplicates, missing evidence",
+      "start": 26.1,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search and filters",
+      "start": 43.7,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: the queue",
+      "start": 56.7,
+      "time": "0:56",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "रिव्यू क्यू",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "कॉलम, डुप्लीकेट, बाक़ी सबूत",
+      "start": 28.5,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "सर्च और फ़िल्टर",
+      "start": 46.3,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: क्यू",
+      "start": 61.2,
+      "time": "1:01",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-065",
+   "playlist": "G",
+   "order": 2,
+   "path": "G-lead-research/CRM-065",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Approve or reject candidates",
+    "hi": "कैंडिडेट अप्रूव या रिजेक्ट करें"
+   },
+   "duration_seconds": {
+    "en": 79.03,
+    "hi": 81.3
+   },
+   "summary": {
+    "en": "Bulk decisions on queued candidates, plus the MCP approve and reject tools.",
+    "hi": "क्यू के कैंडिडेट पर एक साथ फ़ैसले, और MCP approve व reject tool।"
+   },
+   "tags": [
+    "CRM",
+    "Lead Research",
+    "approve",
+    "reject",
+    "duplicates",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "add_qualified_leads",
+     "mode": "W"
+    },
+    {
+     "name": "crm_reject_crm_lead_candidates",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.83,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 17.42,
+      "time": "0:17",
+      "title": "Who uses it"
+     },
+     {
+      "start": 21.68,
+      "time": "0:21",
+      "title": "What you can do"
+     },
+     {
+      "start": 59.11,
+      "time": "0:59",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 73.38,
+      "time": "1:13",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 18.4,
+      "time": "0:18",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 22.89,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 61.22,
+      "time": "1:01",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 75.78,
+      "time": "1:15",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Tick rows",
+      "start": 22,
+      "time": "0:21",
+      "seg": "s04"
+     },
+     {
+      "topic": "Add to CRM dialog",
+      "start": 30.2,
+      "time": "0:30",
+      "seg": "s05"
+     },
+     {
+      "topic": "Reject with a reason",
+      "start": 47.3,
+      "time": "0:47",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: approve, reject",
+      "start": 59.4,
+      "time": "0:59",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "पंक्तियाँ टिक करें",
+      "start": 23.2,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Add to CRM डायलॉग",
+      "start": 32.6,
+      "time": "0:32",
+      "seg": "s05"
+     },
+     {
+      "topic": "कारण के साथ Reject",
+      "start": 50.5,
+      "time": "0:50",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: approve, reject",
+      "start": 61.5,
+      "time": "1:01",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "The review queue",
+   "language": "en",
+   "video": "CRM-064",
+   "title": "Lead Research: the review queue",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "Columns, duplicates, missing evidence",
+   "language": "en",
+   "video": "CRM-064",
+   "title": "Lead Research: the review queue",
+   "start": 26.1,
+   "time": "0:26",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "Search and filters",
+   "language": "en",
+   "video": "CRM-064",
+   "title": "Lead Research: the review queue",
+   "start": 43.7,
+   "time": "0:43",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "MCP: the queue",
+   "language": "en",
+   "video": "CRM-064",
+   "title": "Lead Research: the review queue",
+   "start": 56.7,
+   "time": "0:56",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "रिव्यू क्यू",
+   "language": "hi",
+   "video": "CRM-064",
+   "title": "लीड रिसर्च: रिव्यू क्यू",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "कॉलम, डुप्लीकेट, बाक़ी सबूत",
+   "language": "hi",
+   "video": "CRM-064",
+   "title": "लीड रिसर्च: रिव्यू क्यू",
+   "start": 28.5,
+   "time": "0:28",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "सर्च और फ़िल्टर",
+   "language": "hi",
+   "video": "CRM-064",
+   "title": "लीड रिसर्च: रिव्यू क्यू",
+   "start": 46.3,
+   "time": "0:46",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "MCP: क्यू",
+   "language": "hi",
+   "video": "CRM-064",
+   "title": "लीड रिसर्च: रिव्यू क्यू",
+   "start": 61.2,
+   "time": "1:01",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "Tick rows",
+   "language": "en",
+   "video": "CRM-065",
+   "title": "Approve or reject candidates",
+   "start": 22,
+   "time": "0:21",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "Add to CRM dialog",
+   "language": "en",
+   "video": "CRM-065",
+   "title": "Approve or reject candidates",
+   "start": 30.2,
+   "time": "0:30",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "Reject with a reason",
+   "language": "en",
+   "video": "CRM-065",
+   "title": "Approve or reject candidates",
+   "start": 47.3,
+   "time": "0:47",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "MCP: approve, reject",
+   "language": "en",
+   "video": "CRM-065",
+   "title": "Approve or reject candidates",
+   "start": 59.4,
+   "time": "0:59",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "पंक्तियाँ टिक करें",
+   "language": "hi",
+   "video": "CRM-065",
+   "title": "कैंडिडेट अप्रूव या रिजेक्ट करें",
+   "start": 23.2,
+   "time": "0:23",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "Add to CRM डायलॉग",
+   "language": "hi",
+   "video": "CRM-065",
+   "title": "कैंडिडेट अप्रूव या रिजेक्ट करें",
+   "start": 32.6,
+   "time": "0:32",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "कारण के साथ Reject",
+   "language": "hi",
+   "video": "CRM-065",
+   "title": "कैंडिडेट अप्रूव या रिजेक्ट करें",
+   "start": 50.5,
+   "time": "0:50",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "MCP: approve, reject",
+   "language": "hi",
+   "video": "CRM-065",
+   "title": "कैंडिडेट अप्रूव या रिजेक्ट करें",
+   "start": 61.5,
+   "time": "1:01",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  }
+ ]
+}

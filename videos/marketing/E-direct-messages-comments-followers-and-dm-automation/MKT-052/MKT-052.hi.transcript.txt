@@ -1,0 +1,21 @@
+Followers table: एक को message, open chat, do-not-message
+MKT-052 · HI
+
+[0:05] यह क्या है
+Cards के नीचे list है, हर follower की एक row।
+
+[0:09] यह क्यों है
+क्यों? किसी को message किया जा सकता है या नहीं, यह एक जगह तय होता है, network के नियमों और हमारी अपनी do-not-message list से।
+
+[0:20] कौन इस्तेमाल करता है
+यह उन लोगों तक पहुँचने के लिए है जिन्होंने हमें पहले लिखा।
+
+[0:25] आप क्या कर सकते हैं
+Chips से network चुनें, username या नाम search करें, या सिर्फ़ जिन्हें अभी message किया जा सकता है वह चालू करें। Columns में network, account, message हो सकता है या नहीं, status, हम उन्हें कहाँ से जानते हैं, और तारीखें हैं।
+हर row पर Message, Open chat और Open profile हैं, और एक do-not-message switch ताकि automated और bulk messages उस व्यक्ति को हमेशा छोड़ दें। हम यहाँ किसी को message नहीं करते।
+
+[0:56] MCP से कैसे करें
+MCP से पूछिए: वे followers दिखाओ जिन्हें अभी message किया जा सकता है। असिस्टेंट marketing_social_followers_table पढ़ता है। marketing_send_social_follower_message confirm माँगता है, marketing_record_social_follower_message कहीं और भेजे गए message को record करता है, और उसका bulk do-not-message tool एक बार में दो सौ तक लेता है।
+
+[1:21] समापन
+अगले वीडियो में कई followers को एक साथ message। धन्यवाद।

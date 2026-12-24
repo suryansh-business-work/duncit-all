@@ -36,18 +36,18 @@
     },
     {
       "topic": "Add rows, save; Cancel",
-      "start": 40.3,
-      "time": "0:40",
+      "start": 45.3,
+      "time": "0:45",
       "seg": "s05"
     },
     {
       "topic": "MCP: hosts_host_by_user, hosts_admin_set_host_categories",
-      "start": 57,
-      "time": "0:56",
+      "start": 62,
+      "time": "1:02",
       "seg": "s06"
     }
   ],
-  "duration_seconds": 84.73,
+  "duration_seconds": 89.8,
   "title": "HOST यूज़र के लिए Host categories एडिटर",
   "description": "Super category, Category और Sub category की वह list जिसके लिए host approved है। आप Portal Access में Host role switch देखेंगे, जो editor खोलता है, category rows, और यह कि यह list तय करती है कि host कौन से pods बना सकता है। Dialog बिना सेव किए बंद होता है।",
   "labels": [
@@ -69,28 +69,28 @@
       "title": "यह क्या है"
     },
     {
-      "start": 15.97,
+      "start": 15.96,
       "time": "0:15",
       "title": "यह क्यों है"
     },
     {
-      "start": 21.75,
+      "start": 21.73,
       "time": "0:21",
       "title": "कौन इस्तेमाल करता है"
     },
     {
-      "start": 25.98,
+      "start": 25.97,
       "time": "0:25",
       "title": "आप क्या कर सकते हैं"
     },
     {
-      "start": 56.66,
-      "time": "0:56",
+      "start": 61.72,
+      "time": "1:01",
       "title": "MCP से कैसे करें"
     },
     {
-      "start": 79.83,
-      "time": "1:19",
+      "start": 84.9,
+      "time": "1:24",
       "title": "समापन"
     }
   ],
@@ -125,25 +125,25 @@
       "label": "1080p",
       "height": 1080,
       "file": "ADM-025.hi.1080p.mp4",
-      "bytes": 11216281
+      "bytes": 12136771
     },
     {
       "label": "720p",
       "height": 720,
       "file": "ADM-025.hi.720p.mp4",
-      "bytes": 5323025
+      "bytes": 5788284
     },
     {
       "label": "480p",
       "height": 480,
       "file": "ADM-025.hi.480p.mp4",
-      "bytes": 2854820
+      "bytes": 3091084
     },
     {
       "label": "360p",
       "height": 360,
       "file": "ADM-025.hi.360p.mp4",
-      "bytes": 1812677
+      "bytes": 1950987
     }
   ],
   "fps": 30,
@@ -160,7 +160,7 @@
     "ok": true,
     "errors": []
   },
-  "generated_at": "2026-12-24T00:06:06.723Z",
+  "generated_at": "2026-12-24T01:56:35.325Z",
   "playlist_dir": "D-users-list-create-17-user-tabs",
   "needs_decision": "Categories are looked at and never added or saved: the list limits which pods a real host can create. The MCP write replaces the whole list, so the card tells the assistant to read the current rows first."
 }

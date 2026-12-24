@@ -1,0 +1,21 @@
+Surveys टैब: ऑनबोर्डिंग और एक्सटर्नल सर्वे
+ADM-029 · HI
+
+[0:05] यह क्या है
+Surveys tab दिखाता है कि व्यक्ति ने surveys में क्या जवाब दिए। यह read only है।
+
+[0:12] यह क्यों है
+क्यों? आप देख सकते हैं कि partner ने जुड़ते समय क्या बताया था, फिर से पूछे बिना।
+
+[0:20] कौन इस्तेमाल करता है
+Onboarding और CRM teams इसे इस्तेमाल करती हैं।
+
+[0:24] आप क्या कर सकते हैं
+सबसे ऊपर onboarding के जवाब हैं: host या venue के लिए, वह survey जो उन्होंने जुड़ते समय भरा था। हर सवाल जवाब के साथ दिखता है।
+नीचे External surveys table है। वह duncit.com के surveys के responses दिखाती है, survey, तारीख़ और जवाबों के साथ। जिस व्यक्ति का कोई response न हो उसकी table खाली दिखती है।
+
+[0:51] MCP से कैसे करें
+MCP से करें। किसी व्यक्ति के onboarding survey के जवाब और कोई भी external survey responses माँगिए। असिस्टेंट crm user survey responses, और onboarding user external survey responses चलाता है। दोनों सिर्फ़ पढ़ते हैं।
+
+[1:10] समापन
+देखने के लिए धन्यवाद।

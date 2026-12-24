@@ -1,16 +1,16 @@
 # CRM portal: master video index
 
-71 of 119 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+85 of 119 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
-| A | Portal and MCP track | 4 | 6 |
+| A | Portal and MCP track | 6 | 6 |
 | B | Getting started: dashboard and tables | 6 | 6 |
-| C | Lead lists and records | 10 | 15 |
-| D | Inside a lead (detail page) | 17 | 18 |
+| C | Lead lists and records | 11 | 15 |
+| D | Inside a lead (detail page) | 18 | 18 |
 | E | Calling and communication | 9 | 9 |
-| F | Lead quality | 1 | 9 |
-| G | Lead Research | 0 | 5 |
+| F | Lead quality | 9 | 9 |
+| G | Lead Research | 2 | 5 |
 | H | Pipeline analytics | 0 | 8 |
 | I | WhatsApp Leads | 0 | 12 |
 | J | Tools | 3 | 10 |
@@ -26,6 +26,8 @@
 |---|---|---|---|---|---|
 | CRM-001 | A | CRM Portal tour: sign in, roles and the sidebar | CRM पोर्टल टूर: साइन इन, रोल और साइडबार | 2:43 | 2:48 |
 | CRM-002 | A | CRM shell tools: search, apps drawer, theme, staff chat and account menu | CRM शेल टूल: सर्च, ऐप्स ड्रॉअर, थीम, स्टाफ चैट और अकाउंट मेन्यू | 1:53 | 2:02 |
+| CRM-003 | A | Connect the CRM MCP connector in Claude or ChatGPT | Claude या ChatGPT में CRM MCP कनेक्टर जोड़ें | 2:30 | 2:36 |
+| CRM-004 | A | CRM MCP safety: permissions, reason, confirmation and limits | CRM MCP सुरक्षा: परमिशन, कारण, कन्फर्मेशन और लिमिट | 3:21 | 3:28 |
 | CRM-005 | A | Flagship prompt 1: find new leads with AI, review, then add | फ्लैगशिप प्रॉम्प्ट 1: AI से नई लीड खोजें, रिव्यू करें, फिर जोड़ें | 1:53 | 2:00 |
 | CRM-006 | A | Flagship prompt 2: a morning CRM briefing in one question | फ्लैगशिप प्रॉम्प्ट 2: एक सवाल में सुबह की CRM ब्रीफिंग | 1:56 | 1:58 |
 | CRM-007 | B | Dashboard: Your recent activity card | डैशबोर्ड: आपकी हाल की गतिविधि | 1:41 | 1:46 |
@@ -36,6 +38,7 @@
 | CRM-012 | B | Red rows, duplicate chips and the quality ring | लाल पंक्तियाँ, डुप्लीकेट चिप और क्वालिटी रिंग | 1:36 | 1:48 |
 | CRM-013 | C | Venue Leads list: columns, filters and row actions | वेन्यू लीड सूची: कॉलम, फ़िल्टर और रो एक्शन | 1:35 | 1:40 |
 | CRM-014 | C | Nearby search: find leads near me or near a place | नज़दीकी सर्च: मेरे पास या किसी जगह के पास की लीड | 1:20 | 1:29 |
+| CRM-015 | C | Recalculate scores from the list toolbar | लिस्ट टूलबार से स्कोर दोबारा निकालें | 1:13 | 1:16 |
 | CRM-016 | C | Add a venue lead (1/2): Details, Location, Contacts, Suitability | वेन्यू लीड जोड़ें (1/2): डिटेल, लोकेशन, कॉन्टैक्ट, सूटेबिलिटी | 1:41 | 1:40 |
 | CRM-017 | C | Add a venue lead (2/2): Availability to Tracking | वेन्यू लीड जोड़ें (2/2): अवेलेबिलिटी से ट्रैकिंग तक | 1:40 | 1:40 |
 | CRM-022 | C | Host Leads list and toolbar | होस्ट लीड सूची और टूलबार | 1:24 | 1:29 |
@@ -44,6 +47,7 @@
 | CRM-025 | C | Add an Ecomm lead | ईकॉम लीड जोड़ें | 1:24 | 1:25 |
 | CRM-026 | C | Creator Leads: list and form | क्रिएटर लीड: सूची और फॉर्म | 1:19 | 1:21 |
 | CRM-027 | C | Community Leads: list and form | कम्युनिटी लीड: सूची और फॉर्म | 1:18 | 1:21 |
+| CRM-036 | D | Survey: share a public link, revoke and delete | सर्वे: पब्लिक लिंक शेयर, रद्द और डिलीट | 1:29 | 1:31 |
 | CRM-028 | D | Lead detail page: hero, tiles and tabs | लीड डिटेल पेज: हीरो, टाइल और टैब | 1:19 | 1:21 |
 | CRM-029 | D | Changing a lead stage safely | लीड स्टेज सुरक्षित तरीके से बदलना | 1:08 | 1:10 |
 | CRM-030 | D | Overview, Commercial and Plans tabs | ओवरव्यू, कमर्शियल और प्लान्स टैब | 1:11 | 1:10 |
@@ -71,6 +75,16 @@
 | CRM-053 | E | Ask AI about a lead: chat with context | लीड के बारे में AI से पूछें: संदर्भ के साथ चैट | 1:35 | 1:35 |
 | CRM-054 | E | Ask AI action cards | Ask AI एक्शन कार्ड | 1:46 | 1:49 |
 | CRM-055 | F | Quality Score tab: ring, breakdown and gates | क्वालिटी स्कोर टैब: रिंग, ब्रेकडाउन और गेट | 1:40 | 1:42 |
+| CRM-056 | F | Findings, history and potential score | फाइंडिंग, हिस्ट्री और पोटेंशियल स्कोर | 1:27 | 1:34 |
+| CRM-057 | F | Recalculate, Re-verify and Deep verify | रीकैलकुलेट, री-वेरिफाई और डीप वेरिफाई | 1:29 | 1:36 |
+| CRM-058 | F | Preview a score change | स्कोर बदलाव का प्रीव्यू | 1:26 | 1:30 |
+| CRM-059 | F | Record evidence with a source link | सोर्स लिंक के साथ एविडेंस दर्ज करें | 1:50 | 1:53 |
+| CRM-060 | F | Quality Analytics (1/2): score, rate, distribution and trend | क्वालिटी एनालिटिक्स (1/2): स्कोर, रेट, डिस्ट्रीब्यूशन, ट्रेंड | 1:35 | 1:34 |
+| CRM-061 | F | Quality Analytics (2/2): cities, origins, gaps, top leads | क्वालिटी एनालिटिक्स (2/2): शहर, ओरिजिन, गैप, टॉप लीड | 1:31 | 1:37 |
+| CRM-062 | F | Lead Quality Score settings: criteria, bands, qualification | लीड क्वालिटी स्कोर सेटिंग: क्राइटेरिया, बैंड, क्वालिफिकेशन | 1:51 | 1:57 |
+| CRM-063 | F | Settings: draft, publish, discard and restore | सेटिंग: ड्राफ्ट, पब्लिश, डिसकार्ड और रिस्टोर | 1:45 | 1:49 |
+| CRM-064 | G | Lead Research: the review queue | लीड रिसर्च: रिव्यू क्यू | 1:14 | 1:19 |
+| CRM-065 | G | Approve or reject candidates | कैंडिडेट अप्रूव या रिजेक्ट करें | 1:19 | 1:21 |
 | CRM-096 | J | Email Verifier: single check | ईमेल वेरिफायर: सिंगल चेक | 2:01 | 2:12 |
 | CRM-097 | J | Email Verifier: bulk upload and history | ईमेल वेरिफायर: बल्क अपलोड और हिस्ट्री | 1:46 | 1:48 |
 | CRM-098 | J | Move leads between types | लीड एक टाइप से दूसरे में मूव करें | 1:54 | 2:02 |
@@ -116,6 +130,20 @@
 | Appearance: light, dark and colour themes | CRM-002 | 1:02 |
 | Staff chat icon and account menu (Profile, Logout) | CRM-002 | 1:19 |
 | MCP: who am I signed in as (mcp_whoami) | CRM-002 | 1:32 |
+| The CRM connector address | CRM-003 | 0:05 |
+| Copy the CRM URL from the Connect page | CRM-003 | 0:47 |
+| Add it in Claude or ChatGPT and approve | CRM-003 | 1:00 |
+| Connections: read only or read and write | CRM-003 | 1:23 |
+| Tools page: which CRM tools read, write or delete | CRM-003 | 1:35 |
+| Open a tool to read its rules | CRM-003 | 1:53 |
+| MCP: whoami, list, search and describe tools | CRM-003 | 2:05 |
+| The checks every CRM tool call passes | CRM-004 | 0:05 |
+| A tool's rules: mcp_reason, mcp_confirm, mcp_guard | CRM-004 | 0:40 |
+| Activity: deletes carry your yes and a reason | CRM-004 | 0:57 |
+| Refused calls: Invalid, Denied, Blocked | CRM-004 | 1:11 |
+| Why a call was refused: nothing saved, ask the user | CRM-004 | 1:40 |
+| Settings: write kill switch and injection guard (managers) | CRM-004 | 2:28 |
+| MCP: your own usage and a tool's rules | CRM-004 | 2:50 |
 | Flagship prompt 1: what it does | CRM-005 | 0:05 |
 | Lead Research review queue: score, qualification, origin, status | CRM-005 | 0:40 |
 | Discoveries: what each search found | CRM-005 | 1:01 |
@@ -170,6 +198,10 @@
 | Panel: My location or a city or area | CRM-014 | 0:26 |
 | Radius 1 to 50 km and Find leads | CRM-014 | 0:41 |
 | MCP: leads near a place | CRM-014 | 0:57 |
+| Recalculate scores | CRM-015 | 0:05 |
+| The confirm dialog | CRM-015 | 0:25 |
+| Background tasks | CRM-015 | 0:39 |
+| MCP: preview, then recalculate | CRM-015 | 0:53 |
 | New Venue Lead form: what it is | CRM-016 | 0:05 |
 | 1. Venue Details and required fields | CRM-016 | 0:31 |
 | 2. Location | CRM-016 | 0:45 |
@@ -205,6 +237,11 @@
 | Columns and Community type filter | CRM-027 | 0:24 |
 | Toolbar and the New Community Lead form | CRM-027 | 0:39 |
 | MCP: communities by type | CRM-027 | 0:52 |
+| Generate link | CRM-036 | 0:22 |
+| The public page | CRM-036 | 0:33 |
+| Revoke a link | CRM-036 | 0:45 |
+| Delete an entry | CRM-036 | 0:57 |
+| MCP: survey links | CRM-036 | 1:11 |
 | Lead page: hero and tiles | CRM-028 | 0:05 |
 | The tab bar | CRM-028 | 0:34 |
 | Tabs follow the address | CRM-028 | 0:48 |
@@ -322,6 +359,56 @@
 | Mandatory gates | CRM-055 | 0:43 |
 | The breakdown table | CRM-055 | 0:57 |
 | MCP: explain a score | CRM-055 | 1:13 |
+| Potential score | CRM-056 | 0:05 |
+| Pending items | CRM-056 | 0:25 |
+| Instagram findings | CRM-056 | 0:35 |
+| History with sources | CRM-056 | 0:50 |
+| MCP: what is missing | CRM-056 | 1:03 |
+| Three refresh levels | CRM-057 | 0:05 |
+| Recalculate | CRM-057 | 0:28 |
+| Reverify | CRM-057 | 0:42 |
+| Deep verification | CRM-057 | 0:52 |
+| MCP: rescore a lead | CRM-057 | 1:05 |
+| Preview changes | CRM-058 | 0:05 |
+| Before and after | CRM-058 | 0:23 |
+| Outside checks and the draft model | CRM-058 | 0:37 |
+| Nothing is saved | CRM-058 | 0:50 |
+| MCP: preview a recheck | CRM-058 | 1:02 |
+| Record evidence | CRM-059 | 0:05 |
+| Open the dialog | CRM-059 | 0:26 |
+| Verified, Not met, Clear | CRM-059 | 0:35 |
+| Evidence, source and note | CRM-059 | 1:06 |
+| MCP: record evidence | CRM-059 | 1:26 |
+| Quality Analytics page | CRM-060 | 0:05 |
+| Lead type cards | CRM-060 | 0:25 |
+| Type tabs | CRM-060 | 0:38 |
+| Distribution and classifications | CRM-060 | 0:47 |
+| Weekly trend | CRM-060 | 1:03 |
+| MCP: quality summary | CRM-060 | 1:13 |
+| Top leads | CRM-061 | 0:05 |
+| Cities and conversion | CRM-061 | 0:26 |
+| Research vs manual, research queue | CRM-061 | 0:42 |
+| Evidence gaps | CRM-061 | 0:56 |
+| MCP: weakest cities | CRM-061 | 1:10 |
+| One model per lead type | CRM-062 | 0:05 |
+| Versions and the 100% rule | CRM-062 | 0:28 |
+| A criterion: gate and switches | CRM-062 | 0:42 |
+| Sub-criteria and automatic checks | CRM-062 | 0:55 |
+| Qualification and bands | CRM-062 | 1:09 |
+| MCP: read and validate a model | CRM-062 | 1:24 |
+| Draft and published | CRM-063 | 0:05 |
+| Save draft and Publish | CRM-063 | 0:27 |
+| Version history and restore | CRM-063 | 0:45 |
+| Change log and discard | CRM-063 | 1:01 |
+| MCP: draft and publish | CRM-063 | 1:16 |
+| The review queue | CRM-064 | 0:05 |
+| Columns, duplicates, missing evidence | CRM-064 | 0:26 |
+| Search and filters | CRM-064 | 0:43 |
+| MCP: the queue | CRM-064 | 0:56 |
+| Tick rows | CRM-065 | 0:21 |
+| Add to CRM dialog | CRM-065 | 0:30 |
+| Reject with a reason | CRM-065 | 0:47 |
+| MCP: approve, reject | CRM-065 | 0:59 |
 | What Email Verifier does | CRM-096 | 0:05 |
 | Check one email and Verify | CRM-096 | 0:27 |
 | Verification history | CRM-096 | 0:49 |

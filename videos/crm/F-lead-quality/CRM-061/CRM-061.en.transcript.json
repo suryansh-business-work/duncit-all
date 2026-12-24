@@ -1,0 +1,63 @@
+{
+  "id": "CRM-061",
+  "lang": "en",
+  "duration": 91.02,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.53,
+      "text": "Lower down the same page, Top leads lists the highest-scored leads of every type, with city, score and qualification. Each name opens the lead."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.19,
+      "end": 21.87,
+      "text": "You clean data where it hurts most, not everywhere at once."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.52,
+      "end": 25.74,
+      "text": "Managers planning where to clean data next."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.4,
+      "end": 41.95,
+      "text": "Cities lists the places with the most scored leads, with average score and qualified rate. A big city with a low rate is a clean-up target. Conversion by classification shows how many leads in each band were won."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.62,
+      "end": 55.89,
+      "text": "Research vs manual compares leads from Lead Research with leads entered by hand: researched leads score higher and qualify more often. Research queue counts candidates by status."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 56.55,
+      "end": 70.12,
+      "text": "Evidence gaps lists the criteria most often left unverified, per lead type, and how many CRM leads failed the duplicate check. Start your verification work at the top of this list."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 70.78,
+      "end": 83.2,
+      "text": "With MCP, ask: which cities have the lowest lead quality? crm_crm_lead_quality_analytics returns the cities, origins and evidence gaps behind this page."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 84.88,
+      "end": 90.12,
+      "text": "Next, the Lead Quality Score settings. Thanks for watching."
+    }
+  ]
+}

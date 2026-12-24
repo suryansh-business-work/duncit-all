@@ -1,0 +1,171 @@
+{
+  "id": "MKT-058",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "Reel Studio › Chat: say what to change and the reel updates when the editor replies; pick the AI provider, model and effort; saved prompts; every applied change can be restored from the chat or History.",
+  "covers": [
+    {
+      "topic": "What it is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why it matters",
+      "start": 15,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 24.8,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "What you can do 1",
+      "start": 28.6,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "What you can do 2",
+      "start": 37.5,
+      "time": "0:37",
+      "seg": "s05"
+    },
+    {
+      "topic": "What you can do 3",
+      "start": 51,
+      "time": "0:51",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: marketing_send_reel_message",
+      "start": 64.1,
+      "time": "1:04",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 92.5,
+  "title": "Reel Studio Chat: describe the reel to the AI editor",
+  "description": "Reel Studio › Chat: say what to change and the reel updates when the editor replies; pick the AI provider, model and effort; saved prompts; every applied change can be restored from the chat or History.",
+  "labels": [
+    "Marketing",
+    "reel studio",
+    "chat",
+    "ai editor",
+    "versions"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 14.74,
+      "time": "0:14",
+      "title": "Why it exists"
+    },
+    {
+      "start": 24.52,
+      "time": "0:24",
+      "title": "Who uses it"
+    },
+    {
+      "start": 28.3,
+      "time": "0:28",
+      "title": "What you can do"
+    },
+    {
+      "start": 63.82,
+      "time": "1:03",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 83.59,
+      "time": "1:23",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_send_reel_message",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_restore_reel_version",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "Make the first scene shorter.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-058.en.1080p.mp4",
+    "MKT-058.en.720p.mp4",
+    "MKT-058.en.480p.mp4",
+    "MKT-058.en.360p.mp4",
+    "MKT-058.en.srt",
+    "MKT-058.en.vtt",
+    "MKT-058.en.transcript.txt",
+    "MKT-058.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-058.en.1080p.mp4",
+      "bytes": 18978047
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-058.en.720p.mp4",
+      "bytes": 8315713
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-058.en.480p.mp4",
+      "bytes": 4446362
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-058.en.360p.mp4",
+      "bytes": 2790637
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Sending a message to the editor spends Duncit's AI credits and changes the reel, so the video shows the Chat tab, an earlier exchange and its Restore button without sending anything. Record on a test reel if a live edit is wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T03:35:17.889Z",
+  "playlist_dir": "F-create-reel-studio-video-generation-banners-media-library-google-drive"
+}

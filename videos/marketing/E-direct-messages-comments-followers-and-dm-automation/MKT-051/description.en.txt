@@ -1,0 +1,17 @@
+Followers: account cards, update the list, add a file
+
+Direct Messages › Followers: one card per account with followers, listed, can be messaged now and last update, Update list where the network gives one, and Add file for the followers file the network gives you.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:12 Why it exists
+0:22 Who uses it
+0:25 What you can do
+1:03 Do it with MCP
+1:23 Outro
+
+MCP tools: marketing_social_follower_accounts (read-only), marketing_read_social_followers (writes), marketing_import_social_followers (writes)
+Sample prompt: "How many followers can we message right now?"
+
+#Duncit #Marketing #followers #audience #Instagram #import

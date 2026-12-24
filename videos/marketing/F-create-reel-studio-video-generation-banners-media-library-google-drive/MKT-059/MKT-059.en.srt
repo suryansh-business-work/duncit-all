@@ -1,0 +1,87 @@
+1
+00:00:05,851 --> 00:00:10,319
+Create with AI is a guided flow:
+a brief becomes concepts,
+
+2
+00:00:10,339 --> 00:00:14,664
+a concept becomes a script,
+and the script lands on the timeline.
+
+3
+00:00:15,460 --> 00:00:16,360
+Why?
+
+4
+00:00:16,835 --> 00:00:20,160
+It takes you from an idea to a storyboard
+in minutes.
+
+5
+00:00:20,955 --> 00:00:23,918
+It is for content creators starting a new
+reel.
+
+6
+00:00:24,707 --> 00:00:29,025
+Step one is the Brief: what the reel is
+about, in a line or two,
+
+7
+00:00:29,045 --> 00:00:33,075
+who it is for, the tone,
+such as Energetic, and the length,
+
+8
+00:00:33,095 --> 00:00:34,820
+such as 30 seconds.
+
+9
+00:00:35,482 --> 00:00:38,420
+Find ideas then suggests concepts.
+
+10
+00:00:39,214 --> 00:00:43,764
+Step two, Concepts: pick one,
+or ask for more ideas.
+
+11
+00:00:44,427 --> 00:00:47,364
+Step three, Script: edit the lines.
+
+12
+00:00:48,027 --> 00:00:53,719
+Step four, Apply: the storyboard lands on
+the timeline, and a progress bar lets you
+
+13
+00:00:53,739 --> 00:00:54,689
+stop it.
+
+14
+00:00:55,439 --> 00:00:59,802
+With MCP, ask for three reel concepts for
+a pod launch.
+
+15
+00:01:00,476 --> 00:01:04,944
+marketing_generate_reel_ideas and
+marketing_generate_reel_script run on
+
+16
+00:01:04,964 --> 00:01:09,152
+Duncit's AI key, so they ask you to
+confirm; marketing_apply_reel_storyboard
+
+17
+00:01:10,426 --> 00:01:12,489
+puts the result on the timeline.
+
+18
+00:01:14,295 --> 00:01:19,258
+Next, Finish the reel: voiceover,
+subtitles and stock footage.
+
+19
+00:01:19,920 --> 00:01:21,358
+Thanks for watching.

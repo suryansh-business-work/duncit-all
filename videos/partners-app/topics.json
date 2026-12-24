@@ -1876,8 +1876,8 @@
    "language": "en",
    "video": "PAR-015",
    "title": "Verification 2: Aadhaar, PAN and bank or UPI",
-   "start": 33,
-   "time": "0:32",
+   "start": 30.6,
+   "time": "0:30",
    "playlist": "B",
    "playlist_name": "Shared: account, wallet, gigs and help"
   },
@@ -1886,8 +1886,8 @@
    "language": "en",
    "video": "PAR-015",
    "title": "Verification 2: Aadhaar, PAN and bank or UPI",
-   "start": 43.2,
-   "time": "0:43",
+   "start": 40.8,
+   "time": "0:40",
    "playlist": "B",
    "playlist_name": "Shared: account, wallet, gigs and help"
   },
@@ -1896,8 +1896,8 @@
    "language": "en",
    "video": "PAR-015",
    "title": "Verification 2: Aadhaar, PAN and bank or UPI",
-   "start": 48.3,
-   "time": "0:48",
+   "start": 46,
+   "time": "0:45",
    "playlist": "B",
    "playlist_name": "Shared: account, wallet, gigs and help"
   },
@@ -1906,8 +1906,8 @@
    "language": "en",
    "video": "PAR-015",
    "title": "Verification 2: Aadhaar, PAN and bank or UPI",
-   "start": 66.2,
-   "time": "1:06",
+   "start": 63.9,
+   "time": "1:03",
    "playlist": "B",
    "playlist_name": "Shared: account, wallet, gigs and help"
   },
@@ -1946,8 +1946,8 @@
    "language": "hi",
    "video": "PAR-015",
    "title": "Verification 2: Aadhaar, PAN और bank या UPI",
-   "start": 35.6,
-   "time": "0:35",
+   "start": 33.8,
+   "time": "0:33",
    "playlist": "B",
    "playlist_name": "Shared: account, wallet, gigs and help"
   },
@@ -1956,8 +1956,8 @@
    "language": "hi",
    "video": "PAR-015",
    "title": "Verification 2: Aadhaar, PAN और bank या UPI",
-   "start": 46,
-   "time": "0:45",
+   "start": 44.2,
+   "time": "0:44",
    "playlist": "B",
    "playlist_name": "Shared: account, wallet, gigs and help"
   },
@@ -1966,8 +1966,8 @@
    "language": "hi",
    "video": "PAR-015",
    "title": "Verification 2: Aadhaar, PAN और bank या UPI",
-   "start": 51.7,
-   "time": "0:51",
+   "start": 49.9,
+   "time": "0:49",
    "playlist": "B",
    "playlist_name": "Shared: account, wallet, gigs and help"
   },
@@ -1976,8 +1976,8 @@
    "language": "hi",
    "video": "PAR-015",
    "title": "Verification 2: Aadhaar, PAN और bank या UPI",
-   "start": 69.2,
-   "time": "1:09",
+   "start": 67.3,
+   "time": "1:07",
    "playlist": "B",
    "playlist_name": "Shared: account, wallet, gigs and help"
   },
@@ -2340,6 +2340,626 @@
    "time": "1:06",
    "playlist": "B",
    "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "What the Post a gig form is",
+   "language": "en",
+   "video": "PAR-019",
+   "title": "Gig Jobs: post and manage your gigs",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "Why: freelancers come to you",
+   "language": "en",
+   "video": "PAR-019",
+   "title": "Gig Jobs: post and manage your gigs",
+   "start": 10.6,
+   "time": "0:10",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "Who: event owners",
+   "language": "en",
+   "video": "PAR-019",
+   "title": "Gig Jobs: post and manage your gigs",
+   "start": 18.3,
+   "time": "0:18",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "Fill in the gig form",
+   "language": "en",
+   "video": "PAR-019",
+   "title": "Gig Jobs: post and manage your gigs",
+   "start": 23.1,
+   "time": "0:23",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "My gig posts: edit, close, reopen, interested",
+   "language": "en",
+   "video": "PAR-019",
+   "title": "Gig Jobs: post and manage your gigs",
+   "start": 38.3,
+   "time": "0:38",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "MCP: gig_jobs_create_gig_job, gig_jobs_set_gig_job_status, gig_jobs_gig_job_interests",
+   "language": "en",
+   "video": "PAR-019",
+   "title": "Gig Jobs: post and manage your gigs",
+   "start": 95.2,
+   "time": "1:35",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "What the Post a gig form is",
+   "language": "hi",
+   "video": "PAR-019",
+   "title": "Gig Jobs: अपना gig post और manage करें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "Why: freelancers come to you",
+   "language": "hi",
+   "video": "PAR-019",
+   "title": "Gig Jobs: अपना gig post और manage करें",
+   "start": 11.1,
+   "time": "0:11",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "Who: event owners",
+   "language": "hi",
+   "video": "PAR-019",
+   "title": "Gig Jobs: अपना gig post और manage करें",
+   "start": 20.2,
+   "time": "0:20",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "Fill in the gig form",
+   "language": "hi",
+   "video": "PAR-019",
+   "title": "Gig Jobs: अपना gig post और manage करें",
+   "start": 24.9,
+   "time": "0:24",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "My gig posts: edit, close, reopen, interested",
+   "language": "hi",
+   "video": "PAR-019",
+   "title": "Gig Jobs: अपना gig post और manage करें",
+   "start": 40.2,
+   "time": "0:40",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "MCP: gig_jobs_create_gig_job, gig_jobs_set_gig_job_status, gig_jobs_gig_job_interests",
+   "language": "hi",
+   "video": "PAR-019",
+   "title": "Gig Jobs: अपना gig post और manage करें",
+   "start": 97.9,
+   "time": "1:37",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "What a change request is",
+   "language": "en",
+   "video": "PAR-020",
+   "title": "Change requests 1: ask to change a pod",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "Why: protects members and partners",
+   "language": "en",
+   "video": "PAR-020",
+   "title": "Change requests 1: ask to change a pod",
+   "start": 13.8,
+   "time": "0:13",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "Who: hosts, venues, club admins",
+   "language": "en",
+   "video": "PAR-020",
+   "title": "Change requests 1: ask to change a pod",
+   "start": 23.4,
+   "time": "0:23",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "Request a change from the pod menu",
+   "language": "en",
+   "video": "PAR-020",
+   "title": "Change requests 1: ask to change a pod",
+   "start": 36,
+   "time": "0:35",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "Your requests on the Change Requests page",
+   "language": "en",
+   "video": "PAR-020",
+   "title": "Change requests 1: ask to change a pod",
+   "start": 51.4,
+   "time": "0:51",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "MCP: pods_pod_change_candidates, pods_pod_change_venue_quote, pods_request_pod_change",
+   "language": "en",
+   "video": "PAR-020",
+   "title": "Change requests 1: ask to change a pod",
+   "start": 66.1,
+   "time": "1:06",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "What a change request is",
+   "language": "hi",
+   "video": "PAR-020",
+   "title": "Change requests 1: pod में बदलाव माँगें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "Why: protects members and partners",
+   "language": "hi",
+   "video": "PAR-020",
+   "title": "Change requests 1: pod में बदलाव माँगें",
+   "start": 13.6,
+   "time": "0:13",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "Who: hosts, venues, club admins",
+   "language": "hi",
+   "video": "PAR-020",
+   "title": "Change requests 1: pod में बदलाव माँगें",
+   "start": 23.8,
+   "time": "0:23",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "Request a change from the pod menu",
+   "language": "hi",
+   "video": "PAR-020",
+   "title": "Change requests 1: pod में बदलाव माँगें",
+   "start": 36.6,
+   "time": "0:36",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "Your requests on the Change Requests page",
+   "language": "hi",
+   "video": "PAR-020",
+   "title": "Change requests 1: pod में बदलाव माँगें",
+   "start": 53.3,
+   "time": "0:53",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "MCP: pods_pod_change_candidates, pods_pod_change_venue_quote, pods_request_pod_change",
+   "language": "hi",
+   "video": "PAR-020",
+   "title": "Change requests 1: pod में बदलाव माँगें",
+   "start": 68.4,
+   "time": "1:08",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "What the two halves are",
+   "language": "en",
+   "video": "PAR-021",
+   "title": "Change requests 2: approve, pass, withdraw, takeover",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "Why: one clear, recorded decision",
+   "language": "en",
+   "video": "PAR-021",
+   "title": "Change requests 2: approve, pass, withdraw, takeover",
+   "start": 16.5,
+   "time": "0:16",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "Who: the receiving side",
+   "language": "en",
+   "video": "PAR-021",
+   "title": "Change requests 2: approve, pass, withdraw, takeover",
+   "start": 23.9,
+   "time": "0:23",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "Approve or pass",
+   "language": "en",
+   "video": "PAR-021",
+   "title": "Change requests 2: approve, pass, withdraw, takeover",
+   "start": 32.6,
+   "time": "0:32",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "Withdraw yours, takeover window, other studios",
+   "language": "en",
+   "video": "PAR-021",
+   "title": "Change requests 2: approve, pass, withdraw, takeover",
+   "start": 46,
+   "time": "0:46",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "MCP: pods_pod_change_requests, pods_offer_pod_change, pods_withdraw_pod_change",
+   "language": "en",
+   "video": "PAR-021",
+   "title": "Change requests 2: approve, pass, withdraw, takeover",
+   "start": 65.1,
+   "time": "1:05",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "What the two halves are",
+   "language": "hi",
+   "video": "PAR-021",
+   "title": "Change requests 2: approve, pass, withdraw, takeover",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "Why: one clear, recorded decision",
+   "language": "hi",
+   "video": "PAR-021",
+   "title": "Change requests 2: approve, pass, withdraw, takeover",
+   "start": 17.2,
+   "time": "0:17",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "Who: the receiving side",
+   "language": "hi",
+   "video": "PAR-021",
+   "title": "Change requests 2: approve, pass, withdraw, takeover",
+   "start": 26.1,
+   "time": "0:26",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "Approve or pass",
+   "language": "hi",
+   "video": "PAR-021",
+   "title": "Change requests 2: approve, pass, withdraw, takeover",
+   "start": 35.4,
+   "time": "0:35",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "Withdraw yours, takeover window, other studios",
+   "language": "hi",
+   "video": "PAR-021",
+   "title": "Change requests 2: approve, pass, withdraw, takeover",
+   "start": 49.6,
+   "time": "0:49",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "MCP: pods_pod_change_requests, pods_offer_pod_change, pods_withdraw_pod_change",
+   "language": "hi",
+   "video": "PAR-021",
+   "title": "Change requests 2: approve, pass, withdraw, takeover",
+   "start": 67.5,
+   "time": "1:07",
+   "playlist": "B",
+   "playlist_name": "Shared: account, wallet, gigs and help"
+  },
+  {
+   "topic": "What the Venue Dashboard is",
+   "language": "en",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Why: earnings, bookings and actions at a glance",
+   "language": "en",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 13.5,
+   "time": "0:13",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Who: venue owners daily",
+   "language": "en",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 22.3,
+   "time": "0:22",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Tiles, quick actions and upcoming bookings",
+   "language": "en",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 26.6,
+   "time": "0:26",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Publish card and page tracking",
+   "language": "en",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 43,
+   "time": "0:42",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Customise layout and download",
+   "language": "en",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 54.3,
+   "time": "0:54",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "MCP: partner_brand_venue_owner_stats, venues_venue_pods_summary",
+   "language": "en",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 64.2,
+   "time": "1:04",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "What the Venue Dashboard is",
+   "language": "hi",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Why: earnings, bookings and actions at a glance",
+   "language": "hi",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 12.8,
+   "time": "0:12",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Who: venue owners daily",
+   "language": "hi",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 23.1,
+   "time": "0:23",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Tiles, quick actions and upcoming bookings",
+   "language": "hi",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 27.3,
+   "time": "0:27",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Publish card and page tracking",
+   "language": "hi",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 44.6,
+   "time": "0:44",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Customise layout and download",
+   "language": "hi",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 56.1,
+   "time": "0:56",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "MCP: partner_brand_venue_owner_stats, venues_venue_pods_summary",
+   "language": "hi",
+   "video": "PAR-022",
+   "title": "Venue dashboard",
+   "start": 66.3,
+   "time": "1:06",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "What Your Venues is",
+   "language": "en",
+   "video": "PAR-023",
+   "title": "Your venues and registration status",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Why: track each venue's review",
+   "language": "en",
+   "video": "PAR-023",
+   "title": "Your venues and registration status",
+   "start": 11.9,
+   "time": "0:11",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Who: owners with one or more venues",
+   "language": "en",
+   "video": "PAR-023",
+   "title": "Your venues and registration status",
+   "start": 21.7,
+   "time": "0:21",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Columns, status and filters",
+   "language": "en",
+   "video": "PAR-023",
+   "title": "Your venues and registration status",
+   "start": 27.7,
+   "time": "0:27",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Row actions and Register Venue",
+   "language": "en",
+   "video": "PAR-023",
+   "title": "Your venues and registration status",
+   "start": 42.7,
+   "time": "0:42",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "MCP: venues_my_venues_table",
+   "language": "en",
+   "video": "PAR-023",
+   "title": "Your venues and registration status",
+   "start": 59,
+   "time": "0:59",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "What Your Venues is",
+   "language": "hi",
+   "video": "PAR-023",
+   "title": "आपके venues और registration status",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Why: track each venue's review",
+   "language": "hi",
+   "video": "PAR-023",
+   "title": "आपके venues और registration status",
+   "start": 12.4,
+   "time": "0:12",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Who: owners with one or more venues",
+   "language": "hi",
+   "video": "PAR-023",
+   "title": "आपके venues और registration status",
+   "start": 22.1,
+   "time": "0:22",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Columns, status and filters",
+   "language": "hi",
+   "video": "PAR-023",
+   "title": "आपके venues और registration status",
+   "start": 28.5,
+   "time": "0:28",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Row actions and Register Venue",
+   "language": "hi",
+   "video": "PAR-023",
+   "title": "आपके venues और registration status",
+   "start": 42.3,
+   "time": "0:42",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "MCP: venues_my_venues_table",
+   "language": "hi",
+   "video": "PAR-023",
+   "title": "आपके venues और registration status",
+   "start": 59.9,
+   "time": "0:59",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
   }
  ]
 }

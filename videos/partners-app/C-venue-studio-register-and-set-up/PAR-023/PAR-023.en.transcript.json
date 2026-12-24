@@ -1,0 +1,56 @@
+{
+  "id": "PAR-023",
+  "lang": "en",
+  "duration": 76.67,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 11.25,
+      "text": "Your Venues lists every venue registration you made, with where each one stands."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 11.91,
+      "end": 21.06,
+      "text": "Why? A venue goes from draft to submitted to approved or rejected. Here you see each step and what to do next."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.72,
+      "end": 27.08,
+      "text": "Owners with one or several venues, and anyone fixing a rejected registration."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.73,
+      "end": 42.03,
+      "text": "Each row shows the venue, capacity, status, when it was updated and its availability. Use the filter on Status to see only drafts, approved or rejected ones, and Columns to show hidden columns."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.68,
+      "end": 58.38,
+      "text": "Row actions open a venue: View shows it read-only, Edit opens the form, and a rejected one offers Edit and resubmit with the admin's note. Availability opens its slots. Register Venue starts a new one."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 59.04,
+      "end": 70.41,
+      "text": "Ask: which of my venues are rejected, and why? The assistant calls venues my venues table, which only reads, and returns status and the admin's note."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 72.07,
+      "end": 73.65,
+      "text": "Thanks for watching."
+    }
+  ]
+}

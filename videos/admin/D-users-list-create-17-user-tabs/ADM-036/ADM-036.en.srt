@@ -1,0 +1,88 @@
+1
+00:00:05,847 --> 00:00:10,802
+The Campaigns and WhatsApp tabs show every
+marketing message and every WhatsApp
+
+2
+00:00:10,822 --> 00:00:13,597
+message this person received from Duncit.
+
+3
+00:00:14,394 --> 00:00:15,294
+Why?
+
+4
+00:00:15,769 --> 00:00:19,669
+It answers "why did I get this message?"
+in seconds.
+
+5
+00:00:20,474 --> 00:00:22,962
+Support and marketing teams use it.
+
+6
+00:00:23,715 --> 00:00:27,590
+Each campaign is a row with its channel,
+status and date.
+
+7
+00:00:28,253 --> 00:00:32,870
+Open one to see its event timeline:
+sent, delivered, opened,
+
+8
+00:00:32,890 --> 00:00:34,978
+and any links the person clicked.
+
+9
+00:00:35,774 --> 00:00:39,841
+The WhatsApp tab is a table:
+when, message, campaign,
+
+10
+00:00:39,861 --> 00:00:42,037
+number, status and why.
+
+11
+00:00:42,711 --> 00:00:44,537
+SENT means it went out.
+
+12
+00:00:45,199 --> 00:00:49,779
+A FAILED row states the reason,
+for example a WhatsApp campaign that does
+
+13
+00:00:49,799 --> 00:00:51,224
+not exist yet.
+
+14
+00:00:52,020 --> 00:00:53,370
+Do it with MCP.
+
+15
+00:00:53,595 --> 00:00:58,450
+Ask which campaigns and WhatsApp messages
+a person got in the last thirty days,
+
+16
+00:00:58,470 --> 00:01:00,120
+and which links she clicked.
+
+17
+00:01:00,783 --> 00:01:05,287
+The assistant calls marketing user
+campaigns, marketing user campaign
+
+18
+00:01:05,307 --> 00:01:09,370
+summary, and communications user whatsapp
+message logs.
+
+19
+00:01:10,045 --> 00:01:11,745
+All three only read.
+
+20
+00:01:13,551 --> 00:01:14,989
+Thanks for watching.

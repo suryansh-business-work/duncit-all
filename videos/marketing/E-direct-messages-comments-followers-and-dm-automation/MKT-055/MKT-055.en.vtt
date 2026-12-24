@@ -1,0 +1,118 @@
+WEBVTT
+
+1
+00:00:05.852 --> 00:00:11.720
+DM Automation sets how the AI answers
+chats by itself, and what is kept tidy
+
+2
+00:00:11.740 --> 00:00:13.927
+without anyone pressing a button.
+
+3
+00:00:14.730 --> 00:00:15.630
+Why?
+
+4
+00:00:16.105 --> 00:00:20.268
+Chats get answers around the clock,
+inside fixed limits.
+
+5
+00:00:20.930 --> 00:00:25.860
+Some rules cannot be switched off:
+the AI knows only public pods,
+
+6
+00:00:25.880 --> 00:00:31.393
+FAQs and your notes, and messages that try
+to change its rules are never answered.
+
+7
+00:00:32.184 --> 00:00:35.759
+Managers edit it; everyone else can read
+it.
+
+8
+00:00:36.501 --> 00:00:42.393
+AI auto-reply allowed is the master
+switch: off stops the AI in every chat at
+
+9
+00:00:42.414 --> 00:00:43.314
+once.
+
+10
+00:00:43.851 --> 00:00:48.956
+Auto-reply in every chat turns it on
+everywhere, except chats someone switched
+
+11
+00:00:48.976 --> 00:00:49.876
+off.
+
+12
+00:00:50.189 --> 00:00:53.951
+Answer new chats covers chats that start
+from now on.
+
+13
+00:00:54.614 --> 00:00:58.401
+Ask before sending makes each answer wait
+in Approvals.
+
+14
+00:00:59.201 --> 00:01:03.676
+Wait before answering lets several
+messages in a row get one answer.
+
+15
+00:01:04.351 --> 00:01:09.331
+Answers per chat in twenty-four hours
+hands the chat to a person past the cap,
+
+16
+00:01:09.351 --> 00:01:13.739
+and answers per account caps every chat of
+one account together.
+
+17
+00:01:14.414 --> 00:01:16.014
+We do not save here.
+
+18
+00:01:16.810 --> 00:01:21.760
+With MCP, ask: show the DM automation
+switches and caps.
+
+19
+00:01:22.423 --> 00:01:24.348
+The assistant reads
+marketing_social_dm_automation.
+
+20
+00:01:26.710 --> 00:01:31.128
+marketing_update_social_dm_automation
+replaces every setting,
+
+21
+00:01:31.148 --> 00:01:35.815
+so the assistant must read first,
+resend all of them, and ask you to
+
+22
+00:01:35.835 --> 00:01:36.735
+confirm.
+
+23
+00:01:38.475 --> 00:01:43.480
+Next, DM Automation 2: hours,
+voice and knowledge, hand-over,
+
+24
+00:01:43.500 --> 00:01:44.463
+chat care.
+
+25
+00:01:45.150 --> 00:01:46.588
+Thanks for watching.

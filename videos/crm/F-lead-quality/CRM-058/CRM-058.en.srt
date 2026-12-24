@@ -1,0 +1,84 @@
+1
+00:00:05,853 --> 00:00:09,115
+Under the three refresh buttons is Preview
+changes.
+
+2
+00:00:09,778 --> 00:00:13,340
+It answers one question:
+what would a recheck change?
+
+3
+00:00:14,143 --> 00:00:18,393
+You see the impact first,
+and only then decide to store it.
+
+4
+00:00:19,141 --> 00:00:22,629
+Data owners testing a recheck or a model
+change.
+
+5
+00:00:23,434 --> 00:00:24,409
+Open it.
+
+6
+00:00:24,997 --> 00:00:31,234
+The dialog shows the score now and after a
+recheck: 83 to 83, no change.
+
+7
+00:00:31,884 --> 00:00:36,697
+When items would move, each one is listed
+with its status before and after.
+
+8
+00:00:37,499 --> 00:00:42,237
+The first switch adds the Instagram,
+Google Maps and website checks.
+
+9
+00:00:42,899 --> 00:00:46,999
+The second scores with the draft model
+instead of the published one,
+
+10
+00:00:47,049 --> 00:00:49,999
+which helps before you publish a model
+change.
+
+11
+00:00:50,801 --> 00:00:54,963
+The note at the bottom says it plainly:
+nothing has been saved.
+
+12
+00:00:55,613 --> 00:00:59,151
+To apply it, use Recalculate or Reverify.
+
+13
+00:00:59,826 --> 00:01:01,264
+Close the dialog.
+
+14
+00:01:02,069 --> 00:01:07,144
+With MCP, ask: preview the score of this
+lead if recalculated.
+
+15
+00:01:07,794 --> 00:01:12,674
+preview_lead_quality_recalculation gives
+the same dry run item by item,
+
+16
+00:01:12,694 --> 00:01:18,182
+and crm_preview_crm_lead_quality can add
+the outside checks or the draft.
+
+17
+00:01:19,984 --> 00:01:23,034
+Next, record evidence with a source link.
+
+18
+00:01:23,709 --> 00:01:25,147
+Thanks for watching.

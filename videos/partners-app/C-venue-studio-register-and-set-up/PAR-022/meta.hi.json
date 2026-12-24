@@ -1,0 +1,169 @@
+{
+  "id": "PAR-022",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "C",
+    "name": "Venue Studio: रजिस्टर और सेटअप"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "Venue Dashboard: venue filter, earnings और bookings tiles, quick actions, upcoming bookings, page tracking वाला publish card, और customise, reset और download।",
+  "covers": [
+    {
+      "topic": "What the Venue Dashboard is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: earnings, bookings and actions at a glance",
+      "start": 12.8,
+      "time": "0:12",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: venue owners daily",
+      "start": 23.1,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Tiles, quick actions and upcoming bookings",
+      "start": 27.3,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "Publish card and page tracking",
+      "start": 44.6,
+      "time": "0:44",
+      "seg": "s05"
+    },
+    {
+      "topic": "Customise layout and download",
+      "start": 56.1,
+      "time": "0:56",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: partner_brand_venue_owner_stats, venues_venue_pods_summary",
+      "start": 66.3,
+      "time": "1:06",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 91.83,
+  "title": "Venue dashboard",
+  "description": "Venue Dashboard: venue filter, earnings और bookings tiles, quick actions, upcoming bookings, page tracking वाला publish card, और customise, reset और download।",
+  "labels": [
+    "Partners App",
+    "Venue Studio",
+    "dashboard",
+    "insights"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 12.47,
+      "time": "0:12",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 22.82,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 27.04,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 66.02,
+      "time": "1:06",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 86.94,
+      "time": "1:26",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "partner_brand_venue_owner_stats",
+      "mode": "R"
+    },
+    {
+      "name": "venues_venue_pods_summary",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Summarise my venue numbers.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-022.hi.1080p.mp4",
+    "PAR-022.hi.720p.mp4",
+    "PAR-022.hi.480p.mp4",
+    "PAR-022.hi.360p.mp4",
+    "PAR-022.hi.srt",
+    "PAR-022.hi.vtt",
+    "PAR-022.hi.transcript.txt",
+    "PAR-022.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-022.hi.1080p.mp4",
+      "bytes": 14317529
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-022.hi.720p.mp4",
+      "bytes": 6397633
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-022.hi.480p.mp4",
+      "bytes": 3522738
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-022.hi.360p.mp4",
+      "bytes": 2209170
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T02:40:24.942Z",
+  "playlist_dir": "C-venue-studio-register-and-set-up"
+}

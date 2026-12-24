@@ -14,8 +14,8 @@ Onboarding staff and Super Admins set it.
 In Manage Roles, the Host role switch is the key. When Host is on, the category editor appears at the bottom of the dialog. Each row is a path from Super category to Category to Sub category.
 Add a row for each category the host may use, and press Save. If the person has no host profile yet, an info note says so. We close the dialog with Cancel, so no category changes.
 
-[0:54] Do it with MCP
+[0:58] Do it with MCP
 Do it with MCP. Ask which categories a host is approved for, then to add one. The assistant reads the current rows with hosts host by user. The write, hosts admin set host categories, replaces the whole list, so it must send the old rows back together with the new one.
 
-[1:16] Outro
+[1:20] Outro
 Thanks for watching.

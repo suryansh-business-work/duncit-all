@@ -1,0 +1,17 @@
+Matches table and shortlists
+
+The matches table lists the nearby records with their type, distance, CRM status, who is working on them, contact, category and two scores. Tick rows to measure routes or to save them as a shortlist.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:25 Why it exists
+0:30 What it is used for
+0:32 What you can do
+1:18 Do it with MCP
+1:30 Outro
+
+MCP tools: strategic_get_mapping_results (read-only), strategic_calculate_rule_compatibility (read-only), strategic_save_shortlist (writes)
+Sample prompt: "Save the top 3 matches of ANCHOR-DEMO-1 as a shortlist named 'First visits'."
+
+#Duncit #Onboarding #StrategicOnboarding #matches #shortlist #scores

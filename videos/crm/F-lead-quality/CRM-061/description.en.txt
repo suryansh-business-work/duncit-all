@@ -1,0 +1,17 @@
+Quality Analytics (2/2): cities, origins, gaps, top leads
+
+The lower half of Lead Quality Analytics: the top-scored leads, cities with the most scored leads, conversion by classification, leads from Lead Research against leads entered by hand, the research queue, and the evidence gaps: the criteria most often left unverified.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:22 Who uses it
+0:26 What you can do
+1:10 Do it with MCP
+1:24 Outro
+
+MCP tools: crm_crm_lead_quality_analytics (read-only)
+Sample prompt: "Which cities have the lowest lead quality?"
+
+#Duncit #CRM #leadquality #analytics #cities #evidencegaps #MCP

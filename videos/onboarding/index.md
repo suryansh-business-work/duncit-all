@@ -1,19 +1,19 @@
 # ONBOARDING portal: master video index
 
-30 of 95 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+38 of 95 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
 | A | Portal basics and MCP track | 5 | 5 |
 | B | Dashboard and profile | 3 | 3 |
-| C | Host onboarding | 3 | 13 |
+| C | Host onboarding | 4 | 13 |
 | D | Venue onboarding | 0 | 10 |
 | E | Brands and club admins | 0 | 8 |
 | F | Meetings | 0 | 10 |
 | G | Internal surveys | 0 | 6 |
 | H | External surveys | 0 | 11 |
-| I | Strategic Onboarding | 0 | 7 |
-| J | External Lead Discovery | 6 | 8 |
+| I | Strategic Onboarding | 5 | 7 |
+| J | External Lead Discovery | 8 | 8 |
 | K | Verification, content and settings | 7 | 7 |
 | L | APIs and integrations | 6 | 6 |
 | M | Onboarding Note Taker | 0 | 1 |
@@ -33,10 +33,18 @@
 | ONB-009 | C | Host additional requests: list, search and statuses | होस्ट अतिरिक्त अनुरोध: सूची, खोज और स्टेटस | 1:31 | 1:33 |
 | ONB-010 | C | Acknowledge a host request | होस्ट अनुरोध को एकनॉलेज करें | 1:28 | 1:32 |
 | ONB-011 | C | Approve or reject a host request | होस्ट अनुरोध को अप्रूव या रिजेक्ट करें | 1:32 | 1:36 |
+| ONB-012 | C | Onboarded hosts table | ऑनबोर्डेड होस्ट्स टेबल | 1:21 | 1:22 |
+| ONB-069 | I | The map and measuring distance | मैप और दूरी नापना | 1:28 | 1:36 |
+| ONB-070 | I | Matches table and shortlists | मैच टेबल और शॉर्टलिस्ट | 1:35 | 1:47 |
+| ONB-071 | I | The contact drawer | कॉन्टैक्ट ड्रॉअर | 1:33 | 1:36 |
+| ONB-072 | I | Import a PDF and export | PDF इम्पोर्ट और एक्सपोर्ट | 1:20 | 1:24 |
+| ONB-073 | I | Nearby settings: auto-refresh | नियरबाय सेटिंग: ऑटो-रिफ्रेश | 1:12 | 1:15 |
+| ONB-074 | J | External Lead Discovery: what it does and the anchors table | एक्सटर्नल लीड डिस्कवरी: क्या करता है और एंकर टेबल | 1:26 | 1:27 |
 | ONB-075 | J | Starting a research (1): radius, targets and sources | रिसर्च शुरू करना (1): रेडियस, टार्गेट और सोर्स | 1:22 | 1:27 |
 | ONB-076 | J | Starting a research (2): filters and repeat | रिसर्च शुरू करना (2): फ़िल्टर और रिपीट | 1:14 | 1:18 |
 | ONB-077 | J | The results workspace | रिजल्ट्स वर्कस्पेस | 1:24 | 1:27 |
 | ONB-078 | J | Research history, progress, refresh and export | रिसर्च हिस्ट्री, प्रोग्रेस, रिफ्रेश और एक्सपोर्ट | 1:28 | 1:31 |
+| ONB-079 | J | Score and contact drawers | स्कोर और कॉन्टैक्ट ड्रॉअर | 2:33 | 2:35 |
 | ONB-080 | J | Research schedules | रिसर्च शेड्यूल | 1:15 | 1:18 |
 | ONB-081 | J | Score weights | स्कोर वेट | 1:12 | 1:14 |
 | ONB-082 | K | Verification logs | वेरिफिकेशन लॉग | 1:19 | 1:22 |
@@ -123,6 +131,48 @@
 | Approve with notes | ONB-011 | 0:24 |
 | Reject needs a reason, delete confirms | ONB-011 | 0:43 |
 | MCP: hosts_approve_host_request, hosts_reject_host_request, hosts_delete_host_request | ONB-011 | 1:09 |
+| The Onboarded Hosts table | ONB-012 | 0:05 |
+| Why: one place for every host | ONB-012 | 0:13 |
+| Who uses it | ONB-012 | 0:19 |
+| The columns | ONB-012 | 0:23 |
+| Search, sort and the row menu | ONB-012 | 0:40 |
+| MCP: hosts_hosts_table, hosts_hosts | ONB-012 | 1:01 |
+| The map and the distances | ONB-069 | 0:05 |
+| Why: real travel distance | ONB-069 | 0:22 |
+| Who uses it | ONB-069 | 0:29 |
+| The legend, Fit all and Hide map | ONB-069 | 0:32 |
+| Measure driving and walking | ONB-069 | 0:46 |
+| MCP: strategic_get_mapping_results, strategic_calculate_distance | ONB-069 | 1:07 |
+| The matches table | ONB-070 | 0:05 |
+| Why: one saved list | ONB-070 | 0:26 |
+| Who uses it | ONB-070 | 0:30 |
+| Live status and rule scores | ONB-070 | 0:33 |
+| Tick rows and the Shortlists drawer | ONB-070 | 0:47 |
+| MCP: strategic_get_mapping_results, strategic_calculate_rule_compatibility, strategic_save_shortlist | ONB-070 | 1:18 |
+| The contact drawer | ONB-071 | 0:05 |
+| Why: every read is audited | ONB-071 | 0:33 |
+| Who uses it | ONB-071 | 0:39 |
+| Phone, address, Instagram and links | ONB-071 | 0:42 |
+| Messages and the audit log | ONB-071 | 1:01 |
+| MCP: onboarding_strategic_nearby_contact | ONB-071 | 1:15 |
+| Import and Download in the workspace | ONB-072 | 0:05 |
+| Why: bring lists in, share results out | ONB-072 | 0:21 |
+| Who uses it | ONB-072 | 0:25 |
+| Import a PDF | ONB-072 | 0:27 |
+| Download as PDF or Excel | ONB-072 | 0:43 |
+| MCP: onboarding_read_strategic_nearby_pdf, strategic_export_mapping | ONB-072 | 0:57 |
+| The Automatic update drawer | ONB-073 | 0:05 |
+| Why: lists stay fresh | ONB-073 | 0:18 |
+| Who uses it | ONB-073 | 0:22 |
+| Next update, last update and the counts | ONB-073 | 0:24 |
+| The switch, days, time and radius | ONB-073 | 0:36 |
+| MCP: onboarding_strategic_nearby_settings, onboarding_update_strategic_nearby_settings | ONB-073 | 0:54 |
+| What External Lead Discovery is | ONB-074 | 0:05 |
+| Why: new businesses, not existing ones | ONB-074 | 0:17 |
+| Who uses it | ONB-074 | 0:26 |
+| Tabs and columns | ONB-074 | 0:34 |
+| Bulk select, the row menu and the top buttons | ONB-074 | 0:55 |
+| MCP: strategic_list_anchors | ONB-074 | 1:11 |
 | Open the research form | ONB-075 | 0:05 |
 | Why: cost, relevance and no typed address | ONB-075 | 0:17 |
 | Who uses it | ONB-075 | 0:26 |
@@ -147,6 +197,12 @@
 | History, status and counts | ONB-078 | 0:28 |
 | Carry on, refresh, download and shortlists | ONB-078 | 0:50 |
 | MCP: strategic_get_research_status, strategic_refresh_research, strategic_retry_research, strategic_cancel_research, strategic_export_report | ONB-078 | 1:06 |
+| The Selected partner panel | ONB-079 | 0:05 |
+| Why: evidence and an audit trail | ONB-079 | 0:42 |
+| Who uses it | ONB-079 | 0:48 |
+| Two scores and the points | ONB-079 | 0:51 |
+| What is not proven, and the contact drawer | ONB-079 | 1:18 |
+| MCP: strategic_get_score_evidence, strategic_check_duplicates, strategic_get_partner_contact, strategic_calculate_compatibility, strategic_sync_crm | ONB-079 | 2:09 |
 | The Repeating research drawer | ONB-080 | 0:05 |
 | Why: fresh without manual starts | ONB-080 | 0:14 |
 | Who uses it | ONB-080 | 0:20 |

@@ -1,0 +1,113 @@
+1
+00:00:05,851 --> 00:00:10,369
+The Strategic Network tab shows who is
+around this person: partners,
+
+2
+00:00:10,389 --> 00:00:15,576
+CRM leads and businesses near a host,
+a venue or a community.
+
+3
+00:00:16,251 --> 00:00:17,601
+It is read only.
+
+4
+00:00:18,405 --> 00:00:19,305
+Why?
+
+5
+00:00:19,780 --> 00:00:25,085
+The onboarding team finds neighbours fast,
+and avoids adding someone Duncit already
+
+6
+00:00:25,105 --> 00:00:26,005
+knows.
+
+7
+00:00:26,569 --> 00:00:29,169
+The onboarding and city teams use it.
+
+8
+00:00:29,917 --> 00:00:31,892
+At the top you pick a profile.
+
+9
+00:00:32,555 --> 00:00:34,380
+This person is a Host.
+
+10
+00:00:35,042 --> 00:00:39,585
+Under it you read the centre of the
+search, the address, and how the location
+
+11
+00:00:39,605 --> 00:00:42,767
+was found, so you know how exact the map
+is.
+
+12
+00:00:43,548 --> 00:00:48,828
+The links under it are Check location
+again, Directions, Open partner record,
+
+13
+00:00:48,848 --> 00:00:51,148
+and Open in Strategic Onboarding.
+
+14
+00:00:51,811 --> 00:00:56,898
+Refresh research would start a new
+research run, so we only point at it.
+
+15
+00:00:57,510 --> 00:01:00,110
+Opening this tab never starts research.
+
+16
+00:01:00,911 --> 00:01:05,316
+Then come the map, with filters for Hosts,
+Venues and Communities,
+
+17
+00:01:05,336 --> 00:01:09,291
+and the table of partners around this
+person with name, type,
+
+18
+00:01:09,311 --> 00:01:13,261
+distance, driving time,
+quality and compatibility.
+
+19
+00:01:13,936 --> 00:01:17,911
+Here nothing is researched yet,
+so it says nothing found.
+
+20
+00:01:18,704 --> 00:01:19,929
+Do it with MCP.
+
+21
+00:01:20,154 --> 00:01:25,292
+Ask for the partners and CRM leads
+connected to a host, nearest first.
+
+22
+00:01:25,954 --> 00:01:31,547
+The assistant calls onboarding strategic
+user network, strategic get map network,
+
+23
+00:01:31,567 --> 00:01:33,692
+and strategic get connections.
+
+24
+00:01:34,354 --> 00:01:38,092
+All three only read, and none of them
+starts research.
+
+25
+00:01:39,899 --> 00:01:41,337
+Thanks for watching.

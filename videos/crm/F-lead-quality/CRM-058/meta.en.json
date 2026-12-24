@@ -1,0 +1,163 @@
+{
+  "id": "CRM-058",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Lead quality"
+  },
+  "order": 4,
+  "language": "en",
+  "summary": "See what a recheck would change before it is stored.",
+  "covers": [
+    {
+      "topic": "Preview changes",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Before and after",
+      "start": 23.4,
+      "time": "0:23",
+      "seg": "s04"
+    },
+    {
+      "topic": "Outside checks and the draft model",
+      "start": 37.5,
+      "time": "0:37",
+      "seg": "s05"
+    },
+    {
+      "topic": "Nothing is saved",
+      "start": 50.8,
+      "time": "0:50",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: preview a recheck",
+      "start": 62,
+      "time": "1:02",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 86.13,
+  "title": "Preview a score change",
+  "description": "Preview changes runs a dry recheck of one lead and shows the score before and after, item by item, without saving anything. Switches add the outside checks or score with the draft model.",
+  "labels": [
+    "CRM",
+    "lead quality",
+    "preview",
+    "dry run",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.8,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 18.8,
+      "time": "0:18",
+      "title": "Who uses it"
+    },
+    {
+      "start": 23.09,
+      "time": "0:23",
+      "title": "What you can do"
+    },
+    {
+      "start": 61.73,
+      "time": "1:01",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 79.64,
+      "time": "1:19",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "preview_lead_quality_recalculation",
+      "mode": "R"
+    },
+    {
+      "name": "crm_preview_crm_lead_quality",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Preview the score of this lead if recalculated.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-058.en.1080p.mp4",
+    "CRM-058.en.720p.mp4",
+    "CRM-058.en.480p.mp4",
+    "CRM-058.en.360p.mp4",
+    "CRM-058.en.srt",
+    "CRM-058.en.vtt",
+    "CRM-058.en.transcript.txt",
+    "CRM-058.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-058.en.1080p.mp4",
+      "bytes": 12954589
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-058.en.720p.mp4",
+      "bytes": 5876169
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-058.en.480p.mp4",
+      "bytes": 3193072
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-058.en.360p.mp4",
+      "bytes": 2042970
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "Preview is a read: nothing was saved."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T01:36:25.197Z",
+  "playlist_dir": "F-lead-quality"
+}

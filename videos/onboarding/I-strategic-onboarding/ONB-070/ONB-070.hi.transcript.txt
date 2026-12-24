@@ -1,0 +1,21 @@
+मैच टेबल और शॉर्टलिस्ट
+ONB-070 · HI
+
+[0:05] यह क्या है
+Matches table पास के records को उनके type, दूरी, CRM status, उन पर कौन काम कर रहा है, contact, category और दो scores के साथ दिखाती है। Rows tick करके routes नापिए या उन्हें shortlist में सेव कीजिए।
+
+[0:33] यह क्यों है
+Staff सबसे अच्छे candidates को follow up के लिए एक जगह रखते हैं।
+
+[0:38] किस काम आता है
+Onboarding managers।
+
+[0:41] आप क्या कर सकते हैं
+हर row live CRM status और यह दिखाती है कि उस lead पर कोई पहले से काम कर रहा है या नहीं। दोनों scores तय नियमों के points हैं, AI का अंदाज़ा कभी नहीं, और हर score को match panel से समझाया जा सकता है।
+Rows tick कीजिए, और दो buttons दिखते हैं: Measure routes और Shortlist। Shortlist tick किए partners को एक list के रूप में सेव करता है, दो सौ तक। Shortlists drawer सेव की हुई lists दिखाता है। मैं दो rows tick करता हूँ, Shortlist की ओर इशारा करता हूँ, और कुछ सेव नहीं करता।
+
+[1:28] MCP से कैसे करें
+असिस्टेंट matches और उनके rule scores पढ़ता है, फिर strategic save shortlist से top तीन सेव करता है, सेव होने वाले reason के साथ। वह कभी कोई lead नहीं जोड़ता।
+
+[1:42] समापन
+देखने के लिए धन्यवाद।

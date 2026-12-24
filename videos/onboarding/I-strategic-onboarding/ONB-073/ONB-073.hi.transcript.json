@@ -1,0 +1,56 @@
+{
+  "id": "ONB-073",
+  "lang": "hi",
+  "duration": 75.52,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.91,
+      "text": "Automatic update drawer दिखाता है कि nearby lists आख़िरी बार कब update हुईं और अगला update कब चलेगा, और इसमें switch, दिनों की संख्या, समय और नई list का radius है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.56,
+      "end": 22.03,
+      "text": "Lists बिना किसी के Refresh दबाए ताज़ा रहती हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.69,
+      "end": 24.46,
+      "text": "Onboarding managers।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.13,
+      "end": 39.28,
+      "text": "सबसे ऊपर आप अगला update और आख़िरी update पढ़ते हैं, कितनी lists update हुईं और कितनी फ़ेल हुईं, इसके साथ। इससे एक नज़र में पता चलता है कि schedule ठीक चल रहा है या नहीं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 39.94,
+      "end": 57.25,
+      "text": "Update automatically switch है। Every how many days rhythm तय करता है, Time घंटा, और Radius for a new list नई list का आकार, एक से पचास किलोमीटर के presets के साथ। Save इसे सेव करता है। मैं सिर्फ़ drawer पढ़ता हूँ।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 57.91,
+      "end": 69.26,
+      "text": "असिस्टेंट settings पढ़ता है, फिर onboarding update strategic nearby settings से बदलता है। वह update रुककर पहले आपकी हाँ माँगता है, और reason सेव होता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 70.92,
+      "end": 73.02,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

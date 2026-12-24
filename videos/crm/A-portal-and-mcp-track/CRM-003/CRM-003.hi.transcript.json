@@ -1,0 +1,77 @@
+{
+  "id": "CRM-003",
+  "lang": "hi",
+  "duration": 156.43,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 18.84,
+      "text": "CRM कनेक्टर Duncit MCP कंसोल पर एक निजी पता है। इसे Claude या ChatGPT जैसे AI असिस्टेंट में जोड़िए, और असिस्टेंट आपकी तरह CRM tool इस्तेमाल कर सकता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.49,
+      "end": 32.87,
+      "text": "यह क्यों है? आप पाँच पेज पर क्लिक करने की जगह सीधे शब्दों में पूछते हैं। हर tool आपकी अपनी परमिशन, हिस्ट्री और नोटिफ़िकेशन के साथ चलता है, बिल्कुल पोर्टल की तरह।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 33.52,
+      "end": 47.04,
+      "text": "इसे कौन इस्तेमाल करता है? वे CRM स्टाफ जिनके पास MCP user role है; super admin भी चल जाता है। ऐप को मंज़ूरी देते समय आप read only या read and write चुनते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 47.7,
+      "end": 60.28,
+      "text": "सबसे ऊपर वाला gateway पता आपके हर कंसोल तक पहुँचता है। CRM वाला पता ऐप को सिर्फ़ CRM के tool देता है। CRM वाली लाइन पर copy दबाइए।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 60.94,
+      "end": 84.8,
+      "text": "Set up your AI app में स्टेप लिखे हैं। Claude में Settings, फिर Connectors खोलिए, Duncit नाम से custom connector जोड़िए और पता पेस्ट कीजिए। Connect चुनिए, अपने सामान्य Duncit लॉगिन से साइन इन कीजिए और मंज़ूरी दीजिए। ChatGPT में ज़रूरत हो तो Developer mode चालू कीजिए, connector बनाइए और OAuth चुनिए।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 85.46,
+      "end": 97.75,
+      "text": "मंज़ूरी के बाद ऐप Connections में दिखता है: किसने मंज़ूर किया, read only या read and write, और आख़िरी बार कब इस्तेमाल हुआ। आप यहाँ कभी भी कनेक्शन ख़त्म कर सकते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 98.41,
+      "end": 115.43,
+      "text": "Tools पेज बताता है कि हर कनेक्टर क्या देता है। CRM चुनिए और venue lead खोजिए। Read tool सिर्फ़ देखते हैं। Write tool डेटा बदलते हैं। Destructive tool मिटाते हैं, और उनसे पहले आपकी हाँ चाहिए।"
+    },
+    {
+      "id": "s08",
+      "chapter": "do",
+      "start": 116.08,
+      "end": 130.54,
+      "text": "किसी tool को खोलिए और पढ़िए कि वह क्या करता है, उसे आपकी हाँ चाहिए या नहीं, और वह कौन से field लेता है, साथ में वह कारण भी जो उसे देना ही होता है। आपका असिस्टेंट भी यही पेज पढ़ता है।"
+    },
+    {
+      "id": "s09",
+      "chapter": "mcp",
+      "start": 131.2,
+      "end": 145.58,
+      "text": "असिस्टेंट से यही काम चार read-only tool करते हैं: मैं कौन हूँ, tool की लिस्ट, tool खोजना, और एक tool का ब्योरा। पूछिए: list the CRM tools I can use and tell me which ones change data."
+    },
+    {
+      "id": "s10",
+      "chapter": "outro",
+      "start": 147.25,
+      "end": 155.53,
+      "text": "अगले वीडियो में CRM MCP सुरक्षा: परमिशन, कारण, कन्फर्मेशन और लिमिट। धन्यवाद।"
+    }
+  ]
+}

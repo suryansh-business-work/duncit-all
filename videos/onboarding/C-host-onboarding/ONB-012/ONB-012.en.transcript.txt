@@ -1,0 +1,21 @@
+Onboarded hosts table
+ONB-012 · EN
+
+[0:05] What it is
+Onboarded Hosts is the master list of every host application and every host already onboarded.
+
+[0:12] Why it exists
+One place to find a host, see their status and decide what to open next.
+
+[0:18] What it is used for
+Onboarding managers who search or filter applicants.
+
+[0:23] What you can do
+The columns show the host number, the name as a link, contact, documents, categories, status, the Active or Inactive chip, the commission chip and the submitted date. Documents list the proofs a host gave.
+Search narrows the list, a column header sorts it, and the column chooser hides what you do not need. The row menu holds View, Edit, Review, Activate or Deactivate, and Hard delete.
+
+[1:01] Do it with MCP
+Ask for the hosts submitted lately and tell the assistant to leave ID numbers out. It reads them with hosts hosts table and hosts hosts. Both only read, so no host changes.
+
+[1:16] Outro
+Thanks for watching.

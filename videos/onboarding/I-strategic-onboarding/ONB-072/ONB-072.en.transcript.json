@@ -1,0 +1,56 @@
+{
+  "id": "ONB-072",
+  "lang": "en",
+  "duration": 80.35,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.74,
+      "text": "Import PDF reads a PDF into the workspace to show who is already in Duncit. Download gives a PDF report or an Excel sheet of the nearby list."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 21.25,
+      "end": 24.62,
+      "text": "Staff bring in outside lists and share the result."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.28,
+      "end": 27.09,
+      "text": "Onboarding managers."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.75,
+      "end": 42.37,
+      "text": "Import PDF opens a dialog where you choose a PDF. It reads the phones, emails and Instagram accounts in the file and shows who is already in Duncit. Nobody is added to the CRM."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.03,
+      "end": 56.93,
+      "text": "Download offers a PDF report or an Excel sheet. Each export gives a private link that lasts ten minutes, and it is written to the audit log. I only open the menu and press neither."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 57.58,
+      "end": 74.08,
+      "text": "The assistant exports the list with strategic export mapping, which gives a private link that lasts ten minutes and is audited. Reading a PDF with onboarding read strategic nearby pdf says which people Duncit already has, and saves nothing."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 75.75,
+      "end": 77.33,
+      "text": "Thanks for watching."
+    }
+  ]
+}

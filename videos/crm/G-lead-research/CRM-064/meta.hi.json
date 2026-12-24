@@ -1,0 +1,155 @@
+{
+  "id": "CRM-064",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "लीड रिसर्च"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "लीड बनने से पहले रिसर्च किए गए कैंडिडेट की क्यू पढ़ना, और MCP टेबल tool।",
+  "covers": [
+    {
+      "topic": "रिव्यू क्यू",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "कॉलम, डुप्लीकेट, बाक़ी सबूत",
+      "start": 28.5,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "सर्च और फ़िल्टर",
+      "start": 46.3,
+      "time": "0:46",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: क्यू",
+      "start": 61.2,
+      "time": "1:01",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 79.57,
+  "title": "लीड रिसर्च: रिव्यू क्यू",
+  "description": "Lead Research का रिव्यू क्यू: रिसर्च किए गए कैंडिडेट यहाँ इंतज़ार करते हैं, published Lead Quality model से स्कोर होकर, जब तक कोई उन्हें CRM में न जोड़े या रिजेक्ट न करे। कॉलम, सर्च, फ़िल्टर, डुप्लीकेट मिलान और बाक़ी सबूत।",
+  "labels": [
+    "CRM",
+    "Lead Research",
+    "review queue",
+    "candidates",
+    "duplicates",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.76,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 22.1,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 28.25,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 60.9,
+      "time": "1:00",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 72.85,
+      "time": "1:12",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_lead_candidates_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show candidates waiting for review with score above 60.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-064.hi.1080p.mp4",
+    "CRM-064.hi.720p.mp4",
+    "CRM-064.hi.480p.mp4",
+    "CRM-064.hi.360p.mp4",
+    "CRM-064.hi.srt",
+    "CRM-064.hi.vtt",
+    "CRM-064.hi.transcript.txt",
+    "CRM-064.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-064.hi.1080p.mp4",
+      "bytes": 19855299
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-064.hi.720p.mp4",
+      "bytes": 8327202
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-064.hi.480p.mp4",
+      "bytes": 4302408
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-064.hi.360p.mp4",
+      "bytes": 2632087
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": [
+      "s04#1 hover: not found: {\"text\":\"CRM matches\",\"nth\":0,\"exact\":false}"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only: the queue is searched and filtered, nothing is added or rejected. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T03:02:07.794Z",
+  "playlist_dir": "G-lead-research"
+}

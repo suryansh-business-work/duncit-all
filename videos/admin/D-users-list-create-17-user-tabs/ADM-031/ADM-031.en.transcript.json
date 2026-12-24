@@ -1,0 +1,63 @@
+{
+  "id": "ADM-031",
+  "lang": "en",
+  "duration": 93.36,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.98,
+      "text": "This is the working side of the Strategic Network tab: filters, contacts, shortlists and export."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.64,
+      "end": 20.86,
+      "text": "Why? It turns research into a short list, and every contact read is written to an audit log."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.51,
+      "end": 23.51,
+      "text": "Onboarding staff use it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 24.18,
+      "end": 32.97,
+      "text": "Use the Hosts, Venues and Communities filters to narrow what the map and table show, and Fit all to bring every result back into view."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 33.62,
+      "end": 49.25,
+      "text": "The table has columns for contact, CRM status and proofs. Opening a contact opens a drawer, and that read is logged. You can save a shortlist, and Download exports a report as PDF or Excel."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 49.91,
+      "end": 65.32,
+      "text": "Two scores are never mixed. Quality score is how good the record is. Compatibility is how well two records suit each other. Score evidence shows the sources behind both, and what is not proven."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 65.98,
+      "end": 87.08,
+      "text": "Do it with MCP. Ask why two records got a compatibility score, and what is not proven. The assistant calls strategic get score evidence. To read a business contact it calls strategic get partner contact, and that read is audited. strategic export report gives you the file."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 88.76,
+      "end": 90.33,
+      "text": "Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+DM Automation 1: AI auto-reply switches और caps
+
+DM Automation, भाग 1: वे नियम जो AI कभी नहीं तोड़ सकता, AI auto-reply का master switch, हर chat में auto-reply, नई chats का जवाब, भेजने से पहले पूछना, जवाब से पहले इंतज़ार, और हर chat और हर account की 24 घंटे की limits।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:33 कौन इस्तेमाल करता है
+0:37 आप क्या कर सकते हैं
+1:19 MCP से कैसे करें
+1:41 समापन
+
+MCP tools: marketing_social_dm_automation (सिर्फ़ पढ़ना), marketing_update_social_dm_automation (बदलाव)
+सैंपल प्रॉम्प्ट: "Show the DM automation switches and caps."
+
+#Duncit #Marketing #DMautomation #AIautoreply #limits #approvals

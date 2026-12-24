@@ -1,0 +1,21 @@
+The contact drawer
+ONB-071 · EN
+
+[0:05] What it is
+The contact drawer of a match shows its phone, its source, the address, the Instagram link and the CRM status, with buttons to open the CRM lead and the directions.
+
+[0:32] Why it exists
+Contact details are sensitive, so every read is written to the audit log.
+
+[0:38] What it is used for
+Staff only, with the right access.
+
+[0:42] What you can do
+The phone shows where it came from, here a CRM lead, with a link to the source and a Copy phone button. Below are the address, the Instagram link and the CRM status. Open CRM lead jumps to the lead, and Directions opens the route in Google Maps.
+Call, WhatsApp and email go through the CRM lead, so every message is logged there. And the drawer states that opening contacts is recorded in the audit log, so every look is traceable.
+
+[1:15] Do it with MCP
+The assistant reads one match with onboarding strategic nearby contact. It only reads, and the read is written to the audit log. Tell it to leave the phone number out.
+
+[1:28] Outro
+Thanks for watching.

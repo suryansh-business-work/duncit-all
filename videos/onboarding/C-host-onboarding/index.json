@@ -628,6 +628,213 @@
      "360p"
     ]
    }
+  },
+  {
+   "id": "ONB-012",
+   "playlist": "C",
+   "order": 4,
+   "path": "C-host-onboarding/ONB-012",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Onboarded hosts table",
+    "hi": "ऑनबोर्डेड होस्ट्स टेबल"
+   },
+   "duration_seconds": {
+    "en": 81.6,
+    "hi": 82.67
+   },
+   "summary": {
+    "en": "Onboarded Hosts is the master list of every host application and every host already onboarded.",
+    "hi": "Onboarded Hosts हर host application और हर onboarded host की master list है।"
+   },
+   "tags": [
+    "Onboarding",
+    "hosts",
+    "table",
+    "columns",
+    "search"
+   ],
+   "mcp_tools": [
+    {
+     "name": "hosts_hosts_table",
+     "mode": "R"
+    },
+    {
+     "name": "hosts_hosts",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.87,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 18.74,
+      "time": "0:18",
+      "title": "What it is used for"
+     },
+     {
+      "start": 23.18,
+      "time": "0:23",
+      "title": "What you can do"
+     },
+     {
+      "start": 61.13,
+      "time": "1:01",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 76.69,
+      "time": "1:16",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 11.42,
+      "time": "0:11",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 18.54,
+      "time": "0:18",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 23.31,
+      "time": "0:23",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 61.7,
+      "time": "1:01",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 77.75,
+      "time": "1:17",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The Onboarded Hosts table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one place for every host",
+      "start": 13.2,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 19,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "The columns",
+      "start": 23.5,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search, sort and the row menu",
+      "start": 40.6,
+      "time": "0:40",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_hosts_table, hosts_hosts",
+      "start": 61.4,
+      "time": "1:01",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The Onboarded Hosts table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one place for every host",
+      "start": 11.7,
+      "time": "0:11",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 18.8,
+      "time": "0:18",
+      "seg": "s03"
+     },
+     {
+      "topic": "The columns",
+      "start": 23.6,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search, sort and the row menu",
+      "start": 40.7,
+      "time": "0:40",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_hosts_table, hosts_hosts",
+      "start": 62,
+      "time": "1:01",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
   }
  ],
  "topics": [
@@ -988,6 +1195,126 @@
    "title": "होस्ट अनुरोध को अप्रूव या रिजेक्ट करें",
    "start": 72.5,
    "time": "1:12",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "The Onboarded Hosts table",
+   "language": "en",
+   "video": "ONB-012",
+   "title": "Onboarded hosts table",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Why: one place for every host",
+   "language": "en",
+   "video": "ONB-012",
+   "title": "Onboarded hosts table",
+   "start": 13.2,
+   "time": "0:13",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-012",
+   "title": "Onboarded hosts table",
+   "start": 19,
+   "time": "0:19",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "The columns",
+   "language": "en",
+   "video": "ONB-012",
+   "title": "Onboarded hosts table",
+   "start": 23.5,
+   "time": "0:23",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Search, sort and the row menu",
+   "language": "en",
+   "video": "ONB-012",
+   "title": "Onboarded hosts table",
+   "start": 40.6,
+   "time": "0:40",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "MCP: hosts_hosts_table, hosts_hosts",
+   "language": "en",
+   "video": "ONB-012",
+   "title": "Onboarded hosts table",
+   "start": 61.4,
+   "time": "1:01",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "The Onboarded Hosts table",
+   "language": "hi",
+   "video": "ONB-012",
+   "title": "ऑनबोर्डेड होस्ट्स टेबल",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Why: one place for every host",
+   "language": "hi",
+   "video": "ONB-012",
+   "title": "ऑनबोर्डेड होस्ट्स टेबल",
+   "start": 11.7,
+   "time": "0:11",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-012",
+   "title": "ऑनबोर्डेड होस्ट्स टेबल",
+   "start": 18.8,
+   "time": "0:18",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "The columns",
+   "language": "hi",
+   "video": "ONB-012",
+   "title": "ऑनबोर्डेड होस्ट्स टेबल",
+   "start": 23.6,
+   "time": "0:23",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Search, sort and the row menu",
+   "language": "hi",
+   "video": "ONB-012",
+   "title": "ऑनबोर्डेड होस्ट्स टेबल",
+   "start": 40.7,
+   "time": "0:40",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "MCP: hosts_hosts_table, hosts_hosts",
+   "language": "hi",
+   "video": "ONB-012",
+   "title": "ऑनबोर्डेड होस्ट्स टेबल",
+   "start": 62,
+   "time": "1:01",
    "playlist": "C",
    "playlist_name": "Host onboarding"
   }

@@ -8,7 +8,7 @@
   },
   "order": 8,
   "language": "en",
-  "summary": "The list of Super category, Category and Sub category that a host is approved for. You see the Host role switch in Portal Access, which opens the editor, the category rows, and why the list limits which pods a host can create. The dialog is closed without saving.",
+  "summary": "The list of Super category, Category and Sub category that a host is approved for. You see the Host role switch in Portal Access, which opens the editor, the category rows, and why the list limits which pods a host can create. The dialog is closed without saving. Filmed on a real approved host, read-only.",
   "covers": [
     {
       "topic": "What host categories are",
@@ -36,20 +36,20 @@
     },
     {
       "topic": "Add rows, save; Cancel",
-      "start": 40.2,
-      "time": "0:40",
+      "start": 44.3,
+      "time": "0:44",
       "seg": "s05"
     },
     {
       "topic": "MCP: hosts_host_by_user, hosts_admin_set_host_categories",
-      "start": 55.2,
-      "time": "0:55",
+      "start": 59.3,
+      "time": "0:59",
       "seg": "s06"
     }
   ],
-  "duration_seconds": 81.7,
+  "duration_seconds": 85.8,
   "title": "Host categories editor for HOST users",
-  "description": "The list of Super category, Category and Sub category that a host is approved for. You see the Host role switch in Portal Access, which opens the editor, the category rows, and why the list limits which pods a host can create. The dialog is closed without saving.",
+  "description": "The list of Super category, Category and Sub category that a host is approved for. You see the Host role switch in Portal Access, which opens the editor, the category rows, and why the list limits which pods a host can create. The dialog is closed without saving. Filmed on a real approved host, read-only.",
   "labels": [
     "Admin",
     "user details",
@@ -64,33 +64,33 @@
       "title": "Intro"
     },
     {
-      "start": 5.51,
+      "start": 5.5,
       "time": "0:05",
       "title": "What it is"
     },
     {
-      "start": 16.22,
+      "start": 16.23,
       "time": "0:16",
       "title": "Why it exists"
     },
     {
-      "start": 21.09,
+      "start": 21.1,
       "time": "0:21",
       "title": "Who uses it"
     },
     {
-      "start": 24.82,
+      "start": 24.84,
       "time": "0:24",
       "title": "What you can do"
     },
     {
-      "start": 54.86,
-      "time": "0:54",
+      "start": 58.97,
+      "time": "0:58",
       "title": "Do it with MCP"
     },
     {
-      "start": 76.81,
-      "time": "1:16",
+      "start": 80.91,
+      "time": "1:20",
       "title": "Outro"
     }
   ],
@@ -125,25 +125,25 @@
       "label": "1080p",
       "height": 1080,
       "file": "ADM-025.en.1080p.mp4",
-      "bytes": 10859899
+      "bytes": 11782129
     },
     {
       "label": "720p",
       "height": 720,
       "file": "ADM-025.en.720p.mp4",
-      "bytes": 5165581
+      "bytes": 5615222
     },
     {
       "label": "480p",
       "height": 480,
       "file": "ADM-025.en.480p.mp4",
-      "bytes": 2766651
+      "bytes": 2971041
     },
     {
       "label": "360p",
       "height": 360,
       "file": "ADM-025.en.360p.mp4",
-      "bytes": 1756522
+      "bytes": 1888149
     }
   ],
   "fps": 30,
@@ -160,7 +160,7 @@
     "ok": true,
     "errors": []
   },
-  "generated_at": "2026-12-24T00:04:34.052Z",
+  "generated_at": "2026-12-24T01:56:32.777Z",
   "playlist_dir": "D-users-list-create-17-user-tabs",
   "needs_decision": "Categories are looked at and never added or saved: the list limits which pods a real host can create. The MCP write replaces the whole list, so the card tells the assistant to read the current rows first."
 }

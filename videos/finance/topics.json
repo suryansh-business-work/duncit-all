@@ -3386,7 +3386,7 @@
    "language": "hi",
    "video": "FIN-033",
    "title": "Backout refund breakup: कैश, कॉइन और earn-revoke",
-   "start": 18.8,
+   "start": 18.9,
    "time": "0:18",
    "playlist": "F",
    "playlist_name": "Cancellations and refunds"
@@ -3396,7 +3396,7 @@
    "language": "hi",
    "video": "FIN-033",
    "title": "Backout refund breakup: कैश, कॉइन और earn-revoke",
-   "start": 32.6,
+   "start": 32.7,
    "time": "0:32",
    "playlist": "F",
    "playlist_name": "Cancellations and refunds"
@@ -3416,7 +3416,7 @@
    "language": "hi",
    "video": "FIN-033",
    "title": "Backout refund breakup: कैश, कॉइन और earn-revoke",
-   "start": 86.8,
+   "start": 86.9,
    "time": "1:26",
    "playlist": "F",
    "playlist_name": "Cancellations and refunds"
@@ -4762,7 +4762,7 @@
    "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
   },
   {
-   "topic": "MCP: finance_release_payroll",
+   "topic": "MCP: finance_release_hr_payroll_run",
    "language": "en",
    "video": "FIN-047",
    "title": "Payroll part 2: release, send back and pay held",
@@ -4812,7 +4812,7 @@
    "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
   },
   {
-   "topic": "MCP: finance_release_payroll",
+   "topic": "MCP: finance_release_hr_payroll_run",
    "language": "hi",
    "video": "FIN-047",
    "title": "Payroll भाग 2: रिलीज़, send back और pay held",

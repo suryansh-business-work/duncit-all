@@ -1,0 +1,21 @@
+Verification logs: vendor checks and bank checks
+ADM-027 · EN
+
+[0:05] What it is
+Under the review rows there is a log of every check made for this person: the vendor checks, and the bank checks.
+
+[0:13] Why it exists
+Why? It proves what a vendor answered, and who made each decision.
+
+[0:19] Who uses it
+Reviewers and auditors use it.
+
+[0:22] What you can do
+The vendor checks table lists when each check ran, which check it was, the document, the vendor, the outcome, and the mode. Use the filters to narrow to one outcome.
+The bank checks table shows the small test payment of one rupee sent to confirm an account, with its message or the last four digits. The past reviews show the outcome and who decided.
+
+[0:48] Do it with MCP
+Do it with MCP. Ask for the last ten verification vendor checks for a person, with their outcomes. The assistant calls users verification logs table, which only reads, with the same query as this table.
+
+[1:04] Outro
+Thanks for watching.

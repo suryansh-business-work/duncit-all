@@ -1,0 +1,17 @@
+Message several followers at once
+
+Messaging several followers at once: tick people, the bar shows how many are chosen and who is left out and why, the {name} variable and tracked links, and a queue that sends at a safe pace and can be cancelled.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:10 Why it exists
+0:19 Who uses it
+0:23 What you can do
+0:56 Do it with MCP
+1:16 Outro
+
+MCP tools: marketing_social_follower_bulk_preview (read-only), marketing_queue_social_follower_messages (writes), marketing_cancel_social_follower_messages (writes)
+Sample prompt: "Preview a message to everyone who can be reached; do not queue."
+
+#Duncit #Marketing #bulkmessage #followers #queue #outreach

@@ -1,0 +1,17 @@
+Account Health: score, adjust and history
+
+A 0 to 100 standing score with a red, yellow or green band. You see the ring and its base, adjustment and final numbers, the Adjust dialog (opened and cancelled, never saved) and the adjustment history.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:21 Who uses it
+0:24 What you can do
+1:04 Do it with MCP
+1:27 Outro
+
+MCP tools: users_user_account_health (read-only), users_adjust_health (writes), users_edit_adjustment (writes), users_delete_adjustment (writes)
+Sample prompt: "Reduce Asha's account health by 10 with the remark 'Repeated late cancellations'. Preview first."
+
+#Duncit #Admin #userdetails #accounthealth #adjust #history

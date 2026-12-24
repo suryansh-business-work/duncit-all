@@ -1,0 +1,22 @@
+Payment और Refund लॉग्स, कॉइन लेजर के साथ
+ADM-037 · HI
+
+[0:05] यह क्या है
+Payment & Refund Logs tab एक व्यक्ति का आया पैसा, लौटा पैसा और Duncit Coins दिखाता है। यह सिर्फ़ दिखाता है; यहाँ से पैसा नहीं हिलता।
+
+[0:16] यह क्यों है
+क्यों? Support Finance console खोले बिना payment का सवाल सुलझा सकता है।
+
+[0:23] कौन इस्तेमाल करता है
+Support और finance teams इसे इस्तेमाल करती हैं।
+
+[0:27] आप क्या कर सकते हैं
+ऊपर चार tiles हैं। Net business मतलब paid में से refunded घटाकर। Total paid हर captured payment गिनता है, failed payments की संख्या के साथ। Refunded बताता है कितने refunds हुए। Coin balance बताता है इस व्यक्ति के पास कितने coins हैं।
+Payments table हर payment दिखाती है: उसका Razorpay order, Duncit reference, किसलिए था, amount, status और इस्तेमाल हुए coins। उसके नीचे Refunds table हर refund को वजह और करने वाले के नाम के साथ दिखाती है।
+सबसे नीचे Duncit Coin ledger है: हर credit या debit, उसके बाद का balance, source और एक note। इसे पढ़ने के लिए coins की permission चाहिए।
+
+[1:15] MCP से कैसे करें
+MCP से करें। पूछिए कि किसी व्यक्ति ने कितना दिया, कितना refund हुआ, और coin balance क्या है। असिस्टेंट finance user finance summary, finance payments table, finance user refunds table, और loyalty coin transactions table चलाता है। चारों सिर्फ़ पढ़ते हैं।
+
+[1:37] समापन
+देखने के लिए धन्यवाद।

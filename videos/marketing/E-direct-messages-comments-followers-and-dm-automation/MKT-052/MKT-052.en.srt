@@ -1,0 +1,88 @@
+1
+00:00:05,852 --> 00:00:09,615
+Under the cards is the list itself,
+one row per follower.
+
+2
+00:00:10,408 --> 00:00:11,308
+Why?
+
+3
+00:00:11,783 --> 00:00:16,888
+Whether someone can be messaged is decided
+in one place, by the network's rules and
+
+4
+00:00:16,908 --> 00:00:19,046
+by our own do-not-message list.
+
+5
+00:00:19,838 --> 00:00:23,563
+It is used for outreach to people who
+already wrote to us.
+
+6
+00:00:24,346 --> 00:00:27,989
+Pick a network with the chips,
+search a username or name,
+
+7
+00:00:28,009 --> 00:00:30,859
+or switch on only who can be messaged now.
+
+8
+00:00:31,521 --> 00:00:35,914
+The columns show the network,
+the account, whether they can be messaged,
+
+9
+00:00:35,934 --> 00:00:39,384
+the status, where we know them from,
+and the dates.
+
+10
+00:00:40,174 --> 00:00:45,379
+Each row has Message, Open chat and Open
+profile, and a do-not-message switch so
+
+11
+00:00:45,399 --> 00:00:49,037
+automated and bulk messages skip that
+person for good.
+
+12
+00:00:49,712 --> 00:00:51,974
+We do not message anyone here.
+
+13
+00:00:52,779 --> 00:00:57,254
+With MCP, ask: list followers who can be
+messaged now.
+
+14
+00:00:57,917 --> 00:00:59,879
+The assistant reads
+marketing_social_followers_table.
+
+15
+00:01:02,104 --> 00:01:05,947
+marketing_send_social_follower_message
+asks you to confirm,
+
+16
+00:01:05,967 --> 00:01:10,322
+marketing_record_social_follower_message
+records one sent elsewhere,
+
+17
+00:01:10,342 --> 00:01:14,479
+and its bulk do-not-message tool takes up
+to two hundred at once.
+
+18
+00:01:16,295 --> 00:01:19,533
+Next, Message several followers at once.
+
+19
+00:01:20,195 --> 00:01:21,633
+Thanks for watching.

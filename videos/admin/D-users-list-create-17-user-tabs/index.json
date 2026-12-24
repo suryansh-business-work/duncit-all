@@ -1459,11 +1459,11 @@
     "hi": "HOST यूज़र के लिए Host categories एडिटर"
    },
    "duration_seconds": {
-    "en": 81.7,
-    "hi": 84.73
+    "en": 85.8,
+    "hi": 89.8
    },
    "summary": {
-    "en": "The list of Super category, Category and Sub category that a host is approved for. You see the Host role switch in Portal Access, which opens the editor, the category rows, and why the list limits which pods a host can create. The dialog is closed without saving.",
+    "en": "The list of Super category, Category and Sub category that a host is approved for. You see the Host role switch in Portal Access, which opens the editor, the category rows, and why the list limits which pods a host can create. The dialog is closed without saving. Filmed on a real approved host, read-only.",
     "hi": "Super category, Category और Sub category की वह list जिसके लिए host approved है। आप Portal Access में Host role switch देखेंगे, जो editor खोलता है, category rows, और यह कि यह list तय करती है कि host कौन से pods बना सकता है। Dialog बिना सेव किए बंद होता है।"
    },
    "tags": [
@@ -1491,33 +1491,33 @@
       "title": "Intro"
      },
      {
-      "start": 5.51,
+      "start": 5.5,
       "time": "0:05",
       "title": "What it is"
      },
      {
-      "start": 16.22,
+      "start": 16.23,
       "time": "0:16",
       "title": "Why it exists"
      },
      {
-      "start": 21.09,
+      "start": 21.1,
       "time": "0:21",
       "title": "Who uses it"
      },
      {
-      "start": 24.82,
+      "start": 24.84,
       "time": "0:24",
       "title": "What you can do"
      },
      {
-      "start": 54.86,
-      "time": "0:54",
+      "start": 58.97,
+      "time": "0:58",
       "title": "Do it with MCP"
      },
      {
-      "start": 76.81,
-      "time": "1:16",
+      "start": 80.91,
+      "time": "1:20",
       "title": "Outro"
      }
     ],
@@ -1533,28 +1533,28 @@
       "title": "यह क्या है"
      },
      {
-      "start": 15.97,
+      "start": 15.96,
       "time": "0:15",
       "title": "यह क्यों है"
      },
      {
-      "start": 21.75,
+      "start": 21.73,
       "time": "0:21",
       "title": "कौन इस्तेमाल करता है"
      },
      {
-      "start": 25.98,
+      "start": 25.97,
       "time": "0:25",
       "title": "आप क्या कर सकते हैं"
      },
      {
-      "start": 56.66,
-      "time": "0:56",
+      "start": 61.72,
+      "time": "1:01",
       "title": "MCP से कैसे करें"
      },
      {
-      "start": 79.83,
-      "time": "1:19",
+      "start": 84.9,
+      "time": "1:24",
       "title": "समापन"
      }
     ]
@@ -1587,14 +1587,14 @@
      },
      {
       "topic": "Add rows, save; Cancel",
-      "start": 40.2,
-      "time": "0:40",
+      "start": 44.3,
+      "time": "0:44",
       "seg": "s05"
      },
      {
       "topic": "MCP: hosts_host_by_user, hosts_admin_set_host_categories",
-      "start": 55.2,
-      "time": "0:55",
+      "start": 59.3,
+      "time": "0:59",
       "seg": "s06"
      }
     ],
@@ -1625,15 +1625,3018 @@
      },
      {
       "topic": "Add rows, save; Cancel",
-      "start": 40.3,
-      "time": "0:40",
+      "start": 45.3,
+      "time": "0:45",
       "seg": "s05"
      },
      {
       "topic": "MCP: hosts_host_by_user, hosts_admin_set_host_categories",
-      "start": 57,
+      "start": 62,
+      "time": "1:02",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-026",
+   "playlist": "D",
+   "order": 9,
+   "path": "D-users-list-create-17-user-tabs/ADM-026",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Verification tab: approve or reject KYC",
+    "hi": "Verification टैब: KYC Approve या Reject करें"
+   },
+   "duration_seconds": {
+    "en": 77.1,
+    "hi": 81.43
+   },
+   "summary": {
+    "en": "The rows for Identity, Address, Email, Phone, WhatsApp, Aadhaar, PAN and Bank account. You see the Type, Status, Details and Review columns, the statuses Not verified, Under review, Approved and Rejected, and where Approve and Reject sit. No verification is approved or rejected.",
+    "hi": "Identity, Address, Email, Phone, WhatsApp, Aadhaar, PAN और Bank account की rows। आप Type, Status, Details और Review columns, status Not verified, Under review, Approved और Rejected, और Approve और Reject कहाँ हैं, देखेंगे। कोई verification approve या reject नहीं होती।"
+   },
+   "tags": [
+    "Admin",
+    "user details",
+    "verification",
+    "KYC",
+    "approve",
+    "reject"
+   ],
+   "mcp_tools": [
+    {
+     "name": "users_user_verifications_table",
+     "mode": "R"
+    },
+    {
+     "name": "users_review_verification",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.96,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.83,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.27,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 50.39,
+      "time": "0:50",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 72.19,
+      "time": "1:12",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.98,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.64,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 27.85,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 53.59,
+      "time": "0:53",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 76.55,
+      "time": "1:16",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The verification rows",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: payouts follow checked identity",
+      "start": 16.3,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who reviews",
+      "start": 22.1,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Status, document and vendor result",
+      "start": 25.6,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Approve, or Reject with a reason",
+      "start": 38.6,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: users_user_verifications_table, users_review_verification",
+      "start": 50.7,
+      "time": "0:50",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The verification rows",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: payouts follow checked identity",
+      "start": 16.3,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who reviews",
+      "start": 23.9,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Status, document and vendor result",
+      "start": 28.2,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Approve, or Reject with a reason",
+      "start": 41.9,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: users_user_verifications_table, users_review_verification",
+      "start": 53.9,
+      "time": "0:53",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-027",
+   "playlist": "D",
+   "order": 10,
+   "path": "D-users-list-create-17-user-tabs/ADM-027",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Verification logs: vendor checks and bank checks",
+    "hi": "Verification logs: वेंडर चेक और बैंक चेक"
+   },
+   "duration_seconds": {
+    "en": 69.4,
+    "hi": 73.97
+   },
+   "summary": {
+    "en": "The log under the review rows. You see the vendor checks table with When, Check, Document, Vendor and Outcome, the bank checks table with its filters, and the past reviews, with who decided. Everything is read only.",
+    "hi": "Review rows के नीचे का log। आप When, Check, Document, Vendor और Outcome वाली vendor checks table, filters वाली bank checks table, और past reviews, और किसने तय किया, देखेंगे। सब कुछ read only है।"
+   },
+   "tags": [
+    "Admin",
+    "user details",
+    "verification logs",
+    "vendor check",
+    "bank check"
+   ],
+   "mcp_tools": [
+    {
+     "name": "users_verification_logs_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.19,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 19.42,
+      "time": "0:19",
+      "title": "Who uses it"
+     },
+     {
+      "start": 22.32,
+      "time": "0:22",
+      "title": "What you can do"
+     },
+     {
+      "start": 48.12,
+      "time": "0:48",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 64.49,
+      "time": "1:04",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 12.67,
+      "time": "0:12",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 19.92,
+      "time": "0:19",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 23.66,
+      "time": "0:23",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 51.7,
+      "time": "0:51",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 69.05,
+      "time": "1:09",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The verification log",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: proof of answers and decisions",
+      "start": 13.5,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses the log",
+      "start": 19.7,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "Vendor checks and their filters",
+      "start": 22.6,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "Bank checks and past reviews",
+      "start": 35.2,
+      "time": "0:35",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: users_verification_logs_table",
+      "start": 48.4,
+      "time": "0:48",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The verification log",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: proof of answers and decisions",
+      "start": 13,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses the log",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Vendor checks and their filters",
+      "start": 24,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Bank checks and past reviews",
+      "start": 37.1,
+      "time": "0:37",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: users_verification_logs_table",
+      "start": 52,
+      "time": "0:51",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-028",
+   "playlist": "D",
+   "order": 11,
+   "path": "D-users-list-create-17-user-tabs/ADM-028",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Interests and Badges tabs",
+    "hi": "Interests और Badges टैब"
+   },
+   "duration_seconds": {
+    "en": 63.1,
+    "hi": 67.57
+   },
+   "summary": {
+    "en": "What a person likes and the badges they earned. You see the interest chips grouped by level, Super category, Category and Subcategory, and then the grid of badges the person was awarded. Both tabs are read only.",
+    "hi": "व्यक्ति को क्या पसंद है और उसने कौन से badges कमाए। आप level के हिसाब से interest chips, Super category, Category और Subcategory, और फिर व्यक्ति को मिले badges का grid देखेंगे। दोनों tabs read only हैं।"
+   },
+   "tags": [
+    "Admin",
+    "user details",
+    "interests",
+    "badges"
+   ],
+   "mcp_tools": [
+    {
+     "name": "users_user",
+     "mode": "R"
+    },
+    {
+     "name": "engagement_user_badges",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.26,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 19.39,
+      "time": "0:19",
+      "title": "Who uses it"
+     },
+     {
+      "start": 22.84,
+      "time": "0:22",
+      "title": "What you can do"
+     },
+     {
+      "start": 43.05,
+      "time": "0:43",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 58.21,
+      "time": "0:58",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.9,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 21.48,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 25.19,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 46.23,
+      "time": "0:46",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 62.67,
+      "time": "1:02",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Interests and badges",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: explain recommendations and rewards",
+      "start": 12.6,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who looks",
+      "start": 19.7,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "Interest chips by level",
+      "start": 23.1,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "The badges grid",
+      "start": 33,
+      "time": "0:32",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: users_user, engagement_user_badges",
+      "start": 43.3,
+      "time": "0:43",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Interests and badges",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: explain recommendations and rewards",
+      "start": 14.2,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who looks",
+      "start": 21.8,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Interest chips by level",
+      "start": 25.5,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "The badges grid",
+      "start": 35.6,
+      "time": "0:35",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: users_user, engagement_user_badges",
+      "start": 46.5,
+      "time": "0:46",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-029",
+   "playlist": "D",
+   "order": 12,
+   "path": "D-users-list-create-17-user-tabs/ADM-029",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Surveys tab: onboarding and external surveys",
+    "hi": "Surveys टैब: ऑनबोर्डिंग और एक्सटर्नल सर्वे"
+   },
+   "duration_seconds": {
+    "en": 71.4,
+    "hi": 75.6
+   },
+   "summary": {
+    "en": "The read only answers from the venue and host onboarding surveys and the surveys on duncit.com. You see the Surveys tab and its External surveys table.",
+    "hi": "Venue और host onboarding surveys और duncit.com के surveys के read only जवाब। आप Surveys tab और उसकी External surveys table देखेंगे।"
+   },
+   "tags": [
+    "Admin",
+    "user details",
+    "surveys",
+    "onboarding",
+    "external surveys"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_user_survey_responses",
+     "mode": "R"
+    },
+    {
+     "name": "onboarding_user_external_survey_responses",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.32,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 19.12,
+      "time": "0:19",
+      "title": "Who uses it"
+     },
+     {
+      "start": 22.94,
+      "time": "0:22",
+      "title": "What you can do"
+     },
+     {
+      "start": 48.2,
+      "time": "0:48",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 66.51,
+      "time": "1:06",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 12.72,
+      "time": "0:12",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 20.65,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 24.91,
+      "time": "0:24",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 51.35,
+      "time": "0:51",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 70.71,
+      "time": "1:10",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Survey answers",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: see what a partner told us",
+      "start": 12.6,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "Onboarding answers",
+      "start": 23.2,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "External surveys table",
+      "start": 33.9,
+      "time": "0:33",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: crm_user_survey_responses, onboarding_user_external_survey_responses",
+      "start": 48.5,
+      "time": "0:48",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Survey answers",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: see what a partner told us",
+      "start": 13,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 21,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Onboarding answers",
+      "start": 25.2,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "External surveys table",
+      "start": 36.3,
+      "time": "0:36",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: crm_user_survey_responses, onboarding_user_external_survey_responses",
+      "start": 51.7,
+      "time": "0:51",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-030",
+   "playlist": "D",
+   "order": 13,
+   "path": "D-users-list-create-17-user-tabs/ADM-030",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Strategic network tab: who is around this person",
+    "hi": "Strategic network टैब: इस व्यक्ति के आस-पास कौन है"
+   },
+   "duration_seconds": {
+    "en": 104.47,
+    "hi": 113.73
+   },
+   "summary": {
+    "en": "A researched map and table of partners, CRM leads and businesses near a host, a venue or a community. You see the profile picker, the centre of the search, the links, the map filters and the table.",
+    "hi": "किसी host, venue या community के आस-पास के partners, CRM leads और businesses का researched map और table। आप profile picker, search का centre, links, map filters और table देखेंगे।"
+   },
+   "tags": [
+    "Admin",
+    "user details",
+    "strategic network",
+    "onboarding",
+    "map"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_strategic_user_network",
+     "mode": "R"
+    },
+    {
+     "name": "strategic_get_map_network",
+     "mode": "R"
+    },
+    {
+     "name": "strategic_get_connections",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.06,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.23,
+      "time": "0:26",
+      "title": "Who uses it"
+     },
+     {
+      "start": 29.58,
+      "time": "0:29",
+      "title": "What you can do"
+     },
+     {
+      "start": 78.36,
+      "time": "1:18",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 99.56,
+      "time": "1:39",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.95,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.9,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 32.84,
+      "time": "0:32",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 86.7,
+      "time": "1:26",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 108.83,
+      "time": "1:48",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Strategic network",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: find neighbours, avoid duplicates",
+      "start": 18.4,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 26.5,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Profile and centre of the search",
+      "start": 29.9,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Links and Refresh research",
+      "start": 43.5,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "Map and table",
+      "start": 60.9,
+      "time": "1:00",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: onboarding_strategic_user_network, strategic_get_map_network, strategic_get_connections",
+      "start": 78.7,
+      "time": "1:18",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Strategic network",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: find neighbours, avoid duplicates",
+      "start": 19.2,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Profile and centre of the search",
+      "start": 33.1,
+      "time": "0:33",
+      "seg": "s04"
+     },
+     {
+      "topic": "Links and Refresh research",
+      "start": 48.4,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "Map and table",
+      "start": 67.6,
+      "time": "1:07",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: onboarding_strategic_user_network, strategic_get_map_network, strategic_get_connections",
+      "start": 87,
+      "time": "1:27",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-031",
+   "playlist": "D",
+   "order": 14,
+   "path": "D-users-list-create-17-user-tabs/ADM-031",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Strategic network: filters, contacts, shortlists and export",
+    "hi": "Strategic network: फ़िल्टर, कॉन्टैक्ट, शॉर्टलिस्ट और एक्सपोर्ट"
+   },
+   "duration_seconds": {
+    "en": 93.37,
+    "hi": 100.33
+   },
+   "summary": {
+    "en": "The working tools of the Strategic Network tab: the map filters, the table columns for contacts and proofs, shortlists and the report export, and the two scores that must never be mixed.",
+    "hi": "Strategic Network tab के काम के tools: map filters, contacts और proofs के table columns, shortlists और report export, और वे दो scores जिन्हें कभी मिलाना नहीं है।"
+   },
+   "tags": [
+    "Admin",
+    "user details",
+    "strategic network",
+    "shortlist",
+    "export"
+   ],
+   "mcp_tools": [
+    {
+     "name": "strategic_get_partner_contact",
+     "mode": "R"
+    },
+    {
+     "name": "strategic_get_score_evidence",
+     "mode": "R"
+    },
+    {
+     "name": "strategic_export_report",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.34,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.21,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 23.88,
+      "time": "0:23",
+      "title": "What you can do"
+     },
+     {
+      "start": 65.68,
+      "time": "1:05",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 88.46,
+      "time": "1:28",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.25,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 21.75,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 25.11,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 70.31,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 95.44,
+      "time": "1:35",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The working tools",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: research into a shortlist, audited",
+      "start": 13.6,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 21.5,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Filters",
+      "start": 24.2,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "Contacts, shortlist and export",
+      "start": 33.6,
+      "time": "0:33",
+      "seg": "s05"
+     },
+     {
+      "topic": "Quality and compatibility",
+      "start": 49.9,
+      "time": "0:49",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: strategic_get_partner_contact, strategic_get_score_evidence, strategic_export_report",
+      "start": 66,
+      "time": "1:05",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The working tools",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: research into a shortlist, audited",
+      "start": 13.5,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 22,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Filters",
+      "start": 25.4,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Contacts, shortlist and export",
+      "start": 35,
+      "time": "0:34",
+      "seg": "s05"
+     },
+     {
+      "topic": "Quality and compatibility",
+      "start": 51.8,
+      "time": "0:51",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: strategic_get_partner_contact, strategic_get_score_evidence, strategic_export_report",
+      "start": 70.6,
+      "time": "1:10",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-032",
+   "playlist": "D",
+   "order": 15,
+   "path": "D-users-list-create-17-user-tabs/ADM-032",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Account Health: score, adjust and history",
+    "hi": "Account Health: स्कोर, एडजस्ट और हिस्ट्री"
+   },
+   "duration_seconds": {
+    "en": 92.67,
+    "hi": 99.4
+   },
+   "summary": {
+    "en": "A 0 to 100 standing score with a red, yellow or green band. You see the ring and its base, adjustment and final numbers, the Adjust dialog (opened and cancelled, never saved) and the adjustment history.",
+    "hi": "0 से 100 का standing score, red, yellow या green band के साथ। आप ring और उसके base, adjustment और final numbers, Adjust dialog (खोला और cancel किया, सेव कभी नहीं) और adjustment history देखेंगे।"
+   },
+   "tags": [
+    "Admin",
+    "user details",
+    "account health",
+    "adjust",
+    "history"
+   ],
+   "mcp_tools": [
+    {
+     "name": "users_user_account_health",
+     "mode": "R"
+    },
+    {
+     "name": "users_adjust_health",
+     "mode": "W"
+    },
+    {
+     "name": "users_edit_adjustment",
+     "mode": "W"
+    },
+    {
+     "name": "users_delete_adjustment",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.53,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.15,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 24.19,
+      "time": "0:24",
+      "title": "What you can do"
+     },
+     {
+      "start": 64.45,
+      "time": "1:04",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 87.78,
+      "time": "1:27",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.9,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.57,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 26.34,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 69.01,
+      "time": "1:09",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 94.5,
+      "time": "1:34",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Account Health score",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: reward good, limit repeats",
+      "start": 15.8,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 21.4,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Base, adjustment and final",
+      "start": 24.5,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "Adjust dialog, cancelled",
+      "start": 37.8,
+      "time": "0:37",
+      "seg": "s05"
+     },
+     {
+      "topic": "History: edit or delete",
+      "start": 55,
+      "time": "0:54",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: users_user_account_health, users_adjust_health, users_edit_adjustment, users_delete_adjustment",
+      "start": 64.8,
+      "time": "1:04",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Account Health score",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: reward good, limit repeats",
+      "start": 15.2,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 22.9,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Base, adjustment and final",
+      "start": 26.6,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Adjust dialog, cancelled",
+      "start": 40,
+      "time": "0:39",
+      "seg": "s05"
+     },
+     {
+      "topic": "History: edit or delete",
+      "start": 59.1,
+      "time": "0:59",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: users_user_account_health, users_adjust_health, users_edit_adjustment, users_delete_adjustment",
+      "start": 69.3,
+      "time": "1:09",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-033",
+   "playlist": "D",
+   "order": 16,
+   "path": "D-users-list-create-17-user-tabs/ADM-033",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Activity tab: last activity and time in app",
+    "hi": "Activity टैब: लास्ट एक्टिविटी और टाइम इन ऐप"
+   },
+   "duration_seconds": {
+    "en": 73.9,
+    "hi": 82.5
+   },
+   "summary": {
+    "en": "When and where a person used Duncit. You see the last activity and platforms, the Time in app tiles for today, 7 days, 30 days and the month, and the daily chart.",
+    "hi": "व्यक्ति ने Duncit कब और कहाँ इस्तेमाल किया। आप last activity और platforms, आज, 7 दिन, 30 दिन और महीने के Time in app tiles, और daily chart देखेंगे।"
+   },
+   "tags": [
+    "Admin",
+    "user details",
+    "activity",
+    "time in app"
+   ],
+   "mcp_tools": [
+    {
+     "name": "analytics_user_app_time",
+     "mode": "R"
+    },
+    {
+     "name": "users_user",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.88,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.08,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.42,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 52.9,
+      "time": "0:52",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 69.01,
+      "time": "1:09",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.04,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.18,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.3,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 59.49,
+      "time": "0:59",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 77.59,
+      "time": "1:17",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Last activity and platforms",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: check a complaint against usage",
+      "start": 15.2,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 22.4,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Time in app tiles",
+      "start": 25.7,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Total time, platforms and chart",
+      "start": 38.8,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: analytics_user_app_time, users_user",
+      "start": 53.2,
+      "time": "0:53",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Last activity and platforms",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: check a complaint against usage",
+      "start": 16.3,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 25.5,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Time in app tiles",
+      "start": 29.6,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Total time, platforms and chart",
+      "start": 44.2,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: analytics_user_app_time, users_user",
+      "start": 59.8,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-034",
+   "playlist": "D",
+   "order": 17,
+   "path": "D-users-list-create-17-user-tabs/ADM-034",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Activity tab: visit calendar and user journey",
+    "hi": "Activity टैब: विज़िट कैलेंडर और यूज़र जर्नी"
+   },
+   "duration_seconds": {
+    "en": 85.57,
+    "hi": 93.7
+   },
+   "summary": {
+    "en": "A year calendar of app visits and the step by step journey of a day. You see the App Visit Activity calendar, the year picker, the date box and the Delete day and Delete year buttons (never pressed).",
+    "hi": "App visits का साल भर का calendar और एक दिन की step by step journey। आप App Visit Activity calendar, year picker, date box और Delete day तथा Delete year buttons (कभी दबाए नहीं जाते) देखेंगे।"
+   },
+   "tags": [
+    "Admin",
+    "user details",
+    "activity",
+    "calendar",
+    "journey"
+   ],
+   "mcp_tools": [
+    {
+     "name": "analytics_user_activity_year",
+     "mode": "R"
+    },
+    {
+     "name": "analytics_user_clickstream",
+     "mode": "R"
+    },
+    {
+     "name": "analytics_delete_user_activity_day",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.55,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.92,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.01,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 61.33,
+      "time": "1:01",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 80.66,
+      "time": "1:20",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.01,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.3,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 28.17,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 67.46,
+      "time": "1:07",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 88.79,
+      "time": "1:28",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Visit calendar",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: reproduce what the user did",
+      "start": 16.8,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.2,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Pick a year",
+      "start": 26.3,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "A day journey",
+      "start": 37.9,
+      "time": "0:37",
+      "seg": "s05"
+     },
+     {
+      "topic": "Delete day and Delete year",
+      "start": 52.2,
+      "time": "0:52",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: analytics_user_activity_year, analytics_user_clickstream, analytics_delete_user_activity_day",
+      "start": 61.6,
+      "time": "1:01",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Visit calendar",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: reproduce what the user did",
+      "start": 17.3,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 24.6,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Pick a year",
+      "start": 28.5,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "A day journey",
+      "start": 39.8,
+      "time": "0:39",
+      "seg": "s05"
+     },
+     {
+      "topic": "Delete day and Delete year",
+      "start": 56.1,
       "time": "0:56",
       "seg": "s06"
+     },
+     {
+      "topic": "MCP: analytics_user_activity_year, analytics_user_clickstream, analytics_delete_user_activity_day",
+      "start": 67.8,
+      "time": "1:07",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-035",
+   "playlist": "D",
+   "order": 18,
+   "path": "D-users-list-create-17-user-tabs/ADM-035",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Call and Email logs and the contact dialog",
+    "hi": "Call और Email लॉग्स और कॉन्टैक्ट डायलॉग"
+   },
+   "duration_seconds": {
+    "en": 99.73,
+    "hi": 107.07
+   },
+   "summary": {
+    "en": "The history of calls and emails staff had with a person. You see the log table and its filters, then the Call and Email dialogs with their status, duration, recording link and notes (opened and cancelled, never saved, no call placed).",
+    "hi": "Staff ने व्यक्ति से जो calls और emails किए उनकी history। आप log table और उसके filters देखेंगे, फिर Call और Email dialogs, status, duration, recording link और notes के साथ (खोले और cancel किए, सेव कभी नहीं, कोई call नहीं किया)।"
+   },
+   "tags": [
+    "Admin",
+    "user details",
+    "call logs",
+    "email logs",
+    "contact"
+   ],
+   "mcp_tools": [
+    {
+     "name": "users_user_contact_actions_table",
+     "mode": "R"
+    },
+    {
+     "name": "users_record_user_contact_action",
+     "mode": "W"
+    },
+    {
+     "name": "users_start_recorded_user_call",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.26,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 19.15,
+      "time": "0:19",
+      "title": "Who uses it"
+     },
+     {
+      "start": 22.43,
+      "time": "0:22",
+      "title": "What you can do"
+     },
+     {
+      "start": 72.08,
+      "time": "1:12",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 94.83,
+      "time": "1:34",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 11.65,
+      "time": "0:11",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 18.94,
+      "time": "0:18",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 23,
+      "time": "0:23",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.78,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 102.17,
+      "time": "1:42",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Call and email history",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: context before a call",
+      "start": 12.6,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "The log table",
+      "start": 22.7,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "Call dialog, cancelled",
+      "start": 34.3,
+      "time": "0:34",
+      "seg": "s05"
+     },
+     {
+      "topic": "Email dialog, cancelled",
+      "start": 57.3,
+      "time": "0:57",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: users_user_contact_actions_table, users_record_user_contact_action, users_start_recorded_user_call",
+      "start": 72.4,
+      "time": "1:12",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Call and email history",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: context before a call",
+      "start": 11.9,
+      "time": "0:11",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 19.2,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "The log table",
+      "start": 23.3,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Call dialog, cancelled",
+      "start": 36.3,
+      "time": "0:36",
+      "seg": "s05"
+     },
+     {
+      "topic": "Email dialog, cancelled",
+      "start": 60.8,
+      "time": "1:00",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: users_user_contact_actions_table, users_record_user_contact_action, users_start_recorded_user_call",
+      "start": 76.1,
+      "time": "1:16",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-036",
+   "playlist": "D",
+   "order": 19,
+   "path": "D-users-list-create-17-user-tabs/ADM-036",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Campaigns and WhatsApp tabs: what we sent a person",
+    "hi": "Campaigns और WhatsApp टैब: हमने क्या भेजा"
+   },
+   "duration_seconds": {
+    "en": 78.1,
+    "hi": 82.9
+   },
+   "summary": {
+    "en": "Every marketing message and WhatsApp message a person received. You see the campaigns list with an opened entry and its timeline, then the WhatsApp table with status and the reason a send failed.",
+    "hi": "व्यक्ति को मिला हर marketing message और WhatsApp message। आप campaigns की list और एक खुली entry उसकी timeline के साथ देखेंगे, फिर WhatsApp table, status और send fail होने की वजह के साथ।"
+   },
+   "tags": [
+    "Admin",
+    "user details",
+    "campaigns",
+    "whatsapp",
+    "messages"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_user_campaigns",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_user_campaign_summary",
+     "mode": "R"
+    },
+    {
+     "name": "communications_user_whatsapp_message_logs",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.05,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.13,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 23.38,
+      "time": "0:23",
+      "title": "What you can do"
+     },
+     {
+      "start": 51.68,
+      "time": "0:51",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 73.21,
+      "time": "1:13",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.35,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 21.12,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 25.18,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 54.63,
+      "time": "0:54",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 78,
+      "time": "1:18",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What we sent",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: answer why did I get this",
+      "start": 14.4,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20.4,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Campaigns and the event timeline",
+      "start": 23.7,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "WhatsApp table and failures",
+      "start": 35.7,
+      "time": "0:35",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: marketing_user_campaigns, marketing_user_campaign_summary, communications_user_whatsapp_message_logs",
+      "start": 52,
+      "time": "0:51",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What we sent",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: answer why did I get this",
+      "start": 14.6,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 21.4,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Campaigns and the event timeline",
+      "start": 25.5,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "WhatsApp table and failures",
+      "start": 39.1,
+      "time": "0:39",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: marketing_user_campaigns, marketing_user_campaign_summary, communications_user_whatsapp_message_logs",
+      "start": 54.9,
+      "time": "0:54",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-037",
+   "playlist": "D",
+   "order": 20,
+   "path": "D-users-list-create-17-user-tabs/ADM-037",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Payment and refund logs with coin ledger",
+    "hi": "Payment और Refund लॉग्स, कॉइन लेजर के साथ"
+   },
+   "duration_seconds": {
+    "en": 97.63,
+    "hi": 102.67
+   },
+   "summary": {
+    "en": "Money in, money back and Duncit Coins for one person. You see the four summary tiles, the Payments and Refunds tables and the coin ledger. Nothing here can move money.",
+    "hi": "एक व्यक्ति के लिए आया पैसा, लौटा पैसा और Duncit Coins। आप चार summary tiles, Payments और Refunds tables और coin ledger देखेंगे। यहाँ से पैसा हिल नहीं सकता।"
+   },
+   "tags": [
+    "Admin",
+    "user details",
+    "payments",
+    "refunds",
+    "coins"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_user_finance_summary",
+     "mode": "R"
+    },
+    {
+     "name": "finance_payments_table",
+     "mode": "R"
+    },
+    {
+     "name": "finance_user_refunds_table",
+     "mode": "R"
+    },
+    {
+     "name": "loyalty_coin_transactions_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.17,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.92,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.18,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 72.26,
+      "time": "1:12",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 92.74,
+      "time": "1:32",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.73,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.48,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 27.5,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.54,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 97.77,
+      "time": "1:37",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Money in, money back, coins",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: settle questions fast",
+      "start": 16.5,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.2,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "The four tiles",
+      "start": 26.5,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Payments and refunds",
+      "start": 45.3,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "The coin ledger",
+      "start": 61.4,
+      "time": "1:01",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: finance_user_finance_summary, finance_payments_table, finance_user_refunds_table, loyalty_coin_transactions_table",
+      "start": 72.6,
+      "time": "1:12",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Money in, money back, coins",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: settle questions fast",
+      "start": 17,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.8,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "The four tiles",
+      "start": 27.8,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Payments and refunds",
+      "start": 47.7,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "The coin ledger",
+      "start": 64.2,
+      "time": "1:04",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: finance_user_finance_summary, finance_payments_table, finance_user_refunds_table, loyalty_coin_transactions_table",
+      "start": 75.8,
+      "time": "1:15",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-038",
+   "playlist": "D",
+   "order": 21,
+   "path": "D-users-list-create-17-user-tabs/ADM-038",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Shop orders tab",
+    "hi": "Shop orders टैब"
+   },
+   "duration_seconds": {
+    "en": 67.4,
+    "hi": 70.77
+   },
+   "summary": {
+    "en": "The pod shop product orders a person placed. You see the table with the order number, items, total, status, delivery, refund and cancel reason, and the search by order number.",
+    "hi": "व्यक्ति ने pod shop के जो product orders दिए। आप table देखेंगे: order number, items, total, status, delivery, refund और cancel reason, और order number से search।"
+   },
+   "tags": [
+    "Admin",
+    "user details",
+    "shop orders",
+    "pod shop"
+   ],
+   "mcp_tools": [
+    {
+     "name": "partner_brand_user_product_orders_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.65,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.13,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 22.42,
+      "time": "0:22",
+      "title": "What you can do"
+     },
+     {
+      "start": 48.8,
+      "time": "0:48",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 62.51,
+      "time": "1:02",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.99,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 21.03,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 23.94,
+      "time": "0:23",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 50.99,
+      "time": "0:50",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 65.85,
+      "time": "1:05",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Pod shop orders",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: order, delivery, refund answers",
+      "start": 13.9,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20.4,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Order, items, total, status",
+      "start": 22.7,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "Delivery, refund and cancel reason",
+      "start": 32.8,
+      "time": "0:32",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: partner_brand_user_product_orders_table",
+      "start": 49.1,
+      "time": "0:49",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Pod shop orders",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: order, delivery, refund answers",
+      "start": 14.3,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 21.3,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Order, items, total, status",
+      "start": 24.2,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "Delivery, refund and cancel reason",
+      "start": 33.6,
+      "time": "0:33",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: partner_brand_user_product_orders_table",
+      "start": 51.3,
+      "time": "0:51",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-039",
+   "playlist": "D",
+   "order": 22,
+   "path": "D-users-list-create-17-user-tabs/ADM-039",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Change logs and Admin change logs",
+    "hi": "Change logs और Admin change logs"
+   },
+   "duration_seconds": {
+    "en": 81.57,
+    "hi": 85.67
+   },
+   "summary": {
+    "en": "Who changed which field of an account, and when. You see the User Change Logs table with old and new data, action, actor and source, then the Admin Change Logs tab.",
+    "hi": "खाते के किस field को किसने और कब बदला। आप User Change Logs table देखेंगे: old और new data, action, actor और source के साथ, फिर Admin Change Logs tab।"
+   },
+   "tags": [
+    "Admin",
+    "user details",
+    "change logs",
+    "audit"
+   ],
+   "mcp_tools": [
+    {
+     "name": "users_user_change_logs_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.69,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.09,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 29.51,
+      "time": "0:29",
+      "title": "What you can do"
+     },
+     {
+      "start": 62.46,
+      "time": "1:02",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 76.65,
+      "time": "1:16",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.71,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.28,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 31.46,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 65.39,
+      "time": "1:05",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 80.76,
+      "time": "1:20",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Change logs",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: audit trail",
+      "start": 17,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 25.4,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Field, old and new data, source",
+      "start": 29.8,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search and filters",
+      "start": 42.1,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "Admin Change Logs",
+      "start": 51.2,
+      "time": "0:51",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: users_user_change_logs_table",
+      "start": 62.8,
+      "time": "1:02",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Change logs",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: audit trail",
+      "start": 18,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 26.6,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Field, old and new data, source",
+      "start": 31.8,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search and filters",
+      "start": 43.7,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "Admin Change Logs",
+      "start": 52.6,
+      "time": "0:52",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: users_user_change_logs_table",
+      "start": 65.7,
+      "time": "1:05",
+      "seg": "s07"
      }
     ]
    },
@@ -2539,8 +5542,8 @@
    "language": "en",
    "video": "ADM-025",
    "title": "Host categories editor for HOST users",
-   "start": 40.2,
-   "time": "0:40",
+   "start": 44.3,
+   "time": "0:44",
    "playlist": "D",
    "playlist_name": "Users (list, create, 17 user tabs)"
   },
@@ -2549,8 +5552,8 @@
    "language": "en",
    "video": "ADM-025",
    "title": "Host categories editor for HOST users",
-   "start": 55.2,
-   "time": "0:55",
+   "start": 59.3,
+   "time": "0:59",
    "playlist": "D",
    "playlist_name": "Users (list, create, 17 user tabs)"
   },
@@ -2599,8 +5602,8 @@
    "language": "hi",
    "video": "ADM-025",
    "title": "HOST यूज़र के लिए Host categories एडिटर",
-   "start": 40.3,
-   "time": "0:40",
+   "start": 45.3,
+   "time": "0:45",
    "playlist": "D",
    "playlist_name": "Users (list, create, 17 user tabs)"
   },
@@ -2609,8 +5612,1828 @@
    "language": "hi",
    "video": "ADM-025",
    "title": "HOST यूज़र के लिए Host categories एडिटर",
-   "start": 57,
+   "start": 62,
+   "time": "1:02",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "The verification rows",
+   "language": "en",
+   "video": "ADM-026",
+   "title": "Verification tab: approve or reject KYC",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: payouts follow checked identity",
+   "language": "en",
+   "video": "ADM-026",
+   "title": "Verification tab: approve or reject KYC",
+   "start": 16.3,
+   "time": "0:16",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who reviews",
+   "language": "en",
+   "video": "ADM-026",
+   "title": "Verification tab: approve or reject KYC",
+   "start": 22.1,
+   "time": "0:22",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Status, document and vendor result",
+   "language": "en",
+   "video": "ADM-026",
+   "title": "Verification tab: approve or reject KYC",
+   "start": 25.6,
+   "time": "0:25",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Approve, or Reject with a reason",
+   "language": "en",
+   "video": "ADM-026",
+   "title": "Verification tab: approve or reject KYC",
+   "start": 38.6,
+   "time": "0:38",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: users_user_verifications_table, users_review_verification",
+   "language": "en",
+   "video": "ADM-026",
+   "title": "Verification tab: approve or reject KYC",
+   "start": 50.7,
+   "time": "0:50",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "The verification rows",
+   "language": "hi",
+   "video": "ADM-026",
+   "title": "Verification टैब: KYC Approve या Reject करें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: payouts follow checked identity",
+   "language": "hi",
+   "video": "ADM-026",
+   "title": "Verification टैब: KYC Approve या Reject करें",
+   "start": 16.3,
+   "time": "0:16",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who reviews",
+   "language": "hi",
+   "video": "ADM-026",
+   "title": "Verification टैब: KYC Approve या Reject करें",
+   "start": 23.9,
+   "time": "0:23",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Status, document and vendor result",
+   "language": "hi",
+   "video": "ADM-026",
+   "title": "Verification टैब: KYC Approve या Reject करें",
+   "start": 28.2,
+   "time": "0:28",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Approve, or Reject with a reason",
+   "language": "hi",
+   "video": "ADM-026",
+   "title": "Verification टैब: KYC Approve या Reject करें",
+   "start": 41.9,
+   "time": "0:41",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: users_user_verifications_table, users_review_verification",
+   "language": "hi",
+   "video": "ADM-026",
+   "title": "Verification टैब: KYC Approve या Reject करें",
+   "start": 53.9,
+   "time": "0:53",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "The verification log",
+   "language": "en",
+   "video": "ADM-027",
+   "title": "Verification logs: vendor checks and bank checks",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: proof of answers and decisions",
+   "language": "en",
+   "video": "ADM-027",
+   "title": "Verification logs: vendor checks and bank checks",
+   "start": 13.5,
+   "time": "0:13",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses the log",
+   "language": "en",
+   "video": "ADM-027",
+   "title": "Verification logs: vendor checks and bank checks",
+   "start": 19.7,
+   "time": "0:19",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Vendor checks and their filters",
+   "language": "en",
+   "video": "ADM-027",
+   "title": "Verification logs: vendor checks and bank checks",
+   "start": 22.6,
+   "time": "0:22",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Bank checks and past reviews",
+   "language": "en",
+   "video": "ADM-027",
+   "title": "Verification logs: vendor checks and bank checks",
+   "start": 35.2,
+   "time": "0:35",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: users_verification_logs_table",
+   "language": "en",
+   "video": "ADM-027",
+   "title": "Verification logs: vendor checks and bank checks",
+   "start": 48.4,
+   "time": "0:48",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "The verification log",
+   "language": "hi",
+   "video": "ADM-027",
+   "title": "Verification logs: वेंडर चेक और बैंक चेक",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: proof of answers and decisions",
+   "language": "hi",
+   "video": "ADM-027",
+   "title": "Verification logs: वेंडर चेक और बैंक चेक",
+   "start": 13,
+   "time": "0:12",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses the log",
+   "language": "hi",
+   "video": "ADM-027",
+   "title": "Verification logs: वेंडर चेक और बैंक चेक",
+   "start": 20.2,
+   "time": "0:20",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Vendor checks and their filters",
+   "language": "hi",
+   "video": "ADM-027",
+   "title": "Verification logs: वेंडर चेक और बैंक चेक",
+   "start": 24,
+   "time": "0:23",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Bank checks and past reviews",
+   "language": "hi",
+   "video": "ADM-027",
+   "title": "Verification logs: वेंडर चेक और बैंक चेक",
+   "start": 37.1,
+   "time": "0:37",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: users_verification_logs_table",
+   "language": "hi",
+   "video": "ADM-027",
+   "title": "Verification logs: वेंडर चेक और बैंक चेक",
+   "start": 52,
+   "time": "0:51",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Interests and badges",
+   "language": "en",
+   "video": "ADM-028",
+   "title": "Interests and Badges tabs",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: explain recommendations and rewards",
+   "language": "en",
+   "video": "ADM-028",
+   "title": "Interests and Badges tabs",
+   "start": 12.6,
+   "time": "0:12",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who looks",
+   "language": "en",
+   "video": "ADM-028",
+   "title": "Interests and Badges tabs",
+   "start": 19.7,
+   "time": "0:19",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Interest chips by level",
+   "language": "en",
+   "video": "ADM-028",
+   "title": "Interests and Badges tabs",
+   "start": 23.1,
+   "time": "0:23",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "The badges grid",
+   "language": "en",
+   "video": "ADM-028",
+   "title": "Interests and Badges tabs",
+   "start": 33,
+   "time": "0:32",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: users_user, engagement_user_badges",
+   "language": "en",
+   "video": "ADM-028",
+   "title": "Interests and Badges tabs",
+   "start": 43.3,
+   "time": "0:43",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Interests and badges",
+   "language": "hi",
+   "video": "ADM-028",
+   "title": "Interests और Badges टैब",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: explain recommendations and rewards",
+   "language": "hi",
+   "video": "ADM-028",
+   "title": "Interests और Badges टैब",
+   "start": 14.2,
+   "time": "0:14",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who looks",
+   "language": "hi",
+   "video": "ADM-028",
+   "title": "Interests और Badges टैब",
+   "start": 21.8,
+   "time": "0:21",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Interest chips by level",
+   "language": "hi",
+   "video": "ADM-028",
+   "title": "Interests और Badges टैब",
+   "start": 25.5,
+   "time": "0:25",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "The badges grid",
+   "language": "hi",
+   "video": "ADM-028",
+   "title": "Interests और Badges टैब",
+   "start": 35.6,
+   "time": "0:35",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: users_user, engagement_user_badges",
+   "language": "hi",
+   "video": "ADM-028",
+   "title": "Interests और Badges टैब",
+   "start": 46.5,
+   "time": "0:46",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Survey answers",
+   "language": "en",
+   "video": "ADM-029",
+   "title": "Surveys tab: onboarding and external surveys",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: see what a partner told us",
+   "language": "en",
+   "video": "ADM-029",
+   "title": "Surveys tab: onboarding and external surveys",
+   "start": 12.6,
+   "time": "0:12",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-029",
+   "title": "Surveys tab: onboarding and external surveys",
+   "start": 19.4,
+   "time": "0:19",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Onboarding answers",
+   "language": "en",
+   "video": "ADM-029",
+   "title": "Surveys tab: onboarding and external surveys",
+   "start": 23.2,
+   "time": "0:23",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "External surveys table",
+   "language": "en",
+   "video": "ADM-029",
+   "title": "Surveys tab: onboarding and external surveys",
+   "start": 33.9,
+   "time": "0:33",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: crm_user_survey_responses, onboarding_user_external_survey_responses",
+   "language": "en",
+   "video": "ADM-029",
+   "title": "Surveys tab: onboarding and external surveys",
+   "start": 48.5,
+   "time": "0:48",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Survey answers",
+   "language": "hi",
+   "video": "ADM-029",
+   "title": "Surveys टैब: ऑनबोर्डिंग और एक्सटर्नल सर्वे",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: see what a partner told us",
+   "language": "hi",
+   "video": "ADM-029",
+   "title": "Surveys टैब: ऑनबोर्डिंग और एक्सटर्नल सर्वे",
+   "start": 13,
+   "time": "0:13",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-029",
+   "title": "Surveys टैब: ऑनबोर्डिंग और एक्सटर्नल सर्वे",
+   "start": 21,
+   "time": "0:20",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Onboarding answers",
+   "language": "hi",
+   "video": "ADM-029",
+   "title": "Surveys टैब: ऑनबोर्डिंग और एक्सटर्नल सर्वे",
+   "start": 25.2,
+   "time": "0:25",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "External surveys table",
+   "language": "hi",
+   "video": "ADM-029",
+   "title": "Surveys टैब: ऑनबोर्डिंग और एक्सटर्नल सर्वे",
+   "start": 36.3,
+   "time": "0:36",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: crm_user_survey_responses, onboarding_user_external_survey_responses",
+   "language": "hi",
+   "video": "ADM-029",
+   "title": "Surveys टैब: ऑनबोर्डिंग और एक्सटर्नल सर्वे",
+   "start": 51.7,
+   "time": "0:51",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Strategic network",
+   "language": "en",
+   "video": "ADM-030",
+   "title": "Strategic network tab: who is around this person",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: find neighbours, avoid duplicates",
+   "language": "en",
+   "video": "ADM-030",
+   "title": "Strategic network tab: who is around this person",
+   "start": 18.4,
+   "time": "0:18",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-030",
+   "title": "Strategic network tab: who is around this person",
+   "start": 26.5,
+   "time": "0:26",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Profile and centre of the search",
+   "language": "en",
+   "video": "ADM-030",
+   "title": "Strategic network tab: who is around this person",
+   "start": 29.9,
+   "time": "0:29",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Links and Refresh research",
+   "language": "en",
+   "video": "ADM-030",
+   "title": "Strategic network tab: who is around this person",
+   "start": 43.5,
+   "time": "0:43",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Map and table",
+   "language": "en",
+   "video": "ADM-030",
+   "title": "Strategic network tab: who is around this person",
+   "start": 60.9,
+   "time": "1:00",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: onboarding_strategic_user_network, strategic_get_map_network, strategic_get_connections",
+   "language": "en",
+   "video": "ADM-030",
+   "title": "Strategic network tab: who is around this person",
+   "start": 78.7,
+   "time": "1:18",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Strategic network",
+   "language": "hi",
+   "video": "ADM-030",
+   "title": "Strategic network टैब: इस व्यक्ति के आस-पास कौन है",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: find neighbours, avoid duplicates",
+   "language": "hi",
+   "video": "ADM-030",
+   "title": "Strategic network टैब: इस व्यक्ति के आस-पास कौन है",
+   "start": 19.2,
+   "time": "0:19",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-030",
+   "title": "Strategic network टैब: इस व्यक्ति के आस-पास कौन है",
+   "start": 29.2,
+   "time": "0:29",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Profile and centre of the search",
+   "language": "hi",
+   "video": "ADM-030",
+   "title": "Strategic network टैब: इस व्यक्ति के आस-पास कौन है",
+   "start": 33.1,
+   "time": "0:33",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Links and Refresh research",
+   "language": "hi",
+   "video": "ADM-030",
+   "title": "Strategic network टैब: इस व्यक्ति के आस-पास कौन है",
+   "start": 48.4,
+   "time": "0:48",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Map and table",
+   "language": "hi",
+   "video": "ADM-030",
+   "title": "Strategic network टैब: इस व्यक्ति के आस-पास कौन है",
+   "start": 67.6,
+   "time": "1:07",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: onboarding_strategic_user_network, strategic_get_map_network, strategic_get_connections",
+   "language": "hi",
+   "video": "ADM-030",
+   "title": "Strategic network टैब: इस व्यक्ति के आस-पास कौन है",
+   "start": 87,
+   "time": "1:27",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "The working tools",
+   "language": "en",
+   "video": "ADM-031",
+   "title": "Strategic network: filters, contacts, shortlists and export",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: research into a shortlist, audited",
+   "language": "en",
+   "video": "ADM-031",
+   "title": "Strategic network: filters, contacts, shortlists and export",
+   "start": 13.6,
+   "time": "0:13",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-031",
+   "title": "Strategic network: filters, contacts, shortlists and export",
+   "start": 21.5,
+   "time": "0:21",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Filters",
+   "language": "en",
+   "video": "ADM-031",
+   "title": "Strategic network: filters, contacts, shortlists and export",
+   "start": 24.2,
+   "time": "0:24",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Contacts, shortlist and export",
+   "language": "en",
+   "video": "ADM-031",
+   "title": "Strategic network: filters, contacts, shortlists and export",
+   "start": 33.6,
+   "time": "0:33",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Quality and compatibility",
+   "language": "en",
+   "video": "ADM-031",
+   "title": "Strategic network: filters, contacts, shortlists and export",
+   "start": 49.9,
+   "time": "0:49",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: strategic_get_partner_contact, strategic_get_score_evidence, strategic_export_report",
+   "language": "en",
+   "video": "ADM-031",
+   "title": "Strategic network: filters, contacts, shortlists and export",
+   "start": 66,
+   "time": "1:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "The working tools",
+   "language": "hi",
+   "video": "ADM-031",
+   "title": "Strategic network: फ़िल्टर, कॉन्टैक्ट, शॉर्टलिस्ट और एक्सपोर्ट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: research into a shortlist, audited",
+   "language": "hi",
+   "video": "ADM-031",
+   "title": "Strategic network: फ़िल्टर, कॉन्टैक्ट, शॉर्टलिस्ट और एक्सपोर्ट",
+   "start": 13.5,
+   "time": "0:13",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-031",
+   "title": "Strategic network: फ़िल्टर, कॉन्टैक्ट, शॉर्टलिस्ट और एक्सपोर्ट",
+   "start": 22,
+   "time": "0:22",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Filters",
+   "language": "hi",
+   "video": "ADM-031",
+   "title": "Strategic network: फ़िल्टर, कॉन्टैक्ट, शॉर्टलिस्ट और एक्सपोर्ट",
+   "start": 25.4,
+   "time": "0:25",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Contacts, shortlist and export",
+   "language": "hi",
+   "video": "ADM-031",
+   "title": "Strategic network: फ़िल्टर, कॉन्टैक्ट, शॉर्टलिस्ट और एक्सपोर्ट",
+   "start": 35,
+   "time": "0:34",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Quality and compatibility",
+   "language": "hi",
+   "video": "ADM-031",
+   "title": "Strategic network: फ़िल्टर, कॉन्टैक्ट, शॉर्टलिस्ट और एक्सपोर्ट",
+   "start": 51.8,
+   "time": "0:51",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: strategic_get_partner_contact, strategic_get_score_evidence, strategic_export_report",
+   "language": "hi",
+   "video": "ADM-031",
+   "title": "Strategic network: फ़िल्टर, कॉन्टैक्ट, शॉर्टलिस्ट और एक्सपोर्ट",
+   "start": 70.6,
+   "time": "1:10",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Account Health score",
+   "language": "en",
+   "video": "ADM-032",
+   "title": "Account Health: score, adjust and history",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: reward good, limit repeats",
+   "language": "en",
+   "video": "ADM-032",
+   "title": "Account Health: score, adjust and history",
+   "start": 15.8,
+   "time": "0:15",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-032",
+   "title": "Account Health: score, adjust and history",
+   "start": 21.4,
+   "time": "0:21",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Base, adjustment and final",
+   "language": "en",
+   "video": "ADM-032",
+   "title": "Account Health: score, adjust and history",
+   "start": 24.5,
+   "time": "0:24",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Adjust dialog, cancelled",
+   "language": "en",
+   "video": "ADM-032",
+   "title": "Account Health: score, adjust and history",
+   "start": 37.8,
+   "time": "0:37",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "History: edit or delete",
+   "language": "en",
+   "video": "ADM-032",
+   "title": "Account Health: score, adjust and history",
+   "start": 55,
+   "time": "0:54",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: users_user_account_health, users_adjust_health, users_edit_adjustment, users_delete_adjustment",
+   "language": "en",
+   "video": "ADM-032",
+   "title": "Account Health: score, adjust and history",
+   "start": 64.8,
+   "time": "1:04",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Account Health score",
+   "language": "hi",
+   "video": "ADM-032",
+   "title": "Account Health: स्कोर, एडजस्ट और हिस्ट्री",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: reward good, limit repeats",
+   "language": "hi",
+   "video": "ADM-032",
+   "title": "Account Health: स्कोर, एडजस्ट और हिस्ट्री",
+   "start": 15.2,
+   "time": "0:15",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-032",
+   "title": "Account Health: स्कोर, एडजस्ट और हिस्ट्री",
+   "start": 22.9,
+   "time": "0:22",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Base, adjustment and final",
+   "language": "hi",
+   "video": "ADM-032",
+   "title": "Account Health: स्कोर, एडजस्ट और हिस्ट्री",
+   "start": 26.6,
+   "time": "0:26",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Adjust dialog, cancelled",
+   "language": "hi",
+   "video": "ADM-032",
+   "title": "Account Health: स्कोर, एडजस्ट और हिस्ट्री",
+   "start": 40,
+   "time": "0:39",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "History: edit or delete",
+   "language": "hi",
+   "video": "ADM-032",
+   "title": "Account Health: स्कोर, एडजस्ट और हिस्ट्री",
+   "start": 59.1,
+   "time": "0:59",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: users_user_account_health, users_adjust_health, users_edit_adjustment, users_delete_adjustment",
+   "language": "hi",
+   "video": "ADM-032",
+   "title": "Account Health: स्कोर, एडजस्ट और हिस्ट्री",
+   "start": 69.3,
+   "time": "1:09",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Last activity and platforms",
+   "language": "en",
+   "video": "ADM-033",
+   "title": "Activity tab: last activity and time in app",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: check a complaint against usage",
+   "language": "en",
+   "video": "ADM-033",
+   "title": "Activity tab: last activity and time in app",
+   "start": 15.2,
+   "time": "0:15",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-033",
+   "title": "Activity tab: last activity and time in app",
+   "start": 22.4,
+   "time": "0:22",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Time in app tiles",
+   "language": "en",
+   "video": "ADM-033",
+   "title": "Activity tab: last activity and time in app",
+   "start": 25.7,
+   "time": "0:25",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Total time, platforms and chart",
+   "language": "en",
+   "video": "ADM-033",
+   "title": "Activity tab: last activity and time in app",
+   "start": 38.8,
+   "time": "0:38",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: analytics_user_app_time, users_user",
+   "language": "en",
+   "video": "ADM-033",
+   "title": "Activity tab: last activity and time in app",
+   "start": 53.2,
+   "time": "0:53",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Last activity and platforms",
+   "language": "hi",
+   "video": "ADM-033",
+   "title": "Activity टैब: लास्ट एक्टिविटी और टाइम इन ऐप",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: check a complaint against usage",
+   "language": "hi",
+   "video": "ADM-033",
+   "title": "Activity टैब: लास्ट एक्टिविटी और टाइम इन ऐप",
+   "start": 16.3,
+   "time": "0:16",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-033",
+   "title": "Activity टैब: लास्ट एक्टिविटी और टाइम इन ऐप",
+   "start": 25.5,
+   "time": "0:25",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Time in app tiles",
+   "language": "hi",
+   "video": "ADM-033",
+   "title": "Activity टैब: लास्ट एक्टिविटी और टाइम इन ऐप",
+   "start": 29.6,
+   "time": "0:29",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Total time, platforms and chart",
+   "language": "hi",
+   "video": "ADM-033",
+   "title": "Activity टैब: लास्ट एक्टिविटी और टाइम इन ऐप",
+   "start": 44.2,
+   "time": "0:44",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: analytics_user_app_time, users_user",
+   "language": "hi",
+   "video": "ADM-033",
+   "title": "Activity टैब: लास्ट एक्टिविटी और टाइम इन ऐप",
+   "start": 59.8,
+   "time": "0:59",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Visit calendar",
+   "language": "en",
+   "video": "ADM-034",
+   "title": "Activity tab: visit calendar and user journey",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: reproduce what the user did",
+   "language": "en",
+   "video": "ADM-034",
+   "title": "Activity tab: visit calendar and user journey",
+   "start": 16.8,
+   "time": "0:16",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-034",
+   "title": "Activity tab: visit calendar and user journey",
+   "start": 23.2,
+   "time": "0:23",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Pick a year",
+   "language": "en",
+   "video": "ADM-034",
+   "title": "Activity tab: visit calendar and user journey",
+   "start": 26.3,
+   "time": "0:26",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "A day journey",
+   "language": "en",
+   "video": "ADM-034",
+   "title": "Activity tab: visit calendar and user journey",
+   "start": 37.9,
+   "time": "0:37",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Delete day and Delete year",
+   "language": "en",
+   "video": "ADM-034",
+   "title": "Activity tab: visit calendar and user journey",
+   "start": 52.2,
+   "time": "0:52",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: analytics_user_activity_year, analytics_user_clickstream, analytics_delete_user_activity_day",
+   "language": "en",
+   "video": "ADM-034",
+   "title": "Activity tab: visit calendar and user journey",
+   "start": 61.6,
+   "time": "1:01",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Visit calendar",
+   "language": "hi",
+   "video": "ADM-034",
+   "title": "Activity टैब: विज़िट कैलेंडर और यूज़र जर्नी",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: reproduce what the user did",
+   "language": "hi",
+   "video": "ADM-034",
+   "title": "Activity टैब: विज़िट कैलेंडर और यूज़र जर्नी",
+   "start": 17.3,
+   "time": "0:17",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-034",
+   "title": "Activity टैब: विज़िट कैलेंडर और यूज़र जर्नी",
+   "start": 24.6,
+   "time": "0:24",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Pick a year",
+   "language": "hi",
+   "video": "ADM-034",
+   "title": "Activity टैब: विज़िट कैलेंडर और यूज़र जर्नी",
+   "start": 28.5,
+   "time": "0:28",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "A day journey",
+   "language": "hi",
+   "video": "ADM-034",
+   "title": "Activity टैब: विज़िट कैलेंडर और यूज़र जर्नी",
+   "start": 39.8,
+   "time": "0:39",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Delete day and Delete year",
+   "language": "hi",
+   "video": "ADM-034",
+   "title": "Activity टैब: विज़िट कैलेंडर और यूज़र जर्नी",
+   "start": 56.1,
    "time": "0:56",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: analytics_user_activity_year, analytics_user_clickstream, analytics_delete_user_activity_day",
+   "language": "hi",
+   "video": "ADM-034",
+   "title": "Activity टैब: विज़िट कैलेंडर और यूज़र जर्नी",
+   "start": 67.8,
+   "time": "1:07",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Call and email history",
+   "language": "en",
+   "video": "ADM-035",
+   "title": "Call and Email logs and the contact dialog",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: context before a call",
+   "language": "en",
+   "video": "ADM-035",
+   "title": "Call and Email logs and the contact dialog",
+   "start": 12.6,
+   "time": "0:12",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-035",
+   "title": "Call and Email logs and the contact dialog",
+   "start": 19.4,
+   "time": "0:19",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "The log table",
+   "language": "en",
+   "video": "ADM-035",
+   "title": "Call and Email logs and the contact dialog",
+   "start": 22.7,
+   "time": "0:22",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Call dialog, cancelled",
+   "language": "en",
+   "video": "ADM-035",
+   "title": "Call and Email logs and the contact dialog",
+   "start": 34.3,
+   "time": "0:34",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Email dialog, cancelled",
+   "language": "en",
+   "video": "ADM-035",
+   "title": "Call and Email logs and the contact dialog",
+   "start": 57.3,
+   "time": "0:57",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: users_user_contact_actions_table, users_record_user_contact_action, users_start_recorded_user_call",
+   "language": "en",
+   "video": "ADM-035",
+   "title": "Call and Email logs and the contact dialog",
+   "start": 72.4,
+   "time": "1:12",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Call and email history",
+   "language": "hi",
+   "video": "ADM-035",
+   "title": "Call और Email लॉग्स और कॉन्टैक्ट डायलॉग",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: context before a call",
+   "language": "hi",
+   "video": "ADM-035",
+   "title": "Call और Email लॉग्स और कॉन्टैक्ट डायलॉग",
+   "start": 11.9,
+   "time": "0:11",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-035",
+   "title": "Call और Email लॉग्स और कॉन्टैक्ट डायलॉग",
+   "start": 19.2,
+   "time": "0:19",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "The log table",
+   "language": "hi",
+   "video": "ADM-035",
+   "title": "Call और Email लॉग्स और कॉन्टैक्ट डायलॉग",
+   "start": 23.3,
+   "time": "0:23",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Call dialog, cancelled",
+   "language": "hi",
+   "video": "ADM-035",
+   "title": "Call और Email लॉग्स और कॉन्टैक्ट डायलॉग",
+   "start": 36.3,
+   "time": "0:36",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Email dialog, cancelled",
+   "language": "hi",
+   "video": "ADM-035",
+   "title": "Call और Email लॉग्स और कॉन्टैक्ट डायलॉग",
+   "start": 60.8,
+   "time": "1:00",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: users_user_contact_actions_table, users_record_user_contact_action, users_start_recorded_user_call",
+   "language": "hi",
+   "video": "ADM-035",
+   "title": "Call और Email लॉग्स और कॉन्टैक्ट डायलॉग",
+   "start": 76.1,
+   "time": "1:16",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "What we sent",
+   "language": "en",
+   "video": "ADM-036",
+   "title": "Campaigns and WhatsApp tabs: what we sent a person",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: answer why did I get this",
+   "language": "en",
+   "video": "ADM-036",
+   "title": "Campaigns and WhatsApp tabs: what we sent a person",
+   "start": 14.4,
+   "time": "0:14",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-036",
+   "title": "Campaigns and WhatsApp tabs: what we sent a person",
+   "start": 20.4,
+   "time": "0:20",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Campaigns and the event timeline",
+   "language": "en",
+   "video": "ADM-036",
+   "title": "Campaigns and WhatsApp tabs: what we sent a person",
+   "start": 23.7,
+   "time": "0:23",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "WhatsApp table and failures",
+   "language": "en",
+   "video": "ADM-036",
+   "title": "Campaigns and WhatsApp tabs: what we sent a person",
+   "start": 35.7,
+   "time": "0:35",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: marketing_user_campaigns, marketing_user_campaign_summary, communications_user_whatsapp_message_logs",
+   "language": "en",
+   "video": "ADM-036",
+   "title": "Campaigns and WhatsApp tabs: what we sent a person",
+   "start": 52,
+   "time": "0:51",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "What we sent",
+   "language": "hi",
+   "video": "ADM-036",
+   "title": "Campaigns और WhatsApp टैब: हमने क्या भेजा",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: answer why did I get this",
+   "language": "hi",
+   "video": "ADM-036",
+   "title": "Campaigns और WhatsApp टैब: हमने क्या भेजा",
+   "start": 14.6,
+   "time": "0:14",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-036",
+   "title": "Campaigns और WhatsApp टैब: हमने क्या भेजा",
+   "start": 21.4,
+   "time": "0:21",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Campaigns and the event timeline",
+   "language": "hi",
+   "video": "ADM-036",
+   "title": "Campaigns और WhatsApp टैब: हमने क्या भेजा",
+   "start": 25.5,
+   "time": "0:25",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "WhatsApp table and failures",
+   "language": "hi",
+   "video": "ADM-036",
+   "title": "Campaigns और WhatsApp टैब: हमने क्या भेजा",
+   "start": 39.1,
+   "time": "0:39",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: marketing_user_campaigns, marketing_user_campaign_summary, communications_user_whatsapp_message_logs",
+   "language": "hi",
+   "video": "ADM-036",
+   "title": "Campaigns और WhatsApp टैब: हमने क्या भेजा",
+   "start": 54.9,
+   "time": "0:54",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Money in, money back, coins",
+   "language": "en",
+   "video": "ADM-037",
+   "title": "Payment and refund logs with coin ledger",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: settle questions fast",
+   "language": "en",
+   "video": "ADM-037",
+   "title": "Payment and refund logs with coin ledger",
+   "start": 16.5,
+   "time": "0:16",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-037",
+   "title": "Payment and refund logs with coin ledger",
+   "start": 23.2,
+   "time": "0:23",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "The four tiles",
+   "language": "en",
+   "video": "ADM-037",
+   "title": "Payment and refund logs with coin ledger",
+   "start": 26.5,
+   "time": "0:26",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Payments and refunds",
+   "language": "en",
+   "video": "ADM-037",
+   "title": "Payment and refund logs with coin ledger",
+   "start": 45.3,
+   "time": "0:45",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "The coin ledger",
+   "language": "en",
+   "video": "ADM-037",
+   "title": "Payment and refund logs with coin ledger",
+   "start": 61.4,
+   "time": "1:01",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: finance_user_finance_summary, finance_payments_table, finance_user_refunds_table, loyalty_coin_transactions_table",
+   "language": "en",
+   "video": "ADM-037",
+   "title": "Payment and refund logs with coin ledger",
+   "start": 72.6,
+   "time": "1:12",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Money in, money back, coins",
+   "language": "hi",
+   "video": "ADM-037",
+   "title": "Payment और Refund लॉग्स, कॉइन लेजर के साथ",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: settle questions fast",
+   "language": "hi",
+   "video": "ADM-037",
+   "title": "Payment और Refund लॉग्स, कॉइन लेजर के साथ",
+   "start": 17,
+   "time": "0:17",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-037",
+   "title": "Payment और Refund लॉग्स, कॉइन लेजर के साथ",
+   "start": 23.8,
+   "time": "0:23",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "The four tiles",
+   "language": "hi",
+   "video": "ADM-037",
+   "title": "Payment और Refund लॉग्स, कॉइन लेजर के साथ",
+   "start": 27.8,
+   "time": "0:27",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Payments and refunds",
+   "language": "hi",
+   "video": "ADM-037",
+   "title": "Payment और Refund लॉग्स, कॉइन लेजर के साथ",
+   "start": 47.7,
+   "time": "0:47",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "The coin ledger",
+   "language": "hi",
+   "video": "ADM-037",
+   "title": "Payment और Refund लॉग्स, कॉइन लेजर के साथ",
+   "start": 64.2,
+   "time": "1:04",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: finance_user_finance_summary, finance_payments_table, finance_user_refunds_table, loyalty_coin_transactions_table",
+   "language": "hi",
+   "video": "ADM-037",
+   "title": "Payment और Refund लॉग्स, कॉइन लेजर के साथ",
+   "start": 75.8,
+   "time": "1:15",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Pod shop orders",
+   "language": "en",
+   "video": "ADM-038",
+   "title": "Shop orders tab",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: order, delivery, refund answers",
+   "language": "en",
+   "video": "ADM-038",
+   "title": "Shop orders tab",
+   "start": 13.9,
+   "time": "0:13",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-038",
+   "title": "Shop orders tab",
+   "start": 20.4,
+   "time": "0:20",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Order, items, total, status",
+   "language": "en",
+   "video": "ADM-038",
+   "title": "Shop orders tab",
+   "start": 22.7,
+   "time": "0:22",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Delivery, refund and cancel reason",
+   "language": "en",
+   "video": "ADM-038",
+   "title": "Shop orders tab",
+   "start": 32.8,
+   "time": "0:32",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: partner_brand_user_product_orders_table",
+   "language": "en",
+   "video": "ADM-038",
+   "title": "Shop orders tab",
+   "start": 49.1,
+   "time": "0:49",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Pod shop orders",
+   "language": "hi",
+   "video": "ADM-038",
+   "title": "Shop orders टैब",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: order, delivery, refund answers",
+   "language": "hi",
+   "video": "ADM-038",
+   "title": "Shop orders टैब",
+   "start": 14.3,
+   "time": "0:14",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-038",
+   "title": "Shop orders टैब",
+   "start": 21.3,
+   "time": "0:21",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Order, items, total, status",
+   "language": "hi",
+   "video": "ADM-038",
+   "title": "Shop orders टैब",
+   "start": 24.2,
+   "time": "0:24",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Delivery, refund and cancel reason",
+   "language": "hi",
+   "video": "ADM-038",
+   "title": "Shop orders टैब",
+   "start": 33.6,
+   "time": "0:33",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: partner_brand_user_product_orders_table",
+   "language": "hi",
+   "video": "ADM-038",
+   "title": "Shop orders टैब",
+   "start": 51.3,
+   "time": "0:51",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Change logs",
+   "language": "en",
+   "video": "ADM-039",
+   "title": "Change logs and Admin change logs",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: audit trail",
+   "language": "en",
+   "video": "ADM-039",
+   "title": "Change logs and Admin change logs",
+   "start": 17,
+   "time": "0:16",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-039",
+   "title": "Change logs and Admin change logs",
+   "start": 25.4,
+   "time": "0:25",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Field, old and new data, source",
+   "language": "en",
+   "video": "ADM-039",
+   "title": "Change logs and Admin change logs",
+   "start": 29.8,
+   "time": "0:29",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Search and filters",
+   "language": "en",
+   "video": "ADM-039",
+   "title": "Change logs and Admin change logs",
+   "start": 42.1,
+   "time": "0:42",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Admin Change Logs",
+   "language": "en",
+   "video": "ADM-039",
+   "title": "Change logs and Admin change logs",
+   "start": 51.2,
+   "time": "0:51",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: users_user_change_logs_table",
+   "language": "en",
+   "video": "ADM-039",
+   "title": "Change logs and Admin change logs",
+   "start": 62.8,
+   "time": "1:02",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Change logs",
+   "language": "hi",
+   "video": "ADM-039",
+   "title": "Change logs और Admin change logs",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: audit trail",
+   "language": "hi",
+   "video": "ADM-039",
+   "title": "Change logs और Admin change logs",
+   "start": 18,
+   "time": "0:18",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-039",
+   "title": "Change logs और Admin change logs",
+   "start": 26.6,
+   "time": "0:26",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Field, old and new data, source",
+   "language": "hi",
+   "video": "ADM-039",
+   "title": "Change logs और Admin change logs",
+   "start": 31.8,
+   "time": "0:31",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Search and filters",
+   "language": "hi",
+   "video": "ADM-039",
+   "title": "Change logs और Admin change logs",
+   "start": 43.7,
+   "time": "0:43",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Admin Change Logs",
+   "language": "hi",
+   "video": "ADM-039",
+   "title": "Change logs और Admin change logs",
+   "start": 52.6,
+   "time": "0:52",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: users_user_change_logs_table",
+   "language": "hi",
+   "video": "ADM-039",
+   "title": "Change logs और Admin change logs",
+   "start": 65.7,
+   "time": "1:05",
    "playlist": "D",
    "playlist_name": "Users (list, create, 17 user tabs)"
   }

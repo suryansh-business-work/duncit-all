@@ -1,6 +1,6 @@
 {
   "name": "duncit-crm",
-  "version": "1.2.50",
+  "version": "1.2.51",
   "private": true,
   "main": "index.js",
   "packageManager": "npm@12.2.0",

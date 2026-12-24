@@ -1,0 +1,17 @@
+PDF इम्पोर्ट और एक्सपोर्ट
+
+Import PDF एक PDF को workspace में पढ़ता है ताकि दिखे कि कौन पहले से Duncit में है। Download nearby list की PDF report या Excel sheet देता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:21 यह क्यों है
+0:26 किस काम आता है
+0:28 आप क्या कर सकते हैं
+0:59 MCP से कैसे करें
+1:19 समापन
+
+MCP tools: onboarding_read_strategic_nearby_pdf (बदलाव), strategic_export_mapping (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Export the nearby list of ANCHOR-DEMO-1 as Excel."
+
+#Duncit #Onboarding #StrategicOnboarding #import #export #PDF #Excel

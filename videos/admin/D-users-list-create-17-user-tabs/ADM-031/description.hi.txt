@@ -1,0 +1,17 @@
+Strategic network: फ़िल्टर, कॉन्टैक्ट, शॉर्टलिस्ट और एक्सपोर्ट
+
+Strategic Network tab के काम के tools: map filters, contacts और proofs के table columns, shortlists और report export, और वे दो scores जिन्हें कभी मिलाना नहीं है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:21 कौन इस्तेमाल करता है
+0:25 आप क्या कर सकते हैं
+1:10 MCP से कैसे करें
+1:35 समापन
+
+MCP tools: strategic_get_partner_contact (सिर्फ़ पढ़ना), strategic_get_score_evidence (सिर्फ़ पढ़ना), strategic_export_report (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Why did these two records get this compatibility score, and what is not proven?"
+
+#Duncit #Admin #userdetails #strategicnetwork #shortlist #export

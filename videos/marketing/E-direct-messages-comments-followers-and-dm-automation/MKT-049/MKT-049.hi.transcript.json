@@ -1,0 +1,56 @@
+{
+  "id": "MKT-049",
+  "lang": "hi",
+  "duration": 93.26,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.17,
+      "text": "Queue की एक row खोलने से उस एक comment पर काम होता है: इसका मालिक कौन, जवाब, और यह कैसे बंद हो।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.83,
+      "end": 22.86,
+      "text": "क्यों? Comment का reply सबके सामने होता है, इसलिए सही, brand के मुताबिक और recorded होना चाहिए।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.51,
+      "end": 29.49,
+      "text": "Editors reply करते हैं। सिर्फ़ managers और city admins delete कर सकते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.16,
+      "end": 47.77,
+      "text": "Drawer में owner assign करें। Suggest reply AI से draft माँगता है, जिसे आप reply form में बदलते हैं, फिर network पर भेजते हैं। यहाँ हम draft माँगते हैं और उसे भेजते नहीं। हर reply Activity पर record होता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.43,
+      "end": 61.69,
+      "text": "जब reply की ज़रूरत न हो तो इसे Done या Spam mark करें। Delete comment को network से ही हटा देता है। यह वापस नहीं होता, हालाँकि हमारी अपनी copy portal में रहती है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 62.35,
+      "end": 85.95,
+      "text": "MCP से पूछिए: तीन सबसे पुराने खुले comments के replies draft करो, कुछ मत भेजो। असिस्टेंट marketing_suggest_social_reply से draft करता है। marketing_assign_social_comment और marketing_set_social_comment_status queue बदलते हैं, और marketing_reply_to_social_comment और marketing_delete_social_comment हर एक confirm माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 87.63,
+      "end": 92.36,
+      "text": "अगले वीडियो में Comment automation settings। धन्यवाद।"
+    }
+  ]
+}

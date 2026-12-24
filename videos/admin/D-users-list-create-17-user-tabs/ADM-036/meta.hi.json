@@ -1,0 +1,170 @@
+{
+  "id": "ADM-036",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (लिस्ट, क्रिएट, 17 user tabs)"
+  },
+  "order": 19,
+  "language": "hi",
+  "summary": "व्यक्ति को मिला हर marketing message और WhatsApp message। आप campaigns की list और एक खुली entry उसकी timeline के साथ देखेंगे, फिर WhatsApp table, status और send fail होने की वजह के साथ।",
+  "covers": [
+    {
+      "topic": "What we sent",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: answer why did I get this",
+      "start": 14.6,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 21.4,
+      "time": "0:21",
+      "seg": "s03"
+    },
+    {
+      "topic": "Campaigns and the event timeline",
+      "start": 25.5,
+      "time": "0:25",
+      "seg": "s04"
+    },
+    {
+      "topic": "WhatsApp table and failures",
+      "start": 39.1,
+      "time": "0:39",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: marketing_user_campaigns, marketing_user_campaign_summary, communications_user_whatsapp_message_logs",
+      "start": 54.9,
+      "time": "0:54",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 82.9,
+  "title": "Campaigns और WhatsApp टैब: हमने क्या भेजा",
+  "description": "व्यक्ति को मिला हर marketing message और WhatsApp message। आप campaigns की list और एक खुली entry उसकी timeline के साथ देखेंगे, फिर WhatsApp table, status और send fail होने की वजह के साथ।",
+  "labels": [
+    "Admin",
+    "user details",
+    "campaigns",
+    "whatsapp",
+    "messages"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.35,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 21.12,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 25.18,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 54.63,
+      "time": "0:54",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 78,
+      "time": "1:18",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_user_campaigns",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_user_campaign_summary",
+      "mode": "R"
+    },
+    {
+      "name": "communications_user_whatsapp_message_logs",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "What campaigns and WhatsApp messages was Asha sent in the last 30 days, and which links did she click?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-036.hi.1080p.mp4",
+    "ADM-036.hi.720p.mp4",
+    "ADM-036.hi.480p.mp4",
+    "ADM-036.hi.360p.mp4",
+    "ADM-036.hi.srt",
+    "ADM-036.hi.vtt",
+    "ADM-036.hi.transcript.txt",
+    "ADM-036.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-036.hi.1080p.mp4",
+      "bytes": 11743841
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-036.hi.720p.mp4",
+      "bytes": 5490018
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-036.hi.480p.mp4",
+      "bytes": 2928761
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-036.hi.360p.mp4",
+      "bytes": 1829990
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T02:35:10.421Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "Read only, on the owner own account. The WhatsApp tab shows FAILED rows whose reason says an AiSensy campaign is missing (logged as ADM-B06)."
+}

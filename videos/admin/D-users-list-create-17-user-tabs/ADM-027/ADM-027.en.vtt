@@ -1,0 +1,74 @@
+WEBVTT
+
+1
+00:00:05.857 --> 00:00:10.125
+Under the review rows there is a log of
+every check made for this person:
+
+2
+00:00:10.145 --> 00:00:12.732
+the vendor checks, and the bank checks.
+
+3
+00:00:13.534 --> 00:00:14.434
+Why?
+
+4
+00:00:14.909 --> 00:00:18.959
+It proves what a vendor answered,
+and who made each decision.
+
+5
+00:00:19.764 --> 00:00:21.914
+Reviewers and auditors use it.
+
+6
+00:00:22.661 --> 00:00:27.166
+The vendor checks table lists when each
+check ran, which check it was,
+
+7
+00:00:27.186 --> 00:00:30.924
+the document, the vendor,
+the outcome, and the mode.
+
+8
+00:00:31.599 --> 00:00:34.486
+Use the filters to narrow to one outcome.
+
+9
+00:00:35.283 --> 00:00:40.200
+The bank checks table shows the small test
+payment of one rupee sent to confirm an
+
+10
+00:00:40.220 --> 00:00:43.671
+account, with its message or the last four
+digits.
+
+11
+00:00:44.320 --> 00:00:47.658
+The past reviews show the outcome and who
+decided.
+
+12
+00:00:48.455 --> 00:00:49.755
+Do it with MCP.
+
+13
+00:00:49.968 --> 00:00:55.105
+Ask for the last ten verification vendor
+checks for a person, with their outcomes.
+
+14
+00:00:55.768 --> 00:01:00.710
+The assistant calls users verification
+logs table, which only reads,
+
+15
+00:01:00.730 --> 00:01:03.018
+with the same query as this table.
+
+16
+00:01:04.834 --> 00:01:06.272
+Thanks for watching.

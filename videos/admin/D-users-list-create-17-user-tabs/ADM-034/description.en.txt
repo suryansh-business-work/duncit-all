@@ -1,0 +1,17 @@
+Activity tab: visit calendar and user journey
+
+A year calendar of app visits and the step by step journey of a day. You see the App Visit Activity calendar, the year picker, the date box and the Delete day and Delete year buttons (never pressed).
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:22 Who uses it
+0:26 What you can do
+1:01 Do it with MCP
+1:20 Outro
+
+MCP tools: analytics_user_activity_year (read-only), analytics_user_clickstream (read-only), analytics_delete_user_activity_day (writes)
+Sample prompt: "Show what Asha did in the app on 12 March, step by step."
+
+#Duncit #Admin #userdetails #activity #calendar #journey

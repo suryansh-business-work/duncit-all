@@ -1,0 +1,94 @@
+1
+00:00:05,846 --> 00:00:09,914
+Lower down the same page,
+Top leads lists the highest-scored leads
+
+2
+00:00:09,934 --> 00:00:13,934
+of every type, with city,
+score and qualification.
+
+3
+00:00:14,609 --> 00:00:16,434
+Each name opens the lead.
+
+4
+00:00:17,231 --> 00:00:21,769
+You clean data where it hurts most,
+not everywhere at once.
+
+5
+00:00:22,563 --> 00:00:25,638
+Managers planning where to clean data
+next.
+
+6
+00:00:26,441 --> 00:00:31,059
+Cities lists the places with the most
+scored leads, with average score and
+
+7
+00:00:31,079 --> 00:00:32,379
+qualified rate.
+
+8
+00:00:33,066 --> 00:00:36,329
+A big city with a low rate is a clean-up
+target.
+
+9
+00:00:36,991 --> 00:00:41,854
+Conversion by classification shows how
+many leads in each band were won.
+
+10
+00:00:42,657 --> 00:00:48,045
+Research vs manual compares leads from
+Lead Research with leads entered by hand:
+
+11
+00:00:48,095 --> 00:00:52,120
+researched leads score higher and qualify
+more often.
+
+12
+00:00:52,782 --> 00:00:55,795
+Research queue counts candidates by
+status.
+
+13
+00:00:56,595 --> 00:01:02,000
+Evidence gaps lists the criteria most
+often left unverified, per lead type,
+
+14
+00:01:02,020 --> 00:01:05,720
+and how many CRM leads failed the
+duplicate check.
+
+15
+00:01:06,395 --> 00:01:10,020
+Start your verification work at the top of
+this list.
+
+16
+00:01:10,816 --> 00:01:15,416
+With MCP, ask: which cities have the
+lowest lead quality?
+
+17
+00:01:16,091 --> 00:01:22,234
+crm_crm_lead_quality_analytics returns the
+cities, origins and evidence gaps behind
+
+18
+00:01:22,254 --> 00:01:23,154
+this page.
+
+19
+00:01:24,916 --> 00:01:27,916
+Next, the Lead Quality Score settings.
+
+20
+00:01:28,579 --> 00:01:30,016
+Thanks for watching.

@@ -1,0 +1,17 @@
+लीड क्वालिटी स्कोर सेटिंग: क्राइटेरिया, बैंड, क्वालिफिकेशन
+
+Scoring model editor, हर lead type का एक model: criteria और उनका weightage जो कुल 100% होना चाहिए, Enabled और Mandatory gate switches, guidance, sub-criteria उनके points और automatic check के साथ; फिर minimum qualifying score और classification bands।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:25 कौन इस्तेमाल करता है
+0:29 आप क्या कर सकते हैं
+1:30 MCP से कैसे करें
+1:50 समापन
+
+MCP tools: get_lead_quality_settings (सिर्फ़ पढ़ना), crm_crm_lead_quality_settings (सिर्फ़ पढ़ना), crm_validate_crm_lead_quality_config (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show the venue lead scoring model and check that the draft is valid."
+
+#Duncit #CRM #leadquality #settings #criteria #bands #MCP

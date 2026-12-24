@@ -1,0 +1,86 @@
+1
+00:00:05,851 --> 00:00:11,319
+Comment automation lets the AI answer some
+comments, and take down abusive ones,
+
+2
+00:00:11,339 --> 00:00:12,376
+by itself.
+
+3
+00:00:13,174 --> 00:00:14,074
+Why?
+
+4
+00:00:14,549 --> 00:00:19,654
+To keep up with many comments without
+losing control: limits and approvals stay
+
+5
+00:00:19,674 --> 00:00:20,574
+in place.
+
+6
+00:00:21,330 --> 00:00:23,368
+Only managers change it.
+
+7
+00:00:24,097 --> 00:00:27,235
+The automation switch turns it all on or
+off.
+
+8
+00:00:27,885 --> 00:00:32,602
+Then the kinds of comment the AI may
+answer, such as a price or a link
+
+9
+00:00:32,622 --> 00:00:37,522
+question, and the kinds it may delete,
+with the severity from which it acts.
+
+10
+00:00:38,314 --> 00:00:42,777
+Wait for approval sends every automatic
+action to Approvals first.
+
+11
+00:00:43,439 --> 00:00:47,919
+The delete cap limits take-downs per day,
+and the last seven days show what
+
+12
+00:00:47,939 --> 00:00:49,139
+automation did.
+
+13
+00:00:49,789 --> 00:00:51,689
+We close without saving.
+
+14
+00:00:52,481 --> 00:00:58,181
+With MCP, ask: show the comment automation
+settings and the last seven days.
+
+15
+00:00:58,831 --> 00:01:00,744
+The assistant reads
+marketing_social_comment_settings.
+
+16
+00:01:02,931 --> 00:01:07,111
+marketing_update_social_comment_settings
+replaces every setting,
+
+17
+00:01:07,131 --> 00:01:09,019
+so it asks you to confirm.
+
+18
+00:01:10,824 --> 00:01:15,962
+Next, Followers: account cards,
+update the list, add a file.
+
+19
+00:01:16,624 --> 00:01:18,062
+Thanks for watching.

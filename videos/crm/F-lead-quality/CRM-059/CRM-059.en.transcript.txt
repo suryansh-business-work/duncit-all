@@ -1,0 +1,22 @@
+Record evidence with a source link
+CRM-059 · EN
+
+[0:05] What it is
+Some items cannot be checked automatically, like capacity. A person verifies them with Record evidence.
+
+[0:15] Why it exists
+A score is only as good as its proof, and every proof has a public source.
+
+[0:21] Who uses it
+Data owners proving a criterion after a call or a visit.
+
+[0:26] What you can do
+Click Record evidence on the item. The dialog names the item and its points: Capacity, 8 points.
+Pick a decision. Verified earns the points and needs evidence. Not met records that it failed, with the reason. Clear decision takes an old decision back to pending.
+Write what proves it, add the public page that shows it, and a note for the team. Save stores it and rescores the lead. This is a sample, so we cancel.
+
+[1:25] Do it with MCP
+With MCP, ask: record evidence that this venue seats 120 people, with the link. verify_lead_evidence and crm_record_crm_lead_evidence save the decision and rescore. Over MCP the source link is required.
+
+[1:45] Outro
+Next, Quality Analytics. Thanks for watching.

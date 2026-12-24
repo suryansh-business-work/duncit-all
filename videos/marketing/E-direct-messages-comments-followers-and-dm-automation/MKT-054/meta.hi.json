@@ -1,0 +1,173 @@
+{
+  "id": "MKT-054",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "डायरेक्ट मैसेज, कमेंट, फॉलोअर और DM ऑटोमेशन"
+  },
+  "order": 16,
+  "language": "hi",
+  "summary": "Followers का record और limits: queued, sending, sent, failed और skipped वाला Message log, whole, partial और failed reads वाला List updates log, और automatic updates, Instagram से पूछना, X followers, कई लोगों को भेजना, hours और limits की Settings।",
+  "covers": [
+    {
+      "topic": "Record और limits",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: साबित करें क्या भेजा",
+      "start": 10.8,
+      "time": "0:10",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: managers",
+      "start": 18.4,
+      "time": "0:18",
+      "seg": "s03"
+    },
+    {
+      "topic": "Message log और List updates",
+      "start": 21.1,
+      "time": "0:21",
+      "seg": "s04"
+    },
+    {
+      "topic": "Settings",
+      "start": 44.3,
+      "time": "0:44",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: logs और settings",
+      "start": 64.2,
+      "time": "1:04",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 91.6,
+  "title": "Followers: message log, list updates log और settings",
+  "description": "Followers का record और limits: queued, sending, sent, failed और skipped वाला Message log, whole, partial और failed reads वाला List updates log, और automatic updates, Instagram से पूछना, X followers, कई लोगों को भेजना, hours और limits की Settings।",
+  "labels": [
+    "Marketing",
+    "followers",
+    "message log",
+    "list updates",
+    "settings"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 10.46,
+      "time": "0:10",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 18.09,
+      "time": "0:18",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 20.8,
+      "time": "0:20",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 63.9,
+      "time": "1:03",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 83.42,
+      "time": "1:23",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_follower_messages_table",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_social_follower_reads_table",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_social_follower_settings",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_update_social_follower_settings",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show the last list updates and the follower settings.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-054.hi.1080p.mp4",
+    "MKT-054.hi.720p.mp4",
+    "MKT-054.hi.480p.mp4",
+    "MKT-054.hi.360p.mp4",
+    "MKT-054.hi.srt",
+    "MKT-054.hi.vtt",
+    "MKT-054.hi.transcript.txt",
+    "MKT-054.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-054.hi.1080p.mp4",
+      "bytes": 15058323
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-054.hi.720p.mp4",
+      "bytes": 6736940
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-054.hi.480p.mp4",
+      "bytes": 3697738
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-054.hi.360p.mp4",
+      "bytes": 2345822
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T03:08:34.873Z",
+  "playlist_dir": "E-direct-messages-comments-followers-and-dm-automation"
+}

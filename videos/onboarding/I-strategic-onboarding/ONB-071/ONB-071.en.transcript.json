@@ -1,0 +1,56 @@
+{
+  "id": "ONB-071",
+  "lang": "en",
+  "duration": 93.66,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.6,
+      "text": "The contact drawer of a match shows its phone, its source, the address, the Instagram link and the CRM status, with buttons to open the CRM lead and the directions."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 33.21,
+      "end": 38.36,
+      "text": "Contact details are sensitive, so every read is written to the audit log."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 39.02,
+      "end": 41.72,
+      "text": "Staff only, with the right access."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 42.37,
+      "end": 61.07,
+      "text": "The phone shows where it came from, here a CRM lead, with a link to the source and a Copy phone button. Below are the address, the Instagram link and the CRM status. Open CRM lead jumps to the lead, and Directions opens the route in Google Maps."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 61.73,
+      "end": 74.79,
+      "text": "Call, WhatsApp and email go through the CRM lead, so every message is logged there. And the drawer states that opening contacts is recorded in the audit log, so every look is traceable."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 75.44,
+      "end": 87.4,
+      "text": "The assistant reads one match with onboarding strategic nearby contact. It only reads, and the read is written to the audit log. Tell it to leave the phone number out."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 89.06,
+      "end": 90.64,
+      "text": "Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "id": "CRM-062",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "लीड क्वालिटी"
+  },
+  "order": 8,
+  "language": "hi",
+  "summary": "हर lead type के लिए तय करें कि अच्छी लीड का मतलब क्या है।",
+  "covers": [
+    {
+      "topic": "हर lead type का एक model",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Versions और 100% का नियम",
+      "start": 30.2,
+      "time": "0:30",
+      "seg": "s04"
+    },
+    {
+      "topic": "एक criterion: gate और switches",
+      "start": 44.1,
+      "time": "0:44",
+      "seg": "s05"
+    },
+    {
+      "topic": "Sub-criteria और automatic checks",
+      "start": 58.2,
+      "time": "0:58",
+      "seg": "s06"
+    },
+    {
+      "topic": "Qualification और bands",
+      "start": 74.9,
+      "time": "1:14",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: model पढ़ें और जाँचें",
+      "start": 90.5,
+      "time": "1:30",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 117.67,
+  "title": "लीड क्वालिटी स्कोर सेटिंग: क्राइटेरिया, बैंड, क्वालिफिकेशन",
+  "description": "Scoring model editor, हर lead type का एक model: criteria और उनका weightage जो कुल 100% होना चाहिए, Enabled और Mandatory gate switches, guidance, sub-criteria उनके points और automatic check के साथ; फिर minimum qualifying score और classification bands।",
+  "labels": [
+    "CRM",
+    "lead quality",
+    "settings",
+    "criteria",
+    "bands",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.84,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 25.41,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 29.92,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 90.18,
+      "time": "1:30",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 110.67,
+      "time": "1:50",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "get_lead_quality_settings",
+      "mode": "R"
+    },
+    {
+      "name": "crm_crm_lead_quality_settings",
+      "mode": "R"
+    },
+    {
+      "name": "crm_validate_crm_lead_quality_config",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show the venue lead scoring model and check that the draft is valid.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-062.hi.1080p.mp4",
+    "CRM-062.hi.720p.mp4",
+    "CRM-062.hi.480p.mp4",
+    "CRM-062.hi.360p.mp4",
+    "CRM-062.hi.srt",
+    "CRM-062.hi.vtt",
+    "CRM-062.hi.transcript.txt",
+    "CRM-062.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-062.hi.1080p.mp4",
+      "bytes": 18795636
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-062.hi.720p.mp4",
+      "bytes": 8325969
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-062.hi.480p.mp4",
+      "bytes": 4597094
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-062.hi.360p.mp4",
+      "bytes": 2895707
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "Nothing was edited or saved: the editor was only shown."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T02:18:23.479Z",
+  "playlist_dir": "F-lead-quality"
+}

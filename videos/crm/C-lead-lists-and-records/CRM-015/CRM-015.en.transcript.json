@@ -1,0 +1,56 @@
+{
+  "id": "CRM-015",
+  "lang": "en",
+  "duration": 73.53,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 13.74,
+      "text": "Recalculate scores, in the list toolbar, rescores every lead of this type with the published Lead Quality Score model."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.41,
+      "end": 19.91,
+      "text": "When the scoring model or the evidence changes, every score in the list stays true."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.56,
+      "end": 24.69,
+      "text": "CRM managers, after a new model is published."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.35,
+      "end": 39.05,
+      "text": "Click it and read the dialog. Every venue lead is rescored in the background. Instagram, Google Maps and website checks are not rerun; for those, use Reverify on one lead."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 39.9,
+      "end": 53.28,
+      "text": "Recalculate would start the job. This would rescore every real lead, so here we cancel. A running job shows under Tasks at the top, and its progress is kept if you change pages."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 53.94,
+      "end": 66.57,
+      "text": "With MCP, preview_lead_quality_recalculation first shows what would change, without saving. Then recalculate_lead_scores runs it; that one writes and asks for a reason."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 68.23,
+      "end": 72.63,
+      "text": "Next, adding a venue lead. Thanks for watching."
+    }
+  ]
+}

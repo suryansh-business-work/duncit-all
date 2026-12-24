@@ -1,0 +1,17 @@
+Strategic network: filters, contacts, shortlists and export
+
+The working tools of the Strategic Network tab: the map filters, the table columns for contacts and proofs, shortlists and the report export, and the two scores that must never be mixed.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:21 Who uses it
+0:23 What you can do
+1:05 Do it with MCP
+1:28 Outro
+
+MCP tools: strategic_get_partner_contact (read-only), strategic_get_score_evidence (read-only), strategic_export_report (read-only)
+Sample prompt: "Why did these two records get this compatibility score, and what is not proven?"
+
+#Duncit #Admin #userdetails #strategicnetwork #shortlist #export

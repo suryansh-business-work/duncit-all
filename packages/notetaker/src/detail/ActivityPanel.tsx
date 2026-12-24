@@ -4,7 +4,7 @@ import { useTranslation } from '../i18n';
 import type { NotetakerMeetingDetail } from '../operations';
 
 /** The words for each event the server names; an event it adds later shows as it is named. */
-const KNOWN_ACTIONS = new Set(['SCHEDULED', 'CONSENT', 'JOIN', 'ADMITTED', 'LEFT', 'STOPPED', 'FAILED', 'RETRIED', 'NOTES_EDITED', 'REVIEWED', 'SAVED_TO_CRM', 'CANCELLED']);
+const KNOWN_ACTIONS = new Set(['SCHEDULED', 'CONSENT', 'JOIN', 'ADMITTED', 'LEFT', 'STOPPED', 'FAILED', 'RETRIED', 'NOTES_EDITED', 'REVIEWED', 'SAVED_TO_CRM', 'CANCELLED', 'DELIVERED', 'DELIVERY_FAILED', 'DELIVERY_RETRIED', 'DELIVERY_CANCELLED']);
 
 /** The Activity tab: what happened to the meeting, by whom, newest last. */
 export default function ActivityPanel({ events }: Readonly<{ events: NotetakerMeetingDetail['events'] }>) {

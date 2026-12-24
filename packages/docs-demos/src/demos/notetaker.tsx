@@ -1,6 +1,6 @@
 import { Stack } from '@mui/material';
 import type { NotetakerNotesStatus, NotetakerStatus } from '@duncit/gql-types';
-import { clockOf, durationText, healthTiles, meetingActions, NOTES_STATUS_COLORS, notetakerFallbackT as t, shouldPoll, STATUS_COLORS, type NotetakerHealth } from '@duncit/notetaker';
+import { clockOf, deliveryActions, durationText, healthTiles, meetingActions, NOTES_STATUS_COLORS, notetakerFallbackT as t, shouldPoll, shouldPollDeliveries, STATUS_COLORS, type NotetakerHealth } from '@duncit/notetaker';
 import { StatusChip } from '@duncit/ui';
 import { defineDemo, defineDemos } from '../types';
 
@@ -15,6 +15,10 @@ interface MeetingMock {
 interface TimesMock {
   start_ms: number;
   duration_seconds: number | null;
+}
+
+interface DeliveryMock {
+  status: 'PENDING' | 'SENDING' | 'SENT' | 'FAILED' | 'SKIPPED' | 'CANCELLED';
 }
 
 type HealthMock = Pick<NotetakerHealth, 'worker_configured' | 'worker_reachable' | 'worker_error' | 'paused' | 'pause_reason' | 'worker_cpu_percent' | 'failed_today'>;
@@ -70,6 +74,13 @@ export default defineDemos('notetaker', [
     note: 'Past an hour a line reads h:mm:ss. Nothing recorded reads as nothing, never 0.',
     mock: { start_ms: 3_723_000, duration_seconds: 1830 },
     compute: (mock) => ({ 'Line starts at': clockOf(mock.start_ms), Recorded: durationText(mock.duration_seconds) }),
+  }),
+  defineDemo<DeliveryMock>({
+    id: 'deliveries',
+    title: 'Which buttons a sent message shows',
+    note: 'Send again is for a message that is not waiting or on its way; Cancel only while it waits. The tab re-reads while one waits.',
+    mock: { status: 'FAILED' },
+    compute: (mock) => ({ ...deliveryActions(mock.status), 'Tab re-reads every 10 s': shouldPollDeliveries([mock]) }),
   }),
   defineDemo<HealthMock>({
     id: 'health',

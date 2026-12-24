@@ -11,12 +11,13 @@ import {
 import { useTranslation } from '@/hooks/useTranslation';
 import type { Translate } from '@/i18n/fallback';
 import { ActivityTab } from './ActivityTab';
+import { DeliveriesTab } from './DeliveriesTab';
 import { MeetingActionsBar } from './MeetingActionsBar';
 import { MeetingFacts } from './MeetingFacts';
 import { TranscriptTab } from './TranscriptTab';
 
-type Tab = 'summary' | 'actionItems' | 'transcript' | 'activity';
-const TABS: readonly Tab[] = ['summary', 'actionItems', 'transcript', 'activity'];
+type Tab = 'summary' | 'actionItems' | 'transcript' | 'deliveries' | 'activity';
+const TABS: readonly Tab[] = ['summary', 'actionItems', 'transcript', 'deliveries', 'activity'];
 
 /** Why the notes tabs have nothing to edit yet: being written, or none written; null when there are notes. */
 function notesNoticeOf(meeting: MeetingDetail, t: Translate): string | null {
@@ -39,6 +40,7 @@ export function MeetingBody({ meeting, onChanged, onDeleted }: Readonly<Props>) 
     summary: t('notetaker.tab.summary'),
     actionItems: t('notetaker.tab.actionItems'),
     transcript: t('notetaker.tab.transcript'),
+    deliveries: t('notetaker.tab.deliveries'),
     activity: t('notetaker.tab.activity'),
   };
   const notesNotice = notesNoticeOf(meeting, t);
@@ -63,6 +65,7 @@ export function MeetingBody({ meeting, onChanged, onDeleted }: Readonly<Props>) 
       {tab === 'transcript' ? (
         <TranscriptTab id={meeting.id} ready={meeting.transcript_ready} />
       ) : null}
+      {tab === 'deliveries' ? <DeliveriesTab meetingId={meeting.id} /> : null}
       {tab === 'activity' ? <ActivityTab events={meeting.events} /> : null}
     </YStack>
   );

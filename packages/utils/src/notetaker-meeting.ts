@@ -3,6 +3,7 @@
  * @duncit/gql-types: the native apps also compile this package and do not
  * install gql-types.
  */
+type NotetakerDeliveryStatus = 'CANCELLED' | 'FAILED' | 'PENDING' | 'SENDING' | 'SENT' | 'SKIPPED';
 type NotetakerExportFormat = 'MARKDOWN' | 'TEXT';
 type NotetakerLinkKind = 'CRM_LEAD' | 'ONBOARDING_MEETING';
 type NotetakerNotesStatus = 'FAILED' | 'GENERATING' | 'NONE' | 'READY';
@@ -99,3 +100,19 @@ export function notetakerExportFileOf(meetingId: string, format: NotetakerExport
   const { extension, mime } = EXPORT_FILES[format];
   return { filename: `notetaker-${meetingId}.${extension}`, mime };
 }
+
+/** What a message sent to others (a send rule's delivery) allows. The server checks it again. */
+export interface NotetakerDeliveryActions {
+  retry: boolean;
+  cancel: boolean;
+}
+
+/** A message that is neither waiting nor on its way can be sent again; only one still waiting can be cancelled. */
+export const notetakerDeliveryActions = (status: NotetakerDeliveryStatus): NotetakerDeliveryActions => ({
+  retry: status !== 'PENDING' && status !== 'SENDING',
+  cancel: status === 'PENDING',
+});
+
+/** Whether a list of deliveries is worth reading again: one is waiting or on its way. */
+export const shouldPollNotetakerDeliveries = (rows: ReadonlyArray<{ status: NotetakerDeliveryStatus }>): boolean =>
+  rows.some((row) => row.status === 'PENDING' || row.status === 'SENDING');

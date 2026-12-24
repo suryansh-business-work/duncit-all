@@ -5,6 +5,7 @@
  */
 import { z } from 'zod';
 import { isWhatsappDestination } from '@utils/phone';
+import { SLACK_CHANNEL, TIME_OF_DAY } from '@utils/regex';
 import { DELIVERY_CHANNELS, DELIVERY_CONTENTS, DELIVERY_SCHEDULES, DELIVERY_TRIGGERS, type DeliveryChannel } from './notetaker.constants';
 
 export const MAX_RULES = 20;
@@ -12,8 +13,6 @@ export const MAX_TARGETS = 20;
 export const MAX_DELAY_MINUTES = 7 * 24 * 60;
 export const DEFAULT_AT_TIME = '18:00';
 
-const AT_TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
-const SLACK_CHANNEL = /^#?[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/;
 const EMAIL = z.string().email();
 
 /** A WhatsApp number as the gateway wants it: country code first, digits only. */
@@ -40,7 +39,7 @@ export const deliveryRuleInput = z
     trigger: z.enum(DELIVERY_TRIGGERS),
     schedule: z.enum(DELIVERY_SCHEDULES),
     delay_minutes: z.number().int().min(1).max(MAX_DELAY_MINUTES),
-    at_time: z.string().trim().regex(AT_TIME, 'Give the time as HH:mm, for example 18:00.'),
+    at_time: z.string().trim().regex(TIME_OF_DAY, 'Give the time as HH:mm, for example 18:00.'),
     whatsapp_campaign: text(120),
   })
   .superRefine((rule, ctx) => {

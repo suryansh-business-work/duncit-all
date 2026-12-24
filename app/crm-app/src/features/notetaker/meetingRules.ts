@@ -1,10 +1,16 @@
 import type { CrmTone } from '@duncit/utils';
 import { formatElapsedMs } from '@duncit/datetime';
 
-import type { NotetakerBucket, NotetakerStatus } from '@/generated/graphql/graphql';
+import type {
+  NotetakerBucket,
+  NotetakerDeliveryStatus,
+  NotetakerStatus,
+} from '@/generated/graphql/graphql';
 
 export {
   isNotetakerInCall as isInCall,
+  notetakerDeliveryActions as deliveryActions,
+  shouldPollNotetakerDeliveries as shouldPollDeliveries,
   notetakerMeetingActions as meetingActions,
   shouldPollNotetakerMeeting as shouldPoll,
   type NotetakerMeetingActions as MeetingActions,
@@ -38,6 +44,18 @@ const TONE: Record<NotetakerStatus, CrmTone> = {
   FAILED: 'error',
   CANCELLED: 'default',
 };
+
+const DELIVERY_TONE: Record<NotetakerDeliveryStatus, CrmTone> = {
+  PENDING: 'info',
+  SENDING: 'warning',
+  SENT: 'success',
+  FAILED: 'error',
+  SKIPPED: 'default',
+  CANCELLED: 'default',
+};
+
+/** A delivery's chip colour, as the portal's Deliveries tab shows it. */
+export const deliveryTone = (status: NotetakerDeliveryStatus): CrmTone => DELIVERY_TONE[status];
 
 /** A status chip's colour, as the portal's chip shows it. */
 export const statusTone = (status: NotetakerStatus): CrmTone => TONE[status];

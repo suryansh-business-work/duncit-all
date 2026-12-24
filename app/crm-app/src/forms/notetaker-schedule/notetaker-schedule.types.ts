@@ -30,6 +30,15 @@ const LANGUAGE_LABEL: Record<NotetakerLanguage, (t: Translate) => string> = {
   mixed: (t) => t('notetaker.language.mixed'),
   hi: (t) => t('notetaker.language.hi'),
   en: (t) => t('notetaker.language.en'),
+  ta: (t) => t('notetaker.language.ta'),
+  te: (t) => t('notetaker.language.te'),
+  bn: (t) => t('notetaker.language.bn'),
+  mr: (t) => t('notetaker.language.mr'),
+  gu: (t) => t('notetaker.language.gu'),
+  kn: (t) => t('notetaker.language.kn'),
+  ml: (t) => t('notetaker.language.ml'),
+  pa: (t) => t('notetaker.language.pa'),
+  ur: (t) => t('notetaker.language.ur'),
 };
 
 export const languageOptions = (t: Translate) =>

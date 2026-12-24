@@ -1,6 +1,7 @@
 import { gql } from '@apollo/client';
 import type {
   NotetakerAvailability,
+  NotetakerDelivery,
   NotetakerHealth,
   NotetakerMeeting,
   NotetakerSettings,
@@ -95,6 +96,24 @@ const SETTINGS_FIELDS = gql`
       source
       enabled
       bot_name
+      language
+      notes_language
+      consent_message
+      mom_sections
+      deliveries {
+        id
+        label
+        enabled
+        channel
+        content
+        targets
+        include_owner
+        trigger
+        schedule
+        delay_minutes
+        at_time
+        whatsapp_campaign
+      }
     }
     max_concurrent
     max_minutes
@@ -131,6 +150,26 @@ export const NOTETAKER_MEETING = gql`
     }
   }
   ${DETAIL}
+`;
+
+/** What a meeting's rules sent (or will send) to others, and how each message went. */
+export const NOTETAKER_DELIVERIES = gql`
+  query NotetakerDeliveries($meeting_id: ID!) {
+    notetakerDeliveries(meeting_id: $meeting_id) {
+      id
+      meeting_id
+      rule_id
+      rule_label
+      channel
+      content
+      target
+      run_at
+      status
+      attempts
+      error
+      sent_at
+    }
+  }
 `;
 
 export const NOTETAKER_TRANSCRIPT = gql`
@@ -267,6 +306,30 @@ export const REVIEW_NOTETAKER_NOTES = gql`
   ${DETAIL}
 `;
 
+export const RETRY_NOTETAKER_DELIVERY = gql`
+  mutation RetryNotetakerDelivery($id: ID!) {
+    retryNotetakerDelivery(id: $id) {
+      id
+      status
+      attempts
+      error
+      run_at
+    }
+  }
+`;
+
+export const CANCEL_NOTETAKER_DELIVERY = gql`
+  mutation CancelNotetakerDelivery($id: ID!) {
+    cancelNotetakerDelivery(id: $id) {
+      id
+      status
+      attempts
+      error
+      run_at
+    }
+  }
+`;
+
 export const DELETE_NOTETAKER_MEETING = gql`
   mutation DeleteNotetakerMeeting($id: ID!) {
     deleteNotetakerMeeting(id: $id)
@@ -339,6 +402,12 @@ export type NotetakerMeetingDetail = NotetakerMeetingRow &
     | 'transcript_ready'
     | 'events'
   >;
+
+/** A row of the Deliveries tab. */
+export type NotetakerDeliveryRow = Pick<
+  NotetakerDelivery,
+  'id' | 'meeting_id' | 'rule_id' | 'rule_label' | 'channel' | 'content' | 'target' | 'run_at' | 'status' | 'attempts' | 'error' | 'sent_at'
+>;
 
 export type NotetakerTranscriptRow = Pick<NotetakerTranscriptLine, 'start_ms' | 'speaker' | 'text'>;
 export type { NotetakerAvailability, NotetakerHealth, NotetakerSettings };

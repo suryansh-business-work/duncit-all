@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { createTheme, ThemeProvider } from '@mui/material';
 import WatchPage from '../../../src/pages/watch/WatchPage';
 import { progressOf, watchRow } from '../helpers/fixtures';
 import { withUploadProbe } from '../helpers/uploadProbe';
@@ -25,7 +26,7 @@ const ROWS = [
 ];
 
 const mount = (answer: ScriptedAnswer = staffPage(ROWS), route = '/watch/a?p=crm', sent: SentOperation[] = [], id = 'a') =>
-  renderScreen(<WatchPage id={id} />, { StaffLearnings: answer }, route, sent);
+  renderScreen(<ThemeProvider theme={createTheme()}><WatchPage id={id} /></ThemeProvider>, { StaffLearnings: answer }, route, sent);
 
 const originalMatchMedia = globalThis.matchMedia;
 const matchMedia = (matches: boolean) => {
@@ -56,7 +57,7 @@ describe('Watch page: the video', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Video a' })).toBeTruthy();
     expect(screen.getByTestId('watch').getAttribute('data-current')).toBe('a');
     expect(screen.getByText('CRM · Calling basics')).toBeTruthy();
-    expect(screen.getByLabelText('1200 views')).toBeTruthy();
+    expect(within(screen.getByTestId('below-slot')).getByLabelText('1200 views')).toBeTruthy();
     expect(screen.getByText('Make your first call.')).toBeTruthy();
     expect(screen.getByTestId('engagement').getAttribute('data-share')).toBe(`${globalThis.location.origin}/watch/a?list=calling-basics`);
   });
@@ -134,7 +135,7 @@ describe('Watch page: the playlist', () => {
 
     const column = await screen.findByTestId('side-slot');
     const aside = within(column).getByRole('complementary', { name: 'Calling basics' });
-    const items = within(aside).getAllByRole('link');
+    const items = within(within(aside).getByTestId('watch-sidebar-list')).getAllByRole('link');
     expect(items.map((item) => item.getAttribute('href'))).toEqual(['/watch/a?list=calling-basics&p=crm', '/watch/b?list=calling-basics&p=crm']);
     expect(items[0]?.getAttribute('aria-current')).toBe('true');
     expect(items[1]?.getAttribute('aria-current')).toBeNull();
@@ -198,7 +199,7 @@ describe('Watch page: comments and Ask AI', () => {
     expect(screen.queryByTestId('comments')).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: 'open-source' }));
-    expect(screen.getByTestId('location').textContent).toBe('/watch/b?list=calling-basics&p=crm&t=42');
+    expect(screen.getByTestId('location').textContent).toBe('/watch/b?t=42&list=calling-basics&p=crm');
   });
 
   it('opens a source with no time at the start of its video', async () => {
@@ -253,7 +254,7 @@ describe('Watch page: when there is no video to show', () => {
 });
 
 describe('Watch page: Add upload defaults and comment count', () => {
-  const mountWithProbe = (rows: unknown[], id = 'a') => renderScreen(withUploadProbe(<WatchPage id={id} />), { StaffLearnings: staffPage(rows) }, `/watch/${id}?p=crm`);
+  const mountWithProbe = (rows: unknown[], id = 'a') => renderScreen(<ThemeProvider theme={createTheme()}>{withUploadProbe(<WatchPage id={id} />)}</ThemeProvider>, { StaffLearnings: staffPage(rows) }, `/watch/${id}?p=crm`);
 
   it('files a new upload under the console and the playlist of the video that is open', async () => {
     mountWithProbe(ROWS);

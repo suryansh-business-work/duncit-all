@@ -2,12 +2,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import VideoUploadsPage from '../../../../src/pages/uploads/VideoUploadsPage';
 import { renderScreen, sentNamed, type ScriptedAnswer, type SentOperation } from '../../helpers/render';
-import { FakeUploadsTable, videoRow, videosPage } from '../../helpers/uploadsKit';
+import { videoRow, videosPage } from '../../helpers/uploadsKit';
 
 const h = vi.hoisted(() => ({ session: { roles: ['LEARNING_MANAGER'] as string[], loading: false }, confirm: vi.fn(), notifySuccess: vi.fn(), notifyError: vi.fn() }));
 
 vi.mock('@duncit/app-settings', async (importOriginal) => ({ ...(await importOriginal<typeof import('@duncit/app-settings')>()), useSession: () => h.session }));
-vi.mock('@duncit/table', async (importOriginal) => ({ ...(await importOriginal<typeof import('@duncit/table')>()), DuncitTable: FakeUploadsTable }));
+vi.mock('@duncit/table', async (importOriginal) => ({ ...(await importOriginal<typeof import('@duncit/table')>()), DuncitTable: (await import('../../helpers/uploadsKit')).FakeUploadsTable }));
 vi.mock('@duncit/dialogs', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@duncit/dialogs')>()),
   useConfirm: () => h.confirm,
@@ -185,6 +185,8 @@ describe('ordering a playlist', () => {
     choose('Console', 'Finance');
     fireEvent.click(screen.getByRole('button', { name: 'Reorder playlist' }));
     expect(screen.getByRole('dialog', { name: 'reorder dialog' })).toHaveAttribute('data-initial', 'finance');
+    // The finance read has to be answered first, or Apollo folds the reload into the one still in flight.
+    await waitFor(() => expect(tableCalls(sent)).toHaveLength(2));
     const before = tableCalls(sent).length;
     fireEvent.click(screen.getByRole('button', { name: 'reorder saved' }));
     await waitFor(() => expect(tableCalls(sent).length).toBeGreaterThan(before));

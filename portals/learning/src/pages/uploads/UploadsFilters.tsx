@@ -27,6 +27,7 @@ export default function UploadsFilters({ portal, status, onPortal, onStatus }: R
         select
         size="small"
         label={t('learning.uploads.portalFilter')}
+        slotProps={{ select: { displayEmpty: true }, inputLabel: { shrink: true } }}
         value={portal ?? ''}
         onChange={(event) => onPortal(event.target.value || null)}
         sx={{ minWidth: (theme) => theme.spacing(24) }}
@@ -38,6 +39,7 @@ export default function UploadsFilters({ portal, status, onPortal, onStatus }: R
         select
         size="small"
         label={t('learning.uploads.statusFilter')}
+        slotProps={{ select: { displayEmpty: true }, inputLabel: { shrink: true } }}
         value={status ?? ''}
         onChange={(event) => onStatus(statusOf(event.target.value))}
         sx={{ minWidth: (theme) => theme.spacing(24) }}

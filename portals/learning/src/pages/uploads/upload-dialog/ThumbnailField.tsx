@@ -32,7 +32,7 @@ export default function ThumbnailField({ url, title, uploading, error, fieldErro
         <Box
           component="img"
           src={url}
-          alt={title}
+          alt={title || t('learning.uploads.fieldThumbnail')}
           sx={{ width: '100%', maxWidth: (theme) => theme.spacing(40), aspectRatio: '16 / 9', objectFit: 'cover', borderRadius: 1, bgcolor: 'action.hover' }}
         />
       )}

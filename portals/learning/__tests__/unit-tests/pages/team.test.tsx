@@ -60,7 +60,7 @@ describe('ManagerOnly', () => {
     renderScreen(<ManagerOnly><p>Secret</p></ManagerOnly>, {});
 
     expect(screen.queryByText('Secret')).toBeNull();
-    expect(screen.getByText('Only Learning managers can see the team.')).toBeTruthy();
+    expect(screen.getByText('Only Learning managers can open this page.')).toBeTruthy();
     expect(screen.getByRole('link', { name: 'All training' }).getAttribute('href')).toBe('/');
   });
 
@@ -70,7 +70,7 @@ describe('ManagerOnly', () => {
     renderScreen(<ManagerOnly><p>Secret</p></ManagerOnly>, {});
 
     expect(screen.queryByText('Secret')).toBeNull();
-    expect(screen.queryByText('Only Learning managers can see the team.')).toBeNull();
+    expect(screen.queryByText('Only Learning managers can open this page.')).toBeNull();
   });
 });
 

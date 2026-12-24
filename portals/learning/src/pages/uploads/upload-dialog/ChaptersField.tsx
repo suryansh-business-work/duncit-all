@@ -37,7 +37,7 @@ export default function ChaptersField({ control }: Readonly<Props>) {
                 type="number"
                 label={t('learning.uploads.chapterStart')}
                 value={start.value ?? ''}
-                onChange={(event) => start.onChange(event.target.value === '' ? undefined : Number(event.target.value))}
+                onChange={(event) => start.onChange(event.target.value === '' ? null : Number(event.target.value))}
                 onBlur={start.onBlur}
                 error={Boolean(fieldState.error)}
                 helperText={fieldState.error?.message ?? ' '}

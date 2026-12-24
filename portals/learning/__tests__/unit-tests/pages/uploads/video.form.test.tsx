@@ -93,7 +93,7 @@ describe('the video file', () => {
   it('starts an existing video with its file already in', () => {
     mount(toVideoValues(videoRow('v1', { duration_sec: 125, size_bytes: 4 * MB })));
     expect(screen.getByRole('button', { name: 'Replace video' })).toBeInTheDocument();
-    expect(screen.getByRole('status')).toHaveTextContent('Uploaded, length 2:05, 4 MB');
+    expect(screen.getByText('Uploaded, length 2:05, 4 MB')).toHaveAttribute('role', 'status');
     expect(screen.getByRole('textbox', { name: /^Title/ })).toHaveValue('Video v1');
   });
 });

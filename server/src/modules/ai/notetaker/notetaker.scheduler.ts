@@ -7,6 +7,7 @@ import { startClusterJob } from '@utils/clusterJob';
 import { tick } from './notetaker.runner';
 import { applyRetention, finishProcessing } from './notetaker.finish';
 import { syncAllCalendars } from './notetaker.calendar';
+import { deliverDue } from './notetaker.delivery.send';
 import { notetakerSettingsService } from './notetakerSettings.service';
 
 const TICK_MS = 20_000;
@@ -19,6 +20,7 @@ export async function runNotetakerTick(): Promise<void> {
   ticks += 1;
   await tick();
   await finishProcessing();
+  await deliverDue();
   const settings = await notetakerSettingsService.get();
   if (settings.enabled && ticks % CALENDAR_EVERY === 1) await syncAllCalendars();
   if (ticks % RETENTION_EVERY === 1) await applyRetention(settings);

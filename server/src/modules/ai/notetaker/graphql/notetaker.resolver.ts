@@ -8,6 +8,7 @@ import { notetakerService } from '../notetaker.service';
 import { notetakerCalendar } from '../notetaker.calendar';
 import { notetakerHealth } from '../notetaker.health';
 import { workerUnavailableReason } from '../notetaker.worker.client';
+import { notetakerDeliveryService, toDeliveryView } from '../notetaker.delivery.service';
 import { notetakerSettingsService } from '../notetakerSettings.service';
 import { meetingLines, searchLines } from '../notetaker.transcript';
 import { exportMeeting, toView } from '../notetaker.view';
@@ -68,6 +69,9 @@ export const notetakerResolvers = {
       return exportMeeting(meeting, await meetingLines(meeting), args.format);
     },
     notetakerAvailability: (_: unknown, args: { source: NotetakerSource }, ctx: Ctx) => availability(ctx, args.source),
+    async notetakerDeliveries(_: unknown, args: { meeting_id: string }, ctx: Ctx) {
+      return (await notetakerDeliveryService.list(requireAuth(ctx), args.meeting_id)).map(toDeliveryView);
+    },
     async notetakerSettings(_: unknown, __: unknown, ctx: Ctx) {
       requireRole(ctx, NOTETAKER_ADMIN_ROLES);
       return settingsView(await notetakerSettingsService.get());
@@ -88,6 +92,8 @@ export const notetakerResolvers = {
     regenerateNotetakerNotes: async (_: unknown, args: Id, ctx: Ctx) => toView(await notetakerService.regenerate(requireAuth(ctx), args.id)),
     updateNotetakerNotes: async (_: unknown, args: Id & { notes: unknown }, ctx: Ctx) => toView(await notetakerService.updateNotes(requireAuth(ctx), args.id, args.notes)),
     reviewNotetakerNotes: async (_: unknown, args: Id & { save_to_crm: boolean }, ctx: Ctx) => toView(await notetakerService.review(requireAuth(ctx), args.id, args.save_to_crm)),
+    retryNotetakerDelivery: async (_: unknown, args: Id, ctx: Ctx) => toDeliveryView(await notetakerDeliveryService.retry(requireAuth(ctx), args.id)),
+    cancelNotetakerDelivery: async (_: unknown, args: Id, ctx: Ctx) => toDeliveryView(await notetakerDeliveryService.cancel(requireAuth(ctx), args.id)),
     deleteNotetakerMeeting: (_: unknown, args: Id, ctx: Ctx) => notetakerService.remove(requireAuth(ctx), args.id),
     connectNotetakerCalendar(_: unknown, args: { source: NotetakerSource }, ctx: Ctx) {
       const user = requireAuth(ctx);

@@ -14,7 +14,7 @@ import {
   verifyOAuthState,
 } from '@modules/platform/mailAutomation/gmail.oauth';
 import { logs } from '@observability/log';
-import { CALENDAR_PURPOSE, CALENDAR_SCOPES, MEET_URL, NOTETAKER_SOURCES, type NotetakerSource } from './notetaker.constants';
+import { CALENDAR_PURPOSE, CALENDAR_SCOPES, CONSOLE_URL_KEY, MEET_URL, NOTETAKER_SOURCES, type NotetakerSource } from './notetaker.constants';
 import { NotetakerMeetingModel } from './notetaker.model';
 import { NotetakerCalendarModel, type NotetakerCalendarFields } from './notetakerSettings.model';
 import { notetakerSettingsService } from './notetakerSettings.service';
@@ -31,13 +31,6 @@ const EVENTS_URL = 'https://www.googleapis.com/calendar/v3/calendars/primary/eve
 const LOOK_AHEAD_MS = 24 * 60 * 60 * 1000;
 const PAGE_PATH = '/notetaker';
 const CALENDAR_EVENTS_SCOPE = 'https://www.googleapis.com/auth/calendar.events.readonly';
-
-const CONSOLE_URL: Record<NotetakerSource, 'aiUrl' | 'crmUrl' | 'onboardingUrl' | 'employeeUrl'> = {
-  AI: 'aiUrl',
-  CRM: 'crmUrl',
-  ONBOARDING: 'onboardingUrl',
-  EMPLOYEE: 'employeeUrl',
-};
 
 const purposeFor = (source: NotetakerSource) => `${CALENDAR_PURPOSE}:${source}`;
 
@@ -115,7 +108,7 @@ export async function syncCalendar(calendar: NotetakerCalendarFields, now = new 
               status: 'SCHEDULED',
               auto_join: true,
               scheduled_at: new Date(item.start.dateTime),
-              language: settings.default_language,
+              language: row.language || settings.default_language,
               owner_id: calendar.user_id,
               owner_name: name,
               // Turning auto-join on is the owner's confirmation for their calendar meetings.
@@ -182,7 +175,7 @@ export const notetakerCalendar = {
   async callbackRedirect(query: { code: string; state: string; denied: string }): Promise<string> {
     // The router only sends calendar states here, so the source is always known.
     const source = calendarSource(oauthStatePurpose(query.state)) ?? 'AI';
-    const destination = new URL(`${trimTrailingSlash((await getUrlConfigs())[CONSOLE_URL[source]])}${PAGE_PATH}`);
+    const destination = new URL(`${trimTrailingSlash((await getUrlConfigs())[CONSOLE_URL_KEY[source]])}${PAGE_PATH}`);
     if (query.denied || !query.code) {
       destination.searchParams.set('error', query.denied || 'missing_code');
       return destination.toString();

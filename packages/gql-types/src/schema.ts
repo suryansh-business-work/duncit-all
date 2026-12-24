@@ -29907,6 +29907,8 @@ export type Mutation = {
   cancelMyMeeting: OnboardingMeeting;
   /** Buyer: withdraw a return nobody has decided yet. */
   cancelMyPodShopReturn: PodShopReturn;
+  /** Stop a message that is still waiting for its time. Only whoever may change the meeting. */
+  cancelNotetakerDelivery: NotetakerDelivery;
   /** Cancel a meeting the bot has not joined. */
   cancelNotetakerMeeting: NotetakerMeeting;
   /**
@@ -32100,6 +32102,8 @@ export type Mutation = {
   retryHrPayrollPayout: HrPayrollLine;
   /** Run a failed or partly completed run again, through its own workflow. */
   retryMarketingRun: MarketingRun;
+  /** Send one message again now (it failed, was cancelled or skipped, or was sent). Only whoever may change the meeting. */
+  retryNotetakerDelivery: NotetakerDelivery;
   /** Try a failed meeting again: a failed join joins again, failed notes are made again. */
   retryNotetakerMeeting: NotetakerMeeting;
   /** Sends a FAILED or DEAD delivery again now. */
@@ -34962,6 +34966,11 @@ export type MutationCancelMyMeetingArgs = {
 
 
 export type MutationCancelMyPodShopReturnArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationCancelNotetakerDeliveryArgs = {
   id: Scalars['ID']['input'];
 };
 
@@ -40077,6 +40086,11 @@ export type MutationRetryHrPayrollPayoutArgs = {
 
 
 export type MutationRetryMarketingRunArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationRetryNotetakerDeliveryArgs = {
   id: Scalars['ID']['input'];
 };
 
@@ -45543,9 +45557,9 @@ export type NotetakerAvailability = {
   calendar_auto_join: Scalars['Boolean']['output'];
   calendar_connected: Scalars['Boolean']['output'];
   calendar_email: Scalars['String']['output'];
-  /** The Notetaker switch in Tech and this console's switch are both on. */
+  /** The Notetaker switch in Tech and this console's switch are both on, and the meeting worker is set up and answering. */
   enabled: Scalars['Boolean']['output'];
-  /** Why not, in plain words, when it is off. */
+  /** Why not, in plain words, when it is off or the worker is not ready. */
   reason: Scalars['String']['output'];
   /** Whether the caller sees everyone's meetings in this console or only their own (and their team's). */
   sees_all: Scalars['Boolean']['output'];
@@ -45557,6 +45571,89 @@ export type NotetakerBucket =
   | 'FAILED'
   | 'LIVE'
   | 'UPCOMING';
+
+/** One message a rule sends for one meeting to one recipient, and how it went. */
+export type NotetakerDelivery = {
+  __typename?: 'NotetakerDelivery';
+  attempts: Scalars['Int']['output'];
+  channel: NotetakerDeliveryChannel;
+  content: NotetakerDeliveryContent;
+  error: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  meeting_id: Scalars['ID']['output'];
+  rule_id: Scalars['String']['output'];
+  rule_label: Scalars['String']['output'];
+  run_at: Scalars['String']['output'];
+  sent_at?: Maybe<Scalars['String']['output']>;
+  source: NotetakerSource;
+  status: NotetakerDeliveryStatus;
+  target: Scalars['String']['output'];
+};
+
+export type NotetakerDeliveryChannel =
+  | 'EMAIL'
+  | 'SLACK'
+  | 'WHATSAPP';
+
+export type NotetakerDeliveryContent =
+  | 'ACTION_ITEMS'
+  | 'DECISIONS'
+  | 'FOLLOW_UPS'
+  | 'MOM'
+  | 'SUMMARY';
+
+/** A standing instruction of a console: send this much of a meeting's notes to these people, on this channel, at this moment. The transcript is never sent. */
+export type NotetakerDeliveryRule = {
+  __typename?: 'NotetakerDeliveryRule';
+  /** HH:mm in the app's time zone, for schedule AT_TIME. */
+  at_time: Scalars['String']['output'];
+  channel: NotetakerDeliveryChannel;
+  content: NotetakerDeliveryContent;
+  delay_minutes: Scalars['Int']['output'];
+  enabled: Scalars['Boolean']['output'];
+  id: Scalars['String']['output'];
+  /** Email only: the person who owns the meeting is a recipient too. */
+  include_owner: Scalars['Boolean']['output'];
+  label: Scalars['String']['output'];
+  schedule: NotetakerDeliverySchedule;
+  /** Email addresses, Slack channels (id or #name) or WhatsApp numbers (country code first, digits only), by channel. */
+  targets: Array<Scalars['String']['output']>;
+  trigger: NotetakerDeliveryTrigger;
+  /** WhatsApp only: the approved template (campaign) of the Communications portal. */
+  whatsapp_campaign: Scalars['String']['output'];
+};
+
+export type NotetakerDeliveryRuleInput = {
+  at_time: Scalars['String']['input'];
+  channel: NotetakerDeliveryChannel;
+  content: NotetakerDeliveryContent;
+  delay_minutes: Scalars['Int']['input'];
+  enabled: Scalars['Boolean']['input'];
+  id: Scalars['String']['input'];
+  include_owner: Scalars['Boolean']['input'];
+  label: Scalars['String']['input'];
+  schedule: NotetakerDeliverySchedule;
+  targets: Array<Scalars['String']['input']>;
+  trigger: NotetakerDeliveryTrigger;
+  whatsapp_campaign: Scalars['String']['input'];
+};
+
+export type NotetakerDeliverySchedule =
+  | 'AT_TIME'
+  | 'DELAY'
+  | 'NOW';
+
+export type NotetakerDeliveryStatus =
+  | 'CANCELLED'
+  | 'FAILED'
+  | 'PENDING'
+  | 'SENDING'
+  | 'SENT'
+  | 'SKIPPED';
+
+export type NotetakerDeliveryTrigger =
+  | 'AFTER_NOTES'
+  | 'AFTER_REVIEW';
 
 export type NotetakerEvent = {
   __typename?: 'NotetakerEvent';
@@ -45775,13 +45872,28 @@ export type NotetakerSource =
 export type NotetakerSourceSetting = {
   __typename?: 'NotetakerSourceSetting';
   bot_name: Scalars['String']['output'];
+  /** What the bot says in the call's chat; blank follows the engine message. */
+  consent_message: Scalars['String']['output'];
+  deliveries: Array<NotetakerDeliveryRule>;
   enabled: Scalars['Boolean']['output'];
+  /** What this console's meetings are spoken in (auto, mixed or a language code); blank follows the engine default. */
+  language: Scalars['String']['output'];
+  /** The sections the minutes of meeting hold. */
+  mom_sections: Array<Scalars['String']['output']>;
+  /** The language of the notes: same (as spoken), en, hi or hinglish. */
+  notes_language: Scalars['String']['output'];
   source: NotetakerSource;
 };
 
+/** The deeper settings are optional: a client that does not send them leaves what is saved as it is. */
 export type NotetakerSourceSettingInput = {
   bot_name: Scalars['String']['input'];
+  consent_message?: InputMaybe<Scalars['String']['input']>;
+  deliveries?: InputMaybe<Array<NotetakerDeliveryRuleInput>>;
   enabled: Scalars['Boolean']['input'];
+  language?: InputMaybe<Scalars['String']['input']>;
+  mom_sections?: InputMaybe<Array<Scalars['String']['input']>>;
+  notes_language?: InputMaybe<Scalars['String']['input']>;
   source: NotetakerSource;
 };
 
@@ -56544,6 +56656,8 @@ export type Query = {
   newsletterSubscribersTable: NewsletterSubscriberTablePage;
   /** Whether the bot can be sent from this console now (switched on, worker reachable, queue not full), why not when it cannot, and the caller's calendar connection. */
   notetakerAvailability: NotetakerAvailability;
+  /** What the console's rules sent (or will send) for one meeting. Whoever may read the meeting may read this. */
+  notetakerDeliveries: Array<NotetakerDelivery>;
   /** Notes, action items and transcript as one document. */
   notetakerExport: Scalars['String']['output'];
   /** Tech/Super admin only. */
@@ -62570,6 +62684,11 @@ export type QueryNewsletterSubscribersTableArgs = {
 
 export type QueryNotetakerAvailabilityArgs = {
   source: NotetakerSource;
+};
+
+
+export type QueryNotetakerDeliveriesArgs = {
+  meeting_id: Scalars['ID']['input'];
 };
 
 

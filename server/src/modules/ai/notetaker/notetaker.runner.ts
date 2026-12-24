@@ -82,7 +82,7 @@ export async function startNext(settings: NotetakerSettingsValues): Promise<'STA
       max_minutes: settings.max_minutes,
       segment_seconds: settings.segment_seconds,
       alone_minutes: settings.alone_minutes,
-      consent_message: settings.consent_message,
+      consent_message: on.find((s) => s.source === next.source)?.consent_message || settings.consent_message,
     });
   } catch (error) {
     if (error instanceof WorkerRefusal && (error.code === 'AT_CAPACITY' || error.code === 'DISK_FULL' || error.code === 'UNREACHABLE')) {

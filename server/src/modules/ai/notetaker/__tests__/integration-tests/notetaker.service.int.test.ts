@@ -16,6 +16,7 @@ import { openaiChat } from '@services/openai/openai.client';
 import { resolvePrompt } from '@modules/ai/prompt/prompt.service';
 import { manualLogService } from '@modules/crm/manualLog/manualLog.service';
 import { UserModel } from '@modules/access/user/user.model';
+import { logs } from '@observability/log';
 import { HrEmployeeModel } from '@modules/hr/employee/employee.model';
 import { VenueLeadModel } from '@modules/crm/crm/crm.model';
 import { MeetingModel } from '@modules/survey/meeting.model';
@@ -84,6 +85,14 @@ describe('scheduling', () => {
     expect(now).toMatchObject({ status: 'QUEUED', auto_join: true, language: 'mixed', owner_name: '', consent_confirmed_by: OTHER_CRM.id });
     const past = await schedule(OWNER_CRM, { scheduled_at: '2020-01-01T00:00:00.000Z' });
     expect(past.status).toBe('QUEUED');
+  });
+
+  it('speaks the console’s language when it has one, and an explicit choice wins', async () => {
+    const { sources, ...rest } = NOTETAKER_DEFAULTS;
+    await NotetakerSettingsModel.deleteMany({});
+    await NotetakerSettingsModel.create({ key: 'default', values: { ...rest, enabled: true, sources: sources.map((s) => (s.source === 'CRM' ? { ...s, language: 'hi' } : s)) } });
+    expect((await schedule(OWNER_CRM, {})).language).toBe('hi');
+    expect((await schedule(OWNER_CRM, { language: 'en' })).language).toBe('en');
   });
 
   it('links a CRM meeting to an existing lead, with its name', async () => {
@@ -275,6 +284,32 @@ describe('notes, review and the CRM', () => {
     const view = await M.reviewNotetakerNotes(null, { id: String(m._id), save_to_crm: false }, ctx(OWNER_CRM));
     expect(view).toMatchObject({ reviewed_by: 'Ravi K', crm_activity_id: '' });
     expect(createLog).not.toHaveBeenCalled();
+  });
+
+  it('plans the rules that wait for the review, and lets the owner cancel and resend a message', async () => {
+    const { sources, ...rest } = NOTETAKER_DEFAULTS;
+    const rule = { id: 'ops-mail', label: 'Minutes', enabled: true, channel: 'EMAIL', content: 'MOM', targets: ['ops@duncit.com'], include_owner: true, trigger: 'AFTER_REVIEW', schedule: 'DELAY', delay_minutes: 60, at_time: '18:00', whatsapp_campaign: '' };
+    await NotetakerSettingsModel.deleteMany({});
+    await NotetakerSettingsModel.create({ key: 'default', values: { ...rest, enabled: true, sources: sources.map((s) => (s.source === 'CRM' ? { ...s, deliveries: [rule] } : s)) } });
+    const m = await createMeeting({ source: 'CRM', status: 'COMPLETED', notes: NOTES, notes_status: 'READY' });
+    await M.reviewNotetakerNotes(null, { id: String(m._id), save_to_crm: false }, ctx(OWNER_CRM));
+    const list = await Q.notetakerDeliveries(null, { meeting_id: String(m._id) }, ctx(OWNER_CRM));
+    expect(list.map((d) => [d.target, d.status])).toEqual([['ops@duncit.com', 'PENDING'], ['ravi@duncit.com', 'PENDING']]);
+    expect(new Date(list[0].run_at).getTime()).toBeGreaterThan(Date.now() + 59 * 60_000);
+    const cancelled = await M.cancelNotetakerDelivery(null, { id: list[0].id }, ctx(OWNER_CRM));
+    expect(cancelled.status).toBe('CANCELLED');
+    expect((await M.retryNotetakerDelivery(null, { id: list[0].id }, ctx(OWNER_CRM))).status).toBe('PENDING');
+    expect(await errorOf(Q.notetakerDeliveries(null, { meeting_id: String(m._id) }, ctx(MEMBER)))).toMatchObject({ extensions: { code: 'FORBIDDEN' } });
+    expect(await errorOf(M.cancelNotetakerDelivery(null, { id: list[0].id }, ctx(OTHER_CRM)))).toMatchObject({ extensions: { code: 'NOT_FOUND' } });
+  });
+
+  it('still marks the review done when the rules cannot be planned', async () => {
+    const m = await createMeeting({ source: 'CRM', status: 'COMPLETED', notes: NOTES, notes_status: 'READY' });
+    const error = jest.spyOn(logs.server, 'error').mockImplementation(() => undefined);
+    const broken = jest.spyOn(NotetakerSettingsModel, 'findOne').mockReturnValueOnce({ lean: async () => { throw new Error('settings down'); } } as never);
+    const view = await M.reviewNotetakerNotes(null, { id: String(m._id), save_to_crm: false }, ctx(OWNER_CRM));
+    broken.mockRestore();
+    expect(view.reviewed_by).toBe('Ravi K');
   });
 
   it('saves reviewed notes to the lead once, escaped, as the reviewer', async () => {

@@ -23,6 +23,7 @@ import { assertAnySource, assertSource, readableMeeting, writableMeeting } from 
 import { event, updateWithEvent } from './notetaker.events';
 import { makeNotes, purgeMeeting } from './notetaker.finish';
 import { notesReply } from './notetaker.notes';
+import { planSafely } from './notetaker.delivery.plan';
 import { ownerName } from './notetaker.calendar';
 import { notesHtml, notesDocument } from './notetaker.view';
 
@@ -136,7 +137,7 @@ export const notetakerService = {
       status: later ? 'SCHEDULED' : 'QUEUED',
       auto_join: input.auto_join ?? true,
       scheduled_at: at ?? new Date(),
-      language: input.language ?? settings.default_language,
+      language: input.language ?? (row.language || settings.default_language),
       link: await resolveLink(input),
       owner_id: new Types.ObjectId(user.id),
       owner_name: by,
@@ -200,6 +201,7 @@ export const notetakerService = {
     const by = await ownerName(new Types.ObjectId(user.id));
     if (saveToCrm) await crmSave(user, meeting, by);
     await updateWithEvent(meeting._id, { reviewed_by: by, reviewed_at: new Date() }, event('REVIEWED', by));
+    await planSafely(meeting, 'AFTER_REVIEW');
     return reload(meeting._id);
   },
 

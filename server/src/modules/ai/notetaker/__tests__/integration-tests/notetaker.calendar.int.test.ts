@@ -154,6 +154,15 @@ describe('auto-join and sync', () => {
     expect((await NotetakerCalendarModel.findOne().lean())?.last_synced_at).toBeInstanceOf(Date);
   });
 
+  it('gives a calendar meeting the language of its console', async () => {
+    await NotetakerSettingsModel.deleteMany({});
+    await NotetakerSettingsModel.create({ key: 'default', values: { ...NOTETAKER_DEFAULTS, enabled: true, sources: NOTETAKER_DEFAULTS.sources.map((s) => (s.source === 'CRM' ? { ...s, language: 'ta' } : s)) } });
+    await connected();
+    fetchMock.mockResolvedValue(events([{ id: 'e1', summary: 'Pitch', hangoutLink: 'https://meet.google.com/abc-defg-hij', start: { dateTime: soon(30) } }]));
+    await M.syncNotetakerCalendar(null, { source: 'CRM' }, ctx(me));
+    expect((await NotetakerMeetingModel.findOne().lean())?.language).toBe('ta');
+  });
+
   it('names the owner from their profile', async () => {
     await UserModel.collection.updateOne({ _id: OWNER }, { $set: { profile: { first_name: 'Ravi', last_name: 'K' } } });
     await connected();

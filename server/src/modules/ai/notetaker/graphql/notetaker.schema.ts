@@ -168,10 +168,62 @@ export const notetakerTypeDefs = /* GraphQL */ `
     sees_all: Boolean!
   }
 
+  enum NotetakerDeliveryChannel { EMAIL SLACK WHATSAPP }
+  enum NotetakerDeliveryContent { MOM SUMMARY ACTION_ITEMS DECISIONS FOLLOW_UPS }
+  enum NotetakerDeliveryTrigger { AFTER_REVIEW AFTER_NOTES }
+  enum NotetakerDeliverySchedule { NOW DELAY AT_TIME }
+  enum NotetakerDeliveryStatus { PENDING SENDING SENT FAILED SKIPPED CANCELLED }
+
+  "A standing instruction of a console: send this much of a meeting's notes to these people, on this channel, at this moment. The transcript is never sent."
+  type NotetakerDeliveryRule {
+    id: String!
+    label: String!
+    enabled: Boolean!
+    channel: NotetakerDeliveryChannel!
+    content: NotetakerDeliveryContent!
+    "Email addresses, Slack channels (id or #name) or WhatsApp numbers (country code first, digits only), by channel."
+    targets: [String!]!
+    "Email only: the person who owns the meeting is a recipient too."
+    include_owner: Boolean!
+    trigger: NotetakerDeliveryTrigger!
+    schedule: NotetakerDeliverySchedule!
+    delay_minutes: Int!
+    "HH:mm in the app's time zone, for schedule AT_TIME."
+    at_time: String!
+    "WhatsApp only: the approved template (campaign) of the Communications portal."
+    whatsapp_campaign: String!
+  }
+
   type NotetakerSourceSetting {
     source: NotetakerSource!
     enabled: Boolean!
     bot_name: String!
+    "What this console's meetings are spoken in (auto, mixed or a language code); blank follows the engine default."
+    language: String!
+    "The language of the notes: same (as spoken), en, hi or hinglish."
+    notes_language: String!
+    "What the bot says in the call's chat; blank follows the engine message."
+    consent_message: String!
+    "The sections the minutes of meeting hold."
+    mom_sections: [String!]!
+    deliveries: [NotetakerDeliveryRule!]!
+  }
+
+  "One message a rule sends for one meeting to one recipient, and how it went."
+  type NotetakerDelivery {
+    id: ID!
+    meeting_id: ID!
+    source: NotetakerSource!
+    rule_id: String!
+    rule_label: String!
+    channel: NotetakerDeliveryChannel!
+    content: NotetakerDeliveryContent!
+    target: String!
+    run_at: String!
+    status: NotetakerDeliveryStatus!
+    attempts: Int!
+    error: String!
+    sent_at: String
   }
 
   type NotetakerSettings {
@@ -196,10 +248,31 @@ export const notetakerTypeDefs = /* GraphQL */ `
     updated_at: String
   }
 
+  input NotetakerDeliveryRuleInput {
+    id: String!
+    label: String!
+    enabled: Boolean!
+    channel: NotetakerDeliveryChannel!
+    content: NotetakerDeliveryContent!
+    targets: [String!]!
+    include_owner: Boolean!
+    trigger: NotetakerDeliveryTrigger!
+    schedule: NotetakerDeliverySchedule!
+    delay_minutes: Int!
+    at_time: String!
+    whatsapp_campaign: String!
+  }
+
+  "The deeper settings are optional: a client that does not send them leaves what is saved as it is."
   input NotetakerSourceSettingInput {
     source: NotetakerSource!
     enabled: Boolean!
     bot_name: String!
+    language: String
+    notes_language: String
+    consent_message: String
+    mom_sections: [String!]
+    deliveries: [NotetakerDeliveryRuleInput!]
   }
 
   input NotetakerSettingsInput {
@@ -302,6 +375,8 @@ export const notetakerTypeDefs = /* GraphQL */ `
     notetakerExport(id: ID!, format: NotetakerExportFormat!): String!
     "Whether the bot can be sent from this console now (switched on, worker reachable, queue not full), why not when it cannot, and the caller's calendar connection."
     notetakerAvailability(source: NotetakerSource!): NotetakerAvailability!
+    "What the console's rules sent (or will send) for one meeting. Whoever may read the meeting may read this."
+    notetakerDeliveries(meeting_id: ID!): [NotetakerDelivery!]!
     "Tech/Super admin only."
     notetakerSettings: NotetakerSettings!
     "Tech/Super admin only."
@@ -325,6 +400,10 @@ export const notetakerTypeDefs = /* GraphQL */ `
     updateNotetakerNotes(id: ID!, notes: NotetakerNotesInput!): NotetakerMeeting!
     "Mark the notes reviewed. save_to_crm (CRM meetings linked to a lead) adds them to the lead's activity log."
     reviewNotetakerNotes(id: ID!, save_to_crm: Boolean!): NotetakerMeeting!
+    "Send one message again now (it failed, was cancelled or skipped, or was sent). Only whoever may change the meeting."
+    retryNotetakerDelivery(id: ID!): NotetakerDelivery!
+    "Stop a message that is still waiting for its time. Only whoever may change the meeting."
+    cancelNotetakerDelivery(id: ID!): NotetakerDelivery!
     "Delete the meeting with its audio, transcript and notes."
     deleteNotetakerMeeting(id: ID!): Boolean!
     "The Google consent link that lets the bot read the caller's calendar (read only)."

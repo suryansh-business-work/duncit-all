@@ -236,7 +236,8 @@ describe('sending', () => {
     await setRules([rule()]);
     const meeting = await done();
     await planDeliveries(meeting, 'AFTER_REVIEW');
-    const t0 = new Date('2026-12-24T10:00:00.000Z');
+    // Planned at the real clock, so the retries are timed from the row's own due time.
+    const t0 = (await rows())[0].run_at;
     await deliverDue(t0);
     const first = (await rows())[0];
     expect(first).toEqual(expect.objectContaining({ status: 'PENDING', attempts: 1, error: 'Every recipient opted out' }));

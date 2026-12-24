@@ -1,0 +1,56 @@
+{
+  "id": "PAR-031",
+  "lang": "hi",
+  "duration": 78.93,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.24,
+      "text": "Fees and Minimum Spend तय करता है कि host को आपका venue book करने के लिए क्या लाना और देना होगा। इसमें दो cards हैं, जो अलग-अलग save होते हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.89,
+      "end": 22.71,
+      "text": "क्यों? Pod से पहले साफ़ शर्तें, pod के बाद बहस से बचाती हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.36,
+      "end": 25.58,
+      "text": "Approved venues के owners।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.23,
+      "end": 47.37,
+      "text": "Booking offers: minimum guests, और जवाब देने में आप कितने घंटे लेते हैं। Business you expect per booking में model के हिसाब से amounts जोड़ते हैं। फिर minimum spend per booking, free venue booking का switch, और Auto-accept offers that meet your minimums। Save booking offers यह card रखता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.02,
+      "end": 60.94,
+      "text": "Fees card में refundable deposit, cleaning fee और pet fee हैं, और Charge GST on my price का switch। इसका अपना Save इसे रखता है। हम यहाँ कुछ save नहीं करते।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 61.6,
+      "end": 72.66,
+      "text": "पूछिए: minimum guests 10 कर दो। Assistant venues update venue settings या venues update venue pricing चलाता है, दोनों writes जिन्हें reason चाहिए।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 74.33,
+      "end": 76.43,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

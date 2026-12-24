@@ -1,0 +1,173 @@
+{
+  "id": "MKT-078",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  "order": 22,
+  "language": "en",
+  "summary": "Google Drive › Insights and Diagnostics: storage used and in the trash, counting files by kind and finding duplicate copies, and the checks that explain why Drive works or does not (OAuth client, service account, who Drive is read as, token, API, listing).",
+  "covers": [
+    {
+      "topic": "What Insights and Diagnostics are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: find waste and breakage",
+      "start": 10.2,
+      "time": "0:10",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: managers",
+      "start": 18.2,
+      "time": "0:18",
+      "seg": "s03"
+    },
+    {
+      "topic": "Storage and What is in Drive",
+      "start": 21.4,
+      "time": "0:21",
+      "seg": "s04"
+    },
+    {
+      "topic": "Diagnostics",
+      "start": 37.4,
+      "time": "0:37",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: marketing_google_drive_duplicates",
+      "start": 58.5,
+      "time": "0:58",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 79.5,
+  "title": "Google Drive insights and diagnostics",
+  "description": "Google Drive › Insights and Diagnostics: storage used and in the trash, counting files by kind and finding duplicate copies, and the checks that explain why Drive works or does not (OAuth client, service account, who Drive is read as, token, API, listing).",
+  "labels": [
+    "Marketing",
+    "google drive",
+    "insights",
+    "diagnostics",
+    "duplicates"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 9.85,
+      "time": "0:09",
+      "title": "Why it exists"
+    },
+    {
+      "start": 17.95,
+      "time": "0:17",
+      "title": "Who uses it"
+    },
+    {
+      "start": 21.1,
+      "time": "0:21",
+      "title": "What you can do"
+    },
+    {
+      "start": 58.2,
+      "time": "0:58",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 72.06,
+      "time": "1:12",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_google_drive_storage",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_google_drive_media_stats",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_google_drive_duplicates",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_google_drive_diagnostics",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Find duplicate files in the Drive.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-078.en.1080p.mp4",
+    "MKT-078.en.720p.mp4",
+    "MKT-078.en.480p.mp4",
+    "MKT-078.en.360p.mp4",
+    "MKT-078.en.srt",
+    "MKT-078.en.vtt",
+    "MKT-078.en.transcript.txt",
+    "MKT-078.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-078.en.1080p.mp4",
+      "bytes": 14984765
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-078.en.720p.mp4",
+      "bytes": 6683031
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-078.en.480p.mp4",
+      "bytes": 3547848
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-078.en.360p.mp4",
+      "bytes": 2220662
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T06:24:33.033Z",
+  "playlist_dir": "F-create-reel-studio-video-generation-banners-media-library-google-drive"
+}

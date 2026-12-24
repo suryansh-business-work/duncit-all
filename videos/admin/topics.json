@@ -6840,6 +6840,286 @@
    "time": "0:53",
    "playlist": "G",
    "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Launch settings",
+   "language": "en",
+   "video": "ADM-055",
+   "title": "Launch settings and launch media",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: set up before launch day",
+   "language": "en",
+   "video": "ADM-055",
+   "title": "Launch settings and launch media",
+   "start": 13.6,
+   "time": "0:13",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-055",
+   "title": "Launch settings and launch media",
+   "start": 22.4,
+   "time": "0:22",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Switch, target and group link",
+   "language": "en",
+   "video": "ADM-055",
+   "title": "Launch settings and launch media",
+   "start": 24.8,
+   "time": "0:24",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Per city override",
+   "language": "en",
+   "video": "ADM-055",
+   "title": "Launch settings and launch media",
+   "start": 44.2,
+   "time": "0:44",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Launch page media",
+   "language": "en",
+   "video": "ADM-055",
+   "title": "Launch settings and launch media",
+   "start": 57.3,
+   "time": "0:57",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: platform_locations_table, platform_update_location, platform_branding, platform_update_branding",
+   "language": "en",
+   "video": "ADM-055",
+   "title": "Launch settings and launch media",
+   "start": 72.6,
+   "time": "1:12",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Launch settings",
+   "language": "hi",
+   "video": "ADM-055",
+   "title": "Launch settings और launch media",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: set up before launch day",
+   "language": "hi",
+   "video": "ADM-055",
+   "title": "Launch settings और launch media",
+   "start": 15.2,
+   "time": "0:15",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-055",
+   "title": "Launch settings और launch media",
+   "start": 24.2,
+   "time": "0:24",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Switch, target and group link",
+   "language": "hi",
+   "video": "ADM-055",
+   "title": "Launch settings और launch media",
+   "start": 27.4,
+   "time": "0:27",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Per city override",
+   "language": "hi",
+   "video": "ADM-055",
+   "title": "Launch settings और launch media",
+   "start": 46.7,
+   "time": "0:46",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Launch page media",
+   "language": "hi",
+   "video": "ADM-055",
+   "title": "Launch settings और launch media",
+   "start": 61.3,
+   "time": "1:01",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: platform_locations_table, platform_update_location, platform_branding, platform_update_branding",
+   "language": "hi",
+   "video": "ADM-055",
+   "title": "Launch settings और launch media",
+   "start": 75.9,
+   "time": "1:15",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Waiting for a city",
+   "language": "en",
+   "video": "ADM-056",
+   "title": "Subscribe for location: notify a launched city",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: waitlist into first day members",
+   "language": "en",
+   "video": "ADM-056",
+   "title": "Subscribe for location: notify a launched city",
+   "start": 13.7,
+   "time": "0:13",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-056",
+   "title": "Subscribe for location: notify a launched city",
+   "start": 19.6,
+   "time": "0:19",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Subscribers, notified and pending",
+   "language": "en",
+   "video": "ADM-056",
+   "title": "Subscribe for location: notify a launched city",
+   "start": 22.9,
+   "time": "0:22",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "One city subscribers",
+   "language": "en",
+   "video": "ADM-056",
+   "title": "Subscribe for location: notify a launched city",
+   "start": 32.9,
+   "time": "0:32",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Send launch message",
+   "language": "en",
+   "video": "ADM-056",
+   "title": "Subscribe for location: notify a launched city",
+   "start": 43.8,
+   "time": "0:43",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: platform_location_subscription_cities, platform_location_subscriptions_table, platform_send_location_launch_message",
+   "language": "en",
+   "video": "ADM-056",
+   "title": "Subscribe for location: notify a launched city",
+   "start": 60.6,
+   "time": "1:00",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Waiting for a city",
+   "language": "hi",
+   "video": "ADM-056",
+   "title": "Subscribe for location: लॉन्च हुए शहर को notify करें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: waitlist into first day members",
+   "language": "hi",
+   "video": "ADM-056",
+   "title": "Subscribe for location: लॉन्च हुए शहर को notify करें",
+   "start": 14.6,
+   "time": "0:14",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-056",
+   "title": "Subscribe for location: लॉन्च हुए शहर को notify करें",
+   "start": 20.7,
+   "time": "0:20",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Subscribers, notified and pending",
+   "language": "hi",
+   "video": "ADM-056",
+   "title": "Subscribe for location: लॉन्च हुए शहर को notify करें",
+   "start": 24.7,
+   "time": "0:24",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "One city subscribers",
+   "language": "hi",
+   "video": "ADM-056",
+   "title": "Subscribe for location: लॉन्च हुए शहर को notify करें",
+   "start": 35,
+   "time": "0:35",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Send launch message",
+   "language": "hi",
+   "video": "ADM-056",
+   "title": "Subscribe for location: लॉन्च हुए शहर को notify करें",
+   "start": 47.3,
+   "time": "0:47",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: platform_location_subscription_cities, platform_location_subscriptions_table, platform_send_location_launch_message",
+   "language": "hi",
+   "video": "ADM-056",
+   "title": "Subscribe for location: लॉन्च हुए शहर को notify करें",
+   "start": 65.9,
+   "time": "1:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
   }
  ]
 }

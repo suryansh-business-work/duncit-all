@@ -1,6 +1,6 @@
 # MARKETING playlist F: Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive
 
-20 of 22 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+21 of 22 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
@@ -24,6 +24,7 @@
 | MKT-074 | Media Library: tabs, upload and edit | Media Library: tabs, upload और edit | 1:40 | 1:40 | Create › Media Library: the shared files banners and reels are made from, by kind (logos, backgrounds, photos, stickers, videos, sound), the table, and the Add a file form (name, what it is for, where it is kept, upload or link, tags). |
 | MKT-075 | Media Library folders and stores (ImageKit, VPS, Drive) | Media Library folders और stores (ImageKit, VPS, Drive) | 1:32 | 1:35 | Media Library folders and stores: the Kept on filter (every store, ImageKit, the Duncit server), the folder bar, and New folder (name, library folder or Google Drive folder, where its files are kept). |
 | MKT-076 | Google Drive: browse, search and share | Google Drive: browse, search और share | 1:31 | 1:37 | Create › Google Drive › Browse: the account Drive is read as, Look in (My Drive or a shared drive), search, filter by kind (video, picture, sound, PDF, document, folder), and the files table with download, share and import into the Media Library. |
+| MKT-078 | Google Drive insights and diagnostics | Google Drive insights और diagnostics | 1:19 | 1:20 | Google Drive › Insights and Diagnostics: storage used and in the trash, counting files by kind and finding duplicate copies, and the checks that explain why Drive works or does not (OAuth client, service account, who Drive is read as, token, API, listing). |
 
 ## What is covered where
 
@@ -164,6 +165,12 @@
 | Look in, search and kinds | MKT-076 | 0:39 |
 | The files table | MKT-076 | 0:52 |
 | MCP: marketing_google_drive_search | MKT-076 | 1:07 |
+| What Insights and Diagnostics are | MKT-078 | 0:05 |
+| Why: find waste and breakage | MKT-078 | 0:10 |
+| Who: managers | MKT-078 | 0:18 |
+| Storage and What is in Drive | MKT-078 | 0:21 |
+| Diagnostics | MKT-078 | 0:37 |
+| MCP: marketing_google_drive_duplicates | MKT-078 | 0:58 |
 
 ## Videos
 
@@ -901,4 +908,40 @@ Shown where (EN):
 - 0:39 Look in, search and kinds
 - 0:52 The files table
 - 1:07 MCP: marketing_google_drive_search
+
+### MKT-078: Google Drive insights and diagnostics
+
+Hindi title: Google Drive insights और diagnostics
+
+Length: EN 1:19, HI 1:20. Tags: Marketing, google drive, insights, diagnostics, duplicates.
+
+Google Drive › Insights and Diagnostics: storage used and in the trash, counting files by kind and finding duplicate copies, and the checks that explain why Drive works or does not (OAuth client, service account, who Drive is read as, token, API, listing).
+
+MCP tools: marketing_google_drive_storage (R), marketing_google_drive_media_stats (R), marketing_google_drive_duplicates (R), marketing_google_drive_diagnostics (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:09 Why it exists
+- 0:17 Who uses it
+- 0:21 What you can do
+- 0:58 Do it with MCP
+- 1:12 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:10 यह क्यों है
+- 0:18 कौन इस्तेमाल करता है
+- 0:21 आप क्या कर सकते हैं
+- 1:00 MCP से कैसे करें
+- 1:13 समापन
+
+Shown where (EN):
+- 0:05 What Insights and Diagnostics are
+- 0:10 Why: find waste and breakage
+- 0:18 Who: managers
+- 0:21 Storage and What is in Drive
+- 0:37 Diagnostics
+- 0:58 MCP: marketing_google_drive_duplicates
 

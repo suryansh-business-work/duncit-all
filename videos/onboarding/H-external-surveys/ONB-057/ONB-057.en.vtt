@@ -1,0 +1,88 @@
+WEBVTT
+
+1
+00:00:05.846 --> 00:00:09.501
+The left column of the survey builder
+holds the survey settings:
+
+2
+00:00:09.521 --> 00:00:13.639
+the title, description,
+who it is for, how people take it,
+
+3
+00:00:13.659 --> 00:00:18.546
+a cover image, a progress bar,
+a close date and a response limit.
+
+4
+00:00:19.221 --> 00:00:21.534
+Below them is the thank-you screen.
+
+5
+00:00:22.338 --> 00:00:27.613
+These settings decide who can answer,
+until when, and what they see at the end.
+
+6
+00:00:28.417 --> 00:00:30.530
+Onboarding and marketing staff.
+
+7
+00:00:31.331 --> 00:00:33.506
+Set the title and description.
+
+8
+00:00:34.169 --> 00:00:36.669
+Who it is for also decides the link.
+
+9
+00:00:37.344 --> 00:00:41.061
+How people take it is anonymous,
+or with a confirmed email.
+
+10
+00:00:41.081 --> 00:00:45.381
+Add a cover image, and switch on show
+progress to display a bar.
+
+11
+00:00:46.186 --> 00:00:51.228
+Set a close date and a response limit,
+which stops answers after that many
+
+12
+00:00:51.248 --> 00:00:52.936
+completed responses.
+
+13
+00:00:53.611 --> 00:00:58.303
+The thank-you screen has a heading,
+a message, and a button label and link,
+
+14
+00:00:58.323 --> 00:01:00.299
+shown after the last question.
+
+15
+00:01:01.092 --> 00:01:05.572
+The assistant creates the draft with
+onboarding create external survey and
+
+16
+00:01:05.592 --> 00:01:08.792
+edits it with onboarding update external
+survey.
+
+17
+00:01:09.480 --> 00:01:13.797
+Both need a saved reason,
+and the survey stays a draft until it is
+
+18
+00:01:13.817 --> 00:01:14.717
+published.
+
+19
+00:01:16.515 --> 00:01:17.953
+Thanks for watching.

@@ -1,0 +1,176 @@
+{
+  "id": "ADM-056",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "कैटलॉग और लोकेशन"
+  },
+  "order": 9,
+  "language": "hi",
+  "summary": "वे लोग जो किसी शहर का इंतज़ार कर रहे हैं, और वह button जो उन्हें बताता है कि शहर launch हो गया। आप counts वाली cities table, एक शहर के subscribers, और Send launch message button देखेंगे (दिखाया जाता है, दबाया कभी नहीं)।",
+  "covers": [
+    {
+      "topic": "Waiting for a city",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: waitlist into first day members",
+      "start": 14.6,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 20.7,
+      "time": "0:20",
+      "seg": "s03"
+    },
+    {
+      "topic": "Subscribers, notified and pending",
+      "start": 24.7,
+      "time": "0:24",
+      "seg": "s04"
+    },
+    {
+      "topic": "One city subscribers",
+      "start": 35,
+      "time": "0:35",
+      "seg": "s05"
+    },
+    {
+      "topic": "Send launch message",
+      "start": 47.3,
+      "time": "0:47",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: platform_location_subscription_cities, platform_location_subscriptions_table, platform_send_location_launch_message",
+      "start": 65.9,
+      "time": "1:05",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 96.37,
+  "title": "Subscribe for location: लॉन्च हुए शहर को notify करें",
+  "description": "वे लोग जो किसी शहर का इंतज़ार कर रहे हैं, और वह button जो उन्हें बताता है कि शहर launch हो गया। आप counts वाली cities table, एक शहर के subscribers, और Send launch message button देखेंगे (दिखाया जाता है, दबाया कभी नहीं)।",
+  "labels": [
+    "Admin",
+    "locations",
+    "subscriptions",
+    "launch",
+    "whatsapp"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.27,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 20.44,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 24.36,
+      "time": "0:24",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 65.58,
+      "time": "1:05",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 91.47,
+      "time": "1:31",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "platform_location_subscription_cities",
+      "mode": "R"
+    },
+    {
+      "name": "platform_location_subscriptions_table",
+      "mode": "R"
+    },
+    {
+      "name": "platform_send_location_launch_message",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Which cities have pending launch subscribers, and how many?",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ADM-056.hi.1080p.mp4",
+    "ADM-056.hi.720p.mp4",
+    "ADM-056.hi.480p.mp4",
+    "ADM-056.hi.360p.mp4",
+    "ADM-056.hi.srt",
+    "ADM-056.hi.vtt",
+    "ADM-056.hi.transcript.txt",
+    "ADM-056.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-056.hi.1080p.mp4",
+      "bytes": 10889629
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-056.hi.720p.mp4",
+      "bytes": 5272690
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-056.hi.480p.mp4",
+      "bytes": 3066641
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-056.hi.360p.mp4",
+      "bytes": 1989647
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T06:29:55.119Z",
+  "playlist_dir": "G-catalog-and-locations",
+  "needs_decision": "Send launch message is never pressed: on a launched city it sends a real WhatsApp message to every waiting person. The page itself notes that the WhatsApp scenario City launched needs its template and campaign in the Communications portal first."
+}

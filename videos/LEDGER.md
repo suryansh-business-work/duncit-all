@@ -58,6 +58,7 @@ Updated by the video pipeline after every video. Columns: ID, English, Hindi, re
 | ADM-052 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Read only: the Save buttons are pointed at and never pressed, because these settings change what every member sees on Home..  |
 | ADM-053 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Read only: New Location and Edit Location are opened and cancelled. Nothing is created, changed or deleted, because pods, partners and launches depend on these cities..  |
 | ADM-054 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Fill with AI is only pointed at, never pressed, because it makes an AI call and can replace a list. The dialog is cancelled, so no locality is saved..  |
+| ADM-055 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Both dialogs are opened and cancelled. The launch media saves into the live Branding, and the launch switch changes what members in that city see, so neither is saved on production..  |
 | CRM-001 | done | done | 4/4 of 4 | auto-checks pass; frames reviewed, no PII |  |
 | CRM-002 | done | done | 4/4 of 4 | auto-checks pass; frames reviewed, email masked, no PII | no language switch in header (S-018) |
 | CRM-003 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
@@ -289,6 +290,7 @@ Updated by the video pipeline after every video. Columns: ID, English, Hindi, re
 | MKT-074 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Adding, editing, moving or deleting a file writes to the shared library, so the video opens the Add a file form and closes it without saving. Record on a test file if a live upload is wanted. |
 | MKT-075 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Each take (EN and HI) makes one empty library folder, "Demo folder for the tutorial video", so two demo folders stay in the Media Library. Renaming, moving files and deleting were not done. |
 | MKT-076 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Drive is read as a service account that has nothing shared with it, so Browse is empty: search, kinds and Look in are shown, but download, share and import into the Media Library are explained, not done (share reaches a person, import writes). Share a test folder with the service account to record them. |
+| MKT-078 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
 | ONB-001 | done | done | 4/4 of 4 | auto-checks pass; frames reviewed (access-denied alert visible with zoom, MCP chapter is the no-tool card by design) |  |
 | ONB-002 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: The Claude and ChatGPT screens (add connector, sign-in consent) are outside Duncit and are described in the narration; the Duncit MCP portal guide and Connect page are shown as they are, nothing is connected or revoked..  |
 | ONB-003 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: No Onboarding write was run, no host was rejected: the rule that a destructive tool refuses without a confirmation is described and shown in the Tools list, not triggered on a real applicant..  |
@@ -303,6 +305,7 @@ Updated by the video pipeline after every video. Columns: ID, English, Hindi, re
 | ONB-012 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
 | ONB-013 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
 | ONB-014 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: The Rs 1 bank check button was shown but never pressed: it sends real money to the host account..  |
+| ONB-058 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Questions were only added on the screen and the page was left without saving: no survey was created..  |
 | ONB-059 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Questions were only added on the screen and the page was left without saving: no survey was created..  |
 | ONB-060 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Questions were only added on the screen and the page was left without saving: no survey was created..  |
 | ONB-061 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Save draft and Save and publish were only hovered: publishing makes a survey public on duncit.com..  |
@@ -413,3 +416,6 @@ Updated by the video pipeline after every video. Columns: ID, English, Hindi, re
 | SUP-042 | done | done | 4/4 of 4 | EN frames reviewed; email, phone, user id blurred; test reporter name TC Policies visible (QA test account); needs_decision: status not changed (write) |  |
 | SUP-043 | done | done | 4/4 of 4 | QA auto-checks pass; RP settings form read-only; needs_decision: no category/Slack change saved, no test sent |  |
 | SUP-044 | done | done | 4/4 of 4 | QA auto-checks pass; Slack alerts routing read-only; needs_decision: no channel changed, no test alert sent (real Slack post) |  |
+| ADM-056 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Send launch message is never pressed: on a launched city it sends a real WhatsApp message to every waiting person. The page itself notes that the WhatsApp scenario City launched needs its template and campaign in the Communications portal first..  |
+| ONB-057 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Nothing was typed or saved in the builder: this survey would become a real draft..  |
+| PAR-031 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |

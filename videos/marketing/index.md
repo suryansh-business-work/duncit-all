@@ -1,6 +1,6 @@
 # MARKETING portal: master video index
 
-76 of 143 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+77 of 143 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
@@ -9,7 +9,7 @@
 | C | Social accounts and integrations | 15 | 15 |
 | D | Publishing and Pod promotions | 11 | 11 |
 | E | Direct Messages, Comments, Followers and DM Automation | 18 | 18 |
-| F | Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive | 20 | 22 |
+| F | Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive | 21 | 22 |
 | G | Outreach and Automation | 0 | 4 |
 | H | Campaigns | 0 | 23 |
 | I | Website experience: Website Campaigns and Website Occasions | 0 | 10 |
@@ -98,6 +98,7 @@
 | MKT-074 | F | Media Library: tabs, upload and edit | Media Library: tabs, upload और edit | 1:40 | 1:40 |
 | MKT-075 | F | Media Library folders and stores (ImageKit, VPS, Drive) | Media Library folders और stores (ImageKit, VPS, Drive) | 1:32 | 1:35 |
 | MKT-076 | F | Google Drive: browse, search and share | Google Drive: browse, search और share | 1:31 | 1:37 |
+| MKT-078 | F | Google Drive insights and diagnostics | Google Drive insights और diagnostics | 1:19 | 1:20 |
 
 ## What is covered where (all playlists)
 
@@ -580,3 +581,9 @@
 | Look in, search and kinds | MKT-076 | 0:39 |
 | The files table | MKT-076 | 0:52 |
 | MCP: marketing_google_drive_search | MKT-076 | 1:07 |
+| What Insights and Diagnostics are | MKT-078 | 0:05 |
+| Why: find waste and breakage | MKT-078 | 0:10 |
+| Who: managers | MKT-078 | 0:18 |
+| Storage and What is in Drive | MKT-078 | 0:21 |
+| Diagnostics | MKT-078 | 0:37 |
+| MCP: marketing_google_drive_duplicates | MKT-078 | 0:58 |

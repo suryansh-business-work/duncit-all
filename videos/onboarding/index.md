@@ -1,6 +1,6 @@
 # ONBOARDING portal: master video index
 
-50 of 95 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+52 of 95 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
@@ -11,7 +11,7 @@
 | E | Brands and club admins | 0 | 8 |
 | F | Meetings | 0 | 10 |
 | G | Internal surveys | 0 | 6 |
-| H | External surveys | 8 | 11 |
+| H | External surveys | 10 | 11 |
 | I | Strategic Onboarding | 7 | 7 |
 | J | External Lead Discovery | 8 | 8 |
 | K | Verification, content and settings | 7 | 7 |
@@ -36,6 +36,8 @@
 | ONB-012 | C | Onboarded hosts table | ऑनबोर्डेड होस्ट्स टेबल | 1:21 | 1:22 |
 | ONB-013 | C | Reviewing a host (1): application, contact and identity | होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान | 1:23 | 1:24 |
 | ONB-014 | C | Reviewing a host (2): payout, history, photo and police verification | होस्ट रिव्यू (2): पेआउट, हिस्ट्री, फोटो और पुलिस वेरिफिकेशन | 1:20 | 1:20 |
+| ONB-057 | H | Builder: survey settings and thank-you page | बिल्डर: सर्वे सेटिंग और थैंक-यू पेज | 1:21 | 1:23 |
+| ONB-058 | H | Question types (1): text and choice | प्रश्न प्रकार (1): टेक्स्ट और चॉइस | 1:17 | 1:19 |
 | ONB-059 | H | Question types (2): scales, numbers and contact | प्रश्न प्रकार (2): स्केल, नंबर और संपर्क | 1:11 | 1:13 |
 | ONB-060 | H | Builder canvas: palette, reorder and preview | बिल्डर कैनवास: पैलेट, रीऑर्डर और प्रीव्यू | 1:01 | 1:05 |
 | ONB-061 | H | Save draft and publish | ड्राफ्ट सेव और पब्लिश | 1:08 | 1:12 |
@@ -161,6 +163,18 @@
 | Payout block and bank check | ONB-014 | 0:28 |
 | History, photo and police verification | ONB-014 | 0:43 |
 | MCP: hosts_host, finance_record_bank_check | ONB-014 | 0:54 |
+| The settings column | ONB-057 | 0:05 |
+| Why: who, until when, what at the end | ONB-057 | 0:22 |
+| Who uses it | ONB-057 | 0:28 |
+| Title, audience, mode, cover and progress | ONB-057 | 0:31 |
+| Close date, limit and the thank-you screen | ONB-057 | 0:46 |
+| MCP: onboarding_create_external_survey, onboarding_update_external_survey | ONB-057 | 1:01 |
+| The text and choice types | ONB-058 | 0:05 |
+| Why: the right type, easy analysis | ONB-058 | 0:16 |
+| Who uses it | ONB-058 | 0:20 |
+| Free text and choices | ONB-058 | 0:22 |
+| Yes or No, and Required | ONB-058 | 0:41 |
+| MCP: onboarding_update_external_survey | ONB-058 | 0:55 |
 | The scale, number and contact types | ONB-059 | 0:05 |
 | Why: clean numbers and contacts | ONB-059 | 0:14 |
 | Who uses it | ONB-059 | 0:21 |

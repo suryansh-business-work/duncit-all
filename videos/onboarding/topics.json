@@ -1682,6 +1682,246 @@
    "playlist_name": "Host onboarding"
   },
   {
+   "topic": "The settings column",
+   "language": "en",
+   "video": "ONB-057",
+   "title": "Builder: survey settings and thank-you page",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: who, until when, what at the end",
+   "language": "en",
+   "video": "ONB-057",
+   "title": "Builder: survey settings and thank-you page",
+   "start": 22.3,
+   "time": "0:22",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-057",
+   "title": "Builder: survey settings and thank-you page",
+   "start": 28.4,
+   "time": "0:28",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Title, audience, mode, cover and progress",
+   "language": "en",
+   "video": "ONB-057",
+   "title": "Builder: survey settings and thank-you page",
+   "start": 31.3,
+   "time": "0:31",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Close date, limit and the thank-you screen",
+   "language": "en",
+   "video": "ONB-057",
+   "title": "Builder: survey settings and thank-you page",
+   "start": 46.1,
+   "time": "0:46",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_create_external_survey, onboarding_update_external_survey",
+   "language": "en",
+   "video": "ONB-057",
+   "title": "Builder: survey settings and thank-you page",
+   "start": 61.1,
+   "time": "1:01",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The settings column",
+   "language": "hi",
+   "video": "ONB-057",
+   "title": "बिल्डर: सर्वे सेटिंग और थैंक-यू पेज",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: who, until when, what at the end",
+   "language": "hi",
+   "video": "ONB-057",
+   "title": "बिल्डर: सर्वे सेटिंग और थैंक-यू पेज",
+   "start": 20.8,
+   "time": "0:20",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-057",
+   "title": "बिल्डर: सर्वे सेटिंग और थैंक-यू पेज",
+   "start": 28.1,
+   "time": "0:28",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Title, audience, mode, cover and progress",
+   "language": "hi",
+   "video": "ONB-057",
+   "title": "बिल्डर: सर्वे सेटिंग और थैंक-यू पेज",
+   "start": 31.1,
+   "time": "0:31",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Close date, limit and the thank-you screen",
+   "language": "hi",
+   "video": "ONB-057",
+   "title": "बिल्डर: सर्वे सेटिंग और थैंक-यू पेज",
+   "start": 48.4,
+   "time": "0:48",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_create_external_survey, onboarding_update_external_survey",
+   "language": "hi",
+   "video": "ONB-057",
+   "title": "बिल्डर: सर्वे सेटिंग और थैंक-यू पेज",
+   "start": 63.7,
+   "time": "1:03",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The text and choice types",
+   "language": "en",
+   "video": "ONB-058",
+   "title": "Question types (1): text and choice",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: the right type, easy analysis",
+   "language": "en",
+   "video": "ONB-058",
+   "title": "Question types (1): text and choice",
+   "start": 16.2,
+   "time": "0:16",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-058",
+   "title": "Question types (1): text and choice",
+   "start": 20.8,
+   "time": "0:20",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Free text and choices",
+   "language": "en",
+   "video": "ONB-058",
+   "title": "Question types (1): text and choice",
+   "start": 23,
+   "time": "0:22",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Yes or No, and Required",
+   "language": "en",
+   "video": "ONB-058",
+   "title": "Question types (1): text and choice",
+   "start": 41.7,
+   "time": "0:41",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_update_external_survey",
+   "language": "en",
+   "video": "ONB-058",
+   "title": "Question types (1): text and choice",
+   "start": 55.9,
+   "time": "0:55",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The text and choice types",
+   "language": "hi",
+   "video": "ONB-058",
+   "title": "प्रश्न प्रकार (1): टेक्स्ट और चॉइस",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: the right type, easy analysis",
+   "language": "hi",
+   "video": "ONB-058",
+   "title": "प्रश्न प्रकार (1): टेक्स्ट और चॉइस",
+   "start": 16,
+   "time": "0:15",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-058",
+   "title": "प्रश्न प्रकार (1): टेक्स्ट और चॉइस",
+   "start": 20.6,
+   "time": "0:20",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Free text and choices",
+   "language": "hi",
+   "video": "ONB-058",
+   "title": "प्रश्न प्रकार (1): टेक्स्ट और चॉइस",
+   "start": 22.9,
+   "time": "0:22",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Yes or No, and Required",
+   "language": "hi",
+   "video": "ONB-058",
+   "title": "प्रश्न प्रकार (1): टेक्स्ट और चॉइस",
+   "start": 43.8,
+   "time": "0:43",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_update_external_survey",
+   "language": "hi",
+   "video": "ONB-058",
+   "title": "प्रश्न प्रकार (1): टेक्स्ट और चॉइस",
+   "start": 58.6,
+   "time": "0:58",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
    "topic": "The scale, number and contact types",
    "language": "en",
    "video": "ONB-059",

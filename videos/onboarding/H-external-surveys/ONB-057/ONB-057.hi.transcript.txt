@@ -1,0 +1,21 @@
+बिल्डर: सर्वे सेटिंग और थैंक-यू पेज
+ONB-057 · HI
+
+[0:05] यह क्या है
+Survey builder के बाएँ column में survey settings हैं: title, description, who it is for, how people take it, cover image, progress bar, close date और response limit। उनके नीचे thank-you screen है।
+
+[0:20] यह क्यों है
+ये settings तय करती हैं कि कौन जवाब दे सकता है, कब तक, और अंत में उन्हें क्या दिखता है।
+
+[0:27] किस काम आता है
+Onboarding और marketing staff।
+
+[0:30] आप क्या कर सकते हैं
+Title और description लिखिए। Who it is for से link भी तय होता है। How people take it में बिना नाम के, या confirmed email के साथ चुन सकते हैं। Cover image जोड़िए, और progress bar दिखाने के लिए show progress चालू कीजिए।
+Close date और response limit तय कीजिए, जो उतने पूरे responses के बाद जवाब लेना बंद कर देती है। Thank-you screen में heading, message, और button label तथा link है, जो आख़िरी सवाल के बाद दिखता है।
+
+[1:03] MCP से कैसे करें
+असिस्टेंट draft को onboarding create external survey से बनाता है और onboarding update external survey से बदलता है। दोनों को सेव होने वाला reason चाहिए, और survey publish होने तक draft रहता है।
+
+[1:18] समापन
+देखने के लिए धन्यवाद।

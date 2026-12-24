@@ -1,0 +1,22 @@
+Subscribe for location: लॉन्च हुए शहर को notify करें
+ADM-056 · HI
+
+[0:05] यह क्या है
+Subscribe for location उन लोगों की list है जिन्होंने कहा था कि शहर launch हो तो बताइए, और वह button जो उन्हें बताता है।
+
+[0:14] यह क्यों है
+क्यों? यह waitlist के sign ups को launch के दिन members में बदलता है।
+
+[0:20] कौन इस्तेमाल करता है
+City leads इसे launch के दिन इस्तेमाल करते हैं।
+
+[0:24] आप क्या कर सकते हैं
+Cities table हर शहर दिखाती है: launched है या नहीं, कितने लोगों ने subscribe किया, कितनों को बताया गया, और कितने अभी pending हैं।
+किसी शहर को चुनिए तो नीचे उसके subscribers दिखते हैं, status Pending, Sent, Skipped या Failed के साथ। उनका WhatsApp number उनकी profile से आता है।
+Send launch message WhatsApp scenario City launched इस्तेमाल करता है, और हर व्यक्ति को एक ही बार message जाता है। यह confirm पूछता है और फिर messages queue करता है। Launched शहर पर यह असली लोगों तक पहुँचता है, इसलिए हम बस माउस रखते हैं।
+
+[1:05] MCP से कैसे करें
+MCP से करें। पूछिए कि किन शहरों में launch subscribers pending हैं, और कितने। असिस्टेंट platform location subscription cities और platform location subscriptions table पढ़ता है। Launch message भेजना platform send location launch message है। यह असली लोगों तक पहुँचता है, इसलिए यह आपकी हाँ का इंतज़ार करता है।
+
+[1:31] समापन
+देखने के लिए धन्यवाद।

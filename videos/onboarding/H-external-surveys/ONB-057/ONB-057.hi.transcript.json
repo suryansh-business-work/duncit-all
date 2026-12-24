@@ -1,0 +1,56 @@
+{
+  "id": "ONB-057",
+  "lang": "hi",
+  "duration": 83.73,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 20.18,
+      "text": "Survey builder के बाएँ column में survey settings हैं: title, description, who it is for, how people take it, cover image, progress bar, close date और response limit। उनके नीचे thank-you screen है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 20.84,
+      "end": 27.44,
+      "text": "ये settings तय करती हैं कि कौन जवाब दे सकता है, कब तक, और अंत में उन्हें क्या दिखता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.1,
+      "end": 30.4,
+      "text": "Onboarding और marketing staff।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 31.06,
+      "end": 47.7,
+      "text": "Title और description लिखिए। Who it is for से link भी तय होता है। How people take it में बिना नाम के, या confirmed email के साथ चुन सकते हैं। Cover image जोड़िए, और progress bar दिखाने के लिए show progress चालू कीजिए।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.36,
+      "end": 63.04,
+      "text": "Close date और response limit तय कीजिए, जो उतने पूरे responses के बाद जवाब लेना बंद कर देती है। Thank-you screen में heading, message, और button label तथा link है, जो आख़िरी सवाल के बाद दिखता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 63.7,
+      "end": 77.46,
+      "text": "असिस्टेंट draft को onboarding create external survey से बनाता है और onboarding update external survey से बदलता है। दोनों को सेव होने वाला reason चाहिए, और survey publish होने तक draft रहता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 79.13,
+      "end": 81.23,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

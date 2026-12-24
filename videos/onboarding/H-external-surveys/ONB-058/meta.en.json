@@ -1,0 +1,161 @@
+{
+  "id": "ONB-058",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "External surveys"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "The first group of question types is Short answer, Paragraph, Single choice, Multiple choice, Dropdown, Picture choice and Yes or No.",
+  "covers": [
+    {
+      "topic": "The text and choice types",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: the right type, easy analysis",
+      "start": 16.2,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 20.8,
+      "time": "0:20",
+      "seg": "s03"
+    },
+    {
+      "topic": "Free text and choices",
+      "start": 23,
+      "time": "0:22",
+      "seg": "s04"
+    },
+    {
+      "topic": "Yes or No, and Required",
+      "start": 41.7,
+      "time": "0:41",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: onboarding_update_external_survey",
+      "start": 55.9,
+      "time": "0:55",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 77,
+  "title": "Question types (1): text and choice",
+  "description": "The first group of question types is Short answer, Paragraph, Single choice, Multiple choice, Dropdown, Picture choice and Yes or No.",
+  "labels": [
+    "Onboarding",
+    "external surveys",
+    "question types",
+    "choice",
+    "text"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.94,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 20.5,
+      "time": "0:20",
+      "title": "What it is used for"
+    },
+    {
+      "start": 22.67,
+      "time": "0:22",
+      "title": "What you can do"
+    },
+    {
+      "start": 55.59,
+      "time": "0:55",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 72.1,
+      "time": "1:12",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_update_external_survey",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Add a single-choice question 'Which city do you host in' with 4 options to survey SURVEY-DEMO-1.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-058.en.1080p.mp4",
+    "ONB-058.en.720p.mp4",
+    "ONB-058.en.480p.mp4",
+    "ONB-058.en.360p.mp4",
+    "ONB-058.en.srt",
+    "ONB-058.en.vtt",
+    "ONB-058.en.transcript.txt",
+    "ONB-058.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-058.en.1080p.mp4",
+      "bytes": 9574062
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-058.en.720p.mp4",
+      "bytes": 4689209
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-058.en.480p.mp4",
+      "bytes": 2632026
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-058.en.360p.mp4",
+      "bytes": 1696933
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T06:15:50.479Z",
+  "playlist_dir": "H-external-surveys",
+  "needs_decision": "Questions were only added on the screen and the page was left without saving: no survey was created."
+}

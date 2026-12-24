@@ -1,0 +1,109 @@
+1
+00:00:05,853 --> 00:00:10,808
+Launch Settings decide whether a city is
+live in the app, and what its waitlist
+
+2
+00:00:10,828 --> 00:00:12,828
+page shows while it is not.
+
+3
+00:00:13,622 --> 00:00:14,522
+Why?
+
+4
+00:00:14,997 --> 00:00:19,902
+The waitlist page, the WhatsApp group and
+the launch videos need to be set before
+
+5
+00:00:19,922 --> 00:00:21,597
+the day a city goes live.
+
+6
+00:00:22,391 --> 00:00:24,079
+City leads use it.
+
+7
+00:00:24,809 --> 00:00:27,272
+The launched switch makes a city live.
+
+8
+00:00:27,947 --> 00:00:32,414
+While it is off, the city still shows in
+the location picker with a Coming soon
+
+9
+00:00:32,434 --> 00:00:34,984
+badge, and opens its waitlist.
+
+10
+00:00:35,647 --> 00:00:40,502
+The launch target is the number shown on
+the waitlist, and the city WhatsApp group
+
+11
+00:00:40,522 --> 00:00:43,422
+link appears after someone adds their
+name.
+
+12
+00:00:44,208 --> 00:00:47,933
+A city can override the launch page media
+with its own.
+
+13
+00:00:48,596 --> 00:00:52,083
+Leave a field empty and the global media
+is used.
+
+14
+00:00:52,746 --> 00:00:56,546
+We cancel here, and open the global Launch
+page media.
+
+15
+00:00:57,338 --> 00:01:02,368
+Launch page media is the global set:
+a video and a backup image for the top
+
+16
+00:01:02,388 --> 00:01:06,781
+live count, the Host section,
+the Venue Partner section and the Club
+
+17
+00:01:06,801 --> 00:01:07,976
+Admin section.
+
+18
+00:01:08,638 --> 00:01:11,825
+The backup image shows when the video
+cannot play.
+
+19
+00:01:12,630 --> 00:01:13,943
+Do it with MCP.
+
+20
+00:01:14,193 --> 00:01:19,243
+Ask the assistant to mark a city as not
+launched and set its launch target.
+
+21
+00:01:19,905 --> 00:01:24,705
+It finds the city, then runs platform
+update location with a reason.
+
+22
+00:01:25,368 --> 00:01:29,648
+The global launch media is part of
+Branding, with platform branding and
+
+23
+00:01:29,668 --> 00:01:31,605
+platform update branding.
+
+24
+00:01:33,419 --> 00:01:34,857
+Thanks for watching.

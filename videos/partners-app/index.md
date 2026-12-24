@@ -1,12 +1,12 @@
 # PARTNERS-APP portal: master video index
 
-30 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+31 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
 | A | Portal tour and MCP track | 9 | - |
 | B | Shared: account, wallet, gigs and help | 12 | - |
-| C | Venue Studio: register and set up | 9 | - |
+| C | Venue Studio: register and set up | 10 | - |
 
 ## All videos
 
@@ -42,6 +42,7 @@
 | PAR-028 | C | Type, capacity and opening hours | Type, capacity और opening hours | 1:17 | 1:20 |
 | PAR-029 | C | Amenities and security | Amenities और security | 1:17 | 1:16 |
 | PAR-030 | C | Leaves and holidays | Leaves और holidays | 0:59 | 1:02 |
+| PAR-031 | C | Fees and minimum spend (booking offers) | Fees और minimum spend (booking offers) | 1:16 | 1:18 |
 
 ## What is covered where (all playlists)
 
@@ -238,3 +239,9 @@
 | Pick and add a date | PAR-030 | 0:21 |
 | Save, and see them on the Calendar | PAR-030 | 0:32 |
 | MCP: venues_update_venue_settings | PAR-030 | 0:43 |
+| What this page is | PAR-031 | 0:05 |
+| Why: clear terms first | PAR-031 | 0:14 |
+| Who: approved venues | PAR-031 | 0:20 |
+| Booking offers card | PAR-031 | 0:23 |
+| Fees card and GST | PAR-031 | 0:44 |
+| MCP: venues_update_venue_settings, venues_update_venue_pricing | PAR-031 | 0:58 |

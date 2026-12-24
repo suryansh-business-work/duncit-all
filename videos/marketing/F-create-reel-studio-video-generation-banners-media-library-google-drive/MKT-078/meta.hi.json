@@ -1,0 +1,173 @@
+{
+  "id": "MKT-078",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "क्रिएट: Reel Studio, वीडियो जनरेशन, बैनर, मीडिया लाइब्रेरी, Google Drive"
+  },
+  "order": 22,
+  "language": "hi",
+  "summary": "Google Drive › Insights और Diagnostics: इस्तेमाल हुआ और trash में storage, kind के हिसाब से files गिनना और duplicate copies ढूँढना, और वे checks जो बताते हैं कि Drive क्यों चलता है या नहीं (OAuth client, service account, Drive किससे पढ़ा जाता है, token, API, listing)।",
+  "covers": [
+    {
+      "topic": "Insights और Diagnostics क्या हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: बर्बादी और खराबी ढूँढना",
+      "start": 10.4,
+      "time": "0:10",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: managers",
+      "start": 18.6,
+      "time": "0:18",
+      "seg": "s03"
+    },
+    {
+      "topic": "Storage और What is in Drive",
+      "start": 22.1,
+      "time": "0:22",
+      "seg": "s04"
+    },
+    {
+      "topic": "Diagnostics",
+      "start": 39.1,
+      "time": "0:39",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: marketing_google_drive_duplicates",
+      "start": 60.3,
+      "time": "1:00",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 80.73,
+  "title": "Google Drive insights और diagnostics",
+  "description": "Google Drive › Insights और Diagnostics: इस्तेमाल हुआ और trash में storage, kind के हिसाब से files गिनना और duplicate copies ढूँढना, और वे checks जो बताते हैं कि Drive क्यों चलता है या नहीं (OAuth client, service account, Drive किससे पढ़ा जाता है, token, API, listing)।",
+  "labels": [
+    "Marketing",
+    "google drive",
+    "insights",
+    "diagnostics",
+    "duplicates"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 10.14,
+      "time": "0:10",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 18.34,
+      "time": "0:18",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 21.82,
+      "time": "0:21",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 60.04,
+      "time": "1:00",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 73.35,
+      "time": "1:13",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_google_drive_storage",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_google_drive_media_stats",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_google_drive_duplicates",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_google_drive_diagnostics",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Find duplicate files in the Drive.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-078.hi.1080p.mp4",
+    "MKT-078.hi.720p.mp4",
+    "MKT-078.hi.480p.mp4",
+    "MKT-078.hi.360p.mp4",
+    "MKT-078.hi.srt",
+    "MKT-078.hi.vtt",
+    "MKT-078.hi.transcript.txt",
+    "MKT-078.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-078.hi.1080p.mp4",
+      "bytes": 14740465
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-078.hi.720p.mp4",
+      "bytes": 6653576
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-078.hi.480p.mp4",
+      "bytes": 3516492
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-078.hi.360p.mp4",
+      "bytes": 2194815
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T06:26:05.805Z",
+  "playlist_dir": "F-create-reel-studio-video-generation-banners-media-library-google-drive"
+}

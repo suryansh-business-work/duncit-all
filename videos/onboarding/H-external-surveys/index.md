@@ -1,9 +1,11 @@
 # ONBOARDING playlist H: External surveys
 
-8 of 11 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+10 of 11 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
+| ONB-057 | Builder: survey settings and thank-you page | बिल्डर: सर्वे सेटिंग और थैंक-यू पेज | 1:21 | 1:23 | The left column of the survey builder holds the survey settings: the title, description, who it is for, how people take it, a cover image, a progress bar, a close date and a response limit. Below them is the thank-you screen. |
+| ONB-058 | Question types (1): text and choice | प्रश्न प्रकार (1): टेक्स्ट और चॉइस | 1:17 | 1:19 | The first group of question types is Short answer, Paragraph, Single choice, Multiple choice, Dropdown, Picture choice and Yes or No. |
 | ONB-059 | Question types (2): scales, numbers and contact | प्रश्न प्रकार (2): स्केल, नंबर और संपर्क | 1:11 | 1:13 | The second group of question types is Section, Rating, Net Promoter Score, Number, Email, Phone and Date. |
 | ONB-060 | Builder canvas: palette, reorder and preview | बिल्डर कैनवास: पैलेट, रीऑर्डर और प्रीव्यू | 1:01 | 1:05 | The builder has a question canvas in the middle, a palette of question types on the right, and a Preview dialog. |
 | ONB-061 | Save draft and publish | ड्राफ्ट सेव और पब्लिश | 1:08 | 1:12 | The builder toolbar has a link back to External surveys, Preview, Save draft, and Save and publish. |
@@ -17,6 +19,18 @@
 
 | Feature or topic | Video | At |
 |---|---|---|
+| The settings column | ONB-057 | 0:05 |
+| Why: who, until when, what at the end | ONB-057 | 0:22 |
+| Who uses it | ONB-057 | 0:28 |
+| Title, audience, mode, cover and progress | ONB-057 | 0:31 |
+| Close date, limit and the thank-you screen | ONB-057 | 0:46 |
+| MCP: onboarding_create_external_survey, onboarding_update_external_survey | ONB-057 | 1:01 |
+| The text and choice types | ONB-058 | 0:05 |
+| Why: the right type, easy analysis | ONB-058 | 0:16 |
+| Who uses it | ONB-058 | 0:20 |
+| Free text and choices | ONB-058 | 0:22 |
+| Yes or No, and Required | ONB-058 | 0:41 |
+| MCP: onboarding_update_external_survey | ONB-058 | 0:55 |
 | The scale, number and contact types | ONB-059 | 0:05 |
 | Why: clean numbers and contacts | ONB-059 | 0:14 |
 | Who uses it | ONB-059 | 0:21 |
@@ -67,6 +81,78 @@
 | MCP: onboarding_set_external_survey_status, onboarding_delete_external_survey | ONB-066 | 0:51 |
 
 ## Videos
+
+### ONB-057: Builder: survey settings and thank-you page
+
+Hindi title: बिल्डर: सर्वे सेटिंग और थैंक-यू पेज
+
+Length: EN 1:21, HI 1:23. Tags: Onboarding, external surveys, builder, settings, thank-you page.
+
+The left column of the survey builder holds the survey settings: the title, description, who it is for, how people take it, a cover image, a progress bar, a close date and a response limit. Below them is the thank-you screen.
+
+MCP tools: onboarding_create_external_survey (W), onboarding_update_external_survey (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:21 Why it exists
+- 0:28 What it is used for
+- 0:30 What you can do
+- 1:00 Do it with MCP
+- 1:16 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:20 यह क्यों है
+- 0:27 किस काम आता है
+- 0:30 आप क्या कर सकते हैं
+- 1:03 MCP से कैसे करें
+- 1:18 समापन
+
+Shown where (EN):
+- 0:05 The settings column
+- 0:22 Why: who, until when, what at the end
+- 0:28 Who uses it
+- 0:31 Title, audience, mode, cover and progress
+- 0:46 Close date, limit and the thank-you screen
+- 1:01 MCP: onboarding_create_external_survey, onboarding_update_external_survey
+
+### ONB-058: Question types (1): text and choice
+
+Hindi title: प्रश्न प्रकार (1): टेक्स्ट और चॉइस
+
+Length: EN 1:17, HI 1:19. Tags: Onboarding, external surveys, question types, choice, text.
+
+The first group of question types is Short answer, Paragraph, Single choice, Multiple choice, Dropdown, Picture choice and Yes or No.
+
+MCP tools: onboarding_update_external_survey (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:15 Why it exists
+- 0:20 What it is used for
+- 0:22 What you can do
+- 0:55 Do it with MCP
+- 1:12 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:15 यह क्यों है
+- 0:20 किस काम आता है
+- 0:22 आप क्या कर सकते हैं
+- 0:58 MCP से कैसे करें
+- 1:14 समापन
+
+Shown where (EN):
+- 0:05 The text and choice types
+- 0:16 Why: the right type, easy analysis
+- 0:20 Who uses it
+- 0:22 Free text and choices
+- 0:41 Yes or No, and Required
+- 0:55 MCP: onboarding_update_external_survey
 
 ### ONB-059: Question types (2): scales, numbers and contact
 

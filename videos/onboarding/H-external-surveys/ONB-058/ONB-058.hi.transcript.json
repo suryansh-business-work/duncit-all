@@ -1,0 +1,56 @@
+{
+  "id": "ONB-058",
+  "lang": "hi",
+  "duration": 79.69,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.31,
+      "text": "सवालों के पहले समूह में Short answer, Paragraph, Single choice, Multiple choice, Dropdown, Picture choice और Yes या No हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.98,
+      "end": 19.93,
+      "text": "सही type चुनने से जवाबों का विश्लेषण आसान होता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.58,
+      "end": 22.25,
+      "text": "Survey बनाने वाले।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 22.91,
+      "end": 43.09,
+      "text": "Short answer और Paragraph खुला text लेते हैं। Single choice, Multiple choice और Dropdown options की list लेते हैं, जिसे आप एक-एक करके जोड़ते हैं। Picture choice शब्दों की जगह तस्वीरें दिखाता है। यहाँ मैं Single choice पर क्लिक करके उसे canvas पर जोड़ता हूँ।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.75,
+      "end": 57.92,
+      "text": "Yes या No दो विकल्पों वाला सादा सवाल है। हर सवाल के card पर Required switch है, और सवाल को move, duplicate या remove किया जा सकता है। Save draft दबाने तक कुछ सेव नहीं होता।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 58.58,
+      "end": 73.41,
+      "text": "असिस्टेंट survey को onboarding update external survey से वापस भेजकर सवाल जोड़ता है, सेव होने वाले reason के साथ। Builder वाले type के नियम लागू होते हैं, इसलिए options की list न हो तो field error लौटता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 75.09,
+      "end": 77.19,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

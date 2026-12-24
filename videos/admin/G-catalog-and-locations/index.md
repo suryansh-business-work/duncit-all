@@ -1,6 +1,6 @@
 # ADMIN playlist G: Catalog and locations
 
-7 of 9 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+9 of 9 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
@@ -11,6 +11,8 @@
 | ADM-052 | Home vibe settings: the All icon and headings | Home vibe settings: All आइकन और हेडिंग | 1:29 | 1:34 | The settings for the vibe tabs on the Home screen. You see the All tab icon in light and dark mode, the colour contrast, the icon layout, the Show all categories switch, and the heading and sub-heading boxes. |
 | ADM-053 | Locations: add and edit a city | Locations: शहर जोड़ें और एडिट करें | 1:24 | 1:29 | The list of cities Duncit knows. You see the table with its launch status, the New Location dialog with the Country, State and City pickers, and the Edit dialog (both closed without saving). |
 | ADM-054 | Localities and Fill with AI | Localities और Fill with AI | 1:14 | 1:19 | The neighbourhoods and pin codes of a city. You see the localities editor in the New Location dialog, the Add Area row, and the Fill with AI button (pointed at, never pressed). |
+| ADM-055 | Launch settings and launch media | Launch settings और launch media | 1:37 | 1:43 | What turns a city from waitlist to live. You see the Launch Settings in the city dialog and the global Launch page media dialog, with its video and backup image for each section (both closed without saving). |
+| ADM-056 | Subscribe for location: notify a launched city | Subscribe for location: लॉन्च हुए शहर को notify करें | 1:29 | 1:36 | The people waiting for a city, and the button that tells them it launched. You see the cities table with its counts, the subscribers of one city, and the Send launch message button (pointed at, never pressed). |
 
 ## What is covered where
 
@@ -62,6 +64,20 @@
 | Add and remove a row | ADM-054 | 0:21 |
 | Fill with AI | ADM-054 | 0:33 |
 | MCP: ai_ai_fill_location_areas, platform_update_location | ADM-054 | 0:50 |
+| Launch settings | ADM-055 | 0:05 |
+| Why: set up before launch day | ADM-055 | 0:13 |
+| Who uses it | ADM-055 | 0:22 |
+| Switch, target and group link | ADM-055 | 0:24 |
+| Per city override | ADM-055 | 0:44 |
+| Launch page media | ADM-055 | 0:57 |
+| MCP: platform_locations_table, platform_update_location, platform_branding, platform_update_branding | ADM-055 | 1:12 |
+| Waiting for a city | ADM-056 | 0:05 |
+| Why: waitlist into first day members | ADM-056 | 0:13 |
+| Who uses it | ADM-056 | 0:19 |
+| Subscribers, notified and pending | ADM-056 | 0:22 |
+| One city subscribers | ADM-056 | 0:32 |
+| Send launch message | ADM-056 | 0:43 |
+| MCP: platform_location_subscription_cities, platform_location_subscriptions_table, platform_send_location_launch_message | ADM-056 | 1:00 |
 
 ## Videos
 
@@ -320,4 +336,78 @@ Shown where (EN):
 - 0:21 Add and remove a row
 - 0:33 Fill with AI
 - 0:50 MCP: ai_ai_fill_location_areas, platform_update_location
+
+### ADM-055: Launch settings and launch media
+
+Hindi title: Launch settings और launch media
+
+Length: EN 1:37, HI 1:43. Tags: Admin, locations, launch, waitlist, media.
+
+What turns a city from waitlist to live. You see the Launch Settings in the city dialog and the global Launch page media dialog, with its video and backup image for each section (both closed without saving).
+
+MCP tools: platform_locations_table (R), platform_update_location (W), platform_branding (R), platform_update_branding (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:13 Why it exists
+- 0:22 Who uses it
+- 0:24 What you can do
+- 1:12 Do it with MCP
+- 1:33 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:14 यह क्यों है
+- 0:23 कौन इस्तेमाल करता है
+- 0:27 आप क्या कर सकते हैं
+- 1:15 MCP से कैसे करें
+- 1:38 समापन
+
+Shown where (EN):
+- 0:05 Launch settings
+- 0:13 Why: set up before launch day
+- 0:22 Who uses it
+- 0:24 Switch, target and group link
+- 0:44 Per city override
+- 0:57 Launch page media
+- 1:12 MCP: platform_locations_table, platform_update_location, platform_branding, platform_update_branding
+
+### ADM-056: Subscribe for location: notify a launched city
+
+Hindi title: Subscribe for location: लॉन्च हुए शहर को notify करें
+
+Length: EN 1:29, HI 1:36. Tags: Admin, locations, subscriptions, launch, whatsapp.
+
+The people waiting for a city, and the button that tells them it launched. You see the cities table with its counts, the subscribers of one city, and the Send launch message button (pointed at, never pressed).
+
+MCP tools: platform_location_subscription_cities (R), platform_location_subscriptions_table (R), platform_send_location_launch_message (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:13 Why it exists
+- 0:19 Who uses it
+- 0:22 What you can do
+- 1:00 Do it with MCP
+- 1:24 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:14 यह क्यों है
+- 0:20 कौन इस्तेमाल करता है
+- 0:24 आप क्या कर सकते हैं
+- 1:05 MCP से कैसे करें
+- 1:31 समापन
+
+Shown where (EN):
+- 0:05 Waiting for a city
+- 0:13 Why: waitlist into first day members
+- 0:19 Who uses it
+- 0:22 Subscribers, notified and pending
+- 0:32 One city subscribers
+- 0:43 Send launch message
+- 1:00 MCP: platform_location_subscription_cities, platform_location_subscriptions_table, platform_send_location_launch_message
 

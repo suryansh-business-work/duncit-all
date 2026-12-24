@@ -1,0 +1,17 @@
+Launch settings and launch media
+
+What turns a city from waitlist to live. You see the Launch Settings in the city dialog and the global Launch page media dialog, with its video and backup image for each section (both closed without saving).
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:22 Who uses it
+0:24 What you can do
+1:12 Do it with MCP
+1:33 Outro
+
+MCP tools: platform_locations_table (read-only), platform_update_location (writes), platform_branding (read-only), platform_update_branding (writes)
+Sample prompt: "Mark Kanpur as not launched and set its launch target to 500."
+
+#Duncit #Admin #locations #launch #waitlist #media

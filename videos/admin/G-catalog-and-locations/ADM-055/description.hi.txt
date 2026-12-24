@@ -1,0 +1,17 @@
+Launch settings और launch media
+
+जो किसी शहर को waitlist से live बनाता है। आप city dialog की Launch Settings और global Launch page media dialog देखेंगे, हर section के video और backup image के साथ (दोनों बिना सेव किए बंद)।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:23 कौन इस्तेमाल करता है
+0:27 आप क्या कर सकते हैं
+1:15 MCP से कैसे करें
+1:38 समापन
+
+MCP tools: platform_locations_table (सिर्फ़ पढ़ना), platform_update_location (बदलाव), platform_branding (सिर्फ़ पढ़ना), platform_update_branding (बदलाव)
+सैंपल प्रॉम्प्ट: "Mark Kanpur as not launched and set its launch target to 500."
+
+#Duncit #Admin #locations #launch #waitlist #media

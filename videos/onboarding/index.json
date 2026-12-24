@@ -1,6 +1,6 @@
 {
  "portal": "onboarding",
- "recorded": 50,
+ "recorded": 52,
  "planned": 95,
  "playlists": [
   {
@@ -48,7 +48,7 @@
   {
    "letter": "H",
    "name": "External surveys",
-   "recorded": 8,
+   "recorded": 10,
    "planned": 11
   },
   {
@@ -3006,6 +3006,416 @@
       "topic": "MCP: hosts_host, finance_record_bank_check",
       "start": 54.8,
       "time": "0:54",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-057",
+   "playlist": "H",
+   "order": 2,
+   "path": "H-external-surveys/ONB-057",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Builder: survey settings and thank-you page",
+    "hi": "बिल्डर: सर्वे सेटिंग और थैंक-यू पेज"
+   },
+   "duration_seconds": {
+    "en": 81.07,
+    "hi": 83.73
+   },
+   "summary": {
+    "en": "The left column of the survey builder holds the survey settings: the title, description, who it is for, how people take it, a cover image, a progress bar, a close date and a response limit. Below them is the thank-you screen.",
+    "hi": "Survey builder के बाएँ column में survey settings हैं: title, description, who it is for, how people take it, cover image, progress bar, close date और response limit। उनके नीचे thank-you screen है।"
+   },
+   "tags": [
+    "Onboarding",
+    "external surveys",
+    "builder",
+    "settings",
+    "thank-you page"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_create_external_survey",
+     "mode": "W"
+    },
+    {
+     "name": "onboarding_update_external_survey",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 22,
+      "time": "0:21",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.08,
+      "time": "0:28",
+      "title": "What it is used for"
+     },
+     {
+      "start": 30.99,
+      "time": "0:30",
+      "title": "What you can do"
+     },
+     {
+      "start": 60.75,
+      "time": "1:00",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 76.18,
+      "time": "1:16",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.54,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.8,
+      "time": "0:27",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 30.76,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 63.4,
+      "time": "1:03",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 78.83,
+      "time": "1:18",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The settings column",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: who, until when, what at the end",
+      "start": 22.3,
+      "time": "0:22",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 28.4,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Title, audience, mode, cover and progress",
+      "start": 31.3,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "Close date, limit and the thank-you screen",
+      "start": 46.1,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_create_external_survey, onboarding_update_external_survey",
+      "start": 61.1,
+      "time": "1:01",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The settings column",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: who, until when, what at the end",
+      "start": 20.8,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 28.1,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Title, audience, mode, cover and progress",
+      "start": 31.1,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "Close date, limit and the thank-you screen",
+      "start": 48.4,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_create_external_survey, onboarding_update_external_survey",
+      "start": 63.7,
+      "time": "1:03",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-058",
+   "playlist": "H",
+   "order": 3,
+   "path": "H-external-surveys/ONB-058",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Question types (1): text and choice",
+    "hi": "प्रश्न प्रकार (1): टेक्स्ट और चॉइस"
+   },
+   "duration_seconds": {
+    "en": 77,
+    "hi": 79.7
+   },
+   "summary": {
+    "en": "The first group of question types is Short answer, Paragraph, Single choice, Multiple choice, Dropdown, Picture choice and Yes or No.",
+    "hi": "सवालों के पहले समूह में Short answer, Paragraph, Single choice, Multiple choice, Dropdown, Picture choice और Yes या No हैं।"
+   },
+   "tags": [
+    "Onboarding",
+    "external surveys",
+    "question types",
+    "choice",
+    "text"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_update_external_survey",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.94,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.5,
+      "time": "0:20",
+      "title": "What it is used for"
+     },
+     {
+      "start": 22.67,
+      "time": "0:22",
+      "title": "What you can do"
+     },
+     {
+      "start": 55.59,
+      "time": "0:55",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 72.1,
+      "time": "1:12",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.68,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 20.28,
+      "time": "0:20",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 22.61,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 58.28,
+      "time": "0:58",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 74.79,
+      "time": "1:14",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The text and choice types",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: the right type, easy analysis",
+      "start": 16.2,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20.8,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Free text and choices",
+      "start": 23,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "Yes or No, and Required",
+      "start": 41.7,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_update_external_survey",
+      "start": 55.9,
+      "time": "0:55",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The text and choice types",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: the right type, easy analysis",
+      "start": 16,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20.6,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Free text and choices",
+      "start": 22.9,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "Yes or No, and Required",
+      "start": 43.8,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_update_external_survey",
+      "start": 58.6,
+      "time": "0:58",
       "seg": "s06"
      }
     ]

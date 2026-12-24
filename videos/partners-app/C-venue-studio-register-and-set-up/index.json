@@ -1866,6 +1866,213 @@
      "360p"
     ]
    }
+  },
+  {
+   "id": "PAR-031",
+   "playlist": "C",
+   "order": 10,
+   "path": "C-venue-studio-register-and-set-up/PAR-031",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Fees and minimum spend (booking offers)",
+    "hi": "Fees और minimum spend (booking offers)"
+   },
+   "duration_seconds": {
+    "en": 76.23,
+    "hi": 78.93
+   },
+   "summary": {
+    "en": "The Fees and Minimum Spend page: booking offers with minimum guests, response time, business you expect per booking, minimum spend, free booking and auto-accept, then the fees card with deposit, cleaning, pet fee and GST.",
+    "hi": "Fees and Minimum Spend पेज: minimum guests, response time, प्रति booking अपेक्षित business, minimum spend, free booking और auto-accept वाले booking offers, फिर deposit, cleaning, pet fee और GST वाला fees card।"
+   },
+   "tags": [
+    "Partners App",
+    "Venue Studio",
+    "fees",
+    "minimum spend",
+    "GST"
+   ],
+   "mcp_tools": [
+    {
+     "name": "venues_update_venue_settings",
+     "mode": "W"
+    },
+    {
+     "name": "venues_update_venue_pricing",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.34,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.36,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 23.22,
+      "time": "0:23",
+      "title": "What you can do"
+     },
+     {
+      "start": 58.44,
+      "time": "0:58",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 71.35,
+      "time": "1:11",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.59,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.06,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 25.93,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 61.3,
+      "time": "1:01",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 74.03,
+      "time": "1:14",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What this page is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: clear terms first",
+      "start": 14.6,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: approved venues",
+      "start": 20.7,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Booking offers card",
+      "start": 23.5,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Fees card and GST",
+      "start": 44.8,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: venues_update_venue_settings, venues_update_venue_pricing",
+      "start": 58.7,
+      "time": "0:58",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What this page is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: clear terms first",
+      "start": 16.9,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: approved venues",
+      "start": 23.4,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Booking offers card",
+      "start": 26.2,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Fees card and GST",
+      "start": 48,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: venues_update_venue_settings, venues_update_venue_pricing",
+      "start": 61.6,
+      "time": "1:01",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
   }
  ],
  "topics": [
@@ -2986,6 +3193,126 @@
    "title": "Leaves और holidays",
    "start": 46.3,
    "time": "0:46",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "What this page is",
+   "language": "en",
+   "video": "PAR-031",
+   "title": "Fees and minimum spend (booking offers)",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Why: clear terms first",
+   "language": "en",
+   "video": "PAR-031",
+   "title": "Fees and minimum spend (booking offers)",
+   "start": 14.6,
+   "time": "0:14",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Who: approved venues",
+   "language": "en",
+   "video": "PAR-031",
+   "title": "Fees and minimum spend (booking offers)",
+   "start": 20.7,
+   "time": "0:20",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Booking offers card",
+   "language": "en",
+   "video": "PAR-031",
+   "title": "Fees and minimum spend (booking offers)",
+   "start": 23.5,
+   "time": "0:23",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Fees card and GST",
+   "language": "en",
+   "video": "PAR-031",
+   "title": "Fees and minimum spend (booking offers)",
+   "start": 44.8,
+   "time": "0:44",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "MCP: venues_update_venue_settings, venues_update_venue_pricing",
+   "language": "en",
+   "video": "PAR-031",
+   "title": "Fees and minimum spend (booking offers)",
+   "start": 58.7,
+   "time": "0:58",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "What this page is",
+   "language": "hi",
+   "video": "PAR-031",
+   "title": "Fees और minimum spend (booking offers)",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Why: clear terms first",
+   "language": "hi",
+   "video": "PAR-031",
+   "title": "Fees और minimum spend (booking offers)",
+   "start": 16.9,
+   "time": "0:16",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Who: approved venues",
+   "language": "hi",
+   "video": "PAR-031",
+   "title": "Fees और minimum spend (booking offers)",
+   "start": 23.4,
+   "time": "0:23",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Booking offers card",
+   "language": "hi",
+   "video": "PAR-031",
+   "title": "Fees और minimum spend (booking offers)",
+   "start": 26.2,
+   "time": "0:26",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Fees card and GST",
+   "language": "hi",
+   "video": "PAR-031",
+   "title": "Fees और minimum spend (booking offers)",
+   "start": 48,
+   "time": "0:48",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "MCP: venues_update_venue_settings, venues_update_venue_pricing",
+   "language": "hi",
+   "video": "PAR-031",
+   "title": "Fees और minimum spend (booking offers)",
+   "start": 61.6,
+   "time": "1:01",
    "playlist": "C",
    "playlist_name": "Venue Studio: register and set up"
   }

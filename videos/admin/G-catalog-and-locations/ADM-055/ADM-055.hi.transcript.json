@@ -1,0 +1,63 @@
+{
+  "id": "ADM-055",
+  "lang": "hi",
+  "duration": 103,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.53,
+      "text": "Launch Settings तय करती हैं कि शहर app में live है या नहीं, और जब तक live नहीं है तब तक उसका waitlist page क्या दिखाए।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.19,
+      "end": 23.57,
+      "text": "क्यों? शहर के live होने वाले दिन से पहले waitlist page, WhatsApp group और launch videos तैयार होने चाहिए।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.22,
+      "end": 26.74,
+      "text": "City leads इसे इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.4,
+      "end": 46,
+      "text": "Launched switch शहर को live करता है। जब तक वह off है, शहर location picker में Coming soon badge के साथ दिखता है, और उसकी waitlist खुलती है। Launch target वह number है जो waitlist पर दिखता है, और city WhatsApp group link किसी के नाम जोड़ने के बाद दिखता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 46.66,
+      "end": 60.63,
+      "text": "शहर launch page media को अपने media से override कर सकता है। कोई field खाली छोड़ें तो global media इस्तेमाल होता है। हम यहाँ cancel करते हैं, और global Launch page media खोलते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 61.29,
+      "end": 75.27,
+      "text": "Launch page media global set है: ऊपर की live count, Host section, Venue Partner section और Club Admin section के लिए एक video और एक backup image। Video न चल पाए तो backup image दिखती है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 75.93,
+      "end": 96.73,
+      "text": "MCP से करें। असिस्टेंट से कहिए कि किसी शहर को not launched रखे और उसका launch target तय करे। वह शहर खोजता है, फिर reason के साथ platform update location चलाता है। Global launch media Branding का हिस्सा है, platform branding और platform update branding के साथ।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 98.4,
+      "end": 100.5,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

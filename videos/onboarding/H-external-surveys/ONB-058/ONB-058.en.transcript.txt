@@ -1,0 +1,21 @@
+Question types (1): text and choice
+ONB-058 · EN
+
+[0:05] What it is
+The first group of question types is Short answer, Paragraph, Single choice, Multiple choice, Dropdown, Picture choice and Yes or No.
+
+[0:15] Why it exists
+Choosing the right type makes answers easy to analyse.
+
+[0:20] What it is used for
+Survey authors.
+
+[0:22] What you can do
+Short answer and Paragraph take free text. Single choice, Multiple choice and Dropdown take a list of options that you add one by one. Picture choice shows pictures instead of words. Here I click Single choice to add one to the canvas.
+Yes or No is a simple two way question. Every question card has a Required switch, and the question can be moved, duplicated or removed. Nothing is saved until you press Save draft.
+
+[0:55] Do it with MCP
+The assistant adds the question by sending the survey back through onboarding update external survey, with a saved reason. The same type rules as the builder apply, so a missing option list comes back as a field error.
+
+[1:12] Outro
+Thanks for watching.

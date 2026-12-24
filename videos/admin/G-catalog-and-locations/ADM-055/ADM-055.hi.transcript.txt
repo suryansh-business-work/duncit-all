@@ -1,0 +1,22 @@
+Launch settings और launch media
+ADM-055 · HI
+
+[0:05] यह क्या है
+Launch Settings तय करती हैं कि शहर app में live है या नहीं, और जब तक live नहीं है तब तक उसका waitlist page क्या दिखाए।
+
+[0:14] यह क्यों है
+क्यों? शहर के live होने वाले दिन से पहले waitlist page, WhatsApp group और launch videos तैयार होने चाहिए।
+
+[0:23] कौन इस्तेमाल करता है
+City leads इसे इस्तेमाल करते हैं।
+
+[0:27] आप क्या कर सकते हैं
+Launched switch शहर को live करता है। जब तक वह off है, शहर location picker में Coming soon badge के साथ दिखता है, और उसकी waitlist खुलती है। Launch target वह number है जो waitlist पर दिखता है, और city WhatsApp group link किसी के नाम जोड़ने के बाद दिखता है।
+शहर launch page media को अपने media से override कर सकता है। कोई field खाली छोड़ें तो global media इस्तेमाल होता है। हम यहाँ cancel करते हैं, और global Launch page media खोलते हैं।
+Launch page media global set है: ऊपर की live count, Host section, Venue Partner section और Club Admin section के लिए एक video और एक backup image। Video न चल पाए तो backup image दिखती है।
+
+[1:15] MCP से कैसे करें
+MCP से करें। असिस्टेंट से कहिए कि किसी शहर को not launched रखे और उसका launch target तय करे। वह शहर खोजता है, फिर reason के साथ platform update location चलाता है। Global launch media Branding का हिस्सा है, platform branding और platform update branding के साथ।
+
+[1:38] समापन
+देखने के लिए धन्यवाद।

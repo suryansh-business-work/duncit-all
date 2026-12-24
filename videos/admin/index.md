@@ -1,6 +1,6 @@
 # ADMIN portal: master video index
 
-54 of 74 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+56 of 74 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
@@ -10,7 +10,7 @@
 | D | Users (list, create, 17 user tabs) | 23 | 23 |
 | E | Roles and access | 5 | 5 |
 | F | Partners and studio apps | 2 | 2 |
-| G | Catalog and locations | 7 | 9 |
+| G | Catalog and locations | 9 | 9 |
 | H | Engagement and membership | 0 | 5 |
 | I | System, branding and settings | 0 | 13 |
 
@@ -72,6 +72,8 @@
 | ADM-052 | G | Home vibe settings: the All icon and headings | Home vibe settings: All आइकन और हेडिंग | 1:29 | 1:34 |
 | ADM-053 | G | Locations: add and edit a city | Locations: शहर जोड़ें और एडिट करें | 1:24 | 1:29 |
 | ADM-054 | G | Localities and Fill with AI | Localities और Fill with AI | 1:14 | 1:19 |
+| ADM-055 | G | Launch settings and launch media | Launch settings और launch media | 1:37 | 1:43 |
+| ADM-056 | G | Subscribe for location: notify a launched city | Subscribe for location: लॉन्च हुए शहर को notify करें | 1:29 | 1:36 |
 
 ## What is covered where (all playlists)
 
@@ -419,3 +421,17 @@
 | Add and remove a row | ADM-054 | 0:21 |
 | Fill with AI | ADM-054 | 0:33 |
 | MCP: ai_ai_fill_location_areas, platform_update_location | ADM-054 | 0:50 |
+| Launch settings | ADM-055 | 0:05 |
+| Why: set up before launch day | ADM-055 | 0:13 |
+| Who uses it | ADM-055 | 0:22 |
+| Switch, target and group link | ADM-055 | 0:24 |
+| Per city override | ADM-055 | 0:44 |
+| Launch page media | ADM-055 | 0:57 |
+| MCP: platform_locations_table, platform_update_location, platform_branding, platform_update_branding | ADM-055 | 1:12 |
+| Waiting for a city | ADM-056 | 0:05 |
+| Why: waitlist into first day members | ADM-056 | 0:13 |
+| Who uses it | ADM-056 | 0:19 |
+| Subscribers, notified and pending | ADM-056 | 0:22 |
+| One city subscribers | ADM-056 | 0:32 |
+| Send launch message | ADM-056 | 0:43 |
+| MCP: platform_location_subscription_cities, platform_location_subscriptions_table, platform_send_location_launch_message | ADM-056 | 1:00 |

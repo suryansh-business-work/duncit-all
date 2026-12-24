@@ -1,0 +1,17 @@
+प्रश्न प्रकार (1): टेक्स्ट और चॉइस
+
+सवालों के पहले समूह में Short answer, Paragraph, Single choice, Multiple choice, Dropdown, Picture choice और Yes या No हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:20 किस काम आता है
+0:22 आप क्या कर सकते हैं
+0:58 MCP से कैसे करें
+1:14 समापन
+
+MCP tools: onboarding_update_external_survey (बदलाव)
+सैंपल प्रॉम्प्ट: "Add a single-choice question 'Which city do you host in' with 4 options to survey SURVEY-DEMO-1."
+
+#Duncit #Onboarding #externalsurveys #questiontypes #choice #text

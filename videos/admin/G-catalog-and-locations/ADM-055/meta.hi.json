@@ -1,0 +1,180 @@
+{
+  "id": "ADM-055",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "कैटलॉग और लोकेशन"
+  },
+  "order": 8,
+  "language": "hi",
+  "summary": "जो किसी शहर को waitlist से live बनाता है। आप city dialog की Launch Settings और global Launch page media dialog देखेंगे, हर section के video और backup image के साथ (दोनों बिना सेव किए बंद)।",
+  "covers": [
+    {
+      "topic": "Launch settings",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: set up before launch day",
+      "start": 15.2,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 24.2,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "Switch, target and group link",
+      "start": 27.4,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "Per city override",
+      "start": 46.7,
+      "time": "0:46",
+      "seg": "s05"
+    },
+    {
+      "topic": "Launch page media",
+      "start": 61.3,
+      "time": "1:01",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: platform_locations_table, platform_update_location, platform_branding, platform_update_branding",
+      "start": 75.9,
+      "time": "1:15",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 103,
+  "title": "Launch settings और launch media",
+  "description": "जो किसी शहर को waitlist से live बनाता है। आप city dialog की Launch Settings और global Launch page media dialog देखेंगे, हर section के video और backup image के साथ (दोनों बिना सेव किए बंद)।",
+  "labels": [
+    "Admin",
+    "locations",
+    "launch",
+    "waitlist",
+    "media"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.88,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 23.92,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 27.1,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 75.63,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 98.1,
+      "time": "1:38",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "platform_locations_table",
+      "mode": "R"
+    },
+    {
+      "name": "platform_update_location",
+      "mode": "W"
+    },
+    {
+      "name": "platform_branding",
+      "mode": "R"
+    },
+    {
+      "name": "platform_update_branding",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Mark Kanpur as not launched and set its launch target to 500.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-055.hi.1080p.mp4",
+    "ADM-055.hi.720p.mp4",
+    "ADM-055.hi.480p.mp4",
+    "ADM-055.hi.360p.mp4",
+    "ADM-055.hi.srt",
+    "ADM-055.hi.vtt",
+    "ADM-055.hi.transcript.txt",
+    "ADM-055.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-055.hi.1080p.mp4",
+      "bytes": 13779485
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-055.hi.720p.mp4",
+      "bytes": 6504603
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-055.hi.480p.mp4",
+      "bytes": 3656545
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-055.hi.360p.mp4",
+      "bytes": 2362327
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T06:22:48.247Z",
+  "playlist_dir": "G-catalog-and-locations",
+  "needs_decision": "Both dialogs are opened and cancelled. The launch media saves into the live Branding, and the launch switch changes what members in that city see, so neither is saved on production."
+}

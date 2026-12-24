@@ -1,0 +1,21 @@
+Fees and minimum spend (booking offers)
+PAR-031 · EN
+
+[0:05] What it is
+Fees and Minimum Spend sets what a host must bring and pay to book your venue. It has two cards, saved separately.
+
+[0:14] Why it exists
+Why? Clear terms before a pod avoid arguments after it.
+
+[0:20] Who uses it
+Owners of approved venues.
+
+[0:23] What you can do
+Booking offers: minimum guests, and how many hours you take to respond. Business you expect per booking lets you add amounts by model. Then minimum spend per booking, a switch for free venue booking, and Auto-accept offers that meet your minimums. Save booking offers keeps this card.
+The Fees card holds a refundable deposit, a cleaning fee and a pet fee, and the switch Charge GST on my price. Its own Save keeps it. We do not save anything here.
+
+[0:58] Do it with MCP
+Ask: set the minimum guests to 10. The assistant uses venues update venue settings or venues update venue pricing, both writes that need a reason.
+
+[1:11] Outro
+Thanks for watching.

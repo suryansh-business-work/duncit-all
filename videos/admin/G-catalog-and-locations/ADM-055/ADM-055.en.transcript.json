@@ -1,0 +1,63 @@
+{
+  "id": "ADM-055",
+  "lang": "en",
+  "duration": 97.98,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.93,
+      "text": "Launch Settings decide whether a city is live in the app, and what its waitlist page shows while it is not."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.58,
+      "end": 21.69,
+      "text": "Why? The waitlist page, the WhatsApp group and the launch videos need to be set before the day a city goes live."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.35,
+      "end": 24.12,
+      "text": "City leads use it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 24.77,
+      "end": 43.51,
+      "text": "The launched switch makes a city live. While it is off, the city still shows in the location picker with a Coming soon badge, and opens its waitlist. The launch target is the number shown on the waitlist, and the city WhatsApp group link appears after someone adds their name."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 44.17,
+      "end": 56.64,
+      "text": "A city can override the launch page media with its own. Leave a field empty and the global media is used. We cancel here, and open the global Launch page media."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 57.3,
+      "end": 71.93,
+      "text": "Launch page media is the global set: a video and a backup image for the top live count, the Host section, the Venue Partner section and the Club Admin section. The backup image shows when the video cannot play."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 72.59,
+      "end": 91.7,
+      "text": "Do it with MCP. Ask the assistant to mark a city as not launched and set its launch target. It finds the city, then runs platform update location with a reason. The global launch media is part of Branding, with platform branding and platform update branding."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 93.38,
+      "end": 94.96,
+      "text": "Thanks for watching."
+    }
+  ]
+}

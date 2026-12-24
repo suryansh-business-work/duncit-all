@@ -1,6 +1,6 @@
 {
  "portal": "admin",
- "recorded": 54,
+ "recorded": 56,
  "planned": 74,
  "playlists": [
   {
@@ -42,7 +42,7 @@
   {
    "letter": "G",
    "name": "Catalog and locations",
-   "recorded": 7,
+   "recorded": 9,
    "planned": 9
   },
   {
@@ -11459,6 +11459,456 @@
       "start": 53.7,
       "time": "0:53",
       "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-055",
+   "playlist": "G",
+   "order": 8,
+   "path": "G-catalog-and-locations/ADM-055",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Launch settings and launch media",
+    "hi": "Launch settings और launch media"
+   },
+   "duration_seconds": {
+    "en": 97.97,
+    "hi": 103
+   },
+   "summary": {
+    "en": "What turns a city from waitlist to live. You see the Launch Settings in the city dialog and the global Launch page media dialog, with its video and backup image for each section (both closed without saving).",
+    "hi": "जो किसी शहर को waitlist से live बनाता है। आप city dialog की Launch Settings और global Launch page media dialog देखेंगे, हर section के video और backup image के साथ (दोनों बिना सेव किए बंद)।"
+   },
+   "tags": [
+    "Admin",
+    "locations",
+    "launch",
+    "waitlist",
+    "media"
+   ],
+   "mcp_tools": [
+    {
+     "name": "platform_locations_table",
+     "mode": "R"
+    },
+    {
+     "name": "platform_update_location",
+     "mode": "W"
+    },
+    {
+     "name": "platform_branding",
+     "mode": "R"
+    },
+    {
+     "name": "platform_update_branding",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.28,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.05,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 24.47,
+      "time": "0:24",
+      "title": "What you can do"
+     },
+     {
+      "start": 72.29,
+      "time": "1:12",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 93.08,
+      "time": "1:33",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.88,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.92,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 27.1,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.63,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 98.1,
+      "time": "1:38",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Launch settings",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: set up before launch day",
+      "start": 13.6,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 22.4,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Switch, target and group link",
+      "start": 24.8,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "Per city override",
+      "start": 44.2,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "Launch page media",
+      "start": 57.3,
+      "time": "0:57",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: platform_locations_table, platform_update_location, platform_branding, platform_update_branding",
+      "start": 72.6,
+      "time": "1:12",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Launch settings",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: set up before launch day",
+      "start": 15.2,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 24.2,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Switch, target and group link",
+      "start": 27.4,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Per city override",
+      "start": 46.7,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "Launch page media",
+      "start": 61.3,
+      "time": "1:01",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: platform_locations_table, platform_update_location, platform_branding, platform_update_branding",
+      "start": 75.9,
+      "time": "1:15",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-056",
+   "playlist": "G",
+   "order": 9,
+   "path": "G-catalog-and-locations/ADM-056",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Subscribe for location: notify a launched city",
+    "hi": "Subscribe for location: लॉन्च हुए शहर को notify करें"
+   },
+   "duration_seconds": {
+    "en": 89.17,
+    "hi": 96.37
+   },
+   "summary": {
+    "en": "The people waiting for a city, and the button that tells them it launched. You see the cities table with its counts, the subscribers of one city, and the Send launch message button (pointed at, never pressed).",
+    "hi": "वे लोग जो किसी शहर का इंतज़ार कर रहे हैं, और वह button जो उन्हें बताता है कि शहर launch हो गया। आप counts वाली cities table, एक शहर के subscribers, और Send launch message button देखेंगे (दिखाया जाता है, दबाया कभी नहीं)।"
+   },
+   "tags": [
+    "Admin",
+    "locations",
+    "subscriptions",
+    "launch",
+    "whatsapp"
+   ],
+   "mcp_tools": [
+    {
+     "name": "platform_location_subscription_cities",
+     "mode": "R"
+    },
+    {
+     "name": "platform_location_subscriptions_table",
+     "mode": "R"
+    },
+    {
+     "name": "platform_send_location_launch_message",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.39,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 19.34,
+      "time": "0:19",
+      "title": "Who uses it"
+     },
+     {
+      "start": 22.64,
+      "time": "0:22",
+      "title": "What you can do"
+     },
+     {
+      "start": 60.3,
+      "time": "1:00",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 84.27,
+      "time": "1:24",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.27,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 20.44,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 24.36,
+      "time": "0:24",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 65.58,
+      "time": "1:05",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 91.47,
+      "time": "1:31",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Waiting for a city",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: waitlist into first day members",
+      "start": 13.7,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 19.6,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "Subscribers, notified and pending",
+      "start": 22.9,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "One city subscribers",
+      "start": 32.9,
+      "time": "0:32",
+      "seg": "s05"
+     },
+     {
+      "topic": "Send launch message",
+      "start": 43.8,
+      "time": "0:43",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: platform_location_subscription_cities, platform_location_subscriptions_table, platform_send_location_launch_message",
+      "start": 60.6,
+      "time": "1:00",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Waiting for a city",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: waitlist into first day members",
+      "start": 14.6,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20.7,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Subscribers, notified and pending",
+      "start": 24.7,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "One city subscribers",
+      "start": 35,
+      "time": "0:35",
+      "seg": "s05"
+     },
+     {
+      "topic": "Send launch message",
+      "start": 47.3,
+      "time": "0:47",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: platform_location_subscription_cities, platform_location_subscriptions_table, platform_send_location_launch_message",
+      "start": 65.9,
+      "time": "1:05",
+      "seg": "s07"
      }
     ]
    },

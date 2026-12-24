@@ -1,0 +1,22 @@
+Locations: शहर जोड़ें और एडिट करें
+ADM-053 · HI
+
+[0:05] यह क्या है
+Locations उन शहरों की list है जिन्हें Duncit जानता है, उनके state, localities और launch status के साथ।
+
+[0:13] यह क्यों है
+क्यों? शहर तय करते हैं कि pods, partners और launches कहाँ होंगे।
+
+[0:20] कौन इस्तेमाल करता है
+City और operations teams इसे इस्तेमाल करती हैं।
+
+[0:24] आप क्या कर सकते हैं
+हर row में शहर की image, शहर और state, कुछ localities pin codes के साथ, Active है या नहीं, और Launched है या नहीं दिखता है। जो शहर launch नहीं हुआ, उसके लिए app feed की जगह waitlist दिखाता है।
+New Location एक dialog खोलता है। Lists से पहले country, फिर state, फिर city चुनिए। Active switch शहर को दिखाता या छिपाता है। हम इसे खोलकर cancel करते हैं।
+Edit उसी dialog को मौजूदा शहर के लिए खोलता है। Delete confirm पूछता है। हम Edit खोलकर cancel करते हैं।
+
+[1:06] MCP से कैसे करें
+MCP से करें। पूछिए कि कौन-से शहर अभी launch नहीं हुए। असिस्टेंट platform locations table पढ़ता है। Create और update location के लिए reason चाहिए। Delete location के लिए आपकी हाँ भी चाहिए।
+
+[1:24] समापन
+देखने के लिए धन्यवाद।

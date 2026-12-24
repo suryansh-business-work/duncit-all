@@ -1,0 +1,56 @@
+{
+  "id": "PAR-030",
+  "lang": "hi",
+  "duration": 62.31,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 10.46,
+      "text": "Leaves and Holidays उन तारीखों की list है जब आपका venue बंद रहता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 11.11,
+      "end": 18.7,
+      "text": "क्यों? बंद दिन कभी book नहीं हो सकता, इसलिए कोई host बंद दरवाज़े पर pod plan नहीं करता।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.35,
+      "end": 23.46,
+      "text": "त्योहार, मरम्मत या छुट्टी की planning करने वाले owners।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 24.12,
+      "end": 34.43,
+      "text": "Picker में तारीख चुनिए और Add date दबाइए। यह नीचे list में जुड़ जाती है। Plan बदले तो हर saved date के पास remove button है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 35.08,
+      "end": 45.66,
+      "text": "Save leaves & holidays list रखता है। इसके लिए venue की details पहले save होनी चाहिए। बंद दिन Calendar पर भी अपने रंग में दिखते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 46.32,
+      "end": 56.04,
+      "text": "पूछिए: 26 January को holiday mark करो। Assistant venues update venue settings चलाता है, एक write जिसे reason चाहिए।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 57.71,
+      "end": 59.81,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

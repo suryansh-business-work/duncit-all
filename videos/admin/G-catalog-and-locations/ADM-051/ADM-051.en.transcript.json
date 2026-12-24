@@ -1,0 +1,63 @@
+{
+  "id": "ADM-051",
+  "lang": "en",
+  "duration": 89.65,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.17,
+      "text": "A sub-category has one more section in its dialog: Hosting. It holds the hosting rules for pods of this kind."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.91,
+      "end": 22.58,
+      "text": "Why? It sets how many people a pod needs, and how many co-hosts it can have."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.24,
+      "end": 25.77,
+      "text": "Catalog and pod teams use it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.42,
+      "end": 41.11,
+      "text": "Min number of pax is the fewest people the activity needs, from zero to fifty. A doubles game needs four. A host sizing a pod here cannot go below it. Zero means no minimum."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41.77,
+      "end": 47.75,
+      "text": "Allow Co-Hosts turns co-hosting on, and then you set the maximum, from one to five."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 48.4,
+      "end": 66.74,
+      "text": "Challenge Tools sets the universal tools, the default presets and the default challenge template for this activity. Its editor belongs to the Challenges console. Collapsed sections show a count when something needs fixing. We close the dialog here."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 67.4,
+      "end": 83.38,
+      "text": "Do it with MCP. Ask the assistant to allow up to two co-hosts on a sub-category. It reads pods categories, then runs pods update category with a reason. The Challenge Tools editor lives in the Challenges connector."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 85.05,
+      "end": 86.63,
+      "text": "Thanks for watching."
+    }
+  ]
+}

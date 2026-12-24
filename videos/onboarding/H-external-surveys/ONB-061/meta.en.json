@@ -1,0 +1,164 @@
+{
+  "id": "ONB-061",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "External surveys"
+  },
+  "order": 6,
+  "language": "en",
+  "summary": "The builder toolbar has a link back to External surveys, Preview, Save draft, and Save and publish.",
+  "covers": [
+    {
+      "topic": "The toolbar actions",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: save and publish are separate",
+      "start": 13.6,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 19.6,
+      "time": "0:19",
+      "seg": "s03"
+    },
+    {
+      "topic": "Save draft",
+      "start": 21.8,
+      "time": "0:21",
+      "seg": "s04"
+    },
+    {
+      "topic": "Save and publish",
+      "start": 34,
+      "time": "0:33",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: onboarding_update_external_survey, onboarding_set_external_survey_status",
+      "start": 46.4,
+      "time": "0:46",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 68.37,
+  "title": "Save draft and publish",
+  "description": "The builder toolbar has a link back to External surveys, Preview, Save draft, and Save and publish.",
+  "labels": [
+    "Onboarding",
+    "external surveys",
+    "save draft",
+    "publish"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.31,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 19.31,
+      "time": "0:19",
+      "title": "What it is used for"
+    },
+    {
+      "start": 21.49,
+      "time": "0:21",
+      "title": "What you can do"
+    },
+    {
+      "start": 46.07,
+      "time": "0:46",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 63.45,
+      "time": "1:03",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_update_external_survey",
+      "mode": "W"
+    },
+    {
+      "name": "onboarding_set_external_survey_status",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Publish survey SURVEY-DEMO-1 now.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-061.en.1080p.mp4",
+    "ONB-061.en.720p.mp4",
+    "ONB-061.en.480p.mp4",
+    "ONB-061.en.360p.mp4",
+    "ONB-061.en.srt",
+    "ONB-061.en.vtt",
+    "ONB-061.en.transcript.txt",
+    "ONB-061.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-061.en.1080p.mp4",
+      "bytes": 8773561
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-061.en.720p.mp4",
+      "bytes": 4156017
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-061.en.480p.mp4",
+      "bytes": 2326755
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-061.en.360p.mp4",
+      "bytes": 1504153
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T05:51:50.578Z",
+  "playlist_dir": "H-external-surveys",
+  "needs_decision": "Save draft and Save and publish were only hovered: publishing makes a survey public on duncit.com."
+}

@@ -1042,6 +1042,214 @@
      "360p"
     ]
    }
+  },
+  {
+   "id": "ONB-014",
+   "playlist": "C",
+   "order": 6,
+   "path": "C-host-onboarding/ONB-014",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Reviewing a host (2): payout, history, photo and police verification",
+    "hi": "होस्ट रिव्यू (2): पेआउट, हिस्ट्री, फोटो और पुलिस वेरिफिकेशन"
+   },
+   "duration_seconds": {
+    "en": 80.33,
+    "hi": 80.43
+   },
+   "summary": {
+    "en": "The second half of the Review dialog holds the payout details, the bank check, the review history, the passport photo and the police verification.",
+    "hi": "Review dialog के दूसरे हिस्से में payout details, bank check, review history, passport photo और police verification हैं।"
+   },
+   "tags": [
+    "Onboarding",
+    "hosts",
+    "review",
+    "payout",
+    "bank check",
+    "police verification"
+   ],
+   "mcp_tools": [
+    {
+     "name": "hosts_host",
+     "mode": "R"
+    },
+    {
+     "name": "finance_record_bank_check",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.46,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.45,
+      "time": "0:23",
+      "title": "What it is used for"
+     },
+     {
+      "start": 28.37,
+      "time": "0:28",
+      "title": "What you can do"
+     },
+     {
+      "start": 54.52,
+      "time": "0:54",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 75.42,
+      "time": "1:15",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.8,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.81,
+      "time": "0:23",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 29.23,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 54.52,
+      "time": "0:54",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 75.54,
+      "time": "1:15",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Open the lower half of Review",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: money goes to verified accounts",
+      "start": 17.8,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.8,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Payout block and bank check",
+      "start": 28.7,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "History, photo and police verification",
+      "start": 43.5,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_host, finance_record_bank_check",
+      "start": 54.8,
+      "time": "0:54",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Open the lower half of Review",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: money goes to verified accounts",
+      "start": 18.1,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 24.1,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Payout block and bank check",
+      "start": 29.5,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "History, photo and police verification",
+      "start": 43.6,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_host, finance_record_bank_check",
+      "start": 54.8,
+      "time": "0:54",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
   }
  ],
  "topics": [
@@ -1642,6 +1850,126 @@
    "title": "होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान",
    "start": 60.6,
    "time": "1:00",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Open the lower half of Review",
+   "language": "en",
+   "video": "ONB-014",
+   "title": "Reviewing a host (2): payout, history, photo and police verification",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Why: money goes to verified accounts",
+   "language": "en",
+   "video": "ONB-014",
+   "title": "Reviewing a host (2): payout, history, photo and police verification",
+   "start": 17.8,
+   "time": "0:17",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-014",
+   "title": "Reviewing a host (2): payout, history, photo and police verification",
+   "start": 23.8,
+   "time": "0:23",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Payout block and bank check",
+   "language": "en",
+   "video": "ONB-014",
+   "title": "Reviewing a host (2): payout, history, photo and police verification",
+   "start": 28.7,
+   "time": "0:28",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "History, photo and police verification",
+   "language": "en",
+   "video": "ONB-014",
+   "title": "Reviewing a host (2): payout, history, photo and police verification",
+   "start": 43.5,
+   "time": "0:43",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "MCP: hosts_host, finance_record_bank_check",
+   "language": "en",
+   "video": "ONB-014",
+   "title": "Reviewing a host (2): payout, history, photo and police verification",
+   "start": 54.8,
+   "time": "0:54",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Open the lower half of Review",
+   "language": "hi",
+   "video": "ONB-014",
+   "title": "होस्ट रिव्यू (2): पेआउट, हिस्ट्री, फोटो और पुलिस वेरिफिकेशन",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Why: money goes to verified accounts",
+   "language": "hi",
+   "video": "ONB-014",
+   "title": "होस्ट रिव्यू (2): पेआउट, हिस्ट्री, फोटो और पुलिस वेरिफिकेशन",
+   "start": 18.1,
+   "time": "0:18",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-014",
+   "title": "होस्ट रिव्यू (2): पेआउट, हिस्ट्री, फोटो और पुलिस वेरिफिकेशन",
+   "start": 24.1,
+   "time": "0:24",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Payout block and bank check",
+   "language": "hi",
+   "video": "ONB-014",
+   "title": "होस्ट रिव्यू (2): पेआउट, हिस्ट्री, फोटो और पुलिस वेरिफिकेशन",
+   "start": 29.5,
+   "time": "0:29",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "History, photo and police verification",
+   "language": "hi",
+   "video": "ONB-014",
+   "title": "होस्ट रिव्यू (2): पेआउट, हिस्ट्री, फोटो और पुलिस वेरिफिकेशन",
+   "start": 43.6,
+   "time": "0:43",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "MCP: hosts_host, finance_record_bank_check",
+   "language": "hi",
+   "video": "ONB-014",
+   "title": "होस्ट रिव्यू (2): पेआउट, हिस्ट्री, फोटो और पुलिस वेरिफिकेशन",
+   "start": 54.8,
+   "time": "0:54",
    "playlist": "C",
    "playlist_name": "Host onboarding"
   }

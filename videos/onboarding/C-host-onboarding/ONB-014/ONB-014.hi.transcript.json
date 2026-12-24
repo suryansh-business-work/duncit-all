@@ -1,0 +1,56 @@
+{
+  "id": "ONB-014",
+  "lang": "hi",
+  "duration": 80.44,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.2,
+      "text": "Review dialog के दूसरे हिस्से में payout details, bank check, review history, passport photo और police verification हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.1,
+      "end": 23.44,
+      "text": "पैसा सिर्फ़ verified account में और सही कागज़ात वाले host को जाना चाहिए।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.11,
+      "end": 28.87,
+      "text": "Onboarding managers और Finance staff जो payout की तैयारी जाँचते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.53,
+      "end": 42.98,
+      "text": "Payout block में account holder, account number, IFSC, UPI id और bank check का नतीजा दिखता है। Bank check एक रुपये का test transfer है, और मैं उसे यहाँ शुरू नहीं करता।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.62,
+      "end": 54.16,
+      "text": "Review history में हर पिछला फ़ैसला और note लिखा होता है। और नीचे, passport photo और police verification document क्लिक करने पर viewer में खुलते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 54.82,
+      "end": 74.17,
+      "text": "पूछिए कि host का bank check pass हुआ या नहीं और police verification upload है या नहीं। असिस्टेंट host को hosts host से और check को finance record bank check से पढ़ता है। दोनों सिर्फ़ पढ़ते हैं। नया bank check पैसे भेजता है, इसलिए इस demo में नहीं है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 75.84,
+      "end": 77.94,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
  "portal": "marketing",
- "recorded": 75,
+ "recorded": 76,
  "planned": 143,
  "playlists": [
   {
@@ -36,7 +36,7 @@
   {
    "letter": "F",
    "name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive",
-   "recorded": 19,
+   "recorded": 20,
    "planned": 22
   },
   {
@@ -16232,6 +16232,233 @@
       "topic": "MCP: marketing_create_media_folder",
       "start": 71.8,
       "time": "1:11",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-076",
+   "playlist": "F",
+   "order": 20,
+   "path": "F-create-reel-studio-video-generation-banners-media-library-google-drive/MKT-076",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Google Drive: browse, search and share",
+    "hi": "Google Drive: browse, search और share"
+   },
+   "duration_seconds": {
+    "en": 91.87,
+    "hi": 97
+   },
+   "summary": {
+    "en": "Create › Google Drive › Browse: the account Drive is read as, Look in (My Drive or a shared drive), search, filter by kind (video, picture, sound, PDF, document, folder), and the files table with download, share and import into the Media Library.",
+    "hi": "Create › Google Drive › Browse: Drive किस account से पढ़ा जाता है, Look in (My Drive या shared drive), search, kind से filter (video, picture, sound, PDF, document, folder), और download, share और Media Library में import के साथ files table।"
+   },
+   "tags": [
+    "Marketing",
+    "google drive",
+    "browse",
+    "search",
+    "share"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_google_drive_search",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_google_shared_drives",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_share_google_drive_file",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_import_google_drive_files_to_media_library",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.27,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.73,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.34,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 67.38,
+      "time": "1:07",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 83.17,
+      "time": "1:23",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.76,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.23,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.23,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.75,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 72.27,
+      "time": "1:12",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 88.58,
+      "time": "1:28",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Google Drive is here",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: footage already lives there",
+      "start": 14.6,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: managers and editors",
+      "start": 22,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Read as the service account",
+      "start": 26.6,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Look in, search and kinds",
+      "start": 39.2,
+      "time": "0:39",
+      "seg": "s05"
+     },
+     {
+      "topic": "The files table",
+      "start": 52.5,
+      "time": "0:52",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_google_drive_search",
+      "start": 67.7,
+      "time": "1:07",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "यहाँ Google Drive क्या है",
+      "start": 6.1,
+      "time": "0:06",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: footage पहले से वहाँ है",
+      "start": 16.5,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: managers और editors",
+      "start": 24.5,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Service account से पढ़ा जाता है",
+      "start": 30,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Look in, search और kinds",
+      "start": 43.6,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "Files table",
+      "start": 57,
+      "time": "0:57",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_google_drive_search",
+      "start": 72.6,
+      "time": "1:12",
       "seg": "s07"
      }
     ]

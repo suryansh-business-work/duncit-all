@@ -1,0 +1,21 @@
+Localities and Fill with AI
+ADM-054 · EN
+
+[0:05] What it is
+Inside the location dialog is the Localities and Areas editor: the neighbourhoods of a city, each with a pin code.
+
+[0:13] Why it exists
+Why? Pods and partners are matched by locality.
+
+[0:19] Who uses it
+City teams use it.
+
+[0:21] What you can do
+Add Area adds a row: type a locality name and its pin code. The remove icon on a row takes it out again. The list is saved together with the city.
+Fill with AI suggests localities for the city. It makes an AI call and fills the list, so check the result before you save. Nothing is saved until you press Save. We only point at it, and we cancel.
+
+[0:50] Do it with MCP
+Do it with MCP. Ask the assistant to suggest localities for a city and show them before saving. It calls ai ai fill location areas, which only suggests. Nothing is saved until platform update location runs, with a reason.
+
+[1:10] Outro
+Thanks for watching.

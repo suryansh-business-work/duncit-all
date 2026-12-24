@@ -1,0 +1,17 @@
+Category डायलॉग: होस्टिंग रूल्स और challenge tools
+
+Sub-category के hosting rules। आप group size और co-hosts section, minimum people setting, co-hosts switch और Challenge Tools section देखेंगे (बिना सेव किए बंद)।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:22 कौन इस्तेमाल करता है
+0:26 आप क्या कर सकते हैं
+1:10 MCP से कैसे करें
+1:29 समापन
+
+MCP tools: pods_categories (सिर्फ़ पढ़ना), pods_update_category (बदलाव)
+सैंपल प्रॉम्प्ट: "Allow up to 2 co-hosts on the subcategory 'Pottery'."
+
+#Duncit #Admin #categories #hosting #cohosts #challengetools

@@ -1,0 +1,158 @@
+{
+  "id": "CRM-071",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "Analytics and reports"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "Read the funnel chart and the stage table, plus the MCP funnel tool.",
+  "covers": [
+    {
+      "topic": "Lead type tabs and filters",
+      "start": 21,
+      "time": "0:20",
+      "seg": "s04"
+    },
+    {
+      "topic": "Reading a funnel band",
+      "start": 32.2,
+      "time": "0:32",
+      "seg": "s05"
+    },
+    {
+      "topic": "Marketing and Sales halves",
+      "start": 45.7,
+      "time": "0:45",
+      "seg": "s06"
+    },
+    {
+      "topic": "Stage by stage table",
+      "start": 55.2,
+      "time": "0:55",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: the funnel tool",
+      "start": 70,
+      "time": "1:09",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 92.17,
+  "title": "CRM Leads Funnel: chart and stage table",
+  "description": "The CRM Leads Funnel shows how many leads reach each stage, where they wait too long and where they are lost. Pick a lead type, filter by date, source, city or owner, read the funnel chart band by band, and check the Stage by stage table.",
+  "labels": [
+    "CRM",
+    "Leads Funnel",
+    "stages",
+    "conversion",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.78,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 17.54,
+      "time": "0:17",
+      "title": "Who uses it"
+    },
+    {
+      "start": 20.65,
+      "time": "0:20",
+      "title": "What you can do"
+    },
+    {
+      "start": 69.65,
+      "time": "1:09",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 84.97,
+      "time": "1:24",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_lead_funnel",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show the funnel for venue leads.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-071.en.1080p.mp4",
+    "CRM-071.en.720p.mp4",
+    "CRM-071.en.480p.mp4",
+    "CRM-071.en.360p.mp4",
+    "CRM-071.en.srt",
+    "CRM-071.en.vtt",
+    "CRM-071.en.transcript.txt",
+    "CRM-071.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-071.en.1080p.mp4",
+      "bytes": 16467869
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-071.en.720p.mp4",
+      "bytes": 7278739
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-071.en.480p.mp4",
+      "bytes": 3956208
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-071.en.360p.mp4",
+      "bytes": 2501576
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only: only tabs, scrolling and the table search are used. Numbers are the live production numbers on the day of recording. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T05:42:33.069Z",
+  "playlist_dir": "H-analytics-and-reports"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "PAR-030",
+  "lang": "en",
+  "duration": 59.72,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 9.79,
+      "text": "Leaves and Holidays is the list of dates your venue is closed."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 10.44,
+      "end": 17.06,
+      "text": "Why? A closed day can never be booked, so no host plans a pod at a locked door."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 17.71,
+      "end": 21.32,
+      "text": "Owners planning festivals, repairs or a break."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 21.97,
+      "end": 31.4,
+      "text": "Choose a date in the picker and press Add date. It joins the list below. Each saved date has a remove button if plans change."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 32.06,
+      "end": 43.13,
+      "text": "Save leaves and holidays keeps the list. The page needs the venue's details saved first. Closed days also show on the Calendar in their own colour."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 43.77,
+      "end": 53.44,
+      "text": "Ask: mark 26 January as a holiday. The assistant uses venues update venue settings, a write that needs a reason."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 55.12,
+      "end": 56.69,
+      "text": "Thanks for watching."
+    }
+  ]
+}

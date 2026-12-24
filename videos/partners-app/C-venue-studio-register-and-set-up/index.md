@@ -1,6 +1,6 @@
 # PARTNERS-APP playlist C: Venue Studio: register and set up
 
-8 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+9 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
@@ -12,6 +12,7 @@
 | PAR-027 | Register a venue 4: review, submit, resubmit | Venue register 4: review, submit, resubmit | 1:15 | 1:18 | The Review and Submit section, Submit for review, the status chip and the under-review, approved and rejected-with-notes states, and fixing and resubmitting. |
 | PAR-028 | Type, capacity and opening hours | Type, capacity और opening hours | 1:17 | 1:20 | The Type, Capacity and Hours page: venue type, capacity entries for each space, opening and closing time, and weekly off days. |
 | PAR-029 | Amenities and security | Amenities और security | 1:17 | 1:16 | The Amenities and Security page: search, the Amenities, Facilities and Venue Security chips, adding your own, and Save. |
+| PAR-030 | Leaves and holidays | Leaves और holidays | 0:59 | 1:02 | The Leaves and Holidays page: pick a date, Add date, remove one, and save the list of days your venue is closed and never bookable. |
 
 ## What is covered where
 
@@ -67,6 +68,12 @@
 | Amenities, Facilities and Venue Security | PAR-029 | 0:26 |
 | Search, add your own, save | PAR-029 | 0:47 |
 | MCP: venues_update_venue_setup | PAR-029 | 1:01 |
+| What this page is | PAR-030 | 0:05 |
+| Why: no booking on a closed day | PAR-030 | 0:10 |
+| Who: owners planning breaks | PAR-030 | 0:17 |
+| Pick and add a date | PAR-030 | 0:21 |
+| Save, and see them on the Calendar | PAR-030 | 0:32 |
+| MCP: venues_update_venue_settings | PAR-030 | 0:43 |
 
 ## Videos
 
@@ -359,4 +366,40 @@ Shown where (EN):
 - 0:26 Amenities, Facilities and Venue Security
 - 0:47 Search, add your own, save
 - 1:01 MCP: venues_update_venue_setup
+
+### PAR-030: Leaves and holidays
+
+Hindi title: Leaves और holidays
+
+Length: EN 0:59, HI 1:02. Tags: Partners App, Venue Studio, holidays, leaves.
+
+The Leaves and Holidays page: pick a date, Add date, remove one, and save the list of days your venue is closed and never bookable.
+
+MCP tools: venues_update_venue_settings (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:10 Why it exists
+- 0:17 Who uses it
+- 0:21 What you can do
+- 0:43 Do it with MCP
+- 0:54 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:10 यह क्यों है
+- 0:19 कौन इस्तेमाल करता है
+- 0:23 आप क्या कर सकते हैं
+- 0:46 MCP से कैसे करें
+- 0:57 समापन
+
+Shown where (EN):
+- 0:05 What this page is
+- 0:10 Why: no booking on a closed day
+- 0:17 Who: owners planning breaks
+- 0:21 Pick and add a date
+- 0:32 Save, and see them on the Calendar
+- 0:43 MCP: venues_update_venue_settings
 

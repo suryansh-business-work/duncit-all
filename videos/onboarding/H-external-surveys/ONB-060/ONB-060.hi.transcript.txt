@@ -1,0 +1,21 @@
+बिल्डर कैनवास: पैलेट, रीऑर्डर और प्रीव्यू
+ONB-060 · HI
+
+[0:05] यह क्या है
+Builder में बीच में सवालों का canvas है, दाईं तरफ़ सवाल के types का palette, और एक Preview dialog।
+
+[0:13] यह क्यों है
+Authors को सवाल सजाने होते हैं और ठीक वही देखना होता है जो applicant देखेगा।
+
+[0:20] किस काम आता है
+Survey बनाने वाले।
+
+[0:22] आप क्या कर सकते हैं
+Palette से type को canvas पर खींचिए, या बस क्लिक करके उसे अंत में जोड़िए। हर सवाल के card पर drag handle है, और move up, move down, duplicate और remove buttons हैं।
+Preview एक dialog खोलता है जो survey को वैसा दिखाता है जैसा applicant देखेगा, ताकि publish से पहले क्रम और शब्द जाँच सकें।
+
+[0:46] MCP से कैसे करें
+असिस्टेंट सवालों का क्रम onboarding update external survey से बदलता है, सेव होने वाले reason के साथ। Drag करना, duplicate करना और preview dialog सिर्फ़ screen पर हैं।
+
+[1:00] समापन
+देखने के लिए धन्यवाद।

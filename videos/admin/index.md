@@ -1,6 +1,6 @@
 # ADMIN portal: master video index
 
-50 of 74 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+54 of 74 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
@@ -10,7 +10,7 @@
 | D | Users (list, create, 17 user tabs) | 23 | 23 |
 | E | Roles and access | 5 | 5 |
 | F | Partners and studio apps | 2 | 2 |
-| G | Catalog and locations | 3 | 9 |
+| G | Catalog and locations | 7 | 9 |
 | H | Engagement and membership | 0 | 5 |
 | I | System, branding and settings | 0 | 13 |
 
@@ -68,6 +68,10 @@
 | ADM-048 | G | Categories: the three-column tree | Categories: तीन-कॉलम ट्री | 1:19 | 1:25 |
 | ADM-049 | G | Category dialog: general, icons and layout | Category डायलॉग: जनरल, आइकन और लेआउट | 1:21 | 1:26 |
 | ADM-050 | G | Category dialog: media, gift card art and gallery | Category डायलॉग: मीडिया, गिफ़्ट कार्ड आर्ट और गैलरी | 1:08 | 1:11 |
+| ADM-051 | G | Category dialog: hosting rules and challenge tools | Category डायलॉग: होस्टिंग रूल्स और challenge tools | 1:29 | 1:34 |
+| ADM-052 | G | Home vibe settings: the All icon and headings | Home vibe settings: All आइकन और हेडिंग | 1:29 | 1:34 |
+| ADM-053 | G | Locations: add and edit a city | Locations: शहर जोड़ें और एडिट करें | 1:24 | 1:29 |
+| ADM-054 | G | Localities and Fill with AI | Localities और Fill with AI | 1:14 | 1:19 |
 
 ## What is covered where (all playlists)
 
@@ -388,3 +392,30 @@
 | Gift card front and back | ADM-050 | 0:22 |
 | Gallery links | ADM-050 | 0:33 |
 | MCP: pods_categories, pods_update_category | ADM-050 | 0:48 |
+| The Hosting section | ADM-051 | 0:05 |
+| Why: people and co-hosts | ADM-051 | 0:15 |
+| Who uses it | ADM-051 | 0:23 |
+| Minimum people | ADM-051 | 0:26 |
+| Co-hosts | ADM-051 | 0:41 |
+| Challenge Tools | ADM-051 | 0:48 |
+| MCP: pods_categories, pods_update_category | ADM-051 | 1:07 |
+| Home vibe settings | ADM-052 | 0:05 |
+| Why: the first thing on Home | ADM-052 | 0:13 |
+| Who uses it | ADM-052 | 0:19 |
+| The All tab icon | ADM-052 | 0:22 |
+| Show all categories | ADM-052 | 0:41 |
+| Heading and sub-heading | ADM-052 | 0:53 |
+| MCP: platform_branding, platform_update_branding | ADM-052 | 1:08 |
+| The cities list | ADM-053 | 0:05 |
+| Why: where things happen | ADM-053 | 0:13 |
+| Who uses it | ADM-053 | 0:19 |
+| Cities and launch status | ADM-053 | 0:22 |
+| New Location dialog | ADM-053 | 0:38 |
+| Edit a city | ADM-053 | 0:52 |
+| MCP: platform_locations_table, platform_create_location, platform_update_location, platform_delete_location | ADM-053 | 1:03 |
+| The localities editor | ADM-054 | 0:05 |
+| Why: matching by locality | ADM-054 | 0:14 |
+| Who uses it | ADM-054 | 0:19 |
+| Add and remove a row | ADM-054 | 0:21 |
+| Fill with AI | ADM-054 | 0:33 |
+| MCP: ai_ai_fill_location_areas, platform_update_location | ADM-054 | 0:50 |

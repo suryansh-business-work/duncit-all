@@ -1,0 +1,70 @@
+{
+  "id": "CRM-072",
+  "lang": "en",
+  "duration": 99.95,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 11.14,
+      "text": "The totals row and the two cards under the chart tell you how the whole funnel is doing."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 11.8,
+      "end": 14,
+      "text": "You know where to act first."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 14.66,
+      "end": 17.55,
+      "text": "Sales managers, in the weekly review."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 18.2,
+      "end": 31.11,
+      "text": "Leads, Open, Won and Lost count the leads in this view. Win rate is won out of every lead that closed, won or lost. Lead to win is won out of every lead in the funnel."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 31.76,
+      "end": 46.12,
+      "text": "Expected wins counts every open lead at its stage's win chance. Days to win runs from the day a lead was added to the day it was won. Stale leads are open leads waiting longer than their stage allows."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 46.78,
+      "end": 58.51,
+      "text": "The Bottleneck chip marks the stage that holds leads back the most. The yellow banner warns when some leads have a status that is no longer a stage, so the chart cannot draw them."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 59.17,
+      "end": 74.38,
+      "text": "Under the chart, Lost leads counts lost leads per lost stage, the reason they were closed. Here all of them sit under one stage, Lost. By lead type shows leads, won and lead to win for each type."
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 75.04,
+      "end": 92.39,
+      "text": "With MCP, ask which stage is the bottleneck and why leads are lost. crm_crm_lead_funnel returns the bottleneck, the lost counts and the totals. When there is nothing to divide, it says not enough data. It only reads."
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 94.06,
+      "end": 99.05,
+      "text": "Next, AI insights on the funnel. Thanks for watching."
+    }
+  ]
+}

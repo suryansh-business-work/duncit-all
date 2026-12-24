@@ -1,12 +1,12 @@
 # PARTNERS-APP portal: master video index
 
-29 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+30 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
 | A | Portal tour and MCP track | 9 | - |
 | B | Shared: account, wallet, gigs and help | 12 | - |
-| C | Venue Studio: register and set up | 8 | - |
+| C | Venue Studio: register and set up | 9 | - |
 
 ## All videos
 
@@ -41,6 +41,7 @@
 | PAR-027 | C | Register a venue 4: review, submit, resubmit | Venue register 4: review, submit, resubmit | 1:15 | 1:18 |
 | PAR-028 | C | Type, capacity and opening hours | Type, capacity और opening hours | 1:17 | 1:20 |
 | PAR-029 | C | Amenities and security | Amenities और security | 1:17 | 1:16 |
+| PAR-030 | C | Leaves and holidays | Leaves और holidays | 0:59 | 1:02 |
 
 ## What is covered where (all playlists)
 
@@ -231,3 +232,9 @@
 | Amenities, Facilities and Venue Security | PAR-029 | 0:26 |
 | Search, add your own, save | PAR-029 | 0:47 |
 | MCP: venues_update_venue_setup | PAR-029 | 1:01 |
+| What this page is | PAR-030 | 0:05 |
+| Why: no booking on a closed day | PAR-030 | 0:10 |
+| Who: owners planning breaks | PAR-030 | 0:17 |
+| Pick and add a date | PAR-030 | 0:21 |
+| Save, and see them on the Calendar | PAR-030 | 0:32 |
+| MCP: venues_update_venue_settings | PAR-030 | 0:43 |

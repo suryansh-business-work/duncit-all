@@ -1,0 +1,21 @@
+Localities और Fill with AI
+ADM-054 · HI
+
+[0:05] यह क्या है
+Location dialog के अंदर Localities and Areas editor है: शहर के neighbourhoods, हर एक pin code के साथ।
+
+[0:13] यह क्यों है
+क्यों? Pods और partners locality के हिसाब से मिलाए जाते हैं।
+
+[0:19] कौन इस्तेमाल करता है
+City teams इसे इस्तेमाल करती हैं।
+
+[0:22] आप क्या कर सकते हैं
+Add Area एक row जोड़ता है: locality का नाम और उसका pin code लिखिए। Row का remove icon उसे फिर हटा देता है। List शहर के साथ ही सेव होती है।
+Fill with AI शहर के लिए localities सुझाता है। यह AI call करता है और list भर देता है, इसलिए सेव करने से पहले नतीजा जाँचिए। Save दबाने तक कुछ सेव नहीं होता। हम बस माउस रखते हैं, और cancel करते हैं।
+
+[0:53] MCP से कैसे करें
+MCP से करें। असिस्टेंट से कहिए कि किसी शहर की localities सुझाए और सेव करने से पहले दिखाए। वह ai ai fill location areas चलाता है, जो सिर्फ़ सुझाव देता है। जब तक reason के साथ platform update location न चले, कुछ सेव नहीं होता।
+
+[1:15] समापन
+देखने के लिए धन्यवाद।

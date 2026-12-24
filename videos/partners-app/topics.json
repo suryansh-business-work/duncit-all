@@ -3700,6 +3700,126 @@
    "time": "1:00",
    "playlist": "C",
    "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "What this page is",
+   "language": "en",
+   "video": "PAR-030",
+   "title": "Leaves and holidays",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Why: no booking on a closed day",
+   "language": "en",
+   "video": "PAR-030",
+   "title": "Leaves and holidays",
+   "start": 10.4,
+   "time": "0:10",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Who: owners planning breaks",
+   "language": "en",
+   "video": "PAR-030",
+   "title": "Leaves and holidays",
+   "start": 17.7,
+   "time": "0:17",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Pick and add a date",
+   "language": "en",
+   "video": "PAR-030",
+   "title": "Leaves and holidays",
+   "start": 22,
+   "time": "0:21",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Save, and see them on the Calendar",
+   "language": "en",
+   "video": "PAR-030",
+   "title": "Leaves and holidays",
+   "start": 32.1,
+   "time": "0:32",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "MCP: venues_update_venue_settings",
+   "language": "en",
+   "video": "PAR-030",
+   "title": "Leaves and holidays",
+   "start": 43.8,
+   "time": "0:43",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "What this page is",
+   "language": "hi",
+   "video": "PAR-030",
+   "title": "Leaves और holidays",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Why: no booking on a closed day",
+   "language": "hi",
+   "video": "PAR-030",
+   "title": "Leaves और holidays",
+   "start": 11.1,
+   "time": "0:11",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Who: owners planning breaks",
+   "language": "hi",
+   "video": "PAR-030",
+   "title": "Leaves और holidays",
+   "start": 19.4,
+   "time": "0:19",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Pick and add a date",
+   "language": "hi",
+   "video": "PAR-030",
+   "title": "Leaves और holidays",
+   "start": 24.1,
+   "time": "0:24",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Save, and see them on the Calendar",
+   "language": "hi",
+   "video": "PAR-030",
+   "title": "Leaves और holidays",
+   "start": 35.1,
+   "time": "0:35",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "MCP: venues_update_venue_settings",
+   "language": "hi",
+   "video": "PAR-030",
+   "title": "Leaves और holidays",
+   "start": 46.3,
+   "time": "0:46",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
   }
  ]
 }

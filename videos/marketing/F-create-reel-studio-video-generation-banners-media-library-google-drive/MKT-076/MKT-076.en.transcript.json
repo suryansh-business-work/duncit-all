@@ -1,0 +1,63 @@
+{
+  "id": "MKT-076",
+  "lang": "en",
+  "duration": 91.86,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.91,
+      "text": "Google Drive brings your Drive into the portal: browse, search and share the files your reels and Media Library are made from."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.57,
+      "end": 21.37,
+      "text": "Why? Raw footage already lives on Drive, so there is no download and upload again."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.03,
+      "end": 25.98,
+      "text": "Managers and editors read it; sharing is for managers."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.64,
+      "end": 38.59,
+      "text": "The note on top says which account Drive is read as. Here it is the service account, which sees only what is shared with it; connect a Google account to reach a whole Drive."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 39.24,
+      "end": 50.13,
+      "text": "Look in picks My Drive or a shared drive. Search by name, and filter by kind: video, picture, sound, PDF, document or folder."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 52.49,
+      "end": 67.02,
+      "text": "The table lists name, kind, size and owner. Each file can be downloaded, shared with someone, or imported into the Media Library. Nothing is shared with this account yet, so the table is empty."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 67.68,
+      "end": 81.79,
+      "text": "With MCP, ask: find the Diwali videos in our Drive. marketing_google_drive_search reads it. Sharing a file asks you to confirm, and import puts files into the Media Library."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 83.47,
+      "end": 90.96,
+      "text": "Next, Google Drive accounts: connect, default, service account. Thanks for watching."
+    }
+  ]
+}

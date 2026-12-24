@@ -1,12 +1,16 @@
 # ADMIN playlist G: Catalog and locations
 
-3 of 9 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+7 of 9 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
 | ADM-048 | Categories: the three-column tree | Categories: तीन-कॉलम ट्री | 1:19 | 1:25 | The Super category, Category and Sub-category tree that every pod, host and filter uses. You see the three columns, drill into a category, and the edit and delete icons (pointed at, never pressed). |
 | ADM-049 | Category dialog: general, icons and layout | Category डायलॉग: जनरल, आइकन और लेआउट | 1:21 | 1:26 | The first two sections of a category: the basics and how the category looks in the apps. You see the Edit Category dialog, the icon choices, the colour contrast check and the icon layout (closed without saving). |
 | ADM-050 | Category dialog: media, gift card art and gallery | Category डायलॉग: मीडिया, गिफ़्ट कार्ड आर्ट और गैलरी | 1:08 | 1:11 | The pictures that belong to a category. You see the gift card front and back images and the gallery box with one link per line (an example is typed, then the dialog is cancelled). |
+| ADM-051 | Category dialog: hosting rules and challenge tools | Category डायलॉग: होस्टिंग रूल्स और challenge tools | 1:29 | 1:34 | The hosting rules of a sub-category. You see the group size and co-hosts section, the minimum people setting, the co-hosts switch, and the Challenge Tools section (closed without saving). |
+| ADM-052 | Home vibe settings: the All icon and headings | Home vibe settings: All आइकन और हेडिंग | 1:29 | 1:34 | The settings for the vibe tabs on the Home screen. You see the All tab icon in light and dark mode, the colour contrast, the icon layout, the Show all categories switch, and the heading and sub-heading boxes. |
+| ADM-053 | Locations: add and edit a city | Locations: शहर जोड़ें और एडिट करें | 1:24 | 1:29 | The list of cities Duncit knows. You see the table with its launch status, the New Location dialog with the Country, State and City pickers, and the Edit dialog (both closed without saving). |
+| ADM-054 | Localities and Fill with AI | Localities और Fill with AI | 1:14 | 1:19 | The neighbourhoods and pin codes of a city. You see the localities editor in the New Location dialog, the Add Area row, and the Fill with AI button (pointed at, never pressed). |
 
 ## What is covered where
 
@@ -31,6 +35,33 @@
 | Gift card front and back | ADM-050 | 0:22 |
 | Gallery links | ADM-050 | 0:33 |
 | MCP: pods_categories, pods_update_category | ADM-050 | 0:48 |
+| The Hosting section | ADM-051 | 0:05 |
+| Why: people and co-hosts | ADM-051 | 0:15 |
+| Who uses it | ADM-051 | 0:23 |
+| Minimum people | ADM-051 | 0:26 |
+| Co-hosts | ADM-051 | 0:41 |
+| Challenge Tools | ADM-051 | 0:48 |
+| MCP: pods_categories, pods_update_category | ADM-051 | 1:07 |
+| Home vibe settings | ADM-052 | 0:05 |
+| Why: the first thing on Home | ADM-052 | 0:13 |
+| Who uses it | ADM-052 | 0:19 |
+| The All tab icon | ADM-052 | 0:22 |
+| Show all categories | ADM-052 | 0:41 |
+| Heading and sub-heading | ADM-052 | 0:53 |
+| MCP: platform_branding, platform_update_branding | ADM-052 | 1:08 |
+| The cities list | ADM-053 | 0:05 |
+| Why: where things happen | ADM-053 | 0:13 |
+| Who uses it | ADM-053 | 0:19 |
+| Cities and launch status | ADM-053 | 0:22 |
+| New Location dialog | ADM-053 | 0:38 |
+| Edit a city | ADM-053 | 0:52 |
+| MCP: platform_locations_table, platform_create_location, platform_update_location, platform_delete_location | ADM-053 | 1:03 |
+| The localities editor | ADM-054 | 0:05 |
+| Why: matching by locality | ADM-054 | 0:14 |
+| Who uses it | ADM-054 | 0:19 |
+| Add and remove a row | ADM-054 | 0:21 |
+| Fill with AI | ADM-054 | 0:33 |
+| MCP: ai_ai_fill_location_areas, platform_update_location | ADM-054 | 0:50 |
 
 ## Videos
 
@@ -142,4 +173,151 @@ Shown where (EN):
 - 0:22 Gift card front and back
 - 0:33 Gallery links
 - 0:48 MCP: pods_categories, pods_update_category
+
+### ADM-051: Category dialog: hosting rules and challenge tools
+
+Hindi title: Category डायलॉग: होस्टिंग रूल्स और challenge tools
+
+Length: EN 1:29, HI 1:34. Tags: Admin, categories, hosting, co-hosts, challenge tools.
+
+The hosting rules of a sub-category. You see the group size and co-hosts section, the minimum people setting, the co-hosts switch, and the Challenge Tools section (closed without saving).
+
+MCP tools: pods_categories (R), pods_update_category (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:15 Why it exists
+- 0:22 Who uses it
+- 0:26 What you can do
+- 1:07 Do it with MCP
+- 1:24 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:14 यह क्यों है
+- 0:22 कौन इस्तेमाल करता है
+- 0:26 आप क्या कर सकते हैं
+- 1:10 MCP से कैसे करें
+- 1:29 समापन
+
+Shown where (EN):
+- 0:05 The Hosting section
+- 0:15 Why: people and co-hosts
+- 0:23 Who uses it
+- 0:26 Minimum people
+- 0:41 Co-hosts
+- 0:48 Challenge Tools
+- 1:07 MCP: pods_categories, pods_update_category
+
+### ADM-052: Home vibe settings: the All icon and headings
+
+Hindi title: Home vibe settings: All आइकन और हेडिंग
+
+Length: EN 1:29, HI 1:34. Tags: Admin, categories, home, vibe, branding.
+
+The settings for the vibe tabs on the Home screen. You see the All tab icon in light and dark mode, the colour contrast, the icon layout, the Show all categories switch, and the heading and sub-heading boxes.
+
+MCP tools: platform_branding (R), platform_update_branding (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:13 Why it exists
+- 0:18 Who uses it
+- 0:22 What you can do
+- 1:07 Do it with MCP
+- 1:24 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:12 यह क्यों है
+- 0:18 कौन इस्तेमाल करता है
+- 0:22 आप क्या कर सकते हैं
+- 1:11 MCP से कैसे करें
+- 1:29 समापन
+
+Shown where (EN):
+- 0:05 Home vibe settings
+- 0:13 Why: the first thing on Home
+- 0:19 Who uses it
+- 0:22 The All tab icon
+- 0:41 Show all categories
+- 0:53 Heading and sub-heading
+- 1:08 MCP: platform_branding, platform_update_branding
+
+### ADM-053: Locations: add and edit a city
+
+Hindi title: Locations: शहर जोड़ें और एडिट करें
+
+Length: EN 1:24, HI 1:29. Tags: Admin, locations, cities, catalog.
+
+The list of cities Duncit knows. You see the table with its launch status, the New Location dialog with the Country, State and City pickers, and the Edit dialog (both closed without saving).
+
+MCP tools: platform_locations_table (R), platform_create_location (W), platform_update_location (W), platform_delete_location (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:13 Why it exists
+- 0:19 Who uses it
+- 0:22 What you can do
+- 1:02 Do it with MCP
+- 1:19 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:13 यह क्यों है
+- 0:20 कौन इस्तेमाल करता है
+- 0:24 आप क्या कर सकते हैं
+- 1:06 MCP से कैसे करें
+- 1:24 समापन
+
+Shown where (EN):
+- 0:05 The cities list
+- 0:13 Why: where things happen
+- 0:19 Who uses it
+- 0:22 Cities and launch status
+- 0:38 New Location dialog
+- 0:52 Edit a city
+- 1:03 MCP: platform_locations_table, platform_create_location, platform_update_location, platform_delete_location
+
+### ADM-054: Localities and Fill with AI
+
+Hindi title: Localities और Fill with AI
+
+Length: EN 1:14, HI 1:19. Tags: Admin, locations, localities, ai.
+
+The neighbourhoods and pin codes of a city. You see the localities editor in the New Location dialog, the Add Area row, and the Fill with AI button (pointed at, never pressed).
+
+MCP tools: ai_ai_fill_location_areas (W), platform_update_location (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:13 Why it exists
+- 0:19 Who uses it
+- 0:21 What you can do
+- 0:50 Do it with MCP
+- 1:10 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:13 यह क्यों है
+- 0:19 कौन इस्तेमाल करता है
+- 0:22 आप क्या कर सकते हैं
+- 0:53 MCP से कैसे करें
+- 1:15 समापन
+
+Shown where (EN):
+- 0:05 The localities editor
+- 0:14 Why: matching by locality
+- 0:19 Who uses it
+- 0:21 Add and remove a row
+- 0:33 Fill with AI
+- 0:50 MCP: ai_ai_fill_location_areas, platform_update_location
 

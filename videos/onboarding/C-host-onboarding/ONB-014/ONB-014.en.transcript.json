@@ -1,0 +1,56 @@
+{
+  "id": "ONB-014",
+  "lang": "en",
+  "duration": 80.32,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.19,
+      "text": "The second half of the Review dialog holds the payout details, the bank check, the review history, the passport photo and the police verification."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.76,
+      "end": 23.1,
+      "text": "Money should only go to a verified account, and to a host with the right paperwork."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.75,
+      "end": 28,
+      "text": "Onboarding managers and Finance staff who check payout readiness."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.67,
+      "end": 42.81,
+      "text": "The payout block shows the account holder, the account number, the IFSC, the UPI id and the result of the bank check. The bank check is the one rupee test transfer, and I do not start it here."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.46,
+      "end": 54.17,
+      "text": "Review history lists every earlier decision and note. Further down, the passport photo and the police verification document open in a viewer when clicked."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 54.82,
+      "end": 74.05,
+      "text": "Ask whether a host's bank check has passed and whether police verification is uploaded. The assistant reads the host with hosts host and the check with finance record bank check. Both only read. Starting a new bank check sends money, so it is kept out of this demo."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 75.72,
+      "end": 77.29,
+      "text": "Thanks for watching."
+    }
+  ]
+}

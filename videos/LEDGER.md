@@ -51,6 +51,13 @@ Updated by the video pipeline after every video. Columns: ID, English, Hindi, re
 | ADM-045 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Read only: no switch is pressed, because a switch changes the header of a console for everyone who uses it..  |
 | ADM-046 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Read only, with real partner names and numbers on screen as the owner allowed. The Joined column is empty for every partner (ADM-B08)..  |
 | ADM-047 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Read only. Manage builds in Tech is only pointed at, because it opens another console. All five apps show Live on Google Play and Not live yet on the App Store at recording time..  |
+| ADM-048 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Read only: New, Edit and Delete are pointed at, never pressed, because every pod, host and filter uses these categories. The page subtitle says Human / Pet while the two super categories are named For You and For Your Pet (ADM-B09)..  |
+| ADM-049 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: The Edit Category dialog is opened on the real Creative category and cancelled without any change..  |
+| ADM-050 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: The dialog is opened on the real Creative category. An example link is typed in the gallery box and the dialog is cancelled, so nothing is saved..  |
+| ADM-051 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: The dialog is opened on the real Art sub-category and cancelled without any change. The Challenge Tools editor belongs to the Challenges console and is only described..  |
+| ADM-052 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Read only: the Save buttons are pointed at and never pressed, because these settings change what every member sees on Home..  |
+| ADM-053 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Read only: New Location and Edit Location are opened and cancelled. Nothing is created, changed or deleted, because pods, partners and launches depend on these cities..  |
+| ADM-054 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Fill with AI is only pointed at, never pressed, because it makes an AI call and can replace a list. The dialog is cancelled, so no locality is saved..  |
 | CRM-001 | done | done | 4/4 of 4 | auto-checks pass; frames reviewed, no PII |  |
 | CRM-002 | done | done | 4/4 of 4 | auto-checks pass; frames reviewed, email masked, no PII | no language switch in header (S-018) |
 | CRM-003 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
@@ -117,6 +124,8 @@ Updated by the video pipeline after every video. Columns: ID, English, Hindi, re
 | CRM-068 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
 | CRM-069 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
 | CRM-070 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
+| CRM-071 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
+| CRM-072 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
 | CRM-096 | done | done | 4/4 of 4 | EN 2:01, HI 2:12; EN+HI frames reviewed: Check one email card, typed demo address, history table with status badges, search, Filter Status pop-over, MCP overlay, outro | Nothing verified: demo address only typed and Verify only hovered (a check reaches a real mail server); history only searched and filtered |
 | CRM-097 | done | done | 4/4 of 4 | EN 1:47, HI 1:48; EN+HI frames reviewed: Choose CSV file, history table and toolbar tooltips, Source and Checked on filters, MCP overlay with live Risky/Unknown counts, outro | No file was chosen and no bulk check started: Choose CSV file only hovered; the table was only filtered and its filters closed |
 | CRM-098 | done | done | 4/4 of 4 | auto-checks pass; EN+HI frames reviewed | needs_decision: Move 1 lead only hovered, never pressed, so no lead was moved; ticks and typed reason are on screen only. Real production leads shown. |
@@ -279,6 +288,7 @@ Updated by the video pipeline after every video. Columns: ID, English, Hindi, re
 | MKT-073 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Each take (EN and HI) makes one banner named "Demo banner for the tutorial video" for the first upcoming pod, so two demo banners stay in Banners. Neither was downloaded, posted to social or deleted. |
 | MKT-074 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Adding, editing, moving or deleting a file writes to the shared library, so the video opens the Add a file form and closes it without saving. Record on a test file if a live upload is wanted. |
 | MKT-075 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Each take (EN and HI) makes one empty library folder, "Demo folder for the tutorial video", so two demo folders stay in the Media Library. Renaming, moving files and deleting were not done. |
+| MKT-076 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Drive is read as a service account that has nothing shared with it, so Browse is empty: search, kinds and Look in are shown, but download, share and import into the Media Library are explained, not done (share reaches a person, import writes). Share a test folder with the service account to record them. |
 | ONB-001 | done | done | 4/4 of 4 | auto-checks pass; frames reviewed (access-denied alert visible with zoom, MCP chapter is the no-tool card by design) |  |
 | ONB-002 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: The Claude and ChatGPT screens (add connector, sign-in consent) are outside Duncit and are described in the narration; the Duncit MCP portal guide and Connect page are shown as they are, nothing is connected or revoked..  |
 | ONB-003 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: No Onboarding write was run, no host was rejected: the rule that a destructive tool refuses without a confirmation is described and shown in the Tools list, not triggered on a real applicant..  |
@@ -292,6 +302,13 @@ Updated by the video pipeline after every video. Columns: ID, English, Hindi, re
 | ONB-011 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Approve, Reject and Delete were opened as dialogs and cancelled: each one changes a real host or tells them, so no live request was decided..  |
 | ONB-012 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
 | ONB-013 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
+| ONB-014 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: The Rs 1 bank check button was shown but never pressed: it sends real money to the host account..  |
+| ONB-059 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Questions were only added on the screen and the page was left without saving: no survey was created..  |
+| ONB-060 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Questions were only added on the screen and the page was left without saving: no survey was created..  |
+| ONB-061 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Save draft and Save and publish were only hovered: publishing makes a survey public on duncit.com..  |
+| ONB-062 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Duplicate was opened as a dialog and cancelled, so no extra survey was created..  |
+| ONB-063 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
+| ONB-064 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Delete was only shown as a dialog and cancelled: deleting a response removes a real answer..  |
 | ONB-065 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
 | ONB-066 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Close, Reopen, Back to draft and Delete were shown as menu items and dialogs and cancelled: they change what real visitors can answer..  |
 | ONB-067 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
@@ -349,6 +366,9 @@ Updated by the video pipeline after every video. Columns: ID, English, Hindi, re
 | PAR-025 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: The section is shown on an unsaved new form; no document is uploaded and nothing is saved on production..  |
 | PAR-026 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Shown on an unsaved new form; no owner or bank detail is typed or saved on production..  |
 | PAR-027 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Submit is not pressed on production; the review section is shown on a new form and statuses on the Your Venues table..  |
+| PAR-028 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
+| PAR-029 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
+| PAR-030 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
 | SUP-001 | done | done | 4/4 of 4 | auto-checks pass; EN and HI frames reviewed after re-record: staff email blurred on login help line, Profile page and sidebar | needs_decision: sign-in itself is not recorded (the click would open the security gate); the Support access-denied screen is shown with a second account that has no Support role. |
 | SUP-002 | done | done | 4/4 of 4 | auto-checks pass; EN frames reviewed, no PII, no foreign content |  |
 | SUP-003 | done | done | 4/4 of 4 | QA auto-checks pass; MCP portal Guide/Connect pages; needs_decision: Claude/ChatGPT consent screens not recorded |  |
@@ -393,11 +413,3 @@ Updated by the video pipeline after every video. Columns: ID, English, Hindi, re
 | SUP-042 | done | done | 4/4 of 4 | EN frames reviewed; email, phone, user id blurred; test reporter name TC Policies visible (QA test account); needs_decision: status not changed (write) |  |
 | SUP-043 | done | done | 4/4 of 4 | QA auto-checks pass; RP settings form read-only; needs_decision: no category/Slack change saved, no test sent |  |
 | SUP-044 | done | done | 4/4 of 4 | QA auto-checks pass; Slack alerts routing read-only; needs_decision: no channel changed, no test alert sent (real Slack post) |  |
-| ONB-064 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Delete was only shown as a dialog and cancelled: deleting a response removes a real answer..  |
-| PAR-028 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
-| ADM-048 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Read only: New, Edit and Delete are pointed at, never pressed, because every pod, host and filter uses these categories. The page subtitle says Human / Pet while the two super categories are named For You and For Your Pet (ADM-B09)..  |
-| ONB-063 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
-| ADM-049 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: The Edit Category dialog is opened on the real Creative category and cancelled without any change..  |
-| PAR-029 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
-| ONB-062 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Duplicate was opened as a dialog and cancelled, so no extra survey was created..  |
-| ADM-050 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: The dialog is opened on the real Creative category. An example link is typed in the gallery box and the dialog is cancelled, so nothing is saved..  |

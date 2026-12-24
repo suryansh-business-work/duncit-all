@@ -1,0 +1,56 @@
+{
+  "id": "ONB-060",
+  "lang": "hi",
+  "duration": 65.22,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 12.9,
+      "text": "Builder में बीच में सवालों का canvas है, दाईं तरफ़ सवाल के types का palette, और एक Preview dialog।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.56,
+      "end": 19.8,
+      "text": "Authors को सवाल सजाने होते हैं और ठीक वही देखना होता है जो applicant देखेगा।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.45,
+      "end": 22.12,
+      "text": "Survey बनाने वाले।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 22.77,
+      "end": 35.71,
+      "text": "Palette से type को canvas पर खींचिए, या बस क्लिक करके उसे अंत में जोड़िए। हर सवाल के card पर drag handle है, और move up, move down, duplicate और remove buttons हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 36.36,
+      "end": 45.93,
+      "text": "Preview एक dialog खोलता है जो survey को वैसा दिखाता है जैसा applicant देखेगा, ताकि publish से पहले क्रम और शब्द जाँच सकें।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 46.58,
+      "end": 58.97,
+      "text": "असिस्टेंट सवालों का क्रम onboarding update external survey से बदलता है, सेव होने वाले reason के साथ। Drag करना, duplicate करना और preview dialog सिर्फ़ screen पर हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 60.62,
+      "end": 62.72,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

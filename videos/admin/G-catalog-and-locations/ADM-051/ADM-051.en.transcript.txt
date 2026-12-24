@@ -1,0 +1,22 @@
+Category dialog: hosting rules and challenge tools
+ADM-051 · EN
+
+[0:05] What it is
+A sub-category has one more section in its dialog: Hosting. It holds the hosting rules for pods of this kind.
+
+[0:15] Why it exists
+Why? It sets how many people a pod needs, and how many co-hosts it can have.
+
+[0:22] Who uses it
+Catalog and pod teams use it.
+
+[0:26] What you can do
+Min number of pax is the fewest people the activity needs, from zero to fifty. A doubles game needs four. A host sizing a pod here cannot go below it. Zero means no minimum.
+Allow Co-Hosts turns co-hosting on, and then you set the maximum, from one to five.
+Challenge Tools sets the universal tools, the default presets and the default challenge template for this activity. Its editor belongs to the Challenges console. Collapsed sections show a count when something needs fixing. We close the dialog here.
+
+[1:07] Do it with MCP
+Do it with MCP. Ask the assistant to allow up to two co-hosts on a sub-category. It reads pods categories, then runs pods update category with a reason. The Challenge Tools editor lives in the Challenges connector.
+
+[1:24] Outro
+Thanks for watching.

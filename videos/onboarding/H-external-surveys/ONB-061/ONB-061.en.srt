@@ -1,0 +1,77 @@
+1
+00:00:05,850 --> 00:00:10,018
+The builder toolbar has a link back to
+External surveys, Preview,
+
+2
+00:00:10,038 --> 00:00:12,850
+Save draft, and Save and publish.
+
+3
+00:00:13,646 --> 00:00:17,976
+Publishing makes the survey public,
+so saving and publishing are separate
+
+4
+00:00:17,996 --> 00:00:18,896
+actions.
+
+5
+00:00:19,650 --> 00:00:21,025
+Survey authors.
+
+6
+00:00:21,829 --> 00:00:24,367
+Save draft keeps your work private.
+
+7
+00:00:25,042 --> 00:00:27,629
+Nothing is public and no one can answer.
+
+8
+00:00:28,279 --> 00:00:32,459
+I only hover over it here,
+because a new draft would be a real
+
+9
+00:00:32,479 --> 00:00:33,379
+survey.
+
+10
+00:00:33,997 --> 00:00:37,927
+Save and publish saves and makes the
+survey live in one step,
+
+11
+00:00:37,947 --> 00:00:40,722
+and the status in the list turns to
+Published.
+
+12
+00:00:41,384 --> 00:00:45,610
+I only hover over it, because a published
+survey is public.
+
+13
+00:00:46,412 --> 00:00:51,430
+The assistant saves with onboarding update
+external survey and changes the status
+
+14
+00:00:51,450 --> 00:00:54,512
+with onboarding set external survey
+status.
+
+15
+00:00:55,175 --> 00:00:58,979
+No confirmation is asked,
+but the survey becomes public,
+
+16
+00:00:59,000 --> 00:01:01,987
+so ask the assistant to check with you
+first.
+
+17
+00:01:03,795 --> 00:01:05,233
+Thanks for watching.

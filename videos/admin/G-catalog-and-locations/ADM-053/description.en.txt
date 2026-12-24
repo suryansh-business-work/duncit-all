@@ -1,0 +1,17 @@
+Locations: add and edit a city
+
+The list of cities Duncit knows. You see the table with its launch status, the New Location dialog with the Country, State and City pickers, and the Edit dialog (both closed without saving).
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:19 Who uses it
+0:22 What you can do
+1:02 Do it with MCP
+1:19 Outro
+
+MCP tools: platform_locations_table (read-only), platform_create_location (writes), platform_update_location (writes), platform_delete_location (writes)
+Sample prompt: "Show all cities that are not launched yet."
+
+#Duncit #Admin #locations #cities #catalog

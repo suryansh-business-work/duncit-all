@@ -1,0 +1,63 @@
+1
+00:00:05,843 --> 00:00:10,523
+The builder has a question canvas in the
+middle, a palette of question types on the
+
+2
+00:00:10,543 --> 00:00:12,718
+right, and a Preview dialog.
+
+3
+00:00:13,514 --> 00:00:18,402
+Authors need to arrange questions and see
+exactly what an applicant will see.
+
+4
+00:00:19,205 --> 00:00:20,580
+Survey authors.
+
+5
+00:00:21,378 --> 00:00:26,121
+Drag a type from the palette onto the
+canvas, or just click it to add it at the
+
+6
+00:00:26,141 --> 00:00:27,041
+end.
+
+7
+00:00:27,366 --> 00:00:31,796
+Each question card has a drag handle,
+and move up, move down,
+
+8
+00:00:31,816 --> 00:00:33,928
+duplicate and remove buttons.
+
+9
+00:00:34,731 --> 00:00:39,473
+Preview opens a dialog that shows the
+survey as an applicant will see it,
+
+10
+00:00:39,494 --> 00:00:43,031
+so you can check the order and the wording
+before you publish.
+
+11
+00:00:43,822 --> 00:00:48,415
+The assistant reorders questions through
+onboarding update external survey with a
+
+12
+00:00:48,435 --> 00:00:49,610
+saved reason.
+
+13
+00:00:50,272 --> 00:00:55,247
+Dragging, duplicating and the preview
+dialog exist only on the screen.
+
+14
+00:00:57,044 --> 00:00:58,482
+Thanks for watching.

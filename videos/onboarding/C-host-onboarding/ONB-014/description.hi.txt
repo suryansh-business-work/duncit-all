@@ -1,0 +1,17 @@
+होस्ट रिव्यू (2): पेआउट, हिस्ट्री, फोटो और पुलिस वेरिफिकेशन
+
+Review dialog के दूसरे हिस्से में payout details, bank check, review history, passport photo और police verification हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:23 किस काम आता है
+0:29 आप क्या कर सकते हैं
+0:54 MCP से कैसे करें
+1:15 समापन
+
+MCP tools: hosts_host (सिर्फ़ पढ़ना), finance_record_bank_check (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "For host HOST-DEMO-1, is the bank check passed and is police verification uploaded?"
+
+#Duncit #Onboarding #hosts #review #payout #bankcheck #policeverification

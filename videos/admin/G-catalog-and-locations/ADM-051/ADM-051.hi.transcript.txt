@@ -1,0 +1,22 @@
+Category डायलॉग: होस्टिंग रूल्स और challenge tools
+ADM-051 · HI
+
+[0:05] यह क्या है
+Sub-category के dialog में एक section और है: Hosting। इसमें इस तरह के pods के hosting rules हैं।
+
+[0:14] यह क्यों है
+क्यों? यह तय करता है कि pod को कितने लोग चाहिए, और उसके कितने co-hosts हो सकते हैं।
+
+[0:22] कौन इस्तेमाल करता है
+Catalog और pod teams इसे इस्तेमाल करती हैं।
+
+[0:26] आप क्या कर सकते हैं
+Min number of pax वह सबसे कम लोग हैं जो activity को चाहिए, शून्य से पचास तक। Doubles game को चार चाहिए। यहाँ pod का size तय करने वाला host इससे नीचे नहीं जा सकता। शून्य का मतलब कोई minimum नहीं।
+Allow Co-Hosts co-hosting चालू करता है, और फिर आप maximum तय करते हैं, एक से पाँच तक।
+Challenge Tools इस activity के लिए universal tools, default presets और default challenge template तय करता है। इसका editor Challenges console का है। जब कुछ ठीक करना हो तो collapsed sections एक count दिखाते हैं। हम यहाँ dialog बंद करते हैं।
+
+[1:10] MCP से कैसे करें
+MCP से करें। असिस्टेंट से कहिए कि किसी sub-category पर दो तक co-hosts की इजाज़त दे। वह pods categories पढ़ता है, फिर reason के साथ pods update category चलाता है। Challenge Tools का editor Challenges connector में है।
+
+[1:29] समापन
+देखने के लिए धन्यवाद।

@@ -1,0 +1,17 @@
+Locations: शहर जोड़ें और एडिट करें
+
+Duncit जिन शहरों को जानता है उनकी list। आप launch status वाली table, Country, State और City pickers वाला New Location dialog, और Edit dialog देखेंगे (दोनों बिना सेव किए बंद)।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:20 कौन इस्तेमाल करता है
+0:24 आप क्या कर सकते हैं
+1:06 MCP से कैसे करें
+1:24 समापन
+
+MCP tools: platform_locations_table (सिर्फ़ पढ़ना), platform_create_location (बदलाव), platform_update_location (बदलाव), platform_delete_location (बदलाव)
+सैंपल प्रॉम्प्ट: "Show all cities that are not launched yet."
+
+#Duncit #Admin #locations #cities #catalog

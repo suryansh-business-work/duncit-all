@@ -1,0 +1,21 @@
+Leaves and holidays
+PAR-030 · EN
+
+[0:05] What it is
+Leaves and Holidays is the list of dates your venue is closed.
+
+[0:10] Why it exists
+Why? A closed day can never be booked, so no host plans a pod at a locked door.
+
+[0:17] Who uses it
+Owners planning festivals, repairs or a break.
+
+[0:21] What you can do
+Choose a date in the picker and press Add date. It joins the list below. Each saved date has a remove button if plans change.
+Save leaves and holidays keeps the list. The page needs the venue's details saved first. Closed days also show on the Calendar in their own colour.
+
+[0:43] Do it with MCP
+Ask: mark 26 January as a holiday. The assistant uses venues update venue settings, a write that needs a reason.
+
+[0:54] Outro
+Thanks for watching.

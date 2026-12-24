@@ -1,0 +1,56 @@
+{
+  "id": "ONB-059",
+  "lang": "hi",
+  "duration": 73.46,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.45,
+      "text": "सवालों के दूसरे समूह में Section, Rating, Net Promoter Score, Number, Email, Phone और Date हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.1,
+      "end": 20.57,
+      "text": "ये types जवाबों को तय रूप में रखते हैं, इसलिए संख्याएँ और contact details साफ़ रहते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.22,
+      "end": 22.89,
+      "text": "Survey बनाने वाले।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.55,
+      "end": 38.7,
+      "text": "Section सवालों को heading के नीचे group करता है। Rating stars दिखाता है, और card पर scale चुन सकते हैं। Net Promoter Score पूछता है कि कोई कितना recommend करेगा। Number में संख्या लिखी जाती है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.6,
+      "end": 55.77,
+      "text": "Email और Phone contact details लेते हैं, और Date calendar की तारीख़ लेता है। हर एक canvas पर एक card है जिसे आप Required कर सकते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 56.42,
+      "end": 67.2,
+      "text": "असिस्टेंट onboarding update external survey से NPS सवाल जोड़ता है, सेव होने वाले reason के साथ। Builder के type के नियम यहाँ भी लागू होते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 68.86,
+      "end": 70.96,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

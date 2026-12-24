@@ -1,0 +1,63 @@
+{
+  "id": "ADM-052",
+  "lang": "hi",
+  "duration": 94.49,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.05,
+      "text": "Categories page के ऊपर के cards, mWeb और app की Home screen के vibe tabs की settings हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 12.7,
+      "end": 18.4,
+      "text": "क्यों? यह तय करता है कि members को Home पर सबसे पहले क्या दिखे।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.05,
+      "end": 22.45,
+      "text": "Brand और catalog admins इसे इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.11,
+      "end": 42,
+      "text": "All tab icon पहला tab है। एक light mode image लगाइए, और चाहें तो dark mode image भी। उसके नीचे colour contrast दिखाता है कि icon कितना उभरता है, और Icon layout उसे ऊपर, बाएँ, दाएँ या नीचे रखता है, width और height के साथ।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.65,
+      "end": 55.29,
+      "text": "Show all categories on Home तय करता है कि हर category दिखे या नहीं, उनमें भी जिनमें अभी pods नहीं हैं। Off होने पर सिर्फ़ वही categories दिखती हैं जिनमें अभी pods हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 55.94,
+      "end": 70.82,
+      "text": "Vibe section heading Home पर category filter के ऊपर का heading और sub-heading तय करता है। कोई box खाली छोड़ें तो app अपने default शब्द रखता है। Save इसे लागू करता है। हम बस माउस रखते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 71.48,
+      "end": 88.21,
+      "text": "MCP से करें। असिस्टेंट से कहिए कि Home vibe heading तय करे। वह platform branding पढ़ता है, फिर reason के साथ platform update branding चलाता है। यह live Branding में सेव होता है, इसलिए हर member इसे देखता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 89.89,
+      "end": 91.99,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "ONB-061",
+  "lang": "hi",
+  "duration": 72.69,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.51,
+      "text": "Builder के toolbar में External surveys पर वापस जाने का link, Preview, Save draft, और Save and publish हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.17,
+      "end": 20.03,
+      "text": "Publish करने से survey public हो जाता है, इसलिए save और publish अलग actions हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.69,
+      "end": 22.36,
+      "text": "Survey बनाने वाले।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.02,
+      "end": 36.13,
+      "text": "Save draft आपका काम निजी रखता है। कुछ public नहीं होता और कोई जवाब नहीं दे सकता। मैं यहाँ उस पर सिर्फ़ hover करता हूँ, क्योंकि नया draft एक असली survey होगा।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 36.8,
+      "end": 49.6,
+      "text": "Save and publish एक ही कदम में सेव करता है और survey को live कर देता है, और list में status Published हो जाता है। मैं उस पर सिर्फ़ hover करता हूँ, क्योंकि published survey public होता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 50.25,
+      "end": 66.42,
+      "text": "असिस्टेंट onboarding update external survey से सेव करता है और onboarding set external survey status से status बदलता है। Confirmation नहीं पूछा जाता, पर survey public हो जाता है, इसलिए असिस्टेंट से कहिए कि पहले आपसे पूछे।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 68.09,
+      "end": 70.19,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

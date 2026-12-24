@@ -1,0 +1,59 @@
+1
+00:00:05,848 --> 00:00:09,685
+Leaves and Holidays is the list of dates
+your venue is closed.
+
+2
+00:00:10,484 --> 00:00:11,384
+Why?
+
+3
+00:00:11,859 --> 00:00:16,959
+A closed day can never be booked,
+so no host plans a pod at a locked door.
+
+4
+00:00:17,753 --> 00:00:21,216
+Owners planning festivals,
+repairs or a break.
+
+5
+00:00:22,012 --> 00:00:24,737
+Choose a date in the picker and press Add
+date.
+
+6
+00:00:25,412 --> 00:00:27,150
+It joins the list below.
+
+7
+00:00:27,812 --> 00:00:31,300
+Each saved date has a remove button if
+plans change.
+
+8
+00:00:32,100 --> 00:00:34,788
+Save leaves and holidays keeps the list.
+
+9
+00:00:35,450 --> 00:00:38,625
+The page needs the venue's details saved
+first.
+
+10
+00:00:39,288 --> 00:00:43,025
+Closed days also show on the Calendar in
+their own colour.
+
+11
+00:00:43,815 --> 00:00:47,340
+Ask: mark 26 January as a holiday.
+
+12
+00:00:48,003 --> 00:00:53,340
+The assistant uses venues update venue
+settings, a write that needs a reason.
+
+13
+00:00:55,158 --> 00:00:56,595
+Thanks for watching.

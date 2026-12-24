@@ -1,0 +1,17 @@
+Localities और Fill with AI
+
+किसी शहर के neighbourhoods और pin codes। आप New Location dialog में localities editor, Add Area row, और Fill with AI button देखेंगे (दिखाया जाता है, दबाया कभी नहीं)।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:19 कौन इस्तेमाल करता है
+0:22 आप क्या कर सकते हैं
+0:53 MCP से कैसे करें
+1:15 समापन
+
+MCP tools: ai_ai_fill_location_areas (बदलाव), platform_update_location (बदलाव)
+सैंपल प्रॉम्प्ट: "Suggest localities for Kanpur and show them before saving."
+
+#Duncit #Admin #locations #localities #ai

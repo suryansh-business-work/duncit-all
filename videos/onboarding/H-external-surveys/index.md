@@ -1,9 +1,12 @@
 # ONBOARDING playlist H: External surveys
 
-5 of 11 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+8 of 11 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
+| ONB-059 | Question types (2): scales, numbers and contact | प्रश्न प्रकार (2): स्केल, नंबर और संपर्क | 1:11 | 1:13 | The second group of question types is Section, Rating, Net Promoter Score, Number, Email, Phone and Date. |
+| ONB-060 | Builder canvas: palette, reorder and preview | बिल्डर कैनवास: पैलेट, रीऑर्डर और प्रीव्यू | 1:01 | 1:05 | The builder has a question canvas in the middle, a palette of question types on the right, and a Preview dialog. |
+| ONB-061 | Save draft and publish | ड्राफ्ट सेव और पब्लिश | 1:08 | 1:12 | The builder toolbar has a link back to External surveys, Preview, Save draft, and Save and publish. |
 | ONB-062 | Share, copy link and duplicate a survey | शेयर, लिंक कॉपी और डुप्लिकेट | 1:03 | 1:08 | Share shows the public link of a survey with a tracking hint. Copy link copies it. Duplicate clones a survey. |
 | ONB-063 | Responses table | रिस्पॉन्स टेबल | 1:29 | 1:06 | The Responses table lists everyone who started or finished one survey. |
 | ONB-064 | Response drawer | रिस्पॉन्स ड्रॉअर | 1:14 | 1:15 | The response drawer shows one response: a summary, the CRM and user matches, the tracking and the answers. |
@@ -14,6 +17,24 @@
 
 | Feature or topic | Video | At |
 |---|---|---|
+| The scale, number and contact types | ONB-059 | 0:05 |
+| Why: clean numbers and contacts | ONB-059 | 0:14 |
+| Who uses it | ONB-059 | 0:21 |
+| Section, Rating, Net Promoter Score and Number | ONB-059 | 0:23 |
+| Email, Phone and Date | ONB-059 | 0:45 |
+| MCP: onboarding_update_external_survey | ONB-059 | 0:54 |
+| Canvas, palette and Preview | ONB-060 | 0:05 |
+| Why: arrange and preview | ONB-060 | 0:13 |
+| Who uses it | ONB-060 | 0:19 |
+| Add and reorder questions | ONB-060 | 0:21 |
+| The Preview dialog | ONB-060 | 0:34 |
+| MCP: onboarding_update_external_survey | ONB-060 | 0:43 |
+| The toolbar actions | ONB-061 | 0:05 |
+| Why: save and publish are separate | ONB-061 | 0:13 |
+| Who uses it | ONB-061 | 0:19 |
+| Save draft | ONB-061 | 0:21 |
+| Save and publish | ONB-061 | 0:33 |
+| MCP: onboarding_update_external_survey, onboarding_set_external_survey_status | ONB-061 | 0:46 |
 | The row menu of a survey | ONB-062 | 0:05 |
 | Why: a link, and no rebuilding | ONB-062 | 0:15 |
 | Who uses it | ONB-062 | 0:20 |
@@ -46,6 +67,114 @@
 | MCP: onboarding_set_external_survey_status, onboarding_delete_external_survey | ONB-066 | 0:51 |
 
 ## Videos
+
+### ONB-059: Question types (2): scales, numbers and contact
+
+Hindi title: प्रश्न प्रकार (2): स्केल, नंबर और संपर्क
+
+Length: EN 1:11, HI 1:13. Tags: Onboarding, external surveys, question types, rating, NPS, contact.
+
+The second group of question types is Section, Rating, Net Promoter Score, Number, Email, Phone and Date.
+
+MCP tools: onboarding_update_external_survey (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:13 Why it exists
+- 0:20 What it is used for
+- 0:22 What you can do
+- 0:54 Do it with MCP
+- 1:06 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:13 यह क्यों है
+- 0:20 किस काम आता है
+- 0:23 आप क्या कर सकते हैं
+- 0:56 MCP से कैसे करें
+- 1:08 समापन
+
+Shown where (EN):
+- 0:05 The scale, number and contact types
+- 0:14 Why: clean numbers and contacts
+- 0:21 Who uses it
+- 0:23 Section, Rating, Net Promoter Score and Number
+- 0:45 Email, Phone and Date
+- 0:54 MCP: onboarding_update_external_survey
+
+### ONB-060: Builder canvas: palette, reorder and preview
+
+Hindi title: बिल्डर कैनवास: पैलेट, रीऑर्डर और प्रीव्यू
+
+Length: EN 1:01, HI 1:05. Tags: Onboarding, external surveys, builder, canvas, palette, preview.
+
+The builder has a question canvas in the middle, a palette of question types on the right, and a Preview dialog.
+
+MCP tools: onboarding_update_external_survey (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:13 Why it exists
+- 0:18 What it is used for
+- 0:21 What you can do
+- 0:43 Do it with MCP
+- 0:56 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:13 यह क्यों है
+- 0:20 किस काम आता है
+- 0:22 आप क्या कर सकते हैं
+- 0:46 MCP से कैसे करें
+- 1:00 समापन
+
+Shown where (EN):
+- 0:05 Canvas, palette and Preview
+- 0:13 Why: arrange and preview
+- 0:19 Who uses it
+- 0:21 Add and reorder questions
+- 0:34 The Preview dialog
+- 0:43 MCP: onboarding_update_external_survey
+
+### ONB-061: Save draft and publish
+
+Hindi title: ड्राफ्ट सेव और पब्लिश
+
+Length: EN 1:08, HI 1:12. Tags: Onboarding, external surveys, save draft, publish.
+
+The builder toolbar has a link back to External surveys, Preview, Save draft, and Save and publish.
+
+MCP tools: onboarding_update_external_survey (W), onboarding_set_external_survey_status (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:13 Why it exists
+- 0:19 What it is used for
+- 0:21 What you can do
+- 0:46 Do it with MCP
+- 1:03 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:13 यह क्यों है
+- 0:20 किस काम आता है
+- 0:22 आप क्या कर सकते हैं
+- 0:49 MCP से कैसे करें
+- 1:07 समापन
+
+Shown where (EN):
+- 0:05 The toolbar actions
+- 0:13 Why: save and publish are separate
+- 0:19 Who uses it
+- 0:21 Save draft
+- 0:33 Save and publish
+- 0:46 MCP: onboarding_update_external_survey, onboarding_set_external_survey_status
 
 ### ONB-062: Share, copy link and duplicate a survey
 

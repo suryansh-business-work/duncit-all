@@ -1,6 +1,6 @@
 # MARKETING playlist F: Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive
 
-19 of 22 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+20 of 22 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
@@ -23,6 +23,7 @@
 | MKT-073 | Banners: make a pod banner and manage it | Banners: pod banner बनाएँ और manage करें | 3:53 | 3:57 | Create › Banners: pod banners drawn by the server. The table, New banner (pick an upcoming pod or paste its link, size, look, headline, button, name and Media Library images) and a banner's page with Download, Post to social and Delete. |
 | MKT-074 | Media Library: tabs, upload and edit | Media Library: tabs, upload और edit | 1:40 | 1:40 | Create › Media Library: the shared files banners and reels are made from, by kind (logos, backgrounds, photos, stickers, videos, sound), the table, and the Add a file form (name, what it is for, where it is kept, upload or link, tags). |
 | MKT-075 | Media Library folders and stores (ImageKit, VPS, Drive) | Media Library folders और stores (ImageKit, VPS, Drive) | 1:32 | 1:35 | Media Library folders and stores: the Kept on filter (every store, ImageKit, the Duncit server), the folder bar, and New folder (name, library folder or Google Drive folder, where its files are kept). |
+| MKT-076 | Google Drive: browse, search and share | Google Drive: browse, search और share | 1:31 | 1:37 | Create › Google Drive › Browse: the account Drive is read as, Look in (My Drive or a shared drive), search, filter by kind (video, picture, sound, PDF, document, folder), and the files table with download, share and import into the Media Library. |
 
 ## What is covered where
 
@@ -156,6 +157,13 @@
 | New folder | MKT-075 | 0:37 |
 | Move and delete | MKT-075 | 0:58 |
 | MCP: marketing_create_media_folder | MKT-075 | 1:08 |
+| What Google Drive is here | MKT-076 | 0:05 |
+| Why: footage already lives there | MKT-076 | 0:14 |
+| Who: managers and editors | MKT-076 | 0:22 |
+| Read as the service account | MKT-076 | 0:26 |
+| Look in, search and kinds | MKT-076 | 0:39 |
+| The files table | MKT-076 | 0:52 |
+| MCP: marketing_google_drive_search | MKT-076 | 1:07 |
 
 ## Videos
 
@@ -856,4 +864,41 @@ Shown where (EN):
 - 0:37 New folder
 - 0:58 Move and delete
 - 1:08 MCP: marketing_create_media_folder
+
+### MKT-076: Google Drive: browse, search and share
+
+Hindi title: Google Drive: browse, search और share
+
+Length: EN 1:31, HI 1:37. Tags: Marketing, google drive, browse, search, share.
+
+Create › Google Drive › Browse: the account Drive is read as, Look in (My Drive or a shared drive), search, filter by kind (video, picture, sound, PDF, document, folder), and the files table with download, share and import into the Media Library.
+
+MCP tools: marketing_google_drive_search (R), marketing_google_shared_drives (R), marketing_share_google_drive_file (W), marketing_import_google_drive_files_to_media_library (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:14 Why it exists
+- 0:21 Who uses it
+- 0:26 What you can do
+- 1:07 Do it with MCP
+- 1:23 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:16 यह क्यों है
+- 0:24 कौन इस्तेमाल करता है
+- 0:29 आप क्या कर सकते हैं
+- 1:12 MCP से कैसे करें
+- 1:28 समापन
+
+Shown where (EN):
+- 0:05 What Google Drive is here
+- 0:14 Why: footage already lives there
+- 0:22 Who: managers and editors
+- 0:26 Read as the service account
+- 0:39 Look in, search and kinds
+- 0:52 The files table
+- 1:07 MCP: marketing_google_drive_search
 

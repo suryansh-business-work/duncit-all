@@ -6300,6 +6300,546 @@
    "time": "0:49",
    "playlist": "G",
    "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "The Hosting section",
+   "language": "en",
+   "video": "ADM-051",
+   "title": "Category dialog: hosting rules and challenge tools",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: people and co-hosts",
+   "language": "en",
+   "video": "ADM-051",
+   "title": "Category dialog: hosting rules and challenge tools",
+   "start": 15.9,
+   "time": "0:15",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-051",
+   "title": "Category dialog: hosting rules and challenge tools",
+   "start": 23.2,
+   "time": "0:23",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Minimum people",
+   "language": "en",
+   "video": "ADM-051",
+   "title": "Category dialog: hosting rules and challenge tools",
+   "start": 26.4,
+   "time": "0:26",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Co-hosts",
+   "language": "en",
+   "video": "ADM-051",
+   "title": "Category dialog: hosting rules and challenge tools",
+   "start": 41.8,
+   "time": "0:41",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Challenge Tools",
+   "language": "en",
+   "video": "ADM-051",
+   "title": "Category dialog: hosting rules and challenge tools",
+   "start": 48.4,
+   "time": "0:48",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: pods_categories, pods_update_category",
+   "language": "en",
+   "video": "ADM-051",
+   "title": "Category dialog: hosting rules and challenge tools",
+   "start": 67.4,
+   "time": "1:07",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "The Hosting section",
+   "language": "hi",
+   "video": "ADM-051",
+   "title": "Category डायलॉग: होस्टिंग रूल्स और challenge tools",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: people and co-hosts",
+   "language": "hi",
+   "video": "ADM-051",
+   "title": "Category डायलॉग: होस्टिंग रूल्स और challenge tools",
+   "start": 15.3,
+   "time": "0:15",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-051",
+   "title": "Category डायलॉग: होस्टिंग रूल्स और challenge tools",
+   "start": 23.2,
+   "time": "0:23",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Minimum people",
+   "language": "hi",
+   "video": "ADM-051",
+   "title": "Category डायलॉग: होस्टिंग रूल्स और challenge tools",
+   "start": 27,
+   "time": "0:26",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Co-hosts",
+   "language": "hi",
+   "video": "ADM-051",
+   "title": "Category डायलॉग: होस्टिंग रूल्स और challenge tools",
+   "start": 44.8,
+   "time": "0:44",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Challenge Tools",
+   "language": "hi",
+   "video": "ADM-051",
+   "title": "Category डायलॉग: होस्टिंग रूल्स और challenge tools",
+   "start": 52.2,
+   "time": "0:52",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: pods_categories, pods_update_category",
+   "language": "hi",
+   "video": "ADM-051",
+   "title": "Category डायलॉग: होस्टिंग रूल्स और challenge tools",
+   "start": 71.1,
+   "time": "1:11",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Home vibe settings",
+   "language": "en",
+   "video": "ADM-052",
+   "title": "Home vibe settings: the All icon and headings",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: the first thing on Home",
+   "language": "en",
+   "video": "ADM-052",
+   "title": "Home vibe settings: the All icon and headings",
+   "start": 13.8,
+   "time": "0:13",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-052",
+   "title": "Home vibe settings: the All icon and headings",
+   "start": 19.2,
+   "time": "0:19",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "The All tab icon",
+   "language": "en",
+   "video": "ADM-052",
+   "title": "Home vibe settings: the All icon and headings",
+   "start": 22.4,
+   "time": "0:22",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Show all categories",
+   "language": "en",
+   "video": "ADM-052",
+   "title": "Home vibe settings: the All icon and headings",
+   "start": 41.3,
+   "time": "0:41",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Heading and sub-heading",
+   "language": "en",
+   "video": "ADM-052",
+   "title": "Home vibe settings: the All icon and headings",
+   "start": 53.2,
+   "time": "0:53",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: platform_branding, platform_update_branding",
+   "language": "en",
+   "video": "ADM-052",
+   "title": "Home vibe settings: the All icon and headings",
+   "start": 68.2,
+   "time": "1:08",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Home vibe settings",
+   "language": "hi",
+   "video": "ADM-052",
+   "title": "Home vibe settings: All आइकन और हेडिंग",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: the first thing on Home",
+   "language": "hi",
+   "video": "ADM-052",
+   "title": "Home vibe settings: All आइकन और हेडिंग",
+   "start": 12.7,
+   "time": "0:12",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-052",
+   "title": "Home vibe settings: All आइकन और हेडिंग",
+   "start": 19.1,
+   "time": "0:19",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "The All tab icon",
+   "language": "hi",
+   "video": "ADM-052",
+   "title": "Home vibe settings: All आइकन और हेडिंग",
+   "start": 23.1,
+   "time": "0:23",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Show all categories",
+   "language": "hi",
+   "video": "ADM-052",
+   "title": "Home vibe settings: All आइकन और हेडिंग",
+   "start": 42.6,
+   "time": "0:42",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Heading and sub-heading",
+   "language": "hi",
+   "video": "ADM-052",
+   "title": "Home vibe settings: All आइकन और हेडिंग",
+   "start": 55.9,
+   "time": "0:55",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: platform_branding, platform_update_branding",
+   "language": "hi",
+   "video": "ADM-052",
+   "title": "Home vibe settings: All आइकन और हेडिंग",
+   "start": 71.5,
+   "time": "1:11",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "The cities list",
+   "language": "en",
+   "video": "ADM-053",
+   "title": "Locations: add and edit a city",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: where things happen",
+   "language": "en",
+   "video": "ADM-053",
+   "title": "Locations: add and edit a city",
+   "start": 13.4,
+   "time": "0:13",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-053",
+   "title": "Locations: add and edit a city",
+   "start": 19.4,
+   "time": "0:19",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Cities and launch status",
+   "language": "en",
+   "video": "ADM-053",
+   "title": "Locations: add and edit a city",
+   "start": 22.7,
+   "time": "0:22",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "New Location dialog",
+   "language": "en",
+   "video": "ADM-053",
+   "title": "Locations: add and edit a city",
+   "start": 38.2,
+   "time": "0:38",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Edit a city",
+   "language": "en",
+   "video": "ADM-053",
+   "title": "Locations: add and edit a city",
+   "start": 52.2,
+   "time": "0:52",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: platform_locations_table, platform_create_location, platform_update_location, platform_delete_location",
+   "language": "en",
+   "video": "ADM-053",
+   "title": "Locations: add and edit a city",
+   "start": 63.1,
+   "time": "1:03",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "The cities list",
+   "language": "hi",
+   "video": "ADM-053",
+   "title": "Locations: शहर जोड़ें और एडिट करें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: where things happen",
+   "language": "hi",
+   "video": "ADM-053",
+   "title": "Locations: शहर जोड़ें और एडिट करें",
+   "start": 14,
+   "time": "0:14",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-053",
+   "title": "Locations: शहर जोड़ें और एडिट करें",
+   "start": 20.9,
+   "time": "0:20",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Cities and launch status",
+   "language": "hi",
+   "video": "ADM-053",
+   "title": "Locations: शहर जोड़ें और एडिट करें",
+   "start": 25,
+   "time": "0:25",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "New Location dialog",
+   "language": "hi",
+   "video": "ADM-053",
+   "title": "Locations: शहर जोड़ें और एडिट करें",
+   "start": 41.2,
+   "time": "0:41",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Edit a city",
+   "language": "hi",
+   "video": "ADM-053",
+   "title": "Locations: शहर जोड़ें और एडिट करें",
+   "start": 55.5,
+   "time": "0:55",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: platform_locations_table, platform_create_location, platform_update_location, platform_delete_location",
+   "language": "hi",
+   "video": "ADM-053",
+   "title": "Locations: शहर जोड़ें और एडिट करें",
+   "start": 66.6,
+   "time": "1:06",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "The localities editor",
+   "language": "en",
+   "video": "ADM-054",
+   "title": "Localities and Fill with AI",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: matching by locality",
+   "language": "en",
+   "video": "ADM-054",
+   "title": "Localities and Fill with AI",
+   "start": 14.2,
+   "time": "0:14",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-054",
+   "title": "Localities and Fill with AI",
+   "start": 19.4,
+   "time": "0:19",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Add and remove a row",
+   "language": "en",
+   "video": "ADM-054",
+   "title": "Localities and Fill with AI",
+   "start": 21.8,
+   "time": "0:21",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Fill with AI",
+   "language": "en",
+   "video": "ADM-054",
+   "title": "Localities and Fill with AI",
+   "start": 33.9,
+   "time": "0:33",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: ai_ai_fill_location_areas, platform_update_location",
+   "language": "en",
+   "video": "ADM-054",
+   "title": "Localities and Fill with AI",
+   "start": 50.6,
+   "time": "0:50",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "The localities editor",
+   "language": "hi",
+   "video": "ADM-054",
+   "title": "Localities और Fill with AI",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: matching by locality",
+   "language": "hi",
+   "video": "ADM-054",
+   "title": "Localities और Fill with AI",
+   "start": 14,
+   "time": "0:14",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-054",
+   "title": "Localities और Fill with AI",
+   "start": 19.9,
+   "time": "0:19",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Add and remove a row",
+   "language": "hi",
+   "video": "ADM-054",
+   "title": "Localities और Fill with AI",
+   "start": 23.1,
+   "time": "0:23",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Fill with AI",
+   "language": "hi",
+   "video": "ADM-054",
+   "title": "Localities और Fill with AI",
+   "start": 35.7,
+   "time": "0:35",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: ai_ai_fill_location_areas, platform_update_location",
+   "language": "hi",
+   "video": "ADM-054",
+   "title": "Localities और Fill with AI",
+   "start": 53.7,
+   "time": "0:53",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
   }
  ]
 }

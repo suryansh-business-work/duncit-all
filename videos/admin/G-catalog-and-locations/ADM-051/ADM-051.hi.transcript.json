@@ -1,0 +1,63 @@
+{
+  "id": "ADM-051",
+  "lang": "hi",
+  "duration": 94.57,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.39,
+      "text": "Sub-category के dialog में एक section और है: Hosting। इसमें इस तरह के pods के hosting rules हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.3,
+      "end": 22.51,
+      "text": "क्यों? यह तय करता है कि pod को कितने लोग चाहिए, और उसके कितने co-hosts हो सकते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.16,
+      "end": 26.32,
+      "text": "Catalog और pod teams इसे इस्तेमाल करती हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.98,
+      "end": 44.15,
+      "text": "Min number of pax वह सबसे कम लोग हैं जो activity को चाहिए, शून्य से पचास तक। Doubles game को चार चाहिए। यहाँ pod का size तय करने वाला host इससे नीचे नहीं जा सकता। शून्य का मतलब कोई minimum नहीं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 44.81,
+      "end": 51.52,
+      "text": "Allow Co-Hosts co-hosting चालू करता है, और फिर आप maximum तय करते हैं, एक से पाँच तक।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 52.18,
+      "end": 70.41,
+      "text": "Challenge Tools इस activity के लिए universal tools, default presets और default challenge template तय करता है। इसका editor Challenges console का है। जब कुछ ठीक करना हो तो collapsed sections एक count दिखाते हैं। हम यहाँ dialog बंद करते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 71.07,
+      "end": 88.3,
+      "text": "MCP से करें। असिस्टेंट से कहिए कि किसी sub-category पर दो तक co-hosts की इजाज़त दे। वह pods categories पढ़ता है, फिर reason के साथ pods update category चलाता है। Challenge Tools का editor Challenges connector में है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 89.97,
+      "end": 92.07,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

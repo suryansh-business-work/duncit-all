@@ -1,0 +1,162 @@
+{
+  "id": "ONB-060",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "एक्सटर्नल सर्वे"
+  },
+  "order": 5,
+  "language": "hi",
+  "summary": "Builder में बीच में सवालों का canvas है, दाईं तरफ़ सवाल के types का palette, और एक Preview dialog।",
+  "covers": [
+    {
+      "topic": "Canvas, palette and Preview",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: arrange and preview",
+      "start": 13.6,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 20.4,
+      "time": "0:20",
+      "seg": "s03"
+    },
+    {
+      "topic": "Add and reorder questions",
+      "start": 22.8,
+      "time": "0:22",
+      "seg": "s04"
+    },
+    {
+      "topic": "The Preview dialog",
+      "start": 36.4,
+      "time": "0:36",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: onboarding_update_external_survey",
+      "start": 46.6,
+      "time": "0:46",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 65.23,
+  "title": "बिल्डर कैनवास: पैलेट, रीऑर्डर और प्रीव्यू",
+  "description": "Builder में बीच में सवालों का canvas है, दाईं तरफ़ सवाल के types का palette, और एक Preview dialog।",
+  "labels": [
+    "Onboarding",
+    "external surveys",
+    "builder",
+    "canvas",
+    "palette",
+    "preview"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 13.26,
+      "time": "0:13",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 20.15,
+      "time": "0:20",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 22.47,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 46.28,
+      "time": "0:46",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 60.32,
+      "time": "1:00",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_update_external_survey",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Move question 3 to the top of survey SURVEY-DEMO-1 and keep everything else the same.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-060.hi.1080p.mp4",
+    "ONB-060.hi.720p.mp4",
+    "ONB-060.hi.480p.mp4",
+    "ONB-060.hi.360p.mp4",
+    "ONB-060.hi.srt",
+    "ONB-060.hi.vtt",
+    "ONB-060.hi.transcript.txt",
+    "ONB-060.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-060.hi.1080p.mp4",
+      "bytes": 9815249
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-060.hi.720p.mp4",
+      "bytes": 4524944
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-060.hi.480p.mp4",
+      "bytes": 2478356
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-060.hi.360p.mp4",
+      "bytes": 1565823
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T06:05:37.762Z",
+  "playlist_dir": "H-external-surveys",
+  "needs_decision": "Questions were only added on the screen and the page was left without saving: no survey was created."
+}

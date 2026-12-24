@@ -1,0 +1,162 @@
+{
+  "id": "ONB-060",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "External surveys"
+  },
+  "order": 5,
+  "language": "en",
+  "summary": "The builder has a question canvas in the middle, a palette of question types on the right, and a Preview dialog.",
+  "covers": [
+    {
+      "topic": "Canvas, palette and Preview",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: arrange and preview",
+      "start": 13.5,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 19.2,
+      "time": "0:19",
+      "seg": "s03"
+    },
+    {
+      "topic": "Add and reorder questions",
+      "start": 21.3,
+      "time": "0:21",
+      "seg": "s04"
+    },
+    {
+      "topic": "The Preview dialog",
+      "start": 34.7,
+      "time": "0:34",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: onboarding_update_external_survey",
+      "start": 43.8,
+      "time": "0:43",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 61.6,
+  "title": "Builder canvas: palette, reorder and preview",
+  "description": "The builder has a question canvas in the middle, a palette of question types on the right, and a Preview dialog.",
+  "labels": [
+    "Onboarding",
+    "external surveys",
+    "builder",
+    "canvas",
+    "palette",
+    "preview"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.17,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 18.87,
+      "time": "0:18",
+      "title": "What it is used for"
+    },
+    {
+      "start": 21.04,
+      "time": "0:21",
+      "title": "What you can do"
+    },
+    {
+      "start": 43.48,
+      "time": "0:43",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 56.7,
+      "time": "0:56",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_update_external_survey",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Move question 3 to the top of survey SURVEY-DEMO-1 and keep everything else the same.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-060.en.1080p.mp4",
+    "ONB-060.en.720p.mp4",
+    "ONB-060.en.480p.mp4",
+    "ONB-060.en.360p.mp4",
+    "ONB-060.en.srt",
+    "ONB-060.en.vtt",
+    "ONB-060.en.transcript.txt",
+    "ONB-060.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-060.en.1080p.mp4",
+      "bytes": 9427972
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-060.en.720p.mp4",
+      "bytes": 4289870
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-060.en.480p.mp4",
+      "bytes": 2357770
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-060.en.360p.mp4",
+      "bytes": 1482649
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T06:01:42.220Z",
+  "playlist_dir": "H-external-surveys",
+  "needs_decision": "Questions were only added on the screen and the page was left without saving: no survey was created."
+}

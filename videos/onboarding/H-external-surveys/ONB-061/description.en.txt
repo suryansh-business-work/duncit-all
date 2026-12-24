@@ -1,0 +1,17 @@
+Save draft and publish
+
+The builder toolbar has a link back to External surveys, Preview, Save draft, and Save and publish.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:19 What it is used for
+0:21 What you can do
+0:46 Do it with MCP
+1:03 Outro
+
+MCP tools: onboarding_update_external_survey (writes), onboarding_set_external_survey_status (writes)
+Sample prompt: "Publish survey SURVEY-DEMO-1 now."
+
+#Duncit #Onboarding #externalsurveys #savedraft #publish

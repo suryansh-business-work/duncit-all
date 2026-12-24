@@ -1,0 +1,21 @@
+प्रश्न प्रकार (2): स्केल, नंबर और संपर्क
+ONB-059 · HI
+
+[0:05] यह क्या है
+सवालों के दूसरे समूह में Section, Rating, Net Promoter Score, Number, Email, Phone और Date हैं।
+
+[0:13] यह क्यों है
+ये types जवाबों को तय रूप में रखते हैं, इसलिए संख्याएँ और contact details साफ़ रहते हैं।
+
+[0:20] किस काम आता है
+Survey बनाने वाले।
+
+[0:23] आप क्या कर सकते हैं
+Section सवालों को heading के नीचे group करता है। Rating stars दिखाता है, और card पर scale चुन सकते हैं। Net Promoter Score पूछता है कि कोई कितना recommend करेगा। Number में संख्या लिखी जाती है।
+Email और Phone contact details लेते हैं, और Date calendar की तारीख़ लेता है। हर एक canvas पर एक card है जिसे आप Required कर सकते हैं।
+
+[0:56] MCP से कैसे करें
+असिस्टेंट onboarding update external survey से NPS सवाल जोड़ता है, सेव होने वाले reason के साथ। Builder के type के नियम यहाँ भी लागू होते हैं।
+
+[1:08] समापन
+देखने के लिए धन्यवाद।

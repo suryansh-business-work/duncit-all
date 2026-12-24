@@ -1,6 +1,6 @@
 # CRM portal: master video index
 
-90 of 119 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+92 of 119 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
@@ -11,7 +11,7 @@
 | E | Calling and communication | 9 | 9 |
 | F | Lead quality | 9 | 9 |
 | G | Lead Research | 5 | 5 |
-| H | Analytics and reports | 2 | 8 |
+| H | Analytics and reports | 4 | 8 |
 | I | WhatsApp Leads | 0 | 12 |
 | J | Tools | 3 | 10 |
 | K | Reminders | 2 | 2 |
@@ -90,6 +90,8 @@
 | CRM-068 | G | Discoveries tab: progress, cancel, retry | डिस्कवरीज टैब: प्रोग्रेस, कैंसल, रिट्राई | 1:36 | 1:39 |
 | CRM-069 | H | Leads Dashboard (1/2): filters and tiles | लीड्स डैशबोर्ड (1/2): फ़िल्टर और टाइल | 1:29 | 1:30 |
 | CRM-070 | H | Leads Dashboard (2/2): types, owners, trend, WhatsApp | लीड्स डैशबोर्ड (2/2): टाइप, ओनर, ट्रेंड, WhatsApp | 1:30 | 1:34 |
+| CRM-071 | H | CRM Leads Funnel: chart and stage table | CRM लीड्स फनल: चार्ट और स्टेज टेबल | 1:32 | 1:40 |
+| CRM-072 | H | Funnel: lost reasons, bottleneck and KPIs | फनल: लॉस्ट रीज़न, बॉटलनेक और KPI | 1:39 | 1:47 |
 | CRM-096 | J | Email Verifier: single check | ईमेल वेरिफायर: सिंगल चेक | 2:01 | 2:12 |
 | CRM-097 | J | Email Verifier: bulk upload and history | ईमेल वेरिफायर: बल्क अपलोड और हिस्ट्री | 1:46 | 1:48 |
 | CRM-098 | J | Move leads between types | लीड एक टाइप से दूसरे में मूव करें | 1:54 | 2:02 |
@@ -435,6 +437,16 @@
 | Sources, cities, age, WhatsApp | CRM-070 | 0:43 |
 | By type and by owner | CRM-070 | 0:56 |
 | MCP: owners and overdue | CRM-070 | 1:11 |
+| Lead type tabs and filters | CRM-071 | 0:20 |
+| Reading a funnel band | CRM-071 | 0:32 |
+| Marketing and Sales halves | CRM-071 | 0:45 |
+| Stage by stage table | CRM-071 | 0:55 |
+| MCP: the funnel tool | CRM-071 | 1:09 |
+| Leads, won, lost and the two rates | CRM-072 | 0:18 |
+| Expected wins, days to win, stale | CRM-072 | 0:31 |
+| Bottleneck and the warning banner | CRM-072 | 0:46 |
+| Lost leads and By lead type | CRM-072 | 0:59 |
+| MCP: bottleneck and losses | CRM-072 | 1:15 |
 | What Email Verifier does | CRM-096 | 0:05 |
 | Check one email and Verify | CRM-096 | 0:27 |
 | Verification history | CRM-096 | 0:49 |

@@ -1,0 +1,17 @@
+Google Drive: browse, search and share
+
+Create › Google Drive › Browse: the account Drive is read as, Look in (My Drive or a shared drive), search, filter by kind (video, picture, sound, PDF, document, folder), and the files table with download, share and import into the Media Library.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:21 Who uses it
+0:26 What you can do
+1:07 Do it with MCP
+1:23 Outro
+
+MCP tools: marketing_google_drive_search (read-only), marketing_google_shared_drives (read-only), marketing_share_google_drive_file (writes), marketing_import_google_drive_files_to_media_library (writes)
+Sample prompt: "Find the Diwali videos in our Drive."
+
+#Duncit #Marketing #googledrive #browse #search #share

@@ -1,0 +1,17 @@
+ड्राफ्ट सेव और पब्लिश
+
+Builder के toolbar में External surveys पर वापस जाने का link, Preview, Save draft, और Save and publish हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:20 किस काम आता है
+0:22 आप क्या कर सकते हैं
+0:49 MCP से कैसे करें
+1:07 समापन
+
+MCP tools: onboarding_update_external_survey (बदलाव), onboarding_set_external_survey_status (बदलाव)
+सैंपल प्रॉम्प्ट: "Publish survey SURVEY-DEMO-1 now."
+
+#Duncit #Onboarding #externalsurveys #savedraft #publish

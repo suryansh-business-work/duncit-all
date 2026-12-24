@@ -1,0 +1,17 @@
+Leaves and holidays
+
+The Leaves and Holidays page: pick a date, Add date, remove one, and save the list of days your venue is closed and never bookable.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:10 Why it exists
+0:17 Who uses it
+0:21 What you can do
+0:43 Do it with MCP
+0:54 Outro
+
+MCP tools: venues_update_venue_settings (writes)
+Sample prompt: "Mark 26 January as a holiday."
+
+#Duncit #PartnersApp #VenueStudio #holidays #leaves

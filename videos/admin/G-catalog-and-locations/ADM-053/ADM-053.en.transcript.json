@@ -1,0 +1,63 @@
+{
+  "id": "ADM-053",
+  "lang": "en",
+  "duration": 84.38,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 12.71,
+      "text": "Locations is the list of cities Duncit knows, with their state, their localities and their launch status."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.37,
+      "end": 18.77,
+      "text": "Why? Cities decide where pods, partners and launches happen."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.42,
+      "end": 22.04,
+      "text": "City and operations teams use it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 22.7,
+      "end": 37.53,
+      "text": "Each row shows the city image, the city and state, a few localities with their pin codes, whether it is Active, and whether it is Launched. A city that is not launched shows a waitlist in the app instead of the feed."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 38.18,
+      "end": 51.55,
+      "text": "New Location opens a dialog. Pick the country, then the state, then the city from the lists. Use the Active switch to show or hide the city. We open it and cancel."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 52.21,
+      "end": 61.98,
+      "text": "Edit opens the same dialog for a city that already exists. Delete asks you to confirm. We open Edit and cancel."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 63.11,
+      "end": 78.1,
+      "text": "Do it with MCP. Ask which cities are not launched yet. The assistant reads platform locations table. Create and update location need a reason. Delete location also needs your yes."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 79.78,
+      "end": 81.35,
+      "text": "Thanks for watching."
+    }
+  ]
+}

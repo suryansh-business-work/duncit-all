@@ -1,0 +1,17 @@
+बिल्डर कैनवास: पैलेट, रीऑर्डर और प्रीव्यू
+
+Builder में बीच में सवालों का canvas है, दाईं तरफ़ सवाल के types का palette, और एक Preview dialog।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:20 किस काम आता है
+0:22 आप क्या कर सकते हैं
+0:46 MCP से कैसे करें
+1:00 समापन
+
+MCP tools: onboarding_update_external_survey (बदलाव)
+सैंपल प्रॉम्प्ट: "Move question 3 to the top of survey SURVEY-DEMO-1 and keep everything else the same."
+
+#Duncit #Onboarding #externalsurveys #builder #canvas #palette #preview

@@ -1,6 +1,6 @@
 # ONBOARDING playlist C: Host onboarding
 
-5 of 13 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+6 of 13 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
@@ -9,6 +9,7 @@
 | ONB-011 | Approve or reject a host request | होस्ट अनुरोध को अप्रूव या रिजेक्ट करें | 1:32 | 1:36 | The decision on an acknowledged request: approve it, with optional notes shared with the host, or reject it with a reason. |
 | ONB-012 | Onboarded hosts table | ऑनबोर्डेड होस्ट्स टेबल | 1:21 | 1:22 | Onboarded Hosts is the master list of every host application and every host already onboarded. |
 | ONB-013 | Reviewing a host (1): application, contact and identity | होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान | 1:23 | 1:24 | The Review dialog is where a host application is checked. Its first half shows what the host submitted, how to reach them and who they say they are. |
+| ONB-014 | Reviewing a host (2): payout, history, photo and police verification | होस्ट रिव्यू (2): पेआउट, हिस्ट्री, फोटो और पुलिस वेरिफिकेशन | 1:20 | 1:20 | The second half of the Review dialog holds the payout details, the bank check, the review history, the passport photo and the police verification. |
 
 ## What is covered where
 
@@ -44,6 +45,12 @@
 | Application, contact and identity | ONB-013 | 0:28 |
 | Other ID documents and the address | ONB-013 | 0:41 |
 | MCP: hosts_host, crm_user_survey_responses | ONB-013 | 0:59 |
+| Open the lower half of Review | ONB-014 | 0:05 |
+| Why: money goes to verified accounts | ONB-014 | 0:17 |
+| Who uses it | ONB-014 | 0:23 |
+| Payout block and bank check | ONB-014 | 0:28 |
+| History, photo and police verification | ONB-014 | 0:43 |
+| MCP: hosts_host, finance_record_bank_check | ONB-014 | 0:54 |
 
 ## Videos
 
@@ -226,4 +233,40 @@ Shown where (EN):
 - 0:28 Application, contact and identity
 - 0:41 Other ID documents and the address
 - 0:59 MCP: hosts_host, crm_user_survey_responses
+
+### ONB-014: Reviewing a host (2): payout, history, photo and police verification
+
+Hindi title: होस्ट रिव्यू (2): पेआउट, हिस्ट्री, फोटो और पुलिस वेरिफिकेशन
+
+Length: EN 1:20, HI 1:20. Tags: Onboarding, hosts, review, payout, bank check, police verification.
+
+The second half of the Review dialog holds the payout details, the bank check, the review history, the passport photo and the police verification.
+
+MCP tools: hosts_host (R), finance_record_bank_check (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:17 Why it exists
+- 0:23 What it is used for
+- 0:28 What you can do
+- 0:54 Do it with MCP
+- 1:15 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:17 यह क्यों है
+- 0:23 किस काम आता है
+- 0:29 आप क्या कर सकते हैं
+- 0:54 MCP से कैसे करें
+- 1:15 समापन
+
+Shown where (EN):
+- 0:05 Open the lower half of Review
+- 0:17 Why: money goes to verified accounts
+- 0:23 Who uses it
+- 0:28 Payout block and bank check
+- 0:43 History, photo and police verification
+- 0:54 MCP: hosts_host, finance_record_bank_check
 

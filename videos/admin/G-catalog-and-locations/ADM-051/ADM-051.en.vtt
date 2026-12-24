@@ -1,0 +1,101 @@
+WEBVTT
+
+1
+00:00:05.849 --> 00:00:10.124
+A sub-category has one more section in its
+dialog: Hosting.
+
+2
+00:00:10.787 --> 00:00:14.074
+It holds the hosting rules for pods of
+this kind.
+
+3
+00:00:15.952 --> 00:00:16.852
+Why?
+
+4
+00:00:17.327 --> 00:00:22.477
+It sets how many people a pod needs,
+and how many co-hosts it can have.
+
+5
+00:00:23.282 --> 00:00:25.707
+Catalog and pod teams use it.
+
+6
+00:00:26.461 --> 00:00:31.936
+Min number of pax is the fewest people the
+activity needs, from zero to fifty.
+
+7
+00:00:32.649 --> 00:00:34.486
+A doubles game needs four.
+
+8
+00:00:35.136 --> 00:00:38.486
+A host sizing a pod here cannot go below
+it.
+
+9
+00:00:39.099 --> 00:00:41.011
+Zero means no minimum.
+
+10
+00:00:41.811 --> 00:00:46.278
+Allow Co-Hosts turns co-hosting on,
+and then you set the maximum,
+
+11
+00:00:46.299 --> 00:00:47.649
+from one to five.
+
+12
+00:00:48.438 --> 00:00:53.455
+Challenge Tools sets the universal tools,
+the default presets and the default
+
+13
+00:00:53.476 --> 00:00:55.963
+challenge template for this activity.
+
+14
+00:00:56.625 --> 00:00:59.676
+Its editor belongs to the Challenges
+console.
+
+15
+00:01:00.338 --> 00:01:04.101
+Collapsed sections show a count when
+something needs fixing.
+
+16
+00:01:04.763 --> 00:01:06.638
+We close the dialog here.
+
+17
+00:01:07.442 --> 00:01:08.717
+Do it with MCP.
+
+18
+00:01:08.980 --> 00:01:13.180
+Ask the assistant to allow up to two
+co-hosts on a sub-category.
+
+19
+00:01:13.867 --> 00:01:18.135
+It reads pods categories,
+then runs pods update category with a
+
+20
+00:01:18.155 --> 00:01:19.055
+reason.
+
+21
+00:01:19.555 --> 00:01:23.280
+The Challenge Tools editor lives in the
+Challenges connector.
+
+22
+00:01:25.088 --> 00:01:26.526
+Thanks for watching.

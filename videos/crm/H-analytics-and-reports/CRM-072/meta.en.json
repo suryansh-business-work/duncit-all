@@ -1,0 +1,159 @@
+{
+  "id": "CRM-072",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "Analytics and reports"
+  },
+  "order": 4,
+  "language": "en",
+  "summary": "Read the funnel totals, the bottleneck and where leads are lost, plus the MCP funnel tool.",
+  "covers": [
+    {
+      "topic": "Leads, won, lost and the two rates",
+      "start": 18.2,
+      "time": "0:18",
+      "seg": "s04"
+    },
+    {
+      "topic": "Expected wins, days to win, stale",
+      "start": 31.8,
+      "time": "0:31",
+      "seg": "s05"
+    },
+    {
+      "topic": "Bottleneck and the warning banner",
+      "start": 46.8,
+      "time": "0:46",
+      "seg": "s06"
+    },
+    {
+      "topic": "Lost leads and By lead type",
+      "start": 59.2,
+      "time": "0:59",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: bottleneck and losses",
+      "start": 75,
+      "time": "1:15",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 99.97,
+  "title": "Funnel: lost reasons, bottleneck and KPIs",
+  "description": "The totals row of the CRM Leads Funnel: leads, open, won, lost, win rate, lead to win, expected wins, days to win and stale leads, each with its meaning on hover. Then the Bottleneck chip, the banner for leads whose status is no longer a stage, the Lost leads card and the By lead type card.",
+  "labels": [
+    "CRM",
+    "Leads Funnel",
+    "KPIs",
+    "bottleneck",
+    "lost leads",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 11.5,
+      "time": "0:11",
+      "title": "Why it exists"
+    },
+    {
+      "start": 14.36,
+      "time": "0:14",
+      "title": "Who uses it"
+    },
+    {
+      "start": 17.9,
+      "time": "0:17",
+      "title": "What you can do"
+    },
+    {
+      "start": 74.74,
+      "time": "1:14",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 93.76,
+      "time": "1:33",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_lead_funnel",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "What is the bottleneck stage and why do we lose leads?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-072.en.1080p.mp4",
+    "CRM-072.en.720p.mp4",
+    "CRM-072.en.480p.mp4",
+    "CRM-072.en.360p.mp4",
+    "CRM-072.en.srt",
+    "CRM-072.en.vtt",
+    "CRM-072.en.transcript.txt",
+    "CRM-072.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-072.en.1080p.mp4",
+      "bytes": 15780776
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-072.en.720p.mp4",
+      "bytes": 7032520
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-072.en.480p.mp4",
+      "bytes": 3932193
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-072.en.360p.mp4",
+      "bytes": 2516891
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only: the page is only hovered and scrolled. Numbers are the live production numbers on the day of recording. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T06:18:40.105Z",
+  "playlist_dir": "H-analytics-and-reports"
+}

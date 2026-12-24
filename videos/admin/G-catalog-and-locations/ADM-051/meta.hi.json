@@ -1,0 +1,172 @@
+{
+  "id": "ADM-051",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "कैटलॉग और लोकेशन"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "Sub-category के hosting rules। आप group size और co-hosts section, minimum people setting, co-hosts switch और Challenge Tools section देखेंगे (बिना सेव किए बंद)।",
+  "covers": [
+    {
+      "topic": "The Hosting section",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: people and co-hosts",
+      "start": 15.3,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 23.2,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Minimum people",
+      "start": 27,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Co-hosts",
+      "start": 44.8,
+      "time": "0:44",
+      "seg": "s05"
+    },
+    {
+      "topic": "Challenge Tools",
+      "start": 52.2,
+      "time": "0:52",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: pods_categories, pods_update_category",
+      "start": 71.1,
+      "time": "1:11",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 94.57,
+  "title": "Category डायलॉग: होस्टिंग रूल्स और challenge tools",
+  "description": "Sub-category के hosting rules। आप group size और co-hosts section, minimum people setting, co-hosts switch और Challenge Tools section देखेंगे (बिना सेव किए बंद)।",
+  "labels": [
+    "Admin",
+    "categories",
+    "hosting",
+    "co-hosts",
+    "challenge tools"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 22.86,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 26.68,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 70.77,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 89.67,
+      "time": "1:29",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "pods_categories",
+      "mode": "R"
+    },
+    {
+      "name": "pods_update_category",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Allow up to 2 co-hosts on the subcategory 'Pottery'.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-051.hi.1080p.mp4",
+    "ADM-051.hi.720p.mp4",
+    "ADM-051.hi.480p.mp4",
+    "ADM-051.hi.360p.mp4",
+    "ADM-051.hi.srt",
+    "ADM-051.hi.vtt",
+    "ADM-051.hi.transcript.txt",
+    "ADM-051.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-051.hi.1080p.mp4",
+      "bytes": 11781039
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-051.hi.720p.mp4",
+      "bytes": 5630488
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-051.hi.480p.mp4",
+      "bytes": 3184415
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-051.hi.360p.mp4",
+      "bytes": 2073591
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T05:58:57.182Z",
+  "playlist_dir": "G-catalog-and-locations",
+  "needs_decision": "The dialog is opened on the real Art sub-category and cancelled without any change. The Challenge Tools editor belongs to the Challenges console and is only described."
+}

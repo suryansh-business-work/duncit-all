@@ -1,0 +1,70 @@
+{
+  "id": "CRM-071",
+  "lang": "en",
+  "duration": 92.18,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 13.43,
+      "text": "The CRM Leads Funnel shows how many leads reach each stage, where they wait too long, and where they are lost."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.08,
+      "end": 17.19,
+      "text": "One picture tells you where the pipeline leaks."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 17.84,
+      "end": 20.29,
+      "text": "Sales managers and team leads."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 20.95,
+      "end": 31.44,
+      "text": "Pick a lead type at the top, or keep All lead types. Below, filter by created date, lead source, city or owner, then press Apply."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 32.2,
+      "end": 45.04,
+      "text": "Each band is a stage. It shows how many leads reached it, how many are stale, and how many were lost there. Between bands, the share that moved on from the stage before."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 45.7,
+      "end": 54.52,
+      "text": "Scroll down for the rest. The brackets on the right group the stages into a Marketing half and a Sales half, ending at Won."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 55.17,
+      "end": 69.29,
+      "text": "Stage by stage puts it in a table: leads here now, reached, conversion, dropped, lost here, stale, average days, and win chance. You can search, choose columns and download it."
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 69.95,
+      "end": 83.59,
+      "text": "With MCP, ask for the funnel of venue leads. crm_crm_lead_funnel answers per stage with reached, here now, lost and stale, plus the bottleneck. It only reads."
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 85.27,
+      "end": 91.28,
+      "text": "Next, lost reasons, the bottleneck and the totals. Thanks for watching."
+    }
+  ]
+}

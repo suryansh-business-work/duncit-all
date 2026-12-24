@@ -1,0 +1,56 @@
+{
+  "id": "ONB-060",
+  "lang": "en",
+  "duration": 61.6,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 12.82,
+      "text": "The builder has a question canvas in the middle, a palette of question types on the right, and a Preview dialog."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.47,
+      "end": 18.5,
+      "text": "Authors need to arrange questions and see exactly what an applicant will see."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.17,
+      "end": 20.68,
+      "text": "Survey authors."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 21.34,
+      "end": 34.03,
+      "text": "Drag a type from the palette onto the canvas, or just click it to add it at the end. Each question card has a drag handle, and move up, move down, duplicate and remove buttons."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 34.69,
+      "end": 43.13,
+      "text": "Preview opens a dialog that shows the survey as an applicant will see it, so you can check the order and the wording before you publish."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 43.78,
+      "end": 55.35,
+      "text": "The assistant reorders questions through onboarding update external survey with a saved reason. Dragging, duplicating and the preview dialog exist only on the screen."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 57,
+      "end": 58.58,
+      "text": "Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+Reviewing a host (2): payout, history, photo and police verification
+
+The second half of the Review dialog holds the payout details, the bank check, the review history, the passport photo and the police verification.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:23 What it is used for
+0:28 What you can do
+0:54 Do it with MCP
+1:15 Outro
+
+MCP tools: hosts_host (read-only), finance_record_bank_check (read-only)
+Sample prompt: "For host HOST-DEMO-1, is the bank check passed and is police verification uploaded?"
+
+#Duncit #Onboarding #hosts #review #payout #bankcheck #policeverification

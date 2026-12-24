@@ -1,0 +1,22 @@
+Google Drive: browse, search and share
+MKT-076 · EN
+
+[0:05] What it is
+Google Drive brings your Drive into the portal: browse, search and share the files your reels and Media Library are made from.
+
+[0:14] Why it exists
+Why? Raw footage already lives on Drive, so there is no download and upload again.
+
+[0:21] Who uses it
+Managers and editors read it; sharing is for managers.
+
+[0:26] What you can do
+The note on top says which account Drive is read as. Here it is the service account, which sees only what is shared with it; connect a Google account to reach a whole Drive.
+Look in picks My Drive or a shared drive. Search by name, and filter by kind: video, picture, sound, PDF, document or folder.
+The table lists name, kind, size and owner. Each file can be downloaded, shared with someone, or imported into the Media Library. Nothing is shared with this account yet, so the table is empty.
+
+[1:07] Do it with MCP
+With MCP, ask: find the Diwali videos in our Drive. marketing_google_drive_search reads it. Sharing a file asks you to confirm, and import puts files into the Media Library.
+
+[1:23] Outro
+Next, Google Drive accounts: connect, default, service account. Thanks for watching.

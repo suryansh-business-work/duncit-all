@@ -1,6 +1,6 @@
 # MARKETING portal: master video index
 
-75 of 143 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+76 of 143 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
@@ -9,7 +9,7 @@
 | C | Social accounts and integrations | 15 | 15 |
 | D | Publishing and Pod promotions | 11 | 11 |
 | E | Direct Messages, Comments, Followers and DM Automation | 18 | 18 |
-| F | Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive | 19 | 22 |
+| F | Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive | 20 | 22 |
 | G | Outreach and Automation | 0 | 4 |
 | H | Campaigns | 0 | 23 |
 | I | Website experience: Website Campaigns and Website Occasions | 0 | 10 |
@@ -97,6 +97,7 @@
 | MKT-073 | F | Banners: make a pod banner and manage it | Banners: pod banner बनाएँ और manage करें | 3:53 | 3:57 |
 | MKT-074 | F | Media Library: tabs, upload and edit | Media Library: tabs, upload और edit | 1:40 | 1:40 |
 | MKT-075 | F | Media Library folders and stores (ImageKit, VPS, Drive) | Media Library folders और stores (ImageKit, VPS, Drive) | 1:32 | 1:35 |
+| MKT-076 | F | Google Drive: browse, search and share | Google Drive: browse, search और share | 1:31 | 1:37 |
 
 ## What is covered where (all playlists)
 
@@ -572,3 +573,10 @@
 | New folder | MKT-075 | 0:37 |
 | Move and delete | MKT-075 | 0:58 |
 | MCP: marketing_create_media_folder | MKT-075 | 1:08 |
+| What Google Drive is here | MKT-076 | 0:05 |
+| Why: footage already lives there | MKT-076 | 0:14 |
+| Who: managers and editors | MKT-076 | 0:22 |
+| Read as the service account | MKT-076 | 0:26 |
+| Look in, search and kinds | MKT-076 | 0:39 |
+| The files table | MKT-076 | 0:52 |
+| MCP: marketing_google_drive_search | MKT-076 | 1:07 |

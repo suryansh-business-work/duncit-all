@@ -1,0 +1,172 @@
+{
+  "id": "ADM-052",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "कैटलॉग और लोकेशन"
+  },
+  "order": 5,
+  "language": "hi",
+  "summary": "Home screen के vibe tabs की settings। आप light और dark mode में All tab icon, colour contrast, icon layout, Show all categories switch, और heading तथा sub-heading boxes देखेंगे।",
+  "covers": [
+    {
+      "topic": "Home vibe settings",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: the first thing on Home",
+      "start": 12.7,
+      "time": "0:12",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 19.1,
+      "time": "0:19",
+      "seg": "s03"
+    },
+    {
+      "topic": "The All tab icon",
+      "start": 23.1,
+      "time": "0:23",
+      "seg": "s04"
+    },
+    {
+      "topic": "Show all categories",
+      "start": 42.6,
+      "time": "0:42",
+      "seg": "s05"
+    },
+    {
+      "topic": "Heading and sub-heading",
+      "start": 55.9,
+      "time": "0:55",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: platform_branding, platform_update_branding",
+      "start": 71.5,
+      "time": "1:11",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 94.5,
+  "title": "Home vibe settings: All आइकन और हेडिंग",
+  "description": "Home screen के vibe tabs की settings। आप light और dark mode में All tab icon, colour contrast, icon layout, Show all categories switch, और heading तथा sub-heading boxes देखेंगे।",
+  "labels": [
+    "Admin",
+    "categories",
+    "home",
+    "vibe",
+    "branding"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 12.4,
+      "time": "0:12",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 18.75,
+      "time": "0:18",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 22.81,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 71.18,
+      "time": "1:11",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 89.59,
+      "time": "1:29",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "platform_branding",
+      "mode": "R"
+    },
+    {
+      "name": "platform_update_branding",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Set the Home vibe heading to 'Pick your vibe'.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-052.hi.1080p.mp4",
+    "ADM-052.hi.720p.mp4",
+    "ADM-052.hi.480p.mp4",
+    "ADM-052.hi.360p.mp4",
+    "ADM-052.hi.srt",
+    "ADM-052.hi.vtt",
+    "ADM-052.hi.transcript.txt",
+    "ADM-052.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-052.hi.1080p.mp4",
+      "bytes": 13617347
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-052.hi.720p.mp4",
+      "bytes": 6299636
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-052.hi.480p.mp4",
+      "bytes": 3443051
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-052.hi.360p.mp4",
+      "bytes": 2174690
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T06:05:16.464Z",
+  "playlist_dir": "G-catalog-and-locations",
+  "needs_decision": "Read only: the Save buttons are pointed at and never pressed, because these settings change what every member sees on Home."
+}

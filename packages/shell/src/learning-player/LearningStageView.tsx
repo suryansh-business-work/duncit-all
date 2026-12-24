@@ -25,8 +25,10 @@ export default function LearningStageView({ m }: Readonly<{ m: LearningPlayerMod
   const wake = idle.wake;
   return (
     <LearningStageContext.Provider value={m.container}>
+      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- the player takes its keyboard shortcuts on the frame that holds every control (WCAG 2.1.1) */}
       <Box
         role="group"
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the frame is where the shortcuts are typed, so it takes focus
         tabIndex={0}
         aria-label={t('mweb.tutorials.videoLabel', { vars: { title: source.variant.title } })}
         data-testid="learning-player"
@@ -40,6 +42,7 @@ export default function LearningStageView({ m }: Readonly<{ m: LearningPlayerMod
           '&:focus-visible': { outlineStyle: 'solid', outlineWidth: 2, outlineColor: 'primary.main', outlineOffset: -2 },
         }}
       >
+        {/* eslint-disable-next-line jsx-a11y/media-has-caption -- subtitles are drawn by LearningCaptionOverlay from the cue list, so the viewer can restyle them */}
         <Box
           component="video"
           ref={video.ref}

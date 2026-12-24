@@ -54,6 +54,7 @@ export default function AskForm({ onSubmit, busy, autoFocus = false }: Readonly<
           multiline
           minRows={1}
           maxRows={6}
+          // eslint-disable-next-line jsx-a11y/no-autofocus -- only inside the box the person just opened (WCAG 2.4.3)
           autoFocus={autoFocus}
           onKeyDown={onKeyDown}
         />

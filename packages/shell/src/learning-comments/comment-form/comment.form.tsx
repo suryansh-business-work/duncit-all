@@ -48,6 +48,7 @@ export default function CommentForm({ label, placeholder, submitLabel, initialTe
           multiline
           minRows={2}
           maxRows={8}
+          // eslint-disable-next-line jsx-a11y/no-autofocus -- only inside the box the person just opened (WCAG 2.4.3)
           autoFocus={autoFocus}
           hint={t('learning.comments.counter', { vars: { count: length, max: LEARNING_COMMENT_MAX } })}
         />

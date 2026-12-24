@@ -31,7 +31,15 @@ function RemoveReasonForm({ onClose, onRemove }: Readonly<Omit<Props, 'open'>>) 
       <DialogTitle id="remove-comment-title">{t('learning.comments.removeTitle')}</DialogTitle>
       <DialogContent>
         <DialogContentText sx={{ mb: 2 }}>{t('learning.comments.removeBody')}</DialogContentText>
-        <RhfTextField control={control} name="reason" label={t('learning.comments.removeReason')} multiline minRows={2} autoFocus />
+        <RhfTextField
+          control={control}
+          name="reason"
+          label={t('learning.comments.removeReason')}
+          multiline
+          minRows={2}
+          // eslint-disable-next-line jsx-a11y/no-autofocus -- only inside the box the person just opened (WCAG 2.4.3)
+          autoFocus
+        />
       </DialogContent>
       <DialogActions>
         <DuncitButton variant="text" onClick={onClose} disabled={formState.isSubmitting}>

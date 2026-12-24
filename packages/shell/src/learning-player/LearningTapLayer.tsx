@@ -110,6 +110,8 @@ export default function LearningTapLayer({ playing, onToggle, onSeekBy, onFullsc
 
   return (
     <Box
+      // A pointer shortcut only: the keyboard has the play button and the frame's keys, so this layer is not a control of its own.
+      role="presentation"
       data-testid="learning-tap-layer"
       onClick={onClick}
       onTouchStart={onTouchStart}

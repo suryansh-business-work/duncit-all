@@ -70,6 +70,7 @@ export default function CommentBody({ comment, api, highlighted }: Readonly<Prop
             label={t('learning.comments.editLabel')}
             submitLabel={t('learning.comments.saveEdit')}
             initialText={comment.text}
+            // eslint-disable-next-line jsx-a11y/no-autofocus -- only inside the box the person just opened (WCAG 2.4.3)
             autoFocus
             onSubmit={async (text) => {
               const saved = await api.actions.edit(comment, text);
@@ -88,6 +89,7 @@ export default function CommentBody({ comment, api, highlighted }: Readonly<Prop
               label={t('learning.comments.replying', { vars: { name: comment.author_name } })}
               submitLabel={t('learning.comments.sendReply')}
               initialText={replyDraft(comment)}
+              // eslint-disable-next-line jsx-a11y/no-autofocus -- only inside the box the person just opened (WCAG 2.4.3)
               autoFocus
               onSubmit={async (text) => {
                 const posted = await api.actions.post(text, comment.id);

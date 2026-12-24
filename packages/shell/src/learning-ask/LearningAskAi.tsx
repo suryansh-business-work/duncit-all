@@ -64,7 +64,12 @@ function AskPanel({ portal, tutorialId, language, onOpenSource, variant = 'panel
       />
       <Divider />
       <Box sx={{ px: 2, pt: 1.5, pb: (theme) => `max(env(safe-area-inset-bottom), ${theme.spacing(1)})` }}>
-        <AskForm onSubmit={chat.ask} busy={chat.pending !== null} autoFocus={drawer} />
+        <AskForm
+          onSubmit={chat.ask}
+          busy={chat.pending !== null}
+          // eslint-disable-next-line jsx-a11y/no-autofocus -- only inside the box the person just opened (WCAG 2.4.3)
+          autoFocus={drawer}
+        />
       </Box>
     </Box>
   );

@@ -37,7 +37,12 @@ export default function AskThread({ lines, load, pending, failed, onAsk, onReloa
   }, [lines.length, pending, failed]);
 
   return (
-    <Box ref={scroller} role="region" tabIndex={0} sx={{ flex: 1, minHeight: 0, overflowY: 'auto', overscrollBehavior: 'contain', px: 2, py: 1.5 }} aria-label={t('learning.ask.logLabel')}>
+    <Box
+      ref={scroller}
+      role="region"
+      // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrolling log has to be reachable by keyboard (WCAG 2.1.1)
+      tabIndex={0}
+      sx={{ flex: 1, minHeight: 0, overflowY: 'auto', overscrollBehavior: 'contain', px: 2, py: 1.5 }} aria-label={t('learning.ask.logLabel')}>
       <Stack role="log" aria-live="polite" spacing={1.5}>
         {load === 'loading' && <LinearProgress role="status" aria-label={t('learning.ask.loading')} />}
         {load === 'error' && (

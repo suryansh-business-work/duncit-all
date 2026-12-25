@@ -17,12 +17,12 @@ import { asDeclared, declaredStyle } from './helpers/declaredStyle';
 const theme = createTheme();
 
 describe('LearningCaptionOverlay', () => {
-  const mount = (style: Partial<CaptionStyle> = {}, over: { line?: string | null; controlsVisible?: boolean; compact?: boolean } = {}) => {
+  const mount = (style: Partial<CaptionStyle> = {}, over: { line?: string | null; inset?: number; compact?: boolean } = {}) => {
     render(
       <LearningCaptionOverlay
         line={over.line === undefined ? 'Open the Venue Studio' : over.line}
         captionStyle={{ ...DEFAULT_CAPTION_STYLE, ...style }}
-        controlsVisible={over.controlsVisible ?? true}
+        inset={over.inset ?? 64}
         compact={over.compact}
       />,
     );
@@ -31,7 +31,7 @@ describe('LearningCaptionOverlay', () => {
   };
 
   it.each([null, ''])('draws nothing for the line %j', (line) => {
-    const { container } = render(<LearningCaptionOverlay line={line} captionStyle={DEFAULT_CAPTION_STYLE} controlsVisible />);
+    const { container } = render(<LearningCaptionOverlay line={line} captionStyle={DEFAULT_CAPTION_STYLE} inset={64} />);
     expect(container).toBeEmptyDOMElement();
   });
 
@@ -88,21 +88,18 @@ describe('LearningCaptionOverlay', () => {
   });
 
   it('keeps a bottom line clear of the controls while they show', () => {
-    const { place } = mount({ position: 'bottom' }, { controlsVisible: true });
-    expect(declaredStyle(place, 'bottom')).toBe(theme.spacing(10));
+    const { place } = mount({ position: 'bottom' }, { inset: 64 });
+    expect(declaredStyle(place, 'bottom')).toBe('calc(80px)');
     expect(declaredStyle(place, 'top')).toBe('');
   });
 
-  it.each([
-    ['the controls hide', { controlsVisible: false }],
-    ['it is the floating player', { controlsVisible: true, compact: true }],
-  ])('lets a bottom line drop to the edge when %s', (_when, over) => {
-    const { place } = mount({ position: 'bottom' }, over);
+  it('lets a bottom line drop to the edge when nothing is under it', () => {
+    const { place } = mount({ position: 'bottom' }, { inset: 0 });
     expect(declaredStyle(place, 'bottom')).toBe(theme.spacing(2));
   });
 
   it('puts a top line at the top edge, whatever the controls do', () => {
-    const { place } = mount({ position: 'top' }, { controlsVisible: true });
+    const { place } = mount({ position: 'top' }, { inset: 64 });
     expect(declaredStyle(place, 'top')).toBe(theme.spacing(2));
     expect(declaredStyle(place, 'bottom')).toBe('');
   });
@@ -182,6 +179,11 @@ describe('LearningPreload', () => {
     expect(video).toHaveAttribute('hidden');
     expect(video).toHaveAttribute('aria-hidden', 'true');
     expect(video).toHaveAttribute('tabindex', '-1');
+  });
+
+  it('buffers the other language of the playing video', () => {
+    render(<LearningPreload url="https://cdn.test/hindi.mp4" eager />);
+    expect(screen.getByTestId('learning-preload-language')).toHaveAttribute('preload', 'auto');
   });
 });
 

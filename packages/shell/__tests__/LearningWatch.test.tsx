@@ -437,3 +437,47 @@ describe('LearningWatch — what the server says is done', () => {
     expect(screen.getByTestId('learning-preload')).toHaveAttribute('preload', 'metadata');
   });
 });
+
+describe('LearningWatch — theater and the next video', () => {
+  const rows = [row('a'), row('b')];
+  const COMMENTS = { key: 'comments', label: 'Comments', content: <p>The comment thread</p> };
+  const layout = () => screen.getByTestId('learning-player').closest('[data-theater]');
+
+  afterEach(() => {
+    localStorage.clear();
+    vi.unstubAllGlobals();
+  });
+
+  it('gives the video the whole width with the T key and back, without remounting it', async () => {
+    mountList(rows);
+    await screen.findByRole('list', { name: 'Videos' });
+    const video = videoEl();
+    expect(layout()?.getAttribute('data-theater')).toBe('false');
+
+    fireEvent.keyDown(screen.getByTestId('learning-player'), { key: 't' });
+    expect(layout()?.getAttribute('data-theater')).toBe('true');
+    expect(videoEl()).toBe(video);
+
+    fireEvent.keyDown(screen.getByTestId('learning-player'), { key: 't' });
+    expect(layout()?.getAttribute('data-theater')).toBe('false');
+  });
+
+  it('names the next video on a phone and opens the playlist tab from it', async () => {
+    vi.stubGlobal('matchMedia', (media: string) => ({ matches: true, media, addEventListener: vi.fn(), removeEventListener: vi.fn(), addListener: vi.fn(), removeListener: vi.fn() }));
+    mountList(rows, { extraTabs: [COMMENTS] });
+    fireEvent.click(await screen.findByRole('tab', { name: 'Comments' }));
+    expect(screen.queryByRole('list', { name: 'Videos' })).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: /Next video: Video b/ }));
+
+    expect(screen.getByRole('list', { name: 'Videos' })).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'Videos' }).getAttribute('aria-selected')).toBe('true');
+  });
+
+  it('offers only the playlist on the last video', async () => {
+    vi.stubGlobal('matchMedia', (media: string) => ({ matches: true, media, addEventListener: vi.fn(), removeEventListener: vi.fn(), addListener: vi.fn(), removeListener: vi.fn() }));
+    mountList(rows, { extraTabs: [COMMENTS], currentId: 'b' });
+
+    expect((await screen.findByTestId('learning-next-strip')).textContent).toBe('Open the playlist');
+  });
+});

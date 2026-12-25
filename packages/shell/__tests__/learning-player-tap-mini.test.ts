@@ -15,7 +15,6 @@ import {
   MINI_VISIBLE_RATIO,
   isOutOfView,
   showsMini,
-  stillDismissed,
   type MiniInputs,
 } from '../src/learning-player/learningMini';
 
@@ -129,29 +128,20 @@ describe('MINI_THRESHOLDS', () => {
 });
 
 describe('showsMini', () => {
-  const floating: MiniInputs = { started: true, enabled: true, outOfView: true, dismissed: false, suspended: false };
+  const floating: MiniInputs = { running: true, enabled: true, outOfView: true, dismissed: false, suspended: false };
 
-  it('floats a started player that is out of view, allowed, not closed and not already on its own', () => {
+  it('floats a running player that is out of view, allowed, not closed and not already on its own', () => {
     expect(showsMini(floating)).toBe(true);
   });
 
   it.each<[string, Partial<MiniInputs>]>([
-    ['it has not started', { started: false }],
+    ['it is not running', { running: false }],
     ['the viewer turned it off', { enabled: false }],
     ['the player is in view', { outOfView: false }],
     ['the viewer closed it', { dismissed: true }],
     ['it is full screen or picture-in-picture', { suspended: true }],
   ])('does not float when %s', (_reason, change) => {
     expect(showsMini({ ...floating, ...change })).toBe(false);
-  });
-});
-
-describe('stillDismissed', () => {
-  it('lasts only while the player is closed and still out of view', () => {
-    expect(stillDismissed(true, true)).toBe(true);
-    expect(stillDismissed(true, false)).toBe(false);
-    expect(stillDismissed(false, true)).toBe(false);
-    expect(stillDismissed(false, false)).toBe(false);
   });
 });
 

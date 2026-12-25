@@ -95,3 +95,14 @@ describe('AppHeader', () => {
     await u.click(screen.getByLabelText('Close apps'));
   });
 });
+
+describe('AppHeader on a narrow screen that asked for the compact header', () => {
+  it('moves the portal’s buttons into one menu and lets the name wrap', () => {
+    renderHeader('light', { compact: true, actions: <button type="button">Add upload</button>, onOpenAgent: vi.fn() });
+
+    expect(screen.getByTestId('shell-header-more')).toBeInTheDocument();
+    expect(screen.getByTestId('shell-header-agent')).toBeInTheDocument();
+    expect(screen.getByText('Add upload')).toBeInTheDocument();
+    expect(screen.getByText('Duncit CRM').className).not.toContain('noWrap');
+  });
+});

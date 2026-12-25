@@ -186,3 +186,51 @@ describe('AppShell', () => {
     expect(sidebar).toHaveStyle({ height: aboveBar });
   });
 });
+
+describe('AppShell on a phone', () => {
+  const asPhone = () => {
+    const before = globalThis.matchMedia;
+    globalThis.matchMedia = ((query: string) => ({
+      matches: query.includes('max-width'),
+      media: query,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+      addListener: () => undefined,
+      removeListener: () => undefined,
+    })) as unknown as typeof globalThis.matchMedia;
+    return () => {
+      globalThis.matchMedia = before;
+    };
+  };
+
+  beforeEach(() => {
+    mockQuery.mockReturnValue({
+      data: { branding: { portals_logo_url: '/l.png', app_name: 'Acme' } },
+      loading: false,
+      refetch: vi.fn().mockResolvedValue(undefined),
+    } as never);
+  });
+
+  it('keeps the usual header and Agent tab unless the console asks for the compact one', () => {
+    const restore = asPhone();
+    renderShell();
+
+    expect(screen.queryByTestId('shell-header-more')).toBeNull();
+    expect(screen.getByTestId('shell-agent-dock-tab')).toBeInTheDocument();
+    restore();
+  });
+
+  it('offers the Agent from the header menu instead of a tab over the page', async () => {
+    const restore = asPhone();
+    renderShell({ compactPhoneHeader: true });
+    const u = userEvent.setup();
+
+    expect(screen.queryByTestId('shell-agent-dock-tab')).toBeNull();
+    await u.click(screen.getByTestId('shell-header-more'));
+    await u.click(screen.getByTestId('shell-header-agent'));
+    await u.click(await screen.findByTestId('shell-agent-close'));
+
+    await waitFor(() => expect(screen.queryByTestId('shell-agent-close')).toBeNull());
+    restore();
+  });
+});

@@ -85,15 +85,14 @@ export function useGroupAdmin(ref: WaGroupRef) {
     pending,
     invite,
     people,
-    post: async (post: WaGroupPostValues) => {
-      await act('post', async () => {
+    post: (post: WaGroupPostValues) =>
+      act('post', async () => {
         const { waPostToGroup } = await gqlRequest(CrmAppWaPostToGroupDocument, {
           input: { ...ref, ...post },
         });
         // The gateway took the call but WhatsApp did not deliver it: say so in its words.
         if (waPostToGroup?.status === 'FAILED') throw new Error(waPostToGroup.error);
-      });
-    },
+      }),
     rename: async (text: string) => {
       await act('rename', async () => {
         await gqlRequest(CrmAppWaRenameGroupDocument, { input: { ...ref, text } });

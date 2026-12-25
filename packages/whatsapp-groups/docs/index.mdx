@@ -28,7 +28,7 @@ One panel, mounted in Communications › WhatsApp › Groups and CRM › WhatsAp
 
 - A group is picked by the linked number and its JID; names are for people.
 - Taking people out, removing admin and resetting the invite link ask first.
-- WhatsApp's own refusal is shown in the toast.
+- WhatsApp's own refusal is shown in the toast. A post is cleared only when it goes through: a refused or failed one stays in the composer to send again.
 - Forms are React Hook Form + Zod; the rules live in `@duncit/forms/schemas` (`makeWaGroup*Schema`), shared with the Duncit CRM app; numbers are checked with `@duncit/regex` `PHONE_INTL_PLUS`, pictures must be https.
 - Copy lives under `marketing.waHub.*` (server first, bundled fallback).
 

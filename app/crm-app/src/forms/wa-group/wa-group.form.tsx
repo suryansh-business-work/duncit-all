@@ -120,19 +120,23 @@ export function WaGroupPeopleForm({
   );
 }
 
-/** A post into the group: words, a picture's address, or both. */
+/** A post into the group: words, a picture's address, or both. Cleared once it is sent. */
 export function WaGroupPostForm({
   busy,
   onSubmit,
-}: Readonly<{ busy: boolean; onSubmit: (post: WaGroupPostValues) => Promise<void> }>) {
+}: Readonly<{ busy: boolean; onSubmit: (post: WaGroupPostValues) => Promise<boolean> }>) {
   const { t } = useTranslation();
   const resolver = useMemo(
     () => formResolver<WaGroupPostValues>(makeWaGroupPostSchema(waGroupMessages(t))),
     [t],
   );
-  const { control, handleSubmit } = useForm<WaGroupPostValues>({
+  const { control, handleSubmit, reset } = useForm<WaGroupPostValues>({
     defaultValues: { text: '', image_url: '' },
     resolver,
+  });
+  // A refused post stays in the form, to be sent again.
+  const send = handleSubmit(async (post) => {
+    if (await onSubmit(post)) reset();
   });
   return (
     <YStack gap="$2" testID="wa-group-post">
@@ -153,7 +157,7 @@ export function WaGroupPostForm({
       <DuncitButton
         label={t('marketing.waHub.send')}
         disabled={busy}
-        onPress={handleSubmit(onSubmit)}
+        onPress={send}
         testID="wa-group-post-send"
       />
     </YStack>

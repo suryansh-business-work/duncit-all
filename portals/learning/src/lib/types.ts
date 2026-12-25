@@ -27,6 +27,8 @@ export interface LearningCard {
   playlist: string | null;
   portal: string | null;
   pair_key: string | null;
+  /** The one language this video exists in; null when it has both. */
+  only_language?: LearningLanguage | null;
   /** Counts for the UNIQUE video (the EN and HI recordings of a pair are summed by the server). */
   view_count: number;
   like_count: number;
@@ -37,6 +39,29 @@ export interface LearningCard {
 
 export interface LearningCardsData {
   staffLearnings: { rows: LearningCard[]; page: number; has_more: boolean };
+}
+
+/** One playlist of a console as its header needs it (`staffLearningPlaylists`), without its videos. */
+export interface LearningPlaylistSummary {
+  /** Null for the videos filed in no playlist. */
+  playlist: string | null;
+  /** "unfiled" for the videos filed in no playlist. */
+  slug: string;
+  videos_total: number;
+  videos_completed: number;
+  videos_started: number;
+  total_seconds: number;
+  /** Its first video, which its short link names. */
+  lead_id: string;
+}
+
+export interface LearningPlaylistsData {
+  staffLearningPlaylists: LearningPlaylistSummary[];
+}
+
+/** Where a short link leads (`staffLearningLink`); null when the person may not open it or it is gone. */
+export interface LearningLinkData {
+  staffLearningLink: { portal: string; playlist: string | null; slug: string | null; tutorial_id: string } | null;
 }
 
 /** A staff portal the person may watch, with its unique-video count and volume. */

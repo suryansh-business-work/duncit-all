@@ -3,6 +3,7 @@ import { useTranslation } from '@duncit/shell';
 import LabeledProgress from '../../components/LabeledProgress';
 import { formatPercent } from '../../lib/format';
 import type { LearningColleaguePage } from '../../lib/types';
+import { hasRanking } from './useColleagues';
 
 /**
  * Your bar next to the team's average, with a plain sentence that says who is
@@ -32,7 +33,7 @@ export default function CompareSummary({ page }: Readonly<{ page: LearningCollea
         text={t('learning.compare.average', { vars: { percent: formatPercent(average) } })}
       />
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-        {page.my_rank
+        {page.my_rank && hasRanking(page)
           ? t('learning.compare.rank', { vars: { rank: page.my_rank, size: page.team_size } })
           : t('learning.compare.teamSize', { count: page.team_size })}
       </Typography>

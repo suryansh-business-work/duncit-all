@@ -1,5 +1,6 @@
 import { logs } from '@duncit/logs';
 import type { Translate } from '@duncit/shell';
+import { roleTitle } from '@duncit/utils';
 import type { LearningCard, LearningProgress, StaffLearningPortal } from './types';
 
 /** This console's logger. */
@@ -27,6 +28,10 @@ export const playlistPath = (portal: string, slug: string) => `${portalPath(port
 export const TEAM_PATH = '/team';
 export const userReportPath = (userId: string) => `${TEAM_PATH}/${encodeURIComponent(userId)}`;
 
+/** A playlist's short permanent address: `/l/<id of one of its videos>`, which survives a rename and reads in any language. */
+export const LINK_PATH = '/l';
+export const playlistLinkPath = (tutorialId: string) => `${LINK_PATH}/${encodeURIComponent(tutorialId)}`;
+
 export interface WatchPathOptions {
   /** The playlist slug the viewer is going through. */
   list?: string | null;
@@ -51,21 +56,26 @@ export function watchPath(id: string, options: WatchPathOptions = {}): string {
 /** A path as the full address anyone can open (the page's own origin). */
 export const absoluteUrl = (path: string, origin: string = globalThis.location?.origin ?? ''): string => `${origin}${path}`;
 
+const SLUG_MAX = 80;
+const joinSlug = (text: string, separators: RegExp): string => text.toLowerCase().split(separators).filter(Boolean).join('-').slice(0, SLUG_MAX);
+
 /**
  * A playlist's value in the URL: its label in lower case, every run of
- * characters that are not letters or digits turned into one dash. The server's
- * `LearningPlaylistProgress.slug` is built the same way.
+ * characters that are not letters, their marks (Hindi matras) or digits turned
+ * into one dash; a Latin accent is dropped. The server's `playlistSlug` is
+ * built the same way.
  */
-export const playlistSlug = (label: string): string =>
-  label
-    .normalize('NFKD')
-    .toLowerCase()
-    .replaceAll(/[^\p{L}\p{N}]+/gu, '-')
-    .replaceAll(/^-+|-+$/g, '');
+export const playlistSlug = (label: string): string => joinSlug(label.normalize('NFKD').replaceAll(/[\u0300-\u036f]/g, ''), /[^\p{L}\p{M}\p{N}]+/u);
 
-/** True when a URL's slug names this playlist label (compared after the same clean-up). */
+/** The slug as it was built before marks were kept: links shared then must still open. */
+const strippedSlug = (label: string): string => joinSlug(label.normalize('NFKD'), /[^\p{L}\p{N}]+/u);
+
+/** The address of the videos filed under no playlist. */
+export const UNFILED_SLUG = 'unfiled';
+
+/** True when a URL's slug names this playlist label (compared after the same clean-up, old form included). */
 export const matchesSlug = (label: string | null | undefined, slug: string): boolean =>
-  Boolean(label) && playlistSlug(label as string) === playlistSlug(slug);
+  Boolean(label) && (playlistSlug(label as string) === playlistSlug(slug) || strippedSlug(label as string) === strippedSlug(slug));
 
 /**
  * A portal's name: the server's label, else the shipped name for its key
@@ -81,9 +91,11 @@ export function portalName(t: Translate, entry: Pick<StaffLearningPortal, 'porta
 /** What the progress helpers read: a card, or a watch-page row (whose progress may be left out). */
 type ProgressSource = Pick<LearningCard, 'watched_by_me'> & { my_progress?: LearningProgress | null };
 
-/** Done when the server counted it complete, or it was marked watched. */
-export const isDone = (card: ProgressSource): boolean =>
-  Boolean(card.my_progress?.completed) || card.watched_by_me;
+/** Done only when the server counted it complete (90% watched): the one rule every screen shares. */
+export const isDone = (card: ProgressSource): boolean => Boolean(card.my_progress?.completed);
+
+/** Opened but not finished yet. */
+export const isStarted = (card: ProgressSource): boolean => !isDone(card) && (card.watched_by_me || (card.my_progress?.watched_pct ?? 0) > 0);
 
 /** 0 to 100: how much of the video the person has covered. */
 export function cardPercent(card: ProgressSource): number {
@@ -133,3 +145,13 @@ export function initialsOf(name: string): string {
   const last = words.length > 1 ? words[words.length - 1].charAt(0) : '';
   return `${first}${last}`.toUpperCase();
 }
+
+/** Short words a role key holds that stay in capitals: `CRM_MANAGER` reads "CRM Manager". */
+const ROLE_ACRONYMS = new Set(['AI', 'CRM', 'HR', 'IT', 'MCP']);
+
+/** A role key in words. */
+export const roleName = (role: string): string =>
+  roleTitle(role)
+    .split(' ')
+    .map((word) => (ROLE_ACRONYMS.has(word.toUpperCase()) ? word.toUpperCase() : word))
+    .join(' ');

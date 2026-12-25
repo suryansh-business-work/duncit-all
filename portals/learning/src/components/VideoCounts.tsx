@@ -12,7 +12,7 @@ export interface VideoCountsValue {
   comments: number;
 }
 
-export interface VideoCountsProps extends VideoCountsValue {
+export interface VideoCountsProps extends Pick<VideoCountsValue, 'views'>, Partial<Pick<VideoCountsValue, 'likes' | 'comments'>> {
   /** Where it sits: the watch page header is a little bigger than a card. */
   size?: 'small' | 'medium';
 }
@@ -31,7 +31,8 @@ function Figure({ icon, text, label }: Readonly<{ icon: ReactNode; text: string;
 
 /**
  * How many times a video was watched, liked and commented on, in the reader's
- * short form (1.2K) with the exact number in the screen-reader name.
+ * short form (1.2K) with the exact number in the screen-reader name. A figure
+ * that is shown elsewhere on the page is left out.
  */
 export default function VideoCounts({ views, likes, comments, size = 'small' }: Readonly<VideoCountsProps>) {
   const { t } = useTranslation();
@@ -39,8 +40,8 @@ export default function VideoCounts({ views, likes, comments, size = 'small' }: 
   return (
     <Stack component="ul" direction="row" spacing={1.5} aria-label={t('learning.counts.label')} sx={{ m: 0, p: 0, listStyle: 'none', flexWrap: 'wrap' }} data-testid="video-counts">
       <Figure icon={<VisibilityOutlinedIcon {...icon} />} text={formatCompact(views)} label={t('learning.counts.views', { count: views })} />
-      <Figure icon={<ThumbUpOutlinedIcon {...icon} />} text={formatCompact(likes)} label={t('learning.counts.likes', { count: likes })} />
-      <Figure icon={<ChatBubbleOutlinedIcon {...icon} />} text={formatCompact(comments)} label={t('learning.counts.comments', { count: comments })} />
+      {likes !== undefined && <Figure icon={<ThumbUpOutlinedIcon {...icon} />} text={formatCompact(likes)} label={t('learning.counts.likes', { count: likes })} />}
+      {comments !== undefined && <Figure icon={<ChatBubbleOutlinedIcon {...icon} />} text={formatCompact(comments)} label={t('learning.counts.comments', { count: comments })} />}
     </Stack>
   );
 }

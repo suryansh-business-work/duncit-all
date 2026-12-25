@@ -7,6 +7,9 @@ import type { LearningColleaguePage, LearningColleaguesData } from '../../lib/ty
 /** People shown per page; the server caps it at 50. */
 export const COLLEAGUES_PAGE_SIZE = 10;
 
+/** False while nobody has finished anything: a ranking of equal zeros says nothing, so none is shown. */
+export const hasRanking = (page: LearningColleaguePage): boolean => page.average_percent_complete > 0 || page.rows.some((row) => row.percent_complete > 0);
+
 export interface ColleaguesState {
   page: LearningColleaguePage | undefined;
   /** Nothing to show yet (first load). */

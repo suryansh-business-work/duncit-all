@@ -4,7 +4,7 @@ import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import CloseIcon from '@mui/icons-material/Close';
 import { Box, Drawer, Fab, Stack } from '@mui/material';
 import { DuncitIconButton } from '@duncit/buttons';
-import { LearningAskAi, useTranslation, type LearningAskSource } from '@duncit/shell';
+import { aboveFooter, LearningAskAi, useTranslation, type LearningAskSource } from '@duncit/shell';
 import { watchPath } from '../lib/learning';
 import { readLearningLanguage } from '../lib/useLearningLanguage';
 
@@ -38,8 +38,12 @@ export default function AskAiLauncher() {
         onClick={() => setOpen(true)}
         sx={{
           position: 'fixed',
-          right: (theme) => `max(${theme.spacing(2)}, env(safe-area-inset-right))`,
-          bottom: (theme) => `max(${theme.spacing(2)}, env(safe-area-inset-bottom))`,
+          // From tablets up the Agent's tab sits on this edge, so the button stands clear of it.
+          right: {
+            xs: (theme) => `max(${theme.spacing(2)}, env(safe-area-inset-right))`,
+            sm: (theme) => theme.spacing(7),
+          },
+          bottom: (theme) => aboveFooter(theme.spacing(2)),
           zIndex: (theme) => theme.zIndex.fab,
         }}
       >

@@ -1,3 +1,4 @@
+import { formatBytes } from '@duncit/utils';
 /**
  * Numbers the Learning screens show. `Intl` does the units, so no unit name or
  * separator is typed here and each one follows the reader's language.
@@ -16,6 +17,15 @@ export const formatMinutes = (minutes: number): string =>
 /** "1.2 GB" */
 export const formatGigabytes = (bytes: number): string =>
   number(bytes / 1024 ** 3, { style: 'unit', unit: 'gigabyte', unitDisplay: 'short', maximumFractionDigits: 1 });
+
+/**
+ * A stored size as "1.2 GB", or in smaller units when gigabytes would round to
+ * nothing; null when no size is recorded, so nobody reads "0 GB" for "not known".
+ */
+export const formatStorage = (bytes: number | null | undefined): string | null => {
+  if (!bytes) return null;
+  return bytes < 0.05 * 1024 ** 3 ? formatBytes(bytes) : formatGigabytes(bytes);
+};
 
 /** A 0 to 100 figure as "72%". */
 export const formatPercent = (percent: number): string => number(percent / 100, { style: 'percent', maximumFractionDigits: 0 });

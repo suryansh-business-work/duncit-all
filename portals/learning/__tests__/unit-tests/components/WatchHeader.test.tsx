@@ -22,16 +22,23 @@ const video = (over: Partial<StaffLearning> = {}) =>
   }) as StaffLearning;
 
 describe('WatchHeader', () => {
-  it('names the video, where it is filed, how many saw, liked and commented, and shares its address', () => {
+  it('names the video, where it is filed and how many saw it, leaving likes and comments to the action bar', () => {
     renderScreen(<WatchHeader video={video()} portalLabel="CRM" videoUrl="https://learning.test/watch/a" />, {});
 
     expect(screen.getByRole('heading', { level: 1, name: 'Making a call' })).toBeTruthy();
     expect(screen.getByText('CRM · Calling basics')).toBeTruthy();
     expect(screen.getByLabelText('2500 views').textContent).toBe('2.5K');
-    expect(screen.getByLabelText('40 likes')).toBeTruthy();
-    expect(screen.getByLabelText('6 comments')).toBeTruthy();
+    expect(screen.queryByLabelText('40 likes')).toBeNull();
+    expect(screen.queryByLabelText('6 comments')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Edit Making a call' })).toBeNull();
     expect(screen.getByTestId('engagement').getAttribute('data-share')).toBe('https://learning.test/watch/a');
     expect(screen.getByText(/Line one\./).textContent).toBe('Line one.\nLine two.');
+  });
+
+  it('gives a manager Edit beside the title', () => {
+    renderScreen(<WatchHeader video={video()} portalLabel="CRM" videoUrl="https://learning.test/watch/a" editable />, {});
+
+    expect(screen.getByRole('button', { name: 'Edit Making a call' })).toBeTruthy();
   });
 
   it('leaves out the filing line and the description when there are none', () => {

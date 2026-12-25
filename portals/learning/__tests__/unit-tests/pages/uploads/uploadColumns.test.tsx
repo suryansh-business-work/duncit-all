@@ -8,7 +8,7 @@ const fakeRows = (rows: ReturnType<typeof videoRow>[]) => async () => ({ rows, t
 const useT = () => renderHook(() => useTranslation()).result.current.t;
 
 function mount(rows: ReturnType<typeof videoRow>[]) {
-  const handlers = { onEdit: vi.fn(), onDelete: vi.fn(), onOpen: vi.fn(), onToggle: vi.fn() };
+  const handlers = { onEdit: vi.fn(), onDelete: vi.fn(), onOpen: vi.fn(), onToggle: vi.fn(), onDownload: vi.fn() };
   const columns = uploadColumns(useT(), handlers, (iso) => `at:${iso}`);
   render(<FakeUploadsTable columns={columns} fetchRows={fakeRows(rows)} getRowId={(row) => row.id} />);
   return { handlers, columns };
@@ -62,7 +62,27 @@ describe('the video table columns', () => {
   it('shows a dash for what a video does not have', async () => {
     mount([videoRow('n', { portal: null, playlist: null, pair_key: null, size_bytes: null })]);
     await screen.findByTestId('row-n');
-    for (const field of ['portal', 'playlist', 'pair_key', 'size_bytes']) expect(cell('n', field)).toHaveTextContent('\u2014');
+    for (const field of ['portal', 'playlist', 'pair_key']) expect(cell('n', field)).toHaveTextContent('\u2014');
+    expect(cell('n', 'size_bytes')).toHaveTextContent('Size not known');
+  });
+
+  it('downloads any row, drafts included, from its actions', async () => {
+    const row = videoRow('a', { status: 'DRAFT' });
+    const { handlers } = mount([row]);
+    await screen.findByTestId('row-a');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Download Video a' }));
+
+    expect(handlers.onDownload).toHaveBeenCalledWith(row);
+  });
+
+  it('pins the title and the actions only when the screen is wide enough', () => {
+    const t = useT();
+    const handlers = { onEdit: vi.fn(), onDelete: vi.fn(), onOpen: vi.fn(), onToggle: vi.fn(), onDownload: vi.fn() };
+    const pinned = (pin: boolean) => uploadColumns(t, handlers, String, pin).flatMap((column) => (column.pinned ? [`${column.field}:${column.pinned}`] : []));
+
+    expect(pinned(true)).toEqual(['title:left', 'actions:right']);
+    expect(pinned(false)).toEqual([]);
   });
 
   it('puts the row actions beside the video with the video named in each', async () => {

@@ -1,12 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
 import { screen, within } from '@testing-library/react';
 import { Route, Routes } from 'react-router';
-import { LegacyPortalRoute, learningRoutes, PlaylistRoute, PortalRoute, UserReportRoute, WatchRoute } from '../../../src/routes';
+import { LegacyPortalRoute, learningRoutes, PlaylistLinkRoute, PlaylistRoute, PortalRoute, UserReportRoute, WatchRoute } from '../../../src/routes';
 import { renderScreen } from '../helpers/render';
 
 vi.mock('../../../src/pages/dashboard/LearningDashboardPage', () => ({ default: () => <p>Dashboard page</p> }));
 vi.mock('../../../src/pages/portal/PortalLearningPage', () => ({ default: ({ portal }: { portal: string }) => <p>{`Portal page ${portal}`}</p> }));
 vi.mock('../../../src/pages/portal/PlaylistPage', () => ({ default: ({ portal, slug }: { portal: string; slug: string }) => <p>{`Playlist page ${portal}/${slug}`}</p> }));
+vi.mock('../../../src/pages/link/PlaylistLinkPage', () => ({ default: ({ id }: { id: string }) => <p>{`Playlist link ${id}`}</p> }));
 vi.mock('../../../src/pages/watch/WatchPage', () => ({ default: ({ id }: { id: string }) => <p>{`Watch page ${id}`}</p> }));
 vi.mock('../../../src/pages/team/TeamPage', () => ({ default: () => <p>Team page</p> }));
 vi.mock('../../../src/pages/team/UserReportPage', () => ({ default: ({ userId }: { userId: string }) => <p>{`Report page ${userId}`}</p> }));
@@ -29,6 +30,7 @@ describe('learningRoutes', () => {
     ['/p/crm', 'Portal page crm'],
     ['/p/crm/list/calling-basics', 'Playlist page crm/calling-basics'],
     ['/watch/abc', 'Watch page abc'],
+    ['/l/abc', 'Playlist link abc'],
     ['/team', 'Team page'],
     ['/team/u1', 'Report page u1'],
   ])('opens %s inside the signed-in wrapper', (route, text) => {
@@ -63,6 +65,7 @@ describe('route components without their address part', () => {
     ['portal', <PortalRoute key="p" />, '/'],
     ['playlist', <PlaylistRoute key="l" />, '/'],
     ['watch', <WatchRoute key="w" />, '/'],
+    ['playlist link', <PlaylistLinkRoute key="s" />, '/'],
     ['report', <UserReportRoute key="r" />, '/team'],
     ['legacy', <LegacyPortalRoute key="g" />, '/'],
   ])('sends the %s route back where it belongs', (_name, element, target) => {

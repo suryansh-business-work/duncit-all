@@ -1,3 +1,4 @@
+import { isObjectIdOrHexString } from 'mongoose';
 import { z } from 'zod';
 import { arr, bool, filled, finite, gte, int, lte, matches, maxItems, maxLen, num, obj, shape, str, trim, lowercase } from '@utils/zod-fields';
 // The server mirrors @duncit/regex URL_SLUG rather than importing it (see username.ts).
@@ -135,6 +136,13 @@ export const tutorialInputSchema = obj(
     pair_key: pairKey,
     renditions,
     size_bytes: videoBytes,
+    pair_with: str(
+      z
+        .string()
+        .refine((id) => id === '' || isObjectIdOrHexString(id), 'Pick the other language video from the list')
+        .optional(),
+      { transforms: [trim] }
+    ),
   }, { tests: TUTORIAL_INPUT_TESTS })
 );
 

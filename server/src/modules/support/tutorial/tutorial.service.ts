@@ -18,7 +18,8 @@ import {
 } from './tutorialEngagement.model';
 import { TutorialCommentLikeModel, TutorialCommentShareModel } from './tutorialCommentEngagement.model';
 import { isDuplicateKey, notFound, toObjectId, toTopicPub, toTutorialPub } from './tutorial.mappers';
-import { assertTutorialRules } from './tutorial.rules';
+import { assertTutorialRules, storedFile } from './tutorial.rules';
+import { linkPartner, planPairing, type Pairing } from './tutorialPairing';
 import { tutorialSettingsService } from './tutorialSettings.service';
 import { requestVideoCaptions } from '@modules/content/videoCaption/videoCaption.service';
 import { VideoCaptionModel } from '@modules/content/videoCaption/videoCaption.model';
@@ -129,6 +130,16 @@ const learningFields = (input: TutorialInput) => ({
   ...(input.size_bytes === undefined ? {} : { size_bytes: input.size_bytes }),
 });
 
+/** The size the upload recorded, for a save that sends none. */
+async function uploadedSize(input: TutorialInput): Promise<{ size_bytes?: number }> {
+  if (input.size_bytes) return {};
+  const file = await storedFile(input.video_url);
+  return file?.size_bytes ? { size_bytes: file.size_bytes } : {};
+}
+
+/** The fields a pairing adds to the video being saved. */
+const pairFields = (pairing: Pairing | null) => (pairing ? { pair_key: pairing.key } : {});
+
 /** A new video has its subtitles made; a refused request never fails the save. */
 const captionVideo = (doc: ITutorial, actorId: string) =>
   requestVideoCaptions({ owner_kind: 'TUTORIAL', owner_id: String(doc._id), video_url: doc.video_url, spoken: doc.language, actorId });
@@ -143,10 +154,14 @@ export const tutorialService = {
   async create(input: TutorialInput, actorId: string) {
     await assertTopicExists(input.topic);
     await assertTutorialRules(input, await tutorialSettingsService.get());
+    const pairing = await planPairing(input, null);
     const doc = await TutorialModel.create({
       ...tutorialFields(input),
+      ...pairFields(pairing),
+      ...(await uploadedSize(input)),
       created_by: Types.ObjectId.isValid(actorId) ? new Types.ObjectId(actorId) : null,
     });
+    await linkPartner(pairing);
     await captionVideo(doc, actorId);
     return toTutorialPub(doc);
   },
@@ -154,7 +169,7 @@ export const tutorialService = {
   async update(id: string, input: TutorialInput, actorId = '') {
     const _id = toObjectId(id, 'tutorial_id');
     await assertTopicExists(input.topic);
-    const current = await TutorialModel.findById(_id).select('video_url audio_versions').lean();
+    const current = await TutorialModel.findById(_id).select('video_url audio_versions portal pair_key').lean();
     if (!current) throw notFound('Tutorial');
     await assertTutorialRules(input, await tutorialSettingsService.get(), [
       current.video_url,
@@ -169,8 +184,11 @@ export const tutorialService = {
             ...(input.renditions ? {} : { renditions: [] }),
             ...(input.size_bytes === undefined ? { size_bytes: 0 } : {}),
           };
-    const doc = await TutorialModel.findByIdAndUpdate(_id, { $set: { ...tutorialFields(input), ...stale } }, { new: true });
+    const pairing = await planPairing(input, { _id, portal: current.portal, pair_key: current.pair_key });
+    const changes = { ...tutorialFields(input), ...pairFields(pairing), ...stale, ...(await uploadedSize(input)) };
+    const doc = await TutorialModel.findByIdAndUpdate(_id, { $set: changes }, { new: true });
     if (!doc) throw notFound('Tutorial');
+    await linkPartner(pairing);
     if (doc.video_url !== current.video_url) await captionVideo(doc, actorId);
     return toTutorialPub(doc);
   },

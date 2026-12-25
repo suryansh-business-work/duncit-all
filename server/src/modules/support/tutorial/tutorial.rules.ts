@@ -25,6 +25,10 @@ export function extensionOf(link: string): string {
 /** The link without its query — what `media_files` recorded the upload under. */
 const storedUrl = (link: string) => link.split('?')[0];
 
+/** What `media_files` recorded for the upload behind a link; null for a file stored elsewhere. */
+export const storedFile = (link: string) =>
+  MediaFileModel.findOne({ url: storedUrl(link) }).select('size_bytes width height').lean();
+
 function assertDuration(seconds: number, settings: TutorialSettingsPub): void {
   // Zero is "not read": the browser could not tell, so there is nothing to check.
   if (seconds <= 0) return;
@@ -42,7 +46,7 @@ async function assertVideoFile(link: string, settings: TutorialSettingsPub, fiel
   if (ext && !(settings.allowed_video_formats as string[]).includes(ext)) {
     refuse(field, `Video format not allowed (allowed: ${settings.allowed_video_formats.join(', ')})`);
   }
-  const file = await MediaFileModel.findOne({ url: storedUrl(link) }).select('size_bytes width height').lean();
+  const file = await storedFile(link);
   if (!file) return;
   if (file.size_bytes > settings.max_video_mb * MB) {
     refuse(field, `The video is too large (max ${settings.max_video_mb} MB)`);

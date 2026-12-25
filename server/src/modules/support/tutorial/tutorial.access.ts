@@ -48,6 +48,12 @@ export async function requireTutorialWriter(
   return actor;
 }
 
+/** Whether these roles may write this stored video (the rule requireTutorialWriter applies). */
+export function mayWriteTutorial(roles: readonly string[], doc: { audience?: TutorialAudience | null }): boolean {
+  const holds = (allowed: readonly string[]) => roles.some((role) => allowed.includes(role));
+  return holds(TUTORIAL_RW) || (doc.audience === 'STAFF' && holds(TUTORIAL_STAFF_RW));
+}
+
 /** The denormalised counters on a tutorial. */
 export type TutorialCounter =
   | 'like_count'

@@ -1,4 +1,4 @@
-import { Box, Dialog, DialogContent, DialogTitle, Stack, Typography } from '@mui/material';
+import { Box, Dialog, DialogContent, DialogTitle, FormControlLabel, Stack, Switch, Typography } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { useTranslation } from '../i18n/useTranslation';
 import LearningIconButton from './LearningIconButton';
@@ -8,10 +8,13 @@ import { useStageContainer } from './learningStage';
 interface Props {
   open: boolean;
   onClose: () => void;
+  /** Whether the keys work anywhere on the page, and the switch for it. */
+  pageShortcuts: boolean;
+  onPageShortcuts: (on: boolean) => void;
 }
 
 /** Every key the player answers to, by group. It opens inside the player, so it can be read in full screen too. */
-export default function LearningShortcutsDialog({ open, onClose }: Readonly<Props>) {
+export default function LearningShortcutsDialog({ open, onClose, pageShortcuts, onPageShortcuts }: Readonly<Props>) {
   const { t } = useTranslation();
   const container = useStageContainer();
   return (
@@ -35,6 +38,7 @@ export default function LearningShortcutsDialog({ open, onClose }: Readonly<Prop
       </DialogTitle>
       <DialogContent dividers>
         <Stack spacing={2}>
+          <FormControlLabel control={<Switch checked={pageShortcuts} onChange={(_event, on) => onPageShortcuts(on)} />} label={t('learning.player.pageShortcuts')} />
           {LEARNING_SHORTCUT_GROUPS.map((group) => (
             <Box key={group.id} component="section" aria-labelledby={`learning-shortcut-group-${group.id}`}>
               <Typography id={`learning-shortcut-group-${group.id}`} variant="overline" component="h3" sx={{ color: 'text.secondary' }}>

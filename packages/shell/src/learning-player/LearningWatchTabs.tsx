@@ -12,13 +12,13 @@ export interface LearningWatchTab {
 
 const PREFIX = 'learning-watch';
 /** The query key of this strip, so a page's own `?selectedtab=` strip is left alone. */
-const PARAM = 'selectedtab_watch';
+export const WATCH_TAB_PARAM = 'selectedtab_watch';
 
 /** The tab strip under the player: the page's tabs, the open one in the URL (needs a router). */
 export default function LearningWatchTabs({ tabs }: Readonly<{ tabs: readonly [LearningWatchTab, ...LearningWatchTab[]] }>) {
   const { t } = useTranslation();
   const items: DuncitTabItem<string>[] = tabs.map((tab) => ({ value: tab.key, label: tab.label, testId: `learning-tab-${tab.key}` }));
-  const state = useTabParam<string>({ items, fallback: tabs[0].key, param: PARAM });
+  const state = useTabParam<string>({ items, fallback: tabs[0].key, param: WATCH_TAB_PARAM });
   const open = tabs.find((tab) => tab.key === state.value);
   return (
     <Box data-testid="learning-watch-tabs">

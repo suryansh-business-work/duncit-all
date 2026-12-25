@@ -8,7 +8,7 @@ import VideoFileIcon from '@mui/icons-material/VideoFileOutlined';
 import { DuncitButton } from '@duncit/buttons';
 import { cuesToVtt, TUTORIAL_LANGUAGE_LABEL_KEYS } from '@duncit/utils';
 import { useTranslation } from '../i18n/useTranslation';
-import { LEARNING_LOG_PAGE, LEARNING_LOGGER, messageOf } from './learning';
+import { downloadFailureKey, LEARNING_LOG_PAGE, LEARNING_LOGGER, messageOf } from './learning';
 import { cuesToSrt, fileNameFor, saveLink, saveText, transcriptText } from './learningFiles';
 import { languageCode, sizeText, type SourceOption } from './learningSource';
 import { DOWNLOAD_LEARNING, type DownloadLearningData, type LearningCaptionsData } from './queries';
@@ -51,7 +51,7 @@ export default function LearningDownloadMenu({ tutorialId, title, options, track
       saveLink(option.original ? stored.url : option.url, option.original ? stored.file_name : fileNameFor(`${title} ${option.label}`, 'mp4'));
     } catch (error) {
       LEARNING_LOGGER.error(LEARNING_LOG_PAGE, 'download', { message: messageOf(error) });
-      setNote(t('learning.player.download.failed'));
+      setNote(t(downloadFailureKey(error)));
     }
   };
 

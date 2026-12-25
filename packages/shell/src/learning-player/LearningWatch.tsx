@@ -1,9 +1,11 @@
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { Alert, Box, Button, Skeleton, Stack, useMediaQuery } from '@mui/material';
 import { playlistProgress, type PlaylistProgress, type TutorialLanguageCode } from '@duncit/utils';
 import { useTranslation } from '../i18n/useTranslation';
 import LearningCountChips, { type LearningCounts } from './LearningCountChips';
+import LearningNextStrip from './LearningNextStrip';
 import LearningPlayer from './LearningPlayer';
+import { loadPrefs } from './learningPrefs';
 import LearningPlaylist, { type LearningPlaylistCopy } from './LearningPlaylist';
 import LearningPreload from './LearningPreload';
 import LearningWatchTabs, { type LearningWatchTab } from './LearningWatchTabs';
@@ -61,6 +63,8 @@ export default function LearningWatch({ list, copy, currentId: openId, language,
   const [pickedId, setPickedId] = useState<string | null>(null);
   const [autoPlay, setAutoPlay] = useState(false);
   const [startedId, setStartedId] = useState<string | null>(null);
+  const [theater, setTheater] = useState(() => loadPrefs().theater);
+  const tabsRef = useRef<HTMLDivElement>(null);
 
   if (list.loading) {
     return (
@@ -119,8 +123,9 @@ export default function LearningWatch({ list, copy, currentId: openId, language,
   const inTabs = tabs.some((tab) => tab.key === 'playlist');
   const column = builtIn ? !inTabs && playlist : sidebar;
 
+  // Theater gives the picture the whole width; only the columns change, so playback carries on.
   return (
-    <Box sx={{ display: 'grid', gap: 2, alignItems: 'start', gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: column ? 'minmax(0, 2fr) minmax(0, 1fr)' : 'minmax(0, 1fr)' } }}>
+    <Box data-theater={theater} sx={{ display: 'grid', gap: 2, alignItems: 'start', gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: column && !theater ? 'minmax(0, 2fr) minmax(0, 1fr)' : 'minmax(0, 1fr)' } }}>
       <Stack spacing={2} sx={{ minWidth: 0 }}>
         <LearningPlayer
           key={current.id}
@@ -146,9 +151,12 @@ export default function LearningWatch({ list, copy, currentId: openId, language,
           next={nextRow ? { title: nextRow.title, thumbnail_url: nextRow.thumbnail_url } : undefined}
           showDetails={below === undefined}
           titleExtra={stats ? <LearningCountChips counts={stats} /> : undefined}
+          details={below}
+          theater={theater}
+          onTheater={setTheater}
         />
-        {below}
-        {tabs[0] && <LearningWatchTabs tabs={[tabs[0], ...tabs.slice(1)]} />}
+        {compact && inTabs && <LearningNextStrip next={nextRow} targetRef={tabsRef} />}
+        <Box ref={tabsRef}>{tabs[0] && <LearningWatchTabs tabs={[tabs[0], ...tabs.slice(1)]} />}</Box>
       </Stack>
       {column && (
         <Box sx={{ minWidth: 0, alignSelf: 'stretch' }}>
@@ -156,7 +164,7 @@ export default function LearningWatch({ list, copy, currentId: openId, language,
             <Box
               sx={(theme) => ({
                 // Beside the player the playlist stays in view and scrolls on its own.
-                [theme.breakpoints.up('md')]: { position: 'sticky', top: theme.spacing(2), maxHeight: `calc(100dvh - ${theme.spacing(4)})`, overflowY: 'auto' },
+                [theme.breakpoints.up('md')]: theater ? {} : { position: 'sticky', top: theme.spacing(2), maxHeight: `calc(100dvh - ${theme.spacing(4)})`, overflowY: 'auto' },
               })}
             >
               {column}

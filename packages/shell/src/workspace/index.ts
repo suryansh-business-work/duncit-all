@@ -1,5 +1,6 @@
 export { ABOVE_TASKBAR_HEIGHT, Taskbar } from './Taskbar';
 export { withTaskbarClearance } from './taskbar-clearance';
+export { aboveFooter, FOOTER_HEIGHT_VAR, FOOTER_STYLES } from './footer';
 export { WorkspaceProvider, type WorkspaceProviderProps } from './WorkspaceProvider';
 export {
   useWorkspace,

@@ -71,7 +71,7 @@ export function useLearningCommands(args: Args) {
     toggleHelp: args.toggleHelp,
   };
 
-  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+  const onKeyDown = (event: KeyboardEvent<HTMLElement> | globalThis.KeyboardEvent) => {
     args.wake();
     if (!keyBelongsToPlayer(event.target, event.key)) return;
     const key = learningKeyFor(event);

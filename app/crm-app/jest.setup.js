@@ -178,3 +178,7 @@ jest.mock('@/services/product-analytics', () => ({
   rootTouchHandlers: { onTouchStart: jest.fn(), onTouchEnd: jest.fn(), onTouchCancel: jest.fn() },
   setRecordingRoot: jest.fn(),
 }));
+
+// Specs run the Android picker (the app's main build) unless one says the phone
+// needs the in-app sheet; jest's own default platform would be iOS.
+jest.mock('@/components/date-picker/platform', () => ({ opensInSheet: jest.fn(() => false) }));

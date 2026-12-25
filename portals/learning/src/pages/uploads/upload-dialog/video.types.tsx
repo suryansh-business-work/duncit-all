@@ -8,10 +8,14 @@ import {
   type LearningVideoOutput,
 } from '@duncit/forms/schemas';
 import type { TutorialLanguageCode } from '@duncit/utils';
+import { z } from 'zod';
 import type { LearningVideoRow, LearningVideoStatus, UploadDefaults } from '../types';
 
 /** The rules (limits, chapters in order, https links) are the server's and the MCP's: one schema in @duncit/forms. */
-export { LEARNING_PORTAL_KEYS, LEARNING_VIDEO_LIMITS, learningVideoMessages, makeLearningVideoSchema };
+export { LEARNING_PORTAL_KEYS, LEARNING_VIDEO_LIMITS, learningVideoMessages };
+
+/** The shared rules plus the one choice only this form has: the other-language recording to pair with. */
+export const makeVideoFormSchema = (m: Parameters<typeof makeLearningVideoSchema>[0]) => makeLearningVideoSchema(m).safeExtend({ pair_with: z.string() });
 
 /** What the form holds while it is open; `sort_order` is a number here and any text typed into the field. */
 export interface VideoFormValues {
@@ -28,9 +32,11 @@ export interface VideoFormValues {
   duration_sec: number;
   size_bytes: number;
   chapters: { start_sec: number; title: string }[];
+  /** The other-language recording's id; '' when none is picked. */
+  pair_with: string;
 }
 
-export type VideoFormOutput = LearningVideoOutput;
+export type VideoFormOutput = LearningVideoOutput & { pair_with: string };
 
 /** A new video: nothing chosen yet, except the console and playlist of the page that opened the dialog. */
 export const blankVideoValues = (defaults: UploadDefaults = {}): VideoFormValues => ({
@@ -47,6 +53,7 @@ export const blankVideoValues = (defaults: UploadDefaults = {}): VideoFormValues
   duration_sec: 0,
   size_bytes: 0,
   chapters: [],
+  pair_with: '',
 });
 
 /** An existing video as the form starts from it; nothing stored as null reaches a field. */
@@ -64,6 +71,7 @@ export const toVideoValues = (row: LearningVideoRow): VideoFormValues => ({
   duration_sec: row.duration_sec,
   size_bytes: row.size_bytes ?? 0,
   chapters: row.chapters.map(({ start_sec, title }) => ({ start_sec, title })),
+  pair_with: '',
 });
 
 /** The `TutorialInput` the server takes: every video made here is staff training. */
@@ -83,4 +91,5 @@ export const toVideoInput = (values: VideoFormOutput) => ({
   playlist: values.playlist,
   pair_key: values.pair_key,
   chapters: values.chapters,
+  ...(values.pair_with ? { pair_with: values.pair_with } : {}),
 });

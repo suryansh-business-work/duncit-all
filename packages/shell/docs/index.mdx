@@ -120,6 +120,7 @@ exports:
   - 'LEARNING_PAGE_SIZE'
   - 'LearningComments'
   - 'LearningEngagementBar'
+  - 'LearningShareButtons'
   - 'LEARNING_COMMENT_FIELDS'
   - 'LEARNING_COMMENT_LIST'
   - 'LEARNING_ENGAGEMENT_FIELDS'
@@ -520,8 +521,9 @@ page that passes them needs a React Router. On a phone the built-in playlist bec
 | Export | Shape | Notes |
 | --- | --- | --- |
 | `LearningWatch` | `{ list; copy; currentId?; onNavigate?; language?; onLanguageChange?; startAt?; listSlug?; onCompleted?; sidebar?; below?; stats?; extraTabs? }` | Player + playlist with loading / empty / failed states. Key it on whatever picks the list. |
-| `LearningPlayer` | `LearningPlayerProps` | One video on its own: `learning`, `autoPlay?`, `onNext?`, `onPrevious?`, `onPlay?`, `onTime?`, `onEnded?`, `chaptersLabel?`, `language?`, `onLanguageChange?`, `startAt?`, `listSlug?`, `onCompleted?`, `next?: { title; thumbnail_url? }` (the up-next card), `theater?`, `onTheater?`, `showActions?`, `trackProgress?`, `showDetails?`, `titleExtra?`. Mount it keyed on the video's id. |
+| `LearningPlayer` | `LearningPlayerProps` | One video on its own: `learning`, `autoPlay?`, `onNext?`, `onPrevious?`, `onPlay?`, `onTime?`, `onEnded?`, `chaptersLabel?`, `language?`, `onLanguageChange?`, `startAt?`, `listSlug?`, `onCompleted?`, `next?: { title; thumbnail_url? }` (the up-next card), `theater?`, `onTheater?`, `showActions?`, `trackProgress?`, `showDetails?`, `titleExtra?`, `details?` (the page's own title and actions, drawn between the video and the chapters). Mount it keyed on the video's id. |
 | `LearningMiniPlayerHost` | `LearningMiniPlayerHostProps` | The frame that docks the player to the corner; `LearningPlayer` uses it, you rarely do. |
+| `LearningShareButtons` | `{ url, title, size?, count?, onShared? }` | Two buttons for one full, permanent address: Share (the phone's share sheet on a touch screen, else WhatsApp, Slack or Copy) and Copy link. |
 | `LearningShareMenu`, `LearningDownloadMenu` | `LearningShareMenuProps`, `LearningDownloadMenuProps` | The share and download menus, for a page that draws its own action row. |
 | `LearningCountChips`, `compactCount` | `{ counts: LearningCounts }`, `(count, locale) => string` | Views, likes and comments as three small counts (1200 reads "1.2K"; a screen reader gets the full number). |
 | `useLearningHeartbeat` | `(options: LearningHeartbeatOptions) => void` | The progress reporting alone, for a player that is not this one. |
@@ -556,7 +558,7 @@ the same `Tutorial` follows the thread without a refetch.
 | Export | Shape | Notes |
 | --- | --- | --- |
 | `LearningComments` | `{ tutorialId; canModerate?; highlightCommentId?; commentCount? }` | Composer (1 to 1000 characters, live counter), sort Top / Newest / Oldest, paging, replies to depth 2 read when opened, like, share (copies `/watch/<id>?c=<comment>`), reply (a reply to a reply starts with `@name `), edit and delete your own, remove with a reason for a moderator, removed placeholder, `?c=` highlight and scroll. `commentCount` is the video's live `comment_count`; left out, the header counts the top-level comments it has read. |
-| `LearningEngagementBar` | `{ video: LearningEngagementSource; shareUrl?; onOpenComments? }` | Like and save (shown at once, put back on refusal), share (copies the link, records it once a day), download, and the live comment count with a spoken label; with `onOpenComments` the count becomes a button. |
+| `LearningEngagementBar` | `{ video: LearningEngagementSource; shareUrl?; onOpenComments? }` | Like and save (shown at once, put back on refusal), Share and Copy link (`LearningShareButtons`, a share recorded once a day), download, and the live comment count with a spoken label; with `onOpenComments` the count becomes a button. |
 | `LEARNING_COMMENT_FIELDS`, `LEARNING_COMMENT_LIST`, `LEARNING_ENGAGEMENT_FIELDS` | `DocumentNode` | The fragments and the list query. |
 | `ADD_LEARNING_COMMENT`, `TOGGLE_LEARNING_COMMENT_LIKE`, `RECORD_LEARNING_COMMENT_SHARE`, `TOGGLE_ENGAGEMENT_LIKE`, `TOGGLE_ENGAGEMENT_SAVE`, `RECORD_ENGAGEMENT_SHARE` | `DocumentNode` | The mutations, exported so a demo or a test can answer them. |
 | `commentShareLink` | `(origin, tutorialId, commentId) => string` | The link a shared comment opens. |

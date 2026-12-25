@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Box } from '@mui/material';
 import { tokens } from '@duncit/theme';
 import { formatTutorialDuration } from '@duncit/utils';
@@ -9,17 +10,28 @@ import { scrimFade } from './learningStyles';
 import type { LearningPlayerModel } from './useLearningPlayer';
 
 /**
- * The strip over the bottom of the picture: the seek bar, then the buttons. It
+ * The strip along the bottom of the player: the seek bar, then the buttons. It
  * fades out while the video plays and nothing moves, and stays whenever focus
  * is inside it or a menu is open.
  */
-export default function LearningControlBar({ m }: Readonly<{ m: LearningPlayerModel }>) {
+export default function LearningControlBar({ m, onHeight }: Readonly<{ m: LearningPlayerModel; onHeight: (height: number) => void }>) {
   const { t } = useTranslation();
   const { video, idle } = m;
+  const bar = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const node = bar.current;
+    if (!node || typeof ResizeObserver === 'undefined') return undefined;
+    // The strip wraps onto two rows on a narrow player, so its height is measured, not assumed.
+    const observer = new ResizeObserver(() => onHeight(node.offsetHeight));
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [onHeight]);
   const valueText = (seconds: number) =>
     t('learning.player.seekValue', { vars: { position: formatTutorialDuration(seconds), duration: formatTutorialDuration(video.duration) } });
   return (
     <Box
+      ref={bar}
       data-testid="learning-controls"
       data-visible={idle.visible}
       onFocusCapture={() => m.setFocusWithin(true)}
@@ -31,7 +43,7 @@ export default function LearningControlBar({ m }: Readonly<{ m: LearningPlayerMo
         insetInline: 0,
         bottom: 0,
         // Phones with a notch or a home bar in full screen: the buttons stay clear of them.
-        pt: 5,
+        pt: 1,
         pb: (theme) => `max(${theme.spacing(0.5)}, env(safe-area-inset-bottom))`,
         pl: (theme) => `max(${theme.spacing(1.5)}, env(safe-area-inset-left))`,
         pr: (theme) => `max(${theme.spacing(1.5)}, env(safe-area-inset-right))`,

@@ -60,27 +60,41 @@ export function useCommentActions({ tutorialId, sort, dispatch }: Readonly<Optio
     [client],
   );
 
-  /** Moves the video's own `comment_count` wherever the page holds it, so the count beside the player follows the thread. */
+  /**
+   * Moves the video's own `comment_count` wherever the page holds it, so the
+   * count beside the player follows the thread. Hands back how to put it back.
+   */
   const bumpCount = useCallback(
     (delta: number) => {
+      const id = client.cache.identify({ __typename: 'Tutorial', id: tutorialId });
+      let applied = 0;
       client.cache.modify({
-        id: client.cache.identify({ __typename: 'Tutorial', id: tutorialId }),
-        fields: { comment_count: (count: number) => Math.max(0, count + delta) },
+        id,
+        fields: {
+          comment_count: (count: number) => {
+            applied = Math.max(0, count + delta) - count;
+            return count + applied;
+          },
+        },
       });
+      return () => {
+        client.cache.modify({ id, fields: { comment_count: (count: number) => count - applied } });
+      };
     },
     [client, tutorialId],
   );
 
   const post = useCallback(
     async (text: string, parentId: string | null): Promise<boolean> => {
+      const undoCount = bumpCount(1);
       try {
         const data = await send<AddLearningCommentData>(ADD_LEARNING_COMMENT, { tutorial_id: tutorialId, text, parent_id: parentId });
         const placement = parentId || sort === 'OLDEST' ? 'end' : 'start';
         dispatch({ type: 'added', item: data.addTutorialComment, placement });
-        bumpCount(1);
         setAnnouncement(t(parentId ? 'learning.comments.replyPosted' : 'learning.comments.posted'));
         return true;
       } catch (error) {
+        undoCount();
         refused('commentAdd', error, 'learning.comments.addFailed');
         return false;
       }
@@ -148,13 +162,14 @@ export function useCommentActions({ tutorialId, sort, dispatch }: Readonly<Optio
         destructive: true,
       });
       if (!sure) return;
+      const undoCount = bumpCount(-1);
       try {
         const data = await send<{ deleteMyTutorialComment: boolean }>(DELETE_MY_LEARNING_COMMENT, { comment_id: comment.id });
         if (!data.deleteMyTutorialComment) throw new Error('learning-comment-delete-refused');
         dispatch(comment.reply_count > 0 ? { type: 'patch', id: comment.id, patch: asRemoved(comment) } : { type: 'dropped', id: comment.id });
-        bumpCount(-1);
         setAnnouncement(t('learning.comments.deleted'));
       } catch (error) {
+        undoCount();
         refused('commentDelete', error, 'learning.comments.deleteFailed');
       }
     },
@@ -164,14 +179,15 @@ export function useCommentActions({ tutorialId, sort, dispatch }: Readonly<Optio
   /** A moderator hides a comment's text for everyone; the reason is kept by the server. */
   const moderate = useCallback(
     async (comment: LearningCommentItem, reason: string): Promise<boolean> => {
+      const undoCount = bumpCount(-1);
       try {
         const data = await send<{ removeTutorialComment: boolean }>(REMOVE_LEARNING_COMMENT, { comment_id: comment.id, reason: reason || null });
         if (!data.removeTutorialComment) throw new Error('learning-comment-remove-refused');
         dispatch({ type: 'patch', id: comment.id, patch: asRemoved(comment) });
-        bumpCount(-1);
         setAnnouncement(t('learning.comments.removedOk'));
         return true;
       } catch (error) {
+        undoCount();
         refused('commentRemove', error, 'learning.comments.removeFailed');
         return false;
       }

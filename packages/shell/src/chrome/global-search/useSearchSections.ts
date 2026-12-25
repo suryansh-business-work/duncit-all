@@ -18,6 +18,8 @@ interface Inputs {
   portals: ReadonlyMap<string, PortalAddress>;
   records: GlobalSearchData | null;
   ai: GlobalSearchAiData | null;
+  /** The console's own section, shown above everything else in the plain search. */
+  extra?: ResultSection | null;
 }
 
 /** The pages of this console that fit the text; the opening menu when nothing is typed. */
@@ -32,7 +34,7 @@ function hereFor(items: SearchItem[], text: string, rank: Inputs['rank']): PageO
  * What the results list shows: pages (this console's, then other consoles') and
  * records in the plain search; the AI's groups alone in the AI mode.
  */
-export function useSearchSections({ mode, text, items, rank, currentPortal, portals, records, ai }: Inputs): ResultSection[] {
+export function useSearchSections({ mode, text, items, rank, currentPortal, portals, records, ai, extra = null }: Inputs): ResultSection[] {
   const { t } = useTranslation();
   const translatePage = useMemo(() => (page: ManifestPage) => (page.labelKey ? t(page.labelKey, { defaultValue: page.label }) : page.label), [t]);
   const others = useMemo(() => otherPages(PORTAL_PAGES, portals, currentPortal ?? '', translatePage), [portals, currentPortal, translatePage]);
@@ -47,6 +49,6 @@ export function useSearchSections({ mode, text, items, rank, currentPortal, port
     const here = hereFor(items, query, rank);
     const elsewhere = query.length >= MIN_SEARCH_CHARS ? matchPages(others, query, OTHER_PAGE_LIMIT) : [];
     const pages = pageSections(here, elsewhere, { here: t('shell.globalSearch.pagesHere'), others: t('shell.globalSearch.pagesOther') });
-    return [...pages, ...groupSections(records?.groups ?? [], heading)];
-  }, [mode, text, items, rank, others, records, ai, heading, t]);
+    return [...(extra ? [extra] : []), ...pages, ...groupSections(records?.groups ?? [], heading)];
+  }, [mode, text, items, rank, others, records, ai, extra, heading, t]);
 }

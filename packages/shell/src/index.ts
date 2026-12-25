@@ -44,6 +44,10 @@ export {
   type Crumb,
 } from '@duncit/breadcrumb';
 export { AppIcon } from './chrome/AppIcon';
+// The taskbar's height as CSS, for anything fixed to the bottom of the viewport.
+export { aboveFooter, FOOTER_HEIGHT_VAR } from './workspace/footer';
+// A console's own fast results at the top of the header search.
+export { SearchExtraProvider, type SearchExtraHit, type SearchExtraSource } from './chrome/global-search/search-extra';
 export { AskBotPanel } from './chrome/ask-bot/AskBotPanel';
 export { ASK_BOTS, ASK_BOT_CHAT } from './chrome/ask-bot/queries';
 // The console-wide request bar. `mountPortal` already mounts it; exported for
@@ -121,6 +125,7 @@ export {
 // playlist and watched marks — one copy for the Partners app and the Learning console.
 export {
   DOWNLOAD_LEARNING,
+  saveLink,
   LEARNING_CAPTIONS,
   LEARNING_PAGE_SIZE,
   LearningChapters,
@@ -129,6 +134,7 @@ export {
   LearningMiniPlayerHost,
   LearningPlayer,
   LearningShareMenu,
+  LearningShareButtons,
   LearningWatch,
   MARK_LEARNING_WATCHED,
   RECORD_LEARNING_PLAY,
@@ -150,6 +156,7 @@ export {
   type LearningMyProgress,
   type LearningRendition,
   type LearningShareMenuProps,
+  type LearningShareButtonsProps,
   type LearningWatchTab,
   type LearningKeyActions,
   type LearningList,

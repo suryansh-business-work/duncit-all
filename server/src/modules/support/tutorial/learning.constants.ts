@@ -92,15 +92,31 @@ export const RENDITION_LABEL_MAX = 12;
 export const RENDITION_MIN_HEIGHT = 144;
 export const RENDITION_MAX_HEIGHT = 4320;
 
-/** A playlist's name as it is written in a URL: "A: Portal and MCP track" -> "a-portal-and-mcp-track". */
+const SLUG_MAX = 80;
+const joinSlug = (text: string, separators: RegExp) => text.toLowerCase().split(separators).filter(Boolean).join('-').slice(0, SLUG_MAX);
+
+/**
+ * A playlist's name as it is written in a URL: "A: Portal and MCP track" ->
+ * "a-portal-and-mcp-track". A Latin accent is dropped; every other combining
+ * mark stays, or a Hindi name would lose its matras.
+ */
 export function playlistSlug(playlist: string): string {
-  return playlist
-    .normalize('NFKD')
-    .toLowerCase()
-    .split(/[^\p{L}\p{N}]+/u)
-    .filter(Boolean)
-    .join('-')
-    .slice(0, 80);
+  return joinSlug(playlist.normalize('NFKD').replaceAll(/[\u0300-\u036f]/g, ''), /[^\p{L}\p{M}\p{N}]+/u);
+}
+
+/** The slug links were written with before marks were kept, so an old link still opens its playlist. */
+export const legacyPlaylistSlug = (playlist: string): string => joinSlug(playlist.normalize('NFKD'), /[^\p{L}\p{N}]+/u);
+
+/** The address of the videos filed under no playlist. */
+export const UNFILED_SLUG = 'unfiled';
+
+/** The address of a playlist, or of the videos with none. */
+export const listSlug = (playlist: string): string => playlistSlug(playlist) || UNFILED_SLUG;
+
+/** Whether a link's slug names this playlist, written the new way or the old. */
+export function namesPlaylist(playlist: string, slug: string): boolean {
+  const asked = slug.normalize('NFKD').toLowerCase();
+  return asked === listSlug(playlist) || (playlist !== '' && asked === legacyPlaylistSlug(playlist));
 }
 
 /** What makes two rows one video: their pair key, or the row itself when it has none. */

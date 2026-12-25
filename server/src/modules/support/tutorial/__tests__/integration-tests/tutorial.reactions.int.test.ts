@@ -125,7 +125,7 @@ describe('play, share and download', () => {
   it('hands out a download link only once Support allows downloads', async () => {
     const { id } = await tutorial({ title: 'Join a pod: पहला कदम!' });
     const member = newId();
-    expect((await refusal(() => tutorialReactionService.download(member, id))).extensions.code).toBe('FORBIDDEN');
+    expect((await refusal(() => tutorialReactionService.download(member, id))).extensions.code).toBe('DOWNLOADS_OFF');
     await changeSettings({ allow_download: true });
     const file = await tutorialReactionService.download(member, id);
     expect(new URL(file.url).searchParams.get('ik-attachment')).toBe('true');

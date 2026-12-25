@@ -31144,7 +31144,13 @@ export type Mutation = {
   downloadIosSigningFile: IosSigningFile;
   /** A link that saves the original file. The download is logged. */
   downloadSimulatorRecording: SimulatorFileLink;
-  /** The link that saves the video. Refused while downloads are switched off; counted once a day per member. */
+  /**
+   * The link that saves the video; a published video's download is counted once a
+   * day per member. Whoever may write the video saves it at any time, a draft
+   * included. For anyone else it is refused with NOT_FOUND (not published, or not
+   * theirs to watch) or DOWNLOADS_OFF (Support has switched downloads off).
+   * FILE_NOT_DOWNLOADABLE: the stored link is not a file that can be saved.
+   */
   downloadTutorial: TutorialDownload;
   downloadWhisperModel: Scalars['Boolean']['output'];
   /** Have the AI draft the lead's next DM (opener or follow-up). */
@@ -56602,6 +56608,8 @@ export type Query = {
    * continuously yesterday?" (from = to = yesterday) or "did she skip ahead?".
    */
   learningUserReport: LearningUserReport;
+  /** One recording as the video library shows it, for editing from a list or watch page; null when there is none the signed-in person can see. Same seats as learningVideosTable. */
+  learningVideo?: Maybe<LearningVideoRow>;
   /**
    * The video library: every recording, staff-only and member, draft and
    * published, with its portal, playlist, language, pair key, length, size, plays,
@@ -58204,6 +58212,10 @@ export type Query = {
   staffCalls: Array<StaffCall>;
   /** Your own chat setup, with defaults when you have never changed it. */
   staffChatState: StaffChatState;
+  /** Where a video opens in the Learning console; null when it does not exist or the signed-in person may not watch it. Staff only. */
+  staffLearningLink?: Maybe<StaffLearningLink>;
+  /** A portal's playlists in play order, with the videos, seconds and the signed-in person's progress of each. Staff of that portal only. */
+  staffLearningPlaylists: Array<StaffLearningPlaylist>;
   /** The staff portals the signed-in staff member may watch, each with its published staff-only tutorials counted. */
   staffLearningPortals: Array<StaffLearningPortal>;
   /**
@@ -62390,6 +62402,11 @@ export type QueryLearningUserReportArgs = {
 };
 
 
+export type QueryLearningVideoArgs = {
+  tutorial_id: Scalars['ID']['input'];
+};
+
+
 export type QueryLearningVideosTableArgs = {
   portal?: InputMaybe<Scalars['String']['input']>;
   query?: InputMaybe<TableQueryInput>;
@@ -63024,6 +63041,7 @@ export type QueryMyHrCalendarArgs = {
 
 export type QueryMyLearningDashboardArgs = {
   days?: InputMaybe<Scalars['Int']['input']>;
+  language?: InputMaybe<TutorialLanguage>;
 };
 
 
@@ -65205,10 +65223,23 @@ export type QueryStaffCallsArgs = {
 };
 
 
+export type QueryStaffLearningLinkArgs = {
+  language?: InputMaybe<TutorialLanguage>;
+  tutorial_id: Scalars['ID']['input'];
+};
+
+
+export type QueryStaffLearningPlaylistsArgs = {
+  language?: InputMaybe<TutorialLanguage>;
+  portal: Scalars['String']['input'];
+};
+
+
 export type QueryStaffLearningsArgs = {
   language?: InputMaybe<TutorialLanguage>;
   page?: InputMaybe<Scalars['Int']['input']>;
   page_size?: InputMaybe<Scalars['Int']['input']>;
+  playlist_slug?: InputMaybe<Scalars['String']['input']>;
   portal?: InputMaybe<Scalars['String']['input']>;
   search?: InputMaybe<Scalars['String']['input']>;
   unique?: InputMaybe<Scalars['Boolean']['input']>;
@@ -76237,6 +76268,33 @@ export type StaffIceServer = {
   username: Scalars['String']['output'];
 };
 
+/** Where a video opens in the Learning console. */
+export type StaffLearningLink = {
+  __typename?: 'StaffLearningLink';
+  playlist?: Maybe<Scalars['String']['output']>;
+  portal: Scalars['String']['output'];
+  slug: Scalars['String']['output'];
+  /** The recording in the preferred language when there is one, else the one asked for. */
+  tutorial_id: Scalars['ID']['output'];
+};
+
+/** One playlist of a portal, with the signed-in person's own progress. */
+export type StaffLearningPlaylist = {
+  __typename?: 'StaffLearningPlaylist';
+  /** The recording of the first video in play order. */
+  lead_id: Scalars['ID']['output'];
+  /** The playlist's name; null for the videos filed under none. */
+  playlist?: Maybe<Scalars['String']['output']>;
+  /** The playlist as it is written in a URL; 'unfiled' for the videos with none. */
+  slug: Scalars['String']['output'];
+  total_seconds: Scalars['Int']['output'];
+  videos_completed: Scalars['Int']['output'];
+  /** Videos played but not completed. */
+  videos_started: Scalars['Int']['output'];
+  /** Videos (a video in two languages counts once). */
+  videos_total: Scalars['Int']['output'];
+};
+
 /** A staff portal the signed-in person may watch the staff-only Learnings of. */
 export type StaffLearningPortal = {
   __typename?: 'StaffLearningPortal';
@@ -82684,6 +82742,8 @@ export type Tutorial = {
   my_progress?: Maybe<LearningMyProgress>;
   /** Members whose answer to 'was this helpful?' is no. */
   not_helpful_count: Scalars['Int']['output'];
+  /** On a one-row-per-video list: the language of a video recorded in one language only; null otherwise. */
+  only_language?: Maybe<TutorialLanguage>;
   /** Links the English and Hindi recordings of one video, e.g. CRM-001. Null on older rows. */
   pair_key?: Maybe<Scalars['String']['output']>;
   /** Members who started it, counted once a day each. */
@@ -82838,6 +82898,8 @@ export type TutorialInput = {
   language: TutorialLanguage;
   /** Links the English and Hindi recordings of one video, e.g. CRM-001 (stored upper-case). Left out, an edit keeps the stored one; '' removes it. */
   pair_key?: InputMaybe<Scalars['String']['input']>;
+  /** The recording of this video in the other language: both end up with one pair_key (the other's when it has one). It must be in another language, under the same portal and not paired with a third recording. */
+  pair_with?: InputMaybe<Scalars['ID']['input']>;
   /** Up to 120 characters; left out, an edit keeps the stored one, '' removes it. */
   playlist?: InputMaybe<Scalars['String']['input']>;
   /** Required with STAFF; optional for PUBLIC, whose video is then also listed in the Learning console under that portal: crm, finance, support, marketing, onboarding, admin or partners. Left out, an edit keeps the stored one; '' removes it. */

@@ -1,5 +1,6 @@
-import type { Types } from 'mongoose';
+import type { PipelineStage, Types } from 'mongoose';
 import { DEFAULT_PAIR_LANGUAGE, VIDEO_KEY_EXPR } from './learning.constants';
+import type { PlaylistRename } from './learningCatalog';
 import { TutorialModel, type ITutorial } from './tutorial.model';
 import { TutorialViewModel } from './tutorialEngagement.model';
 import type { ViewerFlags } from './tutorial.mappers';
@@ -18,17 +19,34 @@ export interface UniqueArgs {
   skip: number;
   limit: number;
   language?: string | null;
+  /** Playlist names to show (and sort by) instead, on a video that lacks the preferred language. */
+  rename?: readonly PlaylistRename[];
 }
 
 interface Picked {
   _id: Types.ObjectId;
+  playlist?: string | null;
   _views: number;
   _likes: number;
   _comments: number;
+  _languages: string[];
 }
 
-/** The page of chosen recordings, in order, and how many videos match. */
-export async function uniqueRows({ filter, sort, skip, limit, language }: UniqueArgs): Promise<[ITutorial[], number]> {
+/** The playlist each non-preferred pick is listed under, as a pipeline stage; none when nothing is renamed. */
+function renameStages(rename: readonly PlaylistRename[]): PipelineStage.AddFields[] {
+  if (rename.length === 0) return [];
+  const branches = rename.map(({ portal, from, to }) => ({
+    case: { $and: [{ $eq: ['$_rank', 1] }, { $eq: ['$portal', { $literal: portal }] }, { $eq: ['$playlist', { $literal: from }] }] },
+    then: { $literal: to },
+  }));
+  return [{ $addFields: { playlist: { $switch: { branches, default: '$playlist' } } } }];
+}
+
+/**
+ * The page of chosen recordings, in order, how many videos match, and, by
+ * recording id, the one language of a video that has no other (else null).
+ */
+export async function uniqueRows({ filter, sort, skip, limit, language, rename = [] }: UniqueArgs): Promise<[ITutorial[], number, Map<string, string | null>]> {
   const preferred = language || DEFAULT_PAIR_LANGUAGE;
   const [facet] = await TutorialModel.aggregate<{ page: Picked[]; total: { n: number }[] }>([
     { $match: filter },
@@ -42,11 +60,18 @@ export async function uniqueRows({ filter, sort, skip, limit, language }: Unique
         views: { $sum: '$view_count' },
         likes: { $sum: '$like_count' },
         comments: { $sum: '$comment_count' },
+        languages: { $addToSet: '$language' },
       },
     },
-    { $replaceRoot: { newRoot: { $mergeObjects: ['$pick', { _views: '$views', _likes: '$likes', _comments: '$comments' }] } } },
+    { $replaceRoot: { newRoot: { $mergeObjects: ['$pick', { _views: '$views', _likes: '$likes', _comments: '$comments', _languages: '$languages' }] } } },
+    ...renameStages(rename),
     { $sort: { ...sort, _id: 1 } },
-    { $facet: { page: [{ $skip: skip }, { $limit: limit }, { $project: { _id: 1, _views: 1, _likes: 1, _comments: 1 } }], total: [{ $count: 'n' }] } },
+    {
+      $facet: {
+        page: [{ $skip: skip }, { $limit: limit }, { $project: { _id: 1, playlist: 1, _views: 1, _likes: 1, _comments: 1, _languages: 1 } }],
+        total: [{ $count: 'n' }],
+      },
+    },
   ]);
   const picked = facet?.page ?? [];
   const docs = await TutorialModel.find({ _id: { $in: picked.map((row) => row._id) } });
@@ -58,9 +83,11 @@ export async function uniqueRows({ filter, sort, skip, limit, language }: Unique
     doc.view_count = row._views;
     doc.like_count = row._likes;
     doc.comment_count = row._comments;
+    doc.playlist = row.playlist ?? '';
     return [doc];
   });
-  return [ordered, facet?.total[0]?.n ?? 0];
+  const only = new Map(picked.map((row) => [String(row._id), row._languages.length === 1 ? row._languages[0] : null]));
+  return [ordered, facet?.total[0]?.n ?? 0, only];
 }
 
 /**

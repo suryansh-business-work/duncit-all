@@ -2,7 +2,7 @@
  * A video in two languages is ONE video to learn: its English and Hindi
  * recordings share a pair key and are grouped, their numbers added together.
  */
-import { groupVideos, type CatalogRow } from '../../learningCatalog';
+import { groupVideos, playlistRenames, videosInPlaylist, type CatalogRow } from '../../learningCatalog';
 
 const row = (id: string, over: Partial<CatalogRow> = {}): CatalogRow => ({
   id,
@@ -14,6 +14,7 @@ const row = (id: string, over: Partial<CatalogRow> = {}): CatalogRow => ({
   thumbnail_url: '',
   duration_sec: 100,
   size_bytes: 10,
+  sort_order: 0,
   view_count: 0,
   like_count: 0,
   comment_count: 0,
@@ -50,5 +51,30 @@ describe('groupVideos', () => {
 
   it('is empty for no recordings', () => {
     expect(groupVideos([])).toEqual([]);
+  });
+});
+
+describe('playlist names across languages', () => {
+  const paired = (n: number, en: string, hi: string) => [
+    row(`en-${n}`, { key: `K${n}`, playlist: en }),
+    row(`hi-${n}`, { key: `K${n}`, playlist: hi, language: 'hi' }),
+  ];
+
+  it('lists a video that lacks the language under the name its paired neighbours use, the commonest one', () => {
+    const rows = [...paired(1, 'Surveys', 'सर्वे'), ...paired(2, 'Forms', 'सर्वे'), ...paired(3, 'Surveys', 'सर्वे'), row('solo', { playlist: 'सर्वे', language: 'hi' })];
+    expect(playlistRenames(rows)).toEqual([{ portal: 'crm', from: 'सर्वे', to: 'Surveys' }]);
+    expect(groupVideos(rows).find((video) => video.key === 'solo')).toMatchObject({ playlist: 'Surveys', slug: 'surveys' });
+  });
+
+  it('never renames a name the language uses, an unfiled video, or across portals', () => {
+    expect(playlistRenames([...paired(1, 'Surveys', 'Surveys'), ...paired(2, '', 'सर्वे'), ...paired(3, 'Forms', '')])).toEqual([]);
+    expect(playlistRenames([row('en', { key: 'K' }), row('hi', { key: 'K', portal: 'finance', playlist: 'x', language: 'hi' })])).toEqual([]);
+  });
+
+  it('finds a playlist by the name it is listed under, else by any recording’s own name', () => {
+    const videos = groupVideos([...paired(1, 'Surveys', 'सर्वे'), row('solo', { playlist: 'Other' })]);
+    expect(videosInPlaylist(videos, 'surveys').map((video) => video.key)).toEqual(['K1']);
+    expect(videosInPlaylist(videos, 'सर्वे').map((video) => video.key)).toEqual(['K1']);
+    expect(videosInPlaylist(videos, 'missing')).toEqual([]);
   });
 });

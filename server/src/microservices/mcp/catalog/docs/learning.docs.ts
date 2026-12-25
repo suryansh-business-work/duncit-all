@@ -33,7 +33,10 @@ export const LEARNING_DOCS: FieldDocs = {
   'QUERY:myLearningDashboard': {
     summary:
       'The signed-in staff member’s own learning: videos completed and in progress (a video in English and Hindi counts once), hours watched, the study-day streak, each portal and playlist, what to continue and what was finished lately. Only for staff; never shows anyone else.',
-    args: { days: { text: DAYS, minimum: DASHBOARD_DAYS_MIN, maximum: DASHBOARD_DAYS_MAX } },
+    args: {
+      days: { text: DAYS, minimum: DASHBOARD_DAYS_MIN, maximum: DASHBOARD_DAYS_MAX },
+      language: 'The preferred language, en or hi: it decides each video’s recording and each playlist’s name. Left out, English.',
+    },
   },
   'QUERY:learningUserReport': {
     summary:
@@ -76,6 +79,21 @@ export const LEARNING_DOCS: FieldDocs = {
       completed: 'true ticks it as done, false takes a tick back.',
     },
   },
+  'QUERY:staffLearningPlaylists': {
+    summary:
+      'One portal’s playlists in play order, each with its videos (a video in English and Hindi counts once), how many the signed-in person completed and started, its length and the video it starts with. The videos filed under no playlist come as one entry with the slug "unfiled". Staff of that portal only.',
+    args: { portal: PORTAL_NAME, language: 'The preferred language, en or hi: it decides the recording and the playlist name shown. Left out, English.' },
+  },
+  'QUERY:staffLearningLink': {
+    summary:
+      'Where a video opens in the Learning console: its portal, its playlist and the playlist’s URL slug, and the recording to play. Answers null when the video does not exist or the signed-in person may not watch it. Staff only.',
+    args: { tutorial_id: 'The id of any recording of the video, from staffLearnings.', language: 'The preferred language, en or hi. Left out, English.' },
+  },
+  'QUERY:learningVideo': {
+    summary:
+      'One recording of the Learning library with its status, length, size, plays, views, completions, likes and comments, and everything needed to edit it. Null when there is none the signed-in person can see. For Learning managers, Support and Website seats.',
+    args: { tutorial_id: 'The recording’s id, from learningVideosTable or staffLearnings.' },
+  },
   'QUERY:learningVideosTable': {
     summary:
       'The Learning library, one row per recording (a video in English and in Hindi is two rows sharing a pair key), with its status, length, size, plays, views, completions, likes and comments, and totals over everything the filter holds. The Learning manager sees the recordings filed under a portal; Support and Website see every recording. editable says whether the signed-in person may change a row.',
@@ -91,12 +109,12 @@ export const LEARNING_DOCS: FieldDocs = {
   },
   'MUTATION:createTutorial': {
     summary:
-      'Adds a video to the Learning library. Put the file up first with uploads_upload_file and pass the public_url it answers with as video_url (and a picture as thumbnail_url); a local path or an upload_url is refused. A video in English and in Hindi is two recordings that share one pair_key, and lower-quality copies go in renditions. A Learning manager adds staff-only videos under a portal; the seats that manage all tutorials may also add member videos.',
+      'Adds a video to the Learning library. Put the file up first with uploads_upload_file and pass the public_url it answers with as video_url (and a picture as thumbnail_url); a local path or an upload_url is refused. A video in English and in Hindi is two recordings that share one pair_key: send input.pair_with with the other recording’s id to pair them. Lower-quality copies go in renditions. A Learning manager adds staff-only videos under a portal; the seats that manage all tutorials may also add member videos.',
     args: { 'input.video_url': VIDEO_LINK, 'input.thumbnail_url': PICTURE_LINK },
   },
   'MUTATION:updateTutorial': {
     summary:
-      'Changes a video of the Learning library; what is left out keeps its stored value. A new video_url comes from uploads_upload_file (its public_url) and clears the old lower-quality copies unless renditions come with it. A Learning manager changes staff-only videos only.',
+      'Changes a video of the Learning library; what is left out keeps its stored value. A new video_url comes from uploads_upload_file (its public_url) and clears the old lower-quality copies unless renditions come with it. input.pair_with pairs it with the recording of the same video in the other language. A Learning manager changes staff-only videos only.',
     args: { 'input.video_url': VIDEO_LINK, 'input.thumbnail_url': PICTURE_LINK },
   },
   'MUTATION:deleteTutorial': {

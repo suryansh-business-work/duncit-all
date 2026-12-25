@@ -66,10 +66,12 @@ export function useGroupActions(ref: Ref) {
     picture: async (url: string) => {
       await run(WA_SET_GROUP_PICTURE, { ...ref, url });
     },
+    /** Whether the post went out: a refused one stays in the form. */
     post: async (post: { text: string; image_url: string }) => {
       const data = await run(WA_POST_TO_GROUP, { ...ref, ...post });
       const row = data?.waPostToGroup;
       if (row?.status === 'FAILED') notifyError(t('marketing.waHub.failed', { vars: { reason: row.error } }));
+      return Boolean(data) && row?.status !== 'FAILED';
     },
     resetInvite: async (): Promise<string | null> => {
       const data = await run(WA_RESET_INVITE, ref, t('marketing.waHub.confirmReset'));

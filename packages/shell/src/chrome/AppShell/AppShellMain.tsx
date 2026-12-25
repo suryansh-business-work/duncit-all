@@ -39,6 +39,9 @@ export function AppShellMain({ nav, shortName, appName, labelMap, mainRef, child
         tabIndex={-1}
         data-testid="app-shell-main"
         sx={{
+          // Holds the page's absolutely placed boxes (the 1px screen-reader text), which
+          // otherwise reach past the viewport and give the document a scroll of its own.
+          position: 'relative',
           flex: 1,
           minWidth: 0,
           minHeight: 0,

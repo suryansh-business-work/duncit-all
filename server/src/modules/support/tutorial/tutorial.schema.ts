@@ -443,6 +443,8 @@ export const tutorialTypeDefs = /* GraphQL */ `
       page: Int
       "1 to 100; 20 when left out."
       page_size: Int
+      "Only the videos of the playlist with this URL slug (see staffLearningPlaylists); 'unfiled' for those with none."
+      playlist_slug: String
       "true: one row per video. The English and Hindi recordings of a video share a pair_key and count as one; the one in 'language' is returned, else the other, with view_count, like_count and comment_count of both recordings added together. false (the default): every recording, as before."
       unique: Boolean
       "The language 'unique' prefers; English when left out."
@@ -479,7 +481,13 @@ export const tutorialTypeDefs = /* GraphQL */ `
     recordTutorialPlay(tutorial_id: ID!): TutorialActivityResult!
     "The member shared the video. Counted once a day per member."
     recordTutorialShare(tutorial_id: ID!): TutorialActivityResult!
-    "The link that saves the video. Refused while downloads are switched off; counted once a day per member."
+    """
+    The link that saves the video; a published video's download is counted once a
+    day per member. Whoever may write the video saves it at any time, a draft
+    included. For anyone else it is refused with NOT_FOUND (not published, or not
+    theirs to watch) or DOWNLOADS_OFF (Support has switched downloads off).
+    FILE_NOT_DOWNLOADABLE: the stored link is not a file that can be saved.
+    """
     downloadTutorial(tutorial_id: ID!): TutorialDownload!
   }
 `;

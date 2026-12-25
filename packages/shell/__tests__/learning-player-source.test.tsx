@@ -197,7 +197,9 @@ describe('useLearningSource — choosing a language', () => {
     act(() => result.current.toggleLanguage());
 
     expect(result.current.variant.language).toBe('en');
-    expect(mocks.say).not.toHaveBeenCalled();
+    expect(mocks.say).toHaveBeenCalledWith('Hindi not available');
+    expect(result.current.alternate).toBeUndefined();
+    expect(mocks.onLanguageChange).not.toHaveBeenCalled();
   });
 });
 

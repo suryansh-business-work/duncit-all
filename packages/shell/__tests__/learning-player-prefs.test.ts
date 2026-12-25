@@ -18,9 +18,10 @@ const everything: LearningPrefs = {
   autoplayNext: false,
   theater: true,
   miniPlayer: false,
+  pageShortcuts: false,
 };
 
-const PREF_KEYS = ['audio', 'autoplayNext', 'captionStyle', 'captions', 'language', 'miniPlayer', 'muted', 'preservePitch', 'quality', 'rate', 'theater', 'volume'];
+const PREF_KEYS = ['audio', 'autoplayNext', 'captionStyle', 'captions', 'language', 'miniPlayer', 'muted', 'pageShortcuts', 'preservePitch', 'quality', 'rate', 'theater', 'volume'];
 
 /** A storage whose calls fail, as a browser's does when storage is blocked or full. */
 const failingStorage = (failures: { read?: string; write?: string }): Storage =>
@@ -67,6 +68,7 @@ describe('toPrefs', () => {
       autoplayNext: true,
       theater: false,
       miniPlayer: true,
+      pageShortcuts: true,
     });
   });
 
@@ -124,6 +126,7 @@ describe('toPrefs', () => {
       autoplayNext: true,
       theater: false,
       miniPlayer: true,
+      pageShortcuts: true,
     });
   });
 

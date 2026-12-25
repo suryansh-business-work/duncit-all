@@ -24,6 +24,12 @@ const ACTION: Record<string, (t: Translate) => string> = {
   DELIVERY_FAILED: (t) => t('notetaker.activity.action.DELIVERY_FAILED'),
   DELIVERY_RETRIED: (t) => t('notetaker.activity.action.DELIVERY_RETRIED'),
   DELIVERY_CANCELLED: (t) => t('notetaker.activity.action.DELIVERY_CANCELLED'),
+  SHARED: (t) => t('notetaker.activity.action.SHARED'),
+  ALERTED: (t) => t('notetaker.activity.action.ALERTED'),
+  CALENDAR_UPDATED: (t) => t('notetaker.activity.action.CALENDAR_UPDATED'),
+  CALENDAR_CANCELLED: (t) => t('notetaker.activity.action.CALENDAR_CANCELLED'),
+  RECORDING_PLAYED: (t) => t('notetaker.activity.action.RECORDING_PLAYED'),
+  RECORDING_DOWNLOADED: (t) => t('notetaker.activity.action.RECORDING_DOWNLOADED'),
 };
 
 /** An event the app has no words for yet shows the server's own name for it. */

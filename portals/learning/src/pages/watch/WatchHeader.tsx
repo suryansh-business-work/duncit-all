@@ -1,5 +1,6 @@
 import { Stack, Typography } from '@mui/material';
 import { LearningEngagementBar } from '@duncit/shell';
+import EditVideoButton from '../../components/EditVideoButton';
 import VideoCounts from '../../components/VideoCounts';
 import type { StaffLearning } from '../../lib/queries';
 
@@ -9,13 +10,16 @@ export interface WatchHeaderProps {
   portalLabel: string;
   /** The video's own address, for sharing. */
   videoUrl: string;
+  /** Managers get Edit beside the title. */
+  editable?: boolean;
 }
 
 /**
- * Under the player: the title, where the video is filed, its views, likes and
- * comments, the description, and the like / save / share / download bar.
+ * Under the player: the title, where the video is filed, its views, the like /
+ * comment / save / share / download bar (which carries those counts) and the
+ * description.
  */
-export default function WatchHeader({ video, portalLabel, videoUrl }: Readonly<WatchHeaderProps>) {
+export default function WatchHeader({ video, portalLabel, videoUrl, editable = false }: Readonly<WatchHeaderProps>) {
   const where = [portalLabel, video.playlist].filter(Boolean).join(' · ');
   return (
     <Stack spacing={1.5} component="section" aria-labelledby="watch-title">
@@ -25,10 +29,13 @@ export default function WatchHeader({ video, portalLabel, videoUrl }: Readonly<W
             {where}
           </Typography>
         )}
-        <Typography id="watch-title" variant="h5" component="h1">
-          {video.title}
-        </Typography>
-        <VideoCounts views={video.view_count} likes={video.like_count} comments={video.comment_count} size="medium" />
+        <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start', justifyContent: 'space-between' }}>
+          <Typography id="watch-title" variant="h5" component="h1">
+            {video.title}
+          </Typography>
+          {editable && <EditVideoButton tutorialId={video.id} title={video.title} />}
+        </Stack>
+        <VideoCounts views={video.view_count} size="medium" />
       </Stack>
       <LearningEngagementBar video={video} shareUrl={videoUrl} />
       {video.description && (

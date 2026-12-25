@@ -2,6 +2,7 @@ import { Box, Stack, Typography } from '@mui/material';
 import LearningChapters from './LearningChapters';
 import LearningDownloadMenu from './LearningDownloadMenu';
 import LearningMiniPlayerHost from './LearningMiniPlayerHost';
+import LearningPreload from './LearningPreload';
 import LearningShareMenu from './LearningShareMenu';
 import LearningStageView from './LearningStageView';
 import LearningTranscriptPanel from './LearningTranscriptPanel';
@@ -12,8 +13,8 @@ export type { LearningPlayerProps };
 
 /**
  * One Learning: the video with its controls, menus and floating mini player,
- * then (unless the page draws its own) its title, description and Share /
- * Download, then the transcript when it is open and the chapters. Mount it
+ * then its title, description and Share / Download (the page's own when it gives
+ * `details`), then the transcript when it is open and the chapters. Mount it
  * keyed on the Learning's id.
  */
 export default function LearningPlayer(props: Readonly<LearningPlayerProps>) {
@@ -38,6 +39,7 @@ export default function LearningPlayer(props: Readonly<LearningPlayerProps>) {
       >
         <LearningStageView m={m} />
       </LearningMiniPlayerHost>
+      {props.details}
       {showDetails && (
         <Stack spacing={1} component="section" aria-labelledby={`learning-title-${source.variant.id}`}>
           <Typography id={`learning-title-${source.variant.id}`} variant="h6" component="h2">
@@ -63,6 +65,7 @@ export default function LearningPlayer(props: Readonly<LearningPlayerProps>) {
         </Box>
       )}
       {chaptersLabel && chapters.length > 0 && <LearningChapters label={chaptersLabel} chapters={chapters} position={video.position} onSeek={video.seek} />}
+      {(video.playing || video.position > 0) && <LearningPreload url={source.alternate} eager />}
     </Stack>
   );
 }

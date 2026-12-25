@@ -35,14 +35,36 @@ describe('classifyPage', () => {
     ['INVALID_LINK', 'Check your meeting code. Make sure you entered the correct meeting code in the URL'],
     ['INVALID_LINK', 'Invalid video call name.'],
     ['INVALID_LINK', 'This meeting code is not valid'],
-    ['SIGN_IN_REQUIRED', 'You can’t join this video call. Return to home screen'],
-    ['SIGN_IN_REQUIRED', "You can't join this video call"],
-    ['SIGN_IN_REQUIRED', 'Sign in to join this meeting'],
+    ['VERIFICATION_REQUIRED', 'Verify it’s you. To help keep your account safe'],
+    ['NOT_ALLOWED', 'You can’t join this video call. Return to home screen'],
+    ['NOT_ALLOWED', "You can't join this video call"],
+    ['LOGIN_EXPIRED', 'Sign in to join this meeting'],
+    ['LOGIN_EXPIRED', 'You can’t join this video call. Sign in with a Google Account'],
     ['DENIED', 'Someone in the call denied your request to join'],
     ['DENIED', 'You can’t join this call. Return to home screen'],
     ['DENIED', 'Your request to join was declined'],
   ])('fails with %s on “%s”', (code, text) => {
     expect(classifyPage(screen(text))).toEqual({ kind: 'FAILED', code });
+  });
+
+  it('tells an expired sign-in from a meeting that refuses the signed-in account', () => {
+    const refused = 'You can’t join this video call';
+    // Signed in: Meet shows the account and no name field.
+    expect(classifyPage(screen(refused))).toEqual({ kind: 'FAILED', code: 'NOT_ALLOWED' });
+    // Signed out: the guest's name field is there.
+    expect(classifyPage(snap({ text: refused, nameInput: true }))).toEqual({ kind: 'FAILED', code: 'LOGIN_EXPIRED' });
+    // Bounced to Google's sign-in page, whatever it says.
+    expect(classifyPage(snap({ text: 'Email or phone', url: 'https://accounts.google.com/v3/signin/identifier' }))).toEqual({ kind: 'FAILED', code: 'LOGIN_EXPIRED' });
+    // An address that cannot be read is not a sign-in page.
+    expect(classifyPage(snap({ url: '' }))).toEqual({ kind: 'LOADING' });
+  });
+
+  it('counts the people tiles when the people button says nothing', () => {
+    expect(classifyPage({ ...inCall(null), tiles: 3 })).toEqual({ kind: 'IN_MEETING', participants: 2 });
+    expect(classifyPage({ ...inCall(null), tiles: 1 })).toEqual({ kind: 'IN_MEETING', participants: 0 });
+    expect(classifyPage(inCall(null))).toEqual({ kind: 'IN_MEETING', participants: null });
+    // The button, when it can be read, wins over the tiles on screen.
+    expect(classifyPage({ ...inCall(5), tiles: 2 })).toEqual({ kind: 'IN_MEETING', participants: 4 });
   });
 
   it('fails before anything else when a verification page shows a join button too', () => {

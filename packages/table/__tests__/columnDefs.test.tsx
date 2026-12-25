@@ -43,6 +43,12 @@ describe('buildColDefs', () => {
     expect(defs[1]).toMatchObject({ colId: 'score', sortable: false, hide: false, width: 90 });
   });
 
+  it('keeps a pinned column at its edge and leaves the others free to scroll', () => {
+    const defs = buildColDefs([{ field: 'name', type: 'text', pinned: 'left' }, { field: 'score', type: 'number' }] as DuncitColumn<Row>[], {}, null, 'asc', fallbackT);
+    expect(defs[0].pinned).toBe('left');
+    expect(defs[1].pinned).toBeUndefined();
+  });
+
   it('never lets an actions column sort, and walks a number column largest first', () => {
     const defs = buildColDefs(
       [...columns, actionsColumn<Row>({ onEdit: () => undefined })],

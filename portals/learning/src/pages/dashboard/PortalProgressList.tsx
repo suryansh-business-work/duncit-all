@@ -3,7 +3,7 @@ import { Link, Stack, Typography } from '@mui/material';
 import { useTranslation } from '@duncit/shell';
 import { SectionCard } from '@duncit/ui';
 import LabeledProgress from '../../components/LabeledProgress';
-import { formatCount, formatGigabytes, formatHours, secondsToHours } from '../../lib/format';
+import { formatCount, formatHours, formatStorage, secondsToHours } from '../../lib/format';
 import { percentOf, portalName, portalPath } from '../../lib/learning';
 import type { LearningPortalProgress } from '../../lib/types';
 
@@ -23,7 +23,7 @@ export default function PortalProgressList({ portals }: Readonly<{ portals: read
                 </Link>
                 <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                   {t('learning.portalsProgress.volume', {
-                    vars: { hours: formatHours(secondsToHours(entry.seconds_total)), size: formatGigabytes(entry.bytes_total) },
+                    vars: { hours: formatHours(secondsToHours(entry.seconds_total)), size: formatStorage(entry.bytes_total) ?? t('learning.video.sizeUnknown') },
                   })}
                 </Typography>
               </Stack>

@@ -24,6 +24,7 @@ import { event, updateWithEvent } from './notetaker.events';
 import { makeNotes, purgeMeeting } from './notetaker.finish';
 import { notesReply } from './notetaker.notes';
 import { planSafely } from './notetaker.delivery.plan';
+import { shareOutcome } from './notetaker.duplicates';
 import { ownerName } from './notetaker.calendar';
 import { notesHtml, notesDocument } from './notetaker.view';
 
@@ -157,12 +158,16 @@ export const notetakerService = {
 
   async stop(user: AuthUser, id: string) {
     const meeting = await writableMeeting(user, id);
-    return move(meeting, LIVE_STATUSES, { stop_requested: true }, 'STOPPED', await ownerName(new Types.ObjectId(user.id)));
+    // Following another meeting's bot: stopping leaves that call to its owner, and this meeting out of it.
+    const set = meeting.shared_from ? { status: 'CANCELLED', shared_from: null } : { stop_requested: true };
+    return move(meeting, LIVE_STATUSES, set, 'STOPPED', await ownerName(new Types.ObjectId(user.id)));
   },
 
   async cancel(user: AuthUser, id: string) {
     const meeting = await writableMeeting(user, id);
-    return move(meeting, ['SCHEDULED', 'QUEUED'], { status: 'CANCELLED' }, 'CANCELLED', await ownerName(new Types.ObjectId(user.id)));
+    const cancelled = await move(meeting, ['SCHEDULED', 'QUEUED'], { status: 'CANCELLED', shared_from: null }, 'CANCELLED', await ownerName(new Types.ObjectId(user.id)));
+    await shareOutcome(meeting._id);
+    return cancelled;
   },
 
   /** A failed join joins again; failed notes are made again. */
@@ -170,7 +175,8 @@ export const notetakerService = {
     const meeting = await writableMeeting(user, id);
     const by = await ownerName(new Types.ObjectId(user.id));
     if (meeting.status === 'FAILED' && !meeting.segments.length) {
-      return move(meeting, ['FAILED'], { status: 'QUEUED', scheduled_at: new Date(), failure_code: '', failure_reason: '', stop_requested: false }, 'RETRIED', by);
+      const again = { status: 'QUEUED', scheduled_at: new Date(), failure_code: '', failure_reason: '', stop_requested: false, shared_from: null, failure_alerted_at: null };
+      return move(meeting, ['FAILED'], again, 'RETRIED', by);
     }
     if (meeting.status === 'COMPLETED' && meeting.notes_status === 'FAILED') {
       await makeNotes(meeting, by);
@@ -191,6 +197,7 @@ export const notetakerService = {
     if (meeting.status !== 'COMPLETED') throw badInput('Notes can be edited once the meeting is over.');
     const notes = await validate(notesInput, raw);
     await updateWithEvent(meeting._id, { notes, notes_status: 'READY', notes_error: '' }, event('NOTES_EDITED', await ownerName(new Types.ObjectId(user.id))));
+    await shareOutcome(meeting._id);
     return reload(meeting._id);
   },
 
@@ -209,6 +216,7 @@ export const notetakerService = {
     const meeting = await writableMeeting(user, id);
     if (LIVE_STATUSES.includes(meeting.status)) throw badInput('Stop the bot before deleting this meeting.');
     await purgeMeeting(meeting);
+    await shareOutcome(meeting._id);
     return true;
   },
 

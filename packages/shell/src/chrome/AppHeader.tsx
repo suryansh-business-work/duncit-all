@@ -13,6 +13,7 @@ import { STAFF_CHAT_ROLES } from '../staff-chat/roles';
 import { AppsDrawer } from './AppsDrawer';
 import type { ShellTool } from './AppsDrawer/tools';
 import { HeaderAppearance } from './HeaderAppearance';
+import { HeaderOverflowMenu } from './HeaderOverflowMenu';
 import { HeaderSearch, type SearchRanker } from './HeaderSearch';
 import { UserMenu } from './UserMenu';
 import type { ShellUser } from './user-display';
@@ -44,6 +45,10 @@ export interface AppHeaderProps {
   appsEnabled?: boolean;
   /** The portal's own buttons, before the platform's. */
   actions?: ReactNode;
+  /** The narrow header: the portal's buttons, Tasks and the Agent move into one menu and the name may wrap. */
+  compact?: boolean;
+  /** Opens the Agent from the narrow header's menu. */
+  onOpenAgent?: () => void;
 }
 
 /** The unified console AppBar: hamburger, brand, global search, mode toggle, account. */
@@ -64,6 +69,8 @@ export function AppHeader({
   chatEnabled = true,
   appsEnabled = true,
   actions,
+  compact = false,
+  onOpenAgent,
 }: Readonly<AppHeaderProps>) {
   const { t } = useTranslation();
   const [appsOpen, setAppsOpen] = useState(false);
@@ -74,7 +81,7 @@ export function AppHeader({
 
   return (
     <AppBar position="sticky" color="inherit" elevation={0} sx={{ borderBottom: 1, borderColor: 'divider' }}>
-      <Toolbar sx={{ minHeight: `${tokens.size.headerHeight}px !important`, gap: 1, px: { xs: 1.25, sm: 2 } }}>
+      <Toolbar sx={{ minHeight: `${tokens.size.headerHeight}px !important`, gap: compact ? 0.25 : 1, px: { xs: 1.25, sm: 2 } }}>
         <DuncitIconButton
           size="small"
           edge="start"
@@ -86,7 +93,7 @@ export function AppHeader({
           <MenuIcon />
         </DuncitIconButton>
         <Box component={RouterLink} to="/" data-testid="shell-header-brand" sx={{ color: 'inherit', textDecoration: 'none', minWidth: 0 }}>
-          <Typography variant="subtitle2" noWrap>
+          <Typography variant="subtitle2" noWrap={!compact} sx={compact ? { lineHeight: 1.2 } : undefined}>
             {title}
           </Typography>
         </Box>
@@ -97,8 +104,14 @@ export function AppHeader({
         <Box sx={{ display: { sm: 'none' } }}>
           <HeaderSearch variant="icon" items={searchItems} nav={nav} rank={rankSearch} portalKey={portalKey} disableSlashShortcut />
         </Box>
-        {actions}
-        <BackgroundJobsIndicator />
+        {compact ? (
+          <HeaderOverflowMenu actions={actions} onOpenAgent={onOpenAgent} />
+        ) : (
+          <>
+            {actions}
+            <BackgroundJobsIndicator />
+          </>
+        )}
         {showChat && onToggleChat && <StaffChatButton meId={user?.user_id} open={chatOpen} onToggle={onToggleChat} />}
         {appsEnabled && (
           <Tooltip title={t('shell.chrome.apps')}>

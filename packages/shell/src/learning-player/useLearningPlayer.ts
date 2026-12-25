@@ -14,6 +14,7 @@ import { useLearningDisplay } from './useLearningDisplay';
 import { useLearningHeartbeat } from './useLearningHeartbeat';
 import { useLearningIdleControls } from './useLearningIdleControls';
 import { useLearningMiniPlayer } from './useLearningMiniPlayer';
+import { useLearningPageKeys } from './useLearningPageKeys';
 import { useLearningPrefs } from './useLearningPrefs';
 import { useLearningSleepTimer } from './useLearningSleepTimer';
 import { useLearningSource } from './useLearningSource';
@@ -56,6 +57,8 @@ export interface LearningPlayerProps {
   showDetails?: boolean;
   /** Drawn beside the title: the counts. */
   titleExtra?: ReactNode;
+  /** The page's own title and actions, drawn between the picture and the chapters. */
+  details?: ReactNode;
 }
 
 /** Everything one player is made of: the video, its source, its settings and the parts that float over it. */
@@ -88,8 +91,13 @@ export function useLearningPlayer(props: LearningPlayerProps) {
     onCompleted,
   });
   const display = useLearningDisplay({ frameRef, videoRef: video.ref, onFailed: (what) => toast.show(t(what === 'pip' ? 'learning.player.pipFailed' : 'learning.player.fullscreenFailed')) });
-  const started = (video.playing || video.position > 0) && !video.ended;
-  const mini = useLearningMiniPlayer(placeRef, { started, enabled: prefs.miniPlayer, suspended: display.fullscreen || display.pip });
+  const mini = useLearningMiniPlayer(placeRef, {
+    videoId: learning.id,
+    playing: video.playing,
+    ended: video.ended,
+    enabled: prefs.miniPlayer,
+    suspended: display.fullscreen || display.pip,
+  });
   const loop = useLearningAbLoop({ position: video.position, seek: video.seek });
   const [panels, setPanels] = useState({ transcript: false, stats: false, help: false });
   const [settingsAnchor, setSettingsAnchor] = useState<HTMLElement | null>(null);
@@ -159,6 +167,8 @@ export function useLearningPlayer(props: LearningPlayerProps) {
     sayRate: (rate) => toast.show(t('learning.player.speedToast', { vars: { rate } })),
     wake: idle.wake,
   });
+
+  useLearningPageKeys({ frameRef, enabled: prefs.pageShortcuts, onKeyDown: keys.onKeyDown });
 
   return {
     ...keys,

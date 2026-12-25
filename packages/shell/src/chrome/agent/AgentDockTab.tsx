@@ -43,7 +43,9 @@ export function AgentDockTab({ onOpen }: Readonly<Props>) {
         {...handlers}
         sx={{
           position: 'fixed',
-          top,
+          // Never below what floats at the bottom of this edge (the Learning mini player
+          // declares its height; nothing else does).
+          top: right ? `min(${top}px, calc(100dvh - var(--duncit-footer-height, 0px) - var(--duncit-floating-reserve, 0px) - ${DOCK_TAB_HEIGHT}px))` : top,
           [right ? 'right' : 'left']: 0,
           width: 34,
           height: DOCK_TAB_HEIGHT,

@@ -23,8 +23,8 @@ export const STAFF_LEARNING_PORTALS = gql`
  * pages draw (one row per video, in the chosen language, with my progress).
  */
 export const STAFF_LEARNING_CARDS = gql`
-  query StaffLearningCards($portal: String, $search: String, $page: Int, $page_size: Int, $language: TutorialLanguage) {
-    staffLearnings(portal: $portal, search: $search, page: $page, page_size: $page_size, unique: true, language: $language) {
+  query StaffLearningCards($portal: String, $search: String, $page: Int, $page_size: Int, $language: TutorialLanguage, $playlist_slug: String) {
+    staffLearnings(portal: $portal, search: $search, page: $page, page_size: $page_size, unique: true, language: $language, playlist_slug: $playlist_slug) {
       rows {
         id
         title
@@ -34,6 +34,7 @@ export const STAFF_LEARNING_CARDS = gql`
         playlist
         portal
         pair_key
+        only_language
         view_count
         like_count
         comment_count
@@ -48,6 +49,33 @@ export const STAFF_LEARNING_CARDS = gql`
       }
       page
       has_more
+    }
+  }
+`;
+
+/** A console's playlists with their totals: the section headers, before any video is loaded. */
+export const STAFF_LEARNING_PLAYLISTS = gql`
+  query StaffLearningPlaylists($portal: String!, $language: TutorialLanguage) {
+    staffLearningPlaylists(portal: $portal, language: $language) {
+      playlist
+      slug
+      videos_total
+      videos_completed
+      videos_started
+      total_seconds
+      lead_id
+    }
+  }
+`;
+
+/** Where a short playlist link leads today, in the viewer's language. */
+export const STAFF_LEARNING_LINK = gql`
+  query StaffLearningLink($tutorial_id: ID!, $language: TutorialLanguage) {
+    staffLearningLink(tutorial_id: $tutorial_id, language: $language) {
+      portal
+      playlist
+      slug
+      tutorial_id
     }
   }
 `;
@@ -71,6 +99,7 @@ export const STAFF_LEARNINGS = gql`
         playlist
         portal
         pair_key
+        only_language
         size_bytes
         view_count
         ...LearningEngagementFields
@@ -125,6 +154,7 @@ export const STAFF_LEARNINGS = gql`
 export type StaffLearning = LearningVideo & {
   playlist?: string | null;
   portal?: string | null;
+  only_language?: 'en' | 'hi' | null;
   view_count: number;
   like_count: number;
   comment_count: number;
@@ -141,8 +171,8 @@ export interface StaffLearningsData {
 
 /** The person's dashboard: totals, streaks, per-portal and per-playlist progress, the chart days, what to continue. */
 export const MY_LEARNING_DASHBOARD = gql`
-  query MyLearningDashboard($days: Int) {
-    myLearningDashboard(days: $days) {
+  query MyLearningDashboard($days: Int, $language: TutorialLanguage) {
+    myLearningDashboard(days: $days, language: $language) {
       videos_total
       videos_completed
       videos_in_progress

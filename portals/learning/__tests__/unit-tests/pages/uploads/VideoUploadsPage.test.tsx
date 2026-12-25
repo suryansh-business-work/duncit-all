@@ -196,3 +196,14 @@ describe('ordering a playlist', () => {
     expect(within(screen.getByRole('dialog', { name: 'reorder dialog' })).getByRole('button', { name: 'reorder saved' })).toBeInTheDocument();
   });
 });
+
+describe('downloading from the table', () => {
+  it('asks the server for any video, a draft included', async () => {
+    const sent = mount({ DownloadLearning: { downloadTutorial: null } });
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Download CRM basics' }));
+
+    await waitFor(() => expect(sentNamed(sent, 'DownloadLearning')[0]?.variables).toEqual({ tutorial_id: 'a' }));
+    await waitFor(() => expect(h.notifyError).toHaveBeenCalled());
+  });
+});

@@ -46,5 +46,10 @@ export interface AppShellProps {
   sidebarHeader?: ReactNode;
   /** The portal's own buttons in the header, before the platform's (e.g. the Marketing console's bell). */
   headerActions?: ReactNode;
+  /**
+   * On a phone, move the portal's header buttons, Tasks and the Agent into one
+   * header menu, so nothing overlaps at 390px and no tab covers the page.
+   */
+  compactPhoneHeader?: boolean;
   children: ReactNode;
 }

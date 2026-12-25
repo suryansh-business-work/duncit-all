@@ -248,3 +248,18 @@ describe('LearningWatchTabs', () => {
     expect(screen.getByText('Comments body')).toBeInTheDocument();
   });
 });
+
+describe('LearningMiniPlayerHost — above the page footer', () => {
+  it('floats above whatever height the page footer says it has', () => {
+    render(
+      <LearningMiniPlayerHost placeRef={createRef<HTMLDivElement>()} frameRef={createRef<HTMLDivElement>()} mini playing={false} onToggle={vi.fn()} onClose={vi.fn()} onBack={vi.fn()}>
+        content
+      </LearningMiniPlayerHost>,
+    );
+    const rules = Array.from(document.styleSheets)
+      .flatMap((sheet) => Array.from(sheet.cssRules))
+      .map((rule) => rule.cssText)
+      .join('\n');
+    expect(rules).toContain('var(--duncit-footer-height, 0px)');
+  });
+});

@@ -83,6 +83,7 @@ export const staffRow = (id: string, over: Record<string, unknown> = {}) => ({
   duration_sec: 125,
   watched_by_me: false,
   playlist: null,
+  only_language: null,
   audio_versions: [],
   chapters: [],
   ...over,

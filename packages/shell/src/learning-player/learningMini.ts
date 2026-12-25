@@ -11,19 +11,16 @@ export const isOutOfView = (entry: Pick<IntersectionObserverEntry, 'isIntersecti
   !entry.isIntersecting || entry.intersectionRatio < MINI_VISIBLE_RATIO;
 
 export interface MiniInputs {
-  /** The player has been started (playing now, or paused part-way) and not closed. */
-  started: boolean;
+  /** The video is playing, or was paused from the small player itself. */
+  running: boolean;
   /** The viewer allows the mini player. */
   enabled: boolean;
   outOfView: boolean;
-  /** The viewer closed it for this stretch of scrolling. */
+  /** The viewer closed it for this video. */
   dismissed: boolean;
   /** Full screen, or picture-in-picture: the video is already on its own. */
   suspended: boolean;
 }
 
-export const showsMini = ({ started, enabled, outOfView, dismissed, suspended }: MiniInputs): boolean =>
-  started && enabled && outOfView && !dismissed && !suspended;
-
-/** A close lasts until the player is back in view; scrolling away again floats it again. */
-export const stillDismissed = (dismissed: boolean, outOfView: boolean): boolean => dismissed && outOfView;
+export const showsMini = ({ running, enabled, outOfView, dismissed, suspended }: MiniInputs): boolean =>
+  running && enabled && outOfView && !dismissed && !suspended;

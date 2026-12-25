@@ -9,7 +9,7 @@ import { LEARNING_LOGGER } from '../src/learning-player/learning';
 import { asRemoved } from '../src/learning-comments/commentLogic';
 import type { LearningCommentSort } from '../src/learning-comments/types';
 import { comment, commentsClient, TUTORIAL, wire } from './helpers/commentsTestkit';
-import type { SentOperation } from './helpers/learningApollo';
+import { STAY_PENDING, type SentOperation } from './helpers/learningApollo';
 
 const h = vi.hoisted(() => ({ confirm: vi.fn(), notifyError: vi.fn(), notifySuccess: vi.fn(), copy: vi.fn() }));
 vi.mock('@duncit/dialogs', async (orig) => ({
@@ -306,5 +306,30 @@ describe('the count on the video', () => {
       await result.current.removeMine(comment('c1', { mine: true }));
     });
     expect(count()).toBe(0);
+  });
+});
+
+describe('the count moves at once', () => {
+  it('counts a comment before the server answers, and takes it back when it refuses', async () => {
+    const pending = setup({ LearningCommentAdd: STAY_PENDING });
+    act(() => {
+      void pending.result.current.post('Hello', null);
+    });
+    expect(pending.count()).toBe(5);
+
+    const refused = setup({ LearningCommentAdd: new Error('offline') });
+    await act(async () => {
+      await refused.result.current.post('Hello', null);
+    });
+    expect(refused.count()).toBe(4);
+  });
+
+  it('puts the count back when a delete is refused', async () => {
+    h.confirm.mockResolvedValue(true);
+    const { result, count } = setup({ LearningCommentDeleteMine: new Error('offline') });
+    await act(async () => {
+      await result.current.removeMine(comment('c1', { mine: true }));
+    });
+    expect(count()).toBe(4);
   });
 });

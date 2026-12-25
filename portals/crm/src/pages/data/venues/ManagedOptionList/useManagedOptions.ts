@@ -11,6 +11,7 @@ import {
 import { CRM_LEAD_CONFIG } from '../../../../api/crm.gql';
 import { crmFilterManagedOptions, crmNextManagedOrder, crmSortManagedOptions, parseApiError } from '@duncit/utils';
 import { useTranslation } from '@duncit/shell';
+import { makeManagedOptionSchema, toManagedOptionInput } from '@duncit/forms/schemas';
 import type { ManagedEditRow } from '../ManagedOptionEditRow';
 
 const blank: ManagedEditRow = { name: '', sort_order: '0', is_active: true };
@@ -44,15 +45,20 @@ export function useManagedOptions(group: CrmManagedOptionGroup) {
   };
 
   const persist = async (current: ManagedEditRow) => {
-    const name = current.name.trim();
-    if (!name) return setFormError(t('crm.data.optionNameRequired'));
-    const parsed = Number.parseInt(current.sort_order, 10);
-    const sort_order = Number.isFinite(parsed) ? parsed : 0;
+    // The rules the Duncit CRM app checks too: a named entry, and a blank or whole, non-negative place.
+    const order = current.sort_order.trim();
+    const checked = makeManagedOptionSchema(t).safeParse({
+      name: current.name,
+      sort_order: order === '' ? null : Number(order),
+      is_active: current.is_active,
+    });
+    if (!checked.success) return setFormError(checked.error.issues[0].message);
+    const input = toManagedOptionInput(checked.data);
     try {
       if (current.id) {
-        await updateMut({ variables: { id: current.id, input: { name, sort_order, is_active: current.is_active } } });
+        await updateMut({ variables: { id: current.id, input } });
       } else {
-        await createMut({ variables: { input: { name, group, sort_order, is_active: current.is_active } } });
+        await createMut({ variables: { input: { ...input, group } } });
       }
       setDraft(null);
       setFormError(null);

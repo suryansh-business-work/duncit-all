@@ -42,7 +42,11 @@ export const MEET_URL = /^https:\/\/meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3
  * What the meeting is spoken in, as the speech service takes it: `auto` finds one language, `mixed`
  * follows people switching between languages phrase by phrase (Hinglish), the rest are language codes.
  */
-export const LANGUAGES = ['auto', 'mixed', 'hi', 'en', 'ta', 'te', 'bn', 'mr', 'gu', 'kn', 'ml', 'pa', 'ur'] as const;
+export const LANGUAGES = [
+  'auto', 'mixed', 'hi', 'en', 'ta', 'te', 'bn', 'mr', 'gu', 'kn', 'ml', 'pa', 'ur',
+  // Every other language Whisper writes down.
+  'af', 'am', 'ar', 'as', 'az', 'ba', 'be', 'bg', 'bo', 'br', 'bs', 'ca', 'cs', 'cy', 'da', 'de', 'el', 'es', 'et', 'eu', 'fa', 'fi', 'fo', 'fr', 'gl', 'ha', 'haw', 'he', 'hr', 'ht', 'hu', 'hy', 'id', 'is', 'it', 'ja', 'jw', 'ka', 'kk', 'km', 'ko', 'la', 'lb', 'ln', 'lo', 'lt', 'lv', 'mg', 'mi', 'mk', 'mn', 'ms', 'mt', 'my', 'ne', 'nl', 'nn', 'no', 'oc', 'pl', 'ps', 'pt', 'ro', 'ru', 'sa', 'sd', 'si', 'sk', 'sl', 'sn', 'so', 'sq', 'sr', 'su', 'sv', 'sw', 'tg', 'th', 'tk', 'tl', 'tr', 'tt', 'uk', 'uz', 'vi', 'yi', 'yo', 'yue', 'zh',
+] as const;
 
 /** The language the notes are written in: the same as the meeting, or one fixed language. */
 export const NOTES_LANGUAGES = ['same', 'en', 'hi', 'hinglish'] as const;

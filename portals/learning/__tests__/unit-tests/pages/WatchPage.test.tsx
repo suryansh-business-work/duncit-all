@@ -21,7 +21,7 @@ vi.mock('@duncit/shell', async (importOriginal) => {
 
 const ROWS = [
   watchRow('a', { description: 'Make your first call.', my_progress: progressOf({ position_sec: 5, watched_pct: 50, watch_seconds: 5 }) }),
-  watchRow('b', { watched_by_me: true, view_count: 7 }),
+  watchRow('b', { watched_by_me: true, view_count: 7, my_progress: progressOf({ completed: true }) }),
   watchRow('c', { playlist: 'Follow ups' }),
 ];
 
@@ -59,24 +59,35 @@ describe('Watch page: the video', () => {
     expect(screen.getByText('CRM · Calling basics')).toBeTruthy();
     expect(within(screen.getByTestId('below-slot')).getByLabelText('1200 views')).toBeTruthy();
     expect(screen.getByText('Make your first call.')).toBeTruthy();
-    expect(screen.getByTestId('engagement').getAttribute('data-share')).toBe(`${globalThis.location.origin}/watch/a?list=calling-basics`);
+    expect(screen.getByTestId('engagement').getAttribute('data-share')).toBe(`${globalThis.location.origin}/watch/a`);
   });
 
-  it('gives the video address and the playlist address to copy', async () => {
+  it("copies the playlist's short link and a video's own full link from the playlist", async () => {
+    const writeText = vi.fn(async () => undefined);
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    mount();
+    const aside = await screen.findByRole('complementary', { name: 'Calling basics' });
+
+    fireEvent.click(within(aside).getAllByRole('button', { name: 'Copy link' })[0]);
+    await waitFor(() => expect(writeText).toHaveBeenLastCalledWith(`${globalThis.location.origin}/l/a`));
+
+    fireEvent.click(within(within(aside).getByRole('group', { name: 'Video b' })).getByRole('button', { name: 'Copy link' }));
+    await waitFor(() => expect(writeText).toHaveBeenLastCalledWith(`${globalThis.location.origin}/watch/b`));
+  });
+
+  it('offers no playlist link for a video filed in no playlist', async () => {
+    mount(staffPage([watchRow('a', { playlist: null })]));
+    const aside = await screen.findByRole('complementary', { name: 'Other videos' });
+
+    expect(within(aside).getAllByRole('button', { name: 'Copy link' })).toHaveLength(1);
+    expect(screen.getByText('CRM')).toBeTruthy();
+  });
+
+  it('gives a manager Edit on the video', async () => {
+    session.roles = ['LEARNING_MANAGER'];
     mount();
 
-    expect((await screen.findByRole('textbox', { name: 'Video link' })).getAttribute('value')).toBe(`${globalThis.location.origin}/watch/a?list=calling-basics`);
-    expect(screen.getByRole('textbox', { name: 'Playlist link' }).getAttribute('value')).toBe(`${globalThis.location.origin}/p/crm/list/calling-basics`);
-    expect(screen.getByRole('button', { name: 'Copy the video link' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Copy the playlist link' })).toBeTruthy();
-  });
-
-  it('gives no playlist address for a video filed in no playlist', async () => {
-    mount(staffPage([watchRow('a', { playlist: null })]));
-
-    expect(await screen.findByRole('textbox', { name: 'Video link' })).toBeTruthy();
-    expect(screen.queryByRole('textbox', { name: 'Playlist link' })).toBeNull();
-    expect(screen.getByText('CRM')).toBeTruthy();
+    expect(await screen.findByRole('button', { name: 'Edit Video a' })).toBeTruthy();
   });
 
   it('finds the video from its other-language recording too', async () => {
@@ -145,6 +156,61 @@ describe('Watch page: the playlist', () => {
     expect(within(aside).getByRole('progressbar', { name: 'Calling basics: 1 of 2 videos completed' })).toBeTruthy();
     expect(within(aside).getByRole('link', { name: 'Calling basics' }).getAttribute('href')).toBe('/p/crm/list/calling-basics');
     expect(screen.getByTestId('sidebar-kind').textContent).toBe('column');
+  });
+
+  it('marks a video that was opened but not finished as started, and one in a single language', async () => {
+    mount(staffPage([ROWS[0], watchRow('b', { watched_by_me: true, only_language: 'hi' })]));
+    const aside = await screen.findByRole('complementary', { name: 'Calling basics' });
+
+    expect(within(aside).getByText('Started')).toBeTruthy();
+    expect(within(aside).getByText('HI only')).toBeTruthy();
+    expect(within(aside).queryByTestId('sidebar-done-b')).toBeNull();
+  });
+
+  it("moves only the list's own scroll to the open video, never the page", async () => {
+    const page = vi.fn();
+    Element.prototype.scrollIntoView = page;
+    // A 100px list whose rows are 80px tall: the open row (the second) sits below the fold.
+    const sizes: [string, (node: HTMLElement) => number][] = [
+      ['offsetTop', (node) => (node.textContent?.includes('Video b') ? 80 : 0)],
+      ['offsetHeight', () => 80],
+      ['clientHeight', () => 100],
+    ];
+    for (const [name, size] of sizes) {
+      Object.defineProperty(HTMLElement.prototype, name, { configurable: true, get() { return size(this as HTMLElement); } });
+    }
+    mount(undefined, '/watch/b?p=crm', [], 'b');
+
+    const list = await screen.findByTestId('watch-sidebar-list');
+    await waitFor(() => expect(list.scrollTop).toBe(60));
+    expect(page).not.toHaveBeenCalled();
+    for (const [name] of sizes) delete (HTMLElement.prototype as unknown as Record<string, unknown>)[name];
+  });
+
+  it('scrolls the list back up to a video above what it shows', async () => {
+    const tops = vi.fn(() => 0);
+    Object.defineProperty(HTMLElement.prototype, 'offsetTop', { configurable: true, get: tops });
+    const scrolled = vi.spyOn(Element.prototype, 'scrollTop', 'get').mockReturnValue(40);
+    const set = vi.spyOn(Element.prototype, 'scrollTop', 'set');
+    mount();
+
+    await screen.findByTestId('watch-sidebar-list');
+    await waitFor(() => expect(set).toHaveBeenCalledWith(0));
+    scrolled.mockRestore();
+    set.mockRestore();
+    delete (HTMLElement.prototype as unknown as Record<string, unknown>).offsetTop;
+  });
+
+  it('sticks level with the video, and stops sticking under the video in theater mode', async () => {
+    mount();
+    const aside = await screen.findByRole('complementary', { name: 'Calling basics' });
+    expect(getComputedStyle(aside).position).toBe('sticky');
+    // Sticky offsets count from inside the scroller's padding: anything above 0 sits below the video.
+    expect(getComputedStyle(aside).top).toBe('0px');
+
+    screen.getByTestId('side-slot').setAttribute('data-theater', 'true');
+
+    expect(getComputedStyle(aside).position).toBe('static');
   });
 
   it('names a video filed in no playlist as other videos and links no playlist page', async () => {
@@ -268,10 +334,10 @@ describe('Watch page: Add upload defaults and comment count', () => {
     await waitFor(() => expect(screen.getByTestId('upload-defaults').textContent).toBe('{"portal":"crm"}'));
   });
 
-  it('hands the comments the same count the engagement bar and the header show', async () => {
+  it('hands the comments the same count the engagement bar shows, and repeats it nowhere', async () => {
     mountWithProbe([watchRow('a', { comment_count: 7 })]);
 
     expect((await screen.findByTestId('comments')).getAttribute('data-count')).toBe('7');
-    expect(within(screen.getByTestId('below-slot')).getByLabelText('7 comments')).toBeTruthy();
+    expect(within(screen.getByTestId('below-slot')).queryByLabelText('7 comments')).toBeNull();
   });
 });

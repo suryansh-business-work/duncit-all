@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Alert, Box, Button, CircularProgress } from '@mui/material';
 import { TUTORIAL_LANGUAGE_LABEL_KEYS } from '@duncit/utils';
 import { useTranslation } from '../i18n/useTranslation';
@@ -23,6 +24,8 @@ export default function LearningStageView({ m }: Readonly<{ m: LearningPlayerMod
   const { video, source, captions, prefs, idle, props } = m;
   const floating = m.mini.mini;
   const wake = idle.wake;
+  const [controlsHeight, setControlsHeight] = useState(0);
+  const controlsInset = idle.visible && !floating ? controlsHeight : 0;
   return (
     <LearningStageContext.Provider value={m.container}>
       {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- the player takes its keyboard shortcuts on the frame that holds every control (WCAG 2.1.1) */}
@@ -53,7 +56,17 @@ export default function LearningStageView({ m }: Readonly<{ m: LearningPlayerMod
           preload="metadata"
           style={pictureStyle(m.picture)}
           {...video.handlers}
-          sx={{ display: 'block', width: 1, height: 1, objectFit: 'contain', bgcolor: 'common.black' }}
+          sx={{
+            display: 'block',
+            width: 1,
+            height: controlsInset > 0 ? `calc(100% - ${controlsInset}px)` : 1,
+            // The controls take two rows on a phone, more than the small picture can give up.
+            minHeight: '75%',
+            objectFit: 'contain',
+            bgcolor: 'common.black',
+            transition: (theme) => theme.transitions.create('height'),
+            '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
+          }}
         />
         {!video.failed && (
           <LearningTapLayer
@@ -64,7 +77,7 @@ export default function LearningStageView({ m }: Readonly<{ m: LearningPlayerMod
             onWake={wake}
           />
         )}
-        <LearningCaptionOverlay line={captions.line} captionStyle={prefs.captionStyle} controlsVisible={idle.visible && !floating} compact={floating} />
+        <LearningCaptionOverlay line={captions.line} captionStyle={prefs.captionStyle} inset={controlsInset} compact={floating} />
         {m.panels.stats && !floating && (
           <LearningStatsOverlay
             stats={m.stats}
@@ -109,9 +122,14 @@ export default function LearningStageView({ m }: Readonly<{ m: LearningPlayerMod
             }}
           />
         )}
-        {!floating && <LearningControlBar m={m} />}
+        {!floating && <LearningControlBar m={m} onHeight={setControlsHeight} />}
         <LearningSettingsMenu m={m} />
-        <LearningShortcutsDialog open={m.panels.help} onClose={() => m.togglePanel('help')} />
+        <LearningShortcutsDialog
+          open={m.panels.help}
+          onClose={() => m.togglePanel('help')}
+          pageShortcuts={prefs.pageShortcuts}
+          onPageShortcuts={(pageShortcuts) => m.update({ pageShortcuts })}
+        />
       </Box>
     </LearningStageContext.Provider>
   );

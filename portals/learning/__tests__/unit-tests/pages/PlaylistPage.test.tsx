@@ -1,64 +1,136 @@
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { Route, Routes } from 'react-router';
 import PlaylistPage from '../../../src/pages/portal/PlaylistPage';
-import { cardRow } from '../helpers/fixtures';
-import { renderScreen, staffPage } from '../helpers/render';
+import PlaylistLinkPage from '../../../src/pages/link/PlaylistLinkPage';
+import { cardRow, playlistsAnswer, playlistSummary } from '../helpers/fixtures';
+import { codedError, renderScreen, sentNamed, staffPage, STAY_PENDING, type ScriptedAnswer, type SentOperation } from '../helpers/render';
 import { withUploadProbe } from '../helpers/uploadProbe';
 
-const ROWS = [cardRow('a', { playlist: 'Calling basics' }), cardRow('b', { playlist: 'Follow ups' })];
-const mount = (slug: string) => renderScreen(<PlaylistPage portal="crm" slug={slug} />, { StaffLearningCards: staffPage(ROWS) }, `/p/crm/list/${slug}`);
+const session = vi.hoisted(() => ({ roles: [] as string[], loading: false }));
+vi.mock('@duncit/app-settings', async (importOriginal) => ({ ...(await importOriginal<typeof import('@duncit/app-settings')>()), useSession: () => session }));
+
+const PLAYLISTS = playlistsAnswer(playlistSummary('Calling basics'), playlistSummary(null, { lead_id: 'd' }));
+const HINDI = playlistsAnswer(playlistSummary('कॉल', { slug: 'कॉल', lead_id: 'h' }));
+const CARDS = staffPage([cardRow('a', { playlist: 'Calling basics' })]);
+const link = (over: Record<string, unknown> = {}) => ({
+  staffLearningLink: { __typename: 'StaffLearningLink', portal: 'crm', playlist: 'Calling basics', slug: 'calling-basics', tutorial_id: 'a', ...over },
+});
+
+const mount = (slug: string, playlists: ScriptedAnswer = PLAYLISTS, sent: SentOperation[] = []) =>
+  renderScreen(<PlaylistPage portal="crm" slug={slug} />, { StaffLearningPlaylists: playlists, StaffLearningCards: CARDS }, `/p/crm/list/${encodeURIComponent(slug)}`, sent);
+const MISSING = 'This playlist was not found, or it has no videos for you.';
+
+beforeEach(() => {
+  session.roles = [];
+});
 
 describe('Playlist page', () => {
-  it('shows one playlist with its videos in order and a way back to the console', async () => {
+  it('shows one playlist with its progress, videos, short link actions and a way back', async () => {
     mount('calling-basics');
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Calling basics' })).toBeTruthy();
-    expect(screen.getByTestId('video-card-a')).toBeTruthy();
-    expect(screen.queryByTestId('video-card-b')).toBeNull();
+    expect(await screen.findByTestId('video-card-a')).toBeTruthy();
+    expect(screen.getByRole('progressbar', { name: 'Calling basics: 0 of 2 videos completed' })).toBeTruthy();
     expect(screen.queryByRole('link', { name: 'Open playlist' })).toBeNull();
     expect(screen.getByRole('link', { name: 'Back to CRM training' }).getAttribute('href')).toBe('/p/crm');
   });
 
-  it('says so when the playlist is not in this console', async () => {
-    mount('nope');
+  it('shows the videos filed in no playlist at the unfiled address', async () => {
+    const sent: SentOperation[] = [];
+    mount('unfiled', PLAYLISTS, sent);
 
-    expect(await screen.findByText('This playlist was not found, or it has no videos for you.')).toBeTruthy();
+    await waitFor(() => expect(sentNamed(sent, 'StaffLearningCards')[0]?.variables).toMatchObject({ playlist_slug: 'unfiled' }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Playlist' })).toBeTruthy();
   });
 
-  it('switches the playlist to the other language', async () => {
-    mount('calling-basics');
+  it('says at once when the playlist is not in this console, after trying the other language', async () => {
+    const sent: SentOperation[] = [];
+    mount('nope', (variables) => (variables.language === 'hi' ? HINDI : PLAYLISTS), sent);
+
+    expect(await screen.findByText(MISSING)).toBeTruthy();
+    expect(screen.getAllByRole('link', { name: 'Back to CRM training' })).toHaveLength(2);
+    expect(sentNamed(sent, 'StaffLearningPlaylists').map((operation) => operation.variables.language)).toEqual(['en', 'hi']);
+    expect(sentNamed(sent, 'StaffLearningCards')).toHaveLength(0);
+  });
+
+  it("goes through the short link for a name written in the other language", async () => {
+    mount('कॉल', (variables) => (variables.language === 'hi' ? HINDI : PLAYLISTS));
+
+    await waitFor(() => expect(screen.getByTestId('location').textContent).toBe('/l/h'));
+  });
+
+  it('states a refusal', async () => {
+    mount('calling-basics', codedError('FORBIDDEN'));
+
+    expect(await screen.findByText("You don't have training in this console.")).toBeTruthy();
+  });
+
+  it('offers a retry when the playlists fail, and gives managers Edit', async () => {
+    session.roles = ['SUPER_ADMIN'];
+    let calls = 0;
+    mount('calling-basics', () => ((calls += 1) === 1 ? new Error('Network down') : PLAYLISTS));
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Try again' }));
+
+    expect(await screen.findByRole('button', { name: 'Edit Video a' })).toBeTruthy();
+  });
+
+  it('asks again in the other language', async () => {
+    const sent: SentOperation[] = [];
+    mount('calling-basics', PLAYLISTS, sent);
     await screen.findByTestId('video-card-a');
 
     fireEvent.click(screen.getByRole('button', { name: 'Hindi' }));
 
-    expect(localStorage.getItem('learning.language')).toBe('hi');
+    await waitFor(() => expect(sentNamed(sent, 'StaffLearningPlaylists').at(-1)?.variables).toMatchObject({ language: 'hi' }));
+  });
+
+  it('files a new upload under the console and the playlist the page shows', async () => {
+    renderScreen(withUploadProbe(<PlaylistPage portal="crm" slug="calling-basics" />), { StaffLearningPlaylists: PLAYLISTS, StaffLearningCards: CARDS }, '/p/crm/list/calling-basics');
+
+    await waitFor(() => expect(screen.getByTestId('upload-defaults').textContent).toBe('{"portal":"crm","playlist":"Calling basics"}'));
   });
 });
 
-describe('Playlist page: Add upload defaults', () => {
-  const mountWithProbe = (slug: string) =>
-    renderScreen(withUploadProbe(<PlaylistPage portal="crm" slug={slug} />), { StaffLearningCards: staffPage(ROWS) }, `/p/crm/list/${slug}`);
-  const defaults = () => screen.getByTestId('upload-defaults').textContent;
+describe('Short playlist link', () => {
+  const open = (answer: ScriptedAnswer, sent: SentOperation[] = []) =>
+    renderScreen(
+      <Routes>
+        <Route path="/l/:id" element={<PlaylistLinkPage id="a" />} />
+        <Route path="*" element={null} />
+      </Routes>,
+      { StaffLearningLink: answer },
+      '/l/a',
+      sent,
+    );
+  const address = () => screen.getByTestId('location').textContent;
 
-  it('files a new upload under this console and the playlist the page shows', async () => {
-    mountWithProbe('calling-basics');
+  it("goes to where the video's playlist lives today, in the viewer's language", async () => {
+    const sent: SentOperation[] = [];
+    open(link(), sent);
 
-    await waitFor(() => expect(defaults()).toBe('{"portal":"crm","playlist":"Calling basics"}'));
+    await waitFor(() => expect(address()).toBe('/p/crm/list/calling-basics'));
+    expect(sent[0]?.variables).toEqual({ tutorial_id: 'a', language: 'en' });
   });
 
-  it('files it under the console alone when the playlist is not found', async () => {
-    mountWithProbe('nope');
-    await screen.findByText('This playlist was not found, or it has no videos for you.');
+  it('opens the video itself when it is in no playlist', async () => {
+    open(link({ playlist: null, slug: null }));
 
-    expect(defaults()).toBe('{"portal":"crm"}');
+    await waitFor(() => expect(address()).toBe('/watch/a?p=crm'));
   });
 
-  it('forgets the page when it goes away', async () => {
-    const view = mountWithProbe('calling-basics');
-    await waitFor(() => expect(defaults()).toContain('Calling basics'));
+  it('says nothing while it is still asking', () => {
+    open(STAY_PENDING);
 
-    view.unmount();
+    expect(screen.queryByText(MISSING)).toBeNull();
+    expect(address()).toBe('/l/a');
+  });
 
-    expect(screen.queryByTestId('upload-defaults')).toBeNull();
+  it('says quickly when the link leads nowhere', async () => {
+    open({ staffLearningLink: null });
+
+    expect(await screen.findByText(MISSING)).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'All training' }).getAttribute('href')).toBe('/');
   });
 });

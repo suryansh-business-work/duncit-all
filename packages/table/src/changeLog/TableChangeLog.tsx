@@ -27,6 +27,8 @@ export interface TableChangeLogProps<T> {
   /** The grid is fetching; the count is read again once it settles. */
   loading: boolean;
   label?: string;
+  /** `false` shows the button alone, without reading how many changes there are. */
+  showCount?: boolean;
 }
 
 interface ControlProps {
@@ -36,9 +38,10 @@ interface ControlProps {
   query: TableQueryState;
   loading: boolean;
   label?: string;
+  showCount: boolean;
 }
 
-function ChangeLogControl({ api, source, tableId, query, loading, label }: Readonly<ControlProps>) {
+function ChangeLogControl({ api, source, tableId, query, loading, label, showCount }: Readonly<ControlProps>) {
   const { t } = useTranslation();
   const [count, setCount] = useState<number | null>(null);
   const [open, setOpen] = useState(false);
@@ -50,7 +53,7 @@ function ChangeLogControl({ api, source, tableId, query, loading, label }: Reado
   );
 
   useEffect(() => {
-    if (loading) return undefined;
+    if (loading || !showCount) return undefined;
     let live = true;
     api
       .fetch(source.resultKey, variables, COUNT_QUERY)
@@ -63,7 +66,7 @@ function ChangeLogControl({ api, source, tableId, query, loading, label }: Reado
     return () => {
       live = false;
     };
-  }, [api, source.resultKey, variables, loading]);
+  }, [api, source.resultKey, variables, loading, showCount]);
 
   const title = count === null ? t('shell.table.changeLogs') : t('shell.table.changeLogsCount', { vars: { count } });
   return (
@@ -95,9 +98,9 @@ function ChangeLogControl({ api, source, tableId, query, loading, label }: Reado
  * where. Shown for a grid backed by a server `<name>Table` query, inside a
  * console whose shell provides the change log; nothing otherwise.
  */
-export function TableChangeLog<T>({ tableId, fetchRows, query, loading, label }: Readonly<TableChangeLogProps<T>>) {
+export function TableChangeLog<T>({ tableId, fetchRows, query, loading, label, showCount = true }: Readonly<TableChangeLogProps<T>>) {
   const api = useTableChangeLogApi();
   const source = tableApiSourceOf(fetchRows);
   if (!api || !source) return null;
-  return <ChangeLogControl api={api} source={source} tableId={tableId} query={query} loading={loading} label={label} />;
+  return <ChangeLogControl api={api} source={source} tableId={tableId} query={query} loading={loading} label={label} showCount={showCount} />;
 }

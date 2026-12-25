@@ -1,4 +1,5 @@
 import { rm } from 'node:fs/promises';
+import type { Heard } from '../audio/level.ts';
 import { monitorOf, type Sink, type Sinks } from '../audio/pulse.ts';
 import type { Capture, StartCapture } from '../audio/capture.ts';
 import { listSegments, segmentPath, type SegmentInfo } from '../audio/segments.ts';
@@ -17,12 +18,14 @@ import type { Timing } from './timing.ts';
  */
 
 export type SessionState = 'LAUNCHING' | 'JOINING' | 'WAITING_ADMISSION' | 'IN_MEETING' | 'LEFT' | 'FAILED';
-export type LeaveCode = 'LEAVE_REQUESTED' | 'MAX_MINUTES' | 'ALONE' | 'MEETING_ENDED';
+export type LeaveCode = 'LEAVE_REQUESTED' | 'MAX_MINUTES' | 'ALONE' | 'NOBODY_CAME' | 'SILENCE' | 'MEETING_ENDED';
 
 const LEAVE_MESSAGES: Readonly<Record<LeaveCode, string>> = {
   LEAVE_REQUESTED: 'The notetaker was asked to leave',
   MAX_MINUTES: 'The notetaker reached its time limit',
   ALONE: 'Everyone else left the call',
+  NOBODY_CAME: 'Nobody else joined the call',
+  SILENCE: 'The call was silent for too long',
   MEETING_ENDED: 'The meeting ended',
 };
 
@@ -30,6 +33,10 @@ export interface SessionDeps {
   launch: LaunchMeetBrowser;
   sinks: Sinks;
   capture: StartCapture;
+  /** Follows what a session's folder records. */
+  listen: (dir: string) => () => Promise<Heard>;
+  /** Told why each session ended. */
+  report?: (code: string) => void;
   now: () => number;
   /** Waits, and returns early once the signal fires. */
   sleep: (ms: number, signal: AbortSignal) => Promise<void>;
@@ -65,6 +72,10 @@ interface JoinAttempt {
 interface Watch {
   aloneSince: number | null;
   lostSince: number | null;
+  /** Someone else has been in the call. */
+  company: boolean;
+  quietSeconds: number;
+  warned: boolean;
 }
 
 const left = (code: LeaveCode): Outcome => ({ state: 'LEFT', code, message: LEAVE_MESSAGES[code] });
@@ -146,6 +157,7 @@ export class MeetingSession {
     this.reason = outcome.message;
     this.endedAtMs = this.deps.now();
     log.info('session.end', { session: this.id, state: outcome.state, code: outcome.code });
+    this.deps.report?.(outcome.code);
   }
 
   private failureOf(error: unknown): Outcome {
@@ -165,7 +177,7 @@ export class MeetingSession {
     log.info('session.admitted', { session: this.id });
     const capture = this.deps.capture(monitorOf(this.sink), this.dir, this.spec.segment_seconds);
     this.capture = capture;
-    await this.postConsent(page);
+    await this.post(page, this.spec.consent_message, 'consent');
     return left(await this.stay(page, capture));
   }
 
@@ -242,26 +254,38 @@ export class MeetingSession {
   private checkJoinDeadline(attempt: JoinAttempt): void {
     const now = this.deps.now();
     if (attempt.askedAt !== null) {
-      if (now - attempt.askedAt >= this.spec.admission_timeout_seconds * 1000) throw new MeetFailure('ADMISSION_TIMEOUT');
+      if (now >= this.admissionDeadline(attempt.askedAt)) throw new MeetFailure('ADMISSION_TIMEOUT');
       return;
     }
     if (now - attempt.startedAt >= this.deps.timing.joinScreenMs) throw new MeetFailure('INTERNAL', 'Google Meet did not show its join screen in time');
   }
 
-  /** Best effort: a consent message that cannot be posted is logged, and the call goes on. */
-  private async postConsent(page: MeetPage): Promise<void> {
-    const message = this.spec.consent_message;
+  /** When the meeting is due; without a time from the server, when the worker was asked. */
+  private get meetingStart(): number {
+    return this.spec.starts_at ? Date.parse(this.spec.starts_at) : this.startedAt;
+  }
+
+  /** The host is waited for from the meeting time, not from when the notetaker knocked early. */
+  private admissionDeadline(askedAt: number): number {
+    const patience = this.spec.admission_timeout_seconds * 1000;
+    if (!this.spec.starts_at) return askedAt + patience;
+    return Math.max(this.meetingStart + patience, askedAt + this.deps.timing.lateGraceMs);
+  }
+
+  /** Best effort: a message that cannot be posted is logged, and the call goes on. */
+  private async post(page: MeetPage, message: string, what: 'consent' | 'silence_warning'): Promise<void> {
     if (!message) return;
     const posted = await withTimeout(page.sendChat(message), this.deps.timing.stepMs, timedOut).catch((error: unknown) => {
-      log.warn('consent.failed', { session: this.id, name: errorName(error) });
+      log.warn(`${what}.failed`, { session: this.id, name: errorName(error) });
       return false;
     });
-    if (posted) log.info('consent.posted', { session: this.id });
-    else log.warn('consent.not_posted', { session: this.id });
+    if (posted) log.info(`${what}.posted`, { session: this.id });
+    else log.warn(`${what}.not_posted`, { session: this.id });
   }
 
   private async stay(admitted: MeetPage, capture: Capture): Promise<LeaveCode> {
-    const watch: Watch = { aloneSince: null, lostSince: null };
+    const watch: Watch = { aloneSince: null, lostSince: null, company: false, quietSeconds: 0, warned: false };
+    const listen = this.deps.listen(this.dir);
     let page = admitted;
     for (;;) {
       const ending = this.endingReason();
@@ -272,7 +296,8 @@ export class MeetingSession {
         watch.lostSince = null;
         continue;
       }
-      const code = this.read(classifyPage(await page.snapshot()), watch);
+      const heard = await listen();
+      const code = this.read(classifyPage(await page.snapshot()), watch, heard) ?? (await this.silence(page, watch, heard));
       if (code) return code;
       await this.deps.sleep(this.deps.timing.meetingPollMs, this.stopper.signal);
     }
@@ -288,7 +313,7 @@ export class MeetingSession {
     return watch.lostSince !== null && this.deps.now() - watch.lostSince >= this.deps.timing.lostGraceMs;
   }
 
-  private read(view: PageState, watch: Watch): LeaveCode | null {
+  private read(view: PageState, watch: Watch, heard: Heard): LeaveCode | null {
     const now = this.deps.now();
     if (view.kind === 'ENDED') return 'MEETING_ENDED';
     if (view.kind !== 'IN_MEETING') {
@@ -297,12 +322,46 @@ export class MeetingSession {
     }
     watch.lostSince = null;
     this.participants = view.participants;
-    if (view.participants === null || view.participants > 0) {
+    this.countCompany(view.participants, watch, heard, now);
+    return this.emptyCall(watch, now);
+  }
+
+  /** A count that cannot be read changes nothing by itself: only a voice says someone is there. */
+  private countCompany(participants: number | null, watch: Watch, heard: Heard, now: number): void {
+    if (participants === 0) {
+      watch.aloneSince ??= now;
+    } else if (participants !== null || heard.loud) {
       watch.aloneSince = null;
-      return null;
+      watch.company = true;
     }
-    watch.aloneSince ??= now;
-    return now - watch.aloneSince >= this.spec.alone_minutes * 60_000 ? 'ALONE' : null;
+  }
+
+  /** Waiting for a first person is patient; once everyone has gone it is not. */
+  private emptyCall(watch: Watch, now: number): LeaveCode | null {
+    const alone = this.spec.alone_minutes * 60_000;
+    if (!watch.company) {
+      const patience = (this.spec.wait_minutes ?? this.spec.alone_minutes) * 60_000;
+      return now >= Math.max(this.meetingStart + patience, Number(this.admittedAt) + alone) ? 'NOBODY_CAME' : null;
+    }
+    return watch.aloneSince !== null && now - watch.aloneSince >= alone ? 'ALONE' : null;
+  }
+
+  /** Measured on the recording itself, from the meeting time on, with a warning in the chat first. */
+  private async silence(page: MeetPage, watch: Watch, heard: Heard): Promise<LeaveCode | null> {
+    const limit = this.spec.silence_minutes * 60;
+    if (limit === 0 || this.deps.now() < this.meetingStart) return null;
+    if (heard.loud) {
+      watch.quietSeconds = heard.quietSeconds;
+      watch.warned = false;
+    } else {
+      watch.quietSeconds += heard.seconds;
+    }
+    if (watch.quietSeconds >= limit) return 'SILENCE';
+    if (!watch.warned && watch.quietSeconds >= limit - this.spec.silence_warning_minutes * 60) {
+      watch.warned = true;
+      await this.post(page, this.spec.silence_message, 'silence_warning');
+    }
+    return null;
   }
 
   /** A new browser into the same call; the recording keeps running meanwhile. */

@@ -33,9 +33,10 @@ const NO_ROWS: never[] = [];
  * then the next ones one after another until the server says there are no more,
  * so a playlist is never cut off half way.
  */
-export function useStaffPages<Row>(query: DocumentNode, variables: Record<string, unknown>): StaffPages<Row> {
+export function useStaffPages<Row>(query: DocumentNode, variables: Record<string, unknown>, options: Readonly<{ skip?: boolean }> = {}): StaffPages<Row> {
   const { data, loading, error, refetch, fetchMore } = useQuery<StaffPagesData<Row>>(query, {
     variables: { ...variables, page: 1, page_size: STAFF_PAGE_SIZE },
+    skip: options.skip ?? false,
   });
   const [pagesFailed, setPagesFailed] = useState(false);
   const requested = useRef(0);

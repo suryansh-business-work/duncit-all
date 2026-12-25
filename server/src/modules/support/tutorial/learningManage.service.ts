@@ -85,41 +85,51 @@ async function storageTotals(base: Record<string, unknown>) {
   };
 }
 
+/** One recording as the library shows it. */
+function libraryRow(actor: AuthUser, doc: ITutorial, completions: ReadonlyMap<string, number>) {
+  const pub = toTutorialPub(doc);
+  return {
+    id: pub.id,
+    title: pub.title,
+    description: pub.description,
+    thumbnail_url: pub.thumbnail_url,
+    video_url: pub.video_url,
+    chapters: pub.chapters,
+    audience: pub.audience,
+    portal: pub.portal,
+    playlist: pub.playlist,
+    language: pub.language,
+    pair_key: pub.pair_key,
+    status: pub.status,
+    sort_order: pub.sort_order,
+    duration_sec: pub.duration_sec,
+    size_bytes: pub.size_bytes,
+    play_count: pub.play_count,
+    view_count: pub.view_count,
+    completions: completions.get(pub.id) ?? 0,
+    like_count: pub.like_count,
+    comment_count: pub.comment_count,
+    created_at: pub.created_at,
+    updated_at: pub.updated_at,
+    editable: mayChange(actor, doc),
+    tutorial: pub,
+  };
+}
+
+/** One recording of the library; null when there is none the actor can see. */
+export async function learningVideo(actor: AuthUser, tutorialId: string) {
+  const _id = toObjectId(tutorialId, 'tutorial_id');
+  const doc = await TutorialModel.findOne({ _id, ...visibleTo(actor) });
+  return doc ? libraryRow(actor, doc, await completionsOf([doc._id])) : null;
+}
+
 /** One page of the library with each recording's numbers and whether the actor may change it. */
 export async function learningVideosTable(actor: AuthUser, args: LibraryArgs) {
   const portal = knownPortal(args.portal);
   const base = { ...visibleTo(actor), ...(portal ? { portal } : {}), ...(args.status ? { status: args.status } : {}) };
   const { docs, total, page, page_size } = await runTableQuery<ITutorial>(TutorialModel, base, args.query, LIBRARY_TABLE);
   const [completions, totals] = await Promise.all([completionsOf(docs.map((doc) => doc._id)), storageTotals(base)]);
-  const rows = docs.map((doc) => {
-    const pub = toTutorialPub(doc);
-    return {
-      id: pub.id,
-      title: pub.title,
-      description: pub.description,
-      thumbnail_url: pub.thumbnail_url,
-      video_url: pub.video_url,
-      chapters: pub.chapters,
-      audience: pub.audience,
-      portal: pub.portal,
-      playlist: pub.playlist,
-      language: pub.language,
-      pair_key: pub.pair_key,
-      status: pub.status,
-      sort_order: pub.sort_order,
-      duration_sec: pub.duration_sec,
-      size_bytes: pub.size_bytes,
-      play_count: pub.play_count,
-      view_count: pub.view_count,
-      completions: completions.get(pub.id) ?? 0,
-      like_count: pub.like_count,
-      comment_count: pub.comment_count,
-      created_at: pub.created_at,
-      updated_at: pub.updated_at,
-      editable: mayChange(actor, doc),
-      tutorial: pub,
-    };
-  });
+  const rows = docs.map((doc) => libraryRow(actor, doc, completions));
   return { rows, total, page, page_size, totals };
 }
 

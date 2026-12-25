@@ -66,8 +66,13 @@ export interface RecordOption {
   title: string;
   subtitle?: string | null;
   path: string;
-  portal: string;
+  /** Console key; null for a row of the console the person is in. */
+  portal: string | null;
   url: string;
+  /** Set on a console's own rows that are drawn with a picture (null: no picture yet). */
+  thumbnailUrl?: string | null;
+  /** A short figure at the end of the row, e.g. a video's length. */
+  meta?: string;
 }
 
 export type ResultOption = PageOption | RecordOption;

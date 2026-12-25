@@ -5,8 +5,8 @@ import type { CaptionStyle } from './learningStyle';
 interface Props {
   line: string | null;
   captionStyle: CaptionStyle;
-  /** The controls are showing: the line moves up (or down, at the top) to stay clear of them. */
-  controlsVisible: boolean;
+  /** How much of the bottom the controls take, in px (0 while hidden): the line sits above them. */
+  inset: number;
   /** The floating player: the line is smaller. */
   compact?: boolean;
 }
@@ -16,19 +16,19 @@ const SIZE_SCALE = { sm: 0.9, md: 1.15, lg: 1.5, xl: 2 } as const;
 const COLOR_KEY = { white: 'common.white', yellow: 'warning.light', cyan: 'info.light', green: 'success.light' } as const;
 
 /** The subtitle line over the picture, in the viewer's size, colour, background and place. */
-export default function LearningCaptionOverlay({ line, captionStyle, controlsVisible, compact = false }: Readonly<Props>) {
+export default function LearningCaptionOverlay({ line, captionStyle, inset, compact = false }: Readonly<Props>) {
   const theme = useTheme();
   if (!line) return null;
   const top = captionStyle.position === 'top';
   const background = { none: 'transparent', dim: scrim(theme), solid: theme.palette.common.black }[captionStyle.background];
-  const offset = top || compact || !controlsVisible ? 2 : 10;
+  const edge = theme.spacing(2);
   const scale = SIZE_SCALE[captionStyle.size] * (compact ? 0.6 : 1);
   return (
     <Box
       sx={{
         position: 'absolute',
         insetInline: 0,
-        [top ? 'top' : 'bottom']: theme.spacing(offset),
+        [top ? 'top' : 'bottom']: top || inset === 0 ? edge : `calc(${inset}px + ${edge})`,
         px: 2,
         textAlign: 'center',
         pointerEvents: 'none',

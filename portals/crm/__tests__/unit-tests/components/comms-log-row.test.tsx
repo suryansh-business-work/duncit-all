@@ -83,7 +83,7 @@ describe('LogRow email', () => {
   it('shows the subject, status, provider and who it went to with the formatted time', () => {
     render(<LogRow log={makeLog()} onSummarize={vi.fn()} onRequestTranscript={vi.fn()} />);
     expect(screen.getByText('Intro to Duncit')).toBeInTheDocument();
-    expect(screen.getByText('SENT')).toBeInTheDocument();
+    expect(screen.getByText('Sent')).toBeInTheDocument();
     expect(screen.getByText('Main SMTP')).toBeInTheDocument();
     expect(screen.getByText('Asha Rao · asha@example.com · fmt:2026-05-27T10:00:00.000Z')).toBeInTheDocument();
     expect(screen.queryByText(/transcript/i)).not.toBeInTheDocument();
@@ -113,7 +113,7 @@ describe('LogRow email', () => {
       <LogRow log={makeLog({ status: 'FAILED', error_message: 'Mailbox full' })} onSummarize={vi.fn()} onRequestTranscript={vi.fn()} />,
     );
     expect(screen.getByText('Mailbox full')).toBeInTheDocument();
-    expect(screen.getByText('FAILED')).toBeInTheDocument();
+    expect(screen.getByText('Failed')).toBeInTheDocument();
   });
 
   it('renders an unknown status without a colour', () => {
@@ -123,9 +123,25 @@ describe('LogRow email', () => {
 });
 
 describe('LogRow call', () => {
-  it('titles the row with the number called', () => {
-    render(<LogRow log={call()} onSummarize={vi.fn()} onRequestTranscript={vi.fn()} />);
-    expect(screen.getByText('Call to +919800000000')).toBeInTheDocument();
+  it('says which way the call went, as the CRM app does', () => {
+    const { rerender } = render(<LogRow log={call()} onSummarize={vi.fn()} onRequestTranscript={vi.fn()} />);
+    expect(screen.getByText('Outgoing call')).toBeInTheDocument();
+    rerender(<LogRow log={call({ direction: 'INBOUND' })} onSummarize={vi.fn()} onRequestTranscript={vi.fn()} />);
+    expect(screen.getByText('Incoming call')).toBeInTheDocument();
+  });
+
+  it('words the status and says how long the call lasted', () => {
+    render(<LogRow log={call({ status: 'NO_ANSWER', duration_seconds: 134 })} onSummarize={vi.fn()} onRequestTranscript={vi.fn()} />);
+    expect(screen.getByText('No answer')).toBeInTheDocument();
+    expect(screen.queryByText('NO_ANSWER')).not.toBeInTheDocument();
+    expect(screen.getByText('Asha Rao · +919800000000 · fmt:2026-05-27T10:00:00.000Z · 2:14')).toBeInTheDocument();
+  });
+
+  it('marks a real-time AI call', () => {
+    const { rerender } = render(<LogRow log={call()} onSummarize={vi.fn()} onRequestTranscript={vi.fn()} />);
+    expect(screen.queryByText('Real-time')).not.toBeInTheDocument();
+    rerender(<LogRow log={call({ ai_engine: 'REALTIME' })} onSummarize={vi.fn()} onRequestTranscript={vi.fn()} />);
+    expect(screen.getByText('Real-time')).toBeInTheDocument();
   });
 
   it('names the carrier that placed the call instead of the provider record', () => {

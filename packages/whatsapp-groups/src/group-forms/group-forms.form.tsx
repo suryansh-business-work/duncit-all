@@ -83,18 +83,17 @@ export function PeopleForm({ busy, onSubmit }: Readonly<PeopleProps>) {
 
 interface PostProps {
   busy: boolean;
-  onSubmit: (post: PostForm) => Promise<void>;
+  onSubmit: (post: PostForm) => Promise<boolean>;
 }
 
-/** Words, a picture, or both, into the group. */
+/** Words, a picture, or both, into the group. Cleared once it is sent. */
 export function PostToGroupForm({ busy, onSubmit }: Readonly<PostProps>) {
   const { t } = useTranslation();
   const m = useGroupFormMessages();
   const schema = useMemo(() => postSchema(m), [m]);
   const { control, handleSubmit, reset } = useForm<PostForm>({ resolver: zodResolver(schema), defaultValues: { text: '', image_url: '' } });
   const send = handleSubmit(async (post) => {
-    await onSubmit(post);
-    reset();
+    if (await onSubmit(post)) reset();
   });
   return (
     <Stack component="form" noValidate spacing={1} onSubmit={send} data-testid="wa-hub-post-form">

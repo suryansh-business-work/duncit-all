@@ -12,6 +12,7 @@ import DetailActions from './DetailActions';
 import DeliveriesPanel from './DeliveriesPanel';
 import DetailHeader from './DetailHeader';
 import NotesPanel from './NotesPanel';
+import RecordingPanel from './RecordingPanel';
 import TranscriptPanel from './TranscriptPanel';
 import { useDetailActions } from './useDetailActions';
 
@@ -58,6 +59,7 @@ export default function NotetakerMeetingDetail({ id, basePath = '/notetaker' }: 
             <PageHeader title={meeting.title} subtitle={meeting.owner_name} />
             <DetailActions meeting={meeting} api={api} />
             <DetailHeader meeting={meeting} />
+            {meeting.has_recording && <RecordingPanel meetingId={meeting.id} />}
             <DuncitTabs {...tabs} idPrefix={TABS_ID} variant="scrollable" allowScrollButtonsMobile />
             <Box {...tabPanelProps(TABS_ID, tabs.value)}>
               {(tabs.value === 'summary' || tabs.value === 'actionItems') && <NotesPanel meeting={meeting} part={tabs.value} />}

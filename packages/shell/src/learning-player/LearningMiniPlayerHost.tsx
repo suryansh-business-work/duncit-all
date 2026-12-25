@@ -57,8 +57,9 @@ export default function LearningMiniPlayerHost({ placeRef, frameRef, mini, playi
           mini
             ? {
                 position: 'fixed',
-                right: (theme) => `max(${theme.spacing(2)}, env(safe-area-inset-right))`,
-                bottom: (theme) => `max(${theme.spacing(2)}, env(safe-area-inset-bottom))`,
+                // Clear of the Agent tab on the right edge, and above the shell's taskbar.
+                right: (theme) => `max(${theme.spacing(6)}, env(safe-area-inset-right))`,
+                bottom: (theme) => `calc(var(--duncit-footer-height, 0px) + ${theme.spacing(2)} + env(safe-area-inset-bottom))`,
                 width: { xs: '60vw', sm: spacing(44) },
                 aspectRatio: '16 / 9',
                 zIndex: (theme) => theme.zIndex.fab,

@@ -35,6 +35,20 @@ const audienceOf = (input: unknown): TutorialAudience | null => {
   return audience === 'STAFF' || audience === 'PUBLIC' ? audience : null;
 };
 
+/** The other recording an input pairs with, read before validation so its gate runs first. */
+const partnerOf = (input: unknown): string => {
+  const { pair_with } = input as { pair_with?: unknown };
+  return typeof pair_with === 'string' ? pair_with.trim() : '';
+};
+
+/** The writer of the saved video and, when the input pairs it, of the other recording too: pairing changes both. */
+async function requireInputWriter(ctx: GraphQLContext, input: unknown, tutorial_id?: string) {
+  const actor = await requireTutorialWriter(ctx, { tutorial_id, audience: audienceOf(input) });
+  const partner = partnerOf(input);
+  if (partner) await requireTutorialWriter(ctx, { tutorial_id: partner });
+  return actor;
+}
+
 const resolvers = {
   TutorialComment: {
     // Every comment of a page asks in the same tick: one batched user read.
@@ -90,11 +104,11 @@ const resolvers = {
   },
   Mutation: {
     createTutorial: async (_p: unknown, args: { input: unknown }, ctx: GraphQLContext) => {
-      const actor = await requireTutorialWriter(ctx, { audience: audienceOf(args.input) });
+      const actor = await requireInputWriter(ctx, args.input);
       return tutorialService.create(await validate(tutorialInputSchema, args.input), actor.id);
     },
     updateTutorial: async (_p: unknown, args: { tutorial_id: string; input: unknown }, ctx: GraphQLContext) => {
-      const actor = await requireTutorialWriter(ctx, { tutorial_id: args.tutorial_id, audience: audienceOf(args.input) });
+      const actor = await requireInputWriter(ctx, args.input, args.tutorial_id);
       return tutorialService.update(args.tutorial_id, await validate(tutorialInputSchema, args.input), actor.id);
     },
     setTutorialStatus: async (

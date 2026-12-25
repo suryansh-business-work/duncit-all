@@ -120,6 +120,27 @@ describe('one group', () => {
     fireEvent.change(within(form).getByLabelText('Message'), { target: { value: 'See you' } });
     fireEvent.submit(form);
     await waitFor(() => expect(m.error).toHaveBeenCalledWith('It did not work: OpenWA POST failed (500)'));
+    // Refused: the words stay, to be sent again.
+    expect(within(form).getByLabelText('Message')).toHaveValue('See you');
+  });
+
+  it('keeps the post when the request itself fails, and clears it once sent', async () => {
+    const row = { __typename: 'WhatsappCommunication', id: 'p', status: 'SENT', error: '' };
+    const refused = reply(Q.WA_POST_TO_GROUP, null, input({ ...REF, text: 'Lost', image_url: '' }), [new GraphQLError('Gateway down')]);
+    const sent = reply(Q.WA_POST_TO_GROUP, { waPostToGroup: row }, input({ ...REF, text: 'See you', image_url: '' }));
+    const drawer = await openDrawer([refused, sent]);
+    const form = within(drawer).getByTestId('wa-hub-post-form');
+    const message = within(form).getByLabelText('Message');
+
+    fireEvent.change(message, { target: { value: 'Lost' } });
+    fireEvent.submit(form);
+    await waitFor(() => expect(m.error).toHaveBeenCalledWith('It did not work: Gateway down'));
+    expect(message).toHaveValue('Lost');
+
+    fireEvent.change(message, { target: { value: 'See you' } });
+    fireEvent.submit(form);
+    await waitFor(() => expect(message).toHaveValue(''));
+    expect(m.success).toHaveBeenCalledTimes(1);
   });
 
   it('adds, promotes and demotes people, and asks before taking anyone out', async () => {

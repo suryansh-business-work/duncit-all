@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Box } from '@mui/material';
-import { ThemeProvider } from '@mui/material/styles';
+import { Box, GlobalStyles, useMediaQuery } from '@mui/material';
+import { ThemeProvider, type Theme } from '@mui/material/styles';
 import { Loader, useRouteFocus } from '@duncit/ui';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useRouteScrollTop } from '../../hooks/useRouteScrollTop';
@@ -13,12 +13,13 @@ import { AppShellNav } from '../AppShellNav';
 import { CONTENT_PANEL_SX } from '../shell-layout';
 import { AgentLauncher } from '../agent';
 import { usePortalAppFeatures } from '../usePortalAppFeatures';
-import { Taskbar, WorkspaceProvider, withTaskbarClearance } from '../../workspace';
+import { FOOTER_STYLES, Taskbar, WorkspaceProvider, withTaskbarClearance } from '../../workspace';
 import { BackgroundJobsProvider } from '../../background-jobs';
 import { TableToolsProvider } from '../../change-logs/TableToolsProvider';
 import { EmailValidationProvider } from '../../email-validation';
 import { AppShellMain, MAIN_ID } from './AppShellMain';
 import { SkipLink } from './SkipLink';
+import { useShellChat } from './useShellChat';
 import type { AppShellProps } from './types';
 
 export type { AppShellPortalConfig, AppShellProps } from './types';
@@ -41,6 +42,7 @@ export function AppShell({
   emailValidation = true,
   sidebarHeader,
   headerActions,
+  compactPhoneHeader = false,
   children,
 }: Readonly<AppShellProps>) {
   const navigate = useNavigate();
@@ -51,22 +53,13 @@ export function AppShell({
   const localizedSearch = useMemo(() => localizeSearchItems(searchItems, t), [searchItems, t]);
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeMobileNav = useCallback(() => setMobileOpen(false), []);
-  // The chat is DOCKED, so its open state belongs to the layout rather than to
-  // the button: the panel is a sibling of the main content, and opening it
-  // narrows that content instead of covering it.
-  const [chatOpen, setChatOpen] = useState(false);
-
-  /*
-    Stable identities, not inline arrows.
-
-    The panel keys effects off these — restoring what was open, and showing
-    itself when a call arrives. An arrow rebuilt on every render makes those
-    effects run on every render, which turns "reopen it if it was open" into
-    "reopen it, always", and the close button cannot win.
-  */
-  const openChat = useCallback(() => setChatOpen(true), []);
-  const closeChat = useCallback(() => setChatOpen(false), []);
-  const toggleChat = useCallback(() => setChatOpen((current) => !current), []);
+  const { chatOpen, openChat, closeChat, toggleChat } = useShellChat();
+  // Phones get the narrow header only on a console that asks for it.
+  const isPhone = useMediaQuery((theme: Theme) => theme.breakpoints.down('sm'));
+  const compact = compactPhoneHeader && isPhone;
+  const [agentOpen, setAgentOpen] = useState(false);
+  const openAgent = useCallback(() => setAgentOpen(true), []);
+  const closeAgent = useCallback(() => setAgentOpen(false), []);
   const features = usePortalAppFeatures(config.key);
   const mainRef = useRef<HTMLElement>(null);
   useRouteFocus(mainRef);
@@ -104,6 +97,7 @@ export function AppShell({
       The theme layer stops every drawer opened in here at the taskbar.
     */
     <ThemeProvider theme={withTaskbarClearance}>
+    <GlobalStyles styles={FOOTER_STYLES} />
     <WorkspaceProvider enabled={Boolean(user)}>
       <BackgroundJobsProvider enabled={Boolean(user)}>
         <TableToolsProvider enabled={Boolean(user)} detailed={detailedChangeLogs}>
@@ -146,6 +140,8 @@ export function AppShell({
                   chatEnabled={features.chat}
                   appsEnabled={features.apps}
                   actions={headerActions}
+                  compact={compact}
+                  onOpenAgent={openAgent}
                 />
                 <Box sx={{ flex: 1, minHeight: 0, display: 'flex' }}>
                   <Box sx={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
@@ -190,7 +186,7 @@ export function AppShell({
             {/* Every console gets the Agent. Its tab is fixed-positioned, so it sits
                 outside the layout above and covers nothing until opened; what it will
                 actually DO is decided by the caller's own roles, server-side. */}
-            <AgentLauncher />
+            <AgentLauncher docked={!compact} open={agentOpen} onClose={closeAgent} />
           </Box>
         </EmailValidationProvider>
         </TableToolsProvider>

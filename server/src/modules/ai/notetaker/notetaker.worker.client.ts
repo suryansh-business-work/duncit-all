@@ -45,6 +45,19 @@ export interface StartSession {
   segment_seconds: number;
   alone_minutes: number;
   consent_message: string;
+  /** The meeting time: admission and the wait for a first person count from it. */
+  starts_at: string;
+  wait_minutes: number;
+  admission_timeout_seconds: number;
+  silence_minutes: number;
+  silence_warning_minutes: number;
+  silence_message: string;
+}
+
+/** Whether the bot's Google account is still signed in, as the worker last saw it. */
+export interface WorkerLogin {
+  state: 'SIGNED_IN' | 'LOGIN_REQUIRED' | 'VERIFICATION_REQUIRED' | 'UNKNOWN';
+  checked_at: string | null;
 }
 
 /** The worker said no, with its own code (AT_CAPACITY, DISK_FULL, DUPLICATE, NOT_FOUND, NOT_READY, UNREACHABLE…). */
@@ -62,6 +75,8 @@ export class WorkerRefusal extends Error {
 const TIMEOUT_MS = 20_000;
 /** A console asking "may I send the bot?" must not hang on a worker that does not answer. */
 const READY_TIMEOUT_MS = 3_000;
+/** The sign-in check opens a Google page in the bot's browser. */
+const LOGIN_CHECK_TIMEOUT_MS = 60_000;
 
 async function endpoint(): Promise<{ url: string; secret: string } | null> {
   const [url, secret] = await Promise.all([getRuntimeEnvValue('MEETING_WORKER_URL'), getRuntimeEnvValue('MEETING_WORKER_SECRET')]);
@@ -92,6 +107,8 @@ const json = async <T>(path: string, init?: RequestInit, timeoutMs?: number): Pr
 
 export const meetingWorker = {
   load: (timeoutMs?: number) => json<WorkerLoad>('/load', undefined, timeoutMs),
+  login: (timeoutMs?: number) => json<WorkerLogin>('/login', undefined, timeoutMs),
+  checkLogin: () => json<WorkerLogin>('/login/check', { method: 'POST' }, LOGIN_CHECK_TIMEOUT_MS),
   start: (input: StartSession) => json<WorkerSession>('/sessions', { method: 'POST', body: JSON.stringify(input) }),
   session: (id: string) => json<WorkerSession>(`/sessions/${encodeURIComponent(id)}`),
   leave: (id: string) => json<WorkerSession>(`/sessions/${encodeURIComponent(id)}/leave`, { method: 'POST' }),

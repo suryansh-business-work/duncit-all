@@ -111,7 +111,7 @@ describe('watched_by_me on a list with one row per video', () => {
     expect(other.rows.every((row) => row.watched_by_me === false)).toBe(true);
   });
 
-  it('adds one query for the sibling recordings to a page of pairs, however many pairs it holds', async () => {
+  it('adds one query for the playlist names and one for the sibling recordings to a page of pairs, however many pairs it holds', async () => {
     await pair('ONE', 'One');
     await pair('TWO', 'Two');
     await pair('THREE', 'Three');
@@ -121,6 +121,6 @@ describe('watched_by_me on a list with one row per video', () => {
     const unique = videos.mock.calls.length;
     videos.mockClear();
     await Query.staffLearnings({}, {}, ctx);
-    expect(unique - videos.mock.calls.length).toBe(1);
+    expect(unique - videos.mock.calls.length).toBe(2);
   });
 });

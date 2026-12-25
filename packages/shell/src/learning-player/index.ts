@@ -3,12 +3,14 @@ export { default as LearningPlayer, type LearningPlayerProps } from './LearningP
 export { default as LearningChapters } from './LearningChapters';
 export { default as LearningMiniPlayerHost, type LearningMiniPlayerHostProps } from './LearningMiniPlayerHost';
 export { default as LearningShareMenu, type LearningShareMenuProps } from './LearningShareMenu';
+export { default as LearningShareButtons, type LearningShareButtonsProps } from './LearningShareButtons';
 export { default as LearningDownloadMenu, type LearningDownloadMenuProps } from './LearningDownloadMenu';
 export { default as LearningCountChips, compactCount, type LearningCounts } from './LearningCountChips';
 export { type LearningWatchTab } from './LearningWatchTabs';
 export { type LearningPlaylistCopy } from './LearningPlaylist';
 export { useLearningList, type LearningListSource } from './useLearningList';
 export { useLearningHeartbeat, type LearningHeartbeatOptions } from './useLearningHeartbeat';
+export { saveLink } from './learningFiles';
 export { learningKeyHandler, type LearningKeyActions } from './learning';
 export {
   DOWNLOAD_LEARNING,

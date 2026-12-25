@@ -59,6 +59,16 @@ export default function EngineFields({ control }: Readonly<Props>) {
         label={t('notetaker.tech.settings.consent_message')}
         hint={t('notetaker.tech.settings.consentMessageHint')}
       />
+      <RhfTextField
+        control={control}
+        name="silence_message"
+        multiline
+        minRows={2}
+        fullWidth
+        label={t('notetaker.tech.settings.silence_message')}
+        hint={t('notetaker.tech.settings.silenceMessageHint')}
+      />
+      <RhfTextField control={control} name="alert_email" type="email" fullWidth label={t('notetaker.tech.settings.alert_email')} hint={t('notetaker.tech.settings.alertEmailHint')} />
     </Stack>
   );
 }

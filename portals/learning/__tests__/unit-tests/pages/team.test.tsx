@@ -81,7 +81,7 @@ describe('Team progress', () => {
 
     const first = await screen.findByTestId('row-a');
     expect(within(first).getByText('Person a')).toBeTruthy();
-    expect(within(first).getByText('SUPPORT, SALES')).toBeTruthy();
+    expect(within(first).getByText('Support, Sales')).toBeTruthy();
     expect(within(first).getByRole('progressbar', { name: 'Person a: 5 of 10 videos completed' })).toBeTruthy();
     expect(within(first).getByText('5 of 10')).toBeTruthy();
     expect(within(first).getByText('Skipped parts')).toBeTruthy();

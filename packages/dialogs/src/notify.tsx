@@ -63,6 +63,8 @@ export function NotifyHost() {
         setItem(null);
       }}
       anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+      // Clear of the console's taskbar, where there is one.
+      sx={{ marginBottom: 'var(--duncit-footer-height, 0px)' }}
     >
       <Alert
         severity={item?.severity ?? 'info'}

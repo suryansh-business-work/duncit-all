@@ -7,7 +7,7 @@ import { useDebouncedValue } from '@duncit/ui';
 import { SEARCH_DEBOUNCE_MS } from '../../lib/learning';
 import ColleagueCard from './ColleagueCard';
 import CompareSummary from './CompareSummary';
-import { COLLEAGUES_PAGE_SIZE, useColleagues } from './useColleagues';
+import { COLLEAGUES_PAGE_SIZE, hasRanking, useColleagues } from './useColleagues';
 
 /**
  * Compare with your colleagues: your bar against the team's average, then the
@@ -53,7 +53,7 @@ export default function ColleaguesPanel({ portal }: Readonly<{ portal: string | 
       ) : (
         <Box component="ol" aria-label={t('learning.compare.listLabel')} sx={{ m: 0, p: 0, display: 'grid', gap: 1 }}>
           {data.rows.map((row) => (
-            <ColleagueCard key={row.user_id} row={row} formatWhen={formatDateTime} />
+            <ColleagueCard key={row.user_id} row={row} formatWhen={formatDateTime} hideRank={!hasRanking(data)} />
           ))}
         </Box>
       )}

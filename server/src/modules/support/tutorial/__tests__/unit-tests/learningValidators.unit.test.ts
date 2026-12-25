@@ -7,7 +7,7 @@ import { obj, shape } from '@utils/zod-fields';
 import { validate } from '@utils/validate';
 import { learningHeartbeatSchema } from '../../learningBeat.validator';
 import { pairKey, renditions, videoBytes } from '../../learningVideo.validator';
-import { playlistSlug, videoKey } from '../../learning.constants';
+import { legacyPlaylistSlug, listSlug, namesPlaylist, playlistSlug, videoKey } from '../../learning.constants';
 
 const videoSchema = obj(shape({ pair_key: pairKey, renditions, size_bytes: videoBytes }));
 
@@ -152,6 +152,18 @@ describe('playlistSlug and videoKey', () => {
 
   it('drops accents and marks and keeps letters and digits', () => {
     expect(playlistSlug('Café Basics 101')).toBe('cafe-basics-101');
+  });
+
+  it('keeps the matras of a Hindi name, and still opens a link written the old way', () => {
+    const hindi = 'H: एक्सटर्नल सर्वे';
+    expect(playlistSlug(hindi)).toBe('h-एक्सटर्नल-सर्वे');
+    expect(legacyPlaylistSlug(hindi)).toBe('h-एक-सटर-नल-सर-व');
+    expect(namesPlaylist(hindi, 'H-एक्सटर्नल-सर्वे')).toBe(true);
+    expect(namesPlaylist(hindi, legacyPlaylistSlug(hindi))).toBe(true);
+    expect(namesPlaylist(hindi, 'unfiled')).toBe(false);
+    expect(namesPlaylist('', 'unfiled')).toBe(true);
+    expect(namesPlaylist('', '')).toBe(false);
+    expect(listSlug('!!!')).toBe('unfiled');
   });
 
   it('makes the pair key the video, or the recording itself when it has none', () => {

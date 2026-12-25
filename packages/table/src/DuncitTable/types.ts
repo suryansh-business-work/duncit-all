@@ -62,4 +62,9 @@ export interface DuncitTableProps<T> {
    * grid is ready.
    */
   ariaLabel?: string;
+  /**
+   * `false` leaves the change-log button without its count badge, and reads no
+   * count: for a table whose history total says nothing to its reader.
+   */
+  changeLogCount?: boolean;
 }

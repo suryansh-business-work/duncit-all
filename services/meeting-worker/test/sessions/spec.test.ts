@@ -17,7 +17,31 @@ const issues = (body: unknown): string[] => {
 
 describe('sessionSpecSchema', () => {
   it('accepts a request and fills the defaults', () => {
-    expect(sessionSpecSchema.parse(VALID)).toEqual({ ...VALID, admission_timeout_seconds: 600, consent_message: '' });
+    expect(sessionSpecSchema.parse(VALID)).toEqual({
+      ...VALID,
+      admission_timeout_seconds: 600,
+      consent_message: '',
+      silence_minutes: 0,
+      silence_warning_minutes: 1,
+      silence_message: '',
+    });
+  });
+
+  it('takes the meeting time and the waits counted from it', () => {
+    const timed = { ...VALID, starts_at: '2026-12-25T15:30:00+05:30', wait_minutes: 15, silence_minutes: 15, silence_warning_minutes: 0, silence_message: 'Leaving soon' };
+    expect(sessionSpecSchema.parse(timed)).toMatchObject(timed);
+  });
+
+  it.each([
+    ['starts_at', 'tomorrow'],
+    ['wait_minutes', 0],
+    ['wait_minutes', 61],
+    ['silence_minutes', 121],
+    ['silence_minutes', -1],
+    ['silence_warning_minutes', 11],
+    ['silence_message', 'x'.repeat(501)],
+  ])('refuses %s = %s', (field, value) => {
+    expect(issues({ ...VALID, [field]: value })).toEqual([field]);
   });
 
   it('accepts the limits and a link with a query string', () => {

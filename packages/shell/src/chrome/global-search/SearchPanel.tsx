@@ -8,6 +8,7 @@ import { flatten } from './sections';
 import type { SearchMode } from './types';
 import { useActiveOption } from './useActiveOption';
 import { useAiSearch } from './useAiSearch';
+import { useExtraSearch } from './useExtraSearch';
 import { useOpenResult } from './useOpenResult';
 import { usePortalDirectory } from './usePortalDirectory';
 import { useRecordSearch } from './useRecordSearch';
@@ -33,7 +34,8 @@ export function SearchPanel({ open, onClose, onOpened, items, rank, currentPorta
   const portals = usePortalDirectory(open);
   const records = useRecordSearch(text, open && mode === 'search');
   const ai = useAiSearch(open && mode === 'ai');
-  const sections = useSearchSections({ mode, text, items, rank, currentPortal, portals, records: records.result, ai: ai.result });
+  const extra = useExtraSearch(text, open && mode === 'search');
+  const sections = useSearchSections({ mode, text, items, rank, currentPortal, portals, records: records.result, ai: ai.result, extra: extra.section });
   const options = useMemo(() => flatten(sections), [sections]);
   const handleOpened = useCallback(() => {
     onClose();
@@ -87,6 +89,7 @@ export function SearchPanel({ open, onClose, onOpened, items, rank, currentPorta
           onHover={setIndex}
           records={records}
           ai={ai}
+          extra={extra}
         />
       </Box>
       <Typography variant="caption" sx={{ color: 'text.secondary', display: { xs: 'none', sm: 'block' } }}>

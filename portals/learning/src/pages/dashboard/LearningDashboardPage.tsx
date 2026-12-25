@@ -31,7 +31,7 @@ export default function LearningDashboardPage() {
   const [params, setParams] = useSearchParams();
   const range = rangeOf(params.get(RANGE_PARAM));
   const [language, setLanguage] = useLearningLanguage();
-  const { data, previousData, error, refetch } = useQuery<LearningDashboardData>(MY_LEARNING_DASHBOARD, { variables: { days: range } });
+  const { data, previousData, error, refetch } = useQuery<LearningDashboardData>(MY_LEARNING_DASHBOARD, { variables: { days: range, language } });
   const dashboard = (data ?? previousData)?.myLearningDashboard;
 
   const pickRange = (next: DashboardRange) =>
@@ -77,7 +77,7 @@ export default function LearningDashboardPage() {
         <DailyMinutesCard days={dashboard.daily} range={range} onRange={pickRange} />
         <Box sx={TWO_UP_SX}>
           <PortalProgressList portals={dashboard.portals} />
-          <PlaylistProgressList playlists={dashboard.playlists} />
+          <PlaylistProgressList playlists={dashboard.playlists} language={language} />
         </Box>
         <RecentlyCompleted items={dashboard.recently_completed} />
         <SectionCard title={t('learning.compare.title')} subtitle={t('learning.compare.subtitle')}>

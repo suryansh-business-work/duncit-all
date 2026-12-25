@@ -75,6 +75,14 @@ export interface NotetakerMeetingFields {
   reviewed_at: Date | null;
   crm_activity_id: string;
   calendar_event_id: string;
+  /** Cancelled because the calendar event was: it comes back if the event does. */
+  calendar_cancelled: boolean;
+  /** The meeting whose bot covers this one's call; null when this meeting has its own. */
+  shared_from: Types.ObjectId | null;
+  /** The owner was told why it was not recorded. */
+  failure_alerted_at: Date | null;
+  /** The sign-in was checked ahead of this meeting. */
+  login_checked_at: Date | null;
   events: NotetakerEvent[];
   created_at: Date;
   updated_at: Date;
@@ -161,6 +169,10 @@ const meetingSchema = new Schema<NotetakerMeetingFields>(
     reviewed_at: { type: Date, default: null },
     crm_activity_id: { type: String, default: '' },
     calendar_event_id: { type: String, default: '' },
+    calendar_cancelled: { type: Boolean, default: false },
+    shared_from: { type: Schema.Types.ObjectId, ref: 'NotetakerMeeting', default: null, index: true },
+    failure_alerted_at: { type: Date, default: null },
+    login_checked_at: { type: Date, default: null },
     events: { type: [eventSchema], default: [] },
   },
   { collection: 'notetaker_meetings', minimize: false, timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }

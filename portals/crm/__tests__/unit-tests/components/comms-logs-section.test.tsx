@@ -120,7 +120,7 @@ describe('CommsLogsSection', () => {
     mount([logsMock(null, [makeLog(), recordedCall])]);
     expect(screen.getByRole('progressbar')).toBeInTheDocument();
     expect(await screen.findByText('Intro')).toBeInTheDocument();
-    expect(screen.getByText('Call to +919800000000')).toBeInTheDocument();
+    expect(screen.getByText('Outgoing call')).toBeInTheDocument();
     expect(screen.getByTestId('crm-comms-filter-all')).toHaveTextContent('All (2)');
     expect(screen.getByTestId('crm-comms-filter-email')).toHaveTextContent('Email (1)');
     expect(screen.getByTestId('crm-comms-filter-call')).toHaveTextContent('Call (1)');
@@ -138,12 +138,12 @@ describe('CommsLogsSection', () => {
     await screen.findByText('Intro');
     fireEvent.click(screen.getByTestId('crm-comms-filter-call'));
     await waitFor(() => expect(screen.queryByText('Intro')).not.toBeInTheDocument());
-    expect(screen.getByText('Call to +919800000000')).toBeInTheDocument();
+    expect(screen.getByText('Outgoing call')).toBeInTheDocument();
     expect(screen.getByTestId('crm-comms-filter-call')).toHaveAttribute('aria-pressed', 'true');
     fireEvent.click(screen.getByTestId('crm-comms-filter-email'));
     expect(await screen.findByText('Intro')).toBeInTheDocument();
     fireEvent.click(screen.getByTestId('crm-comms-filter-all'));
-    expect(await screen.findByText('Call to +919800000000')).toBeInTheDocument();
+    expect(await screen.findByText('Outgoing call')).toBeInTheDocument();
   });
 
   it('shows the API error', async () => {
@@ -185,9 +185,9 @@ describe('CommsLogsSection', () => {
     await screen.findByText('Intro');
     socket.handler?.({ entity_id: 'someone-else' });
     await new Promise((resolve) => setTimeout(resolve, 20));
-    expect(screen.queryByText('Call to +919800000000')).not.toBeInTheDocument();
+    expect(screen.queryByText('Outgoing call')).not.toBeInTheDocument();
     socket.handler?.({ entity_id: 'v-1' });
-    expect(await screen.findByText('Call to +919800000000')).toBeInTheDocument();
+    expect(await screen.findByText('Outgoing call')).toBeInTheDocument();
   });
 
   it('searches calls and emails through the server once typing settles', async () => {
@@ -197,7 +197,7 @@ describe('CommsLogsSection', () => {
     fireEvent.change(screen.getByRole('textbox', { name: 'Search calls and emails' }), { target: { value: '  monday ' } });
 
     await waitFor(() => expect(screen.queryByText('Intro')).not.toBeInTheDocument());
-    expect(screen.getByText('Call to +919800000000')).toBeInTheDocument();
+    expect(screen.getByText('Outgoing call')).toBeInTheDocument();
   });
 
   it('generates a call summary, then refreshes the log', async () => {
@@ -241,6 +241,6 @@ describe('CommsLogsSection', () => {
     mount([logsMock(null, [makeLog()]), logsMock(null, [makeLog(), recordedCall])]);
     await screen.findByText('Intro');
     socket.handler?.({});
-    expect(await screen.findByText('Call to +919800000000')).toBeInTheDocument();
+    expect(await screen.findByText('Outgoing call')).toBeInTheDocument();
   });
 });

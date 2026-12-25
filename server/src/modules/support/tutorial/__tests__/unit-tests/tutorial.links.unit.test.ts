@@ -25,7 +25,7 @@ describe('downloadLink', () => {
 describe('downloadName', () => {
   it('keeps letters and digits of any script and the stored extension', () => {
     expect(downloadName('Join a pod: step 1/2', 'https://x.test/a.webm')).toBe('Join-a-pod-step-1-2.webm');
-    expect(downloadName('पॉड', 'https://x.test/a.mp4')).toMatch(/\.mp4$/);
+    expect(downloadName('पॉड से जुड़ें', 'https://x.test/a.mp4')).toBe('पॉड-से-जुड़ें.mp4'.normalize('NFKD'));
   });
 
   it('falls back to a plain name and mp4', () => {

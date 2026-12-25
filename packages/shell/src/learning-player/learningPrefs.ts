@@ -33,6 +33,8 @@ export interface LearningPrefs {
   autoplayNext: boolean;
   theater: boolean;
   miniPlayer: boolean;
+  /** The keyboard shortcuts work anywhere on the page, not only on the player. */
+  pageShortcuts: boolean;
 }
 
 export const DEFAULT_PREFS: LearningPrefs = {
@@ -48,6 +50,7 @@ export const DEFAULT_PREFS: LearningPrefs = {
   autoplayNext: true,
   theater: false,
   miniPlayer: true,
+  pageShortcuts: true,
 };
 
 const flag = (value: unknown, fallback: boolean) => (typeof value === 'boolean' ? value : fallback);
@@ -69,6 +72,7 @@ export function toPrefs(value: unknown): LearningPrefs {
     autoplayNext: flag(raw.autoplayNext, DEFAULT_PREFS.autoplayNext),
     theater: flag(raw.theater, DEFAULT_PREFS.theater),
     miniPlayer: flag(raw.miniPlayer, DEFAULT_PREFS.miniPlayer),
+    pageShortcuts: flag(raw.pageShortcuts, DEFAULT_PREFS.pageShortcuts),
   };
 }
 

@@ -21,12 +21,14 @@ interface DeliveryMock {
   status: 'PENDING' | 'SENDING' | 'SENT' | 'FAILED' | 'SKIPPED' | 'CANCELLED';
 }
 
-type HealthMock = Pick<NotetakerHealth, 'worker_configured' | 'worker_reachable' | 'worker_error' | 'paused' | 'pause_reason' | 'worker_cpu_percent' | 'failed_today'>;
+type HealthMock = Pick<NotetakerHealth, 'worker_configured' | 'worker_reachable' | 'worker_error' | 'login_state' | 'paused' | 'pause_reason' | 'worker_cpu_percent' | 'failed_today'>;
 
 const BASE_HEALTH: NotetakerHealth = {
   worker_configured: true,
   worker_reachable: true,
   worker_error: '',
+  login_state: 'SIGNED_IN',
+  login_checked_at: '2026-12-23T09:00:00.000Z',
   worker_active: 1,
   worker_max: 2,
   worker_cpu_percent: 40,
@@ -85,8 +87,8 @@ export default defineDemos('notetaker', [
   defineDemo<HealthMock>({
     id: 'health',
     title: 'Tech › Notetaker health cards',
-    note: 'Set worker_reachable to false or paused to true: the card turns red or amber with the reason.',
-    mock: { worker_configured: true, worker_reachable: true, worker_error: '', paused: false, pause_reason: '', worker_cpu_percent: 40, failed_today: 0 },
+    note: 'Set worker_reachable to false or paused to true: the card turns red or amber with the reason. Set login_state to LOGIN_REQUIRED to see the sign-in card turn.',
+    mock: { worker_configured: true, worker_reachable: true, worker_error: '', login_state: 'SIGNED_IN', paused: false, pause_reason: '', worker_cpu_percent: 40, failed_today: 0 },
     compute: (mock) => ({ Cards: healthTiles({ ...BASE_HEALTH, ...mock }, t) }),
   }),
 ]);

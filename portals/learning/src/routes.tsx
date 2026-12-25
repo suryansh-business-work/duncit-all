@@ -2,7 +2,8 @@ import { lazy, Suspense } from 'react';
 import { Navigate, Route, useParams } from 'react-router';
 import { createAuthed } from '@duncit/shell';
 import { Loader } from '@duncit/ui';
-import { portalPath, TEAM_PATH, UPLOADS_PATH } from './lib/learning';
+import { LINK_PATH, portalPath, TEAM_PATH, UPLOADS_PATH } from './lib/learning';
+import PlaylistLinkPage from './pages/link/PlaylistLinkPage';
 import LearningDashboardPage from './pages/dashboard/LearningDashboardPage';
 import PlaylistPage from './pages/portal/PlaylistPage';
 import PortalLearningPage from './pages/portal/PortalLearningPage';
@@ -23,6 +24,12 @@ export function PortalRoute() {
 export function PlaylistRoute() {
   const { portal, slug } = useParams();
   return portal && slug ? <PlaylistPage key={`${portal}/${slug}`} portal={portal} slug={slug} /> : <Navigate to="/" replace />;
+}
+
+/** `/l/:id`: a playlist's short permanent link. */
+export function PlaylistLinkRoute() {
+  const { id } = useParams();
+  return id ? <PlaylistLinkPage id={id} /> : <Navigate to="/" replace />;
 }
 
 /** `/watch/:id`: one video. */
@@ -55,6 +62,7 @@ export function learningRoutes(authed: ReturnType<typeof createAuthed>) {
       <Route path="/p/:portal" element={authed(<PortalRoute />)} />
       <Route path="/p/:portal/list/:slug" element={authed(<PlaylistRoute />)} />
       <Route path="/watch/:id" element={authed(<WatchRoute />)} />
+      <Route path={`${LINK_PATH}/:id`} element={authed(<PlaylistLinkRoute />)} />
       <Route path={TEAM_PATH} element={authed(<TeamPage />)} />
       <Route path={`${TEAM_PATH}/:userId`} element={authed(<UserReportRoute />)} />
       <Route

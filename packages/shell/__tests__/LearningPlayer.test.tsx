@@ -265,10 +265,10 @@ describe('LearningPlayer — language', () => {
     expect(play).not.toHaveBeenCalled();
   });
 
-  it('offers no language switch for a video in one language', () => {
+  it('shows the other language switched off for a video in one language', () => {
     mount();
 
-    expect(screen.queryByRole('group', { name: 'Language' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Hindi not available' })).toBeDisabled();
   });
 });
 
@@ -647,5 +647,57 @@ describe('LearningPlayer — what is drawn over the picture', () => {
     expect(video.currentTime).toBe(0);
     expect(play).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole('dialog', { name: 'Up next' })).toBeNull();
+  });
+});
+
+describe('LearningPlayer — keys, controls height and the preload', () => {
+  const player = () => screen.getByTestId('learning-player');
+
+  it('opens the shortcuts from the control bar, where page shortcuts can be switched off', async () => {
+    mount();
+
+    fireEvent.keyDown(document.body, { key: '?' });
+    const first = await screen.findByRole('dialog', { name: 'Keyboard shortcuts' });
+    fireEvent.click(within(first).getByRole('switch', { name: 'Use shortcuts anywhere on this page' }));
+    fireEvent.click(within(first).getByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+
+    fireEvent.keyDown(document.body, { key: '?' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+
+    fireEvent.click(within(player()).getByRole('button', { name: 'Keyboard shortcuts' }));
+    const again = await screen.findByRole('dialog', { name: 'Keyboard shortcuts' });
+    expect(within(again).getByRole('switch', { name: 'Use shortcuts anywhere on this page' })).not.toBeChecked();
+  });
+
+  it('shrinks the picture above the controls by their measured height', () => {
+    let measure: () => void = () => undefined;
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(callback: () => void) {
+          measure = callback;
+        }
+        observe = vi.fn();
+        disconnect = vi.fn();
+      },
+    );
+    mount();
+    Object.defineProperty(screen.getByTestId('learning-controls'), 'offsetHeight', { configurable: true, value: 96 });
+
+    act(() => measure());
+
+    expect(getComputedStyle(videoEl()).height).toBe('calc(100% - 96px)');
+    // A phone's two rows of controls never take more than a quarter of the picture.
+    expect(getComputedStyle(videoEl()).minHeight).toBe('75%');
+  });
+
+  it('buffers the other language once the video is under way', () => {
+    mount({ video: BILINGUAL });
+    expect(screen.queryByTestId('learning-preload-language')).toBeNull();
+
+    fireEvent.play(videoEl());
+
+    expect(screen.getByTestId('learning-preload-language').getAttribute('src')).toBe('https://cdn.test/l1-hi.mp4');
   });
 });

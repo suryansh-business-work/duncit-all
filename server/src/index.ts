@@ -71,6 +71,8 @@ import { startAppStoreReleaseScheduler } from '@modules/platform/appBuild/appSto
 import { startStoreReleaseScheduler } from '@modules/platform/appBuild/storeRelease.scheduler';
 import { startBuildRetentionScheduler } from '@modules/platform/appBuild/appBuild.retention.scheduler';
 import { startNotetakerScheduler } from '@modules/ai/notetaker/notetaker.scheduler';
+import { RECORDING_PATH } from '@modules/ai/notetaker/notetaker.recording';
+import { buildNotetakerRecordingRouter } from '@modules/ai/notetaker/notetaker.recording.router';
 import { startAppInsightsScheduler } from '@modules/platform/analytics/appInsights/appInsights.scheduler';
 import { startE2eRunScheduler } from '@modules/platform/e2eRun/e2eRun.scheduler';
 import { startUnitTestRunSweeper } from '@modules/platform/unitTestRun/unitTestRun.sweep';
@@ -337,6 +339,10 @@ async function bootstrap() {
   // The minimum spend moved into Fees & Minimum Spend (settings.offers): each
   // venue's amount is copied once. Additive (pricing.min_spend stays for a
   // rollback) and idempotent, so it is safe on every boot.
+  await safeSeed('notetakerDefaults', async () => {
+    const { migrateNotetakerDefaults } = await import('@modules/ai/notetaker/notetaker.migration');
+    await migrateNotetakerDefaults();
+  });
   await safeSeed('venueMinSpend', async () => {
     const { migrateVenueMinSpend } = await import('@modules/venues/venue/venue.minSpend.migration');
     const result = await migrateVenueMinSpend();
@@ -1302,6 +1308,8 @@ async function bootstrap() {
   // Browser uploads land here and go on to ImageKit on the private key — no
   // signature, because a browser cannot make one and the signed-from-the-browser
   // scheme fails outright when the two keys are not a pair.
+  // Ahead of /upload: a meeting's recording, streamed to whoever holds its signed link.
+  app.use(RECORDING_PATH, buildNotetakerRecordingRouter());
   app.use('/upload', buildUploadRouter());
 
   // Database backup archives. Unlike /app-builds there is no nginx location for

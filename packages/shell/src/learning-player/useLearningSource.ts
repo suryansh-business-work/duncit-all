@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
-import { TUTORIAL_LANGUAGE_LABEL_KEYS, type TutorialLanguageCode } from '@duncit/utils';
+import { TUTORIAL_LANGUAGE_LABEL_KEYS, TUTORIAL_LANGUAGES, type TutorialLanguageCode } from '@duncit/utils';
 import { useTranslation } from '../i18n/useTranslation';
 import { mapLanguagePosition } from './learningTime';
 import type { LearningPrefs } from './learningPrefs';
@@ -40,6 +40,9 @@ export function useLearningSource({ learning, videoRef, loadedDuration, keepPlac
   const variant = pickVariant(variants, [chosen, language, prefs.language, locale]);
   const sources = useMemo(() => sourceOptions(variant, variant.id === learning.id ? (learning.size_bytes ?? 0) : 0), [variant, learning]);
   const source = pickSource(sources, prefs.quality, environment);
+  const other = otherVariant(variants, variant.language);
+  // The file a switch would play, fetched ahead unless the viewer asked their browser to save data.
+  const alternate = other && !environment.saveData ? pickSource(sourceOptions(other), prefs.quality, environment).option.url : undefined;
 
   useEffect(() => {
     if (language) setChosen(language);
@@ -65,9 +68,13 @@ export function useLearningSource({ learning, videoRef, loadedDuration, keepPlac
   };
 
   const toggleLanguage = () => {
-    const other = otherVariant(variants, variant.language);
-    if (other) chooseLanguage(other.language);
+    if (other) {
+      chooseLanguage(other.language);
+      return;
+    }
+    const missing = TUTORIAL_LANGUAGES.filter((code) => code !== variant.language).map((code) => t(TUTORIAL_LANGUAGE_LABEL_KEYS[code]));
+    say(t('learning.player.languageUnavailable', { vars: { language: missing.join(', ') } }));
   };
 
-  return { variants, variant, sources, source, chooseLanguage, toggleLanguage, chooseQuality: (quality: string) => update({ quality }) };
+  return { variants, variant, sources, source, alternate, chooseLanguage, toggleLanguage, chooseQuality: (quality: string) => update({ quality }) };
 }

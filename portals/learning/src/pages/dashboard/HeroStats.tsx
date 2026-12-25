@@ -8,7 +8,7 @@ import SdStorageIcon from '@mui/icons-material/SdStorage';
 import TodayIcon from '@mui/icons-material/Today';
 import { useTranslation } from '@duncit/shell';
 import { StatCard } from '@duncit/ui';
-import { formatCount, formatGigabytes, formatHours, formatMinutes } from '../../lib/format';
+import { formatCount, formatHours, formatMinutes, formatStorage } from '../../lib/format';
 import type { LearningDashboard } from '../../lib/types';
 import CompletionRing from './CompletionRing';
 
@@ -53,7 +53,7 @@ export default function HeroStats({ dashboard }: Readonly<{ dashboard: LearningD
           hint={t('learning.hero.hoursHint', { vars: { total: formatHours(dashboard.hours_total_content) } })}
           icon={<ScheduleIcon color="primary" />}
         />
-        <Tile id="volume" label={t('learning.hero.volume')} value={formatGigabytes(dashboard.bytes_total)} hint={t('learning.hero.volumeHint')} icon={<SdStorageIcon color="primary" />} />
+        <Tile id="volume" label={t('learning.hero.volume')} value={formatStorage(dashboard.bytes_total) ?? t('learning.video.sizeUnknown')} hint={t('learning.hero.volumeHint')} icon={<SdStorageIcon color="primary" />} />
         <Tile
           id="streak"
           label={t('learning.hero.streak')}

@@ -1,9 +1,9 @@
 /**
  * Duncit Meeting Notetaker: one engine behind the AI, CRM, Onboarding and
  * Employee consoles (each sees only its own meetings) and the Tech console
- * (the worker, the switches and the limits). A bot joins a Google Meet as a
- * guest under its console's name, records only after it is admitted, and the
- * self-hosted Whisper plus the AI notes prompt turn the audio into notes.
+ * (the worker, the switches and the limits). A bot joins a Google Meet signed
+ * in as the notetaker's Google account, records only after it is in the call, and
+ * the self-hosted Whisper plus the AI notes prompt turn the audio into notes.
  */
 export const notetakerTypeDefs = /* GraphQL */ `
   "Which console a meeting belongs to. Each console sees only its own."
@@ -90,7 +90,7 @@ export const notetakerTypeDefs = /* GraphQL */ `
 
   type NotetakerEvent {
     at: String!
-    "SCHEDULED, CONSENT, JOIN, ADMITTED, LEFT, STOPPED, FAILED, RETRIED, NOTES_EDITED, REVIEWED, SAVED_TO_CRM, CANCELLED…"
+    "SCHEDULED, CONSENT, JOIN, ADMITTED, LEFT, STOPPED, FAILED, ALERTED, SHARED, CALENDAR_UPDATED, RECORDING_PLAYED, RECORDING_DOWNLOADED, RETRIED, NOTES_EDITED, REVIEWED, SAVED_TO_CRM, CANCELLED…"
     action: String!
     "The person's name, or 'system'."
     by: String!
@@ -102,7 +102,7 @@ export const notetakerTypeDefs = /* GraphQL */ `
     source: NotetakerSource!
     title: String!
     meeting_url: String!
-    "The name the bot joined under."
+    "The console's name for the bot, used in its consent message. Meet shows the signed-in Google account's own name."
     bot_name: String!
     status: NotetakerStatus!
     "Why it failed, in plain words. Empty unless FAILED."
@@ -116,7 +116,7 @@ export const notetakerTypeDefs = /* GraphQL */ `
     duration_seconds: Int
     "People in the call the last time the bot looked, itself not counted. Null when Meet did not show it."
     participants: Int
-    "auto, mixed (Hindi + English), hi or en."
+    "mixed (auto detect, phrase by phrase), auto (one language for the whole recording) or a language code."
     language: String!
     link: NotetakerLink
     owner_id: ID!
@@ -134,6 +134,8 @@ export const notetakerTypeDefs = /* GraphQL */ `
     segments_total: Int!
     segments_done: Int!
     transcript_ready: Boolean!
+    "Audio is still stored and can be played or downloaded (openNotetakerRecording)."
+    has_recording: Boolean!
     calendar_event_id: String!
     created_at: String!
     events: [NotetakerEvent!]!
@@ -232,9 +234,20 @@ export const notetakerTypeDefs = /* GraphQL */ `
     max_concurrent: Int!
     max_minutes: Int!
     segment_seconds: Int!
-    "Alone this long (or the meeting ended) and the bot leaves."
+    "People came and left: alone this long and the bot leaves."
     alone_minutes: Int!
-    "Audio is deleted this many hours after it is transcribed (0 = at once)."
+    "Nobody ever came: the bot waits this long from the meeting time."
+    no_show_minutes: Int!
+    "Not let in: the bot waits this long from the meeting time."
+    admission_minutes: Int!
+    "The bot leaves after this much silence; 0 turns the rule off."
+    silence_minutes: Int!
+    "How long before leaving for silence the bot says so in the chat; 0 says nothing."
+    silence_warning_minutes: Int!
+    silence_message: String!
+    "Who is emailed when the bot's Google sign-in is gone; empty means every Super Admin."
+    alert_email: String!
+    "Audio is deleted this many hours after the meeting ended (0 = at once)."
     audio_retention_hours: Int!
     "Transcripts and notes are deleted after this many days (0 = kept)."
     transcript_retention_days: Int!
@@ -282,6 +295,13 @@ export const notetakerTypeDefs = /* GraphQL */ `
     max_minutes: Int!
     segment_seconds: Int!
     alone_minutes: Int!
+    "The six below are optional: a client that does not send them leaves what is saved as it is."
+    no_show_minutes: Int
+    admission_minutes: Int
+    silence_minutes: Int
+    silence_warning_minutes: Int
+    silence_message: String
+    alert_email: String
     audio_retention_hours: Int!
     transcript_retention_days: Int!
     pause_cpu_percent: Int!
@@ -302,6 +322,9 @@ export const notetakerTypeDefs = /* GraphQL */ `
     worker_configured: Boolean!
     worker_reachable: Boolean!
     worker_error: String!
+    "The bot's Google sign-in: SIGNED_IN, LOGIN_REQUIRED, VERIFICATION_REQUIRED or UNKNOWN."
+    login_state: String!
+    login_checked_at: String
     worker_active: Int!
     worker_max: Int!
     worker_cpu_percent: Float
@@ -319,6 +342,12 @@ export const notetakerTypeDefs = /* GraphQL */ `
     "AI notes spend today, in USD, from the OpenAI usage log (task notetaker.notes)."
     ai_cost_today_usd: Float!
     checked_at: String!
+  }
+
+  "A link to a meeting's recording. It works for a few hours, then a new one is needed."
+  type NotetakerRecordingLink {
+    url: String!
+    expires_at: String!
   }
 
   input NotetakerScheduleInput {
@@ -404,6 +433,8 @@ export const notetakerTypeDefs = /* GraphQL */ `
     retryNotetakerDelivery(id: ID!): NotetakerDelivery!
     "Stop a message that is still waiting for its time. Only whoever may change the meeting."
     cancelNotetakerDelivery(id: ID!): NotetakerDelivery!
+    "A signed link that plays (or downloads) the whole recording as one file. Only whoever may read the meeting; every link is written on it."
+    openNotetakerRecording(id: ID!, download: Boolean!): NotetakerRecordingLink!
     "Delete the meeting with its audio, transcript and notes."
     deleteNotetakerMeeting(id: ID!): Boolean!
     "The Google consent link that lets the bot read the caller's calendar (read only)."

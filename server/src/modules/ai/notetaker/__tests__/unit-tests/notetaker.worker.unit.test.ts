@@ -41,7 +41,7 @@ describe('meeting worker client', () => {
 
   it('sends the key and a JSON body when starting a session', async () => {
     fetchMock.mockResolvedValueOnce(reply({ id: 's-1', state: 'LAUNCHING' }));
-    const input = { id: 's-1', meeting_url: 'https://meet.google.com/abc-defg-hij', display_name: 'Bot', max_minutes: 60, segment_seconds: 300, alone_minutes: 5, consent_message: 'Hi' };
+    const input = { id: 's-1', meeting_url: 'https://meet.google.com/abc-defg-hij', display_name: 'Bot', max_minutes: 60, segment_seconds: 300, alone_minutes: 3, consent_message: 'Hi', starts_at: '2026-12-25T06:00:00.000Z', wait_minutes: 15, admission_timeout_seconds: 900, silence_minutes: 15, silence_warning_minutes: 1, silence_message: 'Bye' };
     await expect(meetingWorker.start(input)).resolves.toEqual({ id: 's-1', state: 'LAUNCHING' });
     const [url, init] = fetchMock.mock.calls[0];
     expect(url).toBe('http://meeting-worker:8080/sessions');
@@ -60,6 +60,19 @@ describe('meeting worker client', () => {
       ['http://meeting-worker:8080/sessions/a%2Fb', undefined, { Authorization: 'Bearer k3y' }],
       ['http://meeting-worker:8080/sessions/a%2Fb/leave', 'POST', { Authorization: 'Bearer k3y' }],
     ]);
+  });
+
+  it('asks for the sign-in, and gives a fresh check a minute to open Google', async () => {
+    const timeout = jest.spyOn(AbortSignal, 'timeout');
+    fetchMock.mockResolvedValue(reply({ state: 'SIGNED_IN', checked_at: null }));
+    await expect(meetingWorker.login()).resolves.toMatchObject({ state: 'SIGNED_IN' });
+    await meetingWorker.checkLogin();
+    expect(fetchMock.mock.calls.map((c) => [c[0], c[1].method])).toEqual([
+      ['http://meeting-worker:8080/login', undefined],
+      ['http://meeting-worker:8080/login/check', 'POST'],
+    ]);
+    expect(timeout.mock.calls).toEqual([[20000], [60000]]);
+    timeout.mockRestore();
   });
 
   it('downloads a piece as bytes, then drops it and closes the session', async () => {

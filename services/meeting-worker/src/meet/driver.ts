@@ -16,6 +16,10 @@ export interface PageSnapshot {
   joinButton: boolean;
   /** The people button's label and badge, when it is shown. */
   peopleLabel: string | null;
+  /** The tab's address, which shows a bounce to Google's sign-in page. */
+  url: string;
+  /** People tiles on screen, the notetaker's own too: the count when the button says nothing. */
+  tiles: number;
 }
 
 export interface MeetPage {

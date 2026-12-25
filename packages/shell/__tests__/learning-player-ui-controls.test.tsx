@@ -1,6 +1,6 @@
 /**
  * The small controls of the Learning player: the labelled icon button, the
- * volume (mute, slider, boost above 100 %), the EN | HI switch and the toast.
+ * volume (mute, slider, boost above 100 %), the language switch and the toast.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
@@ -198,7 +198,7 @@ describe('LearningLanguageSwitch', () => {
     const english = screen.getByRole('button', { name: 'English' });
     const hindi = screen.getByRole('button', { name: 'Hindi' });
     expect(english).toHaveTextContent('EN');
-    expect(hindi).toHaveTextContent('HI');
+    expect(hindi).toHaveTextContent('हिं');
     expect(english).toHaveAttribute('aria-pressed', 'true');
     expect(hindi).toHaveAttribute('aria-pressed', 'false');
   });
@@ -218,10 +218,12 @@ describe('LearningLanguageSwitch', () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
-  it('draws only the languages the video has', () => {
+  it('keeps a language the video lacks in view, switched off and saying why', () => {
     render(<LearningLanguageSwitch languages={['en']} current="en" onChange={vi.fn()} />);
-    expect(screen.getAllByRole('button')).toHaveLength(1);
-    expect(screen.queryByRole('button', { name: 'Hindi' })).not.toBeInTheDocument();
+    const hindi = screen.getByRole('button', { name: 'Hindi not available' });
+    expect(hindi).toBeDisabled();
+    expect(hindi).toHaveAttribute('title', 'Hindi not available');
+    expect(screen.getByRole('button', { name: 'English' })).toBeEnabled();
   });
 });
 

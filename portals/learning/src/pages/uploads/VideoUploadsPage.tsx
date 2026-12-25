@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import { useApolloClient } from '@apollo/client/react';
 import AddIcon from '@mui/icons-material/Add';
 import SwapVertIcon from '@mui/icons-material/SwapVert';
-import { Stack } from '@mui/material';
+import { Stack, useMediaQuery, useTheme } from '@mui/material';
 import { useDateFormat } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 import { fireAndForget } from '@duncit/logs';
@@ -12,6 +12,7 @@ import { DuncitTable, useApolloTableFetch } from '@duncit/table';
 import { PageHeader } from '@duncit/ui';
 import ManagerOnly from '../../components/ManagerOnly';
 import { LEARNING_PORTAL_LOGGER, watchPath } from '../../lib/learning';
+import { useVideoDownload } from '../../lib/useVideoDownload';
 import BulkBar from './BulkBar';
 import { LEARNING_VIDEOS_TABLE } from './queries';
 import ReorderDialog from './ReorderDialog';
@@ -54,6 +55,10 @@ export default function VideoUploadsPage() {
   const { remove, toggle } = actions;
 
   const fetchRows = useApolloTableFetch<LearningVideoRow>(client, LEARNING_VIDEOS_TABLE, 'learningVideosTable', { extraVariables: { portal, status } }, [portal, status]);
+  const { download } = useVideoDownload();
+  // Title and actions stay in view while the wide table scrolls; on a phone pinned columns would leave no room.
+  const theme = useTheme();
+  const wide = useMediaQuery(theme.breakpoints.up('md'));
   const columns = useMemo(
     () =>
       uploadColumns(
@@ -63,10 +68,12 @@ export default function VideoUploadsPage() {
           onDelete: (row) => run(remove(row), 'delete'),
           onOpen: (row) => navigate(watchPath(row.id, { portal: row.portal })),
           onToggle: (row) => run(toggle(row), 'toggle'),
+          onDownload: (row) => run(download(row.id), 'download'),
         },
         formatDateTime,
+        wide,
       ),
-    [t, remove, toggle, navigate, formatDateTime],
+    [t, remove, toggle, navigate, formatDateTime, download, wide],
   );
   const closeDialog = () => setDialog({ mode: 'closed' });
 
@@ -92,6 +99,7 @@ export default function VideoUploadsPage() {
         {selected.length > 0 && <BulkBar count={selected.length} onChange={(next) => run(actions.bulk(selected, next), 'bulk')} />}
         <DuncitTable
           tableId="learning-uploads"
+          changeLogCount={false}
           columns={columns}
           fetchRows={fetchRows}
           getRowId={getRowId}

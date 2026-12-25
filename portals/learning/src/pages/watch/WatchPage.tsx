@@ -1,6 +1,6 @@
 import { useNavigate, useSearchParams } from 'react-router';
 import { useApolloClient } from '@apollo/client/react';
-import { Stack, useMediaQuery } from '@mui/material';
+import { useMediaQuery } from '@mui/material';
 import { useSession } from '@duncit/app-settings';
 import { LearningWatch, usePageMeta, useSetBreadcrumbs, useTranslation } from '@duncit/shell';
 import { markCompleted } from '../../lib/cache';
@@ -10,7 +10,6 @@ import { absoluteUrl, isLearningManager, playlistPath, playlistSlug, portalName,
 import { useLearningLanguage } from '../../lib/useLearningLanguage';
 import { useWatchVideo } from './useWatchVideo';
 import WatchHeader from './WatchHeader';
-import WatchLinks from './WatchLinks';
 import WatchSidebar from './WatchSidebar';
 import WatchState from './WatchState';
 import { watchCopy } from './watchCopy';
@@ -57,11 +56,12 @@ export default function WatchPage({ id }: Readonly<{ id: string }>) {
   if (video.status !== 'ready') return <WatchState status={video.status} retry={video.retry} />;
   const { current: shown, playlist, retry } = video;
 
-  const videoUrl = absoluteUrl(watchPath(shown.id, { list: slug || null }));
+  const videoUrl = absoluteUrl(watchPath(shown.id));
   const list = { rows: playlist, loading: false, retry, hasMore: false, loadingMore: false, loadMore: retry };
   const openVideo = (next: string, at?: number | null) => navigate(watchPath(next, { list: slug || null, portal, t: at ?? null }));
   const sidebar = <WatchSidebar name={shown.playlist ?? null} portal={portal} slug={slug} rows={playlist} currentId={shown.id} placement={compact ? 'tab' : 'column'} />;
 
+  const manager = isLearningManager(roles);
   const tabs = watchTabs({
     t,
     compact,
@@ -69,7 +69,7 @@ export default function WatchPage({ id }: Readonly<{ id: string }>) {
     tutorialId: shown.id,
     portal,
     language,
-    canModerate: isLearningManager(roles),
+    canModerate: manager,
     commentCount: shown.comment_count,
     highlightCommentId: params.get('c') ?? undefined,
     onOpenSource: (source) => openVideo(source.tutorial_id, source.start_sec),
@@ -87,12 +87,7 @@ export default function WatchPage({ id }: Readonly<{ id: string }>) {
       onNavigate={(next) => openVideo(next)}
       onCompleted={(completedId) => markCompleted(client.cache, completedId)}
       sidebar={compact ? null : sidebar}
-      below={
-        <Stack spacing={2}>
-          <WatchHeader video={shown} portalLabel={name} videoUrl={videoUrl} />
-          <WatchLinks videoUrl={videoUrl} playlistUrl={shown.playlist ? absoluteUrl(playlistPath(portal, slug)) : null} />
-        </Stack>
-      }
+      below={<WatchHeader video={shown} portalLabel={name} videoUrl={videoUrl} editable={manager} />}
       extraTabs={tabs}
     />
   );

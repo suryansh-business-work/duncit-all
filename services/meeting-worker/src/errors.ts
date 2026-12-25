@@ -28,7 +28,8 @@ export const conflict = (code: string, message: string): WorkerError => new Work
 /** Why a session ended without doing its job. */
 export type FailureCode =
   | 'INVALID_LINK'
-  | 'SIGN_IN_REQUIRED'
+  | 'LOGIN_EXPIRED'
+  | 'NOT_ALLOWED'
   | 'DENIED'
   | 'ADMISSION_TIMEOUT'
   | 'MEETING_ENDED'
@@ -40,7 +41,8 @@ export type FailureCode =
 /** Plain sentences a person can read in the portal. */
 export const FAILURE_MESSAGES: Readonly<Record<FailureCode, string>> = {
   INVALID_LINK: 'The meeting link is not a valid Google Meet code',
-  SIGN_IN_REQUIRED: 'This meeting does not let guests join without a Google account',
+  LOGIN_EXPIRED: 'The notetaker’s Google sign-in has expired. Tech has to sign it in again',
+  NOT_ALLOWED: 'The meeting does not let the notetaker’s Google account in. Invite it to the meeting, or ask the host to allow it',
   DENIED: 'The host did not let the notetaker into the call',
   ADMISSION_TIMEOUT: 'Nobody let the notetaker into the call in time',
   MEETING_ENDED: 'The meeting ended before the notetaker was let in',

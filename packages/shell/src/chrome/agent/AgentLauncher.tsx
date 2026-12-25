@@ -10,6 +10,14 @@ import { AgentChat } from './AgentChat';
 import { AgentDockTab } from './AgentDockTab';
 import { AGENT_AVAILABILITY, type AgentAvailability } from './queries';
 
+export interface AgentLauncherProps {
+  /** False drops the edge tab: a narrow screen offers the Agent from its header menu instead. */
+  docked?: boolean;
+  /** Opens the drawer from outside; `onClose` is told when it closes. */
+  open?: boolean;
+  onClose?: () => void;
+}
+
 /**
  * The Agent, offered from every console.
  *
@@ -24,9 +32,11 @@ import { AGENT_AVAILABILITY, type AgentAvailability } from './queries';
  * with no OpenAI key still renders the launcher and explains itself inside
  * rather than hiding a feature that merely needs configuring.
  */
-export function AgentLauncher() {
+export function AgentLauncher({ docked = true, open: opened = false, onClose }: Readonly<AgentLauncherProps> = {}) {
   const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
+  const [tabOpen, setTabOpen] = useState(false);
+  // Open from its own tab, or from whoever else offers it (the narrow header's menu).
+  const open = tabOpen || opened;
   const restartRef = useRef<(() => void) | null>(null);
   const { data } = useQuery<{ agentAvailability: AgentAvailability }>(AGENT_AVAILABILITY, {
     fetchPolicy: 'cache-first',
@@ -35,7 +45,10 @@ export function AgentLauncher() {
   const registerRestart = useCallback((restart: () => void) => {
     restartRef.current = restart;
   }, []);
-  const close = useCallback(() => setOpen(false), []);
+  const close = useCallback(() => {
+    setTabOpen(false);
+    onClose?.();
+  }, [onClose]);
 
   const availability = data?.agentAvailability;
 
@@ -44,7 +57,7 @@ export function AgentLauncher() {
       {/* Hidden while the panel is up: the tab is fixed to the edge and sits
           ABOVE the drawer, so an open Agent had its own tab printed across it.
           There is nothing to launch from while it is already open. */}
-      {!open && <AgentDockTab onOpen={() => setOpen(true)} />}
+      {docked && !open && <AgentDockTab onOpen={() => setTabOpen(true)} />}
 
       <Drawer
         anchor="right"

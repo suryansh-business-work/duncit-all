@@ -8,8 +8,7 @@ import {
   formatMinutes,
   formatPercent,
   formatSpeed,
-  secondsToHours,
-} from '../../../src/lib/format';
+  secondsToHours, formatStorage } from '../../../src/lib/format';
 
 describe('number formats', () => {
   it('writes hours, minutes, gigabytes, percent, speed and counts the way the reader reads them', () => {
@@ -46,5 +45,15 @@ describe('formatClock', () => {
   it('treats a negative or non-numeric length as 0', () => {
     expect(formatClock(-4)).toBe('0:00');
     expect(formatClock(Number.NaN)).toBe('0:00');
+  });
+});
+
+describe('formatStorage', () => {
+  it('is in gigabytes, in smaller units when those would read 0 GB, and nothing when no size is recorded', () => {
+    expect(formatStorage(2 * 1024 ** 3)).toBe('2 GB');
+    expect(formatStorage(5 * 1024 * 1024)).toBe('5 MB');
+    expect(formatStorage(0)).toBeNull();
+    expect(formatStorage(null)).toBeNull();
+    expect(formatStorage(undefined)).toBeNull();
   });
 });

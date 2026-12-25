@@ -14,6 +14,7 @@ import { ActivityTab } from './ActivityTab';
 import { DeliveriesTab } from './DeliveriesTab';
 import { MeetingActionsBar } from './MeetingActionsBar';
 import { MeetingFacts } from './MeetingFacts';
+import { RecordingBar } from './RecordingBar';
 import { TranscriptTab } from './TranscriptTab';
 
 type Tab = 'summary' | 'actionItems' | 'transcript' | 'deliveries' | 'activity';
@@ -49,6 +50,7 @@ export function MeetingBody({ meeting, onChanged, onDeleted }: Readonly<Props>) 
     <YStack gap="$3">
       <MeetingFacts meeting={meeting} />
       <MeetingActionsBar meeting={meeting} onChanged={onChanged} onDeleted={onDeleted} />
+      {meeting.has_recording ? <RecordingBar meetingId={meeting.id} /> : null}
       <TabBar
         tabs={TABS.map((key) => ({ key, label: labels[key] }))}
         active={tab}

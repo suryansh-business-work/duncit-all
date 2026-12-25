@@ -152,3 +152,21 @@ describe('runProvider', () => {
     expect(logs.server.warn).toHaveBeenCalledWith('globalSearch', 'rowSkipped', expect.objectContaining({ provider: 'crm.lead' }));
   });
 });
+
+describe('runProvider timing', () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  it('logs how long each source took and how it ended, never what was typed', async () => {
+    const info = logs.server.info as jest.Mock;
+    info.mockClear();
+    jest.spyOn(Date, 'now').mockReturnValueOnce(1_000).mockReturnValueOnce(1_250);
+    execute.mockResolvedValue(page([]));
+    await runProvider(caller, provider, 'secret words', 5);
+    expect(info).toHaveBeenCalledWith('globalSearch', 'providerTime', { provider: 'crm.lead', ms: 250, outcome: 'ok' });
+
+    execute.mockRejectedValue(new Error('down'));
+    await runProvider(caller, provider, 'secret words', 5);
+    expect(info.mock.calls[1][2]).toMatchObject({ provider: 'crm.lead', outcome: 'failed' });
+    expect(JSON.stringify(info.mock.calls)).not.toContain('secret words');
+  });
+});

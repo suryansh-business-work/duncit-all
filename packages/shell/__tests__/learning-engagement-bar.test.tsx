@@ -4,6 +4,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
+import { gql } from '@apollo/client';
 import { setupUser } from './helpers/clipboard';
 import LearningEngagementBar from '../src/learning-comments/LearningEngagementBar';
 import { LEARNING_LOGGER } from '../src/learning-player/learning';
@@ -23,6 +24,21 @@ beforeEach(() => {
   Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
 });
 
+const CACHED = gql`
+  fragment CachedEngagement on Tutorial {
+    id
+    like_count
+    liked_by_me
+    save_count
+    saved_by_me
+    share_count
+  }
+`;
+type Client = ReturnType<typeof commentsClient>['client'];
+const cacheVideo = (client: Client, id: string) =>
+  client.writeFragment({ id: `Tutorial:${id}`, fragment: CACHED, data: { __typename: 'Tutorial', id, like_count: 3, liked_by_me: false, save_count: 1, saved_by_me: false, share_count: 2 } });
+const readVideo = (client: Client, id: string) => client.readFragment({ id: `Tutorial:${id}`, fragment: CACHED });
+
 function setup(answers: Parameters<typeof commentsClient>[0] = {}, props: Partial<Parameters<typeof LearningEngagementBar>[0]> = {}) {
   const sent: SentOperation[] = [];
   const { client, wrapper } = commentsClient(answers, sent);
@@ -35,7 +51,7 @@ afterEach(() => vi.restoreAllMocks());
 describe('the counts', () => {
   it('shows every count beside its action, and the comments as an icon with a spoken count', () => {
     setup();
-    for (const name of ['Like 3', 'Save 1', 'Share 2', 'Download 4']) expect(screen.getByRole('button', { name })).toBeInTheDocument();
+    for (const name of ['Like 3', 'Save 1', 'Share 2', 'Copy link', 'Download 4']) expect(screen.getByRole('button', { name })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: '5 comments' })).toBeInTheDocument();
     expect(screen.getByRole('group', { name: 'Video actions' })).toBeInTheDocument();
   });
@@ -130,34 +146,85 @@ describe('like and save', () => {
 describe('share', () => {
   const recorded = { LearningEngagementShare: { recordTutorialShare: { __typename: 'TutorialActivityResult', tutorial_id: 'vid1', count: 3 } } };
 
-  it('copies the watch link, tells the person and shows the new count', async () => {
-    const { user } = setup(recorded);
-    await user.click(screen.getByRole('button', { name: 'Share 2' }));
+  const shareVideo = (id: string) => ({ ...VIDEO, id, title: 'Onboard a venue' });
+  const copyLink = () => screen.getByRole('button', { name: 'Copy link' });
+
+  it('copies the watch link, tells the person and shows the new count once', async () => {
+    const { user, sent } = setup(recorded, { video: shareVideo('s1') });
+    await user.click(copyLink());
     expect(await screen.findByRole('button', { name: 'Share 3' })).toBeInTheDocument();
-    expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/watch/vid1`);
+    expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/watch/s1`);
     expect(h.notifySuccess).toHaveBeenCalledWith('Link copied');
+
+    await user.click(copyLink());
+    await waitFor(() => expect(sent).toHaveLength(2));
+    expect(screen.getByRole('button', { name: 'Share 3' })).toBeInTheDocument();
   });
 
   it('copies the link the page gave instead', async () => {
-    const { user } = setup(recorded, { shareUrl: 'https://learning.test/watch/vid1?t=30' });
-    await user.click(screen.getByRole('button', { name: 'Share 2' }));
-    await waitFor(() => expect(writeText).toHaveBeenCalledWith('https://learning.test/watch/vid1?t=30'));
+    const { user } = setup(recorded, { video: shareVideo('s2'), shareUrl: 'https://learning.test/watch/s2' });
+    await user.click(copyLink());
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith('https://learning.test/watch/s2'));
   });
 
   it('records nothing when the link cannot be copied', async () => {
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined });
-    const { user, sent } = setup(recorded);
-    await user.click(screen.getByRole('button', { name: 'Share 2' }));
+    const { user, sent } = setup(recorded, { video: shareVideo('s3') });
+    await user.click(copyLink());
     await waitFor(() => expect(h.notifyError).toHaveBeenCalledWith("We couldn't copy the link."));
     expect(sent).toEqual([]);
+    expect(screen.getByRole('button', { name: 'Share 2' })).toBeInTheDocument();
   });
 
-  it('keeps the link as copied when only the count is missed', async () => {
-    const { user } = setup({ LearningEngagementShare: new Error('offline') });
-    await user.click(screen.getByRole('button', { name: 'Share 2' }));
+  it('keeps the link as copied, and takes the count back, when the share is not recorded', async () => {
+    const { user } = setup({ LearningEngagementShare: new Error('offline') }, { video: shareVideo('s4') });
+    await user.click(copyLink());
     await waitFor(() => expect(LEARNING_LOGGER.warn).toHaveBeenCalledWith('LearningPage', 'engagementShare', { message: expect.stringContaining('offline') }));
     expect(h.notifySuccess).toHaveBeenCalledWith('Link copied');
     expect(screen.getByRole('button', { name: 'Share 2' })).toBeInTheDocument();
+  });
+
+  it('keeps the counted share when a later copy cannot be recorded', async () => {
+    const { user, client } = setup(recorded, { video: shareVideo('s8') });
+    await user.click(copyLink());
+    expect(await screen.findByRole('button', { name: 'Share 3' })).toBeInTheDocument();
+    vi.spyOn(client, 'mutate').mockRejectedValueOnce(new Error('offline'));
+    await user.click(copyLink());
+    await waitFor(() => expect(LEARNING_LOGGER.warn).toHaveBeenCalledWith('LearningPage', 'engagementShare', { message: 'offline' }));
+    expect(screen.getByRole('button', { name: 'Share 3' })).toBeInTheDocument();
+  });
+
+  it('moves the cached video by one and keeps the list totals', async () => {
+    const answers = {
+      ...recorded,
+      LearningEngagementLike: { toggleTutorialLike: { __typename: 'TutorialLikeResult', tutorial_id: 's5', liked: true, like_count: 1 } },
+    };
+    const { user, client } = setup(answers, { video: shareVideo('s5') });
+    cacheVideo(client, 's5');
+    await user.click(screen.getByRole('button', { name: 'Like 3' }));
+    await user.click(copyLink());
+    await waitFor(() => expect(readVideo(client, 's5')).toMatchObject({ like_count: 4, liked_by_me: true, share_count: 3 }));
+    // The server answered for one recording; the bar keeps the total of all of them.
+    expect(screen.getByRole('button', { name: 'Liked 4' })).toBeInTheDocument();
+  });
+
+  it('puts the cached video back when the server refuses', async () => {
+    const { user, client } = setup({ LearningEngagementSave: new Error('offline'), LearningEngagementShare: new Error('offline') }, { video: shareVideo('s6') });
+    cacheVideo(client, 's6');
+    await user.click(screen.getByRole('button', { name: 'Save 1' }));
+    await user.click(copyLink());
+    await waitFor(() => expect(LEARNING_LOGGER.warn).toHaveBeenCalledWith('LearningPage', 'engagementShare', expect.anything()));
+    await waitFor(() => expect(readVideo(client, 's6')).toMatchObject({ save_count: 1, saved_by_me: false, share_count: 2 }));
+  });
+
+  it('puts the cached video back when the server says it was liked already', async () => {
+    const answers = { LearningEngagementLike: { toggleTutorialLike: { __typename: 'TutorialLikeResult', tutorial_id: 's7', liked: false, like_count: 3 } } };
+    const { user, client, sent } = setup(answers, { video: shareVideo('s7') });
+    cacheVideo(client, 's7');
+    await user.click(screen.getByRole('button', { name: 'Like 3' }));
+    await waitFor(() => expect(sent).toHaveLength(1));
+    await waitFor(() => expect(readVideo(client, 's7')).toMatchObject({ like_count: 3, liked_by_me: false }));
+    expect(screen.getByRole('button', { name: 'Like 3' })).toBeInTheDocument();
   });
 });
 
@@ -172,6 +239,17 @@ describe('download', () => {
     await user.click(screen.getByRole('button', { name: 'Download 4' }));
     await waitFor(() => expect(click).toHaveBeenCalledTimes(1));
     expect(link).toEqual([{ href: 'https://cdn.test/vid1.mp4', download: 'vid1.mp4' }]);
+  });
+
+  it.each([
+    ['DOWNLOADS_OFF', 'Downloads are switched off for Learnings.'],
+    ['FILE_NOT_DOWNLOADABLE', "This video file can't be downloaded."],
+    ['NOT_FOUND', 'This video is not published, so it cannot be downloaded.'],
+  ])('says why the server refused with %s', async (code, reason) => {
+    const { user, client } = setup();
+    vi.spyOn(client, 'mutate').mockRejectedValueOnce({ errors: [{ message: 'refused', extensions: { code } }] });
+    await user.click(screen.getByRole('button', { name: 'Download 4' }));
+    await waitFor(() => expect(h.notifyError).toHaveBeenCalledWith(reason));
   });
 
   it('says so when the file cannot be prepared', async () => {

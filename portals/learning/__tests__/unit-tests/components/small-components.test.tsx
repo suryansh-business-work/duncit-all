@@ -110,7 +110,18 @@ describe('VideoCard', () => {
     expect(screen.getByRole('progressbar', { name: 'Your progress in Making a call' }).getAttribute('aria-valuenow')).toBe('40');
     expect(screen.getByLabelText('12 views')).toBeTruthy();
     expect(screen.queryByTestId('video-done-a')).toBeNull();
-    expect(screen.getByRole('button', { name: 'Copy the link to Making a call' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Share' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Copy link' })).toBeTruthy();
+    expect(screen.queryByText('Started')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Edit Making a call' })).toBeNull();
+  });
+
+  it('says it was started, which language it exists in, and gives a manager Edit', () => {
+    renderScreen(<VideoCard {...props} started onlyLanguage="hi" editable />, {});
+
+    expect(screen.getByText('Started')).toBeTruthy();
+    expect(screen.getByText('HI only')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Edit Making a call' })).toBeTruthy();
   });
 
   it('shows a check mark once the video is done, and no counts or caption when none are given', () => {

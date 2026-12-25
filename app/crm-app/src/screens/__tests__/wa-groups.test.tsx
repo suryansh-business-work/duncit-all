@@ -246,10 +246,19 @@ describe('WaGroupScreen', () => {
       input: { ...REF, text: 'See you', image_url: '' },
     });
     expect(await screen.findByText('Done.')).toBeOnTheScreen();
+    // Sent: the form is empty, so a second tap cannot post it again.
+    expect(screen.getByTestId('wa-group-post-text').props.value).toBe('');
+    await press('wa-group-post-send');
+    expect(await screen.findByText('This is needed.')).toBeOnTheScreen();
+    expect(callsTo(g.CrmAppWaPostToGroupDocument)).toHaveLength(1);
+
     status = 'FAILED';
+    type('wa-group-post-text', 'Again');
     await press('wa-group-post-send');
     expect(await screen.findByText('It did not work: OpenWA POST failed (500)')).toBeOnTheScreen();
     expect(screen.queryByText('Done.')).toBeNull();
+    // Refused: the words stay, to be sent again.
+    expect(screen.getByTestId('wa-group-post-text').props.value).toBe('Again');
   });
 
   it('adds and promotes at once, and asks before taking anyone out or their admin away', async () => {

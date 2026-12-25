@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   DateTimePickerAndroid,
   type DateTimePickerEvent,
@@ -8,6 +9,8 @@ import { formatDate, formatDateTime, formatTime } from '@duncit/datetime';
 import { fireAndForget, logs } from '@duncit/logs';
 import { tokens } from '@duncit/theme/tokens';
 
+import { DatePickerSheet } from '@/components/date-picker/DatePickerSheet';
+import { opensInSheet } from '@/components/date-picker/platform';
 import { RADII } from '@/constants/design';
 
 export type DateFieldMode = 'date' | 'time' | 'datetime';
@@ -68,7 +71,9 @@ export function DateField({
   testID,
 }: Readonly<Props>) {
   const theme = useTheme();
+  const [sheetOpen, setSheetOpen] = useState(false);
   const open = async () => {
+    if (opensInSheet()) return setSheetOpen(true);
     const start = value ?? new Date();
     const limits = { minimumDate, maximumDate };
     const day = mode === 'time' ? start : await pick('date', start, limits);
@@ -107,6 +112,21 @@ export function DateField({
         <Text color="$danger" fontSize="$2" role="alert">
           {error}
         </Text>
+      ) : null}
+      {sheetOpen ? (
+        <DatePickerSheet
+          title={label}
+          value={value}
+          mode={mode}
+          minimumDate={minimumDate}
+          maximumDate={maximumDate}
+          onDone={(date) => {
+            setSheetOpen(false);
+            onChange(date);
+          }}
+          onCancel={() => setSheetOpen(false)}
+          testID={testID}
+        />
       ) : null}
     </YStack>
   );

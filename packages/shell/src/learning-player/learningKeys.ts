@@ -52,6 +52,7 @@ const PLAIN: Readonly<Record<string, LearningKeyAction>> = {
   t: 'theater',
   i: 'pip',
   c: 'captions',
+  b: 'language',
   e: 'language',
   '<': 'slower',
   '>': 'faster',
@@ -96,6 +97,14 @@ export function keyBelongsToPlayer(target: EventTarget | null, key: string): boo
   return !(pressable && (key === ' ' || key === 'Enter'));
 }
 
+/** Outside the player these keys move the page, so they stay the page's. */
+const PAGE_KEYS = new Set(['ArrowUp', 'ArrowDown', 'Home', 'End']);
+
+/** True when a key pressed outside the player is not the player's: it scrolls the page, or something open over the page has it. */
+export function keyBelongsToPage(target: EventTarget | null, key: string): boolean {
+  return PAGE_KEYS.has(key) || (target instanceof HTMLElement && target.closest('.MuiModal-root,.MuiPopover-root') !== null);
+}
+
 /** One line of the shortcuts sheet: its words are `learning.player.shortcut.<id>`. */
 export interface LearningShortcut {
   id: string;
@@ -106,6 +115,7 @@ export const LEARNING_SHORTCUT_GROUPS: readonly { id: string; items: readonly Le
   {
     id: 'playback',
     items: [
+      { id: 'language', keys: ['B', 'E'] },
       { id: 'toggle', keys: ['Space', 'K'] },
       { id: 'speed', keys: ['<', '>'] },
       { id: 'frame', keys: [',', '.'] },
@@ -137,7 +147,6 @@ export const LEARNING_SHORTCUT_GROUPS: readonly { id: string; items: readonly Le
       { id: 'theater', keys: ['T'] },
       { id: 'pip', keys: ['I'] },
       { id: 'captions', keys: ['C'] },
-      { id: 'language', keys: ['E'] },
       { id: 'snapshot', keys: ['S'] },
       { id: 'stats', keys: ['V'] },
       { id: 'help', keys: ['?'] },

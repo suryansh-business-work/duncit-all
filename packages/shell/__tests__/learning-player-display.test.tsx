@@ -210,12 +210,15 @@ const MOSTLY_OUT = { isIntersecting: true, intersectionRatio: 0.1 };
 const GONE = { isIntersecting: false, intersectionRatio: 0 };
 
 describe('useLearningMiniPlayer', () => {
-  type State = { started: boolean; enabled: boolean; suspended: boolean };
+  type State = { videoId: string; playing: boolean; ended: boolean; enabled: boolean; suspended: boolean };
+  let videos = 0;
 
   const mount = (state: Partial<State> = {}, hasPlace = true) => {
     const place = document.createElement('div');
     const placeRef = { current: hasPlace ? place : null };
-    const initial: State = { started: true, enabled: true, suspended: false, ...state };
+    // Closing is remembered per video for the life of the page, so each test has its own.
+    videos += 1;
+    const initial: State = { videoId: `mini-${videos}`, playing: true, ended: false, enabled: true, suspended: false, ...state };
     const view = renderHook((props: State) => useLearningMiniPlayer(placeRef, props), { initialProps: initial });
     return { place, initial, ...view };
   };
@@ -245,13 +248,11 @@ describe('useLearningMiniPlayer', () => {
     expect(result.current.mini).toBe(false);
   });
 
-  it('floats only a player that was started, that the viewer allows, and that is not full screen or picture-in-picture', () => {
+  it('floats only a playing video that the viewer allows, and that is not full screen or picture-in-picture', () => {
     const { initial, result, rerender } = mount();
     report(GONE);
     expect(result.current.mini).toBe(true);
 
-    rerender({ ...initial, started: false });
-    expect(result.current.mini).toBe(false);
     rerender({ ...initial, enabled: false });
     expect(result.current.mini).toBe(false);
     rerender({ ...initial, suspended: true });
@@ -260,19 +261,42 @@ describe('useLearningMiniPlayer', () => {
     expect(result.current.mini).toBe(true);
   });
 
-  it('holds a closed mini player closed until the player is back in view, then floats it again the next time', () => {
-    const { result } = mount();
+  it('never floats a video paused on the page', () => {
+    const { result } = mount({ playing: false });
     report(GONE);
+    expect(result.current.mini).toBe(false);
+  });
+
+  it('keeps the small player when it is paused there, and drops it once the video ends', () => {
+    const { initial, result, rerender } = mount();
+    report(GONE);
+    rerender({ ...initial, playing: false });
     expect(result.current.mini).toBe(true);
 
-    act(() => result.current.dismiss());
+    rerender({ ...initial, playing: false, ended: true });
     expect(result.current.mini).toBe(false);
-    report(GONE);
-    expect(result.current.mini).toBe(false);
+  });
 
+  it('never brings a closed small player back for the same video, but does for another', () => {
+    const first = mount();
+    report(GONE);
+    expect(first.result.current.mini).toBe(true);
+
+    act(() => first.result.current.dismiss());
+    expect(first.result.current.mini).toBe(false);
     report(IN_VIEW);
     report(GONE);
-    expect(result.current.mini).toBe(true);
+    expect(first.result.current.mini).toBe(false);
+    first.unmount();
+
+    const again = mount({ videoId: first.initial.videoId });
+    report(GONE);
+    expect(again.result.current.mini).toBe(false);
+    again.unmount();
+
+    const other = mount();
+    report(GONE);
+    expect(other.result.current.mini).toBe(true);
   });
 
   it('ignores a report with no entry', () => {

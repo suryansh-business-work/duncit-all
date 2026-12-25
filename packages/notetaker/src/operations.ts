@@ -50,6 +50,7 @@ const DETAIL = gql`
     segments_total
     segments_done
     transcript_ready
+    has_recording
     notes {
       summary
       decisions
@@ -119,6 +120,12 @@ const SETTINGS_FIELDS = gql`
     max_minutes
     segment_seconds
     alone_minutes
+    no_show_minutes
+    admission_minutes
+    silence_minutes
+    silence_warning_minutes
+    silence_message
+    alert_email
     audio_retention_hours
     transcript_retention_days
     pause_cpu_percent
@@ -212,6 +219,8 @@ export const NOTETAKER_HEALTH = gql`
       worker_configured
       worker_reachable
       worker_error
+      login_state
+      login_checked_at
       worker_active
       worker_max
       worker_cpu_percent
@@ -330,6 +339,16 @@ export const CANCEL_NOTETAKER_DELIVERY = gql`
   }
 `;
 
+/** A signed link to play or download the recording; asking for it is written on the meeting. */
+export const OPEN_NOTETAKER_RECORDING = gql`
+  mutation OpenNotetakerRecording($id: ID!, $download: Boolean!) {
+    openNotetakerRecording(id: $id, download: $download) {
+      url
+      expires_at
+    }
+  }
+`;
+
 export const DELETE_NOTETAKER_MEETING = gql`
   mutation DeleteNotetakerMeeting($id: ID!) {
     deleteNotetakerMeeting(id: $id)
@@ -400,6 +419,7 @@ export type NotetakerMeetingDetail = NotetakerMeetingRow &
     | 'segments_total'
     | 'segments_done'
     | 'transcript_ready'
+    | 'has_recording'
     | 'events'
   >;
 

@@ -22,6 +22,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import type { AppStackParamList } from '@/navigation/types';
 import { LeadOverviewTab } from './LeadOverviewTab';
 import { leadPaneFor, leadTabLabel, leadTabsFor } from './leadTabs';
+import { useLeadTemplateValues } from './tabs/AskAiLeadValues';
 import { LeadContactActions } from './tabs/contacts/LeadContactActions';
 
 const SCOPE = 'crm-app/LeadDetailScreen';
@@ -77,12 +78,23 @@ function LeadDetail({ kind, id, opened }: Readonly<Props>) {
     });
   }, [lead, navigation, t, theme.onPrimary?.val, kind, id]);
 
+  const Pane = leadPaneFor(kind, tab);
+  const active = Pane ? tab : 'overview';
+  // The composers are filled from the lead on every tab, so a page opened on a
+  // tab other than Overview reads it too (Overview and Ask AI read their own).
+  const templateValues = useLeadTemplateValues({
+    kind,
+    id,
+    lead,
+    leadValues,
+    skip: active === 'overview' || active === 'ask-ai',
+    signal,
+  });
+
   if (!lead) {
     return <StateView loading={loading || !error} error={error ?? null} onRetry={refetch} />;
   }
   const props = { kind, id, lead, onChanged: reload };
-  const Pane = leadPaneFor(kind, tab);
-  const active = Pane ? tab : 'overview';
   // The header already carries the lead's name; this line says what kind it is.
   const kindLine = (
     <Text color="$muted" paddingHorizontal="$4" paddingTop="$3" testID="lead-kind">
@@ -124,7 +136,7 @@ function LeadDetail({ kind, id, opened }: Readonly<Props>) {
         <YStack padding="$4" gap="$3">
           <RefreshSignal.Provider value={signal}>
             {Pane ? (
-              <Pane {...props} />
+              <Pane {...props} leadValues={templateValues} />
             ) : (
               <LeadOverviewTab {...props} onOpenTab={setTab} onLeadValues={setLeadValues} />
             )}
@@ -137,7 +149,7 @@ function LeadDetail({ kind, id, opened }: Readonly<Props>) {
         id={id}
         name={lead.name}
         lead={lead}
-        leadValues={leadValues}
+        leadValues={templateValues}
         onAddNote={() => navigation.navigate('AddNote', { kind, id, name: lead.name })}
         onAddReminder={() => navigation.navigate('AddReminder', { kind, id, name: lead.name })}
       />

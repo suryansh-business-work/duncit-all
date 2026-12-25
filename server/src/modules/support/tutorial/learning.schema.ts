@@ -73,6 +73,8 @@ export const learningTypeDefs = /* GraphQL */ `
     language_versions: [TutorialLanguageVersion!]!
     "The signed-in person's progress on it; null before they have played it."
     my_progress: LearningMyProgress
+    "On a one-row-per-video list: the language of a video recorded in one language only; null otherwise."
+    only_language: TutorialLanguage
   }
 
   extend input TutorialInput {
@@ -82,6 +84,8 @@ export const learningTypeDefs = /* GraphQL */ `
     renditions: [TutorialRenditionInput!]
     "Bytes of video_url. Left out, an edit keeps the stored size; a new video_url without it resets it to 0."
     size_bytes: Float
+    "The recording of this video in the other language: both end up with one pair_key (the other's when it has one). It must be in another language, under the same portal and not paired with a third recording."
+    pair_with: ID
   }
 
   "One beat of the player while a video plays. Send one about every 5 seconds."
@@ -320,6 +324,31 @@ export const learningTypeDefs = /* GraphQL */ `
     totals: LearningStorageTotals!
   }
 
+  "One playlist of a portal, with the signed-in person's own progress."
+  type StaffLearningPlaylist {
+    "The playlist's name; null for the videos filed under none."
+    playlist: String
+    "The playlist as it is written in a URL; 'unfiled' for the videos with none."
+    slug: String!
+    "Videos (a video in two languages counts once)."
+    videos_total: Int!
+    videos_completed: Int!
+    "Videos played but not completed."
+    videos_started: Int!
+    total_seconds: Int!
+    "The recording of the first video in play order."
+    lead_id: ID!
+  }
+
+  "Where a video opens in the Learning console."
+  type StaffLearningLink {
+    portal: String!
+    playlist: String
+    slug: String!
+    "The recording in the preferred language when there is one, else the one asked for."
+    tutorial_id: ID!
+  }
+
   "One colleague in the comparison. Only figures of videos both of you may watch; never skip or speed flags."
   type LearningColleagueRow {
     user_id: ID!
@@ -359,12 +388,33 @@ export const learningTypeDefs = /* GraphQL */ `
   }
 
   extend type Query {
+    "A portal's playlists in play order, with the videos, seconds and the signed-in person's progress of each. Staff of that portal only."
+    staffLearningPlaylists(
+      "A staff portal key: crm, finance, support, marketing, onboarding, admin or partners."
+      portal: String!
+      "The preferred language; English when left out."
+      language: TutorialLanguage
+    ): [StaffLearningPlaylist!]!
+    "Where a video opens in the Learning console; null when it does not exist or the signed-in person may not watch it. Staff only."
+    staffLearningLink(
+      "Any recording of the video."
+      tutorial_id: ID!
+      "The preferred language; English when left out."
+      language: TutorialLanguage
+    ): StaffLearningLink
+    "One recording as the video library shows it, for editing from a list or watch page; null when there is none the signed-in person can see. Same seats as learningVideosTable."
+    learningVideo(tutorial_id: ID!): LearningVideoRow
     """
     The signed-in person's own learning: videos completed and in progress, hours
     watched, study streak, a minutes-per-day chart, progress per portal and
     playlist, what to continue and what they finished lately. Staff only.
     """
-    myLearningDashboard("How many days the chart covers: 7 to 90, 30 when left out." days: Int): LearningDashboard!
+    myLearningDashboard(
+      "How many days the chart covers: 7 to 90, 30 when left out."
+      days: Int
+      "The preferred language: each video's recording and each playlist's name are the ones in it, where there is one. English when left out."
+      language: TutorialLanguage
+    ): LearningDashboard!
     """
     Managers only (Super Admin, Learning manager). One person's learning over a
     period: did they study on which days, how long, did they skip ahead, play

@@ -2,6 +2,7 @@ import { Box, Chip, Typography } from '@mui/material';
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import PersonSearchOutlinedIcon from '@mui/icons-material/PersonSearchOutlined';
+import { ResultRowLead } from './ResultRowLead';
 import type { ResultOption } from './types';
 
 interface Props {
@@ -19,6 +20,8 @@ export function ResultRow({ option, domId, active, onOpen, onHover }: Readonly<P
   const title = isPage ? option.label : option.title;
   const detail = isPage ? option.section : option.subtitle;
   const elsewhere = isPage && option.portal !== null;
+  const thumbnailUrl = isPage ? undefined : option.thumbnailUrl;
+  const meta = isPage ? undefined : option.meta;
   return (
     <Box
       role="option"
@@ -48,9 +51,13 @@ export function ResultRow({ option, domId, active, onOpen, onHover }: Readonly<P
         '&:focus-visible': { outline: 2, outlineColor: 'primary.main' },
       }}
     >
-      <Box sx={{ color: 'text.secondary', pt: 0.25, display: 'flex' }} aria-hidden>
-        {isPage ? <DescriptionOutlinedIcon fontSize="small" /> : <PersonSearchOutlinedIcon fontSize="small" />}
-      </Box>
+      {thumbnailUrl === undefined ? (
+        <Box sx={{ color: 'text.secondary', pt: 0.25, display: 'flex' }} aria-hidden>
+          {isPage ? <DescriptionOutlinedIcon fontSize="small" /> : <PersonSearchOutlinedIcon fontSize="small" />}
+        </Box>
+      ) : (
+        <ResultRowLead thumbnailUrl={thumbnailUrl} />
+      )}
       <Box sx={{ minWidth: 0, flex: 1 }}>
         <Typography variant="body2" noWrap sx={{ fontWeight: 700 }}>
           {title}
@@ -61,6 +68,11 @@ export function ResultRow({ option, domId, active, onOpen, onHover }: Readonly<P
           </Typography>
         )}
       </Box>
+      {meta && (
+        <Typography variant="caption" sx={{ color: 'text.secondary', flexShrink: 0 }}>
+          {meta}
+        </Typography>
+      )}
       {elsewhere && <Chip size="small" variant="outlined" label={option.portalName} icon={<OpenInNewIcon />} />}
     </Box>
   );

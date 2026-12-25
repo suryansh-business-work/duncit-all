@@ -1,5 +1,6 @@
 import { appFormat } from '@utils/app-time';
 import { toObjectId } from './tutorial.mappers';
+import type { TutorialLanguage } from './tutorial.model';
 import { LABELS, requireStaffPortals } from './tutorialStaff.service';
 import { groupVideos, loadCatalog, type CatalogRow, type CatalogVideo } from './learningCatalog';
 import { currentStreak, longestStreak, shiftDay } from './learningStreak';
@@ -51,7 +52,13 @@ function itemOf(video: CatalogVideo, row: CatalogRow, progress: ProgressRow) {
  * The signed-in person's own learning. Videos are counted once whatever their
  * language: finishing the English or the Hindi recording finishes the video.
  */
-export async function myLearningDashboard(userId: string, roles: readonly string[], daysAsked?: number | null, now = new Date()) {
+export async function myLearningDashboard(
+  userId: string,
+  roles: readonly string[],
+  daysAsked?: number | null,
+  now = new Date(),
+  language?: TutorialLanguage | null
+) {
   const portals = requireStaffPortals(roles);
   const user_id = toObjectId(userId, 'user');
   const days = dashboardDays(daysAsked);
@@ -64,7 +71,7 @@ export async function myLearningDashboard(userId: string, roles: readonly string
   const own = progressByUser(progress).get(userId) ?? new Map<string, ProgressRow>();
   const figures: ProgressMap = new Map([...own].map(([id, row]) => [id, { completed: row.completed === true, watched_sec: row.watched_sec ?? 0 }]));
 
-  const videos = groupVideos(catalog);
+  const videos = groupVideos(catalog, language || undefined);
   const states = videos.map((video) => videoStatus(video, figures));
   const completed = states.filter((state) => state.completed).length;
   const study = studyDays(mine);

@@ -117,7 +117,15 @@ describe('LearningShell', () => {
   it('names the address parts in the reader words for the breadcrumbs', () => {
     mount();
 
+    // The console keys too, so `/p/crm` never reads "Crm" while the list of consoles loads.
     expect(JSON.parse(screen.getByTestId('crumbs').textContent ?? '{}')).toEqual({
+      crm: 'CRM',
+      finance: 'Finance',
+      support: 'Support',
+      marketing: 'Marketing',
+      onboarding: 'Onboarding',
+      admin: 'Admin',
+      partners: 'Partners',
       p: 'My training',
       list: 'Playlist',
       watch: 'Watch',

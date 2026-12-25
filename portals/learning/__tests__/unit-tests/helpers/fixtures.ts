@@ -99,6 +99,7 @@ export const cardRow = (id: string, over: Record<string, unknown> = {}) => ({
   playlist: null,
   portal: 'crm',
   pair_key: null,
+  only_language: null,
   view_count: 1200,
   like_count: 3,
   comment_count: 1,
@@ -121,6 +122,7 @@ export const watchRow = (id: string, over: Record<string, unknown> = {}) => ({
   playlist: 'Calling basics',
   portal: 'crm',
   pair_key: null,
+  only_language: null,
   size_bytes: 1024,
   view_count: 1200,
   like_count: 3,
@@ -148,3 +150,18 @@ export const progressOf = (over: Record<string, unknown> = {}) => ({
   last_watched_at: null,
   ...over,
 });
+
+/** One playlist's totals, as `staffLearningPlaylists` answers it. */
+export const playlistSummary = (playlist: string | null, over: Record<string, unknown> = {}) => ({
+  __typename: 'StaffLearningPlaylist',
+  playlist,
+  slug: playlist ? playlist.toLowerCase().replaceAll(' ', '-') : 'unfiled',
+  videos_total: 2,
+  videos_completed: 0,
+  videos_started: 0,
+  total_seconds: 250,
+  lead_id: 'a',
+  ...over,
+});
+
+export const playlistsAnswer = (...playlists: ReturnType<typeof playlistSummary>[]) => ({ staffLearningPlaylists: playlists });

@@ -101,10 +101,20 @@ describe('NotetakerMeetingScreen', () => {
     expect(screen.getByText(/^Admitted /)).toBeOnTheScreen();
     expect(screen.getByText('45m')).toBeOnTheScreen();
     expect(screen.getByText('3')).toBeOnTheScreen();
-    expect(screen.getByText('Hindi + English')).toBeOnTheScreen();
+    expect(screen.getByText('Auto detect (mixed)')).toBeOnTheScreen();
+    // No stored audio: nothing to play.
+    expect(screen.queryByTestId('meeting-recording')).toBeNull();
     expect(screen.getByText(/^Confirmed by Priya, /)).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('meeting-lead-link'));
     expect(mockNav.navigate).toHaveBeenCalledWith('LeadDetail', { kind: 'VENUE_LEAD', id: 'v1' });
+  });
+
+  it('offers the recording while its audio is stored', async () => {
+    meeting = { ...MEETING, has_recording: true };
+    serve();
+    renderWithTheme(<NotetakerMeetingScreen />);
+    expect(await screen.findByTestId('meeting-recording-play')).toBeOnTheScreen();
+    expect(screen.getByTestId('meeting-recording-download')).toBeOnTheScreen();
   });
 
   it('says what is missing on a meeting not yet joined, and why one failed', async () => {

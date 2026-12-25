@@ -24,7 +24,7 @@ interface Calling extends CallTarget {
  * (a provider and the number, or the CRM call line's screen), WhatsApp opens
  * the chat, and Email opens the composer with the contact's address.
  */
-export function LeadContactsTab({ kind, id, lead }: Readonly<LeadTabProps>) {
+export function LeadContactsTab({ kind, id, lead, leadValues }: Readonly<LeadTabProps>) {
   const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp<AppStackParamList>>();
   const contacts: readonly LeadContact[] = lead.contacts;
@@ -94,6 +94,7 @@ export function LeadContactsTab({ kind, id, lead }: Readonly<LeadTabProps>) {
         kind={kind}
         id={id}
         target={composing}
+        leadValues={leadValues}
         onClose={() => setComposing(null)}
         onResult={showResult}
       />

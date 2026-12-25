@@ -1,5 +1,5 @@
 import { createLogger } from '@duncit/logs';
-import { playerKeyAction, type PlayerKeyAction } from '@duncit/utils';
+import { firstGraphQLError, playerKeyAction, type PlayerKeyAction } from '@duncit/utils';
 import type { KeyboardEvent } from 'react';
 
 /** `configureLogs` stamps the console's key on every row, so one logger serves every console that plays Learnings. */
@@ -10,6 +10,17 @@ export const LEARNING_LOG_PAGE = 'LearningPage';
 
 /** A failure's message for the log: never the whole object, which may carry request details. */
 export const messageOf = (error: unknown) => (error instanceof Error ? error.message : String(error));
+
+/** Why the server refuses a download, by its code, in the viewer's words. */
+const DOWNLOAD_REFUSALS: Record<string, string> = {
+  DOWNLOADS_OFF: 'learning.player.download.off',
+  FILE_NOT_DOWNLOADABLE: 'learning.player.download.notDownloadable',
+  NOT_FOUND: 'learning.player.download.notPublished',
+};
+
+/** The translation key that says why a download failed; `fallback` when the server gave no reason. */
+export const downloadFailureKey = (error: unknown, fallback = 'learning.player.download.failed'): string =>
+  DOWNLOAD_REFUSALS[String(firstGraphQLError(error)?.extensions?.code)] ?? fallback;
 
 /** What the player does for each shortcut it supports; a key it leaves out does nothing. */
 export type LearningKeyActions = Partial<Record<PlayerKeyAction, () => void>>;

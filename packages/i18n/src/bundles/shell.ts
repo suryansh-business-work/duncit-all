@@ -779,6 +779,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       noMenuMatch: 'No menu items match.',
       account: 'Account',
       accountMenu: 'account menu',
+      more: 'More',
     },
 
     /** The signed-in account card on every portal welcome dashboard. */

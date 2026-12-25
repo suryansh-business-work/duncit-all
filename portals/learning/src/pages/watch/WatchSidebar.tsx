@@ -1,14 +1,12 @@
 import { Link as RouterLink } from 'react-router';
-import { Box, Link, List, ListItemButton, Paper, Stack, Typography } from '@mui/material';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import { useTranslation } from '@duncit/shell';
-import { CopyButton } from '@duncit/ui';
+import { Link, List, Paper, Stack, Typography } from '@mui/material';
+import { LearningShareButtons, useTranslation } from '@duncit/shell';
 import LabeledProgress from '../../components/LabeledProgress';
-import VideoCounts from '../../components/VideoCounts';
-import { formatClock } from '../../lib/format';
-import { absoluteUrl, cardPercent, isDone, percentOf, playlistPath, watchPath } from '../../lib/learning';
+import { absoluteUrl, isDone, percentOf, playlistLinkPath, playlistPath, watchPath } from '../../lib/learning';
 import { stickyMaxHeight, stickyTop, tabListMaxHeight } from '../../lib/layout';
 import type { StaffLearning } from '../../lib/queries';
+import { useScrollToCurrent } from './useScrollToCurrent';
+import WatchSidebarItem from './WatchSidebarItem';
 
 export interface WatchSidebarProps {
   /** The playlist's name; null for a video filed in none. */
@@ -29,6 +27,7 @@ export interface WatchSidebarProps {
  */
 export default function WatchSidebar({ name, portal, slug, rows, currentId, placement = 'column' }: Readonly<WatchSidebarProps>) {
   const { t } = useTranslation();
+  const list = useScrollToCurrent(currentId);
   const column = placement === 'column';
   const done = rows.filter(isDone).length;
   const heading = name ?? t('learning.portal.unfiled');
@@ -46,68 +45,31 @@ export default function WatchSidebar({ name, portal, slug, rows, currentId, plac
         flexDirection: 'column',
         maxHeight: column ? stickyMaxHeight : tabListMaxHeight,
         overflow: 'hidden',
+        // Theater gives the video the whole width, so this card sits under it: an ordinary block, not a sticky column.
+        '[data-theater="true"] &': { position: 'static', maxHeight: 'none' },
       }}
     >
       <Stack spacing={1} sx={{ p: 1.5, borderBottom: 1, borderColor: 'divider' }}>
-        <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', gap: 1 }}>
-          {path ? (
-            <Link component={RouterLink} to={path} variant="subtitle1" underline="hover" sx={{ fontWeight: 700 }}>
-              {heading}
-            </Link>
-          ) : (
-            <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
-              {heading}
-            </Typography>
-          )}
-          {path && (
-            <CopyButton
-              text={absoluteUrl(path)}
-              label={t('learning.playlist.copyLink', { vars: { playlist: heading } })}
-              doneMessage={t('learning.copy.done')}
-              failedMessage={t('learning.copy.failed')}
-            />
-          )}
-        </Stack>
+        {path ? (
+          <Link component={RouterLink} to={path} variant="subtitle1" underline="hover" sx={{ fontWeight: 700 }}>
+            {heading}
+          </Link>
+        ) : (
+          <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
+            {heading}
+          </Typography>
+        )}
+        {path && rows.length > 0 && <LearningShareButtons url={absoluteUrl(playlistLinkPath(rows[0].id))} title={heading} size="small" />}
         <LabeledProgress
           value={percentOf(done, rows.length)}
           label={t('learning.playlist.progressLabel', { vars: { playlist: heading, done, total: rows.length } })}
           text={t('learning.playlist.progress', { vars: { done, total: rows.length } })}
         />
       </Stack>
-      <List aria-label={heading} disablePadding sx={{ overflowY: 'auto', flex: 1, minHeight: 0 }} data-testid="watch-sidebar-list">
-        {rows.map((row, index) => {
-          const current = row.id === currentId;
-          return (
-            <ListItemButton
-              key={row.id}
-              component={RouterLink}
-              to={watchPath(row.id, { list: slug || null, portal })}
-              selected={current}
-              aria-current={current ? 'true' : undefined}
-              ref={current ? (node: HTMLElement | null) => node?.scrollIntoView?.({ block: 'nearest' }) : undefined}
-              sx={{ gap: 1.5, alignItems: 'flex-start' }}
-            >
-              <Typography variant="caption" sx={{ color: 'text.secondary', minWidth: (theme) => theme.spacing(2.5), pt: 0.25 }}>
-                {index + 1}
-              </Typography>
-              <Box component="img" src={row.thumbnail_url} alt="" loading="lazy" sx={{ width: (theme) => theme.spacing(12), aspectRatio: '16 / 9', objectFit: 'cover', borderRadius: 1, bgcolor: 'action.hover', flexShrink: 0 }} />
-              <Stack spacing={0.5} sx={{ flex: 1, minWidth: 0 }}>
-                <Typography variant="body2">{row.title}</Typography>
-                <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                  {current ? t('learning.watch.nowPlaying') : formatClock(row.duration_sec)}
-                </Typography>
-                <VideoCounts views={row.view_count} likes={row.like_count} comments={row.comment_count} />
-                <LabeledProgress
-                  value={cardPercent(row)}
-                  color={isDone(row) ? 'success' : 'primary'}
-                  label={t('learning.video.progressLabel', { vars: { title: row.title } })}
-                  text=""
-                />
-              </Stack>
-              {isDone(row) && <CheckCircleIcon fontSize="small" color="success" titleAccess={t('learning.video.completed')} data-testid={`sidebar-done-${row.id}`} />}
-            </ListItemButton>
-          );
-        })}
+      <List ref={list} aria-label={heading} disablePadding sx={{ position: 'relative', overflowY: 'auto', flex: 1, minHeight: 0 }} data-testid="watch-sidebar-list">
+        {rows.map((row, index) => (
+          <WatchSidebarItem key={row.id} row={row} position={index + 1} current={row.id === currentId} to={watchPath(row.id, { list: slug || null, portal })} />
+        ))}
       </List>
     </Paper>
   );

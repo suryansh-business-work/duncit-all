@@ -3,6 +3,7 @@ import { useTranslation } from '@duncit/shell';
 import { StatCard } from '@duncit/ui';
 import FlagChips from '../../components/FlagChips';
 import { formatCount, formatHours } from '../../lib/format';
+import { roleName } from '../../lib/learning';
 import type { LearningUserReport } from '../../lib/types';
 
 const TILES_SX = { display: 'grid', gap: 2, gridTemplateColumns: { xs: 'repeat(2, 1fr)', md: 'repeat(5, 1fr)' } } as const;
@@ -14,7 +15,7 @@ export default function UserReportSummary({ report }: Readonly<{ report: Learnin
     <Stack spacing={2}>
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flexWrap: 'wrap', rowGap: 1 }}>
         {report.roles.map((role) => (
-          <Chip key={role} size="small" variant="outlined" label={role} />
+          <Chip key={role} size="small" variant="outlined" label={roleName(role)} />
         ))}
         <Chip
           size="small"

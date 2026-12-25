@@ -29,6 +29,7 @@ export default function VideoUploadDialog({ open, onClose, defaults, video, onSa
             key={video?.id ?? 'new'}
             initialValues={video ? toVideoValues(video) : blankVideoValues(defaults)}
             errorMessage={error}
+            current={video}
             onSubmit={async (values, captions) => {
               if (await save(values, captions)) onClose();
             }}

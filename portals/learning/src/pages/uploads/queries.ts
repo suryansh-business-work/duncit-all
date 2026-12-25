@@ -43,6 +43,28 @@ export const LEARNING_VIDEOS_TABLE = gql(`
   }
 `);
 
+/** One recording as the table shows it: what Edit opens from a listing or the watch page. */
+export const LEARNING_VIDEO = gql(`
+  query LearningVideo($tutorial_id: ID!) {
+    learningVideo(tutorial_id: $tutorial_id) {
+      ${ROW_FIELDS}
+    }
+  }
+`);
+
+/** The recordings in the other language that a video can be paired with. */
+export const LEARNING_PAIR_OPTIONS = gql`
+  query LearningPairOptions($query: TableQueryInput, $portal: String) {
+    learningVideosTable(query: $query, portal: $portal) {
+      rows {
+        id
+        title
+        pair_key
+      }
+    }
+  }
+`;
+
 /** A console's videos in play order: the playlist names and the reorder dialog both read it. */
 export const LEARNING_PORTAL_VIDEOS = gql(`
   query LearningPortalVideos($query: TableQueryInput, $portal: String) {

@@ -9,6 +9,8 @@ export interface ColleagueCardProps {
   row: LearningColleagueRow;
   /** The last-active time in the admin-configured timezone and format. */
   formatWhen: (iso: string) => string;
+  /** Leave the rank out: nobody has finished anything yet. */
+  hideRank?: boolean;
 }
 
 /**
@@ -16,7 +18,7 @@ export interface ColleagueCardProps {
  * "52 of 138", hours and when they were last active. The row of the person
  * asking is highlighted and marked "You". A card on phones, a row from tablet up.
  */
-export default function ColleagueCard({ row, formatWhen }: Readonly<ColleagueCardProps>) {
+export default function ColleagueCard({ row, formatWhen, hideRank = false }: Readonly<ColleagueCardProps>) {
   const { t } = useTranslation();
   const done = formatCount(row.videos_completed);
   const total = formatCount(row.videos_total);
@@ -36,9 +38,11 @@ export default function ColleagueCard({ row, formatWhen }: Readonly<ColleagueCar
     >
       <Stack direction={{ xs: 'column', md: 'row' }} spacing={{ xs: 1.5, md: 2 }} sx={{ alignItems: { md: 'center' } }}>
         <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', flex: { md: '0 0 32%' }, minWidth: 0 }}>
-          <Typography variant="subtitle2" sx={{ minWidth: (theme) => theme.spacing(3), color: 'text.secondary' }} aria-label={t('learning.compare.rankLabel', { vars: { rank: row.rank } })}>
-            {`#${row.rank}`}
-          </Typography>
+          {!hideRank && (
+            <Typography variant="subtitle2" sx={{ minWidth: (theme) => theme.spacing(3), color: 'text.secondary' }} aria-label={t('learning.compare.rankLabel', { vars: { rank: row.rank } })}>
+              {`#${row.rank}`}
+            </Typography>
+          )}
           <Avatar aria-hidden="true" sx={{ width: (theme) => theme.spacing(4.5), height: (theme) => theme.spacing(4.5), fontSize: 'body2.fontSize' }}>
             {initialsOf(row.name)}
           </Avatar>

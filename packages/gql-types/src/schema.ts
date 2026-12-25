@@ -31144,7 +31144,13 @@ export type Mutation = {
   downloadIosSigningFile: IosSigningFile;
   /** A link that saves the original file. The download is logged. */
   downloadSimulatorRecording: SimulatorFileLink;
-  /** The link that saves the video. Refused while downloads are switched off; counted once a day per member. */
+  /**
+   * The link that saves the video; a published video's download is counted once a
+   * day per member. Whoever may write the video saves it at any time, a draft
+   * included. For anyone else it is refused with NOT_FOUND (not published, or not
+   * theirs to watch) or DOWNLOADS_OFF (Support has switched downloads off).
+   * FILE_NOT_DOWNLOADABLE: the stored link is not a file that can be saved.
+   */
   downloadTutorial: TutorialDownload;
   downloadWhisperModel: Scalars['Boolean']['output'];
   /** Have the AI draft the lead's next DM (opener or follow-up). */
@@ -31695,6 +31701,8 @@ export type Mutation = {
   notifyPolicyAcceptedUsers: Scalars['Int']['output'];
   /** Admin: offer the place to one matching partner. Nothing on the pod moves yet. */
   offerPodChange: PodChangeRequest;
+  /** A signed link that plays (or downloads) the whole recording as one file. Only whoever may read the meeting; every link is written on it. */
+  openNotetakerRecording: NotetakerRecordingLink;
   /** Open a shift on a register with its opening cash. A device needs the opening cashier's PIN. */
   openVenueShift: VenueShift;
   /** Register Duncit's webhook on every linked account, or set its events and secret again. */
@@ -38888,6 +38896,12 @@ export type MutationNotifyPolicyAcceptedUsersArgs = {
 
 export type MutationOfferPodChangeArgs = {
   input: OfferPodChangeInput;
+};
+
+
+export type MutationOpenNotetakerRecordingArgs = {
+  download: Scalars['Boolean']['input'];
+  id: Scalars['ID']['input'];
 };
 
 
@@ -46112,7 +46126,7 @@ export type NotetakerDeliveryTrigger =
 
 export type NotetakerEvent = {
   __typename?: 'NotetakerEvent';
-  /** SCHEDULED, CONSENT, JOIN, ADMITTED, LEFT, STOPPED, FAILED, RETRIED, NOTES_EDITED, REVIEWED, SAVED_TO_CRM, CANCELLED… */
+  /** SCHEDULED, CONSENT, JOIN, ADMITTED, LEFT, STOPPED, FAILED, ALERTED, SHARED, CALENDAR_UPDATED, RECORDING_PLAYED, RECORDING_DOWNLOADED, RETRIED, NOTES_EDITED, REVIEWED, SAVED_TO_CRM, CANCELLED… */
   action: Scalars['String']['output'];
   at: Scalars['String']['output'];
   /** The person's name, or 'system'. */
@@ -46134,6 +46148,9 @@ export type NotetakerHealth = {
   host_cpu_percent: Scalars['Float']['output'];
   host_disk_free_gb: Scalars['Float']['output'];
   host_memory_percent: Scalars['Float']['output'];
+  login_checked_at?: Maybe<Scalars['String']['output']>;
+  /** The bot's Google sign-in: SIGNED_IN, LOGIN_REQUIRED, VERIFICATION_REQUIRED or UNKNOWN. */
+  login_state: Scalars['String']['output'];
   meetings_today: Scalars['Int']['output'];
   pause_reason: Scalars['String']['output'];
   /** New joins wait while this is true. */
@@ -46168,7 +46185,7 @@ export type NotetakerMeeting = {
   __typename?: 'NotetakerMeeting';
   admitted_at?: Maybe<Scalars['String']['output']>;
   auto_join: Scalars['Boolean']['output'];
-  /** The name the bot joined under. */
+  /** The console's name for the bot, used in its consent message. Meet shows the signed-in Google account's own name. */
   bot_name: Scalars['String']['output'];
   calendar_event_id: Scalars['String']['output'];
   consent_confirmed_at?: Maybe<Scalars['String']['output']>;
@@ -46183,8 +46200,10 @@ export type NotetakerMeeting = {
   events: Array<NotetakerEvent>;
   /** Why it failed, in plain words. Empty unless FAILED. */
   failure_reason: Scalars['String']['output'];
+  /** Audio is still stored and can be played or downloaded (openNotetakerRecording). */
+  has_recording: Scalars['Boolean']['output'];
   id: Scalars['ID']['output'];
-  /** auto, mixed (Hindi + English), hi or en. */
+  /** mixed (auto detect, phrase by phrase), auto (one language for the whole recording) or a language code. */
   language: Scalars['String']['output'];
   link?: Maybe<NotetakerLink>;
   meeting_url: Scalars['String']['output'];
@@ -46258,6 +46277,13 @@ export type NotetakerQueueCount = {
   status: NotetakerStatus;
 };
 
+/** A link to a meeting's recording. It works for a few hours, then a new one is needed. */
+export type NotetakerRecordingLink = {
+  __typename?: 'NotetakerRecordingLink';
+  expires_at: Scalars['String']['output'];
+  url: Scalars['String']['output'];
+};
+
 export type NotetakerScheduleInput = {
   /** Join on its own at scheduled_at. Off = it waits for Join now. */
   auto_join?: InputMaybe<Scalars['Boolean']['input']>;
@@ -46279,9 +46305,13 @@ export type NotetakerScheduleInput = {
 
 export type NotetakerSettings = {
   __typename?: 'NotetakerSettings';
-  /** Alone this long (or the meeting ended) and the bot leaves. */
+  /** Not let in: the bot waits this long from the meeting time. */
+  admission_minutes: Scalars['Int']['output'];
+  /** Who is emailed when the bot's Google sign-in is gone; empty means every Super Admin. */
+  alert_email: Scalars['String']['output'];
+  /** People came and left: alone this long and the bot leaves. */
   alone_minutes: Scalars['Int']['output'];
-  /** Audio is deleted this many hours after it is transcribed (0 = at once). */
+  /** Audio is deleted this many hours after the meeting ended (0 = at once). */
   audio_retention_hours: Scalars['Int']['output'];
   /** The chat line the bot posts once admitted, so everyone knows it records. */
   consent_message: Scalars['String']['output'];
@@ -46291,9 +46321,16 @@ export type NotetakerSettings = {
   max_minutes: Scalars['Int']['output'];
   max_queue: Scalars['Int']['output'];
   min_free_disk_gb: Scalars['Int']['output'];
+  /** Nobody ever came: the bot waits this long from the meeting time. */
+  no_show_minutes: Scalars['Int']['output'];
   pause_cpu_percent: Scalars['Int']['output'];
   pause_memory_percent: Scalars['Int']['output'];
   segment_seconds: Scalars['Int']['output'];
+  silence_message: Scalars['String']['output'];
+  /** The bot leaves after this much silence; 0 turns the rule off. */
+  silence_minutes: Scalars['Int']['output'];
+  /** How long before leaving for silence the bot says so in the chat; 0 says nothing. */
+  silence_warning_minutes: Scalars['Int']['output'];
   sources: Array<NotetakerSourceSetting>;
   /** Transcripts and notes are deleted after this many days (0 = kept). */
   transcript_retention_days: Scalars['Int']['output'];
@@ -46301,6 +46338,8 @@ export type NotetakerSettings = {
 };
 
 export type NotetakerSettingsInput = {
+  admission_minutes?: InputMaybe<Scalars['Int']['input']>;
+  alert_email?: InputMaybe<Scalars['String']['input']>;
   alone_minutes: Scalars['Int']['input'];
   audio_retention_hours: Scalars['Int']['input'];
   consent_message: Scalars['String']['input'];
@@ -46310,9 +46349,14 @@ export type NotetakerSettingsInput = {
   max_minutes: Scalars['Int']['input'];
   max_queue: Scalars['Int']['input'];
   min_free_disk_gb: Scalars['Int']['input'];
+  /** The six below are optional: a client that does not send them leaves what is saved as it is. */
+  no_show_minutes?: InputMaybe<Scalars['Int']['input']>;
   pause_cpu_percent: Scalars['Int']['input'];
   pause_memory_percent: Scalars['Int']['input'];
   segment_seconds: Scalars['Int']['input'];
+  silence_message?: InputMaybe<Scalars['String']['input']>;
+  silence_minutes?: InputMaybe<Scalars['Int']['input']>;
+  silence_warning_minutes?: InputMaybe<Scalars['Int']['input']>;
   sources: Array<NotetakerSourceSettingInput>;
   transcript_retention_days: Scalars['Int']['input'];
 };
@@ -56564,6 +56608,8 @@ export type Query = {
    * continuously yesterday?" (from = to = yesterday) or "did she skip ahead?".
    */
   learningUserReport: LearningUserReport;
+  /** One recording as the video library shows it, for editing from a list or watch page; null when there is none the signed-in person can see. Same seats as learningVideosTable. */
+  learningVideo?: Maybe<LearningVideoRow>;
   /**
    * The video library: every recording, staff-only and member, draft and
    * published, with its portal, playlist, language, pair key, length, size, plays,
@@ -58166,6 +58212,10 @@ export type Query = {
   staffCalls: Array<StaffCall>;
   /** Your own chat setup, with defaults when you have never changed it. */
   staffChatState: StaffChatState;
+  /** Where a video opens in the Learning console; null when it does not exist or the signed-in person may not watch it. Staff only. */
+  staffLearningLink?: Maybe<StaffLearningLink>;
+  /** A portal's playlists in play order, with the videos, seconds and the signed-in person's progress of each. Staff of that portal only. */
+  staffLearningPlaylists: Array<StaffLearningPlaylist>;
   /** The staff portals the signed-in staff member may watch, each with its published staff-only tutorials counted. */
   staffLearningPortals: Array<StaffLearningPortal>;
   /**
@@ -62352,6 +62402,11 @@ export type QueryLearningUserReportArgs = {
 };
 
 
+export type QueryLearningVideoArgs = {
+  tutorial_id: Scalars['ID']['input'];
+};
+
+
 export type QueryLearningVideosTableArgs = {
   portal?: InputMaybe<Scalars['String']['input']>;
   query?: InputMaybe<TableQueryInput>;
@@ -62986,6 +63041,7 @@ export type QueryMyHrCalendarArgs = {
 
 export type QueryMyLearningDashboardArgs = {
   days?: InputMaybe<Scalars['Int']['input']>;
+  language?: InputMaybe<TutorialLanguage>;
 };
 
 
@@ -65167,10 +65223,23 @@ export type QueryStaffCallsArgs = {
 };
 
 
+export type QueryStaffLearningLinkArgs = {
+  language?: InputMaybe<TutorialLanguage>;
+  tutorial_id: Scalars['ID']['input'];
+};
+
+
+export type QueryStaffLearningPlaylistsArgs = {
+  language?: InputMaybe<TutorialLanguage>;
+  portal: Scalars['String']['input'];
+};
+
+
 export type QueryStaffLearningsArgs = {
   language?: InputMaybe<TutorialLanguage>;
   page?: InputMaybe<Scalars['Int']['input']>;
   page_size?: InputMaybe<Scalars['Int']['input']>;
+  playlist_slug?: InputMaybe<Scalars['String']['input']>;
   portal?: InputMaybe<Scalars['String']['input']>;
   search?: InputMaybe<Scalars['String']['input']>;
   unique?: InputMaybe<Scalars['Boolean']['input']>;
@@ -76199,6 +76268,33 @@ export type StaffIceServer = {
   username: Scalars['String']['output'];
 };
 
+/** Where a video opens in the Learning console. */
+export type StaffLearningLink = {
+  __typename?: 'StaffLearningLink';
+  playlist?: Maybe<Scalars['String']['output']>;
+  portal: Scalars['String']['output'];
+  slug: Scalars['String']['output'];
+  /** The recording in the preferred language when there is one, else the one asked for. */
+  tutorial_id: Scalars['ID']['output'];
+};
+
+/** One playlist of a portal, with the signed-in person's own progress. */
+export type StaffLearningPlaylist = {
+  __typename?: 'StaffLearningPlaylist';
+  /** The recording of the first video in play order. */
+  lead_id: Scalars['ID']['output'];
+  /** The playlist's name; null for the videos filed under none. */
+  playlist?: Maybe<Scalars['String']['output']>;
+  /** The playlist as it is written in a URL; 'unfiled' for the videos with none. */
+  slug: Scalars['String']['output'];
+  total_seconds: Scalars['Int']['output'];
+  videos_completed: Scalars['Int']['output'];
+  /** Videos played but not completed. */
+  videos_started: Scalars['Int']['output'];
+  /** Videos (a video in two languages counts once). */
+  videos_total: Scalars['Int']['output'];
+};
+
 /** A staff portal the signed-in person may watch the staff-only Learnings of. */
 export type StaffLearningPortal = {
   __typename?: 'StaffLearningPortal';
@@ -82646,6 +82742,8 @@ export type Tutorial = {
   my_progress?: Maybe<LearningMyProgress>;
   /** Members whose answer to 'was this helpful?' is no. */
   not_helpful_count: Scalars['Int']['output'];
+  /** On a one-row-per-video list: the language of a video recorded in one language only; null otherwise. */
+  only_language?: Maybe<TutorialLanguage>;
   /** Links the English and Hindi recordings of one video, e.g. CRM-001. Null on older rows. */
   pair_key?: Maybe<Scalars['String']['output']>;
   /** Members who started it, counted once a day each. */
@@ -82800,6 +82898,8 @@ export type TutorialInput = {
   language: TutorialLanguage;
   /** Links the English and Hindi recordings of one video, e.g. CRM-001 (stored upper-case). Left out, an edit keeps the stored one; '' removes it. */
   pair_key?: InputMaybe<Scalars['String']['input']>;
+  /** The recording of this video in the other language: both end up with one pair_key (the other's when it has one). It must be in another language, under the same portal and not paired with a third recording. */
+  pair_with?: InputMaybe<Scalars['ID']['input']>;
   /** Up to 120 characters; left out, an edit keeps the stored one, '' removes it. */
   playlist?: InputMaybe<Scalars['String']['input']>;
   /** Required with STAFF; optional for PUBLIC, whose video is then also listed in the Learning console under that portal: crm, finance, support, marketing, onboarding, admin or partners. Left out, an edit keeps the stored one; '' removes it. */

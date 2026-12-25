@@ -9,7 +9,10 @@ import {
   isDone,
   isLearningManager,
   matchesSlug,
+  isStarted,
   percentOf,
+  playlistLinkPath,
+  roleName,
   playlistPath,
   playlistSlug,
   portalName,
@@ -99,6 +102,32 @@ describe('playlistSlug and matchesSlug', () => {
   });
 });
 
+describe('started, short links, old slugs and role names', () => {
+  it('calls a video started once opened or partly covered, until the server says it is done', () => {
+    const progress = (watched_pct: number, completed = false) => ({ position_sec: 1, watched_pct, completed, watch_seconds: 1 });
+    expect(isStarted(card('a'))).toBe(false);
+    expect(isStarted(card('a', { watched_by_me: true }))).toBe(true);
+    expect(isStarted(card('a', { my_progress: progress(10) }))).toBe(true);
+    expect(isStarted(card('a', { my_progress: progress(0) }))).toBe(false);
+    expect(isStarted(card('a', { watched_by_me: true, my_progress: progress(100, true) }))).toBe(false);
+  });
+
+  it("builds a playlist's short permanent address from one of its videos", () => {
+    expect(playlistLinkPath('a b')).toBe('/l/a%20b');
+  });
+
+  it('keeps Hindi matras in a slug, and still matches the links shared without them', () => {
+    expect(playlistSlug('कॉल करना')).toBe('कॉल-करना');
+    expect(matchesSlug('कॉल करना', 'कॉल-करना')).toBe(true);
+    expect(matchesSlug('कॉल करना', 'क-ल-करन')).toBe(true);
+  });
+
+  it('words a role key, keeping its short words in capitals', () => {
+    expect(roleName('CRM_MANAGER')).toBe('CRM Manager');
+    expect(roleName('SUPER_ADMIN')).toBe('Super Admin');
+  });
+});
+
 describe('portalName', () => {
   it("uses the server's label when it sends one", () => {
     expect(portalName(fallbackT, { portal: 'crm', label: 'CRM & Calling' })).toBe('CRM & Calling');
@@ -111,14 +140,14 @@ describe('portalName', () => {
 });
 
 describe('isDone and cardPercent', () => {
-  it('is done when the server counted it complete or it was marked watched', () => {
+  it('is done only when the server counted it complete, never because it was opened', () => {
     expect(isDone(card('a'))).toBe(false);
-    expect(isDone(card('a', { watched_by_me: true }))).toBe(true);
+    expect(isDone(card('a', { watched_by_me: true }))).toBe(false);
     expect(isDone(card('a', { my_progress: { position_sec: 1, watched_pct: 10, completed: true, watch_seconds: 5 } }))).toBe(true);
   });
 
   it('is 100 once done, else the watched share kept within 0 and 100', () => {
-    expect(cardPercent(card('a', { watched_by_me: true }))).toBe(100);
+    expect(cardPercent(card('a', { watched_by_me: true }))).toBe(0);
     expect(cardPercent(card('a'))).toBe(0);
     const progress = (watched_pct: number) => card('a', { my_progress: { position_sec: 1, watched_pct, completed: false, watch_seconds: 1 } });
     expect(cardPercent(progress(42))).toBe(42);
@@ -131,7 +160,7 @@ describe('isDone and cardPercent', () => {
 describe('groupByPlaylist', () => {
   it('groups videos by playlist in first-seen order, counts done and length, and puts the unfiled ones last', () => {
     const sections = groupByPlaylist([
-      card('a', { playlist: 'Basics', duration_sec: 100, watched_by_me: true }),
+      card('a', { playlist: 'Basics', duration_sec: 100, my_progress: { position_sec: 100, watched_pct: 100, completed: true, watch_seconds: 100 } }),
       card('b'),
       card('c', { playlist: 'Follow ups', duration_sec: 30 }),
       card('d', { playlist: ' Basics ', duration_sec: 20 }),

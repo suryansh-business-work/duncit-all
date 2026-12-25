@@ -15,10 +15,12 @@ interface Props {
   onHover: (index: number) => void;
   records: { result: GlobalSearchData | null; pending: boolean; error: Error | null; retry: () => void; tooShort: boolean };
   ai: { asked: string; result: GlobalSearchAiData | null; pending: boolean; error: Error | null; retry: () => void };
+  /** The console's own section: still working, or failed. */
+  extra: { pending: boolean; error: string | null; retry: () => void };
 }
 
 /** Everything under the box: the list, and whatever the list cannot say (working, nothing, failed, partial). */
-export function SearchBody({ mode, text, sections, listId, activeIndex, onOpen, onHover, records, ai }: Readonly<Props>) {
+export function SearchBody({ mode, text, sections, listId, activeIndex, onOpen, onHover, records, ai, extra }: Readonly<Props>) {
   const { t } = useTranslation();
   const list = <ResultList sections={sections} listId={listId} activeIndex={activeIndex} onOpen={onOpen} onHover={onHover} />;
 
@@ -38,11 +40,12 @@ export function SearchBody({ mode, text, sections, listId, activeIndex, onOpen, 
   const typed = text.trim().length > 0;
   let status = null;
   if (records.error) status = <ErrorLine message={t('shell.globalSearch.error')} onRetry={records.retry} />;
-  else if (records.pending) status = <StatusLine busy>{t('shell.globalSearch.searching')}</StatusLine>;
+  else if (records.pending || (extra.pending && sections.length === 0)) status = <StatusLine busy>{t('shell.globalSearch.searching')}</StatusLine>;
   else if (records.tooShort) status = <StatusLine>{t('shell.globalSearch.tooShort')}</StatusLine>;
   else if (typed && sections.length === 0) status = <StatusLine>{t('shell.globalSearch.noResults', { vars: { text: text.trim() } })}</StatusLine>;
   return (
     <>
+      {extra.error && <ErrorLine message={extra.error} onRetry={extra.retry} />}
       {list}
       {status}
       {records.result && <CoverageNote coverage={records.result} />}

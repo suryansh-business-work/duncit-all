@@ -30,7 +30,27 @@ describe('the storage totals', () => {
     renderScreen(<StorageTotals />, { StaffLearningPortals: withTotals([{ portal: 'crm', label: null, count: 2, total_seconds: null, total_bytes: null }]) });
     const region = await screen.findByRole('region', { name: 'Storage' });
     expect(within(region).getByTestId('storage-videos')).toHaveTextContent('2');
-    expect(within(region).getByTestId('storage-size')).toHaveTextContent('0');
+    expect(within(region).getByTestId('storage-size')).toHaveTextContent('Size not known');
+    expect(screen.getByText('One per video (English and Hindi together), published and filed under a console. The table lists every recording, drafts included.')).toBeInTheDocument();
+  });
+
+  it('stacks into compact figures without icons on a phone', async () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query.includes('max-width'),
+      media: query,
+      onchange: null,
+      addListener: () => undefined,
+      removeListener: () => undefined,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+      dispatchEvent: () => false,
+    }));
+    renderScreen(<StorageTotals />, { StaffLearningPortals: portalsAnswer([]) });
+
+    const region = await screen.findByRole('region', { name: 'Storage' });
+
+    expect(region.querySelectorAll('svg')).toHaveLength(0);
+    expect(within(region).getByTestId('storage-videos').querySelector('h6')).not.toBeNull();
   });
 
   it('shows no figures while it loads', () => {

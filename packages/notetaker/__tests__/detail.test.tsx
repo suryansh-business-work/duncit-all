@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { formatDateTime } from '@duncit/app-settings';
 import { NotetakerMeetingPage } from '../src';
 import NotetakerMeetingDetail from '../src/detail/NotetakerMeetingDetail';
@@ -11,6 +11,7 @@ import {
   NOTETAKER_EXPORT,
   NOTETAKER_MEETING,
   NOTETAKER_TRANSCRIPT,
+  OPEN_NOTETAKER_RECORDING,
   REGENERATE_NOTETAKER_NOTES,
   RETRY_NOTETAKER_MEETING,
   REVIEW_NOTETAKER_NOTES,
@@ -134,6 +135,44 @@ describe('NotetakerMeetingDetail', () => {
   it('reads no meeting when the address names none', () => {
     renderWithProviders(<NotetakerMeetingPage basePath="/x" />, { route: '/x' });
     expect(asked.get(NOTETAKER_MEETING)?.variables).toEqual({ id: '' });
+  });
+});
+
+describe('the recording', () => {
+  const link = (url: string) => mutationOf(OPEN_NOTETAKER_RECORDING).mockResolvedValueOnce({ data: { openNotetakerRecording: { url } } });
+  const assign = vi.fn();
+  const realLocation = window.location;
+  beforeEach(() => {
+    assign.mockReset();
+    Object.defineProperty(window, 'location', { configurable: true, value: { ...realLocation, assign } });
+  });
+  afterEach(() => Object.defineProperty(window, 'location', { configurable: true, value: realLocation }));
+
+  it('is offered only while there is audio', () => {
+    showMeeting();
+    expect(screen.queryByTestId('notetaker-recording')).not.toBeInTheDocument();
+  });
+
+  it('plays the signed link it asked for', async () => {
+    showMeeting({ has_recording: true });
+    link('https://server.duncit.com/upload/notetaker-recording/m1?token=t');
+    expect(document.querySelector('audio')).toBeNull();
+    await userEvent.click(button('notetaker.recording.play'));
+    expect(mutationOf(OPEN_NOTETAKER_RECORDING)).toHaveBeenCalledWith({ variables: { id: 'm1', download: false } });
+    expect(await screen.findByLabelText(en('notetaker.recording.title'), { selector: 'audio' })).toHaveAttribute('src', 'https://server.duncit.com/upload/notetaker-recording/m1?token=t');
+    expect(assign).not.toHaveBeenCalled();
+  });
+
+  it('downloads it, and says why when the link is refused', async () => {
+    showMeeting({ has_recording: true });
+    link('https://server.duncit.com/upload/notetaker-recording/m1?token=d&download=1');
+    await userEvent.click(button('notetaker.recording.download'));
+    expect(mutationOf(OPEN_NOTETAKER_RECORDING)).toHaveBeenCalledWith({ variables: { id: 'm1', download: true } });
+    await waitFor(() => expect(assign).toHaveBeenCalledWith('https://server.duncit.com/upload/notetaker-recording/m1?token=d&download=1'));
+    mutationOf(OPEN_NOTETAKER_RECORDING).mockRejectedValueOnce(new Error('There is no recording to play.'));
+    await userEvent.click(button('notetaker.recording.download'));
+    expect(await screen.findByText('There is no recording to play.')).toBeInTheDocument();
+    expect(assign).toHaveBeenCalledTimes(1);
   });
 });
 

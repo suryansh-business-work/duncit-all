@@ -61,7 +61,7 @@ const timeout = (ms: number) =>
  * outcomes are rows, "not allowed for you" (skipped) and a fault (failed, logged
  * and counted so the search box can say some sources did not answer).
  */
-export async function runProvider(caller: UserCaller, provider: SearchProvider, term: string, perGroup: number): Promise<ProviderOutcome> {
+async function readProvider(caller: UserCaller, provider: SearchProvider, term: string, perGroup: number): Promise<ProviderOutcome> {
   try {
     const result = await Promise.race([
       executeAsUser(
@@ -88,4 +88,12 @@ export async function runProvider(caller: UserCaller, provider: SearchProvider, 
     logs.server.error('globalSearch', 'providerThrew', { provider: provider.key, error });
     return { kind: 'failed', provider, reason: 'EXCEPTION' };
   }
+}
+
+/** readProvider, and how long it took (never what was typed), so a slow source can be found. */
+export async function runProvider(caller: UserCaller, provider: SearchProvider, term: string, perGroup: number): Promise<ProviderOutcome> {
+  const started = Date.now();
+  const outcome = await readProvider(caller, provider, term, perGroup);
+  logs.server.info('globalSearch', 'providerTime', { provider: provider.key, ms: Date.now() - started, outcome: outcome.kind });
+  return outcome;
 }

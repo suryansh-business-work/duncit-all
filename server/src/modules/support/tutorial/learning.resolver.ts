@@ -3,7 +3,6 @@ import { requireAuth, requireRole } from '@middleware/rbac';
 import type { TableQueryInput } from '@utils/table-query';
 import { gateResolvers } from '@modules/platform/settings/featureFlag.gate';
 import { SUPPORT_FLAG } from '@modules/platform/settings/featureFlagKeys';
-import type { TutorialStatus } from './tutorial.model';
 import { TUTORIAL_STAFF_RW } from './tutorial.access';
 import { LEARNING_MANAGERS } from './learning.constants';
 import { languageVersions, myProgress, type TutorialParent } from './learningFields';
@@ -12,7 +11,9 @@ import { myLearningDashboard } from './learningDashboard.service';
 import { learningUserReport, type UserReportArgs } from './learningReport.service';
 import { learningTeamOverview, type TeamArgs } from './learningTeam.service';
 import { learningColleagues, type ColleaguesArgs } from './learningColleagues.service';
-import { learningVideosTable, reorderLearningPlaylist, setLearningVideosStatus } from './learningManage.service';
+import { learningVideo, learningVideosTable, reorderLearningPlaylist, setLearningVideosStatus } from './learningManage.service';
+import { tutorialStaffService } from './tutorialStaff.service';
+import type { TutorialLanguage, TutorialStatus } from './tutorial.model';
 
 /**
  * The Learning platform's operations. Who may do what, always decided here on
@@ -34,9 +35,17 @@ const resolvers = {
     my_progress: (parent: TutorialParent, _a: unknown, ctx: GraphQLContext) => myProgress(ctx, parent),
   },
   Query: {
-    myLearningDashboard: (_p: unknown, args: { days?: number | null }, ctx: GraphQLContext) => {
+    staffLearningPlaylists: (_p: unknown, args: { portal: string; language?: TutorialLanguage | null }, ctx: GraphQLContext) => {
       const me = viewer(ctx);
-      return myLearningDashboard(me.id, me.roles, args.days);
+      return tutorialStaffService.playlists(me.id, me.roles, args.portal, args.language);
+    },
+    staffLearningLink: (_p: unknown, args: { tutorial_id: string; language?: TutorialLanguage | null }, ctx: GraphQLContext) =>
+      tutorialStaffService.link(viewer(ctx).roles, args.tutorial_id, args.language),
+    learningVideo: (_p: unknown, args: { tutorial_id: string }, ctx: GraphQLContext) =>
+      learningVideo(requireRole(ctx, TUTORIAL_STAFF_RW), args.tutorial_id),
+    myLearningDashboard: (_p: unknown, args: { days?: number | null; language?: TutorialLanguage | null }, ctx: GraphQLContext) => {
+      const me = viewer(ctx);
+      return myLearningDashboard(me.id, me.roles, args.days, undefined, args.language);
     },
     learningUserReport: (_p: unknown, args: UserReportArgs, ctx: GraphQLContext) => {
       requireRole(ctx, LEARNING_MANAGERS);

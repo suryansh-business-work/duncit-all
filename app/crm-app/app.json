@@ -2,7 +2,7 @@
   "expo": {
     "name": "Duncit CRM",
     "slug": "duncit-crm",
-    "version": "1.2.70",
+    "version": "1.2.71",
     "orientation": "portrait",
     "scheme": "duncitcrm",
     "userInterfaceStyle": "automatic",

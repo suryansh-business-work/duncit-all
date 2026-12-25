@@ -1,16 +1,16 @@
 import { useMemo, useState } from 'react';
-import { InputAdornment, Stack, TextField } from '@mui/material';
-import SearchIcon from '@mui/icons-material/Search';
+import { Alert, Button, Stack } from '@mui/material';
 import { useTranslation } from '@duncit/shell';
-import { useDebouncedValue } from '@duncit/ui';
+import CardGridSkeleton from '../../components/CardGridSkeleton';
 import LabeledProgress from '../../components/LabeledProgress';
-import LanguageToggle from '../../components/LanguageToggle';
 import { formatHours, secondsToHours } from '../../lib/format';
-import { groupByPlaylist, isDone, percentOf, SEARCH_DEBOUNCE_MS } from '../../lib/learning';
+import { percentOf } from '../../lib/learning';
+import { useIsLearningManager } from '../../lib/useIsLearningManager';
 import { useLearningLanguage } from '../../lib/useLearningLanguage';
-import CardsState from './CardsState';
-import PlaylistSection from './PlaylistSection';
-import { useLearningCards } from './useLearningCards';
+import PlaylistAccordion, { playlistSectionId } from './PlaylistAccordion';
+import PortalSearchResults from './PortalSearchResults';
+import PortalToolbar from './PortalToolbar';
+import { usePlaylists } from './usePlaylists';
 
 export interface PortalVideosProps {
   portal: string;
@@ -20,43 +20,86 @@ export interface PortalVideosProps {
   totalSeconds: number;
 }
 
-/** The Videos tab of a console: a search, the EN | HI choice, its overall bar and a section per playlist. */
+/** The Videos tab of a console: the toolbar, its overall bar and a section per playlist (or the search results). */
 export default function PortalVideos({ portal, name, totalSeconds }: Readonly<PortalVideosProps>) {
   const { t } = useTranslation();
-  const [text, setText] = useState('');
-  const search = useDebouncedValue(text.trim(), SEARCH_DEBOUNCE_MS);
   const [language, setLanguage] = useLearningLanguage();
-  const pages = useLearningCards(portal, search, language);
-  const sections = useMemo(() => groupByPlaylist(pages.rows), [pages.rows]);
-  const done = pages.rows.filter(isDone).length;
+  const [text, setText] = useState('');
+  const [incompleteOnly, setIncompleteOnly] = useState(false);
+  const [opened, setOpened] = useState<Readonly<Record<string, boolean>>>({});
+  const manager = useIsLearningManager();
+  const list = usePlaylists(portal, language);
+  const { playlists } = list;
+  const done = playlists.reduce((sum, entry) => sum + entry.videos_completed, 0);
+  const total = playlists.reduce((sum, entry) => sum + entry.videos_total, 0);
+  const visible = useMemo(() => (incompleteOnly ? playlists.filter((entry) => entry.videos_completed < entry.videos_total) : playlists), [incompleteOnly, playlists]);
+  // Open to start with: the first playlist still to be finished.
+  const first = (visible.find((entry) => entry.videos_completed < entry.videos_total) ?? visible[0])?.slug;
+  const isOpen = (slug: string) => opened[slug] ?? slug === first;
+
+  const jump = (slug: string) => {
+    setOpened((current) => ({ ...current, [slug]: true }));
+    document.getElementById(playlistSectionId(slug))?.scrollIntoView?.({ block: 'start' });
+  };
+
+  const body = () => {
+    if (list.loading) return <CardGridSkeleton label={t('learning.portal.loading')} />;
+    if (list.forbidden) return <Alert severity="info">{t('learning.portal.noAccess')}</Alert>;
+    if (list.error) {
+      return (
+        <Alert
+          severity="error"
+          action={
+            <Button color="inherit" size="small" onClick={list.retry}>
+              {t('mweb.tutorials.retry')}
+            </Button>
+          }
+        >
+          {t('mweb.tutorials.loadFailed')}
+        </Alert>
+      );
+    }
+    if (text.trim() !== '') return <PortalSearchResults portal={portal} language={language} text={text} playlists={playlists} editable={manager} />;
+    if (playlists.length === 0) return <Alert severity="info">{t('learning.portal.empty')}</Alert>;
+    if (visible.length === 0) return <Alert severity="success">{t('learning.portal.noIncomplete')}</Alert>;
+    return (
+      <Stack spacing={2}>
+        {visible.map((entry) => (
+          <PlaylistAccordion
+            key={entry.slug}
+            portal={portal}
+            language={language}
+            entry={entry}
+            open={isOpen(entry.slug)}
+            onToggle={() => setOpened((current) => ({ ...current, [entry.slug]: !isOpen(entry.slug) }))}
+            incompleteOnly={incompleteOnly}
+            editable={manager}
+          />
+        ))}
+      </Stack>
+    );
+  };
 
   return (
     <Stack spacing={2}>
-      <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', flexWrap: 'wrap', rowGap: 1 }}>
-        <LanguageToggle value={language} onChange={setLanguage} />
-        <TextField
-          type="search"
-          size="small"
-          label={t('learning.portal.searchLabel')}
-          value={text}
-          onChange={(event) => setText(event.target.value)}
-          slotProps={{ input: { startAdornment: <InputAdornment position="start"><SearchIcon fontSize="small" /></InputAdornment> } }}
-        />
-      </Stack>
-      {pages.rows.length > 0 && search === '' && (
+      <PortalToolbar
+        language={language}
+        onLanguage={setLanguage}
+        text={text}
+        onText={setText}
+        playlists={visible}
+        onJump={jump}
+        incompleteOnly={incompleteOnly}
+        onIncompleteOnly={setIncompleteOnly}
+      />
+      {total > 0 && text.trim() === '' && (
         <LabeledProgress
-          value={percentOf(done, pages.rows.length)}
-          label={t('learning.portal.progressLabel', { vars: { portal: name, done, total: pages.rows.length } })}
-          text={t('learning.portal.progressText', { vars: { done, total: pages.rows.length, hours: formatHours(secondsToHours(totalSeconds)) } })}
+          value={percentOf(done, total)}
+          label={t('learning.portal.progressLabel', { vars: { portal: name, done, total } })}
+          text={t('learning.portal.progressText', { vars: { done, total, hours: formatHours(secondsToHours(totalSeconds)) } })}
         />
       )}
-      <CardsState pages={pages} empty={search ? t('learning.portal.emptySearch', { vars: { search } }) : t('learning.portal.empty')}>
-        <Stack spacing={2}>
-          {sections.map((section) => (
-            <PlaylistSection key={section.slug || 'unfiled'} portal={portal} section={section} openable />
-          ))}
-        </Stack>
-      </CardsState>
+      {body()}
     </Stack>
   );
 }

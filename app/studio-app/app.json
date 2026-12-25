@@ -2,7 +2,7 @@
   "expo": {
     "name": "Venue Studio",
     "slug": "duncit-venue-studio",
-    "version": "1.2.70",
+    "version": "1.2.71",
     "orientation": "portrait",
     "scheme": "duncitvenue",
     "userInterfaceStyle": "automatic",

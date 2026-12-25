@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router';
 import { useApolloClient } from '@apollo/client/react';
-import { Alert, Stack } from '@mui/material';
+import { Alert, Stack, useMediaQuery, useTheme } from '@mui/material';
 import { useDateFormat } from '@duncit/app-settings';
 import { useTranslation } from '@duncit/shell';
 import { DuncitTable, useApolloTableFetch } from '@duncit/table';
@@ -10,6 +10,7 @@ import ManagerOnly from '../../components/ManagerOnly';
 import { userReportPath } from '../../lib/learning';
 import { LEARNING_TEAM_OVERVIEW } from '../../lib/queries';
 import type { LearningTeamRow } from '../../lib/types';
+import TeamCards from './TeamCards';
 import { teamColumns } from './teamColumns';
 import TeamFilters from './TeamFilters';
 import { useTeamFilters } from './useTeamFilters';
@@ -19,10 +20,13 @@ export default function TeamPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const client = useApolloClient();
-  const { formatDateTime } = useDateFormat({ timeZoneAware: true });
+  const { formatDate } = useDateFormat({ timeZoneAware: true });
+  // Below `md` a nine-column table cannot be read, so the team is a list of cards.
+  const theme = useTheme();
+  const compact = useMediaQuery(theme.breakpoints.down('md'));
   const filters = useTeamFilters();
   const { portal, from, to, problem } = filters;
-  const columns = useMemo(() => teamColumns(t, formatDateTime), [t, formatDateTime]);
+  const columns = useMemo(() => teamColumns(t, formatDate, true), [t, formatDate]);
   const fetchRows = useApolloTableFetch<LearningTeamRow>(
     client,
     LEARNING_TEAM_OVERVIEW,
@@ -31,25 +35,31 @@ export default function TeamPage() {
     [portal, from, to],
   );
 
+  const open = (userId: string) => navigate(`${userReportPath(userId)}?${filters.query}`);
+  const list = () => {
+    if (problem) return <Alert severity="warning">{t('learning.team.rangeFix')}</Alert>;
+    if (compact) return <TeamCards key={filters.query} portal={portal} from={from} to={to} formatWhen={formatDate} onOpen={open} />;
+    return (
+      <DuncitTable
+        tableId="learning-team"
+        columns={columns}
+        fetchRows={fetchRows}
+        getRowId={(row) => row.user_id}
+        onRowClick={(row) => open(row.user_id)}
+        searchPlaceholder={t('learning.team.search')}
+        emptyText={t('learning.team.empty')}
+        ariaLabel={t('learning.team.title')}
+        changeLogCount={false}
+      />
+    );
+  };
+
   return (
     <ManagerOnly message={t('learning.team.managersOnly')}>
       <Stack spacing={2}>
         <PageHeader title={t('learning.team.title')} subtitle={t('learning.team.subtitle')} />
         <TeamFilters filters={filters} />
-        {problem ? (
-          <Alert severity="warning">{t('learning.team.rangeFix')}</Alert>
-        ) : (
-          <DuncitTable
-            tableId="learning-team"
-            columns={columns}
-            fetchRows={fetchRows}
-            getRowId={(row) => row.user_id}
-            onRowClick={(row) => navigate(`${userReportPath(row.user_id)}?${filters.query}`)}
-            searchPlaceholder={t('learning.team.search')}
-            emptyText={t('learning.team.empty')}
-            ariaLabel={t('learning.team.title')}
-          />
-        )}
+        {list()}
       </Stack>
     </ManagerOnly>
   );

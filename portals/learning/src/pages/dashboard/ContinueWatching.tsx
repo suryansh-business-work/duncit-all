@@ -29,8 +29,9 @@ export default function ContinueWatching({ items }: Readonly<{ items: readonly L
                   durationSec={item.duration_sec}
                   percent={item.watched_pct}
                   done={false}
+                  started
                   to={watchPath(item.tutorial_id, { list, portal: item.portal })}
-                  url={absoluteUrl(watchPath(item.tutorial_id, { list }))}
+                  url={absoluteUrl(watchPath(item.tutorial_id))}
                   caption={item.playlist}
                 />
               </Box>

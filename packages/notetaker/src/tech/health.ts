@@ -9,6 +9,13 @@ export interface HealthTile {
   tone?: 'warning' | 'error';
 }
 
+/** The bot's Google sign-in, in words; only a lost one needs a look. */
+const LOGIN: Record<string, { key: string; tone?: HealthTile['tone'] }> = {
+  SIGNED_IN: { key: 'loginSignedIn' },
+  LOGIN_REQUIRED: { key: 'loginRequired', tone: 'error' },
+  VERIFICATION_REQUIRED: { key: 'loginVerification', tone: 'error' },
+};
+
 const ONE_DECIMAL = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 1 });
 const MONEY = new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
 
@@ -23,8 +30,10 @@ export function healthTiles(health: NotetakerHealth, t: Translate): HealthTile[]
   if (!health.worker_configured) worker = t('notetaker.tech.health.notConfigured');
   else if (!health.worker_reachable) worker = [t('notetaker.tech.health.unreachable'), health.worker_error].filter(Boolean).join(': ');
   const queue = health.queue.filter((row) => row.count > 0);
+  const login = LOGIN[health.login_state] ?? { key: 'loginUnknown' };
   return [
     { key: 'worker', label: t('notetaker.tech.health.worker'), value: worker, tone: health.worker_configured && health.worker_reachable ? undefined : 'error' },
+    { key: 'login', label: t('notetaker.tech.health.login'), value: t(`notetaker.tech.health.${login.key}`), tone: login.tone },
     { key: 'active', label: t('notetaker.tech.health.active'), value: t('notetaker.tech.health.activeValue', { vars: { active: health.worker_active, max: health.worker_max } }) },
     {
       key: 'state',

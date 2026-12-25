@@ -159,6 +159,12 @@ const STORED: NotetakerStoredSettings = {
   max_minutes: 90,
   segment_seconds: 300,
   alone_minutes: 5,
+  no_show_minutes: 15,
+  admission_minutes: 15,
+  silence_minutes: 15,
+  silence_warning_minutes: 1,
+  silence_message: 'Leaving soon.',
+  alert_email: '',
   audio_retention_hours: 0,
   transcript_retention_days: 365,
   pause_cpu_percent: 85,
@@ -182,15 +188,18 @@ describe('the Tech settings form', () => {
   });
 
   it('opens a language, a notes language or a section it does not offer as the default', () => {
-    const odd = { ...AI, language: 'fr', notes_language: 'de', mom_sections: ['summary', 'gossip', 'outputs'] };
+    const odd = { ...AI, language: 'xx', notes_language: 'de', mom_sections: ['summary', 'gossip', 'outputs'] };
     const [row] = toNotetakerSettingsValues({ ...STORED, sources: [odd] }).sources;
     expect(row).toMatchObject({ language: '', notes_language: 'same', mom_sections: ['summary', 'outputs'] });
   });
 
   it('offers every spoken language the server knows', () => {
-    expect(NOTETAKER_LANGUAGES).toEqual(['auto', 'mixed', 'hi', 'en', 'ta', 'te', 'bn', 'mr', 'gu', 'kn', 'ml', 'pa', 'ur']);
-    expect(issuesOf(schema.safeParse({ ...INPUT, sources: [{ ...AI, language: 'ta' }] }))).toEqual([]);
-    expect(issuesOf(schema.safeParse({ ...INPUT, sources: [{ ...AI, language: 'fr' }] }))).toHaveLength(1);
+    // auto, mixed and every language Whisper writes down, each once.
+    expect(NOTETAKER_LANGUAGES.slice(0, 4)).toEqual(['auto', 'mixed', 'hi', 'en']);
+    expect(NOTETAKER_LANGUAGES).toHaveLength(102);
+    expect(new Set(NOTETAKER_LANGUAGES).size).toBe(102);
+    for (const language of ['ta', 'fr', 'yue']) expect(issuesOf(schema.safeParse({ ...INPUT, sources: [{ ...AI, language }] }))).toEqual([]);
+    expect(issuesOf(schema.safeParse({ ...INPUT, sources: [{ ...AI, language: 'xx' }] }))).toHaveLength(1);
   });
 
   it('keeps at least one section of the minutes of meeting', () => {
@@ -209,7 +218,18 @@ describe('the Tech settings form', () => {
   });
 
   it('opens a language it does not offer as auto', () => {
-    expect(toNotetakerSettingsValues({ ...STORED, default_language: 'fr' }).default_language).toBe('auto');
+    expect(toNotetakerSettingsValues({ ...STORED, default_language: 'xx' }).default_language).toBe('auto');
+  });
+
+  it('lets the alert address be empty, and refuses one that is not an address', () => {
+    expect(issuesOf(schema.safeParse({ ...INPUT, alert_email: '' }))).toEqual([]);
+    expect(issuesOf(schema.safeParse({ ...INPUT, alert_email: 'ops@duncit.com' }))).toEqual([]);
+    expect(issuesOf(schema.safeParse({ ...INPUT, alert_email: 'ops' }))).toEqual(['alert_email=notetaker.validation.email']);
+  });
+
+  it('keeps the silence line to 500 characters and lets it be empty', () => {
+    expect(issuesOf(schema.safeParse({ ...INPUT, silence_message: '' }))).toEqual([]);
+    expect(issuesOf(schema.safeParse({ ...INPUT, silence_message: 'x'.repeat(501) }))).toEqual(['silence_message=notetaker.validation.tooLong:{"max":500}']);
   });
 
   it('turns typed numbers into numbers', () => {

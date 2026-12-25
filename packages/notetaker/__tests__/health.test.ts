@@ -10,6 +10,7 @@ describe('healthTiles', () => {
     const tiles = healthTiles(health(), en);
     expect(tiles.map((tile) => [tile.key, tile.value])).toEqual([
       ['worker', 'Reachable'],
+      ['login', 'Signed in'],
       ['active', '1 of 2'],
       ['state', 'Taking new meetings'],
       ['workerCpu', '41.3%'],
@@ -36,6 +37,14 @@ describe('healthTiles', () => {
     expect(valueOf(healthTiles(health({ worker_reachable: false, worker_error: 'ECONNREFUSED' }), en), 'worker')).toMatchObject({ value: 'Not reachable: ECONNREFUSED', tone: 'error' });
     expect(valueOf(healthTiles(health({ worker_reachable: false }), en), 'worker')?.value).toBe('Not reachable');
     expect(valueOf(healthTiles(health({ worker_configured: false }), en), 'worker')).toMatchObject({ value: 'Not configured', tone: 'error' });
+  });
+
+  it.each([
+    ['LOGIN_REQUIRED', 'Sign-in needed', 'error'],
+    ['VERIFICATION_REQUIRED', 'Google wants a verification', 'error'],
+    ['UNKNOWN', 'Not checked yet', undefined],
+  ])('words the Google sign-in %s', (state, value, tone) => {
+    expect(valueOf(healthTiles(health({ login_state: state }), en), 'login')).toMatchObject({ value, tone });
   });
 
   it('flags a paused engine with its reason, failures today and an empty queue', () => {

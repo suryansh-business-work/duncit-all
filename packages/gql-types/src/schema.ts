@@ -31695,6 +31695,8 @@ export type Mutation = {
   notifyPolicyAcceptedUsers: Scalars['Int']['output'];
   /** Admin: offer the place to one matching partner. Nothing on the pod moves yet. */
   offerPodChange: PodChangeRequest;
+  /** A signed link that plays (or downloads) the whole recording as one file. Only whoever may read the meeting; every link is written on it. */
+  openNotetakerRecording: NotetakerRecordingLink;
   /** Open a shift on a register with its opening cash. A device needs the opening cashier's PIN. */
   openVenueShift: VenueShift;
   /** Register Duncit's webhook on every linked account, or set its events and secret again. */
@@ -38888,6 +38890,12 @@ export type MutationNotifyPolicyAcceptedUsersArgs = {
 
 export type MutationOfferPodChangeArgs = {
   input: OfferPodChangeInput;
+};
+
+
+export type MutationOpenNotetakerRecordingArgs = {
+  download: Scalars['Boolean']['input'];
+  id: Scalars['ID']['input'];
 };
 
 
@@ -46112,7 +46120,7 @@ export type NotetakerDeliveryTrigger =
 
 export type NotetakerEvent = {
   __typename?: 'NotetakerEvent';
-  /** SCHEDULED, CONSENT, JOIN, ADMITTED, LEFT, STOPPED, FAILED, RETRIED, NOTES_EDITED, REVIEWED, SAVED_TO_CRM, CANCELLED… */
+  /** SCHEDULED, CONSENT, JOIN, ADMITTED, LEFT, STOPPED, FAILED, ALERTED, SHARED, CALENDAR_UPDATED, RECORDING_PLAYED, RECORDING_DOWNLOADED, RETRIED, NOTES_EDITED, REVIEWED, SAVED_TO_CRM, CANCELLED… */
   action: Scalars['String']['output'];
   at: Scalars['String']['output'];
   /** The person's name, or 'system'. */
@@ -46134,6 +46142,9 @@ export type NotetakerHealth = {
   host_cpu_percent: Scalars['Float']['output'];
   host_disk_free_gb: Scalars['Float']['output'];
   host_memory_percent: Scalars['Float']['output'];
+  login_checked_at?: Maybe<Scalars['String']['output']>;
+  /** The bot's Google sign-in: SIGNED_IN, LOGIN_REQUIRED, VERIFICATION_REQUIRED or UNKNOWN. */
+  login_state: Scalars['String']['output'];
   meetings_today: Scalars['Int']['output'];
   pause_reason: Scalars['String']['output'];
   /** New joins wait while this is true. */
@@ -46168,7 +46179,7 @@ export type NotetakerMeeting = {
   __typename?: 'NotetakerMeeting';
   admitted_at?: Maybe<Scalars['String']['output']>;
   auto_join: Scalars['Boolean']['output'];
-  /** The name the bot joined under. */
+  /** The console's name for the bot, used in its consent message. Meet shows the signed-in Google account's own name. */
   bot_name: Scalars['String']['output'];
   calendar_event_id: Scalars['String']['output'];
   consent_confirmed_at?: Maybe<Scalars['String']['output']>;
@@ -46183,8 +46194,10 @@ export type NotetakerMeeting = {
   events: Array<NotetakerEvent>;
   /** Why it failed, in plain words. Empty unless FAILED. */
   failure_reason: Scalars['String']['output'];
+  /** Audio is still stored and can be played or downloaded (openNotetakerRecording). */
+  has_recording: Scalars['Boolean']['output'];
   id: Scalars['ID']['output'];
-  /** auto, mixed (Hindi + English), hi or en. */
+  /** mixed (auto detect, phrase by phrase), auto (one language for the whole recording) or a language code. */
   language: Scalars['String']['output'];
   link?: Maybe<NotetakerLink>;
   meeting_url: Scalars['String']['output'];
@@ -46258,6 +46271,13 @@ export type NotetakerQueueCount = {
   status: NotetakerStatus;
 };
 
+/** A link to a meeting's recording. It works for a few hours, then a new one is needed. */
+export type NotetakerRecordingLink = {
+  __typename?: 'NotetakerRecordingLink';
+  expires_at: Scalars['String']['output'];
+  url: Scalars['String']['output'];
+};
+
 export type NotetakerScheduleInput = {
   /** Join on its own at scheduled_at. Off = it waits for Join now. */
   auto_join?: InputMaybe<Scalars['Boolean']['input']>;
@@ -46279,9 +46299,13 @@ export type NotetakerScheduleInput = {
 
 export type NotetakerSettings = {
   __typename?: 'NotetakerSettings';
-  /** Alone this long (or the meeting ended) and the bot leaves. */
+  /** Not let in: the bot waits this long from the meeting time. */
+  admission_minutes: Scalars['Int']['output'];
+  /** Who is emailed when the bot's Google sign-in is gone; empty means every Super Admin. */
+  alert_email: Scalars['String']['output'];
+  /** People came and left: alone this long and the bot leaves. */
   alone_minutes: Scalars['Int']['output'];
-  /** Audio is deleted this many hours after it is transcribed (0 = at once). */
+  /** Audio is deleted this many hours after the meeting ended (0 = at once). */
   audio_retention_hours: Scalars['Int']['output'];
   /** The chat line the bot posts once admitted, so everyone knows it records. */
   consent_message: Scalars['String']['output'];
@@ -46291,9 +46315,16 @@ export type NotetakerSettings = {
   max_minutes: Scalars['Int']['output'];
   max_queue: Scalars['Int']['output'];
   min_free_disk_gb: Scalars['Int']['output'];
+  /** Nobody ever came: the bot waits this long from the meeting time. */
+  no_show_minutes: Scalars['Int']['output'];
   pause_cpu_percent: Scalars['Int']['output'];
   pause_memory_percent: Scalars['Int']['output'];
   segment_seconds: Scalars['Int']['output'];
+  silence_message: Scalars['String']['output'];
+  /** The bot leaves after this much silence; 0 turns the rule off. */
+  silence_minutes: Scalars['Int']['output'];
+  /** How long before leaving for silence the bot says so in the chat; 0 says nothing. */
+  silence_warning_minutes: Scalars['Int']['output'];
   sources: Array<NotetakerSourceSetting>;
   /** Transcripts and notes are deleted after this many days (0 = kept). */
   transcript_retention_days: Scalars['Int']['output'];
@@ -46301,6 +46332,8 @@ export type NotetakerSettings = {
 };
 
 export type NotetakerSettingsInput = {
+  admission_minutes?: InputMaybe<Scalars['Int']['input']>;
+  alert_email?: InputMaybe<Scalars['String']['input']>;
   alone_minutes: Scalars['Int']['input'];
   audio_retention_hours: Scalars['Int']['input'];
   consent_message: Scalars['String']['input'];
@@ -46310,9 +46343,14 @@ export type NotetakerSettingsInput = {
   max_minutes: Scalars['Int']['input'];
   max_queue: Scalars['Int']['input'];
   min_free_disk_gb: Scalars['Int']['input'];
+  /** The six below are optional: a client that does not send them leaves what is saved as it is. */
+  no_show_minutes?: InputMaybe<Scalars['Int']['input']>;
   pause_cpu_percent: Scalars['Int']['input'];
   pause_memory_percent: Scalars['Int']['input'];
   segment_seconds: Scalars['Int']['input'];
+  silence_message?: InputMaybe<Scalars['String']['input']>;
+  silence_minutes?: InputMaybe<Scalars['Int']['input']>;
+  silence_warning_minutes?: InputMaybe<Scalars['Int']['input']>;
   sources: Array<NotetakerSourceSettingInput>;
   transcript_retention_days: Scalars['Int']['input'];
 };

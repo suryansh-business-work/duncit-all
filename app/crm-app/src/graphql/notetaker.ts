@@ -38,7 +38,7 @@ export const CrmAppNotetakerMeetingDocument = gql(`
       id title meeting_url bot_name status failure_reason auto_join scheduled_at started_at
       admitted_at ended_at duration_seconds participants language owner_name
       consent_confirmed_by consent_confirmed_at notes_status notes_error reviewed_by reviewed_at
-      crm_activity_id segments_total segments_done transcript_ready created_at
+      crm_activity_id segments_total segments_done transcript_ready has_recording created_at
       link { kind entity_type entity_id label }
       notes {
         summary decisions blockers requirements objections commitments follow_ups completed_work outputs
@@ -58,6 +58,12 @@ export const CrmAppNotetakerTranscriptDocument = gql(`
 export const CrmAppNotetakerExportDocument = gql(`
   query CrmAppNotetakerExport($id: ID!, $format: NotetakerExportFormat!) {
     notetakerExport(id: $id, format: $format)
+  }
+`);
+
+export const CrmAppNotetakerRecordingDocument = gql(`
+  mutation CrmAppNotetakerRecording($id: ID!, $download: Boolean!) {
+    openNotetakerRecording(id: $id, download: $download) { url expires_at }
   }
 `);
 

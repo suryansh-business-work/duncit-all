@@ -21,8 +21,12 @@ import type { Translate } from './translate';
  * kept here so the form refuses what the API would.
  */
 
-/** auto = Whisper detects it, mixed = Hindi + English in one call, the rest are one spoken language. */
-export const NOTETAKER_LANGUAGES = ['auto', 'mixed', 'hi', 'en', 'ta', 'te', 'bn', 'mr', 'gu', 'kn', 'ml', 'pa', 'ur'] as const;
+/** mixed = the language of each phrase is detected, auto = one language for the whole recording, the rest are one spoken language. */
+export const NOTETAKER_LANGUAGES = [
+  'auto', 'mixed', 'hi', 'en', 'ta', 'te', 'bn', 'mr', 'gu', 'kn', 'ml', 'pa', 'ur',
+  // Every other language Whisper writes down.
+  'af', 'am', 'ar', 'as', 'az', 'ba', 'be', 'bg', 'bo', 'br', 'bs', 'ca', 'cs', 'cy', 'da', 'de', 'el', 'es', 'et', 'eu', 'fa', 'fi', 'fo', 'fr', 'gl', 'ha', 'haw', 'he', 'hr', 'ht', 'hu', 'hy', 'id', 'is', 'it', 'ja', 'jw', 'ka', 'kk', 'km', 'ko', 'la', 'lb', 'ln', 'lo', 'lt', 'lv', 'mg', 'mi', 'mk', 'mn', 'ms', 'mt', 'my', 'ne', 'nl', 'nn', 'no', 'oc', 'pl', 'ps', 'pt', 'ro', 'ru', 'sa', 'sd', 'si', 'sk', 'sl', 'sn', 'so', 'sq', 'sr', 'su', 'sv', 'sw', 'tg', 'th', 'tk', 'tl', 'tr', 'tt', 'uk', 'uz', 'vi', 'yi', 'yo', 'yue', 'zh',
+] as const;
 export type NotetakerLanguage = (typeof NOTETAKER_LANGUAGES)[number];
 
 export const NOTETAKER_SOURCE_KEYS = ['AI', 'CRM', 'ONBOARDING', 'EMPLOYEE'] as const;
@@ -44,7 +48,11 @@ export const NOTETAKER_SETTINGS_BOUNDS = {
   max_minutes: [5, 240],
   segment_seconds: [60, 900],
   alone_minutes: [1, 60],
-  audio_retention_hours: [0, 168],
+  no_show_minutes: [1, 60],
+  admission_minutes: [1, 30],
+  silence_minutes: [0, 120],
+  silence_warning_minutes: [0, 10],
+  audio_retention_hours: [0, 2160],
   transcript_retention_days: [0, 3650],
   pause_cpu_percent: [50, 99],
   pause_memory_percent: [50, 99],
@@ -224,6 +232,9 @@ export function makeNotetakerSettingsSchema(t: Translate) {
     ...numbers,
     default_language: z.enum(NOTETAKER_LANGUAGES),
     consent_message: z.string().trim().min(1, required(t)).max(NOTETAKER_LIMITS.consentMessageMax, tooLong(t, NOTETAKER_LIMITS.consentMessageMax)),
+    silence_message: text(t, NOTETAKER_LIMITS.consentMessageMax),
+    /** '' = every Super Admin is told. */
+    alert_email: z.union([z.literal(''), z.email(t('notetaker.validation.email'))]),
   });
 }
 
@@ -247,6 +258,8 @@ export type NotetakerStoredSettings = Record<NotetakerSettingsNumberField, numbe
   }>;
   default_language: string;
   consent_message: string;
+  silence_message: string;
+  alert_email: string;
 };
 
 const isLanguage = (value: string): value is NotetakerLanguage => (NOTETAKER_LANGUAGES as readonly string[]).includes(value);
@@ -274,5 +287,7 @@ export function toNotetakerSettingsValues(settings: NotetakerStoredSettings): No
     ...numbers,
     default_language: isLanguage(settings.default_language) ? settings.default_language : 'auto',
     consent_message: settings.consent_message,
+    silence_message: settings.silence_message,
+    alert_email: settings.alert_email,
   };
 }

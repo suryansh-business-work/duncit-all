@@ -41,8 +41,9 @@ exports:
 
 ## One engine, four consoles
 
-The bot joins a Google Meet under the console's own name. It records only after the host admits it,
-then transcribes the audio and writes the notes. Each console sees only its own meetings, and the
+The bot joins a Google Meet signed in as the notetaker's Google account (Meet shows that account's
+name; the console's bot name is used in Duncit's own lists and messages). It records only once it is
+in the call, then transcribes the audio and writes the notes. Each console sees only its own meetings, and the
 server decides who sees all of them and who sees only their own.
 
 | Portal | Route | Mounts | `source` |
@@ -86,19 +87,32 @@ others for this meeting: rule, channel, recipient, planned time, state, tries an
 (a message that is not waiting or on its way) and *Cancel* (one still waiting). It re-reads every 10 seconds while a
 message waits (`shouldPollDeliveries`).
 
+**Recording**: while the audio is stored, the page offers *Play recording* and *Download recording*. Each press asks
+for a signed link (`openNotetakerRecording`), which is written on the meeting's activity, and serves every stored
+piece in order as one WAV. Only whoever may read the meeting can ask.
+
+The same Meet link at the same time, from two consoles or two calendars, gets **one bot**: the other meetings show
+the same status, transcript and notes (activity *Same call as another meeting*). The owner is emailed when a meeting
+cannot be recorded.
+
 ## Tech
 
-`NotetakerTechPage` shows the worker and the server, re-read every 15 seconds, and the settings in one form with a
+`NotetakerTechPage` shows the worker, the bot's **Google sign-in** (Signed in / Sign-in needed) and the server,
+re-read every 15 seconds, and the settings in one form with a
 tab for the **Engine** (the main switch, the limits — the server's own bounds, see `NOTETAKER_SETTINGS_BOUNDS` —
 the default language and the consent line posted in the chat) and one tab per console (AI, CRM, Onboarding,
-Employee), each with its switch, bot name, **language spoken** (Hindi, English, Hindi + English, 9 more Indian
-languages, or detect), **language of the notes** (as spoken, English, Hindi, Hinglish), its own chat line, the **parts
+Employee), each with its switch, bot name, **language spoken** (auto detect phrase by phrase, auto detect once, or
+any one language Whisper writes down), **language of the notes** (as spoken, English, Hindi, Hinglish), its own chat line, the **parts
 of the minutes of meeting** and its **send rules**: who gets the full minutes or one part of them (summary, action
 items, decisions, follow-ups), by email, a Slack channel or WhatsApp (an already approved template of the
 Communications portal), right after the owner reviews the notes (or as soon as they are written), straight away, after
 a wait or at a time of day. The transcript is never sent. A tab that holds a mistake opens on its own when Save is
 pressed. A figure
 the worker did not report reads *Not reported*, never 0.
+
+The Engine tab also holds when the bot leaves (no one came, everyone left, silence and its chat warning), how long
+it waits to be let in, how long audio is kept (30 days, at most 90) and who is emailed when the sign-in is lost.
+Signing in is done by a person on the server: see `services/meeting-worker/README.md`.
 
 ## Copy
 

@@ -5,6 +5,7 @@ import { en, renderWithProviders } from '../../../__tests__/testkit';
 import { rule, settings } from '../../../__tests__/fixtures';
 import type { NotetakerSettings } from '../../operations';
 import NotetakerSettingsForm from './notetaker-settings.form';
+import { NOTETAKER_LANGUAGES } from './notetaker-settings.types';
 
 // Every test mounts the whole settings form (and one mounts twenty rule cards): a shared CI runner needs more than the 5 s default.
 vi.setConfig({ testTimeout: 30_000 });
@@ -29,6 +30,31 @@ const withRules = (rules: ReturnType<typeof rule>[]): Partial<NotetakerSettings>
 };
 
 describe('NotetakerSettingsForm: engine', () => {
+  const box = (key: string) => screen.getByRole('textbox', { name: en(`notetaker.tech.settings.${key}`) });
+
+  it('saves the leave times, the silence line and who hears about the sign-in', async () => {
+    const user = userEvent.setup();
+    const onSubmit = show();
+    expect(number('no_show_minutes')).toHaveValue(15);
+    expect(number('silence_minutes')).toHaveValue(15);
+    expect(box('silence_message')).toHaveValue('Leaving soon.');
+    await user.clear(number('silence_minutes'));
+    await user.type(number('silence_minutes'), '0');
+    await user.type(box('alert_email'), 'ops@duncit.com');
+    await save();
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+    expect(onSubmit.mock.calls[0][0]).toMatchObject({ no_show_minutes: 15, admission_minutes: 15, silence_minutes: 0, silence_warning_minutes: 1, silence_message: 'Leaving soon.', alert_email: 'ops@duncit.com' });
+  });
+
+  it('refuses an alert address that is not one', async () => {
+    const user = userEvent.setup();
+    const onSubmit = show();
+    await user.type(box('alert_email'), 'ops');
+    await save();
+    await waitFor(() => expect(box('alert_email')).toHaveAccessibleDescription(new RegExp(en('notetaker.validation.email'))));
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
   it('shows each limit’s bounds and refuses a value past them', async () => {
     const user = userEvent.setup();
     const onSubmit = show();
@@ -57,7 +83,13 @@ describe('NotetakerSettingsForm: engine', () => {
     show();
     await user.click(screen.getByRole('combobox', { name: en('notetaker.tech.settings.default_language') }));
     const names = screen.getAllByRole('option').map((option) => option.textContent);
-    expect(names).toEqual(['auto', 'mixed', 'hi', 'en', 'ta', 'te', 'bn', 'mr', 'gu', 'kn', 'ml', 'pa', 'ur'].map((code) => en(`notetaker.language.${code}`)));
+    expect(names).toEqual(NOTETAKER_LANGUAGES.map((code) => en(`notetaker.language.${code}`)));
+    expect(names.slice(0, 2)).toEqual(['Auto detect (one language)', 'Auto detect (mixed)']);
+    // auto, mixed and the 100 languages Whisper writes down, each once.
+    expect(names).toHaveLength(102);
+    expect(new Set(NOTETAKER_LANGUAGES).size).toBe(102);
+    // Every code has words: none shows as its key.
+    expect(names.filter((name) => name?.startsWith('notetaker.'))).toEqual([]);
     expect(screen.getByText(en('notetaker.tech.settings.defaultLanguageHint'))).toBeInTheDocument();
   });
 });

@@ -20,6 +20,13 @@ describe('notify dispatchers', () => {
 });
 
 describe('NotifyHost', () => {
+  it('stands a toast above the console’s taskbar', () => {
+    render(<NotifyHost />);
+    act(() => notify('above'));
+    const snackbar = screen.getByText('above').closest('.MuiSnackbar-root') as HTMLElement;
+    expect(getComputedStyle(snackbar).marginBottom).toBe('var(--duncit-footer-height, 0px)');
+  });
+
   it('renders a dispatched message and ignores empty payloads', () => {
     render(<NotifyHost />);
     act(() => {

@@ -92,6 +92,22 @@ describe('DuncitTable change log', () => {
     await waitFor(() => expect(screen.getByTestId('table-change-logs')).toHaveAccessibleName('Change logs'));
   });
 
+  it('reads no count and draws no badge when the table asks for none, and still opens the log', async () => {
+    const fetch = vi.fn(async () => ({ rows: [LOG], total: 4200 }));
+    render(
+      <TableChangeLogProvider value={apiWith(fetch)}>
+        <DuncitTable<Payout> tableId="finance-payouts" columns={columns} fetchRows={serverFetch()} getRowId={(row) => row.id} ariaLabel="Payouts" changeLogCount={false} />
+      </TableChangeLogProvider>,
+    );
+    await screen.findByText('Asha Rao');
+    const button = screen.getByTestId('table-change-logs');
+    expect(button).toHaveAccessibleName('Change logs');
+    expect(button).not.toHaveTextContent('999+');
+    expect(fetch).not.toHaveBeenCalled();
+    fireEvent.click(button);
+    await screen.findByRole('dialog', { name: 'Change logs — Payouts' });
+  });
+
   it('opens every recorded change — who, what, before and after — and closes again', async () => {
     setup(apiWith(vi.fn(async () => ({ rows: [LOG], total: 1 })), true));
     fireEvent.click(await screen.findByTestId('table-change-logs'));

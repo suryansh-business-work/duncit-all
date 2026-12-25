@@ -135,6 +135,7 @@ export function buildColDefs<T>(
     headerComponentParams: { duncitColumn: column } satisfies ColumnHeaderParams<T>,
     suppressHeaderKeyboardEvent: isInnerHeaderControlKey,
     hide: isColumnHidden(column, hiddenOverrides),
+    pinned: column.pinned,
     width: column.width,
     flex: column.flex,
     minWidth: column.minWidth,

@@ -138,6 +138,7 @@ function DuncitTableBody<T>(props: Readonly<DuncitTableProps<T>>): JSX.Element {
         toolbarActions={toolbarActions}
         searchPlaceholder={searchPlaceholder}
         ariaLabel={ariaLabel}
+        changeLogCount={props.changeLogCount}
       />
       {/* Always rendered so the grid never jumps; visibility flips with loading. */}
       <LinearProgress sx={{ visibility: table.loading ? 'visible' : 'hidden' }} />

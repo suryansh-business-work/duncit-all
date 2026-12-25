@@ -107,6 +107,8 @@ interface DuncitColumnBase<T> {
   flex?: number;
   minWidth?: number;
   hide?: boolean; // hidden by default (still in the column menu)
+  /** Keeps the column in view at that edge while the rest scroll sideways. */
+  pinned?: 'left' | 'right';
   valueGetter?: (row: T) => unknown; // plain fn, wrapped into AG Grid internally
   cellRenderer?: (row: T) => React.ReactNode; // custom cells (avatars, chips, actions)
 }

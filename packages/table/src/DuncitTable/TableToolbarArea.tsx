@@ -23,6 +23,7 @@ interface TableToolbarAreaProps<T> {
   toolbarActions?: ReactNode;
   searchPlaceholder?: string;
   ariaLabel?: string;
+  changeLogCount?: boolean;
 }
 
 /** The strip above the grid: search, filters, columns, density and the data actions. */
@@ -39,6 +40,7 @@ export function TableToolbarArea<T>(props: Readonly<TableToolbarAreaProps<T>>) {
     toolbarActions,
     searchPlaceholder,
     ariaLabel,
+    changeLogCount,
   } = props;
   const { appliedQuery, total, refetch } = table;
   const search = useTableSearch({ tableId, columns, table, prefs });
@@ -78,6 +80,7 @@ export function TableToolbarArea<T>(props: Readonly<TableToolbarAreaProps<T>>) {
               query={appliedQuery}
               loading={table.loading}
               label={ariaLabel}
+              showCount={changeLogCount}
             />
             <TableDataActions
               tableId={tableId}

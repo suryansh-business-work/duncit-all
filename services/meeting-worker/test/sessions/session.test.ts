@@ -38,7 +38,7 @@ function leavingPage(session: () => MeetingSession, onTurn: number, ...screens: 
 }
 
 describe('a call that goes well', () => {
-  it('joins as a guest, records only after admission, posts the consent message and leaves when asked', async () => {
+  it('joins, records only after admission, posts the consent message and leaves when asked', async () => {
     let session: MeetingSession | undefined;
     const states: [SessionState, number][] = [];
     const page = leavingPage(() => session as MeetingSession, 5, LOADING, PRE_JOIN, WAITING, inCall(3), inCall(3), inCall(3));
@@ -113,7 +113,8 @@ describe('a call that goes well', () => {
 describe('a call it cannot join', () => {
   it.each([
     ['INVALID_LINK', 'Check your meeting code'],
-    ['SIGN_IN_REQUIRED', 'You can’t join this video call'],
+    ['NOT_ALLOWED', 'You can’t join this video call'],
+    ['LOGIN_EXPIRED', 'Sign in to join this meeting'],
     ['DENIED', 'Someone in the call denied your request'],
     ['VERIFICATION_REQUIRED', 'Our systems have detected unusual traffic'],
   ])('fails with %s, records nothing and releases everything', async (code, text) => {

@@ -18,6 +18,15 @@ export const sessionSpecSchema = z.object({
   alone_minutes: z.number().int().min(1).max(60),
   admission_timeout_seconds: z.number().int().min(60).max(1800).default(600),
   consent_message: z.string().trim().max(500).default(''),
+  /** When the meeting is due. The waits below count from it; without it, from when the worker was asked. */
+  starts_at: z.iso.datetime({ offset: true }).optional(),
+  /** How long to wait for a first person; alone_minutes when not sent. */
+  wait_minutes: z.number().int().min(1).max(60).optional(),
+  /** Leave after this much silence; 0 turns the rule off. */
+  silence_minutes: z.number().int().min(0).max(120).default(0),
+  silence_warning_minutes: z.number().int().min(0).max(10).default(1),
+  /** Posted in the chat before leaving for silence. */
+  silence_message: z.string().trim().max(500).default(''),
 });
 
 export type SessionSpec = z.infer<typeof sessionSpecSchema>;

@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { vi } from 'vitest';
 import type { Capture } from '../../src/audio/capture.ts';
+import type { Heard } from '../../src/audio/level.ts';
 import type { Sink } from '../../src/audio/pulse.ts';
 import type { MeetBrowser, MeetPage, PageSnapshot } from '../../src/meet/driver.ts';
 import type { SessionDeps } from '../../src/sessions/session.ts';
@@ -15,6 +16,8 @@ export const snap = (over: Partial<PageSnapshot> = {}): PageSnapshot => ({
   nameInput: false,
   joinButton: false,
   peopleLabel: null,
+  url: 'https://meet.google.com/abc-defg-hij',
+  tiles: 0,
   ...over,
 });
 
@@ -24,6 +27,9 @@ export const WAITING = snap({ text: 'Asking to be let in…' });
 export const inCall = (people: number | null = 3): PageSnapshot =>
   snap({ text: 'Leave call', leaveButton: true, peopleLabel: people === null ? null : `Show everyone ${people}` });
 export const screen = (text: string): PageSnapshot => snap({ text });
+
+export const LOUD: Heard = { seconds: 5, quietSeconds: 0, loud: true };
+export const QUIET: Heard = { seconds: 5, quietSeconds: 5, loud: false };
 
 /** What a page shows on each look: the last one repeats. */
 export type Screens = (turn: number) => PageSnapshot;
@@ -80,6 +86,7 @@ export const TEST_TIMING: Timing = {
   stepMs: 1_000,
   lostGraceMs: 15_000,
   rejoinAttempts: 2,
+  lateGraceMs: 60_000,
 };
 
 export const SPEC: SessionSpec = {
@@ -91,6 +98,9 @@ export const SPEC: SessionSpec = {
   alone_minutes: 1,
   admission_timeout_seconds: 60,
   consent_message: 'Duncit Notetaker is recording this call for notes.',
+  silence_minutes: 0,
+  silence_warning_minutes: 1,
+  silence_message: '',
 };
 
 export interface Harness {
@@ -101,6 +111,8 @@ export interface Harness {
   launch: ReturnType<typeof vi.fn>;
   sinks: { create: ReturnType<typeof vi.fn>; remove: ReturnType<typeof vi.fn> };
   capture: ReturnType<typeof vi.fn>;
+  /** What the recording sounds like on every look: someone talking, unless a test says otherwise. */
+  audio: { heard: Heard };
 }
 
 /**
@@ -125,17 +137,19 @@ export function harness(pages: FakeMeetPage[], timing: Partial<Timing> = {}): Ha
     captures.push(made);
     return made;
   });
+  const audio: Harness['audio'] = { heard: LOUD };
   const deps: SessionDeps = {
     launch,
     sinks,
     capture,
+    listen: () => async () => audio.heard,
     now: () => clock.now,
     sleep: async (ms) => {
       clock.now += ms;
     },
     timing: { ...TEST_TIMING, ...timing },
   };
-  return { deps, clock, browsers, captures, launch, sinks, capture };
+  return { deps, clock, browsers, captures, launch, sinks, capture, audio };
 }
 
 export const tempDir = (): Promise<string> => mkdtemp(path.join(os.tmpdir(), 'meeting-worker-'));

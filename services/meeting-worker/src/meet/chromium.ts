@@ -1,14 +1,18 @@
 import { chromium, type LaunchOptions } from 'playwright-core';
 import { errorName, log } from '../log.ts';
+import { withTimeout } from '../util/time.ts';
+import type { ProbedPage } from '../login.ts';
 import type { MeetBrowser, MeetPage, PageSnapshot } from './driver.ts';
 
 /**
  * Google Meet in a real, headful Chromium (inside Xvfb): Meet turns many
- * headless browsers away. The browser joins as an anonymous guest with no
- * camera and no microphone — the context grants no permission at all — and
- * its sound goes to the session's own PulseAudio sink.
+ * headless browsers away. It runs on a saved profile, so it joins as the
+ * notetaker's own Google account, with no camera and no microphone — no
+ * permission is granted at all — and its sound goes to the session's own
+ * PulseAudio sink.
  *
- * Nothing here hides that it is automated or answers a verification page.
+ * Nothing here signs in, hides that it is automated or answers a verification
+ * page.
  */
 
 /** The parts of a Playwright Locator used here. */
@@ -27,30 +31,37 @@ export interface LocatorLike {
 export interface PageLike {
   locator: (selector: string, options?: { hasText?: RegExp }) => LocatorLike;
   isClosed: () => boolean;
+  url: () => string;
 }
 
 export interface TabLike extends PageLike {
-  goto: (url: string, options?: { timeout?: number; waitUntil?: 'domcontentloaded' }) => Promise<unknown>;
+  goto: (url: string, options?: { timeout?: number; waitUntil?: 'domcontentloaded' | 'load' }) => Promise<unknown>;
   on(event: 'crash', listener: () => void): unknown;
   on(event: 'close', listener: () => void): unknown;
 }
 
+/** A persistent context is the whole browser: closing it closes Chromium. */
 export interface ContextLike {
   newPage: () => Promise<TabLike>;
-}
-
-export interface BrowserLike {
-  newContext: (options: { permissions: string[]; locale: string; viewport: { width: number; height: number }; acceptDownloads: boolean }) => Promise<ContextLike>;
-  on(event: 'disconnected', listener: () => void): unknown;
+  on(event: 'close', listener: () => void): unknown;
   close: () => Promise<void>;
 }
 
+export type ProfileOptions = LaunchOptions & {
+  permissions: string[];
+  locale: string;
+  viewport: { width: number; height: number };
+  acceptDownloads: boolean;
+};
+
 export interface Launcher {
-  launch: (options: LaunchOptions) => Promise<BrowserLike>;
+  launchPersistentContext: (profileDir: string, options: ProfileOptions) => Promise<ContextLike>;
 }
 
 export interface ChromiumOptions {
   executablePath: string;
+  /** The saved profile that holds the Google sign-in. */
+  profileDir: string;
   sandbox: boolean;
   env: NodeJS.ProcessEnv;
 }
@@ -59,10 +70,16 @@ const STEP_MS = 5_000;
 const LAUNCH_MS = 60_000;
 const OPEN_MS = 45_000;
 const MAX_TEXT = 20_000;
+/** A sign-in check is short: a meeting may be waiting for the profile. */
+const PROBE_LAUNCH_MS = 30_000;
+const PROBE_OPEN_MS = 20_000;
+const LOGIN_URL = 'https://accounts.google.com/';
 
 const LEAVE = '[aria-label="Leave call" i]';
 const NAME = 'input[aria-label="Your name" i], input[placeholder="Your name" i]';
-const JOIN = /^\s*(ask to join|join now)\s*$/i;
+/** The guest's and the signed-in screen's buttons, "Switch here" being the one after a crash. */
+const JOIN = /^\s*(ask to join|join now|switch here|join here too|join anyway)\s*$/i;
+const TILES = '[data-participant-id]';
 const PEOPLE = 'button[aria-label*="everyone" i], button[aria-label^="People" i]';
 const DEVICES_PROMPT = /continue without (microphone and camera|mic and camera)/i;
 const DEVICES_ON = ['[aria-label^="Turn off microphone" i]', '[aria-label^="Turn off camera" i]'];
@@ -81,6 +98,8 @@ export const CHROMIUM_ARGS: readonly string[] = [
   '--disable-background-networking',
   '--disable-component-update',
   '--password-store=basic',
+  // The saved profile must never remember a camera or microphone permission.
+  '--deny-permission-prompts',
 ];
 
 export function browserEnv(env: NodeJS.ProcessEnv, sink: string): Record<string, string> {
@@ -118,14 +137,15 @@ export class ChromiumMeetPage implements MeetPage {
   }
 
   async snapshot(): Promise<PageSnapshot> {
-    const [text, leave, name, join, peopleLabel] = await Promise.all([
+    const [text, leave, name, join, peopleLabel, tiles] = await Promise.all([
       this.page.locator('body').innerText({ timeout: STEP_MS }).catch(() => ''),
       countOf(this.page.locator(LEAVE)),
       countOf(this.page.locator(NAME)),
       countOf(this.page.locator('button', { hasText: JOIN })),
       this.peopleLabel(),
+      countOf(this.page.locator(TILES)),
     ]);
-    return { text: text.slice(0, MAX_TEXT), leaveButton: leave > 0, nameInput: name > 0, joinButton: join > 0, peopleLabel };
+    return { text: text.slice(0, MAX_TEXT), leaveButton: leave > 0, nameInput: name > 0, joinButton: join > 0, peopleLabel, url: this.page.url(), tiles };
   }
 
   private async peopleLabel(): Promise<string | null> {
@@ -180,14 +200,12 @@ export class ChromiumMeetPage implements MeetPage {
 }
 
 export class ChromiumMeetBrowser implements MeetBrowser {
-  private readonly browser: BrowserLike;
   private readonly context: ContextLike;
   private readonly pages: ChromiumMeetPage[] = [];
 
-  constructor(browser: BrowserLike, context: ContextLike) {
-    this.browser = browser;
+  constructor(context: ContextLike) {
     this.context = context;
-    browser.on('disconnected', () => {
+    context.on('close', () => {
       for (const page of this.pages) page.markLost();
     });
   }
@@ -203,18 +221,30 @@ export class ChromiumMeetBrowser implements MeetBrowser {
   }
 
   async close(): Promise<void> {
-    await this.browser.close();
+    await this.context.close();
   }
 }
 
+const openProfile = (profileDir: string, launch: LaunchOptions, launcher: Launcher): Promise<ContextLike> =>
+  launcher.launchPersistentContext(profileDir, { ...launch, permissions: [], locale: 'en-US', viewport: { width: 1280, height: 720 }, acceptDownloads: false });
+
 /** One browser process per session: a crash takes nothing else with it. */
 export async function launchChromium(options: ChromiumOptions, sink: string, launcher: Launcher = chromium): Promise<MeetBrowser> {
-  const browser = await launcher.launch(launchOptions(options, sink));
+  return new ChromiumMeetBrowser(await openProfile(options.profileDir, launchOptions(options, sink), launcher));
+}
+
+/** Where the saved profile lands on Google's account page: how the sign-in is checked. */
+export async function probeLogin(options: ChromiumOptions, launcher: Launcher = chromium): Promise<ProbedPage> {
+  // 'idle' is the sound server's default output: nothing is recorded from it.
+  const context = await openProfile(options.profileDir, { ...launchOptions(options, 'idle'), timeout: PROBE_LAUNCH_MS }, launcher);
   try {
-    const context = await browser.newContext({ permissions: [], locale: 'en-US', viewport: { width: 1280, height: 720 }, acceptDownloads: false });
-    return new ChromiumMeetBrowser(browser, context);
-  } catch (error) {
-    await browser.close().catch(() => undefined);
-    throw error;
+    const tab = await context.newPage();
+    await tab.goto(LOGIN_URL, { timeout: PROBE_OPEN_MS, waitUntil: 'load' });
+    const text = await tab.locator('body').innerText({ timeout: STEP_MS }).catch(() => '');
+    return { url: tab.url(), text: text.slice(0, MAX_TEXT) };
+  } finally {
+    await withTimeout(context.close(), STEP_MS, () => new Error('The browser did not close')).catch((error: unknown) =>
+      log.warn('login.close_failed', { name: errorName(error) }),
+    );
   }
 }

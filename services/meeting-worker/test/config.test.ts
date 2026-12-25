@@ -17,6 +17,7 @@ describe('readConfig', () => {
       chromiumSandbox: true,
       ffmpeg: 'ffmpeg',
       pactl: 'pactl',
+      profileDir: path.resolve('/profile'),
     });
   });
 
@@ -32,18 +33,21 @@ describe('readConfig', () => {
       CHROMIUM_SANDBOX: 'false',
       FFMPEG_PATH: '/opt/ffmpeg',
       PACTL_PATH: '/opt/pactl',
+      PROFILE_DIR: '/data/profile',
     });
     expect(config).toEqual({
       port: 3000,
       secret: `${SECRET}y`,
       workDir: path.resolve('/data/work'),
-      maxSessions: 3,
+      // One saved profile, one browser: asking for more changes nothing.
+      maxSessions: 1,
       minFreeMb: 512,
       sessionTtlHours: 1.5,
       chromium: '/opt/chromium',
       chromiumSandbox: false,
       ffmpeg: '/opt/ffmpeg',
       pactl: '/opt/pactl',
+      profileDir: path.resolve('/data/profile'),
     });
   });
 

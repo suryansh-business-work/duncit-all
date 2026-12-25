@@ -6,12 +6,14 @@ import {
   browserEnv,
   launchChromium,
   launchOptions,
+  probeLogin,
   type Launcher,
 } from '../../src/meet/chromium.ts';
-import { FakeChromium, FakeLocator, FakeTab } from '../helpers/locator.ts';
+import { FakeContext, FakeLocator, FakeTab } from '../helpers/locator.ts';
+import { tempDir } from '../helpers/meet.ts';
 import { operations } from '../helpers/quiet.ts';
 
-const OPTIONS = { executablePath: '/usr/bin/chromium', sandbox: true, env: { PATH: '/usr/bin', DISPLAY: ':99', MEETING_WORKER_SECRET: 'secret-secret-secret-secret-secret' } };
+const OPTIONS = { executablePath: '/usr/bin/chromium', profileDir: '/profile', sandbox: true, env: { PATH: '/usr/bin', DISPLAY: ':99', MEETING_WORKER_SECRET: 'secret-secret-secret-secret-secret' } };
 
 describe('the browser it starts', () => {
   it('is headful, in English, plays sound without a click, and gets no secret', () => {
@@ -43,6 +45,8 @@ describe('ChromiumMeetPage.snapshot', () => {
       nameInput: false,
       joinButton: false,
       peopleLabel: 'Show everyone 4',
+      url: 'https://meet.google.com/abc-defg-hij',
+      tiles: 0,
     });
   });
 
@@ -63,7 +67,8 @@ describe('ChromiumMeetPage.snapshot', () => {
     const people = tab.show('everyone', new FakeLocator(1));
     people.getAttribute.mockRejectedValue(new Error('Target closed'));
     people.innerText.mockRejectedValue(new Error('Target closed'));
-    expect(await new ChromiumMeetPage(tab).snapshot()).toEqual({ text: '', leaveButton: false, nameInput: false, joinButton: false, peopleLabel: null });
+    tab.show('data-participant-id', new FakeLocator(1)).count.mockRejectedValue(new Error('Target closed'));
+    expect(await new ChromiumMeetPage(tab).snapshot()).toMatchObject({ text: '', leaveButton: false, nameInput: false, joinButton: false, peopleLabel: null, tiles: 0 });
   });
 
   it('keeps the badge alone when the people button has no label, and shortens long text', async () => {
@@ -73,6 +78,30 @@ describe('ChromiumMeetPage.snapshot', () => {
     const snapshot = await new ChromiumMeetPage(tab).snapshot();
     expect(snapshot.peopleLabel).toBe('3');
     expect(snapshot.text).toHaveLength(20_000);
+  });
+});
+
+describe('a signed-in join screen', () => {
+  it.each(['Join now', 'Switch here', 'Join here too', 'Join anyway', 'Ask to join'])('presses “%s”', async (label) => {
+    const tab = new FakeTab();
+    const button = tab.show('button', new FakeLocator(1), label);
+    const page = new ChromiumMeetPage(tab);
+    expect((await page.snapshot()).joinButton).toBe(true);
+    expect(await page.askToJoin('Duncit Notetaker')).toBe(true);
+    expect(button.click).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(['Join the meeting audio', 'Other ways to join', 'Present now'])('leaves “%s” alone', async (label) => {
+    const tab = new FakeTab();
+    tab.show('button', new FakeLocator(1), label);
+    expect(await new ChromiumMeetPage(tab).askToJoin('Duncit Notetaker')).toBe(false);
+  });
+
+  it('counts the people tiles and reads the address of the page', async () => {
+    const tab = new FakeTab();
+    tab.show('data-participant-id', new FakeLocator(3));
+    tab.address = 'https://accounts.google.com/v3/signin/identifier';
+    expect(await new ChromiumMeetPage(tab).snapshot()).toMatchObject({ tiles: 3, url: 'https://accounts.google.com/v3/signin/identifier' });
   });
 });
 
@@ -166,49 +195,95 @@ describe('ChromiumMeetPage.leave and gone', () => {
 
 describe('ChromiumMeetBrowser', () => {
   it('opens the meeting in a new tab, and knows when the tab crashes or closes', async () => {
-    const chromium = new FakeChromium();
-    const browser = new ChromiumMeetBrowser(chromium, chromium.context);
+    const context = new FakeContext();
+    const browser = new ChromiumMeetBrowser(context);
     const first = await browser.open('https://meet.google.com/abc-defg-hij');
-    const tab = chromium.context.tabs[0] as FakeTab;
+    const tab = context.tabs[0] as FakeTab;
     expect(tab.goto).toHaveBeenCalledWith('https://meet.google.com/abc-defg-hij', { timeout: 45_000, waitUntil: 'domcontentloaded' });
     expect(first.gone).toBe(false);
     tab.raise('crash');
     expect(first.gone).toBe(true);
     const second = await browser.open('https://meet.google.com/abc-defg-hij');
-    (chromium.context.tabs[1] as FakeTab).raise('close');
+    (context.tabs[1] as FakeTab).raise('close');
     expect(second.gone).toBe(true);
   });
 
-  it('marks every page lost when the browser disconnects, and closes the browser', async () => {
-    const chromium = new FakeChromium();
-    const browser = new ChromiumMeetBrowser(chromium, chromium.context);
+  it('marks every page lost when its context closes, and closes the browser with it', async () => {
+    const context = new FakeContext();
+    const browser = new ChromiumMeetBrowser(context);
     const page = await browser.open('https://meet.google.com/abc-defg-hij');
-    chromium.disconnect();
+    context.end();
     expect(page.gone).toBe(true);
     await browser.close();
-    expect(chromium.close).toHaveBeenCalled();
+    expect(context.close).toHaveBeenCalled();
   });
 });
 
 describe('launchChromium', () => {
-  it('starts a browser with no permission granted, so the camera and microphone stay off', async () => {
-    const chromium = new FakeChromium();
-    const launcher: Launcher = { launch: vi.fn(async () => chromium) };
+  it('starts on the saved profile, with no permission granted so the camera and microphone stay off', async () => {
+    const context = new FakeContext();
+    const launcher: Launcher = { launchPersistentContext: vi.fn(async () => context) };
     const browser = await launchChromium(OPTIONS, 'notetaker_s1', launcher);
-    expect(launcher.launch).toHaveBeenCalledWith(launchOptions(OPTIONS, 'notetaker_s1'));
-    expect(chromium.newContext).toHaveBeenCalledWith({ permissions: [], locale: 'en-US', viewport: { width: 1280, height: 720 }, acceptDownloads: false });
+    expect(launcher.launchPersistentContext).toHaveBeenCalledWith('/profile', {
+      ...launchOptions(OPTIONS, 'notetaker_s1'),
+      permissions: [],
+      locale: 'en-US',
+      viewport: { width: 1280, height: 720 },
+      acceptDownloads: false,
+    });
     expect(browser).toBeInstanceOf(ChromiumMeetBrowser);
   });
 
-  it('closes the browser when its context cannot be made', async () => {
-    const chromium = new FakeChromium();
-    chromium.newContext.mockRejectedValue(new Error('context failed'));
-    chromium.close.mockRejectedValue(new Error('already gone'));
-    await expect(launchChromium(OPTIONS, 'sink', { launch: async () => chromium })).rejects.toThrow('context failed');
-    expect(chromium.close).toHaveBeenCalled();
+  it('keeps the sandbox on and never asks to use a camera or microphone', () => {
+    expect(launchOptions(OPTIONS, 'sink')).toMatchObject({ chromiumSandbox: true });
+    expect(CHROMIUM_ARGS).toEqual(expect.arrayContaining(['--password-store=basic', '--deny-permission-prompts']));
+    expect(CHROMIUM_ARGS).not.toContain('--no-sandbox');
   });
 
   it('uses Playwright’s Chromium by default, and fails when the executable is missing', async () => {
-    await expect(launchChromium({ ...OPTIONS, executablePath: '/nonexistent/chromium' }, 'sink')).rejects.toThrow();
+    await expect(launchChromium({ ...OPTIONS, executablePath: '/nonexistent/chromium', profileDir: await tempDir() }, 'sink')).rejects.toThrow();
+  });
+});
+
+describe('probeLogin', () => {
+  it('opens the account page on the saved profile, reads where it landed and closes the browser', async () => {
+    const context = new FakeContext();
+    context.onTab = (tab) => {
+      tab.address = 'https://myaccount.google.com/';
+      tab.show('body', new FakeLocator(1, 'Welcome, Notetaker'));
+    };
+    const launcher: Launcher = { launchPersistentContext: vi.fn(async () => context) };
+    expect(await probeLogin(OPTIONS, launcher)).toEqual({ url: 'https://myaccount.google.com/', text: 'Welcome, Notetaker' });
+    expect((context.tabs[0] as FakeTab).goto).toHaveBeenCalledWith('https://accounts.google.com/', { timeout: 20_000, waitUntil: 'load' });
+    expect(context.close).toHaveBeenCalled();
+  });
+
+  it('closes the browser when the page cannot be opened', async () => {
+    const context = new FakeContext();
+    context.onTab = (tab) => tab.goto.mockRejectedValue(new Error('net::ERR_NAME_NOT_RESOLVED'));
+    context.close.mockRejectedValue(new Error('already gone'));
+    await expect(probeLogin(OPTIONS, { launchPersistentContext: async () => context })).rejects.toThrow('ERR_NAME_NOT_RESOLVED');
+    expect(context.close).toHaveBeenCalled();
+  });
+
+  it('does not wait for ever on a browser that will not close', async () => {
+    vi.useFakeTimers();
+    try {
+      const context = new FakeContext();
+      context.close.mockImplementation(() => new Promise<undefined>(() => undefined));
+      context.onTab = (tab) => tab.show('body', new FakeLocator(1, 'Welcome'));
+      const probe = probeLogin(OPTIONS, { launchPersistentContext: async () => context });
+      await vi.advanceTimersByTimeAsync(5_000);
+      expect(await probe).toMatchObject({ text: 'Welcome' });
+      expect(operations()).toContain('login.close_failed');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('reads a page whose text cannot be read as empty', async () => {
+    const context = new FakeContext();
+    context.onTab = (tab) => tab.show('body', new FakeLocator(1)).innerText.mockRejectedValue(new Error('detached'));
+    expect((await probeLogin(OPTIONS, { launchPersistentContext: async () => context })).text).toBe('');
   });
 });

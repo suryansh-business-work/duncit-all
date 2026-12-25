@@ -16,6 +16,8 @@ export interface Timing {
   /** How long the call may look like anything but the call before the worker rejoins. */
   lostGraceMs: number;
   rejoinAttempts: number;
+  /** Asked after the admission deadline had all but passed: how long to still wait. */
+  lateGraceMs: number;
 }
 
 export const TIMING: Timing = {
@@ -28,4 +30,5 @@ export const TIMING: Timing = {
   stepMs: 15_000,
   lostGraceMs: 30_000,
   rejoinAttempts: 2,
+  lateGraceMs: 180_000,
 };

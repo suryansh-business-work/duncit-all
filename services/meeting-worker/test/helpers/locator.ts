@@ -1,5 +1,5 @@
 import { vi } from 'vitest';
-import type { BrowserLike, ContextLike, LocatorLike, TabLike } from '../../src/meet/chromium.ts';
+import type { ContextLike, LocatorLike, TabLike } from '../../src/meet/chromium.ts';
 
 /** One element (or none) a selector finds on a fake Meet page. */
 export class FakeLocator implements LocatorLike {
@@ -28,6 +28,7 @@ type Matcher = (selector: string, hasText: RegExp | undefined) => boolean;
 /** A browser tab: what each selector finds, and the events it raises. */
 export class FakeTab implements TabLike {
   closed = false;
+  address = 'https://meet.google.com/abc-defg-hij';
   private readonly found: [Matcher, FakeLocator][] = [];
   private readonly handlers = new Map<string, () => void>();
 
@@ -48,6 +49,10 @@ export class FakeTab implements TabLike {
 
   readonly goto = vi.fn(async (_url: string, _options?: unknown) => null);
 
+  url(): string {
+    return this.address;
+  }
+
   on(event: string, listener: () => void): this {
     this.handlers.set(event, listener);
     return this;
@@ -58,27 +63,28 @@ export class FakeTab implements TabLike {
   }
 }
 
+/** The saved profile's browser: closing its context is closing the browser. */
 export class FakeContext implements ContextLike {
   readonly tabs: FakeTab[] = [];
+  private closedListener: (() => void) | null = null;
+  /** Sets up the next tab before it is handed out. */
+  onTab: (tab: FakeTab) => void = () => undefined;
+
   readonly newPage = vi.fn(async (): Promise<TabLike> => {
     const tab = new FakeTab();
+    this.onTab(tab);
     this.tabs.push(tab);
     return tab;
   });
-}
-
-export class FakeChromium implements BrowserLike {
-  readonly context = new FakeContext();
-  private disconnected: (() => void) | null = null;
-  readonly newContext = vi.fn(async (_options: unknown): Promise<ContextLike> => this.context);
   readonly close = vi.fn(async () => undefined);
 
-  on(_event: 'disconnected', listener: () => void): this {
-    this.disconnected = listener;
+  on(_event: 'close', listener: () => void): this {
+    this.closedListener = listener;
     return this;
   }
 
-  disconnect(): void {
-    this.disconnected?.();
+  /** The browser went away on its own. */
+  end(): void {
+    this.closedListener?.();
   }
 }

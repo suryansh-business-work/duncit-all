@@ -18,7 +18,6 @@ import { pause } from './util/time.ts';
 
 const JANITOR_MS = 5 * 60_000;
 const HOUR_MS = 60 * 60_000;
-const LOGIN_CHECK_MS = 6 * HOUR_MS;
 
 const config = readConfig(process.env);
 
@@ -66,17 +65,14 @@ const janitor = setInterval(() => {
   manager.sweep().catch((error: unknown) => log.warn('janitor.failed', { name: errorName(error) }));
 }, JANITOR_MS);
 
-const checkLogin = (): void => {
-  monitor.check().catch((error: unknown) => log.warn('login.check_failed', { name: errorName(error) }));
-};
-const loginTimer = setInterval(checkLogin, LOGIN_CHECK_MS);
+let stopLoginChecks = (): void => {};
 
 let stopping = false;
 const stop = async (): Promise<void> => {
   if (stopping) return;
   stopping = true;
   clearInterval(janitor);
-  clearInterval(loginTimer);
+  stopLoginChecks();
   server.close();
   await manager.shutdown();
   process.exit(0);
@@ -89,5 +85,5 @@ for (const signal of ['SIGTERM', 'SIGINT'] as const) {
 
 server.listen(config.port, () => {
   log.info('started', { port: config.port, max_sessions: config.maxSessions });
-  checkLogin();
+  stopLoginChecks = monitor.watch();
 });

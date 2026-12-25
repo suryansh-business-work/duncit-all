@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LoginMonitor, loginStateOf, type LoginProbe } from '../src/login.ts';
 import { operations } from './helpers/quiet.ts';
 
@@ -76,5 +76,37 @@ describe('LoginMonitor', () => {
     expect(found.status().state).toBe('VERIFICATION_REQUIRED');
     found.report('ALONE');
     expect(found.status().state).toBe('VERIFICATION_REQUIRED');
+  });
+});
+
+describe('the schedule', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('looks at start and every six hours, until it is stopped', async () => {
+    vi.useFakeTimers();
+    const probe = vi.fn(async () => SIGNED_IN);
+    const stop = monitor(probe).watch();
+    expect(probe).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(6 * 60 * 60 * 1000 - 1);
+    expect(probe).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(probe).toHaveBeenCalledTimes(2);
+    stop();
+    await vi.advanceTimersByTimeAsync(12 * 60 * 60 * 1000);
+    expect(probe).toHaveBeenCalledTimes(2);
+  });
+
+  it('logs a look that could not start, and keeps the schedule', async () => {
+    vi.useFakeTimers();
+    const busy = vi.fn((): boolean => {
+      throw new Error('no session list');
+    });
+    const stop = monitor(async () => SIGNED_IN, busy).watch();
+    await vi.advanceTimersByTimeAsync(6 * 60 * 60 * 1000);
+    expect(busy).toHaveBeenCalledTimes(2);
+    expect(operations()).toContain('login.check_failed');
+    stop();
   });
 });

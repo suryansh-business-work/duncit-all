@@ -6,6 +6,9 @@ import { VERIFICATION, hostOf } from './meet/classify.ts';
  * only looks: signing in is done by a person (docker-login.sh), no password is
  * stored anywhere, and a verification page is reported, never answered.
  */
+/** How often the worker looks again, besides at start and before a meeting. */
+const CHECK_EVERY_MS = 6 * 60 * 60 * 1000;
+
 export type LoginState = 'SIGNED_IN' | 'LOGIN_REQUIRED' | 'VERIFICATION_REQUIRED' | 'UNKNOWN';
 
 export interface LoginStatus {
@@ -65,6 +68,16 @@ export class LoginMonitor {
     }
     await this.running;
     return this.status();
+  }
+
+  /** Looks now and then every six hours. Returns how to stop. */
+  watch(): () => void {
+    const look = (): void => {
+      this.check().catch((error: unknown) => log.warn('login.check_failed', { name: errorName(error) }));
+    };
+    look();
+    const timer = setInterval(look, CHECK_EVERY_MS);
+    return () => clearInterval(timer);
   }
 
   /** Resolves once no check is using the profile. */

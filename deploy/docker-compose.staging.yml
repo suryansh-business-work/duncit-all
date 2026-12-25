@@ -675,6 +675,8 @@ services:
       MAX_SESSIONS: "1"
     volumes:
       - meeting-worker-work:/work
+      # The saved Chromium profile holding the notetaker's Google sign-in: its own volume, one per stack.
+      - meeting-worker-profile:/profile
     networks:
       - meeting-net
     healthcheck:
@@ -715,3 +717,4 @@ volumes:
   simulator-work:
   simulator-render-work:
   meeting-worker-work:
+  meeting-worker-profile:

@@ -800,6 +800,13 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   ],
   // The Support Dashboard became the live queues plus the desk's charts for a period.
   "support.dashboard.subtitle": ["Live overview of safety alerts, callbacks, tickets and chats awaiting your team."],
+  // The note taker signs in as its Google account, and keeps the audio to be played.
+  "notetaker.language.auto": ["Detect automatically"],
+  "notetaker.language.mixed": ["Hindi + English"],
+  "notetaker.tech.settings.botNameHint": ["The name the bot joins the Google Meet under."],
+  "notetaker.tech.settings.defaultLanguageHint": ["Used by a console that has no language of its own. “Hindi + English” suits most Indian meetings."],
+  "notetaker.tech.settings.alone_minutes": ["Leave when alone for (minutes)"],
+  "notetaker.tech.settings.audio_retention_hours": ["Keep audio after transcribing (hours, 0 = delete at once)"],
   // The carrier bridge rings the agent first, then the contact.
   "crm.call.introCarrier": [
     "Duncit calls this contact from the carrier’s number below, then rings your phone and joins you in.",

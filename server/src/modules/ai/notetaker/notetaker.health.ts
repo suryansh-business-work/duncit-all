@@ -8,7 +8,7 @@ import { startOfAppDay } from '@utils/app-time';
 import { NOTETAKER_NOTES_TASK, NOTETAKER_STATUSES } from './notetaker.constants';
 import { NotetakerMeetingModel } from './notetaker.model';
 import { notetakerSettingsService } from './notetakerSettings.service';
-import { isWorkerConfigured, meetingWorker, type WorkerLoad } from './notetaker.worker.client';
+import { isWorkerConfigured, meetingWorker, type WorkerLoad, type WorkerLogin } from './notetaker.worker.client';
 import { pauseReason, readHost } from './notetaker.pressure';
 
 async function workerReading(): Promise<{ configured: boolean; load: WorkerLoad | null; error: string }> {
@@ -20,9 +20,14 @@ async function workerReading(): Promise<{ configured: boolean; load: WorkerLoad 
   }
 }
 
+/** A worker from before the sign-in check, or one that is down, answers nothing: that is UNKNOWN. */
+const loginReading = async (): Promise<WorkerLogin> =>
+  (await isWorkerConfigured()) ? meetingWorker.login().catch(() => ({ state: 'UNKNOWN' as const, checked_at: null })) : { state: 'UNKNOWN', checked_at: null };
+
 export async function notetakerHealth(now = new Date()) {
   const today = startOfAppDay(now);
-  const [settings, host, worker, grouped, meetingsToday, failedToday, cost] = await Promise.all([
+  const [login, settings, host, worker, grouped, meetingsToday, failedToday, cost] = await Promise.all([
+    loginReading(),
     notetakerSettingsService.get(),
     readHost(),
     workerReading(),
@@ -37,6 +42,8 @@ export async function notetakerHealth(now = new Date()) {
     worker_configured: worker.configured,
     worker_reachable: worker.load !== null,
     worker_error: worker.error,
+    login_state: login.state,
+    login_checked_at: login.checked_at,
     worker_active: worker.load?.active ?? 0,
     worker_max: worker.load?.max ?? 0,
     worker_cpu_percent: worker.load?.cpu_percent ?? null,

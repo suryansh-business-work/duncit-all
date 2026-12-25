@@ -13,6 +13,8 @@ import { meetingWorker, WorkerRefusal, type WorkerSession } from './notetaker.wo
 import { pauseReason, readHost } from './notetaker.pressure';
 import { storeAndTranscribe } from './notetaker.speech';
 import { event, updateWithEvent } from './notetaker.events';
+import { alertFailure } from './notetaker.alerts';
+import { attachDuplicates, shareOutcome } from './notetaker.duplicates';
 
 const SOON_MS = 60_000;
 
@@ -31,7 +33,7 @@ export async function queueDue(settings: NotetakerSettingsValues, now = new Date
  * was held back, instead of sending the bot into a call that is long over. Retry queues it again.
  */
 export async function expireQueued(now = new Date()): Promise<number> {
-  const stale = await NotetakerMeetingModel.find({ status: 'QUEUED', scheduled_at: { $lt: new Date(now.getTime() - QUEUE_EXPIRY_MS) } }).lean<LeanNotetakerMeeting[]>();
+  const stale = await NotetakerMeetingModel.find({ status: 'QUEUED', shared_from: null, scheduled_at: { $lt: new Date(now.getTime() - QUEUE_EXPIRY_MS) } }).lean<LeanNotetakerMeeting[]>();
   let expired = 0;
   for (const meeting of stale) {
     const held = [...meeting.events].reverse().find((entry) => entry.action === 'WAITING')?.note ?? '';
@@ -40,7 +42,10 @@ export async function expireQueued(now = new Date()): Promise<number> {
       { _id: meeting._id, status: 'QUEUED' },
       { $set: { status: 'FAILED', failure_code: 'QUEUE_EXPIRED', failure_reason: reason }, $push: { events: event('FAILED', 'system', reason) } }
     );
-    expired += res.modifiedCount;
+    if (!res.modifiedCount) continue;
+    expired += 1;
+    await alertFailure(meeting._id);
+    await shareOutcome(meeting._id);
   }
   return expired;
 }
@@ -63,7 +68,7 @@ export async function joinBlocker(settings: NotetakerSettingsValues): Promise<st
 /** Send the bot to the oldest queued meeting of a console that is on. */
 export async function startNext(settings: NotetakerSettingsValues): Promise<'STARTED' | 'NOTHING' | 'PAUSED'> {
   const on = settings.sources.filter((s) => s.enabled);
-  const next = await NotetakerMeetingModel.findOne({ status: 'QUEUED', source: { $in: on.map((s) => s.source) } })
+  const next = await NotetakerMeetingModel.findOne({ status: 'QUEUED', shared_from: null, source: { $in: on.map((s) => s.source) } })
     .sort({ scheduled_at: 1, created_at: 1 })
     .lean<LeanNotetakerMeeting>();
   if (!next) return 'NOTHING';
@@ -82,6 +87,12 @@ export async function startNext(settings: NotetakerSettingsValues): Promise<'STA
       max_minutes: settings.max_minutes,
       segment_seconds: settings.segment_seconds,
       alone_minutes: settings.alone_minutes,
+      starts_at: new Date(next.scheduled_at ?? next.created_at).toISOString(),
+      wait_minutes: settings.no_show_minutes,
+      admission_timeout_seconds: settings.admission_minutes * 60,
+      silence_minutes: settings.silence_minutes,
+      silence_warning_minutes: settings.silence_warning_minutes,
+      silence_message: settings.silence_message,
       consent_message: on.find((s) => s.source === next.source)?.consent_message || settings.consent_message,
     });
   } catch (error) {
@@ -91,6 +102,8 @@ export async function startNext(settings: NotetakerSettingsValues): Promise<'STA
     }
     const message = error instanceof Error ? error.message : 'The bot could not be started.';
     await updateWithEvent(next._id, { status: 'FAILED', failure_code: 'START_FAILED', failure_reason: message, join_attempts: attempt }, event('FAILED', 'system', message));
+    await alertFailure(next._id);
+    await shareOutcome(next._id);
     return 'STARTED';
   }
   await updateWithEvent(
@@ -149,6 +162,8 @@ export async function follow(meeting: LeanNotetakerMeeting): Promise<void> {
     const lost = 'The meeting worker restarted and lost this meeting.';
     const set = meeting.segments.length ? { status: 'PROCESSING', ended_at: new Date(), failure_reason: lost } : { status: 'FAILED', failure_code: 'WORKER_LOST', failure_reason: lost };
     await updateWithEvent(meeting._id, set, event(meeting.segments.length ? 'LEFT' : 'FAILED', 'system', lost));
+    await alertFailure(meeting._id);
+    await shareOutcome(meeting._id);
     return;
   }
   const added = await collectSegments(meeting, session);
@@ -159,12 +174,14 @@ export async function follow(meeting: LeanNotetakerMeeting): Promise<void> {
   if (note) pushes.events = event(note, 'system', session.reason ?? '');
   if (Object.keys(pushes).length) update.$push = pushes;
   await NotetakerMeetingModel.updateOne({ _id: meeting._id }, update);
+  if (set.status === 'FAILED') await alertFailure(meeting._id);
+  await shareOutcome(meeting._id);
   if (session.state === 'LEFT' || session.state === 'FAILED') await meetingWorker.close(session.id);
 }
 
 /** Every meeting the bot is in. One meeting's trouble never stops the others. */
 export async function followLive(): Promise<void> {
-  const live = await NotetakerMeetingModel.find({ status: { $in: LIVE_STATUSES } }).lean<LeanNotetakerMeeting[]>();
+  const live = await NotetakerMeetingModel.find({ status: { $in: LIVE_STATUSES }, shared_from: null }).lean<LeanNotetakerMeeting[]>();
   for (const meeting of live) {
     await follow(meeting).catch((error: unknown) => logs.server.error('notetaker', 'follow', { error, meeting_id: String(meeting._id) }));
   }
@@ -175,6 +192,7 @@ export async function tick(): Promise<void> {
   await followLive();
   if (!settings.enabled) return;
   await queueDue(settings);
+  await attachDuplicates();
   await expireQueued();
   await startNext(settings);
 }

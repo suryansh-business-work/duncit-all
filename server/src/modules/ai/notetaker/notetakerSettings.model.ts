@@ -55,6 +55,16 @@ export interface NotetakerSettingsValues {
   max_minutes: number;
   segment_seconds: number;
   alone_minutes: number;
+  /** How long, from the meeting time, the bot waits for a first person. */
+  no_show_minutes: number;
+  /** How long, from the meeting time, the bot waits to be let in. */
+  admission_minutes: number;
+  /** Leave after this much silence; 0 turns the rule off. */
+  silence_minutes: number;
+  silence_warning_minutes: number;
+  silence_message: string;
+  /** Who hears that the sign-in is gone; blank means every Super Admin. */
+  alert_email: string;
   audio_retention_hours: number;
   transcript_retention_days: number;
   pause_cpu_percent: number;
@@ -67,7 +77,7 @@ export interface NotetakerSettingsValues {
 
 /**
  * Off until Tech turns it on; one meeting at a time on the shared VPS; audio
- * gone as soon as it is transcribed. Every value is editable in Tech › Notetaker.
+ * kept 30 days. Every value is editable in Tech › Notetaker.
  */
 export const NOTETAKER_DEFAULTS: NotetakerSettingsValues = {
   enabled: false,
@@ -84,8 +94,14 @@ export const NOTETAKER_DEFAULTS: NotetakerSettingsValues = {
   max_concurrent: 1,
   max_minutes: 120,
   segment_seconds: 300,
-  alone_minutes: 5,
-  audio_retention_hours: 0,
+  alone_minutes: 3,
+  no_show_minutes: 15,
+  admission_minutes: 15,
+  silence_minutes: 15,
+  silence_warning_minutes: 1,
+  silence_message: 'Nobody has spoken for a while, so the note taker will leave in a minute. Say something to keep it in the call.',
+  alert_email: '',
+  audio_retention_hours: 720,
   transcript_retention_days: 180,
   pause_cpu_percent: 85,
   pause_memory_percent: 90,
@@ -101,6 +117,8 @@ export interface NotetakerSettingsDoc {
   values: Partial<NotetakerSettingsValues>;
   updated_by: string;
   updated_at: Date;
+  /** The sign-in alert was sent; cleared once signed in again. */
+  login_alerted_at: Date | null;
 }
 
 const settingsSchema = new Schema<NotetakerSettingsDoc>(
@@ -108,6 +126,7 @@ const settingsSchema = new Schema<NotetakerSettingsDoc>(
     key: { type: String, required: true, unique: true, default: 'default' },
     values: { type: Schema.Types.Mixed, default: {} },
     updated_by: { type: String, default: '' },
+    login_alerted_at: { type: Date, default: null },
   },
   { collection: 'notetaker_settings', minimize: false, timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );

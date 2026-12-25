@@ -20,12 +20,13 @@ jest.mock('@modules/platform/tech/tech.service', () => ({
 jest.mock('../../notetaker.worker.client', () => ({
   ...jest.requireActual('../../notetaker.worker.client'),
   isWorkerConfigured: jest.fn(),
-  meetingWorker: { load: jest.fn(), start: jest.fn(), session: jest.fn(), leave: jest.fn(), segment: jest.fn(), dropSegment: jest.fn(), close: jest.fn() },
+  meetingWorker: { load: jest.fn(), login: jest.fn(), checkLogin: jest.fn(), start: jest.fn(), session: jest.fn(), leave: jest.fn(), segment: jest.fn(), dropSegment: jest.fn(), close: jest.fn() },
 }));
 jest.mock('@modules/ai/speech/job/speech.jobs', () => ({ ...jest.requireActual('@modules/ai/speech/job/speech.jobs'), enqueueTranscription: jest.fn() }));
 jest.mock('@services/openai/openai.client', () => ({ ...jest.requireActual('@services/openai/openai.client'), openaiChat: jest.fn() }));
 jest.mock('@modules/ai/prompt/prompt.service', () => ({ ...jest.requireActual('@modules/ai/prompt/prompt.service'), resolvePrompt: jest.fn() }));
 jest.mock('../../notetaker.calendar', () => ({ syncAllCalendars: jest.fn() }));
+jest.mock('@services/email/email.service', () => ({ sendHtmlEmail: jest.fn(async () => ({})) }));
 
 import { enqueueTranscription } from '@modules/ai/speech/job/speech.jobs';
 import { openaiChat } from '@services/openai/openai.client';
@@ -70,6 +71,8 @@ beforeEach(() => {
   mockHost.cpu = 10;
   mockHost.memory = 40;
   worker.load.mockResolvedValue(IDLE);
+  worker.login.mockResolvedValue({ state: 'SIGNED_IN', checked_at: '2026-12-25T06:00:00.000Z' });
+  worker.checkLogin.mockResolvedValue({ state: 'SIGNED_IN', checked_at: null });
   prompt.mockResolvedValue({ content: 'PROMPT', model: '' });
   chat.mockResolvedValue({ ok: true, content: NOTES_JSON, model: 'm', usage: {} });
 });
@@ -210,7 +213,8 @@ describe('queue and join', () => {
     expect(await expireQueued()).toBe(2);
     const failed = await reloadMeeting(held._id);
     expect(failed).toMatchObject({ status: 'FAILED', failure_code: 'QUEUE_EXPIRED', failure_reason: 'The bot could not join: the meeting waited 30 minutes in the queue. The meeting worker is not reachable.' });
-    expect(failed.events.at(-1)).toMatchObject({ action: 'FAILED', by: 'system' });
+    // The owner is told why, and that is on the meeting too.
+    expect(failed.events.slice(-2)).toMatchObject([{ action: 'FAILED', by: 'system' }, { action: 'ALERTED', by: 'system' }]);
     expect((await reloadMeeting(bare._id)).failure_reason).toBe('The bot could not join: the meeting waited 30 minutes in the queue.');
     expect([(await reloadMeeting(fresh._id)).status, (await reloadMeeting(scheduled._id)).status, (await reloadMeeting(recording._id)).status]).toEqual(['QUEUED', 'SCHEDULED', 'RECORDING']);
     expect(await expireQueued()).toBe(0);
@@ -237,7 +241,13 @@ describe('queue and join', () => {
       display_name: 'Duncit AI Note Taker',
       max_minutes: 120,
       segment_seconds: 300,
-      alone_minutes: 5,
+      alone_minutes: 3,
+      starts_at: new Date(first.scheduled_at as Date).toISOString(),
+      wait_minutes: 15,
+      admission_timeout_seconds: 900,
+      silence_minutes: 15,
+      silence_warning_minutes: 1,
+      silence_message: NOTETAKER_DEFAULTS.silence_message,
       consent_message: NOTETAKER_DEFAULTS.consent_message,
     });
     const after = await reloadMeeting(first._id);
@@ -632,12 +642,15 @@ describe('finishing', () => {
 });
 
 describe('scheduler', () => {
-  it('ticks the engine and reads calendars and retention on their own beat', async () => {
+  it('ticks the engine, reads calendars every minute and watches the sign-in only while switched on', async () => {
     await runNotetakerTick();
     expect(syncAllCalendars).not.toHaveBeenCalled();
+    expect(worker.login).not.toHaveBeenCalled();
     await NotetakerSettingsModel.create({ key: 'default', values: ON });
-    for (let i = 0; i < 45; i += 1) await runNotetakerTick();
-    expect(syncAllCalendars).toHaveBeenCalledTimes(1);
+    // Three ticks of 20 seconds: one calendar read a minute.
+    for (let i = 0; i < 6; i += 1) await runNotetakerTick();
+    expect(syncAllCalendars).toHaveBeenCalledTimes(2);
+    expect(worker.login).toHaveBeenCalledTimes(6);
   });
 
   it('does not run a timer under test', () => {
@@ -681,6 +694,9 @@ describe('health', () => {
   it('reads the worker load, or its error', async () => {
     (isWorkerConfigured as jest.Mock).mockResolvedValue(true);
     const ok = await notetakerHealth();
+    expect(ok).toMatchObject({ login_state: 'SIGNED_IN', login_checked_at: '2026-12-25T06:00:00.000Z' });
+    worker.login.mockRejectedValueOnce(new Error('404'));
+    expect(await notetakerHealth()).toMatchObject({ login_state: 'UNKNOWN', login_checked_at: null });
     expect(ok).toMatchObject({ worker_configured: true, worker_reachable: true, worker_error: '', worker_max: 1, worker_memory_percent: 10, worker_disk_free_gb: 100, paused: false, ai_cost_today_usd: 0 });
     worker.load.mockRejectedValueOnce(new Error('timeout'));
     expect(await notetakerHealth()).toMatchObject({ worker_reachable: false, worker_error: 'timeout' });

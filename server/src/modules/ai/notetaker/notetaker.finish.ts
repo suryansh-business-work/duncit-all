@@ -15,6 +15,7 @@ import { meetingLines } from './notetaker.transcript';
 import { writeNotes } from './notetaker.notes';
 import { event, updateWithEvent } from './notetaker.events';
 import { planSafely } from './notetaker.delivery.plan';
+import { shareOutcome } from './notetaker.duplicates';
 
 const HOUR_MS = 3_600_000;
 const DAY_MS = 24 * HOUR_MS;
@@ -29,13 +30,14 @@ export async function makeNotes(meeting: LeanNotetakerMeeting, by = 'system'): P
   } else {
     await updateWithEvent(meeting._id, { status: 'COMPLETED', notes_status: 'FAILED', notes_error: result.message }, event('NOTES_FAILED', by, result.message));
   }
+  await shareOutcome(meeting._id);
 }
 
 const settled = (meeting: LeanNotetakerMeeting) => meeting.segments.every((s) => s.status === 'DONE' || s.status === 'FAILED');
 
 /** Meetings whose recording is over and fully transcribed get their notes. */
 export async function finishProcessing(): Promise<number> {
-  const processing = await NotetakerMeetingModel.find({ status: 'PROCESSING' }).lean<LeanNotetakerMeeting[]>();
+  const processing = await NotetakerMeetingModel.find({ status: 'PROCESSING', shared_from: null }).lean<LeanNotetakerMeeting[]>();
   let done = 0;
   for (const meeting of processing.filter(settled)) {
     await makeNotes(meeting).catch((error: unknown) => logs.server.error('notetaker', 'notes', { error, meeting_id: String(meeting._id) }));
@@ -71,7 +73,12 @@ export async function deleteAudio(meeting: LeanNotetakerMeeting, onlySettled: bo
 export async function purgeMeeting(meeting: LeanNotetakerMeeting): Promise<void> {
   await deleteAudio(meeting, false);
   const ids = meeting.segments.map((s) => s.transcript_id).filter((id) => Types.ObjectId.isValid(id));
-  if (ids.length) await TranscriptModel.deleteMany({ _id: { $in: ids.map((id) => new Types.ObjectId(id)) } });
+  if (ids.length) {
+    // A meeting that shared this call still reads these transcripts.
+    const shared = await NotetakerMeetingModel.find({ _id: { $ne: meeting._id }, 'segments.transcript_id': { $in: ids } }).distinct('segments.transcript_id');
+    const own = ids.filter((id) => !shared.includes(id));
+    await TranscriptModel.deleteMany({ _id: { $in: own.map((id) => new Types.ObjectId(id)) } });
+  }
   await NotetakerMeetingModel.deleteOne({ _id: meeting._id });
 }
 
@@ -80,7 +87,8 @@ export async function applyRetention(settings: Pick<NotetakerSettingsValues, 'au
   const audioBefore = new Date(now - settings.audio_retention_hours * HOUR_MS);
   const withAudio = await NotetakerMeetingModel.find({
     status: { $in: ['COMPLETED', 'FAILED', 'CANCELLED'] },
-    updated_at: { $lte: audioBefore },
+    // Counted from the end of the meeting: a later edit or a played recording does not keep audio longer.
+    $or: [{ ended_at: { $lte: audioBefore } }, { ended_at: null, created_at: { $lte: audioBefore } }],
     'segments.file_id': { $gt: '' },
   }).lean<LeanNotetakerMeeting[]>();
   let audio = 0;

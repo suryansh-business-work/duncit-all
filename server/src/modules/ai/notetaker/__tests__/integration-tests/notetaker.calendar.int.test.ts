@@ -194,3 +194,87 @@ describe('auto-join and sync', () => {
     expect(new Types.ObjectId(String(OWNER)).equals(cal.user_id)).toBe(true);
   });
 });
+
+describe('keeping the meetings in step with the calendar', () => {
+  const link = 'https://meet.google.com/abc-defg-hij';
+  const at = soon(60);
+  const invite = (over: Record<string, unknown> = {}) => ({ id: 'e1', summary: 'Pitch', hangoutLink: link, start: { dateTime: at }, ...over });
+  const only = async () => (await NotetakerMeetingModel.findOne().lean()) as NonNullable<Awaited<ReturnType<typeof NotetakerMeetingModel.findOne>>>;
+  const answer = (...items: unknown[]) => fetchMock.mockResolvedValueOnce(events(items));
+  let cal: NotetakerCalendarFields;
+
+  beforeEach(async () => {
+    cal = await connected();
+    answer(invite());
+    await syncCalendar(cal);
+  });
+
+  it('asks for cancelled events too', () => {
+    expect(String(fetchMock.mock.calls[0][0])).toContain('showDeleted=true');
+  });
+
+  it('moves and renames a meeting the bot has not gone to', async () => {
+    const moved = soon(120);
+    answer(invite({ summary: 'Pitch v2', hangoutLink: 'https://meet.google.com/xyz-abcd-efg', start: { dateTime: moved } }));
+    expect(await syncCalendar(cal)).toBe(0);
+    const row = await only();
+    expect(row).toMatchObject({ title: 'Pitch v2', meeting_url: 'https://meet.google.com/xyz-abcd-efg', status: 'SCHEDULED', scheduled_at: new Date(moved) });
+    expect(row.events.map((e) => e.action)).toEqual(['CALENDAR_ADDED', 'CALENDAR_UPDATED']);
+    // Nothing changed since: nothing more is written.
+    answer(invite({ summary: 'Pitch v2', hangoutLink: 'https://meet.google.com/xyz-abcd-efg', start: { dateTime: moved } }));
+    await syncCalendar(cal);
+    expect((await only()).events).toHaveLength(2);
+  });
+
+  it.each([
+    ['cancelled', { status: 'cancelled' }],
+    ['declined', { attendees: [{ self: false, responseStatus: 'accepted' }, { self: true, responseStatus: 'declined' }] }],
+    ['left without a Meet link', { hangoutLink: '' }],
+  ])('cancels a meeting whose event is %s, and brings it back when the event returns', async (_name, change) => {
+    answer(invite(change));
+    await syncCalendar(cal);
+    expect(await only()).toMatchObject({ status: 'CANCELLED', calendar_cancelled: true });
+    answer(invite());
+    await syncCalendar(cal);
+    const row = await only();
+    expect(row).toMatchObject({ status: 'SCHEDULED', calendar_cancelled: false });
+    expect(row.events.map((e) => e.action)).toEqual(['CALENDAR_ADDED', 'CALENDAR_CANCELLED', 'CALENDAR_UPDATED']);
+  });
+
+  it('never adds a meeting for an invite that was declined', async () => {
+    await NotetakerMeetingModel.deleteMany({});
+    answer(invite({ attendees: [{ self: true, responseStatus: 'declined' }] }));
+    expect(await syncCalendar(cal)).toBe(0);
+    expect(await NotetakerMeetingModel.countDocuments()).toBe(0);
+  });
+
+  it('leaves a meeting cancelled by hand cancelled', async () => {
+    await NotetakerMeetingModel.updateOne({}, { $set: { status: 'CANCELLED' } });
+    answer(invite({ summary: 'Renamed' }));
+    await syncCalendar(cal);
+    expect(await only()).toMatchObject({ status: 'CANCELLED', title: 'Pitch' });
+  });
+
+  const oneEvent = (status: number, body: unknown = {}) => fetchMock.mockResolvedValueOnce({ ok: status < 400, status, json: async () => body } as unknown as Response);
+
+  it.each([404, 410])('asks about an event that left the list and cancels it when Google answers %i', async (status) => {
+    answer();
+    oneEvent(status);
+    await syncCalendar(cal);
+    expect(String(fetchMock.mock.calls.at(-1)?.[0])).toMatch(/\/events\/e1$/);
+    expect(await only()).toMatchObject({ status: 'CANCELLED', calendar_cancelled: true });
+  });
+
+  it('follows an event that moved beyond the next day, and leaves it alone when Google cannot say', async () => {
+    const later = soon(60 * 48);
+    answer();
+    oneEvent(200, invite({ start: { dateTime: later } }));
+    await syncCalendar(cal);
+    expect(await only()).toMatchObject({ status: 'SCHEDULED', scheduled_at: new Date(later) });
+    await NotetakerMeetingModel.updateOne({}, { $set: { scheduled_at: new Date(at) } });
+    answer();
+    oneEvent(500);
+    await syncCalendar(cal);
+    expect((await only()).status).toBe('SCHEDULED');
+  });
+});

@@ -11,6 +11,7 @@ import { workerUnavailableReason } from '../notetaker.worker.client';
 import { notetakerDeliveryService, toDeliveryView } from '../notetaker.delivery.service';
 import { notetakerSettingsService } from '../notetakerSettings.service';
 import { meetingLines, searchLines } from '../notetaker.transcript';
+import { openRecording, recordingParts } from '../notetaker.recording';
 import { exportMeeting, toView } from '../notetaker.view';
 
 const TABLE: TableEntityConfig = {
@@ -48,6 +49,9 @@ type Id = { id: string };
 
 const settingsView = (settings: Awaited<ReturnType<typeof notetakerSettingsService.get>>) => ({ ...settings, updated_at: settings.updated_at?.toISOString() ?? null });
 export const notetakerResolvers = {
+  NotetakerMeeting: {
+    has_recording: async (meeting: Pick<LeanNotetakerMeeting, 'segments' | 'shared_from'>) => (await recordingParts(meeting)).length > 0,
+  },
   Query: {
     async notetakerMeetingsTable(_: unknown, args: { source: NotetakerSource; bucket?: NotetakerBucket | null; link_entity_id?: string | null; query?: TableQueryInput | null }, ctx: Ctx) {
       const user = requireAuth(ctx);
@@ -94,6 +98,7 @@ export const notetakerResolvers = {
     reviewNotetakerNotes: async (_: unknown, args: Id & { save_to_crm: boolean }, ctx: Ctx) => toView(await notetakerService.review(requireAuth(ctx), args.id, args.save_to_crm)),
     retryNotetakerDelivery: async (_: unknown, args: Id, ctx: Ctx) => toDeliveryView(await notetakerDeliveryService.retry(requireAuth(ctx), args.id)),
     cancelNotetakerDelivery: async (_: unknown, args: Id, ctx: Ctx) => toDeliveryView(await notetakerDeliveryService.cancel(requireAuth(ctx), args.id)),
+    openNotetakerRecording: (_: unknown, args: Id & { download: boolean }, ctx: Ctx) => openRecording(requireAuth(ctx), args.id, args.download),
     deleteNotetakerMeeting: (_: unknown, args: Id, ctx: Ctx) => notetakerService.remove(requireAuth(ctx), args.id),
     connectNotetakerCalendar(_: unknown, args: { source: NotetakerSource }, ctx: Ctx) {
       const user = requireAuth(ctx);

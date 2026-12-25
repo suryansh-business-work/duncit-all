@@ -236,6 +236,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'MUTATION:deleteNotetakerMeeting',
       'MUTATION:disconnectNotetakerCalendar',
       'MUTATION:joinNotetakerNow',
+      'MUTATION:openNotetakerRecording',
       'MUTATION:regenerateNotetakerNotes',
       'MUTATION:retryNotetakerDelivery',
       'MUTATION:retryNotetakerMeeting',

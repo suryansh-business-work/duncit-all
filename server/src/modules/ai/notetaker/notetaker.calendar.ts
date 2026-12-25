@@ -14,11 +14,13 @@ import {
   verifyOAuthState,
 } from '@modules/platform/mailAutomation/gmail.oauth';
 import { logs } from '@observability/log';
-import { CALENDAR_PURPOSE, CALENDAR_SCOPES, CONSOLE_URL_KEY, MEET_URL, NOTETAKER_SOURCES, type NotetakerSource } from './notetaker.constants';
+import { CALENDAR_PURPOSE, CALENDAR_SCOPES, CONSOLE_URL_KEY, NOTETAKER_SOURCES, type NotetakerSource } from './notetaker.constants';
 import { NotetakerMeetingModel } from './notetaker.model';
 import { NotetakerCalendarModel, type NotetakerCalendarFields } from './notetakerSettings.model';
 import { notetakerSettingsService } from './notetakerSettings.service';
-import { event } from './notetaker.events';
+import { applyEvent, cancelEvent, type GoogleEvent, type SyncContext } from './notetaker.calendar.events';
+
+export { meetLinkOf } from './notetaker.calendar.events';
 
 /**
  * A person's Google Calendar (read only), so the bot can go to their Meet
@@ -42,22 +44,6 @@ export function calendarSource(purpose: string | null): NotetakerSource | null {
   return NOTETAKER_SOURCES.find((s) => s === source) ?? null;
 }
 
-interface GoogleEvent {
-  id?: string;
-  status?: string;
-  summary?: string;
-  hangoutLink?: string;
-  start?: { dateTime?: string };
-  conferenceData?: { entryPoints?: { entryPointType?: string; uri?: string }[] };
-}
-
-/** The Meet link of a calendar event, when it has one the bot can join. */
-export function meetLinkOf(item: GoogleEvent): string {
-  const video = item.conferenceData?.entryPoints?.find((point) => point.entryPointType === 'video')?.uri;
-  const link = item.hangoutLink || video || '';
-  return MEET_URL.test(link) ? link : '';
-}
-
 /** The name a meeting shows as its owner. */
 export async function ownerName(userId: Types.ObjectId): Promise<string> {
   const user = await UserModel.findById(userId).select('profile.first_name profile.last_name email').lean<{ profile?: { first_name?: string; last_name?: string }; email?: string }>();
@@ -65,22 +51,44 @@ export async function ownerName(userId: Types.ObjectId): Promise<string> {
   return name || user?.email || '';
 }
 
-async function upcomingEvents(refreshToken: string, now: Date): Promise<GoogleEvent[]> {
-  const { access_token } = await refreshAccessToken(refreshToken);
+const askCalendar = (url: string, accessToken: string): Promise<Response> => fetch(url, { headers: { Authorization: `Bearer ${accessToken}` }, signal: AbortSignal.timeout(15_000) });
+
+async function upcomingEvents(accessToken: string, now: Date): Promise<GoogleEvent[]> {
   const params = new URLSearchParams({
     timeMin: now.toISOString(),
     timeMax: new Date(now.getTime() + LOOK_AHEAD_MS).toISOString(),
     singleEvents: 'true',
     orderBy: 'startTime',
-    maxResults: '50',
+    // Cancelled events are asked for too: their meetings have to be cancelled.
+    showDeleted: 'true',
+    maxResults: '250',
   });
-  const res = await fetch(`${EVENTS_URL}?${params.toString()}`, { headers: { Authorization: `Bearer ${access_token}` }, signal: AbortSignal.timeout(15_000) });
+  const res = await askCalendar(`${EVENTS_URL}?${params.toString()}`, accessToken);
   if (!res.ok) throw new Error(`Google Calendar answered ${res.status}`);
   const body = (await res.json()) as { items?: GoogleEvent[] };
   return body.items ?? [];
 }
 
-/** One person's calendar: a SCHEDULED meeting per upcoming Meet event, per console they turned auto-join on in. Returns how many were added. */
+/**
+ * A scheduled meeting whose event is no longer in the next day's list moved
+ * further away or was removed: ask about that one event.
+ */
+async function checkMissing(context: SyncContext, accessToken: string, seen: ReadonlySet<string>): Promise<void> {
+  const { calendar, now } = context;
+  const ids: string[] = await NotetakerMeetingModel.distinct('calendar_event_id', {
+    owner_id: calendar.user_id,
+    status: 'SCHEDULED',
+    calendar_event_id: { $gt: '' },
+    scheduled_at: { $gte: now, $lte: new Date(now.getTime() + LOOK_AHEAD_MS) },
+  });
+  for (const id of ids.filter((found) => !seen.has(found))) {
+    const res = await askCalendar(`${EVENTS_URL}/${encodeURIComponent(id)}`, accessToken);
+    if (res.status === 404 || res.status === 410) await cancelEvent(context, id);
+    else if (res.ok) await applyEvent(context, (await res.json()) as GoogleEvent);
+  }
+}
+
+/** One person's calendar, kept in step per console they turned auto-join on in. Returns how many meetings were added. */
 export async function syncCalendar(calendar: NotetakerCalendarFields, now = new Date()): Promise<number> {
   const live: NotetakerSource[] = [];
   for (const source of calendar.auto_join_sources) {
@@ -88,41 +96,12 @@ export async function syncCalendar(calendar: NotetakerCalendarFields, now = new 
   }
   if (!live.length) return 0;
   try {
-    const items = await upcomingEvents(openToken(calendar.refresh_token), now);
-    const settings = await notetakerSettingsService.get();
-    const name = await ownerName(calendar.user_id);
+    const { access_token } = await refreshAccessToken(openToken(calendar.refresh_token));
+    const items = await upcomingEvents(access_token, now);
+    const context: SyncContext = { calendar, sources: live, settings: await notetakerSettingsService.get(), ownerName: await ownerName(calendar.user_id), now };
     let added = 0;
-    for (const item of items) {
-      const meetingUrl = meetLinkOf(item);
-      if (!item.id || item.status === 'cancelled' || !meetingUrl || !item.start?.dateTime) continue;
-      for (const source of live) {
-        const row = settings.sources[NOTETAKER_SOURCES.indexOf(source)];
-        const result = await NotetakerMeetingModel.updateOne(
-          { owner_id: calendar.user_id, source, calendar_event_id: item.id },
-          {
-            $setOnInsert: {
-              source,
-              title: (item.summary || 'Calendar meeting').slice(0, 200),
-              meeting_url: meetingUrl,
-              bot_name: row.bot_name,
-              status: 'SCHEDULED',
-              auto_join: true,
-              scheduled_at: new Date(item.start.dateTime),
-              language: row.language || settings.default_language,
-              owner_id: calendar.user_id,
-              owner_name: name,
-              // Turning auto-join on is the owner's confirmation for their calendar meetings.
-              consent_confirmed_by: String(calendar.user_id),
-              consent_confirmed_at: now,
-              calendar_event_id: item.id,
-              events: [event('CALENDAR_ADDED', 'calendar')],
-            },
-          },
-          { upsert: true }
-        );
-        added += result.upsertedCount;
-      }
-    }
+    for (const item of items) added += await applyEvent(context, item);
+    await checkMissing(context, access_token, new Set(items.map((item) => item.id ?? '')));
     await NotetakerCalendarModel.updateOne({ user_id: calendar.user_id }, { $set: { last_synced_at: now, last_error: '' } });
     return added;
   } catch (error) {

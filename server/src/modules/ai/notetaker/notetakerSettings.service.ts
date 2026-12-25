@@ -31,7 +31,14 @@ export const settingsInput = z.object({
   max_minutes: int(5, 240),
   segment_seconds: int(60, 900),
   alone_minutes: int(1, 60),
-  audio_retention_hours: int(0, 168),
+  // Optional for the same reason as the console rows' deeper settings.
+  no_show_minutes: int(1, 60).optional(),
+  admission_minutes: int(1, 30).optional(),
+  silence_minutes: int(0, 120).optional(),
+  silence_warning_minutes: int(0, 10).optional(),
+  silence_message: z.string().trim().max(500).optional(),
+  alert_email: z.union([z.literal(''), z.email('Enter an email address, or leave it empty.')]).optional(),
+  audio_retention_hours: int(0, 2160),
   transcript_retention_days: int(0, 3650),
   pause_cpu_percent: int(50, 99),
   pause_memory_percent: int(50, 99),
@@ -48,9 +55,11 @@ function merged(stored: Partial<NotetakerSettingsValues> | undefined): Notetaker
   return { ...values, sources };
 }
 
+const sent = <T extends object>(values: T): Partial<T> => Object.fromEntries(Object.entries(values).filter(([, value]) => value !== undefined)) as Partial<T>;
+
 /** A saved row: what was sent over what is already saved for that console, WhatsApp numbers kept as digits. */
-function savedRow(sent: z.infer<typeof settingsInput>['sources'][number], current: NotetakerSourceSetting): NotetakerSourceSetting {
-  const row: NotetakerSourceSetting = { ...current, ...Object.fromEntries(Object.entries(sent).filter(([, value]) => value !== undefined)) };
+function savedRow(input: z.infer<typeof settingsInput>['sources'][number], current: NotetakerSourceSetting): NotetakerSourceSetting {
+  const row: NotetakerSourceSetting = { ...current, ...sent(input) };
   return { ...row, deliveries: row.deliveries.map((rule) => ({ ...rule, targets: rule.channel === 'WHATSAPP' ? rule.targets.map(whatsappNumber) : rule.targets })) };
 }
 
@@ -62,8 +71,9 @@ export const notetakerSettingsService = {
 
   async update(raw: unknown, by: string) {
     const input = await validate(settingsInput, raw);
-    const current = (await this.get()).sources;
-    const values = { ...input, sources: input.sources.map((row) => savedRow(row, current[NOTETAKER_SOURCES.indexOf(row.source)])) };
+    const { updated_at: _updatedAt, ...current } = await this.get();
+    const sources = input.sources.map((row) => savedRow(row, current.sources[NOTETAKER_SOURCES.indexOf(row.source)]));
+    const values = { ...current, ...sent(input), sources };
     await NotetakerSettingsModel.updateOne({ key: 'default' }, { $set: { values, updated_by: by } }, { upsert: true });
     return this.get();
   },

@@ -35,6 +35,7 @@ import {
 import CalendarMonth from './CalendarMonth';
 import CalendarList from './CalendarList';
 import EventDrawer from './EventDrawer';
+import DeleteReminderDialog from '../reminders-tab/DeleteReminderDialog';
 import ReminderFormDialog from '../reminders-tab/ReminderFormDialog';
 import { formatDate } from '@duncit/app-settings';
 import { useTranslation } from '@duncit/shell';
@@ -57,10 +58,11 @@ export default function CalendarSection() {
   const [editing, setEditing] = useState<CrmReminder | null>(null);
   const [formOpen, setFormOpen] = useState(false);
   const [selected, setSelected] = useState<CalEvent | null>(null);
+  const [removing, setRemoving] = useState<CrmReminder>();
 
   const { events, loading, refetch } = useCalendarEvents(entity, status);
-  const [toggleMut] = useMutation<any>(TOGGLE_CRM_REMINDER);
-  const [deleteMut] = useMutation<any>(DELETE_CRM_REMINDER);
+  const [toggleMut] = useMutation<unknown>(TOGGLE_CRM_REMINDER);
+  const [deleteMut] = useMutation<unknown>(DELETE_CRM_REMINDER);
 
   const step = (dir: 1 | -1) => {
     if (view === 'day') setCursor((c) => addDays(c, dir));
@@ -78,7 +80,7 @@ export default function CalendarSection() {
     if (view === 'year') return { title: format(cursor, 'yyyy'), listDays: eachDayOfInterval({ start: startOfYear(cursor), end: endOfYear(cursor) }) };
     if (view === 'upcoming') return { title: t('crm.components.upcoming'), listDays: eachDayOfInterval({ start: startOfDay(new Date()), end: addDays(new Date(), 60) }) };
     return { title: format(cursor, 'MMMM yyyy'), listDays: [] };
-  }, [view, cursor]);
+  }, [view, cursor, t]);
 
   // Clicking any event opens the details drawer (which offers jump / edit / done).
   const onEvent = (e: CalEvent) => setSelected(e);
@@ -92,9 +94,12 @@ export default function CalendarSection() {
     setSelected(null);
     refetch();
   };
-  const deleteFromDrawer = async (e: CalEvent) => {
-    if (e.reminder) await deleteMut({ variables: { id: e.reminder.id } });
+  const deleteFromDrawer = (e: CalEvent) => {
     setSelected(null);
+    setRemoving(e.reminder);
+  };
+  const remove = async (id: string) => {
+    await deleteMut({ variables: { id } });
     refetch();
   };
 
@@ -174,6 +179,7 @@ export default function CalendarSection() {
         onToggleDone={toggleFromDrawer}
         onDelete={deleteFromDrawer}
       />
+      <DeleteReminderDialog reminder={removing} remove={remove} onClose={() => setRemoving(undefined)} />
 
       <ReminderFormDialog
         open={formOpen}

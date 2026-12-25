@@ -103,7 +103,22 @@ describe('ManagedOptionList', () => {
     expect(screen.getByTestId('crm-managed-option-save')).toBeInTheDocument();
   });
 
-  it('edits a row in place and saves a non-numeric order as 0', async () => {
+  it.each(['-1', '1.5', 'abc'])('refuses %s as a place in the list and saves nothing', async (order) => {
+    renderList([listMock([parking, stage])]);
+    await screen.findByText('Parking');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Edit Parking' }));
+    fireEvent.change(screen.getByTestId('crm-managed-option-order-input').querySelector('input')!, {
+      target: { value: order },
+    });
+    fireEvent.click(saveButton());
+
+    expect(await screen.findByText(/whole number/i)).toBeInTheDocument();
+    // The row is still being edited: nothing was sent.
+    expect(screen.getByTestId('crm-managed-option-save')).toBeInTheDocument();
+  });
+
+  it('edits a row in place and saves a blank order as 0', async () => {
     const updated = vi.fn(() => ({
       data: { updateCrmManagedOption: option({ id: 'a1', name: 'Valet parking', sort_order: 0, is_active: false }) },
     }));
@@ -129,7 +144,7 @@ describe('ManagedOptionList', () => {
 
     fireEvent.change(nameInput, { target: { value: 'Valet parking' } });
     fireEvent.change(screen.getByTestId('crm-managed-option-order-input').querySelector('input')!, {
-      target: { value: 'abc' },
+      target: { value: '  ' },
     });
     fireEvent.click(screen.getByTestId('crm-managed-option-active-input').querySelector('input')!);
     fireEvent.click(saveButton());

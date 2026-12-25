@@ -15,7 +15,7 @@ import {
   type LeadReminderEntity,
 } from '../../api/reminders.gql';
 import { LeadDetailCard } from '../LeadDetailCard';
-import { ConfirmDialog } from '@duncit/dialogs';
+import DeleteReminderDialog from './DeleteReminderDialog';
 import { parseApiError } from '@duncit/utils';
 import ReminderFormDialog from './ReminderFormDialog';
 import { formatDateTime } from '@duncit/app-settings';
@@ -32,8 +32,8 @@ export default function RemindersTab({ entity, leadId }: Readonly<Props>) {
   const variables = { filter: { entity_type: entity, lead_id: leadId } };
   const { data, loading, error } = useQuery<{ crmReminders: CrmReminder[] }>(CRM_REMINDERS, { variables, fetchPolicy: 'cache-and-network' });
   const refetchQueries = [{ query: CRM_REMINDERS, variables }];
-  const [toggleMut] = useMutation<any>(TOGGLE_CRM_REMINDER, { refetchQueries });
-  const [deleteMut, { loading: deleting }] = useMutation<any>(DELETE_CRM_REMINDER, { refetchQueries });
+  const [toggleMut] = useMutation<unknown>(TOGGLE_CRM_REMINDER, { refetchQueries });
+  const [deleteMut] = useMutation<unknown>(DELETE_CRM_REMINDER, { refetchQueries });
 
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<CrmReminder | null>(null);
@@ -115,15 +115,9 @@ export default function RemindersTab({ entity, leadId }: Readonly<Props>) {
         onClose={() => setFormOpen(false)}
         onSaved={() => setFormOpen(false)}
       />
-      <ConfirmDialog
-        open={!!removing}
-        title={t('crm.components.deleteReminder')}
-        message={t('crm.calendar.deleteMessage', { vars: { title: removing?.title ?? '' } })}
-        confirmLabel={t('shell.common.delete')}
-        destructive
-        busyLabel="Working…"
-        loading={deleting}
-        onConfirm={async () => { if (removing) { await deleteMut({ variables: { id: removing.id } }); } setRemoving(null); }}
+      <DeleteReminderDialog
+        reminder={removing}
+        remove={(id) => deleteMut({ variables: { id } })}
         onClose={() => setRemoving(null)}
       />
     </LeadDetailCard>

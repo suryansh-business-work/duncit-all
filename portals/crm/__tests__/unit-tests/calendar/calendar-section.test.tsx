@@ -201,15 +201,34 @@ describe('CalendarSection', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   });
 
-  it('deletes a reminder from its drawer', async () => {
+  it('asks before deleting a reminder from its drawer, and can back out', async () => {
     const remove = vi.fn(() => ({ data: { deleteCrmReminder: true } }));
     renderSection([{ request: { query: DELETE_CRM_REMINDER, variables: { id: 'rem-3' } }, result: remove }]);
 
     const drawer = await openPill('Confirm Sunday run');
     expect(drawer.getByText('Pune Runners')).toBeInTheDocument();
     fireEvent.click(drawer.getByRole('button', { name: 'Delete' }));
+    expect(await screen.findByText('Delete "Confirm Sunday run"?')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('confirm-dialog-cancel'));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(remove).not.toHaveBeenCalled();
 
+    const again = await openPill('Confirm Sunday run');
+    fireEvent.click(again.getByRole('button', { name: 'Delete' }));
+    fireEvent.click(await screen.findByTestId('confirm-dialog-confirm'));
     await waitFor(() => expect(remove).toHaveBeenCalled());
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  });
+
+  it('keeps the question open with the reason when the delete is refused', async () => {
+    renderSection([{ request: { query: DELETE_CRM_REMINDER, variables: { id: 'rem-3' } }, error: new Error('Not yours to delete') }]);
+
+    const drawer = await openPill('Confirm Sunday run');
+    fireEvent.click(drawer.getByRole('button', { name: 'Delete' }));
+    fireEvent.click(await screen.findByTestId('confirm-dialog-confirm'));
+
+    expect(await screen.findByText('Not yours to delete')).toBeInTheDocument();
+    expect(screen.getByTestId('confirm-dialog')).toBeInTheDocument();
   });
 
   it('edits a reminder from its drawer and saves it', async () => {

@@ -10,6 +10,8 @@ export const SECTION_KIND_KEYS: Record<SectionKind, string> = {
   PRODUCT_SLIDER: 'ecommPortal.homePage.kindProductSlider',
   FLASH_SALE: 'ecommPortal.homePage.kindFlashSale',
   PROMO_BANNERS: 'ecommPortal.homePage.kindPromoBanners',
+  PRODUCT_FEATURE: 'ecommPortal.homePage.kindProductFeature',
+  PET_PODS: 'ecommPortal.homePage.kindPetPods',
   RANGE_SHOWCASE: 'ecommPortal.homePage.kindRangeShowcase',
   BRANDS: 'ecommPortal.homePage.kindBrands',
   USP_STRIP: 'ecommPortal.homePage.kindUspStrip',
@@ -29,6 +31,8 @@ export const SECTION_KIND_HINT_KEYS: Record<SectionKind, string> = {
   PRODUCT_SLIDER: 'ecommPortal.homePage.hintProductSlider',
   FLASH_SALE: 'ecommPortal.homePage.hintFlashSale',
   PROMO_BANNERS: 'ecommPortal.homePage.hintPromoBanners',
+  PRODUCT_FEATURE: 'ecommPortal.homePage.hintProductFeature',
+  PET_PODS: 'ecommPortal.homePage.hintPetPods',
   RANGE_SHOWCASE: 'ecommPortal.homePage.hintRangeShowcase',
   BRANDS: 'ecommPortal.homePage.hintBrands',
   USP_STRIP: 'ecommPortal.homePage.hintUspStrip',
@@ -50,21 +54,30 @@ export const ITEM_KINDS: ReadonlySet<SectionKind> = new Set<SectionKind>([
   'EARN_PROMO',
   'FREE_DELIVERY',
   'PAGE_INTRO',
+  'PRODUCT_FEATURE',
 ]);
 
 /** Kinds whose items the store draws with a separate phone picture. */
 export const MOBILE_IMAGE_KINDS: ReadonlySet<SectionKind> = new Set<SectionKind>(['HERO_SLIDER', 'PROMO_BANNERS']);
 
 /** Kinds whose item list may be left empty — the store then fills the band itself. */
-export const OPTIONAL_ITEM_KINDS: ReadonlySet<SectionKind> = new Set<SectionKind>(['PET_TYPES', 'FREE_DELIVERY', 'PAGE_INTRO']);
+export const OPTIONAL_ITEM_KINDS: ReadonlySet<SectionKind> = new Set<SectionKind>(['PET_TYPES', 'FREE_DELIVERY', 'PAGE_INTRO', 'PRODUCT_FEATURE']);
 
-/**
- * Kinds whose one optional item is only the band's button: the item fields
- * each uses. Every other item kind edits all of them, as many items as it likes.
- */
-export const BUTTON_ITEM_FIELDS: Partial<Record<SectionKind, readonly string[]>> = {
-  FREE_DELIVERY: ['cta_label', 'link'],
-  PAGE_INTRO: ['eyebrow', 'cta_label', 'link'],
+/** What the item editor offers for a kind that does not use every field of an item. */
+export interface ItemShape {
+  fields: readonly string[];
+  max: number;
+  addKey: string;
+  emptyKey: string;
+}
+
+const buttonShape = (fields: readonly string[]): ItemShape => ({ fields, max: 1, addKey: 'ecommPortal.homePage.addButton', emptyKey: 'ecommPortal.homePage.noButton' });
+
+/** The kinds whose items are only a button, or only a figure and its label. Every other item kind edits all the fields. */
+export const ITEM_SHAPES: Partial<Record<SectionKind, ItemShape>> = {
+  FREE_DELIVERY: buttonShape(['cta_label', 'link']),
+  PAGE_INTRO: buttonShape(['eyebrow', 'cta_label', 'link']),
+  PRODUCT_FEATURE: { fields: ['title', 'subtitle'], max: 4, addKey: 'ecommPortal.homePage.addFact', emptyKey: 'ecommPortal.homePage.noFacts' },
 };
 
 /** A line over the item editor, for the kinds whose items need explaining. */
@@ -72,11 +85,14 @@ export const ITEM_HINT_KEYS: Partial<Record<SectionKind, string>> = {
   PET_TYPES: 'ecommPortal.homePage.petTypesItemsHint',
   FREE_DELIVERY: 'ecommPortal.homePage.buttonItemHint',
   PAGE_INTRO: 'ecommPortal.homePage.pageIntroItemHint',
+  PRODUCT_FEATURE: 'ecommPortal.homePage.productFeatureItemHint',
+  PROMO_BANNERS: 'ecommPortal.homePage.promoItemHint',
 };
 
 /** A line under the section's title, for the kinds whose title works differently. */
 export const TITLE_HINT_KEYS: Partial<Record<SectionKind, string>> = {
   FREE_DELIVERY: 'ecommPortal.homePage.freeDeliveryTitleHint',
+  PRODUCT_FEATURE: 'ecommPortal.homePage.productFeatureTitleHint',
 };
 
 /** Kinds that show a chosen set of categories (none chosen = the top level). */

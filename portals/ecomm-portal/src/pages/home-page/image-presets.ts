@@ -15,15 +15,15 @@ export interface ItemImagePreset {
  */
 export const ITEM_IMAGE_PRESETS: Partial<Record<SectionKind, ItemImagePreset>> = {
   HERO_SLIDER: {
-    image: { width: 1600, height: 640, mode: 'cover' },
-    mobile: { width: 900, height: 900, mode: 'cover' },
+    image: { width: 2160, height: 900, mode: 'cover' },
+    mobile: { width: 780, height: 1160, mode: 'cover' },
   },
   PROMO_BANNERS: {
-    image: { width: 1200, height: 500, mode: 'cover' },
+    image: { width: 932, height: 980, mode: 'cover' },
     mobile: { width: 900, height: 900, mode: 'cover' },
   },
   USP_STRIP: { image: { width: 160, height: 160, mode: 'contain' } },
-  PET_TYPES: { image: { width: 640, height: 640, mode: 'contain' } },
+  PET_TYPES: { image: { width: 1256, height: 840, mode: 'cover' } },
   RANGE_SHOWCASE: { image: { width: 1200, height: 640, mode: 'contain' } },
   EARN_PROMO: { image: { width: 1200, height: 640, mode: 'contain' } },
 };

@@ -11,6 +11,7 @@ const STORE_PAGES: readonly { path: string; key: string }[] = [
   { path: '/shop', key: 'ecommPortal.homePage.linkShop' },
   { path: '/deals', key: 'ecommPortal.homePage.linkDeals' },
   { path: '/brands', key: 'ecommPortal.homePage.linkBrands' },
+  { path: '/pet-pods', key: 'ecommPortal.homePage.linkPetPods' },
   { path: '/wishlist', key: 'ecommPortal.homePage.linkWishlist' },
   { path: '/cart', key: 'ecommPortal.homePage.linkCart' },
   { path: '/track', key: 'ecommPortal.homePage.linkTrack' },

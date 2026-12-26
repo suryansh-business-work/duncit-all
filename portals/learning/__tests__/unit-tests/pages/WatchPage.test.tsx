@@ -91,7 +91,7 @@ describe('Watch page: the video', () => {
   });
 
   it('finds the video from its other-language recording too', async () => {
-    mount(staffPage([watchRow('a', { language_versions: [{ __typename: 'TutorialLanguageVersion', id: 'a-hi', language: 'hi', title: 'वीडियो', video_url: 'https://cdn.test/a-hi.mp4', thumbnail_url: 'https://cdn.test/a-hi.jpg', duration_sec: 125, chapters: [], renditions: [] }] })]), '/watch/a-hi?p=crm', [], 'a-hi');
+    mount(staffPage([watchRow('a', { language_versions: [{ __typename: 'TutorialLanguageVersion', id: 'a-hi', language: 'hi', title: 'वीडियो', description: 'कैसे', playlist: 'बुनियाद', video_url: 'https://cdn.test/a-hi.mp4', thumbnail_url: 'https://cdn.test/a-hi.jpg', duration_sec: 125, chapters: [], renditions: [] }] })]), '/watch/a-hi?p=crm', [], 'a-hi');
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Video a' })).toBeTruthy();
   });
@@ -137,6 +137,46 @@ describe('Watch page: the video', () => {
     fireEvent.click(screen.getByRole('button', { name: 'complete-a' }));
 
     expect(await within(sidebar).findByTestId('sidebar-done-a')).toBeTruthy();
+  });
+});
+
+describe('Watch page: the language the player is switched to', () => {
+  const hindi = (id: string, over: Record<string, unknown> = {}) => ({
+    __typename: 'TutorialLanguageVersion',
+    id: `${id}-hi`,
+    language: 'hi',
+    title: `वीडियो ${id}`,
+    description: `${id} कैसे काम करता है`,
+    playlist: 'कॉल की बुनियाद',
+    video_url: `https://cdn.test/${id}-hi.mp4`,
+    thumbnail_url: `https://cdn.test/${id}-hi.jpg`,
+    duration_sec: 130,
+    chapters: [],
+    renditions: [],
+    ...over,
+  });
+  const PAIRED = [watchRow('a', { pair_key: 'CRM-001', language_versions: [hindi('a')] }), watchRow('b', { pair_key: 'CRM-002', language_versions: [hindi('b')] })];
+
+  it('changes the title, filing, description and playlist at once, and the video stays the same one', async () => {
+    mount(staffPage(PAIRED));
+    expect(await screen.findByRole('heading', { level: 1, name: 'Video a' })).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'to-hi' }));
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'वीडियो a' })).toBeTruthy();
+    expect(screen.getByText('a कैसे काम करता है')).toBeTruthy();
+    expect(screen.getByText('CRM · कॉल की बुनियाद')).toBeTruthy();
+    const aside = screen.getByRole('complementary', { name: 'कॉल की बुनियाद' });
+    expect(within(aside).getByRole('group', { name: 'वीडियो b' })).toBeTruthy();
+    expect(screen.getByTestId('watch').getAttribute('data-current')).toBe('a');
+  });
+
+  it('gives a manager Edit on the recording whose words are shown', async () => {
+    session.roles = ['LEARNING_MANAGER'];
+    localStorage.setItem('learning.language', 'hi');
+    mount(staffPage(PAIRED));
+
+    expect(await screen.findByRole('button', { name: 'Edit वीडियो a' })).toBeTruthy();
   });
 });
 

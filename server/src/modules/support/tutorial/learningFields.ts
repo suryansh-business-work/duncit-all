@@ -26,7 +26,7 @@ export interface TutorialParent {
 const PAIRS = 'learningPairs';
 const PROGRESS = 'learningMyProgress';
 
-type Recording = Pick<ITutorial, '_id' | 'title' | 'language' | 'pair_key' | 'video_url' | 'thumbnail_url' | 'duration_sec' | 'chapters' | 'renditions' | 'audience' | 'portal'>;
+type Recording = Pick<ITutorial, '_id' | 'title' | 'description' | 'playlist' | 'language' | 'pair_key' | 'video_url' | 'thumbnail_url' | 'duration_sec' | 'chapters' | 'renditions' | 'audience' | 'portal'>;
 
 /**
  * The other-language recordings of the same video that the viewer may watch:
@@ -39,7 +39,7 @@ export async function languageVersions(ctx: GraphQLContext, parent: TutorialPare
   if (!key) return [];
   const pairs = await loadMany<Recording[]>(ctx, PAIRS, [key], async (keys) => {
     const docs = await TutorialModel.find({ pair_key: { $in: keys }, status: 'PUBLISHED' })
-      .select('title language pair_key video_url thumbnail_url duration_sec chapters renditions audience portal')
+      .select('title description playlist language pair_key video_url thumbnail_url duration_sec chapters renditions audience portal')
       .sort({ sort_order: 1, created_at: 1, _id: 1 })
       .lean<Recording[]>();
     const byKey = new Map<string, Recording[]>();
@@ -53,6 +53,8 @@ export async function languageVersions(ctx: GraphQLContext, parent: TutorialPare
       id: String(doc._id),
       language: doc.language,
       title: doc.title,
+      description: doc.description ?? '',
+      playlist: doc.playlist || null,
       video_url: doc.video_url,
       thumbnail_url: doc.thumbnail_url ?? '',
       duration_sec: doc.duration_sec ?? 0,

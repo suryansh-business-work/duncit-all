@@ -25,6 +25,9 @@ export interface LearningLanguageVersion {
   id: string;
   language: TutorialLanguageCode;
   title: string;
+  /** Asked for by a page that shows its own heading; left out by the others. */
+  description?: string;
+  playlist?: string | null;
   video_url: string;
   thumbnail_url: string;
   duration_sec: number;

@@ -33,6 +33,10 @@ export const learningTypeDefs = /* GraphQL */ `
     id: ID!
     language: TutorialLanguage!
     title: String!
+    "This recording's own words, so a page can follow the language chosen in the player."
+    description: String!
+    "The playlist as this recording names it."
+    playlist: String
     video_url: String!
     thumbnail_url: String!
     duration_sec: Int!

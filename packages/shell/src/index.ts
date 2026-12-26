@@ -125,6 +125,7 @@ export {
 // playlist and watched marks — one copy for the Partners app and the Learning console.
 export {
   DOWNLOAD_LEARNING,
+  rowInLanguage,
   saveLink,
   LEARNING_CAPTIONS,
   LEARNING_PAGE_SIZE,

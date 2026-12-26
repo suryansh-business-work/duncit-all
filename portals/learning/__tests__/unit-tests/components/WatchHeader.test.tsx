@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
-import { screen } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import WatchHeader from '../../../src/pages/watch/WatchHeader';
 import type { StaffLearning } from '../../../src/lib/queries';
-import { renderScreen } from '../helpers/render';
+import { renderScreen, sentNamed, type SentOperation } from '../helpers/render';
 
 vi.mock('@duncit/shell', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@duncit/shell')>()),
@@ -39,6 +39,15 @@ describe('WatchHeader', () => {
     renderScreen(<WatchHeader video={video()} portalLabel="CRM" videoUrl="https://learning.test/watch/a" editable />, {});
 
     expect(screen.getByRole('button', { name: 'Edit Making a call' })).toBeTruthy();
+  });
+
+  it.each([['a-hi', 'a-hi'], [undefined, 'a']])('opens Edit on the recording %s names, else on the video itself', async (editId, asked) => {
+    const sent: SentOperation[] = [];
+    renderScreen(<WatchHeader video={video()} portalLabel="CRM" videoUrl="https://learning.test/watch/a" editable editId={editId} />, { LearningVideo: { learningVideo: null } }, '/', sent);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Edit Making a call' }));
+
+    await waitFor(() => expect(sentNamed(sent, 'LearningVideo')[0]?.variables).toEqual({ tutorial_id: asked }));
   });
 
   it('leaves out the filing line and the description when there are none', () => {

@@ -474,6 +474,18 @@ describe('LearningWatch — theater and the next video', () => {
     expect(screen.getByRole('tab', { name: 'Videos' }).getAttribute('aria-selected')).toBe('true');
   });
 
+  it('names the next video in the chosen language, and still opens its own row', async () => {
+    vi.stubGlobal('matchMedia', (media: string) => ({ matches: true, media, addEventListener: vi.fn(), removeEventListener: vi.fn(), addListener: vi.fn(), removeListener: vi.fn() }));
+    const hindi = { id: 'b-hi', language: 'hi', title: 'वीडियो बी', video_url: 'https://cdn.test/b-hi.mp4', thumbnail_url: 'https://cdn.test/b-hi.jpg', duration_sec: 130, chapters: [], renditions: [] };
+    const onNavigate = vi.fn();
+    mountList([row('a'), row('b', { language_versions: [hindi] })], { extraTabs: [COMMENTS], language: 'hi', onNavigate });
+
+    fireEvent.click(await screen.findByRole('button', { name: /Next video: वीडियो बी/ }));
+    fireEvent.click(within(screen.getByRole('list', { name: 'Videos' })).getByText('Video b'));
+
+    expect(onNavigate).toHaveBeenCalledWith('b');
+  });
+
   it('offers only the playlist on the last video', async () => {
     vi.stubGlobal('matchMedia', (media: string) => ({ matches: true, media, addEventListener: vi.fn(), removeEventListener: vi.fn(), addListener: vi.fn(), removeListener: vi.fn() }));
     mountList(rows, { extraTabs: [COMMENTS], currentId: 'b' });

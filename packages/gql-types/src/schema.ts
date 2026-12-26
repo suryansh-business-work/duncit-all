@@ -83006,9 +83006,13 @@ export type TutorialLanguage =
 export type TutorialLanguageVersion = {
   __typename?: 'TutorialLanguageVersion';
   chapters: Array<TutorialChapter>;
+  /** This recording's own words, so a page can follow the language chosen in the player. */
+  description: Scalars['String']['output'];
   duration_sec: Scalars['Int']['output'];
   id: Scalars['ID']['output'];
   language: TutorialLanguage;
+  /** The playlist as this recording names it. */
+  playlist?: Maybe<Scalars['String']['output']>;
   renditions: Array<TutorialRendition>;
   thumbnail_url: Scalars['String']['output'];
   title: Scalars['String']['output'];

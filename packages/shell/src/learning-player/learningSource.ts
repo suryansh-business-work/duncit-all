@@ -57,6 +57,24 @@ export function learningVariants(learning: LearningVideo): LearningVariant[] {
   return variants;
 }
 
+/**
+ * A row in the words of its `language` recording, for headings and lists that
+ * follow the player's switch. Its id, files and progress stay the row's own,
+ * so the video that is open is not mounted again.
+ */
+export function rowInLanguage<T extends LearningVideo>(row: T, language: TutorialLanguageCode | undefined): T {
+  const version = row.language_versions?.find((candidate) => candidate.language === language);
+  if (!version) return row;
+  return {
+    ...row,
+    title: version.title,
+    description: version.description ?? row.description,
+    thumbnail_url: version.thumbnail_url,
+    duration_sec: version.duration_sec,
+    ...(version.playlist ? { playlist: version.playlist } : {}),
+  };
+}
+
 /** The first of the wanted languages the video has (the viewer's choice, then their locale); else its own. */
 export function pickVariant(variants: readonly LearningVariant[], wanted: readonly (string | null | undefined)[]): LearningVariant {
   const codes = wanted.map(languageCode);

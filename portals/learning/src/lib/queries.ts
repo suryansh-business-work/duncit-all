@@ -121,6 +121,8 @@ export const STAFF_LEARNINGS = gql`
           id
           language
           title
+          description
+          playlist
           video_url
           thumbnail_url
           duration_sec

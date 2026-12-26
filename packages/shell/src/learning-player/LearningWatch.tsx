@@ -8,6 +8,7 @@ import LearningPlayer from './LearningPlayer';
 import { loadPrefs } from './learningPrefs';
 import LearningPlaylist, { type LearningPlaylistCopy } from './LearningPlaylist';
 import LearningPreload from './LearningPreload';
+import { rowInLanguage } from './learningSource';
 import LearningWatchTabs, { type LearningWatchTab } from './LearningWatchTabs';
 import type { LearningList } from './types';
 import { useLearningProgress } from './useLearningProgress';
@@ -104,6 +105,8 @@ export default function LearningWatch({ list, copy, currentId: openId, language,
     onNavigate?.(id);
   };
   const nextRow = progress.nextId ? list.rows.find((row) => row.id === progress.nextId) : undefined;
+  // The up-next card speaks the chosen language; playing it still uses the row itself.
+  const nextShown = nextRow ? rowInLanguage(nextRow, language) : undefined;
   const previousRow = list.rows[list.rows.findIndex((row) => row.id === current.id) - 1];
   const builtIn = sidebar === undefined;
   const playlist = (
@@ -148,14 +151,14 @@ export default function LearningWatch({ list, copy, currentId: openId, language,
           onLanguageChange={onLanguageChange}
           startAt={startAt}
           listSlug={listSlug}
-          next={nextRow ? { title: nextRow.title, thumbnail_url: nextRow.thumbnail_url } : undefined}
+          next={nextShown ? { title: nextShown.title, thumbnail_url: nextShown.thumbnail_url } : undefined}
           showDetails={below === undefined}
           titleExtra={stats ? <LearningCountChips counts={stats} /> : undefined}
           details={below}
           theater={theater}
           onTheater={setTheater}
         />
-        {compact && inTabs && <LearningNextStrip next={nextRow} targetRef={tabsRef} />}
+        {compact && inTabs && <LearningNextStrip next={nextShown} targetRef={tabsRef} />}
         <Box ref={tabsRef}>{tabs[0] && <LearningWatchTabs tabs={[tabs[0], ...tabs.slice(1)]} />}</Box>
       </Stack>
       {column && (

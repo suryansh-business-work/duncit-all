@@ -6,6 +6,7 @@ import { paymentService } from '@modules/finance/payment/payment.service';
 import { productReviewService } from '@modules/venues/productReview/productReview.service';
 import { storeCatalogService, type StoreSearchInput } from './store.catalog.service';
 import { storeStorefrontService } from './store.storefront.service';
+import { storePetPods } from './store.petPods.service';
 import { storeCartService } from './store.cart.service';
 import {
   storeCheckoutService,
@@ -60,6 +61,7 @@ export const storeResolvers = {
     storeNavigation: () => storeStorefrontService.navigation(),
     storeHome: () => storeStorefrontService.home(),
     storePageSections: (_p: unknown, a: { page?: string | null }) => storeStorefrontService.pageSections(a.page),
+    storePetPods: (_p: unknown, a: { limit?: number | null }) => storePetPods(a.limit),
     storeSearch: (_p: unknown, a: { input: StoreSearchInput }) => storeCatalogService.search(a.input ?? {}),
     storeProduct: (_p: unknown, a: Args) => storeCatalogService.productBySlug(a.slug),
     storeProductsByIds: (_p: unknown, a: Args) => storeCatalogService.productsByIds(a.ids ?? []),

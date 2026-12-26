@@ -477,6 +477,29 @@ export const storeTypeDefs = /* GraphQL */ `
     FREE_DELIVERY
     "A heading block: title, subtitle and an optional call to action (a page's intro)."
     PAGE_INTRO
+    "One product in the spotlight: products holds the picked one, items its facts (title the figure, subtitle its words)."
+    PRODUCT_FEATURE
+    "The upcoming pet pods of the clubs picked in the settings (storePetPods lists them)."
+    PET_PODS
+  }
+
+  "An upcoming Duncit pod for pets and their people, as the store lists it: what any visitor of the pod page sees."
+  type StorePetPod {
+    id: ID!
+    title: String!
+    description: String!
+    image_url: String!
+    starts_at: String!
+    ends_at: String
+    "The venue's name, area and city; never an address line."
+    place: String!
+    "The ticket price in rupees; 0 for a free pod."
+    price: Float!
+    sold_out: Boolean!
+    "What the pod offers, e.g. Water bowls."
+    perks: [String!]!
+    club_slug: String!
+    pod_slug: String!
   }
 
   type StoreSectionItem {
@@ -498,6 +521,7 @@ export const storeTypeDefs = /* GraphQL */ `
     subtitle: String!
     items: [StoreSectionItem!]!
     collection: StoreRef
+    "The products it shows; for PROMO_BANNERS, those its items link to."
     products: [StoreProductCard!]!
     categories: [StoreCategory!]!
     pet_types: [StorePetType!]!
@@ -968,6 +992,8 @@ export const storeTypeDefs = /* GraphQL */ `
     storeHome: [StoreHomeSection!]!
     "The live sections of one storefront page; omitted = the home page."
     storePageSections(page: StoreSectionPage): [StoreHomeSection!]!
+    "The soonest upcoming pods of the clubs the operator picked (pet_pod_clubs), at most 24; empty when none is picked."
+    storePetPods(limit: Int): [StorePetPod!]!
     storeSearch(input: StoreSearchInput!): StoreSearchPage!
     "A product page by slug; null when it is not on the shelf."
     storeProduct(slug: String!): StoreProduct

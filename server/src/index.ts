@@ -354,6 +354,13 @@ async function bootstrap() {
     const result = await migrateServiceablePincodes();
     if (result.pincodes_moved > 0) logs.server.info('bootstrap', 'storeServiceablePincodes', result);
   });
+  // The pet store's home page laid out for its new design, once: old bands are
+  // switched off, never deleted.
+  await safeSeed('storeHomeDesign', async () => {
+    const { migrateHomeDesign } = await import('@modules/commerce/store/store.homeDesign.migration');
+    const result = await migrateHomeDesign();
+    if (result.sections_added > 0) logs.server.info('bootstrap', 'storeHomeDesign', result);
+  });
   await safeSeed('settings', () => settingsService.seedDefaults());
   // Marketing → Occasions: ship any built-in festival look the database does not have yet.
   await safeSeed('occasions', async () => {

@@ -58283,6 +58283,8 @@ export type Query = {
   storeAdminPetTypes: Array<StoreAdminPetType>;
   /** Cards for picked product ids, in the order given. */
   storeAdminPickerProducts: Array<StoreProductCard>;
+  /** The Duncit clubs whose pods the store can list as pet pods, by name. */
+  storeAdminPodClubs: Array<StorePodClub>;
   storeAdminProduct: StoreAdminProduct;
   storeAdminProductsTable: StoreAdminProductTablePage;
   /** The Razorpay accounts the store can take online payments with. */
@@ -58344,6 +58346,8 @@ export type Query = {
   storePageSections: Array<StoreHomeSection>;
   /** Every payment the pet store took, for its Logs › Payment logs page. */
   storePaymentsTable: PaymentTablePage;
+  /** The soonest upcoming pods of the clubs the operator picked (pet_pod_clubs), at most 24; empty when none is picked. */
+  storePetPods: Array<StorePetPod>;
   storePetType?: Maybe<StorePetTypePage>;
   /** The ShipRocket account's pickup addresses as our warehouses — reads ShipRocket, takes in any address it has that we do not, and records what it says about each. */
   storePickupLocations: StorePickupLocations;
@@ -65480,6 +65484,11 @@ export type QueryStorePageSectionsArgs = {
 
 export type QueryStorePaymentsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryStorePetPodsArgs = {
+  limit?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
@@ -77710,6 +77719,7 @@ export type StoreHomeSection = {
   items: Array<StoreSectionItem>;
   kind: StoreHomeSectionKind;
   pet_types: Array<StorePetType>;
+  /** The products it shows; for PROMO_BANNERS, those its items link to. */
   products: Array<StoreProductCard>;
   subtitle: Scalars['String']['output'];
   title: Scalars['String']['output'];
@@ -77731,7 +77741,11 @@ export type StoreHomeSectionKind =
   | 'NEWSLETTER'
   /** A heading block: title, subtitle and an optional call to action (a page's intro). */
   | 'PAGE_INTRO'
+  /** The upcoming pet pods of the clubs picked in the settings (storePetPods lists them). */
+  | 'PET_PODS'
   | 'PET_TYPES'
+  /** One product in the spotlight: products holds the picked one, items its facts (title the figure, subtitle its words). */
+  | 'PRODUCT_FEATURE'
   /** A product carousel from a collection, a category, hand-picked products or a best-seller/newest/discount list. */
   | 'PRODUCT_SLIDER'
   | 'PROMO_BANNERS'
@@ -78205,6 +78219,26 @@ export type StorePetCount = {
   slug: Scalars['String']['output'];
 };
 
+/** An upcoming Duncit pod for pets and their people, as the store lists it: what any visitor of the pod page sees. */
+export type StorePetPod = {
+  __typename?: 'StorePetPod';
+  club_slug: Scalars['String']['output'];
+  description: Scalars['String']['output'];
+  ends_at?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  image_url: Scalars['String']['output'];
+  /** What the pod offers, e.g. Water bowls. */
+  perks: Array<Scalars['String']['output']>;
+  /** The venue's name, area and city; never an address line. */
+  place: Scalars['String']['output'];
+  pod_slug: Scalars['String']['output'];
+  /** The ticket price in rupees; 0 for a free pod. */
+  price: Scalars['Float']['output'];
+  sold_out: Scalars['Boolean']['output'];
+  starts_at: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+};
+
 export type StorePetType = {
   __typename?: 'StorePetType';
   description: Scalars['String']['output'];
@@ -78293,6 +78327,13 @@ export type StorePlaceOrderResult = {
   razorpay?: Maybe<RazorpayOrder>;
   status: StoreOrderResultStatus;
   total: Scalars['Float']['output'];
+};
+
+/** A Duncit club the operator can pick for the store's pet pods. */
+export type StorePodClub = {
+  __typename?: 'StorePodClub';
+  name: Scalars['String']['output'];
+  slug: Scalars['String']['output'];
 };
 
 /** A product page. */
@@ -78915,6 +78956,8 @@ export type StoreSettings = {
   occasions: Array<StoreOccasion>;
   og_image_url: Scalars['String']['output'];
   payment_badges: Array<StorePaymentBadge>;
+  /** The clubs (by slug) whose upcoming pods the store lists as pet pods. */
+  pet_pod_clubs: Array<Scalars['String']['output']>;
   prepaid_discount_pct: Scalars['Float']['output'];
   /** The Tech-portal Razorpay account online payments use; empty = the default one. */
   razorpay_account: Scalars['String']['output'];
@@ -78971,6 +79014,7 @@ export type StoreSettingsInput = {
   occasions?: InputMaybe<Array<StoreOccasionInput>>;
   og_image_url?: InputMaybe<Scalars['String']['input']>;
   payment_badges?: InputMaybe<Array<StorePaymentBadgeInput>>;
+  pet_pod_clubs?: InputMaybe<Array<Scalars['String']['input']>>;
   prepaid_discount_pct?: InputMaybe<Scalars['Float']['input']>;
   /** A Tech-portal Razorpay entry id, or empty for the default one. */
   razorpay_account?: InputMaybe<Scalars['String']['input']>;

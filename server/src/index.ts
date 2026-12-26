@@ -71,6 +71,7 @@ import { startAppStoreReleaseScheduler } from '@modules/platform/appBuild/appSto
 import { startStoreReleaseScheduler } from '@modules/platform/appBuild/storeRelease.scheduler';
 import { startBuildRetentionScheduler } from '@modules/platform/appBuild/appBuild.retention.scheduler';
 import { startNotetakerScheduler } from '@modules/ai/notetaker/notetaker.scheduler';
+import { startReelRenderWatchdog } from '@modules/ai/reel/reel.export.cloud';
 import { RECORDING_PATH } from '@modules/ai/notetaker/notetaker.recording';
 import { buildNotetakerRecordingRouter } from '@modules/ai/notetaker/notetaker.recording.router';
 import { startAppInsightsScheduler } from '@modules/platform/analytics/appInsights/appInsights.scheduler';
@@ -945,6 +946,8 @@ async function bootstrap() {
   startBuildRetentionScheduler();
   // Meeting Notetaker: sends the bot to due meetings, follows it, stores and transcribes its audio, writes the notes.
   startNotetakerScheduler();
+  // Reel Studio cloud renders: closes, or re-dispatches, the ones whose GitHub run ended without telling us.
+  startReelRenderWatchdog();
   // Analytics > App Insights: copies Google Play's and App Store Connect's daily reports in once a day.
   startAppInsightsScheduler();
 

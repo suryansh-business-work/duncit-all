@@ -58,6 +58,10 @@ export interface IReelExport extends Document {
   /** CLOUD: sha256 of the one-time credential the runner was handed; never returned. */
   render_token_hash: string;
   render_token_expires_at: Date | null;
+  /** CLOUD: when the current attempt was handed to GitHub; its queue limit runs from here. */
+  dispatched_at: Date | null;
+  /** CLOUD: 1, or 2 after the one re-dispatch; part of the run's name, so a run is matched to its attempt. */
+  dispatch_attempt: number;
   completed_at: Date | null;
   created_at: Date;
   updated_at: Date;
@@ -88,6 +92,8 @@ const schema = new Schema<IReelExport>(
     run_url: { type: String, default: '' },
     render_token_hash: { type: String, default: '', select: false },
     render_token_expires_at: { type: Date, default: null },
+    dispatched_at: { type: Date, default: null },
+    dispatch_attempt: { type: Number, default: 1 },
     completed_at: { type: Date, default: null },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' }, collection: 'reel_exports' }

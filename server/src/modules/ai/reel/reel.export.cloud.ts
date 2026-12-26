@@ -4,10 +4,12 @@ import mongoose from 'mongoose';
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { getUrlConfigs } from '@config/url-configs';
 import { logs } from '@observability/log';
-import { dispatchWorkflow, requireGithubRepoConfig } from '@utils/github-actions';
+import { startClusterJob } from '@utils/clusterJob';
+import { dispatchWorkflow, githubRepoConfig, listWorkflowRuns, requireGithubRepoConfig, type GithubRepoConfig, type WorkflowRun } from '@utils/github-actions';
 import { sanitizeSpec, type ReelSpec } from './reel.edit';
 import { ACTIVE_EXPORT_STATUSES, ReelExportModel, type IReelExport } from './reel.export.model';
-import { CLOUD_STALE_MS, completeUpload, prepareUpload, reelExportService, toPubExport } from './reel.export.service';
+import { deleteExportFile } from './reel.export.store';
+import { completeUpload, prepareUpload, reelExportService, staleCloudFilters, toPubExport } from './reel.export.service';
 import { badInput, load, str, toPub, type ReelActor } from './reel.shared';
 
 /**
@@ -25,10 +27,21 @@ import { badInput, load, str, toPub, type ReelActor } from './reel.shared';
  * still going. With it the runner can read that reel's spec, report progress,
  * get an upload ticket for that file, and complete or fail that record — and
  * nothing else. It never gets a user session.
+ *
+ * A runner that cannot reach the server cannot report that it failed, so a
+ * watchdog (`reconcileCloudRuns`) asks GitHub how each unfinished export's run
+ * ended. A render lost to the network is dispatched once more.
  */
 
 const WORKFLOW_FILE = 'reel-render.yml';
-const TOKEN_TTL_MS = 3 * 60 * 60_000;
+export const TOKEN_TTL_MS = 3 * 60 * 60_000;
+/** The first dispatch and one more. */
+const MAX_ATTEMPTS = 2;
+const WATCHDOG_MS = 60_000;
+/** The most unfinished exports one watchdog pass looks at. */
+const WATCHDOG_BATCH = 50;
+/** Room for GitHub's clock being behind this server's when runs are listed by date. */
+const CLOCK_SKEW_MS = 5 * 60_000;
 
 export interface ReelCloudExportInput {
   muted?: boolean | null;
@@ -61,6 +74,95 @@ export function assetIdsInSpec(spec: ReelSpec): string[] {
   return [...ids];
 }
 
+/** The run's title, as `run-name` in the workflow builds it. */
+const runTitle = (doc: IReelExport): string => `Reel Render ${String(doc._id)} attempt ${doc.dispatch_attempt}`;
+
+const tokenFields = (token: string) => ({
+  render_token_hash: sha256(token),
+  render_token_expires_at: new Date(Date.now() + TOKEN_TTL_MS),
+  dispatched_at: new Date(),
+});
+
+/** Hand one attempt to GitHub. */
+async function dispatch(cfg: GithubRepoConfig, doc: IReelExport, token: string): Promise<void> {
+  const { serverUrl } = await getUrlConfigs();
+  await dispatchWorkflow(cfg, WORKFLOW_FILE, renderRef(), {
+    export_id: String(doc._id),
+    api_url: serverUrl.replace(/\/$/, ''),
+    render_token: token,
+    attempt: String(doc.dispatch_attempt),
+  });
+}
+
+const messageOf = (error: unknown): string => (error instanceof Error ? error.message : 'GitHub refused to start the render.');
+
+/**
+ * Queue a failed export once more, with a new token, so the lost run can no
+ * longer report into it. False when it has had its second attempt, is no longer
+ * going, or GitHub is not configured; the caller then closes it as FAILED.
+ */
+async function redispatch(doc: IReelExport): Promise<boolean> {
+  const cfg = await githubRepoConfig();
+  if (!cfg) return false;
+  const token = randomBytes(32).toString('hex');
+  // The claim is the update's own filter: two callers cannot both re-dispatch.
+  const next = await ReelExportModel.findOneAndUpdate(
+    { _id: doc._id, status: { $in: ACTIVE_EXPORT_STATUSES }, dispatch_attempt: { $not: { $gte: MAX_ATTEMPTS } } },
+    { $set: { ...tokenFields(token), status: 'QUEUED', dispatch_attempt: MAX_ATTEMPTS, progress: 0, run_url: '', stored_name: '' } },
+    { new: true }
+  );
+  if (!next) return false;
+  if (doc.stored_name) await deleteExportFile(doc.stored_name);
+  try {
+    await dispatch(cfg, next, token);
+  } catch (error) {
+    await reelExportService.fail(String(next._id), `The render could not be started again: ${messageOf(error)}`);
+    logs.server.warn('reel', 'cloudExportRedispatch', { export_id: String(next._id), msg: messageOf(error) });
+    return true;
+  }
+  logs.server.info('reel', 'cloudExportRedispatched', { export_id: String(next._id) });
+  return true;
+}
+
+const endedReason = (conclusion: string | null): string => {
+  if (conclusion === 'success') return 'The render run finished without delivering the file. Open its GitHub Actions run, then export again.';
+  if (conclusion === 'cancelled') return 'The render run was cancelled on GitHub. Export again.';
+  return 'The render run failed. Open its GitHub Actions run to see why, then export again.';
+};
+
+/** A run has ended and its export is still unfinished: the runner's last word never arrived. */
+async function closeEndedRun(doc: IReelExport, run: WorkflowRun): Promise<void> {
+  if (run.conclusion === 'failure' && (await redispatch(doc))) return;
+  await ReelExportModel.updateOne({ _id: doc._id, status: { $in: ACTIVE_EXPORT_STATUSES } }, { $set: { run_url: run.url } });
+  await reelExportService.fail(String(doc._id), endedReason(run.conclusion));
+  logs.server.warn('reel', 'cloudExportRunEnded', { export_id: String(doc._id), conclusion: run.conclusion, run_url: run.url });
+}
+
+/** Match every unfinished cloud export to its GitHub run and close the ones whose run has ended. */
+export async function reconcileCloudRuns(): Promise<void> {
+  const docs = await ReelExportModel.find({ engine: 'CLOUD', status: { $in: ACTIVE_EXPORT_STATUSES } })
+    .sort({ created_at: 1 })
+    .limit(WATCHDOG_BATCH);
+  if (docs.length === 0) return;
+  const cfg = await githubRepoConfig();
+  if (!cfg) return;
+  const oldest = Math.min(...docs.map((doc) => (doc.dispatched_at ?? doc.created_at).getTime()));
+  const runs = await listWorkflowRuns(cfg, WORKFLOW_FILE, new Date(oldest - CLOCK_SKEW_MS));
+  for (const doc of docs) {
+    const run = runs.find((candidate) => candidate.title === runTitle(doc));
+    if (run?.status === 'completed') await closeEndedRun(doc, run);
+  }
+}
+
+export const startReelRenderWatchdog = (): (() => void) =>
+  startClusterJob({
+    component: 'reel',
+    operation: 'renderWatchdog',
+    firstDelayMs: WATCHDOG_MS,
+    intervalMs: WATCHDOG_MS,
+    run: reconcileCloudRuns,
+  });
+
 /**
  * Start a cloud render of a reel. The record is written BEFORE the dispatch, so
  * the run always has a row to report to; when GitHub refuses, the row is kept as
@@ -76,7 +178,7 @@ export async function requestCloudExport(projectId: string, input: ReelCloudExpo
     project_id: String(project._id),
     engine: 'CLOUD',
     status: { $in: ACTIVE_EXPORT_STATUSES },
-    updated_at: { $gte: new Date(Date.now() - CLOUD_STALE_MS) },
+    $nor: staleCloudFilters(Date.now()),
   });
   if (busy) throw refuse('CONFLICT', 'A cloud render of this reel is already running. Wait for it to finish.');
   const cfg = await requireGithubRepoConfig();
@@ -97,18 +199,12 @@ export async function requestCloudExport(projectId: string, input: ReelCloudExpo
     muted: Boolean(input?.muted),
     requested_by_user_id: actor.id,
     requested_by_email: actor.email,
-    render_token_hash: sha256(token),
-    render_token_expires_at: new Date(Date.now() + TOKEN_TTL_MS),
+    ...tokenFields(token),
   });
   try {
-    const { serverUrl } = await getUrlConfigs();
-    await dispatchWorkflow(cfg, WORKFLOW_FILE, renderRef(), {
-      export_id: String(doc._id),
-      api_url: serverUrl.replace(/\/$/, ''),
-      render_token: token,
-    });
+    await dispatch(cfg, doc, token);
   } catch (error) {
-    const message = error instanceof Error ? error.message : 'GitHub refused to start the render.';
+    const message = messageOf(error);
     doc.set({ status: 'FAILED', error: message.slice(0, 500), completed_at: new Date() });
     await doc.save();
     logs.server.warn('reel', 'cloudExportDispatch', { export_id: String(doc._id), msg: message });
@@ -176,8 +272,12 @@ export async function runnerComplete(doc: IReelExport) {
   return toPubExport(await completeUpload(doc));
 }
 
-/** The runner reports why it stopped; the record keeps the reason and loses any part-file. */
-export async function runnerFail(doc: IReelExport, error: unknown): Promise<void> {
+/**
+ * The runner reports why it stopped; the record keeps the reason and loses any
+ * part-file. A render lost to the network is queued once more instead.
+ */
+export async function runnerFail(doc: IReelExport, error: unknown, network = false): Promise<void> {
+  if (network && (await redispatch(doc))) return;
   const reason = typeof error === 'string' ? str(error) : '';
   await reelExportService.fail(String(doc._id), reason || 'The cloud render failed.');
 }

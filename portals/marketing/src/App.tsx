@@ -34,6 +34,7 @@ import { websiteCampaignRoutes } from './pages/website-campaigns/routes';
 import { websiteOccasionRoutes } from './pages/website-occasions/routes';
 import AdsApprovalsPage from './pages/ads-approvals-page/AdsApprovalsPage';
 import LiveAdsPage from './pages/live-ads-page/LiveAdsPage';
+import BoostsPage from './pages/boosts-page/BoostsPage';
 import AdsSettingsPage from './pages/ads-settings-page/AdsSettingsPage';
 import IntegrationsPage from './pages/settings-page/IntegrationsPage';
 import ActivityPage from './pages/activity-page';
@@ -134,6 +135,7 @@ export default function App() {
         {/* Ads */}
         <Route path="/ads-approvals" element={authed(<AdsApprovalsPage />)} />
         <Route path="/live-ads" element={authed(<LiveAdsPage />)} />
+        <Route path="/boosts" element={authed(<BoostsPage />)} />
         <Route path="/ads-settings" element={authed(<AdsSettingsPage />)} />
         {/* Analytics */}
         <Route path="/analytics/overview" element={authed(<AnalyticsOverviewPage />)} />

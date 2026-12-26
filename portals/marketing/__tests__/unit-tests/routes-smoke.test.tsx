@@ -175,6 +175,7 @@ const ROUTES = [
   '/status',
   '/ads-approvals',
   '/live-ads',
+  '/boosts',
   '/ads-settings',
   '/analytics/overview',
   '/analytics/social',

@@ -264,6 +264,8 @@ const CONFIRM_FIELDS = new Set([
   'applyObservedWhatsappRates',
   'sendLocationLaunchMessage',
   'shareScheduledSocialPostNow',
+  // Switching a boost on spends the ad account's money.
+  'startSocialBoost',
   // When the brand's posts go out: a minute from now is as good as now.
   'rescheduleSocialPosts',
   // What an AI may do, and the decision on what one prepared.

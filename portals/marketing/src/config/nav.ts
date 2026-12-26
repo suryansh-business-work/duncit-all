@@ -146,6 +146,7 @@ const COMPETITORS = group('shell.nav.competitors', 'insights', [
 const ADS = group('shell.nav.ads', 'campaign', [
   leaf('shell.nav.adsApproval', '/ads-approvals', 'campaign'),
   leaf('shell.nav.liveAds', '/live-ads', 'insights'),
+  leaf('shell.nav.boostedPosts', '/boosts', 'campaign'),
   leaf('shell.nav.adsSettings', '/ads-settings', 'settings'),
 ]);
 

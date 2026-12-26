@@ -30678,6 +30678,8 @@ export type Mutation = {
   createSlotTemplate: SlotTemplate;
   /** Add an auto-reply rule. Refused with BAD_USER_INPUT for a keyword that is a stop or start keyword, or an account that cannot message. */
   createSocialAutoReplyRule: SocialAutoReplyRule;
+  /** Makes the ad on Meta, paused. Spends nothing. */
+  createSocialBoost: SocialBoost;
   /** Ask the AI to review the chats of a period. Refused with NOTHING_TO_REVIEW when there are no messages. */
   createSocialChatSummary: SocialChatSummary;
   /** Write down a job to do by hand in the Instagram app. Refused with BAD_USER_INPUT without a Highlight name for a Highlight action, without instructions for OTHER, for a link that is not on instagram.com, or an account that is not one of our Instagram accounts. Nothing is done on Instagram. */
@@ -31715,6 +31717,7 @@ export type Mutation = {
   pauseCampaign: Campaign;
   pauseEnrollment: OutreachEnrollment;
   pauseSimulatorRecording: SimulatorRecording;
+  pauseSocialBoost: SocialBoost;
   /** Takes it off the websites within a minute. */
   pauseWebsiteCampaign: WebsiteCampaign;
   pauseWebsiteOccasion: WebsiteOccasion;
@@ -33346,6 +33349,8 @@ export type Mutation = {
   startReelExport: ReelExport;
   /** Starts recording the browser of an open, signed-in session. */
   startSimulatorRecording: SimulatorRecording;
+  /** Switches the ad on: this spends money from the ad account. */
+  startSocialBoost: SocialBoost;
   /** Start AI research around each anchor. An anchor already being researched answers with that research. */
   startStrategicResearch: Array<StrategicJob>;
   startSupportChat: SupportChatSession;
@@ -36399,6 +36404,11 @@ export type MutationCreateSocialAutoReplyRuleArgs = {
 };
 
 
+export type MutationCreateSocialBoostArgs = {
+  input: SocialBoostInput;
+};
+
+
 export type MutationCreateSocialChatSummaryArgs = {
   input: SocialChatSummaryInput;
 };
@@ -38931,6 +38941,11 @@ export type MutationPauseEnrollmentArgs = {
 
 export type MutationPauseSimulatorRecordingArgs = {
   session_id: Scalars['ID']['input'];
+};
+
+
+export type MutationPauseSocialBoostArgs = {
+  id: Scalars['ID']['input'];
 };
 
 
@@ -42660,6 +42675,11 @@ export type MutationStartReelExportArgs = {
 export type MutationStartSimulatorRecordingArgs = {
   input?: InputMaybe<SimulatorRecordingStartInput>;
   session_id: Scalars['ID']['input'];
+};
+
+
+export type MutationStartSocialBoostArgs = {
+  id: Scalars['ID']['input'];
 };
 
 
@@ -58080,6 +58100,12 @@ export type Query = {
   socialAnalytics: SocialAnalytics;
   /** The auto-reply rules, most recently changed first. */
   socialAutoReplyRulesTable: SocialAutoReplyRuleTablePage;
+  /** One boost with its figures, verdict and suggestions. refresh asks Meta now. */
+  socialBoost: SocialBoost;
+  socialBoostCities: Array<SocialBoostCity>;
+  socialBoostSetup: SocialBoostSetup;
+  socialBoostablePosts: Array<SocialBoostablePost>;
+  socialBoostsTable: SocialBoostTablePage;
   /** Everything dated in [from, to): posts written here and posts read from the networks. With platform, only posts written here with a target on that network and posts read back from it; omitted, every network. */
   socialCalendar: Array<SocialCalendarItem>;
   /** The calendar's settings: quality parameters, posting times, labels, hashtag groups and weekly goals. */
@@ -64977,6 +65003,22 @@ export type QuerySocialAnalyticsArgs = {
 
 
 export type QuerySocialAutoReplyRulesTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QuerySocialBoostArgs = {
+  id: Scalars['ID']['input'];
+  refresh?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type QuerySocialBoostCitiesArgs = {
+  q: Scalars['String']['input'];
+};
+
+
+export type QuerySocialBoostsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
 };
 
@@ -72902,6 +72944,148 @@ export type SocialAutoReplyRuleTablePage = {
   page_size: Scalars['Int']['output'];
   rows: Array<SocialAutoReplyRule>;
   total: Scalars['Int']['output'];
+};
+
+export type SocialBoost = {
+  __typename?: 'SocialBoost';
+  account_name: Scalars['String']['output'];
+  activated_at?: Maybe<Scalars['String']['output']>;
+  age_max: Scalars['Int']['output'];
+  age_min: Scalars['Int']['output'];
+  caption: Scalars['String']['output'];
+  city_names: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  currency: Scalars['String']['output'];
+  /** In the ad account's currency, in whole units. */
+  daily_budget: Scalars['Float']['output'];
+  days: Scalars['Int']['output'];
+  delivery_status: Scalars['String']['output'];
+  end_at?: Maybe<Scalars['String']['output']>;
+  /** Why it could not be made or started; empty otherwise. */
+  error: Scalars['String']['output'];
+  frequency: Scalars['Float']['output'];
+  goal: SocialBoostGoal;
+  id: Scalars['ID']['output'];
+  impressions: Scalars['Float']['output'];
+  link_clicks: Scalars['Float']['output'];
+  link_url: Scalars['String']['output'];
+  permalink: Scalars['String']['output'];
+  reach: Scalars['Float']['output'];
+  /** When Meta last gave figures. */
+  read_at?: Maybe<Scalars['String']['output']>;
+  read_error: Scalars['String']['output'];
+  reasons: Array<SocialBoostNote>;
+  segments: Array<SocialBoostSegment>;
+  spend: Scalars['Float']['output'];
+  status: SocialBoostStatus;
+  suggestions: Array<SocialBoostNote>;
+  /** daily_budget x days; the network adds taxes on top. */
+  total_budget: Scalars['Float']['output'];
+  verdict: SocialBoostVerdict;
+};
+
+export type SocialBoostCity = {
+  __typename?: 'SocialBoostCity';
+  key: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  region: Scalars['String']['output'];
+};
+
+export type SocialBoostCityInput = {
+  key: Scalars['String']['input'];
+  name: Scalars['String']['input'];
+  region?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** REACH shows the post to as many people as the budget buys; TRAFFIC brings visits to a link. */
+export type SocialBoostGoal =
+  | 'REACH'
+  | 'TRAFFIC';
+
+export type SocialBoostInput = {
+  account_id: Scalars['ID']['input'];
+  age_max: Scalars['Int']['input'];
+  age_min: Scalars['Int']['input'];
+  cities: Array<SocialBoostCityInput>;
+  daily_budget: Scalars['Int']['input'];
+  days: Scalars['Int']['input'];
+  goal: SocialBoostGoal;
+  link_url?: InputMaybe<Scalars['String']['input']>;
+  media_id: Scalars['String']['input'];
+  /** A fresh random key for each new boost; sending it again returns the same one. */
+  request_id: Scalars['String']['input'];
+};
+
+/** A reason or a next step, as a code; value fills its one blank. */
+export type SocialBoostNote = {
+  __typename?: 'SocialBoostNote';
+  code: Scalars['String']['output'];
+  value: Scalars['String']['output'];
+};
+
+/** One age-and-gender group, or one placement, and what it got. */
+export type SocialBoostSegment = {
+  __typename?: 'SocialBoostSegment';
+  impressions: Scalars['Float']['output'];
+  kind: SocialBoostSegmentKind;
+  label: Scalars['String']['output'];
+  link_clicks: Scalars['Float']['output'];
+  reach: Scalars['Float']['output'];
+  spend: Scalars['Float']['output'];
+};
+
+export type SocialBoostSegmentKind =
+  | 'AUDIENCE'
+  | 'PLACEMENT';
+
+/** What boosting needs before it can be used. */
+export type SocialBoostSetup = {
+  __typename?: 'SocialBoostSetup';
+  /** What the running boosts may spend a day already. */
+  committed: Scalars['Float']['output'];
+  configured: Scalars['Boolean']['output'];
+  currency: Scalars['String']['output'];
+  /** The most all running boosts may spend a day, together. */
+  daily_cap: Scalars['Float']['output'];
+  error: Scalars['String']['output'];
+  /** Whether an Instagram account linked to a Facebook Page is connected. */
+  has_account: Scalars['Boolean']['output'];
+};
+
+/** PAUSED is made on Meta and spending nothing. ENDED ran its days. */
+export type SocialBoostStatus =
+  | 'ACTIVE'
+  | 'CREATING'
+  | 'ENDED'
+  | 'FAILED'
+  | 'PAUSED'
+  | 'STARTING';
+
+export type SocialBoostTablePage = {
+  __typename?: 'SocialBoostTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<SocialBoost>;
+  total: Scalars['Int']['output'];
+};
+
+export type SocialBoostVerdict =
+  | 'AVERAGE'
+  | 'GOOD'
+  | 'IN_REVIEW'
+  | 'NOT_STARTED'
+  | 'POOR'
+  | 'REJECTED'
+  | 'TOO_EARLY';
+
+export type SocialBoostablePost = {
+  __typename?: 'SocialBoostablePost';
+  account_id: Scalars['ID']['output'];
+  account_name: Scalars['String']['output'];
+  caption: Scalars['String']['output'];
+  media_id: Scalars['String']['output'];
+  permalink: Scalars['String']['output'];
+  published_at: Scalars['String']['output'];
 };
 
 export type SocialBulkItemResult = {

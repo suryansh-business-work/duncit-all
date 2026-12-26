@@ -4,12 +4,12 @@ import { SectionHeading } from '../../../components/SectionHeading';
 import { StoreImage } from '../../../components/StoreImage';
 import type { StoreSectionItem } from '../../../graphql/catalog';
 import { useStoreT } from '../../../i18n';
-import { STORE_TOKENS as T, tintAt } from '../../../theme/tokens';
+import { STORE_TOKENS as T } from '../../../theme/tokens';
 import { CtaPill } from './CtaPill';
 import type { SectionProps } from './types';
 
-/** One big range card: words and a pill on a tint-to-brand-tint wash, the picture filling the right half. */
-function RangeCard({ item, position }: Readonly<{ item: StoreSectionItem; position: number }>) {
+/** One big range card: words and a pill on sand, the picture filling the right half. */
+function RangeCard({ item }: Readonly<{ item: StoreSectionItem }>) {
   const { t } = useStoreT();
   return (
     <Box
@@ -20,12 +20,12 @@ function RangeCard({ item, position }: Readonly<{ item: StoreSectionItem; positi
         height: '100%',
         borderRadius: `${T.radius.card}px`,
         overflow: 'hidden',
-        background: `linear-gradient(135deg, ${tintAt(position)} 0%, ${T.brandTint} 100%)`,
+        bgcolor: T.brandTint,
       }}
     >
       <Stack spacing={1.5} sx={{ p: { xs: 2.5, md: 4 }, justifyContent: 'center', minWidth: 0 }}>
         {item.eyebrow ? (
-          <Typography variant="overline" component="p" sx={{ color: T.ctaInk, lineHeight: 1.4 }}>
+          <Typography variant="overline" component="p" sx={{ color: T.muted, lineHeight: 1.4 }}>
             {item.eyebrow}
           </Typography>
         ) : null}
@@ -62,9 +62,9 @@ export function RangeShowcaseSection({ section }: Readonly<SectionProps>) {
         component="ul"
         sx={{ listStyle: 'none', p: 0, m: 0, display: 'grid', gap: { xs: 2, md: 3 }, gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'repeat(2, minmax(0, 1fr))' } }}
       >
-        {section.items.map((item, position) => (
+        {section.items.map((item) => (
           <Box component="li" key={item.id}>
-            <RangeCard item={item} position={position} />
+            <RangeCard item={item} />
           </Box>
         ))}
       </Box>

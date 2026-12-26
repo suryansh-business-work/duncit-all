@@ -1,4 +1,4 @@
-import { Alert, Divider, FormControlLabel, Stack, Switch, Typography } from '@mui/material';
+import { Alert, Divider, FormControlLabel, Stack, Switch } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { Loader } from '@duncit/ui';
 import { parseApiError } from '@duncit/utils';
@@ -13,7 +13,6 @@ import { GiftCardForm } from '../gift-card-form';
 import type { CheckoutQuoteState } from '../useCheckoutQuote';
 import type { CheckoutControls } from '../useCheckoutState';
 import { PaymentMethodPicker } from './PaymentMethodPicker';
-import { QuoteSummary } from './QuoteSummary';
 
 interface PaymentStepProps {
   controls: CheckoutControls;
@@ -27,13 +26,13 @@ export function codCheckPending(controls: CheckoutControls, codRequiresOtp: bool
   return codChallenge?.phone !== contact?.phone;
 }
 
-/** Step 3: coupon, coins and gift cards, how to pay, and the live total. */
+/** Step 3: coupon, coins and gift cards, and how to pay. The live total stands in the panel beside the steps. */
 export function PaymentStep({ controls, quoteState }: Readonly<PaymentStepProps>) {
   const { t } = useStoreT();
   const settings = useStoreSettings();
   const { signedIn } = useStoreSession();
   const { cart } = useCart();
-  const { quote, loading, error, coinBalance, refetchCoins } = quoteState;
+  const { quote, error, coinBalance, refetchCoins } = quoteState;
   const phone = controls.state.contact?.phone ?? '';
   const pendingCod = codCheckPending(controls, settings.cod_requires_otp);
   if (!quote) {
@@ -63,13 +62,7 @@ export function PaymentStep({ controls, quoteState }: Readonly<PaymentStepProps>
       {controls.state.method === 'COD' && settings.cod_requires_otp ? (
         <CodOtpForm phone={phone} verified={!pendingCod} onVerified={(id) => controls.setCodChallenge(id, phone)} />
       ) : null}
-      <Divider />
-      <Typography variant="h4" component="h3">
-        {t('ecommStore.checkout.summary')}
-      </Typography>
-      {loading ? <Loader variant="inline" label={t('ecommStore.checkout.pricing')} showLabel /> : null}
-      <QuoteSummary quote={quote} />
-      <DuncitButton variant="contained" size="large" disabled={blocked} onClick={controls.toReview} sx={{ alignSelf: 'flex-start' }}>
+      <DuncitButton variant="contained" size="large" fullWidth disabled={blocked} onClick={controls.toReview}>
         {t('ecommStore.checkout.reviewOrder')}
       </DuncitButton>
     </Stack>

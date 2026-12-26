@@ -690,3 +690,9 @@ export const isSlackChannel = (v) => SLACK_CHANNEL.test(v);
 export const VENUE_TABLE_LABEL = /^[A-Za-z0-9][A-Za-z0-9 _-]*$/;
 /** Table-name shape check. */
 export const isVenueTableLabel = (v) => VENUE_TABLE_LABEL.test(v);
+
+/**
+ * What separates one word from the next in any script: everything that is not a letter,
+ * a combining mark or a digit. For `split`, so a slug keeps Hindi and accented words whole.
+ */
+export const WORD_SEPARATORS = /[^\p{L}\p{M}\p{N}]+/u;

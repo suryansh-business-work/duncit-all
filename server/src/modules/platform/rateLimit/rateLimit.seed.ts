@@ -157,6 +157,25 @@ const SEED_RULES = [
     message: 'Too many attempts. Please wait a few minutes before trying again.',
   },
   {
+    // One search reads a dozen collections with patterns; a person searches a few
+    // times a minute, a script walking the catalogue through it does not.
+    name: 'Website search',
+    description:
+      'The public search on duncit.com/search. A visitor runs a handful of searches and opens a few categories; this caps a script walking the catalogue through it from one address.',
+    priority: 6,
+    mode: 'ENFORCE',
+    surface: 'ALL',
+    app: '*',
+    channel: 'GRAPHQL',
+    operations: ['websiteSearch'],
+    key_by: 'IP',
+    algorithm: 'SLIDING_WINDOW',
+    limit: 90,
+    window_seconds: 60,
+    block_seconds: 0,
+    message: 'Too many searches. Please wait a minute and try again.',
+  },
+  {
     name: 'Pet store checkout and order lookup',
     description:
       'The pet store answers anonymous callers: a Cash-on-Delivery code texts a phone, placing an order books stock, and a guest order lookup takes an order number and a contact. Enforcing from day one — a real shopper does each of these a handful of times.',

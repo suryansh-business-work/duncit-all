@@ -8,6 +8,7 @@ import { RhfTextField } from '@duncit/forms';
 import { parseApiError } from '@duncit/utils';
 
 import { DELIVERY_CHECK, type StoreDeliveryCheck } from '../../../graphql/product';
+import { logFailure } from '../../../lib/log';
 import { usePincode } from '../../../lib/usePincode';
 import { useStoreT } from '../../../i18n';
 import { makeDeliveryCheckSchema, type DeliveryCheckValues } from './delivery-check.types';
@@ -45,20 +46,21 @@ export function DeliveryCheckForm({ productId, variantId }: Readonly<DeliveryChe
   });
   const submit = handleSubmit(async ({ pincode }) => {
     setSavedPincode(pincode);
-    await check({ variables: { product_id: productId, variant_id: variantId, pincode } });
+    // The form shows the reason itself, from `error`.
+    await check({ variables: { product_id: productId, variant_id: variantId, pincode } }).catch(logFailure('product', 'deliveryCheck'));
   });
   return (
     <Stack spacing={1}>
-      <Stack component="form" direction="row" spacing={1} onSubmit={submit} noValidate sx={{ alignItems: 'flex-start' }}>
+      <Stack component="form" direction="row" spacing="12px" onSubmit={submit} noValidate sx={{ alignItems: 'flex-start' }}>
         <RhfTextField
           control={control}
           name="pincode"
-          size="small"
-          label={t('ecommStore.delivery.label')}
+          hint=""
+          placeholder={t('ecommStore.delivery.label')}
           autoComplete="postal-code"
-          slotProps={{ htmlInput: { inputMode: 'numeric', maxLength: 6 } }}
+          slotProps={{ htmlInput: { inputMode: 'numeric', maxLength: 6, 'aria-label': t('ecommStore.delivery.label') } }}
         />
-        <DuncitButton type="submit" variant="outlined" loading={loading} sx={{ minHeight: 40 }}>
+        <DuncitButton type="submit" variant="outlined" size="large" loading={loading} sx={{ flexShrink: 0 }}>
           {t('ecommStore.delivery.check')}
         </DuncitButton>
       </Stack>

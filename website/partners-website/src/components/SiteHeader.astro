@@ -5,6 +5,8 @@
 import BrandLogo from '@duncit/brand/BrandLogo.astro';
 import SiteMenu from '@duncit/brand/SiteMenu.astro';
 import ThemeToggle from '@duncit/brand/ThemeToggle.astro';
+import SearchButton from '@duncit/brand/SearchButton.astro';
+import HeaderLinks from '@duncit/brand/HeaderLinks.astro';
 import { fetchBranding } from '../lib/site-data';
 import { urlConfigs } from '../config/url-configs';
 import { getSiteTranslator } from '@duncit/brand/site-i18n';
@@ -37,7 +39,7 @@ const join = {
     aria-label={t('website.partners.nav.mainAria')}
     class="relative flex h-16 border-2 border-ink bg-cream/95 shadow-lg backdrop-blur-xl items-center justify-between gap-2 rounded-full pl-2 pr-2 sm:pl-3"
   >
-    <div class="flex min-w-0 items-center gap-1 sm:gap-2">
+    <div class="flex min-w-0 items-center gap-1 sm:gap-2 lg:shrink-0">
       <SiteMenu links={links} actions={[join, login]} t={t} />
       <a
         href={urlConfigs.mainSiteUrl}
@@ -57,20 +59,23 @@ const join = {
       </a>
     </div>
 
-    <div class="hidden items-center gap-1 lg:flex">
-      {
-        links.map((link) => (
-          <a
-            class="rounded-full px-4 py-2.5 text-[0.9375rem] font-semibold text-ink transition-colors hover:bg-lilac"
-            href={link.href}
-          >
-            {link.label}
-          </a>
-        ))
-      }
+    <div class="hidden min-w-0 flex-1 lg:flex">
+      <HeaderLinks moreLabel={t('website.nav.more')}>
+        {
+          links.map((link) => (
+            <a
+              class="rounded-full px-4 py-2.5 text-[0.9375rem] font-semibold text-ink transition-colors hover:bg-lilac"
+              href={link.href}
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </HeaderLinks>
     </div>
 
-    <div class="flex shrink-0 items-center gap-2">
+    <div class="flex shrink-0 items-center gap-1 sm:gap-2">
+      <SearchButton href={`${urlConfigs.mainSiteUrl}/search`} label={t('website.nav.search')} />
       <ThemeToggle label={t('website.nav.theme')} />
       <a
         class="hidden min-h-11 items-center gap-2 rounded-full px-3 text-sm font-bold text-ink transition-colors hover:text-primary-ink lg:inline-flex"
@@ -83,7 +88,8 @@ const join = {
         class="group inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full bg-primary-dark px-4 font-head text-sm font-bold text-on-primary shadow-lg shadow-primary/30 transition-transform duration-300 ease-soft hover:-translate-y-0.5 sm:h-12 sm:px-5"
         href={join.href}
       >
-        {join.label}
+        <span class="sm:hidden">{t('website.partners.nav.joinShort')}</span>
+        <span class="hidden sm:inline">{join.label}</span>
         <i
           class="fa-solid fa-arrow-right hidden text-xs transition-transform duration-300 ease-soft group-hover:-rotate-45 sm:inline"
           aria-hidden="true"

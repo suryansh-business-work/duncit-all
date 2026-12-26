@@ -3,7 +3,6 @@ import { useQuery } from '@apollo/client/react';
 import { useConfirm } from '@duncit/dialogs';
 import { useTranslation } from '@duncit/shell';
 import type { CanvasNode } from '../../../canvas/graph';
-import { asText } from '../../../canvas/text';
 import { TOOL, TRUST_STEP } from '../../../graphql/operations';
 import type { Tool, Workflow } from '../../../lib/types';
 import { useAction } from '../../../lib/useAction';
@@ -22,7 +21,8 @@ export default function TrustSwitch({ workflow, node, dirty, onWorkflow }: Reado
   const confirm = useConfirm();
   const { act, busy } = useAction();
   const { kind, config } = node.data;
-  const name = kind === 'tool' ? asText(config.tool) : '';
+  const saved = workflow.nodes.find((one) => one.id === node.id)?.tool ?? '';
+  const name = kind === 'http_request' ? '' : saved;
   const { data } = useQuery<{ workflowTool: Tool }>(TOOL, { variables: { name }, skip: !name });
   const sends = kind === 'http_request' && config.method !== 'GET';
   const changes = data ? data.workflowTool.risk !== 'READ' && !data.workflowTool.always_asks : false;
@@ -31,8 +31,8 @@ export default function TrustSwitch({ workflow, node, dirty, onWorkflow }: Reado
   const toggle = async () => {
     const sure = trusted || (await confirm({ title: t('workflows.step.trustConfirm'), message: t('workflows.step.trustMessage'), confirmLabel: t('workflows.step.trustYes'), destructive: true }));
     if (!sure) return;
-    const saved = await act<{ trustWorkflowStep: Workflow }>(TRUST_STEP, { workflow_id: workflow.id, node_id: node.id, trusted: !trusted });
-    if (saved) onWorkflow(saved.trustWorkflowStep);
+    const answer = await act<{ trustWorkflowStep: Workflow }>(TRUST_STEP, { workflow_id: workflow.id, node_id: node.id, trusted: !trusted });
+    if (answer) onWorkflow(answer.trustWorkflowStep);
   };
   return (
     <Stack>

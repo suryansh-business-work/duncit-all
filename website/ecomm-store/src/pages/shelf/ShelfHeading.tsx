@@ -21,24 +21,26 @@ interface ShelfHeadingProps {
   children?: ReactNode;
   /** Only the trail: the page draws its own title (a product page). */
   breadcrumbsOnly?: boolean;
+  /** Show the trail even when it is only Home and this page. */
+  homeCrumb?: boolean;
 }
 
 /** A shelf's title block: breadcrumbs, a banner when there is one, the name and blurb. */
-export function ShelfHeading({ title, description, banner, crumbs = [], children, breadcrumbsOnly = false }: Readonly<ShelfHeadingProps>) {
+export function ShelfHeading({ title, description, banner, crumbs = [], children, breadcrumbsOnly = false, homeCrumb = !breadcrumbsOnly }: Readonly<ShelfHeadingProps>) {
   const { t } = useStoreT();
   return (
-    <Stack spacing={1.5}>
-      {crumbs.length > 0 ? (
-        <Breadcrumbs aria-label={t('ecommStore.shelf.breadcrumbs')}>
-          <Link component={RouterLink} to={paths.home} color="text.secondary">
+    <Stack>
+      {crumbs.length > 0 || homeCrumb ? (
+        <Breadcrumbs aria-label={t('ecommStore.shelf.breadcrumbs')} sx={{ fontSize: '0.9375rem', color: T.subtle, '& ol': { flexWrap: 'nowrap' }, '& li': { whiteSpace: 'nowrap' }, '& li:last-of-type': { minWidth: 0 } }}>
+          <Link component={RouterLink} to={paths.home} underline="hover">
             {t('ecommStore.nav.home')}
           </Link>
           {crumbs.map((crumb) => (
-            <Link key={crumb.to} component={RouterLink} to={crumb.to} color="text.secondary">
+            <Link key={crumb.to} component={RouterLink} to={crumb.to} underline="hover">
               {crumb.label}
             </Link>
           ))}
-          <Typography color="text.primary" aria-current="page">
+          <Typography aria-current="page" noWrap sx={{ font: 'inherit' }}>
             {title}
           </Typography>
         </Breadcrumbs>
@@ -52,17 +54,17 @@ export function ShelfHeading({ title, description, banner, crumbs = [], children
   );
 }
 
-function ShelfTitle({ title, description, banner, children }: Readonly<Omit<ShelfHeadingProps, 'crumbs' | 'breadcrumbsOnly'>>) {
+function ShelfTitle({ title, description, banner, children }: Readonly<Omit<ShelfHeadingProps, 'crumbs' | 'breadcrumbsOnly' | 'homeCrumb'>>) {
   return (
-    <>
+    <Stack sx={{ pt: '20px', gap: '14px' }}>
       {banner ? (
-        <Box sx={{ borderRadius: `${T.radius.card}px`, overflow: 'hidden' }}>
-          <StoreImage src={banner} alt="" width={1200} height={300} eager />
+        <Box sx={{ borderRadius: `${T.radius.card}px`, overflow: 'hidden', mb: '14px' }}>
+          <StoreImage src={banner} alt="" width={1280} height={320} eager />
         </Box>
       ) : null}
       <Typography variant="h1">{title}</Typography>
-      {description ? <Typography color="text.secondary">{description}</Typography> : null}
+      {description ? <Typography sx={{ color: T.muted, maxWidth: '44em', fontSize: { md: '1.125rem' } }}>{description}</Typography> : null}
       {children}
-    </>
+    </Stack>
   );
 }

@@ -4,6 +4,7 @@ import { occasionOut, storeAdminMerchService } from './store.admin.merch.service
 import { paymentService } from '@modules/finance/payment/payment.service';
 import { storeAdminCatalogService } from './store.admin.catalog.service';
 import { storeLinkTargets } from './store.admin.links.service';
+import { storePodClubs } from './store.petPods.service';
 import { storeAdminProductsService } from './store.admin.products.service';
 import { storeAdminPackagingService } from './store.admin.packaging.service';
 import { storeAdminPincodeService } from './store.admin.pincode.service';
@@ -52,6 +53,7 @@ const settingsOut = (s: IStoreSettings | null) => {
     payment_badges: (plain.payment_badges ?? []).map((b: Args) => ({ label: b.label, image_url: b.image_url })),
     nav_links: (plain.nav_links ?? []).map((l: Args) => ({ label: l.label, link: l.link })),
     footer_links: (plain.footer_links ?? []).map((l: Args) => ({ label: l.label, link: l.link })),
+    pet_pod_clubs: plain.pet_pod_clubs,
     serviceable_pincodes: plain.serviceable_pincodes ?? [],
     occasions: (plain.occasions ?? []).map(occasionOut),
     updated_at: iso(plain.updated_at) ?? '',
@@ -76,6 +78,7 @@ export const storeAdminResolvers = {
     storeAdminBrands: admin(() => storeAdminMerchService.brands()),
     storeAdminPages: admin(() => storeAdminMerchService.pages()),
     storeAdminLinkTargets: admin(() => storeLinkTargets()),
+    storeAdminPodClubs: admin(() => storePodClubs()),
     storeAdminRazorpayAccounts: admin(() => storeAdminMerchService.razorpayAccounts()),
     storePaymentsTable: admin((a) => paymentService.tableForStore(a.query)),
     storePackagingExport: admin((a) => storeAdminPackagingService.exportRows(a.product_ids)),

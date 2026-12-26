@@ -108,12 +108,14 @@ export async function runWriteInPage(write: PageWrite): Promise<PageWriteAnswer>
           run = async () => {
             const thumbnail = await crop(write.picture, { asDataUrl: true, mimetype: 'image/jpeg', size: 96 });
             const profilePic = await crop(write.picture, { asDataUrl: true, mimetype: 'image/jpeg', size: 640 });
-            const entry = (known(write.chatId) || (await lookup(write.chatId))) as
-              { canSet: () => boolean } | undefined;
+            // Duncit PATCH (keep on re-vendor): the collection takes a Wid. Its `find`, reached only for a picture
+            // the page has not cached, throws "findImpl called with a non-WAWebWid id" for the id string, which
+            // whatsapp-web.js's own setPicture still passes.
+            const wid = createWid(write.chatId);
+            const entry = (known(wid) || (await lookup(wid))) as { canSet: () => boolean } | undefined;
             // The page's own copy of the picture says the account may not set it: a refusal, as the library reads it.
             if (!entry?.canSet()) return { status: 403, local: true };
-            const res = (await send(createWid(write.chatId), thumbnail, profilePic)) as
-              { status?: unknown } | undefined;
+            const res = (await send(wid, thumbnail, profilePic)) as { status?: unknown } | undefined;
             return { status: typeof res?.status === 'number' ? res.status : 403 };
           };
         }

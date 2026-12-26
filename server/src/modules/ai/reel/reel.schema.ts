@@ -199,7 +199,7 @@ export const reelTypeDefs = gql`
     motion: ReelMotion!
     "How this scene arrives from the one before it."
     transition: ReelTransition!
-    "How long the two scenes overlap; 0 for a cut."
+    "How long the two scenes overlap; 0 for a cut. Saved with a transition it is kept, up to 500 and half the shorter scene; 0 or left out, it becomes 500."
     transition_ms: Int!
     background: String!
     texts: [ReelText!]!

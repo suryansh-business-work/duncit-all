@@ -15,11 +15,12 @@ interface VariantPickerProps {
 
 const VALUE_SX = {
   border: 1,
-  borderColor: T.border,
-  px: 2,
+  borderColor: T.inputBorder,
+  color: T.ink,
+  px: '18px',
   minHeight: 44,
   bgcolor: T.surface,
-  '&.Mui-selected, &.Mui-selected:hover': { bgcolor: T.navBar, color: T.onBrand },
+  '&.Mui-selected, &.Mui-selected:hover': { bgcolor: T.navBar, borderColor: T.ink, color: T.onBrand },
 } as const;
 
 /** One pill row per option (size, flavour, ...); impossible values are disabled, sold-out ones struck. */
@@ -31,7 +32,7 @@ export function VariantPicker({ options, selection, stateOf, onChoose }: Readonl
       {options.map((option, index) => {
         const labelId = `${baseId}-option-${index}`;
         return (
-          <Stack key={option.name} spacing={0.75}>
+          <Stack key={option.name} spacing="12px">
             <Typography id={labelId} sx={{ fontWeight: 800 }}>
               {option.name}
             </Typography>
@@ -42,7 +43,7 @@ export function VariantPicker({ options, selection, stateOf, onChoose }: Readonl
                 if (value) onChoose(option.name, value);
               }}
               aria-labelledby={labelId}
-              sx={{ flexWrap: 'wrap', gap: 1, '& .MuiToggleButtonGroup-grouped': { borderRadius: `${T.radius.pill}px !important`, ml: '0 !important' } }}
+              sx={{ flexWrap: 'wrap', gap: '10px', '& .MuiToggleButtonGroup-grouped': { borderRadius: `${T.radius.pill}px !important`, ml: '0 !important', borderLeftWidth: '1px !important', borderLeftColor: T.inputBorder } }}
             >
               {option.values.map((value) => {
                 const state = stateOf(option.name, value);

@@ -32,6 +32,7 @@ const HomePage = page(() => import('../pages/home'), 'HomePage');
 const ShopPage = page(() => import('../pages/shelf/ShelfPages'), 'ShopPage');
 const SearchPage = page(() => import('../pages/shelf/ShelfPages'), 'SearchPage');
 const DealsPage = page(() => import('../pages/deals'), 'DealsPage');
+const PetPodsPage = page(() => import('../pages/pet-pods'), 'PetPodsPage');
 const PetTypePage = page(() => import('../pages/shelf/PetTypePage'), 'PetTypePage');
 const CategoryPage = page(() => import('../pages/shelf/CategoryPage'), 'CategoryPage');
 const CollectionPage = page(() => import('../pages/shelf/CollectionPage'), 'CollectionPage');
@@ -80,6 +81,7 @@ export const storeRoutes: RouteObject[] = [
       pageRoute(STORE_PATHS.shop, ShopPage),
       pageRoute(STORE_PATHS.search, SearchPage),
       pageRoute(STORE_PATHS.deals, DealsPage),
+      pageRoute(STORE_PATHS.petPods, PetPodsPage),
       pageRoute(STORE_PATHS.petType, PetTypePage),
       pageRoute(STORE_PATHS.category, CategoryPage),
       pageRoute(STORE_PATHS.collection, CollectionPage),

@@ -24,7 +24,7 @@ export function MegaMenu({ nav }: Readonly<{ nav: StoreNavigation }>) {
   return (
     <>
       <DuncitButton
-        variant="contained"
+        variant="outlined"
         startIcon={<PetsRoundedIcon />}
         endIcon={<ExpandMoreIcon sx={{ transition: 'transform 150ms', transform: open ? 'rotate(180deg)' : 'none' }} />}
         aria-expanded={open}
@@ -33,7 +33,7 @@ export function MegaMenu({ nav }: Readonly<{ nav: StoreNavigation }>) {
           setActivePet((current) => current ?? nav.pet_types[0] ?? null);
           setAnchor(event.currentTarget);
         }}
-        sx={{ flexShrink: 0, px: 2.5 }}
+        sx={{ flexShrink: 0 }}
         data-testid="mega-menu-open"
       >
         {t('ecommStore.menu.shopByPet')}

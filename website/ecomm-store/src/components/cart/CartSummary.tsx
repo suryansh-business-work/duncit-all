@@ -6,51 +6,45 @@ import type { StoreCart } from '../../graphql/cart';
 import { useMoney } from '../../lib/money';
 import { paths } from '../../lib/paths';
 import { useStoreT } from '../../i18n';
+import { SummaryRow } from '../SummaryPanel';
 import { CouponForm } from './coupon-form';
 import { FreeShippingBar } from './FreeShippingBar';
-
-function Row({ label, value, tone }: Readonly<{ label: string; value: string; tone?: 'success.main' }>) {
-  return (
-    <Stack direction="row" sx={{ justifyContent: 'space-between' }}>
-      <Typography variant="body2">{label}</Typography>
-      <Typography variant="body2" color={tone} sx={{ fontWeight: 600 }}>
-        {value}
-      </Typography>
-    </Stack>
-  );
-}
+import { hasFreeDelivery } from './freeDelivery';
 
 interface CartSummaryProps {
   cart: StoreCart;
   onCheckout?: () => void;
+  /** The page already says delivery is free, so the panel does not repeat it. */
+  freeDeliveryTold?: boolean;
 }
 
 /** Totals, savings, the coupon, free-delivery progress and the checkout button. */
-export function CartSummary({ cart, onCheckout }: Readonly<CartSummaryProps>) {
+export function CartSummary({ cart, onCheckout, freeDeliveryTold = false }: Readonly<CartSummaryProps>) {
   const { t } = useStoreT();
   const money = useMoney();
   const belowMinimum = cart.min_order_value > 0 && cart.items_total < cart.min_order_value;
   const blocked = belowMinimum || cart.has_issues || cart.item_count === 0;
   const payable = Math.max(0, cart.items_total - cart.coupon_discount);
+  const freeDelivery = hasFreeDelivery(cart);
   return (
-    <Stack spacing={1.5}>
-      <FreeShippingBar cart={cart} />
+    <Stack spacing={1.75}>
+      {freeDelivery && freeDeliveryTold ? null : <FreeShippingBar cart={cart} />}
       <CouponForm cart={cart} />
-      <Divider />
-      <Row label={t('ecommStore.cart.itemsTotal')} value={money(cart.items_total)} />
+      <SummaryRow label={t('ecommStore.cart.itemsTotal')} value={money(cart.items_total)} />
       {cart.savings > 0 ? (
-        <Row label={t('ecommStore.cart.savings')} value={money(cart.savings)} tone="success.main" />
+        <SummaryRow label={t('ecommStore.cart.savings')} value={money(cart.savings)} />
       ) : null}
       {cart.coupon_discount > 0 ? (
-        <Row label={t('ecommStore.cart.couponDiscount')} value={`-${money(cart.coupon_discount)}`} tone="success.main" />
+        <SummaryRow label={t('ecommStore.cart.couponDiscount')} value={`-${money(cart.coupon_discount)}`} />
       ) : null}
-      <Stack direction="row" sx={{ justifyContent: 'space-between' }}>
-        <Typography sx={{ fontWeight: 800 }}>{t('ecommStore.cart.subtotal')}</Typography>
-        <Typography sx={{ fontWeight: 800 }}>{money(payable)}</Typography>
-      </Stack>
-      <Typography variant="caption" color="text.secondary">
-        {t('ecommStore.cart.shippingAtCheckout')}
-      </Typography>
+      {freeDelivery ? <SummaryRow label={t('ecommStore.quote.shipping')} value={t('ecommStore.quote.free')} /> : null}
+      <Divider />
+      <SummaryRow label={t('ecommStore.cart.subtotal')} value={money(payable)} strong />
+      {freeDelivery ? null : (
+        <Typography color="text.secondary" sx={{ fontSize: '0.9375rem' }}>
+          {t('ecommStore.cart.shippingAtCheckout')}
+        </Typography>
+      )}
       {belowMinimum ? (
         <Alert severity="info">
           {t('ecommStore.cart.minOrder', { vars: { amount: money(cart.min_order_value) } })}

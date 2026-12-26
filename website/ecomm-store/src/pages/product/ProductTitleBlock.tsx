@@ -1,23 +1,23 @@
-import { Stack, Typography } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
 
 import { RatingSummary } from '../../components/RatingSummary';
 import { WishlistButton } from '../../components/product-card/WishlistButton';
 import type { StoreProduct } from '../../graphql/product';
 import { STORE_TOKENS as T } from '../../theme/tokens';
 
-/** The name, the brand / size line under it, the rating, and the heart. */
+/** The name and the heart, the pack size when the product has no sizes to pick, the rating and the short pitch. */
 export function ProductTitleBlock({ product }: Readonly<{ product: StoreProduct }>) {
-  const subtitle = [product.brand_name, product.weight_volume].filter(Boolean).join(' · ');
   return (
-    <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start', justifyContent: 'space-between' }}>
-      <Stack spacing={0.5}>
-        <Typography variant="h1" sx={{ fontSize: { xs: '1.9rem', md: '2.25rem' } }}>
+    <Box>
+      <Stack direction="row" sx={{ alignItems: 'flex-start', justifyContent: 'space-between', gap: '16px' }}>
+        <Typography variant="h1" sx={{ fontSize: { xs: '2.125rem', md: '2.875rem' } }}>
           {product.title}
         </Typography>
-        {subtitle ? <Typography color="text.secondary">{subtitle}</Typography> : null}
-        <RatingSummary rating={product.rating} count={product.rating_count} size="medium" />
+        <WishlistButton productId={product.id} productTitle={product.title} sx={{ width: 44, height: 44, flexShrink: 0, bgcolor: T.surface, color: T.ink }} />
       </Stack>
-      <WishlistButton productId={product.id} productTitle={product.title} sx={{ border: 1, borderColor: T.border, bgcolor: T.surface }} />
-    </Stack>
+      {product.weight_volume && !product.has_variants ? <Typography sx={{ mt: '8px', color: T.subtle }}>{product.weight_volume}</Typography> : null}
+      <RatingSummary rating={product.rating} count={product.rating_count} size="medium" />
+      {product.short_description ? <Typography sx={{ mt: '18px', color: T.muted, fontSize: { md: '1.125rem' } }}>{product.short_description}</Typography> : null}
+    </Box>
   );
 }

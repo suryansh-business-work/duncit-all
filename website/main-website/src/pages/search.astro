@@ -1,0 +1,58 @@
+---
+// The one search page of every Duncit website. /search/<words-with-dashes> is
+// this page too (server/main.ts); its script reads the words from the address,
+// asks the API and draws the categories. Never indexed: results are not a page.
+import PageLayout from '../layouts/PageLayout.astro';
+import { getTranslator } from '../lib/i18n';
+import { urlConfigs } from '../config/url-configs';
+import { searchCopy, searchablePages } from '../lib/search-page';
+import '../styles/widgets.css';
+
+const { t } = await getTranslator();
+const copy = searchCopy(t);
+const pages = searchablePages(t, urlConfigs);
+---
+
+<PageLayout title={t('website.main.search.title')} heading={t('website.main.search.title')} noindex wide compact>
+  <div
+    data-search-root
+    data-graphql-url={urlConfigs.graphqlUrl}
+    data-copy={JSON.stringify(copy)}
+    data-pages={JSON.stringify(pages)}
+    class="not-prose"
+  >
+    <h1 data-page-heading class="headline text-4xl text-ink sm:text-6xl">{t('website.main.search.heading')}</h1>
+    <p class="mt-3 max-w-2xl text-lg text-ink-soft">{t('website.main.search.intro')}</p>
+
+    <form data-search-form role="search" action="/search" method="get" class="mt-6 flex flex-col gap-3 sm:flex-row">
+      <label class="sr-only" for="siteSearchInput">{t('website.main.search.label')}</label>
+      <input
+        id="siteSearchInput"
+        data-search-input
+        name="q"
+        type="search"
+        required
+        minlength="2"
+        maxlength="80"
+        autocomplete="off"
+        enterkeyhint="search"
+        placeholder={t('website.main.search.placeholder')}
+        class="form-field min-w-0 flex-1"
+      />
+      <button type="submit" class="form-submit justify-center">
+        {t('website.main.search.submit')} <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      </button>
+    </form>
+    <noscript><p class="mt-4 font-bold text-ink">{t('website.main.search.noscript')}</p></noscript>
+
+    <p data-search-status role="status" class="mt-6 font-bold text-ink"></p>
+    <div data-search-filters role="group" aria-label={t('website.main.search.filterLabel')} class="mt-4 flex flex-wrap gap-2"></div>
+    <div data-search-results></div>
+  </div>
+</PageLayout>
+
+<script>
+  import { mountSearch } from '../scripts/search/page';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-search-root]')) mountSearch(root);
+</script>

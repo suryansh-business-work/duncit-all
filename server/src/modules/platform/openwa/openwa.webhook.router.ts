@@ -1,5 +1,6 @@
 import express, { type Router } from 'express';
 import { logs } from '@observability/log';
+import { startOnWhatsapp } from '@modules/ai/workflow/services/events.service';
 import { routeOpenWaEvent } from '@modules/ai/automation/bot/bot.openwa';
 import { accountForSession, parsePayload, storeEvent, validSignature } from './openwa.events';
 import { getOpenWaSettings, webhookSecret } from './openwa.settings';
@@ -40,10 +41,11 @@ export function buildOpenWaRouter(): Router {
       res.sendStatus(500);
       return;
     }
-    // After the answer: the WhatsApp bots on that number. A repeat delivery was handled the first time.
+    // After the answer: the WhatsApp bots on that number, and the workflows that listen to that chat. A repeat delivery was handled the first time.
     if (fresh) {
       const account = await accountForSession(payload.sessionId).catch(() => null);
       await routeOpenWaEvent(payload.event, payload.data, account);
+      await startOnWhatsapp(payload.event, payload.data, account);
     }
   });
   return router;

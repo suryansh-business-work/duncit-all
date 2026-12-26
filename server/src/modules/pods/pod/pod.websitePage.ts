@@ -49,7 +49,7 @@ interface PagePodDoc {
 }
 
 /** Authored rich text as one plain run of words. */
-const plain = (value: unknown, max: number): string =>
+export const plainPodText = (value: unknown, max: number): string =>
   typeof value === 'string'
     ? value
         .replaceAll(/<[^>]*>?/g, ' ')
@@ -58,7 +58,7 @@ const plain = (value: unknown, max: number): string =>
         .slice(0, max)
     : '';
 
-const images = (media: unknown): string[] =>
+export const podImages = (media: unknown): string[] =>
   Array.isArray(media)
     ? (media as MediaItem[])
         .filter((m) => m?.url && (m.type ?? 'IMAGE') === 'IMAGE')
@@ -67,7 +67,7 @@ const images = (media: unknown): string[] =>
     : [];
 
 /** The venue's name and area, and the city — what the pod page names, not the street. */
-async function placeOf(doc: PagePodDoc) {
+export async function podPlaceOf(doc: Pick<PagePodDoc, 'venue_id' | 'location_id' | 'zone_name'>) {
   const [venue, location] = await Promise.all([
     doc.venue_id ? VenueModel.findById(doc.venue_id).select('venue_name locality city state country_code').lean() : null,
     doc.location_id ? LocationModel.findById(doc.location_id).select('city state country_code').lean() : null,
@@ -95,11 +95,11 @@ export async function websitePodPage(clubSlug: string, podSlug: string) {
   const capped = (doc.no_of_spots ?? 0) > 0;
   return {
     title: doc.pod_title,
-    description: plain(doc.pod_description, MAX_DESCRIPTION),
+    description: plainPodText(doc.pod_description, MAX_DESCRIPTION),
     start: new Date(doc.pod_date_time).toISOString(),
     end: doc.pod_end_date_time ? new Date(doc.pod_end_date_time).toISOString() : null,
     virtual: doc.pod_mode === 'VIRTUAL',
-    image_urls: images(doc.pod_images_and_videos),
+    image_urls: podImages(doc.pod_images_and_videos),
     price: doc.pod_type === 'FREE' ? 0 : doc.pod_amount ?? 0,
     currency: TICKET_CURRENCY,
     // A pod with no capacity of its own never sells out.
@@ -107,7 +107,7 @@ export async function websitePodPage(clubSlug: string, podSlug: string) {
     club_name: club.club_name,
     club_slug: club.club_id,
     canonical_path: `/club/${club.club_id}/pod/${doc.pod_id}`,
-    ...(await placeOf(doc)),
+    ...(await podPlaceOf(doc)),
   };
 }
 

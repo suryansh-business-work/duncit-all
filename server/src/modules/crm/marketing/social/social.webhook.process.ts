@@ -1,4 +1,5 @@
 import { logs } from '@observability/log';
+import { startOnEvent } from '@modules/ai/workflow/services/events.service';
 import { storeLimitWebhook } from '../campaigns/whatsapp/whatsapp.limit';
 import { inSequence } from '@utils/in-sequence';
 import { READERS } from './providers';
@@ -69,6 +70,17 @@ async function handleDm(event: DmEvent): Promise<EventOutcome> {
       text: event.text,
       first_message: recorded.created,
     }).catch((error: unknown) => logs.server.error(COMPONENT, 'autoReplyToDm', { error, conversation_id: recorded.conversation_id }));
+    await startOnEvent({
+      source: 'SOCIAL_DM',
+      id: event.external_id,
+      account_id: String(account._id),
+      chat_id: recorded.conversation_id,
+      platform: event.platform,
+      author_id: event.participant_id,
+      author_name: '',
+      text: event.text,
+      at: event.sent_at.toISOString(),
+    });
   }
   // Our own send (or one typed in the network's app) comes back as an echo: kept as outbound, never as the person writing.
   return event.direction === 'OUT' ? 'ECHO' : 'STORED';
@@ -122,6 +134,17 @@ async function handleComment(event: CommentEvent): Promise<EventOutcome> {
     external_id: event.external_id,
     text: event.text,
   }).catch((error: unknown) => logs.server.error(COMPONENT, 'autoReplyToComment', { error, external_id: event.external_id }));
+  await startOnEvent({
+    source: 'SOCIAL_COMMENT',
+    id: String(stored.upsertedId),
+    account_id: accountId,
+    chat_id: '',
+    platform: event.platform,
+    author_id: event.author_id,
+    author_name: event.author_name || event.author_handle,
+    text: event.text,
+    at: event.published_at.toISOString(),
+  });
   return 'STORED';
 }
 

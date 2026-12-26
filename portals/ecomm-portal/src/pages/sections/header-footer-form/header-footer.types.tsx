@@ -5,6 +5,8 @@ import type { StoreNavLink, StoreSettings } from '../../settings/queries';
 
 /** The store keeps at most this many header links, and as many footer links. */
 export const MAX_NAV_LINKS = 12;
+/** The server keeps at most this many pet-pod clubs. */
+export const MAX_POD_CLUBS = 24;
 /** The phone home page's greeting line, as the server stores it. */
 export const GREETING_MAX = 80;
 const LABEL_MAX = 40;
@@ -25,6 +27,7 @@ export const makeHeaderFooterSchema = (t: Translate) => {
     home_greeting: r.optionalText(GREETING_MAX),
     nav_links: z.array(navLink).max(MAX_NAV_LINKS),
     footer_links: z.array(navLink).max(MAX_NAV_LINKS),
+    pet_pod_clubs: r.ids().max(MAX_POD_CLUBS),
   });
 };
 
@@ -39,6 +42,7 @@ export const toHeaderFooterValues = (s: StoreSettings): HeaderFooterValues => ({
   home_greeting: s.home_greeting,
   nav_links: linksOf(s.nav_links),
   footer_links: linksOf(s.footer_links),
+  pet_pod_clubs: s.pet_pod_clubs,
 });
 
 /** Only the fields this tab owns — the save leaves every other setting as it is. */
@@ -49,4 +53,5 @@ export const toHeaderFooterInput = (values: HeaderFooterValues): Record<string, 
   home_greeting: values.home_greeting,
   nav_links: linksOf(values.nav_links),
   footer_links: linksOf(values.footer_links),
+  pet_pod_clubs: values.pet_pod_clubs,
 });

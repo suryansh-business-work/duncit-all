@@ -32,7 +32,7 @@ export function PageIntroSection({ section, pageTitle = false }: Readonly<Sectio
     >
       <Stack spacing={1.5} sx={{ minWidth: 0, alignItems: 'flex-start' }}>
         {item?.eyebrow ? (
-          <Typography variant="overline" component="p" sx={{ color: T.ctaInk, lineHeight: 1.4 }}>
+          <Typography variant="overline" component="p" sx={{ color: T.muted, lineHeight: 1.4 }}>
             {item.eyebrow}
           </Typography>
         ) : null}

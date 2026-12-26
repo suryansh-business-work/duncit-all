@@ -6,16 +6,17 @@ import { mergeSx } from '@duncit/ui';
 
 import { STORE_TOKENS as T } from '../theme/tokens';
 
-/** The round white 44px look, shared with the footer's social icon links. */
+/** The round white look every icon button shares: arrows, heart, close. */
 export const CIRCLE_BUTTON_SX = {
   width: 44,
   height: 44,
   bgcolor: T.surface,
-  border: 1,
-  borderColor: T.border,
   color: T.ink,
   '&:hover': { bgcolor: T.surface },
 } as const;
+
+/** The same target without its white plate: the phone header's icons. */
+export const PLAIN_ICON_SX = { bgcolor: 'transparent', '&:hover': { bgcolor: T.brandTint } } as const;
 
 interface CircleButtonProps {
   'aria-label': string;
@@ -29,6 +30,7 @@ interface CircleButtonProps {
   'aria-expanded'?: boolean;
   'aria-controls'?: string;
   'aria-pressed'?: boolean;
+  'data-testid'?: string;
 }
 
 /** The 44px round white icon button of the design: back, cart, bell. */

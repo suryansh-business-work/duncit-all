@@ -6,10 +6,10 @@ import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 import { CircleButton } from '../../../components/CircleButton';
 import { StoreImage } from '../../../components/StoreImage';
 import { useCarouselIndex } from '../../../lib/useCarouselIndex';
+import { useSwipe } from '../../../lib/useSwipe';
 import { useStoreT } from '../../../i18n';
-import { STORE_TOKENS as T } from '../../../theme/tokens';
+import { STORE_TOKENS as T, tintAt } from '../../../theme/tokens';
 import { GalleryThumbnails } from './GalleryThumbnails';
-import { useSwipe } from './useSwipe';
 
 interface ProductGalleryProps {
   images: string[];
@@ -18,15 +18,13 @@ interface ProductGalleryProps {
 
 /** Intrinsic photo size: reserves the square before the bytes arrive. */
 const PHOTO_SIZE = 600;
-const PHOTO_SX = { objectFit: 'contain' } as const;
+const PHOTO_SX = { objectFit: 'contain', height: { xs: 400, md: 660 }, aspectRatio: 'auto' } as const;
 
-/** The plain rectangular frame every product photo sits in. */
+/** The soft panel every product photo sits in. */
 const FRAME_SX = {
   width: '100%',
   overflow: 'hidden',
-  bgcolor: T.surface,
-  border: 1,
-  borderColor: T.border,
+  bgcolor: tintAt(0),
   borderRadius: `${T.radius.card}px`,
 } as const;
 

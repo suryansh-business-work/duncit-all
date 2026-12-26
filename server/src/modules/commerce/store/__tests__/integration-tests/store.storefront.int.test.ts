@@ -222,6 +222,35 @@ describe('storeStorefrontService.pincodeServiceable', () => {
 });
 
 describe('storeStorefrontService.home', () => {
+  it('puts the one picked product in the spotlight, and none when nothing is picked', async () => {
+    const puppy = await seedProduct({ product_name: 'Puppy food' });
+    const adult = await seedProduct({ product_name: 'Adult food' });
+    await StoreHomeSectionModel.create([
+      { page: 'HOME', kind: 'PRODUCT_FEATURE', sort_order: 0, title: 'Real chicken first', product_ids: [puppy._id, adult._id], items: [{ title: '30%', subtitle: 'protein' }] },
+      { page: 'HOME', kind: 'PRODUCT_FEATURE', sort_order: 1 },
+      { page: 'HOME', kind: 'PET_PODS', sort_order: 2, title: 'Pet pods' },
+    ]);
+    // Saved before sections had products: the field is not there at all.
+    await StoreHomeSectionModel.collection.updateOne({ sort_order: 1 }, { $unset: { product_ids: '' } });
+    const [feature, empty, pods] = await storeStorefrontService.home();
+    expect(feature.products.map((p: { title: string }) => p.title)).toEqual(['Puppy food']);
+    expect(feature.items[0]).toMatchObject({ title: '30%', subtitle: 'protein' });
+    expect(empty.products).toEqual([]);
+    expect(pods).toMatchObject({ kind: 'PET_PODS', title: 'Pet pods', products: [] });
+  });
+
+  it('sends along the products a banner’s tiles link to, and only the listed ones', async () => {
+    await seedProduct({ product_name: 'Raincoat', unit_cost: 649 }, { slug: 'raincoat' });
+    await seedProduct({ product_name: 'Old bed', status: 'DRAFT' }, { slug: 'old-bed' });
+    await StoreHomeSectionModel.create([
+      { page: 'HOME', kind: 'PROMO_BANNERS', sort_order: 0, items: [{ link: '/p/Raincoat' }, { link: '/p/old-bed' }, { link: '/deals' }, {}] },
+      { page: 'HOME', kind: 'PROMO_BANNERS', sort_order: 1, items: [{ link: 'https://duncit.com/p/raincoat' }] },
+    ]);
+    const [linked, elsewhere] = await storeStorefrontService.home();
+    expect(linked.products.map((p: { title: string; price: number }) => [p.title, p.price])).toEqual([['Raincoat', 649]]);
+    expect(elsewhere.products).toEqual([]);
+  });
+
   it('resolves every live block in order and drops the ones outside their window', async () => {
     const now = Date.now();
     const dogs = await StorePetTypeModel.create({ name: 'Dogs', slug: 'dogs' });

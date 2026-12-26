@@ -398,6 +398,7 @@ function settingsPatch(input: Doc) {
   }
   if (input.nav_links) patch.nav_links = navLinksOf(input.nav_links as Doc[]);
   if (input.footer_links) patch.footer_links = navLinksOf(input.footer_links as Doc[]);
+  if (input.pet_pod_clubs) patch.pet_pod_clubs = cleanList(input.pet_pod_clubs, 24).map((slug) => slug.toLowerCase());
   return patch;
 }
 

@@ -31,6 +31,7 @@ export const RESERVED_LINK_PATHS: ReadonlySet<string> = new Set([
   'policies',
   'policy',
   'safety',
+  'search',
   'solutions',
   'survey',
   'venue-kit',

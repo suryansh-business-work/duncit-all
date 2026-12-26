@@ -191,6 +191,19 @@ async function sectionCategories(section: Doc) {
   return categories.map(categoryOut);
 }
 
+/** "/p/dog-bed" → "dog-bed"; anything but a product page → ''. */
+const linkedSlug = (link: string): string => /^\/p\/([^/?#]+)$/.exec(link)?.[1]?.toLowerCase() ?? '';
+
+/**
+ * The products a banner's items link to, so the storefront can show each one's
+ * own photo, name and price wherever the operator left those blank.
+ */
+async function linkedProducts(items: { link: string }[]) {
+  const slugs = items.map((item) => linkedSlug(item.link)).filter(Boolean);
+  if (slugs.length === 0) return [];
+  return cardsFor(await StoreProductModel.find(listedFilter({ 'store.slug': { $in: slugs } })).lean());
+}
+
 /** A home-page block with whatever it points at resolved. */
 async function resolveSection(section: Doc) {
   const base = {
@@ -254,6 +267,10 @@ async function resolveSection(section: Doc) {
         categories: slider.category ? [slider.category] : [],
       };
     }
+    case 'PRODUCT_FEATURE':
+      return { ...base, products: await storeCatalogService.productsByIds((section.product_ids ?? []).slice(0, 1).map(String)) };
+    case 'PROMO_BANNERS':
+      return { ...base, products: await linkedProducts(base.items) };
     case 'PET_TYPES': {
       // Tiles the operator built (own picture + link each) replace the pet-type list.
       if (base.items.length > 0) return base;

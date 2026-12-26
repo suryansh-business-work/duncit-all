@@ -1,74 +1,72 @@
-import type { ReactNode } from 'react';
-import { Accordion, AccordionDetails, AccordionSummary, Box, Stack, Table, TableBody, TableCell, TableRow, Typography } from '@mui/material';
-import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
-import ExpandMoreRoundedIcon from '@mui/icons-material/ExpandMoreRounded';
+import { Box, Stack, Typography } from '@mui/material';
+import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 
+import { DisclosureRow } from '../../components/DisclosureRow';
+import { FactRow } from '../../components/FactRow';
 import { RichHtml } from '../../components/RichHtml';
 import type { StoreProduct } from '../../graphql/product';
 import { useStoreT } from '../../i18n';
-import { STORE_TOKENS as T } from '../../theme/tokens';
-
-function Section({ title, children, open = false }: Readonly<{ title: string; children: ReactNode; open?: boolean }>) {
-  return (
-    <Accordion defaultExpanded={open} disableGutters sx={{ bgcolor: T.surface, borderRadius: `${T.radius.panel}px !important`, '&::before': { display: 'none' } }}>
-      <AccordionSummary expandIcon={<ExpandMoreRoundedIcon />}>
-        <Typography variant="h4" component="h3">
-          {title}
-        </Typography>
-      </AccordionSummary>
-      <AccordionDetails>{children}</AccordionDetails>
-    </Accordion>
-  );
-}
+import { SPLIT_SX } from '../../theme/layout';
+import { splitFacts } from './productFacts';
 
 const plainText = (text: string) => <Typography sx={{ whiteSpace: 'pre-line' }}>{text}</Typography>;
 
-/** Highlights, description, ingredients, feeding guide, care, specifications and facets. */
+/**
+ * What the product is made of and for: its description as fact rows and prose,
+ * its highlights, then ingredients, feeding guide, care and specifications to open.
+ */
 export function ProductDetails({ product }: Readonly<{ product: StoreProduct }>) {
   const { t } = useStoreT();
+  const { facts, prose } = splitFacts(product.description);
   const specs = [...product.specifications, ...product.facets.map((f) => ({ label: f.name, value: f.values.join(', ') }))];
+  // Operators often paste one text into both fields; it reads once.
+  const ingredients = product.ingredients.trim() === product.description.trim() ? '' : product.ingredients;
+  const title = product.ingredients ? t('ecommStore.product.whatsInIt') : t('ecommStore.product.details');
   return (
-    <Stack spacing={1.5} component="section" aria-label={t('ecommStore.product.details')}>
-      {product.highlights.length > 0 ? (
-        <Stack component="ul" spacing={1} sx={{ listStyle: 'none', p: 0, m: 0 }}>
-          {product.highlights.map((line) => (
-            <Stack component="li" key={line} direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
-              <CheckCircleRoundedIcon sx={{ color: T.brand, fontSize: 20, mt: 0.25 }} aria-hidden />
-              <Typography>{line}</Typography>
-            </Stack>
-          ))}
-        </Stack>
-      ) : null}
-      {product.description ? <Section title={t('ecommStore.product.description')} open>{plainText(product.description)}</Section> : null}
-      {product.ingredients ? <Section title={t('ecommStore.product.ingredients')}>{plainText(product.ingredients)}</Section> : null}
-      {product.feeding_guide ? (
-        <Section title={t('ecommStore.product.feedingGuide')}>
-          <RichHtml html={product.feeding_guide} />
-        </Section>
-      ) : null}
-      {product.care_instructions ? (
-        <Section title={t('ecommStore.product.care')}>
-          <RichHtml html={product.care_instructions} />
-        </Section>
-      ) : null}
-      {specs.length > 0 ? (
-        <Section title={t('ecommStore.product.specifications')}>
-          <Box sx={{ overflowX: 'auto' }}>
-            <Table size="small" aria-label={t('ecommStore.product.specifications')}>
-              <TableBody>
-                {specs.map((spec) => (
-                  <TableRow key={`${spec.label}:${spec.value}`}>
-                    <TableCell component="th" scope="row" sx={{ fontWeight: 700, width: '40%' }}>
-                      {spec.label}
-                    </TableCell>
-                    <TableCell>{spec.value}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+    <Box component="section" aria-label={title} sx={SPLIT_SX}>
+      <Typography variant="h2" sx={{ fontSize: { xs: '1.875rem', md: '2.25rem' } }}>
+        {title}
+      </Typography>
+      <Box>
+        {facts.length > 0 ? (
+          <Box component="dl" sx={{ m: 0 }}>
+            {facts.map((fact) => (
+              <FactRow key={fact.name} name={fact.name} text={fact.text} />
+            ))}
           </Box>
-        </Section>
-      ) : null}
-    </Stack>
+        ) : null}
+        {prose ? <Box sx={{ pb: '24px', maxWidth: '44em' }}>{plainText(prose)}</Box> : null}
+        {product.highlights.length > 0 ? (
+          <Stack component="ul" spacing="8px" sx={{ listStyle: 'none', p: 0, m: 0, pb: '24px' }}>
+            {product.highlights.map((line) => (
+              <Stack component="li" key={line} direction="row" spacing="8px" sx={{ alignItems: 'flex-start' }}>
+                <CheckRoundedIcon fontSize="small" sx={{ mt: '2px' }} aria-hidden />
+                <Typography>{line}</Typography>
+              </Stack>
+            ))}
+          </Stack>
+        ) : null}
+        {ingredients ? <DisclosureRow title={t('ecommStore.product.ingredients')}>{plainText(ingredients)}</DisclosureRow> : null}
+        {product.feeding_guide ? (
+          <DisclosureRow title={t('ecommStore.product.feedingGuide')}>
+            <RichHtml html={product.feeding_guide} />
+          </DisclosureRow>
+        ) : null}
+        {product.care_instructions ? (
+          <DisclosureRow title={t('ecommStore.product.care')}>
+            <RichHtml html={product.care_instructions} />
+          </DisclosureRow>
+        ) : null}
+        {specs.length > 0 ? (
+          <DisclosureRow title={t('ecommStore.product.specifications')}>
+            <Box component="dl" sx={{ m: 0 }}>
+              {specs.map((spec) => (
+                <FactRow key={`${spec.label}:${spec.value}`} name={spec.label} text={spec.value} />
+              ))}
+            </Box>
+          </DisclosureRow>
+        ) : null}
+      </Box>
+    </Box>
   );
 }

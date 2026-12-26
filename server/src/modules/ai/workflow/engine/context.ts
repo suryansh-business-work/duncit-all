@@ -50,6 +50,7 @@ export function varsFor(ctx: RunContext, extra: Vars = {}): Vars {
   const now = new Date();
   return {
     input: ctx.run.inputs ?? {},
+    event: ctx.run.event ?? {},
     steps: ctx.results,
     vars: ctx.values,
     run: { id: ctx.runId, workflow: ctx.workflow.name, workflow_id: String(ctx.workflow._id), mode: ctx.run.mode },

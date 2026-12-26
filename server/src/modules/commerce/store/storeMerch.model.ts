@@ -88,7 +88,9 @@ export type StoreHomeSectionKind =
   | 'RANGE_SHOWCASE'
   | 'EARN_PROMO'
   | 'FREE_DELIVERY'
-  | 'PAGE_INTRO';
+  | 'PAGE_INTRO'
+  | 'PRODUCT_FEATURE'
+  | 'PET_PODS';
 
 /** The storefront pages whose blocks the operator arranges in Sections. */
 export type StoreSectionPage = 'HOME' | 'DEALS';
@@ -110,6 +112,8 @@ export const STORE_HOME_SECTION_KINDS: StoreHomeSectionKind[] = [
   'EARN_PROMO',
   'FREE_DELIVERY',
   'PAGE_INTRO',
+  'PRODUCT_FEATURE',
+  'PET_PODS',
 ];
 
 /** Where a PRODUCT_SLIDER takes its products from. */

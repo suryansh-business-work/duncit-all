@@ -25,6 +25,11 @@ describe('Header', () => {
     expect(screen.getByLabelText('Switch to light mode')).toBeTruthy();
   });
 
+  it('links to the search of every Duncit website', () => {
+    render(<Header {...baseProps} />);
+    expect(screen.getByRole('link', { name: 'Search Duncit' }).getAttribute('href')).toMatch(/\/search$/);
+  });
+
   it('invokes the toggle callback when clicked', () => {
     const onToggleMode = vi.fn();
     render(<Header {...baseProps} onToggleMode={onToggleMode} />);

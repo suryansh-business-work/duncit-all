@@ -14,7 +14,7 @@ import { OnboardingMeetingSection } from '../pages/home/sections/OnboardingMeeti
 
 vi.mock('../i18n', () => ({ useStoreT: () => ({ t: (key: string) => key }) }));
 vi.mock('../app/providers/StoreSettingsProvider', () => ({
-  useStoreSettings: () => ({ support_email: '', support_phone: '', footer_links: [] }),
+  useStoreSettings: () => ({ support_email: '', support_phone: '', social_links: [], footer_links: [] }),
 }));
 vi.mock('../components/header/navigation', () => ({ useNavigationData: () => ({ categories: [] }) }));
 vi.mock('../components/preferences', () => ({ usePreferencesDrawer: () => ({ openPreferences: () => undefined }) }));

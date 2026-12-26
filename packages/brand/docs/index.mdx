@@ -27,6 +27,9 @@ exports:
   - 'social-accounts'
   - 'brand-social-build'
   - 'SiteStructuredData.astro'
+  - 'SearchButton.astro'
+  - 'HeaderLinks.astro'
+  - 'widgets/header-links'
   - 'site-branding'
   - 'GoogleAnalytics.astro'
   - 'google-analytics'
@@ -52,6 +55,7 @@ exports:
   - 'widgets/policy-reader'
   - 'widgets/site-nav'
   - 'widgets/site-header'
+  - 'widgets/dom'
 ---
 
 ## Why this exists
@@ -670,6 +674,38 @@ counts and remembers nothing, and talks with the Marketing console that framed i
 Adding a component: its registry entry on the server, its `Draw` function in
 `src/experience/components`, and its line in `components/index.ts`. Its words come from the
 campaign; a label around them goes to `website.brand.experience.*` through `copy.ts`.
+
+### `SearchButton.astro`
+
+The way from a website's header to the one search of all of them, `duncit.com/search`.
+`href` is that page — `/search` on duncit.com itself, `${mainSiteUrl}/search` on the other
+websites — and `label` is its accessible name (`website.nav.search`), since the button shows
+only a magnifying glass. It is a 44px link, so it works with scripts off.
+
+```astro
+<SearchButton href={`${mainSiteUrl}/search`} label={t('website.nav.search')} />
+```
+
+The status site (`Header.tsx`) and the pet store (`header/DuncitSearch.tsx`) are React, and
+draw their own link to the same page.
+
+### `HeaderLinks.astro`
+
+A header's page links, for any width: the ones that do not fit move into a **More** menu
+and come back as the window widens (`widgets/header-links`). Pass the links as direct
+children with the site's own classes, and let a wrapper decide when the row shows and how
+much room it gets — its width must come from the header, not from the links.
+
+```astro
+<div class="hidden min-w-0 flex-1 lg:flex">
+  <HeaderLinks moreLabel={t('website.nav.more')}>
+    {links.map((link) => <a href={link.href}>{link.label}</a>)}
+  </HeaderLinks>
+</div>
+```
+
+The menu closes on Escape, on a click or focus outside it, and on a new width. With
+scripts off the row is clipped rather than laid over the buttons beside it.
 
 ### `ThemeToggle.astro`
 

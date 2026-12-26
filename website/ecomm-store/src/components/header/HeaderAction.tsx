@@ -21,26 +21,29 @@ interface HeaderActionProps {
   testId?: string;
 }
 
+/** The count on the cart and wishlist icons: one of the few places red is used. */
+export const COUNT_BADGE_SX = { '& .MuiBadge-badge': { bgcolor: T.brand, color: T.onBrand, fontSize: '0.75rem', minWidth: 18, height: 18, px: '4px' } } as const;
+
 const ACTION_SX = {
   flexDirection: 'column',
-  gap: 0.5,
-  minWidth: 68,
+  gap: '2px',
+  minWidth: 72,
   minHeight: 56,
   px: 1,
-  py: 0.75,
+  py: 0,
   borderRadius: `${T.radius.control}px`,
   color: T.ink,
-  fontSize: '0.75rem',
-  fontWeight: 700,
+  fontSize: '0.8125rem',
+  fontWeight: 600,
   lineHeight: 1.2,
-  '& .MuiSvgIcon-root': { fontSize: '1.6rem' },
+  '& .MuiSvgIcon-root': { fontSize: '1.375rem' },
 } as const;
 
 /** The desktop header's labelled icon: icon above a caption, one button or link. */
 export function HeaderAction({ icon, caption, to, badge = 0, testId, ...aria }: Readonly<HeaderActionProps>) {
   const body = (
     <>
-      <Badge badgeContent={badge} color="primary" max={99}>
+      <Badge badgeContent={badge > 0 ? badge : undefined} max={99} slotProps={{ badge: { 'aria-hidden': true } }} sx={COUNT_BADGE_SX}>
         {icon}
       </Badge>
       <Box component="span">{caption}</Box>

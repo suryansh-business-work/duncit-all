@@ -11,10 +11,10 @@ import { getRuntimeEnvValue } from '@config/runtimeEnv';
  * of "what did GitHub mean by that status" would be two places for the operator
  * advice to drift.
  *
- * Deliberately small: one dispatch call and the links around it. No run polling
- * — a dispatch answers 204 with no run id, and rather than hunting for the run
- * it just created (which is a guess against a list, and wrong whenever two runs
- * start together), the workflow tells us who it is on its first report.
+ * Deliberately small: dispatch, cancel, list and the links around them. A
+ * dispatch answers 204 with no run id, so a run is never guessed from the list:
+ * the workflow tells us who it is on its first report, or names itself in its
+ * `run-name` (Reel Render), which `listWorkflowRuns` reads back.
  */
 
 const GITHUB_API = 'https://api.github.com';
@@ -27,6 +27,12 @@ export interface GithubRepoConfig {
   owner: string;
   repo: string;
 }
+
+const readHeaders = (cfg: GithubRepoConfig) => ({
+  Authorization: `Bearer ${cfg.token}`,
+  Accept: 'application/vnd.github+json',
+  'X-GitHub-Api-Version': '2022-11-28',
+});
 
 const configError = () =>
   new GraphQLError(
@@ -107,12 +113,7 @@ export async function dispatchWorkflow(
   try {
     res = await fetch(`${GITHUB_API}/repos/${cfg.owner}/${cfg.repo}/actions/workflows/${workflowFile}/dispatches`, {
       method: 'POST',
-      headers: {
-        Authorization: `Bearer ${cfg.token}`,
-        Accept: 'application/vnd.github+json',
-        'X-GitHub-Api-Version': '2022-11-28',
-        'Content-Type': 'application/json',
-      },
+      headers: { ...readHeaders(cfg), 'Content-Type': 'application/json' },
       body: JSON.stringify({ ref, inputs }),
       signal: controller.signal,
     });
@@ -136,6 +137,47 @@ export async function dispatchWorkflow(
   throw dispatchFailure(res.status, String(body.message ?? 'no reason given'), ref, workflowFile);
 }
 
+export interface WorkflowRun {
+  id: number;
+  /** The run's `run-name`. */
+  title: string;
+  /** `queued`, `in_progress`, `completed`, … */
+  status: string;
+  /** `success`, `failure`, `cancelled`, …; null until completed. */
+  conclusion: string | null;
+  url: string;
+}
+
+interface RawWorkflowRun {
+  id: number;
+  display_title?: string;
+  status?: string;
+  conclusion?: string | null;
+  html_url?: string;
+}
+
+/** The dispatched runs of a workflow created since `since`, newest first (one page of 100). */
+export async function listWorkflowRuns(cfg: GithubRepoConfig, workflowFile: string, since: Date): Promise<WorkflowRun[]> {
+  const query = new URLSearchParams({ event: 'workflow_dispatch', per_page: '100', created: `>=${since.toISOString()}` });
+  const res = await fetch(`${GITHUB_API}/repos/${cfg.owner}/${cfg.repo}/actions/workflows/${workflowFile}/runs?${query}`, {
+    headers: readHeaders(cfg),
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  const body = (await res.json().catch(() => ({}))) as { message?: string; workflow_runs?: RawWorkflowRun[] };
+  if (!res.ok) {
+    throw new GraphQLError(`GitHub refused to list the runs of ${workflowFile} (HTTP ${res.status}): ${String(body.message ?? 'no reason given')}`, {
+      extensions: { code: 'BAD_GATEWAY', github_status: res.status },
+    });
+  }
+  return (body.workflow_runs ?? []).map((run) => ({
+    id: run.id,
+    title: run.display_title ?? '',
+    status: run.status ?? '',
+    conclusion: run.conclusion ?? null,
+    url: run.html_url ?? '',
+  }));
+}
+
 /**
  * Ask GitHub to cancel a workflow run. Resolves when GitHub accepted the request
  * (202) or the run had already finished (409); throws on anything else.
@@ -147,11 +189,7 @@ export async function dispatchWorkflow(
 export async function cancelWorkflowRun(cfg: GithubRepoConfig, runId: string): Promise<void> {
   const res = await fetch(`${GITHUB_API}/repos/${cfg.owner}/${cfg.repo}/actions/runs/${encodeURIComponent(runId)}/cancel`, {
     method: 'POST',
-    headers: {
-      Authorization: `Bearer ${cfg.token}`,
-      Accept: 'application/vnd.github+json',
-      'X-GitHub-Api-Version': '2022-11-28',
-    },
+    headers: readHeaders(cfg),
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   if (res.status === 202 || res.status === 409) return;

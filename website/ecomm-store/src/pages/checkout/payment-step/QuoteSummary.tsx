@@ -2,22 +2,10 @@ import { Link as RouterLink } from 'react-router';
 import { Alert, Divider, Link, Stack, Typography } from '@mui/material';
 
 import type { StoreCheckoutQuote } from '../../../graphql/cart';
+import { SummaryRow } from '../../../components/SummaryPanel';
 import { useMoney } from '../../../lib/money';
 import { paths } from '../../../lib/paths';
 import { useStoreT } from '../../../i18n';
-
-function Row({ label, value, strong = false }: Readonly<{ label: string; value: string; strong?: boolean }>) {
-  return (
-    <Stack direction="row" spacing={2} sx={{ justifyContent: 'space-between' }}>
-      <Typography variant={strong ? 'body1' : 'body2'} sx={{ fontWeight: strong ? 800 : 400 }}>
-        {label}
-      </Typography>
-      <Typography variant={strong ? 'body1' : 'body2'} sx={{ fontWeight: strong ? 800 : 600 }}>
-        {value}
-      </Typography>
-    </Stack>
-  );
-}
 
 interface DiscountLine {
   key: string;
@@ -37,24 +25,24 @@ export function QuoteSummary({ quote }: Readonly<{ quote: StoreCheckoutQuote }>)
   ];
   const shipping = quote.shipping_total > 0 ? money(quote.shipping_total) : t('ecommStore.quote.free');
   return (
-    <Stack spacing={1} aria-live="polite">
-      <Row label={t('ecommStore.quote.items', { count: quote.lines.length })} value={money(quote.items_total)} />
-      {quote.savings > 0 ? <Row label={t('ecommStore.quote.mrpSavings')} value={`-${money(quote.savings)}`} /> : null}
+    <Stack spacing={1.5} aria-live="polite">
+      <SummaryRow label={t('ecommStore.quote.items', { count: quote.lines.length })} value={money(quote.items_total)} />
+      {quote.savings > 0 ? <SummaryRow label={t('ecommStore.quote.mrpSavings')} value={`-${money(quote.savings)}`} /> : null}
       {discounts
         .filter((d) => d.amount > 0)
         .map((d) => (
-          <Row key={d.key} label={t(d.labelKey)} value={`-${money(d.amount)}`} />
+          <SummaryRow key={d.key} label={t(d.labelKey)} value={`-${money(d.amount)}`} />
         ))}
-      <Row label={t('ecommStore.quote.shipping')} value={shipping} />
+      <SummaryRow label={t('ecommStore.quote.shipping')} value={shipping} />
       {quote.etd ? (
         <Typography variant="caption" color="text.secondary">
           {t('ecommStore.quote.etd', { vars: { etd: quote.etd } })}
         </Typography>
       ) : null}
-      {quote.cod_fee > 0 ? <Row label={t('ecommStore.quote.codFee')} value={money(quote.cod_fee)} /> : null}
-      {quote.round_off > 0 ? <Row label={t('ecommStore.quote.roundOff')} value={`+${money(quote.round_off)}`} /> : null}
+      {quote.cod_fee > 0 ? <SummaryRow label={t('ecommStore.quote.codFee')} value={money(quote.cod_fee)} /> : null}
+      {quote.round_off > 0 ? <SummaryRow label={t('ecommStore.quote.roundOff')} value={`+${money(quote.round_off)}`} /> : null}
       <Divider />
-      <Row label={t('ecommStore.quote.total')} value={money(quote.total)} strong />
+      <SummaryRow label={t('ecommStore.quote.total')} value={money(quote.total)} strong />
       {quote.gst_amount > 0 ? (
         <Typography variant="caption" color="text.secondary">
           {t('ecommStore.quote.gstIncluded', { vars: { amount: money(quote.gst_amount) } })}

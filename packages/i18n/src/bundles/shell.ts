@@ -1230,6 +1230,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       legal: 'Legal',
       links: 'Links',
       liveAds: 'Live Ads',
+      boostedPosts: 'Boosted Posts',
       locales: 'Locales',
       locations: 'Locations',
       locationSubscriptions: 'Subscribe for location',

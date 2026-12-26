@@ -1,0 +1,45 @@
+---
+/**
+ * The header's search button on every Duncit website. A plain link to
+ * duncit.com/search, so it works before any script runs.
+ */
+interface Props {
+  /** The search page: '/search' on duncit.com, its full address elsewhere. */
+  href: string;
+  /** Localized accessible name, website.nav.search. */
+  label: string;
+}
+
+const { href, label } = Astro.props;
+---
+
+<a class="search-btn" href={href} aria-label={label} title={label}>
+  <i class="fa-solid fa-magnifying-glass text-sm" aria-hidden="true"></i>
+</a>
+
+<style>
+  .search-btn {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-line, rgba(22, 19, 26, 0.12));
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-surface, #fff) 80%, transparent);
+    color: var(--color-ink, #16131a);
+    transition:
+      transform 200ms ease,
+      border-color 200ms ease,
+      color 200ms ease;
+  }
+  .search-btn:hover {
+    transform: scale(1.06);
+    border-color: var(--color-primary, #ff5757);
+    color: var(--color-primary, #ff5757);
+  }
+  .search-btn:focus-visible {
+    outline: 3px solid var(--color-primary, #ff5757);
+    outline-offset: 2px;
+  }
+</style>

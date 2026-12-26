@@ -30678,6 +30678,8 @@ export type Mutation = {
   createSlotTemplate: SlotTemplate;
   /** Add an auto-reply rule. Refused with BAD_USER_INPUT for a keyword that is a stop or start keyword, or an account that cannot message. */
   createSocialAutoReplyRule: SocialAutoReplyRule;
+  /** Makes the ad on Meta, paused. Spends nothing. */
+  createSocialBoost: SocialBoost;
   /** Ask the AI to review the chats of a period. Refused with NOTHING_TO_REVIEW when there are no messages. */
   createSocialChatSummary: SocialChatSummary;
   /** Write down a job to do by hand in the Instagram app. Refused with BAD_USER_INPUT without a Highlight name for a Highlight action, without instructions for OTHER, for a link that is not on instagram.com, or an account that is not one of our Instagram accounts. Nothing is done on Instagram. */
@@ -31715,6 +31717,7 @@ export type Mutation = {
   pauseCampaign: Campaign;
   pauseEnrollment: OutreachEnrollment;
   pauseSimulatorRecording: SimulatorRecording;
+  pauseSocialBoost: SocialBoost;
   /** Takes it off the websites within a minute. */
   pauseWebsiteCampaign: WebsiteCampaign;
   pauseWebsiteOccasion: WebsiteOccasion;
@@ -33346,6 +33349,8 @@ export type Mutation = {
   startReelExport: ReelExport;
   /** Starts recording the browser of an open, signed-in session. */
   startSimulatorRecording: SimulatorRecording;
+  /** Switches the ad on: this spends money from the ad account. */
+  startSocialBoost: SocialBoost;
   /** Start AI research around each anchor. An anchor already being researched answers with that research. */
   startStrategicResearch: Array<StrategicJob>;
   startSupportChat: SupportChatSession;
@@ -34356,7 +34361,7 @@ export type Mutation = {
   waSetBroadcastStatus: WaBroadcast;
   /** Change a group's description. */
   waSetGroupDescription: Scalars['Boolean']['output'];
-  /** Change a group's picture. */
+  /** Change a group's or community's picture. The picture is read back afterwards: an error means it did not change. */
   waSetGroupPicture: Scalars['Boolean']['output'];
   /** Tag groups or leads with AI in the background; poll waAiJob. */
   waStartAiTagging: WaAiJob;
@@ -36396,6 +36401,11 @@ export type MutationCreateSlotTemplateArgs = {
 
 export type MutationCreateSocialAutoReplyRuleArgs = {
   input: SocialAutoReplyRuleInput;
+};
+
+
+export type MutationCreateSocialBoostArgs = {
+  input: SocialBoostInput;
 };
 
 
@@ -38931,6 +38941,11 @@ export type MutationPauseEnrollmentArgs = {
 
 export type MutationPauseSimulatorRecordingArgs = {
   session_id: Scalars['ID']['input'];
+};
+
+
+export type MutationPauseSocialBoostArgs = {
+  id: Scalars['ID']['input'];
 };
 
 
@@ -42660,6 +42675,11 @@ export type MutationStartReelExportArgs = {
 export type MutationStartSimulatorRecordingArgs = {
   input?: InputMaybe<SimulatorRecordingStartInput>;
   session_id: Scalars['ID']['input'];
+};
+
+
+export type MutationStartSocialBoostArgs = {
+  id: Scalars['ID']['input'];
 };
 
 
@@ -58080,6 +58100,12 @@ export type Query = {
   socialAnalytics: SocialAnalytics;
   /** The auto-reply rules, most recently changed first. */
   socialAutoReplyRulesTable: SocialAutoReplyRuleTablePage;
+  /** One boost with its figures, verdict and suggestions. refresh asks Meta now. */
+  socialBoost: SocialBoost;
+  socialBoostCities: Array<SocialBoostCity>;
+  socialBoostSetup: SocialBoostSetup;
+  socialBoostablePosts: Array<SocialBoostablePost>;
+  socialBoostsTable: SocialBoostTablePage;
   /** Everything dated in [from, to): posts written here and posts read from the networks. With platform, only posts written here with a target on that network and posts read back from it; omitted, every network. */
   socialCalendar: Array<SocialCalendarItem>;
   /** The calendar's settings: quality parameters, posting times, labels, hashtag groups and weekly goals. */
@@ -58257,6 +58283,8 @@ export type Query = {
   storeAdminPetTypes: Array<StoreAdminPetType>;
   /** Cards for picked product ids, in the order given. */
   storeAdminPickerProducts: Array<StoreProductCard>;
+  /** The Duncit clubs whose pods the store can list as pet pods, by name. */
+  storeAdminPodClubs: Array<StorePodClub>;
   storeAdminProduct: StoreAdminProduct;
   storeAdminProductsTable: StoreAdminProductTablePage;
   /** The Razorpay accounts the store can take online payments with. */
@@ -58318,6 +58346,8 @@ export type Query = {
   storePageSections: Array<StoreHomeSection>;
   /** Every payment the pet store took, for its Logs › Payment logs page. */
   storePaymentsTable: PaymentTablePage;
+  /** The soonest upcoming pods of the clubs the operator picked (pet_pod_clubs), at most 24; empty when none is picked. */
+  storePetPods: Array<StorePetPod>;
   storePetType?: Maybe<StorePetTypePage>;
   /** The ShipRocket account's pickup addresses as our warehouses — reads ShipRocket, takes in any address it has that we do not, and records what it says about each. */
   storePickupLocations: StorePickupLocations;
@@ -59024,6 +59054,13 @@ export type Query = {
   websitePodSitemap: Array<WebsitePodSitemapEntry>;
   websiteReelSettings: WebsiteReelSettings;
   websiteReelsTable: WebsiteReelTablePage;
+  /**
+   * Public search behind duncit.com/search: upcoming pods, clubs, venues, hosts,
+   * pet store products, solutions, FAQs, blogs, news, open roles and policies.
+   * Signed-out; returns only what those public pages already show. Pass kind to
+   * read one category further (limit up to 48).
+   */
+  websiteSearch: WebsiteSearchResult;
   /**
    * The soonest upcoming pods discovery would offer, for every Duncit website's
    * home rail. Deliberately unauthenticated (a website visitor has no session);
@@ -64981,6 +65018,22 @@ export type QuerySocialAutoReplyRulesTableArgs = {
 };
 
 
+export type QuerySocialBoostArgs = {
+  id: Scalars['ID']['input'];
+  refresh?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type QuerySocialBoostCitiesArgs = {
+  q: Scalars['String']['input'];
+};
+
+
+export type QuerySocialBoostsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
 export type QuerySocialCalendarArgs = {
   from: Scalars['String']['input'];
   platform?: InputMaybe<SocialPlatform>;
@@ -65431,6 +65484,11 @@ export type QueryStorePageSectionsArgs = {
 
 export type QueryStorePaymentsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryStorePetPodsArgs = {
+  limit?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
@@ -67063,6 +67121,13 @@ export type QueryWebsiteReelsTableArgs = {
 };
 
 
+export type QueryWebsiteSearchArgs = {
+  kind?: InputMaybe<WebsiteSearchKind>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  query: Scalars['String']['input'];
+};
+
+
 export type QueryWebsiteUpcomingPodsArgs = {
   limit?: InputMaybe<Scalars['Int']['input']>;
 };
@@ -68160,7 +68225,7 @@ export type ReelScene = {
   texts: Array<ReelText>;
   /** How this scene arrives from the one before it. */
   transition: ReelTransition;
-  /** How long the two scenes overlap; 0 for a cut. */
+  /** How long the two scenes overlap; 0 for a cut. Saved with a transition it is kept, up to 500 and half the shorter scene; 0 or left out, it becomes 500. */
   transition_ms: Scalars['Int']['output'];
   /** VIDEO: where in the clip the scene starts. */
   trim_start_ms: Scalars['Int']['output'];
@@ -72904,6 +72969,154 @@ export type SocialAutoReplyRuleTablePage = {
   total: Scalars['Int']['output'];
 };
 
+export type SocialBoost = {
+  __typename?: 'SocialBoost';
+  account_name: Scalars['String']['output'];
+  activated_at?: Maybe<Scalars['String']['output']>;
+  age_max: Scalars['Int']['output'];
+  age_min: Scalars['Int']['output'];
+  caption: Scalars['String']['output'];
+  city_names: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  currency: Scalars['String']['output'];
+  /** In the ad account's currency, in whole units. */
+  daily_budget: Scalars['Float']['output'];
+  days: Scalars['Int']['output'];
+  delivery_status: Scalars['String']['output'];
+  end_at?: Maybe<Scalars['String']['output']>;
+  /** Why it could not be made or started; empty otherwise. */
+  error: Scalars['String']['output'];
+  frequency: Scalars['Float']['output'];
+  goal: SocialBoostGoal;
+  id: Scalars['ID']['output'];
+  impressions: Scalars['Float']['output'];
+  link_clicks: Scalars['Float']['output'];
+  link_url: Scalars['String']['output'];
+  permalink: Scalars['String']['output'];
+  reach: Scalars['Float']['output'];
+  /** When Meta last gave figures. */
+  read_at?: Maybe<Scalars['String']['output']>;
+  read_error: Scalars['String']['output'];
+  reasons: Array<SocialBoostNote>;
+  segments: Array<SocialBoostSegment>;
+  spend: Scalars['Float']['output'];
+  status: SocialBoostStatus;
+  suggestions: Array<SocialBoostNote>;
+  /** What all its days may spend together; the network adds taxes on top. */
+  total_budget: Scalars['Float']['output'];
+  verdict: SocialBoostVerdict;
+};
+
+export type SocialBoostCity = {
+  __typename?: 'SocialBoostCity';
+  key: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  region: Scalars['String']['output'];
+};
+
+export type SocialBoostCityInput = {
+  key: Scalars['String']['input'];
+  name: Scalars['String']['input'];
+  region?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** REACH shows the post to as many people as the budget buys; TRAFFIC brings visits to a link. */
+export type SocialBoostGoal =
+  | 'REACH'
+  | 'TRAFFIC';
+
+export type SocialBoostInput = {
+  account_id: Scalars['ID']['input'];
+  age_max: Scalars['Int']['input'];
+  age_min: Scalars['Int']['input'];
+  /** Boosts made with the same key share budget_limit. */
+  budget_key?: InputMaybe<Scalars['String']['input']>;
+  /** The most every boost with this budget_key may spend together; one that would pass it is refused. */
+  budget_limit?: InputMaybe<Scalars['Int']['input']>;
+  cities: Array<SocialBoostCityInput>;
+  daily_budget: Scalars['Int']['input'];
+  days: Scalars['Int']['input'];
+  goal: SocialBoostGoal;
+  link_url?: InputMaybe<Scalars['String']['input']>;
+  media_id: Scalars['String']['input'];
+  /** A fresh random key for each new boost; sending it again returns the same one. */
+  request_id: Scalars['String']['input'];
+  /** What all its days may spend together, no more than daily_budget x days. Left out, it is daily_budget x days. */
+  total_budget?: InputMaybe<Scalars['Int']['input']>;
+};
+
+/** A reason or a next step, as a code; value fills its one blank. */
+export type SocialBoostNote = {
+  __typename?: 'SocialBoostNote';
+  code: Scalars['String']['output'];
+  value: Scalars['String']['output'];
+};
+
+/** One age-and-gender group, or one placement, and what it got. */
+export type SocialBoostSegment = {
+  __typename?: 'SocialBoostSegment';
+  impressions: Scalars['Float']['output'];
+  kind: SocialBoostSegmentKind;
+  label: Scalars['String']['output'];
+  link_clicks: Scalars['Float']['output'];
+  reach: Scalars['Float']['output'];
+  spend: Scalars['Float']['output'];
+};
+
+export type SocialBoostSegmentKind =
+  | 'AUDIENCE'
+  | 'PLACEMENT';
+
+/** What boosting needs before it can be used. */
+export type SocialBoostSetup = {
+  __typename?: 'SocialBoostSetup';
+  /** What the running boosts may spend a day already. */
+  committed: Scalars['Float']['output'];
+  configured: Scalars['Boolean']['output'];
+  currency: Scalars['String']['output'];
+  /** The most all running boosts may spend a day, together. */
+  daily_cap: Scalars['Float']['output'];
+  error: Scalars['String']['output'];
+  /** Whether an Instagram account linked to a Facebook Page is connected. */
+  has_account: Scalars['Boolean']['output'];
+};
+
+/** PAUSED is made on Meta and spending nothing. ENDED ran its days. */
+export type SocialBoostStatus =
+  | 'ACTIVE'
+  | 'CREATING'
+  | 'ENDED'
+  | 'FAILED'
+  | 'PAUSED'
+  | 'STARTING';
+
+export type SocialBoostTablePage = {
+  __typename?: 'SocialBoostTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<SocialBoost>;
+  total: Scalars['Int']['output'];
+};
+
+export type SocialBoostVerdict =
+  | 'AVERAGE'
+  | 'GOOD'
+  | 'IN_REVIEW'
+  | 'NOT_STARTED'
+  | 'POOR'
+  | 'REJECTED'
+  | 'TOO_EARLY';
+
+export type SocialBoostablePost = {
+  __typename?: 'SocialBoostablePost';
+  account_id: Scalars['ID']['output'];
+  account_name: Scalars['String']['output'];
+  caption: Scalars['String']['output'];
+  media_id: Scalars['String']['output'];
+  permalink: Scalars['String']['output'];
+  published_at: Scalars['String']['output'];
+};
+
 export type SocialBulkItemResult = {
   __typename?: 'SocialBulkItemResult';
   id: Scalars['ID']['output'];
@@ -77506,6 +77719,7 @@ export type StoreHomeSection = {
   items: Array<StoreSectionItem>;
   kind: StoreHomeSectionKind;
   pet_types: Array<StorePetType>;
+  /** The products it shows; for PROMO_BANNERS, those its items link to. */
   products: Array<StoreProductCard>;
   subtitle: Scalars['String']['output'];
   title: Scalars['String']['output'];
@@ -77527,7 +77741,11 @@ export type StoreHomeSectionKind =
   | 'NEWSLETTER'
   /** A heading block: title, subtitle and an optional call to action (a page's intro). */
   | 'PAGE_INTRO'
+  /** The upcoming pet pods of the clubs picked in the settings (storePetPods lists them). */
+  | 'PET_PODS'
   | 'PET_TYPES'
+  /** One product in the spotlight: products holds the picked one, items its facts (title the figure, subtitle its words). */
+  | 'PRODUCT_FEATURE'
   /** A product carousel from a collection, a category, hand-picked products or a best-seller/newest/discount list. */
   | 'PRODUCT_SLIDER'
   | 'PROMO_BANNERS'
@@ -78001,6 +78219,26 @@ export type StorePetCount = {
   slug: Scalars['String']['output'];
 };
 
+/** An upcoming Duncit pod for pets and their people, as the store lists it: what any visitor of the pod page sees. */
+export type StorePetPod = {
+  __typename?: 'StorePetPod';
+  club_slug: Scalars['String']['output'];
+  description: Scalars['String']['output'];
+  ends_at?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  image_url: Scalars['String']['output'];
+  /** What the pod offers, e.g. Water bowls. */
+  perks: Array<Scalars['String']['output']>;
+  /** The venue's name, area and city; never an address line. */
+  place: Scalars['String']['output'];
+  pod_slug: Scalars['String']['output'];
+  /** The ticket price in rupees; 0 for a free pod. */
+  price: Scalars['Float']['output'];
+  sold_out: Scalars['Boolean']['output'];
+  starts_at: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+};
+
 export type StorePetType = {
   __typename?: 'StorePetType';
   description: Scalars['String']['output'];
@@ -78089,6 +78327,13 @@ export type StorePlaceOrderResult = {
   razorpay?: Maybe<RazorpayOrder>;
   status: StoreOrderResultStatus;
   total: Scalars['Float']['output'];
+};
+
+/** A Duncit club the operator can pick for the store's pet pods. */
+export type StorePodClub = {
+  __typename?: 'StorePodClub';
+  name: Scalars['String']['output'];
+  slug: Scalars['String']['output'];
 };
 
 /** A product page. */
@@ -78711,6 +78956,8 @@ export type StoreSettings = {
   occasions: Array<StoreOccasion>;
   og_image_url: Scalars['String']['output'];
   payment_badges: Array<StorePaymentBadge>;
+  /** The clubs (by slug) whose upcoming pods the store lists as pet pods. */
+  pet_pod_clubs: Array<Scalars['String']['output']>;
   prepaid_discount_pct: Scalars['Float']['output'];
   /** The Tech-portal Razorpay account online payments use; empty = the default one. */
   razorpay_account: Scalars['String']['output'];
@@ -78767,6 +79014,7 @@ export type StoreSettingsInput = {
   occasions?: InputMaybe<Array<StoreOccasionInput>>;
   og_image_url?: InputMaybe<Scalars['String']['input']>;
   payment_badges?: InputMaybe<Array<StorePaymentBadgeInput>>;
+  pet_pod_clubs?: InputMaybe<Array<Scalars['String']['input']>>;
   prepaid_discount_pct?: InputMaybe<Scalars['Float']['input']>;
   /** A Tech-portal Razorpay entry id, or empty for the default one. */
   razorpay_account?: InputMaybe<Scalars['String']['input']>;
@@ -90937,7 +91185,7 @@ export type WaGroupPage = {
 export type WaGroupPictureInput = {
   account_key: Scalars['String']['input'];
   group_jid: Scalars['String']['input'];
-  /** An https image address. */
+  /** An https address of a PNG, JPEG or WebP image the gateway can fetch, such as a Duncit upload. */
   url: Scalars['String']['input'];
 };
 
@@ -93584,6 +93832,56 @@ export type WebsiteReelTablePage = {
   total: Scalars['Int']['output'];
 };
 
+export type WebsiteSearchGroup = {
+  __typename?: 'WebsiteSearchGroup';
+  hits: Array<WebsiteSearchHit>;
+  kind: WebsiteSearchKind;
+  /** How many matched in all, not only the ones listed. */
+  total: Scalars['Int']['output'];
+};
+
+/** One public thing the website search found. */
+export type WebsiteSearchHit = {
+  __typename?: 'WebsiteSearchHit';
+  id: Scalars['ID']['output'];
+  /** An https picture, or empty. */
+  image_url: Scalars['String']['output'];
+  /** Area, city, club, brand or section, or empty. */
+  place: Scalars['String']['output'];
+  /** The words around the match, plain text. */
+  snippet: Scalars['String']['output'];
+  /** ISO start time of a pod; empty for every other category. */
+  starts_at: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  /** The full address of the public page it opens. */
+  url: Scalars['String']['output'];
+};
+
+/** A category of public results on duncit.com/search. CLUBS are the communities. */
+export type WebsiteSearchKind =
+  | 'BLOGS'
+  | 'CAREERS'
+  | 'CLUBS'
+  | 'FAQS'
+  | 'HOSTS'
+  | 'NEWS'
+  | 'PODS'
+  | 'POLICIES'
+  | 'PRODUCTS'
+  | 'SOLUTIONS'
+  | 'VENUES';
+
+export type WebsiteSearchResult = {
+  __typename?: 'WebsiteSearchResult';
+  /** Categories that could not be read this time. */
+  failed: Array<WebsiteSearchKind>;
+  /** Only the categories that matched, in page order. */
+  groups: Array<WebsiteSearchGroup>;
+  /** The text that was searched, cleaned. */
+  query: Scalars['String']['output'];
+  total: Scalars['Int']['output'];
+};
+
 /** How a strip moves. Visitors who ask for less motion always see it still. */
 export type WebsiteStripAnimation =
   | 'BOUNCE'
@@ -94987,6 +95285,8 @@ export type WorkflowNode = {
   kind: Scalars['String']['output'];
   notes: Scalars['String']['output'];
   title: Scalars['String']['output'];
+  /** The Duncit tool it runs with these settings; empty when it runs none. */
+  tool: Scalars['String']['output'];
   x: Scalars['Float']['output'];
   y: Scalars['Float']['output'];
 };
@@ -95240,6 +95540,8 @@ export type WorkflowRunTablePage = {
 };
 
 export type WorkflowRunTrigger =
+  /** A message or a comment that came in. */
+  | 'EVENT'
   | 'MANUAL'
   | 'MCP'
   | 'RERUN'

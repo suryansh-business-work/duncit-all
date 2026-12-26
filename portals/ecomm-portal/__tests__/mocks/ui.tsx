@@ -11,3 +11,6 @@ interface StatusChipProps {
 export function StatusChip({ label, 'data-testid': testId }: Readonly<StatusChipProps>) {
   return <span data-testid={testId}>{label}</span>;
 }
+
+/** Tests type a whole search at once, so there is nothing to wait out. */
+export const useDebouncedValue = <T,>(value: T): T => value;

@@ -311,6 +311,25 @@ describe('sanitizeSpec — transitions, music and background', () => {
     expect(specDurationMs(spec)).toBe(4000 + 4000 + 600 + 4000 - REEL_LIMITS.transitionMs - 300);
   });
 
+  it('keeps the overlap it was sent, within the same two caps', () => {
+    const sent = (transition_ms: unknown, duration_ms = 4000) =>
+      sanitizeSpec({ scenes: [{ duration_ms: 4000 }, { duration_ms, transition: 'FADE', transition_ms }] }, ASSETS).scenes[1].transition_ms;
+    expect(sent(120)).toBe(120);
+    expect(sent('250')).toBe(250);
+    expect(sent(REEL_LIMITS.transitionMs + 300)).toBe(REEL_LIMITS.transitionMs);
+    // Half of a 600 ms scene.
+    expect(sent(450, 600)).toBe(300);
+    expect(sent(120, 600)).toBe(120);
+  });
+
+  it('gives a transition with no overlap of its own the longest one, and a cut none', () => {
+    const scene = (over: Record<string, unknown>) => sanitizeSpec({ scenes: [{ duration_ms: 4000 }, { duration_ms: 4000, ...over }] }, ASSETS).scenes[1];
+    for (const missing of [undefined, null, 0, -40, 'soon']) {
+      expect(scene({ transition: 'FADE', transition_ms: missing }).transition_ms).toBe(REEL_LIMITS.transitionMs);
+    }
+    expect(scene({ transition: 'NONE', transition_ms: 200 }).transition_ms).toBe(0);
+  });
+
   it('plays only a sound file as music', () => {
     expect(sanitizeSpec({ music: 'song' }, ASSETS).music).toBeNull();
     expect(sanitizeSpec({ music: { asset_id: 'clip' } }, ASSETS).music).toBeNull();

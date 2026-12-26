@@ -1,6 +1,8 @@
 import { Box, Chip, IconButton, Stack, Typography } from '@mui/material';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import LightModeIcon from '@mui/icons-material/LightMode';
+import SearchIcon from '@mui/icons-material/Search';
+import { MAIN_SITE_URL } from '../config/server';
 import type { ColorMode } from '../hooks/useColorMode';
 import { useTranslation } from '../i18n';
 import type { StatusEnvironment } from '../types';
@@ -61,9 +63,14 @@ export default function Header({
           </Typography>
         </Box>
       </Stack>
-      <IconButton onClick={onToggleMode} aria-label={toggleLabel} color="inherit">
-        {mode === 'dark' ? <LightModeIcon /> : <DarkModeIcon />}
-      </IconButton>
+      <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
+        <IconButton component="a" href={`${MAIN_SITE_URL}/search`} aria-label={t('status.board.searchDuncit')} color="inherit">
+          <SearchIcon />
+        </IconButton>
+        <IconButton onClick={onToggleMode} aria-label={toggleLabel} color="inherit">
+          {mode === 'dark' ? <LightModeIcon /> : <DarkModeIcon />}
+        </IconButton>
+      </Stack>
     </Stack>
   );
 }

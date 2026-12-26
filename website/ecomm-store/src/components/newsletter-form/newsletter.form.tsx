@@ -29,10 +29,13 @@ export function NewsletterForm({ source }: Readonly<{ source: 'WEBSITE_FOOTER' |
   // The shared human check: the same server-drawn code every public site uses.
   const captcha = useCaptcha(GRAPHQL_URL);
   const [subscribe] = useMutation(SUBSCRIBE_NEWSLETTER);
-  const { control, handleSubmit, reset, formState } = useForm<NewsletterValues>({
+  const { control, handleSubmit, reset, formState, watch } = useForm<NewsletterValues>({
     resolver: zodResolver(schema),
     defaultValues: { email: '', captcha: '' },
   });
+
+  // The human check joins the form once an address is being typed; until then it is one quiet field.
+  const needsCode = !signedIn && watch('email') !== '';
 
   const submit = handleSubmit(async ({ email, captcha: answer }) => {
     setOutcome(null);
@@ -58,16 +61,17 @@ export function NewsletterForm({ source }: Readonly<{ source: 'WEBSITE_FOOTER' |
   });
 
   return (
-    <Stack component="form" spacing={1.5} onSubmit={submit} noValidate>
+    <Stack component="form" spacing="10px" onSubmit={submit} noValidate>
       <RhfTextField
         control={control}
         name="email"
         type="email"
         autoComplete="email"
-        label={t('ecommStore.newsletter.emailLabel')}
-        hint={t('ecommStore.newsletter.emailHint')}
+        hint=""
+        placeholder={t('ecommStore.newsletter.emailLabel')}
+        slotProps={{ htmlInput: { 'aria-label': t('ecommStore.newsletter.emailLabel') } }}
       />
-      {signedIn ? null : <CaptchaField control={control} name="captcha" captcha={captcha} copy={captchaCopy(t)} />}
+      {needsCode ? <CaptchaField control={control} name="captcha" captcha={captcha} copy={captchaCopy(t)} /> : null}
       <DuncitButton type="submit" variant="contained" loading={formState.isSubmitting}>
         {t('ecommStore.newsletter.subscribe')}
       </DuncitButton>

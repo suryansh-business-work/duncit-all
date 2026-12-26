@@ -11,6 +11,9 @@ import { type WwebjsEngineHost, navigationsSeen, rethrowIfNavigation, withPageWr
 import { isProtocolTimeout } from './wwebjs-lifecycle';
 import { isPageInvariant, readChats, recoverGroupChatById, summarizeChat } from './wwebjs-chats';
 
+/** Duncit PATCH (keep on re-vendor): WhatsApp Web gives some labels no colour; '' then, never the word "undefined". */
+const hexColorOf = (label: { hexColor?: string }): string => label.hexColor ?? '';
+
 /** The labels on a chat, read IN-PAGE as window.WWebJS.getChatLabels reads them without refreshing group metadata. */
 export async function readLocalChatLabels(chatId: string): Promise<Label[] | null> {
   const w = window as unknown as {
@@ -66,7 +69,7 @@ export class WwebjsLabels {
     return labels.map(label => ({
       id: String(label.id),
       name: String(label.name),
-      hexColor: String(label.hexColor),
+      hexColor: hexColorOf(label),
     }));
   }
 
@@ -147,7 +150,7 @@ export class WwebjsLabels {
     return {
       id: String(label.id),
       name: String(label.name),
-      hexColor: String(label.hexColor),
+      hexColor: hexColorOf(label),
     };
   }
 
@@ -195,7 +198,7 @@ export class WwebjsLabels {
       labels: labels.map(label => ({
         id: String(label.id),
         name: String(label.name),
-        hexColor: String(label.hexColor),
+        hexColor: hexColorOf(label),
       })),
     };
   }

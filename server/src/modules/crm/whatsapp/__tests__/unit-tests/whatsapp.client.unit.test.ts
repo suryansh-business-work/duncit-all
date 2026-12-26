@@ -47,6 +47,17 @@ describe('lists and lookups', () => {
     expect(await client.checkNumber('s1', '919811112222')).toBe(true);
   });
 
+  it.each(['120363000000000011@g.us', '120363000000000022@g.us'])('sends the picture address for %s, its JID encoded in the path', async (jid) => {
+    answerJson({ success: true });
+
+    await client.setGroupPicture('s1', jid, 'https://server.example.test/media/a b.png');
+
+    expect(global.fetch).toHaveBeenCalledWith(
+      `https://wa.test/api/sessions/s1/groups/${jid.replace('@', '%40')}/picture`,
+      expect.objectContaining({ method: 'PUT', body: JSON.stringify({ url: 'https://server.example.test/media/a b.png' }) })
+    );
+  });
+
   it('still names the call and its status when the refusal cannot be read', async () => {
     answerWith(() => {
       const res = new Response('x', { status: 502 });
@@ -54,6 +65,15 @@ describe('lists and lookups', () => {
       return res;
     });
     await expect(client.getGroup('s1', 'g1@g.us')).rejects.toThrow(/OpenWA GET \/sessions\/s1\/groups\/g1@g\.us failed \(502\)/);
+  });
+
+  it('answers a refusal as BAD_GATEWAY in the gateway’s words, not as an internal error', async () => {
+    answerWith(() => new Response(JSON.stringify({ message: 'Session is not started' }), { status: 400 }));
+
+    await expect(client.checkNumber('s1', '919811112222')).rejects.toMatchObject({
+      message: 'OpenWA GET /sessions/s1/contacts/check/919811112222 failed (400): Session is not started',
+      extensions: { code: 'BAD_GATEWAY' },
+    });
   });
 });
 

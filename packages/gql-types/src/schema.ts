@@ -34356,7 +34356,7 @@ export type Mutation = {
   waSetBroadcastStatus: WaBroadcast;
   /** Change a group's description. */
   waSetGroupDescription: Scalars['Boolean']['output'];
-  /** Change a group's picture. */
+  /** Change a group's or community's picture. The picture is read back afterwards: an error means it did not change. */
   waSetGroupPicture: Scalars['Boolean']['output'];
   /** Tag groups or leads with AI in the background; poll waAiJob. */
   waStartAiTagging: WaAiJob;
@@ -90937,7 +90937,7 @@ export type WaGroupPage = {
 export type WaGroupPictureInput = {
   account_key: Scalars['String']['input'];
   group_jid: Scalars['String']['input'];
-  /** An https image address. */
+  /** An https address of a PNG, JPEG or WebP image the gateway can fetch, such as a Duncit upload. */
   url: Scalars['String']['input'];
 };
 

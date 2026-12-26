@@ -72,6 +72,19 @@ describe('inputSchemaOf — chats', () => {
     expect(parse(real('ContactController_blockContact'), { contactId: '120363@g.us' }).error?.issues[0].message).toContain('person or lid id');
   });
 
+  it('never names, to an AI client or in a refusal, a form the parameter would refuse', () => {
+    const contact = real('ContactController_blockContact');
+    const described = inputSchemaOf(contact).shape.contactId.description;
+    const refusal = parse(contact, { contactId: '120363@g.us' }).error?.issues[0].message;
+
+    for (const words of [described, refusal]) {
+      expect(words).toContain('Give a phone number with country code or <number>@c.us for a person, or <id>@lid for a person who hides their number.');
+      expect(words).not.toContain('@g.us for');
+      expect(words).not.toContain('@newsletter');
+    }
+    expect(inputSchemaOf(real('GroupController_findOne')).shape.groupId.description).toBe('groupId: Give <id>@g.us for a group or community.');
+  });
+
   it('takes a phone number for a number parameter', () => {
     expect(parse(real('ContactController_checkNumber'), { number: '+91 98111 12222' }).success).toBe(true);
     expect(parse(real('ContactController_checkNumber'), { number: '123' }).error?.issues[0].message).toContain('valid phone number');

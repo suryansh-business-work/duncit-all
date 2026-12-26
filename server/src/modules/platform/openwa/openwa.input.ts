@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { CHAT_ID_HELP, parseChatId } from '@modules/crm/whatsapp/whatsapp.chat-id';
+import { CHAT_ID_HELP, chatIdHelpFor, parseChatId, type WaChatKind } from '@modules/crm/whatsapp/whatsapp.chat-id';
 import { normalizePhone } from '@modules/crm/whatsapp/whatsapp.phone';
 import type { Capability, JsonSchemaNode } from './capabilities/registry';
 
@@ -14,7 +14,7 @@ import type { Capability, JsonSchemaNode } from './capabilities/registry';
  */
 
 /** Path parameters that name a chat, and the kinds each accepts. */
-const CHAT_PARAMS: Readonly<Record<string, readonly string[] | null>> = {
+const CHAT_PARAMS: Readonly<Record<string, readonly WaChatKind[] | null>> = {
   chatId: null,
   groupId: ['GROUP'],
   channelId: ['CHANNEL'],
@@ -39,15 +39,16 @@ export interface SplitInput {
   chats: { jid: string; kind: string }[];
 }
 
-function chatSchema(name: string, kinds: readonly string[] | null) {
+function chatSchema(name: string, kinds: readonly WaChatKind[] | null) {
+  const help = kinds ? chatIdHelpFor(kinds) : CHAT_ID_HELP;
   return z
     .string()
     .max(PLAIN_PARAM_MAX)
-    .describe(`${name}: ${CHAT_ID_HELP}`)
+    .describe(`${name}: ${help}`)
     .refine((value) => {
       const chat = parseChatId(value);
       return !!chat && (!kinds || kinds.includes(chat.kind));
-    }, kinds ? `${name} must be a ${kinds.join(' or ').toLowerCase()} id. ${CHAT_ID_HELP}` : CHAT_ID_HELP);
+    }, kinds ? `${name} must be a ${kinds.join(' or ').toLowerCase()} id. ${help}` : help);
 }
 
 function pathParamSchema(name: string) {

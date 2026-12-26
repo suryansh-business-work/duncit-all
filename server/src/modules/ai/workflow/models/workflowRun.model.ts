@@ -32,6 +32,8 @@ export interface IWorkflowRun extends Document {
   parent_run_id: string;
   depth: number;
   inputs: Record<string, unknown>;
+  /** The message or comment that started it, read as {{event.*}}; null for every other run. */
+  event: Record<string, unknown> | null;
   output: unknown;
   /** Ended well but with nothing to show. */
   no_output: boolean;
@@ -77,6 +79,7 @@ const runSchema = new Schema<IWorkflowRun>(
     parent_run_id: { type: String, default: '' },
     depth: { type: Number, default: 0 },
     inputs: { type: Schema.Types.Mixed, default: {} },
+    event: { type: Schema.Types.Mixed, default: null },
     output: { type: Schema.Types.Mixed, default: null },
     no_output: { type: Boolean, default: false },
     message: { type: String, default: '' },

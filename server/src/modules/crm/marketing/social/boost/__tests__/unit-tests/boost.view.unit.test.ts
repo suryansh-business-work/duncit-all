@@ -53,6 +53,11 @@ it('adds the total, the city names and the verdict', () => {
   expect(view.segments).toEqual([{ kind: 'PLACEMENT', label: 'feed', spend: 90, impressions: 2000, reach: 1500, link_clicks: 4 }]);
 });
 
+it('shows the budget of the whole run when there is one', () => {
+  const doc = new SocialBoostModel({ ...fields, daily_budget: 167, total_budget: 500 }).toObject() as SocialBoostDoc;
+  expect(boostView(doc, NOW)).toMatchObject({ daily_budget: 167, days: 3, total_budget: 500 });
+});
+
 it('shows zeroes and no dates for a boost that never ran', () => {
   const view = boostView({ _id: 'b1', ...fields, status: 'PAUSED' } as unknown as SocialBoostDoc);
   expect(view).toMatchObject({ id: 'b1', city_names: '', created_at: null, end_at: null, spend: 0, frequency: 0, segments: [], verdict: 'NOT_STARTED' });

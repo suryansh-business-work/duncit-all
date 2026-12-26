@@ -8,7 +8,7 @@ import { badInput, parsedBoost, type BoostInput } from './boost.input';
 import { adAccountCurrency, createPausedAd, pauseAd, readAd, searchCities, startAd, type MadeAd } from './boost.meta';
 import { SocialBoostModel, type SocialBoostDoc } from './boost.model';
 import { boostAccount, boostAccounts, boostablePosts, type BoostAccount, type BoostablePost } from './boost.posts';
-import { boostView, viewStatus } from './boost.view';
+import { boostView, totalOf, viewStatus } from './boost.view';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 /** How old figures may be before Meta is asked again: by itself, and when somebody asks for it. */
@@ -59,6 +59,23 @@ async function postOf(input: BoostInput): Promise<{ account: BoostAccount; post:
   return { account, post };
 }
 
+/**
+ * A shared budget holds: this boost is counted with every other one of its key
+ * before anything is made on Meta. It is already stored, so of two made at the
+ * same moment each sees the other and the limit cannot be passed between them.
+ */
+async function assertSharedBudget(id: string, input: BoostInput): Promise<void> {
+  if (!input.budget_key || !input.budget_limit) return;
+  const shared = await SocialBoostModel.find({ budget_key: input.budget_key, status: { $ne: 'FAILED' } })
+    .select('daily_budget days total_budget')
+    .lean<Pick<SocialBoostDoc, 'daily_budget' | 'days' | 'total_budget'>[]>();
+  const total = shared.reduce((sum, boost) => sum + totalOf(boost), 0);
+  if (total <= input.budget_limit) return;
+  const message = `budget: its boosts would spend ${total} together, and the limit is ${input.budget_limit}`;
+  await SocialBoostModel.updateOne({ _id: id }, { $set: { status: 'FAILED', error: message } });
+  badInput(message);
+}
+
 async function buildOnMeta(doc: SocialBoostDoc, input: BoostInput, account: BoostAccount, config: AdsConfig, now: Date) {
   try {
     const made = await createPausedAd(config, {
@@ -69,6 +86,7 @@ async function buildOnMeta(doc: SocialBoostDoc, input: BoostInput, account: Boos
       media_id: input.media_id,
       link_url: input.link_url,
       daily_budget: input.daily_budget,
+      total_budget: input.total_budget,
       currency: doc.currency,
       cities: input.cities,
       age_min: input.age_min,
@@ -186,6 +204,7 @@ export const socialBoostService = {
       if (error instanceof mongo.MongoServerError && error.code === 11000) badInput('this boost is already being created');
       throw shown(error);
     }
+    await assertSharedBudget(String(doc._id), input);
     await buildOnMeta(doc, input, account, config, now);
     return view(String(doc._id));
   },

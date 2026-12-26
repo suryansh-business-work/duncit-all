@@ -46,6 +46,8 @@ export interface AdPlan {
   media_id: string;
   link_url: string;
   daily_budget: number;
+  /** Set: Meta is given this for the whole run, and never spends past it. */
+  total_budget?: number | null;
   currency: string;
   cities: BoostCity[];
   age_min: number;
@@ -63,7 +65,9 @@ export interface MadeAd {
 const adSetFields = (plan: AdPlan, campaign_id: string): Record<string, string> => ({
   name: plan.name,
   campaign_id,
-  daily_budget: String(minorUnits(plan.daily_budget, plan.currency)),
+  ...(plan.total_budget
+    ? { lifetime_budget: String(minorUnits(plan.total_budget, plan.currency)) }
+    : { daily_budget: String(minorUnits(plan.daily_budget, plan.currency)) }),
   billing_event: 'IMPRESSIONS',
   optimization_goal: OBJECTIVES[plan.goal].optimization,
   bid_strategy: 'LOWEST_COST_WITHOUT_CAP',

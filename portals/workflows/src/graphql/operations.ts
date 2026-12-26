@@ -20,6 +20,7 @@ export const WORKFLOW_FIELDS = gql`
       x
       y
       exits
+      tool
     }
     edges {
       id
@@ -158,6 +159,7 @@ export const RUN_FIELDS = gql`
       x
       y
       exits
+      tool
     }
     edges {
       id

@@ -16,6 +16,11 @@ it('accepts a whole boost and fills the blanks', () => {
   expect(parsedBoost(good)).toEqual({ ...good, link_url: '', cities: [{ key: '1017', name: 'Ghaziabad', region: '' }] });
 });
 
+it('accepts a budget for all its days, and one it shares', () => {
+  const shared = { ...good, total_budget: 450, budget_key: 'workflow:w1', budget_limit: 500 };
+  expect(parsedBoost(shared)).toMatchObject({ total_budget: 450, budget_key: 'workflow:w1', budget_limit: 500 });
+});
+
 it('accepts a traffic boost with an https link', () => {
   expect(parsedBoost({ ...good, goal: 'TRAFFIC', link_url: 'https://duncit.com' }).link_url).toBe('https://duncit.com');
 });
@@ -32,6 +37,10 @@ it.each([
   [{ age_max: 66 }, 'age_max'],
   [{ age_min: 30, age_max: 29 }, 'age_max'],
   [{ request_id: 'short' }, 'request_id'],
+  [{ total_budget: 451 }, 'total_budget'],
+  [{ total_budget: 0 }, 'total_budget'],
+  [{ budget_key: 'workflow:w1' }, 'budget_limit'],
+  [{ budget_limit: 500 }, 'budget_limit'],
 ])('refuses %j naming %s', (over, field) => {
   expect(() => parsedBoost({ ...good, ...over })).toThrow(new RegExp(`^${field}:`));
 });

@@ -50,6 +50,7 @@ const matches = (row: Row, filter: Row): boolean =>
   Object.entries(filter).every(([key, want]) => {
     if (key === '$or') return (want as Row[]).some((one) => matches(row, one));
     if (want && typeof want === 'object' && '$gt' in want) return row[key] > want.$gt;
+    if (want && typeof want === 'object' && '$ne' in want) return row[key] !== want.$ne;
     return String(row[key]) === String(want);
   });
 const query = <T>(value: () => T) => {
@@ -268,6 +269,30 @@ describe('starting', () => {
   it('answers not found for an unknown or malformed id', async () => {
     await expect(socialBoostService.start('6b0bd2a3b4d683873ae56ad9', 'u1')).rejects.toMatchObject({ extensions: { code: 'NOT_FOUND' } });
     await expect(socialBoostService.pause('nope', 'u1')).rejects.toThrow('Boost not found');
+  });
+});
+
+describe('a budget several boosts share', () => {
+  const shared = (over: Row = {}) => ({ ...input, daily_budget: 100, days: 3, total_budget: 250, budget_key: 'workflow:w1', budget_limit: 500, ...over });
+  const create = (over: Row = {}) => socialBoostService.create(shared(over), 'u1', NOW);
+
+  it('takes boosts up to its limit and tells Meta what each may spend in all', async () => {
+    await expect(create({ request_id: 'req-00000001' })).resolves.toMatchObject({ status: 'PAUSED', total_budget: 250 });
+    await expect(create({ request_id: 'req-00000002' })).resolves.toMatchObject({ status: 'PAUSED' });
+    expect(createPausedAd).toHaveBeenLastCalledWith(config, expect.objectContaining({ total_budget: 250 }));
+  });
+
+  it('refuses the one that would pass it before anything is made on Meta', async () => {
+    seed({ request_id: 'req-other001', budget_key: 'workflow:w1', daily_budget: 100, days: 3, total_budget: null });
+    await expect(create()).rejects.toThrow('budget: its boosts would spend 550 together, and the limit is 500');
+    expect(createPausedAd).not.toHaveBeenCalled();
+    expect(rows.at(-1)).toMatchObject({ status: 'FAILED', error: expect.stringContaining('the limit is 500') });
+  });
+
+  it('counts neither another budget nor a boost that was never made', async () => {
+    seed({ request_id: 'req-other001', budget_key: 'workflow:w2', total_budget: 500 });
+    seed({ request_id: 'req-other002', budget_key: 'workflow:w1', total_budget: 500, status: 'FAILED' });
+    await expect(create()).resolves.toMatchObject({ status: 'PAUSED' });
   });
 });
 

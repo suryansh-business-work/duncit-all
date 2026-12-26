@@ -16,7 +16,23 @@ const RETRY_WAIT = field('retry_wait_seconds', { type: 'NUMBER', min: 1, max: 60
 
 export const catalog: NodeCatalog = typed('WorkflowNodeCatalog', {
   kinds: [
-    kind('start', 'START', ['next'], []),
+    kind('start', 'START', ['next'], [
+      field('starts_on', { type: 'SELECT', options: ['HAND', 'WHATSAPP_MESSAGE', 'SOCIAL_COMMENT', 'SOCIAL_DM'], default_json: '"HAND"' }),
+      field('accounts', { type: 'LIST', default_json: '[]' }),
+      field('chats', { type: 'LIST', default_json: '[]' }),
+      field('keywords', { type: 'LIST', default_json: '[]' }),
+      field('max_per_hour', { type: 'NUMBER', min: 1, max: 60, default_json: '20' }),
+    ]),
+    kind('whatsapp_send', 'SOCIAL', ['next'], [
+      field('to', { type: 'VALUE', required: true }),
+      field('content', { type: 'SELECT', options: ['TEXT', 'IMAGE', 'VIDEO', 'DOCUMENT', 'POLL'], default_json: '"TEXT"' }),
+      field('url', { type: 'VALUE' }),
+      field('choices', { type: 'LIST', default_json: '[]' }),
+      field('many_answers', { type: 'BOOLEAN', default_json: 'false' }),
+    ]),
+    kind('social_post', 'SOCIAL', ['next'], [field('publish', { type: 'SELECT', options: ['DRAFT', 'SCHEDULE', 'NOW'], default_json: '"DRAFT"' }), field('scheduled_at', { type: 'VALUE' })]),
+    kind('boost_create', 'SOCIAL', ['next'], [field('goal', { type: 'SELECT', options: ['REACH', 'TRAFFIC'], default_json: '"REACH"' }), field('link_url', { type: 'VALUE' })]),
+    kind('boost_switch', 'SOCIAL', ['next'], [field('action', { type: 'SELECT', options: ['START', 'PAUSE'], default_json: '"PAUSE"' })]),
     kind('tool', 'DUNCIT', ['next'], [field('tool', { type: 'TOOL', required: true }), field('args', { type: 'ARGS', default_json: '{}' }), ON_ERROR, ON_EMPTY, RETRIES, RETRY_WAIT]),
     kind('subflow', 'DUNCIT', ['next'], [field('workflow_id', { type: 'WORKFLOW', required: true }), field('wait', { type: 'BOOLEAN', default_json: 'true' })]),
     kind('ai_compose', 'AI', ['next'], [field('prompt', { type: 'LONG_TEXT', required: true }), field('format', { type: 'SELECT', options: ['TEXT', 'JSON'], default_json: '"TEXT"' }), field('shape', { type: 'LONG_TEXT' }), field('model')]),
@@ -36,13 +52,13 @@ export const catalog: NodeCatalog = typed('WorkflowNodeCatalog', {
 });
 
 export const flowNode = (id: string, nodeKind: string, over: Partial<FlowNode> = {}): FlowNode =>
-  typed('WorkflowNode', { id, kind: nodeKind, title: '', notes: '', config_json: '{}', x: 0, y: 0, exits: ['next'], ...over });
+  typed('WorkflowNode', { id, kind: nodeKind, title: '', notes: '', config_json: '{}', x: 0, y: 0, exits: ['next'], tool: '', ...over });
 
 export const NODES: FlowNode[] = [
   flowNode('start', 'start'),
   flowNode('plan', 'ai_compose', { title: 'Write the plan', config_json: '{"prompt":"Plan 7 posts","format":"TEXT"}', x: 340 }),
   flowNode('pick', 'ai_decision', { title: 'Good enough?', config_json: '{"question":"Is it good?","options":[{"key":"go","label":"Go on","when":""},{"key":"again","label":"","when":""}]}', exits: ['go', 'again'], x: 680 }),
-  flowNode('save', 'tool', { title: 'Save drafts', config_json: '{"tool":"marketing_create_social_post","args":{"title":"x"}}', x: 1020 }),
+  flowNode('save', 'tool', { title: 'Save drafts', config_json: '{"tool":"marketing_create_social_post","args":{"title":"x"}}', tool: 'marketing_create_social_post', x: 1020 }),
 ];
 
 const edge = (source: string, handle: string, target: string) => typed('WorkflowEdge', { id: `${source}:${handle}:${target}`, source, source_handle: handle, target });

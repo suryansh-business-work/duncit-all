@@ -7,6 +7,9 @@ const iso = (value: Date | null | undefined) => (value ? new Date(value).toISOSt
 export const viewStatus = (doc: Pick<SocialBoostDoc, 'status' | 'end_at'>, now = new Date()): BoostViewStatus =>
   doc.status === 'ACTIVE' && doc.end_at && new Date(doc.end_at) <= now ? 'ENDED' : doc.status;
 
+/** What a boost may spend in all its days together. */
+export const totalOf = (doc: Pick<SocialBoostDoc, 'daily_budget' | 'days' | 'total_budget'>): number => doc.total_budget ?? doc.daily_budget * doc.days;
+
 export function boostView(doc: SocialBoostDoc, now = new Date()) {
   const status = viewStatus(doc, now);
   const segments: BoostSegment[] = (doc.segments ?? []).map((s) => ({
@@ -41,7 +44,7 @@ export function boostView(doc: SocialBoostDoc, now = new Date()) {
     link_url: doc.link_url,
     daily_budget: doc.daily_budget,
     days: doc.days,
-    total_budget: doc.daily_budget * doc.days,
+    total_budget: totalOf(doc),
     currency: doc.currency,
     city_names: (doc.cities ?? []).map((city) => city.name).join(', '),
     age_min: doc.age_min,

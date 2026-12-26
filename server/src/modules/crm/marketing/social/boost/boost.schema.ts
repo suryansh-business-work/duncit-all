@@ -59,7 +59,7 @@ export const socialBoostTypeDefs = gql`
     "In the ad account's currency, in whole units."
     daily_budget: Float!
     days: Int!
-    "daily_budget x days; the network adds taxes on top."
+    "What all its days may spend together; the network adds taxes on top."
     total_budget: Float!
     currency: String!
     city_names: String!
@@ -135,6 +135,12 @@ export const socialBoostTypeDefs = gql`
     goal: SocialBoostGoal!
     link_url: String
     daily_budget: Int!
+    "What all its days may spend together, no more than daily_budget x days. Left out, it is daily_budget x days."
+    total_budget: Int
+    "Boosts made with the same key share budget_limit."
+    budget_key: String
+    "The most every boost with this budget_key may spend together; one that would pass it is refused."
+    budget_limit: Int
     days: Int!
     cities: [SocialBoostCityInput!]!
     age_min: Int!

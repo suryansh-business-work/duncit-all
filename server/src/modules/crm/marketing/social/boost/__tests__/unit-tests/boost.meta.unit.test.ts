@@ -55,6 +55,12 @@ it('searches Meta’s cities', async () => {
 });
 
 describe('making the ad', () => {
+  it('gives Meta one budget for the whole run when there is one, and never both', async () => {
+    await createPausedAd(config, plan({ total_budget: 500 }));
+    expect(sent('/act_42/adsets')).toMatchObject({ lifetime_budget: '50000' });
+    expect(sent('/act_42/adsets')).not.toHaveProperty('daily_budget');
+  });
+
   it('makes a paused reach ad limited to Instagram, the cities and ages', async () => {
     await expect(createPausedAd(config, plan())).resolves.toEqual({ campaign_id: 'campaigns-id', adset_id: 'adsets-id', ad_id: 'ads-id' });
     expect(sent('/act_42/campaigns')).toMatchObject({ objective: 'OUTCOME_AWARENESS', status: 'PAUSED', special_ad_categories: '[]' });

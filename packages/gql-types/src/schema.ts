@@ -72979,7 +72979,7 @@ export type SocialBoost = {
   spend: Scalars['Float']['output'];
   status: SocialBoostStatus;
   suggestions: Array<SocialBoostNote>;
-  /** daily_budget x days; the network adds taxes on top. */
+  /** What all its days may spend together; the network adds taxes on top. */
   total_budget: Scalars['Float']['output'];
   verdict: SocialBoostVerdict;
 };
@@ -73006,6 +73006,10 @@ export type SocialBoostInput = {
   account_id: Scalars['ID']['input'];
   age_max: Scalars['Int']['input'];
   age_min: Scalars['Int']['input'];
+  /** Boosts made with the same key share budget_limit. */
+  budget_key?: InputMaybe<Scalars['String']['input']>;
+  /** The most every boost with this budget_key may spend together; one that would pass it is refused. */
+  budget_limit?: InputMaybe<Scalars['Int']['input']>;
   cities: Array<SocialBoostCityInput>;
   daily_budget: Scalars['Int']['input'];
   days: Scalars['Int']['input'];
@@ -73014,6 +73018,8 @@ export type SocialBoostInput = {
   media_id: Scalars['String']['input'];
   /** A fresh random key for each new boost; sending it again returns the same one. */
   request_id: Scalars['String']['input'];
+  /** What all its days may spend together, no more than daily_budget x days. Left out, it is daily_budget x days. */
+  total_budget?: InputMaybe<Scalars['Int']['input']>;
 };
 
 /** A reason or a next step, as a code; value fills its one blank. */
@@ -95171,6 +95177,8 @@ export type WorkflowNode = {
   kind: Scalars['String']['output'];
   notes: Scalars['String']['output'];
   title: Scalars['String']['output'];
+  /** The Duncit tool it runs with these settings; empty when it runs none. */
+  tool: Scalars['String']['output'];
   x: Scalars['Float']['output'];
   y: Scalars['Float']['output'];
 };
@@ -95424,6 +95432,8 @@ export type WorkflowRunTablePage = {
 };
 
 export type WorkflowRunTrigger =
+  /** A message or a comment that came in. */
+  | 'EVENT'
   | 'MANUAL'
   | 'MCP'
   | 'RERUN'

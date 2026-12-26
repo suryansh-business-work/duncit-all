@@ -37,6 +37,10 @@ const boostSchema = new Schema(
     link_url: { type: String, default: '' },
     daily_budget: { type: Number, required: true },
     days: { type: Number, required: true },
+    /** What all its days may spend together, when that was set; Meta itself stops there. */
+    total_budget: { type: Number, default: null },
+    /** Boosts with the same key share one limit: a workflow's budget. */
+    budget_key: { type: String, default: null, index: true },
     currency: { type: String, required: true },
     cities: { type: [citySchema], default: [] },
     age_min: { type: Number, required: true },

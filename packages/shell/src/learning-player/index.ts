@@ -11,6 +11,7 @@ export { type LearningPlaylistCopy } from './LearningPlaylist';
 export { useLearningList, type LearningListSource } from './useLearningList';
 export { useLearningHeartbeat, type LearningHeartbeatOptions } from './useLearningHeartbeat';
 export { saveLink } from './learningFiles';
+export { rowInLanguage } from './learningSource';
 export { learningKeyHandler, type LearningKeyActions } from './learning';
 export {
   DOWNLOAD_LEARNING,

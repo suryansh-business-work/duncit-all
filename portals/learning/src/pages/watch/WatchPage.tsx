@@ -1,8 +1,9 @@
+import { useMemo } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useApolloClient } from '@apollo/client/react';
 import { useMediaQuery } from '@mui/material';
 import { useSession } from '@duncit/app-settings';
-import { LearningWatch, usePageMeta, useSetBreadcrumbs, useTranslation } from '@duncit/shell';
+import { LearningWatch, rowInLanguage, usePageMeta, useSetBreadcrumbs, useTranslation } from '@duncit/shell';
 import { markCompleted } from '../../lib/cache';
 import { appConfig } from '../../config/app-config';
 import { useRegisterUploadDefaults } from '../../layout/uploadDefaults';
@@ -38,28 +39,34 @@ export default function WatchPage({ id }: Readonly<{ id: string }>) {
   const video = useWatchVideo(id, params.get('p'));
   const current = video.current;
   useRegisterUploadDefaults(current?.portal, current?.playlist);
+  // What the page reads follows the player's language; the rows the player holds stay as they are.
+  const titled = current ? rowInLanguage(current, language) : undefined;
+  const sidebarRows = useMemo(() => video.playlist.map((row) => rowInLanguage(row, language)), [video.playlist, language]);
 
   const portal = current?.portal ?? params.get('p') ?? '';
-  const slug = current?.playlist ? playlistSlug(current.playlist) : '';
+  const slug = titled?.playlist ? playlistSlug(titled.playlist) : '';
   const name = portal ? portalName(t, { portal }) : '';
-  usePageMeta({ title: current?.title ?? '', appName: appConfig.fullName });
+  usePageMeta({ title: titled?.title ?? '', appName: appConfig.fullName });
   useSetBreadcrumbs(
-    current
+    titled
       ? [
           { label: name, to: portalPath(portal) },
-          ...(current.playlist ? [{ label: current.playlist, to: playlistPath(portal, slug) }] : []),
-          { label: current.title },
+          ...(titled.playlist ? [{ label: titled.playlist, to: playlistPath(portal, slug) }] : []),
+          { label: titled.title },
         ]
       : null,
   );
 
   if (video.status !== 'ready') return <WatchState status={video.status} retry={video.retry} />;
-  const { current: shown, playlist, retry } = video;
+  const { current: opened, playlist, retry } = video;
+  const shown = rowInLanguage(opened, language);
+  // Edit opens the recording whose words are on screen.
+  const editId = opened.language_versions?.find((version) => version.language === language)?.id;
 
   const videoUrl = absoluteUrl(watchPath(shown.id));
   const list = { rows: playlist, loading: false, retry, hasMore: false, loadingMore: false, loadMore: retry };
   const openVideo = (next: string, at?: number | null) => navigate(watchPath(next, { list: slug || null, portal, t: at ?? null }));
-  const sidebar = <WatchSidebar name={shown.playlist ?? null} portal={portal} slug={slug} rows={playlist} currentId={shown.id} placement={compact ? 'tab' : 'column'} />;
+  const sidebar = <WatchSidebar name={shown.playlist ?? null} portal={portal} slug={slug} rows={sidebarRows} currentId={shown.id} placement={compact ? 'tab' : 'column'} />;
 
   const manager = isLearningManager(roles);
   const tabs = watchTabs({
@@ -87,7 +94,7 @@ export default function WatchPage({ id }: Readonly<{ id: string }>) {
       onNavigate={(next) => openVideo(next)}
       onCompleted={(completedId) => markCompleted(client.cache, completedId)}
       sidebar={compact ? null : sidebar}
-      below={<WatchHeader video={shown} portalLabel={name} videoUrl={videoUrl} editable={manager} />}
+      below={<WatchHeader video={shown} portalLabel={name} videoUrl={videoUrl} editable={manager} editId={editId} />}
       extraTabs={tabs}
     />
   );

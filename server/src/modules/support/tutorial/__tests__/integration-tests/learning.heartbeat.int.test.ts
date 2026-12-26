@@ -3,6 +3,7 @@
  * server's clock, applied once, and completion is worked out here. A video the
  * person may not watch does not exist to them.
  */
+import { Types } from 'mongoose';
 import { makeContext } from '@test/harness';
 import { enableSupport } from '@test/feature-flags';
 import { appFormat, setAppTimeSettings } from '@utils/app-time';
@@ -354,6 +355,8 @@ describe('Tutorial.language_versions', () => {
     const en = await crmVideo({ title: 'CRM start', language: 'en', pair_key: 'CRM-001' });
     const hi = await crmVideo({
       title: 'CRM shuru',
+      description: 'Hindi mein',
+      playlist: 'Buniyaad',
       language: 'hi',
       pair_key: 'CRM-001',
       video_url: 'https://ik.imagekit.io/duncit/production/support/tutorials/hi.mp4',
@@ -375,6 +378,8 @@ describe('Tutorial.language_versions', () => {
         id: hi.id,
         language: 'hi',
         title: 'CRM shuru',
+        description: 'Hindi mein',
+        playlist: 'Buniyaad',
         video_url: 'https://ik.imagekit.io/duncit/production/support/tutorials/hi.mp4',
         thumbnail_url: '',
         duration_sec: 90,
@@ -387,6 +392,11 @@ describe('Tutorial.language_versions', () => {
     ]);
     const back = await Tutorial.language_versions({ id: hi.id, language: 'hi', pair_key: 'CRM-001' }, {}, as('CRM_MANAGER'));
     expect(back.map((version) => version.id)).toEqual([en.id]);
+    // A recording stored before it had a description or a playlist still answers the field's type.
+    const old = await crmVideo({ title: 'Bare Hindi', language: 'hi', pair_key: 'CRM-003' });
+    await TutorialModel.collection.updateOne({ _id: new Types.ObjectId(old.id) }, { $unset: { description: '', playlist: '' } });
+    const bare = await Tutorial.language_versions({ id: en.id, language: 'en', pair_key: 'CRM-003' }, {}, as('CRM_MANAGER'));
+    expect(bare.map((version) => [version.description, version.playlist])).toEqual([['', null]]);
   });
 
   it('leaves out a recording that is a draft, in the same language, or that the person may not watch', async () => {

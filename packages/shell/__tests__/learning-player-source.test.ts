@@ -7,6 +7,7 @@ import {
   pickSource,
   pickVariant,
   readSourceEnvironment,
+  rowInLanguage,
   sizeText,
   sourceOptions,
   type LearningVariant,
@@ -329,5 +330,31 @@ describe('the Original quality', () => {
     expect(sizeText(1024 ** 2 - 1)).toBe('1.0 MB');
     expect(sizeText(1024 ** 3 - 1)).toBe('1.0 GB');
     expect(sizeText(1023.4 * 1024)).toBe('1023 KB');
+  });
+});
+
+describe('rowInLanguage', () => {
+  const english = video({ pair_key: 'CRM-001', language_versions: [{ ...hindiRow, description: 'इसके बारे में', playlist: 'बुनियादी' }] });
+
+  it("says the row in the chosen recording's words, keeping its id, files and language", () => {
+    const shown = rowInLanguage({ ...english, playlist: 'Basics' }, 'hi');
+
+    expect(shown).toMatchObject({ title: 'परिचय', description: 'इसके बारे में', playlist: 'बुनियादी', thumbnail_url: hindiRow.thumbnail_url, duration_sec: 130 });
+    expect(shown).toMatchObject({ id: 'v1', language: 'en', video_url: english.video_url });
+  });
+
+  it('keeps the words the version does not carry', () => {
+    const shown = rowInLanguage({ ...video({ language_versions: [hindiRow] }), playlist: 'Basics' }, 'hi');
+
+    expect(shown).toMatchObject({ title: 'परिचय', description: 'About it', playlist: 'Basics' });
+  });
+
+  it.each(['en', undefined] as const)('is the row itself for %s, its own language or none chosen', (language) => {
+    expect(rowInLanguage(english, language)).toBe(english);
+  });
+
+  it('is the row itself when the video was recorded in one language only', () => {
+    const alone = video();
+    expect(rowInLanguage(alone, 'hi')).toBe(alone);
   });
 });

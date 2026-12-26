@@ -12,6 +12,8 @@ export interface WatchHeaderProps {
   videoUrl: string;
   /** Managers get Edit beside the title. */
   editable?: boolean;
+  /** The recording Edit opens, when the words shown are not the video's own. */
+  editId?: string;
 }
 
 /**
@@ -19,7 +21,7 @@ export interface WatchHeaderProps {
  * comment / save / share / download bar (which carries those counts) and the
  * description.
  */
-export default function WatchHeader({ video, portalLabel, videoUrl, editable = false }: Readonly<WatchHeaderProps>) {
+export default function WatchHeader({ video, portalLabel, videoUrl, editable = false, editId }: Readonly<WatchHeaderProps>) {
   const where = [portalLabel, video.playlist].filter(Boolean).join(' · ');
   return (
     <Stack spacing={1.5} component="section" aria-labelledby="watch-title">
@@ -33,7 +35,7 @@ export default function WatchHeader({ video, portalLabel, videoUrl, editable = f
           <Typography id="watch-title" variant="h5" component="h1">
             {video.title}
           </Typography>
-          {editable && <EditVideoButton tutorialId={video.id} title={video.title} />}
+          {editable && <EditVideoButton tutorialId={editId ?? video.id} title={video.title} />}
         </Stack>
         <VideoCounts views={video.view_count} size="medium" />
       </Stack>

@@ -56,6 +56,7 @@ export const LEARNING_PLAYER_MOCK: LearningPlayerMock = {
           id: '6763a1f0c2b4e91d3a5f0a21',
           language: 'hi',
           title: 'CRM se lead ko call karna',
+          description: 'Lead dhundho, call lagao aur jo baat hui use log karo.',
           video_url: SAMPLE_VIDEO,
           thumbnail_url: SAMPLE_POSTER,
           duration_sec: 5,
@@ -144,7 +145,7 @@ export const learningPlayerDemo = defineDemo<LearningPlayerMock>({
   id: 'learning-player',
   title: 'The Learning player: subtitles, speed, EN / HI audio, chapters and a playlist',
   note:
-    'LearningWatch over three sample CRM training videos, as the Learning console and the Partners app draw it. Click the picture to play or pause, double-click for full screen, press ? for every shortcut, open the gear for speed, sound, picture, subtitles, quality and the EN / HI switch (the first video has both, and carries on from the same moment). Click a chapter to jump to it; play one to the end to see it marked watched. Set hasMore to true to see "Show more", change stats to move the counts, or give a row an empty chapters list to hide its chapters.',
+    'LearningWatch over three sample CRM training videos, as the Learning console and the Partners app draw it. Click the picture to play or pause, double-click for full screen, press ? for every shortcut, open the gear for speed, sound, picture, subtitles, quality and the EN / HI switch (the first video has both, and carries on from the same moment; a page puts its own title and description in that language with rowInLanguage). Click a chapter to jump to it; play one to the end to see it marked watched. Set hasMore to true to see "Show more", change stats to move the counts, or give a row an empty chapters list to hide its chapters.',
   mock: LEARNING_PLAYER_MOCK,
   render: (mock) => (
     <MockedProvider mocks={mocksFor(mock)}>

@@ -144,6 +144,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   shellStateTypeDefs: 'platform',
   linkPreviewTypeDefs: 'platform',
   globalSearchTypeDefs: 'platform',
+  websiteSearchTypeDefs: 'platform',
   // The upload operations every app and console sends stay Platform tools (their
   // names must not change); the Uploads console also lists them (self-service.ts).
   uploadTypeDefs: 'platform',

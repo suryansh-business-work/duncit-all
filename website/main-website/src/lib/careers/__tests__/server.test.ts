@@ -1,7 +1,7 @@
 /**
  * The careers addresses as the running site server answers them: server/main.ts
  * is started on a free port, against a stand-in GraphQL API and a small built
- * site, and asked over HTTP.
+ * site, and asked over HTTP. The search addresses are asked of the same server.
  */
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { Server, createServer } from 'node:http';
@@ -59,6 +59,7 @@ beforeAll(async () => {
   write('careers/post/index.html', builtPage());
   write('sitemap.xml', EMPTY_SITEMAP);
   write('about/index.html', '<h1>About</h1>');
+  write('search/index.html', '<h1>Search everything</h1>');
   write('404.html', '<h1>No such page</h1>');
 
   api.listen(0);
@@ -81,6 +82,24 @@ afterAll(() => {
   vi.unstubAllEnvs();
   vi.restoreAllMocks();
   rmSync(built.dir, { recursive: true, force: true });
+});
+
+describe('search on the site server', () => {
+  it('serves the one built search page at each search’s own address', async () => {
+    const response = await get('/search/board-games');
+
+    expect(response.status).toBe(200);
+    expect(await response.text()).toContain('Search everything');
+  });
+
+  it('moves a typed or spaced search to its slug', async () => {
+    for (const path of ['/search?q=Board+Games', '/search/Board%20Games']) {
+      const response = await get(path, { redirect: 'manual' });
+
+      expect(response.status).toBe(302);
+      expect(response.headers.get('location')).toBe('/search/board-games');
+    }
+  });
 });
 
 describe('careers on the site server', () => {

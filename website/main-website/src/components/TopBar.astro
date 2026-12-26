@@ -9,6 +9,8 @@
 // @duncit/brand/widgets/site-nav). The theme button here and the one in the
 // drawer are kept in step by @duncit/brand/widgets/theme-toggle.
 import ThemeToggle from '@duncit/brand/ThemeToggle.astro';
+import SearchButton from '@duncit/brand/SearchButton.astro';
+import HeaderLinks from '@duncit/brand/HeaderLinks.astro';
 import BrandLogo from './BrandLogo.astro';
 import SmartLink from './SmartLink.astro';
 import { fetchNavGroups } from '../lib/site-data';
@@ -39,7 +41,7 @@ const link =
     aria-label={t('website.main.nav.primary')}
     class="relative mx-auto mt-3 flex h-16 max-w-6xl items-center justify-between gap-2 rounded-full border-2 border-ink bg-cream/95 px-2 shadow-soft backdrop-blur-xl sm:mx-3 sm:mt-4 sm:h-[4.25rem] lg:mx-auto"
   >
-    <div class="flex min-w-0 items-center gap-2 sm:gap-3">
+    <div class="flex min-w-0 items-center gap-2 sm:gap-3 lg:shrink-0">
       <button
         type="button"
         data-nav-toggle
@@ -52,10 +54,10 @@ const link =
       <BrandLogo height={40} />
     </div>
 
-    <ul class="hidden items-center gap-1 lg:flex">
-      {
-        shortcuts.map((item) => (
-          <li>
+    <div class="hidden min-w-0 flex-1 lg:flex">
+      <HeaderLinks moreLabel={t('website.nav.more')}>
+        {
+          shortcuts.map((item) => (
             <SmartLink
               href={item.href}
               label={item.label}
@@ -64,17 +66,16 @@ const link =
             >
               {item.label}
             </SmartLink>
-          </li>
-        ))
-      }
-      <li>
+          ))
+        }
         <a href="/apps" class={link} aria-current={isHere('/apps') ? 'page' : undefined}>
           {t('website.nav.apps')}
         </a>
-      </li>
-    </ul>
+      </HeaderLinks>
+    </div>
 
     <div class="flex shrink-0 items-center gap-2">
+      <SearchButton href="/search" label={t('website.nav.search')} />
       <ThemeToggle label={t('website.nav.theme')} />
       <a
         href="/#download"

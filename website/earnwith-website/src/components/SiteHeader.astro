@@ -6,6 +6,8 @@ import SmartLink from './SmartLink.astro';
 import BrandLogo from '@duncit/brand/BrandLogo.astro';
 import SiteMenu from '@duncit/brand/SiteMenu.astro';
 import ThemeToggle from '@duncit/brand/ThemeToggle.astro';
+import SearchButton from '@duncit/brand/SearchButton.astro';
+import HeaderLinks from '@duncit/brand/HeaderLinks.astro';
 
 const siteConfig = await siteContent();
 // The theme toggle sentence is shared site chrome (website.nav.*), not this
@@ -56,22 +58,25 @@ const position = overlay ? 'fixed inset-x-0 top-[var(--wx-top,0px)]' : 'sticky t
       </a>
     </div>
 
-    <div class="hidden items-center gap-1 lg:flex">
-      {
-        nav.links.map((link) => (
-          <SmartLink
-            href={link.href}
-            label={link.label}
-            class="rounded-full px-3.5 py-2.5 text-sm font-semibold text-ink transition hover:bg-primary-light"
-          >
-            {link.label}
-          </SmartLink>
-        ))
-      }
+    <div class="hidden min-w-0 flex-1 lg:flex">
+      <HeaderLinks moreLabel={t('website.nav.more')}>
+        {
+          nav.links.map((link) => (
+            <SmartLink
+              href={link.href}
+              label={link.label}
+              class="rounded-full px-3.5 py-2.5 text-sm font-semibold text-ink transition hover:bg-primary-light"
+            >
+              {link.label}
+            </SmartLink>
+          ))
+        }
+      </HeaderLinks>
     </div>
 
     <div class="flex shrink-0 items-center gap-2">
       <!-- Always visible, on every width: the theme is never more than a tap away. -->
+      <SearchButton href={`${siteConfig.mainSiteUrl}/search`} label={t('website.nav.search')} />
       <ThemeToggle label={t('website.nav.theme')} />
       <SmartLink
         href={nav.login.href}

@@ -188,6 +188,11 @@ const USERNAME = /^(?=.{3,30}$)[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 /** A URL slug such as `summer-meetups-2026`. See regex.mjs for the full note. */
 const URL_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+/**
+ * What separates one word from the next in any script: everything that is not a letter,
+ * a combining mark or a digit. For `split`, so a slug keeps Hindi and accented words whole.
+ */
+const WORD_SEPARATORS = /[^\p{L}\p{M}\p{N}]+/u;
 /** A Vobiz voice application's name. See regex.mjs for the full note. */
 const VOBIZ_APP_NAME = /^[A-Za-z0-9_-]{1,64}$/;
 const ISO_COUNTRY_CODE = /^[A-Z]{2}$/;
@@ -331,6 +336,7 @@ module.exports = {
   HOSTNAME_LABEL,
   USERNAME,
   URL_SLUG,
+  WORD_SEPARATORS,
   VOBIZ_APP_NAME,
   ISO_COUNTRY_CODE,
   ISO_CURRENCY_CODE,

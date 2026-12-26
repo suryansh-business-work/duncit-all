@@ -5,6 +5,9 @@ import SmartLink from './SmartLink.astro';
 import BrandLogo from '@duncit/brand/BrandLogo.astro';
 import SiteMenu from '@duncit/brand/SiteMenu.astro';
 import ThemeToggle from '@duncit/brand/ThemeToggle.astro';
+import SearchButton from '@duncit/brand/SearchButton.astro';
+import HeaderLinks from '@duncit/brand/HeaderLinks.astro';
+import { getSiteTranslator } from '@duncit/brand/site-i18n';
 
 interface Props {
   /** Float over a full-bleed banner instead of pushing the page down. */
@@ -15,6 +18,8 @@ const { overlay = false } = Astro.props;
 const siteConfig = await siteContent();
 const { nav } = siteConfig;
 const branding = await fetchBranding();
+// Shared site chrome (website.nav.*), not this site's own copy.
+const { t } = await getSiteTranslator(siteConfig.graphqlUrl);
 
 // The bar is a frosted pill in every state, so it reads the same over the
 // banner photograph and over the cream page, with no transparent phase to get
@@ -43,22 +48,25 @@ const position = overlay ? 'fixed inset-x-0 top-[var(--wx-top,0px)]' : 'sticky t
       </span>
     </a>
 
-    <div class="hidden items-center gap-1 lg:flex">
-      {
-        nav.links.map((link) => (
-          <SmartLink
-            href={link.href}
-            label={link.label}
-            class="rounded-full px-3 py-2.5 text-sm font-semibold text-ink xl:px-4 transition hover:bg-primary-light"
-          >
-            {link.label}
-          </SmartLink>
-        ))
-      }
+    <div class="hidden min-w-0 flex-1 lg:flex">
+      <HeaderLinks moreLabel={t('website.nav.more')}>
+        {
+          nav.links.map((link) => (
+            <SmartLink
+              href={link.href}
+              label={link.label}
+              class="rounded-full px-3 py-2.5 text-sm font-semibold text-ink xl:px-4 transition hover:bg-primary-light"
+            >
+              {link.label}
+            </SmartLink>
+          ))
+        }
+      </HeaderLinks>
     </div>
 
     <div class="flex items-center gap-1.5 sm:gap-2">
       <!-- Always on screen, at every width: the theme is one tap away. -->
+      <SearchButton href={`${siteConfig.mainSiteUrl}/search`} label={t('website.nav.search')} />
       <ThemeToggle label={siteConfig.header.themeToggle} />
       <SmartLink
         href={nav.login.href}

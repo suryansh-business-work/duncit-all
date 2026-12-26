@@ -59051,6 +59051,13 @@ export type Query = {
   websiteReelSettings: WebsiteReelSettings;
   websiteReelsTable: WebsiteReelTablePage;
   /**
+   * Public search behind duncit.com/search: upcoming pods, clubs, venues, hosts,
+   * pet store products, solutions, FAQs, blogs, news, open roles and policies.
+   * Signed-out; returns only what those public pages already show. Pass kind to
+   * read one category further (limit up to 48).
+   */
+  websiteSearch: WebsiteSearchResult;
+  /**
    * The soonest upcoming pods discovery would offer, for every Duncit website's
    * home rail. Deliberately unauthenticated (a website visitor has no session);
    * limit defaults to 12 and is capped at 24.
@@ -67102,6 +67109,13 @@ export type QueryWebsitePodPageArgs = {
 
 export type QueryWebsiteReelsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryWebsiteSearchArgs = {
+  kind?: InputMaybe<WebsiteSearchKind>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  query: Scalars['String']['input'];
 };
 
 
@@ -93771,6 +93785,56 @@ export type WebsiteReelTablePage = {
   page: Scalars['Int']['output'];
   page_size: Scalars['Int']['output'];
   rows: Array<WebsiteReel>;
+  total: Scalars['Int']['output'];
+};
+
+export type WebsiteSearchGroup = {
+  __typename?: 'WebsiteSearchGroup';
+  hits: Array<WebsiteSearchHit>;
+  kind: WebsiteSearchKind;
+  /** How many matched in all, not only the ones listed. */
+  total: Scalars['Int']['output'];
+};
+
+/** One public thing the website search found. */
+export type WebsiteSearchHit = {
+  __typename?: 'WebsiteSearchHit';
+  id: Scalars['ID']['output'];
+  /** An https picture, or empty. */
+  image_url: Scalars['String']['output'];
+  /** Area, city, club, brand or section, or empty. */
+  place: Scalars['String']['output'];
+  /** The words around the match, plain text. */
+  snippet: Scalars['String']['output'];
+  /** ISO start time of a pod; empty for every other category. */
+  starts_at: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  /** The full address of the public page it opens. */
+  url: Scalars['String']['output'];
+};
+
+/** A category of public results on duncit.com/search. CLUBS are the communities. */
+export type WebsiteSearchKind =
+  | 'BLOGS'
+  | 'CAREERS'
+  | 'CLUBS'
+  | 'FAQS'
+  | 'HOSTS'
+  | 'NEWS'
+  | 'PODS'
+  | 'POLICIES'
+  | 'PRODUCTS'
+  | 'SOLUTIONS'
+  | 'VENUES';
+
+export type WebsiteSearchResult = {
+  __typename?: 'WebsiteSearchResult';
+  /** Categories that could not be read this time. */
+  failed: Array<WebsiteSearchKind>;
+  /** Only the categories that matched, in page order. */
+  groups: Array<WebsiteSearchGroup>;
+  /** The text that was searched, cleaned. */
+  query: Scalars['String']['output'];
   total: Scalars['Int']['output'];
 };
 

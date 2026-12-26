@@ -35,6 +35,7 @@ export const ECOMM_STORE_BUNDLE: NestedCatalogue = {
       darkMode: 'Dark mode',
       account: 'Account',
       wishlistCaption: 'Wishlist',
+      duncitSearch: 'Search all of Duncit',
       cartCaption: 'Cart',
     },
     menu: {

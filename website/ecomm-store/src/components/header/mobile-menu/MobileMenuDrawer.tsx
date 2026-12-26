@@ -5,6 +5,7 @@ import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import { useStoreT } from '../../../i18n';
 import { CircleButton } from '../../CircleButton';
 import { ColorModeButton } from '../ColorModeButton';
+import { DuncitSearchLink } from '../DuncitSearch';
 import { useNavigationData } from '../navigation';
 import { SearchForm } from '../search-form';
 import { ExtrasSection } from './ExtrasSection';
@@ -46,6 +47,7 @@ export function MobileMenuDrawer({ id, open, onClose }: Readonly<MobileMenuDrawe
         </Stack>
         <Box sx={{ px: 2, pb: 1.5 }}>
           <SearchForm id="mobile-menu-search" onDone={onClose} />
+          <DuncitSearchLink placement="menu" />
         </Box>
         <Divider />
         <Box component="nav" aria-label={t('ecommStore.menu.main')} sx={{ overflowY: 'auto', flexGrow: 1, pb: 4 }}>

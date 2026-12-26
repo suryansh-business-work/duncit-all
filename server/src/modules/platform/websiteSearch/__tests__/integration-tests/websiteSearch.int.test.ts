@@ -337,5 +337,6 @@ describe('websiteSearch', () => {
     } finally {
       await server.stop();
     }
-  });
+    // The whole API's schema starts inside this test, which outlasts the default five seconds on a CI runner.
+  }, 60_000);
 });

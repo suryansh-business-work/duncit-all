@@ -64,6 +64,9 @@ describe('the console’s own search section', () => {
     expect(options[0]).toHaveTextContent('1:05');
     expect(options[1]).toHaveTextContent('Ending a call');
     expect(screen.getByTestId('result-thumbnail')).toHaveAttribute('src', 'https://img.test/a.jpg');
+    // A new list moves the highlight back to its first row in an effect. Let that run before
+    // the arrow key, or on a slow machine it runs after it and undoes the move.
+    await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
 
     fireEvent.keyDown(screen.getByTestId('global-search-input'), { key: 'ArrowDown' });
     expect(screen.getAllByRole('option')[1]).toHaveAttribute('aria-selected', 'true');

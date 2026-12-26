@@ -13,6 +13,8 @@ export interface StorePalette {
   onBrand: string;
   ink: string;
   muted: string;
+  /** The quietest text ink: breadcrumbs, hints, struck prices. */
+  subtle: string;
   page: string;
   surface: string;
   border: string;
@@ -20,7 +22,7 @@ export interface StorePalette {
   navBar: string;
   navBarHover: string;
   brandTint: string;
-  /** The hero card's soft gradient, start to end. */
+  /** The hero's fill. Two stops, so an occasion's look may fade between them. */
   heroFrom: string;
   heroTo: string;
   /** Decorative fill for an occasion's ornaments (ribbon, sparkles); never under text. */
@@ -30,61 +32,62 @@ export interface StorePalette {
 }
 
 /**
- * The storefront's colours per mode, in Duncit red.
+ * The storefront's colours per mode: ink on cream, with Duncit red kept for the
+ * wordmark, offers and the cart count. Everything is flat, so `shadow` is none.
  *
  * Contrast rules these encode:
- * - `brand` (#F82C2E) is a FILL for icons, bubbles, illustration and LARGE
- *   white text only (3.9:1 with white). Never use it for small white text or red text.
- * - `cta` (#D92D2D) is the same red at 4.8:1, for buttons and chips that carry
- *   ordinary-size white text; `ctaInk` is red that is itself text (4.5:1+ on tints).
- * - `navBar` is the strong neutral fill under `onBrand` (white) text in both modes.
- * - Card tints and the hero gradient always carry `ink` text: pastels under dark
- *   ink in light mode, deep tints under light ink in dark mode.
+ * - `cta` and `navBar` always carry `onBrand` (white) text.
+ * - `ctaInk` is red that is itself text: 4.5:1+ on the page, the surface, the
+ *   tints and `brandTint` (never on the hero, whose small text is `muted`).
+ * - `muted` and `subtle` are the two quiet text inks, 4.5:1+ on every fill here.
+ * - `inputBorder` draws the edge of a field or chip at 3:1+.
  */
 export const STORE_PALETTES: Record<StoreColorMode, StorePalette> = {
   light: {
-    brand: light.brand,
-    cta: light.primary,
-    ctaHover: light.primaryHover,
-    ctaActive: light.primaryActive,
-    ctaInk: '#B42323',
+    brand: '#C4262A',
+    cta: '#17141C',
+    ctaHover: '#2E2937',
+    ctaActive: '#000000',
+    ctaInk: '#C4262A',
     onBrand: light.onPrimary,
-    ink: light.ink,
-    muted: light.muted,
-    page: '#F6F6F8',
+    ink: '#17141C',
+    muted: '#4B4651',
+    subtle: '#5F5965',
+    page: '#FBF6EC',
     surface: light.surface,
-    border: light.border,
-    inputBorder: light.inputBorder,
-    navBar: '#151515',
-    navBarHover: light.ink,
-    brandTint: '#FFE9E9',
-    heroFrom: '#FFF3EE',
-    heroTo: '#FFE2DA',
-    festive: light.brand,
-    shadow: '0 10px 30px rgba(21, 21, 21, 0.08)',
-    tints: ['#FFE9E9', '#FFEEDD', '#F1EAFF', '#E7F2FF', '#E5F7EE'],
+    border: '#E4D7C0',
+    inputBorder: '#8C7A62',
+    navBar: '#17141C',
+    navBarHover: '#2E2937',
+    brandTint: '#F1E6D2',
+    heroFrom: '#F0DFC4',
+    heroTo: '#F0DFC4',
+    festive: '#C4262A',
+    shadow: 'none',
+    tints: ['#FEF5EB', '#FEF5EB', '#FEF5EB', '#FEF5EB', '#FEF5EB'],
   },
   dark: {
-    brand: dark.brand,
-    cta: dark.primary,
-    ctaHover: dark.primaryHover,
-    ctaActive: dark.primaryActive,
-    ctaInk: '#FF8A8A',
+    brand: '#C4262A',
+    cta: '#C4262A',
+    ctaHover: '#AB2024',
+    ctaActive: '#931B1F',
+    ctaInk: '#FF9C94',
     onBrand: dark.onPrimary,
-    ink: dark.ink,
-    muted: dark.muted,
-    page: dark.bg,
-    surface: dark.surface,
-    border: dark.border,
-    inputBorder: dark.inputBorder,
-    navBar: '#2E333A',
-    navBarHover: '#3A4048',
-    brandTint: '#3A1F22',
-    heroFrom: '#2A1B1D',
-    heroTo: '#1D1416',
-    festive: dark.brand,
-    shadow: '0 10px 30px rgba(0, 0, 0, 0.45)',
-    tints: ['#3A1F22', '#3A2A1C', '#2A2340', '#1C2A3D', '#1A3328'],
+    ink: '#F7F1E6',
+    muted: '#CFC6B8',
+    subtle: '#B9AFA0',
+    page: '#17140F',
+    surface: '#231F19',
+    border: '#3B342A',
+    inputBorder: '#93866F',
+    navBar: '#0D0B08',
+    navBarHover: '#3B342A',
+    brandTint: '#2E2820',
+    heroFrom: '#332B1F',
+    heroTo: '#332B1F',
+    festive: '#C4262A',
+    shadow: 'none',
+    tints: ['#2A251D', '#2A251D', '#2A251D', '#2A251D', '#2A251D'],
   },
 };
 
@@ -120,6 +123,7 @@ export const STORE_TOKENS = {
   onBrand: ref('onBrand'),
   ink: ref('ink'),
   muted: ref('muted'),
+  subtle: ref('subtle'),
   page: ref('page'),
   surface: ref('surface'),
   border: ref('border'),
@@ -129,10 +133,10 @@ export const STORE_TOKENS = {
   brandTint: ref('brandTint'),
   heroGradient: `linear-gradient(120deg, ${ref('heroFrom')} 0%, ${ref('heroTo')} 100%)`,
   festive: ref('festive'),
-  radius: { card: radii.xl, panel: 20, pill: radii.pill, control: radii.lg },
+  radius: { card: 16, panel: 14, pill: radii.pill, control: 12 },
   shadow: ref('shadow'),
   /** The storefront's widest content column, in px. */
-  contentMax: 1280,
+  contentMax: 1440,
 } as const;
 
 /** A stable tint for the n-th card (position, not identity, decides it); rotated so a grid never reads as one flat block. */

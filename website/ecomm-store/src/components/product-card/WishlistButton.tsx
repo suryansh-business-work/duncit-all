@@ -5,6 +5,7 @@ import type { SxProps, Theme } from '@mui/material/styles';
 
 import { useWishlist } from '../../app/providers/WishlistProvider';
 import { useStoreT } from '../../i18n';
+import { STORE_TOKENS as T } from '../../theme/tokens';
 
 interface WishlistButtonProps {
   productId: string;
@@ -24,7 +25,7 @@ export function WishlistButton({ productId, productTitle, sx }: Readonly<Wishlis
       onClick={() => toggle(productId)}
       sx={sx}
     >
-      {saved ? <FavoriteIcon color="secondary" /> : <FavoriteBorderIcon />}
+      {saved ? <FavoriteIcon sx={{ color: T.brand }} /> : <FavoriteBorderIcon />}
     </DuncitIconButton>
   );
 }

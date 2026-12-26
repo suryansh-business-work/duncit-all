@@ -46,16 +46,15 @@ export function CouponForm({ cart }: Readonly<{ cart: StoreCart }>) {
     );
   }
   return (
-    <Stack component="form" direction="row" spacing={1} onSubmit={submit} noValidate sx={{ alignItems: 'flex-start' }}>
+    <Stack component="form" direction="row" spacing="10px" useFlexGap onSubmit={submit} noValidate sx={{ alignItems: 'flex-start' }}>
       <RhfTextField
         control={control}
         name="code"
-        size="small"
         label={t('ecommStore.coupon.label')}
-        hint={t('ecommStore.coupon.hint')}
+        hint=""
         autoComplete="off"
       />
-      <DuncitButton type="submit" variant="outlined" loading={formState.isSubmitting} sx={{ minHeight: 40 }}>
+      <DuncitButton type="submit" variant="outlined" size="large" loading={formState.isSubmitting} sx={{ mt: '31px', flexShrink: 0 }}>
         {t('ecommStore.coupon.apply')}
       </DuncitButton>
     </Stack>

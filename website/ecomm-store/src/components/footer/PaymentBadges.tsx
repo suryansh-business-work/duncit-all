@@ -15,7 +15,7 @@ export function PaymentBadges({ badges }: Readonly<{ badges: StorePaymentBadge[]
   if (shown.length === 0) return null;
   return (
     <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', flexWrap: 'wrap', rowGap: 1 }}>
-      <Typography id={labelId} variant="body2" color="text.secondary" sx={{ fontWeight: 700 }}>
+      <Typography id={labelId} variant="body2" sx={{ fontWeight: 600 }}>
         {t('ecommStore.footer.weAccept')}
       </Typography>
       <Stack component="ul" direction="row" aria-labelledby={labelId} sx={{ listStyle: 'none', m: 0, p: 0, gap: 1, flexWrap: 'wrap' }}>

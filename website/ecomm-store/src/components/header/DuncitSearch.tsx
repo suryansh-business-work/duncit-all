@@ -22,7 +22,7 @@ export function DuncitSearchLink({ placement }: Readonly<{ placement: 'row' | 'm
         alignItems: 'center',
         gap: 1,
         minHeight: 44,
-        fontWeight: 700,
+        fontWeight: 500,
         whiteSpace: 'nowrap',
         ...(placement === 'row' ? { color: T.ink } : { mt: 1 }),
       }}

@@ -1,13 +1,15 @@
 import { Link as RouterLink, useSearchParams } from 'react-router';
 import { useQuery } from '@apollo/client/react';
-import { Alert, Paper, Stack, Typography } from '@mui/material';
-import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
+import { Alert, Box, Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { Loader } from '@duncit/ui';
 import { parseApiError } from '@duncit/utils';
 
 import { useCart } from '../../app/providers/CartProvider';
-import { ORDER_CONFIRMATION, type StoreOrderConfirmation } from '../../graphql/orders';
+import { useStoreSettings } from '../../app/providers/StoreSettingsProvider';
+import { FactRow } from '../../components/FactRow';
+import { SummaryPanel, WITH_SUMMARY_SX } from '../../components/SummaryPanel';
+import { ORDER_CONFIRMATION, type StoreOrder, type StoreOrderConfirmation } from '../../graphql/orders';
 import { formatStoreMoney } from '../../lib/money';
 import { paths } from '../../lib/paths';
 import { usePageSeo } from '../../lib/usePageSeo';
@@ -17,30 +19,44 @@ import { PAYMENT_KEYS } from '../order-detail/orderLabels';
 import { MoneyBreakdown, OrderItems } from '../order-detail/OrderParts';
 
 const HEADLINE_KEYS: Record<StoreOrderConfirmation['status'], string> = {
-  PAID: 'ecommStore.success.paid',
-  COD_CONFIRMED: 'ecommStore.success.cod',
+  PAID: 'ecommStore.success.placed',
+  COD_CONFIRMED: 'ecommStore.success.placed',
   PENDING_PAYMENT: 'ecommStore.success.pending',
   FAILED: 'ecommStore.success.failed',
 };
 
-/** A guest's way back to the order: the tracking link, and a reason to keep it. */
-function GuestTrackCard({ result }: Readonly<{ result: StoreOrderConfirmation }>) {
+/** Where to go next: follow the order (a guest's link also carries the key), or carry on shopping. */
+function NextSteps({ result }: Readonly<{ result: StoreOrderConfirmation }>) {
   const { t } = useStoreT();
-  const first = result.orders[0];
-  if (!result.access_key || !first) return null;
+  const guest = Boolean(result.access_key);
   return (
-    <Alert severity="info" sx={{ borderRadius: `${T.radius.panel}px` }}>
-      <Stack spacing={1}>
-        <Typography sx={{ fontWeight: 800 }}>{t('ecommStore.success.keepLink')}</Typography>
-        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
-          {result.orders.map((order) => (
-            <DuncitButton key={order.id} component={RouterLink} to={paths.guestOrder(order.order_no, result.access_key)} variant="contained">
-              {t('ecommStore.success.track', { vars: { orderNo: order.order_no } })}
-            </DuncitButton>
-          ))}
-        </Stack>
+    <Box sx={{ mt: '24px' }}>
+      <Stack direction="row" useFlexGap sx={{ gap: '12px', flexWrap: 'wrap' }}>
+        {result.orders.map((order) => (
+          <DuncitButton key={order.id} component={RouterLink} to={guest ? paths.guestOrder(order.order_no, result.access_key) : paths.order(order.order_no)} variant="contained" size="large">
+            {t('ecommStore.success.track', { vars: { orderNo: order.order_no } })}
+          </DuncitButton>
+        ))}
+        <DuncitButton component={RouterLink} to={paths.shop} variant="outlined" size="large">
+          {t('ecommStore.success.continue')}
+        </DuncitButton>
       </Stack>
-    </Alert>
+      {guest && result.orders.length > 0 ? <Typography sx={{ mt: '14px', color: T.muted }}>{t('ecommStore.success.keepLink')}</Typography> : null}
+    </Box>
+  );
+}
+
+/** Where it is going and until when it can come back, one row each. */
+function WhatNext({ order }: Readonly<{ order: StoreOrder }>) {
+  const { t } = useStoreT();
+  const { returns_enabled: returns, return_window_days: days } = useStoreSettings();
+  const a = order.shipping_address;
+  return (
+    <Box component="dl" sx={{ m: 0, mt: { xs: '36px', md: '56px' } }}>
+      {a ? <FactRow name={t('ecommStore.checkout.addressTitle')} text={[a.name, a.line1, a.line2, a.landmark, a.city, a.state, a.pincode].filter(Boolean).join(', ')} /> : null}
+      {a?.phone ? <FactRow name={t('ecommStore.success.updates')} text={t('ecommStore.success.updatesTo', { vars: { phone: a.phone } })} /> : null}
+      {returns && days > 0 ? <FactRow name={t('ecommStore.success.changedMind')} text={t('ecommStore.success.returnDays', { vars: { days } })} /> : null}
+    </Box>
   );
 }
 
@@ -59,38 +75,29 @@ export function OrderSuccessPage() {
   const result = data?.storeOrderConfirmation;
   if (loading && !result) return <Loader label={t('ecommStore.common.loading')} />;
   if (error || !result) return <Alert severity="error">{parseApiError(error, t('ecommStore.success.notFound'))}</Alert>;
+  const first = result.orders[0];
+  const total = formatStoreMoney(result.total, result.currency_symbol);
   return (
-    <Stack spacing={2} sx={{ maxWidth: 820, mx: 'auto' }}>
-      <Stack spacing={1} sx={{ alignItems: 'center', textAlign: 'center', bgcolor: T.brandTint, borderRadius: `${T.radius.card}px`, p: 3 }}>
-        <CheckCircleRoundedIcon sx={{ fontSize: 64, color: result.status === 'FAILED' ? 'error.main' : 'success.main' }} aria-hidden />
-        <Typography variant="h1">{t(HEADLINE_KEYS[result.status])}</Typography>
-        <Typography>{t('ecommStore.success.total', { vars: { total: formatStoreMoney(result.total, result.currency_symbol) } })}</Typography>
-      </Stack>
-      <GuestTrackCard result={result} />
-      {result.orders.map((order) => (
-        <Paper key={order.id} sx={{ p: { xs: 2, md: 3 } }}>
-          <Stack spacing={2}>
-            <Stack direction="row" useFlexGap sx={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>
-              <Typography variant="h3" component="h2">
-                {t('ecommStore.order.number', { vars: { orderNo: order.order_no } })}
-              </Typography>
-              <Typography>{t(PAYMENT_KEYS[order.payment_state])}</Typography>
+    <Box sx={{ ...WITH_SUMMARY_SX, pt: { xs: '26px', md: '52px' } }}>
+      <Box>
+        <Typography variant="h1" sx={{ fontSize: { xs: '2.625rem', md: '4rem' }, maxWidth: '9em' }}>
+          {t(HEADLINE_KEYS[result.status])}
+        </Typography>
+        <Typography sx={{ mt: '18px', color: T.muted, fontSize: { xs: '1.0625rem', md: '1.1875rem' }, maxWidth: '32em' }}>{t('ecommStore.success.total', { vars: { total } })}</Typography>
+        <NextSteps result={result} />
+        {first && result.status !== 'FAILED' ? <WhatNext order={first} /> : null}
+      </Box>
+      <Stack sx={{ gap: '24px' }}>
+        {result.orders.map((order) => (
+          <SummaryPanel key={order.id} title={t('ecommStore.order.number', { vars: { orderNo: order.order_no } })}>
+            <Stack sx={{ gap: '20px' }}>
+              <Typography color="text.secondary">{t(PAYMENT_KEYS[order.payment_state])}</Typography>
+              <OrderItems order={order} />
+              <MoneyBreakdown order={order} />
             </Stack>
-            <OrderItems order={order} />
-            <MoneyBreakdown order={order} />
-          </Stack>
-        </Paper>
-      ))}
-      <Stack direction="row" spacing={1} sx={{ justifyContent: 'center' }}>
-        {result.access_key ? null : (
-          <DuncitButton component={RouterLink} to={paths.orders} variant="outlined">
-            {t('ecommStore.account.orders')}
-          </DuncitButton>
-        )}
-        <DuncitButton component={RouterLink} to={paths.shop} variant="contained">
-          {t('ecommStore.success.continue')}
-        </DuncitButton>
+          </SummaryPanel>
+        ))}
       </Stack>
-    </Stack>
+    </Box>
   );
 }

@@ -2,7 +2,6 @@ import { Box, Stack, Typography } from '@mui/material';
 
 import { NewsletterForm } from '../../../components/newsletter-form';
 import { ProductSlider } from '../../../components/ProductSlider';
-import { SectionHeading } from '../../../components/SectionHeading';
 import { paths } from '../../../lib/paths';
 import { useStoreT } from '../../../i18n';
 import { STORE_TOKENS as T } from '../../../theme/tokens';
@@ -15,10 +14,7 @@ export function CollectionSection({ section }: Readonly<SectionProps>) {
   const title = section.title || section.collection?.name || t('ecommStore.home.bestSelling');
   const viewAll = section.collection ? paths.collection(section.collection.slug) : paths.shop;
   return (
-    <Box component="section" aria-label={title}>
-      <SectionHeading title={title} subtitle={section.subtitle} viewAll={viewAll} />
-      <ProductSlider products={section.products.slice(0, 12)} label={title} />
-    </Box>
+    <ProductSlider title={title} subtitle={section.subtitle} viewAll={viewAll} products={section.products.slice(0, 12)} />
   );
 }
 

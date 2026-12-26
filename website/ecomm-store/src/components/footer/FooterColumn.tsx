@@ -1,11 +1,18 @@
 import type { ReactNode } from 'react';
 import { Stack, Typography } from '@mui/material';
 
+interface FooterColumnProps {
+  title: string;
+  children: ReactNode;
+  /** Runs the phone's full width instead of half of it. */
+  wide?: boolean;
+}
+
 /** One titled footer column. The heading gives the link group its name. */
-export function FooterColumn({ title, children }: Readonly<{ title: string; children: ReactNode }>) {
+export function FooterColumn({ title, children, wide = false }: Readonly<FooterColumnProps>) {
   return (
-    <Stack spacing={1.25} component="section" aria-label={title} sx={{ minWidth: 0 }}>
-      <Typography variant="h5" component="h2" sx={{ fontWeight: 800, mb: 0.5 }}>
+    <Stack component="section" aria-label={title} sx={{ minWidth: 0, gridColumn: { xs: wide ? '1 / -1' : 'auto', md: 'auto' } }}>
+      <Typography component="h2" sx={{ fontWeight: 600, mb: '8px' }}>
         {title}
       </Typography>
       {children}

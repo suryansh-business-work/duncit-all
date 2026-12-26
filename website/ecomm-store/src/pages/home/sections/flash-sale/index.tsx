@@ -77,9 +77,9 @@ export function FlashSale({ section }: Readonly<SectionProps>) {
       {viewAll ? <SectionHeading title={t('ecommStore.flash.deals')} viewAll={viewAll} /> : null}
       {loading && products.length === 0 ? <Loader label={t('ecommStore.common.loading')} /> : null}
       <Box component="ul" aria-live="polite" sx={{ listStyle: 'none', p: 0, m: 0, display: 'grid', gap: { xs: 1.5, md: 2 }, gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', md: 'repeat(4, minmax(0, 1fr))' } }}>
-        {products.map((product, position) => (
+        {products.map((product) => (
           <Box component="li" key={product.id}>
-            <ProductCard product={product} position={position} />
+            <ProductCard product={product} />
           </Box>
         ))}
       </Box>

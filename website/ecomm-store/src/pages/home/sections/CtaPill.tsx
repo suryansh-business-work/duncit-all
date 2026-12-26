@@ -1,7 +1,6 @@
 import { Link as RouterLink } from 'react-router';
 import { Box } from '@mui/material';
 import type { SxProps, Theme } from '@mui/material/styles';
-import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import { DuncitButton } from '@duncit/buttons';
 import { mergeSx } from '@duncit/ui';
 
@@ -23,7 +22,7 @@ interface CtaPillProps {
 const INVERSE_SX = { bgcolor: T.onBrand, color: T.navBar, '&:hover': { bgcolor: T.onBrand } } as const;
 
 /**
- * A section's call to action: a contained pill with an arrow. A store path
+ * A section's call to action: a contained pill. A store path
  * routes in-app; anything else opens in a new tab, cut off from the opener,
  * and says so to a screen reader.
  */
@@ -32,8 +31,7 @@ export function CtaPill({ label, link, inverse = false, size = 'large', sx }: Re
   const common = {
     variant: 'contained',
     size,
-    endIcon: <ArrowForwardRoundedIcon aria-hidden />,
-    sx: mergeSx({ ...(size === 'large' ? { px: 3 } : {}), ...(inverse ? INVERSE_SX : {}) }, sx),
+    sx: mergeSx(inverse ? INVERSE_SX : {}, sx),
   } as const;
   if (isInternalLink(link)) {
     return (

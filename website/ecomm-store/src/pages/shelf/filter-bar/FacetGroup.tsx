@@ -17,7 +17,6 @@ interface FacetGroupProps {
 /** One titled group of checkboxes, each with its result count. */
 export function FacetGroup({ title, options, onToggle }: Readonly<FacetGroupProps>) {
   const headingId = useId();
-  if (options.length === 0) return null;
   return (
     <Stack spacing={0.5} component="fieldset" sx={{ border: 0, p: 0, m: 0 }} aria-labelledby={headingId}>
       <Typography id={headingId} component="legend" variant="subtitle1" sx={{ fontWeight: 800 }}>

@@ -2,7 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { RouterProvider, createBrowserRouter } from 'react-router';
 import type { NormalizedCacheObject } from '@apollo/client';
-import '@fontsource-variable/plus-jakarta-sans/index.css';
+import './theme/fonts.css';
 import { configureLogs, httpTransport, installBrowserErrorCapture } from '@duncit/logs';
 import { GLOBAL_ERROR_COMPONENT, redactSensitive } from '@duncit/utils';
 import { loadGoogleAnalytics } from '@duncit/brand/google-analytics';

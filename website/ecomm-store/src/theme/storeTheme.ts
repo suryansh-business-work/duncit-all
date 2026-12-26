@@ -1,11 +1,12 @@
-import { createTheme, responsiveFontSizes, type Theme } from '@mui/material/styles';
+import { createTheme, type Theme } from '@mui/material/styles';
 import { dark, light } from '@duncit/auth-tokens';
 import { focusVisibleGlobalCss, reducedMotionGlobalCss, withPress } from '@duncit/buttons';
 
 import { STORE_PALETTES, STORE_TOKENS as T, storeCssVars, type StoreColorMode, type StorePalette } from './tokens';
 
-/** Plus Jakarta Sans (variable, self-hosted) for everything: heavy geometric headings, warm body. */
-const FONT_STACK = '"Plus Jakarta Sans Variable", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+/** Figtree for the words, Gabarito for the headings; both self-hosted in `fonts.css`. */
+const FONT_STACK = '"Figtree Store", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+const HEADING_STACK = `"Gabarito Store", ${FONT_STACK}`;
 /** The readable-font preference swaps in the platform's own UI face. */
 const SYSTEM_STACK = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
 
@@ -20,6 +21,11 @@ export interface StoreThemePrefs {
 
 export const DEFAULT_THEME_PREFS: StoreThemePrefs = { textScale: 1, underlineLinks: false, reduceMotion: false, readableFont: false };
 
+const DESKTOP = '@media (min-width:900px)';
+
+/** A heading's size on a phone and, from the desktop layout up, on a wide screen (rem, so the text-size choice scales it). */
+const headingSize = (phone: string, desktop: string) => ({ fontSize: phone, [DESKTOP]: { fontSize: desktop } });
+
 /** Kill every transition and animation, as the OS-level reduced-motion query does. */
 const FORCED_STILL = {
   '*, *::before, *::after': {
@@ -32,9 +38,9 @@ const FORCED_STILL = {
 
 /**
  * The store's MUI theme for one colour mode and palette (the house palette, or
- * an occasion's look laid over it). `primary` is the 4.8:1 call-to-action red,
- * so every contained button and filled chip with ordinary-size white text is
- * readable; the brighter brand red is reserved for fills without small text.
+ * an occasion's look laid over it). `primary` is the call-to-action fill, which
+ * always carries white text; red is kept for offers, the wordmark and the cart
+ * count.
  * The `--store-*` variables `STORE_TOKENS` reads are declared on `:root`.
  */
 export function buildStoreTheme(
@@ -45,7 +51,8 @@ export function buildStoreTheme(
   const modeColors = mode === 'dark' ? dark : light;
   const C = palette;
   const fontFamily = prefs.readableFont ? SYSTEM_STACK : FONT_STACK;
-  const theme = createTheme({
+  const heading = { fontFamily: prefs.readableFont ? SYSTEM_STACK : HEADING_STACK, fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.04, textWrap: 'balance' } as const;
+  return createTheme({
     palette: {
       mode,
       primary: { main: C.cta, dark: C.ctaActive, contrastText: C.onBrand },
@@ -61,15 +68,14 @@ export function buildStoreTheme(
     shape: { borderRadius: 8 },
     typography: {
       fontFamily,
-      fontWeightRegular: 500,
-      h1: { fontWeight: 800, fontSize: '3.25rem', lineHeight: 1.05, letterSpacing: '-0.02em' },
-      h2: { fontWeight: 800, fontSize: '1.75rem', lineHeight: 1.2, letterSpacing: '-0.01em' },
-      h3: { fontWeight: 800, fontSize: '1.35rem', lineHeight: 1.25 },
-      h4: { fontWeight: 800, fontSize: '1.15rem' },
-      h5: { fontWeight: 700, fontSize: '1rem' },
-      h6: { fontWeight: 700, fontSize: '0.95rem' },
-      overline: { fontWeight: 800, letterSpacing: '0.24em', lineHeight: 1.6 },
-      button: { fontWeight: 800, textTransform: 'none', letterSpacing: 0 },
+      h1: { ...heading, ...headingSize('2.375rem', '3.5rem') },
+      h2: { ...heading, ...headingSize('2.125rem', '2.75rem') },
+      h3: { ...heading, ...headingSize('1.375rem', '1.625rem'), lineHeight: 1.15 },
+      h4: { fontWeight: 600, fontSize: '1.0625rem', lineHeight: 1.35 },
+      h5: { fontWeight: 600, fontSize: '1rem' },
+      h6: { fontWeight: 600, fontSize: '0.95rem' },
+      overline: { fontWeight: 600, fontSize: '0.9375rem', letterSpacing: 0, lineHeight: 1.6, textTransform: 'none' },
+      button: { fontWeight: 600, fontSize: '1rem', textTransform: 'none', letterSpacing: 0 },
     },
     components: withPress({
       MuiCssBaseline: {
@@ -78,7 +84,7 @@ export function buildStoreTheme(
           html: { fontSize: `${prefs.textScale * 100}%` },
           body: { backgroundColor: C.page, overflowWrap: 'break-word', WebkitFontSmoothing: 'antialiased' },
           ...(prefs.underlineLinks ? { a: { textDecoration: 'underline !important' } } : {}),
-          ...focusVisibleGlobalCss(modeColors.accent),
+          ...focusVisibleGlobalCss(C.ink),
           ...reducedMotionGlobalCss,
           ...(prefs.reduceMotion ? FORCED_STILL : {}),
           '@media (pointer: coarse)': {
@@ -86,23 +92,53 @@ export function buildStoreTheme(
           },
         },
       },
+      MuiTypography: {
+        // `color="text.secondary"` names a palette path, which Typography alone does not resolve.
+        variants: [{ props: { color: 'text.secondary' }, style: ({ theme }: { theme: Theme }) => ({ color: theme.palette.text.secondary }) }],
+      },
       MuiButton: {
-        styleOverrides: { root: { borderRadius: T.radius.pill, paddingInline: 22, minHeight: 44 } },
+        styleOverrides: {
+          root: { borderRadius: T.radius.pill, paddingInline: 22, minHeight: 44, boxShadow: 'none', '&:hover, &:active': { boxShadow: 'none' } },
+          sizeLarge: { paddingInline: 28, minHeight: 52 },
+          outlined: { borderColor: C.ink, color: C.ink, backgroundColor: C.surface },
+        },
       },
       MuiToggleButton: {
-        styleOverrides: { root: { borderRadius: T.radius.pill, textTransform: 'none', fontWeight: 700 } },
+        styleOverrides: { root: { borderRadius: T.radius.pill, textTransform: 'none', fontWeight: 500, fontSize: '1rem' } },
       },
       MuiChip: {
-        styleOverrides: { root: { borderRadius: T.radius.pill, fontWeight: 700 } },
+        styleOverrides: { root: { borderRadius: T.radius.pill, fontWeight: 500 } },
       },
       MuiOutlinedInput: {
         styleOverrides: {
-          root: { borderRadius: T.radius.pill, backgroundColor: C.surface },
-          multiline: { borderRadius: T.radius.panel },
-          notchedOutline: { borderColor: C.inputBorder },
+          root: { borderRadius: T.radius.control, backgroundColor: C.surface, minHeight: 52 },
+          input: { '&::placeholder': { color: C.subtle, opacity: 1 } },
+          // The label sits above the field, so its frame runs unbroken.
+          notchedOutline: { borderColor: C.inputBorder, top: 0, '& legend': { display: 'none' } },
         },
       },
-      MuiLink: { defaultProps: { color: 'secondary', underline: prefs.underlineLinks ? 'always' : 'hover' } },
+      MuiInputLabel: {
+        defaultProps: { shrink: true },
+        styleOverrides: {
+          root: {
+            position: 'static',
+            transform: 'none',
+            maxWidth: '100%',
+            marginBottom: 8,
+            fontSize: '0.9375rem',
+            fontWeight: 600,
+            lineHeight: 1.5,
+            whiteSpace: 'normal',
+            color: C.ink,
+            '&.Mui-focused': { color: C.ink },
+          },
+        },
+      },
+      MuiLink: {
+        defaultProps: { color: 'inherit', underline: prefs.underlineLinks ? 'always' : 'hover' },
+        // A link inside running text is told apart by its line, never by colour alone.
+        styleOverrides: { root: { 'p &, .MuiAlert-message &': { textDecoration: 'underline' } } },
+      },
       MuiPaper: {
         defaultProps: { elevation: 0 },
         styleOverrides: { rounded: { borderRadius: T.radius.card } },
@@ -113,8 +149,6 @@ export function buildStoreTheme(
       MuiDialog: {
         styleOverrides: { paper: { borderRadius: T.radius.card } },
       },
-    }, { ink: C.ink, accent: modeColors.accent }),
+    }, { ink: C.ink, accent: C.ink }),
   });
-  // Headings step down on phones so a long title doesn't fill the screen.
-  return responsiveFontSizes(theme, { factor: 2.4 });
 }

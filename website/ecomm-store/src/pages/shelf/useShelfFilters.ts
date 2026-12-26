@@ -97,7 +97,8 @@ export function useShelfFilters() {
           if (!keepPage) next.delete('page');
           return next;
         },
-        { replace: true },
+        // Narrowing or growing the shelf keeps the shopper where they are on it.
+        { replace: true, preventScrollReset: true },
       );
     },
     [setParams],
@@ -123,7 +124,7 @@ export function useShelfFilters() {
       update({ min: min === null ? null : String(min), max: max === null ? null : String(max) }),
     setInStock: (on: boolean) => update({ stock: on ? '1' : null }),
     setOnSale: (on: boolean) => update({ sale: on ? '1' : null }),
-    clearAll: () => setParams(filters.q ? { q: filters.q } : {}, { replace: true }),
+    clearAll: () => setParams(filters.q ? { q: filters.q } : {}, { replace: true, preventScrollReset: true }),
   };
 }
 

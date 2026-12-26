@@ -1,12 +1,13 @@
 import { defineConfig } from 'vitest/config';
 
-// The store's unit-testable logic: the configuration and SSR contract under
-// src (src/config, src/app) and the HTML server under server/. Node, not jsdom:
-// none of it touches the DOM — the browser hand-off is tested through a plain
-// window-shaped object.
+// Node by default: the configuration, the SSR contract and the HTML server
+// under server/ never touch the DOM. The page tests, which draw the real app
+// over a stand-in network, ask for jsdom at the top of their file.
 export default defineConfig({
   test: {
     environment: 'node',
+    // The page tests draw the whole store, which a busy CI runner does slowly.
+    testTimeout: 30_000,
     include: ['src/**/__tests__/**/*.test.{ts,tsx}', 'server/**/__tests__/**/*.test.ts'],
     coverage: {
       provider: 'v8',

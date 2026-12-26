@@ -15,7 +15,7 @@ vi.mock('../../../app/providers/StoreSettingsProvider', () => ({ useStoreSetting
 vi.mock('../mega-menu', () => ({ MegaMenu: () => null }));
 vi.mock('../search-form', () => ({ SearchForm: () => null }));
 vi.mock('../ColorModeButton', () => ({ ColorModeButton: () => null }));
-vi.mock('../navigation', () => ({ useNavigationData: () => ({ categories: [], pages: [] }) }));
+vi.mock('../navigation', () => ({ useNavigationData: () => ({ categories: [], collections: [], pages: [] }) }));
 vi.mock('../mobile-menu/ExtrasSection', () => ({ ExtrasSection: () => null }));
 vi.mock('../mobile-menu/MenuSections', () => ({ AccountSection: () => null, HelpSection: () => null, ShopLinks: () => null }));
 vi.mock('../mobile-menu/OperatorLinks', () => ({ OperatorLinks: () => null }));

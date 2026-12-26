@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { Link as RouterLink } from 'react-router';
-import { Alert, Box, Link, Stack, Typography } from '@mui/material';
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlineRounded';
-import { DuncitIconButton } from '@duncit/buttons';
+import { Alert, Box, Link, Typography } from '@mui/material';
 import { CartQuantityControl } from '@duncit/ui';
 
 import type { StoreCartLine, StoreLineIssue } from '../../graphql/cart';
@@ -10,6 +8,7 @@ import { useCart } from '../../app/providers/CartProvider';
 import { useMoney } from '../../lib/money';
 import { paths } from '../../lib/paths';
 import { useStoreT } from '../../i18n';
+import { STORE_TOKENS as T } from '../../theme/tokens';
 import { StoreImage } from '../StoreImage';
 import { useCartControlLabels } from './useCartControlLabels';
 
@@ -20,8 +19,33 @@ const ISSUE_KEYS: Record<StoreLineIssue, string> = {
   QTY_REDUCED: 'ecommStore.cart.issue.qtyReduced',
 };
 
+/** The /cart page's row on a desktop: photo, words, quantity and total in one line. */
+const ROOMY_SX = {
+  gridTemplateColumns: { xs: '88px minmax(0, 1fr) auto', md: '120px minmax(0, 1fr) auto minmax(72px, auto)' },
+  gridTemplateAreas: { xs: '"photo words words" "photo qty total" "issue issue issue"', md: '"photo words qty total" "issue issue issue issue"' },
+  columnGap: { xs: '14px', md: '24px' },
+  py: '24px',
+} as const;
+
+/** The drawer's row, and a phone's: the quantity and total under the words. */
+const COMPACT_SX = {
+  gridTemplateColumns: '88px minmax(0, 1fr) auto',
+  gridTemplateAreas: '"photo words words" "photo qty total" "issue issue issue"',
+  columnGap: '14px',
+  py: '18px',
+} as const;
+
+const ROOMY_QUANTITY_SX = { width: { xs: 120, md: 140 }, height: { xs: 44, md: 52 } } as const;
+
+const QUANTITY_SX = { bgcolor: T.surface, border: 1, borderColor: T.inputBorder, borderRadius: T.radius.pill, justifyContent: 'space-between', width: 120, height: 44 } as const;
+
+interface CartLineRowProps {
+  line: StoreCartLine;
+  roomy?: boolean;
+}
+
 /** One cart line: what, how many, the line total, and anything stopping its purchase. */
-export function CartLineRow({ line }: Readonly<{ line: StoreCartLine }>) {
+export function CartLineRow({ line, roomy = false }: Readonly<CartLineRowProps>) {
   const { t } = useStoreT();
   const money = useMoney();
   const { setQty } = useCart();
@@ -39,54 +63,35 @@ export function CartLineRow({ line }: Readonly<{ line: StoreCartLine }>) {
   };
   const remove = () => setQty(line.product_id, line.variant_id, 0);
   const canStep = line.issue !== 'UNAVAILABLE' && line.issue !== 'VARIANT_GONE' && line.max_qty > 0;
+  const photo = roomy ? { width: 120, height: 140 } : { width: 88, height: 104 };
   return (
-    <Stack spacing={1} sx={{ py: 1.5 }}>
-      <Stack direction="row" spacing={1.5}>
-        <Box sx={{ width: 72, flexShrink: 0 }}>
-          <StoreImage src={line.image_url} alt={name} width={72} height={72} sx={{ borderRadius: 1 }} />
-        </Box>
-        <Stack spacing={0.5} sx={{ flexGrow: 1, minWidth: 0 }}>
-          {line.slug ? (
-            <Link component={RouterLink} to={paths.product(line.slug)} color="inherit" sx={{ fontWeight: 600 }}>
-              {name}
-            </Link>
-          ) : (
-            <Typography sx={{ fontWeight: 600 }}>{name}</Typography>
-          )}
-          {line.variant_label ? (
-            <Typography variant="body2" color="text.secondary">
-              {line.variant_label}
-            </Typography>
-          ) : null}
-          <Typography variant="body2" color="text.secondary">
-            {t('ecommStore.cart.unitPrice', { vars: { price: money(line.unit_price) } })}
-          </Typography>
-          <Stack direction="row" spacing={1} sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
-            {canStep ? (
-              <CartQuantityControl
-                quantity={line.quantity}
-                max={line.max_qty}
-                labels={labels}
-                onChange={change}
-                busy={busy}
-                size="small"
-                testIdPrefix="cart-line"
-              />
-            ) : (
-              <Box />
-            )}
-            <Typography sx={{ fontWeight: 700 }}>{money(line.line_total)}</Typography>
-          </Stack>
-        </Stack>
-        <DuncitIconButton aria-label={t('ecommStore.cart.remove', { vars: { name } })} onClick={remove} sx={{ alignSelf: 'flex-start' }}>
-          <DeleteOutlineIcon />
-        </DuncitIconButton>
-      </Stack>
+    <Box component="li" sx={{ display: 'grid', alignItems: 'center', rowGap: '8px', borderTop: 1, borderColor: T.border, ...(roomy ? ROOMY_SX : COMPACT_SX) }}>
+      <Box sx={{ gridArea: 'photo', alignSelf: 'start', bgcolor: T.brandTint, borderRadius: `${T.radius.control}px`, overflow: 'hidden' }}>
+        <StoreImage src={line.image_url} alt={name} {...photo} />
+      </Box>
+      <Box sx={{ gridArea: 'words', minWidth: 0 }}>
+        {line.slug ? (
+          <Link component={RouterLink} to={paths.product(line.slug)} sx={{ fontWeight: 600, fontSize: roomy ? '1.125rem' : '1rem', lineHeight: 1.3 }}>
+            {name}
+          </Link>
+        ) : (
+          <Typography sx={{ fontWeight: 600 }}>{name}</Typography>
+        )}
+        {line.variant_label ? <Typography sx={{ color: T.subtle }}>{line.variant_label}</Typography> : null}
+        {line.quantity > 1 ? <Typography sx={{ color: T.subtle, fontSize: '0.9375rem' }}>{t('ecommStore.cart.unitPrice', { vars: { price: money(line.unit_price) } })}</Typography> : null}
+        <Link component="button" type="button" onClick={remove} aria-label={t('ecommStore.cart.remove', { vars: { name } })} sx={{ display: 'block', color: T.subtle, fontSize: '0.9375rem', minHeight: 32, textDecoration: 'underline' }}>
+          {t('ecommStore.cart.removeShort')}
+        </Link>
+      </Box>
+      <Box sx={{ gridArea: 'qty' }}>
+        {canStep ? <CartQuantityControl quantity={line.quantity} max={line.max_qty} labels={labels} onChange={change} busy={busy} testIdPrefix="cart-line" sx={{ ...QUANTITY_SX, ...(roomy ? ROOMY_QUANTITY_SX : {}) }} /> : null}
+      </Box>
+      <Typography sx={{ gridArea: 'total', textAlign: 'right', fontWeight: 600, fontSize: '1.25rem' }}>{money(line.line_total)}</Typography>
       {line.issue ? (
-        <Alert severity="warning" variant="outlined">
+        <Alert severity="warning" sx={{ gridArea: 'issue' }}>
           {t(ISSUE_KEYS[line.issue], { vars: { qty: line.quantity, requested: line.requested_qty } })}
         </Alert>
       ) : null}
-    </Stack>
+    </Box>
   );
 }

@@ -7,10 +7,8 @@ import { STORE_TOKENS as T } from '../theme/tokens';
 
 interface PetTypeChipsProps {
   pets: Pick<StorePetType, 'id' | 'name' | 'slug' | 'image_url' | 'icon_url'>[];
-  /** The chip drawn dark (the pet being browsed or filtered). */
+  /** The chip drawn dark (the pet being browsed). */
   selectedSlug?: string;
-  /** Filter mode: a toggle rather than a link. */
-  onSelect?: (slug: string) => void;
   label: string;
 }
 
@@ -23,12 +21,12 @@ const chipSx = (selected: boolean) => ({
   bgcolor: selected ? T.navBar : T.surface,
   color: selected ? T.onBrand : T.ink,
   border: 1,
-  borderColor: selected ? T.navBar : T.border,
+  borderColor: selected ? T.navBar : T.inputBorder,
   flexShrink: 0,
 });
 
 /** Pet types as pill chips (a round photo and the name); the chosen one goes dark. */
-export function PetTypeChips({ pets, selectedSlug, onSelect, label }: Readonly<PetTypeChipsProps>) {
+export function PetTypeChips({ pets, selectedSlug, label }: Readonly<PetTypeChipsProps>) {
   return (
     <Stack component="ul" direction="row" spacing={1} aria-label={label} sx={{ listStyle: 'none', p: 0, m: 0, overflowX: 'auto', pb: 0.5 }}>
       {pets.map((pet) => {
@@ -41,15 +39,9 @@ export function PetTypeChips({ pets, selectedSlug, onSelect, label }: Readonly<P
         );
         return (
           <Stack component="li" key={pet.id}>
-            {onSelect ? (
-              <ButtonBase aria-pressed={selected} onClick={() => onSelect(pet.slug)} sx={chipSx(selected)}>
-                {body}
-              </ButtonBase>
-            ) : (
-              <ButtonBase component={RouterLink} to={paths.petType(pet.slug)} aria-current={selected ? 'page' : undefined} sx={chipSx(selected)}>
-                {body}
-              </ButtonBase>
-            )}
+            <ButtonBase component={RouterLink} to={paths.petType(pet.slug)} aria-current={selected ? 'page' : undefined} sx={chipSx(selected)}>
+              {body}
+            </ButtonBase>
           </Stack>
         );
       })}

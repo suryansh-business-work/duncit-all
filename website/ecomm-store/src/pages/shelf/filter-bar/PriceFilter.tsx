@@ -21,7 +21,6 @@ export function PriceFilter({ floor, ceiling, max, onCommit }: Readonly<PriceFil
   const high = Math.max(Math.ceil(ceiling), low + 1);
   const [value, setValue] = useState<number>(max ?? high);
   useEffect(() => setValue(max ?? high), [max, high]);
-  if (ceiling <= 0) return null;
   return (
     <Stack spacing={1}>
       <Typography id={headingId} variant="subtitle1" sx={{ fontWeight: 800 }}>

@@ -1,90 +1,42 @@
-import { Box, Stack, Typography } from '@mui/material';
-import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
+import { Link as RouterLink } from 'react-router';
+import { Box, ButtonBase, Stack, Typography } from '@mui/material';
 
 import { SmartLink } from '../../../../components/SmartLink';
 import { StoreImage } from '../../../../components/StoreImage';
-import { STORE_TOKENS as T, tintAt } from '../../../../theme/tokens';
+import { STORE_TOKENS as T } from '../../../../theme/tokens';
+import type { PetTileData } from './petTiles';
 
-/** What a "Shop by pet" tile shows, from an operator's tile or a pet type. */
-export interface PetTileData {
-  id: string;
-  eyebrow: string;
-  title: string;
-  subtitle: string;
-  image: string;
-  link: string;
-}
-
-/**
- * One tinted tile, the whole card a single link: words top-left, the picture
- * on the right, and a round arrow bottom-right (decoration; the card is the
- * control).
- */
-export function PetTile({ tile, position }: Readonly<{ tile: PetTileData; position: number }>) {
+/** One pet: a wide photo, its name under it, and its aisles as chips. */
+export function PetTile({ tile }: Readonly<{ tile: PetTileData }>) {
   return (
-    <SmartLink
-      to={tile.link}
-      underline="none"
-      color="inherit"
-      sx={{
-        position: 'relative',
-        display: 'grid',
-        gridTemplateColumns: 'minmax(0, 1.1fr) minmax(0, 1fr)',
-        alignItems: 'center',
-        gap: 1,
-        height: '100%',
-        minHeight: 190,
-        bgcolor: tintAt(position),
-        borderRadius: `${T.radius.card}px`,
-        p: 2.5,
-        color: T.ink,
-        transition: 'transform 200ms ease, box-shadow 200ms ease',
-        '&:hover': { boxShadow: T.shadow, transform: 'translateY(-2px)' },
-      }}
-    >
-      <Stack spacing={0.5} sx={{ alignSelf: 'flex-start', minWidth: 0 }}>
-        {tile.eyebrow ? (
-          <Typography variant="overline" component="p" sx={{ color: T.ctaInk, lineHeight: 1.4 }}>
-            {tile.eyebrow}
+    <Box component="article">
+      <SmartLink to={tile.link} tabIndex={-1} aria-hidden underline="none" sx={{ display: 'block', borderRadius: { xs: `${T.radius.panel}px`, md: `${T.radius.card}px` }, overflow: 'hidden', bgcolor: T.brandTint }}>
+        <StoreImage src={tile.image} alt="" width={628} height={420} sx={{ height: { xs: 250, md: 420 }, aspectRatio: 'auto' }} />
+      </SmartLink>
+      <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', gap: '16px', pt: '18px' }}>
+        <Box sx={{ minWidth: 0 }}>
+          <Typography variant="h3" sx={{ fontSize: { xs: '1.75rem', md: '2.125rem' }, lineHeight: 1.04 }}>
+            <SmartLink to={tile.link} underline="hover">
+              {tile.title}
+            </SmartLink>
           </Typography>
-        ) : null}
-        <Typography variant="h3" component="h3" sx={{ fontWeight: 800 }}>
-          {tile.title}
-        </Typography>
-        {tile.subtitle ? (
-          <Typography variant="body2" color="text.secondary">
-            {tile.subtitle}
-          </Typography>
+          {tile.subtitle ? <Typography color="text.secondary">{tile.subtitle}</Typography> : null}
+        </Box>
+        {tile.aisles.length > 0 ? (
+          <Stack component="nav" direction="row" aria-label={tile.title} sx={{ gap: '8px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+            {tile.aisles.map((aisle) => (
+              <ButtonBase
+                key={aisle.id}
+                component={RouterLink}
+                to={aisle.link}
+                sx={{ height: 44, px: { xs: '16px', md: '20px' }, borderRadius: T.radius.pill, bgcolor: T.brandTint, color: T.ink, fontWeight: 600, fontSize: '1rem' }}
+              >
+                {aisle.label}
+              </ButtonBase>
+            ))}
+          </Stack>
         ) : null}
       </Stack>
-      {/* The picture fills its half of the tile whatever its shape: a wide banner or a square cut-out. */}
-      <Box sx={{ alignSelf: 'stretch', minWidth: 0, minHeight: 140, borderRadius: `${T.radius.panel}px`, overflow: 'hidden' }}>
-        <StoreImage
-          src={tile.image}
-          alt=""
-          width={320}
-          height={320}
-          sx={{ height: '100%', aspectRatio: 'auto', objectFit: 'cover' }}
-        />
-      </Box>
-      <Box
-        aria-hidden
-        sx={{
-          position: 'absolute',
-          right: 16,
-          bottom: 16,
-          boxShadow: T.shadow,
-          width: 44,
-          height: 44,
-          borderRadius: '50%',
-          bgcolor: T.navBar,
-          color: T.onBrand,
-          display: 'grid',
-          placeItems: 'center',
-        }}
-      >
-        <ArrowForwardRoundedIcon />
-      </Box>
-    </SmartLink>
+    </Box>
   );
 }

@@ -171,6 +171,25 @@ describe('uploadToImagekit', () => {
     });
   });
 
+  it('tells a spent upload limit apart and names the ways that still work', async () => {
+    fetchMock.mockResolvedValue({ ok: false, statusText: 'Forbidden', json: async () => ({ message: 'Upload Limit Exceeded' }) });
+
+    await expect(uploadToImagekit({ fileBytes: Buffer.from('x'), fileName: 'x.jpg' })).rejects.toMatchObject({
+      message:
+        'ImageKit upload failed: Upload Limit Exceeded. The ImageKit account has no uploads left: store the file on the VPS instead, or use an address it already has.',
+      extensions: { code: 'UPSTREAM_ERROR', reason: 'IMAGEKIT_UPLOAD_LIMIT' },
+    });
+  });
+
+  it('names no reason code for any other refusal', async () => {
+    fetchMock.mockResolvedValue({ ok: false, statusText: 'Bad Request', json: async () => ({ message: 'Invalid file' }) });
+
+    const refusal = await uploadToImagekit({ fileBytes: Buffer.from('x'), fileName: 'x.jpg' }).catch((error: unknown) => error);
+
+    expect(refusal).toMatchObject({ extensions: { code: 'UPSTREAM_ERROR' } });
+    expect((refusal as { extensions: Record<string, unknown> }).extensions.reason).toBeUndefined();
+  });
+
   it('falls back to the HTTP status text when the refusal is not JSON', async () => {
     fetchMock.mockResolvedValue({
       ok: false,

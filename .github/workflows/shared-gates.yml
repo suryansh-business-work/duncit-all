@@ -138,6 +138,11 @@ jobs:
       - name: Infra retry rules
         run: node --test scripts/lib/infra-retry.test.mjs
 
+      # The Reel Studio render runner: its retries, and one whole run against a
+      # stand-in server and renderer.
+      - name: Reel render runner
+        run: node --test scripts/reel-render/net.test.mjs scripts/reel-render/render.test.mjs
+
       # One SigNoz dashboard per app and per portal, generated from the APPS and
       # PORTALS lists in @duncit/logs. A portal added there without regenerating
       # would log into SigNoz with no dashboard of its own.

@@ -2,7 +2,7 @@ import { buildOrganizationJsonLd, buildWebSiteJsonLd } from '@duncit/brand/seo';
 import type { SiteMetaInput } from '@duncit/brand/site-meta';
 import { ECOMM_STORE_BUNDLE, flattenCatalogue, interpolate } from '@duncit/i18n';
 
-import { isStorePath } from '../src/app/route-paths';
+import { isOpenWhileClosed, isStorePath } from '../src/app/route-paths';
 import { firstFilled } from '../src/lib/text';
 
 import { askApi } from './api';
@@ -48,6 +48,7 @@ const FIXED_TITLES: Record<string, string> = {
   '/search': 'ecommStore.shelf.shopTitle',
   '/contact': 'ecommStore.contact.title',
   '/legal': 'ecommStore.legal.title',
+  '/how-we-order-products': 'ecommStore.ranking.title',
   '/grievance': 'ecommStore.complaint.title',
   '/track': 'ecommStore.track.title',
   '/cart': 'ecommStore.cart.title',
@@ -241,7 +242,7 @@ function closedHead(s: SeoSettings, path: string): PageHead {
 export async function headFor(path: string): Promise<PageHead | null> {
   const s = await seoSettings();
   if (!s) return null;
-  if (!s.store_enabled) return closedHead(s, path);
+  if (!s.store_enabled && !isOpenWhileClosed(path)) return closedHead(s, path);
   if (path === '/') return homeHead(s);
   const fixedKey = lookup(FIXED_TITLES, withoutTrailingSlash(path));
   if (fixedKey) return baseHead(s, path, copy(fixedKey));

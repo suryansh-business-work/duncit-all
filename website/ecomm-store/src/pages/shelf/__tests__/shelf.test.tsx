@@ -181,16 +181,46 @@ describe('a product card', () => {
     expect(within(bed).getByText('Few left')).toBeTruthy();
     expect(within(bed).getByTestId('product-card-offer').textContent).toBe('Buy 2, save 10%');
     expect(within(bed).getByRole('img', { name: /4\.8/ }).textContent).toContain('(1.2K)');
-    expect(within(bed).getByText('33% off')).toBeTruthy();
+    expect(within(bed).getByText('MRP ₹749')).toBeTruthy();
+    expect(within(bed).getByText('33% off ₹749, the lowest price in the 30 days before')).toBeTruthy();
     expect(bed.querySelector('img[src="https://img.test/hover.jpg"]')).toBeTruthy();
   });
 
   it('shows one plain price when nothing is off', async () => {
-    await show({ mrp: 0, discount_pct: 0, badge: 'New' });
+    await show({ mrp: 0, discount_pct: 0, lowest_price_30d: null });
     const bed = await theCard();
-    expect(within(bed).getByText('New')).toBeTruthy();
-    expect(bed.querySelector('s')).toBeNull();
+    expect(bed.textContent).not.toContain('MRP');
     expect(bed.textContent).not.toContain('off');
+  });
+
+  it('claims no percentage from the MRP alone, and none without the price it is counted from', async () => {
+    const { unmount } = await show({ discount_pct: 0, lowest_price_30d: null });
+    expect((await theCard()).textContent).toContain('MRP ₹749');
+    expect((await theCard()).textContent).not.toContain('off');
+    unmount();
+    await show({ discount_pct: 20, lowest_price_30d: null });
+    expect((await theCard()).textContent).not.toContain('off');
+  });
+
+  it('tags a best seller the server worked out, ahead of few left', async () => {
+    await show({ is_bestseller: true, low_stock: true });
+    const bed = await theCard();
+    expect(within(bed).getByText('Bestseller')).toBeTruthy();
+    expect(within(bed).queryByText('Few left')).toBeNull();
+  });
+
+  it('explains its order one tap away, what counts most first', async () => {
+    const { user, at } = await show({});
+    await theCard();
+    await user.click(within(screen.getByRole('group', { name: 'Filter' })).getByRole('link', { name: 'How we order products' }));
+    expect(at()).toBe('/how-we-order-products');
+    expect(await screen.findByRole('heading', { level: 1, name: 'How we order products' })).toBeTruthy();
+    const factors = within(within(screen.getByRole('main')).getByRole('list')).getAllByRole('listitem').map((li) => li.textContent);
+    expect(factors).toHaveLength(5);
+    expect(factors[0]).toContain('in stock');
+    expect(factors[1]).toContain('featured');
+    expect(factors[4]).toContain('newest');
+    expect(screen.getByRole('heading', { name: 'The “Bestseller” tag' })).toBeTruthy();
   });
 
   it('shows where the prices of a product with sizes start', async () => {

@@ -9,9 +9,22 @@ import { parseApiError } from '@duncit/utils';
 
 import { DELIVERY_CHECK, type StoreDeliveryCheck } from '../../../graphql/product';
 import { logFailure } from '../../../lib/log';
+import { useMoney } from '../../../lib/money';
 import { usePincode } from '../../../lib/usePincode';
 import { useStoreT } from '../../../i18n';
 import { makeDeliveryCheckSchema, type DeliveryCheckValues } from './delivery-check.types';
+
+/** What delivering one unit here costs, when the courier said. */
+function DeliveryCharge({ charge }: Readonly<{ charge: number | null }>) {
+  const { t } = useStoreT();
+  const money = useMoney();
+  if (charge === null) return null;
+  return (
+    <Typography variant="body2">
+      {charge > 0 ? t('ecommStore.delivery.charge', { vars: { fee: money(charge) } }) : t('ecommStore.delivery.chargeFree')}
+    </Typography>
+  );
+}
 
 function Verdict({ result }: Readonly<{ result: StoreDeliveryCheck }>) {
   const { t } = useStoreT();
@@ -23,6 +36,7 @@ function Verdict({ result }: Readonly<{ result: StoreDeliveryCheck }>) {
         <Typography variant="body2" sx={{ fontWeight: 700 }}>
           {result.etd ? t('ecommStore.delivery.etd', { vars: { etd: result.etd } }) : t('ecommStore.delivery.serviceable')}
         </Typography>
+        <DeliveryCharge charge={result.delivery_charge} />
         <Typography variant="body2">{result.cod_available ? t('ecommStore.delivery.codYes') : t('ecommStore.delivery.codNo')}</Typography>
       </Stack>
     </Alert>

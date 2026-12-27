@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { getStoreSettings, StoreSettingsModel } from '@modules/commerce/store/storeSettings.model';
 import { StorePageModel } from '@modules/commerce/store/storePage.model';
+import { StorePolicyVersionModel } from '@modules/commerce/store/storePolicyVersion.model';
 import { logs } from '@observability/log';
 import { applyStoreWording } from '../../storePolicyWording';
 
@@ -30,6 +31,9 @@ describe('applyStoreWording', () => {
       expect(text).not.toMatch(/duncit\.com\/(grievance|legal)/);
     }
     expect(terms).toContain('Consumer Protection Act, 2019');
+    // The words earlier buyers ordered under can still be produced.
+    expect((await StorePolicyVersionModel.findOne({ slug: 'terms' }))?.content).toBe(wording.terms_html);
+    expect((await StorePolicyVersionModel.findOne({ slug: 'returns' }))?.content).toBe(wording.returns_policy_html);
 
     expect(await StorePageModel.findOne({ slug: 'privacy-policy' })).toMatchObject({ show_in_footer: true, is_active: true });
     expect(await applyStoreWording()).toEqual({ reworded: [], page_added: false });

@@ -39,7 +39,7 @@ function FacetFields({ control }: Readonly<{ control: ProductControl }>) {
   );
 }
 
-/** How the product sits on the shelf — its store title, URL key, badge and rank — and where it is filed. */
+/** How the product sits on the shelf — its store title, URL key and rank — and where it is filed. */
 export default function ShelfSection({ control }: Readonly<{ control: ProductControl }>) {
   const { t } = useTranslation();
   const taxonomy = useTaxonomyOptions();
@@ -48,7 +48,7 @@ export default function ShelfSection({ control }: Readonly<{ control: ProductCon
       <Stack spacing={1} data-testid="product-section-shelf">
         <RhfTextField control={control} name="title" label={t('ecommPortal.listing.title')} hint={t('ecommPortal.listing.titleHint')} data-testid="product-title" />
         <RhfTextField control={control} name="slug" label={t('ecommPortal.form.slug')} hint={t('ecommPortal.form.slugHint')} data-testid="product-slug" />
-        <RhfTextField control={control} name="badge" label={t('ecommPortal.listing.badge')} hint={t('ecommPortal.listing.badgeHint')} data-testid="product-badge" />
+
         <RhfNumberField
           control={control}
           name="sort_rank"

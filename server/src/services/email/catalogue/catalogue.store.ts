@@ -176,6 +176,42 @@ export const STORE_EMAILS: readonly EmailDef[] = [
   }),
 
   defineEmail({
+    slug: 'store-autoship-upcoming',
+    name: 'Pet Store — Autoship Coming Up',
+    description:
+      'A buyer whose Autoship places its next Cash on Delivery order by itself in a few days: when, what it will cost, and how to skip or cancel it.',
+    audience: 'USER',
+    category: 'transactional',
+    fires: 'Three days before a COD_AUTO Autoship subscription places its next order, once per order',
+    subject: 'Your next {{product_name}} order is on its way soon',
+    footerNote: FOOTER.account,
+    vars: [
+      v('name', 'The buyer’s first name.', 'Aarav'),
+      v('product_name', 'What the subscription is for.', 'Grain-free Puppy Food 3 kg'),
+      v('order_on', 'The day the order is placed.', '24 Sep 2026'),
+      v('qty', 'How many each delivery.', '2'),
+      v('frequency', 'Every how many weeks.', '4'),
+      v('total', 'What it would cost today, delivery and fees included.', '₹1702'),
+      v('autoship_url', 'The store’s Autoship page, where it can be skipped or cancelled.', 'https://ecomm.duncit.com/autoship'),
+    ],
+    body: {
+      copyKey: 'email.storeAutoshipUpcoming',
+      nameVar: 'name',
+      tone: CALM,
+      calloutLabelKey: LABEL.product,
+      calloutVar: 'product_name',
+      rows: [
+        { labelKey: FIELD.nextOrderOn, valueVar: 'order_on' },
+        { labelKey: FIELD.eachDelivery, valueVar: 'qty' },
+        { labelKey: FIELD.autoshipEvery, valueVar: 'frequency' },
+        { labelKey: FIELD.totalToday, valueVar: 'total' },
+      ],
+      ctaKey: CTA.manageAutoship,
+      ctaVar: 'autoship_url',
+    },
+  }),
+
+  defineEmail({
     slug: 'store-cart-reminder',
     name: 'Pet Store — Cart Reminder',
     description: 'A shopper who left items in their pet-store cart, sent once when the ecomm team follows it up.',

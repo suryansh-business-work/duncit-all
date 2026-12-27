@@ -13,6 +13,9 @@ export const STORE_SUBSCRIPTION_STATUSES: StoreSubscriptionStatus[] = ['ACTIVE',
 export type StoreSubscriptionMode = 'COD_AUTO' | 'REMIND';
 export const STORE_SUBSCRIPTION_MODES: StoreSubscriptionMode[] = ['COD_AUTO', 'REMIND'];
 
+/** How long before an automatic order its buyer is emailed, so there is time to skip or cancel it. */
+export const AUTOSHIP_REMINDER_DAYS = 3;
+
 export interface IStoreSubscriptionEvent {
   action: string;
   note: string;

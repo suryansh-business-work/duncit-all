@@ -168,7 +168,7 @@ describe('storeCheckoutService.quote', () => {
       has_issues: false,
     });
     expect(q.lines).toEqual([
-      expect.objectContaining({ product_id: String(product._id), quantity: 2, unit_price: 849, mrp: 999, discount_pct: 15, line_total: 1698 }),
+      expect.objectContaining({ product_id: String(product._id), quantity: 2, unit_price: 849, mrp: 999, discount_pct: 0, lowest_price_30d: null, line_total: 1698 }),
     ]);
   });
 

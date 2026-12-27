@@ -14,6 +14,9 @@ import {
   parcelOf as packedParcelOf,
   validatePackagingInput,
 } from '@modules/venues/inventory/inventory.packaging';
+import { factNames, factsMissing } from './store.facts';
+import { EMPTY_PRODUCT_FACTS, type IStoreProductFacts } from './store.listing.model';
+import { nextPriceTrail, type StorePricedUnit } from './store.priceHistory';
 import { listingOf, totalAvailable } from './store.product';
 import { badInput, checkedLink, cleanList, iso, nonNegative, notFound, secretKey, slugify, toObjectId, toObjectIds } from './store.shared';
 
@@ -68,6 +71,8 @@ const productRow = (p: Doc) => {
     // What stops it shipping with ShipRocket, and what one unit is billed at.
     packaging_missing: packagingMissing(p as never),
     chargeable_weight_kg: packedParcelOf(p).chargeable_weight_kg,
+    // What its page still has to state by law; a live product keeps selling and shows as incomplete.
+    facts_missing: factsMissing(p),
     variant_count: p.variants.length,
     status: p.status,
     has_warehouse: !!p.pickup_location_id,
@@ -92,6 +97,7 @@ const variantOut = (v: IStoreProductVariant) => ({
   sku: v.sku,
   price: v.unit_cost,
   mrp: v.mrp,
+  sale_price: v.sale_price ?? 0,
   stock: v.inventory_count,
   images: v.images,
   weight_kg: v.weight_kg,
@@ -139,6 +145,10 @@ const productDetail = (p: Doc) => {
     max_per_order: s.max_per_order,
     offer_text: s.offer_text,
     faqs: s.faqs.map((f) => ({ question: f.question, answer: f.answer })),
+    sale_price: p.sale_price ?? 0,
+    sale_starts_at: iso(p.sale_starts_at),
+    sale_ends_at: iso(p.sale_ends_at),
+    facts: s.facts,
   };
 };
 
@@ -218,9 +228,11 @@ const parcelOf = (input: Doc) => ({
 
 /** The variants as typed, keeping each existing variant's id so carts that hold it stay valid. */
 function variantsOf(input: Doc[], current: readonly IStoreProductVariant[]) {
-  const known = new Set(current.map((v) => v._id.toHexString()));
+  const known = new Map(current.map((v) => [v._id.toHexString(), v]));
   return input.slice(0, 60).map((v) => ({
     _id: known.has(String(v.id)) ? new Types.ObjectId(String(v.id)) : new Types.ObjectId(),
+    // Not sent (an older portal page) keeps what the variant had.
+    sale_price: nonNegative(v.sale_price ?? known.get(String(v.id))?.sale_price),
     option_label: String(v.option_label ?? '').trim(),
     sku: String(v.sku ?? '').trim().toUpperCase(),
     unit_cost: nonNegative(v.price),
@@ -271,6 +283,68 @@ const packagingOf = (input: Doc) => ({
   shelf_life_days: input.shelf_life_days ?? null,
 });
 
+/** A date as typed; blank or unreadable is none. */
+const dateOf = (value: unknown): Date | null => {
+  const date = value ? new Date(String(value)) : null;
+  return date && !Number.isNaN(date.getTime()) ? date : null;
+};
+
+/** The sale window as sent; an older portal page sends none and keeps the product's own. */
+function applySaleWindow(doc: IStoreProduct, input: Doc) {
+  if (input.sale_starts_at !== undefined) doc.sale_starts_at = dateOf(input.sale_starts_at);
+  if (input.sale_ends_at !== undefined) doc.sale_ends_at = dateOf(input.sale_ends_at);
+}
+
+/** A sale price must be a real reduction, and must say when it ends — the server drops it that moment. */
+function assertSale(doc: IStoreProduct) {
+  const units: { unit_cost: number; sale_price: number; option_label?: string }[] = doc.variants.length ? [...doc.variants] : [doc];
+  const onSale = units.filter((u) => u.sale_price > 0);
+  if (onSale.length === 0) return;
+  const tooHigh = onSale.find((u) => u.sale_price >= u.unit_cost);
+  if (tooHigh) badInput(`${tooHigh.option_label || 'The product'}: the sale price must be below the selling price`);
+  if (!doc.sale_ends_at) badInput('Say when the sale ends');
+  if (doc.sale_starts_at && doc.sale_starts_at >= doc.sale_ends_at) badInput('The sale must end after it starts');
+}
+
+/** The prices a product had before a save, so what changed can be written into its history. */
+function pricesBefore(doc: IStoreProduct) {
+  const unit = (u: StorePricedUnit): StorePricedUnit => ({ unit_cost: u.unit_cost, sale_price: u.sale_price, price_trail: u.price_trail });
+  return {
+    live: doc.status === 'PUBLISHED' && !doc.isNew,
+    hadVariants: doc.variants.length > 0,
+    product: unit(doc),
+    variants: new Map(doc.variants.map((v) => [v._id.toHexString(), unit(v)])),
+  };
+}
+
+/** Write each unit's price into its history. A product with variants is priced by them alone. */
+function applyPriceTrails(doc: IStoreProduct, before: ReturnType<typeof pricesBefore>, live: boolean) {
+  const now = new Date();
+  const window = { starts_at: doc.sale_starts_at ?? null, ends_at: doc.sale_ends_at ?? null };
+  const single = doc.variants.length === 0;
+  doc.price_trail = nextPriceTrail({
+    before: before.product,
+    wasSelling: before.live && !before.hadVariants,
+    selling: live && single,
+    unit_cost: doc.unit_cost,
+    sale_price: doc.sale_price,
+    window,
+    now,
+  });
+  for (const v of doc.variants) {
+    const old = before.variants.get(v._id.toHexString()) ?? null;
+    v.price_trail = nextPriceTrail({
+      before: old,
+      wasSelling: before.live && old !== null,
+      selling: live,
+      unit_cost: v.unit_cost,
+      sale_price: v.sale_price,
+      window,
+      now,
+    });
+  }
+}
+
 async function applyProduct(doc: IStoreProduct, input: Doc) {
   checkPackagingInput(input);
   const variants = variantsOf(input.variants ?? [], doc.variants);
@@ -291,6 +365,19 @@ async function applyProduct(doc: IStoreProduct, input: Doc) {
   doc.inventory_count = variants.length
     ? variants.reduce((sum, v) => sum + v.inventory_count, 0)
     : Math.floor(nonNegative(input.stock));
+  if (input.sale_price !== undefined) doc.sale_price = nonNegative(input.sale_price);
+  if (variants.length) doc.sale_price = 0;
+  applySaleWindow(doc, input);
+  assertSale(doc);
+}
+
+/** The product facts as typed; not sent (an older portal page) keeps what is there. */
+function factsOf(input: Doc | null | undefined, current: IStoreProductFacts): IStoreProductFacts {
+  if (!input) return current;
+  const keys = Object.keys(EMPTY_PRODUCT_FACTS) as (keyof IStoreProductFacts)[];
+  const facts = { ...EMPTY_PRODUCT_FACTS };
+  for (const key of keys) facts[key] = String(input[key] ?? '').trim();
+  return facts;
 }
 
 async function listingFields(doc: IStoreProduct, input: Doc, publishing: boolean) {
@@ -318,7 +405,7 @@ async function listingFields(doc: IStoreProduct, input: Doc, publishing: boolean
     ingredients: String(input.ingredients ?? ''),
     feeding_guide: String(input.feeding_guide ?? ''),
     care_instructions: String(input.care_instructions ?? ''),
-    badge: String(input.badge ?? '').trim().slice(0, 40),
+
     featured: !!input.featured,
     sort_rank: Math.floor(Number(input.sort_rank) || 0),
     seo_title: String(input.seo_title ?? '').trim(),
@@ -331,6 +418,7 @@ async function listingFields(doc: IStoreProduct, input: Doc, publishing: boolean
     max_per_order: Math.floor(nonNegative(input.max_per_order)),
     offer_text: String(input.offer_text ?? '').trim().slice(0, 80),
     faqs: faqsOf(input.faqs),
+    facts: factsOf(input.facts, current.facts),
     listed_at: current.listed_at ?? (publishing ? new Date() : null),
   };
 }
@@ -369,8 +457,18 @@ export function publishGaps(
   return gaps;
 }
 
-function assertPublishable(p: IStoreProduct) {
-  const gaps = publishGaps(p);
+/**
+ * The gaps that hold THIS product back from the store. The product facts only
+ * stop one that is not live yet: a product already on the store stays there,
+ * and stays editable, while its facts are being collected.
+ */
+function gapsToPublish(p: IStoreProduct, alreadyLive: boolean) {
+  const facts = alreadyLive ? [] : factNames(factsMissing(p));
+  return [...publishGaps(p), ...facts];
+}
+
+function assertPublishable(p: IStoreProduct, alreadyLive: boolean) {
+  const gaps = gapsToPublish(p, alreadyLive);
   if (gaps.length) badInput(`Before publishing, add ${gaps.join(', ')}`);
 }
 
@@ -394,11 +492,13 @@ export const storeAdminProductsService = {
     const doc = id ? await StoreProductModel.findById(toObjectId(id)) : new StoreProductModel({ created_by: toObjectId(userId) });
     if (!doc) notFound('Product not found');
     if (!String(input.product_name ?? '').trim()) badInput('Give the product a name');
+    const before = pricesBefore(doc);
     await applyProduct(doc, input);
     doc.store = (await listingFields(doc, input, status === 'PUBLISHED')) as any;
     doc.status = status;
     doc.updated_by = toObjectId(userId);
-    if (status === 'PUBLISHED') assertPublishable(doc);
+    if (status === 'PUBLISHED') assertPublishable(doc, before.live);
+    applyPriceTrails(doc, before, status === 'PUBLISHED');
     await doc.save();
     return productDetail(doc.toObject());
   },
@@ -409,12 +509,14 @@ export const storeAdminProductsService = {
     const docs = await StoreProductModel.find({ _id: { $in: toObjectIds(ids) } });
     let changed = 0;
     for (const doc of docs) {
-      if (status === 'PUBLISHED' && publishGaps(doc).length > 0) continue;
+      const before = pricesBefore(doc);
+      if (status === 'PUBLISHED' && gapsToPublish(doc, before.live).length > 0) continue;
       if (status === 'PUBLISHED') {
         const current = listingOf(doc);
         doc.store = { ...current, slug: await freeSlug(current.slug || doc.product_name, doc._id), listed_at: current.listed_at ?? new Date() } as any;
       }
       doc.status = status;
+      applyPriceTrails(doc, before, status === 'PUBLISHED');
       await doc.save();
       changed += 1;
     }

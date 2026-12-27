@@ -13,7 +13,6 @@ import { StoreProductModel } from './storeProduct.model';
 import { listedFilter } from './store.catalog.service';
 import {
   availableFor,
-  discountPct,
   findVariant,
   listingOf,
   maxPerOrder,
@@ -57,6 +56,9 @@ export interface StoreLine {
   requested_qty: number;
   unit_cost: number;
   mrp: number;
+  /** The lowest price of the 30 days before this one, when recorded; `discount_pct` counts from it. */
+  lowest_price_30d: number | null;
+  discount_pct: number;
   gross: number;
   available: number;
   max_qty: number;
@@ -94,6 +96,8 @@ function blankLine(input: StoreLineInput, issue: StoreLineIssue): StoreLine {
     requested_qty: input.qty,
     unit_cost: 0,
     mrp: 0,
+    lowest_price_30d: null,
+    discount_pct: 0,
     gross: 0,
     available: 0,
     max_qty: 0,
@@ -115,7 +119,7 @@ function buildLine(input: StoreLineInput, p: any, settings: IStoreSettings): Sto
   const variant = findVariant(p, variantId);
   if (hasVariants && !variant) return { ...blankLine(input, 'VARIANT_GONE'), name: p.product_name };
   const listing = listingOf(p);
-  const { price, mrp } = unitPriceOf(p, variant);
+  const { price, mrp, lowest_price_30d, discount_pct } = unitPriceOf(p, variant);
   const available = availableFor(p, variant);
   const maxQty = Math.max(0, Math.min(maxPerOrder(p, settings.max_qty_per_line), available));
   const requested = Math.max(1, Math.floor(Number(input.qty) || 1));
@@ -138,6 +142,8 @@ function buildLine(input: StoreLineInput, p: any, settings: IStoreSettings): Sto
     requested_qty: requested,
     unit_cost: price,
     mrp,
+    lowest_price_30d,
+    discount_pct,
     gross: round2(price * quantity),
     available,
     max_qty: maxQty,
@@ -463,7 +469,8 @@ export const lineOut = (l: StoreLine) => ({
   requested_qty: l.requested_qty,
   unit_price: l.unit_cost,
   mrp: l.mrp,
-  discount_pct: discountPct(l.unit_cost, l.mrp),
+  lowest_price_30d: l.lowest_price_30d,
+  discount_pct: l.discount_pct,
   line_total: l.gross,
   available: l.available,
   max_qty: l.max_qty,

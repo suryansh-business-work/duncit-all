@@ -4,7 +4,7 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 
 import { NAVIGATION, PET, SETTINGS, aisle, card, cards, petPod, searchPage, section, sectionItem } from '../../../__tests__/support/fixtures';
 import { openStore, setUpStoreApp, signInAs, type Answers } from '../../../__tests__/support/store-app';
-import type { StoreHomeSection } from '../../../graphql/catalog';
+import type { StoreHomeSection, StoreSearchInput } from '../../../graphql/catalog';
 
 setUpStoreApp();
 
@@ -351,8 +351,28 @@ describe('the other bands', () => {
     );
     const sale = await region('Weekend sale');
     expect(await within(sale).findAllByRole('article')).toHaveLength(2);
+    expect(asked('EcommStoreSearch')[0]).toMatchObject({ input: { flash_sale: 'section-FLASH_SALE', collection: 'winter' } });
+    expect((asked('EcommStoreSearch')[0].input as Record<string, unknown>).min_discount_pct).toBeUndefined();
     await user.click(within(sale).getByRole('button', { name: /20%/ }));
     await waitFor(() => expect(asked('EcommStoreSearch').at(-1)).toMatchObject({ input: { min_discount_pct: 20, collection: 'winter' } }));
+    await user.click(within(sale).getByRole('button', { name: /20%/ }));
+    expect(within(sale).getByRole('button', { name: /20%/ }).getAttribute('aria-pressed')).toBe('true');
     expect(screen.queryByText('From a later release')).toBeNull();
+  });
+
+  it('hides a flash sale with nothing in it, or whose time is up, and keeps one whose step is empty', async () => {
+    const sale = (over = {}) => section('FLASH_SALE', { discount_tiers: [20], ...over });
+    const { asked, unmount } = await openHome([sale()], { EcommStoreSearch: { storeSearch: searchPage([]) } });
+    await waitFor(() => expect(asked('EcommStoreSearch')).toHaveLength(1));
+    expect(screen.queryByRole('region', { name: 'Flash Sale!' })).toBeNull();
+    unmount();
+    const ended = await openHome([sale({ ends_at: '2020-01-01T00:00:00.000Z' })], { EcommStoreSearch: { storeSearch: searchPage(cards(1)) } });
+    expect(ended.asked('EcommStoreSearch')).toHaveLength(0);
+    expect(screen.queryByRole('region', { name: 'Flash Sale!' })).toBeNull();
+    ended.unmount();
+    const stepped = await openHome([sale()], { EcommStoreSearch: ({ input }: { input: StoreSearchInput }) => ({ storeSearch: searchPage(input.min_discount_pct ? [] : cards(1)) }) });
+    await stepped.user.click(await screen.findByRole('button', { name: '20%' }));
+    await waitFor(() => expect(screen.queryByRole('article')).toBeNull());
+    expect(await region('Flash Sale!')).toBeTruthy();
   });
 });

@@ -427,6 +427,19 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     ARCHIVED
   }
 
+  "A fact a product page must state."
+  enum StoreProductFact {
+    seller
+    manufacturer
+    country_of_origin
+    "Only for goods made outside India."
+    importer
+    net_quantity
+    best_before
+    customer_care
+    return_shipping
+  }
+
   type StoreAdminProductRow {
     id: ID!
     product_name: String!
@@ -440,6 +453,8 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     available: Int!
     "Packaging values still missing before this product can ship with ShipRocket (empty = ready)."
     packaging_missing: [String!]!
+    "Facts its page must still state: a product not live yet cannot be published without them (empty = complete)."
+    facts_missing: [StoreProductFact!]!
     "What a courier bills for one unit: the higher of packed and volumetric weight."
     chargeable_weight_kg: Float!
     variant_count: Int!
@@ -473,6 +488,8 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     sku: String!
     price: Float!
     mrp: Float!
+    "Charged instead of price inside the product's sale window; 0 = none."
+    sale_price: Float!
     stock: Int!
     images: [String!]!
     weight_kg: Float!
@@ -554,6 +571,25 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     "A short offer line shown beside the price, e.g. Buy 2, get 1 free."
     offer_text: String!
     faqs: [StoreFaq!]!
+    "Charged instead of price inside the sale window; 0 = none."
+    sale_price: Float!
+    sale_starts_at: String
+    "The server stops charging and showing the sale price at this moment."
+    sale_ends_at: String
+    facts: StoreProductFacts!
+    "Facts its page must still state (empty = complete)."
+    facts_missing: [StoreProductFact!]!
+  }
+
+  input StoreProductFactsInput {
+    seller: String
+    manufacturer: String
+    importer: String
+    country_of_origin: String
+    net_quantity: String
+    best_before: String
+    customer_care: String
+    return_shipping: String
   }
 
   input StoreFacetValueInput {
@@ -573,6 +609,8 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     sku: String
     price: Float!
     mrp: Float
+    "Below price; needs the product's sale_ends_at."
+    sale_price: Float
     stock: Int!
     images: [String!]
     weight_kg: Float
@@ -619,6 +657,7 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     ingredients: String
     feeding_guide: String
     care_instructions: String
+    "Ignored: a best seller is worked out from units sold."
     badge: String
     featured: Boolean
     sort_rank: Int
@@ -633,6 +672,13 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     max_per_order: Int
     offer_text: String
     faqs: [StoreFaqInput!]
+    "Below price; needs sale_ends_at. With variants, set it on each variant instead."
+    sale_price: Float
+    sale_starts_at: String
+    "When the sale price stops, required with a sale price."
+    sale_ends_at: String
+    "Every fact but importer is required before a new product can be published; importer when it is made outside India."
+    facts: StoreProductFactsInput
   }
 
   "One of Duncit's own warehouses — where a store product ships from."

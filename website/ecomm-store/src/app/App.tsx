@@ -6,14 +6,13 @@ import { ConfirmProvider, NotifyProvider } from '@duncit/dialogs';
 import { RequestProgressBar } from '@duncit/ui';
 
 import { STORE_FALLBACK } from '../i18n';
-import { StoreClosedPage } from '../pages/closed/StoreClosedPage';
 import { endHydration, startsFromServer } from '../lib/hydration';
 import { fetchFullCopyAfterHydration } from './ssr-copy';
 import { CartProvider } from './providers/CartProvider';
 import { ColorModeProvider } from './providers/ColorModeProvider';
 import { OccasionThemeProvider } from './providers/OccasionThemeProvider';
 import { SessionProvider, useStoreSession } from './providers/SessionProvider';
-import { StoreSettingsProvider, useStoreSettings } from './providers/StoreSettingsProvider';
+import { StoreSettingsProvider } from './providers/StoreSettingsProvider';
 import { WishlistProvider } from './providers/WishlistProvider';
 
 /** The account's saved language wins over the browser's. */
@@ -23,17 +22,6 @@ function StoreLocale({ onKeyRead, children }: Readonly<{ onKeyRead?: (key: strin
     <LocaleProvider fallback={STORE_FALLBACK} userLocale={me?.locale ?? null} onKeyRead={onKeyRead}>
       {children}
     </LocaleProvider>
-  );
-}
-
-/** A switched-off store shows its "opening soon" page on every route. */
-function StoreGate({ children }: Readonly<{ children: ReactNode }>) {
-  const { store_enabled: open } = useStoreSettings();
-  if (!open) return <StoreClosedPage />;
-  return (
-    <CartProvider>
-      <WishlistProvider>{children}</WishlistProvider>
-    </CartProvider>
   );
 }
 
@@ -68,7 +56,9 @@ export function App({ client, children, onCopyKey }: Readonly<AppProps>) {
               <NotifyProvider>
                 <StoreSettingsProvider>
                   <OccasionThemeProvider>
-                    <StoreGate>{children}</StoreGate>
+                    <CartProvider>
+                      <WishlistProvider>{children}</WishlistProvider>
+                    </CartProvider>
                   </OccasionThemeProvider>
                 </StoreSettingsProvider>
               </NotifyProvider>

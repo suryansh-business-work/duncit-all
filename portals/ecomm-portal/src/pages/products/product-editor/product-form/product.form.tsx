@@ -5,6 +5,7 @@ import type { ProductStatus } from '../../../../lib/status';
 import type { StoreProduct } from '../../queries';
 import BasicsSection from './BasicsSection';
 import ContentSection from './ContentSection';
+import FactsSection from './FactsSection';
 import PhotosSection from './PhotosSection';
 import PricingSection from './PricingSection';
 import { RulesSection, SeoSection } from './SeoSection';
@@ -48,6 +49,7 @@ export default function ProductForm({ initial, onSave, renderActions }: Readonly
             <PricingSection control={control} setValue={setValue} />
             <VariantsSection control={control} setValue={setValue} />
             <ShippingSection control={control} setValue={setValue} />
+            <FactsSection control={control} product={initial} />
             <ContentSection control={control} />
             <SeoSection control={control} />
           </Stack>

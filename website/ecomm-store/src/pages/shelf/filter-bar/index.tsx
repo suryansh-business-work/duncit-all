@@ -1,9 +1,11 @@
-import { ButtonBase, Stack, Typography } from '@mui/material';
+import { Link as RouterLink } from 'react-router';
+import { ButtonBase, Link, Stack, Typography } from '@mui/material';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import { DuncitButton } from '@duncit/buttons';
 
 import type { StoreSearchPage } from '../../../graphql/catalog';
 import { useStoreT } from '../../../i18n';
+import { paths } from '../../../lib/paths';
 import { GUTTER } from '../../../theme/layout';
 import { STORE_TOKENS as T } from '../../../theme/tokens';
 import type { ShelfControls, ShelfScope } from '../useShelfFilters';
@@ -93,6 +95,9 @@ export function FilterBar({ page, controls, scope }: Readonly<FilterBarProps>) {
         {t('ecommStore.shelf.results', { count: page?.total ?? 0 })}
       </Typography>
       <SortSelect value={filters.sort ?? page?.sort ?? 'RELEVANCE'} onChange={controls.setSort} />
+      <Link component={RouterLink} to={paths.howWeOrder} sx={{ color: T.subtle, flexShrink: 0, fontSize: '0.9375rem' }}>
+        {t('ecommStore.ranking.link')}
+      </Link>
     </Stack>
   );
 }

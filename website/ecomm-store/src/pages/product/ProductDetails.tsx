@@ -8,6 +8,7 @@ import type { StoreProduct } from '../../graphql/product';
 import { useStoreT } from '../../i18n';
 import { SPLIT_SX } from '../../theme/layout';
 import { splitFacts } from './productFacts';
+import { StatedFacts } from './StatedFacts';
 
 const plainText = (text: string) => <Typography sx={{ whiteSpace: 'pre-line' }}>{text}</Typography>;
 
@@ -66,6 +67,7 @@ export function ProductDetails({ product }: Readonly<{ product: StoreProduct }>)
             </Box>
           </DisclosureRow>
         ) : null}
+        <StatedFacts product={product} />
       </Box>
     </Box>
   );

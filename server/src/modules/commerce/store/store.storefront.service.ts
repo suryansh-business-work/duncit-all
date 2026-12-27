@@ -8,11 +8,13 @@ import { StoreCollectionModel, StoreHomeSectionModel, pageFilter } from './store
 import { activeOccasionAt, getStoreSettings, type IStoreSettings } from './storeSettings.model';
 import { isPincodeServed, restrictsPincodes } from './storeServiceablePincode.model';
 import { StorePageModel } from './storePage.model';
+import { AUTOSHIP_REMINDER_DAYS } from './storeSubscription.model';
+import { checkoutPolicies } from './store.policyVersions';
 import { StoreProductModel } from './storeProduct.model';
 import { cardsFor, listedFilter, storeCatalogService, type StoreSort } from './store.catalog.service';
 import { findVariant, listingOf, unitPriceOf } from './store.product';
 import { parcelOf } from '@modules/venues/inventory/inventory.packaging';
-import { iso, toObjectId } from './store.shared';
+import { iso, round2, toObjectId } from './store.shared';
 
 /** A lean document of any store collection — only its public fields are read. */
 type Doc = Record<string, any>;
@@ -90,10 +92,13 @@ export async function publicSettingsOut(s: IStoreSettings) {
     prepaid_discount_pct: s.prepaid_discount_pct,
     min_order_value: s.min_order_value,
     free_shipping_above: s.free_shipping_above,
+    flat_shipping_fee: s.flat_shipping_fee,
+    ...(await checkoutPolicies(s)),
     max_qty_per_line: s.max_qty_per_line,
     autoship_enabled: s.autoship_enabled,
     autoship_discount_pct: s.autoship_discount_pct,
     autoship_frequencies: s.autoship_frequencies,
+    autoship_reminder_days: AUTOSHIP_REMINDER_DAYS,
     returns_enabled: s.returns_enabled,
     return_window_days: s.return_window_days,
     return_reasons: s.return_reasons,
@@ -204,6 +209,9 @@ async function linkedProducts(items: { link: string }[]) {
   return cardsFor(await StoreProductModel.find(listedFilter({ 'store.slug': { $in: slugs } })).lean());
 }
 
+/** A typed "Bestseller" tag is a claim nobody checked: units sold decide that, so it is never shown. */
+const honestTag = (eyebrow: string) => (/best\W*sell/i.test(eyebrow) ? '' : eyebrow);
+
 /** A home-page block with whatever it points at resolved. */
 async function resolveSection(section: Doc) {
   const base = {
@@ -213,7 +221,7 @@ async function resolveSection(section: Doc) {
     subtitle: section.subtitle ?? '',
     items: (section.items ?? []).map((i: any) => ({
       id: String(i._id ?? ''),
-      eyebrow: i.eyebrow ?? '',
+      eyebrow: honestTag(i.eyebrow ?? ''),
       title: i.title ?? '',
       subtitle: i.subtitle ?? '',
       image_url: i.image_url ?? '',
@@ -232,7 +240,7 @@ async function resolveSection(section: Doc) {
   switch (section.kind) {
     case 'FLASH_SALE': {
       // The storefront asks for each tab's products itself (storeSearch with
-      // on_sale + min_discount_pct), so only the scope travels here.
+      // flash_sale + min_discount_pct), so only the scope travels here.
       const collection = section.collection_id
         ? await StoreCollectionModel.findOne({ _id: section.collection_id, is_active: true }).lean()
         : null;
@@ -398,6 +406,7 @@ export const storeStorefrontService = {
       etd: '',
       courier_name: '',
       cod_available: false,
+      delivery_charge: null as number | null,
     };
     if (!/^\d{6}$/.test(clean)) return empty;
     // The operator's own list answers before the courier is asked.
@@ -411,6 +420,8 @@ export const storeStorefrontService = {
     if (!warehouse?.pincode) return empty;
     const variant = findVariant(product as any, variantId ?? '');
     const parcel = parcelOf(product, variant);
+    const { price } = unitPriceOf(product as any, variant);
+    const free = settings.free_shipping_above > 0 && price >= settings.free_shipping_above;
     const lane = {
       pickupPincode: String(warehouse.pincode),
       deliveryPincode: clean,
@@ -418,7 +429,7 @@ export const storeStorefrontService = {
       lengthCm: parcel.length_cm,
       breadthCm: parcel.breadth_cm,
       heightCm: parcel.height_cm,
-      declaredValue: unitPriceOf(product as any, variant).price,
+      declaredValue: price,
     };
     const codAllowed =
       settings.cod_enabled && listingOf(product).cod_available && !settings.cod_blocked_pincodes.includes(clean);
@@ -434,6 +445,7 @@ export const storeStorefrontService = {
         etd: prepaid?.etd ?? '',
         courier_name: prepaid?.courier_name ?? '',
         cod_available: !!cod,
+        delivery_charge: prepaid ? round2(free ? 0 : prepaid.freight_charge) : null,
       };
     } catch (error) {
       logs.server.warn('store', 'deliveryCheck', { error, pincode: clean });

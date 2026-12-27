@@ -57,6 +57,9 @@ export function HelpColumn() {
       <Link component={RouterLink} to={paths.legal}>
         {t('ecommStore.legal.title')}
       </Link>
+      <Link component={RouterLink} to={paths.howWeOrder}>
+        {t('ecommStore.ranking.link')}
+      </Link>
       {POLICY_LINKS.filter((p) => p.slug !== 'about').map((p) => (
         <Link key={p.slug} component={RouterLink} to={paths.page(p.slug)}>
           {t(p.labelKey)}

@@ -2,11 +2,10 @@ import { Types, type PipelineStage } from 'mongoose';
 import { ProductReviewModel } from '@modules/venues/productReview/productReview.model';
 import { productReviewService } from '@modules/venues/productReview/productReview.service';
 import { StoreBrandModel, StoreCategoryModel, StoreFacetModel, StorePetTypeModel } from './storeTaxonomy.model';
-import { StoreCollectionModel, type IStoreCollection } from './storeMerch.model';
+import { StoreCollectionModel, StoreHomeSectionModel, type IStoreCollection } from './storeMerch.model';
 import { getStoreSettings } from './storeSettings.model';
 import { StoreProductModel } from './storeProduct.model';
 import {
-  discountPct,
   listingOf,
   toStoreCard,
   toStoreVariant,
@@ -15,7 +14,8 @@ import {
   variantOptionsOf,
   type RatingSummary,
 } from './store.product';
-import { round2, searchRegex, toObjectIds } from './store.shared';
+import { pricedUnitExpr } from './store.priceHistory';
+import { round2, searchRegex, toObjectId, toObjectIds } from './store.shared';
 
 /**
  * The storefront's reads of the catalogue: the shelf search (filters, sort,
@@ -42,10 +42,26 @@ export async function ratingsFor(ids: readonly unknown[]): Promise<Map<string, R
   return new Map(rows.map((r) => [String(r._id), { average: round1(r.average), count: r.count }]));
 }
 
+/** A best seller is in the top fifth of the shelf by units sold, and has sold at least this many. */
+const BESTSELLER_SHARE = 0.2;
+const BESTSELLER_MIN_SOLD = 5;
+
+/** The products that may be called a best seller, from units really sold — nobody can type it in. */
+export async function bestsellerIds(): Promise<Set<string>> {
+  const listed = await StoreProductModel.countDocuments(listedFilter());
+  if (listed === 0) return new Set();
+  const rows = await StoreProductModel.find(listedFilter({ 'store.sold_count': { $gte: BESTSELLER_MIN_SOLD } }))
+    .sort({ 'store.sold_count': -1, _id: -1 })
+    .limit(Math.ceil(listed * BESTSELLER_SHARE))
+    .select('_id')
+    .lean();
+  return new Set(rows.map((r) => String(r._id)));
+}
+
 /** Cards for a list of product docs, ratings included. */
 export async function cardsFor(docs: any[]) {
-  const ratings = await ratingsFor(docs.map((d) => d._id));
-  return docs.map((d) => toStoreCard(d, ratings.get(String(d._id))));
+  const [ratings, best] = await Promise.all([ratingsFor(docs.map((d) => d._id)), bestsellerIds()]);
+  return docs.map((d) => toStoreCard(d, ratings.get(String(d._id)), best.has(String(d._id))));
 }
 
 /** A category and every category beneath it — a shelf for "Food" shows Dry Food too. */
@@ -91,8 +107,10 @@ export interface StoreSearchInput {
   max_price?: number | null;
   in_stock_only?: boolean | null;
   on_sale?: boolean | null;
-  /** At least this much off MRP — a flash sale's "30% and more" tab. */
+  /** At least this much below the lowest price of the last 30 days — a flash sale's "30% and more" tab. */
   min_discount_pct?: number | null;
+  /** A FLASH_SALE section: only products whose sale price ends with it, and nothing once it has ended. */
+  flash_sale?: string | null;
   sort?: StoreSort | null;
   page?: number | null;
   page_size?: number | null;
@@ -108,16 +126,37 @@ const SORTS: Record<StoreSort, Record<string, 1 | -1>> = {
   RATING: { _rating: -1, _rating_count: -1, _id: -1 },
 };
 
-/** The derived columns every shelf sorts and filters on — price, MRP, stock, discount. */
-const DERIVED_STAGES: PipelineStage[] = [
+/** The unit a card leads with, as `leadVariant` picks it: the cheapest in stock, else the cheapest. */
+const LEAD_UNIT = {
+  $let: {
+    vars: { pool: { $filter: { input: '$_units', as: 'u', cond: { $gt: ['$$u.stock', 0] } } } },
+    in: {
+      $reduce: {
+        input: { $cond: [{ $gt: [{ $size: '$$pool' }, 0] }, '$$pool', '$_units'] },
+        initialValue: null,
+        in: {
+          $cond: [
+            { $or: [{ $eq: ['$$value', null] }, { $lt: ['$$this.price', '$$value.price'] }] },
+            '$$this',
+            '$$value',
+          ],
+        },
+      },
+    },
+  },
+};
+
+/** The derived columns every shelf sorts and filters on — price now, stock, honest discount. */
+const derivedStages = (now: Date): PipelineStage[] => [
   { $addFields: { _variant_count: { $size: { $ifNull: ['$variants', []] } } } },
   {
     $addFields: {
-      _price: {
-        $cond: [{ $gt: ['$_variant_count', 0] }, { $min: '$variants.unit_cost' }, '$unit_cost'],
-      },
-      _mrp: {
-        $cond: [{ $gt: ['$store.mrp', 0] }, '$store.mrp', { $ifNull: [{ $max: '$variants.mrp' }, 0] }],
+      _units: {
+        $cond: [
+          { $gt: ['$_variant_count', 0] },
+          { $map: { input: '$variants', as: 'u', in: pricedUnitExpr('$$u', now) } },
+          [pricedUnitExpr('$$ROOT', now)],
+        ],
       },
       _available: { $max: [0, '$inventory_count'] },
       _variant_stock: { $sum: '$variants.inventory_count' },
@@ -125,21 +164,17 @@ const DERIVED_STAGES: PipelineStage[] = [
   },
   {
     $addFields: {
+      _price: { $min: '$_units.price' },
+      _lead: LEAD_UNIT,
       _in_stock: {
         $and: [
           { $gt: ['$_available', 0] },
           { $or: [{ $eq: ['$_variant_count', 0] }, { $gt: ['$_variant_stock', 0] }] },
         ],
       },
-      _discount: {
-        $cond: [
-          { $gt: ['$_mrp', '$_price'] },
-          { $multiply: [{ $divide: [{ $subtract: ['$_mrp', '$_price'] }, '$_mrp'] }, 100] },
-          0,
-        ],
-      },
     },
   },
+  { $addFields: { _discount: '$_lead.off', _on_sale: '$_lead.on_sale' } },
 ];
 
 /** Stars joined on, only for the one sort that needs them. */
@@ -171,6 +206,10 @@ const SHELF_PROJECTION = {
   'store.ingredients': 0,
   'store.specifications': 0,
   _reviews: 0,
+  _units: 0,
+  _lead: 0,
+  'price_trail.log': 0,
+  'variants.price_trail.log': 0,
 };
 
 /** Resolve a collection into the product filter + post-filter it stands for. */
@@ -192,8 +231,29 @@ async function collectionFilters(collection: IStoreCollection) {
   return { match, post };
 }
 
+/**
+ * A flash sale's shelf: products whose own sale ends no later than the section
+ * does, so its countdown never promises a deadline their price does not keep.
+ * A section that is off, not begun or over matches nothing.
+ */
+async function flashSaleClause(sectionId: string, now: Date): Promise<Record<string, unknown>> {
+  const section = await StoreHomeSectionModel.findOne({
+    _id: toObjectId(sectionId),
+    kind: 'FLASH_SALE',
+    is_active: true,
+    $and: [
+      { $or: [{ starts_at: null }, { starts_at: { $lte: now } }] },
+      { $or: [{ ends_at: null }, { ends_at: { $gt: now } }] },
+    ],
+  })
+    .select('ends_at')
+    .lean();
+  if (!section) return { _id: null };
+  return { sale_ends_at: { $gt: now, ...(section.ends_at ? { $lte: section.ends_at } : {}) } };
+}
+
 /** Everything the shelf is narrowed to BEFORE the derived columns exist. */
-async function preFilter(input: StoreSearchInput) {
+async function preFilter(input: StoreSearchInput, now: Date) {
   const and: Record<string, unknown>[] = [];
   let post: Record<string, unknown> = {};
   const q = String(input.q ?? '').trim();
@@ -228,6 +288,7 @@ async function preFilter(input: StoreSearchInput) {
       and.push({ _id: null });
     }
   }
+  if (input.flash_sale) and.push(await flashSaleClause(input.flash_sale, now));
   const brands = toObjectIds(input.brand_ids);
   if (brands.length) and.push({ brand_id: { $in: brands } });
   for (const f of await facetClauses(input.facets)) and.push(f);
@@ -256,6 +317,7 @@ function postFilter(input: StoreSearchInput, collectionPost: Record<string, unkn
   if (Object.keys(price).length) post._price = price;
   if (input.in_stock_only) post._in_stock = true;
   if (input.on_sale) post._discount = { $gt: 0 };
+  if (input.flash_sale) post._on_sale = true;
   const minDiscount = Math.min(95, Math.max(0, Number(input.min_discount_pct) || 0));
   if (minDiscount > 0) post._discount = { $gte: minDiscount };
   return post;
@@ -311,8 +373,9 @@ export const storeCatalogService = {
     const page = Math.max(1, Math.floor(Number(input.page) || 1));
     const pageSize = Math.min(48, Math.max(1, Math.floor(Number(input.page_size) || 24)));
     const sortKey: StoreSort = input.sort && SORTS[input.sort] ? input.sort : 'RELEVANCE';
-    const { match, post } = await preFilter(input);
-    const pipeline: PipelineStage[] = [{ $match: match }, ...DERIVED_STAGES];
+    const now = new Date();
+    const { match, post } = await preFilter(input, now);
+    const pipeline: PipelineStage[] = [{ $match: match }, ...derivedStages(now)];
     const after = postFilter(input, post);
     if (Object.keys(after).length) pipeline.push({ $match: after });
     if (sortKey === 'RATING') pipeline.push(...RATING_STAGES());
@@ -470,24 +533,26 @@ function galleryOf(doc: any): string[] {
 async function productDetail(doc: any) {
   const listing = listingOf(doc);
   const settings = await getStoreSettings();
-  const [pets, categories, facets, brand, summary] = await Promise.all([
+  const [pets, categories, facets, brand, summary, best] = await Promise.all([
     StorePetTypeModel.find({ _id: { $in: listing.pet_type_ids } }).lean(),
     StoreCategoryModel.find({ _id: { $in: listing.category_ids } }).lean(),
     StoreFacetModel.find({ _id: { $in: listing.facet_values.map((f) => f.facet_id) } }).lean(),
     doc.brand_id ? StoreBrandModel.findOne({ _id: doc.brand_id, is_active: true }).lean() : null,
     productReviewService.summary(String(doc._id)),
+    bestsellerIds(),
   ]);
   const variants = (doc.variants ?? []).map((v: any) => toStoreVariant(doc, v));
   const lead = variants.find((v: any) => v.in_stock) ?? variants[0] ?? null;
-  const base = unitPriceOf(doc, null);
-  const price = lead ? lead.price : base.price;
-  const mrp = lead ? lead.mrp : base.mrp;
+  const { price, mrp, lowest_price_30d, discount_pct, sale_ends_at } = lead ?? unitPriceOf(doc, null);
   const facetById = new Map(facets.map((f) => [String(f._id), f]));
   return {
-    ...toStoreCard(doc, { average: summary.average_rating, count: summary.total }),
+    ...toStoreCard(doc, { average: summary.average_rating, count: summary.total }, best.has(String(doc._id))),
     price,
     mrp,
-    discount_pct: discountPct(price, mrp),
+    lowest_price_30d,
+    discount_pct,
+    sale_ends_at,
+    facts: { ...listing.facts, shelf_life_days: doc.shelf_life_days ?? null },
     available: totalAvailable(doc),
     images: galleryOf(doc),
     video_url: listing.video_url,

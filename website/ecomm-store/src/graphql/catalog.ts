@@ -13,14 +13,17 @@ export interface StoreProductCard {
   image_url: string;
   hover_image_url: string;
   price: number;
+  /** The printed maximum retail price; 0 when there is none. */
   mrp: number;
+  /** Counted from `lowest_price_30d`, never from the MRP. */
   discount_pct: number;
+  lowest_price_30d: number | null;
   has_variants: boolean;
   /** The variant the card prices, which its cart button adds; '' when none. */
   lead_variant_id: string;
   in_stock: boolean;
   low_stock: boolean;
-  badge: string;
+  is_bestseller: boolean;
   rating: number;
   rating_count: number;
   offer_text: string;
@@ -37,11 +40,12 @@ const CARD_FIELDS = `
   price
   mrp
   discount_pct
+  lowest_price_30d
   has_variants
   lead_variant_id
   in_stock
   low_stock
-  badge
+  is_bestseller
   rating
   rating_count
   offer_text
@@ -67,6 +71,8 @@ export interface StoreSearchInput {
   on_sale?: boolean;
   /** Only products discounted at least this much (flash-sale tabs). */
   min_discount_pct?: number;
+  /** A FLASH_SALE section's id: only products whose own sale price runs with it. */
+  flash_sale?: string;
   sort?: StoreSort;
   page?: number;
   page_size?: number;

@@ -21,17 +21,23 @@ const TIER_STYLE = {
   '&.Mui-selected, &.Mui-selected:hover': { bgcolor: T.cta, color: T.onBrand },
 } as const;
 
-/** Flash sale: a countdown, discount tabs, and the products at least that far off. */
+/** Every product in the sale, whatever it is down from. */
+const ALL = 0;
+
+/**
+ * Flash sale: a countdown, discount tabs, and the products whose own sale price
+ * runs with it. A sale with nothing in it, or whose time has passed, shows nothing.
+ */
 export function FlashSale({ section }: Readonly<SectionProps>) {
   const { t } = useStoreT();
   const countdown = useCountdown(section.ends_at);
   const tiers = section.discount_tiers;
-  const [tier, setTier] = useState(tiers[0] ?? 0);
+  const [tier, setTier] = useState(ALL);
   const { data, loading } = useQuery(STORE_SEARCH, {
     variables: {
       input: {
-        on_sale: true,
-        min_discount_pct: tier,
+        flash_sale: section.id,
+        min_discount_pct: tier || undefined,
         collection: section.collection?.slug,
         sort: 'DISCOUNT',
         page_size: 4,
@@ -39,8 +45,8 @@ export function FlashSale({ section }: Readonly<SectionProps>) {
     },
     skip: countdown.over,
   });
-  if (countdown.over) return null;
   const products = data?.storeSearch.items ?? [];
+  if (countdown.over || (tier === ALL && products.length === 0)) return null;
   const viewAll = section.collection ? paths.collection(section.collection.slug) : undefined;
   return (
     <Stack component="section" aria-label={section.title || t('ecommStore.flash.title')} spacing={2}>
@@ -66,6 +72,9 @@ export function FlashSale({ section }: Readonly<SectionProps>) {
             aria-label={t('ecommStore.flash.chooseDiscount')}
             sx={{ bgcolor: T.surface, borderRadius: T.radius.pill, p: 0.5, gap: 0.5 }}
           >
+            <ToggleButton value={ALL} sx={TIER_STYLE}>
+              {t('ecommStore.deals.all')}
+            </ToggleButton>
             {tiers.map((value) => (
               <ToggleButton key={value} value={value} sx={TIER_STYLE}>
                 {t('ecommStore.flash.tier', { vars: { pct: value } })}

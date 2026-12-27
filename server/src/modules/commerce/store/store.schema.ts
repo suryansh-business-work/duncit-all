@@ -32,11 +32,19 @@ export const storeTypeDefs = /* GraphQL */ `
     prepaid_discount_pct: Float!
     min_order_value: Float!
     free_shipping_above: Float!
+    "What delivery starts from when the courier's own rate is not known yet."
+    flat_shipping_fee: Float!
+    "Names the wording of the store's terms, shipping and returns policies as they read now. Send it back when placing an order."
+    terms_hash: String!
+    "The policies a buyer agrees to when placing an order; title is blank for the built-in ones."
+    checkout_policies: [StoreCheckoutPolicy!]!
     max_qty_per_line: Int!
     autoship_enabled: Boolean!
     autoship_discount_pct: Float!
     "Delivery intervals a subscription may choose, in weeks."
     autoship_frequencies: [Int!]!
+    "How many days before each automatic order its buyer is emailed."
+    autoship_reminder_days: Int!
     returns_enabled: Boolean!
     return_window_days: Int!
     return_reasons: [String!]!
@@ -64,6 +72,11 @@ export const storeTypeDefs = /* GraphQL */ `
     serviceable_pincodes_enabled: Boolean!
     "The festive window open right now, if any — the store swaps its logo, favicon and background for it."
     active_occasion: StoreActiveOccasion
+  }
+
+  type StoreCheckoutPolicy {
+    slug: String!
+    title: String!
   }
 
   "A header or footer link: a same-site path or an https URL."
@@ -242,15 +255,22 @@ export const storeTypeDefs = /* GraphQL */ `
     image_url: String!
     hover_image_url: String!
     price: Float!
-    "Compare-at price; 0 when there is none."
+    "The printed maximum retail price, shown as MRP; 0 when there is none."
     mrp: Float!
+    "Percent below lowest_price_30d — never counted from the MRP. 0 when no earlier price is recorded."
     discount_pct: Int!
+    "The lowest price of the 30 days before this price began; null when none is recorded."
+    lowest_price_30d: Float
+    "When the sale price ends, by the server's clock; null when it is the regular price."
+    sale_ends_at: String
     has_variants: Boolean!
     "The variant the card's price and photo are for — what its add-to-cart button adds. Blank for a product with no variants."
     lead_variant_id: String!
     in_stock: Boolean!
     low_stock: Boolean!
-    badge: String!
+    badge: String! @deprecated(reason: "Always blank: typed tags are no longer shown. Read is_bestseller.")
+    "One of the shelf's best sellers, worked out from units sold."
+    is_bestseller: Boolean!
     featured: Boolean!
     rating: Float!
     rating_count: Int!
@@ -332,8 +352,10 @@ export const storeTypeDefs = /* GraphQL */ `
     max_price: Float
     in_stock_only: Boolean
     on_sale: Boolean
-    "At least this much off MRP (a flash sale tab)."
+    "At least this much below the lowest price of the last 30 days (a flash sale tab)."
     min_discount_pct: Int
+    "A FLASH_SALE section's id: only products whose sale price ends with it; nothing once it has ended."
+    flash_sale: ID
     sort: StoreSort
     page: Int
     page_size: Int
@@ -352,6 +374,8 @@ export const storeTypeDefs = /* GraphQL */ `
     price: Float!
     mrp: Float!
     discount_pct: Int!
+    lowest_price_30d: Float
+    sale_ends_at: String
     available: Int!
     in_stock: Boolean!
     images: [String!]!
@@ -388,6 +412,20 @@ export const storeTypeDefs = /* GraphQL */ `
     values: [String!]!
   }
 
+  "What the operator states about the goods, in their own words. A blank one is not shown."
+  type StoreProductFacts {
+    seller: String!
+    manufacturer: String!
+    importer: String!
+    country_of_origin: String!
+    net_quantity: String!
+    best_before: String!
+    "Days a sealed unit stays good; null when not stated."
+    shelf_life_days: Int
+    customer_care: String!
+    return_shipping: String!
+  }
+
   "A product page."
   type StoreProduct {
     id: ID!
@@ -400,10 +438,14 @@ export const storeTypeDefs = /* GraphQL */ `
     price: Float!
     mrp: Float!
     discount_pct: Int!
+    lowest_price_30d: Float
+    sale_ends_at: String
+    facts: StoreProductFacts!
     has_variants: Boolean!
     in_stock: Boolean!
     low_stock: Boolean!
-    badge: String!
+    is_bestseller: Boolean!
+    badge: String! @deprecated(reason: "Always blank: typed tags are no longer shown. Read is_bestseller.")
     featured: Boolean!
     rating: Float!
     rating_count: Int!
@@ -578,6 +620,8 @@ export const storeTypeDefs = /* GraphQL */ `
     etd: String!
     courier_name: String!
     cod_available: Boolean!
+    "What delivering one unit here costs right now (0 = free); null when the courier could not say."
+    delivery_charge: Float
   }
 
   enum StoreSitemapKind {
@@ -617,6 +661,7 @@ export const storeTypeDefs = /* GraphQL */ `
     unit_price: Float!
     mrp: Float!
     discount_pct: Int!
+    lowest_price_30d: Float
     line_total: Float!
     available: Int!
     max_qty: Int!
@@ -730,6 +775,10 @@ export const storeTypeDefs = /* GraphQL */ `
     cod_challenge_id: ID
     checkout_url: String
     autoship_id: ID
+    "The terms_hash whose policies the checkout page showed the buyer; the order records that they agreed to it."
+    terms_hash: String
+    "The total the buyer was shown. The order is refused, not charged, when it has changed since."
+    expected_total: Float
   }
 
   enum StoreOrderResultStatus {

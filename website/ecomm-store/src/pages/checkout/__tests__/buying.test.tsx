@@ -171,6 +171,7 @@ describe('/checkout', () => {
     expect(within(panel).getByText('₹40')).toBeTruthy();
     expect(within(panel).getByText(/29 Dec/)).toBeTruthy();
     expect(within(panel).getByText('-₹20')).toBeTruthy();
+    expect(within(panel).getByText('We round the bill up to the next whole rupee.')).toBeTruthy();
   });
 
   it('says why an order cannot be priced or placed as it stands', async () => {
@@ -212,6 +213,7 @@ describe('/checkout', () => {
     await store.user.click(main().getByRole('checkbox', { name: 'Save this address to my account' }));
     await giveAddress(store);
     const coins = await main().findByRole('switch', { name: /Duncit Coins/ });
+    expect(main().getByText(/Each coin takes ₹1 off what you pay/)).toBeTruthy();
     await waitFor(() => expect((coins as HTMLInputElement).disabled).toBe(false));
     await store.user.click(coins);
     await waitFor(() => expect(store.asked('EcommStoreCheckoutQuote').at(-1)).toMatchObject({ input: { redeem_coins: 120 } }));
@@ -222,6 +224,49 @@ describe('/checkout', () => {
   it('has nothing to check out with an empty cart', async () => {
     await openStore('/checkout');
     expect(await main().findByRole('link', { name: 'Start shopping' })).toBeTruthy();
+  });
+
+  describe('what placing an order agrees to', () => {
+    const policies = [{ slug: 'terms', title: '', __typename: 'StoreCheckoutPolicy' }, { slug: 'privacy-policy', title: 'Privacy policy', __typename: 'StoreCheckoutPolicy' }, { slug: 'cancellation', title: '', __typename: 'StoreCheckoutPolicy' }];
+    const refusing = (code: string, answers: Answers = {}) => checkout({ total: 998 }, {
+      EcommStorePlaceOrder: () => { throw Object.assign(new Error(`Refused: ${code}`), { extensions: { code } }); },
+      ...answers,
+    });
+    const toReview = async (store: Store) => {
+      await giveContact(store);
+      await giveAddress(store);
+      await store.user.click(await main().findByRole('button', { name: 'Review order' }));
+    };
+    const place = (store: Store) => store.user.click(main().getByRole('button', { name: /Place order/ }));
+
+    it('is linked, sent with the total on screen, and read again when it changed meanwhile', async () => {
+      let hash = 'terms-1';
+      const store = await refusing('TERMS_CHANGED', { EcommStoreSettings: () => ({ storeSettings: { ...SETTINGS, checkout_policies: policies, terms_hash: hash } }) });
+      await toReview(store);
+      const links = within(main().getByTestId('checkout-terms')).getAllByRole('link');
+      expect(links.map((a) => [a.textContent, a.getAttribute('href'), a.getAttribute('target')])).toEqual([
+        ['Terms of sale(opens in a new tab)', '/pages/terms', '_blank'],
+        ['Privacy policy(opens in a new tab)', '/pages/privacy-policy', '_blank'],
+        ['cancellation(opens in a new tab)', '/pages/cancellation', '_blank'],
+      ]);
+      hash = 'terms-2';
+      await place(store);
+      expect(await main().findByText('Refused: TERMS_CHANGED')).toBeTruthy();
+      expect(store.asked('EcommStorePlaceOrder')[0]).toMatchObject({ input: { terms_hash: 'terms-1', expected_total: 998 } });
+      await waitFor(() => expect(store.asked('EcommStoreSettings')).toHaveLength(2));
+      await place(store);
+      await waitFor(() => expect(store.asked('EcommStorePlaceOrder').at(-1)).toMatchObject({ input: { terms_hash: 'terms-2' } }));
+    });
+
+    it('is not claimed by a store with no policies, and a changed total is priced again', async () => {
+      const store = await refusing('TOTAL_CHANGED', { EcommStoreSettings: { storeSettings: { ...SETTINGS, terms_hash: '' } } });
+      await toReview(store);
+      expect(main().queryByTestId('checkout-terms')).toBeNull();
+      const priced = store.asked('EcommStoreCheckoutQuote').length;
+      await place(store);
+      await waitFor(() => expect(store.asked('EcommStoreCheckoutQuote').length).toBeGreaterThan(priced));
+      expect((store.asked('EcommStorePlaceOrder')[0].input as Record<string, unknown>).terms_hash).toBeUndefined();
+    });
   });
 
   it('says so in place when the order is refused', async () => {

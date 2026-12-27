@@ -222,6 +222,17 @@ describe('storeStorefrontService.pincodeServiceable', () => {
 });
 
 describe('storeStorefrontService.home', () => {
+  it('never shows a typed "Bestseller" tag, and leaves other tags as written', async () => {
+    await StoreHomeSectionModel.create({
+      page: 'HOME',
+      kind: 'RANGE_SHOWCASE',
+      items: [{ eyebrow: 'Bestseller' }, { eyebrow: 'Our best-selling range' }, { eyebrow: 'New in' }, {}],
+    });
+    await StoreHomeSectionModel.collection.updateOne({}, { $unset: { 'items.3.eyebrow': '' } });
+    const [section] = await storeStorefrontService.home();
+    expect(section.items.map((i: { eyebrow: string }) => i.eyebrow)).toEqual(['', '', 'New in', '']);
+  });
+
   it('puts the one picked product in the spotlight, and none when nothing is picked', async () => {
     const puppy = await seedProduct({ product_name: 'Puppy food' });
     const adult = await seedProduct({ product_name: 'Adult food' });
@@ -262,7 +273,14 @@ describe('storeStorefrontService.home', () => {
       { name: 'Retired', slug: 'retired', is_active: false },
     ]);
     const adult = await seedProduct(
-      { product_name: 'Drools Adult 3kg', unit_cost: 849, brand_id: drools._id, brand_name: 'Drools' },
+      {
+        product_name: 'Drools Adult 3kg',
+        unit_cost: 849,
+        // Sold at 999 until yesterday: the only one with a reduction to claim.
+        price_trail: { since: new Date(now - DAY), ref: 999 },
+        brand_id: drools._id,
+        brand_name: 'Drools',
+      },
       { slug: 'drools-adult-3kg', mrp: 999, category_ids: [dry._id], pet_type_ids: [dogs._id], sold_count: 50, listed_at: new Date('2026-09-01') }
     );
     const puppy = await seedProduct(
@@ -383,7 +401,7 @@ describe('storeStorefrontService.brands and sitemap', () => {
 });
 
 describe('storeStorefrontService.deliveryCheck', () => {
-  const unchecked = (pincode: string) => ({ pincode, checked: false, serviceable: false, etd: '', courier_name: '', cod_available: false });
+  const unchecked = (pincode: string) => ({ pincode, checked: false, serviceable: false, etd: '', courier_name: '', cod_available: false, delivery_charge: null });
 
   async function seedShippable(store: Record<string, unknown> = {}) {
     const warehouse = await BrandPickupLocationModel.create({ owner_kind: 'DUNCIT', nickname: 'DUN-WH-NOIDA', pincode: '201301' });
@@ -419,7 +437,7 @@ describe('storeStorefrontService.deliveryCheck', () => {
 
     const out = await storeStorefrontService.deliveryCheck(String(product._id), null, '122-002');
 
-    expect(out).toEqual({ pincode: GURUGRAM, checked: true, serviceable: true, etd: 'Oct 08, 2026', courier_name: 'Delhivery Surface', cod_available: false });
+    expect(out).toEqual({ pincode: GURUGRAM, checked: true, serviceable: true, etd: 'Oct 08, 2026', courier_name: 'Delhivery Surface', cod_available: false, delivery_charge: 68 });
     expect(mockRate).toHaveBeenCalledTimes(2);
     expect(mockRate).toHaveBeenCalledWith(
       expect.objectContaining({ pickupPincode: '201301', deliveryPincode: GURUGRAM, lengthCm: 30, breadthCm: 20, heightCm: 8, declaredValue: 849 })
@@ -434,7 +452,12 @@ describe('storeStorefrontService.deliveryCheck', () => {
 
     const out = await storeStorefrontService.deliveryCheck(String(product._id), '', GURUGRAM);
 
-    expect(out).toMatchObject({ serviceable: true, cod_available: false, courier_name: 'Xpressbees' });
+    expect(out).toMatchObject({ serviceable: true, cod_available: false, courier_name: 'Xpressbees', delivery_charge: 70 });
+    // Above the free-delivery amount, delivery costs the buyer nothing whatever the courier asks.
+    await setSettings({ free_shipping_above: 800 });
+    expect(await storeStorefrontService.deliveryCheck(String(product._id), '', GURUGRAM)).toMatchObject({ delivery_charge: 0 });
+    mockRate.mockClear();
+    await storeStorefrontService.deliveryCheck(String(product._id), '', GURUGRAM);
     expect(mockRate).toHaveBeenCalledTimes(1);
     expect(mockRate).toHaveBeenCalledWith(expect.not.objectContaining({ cod: true }));
   });

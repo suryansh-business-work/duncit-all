@@ -10,7 +10,8 @@ import {
   type IStoreSettings,
   type StoreOccasionTheme,
 } from './storeSettings.model';
-import { StorePageModel } from './storePage.model';
+import { StorePageModel, type IStorePage } from './storePage.model';
+import { recordStorePolicyWording, settingsWording } from './store.policyVersions';
 import { StoreBrandModel, StoreCategoryModel, StoreFacetModel, StorePetTypeModel } from './storeTaxonomy.model';
 import {
   STORE_COLLECTION_MODES,
@@ -420,20 +421,30 @@ const dateOrNull = (value: unknown) => {
   return Number.isNaN(d.getTime()) ? null : d;
 };
 
+const pageWording = (p: Pick<IStorePage, 'slug' | 'title' | 'content_html'>) => ({
+  kind: 'PAGE' as const,
+  slug: p.slug,
+  title: p.title,
+  content: p.content_html,
+});
+
 export const storeAdminMerchService = {
   async settings() {
     return getStoreSettings();
   },
 
   async saveSettings(ctx: GraphQLContext, input: Doc) {
-    await getStoreSettings();
+    // The wording about to be replaced is kept too: buyers may have agreed to it.
+    await recordStorePolicyWording(settingsWording(await getStoreSettings()));
     const patch = settingsPatch(input);
     if (present(input.razorpay_account)) patch.razorpay_account = await razorpayAccountOf(input.razorpay_account);
-    return StoreSettingsModel.findOneAndUpdate(
+    const saved = await StoreSettingsModel.findOneAndUpdate(
       { singleton_key: 'store' },
       { $set: { ...patch, updated_by_id: ctx.user?.id ?? null } },
       { new: true, runValidators: true }
-    );
+    ).orFail();
+    await recordStorePolicyWording(settingsWording(saved), ctx.user?.id);
+    return saved;
   },
 
   /** The store's festive windows. Managed from Marketing → Occasions, alongside the apps' looks. */
@@ -540,9 +551,11 @@ export const storeAdminMerchService = {
     const rows = await StorePageModel.find({}).sort({ sort_order: 1, title: 1 }).lean();
     return rows.map(pageOut);
   },
-  async savePage(id: string | null | undefined, input: Doc) {
+  async savePage(id: string | null | undefined, input: Doc, userId?: string | null) {
     const title = String(input.title ?? '').trim();
     if (!title) badInput('Give the page a title');
+    const before = id ? await StorePageModel.findById(toObjectId(id)).lean() : null;
+    if (before) await recordStorePolicyWording([pageWording(before)]);
     const doc = await upsert(StorePageModel, id, {
       title,
       slug: await uniqueSlug(StorePageModel, input.slug, title, toObjectId(id)),
@@ -553,9 +566,12 @@ export const storeAdminMerchService = {
       seo_description: String(input.seo_description ?? '').trim(),
       ...(id ? {} : { sort_order: await StorePageModel.countDocuments() }),
     });
+    await recordStorePolicyWording([pageWording(doc)], userId);
     return pageOut(doc);
   },
   async deletePage(id: string) {
+    const page = await StorePageModel.findById(toObjectId(id)).lean();
+    if (page) await recordStorePolicyWording([pageWording(page)]);
     await StorePageModel.deleteOne({ _id: toObjectId(id) });
     return true;
   },

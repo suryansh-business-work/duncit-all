@@ -1,5 +1,6 @@
 import { Schema, model, type Document, type Types } from 'mongoose';
 import { storeListingSchema, type IStoreListing } from './store.listing.model';
+import { priceTrailSchema, type IStorePriceTrail } from './store.priceHistory';
 import { PACKAGE_TYPES, type PackageType } from '@modules/venues/inventory/inventory.model';
 
 /**
@@ -21,6 +22,10 @@ export interface IStoreProductVariant {
   unit_cost: number;
   /** Compare-at price (MRP). 0 = no strike-through price. */
   mrp: number;
+  /** Charged instead of `unit_cost` inside the product's sale window. 0 = not on sale. */
+  sale_price: number;
+  /** What it has been sold at — see store.priceHistory. */
+  price_trail: IStorePriceTrail;
   inventory_count: number;
   images: string[];
   weight_kg: number;
@@ -43,6 +48,13 @@ export interface IStoreProduct extends Document {
   images: string[];
   /** Selling price (₹). */
   unit_cost: number;
+  /** Charged instead of `unit_cost` inside the sale window. 0 = not on sale. */
+  sale_price: number;
+  /** The sale window, shared by every variant. No end = no sale. */
+  sale_starts_at: Date | null;
+  sale_ends_at: Date | null;
+  /** What it has been sold at — see store.priceHistory. */
+  price_trail: IStorePriceTrail;
   /** Units on hand. With variants, the sum of the variants' own counts. */
   inventory_count: number;
   /** At or below this many units the product reads as "low stock". 0 = never. */
@@ -78,6 +90,8 @@ const variantSchema = new Schema<IStoreProductVariant>(
     sku: { type: String, default: '', uppercase: true, trim: true, maxlength: 60 },
     unit_cost: { type: Number, default: 0, min: 0, max: 1000000 },
     mrp: { type: Number, default: 0, min: 0, max: 1000000 },
+    sale_price: { type: Number, default: 0, min: 0, max: 1000000 },
+    price_trail: { type: priceTrailSchema, default: () => ({}) },
     inventory_count: { type: Number, default: 0, min: 0 },
     images: { type: [String], default: [] },
     weight_kg: { type: Number, default: 0, min: 0 },
@@ -98,6 +112,10 @@ const storeProductSchema = new Schema<IStoreProduct>(
     description: { type: String, default: '', maxlength: 8000 },
     images: { type: [String], default: [] },
     unit_cost: { type: Number, default: 0, min: 0, max: 1000000 },
+    sale_price: { type: Number, default: 0, min: 0, max: 1000000 },
+    sale_starts_at: { type: Date, default: null },
+    sale_ends_at: { type: Date, default: null },
+    price_trail: { type: priceTrailSchema, default: () => ({}) },
     inventory_count: { type: Number, default: 0, min: 0 },
     low_stock_alert: { type: Number, default: 0, min: 0 },
     weight_kg: { type: Number, default: 0, min: 0 },

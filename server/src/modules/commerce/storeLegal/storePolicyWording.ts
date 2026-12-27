@@ -1,7 +1,8 @@
-import { createHash } from 'node:crypto';
 import { logs } from '@observability/log';
 import { getStoreSettings, StoreSettingsModel } from '@modules/commerce/store/storeSettings.model';
 import { StorePageModel } from '@modules/commerce/store/storePage.model';
+import { recordStorePolicyWording } from '@modules/commerce/store/store.policyVersions';
+import { policyContentHash } from '@modules/content/policyAcceptance/policyAcceptance.model';
 import { rewordText, type Passage } from '@utils/rewording';
 
 /**
@@ -24,6 +25,8 @@ type StoreWording = 'returns_policy_html' | 'terms_html';
 
 interface StoreRewording {
   field: StoreWording;
+  /** The name the store's wording history keeps this policy under. */
+  slug: string;
   /** sha256 of each wording this was written against. Any other wording is the store's own and is left alone. */
   from: readonly string[];
   to: readonly Passage[];
@@ -32,6 +35,7 @@ interface StoreRewording {
 export const STORE_REWORDINGS: readonly StoreRewording[] = [
   {
     field: 'returns_policy_html',
+    slug: 'returns',
     from: ['31de55764aa7309cd1f162a94ddaa51c6970d42bdb4daa3bdbcf7a9f53dfce4f'],
     to: [
       [
@@ -55,6 +59,7 @@ export const STORE_REWORDINGS: readonly StoreRewording[] = [
   },
   {
     field: 'terms_html',
+    slug: 'terms',
     from: [
       '4af56cdb861a2cca2ee7c8b95f7b2456c1b0cae8fa982e3e7c38b78e6a7ce164',
       '3007f118039e3f474d19eb277604a0bad2c1d42cdef760047307a982b3379884',
@@ -109,8 +114,6 @@ export const STORE_PRIVACY_PAGE = {
   is_active: true,
 } as const;
 
-const sha256 = (text: string) => createHash('sha256').update(text).digest('hex');
-
 /**
  * Put the corrected wording in place of the wording it corrects, and add the
  * privacy page when the store has none. Wording the store edited itself always
@@ -119,10 +122,12 @@ const sha256 = (text: string) => createHash('sha256').update(text).digest('hex')
 export async function applyStoreWording(): Promise<{ reworded: StoreWording[]; page_added: boolean }> {
   const settings = await getStoreSettings();
   const reworded: StoreWording[] = [];
-  for (const { field, from, to } of STORE_REWORDINGS) {
+  for (const { field, slug, from, to } of STORE_REWORDINGS) {
     const current = settings[field];
-    if (!from.includes(sha256(current))) continue;
+    if (!from.includes(policyContentHash(current))) continue;
     const next = rewordText(current, to);
+    // Buyers ordered under the old words, so they are kept before being replaced.
+    await recordStorePolicyWording([{ kind: 'POLICY', slug, content: current }]);
     // Matched on the old text too, so an edit saved a moment ago is not lost.
     const saved =
       next !== null &&

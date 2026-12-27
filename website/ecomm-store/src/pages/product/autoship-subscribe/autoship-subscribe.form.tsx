@@ -19,6 +19,7 @@ import type { StoreProduct, StoreVariant } from '../../../graphql/product';
 import { preferredAddress, toAddressValues, toStoreAddress } from '../../../lib/addresses';
 import { paths } from '../../../lib/paths';
 import { useStoreT } from '../../../i18n';
+import { PlanCosts } from './PlanCosts';
 import { makeAutoshipSubscribeSchema, type AutoshipSubscribeValues } from './autoship-subscribe.types';
 
 interface AutoshipDialogProps {
@@ -96,6 +97,7 @@ export function AutoshipDialog({ product, variant, qty, onClose }: Readonly<Auto
       cod={{ needed: codCheck, phone: toDigits(watch('phone')).slice(-10), verified: Boolean(challengeId), onVerified: setChallengeId }}
     >
       <AutoshipPlanFields control={control} />
+      <PlanCosts unitPrice={(variant ?? product).price} qty={qty} weeks={watch('frequency_weeks')} mode={watch('mode')} />
       <AutoshipAddress control={control} />
     </AutoshipDialogFrame>
   );

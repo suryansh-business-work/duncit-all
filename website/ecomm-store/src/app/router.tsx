@@ -1,7 +1,7 @@
 import { lazy, type ComponentType } from 'react';
 import { matchRoutes, type RouteObject } from 'react-router';
 
-import { AppShell } from './layout/AppShell';
+import { StoreDoor } from './layout/StoreDoor';
 import { STORE_PATHS } from './route-paths';
 
 type PageComponent = ComponentType & { preload: () => Promise<unknown> };
@@ -54,6 +54,7 @@ const TrackPage = page(() => import('../pages/track'), 'TrackPage');
 const PolicyPage = page(() => import('../pages/info/PolicyPage'), 'PolicyPage');
 const ContactPage = page(() => import('../pages/info/ContactPage'), 'ContactPage');
 const LegalPage = page(() => import('../pages/legal/LegalPage'), 'LegalPage');
+const RankingPage = page(() => import('../pages/info/RankingPage'), 'RankingPage');
 const GrievancePage = page(() => import('../pages/legal/GrievancePage'), 'GrievancePage');
 const NotFoundPage = page(() => import('../pages/info/NotFoundPage'), 'NotFoundPage');
 
@@ -77,7 +78,7 @@ export const NOT_FOUND_ROUTE_ID = 'not-found';
  */
 export const storeRoutes: RouteObject[] = [
   {
-    element: <AppShell />,
+    element: <StoreDoor />,
     children: [
       pageRoute(STORE_PATHS.home, HomePage),
       pageRoute(STORE_PATHS.shop, ShopPage),
@@ -105,6 +106,7 @@ export const storeRoutes: RouteObject[] = [
       pageRoute(STORE_PATHS.page, PolicyPage),
       pageRoute(STORE_PATHS.contact, ContactPage),
       pageRoute(STORE_PATHS.legal, LegalPage),
+      pageRoute(STORE_PATHS.howWeOrder, RankingPage),
       pageRoute(STORE_PATHS.grievance, GrievancePage),
       { ...pageRoute('*', NotFoundPage), id: NOT_FOUND_ROUTE_ID },
     ],

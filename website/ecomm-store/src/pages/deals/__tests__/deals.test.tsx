@@ -44,6 +44,12 @@ describe('/deals', () => {
     expect(at()).toBe('/deals?min=20');
   });
 
+  it('shows no clock for a sale nothing is in', async () => {
+    const { asked } = await openDeals({ EcommStoreSearch: { storeSearch: searchPage([]) }, EcommStoreHome: { storeHome: [section('FLASH_SALE', { title: 'Empty sale', ends_at: '2099-01-01T00:00:00.000Z' })] } });
+    await waitFor(() => expect(asked('EcommStoreSearch').some((v) => (v.input as StoreSearchInput).flash_sale === 'section-FLASH_SALE')).toBe(true));
+    expect(screen.queryByText('Empty sale')).toBeNull();
+  });
+
   it('shows no clock for a sale without an end', async () => {
     await openDeals({ EcommStoreHome: { storeHome: [section('FLASH_SALE', { title: 'Always on', discount_tiers: [20] })] } });
     expect(await screen.findByRole('button', { name: '20%+ off' })).toBeTruthy();

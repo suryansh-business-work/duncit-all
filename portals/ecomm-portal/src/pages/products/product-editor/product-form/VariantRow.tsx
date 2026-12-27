@@ -28,7 +28,7 @@ const VARIANT_GRID = {
 } as const;
 
 /**
- * One variant — its option, code, price, MRP, stock, its own packed parcel
+ * One variant — its option, code, price, MRP, sale price, stock, its own packed parcel
  * (blank values fall back to the product's) and photos — with move and remove.
  */
 export default function VariantRow({ control, setValue, index, isFirst, isLast, onMoveUp, onMoveDown, onRemove }: Readonly<VariantRowProps>) {
@@ -67,6 +67,7 @@ export default function VariantRow({ control, setValue, index, isFirst, isLast, 
         />
         <RhfNumberField control={control} name={`variants.${index}.price`} label={t('ecommPortal.products.price')} testId="product-variant-price" />
         <RhfNumberField control={control} name={`variants.${index}.mrp`} label={t('ecommPortal.products.mrp')} testId="product-variant-mrp" />
+        <RhfNumberField control={control} name={`variants.${index}.sale_price`} label={t('ecommPortal.productEditor.salePrice')} testId="product-variant-sale-price" />
         <RhfNumberField control={control} name={`variants.${index}.stock`} label={t('ecommPortal.productEditor.stock')} whole testId="product-variant-stock" />
       </Box>
       <PackagingFields control={control} setValue={setValue} t={t} prefix={`variants.${index}.`} productFields={false} />

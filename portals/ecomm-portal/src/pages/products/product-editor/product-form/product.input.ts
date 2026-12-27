@@ -1,5 +1,5 @@
 import { numberText, splitLines, toNumber, toOptionalInt } from '../../../../lib/format';
-import type { StoreProduct, StoreProductVariant } from '../../queries';
+import type { ProductFacts, StoreProduct, StoreProductVariant } from '../../queries';
 import type { ProductValues, VariantValues } from './product.types';
 
 /** A zero the server stores for "not set yet" reads as a blank box. */
@@ -16,12 +16,24 @@ const isFullFaq = (faq: { question: string; answer: string }) => faq.question !=
 /** A variant row added and left empty is dropped rather than saved blank. */
 const isFilledVariant = (v: VariantValues) => [v.option_label, v.sku, v.price, v.stock].some(Boolean);
 
+const factsOf = (facts: ProductFacts): ProductFacts => ({
+  seller: facts.seller,
+  manufacturer: facts.manufacturer,
+  country_of_origin: facts.country_of_origin,
+  importer: facts.importer,
+  net_quantity: facts.net_quantity,
+  best_before: facts.best_before,
+  customer_care: facts.customer_care,
+  return_shipping: facts.return_shipping,
+});
+
 const toVariantValues = (v: StoreProductVariant): VariantValues => ({
   id: v.id,
   option_label: v.option_label,
   sku: v.sku,
   price: blankZero(v.price),
   mrp: blankZero(v.mrp),
+  sale_price: blankZero(v.sale_price),
   stock: numberText(v.stock),
   weight_kg: blankZero(v.weight_kg),
   length_cm: blankZero(v.length_cm),
@@ -36,6 +48,7 @@ const toVariantInput = (v: VariantValues) => ({
   sku: v.sku,
   price: toNumber(v.price),
   mrp: toNumber(v.mrp),
+  sale_price: toNumber(v.sale_price),
   stock: intOrZero(v.stock),
   weight_kg: toNumber(v.weight_kg),
   length_cm: toNumber(v.length_cm),
@@ -70,7 +83,6 @@ const blankProduct = (): ProductValues => ({
   shelf_life_days: '',
   title: '',
   slug: '',
-  badge: '',
   featured: false,
   sort_rank: '',
   pet_type_ids: [],
@@ -91,6 +103,10 @@ const blankProduct = (): ProductValues => ({
   max_per_order: '',
   offer_text: '',
   faqs: [],
+  sale_price: '',
+  sale_starts_at: '',
+  sale_ends_at: '',
+  facts: { seller: '', manufacturer: '', country_of_origin: '', importer: '', net_quantity: '', best_before: '', customer_care: '', return_shipping: '' },
 });
 
 const fromProduct = (p: StoreProduct): ProductValues => ({
@@ -118,7 +134,7 @@ const fromProduct = (p: StoreProduct): ProductValues => ({
   shelf_life_days: p.shelf_life_days === null ? '' : numberText(p.shelf_life_days),
   title: p.title,
   slug: p.slug,
-  badge: p.badge,
+
   featured: p.featured,
   sort_rank: blankZero(p.sort_rank),
   pet_type_ids: p.pet_type_ids,
@@ -139,6 +155,11 @@ const fromProduct = (p: StoreProduct): ProductValues => ({
   max_per_order: blankZero(p.max_per_order),
   offer_text: p.offer_text,
   faqs: p.faqs.map((faq) => ({ question: faq.question, answer: faq.answer })),
+  sale_price: blankZero(p.sale_price),
+  sale_starts_at: p.sale_starts_at ?? '',
+  sale_ends_at: p.sale_ends_at ?? '',
+  // Picked one by one: the answer also carries __typename, which the input refuses.
+  facts: factsOf(p.facts),
 });
 
 /** The form's values for a saved product, or blank ones for a new product. */
@@ -167,6 +188,9 @@ export const toProductInput = (values: ProductValues) => ({
   return_window_days: toOptionalInt(values.return_window_days),
   max_per_order: intOrZero(values.max_per_order),
   faqs: values.faqs.filter(isFullFaq),
+  sale_price: toNumber(values.sale_price),
+  sale_starts_at: values.sale_starts_at || null,
+  sale_ends_at: values.sale_ends_at || null,
 });
 
 export type ProductInput = ReturnType<typeof toProductInput>;

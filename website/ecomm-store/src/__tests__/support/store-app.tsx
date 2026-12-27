@@ -89,7 +89,7 @@ export async function openStore(path: string, answers: Answers = {}) {
     try {
       return json({ data: typeof answer === 'function' ? await (answer as (v: Variables) => unknown)(variables) : answer });
     } catch (error) {
-      return json({ errors: [{ message: (error as Error).message }] });
+      return json({ errors: [{ message: (error as Error).message, extensions: (error as { extensions?: unknown }).extensions }] });
     }
   });
   const router = createMemoryRouter(storeRoutes, { initialEntries: [path] });

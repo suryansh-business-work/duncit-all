@@ -46,13 +46,19 @@ const BADGE_SX = {
   fontSize: '0.875rem',
 } as const;
 
+/** The one tag a card carries: "Bestseller" when units sold say so, else that few are left. */
+const badgeKey = (product: StoreProductCard): string => {
+  if (product.is_bestseller) return 'ecommStore.card.bestseller';
+  return product.low_stock && product.in_stock ? 'ecommStore.card.lowStock' : '';
+};
+
 /**
  * The shelf card: the photo with its badge and heart, the name and rating, then
  * the price beside a small "Add" button (the quantity pill once it is in the cart).
  */
 export function ProductCard({ product }: Readonly<{ product: StoreProductCard }>) {
   const { t } = useStoreT();
-  const badge = product.badge || (product.low_stock && product.in_stock ? t('ecommStore.card.lowStock') : '');
+  const badge = badgeKey(product);
   return (
     <Stack component="article" className="product-card" sx={{ height: '100%' }}>
       <Box sx={{ position: 'relative', bgcolor: tintAt(0), borderRadius: { xs: `${T.radius.panel}px`, md: `${T.radius.card}px` }, overflow: 'hidden' }}>
@@ -60,7 +66,7 @@ export function ProductCard({ product }: Readonly<{ product: StoreProductCard }>
           <StoreImage src={product.image_url} alt={product.title} {...PHOTO} sx={PHOTO_SX} />
           {product.hover_image_url ? <StoreImage src={product.hover_image_url} alt="" {...PHOTO} sx={HOVER_SWAP_SX} /> : null}
         </Link>
-        {badge ? <Chip label={badge} sx={BADGE_SX} /> : null}
+        {badge ? <Chip label={t(badge)} sx={BADGE_SX} /> : null}
         <WishlistButton
           productId={product.id}
           productTitle={product.title}

@@ -123,6 +123,14 @@ describe('canonical links follow the Tech-portal ecomm_url', () => {
     expect(xml).toContain(`<loc>${SITE}/p/kibble</loc>`);
   });
 
+  it('a switched-off store hides the shop from search but not its legal and complaint pages', async () => {
+    answers.set(SEO_SETTINGS, { storeSettings: { ...settings, store_enabled: false } });
+    expect((await headFor('/shop'))?.meta).toMatchObject({ noindex: true });
+    const legal = await headFor('/legal');
+    expect(legal?.meta.noindex ?? false).toBe(false);
+    expect(legal?.meta.title).toContain('Legal');
+  });
+
   it('a later answer from the Tech portal lands on the next request', async () => {
     expect(robotsTxt()).toContain(`Sitemap: ${SITE}/sitemap.xml`);
     setProductDomains({ ecomm_url: 'https://store.example.com' });

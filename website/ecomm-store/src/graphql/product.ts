@@ -8,6 +8,20 @@ export interface StoreRef {
   slug: string;
 }
 
+/** What the operator states about the goods; a blank one is not shown. */
+export interface StoreProductFacts {
+  seller: string;
+  manufacturer: string;
+  importer: string;
+  country_of_origin: string;
+  net_quantity: string;
+  best_before: string;
+  /** Days a sealed unit stays good; null when not stated. */
+  shelf_life_days: number | null;
+  customer_care: string;
+  return_shipping: string;
+}
+
 export interface StoreVariant {
   id: string;
   label: string;
@@ -16,6 +30,8 @@ export interface StoreVariant {
   price: number;
   mrp: number;
   discount_pct: number;
+  lowest_price_30d: number | null;
+  sale_ends_at: string | null;
   available: number;
   in_stock: boolean;
   images: string[];
@@ -40,10 +56,14 @@ export interface StoreProduct {
   price: number;
   mrp: number;
   discount_pct: number;
+  lowest_price_30d: number | null;
+  /** When the sale price ends; null when it is the regular price. */
+  sale_ends_at: string | null;
+  facts: StoreProductFacts;
   has_variants: boolean;
   in_stock: boolean;
   low_stock: boolean;
-  badge: string;
+  is_bestseller: boolean;
   rating: number;
   rating_count: number;
   short_description: string;
@@ -85,10 +105,23 @@ export const STORE_PRODUCT: TypedDocumentNode<{ storeProduct: StoreProduct | nul
       price
       mrp
       discount_pct
+      lowest_price_30d
+      sale_ends_at
+      facts {
+        seller
+        manufacturer
+        importer
+        country_of_origin
+        net_quantity
+        best_before
+        shelf_life_days
+        customer_care
+        return_shipping
+      }
       has_variants
       in_stock
       low_stock
-      badge
+      is_bestseller
       rating
       rating_count
       short_description
@@ -109,6 +142,8 @@ export const STORE_PRODUCT: TypedDocumentNode<{ storeProduct: StoreProduct | nul
         price
         mrp
         discount_pct
+        lowest_price_30d
+        sale_ends_at
         available
         in_stock
         images
@@ -145,6 +180,8 @@ export interface StoreDeliveryCheck {
   etd: string;
   courier_name: string;
   cod_available: boolean;
+  /** What delivering one costs now (0 = free); null when the courier could not say. */
+  delivery_charge: number | null;
 }
 
 export const DELIVERY_CHECK: TypedDocumentNode<{ storeDeliveryCheck: StoreDeliveryCheck }, { product_id: string; variant_id?: string | null; pincode: string }> = gql`
@@ -156,6 +193,7 @@ export const DELIVERY_CHECK: TypedDocumentNode<{ storeDeliveryCheck: StoreDelive
       etd
       courier_name
       cod_available
+      delivery_charge
     }
   }
 `;

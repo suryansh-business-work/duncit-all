@@ -44,6 +44,7 @@ export const makeVenue = (over: Partial<AdminVenueDetail> = {}): AdminVenueDetai
   venue_no: 'DUN-VEN-2210',
   owner_user_id: 'user-9',
   step_completed: 6,
+  setup_progress: null,
   venue_name: 'The Board Room Cafe',
   venue_type: 'Cafe',
   status: 'APPROVED',

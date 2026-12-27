@@ -207,7 +207,7 @@ export const PARTNER_ONBOARDING_DOCS: FieldDocs = {
   // ── Venue review and admin edits ──
   'MUTATION:approveVenue': {
     summary:
-      'Approves a venue: status APPROVED, so it is listed and bookable, and the VENUE_OWNER role on its owner. On the first approval only, the owner gets the welcome and a venue-live message by WhatsApp and email. Approving again just updates the note and tags. Super, city and zonal admins and the onboarding desk only.',
+      'Approves a venue: status APPROVED, so it is listed and bookable, and the VENUE_OWNER role on its owner. On the first approval only, the owner gets the welcome and a venue-live message by WhatsApp and email. Refused with the missing fields named while the venue has no city, category, venue type or capacity (Venue.setup_progress shows them). Approving again just updates the note and tags. Super, city and zonal admins and the onboarding desk only.',
     args: { venue_doc_id: VENUE_ID, notes: 'Reviewer note. Left out, the saved note stays.', tags: TAGS },
   },
   'MUTATION:rejectVenue': {
@@ -230,7 +230,7 @@ export const PARTNER_ONBOARDING_DOCS: FieldDocs = {
   },
   'MUTATION:adminUpdateVenue': {
     summary:
-      "Edits any venue's record at any status. Documents and owner details are replaced (owner_dob left out is cleared); a blank GSTIN clears it. A status change needs an admin or the onboarding desk; APPROVED grants the owner role but sends no welcome (approveVenue does). A bank change here sends no alert.",
+      "Edits any venue's record at any status. Documents and owner details are replaced (owner_dob left out is cleared); a blank GSTIN clears it. A status change needs an admin or the onboarding desk; APPROVED grants the owner role but sends no welcome (approveVenue does), and is refused on the same missing fields. A bank change here sends no alert.",
     args: {
       venue_doc_id: VENUE_ID,
       ...VENUE_STEP1,

@@ -487,6 +487,52 @@ export const venueTypeDefs = /* GraphQL */ `
     cancellation: VenueCancellationPolicyInput
   }
 
+  "One page of a venue's setup, the same list on every app."
+  enum VenueSetupSectionKey {
+    DETAILS
+    TYPE_CAPACITY
+    AMENITIES
+    LEAVES
+    FEES
+    PRICE_RULES
+    CANCELLATION
+    PAYOUT
+  }
+
+  "One thing a venue fills in while it is set up."
+  enum VenueSetupField {
+    CITY
+    CATEGORY
+    COVER_PHOTO
+    VENUE_TYPE
+    CAPACITY
+    AMENITIES
+    FACILITIES
+    SECURITY
+    HOLIDAYS
+    MIN_BUSINESS
+    PRICE_RULES
+    CANCELLATION
+    PAYOUT_ACCOUNT
+  }
+
+  type VenueSetupSection {
+    key: VenueSetupSectionKey!
+    "Bookings break or go unprotected without it."
+    required: Boolean!
+    done: Int!
+    total: Int!
+    missing: [VenueSetupField!]!
+  }
+
+  type VenueSetupProgress {
+    "Filled fields out of all of them, 0 to 100."
+    percent: Int!
+    "Every required field is filled."
+    ready: Boolean!
+    sections: [VenueSetupSection!]!
+  }
+
   type Venue {
     id: ID!
     owner_user_id: ID!
@@ -567,6 +613,8 @@ export const venueTypeDefs = /* GraphQL */ `
     "Admin-set cap on monthly host Pod Requests; null = the default of 10."
     host_requests_limit_override: Int
     settings: VenueSettings!
+    "How far the venue is set up, for its owner and staff. Null on the public venue queries."
+    setup_progress: VenueSetupProgress
     step_completed: Int!
     "Permanent human id (VEN-000001) — Onboarded Venues table."
     venue_no: String
@@ -827,6 +875,7 @@ export const venueTypeDefs = /* GraphQL */ `
     updateApprovedVenue(venue_id: ID!, input: UpdateApprovedVenueInput!): Venue!
     "Owner sets up their venue's type, capacity, amenities and food settings, at any status."
     updateVenueSetup(venue_id: ID!, input: VenueSetupInput!): Venue!
+    "Refused (VENUE_SETUP_INCOMPLETE) while the venue has no city, category, venue type or capacity."
     approveVenue(venue_doc_id: ID!, notes: String, tags: [String!]): Venue!
     rejectVenue(venue_doc_id: ID!, notes: String!): Venue!
     adminCreateVenue(

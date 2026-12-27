@@ -77,14 +77,16 @@ export function HelpColumn() {
 /** About the store, how to reach it, Earn with Duncit, the social pages, then the operator's extra links (Sections). */
 export function AboutColumn() {
   const { t } = useStoreT();
-  const { support_email: email, support_phone: phone, social_links: social, footer_links: extra } = useStoreSettings();
+  const { support_email: email, social_links: social, footer_links: extra } = useStoreSettings();
   return (
     <FooterColumn title={t('ecommStore.footer.about')}>
       <Link component={RouterLink} to={paths.page('about')}>
         {t('ecommStore.pages.about')}
       </Link>
       {email ? <Link href={`mailto:${email}`}>{email}</Link> : null}
-      {phone ? <Link href={`tel:${phone}`}>{phone}</Link> : null}
+      <Link component={RouterLink} to={paths.blog}>
+        {t('ecommStore.blog.title')}
+      </Link>
       <Link href={earnwithUrl()} target="_blank" rel="noopener noreferrer" data-testid="footer-earn">
         {t('ecommStore.menu.earnWith')}
         <NewTabHint />

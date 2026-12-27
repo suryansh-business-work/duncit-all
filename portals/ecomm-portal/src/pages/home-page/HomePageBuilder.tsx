@@ -1,9 +1,9 @@
 import { useMemo, type ReactNode } from 'react';
 import { useQuery } from '@apollo/client/react';
-import { Chip, Stack, Typography } from '@mui/material';
-import { useDateFormat } from '@duncit/app-settings';
+import { Chip, Stack } from '@mui/material';
 import { useTranslation } from '@duncit/shell';
 import ListEditorPage from '../../components/ListEditorPage';
+import ShowWindow from '../../components/ShowWindow';
 import ViewOnStoreButton from '../../components/ViewOnStoreButton';
 import { useListEditor } from '../../components/useListEditor';
 import { storeLinks } from '../../lib/store-links';
@@ -18,20 +18,11 @@ const DOCS = { save: SAVE_SECTION, remove: DELETE_SECTION, reorder: REORDER_SECT
 /** A section's kind, and the schedule it shows in when one is set. */
 function SectionMeta({ section }: Readonly<{ section: StoreSection }>) {
   const { t } = useTranslation();
-  const { formatDateTime } = useDateFormat();
-  const from = section.starts_at ? formatDateTime(section.starts_at) : t('ecommPortal.homePage.now');
-  const to = section.ends_at ? formatDateTime(section.ends_at) : t('ecommPortal.homePage.forever');
-  const scheduled = Boolean(section.starts_at || section.ends_at);
-  const schedule = scheduled ? t('ecommPortal.homePage.schedule', { vars: { from, to } }) : '';
   return (
     <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap', mt: 0.5 }}>
       <Chip size="small" variant="outlined" label={t(SECTION_KIND_KEYS[section.kind])} />
       {!section.is_active && <Chip size="small" variant="outlined" label={t('shell.common.inactive')} />}
-      {schedule && (
-        <Typography variant="caption" component="span" sx={{ color: 'text.secondary' }}>
-          {schedule}
-        </Typography>
-      )}
+      <ShowWindow from={section.starts_at} to={section.ends_at} />
     </Stack>
   );
 }

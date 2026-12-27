@@ -51,6 +51,9 @@ const earnSection: StoreHomeSection = {
   brands: [],
   discount_tiers: [],
   ends_at: null,
+  tabs: [],
+  posts: [],
+  reviews: [],
 };
 
 describe('links to other Duncit sites follow the Tech-portal product domains', () => {
@@ -76,6 +79,9 @@ describe('links to other Duncit sites follow the Tech-portal product domains', (
       subtitle: '',
       image_url: '',
       mobile_image_url: '',
+      dark_image_url: '',
+      dark_mobile_image_url: '',
+      video_url: '',
       cta_label: '',
       link: 'https://promo.example.com/earn',
     };

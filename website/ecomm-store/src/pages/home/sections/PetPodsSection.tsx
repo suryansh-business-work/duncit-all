@@ -14,7 +14,7 @@ import type { SectionProps } from './types';
 
 const SHOWN = 3;
 
-/** PET_PODS: the next few pet pods beside their heading. Hidden while none is coming up. */
+/** PET_PODS: the next few pet pods beside their heading; while none is coming up, the last few that were. Hidden when there are neither. */
 export function PetPodsSection({ section }: Readonly<SectionProps>) {
   const { t } = useStoreT();
   const { data, error } = useQuery(STORE_PET_PODS, { variables: { limit: SHOWN } });
@@ -31,6 +31,7 @@ export function PetPodsSection({ section }: Readonly<SectionProps>) {
         <Typography color="text.secondary" sx={{ mt: '16px', fontSize: '1.125rem', maxWidth: '24em' }}>
           {section.subtitle || t('ecommStore.pods.pitch')}
         </Typography>
+        {pods[0].ended ? <Typography sx={{ mt: '12px', maxWidth: '26em' }}>{t('ecommStore.pods.pastNote')}</Typography> : null}
         <DuncitButton component={RouterLink} to={paths.petPods} variant="outlined" size="large" sx={{ mt: '24px' }}>
           {t('ecommStore.pods.seeAll')}
         </DuncitButton>

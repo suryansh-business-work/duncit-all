@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { ThemeProvider, createTheme } from '@mui/material';
-import { MemoryRouter } from 'react-router';
 
 /** The console's shipped words, so what is asserted is what the operator reads. */
 vi.mock('@duncit/shell', async () => {
@@ -56,7 +55,7 @@ const openForm = (initial: StoreProduct | null) => {
   const onSave = vi.fn(async (_input: ReturnType<typeof toProductInput>) => null);
   const actions: { submitAs?: SubmitAs } = {};
   renderConsole(
-    <ThemeProvider theme={createTheme()}><MemoryRouter>
+    <ThemeProvider theme={createTheme()}>
       <ProductForm
         initial={initial}
         onSave={onSave}
@@ -65,7 +64,7 @@ const openForm = (initial: StoreProduct | null) => {
           return null;
         }}
       />
-    </MemoryRouter></ThemeProvider>,
+    </ThemeProvider>,
     ANSWERS,
   );
   const save = () => act(async () => actions.submitAs?.('DRAFT'));
@@ -179,11 +178,11 @@ describe('a sale price in the editor', () => {
 
 describe('product facts in the products table', () => {
   const rows = [product({ id: 'a', facts_missing: ['seller'] }), product({ id: 'b', facts_missing: ['seller', 'importer'] }), product({ id: 'c' })];
-  const fetchRows = async () => ({ rows });
+  const fetchRows = async () => rows;
 
   function FactsColumn() {
     const columns = useProductColumns().filter((column) => column.field === 'facts') as unknown as DuncitColumn<{ id: string }>[];
-    return <DuncitTable columns={columns} fetchRows={fetchRows} emptyText="none" />;
+    return <DuncitTable columns={columns} fetchRows={fetchRows} ariaLabel="products" />;
   }
 
   it('flags each incomplete product and names what is missing', async () => {

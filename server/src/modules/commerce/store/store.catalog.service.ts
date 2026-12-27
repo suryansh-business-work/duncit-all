@@ -1,5 +1,5 @@
 import { Types, type PipelineStage } from 'mongoose';
-import { ProductReviewModel } from '@modules/venues/productReview/productReview.model';
+import { ProductReviewModel, SHOWN_REVIEWS } from '@modules/venues/productReview/productReview.model';
 import { productReviewService } from '@modules/venues/productReview/productReview.service';
 import { StoreBrandModel, StoreCategoryModel, StoreFacetModel, StorePetTypeModel } from './storeTaxonomy.model';
 import { StoreCollectionModel, StoreHomeSectionModel, type IStoreCollection } from './storeMerch.model';
@@ -36,7 +36,7 @@ export async function ratingsFor(ids: readonly unknown[]): Promise<Map<string, R
   const objectIds = toObjectIds(ids);
   if (objectIds.length === 0) return new Map();
   const rows = await ProductReviewModel.aggregate<{ _id: Types.ObjectId; average: number; count: number }>([
-    { $match: { product_id: { $in: objectIds } } },
+    { $match: { product_id: { $in: objectIds }, ...SHOWN_REVIEWS } },
     { $group: { _id: '$product_id', average: { $avg: '$rating' }, count: { $sum: 1 } } },
   ]);
   return new Map(rows.map((r) => [String(r._id), { average: round1(r.average), count: r.count }]));
@@ -184,7 +184,7 @@ const RATING_STAGES = (): PipelineStage[] => [
       from: ProductReviewModel.collection.name,
       let: { pid: '$_id' },
       pipeline: [
-        { $match: { $expr: { $eq: ['$product_id', '$$pid'] } } },
+        { $match: { ...SHOWN_REVIEWS, $expr: { $eq: ['$product_id', '$$pid'] } } },
         { $group: { _id: null, avg: { $avg: '$rating' }, count: { $sum: 1 } } },
       ],
       as: '_reviews',

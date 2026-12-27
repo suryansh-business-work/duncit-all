@@ -478,7 +478,6 @@
   "legal_create_policy",
   "legal_delete_contract",
   "legal_delete_legal_document",
-  "legal_delete_policy",
   "legal_legal_document",
   "legal_legal_document_stats",
   "legal_legal_document_stats_table",

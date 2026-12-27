@@ -18,19 +18,17 @@ export function CategoryGridSection({ section }: Readonly<SectionProps>) {
       <SectionHeading title={title} subtitle={section.subtitle} />
       <Box
         component="ul"
-        sx={{ listStyle: 'none', p: 0, m: 0, display: 'grid', gap: { xs: 1.5, md: 2 }, gridTemplateColumns: { xs: 'repeat(3, minmax(0, 1fr))', md: 'repeat(6, minmax(0, 1fr))' } }}
+        sx={{ listStyle: 'none', p: 0, m: 0, display: 'grid', gap: { xs: 1.5, md: 2 }, gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', md: `repeat(${Math.min(Math.max(section.categories.length, 4), 6)}, minmax(0, 1fr))` } }}
       >
         {section.categories.map((category) => (
           <Box component="li" key={category.id}>
             <ButtonBase
               component={RouterLink}
               to={paths.category(category.slug)}
-              sx={{ width: '100%', borderRadius: `${T.radius.card}px`, bgcolor: T.brandTint, p: 1.25, display: 'block', textAlign: 'center' }}
+              sx={{ width: '100%', borderRadius: `${T.radius.card}px`, bgcolor: T.brandTint, p: '14px', display: 'block', textAlign: 'center' }}
             >
-              <Box sx={{ bgcolor: T.surface, borderRadius: `${T.radius.panel}px`, overflow: 'hidden', mb: 1 }}>
-                <StoreImage src={category.image_url} alt="" width={160} height={160} sx={{ objectFit: 'contain' }} />
-              </Box>
-              <Typography sx={{ fontWeight: 800 }}>{category.name}</Typography>
+              <StoreImage src={category.image_url} alt="" width={280} height={280} />
+              <Typography sx={{ fontWeight: 600, py: '8px' }}>{category.name}</Typography>
             </ButtonBase>
           </Box>
         ))}
@@ -39,7 +37,7 @@ export function CategoryGridSection({ section }: Readonly<SectionProps>) {
   );
 }
 
-/** Brand logos on round white panels, each opening that brand's shelf. */
+/** Brand logos, whole, on square white panels, each opening that brand's shelf. */
 export function BrandsSection({ section }: Readonly<SectionProps>) {
   const { t } = useStoreT();
   if (section.brands.length === 0) return null;
@@ -50,11 +48,11 @@ export function BrandsSection({ section }: Readonly<SectionProps>) {
       <Stack component="ul" direction="row" spacing={1.5} sx={{ listStyle: 'none', p: 0, m: 0, overflowX: 'auto', pb: 1 }}>
         {section.brands.map((brand) => (
           <Stack component="li" key={brand.id} sx={{ flexShrink: 0 }}>
-            <ButtonBase component={RouterLink} to={paths.brand(brand.slug)} sx={{ borderRadius: `${T.radius.card}px`, flexDirection: 'column', gap: 1, p: 1, width: 112 }}>
-              <Box sx={{ width: 88, height: 88, borderRadius: '50%', bgcolor: T.surface, border: 1, borderColor: T.border, overflow: 'hidden', display: 'grid', placeItems: 'center' }}>
-                <StoreImage src={brand.logo_url} alt="" width={72} height={72} sx={{ objectFit: 'contain', width: 72 }} />
+            <ButtonBase component={RouterLink} to={paths.brand(brand.slug)} sx={{ borderRadius: `${T.radius.card}px`, flexDirection: 'column', gap: 1, p: 1, width: 152 }}>
+              <Box sx={{ width: 136, borderRadius: `${T.radius.card}px`, bgcolor: T.surface, border: 1, borderColor: T.border, overflow: 'hidden' }}>
+                <StoreImage src={brand.logo_url} alt="" width={136} height={136} />
               </Box>
-              <Typography variant="body2" sx={{ fontWeight: 700 }} noWrap>
+              <Typography variant="body2" sx={{ fontWeight: 600 }} noWrap>
                 {brand.name}
               </Typography>
             </ButtonBase>

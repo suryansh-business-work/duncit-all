@@ -26,9 +26,8 @@ export function UspStripSection({ section }: Readonly<SectionProps>) {
           display: 'grid',
           rowGap: 3,
           gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', md: `repeat(${columns}, minmax(0, 1fr))` },
-          bgcolor: T.surface,
+          bgcolor: T.brandTint,
           borderRadius: `${T.radius.card}px`,
-          boxShadow: T.shadow,
           px: { xs: 2, md: 3 },
           py: { xs: 2.5, md: 3.5 },
         }}
@@ -49,7 +48,7 @@ export function UspStripSection({ section }: Readonly<SectionProps>) {
           >
             <ItemIcon src={item.image_url} plate={48} icon={32} />
             <Stack sx={{ minWidth: 0 }}>
-              <Typography sx={{ fontWeight: 800, lineHeight: 1.3 }}>{item.title}</Typography>
+              <Typography sx={{ fontWeight: 600, lineHeight: 1.3 }}>{item.title}</Typography>
               {item.subtitle ? (
                 <Typography variant="body2" color="text.secondary">
                   {item.subtitle}

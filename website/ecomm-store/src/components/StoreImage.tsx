@@ -21,7 +21,8 @@ interface StoreImageProps {
 /**
  * A catalogue image: resized by the CDN to the width it paints at, lazy by
  * default, and swapped for the bundled placeholder when the URL is blank or
- * fails to load.
+ * fails to load. The whole picture always shows: a box of another shape leaves
+ * room beside it, never cuts it.
  */
 export function StoreImage({ src, alt, width, height, eager = false, sx }: Readonly<StoreImageProps>) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
@@ -41,7 +42,7 @@ export function StoreImage({ src, alt, width, height, eager = false, sx }: Reado
       decoding="async"
       onError={() => setFailedSrc(src)}
       sx={mergeSx(
-        { display: 'block', width: '100%', height: 'auto', aspectRatio: `${width} / ${height}`, objectFit: 'cover' },
+        { display: 'block', width: '100%', height: 'auto', aspectRatio: `${width} / ${height}`, objectFit: 'contain' },
         sx,
       )}
     />

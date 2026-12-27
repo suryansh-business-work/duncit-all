@@ -58,6 +58,9 @@ export const appConfig = {
       icon: 'storefront',
       children: [
         { label: 'Sections', labelKey: 'ecommPortal.nav.sections', to: '/sections', icon: 'image' },
+        { label: 'Banners & strips', labelKey: 'ecommPortal.nav.banners', to: '/banners', icon: 'campaign' },
+        { label: 'Occasion looks', labelKey: 'ecommPortal.nav.occasions', to: '/occasions', icon: 'celebration' },
+        { label: 'Blog', labelKey: 'ecommPortal.nav.blog', to: '/blog', icon: 'newspaper' },
         { label: 'Reviews', labelKey: 'ecommPortal.nav.reviews', to: '/reviews', icon: 'feedback' },
       ],
     },

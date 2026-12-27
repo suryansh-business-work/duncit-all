@@ -8,7 +8,7 @@ import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded';
 import { CircleButton } from '../../../../components/CircleButton';
 import { useStoreT } from '../../../../i18n';
 import { useSwipe } from '../../../../lib/useSwipe';
-import { FULL_BLEED_SX, GUTTER } from '../../../../theme/layout';
+import { FULL_BLEED_SX, GUTTER, PAGE_WIDTH } from '../../../../theme/layout';
 import { STORE_TOKENS as T } from '../../../../theme/tokens';
 import type { SectionProps } from '../types';
 import { CarouselDots } from './CarouselDots';
@@ -17,11 +17,11 @@ import { useCarousel } from './useCarousel';
 
 const CONTROL_SX = { width: 48, height: 48 } as const;
 
-/** The white pill in the band's corner holding every control, so they read on any picture. */
+/** Every control in one white pill: under the words from a tablet up, along the bottom on a phone. */
 const CONTROLS_SX = {
   position: 'absolute',
-  left: { xs: GUTTER.xs, md: 'auto' },
-  right: { xs: GUTTER.xs, md: `max(${GUTTER.md}, calc(50vw - ${T.contentMax / 2}px + ${GUTTER.md}))` },
+  left: { xs: GUTTER.xs, md: `max(${GUTTER.md}, calc(${PAGE_WIDTH} / 2 - ${T.contentMax / 2}px + ${GUTTER.md}))` },
+  right: { xs: GUTTER.xs, sm: 'auto' },
   bottom: { xs: '16px', md: '28px' },
   alignItems: 'center',
   gap: '4px',

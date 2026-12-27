@@ -363,6 +363,12 @@ async function bootstrap() {
     const result = await migrateHomeDesign();
     if (result.sections_added > 0) logs.server.info('bootstrap', 'storeHomeDesign', result);
   });
+  // Pet-store tickets leave Duncit's support queue for the store's own.
+  await safeSeed('storeTickets', async () => {
+    const { moveStoreTickets } = await import('@modules/commerce/storeSupport/storeTicket.migration');
+    const result = await moveStoreTickets();
+    if (result.moved > 0) logs.server.info('bootstrap', 'storeTickets', result);
+  });
   await safeSeed('settings', () => settingsService.seedDefaults());
   // Marketing → Occasions: ship any built-in festival look the database does not have yet.
   await safeSeed('occasions', async () => {

@@ -19,6 +19,7 @@ export const paths = {
   order: (orderNo: string) => `/account/orders/${encodeURIComponent(orderNo)}`,
   addresses: '/account/addresses',
   returns: '/account/returns',
+  support: '/account/support',
   petProfile: '/account/pet',
   autoship: '/autoship',
   track: '/track',
@@ -30,6 +31,8 @@ export const paths = {
   legal: '/legal',
   howWeOrder: '/how-we-order-products',
   grievance: '/grievance',
+  blog: '/blog',
+  blogPost: (slug: string) => `/blog/${encodeURIComponent(slug)}`,
   page: (slug: string) => `/pages/${slug}`,
 } as const;
 

@@ -8,6 +8,7 @@ import { firstFilled } from '../src/lib/text';
 import { askApi } from './api';
 import { siteUrl } from './config';
 import {
+  SEO_BLOG_POST,
   SEO_BRANDS,
   SEO_CATEGORY,
   SEO_COLLECTION,
@@ -15,13 +16,14 @@ import {
   SEO_PET_TYPE,
   SEO_PRODUCT,
   SEO_SETTINGS,
+  type SeoBlogPost,
   type SeoBrand,
   type SeoPage,
   type SeoProduct,
   type SeoSettings,
   type SeoShelf,
 } from './documents';
-import { breadcrumbList, faqPageLd, productLd, type Crumb } from './structured';
+import { blogPostLd, breadcrumbList, faqPageLd, productLd, type Crumb } from './structured';
 
 /** What a page's head carries: the social/SEO tags, any structured data, and the favicon. */
 export interface PageHead {
@@ -50,6 +52,7 @@ const FIXED_TITLES: Record<string, string> = {
   '/legal': 'ecommStore.legal.title',
   '/how-we-order-products': 'ecommStore.ranking.title',
   '/grievance': 'ecommStore.complaint.title',
+  '/blog': 'ecommStore.blog.title',
   '/track': 'ecommStore.track.title',
   '/cart': 'ecommStore.cart.title',
   '/account': 'ecommStore.account.title',
@@ -201,7 +204,25 @@ async function pageHead(s: SeoSettings, slug: string, path: string): Promise<Pag
   };
 }
 
-type RouteKind = ShelfKind | 'product' | 'brand' | 'page';
+async function blogHead(s: SeoSettings, slug: string, path: string): Promise<PageHead | null> {
+  const data = await askApi<{ storeBlogPost: SeoBlogPost | null }>(SEO_BLOG_POST, { slug });
+  const post = data?.storeBlogPost;
+  if (!post) return null;
+  const url = `${siteUrl()}${path}`;
+  const description = clip(firstFilled(post.seo_description, post.excerpt, s.seo_description));
+  const crumbs: Crumb[] = [
+    { name: s.store_name, url: `${siteUrl()}/` },
+    { name: copy('ecommStore.blog.title'), url: `${siteUrl()}/blog` },
+    { name: post.title, url },
+  ];
+  return {
+    meta: { title: firstFilled(post.seo_title, post.title), description, url, siteName: s.store_name, imageUrl: post.image_url || s.og_image_url || null, largeImage: Boolean(post.image_url) },
+    structured: [blogPostLd(post, url, description, s.store_name), breadcrumbList(crumbs)],
+    favicon: faviconOf(s),
+  };
+}
+
+type RouteKind = ShelfKind | 'product' | 'brand' | 'page' | 'blog';
 
 const ROUTES: Array<{ pattern: RegExp; kind: RouteKind }> = [
   { pattern: /^\/p\/([^/]+)\/?$/, kind: 'product' },
@@ -210,12 +231,14 @@ const ROUTES: Array<{ pattern: RegExp; kind: RouteKind }> = [
   { pattern: /^\/pet\/([^/]+)\/?$/, kind: 'pet' },
   { pattern: /^\/brand\/([^/]+)\/?$/, kind: 'brand' },
   { pattern: /^\/pages\/([^/]+)\/?$/, kind: 'page' },
+  { pattern: /^\/blog\/([^/]+)\/?$/, kind: 'blog' },
 ];
 
 function routedHead(s: SeoSettings, kind: RouteKind, slug: string, path: string): Promise<PageHead | null> {
   if (kind === 'product') return productHead(s, slug, path);
   if (kind === 'brand') return brandHead(s, slug, path);
   if (kind === 'page') return pageHead(s, slug, path);
+  if (kind === 'blog') return blogHead(s, slug, path);
   return shelfHead(s, kind, slug, path);
 }
 

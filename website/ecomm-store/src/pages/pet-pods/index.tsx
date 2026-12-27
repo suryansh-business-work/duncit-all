@@ -28,7 +28,7 @@ function HostBand() {
       sx={{ bgcolor: T.brandTint, borderRadius: `${T.radius.card}px`, px: { xs: '20px', md: '40px' }, py: { xs: '28px', md: '40px' }, gap: { xs: '20px', md: '32px' }, alignItems: { xs: 'flex-start', md: 'center' }, justifyContent: 'space-between' }}
     >
       <Box>
-        <Typography variant="h2" sx={{ fontSize: { xs: '2.125rem', md: '2.125rem' } }}>
+        <Typography variant="h2" sx={{ fontSize: { xs: '1.75rem', md: '2.125rem' } }}>
           {t('ecommStore.pods.hostTitle')}
         </Typography>
         <Typography color="text.secondary" sx={{ mt: '10px' }}>
@@ -42,7 +42,7 @@ function HostBand() {
   );
 }
 
-/** /pet-pods: every upcoming pet pod, soonest first, and an invitation to host one. */
+/** /pet-pods: every upcoming pet pod, soonest first (or the latest past ones while none is coming up), and an invitation to host one. */
 export function PetPodsPage() {
   const { t } = useStoreT();
   usePageSeo(t('ecommStore.pods.title'), t('ecommStore.pods.pageIntro'));
@@ -54,6 +54,7 @@ export function PetPodsPage() {
       {loading && !pods ? <Loader label={t('ecommStore.common.loading')} /> : null}
       {error ? <Alert severity="error">{parseApiError(error, t('ecommStore.common.loadFailed'))}</Alert> : null}
       {pods?.length === 0 ? <EmptyState icon={<EventBusyRoundedIcon />} title={t('ecommStore.pods.emptyTitle')} body={t('ecommStore.pods.emptyBody')} /> : null}
+      {pods?.[0]?.ended ? <Alert severity="info">{t('ecommStore.pods.pastNote')}</Alert> : null}
       {pods && pods.length > 0 ? (
         <div>
           {pods.map((pod) => (

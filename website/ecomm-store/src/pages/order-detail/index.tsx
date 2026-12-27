@@ -2,8 +2,10 @@ import { useQuery } from '@apollo/client/react';
 import { Chip, Divider, Paper, Stack, Typography } from '@mui/material';
 import { useDateFormat } from '@duncit/app-settings';
 
+import { TicketList } from '../../components/support-tickets';
 import type { StoreOrder } from '../../graphql/orders';
 import { ORDER_RETURNS } from '../../graphql/returns';
+import { ORDER_TICKETS } from '../../graphql/support';
 import { useStoreT } from '../../i18n';
 import { OrderActions } from './OrderActions';
 import { FULFILMENT_KEYS, PAYMENT_KEYS, fulfilmentTone } from './orderLabels';
@@ -24,6 +26,8 @@ export function OrderDetail({ order, orderKey, canAct }: Readonly<OrderDetailPro
   const { formatDateTime } = useDateFormat();
   const { data } = useQuery(ORDER_RETURNS, { variables: { order_no: order.order_no, access_key: orderKey }, skip: !canAct });
   const returns = data?.storeOrderReturns ?? [];
+  const { data: support } = useQuery(ORDER_TICKETS, { variables: { order_no: order.order_no, access_key: orderKey }, skip: !canAct, fetchPolicy: 'cache-and-network' });
+  const tickets = support?.storeOrderSupportTickets ?? [];
   return (
     <Stack spacing={2}>
       <Paper sx={{ p: { xs: 2, md: 3 } }}>
@@ -62,6 +66,14 @@ export function OrderDetail({ order, orderKey, canAct }: Readonly<OrderDetailPro
             {t('ecommStore.returns.forOrder')}
           </Typography>
           <ReturnsList returns={returns} />
+        </Stack>
+      ) : null}
+      {tickets.length > 0 ? (
+        <Stack spacing={1}>
+          <Typography variant="h3" component="h2">
+            {t('ecommStore.support.forOrder')}
+          </Typography>
+          <TicketList tickets={tickets} orderKey={orderKey} />
         </Stack>
       ) : null}
     </Stack>

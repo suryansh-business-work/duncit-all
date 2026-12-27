@@ -3,12 +3,14 @@ import { setProductDomains } from '@duncit/utils';
 
 import { robotsTxt, sitemapXml } from '../crawl';
 import {
+  SEO_BLOG_POST,
   SEO_BRANDS,
   SEO_CATEGORY,
   SEO_PAGE,
   SEO_PRODUCT,
   SEO_SETTINGS,
   SEO_SITEMAP,
+  type SeoBlogPost,
   type SeoBrand,
   type SeoPage,
   type SeoProduct,
@@ -136,5 +138,46 @@ describe('canonical links follow the Tech-portal ecomm_url', () => {
     setProductDomains({ ecomm_url: 'https://store.example.com' });
     expect(robotsTxt()).toContain('Sitemap: https://store.example.com/sitemap.xml');
     expect((await headFor('/deals'))?.meta.url).toBe('https://store.example.com/deals');
+  });
+});
+
+describe('a blog post', () => {
+  const post: SeoBlogPost = {
+    title: 'Collar or harness',
+    slug: 'collar-or-harness',
+    excerpt: 'Which one for walks.',
+    image_url: 'https://img.duncit.com/walk.webp',
+    published_at: '2026-12-20T10:00:00.000Z',
+    updated_at: '2026-12-21T10:00:00.000Z',
+    seo_title: '',
+    seo_description: '',
+  };
+
+  it('describes itself to a search engine and a shared link', async () => {
+    answers.set(SEO_SETTINGS, { storeSettings: settings });
+    answers.set(SEO_BLOG_POST, { storeBlogPost: post });
+    const head = await headFor('/blog/collar-or-harness');
+    expect(head?.meta).toMatchObject({ title: 'Collar or harness', description: 'Which one for walks.', url: `${SITE}/blog/collar-or-harness`, imageUrl: post.image_url, largeImage: true });
+    expect(head?.structured[0]).toMatchObject({ '@type': 'BlogPosting', headline: 'Collar or harness', image: [post.image_url], datePublished: post.published_at, publisher: { name: 'Duncit Pet Store' } });
+    expect(head?.structured[1]).toMatchObject({ '@type': 'BreadcrumbList', itemListElement: [{ name: 'Duncit Pet Store' }, { item: `${SITE}/blog` }, { name: 'Collar or harness' }] });
+  });
+
+  it('claims no picture when it has none, and is a 404 once it is gone', async () => {
+    answers.set(SEO_SETTINGS, { storeSettings: settings });
+    answers.set(SEO_BLOG_POST, { storeBlogPost: { ...post, image_url: '' } });
+    const head = await headFor('/blog/collar-or-harness');
+    expect(head?.meta).toMatchObject({ imageUrl: null, largeImage: false });
+    expect(head?.structured[0]).not.toHaveProperty('image');
+    answers.set(SEO_BLOG_POST, { storeBlogPost: null });
+    expect((await headFor('/blog/collar-or-harness'))?.notFound).toBe(true);
+    expect((await headFor('/blog'))?.meta.title).toBe('Pet care blog');
+  });
+
+  it('is in the sitemap', async () => {
+    answers.set(SEO_SETTINGS, { storeSettings: settings });
+    answers.set(SEO_SITEMAP, { storeSitemap: [{ kind: 'BLOG', slug: 'collar-or-harness', updated_at: post.updated_at }] });
+    const xml = await sitemapXml();
+    expect(xml).toContain(`<loc>${SITE}/blog/collar-or-harness</loc>`);
+    expect(xml).toContain(`<loc>${SITE}/blog</loc>`);
   });
 });

@@ -102,12 +102,22 @@ export interface RatingSummary {
 
 const NO_RATING: RatingSummary = { average: 0, count: 0 };
 
+/** The sizes a card offers: each with its own price and whether it is in stock. */
+function cardOptionsOf(p: ProductLike) {
+  return (p.variants ?? []).map((v) => ({
+    variant_id: String(v._id),
+    label: v.option_label,
+    ...unitPriceOf(p, v),
+    in_stock: variantAvailable(p, v) > 0,
+  }));
+}
+
 /** A product as a shelf card. `bestseller` comes from units sold (`bestsellerIds`), never from typed text. */
 export function toStoreCard(p: any, rating: RatingSummary | undefined, bestseller: boolean) {
   const listing = listingOf(p);
   const lead = leadVariant(p);
-
-  const images: string[] = [...(lead?.images ?? []), ...(p.images ?? [])].filter(Boolean);
+  // The product's cover leads, so a shelf reads as one set; the variant's own photo shows on hover.
+  const images: string[] = [...new Set<string>([...(p.images ?? []), ...(lead?.images ?? [])])].filter(Boolean);
   const available = totalAvailable(p);
   return {
     id: String(p._id),
@@ -130,6 +140,7 @@ export function toStoreCard(p: any, rating: RatingSummary | undefined, bestselle
     rating_count: (rating ?? NO_RATING).count,
     short_description: p.short_description ?? '',
     offer_text: listing.offer_text ?? '',
+    options: cardOptionsOf(p),
   };
 }
 

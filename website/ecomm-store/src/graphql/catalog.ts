@@ -1,7 +1,19 @@
 import { gql, type TypedDocumentNode } from '@apollo/client';
 
+import { BLOG_CARD_FIELDS, type StoreBlogCard } from './blog';
 import type { StorePetType } from './settings';
 import type { NoVars } from './types';
+
+/** A size (or flavour) a shopper can pick on the card itself. */
+export interface StoreCardOption {
+  variant_id: string;
+  label: string;
+  price: number;
+  mrp: number;
+  discount_pct: number;
+  lowest_price_30d: number | null;
+  in_stock: boolean;
+}
 
 /** A product as a shelf card: the one selection every rail and grid reads. */
 export interface StoreProductCard {
@@ -27,6 +39,7 @@ export interface StoreProductCard {
   rating: number;
   rating_count: number;
   offer_text: string;
+  options: StoreCardOption[];
 }
 
 const CARD_FIELDS = `
@@ -49,6 +62,7 @@ const CARD_FIELDS = `
   rating
   rating_count
   offer_text
+  options { variant_id label price mrp discount_pct lowest_price_30d in_stock }
 `;
 
 export type StoreSort = 'RELEVANCE' | 'NEWEST' | 'PRICE_ASC' | 'PRICE_DESC' | 'BESTSELLING' | 'DISCOUNT' | 'RATING';
@@ -200,7 +214,13 @@ export type StoreHomeSectionKind =
   | 'FREE_DELIVERY'
   | 'PAGE_INTRO'
   | 'PRODUCT_FEATURE'
-  | 'PET_PODS';
+  | 'PET_PODS'
+  | 'FAQS'
+  | 'PRODUCT_TABS'
+  | 'TRUST_BAND'
+  | 'VIDEO'
+  | 'BLOG'
+  | 'REVIEWS';
 
 /** The storefront pages whose sections the operator arranges. */
 export type StoreSectionPage = 'HOME' | 'DEALS';
@@ -213,6 +233,11 @@ export interface StoreSectionItem {
   subtitle: string;
   image_url: string;
   mobile_image_url: string;
+  /** The pictures for the dark look; blank keeps the ones above. */
+  dark_image_url: string;
+  dark_mobile_image_url: string;
+  /** A VIDEO's film: an mp4 or webm file, or a YouTube address. */
+  video_url: string;
   cta_label: string;
   link: string;
 }
@@ -239,6 +264,27 @@ export interface StoreHomeSection {
   discount_tiers: number[];
   /** FLASH_SALE: when the countdown ends (ISO); the section hides after it. */
   ends_at: string | null;
+  /** PRODUCT_TABS: each tab with its products. */
+  tabs: { source: 'NEWEST' | 'BESTSELLING'; products: StoreProductCard[] }[];
+  /** BLOG: the latest posts. */
+  posts: StoreBlogCard[];
+  /** REVIEWS: what shoppers wrote. */
+  reviews: StoreHomeReview[];
+}
+
+/** Where a review of the store came from; SAMPLE is made-up text a test store shows, marked as such. */
+export type StoreFeedbackSource = 'STORE' | 'INSTAGRAM' | 'WHATSAPP' | 'GOOGLE' | 'EMAIL' | 'IN_PERSON' | 'SAMPLE';
+
+/** An approved review, as the home page quotes it; no product when it is about the store itself. */
+export interface StoreHomeReview {
+  id: string;
+  rating: number;
+  comment: string;
+  reviewer: string;
+  source: StoreFeedbackSource;
+  product_title: string;
+  product_slug: string;
+  product_image_url: string;
 }
 
 /** One arranged section: the selection the home and every other arranged page read. */
@@ -247,7 +293,7 @@ const SECTION_FIELDS = `
   kind
   title
   subtitle
-  items { id eyebrow title subtitle image_url mobile_image_url cta_label link }
+  items { id eyebrow title subtitle image_url mobile_image_url dark_image_url dark_mobile_image_url video_url cta_label link }
   collection { id name slug }
   products { ${CARD_FIELDS} }
   categories { id name slug image_url }
@@ -255,6 +301,9 @@ const SECTION_FIELDS = `
   brands { id name slug logo_url tagline }
   discount_tiers
   ends_at
+  tabs { source products { ${CARD_FIELDS} } }
+  posts { ${BLOG_CARD_FIELDS} }
+  reviews { id rating comment reviewer source product_title product_slug product_image_url }
 `;
 
 export const STORE_HOME: TypedDocumentNode<{ storeHome: StoreHomeSection[] }, NoVars> = gql`

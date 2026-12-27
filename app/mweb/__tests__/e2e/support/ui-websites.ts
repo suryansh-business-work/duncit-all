@@ -83,7 +83,8 @@ export interface VisitOptions {
 /**
  * Visit a page of one site. The consent answer is written as the site's own
  * host-only cookie (localhost is outside .duncit.com, consent.ts) before the
- * page loads, so the fixed banner never sits over the footer under test.
+ * page loads, so the fixed banner never sits over the footer under test. The pet
+ * store's location question is marked as asked today for the same reason.
  */
 export function visitSite(site: SiteKey, path = '/', options: VisitOptions = {}): Cypress.Chainable<Cypress.AUTWindow> {
   const consent = options.consent ?? 'reject';
@@ -95,6 +96,7 @@ export function visitSite(site: SiteKey, path = '/', options: VisitOptions = {})
         const choice = { analytics: allow, marketing: allow, decided_at: new Date().toISOString() };
         win.document.cookie = `${CONSENT_COOKIE}=${encodeURIComponent(JSON.stringify(choice))}; path=/`;
       }
+      if (site === 'ecomm') win.localStorage.setItem('ecomm_location_asked', new Date().toDateString());
       options.onBeforeLoad?.(win);
     },
   });

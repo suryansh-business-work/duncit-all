@@ -16,7 +16,7 @@ export function PetTypesSection({ section }: Readonly<SectionProps>) {
   return (
     <Box component="section" aria-label={title}>
       <SectionHeading title={title} subtitle={section.subtitle} />
-      <Box component="ul" sx={{ listStyle: 'none', p: 0, m: 0, display: 'grid', gap: { xs: '32px', md: '24px' }, gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'repeat(2, minmax(0, 1fr))' } }}>
+      <Box component="ul" sx={{ listStyle: 'none', p: 0, m: 0, display: 'grid', gap: { xs: '32px', md: '24px' }, gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))' } }}>
         {tiles.map((tile) => (
           <li key={tile.id}>
             <PetTile tile={tile} />

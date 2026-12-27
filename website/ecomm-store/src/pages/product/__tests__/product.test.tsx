@@ -270,7 +270,7 @@ describe('the delivery check', () => {
 });
 
 describe('the reviews', () => {
-  const review = { id: 'r1', user_name: 'Asha', rating: 5, comment: 'Loved it', images: [], seller_reply: 'Thank you', created_at: '2026-12-01T00:00:00.000Z', __typename: 'StoreReview' };
+  const review = { id: 'r1', user_name: 'Asha', rating: 5, comment: 'Loved it', images: [], seller_reply: 'Thank you', status: 'APPROVED', verified_buyer: false, created_at: '2026-12-01T00:00:00.000Z', __typename: 'StoreReview' };
 
   it('show the average, each star’s share and what buyers wrote', async () => {
     await openProduct({ rating: 4.5, rating_count: 2, star_counts: [0, 0, 0, 1] }, { EcommStoreProductReviews: { storeProductReviews: [review, { ...review, id: 'r2', comment: '', seller_reply: '' }] } });
@@ -279,6 +279,27 @@ describe('the reviews', () => {
     expect(within(reviews).getAllByText('Reply from the seller')).toHaveLength(1);
     expect(within(reviews).getByRole('progressbar', { name: '4 star: 1 reviews' }).getAttribute('aria-valuenow')).toBe('100');
     expect(within(reviews).getByRole('progressbar', { name: '5 star: 0 reviews' }).getAttribute('aria-valuenow')).toBe('0');
+  });
+
+  it('mark a buyer, and tell the writer where their own review has got to', async () => {
+    const own = [{ ...review, verified_buyer: true }, { ...review, id: 'r2', status: 'PENDING' }, { ...review, id: 'r3', status: 'REJECTED' }];
+    await openProduct({ rating_count: 1, star_counts: [0, 0, 0, 0, 1] }, { EcommStoreProductReviews: { storeProductReviews: own } });
+    const items = await waitFor(() => {
+      const found = within(screen.getByRole('region', { name: 'Ratings & reviews' })).getAllByText('Loved it').map((el) => el.closest('li') as HTMLElement);
+      expect(found).toHaveLength(3);
+      return found;
+    });
+    expect(items.map((li) => ['Verified buyer', 'Waiting for approval', 'Not shown'].filter((word) => within(li).queryByText(word)))).toEqual([['Verified buyer'], ['Waiting for approval'], ['Not shown']]);
+  });
+
+  it('take stars alone from a signed-in shopper, and say it waits for approval', async () => {
+    const { user, asked } = await openProduct({}, { ...signInAs(), EcommStoreSubmitReview: { storeSubmitReview: { id: 'r9', __typename: 'ProductReview' } } });
+    const reviews = within(screen.getByRole('region', { name: 'Ratings & reviews' }));
+    fireEvent.click(await reviews.findByRole('radio', { name: /5 star/i }));
+    await user.click(reviews.getByRole('button', { name: 'Submit review' }));
+    expect(await reviews.findByText(/reads every review before it shows/)).toBeTruthy();
+    const sent = asked('EcommStoreSubmitReview') as { input: Record<string, unknown> }[];
+    expect(sent.map(({ input }) => [input.rating, input.comment])).toEqual([[5, undefined]]);
   });
 
   it('count nothing before anyone rated it', async () => {

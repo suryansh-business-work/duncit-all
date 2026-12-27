@@ -5,6 +5,9 @@ import { paymentService } from '@modules/finance/payment/payment.service';
 import { storeAdminCatalogService } from './store.admin.catalog.service';
 import { storeLinkTargets } from './store.admin.links.service';
 import { storePodClubs } from './store.petPods.service';
+import { storeAdminBannersService } from './store.banners.service';
+import { storeAdminFeedbackService } from './store.feedback.service';
+import { storeAdminBlogService } from './store.blog.service';
 import { storeAdminProductsService } from './store.admin.products.service';
 import { storeAdminPackagingService } from './store.admin.packaging.service';
 import { storeAdminPincodeService } from './store.admin.pincode.service';
@@ -76,6 +79,9 @@ export const storeAdminResolvers = {
     storeAdminProduct: admin((a) => storeAdminProductsService.get(a.id)),
     storeAdminWarehouses: admin(() => storeAdminProductsService.warehouses()),
     storeAdminBrands: admin(() => storeAdminMerchService.brands()),
+    storeAdminFeedback: admin((a) => storeAdminFeedbackService.list(a.status)),
+    storeAdminBlogPosts: admin(() => storeAdminBlogService.list()),
+    storeAdminBanners: admin((a) => storeAdminBannersService.list(a.kind)),
     storeAdminPages: admin(() => storeAdminMerchService.pages()),
     storeAdminLinkTargets: admin(() => storeLinkTargets()),
     storeAdminPodClubs: admin(() => storePodClubs()),
@@ -125,6 +131,16 @@ export const storeAdminResolvers = {
     storeSaveBrand: admin((a) => storeAdminMerchService.saveBrand(a.id, a.input)),
     storeDeleteBrand: admin((a) => storeAdminMerchService.deleteBrand(a.id)),
     storeReorderBrands: admin((a) => storeAdminMerchService.reorderBrands(a.ids)),
+    storeSaveBanner: admin((a) => storeAdminBannersService.save(a.id, a.input)),
+    storeDeleteBanner: admin((a) => storeAdminBannersService.remove(a.id)),
+    storeReorderBanners: admin((a) => storeAdminBannersService.reorder(a.ids)),
+    storeSetReviewStatus: admin((a) => storeAdminCatalogService.setReviewStatus(a.id, a.status)),
+    storeSaveFeedback: admin((a) => storeAdminFeedbackService.save(a.id, a.input)),
+    storeSetFeedbackStatus: admin((a) => storeAdminFeedbackService.setStatus(a.id, a.status)),
+    storeDeleteFeedback: admin((a) => storeAdminFeedbackService.remove(a.id)),
+    storeSaveBlogPost: admin((a) => storeAdminBlogService.save(a.id, a.input)),
+    storeDeleteBlogPost: admin((a) => storeAdminBlogService.remove(a.id)),
+    storeReorderBlogPosts: admin((a) => storeAdminBlogService.reorder(a.ids)),
     storeSavePage: admin((a, ctx) => storeAdminMerchService.savePage(a.id, a.input, ctx.user?.id)),
     storeDeletePage: admin((a) => storeAdminMerchService.deletePage(a.id)),
     storeReorderPages: admin((a) => storeAdminMerchService.reorderPages(a.ids)),

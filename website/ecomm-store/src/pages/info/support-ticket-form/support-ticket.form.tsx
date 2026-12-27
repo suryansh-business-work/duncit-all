@@ -9,23 +9,24 @@ import { parseApiError } from '@duncit/utils';
 
 import { useStoreSession } from '../../../app/providers/SessionProvider';
 import type { StoreMe } from '../../../graphql/account';
-import { SUPPORT_TICKET, type StoreSupportTicketInput } from '../../../graphql/support';
+import type { StoreOrder } from '../../../graphql/orders';
+import { forgetTickets, SUPPORT_TICKET, type StoreSupportTicketInput } from '../../../graphql/support';
 import { firstFilled } from '../../../lib/text';
 import { useStoreT } from '../../../i18n';
 import { CATEGORY_LABEL_KEYS, CATEGORY_VALUES, makeSupportTicketSchema, type SupportTicketValues } from './support-ticket.types';
 
-/** The signed-in shopper's name and email pre-filled; everything else starts blank. */
-const initialValues = (me: StoreMe | null): SupportTicketValues => ({
-  name: firstFilled(me?.full_name, [me?.first_name, me?.last_name].filter(Boolean).join(' ')),
+/** What the store already knows of the shopper and the order pre-filled; everything else starts blank. */
+const initialValues = (me: StoreMe | null, order?: StoreOrder): SupportTicketValues => ({
+  name: firstFilled(me?.full_name, [me?.first_name, me?.last_name].filter(Boolean).join(' '), order?.shipping_address?.name),
   email: me?.email ?? '',
-  phone: '',
-  orderNo: '',
+  phone: order?.shipping_address?.phone ?? '',
+  orderNo: order?.order_no ?? '',
   subject: '',
-  category: 'GENERAL',
+  category: order ? 'BOOKING' : 'GENERAL',
   message: '',
 });
 
-const toInput = (values: SupportTicketValues): StoreSupportTicketInput => ({
+const toInput = (values: SupportTicketValues, orderKey?: string): StoreSupportTicketInput => ({
   name: values.name,
   email: values.email,
   phone: values.phone || null,
@@ -33,6 +34,7 @@ const toInput = (values: SupportTicketValues): StoreSupportTicketInput => ({
   category: values.category,
   message: values.message,
   order_no: values.orderNo || null,
+  access_key: orderKey,
 });
 
 interface Sent {
@@ -40,15 +42,22 @@ interface Sent {
   email: string;
 }
 
+interface SupportTicketFormProps {
+  /** The order it is about, when raised from one: the number is then not asked for. */
+  order?: StoreOrder;
+  /** A guest's key to that order, so the ticket also shows on its page. */
+  orderKey?: string;
+}
+
 /** Raise a support ticket from the store; the reply comes by email. */
-export function SupportTicketForm() {
+export function SupportTicketForm({ order, orderKey }: Readonly<SupportTicketFormProps>) {
   const { t } = useStoreT();
   const { me } = useStoreSession();
   const [sent, setSent] = useState<Sent | null>(null);
   const [error, setError] = useState('');
   const schema = useMemo(() => makeSupportTicketSchema(t), [t]);
-  const values = useMemo(() => initialValues(me), [me]);
-  const [send] = useMutation(SUPPORT_TICKET);
+  const values = useMemo(() => initialValues(me, order), [me, order]);
+  const [send] = useMutation(SUPPORT_TICKET, { update: forgetTickets });
   const { control, handleSubmit, formState } = useForm<SupportTicketValues>({
     resolver: zodResolver(schema),
     values,
@@ -56,7 +65,7 @@ export function SupportTicketForm() {
   const submit = handleSubmit(async (form) => {
     setError('');
     try {
-      const { data } = await send({ variables: { input: toInput(form) } });
+      const { data } = await send({ variables: { input: toInput(form, orderKey) } });
       if (data) setSent({ ticketNo: data.storeCreateSupportTicket.ticket_no, email: form.email });
     } catch (err) {
       setError(parseApiError(err, t('ecommStore.contact.failed')));
@@ -83,7 +92,9 @@ export function SupportTicketForm() {
           slotProps={{ htmlInput: { inputMode: 'tel' } }}
           data-testid="support-ticket-phone"
         />
-        <RhfTextField control={control} name="orderNo" label={t('ecommStore.contact.orderNo')} autoComplete="off" data-testid="support-ticket-order-no" />
+        {order ? null : (
+          <RhfTextField control={control} name="orderNo" label={t('ecommStore.contact.orderNo')} autoComplete="off" data-testid="support-ticket-order-no" />
+        )}
       </Box>
       <RhfTextField control={control} name="subject" label={t('ecommStore.contact.subject')} required data-testid="support-ticket-subject" />
       <RhfTextField control={control} name="category" select label={t('ecommStore.contact.category')} required data-testid="support-ticket-category">

@@ -44,5 +44,7 @@ export const STORAGE_KEYS = {
   cartToken: 'ecomm_cart_token',
   recentlyViewed: 'ecomm_recently_viewed',
   pincode: 'ecomm_pincode',
+  locationAsked: 'ecomm_location_asked',
   onboarded: 'ecomm_onboarded',
+  closedBanners: 'ecomm_closed_banners',
 } as const;

@@ -2,12 +2,12 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { renderConsole } from './harness';
 
-vi.mock('@duncit/app-settings', () => {
+vi.mock('@duncit/app-settings', async (original) => {
   const dates = { formatDate: (d: Date) => new Date(d).toISOString().slice(0, 10), formatDateTime: (d: Date | string) => new Date(d).toISOString() };
-  return { useDateFormat: () => dates };
+  return { ...(await original<object>()), useDateFormat: () => dates };
 });
 const notify = vi.hoisted(() => ({ notifySuccess: vi.fn(), notifyError: vi.fn() }));
-vi.mock('@duncit/dialogs', () => notify);
+vi.mock('@duncit/dialogs', async (original) => ({ ...(await original<object>()), ...notify }));
 
 import { appConfig } from '../../src/config/app-config';
 import ComplaintsPage from '../../src/pages/legal/ComplaintsPage';

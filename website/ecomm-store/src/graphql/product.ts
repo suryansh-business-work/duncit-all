@@ -211,6 +211,9 @@ export interface ProductReview {
   comment: string;
   images: string[];
   seller_reply: string;
+  /** PENDING only ever comes back to its own writer. */
+  status: 'PENDING' | 'APPROVED' | 'REJECTED';
+  verified_buyer: boolean;
   created_at: string;
 }
 
@@ -223,6 +226,8 @@ export const PRODUCT_REVIEWS: TypedDocumentNode<{ storeProductReviews: ProductRe
       comment
       images
       seller_reply
+      status
+      verified_buyer
       created_at
     }
   }
@@ -239,6 +244,12 @@ export const SUBMIT_REVIEW: TypedDocumentNode<{ storeSubmitReview: { id: string 
     storeSubmitReview(input: $input) {
       id
     }
+  }
+`;
+
+export const SUBMIT_FEEDBACK: TypedDocumentNode<{ storeSubmitFeedback: boolean }, { input: { rating: number; comment: string } }> = gql`
+  mutation EcommStoreSubmitFeedback($input: StoreFeedbackSubmitInput!) {
+    storeSubmitFeedback(input: $input)
   }
 `;
 

@@ -13,6 +13,7 @@ import OrderMoneyCard from './OrderMoneyCard';
 import OrderNotesCard from './OrderNotesCard';
 import OrderReturnsCard from './OrderReturnsCard';
 import OrderShipmentCard from './OrderShipmentCard';
+import OrderTicketsCard from './OrderTicketsCard';
 import OrderTimelineCard from './OrderTimelineCard';
 import { useOrderActions } from './useOrderActions';
 
@@ -36,6 +37,7 @@ function OrderDetail({ detail }: Readonly<{ detail: StoreAdminOrder }>) {
           <OrderActionsCard detail={detail} actions={actions} />
           <OrderCustomerCard detail={detail} />
           <OrderReturnsCard orderId={order.id} symbol={order.currency_symbol} />
+          <OrderTicketsCard orderId={order.id} />
         </Stack>
       </Grid>
     </Grid>

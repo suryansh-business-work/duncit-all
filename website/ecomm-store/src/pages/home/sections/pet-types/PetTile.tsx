@@ -3,15 +3,17 @@ import { Box, ButtonBase, Stack, Typography } from '@mui/material';
 
 import { SmartLink } from '../../../../components/SmartLink';
 import { StoreImage } from '../../../../components/StoreImage';
+import { useItemPicture } from '../../../../lib/itemPicture';
 import { STORE_TOKENS as T } from '../../../../theme/tokens';
 import type { PetTileData } from './petTiles';
 
 /** One pet: a wide photo, its name under it, and its aisles as chips. */
 export function PetTile({ tile }: Readonly<{ tile: PetTileData }>) {
+  const { wide } = useItemPicture(tile);
   return (
     <Box component="article">
       <SmartLink to={tile.link} tabIndex={-1} aria-hidden underline="none" sx={{ display: 'block', borderRadius: { xs: `${T.radius.panel}px`, md: `${T.radius.card}px` }, overflow: 'hidden', bgcolor: T.brandTint }}>
-        <StoreImage src={tile.image} alt="" width={628} height={420} sx={{ height: { xs: 250, md: 420 }, aspectRatio: 'auto' }} />
+        <StoreImage src={wide} alt="" width={628} height={420} />
       </SmartLink>
       <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', gap: '16px', pt: '18px' }}>
         <Box sx={{ minWidth: 0 }}>

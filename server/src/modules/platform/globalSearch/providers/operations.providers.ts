@@ -260,6 +260,13 @@ const ECOMM: readonly SearchProvider[] = [
     path: detailPath('/returns'),
     keywords: ['store return', 'return', 'return request', 'ecommerce return', 'rto', 'product return'],
   }),
+  provider('ecomm-portal', 'storeTicket', 'Store ticket', 'storeSupportTicketsTable', {
+    select: 'id ticket_no subject name order_no status',
+    title: (row) => text(row.ticket_no),
+    subtitle: (row) => joined(row.subject, row.name, row.order_no, label(row.status)),
+    path: detailPath('/support'),
+    keywords: ['store ticket', 'support ticket', 'pet store support', 'complaint', 'help request', 'shopper message'],
+  }),
   provider('ecomm-portal', 'storeCustomer', 'Store customer', 'storeCustomersTable', {
     select: 'id email name orders spent',
     title: (row) => firstOf(row.name, row.email),

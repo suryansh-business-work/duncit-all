@@ -7,7 +7,6 @@ import { isInternalLink, paths } from '../../lib/paths';
 import { useStoreT } from '../../i18n';
 import { STORE_TOKENS as T } from '../../theme/tokens';
 import { NewTabHint } from '../footer/NewTabHint';
-import { DuncitSearchLink } from './DuncitSearch';
 import { MegaMenu } from './mega-menu';
 import { menuChildren, useNavigationData } from './navigation';
 
@@ -76,7 +75,6 @@ export function NavRow() {
           <NavLink key={link.key} to={link.to} label={link.label} active={pathname === link.to} />
         ))}
       </Stack>
-      <DuncitSearchLink placement="row" />
     </Stack>
   );
 }

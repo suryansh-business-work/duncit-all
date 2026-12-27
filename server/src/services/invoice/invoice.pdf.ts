@@ -26,6 +26,15 @@ export interface InvoiceSupplier {
   detail: string;
 }
 
+/** What a pod's ticket price is made of. Every part is inside `total`, never on top. */
+export interface InvoiceTicketParts {
+  total: number;
+  pod_price: number;
+  platform_fee_pct: number;
+  platform_fee: number;
+  gst: number;
+}
+
 export interface InvoiceData {
   invoice_no: string;
   invoice_date: Date;
@@ -57,6 +66,8 @@ export interface InvoiceData {
   // prints nothing.
   round_off?: number;
   total: number;
+  // Pod bookings only: the ticket price taken apart, printed under the total.
+  ticket_parts?: InvoiceTicketParts;
   payment_id: string;
   payment_method: string;
   // Duncit Coins on this order. Both halves print: what the buyer spent comes
@@ -97,6 +108,8 @@ const DESC_WIDTH = 252;
 const PAGE_BOTTOM = 790;
 /** Room the totals, the coins and the footer need below the last item. */
 const TOTALS_HEIGHT = 250;
+/** And the block that takes the ticket price apart, when the bill has one. */
+const TICKET_PARTS_HEIGHT = 90;
 
 // Bundled white brand mark embedded on the header band (loaded once).
 const BRAND_MARK_PATH = path.resolve(__dirname, '../_assets/duncit-mark-white.png');
@@ -276,7 +289,8 @@ export function drawInvoice(
 
   // ---- Totals ----
   // The totals, the coins and the footer stay together on one page.
-  if (y > PAGE_BOTTOM - TOTALS_HEIGHT) {
+  const parts = data.ticket_parts;
+  if (y > PAGE_BOTTOM - TOTALS_HEIGHT - (parts ? TICKET_PARTS_HEIGHT : 0)) {
     doc.addPage(INVOICE_PAGE);
     y = L;
   }
@@ -316,6 +330,18 @@ export function drawInvoice(
   doc.roundedRect(300, y - 6, R - 300, 28, 8).fill(ACCENT_SOFT);
   totalsRow('Total Paid', fmt(data.total), true);
   y += 6;
+
+  // ---- What the ticket price includes ----
+  // Under the paid total, so nobody reads the platform fee as an extra charge.
+  if (parts) {
+    doc.fillColor(INK).fontSize(9.5).font('Helvetica-Bold');
+    doc.text(`Your ticket price of ${fmt(parts.total)} includes`, L, y, { width: R - CELL_PAD - L, align: 'right' });
+    y += 16;
+    totalsRow('Pod price', fmt(parts.pod_price));
+    totalsRow(`Platform fee (${parts.platform_fee_pct}%)`, fmt(parts.platform_fee));
+    if (data.gst_pct > 0) totalsRow(`GST (${data.gst_pct}%)`, fmt(parts.gst));
+    y += 4;
+  }
 
   // ---- Duncit Coins ----
   // Below the paid total on purpose: coins are not money the tax lines

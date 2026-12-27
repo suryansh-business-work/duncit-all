@@ -1,5 +1,6 @@
 import { ProductOrderModel } from '@modules/commerce/productOrder/productOrder.model';
-import { ProductReviewModel } from '@modules/venues/productReview/productReview.model';
+import { displayFrom, userDisplayMap } from '@modules/access/user/user.display';
+import { ProductReviewModel, type ReviewStatus } from '@modules/venues/productReview/productReview.model';
 import { couponService } from '@modules/finance/coupon/coupon.service';
 import { CouponModel } from '@modules/finance/coupon/coupon.model';
 import {
@@ -62,9 +63,9 @@ const ALERT_TABLE: TableEntityConfig = {
 };
 
 const REVIEW_TABLE: TableEntityConfig = {
-  searchFields: ['comment', 'user_name'],
-  sortFields: { rating: 'rating', created_at: 'created_at', user_name: 'user_name' },
-  filterFields: { rating: { type: 'number' }, created_at: { type: 'date' } },
+  searchFields: ['comment'],
+  sortFields: { rating: 'rating', status: 'status', created_at: 'created_at' },
+  filterFields: { rating: { type: 'number' }, status: { type: 'enum' }, created_at: { type: 'date' } },
   defaultSort: { created_at: -1, _id: -1 },
 };
 
@@ -221,6 +222,7 @@ export const storeAdminCatalogService = {
       REVIEW_TABLE
     );
     const names = await productNames(docs.map((d: Doc) => d.product_id));
+    const people = await userDisplayMap(docs.map((d: Doc) => String(d.user_id)));
     return {
       rows: docs.map((d: Doc) => {
         const p = names.get(String(d.product_id));
@@ -228,7 +230,9 @@ export const storeAdminCatalogService = {
           id: String(d._id),
           product_id: String(d.product_id),
           product_name: (p?.store as any)?.title || p?.product_name || '—',
-          user_name: d.user_name ?? '',
+          user_name: displayFrom(people, d.user_id).name,
+          status: d.status,
+          verified_buyer: d.verified_buyer,
           rating: d.rating,
           comment: d.comment ?? '',
           images: d.images ?? [],
@@ -245,6 +249,12 @@ export const storeAdminCatalogService = {
   async deleteReview(id: string) {
     const res = await ProductReviewModel.deleteOne({ _id: toObjectId(id) });
     if (res.deletedCount === 0) notFound('Review not found');
+    return true;
+  },
+
+  async setReviewStatus(id: string, status: ReviewStatus) {
+    const res = await ProductReviewModel.updateOne({ _id: toObjectId(id) }, { $set: { status } });
+    if (res.matchedCount === 0) notFound('Review not found');
     return true;
   },
 

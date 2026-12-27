@@ -1,6 +1,16 @@
 import gql from 'graphql-tag';
 
 export const productReviewTypeDefs = gql`
+  """
+  Whether a review shows: PENDING waits for the pet store's team, and only its
+  writer sees it.
+  """
+  enum ReviewStatus {
+    PENDING
+    APPROVED
+    REJECTED
+  }
+
   type ProductReview {
     id: ID!
     product_id: ID!
@@ -15,6 +25,9 @@ export const productReviewTypeDefs = gql`
     my_vote: Int!
     seller_reply: String!
     seller_reply_at: String
+    status: ReviewStatus!
+    "The pet store delivered this product to the reviewer."
+    verified_buyer: Boolean!
     created_at: String!
   }
 

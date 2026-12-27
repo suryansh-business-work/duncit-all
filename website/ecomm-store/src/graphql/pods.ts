@@ -1,6 +1,6 @@
 import { gql, type TypedDocumentNode } from '@apollo/client';
 
-/** An upcoming Duncit pod for pets and their people. */
+/** A Duncit pod for pets and their people: one coming up, or a past one while none is. */
 export interface StorePetPod {
   id: string;
   title: string;
@@ -13,6 +13,8 @@ export interface StorePetPod {
   /** The ticket price in rupees; 0 for a free pod. */
   price: number;
   sold_out: boolean;
+  /** Over: shown as a look back, with nothing to book. */
+  ended: boolean;
   perks: string[];
   club_slug: string;
   pod_slug: string;
@@ -20,7 +22,7 @@ export interface StorePetPod {
 
 export const STORE_PET_PODS: TypedDocumentNode<{ storePetPods: StorePetPod[] }, { limit: number }> = gql`
   query EcommStorePetPods($limit: Int) {
-    storePetPods(limit: $limit) {
+    storePetPods(limit: $limit, include_past: true) {
       id
       title
       description
@@ -30,6 +32,7 @@ export const STORE_PET_PODS: TypedDocumentNode<{ storePetPods: StorePetPod[] }, 
       place
       price
       sold_out
+      ended
       perks
       club_slug
       pod_slug

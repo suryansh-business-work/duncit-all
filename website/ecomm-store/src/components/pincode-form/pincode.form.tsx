@@ -1,7 +1,7 @@
 import { useId, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Dialog, DialogActions, DialogContent, DialogTitle, Stack } from '@mui/material';
+import { Dialog, DialogActions, DialogContent, DialogTitle, Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { RhfTextField } from '@duncit/forms';
 
@@ -11,9 +11,14 @@ import { LocateMeButton } from './LocateMeButton';
 import { PincodeServiceability } from './PincodeServiceability';
 import { makePincodeSchema, type PincodeValues } from './pincode.types';
 
+/** Over the cookie notice (z-index 2147483000 in @duncit/brand), which would cover the buttons; the notice is answered next. */
+const ASKING_SX = { zIndex: 2147483001 } as const;
+
 interface PincodeDialogProps {
   open: boolean;
   onClose: () => void;
+  /** Asked by the store itself on a visit: the location button leads, and a location it finds is saved at once. */
+  asking?: boolean;
 }
 
 /**
@@ -21,7 +26,7 @@ interface PincodeDialogProps {
  * typed or found from the device's location; while the operator keeps a
  * serviceable-pincode list the dialog says whether the store delivers there.
  */
-export function PincodeDialog({ open, onClose }: Readonly<PincodeDialogProps>) {
+export function PincodeDialog({ open, onClose, asking = false }: Readonly<PincodeDialogProps>) {
   const { t } = useStoreT();
   const titleId = useId();
   const [pincode, setPincode] = usePincode();
@@ -31,16 +36,25 @@ export function PincodeDialog({ open, onClose }: Readonly<PincodeDialogProps>) {
     values: { pincode },
   });
   const typed = watch('pincode');
-  const submit = handleSubmit((values) => {
-    setPincode(values.pincode);
+  const save = (next: string) => {
+    setPincode(next);
     onClose();
-  });
+  };
+  const submit = handleSubmit((values) => save(values.pincode));
+  const fill = (found: string) => setValue('pincode', found, { shouldValidate: true, shouldDirty: true });
+  const locate = <LocateMeButton leading={asking} onPincode={asking ? save : fill} />;
   return (
-    <Dialog open={open} onClose={onClose} aria-labelledby={titleId} fullWidth maxWidth="xs">
+    <Dialog open={open} onClose={onClose} aria-labelledby={titleId} fullWidth maxWidth="xs" sx={asking ? ASKING_SX : undefined}>
       <Stack component="form" onSubmit={submit} noValidate data-testid="pincode-form">
-        <DialogTitle id={titleId}>{t('ecommStore.deliverTo.title')}</DialogTitle>
+        <DialogTitle id={titleId} sx={{ typography: 'h3', pb: 1 }}>{t(asking ? 'ecommStore.deliverTo.askTitle' : 'ecommStore.deliverTo.title')}</DialogTitle>
         <DialogContent>
           <Stack spacing={1.5} sx={{ mt: 1 }}>
+            {asking ? (
+              <>
+                <Typography color="text.secondary">{t('ecommStore.deliverTo.askBody')}</Typography>
+                {locate}
+              </>
+            ) : null}
             <RhfTextField
               control={control}
               name="pincode"
@@ -51,12 +65,12 @@ export function PincodeDialog({ open, onClose }: Readonly<PincodeDialogProps>) {
               data-testid="pincode-input"
             />
             <PincodeServiceability pincode={typed} />
-            <LocateMeButton onPincode={(found) => setValue('pincode', found, { shouldValidate: true, shouldDirty: true })} />
+            {asking ? null : locate}
           </Stack>
         </DialogContent>
-        <DialogActions sx={{ px: 3, pb: 2 }}>
+        <DialogActions disableSpacing sx={{ px: 3, pb: 3, gap: '8px', flexDirection: { xs: 'column-reverse', sm: 'row' }, alignItems: { xs: 'stretch', sm: 'center' } }}>
           <DuncitButton onClick={onClose} data-testid="pincode-cancel">
-            {t('ecommStore.common.cancel')}
+            {t(asking ? 'ecommStore.deliverTo.askLater' : 'ecommStore.common.cancel')}
           </DuncitButton>
           <DuncitButton type="submit" variant="contained" data-testid="pincode-save">
             {t('ecommStore.deliverTo.save')}

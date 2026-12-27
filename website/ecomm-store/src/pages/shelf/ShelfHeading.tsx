@@ -54,16 +54,37 @@ export function ShelfHeading({ title, description, banner, crumbs = [], children
   );
 }
 
+/** The name and blurb; with a banner they share a sand band with it, and the whole picture shows at every width. */
 function ShelfTitle({ title, description, banner, children }: Readonly<Omit<ShelfHeadingProps, 'crumbs' | 'breadcrumbsOnly' | 'homeCrumb'>>) {
-  return (
-    <Stack sx={{ pt: '20px', gap: '14px' }}>
-      {banner ? (
-        <Box sx={{ borderRadius: `${T.radius.card}px`, overflow: 'hidden', mb: '14px' }}>
-          <StoreImage src={banner} alt="" width={1280} height={320} eager />
-        </Box>
-      ) : null}
+  const words = (
+    <Stack sx={{ gap: '14px', minWidth: 0 }}>
       <Typography variant="h1">{title}</Typography>
       {description ? <Typography sx={{ color: T.muted, maxWidth: '44em', fontSize: { md: '1.125rem' } }}>{description}</Typography> : null}
+    </Stack>
+  );
+  return (
+    <Stack sx={{ pt: '20px', gap: '18px' }}>
+      {banner ? (
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'minmax(0, 3fr) minmax(0, 2fr)' },
+            alignItems: 'center',
+            gap: { xs: '8px', md: '32px' },
+            bgcolor: T.brandTint,
+            borderRadius: `${T.radius.card}px`,
+            overflow: 'hidden',
+            pl: { xs: '20px', md: '48px' },
+            pr: { xs: '20px', md: '32px' },
+            pt: { xs: '28px', sm: 0 },
+          }}
+        >
+          <Box sx={{ py: { sm: '32px' } }}>{words}</Box>
+          <StoreImage src={banner} alt="" width={480} height={300} eager sx={{ aspectRatio: 'auto', height: { xs: 220, md: 300 } }} />
+        </Box>
+      ) : (
+        words
+      )}
       {children}
     </Stack>
   );

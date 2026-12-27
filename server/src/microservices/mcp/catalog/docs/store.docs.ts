@@ -12,6 +12,7 @@ const FULL_SAVE =
 
 const ORDER_ID = 'The order: an id from ecomm_store_store_orders_table (not the order number).';
 const RETURN_ID = 'The return: an id from ecomm_store_store_returns_table.';
+const TICKET_ID = 'The ticket: an id from ecomm_store_store_support_tickets_table.';
 const SUB_ID_OWN = "One of the signed-in person's own subscriptions: an id from ecomm_store_store_my_subscriptions.";
 const SLUG = 'The URL key. Blank makes one from the name; it must be unique.';
 const ACTIVE = 'Shown on the store unless false.';
@@ -103,9 +104,56 @@ const COLLECTION_INPUT: Record<string, string | ArgDoc> = {
   'input.seo_description': SEO_DESCRIPTION,
 };
 
+const BANNER_INPUT: Record<string, string> = {
+  input: 'The whole strip or page banner of the pet store. Not a marketing-website banner: those are the website_* tools.',
+  'input.kind': 'STRIP for a line above the header of every page, PAGE for a banner on the pages it names. It cannot change later.',
+  'input.name': 'Its name in the console; a shopper never sees it. Up to 80 characters.',
+  'input.is_active': 'Whether it is live. Left out, it is saved switched off.',
+  'input.dismissible': 'Whether a shopper may close it; default true.',
+  'input.theme': 'INK (black), RED, SAND or LIGHT; default INK.',
+  'input.text': 'A strip\'s words. Required for a STRIP, up to 160 characters.',
+  'input.icon': 'NONE, GIFT, OFFER, DELIVERY, MEGAPHONE, STAR, PAW or INFO.',
+  'input.link': 'Where it opens: a store path (/deals, see ecomm_store_store_admin_link_targets) or an https address.',
+  'input.link_label': 'The link or button text, up to 40 characters. Required when a PLAIN page banner has a link.',
+  'input.terms_link': 'A strip\'s terms page. Give it together with terms_label.',
+  'input.terms_label': 'The words on the terms link, up to 40 characters.',
+  'input.animation': 'How a strip moves: NONE, MARQUEE (with a pause button) or PULSE.',
+  'input.marquee_speed': 'SLOW, NORMAL or FAST.',
+  'input.marquee_direction': 'LEFT or RIGHT.',
+  'input.pages': 'The pages a PAGE banner shows on; empty is every page. At most 30.',
+  'input.pages[]': 'A store path (/deals), or one ending in * for every page under it (/p/*).',
+  'input.position': 'TOP or BOTTOM of the page.',
+  'input.style': 'PLAIN (heading, text and button) or IMAGE (a picture).',
+  'input.heading': 'A PLAIN banner\'s heading, up to 120 characters. Required for PLAIN.',
+  'input.body': 'A PLAIN banner\'s text, up to 400 characters.',
+  'input.image_url': 'An IMAGE banner\'s picture (https). Required for IMAGE.',
+  'input.mobile_image_url': 'Its picture on a phone; blank uses image_url.',
+  'input.dark_image_url': 'Its picture in the dark look; blank keeps image_url.',
+  'input.dark_mobile_image_url': 'Its phone picture in the dark look; blank uses dark_image_url.',
+  'input.image_alt': 'What the picture shows and says, for shoppers who cannot see it. Required for IMAGE.',
+  'input.starts_at': 'When it starts showing, as an ISO instant; left out it shows at once.',
+  'input.ends_at': 'When it stops showing, as an ISO instant; left out it has no end.',
+};
+
+const BLOG_INPUT: Record<string, string> = {
+  input: "The whole post on the pet store's own blog (ecomm.duncit.com/blog). Not a marketing-website post: those are the website_* tools.",
+  'input.title': 'Its title. Up to 120 characters.',
+  'input.slug': SLUG,
+  'input.topic': 'What it is about, as a chip: Food, Grooming, Walks. Up to 40 characters.',
+  'input.excerpt': 'One or two lines for the card. Up to 240 characters.',
+  'input.content_html': 'The post as HTML. Up to 100000 characters.',
+  'input.image_url': 'The cover picture (https).',
+  'input.dark_image_url': 'The cover in the dark look; blank keeps image_url.',
+  'input.image_alt': 'What the cover shows, for readers who cannot see it.',
+  'input.is_active': ACTIVE,
+  'input.published_at': 'The date on the post, as an ISO instant; a later one keeps it hidden until then. Left out, it is now.',
+  'input.seo_title': SEO_TITLE,
+  'input.seo_description': SEO_DESCRIPTION,
+};
+
 const SECTION_INPUT: Record<string, string> = {
   input: 'The section: one band of the home or deals page.',
-  'input.kind': 'What it shows. FLASH_SALE needs ends_at; PRODUCT_FEATURE spotlights the first of product_ids with its facts as items; PET_PODS lists the upcoming pods of the clubs in the settings (pet_pod_clubs); a PROMO_BANNERS item linking to a product (/p/its-slug) fills a blank picture, title and subtitle with that product\'s photo, name and price.',
+  'input.kind': 'What it shows. FLASH_SALE needs ends_at; PRODUCT_FEATURE spotlights the first of product_ids with its facts as items; PET_PODS lists the upcoming pods of the clubs in the settings (pet_pod_clubs), or the latest past ones when none is coming up; FAQS lists questions, each item\'s title the question and its subtitle the answer; PRODUCT_TABS shows new arrivals and bestsellers in two tabs; TRUST_BAND lists its items as reasons to shop here, between a cat and a dog; VIDEO plays the first item\'s video_url beside its title, subtitle and button, with image_url as the poster; BLOG shows the latest posts of the store\'s blog; REVIEWS shows real 4 and 5 star reviews; a PROMO_BANNERS item linking to a product (/p/its-slug) fills a blank picture, title and subtitle with that product\'s photo, name and price.',
   'input.title': 'Its heading. Up to 120 characters.',
   'input.subtitle': 'The line under the heading. Up to 240 characters.',
   'input.items': 'The tiles or slides of a slider, banner or USP strip, in order. At most 24 are kept; the list sent replaces the old one.',
@@ -114,10 +162,13 @@ const SECTION_INPUT: Record<string, string> = {
   'input.items[].subtitle': 'The tile text.',
   'input.items[].image_url': 'The tile picture (https).',
   'input.items[].mobile_image_url': 'The picture on a phone; blank uses image_url.',
+  'input.items[].dark_image_url': 'The picture for the store\'s dark look (https); blank keeps image_url. A picture with a transparent background can be given to both.',
+  'input.items[].dark_mobile_image_url': 'The phone picture for the dark look; blank uses dark_image_url.',
+  'input.items[].video_url': 'A VIDEO\'s film: an https link to an mp4 or webm file, or a YouTube address.',
   'input.items[].cta_label': 'The button text.',
   'input.items[].link': 'Where it opens: a store path (/deals, see ecomm_store_store_admin_link_targets) or an https address. Anything else is refused.',
   'input.collection_id': 'The collection a COLLECTION_CAROUSEL or a COLLECTION slider shows (from ecomm_store_store_admin_collections).',
-  'input.category_ids': 'The categories a CATEGORY_GRID, CATEGORY_ICONS or CATEGORY slider shows.',
+  'input.category_ids': 'The categories a CATEGORY_GRID, CATEGORY_ICONS or CATEGORY slider shows. CATEGORY_ICONS draws its items instead when it has any.',
   'input.product_limit': 'How many products a slider shows: 1 to 48, default 12. Outside that range it is brought inside.',
   'input.product_ids': 'The picked products, in order: all of a MANUAL slider, the first one of a PRODUCT_FEATURE.',
   'input.product_source': 'Where a PRODUCT_SLIDER takes its products from; default COLLECTION.',
@@ -297,6 +348,30 @@ export const STORE_ADMIN_DOCS: FieldDocs = {
     summary: `${OPS} Set the order brands appear in.`,
     args: { ids: REORDER_IDS, 'ids[]': 'A brand id from ecomm_store_store_admin_brands.' },
   },
+  'MUTATION:storeSaveBanner': {
+    summary: `${OPS} Create (no id) or update one of the pet store's own strips or page banners. Live at once while active and inside its dates. ${FULL_SAVE}`,
+    args: { id: 'The banner to update, from ecomm_store_store_admin_banners; leave it out to create one.', ...BANNER_INPUT },
+  },
+  'MUTATION:storeDeleteBanner': {
+    summary: `${OPS} Delete a strip or page banner of the pet store for good; switch it off to keep it.`,
+    args: { id: 'The banner, from ecomm_store_store_admin_banners.' },
+  },
+  'MUTATION:storeReorderBanners': {
+    summary: `${OPS} Set the order of the store's strips, or of its page banners, first on top.`,
+    args: { ids: REORDER_IDS, 'ids[]': 'A banner id from ecomm_store_store_admin_banners.' },
+  },
+  'MUTATION:storeSaveBlogPost': {
+    summary: `${OPS} Create (no id) or update a post on the pet store's own blog. ${FULL_SAVE}`,
+    args: { id: 'The post to update, from ecomm_store_store_admin_blog_posts; leave it out to create one.', ...BLOG_INPUT },
+  },
+  'MUTATION:storeDeleteBlogPost': {
+    summary: `${OPS} Delete a post of the pet store's blog for good; switch it off to keep it.`,
+    args: { id: 'The post, from ecomm_store_store_admin_blog_posts.' },
+  },
+  'MUTATION:storeReorderBlogPosts': {
+    summary: `${OPS} Set the order the store's blog posts appear in.`,
+    args: { ids: REORDER_IDS, 'ids[]': 'A post id from ecomm_store_store_admin_blog_posts.' },
+  },
   'MUTATION:storeSavePage': {
     summary: `${OPS} Create (no id) or update one of the store's own pages (a policy, guide or about page). ${FULL_SAVE}`,
     args: { id: 'The page to update, from ecomm_store_store_admin_pages; leave it out to create one.', ...PAGE_INPUT },
@@ -374,6 +449,40 @@ export const STORE_ADMIN_DOCS: FieldDocs = {
     args: { id: `${RETURN_ID} It must be RECEIVED, REFUNDED or CLOSED.` },
   },
 
+  /* --- support tickets ------------------------------------------------ */
+  'MUTATION:storeCreateSupportTicket': {
+    summary:
+      "Raise a pet-store support ticket. The store's own team answers it in the ecomm portal, never Duncit's Support console, and the shopper is emailed the ticket number.",
+    args: {
+      input: 'The ticket.',
+      'input.name': 'Who is asking.',
+      'input.email': 'Where the answer is emailed.',
+      'input.phone': 'Their phone number, optional.',
+      'input.subject': 'One line on what it is about. Longer than 160 characters is cut.',
+      'input.category': 'What kind of question: PAYMENT, BOOKING (an order or a delivery), GENERAL or OTHER. Default GENERAL.',
+      'input.message': 'What happened. Up to 5000 characters.',
+      'input.order_no': "The order number, when it is about one. The person's own order also shows the ticket on its page.",
+      'input.access_key': "A guest order's access key; not needed for the person's own orders.",
+    },
+  },
+  'MUTATION:storeReplySupportTicket': {
+    summary:
+      "Reply, as the shopper, to one of the signed-in person's own pet-store tickets. It goes back to OPEN for the store's team; a CLOSED ticket refuses it. To answer a shopper as the team use ecomm_store_store_answer_support_ticket.",
+    args: {
+      id: "One of the person's own tickets: an id from ecomm_store_store_my_support_tickets.",
+      message: 'The reply. Up to 5000 characters.',
+      access_key: "A guest order's access key; not needed for the person's own tickets.",
+    },
+  },
+  'MUTATION:storeAnswerSupportTicket': {
+    summary: `${OPS} Answer a pet-store ticket as the team. The shopper is emailed the reply as written, and an OPEN ticket becomes PENDING. A CLOSED ticket must be reopened first.`,
+    args: { id: TICKET_ID, message: 'The reply, as the shopper reads it. Up to 5000 characters.' },
+  },
+  'MUTATION:storeSetSupportTicketStatus': {
+    summary: `${OPS} Move a pet-store ticket to another status. The shopper is emailed once, when it is first RESOLVED or CLOSED.`,
+    args: { id: TICKET_ID, status: "OPEN (waits on the team), PENDING (waits on the shopper), RESOLVED (a shopper's reply reopens it) or CLOSED (no more replies)." },
+  },
+
   /* --- carts, reviews, coupons, pincodes, subscriptions --------------- */
   'MUTATION:storeRemindCart': {
     summary: `${OPS} Email one shopper a reminder of the items waiting in their pet-store cart (a marketing email), and note when it was sent.`,
@@ -382,6 +491,29 @@ export const STORE_ADMIN_DOCS: FieldDocs = {
   'MUTATION:storeDeleteReview': {
     summary: `${OPS} Delete a product review for good, with its rating.`,
     args: { id: 'The review: an id from ecomm_store_store_reviews_table.' },
+  },
+  'MUTATION:storeSetReviewStatus': {
+    summary: `${OPS} Approve, reject or hold a product review. Only APPROVED ones show on the store and count in the rating.`,
+    args: { id: 'The review: an id from ecomm_store_store_reviews_table.', status: 'APPROVED shows it, REJECTED hides it, PENDING puts it back in the queue.' },
+  },
+  'MUTATION:storeSaveFeedback': {
+    summary: `${OPS} Add (no id) a review of the pet store that a real customer sent elsewhere, or correct one added before. Copy the customer's own words: never write or invent a review. One a shopper wrote on the store cannot be edited.`,
+    args: {
+      id: 'The review to correct, from ecomm_store_store_admin_feedback; leave it out to add one.',
+      input: 'The whole review.',
+      'input.name': 'Who said it, as they want to be shown. Up to 60 characters.',
+      'input.rating': 'Their stars, 1 to 5.',
+      'input.comment': 'Their words. Up to 1000 characters.',
+      'input.source': 'Where they said it. SAMPLE is text for trying the design: the production store never shows it. STORE is refused.',
+    },
+  },
+  'MUTATION:storeSetFeedbackStatus': {
+    summary: `${OPS} Approve, reject or hold a review of the pet store. Only APPROVED ones show.`,
+    args: { id: 'The review: an id from ecomm_store_store_admin_feedback.', status: 'APPROVED shows it, REJECTED hides it, PENDING puts it back in the queue.' },
+  },
+  'MUTATION:storeDeleteFeedback': {
+    summary: `${OPS} Delete a review of the pet store for good; REJECTED only hides it.`,
+    args: { id: 'The review: an id from ecomm_store_store_admin_feedback.' },
   },
   'MUTATION:storeReplyReview': {
     summary: `${OPS} Post the store's public reply under a product review, replacing any earlier reply.`,

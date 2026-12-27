@@ -2,6 +2,15 @@ import { CALM } from './mjml';
 import { CTA, FIELD, FOOTER, HELP, LABEL } from './catalogue.copy';
 import { defineEmail, v, type EmailDef } from './catalogue.types';
 
+/** What every pet-store ticket email carries. */
+const storeTicketVars = [
+  v('name', 'The shopper’s first name.', 'Aarav'),
+  v('ticket_no', 'The pet-store ticket number.', 'SST-000412'),
+  v('order_no', 'The order it is about, or a dash.', 'ord_m2x8k1c4f3a91b2'),
+  v('subject', 'What the shopper wrote as the subject.', 'My parcel is late'),
+  v('ticket_url', 'Where the shopper reads the ticket: its order, their account, or the Contact page.', 'https://ecomm.duncit.com/account/support'),
+];
+
 /**
  * The pet store's own emails (ecomm.duncit.com). The ORDER RECEIPT is not here
  * — a store checkout is a product payment, so it gets `payment-receipt-product`
@@ -233,6 +242,89 @@ export const STORE_EMAILS: readonly EmailDef[] = [
       calloutVar: 'items',
       ctaKey: CTA.viewCart,
       ctaVar: 'cart_url',
+    },
+  }),
+
+  defineEmail({
+    slug: 'store-ticket-received',
+    name: 'Pet Store — Support Ticket Received',
+    description: 'The shopper who wrote to the pet store’s support, confirming the ticket number.',
+    audience: 'USER',
+    category: 'support',
+    fires: 'A pet-store support ticket is raised',
+    subject: 'We have your message — {{ticket_no}}',
+    footerNote: FOOTER.support,
+    vars: [
+      ...storeTicketVars,
+      v('message', 'What the shopper wrote.', 'It was due on Monday and has not arrived.'),
+    ],
+    body: {
+      copyKey: 'email.storeTicketReceived',
+      nameVar: 'name',
+      tone: CALM,
+      calloutLabelKey: LABEL.ticket,
+      calloutVar: 'ticket_no',
+      rows: [
+        { labelKey: FIELD.subject, valueVar: 'subject' },
+        { labelKey: FIELD.orderNo, valueVar: 'order_no' },
+        { labelKey: FIELD.details, valueVar: 'message' },
+      ],
+      ctaKey: CTA.openTicket,
+      ctaVar: 'ticket_url',
+    },
+  }),
+
+  defineEmail({
+    slug: 'store-ticket-reply',
+    name: 'Pet Store — Support Ticket Reply',
+    description: 'The shopper, when the pet store’s team answers their ticket. Carries the reply itself.',
+    audience: 'USER',
+    category: 'support',
+    fires: 'The pet store’s team replies to a ticket',
+    subject: 'A reply to your message — {{ticket_no}}',
+    footerNote: FOOTER.support,
+    vars: [
+      ...storeTicketVars,
+      v('message', 'The reply the team wrote.', 'The courier has it and will deliver tomorrow.'),
+    ],
+    body: {
+      copyKey: 'email.storeTicketReply',
+      nameVar: 'name',
+      tone: CALM,
+      calloutLabelKey: LABEL.ticket,
+      calloutVar: 'ticket_no',
+      rows: [
+        { labelKey: FIELD.subject, valueVar: 'subject' },
+        { labelKey: FIELD.orderNo, valueVar: 'order_no' },
+        { labelKey: FIELD.details, valueVar: 'message' },
+      ],
+      ctaKey: CTA.openTicket,
+      ctaVar: 'ticket_url',
+    },
+  }),
+
+  defineEmail({
+    slug: 'store-ticket-resolved',
+    name: 'Pet Store — Support Ticket Resolved',
+    description: 'The shopper, once, when their pet-store ticket is resolved or closed.',
+    audience: 'USER',
+    category: 'support',
+    fires: 'A pet-store ticket is resolved or closed',
+    subject: 'Your request is resolved — {{ticket_no}}',
+    footerNote: FOOTER.support,
+    vars: storeTicketVars,
+    body: {
+      copyKey: 'email.storeTicketResolved',
+      nameVar: 'name',
+      tone: CALM,
+      calloutLabelKey: LABEL.ticket,
+      calloutVar: 'ticket_no',
+      rows: [
+        { labelKey: FIELD.subject, valueVar: 'subject' },
+        { labelKey: FIELD.orderNo, valueVar: 'order_no' },
+      ],
+      ctaKey: CTA.openTicket,
+      ctaVar: 'ticket_url',
     },
   }),
 ];

@@ -8,6 +8,7 @@ import type { VenueCharge } from './VenueChargesDialog';
 import VenueChargesBox from './VenueChargesBox';
 import Row from './SummaryRow';
 import CoinSummaryRows from './CoinSummaryRows';
+import IncludedInTicket from './IncludedInTicket';
 import { exclusiveOfGstBill, isVideoMedia, round2, videoSourceUrl, type CoinCheckoutSummary } from '@duncit/utils';
 import { formatDateTime } from '../../utils/dateFormat';
 
@@ -135,6 +136,7 @@ export default function OrderSummaryCard({
           {rentals?.rows}
           <Divider sx={{ my: 1 }} />
           <Row testId="order-summary-total" label={t('mweb.checkout.totalPayable')} value={fmt(round2(breakup.total + roundOff + (rentals?.total ?? 0)))} bold />
+          <IncludedInTicket breakup={breakup} />
           <CoinSummaryRows coins={coins} />
           <VenueChargesBox charges={venueCharges} currency={breakup.currency} fmt={fmt} />
         </Stack>

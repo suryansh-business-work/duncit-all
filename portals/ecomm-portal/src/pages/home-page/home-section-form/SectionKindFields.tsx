@@ -7,7 +7,7 @@ import RhfMultiSelect from '../../../components/form/RhfMultiSelect';
 import RhfNumberField from '../../../components/form/RhfNumberField';
 import type { Option } from '../../../lib/translate';
 import type { SectionKind } from '../queries';
-import { CATEGORY_KINDS, ITEM_KINDS } from '../section-kinds';
+import { CATEGORY_KINDS, ITEM_KINDS, SELF_FILLED_KEYS } from '../section-kinds';
 import CollectionSelect from './CollectionSelect';
 import ProductSliderFields from './ProductSliderFields';
 import SectionItemsEditor from './SectionItemsEditor';
@@ -49,15 +49,28 @@ function ProductFeatureFields({ control }: Readonly<{ control: SectionControl }>
   );
 }
 
+/** Round shortcuts: the operator's own circles, or the chosen categories when there are none. */
+function CategoryIconFields({ control, categoryOptions }: Readonly<{ control: SectionControl; categoryOptions: readonly Option[] }>) {
+  const { t } = useTranslation();
+  return (
+    <Stack spacing={2}>
+      <SectionItemsEditor kind="CATEGORY_ICONS" control={control} />
+      <RhfMultiSelect control={control} name="category_ids" label={t('ecommPortal.nav.categories')} options={categoryOptions} hint={t('ecommPortal.homePage.categoryIconsHint')} />
+    </Stack>
+  );
+}
+
 /** The part of a home section that depends on what it shows. */
 export default function SectionKindFields({ kind, control, collectionOptions, categoryOptions }: Readonly<SectionKindFieldsProps>) {
   const { t } = useTranslation();
   if (kind === 'PRODUCT_FEATURE') return <ProductFeatureFields control={control} />;
+  if (kind === 'CATEGORY_ICONS') return <CategoryIconFields control={control} categoryOptions={categoryOptions} />;
   if (ITEM_KINDS.has(kind)) return <SectionItemsEditor kind={kind} control={control} />;
   if (kind === 'FLASH_SALE') return <FlashSaleFields control={control} collectionOptions={collectionOptions} />;
   if (kind === 'PRODUCT_SLIDER') {
     return <ProductSliderFields control={control} collectionOptions={collectionOptions} categoryOptions={categoryOptions} />;
   }
+  if (kind === 'PRODUCT_TABS') return <RhfNumberField control={control} name="product_limit" label={t('ecommPortal.homePage.productLimit')} whole />;
   if (kind === 'COLLECTION_CAROUSEL') {
     return (
       <Stack spacing={1}>
@@ -67,12 +80,11 @@ export default function SectionKindFields({ kind, control, collectionOptions, ca
     );
   }
   if (CATEGORY_KINDS.has(kind)) {
-    const hint = kind === 'CATEGORY_ICONS' ? t('ecommPortal.homePage.categoryIconsHint') : t('ecommPortal.homePage.categoriesHint');
-    return <RhfMultiSelect control={control} name="category_ids" label={t('ecommPortal.nav.categories')} options={categoryOptions} hint={hint} />;
+    return <RhfMultiSelect control={control} name="category_ids" label={t('ecommPortal.nav.categories')} options={categoryOptions} hint={t('ecommPortal.homePage.categoriesHint')} />;
   }
   return (
     <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-      {t(kind === 'PET_PODS' ? 'ecommPortal.homePage.petPodsNote' : 'ecommPortal.homePage.nothingElse')}
+      {t(SELF_FILLED_KEYS[kind] ?? 'ecommPortal.homePage.nothingElse')}
     </Typography>
   );
 }

@@ -47,6 +47,7 @@ const OrdersPage = page(() => import('../pages/account/OrdersPage'), 'OrdersPage
 const AccountOrderPage = page(() => import('../pages/account/AccountOrderPage'), 'AccountOrderPage');
 const AddressesPage = page(() => import('../pages/account/addresses'), 'AddressesPage');
 const ReturnsPage = page(() => import('../pages/account/ReturnsPage'), 'ReturnsPage');
+const SupportPage = page(() => import('../pages/account/SupportPage'), 'SupportPage');
 const PetProfilePage = page(() => import('../pages/account/pet-profile'), 'PetProfilePage');
 const AutoshipPage = page(() => import('../pages/autoship'), 'AutoshipPage');
 const WishlistPage = page(() => import('../pages/wishlist'), 'WishlistPage');
@@ -56,6 +57,8 @@ const ContactPage = page(() => import('../pages/info/ContactPage'), 'ContactPage
 const LegalPage = page(() => import('../pages/legal/LegalPage'), 'LegalPage');
 const RankingPage = page(() => import('../pages/info/RankingPage'), 'RankingPage');
 const GrievancePage = page(() => import('../pages/legal/GrievancePage'), 'GrievancePage');
+const BlogPage = page(() => import('../pages/blog'), 'BlogPage');
+const BlogPostPage = page(() => import('../pages/blog/BlogPostPage'), 'BlogPostPage');
 const NotFoundPage = page(() => import('../pages/info/NotFoundPage'), 'NotFoundPage');
 
 interface PageHandle {
@@ -99,6 +102,7 @@ export const storeRoutes: RouteObject[] = [
       pageRoute(STORE_PATHS.order, AccountOrderPage),
       pageRoute(STORE_PATHS.addresses, AddressesPage),
       pageRoute(STORE_PATHS.returns, ReturnsPage),
+      pageRoute(STORE_PATHS.support, SupportPage),
       pageRoute(STORE_PATHS.petProfile, PetProfilePage),
       pageRoute(STORE_PATHS.autoship, AutoshipPage),
       pageRoute(STORE_PATHS.wishlist, WishlistPage),
@@ -108,6 +112,8 @@ export const storeRoutes: RouteObject[] = [
       pageRoute(STORE_PATHS.legal, LegalPage),
       pageRoute(STORE_PATHS.howWeOrder, RankingPage),
       pageRoute(STORE_PATHS.grievance, GrievancePage),
+      pageRoute(STORE_PATHS.blog, BlogPage),
+      pageRoute(STORE_PATHS.blogPost, BlogPostPage),
       { ...pageRoute('*', NotFoundPage), id: NOT_FOUND_ROUTE_ID },
     ],
   },

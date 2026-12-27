@@ -8,6 +8,7 @@ import { Loader } from '@duncit/ui';
 
 import { EmptyState } from '../../components/EmptyState';
 import { StoreImage } from '../../components/StoreImage';
+import { OrderHelpButton } from '../../components/support-tickets';
 import { MY_ORDERS, type StoreOrder } from '../../graphql/orders';
 import { formatStoreMoney } from '../../lib/money';
 import { paths } from '../../lib/paths';
@@ -21,7 +22,7 @@ function OrderRow({ order }: Readonly<{ order: StoreOrder }>) {
   const { formatDate } = useDateFormat();
   const first = order.items[0];
   return (
-    <ButtonBase component={RouterLink} to={paths.order(order.order_no)} sx={{ width: '100%', bgcolor: T.surface, borderRadius: `${T.radius.panel}px`, p: 1.5, justifyContent: 'flex-start', textAlign: 'left' }}>
+    <ButtonBase component={RouterLink} to={paths.order(order.order_no)} sx={{ width: '100%', borderRadius: `${T.radius.panel}px`, p: 1.5, justifyContent: 'flex-start', textAlign: 'left' }}>
       <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', width: '100%' }}>
         <Box sx={{ width: 56, flexShrink: 0 }}>
           <StoreImage src={first?.image_url ?? ''} alt="" width={56} height={56} sx={{ borderRadius: 1 }} />
@@ -62,8 +63,11 @@ export function OrdersPage() {
       ) : null}
       <Stack component="ul" spacing={1} sx={{ listStyle: 'none', p: 0, m: 0 }}>
         {orders.map((order) => (
-          <Box component="li" key={order.id}>
+          <Box component="li" key={order.id} sx={{ bgcolor: T.surface, borderRadius: `${T.radius.panel}px` }}>
             <OrderRow order={order} />
+            <Stack direction="row" sx={{ justifyContent: 'flex-end', px: 1.5, pb: 1.5 }}>
+              <OrderHelpButton order={order} />
+            </Stack>
           </Box>
         ))}
       </Stack>

@@ -11,7 +11,8 @@ export interface PetTileData {
   id: string;
   title: string;
   subtitle: string;
-  image: string;
+  image_url: string;
+  dark_image_url: string;
   link: string;
   aisles: { id: string; label: string; link: string }[];
 }
@@ -37,14 +38,15 @@ export function petTiles(section: StoreHomeSection, nav: StoreNavigation): PetTi
     return section.items.map((item) => {
       const link = item.link || paths.shop;
       const pet = nav.pet_types.find((p) => paths.petType(p.slug) === link);
-      return { id: item.id, title: item.title, subtitle: item.subtitle, image: item.image_url, link, aisles: pet ? aislesOf(nav.categories, pet) : [] };
+      return { id: item.id, title: item.title, subtitle: item.subtitle, image_url: item.image_url, dark_image_url: item.dark_image_url, link, aisles: pet ? aislesOf(nav.categories, pet) : [] };
     });
   }
   return section.pet_types.map((pet) => ({
     id: pet.id,
     title: pet.name,
     subtitle: '',
-    image: pet.image_url || pet.icon_url,
+    image_url: pet.image_url || pet.icon_url,
+    dark_image_url: '',
     link: paths.petType(pet.slug),
     aisles: aislesOf(nav.categories, pet),
   }));

@@ -1,5 +1,5 @@
 import { Link as RouterLink, useLocation } from 'react-router';
-import { Box, Stack } from '@mui/material';
+import { Box, Stack, useScrollTrigger } from '@mui/material';
 import GridViewRoundedIcon from '@mui/icons-material/GridViewRounded';
 import HomeRoundedIcon from '@mui/icons-material/HomeRounded';
 import PersonOutlineRoundedIcon from '@mui/icons-material/PersonOutlineRounded';
@@ -41,11 +41,12 @@ const PROFILE: NavItem = {
   match: (p) => p.startsWith('/account') || p === '/wishlist',
 };
 
-/** The phone's floating dark pill: Home, Shop, Autoship (when on), Profile. */
+/** The phone's floating dark pill: Home, Shop, Autoship (when on), Profile. It steps aside while the page scrolls down, so it covers nothing being read. */
 export function BottomNav() {
   const { t } = useStoreT();
   const { pathname } = useLocation();
   const { autoship_enabled: autoship } = useStoreSettings();
+  const goingDown = useScrollTrigger();
   if (pathname.startsWith(paths.checkout)) return null;
   const items = autoship ? [HOME, SHOP, AUTOSHIP, PROFILE] : [HOME, SHOP, PROFILE];
   return (
@@ -56,12 +57,15 @@ export function BottomNav() {
         display: { xs: 'flex', md: 'none' },
         position: 'fixed',
         left: '50%',
-        transform: 'translateX(-50%)',
+        transform: goingDown ? 'translate(-50%, 200%)' : 'translateX(-50%)',
+        transition: 'transform 200ms ease',
+        '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
+        '&:focus-within': { transform: 'translateX(-50%)' },
         bottom: 'calc(12px + env(safe-area-inset-bottom))',
         zIndex: (theme) => theme.zIndex.appBar,
       }}
     >
-      <Stack direction="row" spacing={1} sx={{ bgcolor: T.navBar, borderRadius: T.radius.pill, p: 0.75 }}>
+      <Stack direction="row" spacing={1} sx={{ bgcolor: T.navBar, border: 1, borderColor: T.navBarHover, borderRadius: T.radius.pill, p: 0.75 }}>
         {items.map((item) => {
           const active = item.match(pathname);
           return (

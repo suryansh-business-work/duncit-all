@@ -33,7 +33,7 @@ describe('the menu row', () => {
     await openStore('/deals', { EcommStoreHome: { storeHome: [] }, EcommStorePageSections: { storePageSections: [] }, EcommStoreSearch: { storeSearch: searchPage([]) } });
     const row = await navRow();
     await within(row).findByRole('link', { name: 'Dog food' });
-    expect(within(row).getAllByRole('link').map((a) => a.textContent)).toEqual(['Dog food', 'Dog accessories', 'Brands', 'Pet pods', 'Deals', 'Search all of Duncit']);
+    expect(within(row).getAllByRole('link').map((a) => a.textContent)).toEqual(['Dog food', 'Dog accessories', 'Brands', 'Pet pods', 'Deals']);
     expect(within(row).getByRole('link', { name: 'Deals' }).getAttribute('aria-current')).toBe('page');
     expect(within(row).getByRole('link', { name: 'Brands' }).getAttribute('aria-current')).toBeNull();
     expect(within(row).queryByTestId('mega-menu-open')).toBeNull();
@@ -156,7 +156,9 @@ describe('the footer', () => {
     });
     const about = within(await footer().findByRole('region', { name: 'About' }));
     expect((await about.findByRole('link', { name: 'care@duncit.com' })).getAttribute('href')).toBe('mailto:care@duncit.com');
-    expect(about.getByRole('link', { name: '+919000000000' }).getAttribute('href')).toBe('tel:+919000000000');
+    // Reached by email and tickets: a number left in the settings is not printed.
+    expect(about.queryByText('+919000000000')).toBeNull();
+    expect(about.getByRole('link', { name: 'Pet care blog' }).getAttribute('href')).toBe('/blog');
     expect(about.getByRole('link', { name: 'Follow us on Instagram' })).toBeTruthy();
     expect(about.getByRole('link', { name: 'Gift cards' }).getAttribute('href')).toBe('/pages/gifts');
     expect(about.getByRole('link', { name: /Blog/ }).textContent).toContain('opens in a new tab');

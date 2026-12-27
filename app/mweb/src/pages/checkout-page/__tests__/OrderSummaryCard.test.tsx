@@ -25,6 +25,25 @@ describe('OrderSummaryCard', () => {
     expect(screen.getAllByText('₹1180.00')).toHaveLength(2);
   });
 
+  it('takes the ticket price apart: pod, platform fee and GST, all inside the total', () => {
+    const paid = { ...breakup, fee: 50, feePct: 5 };
+    const { rerender } = render(<OrderSummaryCard pod={null} breakup={paid} />);
+    expect(screen.getByText('Your ticket price of ₹1180.00 includes')).toBeInTheDocument();
+    expect(screen.getByTestId('included-pod-price')).toHaveTextContent('Pod price₹950.00');
+    expect(screen.getByTestId('included-platform-fee')).toHaveTextContent('Platform fee (5%)₹50.00');
+    expect(screen.getByTestId('included-gst')).toHaveTextContent('GST (18%)₹180.00');
+    expect(screen.getByTestId('order-summary-total')).toHaveTextContent('₹1180.00');
+
+    // No GST is charged: the pod and the fee are the whole price.
+    rerender(<OrderSummaryCard pod={null} breakup={{ ...paid, gst: 0, gstPct: 0, subtotal: 1180, fee: 59 }} />);
+    expect(screen.getByTestId('included-pod-price')).toHaveTextContent('Pod price₹1121.00');
+    expect(screen.queryByTestId('included-gst')).toBeNull();
+
+    // No fee set in Finance: nothing to take apart.
+    rerender(<OrderSummaryCard pod={null} breakup={breakup} />);
+    expect(screen.queryByTestId('order-summary-included')).toBeNull();
+  });
+
   it('falls back to stateTitle when pod has no title, and renders a video media element', () => {
     const pod = { pod_images_and_videos: [{ url: 'http://vid/a.mp4', type: 'VIDEO' }] };
     const { container } = render(<OrderSummaryCard pod={pod} stateTitle="Fallback Pod" breakup={breakup} />);

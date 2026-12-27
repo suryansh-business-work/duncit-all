@@ -919,4 +919,9 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "podForm.priceBreakdown.viability.noEarnings": [
     "After GST, fees, the venue and commissions the host earns nothing at this ticket price. The lowest ticket price that works is {price}.",
   ],
+  // The pet store's reviews wait for its team, and its past pet pods show while none is coming up.
+  "ecommStore.reviews.thanks": ["Thank you — your review is in."],
+  "ecommPortal.homePage.hintPetPods": ["The next three pet pods, each with a Book button. Hidden while none is coming up."],
+  "ecommPortal.reviews.subtitle": ["Every review on a listed product. Reply in the store’s name, or remove one."],
+  "ecommPortal.reviews.search": ["Search comment or reviewer"],
 };

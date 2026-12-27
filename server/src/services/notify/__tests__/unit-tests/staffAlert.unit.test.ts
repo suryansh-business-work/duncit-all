@@ -73,6 +73,13 @@ describe('alertStaff refused refund routing', () => {
     expect(send).toHaveBeenCalledWith({ channel: 'C-DEF', text: '*New store complaint: SGR-000001*\nAbout: DELIVERY' });
   });
 
+  it('sends the pet store desk, which has no channel of its own, to the default one', async () => {
+    getRuntimeEnvValue.mockImplementation(async (k: string) => (k === 'SLACK_DEFAULT_CHANNEL' ? 'C-DEF' : ''));
+    await alertStaff({ desk: 'STORE', title: 'New store ticket SST-000001', lines: ['Subject: Late'] });
+    expect(getRuntimeEnvValue.mock.calls).toEqual([['SLACK_DEFAULT_CHANNEL']]);
+    expect(send).toHaveBeenCalledWith({ channel: 'C-DEF', text: '*New store ticket SST-000001*\nSubject: Late' });
+  });
+
   it('posts nothing when Slack is not connected, route or not', async () => {
     configured.mockResolvedValue(false);
     routeFor.mockResolvedValue({ channel_id: 'C-ALERT' });

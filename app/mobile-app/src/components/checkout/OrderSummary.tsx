@@ -11,6 +11,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import type { CheckoutPod } from '@/hooks/useCheckout';
 import { coverImageUrl, exclusiveOfGstBill, round2, type CoinCheckoutSummary } from '@duncit/utils';
 import { CoinSummaryRows } from '@/components/checkout/CoinSummaryRows';
+import { IncludedInTicket } from '@/components/checkout/IncludedInTicket';
 import { SummaryRow as Row } from '@/components/checkout/SummaryRow';
 import type { CheckoutBreakup } from '@/utils/checkout-math';
 import { formatMoney } from '@/utils/checkout-math';
@@ -163,6 +164,7 @@ export function OrderSummary({
           value={fmt(round2(breakup.total + roundOff))}
           bold
         />
+        <IncludedInTicket breakup={breakup} />
         <CoinSummaryRows coins={coins} />
         {venueCharges.length > 0 ? (
           <YStack

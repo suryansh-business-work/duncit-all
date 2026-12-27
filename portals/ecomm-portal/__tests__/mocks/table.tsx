@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import type { ApolloClient, DocumentNode } from '@apollo/client';
 
 /**
  * '@duncit/table' without the grid. The id cell is the package's REAL
@@ -21,36 +22,33 @@ export const dateColumn = <T,>(opts: Partial<DuncitColumn<T>>): DuncitColumn<T> 
   ...opts,
 });
 
-interface GridProps {
-  columns: DuncitColumn<{ id: string }>[];
-  fetchRows: () => Promise<{ rows: { id: string }[] }>;
-  onRowClick?: (row: { id: string }) => void;
-  emptyText: string;
+interface TableProps<T> {
+  columns: DuncitColumn<T>[];
+  fetchRows: () => Promise<T[]>;
   refetchRef?: { current: (() => void) | null };
+  ariaLabel: string;
+  onRowClick?: (row: T) => void;
 }
 
-/** The first page as a plain table: each cell as the column draws it, a row click as a real click. */
-export function DuncitTable({ columns, fetchRows, onRowClick, emptyText, refetchRef }: Readonly<GridProps>) {
-  const [rows, setRows] = useState<{ id: string }[]>([]);
+/** The grid as a plain table: each column's cell, or its value, for every row the server answers. */
+export function DuncitTable<T extends { id: string }>({ columns, fetchRows, refetchRef, ariaLabel, onRowClick }: Readonly<TableProps<T>>) {
+  const [rows, setRows] = useState<T[]>([]);
+  const load = () => {
+    fetchRows().then(setRows, () => setRows([]));
+  };
   useEffect(() => {
-    const load = () => void fetchRows().then((page) => setRows(page.rows));
     if (refetchRef) refetchRef.current = load;
     load();
-  }, [fetchRows, refetchRef]);
-  if (rows.length === 0) return <p>{emptyText}</p>;
+    // The stand-in reads once, and again through its ref.
+  }, []);
   return (
-    <table>
+    <table aria-label={ariaLabel}>
       <tbody>
         {rows.map((row) => (
           <tr key={row.id} onClick={() => onRowClick?.(row)}>
-            {columns.map((column) => {
-              const raw = column.valueGetter?.(row) ?? (row as Record<string, unknown>)[column.field];
-              return (
-                <td key={column.field} data-value={String(raw)}>
-                  {(column.cellRenderer?.(row) ?? String(raw)) as ReactNode}
-                </td>
-              );
-            })}
+            {columns.map((column) => (
+              <td key={column.field} data-value={String(column.valueGetter?.(row) ?? '')}>{(column.cellRenderer?.(row) ?? column.valueGetter?.(row) ?? String((row as Record<string, unknown>)[column.field] ?? '')) as ReactNode}</td>
+            ))}
           </tr>
         ))}
       </tbody>
@@ -58,12 +56,30 @@ export function DuncitTable({ columns, fetchRows, onRowClick, emptyText, refetch
   );
 }
 
-export const useApolloTableFetch = (
-  client: { query: (options: object) => Promise<{ data?: Record<string, { rows: { id: string }[] }> }> },
-  query: unknown,
-  resultKey: string,
-) =>
-  useCallback(async () => {
-    const { data } = await client.query({ query, fetchPolicy: 'network-only' });
-    return data?.[resultKey] ?? { rows: [] };
-  }, [client, query, resultKey]);
+/** The shared fetch, reduced to the document's rows. */
+export const useApolloTableFetch =
+  <T,>(client: ApolloClient, query: unknown, resultKey: string) =>
+  async (): Promise<T[]> => {
+    const { data } = await client.query<Record<string, { rows: T[] }>>({ query: query as DocumentNode, fetchPolicy: 'network-only' });
+    return data?.[resultKey]?.rows ?? [];
+  };
+
+interface RowAction<T> {
+  ariaLabel: (row: T) => string;
+}
+interface ActionsOptions<T> {
+  onEdit: (row: T) => void;
+  onDelete: (row: T) => void;
+  edit: RowAction<T>;
+  delete: RowAction<T>;
+}
+
+export const actionsColumn = <T,>({ onEdit, onDelete, edit, delete: remove }: ActionsOptions<T>): DuncitColumn<T> => ({
+  field: 'actions',
+  cellRenderer: (row) => (
+    <>
+      <button type="button" aria-label={edit.ariaLabel(row)} onClick={() => onEdit(row)} />
+      <button type="button" aria-label={remove.ariaLabel(row)} onClick={() => onDelete(row)} />
+    </>
+  ),
+});

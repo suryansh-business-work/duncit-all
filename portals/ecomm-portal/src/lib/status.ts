@@ -17,6 +17,8 @@ export type ReturnStatus =
   | 'RECEIVED'
   | 'REFUNDED'
   | 'CLOSED';
+/** OPEN waits on the team, PENDING on the shopper. */
+export type TicketStatus = 'OPEN' | 'PENDING' | 'RESOLVED' | 'CLOSED';
 export type RefundMode = 'ORIGINAL' | 'COINS';
 export type PaymentMethod = 'PREPAID' | 'COD';
 /** A store product: saved but hidden, on sale, or retired. */
@@ -65,6 +67,27 @@ export const RETURN_STATUS_COLORS: StatusColorMap = {
   REFUNDED: 'success',
   REJECTED: 'error',
   CLOSED: 'default',
+};
+
+export const TICKET_STATUS_KEYS: Record<TicketStatus, string> = {
+  OPEN: 'ecommPortal.ticketStatus.open',
+  PENDING: 'ecommPortal.ticketStatus.pending',
+  RESOLVED: 'ecommPortal.ticketStatus.resolved',
+  CLOSED: 'ecommPortal.ticketStatus.closed',
+};
+
+export const TICKET_STATUS_COLORS: StatusColorMap = {
+  OPEN: 'warning',
+  PENDING: 'info',
+  RESOLVED: 'success',
+  CLOSED: 'default',
+};
+
+export const TICKET_CATEGORY_KEYS: Record<string, string> = {
+  BOOKING: 'ecommPortal.ticketCategory.booking',
+  PAYMENT: 'ecommPortal.ticketCategory.payment',
+  GENERAL: 'ecommPortal.ticketCategory.general',
+  OTHER: 'ecommPortal.ticketCategory.other',
 };
 
 export const REFUND_MODE_KEYS: Record<RefundMode, string> = {

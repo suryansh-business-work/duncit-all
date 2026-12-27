@@ -24,9 +24,12 @@ export const makeHomeSectionSchema = (t: Translate) => {
         z.object({
           eyebrow: r.optionalText(40),
           title: r.optionalText(120),
-          subtitle: r.optionalText(240),
+          subtitle: r.optionalText(600),
           image_url: r.link(),
           mobile_image_url: r.link(),
+          dark_image_url: r.link(),
+          dark_mobile_image_url: r.link(),
+          video_url: r.optionalHttpsUrl(),
           cta_label: r.optionalText(40),
           link: r.storeLink(),
         }),
@@ -57,7 +60,7 @@ export const makeHomeSectionSchema = (t: Translate) => {
 
 export type HomeSectionValues = z.infer<ReturnType<typeof makeHomeSectionSchema>>;
 
-export const BLANK_SECTION_ITEM = { eyebrow: '', title: '', subtitle: '', image_url: '', mobile_image_url: '', cta_label: '', link: '' };
+export const BLANK_SECTION_ITEM = { eyebrow: '', title: '', subtitle: '', image_url: '', mobile_image_url: '', dark_image_url: '', dark_mobile_image_url: '', video_url: '', cta_label: '', link: '' };
 
 export const toHomeSectionValues = (section: StoreSection | null): HomeSectionValues => ({
   kind: section?.kind ?? 'HERO_SLIDER',
@@ -72,6 +75,9 @@ export const toHomeSectionValues = (section: StoreSection | null): HomeSectionVa
     subtitle: item.subtitle,
     image_url: item.image_url,
     mobile_image_url: item.mobile_image_url,
+    dark_image_url: item.dark_image_url,
+    dark_mobile_image_url: item.dark_mobile_image_url,
+    video_url: item.video_url,
     cta_label: item.cta_label,
     link: item.link,
   })),

@@ -84,8 +84,7 @@ async function postToDesk(alert: StaffAlert): Promise<void> {
     return;
   }
   const { channelKey } = DESKS[alert.desk];
-  const channel =
-    (channelKey && (await getRuntimeEnvValue(channelKey))) || (await getRuntimeEnvValue('SLACK_DEFAULT_CHANNEL'));
+  const channel = (channelKey && (await getRuntimeEnvValue(channelKey))) || (await getRuntimeEnvValue('SLACK_DEFAULT_CHANNEL'));
   if (!channel) return;
   await slackService.send({ channel, text: [`*${alert.title}*`, ...alert.lines].join('\n') });
 }

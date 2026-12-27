@@ -29,6 +29,8 @@ export const STORE_PATHS = {
   track: '/track',
   page: '/pages/:slug',
   contact: '/contact',
+  blog: '/blog',
+  blogPost: '/blog/:slug',
 } as const;
 
 /** A route path as a whole-pathname pattern; a trailing slash is allowed. */
@@ -57,6 +59,8 @@ const SERVER_RENDERED: ReadonlyArray<keyof typeof STORE_PATHS> = [
   'product',
   'page',
   'contact',
+  'blog',
+  'blogPost',
 ];
 
 const SERVER_RENDERED_PATTERNS = SERVER_RENDERED.map((key) => toPattern(STORE_PATHS[key]));

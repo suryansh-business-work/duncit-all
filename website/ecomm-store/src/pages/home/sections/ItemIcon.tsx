@@ -18,7 +18,7 @@ interface ItemIconProps {
  */
 export function ItemIcon({ src, plate, icon }: Readonly<ItemIconProps>) {
   return (
-    <Box aria-hidden sx={{ width: plate, height: plate, borderRadius: '50%', bgcolor: T.brandTint, display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+    <Box aria-hidden sx={{ width: plate, height: plate, borderRadius: '50%', bgcolor: T.surface, display: 'grid', placeItems: 'center', flexShrink: 0 }}>
       {src ? (
         <Box sx={{ width: icon, height: icon }}>
           <StoreImage src={src} alt="" width={icon} height={icon} sx={{ width: icon, height: icon, objectFit: 'contain' }} />

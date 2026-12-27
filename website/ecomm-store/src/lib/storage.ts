@@ -45,4 +45,5 @@ export const STORAGE_KEYS = {
   recentlyViewed: 'ecomm_recently_viewed',
   pincode: 'ecomm_pincode',
   onboarded: 'ecomm_onboarded',
+  closedBanners: 'ecomm_closed_banners',
 } as const;

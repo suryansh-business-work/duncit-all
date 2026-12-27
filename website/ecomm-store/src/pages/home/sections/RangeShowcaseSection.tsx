@@ -3,6 +3,7 @@ import { Box, Stack, Typography } from '@mui/material';
 import { SectionHeading } from '../../../components/SectionHeading';
 import { StoreImage } from '../../../components/StoreImage';
 import type { StoreSectionItem } from '../../../graphql/catalog';
+import { useItemPicture } from '../../../lib/itemPicture';
 import { useStoreT } from '../../../i18n';
 import { STORE_TOKENS as T } from '../../../theme/tokens';
 import { CtaPill } from './CtaPill';
@@ -11,25 +12,26 @@ import type { SectionProps } from './types';
 /** One big range card: words and a pill on sand, the picture filling the right half. */
 function RangeCard({ item }: Readonly<{ item: StoreSectionItem }>) {
   const { t } = useStoreT();
+  const { wide } = useItemPicture(item);
   return (
     <Box
       sx={{
         display: 'grid',
         gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)',
-        minHeight: 260,
+        minHeight: { xs: 220, md: 300 },
         height: '100%',
         borderRadius: `${T.radius.card}px`,
         overflow: 'hidden',
         bgcolor: T.brandTint,
       }}
     >
-      <Stack spacing={1.5} sx={{ p: { xs: 2.5, md: 4 }, justifyContent: 'center', minWidth: 0 }}>
+      <Stack spacing={1.5} sx={{ p: { xs: '20px', md: '40px' }, justifyContent: 'center', minWidth: 0 }}>
         {item.eyebrow ? (
           <Typography variant="overline" component="p" sx={{ color: T.muted, lineHeight: 1.4 }}>
             {item.eyebrow}
           </Typography>
         ) : null}
-        <Typography variant="h2" component="h3" sx={{ fontWeight: 800 }}>
+        <Typography variant="h2" component="h3">
           {item.title}
         </Typography>
         {item.subtitle ? <Typography color="text.secondary">{item.subtitle}</Typography> : null}
@@ -41,11 +43,11 @@ function RangeCard({ item }: Readonly<{ item: StoreSectionItem }>) {
       </Stack>
       <Box sx={{ position: 'relative', minWidth: 0 }}>
         <StoreImage
-          src={item.image_url}
+          src={wide}
           alt=""
           width={480}
           height={520}
-          sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', aspectRatio: 'auto', objectFit: 'cover' }}
+          sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', aspectRatio: 'auto' }}
         />
       </Box>
     </Box>

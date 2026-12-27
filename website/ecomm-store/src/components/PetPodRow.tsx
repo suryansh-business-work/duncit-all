@@ -34,6 +34,13 @@ const FULL_SX = {
   borderTop: { xs: 0, md: `1px solid ${T.border}` },
 } as const;
 
+/** What its button does: book a seat, or only look when it is sold out or over. */
+function actionOf(pod: Pick<StorePetPod, 'ended' | 'sold_out'>) {
+  if (pod.ended) return { label: 'ecommStore.pods.see', named: 'ecommStore.pods.seeNamed' };
+  if (pod.sold_out) return { label: 'ecommStore.pods.soldOut', named: 'ecommStore.pods.viewNamed' };
+  return { label: 'ecommStore.pods.book', named: 'ecommStore.pods.bookNamed' };
+}
+
 /** One pet pod: photo, name, when and where, the price and a button to its page on Duncit. */
 export function PetPodRow({ pod, full = false }: Readonly<PetPodRowProps>) {
   const { t } = useStoreT();
@@ -42,6 +49,8 @@ export function PetPodRow({ pod, full = false }: Readonly<PetPodRowProps>) {
   const { formatDate, formatTime } = useDateFormat({ timeZoneAware: true });
   const starts = formatTime(pod.starts_at);
   const time = pod.ends_at ? t('ecommStore.pods.timeRange', { vars: { from: starts, to: formatTime(pod.ends_at) } }) : starts;
+  const priceWords = pod.price > 0 ? money(pod.price) : t('ecommStore.pods.free');
+  const action = actionOf(pod);
   const photo = full ? { width: 400, height: 260 } : { width: 200, height: 140 };
   return (
     <Box component="article" sx={{ display: 'grid', ...(full ? FULL_SX : COMPACT_SX) }}>
@@ -49,7 +58,7 @@ export function PetPodRow({ pod, full = false }: Readonly<PetPodRowProps>) {
         src={pod.image_url}
         alt=""
         {...photo}
-        sx={{ borderRadius: `${full ? T.radius.card : T.radius.control}px`, aspectRatio: 'auto', height: { xs: full ? 230 : 120, md: photo.height }, gridRow: { xs: full ? 'auto' : '1 / 3', md: 'auto' } }}
+        sx={{ borderRadius: `${full ? T.radius.card : T.radius.control}px`, bgcolor: T.brandTint, aspectRatio: 'auto', height: { xs: full ? 230 : 120, md: photo.height }, gridRow: { xs: full ? 'auto' : '1 / 3', md: 'auto' } }}
       />
       <Box sx={{ minWidth: 0 }}>
         <Typography variant="h3" component={full ? 'h2' : 'h3'} sx={{ mb: { xs: '4px', md: '8px' }, fontSize: full ? { xs: '1.75rem', md: '2.25rem' } : { xs: '1.25rem', md: '1.625rem' } }}>
@@ -76,16 +85,16 @@ export function PetPodRow({ pod, full = false }: Readonly<PetPodRowProps>) {
           justifyContent: 'space-between',
         }}
       >
-        <Typography sx={{ fontWeight: 600, lineHeight: 1.2, fontSize: full ? '1.75rem' : '1.3125rem' }}>{pod.price > 0 ? money(pod.price) : t('ecommStore.pods.free')}</Typography>
+        <Typography sx={pod.ended ? { color: T.muted } : { fontWeight: 600, lineHeight: 1.2, fontSize: full ? '1.75rem' : '1.3125rem' }}>{pod.ended ? t('ecommStore.pods.ended') : priceWords}</Typography>
         <DuncitButton
-          variant="contained"
+          variant={pod.ended ? 'outlined' : 'contained'}
           size="large"
           href={`${mwebUrl()}/club/${encodeURIComponent(pod.club_slug)}/pod/${encodeURIComponent(pod.pod_slug)}`}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={t(pod.sold_out ? 'ecommStore.pods.viewNamed' : 'ecommStore.pods.bookNamed', { vars: { name: pod.title } })}
+          aria-label={t(action.named, { vars: { name: pod.title } })}
         >
-          {t(pod.sold_out ? 'ecommStore.pods.soldOut' : 'ecommStore.pods.book')}
+          {t(action.label)}
         </DuncitButton>
       </Stack>
     </Box>

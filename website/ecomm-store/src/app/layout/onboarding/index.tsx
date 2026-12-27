@@ -49,7 +49,7 @@ export function OnboardingSplash() {
           <DuncitButton onClick={finish}>{t('ecommStore.onboarding.skip')}</DuncitButton>
         </Stack>
         <Box sx={{ bgcolor: T.brandTint, borderRadius: `${T.radius.card}px`, overflow: 'hidden' }}>
-          <StoreImage src={image} alt="" width={480} height={360} eager sx={{ objectFit: 'cover' }} />
+          <StoreImage src={image} alt="" width={480} height={360} eager />
         </Box>
         <PagerDots count={SLIDES.length} active={page} label={t('ecommStore.onboarding.progress', { vars: { page: page + 1, total: SLIDES.length } })} />
         <Typography id={titleId} variant="h1" component="h2" sx={{ fontSize: { xs: '2.4rem', md: '3rem' } }}>

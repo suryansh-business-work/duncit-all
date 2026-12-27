@@ -1,36 +1,37 @@
 import { useId, useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useMutation } from '@apollo/client/react';
 import { Alert, FormHelperText, Rating, Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { RhfTextField } from '@duncit/forms';
 import { parseApiError } from '@duncit/utils';
 
-import { SUBMIT_REVIEW } from '../../../graphql/product';
 import { useStoreT } from '../../../i18n';
 import { makeReviewSchema, type ReviewValues } from './review.types';
 
-/**
- * A signed-in buyer's review. The server accepts it only from someone the
- * product was delivered to, and its refusal is shown as it is worded.
- */
-export function ReviewForm({ productId }: Readonly<{ productId: string }>) {
+interface ReviewFormProps {
+  title: string;
+  /** A review of the store needs words; one of a product may be stars alone. */
+  wordsRequired?: boolean;
+  onSave: (values: ReviewValues) => Promise<unknown>;
+}
+
+/** A signed-in shopper's stars and words. It waits for the store's team, and says so once sent. */
+export function ReviewForm({ title, wordsRequired = false, onSave }: Readonly<ReviewFormProps>) {
   const { t } = useStoreT();
   const ratingLabel = useId();
   const [error, setError] = useState('');
   const [done, setDone] = useState(false);
-  const schema = useMemo(() => makeReviewSchema(t), [t]);
-  const [submitReview] = useMutation(SUBMIT_REVIEW, { refetchQueries: ['EcommStoreProductReviews', 'EcommStoreProduct'] });
+  const schema = useMemo(() => makeReviewSchema(t, wordsRequired), [t, wordsRequired]);
   const { control, handleSubmit, formState } = useForm<ReviewValues>({
     resolver: zodResolver(schema),
     defaultValues: { rating: 0, comment: '' },
   });
 
-  const submit = handleSubmit(async ({ rating, comment }) => {
+  const submit = handleSubmit(async (values) => {
     setError('');
     try {
-      await submitReview({ variables: { input: { product_id: productId, rating, comment: comment || undefined } } });
+      await onSave(values);
       setDone(true);
     } catch (err) {
       setError(parseApiError(err, t('ecommStore.reviews.failed')));
@@ -41,7 +42,7 @@ export function ReviewForm({ productId }: Readonly<{ productId: string }>) {
   return (
     <Stack component="form" spacing={1.5} onSubmit={submit} noValidate>
       <Typography variant="h4" component="h3">
-        {t('ecommStore.reviews.write')}
+        {title}
       </Typography>
       <Controller
         control={control}
@@ -62,7 +63,7 @@ export function ReviewForm({ productId }: Readonly<{ productId: string }>) {
           </Stack>
         )}
       />
-      <RhfTextField control={control} name="comment" multiline minRows={3} label={t('ecommStore.reviews.comment')} />
+      <RhfTextField control={control} name="comment" multiline minRows={3} label={t(wordsRequired ? 'ecommStore.reviews.words' : 'ecommStore.reviews.comment')} />
       <Stack aria-live="assertive">{error ? <Alert severity="error">{error}</Alert> : null}</Stack>
       <DuncitButton type="submit" variant="contained" loading={formState.isSubmitting} sx={{ alignSelf: 'flex-start' }}>
         {t('ecommStore.reviews.submit')}

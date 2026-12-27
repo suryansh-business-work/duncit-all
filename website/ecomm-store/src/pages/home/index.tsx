@@ -25,6 +25,8 @@ export function HomePage() {
   usePageSeo(settings.seo_title || settings.store_name, settings.seo_description);
   const { data, loading, error } = useQuery(STORE_HOME);
   const sections = data?.storeHome ?? [];
+  // Pet pods placed last close the page, under the role cards every Duncit home page ends with.
+  const closing = sections.at(-1)?.kind === 'PET_PODS' ? sections.slice(-1) : [];
 
   return (
     <>
@@ -36,11 +38,14 @@ export function HomePage() {
       <Stack sx={{ gap: SECTION_GAP }}>
         {loading && sections.length === 0 ? <Loader label={t('ecommStore.common.loading')} /> : null}
         {error ? <Alert severity="error">{parseApiError(error, t('ecommStore.common.loadFailed'))}</Alert> : null}
-        {sections.map((section) => (
+        {sections.slice(0, sections.length - closing.length).map((section) => (
           <Section key={section.id} section={section} />
         ))}
         {/* Every Duncit website ends its home page with the onboarding-meeting role cards. */}
         <OnboardingMeetingSection />
+        {closing.map((section) => (
+          <Section key={section.id} section={section} />
+        ))}
       </Stack>
     </>
   );

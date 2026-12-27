@@ -1,6 +1,6 @@
 import { firstFilled } from '../src/lib/text';
 
-import type { SeoFaq, SeoProduct } from './documents';
+import type { SeoBlogPost, SeoFaq, SeoProduct } from './documents';
 
 /**
  * schema.org JSON-LD for the pages a search engine can show as rich results:
@@ -49,6 +49,22 @@ export function productLd(product: SeoProduct, url: string, description: string)
     ld.aggregateRating = { '@type': 'AggregateRating', ratingValue: product.rating.toFixed(1), reviewCount: product.rating_count };
   }
   return ld;
+}
+
+/** A post on the store's blog, published by the store itself. */
+export function blogPostLd(post: SeoBlogPost, url: string, description: string, publisher: string) {
+  return {
+    '@context': SCHEMA,
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description,
+    mainEntityOfPage: url,
+    ...(post.image_url ? { image: [post.image_url] } : {}),
+    datePublished: post.published_at,
+    dateModified: post.updated_at,
+    author: { '@type': 'Organization', name: publisher },
+    publisher: { '@type': 'Organization', name: publisher },
+  };
 }
 
 /** FAQPage rich result: each question with its accepted answer. */

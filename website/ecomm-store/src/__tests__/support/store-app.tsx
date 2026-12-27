@@ -35,6 +35,7 @@ const BASE: Answers = {
   PublicTranslations: { publicTranslations: [] },
   EcommStoreWishlistIds: { storeWishlistIds: [] },
   EcommStoreCart: { storeCart: cartOf([]) },
+  EcommStoreBanners: { storeBanners: [] },
 };
 
 /** A signed-in shopper: the stored token, and the profile the server answers it with. */

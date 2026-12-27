@@ -1,3 +1,5 @@
+import type { StoreBanner } from '../../graphql/banners';
+import type { StoreBlogCard } from '../../graphql/blog';
 import type { StoreCart, StoreCartLine, StoreCheckoutQuote } from '../../graphql/cart';
 import type { StoreHomeSection, StoreHomeSectionKind, StoreProductCard, StoreSearchPage, StoreSectionItem } from '../../graphql/catalog';
 import type { StoreOrder } from '../../graphql/orders';
@@ -80,13 +82,14 @@ export const card = (id: string, over: Partial<StoreProductCard> = {}): StorePro
     rating: 0,
     rating_count: 0,
     offer_text: '',
+    options: [],
     ...typed('StoreProductCard'),
     ...over,
   });
 
 export const cards = (count: number, prefix = 'item'): StoreProductCard[] => Array.from({ length: count }, (_, i) => card(`${prefix}-${i + 1}`));
 
-export const sectionItem = (id: string, over: Partial<StoreSectionItem> = {}): StoreSectionItem => ({ id, eyebrow: '', title: '', subtitle: '', image_url: '', mobile_image_url: '', cta_label: '', link: '', ...typed('StoreSectionItem'), ...over });
+export const sectionItem = (id: string, over: Partial<StoreSectionItem> = {}): StoreSectionItem => ({ id, eyebrow: '', title: '', subtitle: '', image_url: '', mobile_image_url: '', dark_image_url: '', dark_mobile_image_url: '', video_url: '', cta_label: '', link: '', ...typed('StoreSectionItem'), ...over });
 
 export const section = (kind: StoreHomeSectionKind, over: Partial<StoreHomeSection> = {}): StoreHomeSection => ({
     id: `section-${kind}`,
@@ -101,6 +104,9 @@ export const section = (kind: StoreHomeSectionKind, over: Partial<StoreHomeSecti
     brands: [],
     discount_tiers: [],
     ends_at: null,
+    tabs: [],
+    posts: [],
+    reviews: [],
     ...typed('StoreHomeSection'),
     ...over,
   });
@@ -112,6 +118,7 @@ export const petPod = (id: string, over: Partial<StorePetPod> = {}): StorePetPod
   image_url: `https://img.test/${id}.jpg`,
   starts_at: '2027-01-09T10:30:00.000Z',
   ends_at: '2027-01-09T11:30:00.000Z',
+  ended: false,
   place: 'High Tails Pet Cafe, Lucknow',
   price: 746,
   sold_out: false,
@@ -284,5 +291,49 @@ export const order = (over: Partial<StoreOrder> = {}): StoreOrder => ({
   can_cancel: false,
   can_return: false,
   return_deadline: null,
+  ...over,
+});
+
+/** A strip or page banner, as the operator's plainest one comes back. */
+export const banner = (id: string, over: Partial<StoreBanner> = {}): StoreBanner => ({
+  id,
+  kind: 'STRIP',
+  dismissible: true,
+  theme: 'INK',
+  text: `Strip ${id}`,
+  icon: 'NONE',
+  link: '',
+  link_label: '',
+  terms_link: '',
+  terms_label: '',
+  animation: 'NONE',
+  marquee_speed: 'NORMAL',
+  marquee_direction: 'LEFT',
+  pages: [],
+  position: 'TOP',
+  style: 'PLAIN',
+  heading: `Banner ${id}`,
+  body: '',
+  image_url: '',
+  mobile_image_url: '',
+  dark_image_url: '',
+  dark_mobile_image_url: '',
+  image_alt: '',
+  ...typed('StoreBanner'),
+  ...over,
+});
+
+export const blogPost = (slug: string, over: Partial<StoreBlogCard> = {}): StoreBlogCard => ({
+  id: slug,
+  title: `Post ${slug}`,
+  slug,
+  topic: 'Food',
+  excerpt: 'Short and useful.',
+  image_url: `https://img.test/${slug}.webp`,
+  dark_image_url: '',
+  image_alt: 'A dog eating',
+  minutes: 2,
+  published_at: '2026-12-20T10:00:00.000Z',
+  ...typed('StoreBlogPost'),
   ...over,
 });

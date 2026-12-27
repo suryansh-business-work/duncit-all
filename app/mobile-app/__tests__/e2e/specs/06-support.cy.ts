@@ -8,7 +8,7 @@ import { runAccount } from '../support/run-account';
 /**
  * 06 · Help & Support (SP), signed in with the CHANGED password: the FAQs and
  * their topics, a problem report with a screenshot, a support ticket and the
- * unified ticket list, a grievance escalating that ticket, a callback, an SOS
+ * unified ticket list, a grievance about that ticket, a callback, an SOS
  * at a joined pod and a live chat message. Everything filed carries the run
  * marker (`[E2E <stamp> native]`) so a person can find it — native records are
  * not followed into the staff portals.
@@ -88,7 +88,7 @@ const bookableFreePod = (pods: OpenPod[]) =>
 describe('Native · 06 support', () => {
   const account = runAccount();
   const marker = runMarker(account.stamp, 'native');
-  /** The ticket SP-06 files — listed by SP-07 and escalated by SP-09. */
+  /** The ticket SP-06 files — listed by SP-07 and named by SP-09. */
   let ticketNo = '';
 
   beforeEach(() => {
@@ -136,7 +136,7 @@ describe('Native · 06 support', () => {
     cy.byTestIdPrefix('media-thumb-').should('have.length', 1);
   };
 
-  /** Raise a Grievance, once the tickets it can escalate have loaded. */
+  /** Raise a Grievance, once the support tickets have loaded. */
   const openGrievance = (): void => {
     openSupport();
     cy.interceptOperation('MobileUnifiedSupportTickets');
@@ -291,10 +291,6 @@ describe('Native · 06 support', () => {
   it('SP-08 Raise a Grievance refuses empty required fields, a bad email and a bad phone', () => {
     openGrievance();
     tap('grievance-submit');
-    cy.byTestId('grievance-support_ticket_ref-caption').should(
-      'have.text',
-      'Support ticket is required',
-    );
     cy.byTestId('grievance-name-error').should('have.text', 'Full name is required');
     cy.byTestId('grievance-email-error').should('have.text', 'Email is required');
     cy.byTestId('grievance-phone-error').should('have.text', 'Phone is required');
@@ -308,7 +304,7 @@ describe('Native · 06 support', () => {
     cy.byTestId('grievance-sent').should('not.exist');
   });
 
-  it('SP-09 a grievance escalating the ticket is filed with a reference; Raise another opens a new form', () => {
+  it('SP-09 a grievance about the ticket is filed with a reference; Raise another opens a new form', () => {
     openGrievance();
     tap('grievance-support_ticket_ref');
     cy.byTestId('grievance-support_ticket_ref-options').should('be.visible');

@@ -8,17 +8,17 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { GrievanceStepRow } from './GrievanceStepRow';
 
 /**
- * Support first, grievance after — the ladder, as a timeline.
+ * What happens to a grievance, as a timeline.
  *
  * The RN twin of mWeb's `GrievanceEscalationNotice` and of the block the
  * website renders above its own form. All three read the SAME three steps and
- * the SAME warning from `grievanceEscalationCopy`, because this is the sentence
- * a rejected grievance is measured against: a complainant told one thing in the
- * app and another on the website has a fair argument that they were misled.
+ * the SAME note from `grievanceEscalationCopy`, because these are promises: a
+ * complainant told one thing in the app and another on the website has a fair
+ * argument that they were misled.
  */
 export function GrievanceEscalationNotice() {
   const { t } = useTranslation();
-  const { warning } = useThemeColors();
+  const { muted } = useThemeColors();
   const copy = grievanceEscalationCopy(t);
   const lastIndex = copy.steps.length - 1;
 
@@ -45,7 +45,7 @@ export function GrievanceEscalationNotice() {
         borderRadius={14}
         backgroundColor="$soft"
       >
-        <MaterialIcons name="warning-amber" size={18} color={warning} />
+        <MaterialIcons name="info-outline" size={18} color={muted} />
         <Text flex={1} fontSize={12} fontWeight="600" color="$color">
           {copy.warning}
         </Text>

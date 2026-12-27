@@ -432,6 +432,9 @@ exports:
   - 'grievanceDraftFromUser'
   - 'SUBMIT_GRIEVANCE_SDL'
   - 'GRIEVANCE_OFFICER_SDL'
+  - 'LEGAL_INFO_SDL'
+  - 'MY_GRIEVANCES_SDL'
+  - 'TRACK_GRIEVANCE_SDL'
   - 'podMediaPath'
   - 'podMediaLink'
   - 'mwebPodMediaLabels'
@@ -2773,7 +2776,7 @@ its own schema from them:
 
 ```ts
 GRIEVANCE_MAX_LENGTH.subject;          // 200 — the same number the server enforces
-GRIEVANCE_OPTIONAL_FIELDS;             // ['address'] — the only field you may leave blank
+GRIEVANCE_OPTIONAL_FIELDS;             // ['address', 'support_ticket_ref'] — may be left blank
 isGrievanceFieldRequired('address');   // false
 isGrievanceFieldRequired('phone');     // true
 grievanceFieldLabelKey('subject');     // 'grievance.field.subject'
@@ -2784,7 +2787,8 @@ The value SHAPES are deliberately NOT here — email and phone patterns belong t
 `@duncit/regex`, which already owns them. This module owns lengths, order and
 optionality; nothing else.
 
-`SUBMIT_GRIEVANCE_SDL` and `GRIEVANCE_OFFICER_SDL` are the operations as plain strings,
+`SUBMIT_GRIEVANCE_SDL`, `GRIEVANCE_OFFICER_SDL`, `LEGAL_INFO_SDL`, `MY_GRIEVANCES_SDL` and
+`TRACK_GRIEVANCE_SDL` are the operations as plain strings,
 because the three surfaces wrap documents differently: Apollo's `gql` on mWeb,
 `graphql-tag` in native, a bare `fetch` on the Astro site. A string is the one form all
 three accept.

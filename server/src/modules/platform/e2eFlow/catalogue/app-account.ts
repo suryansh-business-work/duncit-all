@@ -1309,7 +1309,7 @@ export const APP_ACCOUNT_FLOWS: readonly CatalogueFlow[] = [
   {
     name: 'App: Report a Problem and Grievance',
     description:
-      'Report a Problem (/support/feedback, sent to Slack) and Raise a grievance (/support/grievance) with the support-first escalation rule, on mWeb and native.',
+      'Report a Problem (/support/feedback, sent to Slack) and Raise a grievance (/support/grievance), with or without a support ticket, on mWeb and native.',
     sub_flows: [
       {
         name: 'Report a problem',
@@ -1332,20 +1332,20 @@ export const APP_ACCOUNT_FLOWS: readonly CatalogueFlow[] = [
       },
       {
         name: 'Raise a grievance',
-        description: 'Escalate an existing support ticket to the Grievance Officer.',
+        description: 'Write to the Grievance Officer, about a support ticket or not.',
         steps: [
-          ['On /support tap "Raise a grievance"', '"Support first, grievance after" shows three steps and the warning that a grievance without a support ticket will be rejected, then the form and the Grievance Officer card'],
-          ['Look at the form', 'Support ticket dropdown ("Pick the support ticket this grievance is about."), Full name, Email, Phone prefilled from the account, Address (Optional), Subject, "What happened?" and "Submit grievance"'],
-          ['Pick a ticket, fill Subject and What happened, tap "Submit grievance"', '"Grievance received" says a copy was emailed and shows "Reference number: {GRV…}" with "Raise another"'],
+          ['On /support tap "Raise a grievance"', '"What happens to your grievance" shows three steps (raised, confirmed within 48 hours, decided within 15 days), then the form, the Grievance Officer card, "Who runs Duncit" and the National Consumer Helpline'],
+          ['Look at the form', 'Full name, Email, Phone prefilled from the account, Address (Optional), Subject, "What happened?", an optional Support ticket dropdown and "Submit grievance"'],
+          ['Fill Subject and What happened, tap "Submit grievance"', '"Grievance received" says a copy was emailed and shows "Reference number: {GRV…}" with "Raise another"'],
           ['Tap "Raise another"', 'An empty form returns'],
+          ['Look under the form', '"Your grievances" lists it as Received with the date an answer is due; once the Legal portal closes it, the answer shows instead'],
         ],
       },
       {
         name: 'Grievance without a support ticket',
-        description: 'Submitting is blocked until a ticket exists.',
+        description: 'No support ticket is needed.',
         steps: [
-          ['Open /support/grievance on an account with no support requests', 'The ticket field is replaced by "You have not raised a support ticket yet" with "Raise a support ticket", and "Submit grievance" is disabled'],
-          ['Tap "Raise a support ticket"', 'The app opens /support/tickets'],
+          ['Open /support/grievance on an account with no support requests', 'There is no Support ticket field and "Submit grievance" works'],
         ],
       },
       {
@@ -1354,7 +1354,7 @@ export const APP_ACCOUNT_FLOWS: readonly CatalogueFlow[] = [
         steps: [
           ['Clear Full name and submit', '"Full name is required" shows'],
           ['Enter an invalid email and phone', '"Enter a valid email address" and "Enter a valid phone number" show'],
-          ['Leave Support ticket unselected', '"Support ticket is required" shows'],
+          ['Pick a support ticket, then pick "No support ticket"', 'The grievance is sent without one'],
           ['Clear the Grievance Officer details in Legal settings', 'The card shows "Our Grievance Officer details will be published here shortly."'],
         ],
       },

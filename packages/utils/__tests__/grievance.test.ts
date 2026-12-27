@@ -28,13 +28,13 @@ const SERVER_MAX_LENGTH: Record<GrievanceField, number> = {
 describe('GRIEVANCE_FIELDS', () => {
   it('renders identity, then contact, then the complaint — the order every surface shows', () => {
     expect(GRIEVANCE_FIELDS).toEqual([
-      'support_ticket_ref',
       'name',
       'email',
       'phone',
       'address',
       'subject',
       'description',
+      'support_ticket_ref',
     ]);
   });
 });
@@ -62,22 +62,21 @@ describe('GRIEVANCE_MAX_LENGTH', () => {
 });
 
 describe('GRIEVANCE_OPTIONAL_FIELDS', () => {
-  // A grievance is answerable by email and phone; demanding a postal address
-  // would turn a legally-required channel into an obstacle.
-  it('makes address — itself a field on the form — the only optional one', () => {
-    expect(GRIEVANCE_OPTIONAL_FIELDS).toEqual(['address']);
-    expect(GRIEVANCE_FIELDS).toContain('address');
+  // The rules give everyone a grievance officer: a postal address or an earlier
+  // support ticket must never be the price of reaching one.
+  it('asks for no address and no support ticket', () => {
+    expect(GRIEVANCE_OPTIONAL_FIELDS).toEqual(['address', 'support_ticket_ref']);
   });
 });
 
 describe('isGrievanceFieldRequired', () => {
-  it('lets the address be left blank', () => {
+  it('lets the address and the support ticket be left blank', () => {
     expect(isGrievanceFieldRequired('address')).toBe(false);
+    expect(isGrievanceFieldRequired('support_ticket_ref')).toBe(false);
   });
 
   it('requires every other field', () => {
     expect(GRIEVANCE_FIELDS.filter(isGrievanceFieldRequired)).toEqual([
-      'support_ticket_ref',
       'name',
       'email',
       'phone',
@@ -91,7 +90,6 @@ describe('isGrievanceFieldRequired', () => {
   it('marks optional exactly the fields the published optional list names', () => {
     const optional = GRIEVANCE_FIELDS.filter((field) => !isGrievanceFieldRequired(field));
     expect(optional).toEqual(GRIEVANCE_OPTIONAL_FIELDS);
-    expect(optional).toEqual(['address']);
   });
 });
 
@@ -100,13 +98,13 @@ describe('grievanceFieldLabelKey', () => {
   // @duncit/i18n; a key that drifts renders the raw key as the field's label.
   it('names each label by the key the shared grievance bundle ships, one per field', () => {
     expect(GRIEVANCE_FIELDS.map(grievanceFieldLabelKey)).toEqual([
-      'grievance.field.support_ticket_ref',
       'grievance.field.name',
       'grievance.field.email',
       'grievance.field.phone',
       'grievance.field.address',
       'grievance.field.subject',
       'grievance.field.description',
+      'grievance.field.support_ticket_ref',
     ]);
   });
 });

@@ -2,7 +2,6 @@ import { Text } from 'react-native';
 import { fireEvent, renderHook, screen } from '@testing-library/react-native';
 
 import { PodContactSupportLink } from '@/components/details/PodContactSupportLink';
-import { GrievanceTicketEmpty } from '@/components/support/grievance/GrievanceTicketEmpty';
 import { withSupportFlag } from '@/components/support/withSupportFlag';
 import { useFeatureFlag } from '@/hooks/useFeatureFlag';
 import { useSupportTicketFlags } from '@/hooks/useSupportTicketFlags';
@@ -93,21 +92,6 @@ describe('ClosedNote', () => {
       'This conversation has been marked as resolved.',
     );
     expect(screen.queryByTestId('chat-reopen-deadline')).toBeNull();
-  });
-});
-
-describe('GrievanceTicketEmpty', () => {
-  it('offers the way into a new ticket while ticket creation is on', () => {
-    renderWithProviders(<GrievanceTicketEmpty />);
-    fireEvent.press(screen.getByTestId('grievance-ticket-empty-cta'));
-    expect(mockNavigate).toHaveBeenCalledWith('SupportTickets');
-  });
-
-  it('drops that way in while ticket creation is off', () => {
-    mockFlags = { support_ticket_open: false };
-    renderWithProviders(<GrievanceTicketEmpty />);
-    expect(screen.getByTestId('grievance-ticket-empty')).toBeOnTheScreen();
-    expect(screen.queryByTestId('grievance-ticket-empty-cta')).toBeNull();
   });
 });
 

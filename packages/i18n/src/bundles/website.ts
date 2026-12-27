@@ -854,6 +854,7 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
           contact: { title: 'Contact us', words: 'contact, support, email, phone, reach' },
           faq: { title: 'FAQs', words: 'faq, questions, answers, how to' },
           grievance: { title: 'Grievance redressal', words: 'grievance, complaint, officer, report, issue' },
+          legal: { title: 'Legal and company details', words: 'legal, company, address, registration, gstin, officer, terms' },
           guidelines: { title: 'Community guidelines', words: 'guidelines, rules, conduct, behaviour' },
           help: { title: 'Help centre', words: 'help, support, problem, assistance' },
           newsroom: { title: 'Newsroom', words: 'news, press, media, announcements' },
@@ -1849,6 +1850,15 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
         processKicker: 'Before you file',
         formKicker: 'The form',
         formHeading: 'Tell us what happened',
+      },
+      legal: {
+        title: 'Legal and company details',
+        eyebrow: 'Legal',
+        intro: 'Who runs Duncit, who answers your complaint, and every policy we publish.',
+        companyKicker: 'The company',
+        policiesTitle: 'Our policies',
+        complaintKicker: 'Something went wrong?',
+        complaintTitle: 'You can always complain',
       },
     },
     /**

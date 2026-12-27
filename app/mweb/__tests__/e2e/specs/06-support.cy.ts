@@ -28,7 +28,7 @@ import {
  * avatar › the menu › FAQs or Help & Support. Everything filed here carries the
  * run marker — `[E2E <stamp> mweb]` — in its text, because the staff-portal
  * specs that run next follow each record into the Support and Legal portals by
- * it: the problem report, the ticket (which the grievance escalates), the
+ * it: the problem report, the ticket (which the grievance is about), the
  * grievance, the callback, the SOS (left ACTIVE for Support to acknowledge) and
  * the chat. Nothing filed is deleted.
  *
@@ -41,7 +41,6 @@ const TICKET_MESSAGE = 'I cancelled my seat three days ago and the refund has no
 
 /** What an empty grievance says under each required box. */
 const GRIEVANCE_REQUIRED = {
-  support_ticket_ref: 'Support ticket is required',
   name: 'Full name is required',
   email: 'Email is required',
   phone: 'Phone is required',
@@ -199,7 +198,7 @@ describe('06 Support', () => {
       cy.byTestId('grievance-sent').should('not.exist');
     });
 
-    it('SP-09 a grievance escalating the ticket is received with a reference number', () => {
+    it('SP-09 a grievance about the ticket is received with a reference number', () => {
       filedTicket(ticketSubject).then((ticket) => {
         cy.interceptOperation('MyUnifiedSupportTickets');
         openSupportTile('grievance');

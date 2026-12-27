@@ -1,18 +1,25 @@
 import { useMemo, useState } from 'react';
 import { gql } from '@apollo/client';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { Alert, Paper, Stack } from '@mui/material';
+import { Alert, Paper, Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
+import { companyDetails, grievanceOfficerDetails } from '@duncit/i18n';
+import { fireAndForget, logs } from '@duncit/logs';
 import {
   GRIEVANCE_OFFICER_SDL,
+  LEGAL_INFO_SDL,
+  MY_GRIEVANCES_SDL,
   SUBMIT_GRIEVANCE_SDL,
   grievanceDraftFromUser,
   grievanceSupportTicketOptions,
   type PublicGrievanceOfficer,
+  type PublicLegalInfo,
   type SubmittedGrievance,
+  type TrackedGrievance,
 } from '@duncit/utils';
 import SupportShell from './SupportShell';
-import GrievanceOfficerCard from './GrievanceOfficerCard';
+import MyGrievancesCard from './MyGrievancesCard';
+import PublishedDetailsCard from './PublishedDetailsCard';
 import { MY_UNIFIED_SUPPORT_TICKETS } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
 import { SURFACE_SX } from '../../theme';
@@ -21,6 +28,8 @@ import GrievanceForm, { GrievanceEscalationNotice, type GrievanceValues } from '
 
 const SUBMIT_GRIEVANCE = gql(SUBMIT_GRIEVANCE_SDL);
 const GRIEVANCE_OFFICER = gql(GRIEVANCE_OFFICER_SDL);
+const LEGAL_INFO = gql(LEGAL_INFO_SDL);
+const MY_GRIEVANCES = gql(MY_GRIEVANCES_SDL);
 
 /** Only the two fields the dropdown needs — the rest of the unified row is the
  *  All Support Tickets list's business. */
@@ -32,11 +41,8 @@ interface TicketRow {
 /**
  * Raise a grievance — the mWeb twin of the native GrievanceScreen.
  *
- * The page states the escalation ladder before the form: support first, the
- * Grievance Officer only after support could not settle it. That is not advice
- * — a grievance with no support ticket behind it is rejected — so the person
- * reads it before they start typing, and the form then asks them to point at
- * the ticket they are escalating.
+ * The page says what happens to a grievance and by when, then takes it. The
+ * person's own grievances, the officer and the company are published below.
  *
  * The reference number is what they leave with: it is on screen the moment the
  * grievance lands and in the email a second later, and it is the only thing
@@ -44,8 +50,12 @@ interface TicketRow {
  */
 export default function GrievancePage() {
   const { t } = useTranslation();
-  const [submit, { loading }] = useMutation<any>(SUBMIT_GRIEVANCE);
+  const [submit, { loading }] = useMutation<{ submitGrievance: SubmittedGrievance | null }>(SUBMIT_GRIEVANCE);
   const { data } = useQuery<{ grievanceOfficer: PublicGrievanceOfficer }>(GRIEVANCE_OFFICER);
+  const { data: legalData } = useQuery<{ legalInfo: PublicLegalInfo }>(LEGAL_INFO);
+  const { data: mineData, refetch: refetchMine } = useQuery<{ myGrievances: TrackedGrievance[] }>(MY_GRIEVANCES, {
+    fetchPolicy: 'cache-and-network',
+  });
   const { data: ticketData, loading: ticketsLoading } = useQuery<{
     myUnifiedSupportTickets: TicketRow[];
   }>(MY_UNIFIED_SUPPORT_TICKETS, { fetchPolicy: 'cache-and-network' });
@@ -63,6 +73,7 @@ export default function GrievancePage() {
   const onSubmit = async (values: GrievanceValues) => {
     const res = await submit({ variables: { input: { ...values, source: 'APP' } } });
     setSent(res.data?.submitGrievance ?? null);
+    fireAndForget(refetchMine(), logs.mWeb, 'GrievancePage', 'refetchMine');
   };
 
   return (
@@ -100,7 +111,22 @@ export default function GrievancePage() {
             </Paper>
           </>
         )}
-        <GrievanceOfficerCard officer={data?.grievanceOfficer} />
+        <MyGrievancesCard grievances={mineData?.myGrievances ?? []} />
+        <PublishedDetailsCard
+          testId="grievance-officer"
+          title={t('grievance.officerTitle')}
+          empty={t('grievance.officerEmpty')}
+          details={grievanceOfficerDetails(t, data?.grievanceOfficer)}
+        />
+        <PublishedDetailsCard
+          testId="grievance-company"
+          title={t('grievance.company.title')}
+          empty={t('grievance.company.empty')}
+          details={companyDetails(t, legalData?.legalInfo)}
+        />
+        <Typography data-testid="grievance-helpline" variant="caption" sx={{ color: 'text.secondary' }}>
+          {t('grievance.helpline')}
+        </Typography>
       </Stack>
     </SupportShell>
   );

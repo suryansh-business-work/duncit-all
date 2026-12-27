@@ -1,0 +1,46 @@
+---
+// One published legal record as a card: the company, or the Grievance Officer.
+// Rendered with what the build could read, then read again in the browser
+// (legal-details widget), so an edit in the Legal portal shows without a deploy.
+import type { PublishedDetail } from '@duncit/i18n';
+import { urlConfigs } from '../../config/url-configs';
+
+interface Props {
+  record: 'legalInfo' | 'grievanceOfficer';
+  kicker: string;
+  title: string;
+  empty: string;
+  details: PublishedDetail[];
+}
+
+const { record, kicker, title, empty, details } = Astro.props;
+const published = details.some((detail) => detail.value);
+---
+
+<section
+  data-reveal
+  data-cms-widget="legal-details"
+  data-graphql-url={urlConfigs.graphqlUrl}
+  data-record={record}
+  class="rounded-card border border-line bg-surface p-6 shadow-soft sm:p-8"
+>
+  <span class="kicker">{kicker}</span>
+  <h2 class="mt-2 font-head text-2xl font-extrabold tracking-tight text-ink">{title}</h2>
+  <p data-legal-empty hidden={published} class="mt-4 text-ink-soft">{empty}</p>
+  <dl class="mt-5 grid gap-4 sm:grid-cols-2">
+    {
+      details.map(({ field, label, value }) => (
+        <div data-legal-field={field} hidden={!value} class="rounded-2xl bg-lilac p-4">
+          <dt class="text-xs font-bold tracking-wide text-ink-soft uppercase">{label}</dt>
+          <dd class="mt-1 font-bold break-words whitespace-pre-line text-ink">{value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<script>
+  import { mount } from '@duncit/brand/widgets/legal-details';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-cms-widget="legal-details"]')) mount(root);
+</script>

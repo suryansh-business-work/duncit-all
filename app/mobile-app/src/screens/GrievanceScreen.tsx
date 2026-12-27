@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { companyDetails, grievanceOfficerDetails } from '@duncit/i18n';
 import { Text } from 'tamagui';
 import {
   grievanceDraftFromUser,
@@ -11,9 +12,10 @@ import { StackScreen } from '@/components/StackScreen';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { GrievanceEscalationNotice } from '@/components/support/grievance/GrievanceEscalationNotice';
 import { GrievanceForm } from '@/components/support/grievance/GrievanceForm';
-import { GrievanceOfficerCard } from '@/components/support/grievance/GrievanceOfficerCard';
+import { MyGrievancesCard } from '@/components/support/grievance/MyGrievancesCard';
+import { PublishedDetailsCard } from '@/components/support/grievance/PublishedDetailsCard';
 import type { GrievanceValues } from '@/components/support/grievance/grievance.types';
-import { submitGrievance, useGrievanceOfficer } from '@/hooks/useGrievance';
+import { submitGrievance, useGrievanceDesk } from '@/hooks/useGrievance';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useUnifiedTickets } from '@/hooks/useUnifiedTickets';
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -22,11 +24,8 @@ import { useMeStore } from '@/stores/me.store';
 /**
  * Raise a grievance — the RN twin of mWeb's /support/grievance page.
  *
- * The screen states the escalation ladder before the form: support first, the
- * Grievance Officer only after support could not settle it. That is not advice
- * — a grievance with no support ticket behind it is rejected — so it is read
- * before any typing starts, and the form then asks which ticket is being
- * escalated.
+ * The screen says what happens to a grievance and by when, then takes it. The
+ * person's own grievances, the officer and the company are published below.
  *
  * The reference number is what the person leaves with: on screen the moment
  * the grievance lands, in the email a second later, and the only thing they
@@ -34,7 +33,7 @@ import { useMeStore } from '@/stores/me.store';
  */
 export function GrievanceScreen() {
   const { t } = useTranslation();
-  const officer = useGrievanceOfficer();
+  const { officer, company, mine, refetch } = useGrievanceDesk();
   // The same list "All Support Tickets" shows — tickets, SOS, callbacks, chats.
   const { rows, isLoading: ticketsLoading } = useUnifiedTickets();
   const [sent, setSent] = useState<SubmittedGrievance | null>(null);
@@ -52,6 +51,7 @@ export function GrievanceScreen() {
     setError('');
     try {
       setSent(await submitGrievance(values));
+      refetch();
     } catch (err) {
       setError(err instanceof Error ? err.message : t('grievance.failed'));
     } finally {
@@ -98,7 +98,22 @@ export function GrievanceScreen() {
             />
           </>
         )}
-        <GrievanceOfficerCard officer={officer} />
+        <MyGrievancesCard grievances={mine} />
+        <PublishedDetailsCard
+          testID="grievance-officer"
+          title={t('grievance.officerTitle')}
+          empty={t('grievance.officerEmpty')}
+          details={grievanceOfficerDetails(t, officer)}
+        />
+        <PublishedDetailsCard
+          testID="grievance-company"
+          title={t('grievance.company.title')}
+          empty={t('grievance.company.empty')}
+          details={companyDetails(t, company)}
+        />
+        <Text testID="grievance-helpline" fontSize={12} color="$muted">
+          {t('grievance.helpline')}
+        </Text>
       </RefreshScrollView>
     </StackScreen>
   );

@@ -1,8 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
   GRIEVANCE_OFFICER_SDL,
+  LEGAL_INFO_SDL,
+  MY_GRIEVANCES_SDL,
+  TRACK_GRIEVANCE_SDL,
   SUBMIT_GRIEVANCE_SDL,
   type PublicGrievanceOfficer,
+  type PublicLegalInfo,
+  type TrackedGrievance,
   type SubmittedGrievance,
 } from '../src/grievance-gql';
 
@@ -37,9 +42,28 @@ const selectedFields = (sdl: string): string[] =>
  */
 const OFFICER_KEYS: Record<keyof PublicGrievanceOfficer, true> = {
   name: true,
+  designation: true,
   email: true,
   phone: true,
   address: true,
+};
+const COMPANY_KEYS: Record<keyof PublicLegalInfo, true> = {
+  legal_name: true,
+  entity_type: true,
+  registration_no: true,
+  gstin: true,
+  registered_address: true,
+  business_address: true,
+  support_email: true,
+  support_phone: true,
+};
+const TRACKED_KEYS: Record<keyof TrackedGrievance, true> = {
+  grievance_no: true,
+  subject: true,
+  status: true,
+  resolution: true,
+  created_at: true,
+  redress_due_at: true,
 };
 const SUBMITTED_KEYS: Record<keyof SubmittedGrievance, true> = {
   id: true,
@@ -71,7 +95,7 @@ const SERVER_TICKET_FIELDS = new Set([
   'updated_at',
 ]);
 const STAFF_ONLY_TICKET_FIELDS = new Set(['resolution', 'resolved_at', 'handled_by_name']);
-const SERVER_OFFICER_FIELDS = new Set(['name', 'email', 'phone', 'address', 'updated_at']);
+const SERVER_OFFICER_FIELDS = new Set(['name', 'designation', 'email', 'phone', 'address', 'updated_at']);
 
 describe('SUBMIT_GRIEVANCE_SDL', () => {
   // Two contracts meet on this line: the server declares the argument as a
@@ -117,7 +141,7 @@ describe('GRIEVANCE_OFFICER_SDL', () => {
 
   it('selects exactly the PublicGrievanceOfficer block every surface publishes, identity then contact', () => {
     expect(selectedFields(GRIEVANCE_OFFICER_SDL)).toEqual(Object.keys(OFFICER_KEYS));
-    expect(selectedFields(GRIEVANCE_OFFICER_SDL)).toEqual(['name', 'email', 'phone', 'address']);
+    expect(selectedFields(GRIEVANCE_OFFICER_SDL)).toEqual(['name', 'designation', 'email', 'phone', 'address']);
   });
 
   // The website treats a blank `name` as "no officer published yet", so the
@@ -132,5 +156,18 @@ describe('GRIEVANCE_OFFICER_SDL', () => {
 
   it('is one flat, well-formed query, so gql() on the apps and the build-time fetch both accept it', () => {
     expect(flatOperationKind(GRIEVANCE_OFFICER_SDL)).toBe('query');
+  });
+});
+
+describe('LEGAL_INFO_SDL, MY_GRIEVANCES_SDL and TRACK_GRIEVANCE_SDL', () => {
+  it('each read exactly what their type promises, as one flat query', () => {
+    expect(selectedFields(LEGAL_INFO_SDL)).toEqual(Object.keys(COMPANY_KEYS));
+    expect(selectedFields(MY_GRIEVANCES_SDL)).toEqual(Object.keys(TRACKED_KEYS));
+    expect(selectedFields(TRACK_GRIEVANCE_SDL)).toEqual(Object.keys(TRACKED_KEYS));
+    expect([LEGAL_INFO_SDL, MY_GRIEVANCES_SDL, TRACK_GRIEVANCE_SDL].map(flatOperationKind)).toEqual(['query', 'query', 'query']);
+  });
+
+  it('tracks by the number AND the email, so a guessed number shows nothing', () => {
+    expect(TRACK_GRIEVANCE_SDL).toContain('trackGrievance(grievance_no: $grievance_no, email: $email)');
   });
 });

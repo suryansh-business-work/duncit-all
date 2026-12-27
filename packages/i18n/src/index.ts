@@ -173,6 +173,10 @@ export {
 export {
   grievanceEscalationCopy,
   grievanceTicketFieldCopy,
+  grievanceOfficerDetails,
+  companyDetails,
+  grievanceStatusCopy,
+  type PublishedDetail,
   type GrievanceEscalationCopy,
   type GrievanceEscalationStepCopy,
   type GrievanceTicketFieldCopy,

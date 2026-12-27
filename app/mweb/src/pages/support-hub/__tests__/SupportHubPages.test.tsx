@@ -339,10 +339,21 @@ describe('CreateTicketDialog', () => {
 });
 
 describe('GrievancePage', () => {
+  const refetchMine = vi.fn();
+  let company: unknown;
+  let mine: unknown;
+  beforeEach(() => {
+    refetchMine.mockReset().mockResolvedValue(undefined);
+    company = undefined;
+    mine = undefined;
+  });
+
   const queries = (officer: unknown, tickets: unknown, loading = false) =>
     h.useQuery.mockImplementation((doc: { loc?: { source: { body: string } } }) => {
       const body = doc.loc?.source.body ?? '';
       if (body.includes('grievanceOfficer')) return { data: officer };
+      if (body.includes('legalInfo')) return { data: company };
+      if (body.includes('myGrievances')) return { data: mine, refetch: refetchMine };
       return { data: tickets, loading };
     });
 
@@ -354,6 +365,17 @@ describe('GrievancePage', () => {
     expect(screen.getByTestId('grievance-form')).toHaveAttribute('data-tickets', '1');
     expect(screen.getByTestId('grievance-officer')).toHaveTextContent('Ravi');
     expect(screen.getByTestId('grievance-form')).toHaveAttribute('data-prefill', 'null');
+  });
+
+  it('publishes the company and lists the grievances already raised', () => {
+    h.useMutation.mockReturnValue([vi.fn(), { loading: false }]);
+    company = { legalInfo: { legal_name: 'Duncit Co' } };
+    mine = { myGrievances: [{ grievance_no: 'GRV-9', subject: 'Late', status: 'RESOLVED', resolution: 'Done', created_at: '2026-12-05T06:00:00.000Z', redress_due_at: '2026-12-20T06:00:00.000Z' }] };
+    queries(undefined, undefined);
+    inRouter(<GrievancePage />);
+    expect(screen.getByTestId('grievance-company')).toHaveTextContent('Duncit Co');
+    expect(screen.getByTestId('my-grievance-GRV-9')).toHaveTextContent('Done');
+    expect(screen.getByTestId('grievance-helpline')).toHaveTextContent('1915');
   });
 
   it('prefills from the signed-in account and tolerates missing ticket data', () => {
@@ -374,6 +396,7 @@ describe('GrievancePage', () => {
     fireEvent.click(screen.getByTestId('grievance-form'));
     expect(await screen.findByTestId('grievance-reference')).toHaveTextContent('GRV-77');
     expect(submit).toHaveBeenCalledWith({ variables: { input: { subject: 's', source: 'APP' } } });
+    expect(refetchMine).toHaveBeenCalledTimes(1);
     expect(screen.queryByTestId('grievance-form')).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId('grievance-raise-another'));
     expect(screen.getByTestId('grievance-form')).toBeInTheDocument();

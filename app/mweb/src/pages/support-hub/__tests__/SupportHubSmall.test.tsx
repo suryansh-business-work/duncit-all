@@ -13,7 +13,8 @@ import CallbackPage from '../CallbackPage';
 import SosPage from '../SosPage';
 import PodScopedPage from '../PodScopedPage';
 import PodPicker from '../PodPicker';
-import GrievanceOfficerCard from '../GrievanceOfficerCard';
+import MyGrievancesCard from '../MyGrievancesCard';
+import PublishedDetailsCard from '../PublishedDetailsCard';
 import { usePodPicker } from '../usePodPicker';
 import { SUPPORT_SECTIONS } from '../sections';
 import { fallbackT } from '../../../i18n/fallback';
@@ -34,7 +35,7 @@ vi.mock('../SosContent', () => ({
 }));
 vi.mock('../../../utils/dateFormat', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../../utils/dateFormat')>()),
-  useDateFormat: () => ({ formatDateTime: (d: string) => `at:${d}` }),
+  useDateFormat: () => ({ formatDate: (d: string) => `on:${d}`, formatDateTime: (d: string) => `at:${d}` }),
 }));
 
 const Where = () => <div data-testid="where">{useLocation().pathname}</div>;
@@ -348,24 +349,53 @@ describe('usePodPicker', () => {
   });
 });
 
-describe('GrievanceOfficerCard', () => {
-  it('says the officer is not published yet when nothing is filled in', () => {
-    render(<GrievanceOfficerCard />);
-    expect(screen.getByTestId('grievance-officer')).toHaveTextContent(fallbackT('grievance.officerEmpty'));
-  });
+describe('PublishedDetailsCard', () => {
+  const card = (details: { field: string; label: string; value: string }[]) => {
+    render(<PublishedDetailsCard testId="card" title="Officer" empty="Soon" details={details} />);
+    return screen.getByTestId('card');
+  };
 
-  it('treats blank-only fields as not published', () => {
-    render(<GrievanceOfficerCard officer={{ name: '  ', email: '', phone: '', address: '' } as never} />);
-    expect(screen.getByTestId('grievance-officer')).toHaveTextContent(fallbackT('grievance.officerEmpty'));
+  it('says nothing is published yet when every field is blank', () => {
+    expect(card([{ field: 'name', label: 'Name', value: '' }])).toHaveTextContent('OfficerSoon');
   });
 
   it('lists only the details that are filled in', () => {
-    render(<GrievanceOfficerCard officer={{ name: 'Ravi', email: 'g@duncit.test', phone: '', address: '' } as never} />);
-    const card = screen.getByTestId('grievance-officer');
-    expect(card).toHaveTextContent('Ravi');
-    expect(card).toHaveTextContent('g@duncit.test');
-    expect(card).toHaveTextContent(fallbackT('grievance.officerEmail'));
-    expect(card).not.toHaveTextContent(fallbackT('grievance.officerPhone'));
-    expect(card).not.toHaveTextContent(fallbackT('grievance.officerEmpty'));
+    const shown = card([
+      { field: 'name', label: 'Name', value: 'Ravi' },
+      { field: 'phone', label: 'Phone', value: '' },
+    ]);
+    expect(shown).toHaveTextContent('NameRavi');
+    expect(shown).not.toHaveTextContent('Phone');
+    expect(shown).not.toHaveTextContent('Soon');
+  });
+});
+
+describe('MyGrievancesCard', () => {
+  const grievance = {
+    grievance_no: 'GRV-1',
+    subject: 'Refund',
+    status: 'IN_REVIEW' as const,
+    resolution: '',
+    created_at: '2026-12-05T06:00:00.000Z',
+    redress_due_at: '2026-12-20T06:00:00.000Z',
+  };
+
+  it('is not there when nothing was raised', () => {
+    const { container } = render(<MyGrievancesCard grievances={[]} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('gives an open grievance its deadline and a closed one its answer', () => {
+    render(
+      <MyGrievancesCard
+        grievances={[grievance, { ...grievance, grievance_no: 'GRV-2', status: 'RESOLVED', resolution: 'Refunded in full' }]}
+      />,
+    );
+    const open = screen.getByTestId('my-grievance-GRV-1');
+    expect(open).toHaveTextContent(fallbackT('grievance.status.inReview'));
+    expect(open).toHaveTextContent('You will have an answer by on:2026-12-20T06:00:00.000Z.');
+    const closed = screen.getByTestId('my-grievance-GRV-2');
+    expect(closed).toHaveTextContent('Refunded in full');
+    expect(closed).not.toHaveTextContent('You will have an answer by');
   });
 });

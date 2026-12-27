@@ -41,6 +41,7 @@ export const GRIEVANCE_BUNDLE: NestedCatalogue = {
     officerTitle: 'Grievance Officer',
     officerEmpty: 'Our Grievance Officer details will be published here shortly.',
     officerName: 'Name',
+    officerDesignation: 'Designation',
     officerEmail: 'Email',
     officerPhone: 'Phone',
     officerAddress: 'Address',
@@ -49,37 +50,61 @@ export const GRIEVANCE_BUNDLE: NestedCatalogue = {
     errorPhone: 'Enter a valid phone number',
     errorTooLong: '{field} is too long',
     /**
-     * The escalation ladder, shown as a numbered timeline above every grievance
-     * form. Support first; the Grievance Officer only after support could not
-     * settle it.
+     * What happens to a grievance, as a numbered timeline above every form. The
+     * two limits are the server's own (redress clock): 48 hours, 15 days.
      */
-    escalationTitle: 'Support first, grievance after',
+    escalationTitle: 'What happens to your grievance',
     escalationWarning:
-      'A grievance raised without a support ticket behind it will be rejected. Please raise a support ticket first and give our team a chance to resolve it.',
+      'You do not need a support ticket to raise a grievance. Support is often faster, but you can write to the Grievance Officer at any time.',
     step: {
       raise: {
-        title: 'Raise a support ticket',
-        body: 'Start with our support team. Almost every issue — refunds, pods, payouts, accounts — is settled there, and usually far faster.',
+        title: 'You raise it',
+        body: 'You get a reference number straight away and a copy by email.',
       },
       wait: {
-        title: 'Let support try to resolve it',
-        body: 'Reply on the ticket and give the team a chance to close it. A grievance filed while support is still working on it is sent back.',
+        title: 'We confirm it within 48 hours',
+        body: 'The email tells you who is looking at it and the date you will have an answer by.',
       },
       escalate: {
-        title: 'Only then, raise a grievance',
-        body: 'If your support ticket could not be resolved, pick it below and our Grievance Officer takes it from there.',
+        title: 'We decide it within 15 days',
+        body: 'You are emailed what was decided and why. If you do not agree, you can take it to the National Consumer Helpline on 1915.',
       },
     },
-    ticketSelectHint: 'Pick the support ticket this grievance is about.',
+    ticketSelectHint: 'Optional. If you already have a support ticket about this, pick it so the officer can read it.',
     ticketRefHint:
-      'Your support ticket number, e.g. ST-A1B2C3. You will find it on the ticket in the app, or in the email we sent when you raised it.',
-    ticketNonePlaceholder: 'Select a support ticket',
+      'Optional. If you already have a support ticket about this, enter its number so the officer can read it.',
+    ticketNonePlaceholder: 'No support ticket',
     // The website types the number in rather than picking it, so "Select…"
     // would be describing a control that is not on the page.
     ticketRefPlaceholder: 'e.g. ST-A1B2C3',
-    ticketEmptyTitle: 'You have not raised a support ticket yet',
-    ticketEmptyBody:
-      'A grievance escalates a support ticket, so there has to be one first. Raise a support ticket and give our team a chance to resolve it — you can come back here if it is not settled.',
-    ticketEmptyCta: 'Raise a support ticket',
+    company: {
+      title: 'Who runs Duncit',
+      empty: 'Our company details will be published here shortly.',
+      legalName: 'Legal name',
+      entityType: 'Type of business',
+      registrationNo: 'Registration number',
+      gstin: 'GSTIN',
+      registeredAddress: 'Registered address',
+      businessAddress: 'Place of business',
+      supportEmail: 'Customer support email',
+      supportPhone: 'Customer support phone',
+    },
+    status: {
+      received: 'Received',
+      inReview: 'Being looked into',
+      resolved: 'Resolved',
+      rejected: 'Not upheld',
+    },
+    track: {
+      title: 'Follow a grievance',
+      hint: 'Enter the reference number we gave you and the email you used.',
+      submit: 'Check',
+      notFound: 'No grievance matches that number and email. Please check both.',
+      failed: 'We could not check just now. Please try again.',
+    },
+    mineTitle: 'Your grievances',
+    raisedOn: '{number} · raised on {date}',
+    decideBy: 'You will have an answer by {date}.',
+    helpline: 'You can also contact the National Consumer Helpline on 1915 or at consumerhelpline.gov.in, whatever we decide.',
   },
 };

@@ -12,7 +12,7 @@
  * Outside the form, anywhere on the page:
  *   - `[data-grievance-done]` — the success panel, shown once it lands;
  *   - `[data-grievance-ref]` — where the reference number is written;
- *   - `[data-grievance-ladder]` — the escalation steps, hidden with the form.
+ *   - `[data-grievance-ladder]` — what happens next, hidden with the form.
  */
 import { captchaFieldsFrom, reloadCaptcha, showCaptchaFailure } from '@duncit/captcha';
 import { SUBMIT_GRIEVANCE_SDL } from '@duncit/utils';
@@ -46,8 +46,7 @@ function showLanded(form: HTMLFormElement, grievanceNo: string): void {
   const done = document.querySelector('[data-grievance-done]');
   if (ref) ref.textContent = grievanceNo;
   form.classList.add('hidden');
-  // The ladder was instructions for filling the form; with the form gone it
-  // would read as a warning about a grievance that has already landed.
+  // The steps introduced the form; the card says the rest.
   document.querySelector('[data-grievance-ladder]')?.classList.add('hidden');
   done?.classList.remove('hidden');
   done?.scrollIntoView({ behavior: 'smooth', block: 'center' });

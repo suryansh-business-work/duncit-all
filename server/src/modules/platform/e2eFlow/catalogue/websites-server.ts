@@ -397,23 +397,23 @@ export const WEBSITE_SERVER_FLOWS: readonly CatalogueFlow[] = [
   {
     name: 'Website: Grievance redressal',
     description:
-      'duncit.com/grievance: the published Grievance Officer, the escalation ladder and the signed-out grievance form (submitGrievance with source WEBSITE).',
+      'duncit.com/grievance: the published Grievance Officer, what happens next, the signed-out grievance form (submitGrievance with source WEBSITE) and following one by its number.',
     sub_flows: [
       {
         name: 'Grievance Officer block',
-        description: 'Officer details published from the Legal portal and read at build time.',
+        description: 'Officer details published from the Legal portal and read when the page opens.',
         steps: [
-          ['Leave the Grievance Officer name blank in the Legal portal, rebuild and open /grievance', 'The officer section reads "Our Grievance Officer details will be published here shortly."'],
-          ['Fill officer name, email, phone and address, rebuild and reload', 'A card lists each filled value with its label; blank fields are omitted'],
+          ['Leave the Grievance Officer name blank in the Legal portal and open /grievance', 'The officer section reads "Our Grievance Officer details will be published here shortly."'],
+          ['Fill officer name, email, phone and address and reload', 'A card lists each filled value with its label; blank fields are omitted'],
         ],
       },
       {
         name: 'Raise a grievance',
-        description: 'Happy path for a visitor with a support ticket reference.',
+        description: 'Happy path for a visitor; the support ticket number is optional.',
         steps: [
-          ['Open https://duncit.com/grievance', 'The escalation ladder with three steps and the warning note renders above the form'],
-          ['Fill support ticket reference, name, email, phone, subject and description, answer the captcha and submit', 'The form and ladder hide and a card shows "Grievance received" with a reference number starting GRV'],
-          ['Open the Legal portal grievance queue', 'The grievance exists with source WEBSITE, the entered fields and the ticket reference'],
+          ['Open https://duncit.com/grievance', 'The three steps (raised, confirmed within 48 hours, decided within 15 days) render above the form'],
+          ['Fill name, email, phone, subject and description, answer the captcha and submit', 'The form and ladder hide and a card shows "Grievance received" with a reference number starting GRV'],
+          ['Open the Legal portal grievance queue', 'The grievance exists with source WEBSITE, and the entered fields'],
           ['Check the email log for the visitor address', 'A grievance acknowledgement email was sent quoting the GRV reference'],
         ],
       },
@@ -421,7 +421,7 @@ export const WEBSITE_SERVER_FLOWS: readonly CatalogueFlow[] = [
         name: 'Grievance validation',
         description: 'Required fields and server-side checks.',
         steps: [
-          ['Submit with the support ticket reference empty', 'Browser validation stops on the required ticket reference field'],
+          ['Submit with the subject empty', 'Browser validation stops on the required subject field'],
           ['Enter phone "12345" (fewer than 7 digits) with everything else valid and submit', 'The error line reads "Enter a valid phone number" and the captcha reloads'],
           ['Enter an invalid email such as "a@b" and submit', 'The error line reads "Enter a valid email address"'],
           ['Submit with a wrong captcha answer', 'The captcha widget shows its wrong-code message, the button re-enables and no grievance is created'],

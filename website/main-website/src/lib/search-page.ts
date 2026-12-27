@@ -26,6 +26,7 @@ const PAGES: readonly { key: string; path: string; site?: keyof SiteAddresses }[
   { key: 'grievance', path: '/grievance' },
   { key: 'guidelines', path: '/guidelines' },
   { key: 'help', path: '/help' },
+  { key: 'legal', path: '/legal' },
   { key: 'newsroom', path: '/newsroom' },
   { key: 'policies', path: '/policies' },
   { key: 'safety', path: '/safety/approach' },

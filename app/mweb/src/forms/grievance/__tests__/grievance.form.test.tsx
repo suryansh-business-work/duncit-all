@@ -1,15 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { MemoryRouter } from 'react-router';
 
 import GrievanceForm from '../grievance.form';
+import GrievanceEscalationNotice from '../GrievanceEscalationNotice';
 import type { GrievanceValues } from '../grievance.types';
 import { fallbackT } from '../../../i18n/fallback';
-
-const flags = vi.hoisted(() => ({} as Record<string, boolean>));
-vi.mock('../../../hooks/useFeatureFlag', () => ({
-  useFeatureFlag: (key: string, defaultValue = false) => flags[key] ?? defaultValue,
-}));
 
 const tickets = [
   { value: 'ST-AAA111', label: 'ST-AAA111 · Refund not received' },
@@ -28,11 +23,7 @@ const account: GrievanceValues = {
 
 function renderForm(over: Partial<Parameters<typeof GrievanceForm>[0]> = {}) {
   const onSubmit = vi.fn().mockResolvedValue(undefined);
-  render(
-    <MemoryRouter>
-      <GrievanceForm tickets={tickets} onSubmit={onSubmit} {...over} />
-    </MemoryRouter>,
-  );
+  render(<GrievanceForm tickets={tickets} onSubmit={onSubmit} {...over} />);
   return { onSubmit };
 }
 
@@ -45,6 +36,15 @@ async function pickTicket(label: string) {
   fireEvent.mouseDown(within(screen.getByTestId('support_ticket_ref')).getByRole('combobox'));
   fireEvent.click(await screen.findByRole('option', { name: label }));
 }
+
+describe('GrievanceEscalationNotice', () => {
+  it('promises both time limits and says no support ticket is needed', () => {
+    render(<GrievanceEscalationNotice />);
+    expect(screen.getByTestId('grievance-escalation-step-wait')).toHaveTextContent('within 48 hours');
+    expect(screen.getByTestId('grievance-escalation-step-escalate')).toHaveTextContent('within 15 days');
+    expect(screen.getByRole('alert')).toHaveTextContent('You do not need a support ticket');
+  });
+});
 
 describe('GrievanceForm', () => {
   it('blocks an empty submit with a message per required field', async () => {
@@ -90,11 +90,7 @@ describe('GrievanceForm', () => {
 
   it('shows the failure and keeps what was typed when the desk refuses it', async () => {
     const onSubmit = vi.fn().mockRejectedValue(new Error('The grievance desk is closed'));
-    render(
-      <MemoryRouter>
-        <GrievanceForm tickets={tickets} prefill={account} onSubmit={onSubmit} />
-      </MemoryRouter>,
-    );
+    render(<GrievanceForm tickets={tickets} prefill={account} onSubmit={onSubmit} />);
     await waitFor(() => expect(input('name')).toHaveValue('Riya Sharma'));
     await pickTicket(tickets[0]!.label);
     type('subject', 'Refund');
@@ -104,28 +100,30 @@ describe('GrievanceForm', () => {
     expect(input('subject')).toHaveValue('Refund');
   });
 
-  it('replaces the ticket picker with the way to raise one when there are no tickets, and shuts submit', () => {
+  it('has words of its own for a failure that brings none', async () => {
+    renderForm({ prefill: account, onSubmit: vi.fn().mockRejectedValue('offline') });
+    await waitFor(() => expect(input('name')).toHaveValue('Riya Sharma'));
+    type('subject', 'Refund');
+    type('description', 'Not received');
+    submit();
+    expect(await screen.findByTestId('grievance-form-error')).toHaveTextContent(fallbackT('grievance.failed'));
+  });
+
+  it('submits with no support ticket, and a chosen one can be taken back', async () => {
+    const { onSubmit } = renderForm({ prefill: account });
+    await waitFor(() => expect(input('name')).toHaveValue('Riya Sharma'));
+    await pickTicket(tickets[0]!.label);
+    await pickTicket(fallbackT('grievance.ticketNonePlaceholder'));
+    type('subject', 'Refund');
+    type('description', 'Not received');
+    submit();
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+    expect(onSubmit.mock.calls[0]?.[0]).toMatchObject({ support_ticket_ref: '', subject: 'Refund' });
+  });
+
+  it('asks nothing about tickets when there are none, and still takes the grievance', () => {
     renderForm({ tickets: [] });
-    expect(screen.getByTestId('support-ticket-field-empty')).toBeInTheDocument();
-    expect(screen.getByTestId('support-ticket-field-create')).toHaveAttribute('href', '/support/tickets');
-    expect(screen.getByTestId('grievance-form-submit')).toBeDisabled();
-  });
-
-  it('keeps the no-tickets notice but offers no way to raise one while ticket creation is switched off', () => {
-    flags.support_ticket_open = false;
-    try {
-      renderForm({ tickets: [] });
-      expect(screen.getByTestId('support-ticket-field-empty')).toBeInTheDocument();
-      expect(screen.queryByTestId('support-ticket-field-create')).not.toBeInTheDocument();
-    } finally {
-      delete flags.support_ticket_open;
-    }
-  });
-
-  it('keeps the picker, not the empty notice, while tickets are still loading', () => {
-    renderForm({ tickets: [], ticketsLoading: true });
-    expect(screen.queryByTestId('support-ticket-field-empty')).not.toBeInTheDocument();
-    expect(screen.getByTestId('support_ticket_ref')).toBeInTheDocument();
+    expect(screen.queryByTestId('support_ticket_ref')).not.toBeInTheDocument();
     expect(screen.getByTestId('grievance-form-submit')).toBeEnabled();
   });
 

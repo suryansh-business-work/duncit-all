@@ -823,4 +823,38 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "legal.grievance.resolutionNote": ["Resolution note"],
   "legal.grievance.resolutionHint": ["Internal — what was done about this grievance."],
   "shell.nav.grievanceInfo": ["Grievance Info"],
+  // Raising a grievance needs no support ticket: the rules give everyone the right to it.
+  "grievance.escalationTitle": [
+    "Support first, grievance after",
+  ],
+  "grievance.escalationWarning": [
+    "A grievance raised without a support ticket behind it will be rejected. Please raise a support ticket first and give our team a chance to resolve it.",
+  ],
+  "grievance.step.raise.title": [
+    "Raise a support ticket",
+  ],
+  "grievance.step.raise.body": [
+    "Start with our support team. Almost every issue — refunds, pods, payouts, accounts — is settled there, and usually far faster.",
+  ],
+  "grievance.step.wait.title": [
+    "Let support try to resolve it",
+  ],
+  "grievance.step.wait.body": [
+    "Reply on the ticket and give the team a chance to close it. A grievance filed while support is still working on it is sent back.",
+  ],
+  "grievance.step.escalate.title": [
+    "Only then, raise a grievance",
+  ],
+  "grievance.step.escalate.body": [
+    "If your support ticket could not be resolved, pick it below and our Grievance Officer takes it from there.",
+  ],
+  "grievance.ticketSelectHint": [
+    "Pick the support ticket this grievance is about.",
+  ],
+  "grievance.ticketRefHint": [
+    "Your support ticket number, e.g. ST-A1B2C3. You will find it on the ticket in the app, or in the email we sent when you raised it.",
+  ],
+  "grievance.ticketNonePlaceholder": [
+    "Select a support ticket",
+  ],
 };

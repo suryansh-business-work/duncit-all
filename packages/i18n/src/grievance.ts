@@ -1,12 +1,9 @@
 import type { TranslateOptions } from './translator';
 
 /**
- * The grievance escalation ladder, in the reader's language.
- *
- * Four surfaces draw this block — mWeb, the native app, the main website and
- * (as the officer's own reminder) nothing else — and it is the sentence that
- * decides whether a grievance is accepted at all, so three hand-kept copies of
- * it is exactly the drift rules 27/40 exist to stop.
+ * The grievance words mWeb, the native app and the main website share: what
+ * happens to a grievance, the published details, and where one stands. They are
+ * legal promises, so three hand-kept copies is the drift to avoid.
  *
  * Every key is written out as a literal `t('…')` rather than composed from the
  * step name, because `scripts/verify-translation-keys.mjs` greps source for the
@@ -27,12 +24,12 @@ export interface GrievanceEscalationStepCopy {
 
 export interface GrievanceEscalationCopy {
   title: string;
-  /** The consequence, stated before the person starts typing. */
+  /** That no support ticket is needed, said before the person starts typing. */
   warning: string;
   steps: GrievanceEscalationStepCopy[];
 }
 
-/** The timeline above every grievance form: support first, grievance after. */
+/** The timeline above every grievance form: raised, confirmed, decided. */
 export function grievanceEscalationCopy(t: GrievanceTranslate): GrievanceEscalationCopy {
   return {
     title: t('grievance.escalationTitle'),
@@ -67,17 +64,14 @@ export interface GrievanceTicketFieldCopy {
   placeholder: string;
   /** The website's box, which is typed into rather than picked from. */
   refPlaceholder: string;
-  emptyTitle: string;
-  emptyBody: string;
-  emptyCta: string;
 }
 
 /**
  * The support-ticket field's words.
  *
  * mWeb and native render it as a dropdown of the user's own tickets; the
- * website, which has no login, renders it as a required box they type the
- * number into. Same field, same label, two hints — kept together so the two
+ * website, which has no login, renders it as a box they may type the number
+ * into. It is optional everywhere. Same field, same label, two hints — kept together so the two
  * hints cannot start describing different things.
  */
 export function grievanceTicketFieldCopy(t: GrievanceTranslate): GrievanceTicketFieldCopy {
@@ -87,8 +81,68 @@ export function grievanceTicketFieldCopy(t: GrievanceTranslate): GrievanceTicket
     refHint: t('grievance.ticketRefHint'),
     placeholder: t('grievance.ticketNonePlaceholder'),
     refPlaceholder: t('grievance.ticketRefPlaceholder'),
-    emptyTitle: t('grievance.ticketEmptyTitle'),
-    emptyBody: t('grievance.ticketEmptyBody'),
-    emptyCta: t('grievance.ticketEmptyCta'),
   };
 }
+
+/** One published detail. `field` is its name in the record. */
+export interface PublishedDetail {
+  field: string;
+  label: string;
+  value: string;
+}
+
+type Details<T extends string> = Partial<Record<T, string | null>> | null | undefined;
+
+const published = <T extends string>(labels: Record<T, string>, record: Details<T>): PublishedDetail[] =>
+  (Object.keys(labels) as T[]).map((field) => ({ field, label: labels[field], value: record?.[field]?.trim() ?? '' }));
+
+type OfficerField = 'name' | 'designation' | 'email' | 'phone' | 'address';
+
+/** The Grievance Officer's details in the order they are read. A surface leaves out the blank ones. */
+export const grievanceOfficerDetails = (t: GrievanceTranslate, officer: Details<OfficerField>): PublishedDetail[] =>
+  published(
+    {
+      name: t('grievance.officerName'),
+      designation: t('grievance.officerDesignation'),
+      email: t('grievance.officerEmail'),
+      phone: t('grievance.officerPhone'),
+      address: t('grievance.officerAddress'),
+    },
+    officer,
+  );
+
+type CompanyField =
+  | 'legal_name'
+  | 'entity_type'
+  | 'registration_no'
+  | 'gstin'
+  | 'registered_address'
+  | 'business_address'
+  | 'support_email'
+  | 'support_phone';
+
+/** Who runs Duncit, in the order it is read. A surface leaves out the blank ones. */
+export const companyDetails = (t: GrievanceTranslate, info: Details<CompanyField>): PublishedDetail[] =>
+  published(
+    {
+      legal_name: t('grievance.company.legalName'),
+      entity_type: t('grievance.company.entityType'),
+      registration_no: t('grievance.company.registrationNo'),
+      gstin: t('grievance.company.gstin'),
+      registered_address: t('grievance.company.registeredAddress'),
+      business_address: t('grievance.company.businessAddress'),
+      support_email: t('grievance.company.supportEmail'),
+      support_phone: t('grievance.company.supportPhone'),
+    },
+    info,
+  );
+
+type TrackedStatus = 'RECEIVED' | 'IN_REVIEW' | 'RESOLVED' | 'REJECTED';
+
+/** Each status in words. */
+export const grievanceStatusCopy = (t: GrievanceTranslate): Record<TrackedStatus, string> => ({
+  RECEIVED: t('grievance.status.received'),
+  IN_REVIEW: t('grievance.status.inReview'),
+  RESOLVED: t('grievance.status.resolved'),
+  REJECTED: t('grievance.status.rejected'),
+});

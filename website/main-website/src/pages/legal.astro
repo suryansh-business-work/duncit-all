@@ -1,0 +1,68 @@
+---
+// Who runs Duncit, who answers a complaint, and every policy: one page the
+// footer links from everywhere. The pet store publishes its own.
+import { companyDetails, grievanceOfficerDetails } from '@duncit/i18n';
+import PageLayout from '../layouts/PageLayout.astro';
+import CtaBand from '../components/page/CtaBand.astro';
+import LegalDetails from '../components/page/LegalDetails.astro';
+import PillLink from '../components/page/PillLink.astro';
+import { getTranslator } from '../lib/i18n';
+import { policyPagePath } from '../lib/policy-page';
+import { fetchGrievanceOfficer, fetchLegalInfo, fetchPolicies } from '../lib/site-data';
+
+const { t } = await getTranslator();
+const [company, officer, policies] = await Promise.all([fetchLegalInfo(), fetchGrievanceOfficer(), fetchPolicies()]);
+---
+
+<PageLayout
+  title={t('website.main.legal.title')}
+  eyebrow={t('website.main.legal.eyebrow')}
+  heading={t('website.main.legal.title')}
+  intro={t('website.main.legal.intro')}
+  accent="secondary"
+  wide
+>
+  <div class="not-prose grid items-start gap-6 lg:grid-cols-2">
+    <LegalDetails
+      record="legalInfo"
+      kicker={t('website.main.legal.companyKicker')}
+      title={t('grievance.company.title')}
+      empty={t('grievance.company.empty')}
+      details={companyDetails(t, company)}
+    />
+    <LegalDetails
+      record="grievanceOfficer"
+      kicker={t('website.main.grievance.officerKicker')}
+      title={t('grievance.officerTitle')}
+      empty={t('grievance.officerEmpty')}
+      details={grievanceOfficerDetails(t, officer)}
+    />
+  </div>
+
+  {
+    policies.length > 0 && (
+      <section class="not-prose mt-10" aria-labelledby="legalPolicies">
+        <h2 id="legalPolicies" class="font-head text-2xl font-extrabold tracking-tight text-ink">
+          {t('website.main.legal.policiesTitle')}
+        </h2>
+        <ul class="mt-4 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
+          {policies.map((policy) => (
+            <li>
+              <a href={policyPagePath(policy.slug)} class="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-4 hover:text-primary-ink">
+                {policy.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <CtaBand kicker={t('website.main.legal.complaintKicker')} title={t('website.main.legal.complaintTitle')} icon="fa-scale-balanced">
+    {t('grievance.helpline')}
+    <Fragment slot="actions">
+      <PillLink href="/grievance" label={t('grievance.title')} icon="fa-paper-plane" />
+      <PillLink href="/contact" label={t('website.main.nav.contactUs')} variant="soft" />
+    </Fragment>
+  </CtaBand>
+</PageLayout>

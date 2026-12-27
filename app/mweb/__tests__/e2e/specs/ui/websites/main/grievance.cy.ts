@@ -1,6 +1,6 @@
 /// <reference types="cypress" />
-import { captchaCopy, grievanceEscalationCopy, grievanceTicketFieldCopy, type CaptchaCopy, type Translator } from '@duncit/i18n';
-import { GRIEVANCE_OFFICER_SDL } from '@duncit/utils';
+import { captchaCopy, grievanceEscalationCopy, grievanceOfficerDetails, grievanceTicketFieldCopy, type CaptchaCopy, type Translator } from '@duncit/i18n';
+import { GRIEVANCE_OFFICER_SDL, type PublicGrievanceOfficer } from '@duncit/utils';
 import {
   captchaToken,
   CENTER_SCROLL,
@@ -16,18 +16,11 @@ import {
 /**
  * duncit.com/grievance (website/main-website/src/pages/grievance.astro +
  * @duncit/brand/widgets/grievance-form): the published Grievance Officer, the
- * escalation ladder and the signed-out form. No grievance is ever filed: the
- * missing ticket reference is stopped by the browser (submitGrievance refused
+ * steps that follow and the signed-out form. No grievance is ever filed: a
+ * missing subject is stopped by the browser (submitGrievance refused
  * at the network as a guard) and a wrong captcha is refused before anything is
  * stored (grievance.resolver.ts requireHuman).
  */
-
-interface Officer {
-  name: string;
-  email: string;
-  phone: string;
-  address: string;
-}
 
 const FORM = 'form[data-cms-widget="grievance-form"]';
 
@@ -43,14 +36,14 @@ function fillGrievance(): void {
 describe('UI duncit.com · Grievance', CENTER_SCROLL, () => {
   let t: Translator['t'];
   let captcha: CaptchaCopy;
-  let officer: Officer | null;
+  let officer: PublicGrievanceOfficer | null;
 
   before(() => {
     websiteCopy().then((copy) => {
       t = copy;
       captcha = captchaCopy(copy);
     });
-    cy.gql<{ grievanceOfficer: Officer | null }>(GRIEVANCE_OFFICER_SDL, {}, { token: null }).then((data) => {
+    cy.gql<{ grievanceOfficer: PublicGrievanceOfficer | null }>(GRIEVANCE_OFFICER_SDL, {}, { token: null }).then((data) => {
       officer = data.grievanceOfficer?.name ? data.grievanceOfficer : null;
     });
   });
@@ -58,24 +51,18 @@ describe('UI duncit.com · Grievance', CENTER_SCROLL, () => {
   it('GRV-01 the officer block lists each filled detail with its label, or says the details are coming', () => {
     visitSite('main', '/grievance');
     cy.contains('main section h2', t('grievance.officerTitle')).parent().as('officer');
-    if (!officer) {
-      cy.get('@officer').should('contain.text', t('grievance.officerEmpty')).find('dl').should('not.exist');
-      return;
+    const rows = grievanceOfficerDetails(t, officer).filter((row) => row.value);
+    if (rows.length === 0) {
+      cy.get('@officer').should('contain.text', t('grievance.officerEmpty'));
     }
-    const rows = [
-      [t('grievance.officerName'), officer.name],
-      [t('grievance.officerEmail'), officer.email],
-      [t('grievance.officerPhone'), officer.phone],
-      [t('grievance.officerAddress'), officer.address],
-    ].filter(([, value]) => value);
-    cy.get('@officer').find('dt').should('have.length', rows.length);
-    rows.forEach(([label, value], index) => {
-      cy.get('@officer').find('dt').eq(index).should('readText', label);
-      cy.get('@officer').find('dd').eq(index).should('readText', value);
+    cy.get('@officer').find('dt:visible').should('have.length', rows.length);
+    rows.forEach(({ field, label, value }) => {
+      cy.get('@officer').find(`[data-legal-field="${field}"] dt`).should('readText', label);
+      cy.get('@officer').find(`[data-legal-field="${field}"] dd`).should('readText', value);
     });
   });
 
-  it('GRV-02 the escalation ladder shows its three steps and the warning above the form', () => {
+  it('GRV-02 the three steps and the note show above the form, and a support ticket is not demanded', () => {
     const ladder = grievanceEscalationCopy(t);
     visitSite('main', '/grievance');
     cy.get('[data-grievance-ladder] h2').should('readText', ladder.title);
@@ -86,18 +73,18 @@ describe('UI duncit.com · Grievance', CENTER_SCROLL, () => {
       });
     });
     cy.get('[data-grievance-ladder] [role="note"]').should('readText', ladder.warning);
-    cy.get(`${FORM} input[name="support_ticket_ref"]`).should('have.attr', 'placeholder', grievanceTicketFieldCopy(t).refPlaceholder);
+    cy.get(`${FORM} input[name="support_ticket_ref"]`).should('have.attr', 'placeholder', grievanceTicketFieldCopy(t).refPlaceholder).and('not.have.attr', 'required');
   });
 
-  it('GRV-03 an empty support ticket reference is stopped by the browser and nothing is filed', () => {
+  it('GRV-03 an empty subject is stopped by the browser and nothing is filed', () => {
     guardMutation('submitGrievance', 'grievance');
     visitSite('main', '/grievance');
     fillGrievance();
-    cy.get(`${FORM} input[name="support_ticket_ref"]`).clear();
+    cy.get(`${FORM} input[name="subject"]`).clear();
     captchaToken(FORM);
     cy.get(`${FORM} input[name="captcha_answer"]`).type('ABCDE');
     cy.get(`${FORM} button`).last().click();
-    cy.get(`${FORM} input[name="support_ticket_ref"]`).should(($input) => {
+    cy.get(`${FORM} input[name="subject"]`).should(($input) => {
       expect(($input[0] as HTMLInputElement).validity.valueMissing).to.eq(true);
     });
     cy.get('[data-grievance-done]').should('have.class', 'hidden');
@@ -119,5 +106,23 @@ describe('UI duncit.com · Grievance', CENTER_SCROLL, () => {
     cy.get(`${FORM} button`).last().should('not.be.disabled').and('contain.text', t('grievance.submit'));
     cy.get(FORM).should('not.have.class', 'hidden');
     cy.get('[data-grievance-done]').should('have.class', 'hidden');
+  });
+
+  it('GRV-05 a number and email that match nothing say so and show no result', () => {
+    const TRACK = 'form[data-cms-widget="grievance-track"]';
+    visitSite('main', '/grievance');
+    cy.get(`${TRACK} input[name="grievance_no"]`).type('GRV-E2E-NONE');
+    cy.get(`${TRACK} input[name="email"]`).type('e2e-grievance@example.com');
+    cy.get(`${TRACK} button`).click();
+    cy.get(`${TRACK} [data-form-error]`).should('readText', t('grievance.track.notFound'));
+    cy.get(`${TRACK} [data-track-result]`).should('have.class', 'hidden');
+  });
+
+  it('LGL-01 the legal page publishes the company, the officer and a way to complain', () => {
+    visitSite('main', '/legal');
+    cy.contains('main h2', t('grievance.company.title')).should('be.visible');
+    cy.contains('main h2', t('grievance.officerTitle')).should('be.visible');
+    cy.get('main a[href="/grievance"]').should('be.visible');
+    cy.get('footer a[href="/legal"]').should('exist');
   });
 });

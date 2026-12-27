@@ -127,8 +127,13 @@ export {
 export {
   SUBMIT_GRIEVANCE_SDL,
   GRIEVANCE_OFFICER_SDL,
+  LEGAL_INFO_SDL,
+  MY_GRIEVANCES_SDL,
+  TRACK_GRIEVANCE_SDL,
   type PublicGrievanceOfficer,
+  type PublicLegalInfo,
   type SubmittedGrievance,
+  type TrackedGrievance,
 } from './grievance-gql';
 export {
   canMarkReportOk,

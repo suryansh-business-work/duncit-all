@@ -41,11 +41,15 @@ export default function ProfileHandleLink({ username, fallback }: Readonly<Props
   }
 
   const link = profileUrl(globalThis.window.location.origin, username);
-  const copy = () => {
-    navigator.clipboard
-      .writeText(link)
-      .then(() => notifySuccess(labels.linkCopied))
-      .catch((error) => logs.mWeb.warn('ProfileHandleLink', 'copyLink', { error }));
+  // Some in-app browsers have no clipboard at all, so reading it has to sit
+  // inside the try as well: it throws before there is a promise to reject.
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(link);
+      notifySuccess(labels.linkCopied);
+    } catch (error) {
+      logs.mWeb.warn('ProfileHandleLink', 'copyLink', { error });
+    }
   };
 
   return (

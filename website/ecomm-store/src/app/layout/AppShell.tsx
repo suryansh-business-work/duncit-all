@@ -1,5 +1,5 @@
 import { Suspense, useRef, useState } from 'react';
-import { Outlet, ScrollRestoration, useLocation } from 'react-router';
+import { Outlet, ScrollRestoration, useLocation, type Location as RouterLocation } from 'react-router';
 import { Box, Link } from '@mui/material';
 import { Loader, mergeSx, useRouteFocus } from '@duncit/ui';
 
@@ -18,6 +18,7 @@ import { CONTENT_SX, SECTION_GAP } from '../../theme/layout';
 import { useCart } from '../providers/CartProvider';
 import { useWishlist } from '../providers/WishlistProvider';
 import { BottomNav } from './BottomNav';
+import { LocationPrompt } from './LocationPrompt';
 import { OnboardingSplash } from './onboarding';
 import { useStoreBranding } from './useStoreBranding';
 
@@ -41,6 +42,9 @@ const SKIP_LINK_SX = {
   borderRadius: 2,
   '&:focus': { top: 8 },
 } as const;
+
+/** Where a page's scroll is kept: by visit, and by address for a page opened from outside, which has no visit of its own. */
+export const scrollKey = ({ key, pathname }: Pick<RouterLocation, 'key' | 'pathname'>): string => (key === 'default' ? pathname : key);
 
 /** Announces cart and wishlist changes to screen readers without moving focus. */
 function LiveRegion() {
@@ -98,8 +102,9 @@ export function AppShell() {
         <CartDrawer />
         <SignInDialog />
         <LiveRegion />
+        <LocationPrompt />
         <OnboardingSplash />
-        <ScrollRestoration />
+        <ScrollRestoration getKey={scrollKey} />
       </Box>
     </PreferencesProvider>
   );

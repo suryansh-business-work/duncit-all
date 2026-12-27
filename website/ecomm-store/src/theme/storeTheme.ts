@@ -69,7 +69,7 @@ export function buildStoreTheme(
     typography: {
       fontFamily,
       h1: { ...heading, ...headingSize('2.375rem', '3.5rem') },
-      h2: { ...heading, ...headingSize('2.125rem', '2.75rem') },
+      h2: { ...heading, ...headingSize('1.75rem', '2.75rem') },
       h3: { ...heading, ...headingSize('1.375rem', '1.625rem'), lineHeight: 1.15 },
       h4: { fontWeight: 600, fontSize: '1.0625rem', lineHeight: 1.35 },
       h5: { fontWeight: 600, fontSize: '1rem' },
@@ -98,10 +98,12 @@ export function buildStoreTheme(
       },
       MuiButton: {
         styleOverrides: {
-          root: { borderRadius: T.radius.pill, paddingInline: 22, minHeight: 44, boxShadow: 'none', '&:hover, &:active': { boxShadow: 'none' } },
+          root: { borderRadius: T.radius.pill, paddingInline: 22, minHeight: 44, whiteSpace: 'nowrap', boxShadow: 'none', '&:hover, &:active': { boxShadow: 'none' } },
           sizeLarge: { paddingInline: 28, minHeight: 52 },
           outlined: { borderColor: C.ink, color: C.ink, backgroundColor: C.surface },
         },
+        // The dark look's red is a fill, too dim for words on a dark panel.
+        variants: [{ props: { variant: 'text', color: 'primary' }, style: { color: C.ink } }],
       },
       MuiToggleButton: {
         styleOverrides: { root: { borderRadius: T.radius.pill, textTransform: 'none', fontWeight: 500, fontSize: '1rem' } },

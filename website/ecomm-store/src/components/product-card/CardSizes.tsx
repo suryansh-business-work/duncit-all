@@ -54,6 +54,13 @@ export function useCardSize(product: StoreProductCard) {
   return { options, chosen, pick: setPicked, sized: sizedProduct(product, chosen) };
 }
 
+/** The sizes a card shows: the first few, with the one it prices always among them. */
+export function shownSizes(options: StoreCardOption[], priced: string): StoreCardOption[] {
+  const first = options.slice(0, SHOWN);
+  const lead = options.find((option) => option.variant_id === priced);
+  return !lead || first.includes(lead) ? first : [lead, ...first.slice(0, SHOWN - 1)];
+}
+
 interface CardSizesProps {
   product: StoreProductCard;
   options: StoreCardOption[];
@@ -77,7 +84,7 @@ export function CardSizes({ product, options, value, onPick }: Readonly<CardSize
         }}
         sx={GROUP_SX}
       >
-        {options.slice(0, SHOWN).map((option) => (
+        {shownSizes(options, product.lead_variant_id).map((option) => (
           <ToggleButton key={option.variant_id} value={option.variant_id} disabled={!option.in_stock} sx={CHIP_SX}>
             {option.label}
           </ToggleButton>

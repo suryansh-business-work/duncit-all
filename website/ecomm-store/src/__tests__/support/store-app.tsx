@@ -62,6 +62,7 @@ export function setUpStoreApp(): void {
     localStorage.clear();
     sessionStorage.clear();
     writeStored(STORAGE_KEYS.onboarded, '1');
+    writeStored(STORAGE_KEYS.locationAsked, new Date().toDateString());
     vi.stubGlobal('matchMedia', (query: string) => ({ matches: false, media: query, addEventListener: () => undefined, removeEventListener: () => undefined }));
     vi.stubGlobal('Request', RouterRequest);
     vi.stubGlobal('scrollTo', () => undefined);
@@ -100,7 +101,8 @@ export async function openStore(path: string, answers: Answers = {}) {
       <RouterProvider router={router} />
     </App>,
   );
-  await screen.findByRole('main');
+  // Hidden while the location question is up over it.
+  await screen.findByRole('main', { hidden: true });
   return {
     ...view,
     user,

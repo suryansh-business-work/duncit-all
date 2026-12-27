@@ -16,7 +16,7 @@ interface PetPodRowProps {
 }
 
 const COMPACT_SX = {
-  gridTemplateColumns: { xs: '104px minmax(0, 1fr)', md: '200px minmax(0, 1fr) auto' },
+  gridTemplateColumns: { xs: 'minmax(0, 2fr) minmax(0, 3fr)', md: '200px minmax(0, 1fr) auto' },
   columnGap: { xs: '16px', md: '28px' },
   rowGap: '8px',
   alignItems: { xs: 'start', md: 'center' },
@@ -25,8 +25,8 @@ const COMPACT_SX = {
 } as const;
 
 const FULL_SX = {
-  gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: '400px minmax(0, 1fr) auto' },
-  columnGap: '48px',
+  gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'minmax(0, 2fr) minmax(0, 3fr)', md: '400px minmax(0, 1fr) auto' },
+  columnGap: { xs: '24px', md: '48px' },
   rowGap: '18px',
   alignItems: 'center',
   pt: { xs: 0, md: '36px' },
@@ -58,7 +58,7 @@ export function PetPodRow({ pod, full = false }: Readonly<PetPodRowProps>) {
         src={pod.image_url}
         alt=""
         {...photo}
-        sx={{ borderRadius: `${full ? T.radius.card : T.radius.control}px`, bgcolor: T.brandTint, aspectRatio: 'auto', height: { xs: full ? 230 : 120, md: photo.height }, gridRow: { xs: full ? 'auto' : '1 / 3', md: 'auto' } }}
+        sx={{ borderRadius: `${full ? T.radius.card : T.radius.control}px`, bgcolor: T.brandTint, aspectRatio: 'auto', height: 'auto', maxHeight: 360, gridRow: { xs: full ? 'auto' : '1 / 3', sm: '1 / 3', md: 'auto' } }}
       />
       <Box sx={{ minWidth: 0 }}>
         <Typography variant="h3" component={full ? 'h2' : 'h3'} sx={{ mb: { xs: '4px', md: '8px' }, fontSize: full ? { xs: '1.75rem', md: '2.25rem' } : { xs: '1.25rem', md: '1.625rem' } }}>
@@ -81,7 +81,7 @@ export function PetPodRow({ pod, full = false }: Readonly<PetPodRowProps>) {
           gap: { xs: '20px', md: full ? '14px' : '20px' },
           flexDirection: { md: full ? 'column' : 'row' },
           ...(full ? { alignItems: { md: 'flex-end' } } : {}),
-          gridColumn: { xs: full ? 1 : 2, md: 'auto' },
+          gridColumn: { xs: full ? 1 : 2, sm: 2, md: 'auto' },
           justifyContent: 'space-between',
         }}
       >

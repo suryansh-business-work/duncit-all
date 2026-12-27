@@ -28,7 +28,7 @@ function HostBand() {
       sx={{ bgcolor: T.brandTint, borderRadius: `${T.radius.card}px`, px: { xs: '20px', md: '40px' }, py: { xs: '28px', md: '40px' }, gap: { xs: '20px', md: '32px' }, alignItems: { xs: 'flex-start', md: 'center' }, justifyContent: 'space-between' }}
     >
       <Box>
-        <Typography variant="h2" sx={{ fontSize: { xs: '2.125rem', md: '2.125rem' } }}>
+        <Typography variant="h2" sx={{ fontSize: { xs: '1.75rem', md: '2.125rem' } }}>
           {t('ecommStore.pods.hostTitle')}
         </Typography>
         <Typography color="text.secondary" sx={{ mt: '10px' }}>

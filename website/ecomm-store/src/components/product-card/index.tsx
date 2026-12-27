@@ -36,14 +36,15 @@ const TITLE_SX = {
 
 const BADGE_SX = {
   position: 'absolute',
-  top: 12,
-  left: 12,
-  height: 32,
-  maxWidth: 'calc(100% - 80px)',
+  top: { xs: 8, md: 12 },
+  left: { xs: 8, md: 12 },
+  height: { xs: 24, md: 32 },
+  maxWidth: { xs: 'calc(100% - 64px)', md: 'calc(100% - 80px)' },
   bgcolor: T.navBar,
   color: T.onBrand,
   fontWeight: 600,
-  fontSize: '0.875rem',
+  fontSize: { xs: '0.75rem', md: '0.875rem' },
+  '& .MuiChip-label': { px: { xs: '8px', md: '12px' } },
 } as const;
 
 /**
@@ -65,7 +66,7 @@ export function ProductCard({ product }: Readonly<{ product: StoreProductCard }>
         <WishlistButton
           productId={product.id}
           productTitle={product.title}
-          sx={{ position: 'absolute', top: 12, right: 12, width: 44, height: 44, bgcolor: T.surface, color: T.ink, '&:hover': { bgcolor: T.surface } }}
+          sx={{ position: 'absolute', top: { xs: 6, md: 12 }, right: { xs: 6, md: 12 }, width: 44, height: 44, bgcolor: T.surface, color: T.ink, '&:hover': { bgcolor: T.surface } }}
         />
         <CardCartNotice product={sized} />
       </Box>
@@ -75,7 +76,7 @@ export function ProductCard({ product }: Readonly<{ product: StoreProductCard }>
         </Link>
         <CardRating product={product} />
         <CardSizes product={product} options={options} value={chosen?.variant_id ?? ''} onPick={pick} />
-        <Stack direction="row" sx={{ mt: 'auto', pt: '4px', minHeight: 54, alignItems: 'flex-start', justifyContent: 'space-between', gap: '8px' }}>
+        <Stack direction="row" sx={{ mt: 'auto', pt: '4px', minHeight: 54, alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
           <CardPrice product={sized} />
           <CardCartControl key={sized.lead_variant_id} product={sized} />
         </Stack>

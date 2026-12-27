@@ -5,7 +5,9 @@ import { DuncitButton } from '@duncit/buttons';
 import type { StoreCart } from '../../graphql/cart';
 import { useMoney } from '../../lib/money';
 import { paths } from '../../lib/paths';
+import { usePincode } from '../../lib/usePincode';
 import { useStoreT } from '../../i18n';
+import { LocationNeeded } from '../LocationNeeded';
 import { SummaryRow } from '../SummaryPanel';
 import { CouponForm } from './coupon-form';
 import { FreeShippingBar } from './FreeShippingBar';
@@ -22,6 +24,7 @@ interface CartSummaryProps {
 export function CartSummary({ cart, onCheckout, freeDeliveryTold = false }: Readonly<CartSummaryProps>) {
   const { t } = useStoreT();
   const money = useMoney();
+  const [pincode] = usePincode();
   const belowMinimum = cart.min_order_value > 0 && cart.items_total < cart.min_order_value;
   const blocked = belowMinimum || cart.has_issues || cart.item_count === 0;
   const payable = Math.max(0, cart.items_total - cart.coupon_discount);
@@ -51,17 +54,21 @@ export function CartSummary({ cart, onCheckout, freeDeliveryTold = false }: Read
         </Alert>
       ) : null}
       {cart.has_issues ? <Alert severity="warning">{t('ecommStore.cart.fixIssues')}</Alert> : null}
-      <DuncitButton
-        component={RouterLink}
-        to={paths.checkout}
-        variant="contained"
-        size="large"
-        fullWidth
-        disabled={blocked}
-        onClick={onCheckout}
-      >
-        {t('ecommStore.cart.checkout')}
-      </DuncitButton>
+      {pincode || blocked ? (
+        <DuncitButton
+          component={RouterLink}
+          to={paths.checkout}
+          variant="contained"
+          size="large"
+          fullWidth
+          disabled={blocked}
+          onClick={onCheckout}
+        >
+          {t('ecommStore.cart.checkout')}
+        </DuncitButton>
+      ) : (
+        <LocationNeeded />
+      )}
     </Stack>
   );
 }

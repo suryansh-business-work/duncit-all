@@ -20,7 +20,7 @@ export function FooterBottom() {
         <Typography variant="body2">
           {t('ecommStore.footer.copyright', { vars: { year: dates.now().getFullYear(), name: storeName } })}
         </Typography>
-        <Stack direction="row" sx={{ gap: '8px', flexWrap: 'wrap', ml: { xs: '-8px', sm: 0 } }}>
+        <Stack direction="row" sx={{ gap: '8px', flexWrap: 'wrap', '& > button': { ml: { xs: '-18px', sm: 0 } } }}>
           <DuncitButton
             color="inherit"
             startIcon={<AccessibilityNewRoundedIcon />}

@@ -7,6 +7,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { useNavigationData } from '../../../components/header/navigation';
 import { StoreImage } from '../../../components/StoreImage';
 import { STORAGE_KEYS, readStored, writeStored } from '../../../lib/storage';
+import { isAutomatedVisitor } from '../../../lib/visitor';
 import { useStoreT } from '../../../i18n';
 import { STORE_TOKENS as T } from '../../../theme/tokens';
 import { PagerDots } from './PagerDots';
@@ -17,14 +18,11 @@ const SLIDES = [
   { titleKey: 'ecommStore.onboarding.slide3Title', bodyKey: 'ecommStore.onboarding.slide3Body' },
 ] as const;
 
-const BOT_AGENT = /bot|crawl|spider|slurp|preview|lighthouse|headless/i;
-
-/** First visit to the home page only. Not for a crawler or on a deep link. */
+/** Once, on the home page, and only after the delivery location is known, so a first visit asks one thing. Not for a crawler or on a deep link. */
 function shouldShow(pathname: string): boolean {
   if (pathname !== '/') return false;
-  if (readStored(STORAGE_KEYS.onboarded)) return false;
-  const nav = globalThis.navigator;
-  return !(nav?.webdriver || BOT_AGENT.test(nav?.userAgent ?? ''));
+  if (readStored(STORAGE_KEYS.onboarded) || !readStored(STORAGE_KEYS.pincode)) return false;
+  return !isAutomatedVisitor();
 }
 
 /** The "Smart Pet Care" welcome: three pages, a pager, and a pill "Let's go". */

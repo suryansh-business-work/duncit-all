@@ -6,10 +6,10 @@ import type { StoreSectionItem } from '../../../graphql/catalog';
 import { useItemPicture } from '../../../lib/itemPicture';
 import { useStoreT } from '../../../i18n';
 import { STORE_TOKENS as T } from '../../../theme/tokens';
-import { CtaPill } from './CtaPill';
+import { CtaPill, PHONE_WIDE_SX } from './CtaPill';
 import type { SectionProps } from './types';
 
-/** One big range card: words and a pill on sand, the picture filling the right half. */
+/** One big range card: words and a pill on sand beside the picture; on a phone the picture on top, all of it full width. */
 function RangeCard({ item }: Readonly<{ item: StoreSectionItem }>) {
   const { t } = useStoreT();
   const { wide } = useItemPicture(item);
@@ -17,8 +17,9 @@ function RangeCard({ item }: Readonly<{ item: StoreSectionItem }>) {
     <Box
       sx={{
         display: 'grid',
-        gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)',
-        minHeight: { xs: 220, md: 300 },
+        gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 1fr) minmax(0, 1fr)' },
+        gridTemplateRows: { xs: 'auto 1fr', md: 'none' },
+        minHeight: { md: 300 },
         height: '100%',
         borderRadius: `${T.radius.card}px`,
         overflow: 'hidden',
@@ -37,17 +38,17 @@ function RangeCard({ item }: Readonly<{ item: StoreSectionItem }>) {
         {item.subtitle ? <Typography color="text.secondary">{item.subtitle}</Typography> : null}
         {item.link ? (
           <Box sx={{ pt: 0.5 }}>
-            <CtaPill label={item.cta_label || t('ecommStore.home.shopNow')} link={item.link} />
+            <CtaPill label={item.cta_label || t('ecommStore.home.shopNow')} link={item.link} sx={PHONE_WIDE_SX} />
           </Box>
         ) : null}
       </Stack>
-      <Box sx={{ position: 'relative', minWidth: 0 }}>
+      <Box sx={{ position: 'relative', minWidth: 0, order: { xs: -1, md: 0 }, aspectRatio: { xs: '16 / 10', md: 'auto' }, mt: { xs: '20px', md: 0 } }}>
         <StoreImage
           src={wide}
           alt=""
           width={480}
           height={520}
-          sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', aspectRatio: 'auto' }}
+          sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', p: { xs: '0 20px', md: '32px' }, aspectRatio: 'auto' }}
         />
       </Box>
     </Box>
@@ -62,7 +63,7 @@ export function RangeShowcaseSection({ section }: Readonly<SectionProps>) {
       {section.title ? <SectionHeading title={section.title} subtitle={section.subtitle} /> : null}
       <Box
         component="ul"
-        sx={{ listStyle: 'none', p: 0, m: 0, display: 'grid', gap: { xs: 2, md: 3 }, gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'repeat(2, minmax(0, 1fr))' } }}
+        sx={{ listStyle: 'none', p: 0, m: 0, display: 'grid', gap: { xs: 2, md: 3 }, gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))' } }}
       >
         {section.items.map((item) => (
           <Box component="li" key={item.id}>

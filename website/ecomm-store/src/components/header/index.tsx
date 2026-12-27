@@ -124,23 +124,26 @@ function AccountButton() {
   );
 }
 
-/** Every phone page's top: the menu, the logo and pincode, account and cart, then search. */
+/** Every phone page's top: the menu and logo, the delivery pin, account and cart, then search. The announcement scrolls away; the rest stays. */
 export function MobileTopBar() {
   return (
-    <Box component="header" sx={{ display: { xs: 'block', md: 'none' }, position: 'sticky', top: 0, zIndex: 2, bgcolor: T.page }}>
-      <AnnouncementBar />
-      <Stack direction="row" sx={{ alignItems: 'center', gap: '8px', px: '20px', pt: '12px' }}>
-        <MobileMenuButton />
-        <HomeLink height={24} />
-        <Box sx={{ flexGrow: 1, minWidth: 0 }}>
-          <DeliverToPill />
-        </Box>
-        <AccountButton />
-        <CartButton />
-      </Stack>
-      <Box sx={{ px: '20px', pt: '12px', pb: '14px' }}>
-        <SearchForm id="mobile-top-search" />
+    <>
+      <Box sx={{ display: { md: 'none' } }}>
+        <AnnouncementBar />
       </Box>
-    </Box>
+      <Box component="header" sx={{ display: { xs: 'block', md: 'none' }, position: 'sticky', top: 0, zIndex: 2, bgcolor: T.page }}>
+        <Stack direction="row" sx={{ alignItems: 'center', gap: '4px', px: '20px', pt: '8px' }}>
+          <MobileMenuButton />
+          <HomeLink height={24} />
+          <Box sx={{ flexGrow: 1 }} />
+          <DeliverToPill />
+          <AccountButton />
+          <CartButton />
+        </Stack>
+        <Box sx={{ px: '20px', pt: '8px', pb: '12px' }}>
+          <SearchForm id="mobile-top-search" />
+        </Box>
+      </Box>
+    </>
   );
 }

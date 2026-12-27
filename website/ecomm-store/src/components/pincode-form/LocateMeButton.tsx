@@ -45,6 +45,8 @@ function Outcome({ state }: Readonly<{ state: LocateState }>) {
 interface LocateMeButtonProps {
   /** Called with the pincode found, so the form can fill its field. */
   onPincode: (pincode: string) => void;
+  /** The dialog's main button, full width. */
+  leading?: boolean;
 }
 
 /**
@@ -52,7 +54,7 @@ interface LocateMeButtonProps {
  * to the form. Hidden when the platform has no Maps key. After a find, a small
  * map shows the spot so the shopper can see it is right.
  */
-export function LocateMeButton({ onPincode }: Readonly<LocateMeButtonProps>) {
+export function LocateMeButton({ onPincode, leading = false }: Readonly<LocateMeButtonProps>) {
   const { t } = useStoreT();
   const { available, state, locate } = useLocatePincode();
   if (!available) return null;
@@ -67,15 +69,17 @@ export function LocateMeButton({ onPincode }: Readonly<LocateMeButtonProps>) {
   return (
     <Stack spacing={1.5} sx={{ alignItems: 'stretch' }}>
       <DuncitButton
-        variant="outlined"
+        variant={leading ? 'contained' : 'outlined'}
+        size={leading ? 'large' : 'medium'}
+        fullWidth={leading}
         startIcon={<MyLocationIcon />}
         loading={busy}
         loadingPosition="start"
         onClick={onClick}
-        sx={{ alignSelf: 'flex-start', minHeight: 44 }}
+        sx={leading ? undefined : { alignSelf: 'flex-start' }}
         data-testid="pincode-locate"
       >
-        {busy ? t('ecommStore.deliverTo.locating') : t('ecommStore.deliverTo.locate')}
+        {busy ? t('ecommStore.deliverTo.locating') : t(leading ? 'ecommStore.deliverTo.allow' : 'ecommStore.deliverTo.locate')}
       </DuncitButton>
       <Stack aria-live="polite">
         <Outcome state={state} />

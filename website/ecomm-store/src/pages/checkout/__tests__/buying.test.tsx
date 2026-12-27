@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { screen, waitFor, within } from '@testing-library/react';
 
 import { SETTINGS, cartLine, cartOf, order, quoteOf } from '../../../__tests__/support/fixtures';
@@ -8,6 +8,8 @@ import type { StoreCart } from '../../../graphql/cart';
 import { addressLine, contactLine } from '../stepLines';
 
 setUpStoreApp();
+// These shoppers have said where to deliver; the ones who have not are in delivery-location.test.tsx.
+beforeEach(() => localStorage.setItem('ecomm_pincode', '201017'));
 
 /** A cart the server keeps: quantities, removals and one good coupon change it. */
 function keptCart(start: StoreCart): Answers {
@@ -128,7 +130,8 @@ describe('/checkout', () => {
   };
   const giveAddress = async ({ user }: Store) => {
     await user.type(await main().findByRole('textbox', { name: /House number/ }), '12 Park View');
-    await user.type(main().getByRole('textbox', { name: /Pincode/ }), '201017');
+    // The pincode is the one the store already knows.
+    expect(main().getByRole<HTMLInputElement>('textbox', { name: /Pincode/ }).value).toBe('201017');
     await user.type(main().getByRole('textbox', { name: /City/ }), 'Ghaziabad');
     await user.type(main().getByRole('textbox', { name: /State/ }), 'Uttar Pradesh');
     await user.click(main().getByRole('button', { name: 'Deliver here' }));

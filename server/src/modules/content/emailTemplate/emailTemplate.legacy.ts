@@ -324,4 +324,9 @@ export const SHIPPED_AFTER_REDESIGN: ReadonlySet<string> = new Set<string>([
   'survey-results',
   // The Contact for purchase confirmation of duncit.com/solutions/plans, first shipped 2026-12-23.
   'venue-plan-request-received',
+  // 2026-12-27: the pet store's own complaint emails.
+  'store-grievance-received',
+  'store-grievance-in-review',
+  'store-grievance-resolved',
+  'store-grievance-rejected',
 ]);

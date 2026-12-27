@@ -77,6 +77,7 @@ export const CATALOGUE_FALLBACK: Record<string, string> = {
   'email.label.giftCard': 'Gift card',
   'email.label.signIn': 'Sign-in',
   'email.label.grievance': 'Grievance',
+  'email.label.storeGrievance': 'Complaint number',
   'email.label.report': 'Report',
   'email.label.club': 'Club',
 
@@ -125,6 +126,7 @@ export const CATALOGUE_FALLBACK: Record<string, string> = {
   'email.footer.security':
     "You're receiving this because it affects the security of your Duncit account. Security notices cannot be switched off.",
   'email.footer.grievance': "You're receiving this because you raised a grievance with Duncit.",
+  'email.footer.storeGrievance': "You're receiving this because you raised a complaint with the Duncit pet store.",
 
   // --- Shared closing sentences --------------------------------------------
   'email.help.refundTiming':
@@ -430,6 +432,20 @@ export const CATALOGUE_FALLBACK: Record<string, string> = {
   'email.grievanceRejected.title': 'About your grievance',
   'email.grievanceRejected.body':
     'Our Grievance Officer has reviewed your grievance and closed it without action. The reason is below.',
+
+  // --- Pet store complaints: the store's own team, never Duncit Legal ----------
+  'email.storeGrievanceReceived.title': 'We have your complaint',
+  'email.storeGrievanceReceived.body':
+    'The pet store has recorded your complaint. A copy of what you told us is below. We will give you a decision within one month of receiving it, usually sooner.',
+  'email.storeGrievanceInReview.title': 'We are looking into your complaint',
+  'email.storeGrievanceInReview.body': 'The pet store team has started on your complaint and will write again with a decision.',
+  'email.storeGrievanceResolved.title': 'Your complaint is resolved',
+  'email.storeGrievanceResolved.body': 'The pet store team has resolved your complaint. What we did is below.',
+  'email.storeGrievanceRejected.title': 'About your complaint',
+  'email.storeGrievanceRejected.body':
+    'The pet store team has reviewed your complaint and closed it without action. The reason is below.',
+  'email.storeGrievance.footer':
+    'Reply to this email if you have anything to add. If you are not satisfied, you can also call the National Consumer Helpline on 1915 or use consumerhelpline.gov.in.',
 
   // --- Content reports: a Legal reviewer writing about one ---------------------
   'email.contentReportMessage.title': 'About a content report',

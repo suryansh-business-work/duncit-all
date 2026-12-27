@@ -18,11 +18,13 @@ import { sendEmail } from '@services/email/email.service';
  * Staff alerts are never WhatsApp: a work alert on a personal phone number is
  * not a channel staff signed up for.
  */
-export type StaffDesk = 'FINANCE' | 'LEGAL';
+export type StaffDesk = 'FINANCE' | 'LEGAL' | 'STORE';
 
-const DESKS: Record<StaffDesk, { role: string; channelKey: string }> = {
+const DESKS: Record<StaffDesk, { role: string; channelKey: string | null }> = {
   FINANCE: { role: 'FINANCE_MANAGER', channelKey: 'SLACK_FINANCE_CHANNEL' },
   LEGAL: { role: 'LEGAL_MANAGER', channelKey: 'SLACK_LEGAL_CHANNEL' },
+  // The pet store's own operators. No channel of its own: the default one hears it.
+  STORE: { role: 'ECOMM_STORE_MANAGER', channelKey: null },
 };
 
 export interface StaffAlert {
@@ -81,8 +83,9 @@ async function postToDesk(alert: StaffAlert): Promise<void> {
     announceRefundRefused(alert.refusedRefund);
     return;
   }
+  const { channelKey } = DESKS[alert.desk];
   const channel =
-    (await getRuntimeEnvValue(DESKS[alert.desk].channelKey)) || (await getRuntimeEnvValue('SLACK_DEFAULT_CHANNEL'));
+    (channelKey && (await getRuntimeEnvValue(channelKey))) || (await getRuntimeEnvValue('SLACK_DEFAULT_CHANNEL'));
   if (!channel) return;
   await slackService.send({ channel, text: [`*${alert.title}*`, ...alert.lines].join('\n') });
 }

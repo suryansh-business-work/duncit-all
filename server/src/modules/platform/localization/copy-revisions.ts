@@ -811,4 +811,7 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "crm.call.introCarrier": [
     "Duncit calls this contact from the carrier’s number below, then rings your phone and joins you in.",
   ],
+  // A grievance's acknowledgement states the time limit and where else to go.
+  "email.grievance.intro": ["Thanks for writing in. Your grievance has been recorded and our Grievance Officer will look into it."],
+  "email.grievance.footer": ["Reply to this email if you have anything to add."],
 };

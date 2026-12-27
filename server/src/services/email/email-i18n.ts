@@ -105,13 +105,13 @@ export const EMAIL_FALLBACK: Record<string, string> = {
   "email.grievance.title": "Grievance received",
   "email.grievance.heading": "We have your grievance",
   "email.grievance.intro":
-    "Thanks for writing in. Your grievance has been recorded and our Grievance Officer will look into it.",
+    "Your grievance is recorded, and a copy of what you told us is below. Our Grievance Officer will give you a decision within 15 days.",
   "email.grievance.refLabel": "Your reference number",
   "email.grievance.refHint": "Quote this number in any follow-up about this grievance.",
   "email.grievance.subjectLabel": "Subject",
   "email.grievance.detailsLabel": "What you told us",
   "email.grievance.officerLabel": "Grievance Officer",
-  "email.grievance.footer": "Reply to this email if you have anything to add.",
+  "email.grievance.footer": "Reply to this email if you have anything to add. If you are not satisfied, you can also call the National Consumer Helpline on 1915 or use consumerhelpline.gov.in.",
   // Attendance recorded at a pod (template: attendance-marked, authored in
   // Tech > Emails > Templates — rule 28, no local MJML). A completed pod pays
   // the host on exactly who is marked, so the attendee gets their own written

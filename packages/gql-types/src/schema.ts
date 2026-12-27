@@ -22709,6 +22709,15 @@ export type GraphqlTrace = {
   validate_ms: Scalars['Float']['output'];
 };
 
+/** One step in a grievance's life. Appended, never edited. */
+export type GrievanceEvent = {
+  __typename?: 'GrievanceEvent';
+  at: Scalars['String']['output'];
+  by_name: Scalars['String']['output'];
+  note: Scalars['String']['output'];
+  status: GrievanceStatus;
+};
+
 /**
  * The Grievance Officer Duncit publishes.
  *
@@ -22720,6 +22729,8 @@ export type GrievanceOfficer = {
   __typename?: 'GrievanceOfficer';
   /** Optional. */
   address: Scalars['String']['output'];
+  /** Their post, e.g. Grievance Officer. */
+  designation: Scalars['String']['output'];
   email: Scalars['String']['output'];
   name: Scalars['String']['output'];
   phone: Scalars['String']['output'];
@@ -22737,6 +22748,8 @@ export type GrievanceSource =
 export type GrievanceStats = {
   __typename?: 'GrievanceStats';
   by_status: Array<GrievanceStatusCount>;
+  /** Open grievances past their time limit. */
+  overdue: Scalars['Int']['output'];
   total: Scalars['Int']['output'];
 };
 
@@ -22754,6 +22767,10 @@ export type GrievanceStatusCount = {
 
 export type GrievanceTicket = {
   __typename?: 'GrievanceTicket';
+  /** The 48-hour limit for that acknowledgement. */
+  acknowledge_due_at: Scalars['String']['output'];
+  /** When the acknowledgement, with a copy of the grievance, was emailed. */
+  acknowledged_at?: Maybe<Scalars['String']['output']>;
   /** Optional — a grievance is answerable without a postal address. */
   address: Scalars['String']['output'];
   created_at: Scalars['String']['output'];
@@ -22762,21 +22779,20 @@ export type GrievanceTicket = {
   /** Permanent, globally unique handle (GRV-000001). Never edited, never reused. */
   grievance_no: Scalars['String']['output'];
   handled_by_name: Scalars['String']['output'];
+  /** Everything that happened to it, oldest first. Empty on a grievance from before this was kept. */
+  history: Array<GrievanceEvent>;
   id: Scalars['ID']['output'];
   name: Scalars['String']['output'];
   phone: Scalars['String']['output'];
-  /** What the legal team did about it. Staff-only. */
+  /** The limit for deciding it. */
+  redress_due_at: Scalars['String']['output'];
+  /** What was decided and why. Emailed to the complainant when the grievance closes. */
   resolution: Scalars['String']['output'];
   resolved_at?: Maybe<Scalars['String']['output']>;
   source: GrievanceSource;
   status: GrievanceStatus;
   subject: Scalars['String']['output'];
-  /**
-   * The support ticket this grievance escalates (ST-/CB-/CH-/SOS-).
-   *
-   * Blank means the complainant reached the officer without going through
-   * support first — the ground the officer rejects on.
-   */
+  /** The support ticket this grievance follows (ST-/CB-/CH-/SOS-), when there is one. Never a condition. */
   support_ticket_ref: Scalars['String']['output'];
   updated_at: Scalars['String']['output'];
 };
@@ -22787,6 +22803,20 @@ export type GrievanceTicketTablePage = {
   page_size: Scalars['Int']['output'];
   rows: Array<GrievanceTicket>;
   total: Scalars['Int']['output'];
+};
+
+/** What a complainant may read about their own grievance. */
+export type GrievanceTrack = {
+  __typename?: 'GrievanceTrack';
+  acknowledged_at?: Maybe<Scalars['String']['output']>;
+  created_at: Scalars['String']['output'];
+  grievance_no: Scalars['String']['output'];
+  redress_due_at: Scalars['String']['output'];
+  /** The answer; blank until the grievance is closed. */
+  resolution: Scalars['String']['output'];
+  resolved_at?: Maybe<Scalars['String']['output']>;
+  status: GrievanceStatus;
+  subject: Scalars['String']['output'];
 };
 
 /** Who a calculation is attributed to, as they were when they saved or edited it. */
@@ -26544,6 +26574,39 @@ export type LegalDocumentVersion = {
   name: Scalars['String']['output'];
   updated_by?: Maybe<Scalars['ID']['output']>;
   updated_by_name: Scalars['String']['output'];
+};
+
+/**
+ * The company behind Duncit, as the law wants it published. Readable by anyone.
+ * A field nobody has filled in is blank, never guessed.
+ */
+export type LegalInfo = {
+  __typename?: 'LegalInfo';
+  /** Where it works from, when that is not the registered address. */
+  business_address: Scalars['String']['output'];
+  /** Private limited company, LLP, sole proprietorship. */
+  entity_type: Scalars['String']['output'];
+  /** Blank while it is not GST registered. */
+  gstin: Scalars['String']['output'];
+  /** The name it is registered under. */
+  legal_name: Scalars['String']['output'];
+  registered_address: Scalars['String']['output'];
+  /** CIN, LLPIN, Udyam or shop registration number. */
+  registration_no: Scalars['String']['output'];
+  support_email: Scalars['String']['output'];
+  support_phone: Scalars['String']['output'];
+  updated_at?: Maybe<Scalars['String']['output']>;
+};
+
+export type LegalInfoInput = {
+  business_address?: InputMaybe<Scalars['String']['input']>;
+  entity_type?: InputMaybe<Scalars['String']['input']>;
+  gstin?: InputMaybe<Scalars['String']['input']>;
+  legal_name: Scalars['String']['input'];
+  registered_address: Scalars['String']['input'];
+  registration_no?: InputMaybe<Scalars['String']['input']>;
+  support_email: Scalars['String']['input'];
+  support_phone: Scalars['String']['input'];
 };
 
 /**
@@ -32725,6 +32788,8 @@ export type Mutation = {
   /** Add a leave type (no id) or change one. */
   saveHrLeaveType: HrLeaveType;
   saveLeadSurveyResponse: LeadSurveyEntry;
+  /** Legal: publish the company details shown on duncit.com and in the apps. */
+  saveLegalInfo: LegalInfo;
   /** Mute the caller's own bell, or choose what it tells them of. */
   saveMarketingAlertPrefs: MarketingAlertFeed;
   /** Save the Social Intelligence settings (sample size, cache, hourly budget, anomaly threshold, evidence freshness, booking sites, event words). */
@@ -33461,6 +33526,8 @@ export type Mutation = {
   /** Create (no id) or update a STORE-scoped coupon. */
   storeSaveCoupon: Coupon;
   storeSaveFacet: StoreFacet;
+  storeSaveGrievanceOfficer: StoreLegalInfo;
+  storeSaveLegalInfo: StoreLegalInfo;
   /** Replace the ecomm store's festive windows (Marketing → Occasions → Ecomm store). Up to 24; each needs a name and an end after its start. */
   storeSaveOccasions: Array<StoreOccasion>;
   storeSavePage: StoreAdminPage;
@@ -33487,6 +33554,8 @@ export type Mutation = {
   storeShiprocketReconnect: StoreShiprocketStatus;
   /** Push the next delivery back by one cycle. */
   storeSkipSubscription: StoreSubscription;
+  /** Raise a complaint with the pet store. Open: a guest who bought once may complain too. */
+  storeSubmitGrievance: StoreGrievanceTrack;
   /** A signed-in buyer's review of a product they received. */
   storeSubmitReview: ProductReview;
   storeSubscribeStockAlert: Scalars['Boolean']['output'];
@@ -33494,6 +33563,7 @@ export type Mutation = {
   storeSubscriptionOrderNow: StoreCart;
   /** Save or un-save; answers with the wishlist's product ids. */
   storeToggleWishlist: Array<Scalars['ID']['output']>;
+  storeUpdateGrievance: StoreGrievance;
   storeUpdateOrderStatus: ProductOrder;
   storeUpdateReturn: StoreReturn;
   /** Correct the ship-to address before the shipment is booked. */
@@ -41116,6 +41186,11 @@ export type MutationSaveLeadSurveyResponseArgs = {
 };
 
 
+export type MutationSaveLegalInfoArgs = {
+  input: LegalInfoInput;
+};
+
+
 export type MutationSaveMarketingAlertPrefsArgs = {
   input: MarketingAlertPrefsInput;
 };
@@ -43043,6 +43118,16 @@ export type MutationStoreSaveFacetArgs = {
 };
 
 
+export type MutationStoreSaveGrievanceOfficerArgs = {
+  input: StoreGrievanceOfficerInput;
+};
+
+
+export type MutationStoreSaveLegalInfoArgs = {
+  input: StoreLegalInfoInput;
+};
+
+
 export type MutationStoreSaveOccasionsArgs = {
   input: Array<StoreOccasionInput>;
 };
@@ -43121,6 +43206,11 @@ export type MutationStoreSkipSubscriptionArgs = {
 };
 
 
+export type MutationStoreSubmitGrievanceArgs = {
+  input: StoreSubmitGrievanceInput;
+};
+
+
 export type MutationStoreSubmitReviewArgs = {
   input: StoreReviewInput;
 };
@@ -43142,6 +43232,12 @@ export type MutationStoreSubscriptionOrderNowArgs = {
 export type MutationStoreToggleWishlistArgs = {
   cart_token?: InputMaybe<Scalars['String']['input']>;
   product_id: Scalars['ID']['input'];
+};
+
+
+export type MutationStoreUpdateGrievanceArgs = {
+  id: Scalars['ID']['input'];
+  input: StoreUpdateGrievanceInput;
 };
 
 
@@ -56647,6 +56743,8 @@ export type Query = {
   legalDocumentStatsTable: LegalDocumentTypeCountTablePage;
   legalDocuments: Array<LegalDocument>;
   legalDocumentsTable: LegalDocumentTablePage;
+  /** Public: who runs Duncit. */
+  legalInfo: LegalInfo;
   /** Which signing methods this platform allows, from the feature flags. */
   legalSignatureMethods: Array<SignatureMethod>;
   /**
@@ -57031,6 +57129,8 @@ export type Query = {
   /** The caller's gift cards — held or redeemed, and gifted away. */
   myGiftCards: MyGiftCards;
   myGigJobs: GigJobPage;
+  /** The signed-in person's own grievances, newest first. */
+  myGrievances: Array<GrievanceTrack>;
   myHost?: Maybe<Host>;
   myHostEarningsSummary: EarningsSummary;
   myHostPayouts: Array<PaymentReleaseRequest>;
@@ -58317,15 +58417,22 @@ export type Query = {
   storeCustomersTable: StoreCustomerTablePage;
   storeDashboard: StoreDashboard;
   storeDeliveryCheck: StoreDeliveryCheck;
+  storeGrievance?: Maybe<StoreGrievance>;
+  storeGrievanceStats: StoreGrievanceStats;
+  storeGrievancesTable: StoreGrievanceTablePage;
   storeHome: Array<StoreHomeSection>;
   /** The order's tax invoice as base64 PDF. */
   storeInvoicePdf: Scalars['String']['output'];
+  /** Public: who runs the pet store and who answers its complaints. */
+  storeLegalInfo: StoreLegalInfo;
   /**
    * One app's store listing on one platform. Left without a platform, the member
    * app's original listing that served both stores. Duncit CRM always names the
    * platform. Tech/Super admin only.
    */
   storeListing: StoreListing;
+  /** The signed-in shopper's own complaints, newest first. */
+  storeMyGrievances: Array<StoreGrievanceTrack>;
   /** The signed-in buyer's pet-store orders. */
   storeMyOrders: Array<StoreOrder>;
   storeMyReturns: Array<StoreReturn>;
@@ -58383,6 +58490,11 @@ export type Query = {
   storeStockAlertsTable: StoreStockAlertTablePage;
   storeSubscriptionsTable: StoreSubscriptionTablePage;
   storeSuggest: StoreSuggest;
+  /**
+   * Where a store complaint stands, for whoever holds its number and the email
+   * it was raised with. Null when the pair does not match.
+   */
+  storeTrackGrievance?: Maybe<StoreGrievanceTrack>;
   /** A guest's lookup: order number + the email or phone it was placed with. */
   storeTrackOrder: StoreOrder;
   storeWishlist: Array<StoreProductCard>;
@@ -58565,6 +58677,11 @@ export type Query = {
   /** Transcript of a ticket (.txt or .docx) — accessible to its owner or a support agent. */
   ticketTranscript: SupportChatTranscript;
   tickets: TicketPage;
+  /**
+   * Where a grievance stands, for whoever holds its number and the email it was
+   * raised with. Null when the pair does not match.
+   */
+  trackGrievance?: Maybe<GrievanceTrack>;
   /** Where one transcription is. */
   transcriptionStatus: SpeechJob;
   /**
@@ -65431,6 +65548,16 @@ export type QueryStoreDeliveryCheckArgs = {
 };
 
 
+export type QueryStoreGrievanceArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryStoreGrievancesTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
 export type QueryStoreInvoicePdfArgs = {
   access_key?: InputMaybe<Scalars['String']['input']>;
   order_no: Scalars['String']['input'];
@@ -65581,6 +65708,12 @@ export type QueryStoreSubscriptionsTableArgs = {
 
 export type QueryStoreSuggestArgs = {
   q: Scalars['String']['input'];
+};
+
+
+export type QueryStoreTrackGrievanceArgs = {
+  email: Scalars['String']['input'];
+  grievance_no: Scalars['String']['input'];
 };
 
 
@@ -65947,6 +66080,12 @@ export type QueryTicketsArgs = {
   sort_by?: InputMaybe<Scalars['String']['input']>;
   sort_dir?: InputMaybe<Scalars['String']['input']>;
   status?: InputMaybe<TicketStatus>;
+};
+
+
+export type QueryTrackGrievanceArgs = {
+  email: Scalars['String']['input'];
+  grievance_no: Scalars['String']['input'];
 };
 
 
@@ -69782,6 +69921,7 @@ export type SaveExternalSurveyInput = {
 
 export type SaveGrievanceOfficerInput = {
   address?: InputMaybe<Scalars['String']['input']>;
+  designation?: InputMaybe<Scalars['String']['input']>;
   email: Scalars['String']['input'];
   name: Scalars['String']['input'];
   phone: Scalars['String']['input'];
@@ -77706,6 +77846,112 @@ export type StoreFaqInput = {
   question: Scalars['String']['input'];
 };
 
+/** One complaint or dispute raised with the pet store (SGR-000001). */
+export type StoreGrievance = {
+  __typename?: 'StoreGrievance';
+  /** The 48-hour limit for the acknowledgement. */
+  acknowledge_due_at: Scalars['String']['output'];
+  acknowledged_at?: Maybe<Scalars['String']['output']>;
+  category: StoreGrievanceCategory;
+  created_at: Scalars['String']['output'];
+  description: Scalars['String']['output'];
+  email: Scalars['String']['output'];
+  grievance_no: Scalars['String']['output'];
+  handled_by_name: Scalars['String']['output'];
+  history: Array<StoreGrievanceEvent>;
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  /** The order it is about, as the shopper typed it. Blank when it is not about one. */
+  order_no: Scalars['String']['output'];
+  phone: Scalars['String']['output'];
+  /** The limit for deciding it. */
+  redress_due_at: Scalars['String']['output'];
+  /** What was decided and why. Emailed to the shopper when the complaint closes. */
+  resolution: Scalars['String']['output'];
+  resolved_at?: Maybe<Scalars['String']['output']>;
+  status: StoreGrievanceStatus;
+  subject: Scalars['String']['output'];
+  updated_at: Scalars['String']['output'];
+};
+
+/** What a pet-store complaint is about. */
+export type StoreGrievanceCategory =
+  | 'DAMAGED_OR_WRONG'
+  | 'DELIVERY'
+  | 'OTHER'
+  | 'PRICE_OR_PAYMENT'
+  | 'PRIVACY'
+  | 'QUALITY_OR_EXPIRY'
+  | 'RETURN_OR_REFUND';
+
+export type StoreGrievanceEvent = {
+  __typename?: 'StoreGrievanceEvent';
+  at: Scalars['String']['output'];
+  by_name: Scalars['String']['output'];
+  note: Scalars['String']['output'];
+  status: StoreGrievanceStatus;
+};
+
+/** The pet store's own Grievance Officer. Not Duncit's. */
+export type StoreGrievanceOfficer = {
+  __typename?: 'StoreGrievanceOfficer';
+  address: Scalars['String']['output'];
+  designation: Scalars['String']['output'];
+  email: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  phone: Scalars['String']['output'];
+};
+
+export type StoreGrievanceOfficerInput = {
+  address?: InputMaybe<Scalars['String']['input']>;
+  designation?: InputMaybe<Scalars['String']['input']>;
+  email: Scalars['String']['input'];
+  name: Scalars['String']['input'];
+  phone: Scalars['String']['input'];
+};
+
+export type StoreGrievanceStats = {
+  __typename?: 'StoreGrievanceStats';
+  by_status: Array<StoreGrievanceStatusCount>;
+  /** Open complaints past their time limit. */
+  overdue: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+};
+
+export type StoreGrievanceStatus =
+  | 'IN_REVIEW'
+  | 'RECEIVED'
+  | 'REJECTED'
+  | 'RESOLVED';
+
+export type StoreGrievanceStatusCount = {
+  __typename?: 'StoreGrievanceStatusCount';
+  count: Scalars['Int']['output'];
+  status: StoreGrievanceStatus;
+};
+
+export type StoreGrievanceTablePage = {
+  __typename?: 'StoreGrievanceTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<StoreGrievance>;
+  total: Scalars['Int']['output'];
+};
+
+/** What a shopper may read about their own complaint. */
+export type StoreGrievanceTrack = {
+  __typename?: 'StoreGrievanceTrack';
+  acknowledged_at?: Maybe<Scalars['String']['output']>;
+  created_at: Scalars['String']['output'];
+  grievance_no: Scalars['String']['output'];
+  redress_due_at: Scalars['String']['output'];
+  /** The answer; blank until the complaint is closed. */
+  resolution: Scalars['String']['output'];
+  resolved_at?: Maybe<Scalars['String']['output']>;
+  status: StoreGrievanceStatus;
+  subject: Scalars['String']['output'];
+};
+
 export type StoreHomeSection = {
   __typename?: 'StoreHomeSection';
   brands: Array<StoreBrandInfo>;
@@ -77752,6 +77998,37 @@ export type StoreHomeSectionKind =
   /** Large picture-and-words cards that lead into a range (Explore our range). */
   | 'RANGE_SHOWCASE'
   | 'USP_STRIP';
+
+/**
+ * The business behind the pet store, as the law wants it published. Readable by
+ * anyone. A field nobody has filled in is blank, never guessed.
+ */
+export type StoreLegalInfo = {
+  __typename?: 'StoreLegalInfo';
+  business_address: Scalars['String']['output'];
+  entity_type: Scalars['String']['output'];
+  /** Blank while it is not GST registered. */
+  gstin: Scalars['String']['output'];
+  legal_name: Scalars['String']['output'];
+  officer: StoreGrievanceOfficer;
+  registered_address: Scalars['String']['output'];
+  /** CIN, LLPIN, Udyam or shop registration number. */
+  registration_no: Scalars['String']['output'];
+  support_email: Scalars['String']['output'];
+  support_phone: Scalars['String']['output'];
+  updated_at?: Maybe<Scalars['String']['output']>;
+};
+
+export type StoreLegalInfoInput = {
+  business_address?: InputMaybe<Scalars['String']['input']>;
+  entity_type?: InputMaybe<Scalars['String']['input']>;
+  gstin?: InputMaybe<Scalars['String']['input']>;
+  legal_name: Scalars['String']['input'];
+  registered_address: Scalars['String']['input'];
+  registration_no?: InputMaybe<Scalars['String']['input']>;
+  support_email: Scalars['String']['input'];
+  support_phone: Scalars['String']['input'];
+};
 
 /** Why a cart line cannot be bought as it stands. */
 export type StoreLineIssue =
@@ -79179,6 +79456,20 @@ export type StoreStockAlertTablePage = {
   total: Scalars['Int']['output'];
 };
 
+export type StoreSubmitGrievanceInput = {
+  captcha_answer?: InputMaybe<Scalars['String']['input']>;
+  /** Human check, required only when nobody is signed in. See the captchaChallenge query. */
+  captcha_token?: InputMaybe<Scalars['String']['input']>;
+  category: StoreGrievanceCategory;
+  description: Scalars['String']['input'];
+  email: Scalars['String']['input'];
+  name: Scalars['String']['input'];
+  /** Optional: a complaint need not be about an order. */
+  order_no?: InputMaybe<Scalars['String']['input']>;
+  phone: Scalars['String']['input'];
+  subject: Scalars['String']['input'];
+};
+
 /** An Autoship subscription — one product every N weeks. */
 export type StoreSubscription = {
   __typename?: 'StoreSubscription';
@@ -79287,6 +79578,12 @@ export type StoreTopProduct = {
   product_id: Scalars['ID']['output'];
   revenue: Scalars['Float']['output'];
   units: Scalars['Int']['output'];
+};
+
+export type StoreUpdateGrievanceInput = {
+  /** Required to resolve or reject: it is emailed to the shopper as the answer. */
+  resolution?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<StoreGrievanceStatus>;
 };
 
 export type StoreVariant = {
@@ -80644,11 +80941,7 @@ export type SubmitGrievanceInput = {
   phone: Scalars['String']['input'];
   source?: InputMaybe<GrievanceSource>;
   subject: Scalars['String']['input'];
-  /**
-   * The support ticket being escalated. Nullable in the SCHEMA only so a build
-   * that predates the field, or a grievance forwarded from the mailbox, is still
-   * recorded — every form requires it.
-   */
+  /** The support ticket this follows, when there is one. Never required. */
   support_ticket_ref?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -84476,6 +84769,7 @@ export type UpdateFinanceSettingsInput = {
 };
 
 export type UpdateGrievanceStatusInput = {
+  /** Required to resolve or reject: it is emailed to the complainant as the answer. */
   resolution?: InputMaybe<Scalars['String']['input']>;
   status?: InputMaybe<GrievanceStatus>;
 };

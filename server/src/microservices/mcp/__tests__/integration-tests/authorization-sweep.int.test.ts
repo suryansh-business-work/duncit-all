@@ -55,7 +55,7 @@ const PET_STORE_SHOPPER = [
 ];
 // storeVerifyPayment, verifyVenueFoodOrderPayment and storeRecordView never become tools
 // (catalog/denylist.ts): a payment signature and a product view belong to the shopper's own page.
-const CAPTCHA_FORMS = ['submitContactForm', 'submitFaqQuestion', 'submitGrievance', 'submitStatusReport', 'subscribeNewsletter'];
+const CAPTCHA_FORMS = ['submitContactForm', 'submitFaqQuestion', 'submitGrievance', 'storeSubmitGrievance', 'submitStatusReport', 'subscribeNewsletter'];
 // recordActivePing, recordAppEvents and recordAppEvent are the apps' own calls and never become
 // tools (catalog/denylist.ts): an agent is nobody's app, so its events would be made up.
 // Nor do member checkout and payment-failure reports (PAYMENT_SHEET_REASON): the app keeps them for the person.

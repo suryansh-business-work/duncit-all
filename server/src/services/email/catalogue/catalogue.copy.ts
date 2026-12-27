@@ -86,6 +86,7 @@ export const LABEL = {
   giftCard: 'email.label.giftCard',
   signIn: 'email.label.signIn',
   grievance: 'email.label.grievance',
+  storeGrievance: 'email.label.storeGrievance',
   report: 'email.label.report',
   club: 'email.label.club',
   alert: 'email.label.alert',
@@ -148,6 +149,7 @@ export const FOOTER = {
   ads: '{{t:email.footer.ads}}',
   security: '{{t:email.footer.security}}',
   grievance: '{{t:email.footer.grievance}}',
+  storeGrievance: '{{t:email.footer.storeGrievance}}',
   staff: '{{t:email.footer.staff}}',
 } as const;
 

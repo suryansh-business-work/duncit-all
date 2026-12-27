@@ -39,6 +39,7 @@ import { FINANCE_READ_DOCS } from './docs/finance-reads.docs';
 import { TUTORIAL_COMMENT_DOCS } from './docs/tutorial-comments.docs';
 import { LEARNING_ASK_DOCS } from './docs/learning-ask.docs';
 import { LEARNING_DOCS } from './docs/learning.docs';
+import { LEGAL_REDRESS_DOCS } from './docs/legal-redress.docs';
 import type { JsonSchema, ToolInputSchema } from './json-schema';
 import type { OperationKind } from './risk';
 
@@ -117,6 +118,7 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
     ...TUTORIAL_COMMENT_DOCS,
     ...LEARNING_ASK_DOCS,
     ...LEARNING_DOCS,
+    ...LEGAL_REDRESS_DOCS,
   })
 );
 

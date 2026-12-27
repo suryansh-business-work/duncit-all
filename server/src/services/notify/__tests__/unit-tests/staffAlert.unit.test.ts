@@ -28,6 +28,7 @@ jest.mock('@modules/finance/finance/finance.slack', () => ({
 }));
 jest.mock('@services/email/email.service', () => ({ sendEmail: (a: unknown) => sendEmail(a) }));
 
+import { UserModel } from '@modules/access/user/user.model';
 import { alertStaff, type StaffAlert } from '../../staffAlert';
 
 const refusedRefund = { entityId: 'o1', reference: 'ORD-1', path: '/orders/o1', amount: 250, reason: 'Gateway refused', name: 'Asha' };
@@ -63,6 +64,13 @@ describe('alertStaff refused refund routing', () => {
     await alertStaff({ desk: 'LEGAL', title: 'Grievance G-1', lines: ['Due in 24h'] });
     expect(routeFor).not.toHaveBeenCalled();
     expect(send).toHaveBeenCalledWith({ channel: 'C-DEF', text: '*Grievance G-1*\nDue in 24h' });
+  });
+
+  it("tells the pet store's own managers in the default channel, never the Legal one", async () => {
+    getRuntimeEnvValue.mockImplementation(async (k: string) => ({ SLACK_DEFAULT_CHANNEL: 'C-DEF', SLACK_LEGAL_CHANNEL: 'C-LEGAL' })[k] ?? '');
+    await alertStaff({ desk: 'STORE', title: 'New store complaint: SGR-000001', lines: ['About: DELIVERY'] });
+    expect(UserModel.find).toHaveBeenCalledWith(expect.objectContaining({ 'metadata.role_keys': 'ECOMM_STORE_MANAGER' }));
+    expect(send).toHaveBeenCalledWith({ channel: 'C-DEF', text: '*New store complaint: SGR-000001*\nAbout: DELIVERY' });
   });
 
   it('posts nothing when Slack is not connected, route or not', async () => {

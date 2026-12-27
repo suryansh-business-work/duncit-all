@@ -52,6 +52,7 @@ import { startStrategicScheduler } from '@modules/crm/strategic/strategic.schedu
 import { startStrategicMapScheduler } from '@modules/crm/strategicMap/strategicMap.scheduler';
 import { startVenuePlanSweep } from '@modules/venues/venuePlan/venuePlan.payment';
 import { startStoreScheduler } from '@modules/commerce/store/store.scheduler';
+import { startRedressScheduler } from '@services/redress/redress.scheduler';
 import { startProductCartReminderScheduler } from '@modules/commerce/productCart/productCart.scheduler';
 import { startCatalogDeletionScheduler } from '@modules/commerce/catalogDeletion/catalogDeletion.scheduler';
 import { startShiprocketScheduler } from '@modules/commerce/shiprocket/shiprocket.scheduler';
@@ -931,6 +932,8 @@ async function bootstrap() {
 
   // Pet store: email everyone waiting on a product that is back in stock.
   startStoreScheduler();
+  // Grievances and store complaints: resend a missed acknowledgement, warn staff before the legal limit.
+  startRedressScheduler();
   startShiprocketScheduler();
   // Pod Shop: the "your cart is calling" reminder email (Products > Cart Settings).
   startProductCartReminderScheduler();

@@ -262,6 +262,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
 
   storeTypeDefs: 'ecomm-store',
   storeAdminTypeDefs: 'ecomm-store',
+  storeLegalTypeDefs: 'ecomm-store',
   storeShippingTypeDefs: 'ecomm-store',
 
   referralTypeDefs: 'engagement',
@@ -339,6 +340,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   legalDocumentTypeDefs: 'legal',
   contractTypeDefs: 'legal',
   grievanceTypeDefs: 'legal',
+  legalInfoTypeDefs: 'legal',
   // Decided in Legal > Account Health Appeals; filing one is a member action,
   // which the app connector reaches through this category too.
   healthAppealTypeDefs: 'legal',

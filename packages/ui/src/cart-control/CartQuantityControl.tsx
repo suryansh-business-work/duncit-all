@@ -14,6 +14,8 @@ export interface CartQuantityControlProps {
   quantity: number;
   /** The most that can be bought — the stock. `0` leaves even the "+" off. */
   max: number;
+  /** The fewest that must stay (a set's own units): the minus stops there and never turns into a bin. */
+  min?: number;
   /** The surface's translated copy. The control ships none of its own. */
   labels: CartControlLabels;
   /** The quantity one step away, already held inside `0..max`. `0` means remove. */
@@ -50,6 +52,7 @@ function keepInside(event: MouseEvent) {
 export function CartQuantityControl({
   quantity,
   max,
+  min = 0,
   labels,
   onChange,
   disabled = false,
@@ -58,7 +61,7 @@ export function CartQuantityControl({
   testIdPrefix,
   sx,
 }: Readonly<CartQuantityControlProps>) {
-  const { mode, decrease, canIncrease } = cartControlState(quantity, max);
+  const { mode, decrease, canIncrease, canDecrease } = cartControlState(quantity, max, min);
   const stepper = mode === 'stepper';
   const removing = decrease === 'remove';
   const plusRef = useRef<HTMLButtonElement>(null);
@@ -89,7 +92,7 @@ export function CartQuantityControl({
         <DuncitRoundButton
           aria-label={removing ? labels.remove : labels.decrease}
           aria-disabled={waiting}
-          disabled={disabled}
+          disabled={disabled || !canDecrease}
           onClick={() => step(-1)}
           data-testid={testId('dec')}
           sx={buttonSx(size, false)}

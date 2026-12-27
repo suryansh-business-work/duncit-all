@@ -7,15 +7,20 @@ import RhfSelect from '../../../components/form/RhfSelect';
 import RhfSwitch from '../../../components/form/RhfSwitch';
 import { useSchemaForm } from '../../../components/form/useSchemaForm';
 import type { ImageFit } from '../../../lib/image-fit';
-import type { StoreBreed } from '../../../queries/breeds';
+import type { NamedBreed, StoreBreed } from '../../../queries/breeds';
 import { BREED_PET_KEYS, makeBreedSchema, toBreedValues, type BreedValues } from './breed.types';
 
 /** The store shows the photo in a circle, so it is made square. */
 const BREED_FIT: ImageFit = { width: 480, height: 480, mode: 'cover' };
 
+interface BreedFormProps extends ListFormProps<StoreBreed> {
+  /** A name shoppers typed, for a new breed to start from. */
+  start?: NamedBreed | null;
+}
+
 /** Add or edit a breed. */
-export default function BreedForm({ initial, busy, onClose, onSubmit }: Readonly<ListFormProps<StoreBreed>>) {
-  const { t, form } = useSchemaForm<BreedValues>(makeBreedSchema, toBreedValues(initial));
+export default function BreedForm({ initial, start, busy, onClose, onSubmit }: Readonly<BreedFormProps>) {
+  const { t, form } = useSchemaForm<BreedValues>(makeBreedSchema, toBreedValues(initial, start));
   const { control, handleSubmit } = form;
   return (
     <FormDialog

@@ -36,6 +36,23 @@ function Live({ start, max = 5 }: Readonly<{ start: number; max?: number }>) {
   );
 }
 
+describe('CartQuantityControl — units that must stay', () => {
+  it('stops the minus at the fewest, as a minus and never a bin', () => {
+    const { onChange } = renderControl({ quantity: 1, min: 1 });
+    const minus = screen.getByRole('button', { name: 'Remove one Masala Chai' });
+    expect(minus).toBeDisabled();
+    expect(screen.queryByRole('button', { name: 'Remove Masala Chai' })).not.toBeInTheDocument();
+    fireEvent.click(minus);
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('takes the extra ones away', () => {
+    const { onChange } = renderControl({ quantity: 3, min: 2 });
+    fireEvent.click(screen.getByRole('button', { name: 'Remove one Masala Chai' }));
+    expect(onChange).toHaveBeenCalledWith(2);
+  });
+});
+
 describe('CartQuantityControl — not in the cart', () => {
   it('shows one "+" named by the add label and nothing of the pill', () => {
     renderControl();

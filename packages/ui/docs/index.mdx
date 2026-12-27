@@ -727,7 +727,8 @@ below `seats_taken`.
 The pod shop, the product page, the cart, a venue's food menu and the store each had their own
 "add" button and their own stepper. They are one control now: a round "+" until the product is
 in the cart, then — in the same spot — a pill holding a bin while one unit is there, a minus
-from two up, the count, and a "+" that stops at the stock.
+from two up, the count, and a "+" that stops at the stock. Pass `min` when some units must stay (a
+product inside a set in the cart): the minus stops there and is never a bin.
 
 ```tsx
 import { CartControlNoticeChip, CartQuantityControl, useCartControlNotice } from '@duncit/ui';

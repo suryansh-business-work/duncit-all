@@ -134,8 +134,8 @@ async function orderableVenue(venueId: Types.ObjectId, finance: IFinanceSettings
     venue,
     integrationId: ordering.razorpay_integration_id,
     discountPct: ordering.discount_pct ?? 0,
-    // The venue's own GST while it overrides, otherwise Finance's default — read now, snapshotted on the order.
-    tax: effectiveFoodTax(ordering, foodTaxDefaultsOf(finance)),
+    // The venue's own GST while it overrides, otherwise Finance's default, and none without its GSTIN — read now, snapshotted on the order.
+    tax: effectiveFoodTax(ordering, foodTaxDefaultsOf(finance), venue.gstin),
   };
 }
 

@@ -72,7 +72,7 @@ export const invoiceTitle = (data: Pick<FoodInvoiceData, 'venue_gstin' | 'gst_pc
 
 /** The line under the totals that says how the prices meet the GST. */
 export const taxNote = (data: Pick<FoodInvoiceData, 'tax_mode' | 'gst_pct'>) => {
-  if (data.gst_pct <= 0) return 'Prices are inclusive of all applicable taxes.';
+  if (data.gst_pct <= 0) return 'No GST is charged on this order.';
   return data.tax_mode === 'EXCLUSIVE' ? 'GST added to prices.' : 'Prices include GST.';
 };
 

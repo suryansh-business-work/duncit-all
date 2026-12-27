@@ -20,7 +20,7 @@ export interface PosVenue {
 
 export async function loadPosVenue(venueId: string | Types.ObjectId): Promise<PosVenue> {
   const [venue, finance] = await Promise.all([
-    VenueModel.findById(oid(venueId)).select('venue_name locality city food_menu food_ordering').lean(),
+    VenueModel.findById(oid(venueId)).select('venue_name locality city food_menu food_ordering gstin').lean(),
     getFinanceSettings(),
   ]);
   if (!venue) return notFound('Venue');
@@ -31,8 +31,8 @@ export async function loadPosVenue(venueId: string | Types.ObjectId): Promise<Po
     area: [venue.locality, venue.city].filter(Boolean).join(', '),
     menu: menuOf(dishes),
     dishes,
-    // The same rule a QR order is priced with: the venue's own GST while it overrides, else Finance's default.
-    tax: effectiveFoodTax(venue.food_ordering, foodTaxDefaultsOf(finance)),
+    // The same rule a QR order is priced with: the venue's own GST while it overrides, else Finance's default, and none without its GSTIN.
+    tax: effectiveFoodTax(venue.food_ordering, foodTaxDefaultsOf(finance), venue.gstin),
     razorpayIntegrationId: venue.food_ordering?.razorpay_integration_id ?? null,
     currencySymbol: finance.currency_symbol,
   };

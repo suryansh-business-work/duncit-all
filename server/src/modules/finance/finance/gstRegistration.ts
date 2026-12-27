@@ -58,6 +58,15 @@ export const isGstRegistered = (doc: GstSource): boolean =>
 export const effectiveGstPct = (doc: GstSource): number =>
   isGstRegistered(doc) ? Math.max(0, Number(doc.gst_pct) || 0) : 0;
 
+/**
+ * The GST percent a VENUE may put on what it sells (its slot price, its food).
+ * That tax is the venue's own, so it follows the venue's GSTIN and not Duncit's
+ * registration: a venue with no valid GSTIN is not registered and may not
+ * collect GST at all (CGST Act s.32).
+ */
+export const venueGstPct = (pct: unknown, venueGstin: unknown): number =>
+  isValidGstin(normalizeGstin(venueGstin)) ? Math.max(0, Number(pct) || 0) : 0;
+
 export function gstRegistrationOf(doc: GstSource & Pick<IFinanceSettings, 'updated_at'>): GstRegistration {
   const gstin = normalizeGstin(doc.business_gstin);
   const effective = effectiveGstPct(doc);

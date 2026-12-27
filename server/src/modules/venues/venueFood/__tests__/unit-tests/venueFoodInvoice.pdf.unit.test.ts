@@ -114,7 +114,7 @@ describe('renderVenueFoodInvoice — what a bill prints', () => {
     expect(drawn).toContain('INVOICE');
     expect(drawn).not.toContain('TAX INVOICE');
     expect(drawn).toContain('9876543210');
-    expect(drawn).toContain('Prices are inclusive of all applicable taxes.');
+    expect(drawn).toContain('No GST is charged on this order.');
     for (const prefix of ['GSTIN', 'FSSAI', 'QR order discount', 'Coupon', 'Taxable value', 'CGST', 'SGST', 'All amounts are in', 'Paid online']) {
       expect(drawn.some((text) => text.startsWith(prefix))).toBe(false);
     }
@@ -160,6 +160,6 @@ describe('invoiceTitle and taxNote', () => {
   it('says how the prices meet the GST', () => {
     expect(taxNote({ tax_mode: 'INCLUSIVE', gst_pct: 5 })).toBe('Prices include GST.');
     expect(taxNote({ tax_mode: 'EXCLUSIVE', gst_pct: 5 })).toBe('GST added to prices.');
-    expect(taxNote({ tax_mode: 'EXCLUSIVE', gst_pct: 0 })).toBe('Prices are inclusive of all applicable taxes.');
+    expect(taxNote({ tax_mode: 'EXCLUSIVE', gst_pct: 0 })).toBe('No GST is charged on this order.');
   });
 });

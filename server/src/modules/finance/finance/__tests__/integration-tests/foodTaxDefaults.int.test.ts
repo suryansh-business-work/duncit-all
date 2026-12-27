@@ -79,8 +79,8 @@ describe("a venue's GST as its public page reads it", () => {
       gst_pct: await venueResolvers.VenueFoodOrdering.gst_pct(ordering, undefined, ctx),
     };
   };
-  const seed = async (food_ordering: Record<string, unknown> = {}) =>
-    String((await VenueModel.create({ owner_user_id: owner, status: 'APPROVED', is_active: true, offers_food: true, food_ordering }))._id);
+  const seed = async (food_ordering: Record<string, unknown> = {}, gstin = '27ABCDE1234F1Z5') =>
+    String((await VenueModel.create({ owner_user_id: owner, status: 'APPROVED', is_active: true, offers_food: true, food_ordering, gstin }))._id);
 
   it("is Finance's default while the venue sets none, and the venue's own while it overrides", async () => {
     await update(finance, { tax_mode: 'EXCLUSIVE', gst_pct: 12 });
@@ -89,6 +89,17 @@ describe("a venue's GST as its public page reads it", () => {
     const guest = { user: null } as unknown as GraphQLContext;
     expect(await resolve(following, guest)).toEqual({ tax_override: false, tax_mode: 'EXCLUSIVE', gst_pct: 12 });
     expect(await resolve(overriding, guest)).toEqual({ tax_override: true, tax_mode: 'INCLUSIVE', gst_pct: 18 });
+  });
+
+  it('is 0% for a venue with no GSTIN, whether it follows Finance or sets its own rate', async () => {
+    await update(finance, { tax_mode: 'EXCLUSIVE', gst_pct: 5 });
+    const guest = { user: null } as unknown as GraphQLContext;
+    expect(await resolve(await seed({}, ''), guest)).toEqual({ tax_override: false, tax_mode: 'EXCLUSIVE', gst_pct: 0 });
+    expect(await resolve(await seed({ tax_override: true, tax_mode: 'INCLUSIVE', gst_pct: 18 }, ''), guest)).toEqual({
+      tax_override: true,
+      tax_mode: 'INCLUSIVE',
+      gst_pct: 0,
+    });
   });
 
   it("reads Finance's default once per request however many fields ask", async () => {

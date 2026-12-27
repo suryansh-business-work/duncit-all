@@ -6,6 +6,7 @@ import {
   isGstRegistered,
   isValidGstin,
   normalizeGstin,
+  venueGstPct,
 } from '../../gstRegistration';
 import { chargedGstPct, withChargedGst } from '../../settlement.service';
 
@@ -47,6 +48,21 @@ describe('effectiveGstPct', () => {
   it('charges a legacy document exactly what it charged before the switch existed', () => {
     expect(effectiveGstPct({ gst_registered: null, gst_pct: 18, business_gstin: '' })).toBe(18);
     expect(effectiveGstPct({ gst_registered: null, gst_pct: 0, business_gstin: '' })).toBe(0);
+  });
+});
+
+describe('venueGstPct', () => {
+  it('lets a venue with a valid GSTIN charge the rate it is given', () => {
+    expect(venueGstPct(5, GSTIN)).toBe(5);
+    expect(venueGstPct(18, ' 27aaaaa0000a1z5 ')).toBe(18);
+  });
+
+  it('charges nothing for a venue with no GSTIN, or one that is not a GSTIN', () => {
+    for (const gstin of ['', null, undefined, 'APPLIED-FOR', '27AAAAA0000A1Z']) expect(venueGstPct(18, gstin)).toBe(0);
+  });
+
+  it('reads a rate that is missing or below 0 as none', () => {
+    for (const pct of [undefined, null, -5, 'abc']) expect(venueGstPct(pct, GSTIN)).toBe(0);
   });
 });
 

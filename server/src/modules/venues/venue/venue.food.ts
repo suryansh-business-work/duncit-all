@@ -69,6 +69,8 @@ export interface VenueFoodState {
   food_ordering?: Partial<IVenueFoodOrdering> | null;
   food_licences?: Partial<IVenueFoodLicences> | null;
   food_tables?: string[] | null;
+  /** The venue's GSTIN: without one its food carries no GST. */
+  gstin?: string | null;
 }
 
 export const VENUE_FOOD_INPUT_KEYS = ['offers_food', 'food_menu', 'food_ordering', 'food_licences', 'food_tables'] as const;
@@ -330,6 +332,8 @@ export const toVenueFoodPub = (venue: Omit<VenueFoodState, 'owner_user_id'>) => 
     tax_override: venue.food_ordering?.tax_override === true,
     tax_mode: venue.food_ordering?.tax_mode ?? null,
     gst_pct: venue.food_ordering?.gst_pct ?? null,
+    // For the resolver only (not a GraphQL field): no GSTIN, no GST.
+    venue_gstin: venue.gstin ?? '',
   },
   food_licences: storedFoodLicences(venue.food_licences),
   food_tables: venue.food_tables ?? [],

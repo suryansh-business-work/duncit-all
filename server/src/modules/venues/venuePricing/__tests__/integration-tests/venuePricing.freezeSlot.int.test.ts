@@ -10,7 +10,7 @@ import { UserModel } from '@modules/access/user/user.model';
 import { VenueModel } from '@modules/venues/venue/venue.model';
 import { VenueSlotModel } from '@modules/venues/venueSlot/venueSlot.model';
 import { FinanceSettingsModel } from '@modules/finance/finance/finance.model';
-import { venuePricingService } from '../../venuePricing.service';
+import { moneyRates, venuePricingService } from '../../venuePricing.service';
 
 // The first write in a fresh database creates every collection and index.
 jest.setTimeout(30_000);
@@ -43,6 +43,16 @@ async function seedHost(finance: Record<string, boolean | null>) {
 }
 
 const snapshotOf = async (slotId: string) => (await VenueSlotModel.findById(slotId).lean())?.price_snapshot;
+
+describe('moneyRates', () => {
+  it("prices in the venue's GST only while the venue holds a valid GSTIN", async () => {
+    await FinanceSettingsModel.updateOne({ singleton_key: 'finance' }, { $set: { gst_pct: 18 } }, { upsert: true });
+    const registered = await seedVenue({ gstin: '09ABCDE1234F1Z5' });
+    const unregistered = await seedVenue();
+    expect((await moneyRates(String(registered._id))).gstPct).toBe(18);
+    expect((await moneyRates(String(unregistered._id))).gstPct).toBe(0);
+  });
+});
 
 describe('venuePricingService.freezeSlotPrice', () => {
   it("freezes Finance's default: the commission inside the slot's price, the venue paid the rest", async () => {

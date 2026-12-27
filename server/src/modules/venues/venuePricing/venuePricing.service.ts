@@ -9,6 +9,7 @@ import { Types, type ClientSession } from 'mongoose';
 import { VenueModel } from '@modules/venues/venue/venue.model';
 import { VenueSlotModel, type IVenueSlot } from '@modules/venues/venueSlot/venueSlot.model';
 import { getFinanceSettings } from '@modules/finance/finance/finance.model';
+import { venueGstPct } from '@modules/finance/finance/gstRegistration';
 import { resolveEffectiveRates } from '@modules/finance/finance/settlement.service';
 import { resolvePricingInclusion } from '@modules/finance/finance/pricingInclusion';
 import { getAppTimeZone } from '@utils/app-time';
@@ -89,14 +90,16 @@ export async function busyWindows(
  * switch when the host is known, else the venue's, else Finance's default.
  */
 export async function moneyRates(venueId: string, hostUserId?: string | null) {
-  const [rates, fs, inclusion] = await Promise.all([
+  const [rates, fs, inclusion, venue] = await Promise.all([
     resolveEffectiveRates({ venueId }),
     getFinanceSettings(),
     resolvePricingInclusion({ hostUserId, venueId }),
+    VenueModel.findById(venueId).select('gstin').lean(),
   ]);
   return {
     commissionPct: rates.venue_commission_percent,
-    gstPct: Number(fs.gst_pct) || 0,
+    // The venue's own GST on its price: none while it has no GSTIN.
+    gstPct: venueGstPct(fs.gst_pct, venue?.gstin),
     gstInclusive: inclusion.gst_inclusive,
     commissionInclusive: inclusion.commission_inclusive,
   };

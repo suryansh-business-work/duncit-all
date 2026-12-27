@@ -2200,6 +2200,11 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       // row, after the tax lines — it is not taxed — and only when above zero.
       roundOff: 'Round off',
       totalPayable: 'Total payable',
+      // The ticket price taken apart: every row is already inside it.
+      includedTitle: 'Your ticket price of {amount} includes',
+      includedPodPrice: 'Pod price',
+      includedPlatformFee: 'Platform fee ({pct}%)',
+      includedNote: 'These are already in your total. Nothing extra is added.',
       // What an account must have before it can pay. The server refuses the
       // payment without these, so the buyer is told BEFORE entering a card
       // rather than being turned away at the end. Keys are looked up by

@@ -33,9 +33,25 @@ describe('OrderSummary', () => {
     );
     expect(screen.getByText('Sunset Pod')).toBeOnTheScreen();
     expect(screen.getByText('₹130.00')).toBeOnTheScreen();
-    // Customer view shows GST only — the internal platform fee is not itemized.
-    expect(screen.getByText('GST (18%)')).toBeOnTheScreen();
-    expect(screen.queryByText('Platform fee (10%)')).not.toBeOnTheScreen();
+    expect(screen.getByTestId('order-summary-gst')).toHaveTextContent('GST (18%)₹20.00');
+  });
+
+  it('takes the ticket price apart: pod, platform fee and GST, all inside the total', () => {
+    const pod = { id: 'p1', pod_title: 'Pod', pod_images_and_videos: [] } as never;
+    const paid: CheckoutBreakup = { subtotal: 1000, fee: 50, gst: 180, total: 1180, currency: '₹', feePct: 5, gstPct: 18 };
+    const view = renderWithProviders(<OrderSummary pod={pod} breakup={paid} />);
+    expect(screen.getByText('Your ticket price of ₹1180.00 includes')).toBeOnTheScreen();
+    expect(screen.getByTestId('included-pod-price')).toHaveTextContent('Pod price₹950.00');
+    expect(screen.getByTestId('included-platform-fee')).toHaveTextContent('Platform fee (5%)₹50.00');
+    expect(screen.getByTestId('included-gst')).toHaveTextContent('GST (18%)₹180.00');
+    expect(screen.getByText('₹1180.00')).toBeOnTheScreen();
+
+    view.rerender(<OrderSummary pod={pod} breakup={{ ...paid, gst: 0, gstPct: 0, subtotal: 1180, fee: 59 }} />);
+    expect(screen.getByTestId('included-pod-price')).toHaveTextContent('Pod price₹1121.00');
+    expect(screen.queryByTestId('included-gst')).toBeNull();
+
+    view.rerender(<OrderSummary pod={pod} breakup={{ ...paid, fee: 0, feePct: 0 }} />);
+    expect(screen.queryByTestId('order-summary-included')).toBeNull();
   });
 
   it('shows the ticket date without a zone when the pod has no zone_name', () => {

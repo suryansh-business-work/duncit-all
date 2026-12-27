@@ -1,8 +1,8 @@
 import { getFinanceSettings } from '@modules/finance/finance/finance.model';
-import { RENTAL_INVOICE_SECTION, rentalInvoiceLines } from '@modules/venues/venueRental/rentalLines';
+import { addOnMoneyOf, RENTAL_INVOICE_SECTION, rentalInvoiceLines } from '@modules/venues/venueRental/rentalLines';
 import { normalizeSeats } from '@modules/pods/pod/pod.seats';
 import { idText } from '@modules/commerce/store/store.shared';
-import type { InvoiceData, InvoiceLineItem } from '@services/invoice/invoice.pdf';
+import type { InvoiceData, InvoiceLineItem, InvoiceTicketParts } from '@services/invoice/invoice.pdf';
 import {
   invoiceLinePhotos,
   lineOwnPhoto,
@@ -134,6 +134,24 @@ export function buildInvoiceItems(doc: IPayment, photos: InvoiceLinePhotos = NO_
 }
 
 /**
+ * A pod's ticket price, taken apart the way the checkout showed it: what was
+ * charged for the ticket, the GST inside it, and Duncit's platform fee on the
+ * rest, at the rate frozen on the payment. Products and rented items on the same
+ * bill carry their own commission, not this fee, so they are left out.
+ */
+export function invoiceTicketParts(doc: IPayment): InvoiceTicketParts | undefined {
+  const pct = Number(doc.platform_fee_pct) || 0;
+  if (doc.target_type !== 'POD' || pct <= 0) return undefined;
+  const total = round2(doc.total - chargedRoundOff(doc) - addOnMoneyOf(doc.metadata));
+  if (total <= 0) return undefined;
+  const gstPct = Number(doc.gst_pct) || 0;
+  const gst = round2((total * gstPct) / (100 + gstPct));
+  const net = round2(total - gst);
+  const platform_fee = round2((net * pct) / 100);
+  return { total, pod_price: round2(net - platform_fee), platform_fee_pct: pct, platform_fee, gst };
+}
+
+/**
  * Everything the invoice renderer needs, from one payment.
  *
  * `paymentMethod` is passed in because the caller knows which gateway actually
@@ -166,6 +184,7 @@ export async function invoiceDataForPayment(
     // bill it was paid in coins, and the invoice's total is ₹0.
     round_off: chargedRoundOff(doc),
     total: doc.total,
+    ticket_parts: invoiceTicketParts(doc),
     payment_id: doc.payment_id,
     payment_method: options.paymentMethod,
     // Both halves of the coin movement this order caused. Read off the payment

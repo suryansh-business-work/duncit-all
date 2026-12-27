@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, configure, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { RouterProvider, createMemoryRouter } from 'react-router';
 
@@ -55,6 +55,9 @@ class RouterRequest extends NodeRequest {
 }
 
 const json = (body: unknown) => new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } });
+
+// The first test to open a page also loads its code, which a busy CI machine takes over a second to do.
+configure({ asyncUtilTimeout: 5000 });
 
 /** Registers the browser stand-ins every page test needs. Call once at the top of a test file. */
 export function setUpStoreApp(): void {

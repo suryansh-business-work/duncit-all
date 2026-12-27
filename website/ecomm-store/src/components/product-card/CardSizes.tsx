@@ -27,6 +27,18 @@ const CHIP_SX = {
   '&.Mui-disabled': { color: T.subtle, borderColor: T.border, textDecoration: 'line-through' },
 } as const;
 
+/** The group is only a name here: its chips wrap in one run with the "+2", each with its whole border (MUI hides the inner ones). */
+const GROUP_SX = {
+  display: 'contents',
+  '& .MuiToggleButtonGroup-middleButton, & .MuiToggleButtonGroup-lastButton': {
+    ml: 0,
+    borderLeft: 1,
+    borderLeftColor: T.inputBorder,
+    '&.Mui-selected': { borderLeftColor: T.navBar },
+    '&.Mui-disabled': { borderLeftColor: T.border },
+  },
+} as const;
+
 /** The card's product as the picked size: that one's price and stock, and what its cart button adds. */
 export function sizedProduct(product: StoreProductCard, option: StoreCardOption | undefined): StoreProductCard {
   if (!option) return product;
@@ -63,7 +75,7 @@ export function CardSizes({ product, options, value, onPick }: Readonly<CardSize
         onChange={(_event, next: string | null) => {
           if (next) onPick(next);
         }}
-        sx={{ gap: '6px', flexWrap: 'wrap' }}
+        sx={GROUP_SX}
       >
         {options.slice(0, SHOWN).map((option) => (
           <ToggleButton key={option.variant_id} value={option.variant_id} disabled={!option.in_stock} sx={CHIP_SX}>

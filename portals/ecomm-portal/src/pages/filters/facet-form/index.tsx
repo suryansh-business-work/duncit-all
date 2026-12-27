@@ -1,2 +1,2 @@
 export { default } from './facet.form';
-export { BLANK_FACET_OPTION, makeFacetSchema, toFacetValues, type FacetValues } from './facet.types';
+export { BLANK_FACET_OPTION, makeFacetSchema, toFacetInput, toFacetValues, type FacetValues } from './facet.types';

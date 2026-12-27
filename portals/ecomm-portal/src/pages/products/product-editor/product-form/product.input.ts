@@ -8,8 +8,8 @@ const intOrZero = (value: string): number => toOptionalInt(value) ?? 0;
 /** A blank select sends null — "none picked". */
 const idOrNull = (value: string): string | null => value || null;
 
-const hasChoices = ([, chosen]: [string, string[]]) => chosen.length > 0;
-const toFacetValue = ([facet_id, values]: [string, string[]]) => ({ facet_id, values });
+/** A filter nobody touched, or emptied again, is not sent. */
+const toFacetValue = ([facet_id, values = []]: [string, string[] | undefined]) => (values.length > 0 ? [{ facet_id, values }] : []);
 const isFullSpec = (spec: { label: string; value: string }) => spec.label !== '' && spec.value !== '';
 /** An FAQ missing its question or its answer is dropped rather than shown half-written. */
 const isFullFaq = (faq: { question: string; answer: string }) => faq.question !== '' && faq.answer !== '';
@@ -183,7 +183,7 @@ export const toProductInput = (values: ProductValues) => ({
   height_cm: toNumber(values.height_cm),
   shelf_life_days: toOptionalInt(values.shelf_life_days),
   sort_rank: intOrZero(values.sort_rank),
-  facet_values: Object.entries(values.facet_values).filter(hasChoices).map(toFacetValue),
+  facet_values: Object.entries(values.facet_values).flatMap(toFacetValue),
   highlights: values.highlights.map((row) => row.text).filter(Boolean),
   specifications: values.specifications.filter(isFullSpec),
   search_keywords: splitLines(values.search_keywords),

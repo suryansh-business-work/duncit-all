@@ -78,8 +78,8 @@ export const makeProductSchema = (t: Translate) => {
     category_ids: r.ids(),
     /** Offered beside this product and in a cart holding it. */
     pairs_with: r.ids(),
-    /** Chosen option slugs per filter id. */
-    facet_values: z.record(z.string(), z.array(z.string())),
+    /** Chosen option slugs per filter id; a filter nobody touched has none. */
+    facet_values: z.record(z.string(), z.array(z.string()).optional()),
     highlights: z
       .array(z.object({ text: r.optionalText(200) }))
       .max(MAX_HIGHLIGHTS, t('ecommPortal.listing.highlightsMax', { vars: { max: MAX_HIGHLIGHTS } })),

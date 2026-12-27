@@ -57,6 +57,8 @@ export const ECOMM_STORE_BUNDLE: NestedCatalogue = {
       combos: 'Combos',
       breeds: 'Breeds',
       earnWith: 'Earn with Duncit',
+      byBreed: 'Shop by breed',
+      allBreeds: 'All breeds',
     },
     search: {
       label: 'Search the store',
@@ -606,6 +608,8 @@ export const ECOMM_STORE_BUNDLE: NestedCatalogue = {
       active: 'Filters in use',
       remove: 'Remove filter {name}',
       clearAll: 'Clear all',
+      find: 'Find in {name}',
+      noneFound: 'Nothing by that name',
       topSearches: 'Top searches',
       popular: 'Popular products',
       show: { one: 'Show {count} result', other: 'Show {count} results' },

@@ -7,32 +7,20 @@ import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded';
 
 import { CircleButton } from '../../../../components/CircleButton';
 import { useStoreT } from '../../../../i18n';
+import { paths } from '../../../../lib/paths';
 import { useSwipe } from '../../../../lib/useSwipe';
-import { FULL_BLEED_SX, GUTTER, PAGE_WIDTH } from '../../../../theme/layout';
+import { CONTENT_SX, FULL_BLEED_SX } from '../../../../theme/layout';
 import { STORE_TOKENS as T } from '../../../../theme/tokens';
 import type { SectionProps } from '../types';
-import { CarouselDots } from './CarouselDots';
+import { CarouselTabs } from './CarouselTabs';
 import { SlideView } from './SlideView';
 import { useCarousel } from './useCarousel';
 
 const CONTROL_SX = { width: 48, height: 48 } as const;
+/** A phone has a swipe and the tabs instead. */
+const ARROW_SX = { ...CONTROL_SX, display: { xs: 'none', md: 'inline-flex' } } as const;
 
-/** Every control in one white pill: under the words from a tablet up, along the bottom on a phone. */
-const CONTROLS_SX = {
-  position: 'absolute',
-  left: { xs: GUTTER.xs, md: `max(${GUTTER.md}, calc(${PAGE_WIDTH} / 2 - ${T.contentMax / 2}px + ${GUTTER.md}))` },
-  right: { xs: GUTTER.xs, sm: 'auto' },
-  bottom: { xs: '16px', md: '28px' },
-  alignItems: 'center',
-  gap: '4px',
-  p: '6px',
-  pl: '22px',
-  borderRadius: `${T.radius.pill}px`,
-  bgcolor: T.surface,
-  color: T.ink,
-} as const;
-
-/** The full-width hero carousel: labelled slides, one at a time, with bars, pause and previous / next. */
+/** The full-width hero carousel: labelled slides, one at a time, with a named tab each, pause and previous / next under them. */
 export function HeroSlider({ section }: Readonly<SectionProps>) {
   const { t } = useStoreT();
   const slides = section.items;
@@ -41,46 +29,48 @@ export function HeroSlider({ section }: Readonly<SectionProps>) {
   const regionId = useId();
   if (slides.length === 0) return null;
   const total = slides.length;
+  const productAt = new Map(section.products.map((product) => [paths.product(product.slug), product]));
   return (
     <Box
       component="section"
       aria-roledescription={t('ecommStore.hero.carousel')}
       aria-label={section.title || t('ecommStore.hero.label')}
-      sx={{ ...FULL_BLEED_SX, position: 'relative', overflow: 'hidden', background: T.heroGradient }}
+      sx={FULL_BLEED_SX}
       {...carousel.bind}
     >
-      <Box
-        id={regionId}
-        aria-live={carousel.playing ? 'off' : 'polite'}
-        {...swipe}
-        sx={{ display: 'flex', transform: `translateX(-${carousel.index * 100}%)`, transition: 'transform 700ms cubic-bezier(.7,0,.2,1)', touchAction: 'pan-y pinch-zoom' }}
-      >
-        {slides.map((item, index) => (
-          <Box
-            key={item.id}
-            role="group"
-            aria-roledescription={t('ecommStore.hero.slide')}
-            aria-label={t('ecommStore.hero.slideOf', { vars: { n: index + 1, total } })}
-            inert={index !== carousel.index}
-            sx={{ flex: '0 0 100%', minWidth: 0 }}
-          >
-            <SlideView item={item} eager={index === 0} />
-          </Box>
-        ))}
+      <Box sx={{ overflow: 'hidden', background: T.heroGradient }}>
+        <Box
+          id={regionId}
+          aria-live={carousel.playing ? 'off' : 'polite'}
+          {...swipe}
+          sx={{ display: 'flex', transform: `translateX(-${carousel.index * 100}%)`, transition: 'transform 700ms cubic-bezier(.7,0,.2,1)', touchAction: 'pan-y pinch-zoom' }}
+        >
+          {slides.map((item, index) => (
+            <Box
+              key={item.id}
+              role="group"
+              aria-roledescription={t('ecommStore.hero.slide')}
+              aria-label={t('ecommStore.hero.slideOf', { vars: { n: index + 1, total } })}
+              inert={index !== carousel.index}
+              sx={{ flex: '0 0 100%', minWidth: 0 }}
+            >
+              <SlideView item={item} product={productAt.get(item.link)} eager={index === 0} />
+            </Box>
+          ))}
+        </Box>
       </Box>
       {total > 1 ? (
-        <Stack direction="row" sx={CONTROLS_SX}>
-          <CarouselDots slides={slides} index={carousel.index} goTo={carousel.goTo} />
-          <Box sx={{ flexGrow: 1, width: '6px' }} />
+        <Stack direction="row" sx={{ ...CONTENT_SX, alignItems: 'center', gap: { xs: '10px', md: '8px' }, pt: '16px' }}>
+          <CarouselTabs slides={slides} index={carousel.index} playing={carousel.playing} goTo={carousel.goTo} />
           {carousel.canAutoplay ? (
             <CircleButton aria-label={carousel.paused ? t('ecommStore.hero.play') : t('ecommStore.hero.pause')} onClick={carousel.togglePaused} sx={CONTROL_SX}>
               {carousel.paused ? <PlayArrowRoundedIcon /> : <PauseRoundedIcon />}
             </CircleButton>
           ) : null}
-          <CircleButton aria-label={t('ecommStore.hero.previous')} aria-controls={regionId} onClick={carousel.prev} sx={CONTROL_SX}>
+          <CircleButton aria-label={t('ecommStore.hero.previous')} aria-controls={regionId} onClick={carousel.prev} sx={ARROW_SX}>
             <ChevronLeftRoundedIcon />
           </CircleButton>
-          <CircleButton aria-label={t('ecommStore.hero.next')} aria-controls={regionId} onClick={carousel.next} sx={CONTROL_SX}>
+          <CircleButton aria-label={t('ecommStore.hero.next')} aria-controls={regionId} onClick={carousel.next} sx={ARROW_SX}>
             <ChevronRightRoundedIcon />
           </CircleButton>
         </Stack>

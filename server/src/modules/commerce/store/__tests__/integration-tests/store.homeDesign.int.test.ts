@@ -55,8 +55,9 @@ describe('migrateHomeDesign', () => {
     expect(await kinds({ page: 'ABOUT', is_active: true })).toEqual(['VIDEO', 'RANGE_SHOWCASE', 'EARN_PROMO', 'FAQS']);
 
     const [hero, , picks] = await bands();
-    expect(hero.items.map((i) => i.link)).toEqual(['/p/duncit-winter-knit-dog-sweater', '/p/dog-food', '/breeds']);
-    expect(hero.items[1].image_url).toMatch(/^https?:\/\/.+\/store-art\/hero-food\.webp$/);
+    expect(hero.items.map((i) => i.link)).toEqual(['/p/duncit-dog-harness', '/p/dog-food', '/breeds']);
+    expect(hero.items.map((i) => i.eyebrow)).toEqual(['Walks', 'Meals', 'Breeds']);
+    expect(hero.items[1].image_url).toMatch(/^https?:\/\/.+\/store-art\/hero-meal\.webp$/);
     // A cut-out suits both looks, so the dark one is the same file.
     expect(hero.items[1].dark_image_url).toBe(hero.items[1].image_url);
     expect(picks.product_ids).toHaveLength(4);

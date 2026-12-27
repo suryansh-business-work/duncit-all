@@ -314,6 +314,7 @@ async function resolveSection(section: Doc) {
     }
     case 'PRODUCT_FEATURE':
       return { ...base, products: await storeCatalogService.productsByIds((section.product_ids ?? []).slice(0, 1).map(String)) };
+    case 'HERO_SLIDER':
     case 'PROMO_BANNERS':
       return { ...base, products: await linkedProducts(base.items) };
     case 'PET_TYPES': {

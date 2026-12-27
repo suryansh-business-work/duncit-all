@@ -7,9 +7,9 @@ export type ArtUrl = (file: string) => string;
 export type SectionDraft = Partial<Omit<IStoreHomeSection, 'items'>> & { items?: Partial<IStoreSectionItem>[] };
 
 const PUPPY_FOOD = 'dog-food';
-const SWEATER = 'duncit-winter-knit-dog-sweater';
+const HARNESS = 'duncit-dog-harness';
 /** The four products the page opens its shelf with, by their page slug. */
-const PICKS = [PUPPY_FOOD, 'duncit-stainless-steel-pet-bowl', 'duncit-chicken-jerky-dog-treats', 'duncit-dog-harness'];
+const PICKS = [PUPPY_FOOD, 'duncit-stainless-steel-pet-bowl', 'duncit-chicken-jerky-dog-treats', HARNESS];
 
 const productLink = (slug: string) => `/p/${slug}`;
 
@@ -21,25 +21,22 @@ interface Shelf {
   products: Map<string, IStoreHomeSection['product_ids'][number]>;
 }
 
-const slideOf = (art: ArtUrl, name: string, words: Partial<IStoreSectionItem>): Partial<IStoreSectionItem> => ({
-  ...words,
-  ...cutOut(art(`hero-${name}.webp`)),
-});
+/** The hero: each slide names itself on its tab, opens with a question a pet parent has, and has one place to answer it. */
+export const HERO_SLIDES = {
+  walk: { eyebrow: 'Walks', title: 'Pulls on every walk?', subtitle: 'A harness spreads the tug across the chest, not the neck.', cta_label: 'See the harness', link: productLink(HARNESS), art: 'hero-harness.webp' },
+  meal: { eyebrow: 'Meals', title: 'Puppy won’t finish the bowl?', subtitle: 'Real chicken first, then egg and milk. Start with a small pack.', cta_label: 'Try the small pack', link: productLink(PUPPY_FOOD), art: 'hero-meal.webp' },
+  home: { eyebrow: 'Breeds', title: 'Who’s at home with you?', subtitle: 'Tap your breed and see how many others have one.', cta_label: 'Find your breed', link: '/breeds', art: 'hero-home.webp' },
+} as const;
 
-/** The hero: each slide opens with a question a pet parent has, and one place to answer it. */
+export const slideOf = (art: ArtUrl, { art: file, ...words }: (typeof HERO_SLIDES)[keyof typeof HERO_SLIDES]) => ({ ...words, ...cutOut(art(file)) });
+
 const heroOf = (art: ArtUrl, { products }: Shelf): SectionDraft => ({
   kind: 'HERO_SLIDER',
   title: 'Featured',
   items: [
-    ...(products.has(SWEATER)
-      ? [{ title: 'Shivers on winter walks?', subtitle: 'A knit sweater that keeps the chill off and stays put on the run.', cta_label: 'See the sweater', link: productLink(SWEATER), ...cutOut(art('product-sweater.webp')) }]
-      : []),
-    slideOf(art, 'food', {
-      title: 'Puppy won’t finish the bowl?',
-      subtitle: 'Real chicken first, then egg and milk. Start with a small pack.',
-      ...(products.has(PUPPY_FOOD) ? { cta_label: 'Try the small pack', link: productLink(PUPPY_FOOD) } : { cta_label: 'Shop food', link: '/shop' }),
-    }),
-    slideOf(art, 'cats', { title: 'Who’s at home with you?', subtitle: 'Tap your breed and see how many others have one.', cta_label: 'Find your breed', link: '/breeds' }),
+    ...(products.has(HARNESS) ? [slideOf(art, HERO_SLIDES.walk)] : []),
+    { ...slideOf(art, HERO_SLIDES.meal), ...(products.has(PUPPY_FOOD) ? {} : { cta_label: 'Shop food', link: '/shop' }) },
+    slideOf(art, HERO_SLIDES.home),
   ],
 });
 
@@ -96,7 +93,7 @@ const picksOf = ({ products }: Shelf): SectionDraft[] => {
  * band with nothing in it (no combo, no review yet) does not show.
  */
 export async function designSections(art: ArtUrl, settings: Pick<IStoreSettings, 'free_shipping_above' | 'returns_enabled'>): Promise<SectionDraft[]> {
-  const products = await StoreProductModel.find({ 'store.slug': { $in: [...PICKS, SWEATER] } }).select('store.slug').lean();
+  const products = await StoreProductModel.find({ 'store.slug': { $in: PICKS } }).select('store.slug').lean();
   const shelf: Shelf = { products: new Map(products.map((p) => [p.store.slug, p._id])) };
   return [
     heroOf(art, shelf),

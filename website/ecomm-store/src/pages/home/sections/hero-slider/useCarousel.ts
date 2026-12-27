@@ -3,7 +3,8 @@ import { useEffect, useState, type FocusEvent } from 'react';
 import { useColorMode } from '../../../../app/providers/ColorModeProvider';
 import { useCarouselIndex } from '../../../../lib/useCarouselIndex';
 
-const INTERVAL_MS = 6000;
+/** How long a slide stays before the next one. */
+export const SLIDE_MS = 6000;
 
 /**
  * Carousel state: which slide shows, and whether it advances on its own.
@@ -26,9 +27,10 @@ export function useCarousel(count: number) {
 
   useEffect(() => {
     if (!playing) return undefined;
-    const timer = globalThis.setInterval(next, INTERVAL_MS);
-    return () => globalThis.clearInterval(timer);
-  }, [playing, next]);
+    // Counted afresh for every slide, so one the shopper picked stays its full time.
+    const timer = globalThis.setTimeout(next, SLIDE_MS);
+    return () => globalThis.clearTimeout(timer);
+  }, [playing, next, index]);
 
   const togglePaused = () => {
     if (paused) {

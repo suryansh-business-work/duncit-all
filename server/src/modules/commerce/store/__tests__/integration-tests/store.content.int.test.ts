@@ -2,6 +2,7 @@ import { migrateStoreContent } from '../../store.content.migration';
 import { seedFacets } from '../../store.homeDesign.facets';
 import { storeCatalogService } from '../../store.catalog.service';
 import { StoreBreedModel } from '../../storeBreed.model';
+import { StoreHomeSectionModel } from '../../storeMerch.model';
 import { StoreComboModel } from '../../storeCombo.model';
 import { StoreProductModel } from '../../storeProduct.model';
 import { StoreSettingsModel, getStoreSettings } from '../../storeSettings.model';
@@ -24,7 +25,7 @@ describe('migrateStoreContent', () => {
     await StoreBreedModel.create({ name: 'Pug', slug: 'pug', pet: 'DOG', image_url: 'https://img.duncit.com/mine.jpg', votes: 7, sort_order: 0 });
     await product('duncit-waterproof-dog-raincoat', 649);
     await product('duncit-dog-wipes', 179);
-    expect(await migrateStoreContent()).toEqual({ batch_added: 1 });
+    expect(await migrateStoreContent()).toEqual({ batch_added: 2 });
     expect(await StoreBreedModel.countDocuments()).toBe(67);
     expect(await StoreBreedModel.findOne({ slug: 'pug' }).lean()).toMatchObject({ votes: 7, image_url: 'https://img.duncit.com/mine.jpg' });
     const rajapalayam = await StoreBreedModel.findOne({ slug: 'rajapalayam' }).lean();
@@ -41,7 +42,43 @@ describe('migrateStoreContent', () => {
     const broken = jest.spyOn(StoreBreedModel, 'bulkWrite').mockRejectedValueOnce(new Error('database went away'));
     await expect(migrateStoreContent()).rejects.toThrow('database went away');
     broken.mockRestore();
-    expect(await migrateStoreContent()).toEqual({ batch_added: 1 });
+    expect(await migrateStoreContent()).toEqual({ batch_added: 2 });
+  });
+});
+
+describe('the hero’s redrawn slides', () => {
+  const ART = 'https://staging.ecomm.duncit.com/store-art';
+  const FIRST = [
+    { eyebrow: '', title: 'Shivers on winter walks?', subtitle: 'Knit.', cta_label: 'See the sweater', link: '/p/duncit-winter-knit-dog-sweater', image_url: `${ART}/product-sweater.webp`, dark_image_url: `${ART}/product-sweater.webp` },
+    { eyebrow: '', title: 'Puppy won’t finish the bowl?', cta_label: 'Shop food', link: '/shop', image_url: `${ART}/hero-food.webp` },
+    { eyebrow: 'My name', title: 'Who’s at home with you?', link: '/breeds', image_url: `${ART}/hero-cats.webp` },
+    { eyebrow: 'New here', title: 'Mine', link: '/deals', image_url: `${ART}/hero-cats.webp` },
+  ];
+  const slides = async () => {
+    const hero = await StoreHomeSectionModel.findOne({ kind: 'HERO_SLIDER' }).lean();
+    return hero?.items.map((i) => [i.eyebrow, i.title, i.link, i.image_url.split('/').pop()]);
+  };
+
+  it('replaces the store’s own pictures and leaves an operator’s slide alone', async () => {
+    await StoreSettingsModel.updateOne({ singleton_key: 'store' }, { $set: { content_batch: 1 } }, { upsert: true });
+    await product('duncit-dog-harness', 899);
+    await StoreHomeSectionModel.create({ page: 'HOME', kind: 'HERO_SLIDER', items: FIRST });
+    expect(await migrateStoreContent()).toEqual({ batch_added: 2 });
+    expect(await slides()).toEqual([
+      ['Walks', 'Pulls on every walk?', '/p/duncit-dog-harness', 'hero-harness.webp'],
+      ['Meals', 'Puppy won’t finish the bowl?', '/shop', 'hero-meal.webp'],
+      ['My name', 'Who’s at home with you?', '/breeds', 'hero-home.webp'],
+      ['New here', 'Mine', '/deals', 'hero-cats.webp'],
+    ]);
+    // The first batch had run already.
+    expect(await StoreBreedModel.countDocuments()).toBe(0);
+  });
+
+  it('keeps the first slide while the harness is not on sale', async () => {
+    await StoreSettingsModel.updateOne({ singleton_key: 'store' }, { $set: { content_batch: 1 } }, { upsert: true });
+    await StoreHomeSectionModel.create({ page: 'HOME', kind: 'HERO_SLIDER', items: FIRST.slice(0, 1) });
+    await migrateStoreContent();
+    expect(await slides()).toEqual([['', 'Shivers on winter walks?', '/p/duncit-winter-knit-dog-sweater', 'product-sweater.webp']]);
   });
 });
 

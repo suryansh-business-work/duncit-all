@@ -667,7 +667,7 @@ export const storeTypeDefs = /* GraphQL */ `
 
   type StoreSectionItem {
     id: ID!
-    "The small line above a title, or the badge on a tile."
+    "The small line above a title, the badge on a tile, or a HERO_SLIDER slide's name on its tab."
     eyebrow: String!
     title: String!
     subtitle: String!
@@ -690,7 +690,7 @@ export const storeTypeDefs = /* GraphQL */ `
     subtitle: String!
     items: [StoreSectionItem!]!
     collection: StoreRef
-    "The products it shows; for PROMO_BANNERS, those its items link to."
+    "The products it shows; for HERO_SLIDER and PROMO_BANNERS, those its items link to."
     products: [StoreProductCard!]!
     categories: [StoreCategory!]!
     pet_types: [StorePetType!]!

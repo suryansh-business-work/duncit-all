@@ -16669,7 +16669,7 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "ecommPortal.homePage.hintFaqs": "Rows that open to show the answer.",
   "ecommPortal.homePage.hintFlashSale": "A countdown over the products whose sale price is running now, storewide or for one collection. Set the sale price and its end on each product.",
   "ecommPortal.homePage.hintFreeDelivery": "A strip telling shoppers when delivery is free, with an optional button.",
-  "ecommPortal.homePage.hintHeroSlider": "Full-width banner slides at the top, each with its own link.",
+  "ecommPortal.homePage.hintHeroSlider": "Full-width banner slides at the top, each with its own link. The badge is the slide's name on its tab, and a slide that opens a product shows its price.",
   "ecommPortal.homePage.hintNewsletter": "An email sign-up box.",
   "ecommPortal.homePage.hintPageIntro": "A heading block — title, subtitle, an optional small line and button.",
   "ecommPortal.homePage.hintPetPods": "The next three pet pods, each with a Book button. While none is coming up, the latest past ones show, marked as ended.",

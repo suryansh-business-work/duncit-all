@@ -256,10 +256,12 @@ describe('storeStorefrontService.home', () => {
     await StoreHomeSectionModel.create([
       { page: 'HOME', kind: 'PROMO_BANNERS', sort_order: 0, items: [{ link: '/p/Raincoat' }, { link: '/p/old-bed' }, { link: '/deals' }, {}] },
       { page: 'HOME', kind: 'PROMO_BANNERS', sort_order: 1, items: [{ link: 'https://duncit.com/p/raincoat' }] },
+      { page: 'HOME', kind: 'HERO_SLIDER', sort_order: 2, items: [{ link: '/p/raincoat' }, { link: '/breeds' }] },
     ]);
-    const [linked, elsewhere] = await storeStorefrontService.home();
+    const [linked, elsewhere, hero] = await storeStorefrontService.home();
     expect(linked.products.map((p: { title: string; price: number }) => [p.title, p.price])).toEqual([['Raincoat', 649]]);
     expect(elsewhere.products).toEqual([]);
+    expect(hero.products.map((p: { slug: string }) => p.slug)).toEqual(['raincoat']);
   });
 
   it('resolves every live block in order and drops the ones outside their window', async () => {

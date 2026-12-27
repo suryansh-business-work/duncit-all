@@ -78835,7 +78835,7 @@ export type StoreHomeSection = {
   pet_types: Array<StorePetType>;
   /** BLOG: the latest posts. */
   posts: Array<StoreBlogPost>;
-  /** The products it shows; for PROMO_BANNERS, those its items link to. */
+  /** The products it shows; for HERO_SLIDER and PROMO_BANNERS, those its items link to. */
   products: Array<StoreProductCard>;
   /** REVIEWS: what shoppers wrote. */
   reviews: Array<StoreHomeReview>;
@@ -80216,7 +80216,7 @@ export type StoreSectionItem = {
   dark_image_url: Scalars['String']['output'];
   /** The phone picture for the dark look; blank uses dark_image_url. */
   dark_mobile_image_url: Scalars['String']['output'];
-  /** The small line above a title, or the badge on a tile. */
+  /** The small line above a title, the badge on a tile, or a HERO_SLIDER slide's name on its tab. */
   eyebrow: Scalars['String']['output'];
   id: Scalars['ID']['output'];
   image_url: Scalars['String']['output'];

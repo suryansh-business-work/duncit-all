@@ -962,7 +962,7 @@ export const ECOMM_PORTAL_BUNDLE: NestedCatalogue = {
       kindBrands: 'Brands',
       kindUspStrip: 'Why shop with us',
       kindNewsletter: 'Newsletter sign-up',
-      hintHeroSlider: 'Full-width banner slides at the top, each with its own link.',
+      hintHeroSlider: 'Full-width banner slides at the top, each with its own link. The badge is the slide\'s name on its tab, and a slide that opens a product shows its price.',
       hintPetTypes: 'A row of the store’s pet types.',
       hintCategoryGrid: 'Category tiles — the ones you pick, or the top level.',
       hintCategoryIcons: 'A row of round category icons — the ones you pick, or the top level.',

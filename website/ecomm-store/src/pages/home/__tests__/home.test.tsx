@@ -66,6 +66,43 @@ describe('HERO_SLIDER', () => {
     expect(second.hasAttribute('inert')).toBe(false);
   });
 
+  it('names every slide on its tab, and fills the line of the one showing while it moves on by itself', async () => {
+    const { user } = await openHome([section('HERO_SLIDER', { items: [slides[0], sectionItem('two', { title: 'Second title' }), sectionItem('bare', { title: '' })] })]);
+    const tab = async (name: string) => (await screen.findByRole('button', { name })) as HTMLElement;
+    expect((await tab('New here. Show slide 1')).textContent).toBe('New here');
+    expect((await tab('Second title. Show slide 2')).textContent).toBe('Second title');
+    const filling = () => getComputedStyle(screen.getByTestId('hero-progress')).animation;
+    expect(filling()).toContain('6000ms');
+    await user.click(screen.getByRole('button', { name: /pause/i }));
+    expect(filling()).toBe('');
+    await user.click(await tab('Show slide 3'));
+    expect(within(await tab('Show slide 3')).getByTestId('hero-progress')).toBeTruthy();
+  });
+
+  it('says what a slide’s product costs, and its picture opens it too', async () => {
+    const products = [card('harness', { price: 799, mrp: 999, has_variants: true }), card('bowl', { price: 249, mrp: 0 })];
+    await openHome([section('HERO_SLIDER', { products, items: [sectionItem('a', { title: 'Pulls?', link: '/p/harness', cta_label: 'See it' }), sectionItem('b', { title: 'Hungry?', link: '/p/bowl' }), sectionItem('c', { title: 'Breeds', link: '/breeds' })] })]);
+    const first = await screen.findByRole('group', { name: '1 of 3' });
+    expect(within(first).getByText('From ₹799')).toBeTruthy();
+    expect(within(first).getByText(/₹999/)).toBeTruthy();
+    expect(within(first).getAllByRole('link')).toHaveLength(1);
+    expect(first.querySelector('img')?.closest('a')?.getAttribute('href')).toBe('/p/harness');
+    const second = screen.getByRole('group', { name: '2 of 3', hidden: true });
+    expect(within(second).getByText('₹249')).toBeTruthy();
+    expect(screen.getByRole('group', { name: '3 of 3', hidden: true }).textContent).toBe('Breeds');
+  });
+
+  it('does not open a slide the mouse only swiped', async () => {
+    await openHome([section('HERO_SLIDER', { items: [sectionItem('a', { title: 'One', link: '/breeds' }), sectionItem('b', { title: 'Two', link: '/deals' })] })]);
+    const first = await screen.findByRole('group', { name: '1 of 2' });
+    const link = first.querySelector('img')?.closest('a') as HTMLElement;
+    fireEvent.pointerDown(link, { clientX: 200, clientY: 0 });
+    fireEvent.pointerUp(link, { clientX: 80, clientY: 0 });
+    expect(fireEvent.click(link)).toBe(false);
+    expect(first.hasAttribute('inert')).toBe(true);
+    expect(globalThis.location.pathname).not.toBe('/breeds');
+  });
+
   it('can be stopped and started again', async () => {
     const { user } = await openHome([section('HERO_SLIDER', { title: 'Featured', items: slides })]);
     await user.click(await screen.findByRole('button', { name: /pause/i }));

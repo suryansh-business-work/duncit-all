@@ -6,12 +6,13 @@ import type { ComplaintAnswerValues } from '@duncit/forms/schemas';
 import { useTranslation } from '@duncit/shell';
 import { dateColumn, EM_DASH, type DuncitColumn } from '@duncit/table';
 import { PageHeader, StatusChip } from '@duncit/ui';
+import { isGrievanceOverdue } from '@duncit/utils';
 import CodeWithDate from '../../components/CodeWithDate';
 import StoreTable from '../../components/StoreTable';
 import { useTableRefresh } from '../../components/useTableActions';
 import { codeLabel, codeOptions } from '../../lib/status';
 import ComplaintAnswerForm from './complaint-answer';
-import { COMPLAINT_CATEGORY_KEYS, COMPLAINT_STATUS_COLORS, COMPLAINT_STATUS_KEYS, isOverdue } from './complaints';
+import { COMPLAINT_CATEGORY_KEYS, COMPLAINT_STATUS_COLORS, COMPLAINT_STATUS_KEYS } from './complaints';
 import { ANSWER_COMPLAINT, STORE_COMPLAINT_STATS, STORE_COMPLAINTS_TABLE, type StoreComplaint, type StoreComplaintStats } from './queries';
 
 const renderNumber = (row: StoreComplaint) => <CodeWithDate code={row.grievance_no} at={row.created_at} />;
@@ -37,7 +38,7 @@ export default function ComplaintsPage() {
     );
     // Late is said in words as well as colour.
     const renderDue = (row: StoreComplaint) => {
-      const late = isOverdue(row);
+      const late = isGrievanceOverdue(row);
       const day = formatDate(new Date(row.redress_due_at));
       return (
         <Typography variant="body2" component="span" sx={{ color: late ? 'error.main' : 'inherit' }}>

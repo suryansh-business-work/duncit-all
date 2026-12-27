@@ -16,6 +16,7 @@ import {
   type GrievanceTicket,
 } from '../../graphql/grievance';
 import { useTranslation } from '@duncit/shell';
+import { isGrievanceOverdue } from '@duncit/utils';
 
 interface Props {
   fetchRows: TableFetch<GrievanceTicket>;
@@ -78,6 +79,17 @@ export default function GrievanceTicketsTable({
       </Tooltip>
     );
 
+    // Late is said in words as well as colour.
+    const renderDue = (g: GrievanceTicket) => {
+      const late = isGrievanceOverdue(g);
+      const when = formatDateTime(new Date(g.redress_due_at));
+      return (
+        <Typography variant="body2" component="span" sx={{ color: late ? 'error.main' : 'inherit' }}>
+          {late ? t('legal.grievance.overdueSince', { vars: { when } }) : when}
+        </Typography>
+      );
+    };
+
     // Sort and filter keys are allowlisted on the server (GRIEVANCE_TABLE_CONFIG).
     return [
       entityIdColumn<GrievanceTicket>({ field: 'grievance_no', headerName: t('legal.grievance.colId') }),
@@ -94,8 +106,6 @@ export default function GrievanceTicketsTable({
         headerName: t('legal.grievance.colSupportTicket'),
         minWidth: 160,
         type: 'text',
-        // Blank is the whole reason this column is in the queue: it names the
-        // grievances that skipped support, which is what gets rejected.
         valueGetter: (g) => g.support_ticket_ref || t('legal.grievance.noSupportTicket'),
       },
       { field: 'name', headerName: t('shell.common.name'), minWidth: 160, type: 'text' },
@@ -120,6 +130,15 @@ export default function GrievanceTicketsTable({
         options: Object.entries(SOURCE_KEY).map(([value, key]) => ({ value, label: t(key) })),
         valueGetter: (g) => t(SOURCE_KEY[g.source]),
       },
+      {
+        field: 'redress_due_at',
+        headerName: t('legal.grievance.decideBy'),
+        type: 'text',
+        minWidth: 200,
+        sortable: false,
+        filterable: false,
+        cellRenderer: renderDue,
+      },
       dateColumn<GrievanceTicket>({
         field: 'created_at',
         headerName: t('legal.grievance.colReceived'),
@@ -129,7 +148,7 @@ export default function GrievanceTicketsTable({
       }),
       { field: 'actions', headerName: t('shell.common.actions'), type: 'actions', width: 90, cellRenderer: renderActions },
     ];
-  }, [formatDateTime, onOpen]);
+  }, [formatDateTime, onOpen, t]);
 
   return (
     <DuncitTable<GrievanceTicket>

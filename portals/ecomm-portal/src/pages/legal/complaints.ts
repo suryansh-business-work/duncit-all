@@ -1,5 +1,5 @@
 import type { StatusColorMap } from '@duncit/ui';
-import type { ComplaintStatus, StoreComplaint } from './queries';
+import type { ComplaintStatus } from './queries';
 
 export const COMPLAINT_STATUS_KEYS: Record<ComplaintStatus, string> = {
   RECEIVED: 'ecommPortal.complaints.status.received',
@@ -24,7 +24,3 @@ export const COMPLAINT_CATEGORY_KEYS: Record<string, string> = {
   PRIVACY: 'ecommPortal.complaints.category.privacy',
   OTHER: 'ecommPortal.complaints.category.other',
 };
-
-/** Open and past the legal time limit. */
-export const isOverdue = (complaint: Pick<StoreComplaint, 'status' | 'redress_due_at'>, now = Date.now()): boolean =>
-  (complaint.status === 'RECEIVED' || complaint.status === 'IN_REVIEW') && Date.parse(complaint.redress_due_at) < now;

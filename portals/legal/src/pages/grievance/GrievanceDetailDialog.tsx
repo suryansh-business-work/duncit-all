@@ -1,31 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useMutation } from '@apollo/client/react';
-import {
-  Alert,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  Divider,
-  MenuItem,
-  Stack,
-  TextField,
-  Typography,
-} from '@mui/material';
+import { Alert, Dialog, DialogActions, DialogContent, DialogTitle, Divider, Stack, Typography } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
-import { parseApiError } from '@duncit/utils';
-import type { GrievanceStatus } from '@duncit/utils';
-import {
-  GRIEVANCE_STATUS_OPTIONS,
-  UPDATE_GRIEVANCE_STATUS,
-  type GrievanceTicket,
-} from '../../graphql/grievance';
-import GrievanceFactRow from './GrievanceFactRow';
+import type { ComplaintAnswerValues } from '@duncit/forms/schemas';
 import { useTranslation } from '@duncit/shell';
+import { parseApiError } from '@duncit/utils';
+import { UPDATE_GRIEVANCE_STATUS, type GrievanceTicket } from '../../graphql/grievance';
+import { GrievanceAnswerForm, GRIEVANCE_ANSWER_FORM_ID } from './grievance-answer';
+import GrievanceFacts from './GrievanceFacts';
+import GrievanceHistory from './GrievanceHistory';
 
 interface Props {
-  ticket: GrievanceTicket | null;
+  ticket: GrievanceTicket;
   formatDateTime: (value: Date) => string;
   onClose: () => void;
   onSaved: () => void;
@@ -34,52 +21,30 @@ interface Props {
 /**
  * One grievance, and the only two things staff can change about it.
  *
- * What the complainant wrote is shown but never editable — a grievance record
- * that staff can rewrite is not a record. The status and the resolution note
- * are the response, and they live together because moving a grievance to
- * Resolved without saying why is how a queue becomes untrustworthy.
+ * What the complainant wrote is shown but never editable: a grievance record
+ * that staff can rewrite is not a record.
  */
-export default function GrievanceDetailDialog({
-  ticket,
-  formatDateTime,
-  onClose,
-  onSaved,
-}: Readonly<Props>) {
+export default function GrievanceDetailDialog({ ticket, formatDateTime, onClose, onSaved }: Readonly<Props>) {
   const { t } = useTranslation();
-  const [status, setStatus] = useState<GrievanceStatus>('RECEIVED');
-  const [resolution, setResolution] = useState('');
   const [error, setError] = useState('');
-  const [save, { loading }] = useMutation<any>(UPDATE_GRIEVANCE_STATUS);
+  const [save, { loading }] = useMutation(UPDATE_GRIEVANCE_STATUS, { refetchQueries: ['GrievanceStats'] });
 
-  // Re-seed on every open: one dialog instance serves every row.
-  useEffect(() => {
-    if (!ticket) return;
-    setStatus(ticket.status);
-    setResolution(ticket.resolution);
+  const apply = async (input: ComplaintAnswerValues) => {
     setError('');
-  }, [ticket]);
-
-  const apply = async () => {
     try {
-      await save({ variables: { id: ticket?.id, input: { status, resolution } } });
+      await save({ variables: { id: ticket.id, input } });
       onSaved();
-      onClose();
     } catch (e) {
       setError(parseApiError(e));
     }
   };
 
-  const received = ticket?.created_at ? formatDateTime(new Date(ticket.created_at)) : '—';
-  const closed = ticket?.resolved_at ? formatDateTime(new Date(ticket.resolved_at)) : '';
-
   return (
-    <Dialog open={!!ticket} onClose={onClose} fullWidth maxWidth="sm" data-testid="grievance-dialog">
+    <Dialog open onClose={onClose} fullWidth maxWidth="sm" data-testid="grievance-dialog">
       <DialogTitle sx={{ pr: 6 }} data-testid="grievance-dialog-title">
-        Grievance
-        <Typography variant="caption" component="div" data-testid="grievance-dialog-no" sx={{
-          color: "text.secondary"
-        }}>
-          {ticket?.grievance_no}
+        {t('legal.grievance.dialogTitle')}
+        <Typography variant="caption" component="div" data-testid="grievance-dialog-no" sx={{ color: 'text.secondary' }}>
+          {ticket.grievance_no}
         </Typography>
         <DuncitIconButton
           onClick={onClose}
@@ -94,85 +59,42 @@ export default function GrievanceDetailDialog({
       <DialogContent dividers>
         <Stack spacing={2}>
           {error && <Alert severity="error">{error}</Alert>}
-
-          <Stack spacing={1}>
-            <GrievanceFactRow label={t('shell.common.name')} value={ticket?.name ?? ''} />
-            <GrievanceFactRow label={t('shell.common.email')} value={ticket?.email ?? ''} />
-            <GrievanceFactRow label={t('shell.common.phone')} value={ticket?.phone ?? ''} />
-            <GrievanceFactRow label={t('legal.grievance.address')} value={ticket?.address ?? ''} />
-            {/* The escalation this grievance stands on. A blank one is the
-                ground for rejecting it, so it says so in words rather than
-                showing the em-dash every other empty fact shows. */}
-            <GrievanceFactRow
-              label={t('legal.grievance.colSupportTicket')}
-              value={ticket?.support_ticket_ref || t('legal.grievance.noSupportTicket')}
-            />
-            <GrievanceFactRow label={t('legal.grievance.colReceived')} value={received} />
-            {closed && <GrievanceFactRow label={t('legal.grievance.closed')} value={closed} />}
-            {ticket?.handled_by_name && (
-              <GrievanceFactRow label={t('legal.grievance.handledBy')} value={ticket.handled_by_name} />
-            )}
-          </Stack>
-
+          <GrievanceFacts ticket={ticket} formatDateTime={formatDateTime} />
           <Divider />
-
           <Stack spacing={0.5}>
-            <Typography variant="caption" sx={{
-              color: "text.secondary"
-            }}>
-              Subject
+            <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+              {t('legal.grievance.colSubject')}
             </Typography>
-            <Typography variant="body2" data-testid="grievance-dialog-subject" sx={{
-              fontWeight: 700
-            }}>
-              {ticket?.subject}
+            <Typography variant="body2" data-testid="grievance-dialog-subject" sx={{ fontWeight: 700 }}>
+              {ticket.subject}
             </Typography>
           </Stack>
-
           <Stack spacing={0.5}>
-            <Typography variant="caption" sx={{
-              color: "text.secondary"
-            }}>
-              What they told us
+            <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+              {t('legal.grievance.theirWords')}
             </Typography>
             <Typography variant="body2" data-testid="grievance-dialog-description" sx={{ whiteSpace: 'pre-wrap' }}>
-              {ticket?.description}
+              {ticket.description}
             </Typography>
           </Stack>
-
           <Divider />
-
-          <TextField
-            select
-            label={t('shell.common.status')}
-            data-testid="grievance-dialog-status"
-            value={status}
-            onChange={(e) => setStatus(e.target.value as GrievanceStatus)}
-            fullWidth
-          >
-            {GRIEVANCE_STATUS_OPTIONS.map((o) => (
-              <MenuItem key={o.value} value={o.value}>
-                {o.label}
-              </MenuItem>
-            ))}
-          </TextField>
-
-          <TextField
-            label={t('legal.grievance.resolutionNote')}
-            value={resolution}
-            onChange={(e) => setResolution(e.target.value)}
-            fullWidth
-            multiline
-            minRows={3}
-            helperText={t('legal.grievance.resolutionHint')}
-          />
+          <GrievanceAnswerForm ticket={ticket} onSubmit={apply} />
+          <GrievanceHistory history={ticket.history} formatDateTime={formatDateTime} />
         </Stack>
       </DialogContent>
 
       <DialogActions>
-        <DuncitButton onClick={onClose} data-testid="grievance-dialog-close">{t('shell.common.close')}</DuncitButton>
-        <DuncitButton variant="contained" onClick={apply} disabled={loading} data-testid="grievance-dialog-apply">
-          Apply
+        <DuncitButton onClick={onClose} data-testid="grievance-dialog-close">
+          {t('shell.common.close')}
+        </DuncitButton>
+        <DuncitButton
+          type="submit"
+          form={GRIEVANCE_ANSWER_FORM_ID}
+          variant="contained"
+          disabled={loading}
+          data-testid="grievance-dialog-apply"
+        >
+          {t('legal.grievance.apply')}
         </DuncitButton>
       </DialogActions>
     </Dialog>

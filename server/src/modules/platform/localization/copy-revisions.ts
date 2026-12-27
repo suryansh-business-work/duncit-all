@@ -814,4 +814,13 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   // A grievance's acknowledgement states the time limit and where else to go.
   "email.grievance.intro": ["Thanks for writing in. Your grievance has been recorded and our Grievance Officer will look into it."],
   "email.grievance.footer": ["Reply to this email if you have anything to add."],
+  // The Legal portal's answer is emailed, and a grievance needs no support ticket.
+  "legal.grievance.infoTitle": ["Grievance Info"],
+  "legal.grievance.infoSubtitle": [
+    "The Grievance Officer we publish. These details appear in the app, on the website and in every grievance acknowledgement.",
+  ],
+  "legal.grievance.noSupportTicket": ["None — support was never contacted"],
+  "legal.grievance.resolutionNote": ["Resolution note"],
+  "legal.grievance.resolutionHint": ["Internal — what was done about this grievance."],
+  "shell.nav.grievanceInfo": ["Grievance Info"],
 };

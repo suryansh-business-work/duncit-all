@@ -12,7 +12,7 @@ vi.mock('@duncit/dialogs', () => notify);
 import { appConfig } from '../../src/config/app-config';
 import ComplaintsPage from '../../src/pages/legal/ComplaintsPage';
 import LegalDetailsPage from '../../src/pages/legal/LegalDetailsPage';
-import { isOverdue } from '../../src/pages/legal/complaints';
+import { isGrievanceOverdue } from '@duncit/utils';
 
 const complaint = {
   __typename: 'StoreGrievance',
@@ -48,8 +48,8 @@ describe('complaints and disputes', () => {
   });
 
   it('counts a complaint late only while it is open', () => {
-    expect(isOverdue({ status: 'IN_REVIEW', redress_due_at: complaint.redress_due_at })).toBe(true);
-    expect(isOverdue({ status: 'RESOLVED', redress_due_at: complaint.redress_due_at })).toBe(false);
+    expect(isGrievanceOverdue({ status: 'IN_REVIEW', redress_due_at: complaint.redress_due_at })).toBe(true);
+    expect(isGrievanceOverdue({ status: 'RESOLVED', redress_due_at: complaint.redress_due_at })).toBe(false);
   });
 
   it('flags late ones, asks for a reason before closing, then emails the answer', async () => {

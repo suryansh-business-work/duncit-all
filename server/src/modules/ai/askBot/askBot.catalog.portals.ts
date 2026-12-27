@@ -582,8 +582,8 @@ export const PORTAL_PAGES: readonly NavigationPage[] = [
     description: 'Review every post and story users have reported from the app and mWeb — the category, the reporter, and a copy of the media as it was when it was flagged — then take the content down, mark it as fine, email the reporter or the owner, and manage the report categories the app offers under Settings.' },
   { surface: 'legal', path: '/grievance/tickets', label: 'Grievance Tickets', group: 'Grievance',
     description: 'Browse every grievance raised from the app, website or portal by reference number and received date, open one for its full detail and update it.' },
-  { surface: 'legal', path: '/grievance/info', label: 'Grievance Info', group: 'Grievance',
-    description: 'Enter and save the published Grievance Officer\'s name, email, phone and address that appear in the app, on the website and in every grievance acknowledgement.' },
+  { surface: 'legal', path: '/grievance/info', label: 'Company & Officer', group: 'Grievance',
+    description: 'Enter and save what Duncit publishes about itself: the company\'s legal name, registration, addresses and support contacts, and the Grievance Officer\'s name, designation, email and phone, as shown in the app, on the website and in every grievance acknowledgement.' },
   { surface: 'legal', path: '/profile', label: 'Profile',
     description: 'View and edit your own account — name and profile photo, display language, assigned roles and linked Google account — and sign out.' },
 

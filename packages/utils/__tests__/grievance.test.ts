@@ -10,6 +10,7 @@ import {
   grievanceSupportTicketOptions,
   isGrievanceFieldRequired,
   isGrievanceOpen,
+  isGrievanceOverdue,
   type GrievanceField,
 } from '../src/grievance';
 
@@ -139,6 +140,18 @@ describe('isGrievanceOpen', () => {
   it('stops the clock once a grievance is resolved or rejected', () => {
     expect(isGrievanceOpen('RESOLVED')).toBe(false);
     expect(isGrievanceOpen('REJECTED')).toBe(false);
+  });
+});
+
+describe('isGrievanceOverdue', () => {
+  const due = '2026-12-10T00:00:00.000Z';
+
+  it('counts only an open grievance past its date', () => {
+    const after = Date.parse(due) + 1;
+    expect(isGrievanceOverdue({ status: 'IN_REVIEW', redress_due_at: due }, after)).toBe(true);
+    expect(isGrievanceOverdue({ status: 'IN_REVIEW', redress_due_at: due }, Date.parse(due))).toBe(false);
+    expect(isGrievanceOverdue({ status: 'REJECTED', redress_due_at: due }, after)).toBe(false);
+    expect(isGrievanceOverdue({ status: 'RECEIVED', redress_due_at: '2000-01-01T00:00:00.000Z' })).toBe(true);
   });
 });
 

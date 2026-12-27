@@ -156,6 +156,14 @@ export function isGrievanceOpen(status: GrievanceStatus): boolean {
   return status === 'RECEIVED' || status === 'IN_REVIEW';
 }
 
+/** Still owed an answer, and past the date it was due by. */
+export function isGrievanceOverdue(
+  grievance: Readonly<{ status: GrievanceStatus; redress_due_at: string }>,
+  now = Date.now()
+): boolean {
+  return isGrievanceOpen(grievance.status) && Date.parse(grievance.redress_due_at) < now;
+}
+
 /**
  * The steps a complainant has to have walked before a grievance is accepted.
  *

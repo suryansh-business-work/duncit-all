@@ -112,6 +112,7 @@ export {
   EMPTY_GRIEVANCE_DRAFT,
   isGrievanceFieldRequired,
   isGrievanceOpen,
+  isGrievanceOverdue,
   grievanceFieldLabelKey,
   grievanceDraftFromUser,
   grievanceSupportTicketOptions,

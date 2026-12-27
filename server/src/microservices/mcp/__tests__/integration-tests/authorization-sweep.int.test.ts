@@ -170,6 +170,7 @@ const MEMBER_MUTATIONS: Readonly<Record<string, string>> = {
     'storeMergeGuest',
     'storePauseSubscription',
     'storeSkipSubscription',
+    'storeSubmitFeedback',
     'storeSubmitReview',
     'storeSubscriptionOrderNow',
     'storeUpdateSubscription',

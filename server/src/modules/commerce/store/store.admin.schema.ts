@@ -69,6 +69,7 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     COLLECTION
     BRAND
     PAGE
+    BLOG
   }
 
   "A storefront page a home tile or banner can link to: its name and its same-site path."
@@ -396,6 +397,9 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     subtitle: String
     image_url: String
     mobile_image_url: String
+    dark_image_url: String
+    dark_mobile_image_url: String
+    video_url: String
     cta_label: String
     link: String
   }
@@ -683,6 +687,50 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     is_active: Boolean
   }
 
+  input StoreBannerInput {
+    kind: StoreBannerKind!
+    name: String!
+    is_active: Boolean
+    dismissible: Boolean
+    theme: String
+    text: String
+    icon: String
+    link: String
+    link_label: String
+    terms_link: String
+    terms_label: String
+    animation: String
+    marquee_speed: String
+    marquee_direction: String
+    pages: [String!]
+    position: String
+    style: String
+    heading: String
+    body: String
+    image_url: String
+    mobile_image_url: String
+    dark_image_url: String
+    dark_mobile_image_url: String
+    image_alt: String
+    starts_at: String
+    ends_at: String
+  }
+
+  input StoreBlogPostInput {
+    title: String!
+    slug: String
+    topic: String
+    excerpt: String
+    content_html: String
+    image_url: String
+    dark_image_url: String
+    image_alt: String
+    is_active: Boolean
+    published_at: String
+    seo_title: String
+    seo_description: String
+  }
+
   type StoreOrderTablePage {
     rows: [ProductOrder!]!
     total: Int!
@@ -825,7 +873,29 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     comment: String!
     images: [String!]!
     seller_reply: String!
+    status: ReviewStatus!
+    verified_buyer: Boolean!
     created_at: String!
+  }
+
+  "A review of the store itself: a shopper's own, or one an operator added."
+  type StoreFeedback {
+    id: ID!
+    name: String!
+    rating: Int!
+    comment: String!
+    source: StoreFeedbackSource!
+    status: ReviewStatus!
+    "A signed-in shopper wrote it, so its words cannot be edited."
+    by_shopper: Boolean!
+    created_at: String!
+  }
+
+  input StoreFeedbackInput {
+    name: String!
+    rating: Int!
+    comment: String!
+    source: StoreFeedbackSource!
   }
 
   type StoreReviewTablePage {
@@ -923,6 +993,10 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     storeAdminProduct(id: ID!): StoreAdminProduct!
     storeAdminWarehouses: [StoreWarehouse!]!
     storeAdminBrands: [StoreAdminBrand!]!
+    "Every strip or page banner, live or not, in the store's order."
+    storeAdminBanners(kind: StoreBannerKind!): [StoreBanner!]!
+    "Every post of the store's own blog, live or not."
+    storeAdminBlogPosts: [StoreBlogPost!]!
     storeAdminPages: [StoreAdminPage!]!
     "Every live storefront page the store's data makes (pets, aisles, collections, brands, pages), for link pickers."
     storeAdminLinkTargets: [StoreLinkTarget!]!
@@ -941,6 +1015,8 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     storeCustomersTable(query: TableQueryInput): StoreCustomerTablePage!
     storeCartsTable(query: TableQueryInput, abandoned_only: Boolean): StoreCartTablePage!
     storeStockAlertsTable(query: TableQueryInput): StoreStockAlertTablePage!
+    "Reviews of the store itself, the waiting ones first."
+    storeAdminFeedback(status: ReviewStatus): [StoreFeedback!]!
     storeReviewsTable(query: TableQueryInput): StoreReviewTablePage!
     storeCouponsTable(query: TableQueryInput): CouponTablePage!
     storeServiceablePincodesTable(query: TableQueryInput): StoreServiceablePincodeTablePage!
@@ -1041,6 +1117,12 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     storeSaveBrand(id: ID, input: StoreBrandInput!): StoreAdminBrand!
     storeDeleteBrand(id: ID!): Boolean!
     storeReorderBrands(ids: [ID!]!): Boolean!
+    storeSaveBanner(id: ID, input: StoreBannerInput!): StoreBanner!
+    storeDeleteBanner(id: ID!): Boolean!
+    storeReorderBanners(ids: [ID!]!): Boolean!
+    storeSaveBlogPost(id: ID, input: StoreBlogPostInput!): StoreBlogPost!
+    storeDeleteBlogPost(id: ID!): Boolean!
+    storeReorderBlogPosts(ids: [ID!]!): Boolean!
     storeSavePage(id: ID, input: StorePageInput!): StoreAdminPage!
     storeDeletePage(id: ID!): Boolean!
     storeReorderPages(ids: [ID!]!): Boolean!
@@ -1058,6 +1140,10 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     storeSendBackInStock: Int!
     storeDeleteReview(id: ID!): Boolean!
     storeReplyReview(id: ID!, reply: String!): Boolean!
+    storeSetReviewStatus(id: ID!, status: ReviewStatus!): Boolean!
+    storeSaveFeedback(id: ID, input: StoreFeedbackInput!): StoreFeedback!
+    storeSetFeedbackStatus(id: ID!, status: ReviewStatus!): Boolean!
+    storeDeleteFeedback(id: ID!): Boolean!
     "Create (no id) or update a STORE-scoped coupon."
     storeSaveCoupon(id: ID, input: CreateCouponInput!): Coupon!
     storeDeleteCoupon(id: ID!): Boolean!

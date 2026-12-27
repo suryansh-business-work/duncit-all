@@ -36,7 +36,7 @@ async function placeLine(doc: PetPodDoc): Promise<string> {
   return [...new Set([venue, locality, city].filter(Boolean))].join(', ');
 }
 
-async function petPodOut(doc: PetPodDoc, clubSlug: string) {
+async function petPodOut(doc: PetPodDoc, clubSlug: string, now: Date) {
   return {
     id: String(doc._id),
     title: doc.pod_title,
@@ -48,6 +48,7 @@ async function petPodOut(doc: PetPodDoc, clubSlug: string) {
     price: doc.pod_type === 'FREE' ? 0 : doc.pod_amount ?? 0,
     // A pod with no capacity of its own never sells out.
     sold_out: (doc.no_of_spots ?? 0) > 0 && podSeatsAvailable(doc) === 0,
+    ended: doc.pod_date_time <= now,
     perks: doc.available_perks ?? [],
     club_slug: clubSlug,
     pod_slug: doc.pod_id,
@@ -57,26 +58,28 @@ async function petPodOut(doc: PetPodDoc, clubSlug: string) {
 /**
  * The upcoming pods of the clubs the operator picked, soonest first. Public, so
  * it carries only what the pod's own page shows any visitor, and only the pods
- * a public surface may show at all (PUBLIC_POD_FILTER).
+ * a public surface may show at all (PUBLIC_POD_FILTER). `includePast`: when
+ * nothing is coming up, the latest pods that are over come back instead, marked
+ * `ended`, so the page can show what a pet pod is like.
  */
-export async function storePetPods(limit?: number | null) {
+export async function storePetPods(limit?: number | null, includePast?: boolean | null) {
   const { pet_pod_clubs: slugs } = await getStoreSettings();
   if (slugs.length === 0) return [];
   const clubs = await ClubModel.find({ club_id: { $in: slugs }, is_hidden: { $ne: true } }).select('club_id').lean();
   const slugOf = new Map(clubs.map((club) => [String(club._id), club.club_id]));
   const size = Math.min(Math.max(Math.trunc(limit ?? DEFAULT_LIMIT), 1), MAX_LIMIT);
-  const docs = await PodModel.find({
-    ...PUBLIC_POD_FILTER,
-    club_id: { $in: clubs.map((club) => club._id) },
-    pod_date_time: { $gt: new Date() },
-  })
-    .sort({ pod_date_time: 1 })
-    .limit(size)
-    .select(
-      'pod_id pod_title pod_description pod_date_time pod_end_date_time pod_type pod_amount pod_images_and_videos zone_name club_id venue_id location_id no_of_spots pod_attendees extra_seats available_perks'
-    )
-    .lean<PetPodDoc[]>();
-  return Promise.all(docs.map((doc) => petPodOut(doc, String(slugOf.get(String(doc.club_id))))));
+  const now = new Date();
+  const podsOf = (when: { $gt: Date } | { $lte: Date }, order: 1 | -1) =>
+    PodModel.find({ ...PUBLIC_POD_FILTER, club_id: { $in: clubs.map((club) => club._id) }, pod_date_time: when })
+      .sort({ pod_date_time: order })
+      .limit(size)
+      .select(
+        'pod_id pod_title pod_description pod_date_time pod_end_date_time pod_type pod_amount pod_images_and_videos zone_name club_id venue_id location_id no_of_spots pod_attendees extra_seats available_perks'
+      )
+      .lean<PetPodDoc[]>();
+  const upcoming = await podsOf({ $gt: now }, 1);
+  const docs = upcoming.length === 0 && includePast ? await podsOf({ $lte: now }, -1) : upcoming;
+  return Promise.all(docs.map((doc) => petPodOut(doc, String(slugOf.get(String(doc.club_id))), now)));
 }
 
 /** The clubs the portal's pet-pods picker offers, by name. */

@@ -262,7 +262,7 @@ describe('home sections', () => {
       kind: 'FLASH_SALE',
       title: 'T',
       subtitle: 'S',
-      items: [{ _id: 'i1', eyebrow: 'g', title: 'a', subtitle: 'b', image_url: 'c', mobile_image_url: 'd', cta_label: 'e', link: 'f' }, {}],
+      items: [{ _id: 'i1', eyebrow: 'g', title: 'a', subtitle: 'b', image_url: 'c', mobile_image_url: 'd', dark_image_url: 'dk', dark_mobile_image_url: 'dm', video_url: 'v', cta_label: 'e', link: 'f' }, {}],
       collection_id: 'k1',
       category_ids: ['c1'],
       product_limit: 6,
@@ -274,8 +274,8 @@ describe('home sections', () => {
       starts_at: when,
       ends_at: when,
     });
-    expect(out.items[0]).toEqual({ id: 'i1', eyebrow: 'g', title: 'a', subtitle: 'b', image_url: 'c', mobile_image_url: 'd', cta_label: 'e', link: 'f' });
-    expect(out.items[1]).toEqual({ id: '', eyebrow: '', title: '', subtitle: '', image_url: '', mobile_image_url: '', cta_label: '', link: '' });
+    expect(out.items[0]).toEqual({ id: 'i1', eyebrow: 'g', title: 'a', subtitle: 'b', image_url: 'c', mobile_image_url: 'd', dark_image_url: 'dk', dark_mobile_image_url: 'dm', video_url: 'v', cta_label: 'e', link: 'f' });
+    expect(out.items[1]).toEqual({ id: '', eyebrow: '', title: '', subtitle: '', image_url: '', mobile_image_url: '', dark_image_url: '', dark_mobile_image_url: '', video_url: '', cta_label: '', link: '' });
     expect(out).toMatchObject({
       page: 'DEALS',
       collection_id: 'k1',

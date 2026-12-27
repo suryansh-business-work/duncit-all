@@ -4,9 +4,13 @@ import { requireAuth } from '@middleware/rbac';
 import { ProductOrderModel } from '@modules/commerce/productOrder/productOrder.model';
 import { paymentService } from '@modules/finance/payment/payment.service';
 import { productReviewService } from '@modules/venues/productReview/productReview.service';
-import { storeCatalogService, type StoreSearchInput } from './store.catalog.service';
+import { listedFilter, storeCatalogService, type StoreSearchInput } from './store.catalog.service';
+import { StoreProductModel } from './storeProduct.model';
 import { storeStorefrontService } from './store.storefront.service';
 import { storePetPods } from './store.petPods.service';
+import { storeLiveBanners } from './store.banners.service';
+import { submitFeedback } from './store.feedback.service';
+import { storeBlogPost, storeBlogPosts } from './store.blog.service';
 import { storeCartService } from './store.cart.service';
 import {
   storeCheckoutService,
@@ -41,18 +45,15 @@ async function buyerOrder(ctx: Ctx, orderNo: string, accessKey?: string | null) 
   forbidden('This order link is not valid');
 }
 
-/** A review is for goods the reviewer actually received from the store. */
-async function assertPurchased(userId: string, productId: string) {
-  const id = toObjectId(productId);
-  const bought = id
-    ? await ProductOrderModel.exists({
-        channel: 'PET_STORE',
-        buyer_id: new Types.ObjectId(userId),
-        fulfilment_status: 'DELIVERED',
-        'line_items.product_id': id,
-      })
-    : null;
-  if (!bought) badInput('You can review a product once it has been delivered to you');
+/** Whether the store delivered this product to them: their review carries "Verified buyer". */
+async function hasReceived(userId: string, productId: string) {
+  const order = await ProductOrderModel.exists({
+    channel: 'PET_STORE',
+    buyer_id: new Types.ObjectId(userId),
+    fulfilment_status: 'DELIVERED',
+    'line_items.product_id': toObjectId(productId),
+  });
+  return order !== null;
 }
 
 export const storeResolvers = {
@@ -61,7 +62,10 @@ export const storeResolvers = {
     storeNavigation: () => storeStorefrontService.navigation(),
     storeHome: () => storeStorefrontService.home(),
     storePageSections: (_p: unknown, a: { page?: string | null }) => storeStorefrontService.pageSections(a.page),
-    storePetPods: (_p: unknown, a: { limit?: number | null }) => storePetPods(a.limit),
+    storeBanners: () => storeLiveBanners(),
+    storeBlogPosts: (_p: unknown, a: { limit?: number | null }) => storeBlogPosts(Math.min(Math.max(a.limit ?? 60, 1), 60)),
+    storeBlogPost: (_p: unknown, a: { slug: string }) => storeBlogPost(a.slug),
+    storePetPods: (_p: unknown, a: { limit?: number | null; include_past?: boolean | null }) => storePetPods(a.limit, a.include_past),
     storeSearch: (_p: unknown, a: { input: StoreSearchInput }) => storeCatalogService.search(a.input ?? {}),
     storeProduct: (_p: unknown, a: Args) => storeCatalogService.productBySlug(a.slug),
     storeProductsByIds: (_p: unknown, a: Args) => storeCatalogService.productsByIds(a.ids ?? []),
@@ -126,9 +130,11 @@ export const storeResolvers = {
       storeReturnService.request(ctx, a.input),
     storeSubmitReview: async (_p: unknown, a: Args, ctx: Ctx) => {
       const user = requireAuth(ctx);
-      await assertPurchased(user.id, a.input?.product_id);
-      return productReviewService.create(user.id, a.input);
+      const listed = await StoreProductModel.exists(listedFilter({ _id: toObjectId(a.input.product_id) }));
+      if (!listed) badInput('That product is not in the store');
+      return productReviewService.create(user.id, a.input, await hasReceived(user.id, a.input.product_id));
     },
+    storeSubmitFeedback: (_p: unknown, a: Args, ctx: Ctx) => submitFeedback(requireAuth(ctx).id, a.input),
     storeCreateSubscription: (_p: unknown, a: Args, ctx: Ctx) => storeAutoshipService.create(ctx, a.input),
     storeUpdateSubscription: (_p: unknown, a: Args, ctx: Ctx) => storeAutoshipService.update(ctx, a.id, a.input ?? {}),
     storePauseSubscription: (_p: unknown, a: Args, ctx: Ctx) => storeAutoshipService.pause(ctx, a.id, a.paused),

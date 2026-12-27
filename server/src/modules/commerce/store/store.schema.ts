@@ -257,6 +257,18 @@ export const storeTypeDefs = /* GraphQL */ `
     short_description: String!
     "A short offer line, e.g. Buy 2, get 1 free; blank when there is none."
     offer_text: String!
+    "The sizes (or flavours) to pick from on the card; empty without variants."
+    options: [StoreCardOption!]!
+  }
+
+  "One size a shopper can pick on the card itself."
+  type StoreCardOption {
+    variant_id: ID!
+    label: String!
+    price: Float!
+    mrp: Float!
+    discount_pct: Int!
+    in_stock: Boolean!
   }
 
   type StoreFacetOptionCount {
@@ -481,6 +493,118 @@ export const storeTypeDefs = /* GraphQL */ `
     PRODUCT_FEATURE
     "The upcoming pet pods of the clubs picked in the settings (storePetPods lists them)."
     PET_PODS
+    "Questions and answers: each item's title is the question, its subtitle the answer."
+    FAQS
+    "New arrivals and bestsellers in two tabs; tabs holds each one's products."
+    PRODUCT_TABS
+    "Why shop here, between a cat and a dog: items are the points."
+    TRUST_BAND
+    "A film with its words beside it: the first item's video_url, image_url (the poster), title, subtitle and button."
+    VIDEO
+    "The latest posts of the store's own blog, in posts."
+    BLOG
+    "Approved reviews of products and of the store (4 and 5 stars), in reviews."
+    REVIEWS
+  }
+
+  "One tab of a PRODUCT_TABS section."
+  type StoreProductTab {
+    source: StoreSectionProductSource!
+    products: [StoreProductCard!]!
+  }
+
+  "A post on the pet store's own blog (/blog/its-slug). Not the marketing website's blog."
+  type StoreBlogPost {
+    id: ID!
+    title: String!
+    slug: String!
+    "What it is about, e.g. Food."
+    topic: String!
+    excerpt: String!
+    content_html: String!
+    image_url: String!
+    dark_image_url: String!
+    image_alt: String!
+    "Minutes to read, from its words."
+    minutes: Int!
+    is_active: Boolean!
+    sort_order: Int!
+    published_at: String!
+    updated_at: String!
+    seo_title: String!
+    seo_description: String!
+  }
+
+  "Where a review of the store came from: written on the storefront, copied in by an operator, or a sample for trying the design."
+  enum StoreFeedbackSource {
+    STORE
+    INSTAGRAM
+    WHATSAPP
+    GOOGLE
+    EMAIL
+    IN_PERSON
+    SAMPLE
+  }
+
+  "An approved review as the home page quotes it. The product fields are blank for one about the store itself."
+  type StoreHomeReview {
+    id: ID!
+    rating: Int!
+    comment: String!
+    reviewer: String!
+    source: StoreFeedbackSource!
+    created_at: String!
+    product_title: String!
+    product_slug: String!
+    product_image_url: String!
+  }
+
+  "A STRIP is a line above the header of every page; a PAGE banner sits on the pages it names."
+  enum StoreBannerKind {
+    STRIP
+    PAGE
+  }
+
+  "A strip or page banner of the pet store. Separate from the marketing websites' banners (WebsiteBanner)."
+  type StoreBanner {
+    id: ID!
+    kind: StoreBannerKind!
+    "For the console only."
+    name: String!
+    sort_order: Int!
+    is_active: Boolean!
+    "Whether a shopper may close it."
+    dismissible: Boolean!
+    "INK, RED, SAND or LIGHT."
+    theme: String!
+    text: String!
+    "NONE, GIFT, OFFER, DELIVERY, MEGAPHONE, STAR, PAW or INFO."
+    icon: String!
+    link: String!
+    link_label: String!
+    terms_link: String!
+    terms_label: String!
+    "NONE, MARQUEE or PULSE."
+    animation: String!
+    "SLOW, NORMAL or FAST."
+    marquee_speed: String!
+    "LEFT or RIGHT."
+    marquee_direction: String!
+    "Paths (/deals) or patterns ending in * (/p/*); empty is every page."
+    pages: [String!]!
+    "TOP or BOTTOM of the page."
+    position: String!
+    "PLAIN (words and a button) or IMAGE."
+    style: String!
+    heading: String!
+    body: String!
+    image_url: String!
+    mobile_image_url: String!
+    dark_image_url: String!
+    dark_mobile_image_url: String!
+    image_alt: String!
+    starts_at: String
+    ends_at: String
   }
 
   "An upcoming Duncit pod for pets and their people, as the store lists it: what any visitor of the pod page sees."
@@ -496,6 +620,8 @@ export const storeTypeDefs = /* GraphQL */ `
     "The ticket price in rupees; 0 for a free pod."
     price: Float!
     sold_out: Boolean!
+    "The pod is over: shown as a look back, with nothing to book."
+    ended: Boolean!
     "What the pod offers, e.g. Water bowls."
     perks: [String!]!
     club_slug: String!
@@ -510,6 +636,12 @@ export const storeTypeDefs = /* GraphQL */ `
     subtitle: String!
     image_url: String!
     mobile_image_url: String!
+    "The picture for the dark look; blank keeps image_url."
+    dark_image_url: String!
+    "The phone picture for the dark look; blank uses dark_image_url."
+    dark_mobile_image_url: String!
+    "A VIDEO's film: an mp4 or webm file, or a YouTube address."
+    video_url: String!
     cta_label: String!
     link: String!
   }
@@ -530,6 +662,12 @@ export const storeTypeDefs = /* GraphQL */ `
     discount_tiers: [Int!]!
     "When the block stops showing; a FLASH_SALE counts down to it."
     ends_at: String
+    "PRODUCT_TABS: each tab with its products."
+    tabs: [StoreProductTab!]!
+    "BLOG: the latest posts."
+    posts: [StoreBlogPost!]!
+    "REVIEWS: what shoppers wrote."
+    reviews: [StoreHomeReview!]!
   }
 
   type StorePetTypePage {
@@ -587,6 +725,7 @@ export const storeTypeDefs = /* GraphQL */ `
     PET_TYPE
     BRAND
     PAGE
+    BLOG
   }
 
   type StoreSitemapEntry {
@@ -917,6 +1056,11 @@ export const storeTypeDefs = /* GraphQL */ `
     images: [String!]
   }
 
+  input StoreFeedbackSubmitInput {
+    rating: Int!
+    comment: String!
+  }
+
   input StoreReviewInput {
     product_id: ID!
     rating: Int!
@@ -992,8 +1136,8 @@ export const storeTypeDefs = /* GraphQL */ `
     storeHome: [StoreHomeSection!]!
     "The live sections of one storefront page; omitted = the home page."
     storePageSections(page: StoreSectionPage): [StoreHomeSection!]!
-    "The soonest upcoming pods of the clubs the operator picked (pet_pod_clubs), at most 24; empty when none is picked."
-    storePetPods(limit: Int): [StorePetPod!]!
+    "The soonest upcoming pods of the clubs the operator picked (pet_pod_clubs), at most 24; empty when none is picked. With include_past, the latest past pods when none is coming up."
+    storePetPods(limit: Int, include_past: Boolean): [StorePetPod!]!
     storeSearch(input: StoreSearchInput!): StoreSearchPage!
     "A product page by slug; null when it is not on the shelf."
     storeProduct(slug: String!): StoreProduct
@@ -1003,9 +1147,15 @@ export const storeTypeDefs = /* GraphQL */ `
     storePetType(slug: String!): StorePetTypePage
     storeCategory(slug: String!): StoreCategoryPage
     storeCollection(slug: String!): StoreCollectionPage
+    "The strips and page banners live right now, in the operator's order."
+    storeBanners: [StoreBanner!]!
     storeBrands: [StoreBrandInfo!]!
     "One of the store's own pages by slug; null when there is none (or it is switched off)."
     storePage(slug: String!): StorePage
+    "The live posts of the store's own blog, in the operator's order."
+    storeBlogPosts(limit: Int): [StoreBlogPost!]!
+    "A blog post by slug; null when there is none, or it is not live."
+    storeBlogPost(slug: String!): StoreBlogPost
     "Whether the operator's pincode list allows delivery there — instant, no courier call."
     storePincodeServiceable(pincode: String!): StorePincodeCheck!
     storeDeliveryCheck(product_id: ID!, variant_id: ID, pincode: String!): StoreDeliveryCheck!
@@ -1050,8 +1200,10 @@ export const storeTypeDefs = /* GraphQL */ `
     storeVerifyPayment(input: StoreVerifyPaymentInput!): StorePlaceOrderResult!
     storeCancelOrder(order_no: String!, reason: String!, access_key: String): StoreOrder!
     storeRequestReturn(input: StoreReturnRequestInput!): StoreReturn!
-    "A signed-in buyer's review of a product they received."
+    "A signed-in shopper's review of a product. It shows once the store's team approves it."
     storeSubmitReview(input: StoreReviewInput!): ProductReview!
+    "A signed-in shopper's review of the store itself, one per account. It shows once the store's team approves it."
+    storeSubmitFeedback(input: StoreFeedbackSubmitInput!): Boolean!
     storeCreateSubscription(input: StoreSubscriptionInput!): StoreSubscription!
     storeUpdateSubscription(id: ID!, input: StoreSubscriptionUpdateInput!): StoreSubscription!
     storePauseSubscription(id: ID!, paused: Boolean!): StoreSubscription!

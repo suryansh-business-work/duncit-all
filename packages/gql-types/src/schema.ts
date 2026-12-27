@@ -33418,11 +33418,14 @@ export type Mutation = {
   storeCreateSubscription: StoreSubscription;
   /** A shopper's question or complaint, filed as a support ticket tagged with the Pet Store source. */
   storeCreateSupportTicket: StoreSupportTicketResult;
+  storeDeleteBanner: Scalars['Boolean']['output'];
+  storeDeleteBlogPost: Scalars['Boolean']['output'];
   storeDeleteBrand: Scalars['Boolean']['output'];
   storeDeleteCategory: Scalars['Boolean']['output'];
   storeDeleteCollection: Scalars['Boolean']['output'];
   storeDeleteCoupon: Scalars['Boolean']['output'];
   storeDeleteFacet: Scalars['Boolean']['output'];
+  storeDeleteFeedback: Scalars['Boolean']['output'];
   storeDeletePage: Scalars['Boolean']['output'];
   storeDeletePetType: Scalars['Boolean']['output'];
   storeDeleteReview: Scalars['Boolean']['output'];
@@ -33442,6 +33445,8 @@ export type Mutation = {
   /** Add a warehouse to the ShipRocket account as a pickup address. */
   storeRegisterWarehouse: BrandPickupLocation;
   storeRemindCart: Scalars['Boolean']['output'];
+  storeReorderBanners: Scalars['Boolean']['output'];
+  storeReorderBlogPosts: Scalars['Boolean']['output'];
   storeReorderBrands: Scalars['Boolean']['output'];
   storeReorderCategories: Scalars['Boolean']['output'];
   storeReorderCollections: Scalars['Boolean']['output'];
@@ -33455,12 +33460,15 @@ export type Mutation = {
   storeRestockReturn: StoreReturn;
   /** Book again every order whose booking failed, once what stopped it is fixed. */
   storeRetryFailedBookings: StoreBookingRetry;
+  storeSaveBanner: StoreBanner;
+  storeSaveBlogPost: StoreBlogPost;
   storeSaveBrand: StoreAdminBrand;
   storeSaveCategory: StoreAdminCategory;
   storeSaveCollection: StoreAdminCollection;
   /** Create (no id) or update a STORE-scoped coupon. */
   storeSaveCoupon: Coupon;
   storeSaveFacet: StoreFacet;
+  storeSaveFeedback: StoreFeedback;
   /** Replace the ecomm store's festive windows (Marketing → Occasions → Ecomm store). Up to 24; each needs a name and an end after its start. */
   storeSaveOccasions: Array<StoreOccasion>;
   storeSavePage: StoreAdminPage;
@@ -33477,17 +33485,21 @@ export type Mutation = {
   storeSendBackInStock: Scalars['Int']['output'];
   /** Set a line's quantity; 0 removes it. */
   storeSetCartQty: StoreCart;
+  storeSetFeedbackStatus: Scalars['Boolean']['output'];
   /** Override the parcel before booking; omit input to go back to the computed one. */
   storeSetParcel: ProductOrder;
   /** Publish, move to draft or archive many at once. Answers how many changed — a product not ready to publish is skipped. */
   storeSetProductStatus: Scalars['Int']['output'];
+  storeSetReviewStatus: Scalars['Boolean']['output'];
   /** One PDF (label, invoice or manifest) for the given orders, as a file to print or save. */
   storeShipmentFile: ShipmentFile;
   /** Log in to ShipRocket once more with the saved credentials, clearing an earlier refusal. */
   storeShiprocketReconnect: StoreShiprocketStatus;
   /** Push the next delivery back by one cycle. */
   storeSkipSubscription: StoreSubscription;
-  /** A signed-in buyer's review of a product they received. */
+  /** A signed-in shopper's review of the store itself, one per account. It shows once the store's team approves it. */
+  storeSubmitFeedback: Scalars['Boolean']['output'];
+  /** A signed-in shopper's review of a product. It shows once the store's team approves it. */
   storeSubmitReview: ProductReview;
   storeSubscribeStockAlert: Scalars['Boolean']['output'];
   /** Put this delivery in the cart; check out with autoship_id for the discount. */
@@ -42854,6 +42866,16 @@ export type MutationStoreCreateSupportTicketArgs = {
 };
 
 
+export type MutationStoreDeleteBannerArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationStoreDeleteBlogPostArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationStoreDeleteBrandArgs = {
   id: Scalars['ID']['input'];
 };
@@ -42875,6 +42897,11 @@ export type MutationStoreDeleteCouponArgs = {
 
 
 export type MutationStoreDeleteFacetArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationStoreDeleteFeedbackArgs = {
   id: Scalars['ID']['input'];
 };
 
@@ -42955,6 +42982,16 @@ export type MutationStoreRemindCartArgs = {
 };
 
 
+export type MutationStoreReorderBannersArgs = {
+  ids: Array<Scalars['ID']['input']>;
+};
+
+
+export type MutationStoreReorderBlogPostsArgs = {
+  ids: Array<Scalars['ID']['input']>;
+};
+
+
 export type MutationStoreReorderBrandsArgs = {
   ids: Array<Scalars['ID']['input']>;
 };
@@ -43013,6 +43050,18 @@ export type MutationStoreRestockReturnArgs = {
 };
 
 
+export type MutationStoreSaveBannerArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+  input: StoreBannerInput;
+};
+
+
+export type MutationStoreSaveBlogPostArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+  input: StoreBlogPostInput;
+};
+
+
 export type MutationStoreSaveBrandArgs = {
   id?: InputMaybe<Scalars['ID']['input']>;
   input: StoreBrandInput;
@@ -43040,6 +43089,12 @@ export type MutationStoreSaveCouponArgs = {
 export type MutationStoreSaveFacetArgs = {
   id?: InputMaybe<Scalars['ID']['input']>;
   input: StoreFacetInput;
+};
+
+
+export type MutationStoreSaveFeedbackArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+  input: StoreFeedbackInput;
 };
 
 
@@ -43098,6 +43153,12 @@ export type MutationStoreSetCartQtyArgs = {
 };
 
 
+export type MutationStoreSetFeedbackStatusArgs = {
+  id: Scalars['ID']['input'];
+  status: ReviewStatus;
+};
+
+
 export type MutationStoreSetParcelArgs = {
   id: Scalars['ID']['input'];
   input?: InputMaybe<StoreParcelInput>;
@@ -43110,6 +43171,12 @@ export type MutationStoreSetProductStatusArgs = {
 };
 
 
+export type MutationStoreSetReviewStatusArgs = {
+  id: Scalars['ID']['input'];
+  status: ReviewStatus;
+};
+
+
 export type MutationStoreShipmentFileArgs = {
   ids: Array<Scalars['ID']['input']>;
   kind: ShipmentDocumentKind;
@@ -43118,6 +43185,11 @@ export type MutationStoreShipmentFileArgs = {
 
 export type MutationStoreSkipSubscriptionArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationStoreSubmitFeedbackArgs = {
+  input: StoreFeedbackSubmitInput;
 };
 
 
@@ -54506,9 +54578,12 @@ export type ProductReview = {
   rating: Scalars['Int']['output'];
   seller_reply: Scalars['String']['output'];
   seller_reply_at?: Maybe<Scalars['String']['output']>;
+  status: ReviewStatus;
   up_votes: Scalars['Int']['output'];
   user_id: Scalars['ID']['output'];
   user_name: Scalars['String']['output'];
+  /** The pet store delivered this product to the reviewer. */
+  verified_buyer: Scalars['Boolean']['output'];
 };
 
 export type ProductReviewSummary = {
@@ -58269,6 +58344,10 @@ export type Query = {
   staffUnreadCount: Scalars['Int']['output'];
   /** Tech portal only. Every report, through the shared table engine. */
   statusReportsTable: StatusReportTablePage;
+  /** Every strip or page banner, live or not, in the store's order. */
+  storeAdminBanners: Array<StoreBanner>;
+  /** Every post of the store's own blog, live or not. */
+  storeAdminBlogPosts: Array<StoreBlogPost>;
   storeAdminBrands: Array<StoreAdminBrand>;
   storeAdminCategories: Array<StoreAdminCategory>;
   storeAdminCollection: StoreAdminCollection;
@@ -58276,6 +58355,8 @@ export type Query = {
   storeAdminCollectionPreview: Array<StoreProductCard>;
   storeAdminCollections: Array<StoreAdminCollection>;
   storeAdminFacets: Array<StoreFacet>;
+  /** Reviews of the store itself, the waiting ones first. */
+  storeAdminFeedback: Array<StoreFeedback>;
   /** Every live storefront page the store's data makes (pets, aisles, collections, brands, pages), for link pickers. */
   storeAdminLinkTargets: Array<StoreLinkTarget>;
   storeAdminOrder: StoreAdminOrder;
@@ -58299,6 +58380,12 @@ export type Query = {
    * already has it. Reads only; syncStoreAssets sends it. Tech/Super admin only.
    */
   storeAssetPlan: Array<StoreAssetItem>;
+  /** The strips and page banners live right now, in the operator's order. */
+  storeBanners: Array<StoreBanner>;
+  /** A blog post by slug; null when there is none, or it is not live. */
+  storeBlogPost?: Maybe<StoreBlogPost>;
+  /** The live posts of the store's own blog, in the operator's order. */
+  storeBlogPosts: Array<StoreBlogPost>;
   storeBrands: Array<StoreBrandInfo>;
   storeCart: StoreCart;
   storeCartsTable: StoreCartTablePage;
@@ -58346,7 +58433,7 @@ export type Query = {
   storePageSections: Array<StoreHomeSection>;
   /** Every payment the pet store took, for its Logs › Payment logs page. */
   storePaymentsTable: PaymentTablePage;
-  /** The soonest upcoming pods of the clubs the operator picked (pet_pod_clubs), at most 24; empty when none is picked. */
+  /** The soonest upcoming pods of the clubs the operator picked (pet_pod_clubs), at most 24; empty when none is picked. With include_past, the latest past pods when none is coming up. */
   storePetPods: Array<StorePetPod>;
   storePetType?: Maybe<StorePetTypePage>;
   /** The ShipRocket account's pickup addresses as our warehouses — reads ShipRocket, takes in any address it has that we do not, and records what it says about each. */
@@ -65321,6 +65408,11 @@ export type QueryStatusReportsTableArgs = {
 };
 
 
+export type QueryStoreAdminBannersArgs = {
+  kind: StoreBannerKind;
+};
+
+
 export type QueryStoreAdminCollectionArgs = {
   id: Scalars['ID']['input'];
 };
@@ -65328,6 +65420,11 @@ export type QueryStoreAdminCollectionArgs = {
 
 export type QueryStoreAdminCollectionPreviewArgs = {
   slug: Scalars['String']['input'];
+};
+
+
+export type QueryStoreAdminFeedbackArgs = {
+  status?: InputMaybe<ReviewStatus>;
 };
 
 
@@ -65364,6 +65461,16 @@ export type QueryStoreAdminSectionsArgs = {
 export type QueryStoreAssetPlanArgs = {
   app: AppBuildApp;
   platform: AppBuildPlatform;
+};
+
+
+export type QueryStoreBlogPostArgs = {
+  slug: Scalars['String']['input'];
+};
+
+
+export type QueryStoreBlogPostsArgs = {
+  limit?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
@@ -65488,6 +65595,7 @@ export type QueryStorePaymentsTableArgs = {
 
 
 export type QueryStorePetPodsArgs = {
+  include_past?: InputMaybe<Scalars['Boolean']['input']>;
   limit?: InputMaybe<Scalars['Int']['input']>;
 };
 
@@ -69602,6 +69710,15 @@ export type ReviewPaymentReleaseInput = {
   shortfall_funding_note?: InputMaybe<Scalars['String']['input']>;
   status: PaymentReleaseStatus;
 };
+
+/**
+ * Whether a review shows: PENDING waits for the pet store's team, and only its
+ * writer sees it.
+ */
+export type ReviewStatus =
+  | 'APPROVED'
+  | 'PENDING'
+  | 'REJECTED';
 
 export type ReviewWithdrawalInput = {
   reason?: InputMaybe<Scalars['String']['input']>;
@@ -77197,6 +77314,121 @@ export type StoreAssetSync = {
   version_details_sent: Scalars['Boolean']['output'];
 };
 
+/** A strip or page banner of the pet store. Separate from the marketing websites' banners (WebsiteBanner). */
+export type StoreBanner = {
+  __typename?: 'StoreBanner';
+  /** NONE, MARQUEE or PULSE. */
+  animation: Scalars['String']['output'];
+  body: Scalars['String']['output'];
+  dark_image_url: Scalars['String']['output'];
+  dark_mobile_image_url: Scalars['String']['output'];
+  /** Whether a shopper may close it. */
+  dismissible: Scalars['Boolean']['output'];
+  ends_at?: Maybe<Scalars['String']['output']>;
+  heading: Scalars['String']['output'];
+  /** NONE, GIFT, OFFER, DELIVERY, MEGAPHONE, STAR, PAW or INFO. */
+  icon: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  image_alt: Scalars['String']['output'];
+  image_url: Scalars['String']['output'];
+  is_active: Scalars['Boolean']['output'];
+  kind: StoreBannerKind;
+  link: Scalars['String']['output'];
+  link_label: Scalars['String']['output'];
+  /** LEFT or RIGHT. */
+  marquee_direction: Scalars['String']['output'];
+  /** SLOW, NORMAL or FAST. */
+  marquee_speed: Scalars['String']['output'];
+  mobile_image_url: Scalars['String']['output'];
+  /** For the console only. */
+  name: Scalars['String']['output'];
+  /** Paths (/deals) or patterns ending in * (/p/*); empty is every page. */
+  pages: Array<Scalars['String']['output']>;
+  /** TOP or BOTTOM of the page. */
+  position: Scalars['String']['output'];
+  sort_order: Scalars['Int']['output'];
+  starts_at?: Maybe<Scalars['String']['output']>;
+  /** PLAIN (words and a button) or IMAGE. */
+  style: Scalars['String']['output'];
+  terms_label: Scalars['String']['output'];
+  terms_link: Scalars['String']['output'];
+  text: Scalars['String']['output'];
+  /** INK, RED, SAND or LIGHT. */
+  theme: Scalars['String']['output'];
+};
+
+export type StoreBannerInput = {
+  animation?: InputMaybe<Scalars['String']['input']>;
+  body?: InputMaybe<Scalars['String']['input']>;
+  dark_image_url?: InputMaybe<Scalars['String']['input']>;
+  dark_mobile_image_url?: InputMaybe<Scalars['String']['input']>;
+  dismissible?: InputMaybe<Scalars['Boolean']['input']>;
+  ends_at?: InputMaybe<Scalars['String']['input']>;
+  heading?: InputMaybe<Scalars['String']['input']>;
+  icon?: InputMaybe<Scalars['String']['input']>;
+  image_alt?: InputMaybe<Scalars['String']['input']>;
+  image_url?: InputMaybe<Scalars['String']['input']>;
+  is_active?: InputMaybe<Scalars['Boolean']['input']>;
+  kind: StoreBannerKind;
+  link?: InputMaybe<Scalars['String']['input']>;
+  link_label?: InputMaybe<Scalars['String']['input']>;
+  marquee_direction?: InputMaybe<Scalars['String']['input']>;
+  marquee_speed?: InputMaybe<Scalars['String']['input']>;
+  mobile_image_url?: InputMaybe<Scalars['String']['input']>;
+  name: Scalars['String']['input'];
+  pages?: InputMaybe<Array<Scalars['String']['input']>>;
+  position?: InputMaybe<Scalars['String']['input']>;
+  starts_at?: InputMaybe<Scalars['String']['input']>;
+  style?: InputMaybe<Scalars['String']['input']>;
+  terms_label?: InputMaybe<Scalars['String']['input']>;
+  terms_link?: InputMaybe<Scalars['String']['input']>;
+  text?: InputMaybe<Scalars['String']['input']>;
+  theme?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** A STRIP is a line above the header of every page; a PAGE banner sits on the pages it names. */
+export type StoreBannerKind =
+  | 'PAGE'
+  | 'STRIP';
+
+/** A post on the pet store's own blog (/blog/its-slug). Not the marketing website's blog. */
+export type StoreBlogPost = {
+  __typename?: 'StoreBlogPost';
+  content_html: Scalars['String']['output'];
+  dark_image_url: Scalars['String']['output'];
+  excerpt: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  image_alt: Scalars['String']['output'];
+  image_url: Scalars['String']['output'];
+  is_active: Scalars['Boolean']['output'];
+  /** Minutes to read, from its words. */
+  minutes: Scalars['Int']['output'];
+  published_at: Scalars['String']['output'];
+  seo_description: Scalars['String']['output'];
+  seo_title: Scalars['String']['output'];
+  slug: Scalars['String']['output'];
+  sort_order: Scalars['Int']['output'];
+  title: Scalars['String']['output'];
+  /** What it is about, e.g. Food. */
+  topic: Scalars['String']['output'];
+  updated_at: Scalars['String']['output'];
+};
+
+export type StoreBlogPostInput = {
+  content_html?: InputMaybe<Scalars['String']['input']>;
+  dark_image_url?: InputMaybe<Scalars['String']['input']>;
+  excerpt?: InputMaybe<Scalars['String']['input']>;
+  image_alt?: InputMaybe<Scalars['String']['input']>;
+  image_url?: InputMaybe<Scalars['String']['input']>;
+  is_active?: InputMaybe<Scalars['Boolean']['input']>;
+  published_at?: InputMaybe<Scalars['String']['input']>;
+  seo_description?: InputMaybe<Scalars['String']['input']>;
+  seo_title?: InputMaybe<Scalars['String']['input']>;
+  slug?: InputMaybe<Scalars['String']['input']>;
+  title: Scalars['String']['input'];
+  topic?: InputMaybe<Scalars['String']['input']>;
+};
+
 /** What a retry of the failed bookings did. */
 export type StoreBookingRetry = {
   __typename?: 'StoreBookingRetry';
@@ -77232,6 +77464,17 @@ export type StoreBrandInput = {
   name: Scalars['String']['input'];
   slug?: InputMaybe<Scalars['String']['input']>;
   tagline?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** One size a shopper can pick on the card itself. */
+export type StoreCardOption = {
+  __typename?: 'StoreCardOption';
+  discount_pct: Scalars['Int']['output'];
+  in_stock: Scalars['Boolean']['output'];
+  label: Scalars['String']['output'];
+  mrp: Scalars['Float']['output'];
+  price: Scalars['Float']['output'];
+  variant_id: Scalars['ID']['output'];
 };
 
 export type StoreCart = {
@@ -77706,6 +77949,56 @@ export type StoreFaqInput = {
   question: Scalars['String']['input'];
 };
 
+/** A review of the store itself: a shopper's own, or one an operator added. */
+export type StoreFeedback = {
+  __typename?: 'StoreFeedback';
+  /** A signed-in shopper wrote it, so its words cannot be edited. */
+  by_shopper: Scalars['Boolean']['output'];
+  comment: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  rating: Scalars['Int']['output'];
+  source: StoreFeedbackSource;
+  status: ReviewStatus;
+};
+
+export type StoreFeedbackInput = {
+  comment: Scalars['String']['input'];
+  name: Scalars['String']['input'];
+  rating: Scalars['Int']['input'];
+  source: StoreFeedbackSource;
+};
+
+/** Where a review of the store came from: written on the storefront, copied in by an operator, or a sample for trying the design. */
+export type StoreFeedbackSource =
+  | 'EMAIL'
+  | 'GOOGLE'
+  | 'INSTAGRAM'
+  | 'IN_PERSON'
+  | 'SAMPLE'
+  | 'STORE'
+  | 'WHATSAPP';
+
+export type StoreFeedbackSubmitInput = {
+  comment: Scalars['String']['input'];
+  rating: Scalars['Int']['input'];
+};
+
+/** An approved review as the home page quotes it. The product fields are blank for one about the store itself. */
+export type StoreHomeReview = {
+  __typename?: 'StoreHomeReview';
+  comment: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  product_image_url: Scalars['String']['output'];
+  product_slug: Scalars['String']['output'];
+  product_title: Scalars['String']['output'];
+  rating: Scalars['Int']['output'];
+  reviewer: Scalars['String']['output'];
+  source: StoreFeedbackSource;
+};
+
 export type StoreHomeSection = {
   __typename?: 'StoreHomeSection';
   brands: Array<StoreBrandInfo>;
@@ -77719,13 +78012,21 @@ export type StoreHomeSection = {
   items: Array<StoreSectionItem>;
   kind: StoreHomeSectionKind;
   pet_types: Array<StorePetType>;
+  /** BLOG: the latest posts. */
+  posts: Array<StoreBlogPost>;
   /** The products it shows; for PROMO_BANNERS, those its items link to. */
   products: Array<StoreProductCard>;
+  /** REVIEWS: what shoppers wrote. */
+  reviews: Array<StoreHomeReview>;
   subtitle: Scalars['String']['output'];
+  /** PRODUCT_TABS: each tab with its products. */
+  tabs: Array<StoreProductTab>;
   title: Scalars['String']['output'];
 };
 
 export type StoreHomeSectionKind =
+  /** The latest posts of the store's own blog, in posts. */
+  | 'BLOG'
   | 'BRANDS'
   | 'CATEGORY_GRID'
   /** A row of round category icons. */
@@ -77733,6 +78034,8 @@ export type StoreHomeSectionKind =
   | 'COLLECTION_CAROUSEL'
   /** A promotion for Earn with Duncit; a blank link goes to the Earn with Duncit site. */
   | 'EARN_PROMO'
+  /** Questions and answers: each item's title is the question, its subtitle the answer. */
+  | 'FAQS'
   /** A countdown sale: ends_at is the deadline, discount_tiers the tabs. */
   | 'FLASH_SALE'
   /** The free-delivery strip; a blank title shows the built-in line with the threshold. */
@@ -77748,10 +78051,18 @@ export type StoreHomeSectionKind =
   | 'PRODUCT_FEATURE'
   /** A product carousel from a collection, a category, hand-picked products or a best-seller/newest/discount list. */
   | 'PRODUCT_SLIDER'
+  /** New arrivals and bestsellers in two tabs; tabs holds each one's products. */
+  | 'PRODUCT_TABS'
   | 'PROMO_BANNERS'
   /** Large picture-and-words cards that lead into a range (Explore our range). */
   | 'RANGE_SHOWCASE'
-  | 'USP_STRIP';
+  /** Approved reviews of products and of the store (4 and 5 stars), in reviews. */
+  | 'REVIEWS'
+  /** Why shop here, between a cat and a dog: items are the points. */
+  | 'TRUST_BAND'
+  | 'USP_STRIP'
+  /** A film with its words beside it: the first item's video_url, image_url (the poster), title, subtitle and button. */
+  | 'VIDEO';
 
 /** Why a cart line cannot be bought as it stands. */
 export type StoreLineIssue =
@@ -77769,6 +78080,7 @@ export type StoreLinkTarget = {
 };
 
 export type StoreLinkTargetGroup =
+  | 'BLOG'
   | 'BRAND'
   | 'CATEGORY'
   | 'COLLECTION'
@@ -78224,6 +78536,8 @@ export type StorePetPod = {
   __typename?: 'StorePetPod';
   club_slug: Scalars['String']['output'];
   description: Scalars['String']['output'];
+  /** The pod is over: shown as a look back, with nothing to book. */
+  ended: Scalars['Boolean']['output'];
   ends_at?: Maybe<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
   image_url: Scalars['String']['output'];
@@ -78410,6 +78724,8 @@ export type StoreProductCard = {
   mrp: Scalars['Float']['output'];
   /** A short offer line, e.g. Buy 2, get 1 free; blank when there is none. */
   offer_text: Scalars['String']['output'];
+  /** The sizes (or flavours) to pick from on the card; empty without variants. */
+  options: Array<StoreCardOption>;
   price: Scalars['Float']['output'];
   rating: Scalars['Float']['output'];
   rating_count: Scalars['Int']['output'];
@@ -78429,6 +78745,13 @@ export type StoreProductStatus =
   | 'ARCHIVED'
   | 'DRAFT'
   | 'PUBLISHED';
+
+/** One tab of a PRODUCT_TABS section. */
+export type StoreProductTab = {
+  __typename?: 'StoreProductTab';
+  products: Array<StoreProductCard>;
+  source: StoreSectionProductSource;
+};
 
 /** The store's public settings: identity, checkout rules and its own pages. */
 export type StorePublicSettings = {
@@ -78794,7 +79117,9 @@ export type StoreReviewRow = {
   product_name: Scalars['String']['output'];
   rating: Scalars['Int']['output'];
   seller_reply: Scalars['String']['output'];
+  status: ReviewStatus;
   user_name: Scalars['String']['output'];
+  verified_buyer: Scalars['Boolean']['output'];
 };
 
 export type StoreReviewTablePage = {
@@ -78863,6 +79188,10 @@ export type StoreSectionInput = {
 export type StoreSectionItem = {
   __typename?: 'StoreSectionItem';
   cta_label: Scalars['String']['output'];
+  /** The picture for the dark look; blank keeps image_url. */
+  dark_image_url: Scalars['String']['output'];
+  /** The phone picture for the dark look; blank uses dark_image_url. */
+  dark_mobile_image_url: Scalars['String']['output'];
   /** The small line above a title, or the badge on a tile. */
   eyebrow: Scalars['String']['output'];
   id: Scalars['ID']['output'];
@@ -78871,16 +79200,21 @@ export type StoreSectionItem = {
   mobile_image_url: Scalars['String']['output'];
   subtitle: Scalars['String']['output'];
   title: Scalars['String']['output'];
+  /** A VIDEO's film: an mp4 or webm file, or a YouTube address. */
+  video_url: Scalars['String']['output'];
 };
 
 export type StoreSectionItemInput = {
   cta_label?: InputMaybe<Scalars['String']['input']>;
+  dark_image_url?: InputMaybe<Scalars['String']['input']>;
+  dark_mobile_image_url?: InputMaybe<Scalars['String']['input']>;
   eyebrow?: InputMaybe<Scalars['String']['input']>;
   image_url?: InputMaybe<Scalars['String']['input']>;
   link?: InputMaybe<Scalars['String']['input']>;
   mobile_image_url?: InputMaybe<Scalars['String']['input']>;
   subtitle?: InputMaybe<Scalars['String']['input']>;
   title?: InputMaybe<Scalars['String']['input']>;
+  video_url?: InputMaybe<Scalars['String']['input']>;
 };
 
 /** The storefront pages whose sections the operator arranges. */
@@ -79087,6 +79421,7 @@ export type StoreSitemapEntry = {
 };
 
 export type StoreSitemapKind =
+  | 'BLOG'
   | 'BRAND'
   | 'CATEGORY'
   | 'COLLECTION'

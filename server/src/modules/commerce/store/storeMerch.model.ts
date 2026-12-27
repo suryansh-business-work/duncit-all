@@ -90,7 +90,13 @@ export type StoreHomeSectionKind =
   | 'FREE_DELIVERY'
   | 'PAGE_INTRO'
   | 'PRODUCT_FEATURE'
-  | 'PET_PODS';
+  | 'PET_PODS'
+  | 'FAQS'
+  | 'PRODUCT_TABS'
+  | 'TRUST_BAND'
+  | 'VIDEO'
+  | 'BLOG'
+  | 'REVIEWS';
 
 /** The storefront pages whose blocks the operator arranges in Sections. */
 export type StoreSectionPage = 'HOME' | 'DEALS';
@@ -114,6 +120,12 @@ export const STORE_HOME_SECTION_KINDS: StoreHomeSectionKind[] = [
   'PAGE_INTRO',
   'PRODUCT_FEATURE',
   'PET_PODS',
+  'FAQS',
+  'PRODUCT_TABS',
+  'TRUST_BAND',
+  'VIDEO',
+  'BLOG',
+  'REVIEWS',
 ];
 
 /** Where a PRODUCT_SLIDER takes its products from. */
@@ -144,6 +156,11 @@ export interface IStoreSectionItem {
   subtitle: string;
   image_url: string;
   mobile_image_url: string;
+  /** The pictures for the store's dark look; blank keeps the ones above. */
+  dark_image_url: string;
+  dark_mobile_image_url: string;
+  /** A VIDEO's film: an mp4/webm file or a YouTube address. */
+  video_url: string;
   cta_label: string;
   link: string;
 }
@@ -178,6 +195,9 @@ const sectionItemSchema = new Schema<IStoreSectionItem>(
     subtitle: { type: String, default: '', trim: true, maxlength: 240 },
     image_url: { type: String, default: '', trim: true },
     mobile_image_url: { type: String, default: '', trim: true },
+    dark_image_url: { type: String, default: '', trim: true },
+    dark_mobile_image_url: { type: String, default: '', trim: true },
+    video_url: { type: String, default: '', trim: true, maxlength: 1000 },
     cta_label: { type: String, default: '', trim: true, maxlength: 40 },
     link: { type: String, default: '', trim: true, maxlength: 500 },
   },

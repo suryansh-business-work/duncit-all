@@ -2,3 +2,6 @@
 const t = (key: string) => key;
 
 export const useTranslation = () => ({ t });
+
+/** The roles a build names, or the console's own. */
+export const parseEnvRoles = (_raw: string | undefined, fallback: string[]) => fallback;

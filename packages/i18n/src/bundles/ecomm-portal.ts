@@ -39,6 +39,49 @@ export const ECOMM_PORTAL_BUNDLE: NestedCatalogue = {
       support: 'Support',
       storeTickets: 'Store tickets',
       sections: 'Sections',
+      legal: 'Legal',
+      complaints: 'Complaints & disputes',
+      legalDetails: 'Business & officer',
+    },
+
+    // Complaints and disputes raised on the pet store. Duncit's own grievances
+    // live in the Legal portal and never show here.
+    complaints: {
+      subtitle: 'Raised on the pet store. Each must be decided within one month; the shopper is emailed every time it moves.',
+      number: 'Complaint',
+      subject: 'Subject',
+      about: 'About',
+      decideBy: 'Decide by',
+      received: 'Received',
+      overdueOn: 'Overdue since {date}',
+      overdueAlert: {
+        one: '{count} complaint is past the legal time limit. Decide it first.',
+        other: '{count} complaints are past the legal time limit. Decide them first.',
+      },
+      empty: 'No complaints yet.',
+      search: 'Search number, order, name or email',
+      noOrder: 'Not about an order',
+      acknowledged: 'Acknowledged',
+      notAcknowledged: 'Not yet: the email has not gone out',
+      answer: 'Answer to the shopper',
+      answerHint: 'Emailed to the shopper when you resolve or reject it.',
+      willEmail: 'Saving emails this answer to {email}.',
+      history: 'History',
+      status: { received: 'Received', inReview: 'In review', resolved: 'Resolved', rejected: 'Rejected' },
+      category: {
+        delivery: 'Delivery',
+        damagedOrWrong: 'Damaged or wrong item',
+        qualityOrExpiry: 'Quality or expiry',
+        returnOrRefund: 'Return or refund',
+        priceOrPayment: 'Price or payment',
+        privacy: 'Privacy',
+        other: 'Something else',
+      },
+    },
+    legalDetails: {
+      subtitle: 'Shown on the pet store, as the consumer law requires. They are separate from Duncit’s own details in the Legal portal.',
+      business: 'Business details',
+      officer: 'Grievance Officer of the store',
     },
 
     // Words several screens share.

@@ -47,6 +47,8 @@ const FIXED_TITLES: Record<string, string> = {
   '/pet-pods': 'ecommStore.pods.title',
   '/search': 'ecommStore.shelf.shopTitle',
   '/contact': 'ecommStore.contact.title',
+  '/legal': 'ecommStore.legal.title',
+  '/grievance': 'ecommStore.complaint.title',
   '/track': 'ecommStore.track.title',
   '/cart': 'ecommStore.cart.title',
   '/account': 'ecommStore.account.title',

@@ -27,6 +27,8 @@ export const paths = {
   orderSuccess: (paymentDocId: string, key: string) =>
     `/order/success?payment=${encodeURIComponent(paymentDocId)}&key=${encodeURIComponent(key)}`,
   contact: '/contact',
+  legal: '/legal',
+  grievance: '/grievance',
   page: (slug: string) => `/pages/${slug}`,
 } as const;
 

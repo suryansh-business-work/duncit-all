@@ -119,13 +119,15 @@ interface HelpSectionProps {
   onNavigate: () => void;
 }
 
-/** Track an order, contact, the four built-in policies, and every page the operator wrote. */
+/** Track an order, contact, complaints, the legal page, the four built-in policies, and every page the operator wrote. */
 export function HelpSection({ pages, onNavigate }: Readonly<HelpSectionProps>) {
   const { t } = useStoreT();
   return (
     <List disablePadding subheader={<Heading>{t('ecommStore.menu.help')}</Heading>}>
       <MenuLink to={paths.track} label={t('ecommStore.menu.trackOrder')} onNavigate={onNavigate} testId="mobile-menu-track" />
       <MenuLink to={paths.contact} label={t('ecommStore.footer.contactUs')} onNavigate={onNavigate} testId="mobile-menu-contact" />
+      <MenuLink to={paths.grievance} label={t('ecommStore.complaint.title')} onNavigate={onNavigate} testId="mobile-menu-grievance" />
+      <MenuLink to={paths.legal} label={t('ecommStore.legal.title')} onNavigate={onNavigate} testId="mobile-menu-legal" />
       {POLICY_LINKS.map((p) => (
         <MenuLink key={p.slug} to={paths.page(p.slug)} label={t(p.labelKey)} onNavigate={onNavigate} testId={`mobile-menu-policy-${p.slug}`} />
       ))}

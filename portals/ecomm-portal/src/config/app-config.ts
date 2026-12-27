@@ -59,7 +59,6 @@ export const appConfig = {
       children: [
         { label: 'Sections', labelKey: 'ecommPortal.nav.sections', to: '/sections', icon: 'image' },
         { label: 'Reviews', labelKey: 'ecommPortal.nav.reviews', to: '/reviews', icon: 'feedback' },
-        { label: 'Policies & pages', labelKey: 'ecommPortal.nav.pages', to: '/pages', icon: 'article' },
       ],
     },
     {
@@ -70,6 +69,15 @@ export const appConfig = {
         { label: 'Abandoned carts', labelKey: 'ecommPortal.nav.carts', to: '/carts', icon: 'sales' },
         { label: 'Stock alerts', labelKey: 'ecommPortal.nav.stockAlerts', to: '/stock-alerts', icon: 'notifications' },
         { label: 'Autoship', labelKey: 'ecommPortal.nav.autoship', to: '/autoship', icon: 'timeline' },
+      ],
+    },
+    {
+      label: 'Legal', labelKey: 'ecommPortal.nav.legal',
+      icon: 'policy',
+      children: [
+        { label: 'Complaints & disputes', labelKey: 'ecommPortal.nav.complaints', to: '/legal/complaints', icon: 'feedback' },
+        { label: 'Business & officer', labelKey: 'ecommPortal.nav.legalDetails', to: '/legal/details', icon: 'policy' },
+        { label: 'Policies & pages', labelKey: 'ecommPortal.nav.pages', to: '/pages', icon: 'article' },
       ],
     },
     {

@@ -53,6 +53,8 @@ const WishlistPage = page(() => import('../pages/wishlist'), 'WishlistPage');
 const TrackPage = page(() => import('../pages/track'), 'TrackPage');
 const PolicyPage = page(() => import('../pages/info/PolicyPage'), 'PolicyPage');
 const ContactPage = page(() => import('../pages/info/ContactPage'), 'ContactPage');
+const LegalPage = page(() => import('../pages/legal/LegalPage'), 'LegalPage');
+const GrievancePage = page(() => import('../pages/legal/GrievancePage'), 'GrievancePage');
 const NotFoundPage = page(() => import('../pages/info/NotFoundPage'), 'NotFoundPage');
 
 interface PageHandle {
@@ -102,6 +104,8 @@ export const storeRoutes: RouteObject[] = [
       pageRoute(STORE_PATHS.track, TrackPage),
       pageRoute(STORE_PATHS.page, PolicyPage),
       pageRoute(STORE_PATHS.contact, ContactPage),
+      pageRoute(STORE_PATHS.legal, LegalPage),
+      pageRoute(STORE_PATHS.grievance, GrievancePage),
       { ...pageRoute('*', NotFoundPage), id: NOT_FOUND_ROUTE_ID },
     ],
   },

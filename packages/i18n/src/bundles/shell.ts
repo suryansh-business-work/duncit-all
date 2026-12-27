@@ -4141,5 +4141,32 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       // A payment claim ("money deducted, no booking") links the payment it is about.
       paymentId: 'Linked payment',
     },
+    // The business and Grievance Officer details the law wants published.
+    legalDetails: {
+      field: {
+        legal_name: 'Legal name',
+        entity_type: 'Business type',
+        registration_no: 'Registration number (CIN, LLPIN, Udyam)',
+        gstin: 'GSTIN',
+        registered_address: 'Registered address',
+        business_address: 'Business address, if different',
+        support_email: 'Customer support email',
+        support_phone: 'Customer support phone',
+        name: 'Officer’s name',
+        designation: 'Designation',
+        email: 'Email',
+        phone: 'Phone',
+        address: 'Office address',
+      },
+      gstinHint: 'Leave blank while the business is not GST registered.',
+      missing: 'Not published yet: {fields}. Customers see nothing here until you fill it in.',
+      updated: 'Last updated {when}',
+      required: 'This is required',
+      tooLong: 'Keep this to {max} characters',
+      gstinInvalid: 'Enter a valid 15-character GSTIN',
+      emailInvalid: 'Enter a valid email address',
+      phoneInvalid: 'Enter a valid phone number',
+      reasonRequired: 'Write what was decided and why before closing it',
+    },
   },
 };

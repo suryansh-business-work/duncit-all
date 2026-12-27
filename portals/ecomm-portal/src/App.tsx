@@ -30,6 +30,8 @@ import StockAlertsPage from './pages/stock-alerts/StockAlertsPage';
 import AutoshipPage from './pages/autoship/AutoshipPage';
 import SettingsPage from './pages/settings/SettingsPage';
 import PagesPage from './pages/pages/PagesPage';
+import ComplaintsPage from './pages/legal/ComplaintsPage';
+import LegalDetailsPage from './pages/legal/LegalDetailsPage';
 import PaymentLogsPage from './pages/logs/PaymentLogsPage';
 import SupportPage from './pages/support/SupportPage';
 
@@ -71,6 +73,8 @@ const SIGNED_IN: ReadonlyArray<{ path: string; element: ReactElement }> = [
   { path: '/stock-alerts', element: <StockAlertsPage /> },
   { path: '/autoship', element: <AutoshipPage /> },
   { path: '/pages', element: <PagesPage /> },
+  { path: '/legal/complaints', element: <ComplaintsPage /> },
+  { path: '/legal/details', element: <LegalDetailsPage /> },
   { path: '/logs/payments', element: <PaymentLogsPage /> },
   { path: '/support', element: <SupportPage /> },
   { path: '/settings', element: <SettingsPage /> },

@@ -1154,3 +1154,15 @@ export {
   type NotetakerNotesLanguage,
   type NotetakerStoredDeliveryRule,
 } from './notetaker-deliveries';
+export {
+  COMPLAINT_RESOLUTION_MAX,
+  LEGAL_DETAILS_FIELDS,
+  makeComplaintAnswerSchema,
+  makeLegalDetailsSchema,
+  missingLegalDetails,
+  toLegalDetailsValues,
+  type ComplaintAnswerValues,
+  type LegalDetailsField,
+  type LegalDetailsKind,
+  type LegalDetailsValues,
+} from './legal-details';

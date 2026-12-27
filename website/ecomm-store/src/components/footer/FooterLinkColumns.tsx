@@ -39,7 +39,7 @@ export function ShopColumn() {
   );
 }
 
-/** Track an order, contact, the policies (About lives in its own column) and the operator's pages. */
+/** Track an order, contact, complaints, the legal page, the policies (About lives in its own column) and the operator's pages. */
 export function HelpColumn() {
   const { t } = useStoreT();
   const { pages } = useNavigationData();
@@ -50,6 +50,12 @@ export function HelpColumn() {
       </Link>
       <Link component={RouterLink} to={paths.contact}>
         {t('ecommStore.footer.contactUs')}
+      </Link>
+      <Link component={RouterLink} to={paths.grievance}>
+        {t('ecommStore.complaint.title')}
+      </Link>
+      <Link component={RouterLink} to={paths.legal}>
+        {t('ecommStore.legal.title')}
       </Link>
       {POLICY_LINKS.filter((p) => p.slug !== 'about').map((p) => (
         <Link key={p.slug} component={RouterLink} to={paths.page(p.slug)}>

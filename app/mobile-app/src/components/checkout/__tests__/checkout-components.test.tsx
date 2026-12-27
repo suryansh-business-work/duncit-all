@@ -38,15 +38,27 @@ describe('OrderSummary', () => {
 
   it('takes the ticket price apart: pod, platform fee and GST, all inside the total', () => {
     const pod = { id: 'p1', pod_title: 'Pod', pod_images_and_videos: [] } as never;
-    const paid: CheckoutBreakup = { subtotal: 1000, fee: 50, gst: 180, total: 1180, currency: '₹', feePct: 5, gstPct: 18 };
+    const paid: CheckoutBreakup = {
+      subtotal: 1000,
+      fee: 50,
+      gst: 180,
+      total: 1180,
+      currency: '₹',
+      feePct: 5,
+      gstPct: 18,
+    };
     const view = renderWithProviders(<OrderSummary pod={pod} breakup={paid} />);
     expect(screen.getByText('Your ticket price of ₹1180.00 includes')).toBeOnTheScreen();
     expect(screen.getByTestId('included-pod-price')).toHaveTextContent('Pod price₹950.00');
-    expect(screen.getByTestId('included-platform-fee')).toHaveTextContent('Platform fee (5%)₹50.00');
+    expect(screen.getByTestId('included-platform-fee')).toHaveTextContent(
+      'Platform fee (5%)₹50.00',
+    );
     expect(screen.getByTestId('included-gst')).toHaveTextContent('GST (18%)₹180.00');
     expect(screen.getByText('₹1180.00')).toBeOnTheScreen();
 
-    view.rerender(<OrderSummary pod={pod} breakup={{ ...paid, gst: 0, gstPct: 0, subtotal: 1180, fee: 59 }} />);
+    view.rerender(
+      <OrderSummary pod={pod} breakup={{ ...paid, gst: 0, gstPct: 0, subtotal: 1180, fee: 59 }} />,
+    );
     expect(screen.getByTestId('included-pod-price')).toHaveTextContent('Pod price₹1121.00');
     expect(screen.queryByTestId('included-gst')).toBeNull();
 

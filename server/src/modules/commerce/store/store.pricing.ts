@@ -54,6 +54,8 @@ export interface StoreLine {
   name: string;
   slug: string;
   image_url: string;
+  /** The product's own cover, whichever option was picked: the picture its shelf card shows. */
+  cover_url: string;
   brand_name: string;
   quantity: number;
   requested_qty: number;
@@ -94,6 +96,7 @@ function blankLine(input: StoreLineInput, issue: StoreLineIssue): StoreLine {
     name: '',
     slug: '',
     image_url: '',
+    cover_url: '',
     brand_name: '',
     quantity: 0,
     requested_qty: input.qty,
@@ -140,6 +143,7 @@ function buildLine(input: StoreLineInput, p: any, settings: IStoreSettings): Sto
     name: listing.title || p.product_name,
     slug: listing.slug,
     image_url: image,
+    cover_url: p.images?.find(Boolean) ?? image,
     brand_name: p.brand_name ?? '',
     quantity,
     requested_qty: requested,
@@ -499,6 +503,8 @@ export const lineOut = (l: StoreLine) => ({
   line_total: l.gross,
   available: l.available,
   max_qty: l.max_qty,
+  /** Units held by sets; only the cart knows, and says so there. */
+  set_quantity: 0,
   cod_available: l.cod_available,
   issue: l.issue,
 });

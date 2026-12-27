@@ -26,7 +26,7 @@ const comboOut = (combo: IStoreCombo, lines: StoreLine[]) => {
     offer_type: combo.offer_type,
     offer_value: combo.offer_value,
     allow_coupon: combo.allow_coupon,
-    items: lines.map((line) => ({ ...lineOut(line), quantity: line.requested_qty })),
+    items: lines.map((line) => ({ ...lineOut(line), image_url: line.cover_url, quantity: line.requested_qty })),
     items_total,
     price: round2(items_total - saving),
     saving,
@@ -50,11 +50,21 @@ async function pricedCombos(combos: IStoreCombo[]) {
   });
 }
 
+/** Only what a shopper can really get: it saves something, and every product is still on the shelf. */
+const worthShowing = (c: ReturnType<typeof comboOut>) => c.saving > 0 && c.items.every((i) => i.issue !== 'UNAVAILABLE' && i.issue !== 'VARIANT_GONE');
+
 /** What shoppers see: live combos that save something and whose products are all on the shelf. */
 export async function storeCombos(limit = MAX_LISTED) {
   const rows = await StoreComboModel.find(liveCombo()).sort(ORDER).limit(MAX_LISTED).lean<IStoreCombo[]>();
-  const shown = (await pricedCombos(rows)).filter((c) => c.saving > 0 && c.items.every((i) => i.issue !== 'UNAVAILABLE' && i.issue !== 'VARIANT_GONE'));
+  const shown = (await pricedCombos(rows)).filter(worthShowing);
   return shown.slice(0, Math.max(1, limit));
+}
+
+/** One live combo by its page address; null when there is none to show. */
+export async function storeComboBySlug(slug: string) {
+  const row = await StoreComboModel.findOne({ ...liveCombo(), slug: scalarText(slug).toLowerCase().trim() }).lean<IStoreCombo>();
+  const [combo] = await pricedCombos(row ? [row] : []);
+  return combo && worthShowing(combo) ? combo : null;
 }
 
 /** The live combo a shopper asked to put in the cart. */

@@ -858,6 +858,13 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     page_size: Int!
   }
 
+  type StoreNamedBreedCount {
+    name: String!
+    pet: StoreBreedPet!
+    "How many shoppers typed it."
+    count: Int!
+  }
+
   input StoreBreedInput {
     name: String!
     pet: StoreBreedPet!
@@ -1136,6 +1143,8 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     storeAdminCombos: [StoreCombo!]!
     "Every breed on the breed page with its votes, live or not."
     storeAdminBreeds: [StoreBreed!]!
+    "Breeds shoppers typed under Other because they are not on the list, most asked for first."
+    storeAdminNamedBreeds: [StoreNamedBreedCount!]!
     "The first-order popup's settings: whether it is on, its coupon code, timing and words."
     storeAdminOfferPopup: StoreOfferPopupSettings!
     "With agreed, only the people who said yes to that channel."
@@ -1271,6 +1280,8 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     storeReorderCombos(ids: [ID!]!): Boolean!
     storeSaveBreed(id: ID, input: StoreBreedInput!): StoreBreed!
     storeDeleteBreed(id: ID!): Boolean!
+    "Drop a typed name that is no breed."
+    storeDismissNamedBreed(name: String!, pet: StoreBreedPet!): Boolean!
     storeReorderBreeds(ids: [ID!]!): Boolean!
     storeSaveOfferPopup(input: StoreOfferPopupInput!): StoreOfferPopupSettings!
     storeDeleteOfferContact(id: ID!): Boolean!

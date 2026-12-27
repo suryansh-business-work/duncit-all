@@ -127,9 +127,10 @@ describe('migrateHomeDesign', () => {
     await getStoreSettings();
     await migrateHomeDesign();
     const breeds = await StoreBreedModel.find({}).lean();
-    expect(breeds).toHaveLength(24);
+    expect(breeds).toHaveLength(67);
     expect(breeds.every((b) => b.votes === 0 && b.image_url.startsWith('https://'))).toBe(true);
-    expect(breeds.filter((b) => b.pet === 'CAT')).toHaveLength(6);
+    expect(breeds.filter((b) => b.pet === 'CAT')).toHaveLength(16);
+    expect(new Set(breeds.map((b) => b.slug)).size).toBe(67);
     await StoreBreedModel.deleteMany({ name: { $ne: 'Pug' } });
     await StoreSettingsModel.updateOne({}, { $set: { home_design: 2 } });
     await migrateHomeDesign();

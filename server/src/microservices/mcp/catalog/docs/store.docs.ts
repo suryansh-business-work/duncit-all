@@ -418,6 +418,10 @@ export const STORE_ADMIN_DOCS: FieldDocs = {
     summary: `${OPS} Delete a breed and every vote for it, for good; switch it off to keep them.`,
     args: { id: 'The breed, from ecomm_store_store_admin_breeds.' },
   },
+  'MUTATION:storeDismissNamedBreed': {
+    summary: `${OPS} Drop a name shoppers typed under Other that is no breed. To accept one, save it with ecomm_store_store_save_breed: everyone who typed it then has a vote.`,
+    args: { name: 'The name, from ecomm_store_store_admin_named_breeds.', pet: 'DOG or CAT, as listed there.' },
+  },
   'MUTATION:storeReorderBreeds': {
     summary: `${OPS} Set the order the breeds appear in.`,
     args: { ids: REORDER_IDS, 'ids[]': 'A breed id from ecomm_store_store_admin_breeds.' },
@@ -435,8 +439,16 @@ export const STORE_ADMIN_DOCS: FieldDocs = {
     summary: 'Put one full set of a combo in the cart: all of its products, or none when one is sold out.',
     args: { cart_token: CART_TOKEN, combo_id: 'The combo, from ecomm_store_store_combos.' },
   },
+  'MUTATION:storeRemoveComboFromCart': {
+    summary: 'Take one set of a combo out of the cart. A product of a set leaves only this way; extra units of it stay.',
+    args: { cart_token: CART_TOKEN, combo_id: "The combo, from the cart's sets." },
+  },
+  'MUTATION:storeNameBreed': {
+    summary: 'Say the signed-in person has a breed that is not on the list; one that is on it is voted for instead. Only for what they said themselves.',
+    args: { name: 'The breed as they call it. Up to 60 characters.', pet: 'DOG or CAT.' },
+  },
   'MUTATION:storeVoteBreed': {
-    summary: 'Say the person has a breed, or take it back. Repeating it changes nothing. Only for what the person said themselves.',
+    summary: 'Say the signed-in person has a breed, or take it back. Repeating it changes nothing. Only for what the person said themselves.',
     args: { cart_token: CART_TOKEN, breed_id: 'The breed, from ecomm_store_store_breeds.', voted: 'True to say they have one, false to take it back.' },
   },
   'MUTATION:storeClaimOffer': {

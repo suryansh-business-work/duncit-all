@@ -1212,6 +1212,14 @@ export const ECOMM_PORTAL_BUNDLE: NestedCatalogue = {
       photo: 'Photo',
       photoHint: 'Shown in a circle: keep the face in the middle.',
       activeHint: 'Switched off, the store hides the breed and keeps its votes',
+      namedTitle: 'Asked for by shoppers',
+      namedHint: 'Typed under Other because the breed is not on the list. Add one, and everyone who typed it has a vote for it.',
+      namedCount: { one: '1 shopper', other: '{count} shoppers' },
+      namedAdd: 'Add to list',
+      namedAddOne: 'Add {name} to the list',
+      namedDismiss: 'Dismiss',
+      namedDismissOne: 'Dismiss {name}',
+      namedDismissed: 'Name dismissed',
     },
 
     offerPopup: {

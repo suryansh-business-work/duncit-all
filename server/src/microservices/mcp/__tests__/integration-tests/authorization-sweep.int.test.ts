@@ -49,13 +49,12 @@ const PET_STORE_SHOPPER = [
   'storeClearCart',
   'storeCreateSupportTicket',
   'storePlaceOrder',
+  'storeRemoveComboFromCart',
   'storeReplySupportTicket',
   'storeRequestReturn',
   'storeSetCartQty',
   'storeSubscribeStockAlert',
   'storeToggleWishlist',
-  // One vote per shopper per breed, under the same cart secret; rate-limited.
-  'storeVoteBreed',
 ];
 // storeVerifyPayment, verifyVenueFoodOrderPayment and storeRecordView never become tools
 // (catalog/denylist.ts): a payment signature and a product view belong to the shopper's own page.
@@ -174,12 +173,14 @@ const MEMBER_MUTATIONS: Readonly<Record<string, string>> = {
     'storeCancelSubscription',
     'storeCreateSubscription',
     'storeMergeGuest',
+    'storeNameBreed',
     'storePauseSubscription',
     'storeSkipSubscription',
     'storeSubmitFeedback',
     'storeSubmitReview',
     'storeSubscriptionOrderNow',
     'storeUpdateSubscription',
+    'storeVoteBreed',
   ]),
   ...allow('pod challenges: players and hosts act on a challenge they belong to (checked after it loads)', CHALLENGE_PLAY),
   ...allow('their own account, wallet, verification and preferences', OWN_ACCOUNT),

@@ -464,7 +464,7 @@ async function resultFor(payment: IPayment, status: string, accessKey: string, r
 async function markConverted(ownerKey: string, paymentId: unknown) {
   await StoreCartModel.updateOne(
     { owner_key: ownerKey },
-    { $set: { items: [], coupon_code: '', converted_payment_id: paymentId, last_activity_at: new Date() } }
+    { $set: { items: [], sets: [], coupon_code: '', converted_payment_id: paymentId, last_activity_at: new Date() } }
   );
 }
 

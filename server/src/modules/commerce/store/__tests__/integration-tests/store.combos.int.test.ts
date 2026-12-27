@@ -134,13 +134,90 @@ describe('what a shopper sees', () => {
   });
 });
 
+describe('a combo’s own page', () => {
+  it('opens by its address while it is live, with every product’s cover picture', async () => {
+    const bag = await product('Bag', 100, { images: ['https://img.duncit.com/cover.webp'], variant_option: 'Size', variants: [{ option_label: '1 kg', sku: 'BG-1', unit_cost: 100, inventory_count: 5, images: ['https://img.duncit.com/photo.jpg'] }] });
+    const combo = await save(input([{ product_id: bag._id, variant_id: String(bag.variants[0]._id), qty: 2 }]));
+    expect(await Query.storeCombo(undefined, { slug: ' Puppy-Starter ' })).toMatchObject({ id: combo.id, items: [{ name: 'Bag', quantity: 2, image_url: 'https://img.duncit.com/cover.webp' }] });
+    expect(await storeStorefrontService.sitemap()).toContainEqual({ kind: 'COMBO', slug: 'puppy-starter', updated_at: null });
+    expect(await Query.storeCombo(undefined, { slug: 'nothing' })).toBeNull();
+    await StoreProductModel.updateOne({ _id: bag._id }, { $set: { status: 'DRAFT' } });
+    expect(await Query.storeCombo(undefined, { slug: 'puppy-starter' })).toBeNull();
+  });
+});
+
 describe('in the cart', () => {
   const add = (comboId: string) => Mutation.storeAddComboToCart(undefined, { cart_token: TOKEN, combo_id: comboId }, guest);
+  const remove = (comboId: string) => Mutation.storeRemoveComboFromCart(undefined, { cart_token: TOKEN, combo_id: comboId }, guest);
+  const setQty = (product_id: unknown, qty: number) => Mutation.storeSetCartQty(undefined, { cart_token: TOKEN, product_id: String(product_id), qty }, guest);
+  const shape = (cart: { lines: { name: string; quantity: number; set_quantity: number }[]; sets: { name: string; quantity: number }[] }) => ({
+    lines: cart.lines.map((l) => [l.name, l.quantity, l.set_quantity]),
+    sets: cart.sets.map((set) => [set.name, set.quantity]),
+  });
+
+  it('keeps a set together: extras come and go, the set’s own units do not', async () => {
+    const { combo, food, bowl } = await starter();
+    const cart = await add(combo.id);
+    expect(cart.sets).toEqual([{ combo_id: combo.id, name: 'Puppy starter', slug: 'puppy-starter', quantity: 1, items: [food, bowl].map((p) => ({ product_id: String(p._id), variant_id: '', quantity: 1, image_url: '' })) }]);
+    expect(shape(await setQty(food._id, 3))).toEqual({ lines: [['Food', 3, 1], ['Bowl', 1, 1]], sets: [['Puppy starter', 1]] });
+    expect(shape(await setQty(food._id, 1)).lines[0]).toEqual(['Food', 1, 1]);
+    await expect(setQty(food._id, 0)).rejects.toThrow('This product is part of a set in your cart');
+    await expect(setQty(bowl._id, -4)).rejects.toThrow('This product is part of a set in your cart');
+  });
+
+  it('takes one set out at a time, leaving the extra units, and nothing for a set that is not there', async () => {
+    const { combo, food } = await starter();
+    await add(combo.id);
+    expect(shape(await add(combo.id)).sets).toEqual([['Puppy starter', 2]]);
+    await setQty(food._id, 3);
+    expect(shape(await remove(combo.id))).toEqual({ lines: [['Food', 2, 1], ['Bowl', 1, 1]], sets: [['Puppy starter', 1]] });
+    const empty = { lines: [['Food', 1, 0]], sets: [] };
+    expect(shape(await remove(combo.id))).toEqual(empty);
+    expect(shape(await remove(combo.id))).toEqual(empty);
+  });
+
+  it('counts a unit towards one set only, when two sets share a product', async () => {
+    const { combo, food, bowl } = await starter();
+    const rope = await product('Rope', 100);
+    const second = await save(input([{ product_id: food._id }, { product_id: rope._id }], { name: 'Play' }));
+    await add(combo.id);
+    expect(shape(await add(second.id))).toEqual({ lines: [['Food', 2, 2], ['Bowl', 1, 1], ['Rope', 1, 1]], sets: [['Puppy starter', 1], ['Play', 1]] });
+    await expect(setQty(food._id, 1)).rejects.toThrow('part of a set');
+    expect(shape(await remove(second.id))).toEqual({ lines: [['Food', 1, 1], ['Bowl', 1, 1]], sets: [['Puppy starter', 1]] });
+    expect(String(bowl._id)).toMatch(/./);
+  });
+
+  it('lets go of the products when the combo ends or grows', async () => {
+    const { combo, food, bowl } = await starter();
+    await add(combo.id);
+    await save(input([{ product_id: food._id, qty: 2 }, { product_id: bowl._id }]), combo.id);
+    expect(shape(await setQty(food._id, 1)).sets).toEqual([]);
+    const rope = await product('Rope', 100);
+    await save(input([{ product_id: food._id }, { product_id: bowl._id }, { product_id: rope._id }]), combo.id);
+    expect(shape(await setQty(food._id, 1)).sets).toEqual([]);
+    await save(input([{ product_id: food._id }, { product_id: bowl._id }], { is_active: false }), combo.id);
+    expect(shape(await setQty(food._id, 0))).toEqual({ lines: [['Bowl', 1, 0]], sets: [] });
+  });
+
+  it('forgets its sets when it is emptied, and brings a guest’s along at sign-in', async () => {
+    const { combo } = await starter();
+    const [play, buyer] = [await save(input([{ product_id: (await product('Rope', 100))._id, qty: 2 }], { name: 'Play' })), { user: { id: new Types.ObjectId().toHexString(), roles: [] } } as unknown as GraphQLContext];
+    await add(combo.id);
+    await add(play.id);
+    await Mutation.storeAddComboToCart(undefined, { combo_id: combo.id }, buyer);
+    const merged = await Mutation.storeMergeGuest(undefined, { cart_token: TOKEN }, buyer);
+    expect(shape(merged)).toEqual({ lines: [['Food', 1, 1], ['Bowl', 1, 1], ['Rope', 2, 2]], sets: [['Puppy starter', 1], ['Play', 1]] });
+    expect(await Mutation.storeClearCart(undefined, {}, buyer)).toMatchObject({ lines: [], sets: [] });
+    expect((await StoreCartModel.findOne({ owner_key: `u:${buyer.user?.id}` }).lean())?.sets).toEqual([]);
+  });
 
   it('puts the whole set in and takes the saving off, however the products got there', async () => {
     const { combo, food, bowl } = await starter();
     expect(await add(combo.id)).toMatchObject({ item_count: 2, items_total: 358, combo_discount: 35, combos: [{ combo_id: combo.id, name: 'Puppy starter', times: 1, saving: 35 }] });
     expect(await add(combo.id)).toMatchObject({ item_count: 4, combo_discount: 70 });
+    await remove(combo.id);
+    await remove(combo.id);
+    for (const p of [food, bowl]) await Mutation.storeAddToCart(undefined, { cart_token: TOKEN, product_id: String(p._id), qty: 1 }, guest);
     const one = await Mutation.storeSetCartQty(undefined, { cart_token: TOKEN, product_id: String(bowl._id), qty: 0 }, guest);
     expect(one).toMatchObject({ combo_discount: 0, combos: [] });
     expect(await Mutation.storeAddToCart(undefined, { cart_token: TOKEN, product_id: String(bowl._id), qty: 1 }, guest)).toMatchObject({ combo_discount: 35 });

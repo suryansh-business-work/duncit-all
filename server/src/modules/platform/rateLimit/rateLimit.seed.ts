@@ -201,7 +201,7 @@ const SEED_RULES = [
     surface: 'ALL',
     app: '*',
     channel: 'GRAPHQL',
-    operations: ['storeVoteBreed', 'storeClaimOffer'],
+    operations: ['storeVoteBreed', 'storeNameBreed', 'storeClaimOffer'],
     key_by: 'IP',
     algorithm: 'SLIDING_WINDOW',
     limit: 40,

@@ -33600,11 +33600,15 @@ export type Mutation = {
   storeDeleteServiceablePincode: Scalars['Boolean']['output'];
   /** Delete a warehouse ShipRocket does not hold and no product ships from. */
   storeDeleteWarehouse: Scalars['Boolean']['output'];
+  /** Drop a typed name that is no breed. */
+  storeDismissNamedBreed: Scalars['Boolean']['output'];
   /** Apply a packaging CSV, matched by product or variant SKU. */
   storeImportPackaging: StorePackagingImportResult;
   storeMarkCodCollected: ProductOrder;
   /** After signing in: fold the guest cart + wishlist into the account's. */
   storeMergeGuest: StoreCart;
+  /** Say you have a breed that is not on the list. One that is on it is voted for instead. Needs a signed-in shopper. */
+  storeNameBreed: StoreNamedBreed;
   storePauseSubscription: StoreSubscription;
   storePlaceOrder: StorePlaceOrderResult;
   storeRecordView: Scalars['Boolean']['output'];
@@ -33612,6 +33616,8 @@ export type Mutation = {
   /** Add a warehouse to the ShipRocket account as a pickup address. */
   storeRegisterWarehouse: BrandPickupLocation;
   storeRemindCart: Scalars['Boolean']['output'];
+  /** Take one set of a combo out of the cart. Extra units of its products stay. */
+  storeRemoveComboFromCart: StoreCart;
   storeReorderBanners: Scalars['Boolean']['output'];
   storeReorderBlogPosts: Scalars['Boolean']['output'];
   storeReorderBrands: Scalars['Boolean']['output'];
@@ -33693,7 +33699,7 @@ export type Mutation = {
   storeUpdateSubscription: StoreSubscription;
   storeVerifyCodOtp: Scalars['Boolean']['output'];
   storeVerifyPayment: StorePlaceOrderResult;
-  /** Say you have a breed (voted true) or take it back; repeating it changes nothing. Answers with the breed's new count. */
+  /** Say you have a breed (voted true) or take it back; repeating it changes nothing. Needs a signed-in shopper. Answers with the breed's new count. */
   storeVoteBreed: StoreBreed;
   /** Submit an Aadhaar card for review — moves AADHAAR to PENDING. The number is checked (shape and checksum) and only its last four digits are kept. */
   submitAadhaarVerification: Verification;
@@ -43168,6 +43174,12 @@ export type MutationStoreDeleteWarehouseArgs = {
 };
 
 
+export type MutationStoreDismissNamedBreedArgs = {
+  name: Scalars['String']['input'];
+  pet: StoreBreedPet;
+};
+
+
 export type MutationStoreImportPackagingArgs = {
   rows: Array<StorePackagingImportRow>;
 };
@@ -43180,6 +43192,12 @@ export type MutationStoreMarkCodCollectedArgs = {
 
 export type MutationStoreMergeGuestArgs = {
   cart_token?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationStoreNameBreedArgs = {
+  name: Scalars['String']['input'];
+  pet: StoreBreedPet;
 };
 
 
@@ -43211,6 +43229,12 @@ export type MutationStoreRegisterWarehouseArgs = {
 
 export type MutationStoreRemindCartArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationStoreRemoveComboFromCartArgs = {
+  cart_token?: InputMaybe<Scalars['String']['input']>;
+  combo_id: Scalars['ID']['input'];
 };
 
 
@@ -58733,6 +58757,8 @@ export type Query = {
   storeAdminFeedback: Array<StoreFeedback>;
   /** Every live storefront page the store's data makes (pets, aisles, collections, brands, pages), for link pickers. */
   storeAdminLinkTargets: Array<StoreLinkTarget>;
+  /** Breeds shoppers typed under Other because they are not on the list, most asked for first. */
+  storeAdminNamedBreeds: Array<StoreNamedBreedCount>;
   /** The first-order popup's settings: whether it is on, its coupon code, timing and words. */
   storeAdminOfferPopup: StoreOfferPopupSettings;
   storeAdminOrder: StoreAdminOrder;
@@ -58779,6 +58805,8 @@ export type Query = {
   /** COD orders of the last N days and the cash collected on them. */
   storeCodLedger: StoreCodLedger;
   storeCollection?: Maybe<StoreCollectionPage>;
+  /** One live combo by its page address; null when there is none, or it has ended. */
+  storeCombo?: Maybe<StoreCombo>;
   /** The live combos, in the operator's order. */
   storeCombos: Array<StoreCombo>;
   /** The codes the operator shows on the store, best first. */
@@ -65942,6 +65970,11 @@ export type QueryStoreCodLedgerArgs = {
 
 
 export type QueryStoreCollectionArgs = {
+  slug: Scalars['String']['input'];
+};
+
+
+export type QueryStoreComboArgs = {
   slug: Scalars['String']['input'];
 };
 
@@ -78056,6 +78089,8 @@ export type StoreCart = {
   min_order_value: Scalars['Float']['output'];
   mrp_total: Scalars['Float']['output'];
   savings: Scalars['Float']['output'];
+  /** The combos added as sets, each with the products that belong to it. */
+  sets: Array<StoreCartSet>;
 };
 
 export type StoreCartLine = {
@@ -78075,6 +78110,8 @@ export type StoreCartLine = {
   /** Units that will be bought — capped by stock and the per-order limit. */
   quantity: Scalars['Int']['output'];
   requested_qty: Scalars['Int']['output'];
+  /** Units held by the sets in the cart: the quantity cannot go below this. 0 outside the cart. */
+  set_quantity: Scalars['Int']['output'];
   slug: Scalars['String']['output'];
   unit_price: Scalars['Float']['output'];
   variant_id: Scalars['String']['output'];
@@ -78093,6 +78130,28 @@ export type StoreCartRow = {
   phone: Scalars['String']['output'];
   reminded_at?: Maybe<Scalars['String']['output']>;
   value: Scalars['Float']['output'];
+};
+
+/** A combo added to the cart as one set. Its products are in lines too; they leave only with the set. */
+export type StoreCartSet = {
+  __typename?: 'StoreCartSet';
+  combo_id: Scalars['ID']['output'];
+  items: Array<StoreCartSetItem>;
+  name: Scalars['String']['output'];
+  /** How many of this set the cart holds. */
+  quantity: Scalars['Int']['output'];
+  slug: Scalars['String']['output'];
+};
+
+/** One product of a set in the cart. */
+export type StoreCartSetItem = {
+  __typename?: 'StoreCartSetItem';
+  /** The product's cover, as on its shelf card. */
+  image_url: Scalars['String']['output'];
+  product_id: Scalars['ID']['output'];
+  /** The units that belong to the set; the cart line may hold more. */
+  quantity: Scalars['Int']['output'];
+  variant_id: Scalars['String']['output'];
 };
 
 export type StoreCartTablePage = {
@@ -79004,6 +79063,23 @@ export type StoreListingPublishResult = {
   platform: AppBuildPlatform;
   /** Google Play: the whole listing. App Store: description, keywords, URLs, screenshots and review contact; false when no App Store version is open, so they go with the next release. */
   version_details_sent: Scalars['Boolean']['output'];
+};
+
+/** What naming a breed did. */
+export type StoreNamedBreed = {
+  __typename?: 'StoreNamedBreed';
+  /** The breed it matched on the list, now voted for; null when it is a new one. */
+  breed?: Maybe<StoreBreed>;
+  /** The name as it was kept. */
+  name: Scalars['String']['output'];
+};
+
+export type StoreNamedBreedCount = {
+  __typename?: 'StoreNamedBreedCount';
+  /** How many shoppers typed it. */
+  count: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+  pet: StoreBreedPet;
 };
 
 /** A header or footer link: a same-site path or an https URL. */
@@ -80101,10 +80177,13 @@ export type StoreSearchPage = {
   brands: Array<StoreBrandCount>;
   facets: Array<StoreFacetPanel>;
   items: Array<StoreProductCard>;
+  /** How many of these products are on sale; 0 means the on-sale filter would show nothing. */
+  on_sale_count: Scalars['Int']['output'];
   page: Scalars['Int']['output'];
   page_size: Scalars['Int']['output'];
   pet_types: Array<StorePetCount>;
   price_max: Scalars['Float']['output'];
+  /** The cheapest and dearest of this search, before its own price filter, so a range can be widened again. */
   price_min: Scalars['Float']['output'];
   sort: StoreSort;
   total: Scalars['Int']['output'];
@@ -80388,6 +80467,7 @@ export type StoreSitemapKind =
   | 'BRAND'
   | 'CATEGORY'
   | 'COLLECTION'
+  | 'COMBO'
   | 'PAGE'
   | 'PET_TYPE'
   | 'PRODUCT';

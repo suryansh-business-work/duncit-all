@@ -324,8 +324,11 @@ export const storeTypeDefs = /* GraphQL */ `
     page: Int!
     page_size: Int!
     sort: StoreSort!
+    "The cheapest and dearest of this search, before its own price filter, so a range can be widened again."
     price_min: Float!
     price_max: Float!
+    "How many of these products are on sale; 0 means the on-sale filter would show nothing."
+    on_sale_count: Int!
     brands: [StoreBrandCount!]!
     facets: [StoreFacetPanel!]!
     pet_types: [StorePetCount!]!
@@ -766,6 +769,7 @@ export const storeTypeDefs = /* GraphQL */ `
     BRAND
     PAGE
     BLOG
+    COMBO
   }
 
   type StoreSitemapEntry {
@@ -800,6 +804,8 @@ export const storeTypeDefs = /* GraphQL */ `
     line_total: Float!
     available: Int!
     max_qty: Int!
+    "Units held by the sets in the cart: the quantity cannot go below this. 0 outside the cart."
+    set_quantity: Int!
     cod_available: Boolean!
     issue: StoreLineIssue
   }
@@ -908,9 +914,39 @@ export const storeTypeDefs = /* GraphQL */ `
     sort_order: Int!
   }
 
+  "One product of a set in the cart."
+  type StoreCartSetItem {
+    product_id: ID!
+    variant_id: String!
+    "The units that belong to the set; the cart line may hold more."
+    quantity: Int!
+    "The product's cover, as on its shelf card."
+    image_url: String!
+  }
+
+  "A combo added to the cart as one set. Its products are in lines too; they leave only with the set."
+  type StoreCartSet {
+    combo_id: ID!
+    name: String!
+    slug: String!
+    "How many of this set the cart holds."
+    quantity: Int!
+    items: [StoreCartSetItem!]!
+  }
+
+  "What naming a breed did."
+  type StoreNamedBreed {
+    "The name as it was kept."
+    name: String!
+    "The breed it matched on the list, now voted for; null when it is a new one."
+    breed: StoreBreed
+  }
+
   type StoreCart {
     id: ID!
     lines: [StoreCartLine!]!
+    "The combos added as sets, each with the products that belong to it."
+    sets: [StoreCartSet!]!
     item_count: Int!
     items_total: Float!
     mrp_total: Float!
@@ -1319,6 +1355,8 @@ export const storeTypeDefs = /* GraphQL */ `
     storeCartSuggestions(cart_token: String): [StoreProductCard!]!
     "The live combos, in the operator's order."
     storeCombos: [StoreCombo!]!
+    "One live combo by its page address; null when there is none, or it has ended."
+    storeCombo(slug: String!): StoreCombo
     "The codes the operator shows on the store, best first."
     storeCoupons: [StorePublicCoupon!]!
     "The breeds on the breed page, in the operator's order."
@@ -1352,10 +1390,14 @@ export const storeTypeDefs = /* GraphQL */ `
     storeAddToCart(cart_token: String, product_id: ID!, variant_id: String, qty: Int!): StoreCart!
     "Put one full set of a combo in the cart."
     storeAddComboToCart(cart_token: String, combo_id: ID!): StoreCart!
+    "Take one set of a combo out of the cart. Extra units of its products stay."
+    storeRemoveComboFromCart(cart_token: String, combo_id: ID!): StoreCart!
     "Ask for the popup's code. It is given whether or not offers are agreed to."
     storeClaimOffer(input: StoreClaimOfferInput!): StoreClaimedOffer!
-    "Say you have a breed (voted true) or take it back; repeating it changes nothing. Answers with the breed's new count."
+    "Say you have a breed (voted true) or take it back; repeating it changes nothing. Needs a signed-in shopper. Answers with the breed's new count."
     storeVoteBreed(cart_token: String, breed_id: ID!, voted: Boolean!): StoreBreed!
+    "Say you have a breed that is not on the list. One that is on it is voted for instead. Needs a signed-in shopper."
+    storeNameBreed(name: String!, pet: StoreBreedPet!): StoreNamedBreed!
     "Set a line's quantity; 0 removes it."
     storeSetCartQty(cart_token: String, product_id: ID!, variant_id: String, qty: Int!): StoreCart!
     storeClearCart(cart_token: String): StoreCart!

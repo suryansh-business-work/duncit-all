@@ -363,6 +363,12 @@ async function bootstrap() {
     const result = await migrateHomeDesign();
     if (result.sections_added > 0) logs.server.info('bootstrap', 'storeHomeDesign', result);
   });
+  // More breeds, example combos and shelf filters for a store already laid out, once.
+  await safeSeed('storeContent', async () => {
+    const { migrateStoreContent } = await import('@modules/commerce/store/store.content.migration');
+    const result = await migrateStoreContent();
+    if (result.batch_added > 0) logs.server.info('bootstrap', 'storeContent', result);
+  });
   // Pet-store tickets leave Duncit's support queue for the store's own.
   await safeSeed('storeTickets', async () => {
     const { moveStoreTickets } = await import('@modules/commerce/storeSupport/storeTicket.migration');

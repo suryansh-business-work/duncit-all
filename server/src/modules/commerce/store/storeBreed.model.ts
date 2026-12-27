@@ -52,3 +52,27 @@ const breedVoteSchema = new Schema<IStoreBreedVote>(
 breedVoteSchema.index({ owner_key: 1, breed_id: 1 }, { unique: true });
 
 export const StoreBreedVoteModel = model<IStoreBreedVote>('StoreBreedVote', breedVoteSchema);
+
+/** A breed a shopper typed because it was not on the list. Listing it turns every one into a vote. */
+export interface IStoreNamedBreed {
+  _id: Types.ObjectId;
+  owner_key: string;
+  pet: StoreBreedPet;
+  name: string;
+  slug: string;
+  created_at: Date;
+}
+
+const namedBreedSchema = new Schema<IStoreNamedBreed>(
+  {
+    owner_key: { type: String, required: true },
+    pet: { type: String, enum: STORE_BREED_PETS, required: true },
+    name: { type: String, required: true, trim: true, maxlength: 60 },
+    slug: { type: String, required: true, maxlength: 80 },
+  },
+  { timestamps: { createdAt: 'created_at', updatedAt: false }, collection: 'store_named_breeds' }
+);
+// Typing the same breed again changes nothing.
+namedBreedSchema.index({ slug: 1, pet: 1, owner_key: 1 }, { unique: true });
+
+export const StoreNamedBreedModel = model<IStoreNamedBreed>('StoreNamedBreed', namedBreedSchema);

@@ -8,6 +8,7 @@ import { StoreStockAlertModel } from './storeReturn.model';
 import { getStoreSettings } from './storeSettings.model';
 import { cardsFor, listedFilter } from './store.catalog.service';
 import { mergeBreedVotes } from './store.breeds.service';
+import { heldSetOut, loadHeldSets, setsWith, unitsInSets } from './store.cart.sets';
 import { liveComboById } from './store.combos.service';
 import { lineOut, priceStoreCart, resolveStoreLines } from './store.pricing';
 import { availableFor, findVariant } from './store.product';
@@ -44,10 +45,12 @@ async function cartView(cart: IStoreCart, userId: string | null) {
     userId,
     email: cart.email,
   });
+  const held = await loadHeldSets(cart);
   const goods = priced.items_total;
   return {
     id: String(cart._id),
-    lines: lines.map(lineOut),
+    lines: lines.map((line) => ({ ...lineOut(line), set_quantity: unitsInSets(held, line) })),
+    sets: held.map((set) => heldSetOut(set, lines)),
     item_count: lines.reduce((s, l) => s + l.quantity, 0),
     items_total: goods,
     mrp_total: priced.mrp_total,
@@ -112,13 +115,35 @@ export const storeCartService = {
     return cartView(cart, ctx.user?.id ?? null);
   },
 
-  /** Put one full set of a combo in the cart: all of its products, or none. */
+  /** Put one full set of a combo in the cart: all of its products, or none. They stay together until the set is taken out. */
   async addCombo(ctx: GraphQLContext, token: string | null | undefined, comboId: string) {
     const owner = resolveOwner(ctx, token);
     const combo = await liveComboById(comboId);
     const cart = await cartOf(owner);
+    const held = await loadHeldSets(cart);
     for (const item of combo.items) await putInCart(cart, item.product_id, item.variant_id, item.qty);
+    const already = held.some((set) => String(set.combo._id) === String(combo._id));
+    cart.sets = setsWith(held, String(combo._id), 1);
+    if (!already) cart.sets.push({ combo_id: combo._id, qty: 1 });
     await cart.save();
+    return cartView(cart, ctx.user?.id ?? null);
+  },
+
+  /** Take one set out: its own units go, any extra ones the shopper added stay. A set that is gone already changes nothing. */
+  async removeCombo(ctx: GraphQLContext, token: string | null | undefined, comboId: string) {
+    const cart = await cartOf(resolveOwner(ctx, token));
+    const held = await loadHeldSets(cart);
+    const set = held.find((s) => String(s.combo._id) === comboId);
+    if (set) {
+      for (const item of cart.items) {
+        const part = set.combo.items.find((p) => sameLine(item, p.product_id, p.variant_id));
+        if (part) item.qty -= part.qty;
+      }
+      cart.set('items', cart.items.filter((i) => i.qty > 0));
+      cart.sets = setsWith(held, comboId, -1);
+      cart.last_activity_at = new Date();
+      await cart.save();
+    }
     return cartView(cart, ctx.user?.id ?? null);
   },
 
@@ -127,7 +152,8 @@ export const storeCartService = {
     const id = assertProductId(productId);
     const variant = String(variantId ?? '');
     const cart = await cartOf(owner);
-    const units = Math.floor(Number(qty) || 0);
+    const units = Math.max(0, Math.floor(Number(qty) || 0));
+    if (units < unitsInSets(await loadHeldSets(cart), { product_id: id, variant_id: variant })) badInput('This product is part of a set in your cart. Remove the set to take it out');
     if (units <= 0) {
       cart.items = cart.items.filter((i) => !sameLine(i, id, variant)) as any;
     } else {
@@ -144,6 +170,7 @@ export const storeCartService = {
     const owner = resolveOwner(ctx, token);
     const cart = await cartOf(owner);
     cart.items = [] as any;
+    cart.sets = [];
     cart.coupon_code = '';
     await cart.save();
     return cartView(cart, ctx.user?.id ?? null);
@@ -172,6 +199,11 @@ export const storeCartService = {
         const existing = cart.items.find((i) => sameLine(i, item.product_id, item.variant_id ?? ''));
         if (existing) existing.qty = Math.max(existing.qty, item.qty);
         else if (cart.items.length < MAX_CART_LINES) cart.items.push(item);
+      }
+      for (const set of guest?.sets ?? []) {
+        const own = cart.sets.find((s) => String(s.combo_id) === String(set.combo_id));
+        if (own) own.qty = Math.max(own.qty, set.qty);
+        else cart.sets.push(set);
       }
       if (guest?.coupon_code && !cart.coupon_code) cart.coupon_code = guest.coupon_code;
       await StoreCartModel.deleteOne({ owner_key: guestKey });

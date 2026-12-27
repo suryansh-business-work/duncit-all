@@ -149,6 +149,8 @@ export interface IStoreSettings extends Document {
   pet_pod_clubs: string[];
   /** The home-page design this store's sections were last laid out for (`migrateHomeDesign`). */
   home_design: number;
+  /** The last batch of breeds, combos and filters added to this store (`migrateStoreContent`). */
+  content_batch: number;
   /**
    * Legacy: the pincode list once kept here. `migrateServiceablePincodes` moves
    * it into StoreServiceablePincode and empties it; nothing else reads it.
@@ -254,6 +256,7 @@ const storeSettingsSchema = new Schema<IStoreSettings>(
     footer_links: { type: [navLinkSchema], default: [] },
     pet_pod_clubs: { type: [String], default: [] },
     home_design: { type: Number, default: 0 },
+    content_batch: { type: Number, default: 0 },
     serviceable_pincodes_enabled: { type: Boolean, default: false },
     serviceable_pincodes: { type: [String], default: [] },
     occasions: { type: [occasionSchema], default: [] },

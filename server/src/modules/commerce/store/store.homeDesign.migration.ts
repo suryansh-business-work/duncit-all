@@ -44,7 +44,7 @@ export async function migrateHomeDesign() {
     await dressShelf(art);
     await seedBlog(art);
     await seedSampleFeedback();
-    await seedBreeds();
+    await seedBreeds(art);
     await seedCombos();
     const club = claimed.pet_pod_clubs?.length ? null : await ClubModel.exists({ club_id: GROOMING_CLUB });
     const old = { page: { $in: ['HOME', null] } };

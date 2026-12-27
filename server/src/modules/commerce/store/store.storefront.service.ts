@@ -495,7 +495,7 @@ export const storeStorefrontService = {
   /** Every public URL key, for the storefront's sitemap.xml. */
   async sitemap() {
     const brandIds = await StoreProductModel.distinct('brand_id', listedFilter({ brand_id: { $ne: null } }));
-    const [products, categories, collections, pets, brands, pages, posts] = await Promise.all([
+    const [products, categories, collections, pets, brands, pages, posts, combos] = await Promise.all([
       StoreProductModel.find(listedFilter()).select('store.slug updated_at').lean(),
       StoreCategoryModel.find({ is_active: true }).select('slug updated_at').lean(),
       StoreCollectionModel.find({ is_active: true }).select('slug updated_at').lean(),
@@ -503,6 +503,7 @@ export const storeStorefrontService = {
       StoreBrandModel.find({ _id: { $in: brandIds }, is_active: true }).select('slug updated_at').lean(),
       StorePageModel.find({ is_active: true }).select('slug updated_at').lean(),
       storeBlogPosts(),
+      storeCombos(),
     ]);
     const row = (kind: string) => (d: any) => ({
       kind,
@@ -517,6 +518,7 @@ export const storeStorefrontService = {
       ...brands.map(row('BRAND')),
       ...pages.map(row('PAGE')),
       ...posts.map((post) => ({ kind: 'BLOG', slug: post.slug, updated_at: post.updated_at })),
+      ...combos.map((combo) => ({ kind: 'COMBO', slug: combo.slug, updated_at: null })),
     ].filter((r) => r.slug);
   },
 

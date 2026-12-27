@@ -190,6 +190,12 @@ const otpChannelSchema = new Schema(
   { _id: false }
 );
 
+/** How a partner keeps their own Studio menu: the Venue Studio options they switched off. */
+const partnerStudioSchema = new Schema(
+  { hidden_venue_options: { type: [String], default: [] } },
+  { _id: false }
+);
+
 const communicationSchema = new Schema(
   {
     whatsapp: new Schema(
@@ -364,6 +370,7 @@ const userSchema = new Schema(
     finance: { type: userFinanceSchema, default: () => ({}) },
     activity: { type: activitySchema, required: false },
     signup: { type: signupSchema, required: false },
+    partner_studio: { type: partnerStudioSchema, required: false },
   },
   {
     timestamps: { createdAt: 'metadata.created_at', updatedAt: 'metadata.updated_at' },

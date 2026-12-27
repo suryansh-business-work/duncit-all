@@ -210,6 +210,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   // money are denied by name in denylist.ts.
   venuePlanTypeDefs: 'venues',
   venuePlanRequestTypeDefs: 'venues',
+  studioFeatureTypeDefs: 'venues',
   podVenueOfferTypeDefs: 'venues',
   podPartnerRequestTypeDefs: 'venues',
   slotTemplateTypeDefs: 'venues',

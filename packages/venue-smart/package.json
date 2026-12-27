@@ -15,7 +15,8 @@
     "./pos": "./src/pos/index.ts",
     "./kitchen": "./src/kitchen/index.ts",
     "./pos-settings": "./src/pos-settings/index.ts",
-    "./plans": "./src/plans/index.ts"
+    "./plans": "./src/plans/index.ts",
+    "./features": "./src/features/index.ts"
   },
   "files": [
     "src"

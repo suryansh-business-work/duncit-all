@@ -47,6 +47,7 @@ export const NearbyHostsPage = lazy(() => import('../../pages/nearby-partners-pa
 export const ChangeRequestsPage = lazy(() => import('../../pages/change-requests-page'));
 export const VenueAvailabilityPage = lazy(() => import('../../pages/venue-availability-page'));
 export const VenueSettingsPage = lazy(() => import('../../pages/venue-settings-page'));
+export const VenueFeaturesPage = lazy(() => import('../../pages/venue-features-page'));
 export const VenueFeesPage = lazy(() => import('../../pages/venue-fees-page'));
 // Venue Options > Calendar and Price Rules — the Partner app's venue setup pages, on the phone.
 export const VenueCalendarPage = lazy(() => import('../../pages/venue-calendar-page'));

@@ -33234,6 +33234,12 @@ export type Mutation = {
   /** Change the signed-in account's @handle. Rejects a taken or reserved one. */
   setMyUsername: User;
   /**
+   * Signed-in venue owner: show or hide one optional Venue Studio option (posters, rented items, the food desk, Venue Smart).
+   * It only tidies the owner's own menu on every app; nothing stops working. Setup, bookings, requests and money always show, so those are refused.
+   * Answers with the options now hidden.
+   */
+  setMyVenueOption: Array<Scalars['String']['output']>;
+  /**
    * Retired and always refused: a host's venue-offer pricing switches are set with setHostPricingInclusion.
    * @deprecated Set by Duncit staff in the Hosts console (setHostPricingInclusion). Always refused.
    */
@@ -42200,6 +42206,12 @@ export type MutationSetMyTrackingConsentArgs = {
 
 export type MutationSetMyUsernameArgs = {
   username: Scalars['String']['input'];
+};
+
+
+export type MutationSetMyVenueOptionArgs = {
+  option_key: Scalars['String']['input'];
+  shown: Scalars['Boolean']['input'];
 };
 
 
@@ -57497,6 +57509,8 @@ export type Query = {
   myGigJobs: GigJobPage;
   /** The signed-in person's own grievances, newest first. */
   myGrievances: Array<GrievanceTrack>;
+  /** Signed-in venue owner: the keys of the Venue Studio options they switched off. Empty = every option shows. */
+  myHiddenVenueOptions: Array<Scalars['String']['output']>;
   myHost?: Maybe<Host>;
   myHostEarningsSummary: EarningsSummary;
   myHostPayouts: Array<PaymentReleaseRequest>;

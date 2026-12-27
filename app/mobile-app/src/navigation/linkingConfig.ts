@@ -192,6 +192,7 @@ export const linkingConfig: NonNullable<LinkingOptions<RootStackParamList>['conf
     DiscoverNearby: 'discover-nearby',
     Faqs: 'faqs',
     Mcp: 'mcp',
+    VenueFeatures: 'venues/features',
     Tutorials: 'learnings',
     Badges: 'badges',
     TourGuide: 'tour-guide',

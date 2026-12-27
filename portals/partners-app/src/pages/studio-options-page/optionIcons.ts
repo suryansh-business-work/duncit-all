@@ -23,6 +23,7 @@ import RestaurantMenuOutlined from '@mui/icons-material/RestaurantMenuOutlined';
 import SettingsOutlined from '@mui/icons-material/SettingsOutlined';
 import StorefrontOutlined from '@mui/icons-material/StorefrontOutlined';
 import SwapHorizOutlined from '@mui/icons-material/SwapHorizOutlined';
+import ToggleOnOutlined from '@mui/icons-material/ToggleOnOutlined';
 import TravelExploreOutlined from '@mui/icons-material/TravelExploreOutlined';
 import VerifiedUserOutlined from '@mui/icons-material/VerifiedUserOutlined';
 import WarehouseOutlined from '@mui/icons-material/WarehouseOutlined';
@@ -80,4 +81,5 @@ export const STUDIO_OPTION_ICONS: Readonly<Record<StudioOptionIcon, SvgIconCompo
   cameras: VideocamOutlined,
   reviews: ReviewsOutlined,
   assistant: HubOutlined,
+  features: ToggleOnOutlined,
 };

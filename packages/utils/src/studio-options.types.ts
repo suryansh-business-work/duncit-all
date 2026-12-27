@@ -46,7 +46,9 @@ export type StudioOptionIcon =
   // Venue Smart: review QR, feedback and the Google Business Profile.
   | 'reviews'
   // MCP: the partner's own AI assistant.
-  | 'assistant';
+  | 'assistant'
+  // Choose features: the switches of the partner's own menu.
+  | 'features';
 
 /**
  * The menu group an option sits under, on every surface: a sidebar group on
@@ -107,6 +109,12 @@ export interface StudioOptionItem {
    * OFF: Venue Smart ships switched off and shows only once Tech turns it on.
    */
   featureFlags?: readonly VenueSmartFlagKey[];
+  /**
+   * The partner may switch it off for themselves on Choose features. The rest
+   * always show: setup, bookings, requests and money. The server's
+   * OPTIONAL_VENUE_OPTIONS is its twin.
+   */
+  optional?: boolean;
 }
 
 /** One group of a studio's menu, its options in catalogue order. */

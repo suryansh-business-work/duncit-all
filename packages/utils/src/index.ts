@@ -1661,6 +1661,12 @@ export {
   type StudioOptionsEntry,
   type StudioSharedGroupKey,
 } from './studio-options';
+export {
+  hiddenVenueFlags,
+  venueFeatureSections,
+  type VenueFeatureRow,
+  type VenueFeatureSection,
+} from './studio-features';
 // The "Get the <app> app" card on each studio's Options screen and on Gig Jobs (mWeb + native).
 export {
   GIG_STUDIO_APP,

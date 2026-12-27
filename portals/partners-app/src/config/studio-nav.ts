@@ -61,6 +61,7 @@ const OPTION_NAV_ICON: Readonly<Record<StudioOptionIcon, string>> = {
   cameras: 'movie',
   reviews: 'feedback',
   assistant: 'hub',
+  features: 'tune',
 };
 
 /** Each menu group's glyph in the sidebar. */

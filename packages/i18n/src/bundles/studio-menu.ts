@@ -47,12 +47,22 @@ export const STUDIO_MENU_BUNDLE: NestedCatalogue = {
       earn: 'Earn with Duncit',
       earnHint: 'Host, list a venue, sell or freelance',
     },
+    // Choose features: the switches of the owner's own menu.
+    features: {
+      intro: 'Switch off what you do not use. It leaves your menu on every app, and nothing is deleted.',
+      always: 'Always on',
+      plan: 'Comes with {plan}',
+      loadFailed: 'Could not load your features. Try again.',
+      saveFailed: 'Could not save. Try again.',
+      retry: 'Try again',
+    },
     // The ⓘ text: one or two plain sentences on what the page is for.
     info: {
       venueDashboard: 'Your bookings, earnings and waiting requests at a glance. Pick one venue or see all of them.',
       venueCalendar: 'Every booking by month. Tap a day to block it or mark it a holiday; bookings already made stay.',
       yourVenues: 'The venues you run. Add a new one, or edit one and send it for review again.',
       venuePlans: 'Which plan each venue is on, until when, what is in it, and the link that opens your POS.',
+      venueFeatures: 'Switch off the pages you do not use and they leave your menu on every app. Nothing is deleted; switch one on and it is back.',
       typeCapacity: 'What kind of place your venue is, how many people each space holds, and your opening hours.',
       amenities: 'What your venue offers guests, like Wi-Fi, parking or CCTV. Hosts see this before they book.',
       leaves: 'Days your venue is closed. Nobody can book these dates.',
@@ -127,6 +137,7 @@ export const STUDIO_MENU_BUNDLE: NestedCatalogue = {
       venueCalendar: 'calendar, schedule, block, bookings, dates',
       yourVenues: 'venue, add venue, register, edit venue, listing',
       venuePlans: 'plan, plans, subscription, upgrade, renew, price, pos link',
+      venueFeatures: 'features, switch, hide, show, turn off, turn on, menu, simple',
       typeCapacity: 'type, capacity, hours, timing, open, close, spaces, rooms',
       amenities: 'amenities, facilities, wifi, parking, security, cctv',
       leaves: 'holiday, holidays, closed, leave, off day, block date',

@@ -6003,6 +6003,8 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       yourVenuesHint: 'Add a venue or edit the ones you run',
       venuePlans: 'Plans',
       venuePlansHint: 'The plan each venue is on, and what it opens',
+      venueFeatures: 'Choose features',
+      venueFeaturesHint: 'Keep what you use, switch off the rest',
       workshopEventRequests: 'Workshop & Event Requests',
       workshopEventRequestsHint: 'Accept, reject or counter what members ask for at your venue',
       autoPods: 'Auto Pods',

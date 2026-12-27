@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react';
 import { Route } from 'react-router';
+import VenueFeaturesPage from '../venue-features-page';
 import VenuePlansPage from '../venue-plans-page';
 import VenueSmartCameraPage from '../venue-smart-cameras-page/VenueSmartCameraPage';
 import VenueSmartCamerasPage from '../venue-smart-cameras-page/VenueSmartCamerasPage';
@@ -23,6 +24,7 @@ export function venueSmartRoutes(authed: (page: ReactElement) => ReactElement) {
   return (
     <>
       <Route path="/venues/plans" element={authed(<VenuePlansPage />)} />
+      <Route path="/venues/features" element={authed(<VenueFeaturesPage />)} />
       <Route path="/venues/smart/live-desk" element={authed(<VenueSmartLiveDeskPage />)} />
       <Route path="/venues/smart/pos" element={authed(<VenueSmartPosPage />)} />
       <Route path="/venues/smart/kitchen" element={authed(<VenueSmartKitchenPage />)} />

@@ -56,4 +56,6 @@ export const STUDIO_OPTION_ICON: Readonly<Record<StudioOptionIcon, ProfileIconKe
   reviews: 'badges',
   // MCP plugs an AI app in — the integrations glyph.
   assistant: 'integrations',
+  // Choose features: the switches of the owner's own menu.
+  features: 'settings',
 };

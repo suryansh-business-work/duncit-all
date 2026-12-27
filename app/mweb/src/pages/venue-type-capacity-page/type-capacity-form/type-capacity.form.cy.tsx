@@ -35,6 +35,14 @@ describe('TypeCapacityForm', () => {
     expect(screen.getByText(fallbackT('partners.venueSetup.venueTypeLockedHint'))).toBeInTheDocument();
   });
 
+  it('lets a venue approved without a type pick one', async () => {
+    const save = mount({ status: 'APPROVED', venue_type: '' });
+    expect(screen.queryByTestId('venue-type-capacity-locked')).toBeNull();
+    fireEvent.click(screen.getByTestId('venue-type-Studio'));
+    submit();
+    await waitFor(() => expect(save).toHaveBeenCalledWith(expect.objectContaining({ venue_type: 'Studio' })));
+  });
+
   it('adds spaces up to the server’s limit, then says the limit is reached', () => {
     mount();
     fireEvent.click(screen.getByTestId('capacity-add'));

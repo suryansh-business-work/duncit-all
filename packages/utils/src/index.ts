@@ -3976,6 +3976,15 @@ export {
   type VenueLiveSocketLike,
   type WatchVenueCameraOptions,
 } from './venue-live-viewer';
+// How far a venue is set up, on every surface; the server's `Venue.setup_progress` in words.
+export {
+  isVenueTypeLocked,
+  venueSetupNoteKey,
+  venueSetupRows,
+  type VenueSetupProgressView,
+  type VenueSetupRow,
+  type VenueSetupTarget,
+} from './venue-setup-progress';
 export {
   addVenueChannels,
   guessVenueStreamPath,

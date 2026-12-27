@@ -30232,6 +30232,7 @@ export type Mutation = {
   approvePodShopReturn: PodShopReturn;
   /** Admin approves a request — runs the request type's side effect (e.g. drafts the onboarded host/venue/seller, or applies an ecomm change). */
   approveRequest: ApprovalRequest;
+  /** Refused (VENUE_SETUP_INCOMPLETE) while the venue has no city, category, venue type or capacity. */
   approveVenue: Venue;
   /** Approve a refund: UPI goes back through the venue's Razorpay, cash comes out of the open till. */
   approveVenuePosRefund: VenuePosOrder;
@@ -87336,6 +87337,8 @@ export type Venue = {
   reviewer_notes: Scalars['String']['output'];
   security: Array<Scalars['String']['output']>;
   settings: VenueSettings;
+  /** How far the venue is set up, for its owner and staff. Null on the public venue queries. */
+  setup_progress?: Maybe<VenueSetupProgress>;
   state: Scalars['String']['output'];
   state_code: Scalars['String']['output'];
   status: VenueStatus;
@@ -90732,6 +90735,22 @@ export type VenueSettingsInput = {
   weekly_off_days?: InputMaybe<Array<Scalars['Int']['input']>>;
 };
 
+/** One thing a venue fills in while it is set up. */
+export type VenueSetupField =
+  | 'AMENITIES'
+  | 'CANCELLATION'
+  | 'CAPACITY'
+  | 'CATEGORY'
+  | 'CITY'
+  | 'COVER_PHOTO'
+  | 'FACILITIES'
+  | 'HOLIDAYS'
+  | 'MIN_BUSINESS'
+  | 'PAYOUT_ACCOUNT'
+  | 'PRICE_RULES'
+  | 'SECURITY'
+  | 'VENUE_TYPE';
+
 /**
  * The parts of a venue its owner sets up from Venue Options, at any status
  * (draft, under review or approved). Omitted fields keep what is stored.
@@ -90758,6 +90777,36 @@ export type VenueSetupInput = {
   /** One of venueRegistrationConfig.venue_types. Locked for the owner once the venue is approved. */
   venue_type?: InputMaybe<Scalars['String']['input']>;
 };
+
+export type VenueSetupProgress = {
+  __typename?: 'VenueSetupProgress';
+  /** Filled fields out of all of them, 0 to 100. */
+  percent: Scalars['Int']['output'];
+  /** Every required field is filled. */
+  ready: Scalars['Boolean']['output'];
+  sections: Array<VenueSetupSection>;
+};
+
+export type VenueSetupSection = {
+  __typename?: 'VenueSetupSection';
+  done: Scalars['Int']['output'];
+  key: VenueSetupSectionKey;
+  missing: Array<VenueSetupField>;
+  /** Bookings break or go unprotected without it. */
+  required: Scalars['Boolean']['output'];
+  total: Scalars['Int']['output'];
+};
+
+/** One page of a venue's setup, the same list on every app. */
+export type VenueSetupSectionKey =
+  | 'AMENITIES'
+  | 'CANCELLATION'
+  | 'DETAILS'
+  | 'FEES'
+  | 'LEAVES'
+  | 'PAYOUT'
+  | 'PRICE_RULES'
+  | 'TYPE_CAPACITY';
 
 /** A cashier's shift on a register. An open shift's figures are live. */
 export type VenueShift = {

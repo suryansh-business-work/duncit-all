@@ -88,6 +88,8 @@ exports:
   - 'EVENT_REQUEST_OFFER_FIELDS'
   - 'SlotRequestHistory'
   - 'UpcomingBookings'
+  - 'VenueSetupCard'
+  - 'VenueSetupProgress'
   - 'VenueOfferInbox'
   - 'OfferRequestCard'
   - 'OfferTermsPanel'
@@ -627,6 +629,19 @@ frozen on the request. The Partners console passes it to the shell's `EventReque
 `renderActions`; mWeb lists the same requests as cards with `VenueEventRequestList`.
 `SlotRequestHistory` is the read-only history of the booking requests the venue has answered, and
 `UpcomingBookings` the venue dashboard's next confirmed bookings with their payout.
+
+## Venue setup — what is filled and what is missing
+
+`VenueSetupCard` is the checklist on the venue dashboard of the Partners console and mWeb: how much of
+the venue is set up, and each part with the fields it still lacks. The server works it out
+(`Venue.setup_progress`), so every app shows the same percentage. It is hidden once everything is filled,
+and when the answer does not arrive. `VenueSetupProgress` is the same list to read only — the Venues
+console shows it on a venue's Overview.
+
+```tsx
+<VenueSetupCard venueId={venue.id} onOpen={(target) => navigate(target.portal)} />
+<VenueSetupProgress progress={venue.setup_progress} />
+```
 
 ## Booking requests — a host's offer, answered by the venue
 

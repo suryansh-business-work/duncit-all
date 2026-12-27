@@ -5622,6 +5622,11 @@ gets its own enum type back.
   free name, `venueCameraPairingInput(venueId, role, camera)` the pairing code's input, and
   `joinedVenueCamera(before, now)` the camera that was not there when the QR was shown, looked for every
   `VENUE_CAMERA_JOIN_CHECK_MS`.
+- **Venue setup** (`venue-setup-progress`) — `venueSetupRows(venue.setup_progress)` turns the server's answer into
+  the checklist every app draws: each part's title key, the keys of the fields still empty, whether a booking needs
+  them, and its `target` page (`portal` in the consoles, `path` in mWeb, `route` in the apps).
+  `venueSetupNoteKey` is the line under the bar, and `isVenueTypeLocked(venue)` says whether the owner may still pick
+  the venue's type.
 - **Live view** (`venue-live`, `venue-live-viewer`) — `watchVenueCamera({ socket, cameraId, connectLan, read, onView,
   onFrame })` watches one camera that runs on another phone: straight from that phone over the venue's own Wi-Fi
   when this surface can (`connectLan`; a browser passes none) and it answers, else through Duncit when the venue

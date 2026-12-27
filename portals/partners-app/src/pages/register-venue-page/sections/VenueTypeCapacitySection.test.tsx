@@ -8,7 +8,7 @@ afterEach(cleanup);
 describe('VenueTypeCapacitySection — venue type', () => {
   it('offers the configured venue types with a hint while registering', async () => {
     const { form } = mountSection((sectionForm) => (
-      <VenueTypeCapacitySection form={sectionForm} config={sectionConfig} mode="register" />
+      <VenueTypeCapacitySection form={sectionForm} config={sectionConfig} typeLocked={false} />
     ));
 
     expect(screen.getByText('Closest match for your space')).toBeTruthy();
@@ -20,7 +20,7 @@ describe('VenueTypeCapacitySection — venue type', () => {
 
   it('locks the venue type after approval but keeps the capacity list editable', () => {
     mountSection(
-      (form) => <VenueTypeCapacitySection form={form} config={sectionConfig} mode="edit-approved" />,
+      (form) => <VenueTypeCapacitySection form={form} config={sectionConfig} typeLocked />,
       { venue_type: 'Cafe', capacity_items: [{ label: 'Main hall', capacity: 30 }] }
     );
 
@@ -31,7 +31,7 @@ describe('VenueTypeCapacitySection — venue type', () => {
 
   it('carries no food block — food is its own registration section', () => {
     mountSection(
-      (form) => <VenueTypeCapacitySection form={form} config={sectionConfig} mode="register" />,
+      (form) => <VenueTypeCapacitySection form={form} config={sectionConfig} typeLocked={false} />,
       { offers_food: true }
     );
 
@@ -44,7 +44,7 @@ describe('VenueTypeCapacitySection — venue type', () => {
 describe('VenueTypeCapacitySection — capacity list', () => {
   it('starts empty with no total, and adds blank rows up to the configured limit', () => {
     const { form } = mountSection((sectionForm) => (
-      <VenueTypeCapacitySection form={sectionForm} config={sectionConfig} mode="register" />
+      <VenueTypeCapacitySection form={sectionForm} config={sectionConfig} typeLocked={false} />
     ));
 
     expect(screen.queryByText(/^Total:/)).toBeNull();
@@ -61,7 +61,7 @@ describe('VenueTypeCapacitySection — capacity list', () => {
   });
 
   it('totals the typed capacities, ignoring a row that is not a number yet', () => {
-    mountSection((form) => <VenueTypeCapacitySection form={form} config={sectionConfig} mode="register" />, {
+    mountSection((form) => <VenueTypeCapacitySection form={form} config={sectionConfig} typeLocked={false} />, {
       capacity_items: [
         { label: 'Main hall', capacity: 30 },
         { label: 'Terrace', capacity: '' },
@@ -73,7 +73,7 @@ describe('VenueTypeCapacitySection — capacity list', () => {
 
   it('removes a row', () => {
     const { form } = mountSection(
-      (sectionForm) => <VenueTypeCapacitySection form={sectionForm} config={sectionConfig} mode="register" />,
+      (sectionForm) => <VenueTypeCapacitySection form={sectionForm} config={sectionConfig} typeLocked={false} />,
       { capacity_items: [{ label: 'Main hall', capacity: 30 }] }
     );
 
@@ -85,7 +85,7 @@ describe('VenueTypeCapacitySection — capacity list', () => {
 
   it('says an empty list needs at least one entry on the Type, Capacity & Hours page', async () => {
     const { form } = mountSection(
-      (sectionForm) => <VenueTypeCapacitySection form={sectionForm} config={sectionConfig} mode="register" />,
+      (sectionForm) => <VenueTypeCapacitySection form={sectionForm} config={sectionConfig} typeLocked={false} />,
       {},
       {},
       'setup'
@@ -101,7 +101,7 @@ describe('VenueTypeCapacitySection — capacity list', () => {
 
   it('flags a row with no label and a capacity below one', async () => {
     const { form } = mountSection(
-      (sectionForm) => <VenueTypeCapacitySection form={sectionForm} config={sectionConfig} mode="register" />,
+      (sectionForm) => <VenueTypeCapacitySection form={sectionForm} config={sectionConfig} typeLocked={false} />,
       { venue_type: 'Cafe', capacity_items: [{ label: '', capacity: 0 }] }
     );
 

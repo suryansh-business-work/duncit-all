@@ -26,6 +26,7 @@ import { UPDATE_VENUE_SETUP } from './queries';
 interface VenueRecord {
   id: string;
   status: string;
+  venue_type?: string | null;
   owner_name?: string | null;
   venue_name?: string | null;
   gstin?: string | null;

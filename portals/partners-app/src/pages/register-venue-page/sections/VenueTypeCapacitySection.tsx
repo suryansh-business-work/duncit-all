@@ -3,19 +3,20 @@ import { Alert, Chip, FormHelperText, MenuItem, Stack, TextField, Typography } f
 import AddIcon from '@mui/icons-material/Add';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
-import type { RegisterVenueMode, RegisterVenueValues, VenueRegistrationConfig } from '../register-venue';
+import type { RegisterVenueValues, VenueRegistrationConfig } from '../register-venue';
 import { useTranslation } from '@duncit/shell';
 
 interface Props {
   form: UseFormReturn<RegisterVenueValues>;
   config: VenueRegistrationConfig;
-  mode: RegisterVenueMode;
+  /** The type is fixed once the venue is approved with one. */
+  typeLocked: boolean;
 }
 
 /** Venue type + the dynamic capacity list under it: each row names one space
  * ("Banquet hall", "Rooftop tables") with its own capacity number. The
  * capacity list stays editable after approval; the venue type is locked. */
-export default function VenueTypeCapacitySection({ form, config, mode }: Readonly<Props>) {
+export default function VenueTypeCapacitySection({ form, config, typeLocked }: Readonly<Props>) {
   const { t } = useTranslation();
   const { control, watch, formState } = form;
   const { fields, append, remove } = useFieldArray({ control, name: 'capacity_items' });
@@ -23,7 +24,6 @@ export default function VenueTypeCapacitySection({ form, config, mode }: Readonl
   const total = items.reduce((sum, item) => sum + (Number(item.capacity) || 0), 0);
   const listError = formState.errors.capacity_items?.root?.message ?? formState.errors.capacity_items?.message;
   const atLimit = fields.length >= config.capacity_item_limit;
-  const typeLocked = mode === 'edit-approved';
 
   return (
     <Stack spacing={2.5}>

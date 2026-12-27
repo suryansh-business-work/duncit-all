@@ -62,6 +62,14 @@ jest.mock('@studio/dashboard/highlights', () => {
     },
   };
 });
+jest.mock('@/components/venue-setup/progress/VenueSetupCard', () => {
+  const { Text: RNText } = jest.requireActual('react-native');
+  return {
+    VenueSetupCard: ({ venueId }: { venueId: string }) => (
+      <RNText testID="venue-setup-card">{venueId}</RNText>
+    ),
+  };
+});
 jest.mock('@/venueSmart/home/VenueSmartHome', () => {
   const { Text: RNText } = jest.requireActual('react-native');
   return {
@@ -97,6 +105,15 @@ it('greets the owner by first name, or plainly without one', () => {
   mockFirstName = '  ';
   renderWithProviders(<DashboardScreen />);
   expect(screen.getByTestId('studio-dashboard-greeting')).toHaveTextContent('Hello');
+});
+
+it('leads with the picked venue’s setup checklist, and shows none without a venue', () => {
+  const { unmount } = renderWithProviders(<DashboardScreen />);
+  expect(screen.getByTestId('venue-setup-card')).toHaveTextContent('v1');
+  unmount();
+  mockVenue = null;
+  renderWithProviders(<DashboardScreen />);
+  expect(screen.queryByTestId('venue-setup-card')).toBeNull();
 });
 
 it('lists only the options with something waiting', () => {

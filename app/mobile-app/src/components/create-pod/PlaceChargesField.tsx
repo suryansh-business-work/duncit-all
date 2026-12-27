@@ -7,6 +7,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { PodPlaceCharge } from './create-pod.types';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { newPlaceCharge } from '@duncit/utils';
 
 interface Props {
   value: PodPlaceCharge[];
@@ -44,9 +45,7 @@ export function PlaceChargesField({ value, onChange }: Readonly<Props>) {
   }
   const update = (idx: number, patch: Partial<PodPlaceCharge>) =>
     onChange(value.map((row, i) => (i === idx ? { ...row, ...patch } : row)));
-  // A new charge starts as one every guest pays: the cautious reading, so a
-  // guest is never told less than they may have to pay.
-  const add = () => onChange([...value, { label: '', amount: 0, note: '', is_mandatory: true }]);
+  const add = () => onChange([...value, newPlaceCharge()]);
   const remove = (idx: number) => {
     keys.current.splice(idx, 1);
     onChange(value.filter((_, i) => i !== idx));

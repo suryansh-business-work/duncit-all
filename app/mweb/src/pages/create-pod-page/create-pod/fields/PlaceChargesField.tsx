@@ -13,6 +13,7 @@ import {
 import AddIcon from '@mui/icons-material/Add';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
 import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
+import { newPlaceCharge, placeChargePayer } from '@duncit/utils';
 import SectionHeader from '../../../../components/SectionHeader';
 import { useTranslation } from '../../../../i18n/useTranslation';
 import type { PodPlaceCharge } from '../create-pod.types';
@@ -22,16 +23,6 @@ interface Props {
   onChange: (next: PodPlaceCharge[]) => void;
   helperText?: string;
 }
-
-// A new charge starts as one every guest pays: the cautious reading, so a guest
-// is never told less than they may have to pay.
-const blank: PodPlaceCharge = { label: '', amount: 0, note: '', is_mandatory: true };
-
-/** Which choice is picked; '' while an older charge has not been asked yet. */
-const payerOf = (row: PodPlaceCharge) => {
-  if (row.is_mandatory == null) return '';
-  return row.is_mandatory ? 'everyone' : 'ifUsed';
-};
 
 /** Venue-side charges (entry, table, etc.), each said to be for every guest or
  * only for those who use it. Native twin: components/create-pod/PlaceChargesField. */
@@ -47,7 +38,7 @@ export default function PlaceChargesField({ value, onChange, helperText }: Reado
   }
   const update = (idx: number, patch: Partial<PodPlaceCharge>) =>
     onChange(value.map((row, i) => (i === idx ? { ...row, ...patch } : row)));
-  const add = () => onChange([...value, { ...blank }]);
+  const add = () => onChange([...value, newPlaceCharge()]);
   const remove = (idx: number) => {
     keys.current.splice(idx, 1);
     onChange(value.filter((_, i) => i !== idx));
@@ -120,7 +111,7 @@ export default function PlaceChargesField({ value, onChange, helperText }: Reado
               <RadioGroup
                 row
                 aria-labelledby={`${keys.current[idx]}-payer`}
-                value={payerOf(row)}
+                value={placeChargePayer(row)}
                 onChange={(_e, payer) => update(idx, { is_mandatory: payer === 'everyone' })}
               >
                 <FormControlLabel value="everyone" control={<Radio size="small" />} label={t('mweb.createPod.chargeEveryone')} />

@@ -20,6 +20,16 @@ export function placeChargeTagKey(charge: Pick<PodPlaceCharge, 'is_mandatory'>):
   return charge.is_mandatory ? 'mweb.podDetails.chargeMandatory' : 'mweb.podDetails.chargeOptional';
 }
 
+/** A charge row as a host starts it: paid by every guest, the cautious reading,
+ * so a guest is never told less than they may have to pay. */
+export const newPlaceCharge = () => ({ label: '', amount: 0, note: '', is_mandatory: true });
+
+/** Which "who pays" choice is picked; '' while an older charge has not been asked yet. */
+export function placeChargePayer(charge: Pick<PodPlaceCharge, 'is_mandatory'>): '' | 'everyone' | 'ifUsed' {
+  if (charge.is_mandatory == null) return '';
+  return charge.is_mandatory ? 'everyone' : 'ifUsed';
+}
+
 export interface PodPriceText {
   /** The ticket as the surface already writes it: "Free" or "₹299". */
   price: string;

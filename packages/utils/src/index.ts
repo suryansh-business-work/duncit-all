@@ -333,6 +333,8 @@ export {
   type ProductTermsInput,
 } from './product-terms';
 export {
+  newPlaceCharge,
+  placeChargePayer,
   placeChargeTagKey,
   placeChargesTicketDraft,
   placeChargesTotal,

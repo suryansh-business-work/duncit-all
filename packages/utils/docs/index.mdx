@@ -6359,7 +6359,8 @@ is on from before anybody was asked. `marketingConsentNote(t, row, formatDate)` 
 ## Mandatory and optional place charges — `pod-place-charges`
 
 A place charge carries `is_mandatory`: true, false, or null for a charge saved before the question existed, which
-reads as it always did. A pod with a mandatory charge never reads plain "Free".
+reads as it always did. A pod with a mandatory charge never reads plain "Free". In a host's form,
+`newPlaceCharge()` is the blank row to add and `placeChargePayer(charge)` the "who pays" choice to show.
 
 ## What decides the order of a list, and the coin rules — `pod-ordering`, `coin-terms`
 

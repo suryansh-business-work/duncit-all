@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+  newPlaceCharge,
+  placeChargePayer,
   placeChargeTagKey,
   placeChargesTicketDraft,
   placeChargesTotal,
@@ -12,6 +14,19 @@ describe('placeChargeTagKey', () => {
     expect(placeChargeTagKey({ is_mandatory: false })).toBe('mweb.podDetails.chargeOptional');
     expect(placeChargeTagKey({ is_mandatory: null })).toBeNull();
     expect(placeChargeTagKey({})).toBeNull();
+  });
+});
+
+describe('a charge in the host form', () => {
+  it('starts blank, as one every guest pays', () => {
+    expect(newPlaceCharge()).toEqual({ label: '', amount: 0, note: '', is_mandatory: true });
+    expect(placeChargePayer(newPlaceCharge())).toBe('everyone');
+  });
+
+  it('picks "only if used", or nothing until the host is asked', () => {
+    expect(placeChargePayer({ is_mandatory: false })).toBe('ifUsed');
+    expect(placeChargePayer({ is_mandatory: null })).toBe('');
+    expect(placeChargePayer({})).toBe('');
   });
 });
 

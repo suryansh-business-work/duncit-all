@@ -191,6 +191,7 @@ export const linkingConfig: NonNullable<LinkingOptions<RootStackParamList>['conf
     HappeningNearby: { path: 'happening-nearby', parse: { initialIndex: Number } },
     DiscoverNearby: 'discover-nearby',
     Faqs: 'faqs',
+    Mcp: 'mcp',
     Tutorials: 'learnings',
     Badges: 'badges',
     TourGuide: 'tour-guide',

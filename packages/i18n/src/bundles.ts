@@ -336,7 +336,7 @@ const partnersBranch = (key: string) => catalogueBranch(catalogueBranch(PARTNERS
 /**
  * The words of the Venue and Host Options pages the native app now draws
  * itself — Banner Kit and Banners (`shell.bannerKit`, `shell.podBanners`), the
- * venue setup pages (`partners.venueSetup`, `partners.registerVenuePage`) and
+ * venue setup pages (`partners.venueSetup`, `partners.registerVenuePage`), MCP and
  * Price Rules / the calendar's date switches (`venuePricing`) — the same keys
  * the Partner app renders, so the app reads its sentences offline too. Its
  * `shell` carries `foodTax` as well, so spreading it after
@@ -352,6 +352,8 @@ export const NATIVE_STUDIO_SETUP_SLICE: NestedCatalogue = {
   },
   partners: {
     venueSetup: partnersBranch('venueSetup'),
+    // MCP: connecting Claude or ChatGPT to the partner's studio.
+    mcp: partnersBranch('mcp'),
     registerVenuePage: partnersBranch('registerVenuePage'),
     common: partnersBranch('common'),
   },

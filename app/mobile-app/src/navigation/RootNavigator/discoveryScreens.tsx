@@ -10,6 +10,7 @@ import { ClubDetailsScreen } from '@/screens/ClubDetailsScreen';
 import { DuncitCoinScreen } from '@/screens/DuncitCoinScreen';
 import { DuncitCoinTransactionScreen } from '@/screens/DuncitCoinTransactionScreen';
 import { FaqsScreen } from '@/screens/FaqsScreen';
+import { McpScreen } from '@/screens/McpScreen';
 import { TutorialsScreen } from '@/screens/TutorialsScreen';
 import { FollowListScreen } from '@/screens/FollowListScreen';
 import { FollowingScreen } from '@/screens/FollowingScreen';
@@ -81,6 +82,7 @@ export function renderDiscoveryScreens() {
       <Stack.Screen name="PodOrdering" component={PodOrderingScreen} />
       <Stack.Screen name="DiscoverNearby" component={DiscoverNearbyScreen} />
       <Stack.Screen name="Faqs" component={FaqsScreen} />
+      <Stack.Screen name="Mcp" component={McpScreen} />
       <Stack.Screen name="Tutorials" component={TutorialsScreen} />
       <Stack.Screen name="Badges" component={BadgesScreen} />
       <Stack.Screen name="TourGuide" component={TourGuideScreen} />

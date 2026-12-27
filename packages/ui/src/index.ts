@@ -31,6 +31,8 @@ export { TranscriptBubble } from './TranscriptBubble';
 export type { TranscriptBubbleProps } from './TranscriptBubble';
 export { CodeBlock } from './CodeBlock';
 export type { CodeBlockProps } from './CodeBlock';
+export { PartnerMcpConnections } from './partner-mcp/PartnerMcpConnections';
+export type { PartnerMcpConnectionsProps } from './partner-mcp/PartnerMcpConnections';
 export { DetailsDrawer } from './DetailsDrawer';
 export type { DetailsDrawerProps } from './DetailsDrawer';
 export { vocabularyColors, vocabularyOptions } from './chipVocabulary';

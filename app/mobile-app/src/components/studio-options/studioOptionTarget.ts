@@ -48,6 +48,7 @@ export const STUDIO_OPTION_ICON: Readonly<Record<StudioOptionIcon, IconName>> = 
   devices: 'devices',
   cameras: 'videocam',
   reviews: 'reviews',
+  assistant: 'hub',
 };
 
 /**

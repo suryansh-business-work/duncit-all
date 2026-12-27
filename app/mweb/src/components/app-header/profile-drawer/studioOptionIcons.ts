@@ -54,4 +54,6 @@ export const STUDIO_OPTION_ICON: Readonly<Record<StudioOptionIcon, ProfileIconKe
   cameras: 'monitoring',
   // Reputation: the badge's star, the nearest the drawer has.
   reviews: 'badges',
+  // MCP plugs an AI app in — the integrations glyph.
+  assistant: 'integrations',
 };

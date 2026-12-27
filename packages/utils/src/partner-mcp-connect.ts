@@ -1,4 +1,19 @@
-import type { PartnerMcpConnector } from './queries';
+/**
+ * Partner MCP: connecting Claude, ChatGPT or another AI app to a partner's
+ * studio. The words, the ways to connect and which connectors to show, for the
+ * page every surface has: the Partner console, mWeb, the member app and the
+ * studio apps. Framework-free: copy KEYS only.
+ */
+import type { PartnerMcpConnector } from '@duncit/gql-types';
+
+/** What the page reads of a connector; the server decides `accessible` and why not (`locked_reason`). */
+export type PartnerMcpConnectorView = Pick<PartnerMcpConnector, 'key' | 'label' | 'url' | 'tool_count' | 'accessible'> & {
+  /** NO_ROLE, PLAN or FLAG; null when it can be used. */
+  locked_reason?: string | null;
+};
+
+/** The safety rules every connector follows, as the page lists them. */
+export const MCP_SAFETY_KEYS = ['partners.mcp.safetyReason', 'partners.mcp.safetyConfirm', 'partners.mcp.safetyRevoke'] as const;
 
 /** One copy-ready way to add a connector to an AI assistant. */
 export interface McpSnippet {
@@ -60,5 +75,8 @@ export const MCP_CONNECTOR_COPY: Readonly<Record<string, McpConnectorCopy>> = {
 };
 
 /** The connectors to show: the ones for roles the partner holds (locked or not). */
-export const heldConnectors = (connectors: readonly PartnerMcpConnector[]) =>
+export const heldMcpConnectors = (connectors: readonly PartnerMcpConnectorView[]) =>
   connectors.filter((connector) => connector.locked_reason !== 'NO_ROLE');
+
+/** A connector's heading: its own words, or the server's label for one this app does not know yet. */
+export const mcpConnectorCopy = (key: string): McpConnectorCopy | undefined => MCP_CONNECTOR_COPY[key];

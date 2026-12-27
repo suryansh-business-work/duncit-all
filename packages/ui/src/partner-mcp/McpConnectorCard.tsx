@@ -1,11 +1,9 @@
-import { Alert, Box, Button, Card, CardContent, Chip, Stack, Typography } from '@mui/material';
-import OpenInNewIcon from '@mui/icons-material/OpenInNew';
-import { CodeBlock, CopyButton } from '@duncit/ui';
-import { VENUE_PLANS_PATH } from '@duncit/utils';
-import { useTranslation } from '../../i18n';
-import { urlConfigs } from '../../config/url-configs';
-import { MCP_CONNECTOR_COPY, mcpSnippets } from './mcp';
-import type { PartnerMcpConnector } from './queries';
+import type { ReactNode } from 'react';
+import { Alert, Box, Card, CardContent, Chip, Stack, Typography } from '@mui/material';
+import { mcpConnectorCopy, mcpSnippets, type PartnerMcpConnectorView } from '@duncit/utils';
+import { CodeBlock } from '../CodeBlock';
+import { CopyButton } from '../CopyButton';
+import { useTranslation } from '../i18n/useTranslation';
 
 /** A short titled list — what a connector manages, or what to ask it. */
 function CopyList({ titleKey, keys }: Readonly<{ titleKey: string; keys: readonly string[] }>) {
@@ -26,30 +24,17 @@ function CopyList({ titleKey, keys }: Readonly<{ titleKey: string; keys: readonl
   );
 }
 
-/** Why a connector cannot be used yet, and for the plan, where to get it. */
-function LockedNotice({ connector }: Readonly<{ connector: PartnerMcpConnector }>) {
-  const { t } = useTranslation();
-  if (connector.locked_reason === 'PLAN') {
-    return (
-      <Alert
-        severity="info"
-        action={
-          <Button color="inherit" size="small" href={`${urlConfigs.mainSiteUrl}${VENUE_PLANS_PATH}`} target="_blank" rel="noopener noreferrer" endIcon={<OpenInNewIcon />}>
-            {t('partners.mcp.seePlans')}
-          </Button>
-        }
-      >
-        {t('partners.mcp.lockedPlan')}
-      </Alert>
-    );
-  }
-  return <Alert severity="info">{t('partners.mcp.lockedFlag')}</Alert>;
+interface Props {
+  connector: PartnerMcpConnectorView;
+  /** Beside "comes with the AI Smart Plus plan": where this surface shows the plans. */
+  plansAction: ReactNode;
 }
 
 /** One partner connector: how to add it to an assistant (or why it is locked), what it manages and what to ask. */
-export default function McpConnectorCard({ connector }: Readonly<{ connector: PartnerMcpConnector }>) {
+export default function McpConnectorCard({ connector, plansAction }: Readonly<Props>) {
   const { t } = useTranslation();
-  const copy = MCP_CONNECTOR_COPY[connector.key];
+  const copy = mcpConnectorCopy(connector.key);
+  const byPlan = connector.locked_reason === 'PLAN';
   const titleId = `mcp-connector-${connector.key}`;
 
   return (
@@ -85,7 +70,9 @@ export default function McpConnectorCard({ connector }: Readonly<{ connector: Pa
               );
             })
           ) : (
-            <LockedNotice connector={connector} />
+            <Alert severity="info" action={byPlan ? plansAction : undefined}>
+              {t(byPlan ? 'partners.mcp.lockedPlan' : 'partners.mcp.lockedFlag')}
+            </Alert>
           )}
           {copy && (
             <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ '& > *': { flex: 1 } }}>

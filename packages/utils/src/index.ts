@@ -3976,6 +3976,18 @@ export {
   type VenueLiveSocketLike,
   type WatchVenueCameraOptions,
 } from './venue-live-viewer';
+// Connecting Claude or ChatGPT to a partner's studio: the page's words and snippets on every surface.
+export {
+  heldMcpConnectors,
+  MCP_CONNECTOR_COPY,
+  MCP_SAFETY_KEYS,
+  mcpConnectorCopy,
+  mcpServerName,
+  mcpSnippets,
+  type McpConnectorCopy,
+  type McpSnippet,
+  type PartnerMcpConnectorView,
+} from './partner-mcp-connect';
 // How far a venue is set up, on every surface; the server's `Venue.setup_progress` in words.
 export {
   isVenueTypeLocked,

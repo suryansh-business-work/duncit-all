@@ -79,4 +79,5 @@ export const STUDIO_OPTION_ICONS: Readonly<Record<StudioOptionIcon, SvgIconCompo
   devices: DevicesOutlined,
   cameras: VideocamOutlined,
   reviews: ReviewsOutlined,
+  assistant: HubOutlined,
 };

@@ -1144,13 +1144,13 @@ appliedCommissionOfferNote(projection, t, money); // null when no offer is on th
 
 Duncit Studio's menu — one catalogue (`studio-catalogue.ts`) that the Partner console sidebar, its All options page, the mWeb Studio and the native Studio all render. Every option has a title and one-line hint (`mweb.studioOptions.*`), an ⓘ text (`infoKey`, `studioMenu.info.*`), search words (`termsKey`, `studioMenu.terms.*`), an icon by meaning, a `group`, and its mWeb `path`, native `route` and Partner console `portal` path. An option an app has no screen for yet opens the Partner console there.
 
-Groups are the same on every surface, in `STUDIO_GROUP_ORDER`: every studio opens on Insights (its Dashboard); then Venue → Venues, Pods (with the Calendar), Requests, Food, Finance; Host → Pods, Requests, Profile, Finance; Brand → Brands, Orders, Finance; Club Admin → Clubs, Requests, Finance. `studioMenuSections(mode, options)` returns them as `{ key, labelKey, items }` (every group has a heading; empty groups are left out). The apps show the recent pages above them, which the partner can Hide or Show; the choice is remembered on the device. `STUDIO_SHARED_SECTIONS` holds Help, Gig Jobs and Earn — the groups every studio ends with.
+Groups are the same on every surface, in `STUDIO_GROUP_ORDER`: every studio opens on Insights (its Dashboard); then Venue → Venues, Pods (with the Calendar), Requests, Food, Finance; Host → Pods, Requests, Profile, Finance; Brand → Brands, Orders, Finance; Club Admin → Clubs, Requests, Finance. `studioMenuSections(mode, options)` returns them as `{ key, labelKey, items }` (every group has a heading; empty groups are left out). The apps show the recent pages above them, which the partner can Hide or Show; the choice is remembered on the device. `STUDIO_SHARED_SECTIONS` holds MCP (Connect Claude or ChatGPT), Help, Gig Jobs and Earn — the groups every studio ends with.
 
 `studioOptionsFor(mode, roles, { autoPods, appFlags })` filters Auto Pods by its flag; the Partner console and the apps list the same options. An option with an `appFlag` (the 14 pages that used to open the Partner app, each now with its own mWeb path and native route) is hidden in the apps when that Admin feature flag is listed in `appFlags` (the server's public flags) switched off; a flag the server does not list counts as on, and the Partner console passes no `appFlags`, so it always lists every option. `studioSearchEntries` takes the same `appFlags`.
 
 Every option also has its own **Studio flag**, `studioOptionFlagKey(mode, key)` → `studio_<venue|host|brand|club>_<option key>` with dashes as underscores (`studio_venue_price_rules`). Off, the option is hidden on EVERY surface: the Partner console passes the server's public flags as `flags`, the apps already pass them as `appFlags` (both lists are read for Studio flags; only `appFlags` is read for `appFlag`). The server seeds all of them on; the Venues, Hosts, Club Admins and Products consoles switch their own studio's from their Studio Options page (`@duncit/shell` StudioOptionFlagsPage). `badge` names the count behind an option's red badge (`venueRequests`, `autoPods`).
 
-Studio search (`studio-search.ts`): `studioSearchEntries(modes, roles, { autoPods, current })` indexes every studio the person holds (the open one first, a shared page once) plus Help, Gig Jobs and Earn; `searchStudio(entries, query, t)` ranks title matches above search words above hints, ties in index order — so every surface lists the same results in the same order. `pushRecentStudioId` / `recentStudioEntries` keep the recent list shown while the query is empty.
+Studio search (`studio-search.ts`): `studioSearchEntries(modes, roles, { autoPods, current })` indexes every studio the person holds (the open one first, a shared page once) plus MCP, Help, Gig Jobs and Earn; `searchStudio(entries, query, t)` ranks title matches above search words above hints, ties in index order — so every surface lists the same results in the same order. `pushRecentStudioId` / `recentStudioEntries` keep the recent list shown while the query is empty.
 
 ```ts
 import { searchStudio, studioMenuSections, studioOptionsFor, studioSearchEntries, venuePodPhase } from '@duncit/utils';
@@ -5622,6 +5622,10 @@ gets its own enum type back.
   free name, `venueCameraPairingInput(venueId, role, camera)` the pairing code's input, and
   `joinedVenueCamera(before, now)` the camera that was not there when the QR was shown, looked for every
   `VENUE_CAMERA_JOIN_CHECK_MS`.
+- **Connecting MCP** (`partner-mcp-connect`) — the words and the three ways to add a partner's connector to an AI app
+  (`mcpSnippets(key, url)`: its URL, the Claude Code command, a JSON config), what each connector manages and what to
+  ask it (`mcpConnectorCopy`), the safety rules (`MCP_SAFETY_KEYS`), and `heldMcpConnectors`, which drops studios the
+  partner does not run. One page on every surface: the Partner console, mWeb and the native apps.
 - **Venue setup** (`venue-setup-progress`) — `venueSetupRows(venue.setup_progress)` turns the server's answer into
   the checklist every app draws: each part's title key, the keys of the fields still empty, whether a booking needs
   them, and its `target` page (`portal` in the consoles, `path` in mWeb, `route` in the apps).

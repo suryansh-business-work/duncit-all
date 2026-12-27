@@ -240,3 +240,25 @@ describe('GroupController.joinInfo role and query validation', () => {
     expect(getGroupJoinInfo).not.toHaveBeenCalled();
   });
 });
+
+// Duncit PATCH: a failed picture write names its reason instead of a bare "Internal server error".
+describe('GroupController picture failures', () => {
+  const groupId = '120363000@g.us';
+  const dto = { url: 'https://example.com/a.png' };
+  const failing = (error: unknown) =>
+    new GroupController({ setGroupPicture: jest.fn().mockRejectedValue(error) } as unknown as GroupService);
+
+  it('PUT picture names what WhatsApp Web threw', async () => {
+    const controller = failing(new Error('findImpl called with a non-WAWebWid id'));
+
+    await expect(controller.setPicture('s1', groupId, dto)).rejects.toThrow(
+      'WhatsApp Web rejected the operation: Error: findImpl called with a non-WAWebWid id',
+    );
+  });
+
+  it('PUT picture passes a refusal through as it is', async () => {
+    const refusal = new BadRequestException('not a picture');
+
+    await expect(failing(refusal).setPicture('s1', groupId, dto)).rejects.toBe(refusal);
+  });
+});

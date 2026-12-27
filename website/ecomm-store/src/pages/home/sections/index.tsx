@@ -7,7 +7,9 @@ import { FlashSale } from './flash-sale';
 import { FreeDeliverySection } from './FreeDeliverySection';
 import { HeroSlider } from './hero-slider';
 import { PageIntroSection } from './PageIntroSection';
+import { PetPodsSection } from './PetPodsSection';
 import { PetTypesSection } from './pet-types';
+import { ProductFeatureSection } from './ProductFeatureSection';
 import { PromoBannersSection } from './PromoBannersSection';
 import { RangeShowcaseSection } from './RangeShowcaseSection';
 import { CategoryIconsSection, ProductSliderSection } from './SliderSections';
@@ -32,6 +34,8 @@ export const SECTION_RENDERERS: Record<StoreHomeSectionKind, ComponentType<Secti
   EARN_PROMO: EarnPromoSection,
   FREE_DELIVERY: FreeDeliverySection,
   PAGE_INTRO: PageIntroSection,
+  PRODUCT_FEATURE: ProductFeatureSection,
+  PET_PODS: PetPodsSection,
 };
 
 /** One arranged section through its renderer; a kind this build does not know draws nothing. */

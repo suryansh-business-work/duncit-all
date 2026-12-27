@@ -31,6 +31,8 @@ export interface StartInput {
   /** Started by an AI client for the person. */
   viaMcp?: boolean;
   scheduleId?: string;
+  /** The message or comment that starts it. */
+  event?: Record<string, unknown>;
   parentRunId?: string;
   depth?: number;
 }
@@ -112,6 +114,7 @@ export async function startRun(input: StartInput): Promise<IWorkflowRun> {
     schedule_id: input.scheduleId ?? '',
     parent_run_id: input.parentRunId ?? '',
     depth: input.depth ?? 0,
+    event: input.event ?? null,
     inputs: resolveInputs(inputs, input.inputs),
   };
   if (input.mode === 'LIVE' && workflow.concurrency !== 'ALLOW') {
@@ -223,7 +226,7 @@ export async function retryRun(id: string, { mode }: RetryInput): Promise<IWorkf
 
 export async function rerun(id: string, actor: AuthUser): Promise<IWorkflowRun> {
   const run = await findRun(id);
-  return startRun({ workflowId: String(run.workflow_id), actor, inputs: run.inputs, mode: run.mode, trigger: 'RERUN' });
+  return startRun({ workflowId: String(run.workflow_id), actor, inputs: run.inputs, event: run.event ?? undefined, mode: run.mode, trigger: 'RERUN' });
 }
 
 export async function deleteRun(id: string): Promise<boolean> {

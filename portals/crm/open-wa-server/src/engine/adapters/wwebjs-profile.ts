@@ -4,7 +4,7 @@ import { EngineNotReadyError } from '../../common/errors/engine-not-ready.error'
 import { EnginePageReloadingError } from '../../common/errors/engine-page-reloading.error';
 import { EngineRefusedError } from '../../common/errors/engine-refused.error';
 import { EngineNotSupportedError } from '../../common/errors/engine-not-supported.error';
-import { toMessageMedia } from './wwebjs-messaging';
+import { toPicture } from './wwebjs-picture';
 import { deleteGroupPictureInPage } from './wwebjs-groups';
 import { type EvaluatePage, runWriteInPage, settleWriteStatus } from './wwebjs-page-writes';
 import {
@@ -133,7 +133,7 @@ export class WwebjsProfile {
 
   async setProfilePicture(media: MediaInput): Promise<void> {
     this.host.ensureReady();
-    const messageMedia = await toMessageMedia(media, this.host.config.proxy?.url);
+    const messageMedia = await toPicture(media, this.host.config.proxy?.url);
     const client = this.client();
     // The picture is sent in-page, so that WhatsApp's own status decides the answer: the library's setProfilePicture
     // resolves false for every status, and a rate limit or a server error, which changed nothing and may pass later,

@@ -10,7 +10,7 @@ interface CarouselDotsProps {
   goTo: (index: number) => void;
 }
 
-/** One button per slide; the current one is a wide pill and says so (aria-current). */
+/** One bar per slide, each a full-height button; the current one is dark and says so (aria-current). */
 export function CarouselDots({ slides, index, goTo }: Readonly<CarouselDotsProps>) {
   const { t } = useStoreT();
   return (
@@ -23,19 +23,9 @@ export function CarouselDots({ slides, index, goTo }: Readonly<CarouselDotsProps
           aria-label={t('ecommStore.hero.goTo', { vars: { n: position + 1 } })}
           aria-current={position === index ? 'true' : undefined}
           onClick={() => goTo(position)}
-          sx={{ border: 0, p: 0, bgcolor: 'transparent', cursor: 'pointer', minWidth: 24, height: 24, display: 'grid', placeItems: 'center' }}
+          sx={{ border: 0, p: 0, bgcolor: 'transparent', cursor: 'pointer', width: { xs: 40, md: 56 }, height: 44, display: 'flex', alignItems: 'center' }}
         >
-          <Box
-            component="span"
-            sx={{
-              display: 'block',
-              width: position === index ? 28 : 10,
-              height: 10,
-              borderRadius: T.radius.pill,
-              bgcolor: position === index ? T.cta : T.inputBorder,
-              transition: 'width 200ms ease',
-            }}
-          />
+          <Box component="span" sx={{ display: 'block', width: '100%', height: 4, borderRadius: T.radius.pill, bgcolor: position === index ? T.ink : T.inputBorder }} />
         </Box>
       ))}
     </>

@@ -69,6 +69,7 @@ export const STATUS_BUNDLE: NestedCatalogue = {
       reportingIssues: '{issues} of {total} services reporting issues',
       lastChecked: 'Last checked {time}',
       staging: 'Staging',
+      searchDuncit: 'Search Duncit',
       title: '{app} Status',
       subtitle: 'Live availability of every {app} console, the API and our websites.',
       overallUptime: 'Overall uptime %',

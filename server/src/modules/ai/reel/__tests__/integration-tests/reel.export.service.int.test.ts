@@ -262,4 +262,29 @@ describe('reelExportService.list', () => {
     expect(byId.get(String(docs[1]._id))).toMatchObject({ status: 'FAILED', error: expect.stringContaining('cloud render stopped reporting') });
     expect(byId.get(String(docs[2]._id))).toMatchObject({ status: 'QUEUED' });
   });
+
+  it('judges a queued cloud render from its dispatch, not from the last write', async () => {
+    const reel = await input();
+    const ago = (minutes: number) => new Date(Date.now() - minutes * 60_000);
+    const queued = { project_id: reel.project_id, engine: 'CLOUD', status: 'QUEUED' };
+    const [waiting, gaveUp, undated] = await ReelExportModel.insertMany([
+      { ...queued, dispatched_at: ago(90) },
+      { ...queued, dispatched_at: ago(121) },
+      queued,
+    ]);
+    // Past the 60 minutes a running render may stay silent, but still inside the queue limit.
+    await ReelExportModel.collection.updateMany({ _id: { $in: [waiting._id, gaveUp._id] } }, { $set: { created_at: ago(300), updated_at: ago(90) } });
+    await ReelExportModel.collection.updateOne({ _id: undated._id }, { $set: { created_at: ago(121) } });
+    const byId = new Map((await reelExportService.list(reel.project_id)).map((one) => [one.id, one]));
+    expect(byId.get(String(waiting._id))).toMatchObject({ status: 'QUEUED', error: null });
+    const reason = 'No GitHub Actions runner picked up the render in time. Export again.';
+    expect(byId.get(String(gaveUp._id))).toMatchObject({ status: 'FAILED', error: reason });
+    expect(byId.get(String(undated._id))).toMatchObject({ status: 'FAILED', error: reason });
+  });
+
+  it('starts the 60-minute clock of a cloud render when it starts rendering', async () => {
+    const reel = await input();
+    const doc = await ReelExportModel.create({ project_id: reel.project_id, engine: 'CLOUD', status: 'RENDERING', dispatched_at: new Date(Date.now() - 170 * 60_000) });
+    await expect(reelExportService.list(reel.project_id)).resolves.toMatchObject([{ id: String(doc._id), status: 'RENDERING' }]);
+  });
 });

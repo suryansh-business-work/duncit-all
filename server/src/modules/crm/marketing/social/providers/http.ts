@@ -38,7 +38,7 @@ export class SocialApiError extends Error {
 }
 
 type ErrorBody = {
-  error?: string | { message?: string; code?: number; error_subcode?: number; fbtrace_id?: string };
+  error?: string | { message?: string; error_user_msg?: string; code?: number; error_subcode?: number; fbtrace_id?: string };
   error_description?: string;
   /** The Instagram and Threads token endpoints answer `{error_type, code, error_message}`. */
   error_message?: string;
@@ -50,7 +50,9 @@ type ErrorBody = {
 
 /** Each provider nests its reason differently; the first one present wins. */
 function reasonOf(body: ErrorBody): string {
-  const nested = typeof body.error === 'object' ? body.error?.message : undefined;
+  // Meta's `message` is often just "Invalid parameter"; `error_user_msg` says which and why.
+  const meta = typeof body.error === 'object' ? body.error : undefined;
+  const nested = [meta?.message, meta?.error_user_msg].filter(Boolean).join(' — ');
   const flat = typeof body.error === 'string' ? body.error : undefined;
   return (
     nested ||

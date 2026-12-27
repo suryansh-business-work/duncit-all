@@ -94,7 +94,7 @@ describe('validateGraph', () => {
         '{{input.city}}: the workflow has no input called city.',
         '{{steps.done.x}}: no step called done runs before this one.',
         '{{item}} is only there inside a For each.',
-        '{{wrong.b}} reads nothing: start with input, steps, vars or item.',
+        '{{wrong.b}} reads nothing: start with input, steps, vars, event or item.',
       ])
     );
   });

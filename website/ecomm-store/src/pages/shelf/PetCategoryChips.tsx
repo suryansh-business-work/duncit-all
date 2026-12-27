@@ -14,7 +14,7 @@ interface PetCategoryChipsProps {
 }
 
 const chipSx = (selected: boolean) => ({
-  minHeight: 40,
+  minHeight: 44,
   height: 'auto',
   borderRadius: T.radius.pill,
   fontWeight: 700,
@@ -22,7 +22,7 @@ const chipSx = (selected: boolean) => ({
   bgcolor: selected ? T.navBar : T.surface,
   color: selected ? T.onBrand : T.ink,
   border: 1,
-  borderColor: selected ? T.navBar : T.border,
+  borderColor: selected ? T.navBar : T.inputBorder,
   '&:hover': { bgcolor: selected ? T.navBar : T.surface },
   '& .MuiChip-label': { py: 1 },
 });

@@ -53,4 +53,22 @@ describe('ProfileController', () => {
     });
     expect(service.setProfilePicture).toHaveBeenCalledWith('s1', dto);
   });
+
+  // Duncit PATCH: a failed picture write names its reason instead of a bare "Internal server error".
+  it('PUT picture names what WhatsApp Web threw', async () => {
+    const { controller } = build({
+      setProfilePicture: jest.fn().mockRejectedValue(new Error('findImpl called with a non-WAWebWid id')),
+    });
+
+    await expect(controller.setPicture('s1', { url: 'https://example.com/a.png' })).rejects.toThrow(
+      'WhatsApp Web rejected the operation: Error: findImpl called with a non-WAWebWid id',
+    );
+  });
+
+  it('PUT picture passes a refusal through as it is', async () => {
+    const refusal = new EngineRefusedError('refused');
+    const { controller } = build({ setProfilePicture: jest.fn().mockRejectedValue(refusal) });
+
+    await expect(controller.setPicture('s1', { url: 'https://example.com/a.png' })).rejects.toBe(refusal);
+  });
 });

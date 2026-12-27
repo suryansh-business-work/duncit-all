@@ -1,4 +1,5 @@
-import { WORKFLOW_LIMITS } from '../workflow.constants';
+import { EVENT_SOURCES, WORKFLOW_LIMITS } from '../workflow.constants';
+import { ACTION_KINDS } from './actions';
 import type { OptionRow } from './graph.types';
 
 /**
@@ -11,7 +12,7 @@ import type { OptionRow } from './graph.types';
  * available to it (workflowTools).
  */
 
-export const NODE_GROUPS = ['START', 'DUNCIT', 'AI', 'LOGIC', 'DATA', 'PEOPLE', 'CHECKS'] as const;
+export const NODE_GROUPS = ['START', 'DUNCIT', 'SOCIAL', 'AI', 'LOGIC', 'DATA', 'PEOPLE', 'CHECKS'] as const;
 export type NodeGroup = (typeof NODE_GROUPS)[number];
 
 export const FIELD_TYPES = [
@@ -67,7 +68,20 @@ const EMPTY_FIELD: FieldSpec = { name: 'on_empty', type: 'SELECT', options: ['co
 const MODEL_FIELD: FieldSpec = { name: 'model', type: 'TEXT', help: 'A model from the Tech portal. Empty uses the workflow default.' };
 
 export const NODE_KINDS: readonly NodeKind[] = [
-  { kind: 'start', group: 'START', label: 'Start', description: 'Where every run begins. The values it asks for are the workflow inputs.', fields: [], executes: false },
+  {
+    kind: 'start',
+    group: 'START',
+    label: 'Start',
+    description: 'Where every run begins: by hand, on a schedule, or by itself when a message or a comment comes in, which later steps read as {{event.text}}, {{event.author_name}}, {{event.chat_id}} and {{event.id}}.',
+    executes: false,
+    fields: [
+      { name: 'starts_on', type: 'SELECT', options: ['HAND', ...EVENT_SOURCES], default: 'HAND', help: 'HAND: only by hand, a schedule or another workflow. The others also start it when one comes in.' },
+      { name: 'accounts', type: 'LIST', default: [], help: 'Only on these accounts, by id. Empty listens on every connected one.' },
+      { name: 'chats', type: 'LIST', default: [], help: 'WhatsApp: the chats to listen to, by id (…@g.us for a group). At least one.' },
+      { name: 'keywords', type: 'LIST', default: [], help: 'Only when the text holds one of these words. Empty takes every one.' },
+      { name: 'max_per_hour', type: 'NUMBER', min: 1, max: WORKFLOW_LIMITS.maxEventRunsPerHour, default: 20, help: 'The most runs an hour it starts this way. The rest are passed over.' },
+    ],
+  },
   {
     kind: 'tool',
     group: 'DUNCIT',
@@ -107,6 +121,7 @@ export const NODE_KINDS: readonly NodeKind[] = [
       { name: 'inputs', type: 'ARGS', default: {}, template: true, help: 'Its inputs.' },
     ],
   },
+  ...ACTION_KINDS,
   {
     kind: 'ai_compose',
     group: 'AI',

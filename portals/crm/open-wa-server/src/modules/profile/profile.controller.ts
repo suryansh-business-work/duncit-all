@@ -2,6 +2,7 @@ import { Controller, Put, Delete, Param, Body } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiParam, ApiBody } from '@nestjs/swagger';
 import { ProfileAckResponseDto } from './dto/profile-response.dto';
 import { ProfileService } from './profile.service';
+import { pictureWriteError } from '../../common/errors/picture-write.error';
 import { SetProfileNameDto, SetProfileStatusDto, SetProfilePictureDto } from './dto/profile.dto';
 import { Capability, RequireRole } from '../auth/decorators/auth.decorators';
 import { ApiKeyCapability } from '../auth/api-key-permissions';
@@ -106,7 +107,9 @@ export class ProfileController {
   })
   @ApiResponse({ status: 409, description: ENGINE_NOT_READY_409 })
   async setPicture(@Param('sessionId') sessionId: string, @Body() dto: SetProfilePictureDto) {
-    await this.profileService.setProfilePicture(sessionId, dto);
+    await this.profileService.setProfilePicture(sessionId, dto).catch((error: unknown) => {
+      throw pictureWriteError(sessionId, error);
+    });
     return { success: true, message: 'Profile picture updated' };
   }
 

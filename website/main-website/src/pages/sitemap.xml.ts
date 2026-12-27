@@ -10,6 +10,7 @@ import { policyPagePath } from '../lib/policy-page';
 import { blogPostPath } from '../lib/blog-path';
 import { CAREERS_SHELL } from '../lib/careers/path';
 import { SURVEY_SHELL } from '../lib/survey-path';
+import { SEARCH_PATH } from '../lib/search-path';
 
 /**
  * Every indexable address, each exactly as its page names itself canonical:
@@ -20,10 +21,11 @@ import { SURVEY_SHELL } from '../lib/survey-path';
  * The job shell is nobody's job: the open jobs are added as the sitemap is served.
  * The watch shell is nobody's video (its own address is a 404). Each app's page
  * (/apps/<slug>) is built from a dynamic route, so it is listed from the same apps /apps shows.
+ * The search page is nobody's search, and results are not indexed.
  */
 export const GET: APIRoute = async () => {
   const origin = urlConfigs.siteUrl.replace(/\/+$/, '');
-  const pages = routesFromPageFiles(Object.keys(import.meta.glob('./**/*.astro')), ['/policy/', '/blog/post/', '/venue-kit/', `${SURVEY_SHELL}/`, `${CAREERS_SHELL}/`, `${WATCH_SHELL}/`, ...EXPERIENCE_SHELLS]);
+  const pages = routesFromPageFiles(Object.keys(import.meta.glob('./**/*.astro')), ['/policy/', '/blog/post/', '/venue-kit/', `${SURVEY_SHELL}/`, `${CAREERS_SHELL}/`, `${WATCH_SHELL}/`, `${SEARCH_PATH}/`, ...EXPERIENCE_SHELLS]);
   const [policies, posts, solutions, branding, studioApps] = await Promise.all([fetchPolicies(), fetchBlogPosts(), fetchSolutions(), fetchBranding(), fetchStudioApps()]);
   const { t } = await getTranslator();
   const apps = namedApps(appsPageEntries({ android: branding.android_app_url, ios: branding.ios_app_url, web: urlConfigs.mwebUrl }, studioApps), t);

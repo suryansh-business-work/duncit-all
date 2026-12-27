@@ -31,6 +31,16 @@ const request = (over: Partial<RateLimitRequest> = {}): RateLimitRequest => ({
   ...over,
 });
 
+describe('seedRateLimitDefaults — the website search rule', () => {
+  it('caps the public search per address from day one, whoever is asking', async () => {
+    await seedRateLimitDefaults();
+
+    const rule = await RateLimitRuleModel.findOne({ name: 'Website search' });
+    expect(rule).toMatchObject({ enabled: true, mode: 'ENFORCE', key_by: 'IP', limit: 90, window_seconds: 60 });
+    expect([...(rule?.operations ?? [])]).toEqual(['websiteSearch']);
+  });
+});
+
 describe('seedRateLimitDefaults — the event request rule', () => {
   it('ships enforcing, per account, 20 different asks an hour, with a message the member can read', async () => {
     await seedRateLimitDefaults();

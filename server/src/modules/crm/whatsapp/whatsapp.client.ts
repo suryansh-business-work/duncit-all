@@ -1,4 +1,5 @@
 import { setTimeout as sleep } from 'node:timers/promises';
+import { GraphQLError } from 'graphql';
 import { apiKeyCandidates } from './whatsapp.keys';
 
 /**
@@ -265,10 +266,13 @@ export function createWaClientWithKeys(baseUrl: string, keys: string[], internal
     return sendThrottled(method, path, body, retriesLeft - 1);
   }
 
-  /** What a refused call says, as an error. */
-  async function refusal(method: Method, path: string, res: Response): Promise<Error> {
+  /**
+   * What a refused call says, as an error. A GraphQL error, so a resolver that lets it through answers
+   * BAD_GATEWAY in the gateway's words instead of an internal server error.
+   */
+  async function refusal(method: Method, path: string, res: Response): Promise<GraphQLError> {
     const text = await res.text().catch(() => '');
-    return new Error(`OpenWA ${method} ${path} failed (${res.status}): ${parseGatewayError(text)}`);
+    return new GraphQLError(`OpenWA ${method} ${path} failed (${res.status}): ${parseGatewayError(text)}`, { extensions: { code: 'BAD_GATEWAY' } });
   }
 
   /** Parsed JSON body; the gateway's response shapes are documented by the interfaces above. */

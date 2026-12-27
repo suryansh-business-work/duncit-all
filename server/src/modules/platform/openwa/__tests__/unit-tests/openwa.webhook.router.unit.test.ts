@@ -2,12 +2,14 @@ import express from 'express';
 import request from 'supertest';
 import { logs } from '@observability/log';
 import { routeOpenWaEvent } from '@modules/ai/automation/bot/bot.openwa';
+import { startOnWhatsapp } from '@modules/ai/workflow/services/events.service';
 import { accountForSession, parsePayload, storeEvent, validSignature } from '../../openwa.events';
 import { getOpenWaSettings, webhookSecret } from '../../openwa.settings';
 import { buildOpenWaRouter } from '../../openwa.webhook.router';
 
 jest.mock('@observability/log', () => ({ logs: { server: { warn: jest.fn(), error: jest.fn(), info: jest.fn() } } }));
 jest.mock('@modules/ai/automation/bot/bot.openwa', () => ({ routeOpenWaEvent: jest.fn() }));
+jest.mock('@modules/ai/workflow/services/events.service', () => ({ startOnWhatsapp: jest.fn() }));
 jest.mock('../../openwa.events', () => ({
   accountForSession: jest.fn(),
   parsePayload: jest.fn(),
@@ -99,6 +101,7 @@ describe('POST /openwa/webhook', () => {
     expect(mockStore).toHaveBeenCalledWith(payload, 'k1', 'd1');
     expect(mockAccount).toHaveBeenCalledWith('s1');
     expect(mockRoute).toHaveBeenCalledWith('message.received', payload.data, 'acc-2');
+    expect(startOnWhatsapp).toHaveBeenCalledWith('message.received', payload.data, 'acc-2');
   });
 
   it('stores without header keys as nulls', async () => {

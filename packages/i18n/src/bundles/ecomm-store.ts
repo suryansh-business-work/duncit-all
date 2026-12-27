@@ -35,6 +35,7 @@ export const ECOMM_STORE_BUNDLE: NestedCatalogue = {
       darkMode: 'Dark mode',
       account: 'Account',
       wishlistCaption: 'Wishlist',
+      duncitSearch: 'Search all of Duncit',
       cartCaption: 'Cart',
     },
     menu: {
@@ -64,6 +65,7 @@ export const ECOMM_STORE_BUNDLE: NestedCatalogue = {
       caption: 'Deliver to',
       choose: 'Set pincode',
       label: 'Delivery pincode: {place}. Change',
+      change: 'Deliver to {place}, change pincode',
       title: 'Where should we deliver?',
       pincode: 'Pincode',
       hint: 'Six digits — we use it for delivery estimates.',
@@ -115,7 +117,31 @@ export const ECOMM_STORE_BUNDLE: NestedCatalogue = {
       freeDelivery: 'Free delivery on orders above {amount}',
       shopNow: 'Shop now',
       viewOffer: 'View offer',
+      seeProduct: 'See the product',
     },
+    pods: {
+      title: 'Pet pods',
+      pitch: 'Small meetups for pets and their people, booked on Duncit.',
+      pageIntro: 'Small meetups for pets and their people. Pick a plan, bring your pet, make friends.',
+      seeAll: 'See all pet pods',
+      timeRange: '{from} to {to}',
+      free: 'Free',
+      book: 'Book',
+      bookNamed: 'Book {name} (opens in a new tab)',
+      soldOut: 'Sold out',
+      viewNamed: 'Sold out: see {name} (opens in a new tab)',
+      emptyTitle: 'No pet pods coming up',
+      emptyBody: 'New meetups and grooming days show here as soon as they open for booking.',
+      hostTitle: 'Want to host one?',
+      hostText: 'Run a walk, a meetup or a grooming day. Book a free 30-minute call with our team.',
+      hostCta: 'Book a call',
+    },
+
+    work: {
+      title: 'Work with Duncit',
+      text: 'Pick what you want to do and book a free 30-minute call. No account needed.',
+    },
+
     slider: {
       previous: 'Scroll {name} back',
       next: 'Scroll {name} forward',
@@ -125,10 +151,12 @@ export const ECOMM_STORE_BUNDLE: NestedCatalogue = {
       outOfStock: 'Out of stock',
       lowStock: 'Few left',
       ratingCount: '({count})',
+      add: 'Add',
     },
     price: {
       off: '{pct}% off',
       wasNamed: 'Was {price}',
+      from: 'From {price}',
     },
     rating: {
       summary: 'Rated {rating} out of 5 from {count} reviews',
@@ -187,6 +215,7 @@ export const ECOMM_STORE_BUNDLE: NestedCatalogue = {
         outOfStock: 'Out of stock right now.',
         qtyReduced: 'Only {qty} available — we lowered it from {requested}.',
       },
+      removeShort: 'Remove',
     },
     coupon: {
       label: 'Coupon code',
@@ -219,6 +248,7 @@ export const ECOMM_STORE_BUNDLE: NestedCatalogue = {
       about: 'About',
       accessibility: 'Accessibility',
       weAccept: 'We accept',
+      newsletterTitle: 'Offers and pet-care tips, now and then',
     },
     pages: {
       shipping: 'Shipping policy',
@@ -331,6 +361,8 @@ export const ECOMM_STORE_BUNDLE: NestedCatalogue = {
         previous: 'Go to the previous page',
         more: 'More pages',
       },
+      showing: 'Showing {shown} of {total}',
+      showMore: 'Show {count} more',
     },
     sort: {
       label: 'Sort by',
@@ -385,6 +417,8 @@ export const ECOMM_STORE_BUNDLE: NestedCatalogue = {
       offer: 'Offer: {text}',
       related: 'You may also like',
       recentlyViewed: 'Recently viewed',
+      whatsInIt: 'What’s in it, and why',
+      questions: 'Questions people ask',
     },
     delivery: {
       label: 'Check delivery pincode',
@@ -504,6 +538,10 @@ export const ECOMM_STORE_BUNDLE: NestedCatalogue = {
       lineQty: '{name} × {qty}',
       place: 'Place order · {total}',
       placeFailed: 'We could not place your order. Please try again.',
+      backToCart: 'Back to cart',
+      change: 'Change',
+      changeNamed: 'Change {name}',
+      checkOnce: 'You can check everything once more before you pay.',
     },
     giftCard: {
       label: 'Gift card code',
@@ -562,6 +600,11 @@ export const ECOMM_STORE_BUNDLE: NestedCatalogue = {
       track: 'Track order {orderNo}',
       continue: 'Continue shopping',
       notFound: 'We could not find this order.',
+      placed: 'Order placed. Tails are wagging.',
+      updates: 'Updates',
+      updatesTo: 'Sent to {phone}',
+      changedMind: 'Changed your mind?',
+      returnDays: 'You have {days} days to return it after delivery.',
     },
     order: {
       number: 'Order {orderNo}',

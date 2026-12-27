@@ -29,6 +29,7 @@ import { isPreviewRequest } from '../src/lib/experience-path';
 import { currentSiteUrl, keepSiteUrlFresh } from '../src/lib/site-url';
 import { SURVEY_SHELL, isSurveyArea } from '../src/lib/survey-path';
 import { careersAnswer } from '../src/lib/careers/route';
+import { searchHandler } from '../src/lib/search-route';
 import { appsAnswer } from '../src/lib/apps-route';
 import { JOB_LIST_QUERY } from '../src/lib/careers/queries';
 import { withJobUrls } from '../src/lib/careers/sitemap';
@@ -298,6 +299,9 @@ const readPage = (urlPath: string): string | null => {
   return filePath ? readFileSync(filePath, 'utf8') : null;
 };
 
+/** /search/<words>: the built search page, or a move to that address (src/lib/search-route.ts). */
+const handleSearch = searchHandler({ redirect, readPage, sendHtml, notFound });
+
 /** /careers and /careers/<slug>, filled with the live jobs (src/lib/careers/route.ts). */
 async function handleCareers(req: IncomingMessage, res: ServerResponse, path: string): Promise<boolean> {
   const answer = await careersAnswer(path, { siteUrl: currentSiteUrl(), readPage, ask: askJobs, branding: siteBranding });
@@ -358,6 +362,7 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
   const path = decodeURIComponent(url.pathname) || '/';
 
   if (handleShortLink(req, res, path, url.search)) return;
+  if (handleSearch(req, res, url.pathname, url.search)) return;
   if (handlePolicyAlias(res, path, url.search)) return;
   if (await handlePolicyPage(req, res, path)) return;
   if (await handleBlogPost(req, res, url.pathname, url.search)) return;

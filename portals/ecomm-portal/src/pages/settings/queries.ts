@@ -66,6 +66,8 @@ export type StoreSettings = Record<TextSetting, string> &
     /** The header's own links; empty = the menu aisles. */
     nav_links: StoreNavLink[];
     footer_links: StoreNavLink[];
+    /** The clubs whose upcoming pods the store lists, by club slug. */
+    pet_pod_clubs: string[];
     /** The accepted payment methods the store footer shows. */
     payment_badges: { label: string; image_url: string }[];
   };
@@ -91,6 +93,7 @@ const SETTINGS_FIELDS = `
     label
     link
   }
+  pet_pod_clubs
   guest_checkout_enabled
   razorpay_account
   cod_enabled
@@ -142,6 +145,21 @@ export const SAVE_SETTINGS = gql`
   mutation StoreSaveSettings($input: StoreSettingsInput!) {
     storeSaveSettings(input: $input) {
       ${SETTINGS_FIELDS}
+    }
+  }
+`;
+
+/** A club that has pods, as the pet-pods picker lists it. */
+export interface StorePodClub {
+  slug: string;
+  name: string;
+}
+
+export const STORE_POD_CLUBS: TypedDocumentNode<{ storeAdminPodClubs: StorePodClub[] }> = gql`
+  query StoreAdminPodClubs {
+    storeAdminPodClubs {
+      slug
+      name
     }
   }
 `;

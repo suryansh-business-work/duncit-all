@@ -13,7 +13,7 @@ function SaleCountdown({ flash }: Readonly<{ flash: StoreHomeSection }>) {
   if (!countdown.ends || countdown.over) return null;
   return (
     <Stack spacing={1} sx={{ alignItems: { xs: 'flex-start', md: 'flex-end' } }}>
-      <Typography variant="overline" component="p" sx={{ color: T.ctaInk, lineHeight: 1.4 }}>
+      <Typography variant="overline" component="p" sx={{ color: T.muted, lineHeight: 1.4 }}>
         {flash.title || t('ecommStore.flash.title')}
       </Typography>
       <CountdownBoxes countdown={countdown} />

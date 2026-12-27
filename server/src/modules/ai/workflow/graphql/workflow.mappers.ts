@@ -1,5 +1,6 @@
 import { isRisky } from '../engine/approvalRules';
 import type { WorkflowNode } from '../graph/graph.types';
+import { trustedToolOf } from '../graph/actions';
 import { defaultConfig, exitsOf, fieldsOf, type NodeKind } from '../graph/nodeKinds';
 import type { IWorkflow, IWorkflowImprovement, IWorkflowRating, IWorkflowVersion } from '../models/workflow.model';
 import type { IWorkflowApproval, IWorkflowDecision, IWorkflowLesson, IWorkflowSchedule } from '../models/workflowControl.model';
@@ -36,6 +37,7 @@ export const nodePub = (node: WorkflowNode) => ({
   x: node.x ?? 0,
   y: node.y ?? 0,
   exits: exitsOf(node.kind, node.config ?? {}),
+  tool: trustedToolOf({ kind: node.kind, config: node.config ?? {} }),
 });
 
 export const kindPub = (kind: NodeKind) => ({

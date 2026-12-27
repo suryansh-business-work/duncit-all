@@ -52,6 +52,7 @@ describe('customCodeProblem', () => {
     const exists = jest.spyOn(ShortLinkModel, 'exists');
     expect(await customCodeProblem('about')).toBe('RESERVED');
     expect(await customCodeProblem('venue-kit')).toBe('RESERVED');
+    expect(await customCodeProblem('search')).toBe('RESERVED');
     expect(exists).not.toHaveBeenCalled();
   });
 

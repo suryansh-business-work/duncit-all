@@ -192,7 +192,9 @@ export type StoreHomeSectionKind =
   | 'RANGE_SHOWCASE'
   | 'EARN_PROMO'
   | 'FREE_DELIVERY'
-  | 'PAGE_INTRO';
+  | 'PAGE_INTRO'
+  | 'PRODUCT_FEATURE'
+  | 'PET_PODS';
 
 /** The storefront pages whose sections the operator arranges. */
 export type StoreSectionPage = 'HOME' | 'DEALS';

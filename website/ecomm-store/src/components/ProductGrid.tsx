@@ -1,29 +1,43 @@
+import type { ReactNode } from 'react';
 import { Box } from '@mui/material';
 
 import type { StoreProductCard } from '../graphql/catalog';
 import { ProductCard } from './product-card';
 
-const LIST_RESET = { listStyle: 'none', p: 0, m: 0 } as const;
+/** The cards alone, for a grid built from more than one page of results. */
+export function ProductGridItems({ products }: Readonly<{ products: StoreProductCard[] }>) {
+  return products.map((product) => (
+    <li key={product.id}>
+      <ProductCard product={product} />
+    </li>
+  ));
+}
 
-/** Responsive shelf grid: two cards on a phone, up to five on a wide desktop. */
-export function ProductGrid({ products, dense = false }: Readonly<{ products: StoreProductCard[]; dense?: boolean }>) {
-  const wide = dense ? 'repeat(4, minmax(0, 1fr))' : 'repeat(5, minmax(0, 1fr))';
+/** The shelf grid: two cards on a phone, three on a tablet, four on a desktop. */
+export function ProductGridList({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <Box
       component="ul"
       sx={{
-        ...LIST_RESET,
+        listStyle: 'none',
+        p: 0,
+        m: 0,
         display: 'grid',
-        gap: { xs: 1.5, md: 2 },
-        gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', sm: 'repeat(3, minmax(0, 1fr))', lg: wide },
+        columnGap: { xs: '14px', md: '24px' },
+        rowGap: { xs: '32px', md: '48px' },
+        gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', sm: 'repeat(3, minmax(0, 1fr))', lg: 'repeat(4, minmax(0, 1fr))' },
       }}
     >
-      {products.map((product, position) => (
-        <Box component="li" key={product.id}>
-          <ProductCard product={product} position={position} />
-        </Box>
-      ))}
+      {children}
     </Box>
   );
 }
 
+/** One list of products as a shelf grid. */
+export function ProductGrid({ products }: Readonly<{ products: StoreProductCard[] }>) {
+  return (
+    <ProductGridList>
+      <ProductGridItems products={products} />
+    </ProductGridList>
+  );
+}

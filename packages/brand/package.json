@@ -69,6 +69,10 @@
     "./widgets/site-nav": "./src/widgets/site-nav.ts",
     "./widgets/site-header": "./src/widgets/site-header.ts",
     "./widgets/theme-toggle": "./src/widgets/theme-toggle.ts",
+    "./widgets/dom": "./src/widgets/dom.ts",
+    "./SearchButton.astro": "./src/SearchButton.astro",
+    "./HeaderLinks.astro": "./src/HeaderLinks.astro",
+    "./widgets/header-links": "./src/widgets/header-links.ts",
     "./cms-design": "./src/cms-design.ts"
   },
   "files": [

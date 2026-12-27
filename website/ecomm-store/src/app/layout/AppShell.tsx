@@ -1,6 +1,6 @@
 import { Suspense, useRef, useState } from 'react';
 import { Outlet, ScrollRestoration, useLocation } from 'react-router';
-import { Box, Container, Link } from '@mui/material';
+import { Box, Link } from '@mui/material';
 import { Loader, mergeSx, useRouteFocus } from '@duncit/ui';
 
 import { CartDrawer } from '../../components/cart/CartDrawer';
@@ -12,6 +12,7 @@ import { StoreErrorBoundary } from '../../components/StoreErrorBoundary';
 import { visuallyHidden } from '../../lib/a11y';
 import { startsFromServer } from '../../lib/hydration';
 import { useStoreT } from '../../i18n';
+import { CONTENT_SX, SECTION_GAP } from '../../theme/layout';
 import { useCart } from '../providers/CartProvider';
 import { useWishlist } from '../providers/WishlistProvider';
 import { BottomNav } from './BottomNav';
@@ -69,11 +70,11 @@ export function AppShell() {
   // browser draws from scratch still gets the loader.
   const [withBoundary] = useState(() => !startsFromServer());
   const page = (
-    <Container maxWidth="lg" sx={{ py: { xs: 1, md: 3 } }}>
+    <Box sx={{ ...CONTENT_SX, pt: isHome ? 0 : { xs: '18px', md: '28px' }, pb: SECTION_GAP }}>
       <StoreErrorBoundary resetKey={pathname}>
         <Outlet />
       </StoreErrorBoundary>
-    </Container>
+    </Box>
   );
   return (
     <PreferencesProvider>
@@ -82,7 +83,7 @@ export function AppShell() {
           {t('ecommStore.common.skipToContent')}
         </Link>
         <Header />
-        {isHome ? null : <MobileTopBar />}
+        <MobileTopBar />
         <Box component="main" id={MAIN_ID} ref={mainRef} tabIndex={-1} sx={{ outline: 'none', flexGrow: 1, minHeight: '60vh' }}>
           {withBoundary ? <Suspense fallback={<Loader label={t('ecommStore.common.loading')} />}>{page}</Suspense> : page}
         </Box>

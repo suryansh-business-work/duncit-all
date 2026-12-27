@@ -105,7 +105,7 @@ const COLLECTION_INPUT: Record<string, string | ArgDoc> = {
 
 const SECTION_INPUT: Record<string, string> = {
   input: 'The section: one band of the home or deals page.',
-  'input.kind': 'What it shows. FLASH_SALE needs ends_at.',
+  'input.kind': 'What it shows. FLASH_SALE needs ends_at; PRODUCT_FEATURE spotlights the first of product_ids with its facts as items; PET_PODS lists the upcoming pods of the clubs in the settings (pet_pod_clubs); a PROMO_BANNERS item linking to a product (/p/its-slug) fills a blank picture, title and subtitle with that product\'s photo, name and price.',
   'input.title': 'Its heading. Up to 120 characters.',
   'input.subtitle': 'The line under the heading. Up to 240 characters.',
   'input.items': 'The tiles or slides of a slider, banner or USP strip, in order. At most 24 are kept; the list sent replaces the old one.',
@@ -119,6 +119,7 @@ const SECTION_INPUT: Record<string, string> = {
   'input.collection_id': 'The collection a COLLECTION_CAROUSEL or a COLLECTION slider shows (from ecomm_store_store_admin_collections).',
   'input.category_ids': 'The categories a CATEGORY_GRID, CATEGORY_ICONS or CATEGORY slider shows.',
   'input.product_limit': 'How many products a slider shows: 1 to 48, default 12. Outside that range it is brought inside.',
+  'input.product_ids': 'The picked products, in order: all of a MANUAL slider, the first one of a PRODUCT_FEATURE.',
   'input.product_source': 'Where a PRODUCT_SLIDER takes its products from; default COLLECTION.',
   'input.is_active': ACTIVE,
   'input.starts_at': 'When it starts showing, as an ISO instant; left out it shows at once.',
@@ -196,9 +197,11 @@ const SETTINGS_INPUT: Record<string, string | ArgDoc> = {
   'input.payment_badges': 'The payment logos of the footer; the list sent replaces the old one. At most 12; one without a label or an https image is dropped.',
   'input.payment_badges[].label': 'What it is, e.g. UPI. Longer than 40 characters is cut.',
   'input.payment_badges[].image_url': 'The logo (https).',
-  'input.home_greeting': 'The greeting at the top of the home page. Up to 80 characters.',
+  'input.home_greeting': 'The greeting at the top of the phone home page; blank shows none. Up to 80 characters.',
   ...LINK_LIST('input.nav_links', 'header menu'),
   ...LINK_LIST('input.footer_links', 'footer'),
+  'input.pet_pod_clubs':
+    "The clubs whose upcoming pods the store lists as pet pods, by slug (from ecomm_store_store_admin_pod_clubs). At most 24; the list sent replaces the old one, an empty one lists none.",
   'input.occasions':
     'The festive windows, replacing every saved one (as ecomm_store_store_save_occasions does). At most 24 are kept; each needs a name and an end after its start.',
   'input.occasions[].label': 'Its name, e.g. Diwali.',

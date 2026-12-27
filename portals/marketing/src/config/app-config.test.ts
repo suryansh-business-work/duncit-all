@@ -76,6 +76,7 @@ describe('Marketing sidebar', () => {
       '/competitors/settings',
       '/ads-approvals',
       '/live-ads',
+      '/boosts',
       '/ads-settings',
       '/short-links',
       '/external-links',
@@ -137,7 +138,7 @@ describe('Marketing sidebar', () => {
 
   it('gives Ads and the link tools sections of their own', () => {
     const labels = (key: string) => MARKETING_NAV.find((item) => item.labelKey === key)?.children?.map((child) => child.labelKey);
-    expect(labels('shell.nav.ads')).toEqual(['shell.nav.adsApproval', 'shell.nav.liveAds', 'shell.nav.adsSettings']);
+    expect(labels('shell.nav.ads')).toEqual(['shell.nav.adsApproval', 'shell.nav.liveAds', 'shell.nav.boostedPosts', 'shell.nav.adsSettings']);
     const links = MARKETING_NAV.find((item) => item.labelKey === 'shell.nav.tools')?.children?.[0];
     expect(links?.labelKey).toBe('shell.nav.links');
     expect(links?.children?.map((child) => child.labelKey)).toEqual(['shell.nav.shortLinks', 'shell.nav.externalLinks']);

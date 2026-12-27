@@ -10,9 +10,12 @@ import { CardCartControl, CardCartNotice } from './CardCartControl';
 import { CardPrice, CardRating } from './CardPrice';
 import { WishlistButton } from './WishlistButton';
 
-const IMAGE_SIZE = 280;
+/** The photo panel: 296 by 360 on a desktop rail; a grid keeps the same shape at its own width. */
+const PHOTO = { width: 296, height: 360 } as const;
+const PHOTO_SX = { objectFit: 'cover' } as const;
 
-const hoverSwap = {
+const HOVER_SWAP_SX = {
+  ...PHOTO_SX,
   position: 'absolute',
   inset: 0,
   opacity: 0,
@@ -20,69 +23,61 @@ const hoverSwap = {
   '.product-card:hover &, .product-card:focus-within &': { opacity: 1 },
 } as const;
 
-const TITLE_CLAMP = {
-  fontWeight: 800,
+const TITLE_SX = {
+  fontWeight: 500,
+  fontSize: '1.0625rem',
+  lineHeight: 1.35,
   display: '-webkit-box',
   WebkitLineClamp: 2,
   WebkitBoxOrient: 'vertical',
   overflow: 'hidden',
-  minHeight: '2.6em',
-  lineHeight: 1.3,
+  minHeight: '2.7em',
 } as const;
 
-interface ProductCardProps {
-  product: StoreProductCard;
-  /** Position in its grid; it picks the image panel's tint. */
-  position: number;
-}
+const BADGE_SX = {
+  position: 'absolute',
+  top: 12,
+  left: 12,
+  height: 32,
+  maxWidth: 'calc(100% - 80px)',
+  bgcolor: T.navBar,
+  color: T.onBrand,
+  fontWeight: 600,
+  fontSize: '0.875rem',
+} as const;
 
 /**
- * The shelf card: the photo on a soft tint with its badge and heart, the name,
- * rating and price, and a full-width "Add to cart" (or the quantity pill once
- * the product is in the cart).
+ * The shelf card: the photo with its badge and heart, the name and rating, then
+ * the price beside a small "Add" button (the quantity pill once it is in the cart).
  */
-export function ProductCard({ product, position }: Readonly<ProductCardProps>) {
+export function ProductCard({ product }: Readonly<{ product: StoreProductCard }>) {
   const { t } = useStoreT();
   const badge = product.badge || (product.low_stock && product.in_stock ? t('ecommStore.card.lowStock') : '');
   return (
-    <Stack
-      className="product-card"
-      spacing={1.5}
-      sx={{ bgcolor: T.surface, borderRadius: `${T.radius.card}px`, boxShadow: T.shadow, p: 1.5, height: '100%' }}
-    >
-      <Box sx={{ position: 'relative', bgcolor: tintAt(position), borderRadius: `${T.radius.panel}px`, overflow: 'hidden' }}>
+    <Stack component="article" className="product-card" sx={{ height: '100%' }}>
+      <Box sx={{ position: 'relative', bgcolor: tintAt(0), borderRadius: { xs: `${T.radius.panel}px`, md: `${T.radius.card}px` }, overflow: 'hidden' }}>
         <Link component={RouterLink} to={paths.product(product.slug)} tabIndex={-1} aria-hidden underline="none">
-          <Box sx={{ position: 'relative' }}>
-            <StoreImage src={product.image_url} alt={product.title} width={IMAGE_SIZE} height={IMAGE_SIZE} sx={{ objectFit: 'contain', p: 2 }} />
-            {product.hover_image_url ? (
-              <StoreImage src={product.hover_image_url} alt="" width={IMAGE_SIZE} height={IMAGE_SIZE} sx={{ ...hoverSwap, objectFit: 'contain', p: 2 }} />
-            ) : null}
-          </Box>
+          <StoreImage src={product.image_url} alt={product.title} {...PHOTO} sx={PHOTO_SX} />
+          {product.hover_image_url ? <StoreImage src={product.hover_image_url} alt="" {...PHOTO} sx={HOVER_SWAP_SX} /> : null}
         </Link>
-        {badge ? (
-          <Chip
-            size="small"
-            label={badge}
-            sx={{ position: 'absolute', top: 10, left: 10, maxWidth: 'calc(100% - 72px)', bgcolor: tintAt(position + 2), color: T.ink, border: 1, borderColor: T.border, fontWeight: 800 }}
-          />
-        ) : null}
+        {badge ? <Chip label={badge} sx={BADGE_SX} /> : null}
         <WishlistButton
           productId={product.id}
           productTitle={product.title}
-          sx={{ position: 'absolute', top: 6, right: 6, bgcolor: T.surface, boxShadow: T.shadow, '&:hover': { bgcolor: T.surface } }}
+          sx={{ position: 'absolute', top: 12, right: 12, width: 44, height: 44, bgcolor: T.surface, color: T.ink, '&:hover': { bgcolor: T.surface } }}
         />
         <CardCartNotice product={product} />
       </Box>
-      <Stack spacing={0.75} sx={{ minWidth: 0, flexGrow: 1 }}>
-        <Link component={RouterLink} to={paths.product(product.slug)} color="inherit" underline="hover" sx={TITLE_CLAMP}>
+      <Stack sx={{ minWidth: 0, flexGrow: 1, pt: '16px', gap: '6px' }}>
+        <Link component={RouterLink} to={paths.product(product.slug)} underline="hover" sx={TITLE_SX}>
           {product.title}
         </Link>
         <CardRating product={product} />
-        <Box sx={{ mt: 'auto' }}>
+        <Stack direction="row" sx={{ mt: 'auto', pt: '4px', minHeight: 54, alignItems: 'flex-start', justifyContent: 'space-between', gap: '8px' }}>
           <CardPrice product={product} />
-        </Box>
+          <CardCartControl product={product} />
+        </Stack>
       </Stack>
-      <CardCartControl product={product} />
     </Stack>
   );
 }

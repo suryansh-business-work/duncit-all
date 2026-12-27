@@ -5,6 +5,7 @@ import { WaCommunicationModel, type WaCommSource } from '@modules/platform/whats
 import { WaGroupActionModel, type WaGroupAction } from '@modules/platform/whatsapp/waGroupAction.model';
 import { gatewayClient } from './whatsapp.gateway';
 import { waLogs } from './whatsapp.logs';
+import { setVerifiedGroupPicture } from './whatsapp.groups.picture';
 import { CREATE_GROUP_OP, engineCanRun } from './whatsapp.engines';
 import { DEFAULT_WA_ENGINE, WaConnectionModel, WaGroupModel } from './whatsapp.model';
 import { normalizePhone } from './whatsapp.phone';
@@ -121,8 +122,10 @@ async function act<T>(action: WaGroupAction | null, code: string, message: strin
     return result;
   } catch (error) {
     const reason = errorMessage(error);
-    await waLogs.error('gateway', error, message, undefined, target.sender.key);
+    await waLogs.error('gateway', error, `A group change failed (${code}) on ${target.group_jid || target.group_name}.`, undefined, target.sender.key);
     await recordAction(action, target, by, reason.slice(0, 500));
+    // A refusal the server itself words (the picture did not change) is passed on as it is.
+    if (error instanceof GraphQLError && error.extensions.reason === 'PICTURE_NOT_CHANGED') throw error;
     throw new GraphQLError(`WhatsApp refused: ${reason}`, { extensions: { code: 'BAD_GATEWAY' } });
   }
 }
@@ -212,7 +215,8 @@ export const waGroups = {
     const input = await validate(pictureInput, raw);
     const sender = await connected(input.account_key);
     const client = await gatewayClient();
-    await act('PICTURE_SET', 'GROUP_PICTURE_SET', 'A group picture was changed.', { sender, group_jid: input.group_jid }, by, () => client.setGroupPicture(sender.session_id, input.group_jid, input.url));
+    const confirmed = await act('PICTURE_SET', 'GROUP_PICTURE_SET', 'A group picture was changed.', { sender, group_jid: input.group_jid }, by, () => setVerifiedGroupPicture(client, sender.session_id, input.group_jid, input.url));
+    if (!confirmed) await waLogs.event('GROUP_PICTURE_UNCONFIRMED', `WhatsApp accepted the picture of ${input.group_jid}, but it could not be read back to confirm it.`, sender.key, by);
     return true;
   },
 

@@ -21,7 +21,6 @@ export function StoreLogo({ height = 40 }: Readonly<{ height?: number }>) {
       src={source}
       alt={storeName}
       height={height}
-      width={height}
       onError={() => setFailed(true)}
       sx={{ height, width: 'auto', maxWidth: 160, objectFit: 'contain', display: 'block' }}
     />

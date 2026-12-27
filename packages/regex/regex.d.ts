@@ -338,3 +338,9 @@ export function isSlackChannel(value: string): boolean;
 export const VENUE_TABLE_LABEL: RegExp;
 /** Table-name shape check. */
 export function isVenueTableLabel(value: string): boolean;
+
+/**
+ * What separates one word from the next in any script: everything that is not a letter,
+ * a combining mark or a digit. For `split`, so a slug keeps Hindi and accented words whole.
+ */
+export const WORD_SEPARATORS: RegExp;

@@ -5,6 +5,7 @@ import type { AuthUser } from '@context';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { lookupsFor } from '../engine/tools';
 import { INPUT_TYPES, type WorkflowEdge, type WorkflowInput, type WorkflowIssue, type WorkflowNode } from '../graph/graph.types';
+import { spendingOf, trustedToolOf } from '../graph/actions';
 import { autoLayout, isUnplaced } from '../graph/layout';
 import { defaultConfig, nodeKind } from '../graph/nodeKinds';
 import { hasErrors, validateGraph } from '../graph/validate';
@@ -118,11 +119,15 @@ async function keepVersion(workflow: IWorkflow, note: string, actor: AuthUser): 
 /** Trust is for one step with one tool: it goes when either does. */
 function dropStaleTrust(workflow: IWorkflow): void {
   const { nodes } = plain(workflow);
-  const toolOf = (nodeId: string) => {
-    const node = nodes.find((one) => one.id === nodeId);
-    return node?.kind === 'http_request' ? 'http_request' : String(node?.config.tool ?? '');
-  };
+  const toolOf = (nodeId: string) => trustedToolOf(nodes.find((one) => one.id === nodeId));
   workflow.trusted_steps = workflow.trusted_steps.filter((step) => toolOf(step.node_id) === step.tool);
+}
+
+/** A person trusted the budget they saw. Another one, whoever drew it, asks again before money is spent. */
+function dropSpendingTrust(workflow: IWorkflow, before: string): void {
+  if (spendingOf(plain(workflow).nodes) === before) return;
+  if (workflow.approval_mode === 'TRUSTED') workflow.approval_mode = 'RISKY';
+  workflow.trusted_steps = workflow.trusted_steps.filter((step) => step.tool !== 'marketing_start_social_boost');
 }
 
 export interface Drawing {
@@ -133,12 +138,14 @@ export interface Drawing {
 
 /** Saves a drawing as the next version. An active workflow that would no longer run is paused, never left to fail. */
 export async function saveDrawing(workflow: IWorkflow, drawing: Drawing, note: string, actor: AuthUser): Promise<IWorkflow> {
+  const spending = spendingOf(plain(workflow).nodes);
   workflow.set('nodes', isUnplaced(drawing.nodes) ? autoLayout(drawing) : drawing.nodes);
   workflow.set('edges', drawing.edges);
   if (drawing.inputs) workflow.set('inputs', drawing.inputs);
   workflow.version += 1;
   workflow.updated_by = actor.id;
   dropStaleTrust(workflow);
+  dropSpendingTrust(workflow, spending);
   workflow.markModified('nodes');
   if (workflow.status === 'ACTIVE' && hasErrors(await issuesOf(workflow, actor))) workflow.status = 'PAUSED';
   await workflow.save();
@@ -234,8 +241,8 @@ export async function deleteWorkflow(id: string, actor: AuthUser): Promise<boole
 export async function trustStep(id: string, nodeId: string, trusted: boolean, actor: AuthUser): Promise<IWorkflow> {
   const workflow = await findWorkflow(id);
   const node = plain(workflow).nodes.find((one) => one.id === nodeId);
-  const tool = node?.kind === 'http_request' ? 'http_request' : String(node?.config.tool ?? '');
-  if (!node || !tool) throw refuse('Only a Duncit action or a web request can be trusted');
+  const tool = trustedToolOf(node);
+  if (!node || !tool) throw refuse('Only a step that runs a Duncit tool or a web request can be trusted');
   workflow.trusted_steps = workflow.trusted_steps.filter((step) => step.node_id !== nodeId);
   if (trusted) workflow.trusted_steps.push({ node_id: nodeId, tool, by: actor.id, at: new Date() });
   workflow.updated_by = actor.id;

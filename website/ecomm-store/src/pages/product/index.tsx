@@ -12,6 +12,7 @@ import { rememberViewed } from '../../lib/recentlyViewed';
 import { firstFilled } from '../../lib/text';
 import { usePageSeo } from '../../lib/usePageSeo';
 import { useStoreT } from '../../i18n';
+import { SECTION_GAP } from '../../theme/layout';
 import { NotFoundContent } from '../info/NotFoundPage';
 import { ShelfHeading } from '../shelf/ShelfHeading';
 import { BuyBox } from './buy-box';
@@ -38,34 +39,32 @@ function ProductView({ product }: Readonly<{ product: StoreProduct }>) {
     <VariantPicker options={product.options} selection={selection.selection} stateOf={selection.stateOf} onChoose={selection.choose} />
   ) : null;
   return (
-    <Stack spacing={{ xs: 3, md: 5 }}>
-      {crumbs.length > 0 ? <ShelfHeading title={product.title} crumbs={crumbs} breadcrumbsOnly /> : null}
+    <Box>
+      <ShelfHeading title={product.title} crumbs={crumbs} breadcrumbsOnly homeCrumb />
       <Box
         sx={{
           display: 'grid',
-          gap: { xs: 2, md: 5 },
           alignItems: 'start',
+          pt: { xs: '14px', md: '28px' },
+          gap: { xs: '28px', md: '72px' },
           // minmax(0, ...): the gallery's off-screen slides must not widen the column past the phone.
           gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'repeat(2, minmax(0, 1fr))' },
-          gridTemplateAreas: { xs: '"title" "gallery" "buy"', md: '"gallery title" "gallery buy"' },
         }}
       >
-        <Box sx={{ gridArea: 'title' }}>
+        <ProductGallery images={images} title={product.title} />
+        <Box>
           <ProductTitleBlock product={product} />
-        </Box>
-        <Box sx={{ gridArea: 'gallery', position: { md: 'sticky' }, top: { md: 180 } }}>
-          <ProductGallery images={images} title={product.title} />
-        </Box>
-        <Box sx={{ gridArea: 'buy' }}>
           <BuyBox product={product} variant={selection.variant} picker={picker} />
         </Box>
       </Box>
-      <ProductDetails product={product} />
-      {product.faqs.length > 0 ? <ProductFaqs faqs={product.faqs} /> : null}
-      <ProductReviews product={product} />
-      <RelatedProducts productId={product.id} />
-      <RecentlyViewed currentId={product.id} />
-    </Stack>
+      <Stack sx={{ gap: SECTION_GAP, pt: SECTION_GAP }}>
+        <ProductDetails product={product} />
+        {product.faqs.length > 0 ? <ProductFaqs faqs={product.faqs} /> : null}
+        <ProductReviews product={product} />
+        <RelatedProducts productId={product.id} />
+        <RecentlyViewed currentId={product.id} />
+      </Stack>
+    </Box>
   );
 }
 

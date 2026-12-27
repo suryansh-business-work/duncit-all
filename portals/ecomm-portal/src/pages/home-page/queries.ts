@@ -15,7 +15,9 @@ export type SectionKind =
   | 'RANGE_SHOWCASE'
   | 'EARN_PROMO'
   | 'FREE_DELIVERY'
-  | 'PAGE_INTRO';
+  | 'PAGE_INTRO'
+  | 'PRODUCT_FEATURE'
+  | 'PET_PODS';
 
 /** The storefront page a section belongs to. */
 export type SectionPage = 'HOME' | 'DEALS';
@@ -48,7 +50,7 @@ export interface StoreSection {
   /** A flash sale's discount steps, in percent. */
   discount_tiers: number[];
   product_source: ProductSource;
-  /** A MANUAL slider's picks, in order. */
+  /** A MANUAL slider's picks, in order, or the one product a spotlight shows. */
   product_ids: string[];
   sort_order: number;
   is_active: boolean;

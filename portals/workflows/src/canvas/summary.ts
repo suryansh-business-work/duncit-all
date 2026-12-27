@@ -13,6 +13,11 @@ const short = (value: unknown): string => {
 const FIELDS: Readonly<Record<string, readonly string[]>> = {
   tool: ['tool'],
   intel_search: ['query'],
+  whatsapp_send: ['content', 'text'],
+  social_post: ['post_type', 'publish', 'text'],
+  social_reply: ['reply_on', 'text'],
+  boost_create: ['goal', 'budget'],
+  boost_switch: ['action'],
   ai_compose: ['prompt'],
   ai_agent: ['goal'],
   loop: ['items'],
@@ -37,6 +42,7 @@ export function summaryLines(data: Pick<StepData, 'kind' | 'config'>): string[] 
     const rules = Array.isArray(config.rules) ? (config.rules as Record<string, unknown>[]) : [];
     return rules.slice(0, 2).map((rule) => short(`${asText(rule.left)} ${asText(rule.operator)} ${asText(rule.right)}`));
   }
+  if (kind === 'start') return config.starts_on && config.starts_on !== 'HAND' ? [short(asText(config.starts_on).replaceAll('_', ' ').toLowerCase())] : [];
   if (kind === 'delay' && config.mode !== 'UNTIL') return [short(`${asText(config.amount)} ${asText(config.unit).toLowerCase()}`)];
   return (FIELDS[kind] ?? []).map((field) => short(config[field])).filter(Boolean);
 }

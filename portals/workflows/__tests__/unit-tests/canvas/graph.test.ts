@@ -70,6 +70,10 @@ describe('what a card says', () => {
     expect(summaryLines({ kind: 'delay', config: { mode: 'FOR', amount: 2, unit: 'HOURS' } })).toEqual(['2 hours']);
     expect(summaryLines({ kind: 'delay', config: { mode: 'UNTIL', until: 'tomorrow' } })).toEqual(['tomorrow']);
     expect(summaryLines({ kind: 'merge', config: {} })).toEqual([]);
+    expect(summaryLines({ kind: 'start', config: {} })).toEqual([]);
+    expect(summaryLines({ kind: 'start', config: { starts_on: 'HAND' } })).toEqual([]);
+    expect(summaryLines({ kind: 'start', config: { starts_on: 'WHATSAPP_MESSAGE' } })).toEqual(['whatsapp message']);
+    expect(summaryLines({ kind: 'whatsapp_send', config: { content: 'POLL', text: 'Coming on Sunday?' } })).toEqual(['POLL', 'Coming on Sunday?']);
   });
 
   it('writes any value as a text', () => {

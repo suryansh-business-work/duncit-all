@@ -31,7 +31,7 @@ const toObjectIds = (ids: string[]) => ids.map((id) => new Types.ObjectId(id));
 
 /** Walk the category tree downward so a SUPER/CATEGORY match also covers its
  * descendant sub-categories (a club may be tagged at any level). */
-async function expandCategoryIds(rootIds: string[]): Promise<string[]> {
+export async function expandCategoryIds(rootIds: string[]): Promise<string[]> {
   const all = new Set(rootIds.filter((id) => Types.ObjectId.isValid(id)));
   let frontier = Array.from(all);
   while (frontier.length > 0) {

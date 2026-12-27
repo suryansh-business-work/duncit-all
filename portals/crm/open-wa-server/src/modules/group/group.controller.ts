@@ -15,6 +15,7 @@ import {
 import type { Request } from 'express';
 import { ApiTags, ApiOperation, ApiResponse, ApiParam, ApiBody, ApiQuery } from '@nestjs/swagger';
 import { GroupService } from './group.service';
+import { pictureWriteError } from '../../common/errors/picture-write.error';
 import {
   CreateGroupDto,
   ParticipantsDto,
@@ -759,7 +760,9 @@ export class GroupController {
     @Param('groupId') groupId: string,
     @Body() dto: SetGroupPictureDto,
   ) {
-    await this.groupService.setGroupPicture(sessionId, groupId, dto);
+    await this.groupService.setGroupPicture(sessionId, groupId, dto).catch((error: unknown) => {
+      throw pictureWriteError(sessionId, error);
+    });
     return { success: true, message: 'Group picture updated' };
   }
 

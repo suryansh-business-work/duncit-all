@@ -11,7 +11,7 @@ import { runnerComplete, runnerExport, runnerFail, runnerJob, runnerProgress, ru
  *   POST progress   { progress, run_url, duration_ms } — also the heartbeat
  *   POST upload     { size_bytes } → { upload_url, ticket } for the finished MP4
  *   POST complete   the file is on /upload: measure it, mark READY
- *   POST fail       { error } — the render stopped
+ *   POST fail       { error, network } — the render stopped; `network: true` allows one re-dispatch
  *
  * The only credential is the one-time token the export was dispatched with,
  * as `Authorization: Bearer <token>` (see `reel.export.cloud.ts`). A wrong,
@@ -69,6 +69,6 @@ export function buildReelRenderRouter(): Router {
     runnerRoute('upload', (doc, body) => runnerUpload(doc, typeof body.size_bytes === 'number' ? body.size_bytes : Number.NaN))
   );
   router.post('/:id/complete', runnerRoute('complete', (doc) => runnerComplete(doc)));
-  router.post('/:id/fail', runnerRoute('fail', (doc, body) => runnerFail(doc, body.error)));
+  router.post('/:id/fail', runnerRoute('fail', (doc, body) => runnerFail(doc, body.error, body.network === true)));
   return router;
 }

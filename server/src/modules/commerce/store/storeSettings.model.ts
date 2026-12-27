@@ -139,12 +139,16 @@ export interface IStoreSettings extends Document {
   about_html: string;
   social_links: IStoreSocialLink[];
   payment_badges: IStorePaymentBadge[];
-  /** The phone home page's greeting line; '' shows the built-in one. */
+  /** The phone home page's greeting line; '' shows none. */
   home_greeting: string;
   /** The desktop header's links after "Shop by pet"; empty lists the menu aisles automatically. */
   nav_links: IStoreNavLink[];
   /** Extra links in the footer's About column. */
   footer_links: IStoreNavLink[];
+  /** The clubs (by slug) whose upcoming pods the store lists as pet pods; empty lists none. */
+  pet_pod_clubs: string[];
+  /** The home-page design this store's sections were last laid out for (`migrateHomeDesign`). */
+  home_design: number;
   /**
    * Legacy: the pincode list once kept here. `migrateServiceablePincodes` moves
    * it into StoreServiceablePincode and empties it; nothing else reads it.
@@ -248,6 +252,8 @@ const storeSettingsSchema = new Schema<IStoreSettings>(
     home_greeting: { type: String, default: '', trim: true, maxlength: 80 },
     nav_links: { type: [navLinkSchema], default: [] },
     footer_links: { type: [navLinkSchema], default: [] },
+    pet_pod_clubs: { type: [String], default: [] },
+    home_design: { type: Number, default: 0 },
     serviceable_pincodes_enabled: { type: Boolean, default: false },
     serviceable_pincodes: { type: [String], default: [] },
     occasions: { type: [occasionSchema], default: [] },

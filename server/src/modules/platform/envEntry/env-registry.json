@@ -3393,6 +3393,55 @@
             "type": "text"
           },
           "usedIn": []
+        },
+        {
+          "name": "ads_account_id",
+          "label": "Ad account ID",
+          "hint": "Meta Ads Manager › the number after act_ in the address bar. The ad account needs a payment method and must be allowed to advertise the Page and its Instagram account",
+          "envKey": "SOCIAL_FACEBOOK_ADS_ACCOUNT_ID",
+          "description": "Ad account that Marketing › Boosted Posts creates ads in and pays from. Without it posts cannot be boosted.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": []
+        },
+        {
+          "name": "ads_access_token",
+          "label": "Ads access token",
+          "hint": "Meta Business settings › Users › System users › Generate token, with ads_management, on a system user that has the ad account and the Page",
+          "secret": true,
+          "writeOnly": true,
+          "envKey": "SOCIAL_FACEBOOK_ADS_ACCESS_TOKEN",
+          "description": "Creates, starts, pauses and reads the boosted-post ads through the Marketing API.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": []
+        },
+        {
+          "name": "ads_api_version",
+          "label": "Marketing API version (optional)",
+          "hint": "e.g. v26.0; default v26.0. Meta retires a Marketing API version about a year after release",
+          "envKey": "SOCIAL_FACEBOOK_ADS_API_VERSION",
+          "description": "Marketing API version every boost call is pinned to.",
+          "validation": {
+            "type": "text"
+          },
+          "usedIn": []
+        },
+        {
+          "name": "ads_daily_budget_cap",
+          "label": "Boost daily limit (optional)",
+          "hint": "Most that all running boosts may spend in one day together, in the ad account's currency; default 200",
+          "number": true,
+          "envKey": "SOCIAL_FACEBOOK_ADS_DAILY_BUDGET_CAP",
+          "description": "Spending guard for boosted posts: a boost that would take the daily total past this is not started.",
+          "validation": {
+            "type": "number",
+            "min": 1,
+            "max": 1000000
+          },
+          "usedIn": []
         }
       ]
     },

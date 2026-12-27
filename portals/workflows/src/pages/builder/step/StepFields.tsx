@@ -18,8 +18,15 @@ interface Props {
 
 const is = (config: StepConfig, name: string, ...values: string[]) => values.includes(String(config[name]));
 
+/** A Start that messages or comments also start. */
+const listens = (config: StepConfig) => Boolean(config.starts_on) && !is(config, 'starts_on', 'HAND');
+
 /** Settings that only mean something beside another one. */
 const SHOWN_WHEN: Readonly<Record<string, Readonly<Record<string, (config: StepConfig) => boolean>>>> = {
+  start: { accounts: listens, chats: (c) => is(c, 'starts_on', 'WHATSAPP_MESSAGE'), keywords: listens, max_per_hour: listens },
+  whatsapp_send: { url: (c) => is(c, 'content', 'IMAGE', 'VIDEO', 'DOCUMENT'), choices: (c) => is(c, 'content', 'POLL'), many_answers: (c) => is(c, 'content', 'POLL') },
+  social_post: { scheduled_at: (c) => is(c, 'publish', 'SCHEDULE') },
+  boost_create: { link_url: (c) => is(c, 'goal', 'TRAFFIC') },
   delay: { amount: (c) => !is(c, 'mode', 'UNTIL'), unit: (c) => !is(c, 'mode', 'UNTIL'), until: (c) => is(c, 'mode', 'UNTIL') },
   ai_compose: { shape: (c) => is(c, 'format', 'JSON') },
   http_request: { body: (c) => !is(c, 'method', 'GET') },

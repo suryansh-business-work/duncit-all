@@ -2,6 +2,7 @@ import type { Control } from 'react-hook-form';
 import { Stack, Typography } from '@mui/material';
 import { RhfTextField } from '@duncit/forms';
 import { useTranslation } from '@duncit/shell';
+import ProductPicker from '../../../components/ProductPicker';
 import RhfMultiSelect from '../../../components/form/RhfMultiSelect';
 import RhfNumberField from '../../../components/form/RhfNumberField';
 import type { Option } from '../../../lib/translate';
@@ -38,9 +39,20 @@ function FlashSaleFields({ control, collectionOptions }: Readonly<{ control: Sec
   );
 }
 
+/** A product spotlight: the one product, then the figures shown beside it. */
+function ProductFeatureFields({ control }: Readonly<{ control: SectionControl }>) {
+  return (
+    <Stack spacing={2}>
+      <ProductPicker control={control} name="product_ids" max={1} withStrip />
+      <SectionItemsEditor kind="PRODUCT_FEATURE" control={control} />
+    </Stack>
+  );
+}
+
 /** The part of a home section that depends on what it shows. */
 export default function SectionKindFields({ kind, control, collectionOptions, categoryOptions }: Readonly<SectionKindFieldsProps>) {
   const { t } = useTranslation();
+  if (kind === 'PRODUCT_FEATURE') return <ProductFeatureFields control={control} />;
   if (ITEM_KINDS.has(kind)) return <SectionItemsEditor kind={kind} control={control} />;
   if (kind === 'FLASH_SALE') return <FlashSaleFields control={control} collectionOptions={collectionOptions} />;
   if (kind === 'PRODUCT_SLIDER') {
@@ -60,7 +72,7 @@ export default function SectionKindFields({ kind, control, collectionOptions, ca
   }
   return (
     <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-      {t('ecommPortal.homePage.nothingElse')}
+      {t(kind === 'PET_PODS' ? 'ecommPortal.homePage.petPodsNote' : 'ecommPortal.homePage.nothingElse')}
     </Typography>
   );
 }

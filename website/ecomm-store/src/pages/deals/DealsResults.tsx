@@ -25,11 +25,11 @@ const dealsInput = (min: number | null, page: number): StoreSearchInput => ({
 /** One further page of deals ("Load more"), fetched once and kept in the cache. */
 function DealsChunk({ min, page }: Readonly<{ min: number | null; page: number }>) {
   const { t } = useStoreT();
-  const { data, loading, error } = useQuery(STORE_SEARCH, { variables: { input: dealsInput(min, page) } });
+  const { data, error } = useQuery(STORE_SEARCH, { variables: { input: dealsInput(min, page) } });
   if (error) return <Alert severity="error">{parseApiError(error, t('ecommStore.common.loadFailed'))}</Alert>;
-  if (loading && !data) return <Loader label={t('ecommStore.common.loading')} />;
-  const items = data?.storeSearch.items ?? [];
-  return items.length > 0 ? <ProductGrid products={items} dense /> : null;
+  if (!data) return <Loader label={t('ecommStore.common.loading')} />;
+  const { items } = data.storeSearch;
+  return items.length > 0 ? <ProductGrid products={items} /> : null;
 }
 
 /**
@@ -60,7 +60,7 @@ export function DealsResults({ min, onShowAll }: Readonly<{ min: number | null; 
   const extraPages = Array.from({ length: pages - 1 }, (_, index) => index + 2);
   return (
     <Stack spacing={{ xs: 1.5, md: 2 }}>
-      <ProductGrid products={first.items} dense />
+      <ProductGrid products={first.items} />
       {extraPages.map((page) => (
         <DealsChunk key={page} min={min} page={page} />
       ))}

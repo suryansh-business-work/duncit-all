@@ -21,6 +21,8 @@ export interface FlowNode {
   x: number;
   y: number;
   exits: string[];
+  /** The Duncit tool it runs, as saved; empty when it runs none. */
+  tool: string;
 }
 
 export interface FlowEdge {

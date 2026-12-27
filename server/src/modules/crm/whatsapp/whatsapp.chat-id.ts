@@ -52,4 +52,13 @@ export function parseChatId(raw: string | null | undefined): WaChatRef | null {
 export const CHAT_ID_HELP =
   'Name the chat by a phone number with country code, or by its WhatsApp id: <number>@c.us for a person, <id>@g.us for a group or community, <id>@lid for a person who hides their number, <id>@newsletter for a channel.';
 
+/** The same words for an argument that takes only some kinds of chat, so it never names a form it would refuse. */
+const KIND_FORMS: Partial<Record<WaChatKind, string>> = {
+  PERSON: 'a phone number with country code or <number>@c.us for a person',
+  GROUP: '<id>@g.us for a group or community',
+  LID: '<id>@lid for a person who hides their number',
+  CHANNEL: '<id>@newsletter for a channel',
+};
+export const chatIdHelpFor = (kinds: readonly WaChatKind[]): string => `Give ${kinds.map((kind) => KIND_FORMS[kind]).join(', or ')}.`;
+
 export const isGroupJid = (raw: string | null | undefined): boolean => parseChatId(raw)?.kind === 'GROUP';

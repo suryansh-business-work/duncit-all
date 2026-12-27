@@ -108,6 +108,17 @@ describe('venueFoodRating in the response cache', () => {
 
   // A host deletes a draft and re-reads the list at once: a cached list
   // brought the deleted draft back and its second delete found nothing.
+  it('answers the public website search from the shared entry, signed in or not', async () => {
+    await run('query Search { websiteSearch(query: "yoga") { total } }', {
+      id: '65b000000000000000000007',
+      roles: ['USER'],
+    });
+    await run('query Search { websiteSearch(query: "yoga") { total } }');
+
+    const [signedIn, anonymous] = get.mock.calls.map(([key]) => key);
+    expect(signedIn).toBe(anonymous);
+  });
+
   it("never caches a host's drafts list, even signed in", async () => {
     const { served, ctx } = await run('query MyPodDrafts { myPodDrafts { id step } }', {
       id: '65b000000000000000000007',

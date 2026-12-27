@@ -9,18 +9,20 @@ import { useDebouncedValue } from '@duncit/ui';
 import { STORE_SUGGEST, type StoreSuggest } from '../../../graphql/catalog';
 import { paths } from '../../../lib/paths';
 import { useStoreT } from '../../../i18n';
+import { STORE_TOKENS as T } from '../../../theme/tokens';
 import { SearchSubmit, SUBMIT_ROOM } from './SearchSubmit';
 import { renderSuggestRow } from './SuggestRow';
 import { searchSchema, type SearchValues, type SuggestOption } from './search.types';
 
 const MIN_CHARS = 2;
 
-/** A tall rounded field with the red search button sitting inside its right end. */
+/** A tall white pill with the search button sitting inside its left end. */
 const FORM_SX = {
   width: '100%',
   position: 'relative',
-  '& .MuiAutocomplete-inputRoot.MuiOutlinedInput-root': { minHeight: 52, pl: 2.5, pr: `${SUBMIT_ROOM}px` },
-  '& .MuiAutocomplete-endAdornment': { right: `${SUBMIT_ROOM - 4}px` },
+  '& .MuiAutocomplete-inputRoot.MuiOutlinedInput-root': { minHeight: { xs: 48, md: 52 }, py: 0, pl: `${SUBMIT_ROOM}px`, borderRadius: `${T.radius.pill}px` },
+  '& .MuiOutlinedInput-notchedOutline': { borderColor: 'transparent' },
+  '& input::placeholder': { color: T.subtle, opacity: 1 },
 } as const;
 
 function toOptions(found: StoreSuggest | undefined, q: string, searchLabel: string): SuggestOption[] {

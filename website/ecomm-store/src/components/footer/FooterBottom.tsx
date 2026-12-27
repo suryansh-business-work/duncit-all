@@ -17,12 +17,11 @@ export function FooterBottom() {
   return (
     <Stack spacing={2} direction={{ xs: 'column', md: 'row' }} sx={{ justifyContent: 'space-between', alignItems: { md: 'center' } }}>
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={{ xs: 1, sm: 2 }} sx={{ alignItems: { sm: 'center' }, flexWrap: 'wrap' }}>
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2">
           {t('ecommStore.footer.copyright', { vars: { year: dates.now().getFullYear(), name: storeName } })}
         </Typography>
-        <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', rowGap: 1 }}>
+        <Stack direction="row" sx={{ gap: '8px', flexWrap: 'wrap', ml: { xs: '-8px', sm: 0 } }}>
           <DuncitButton
-            variant="outlined"
             color="inherit"
             startIcon={<AccessibilityNewRoundedIcon />}
             aria-haspopup="dialog"

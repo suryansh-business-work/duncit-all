@@ -1,18 +1,23 @@
 import { Link as RouterLink } from 'react-router';
-import { Paper, Stack, Step, StepButton, StepContent, Stepper, Typography } from '@mui/material';
+import { Box, Link, Typography } from '@mui/material';
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import { DuncitButton } from '@duncit/buttons';
 import { Loader } from '@duncit/ui';
 
 import { useCart } from '../../app/providers/CartProvider';
 import { EmptyState } from '../../components/EmptyState';
+import { WITH_SUMMARY_SX } from '../../components/SummaryPanel';
 import { paths } from '../../lib/paths';
 import { usePageSeo } from '../../lib/usePageSeo';
 import { useStoreT } from '../../i18n';
+import { STORE_TOKENS as T } from '../../theme/tokens';
 import { AddressStep } from './address-step';
+import { CheckoutStep, type StepState } from './CheckoutStep';
+import { CheckoutSummary } from './CheckoutSummary';
 import { ContactStep } from './ContactStep';
 import { PaymentStep } from './payment-step';
 import { ReviewStep } from './ReviewStep';
+import { addressLine, contactLine } from './stepLines';
 import { useCheckoutQuote } from './useCheckoutQuote';
 import { STEPS, useCheckoutState } from './useCheckoutState';
 
@@ -23,7 +28,12 @@ const STEP_KEYS: Record<(typeof STEPS)[number], string> = {
   review: 'ecommStore.checkout.step.review',
 };
 
-/** /checkout: contact, address, payment and review, one step at a time. */
+const stateOf = (index: number, current: number): StepState => {
+  if (index < current) return 'done';
+  return index === current ? 'open' : 'ahead';
+};
+
+/** /checkout: contact, address, payment and review, one step at a time, with the order beside them. */
 export function CheckoutPage() {
   const { t } = useStoreT();
   const { cart, loading } = useCart();
@@ -52,21 +62,25 @@ export function CheckoutPage() {
     <PaymentStep key="payment" controls={controls} quoteState={quoteState} />,
     quoteState.quote ? <ReviewStep key="review" controls={controls} quote={quoteState.quote} /> : null,
   ];
+  const answers = [contactLine(controls.state.contact), addressLine(controls.state.address), '', ''];
   return (
-    <Stack spacing={2} sx={{ maxWidth: 820, mx: 'auto' }}>
-      <Typography variant="h1">{t('ecommStore.checkout.title')}</Typography>
-      <Paper sx={{ p: { xs: 2, md: 3 } }}>
-        <Stepper activeStep={step} orientation="vertical" nonLinear>
+    <Box>
+      <Link component={RouterLink} to={paths.cart} sx={{ color: T.subtle, fontSize: '0.9375rem' }}>
+        {t('ecommStore.checkout.backToCart')}
+      </Link>
+      <Typography variant="h1" sx={{ pt: '20px' }}>
+        {t('ecommStore.checkout.title')}
+      </Typography>
+      <Box sx={{ ...WITH_SUMMARY_SX, pt: { xs: '24px', md: '36px' } }}>
+        <Box component="ol" sx={{ listStyle: 'none', p: 0, m: 0 }}>
           {STEPS.map((name, index) => (
-            <Step key={name} completed={index < step}>
-              <StepButton onClick={() => controls.goTo(index)} disabled={index >= step}>
-                <Typography sx={{ fontWeight: 800 }}>{t(STEP_KEYS[name])}</Typography>
-              </StepButton>
-              <StepContent sx={{ pl: { xs: 1.5, sm: 2.5 }, pr: { xs: 0, sm: 1 } }}>{bodies[index]}</StepContent>
-            </Step>
+            <CheckoutStep key={name} number={index + 1} title={t(STEP_KEYS[name])} state={stateOf(index, step)} answer={answers[index]} onChange={() => controls.goTo(index)}>
+              {bodies[index]}
+            </CheckoutStep>
           ))}
-        </Stepper>
-      </Paper>
-    </Stack>
+        </Box>
+        <CheckoutSummary cart={cart} quoteState={quoteState} />
+      </Box>
+    </Box>
   );
 }

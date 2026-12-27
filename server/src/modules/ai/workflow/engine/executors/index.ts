@@ -1,6 +1,6 @@
 import type { StepContext, StepOutcome } from '../context';
 import { agent } from './agent';
-import { httpRequest, intelSearch, subflow, tool } from './duncit';
+import { action, httpRequest, intelSearch, subflow, tool } from './duncit';
 import { assertStep, condition, delay, end, merge, setVariable, switchStep, transform } from './logic';
 import { approval, notify } from './people';
 import { compose, decide } from './think';
@@ -14,6 +14,11 @@ export const EXECUTORS: Readonly<Record<string, Executor>> = {
   intel_search: intelSearch,
   subflow,
   http_request: httpRequest,
+  whatsapp_send: action,
+  social_post: action,
+  social_reply: action,
+  boost_create: action,
+  boost_switch: action,
   ai_compose: compose,
   ai_decision: decide,
   ai_agent: agent,

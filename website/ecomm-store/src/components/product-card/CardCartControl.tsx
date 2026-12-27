@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Box } from '@mui/material';
-import AddShoppingCartRoundedIcon from '@mui/icons-material/AddShoppingCartRounded';
-import RemoveShoppingCartOutlinedIcon from '@mui/icons-material/RemoveShoppingCartOutlined';
+import { Box, Typography } from '@mui/material';
+import AddRoundedIcon from '@mui/icons-material/AddRounded';
 import { DuncitButton } from '@duncit/buttons';
 import { CartControlNoticeChip, CartQuantityControl, useCartControlNotice } from '@duncit/ui';
 import type { CartControlLabels } from '@duncit/utils';
@@ -15,8 +14,17 @@ import { useCartControlLabels } from '../cart/useCartControlLabels';
 
 const NOTICE_CENTRED = { top: '50%', transform: 'translate(-50%, -50%)' } as const;
 
-/** The quantity pill stretched to the card's width: bin/minus left, count centred, plus right. */
-const FULL_WIDTH_PILL = { display: 'flex', width: '100%', height: 44, borderRadius: T.radius.pill, justifyContent: 'space-between', px: 0.5 } as const;
+const QUANTITY_SX = { height: 44, borderRadius: T.radius.pill, justifyContent: 'space-between', px: 0.5 } as const;
+
+/** "+ Add"; on a phone the plus alone, in a 44px circle. */
+const ADD_SX = {
+  minWidth: 44,
+  px: { xs: 0, md: '18px' },
+  pl: { md: '14px' },
+  gap: '6px',
+  fontSize: '0.9375rem',
+  '& > span': { display: { xs: 'none', md: 'inline' } },
+} as const;
 
 /** The cart line holding exactly what the card shows; for a product with options, the variant it prices. */
 function useCardLine(product: StoreProductCard) {
@@ -25,12 +33,12 @@ function useCardLine(product: StoreProductCard) {
 }
 
 /**
- * The card's full-width cart control: "Add to cart" until the product is in
+ * The card's cart control: "Add" until the product is in
  * the cart, then the bin / count / "+" pill stepping that line in place. The
  * cart drawer stays shut; the notice over the photo is the feedback. Held
  * `busy` while a change is in flight so a double tap cannot add two. Swapping
  * one control for the other hands keyboard focus across instead of dropping
- * it. Out of stock: a disabled "Out of stock" button.
+ * it. Out of stock: the words alone, with nothing to press.
  */
 export function CardCartControl({ product }: Readonly<{ product: StoreProductCard }>) {
   const { t } = useStoreT();
@@ -52,9 +60,7 @@ export function CardCartControl({ product }: Readonly<{ product: StoreProductCar
 
   if (!product.in_stock) {
     return (
-      <DuncitButton fullWidth variant="contained" disabled startIcon={<RemoveShoppingCartOutlinedIcon />}>
-        {t('ecommStore.card.outOfStock')}
-      </DuncitButton>
+      <Typography sx={{ flexShrink: 0, color: T.subtle, fontWeight: 500, fontSize: '0.9375rem', lineHeight: '44px' }}>{t('ecommStore.card.outOfStock')}</Typography>
     );
   }
 
@@ -75,7 +81,7 @@ export function CardCartControl({ product }: Readonly<{ product: StoreProductCar
   };
 
   return (
-    <Box ref={shell}>
+    <Box ref={shell} sx={{ flexShrink: 0 }}>
       {line ? (
         <CartQuantityControl
           quantity={line.quantity}
@@ -85,21 +91,21 @@ export function CardCartControl({ product }: Readonly<{ product: StoreProductCar
           onChange={change}
           busy={busy}
           testIdPrefix="product-card"
-          sx={FULL_WIDTH_PILL}
+          sx={QUANTITY_SX}
         />
       ) : (
         <DuncitButton
-          fullWidth
           variant="contained"
-          startIcon={<AddShoppingCartRoundedIcon />}
           aria-label={t('ecommStore.card.addNamed', { vars: { name: product.title } })}
           aria-disabled={busy || undefined}
           // Nothing may be bought when the per-line cap is zero.
           disabled={settings.max_qty_per_line <= 0}
           onClick={() => change(1)}
           data-testid="product-card-add"
+          sx={ADD_SX}
         >
-          {t('ecommStore.product.addToCart')}
+          <AddRoundedIcon fontSize="small" aria-hidden />
+          <span>{t('ecommStore.card.add')}</span>
         </DuncitButton>
       )}
     </Box>

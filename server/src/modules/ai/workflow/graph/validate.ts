@@ -2,6 +2,7 @@ import type { JsonSchema } from '@microservices/mcp/catalog/json-schema';
 import { META_PARAMS } from '@microservices/mcp/mcp.constants';
 import { WORKFLOW_LIMITS } from '../workflow.constants';
 import type { IssueLevel, WorkflowGraph, WorkflowInput, WorkflowIssue, WorkflowNode } from './graph.types';
+import { actionProblems, actionTool } from './actions';
 import { exitsOf, fieldsOf, nodeKind, optionRows, RULE_OPERATORS, type FieldSpec } from './nodeKinds';
 import { reachable, topologyOf, type Topology } from './topology';
 import { isEmpty, referencesIn, ruleRows } from './values';
@@ -27,7 +28,7 @@ export interface GraphLookups {
 
 const ID_RE = /^[A-Za-z]\w{0,39}$/;
 const NAME_RE = /^[A-Za-z_]\w{0,39}$/;
-const ROOTS = new Set(['input', 'steps', 'vars', 'item', 'index', 'run', 'now', 'today', 'data', 'output', 'args']);
+const ROOTS = new Set(['input', 'steps', 'vars', 'item', 'index', 'run', 'now', 'today', 'data', 'output', 'args', 'event']);
 const META: readonly string[] = META_PARAMS;
 
 class Issues {
@@ -115,6 +116,24 @@ function checkTool(node: WorkflowNode, lookups: GraphLookups, issues: Issues): v
   if (undo && !lookups.tool(undo)) issues.add(node.id, `There is no tool called ${undo}.`, 'undo_tool');
 }
 
+/** A social step: what its settings leave out, and whether this person may use the tool behind it. */
+function checkAction(node: WorkflowNode, name: string, lookups: GraphLookups, issues: Issues): void {
+  for (const { field, message } of actionProblems(node.kind, node.config)) issues.add(node.id, message, field);
+  const tool = lookups.tool(name);
+  if (!tool) issues.add(node.id, `There is no tool called ${name}.`);
+  else if (tool.refusal) issues.add(node.id, tool.refusal);
+}
+
+/** A workflow that starts by itself has nobody to fill in its inputs, and must say where on WhatsApp it listens. */
+function checkTrigger(start: WorkflowNode, inputs: readonly WorkflowInput[], issues: Issues): void {
+  const { starts_on: on, chats } = start.config;
+  if (isEmpty(on) || on === 'HAND') return;
+  if (on === 'WHATSAPP_MESSAGE' && isEmpty(chats)) issues.add(start.id, 'Name at least one WhatsApp chat to listen to.', 'chats');
+  for (const input of inputs) {
+    if (input.required && isEmpty(input.default_value)) issues.add(start.id, `${input.label || input.key} needs a default value: a message that starts the workflow cannot fill it in.`);
+  }
+}
+
 function checkNode(node: WorkflowNode, lookups: GraphLookups, issues: Issues): void {
   if (!ID_RE.test(node.id)) issues.add(node.id, 'Its id must start with a letter and hold only letters, numbers and _.');
   const kind = nodeKind(node.kind);
@@ -127,6 +146,8 @@ function checkNode(node: WorkflowNode, lookups: GraphLookups, issues: Issues): v
     if (problem) issues.add(node.id, `${kind.label}: ${field.name} ${problem}.`, field.name);
   }
   if (node.kind === 'tool') checkTool(node, lookups, issues);
+  const action = actionTool(node.kind, node.config);
+  if (action) checkAction(node, action, lookups, issues);
   if (node.kind === 'set_variable' && node.config.name && !NAME_RE.test(String(node.config.name))) {
     issues.add(node.id, 'The name may hold only letters, numbers and _.', 'name');
   }
@@ -156,7 +177,7 @@ function checkReferences(graph: WorkflowGraph, inputs: readonly WorkflowInput[],
     if (node.kind === 'loop') for (const id of reachable([node.id], topology.outgoing)) before.add(id);
     for (const path of new Set(referencesIn(node.config))) {
       const [root, name] = path.split('.');
-      if (!ROOTS.has(root)) issues.warn(node.id, `{{${path}}} reads nothing: start with input, steps, vars or item.`);
+      if (!ROOTS.has(root)) issues.warn(node.id, `{{${path}}} reads nothing: start with input, steps, vars, event or item.`);
       else if (root === 'input' && name && !keys.has(name)) issues.warn(node.id, `{{${path}}}: the workflow has no input called ${name}.`);
       else if (root === 'steps' && name && !before.has(name)) issues.warn(node.id, `{{${path}}}: no step called ${name} runs before this one.`);
       else if (root === 'item' && topology.scopeOf.get(node.id) === '' && node.kind !== 'transform') issues.warn(node.id, '{{item}} is only there inside a For each.');
@@ -184,6 +205,7 @@ export function validateGraph(graph: WorkflowGraph, inputs: readonly WorkflowInp
     const reached = reachable([starts[0].id], topology.outgoing);
     for (const node of graph.nodes) if (node.kind !== 'note' && !reached.has(node.id)) issues.warn(node.id, 'Nothing leads here, so it never runs.');
     if (reached.size < 2) issues.add(starts[0].id, 'Connect Start to a step.');
+    checkTrigger(starts[0], inputs, issues);
   }
   checkReferences(graph, inputs, topology, issues);
   return issues.list;

@@ -19,7 +19,7 @@ export interface StorePreferences {
 }
 
 export const DEFAULT_PREFERENCES: StorePreferences = {
-  color: 'system',
+  color: 'light',
   textScale: 1,
   underlineLinks: false,
   reduceMotion: false,

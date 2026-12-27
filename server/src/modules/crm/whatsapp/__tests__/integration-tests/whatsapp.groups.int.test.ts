@@ -2,6 +2,7 @@
  * Running a WhatsApp group from CRM: what reaches the gateway for each action,
  * what is refused before it, what is written down, and who may.
  */
+import { GraphQLError } from 'graphql';
 import { Types } from 'mongoose';
 import { makeContext } from '@test/harness';
 import { WaCommunicationModel } from '@modules/platform/whatsapp/waCommunication.model';
@@ -9,6 +10,7 @@ import { WaConnectionModel, WaGroupModel } from '../../whatsapp.model';
 import { WaGatewayLogModel } from '../../whatsapp.model.ops';
 import { waGroupsResolvers } from '../../whatsapp.groups.resolver';
 import { waGroups } from '../../whatsapp.groups';
+import { waPictureTimings } from '../../whatsapp.groups.picture';
 import { WaGroupActionModel } from '@modules/platform/whatsapp/waGroupAction.model';
 
 const gateway = {
@@ -20,6 +22,7 @@ const gateway = {
   setGroupSubject: jest.fn(),
   setGroupDescription: jest.fn(),
   setGroupPicture: jest.fn(),
+  profilePicture: jest.fn(),
   groupInviteLink: jest.fn(),
   revokeGroupInvite: jest.fn(),
   sendText: jest.fn(),
@@ -39,7 +42,13 @@ beforeAll(() => Promise.all([WaConnectionModel.init(), WaGroupModel.init(), WaGa
 /** Only a number linked on Baileys can create a group (whatsapp.engines.int.test.ts covers the refusal). */
 const linkedOnBaileys = () => WaConnectionModel.collection.updateOne({ key: 'default' }, { $set: { engine: 'baileys' } });
 
+const gapMs = waPictureTimings.readGapMs;
+afterAll(() => {
+  waPictureTimings.readGapMs = gapMs;
+});
+
 beforeEach(async () => {
+  waPictureTimings.readGapMs = 0;
   Object.values(gateway).forEach((fn) => fn.mockReset().mockResolvedValue({}));
   await WaConnectionModel.collection.insertOne({ key: 'default', phone: '919800000001', session_id: 'duncit-crm', status: 'CONNECTED' });
 });
@@ -109,6 +118,73 @@ describe('a group from CRM', () => {
       { id: 'm2', from_me: false, author: '919800000009', author_name: 'Asha', text: '', kind: 'image', has_media: true, sent_at: null },
     ]);
     expect(gateway.history).toHaveBeenCalledWith('duncit-crm', JID, 100);
+  });
+});
+
+describe('a refusal the gateway client raises', () => {
+  it('is worded as what WhatsApp answered, like any other gateway failure', async () => {
+    gateway.setGroupSubject.mockRejectedValue(new GraphQLError('OpenWA PUT failed (403): not an admin', { extensions: { code: 'BAD_GATEWAY' } }));
+
+    await expect(waGroups.rename({ account_key: 'default', group_jid: JID, text: 'N' }, by)).rejects.toMatchObject({
+      message: 'WhatsApp refused: OpenWA PUT failed (403): not an admin',
+      extensions: { code: 'BAD_GATEWAY' },
+    });
+  });
+});
+
+describe('a change WhatsApp refuses before the group exists', () => {
+  it('is logged under the name typed, as there is no JID yet', async () => {
+    await linkedOnBaileys();
+    gateway.createGroup.mockRejectedValue(new Error('OpenWA POST failed (500): boom'));
+
+    await expect(waGroups.create({ account_key: 'default', name: 'Sketchers', phones: ['919800000002'] }, by)).rejects.toEqual(refusal('BAD_GATEWAY'));
+
+    expect(await WaGatewayLogModel.findOne({ level: 'ERROR' }).lean()).toMatchObject({ message: 'A group change failed (GROUP_CREATED) on Sketchers.' });
+  });
+});
+
+describe('a group or community picture', () => {
+  const ref = { account_key: 'default', group_jid: JID, url: 'https://server.example.test/media/dp.png' };
+  const picture = (file: string) => `https://pps.example.test/v/${file}.jpg?oh=x`;
+  const unconfirmed = () => WaGatewayLogModel.countDocuments({ code: 'GROUP_PICTURE_UNCONFIRMED' });
+
+  it('is reported set once WhatsApp shows another one', async () => {
+    gateway.profilePicture.mockResolvedValueOnce(picture('old')).mockResolvedValueOnce(picture('new'));
+
+    await expect(waGroups.setPicture(ref, by)).resolves.toBe(true);
+
+    expect(gateway.profilePicture).toHaveBeenCalledWith('duncit-crm', JID);
+    expect(await unconfirmed()).toBe(0);
+    expect(await WaGroupActionModel.find().lean()).toMatchObject([{ action: 'PICTURE_SET', ok: true }]);
+  });
+
+  it('fails with its own words when WhatsApp keeps the old one, and is written down as failed', async () => {
+    gateway.profilePicture.mockResolvedValue(picture('old'));
+
+    await expect(waGroups.setPicture(ref, by)).rejects.toMatchObject({
+      message: expect.stringMatching(/^WhatsApp accepted the picture, but the group still shows the previous one/),
+      extensions: { code: 'BAD_GATEWAY', reason: 'PICTURE_NOT_CHANGED' },
+    });
+    expect(await WaGroupActionModel.find().lean()).toMatchObject([{ action: 'PICTURE_SET', ok: false, error: expect.stringContaining('previous one') }]);
+    expect(await WaGatewayLogModel.findOne({ level: 'ERROR' }).lean()).toMatchObject({ message: `A group change failed (GROUP_PICTURE_SET) on ${JID}.` });
+  });
+
+  it('is accepted but logged as unconfirmed when it cannot be read back', async () => {
+    gateway.profilePicture.mockRejectedValue(new Error('OpenWA GET failed (500)'));
+
+    await expect(waGroups.setPicture(ref, by)).resolves.toBe(true);
+
+    expect(await unconfirmed()).toBe(1);
+  });
+
+  it('names what the gateway answered when the write is refused', async () => {
+    gateway.profilePicture.mockResolvedValue(picture('old'));
+    gateway.setGroupPicture.mockRejectedValue(new Error('OpenWA PUT failed (400): The picture must be a PNG, JPEG or WebP image'));
+
+    await expect(waGroups.setPicture(ref, by)).rejects.toMatchObject({
+      message: 'WhatsApp refused: OpenWA PUT failed (400): The picture must be a PNG, JPEG or WebP image',
+      extensions: { code: 'BAD_GATEWAY' },
+    });
   });
 });
 

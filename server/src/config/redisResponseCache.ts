@@ -83,6 +83,9 @@ const PUBLIC_CACHEABLE_FIELDS = new Set([
   // reaches them all within the TTL.
   'aiMonitoringConfig',
   'publicWebsiteContent',
+  // duncit.com/search. Argument-keyed (query, kind, limit), no auth, no ctx: the
+  // same public records for everybody; a portal edit shows within the TTL.
+  'websiteSearch',
   // duncit.com/careers. No auth, no ctx, argument-keyed; a portal edit lands within the TTL.
   // Applications are refused server-side, so a stale list never lets a closed role be applied for.
   'publicJobPosts',

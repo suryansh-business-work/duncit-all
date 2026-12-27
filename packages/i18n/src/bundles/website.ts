@@ -31,6 +31,10 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
       menu: 'Menu',
       /** Every site's header link to duncit.com/apps. */
       apps: 'Apps',
+      /** Every site's header link to duncit.com/search. */
+      search: 'Search Duncit',
+      /** The header menu holding the links that do not fit. */
+      more: 'More',
       /** The first Tab stop on every page: jumps past the header to the content. */
       skipToContent: 'Skip to content',
     },
@@ -165,6 +169,7 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
         mcp: 'AI assistant',
         login: 'Partner login',
         join: 'Become a partner',
+        joinShort: 'Join',
         brandAria: 'Duncit',
         mainAria: 'Main',
       },
@@ -803,6 +808,65 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
      * which are proper nouns.
      */
     main: {
+      /** duncit.com/search: the results page every website header opens. */
+      search: {
+        pageTitle: '{query} — Search Duncit',
+        title: 'Search Duncit',
+        heading: 'Search everything',
+        intro: 'Pods, clubs, venues, hosts, pet products, answers and pages, all in one place.',
+        label: 'Search Duncit',
+        placeholder: 'Try badminton, pottery Lucknow or refund',
+        submit: 'Search',
+        filterLabel: 'Filter results by category',
+        noscript: 'Search needs JavaScript. Turn it on and try again.',
+        loading: 'Searching…',
+        results: '{count} results for “{query}”',
+        none: 'Nothing matched “{query}”. Try fewer or different words.',
+        short: 'Type at least 2 characters.',
+        error: 'Search did not answer. Please try again.',
+        retry: 'Try again',
+        partial: 'These did not answer: {categories}.',
+        all: 'All',
+        viewAll: 'View all {count}',
+        showAll: 'Show all categories',
+        openFaq: 'See all FAQs',
+        popular: 'Start typing, or jump to a page.',
+        kinds: {
+          PAGES: 'Pages',
+          PODS: 'Pods',
+          CLUBS: 'Clubs and communities',
+          VENUES: 'Venues',
+          HOSTS: 'Hosts',
+          PRODUCTS: 'Pet store',
+          SOLUTIONS: 'Solutions',
+          FAQS: 'FAQs',
+          BLOGS: 'Blogs',
+          NEWS: 'Newsroom',
+          CAREERS: 'Careers',
+          POLICIES: 'Policies',
+        },
+        pages: {
+          about: { title: 'About Duncit', words: 'about, company, story, team, who we are' },
+          apps: { title: 'Duncit apps', words: 'apps, download, android, ios, iphone, studio' },
+          blog: { title: 'Blog', words: 'blog, articles, stories, reading' },
+          careers: { title: 'Careers', words: 'careers, jobs, hiring, openings, work, internship' },
+          community: { title: 'Community', words: 'community, members, clubs, people, friends' },
+          contact: { title: 'Contact us', words: 'contact, support, email, phone, reach' },
+          faq: { title: 'FAQs', words: 'faq, questions, answers, how to' },
+          grievance: { title: 'Grievance redressal', words: 'grievance, complaint, officer, report, issue' },
+          guidelines: { title: 'Community guidelines', words: 'guidelines, rules, conduct, behaviour' },
+          help: { title: 'Help centre', words: 'help, support, problem, assistance' },
+          newsroom: { title: 'Newsroom', words: 'news, press, media, announcements' },
+          policies: { title: 'Policies', words: 'policy, terms, privacy, refund, cancellation, legal' },
+          safety: { title: 'Safety Hub', words: 'safety, safe, verification, trust, emergency' },
+          solutions: { title: 'Solutions', words: 'solutions, venues, hosts, business, automation' },
+          plans: { title: 'Venue plans and pricing', words: 'plans, pricing, price, subscription, venue' },
+          partners: { title: 'Partner with Duncit', words: 'partner, list venue, become host, earn, business' },
+          earnwith: { title: 'Earn with Duncit', words: 'earn, income, money, host, freelancer, brand' },
+          ads: { title: 'Advertise on Duncit', words: 'ads, advertise, promotion, campaign, marketing' },
+          join: { title: 'Join Duncit', words: 'join, sign up, register, account' },
+        },
+      },
       /**
        * The nav/footer FALLBACK labels.
        *

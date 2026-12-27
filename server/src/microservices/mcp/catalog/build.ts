@@ -55,6 +55,13 @@ const ROOTS: ReadonlyArray<readonly [OperationKind, 'Query' | 'Mutation', 'query
 
 const SELECTION_DEPTH = 3;
 
+/**
+ * Embedded lists an agent cannot work without, followed past SELECTION_DEPTH:
+ * a reel's on-screen words and pictures sit one level below it, and a spec
+ * saved back from a read that left them out would lose them.
+ */
+const DEEP_FIELDS: ReadonlySet<string> = new Set(['ReelScene.texts', 'ReelScene.overlays']);
+
 const toDocument = (sdl: SdlSource): DocumentNode => (typeof sdl === 'string' ? parse(sdl) : sdl);
 
 /** `QUERY:podsTable` → the module whose SDL declares it. */
@@ -82,6 +89,7 @@ function selectionFor(
     maxDepth: SELECTION_DEPTH,
     includeLeaf: isSelectableLeaf,
     leafDirective: staffFieldDirective,
+    followsBeyondDepth: (typeName, fieldName) => DEEP_FIELDS.has(`${typeName}.${fieldName}`),
   });
   return ` { ${inner || '__typename'} }`;
 }

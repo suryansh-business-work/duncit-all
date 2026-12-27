@@ -134,6 +134,18 @@ interface ImagekitPosted extends ImagekitUploadResult {
 const SYSTEM_UPLOAD: UploadRecordMeta = { surface: 'SYSTEM', source: 'UPLOAD' };
 
 /**
+ * What a refused ImageKit upload answers. A spent upload limit is told apart (`reason`), because trying the
+ * same file again cannot work: the VPS store, or an address the file already has, can.
+ */
+function imagekitRefusal(reason: string): GraphQLError {
+  const limit = reason.toLowerCase().includes('upload limit');
+  const way = limit ? '. The ImageKit account has no uploads left: store the file on the VPS instead, or use an address it already has.' : '';
+  return new GraphQLError(`ImageKit upload failed: ${reason}${way}`, {
+    extensions: { code: 'UPSTREAM_ERROR', ...(limit ? { reason: 'IMAGEKIT_UPLOAD_LIMIT' } : {}) },
+  });
+}
+
+/**
  * The ONE call that puts a file on ImageKit. Every upload — browser, native,
  * Pexels import, CI artifact, the Tech portal's test — ends up here, so there is
  * a single authentication mechanism to get right.
@@ -178,12 +190,7 @@ async function postToImagekit(
     body: form as any,
   });
   const json: any = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new GraphQLError(
-      `ImageKit upload failed: ${json?.message || res.statusText}`,
-      { extensions: { code: 'UPSTREAM_ERROR' } }
-    );
-  }
+  if (!res.ok) throw imagekitRefusal(String(json?.message || res.statusText));
   return {
     url: json.url,
     fileId: json.fileId,

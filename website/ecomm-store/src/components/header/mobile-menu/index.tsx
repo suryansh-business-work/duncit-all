@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import MenuRoundedIcon from '@mui/icons-material/MenuRounded';
 
 import { useStoreT } from '../../../i18n';
-import { CircleButton } from '../../CircleButton';
+import { CircleButton, PLAIN_ICON_SX } from '../../CircleButton';
 import { MobileMenuDrawer } from './MobileMenuDrawer';
 
 /**
@@ -22,6 +22,7 @@ export function MobileMenuButton() {
         aria-controls={open ? drawerId : undefined}
         onClick={() => setOpen(true)}
         data-testid="mobile-menu-open"
+        sx={PLAIN_ICON_SX}
       >
         <MenuRoundedIcon />
       </CircleButton>

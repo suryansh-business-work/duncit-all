@@ -61,7 +61,7 @@ export function BottomNav() {
         zIndex: (theme) => theme.zIndex.appBar,
       }}
     >
-      <Stack direction="row" spacing={1} sx={{ bgcolor: T.navBar, borderRadius: T.radius.pill, p: 0.75, boxShadow: T.shadow }}>
+      <Stack direction="row" spacing={1} sx={{ bgcolor: T.navBar, borderRadius: T.radius.pill, p: 0.75 }}>
         {items.map((item) => {
           const active = item.match(pathname);
           return (

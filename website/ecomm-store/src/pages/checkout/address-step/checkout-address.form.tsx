@@ -24,7 +24,7 @@ export function CheckoutAddressForm({ initial, canSave, onDone }: Readonly<Check
     values: { ...initial, save: canSave },
   });
   return (
-    <Stack component="form" spacing={1.5} onSubmit={handleSubmit(onDone)} noValidate>
+    <Stack component="form" spacing="18px" onSubmit={handleSubmit(onDone)} noValidate>
       <AddressFields control={control} />
       {canSave ? (
         <Controller
@@ -38,7 +38,7 @@ export function CheckoutAddressForm({ initial, canSave, onDone }: Readonly<Check
           )}
         />
       ) : null}
-      <DuncitButton type="submit" variant="contained" size="large" loading={formState.isSubmitting} sx={{ alignSelf: 'flex-start' }}>
+      <DuncitButton type="submit" variant="contained" size="large" fullWidth loading={formState.isSubmitting}>
         {t('ecommStore.checkout.deliverHere')}
       </DuncitButton>
     </Stack>

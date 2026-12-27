@@ -22,7 +22,7 @@ export function CardRating({ product }: Readonly<{ product: StoreProductCard }>)
       aria-label={t('ecommStore.rating.summary', { vars: { rating, count: product.rating_count } })}
       sx={{ alignItems: 'center' }}
     >
-      <StarRoundedIcon sx={{ fontSize: 18, color: T.festive }} aria-hidden />
+      <StarRoundedIcon sx={{ fontSize: 18, color: T.ink }} aria-hidden />
       <Typography variant="body2" sx={{ fontWeight: 800 }} aria-hidden>
         {rating}
       </Typography>
@@ -33,39 +33,34 @@ export function CardRating({ product }: Readonly<{ product: StoreProductCard }>)
   );
 }
 
-/** The price, the struck list price and the "16% off" chip, then any offer line. */
+/**
+ * The price with the struck list price beside it, then what it saves and any
+ * offer.
+ */
 export function CardPrice({ product }: Readonly<{ product: StoreProductCard }>) {
   const { t } = useStoreT();
   const money = useMoney();
+  // A product with sizes shows its cheapest one's price.
+  const price = product.has_variants ? t('ecommStore.price.from', { vars: { price: money(product.price) } }) : money(product.price);
   const reduced = product.mrp > product.price;
   return (
-    <Stack spacing={0.5}>
-      <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'baseline', flexWrap: 'wrap' }}>
-        <Typography sx={{ fontWeight: 800, fontSize: '1.3rem', lineHeight: 1.2 }}>{money(product.price)}</Typography>
+    <Box sx={{ minWidth: 0 }}>
+      <Stack direction="row" useFlexGap sx={{ alignItems: 'baseline', flexWrap: 'wrap', columnGap: '8px' }}>
+        <Typography sx={{ fontWeight: 600, fontSize: '1.3125rem', lineHeight: 1.2 }}>{price}</Typography>
         {reduced ? (
-          <Typography
-            component="s"
-            variant="body2"
-            color="text.secondary"
-            aria-label={t('ecommStore.price.wasNamed', { vars: { price: money(product.mrp) } })}
-          >
+          <Typography component="s" sx={{ fontSize: '0.9375rem', color: T.subtle }} aria-label={t('ecommStore.price.wasNamed', { vars: { price: money(product.mrp) } })}>
             {money(product.mrp)}
           </Typography>
         ) : null}
-        {reduced && product.discount_pct > 0 ? (
-          <Box
-            component="span"
-            sx={{ alignSelf: 'center', bgcolor: T.brandTint, color: T.ctaInk, fontWeight: 800, fontSize: '0.75rem', lineHeight: 1.6, borderRadius: T.radius.pill, px: 1 }}
-          >
-            {t('ecommStore.price.off', { vars: { pct: product.discount_pct } })}
-          </Box>
-        ) : null}
       </Stack>
+      {reduced && product.discount_pct > 0 ? (
+        <Typography sx={{ fontWeight: 600, fontSize: '0.875rem', color: T.ctaInk }}>{t('ecommStore.price.off', { vars: { pct: product.discount_pct } })}</Typography>
+      ) : null}
       {product.offer_text ? (
-        <Typography variant="caption" sx={{ fontWeight: 700 }} data-testid="product-card-offer">
+        <Typography sx={{ fontWeight: 600, fontSize: '0.875rem' }} data-testid="product-card-offer">
           {product.offer_text}
         </Typography>
       ) : null}
-    </Stack>
+    </Box>
   );
 }

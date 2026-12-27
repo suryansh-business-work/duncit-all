@@ -43,8 +43,12 @@ export const ENDED_RUN_STATUSES: readonly RunStatus[] = ['SUCCEEDED', 'FAILED', 
 export const RUN_MODES = ['LIVE', 'TEST'] as const;
 export type RunMode = (typeof RUN_MODES)[number];
 
-export const RUN_TRIGGERS = ['MANUAL', 'SCHEDULE', 'MCP', 'SUBFLOW', 'RERUN'] as const;
+export const RUN_TRIGGERS = ['MANUAL', 'SCHEDULE', 'MCP', 'SUBFLOW', 'RERUN', 'EVENT'] as const;
 export type RunTrigger = (typeof RUN_TRIGGERS)[number];
+
+/** What can start a workflow by itself when it comes in. */
+export const EVENT_SOURCES = ['WHATSAPP_MESSAGE', 'SOCIAL_COMMENT', 'SOCIAL_DM'] as const;
+export type EventSource = (typeof EVENT_SOURCES)[number];
 
 export const RUN_CONTROLS = ['NONE', 'PAUSE', 'STOP', 'CANCEL'] as const;
 export type RunControl = (typeof RUN_CONTROLS)[number];
@@ -93,6 +97,12 @@ export const WORKFLOW_LIMITS = {
   maxRunMinutes: 120,
   /** A schedule may not fire more often than this. */
   minScheduleMinutes: 5,
+  /** The most runs messages may start of one workflow in an hour. */
+  maxEventRunsPerHour: 60,
+  /** How much of a day's runs messages may use: the rest is kept for schedules and people. */
+  eventShareOfDay: 0.5,
+  /** How much of a message's text a run keeps. */
+  maxEventText: 4_000,
   maxRecoveries: 3,
 } as const;
 

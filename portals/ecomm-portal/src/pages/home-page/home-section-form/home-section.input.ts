@@ -1,5 +1,5 @@
 import { toOptionalInt } from '../../../lib/format';
-import { BUTTON_ITEM_FIELDS, CATEGORY_KINDS, ITEM_KINDS, MOBILE_IMAGE_KINDS } from '../section-kinds';
+import { CATEGORY_KINDS, ITEM_KINDS, ITEM_SHAPES, MOBILE_IMAGE_KINDS } from '../section-kinds';
 import { DEFAULT_PRODUCTS, tiersOf } from './home-section.rules';
 import type { HomeSectionValues } from './home-section.types';
 
@@ -21,8 +21,8 @@ const categoriesOf = (values: HomeSectionValues): string[] => {
 
 type SectionItemValues = HomeSectionValues['items'][number];
 
-/** A button-only kind sends its first item, carrying only the fields that kind uses. */
-const buttonItemOf = (item: SectionItemValues, fields: readonly string[]): SectionItemValues => {
+/** An item carrying only the fields its kind uses. */
+const shapedItemOf = (item: SectionItemValues, fields: readonly string[]): SectionItemValues => {
   const keep = (key: keyof SectionItemValues) => (fields.includes(key) ? item[key] : '');
   return {
     eyebrow: keep('eyebrow'),
@@ -38,15 +38,20 @@ const buttonItemOf = (item: SectionItemValues, fields: readonly string[]): Secti
 /** The kind's items; a phone picture only goes with the kinds that draw one. */
 const itemsOf = (values: HomeSectionValues): HomeSectionValues['items'] => {
   if (!ITEM_KINDS.has(values.kind)) return [];
-  const buttonFields = BUTTON_ITEM_FIELDS[values.kind];
-  if (buttonFields) return values.items.slice(0, 1).map((item) => buttonItemOf(item, buttonFields));
+  const shape = ITEM_SHAPES[values.kind];
+  if (shape) return values.items.slice(0, shape.max).map((item) => shapedItemOf(item, shape.fields));
   if (MOBILE_IMAGE_KINDS.has(values.kind)) return values.items;
   return values.items.map((item) => ({ ...item, mobile_image_url: '' }));
 };
 
+/** A hand-picked slider sends its picks; a spotlight sends the one product it shows. */
+const productsOf = (values: HomeSectionValues): string[] => {
+  if (values.kind === 'PRODUCT_FEATURE') return values.product_ids.slice(0, 1);
+  return values.kind === 'PRODUCT_SLIDER' && values.product_source === 'MANUAL' ? values.product_ids : [];
+};
+
 /** The server input: only the fields the chosen kind (and slider source) uses carry anything. */
 export const toHomeSectionInput = (values: HomeSectionValues) => {
-  const slider = values.kind === 'PRODUCT_SLIDER';
   return {
     kind: values.kind,
     title: values.title,
@@ -59,7 +64,7 @@ export const toHomeSectionInput = (values: HomeSectionValues) => {
     category_ids: categoriesOf(values),
     product_limit: toOptionalInt(values.product_limit) ?? DEFAULT_PRODUCTS,
     discount_tiers: values.kind === 'FLASH_SALE' ? tiersOf(values.discount_tiers) : [],
-    product_source: slider ? values.product_source : undefined,
-    product_ids: slider && values.product_source === 'MANUAL' ? values.product_ids : [],
+    product_source: values.kind === 'PRODUCT_SLIDER' ? values.product_source : undefined,
+    product_ids: productsOf(values),
   };
 };

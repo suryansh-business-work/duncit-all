@@ -36,7 +36,7 @@ const FIELDS: FieldSpec[] = [
 export function AddressFields<T extends FieldValues>({ control }: Readonly<AddressFieldsProps<T>>) {
   const { t } = useStoreT();
   return (
-    <Box sx={{ display: 'grid', gap: 1.5, gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' } }}>
+    <Box sx={{ display: 'grid', columnGap: '16px', rowGap: '18px', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' } }}>
       {FIELDS.map((field) => (
         <Box key={field.name} sx={{ gridColumn: field.wide ? '1 / -1' : 'auto' }}>
           <RhfTextField

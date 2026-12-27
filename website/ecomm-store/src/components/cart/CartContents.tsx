@@ -1,5 +1,5 @@
 import { Link as RouterLink } from 'react-router';
-import { Divider, Stack } from '@mui/material';
+import { Stack } from '@mui/material';
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import { DuncitButton } from '@duncit/buttons';
 import { Loader } from '@duncit/ui';
@@ -10,8 +10,14 @@ import { useStoreT } from '../../i18n';
 import { EmptyState } from '../EmptyState';
 import { CartLineRow } from './CartLineRow';
 
+interface CartLinesProps {
+  onNavigate?: () => void;
+  /** The /cart page's larger rows. */
+  roomy?: boolean;
+}
+
 /** The cart's lines, or the empty state. Shared by the drawer and the /cart page. */
-export function CartLines({ onNavigate }: Readonly<{ onNavigate?: () => void }>) {
+export function CartLines({ onNavigate, roomy = false }: Readonly<CartLinesProps>) {
   const { t } = useStoreT();
   const { cart, loading } = useCart();
   if (!cart && loading) return <Loader label={t('ecommStore.cart.loading')} />;
@@ -30,11 +36,9 @@ export function CartLines({ onNavigate }: Readonly<{ onNavigate?: () => void }>)
     );
   }
   return (
-    <Stack component="ul" divider={<Divider component="li" aria-hidden />} sx={{ listStyle: 'none', p: 0, m: 0 }}>
+    <Stack component="ul" sx={{ listStyle: 'none', p: 0, m: 0 }}>
       {cart.lines.map((line) => (
-        <Stack component="li" key={`${line.product_id}:${line.variant_id}`}>
-          <CartLineRow line={line} />
-        </Stack>
+        <CartLineRow key={`${line.product_id}:${line.variant_id}`} line={line} roomy={roomy} />
       ))}
     </Stack>
   );

@@ -22,6 +22,7 @@ import { SHORT_LINK_DOCS } from './docs/short-links.docs';
 import { SOCIAL_CHAT_DOCS } from './docs/social-chats.docs';
 import { SOCIAL_FOLLOWER_DOCS } from './docs/social-followers.docs';
 import { SOCIAL_COMMENT_DOCS } from './docs/social-comments.docs';
+import { SOCIAL_BOOST_DOCS } from './docs/social-boost.docs';
 import { SOCIAL_POST_INSIGHTS_DOCS } from './docs/social-post-insights.docs';
 import { UPLOAD_PART_DOCS } from './docs/upload-parts.docs';
 import { WORKFLOW_DOCS } from './docs/workflows.docs';
@@ -99,6 +100,7 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
     ...SOCIAL_FOLLOWER_DOCS,
     ...SOCIAL_COMMENT_DOCS,
     ...SOCIAL_POST_INSIGHTS_DOCS,
+    ...SOCIAL_BOOST_DOCS,
     ...UPLOAD_PART_DOCS,
     ...WORKFLOW_DOCS,
     ...CLICKSTREAM_DOCS,

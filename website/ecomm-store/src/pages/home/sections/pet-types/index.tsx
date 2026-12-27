@@ -1,54 +1,28 @@
 import { Box } from '@mui/material';
 
-import { railItemSx, ScrollRail, type RailVisible } from '../../../../components/ProductSlider';
+import { useNavigationData } from '../../../../components/header/navigation';
 import { SectionHeading } from '../../../../components/SectionHeading';
-import { paths } from '../../../../lib/paths';
 import { useStoreT } from '../../../../i18n';
 import type { SectionProps } from '../types';
-import { PetTile, type PetTileData } from './PetTile';
+import { PetTile } from './PetTile';
+import { petTiles } from './petTiles';
 
-/** Four tiles on a desktop; a peek of the next on a phone. */
-const TILE_VISIBLE: RailVisible = { xs: 1.25, sm: 2.2, md: 4 };
-
-/** The operator's own tiles when the section has any, else one per pet type. */
-function tilesOf(section: SectionProps['section']): PetTileData[] {
-  if (section.items.length > 0) {
-    return section.items.map((item) => ({
-      id: item.id,
-      eyebrow: item.eyebrow,
-      title: item.title,
-      subtitle: item.subtitle,
-      image: item.image_url,
-      link: item.link || paths.shop,
-    }));
-  }
-  return section.pet_types.map((pet) => ({
-    id: pet.id,
-    eyebrow: '',
-    title: pet.name,
-    subtitle: pet.description,
-    image: pet.image_url || pet.icon_url,
-    link: paths.petType(pet.slug),
-  }));
-}
-
-/** PET_TYPES, "Shop by Pet": tinted tiles in a snap-scrolling row. */
+/** PET_TYPES, "Shop by pet": two photo tiles a row, each with that pet's aisles. */
 export function PetTypesSection({ section }: Readonly<SectionProps>) {
   const { t } = useStoreT();
-  const tiles = tilesOf(section);
+  const tiles = petTiles(section, useNavigationData());
   if (tiles.length === 0) return null;
   const title = section.title || t('ecommStore.menu.shopByPet');
-  const itemSx = railItemSx(TILE_VISIBLE);
   return (
     <Box component="section" aria-label={title}>
-      <SectionHeading title={title} subtitle={section.subtitle} viewAll={paths.shop} />
-      <ScrollRail label={title} count={tiles.length}>
-        {tiles.map((tile, position) => (
-          <Box component="li" key={tile.id} sx={itemSx}>
-            <PetTile tile={tile} position={position} />
-          </Box>
+      <SectionHeading title={title} subtitle={section.subtitle} />
+      <Box component="ul" sx={{ listStyle: 'none', p: 0, m: 0, display: 'grid', gap: { xs: '32px', md: '24px' }, gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'repeat(2, minmax(0, 1fr))' } }}>
+        {tiles.map((tile) => (
+          <li key={tile.id}>
+            <PetTile tile={tile} />
+          </li>
         ))}
-      </ScrollRail>
+      </Box>
     </Box>
   );
 }

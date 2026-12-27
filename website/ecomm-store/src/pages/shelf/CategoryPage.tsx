@@ -34,7 +34,7 @@ export function CategoryPage() {
             <Stack component="ul" direction="row" spacing={1} aria-label={t('ecommStore.shelf.subcategories')} sx={{ listStyle: 'none', p: 0, m: 0, overflowX: 'auto', pb: 0.5 }}>
               {category.children.map((child) => (
                 <Stack component="li" key={child.id}>
-                  <Chip label={child.name} component={RouterLink} to={paths.category(child.slug)} clickable sx={{ bgcolor: T.surface, border: 1, borderColor: T.border, minHeight: 40 }} />
+                  <Chip label={child.name} component={RouterLink} to={paths.category(child.slug)} clickable sx={{ bgcolor: T.surface, border: 1, borderColor: T.inputBorder, minHeight: 44 }} />
                 </Stack>
               ))}
             </Stack>

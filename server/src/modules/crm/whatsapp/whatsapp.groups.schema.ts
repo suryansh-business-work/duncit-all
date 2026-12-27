@@ -26,7 +26,7 @@ export const waGroupsTypeDefs = /* GraphQL */ `
   input WaGroupPictureInput {
     account_key: String!
     group_jid: String!
-    "An https image address."
+    "An https address of a PNG, JPEG or WebP image the gateway can fetch, such as a Duncit upload."
     url: String!
   }
 
@@ -82,7 +82,7 @@ export const waGroupsTypeDefs = /* GraphQL */ `
     waRenameGroup(input: WaGroupTextInput!): Boolean!
     "Change a group's description."
     waSetGroupDescription(input: WaGroupTextInput!): Boolean!
-    "Change a group's picture."
+    "Change a group's or community's picture. The picture is read back afterwards: an error means it did not change."
     waSetGroupPicture(input: WaGroupPictureInput!): Boolean!
     "Reset a group's invite link: the old one stops working. Answers the new link."
     waResetGroupInviteLink(input: WaGroupRefInput!): String!

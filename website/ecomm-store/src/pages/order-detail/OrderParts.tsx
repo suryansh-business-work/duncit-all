@@ -1,7 +1,8 @@
-import { Box, Divider, Link, Stack, Step, StepLabel, Stepper, Typography } from '@mui/material';
+import { Divider, Link, Stack, Step, StepLabel, Stepper, Typography } from '@mui/material';
 import { useDateFormat } from '@duncit/app-settings';
 
-import { StoreImage } from '../../components/StoreImage';
+import { OrderedItem } from '../../components/OrderedItem';
+import { SummaryRow } from '../../components/SummaryPanel';
 import type { StoreOrder } from '../../graphql/orders';
 import { formatStoreMoney } from '../../lib/money';
 import { useStoreT } from '../../i18n';
@@ -54,33 +55,22 @@ export function StatusTimeline({ order }: Readonly<{ order: StoreOrder }>) {
 export function OrderItems({ order }: Readonly<{ order: StoreOrder }>) {
   const { t } = useStoreT();
   return (
-    <Stack component="ul" spacing={1.25} sx={{ listStyle: 'none', p: 0, m: 0 }}>
+    <Stack component="ul" sx={{ listStyle: 'none', p: 0, m: 0, gap: '20px' }}>
       {order.items.map((item) => (
-        <Stack component="li" key={`${item.product_id}:${item.variant_id}`} direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
-          <Box sx={{ width: 56, flexShrink: 0 }}>
-            <StoreImage src={item.image_url} alt={item.name} width={56} height={56} sx={{ borderRadius: 1 }} />
-          </Box>
-          <Stack sx={{ flexGrow: 1, minWidth: 0 }}>
-            <Typography sx={{ fontWeight: 700 }}>{item.name}</Typography>
-            <Typography variant="body2" color="text.secondary">
-              {[item.variant_label, t('ecommStore.order.qty', { vars: { qty: item.qty } })].filter(Boolean).join(' · ')}
-            </Typography>
-            {item.returned_qty > 0 ? (
-              <Typography variant="caption">{t('ecommStore.order.returnedQty', { vars: { qty: item.returned_qty } })}</Typography>
-            ) : null}
-          </Stack>
-          <Typography sx={{ fontWeight: 700 }}>{formatStoreMoney(item.line_total, order.currency_symbol)}</Typography>
-        </Stack>
+        <OrderedItem
+          key={`${item.product_id}:${item.variant_id}`}
+          name={item.name}
+          detail={[
+            item.variant_label,
+            t('ecommStore.order.qty', { vars: { qty: item.qty } }),
+            item.returned_qty > 0 ? t('ecommStore.order.returnedQty', { vars: { qty: item.returned_qty } }) : '',
+          ]
+            .filter(Boolean)
+            .join(', ')}
+          image={item.image_url}
+          total={formatStoreMoney(item.line_total, order.currency_symbol)}
+        />
       ))}
-    </Stack>
-  );
-}
-
-function MoneyRow({ label, value, strong = false }: Readonly<{ label: string; value: string; strong?: boolean }>) {
-  return (
-    <Stack direction="row" sx={{ justifyContent: 'space-between' }}>
-      <Typography sx={{ fontWeight: strong ? 800 : 400 }}>{label}</Typography>
-      <Typography sx={{ fontWeight: strong ? 800 : 600 }}>{value}</Typography>
     </Stack>
   );
 }
@@ -91,12 +81,12 @@ export function MoneyBreakdown({ order }: Readonly<{ order: StoreOrder }>) {
   const fmt = (value: number) => formatStoreMoney(value, order.currency_symbol);
   const cod = order.payment_method === 'COD';
   return (
-    <Stack spacing={0.75}>
-      <MoneyRow label={t('ecommStore.order.itemsTotal')} value={fmt(order.items_total)} />
-      <MoneyRow label={t('ecommStore.order.shipping')} value={fmt(order.shipping_charge)} />
-      {order.discount_total > 0 ? <MoneyRow label={t('ecommStore.order.discount')} value={`-${fmt(order.discount_total)}`} /> : null}
+    <Stack spacing={1.5}>
+      <SummaryRow label={t('ecommStore.order.itemsTotal')} value={fmt(order.items_total)} />
+      <SummaryRow label={t('ecommStore.order.shipping')} value={order.shipping_charge > 0 ? fmt(order.shipping_charge) : t('ecommStore.quote.free')} />
+      {order.discount_total > 0 ? <SummaryRow label={t('ecommStore.order.discount')} value={`-${fmt(order.discount_total)}`} /> : null}
       <Divider />
-      <MoneyRow label={cod ? t('ecommStore.order.codDue') : t('ecommStore.order.amountPaid')} value={fmt(cod ? order.cod_amount : order.amount_paid)} strong />
+      <SummaryRow label={cod ? t('ecommStore.order.codDue') : t('ecommStore.order.amountPaid')} value={fmt(cod ? order.cod_amount : order.amount_paid)} strong />
     </Stack>
   );
 }

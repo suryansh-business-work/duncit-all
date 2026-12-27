@@ -21,7 +21,7 @@ import { EngineTransportError } from '../../common/errors/engine-transport.error
 import { EngineNotSupportedError } from '../../common/errors/engine-not-supported.error';
 import { GroupNotFoundError } from '../../common/errors/group-not-found.error';
 import { InvalidInviteCodeError } from '../../common/errors/invalid-invite-code.error';
-import { toMessageMedia } from './wwebjs-messaging';
+import { toPicture } from './wwebjs-picture';
 import {
   type WwebjsEngineHost,
   navigationsSeen,
@@ -1150,7 +1150,7 @@ export class WwebjsGroups {
   async setGroupPicture(groupId: string, media: MediaInput): Promise<void> {
     await this.requireGroupChat(groupId, 'setGroupPicture');
     // Loaded outside the page guard: a media fetch failing with "connection closed" is not a dead page.
-    const picture = await toMessageMedia(media, this.host.config.proxy?.url);
+    const picture = await toPicture(media, this.host.config.proxy?.url);
     // The fetch can outlast the session, and the write goes out through the client that read the group.
     this.host.ensureReady();
     // The picture of the group, not of the own account (setProfilePicture).

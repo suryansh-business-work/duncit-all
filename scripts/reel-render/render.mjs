@@ -11,16 +11,17 @@
 //      which keeps it on the VPS                         POST /reels/render/<id>/upload
 //   5. tells the server the file is there (it measures it and marks the export READY)
 // Any failure is reported back, so the export shows FAILED with the reason instead of
-// waiting forever.
+// waiting forever. Requests are timed and retried (net.mjs); a failure the network
+// caused is flagged, and the server dispatches the render once more.
 //
 // Environment: EXPORT_ID, API_URL, RENDER_TOKEN, RUN_URL, RENDERER_DIR (where the
-// Remotion packages were installed, pinned to the portal's versions).
+// Remotion packages were installed, pinned to the portal's versions),
+// RENDER_BACKOFF_MS (optional: the first wait before a retry).
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { Readable } from 'node:stream';
-import { pipeline } from 'node:stream/promises';
+import { describeError, isNetworkError, renderClient } from './net.mjs';
 
 const { EXPORT_ID, API_URL, RENDER_TOKEN, RUN_URL = '', RENDERER_DIR } = process.env;
 const ENTRY = path.resolve('portals/marketing/src/pages/reels/composition/remotion/index.ts');
@@ -33,19 +34,8 @@ if (!EXPORT_ID || !API_URL || !RENDER_TOKEN || !RENDERER_DIR) {
 }
 
 const base = `${API_URL.replace(/\/$/, '')}/reels/render/${encodeURIComponent(EXPORT_ID)}`;
-const auth = { Authorization: `Bearer ${RENDER_TOKEN}` };
-
-/** One call to the server's render routes; a refusal throws with the server's own words. */
-async function call(method, step, body) {
-  const res = await fetch(`${base}/${step}`, {
-    method,
-    headers: body ? { ...auth, 'Content-Type': 'application/json' } : auth,
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  const json = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(json.message || `The server answered ${res.status} to ${step}.`);
-  return json;
-}
+const delayMs = Number(process.env.RENDER_BACKOFF_MS) || undefined;
+const client = renderClient({ base, token: RENDER_TOKEN, delayMs });
 
 const EXTENSIONS = { 'video/mp4': '.mp4', 'video/quicktime': '.mov', 'video/webm': '.webm', 'image/png': '.png', 'image/jpeg': '.jpg', 'image/webp': '.webp', 'audio/mpeg': '.mp3', 'audio/wav': '.wav', 'audio/mp4': '.m4a' };
 
@@ -62,10 +52,14 @@ async function downloadAssets(job, publicDir) {
   const files = {};
   for (const asset of job.project.assets) {
     if (!used.has(asset.id) || !asset.url) continue;
-    const res = await fetch(asset.url);
-    if (!res.ok || !res.body) throw new Error(`Could not download “${asset.name}” (${res.status}).`);
-    const name = localName(asset, res.headers.get('content-type'));
-    await pipeline(Readable.fromWeb(res.body), fs.createWriteStream(path.join(publicDir, name)));
+    const name = await client.download(
+      asset.url,
+      (contentType) => {
+        const file = localName(asset, contentType);
+        return { file, path: path.join(publicDir, file) };
+      },
+      asset.name,
+    );
     files[asset.id] = name;
     console.log(`downloaded ${asset.name} → ${name}`);
   }
@@ -82,21 +76,9 @@ const sharedModules = (config) => ({
   resolve: { ...config.resolve, modules: [path.join(RENDERER_DIR, 'node_modules'), 'node_modules'] },
 });
 
-async function upload(file, name) {
-  const { size } = fs.statSync(file);
-  const target = await call('POST', 'upload', { size_bytes: size });
-  const form = new FormData();
-  form.append('file', await fs.openAsBlob(file, { type: 'video/mp4' }), name);
-  const url = `${target.upload_url}?ticket=${encodeURIComponent(target.ticket)}&fileName=${encodeURIComponent(name)}`;
-  const res = await fetch(url, { method: 'POST', body: form });
-  const json = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(json.message || `The upload answered ${res.status}.`);
-  console.log(`uploaded ${size} bytes`);
-}
-
 async function main() {
-  const job = await call('GET', 'job');
-  await call('POST', 'progress', { progress: 0, run_url: RUN_URL });
+  const job = await client.call('GET', 'job');
+  await client.call('POST', 'progress', { progress: 0, run_url: RUN_URL });
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'reel-render-'));
   const publicDir = path.join(work, 'public');
   fs.mkdirSync(publicDir);
@@ -110,7 +92,7 @@ async function main() {
   await ensureBrowser();
   const inputProps = { spec: job.project.spec, assets: job.project.assets, localFiles };
   const composition = await selectComposition({ serveUrl, id: 'reel', inputProps });
-  await call('POST', 'progress', { progress: 0, duration_ms: (composition.durationInFrames / composition.fps) * 1000 });
+  await client.call('POST', 'progress', { progress: 0, duration_ms: (composition.durationInFrames / composition.fps) * 1000 });
 
   const output = path.join(work, job.file_name);
   let reported = 0;
@@ -127,20 +109,23 @@ async function main() {
       if (progress - reported < PROGRESS_STEP) return;
       reported = progress;
       console.log(`rendered ${Math.round(progress * 100)}%`);
-      call('POST', 'progress', { progress }).catch((error) => console.warn(`progress not reported: ${error.message}`));
+      client.call('POST', 'progress', { progress }).catch((error) => console.warn(`progress not reported: ${describeError(error)}`));
     },
   });
 
-  await upload(output, job.file_name);
-  await call('POST', 'complete');
+  const size = await client.upload(output, job.file_name);
+  console.log(`uploaded ${size} bytes`);
+  await client.complete();
   console.log('export READY');
 }
 
 try {
   await main();
 } catch (error) {
-  const message = error instanceof Error ? error.message : String(error);
+  const message = describeError(error);
   console.error(message);
-  await call('POST', 'fail', { error: message.slice(0, 450) }).catch((reportError) => console.error(`could not report the failure: ${reportError.message}`));
+  await client
+    .call('POST', 'fail', { error: message.slice(0, 450), network: isNetworkError(error) })
+    .catch((reportError) => console.error(`could not report the failure: ${describeError(reportError)}`));
   process.exit(1);
 }

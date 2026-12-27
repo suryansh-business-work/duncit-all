@@ -16,16 +16,13 @@ function sliderTarget(section: SectionProps['section']): string {
   return category ? paths.category(category.slug) : paths.shop;
 }
 
-/** PRODUCT_SLIDER: a scrolling rail of pastel cards with quick add. */
+/** PRODUCT_SLIDER: a scrolling rail of cards with quick add. */
 export function ProductSliderSection({ section }: Readonly<SectionProps>) {
   const { t } = useStoreT();
   if (section.products.length === 0) return null;
   const title = section.title || t('ecommStore.home.featured');
   return (
-    <Box component="section" aria-label={title}>
-      <SectionHeading title={title} subtitle={section.subtitle} viewAll={sliderTarget(section)} />
-      <ProductSlider products={section.products} label={title} />
-    </Box>
+    <ProductSlider title={title} subtitle={section.subtitle} viewAll={sliderTarget(section)} products={section.products} />
   );
 }
 

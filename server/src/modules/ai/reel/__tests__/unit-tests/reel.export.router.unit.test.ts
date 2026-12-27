@@ -76,13 +76,21 @@ describe('the cloud renderer’s routes', () => {
     mockFail.mockResolvedValue(undefined);
     await expect(request(app).post('/render/e1/complete').set('Authorization', AUTH)).resolves.toMatchObject({ body: { id: 'e1', status: 'READY' } });
     await request(app).post('/render/e1/fail').set('Authorization', AUTH).send({ error: 'Chrome crashed' });
-    expect(mockFail).toHaveBeenCalledWith(DOC, 'Chrome crashed');
+    expect(mockFail).toHaveBeenCalledWith(DOC, 'Chrome crashed', false);
+  });
+
+  it('flags a network failure only when the runner says so with a true', async () => {
+    mockFail.mockResolvedValue(undefined);
+    await request(app).post('/render/e1/fail').set('Authorization', AUTH).send({ error: 'fetch failed', network: true });
+    expect(mockFail).toHaveBeenLastCalledWith(DOC, 'fetch failed', true);
+    await request(app).post('/render/e1/fail').set('Authorization', AUTH).send({ error: 'x', network: 'yes' });
+    expect(mockFail).toHaveBeenLastCalledWith(DOC, 'x', false);
   });
 
   it('reads a body that is not JSON as empty', async () => {
     mockFail.mockResolvedValue(undefined);
     await request(app).post('/render/e1/fail').set('Authorization', AUTH).set('Content-Type', 'text/plain').send('oops');
-    expect(mockFail).toHaveBeenCalledWith(DOC, undefined);
+    expect(mockFail).toHaveBeenCalledWith(DOC, undefined, false);
   });
 
   it('answers a refusal as a 400 with its reason and code, unlogged', async () => {

@@ -144,6 +144,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   shellStateTypeDefs: 'platform',
   linkPreviewTypeDefs: 'platform',
   globalSearchTypeDefs: 'platform',
+  websiteSearchTypeDefs: 'platform',
   // The upload operations every app and console sends stay Platform tools (their
   // names must not change); the Uploads console also lists them (self-service.ts).
   uploadTypeDefs: 'platform',
@@ -427,6 +428,8 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   socialProfileLinksTypeDefs: 'marketing',
   // Social Calendar: what the networks say of a post once it is out.
   socialPostInsightsTypeDefs: 'marketing',
+  // Social › Boosted Posts: an Instagram post run as a Meta ad; starting one spends money (risk.ts).
+  socialBoostTypeDefs: 'marketing',
   // Social › Inbox: triage, assign and answer comments where the network allows.
   socialInboxTypeDefs: 'marketing',
   // Direct Messages: the chats themselves, their scores, reviews, exports and tracked links.

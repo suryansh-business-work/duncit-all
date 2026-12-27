@@ -312,7 +312,8 @@ function sanitizeScene(raw: unknown, assets: AssetMap, taken: Set<string>): Reel
     fit: oneOf(item.fit, REEL_FITS, 'COVER'),
     motion: oneOf(item.motion, REEL_MOTIONS, 'NONE'),
     transition: oneOf(item.transition, REEL_TRANSITIONS, 'NONE'),
-    transition_ms: 0,
+    // The caller's own overlap; 0 = none given, which withTransitions fills in.
+    transition_ms: int(item.transition_ms, 0, REEL_LIMITS.transitionMs, 0),
     background: hex(item.background, BLACK),
     texts: list(item.texts)
       .slice(0, REEL_LIMITS.maxTexts)
@@ -324,16 +325,18 @@ function sanitizeScene(raw: unknown, assets: AssetMap, taken: Set<string>): Reel
 }
 
 /**
- * Give each scene the overlap it arrives with. A transition is capped at half
- * of the shorter of the two scenes it joins, so a scene's way in and its way
- * out can never add up to more than the scene itself.
+ * Give each scene the overlap it arrives with: the length it was sent with, or
+ * the longest allowed when it came with none (a cut carries 0, so switching it
+ * to a transition lands here too). A transition is capped at half of the
+ * shorter of the two scenes it joins, so a scene's way in and its way out can
+ * never add up to more than the scene itself.
  */
 function withTransitions(scenes: ReelScene[]): ReelScene[] {
   return scenes.map((scene, index) => {
     const before = scenes[index - 1];
     if (!before || scene.transition === 'NONE') return { ...scene, transition: 'NONE', transition_ms: 0 };
     const room = Math.floor(Math.min(before.duration_ms, scene.duration_ms) / 2);
-    return { ...scene, transition_ms: Math.min(REEL_LIMITS.transitionMs, room) };
+    return { ...scene, transition_ms: Math.min(scene.transition_ms || REEL_LIMITS.transitionMs, room) };
   });
 }
 

@@ -40,6 +40,12 @@ const MAX_LIST = 50;
 const BROWSER_STALE_MS = 3 * 60 * 60_000;
 /** A cloud render reports at least this often while it runs; silence past it means the runner died. */
 export const CLOUD_STALE_MS = 60 * 60_000;
+/**
+ * How long a cloud render may wait in GitHub's queue after its dispatch. Kept
+ * under the render token's lifetime, so a runner picked up at the last minute
+ * still has time to finish.
+ */
+export const CLOUD_QUEUE_MS = 2 * 60 * 60_000;
 const TICKET_FOLDER = '/reel-exports';
 
 export interface ReelExportStartInput {
@@ -123,6 +129,27 @@ async function finish(doc: IReelExport, status: 'FAILED' | 'CANCELLED', error: s
 }
 
 /**
+ * The cloud renders that are past their deadline. One still queued is judged
+ * from its dispatch (its runner has not started, so it has nothing to report);
+ * one that started, from the last word heard from it.
+ */
+export function staleCloudFilters(now: number) {
+  const queuedSince = new Date(now - CLOUD_QUEUE_MS);
+  return [
+    { engine: 'CLOUD', status: 'QUEUED', dispatched_at: { $lt: queuedSince } },
+    // A record written before `dispatched_at` existed.
+    { engine: 'CLOUD', status: 'QUEUED', dispatched_at: null, created_at: { $lt: queuedSince } },
+    { engine: 'CLOUD', status: { $in: ['RENDERING', 'UPLOADING'] }, updated_at: { $lt: new Date(now - CLOUD_STALE_MS) } },
+  ];
+}
+
+const staleReason = (doc: IReelExport): string => {
+  if (doc.engine !== 'CLOUD') return 'The export stopped before it finished: the studio tab was closed or lost its connection.';
+  if (doc.status === 'QUEUED') return 'No GitHub Actions runner picked up the render in time. Export again.';
+  return 'The cloud render stopped reporting. Open its GitHub Actions run to see why, then export again.';
+};
+
+/**
  * Records still going past their engine's deadline are closed as FAILED, with
  * the reason, before a list is read — so a closed tab or a dead runner never
  * leaves an export "rendering" forever, and no scheduler is needed for it.
@@ -132,18 +159,9 @@ async function expireStale(projectId: string): Promise<void> {
   const stale = await ReelExportModel.find({
     project_id: projectId,
     status: { $in: ACTIVE_EXPORT_STATUSES },
-    $or: [
-      { engine: 'BROWSER', updated_at: { $lt: new Date(now - BROWSER_STALE_MS) } },
-      { engine: 'CLOUD', updated_at: { $lt: new Date(now - CLOUD_STALE_MS) } },
-    ],
+    $or: [{ engine: 'BROWSER', updated_at: { $lt: new Date(now - BROWSER_STALE_MS) } }, ...staleCloudFilters(now)],
   }).limit(MAX_LIST);
-  for (const doc of stale) {
-    const reason =
-      doc.engine === 'CLOUD'
-        ? 'The cloud render stopped reporting. Open its GitHub Actions run to see why, then export again.'
-        : 'The export stopped before it finished: the studio tab was closed or lost its connection.';
-    await finish(doc, 'FAILED', reason);
-  }
+  for (const doc of stale) await finish(doc, 'FAILED', staleReason(doc));
 }
 
 /** What the uploader needs: the record, where to POST, and the one-time ticket. */

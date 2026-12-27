@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import { Stack } from '@mui/material';
 import SyncRoundedIcon from '@mui/icons-material/SyncRounded';
@@ -14,10 +15,12 @@ interface PurchaseActionsProps {
   variantId: string;
   qty: number;
   onSubscribe: () => void;
+  /** The quantity control, beside Add to Cart. */
+  children: ReactNode;
 }
 
-/** Add to Cart (the big brand-red pill), Buy now, and (when on) Subscribe & save. */
-export function PurchaseActions({ productId, variantId, qty, onSubscribe }: Readonly<PurchaseActionsProps>) {
+/** Add to Cart beside the quantity, Buy now, and (when on) Subscribe & save. */
+export function PurchaseActions({ productId, variantId, qty, onSubscribe, children }: Readonly<PurchaseActionsProps>) {
   const { t } = useStoreT();
   const navigate = useNavigate();
   const settings = useStoreSettings();
@@ -26,15 +29,13 @@ export function PurchaseActions({ productId, variantId, qty, onSubscribe }: Read
     if (await addToCart(productId, variantId, qty)) navigate(paths.checkout);
   };
   return (
-    <Stack spacing={1.5}>
-      <DuncitButton
-        variant="contained"
-        fullWidth
-        onClick={() => addToCart(productId, variantId, qty)}
-        sx={{ bgcolor: T.brand, '&:hover': { bgcolor: T.cta }, fontSize: '1.2rem', fontWeight: 800, py: 1.75 }}
-      >
-        {t('ecommStore.product.addToCart')}
-      </DuncitButton>
+    <Stack sx={{ gap: '12px' }}>
+      <Stack direction="row" sx={{ gap: '12px' }}>
+        {children}
+        <DuncitButton variant="contained" size="large" fullWidth onClick={() => addToCart(productId, variantId, qty)}>
+          {t('ecommStore.product.addToCart')}
+        </DuncitButton>
+      </Stack>
       <DuncitButton variant="outlined" fullWidth size="large" onClick={buyNow}>
         {t('ecommStore.product.buyNow')}
       </DuncitButton>

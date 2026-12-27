@@ -1,23 +1,25 @@
-import { Link as RouterLink, useNavigate } from 'react-router';
-import { AppBar, Badge, Box, Container, Link, Stack, Toolbar } from '@mui/material';
-import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
+import { Link as RouterLink } from 'react-router';
+import { AppBar, Badge, Box, Link, Stack } from '@mui/material';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
+import PersonOutlineRoundedIcon from '@mui/icons-material/PersonOutlineRounded';
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import TuneRoundedIcon from '@mui/icons-material/TuneRounded';
 
 import { useCart } from '../../app/providers/CartProvider';
+import { useStoreSession } from '../../app/providers/SessionProvider';
 import { useWishlist } from '../../app/providers/WishlistProvider';
 import { useStoreSettings } from '../../app/providers/StoreSettingsProvider';
 import { paths } from '../../lib/paths';
 import { useStoreT } from '../../i18n';
+import { CONTENT_SX } from '../../theme/layout';
 import { STORE_TOKENS as T } from '../../theme/tokens';
-import { CircleButton } from '../CircleButton';
+import { CircleButton, PLAIN_ICON_SX } from '../CircleButton';
 import { DeliverToPill } from '../DeliverToPill';
 import { usePreferencesDrawer } from '../preferences';
 import { StoreLogo } from '../StoreLogo';
 import { AccountMenu } from './AccountMenu';
 import { AnnouncementBar } from './AnnouncementBar';
-import { HeaderAction } from './HeaderAction';
+import { COUNT_BADGE_SX, HeaderAction } from './HeaderAction';
 import { MobileMenuButton } from './mobile-menu';
 import { NavRow } from './NavRow';
 import { SearchForm } from './search-form';
@@ -28,8 +30,8 @@ export function CartButton() {
   const { cart, setDrawerOpen } = useCart();
   const itemCount = cart?.item_count ?? 0;
   return (
-    <CircleButton aria-label={t('ecommStore.header.cart', { count: itemCount })} aria-haspopup="dialog" onClick={() => setDrawerOpen(true)}>
-      <Badge badgeContent={itemCount} color="primary">
+    <CircleButton aria-label={t('ecommStore.header.cart', { count: itemCount })} aria-haspopup="dialog" onClick={() => setDrawerOpen(true)} sx={PLAIN_ICON_SX}>
+      <Badge badgeContent={itemCount > 0 ? itemCount : undefined} sx={COUNT_BADGE_SX}>
         <ShoppingBagOutlinedIcon />
       </Badge>
     </CircleButton>
@@ -55,7 +57,7 @@ function HeaderActions() {
   const itemCount = cart?.item_count ?? 0;
   const prefsLabel = t('ecommStore.prefs.button');
   return (
-    <Stack direction="row" spacing={0.5} sx={{ flexShrink: 0 }}>
+    <Stack direction="row" spacing="4px" sx={{ flexShrink: 0, mr: '-12px' }}>
       <HeaderAction icon={<TuneRoundedIcon />} caption={prefsLabel} aria-label={prefsLabel} aria-haspopup="dialog" onClick={openPreferences} testId="header-preferences" />
       <AccountMenu />
       <HeaderAction
@@ -79,56 +81,64 @@ function HeaderActions() {
   );
 }
 
-/** Desktop: logo, delivery pill, the wide search, labelled actions; then the nav row. */
+/** Desktop: logo, delivery pincode, the wide search, labelled actions; then the nav row. */
 export function Header() {
   return (
     <AppBar
       position="sticky"
       color="inherit"
       elevation={0}
-      sx={{ display: { xs: 'none', md: 'block' }, bgcolor: T.surface, borderBottom: 1, borderColor: T.border, boxShadow: T.shadow }}
+      sx={{ display: { xs: 'none', md: 'block' }, bgcolor: T.page }}
     >
       <AnnouncementBar />
-      <Container maxWidth={false} sx={{ maxWidth: T.contentMax }}>
-        <Toolbar disableGutters sx={{ gap: 3, minHeight: 84 }}>
-          <HomeLink height={44} />
+      <Box sx={CONTENT_SX}>
+        <Stack direction="row" sx={{ alignItems: 'center', gap: '32px', height: 88 }}>
+          <HomeLink height={36} />
           <DeliverToPill />
           <Box sx={{ flexGrow: 1, minWidth: 0 }}>
             <SearchForm id="header-search" />
           </Box>
           <HeaderActions />
-        </Toolbar>
-      </Container>
-      <Box sx={{ borderTop: 1, borderColor: T.border }}>
-        <Container maxWidth={false} sx={{ maxWidth: T.contentMax }}>
-          <NavRow />
-        </Container>
+        </Stack>
+        <NavRow />
       </Box>
     </AppBar>
   );
 }
 
-/** Phone pages other than home: back, the logo, the menu and the cart, then search. */
-export function MobileTopBar() {
+/** Sign in, or the account page once signed in: the phone header's person icon. */
+function AccountButton() {
   const { t } = useStoreT();
-  const navigate = useNavigate();
+  const { signedIn, openSignIn } = useStoreSession();
+  if (signedIn) {
+    return (
+      <CircleButton to={paths.account} aria-label={t('ecommStore.header.account')} sx={PLAIN_ICON_SX}>
+        <PersonOutlineRoundedIcon />
+      </CircleButton>
+    );
+  }
   return (
-    <Box
-      component="header"
-      sx={{ display: { xs: 'block', md: 'none' }, position: 'sticky', top: 0, zIndex: 2, bgcolor: T.surface, borderBottom: 1, borderColor: T.border }}
-    >
+    <CircleButton aria-label={t('ecommStore.auth.signIn')} aria-haspopup="dialog" onClick={openSignIn} sx={PLAIN_ICON_SX}>
+      <PersonOutlineRoundedIcon />
+    </CircleButton>
+  );
+}
+
+/** Every phone page's top: the menu, the logo and pincode, account and cart, then search. */
+export function MobileTopBar() {
+  return (
+    <Box component="header" sx={{ display: { xs: 'block', md: 'none' }, position: 'sticky', top: 0, zIndex: 2, bgcolor: T.page }}>
       <AnnouncementBar />
-      <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', gap: 1, px: 2, pt: 1 }}>
-        <CircleButton aria-label={t('ecommStore.header.back')} onClick={() => navigate(-1)}>
-          <ArrowBackRoundedIcon />
-        </CircleButton>
-        <HomeLink height={36} />
-        <Stack direction="row" spacing={1}>
-          <MobileMenuButton />
-          <CartButton />
-        </Stack>
+      <Stack direction="row" sx={{ alignItems: 'center', gap: '8px', px: '20px', pt: '12px' }}>
+        <MobileMenuButton />
+        <HomeLink height={24} />
+        <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+          <DeliverToPill />
+        </Box>
+        <AccountButton />
+        <CartButton />
       </Stack>
-      <Box sx={{ px: 2, py: 1 }}>
+      <Box sx={{ px: '20px', pt: '12px', pb: '14px' }}>
         <SearchForm id="mobile-top-search" />
       </Box>
     </Box>

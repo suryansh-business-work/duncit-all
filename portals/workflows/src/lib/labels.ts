@@ -32,7 +32,7 @@ export const STEP_STATUS_KEYS: Keys = {
 };
 export const STEP_STATUS_COLORS: StatusColorMap = { RUNNING: 'info', WAITING: 'warning', SUCCEEDED: 'success', FAILED: 'error', SKIPPED: 'default', INTERRUPTED: 'error' };
 
-export const TRIGGER_KEYS: Keys = { MANUAL: 'workflows.trigger.manual', SCHEDULE: 'workflows.trigger.schedule', MCP: 'workflows.trigger.mcp', SUBFLOW: 'workflows.trigger.subflow', RERUN: 'workflows.trigger.rerun' };
+export const TRIGGER_KEYS: Keys = { MANUAL: 'workflows.trigger.manual', SCHEDULE: 'workflows.trigger.schedule', MCP: 'workflows.trigger.mcp', SUBFLOW: 'workflows.trigger.subflow', RERUN: 'workflows.trigger.rerun', EVENT: 'workflows.trigger.event' };
 export const SOURCE_KEYS: Keys = { PORTAL: 'workflows.source.portal', MCP: 'workflows.source.mcp', AI: 'workflows.source.ai', TEMPLATE: 'workflows.source.template', COPY: 'workflows.source.copy' };
 export const MODE_KEYS: Keys = { LIVE: 'workflows.common.live', TEST: 'workflows.common.test' };
 export const WAIT_KEYS: Keys = { APPROVAL: 'workflows.waitKind.approval', DELAY: 'workflows.waitKind.delay', SUBFLOW: 'workflows.waitKind.subflow', SETTINGS: 'workflows.waitKind.settings' };
@@ -71,6 +71,7 @@ export const INPUT_TYPE_KEYS: Keys = {
 export const GROUP_KEYS: Keys = {
   START: 'workflows.group.start',
   DUNCIT: 'workflows.group.duncit',
+  SOCIAL: 'workflows.group.social',
   AI: 'workflows.group.ai',
   LOGIC: 'workflows.group.logic',
   DATA: 'workflows.group.data',
@@ -152,4 +153,32 @@ export const FIELD_KEYS: Keys = {
   retry_wait_seconds: 'workflows.field.retry_wait_seconds',
   timeout_seconds: 'workflows.field.timeout_seconds',
   on_empty: 'workflows.field.on_empty',
+  starts_on: 'workflows.field.starts_on',
+  accounts: 'workflows.field.accounts',
+  chats: 'workflows.field.chats',
+  keywords: 'workflows.field.keywords',
+  max_per_hour: 'workflows.field.max_per_hour',
+  account_id: 'workflows.field.account_id',
+  content: 'workflows.field.content',
+  choices: 'workflows.field.choices',
+  many_answers: 'workflows.field.many_answers',
+  reply_to: 'workflows.field.reply_to',
+  account_ids: 'workflows.field.account_ids',
+  post_type: 'workflows.field.post_type',
+  media_type: 'workflows.field.media_type',
+  publish: 'workflows.field.publish',
+  scheduled_at: 'workflows.field.scheduled_at',
+  first_comment: 'workflows.field.first_comment',
+  reply_on: 'workflows.field.reply_on',
+  target_id: 'workflows.field.target_id',
+  media_id: 'workflows.field.media_id',
+  link_url: 'workflows.field.link_url',
+  budget: 'workflows.field.budget',
+  budget_limit: 'workflows.field.budget_limit',
+  days: 'workflows.field.days',
+  cities: 'workflows.field.cities',
+  age_min: 'workflows.field.age_min',
+  age_max: 'workflows.field.age_max',
+  action: 'workflows.field.action',
+  boost_id: 'workflows.field.boost_id',
 };

@@ -67,6 +67,8 @@ export const workflowTypeDefs = /* GraphQL */ `
     MCP
     SUBFLOW
     RERUN
+    "A message or a comment that came in."
+    EVENT
   }
 
   enum WorkflowRevertStatus {
@@ -143,6 +145,8 @@ export const workflowTypeDefs = /* GraphQL */ `
     y: Float!
     "Every exit it can leave by."
     exits: [String!]!
+    "The Duncit tool it runs with these settings; empty when it runs none."
+    tool: String!
   }
 
   type WorkflowEdge {

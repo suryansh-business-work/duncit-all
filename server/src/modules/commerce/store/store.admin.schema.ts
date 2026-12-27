@@ -50,6 +50,8 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     home_greeting: String!
     nav_links: [StoreNavLink!]!
     footer_links: [StoreNavLink!]!
+    "The clubs (by slug) whose upcoming pods the store lists as pet pods."
+    pet_pod_clubs: [String!]!
     serviceable_pincodes_enabled: Boolean! @deprecated(reason: "Read storeServiceablePincodesTable.")
     serviceable_pincodes: [String!]! @deprecated(reason: "Read storeServiceablePincodesTable.")
     occasions: [StoreOccasion!]!
@@ -205,6 +207,7 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     home_greeting: String
     nav_links: [StoreNavLinkInput!]
     footer_links: [StoreNavLinkInput!]
+    pet_pod_clubs: [String!]
     "Ignored: serviceable pincodes are saved with storeSaveServiceablePincode."
     serviceable_pincodes_enabled: Boolean
     "Ignored: serviceable pincodes are saved with storeSaveServiceablePincode."
@@ -360,6 +363,12 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     NEWEST
     DISCOUNT
     FEATURED
+  }
+
+  "A Duncit club the operator can pick for the store's pet pods."
+  type StorePodClub {
+    slug: String!
+    name: String!
   }
 
   type StoreAdminSection {
@@ -917,6 +926,8 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     storeAdminPages: [StoreAdminPage!]!
     "Every live storefront page the store's data makes (pets, aisles, collections, brands, pages), for link pickers."
     storeAdminLinkTargets: [StoreLinkTarget!]!
+    "The Duncit clubs whose pods the store can list as pet pods, by name."
+    storeAdminPodClubs: [StorePodClub!]!
     "The Razorpay accounts the store can take online payments with."
     storeAdminRazorpayAccounts: [StoreRazorpayAccount!]!
     "Every payment the pet store took, for its Logs › Payment logs page."

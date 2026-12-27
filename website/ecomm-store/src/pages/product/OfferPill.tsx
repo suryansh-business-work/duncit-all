@@ -11,7 +11,7 @@ export function OfferPill({ text }: Readonly<{ text: string }>) {
     <Stack
       direction="row"
       spacing={1}
-      sx={{ alignSelf: 'center', alignItems: 'center', bgcolor: T.brandTint, color: T.ink, borderRadius: T.radius.pill, px: 2, py: 0.75, minHeight: 40 }}
+      sx={{ alignSelf: 'flex-start', alignItems: 'center', bgcolor: T.brandTint, color: T.ink, borderRadius: T.radius.pill, px: 2, py: 0.75, minHeight: 40 }}
       data-testid="product-offer"
     >
       <LocalOfferRoundedIcon fontSize="small" aria-hidden />

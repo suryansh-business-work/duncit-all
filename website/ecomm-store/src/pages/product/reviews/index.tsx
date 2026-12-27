@@ -1,5 +1,5 @@
 import { useQuery } from '@apollo/client/react';
-import { LinearProgress, Paper, Rating, Stack, Typography } from '@mui/material';
+import { Box, LinearProgress, Paper, Rating, Stack, Typography } from '@mui/material';
 import StarRoundedIcon from '@mui/icons-material/StarRounded';
 import { useDateFormat } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
@@ -7,6 +7,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { useStoreSession } from '../../../app/providers/SessionProvider';
 import { PRODUCT_REVIEWS, type ProductReview, type StoreProduct } from '../../../graphql/product';
 import { useStoreT } from '../../../i18n';
+import { SPLIT_SX } from '../../../theme/layout';
 import { STORE_TOKENS as T } from '../../../theme/tokens';
 import { ReviewForm } from '../review-form';
 
@@ -40,7 +41,7 @@ function StarBars({ product }: Readonly<{ product: StoreProduct }>) {
               variant="determinate"
               value={pct}
               aria-label={t('ecommStore.reviews.starShare', { vars: { star, count } })}
-              sx={{ flexGrow: 1, height: 8, borderRadius: 4, bgcolor: T.border, '& .MuiLinearProgress-bar': { bgcolor: T.brand } }}
+              sx={{ flexGrow: 1, height: 8, borderRadius: 4, bgcolor: T.border, '& .MuiLinearProgress-bar': { bgcolor: T.ink } }}
             />
             <Typography variant="caption" sx={{ width: 32, textAlign: 'right' }}>
               {count}
@@ -86,25 +87,28 @@ export function ProductReviews({ product }: Readonly<{ product: StoreProduct }>)
   const { data } = useQuery(PRODUCT_REVIEWS, { variables: { product_id: product.id } });
   const reviews = data?.storeProductReviews ?? [];
   return (
-    <Stack component="section" aria-labelledby="reviews-heading" spacing={2}>
-      <Typography id="reviews-heading" variant="h2">
+    <Box component="section" aria-labelledby="reviews-heading" sx={SPLIT_SX}>
+      <Typography id="reviews-heading" variant="h2" sx={{ fontSize: { xs: '1.875rem', md: '2.25rem' } }}>
         {t('ecommStore.reviews.title')}
       </Typography>
-      <Stack direction={{ xs: 'column', md: 'row' }} spacing={3} sx={{ alignItems: 'flex-start' }}>
-        {product.rating_count > 0 ? <StarBars product={product} /> : <Typography color="text.secondary">{t('ecommStore.reviews.none')}</Typography>}
-        <Stack spacing={1.5} component="ul" sx={{ p: 0, m: 0, flexGrow: 1, width: '100%' }}>
-          {reviews.map((review) => (
-            <ReviewItem key={review.id} review={review} />
-          ))}
+      <Stack sx={{ gap: '20px', borderTop: 1, borderColor: T.border, pt: '20px' }}>
+        <Stack direction={{ xs: 'column', md: 'row' }} sx={{ gap: '20px', alignItems: { xs: 'flex-start', md: 'center' }, justifyContent: 'space-between' }}>
+          {product.rating_count > 0 ? <StarBars product={product} /> : <Typography>{t('ecommStore.reviews.none')}</Typography>}
+          {signedIn ? null : (
+            <DuncitButton variant="outlined" size="large" onClick={openSignIn} sx={{ flexShrink: 0 }}>
+              {t('ecommStore.reviews.signInToWrite')}
+            </DuncitButton>
+          )}
         </Stack>
+        {reviews.length > 0 ? (
+          <Stack spacing={1.5} component="ul" sx={{ p: 0, m: 0 }}>
+            {reviews.map((review) => (
+              <ReviewItem key={review.id} review={review} />
+            ))}
+          </Stack>
+        ) : null}
+        {signedIn ? <ReviewForm productId={product.id} /> : null}
       </Stack>
-      {signedIn ? (
-        <ReviewForm productId={product.id} />
-      ) : (
-        <DuncitButton variant="outlined" onClick={openSignIn} sx={{ alignSelf: 'flex-start' }}>
-          {t('ecommStore.reviews.signInToWrite')}
-        </DuncitButton>
-      )}
-    </Stack>
+    </Box>
   );
 }

@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { actionArgs, actionTool } from '../../graph/actions';
 import { asText, renderString, renderValue } from '../../graph/values';
 import { hybridSearch } from '@modules/ai/intel/index/intel.search';
 import { intelLevel } from '@modules/ai/intel/access/intel.access';
@@ -16,19 +18,28 @@ import { callTool } from '../toolCall';
 
 /** The steps that do something in Duncit, or reach outside it. */
 
-export async function tool({ ctx, node, key, config, vars }: StepContext): Promise<StepOutcome> {
-  const result = await callTool(ctx, {
-    nodeId: node.id,
-    key,
-    name: asText(config.tool),
-    args: renderValue(config.args ?? {}, vars) as Record<string, unknown>,
-    reason: node.title || node.notes,
-  });
+async function runTool({ ctx, node, key }: StepContext, name: string, args: Record<string, unknown>): Promise<StepOutcome> {
+  const result = await callTool(ctx, { nodeId: node.id, key, name, args, reason: node.title || node.notes });
   return {
     exit: 'next',
     output: result.output,
     record: { input: { tool: result.tool.name, args: result.args }, tool: result.tool.name, risk: result.tool.risk, reason: node.title, changed: result.changed, simulated: result.simulated, approval_id: result.approvalId },
   };
+}
+
+export function tool(step: StepContext): Promise<StepOutcome> {
+  return runTool(step, asText(step.config.tool), renderValue(step.config.args ?? {}, step.vars) as Record<string, unknown>);
+}
+
+/** This step of this run, as a key the post and boost tools take: 8 to 64 letters, digits, dots and dashes. */
+const onceKey = (runId: string, key: string): string => `wf-${runId}-${createHash('sha256').update(key).digest('hex').slice(0, 16)}`;
+
+/** A social step: its form filled in and handed to the Duncit tool behind it. */
+export function action(step: StepContext): Promise<StepOutcome> {
+  const { ctx, node, key, config, vars } = step;
+  const settings = renderValue(config, vars) as Record<string, unknown>;
+  // Which tool is the drawing's own word, never something a reference filled in: it is what a person trusted.
+  return runTool(step, actionTool(node.kind, config), actionArgs(node.kind, settings, onceKey(ctx.runId, key), String(ctx.workflow._id)));
 }
 
 export async function intelSearch({ ctx, config, vars }: StepContext): Promise<StepOutcome> {

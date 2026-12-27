@@ -1,65 +1,65 @@
-import { Box, Stack, Typography } from '@mui/material';
-import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
+import { Box, Typography } from '@mui/material';
 
 import { SectionHeading } from '../../../components/SectionHeading';
 import { SmartLink } from '../../../components/SmartLink';
 import { StoreImage } from '../../../components/StoreImage';
-import type { StoreSectionItem } from '../../../graphql/catalog';
+import type { StoreProductCard } from '../../../graphql/catalog';
+import { useMoney } from '../../../lib/money';
 import { paths } from '../../../lib/paths';
 import { useStoreT } from '../../../i18n';
 import { STORE_TOKENS as T } from '../../../theme/tokens';
 import type { SectionProps } from './types';
 
-/** The dark wash under a banner's words: the nav-bar ink at 70%, which keeps white text well above 4.5:1. */
-const SCRIM = `linear-gradient(to top, color-mix(in srgb, ${T.navBar} 70%, transparent) 70%, transparent)`;
+type Banner = SectionProps['section']['items'][number];
+
+/** A banner opening a product's page takes the photo, name and price it was not given from that product. */
+function filledFrom(item: Banner, product: StoreProductCard | undefined, money: (amount: number) => string): Banner {
+  if (!product) return item;
+  return { ...item, image_url: item.image_url || product.image_url, title: item.title || product.title, subtitle: item.subtitle || money(product.price) };
+}
 
 const columns = (count: number) => `repeat(${Math.min(count, 3)}, minmax(0, 1fr))`;
 
-/** The words over a banner's bottom edge, when the operator wrote any. */
-function BannerWords({ item }: Readonly<{ item: StoreSectionItem }>) {
-  if (!item.eyebrow && !item.title && !item.cta_label) return null;
-  return (
-    <Stack spacing={0.5} sx={{ position: 'absolute', insetInline: 0, bottom: 0, pt: 6, px: { xs: 2, md: 3 }, pb: { xs: 2, md: 2.5 }, background: SCRIM, color: T.onBrand }}>
-      {item.eyebrow ? (
-        <Typography variant="overline" component="p" sx={{ color: 'inherit', lineHeight: 1.4 }}>
-          {item.eyebrow}
-        </Typography>
-      ) : null}
-      {item.title ? (
-        <Typography variant="h3" component="p" sx={{ color: 'inherit', fontWeight: 800 }}>
-          {item.title}
-        </Typography>
-      ) : null}
-      {item.cta_label ? (
-        <Typography sx={{ color: 'inherit', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>
-          {item.cta_label}
-          <ArrowForwardRoundedIcon fontSize="small" aria-hidden />
-        </Typography>
-      ) : null}
-    </Stack>
-  );
-}
-
-/** PROMO_BANNERS, "Offers & banners": rounded pictures that link somewhere, words on a scrim. */
+/**
+ * PROMO_BANNERS, "Photos & offers": up to three tall photos a row, each opening
+ * its link, with its words under the photo. On a phone the first runs the full
+ * width and the rest pair up. A banner that opens a product may leave its
+ * photo, name and price to that product.
+ */
 export function PromoBannersSection({ section }: Readonly<SectionProps>) {
   const { t } = useStoreT();
+  const money = useMoney();
   if (section.items.length === 0) return null;
+  const productAt = new Map(section.products.map((product) => [paths.product(product.slug), product]));
+  const banners = section.items.map((item) => filledFrom(item, productAt.get(item.link), money));
   return (
     <Box component="section" aria-label={section.title || undefined}>
       {section.title ? <SectionHeading title={section.title} subtitle={section.subtitle} /> : null}
       <Box
         component="ul"
-        sx={{ listStyle: 'none', p: 0, m: 0, display: 'grid', gap: 2, gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: columns(Math.min(section.items.length, 2)), md: columns(section.items.length) } }}
+        sx={{
+          listStyle: 'none',
+          p: 0,
+          m: 0,
+          display: 'grid',
+          columnGap: { xs: '14px', md: '24px' },
+          rowGap: '24px',
+          gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', md: columns(banners.length) },
+          '& > li:first-of-type': { gridColumn: { xs: '1 / -1', md: 'auto' }, '& img': { height: { xs: 400, md: 490 } } },
+        }}
       >
-        {section.items.map((item) => (
-          <Box component="li" key={item.id}>
-            <SmartLink to={item.link || paths.shop} underline="none" aria-label={item.title || item.cta_label || item.eyebrow || t('ecommStore.home.viewOffer')} sx={{ display: 'block' }}>
-              <Box sx={{ position: 'relative', borderRadius: `${T.radius.card}px`, overflow: 'hidden', boxShadow: T.shadow }}>
-                <StoreImage src={item.image_url} alt={item.title} width={640} height={320} />
-                <BannerWords item={item} />
+        {banners.map((item) => (
+          <li key={item.id}>
+            <SmartLink to={item.link || paths.shop} underline="none" aria-label={item.title || item.cta_label || item.eyebrow ? undefined : t('ecommStore.home.viewOffer')} sx={{ display: 'block' }}>
+              <Box sx={{ borderRadius: { xs: `${T.radius.panel}px`, md: `${T.radius.card}px` }, overflow: 'hidden', bgcolor: T.brandTint }}>
+                <StoreImage src={item.image_url} alt="" width={466} height={490} sx={{ height: { xs: 206, md: 490 }, aspectRatio: 'auto' }} />
               </Box>
+              {item.eyebrow ? <Typography sx={{ color: T.subtle, mt: '16px', mb: '-12px' }}>{item.eyebrow}</Typography> : null}
+              {item.title ? <Typography sx={{ mt: '16px', fontWeight: 500, fontSize: { xs: '1rem', md: '1.125rem' } }}>{item.title}</Typography> : null}
+              {item.subtitle ? <Typography sx={{ color: T.subtle, fontSize: { xs: '0.9375rem', md: '1rem' } }}>{item.subtitle}</Typography> : null}
+              {item.cta_label ? <Typography sx={{ mt: '8px', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '4px' }}>{item.cta_label}</Typography> : null}
             </SmartLink>
-          </Box>
+          </li>
         ))}
       </Box>
     </Box>

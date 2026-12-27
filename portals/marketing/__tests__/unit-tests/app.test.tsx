@@ -101,6 +101,9 @@ vi.mock('../../src/pages/ads-approvals-page/AdsApprovalsPage', () => ({
 vi.mock('../../src/pages/live-ads-page/LiveAdsPage', () => ({
   default: () => <div>live-ads-page</div>,
 }));
+vi.mock('../../src/pages/boosts-page/BoostsPage', () => ({
+  default: () => <div>boosts-page</div>,
+}));
 vi.mock('../../src/pages/ads-settings-page/AdsSettingsPage', () => ({
   default: () => <div>ads-settings-page</div>,
 }));
@@ -201,6 +204,7 @@ describe('App routing', () => {
     ['/occasions/app/themes/diwali', 'app-theme-editor:diwali:/occasions/app/themes/diwali'],
     ['/ads-approvals', 'ads-approvals-page'],
     ['/live-ads', 'live-ads-page'],
+    ['/boosts', 'boosts-page'],
     ['/ads-settings', 'ads-settings-page'],
     ['/dms', 'dm-overview-page'],
     ['/dms/comments', 'inbox-page'],

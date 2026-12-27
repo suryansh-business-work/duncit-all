@@ -4,7 +4,7 @@ import ChevronLeftRoundedIcon from '@mui/icons-material/ChevronLeftRounded';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 
 import { useStoreT } from '../../i18n';
-import { GUTTER } from '../../theme/layout';
+import { GUTTER, PAGE_WIDTH } from '../../theme/layout';
 import { CircleButton } from '../CircleButton';
 import { SectionHeading } from '../SectionHeading';
 import { useRail } from './useRail';
@@ -15,7 +15,8 @@ const TRACK_SX = {
   m: 0,
   p: 0,
   pr: GUTTER,
-  mr: { xs: '-20px', md: '-80px' },
+  // Past the content column too: on a window wider than it, a fixed gutter would cut the row in mid-air.
+  mr: `calc(50% - ${PAGE_WIDTH} / 2)`,
   overflowX: 'auto',
   scrollSnapType: 'x proximity',
   scrollbarWidth: 'none',

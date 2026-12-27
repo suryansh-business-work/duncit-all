@@ -79,6 +79,8 @@ export type { EventRequestOfferView, VenueEventRequest } from './event-requests/
 export { default as SlotRequestHistory } from './bookings/SlotRequestHistory';
 export { default as UpcomingBookings } from './bookings/UpcomingBookings';
 // How far a venue is set up: the owner's checklist (Partners console, mWeb) and the read-only list (Venues console).
+export { default as BookingOffersCard } from './offers/booking-offers/BookingOffersCard';
+export { UPDATE_VENUE_OFFER_SETTINGS, type BookingOffersVenue } from './offers/booking-offers/queries';
 export { default as VenueSetupCard } from './setup/VenueSetupCard';
 export { default as VenueSetupProgress } from './setup/VenueSetupProgress';
 export type { SlotRequestHistoryRow, UpcomingBooking } from './bookings/queries';

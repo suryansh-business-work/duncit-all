@@ -135,6 +135,7 @@ exports:
   - 'useVenueChatLineActions'
   - 'useMarkReadWhileVisible'
   - 'OfferImages'
+  - 'BookingOffersCard'
   - 'MinBusinessFields'
   - 'MinSpendField'
   - 'FreeBookingField'
@@ -741,7 +742,9 @@ reacts, edits, deletes and marks read, and `VenueChatLineDialogs` asks for the e
 `useMarkReadWhileVisible` marks the thread read when a line from the other side arrives while the
 page is in view.
 
-The venue's Booking offers settings draw `MinBusinessFields` (the business it hopes each booking
+`BookingOffersCard` is the whole Booking offers & minimum spend card of ONE venue (saved with
+`updateVenueSettings`), mounted by the Partners console and by the Venues console's Pricing tab. The
+settings draw `MinBusinessFields` (the business it hopes each booking
 brings — at least one amount, one per basis), `MinSpendField` (the minimum spend per booking) and
 `FreeBookingField` — the switch that opens the venue to free bookings for initiatives
 (`free_booking`): only then does Create Pod offer hosts the Free option, a ₹0 booking with no

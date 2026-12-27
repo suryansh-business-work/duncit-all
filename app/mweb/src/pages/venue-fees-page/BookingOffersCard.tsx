@@ -21,22 +21,10 @@ export default function BookingOffersCard({ venue, onSaved }: Readonly<Props>) {
   const [apiError, setApiError] = useState<string | null>(null);
 
   // Keyed off the stored VALUES, not the object a refetch hands back fresh.
-  const minGuests = venue.settings?.offers?.min_guests ?? 0;
-  const responseHours = venue.settings?.offers?.response_hours ?? 0;
-  const business = JSON.stringify(venue.settings?.offers?.min_business ?? []);
-  const minSpend = venue.settings?.offers?.min_spend ?? 0;
-  const freeBooking = venue.settings?.offers?.free_booking === true;
-  const initialValues = useMemo(
-    () =>
-      toBookingOffersValues({
-        min_guests: minGuests,
-        response_hours: responseHours,
-        min_business: JSON.parse(business),
-        min_spend: minSpend,
-        free_booking: freeBooking,
-      }),
-    [minGuests, responseHours, business, minSpend, freeBooking]
-  );
+  // Every stored setting goes in: one left out would be saved back as off.
+  // Compared as text, so a re-read of the same settings keeps what is typed.
+  const stored = JSON.stringify(toBookingOffersValues(venue.settings?.offers));
+  const initialValues = useMemo<BookingOffersValues>(() => JSON.parse(stored), [stored]);
 
   const submit = async (values: BookingOffersValues) => {
     setApiError(null);

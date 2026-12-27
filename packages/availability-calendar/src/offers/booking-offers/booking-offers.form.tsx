@@ -4,12 +4,15 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import Alert from '@mui/material/Alert';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { AutoAcceptField, FreeBookingField, MinBusinessFields, MinSpendField } from '@duncit/availability-calendar';
+import { useTranslation } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 import { RhfTextField } from '@duncit/forms';
-import { useTranslation } from '@duncit/shell';
-import { BOOKING_OFFER_LIMITS, makeBookingOffersSchema } from './booking-offers.schema';
-import type { BookingOffersFormProps, BookingOffersValues } from './booking-offers.types';
+import { BOOKING_OFFER_LIMITS, makeBookingOffersSchema, type BookingOffersValues } from '@duncit/forms/schemas';
+import AutoAcceptField from '../settings/AutoAcceptField';
+import FreeBookingField from '../settings/FreeBookingField';
+import MinBusinessFields from '../settings/MinBusinessFields';
+import MinSpendField from '../settings/MinSpendField';
+import type { BookingOffersFormProps } from './booking-offers.types';
 
 /**
  * The venue's Booking offers: the fewest guests a host's offer may be for, the

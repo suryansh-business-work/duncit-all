@@ -5,10 +5,9 @@ import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { parseApiError } from '@duncit/utils';
-import { useTranslation } from '@duncit/shell';
+import { useTranslation } from '@duncit/app-settings';
+import { toBookingOffersInput, toBookingOffersValues, type BookingOffersValues } from '@duncit/forms/schemas';
 import BookingOffersForm from './booking-offers.form';
-import { toBookingOffersInput, toBookingOffersValues } from './booking-offers.schema';
-import type { BookingOffersValues } from './booking-offers.types';
 import { UPDATE_VENUE_OFFER_SETTINGS, type BookingOffersVenue } from './queries';
 
 interface Props {
@@ -17,7 +16,10 @@ interface Props {
   onSaved: (message: string) => Promise<unknown>;
 }
 
-/** Fees & Minimum Spend > Booking offers & minimum spend, for the venue picked on the page. */
+/**
+ * Booking offers & minimum spend of one venue: the Partners console's Fees &
+ * Minimum Spend, and the Venues console, where staff set them for the owner.
+ */
 export default function BookingOffersCard({ venue, onSaved }: Readonly<Props>) {
   const { t } = useTranslation();
   const [save, saveState] = useMutation(UPDATE_VENUE_OFFER_SETTINGS);
@@ -26,22 +28,10 @@ export default function BookingOffersCard({ venue, onSaved }: Readonly<Props>) {
   // Keyed off the stored VALUES rather than the object: a background refresh
   // hands back a fresh object every time, and resetting on that would wipe
   // what the owner typed.
-  const minGuests = venue.settings.offers.min_guests;
-  const responseHours = venue.settings.offers.response_hours;
-  const business = JSON.stringify(venue.settings.offers.min_business ?? []);
-  const minSpend = venue.settings.offers.min_spend ?? 0;
-  const freeBooking = venue.settings.offers.free_booking === true;
-  const initialValues = useMemo(
-    () =>
-      toBookingOffersValues({
-        min_guests: minGuests,
-        response_hours: responseHours,
-        min_business: JSON.parse(business),
-        min_spend: minSpend,
-        free_booking: freeBooking,
-      }),
-    [minGuests, responseHours, business, minSpend, freeBooking],
-  );
+  // Every stored setting goes in: one left out would be saved back as off.
+  // Compared as text, so a re-read of the same settings keeps what is typed.
+  const stored = JSON.stringify(toBookingOffersValues(venue.settings.offers));
+  const initialValues = useMemo<BookingOffersValues>(() => JSON.parse(stored), [stored]);
 
   const submit = async (values: BookingOffersValues) => {
     setApiError(null);

@@ -1,14 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import BookingOffersForm from './booking-offers.form';
 import {
   BOOKING_OFFER_LIMITS,
   makeBookingOffersSchema,
   toBookingOffersInput,
   toBookingOffersValues,
-} from './booking-offers.schema';
-import type { BookingOffersValues } from './booking-offers.types';
-import { renderWithProviders } from '../../../__tests__/render';
+  type BookingOffersValues,
+} from '@duncit/forms/schemas';
 
 /** Reads the key and its vars back, so a message names the rule it came from. */
 const t = (key: string, options?: { vars?: Record<string, string | number> }) =>
@@ -155,7 +154,7 @@ describe('BookingOffersForm', () => {
       onSubmit: vi.fn(async () => undefined),
       ...over,
     };
-    renderWithProviders(<BookingOffersForm {...props} />);
+    render(<BookingOffersForm {...props} />);
     return props;
   };
 

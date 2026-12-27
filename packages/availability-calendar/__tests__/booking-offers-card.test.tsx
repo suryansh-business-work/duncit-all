@@ -1,26 +1,25 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
-import BookingOffersCard from './BookingOffersCard';
-import type { BookingOffersVenue } from './queries';
-import { renderWithProviders } from '../../../__tests__/render';
-import { scriptedLink, type ScriptedAnswer, type SentOperation } from '../../../__tests__/groupC-link';
+import BookingOffersCard from '../src/offers/booking-offers/BookingOffersCard';
+import type { BookingOffersVenue } from '../src/offers/booking-offers/queries';
+import { renderScripted, type ScriptedAnswer, type SentOperation } from './scripted';
 
 afterEach(cleanup);
 
 type Business = BookingOffersVenue['settings']['offers']['min_business'];
 
-const venue = (min_business: Business = [{ model: 'PER_GUEST', amount: 200 }], min_spend = 0, free_booking = false): BookingOffersVenue => ({
+const venue = (min_business: Business = [{ model: 'PER_GUEST', amount: 200 }], min_spend = 0, free_booking = false, auto_accept = false): BookingOffersVenue => ({
   id: 'v1',
   offer_min_guests: 8,
   offer_response_hours: 24,
-  settings: { offers: { min_guests: 0, response_hours: 0, min_business, min_spend, free_booking, auto_accept: false } },
+  settings: { offers: { min_guests: 0, response_hours: 0, min_business, min_spend, free_booking, auto_accept } },
 });
 
 const SAVED = { updateVenueSettings: { __typename: 'Venue', id: 'v1', offer_min_guests: 8, offer_response_hours: 24 } };
 
 const mount = (stored: BookingOffersVenue, answers: Record<string, ScriptedAnswer> = {}, sent: SentOperation[] = []) => {
   const onSaved = vi.fn<(message: string) => Promise<void>>(async () => undefined);
-  const view = renderWithProviders(<BookingOffersCard venue={stored} onSaved={onSaved} />, { link: scriptedLink(answers, sent) });
+  const view = renderScripted(<BookingOffersCard venue={stored} onSaved={onSaved} />, answers, sent);
   return { ...view, onSaved };
 };
 
@@ -144,6 +143,19 @@ describe('BookingOffersCard — the business the venue hopes for', () => {
     await waitFor(() => expect(onSaved).toHaveBeenCalledWith('Booking offers saved.'));
     expect(sent.find((op) => op.name === 'UpdateVenueOfferSettings')?.variables).toMatchObject({
       input: { offers: { auto_accept: true } },
+    });
+  });
+
+  it('keeps auto-accept on when something else is saved', async () => {
+    const sent: SentOperation[] = [];
+    const { onSaved } = mount(venue(undefined, 0, false, true), { UpdateVenueOfferSettings: SAVED }, sent);
+    expect(screen.getByRole('switch', { name: 'Auto-accept offers that meet your minimums' })).toBeChecked();
+    fireEvent.change(amountBox(0), { target: { value: '350' } });
+    await save();
+
+    await waitFor(() => expect(onSaved).toHaveBeenCalledWith('Booking offers saved.'));
+    expect(sent.find((op) => op.name === 'UpdateVenueOfferSettings')?.variables).toMatchObject({
+      input: { offers: { min_business: [{ model: 'PER_GUEST', amount: 350 }], auto_accept: true } },
     });
   });
 

@@ -1,10 +1,10 @@
 import { useQuery } from '@apollo/client/react';
 import { Alert, CircularProgress, Stack } from '@mui/material';
+import { BookingOffersCard, type BookingOffersVenue } from '@duncit/availability-calendar';
 import { notifySuccess } from '@duncit/dialogs';
 import { useTranslation } from '@duncit/shell';
 import { parseApiError } from '@duncit/utils';
-import BookingOffersCard from './BookingOffersCard';
-import { MY_VENUES_OFFERS, type BookingOffersVenue } from './queries';
+import { MY_VENUES_OFFERS } from './queries';
 
 /**
  * Fees & Minimum Spend > Booking offers & minimum spend, for the venue picked

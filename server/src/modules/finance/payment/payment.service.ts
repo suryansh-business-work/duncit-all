@@ -22,6 +22,7 @@ import { recordPaymentEvent } from '@modules/finance/failedPayment/paymentEvent.
 import {
   createRazorpayOrder,
   getRazorpayKeys,
+  isRazorpayConfigured,
   verifyRazorpaySignature,
 } from './razorpay.gateway';
 import { couponService } from '@modules/finance/coupon/coupon.service';
@@ -50,6 +51,20 @@ import {
 } from '@modules/platform/settings/featureFlag.gate';
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
+
+/**
+ * The dummy gateway marks a payment paid without taking any money, so it may
+ * only run where no real one can: Finance's test switch is on AND no Razorpay
+ * key is set. The switch alone is not enough, because it is one mistaken click
+ * and any signed-in client can call these mutations directly.
+ */
+async function assertDummyGatewayAllowed(dummyMode: boolean) {
+  const refuse = (message: string): never => {
+    throw new GraphQLError(message, { extensions: { code: 'BAD_REQUEST' } });
+  };
+  if (!dummyMode) refuse('Live payment gateway is not configured. Enable dummy mode to test.');
+  if (await isRazorpayConfigured()) refuse('Online payment is live. Pay through Razorpay.');
+}
 
 const emptyBilling = () => ({
   name: '',
@@ -1383,11 +1398,7 @@ export const paymentService = {
 
   async dummyCheckout(input: any, userId: string) {
     const fs = await getFinanceSettings();
-    if (!fs.dummy_mode) {
-      throw new GraphQLError('Live payment gateway is not configured. Enable dummy mode to test.', {
-        extensions: { code: 'BAD_REQUEST' },
-      });
-    }
+    await assertDummyGatewayAllowed(fs.dummy_mode);
     const user = await UserModel.findById(userId);
     if (!user) throw new GraphQLError('User not found', { extensions: { code: 'NOT_FOUND' } });
 
@@ -1570,11 +1581,7 @@ export const paymentService = {
   /** Standalone product-cart checkout via the dummy gateway (no pod ticket). */
   async dummyProductCheckout(input: any, userId: string) {
     const fs = await getFinanceSettings();
-    if (!fs.dummy_mode) {
-      throw new GraphQLError('Live payment gateway is not configured. Enable dummy mode to test.', {
-        extensions: { code: 'BAD_REQUEST' },
-      });
-    }
+    await assertDummyGatewayAllowed(fs.dummy_mode);
     const user = await UserModel.findById(userId);
     if (!user) throw new GraphQLError('User not found', { extensions: { code: 'NOT_FOUND' } });
 
@@ -1738,11 +1745,7 @@ export const paymentService = {
    * by the finalizer's issue leg, from the facts frozen in the metadata. */
   async dummyGiftCardCheckout(input: any, userId: string) {
     const fs = await getFinanceSettings();
-    if (!fs.dummy_mode) {
-      throw new GraphQLError('Live payment gateway is not configured. Enable dummy mode to test.', {
-        extensions: { code: 'BAD_REQUEST' },
-      });
-    }
+    await assertDummyGatewayAllowed(fs.dummy_mode);
     const user = await UserModel.findById(userId);
     if (!user) throw new GraphQLError('User not found', { extensions: { code: 'NOT_FOUND' } });
 

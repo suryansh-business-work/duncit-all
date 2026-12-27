@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import type { PartnerMcpConnectorView } from '@duncit/utils';
+import { LocaleProvider } from '@duncit/app-settings';
 import { SmokeRoute } from '../../../__tests__/smoke-providers';
 import { opLink, type OpHandler } from '../../../__tests__/op-link';
+import { MWEB_FALLBACK_FLAT } from '../../../i18n/fallback';
 import McpPage from '..';
 
 const connector = (over: Partial<PartnerMcpConnectorView> = {}) => ({
@@ -19,7 +21,9 @@ const connector = (over: Partial<PartnerMcpConnectorView> = {}) => ({
 const mount = (answer: OpHandler) =>
   render(
     <SmokeRoute pattern="/mcp" concrete="/mcp" link={opLink({ MyPartnerMcpConnectors: answer }).link}>
-      <McpPage />
+      <LocaleProvider fallback={MWEB_FALLBACK_FLAT}>
+        <McpPage />
+      </LocaleProvider>
     </SmokeRoute>,
   );
 

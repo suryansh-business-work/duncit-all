@@ -153,7 +153,17 @@ caller is already holding. So the caller passes the URL, and this package owns o
 the mark is DRAWN.
 
 The exceptions are `ReelSlider` and the CMS widgets, which read live data in the browser
-at visit time on purpose — see their sections below — and `AppDownload`'s phone.
+at visit time on purpose — see their sections below — `AppDownload`'s phone, and the logo.
+
+### A changed logo shows without a deploy
+
+The build draws the logo it was given. Then, given a `graphqlUrl`, `widgets/brand-logo`
+asks `branding` once as the page opens and redraws every mark whose picture has changed
+since: header, menu and footer (the footer's own logo first, then the header's), and the
+logo the earnings PDF prints. A new picture is drawn only once it has loaded, an occasion's
+logo is left alone, and when the API cannot be reached the built logo stays. Link previews
+and structured data are read by crawlers from the built HTML, so they follow at the next
+deploy.
 
 ### The app phone shows the app's real screens
 

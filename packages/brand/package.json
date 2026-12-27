@@ -73,6 +73,7 @@
     "./SearchButton.astro": "./src/SearchButton.astro",
     "./HeaderLinks.astro": "./src/HeaderLinks.astro",
     "./widgets/header-links": "./src/widgets/header-links.ts",
+    "./widgets/brand-logo": "./src/widgets/brand-logo.ts",
     "./cms-design": "./src/cms-design.ts"
   },
   "files": [

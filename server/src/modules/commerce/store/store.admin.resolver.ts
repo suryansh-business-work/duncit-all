@@ -8,6 +8,9 @@ import { storePodClubs } from './store.petPods.service';
 import { storeAdminBannersService } from './store.banners.service';
 import { storeAdminFeedbackService } from './store.feedback.service';
 import { storeAdminBlogService } from './store.blog.service';
+import { storeAdminBreedsService } from './store.breeds.service';
+import { storeAdminCombosService } from './store.combos.service';
+import { storeAdminOfferService } from './store.offer.service';
 import { storeAdminProductsService } from './store.admin.products.service';
 import { storeAdminPackagingService } from './store.admin.packaging.service';
 import { storeAdminPincodeService } from './store.admin.pincode.service';
@@ -81,6 +84,10 @@ export const storeAdminResolvers = {
     storeAdminBrands: admin(() => storeAdminMerchService.brands()),
     storeAdminFeedback: admin((a) => storeAdminFeedbackService.list(a.status)),
     storeAdminBlogPosts: admin(() => storeAdminBlogService.list()),
+    storeAdminCombos: admin(() => storeAdminCombosService.list()),
+    storeAdminBreeds: admin(() => storeAdminBreedsService.list()),
+    storeAdminOfferPopup: admin(() => storeAdminOfferService.popup()),
+    storeOfferContactsTable: admin((a) => storeAdminOfferService.contactsTable(a.query, a.agreed)),
     storeAdminBanners: admin((a) => storeAdminBannersService.list(a.kind)),
     storeAdminPages: admin(() => storeAdminMerchService.pages()),
     storeAdminLinkTargets: admin(() => storeLinkTargets()),
@@ -141,6 +148,14 @@ export const storeAdminResolvers = {
     storeSaveBlogPost: admin((a) => storeAdminBlogService.save(a.id, a.input)),
     storeDeleteBlogPost: admin((a) => storeAdminBlogService.remove(a.id)),
     storeReorderBlogPosts: admin((a) => storeAdminBlogService.reorder(a.ids)),
+    storeSaveCombo: admin((a) => storeAdminCombosService.save(a.id, a.input)),
+    storeDeleteCombo: admin((a) => storeAdminCombosService.remove(a.id)),
+    storeReorderCombos: admin((a) => storeAdminCombosService.reorder(a.ids)),
+    storeSaveBreed: admin((a) => storeAdminBreedsService.save(a.id, a.input)),
+    storeDeleteBreed: admin((a) => storeAdminBreedsService.remove(a.id)),
+    storeReorderBreeds: admin((a) => storeAdminBreedsService.reorder(a.ids)),
+    storeSaveOfferPopup: admin((a) => storeAdminOfferService.savePopup(a.input)),
+    storeDeleteOfferContact: admin((a) => storeAdminOfferService.removeContact(a.id)),
     storeSavePage: admin((a, ctx) => storeAdminMerchService.savePage(a.id, a.input, ctx.user?.id)),
     storeDeletePage: admin((a) => storeAdminMerchService.deletePage(a.id)),
     storeReorderPages: admin((a) => storeAdminMerchService.reorderPages(a.ids)),

@@ -5,9 +5,11 @@ import { migrateHomeDesign } from '../../store.homeDesign.migration';
 import { StoreHomeSectionModel } from '../../storeMerch.model';
 import { StoreProductModel } from '../../storeProduct.model';
 import { StoreSettingsModel, getStoreSettings } from '../../storeSettings.model';
+import { StoreBreedModel } from '../../storeBreed.model';
+import { StoreComboModel } from '../../storeCombo.model';
 import { StoreBlogModel } from '../../storeBlog.model';
 import { StoreFeedbackModel } from '../../storeFeedback.model';
-import { StoreCategoryModel, StorePetTypeModel } from '../../storeTaxonomy.model';
+import { StoreCategoryModel } from '../../storeTaxonomy.model';
 
 /**
  * The one-time layout of the home page for the store's new design. What it must
@@ -31,12 +33,7 @@ describe('migrateHomeDesign', () => {
   it('lays out every band, keeps the old ones switched off and a flash sale on', async () => {
     await getStoreSettings();
     const puppy = await seedProduct('dog-food', ['https://img.duncit.com/puppy.jpg']);
-    for (const slug of ['duncit-dog-harness', 'duncit-cat-harness', 'duncit-dog-wipes']) await seedProduct(slug);
-    await StorePetTypeModel.create([
-      { name: 'Dogs', slug: 'dogs', sort_order: 0 },
-      { name: 'Birds', slug: 'birds', sort_order: 1, image_url: 'https://img.duncit.com/birds.jpg' },
-      { name: 'Fish', slug: 'fish', is_active: false },
-    ]);
+    for (const slug of ['duncit-dog-harness', 'duncit-winter-knit-dog-sweater', 'duncit-stainless-steel-pet-bowl', 'duncit-chicken-jerky-dog-treats']) await seedProduct(slug);
     await StoreCategoryModel.create({ name: 'Dog food', slug: 'pet-food' });
     await ClubModel.collection.insertOne({ _id: new Types.ObjectId(), club_id: 'pawfect-grooming-club' } as never);
     await StoreHomeSectionModel.create([
@@ -46,24 +43,24 @@ describe('migrateHomeDesign', () => {
     ]);
     await StoreBlogModel.create({ title: 'Ours', slug: 'first-week-with-a-cat', content_html: '<p>Kept</p>' });
 
-    expect(await migrateHomeDesign()).toEqual({ sections_added: 14 });
+    expect(await migrateHomeDesign()).toEqual({ sections_added: 8 });
 
     expect(await kinds({ page: 'HOME', is_active: true })).toEqual([
-      'HERO_SLIDER', 'CATEGORY_ICONS', 'PET_TYPES', 'PRODUCT_TABS', 'TRUST_BAND', 'RANGE_SHOWCASE', 'PRODUCT_FEATURE',
-      'PROMO_BANNERS', 'VIDEO', 'RANGE_SHOWCASE', 'REVIEWS', 'BLOG', 'FAQS', 'PET_PODS', 'FLASH_SALE',
+      'HERO_SLIDER', 'CATEGORY_ICONS', 'PRODUCT_SLIDER', 'COMBOS', 'BREEDS', 'TRUST_BAND', 'BLOG', 'REVIEWS', 'FLASH_SALE',
     ]);
     expect((await StoreHomeSectionModel.find({ is_active: false }).lean()).map((s) => s.title)).toEqual(['Old hero']);
     expect(await kinds({ page: 'DEALS', is_active: true })).toEqual(['PAGE_INTRO']);
 
-    const [hero, , pets, , , aisles, feature, promos] = await bands();
-    expect(hero.items.map((i) => i.link)).toEqual(['/shop?sort=BESTSELLING', '/p/duncit-dog-harness', '/p/duncit-cat-harness']);
-    expect(hero.items[0].image_url).toMatch(/^https?:\/\/.+\/store-art\/hero-food\.webp$/);
+    // The bands that tell the store's story are on the About page now.
+    expect(await kinds({ page: 'ABOUT', is_active: true })).toEqual(['VIDEO', 'RANGE_SHOWCASE', 'EARN_PROMO', 'FAQS']);
+
+    const [hero, , picks] = await bands();
+    expect(hero.items.map((i) => i.link)).toEqual(['/p/duncit-winter-knit-dog-sweater', '/p/dog-food', '/breeds']);
+    expect(hero.items[1].image_url).toMatch(/^https?:\/\/.+\/store-art\/hero-food\.webp$/);
     // A cut-out suits both looks, so the dark one is the same file.
-    expect(hero.items[0].dark_image_url).toBe(hero.items[0].image_url);
-    expect(pets.items.map((i) => [i.title, i.link, i.image_url.split('/').at(-1)])).toEqual([['Dogs', '/pet/dogs', 'dogs.webp'], ['Birds', '/pet/birds', 'birds.jpg']]);
-    expect(aisles.items.map((i) => i.link)).toEqual(['/c/pet-food']);
-    expect(feature.product_ids.map(String)).toEqual([String(puppy._id)]);
-    expect(promos.items.map((i) => i.link)).toEqual(['/p/duncit-dog-harness', '/p/duncit-cat-harness', '/p/duncit-dog-wipes']);
+    expect(hero.items[1].dark_image_url).toBe(hero.items[1].image_url);
+    expect(picks.product_ids).toHaveLength(4);
+    expect(String(picks.product_ids[0])).toBe(String(puppy._id));
     const settings = await getStoreSettings();
     expect(settings.logo_url).toMatch(/\/store-art\/duncit-wordmark\.svg$/);
     expect(settings.pet_pod_clubs).toEqual(['pawfect-grooming-club']);
@@ -79,17 +76,17 @@ describe('migrateHomeDesign', () => {
     expect(posts.find((post) => post.slug === 'first-week-with-a-cat')?.title).toBe('Ours');
 
     // The next boot leaves whatever the operator has done since alone.
-    await StoreHomeSectionModel.deleteOne({ kind: 'PET_PODS' });
+    await StoreHomeSectionModel.deleteOne({ kind: 'BREEDS' });
     expect(await migrateHomeDesign()).toEqual({ sections_added: 0 });
-    expect(await kinds({ kind: 'PET_PODS' })).toEqual([]);
+    expect(await kinds({ kind: 'BREEDS' })).toEqual([]);
   });
 
   it('leaves out what the store does not sell or offer, and a club choice already made', async () => {
     await StoreSettingsModel.create({ singleton_key: 'store', pet_pod_clubs: ['dog-walkers'], free_shipping_above: 0, returns_enabled: false });
     await migrateHomeDesign();
-    expect(await kinds()).toEqual(['HERO_SLIDER', 'CATEGORY_ICONS', 'PET_TYPES', 'PRODUCT_TABS', 'TRUST_BAND', 'VIDEO', 'RANGE_SHOWCASE', 'REVIEWS', 'BLOG', 'FAQS', 'PET_PODS']);
+    expect(await kinds({ page: 'HOME', is_active: true })).toEqual(['HERO_SLIDER', 'CATEGORY_ICONS', 'COMBOS', 'BREEDS', 'TRUST_BAND', 'BLOG', 'REVIEWS']);
     const all = await bands();
-    expect(all[0].items).toHaveLength(1);
+    expect(all[0].items.map((i) => i.link)).toEqual(['/shop', '/breeds']);
     expect(all[4].items.map((i) => i.title)).toEqual(['Made by Duncit', 'Tracked orders']);
     expect((await getStoreSettings()).pet_pod_clubs).toEqual(['dog-walkers']);
   });
@@ -110,6 +107,53 @@ describe('migrateHomeDesign', () => {
     });
     await migrateHomeDesign();
     expect(await getStoreSettings()).toMatchObject({ support_phone: '', whatsapp_number: '', about_html: '<p>Write to us.</p>', terms_html: '<p>Call or 9000000002.</p>' });
+  });
+
+  it('starts a store that has never been laid out', async () => {
+    await StoreSettingsModel.collection.insertOne({ singleton_key: 'store', whatsapp_number: '+919000000003' } as never);
+    expect(await migrateHomeDesign()).toMatchObject({ sections_added: expect.any(Number) });
+    expect((await getStoreSettings()).whatsapp_number).toBe('');
+  });
+
+  it('keeps a number the operator has set since, and About bands of their own', async () => {
+    await StoreSettingsModel.create({ singleton_key: 'store', home_design: 2, whatsapp_number: '+919000000003' });
+    await StoreHomeSectionModel.create({ page: 'ABOUT', kind: 'PAGE_INTRO', title: 'Ours' });
+    await migrateHomeDesign();
+    expect((await getStoreSettings()).whatsapp_number).toBe('+919000000003');
+    expect(await kinds({ page: 'ABOUT' })).toEqual(['PAGE_INTRO']);
+  });
+
+  it('lists the breeds once, at zero votes, and leaves a list the operator made alone', async () => {
+    await getStoreSettings();
+    await migrateHomeDesign();
+    const breeds = await StoreBreedModel.find({}).lean();
+    expect(breeds).toHaveLength(24);
+    expect(breeds.every((b) => b.votes === 0 && b.image_url.startsWith('https://'))).toBe(true);
+    expect(breeds.filter((b) => b.pet === 'CAT')).toHaveLength(6);
+    await StoreBreedModel.deleteMany({ name: { $ne: 'Pug' } });
+    await StoreSettingsModel.updateOne({}, { $set: { home_design: 2 } });
+    await migrateHomeDesign();
+    expect(await StoreBreedModel.countDocuments()).toBe(1);
+  });
+
+  it('writes example combos from what is on the shelf: live on staging, waiting on production', async () => {
+    const env = jest.spyOn(urlConfigs, 'isTestServer');
+    await getStoreSettings();
+    await StoreProductModel.create({ product_name: 'wand', sku: 'W-1', unit_cost: 199, inventory_count: 5, status: 'PUBLISHED', store: { slug: 'duncit-feather-teaser-wand-cat-toy' }, variant_option: 'Colour', variants: [{ option_label: 'Pink', sku: 'W-P', unit_cost: 199, inventory_count: 5 }] });
+    await seedProduct('duncit-sisal-cat-scratching-post');
+    for (const testServer of [false, true]) {
+      env.mockResolvedValue(testServer);
+      await StoreComboModel.deleteMany({});
+      await StoreSettingsModel.updateOne({}, { $set: { home_design: 2 } });
+      await migrateHomeDesign();
+      const combos = await StoreComboModel.find({}).lean();
+      expect(combos.map((c) => [c.slug, c.is_active, c.items.length])).toEqual([['cat-playtime', testServer, 2]]);
+      expect(combos[0].items[0].variant_id).toMatch(/^[\da-f]{24}$/);
+    }
+    await StoreSettingsModel.updateOne({}, { $set: { home_design: 2 } });
+    await migrateHomeDesign();
+    expect(await StoreComboModel.countDocuments()).toBe(1);
+    env.mockRestore();
   });
 
   it('gives a staging store sample reviews once, and a production one none', async () => {
@@ -134,11 +178,11 @@ describe('migrateHomeDesign', () => {
 
   it('gives its claim back when it fails, so the next boot tries again', async () => {
     await StoreSettingsModel.collection.insertOne({ singleton_key: 'store' } as never);
-    const broken = jest.spyOn(StorePetTypeModel, 'find').mockImplementationOnce(() => {
+    const broken = jest.spyOn(StoreProductModel, 'find').mockImplementationOnce(() => {
       throw new Error('database went away');
     });
     await expect(migrateHomeDesign()).rejects.toThrow('database went away');
     broken.mockRestore();
-    expect(await migrateHomeDesign()).toEqual({ sections_added: 11 });
+    expect(await migrateHomeDesign()).toEqual({ sections_added: 7 });
   });
 });

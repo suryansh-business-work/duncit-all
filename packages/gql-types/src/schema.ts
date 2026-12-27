@@ -13202,12 +13202,16 @@ export type Coupon = {
   is_active: Scalars['Boolean']['output'];
   max_uses?: Maybe<Scalars['Int']['output']>;
   min_order_amount: Scalars['Float']['output'];
+  /** STORE coupons only: refused to anyone who has already ordered from the store. */
+  new_customers_only: Scalars['Boolean']['output'];
   per_user_limit?: Maybe<Scalars['Int']['output']>;
   pod?: Maybe<Pod>;
   pod_id?: Maybe<Scalars['ID']['output']>;
   /** STORE coupons only: the products the code applies to. Empty = the whole store. */
   product_ids: Array<Scalars['ID']['output']>;
   scope: CouponScope;
+  /** STORE coupons only: listed on the store's offers page. */
+  show_on_store: Scalars['Boolean']['output'];
   updated_at: Scalars['String']['output'];
   used_count: Scalars['Int']['output'];
   valid_from?: Maybe<Scalars['String']['output']>;
@@ -13471,11 +13475,15 @@ export type CreateCouponInput = {
   is_active?: InputMaybe<Scalars['Boolean']['input']>;
   max_uses?: InputMaybe<Scalars['Int']['input']>;
   min_order_amount?: InputMaybe<Scalars['Float']['input']>;
+  /** STORE coupons only: only for a shopper's first order from the store. */
+  new_customers_only?: InputMaybe<Scalars['Boolean']['input']>;
   per_user_limit?: InputMaybe<Scalars['Int']['input']>;
   pod_id?: InputMaybe<Scalars['ID']['input']>;
   /** STORE coupons only: limit the code to these products. Empty = the whole store. */
   product_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
   scope: CouponScope;
+  /** STORE coupons only: list the code on the store's offers page; left out it stays private. */
+  show_on_store?: InputMaybe<Scalars['Boolean']['input']>;
   valid_from?: InputMaybe<Scalars['String']['input']>;
   valid_until?: InputMaybe<Scalars['String']['input']>;
 };
@@ -33547,6 +33555,8 @@ export type Mutation = {
   stopStressRun: StressRun;
   /** Ends a run: after the step it is on, or now. */
   stopWorkflowRun: WorkflowRun;
+  /** Put one full set of a combo in the cart. */
+  storeAddComboToCart: StoreCart;
   storeAddOrderNote: ProductOrder;
   storeAddToCart: StoreCart;
   storeAdminCancelOrder: ProductOrder;
@@ -33565,6 +33575,8 @@ export type Mutation = {
   storeBulkSetPackaging: Scalars['Int']['output'];
   storeCancelOrder: StoreOrder;
   storeCancelSubscription: StoreSubscription;
+  /** Ask for the popup's code. It is given whether or not offers are agreed to. */
+  storeClaimOffer: StoreClaimedOffer;
   storeClearCart: StoreCart;
   storeCreateShipment: ProductOrder;
   storeCreateSubscription: StoreSubscription;
@@ -33573,11 +33585,14 @@ export type Mutation = {
   storeDeleteBanner: Scalars['Boolean']['output'];
   storeDeleteBlogPost: Scalars['Boolean']['output'];
   storeDeleteBrand: Scalars['Boolean']['output'];
+  storeDeleteBreed: Scalars['Boolean']['output'];
   storeDeleteCategory: Scalars['Boolean']['output'];
   storeDeleteCollection: Scalars['Boolean']['output'];
+  storeDeleteCombo: Scalars['Boolean']['output'];
   storeDeleteCoupon: Scalars['Boolean']['output'];
   storeDeleteFacet: Scalars['Boolean']['output'];
   storeDeleteFeedback: Scalars['Boolean']['output'];
+  storeDeleteOfferContact: Scalars['Boolean']['output'];
   storeDeletePage: Scalars['Boolean']['output'];
   storeDeletePetType: Scalars['Boolean']['output'];
   storeDeleteReview: Scalars['Boolean']['output'];
@@ -33600,8 +33615,10 @@ export type Mutation = {
   storeReorderBanners: Scalars['Boolean']['output'];
   storeReorderBlogPosts: Scalars['Boolean']['output'];
   storeReorderBrands: Scalars['Boolean']['output'];
+  storeReorderBreeds: Scalars['Boolean']['output'];
   storeReorderCategories: Scalars['Boolean']['output'];
   storeReorderCollections: Scalars['Boolean']['output'];
+  storeReorderCombos: Scalars['Boolean']['output'];
   storeReorderFacets: Scalars['Boolean']['output'];
   storeReorderPages: Scalars['Boolean']['output'];
   storeReorderPetTypes: Scalars['Boolean']['output'];
@@ -33617,8 +33634,10 @@ export type Mutation = {
   storeSaveBanner: StoreBanner;
   storeSaveBlogPost: StoreBlogPost;
   storeSaveBrand: StoreAdminBrand;
+  storeSaveBreed: StoreBreed;
   storeSaveCategory: StoreAdminCategory;
   storeSaveCollection: StoreAdminCollection;
+  storeSaveCombo: StoreCombo;
   /** Create (no id) or update a STORE-scoped coupon. */
   storeSaveCoupon: Coupon;
   storeSaveFacet: StoreFacet;
@@ -33627,6 +33646,7 @@ export type Mutation = {
   storeSaveLegalInfo: StoreLegalInfo;
   /** Replace the ecomm store's festive windows (Marketing → Occasions → Ecomm store). Up to 24; each needs a name and an end after its start. */
   storeSaveOccasions: Array<StoreOccasion>;
+  storeSaveOfferPopup: StoreOfferPopupSettings;
   storeSavePage: StoreAdminPage;
   storeSavePetType: StoreAdminPetType;
   /** Create (no id) or update an ecomm product. DRAFT saves what is filled in; PUBLISHED first checks it can be sold, then puts it on the store. */
@@ -33673,6 +33693,8 @@ export type Mutation = {
   storeUpdateSubscription: StoreSubscription;
   storeVerifyCodOtp: Scalars['Boolean']['output'];
   storeVerifyPayment: StorePlaceOrderResult;
+  /** Say you have a breed (voted true) or take it back; repeating it changes nothing. Answers with the breed's new count. */
+  storeVoteBreed: StoreBreed;
   /** Submit an Aadhaar card for review — moves AADHAAR to PENDING. The number is checked (shape and checksum) and only its last four digits are kept. */
   submitAadhaarVerification: Verification;
   /**
@@ -42948,6 +42970,12 @@ export type MutationStopWorkflowRunArgs = {
 };
 
 
+export type MutationStoreAddComboToCartArgs = {
+  cart_token?: InputMaybe<Scalars['String']['input']>;
+  combo_id: Scalars['ID']['input'];
+};
+
+
 export type MutationStoreAddOrderNoteArgs = {
   id: Scalars['ID']['input'];
   text: Scalars['String']['input'];
@@ -43030,6 +43058,11 @@ export type MutationStoreCancelSubscriptionArgs = {
 };
 
 
+export type MutationStoreClaimOfferArgs = {
+  input: StoreClaimOfferInput;
+};
+
+
 export type MutationStoreClearCartArgs = {
   cart_token?: InputMaybe<Scalars['String']['input']>;
 };
@@ -43065,12 +43098,22 @@ export type MutationStoreDeleteBrandArgs = {
 };
 
 
+export type MutationStoreDeleteBreedArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationStoreDeleteCategoryArgs = {
   id: Scalars['ID']['input'];
 };
 
 
 export type MutationStoreDeleteCollectionArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationStoreDeleteComboArgs = {
   id: Scalars['ID']['input'];
 };
 
@@ -43086,6 +43129,11 @@ export type MutationStoreDeleteFacetArgs = {
 
 
 export type MutationStoreDeleteFeedbackArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationStoreDeleteOfferContactArgs = {
   id: Scalars['ID']['input'];
 };
 
@@ -43181,12 +43229,22 @@ export type MutationStoreReorderBrandsArgs = {
 };
 
 
+export type MutationStoreReorderBreedsArgs = {
+  ids: Array<Scalars['ID']['input']>;
+};
+
+
 export type MutationStoreReorderCategoriesArgs = {
   ids: Array<Scalars['ID']['input']>;
 };
 
 
 export type MutationStoreReorderCollectionsArgs = {
+  ids: Array<Scalars['ID']['input']>;
+};
+
+
+export type MutationStoreReorderCombosArgs = {
   ids: Array<Scalars['ID']['input']>;
 };
 
@@ -43259,6 +43317,12 @@ export type MutationStoreSaveBrandArgs = {
 };
 
 
+export type MutationStoreSaveBreedArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+  input: StoreBreedInput;
+};
+
+
 export type MutationStoreSaveCategoryArgs = {
   id?: InputMaybe<Scalars['ID']['input']>;
   input: StoreCategoryInput;
@@ -43268,6 +43332,12 @@ export type MutationStoreSaveCategoryArgs = {
 export type MutationStoreSaveCollectionArgs = {
   id?: InputMaybe<Scalars['ID']['input']>;
   input: StoreCollectionInput;
+};
+
+
+export type MutationStoreSaveComboArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+  input: StoreComboInput;
 };
 
 
@@ -43301,6 +43371,11 @@ export type MutationStoreSaveLegalInfoArgs = {
 
 export type MutationStoreSaveOccasionsArgs = {
   input: Array<StoreOccasionInput>;
+};
+
+
+export type MutationStoreSaveOfferPopupArgs = {
+  input: StoreOfferPopupInput;
 };
 
 
@@ -43468,6 +43543,13 @@ export type MutationStoreVerifyCodOtpArgs = {
 
 export type MutationStoreVerifyPaymentArgs = {
   input: StoreVerifyPaymentInput;
+};
+
+
+export type MutationStoreVoteBreedArgs = {
+  breed_id: Scalars['ID']['input'];
+  cart_token?: InputMaybe<Scalars['String']['input']>;
+  voted: Scalars['Boolean']['input'];
 };
 
 
@@ -58637,16 +58719,22 @@ export type Query = {
   /** Every post of the store's own blog, live or not. */
   storeAdminBlogPosts: Array<StoreBlogPost>;
   storeAdminBrands: Array<StoreAdminBrand>;
+  /** Every breed on the breed page with its votes, live or not. */
+  storeAdminBreeds: Array<StoreBreed>;
   storeAdminCategories: Array<StoreAdminCategory>;
   storeAdminCollection: StoreAdminCollection;
   /** What a collection shows on the store right now. */
   storeAdminCollectionPreview: Array<StoreProductCard>;
   storeAdminCollections: Array<StoreAdminCollection>;
+  /** Every combo offer, live or not, priced from its products today. */
+  storeAdminCombos: Array<StoreCombo>;
   storeAdminFacets: Array<StoreFacet>;
   /** Reviews of the store itself, the waiting ones first. */
   storeAdminFeedback: Array<StoreFeedback>;
   /** Every live storefront page the store's data makes (pets, aisles, collections, brands, pages), for link pickers. */
   storeAdminLinkTargets: Array<StoreLinkTarget>;
+  /** The first-order popup's settings: whether it is on, its coupon code, timing and words. */
+  storeAdminOfferPopup: StoreOfferPopupSettings;
   storeAdminOrder: StoreAdminOrder;
   storeAdminPages: Array<StoreAdminPage>;
   storeAdminPetTypes: Array<StoreAdminPetType>;
@@ -58675,7 +58763,11 @@ export type Query = {
   /** The live posts of the store's own blog, in the operator's order. */
   storeBlogPosts: Array<StoreBlogPost>;
   storeBrands: Array<StoreBrandInfo>;
+  /** The breeds on the breed page, in the operator's order. */
+  storeBreeds: Array<StoreBreed>;
   storeCart: StoreCart;
+  /** Up to two products worth adding to this cart. */
+  storeCartSuggestions: Array<StoreProductCard>;
   storeCartsTable: StoreCartTablePage;
   storeCategory?: Maybe<StoreCategoryPage>;
   /**
@@ -58687,6 +58779,10 @@ export type Query = {
   /** COD orders of the last N days and the cash collected on them. */
   storeCodLedger: StoreCodLedger;
   storeCollection?: Maybe<StoreCollectionPage>;
+  /** The live combos, in the operator's order. */
+  storeCombos: Array<StoreCombo>;
+  /** The codes the operator shows on the store, best first. */
+  storeCoupons: Array<StorePublicCoupon>;
   storeCouponsTable: CouponTablePage;
   storeCustomerOrders: Array<ProductOrder>;
   storeCustomersTable: StoreCustomerTablePage;
@@ -58706,6 +58802,8 @@ export type Query = {
    * platform. Tech/Super admin only.
    */
   storeListing: StoreListing;
+  /** The ids of the breeds this shopper has said they have. */
+  storeMyBreeds: Array<Scalars['ID']['output']>;
   /** The signed-in shopper's own complaints, newest first. */
   storeMyGrievances: Array<StoreGrievanceTrack>;
   /** The signed-in buyer's pet-store orders. */
@@ -58718,6 +58816,10 @@ export type Query = {
   storeNavigation: StoreNavigation;
   /** The ecomm store's festive windows, managed in Marketing → Occasions (store operators and marketing). */
   storeOccasions: Array<StoreOccasion>;
+  /** With agreed, only the people who said yes to that channel. */
+  storeOfferContactsTable: StoreOfferContactTablePage;
+  /** The first-order popup; null while it is off. */
+  storeOfferPopup?: Maybe<StoreOfferPopup>;
   storeOrder: StoreOrder;
   storeOrderConfirmation: StorePlaceOrderResult;
   storeOrderReturns: Array<StoreReturn>;
@@ -58741,6 +58843,8 @@ export type Query = {
   storePincodeServiceable: StorePincodeCheck;
   /** A product page by slug; null when it is not on the shelf. */
   storeProduct?: Maybe<StoreProduct>;
+  /** What the operator says goes well with a product. */
+  storeProductPairs: Array<StoreProductCard>;
   storeProductReviews: Array<ProductReview>;
   storeProductsByIds: Array<StoreProductCard>;
   storeRelatedProducts: Array<StoreProductCard>;
@@ -65805,6 +65909,11 @@ export type QueryStoreCartArgs = {
 };
 
 
+export type QueryStoreCartSuggestionsArgs = {
+  cart_token?: InputMaybe<Scalars['String']['input']>;
+};
+
+
 export type QueryStoreCartsTableArgs = {
   abandoned_only?: InputMaybe<Scalars['Boolean']['input']>;
   query?: InputMaybe<TableQueryInput>;
@@ -65886,6 +65995,17 @@ export type QueryStoreListingArgs = {
 };
 
 
+export type QueryStoreMyBreedsArgs = {
+  cart_token?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryStoreOfferContactsTableArgs = {
+  agreed?: InputMaybe<StoreOfferChannel>;
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
 export type QueryStoreOrderArgs = {
   access_key?: InputMaybe<Scalars['String']['input']>;
   order_no: Scalars['String']['input'];
@@ -65954,6 +66074,11 @@ export type QueryStorePincodeServiceableArgs = {
 
 export type QueryStoreProductArgs = {
   slug: Scalars['String']['input'];
+};
+
+
+export type QueryStoreProductPairsArgs = {
+  product_id: Scalars['ID']['input'];
 };
 
 
@@ -77387,6 +77512,7 @@ export type StoreAdminPayment = {
   __typename?: 'StoreAdminPayment';
   cod_fee: Scalars['Float']['output'];
   coins_redeemed: Scalars['Int']['output'];
+  combo_discount: Scalars['Float']['output'];
   coupon_code: Scalars['String']['output'];
   coupon_discount: Scalars['Float']['output'];
   gateway: Scalars['String']['output'];
@@ -77455,6 +77581,8 @@ export type StoreAdminProduct = {
   package_type: PackageType;
   /** Packaging values still missing before this product can be published (empty = ready). */
   packaging_missing: Array<Scalars['String']['output']>;
+  /** The products picked to go with this one. */
+  pairs_with: Array<Scalars['ID']['output']>;
   pet_type_ids: Array<Scalars['ID']['output']>;
   price: Scalars['Float']['output'];
   product_name: Scalars['String']['output'];
@@ -77523,6 +77651,8 @@ export type StoreAdminProductInput = {
   offer_text?: InputMaybe<Scalars['String']['input']>;
   /** How a unit is packed (default BOX). */
   package_type?: InputMaybe<PackageType>;
+  /** Up to three products that go well with it; left out, the picks stay as they are. */
+  pairs_with?: InputMaybe<Array<Scalars['ID']['input']>>;
   pet_type_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
   /** Ignored when there are variants — each variant carries its own price. */
   price?: InputMaybe<Scalars['Float']['input']>;
@@ -77673,6 +77803,17 @@ export type StoreAdminVariantInput = {
   sku?: InputMaybe<Scalars['String']['input']>;
   stock: Scalars['Int']['input'];
   weight_kg?: InputMaybe<Scalars['Float']['input']>;
+};
+
+/** A combo the cart earned. */
+export type StoreAppliedCombo = {
+  __typename?: 'StoreAppliedCombo';
+  combo_id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  saving: Scalars['Float']['output'];
+  slug: Scalars['String']['output'];
+  /** How many full sets the cart holds. */
+  times: Scalars['Int']['output'];
 };
 
 export type StoreAssetItem = {
@@ -77860,6 +78001,30 @@ export type StoreBrandInput = {
   tagline?: InputMaybe<Scalars['String']['input']>;
 };
 
+/** A breed, and how many shoppers say they have one. */
+export type StoreBreed = {
+  __typename?: 'StoreBreed';
+  id: Scalars['ID']['output'];
+  image_url: Scalars['String']['output'];
+  is_active: Scalars['Boolean']['output'];
+  name: Scalars['String']['output'];
+  pet: StoreBreedPet;
+  slug: Scalars['String']['output'];
+  sort_order: Scalars['Int']['output'];
+  votes: Scalars['Int']['output'];
+};
+
+export type StoreBreedInput = {
+  image_url: Scalars['String']['input'];
+  is_active?: InputMaybe<Scalars['Boolean']['input']>;
+  name: Scalars['String']['input'];
+  pet: StoreBreedPet;
+};
+
+export type StoreBreedPet =
+  | 'CAT'
+  | 'DOG';
+
 /** One size a shopper can pick on the card itself. */
 export type StoreCardOption = {
   __typename?: 'StoreCardOption';
@@ -77876,6 +78041,9 @@ export type StoreCardOption = {
 export type StoreCart = {
   __typename?: 'StoreCart';
   amount_to_free_shipping: Scalars['Float']['output'];
+  /** What the combos in the cart take off. */
+  combo_discount: Scalars['Float']['output'];
+  combos: Array<StoreAppliedCombo>;
   coupon_code: Scalars['String']['output'];
   coupon_discount: Scalars['Float']['output'];
   coupon_error?: Maybe<Scalars['String']['output']>;
@@ -78029,6 +78197,9 @@ export type StoreCheckoutQuote = {
   cod_block?: Maybe<StoreCodBlock>;
   cod_fee: Scalars['Float']['output'];
   coins_redeemed: Scalars['Int']['output'];
+  /** What the combos in the cart take off; already inside total. */
+  combo_discount: Scalars['Float']['output'];
+  combos: Array<StoreAppliedCombo>;
   coupon_code: Scalars['String']['output'];
   coupon_discount: Scalars['Float']['output'];
   coupon_error?: Maybe<Scalars['String']['output']>;
@@ -78049,6 +78220,23 @@ export type StoreCheckoutQuote = {
   shipping_quoted: Scalars['Boolean']['output'];
   shipping_total: Scalars['Float']['output'];
   total: Scalars['Float']['output'];
+};
+
+export type StoreClaimOfferInput = {
+  /** A 10-digit mobile number or an email address. */
+  contact: Scalars['String']['input'];
+  email_ok: Scalars['Boolean']['input'];
+  name: Scalars['String']['input'];
+  /** True only when the person ticked the box themselves. */
+  whatsapp_ok: Scalars['Boolean']['input'];
+};
+
+export type StoreClaimedOffer = {
+  __typename?: 'StoreClaimedOffer';
+  code: Scalars['String']['output'];
+  discount_pct: Scalars['Float']['output'];
+  gift_label: Scalars['String']['output'];
+  gift_url: Scalars['String']['output'];
 };
 
 /** Why Cash on Delivery is not on offer for a basket. */
@@ -78152,6 +78340,65 @@ export type StoreCollectionRulesInput = {
   pet_type_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
   tags?: InputMaybe<Array<Scalars['String']['input']>>;
 };
+
+/** Products sold together for less. The saving comes off any cart holding the full set, with no code. */
+export type StoreCombo = {
+  __typename?: 'StoreCombo';
+  /** Whether a coupon may also come off the products in the set. */
+  allow_coupon: Scalars['Boolean']['output'];
+  /** Every product is in stock for one set. */
+  available: Scalars['Boolean']['output'];
+  description: Scalars['String']['output'];
+  ends_at?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  /** A picture of the set; blank shows the products' own. */
+  image_url: Scalars['String']['output'];
+  is_active: Scalars['Boolean']['output'];
+  /** The products of one set, at today's prices; quantity is how many of each. */
+  items: Array<StoreCartLine>;
+  /** What the set costs bought one by one. */
+  items_total: Scalars['Float']['output'];
+  name: Scalars['String']['output'];
+  offer_type: StoreComboOfferType;
+  offer_value: Scalars['Float']['output'];
+  /** What it costs together. */
+  price: Scalars['Float']['output'];
+  saving: Scalars['Float']['output'];
+  slug: Scalars['String']['output'];
+  sort_order: Scalars['Int']['output'];
+  starts_at?: Maybe<Scalars['String']['output']>;
+};
+
+export type StoreComboInput = {
+  /** Let coupons come off the products in the set too. Off unless true. */
+  allow_coupon?: InputMaybe<Scalars['Boolean']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  ends_at?: InputMaybe<Scalars['String']['input']>;
+  image_url?: InputMaybe<Scalars['String']['input']>;
+  is_active?: InputMaybe<Scalars['Boolean']['input']>;
+  /** One to six products, at least two units in all. */
+  items: Array<StoreComboItemInput>;
+  name: Scalars['String']['input'];
+  offer_type: StoreComboOfferType;
+  /** Percent off the set (1 to 90), or the set's price in rupees. */
+  offer_value: Scalars['Float']['input'];
+  slug?: InputMaybe<Scalars['String']['input']>;
+  starts_at?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type StoreComboItemInput = {
+  product_id: Scalars['ID']['input'];
+  /** 1 to 10; left out it is 1. */
+  qty?: InputMaybe<Scalars['Int']['input']>;
+  /** The size or colour in the set; required for a product that has them. */
+  variant_id?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type StoreComboOfferType =
+  /** The whole set for offer_value rupees. */
+  | 'FIXED_PRICE'
+  /** offer_value percent off the set. */
+  | 'PERCENT';
 
 export type StoreContactInput = {
   email: Scalars['String']['input'];
@@ -78513,8 +78760,12 @@ export type StoreHomeReview = {
 export type StoreHomeSection = {
   __typename?: 'StoreHomeSection';
   brands: Array<StoreBrandInfo>;
+  /** BREEDS: the breeds to pick from. */
+  breeds: Array<StoreBreed>;
   categories: Array<StoreCategory>;
   collection?: Maybe<StoreRef>;
+  /** COMBOS: the live combos. */
+  combos: Array<StoreCombo>;
   /** FLASH_SALE: the discount tabs, in percent. */
   discount_tiers: Array<Scalars['Int']['output']>;
   /** When the block stops showing; a FLASH_SALE counts down to it. */
@@ -78539,10 +78790,14 @@ export type StoreHomeSectionKind =
   /** The latest posts of the store's own blog, in posts. */
   | 'BLOG'
   | 'BRANDS'
+  /** Round breed photos shoppers tap to say which one they have, in breeds. */
+  | 'BREEDS'
   | 'CATEGORY_GRID'
   /** A row of round category icons. */
   | 'CATEGORY_ICONS'
   | 'COLLECTION_CAROUSEL'
+  /** The live combos: products sold together for less, in combos. */
+  | 'COMBOS'
   /** A promotion for Earn with Duncit; a blank link goes to the Earn with Duncit site. */
   | 'EARN_PROMO'
   /** Questions and answers: each item's title is the question, its subtitle the answer. */
@@ -78855,6 +79110,75 @@ export type StoreOccasionTheme =
   | 'VALENTINES_DAY'
   | 'WOMENS_DAY'
   | 'YOGA_DAY';
+
+export type StoreOfferChannel =
+  | 'EMAIL'
+  | 'WHATSAPP';
+
+/** Someone who asked for the popup's code. An agreed_at that is null means they did not say yes to that channel: do not write to them there. */
+export type StoreOfferContact = {
+  __typename?: 'StoreOfferContact';
+  coupon_code: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  email: Scalars['String']['output'];
+  email_agreed_at?: Maybe<Scalars['String']['output']>;
+  email_text: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  phone: Scalars['String']['output'];
+  whatsapp_agreed_at?: Maybe<Scalars['String']['output']>;
+  /** The words they agreed to. */
+  whatsapp_text: Scalars['String']['output'];
+};
+
+export type StoreOfferContactTablePage = {
+  __typename?: 'StoreOfferContactTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<StoreOfferContact>;
+  total: Scalars['Int']['output'];
+};
+
+/** The first-order popup, while it is on and its code works. */
+export type StoreOfferPopup = {
+  __typename?: 'StoreOfferPopup';
+  body: Scalars['String']['output'];
+  delay_seconds: Scalars['Int']['output'];
+  /** The coupon's own percentage. */
+  discount_pct: Scalars['Float']['output'];
+  email_text: Scalars['String']['output'];
+  gift_label: Scalars['String']['output'];
+  min_order_amount: Scalars['Float']['output'];
+  new_customers_only: Scalars['Boolean']['output'];
+  /** The words beside each permission box; both boxes start empty. */
+  whatsapp_text: Scalars['String']['output'];
+};
+
+export type StoreOfferPopupInput = {
+  body?: InputMaybe<Scalars['String']['input']>;
+  /** A store coupon's code. It must work today for the popup to be on. */
+  coupon_code: Scalars['String']['input'];
+  /** 20 to 600. */
+  delay_seconds: Scalars['Int']['input'];
+  email_text: Scalars['String']['input'];
+  enabled: Scalars['Boolean']['input'];
+  gift_label?: InputMaybe<Scalars['String']['input']>;
+  gift_url?: InputMaybe<Scalars['String']['input']>;
+  whatsapp_text: Scalars['String']['input'];
+};
+
+/** The popup's settings. */
+export type StoreOfferPopupSettings = {
+  __typename?: 'StoreOfferPopupSettings';
+  body: Scalars['String']['output'];
+  coupon_code: Scalars['String']['output'];
+  delay_seconds: Scalars['Int']['output'];
+  email_text: Scalars['String']['output'];
+  enabled: Scalars['Boolean']['output'];
+  gift_label: Scalars['String']['output'];
+  gift_url: Scalars['String']['output'];
+  whatsapp_text: Scalars['String']['output'];
+};
 
 export type StoreOptionValue = {
   __typename?: 'StoreOptionValue';
@@ -79350,6 +79674,20 @@ export type StoreProductTab = {
   source: StoreSectionProductSource;
 };
 
+/** A code the store shows to every shopper. */
+export type StorePublicCoupon = {
+  __typename?: 'StorePublicCoupon';
+  code: Scalars['String']['output'];
+  description: Scalars['String']['output'];
+  discount_pct: Scalars['Float']['output'];
+  for_all_products: Scalars['Boolean']['output'];
+  min_order_amount: Scalars['Float']['output'];
+  new_customers_only: Scalars['Boolean']['output'];
+  /** Some of the products it is for; empty when it is for all of them. */
+  products: Array<StoreProductCard>;
+  valid_until?: Maybe<Scalars['String']['output']>;
+};
+
 /** The store's public settings: identity, checkout rules and its own pages. */
 export type StorePublicSettings = {
   __typename?: 'StorePublicSettings';
@@ -79826,6 +80164,7 @@ export type StoreSectionItemInput = {
 
 /** The storefront pages whose sections the operator arranges. */
 export type StoreSectionPage =
+  | 'ABOUT'
   | 'DEALS'
   | 'HOME';
 
@@ -85337,10 +85676,14 @@ export type UpdateCouponInput = {
   is_active?: InputMaybe<Scalars['Boolean']['input']>;
   max_uses?: InputMaybe<Scalars['Int']['input']>;
   min_order_amount?: InputMaybe<Scalars['Float']['input']>;
+  /** STORE coupons only: only for a shopper's first order from the store. */
+  new_customers_only?: InputMaybe<Scalars['Boolean']['input']>;
   per_user_limit?: InputMaybe<Scalars['Int']['input']>;
   pod_id?: InputMaybe<Scalars['ID']['input']>;
   product_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
   scope?: InputMaybe<CouponScope>;
+  /** STORE coupons only: list the code on the store's offers page; left out it stays private. */
+  show_on_store?: InputMaybe<Scalars['Boolean']['input']>;
   valid_from?: InputMaybe<Scalars['String']['input']>;
   valid_until?: InputMaybe<Scalars['String']['input']>;
 };

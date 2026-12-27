@@ -7,6 +7,8 @@ import { StoreCartModel, StoreWishlistModel, type IStoreCart } from './storeCart
 import { StoreStockAlertModel } from './storeReturn.model';
 import { getStoreSettings } from './storeSettings.model';
 import { cardsFor, listedFilter } from './store.catalog.service';
+import { mergeBreedVotes } from './store.breeds.service';
+import { liveComboById } from './store.combos.service';
 import { lineOut, priceStoreCart, resolveStoreLines } from './store.pricing';
 import { availableFor, findVariant } from './store.product';
 import { badInput, guestKeyOf, resolveOwner, round2, toObjectId, type StoreOwner } from './store.shared';
@@ -50,6 +52,8 @@ async function cartView(cart: IStoreCart, userId: string | null) {
     items_total: goods,
     mrp_total: priced.mrp_total,
     savings: priced.savings,
+    combo_discount: priced.combo_discount,
+    combos: priced.combos,
     coupon_code: priced.coupon_code ?? '',
     coupon_discount: priced.coupon_discount,
     coupon_error: priced.coupon_error,
@@ -80,6 +84,20 @@ async function assertAddable(productId: Types.ObjectId, variantId: string) {
 const sameLine = (item: { product_id: Types.ObjectId; variant_id: string }, id: Types.ObjectId, variantId: string) =>
   String(item.product_id) === String(id) && (item.variant_id ?? '') === variantId;
 
+/** Put units of one product on the cart document, checked but not yet saved. */
+async function putInCart(cart: IStoreCart, productId: unknown, variant: string, qty: number) {
+  const id = assertProductId(String(productId));
+  const product = await assertAddable(id, variant);
+  if (availableFor(product as any, findVariant(product as any, variant)) <= 0) badInput('This product is out of stock');
+  const existing = cart.items.find((i) => sameLine(i, id, variant));
+  if (existing) existing.qty += qty;
+  else {
+    if (cart.items.length >= MAX_CART_LINES) badInput('Your cart is full — check out or remove something first');
+    cart.items.push({ product_id: id, variant_id: variant, qty, added_at: new Date() });
+  }
+  cart.last_activity_at = new Date();
+}
+
 export const storeCartService = {
   async get(ctx: GraphQLContext, token?: string | null) {
     const owner = resolveOwner(ctx, token);
@@ -88,21 +106,18 @@ export const storeCartService = {
 
   async add(ctx: GraphQLContext, token: string | null | undefined, productId: string, variantId: string, qty: number) {
     const owner = resolveOwner(ctx, token);
-    const id = assertProductId(productId);
-    const variant = String(variantId ?? '');
-    const product = await assertAddable(id, variant);
-    const units = Math.max(1, Math.floor(Number(qty) || 1));
-    if (availableFor(product as any, findVariant(product as any, variant)) <= 0) {
-      badInput('This product is out of stock');
-    }
     const cart = await cartOf(owner);
-    const existing = cart.items.find((i) => sameLine(i, id, variant));
-    if (existing) existing.qty += units;
-    else {
-      if (cart.items.length >= MAX_CART_LINES) badInput('Your cart is full — check out or remove something first');
-      cart.items.push({ product_id: id, variant_id: variant, qty: units, added_at: new Date() });
-    }
-    cart.last_activity_at = new Date();
+    await putInCart(cart, productId, variantId, Math.max(1, Math.floor(Number(qty) || 1)));
+    await cart.save();
+    return cartView(cart, ctx.user?.id ?? null);
+  },
+
+  /** Put one full set of a combo in the cart: all of its products, or none. */
+  async addCombo(ctx: GraphQLContext, token: string | null | undefined, comboId: string) {
+    const owner = resolveOwner(ctx, token);
+    const combo = await liveComboById(comboId);
+    const cart = await cartOf(owner);
+    for (const item of combo.items) await putInCart(cart, item.product_id, item.variant_id, item.qty);
     await cart.save();
     return cartView(cart, ctx.user?.id ?? null);
   },
@@ -179,6 +194,7 @@ export const storeCartService = {
         );
       }
       await StoreWishlistModel.deleteOne({ owner_key: guestKey });
+      await mergeBreedVotes(guestKey, owner.owner_key);
     }
     cart.last_activity_at = new Date();
     await cart.save();

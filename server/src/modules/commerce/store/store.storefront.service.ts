@@ -15,6 +15,8 @@ import { cardsFor, listedFilter, storeCatalogService, type StoreSort } from './s
 import { findVariant, listingOf, unitPriceOf } from './store.product';
 import { parcelOf } from '@modules/venues/inventory/inventory.packaging';
 import { storeBlogPosts } from './store.blog.service';
+import { storeBreeds } from './store.breeds.service';
+import { storeCombos } from './store.combos.service';
 import { storeHomeReviews } from './store.homeReviews.service';
 import { iso, round2, toObjectId } from './store.shared';
 
@@ -255,6 +257,8 @@ async function resolveSection(section: Doc) {
     tabs: [] as Awaited<ReturnType<typeof productTabs>>,
     posts: [] as Awaited<ReturnType<typeof storeBlogPosts>>,
     reviews: [] as Awaited<ReturnType<typeof storeHomeReviews>>,
+    combos: [] as Awaited<ReturnType<typeof storeCombos>>,
+    breeds: [] as Awaited<ReturnType<typeof storeBreeds>>,
     discount_tiers: (section.discount_tiers ?? []) as number[],
     ends_at: iso(section.ends_at),
   };
@@ -290,6 +294,10 @@ async function resolveSection(section: Doc) {
       return { ...base, posts: await storeBlogPosts(8) };
     case 'REVIEWS':
       return { ...base, reviews: await storeHomeReviews() };
+    case 'COMBOS':
+      return { ...base, combos: await storeCombos(section.product_limit) };
+    case 'BREEDS':
+      return { ...base, breeds: await storeBreeds(section.product_limit) };
     case 'CATEGORY_ICONS':
       // Circles the operator built (own picture and link each) replace the category list.
       return base.items.length > 0 ? base : { ...base, categories: await sectionCategories(section) };

@@ -89,6 +89,7 @@ export const storeTypeDefs = /* GraphQL */ `
   enum StoreSectionPage {
     HOME
     DEALS
+    ABOUT
   }
 
   type StorePaymentBadge {
@@ -534,6 +535,10 @@ export const storeTypeDefs = /* GraphQL */ `
     BLOG
     "Approved reviews of products and of the store (4 and 5 stars), in reviews."
     REVIEWS
+    "The live combos: products sold together for less, in combos."
+    COMBOS
+    "Round breed photos shoppers tap to say which one they have, in breeds."
+    BREEDS
   }
 
   "One tab of a PRODUCT_TABS section."
@@ -697,6 +702,10 @@ export const storeTypeDefs = /* GraphQL */ `
     posts: [StoreBlogPost!]!
     "REVIEWS: what shoppers wrote."
     reviews: [StoreHomeReview!]!
+    "COMBOS: the live combos."
+    combos: [StoreCombo!]!
+    "BREEDS: the breeds to pick from."
+    breeds: [StoreBreed!]!
   }
 
   type StorePetTypePage {
@@ -795,6 +804,110 @@ export const storeTypeDefs = /* GraphQL */ `
     issue: StoreLineIssue
   }
 
+  enum StoreComboOfferType {
+    "offer_value percent off the set."
+    PERCENT
+    "The whole set for offer_value rupees."
+    FIXED_PRICE
+  }
+
+  "Products sold together for less. The saving comes off any cart holding the full set, with no code."
+  type StoreCombo {
+    id: ID!
+    name: String!
+    slug: String!
+    description: String!
+    "A picture of the set; blank shows the products' own."
+    image_url: String!
+    offer_type: StoreComboOfferType!
+    offer_value: Float!
+    "Whether a coupon may also come off the products in the set."
+    allow_coupon: Boolean!
+    "The products of one set, at today's prices; quantity is how many of each."
+    items: [StoreCartLine!]!
+    "What the set costs bought one by one."
+    items_total: Float!
+    "What it costs together."
+    price: Float!
+    saving: Float!
+    "Every product is in stock for one set."
+    available: Boolean!
+    starts_at: String
+    ends_at: String
+    is_active: Boolean!
+    sort_order: Int!
+  }
+
+  "A combo the cart earned."
+  type StoreAppliedCombo {
+    combo_id: ID!
+    name: String!
+    slug: String!
+    "How many full sets the cart holds."
+    times: Int!
+    saving: Float!
+  }
+
+  "A code the store shows to every shopper."
+  type StorePublicCoupon {
+    code: String!
+    description: String!
+    discount_pct: Float!
+    min_order_amount: Float!
+    new_customers_only: Boolean!
+    valid_until: String
+    for_all_products: Boolean!
+    "Some of the products it is for; empty when it is for all of them."
+    products: [StoreProductCard!]!
+  }
+
+  "The first-order popup, while it is on and its code works."
+  type StoreOfferPopup {
+    "The coupon's own percentage."
+    discount_pct: Float!
+    min_order_amount: Float!
+    new_customers_only: Boolean!
+    delay_seconds: Int!
+    body: String!
+    gift_label: String!
+    "The words beside each permission box; both boxes start empty."
+    whatsapp_text: String!
+    email_text: String!
+  }
+
+  input StoreClaimOfferInput {
+    name: String!
+    "A 10-digit mobile number or an email address."
+    contact: String!
+    "True only when the person ticked the box themselves."
+    whatsapp_ok: Boolean!
+    email_ok: Boolean!
+  }
+
+  type StoreClaimedOffer {
+    code: String!
+    discount_pct: Float!
+    gift_label: String!
+    gift_url: String!
+  }
+
+  enum StoreBreedPet {
+    DOG
+    CAT
+  }
+
+  "A breed, and how many shoppers say they have one."
+  type StoreBreed {
+    id: ID!
+    name: String!
+    slug: String!
+    pet: StoreBreedPet!
+    image_url: String!
+    votes: Int!
+    is_active: Boolean!
+    sort_order: Int!
+  }
+
   type StoreCart {
     id: ID!
     lines: [StoreCartLine!]!
@@ -802,6 +915,9 @@ export const storeTypeDefs = /* GraphQL */ `
     items_total: Float!
     mrp_total: Float!
     savings: Float!
+    "What the combos in the cart take off."
+    combo_discount: Float!
+    combos: [StoreAppliedCombo!]!
     coupon_code: String!
     coupon_discount: Float!
     coupon_error: String
@@ -843,6 +959,9 @@ export const storeTypeDefs = /* GraphQL */ `
     items_total: Float!
     mrp_total: Float!
     savings: Float!
+    "What the combos in the cart take off; already inside total."
+    combo_discount: Float!
+    combos: [StoreAppliedCombo!]!
     coupon_code: String!
     coupon_discount: Float!
     coupon_error: String
@@ -1192,6 +1311,20 @@ export const storeTypeDefs = /* GraphQL */ `
     storeBlogPosts(limit: Int): [StoreBlogPost!]!
     "A blog post by slug; null when there is none, or it is not live."
     storeBlogPost(slug: String!): StoreBlogPost
+    "The first-order popup; null while it is off."
+    storeOfferPopup: StoreOfferPopup
+    "What the operator says goes well with a product."
+    storeProductPairs(product_id: ID!): [StoreProductCard!]!
+    "Up to two products worth adding to this cart."
+    storeCartSuggestions(cart_token: String): [StoreProductCard!]!
+    "The live combos, in the operator's order."
+    storeCombos: [StoreCombo!]!
+    "The codes the operator shows on the store, best first."
+    storeCoupons: [StorePublicCoupon!]!
+    "The breeds on the breed page, in the operator's order."
+    storeBreeds: [StoreBreed!]!
+    "The ids of the breeds this shopper has said they have."
+    storeMyBreeds(cart_token: String): [ID!]!
     "Whether the operator's pincode list allows delivery there — instant, no courier call."
     storePincodeServiceable(pincode: String!): StorePincodeCheck!
     storeDeliveryCheck(product_id: ID!, variant_id: ID, pincode: String!): StoreDeliveryCheck!
@@ -1217,6 +1350,12 @@ export const storeTypeDefs = /* GraphQL */ `
 
   extend type Mutation {
     storeAddToCart(cart_token: String, product_id: ID!, variant_id: String, qty: Int!): StoreCart!
+    "Put one full set of a combo in the cart."
+    storeAddComboToCart(cart_token: String, combo_id: ID!): StoreCart!
+    "Ask for the popup's code. It is given whether or not offers are agreed to."
+    storeClaimOffer(input: StoreClaimOfferInput!): StoreClaimedOffer!
+    "Say you have a breed (voted true) or take it back; repeating it changes nothing. Answers with the breed's new count."
+    storeVoteBreed(cart_token: String, breed_id: ID!, voted: Boolean!): StoreBreed!
     "Set a line's quantity; 0 removes it."
     storeSetCartQty(cart_token: String, product_id: ID!, variant_id: String, qty: Int!): StoreCart!
     storeClearCart(cart_token: String): StoreCart!

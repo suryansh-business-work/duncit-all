@@ -23,6 +23,10 @@ export const couponTypeDefs = /* GraphQL */ `
     is_active: Boolean!
     "STORE coupons only: the products the code applies to. Empty = the whole store."
     product_ids: [ID!]!
+    "STORE coupons only: listed on the store's offers page."
+    show_on_store: Boolean!
+    "STORE coupons only: refused to anyone who has already ordered from the store."
+    new_customers_only: Boolean!
     created_at: String!
     updated_at: String!
   }
@@ -115,6 +119,10 @@ export const couponTypeDefs = /* GraphQL */ `
     is_active: Boolean
     "STORE coupons only: limit the code to these products. Empty = the whole store."
     product_ids: [ID!]
+    "STORE coupons only: list the code on the store's offers page; left out it stays private."
+    show_on_store: Boolean
+    "STORE coupons only: only for a shopper's first order from the store."
+    new_customers_only: Boolean
   }
 
   input UpdateCouponInput {
@@ -130,6 +138,10 @@ export const couponTypeDefs = /* GraphQL */ `
     min_order_amount: Float
     is_active: Boolean
     product_ids: [ID!]
+    "STORE coupons only: list the code on the store's offers page; left out it stays private."
+    show_on_store: Boolean
+    "STORE coupons only: only for a shopper's first order from the store."
+    new_customers_only: Boolean
   }
 
   extend type Query {

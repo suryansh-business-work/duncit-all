@@ -96,11 +96,13 @@ export type StoreHomeSectionKind =
   | 'TRUST_BAND'
   | 'VIDEO'
   | 'BLOG'
-  | 'REVIEWS';
+  | 'REVIEWS'
+  | 'COMBOS'
+  | 'BREEDS';
 
 /** The storefront pages whose blocks the operator arranges in Sections. */
-export type StoreSectionPage = 'HOME' | 'DEALS';
-export const STORE_SECTION_PAGES: StoreSectionPage[] = ['HOME', 'DEALS'];
+export type StoreSectionPage = 'HOME' | 'DEALS' | 'ABOUT';
+export const STORE_SECTION_PAGES: StoreSectionPage[] = ['HOME', 'DEALS', 'ABOUT'];
 
 export const STORE_HOME_SECTION_KINDS: StoreHomeSectionKind[] = [
   'HERO_SLIDER',
@@ -126,6 +128,8 @@ export const STORE_HOME_SECTION_KINDS: StoreHomeSectionKind[] = [
   'VIDEO',
   'BLOG',
   'REVIEWS',
+  'COMBOS',
+  'BREEDS',
 ];
 
 /** Where a PRODUCT_SLIDER takes its products from. */

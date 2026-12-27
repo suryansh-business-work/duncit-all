@@ -18,6 +18,7 @@ import { factNames, factsMissing } from './store.facts';
 import { EMPTY_PRODUCT_FACTS, type IStoreProductFacts } from './store.listing.model';
 import { nextPriceTrail, type StorePricedUnit } from './store.priceHistory';
 import { listingOf, totalAvailable } from './store.product';
+import { MAX_PAIRS } from './store.pairs.service';
 import { badInput, checkedLink, cleanList, iso, nonNegative, notFound, secretKey, slugify, toObjectId, toObjectIds } from './store.shared';
 
 /**
@@ -144,6 +145,7 @@ const productDetail = (p: Doc) => {
     return_window_days: s.return_window_days,
     max_per_order: s.max_per_order,
     offer_text: s.offer_text,
+    pairs_with: s.pairs_with.map(String),
     faqs: s.faqs.map((f) => ({ question: f.question, answer: f.answer })),
     sale_price: p.sale_price ?? 0,
     sale_starts_at: iso(p.sale_starts_at),
@@ -417,6 +419,10 @@ async function listingFields(doc: IStoreProduct, input: Doc, publishing: boolean
     return_window_days: returnWindow === null ? null : nonNegative(returnWindow),
     max_per_order: Math.floor(nonNegative(input.max_per_order)),
     offer_text: String(input.offer_text ?? '').trim().slice(0, 80),
+    // Not sent (an older console) keeps the picks; a product never goes with itself.
+    pairs_with: Array.isArray(input.pairs_with)
+      ? toObjectIds(input.pairs_with).filter((id) => !id.equals(doc._id)).slice(0, MAX_PAIRS)
+      : current.pairs_with,
     faqs: faqsOf(input.faqs),
     facts: factsOf(input.facts, current.facts),
     listed_at: current.listed_at ?? (publishing ? new Date() : null),

@@ -574,6 +574,8 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     max_per_order: Int!
     "A short offer line shown beside the price, e.g. Buy 2, get 1 free."
     offer_text: String!
+    "The products picked to go with this one."
+    pairs_with: [ID!]!
     faqs: [StoreFaq!]!
     "Charged instead of price inside the sale window; 0 = none."
     sale_price: Float!
@@ -675,6 +677,8 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     return_window_days: Int
     max_per_order: Int
     offer_text: String
+    "Up to three products that go well with it; left out, the picks stay as they are."
+    pairs_with: [ID!]
     faqs: [StoreFaqInput!]
     "Below price; needs sale_ends_at. With variants, set it on each variant instead."
     sale_price: Float
@@ -777,6 +781,90 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     seo_description: String
   }
 
+  input StoreComboItemInput {
+    product_id: ID!
+    "The size or colour in the set; required for a product that has them."
+    variant_id: String
+    "1 to 10; left out it is 1."
+    qty: Int
+  }
+
+  input StoreComboInput {
+    name: String!
+    slug: String
+    description: String
+    image_url: String
+    offer_type: StoreComboOfferType!
+    "Percent off the set (1 to 90), or the set's price in rupees."
+    offer_value: Float!
+    "Let coupons come off the products in the set too. Off unless true."
+    allow_coupon: Boolean
+    "One to six products, at least two units in all."
+    items: [StoreComboItemInput!]!
+    starts_at: String
+    ends_at: String
+    is_active: Boolean
+  }
+
+  "The popup's settings."
+  type StoreOfferPopupSettings {
+    enabled: Boolean!
+    coupon_code: String!
+    delay_seconds: Int!
+    body: String!
+    gift_label: String!
+    gift_url: String!
+    whatsapp_text: String!
+    email_text: String!
+  }
+
+  input StoreOfferPopupInput {
+    enabled: Boolean!
+    "A store coupon's code. It must work today for the popup to be on."
+    coupon_code: String!
+    "20 to 600."
+    delay_seconds: Int!
+    body: String
+    gift_label: String
+    gift_url: String
+    whatsapp_text: String!
+    email_text: String!
+  }
+
+  enum StoreOfferChannel {
+    WHATSAPP
+    EMAIL
+  }
+
+  "Someone who asked for the popup's code. An agreed_at that is null means they did not say yes to that channel: do not write to them there."
+  type StoreOfferContact {
+    id: ID!
+    name: String!
+    email: String!
+    phone: String!
+    whatsapp_agreed_at: String
+    "The words they agreed to."
+    whatsapp_text: String!
+    email_agreed_at: String
+    email_text: String!
+    coupon_code: String!
+    created_at: String!
+  }
+
+  type StoreOfferContactTablePage {
+    rows: [StoreOfferContact!]!
+    total: Int!
+    page: Int!
+    page_size: Int!
+  }
+
+  input StoreBreedInput {
+    name: String!
+    pet: StoreBreedPet!
+    image_url: String!
+    is_active: Boolean
+  }
+
   type StoreOrderTablePage {
     rows: [ProductOrder!]!
     total: Int!
@@ -794,6 +882,7 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     coupon_code: String!
     coupon_discount: Float!
     coins_redeemed: Int!
+    combo_discount: Float!
     prepaid_discount: Float!
     cod_fee: Float!
     refunded_amount: Float!
@@ -1043,6 +1132,14 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     storeAdminBanners(kind: StoreBannerKind!): [StoreBanner!]!
     "Every post of the store's own blog, live or not."
     storeAdminBlogPosts: [StoreBlogPost!]!
+    "Every combo offer, live or not, priced from its products today."
+    storeAdminCombos: [StoreCombo!]!
+    "Every breed on the breed page with its votes, live or not."
+    storeAdminBreeds: [StoreBreed!]!
+    "The first-order popup's settings: whether it is on, its coupon code, timing and words."
+    storeAdminOfferPopup: StoreOfferPopupSettings!
+    "With agreed, only the people who said yes to that channel."
+    storeOfferContactsTable(query: TableQueryInput, agreed: StoreOfferChannel): StoreOfferContactTablePage!
     storeAdminPages: [StoreAdminPage!]!
     "Every live storefront page the store's data makes (pets, aisles, collections, brands, pages), for link pickers."
     storeAdminLinkTargets: [StoreLinkTarget!]!
@@ -1169,6 +1266,14 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     storeSaveBlogPost(id: ID, input: StoreBlogPostInput!): StoreBlogPost!
     storeDeleteBlogPost(id: ID!): Boolean!
     storeReorderBlogPosts(ids: [ID!]!): Boolean!
+    storeSaveCombo(id: ID, input: StoreComboInput!): StoreCombo!
+    storeDeleteCombo(id: ID!): Boolean!
+    storeReorderCombos(ids: [ID!]!): Boolean!
+    storeSaveBreed(id: ID, input: StoreBreedInput!): StoreBreed!
+    storeDeleteBreed(id: ID!): Boolean!
+    storeReorderBreeds(ids: [ID!]!): Boolean!
+    storeSaveOfferPopup(input: StoreOfferPopupInput!): StoreOfferPopupSettings!
+    storeDeleteOfferContact(id: ID!): Boolean!
     storeSavePage(id: ID, input: StorePageInput!): StoreAdminPage!
     storeDeletePage(id: ID!): Boolean!
     storeReorderPages(ids: [ID!]!): Boolean!

@@ -11,6 +11,11 @@ import { storePetPods } from './store.petPods.service';
 import { storeLiveBanners } from './store.banners.service';
 import { submitFeedback } from './store.feedback.service';
 import { storeBlogPost, storeBlogPosts } from './store.blog.service';
+import { myBreedVotes, storeBreeds, voteBreed } from './store.breeds.service';
+import { storeCombos } from './store.combos.service';
+import { storeCoupons } from './store.coupons.service';
+import { claimStoreOffer, storeOfferPopup } from './store.offer.service';
+import { cartSuggestions, pairsOf } from './store.pairs.service';
 import { storeCartService } from './store.cart.service';
 import {
   storeCheckoutService,
@@ -64,6 +69,13 @@ export const storeResolvers = {
     storeBanners: () => storeLiveBanners(),
     storeBlogPosts: (_p: unknown, a: { limit?: number | null }) => storeBlogPosts(Math.min(Math.max(a.limit ?? 60, 1), 60)),
     storeBlogPost: (_p: unknown, a: { slug: string }) => storeBlogPost(a.slug),
+    storeCombos: () => storeCombos(),
+    storeOfferPopup: () => storeOfferPopup(),
+    storeProductPairs: (_p: unknown, a: Args) => pairsOf(a.product_id),
+    storeCartSuggestions: (_p: unknown, a: Args, ctx: Ctx) => cartSuggestions(ctx, a.cart_token),
+    storeCoupons: () => storeCoupons(),
+    storeBreeds: () => storeBreeds(),
+    storeMyBreeds: (_p: unknown, a: Args, ctx: Ctx) => myBreedVotes(ctx, a.cart_token),
     storePetPods: (_p: unknown, a: { limit?: number | null; include_past?: boolean | null }) => storePetPods(a.limit, a.include_past),
     storeSearch: (_p: unknown, a: { input: StoreSearchInput }) => storeCatalogService.search(a.input ?? {}),
     storeProduct: (_p: unknown, a: Args) => storeCatalogService.productBySlug(a.slug),
@@ -106,6 +118,9 @@ export const storeResolvers = {
   Mutation: {
     storeAddToCart: (_p: unknown, a: Args, ctx: Ctx) =>
       storeCartService.add(ctx, a.cart_token, a.product_id, a.variant_id ?? '', a.qty),
+    storeAddComboToCart: (_p: unknown, a: Args, ctx: Ctx) => storeCartService.addCombo(ctx, a.cart_token, a.combo_id),
+    storeClaimOffer: (_p: unknown, a: Args, ctx: Ctx) => claimStoreOffer(ctx, a.input),
+    storeVoteBreed: (_p: unknown, a: Args, ctx: Ctx) => voteBreed(ctx, a.cart_token, a.breed_id, a.voted),
     storeSetCartQty: (_p: unknown, a: Args, ctx: Ctx) =>
       storeCartService.setQty(ctx, a.cart_token, a.product_id, a.variant_id ?? '', a.qty),
     storeClearCart: (_p: unknown, a: Args, ctx: Ctx) => storeCartService.clear(ctx, a.cart_token),

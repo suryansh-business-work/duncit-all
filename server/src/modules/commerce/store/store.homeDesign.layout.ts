@@ -1,18 +1,15 @@
 import type { IStoreHomeSection, IStoreSectionItem } from './storeMerch.model';
 import { StoreProductModel } from './storeProduct.model';
 import type { IStoreSettings } from './storeSettings.model';
-import { StoreCategoryModel, StorePetTypeModel } from './storeTaxonomy.model';
 
 /** A file of the storefront's own art, as this environment serves it. */
 export type ArtUrl = (file: string) => string;
 export type SectionDraft = Partial<Omit<IStoreHomeSection, 'items'>> & { items?: Partial<IStoreSectionItem>[] };
 
 const PUPPY_FOOD = 'dog-food';
-const DOG_HARNESS = 'duncit-dog-harness';
-const CAT_HARNESS = 'duncit-cat-harness';
-const DOG_WIPES = 'duncit-dog-wipes';
-/** The pet types the design has its own picture for. */
-const PET_ART: Record<string, string> = { dogs: 'dogs.webp', cats: 'cats.webp' };
+const SWEATER = 'duncit-winter-knit-dog-sweater';
+/** The four products the page opens its shelf with, by their page slug. */
+const PICKS = [PUPPY_FOOD, 'duncit-stainless-steel-pet-bowl', 'duncit-chicken-jerky-dog-treats', 'duncit-dog-harness'];
 
 const productLink = (slug: string) => `/p/${slug}`;
 
@@ -22,8 +19,6 @@ const cutOut = (url: string) => ({ image_url: url, dark_image_url: url });
 interface Shelf {
   /** Listed products by their page slug. */
   products: Map<string, IStoreHomeSection['product_ids'][number]>;
-  /** The live categories' page slugs. */
-  aisles: ReadonlySet<string>;
 }
 
 const slideOf = (art: ArtUrl, name: string, words: Partial<IStoreSectionItem>): Partial<IStoreSectionItem> => ({
@@ -31,23 +26,20 @@ const slideOf = (art: ArtUrl, name: string, words: Partial<IStoreSectionItem>): 
   ...cutOut(art(`hero-${name}.webp`)),
 });
 
-/** The hero: the food first, then each harness while the store sells it. */
+/** The hero: each slide opens with a question a pet parent has, and one place to answer it. */
 const heroOf = (art: ArtUrl, { products }: Shelf): SectionDraft => ({
   kind: 'HERO_SLIDER',
   title: 'Featured',
   items: [
+    ...(products.has(SWEATER)
+      ? [{ title: 'Shivers on winter walks?', subtitle: 'A knit sweater that keeps the chill off and stays put on the run.', cta_label: 'See the sweater', link: productLink(SWEATER), ...cutOut(art('product-sweater.webp')) }]
+      : []),
     slideOf(art, 'food', {
-      title: 'Good food. Happy tails.',
-      subtitle: 'Everyday meals and gear for dogs and cats, made by Duncit.',
-      cta_label: 'Shop bestsellers',
-      link: '/shop?sort=BESTSELLING',
+      title: 'Puppy won’t finish the bowl?',
+      subtitle: 'Real chicken first, then egg and milk. Start with a small pack.',
+      ...(products.has(PUPPY_FOOD) ? { cta_label: 'Try the small pack', link: productLink(PUPPY_FOOD) } : { cta_label: 'Shop food', link: '/shop' }),
     }),
-    ...(products.has(DOG_HARNESS)
-      ? [slideOf(art, 'walk', { title: 'Made for every walk', subtitle: 'A padded harness that stays put, from the park to the hills.', cta_label: 'See the dog harness', link: productLink(DOG_HARNESS) })]
-      : []),
-    ...(products.has(CAT_HARNESS)
-      ? [slideOf(art, 'cats', { title: 'Big adventures, little paws', subtitle: 'A light mesh harness for cats who like the view outside.', cta_label: 'See the cat harness', link: productLink(CAT_HARNESS) })]
-      : []),
+    slideOf(art, 'cats', { title: 'Who’s at home with you?', subtitle: 'Tap your breed and see how many others have one.', cta_label: 'Find your breed', link: '/breeds' }),
   ],
 });
 
@@ -86,62 +78,6 @@ const trustOf = (art: ArtUrl, settings: Pick<IStoreSettings, 'free_shipping_abov
   };
 };
 
-/** One tile per pet, with the design's picture where it has one and the pet's own otherwise. */
-async function petsOf(art: ArtUrl): Promise<SectionDraft> {
-  const pets = await StorePetTypeModel.find({ is_active: true }).sort({ sort_order: 1, name: 1 }).lean();
-  return {
-    kind: 'PET_TYPES',
-    title: 'Shop for your dog or cat',
-    items: pets.map((pet) => ({
-      title: pet.name,
-      link: `/pet/${pet.slug}`,
-      ...(PET_ART[pet.slug] ? cutOut(art(PET_ART[pet.slug])) : { image_url: pet.image_url }),
-    })),
-  };
-}
-
-const RANGES = [
-  { slug: 'pet-food', art: 'range-dog-food.webp', title: 'Dog food', subtitle: 'Dry bags and wet pouches, for puppies and grown-ups.', cta_label: 'Shop dog food' },
-  { slug: 'cat-foods', art: 'range-cat-food.webp', title: 'Cat food', subtitle: 'Real fish, crunchy or in gravy.', cta_label: 'Shop cat food' },
-  { slug: 'dogs-accessories', art: 'range-dog-gear.webp', title: 'Dog gear', subtitle: 'Collars, leashes, harnesses, beds and toys.', cta_label: 'Shop dog gear' },
-  { slug: 'cat-accessories', art: 'range-cat-gear.webp', title: 'Cat gear', subtitle: 'Collars with a bell, harnesses and things to scratch.', cta_label: 'Shop cat gear' },
-] as const;
-
-const rangesOf = (art: ArtUrl, { aisles }: Shelf): SectionDraft[] => {
-  const items = RANGES.filter((range) => aisles.has(range.slug)).map(({ slug, art: file, ...words }) => ({ ...words, link: `/c/${slug}`, ...cutOut(art(file)) }));
-  return items.length > 0 ? [{ kind: 'RANGE_SHOWCASE', title: 'Shop by aisle', items }] : [];
-};
-
-const puppyOf = ({ products }: Shelf): SectionDraft[] => {
-  const puppy = products.get(PUPPY_FOOD);
-  if (!puppy) return [];
-  return [
-    {
-      kind: 'PRODUCT_FEATURE',
-      title: 'Puppy food, real chicken first',
-      subtitle: 'Then egg and milk. No soya, corn, gluten or fillers.',
-      product_ids: [puppy],
-      items: [
-        { title: '30%', subtitle: 'protein' },
-        { title: '39', subtitle: 'essential nutrients' },
-        { title: '4', subtitle: 'pack sizes' },
-      ],
-    },
-  ];
-};
-
-const PROMOS = [
-  { slug: DOG_HARNESS, art: 'photo-dog-harness.jpg' },
-  { slug: CAT_HARNESS, art: 'photo-cat-harness.jpg' },
-  { slug: DOG_WIPES, art: 'photo-dog-wipes.jpg' },
-] as const;
-
-/** The design's photos; each name and price is its product's own of the day. */
-const promosOf = (art: ArtUrl, { products }: Shelf): SectionDraft[] => {
-  const items = PROMOS.filter((promo) => products.has(promo.slug)).map((promo) => ({ link: productLink(promo.slug), image_url: art(promo.art) }));
-  return items.length > 0 ? [{ kind: 'PROMO_BANNERS', title: 'Out all day, clean by dinner', items }] : [];
-};
-
 const FAQS = [
   ['How do I find the right collar or harness size?', 'Measure around the neck for a collar and around the widest part of the chest for a harness. Two fingers should slide under the strap. Each product page lists its sizes.'],
   ['How do I switch my pet to a new food?', 'Go slowly, over about a week. Start with a little of the new food mixed into the old one and add more each day. If your pet has a health condition, ask your vet first.'],
@@ -150,46 +86,51 @@ const FAQS = [
   ['What is a pet pod?', 'A small meetup for pets and their people: a walk, a playdate or a grooming day. You book a seat on Duncit and come along with your pet.'],
 ] as const;
 
-/** Every band of the design, top to bottom, leaving out the ones this store has nothing for. */
+const picksOf = ({ products }: Shelf): SectionDraft[] => {
+  const product_ids = PICKS.flatMap((slug) => products.get(slug) ?? []);
+  return product_ids.length > 0 ? [{ kind: 'PRODUCT_SLIDER', title: 'Start with these', product_source: 'MANUAL', product_ids, product_limit: PICKS.length }] : [];
+};
+
+/**
+ * The home page: eight bands at most, because shoppers stop scrolling early. A
+ * band with nothing in it (no combo, no review yet) does not show.
+ */
 export async function designSections(art: ArtUrl, settings: Pick<IStoreSettings, 'free_shipping_above' | 'returns_enabled'>): Promise<SectionDraft[]> {
-  const [products, categories] = await Promise.all([
-    StoreProductModel.find({ 'store.slug': { $in: [PUPPY_FOOD, DOG_HARNESS, CAT_HARNESS, DOG_WIPES] } }).select('store.slug').lean(),
-    StoreCategoryModel.find({ is_active: true }).select('slug').lean(),
-  ]);
-  const shelf: Shelf = { products: new Map(products.map((p) => [p.store.slug, p._id])), aisles: new Set(categories.map((c) => c.slug)) };
+  const products = await StoreProductModel.find({ 'store.slug': { $in: [...PICKS, SWEATER] } }).select('store.slug').lean();
+  const shelf: Shelf = { products: new Map(products.map((p) => [p.store.slug, p._id])) };
   return [
     heroOf(art, shelf),
     shortcutsOf(art),
-    await petsOf(art),
-    { kind: 'PRODUCT_TABS', title: 'Trending products' },
+    ...picksOf(shelf),
+    { kind: 'COMBOS', title: 'Better together', subtitle: 'Add the set and the saving comes off by itself.', product_limit: 3 },
+    { kind: 'BREEDS', title: 'Which one is yours?', subtitle: 'Tap your breed. See how many homes have one.', product_limit: 12 },
     trustOf(art, settings),
-    ...rangesOf(art, shelf),
-    ...puppyOf(shelf),
-    ...promosOf(art, shelf),
-    {
-      kind: 'VIDEO',
-      items: [
-        {
-          title: 'Less scrolling. More living.',
-          subtitle: 'Duncit gets people off the phone and out together. For the ones on four legs, that means better walks, better bowls and a few more friends at the park.',
-          ...cutOut(art('video-poster.webp')),
-          video_url: art('duncit-pets.mp4'),
-          cta_label: 'About Duncit',
-          link: '/pages/about',
-        },
-      ],
-    },
-    {
-      kind: 'RANGE_SHOWCASE',
-      title: 'Real pets. Real meetups.',
-      items: [
-        { title: 'Pet pods', subtitle: 'Small walks, playdates and grooming days near you, booked on Duncit.', cta_label: 'See pet pods', link: '/pet-pods', ...cutOut(art('community-pods.webp')) },
-        { title: 'Host a meetup', subtitle: 'Know a good park? Bring a few pet people together and we help with the rest.', cta_label: 'Talk to us', link: '/contact', ...cutOut(art('community-host.webp')) },
-      ],
-    },
+    { kind: 'BLOG', title: 'Pet care, made easier' },
     { kind: 'REVIEWS', title: 'What pet parents say' },
-    { kind: 'BLOG', title: 'Pet parenting, made easier' },
-    { kind: 'FAQS', title: 'Good to know', items: FAQS.map(([title, subtitle]) => ({ title, subtitle })) },
-    { kind: 'PET_PODS', title: 'Pet pods', subtitle: 'Small meetups for pets and their people, booked on Duncit.' },
   ];
 }
+
+/** The About page: the bands that tell the store's story, moved off the home page. */
+export const aboutSections = (art: ArtUrl): SectionDraft[] => [
+  {
+    kind: 'VIDEO',
+    items: [
+      {
+        title: 'Less scrolling. More living.',
+        subtitle: 'Duncit gets people off the phone and out together. For the ones on four legs, that means better walks, better bowls and a few more friends at the park.',
+        ...cutOut(art('video-poster.webp')),
+        video_url: art('duncit-pets.mp4'),
+      },
+    ],
+  },
+  {
+    kind: 'RANGE_SHOWCASE',
+    title: 'Real pets. Real meetups.',
+    items: [
+      { title: 'Pet pods', subtitle: 'Small walks, playdates and grooming days near you, booked on Duncit.', cta_label: 'See pet pods', link: '/pet-pods', ...cutOut(art('community-pods.webp')) },
+      { title: 'Host a meetup', subtitle: 'Know a good park? Bring a few pet people together and we help with the rest.', cta_label: 'Talk to us', link: '/contact', ...cutOut(art('community-host.webp')) },
+    ],
+  },
+  { kind: 'EARN_PROMO', title: 'Work with Duncit', subtitle: 'For venues, hosts, club admins and freelancers.' },
+  { kind: 'FAQS', title: 'Good to know', items: FAQS.map(([title, subtitle]) => ({ title, subtitle })) },
+];

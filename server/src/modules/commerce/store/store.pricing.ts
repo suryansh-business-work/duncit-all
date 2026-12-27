@@ -18,6 +18,8 @@ import {
   maxPerOrder,
   unitPriceOf,
 } from './store.product';
+import { combosOnCart, type AppliedCombo } from './store.combos.pricing';
+import { combosForProducts } from './storeCombo.model';
 import { badInput, round2 } from './store.shared';
 
 /**
@@ -26,7 +28,8 @@ import { badInput, round2 } from './store.shared';
  * order. The cart page, the checkout preview and the charge all run through
  * `priceStoreCart`, so the number a shopper saw is the number they pay.
  *
- * Order of deductions: coupon (on goods) → prepaid discount (on goods after
+ * Order of deductions: combos (on the products that make a set) → coupon (on
+ * the goods left at their own price) → prepaid discount (on goods after
  * the coupon) → shipping and the COD fee are added → Duncit Coins come off
  * last. GST is then extracted inclusive from what remains, exactly like the
  * pod shop, via the shared `computeQuote`.
@@ -348,6 +351,9 @@ export interface StoreQuote {
   items_total: number;
   mrp_total: number;
   savings: number;
+  /** What the combos in the cart take off, already inside every total below. */
+  combo_discount: number;
+  combos: AppliedCombo[];
   coupon_code: string | null;
   coupon_discount: number;
   coupon_error: string | null;
@@ -374,25 +380,35 @@ function codBlockFor(input: StoreQuoteInput, payable: number, shipping: StoreShi
   return null;
 }
 
+/** A cart line and how much of it a coupon may come off (none of a combo's price, unless allowed). */
+interface CouponLine {
+  product_id: string;
+  amount: number;
+}
+
+const sumOf = (lines: CouponLine[]) => round2(lines.reduce((sum, l) => sum + l.amount, 0));
+
 /**
  * The goods a coupon may take its percentage off: everything, or — for a code
  * limited to certain products — only the lines carrying those products.
  */
-async function couponBase(code: string, lines: StoreLine[], itemsTotal: number) {
+async function couponBase(code: string, lines: CouponLine[]) {
   const coupon = await CouponModel.findOne({ code: code.toUpperCase() }).select('product_ids').lean();
   const products = new Set((coupon?.product_ids ?? []).map(String));
-  if (products.size === 0) return { amount: itemsTotal, scoped: false };
-  const amount = round2(lines.filter((l) => products.has(l.product_id)).reduce((sum, l) => sum + l.gross, 0));
-  return { amount, scoped: true };
+  const own = products.size === 0 ? lines : lines.filter((l) => products.has(l.product_id));
+  return { amount: sumOf(own), inCart: own.length > 0 };
 }
 
 /** Evaluate a coupon on the goods; a bad code is reported, never thrown here. */
-async function couponOn(input: StoreQuoteInput, lines: StoreLine[], itemsTotal: number) {
+async function couponOn(input: StoreQuoteInput, lines: CouponLine[]) {
   const code = String(input.couponCode ?? '').trim();
   if (!code) return { code: null, discount: 0, error: null };
-  const base = await couponBase(code, lines, itemsTotal);
-  if (base.scoped && base.amount <= 0) {
+  const base = await couponBase(code, lines);
+  if (lines.length > 0 && !base.inCart) {
     return { code: null, discount: 0, error: 'This coupon applies to products that are not in your cart' };
+  }
+  if (base.inCart && base.amount <= 0) {
+    return { code: null, discount: 0, error: 'A coupon cannot be added to a combo price' };
   }
   const result = await couponService.evaluate(code, null, base.amount, input.userId ?? null, {
     channel: 'STORE',
@@ -411,13 +427,20 @@ function autoshipDiscountOn(lines: StoreLine[], autoship: AutoshipDiscount | nul
   return Math.floor((gross * autoship.pct) / 100);
 }
 
+/** An Autoship cycle has its own discount, so the combos stay out of it. */
+async function combosFor(input: StoreQuoteInput, lines: StoreLine[]) {
+  const combos = input.autoship || lines.length === 0 ? [] : await combosForProducts(lines.map((l) => l.product_id));
+  return combosOnCart(combos, lines);
+}
+
 export async function priceStoreCart(input: StoreQuoteInput): Promise<StoreQuote> {
   const s = input.settings;
   const buyable = input.lines.filter((l) => l.quantity > 0 && l.issue !== 'UNAVAILABLE' && l.issue !== 'VARIANT_GONE');
   const itemsTotal = round2(buyable.reduce((sum, l) => sum + l.gross, 0));
   const mrpTotal = round2(buyable.reduce((sum, l) => sum + (l.mrp || l.unit_cost) * l.quantity, 0));
-  const coupon = await couponOn(input, buyable, itemsTotal);
-  const afterCoupon = round2(itemsTotal - coupon.discount);
+  const combo = await combosFor(input, buyable);
+  const coupon = await couponOn(input, buyable.map((l, i) => ({ product_id: l.product_id, amount: combo.coupon_base[i] })));
+  const afterCoupon = round2(itemsTotal - combo.discount - coupon.discount);
   const cod = input.paymentMethod === 'COD';
   const prepaidDiscount =
     !cod && s.prepaid_discount_pct > 0 ? Math.floor((afterCoupon * s.prepaid_discount_pct) / 100) : 0;
@@ -440,6 +463,8 @@ export async function priceStoreCart(input: StoreQuoteInput): Promise<StoreQuote
     items_total: itemsTotal,
     mrp_total: mrpTotal,
     savings: round2(mrpTotal - itemsTotal),
+    combo_discount: combo.discount,
+    combos: combo.applied,
     coupon_code: coupon.code,
     coupon_discount: coupon.discount,
     coupon_error: coupon.error,
@@ -448,7 +473,7 @@ export async function priceStoreCart(input: StoreQuoteInput): Promise<StoreQuote
     shipping,
     cod_fee: codFee,
     coins_redeemed: coins.coinsRedeemed,
-    discount_total: round2(coupon.discount + prepaidDiscount + autoshipDiscount + coins.coinsRedeemed),
+    discount_total: round2(combo.discount + coupon.discount + prepaidDiscount + autoshipDiscount + coins.coinsRedeemed),
     original_total: original,
     quote: coins.quote,
     cod_block: codBlockFor(input, payable, shipping),

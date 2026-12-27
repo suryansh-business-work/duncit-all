@@ -26,6 +26,8 @@ const toPub = (c: ICoupon) => ({
   used_count: c.used_count,
   is_active: c.is_active,
   product_ids: (c.product_ids ?? []).map(String),
+  show_on_store: c.show_on_store === true,
+  new_customers_only: c.new_customers_only === true,
   created_at: c.created_at.toISOString(),
   updated_at: c.updated_at.toISOString(),
 });
@@ -130,6 +132,8 @@ function buildDoc(input: any) {
     min_order_amount: input.min_order_amount ?? 0,
     is_active: input.is_active !== false,
     product_ids: productIdsOf(input.scope, input.product_ids),
+    show_on_store: input.scope === 'STORE' && input.show_on_store === true,
+    new_customers_only: input.scope === 'STORE' && input.new_customers_only === true,
   };
 }
 
@@ -181,6 +185,10 @@ function couponTermsRejection(
   return null;
 }
 
+/** Whether this buyer has a paid (or booked cash-on-delivery) pet-store order behind them. */
+const hasStoreOrder = (redeemer: Record<string, unknown>) =>
+  PaymentModel.exists({ ...redeemer, 'metadata.source': 'store_checkout', $and: [CONSUMED_REDEMPTION] });
+
 async function evaluate(
   code: string,
   podId: string | null,
@@ -212,6 +220,9 @@ async function evaluate(
     });
     if (used >= coupon.per_user_limit) return fail('You have already used this coupon');
   }
+
+  if (coupon.new_customers_only && redeemer && (await hasStoreOrder(redeemer)))
+    return fail('This coupon is only for a first order');
 
   // A coupon comes off in WHOLE rupees, rounded DOWN. Paise are the reason a
   // ₹399 ticket at 10% used to leave ₹359.10 — a bill Duncit Coins (whole

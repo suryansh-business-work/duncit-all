@@ -366,6 +366,7 @@ export const storeOrderService = {
             coupon_code: payment.coupon_code ?? '',
             coupon_discount: payment.coupon_discount ?? 0,
             coins_redeemed: payment.coins_redeemed ?? 0,
+            combo_discount: Number(meta.store?.combo_discount) || 0,
             prepaid_discount: Number(meta.store?.prepaid_discount) || 0,
             cod_fee: Number(meta.store?.cod_fee) || 0,
             refunded_amount: Number(meta.refunded_amount) || 0,

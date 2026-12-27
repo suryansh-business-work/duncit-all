@@ -31,6 +31,10 @@ export interface ICoupon extends Document {
   is_active: boolean;
   /** STORE coupons only: the products the code applies to. Empty = the whole store. */
   product_ids: Types.ObjectId[];
+  /** STORE coupons only: list the code on the store's offers page. Off keeps it private. */
+  show_on_store: boolean;
+  /** STORE coupons only: refused to anyone who has already ordered from the store. */
+  new_customers_only: boolean;
   /** Uses taken by checkouts still open (coupon.holds.ts). Never read with the coupon. */
   holds?: ICouponHold[];
   created_at: Date;
@@ -52,6 +56,8 @@ const couponSchema = new Schema<ICoupon>(
     used_count: { type: Number, default: 0, min: 0 },
     is_active: { type: Boolean, default: true, index: true },
     product_ids: { type: [Schema.Types.ObjectId], ref: 'StoreProduct', default: [] },
+    show_on_store: { type: Boolean, default: false },
+    new_customers_only: { type: Boolean, default: false },
     holds: {
       type: [{ _id: false, payment_id: String, redeemer: String, expires_at: Date }],
       default: undefined,

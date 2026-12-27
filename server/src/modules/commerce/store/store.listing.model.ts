@@ -75,6 +75,8 @@ export interface IStoreListing {
   max_per_order: number;
   /** A short offer line beside the price ("Buy 2, get 1 free"); '' = none. */
   offer_text: string;
+  /** Up to three products the operator says go well with this one, for the cart and the product page. */
+  pairs_with: Types.ObjectId[];
   faqs: IStoreFaq[];
   facts: IStoreProductFacts;
   sold_count: number;
@@ -147,6 +149,7 @@ export const storeListingSchema = new Schema<IStoreListing>(
     return_window_days: { type: Number, default: null, min: 0, max: 365 },
     max_per_order: { type: Number, default: 0, min: 0 },
     offer_text: { type: String, default: '', trim: true, maxlength: 80 },
+    pairs_with: { type: [Schema.Types.ObjectId], ref: 'StoreProduct', default: [] },
     faqs: { type: [faqSchema], default: [] },
     facts: { type: factsSchema, default: () => ({}) },
     sold_count: { type: Number, default: 0, min: 0 },
@@ -193,6 +196,7 @@ export const EMPTY_STORE_LISTING: IStoreListing = {
   return_window_days: null,
   max_per_order: 0,
   offer_text: '',
+  pairs_with: [],
   faqs: [],
   facts: EMPTY_PRODUCT_FACTS,
   sold_count: 0,

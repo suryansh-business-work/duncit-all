@@ -151,9 +151,47 @@ const BLOG_INPUT: Record<string, string> = {
   'input.seo_description': SEO_DESCRIPTION,
 };
 
+const COMBO_INPUT: Record<string, string> = {
+  input: 'The whole combo: products sold together for less. The saving comes off any cart holding the full set, with no code.',
+  'input.name': 'Its name, e.g. Puppy starter. Up to 100 characters.',
+  'input.slug': SLUG,
+  'input.description': 'A line about the set. Up to 400 characters.',
+  'input.image_url': "A picture of the set (https). Blank shows the products' own photos.",
+  'input.offer_type': 'PERCENT takes offer_value percent off the set; FIXED_PRICE sells the whole set for offer_value rupees.',
+  'input.offer_value': 'The percent (1 to 90), or the price in rupees. A fixed price must be below what the products cost one by one.',
+  'input.allow_coupon': 'Let coupons come off the products in the set too. Off unless true: ask the user before turning it on, because two discounts then add up.',
+  'input.items': 'One to six products, at least two units in all.',
+  'input.items[].product_id': 'A product id from ecomm_store_store_admin_products_table.',
+  'input.items[].variant_id': 'The size or colour in the set, from the product; required when it has any.',
+  'input.items[].qty': 'How many of it, 1 to 10; left out it is 1.',
+  'input.starts_at': 'When it starts (ISO 8601); left out it starts now.',
+  'input.ends_at': 'When it ends (ISO 8601); left out it runs until switched off.',
+  'input.is_active': ACTIVE,
+};
+
+const BREED_INPUT: Record<string, string> = {
+  input: "A breed on the store's breed page. Votes come only from shoppers and cannot be sent.",
+  'input.name': 'The breed, e.g. Labrador. Up to 60 characters, and only once on the list.',
+  'input.pet': 'DOG or CAT.',
+  'input.image_url': 'A photo of the breed (https), shown in a circle: a square one with the face in the middle works best.',
+  'input.is_active': ACTIVE,
+};
+
+const POPUP_INPUT: Record<string, string> = {
+  input: 'The whole first-order popup. The discount it promises is read from the coupon, so it is not sent here.',
+  'input.enabled': 'On shows it to every visitor. Ask the user first.',
+  'input.coupon_code': 'A store coupon code from ecomm_store_store_coupons_table; it must work today for the popup to be on.',
+  'input.delay_seconds': 'How long someone is on the store before it shows, 20 to 600.',
+  'input.body': 'A line under the title. Up to 160 characters.',
+  'input.gift_label': 'What comes with the code, e.g. Winter care guide. Up to 80 characters.',
+  'input.gift_url': 'The https file the gift opens.',
+  'input.whatsapp_text': 'The words beside the WhatsApp box. They are kept with every yes; the box always starts empty.',
+  'input.email_text': 'The words beside the email box, kept the same way.',
+};
+
 const SECTION_INPUT: Record<string, string> = {
   input: 'The section: one band of the home or deals page.',
-  'input.kind': 'What it shows. FLASH_SALE needs ends_at; PRODUCT_FEATURE spotlights the first of product_ids with its facts as items; PET_PODS lists the upcoming pods of the clubs in the settings (pet_pod_clubs), or the latest past ones when none is coming up; FAQS lists questions, each item\'s title the question and its subtitle the answer; PRODUCT_TABS shows new arrivals and bestsellers in two tabs; TRUST_BAND lists its items as reasons to shop here, between a cat and a dog; VIDEO plays the first item\'s video_url beside its title, subtitle and button, with image_url as the poster; BLOG shows the latest posts of the store\'s blog; REVIEWS shows real 4 and 5 star reviews; a PROMO_BANNERS item linking to a product (/p/its-slug) fills a blank picture, title and subtitle with that product\'s photo, name and price.',
+  'input.kind': 'What it shows. FLASH_SALE needs ends_at; PRODUCT_FEATURE spotlights the first of product_ids with its facts as items; PET_PODS lists the upcoming pods of the clubs in the settings (pet_pod_clubs), or the latest past ones when none is coming up; FAQS lists questions, each item\'s title the question and its subtitle the answer; PRODUCT_TABS shows new arrivals and bestsellers in two tabs; TRUST_BAND lists its items as reasons to shop here, between a cat and a dog; VIDEO plays the first item\'s video_url beside its title, subtitle and button, with image_url as the poster; BLOG shows the latest posts of the store\'s blog; REVIEWS shows real 4 and 5 star reviews; COMBOS shows the live combos; BREEDS shows breeds to tap; a PROMO_BANNERS item linking to a product (/p/its-slug) fills a blank picture, title and subtitle with that product\'s photo, name and price.',
   'input.title': 'Its heading. Up to 120 characters.',
   'input.subtitle': 'The line under the heading. Up to 240 characters.',
   'input.items': 'The tiles or slides of a slider, banner or USP strip, in order. At most 24 are kept; the list sent replaces the old one.',
@@ -322,7 +360,7 @@ export const STORE_ADMIN_DOCS: FieldDocs = {
     args: { ids: REORDER_IDS, 'ids[]': 'A collection id from ecomm_store_store_admin_collections.' },
   },
   'MUTATION:storeSaveSection': {
-    summary: `${OPS} Create (no id) or update a section of the store's home or deals page: a hero slider, a product slider, a flash sale, banners and the like. Live at once while active and inside its dates. On an update a field left out is cleared, except page.`,
+    summary: `${OPS} Create (no id) or update a section of the store's home, deals or about page: a hero slider, a product slider, a flash sale, banners and the like. Live at once while active and inside its dates. On an update a field left out is cleared, except page.`,
     args: {
       id: 'The section to update, from ecomm_store_store_admin_sections; leave it out to create one.',
       ...SECTION_INPUT,
@@ -359,6 +397,57 @@ export const STORE_ADMIN_DOCS: FieldDocs = {
   'MUTATION:storeReorderBanners': {
     summary: `${OPS} Set the order of the store's strips, or of its page banners, first on top.`,
     args: { ids: REORDER_IDS, 'ids[]': 'A banner id from ecomm_store_store_admin_banners.' },
+  },
+  'MUTATION:storeSaveCombo': {
+    summary: `${OPS} Create (no id) or update a combo offer. A live one changes what shoppers pay at once. ${FULL_SAVE}`,
+    args: { id: 'The combo to update, from ecomm_store_store_admin_combos; leave it out to create one.', ...COMBO_INPUT },
+  },
+  'MUTATION:storeDeleteCombo': {
+    summary: `${OPS} Delete a combo for good; switch it off to keep it.`,
+    args: { id: 'The combo, from ecomm_store_store_admin_combos.' },
+  },
+  'MUTATION:storeReorderCombos': {
+    summary: `${OPS} Set the order the combos appear in.`,
+    args: { ids: REORDER_IDS, 'ids[]': 'A combo id from ecomm_store_store_admin_combos.' },
+  },
+  'MUTATION:storeSaveBreed': {
+    summary: `${OPS} Create (no id) or update a breed on the breed page; its votes stay.`,
+    args: { id: 'The breed to update, from ecomm_store_store_admin_breeds; leave it out to create one.', ...BREED_INPUT },
+  },
+  'MUTATION:storeDeleteBreed': {
+    summary: `${OPS} Delete a breed and every vote for it, for good; switch it off to keep them.`,
+    args: { id: 'The breed, from ecomm_store_store_admin_breeds.' },
+  },
+  'MUTATION:storeReorderBreeds': {
+    summary: `${OPS} Set the order the breeds appear in.`,
+    args: { ids: REORDER_IDS, 'ids[]': 'A breed id from ecomm_store_store_admin_breeds.' },
+  },
+  'MUTATION:storeSaveOfferPopup': { summary: `${OPS} Save the first-order popup: its code, its timing and its words.`, args: POPUP_INPUT },
+  'MUTATION:storeDeleteOfferContact': {
+    summary: `${OPS} Forget someone who asked for the popup's code, for good: their name, contact and what they agreed to.`,
+    args: { id: 'The contact, from ecomm_store_store_offer_contacts_table.' },
+  },
+  'QUERY:storeOfferContactsTable': {
+    summary: `${OPS} The people who asked for the popup's code. Write only to a person whose agreed_at for that channel is set.`,
+    args: { agreed: 'WHATSAPP or EMAIL lists only the people who said yes to that channel.' },
+  },
+  'MUTATION:storeAddComboToCart': {
+    summary: 'Put one full set of a combo in the cart: all of its products, or none when one is sold out.',
+    args: { cart_token: CART_TOKEN, combo_id: 'The combo, from ecomm_store_store_combos.' },
+  },
+  'MUTATION:storeVoteBreed': {
+    summary: 'Say the person has a breed, or take it back. Repeating it changes nothing. Only for what the person said themselves.',
+    args: { cart_token: CART_TOKEN, breed_id: 'The breed, from ecomm_store_store_breeds.', voted: 'True to say they have one, false to take it back.' },
+  },
+  'MUTATION:storeClaimOffer': {
+    summary: "Ask for the first-order popup's code. The code is given either way: set a box to true only when the person said yes to that channel themselves.",
+    args: {
+      input: 'Who is asking.',
+      'input.name': 'Their name.',
+      'input.contact': 'Their 10-digit mobile number or their email address.',
+      'input.whatsapp_ok': 'Whether they themselves agreed to offers on WhatsApp. Never assume it.',
+      'input.email_ok': 'Whether they themselves agreed to offers by email. Never assume it.',
+    },
   },
   'MUTATION:storeSaveBlogPost': {
     summary: `${OPS} Create (no id) or update a post on the pet store's own blog. ${FULL_SAVE}`,

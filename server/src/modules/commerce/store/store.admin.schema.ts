@@ -275,11 +275,26 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     slug: String!
   }
 
+  "Where a filter's options come from."
+  enum StoreFacetSource {
+    "Typed under Filters."
+    OPTIONS
+    "Every breed listed under Breeds."
+    BREEDS
+    "The colours or sizes the products' own versions come in; the filter's slug names which."
+    VARIANTS
+  }
+
   type StoreFacet {
     id: ID!
     name: String!
     slug: String!
     options: [StoreFacetOption!]!
+    source: StoreFacetSource!
+    "A product with nothing chosen suits every option."
+    blank_suits_all: Boolean!
+    "The pets it is a filter for; empty = every pet."
+    pet_type_ids: [ID!]!
     sort_order: Int!
     is_active: Boolean!
   }
@@ -292,7 +307,11 @@ export const storeAdminTypeDefs = /* GraphQL */ `
   input StoreFacetInput {
     name: String!
     slug: String
+    "Needed for OPTIONS; the other sources fill their own list."
     options: [StoreFacetOptionInput!]!
+    source: StoreFacetSource
+    blank_suits_all: Boolean
+    pet_type_ids: [ID!]
     is_active: Boolean
   }
 

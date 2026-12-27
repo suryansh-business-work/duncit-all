@@ -223,8 +223,33 @@ export const storeTypeDefs = /* GraphQL */ `
     image_url: String!
   }
 
+  "One filter in a pet's menu, with the options that lead to some product."
+  type StoreMenuGroup {
+    name: String!
+    "The filter's slug."
+    facet: String!
+    options: [StoreFacetOptionCount!]!
+  }
+
+  type StoreMenuBreed {
+    id: ID!
+    name: String!
+    slug: String!
+    image_url: String!
+  }
+
+  "What a pet's menu offers beside its aisles."
+  type StorePetMenu {
+    pet_type_id: ID!
+    groups: [StoreMenuGroup!]!
+    "The slug of the filter the breeds belong to; blank when the store has none."
+    breed_facet: String!
+    breeds: [StoreMenuBreed!]!
+  }
+
   type StoreNavigation {
     pet_types: [StorePetType!]!
+    pet_menus: [StorePetMenu!]!
     categories: [StoreCategoryNode!]!
     collections: [StoreCollectionLink!]!
     "The store's own pages that show in the footer, in order."

@@ -1,3 +1,4 @@
+import { activeFacets, blankCounts, carriedCounts, facetClause, facetPanel, resolveFacets, type BlankRow, type CarriedRow, type ResolvedFacet } from './store.facets';
 import { Types, type PipelineStage } from 'mongoose';
 import { ProductReviewModel, SHOWN_REVIEWS } from '@modules/venues/productReview/productReview.model';
 import { productReviewService } from '@modules/venues/productReview/productReview.service';
@@ -255,23 +256,14 @@ async function flashSaleClause(sectionId: string, now: Date): Promise<Record<str
 type Clause = Record<string, unknown>;
 
 /** One chosen facet, kept apart so its own options can be counted without it. */
-interface FacetClause {
-  facet_id: Types.ObjectId | null;
+interface ChosenFacet {
+  slug: string;
+  values: string[];
   clause: Clause;
 }
 
 /** Products that carry every clause; none given matches all. */
 const matching = (...clauses: Clause[]): PipelineStage.FacetPipelineStage[] => (clauses.length ? [{ $match: { $and: clauses } }] : []);
-
-/** How many products carry each option of a facet (`only` one, or all but the chosen ones). */
-const facetCounts = (only: Clause): PipelineStage.FacetPipelineStage[] => [
-  { $unwind: '$store.facet_values' },
-  { $match: only },
-  { $unwind: '$store.facet_values.values' },
-  { $group: { _id: { f: '$store.facet_values.facet_id', v: '$store.facet_values.values' }, count: { $sum: 1 } } },
-];
-
-const facetKey = (index: number) => `facet_${index}`;
 
 /** Everything the shelf is narrowed to BEFORE the derived columns exist. */
 async function preFilter(input: StoreSearchInput, now: Date) {
@@ -318,16 +310,14 @@ async function petClause(slug: string | null | undefined): Promise<Clause[]> {
   return [{ 'store.pet_type_ids': pet?._id ?? null }];
 }
 
-/** One `$elemMatch` per chosen facet: a product must carry one of the values. */
-async function facetClauses(facets: StoreFacetFilter[] | null | undefined): Promise<FacetClause[]> {
-  const chosen = (facets ?? []).filter((f) => f.facet && f.values?.length);
-  if (chosen.length === 0) return [];
-  const defs = await StoreFacetModel.find({ slug: { $in: chosen.map((f) => f.facet) } }).select('_id slug');
-  const idBySlug = new Map(defs.map((d) => [d.slug, d._id]));
-  return chosen.map((f) => {
-    const facet_id = idBySlug.get(f.facet) ?? null;
-    return { facet_id, clause: { 'store.facet_values': { $elemMatch: { facet_id, values: { $in: f.values } } } } };
-  });
+/** One clause per chosen facet; a filter the store does not have matches nothing. */
+function chosenFacets(defs: ResolvedFacet[], facets: StoreFacetFilter[] | null | undefined): ChosenFacet[] {
+  return (facets ?? [])
+    .filter((f) => f.facet && f.values?.length)
+    .map((f) => {
+      const def = defs.find((d) => d.slug === f.facet);
+      return { slug: f.facet, values: f.values, clause: def ? facetClause(def, f.values) : { _id: null } };
+    });
 }
 
 /** The price filter, on its own: the range on offer is counted without it. */
@@ -348,40 +338,15 @@ function postFilter(input: StoreSearchInput, collectionPost: Record<string, unkn
   return post;
 }
 
-type FacetCount = { _id: { f: Types.ObjectId; v: string }; count: number };
-
 interface SearchFacetRows {
   items: any[];
   total: { n: number }[];
   price: { min: number; max: number }[];
   brands: { _id: Types.ObjectId; name: string; count: number }[];
-  facets: FacetCount[];
   pets: { _id: Types.ObjectId; count: number }[];
   on_sale: { n: number }[];
-  /** `facet_0`, `facet_1`…: the options of each chosen facet. */
+  /** `carried_0`, `blank_0`…: each filter's options, and the products it says nothing about. */
   [facet: string]: unknown[];
-}
-
-/** Turn the raw facet counts into the filter panel: every active facet, its options with counts. */
-async function facetPanel(rows: FacetCount[], selected: StoreFacetFilter[]) {
-  const counts = new Map(rows.map((r) => [`${String(r._id.f)}|${r._id.v}`, r.count]));
-  const defs = await StoreFacetModel.find({ is_active: true }).sort({ sort_order: 1, name: 1 }).lean();
-  const chosen = new Map(selected.map((s) => [s.facet, new Set(s.values)]));
-  return defs
-    .map((d) => ({
-      id: String(d._id),
-      name: d.name,
-      slug: d.slug,
-      options: d.options
-        .map((o) => ({
-          label: o.label,
-          slug: o.slug,
-          count: counts.get(`${String(d._id)}|${o.slug}`) ?? 0,
-          selected: chosen.get(d.slug)?.has(o.slug) ?? false,
-        }))
-        .filter((o) => o.count > 0 || o.selected),
-    }))
-    .filter((d) => d.options.length > 0);
 }
 
 async function petPanel(rows: SearchFacetRows['pets'], selected: string | null | undefined) {
@@ -414,7 +379,8 @@ export const storeCatalogService = {
     const after = postFilter(input, post);
     if (Object.keys(after).length) pipeline.push({ $match: after });
     if (sortKey === 'RATING') pipeline.push(...RATING_STAGES());
-    const [pet, chosen] = await Promise.all([petClause(input.pet_type), facetClauses(input.facets)]);
+    const [pet, defs] = await Promise.all([petClause(input.pet_type), activeFacets()]);
+    const chosen = chosenFacets(defs, input.facets);
     const price = priceClause(input);
     const sale: Clause[] = input.on_sale ? [{ _discount: { $gt: 0 } }] : [];
     const facets = chosen.map((f) => f.clause);
@@ -431,12 +397,12 @@ export const storeCatalogService = {
           { $sort: { count: -1 } },
           { $limit: 40 },
         ],
-        facets: [...all, ...facetCounts({ 'store.facet_values.facet_id': { $nin: chosen.map((f) => f.facet_id) } })],
         ...Object.fromEntries(
-          chosen.map((f, index) => [
-            facetKey(index),
-            [...matching(...pet, ...facets.filter((clause) => clause !== f.clause), ...price, ...sale), ...facetCounts({ 'store.facet_values.facet_id': f.facet_id })],
-          ])
+          defs.flatMap((def, index) => {
+            const without = matching(...pet, ...chosen.filter((f) => f.slug !== def.slug).map((f) => f.clause), ...price, ...sale);
+            const carried = [`carried_${index}`, [...without, ...carriedCounts(def)]];
+            return def.blank_suits_all ? [carried, [`blank_${index}`, [...without, ...blankCounts(def)]]] : [carried];
+          })
         ),
         pets: [...matching(...facets, ...price, ...sale), { $unwind: '$store.pet_type_ids' }, { $group: { _id: '$store.pet_type_ids', count: { $sum: 1 } } }],
         on_sale: [...matching(...pet, ...facets, ...price, { _discount: { $gt: 0 } }), { $count: 'n' }],
@@ -459,7 +425,9 @@ export const storeCatalogService = {
         selected: selectedBrands.has(b._id.toHexString()),
       })),
       on_sale_count: rows.on_sale[0]?.n ?? 0,
-      facets: await facetPanel([rows.facets, ...chosen.map((_f, index) => rows[facetKey(index)] as FacetCount[])].flat(), input.facets ?? []),
+      facets: defs
+        .map((def, index) => facetPanel(def, rows[`carried_${index}`] as CarriedRow[], (rows[`blank_${index}`] ?? []) as BlankRow[], chosen.find((f) => f.slug === def.slug)?.values ?? []))
+        .filter((panel) => panel.options.length > 0),
       pet_types: await petPanel(rows.pets, input.pet_type),
     };
   },
@@ -571,7 +539,7 @@ async function productDetail(doc: any) {
   const [pets, categories, facets, brand, summary, best] = await Promise.all([
     StorePetTypeModel.find({ _id: { $in: listing.pet_type_ids } }).lean(),
     StoreCategoryModel.find({ _id: { $in: listing.category_ids } }).lean(),
-    StoreFacetModel.find({ _id: { $in: listing.facet_values.map((f) => f.facet_id) } }).lean(),
+    StoreFacetModel.find({ _id: { $in: listing.facet_values.map((f) => f.facet_id) } }).lean().then(resolveFacets),
     doc.brand_id ? StoreBrandModel.findOne({ _id: doc.brand_id, is_active: true }).lean() : null,
     productReviewService.summary(String(doc._id)),
     bestsellerIds(),

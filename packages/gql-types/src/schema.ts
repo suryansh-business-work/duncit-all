@@ -78583,12 +78583,17 @@ export type StoreDownloadFigure = {
 
 export type StoreFacet = {
   __typename?: 'StoreFacet';
+  /** A product with nothing chosen suits every option. */
+  blank_suits_all: Scalars['Boolean']['output'];
   id: Scalars['ID']['output'];
   is_active: Scalars['Boolean']['output'];
   name: Scalars['String']['output'];
   options: Array<StoreFacetOption>;
+  /** The pets it is a filter for; empty = every pet. */
+  pet_type_ids: Array<Scalars['ID']['output']>;
   slug: Scalars['String']['output'];
   sort_order: Scalars['Int']['output'];
+  source: StoreFacetSource;
 };
 
 export type StoreFacetDisplay = {
@@ -78605,10 +78610,14 @@ export type StoreFacetFilterInput = {
 };
 
 export type StoreFacetInput = {
+  blank_suits_all?: InputMaybe<Scalars['Boolean']['input']>;
   is_active?: InputMaybe<Scalars['Boolean']['input']>;
   name: Scalars['String']['input'];
+  /** Needed for OPTIONS; the other sources fill their own list. */
   options: Array<StoreFacetOptionInput>;
+  pet_type_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
   slug?: InputMaybe<Scalars['String']['input']>;
+  source?: InputMaybe<StoreFacetSource>;
 };
 
 export type StoreFacetOption = {
@@ -78637,6 +78646,15 @@ export type StoreFacetPanel = {
   options: Array<StoreFacetOptionCount>;
   slug: Scalars['String']['output'];
 };
+
+/** Where a filter's options come from. */
+export type StoreFacetSource =
+  /** Every breed listed under Breeds. */
+  | 'BREEDS'
+  /** Typed under Filters. */
+  | 'OPTIONS'
+  /** The colours or sizes the products' own versions come in; the filter's slug names which. */
+  | 'VARIANTS';
 
 export type StoreFacetValue = {
   __typename?: 'StoreFacetValue';
@@ -79065,6 +79083,23 @@ export type StoreListingPublishResult = {
   version_details_sent: Scalars['Boolean']['output'];
 };
 
+export type StoreMenuBreed = {
+  __typename?: 'StoreMenuBreed';
+  id: Scalars['ID']['output'];
+  image_url: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  slug: Scalars['String']['output'];
+};
+
+/** One filter in a pet's menu, with the options that lead to some product. */
+export type StoreMenuGroup = {
+  __typename?: 'StoreMenuGroup';
+  /** The filter's slug. */
+  facet: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  options: Array<StoreFacetOptionCount>;
+};
+
 /** What naming a breed did. */
 export type StoreNamedBreed = {
   __typename?: 'StoreNamedBreed';
@@ -79101,6 +79136,7 @@ export type StoreNavigation = {
   collections: Array<StoreCollectionLink>;
   /** The store's own pages that show in the footer, in order. */
   pages: Array<StorePageLink>;
+  pet_menus: Array<StorePetMenu>;
   pet_types: Array<StorePetType>;
 };
 
@@ -79471,6 +79507,16 @@ export type StorePetCount = {
   name: Scalars['String']['output'];
   selected: Scalars['Boolean']['output'];
   slug: Scalars['String']['output'];
+};
+
+/** What a pet's menu offers beside its aisles. */
+export type StorePetMenu = {
+  __typename?: 'StorePetMenu';
+  /** The slug of the filter the breeds belong to; blank when the store has none. */
+  breed_facet: Scalars['String']['output'];
+  breeds: Array<StoreMenuBreed>;
+  groups: Array<StoreMenuGroup>;
+  pet_type_id: Scalars['ID']['output'];
 };
 
 /** An upcoming Duncit pod for pets and their people, as the store lists it: what any visitor of the pod page sees. */

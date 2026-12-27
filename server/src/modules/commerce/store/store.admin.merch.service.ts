@@ -12,7 +12,8 @@ import {
 } from './storeSettings.model';
 import { StorePageModel, type IStorePage } from './storePage.model';
 import { recordStorePolicyWording, settingsWording } from './store.policyVersions';
-import { StoreBrandModel, StoreCategoryModel, StoreFacetModel, StorePetTypeModel } from './storeTaxonomy.model';
+import { resolveFacets } from './store.facets';
+import { STORE_FACET_SOURCES, StoreBrandModel, StoreCategoryModel, StoreFacetModel, StorePetTypeModel } from './storeTaxonomy.model';
 import {
   STORE_COLLECTION_MODES,
   STORE_HOME_SECTION_KINDS,
@@ -171,6 +172,9 @@ export const facetOut = (f: Doc) => ({
   name: f.name,
   slug: f.slug,
   options: (f.options ?? []).map((o: Doc) => ({ label: o.label, slug: o.slug })),
+  source: f.source ?? 'OPTIONS',
+  blank_suits_all: !!f.blank_suits_all,
+  pet_type_ids: (f.pet_type_ids ?? []).map(String),
   sort_order: f.sort_order ?? 0,
   is_active: f.is_active !== false,
 });
@@ -624,24 +628,34 @@ export const storeAdminMerchService = {
   /* --- facets (filters) ----------------------------------------------- */
   async facets() {
     const rows = await StoreFacetModel.find({}).sort({ sort_order: 1, name: 1 }).lean();
-    return rows.map(facetOut);
+    const resolved = await resolveFacets(rows);
+    return rows.map((row, index) => facetOut({ ...row, options: resolved[index].options }));
   },
   async saveFacet(id: string | null | undefined, input: Doc) {
     const name = String(input.name ?? '').trim();
     if (!name) badInput('Enter the filter name');
     const seen = new Set<string>();
-    const options = ((input.options ?? []) as Doc[])
+    const current = id ? await StoreFacetModel.findById(toObjectId(id)).lean() : null;
+    // Not sent (an older console) keeps what the filter had.
+    const source = STORE_FACET_SOURCES.includes(input.source) ? input.source : (current?.source ?? 'OPTIONS');
+    const typed = ((input.options ?? []) as Doc[])
       .map((o) => ({ label: String(o.label ?? '').trim(), slug: slugify(o.slug || o.label) }))
       .filter((o) => o.label && o.slug && !seen.has(o.slug) && seen.add(o.slug));
-    if (options.length === 0) badInput('Add at least one option');
+    if (typed.length === 0 && source === 'OPTIONS') badInput('Add at least one option');
+    // The other sources fill the list themselves.
+    const options = source === 'OPTIONS' ? typed : (current?.options ?? []);
     const doc = await upsert(StoreFacetModel, id, {
       name,
       slug: await uniqueSlug(StoreFacetModel, input.slug, name, toObjectId(id)),
       options,
+      source,
+      blank_suits_all: input.blank_suits_all ?? current?.blank_suits_all ?? false,
+      pet_type_ids: input.pet_type_ids ? toObjectIds(input.pet_type_ids) : (current?.pet_type_ids ?? []),
       is_active: input.is_active !== false,
       ...(id ? {} : { sort_order: await StoreFacetModel.countDocuments() }),
     });
-    return facetOut(doc);
+    const [resolved] = await resolveFacets([doc]);
+    return facetOut({ ...doc.toObject(), options: resolved.options });
   },
   async deleteFacet(id: string) {
     const oid = toObjectId(id);

@@ -1,7 +1,9 @@
-import { Types } from 'mongoose';
+import { type HydratedDocument, Types } from 'mongoose';
 import { BrandPickupLocationModel } from '@modules/venues/brandPickupLocation/brandPickupLocation.model';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
-import { StoreBrandModel, StoreFacetModel } from './storeTaxonomy.model';
+import { resolveFacets } from './store.facets';
+import { variantFacetValues } from './store.options';
+import { StoreBrandModel, StoreFacetModel, type IStoreFacet } from './storeTaxonomy.model';
 import {
   StoreProductModel,
   type IStoreProduct,
@@ -180,35 +182,43 @@ async function freeSku(wanted: string, selfId: Types.ObjectId) {
   return `PET-${secretKey(6).toUpperCase()}`;
 }
 
-/**
- * The facet values a product may carry, as option slugs of known facets. A
- * value that is not one of the facet's options yet is ADDED to the facet — the
- * product editor lets an operator type a new tag straight into the filter, so
- * "add the option under Filters first" is not a step they have to know about.
- */
-async function cleanFacetValues(values: Doc[] | null | undefined) {
-  const facets = await StoreFacetModel.find({ _id: { $in: toObjectIds((values ?? []).map((v) => v.facet_id)) } });
-  const byId = new Map(facets.map((f) => [String(f._id), f]));
-  const out: { facet_id: Types.ObjectId; values: string[] }[] = [];
-  for (const entry of values ?? []) {
-    const facet = byId.get(String(entry.facet_id));
-    if (!facet) continue;
-    const slugs = new Set<string>();
-    let grew = false;
-    for (const typed of cleanList(entry.values, 30)) {
-      const known = facet.options.find((o) => o.slug === typed || o.slug === slugify(typed));
-      if (known) {
-        slugs.add(known.slug);
-        continue;
-      }
-      const slug = slugify(typed);
-      if (!slug) continue;
-      facet.options.push({ label: typed.slice(0, 60), slug });
+type FacetDoc = HydratedDocument<IStoreFacet>;
+
+/** The option slugs `values` stand for. What the filter does not list yet is ADDED to it, unless its options are not its own to add to. */
+async function slugsIn(facet: FacetDoc, values: { label: string; slug: string }[]) {
+  const options = facet.source === 'BREEDS' ? (await resolveFacets([facet]))[0].options : facet.options;
+  const slugs = new Set<string>();
+  let grew = false;
+  for (const { label, slug } of values) {
+    const known = options.find((o) => o.slug === label || o.slug === slug);
+    if (known) {
+      slugs.add(known.slug);
+    } else if (slug && facet.source !== 'BREEDS') {
+      facet.options.push({ label: label.slice(0, 60), slug });
       slugs.add(slug);
       grew = true;
     }
-    if (grew) await facet.save();
-    if (slugs.size > 0) out.push({ facet_id: facet._id as Types.ObjectId, values: [...slugs] });
+  }
+  if (grew) await facet.save();
+  return [...slugs];
+}
+
+/**
+ * The facet values a product carries. The operator picks them, and may type a
+ * new one straight into the product; a colour or size filter reads its values
+ * off the product's own versions instead, so it is never a step to remember.
+ */
+export async function facetValuesOf(product: Pick<IStoreProduct, 'variant_option' | 'variants'>, picked: Doc[] | null | undefined) {
+  const facets = await StoreFacetModel.find({ $or: [{ _id: { $in: toObjectIds((picked ?? []).map((v) => v.facet_id)) } }, { source: 'VARIANTS' }] });
+  const typed = (picked ?? []).map((v) => ({ id: String(v.facet_id), labels: cleanList(v.values, 80) }));
+  const out: { facet_id: Types.ObjectId; values: string[] }[] = [];
+  for (const facet of facets) {
+    const wanted =
+      facet.source === 'VARIANTS'
+        ? variantFacetValues(facet.slug, product.variant_option, product.variants)
+        : typed.filter((v) => v.id === String(facet._id)).flatMap((v) => v.labels.map((label) => ({ label, slug: slugify(label) })));
+    const values = await slugsIn(facet, wanted);
+    if (values.length > 0) out.push({ facet_id: facet._id as Types.ObjectId, values });
   }
   return out;
 }
@@ -397,7 +407,7 @@ async function listingFields(doc: IStoreProduct, input: Doc, publishing: boolean
     title: String(input.title ?? '').trim(),
     pet_type_ids: toObjectIds(input.pet_type_ids),
     category_ids: toObjectIds(input.category_ids),
-    facet_values: await cleanFacetValues(input.facet_values),
+    facet_values: await facetValuesOf(doc, input.facet_values),
     mrp: nonNegative(input.mrp),
     highlights: cleanList(input.highlights, 12),
     specifications: ((input.specifications ?? []) as Doc[])

@@ -1,7 +1,7 @@
 import { getUrlConfigs } from '@config/url-configs';
 import { addMissingBreeds } from './store.homeDesign.breeds';
 import { seedCombos } from './store.homeDesign.combos';
-import { seedFacets } from './store.homeDesign.facets';
+import { seedFacets, seedPetFacets } from './store.homeDesign.facets';
 import { redrawHero } from './store.homeDesign.hero';
 import type { ArtUrl } from './store.homeDesign.layout';
 import { StoreSettingsModel } from './storeSettings.model';
@@ -16,6 +16,8 @@ const BATCHES: ((art: ArtUrl) => Promise<void>)[] = [
   },
   // 2: the hero's own slides, redrawn.
   redrawHero,
+  // 3: filters by breed, breed size and life stage, and by the sizes products come in.
+  seedPetFacets,
 ];
 const CONTENT = BATCHES.length;
 

@@ -1,3 +1,5 @@
+import { activeFacets } from './store.facets';
+import { petMenu } from './store.menu';
 import { BrandPickupLocationModel } from '@modules/venues/brandPickupLocation/brandPickupLocation.model';
 import { getFinanceSettings } from '@modules/finance/finance/finance.model';
 import { isRazorpayConfigured } from '@modules/finance/payment/razorpay.gateway';
@@ -342,14 +344,16 @@ export const storeStorefrontService = {
   },
 
   async navigation() {
-    const [pets, categories, collections, pages] = await Promise.all([
+    const [pets, categories, collections, pages, facets] = await Promise.all([
       StorePetTypeModel.find({ is_active: true }).sort({ sort_order: 1, name: 1 }).lean(),
       StoreCategoryModel.find({ is_active: true }).sort({ sort_order: 1, name: 1 }).lean(),
       StoreCollectionModel.find({ is_active: true }).sort({ sort_order: 1, name: 1 }).lean(),
       StorePageModel.find({ is_active: true, show_in_footer: true }).sort({ sort_order: 1, title: 1 }).lean(),
+      activeFacets(),
     ]);
     return {
       pet_types: pets.map(petOut),
+      pet_menus: await Promise.all(pets.map((pet) => petMenu(pet, facets))),
       categories: categoryTree(categories),
       collections: collections.map((c) => ({
         id: String(c._id),

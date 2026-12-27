@@ -1,3 +1,4 @@
+import { axesOf, optionValuesOf, optionsOf, photosOf } from './store.options';
 import { EMPTY_STORE_LISTING, type IStoreListing } from './store.listing.model';
 import type { IStoreProduct, IStoreProductVariant } from './storeProduct.model';
 import { referencePrice, saleIsLive, type IStorePriceTrail } from './store.priceHistory';
@@ -144,11 +145,10 @@ export function toStoreCard(p: any, rating: RatingSummary | undefined, bestselle
   };
 }
 
-/** The one option a store product's variants differ by, as the picker lists it. */
+/** What a store product's variants differ by, as the picker lists it. */
 export function variantOptionsOf(p: any) {
   const variants: IStoreProductVariant[] = p.variants ?? [];
-  if (variants.length === 0) return [];
-  return [{ name: p.variant_option, values: variants.map((v) => v.option_label) }];
+  return optionsOf(p.variant_option, variants);
 }
 
 /** One purchasable variant as the product page lists it. */
@@ -157,12 +157,12 @@ export function toStoreVariant(p: any, v: IStoreProductVariant) {
   return {
     id: String(v._id),
     label: v.option_label,
-    option_values: [{ name: p.variant_option, value: v.option_label }],
+    option_values: optionValuesOf(axesOf(p.variant_option, p.variants), v.option_label),
     sku: v.sku,
     ...unitPriceOf(p, v),
     available,
     in_stock: available > 0,
-    images: v.images ?? [],
+    images: photosOf(p.variant_option, p.variants, v),
     weight_kg: Number(v.weight_kg) || 0,
   };
 }

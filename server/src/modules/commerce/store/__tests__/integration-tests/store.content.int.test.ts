@@ -25,7 +25,7 @@ describe('migrateStoreContent', () => {
     await StoreBreedModel.create({ name: 'Pug', slug: 'pug', pet: 'DOG', image_url: 'https://img.duncit.com/mine.jpg', votes: 7, sort_order: 0 });
     await product('duncit-waterproof-dog-raincoat', 649);
     await product('duncit-dog-wipes', 179);
-    expect(await migrateStoreContent()).toEqual({ batch_added: 2 });
+    expect(await migrateStoreContent()).toEqual({ batch_added: 3 });
     expect(await StoreBreedModel.countDocuments()).toBe(67);
     expect(await StoreBreedModel.findOne({ slug: 'pug' }).lean()).toMatchObject({ votes: 7, image_url: 'https://img.duncit.com/mine.jpg' });
     const rajapalayam = await StoreBreedModel.findOne({ slug: 'rajapalayam' }).lean();
@@ -42,7 +42,7 @@ describe('migrateStoreContent', () => {
     const broken = jest.spyOn(StoreBreedModel, 'bulkWrite').mockRejectedValueOnce(new Error('database went away'));
     await expect(migrateStoreContent()).rejects.toThrow('database went away');
     broken.mockRestore();
-    expect(await migrateStoreContent()).toEqual({ batch_added: 2 });
+    expect(await migrateStoreContent()).toEqual({ batch_added: 3 });
   });
 });
 
@@ -63,7 +63,7 @@ describe('the hero’s redrawn slides', () => {
     await StoreSettingsModel.updateOne({ singleton_key: 'store' }, { $set: { content_batch: 1 } }, { upsert: true });
     await product('duncit-dog-harness', 899);
     await StoreHomeSectionModel.create({ page: 'HOME', kind: 'HERO_SLIDER', items: FIRST });
-    expect(await migrateStoreContent()).toEqual({ batch_added: 2 });
+    expect(await migrateStoreContent()).toEqual({ batch_added: 3 });
     expect(await slides()).toEqual([
       ['Walks', 'Pulls on every walk?', '/p/duncit-dog-harness', 'hero-harness.webp'],
       ['Meals', 'Puppy won’t finish the bowl?', '/shop', 'hero-meal.webp'],

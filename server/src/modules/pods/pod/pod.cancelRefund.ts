@@ -62,6 +62,10 @@ const CANCEL_LOG_COMPONENT: Record<PodCancelInitiator, string> = {
   SYSTEM: 'systemCancelPod',
 };
 
+/** Every cancellation refund is the whole refundable amount. Stored on the refund
+ * record, where cancellations made before this rule may hold less. */
+const FULL_REFUND_PCT = 100;
+
 /** Round to whole paise — refund figures are printed to people. */
 export const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 
@@ -173,10 +177,10 @@ async function claimCancellationRefund(input: {
  * or null when a concurrent cancel had already committed the delete — the
  * caller must then skip every follow-up effect rather than double-apply it.
  *
- * `refundPct` exists for the SYSTEM sweep, whose refund follows the venue's
- * cancellation policy: each payment returns that share of its refundable
- * remainder, the withheld rest staying with the platform to cover the venue's
- * cancellation charge. Every human-initiated path keeps the full-refund default.
+ * Whoever cancels, and whatever the venue charges for it, an attendee gets back
+ * everything they paid that has not been refunded already: a charge that falls on
+ * a guest who did not cancel is not allowed (E-Commerce Rules 2020, r. 4(8)).
+ * There is deliberately no percentage to pass in.
  *
  * Whether the refund is PAID or merely SCHEDULED is not this function's
  * decision — `refundHoldReleaseAt` answers it from one admin setting, for every
@@ -188,14 +192,12 @@ export async function refundAndNotifyCancellation(
   actorUserId: string,
   reason: string,
   initiatedBy: PodCancelInitiator,
-  refundPct = 100,
   // Left out of the attendee fan-out because they are told separately. Defaults
   // to the actor; the SYSTEM sweep has no actor but still mails the host itself.
   excludeUserId = actorUserId
 ): Promise<number | null> {
   const podTitle = doc.pod_title;
   const logComponent = CANCEL_LOG_COMPONENT[initiatedBy];
-  const pct = Math.min(100, Math.max(0, Number(refundPct) || 0));
 
   // The delete is claimed BEFORE any money moves, so of two cancels racing on
   // one pod exactly one refunds, mails and reports the count — the loser stops
@@ -226,18 +228,15 @@ export async function refundAndNotifyCancellation(
     // A partial Backout refund may already sit in refunded_amount — ticket
     // money, so it nets against the ticket share, never against the products.
     const alreadyRefunded = Number(meta.refunded_amount ?? 0);
-    // The venue's charge is a claim on TICKET money only: product add-ons ride
-    // on the same payment but never enter the pod waterfall (settlement's
-    // ticketMoneyOf), so the policy share applies to the ticket remainder and
-    // product money returns in full. At pct 100 this is total − alreadyRefunded.
-    // Rented items are add-on money too, so the ticket share leaves all of it
-    // out. What returns here is only the rentals still out: a line that sold
-    // out at capture, or a booking that already ended, is refunded on its own
-    // rental record and must not be paid back twice.
+    // Rented items and product add-ons ride on the same payment, so the ticket
+    // share leaves them out and each returns on its own line. Of the rentals only
+    // those still out return here: a line that sold out at capture, or a booking
+    // that already ended, is refunded on its own rental record and must not be
+    // paid back twice.
     const ticketRefundable = Math.max(0, (payment.total ?? 0) - addOnMoneyOf(meta) - alreadyRefunded);
     const products = Number(meta.product_cost_total) || 0;
     const rentals = await rentalLifecycleService.cancellableMoney(payment._id);
-    const refund = round2(products + rentals + (ticketRefundable * pct) / 100);
+    const refund = round2(products + rentals + ticketRefundable);
     const claimed = await claimCancellationRefund({
       payment,
       refund,
@@ -246,14 +245,14 @@ export async function refundAndNotifyCancellation(
       initiatedBy,
       actorUserId,
       holdUntil,
-      pct,
+      pct: FULL_REFUND_PCT,
     });
     if (!claimed) continue;
     // Refunded now: queue the Razorpay refund and settle the coins. A held
     // refund moves its money when the release sweep pays it.
     if (!holdUntil) {
       gatewayRefunds.push(
-        await returnCancellationMoney({ payment, refund, pct, reason, initiatedBy, initiatorId: actorUserId })
+        await returnCancellationMoney({ payment, refund, pct: FULL_REFUND_PCT, reason, initiatedBy, initiatorId: actorUserId })
       );
     }
     if (rentals > 0) await rentalLifecycleService.cancelForPayment(payment._id);
@@ -331,7 +330,7 @@ export async function refundAndNotifyCancellation(
   try {
     await Promise.allSettled(
       (holdUntil ? [] : payments)
-        // A payer whose policy share came to nothing gets no "refund initiated"
+        // A payer with nothing left to refund gets no "refund initiated"
         // note — the cancellation email still reaches them, quoting a dash.
         .filter((payment) => (paymentRefunds.get(String(payment._id)) ?? 0) > 0)
         .map((payment) =>

@@ -129,7 +129,7 @@ export async function decideAtCutoff(candidate: CutoffPod, now = new Date()): Pr
     return decision.outcome;
   }
   try {
-    await podService.systemCancelPod(podId, decision.reason, 100);
+    await podService.systemCancelPod(podId, decision.reason);
   } catch (error) {
     // Hand the claim back: the next tick retries the cancel rather than leave
     // a pod marked cancelled that still runs.

@@ -203,27 +203,27 @@ describe('venueCancelPod', () => {
 
 describe('systemCancelPod', () => {
   it('returns null for a bad id or an already-cancelled pod, without refunding', async () => {
-    await expect(svc.systemCancelPod('bad', 'r', 50)).resolves.toBeNull();
+    await expect(svc.systemCancelPod('bad', 'r')).resolves.toBeNull();
     m(PodModel.findById).mockReturnValue(query(null));
-    await expect(svc.systemCancelPod(POD_ID, 'r', 50)).resolves.toBeNull();
+    await expect(svc.systemCancelPod(POD_ID, 'r')).resolves.toBeNull();
     expect(refundAndNotifyCancellation).not.toHaveBeenCalled();
   });
 
-  it('refunds at the policy percentage with no actor, excludes the owner from the fan-out and emails the host', async () => {
+  it('refunds with no actor and no percentage to reduce it, excludes the owner from the fan-out and emails the host', async () => {
     const doc = { _id: POD_ID };
     m(PodModel.findById).mockReturnValue(query(doc));
     m(podOwnerId).mockReturnValue(HOST);
     m(refundAndNotifyCancellation).mockResolvedValue(4);
 
-    await expect(svc.systemCancelPod(POD_ID, 'Finance negative', 75)).resolves.toBe(4);
-    expect(refundAndNotifyCancellation).toHaveBeenCalledWith(doc, '', 'Finance negative', 'SYSTEM', 75, HOST);
+    await expect(svc.systemCancelPod(POD_ID, 'Finance negative')).resolves.toBe(4);
+    expect(refundAndNotifyCancellation).toHaveBeenCalledWith(doc, '', 'Finance negative', 'SYSTEM', HOST);
     expect(emailHostAutoCancelled).toHaveBeenCalledWith(doc);
   });
 
   it('does not email the host when another cancel already committed', async () => {
     m(PodModel.findById).mockReturnValue(query({ _id: POD_ID }));
     m(refundAndNotifyCancellation).mockResolvedValue(null);
-    await expect(svc.systemCancelPod(POD_ID, 'r', 0)).resolves.toBeNull();
+    await expect(svc.systemCancelPod(POD_ID, 'r')).resolves.toBeNull();
     expect(emailHostAutoCancelled).not.toHaveBeenCalled();
   });
 });

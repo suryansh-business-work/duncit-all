@@ -23,7 +23,13 @@ interface Props {
 }
 
 /** Who the guest deals with and what they get back, read before paying. Twin of mWeb's card. */
-export function BookingTermsCard({ podId, productIds, spotPrice, currency, atCheckout }: Readonly<Props>) {
+export function BookingTermsCard({
+  podId,
+  productIds,
+  spotPrice,
+  currency,
+  atCheckout,
+}: Readonly<Props>) {
   const { t } = useTranslation();
   const { formatDateTime } = useDateFormat();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
@@ -33,7 +39,9 @@ export function BookingTermsCard({ podId, productIds, spotPrice, currency, atChe
     ? {
         price: formatMoney(currency, spotPrice),
         refund: formatMoney(currency, backoutRefundPerSpot(spotPrice, terms.backout_deduction_pct)),
-        minimumCheckedAt: terms.min_guests_checked_at ? formatDateTime(terms.min_guests_checked_at) : '',
+        minimumCheckedAt: terms.min_guests_checked_at
+          ? formatDateTime(terms.min_guests_checked_at)
+          : '',
       }
     : null;
   const copy = bookingTermsCopy(t, terms, spot);

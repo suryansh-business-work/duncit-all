@@ -1,3 +1,5 @@
+import { escapeRegExp } from './regex';
+
 /**
  * Change named passages of stored rich text, or change nothing at all.
  *
@@ -8,15 +10,10 @@
  */
 export type Passage = readonly [current: string, replacement: string];
 
-const asPattern = (passage: string): RegExp =>
-  new RegExp(
-    passage
-      .trim()
-      .split(/\s+/)
-      .map((word) => word.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`))
-      .join(String.raw`(?:\s|&nbsp;)+`),
-    'g'
-  );
+const asPattern = (passage: string): RegExp => {
+  const escapedWords = passage.trim().split(/\s+/).map(escapeRegExp);
+  return new RegExp(escapedWords.join(String.raw`(?:\s|&nbsp;)+`), 'g');
+};
 
 export function rewordText(text: string, passages: readonly Passage[]): string | null {
   let next = text;

@@ -265,6 +265,8 @@ export const SHIPPED_AFTER_REDESIGN: ReadonlySet<string> = new Set<string>([
   'store-ticket-received',
   'store-ticket-reply',
   'store-ticket-resolved',
+  // The pet store's reminder before Autoship orders again, first shipped 2026-12-27.
+  'store-autoship-upcoming',
   // A new career application, told to the job's HR address, first shipped 2026-12-12.
   'careers-new-application',
   // The account health appeal answers, first shipped 2026-10-29.

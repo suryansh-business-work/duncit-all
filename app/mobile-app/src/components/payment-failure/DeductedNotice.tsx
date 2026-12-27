@@ -28,12 +28,7 @@ export function DeductedNotice() {
   }, []);
 
   return (
-    <YStack
-      padding={12}
-      borderRadius={16}
-      backgroundColor="$soft"
-      testID="payment-deducted-notice"
-    >
+    <YStack padding={12} borderRadius={16} backgroundColor="$soft" testID="payment-deducted-notice">
       <Text fontSize={13} color="$color">
         {days
           ? t('mweb.payment.deductedNoticeDays', { count: days })

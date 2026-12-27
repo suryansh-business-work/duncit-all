@@ -89,7 +89,8 @@ describe('ProductDetailSheet', () => {
   });
 
   it('shows price, MRP and the spec grid, and opens the zoom + brand sheets', async () => {
-    mockRequest.mockResolvedValue({ publicInventoryProduct: product({
+    mockRequest.mockResolvedValue({
+      publicInventoryProduct: product({
         mrp: 300,
         expiry_date: '2027-01-31T00:00:00.000Z',
         return_window_days: 7,

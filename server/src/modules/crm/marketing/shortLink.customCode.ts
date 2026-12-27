@@ -25,6 +25,7 @@ export const RESERVED_LINK_PATHS: ReadonlySet<string> = new Set([
   'help',
   'home',
   'index',
+  'legal',
   'media',
   'newsroom',
   'occasion',

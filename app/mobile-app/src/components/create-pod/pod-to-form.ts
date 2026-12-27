@@ -30,7 +30,12 @@ export interface EditablePod {
   what_this_pod_offers: readonly string[];
   available_perks: readonly string[];
   payment_terms?: string | null;
-  place_charges: readonly { label: string; amount: number; note?: string | null; is_mandatory?: boolean | null }[];
+  place_charges: readonly {
+    label: string;
+    amount: number;
+    note?: string | null;
+    is_mandatory?: boolean | null;
+  }[];
   product_requests: readonly { product_id: string; quantity: number }[];
   smart_incentive_enabled?: boolean | null;
   smart_incentive_pct?: number | null;

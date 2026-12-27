@@ -35,7 +35,9 @@ beforeEach(() => {
   jest.clearAllMocks();
   mockTickets = { rows: [{ ticket_no: 'ST-1', title: 'Refund' }], isLoading: false };
   answers = {
-    GrievanceOfficer: { grievanceOfficer: { name: 'Asha', designation: 'Officer', email: '', phone: '', address: '' } },
+    GrievanceOfficer: {
+      grievanceOfficer: { name: 'Asha', designation: 'Officer', email: '', phone: '', address: '' },
+    },
     LegalInfo: { legalInfo: { legal_name: 'Duncit Co' } },
     MyGrievances: { myGrievances: [] },
     SubmitGrievance: { submitGrievance: { id: 'g1', grievance_no: 'GRV-77', status: 'RECEIVED' } },
@@ -137,11 +139,20 @@ describe('GrievanceScreen', () => {
 
   it('fills in the account details and shows why a grievance was refused', async () => {
     useMeStore.setState({
-      data: { me: { full_name: 'Riya Sharma', email: 'riya@example.test', phone_extension: '+91', phone_number: '9000000001' } },
+      data: {
+        me: {
+          full_name: 'Riya Sharma',
+          email: 'riya@example.test',
+          phone_extension: '+91',
+          phone_number: '9000000001',
+        },
+      },
     } as never);
     answers.SubmitGrievance = new Error('The desk is closed');
     renderWithProviders(<GrievanceScreen />);
-    await waitFor(() => expect(screen.getByTestId('grievance-name').props.value).toBe('Riya Sharma'));
+    await waitFor(() =>
+      expect(screen.getByTestId('grievance-name').props.value).toBe('Riya Sharma'),
+    );
     type('subject', 'Refund');
     type('description', 'Not received');
     fireEvent.press(screen.getByTestId('grievance-submit'));
@@ -157,7 +168,9 @@ describe('GrievanceScreen', () => {
     fireEvent.press(screen.getByTestId('grievance-submit'));
     expect(await screen.findByText('Submitting…')).toBeOnTheScreen();
     refuse('offline');
-    expect(await screen.findByTestId('grievance-error')).toHaveTextContent(/could not submit your grievance/);
+    expect(await screen.findByTestId('grievance-error')).toHaveTextContent(
+      /could not submit your grievance/,
+    );
   });
 
   it('refuses a too long ticket reference and a missing subject', async () => {
@@ -167,7 +180,9 @@ describe('GrievanceScreen', () => {
     fireEvent.press(screen.getByTestId(`grievance-ticket-option-${'S'.repeat(61)}`));
     fireEvent.press(screen.getByTestId('grievance-submit'));
     await waitFor(() =>
-      expect(screen.getByTestId('grievance-support_ticket_ref-caption')).toHaveTextContent('Support ticket is too long'),
+      expect(screen.getByTestId('grievance-support_ticket_ref-caption')).toHaveTextContent(
+        'Support ticket is too long',
+      ),
     );
     expect(screen.getByTestId('grievance-subject-error')).toHaveTextContent('Subject is required');
     expect(sentTo('SubmitGrievance')).toHaveLength(0);

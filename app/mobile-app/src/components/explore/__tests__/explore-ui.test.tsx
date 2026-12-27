@@ -294,9 +294,7 @@ describe('ExplorePodCard', () => {
       <ExplorePodCard
         soundOn={false}
         onToggleSound={jest.fn()}
-        pod={
-          { ...(pod('3') as Record<string, unknown>), mandatory_charges_total: 150 } as never
-        }
+        pod={{ ...(pod('3') as Record<string, unknown>), mandatory_charges_total: 150 } as never}
         width={390}
         height={700}
         isActive={false}

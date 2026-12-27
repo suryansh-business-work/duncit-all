@@ -6,7 +6,9 @@ import { graphqlRequest } from '@/services/graphql.client';
 import { renderWithProviders } from '@/utils/test-utils';
 
 const mockNavigate = jest.fn();
-jest.mock('@react-navigation/native', () => ({ useNavigation: () => ({ navigate: mockNavigate }) }));
+jest.mock('@react-navigation/native', () => ({
+  useNavigation: () => ({ navigate: mockNavigate }),
+}));
 let mockRefresh: () => void;
 jest.mock('@/components/PullToRefresh', () => ({
   useRefreshRegistration: (handler: () => void) => {
@@ -39,7 +41,9 @@ beforeEach(() => {
 describe('BookingTermsCard', () => {
   it('shows the refund of one spot, the minimum, the host, and opens the policy', async () => {
     renderWithProviders(<BookingTermsCard podId="p1" spotPrice={500} currency="Rs" />);
-    expect(await screen.findByText(/For a Rs500(\.00)? spot you get Rs425(\.00)? back\./)).toBeTruthy();
+    expect(
+      await screen.findByText(/For a Rs500(\.00)? spot you get Rs425(\.00)? back\./),
+    ).toBeTruthy();
     expect(screen.getByText(/6 paid guests by .*2027/)).toBeTruthy();
     expect(screen.getByText('Asha')).toBeTruthy();
     expect(screen.queryByTestId('booking-terms-agree')).toBeNull();
@@ -76,7 +80,9 @@ describe('BookingTermsCard', () => {
     const warn = jest.spyOn(logs.mobileApp, 'warn').mockImplementation(() => undefined as never);
     request.mockRejectedValue(new Error('down'));
     renderWithProviders(<BookingTermsCard podId="p1" spotPrice={500} currency="Rs" />);
-    await waitFor(() => expect(warn).toHaveBeenCalledWith('booking-terms', 'load', expect.anything()));
+    await waitFor(() =>
+      expect(warn).toHaveBeenCalledWith('booking-terms', 'load', expect.anything()),
+    );
     expect(screen.queryByTestId('booking-terms')).toBeNull();
   });
 });

@@ -24,7 +24,9 @@ export function PaymentDetails({
     return (
       <Text fontSize={13.5} color="$muted">
         {venueDue > 0
-          ? t('mweb.podDetails.freeToJoinPayAtVenue', { vars: { amount: `${currency}${venueDue}` } })
+          ? t('mweb.podDetails.freeToJoinPayAtVenue', {
+              vars: { amount: `${currency}${venueDue}` },
+            })
           : t('mweb.podDetails.freeToJoin')}
       </Text>
     );

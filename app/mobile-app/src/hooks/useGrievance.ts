@@ -57,12 +57,17 @@ export function useGrievanceDesk(): GrievanceDesk {
     const read = <T>(request: Promise<T>, apply: (data: T) => void) =>
       request.then((data) => (alive ? apply(data) : undefined)).catch(() => undefined);
 
-    read(graphqlRequest<{ grievanceOfficer: PublicGrievanceOfficer }>(GrievanceOfficerDocument), (data) =>
-      setOfficer(data.grievanceOfficer),
-    );
-    read(graphqlRequest<{ legalInfo: PublicLegalInfo }>(LegalInfoDocument), (data) => setCompany(data.legalInfo));
     read(
-      graphqlRequest<{ myGrievances: TrackedGrievance[] }>(MyGrievancesDocument, undefined, { auth: true }),
+      graphqlRequest<{ grievanceOfficer: PublicGrievanceOfficer }>(GrievanceOfficerDocument),
+      (data) => setOfficer(data.grievanceOfficer),
+    );
+    read(graphqlRequest<{ legalInfo: PublicLegalInfo }>(LegalInfoDocument), (data) =>
+      setCompany(data.legalInfo),
+    );
+    read(
+      graphqlRequest<{ myGrievances: TrackedGrievance[] }>(MyGrievancesDocument, undefined, {
+        auth: true,
+      }),
       (data) => setMine(data.myGrievances),
     );
     return () => {

@@ -42,7 +42,10 @@ const start = [
   row('PUSH', yes),
 ];
 
-const answers = (save: () => Promise<unknown>, load = async () => ({ myMarketingConsents: start })) =>
+const answers = (
+  save: () => Promise<unknown>,
+  load = async () => ({ myMarketingConsents: start }),
+) =>
   mockRequest.mockImplementation((document: unknown) =>
     document === MobileSetMarketingConsentDocument ? save() : load(),
   );

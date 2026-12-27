@@ -7,7 +7,7 @@ import RhfMultiSelect from '../../../components/form/RhfMultiSelect';
 import RhfNumberField from '../../../components/form/RhfNumberField';
 import type { Option } from '../../../lib/translate';
 import type { SectionKind } from '../queries';
-import { CATEGORY_KINDS, ITEM_KINDS, SELF_FILLED_KEYS } from '../section-kinds';
+import { CATEGORY_KINDS, ITEM_KINDS, LIMITED_KINDS, SELF_FILLED_KEYS } from '../section-kinds';
 import CollectionSelect from './CollectionSelect';
 import ProductSliderFields from './ProductSliderFields';
 import SectionItemsEditor from './SectionItemsEditor';
@@ -83,8 +83,11 @@ export default function SectionKindFields({ kind, control, collectionOptions, ca
     return <RhfMultiSelect control={control} name="category_ids" label={t('ecommPortal.nav.categories')} options={categoryOptions} hint={t('ecommPortal.homePage.categoriesHint')} />;
   }
   return (
-    <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-      {t(SELF_FILLED_KEYS[kind] ?? 'ecommPortal.homePage.nothingElse')}
-    </Typography>
+    <Stack spacing={2}>
+      <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+        {t(SELF_FILLED_KEYS[kind] ?? 'ecommPortal.homePage.nothingElse')}
+      </Typography>
+      {LIMITED_KINDS.has(kind) && <RhfNumberField control={control} name="product_limit" label={t('ecommPortal.homePage.itemLimit')} whole />}
+    </Stack>
   );
 }

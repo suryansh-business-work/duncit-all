@@ -34,6 +34,7 @@ function paymentLines(payment: StoreAdminPayment, t: Translate, m: Money, format
     { key: 'paymentId', label: t('ecommPortal.orders.paymentId'), value: payment.payment_id || EM_DASH },
     { key: 'invoice', label: t('ecommPortal.orders.invoiceNo'), value: payment.invoice_no || EM_DASH },
     { key: 'status', label: t('shell.common.status'), value: payment.status },
+    { key: 'combo', label: t('ecommPortal.orders.comboDiscount'), value: m(-payment.combo_discount) },
     { key: 'coupon', label: t('ecommPortal.orders.coupon'), value: coupon },
     { key: 'coins', label: t('ecommPortal.orders.coinsRedeemed'), value: String(payment.coins_redeemed) },
     { key: 'prepaid', label: t('ecommPortal.orders.prepaidDiscount'), value: m(payment.prepaid_discount) },

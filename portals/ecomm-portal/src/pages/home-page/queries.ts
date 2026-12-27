@@ -23,10 +23,12 @@ export type SectionKind =
   | 'TRUST_BAND'
   | 'VIDEO'
   | 'BLOG'
-  | 'REVIEWS';
+  | 'REVIEWS'
+  | 'COMBOS'
+  | 'BREEDS';
 
 /** The storefront page a section belongs to. */
-export type SectionPage = 'HOME' | 'DEALS';
+export type SectionPage = 'HOME' | 'DEALS' | 'ABOUT';
 
 /** Where a product slider takes its products from. */
 export type ProductSource = 'MANUAL' | 'COLLECTION' | 'CATEGORY' | 'BESTSELLING' | 'NEWEST' | 'DISCOUNT' | 'FEATURED';

@@ -41,6 +41,12 @@ const PAGE_COPY: Record<SectionPage, { subtitle: string; empty: string; viewLabe
     viewLabel: 'ecommPortal.sections.viewDeals',
     href: storeLinks.deals,
   },
+  ABOUT: {
+    subtitle: 'ecommPortal.sections.aboutSubtitle',
+    empty: 'ecommPortal.sections.aboutEmpty',
+    viewLabel: 'ecommPortal.sections.viewAbout',
+    href: storeLinks.about,
+  },
 };
 
 interface HomePageBuilderProps {

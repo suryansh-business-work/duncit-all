@@ -38,7 +38,7 @@ const product = (over: Partial<StoreProduct> = {}): StoreProduct => ({
   sort_rank: 0, pet_type_ids: [], category_ids: [], sold_count: 0, view_count: 0, wishlist_count: 0, published_at: null, updated_at: '2026-01-01T00:00:00.000Z',
   short_description: '', description: '', images: [], stock: 4, low_stock_alert: 0, weight_kg: 1, length_cm: 1, breadth_cm: 1, height_cm: 1,
   package_type: 'BOX', hsn_code: '2309', is_fragile: false, is_liquid: false, shelf_life_days: null, warehouse_id: null, variant_option: '', variants: [],
-  facet_values: [], highlights: [], specifications: [], ingredients: '', feeding_guide: '', care_instructions: '', seo_title: '', seo_description: '',
+  pairs_with: [], facet_values: [], highlights: [], specifications: [], ingredients: '', feeding_guide: '', care_instructions: '', seo_title: '', seo_description: '',
   search_keywords: [], video_url: '', cod_available: true, returnable: true, return_window_days: null, max_per_order: 0, offer_text: '', faqs: [],
   sale_price: 0, sale_starts_at: null, sale_ends_at: null, facts: FACTS, ...over,
 });

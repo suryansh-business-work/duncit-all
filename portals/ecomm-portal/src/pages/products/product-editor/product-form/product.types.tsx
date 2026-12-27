@@ -11,6 +11,7 @@ export const MAX_VARIANTS = 60;
 export const MAX_HIGHLIGHTS = 12;
 export const MAX_SPECS = 40;
 export const MAX_FAQS = 20;
+export const MAX_PAIRS = 3;
 
 /** An HSN code on the GST invoice: 4 to 8 digits. */
 const HSN = /^\d{4,8}$/;
@@ -75,6 +76,8 @@ export const makeProductSchema = (t: Translate) => {
     sort_rank: r.whole(),
     pet_type_ids: r.ids(),
     category_ids: r.ids(),
+    /** Offered beside this product and in a cart holding it. */
+    pairs_with: r.ids(),
     /** Chosen option slugs per filter id. */
     facet_values: z.record(z.string(), z.array(z.string())),
     highlights: z

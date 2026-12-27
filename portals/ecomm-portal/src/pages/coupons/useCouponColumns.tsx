@@ -36,6 +36,15 @@ export function useCouponColumns({ onEdit, onDelete }: CouponColumnActions): Dun
         filterable: false,
         valueGetter: (row) => appliesTo(row.product_ids.length),
       },
+      {
+        field: 'show_on_store',
+        headerName: t('ecommPortal.coupons.showOnStore'),
+        type: 'text',
+        width: 150,
+        sortable: false,
+        filterable: false,
+        valueGetter: (row) => t(row.show_on_store ? 'ecommPortal.coupons.shown' : 'ecommPortal.coupons.private'),
+      },
       dateColumn<StoreCoupon>({ field: 'valid_from', headerName: t('ecommPortal.coupons.validFrom'), hide: false, width: 140 }),
       dateColumn<StoreCoupon>({ field: 'valid_until', headerName: t('ecommPortal.coupons.validUntil'), hide: false, width: 140 }),
       {

@@ -26,6 +26,9 @@ import BannersPage, { bannersTabPath } from './pages/banners/BannersPage';
 import BlogPage from './pages/blog/BlogPage';
 import OccasionsPage from './pages/occasions/OccasionsPage';
 import ReviewsPage, { reviewsTabPath } from './pages/reviews/ReviewsPage';
+import BreedsPage from './pages/breeds/BreedsPage';
+import CombosPage from './pages/combos/CombosPage';
+import OfferPopupPage from './pages/offer-popup/OfferPopupPage';
 import CouponsPage from './pages/coupons/CouponsPage';
 import ServiceablePincodesPage from './pages/serviceable-pincodes/ServiceablePincodesPage';
 import CartsPage from './pages/carts/CartsPage';
@@ -77,7 +80,10 @@ const SIGNED_IN: ReadonlyArray<{ path: string; element: ReactElement }> = [
   { path: '/occasions', element: <OccasionsPage /> },
   { path: '/reviews', element: <Navigate to={reviewsTabPath('products')} replace /> },
   { path: '/reviews/:tab', element: <ReviewsPage /> },
+  { path: '/breeds', element: <BreedsPage /> },
   { path: '/coupons', element: <CouponsPage /> },
+  { path: '/combos', element: <CombosPage /> },
+  { path: '/offer-popup', element: <OfferPopupPage /> },
   { path: '/carts', element: <CartsPage /> },
   { path: '/stock-alerts', element: <StockAlertsPage /> },
   { path: '/autoship', element: <AutoshipPage /> },

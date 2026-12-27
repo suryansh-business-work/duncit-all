@@ -1,9 +1,10 @@
 /** The Sections console's tabs, in the order the strip shows them — each is its own URL. */
-export type SectionsTab = 'home' | 'deals' | 'header-footer';
+export type SectionsTab = 'home' | 'deals' | 'about' | 'header-footer';
 
 export const SECTIONS_TAB_KEYS: Record<SectionsTab, string> = {
   home: 'ecommPortal.sections.tabHome',
   deals: 'ecommPortal.sections.tabDeals',
+  about: 'ecommPortal.sections.tabAbout',
   'header-footer': 'ecommPortal.sections.tabHeaderFooter',
 };
 

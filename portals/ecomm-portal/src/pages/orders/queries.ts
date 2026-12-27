@@ -98,6 +98,8 @@ export interface StoreAdminPayment {
   coupon_discount: number;
   coins_redeemed: number;
   prepaid_discount: number;
+  /** What the combos in the order took off. */
+  combo_discount: number;
   cod_fee: number;
   refunded_amount: number;
   paid_at: string | null;
@@ -300,6 +302,7 @@ export const STORE_ADMIN_ORDER: TypedDocumentNode<{ storeAdminOrder: StoreAdminO
         coupon_discount
         coins_redeemed
         prepaid_discount
+        combo_discount
         cod_fee
         refunded_amount
         paid_at

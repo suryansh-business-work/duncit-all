@@ -86,6 +86,8 @@ export interface StoreProduct extends StoreProductRow {
   /** What the variants differ by, e.g. Size. */
   variant_option: string;
   variants: StoreProductVariant[];
+  /** Up to three products that go well with this one. */
+  pairs_with: string[];
   facet_values: { facet_id: string; values: string[] }[];
   highlights: string[];
   specifications: { label: string; value: string }[];
@@ -183,6 +185,7 @@ const PRODUCT_FIELDS = `
     breadth_cm
     height_cm
   }
+  pairs_with
   facet_values {
     facet_id
     values

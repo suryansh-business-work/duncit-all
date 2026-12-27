@@ -25,6 +25,8 @@ export const SECTION_KIND_KEYS: Record<SectionKind, string> = {
   VIDEO: 'ecommPortal.homePage.kindVideo',
   BLOG: 'ecommPortal.homePage.kindBlog',
   REVIEWS: 'ecommPortal.homePage.kindReviews',
+  COMBOS: 'ecommPortal.homePage.kindCombos',
+  BREEDS: 'ecommPortal.homePage.kindBreeds',
 };
 
 /** What each kind draws, in one line — under its name in the kind picker. */
@@ -52,6 +54,8 @@ export const SECTION_KIND_HINT_KEYS: Record<SectionKind, string> = {
   VIDEO: 'ecommPortal.homePage.hintVideo',
   BLOG: 'ecommPortal.homePage.hintBlog',
   REVIEWS: 'ecommPortal.homePage.hintReviews',
+  COMBOS: 'ecommPortal.homePage.hintCombos',
+  BREEDS: 'ecommPortal.homePage.hintBreeds',
 };
 
 export const SECTION_KINDS = Object.keys(SECTION_KIND_KEYS) as SectionKind[];
@@ -132,7 +136,12 @@ export const SELF_FILLED_KEYS: Partial<Record<SectionKind, string>> = {
   PET_PODS: 'ecommPortal.homePage.petPodsNote',
   BLOG: 'ecommPortal.homePage.blogNote',
   REVIEWS: 'ecommPortal.homePage.reviewsNote',
+  COMBOS: 'ecommPortal.homePage.combosNote',
+  BREEDS: 'ecommPortal.homePage.breedsNote',
 };
+
+/** The kinds that show the first few of a list the operator keeps elsewhere. */
+export const LIMITED_KINDS: ReadonlySet<SectionKind> = new Set<SectionKind>(['COMBOS', 'BREEDS']);
 
 /** Where a product slider's products come from. */
 export const PRODUCT_SOURCE_KEYS: Record<ProductSource, string> = {

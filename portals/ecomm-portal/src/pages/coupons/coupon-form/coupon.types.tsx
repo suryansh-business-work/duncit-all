@@ -23,6 +23,8 @@ export const makeCouponSchema = (t: Translate) => {
       per_user_limit: r.whole(),
       min_order_amount: r.amount(),
       is_active: z.boolean(),
+      show_on_store: z.boolean(),
+      new_customers_only: z.boolean(),
       product_ids: z
         .array(z.string())
         .max(MAX_COUPON_PRODUCTS, t('ecommPortal.coupons.productsMax', { vars: { max: MAX_COUPON_PRODUCTS } })),
@@ -46,6 +48,8 @@ export const toCouponValues = (coupon: StoreCoupon | null): CouponValues => ({
   per_user_limit: numberText(coupon?.per_user_limit),
   min_order_amount: numberText(coupon?.min_order_amount),
   is_active: coupon?.is_active ?? true,
+  show_on_store: coupon?.show_on_store ?? false,
+  new_customers_only: coupon?.new_customers_only ?? false,
   product_ids: coupon?.product_ids ?? [],
 });
 
@@ -61,5 +65,7 @@ export const toCouponInput = (values: CouponValues) => ({
   per_user_limit: toOptionalInt(values.per_user_limit),
   min_order_amount: toNumber(values.min_order_amount),
   is_active: values.is_active,
+  show_on_store: values.show_on_store,
+  new_customers_only: values.new_customers_only,
   product_ids: values.product_ids,
 });

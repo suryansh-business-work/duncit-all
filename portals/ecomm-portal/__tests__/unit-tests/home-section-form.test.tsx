@@ -45,6 +45,19 @@ const openForm = (initial: StoreSection | null) => {
 };
 const save = () => fireEvent.click(screen.getByRole('button', { name: 'shell.common.save' }));
 
+describe('a section filled from another list', () => {
+  it.each([
+    ['COMBOS', 'ecommPortal.homePage.combosNote'],
+    ['BREEDS', 'ecommPortal.homePage.breedsNote'],
+  ] as const)('%s says where it is kept and asks how many to show', async (kind, note) => {
+    const onSubmit = openForm(saved(kind));
+    expect(await screen.findByText(note)).toBeTruthy();
+    fireEvent.change(screen.getByLabelText(/ecommPortal\.homePage\.itemLimit/), { target: { value: '6' } });
+    save();
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ kind, product_limit: 6, items: [] })));
+  });
+});
+
 describe('the section kinds', () => {
   it('each have a name and a line saying what they draw', () => {
     expect(SECTION_KINDS).toContain('PRODUCT_FEATURE');

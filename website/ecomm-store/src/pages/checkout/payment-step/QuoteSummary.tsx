@@ -28,7 +28,8 @@ export function QuoteSummary({ quote }: Readonly<{ quote: StoreCheckoutQuote }>)
   return (
     <Stack spacing={1.5} aria-live="polite">
       <SummaryRow label={t('ecommStore.quote.items', { count: quote.lines.length })} value={money(quote.items_total)} />
-      {quote.savings > 0 ? <SummaryRow label={t('ecommStore.quote.mrpSavings')} value={`-${money(quote.savings)}`} /> : null}
+      {/* Already inside the items' prices, so it carries no minus: only what comes off the total does. */}
+      {quote.savings > 0 ? <SummaryRow label={t('ecommStore.quote.mrpSavings')} value={money(quote.savings)} /> : null}
       <ComboSavings combos={quote.combos} />
       {discounts
         .filter((d) => d.amount > 0)

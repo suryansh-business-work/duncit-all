@@ -174,6 +174,8 @@ describe('/checkout', () => {
     expect(within(panel).getByText('₹40')).toBeTruthy();
     expect(within(panel).getByText(/29 Dec/)).toBeTruthy();
     expect(within(panel).getByText('-₹20')).toBeTruthy();
+    // The prices already are below MRP: only the coupon comes off the total.
+    expect(within(panel).getByText('Savings on MRP').nextSibling?.textContent).toBe('₹100');
     expect(within(panel).getByText('We round the bill up to the next whole rupee.')).toBeTruthy();
   });
 

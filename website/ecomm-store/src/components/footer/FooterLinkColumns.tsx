@@ -14,7 +14,7 @@ import { POLICY_LINKS } from './policyLinks';
 /** How many aisles the Shop column lists. */
 const MAX_AISLES = 8;
 
-/** The menu aisles, then Brands, Pet pods and Deals. */
+/** The menu aisles, then Combos, Breeds, Pet pods and Deals. */
 export function ShopColumn() {
   const { t } = useStoreT();
   const { categories } = useNavigationData();
@@ -26,8 +26,11 @@ export function ShopColumn() {
           {c.name}
         </Link>
       ))}
-      <Link component={RouterLink} to={paths.brands}>
-        {t('ecommStore.menu.brands')}
+      <Link component={RouterLink} to={paths.combos}>
+        {t('ecommStore.menu.combos')}
+      </Link>
+      <Link component={RouterLink} to={paths.breeds}>
+        {t('ecommStore.menu.breeds')}
       </Link>
       <Link component={RouterLink} to={paths.petPods}>
         {t('ecommStore.pods.title')}

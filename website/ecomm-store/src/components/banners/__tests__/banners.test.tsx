@@ -50,7 +50,7 @@ describe('the strips above the header', () => {
     const { asked } = await openStore('/', { ...HOME, EcommStoreBanners: () => { throw new Error('down'); } });
     await waitFor(() => expect(asked('EcommStoreBanners').length).toBeGreaterThan(0));
     expect(screen.queryByRole('complementary')).toBeNull();
-    expect(await screen.findByTestId('onboarding-meeting')).toBeTruthy();
+    expect(await screen.findByRole('heading', { level: 1 })).toBeTruthy();
   });
 });
 

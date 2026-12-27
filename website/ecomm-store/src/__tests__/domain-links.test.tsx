@@ -54,6 +54,8 @@ const earnSection: StoreHomeSection = {
   tabs: [],
   posts: [],
   reviews: [],
+  combos: [],
+  breeds: [],
 };
 
 describe('links to other Duncit sites follow the Tech-portal product domains', () => {

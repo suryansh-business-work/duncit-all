@@ -42,6 +42,14 @@ const LINE_FIELDS = `
   issue
 `;
 
+/** A combo the cart earned, and what it takes off. */
+export interface StoreAppliedCombo {
+  combo_id: string;
+  name: string;
+  times: number;
+  saving: number;
+}
+
 export interface StoreCart {
   id: string;
   lines: StoreCartLine[];
@@ -52,13 +60,15 @@ export interface StoreCart {
   coupon_code: string;
   coupon_discount: number;
   coupon_error: string | null;
+  combo_discount: number;
+  combos: StoreAppliedCombo[];
   free_shipping_above: number;
   amount_to_free_shipping: number;
   min_order_value: number;
   has_issues: boolean;
 }
 
-const CART_FIELDS = `
+export const CART_FIELDS = `
   id
   lines { ${LINE_FIELDS} }
   item_count
@@ -68,6 +78,8 @@ const CART_FIELDS = `
   coupon_code
   coupon_discount
   coupon_error
+  combo_discount
+  combos { combo_id name times saving }
   free_shipping_above
   amount_to_free_shipping
   min_order_value
@@ -139,6 +151,8 @@ export interface StoreCheckoutQuote {
   coupon_code: string;
   coupon_discount: number;
   coupon_error: string | null;
+  combo_discount: number;
+  combos: StoreAppliedCombo[];
   prepaid_discount: number;
   shipping_total: number;
   shipping_quoted: boolean;
@@ -169,6 +183,8 @@ export const CHECKOUT_QUOTE: TypedDocumentNode<{ storeCheckoutQuote: StoreChecko
       coupon_code
       coupon_discount
       coupon_error
+      combo_discount
+      combos { combo_id name times saving }
       prepaid_discount
       shipping_total
       shipping_quoted

@@ -44,8 +44,9 @@ function FilterMenus({ page, controls, scope }: Readonly<FilterBarProps>) {
           <PriceFilter floor={page.price_min} ceiling={page.price_max} max={filters.max} onCommit={controls.setPrice} />
         </FilterMenu>
       ) : null}
-      {brands.length > 0 ? (
-        <FilterMenu label={t('ecommStore.filters.brand')} active={filters.brands.length > 0}>
+      {/* The store sells its own brand: only a shelf opened with a brand picked says so. */}
+      {filters.brands.length > 0 && brands.length > 0 ? (
+        <FilterMenu label={t('ecommStore.filters.brand')} active>
           <FacetGroup title={t('ecommStore.filters.brand')} options={brands.map((b) => ({ value: b.id, label: b.name, count: b.count, selected: b.selected }))} onToggle={controls.toggleBrand} />
         </FilterMenu>
       ) : null}
@@ -84,7 +85,8 @@ export function FilterBar({ page, controls, scope }: Readonly<FilterBarProps>) {
         <ToggleChip key={pet.id} label={pet.name} on={filters.pet === pet.slug} onToggle={() => controls.setPet(pet.slug ?? pet.id)} />
       ))}
       <FilterMenus page={page} controls={controls} scope={scope} />
-      <ToggleChip label={t('ecommStore.filters.inStock')} on={filters.inStock} onToggle={() => controls.setInStock(!filters.inStock)} />
+      {/* Sold-out products come last on every shelf, so this shows only where a link asked for it. */}
+      {filters.inStock ? <ToggleChip label={t('ecommStore.filters.inStock')} on onToggle={() => controls.setInStock(false)} /> : null}
       <ToggleChip label={t('ecommStore.filters.onSale')} on={filters.onSale} onToggle={() => controls.setOnSale(!filters.onSale)} />
       {narrowed ? (
         <DuncitButton color="inherit" onClick={controls.clearAll} sx={{ flexShrink: 0 }}>

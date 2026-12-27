@@ -44,7 +44,7 @@ interface NavProps {
   onNavigate: () => void;
 }
 
-/** All products, brands, Autoship when it is on, then the collections. */
+/** All products, deals, combos, breeds, pet pods, Autoship when it is on, then the collections. */
 export function ShopLinks({ nav, onNavigate }: Readonly<NavProps>) {
   const { t } = useStoreT();
   const { autoship_enabled: autoship } = useStoreSettings();
@@ -53,7 +53,9 @@ export function ShopLinks({ nav, onNavigate }: Readonly<NavProps>) {
       <List disablePadding>
         <MenuLink to={paths.shop} label={t('ecommStore.menu.shopAll')} onNavigate={onNavigate} testId="mobile-menu-shop-all" />
         <MenuLink to={paths.deals} label={t('ecommStore.menu.deals')} onNavigate={onNavigate} testId="mobile-menu-deals" />
-        <MenuLink to={paths.brands} label={t('ecommStore.menu.brands')} onNavigate={onNavigate} testId="mobile-menu-brands" />
+        <MenuLink to={paths.combos} label={t('ecommStore.menu.combos')} onNavigate={onNavigate} testId="mobile-menu-combos" />
+        <MenuLink to={paths.breeds} label={t('ecommStore.menu.breeds')} onNavigate={onNavigate} testId="mobile-menu-breeds" />
+        <MenuLink to={paths.petPods} label={t('ecommStore.pods.title')} onNavigate={onNavigate} testId="mobile-menu-pet-pods" />
         {autoship ? <MenuLink to={paths.autoship} label={t('ecommStore.nav.autoship')} onNavigate={onNavigate} testId="mobile-menu-autoship" /> : null}
       </List>
       {nav.collections.length > 0 ? (

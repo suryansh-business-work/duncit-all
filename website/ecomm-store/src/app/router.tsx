@@ -32,6 +32,8 @@ const HomePage = page(() => import('../pages/home'), 'HomePage');
 const ShopPage = page(() => import('../pages/shelf/ShelfPages'), 'ShopPage');
 const SearchPage = page(() => import('../pages/shelf/ShelfPages'), 'SearchPage');
 const DealsPage = page(() => import('../pages/deals'), 'DealsPage');
+const CombosPage = page(() => import('../pages/combos'), 'CombosPage');
+const BreedsPage = page(() => import('../pages/breeds'), 'BreedsPage');
 const PetPodsPage = page(() => import('../pages/pet-pods'), 'PetPodsPage');
 const PetTypePage = page(() => import('../pages/shelf/PetTypePage'), 'PetTypePage');
 const CategoryPage = page(() => import('../pages/shelf/CategoryPage'), 'CategoryPage');
@@ -52,6 +54,7 @@ const PetProfilePage = page(() => import('../pages/account/pet-profile'), 'PetPr
 const AutoshipPage = page(() => import('../pages/autoship'), 'AutoshipPage');
 const WishlistPage = page(() => import('../pages/wishlist'), 'WishlistPage');
 const TrackPage = page(() => import('../pages/track'), 'TrackPage');
+const AboutPage = page(() => import('../pages/info/AboutPage'), 'AboutPage');
 const PolicyPage = page(() => import('../pages/info/PolicyPage'), 'PolicyPage');
 const ContactPage = page(() => import('../pages/info/ContactPage'), 'ContactPage');
 const LegalPage = page(() => import('../pages/legal/LegalPage'), 'LegalPage');
@@ -87,6 +90,8 @@ export const storeRoutes: RouteObject[] = [
       pageRoute(STORE_PATHS.shop, ShopPage),
       pageRoute(STORE_PATHS.search, SearchPage),
       pageRoute(STORE_PATHS.deals, DealsPage),
+      pageRoute(STORE_PATHS.combos, CombosPage),
+      pageRoute(STORE_PATHS.breeds, BreedsPage),
       pageRoute(STORE_PATHS.petPods, PetPodsPage),
       pageRoute(STORE_PATHS.petType, PetTypePage),
       pageRoute(STORE_PATHS.category, CategoryPage),
@@ -107,6 +112,7 @@ export const storeRoutes: RouteObject[] = [
       pageRoute(STORE_PATHS.autoship, AutoshipPage),
       pageRoute(STORE_PATHS.wishlist, WishlistPage),
       pageRoute(STORE_PATHS.track, TrackPage),
+      pageRoute(STORE_PATHS.about, AboutPage),
       pageRoute(STORE_PATHS.page, PolicyPage),
       pageRoute(STORE_PATHS.contact, ContactPage),
       pageRoute(STORE_PATHS.legal, LegalPage),

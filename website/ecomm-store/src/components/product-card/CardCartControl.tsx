@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link as RouterLink } from 'react-router';
 import { Box, Typography } from '@mui/material';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
 import { DuncitButton } from '@duncit/buttons';
@@ -8,6 +9,7 @@ import type { CartControlLabels } from '@duncit/utils';
 import type { StoreProductCard } from '../../graphql/catalog';
 import { useCart } from '../../app/providers/CartProvider';
 import { useStoreSettings } from '../../app/providers/StoreSettingsProvider';
+import { paths } from '../../lib/paths';
 import { useStoreT } from '../../i18n';
 import { STORE_TOKENS as T } from '../../theme/tokens';
 import { useCartControlLabels } from '../cart/useCartControlLabels';
@@ -38,7 +40,8 @@ function useCardLine(product: StoreProductCard) {
  * cart drawer stays shut; the notice over the photo is the feedback. Held
  * `busy` while a change is in flight so a double tap cannot add two. Swapping
  * one control for the other hands keyboard focus across instead of dropping
- * it. Out of stock: the words alone, with nothing to press.
+ * it. Out of stock: the words, and the way to the page that
+ * takes an email for when it is back.
  */
 export function CardCartControl({ product }: Readonly<{ product: StoreProductCard }>) {
   const { t } = useStoreT();
@@ -60,7 +63,12 @@ export function CardCartControl({ product }: Readonly<{ product: StoreProductCar
 
   if (!product.in_stock) {
     return (
-      <Typography sx={{ flexShrink: 0, color: T.subtle, fontWeight: 500, fontSize: '0.9375rem', lineHeight: '44px' }}>{t('ecommStore.card.outOfStock')}</Typography>
+      <Box sx={{ flexShrink: 0 }}>
+        <Typography sx={{ color: T.subtle, fontWeight: 500, fontSize: '0.9375rem' }}>{t('ecommStore.card.outOfStock')}</Typography>
+        <DuncitButton component={RouterLink} to={paths.product(product.slug)} variant="outlined" aria-label={t('ecommStore.card.notifyNamed', { vars: { name: product.title } })} sx={{ mt: '6px' }}>
+          {t('ecommStore.card.notify')}
+        </DuncitButton>
+      </Box>
     );
   }
 

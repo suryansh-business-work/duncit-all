@@ -2,8 +2,10 @@ import type { ComponentType } from 'react';
 
 import type { StoreHomeSectionKind } from '../../../graphql/catalog';
 import { BlogSection } from './BlogSection';
+import { BreedsSection } from './BreedsSection';
 import { CategoryIconsSection } from './CategoryIconsSection';
 import { CollectionSection, NewsletterSection } from './ContentSections';
+import { CombosSection } from './CombosSection';
 import { EarnPromoSection } from './EarnPromoSection';
 import { FaqsSection } from './FaqsSection';
 import { FlashSale } from './flash-sale';
@@ -49,6 +51,8 @@ export const SECTION_RENDERERS: Record<StoreHomeSectionKind, ComponentType<Secti
   VIDEO: VideoSection,
   BLOG: BlogSection,
   REVIEWS: ReviewsSection,
+  COMBOS: CombosSection,
+  BREEDS: BreedsSection,
 };
 
 /** One arranged section through its renderer; a kind this build does not know draws nothing. */

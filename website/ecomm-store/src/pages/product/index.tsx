@@ -20,6 +20,7 @@ import { RecentlyViewed, RelatedProducts } from './MoreProducts';
 import { ProductDetails } from './ProductDetails';
 import { ProductFaqs } from './ProductFaqs';
 import { ProductGallery } from './product-gallery';
+import { ProductPairs } from './ProductPairs';
 import { ProductReviews } from './reviews';
 import { ProductTitleBlock } from './ProductTitleBlock';
 import { useVariantSelection } from './useVariantSelection';
@@ -58,6 +59,7 @@ function ProductView({ product }: Readonly<{ product: StoreProduct }>) {
         </Box>
       </Box>
       <Stack sx={{ gap: SECTION_GAP, pt: SECTION_GAP }}>
+        <ProductPairs product={product} variant={selection.variant} />
         <ProductDetails product={product} />
         {product.faqs.length > 0 ? <ProductFaqs faqs={product.faqs} /> : null}
         <ProductReviews product={product} />

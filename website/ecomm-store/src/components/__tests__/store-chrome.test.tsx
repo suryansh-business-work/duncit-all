@@ -29,13 +29,13 @@ describe('the announcement bar', () => {
 });
 
 describe('the menu row', () => {
-  it('lists the aisles, brands, pet pods and deals, and marks the page it is on', async () => {
+  it('lists the aisles, combos, breeds, pet pods, about and deals, and marks the page it is on', async () => {
     await openStore('/deals', { EcommStoreHome: { storeHome: [] }, EcommStorePageSections: { storePageSections: [] }, EcommStoreSearch: { storeSearch: searchPage([]) } });
     const row = await navRow();
     await within(row).findByRole('link', { name: 'Dog food' });
-    expect(within(row).getAllByRole('link').map((a) => a.textContent)).toEqual(['Dog food', 'Dog accessories', 'Brands', 'Pet pods', 'Deals']);
+    expect(within(row).getAllByRole('link').map((a) => a.textContent)).toEqual(['Dog food', 'Dog accessories', 'Combos', 'Breeds', 'Pet pods', 'About us', 'Deals']);
     expect(within(row).getByRole('link', { name: 'Deals' }).getAttribute('aria-current')).toBe('page');
-    expect(within(row).getByRole('link', { name: 'Brands' }).getAttribute('aria-current')).toBeNull();
+    expect(within(row).getByRole('link', { name: 'Breeds' }).getAttribute('aria-current')).toBeNull();
     expect(within(row).queryByTestId('mega-menu-open')).toBeNull();
   });
 
@@ -60,7 +60,7 @@ describe('the menu row', () => {
 });
 
 describe('the header', () => {
-  it('opens the pincode, preferences, sign-in and cart from its buttons', async () => {
+  it('opens the pincode, sign-in and cart from its buttons', async () => {
     const { user } = await openStore('/contact');
     const press = async (button: HTMLElement) => {
       await user.click(button);
@@ -68,7 +68,6 @@ describe('the header', () => {
       await user.keyboard('{Escape}');
       await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     };
-    await press(screen.getByTestId('header-preferences'));
     await press(screen.getByTestId('header-sign-in'));
     await press(screen.getByTestId('header-cart'));
     await press(screen.getAllByRole('button', { name: 'Deliver to Set pincode, change pincode' })[0]);
@@ -163,7 +162,7 @@ describe('the footer', () => {
     expect(about.getByRole('link', { name: 'Gift cards' }).getAttribute('href')).toBe('/pages/gifts');
     expect(about.getByRole('link', { name: /Blog/ }).textContent).toContain('opens in a new tab');
     expect((await footer().findByTestId('footer-page-size-guide')).getAttribute('href')).toBe('/pages/size-guide');
-    expect(within(footer().getByRole('region', { name: 'Shop' })).getAllByRole('link').map((a) => a.textContent)).toEqual(['Dog food', 'Dog accessories', 'Brands', 'Pet pods', 'Deals']);
+    expect(within(footer().getByRole('region', { name: 'Shop' })).getAllByRole('link').map((a) => a.textContent)).toEqual(['Dog food', 'Dog accessories', 'Combos', 'Breeds', 'Pet pods', 'Deals']);
     expect(footer().getByRole('img', { name: 'UPI' })).toBeTruthy();
     expect(footer().queryByRole('img', { name: 'No mark' })).toBeNull();
   });
@@ -233,8 +232,9 @@ describe('a card’s cart control', () => {
   const shelf = (answers: Answers = {}) => openStore('/shop', { EcommStoreSearch: { storeSearch: searchPage([card('bed', { title: 'Cosy bed' })]) }, ...answers });
 
   it('adds one, steps it, and takes it out again without leaving the shelf', async () => {
-    let cart = cartOf([]);
-    const setTo = (quantity: number) => { cart = cartOf(quantity > 0 ? [cartLine('bed', { quantity })] : []); return cart; };
+    // Something else is in the cart already: only the first product of all opens it.
+    let cart = cartOf([cartLine('rope')]);
+    const setTo = (quantity: number) => { cart = cartOf([cartLine('rope'), ...(quantity > 0 ? [cartLine('bed', { quantity })] : [])]); return cart; };
     const { user } = await shelf({
       EcommStoreCart: () => ({ storeCart: cart }),
       EcommStoreAddToCart: () => ({ storeAddToCart: setTo(1) }),
@@ -245,9 +245,9 @@ describe('a card’s cart control', () => {
     expect(document.activeElement).toBe(more);
     expect(screen.queryByRole('dialog')).toBeNull();
     await user.click(more);
-    await waitFor(() => expect(screen.getByTestId('header-cart').getAttribute('aria-label')).toBe('Cart, 2 items'));
+    await waitFor(() => expect(screen.getByTestId('header-cart').getAttribute('aria-label')).toBe('Cart, 3 items'));
     await user.click(screen.getByTestId('product-card-dec'));
-    await waitFor(() => expect(screen.getByTestId('header-cart').getAttribute('aria-label')).toBe('Cart, 1 item'));
+    await waitFor(() => expect(screen.getByTestId('header-cart').getAttribute('aria-label')).toBe('Cart, 2 items'));
     await user.click(screen.getByTestId('product-card-dec'));
     expect(await screen.findByRole('button', { name: 'Add Cosy bed to cart' })).toBe(document.activeElement);
   });

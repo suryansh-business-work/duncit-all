@@ -6,6 +6,7 @@ import { StoreImage } from '../../../components/StoreImage';
 import { useItemPicture } from '../../../lib/itemPicture';
 import { paths } from '../../../lib/paths';
 import { useStoreT } from '../../../i18n';
+import { withMotion } from '../../../theme/motion';
 import { STORE_TOKENS as T } from '../../../theme/tokens';
 import type { SectionProps } from './types';
 
@@ -23,13 +24,19 @@ function circlesOf({ items, categories }: SectionProps['section']): Circle[] {
   return categories.map((category) => ({ id: category.id, title: category.name, link: paths.category(category.slug), image_url: category.image_url, dark_image_url: '' }));
 }
 
+/** Pointed at, the picture gives one small hop. */
+const HOP_SX = {
+  '@keyframes circleHop': { '0%, 100%': { transform: 'none' }, '40%': { transform: 'translateY(-10%) rotate(-4deg)' }, '70%': { transform: 'translateY(2%) rotate(2deg)' } },
+  '&:hover .circle-picture, &:focus-visible .circle-picture': { animation: 'circleHop 460ms ease-out' },
+} as const;
+
 /** A round picture, whole inside its circle, with its name under it. */
 function CircleTile({ circle }: Readonly<{ circle: Circle }>) {
   const { wide } = useItemPicture(circle);
   return (
-    <SmartLink to={circle.link || paths.shop} underline="none" sx={{ display: 'block', textAlign: 'center', '&:hover .circle-name': { textDecoration: 'underline', textUnderlineOffset: '4px' } }}>
+    <SmartLink to={circle.link || paths.shop} underline="none" sx={{ display: 'block', textAlign: 'center', '&:hover .circle-name': { textDecoration: 'underline', textUnderlineOffset: '4px' }, ...withMotion(HOP_SX) }}>
       <Box sx={{ aspectRatio: '1', borderRadius: '50%', bgcolor: T.brandTint, overflow: 'hidden', display: 'grid', placeItems: 'center' }}>
-        <StoreImage src={wide} alt="" width={160} height={160} sx={{ width: '94%' }} />
+        <StoreImage className="circle-picture" src={wide} alt="" width={160} height={160} sx={{ width: '94%' }} />
       </Box>
       <Typography className="circle-name" sx={{ mt: '14px', fontWeight: 500, fontSize: { xs: '0.9375rem', md: '1.0625rem' } }}>
         {circle.title}

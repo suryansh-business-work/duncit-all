@@ -4,12 +4,13 @@ import { notifyError } from '@duncit/dialogs';
 import { parseApiError } from '@duncit/utils';
 
 import { ADD_TO_CART, APPLY_COUPON, SET_CART_QTY, STORE_CART, type StoreCart } from '../../graphql/cart';
+import { ADD_COMBO } from '../../graphql/combos';
 import { getCartToken } from '../../lib/cartToken';
 import { useBrowserState } from '../../lib/hydration';
 import { useStoreT } from '../../i18n';
 
 interface AddToCartOptions {
-  /** `false` when the caller shows the result itself (a product card's notice). */
+  /** `false` when the caller shows the result itself (a product card's notice). The first product in an empty cart opens it all the same. */
   openDrawer?: boolean;
 }
 
@@ -19,12 +20,16 @@ interface CartValue {
   cartToken: string;
   /** Adds `qty` more and, unless told otherwise, opens the cart drawer on success. */
   addToCart: (productId: string, variantId: string, qty: number, options?: AddToCartOptions) => Promise<boolean>;
+  /** Adds one full set of a combo and opens the drawer. */
+  addCombo: (comboId: string) => Promise<boolean>;
   setQty: (productId: string, variantId: string, qty: number) => Promise<boolean>;
   /** Apply (or, with '', remove) a coupon. Resolves to the server's refusal, if any. */
   applyCoupon: (code: string) => Promise<string | null>;
   /** Replace the cached cart with one a mutation elsewhere answered with. */
   replaceCart: (next: StoreCart) => void;
   drawerOpen: boolean;
+  /** The drawer opened because something was just added. */
+  justAdded: boolean;
   setDrawerOpen: (open: boolean) => void;
   /** The last change, read out by the polite live region in the layout. */
   announcement: string;
@@ -37,9 +42,17 @@ export function CartProvider({ children }: Readonly<{ children: ReactNode }>) {
   const client = useApolloClient();
   // No token on the server: one minted there would be every visitor's cart.
   const [cartToken] = useBrowserState(getCartToken, '');
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawer, setDrawer] = useState({ open: false, added: false });
   const [announcement, setAnnouncement] = useState('');
   const { data, loading } = useQuery(STORE_CART, { variables: { cart_token: cartToken }, skip: !cartToken });
+  const isEmpty = (data?.storeCart.item_count ?? 0) === 0;
+
+  const setDrawerOpen = useCallback((open: boolean) => setDrawer({ open, added: false }), []);
+
+  const showAdded = useCallback(() => {
+    setAnnouncement(t('ecommStore.cart.added'));
+    setDrawer({ open: true, added: true });
+  }, [t]);
 
   const replaceCart = useCallback(
     (next: StoreCart) => {
@@ -56,17 +69,29 @@ export function CartProvider({ children }: Readonly<{ children: ReactNode }>) {
         if (result.data) replaceCart(result.data.storeAddToCart);
         // A card add stays in place and its own notice is a live region: saying
         // it here too would read the same add out twice.
-        if (options?.openDrawer !== false) {
-          setAnnouncement(t('ecommStore.cart.added'));
-          setDrawerOpen(true);
-        }
+        if (options?.openDrawer !== false || isEmpty) showAdded();
         return true;
       } catch (error) {
         notifyError(parseApiError(error, t('ecommStore.cart.updateFailed')));
         return false;
       }
     },
-    [client, cartToken, replaceCart, t],
+    [client, cartToken, isEmpty, replaceCart, showAdded, t],
+  );
+
+  const addCombo = useCallback(
+    async (comboId: string) => {
+      try {
+        const result = await client.mutate({ mutation: ADD_COMBO, variables: { cart_token: cartToken, combo_id: comboId } });
+        if (result.data) replaceCart(result.data.storeAddComboToCart);
+        showAdded();
+        return true;
+      } catch (error) {
+        notifyError(parseApiError(error, t('ecommStore.cart.updateFailed')));
+        return false;
+      }
+    },
+    [client, cartToken, replaceCart, showAdded, t],
   );
 
   const setQty = useCallback(
@@ -105,14 +130,16 @@ export function CartProvider({ children }: Readonly<{ children: ReactNode }>) {
       loading,
       cartToken,
       addToCart,
+      addCombo,
       setQty,
       applyCoupon,
       replaceCart,
-      drawerOpen,
+      drawerOpen: drawer.open,
+      justAdded: drawer.added,
       setDrawerOpen,
       announcement,
     }),
-    [data, loading, cartToken, addToCart, setQty, applyCoupon, replaceCart, drawerOpen, announcement],
+    [data, loading, cartToken, addToCart, addCombo, setQty, applyCoupon, replaceCart, drawer, setDrawerOpen, announcement],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

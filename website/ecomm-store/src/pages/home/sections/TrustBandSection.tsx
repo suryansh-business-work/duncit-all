@@ -2,18 +2,21 @@ import { Box, Typography } from '@mui/material';
 
 import { StoreImage } from '../../../components/StoreImage';
 import type { StorePetType } from '../../../graphql/settings';
+import { useSeen } from '../../../lib/useSeen';
 import { useStoreT } from '../../../i18n';
 import { CONTENT_SX, FULL_BLEED_SX } from '../../../theme/layout';
+import { withMotion } from '../../../theme/motion';
 import { STORE_TOKENS as T } from '../../../theme/tokens';
 import { ItemIcon } from './ItemIcon';
 import type { SectionProps } from './types';
 
-/** A pet standing on the band's bottom edge, whole. */
+/** A pet standing on the band's bottom edge, whole. It gets up as the band comes into view. */
 function Side({ pet, area }: Readonly<{ pet: StorePetType | undefined; area: string }>) {
+  const { ref, seen } = useSeen<HTMLDivElement>();
   return (
-    <Box sx={{ gridArea: area, alignSelf: 'end', width: '100%', maxWidth: { xs: 190, md: 340 }, mx: 'auto' }}>
+    <Box ref={ref} sx={{ gridArea: area, alignSelf: 'end', overflow: 'clip', overflowClipMargin: '80px', width: '100%', maxWidth: { xs: 190, md: 340 }, mx: 'auto' }}>
       {/* The pets' own pictures leave room at both sides, which the words may use. */}
-      {pet?.image_url ? <StoreImage src={pet.image_url} alt="" width={510} height={340} sx={{ width: '150%', ml: '-25%', objectPosition: 'bottom' }} /> : null}
+      {pet?.image_url ? <StoreImage src={pet.image_url} alt="" width={510} height={340} sx={{ width: '150%', ml: '-25%', objectPosition: 'bottom', ...withMotion({ transition: 'transform 700ms cubic-bezier(.2,.8,.2,1)', transform: seen ? 'none' : 'translateY(45%)' }) }} /> : null}
     </Box>
   );
 }

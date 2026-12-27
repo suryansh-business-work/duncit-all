@@ -11,7 +11,7 @@ import { MegaMenu } from './mega-menu';
 import { menuChildren, useNavigationData } from './navigation';
 
 /** How many top aisles fit beside the pet menu before the row would wrap. */
-const MAX_AISLES = 6;
+const MAX_AISLES = 4;
 
 const LINK_SX = {
   flexShrink: 0,
@@ -48,7 +48,7 @@ function NavLink({ to, label, active }: Readonly<{ to: string; label: string; ac
 
 /**
  * The desktop nav row: the operator's links (Sections), or the top aisles,
- * Brands, Pet pods and Deals when it set none. "Shop by pet" joins it once
+ * Combos, Breeds, Pet pods, About and Deals when it set none. "Shop by pet" joins it once
  * there is more to browse than the row itself can show: sub-aisles or collections.
  */
 export function NavRow() {
@@ -63,8 +63,10 @@ export function NavRow() {
       ? operatorLinks.map((l) => ({ key: `op-${l.label}-${l.link}`, to: l.link, label: l.label }))
       : [
           ...aisles.map((c) => ({ key: c.id, to: paths.category(c.slug), label: c.name })),
-          { key: 'brands', to: paths.brands, label: t('ecommStore.menu.brands') },
+          { key: 'combos', to: paths.combos, label: t('ecommStore.menu.combos') },
+          { key: 'breeds', to: paths.breeds, label: t('ecommStore.menu.breeds') },
           { key: 'pet-pods', to: paths.petPods, label: t('ecommStore.pods.title') },
+          { key: 'about', to: paths.page('about'), label: t('ecommStore.pages.about') },
           { key: 'deals', to: paths.deals, label: t('ecommStore.menu.deals') },
         ];
   return (

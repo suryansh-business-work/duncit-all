@@ -12,13 +12,9 @@ const openHome = (sections: StoreHomeSection[], answers: Answers = {}) => openSt
 const region = (name: string) => screen.findByRole('region', { name });
 
 describe('the home page', () => {
-  it('names the store in its one h1 and ends with the five roles to book a call for', async () => {
+  it('names the store in its one h1', async () => {
     await openHome([]);
-    await screen.findByTestId('onboarding-meeting');
-    expect(screen.getAllByRole('heading', { level: 1 }).map((h) => h.textContent)).toEqual(['Duncit Pet Store']);
-    const roles = within(await screen.findByTestId('onboarding-meeting')).getAllByRole('link');
-    expect(roles).toHaveLength(5);
-    for (const link of roles) expect(link.getAttribute('target')).toBe('_blank');
+    expect((await screen.findAllByRole('heading', { level: 1 })).map((h) => h.textContent)).toEqual(['Duncit Pet Store']);
   });
 
   it('says why when its sections cannot load', async () => {
@@ -179,8 +175,8 @@ describe('product rails', () => {
   });
 
   it('leave no empty band behind', async () => {
-    await openHome([section('PRODUCT_SLIDER', { title: 'Empty rail' }), section('COLLECTION_CAROUSEL', { title: 'Empty collection' }), section('CATEGORY_ICONS', { title: 'Empty icons' }), section('CATEGORY_GRID', { title: 'Empty grid' }), section('BRANDS', { title: 'Empty brands' }), section('RANGE_SHOWCASE', { title: 'Empty range' }), section('PROMO_BANNERS', { title: 'Empty promos' }), section('PAGE_INTRO')]);
-    expect(await screen.findByTestId('onboarding-meeting')).toBeTruthy();
+    await openHome([section('PRODUCT_SLIDER', { title: 'Empty rail' }), section('COLLECTION_CAROUSEL', { title: 'Empty collection' }), section('CATEGORY_ICONS', { title: 'Empty icons' }), section('CATEGORY_GRID', { title: 'Empty grid' }), section('BRANDS', { title: 'Empty brands' }), section('RANGE_SHOWCASE', { title: 'Empty range' }), section('PROMO_BANNERS', { title: 'Empty promos' }), section('PAGE_INTRO'), section('COMBOS', { title: 'Empty combos' }), section('BREEDS', { title: 'Empty breeds' }), section('PET_PODS', { title: 'Last band' })], { EcommStorePetPods: { storePetPods: [petPod('walk')] } });
+    expect(await screen.findByRole('heading', { name: 'Last band' })).toBeTruthy();
     expect(screen.queryByRole('region', { name: /^Empty/ })).toBeNull();
   });
 

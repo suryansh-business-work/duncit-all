@@ -20,12 +20,8 @@ const filters = () => screen.findByRole('group', { name: 'Filter' });
 
 describe('a shelf’s filters', () => {
   it('switch on and off from their chips and live in the address', async () => {
-    const { user, at, asked } = await openShelf();
+    const { user, at, asked } = await openShelf('/shop?stock=1');
     const bar = await filters();
-    const stock = within(bar).getByRole('button', { name: 'In stock only' });
-    expect(stock.getAttribute('aria-pressed')).toBe('false');
-    await user.click(stock);
-    expect(at()).toBe('/shop?stock=1');
     expect(within(bar).getByRole('button', { name: 'In stock only' }).getAttribute('aria-pressed')).toBe('true');
     await user.click(within(bar).getByRole('button', { name: 'On sale' }));
     await user.click(await within(bar).findByRole('button', { name: 'Cats' }));
@@ -34,17 +30,23 @@ describe('a shelf’s filters', () => {
     await user.click(within(bar).getByRole('button', { name: 'On sale' }));
     await user.click(within(bar).getByRole('button', { name: 'In stock only' }));
     expect(at()).toBe('/shop');
+    // Sold-out products come last anyway: the shelf itself never offers this one.
+    expect(within(bar).queryByRole('button', { name: 'In stock only' })).toBeNull();
     expect(within(bar).queryByRole('button', { name: 'Clear all' })).toBeNull();
   });
 
-  it('open the brand and the size choices in a panel that Escape closes', async () => {
-    const { user, at } = await openShelf('/shop?q=bed');
+  it('offer the brands only where a link picked one, and take it off again', async () => {
+    const { user, at } = await openShelf('/shop?q=bed&brand=brand-duncit');
     const bar = await filters();
     await user.click(await within(bar).findByRole('button', { name: 'Brand' }));
     await user.click(within(await screen.findByRole('dialog', { name: 'Brand' })).getByRole('checkbox', { name: /Duncit/ }));
-    expect(at()).toBe('/shop?q=bed&brand=brand-duncit');
-    await user.keyboard('{Escape}');
-    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Brand' })).toBeNull());
+    expect(at()).toBe('/shop?q=bed');
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Brand' })).toBeNull());
+  });
+
+  it('open the size choices in a panel that Escape closes', async () => {
+    const { user, at } = await openShelf('/shop?q=bed');
+    const bar = await filters();
     await user.click(within(bar).getByRole('button', { name: 'Size' }));
     await user.click(within(await screen.findByRole('dialog', { name: 'Size' })).getByRole('checkbox', { name: /Small/ }));
     expect(at()).toContain('f_size=small');

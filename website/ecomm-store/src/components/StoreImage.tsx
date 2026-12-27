@@ -15,6 +15,7 @@ interface StoreImageProps {
   height: number;
   /** Above-the-fold images load at once; everything else waits for the viewport. */
   eager?: boolean;
+  className?: string;
   sx?: SxProps<Theme>;
 }
 
@@ -24,7 +25,7 @@ interface StoreImageProps {
  * fails to load. The whole picture always shows: a box of another shape leaves
  * room beside it, never cuts it.
  */
-export function StoreImage({ src, alt, width, height, eager = false, sx }: Readonly<StoreImageProps>) {
+export function StoreImage({ src, alt, width, height, eager = false, className, sx }: Readonly<StoreImageProps>) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const { source } = resolveIconSource(
     imageSourceUrl(src, width * 2),
@@ -34,6 +35,7 @@ export function StoreImage({ src, alt, width, height, eager = false, sx }: Reado
   return (
     <Box
       component="img"
+      className={className}
       src={source}
       alt={alt}
       width={width}

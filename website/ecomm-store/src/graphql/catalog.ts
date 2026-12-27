@@ -1,6 +1,8 @@
 import { gql, type TypedDocumentNode } from '@apollo/client';
 
 import { BLOG_CARD_FIELDS, type StoreBlogCard } from './blog';
+import { BREED_FIELDS, type StoreBreed } from './breeds';
+import { COMBO_FIELDS, type StoreCombo } from './combo-fields';
 import type { StorePetType } from './settings';
 import type { NoVars } from './types';
 
@@ -42,7 +44,7 @@ export interface StoreProductCard {
   options: StoreCardOption[];
 }
 
-const CARD_FIELDS = `
+export const CARD_FIELDS = `
   id
   slug
   title
@@ -220,10 +222,12 @@ export type StoreHomeSectionKind =
   | 'TRUST_BAND'
   | 'VIDEO'
   | 'BLOG'
-  | 'REVIEWS';
+  | 'REVIEWS'
+  | 'COMBOS'
+  | 'BREEDS';
 
 /** The storefront pages whose sections the operator arranges. */
-export type StoreSectionPage = 'HOME' | 'DEALS';
+export type StoreSectionPage = 'HOME' | 'DEALS' | 'ABOUT';
 
 export interface StoreSectionItem {
   id: string;
@@ -270,6 +274,10 @@ export interface StoreHomeSection {
   posts: StoreBlogCard[];
   /** REVIEWS: what shoppers wrote. */
   reviews: StoreHomeReview[];
+  /** COMBOS: the live sets. */
+  combos: StoreCombo[];
+  /** BREEDS: the breeds to tap. */
+  breeds: StoreBreed[];
 }
 
 /** Where a review of the store came from; SAMPLE is made-up text a test store shows, marked as such. */
@@ -304,6 +312,8 @@ const SECTION_FIELDS = `
   tabs { source products { ${CARD_FIELDS} } }
   posts { ${BLOG_CARD_FIELDS} }
   reviews { id rating comment reviewer source product_title product_slug product_image_url }
+  combos { ${COMBO_FIELDS} }
+  breeds { ${BREED_FIELDS} }
 `;
 
 export const STORE_HOME: TypedDocumentNode<{ storeHome: StoreHomeSection[] }, NoVars> = gql`

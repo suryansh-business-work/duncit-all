@@ -2,6 +2,7 @@ import { Link as RouterLink } from 'react-router';
 import { Alert, Divider, Link, Stack, Typography } from '@mui/material';
 
 import type { StoreCheckoutQuote } from '../../../graphql/cart';
+import { ComboSavings } from '../../../components/cart/ComboSavings';
 import { SummaryRow } from '../../../components/SummaryPanel';
 import { useMoney } from '../../../lib/money';
 import { paths } from '../../../lib/paths';
@@ -28,6 +29,7 @@ export function QuoteSummary({ quote }: Readonly<{ quote: StoreCheckoutQuote }>)
     <Stack spacing={1.5} aria-live="polite">
       <SummaryRow label={t('ecommStore.quote.items', { count: quote.lines.length })} value={money(quote.items_total)} />
       {quote.savings > 0 ? <SummaryRow label={t('ecommStore.quote.mrpSavings')} value={`-${money(quote.savings)}`} /> : null}
+      <ComboSavings combos={quote.combos} />
       {discounts
         .filter((d) => d.amount > 0)
         .map((d) => (

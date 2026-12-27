@@ -7,6 +7,7 @@ import { CartDrawer } from '../../components/cart/CartDrawer';
 import { Footer } from '../../components/footer';
 import { Header, MobileTopBar } from '../../components/header';
 import { PageBanners, StoreStrips } from '../../components/banners';
+import { OfferPopup } from '../../components/offer-popup';
 import { SignInDialog } from '../../components/auth/SignInDialog';
 import { PreferencesProvider } from '../../components/preferences';
 import { StoreErrorBoundary } from '../../components/StoreErrorBoundary';
@@ -103,6 +104,7 @@ export function AppShell() {
         <SignInDialog />
         <LiveRegion />
         <LocationPrompt />
+        <OfferPopup />
         <OnboardingSplash />
         <ScrollRestoration getKey={scrollKey} />
       </Box>

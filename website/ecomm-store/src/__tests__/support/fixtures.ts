@@ -1,5 +1,7 @@
 import type { StoreBanner } from '../../graphql/banners';
 import type { StoreBlogCard } from '../../graphql/blog';
+import type { StoreBreed } from '../../graphql/breeds';
+import type { StoreCombo } from '../../graphql/combo-fields';
 import type { StoreCart, StoreCartLine, StoreCheckoutQuote } from '../../graphql/cart';
 import type { StoreHomeSection, StoreHomeSectionKind, StoreProductCard, StoreSearchPage, StoreSectionItem } from '../../graphql/catalog';
 import type { StoreOrder } from '../../graphql/orders';
@@ -112,6 +114,8 @@ export const section = (kind: StoreHomeSectionKind, over: Partial<StoreHomeSecti
     tabs: [],
     posts: [],
     reviews: [],
+    combos: [],
+    breeds: [],
     ...typed('StoreHomeSection'),
     ...over,
   });
@@ -183,6 +187,8 @@ export const cartOf = (lines: StoreCartLine[], over: Partial<StoreCart> = {}): S
     coupon_code: '',
     coupon_discount: 0,
     coupon_error: null,
+    combo_discount: 0,
+    combos: [],
     free_shipping_above: 499,
     amount_to_free_shipping: Math.max(0, 499 - itemsTotal),
     min_order_value: 0,
@@ -201,6 +207,8 @@ export const quoteOf = (cart: StoreCart, over: Partial<StoreCheckoutQuote> = {})
   coupon_code: '',
   coupon_discount: 0,
   coupon_error: null,
+  combo_discount: 0,
+  combos: [],
   prepaid_discount: 0,
   shipping_total: 0,
   shipping_quoted: true,
@@ -346,5 +354,21 @@ export const blogPost = (slug: string, over: Partial<StoreBlogCard> = {}): Store
   minutes: 2,
   published_at: '2026-12-20T10:00:00.000Z',
   ...typed('StoreBlogPost'),
+  ...over,
+});
+
+export const breed = (id: string, over: Partial<StoreBreed> = {}): StoreBreed => ({ id, name: id, pet: 'DOG', image_url: `https://img.test/${id}.jpg`, votes: 0, ...typed('StoreBreed'), ...over });
+
+export const combo = (id: string, over: Partial<StoreCombo> = {}): StoreCombo => ({
+  id,
+  name: 'Puppy starter',
+  description: '',
+  image_url: '',
+  items: ['food', 'bowl'].map((product_id) => ({ product_id, variant_id: '', variant_label: '', name: `Puppy ${product_id}`, slug: product_id, image_url: '', quantity: 1, ...typed('StoreCartLine') })),
+  items_total: 358,
+  price: 323,
+  saving: 35,
+  available: true,
+  ...typed('StoreCombo'),
   ...over,
 });

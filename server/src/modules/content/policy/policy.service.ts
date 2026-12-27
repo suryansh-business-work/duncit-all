@@ -1,8 +1,13 @@
 import { GraphQLError } from 'graphql';
 import { Types } from 'mongoose';
 import { PolicyModel, type IPolicy, type IPolicyVersion } from './policy.model';
-import { policyContentHash } from '@modules/content/policyAcceptance/policyAcceptance.model';
+import {
+  PolicyAcceptanceModel,
+  policyContentHash,
+} from '@modules/content/policyAcceptance/policyAcceptance.model';
 import { policyNotifyService } from './policy.notify';
+import { BACKOUT_TERMS_HTML, POLICY_REWORDINGS } from './policy.wording';
+import { rewordText } from '@utils/rewording';
 import { userDisplayMap } from '@modules/access/user/user.display';
 import { logs } from '@observability/log';
 import { nextEntityNo } from '@modules/venues/entityIdCounter';
@@ -15,8 +20,11 @@ import {
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-/** How many earlier wordings one policy keeps, so history never grows unbounded. */
+/** How many earlier wordings one policy keeps, not counting those somebody accepted. */
 const MAX_VERSIONS = 50;
+
+/** Every policy Legal has not removed. A row from before the field has none, which matches null. */
+const LIVE = { archived_at: null };
 
 /** Exported so the acceptance module can return the very same Policy shape
  * rather than growing a second, drifting copy of it. */
@@ -93,7 +101,7 @@ export function policyVersionHistory(p: IPolicy) {
  * whoever wrote THAT — naming the replacer would credit every version to the
  * person who came after it.
  */
-function snapshot(doc: IPolicy) {
+async function snapshot(doc: IPolicy): Promise<void> {
   doc.versions.push({
     title: doc.title,
     slug: doc.slug,
@@ -102,9 +110,24 @@ function snapshot(doc: IPolicy) {
     content_hash: policyContentHash(doc.content || ''),
     updated_by: doc.updated_by ?? null,
   } as any);
-  if (doc.versions.length > MAX_VERSIONS) {
-    doc.versions.splice(0, doc.versions.length - MAX_VERSIONS);
-  }
+  if (doc.versions.length > MAX_VERSIONS) await trimVersions(doc);
+}
+
+/**
+ * Drop the oldest wordings over the cap, except those somebody accepted: the
+ * acceptance log holds only a hash, so deleting the words deletes the proof.
+ */
+async function trimVersions(doc: IPolicy): Promise<void> {
+  const accepted = new Set(
+    await PolicyAcceptanceModel.distinct('content_hash', { policy_id: doc._id })
+  );
+  let surplus = doc.versions.length - MAX_VERSIONS;
+  const kept = doc.versions.filter((version) => {
+    if (surplus <= 0 || accepted.has(version.content_hash)) return true;
+    surplus -= 1;
+    return false;
+  });
+  doc.set('versions', kept);
 }
 
 /** The acting user as an id the model can store, or null for an unknown caller. */
@@ -185,7 +208,7 @@ const POLICY_STATS_TABLE_CONFIG: TableEntityConfig = {
 
 export const policyService = {
   async list(filter?: { is_active?: boolean; search?: string }) {
-    const q: any = {};
+    const q: any = { ...LIVE };
     if (typeof filter?.is_active === 'boolean') q.is_active = filter.is_active;
     if (filter?.search) {
       const r = new RegExp(filter.search.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`), 'i');
@@ -199,7 +222,7 @@ export const policyService = {
   async table(input?: TableQueryInput | null) {
     const { docs, total, page, page_size } = await runTableQuery<IPolicy>(
       PolicyModel,
-      {},
+      { ...LIVE },
       input,
       POLICY_TABLE_CONFIG
     );
@@ -215,8 +238,9 @@ export const policyService = {
    * behaviour the Documents by Type section has always had.
    */
   async stats() {
-    const total = await PolicyModel.estimatedDocumentCount();
+    const total = await PolicyModel.countDocuments(LIVE);
     const grouped = await PolicyModel.aggregate<{ _id: string; count: number }>([
+      { $match: LIVE },
       { $group: { _id: '$policy_type', count: { $sum: 1 } } },
       { $sort: { count: -1 } },
     ]);
@@ -275,8 +299,8 @@ export const policyService = {
     const normalised = normaliseSlug(slug);
     if (!normalised) return null;
     const doc =
-      (await PolicyModel.findOne({ slug: normalised })) ??
-      (await PolicyModel.findOne({ 'versions.slug': normalised }, null, {
+      (await PolicyModel.findOne({ ...LIVE, slug: normalised })) ??
+      (await PolicyModel.findOne({ ...LIVE, 'versions.slug': normalised }, null, {
         sort: { updated_at: -1 },
       }));
     return doc ? toPub(doc) : null;
@@ -323,8 +347,13 @@ export const policyService = {
   async update(userId: string | null, id: string, input: any) {
     const doc = await PolicyModel.findById(id);
     if (!doc) throw new GraphQLError('Policy not found', { extensions: { code: 'NOT_FOUND' } });
+    if (doc.archived_at) {
+      throw new GraphQLError('This policy was removed and can no longer be edited', {
+        extensions: { code: 'BAD_USER_INPUT' },
+      });
+    }
     const hashBefore = policyContentHash(doc.content || '');
-    snapshot(doc);
+    await snapshot(doc);
     doc.updated_by = actorId(userId);
     if (input.slug !== undefined) await applySlug(doc, input.slug);
     if (input.title !== undefined) {
@@ -457,9 +486,50 @@ export const policyService = {
     return { repaired: r.modifiedCount ?? 0 };
   },
 
-  async remove(id: string) {
-    const r = await PolicyModel.findByIdAndDelete(id);
-    return !!r;
+  /**
+   * Take a policy out of use without losing it.
+   *
+   * It leaves every list, stops being asked for at signup, and frees its slug
+   * for a new policy. The record and all its wordings stay, because each
+   * acceptance on file points at them.
+   */
+  async remove(id: string, userId: string | null = null) {
+    const doc = await PolicyModel.findOne({ _id: id, ...LIVE });
+    if (!doc) return false;
+    await snapshot(doc);
+    doc.slug = `${doc.slug}-archived-${doc._id.toString()}`;
+    doc.is_active = false;
+    doc.archived_at = new Date();
+    doc.updated_by = actorId(userId);
+    await doc.save();
+    return true;
+  },
+
+  /**
+   * Put the corrected legal wording in place of the wording it corrects.
+   *
+   * Only a policy that still reads exactly as it did when the correction was
+   * written is changed, so an edit Legal made in the meantime always wins. The
+   * old wording goes into the history, and everyone is asked to accept the new
+   * one, the same as after an edit in the portal.
+   */
+  async applyRewordings(rewordings = POLICY_REWORDINGS): Promise<{ reworded: string[] }> {
+    const reworded: string[] = [];
+    for (const { slug, from, to } of rewordings) {
+      const doc = await PolicyModel.findOne({ ...LIVE, slug });
+      if (!doc || policyContentHash(doc.content || '') !== from) continue;
+      const content = typeof to === 'string' ? to : rewordText(doc.content, to);
+      if (content === null) {
+        logs.server.warn('policy.service', 'applyRewordings', { slug, msg: 'passage not found' });
+        continue;
+      }
+      await snapshot(doc);
+      doc.updated_by = null;
+      doc.content = content;
+      await doc.save();
+      reworded.push(slug);
+    }
+    return { reworded };
   },
 
   /**
@@ -471,20 +541,7 @@ export const policyService = {
       {
         slug: 'backout-terms',
         title: 'Backout Terms & Conditions',
-        content:
-          '<h3>Backout Terms &amp; Conditions</h3>' +
-          '<p>By backing out of a pod you acknowledge:</p>' +
-          '<ul>' +
-          '<li>Your booking moves to <strong>Backout in process</strong> and your seat is released ' +
-          'for public booking immediately.</li>' +
-          '<li>You will get the refund only if someone fills your spot. For paid pods the refund is ' +
-          'processed after the configured Backouts deduction.</li>' +
-          '<li>Until the seat is rebooked you can cancel the backout ("Keep My Spot") and restore ' +
-          'your booking.</li>' +
-          '<li>Backout attempts are limited per pod; once the limit is reached you can no longer ' +
-          'back out of that pod.</li>' +
-          '</ul>' +
-          '<p>Edit this content from <strong>Admin &rsaquo; Policies &rsaquo; backout-terms</strong>.</p>',
+        content: BACKOUT_TERMS_HTML,
         is_active: true,
         sort_order: 100,
       },

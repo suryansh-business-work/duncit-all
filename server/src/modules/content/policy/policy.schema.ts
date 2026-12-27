@@ -136,6 +136,7 @@ export const policyTypeDefs = /* GraphQL */ `
   extend type Mutation {
     createPolicy(input: CreatePolicyInput!): Policy!
     updatePolicy(policy_doc_id: ID!, input: UpdatePolicyInput!): Policy!
+    "Take a policy out of use. Its record and every wording are kept for the acceptance log."
     deletePolicy(policy_doc_id: ID!): Boolean!
     """
     Send the change notice on its own, without editing anything.

@@ -85,8 +85,8 @@ const desk = createRedressDesk<IGrievanceTicket, SubmitInput>({
   }),
   extra: (doc) => ({
     source: doc.source,
-    address: doc.address ?? '',
-    support_ticket_ref: doc.support_ticket_ref ?? '',
+    address: doc.address,
+    support_ticket_ref: doc.support_ticket_ref,
   }),
   alertLines: (doc) => [`Source: ${doc.source}`],
   acknowledge: sendGrievanceAcknowledgement,

@@ -67,6 +67,11 @@ export interface IPolicy extends Document {
   updated_by: Types.ObjectId | null;
   is_active: boolean;
   /**
+   * When Legal removed it. A removed policy leaves every list but its wording
+   * stays: people accepted it, and it has to be produced if they dispute it.
+   */
+  archived_at?: Date | null;
+  /**
    * Whether accepting this is a condition of creating an account.
    *
    * Defaults TRUE so every active policy gates signup from the day the gate
@@ -74,7 +79,7 @@ export interface IPolicy extends Document {
    */
   requires_signup_acceptance: boolean;
   sort_order: number;
-  /** Every earlier wording, oldest first. Never trimmed below the cap. */
+  /** Every earlier wording, oldest first. One that somebody accepted is never trimmed. */
   versions: Types.DocumentArray<IPolicyVersion>;
   /** When Legal last emailed everyone who had accepted this policy. */
   last_notified_at: Date | null;
@@ -95,6 +100,7 @@ const policySchema = new Schema<IPolicy>(
     content: { type: String, default: '' },
     updated_by: { type: Schema.Types.ObjectId, ref: 'User', default: null },
     is_active: { type: Boolean, default: true, index: true },
+    archived_at: { type: Date, default: null },
     requires_signup_acceptance: { type: Boolean, default: true, index: true },
     sort_order: { type: Number, default: 0 },
     versions: { type: [policyVersionSchema], default: [] },

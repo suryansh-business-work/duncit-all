@@ -1,4 +1,7 @@
 import { makeContext } from '../../../../../../test/harness';
+import { settingsService } from '@modules/platform/settings/settings.service';
+import { issueCaptcha } from '@modules/platform/captcha/captcha.service';
+import { grievanceService } from '../../grievance.service';
 import { sendEmail } from '@services/email/email.service';
 import { UserModel } from '@modules/access/user/user.model';
 import { grievanceResolvers } from '../../grievance.resolver';
@@ -7,6 +10,12 @@ import { GrievanceTicketModel } from '../../grievanceTicket.model';
 jest.mock('@services/email/email.service', () => ({
   ...jest.requireActual('@services/email/email.service'),
   sendEmail: jest.fn().mockResolvedValue({ skipped: false }),
+}));
+
+jest.mock('@modules/platform/captcha/captcha.image', () => ({
+  CAPTCHA_LENGTH: 5,
+  generateCaptchaCode: () => 'AB3CD',
+  renderCaptchaImage: () => 'image',
 }));
 
 const { Query, Mutation, GrievanceTicket } = grievanceResolvers;
@@ -37,6 +46,15 @@ describe("Duncit's grievances", () => {
 
   it('refuses a visitor who skipped the human check', () => {
     expect(() => Mutation.submitGrievance({}, { input: complaint }, makeContext(null))).toThrow('Please complete the verification below.');
+  });
+
+  it('publishes blanks, not an error, before an officer is named', async () => {
+    expect(await Query.grievanceOfficer()).toEqual({ name: '', designation: '', email: '', phone: '', address: '', updated_at: null });
+  });
+
+  it('reads a grievance stored before the address and ticket were optional', async () => {
+    const { insertedId } = await GrievanceTicketModel.collection.insertOne({ ...complaint, grievance_no: 'GRV-000900', source: 'APP', status: 'RECEIVED', created_at: new Date(), updated_at: new Date() } as never);
+    expect(await Query.grievanceTicket({}, { id: String(insertedId) }, legal)).toMatchObject({ address: '', support_ticket_ref: '' });
   });
 
   it('publishes the officer with a designation, and names them in the acknowledgement', async () => {
@@ -81,5 +99,45 @@ describe("Duncit's grievances", () => {
     expect(await Mutation.backfillGrievanceIds({}, {}, legal)).toEqual({ repaired: 1 });
     expect((await Query.grievanceTicketsTable({}, {}, legal)).rows[0].grievance_no).toMatch(/^GRV-/);
     expect(await Mutation.backfillGrievanceIds({}, {}, legal)).toEqual({ repaired: 0 });
+  });
+
+  it('takes a grievance from a visitor who passed the human check, with nobody on the record', async () => {
+    const { token } = issueCaptcha();
+    const input = { ...complaint, source: 'WEBSITE', captcha_token: token, captcha_answer: 'ab3cd' };
+    const saved = await Mutation.submitGrievance({}, { input }, makeContext(null));
+    expect(saved.source).toBe('WEBSITE');
+    expect((await GrievanceTicketModel.findById(saved.id))?.user_id ?? null).toBeNull();
+  });
+
+  it('shows a member their own grievances, and anyone the one they hold the number and email of', async () => {
+    const { grievance_no } = await Mutation.submitGrievance({}, { input: complaint }, member);
+    expect(await Query.myGrievances({}, {}, member)).toEqual([expect.objectContaining({ grievance_no })]);
+    expect(() => Query.myGrievances({}, {}, makeContext(null))).toThrow();
+    expect(await Query.trackGrievance({}, { grievance_no, email: complaint.email })).toMatchObject({ grievance_no });
+  });
+
+  it('emails the complainant when it moves, but not when it is reopened', async () => {
+    const { id, grievance_no } = await Mutation.submitGrievance({}, { input: complaint }, member);
+    const mail = sendEmail as jest.Mock;
+    mail.mockClear();
+    await Mutation.updateGrievanceStatus({}, { id, input: { status: 'IN_REVIEW' } }, legal);
+    const closed = await Mutation.updateGrievanceStatus({}, { id, input: { status: 'RESOLVED', resolution: 'Refund sent.' } }, legal);
+    await Mutation.updateGrievanceStatus({}, { id, input: { status: 'RECEIVED' } }, legal);
+    expect(mail.mock.calls.map(([m]) => [m.template, m.subject, m.vars.resolution])).toEqual([
+      ['grievance-in-review', grievance_no, '—'],
+      ['grievance-resolved', grievance_no, 'Refund sent.'],
+    ]);
+    expect(await grievanceResolvers.GrievanceEvent.by_name(closed.events?.at(-1) ?? {})).toBe('');
+    expect(await grievanceResolvers.GrievanceEvent.by_name({})).toBe('');
+  });
+
+  it('signs the acknowledgement with the brand, or Duncit when none is set', async () => {
+    const branding = jest.spyOn(settingsService, 'getBranding').mockResolvedValue({ app_name: 'Brand', logo_url: 'https://x.test/l.svg' } as never);
+    await grievanceService.submit(null, complaint as never);
+    expect(ack()).toMatchObject({ app_name: 'Brand', logo_url: 'https://x.test/l.svg' });
+    branding.mockResolvedValue(null as never);
+    await grievanceService.submit(null, complaint as never);
+    expect(ack().app_name).toBe('Duncit');
+    branding.mockRestore();
   });
 });

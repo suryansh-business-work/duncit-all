@@ -4,13 +4,17 @@
  * page every surface has: the Partner console, mWeb, the member app and the
  * studio apps. Framework-free: copy KEYS only.
  */
-import type { PartnerMcpConnector } from '@duncit/gql-types';
 
 /** What the page reads of a connector; the server decides `accessible` and why not (`locked_reason`). */
-export type PartnerMcpConnectorView = Pick<PartnerMcpConnector, 'key' | 'label' | 'url' | 'tool_count' | 'accessible'> & {
+export interface PartnerMcpConnectorView {
+  key: string;
+  label: string;
+  url: string;
+  tool_count: number;
+  accessible: boolean;
   /** NO_ROLE, PLAN or FLAG; null when it can be used. */
   locked_reason?: string | null;
-};
+}
 
 /** The safety rules every connector follows, as the page lists them. */
 export const MCP_SAFETY_KEYS = ['partners.mcp.safetyReason', 'partners.mcp.safetyConfirm', 'partners.mcp.safetyRevoke'] as const;

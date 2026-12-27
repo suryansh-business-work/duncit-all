@@ -16,10 +16,11 @@ export const partnerMcpConnectDemos: PackageDemo[] = [
         { key: 'club-studio', label: 'Club Studio', url: 'https://mcp.example.com/club-studio/mcp', tool_count: 0, accessible: false, locked_reason: 'NO_ROLE' },
       ],
     },
-    compute: ({ connectors }) =>
-      heldMcpConnectors(connectors).map(({ key, url, label }) => ({
+    compute: ({ connectors }) => ({
+      cards: heldMcpConnectors(connectors).map(({ key, url, label }) => ({
         title: mcpConnectorCopy(key)?.titleKey ?? label,
         snippets: mcpSnippets(key, url).map((snippet) => snippet.code),
       })),
+    }),
   }),
 ];

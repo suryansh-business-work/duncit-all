@@ -5,12 +5,46 @@
  * part is called and which Venue Options page fills it, so the five surfaces
  * never drift apart. Framework-free: copy KEYS only.
  */
-import type { VenueSetupField, VenueSetupProgress, VenueSetupSection, VenueSetupSectionKey } from '@duncit/gql-types';
 
-/** The server's answer without the `__typename`s a client may or may not have asked for. */
-export type VenueSetupProgressView = Pick<VenueSetupProgress, 'percent' | 'ready'> & {
-  sections: readonly Omit<VenueSetupSection, '__typename'>[];
-};
+// The server's enums, written out: the native apps typecheck this file with no @duncit/gql-types installed.
+type VenueSetupSectionKey =
+  | 'DETAILS'
+  | 'TYPE_CAPACITY'
+  | 'AMENITIES'
+  | 'LEAVES'
+  | 'FEES'
+  | 'PRICE_RULES'
+  | 'CANCELLATION'
+  | 'PAYOUT';
+type VenueSetupField =
+  | 'CITY'
+  | 'CATEGORY'
+  | 'COVER_PHOTO'
+  | 'VENUE_TYPE'
+  | 'CAPACITY'
+  | 'AMENITIES'
+  | 'FACILITIES'
+  | 'SECURITY'
+  | 'HOLIDAYS'
+  | 'MIN_BUSINESS'
+  | 'PRICE_RULES'
+  | 'CANCELLATION'
+  | 'PAYOUT_ACCOUNT';
+
+/** `Venue.setup_progress`, as the server answers it. */
+export interface VenueSetupProgressView {
+  /** Filled fields out of all of them, 0 to 100. */
+  percent: number;
+  /** Everything a booking needs is filled. */
+  ready: boolean;
+  sections: readonly {
+    key: VenueSetupSectionKey;
+    required: boolean;
+    done: number;
+    total: number;
+    missing: readonly VenueSetupField[];
+  }[];
+}
 
 /** One Venue Options page's address on each surface: `portal` in the consoles, `path` in mWeb, `route` in the apps. */
 export interface VenueSetupTarget {

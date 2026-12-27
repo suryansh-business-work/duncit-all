@@ -38,7 +38,8 @@ const FULL_SX = {
 export function PetPodRow({ pod, full = false }: Readonly<PetPodRowProps>) {
   const { t } = useStoreT();
   const money = useMoney();
-  const { formatDate, formatTime } = useDateFormat();
+  // A pod starts at its venue's time, wherever the page is drawn or read.
+  const { formatDate, formatTime } = useDateFormat({ timeZoneAware: true });
   const starts = formatTime(pod.starts_at);
   const time = pod.ends_at ? t('ecommStore.pods.timeRange', { vars: { from: starts, to: formatTime(pod.ends_at) } }) : starts;
   const photo = full ? { width: 400, height: 260 } : { width: 200, height: 140 };

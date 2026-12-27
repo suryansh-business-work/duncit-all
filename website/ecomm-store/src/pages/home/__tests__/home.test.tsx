@@ -251,7 +251,8 @@ describe('PET_PODS', () => {
     expect(within(band).getByRole('link', { name: /see all/i }).getAttribute('href')).toBe('/pet-pods');
     const [walk, groom, full] = within(band).getAllByRole('article');
     expect(walk.textContent).toContain('₹746');
-    expect(walk.textContent).toContain('04:00 PM to 05:00 PM');
+    // The time's format arrives with the settings, sometimes after the pods.
+    await waitFor(() => expect(walk.textContent).toContain('04:00 PM to 05:00 PM'));
     expect(within(walk).getByRole('link').getAttribute('href')).toMatch(/\/club\/pawfect\/pod\/walk$/);
     expect(within(walk).getByText('Pod walk').tagName).toBe('H3');
     expect(walk.textContent).not.toContain('Bring your dog.');

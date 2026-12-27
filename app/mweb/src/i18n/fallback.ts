@@ -6,6 +6,7 @@ import {
   createTranslator,
   flattenCatalogue,
   GRIEVANCE_BUNDLE,
+  BOOKING_TERMS_BUNDLE,
   HEALTH_APPEAL_BUNDLE,
   DISCOVER_NEARBY_BUNDLE,
   AI_LIMITS_BUNDLE,
@@ -63,6 +64,7 @@ export const MWEB_FALLBACK: NestedCatalogue = {
   ...EARNINGS_BUNDLE,
   ...POD_TIMELINE_BUNDLE,
   ...GRIEVANCE_BUNDLE,
+  ...BOOKING_TERMS_BUNDLE,
   ...HEALTH_APPEAL_BUNDLE,
   ...DISCOVER_NEARBY_BUNDLE,
   // aiLimits.*: the AI usage page and the "limit reached" dialog, as the app shows them.

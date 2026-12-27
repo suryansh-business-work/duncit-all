@@ -29,6 +29,7 @@ import { EMPLOYEE_TARGETS_BUNDLE } from './bundles/employee-targets';
 import { POD_TIMELINE_BUNDLE } from './bundles/pod-timeline';
 import { FINANCE_BUNDLE } from './bundles/finance';
 import { GPU_BRIDGE_BUNDLE } from './bundles/gpu-bridge';
+import { BOOKING_TERMS_BUNDLE } from './bundles/booking-terms';
 import { GRIEVANCE_BUNDLE } from './bundles/grievance';
 import { VENUE_KIT_BUNDLE } from './bundles/venue-kit';
 import { VENUE_PLANS_BUNDLE } from './bundles/venue-plans';
@@ -201,6 +202,7 @@ export {
   POD_TIMELINE_BUNDLE,
   FINANCE_BUNDLE,
   GRIEVANCE_BUNDLE,
+  BOOKING_TERMS_BUNDLE,
   VENUE_KIT_BUNDLE,
   VENUE_PLANS_BUNDLE,
   VENUE_PLAN_REQUESTS_BUNDLE,
@@ -481,6 +483,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   podTimeline: POD_TIMELINE_BUNDLE,
   finance: FINANCE_BUNDLE,
   grievance: GRIEVANCE_BUNDLE,
+  bookingTerms: BOOKING_TERMS_BUNDLE,
   venueKit: VENUE_KIT_BUNDLE,
   venuePlans: VENUE_PLANS_BUNDLE,
   venuePlanRequests: VENUE_PLAN_REQUESTS_BUNDLE,

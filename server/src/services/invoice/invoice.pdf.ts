@@ -19,6 +19,13 @@ export interface InvoiceLineItem {
 /** Loaded line photos, keyed by `image_url`. */
 export type InvoicePhotos = ReadonlyMap<string, Buffer>;
 
+/** Who supplies something on the bill, beside the company that issues it. */
+export interface InvoiceSupplier {
+  label: string;
+  name: string;
+  detail: string;
+}
+
 export interface InvoiceData {
   invoice_no: string;
   invoice_date: Date;
@@ -34,6 +41,11 @@ export interface InvoiceData {
   business_name: string;
   business_address: string;
   business_gstin: string;
+  // The hosts and brands behind this bill. Optional: gift cards and older
+  // payments have none, and nothing prints.
+  suppliers?: InvoiceSupplier[];
+  // The Grievance Officer in one line; blank prints only the helpline.
+  grievance_contact?: string;
   currency_symbol: string;
   items: InvoiceLineItem[];
   subtotal: number;
@@ -109,6 +121,21 @@ async function loadLogo(url?: string): Promise<Buffer | null> {
   }
 }
 
+/** The issuing company and every supplier print at this one size: the law asks for the seller's name as large as the platform's. */
+const ENTITY_NAME_SIZE = 16;
+
+/** The suppliers' names under the company block. Returns the cursor below them. */
+function drawSuppliers(doc: PDFKit.PDFDocument, data: InvoiceData, L: number, R: number, top: number): number {
+  let y = top;
+  for (const supplier of data.suppliers ?? []) {
+    doc.fillColor(MUTED).fontSize(9).font('Helvetica').text(supplier.label, L, y);
+    doc.fillColor(INK).fontSize(ENTITY_NAME_SIZE).font('Helvetica-Bold').text(supplier.name, L, doc.y + 1, { width: R - L });
+    if (supplier.detail) doc.fillColor(MUTED).fontSize(9).font('Helvetica').text(supplier.detail, L, doc.y + 1, { width: R - L });
+    y = doc.y + 8;
+  }
+  return y;
+}
+
 /** Bill-To card (name · GSTIN · contact + billing email · address) drawn at `y`.
  * Returns the card height so the caller can advance its cursor. */
 function drawBillToCard(doc: PDFKit.PDFDocument, data: InvoiceData, L: number, R: number, y: number): number {
@@ -169,7 +196,7 @@ function drawBrandHeader(doc: PDFKit.PDFDocument, data: InvoiceData, logo: Buffe
       brandX = L;
     }
   }
-  doc.fillColor('#ffffff').fontSize(22).font('Helvetica-Bold').text(data.business_name, brandX, 36);
+  doc.fillColor('#ffffff').fontSize(ENTITY_NAME_SIZE).font('Helvetica-Bold').text(data.business_name, brandX, 40);
   doc
     .fillColor('#ffffff')
     .fontSize(20)
@@ -232,7 +259,7 @@ export function drawInvoice(
     .text(`Payment ID: ${data.payment_id}`, 360, doc.y + 2, { width: R - 360, align: 'right' });
 
   // ---- Bill To card (name · GSTIN · contact + billing email · address) ----
-  y = Math.max(doc.y, y + 64) + 14;
+  y = drawSuppliers(doc, data, L, R, Math.max(doc.y, y + 64) + 14);
   const cardH = drawBillToCard(doc, data, L, R, y);
 
   // ---- Items table ----
@@ -282,6 +309,7 @@ export function drawInvoice(
   // After the taxes, before the total: taxable + GST + round off = total paid.
   const roundOff = Math.max(0, Number(data.round_off) || 0);
   if (roundOff > 0) totalsRow('Round off', `+ ${fmt(roundOff)}`);
+  if (data.gst_pct <= 0) totalsRow('No GST charged on this bill', fmt(0));
   doc.moveTo(300, y).lineTo(R, y).strokeColor('#cbd5e1').stroke();
   y += 8;
   // The figure the reader is looking for sits on its own soft band.
@@ -439,6 +467,8 @@ function drawFooter(doc: PDFKit.PDFDocument, data: InvoiceData, L: number, R: nu
     .filter(Boolean)
     .join('   ·   ');
   if (support) doc.fillColor(MUTED).fontSize(9).text(support, L, doc.y + 4);
+  const officer = data.grievance_contact ? `Grievance Officer: ${data.grievance_contact}   ·   ` : '';
+  doc.fillColor(MUTED).fontSize(9).text(`${officer}National Consumer Helpline: 1915`, L, doc.y + 4, { width: R - L });
   if (data.invoice_terms) {
     doc.fillColor(INK).fontSize(8.5).font('Helvetica-Bold').text('Terms', L, doc.y + 12);
     doc.fillColor(MUTED).fontSize(8).font('Helvetica').text(data.invoice_terms, L, doc.y + 2, { width: R - L });

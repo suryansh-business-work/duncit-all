@@ -428,6 +428,8 @@ exports:
   - 'EMPTY_GRIEVANCE_DRAFT'
   - 'isGrievanceFieldRequired'
   - 'isGrievanceOpen'
+  - 'BOOKING_TERMS_SDL'
+  - 'backoutRefundPerSpot'
   - 'grievanceFieldLabelKey'
   - 'grievanceDraftFromUser'
   - 'SUBMIT_GRIEVANCE_SDL'
@@ -2765,6 +2767,17 @@ crmCallStatusView('RINGING', false, 'AGENT_RINGING') // { labelKey: 'crm.call.ph
 crmCallMotion('IN_PROGRESS', 'CONNECTED')  // 'talking' — the call clock is running
 crmFormatDuration(3725)                    // '1:02:05'
 crmCanStartCall({ configured: true, from_number: '+1555', agent_number: '+9198' }, '98123') // true
+```
+
+## Booking terms: what a guest reads before paying
+
+`BOOKING_TERMS_SDL` reads who hosts and supplies, through whom the guest books and what comes back
+when plans change. mWeb and the app send the same document and word it with `bookingTermsCopy` from
+`@duncit/i18n`; the server keeps the same terms on the payment.
+
+```ts
+backoutRefundPerSpot(500, 15); // 425: what one spot gives back once somebody takes it
+REFUND_POLICY_SLUG;            // 'refund-cancellation-policy'
 ```
 
 ## The grievance form is one spec, four validators

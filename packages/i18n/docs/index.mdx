@@ -346,6 +346,12 @@ reports its bundle through the `serverTranslationSeed` query, so "Import app key
 and email keys together. MJML templates read copy as `{{t:<key>}}` and `sendEmail` resolves the
 recipient's language from `profile.locale` — no call site passes a locale.
 
+## Booking terms — `booking-terms`
+
+`bookingTermsCopy(t, terms, spot)` words the "Before you pay" card on mWeb and in the app from
+`bookingTerms.*`: the parties (blank ones left out), the refund rules, the policy link and the line
+that paying is agreeing. `spot` is `null` when no spot is paid for, which drops the rules.
+
 ## Duncit's social profiles — `brand-social`
 
 The words around `brandSocialLinks`, so every surface says the same thing. Each takes the surface's `t` and

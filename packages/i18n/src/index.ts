@@ -42,6 +42,7 @@ export {
   allFallbackEntries,
   FINANCE_BUNDLE,
   GRIEVANCE_BUNDLE,
+  BOOKING_TERMS_BUNDLE,
   VENUE_KIT_BUNDLE,
   VENUE_PLANS_BUNDLE,
   VENUE_PLAN_REQUESTS_BUNDLE,
@@ -170,6 +171,14 @@ export {
   type CaptchaCopy,
   type CaptchaTranslate,
 } from './captcha';
+export {
+  bookingTermsCopy,
+  type BookingTermsCopy,
+  type BookingTermsFacts,
+  type BookingTermsRule,
+  type BookingTermsSpot,
+  type BookingTermsTranslate,
+} from './booking-terms';
 export {
   grievanceEscalationCopy,
   grievanceTicketFieldCopy,

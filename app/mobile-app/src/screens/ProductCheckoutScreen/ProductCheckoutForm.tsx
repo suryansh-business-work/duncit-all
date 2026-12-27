@@ -1,3 +1,4 @@
+import { BookingTermsCard } from '@/components/booking-terms/BookingTermsCard';
 import {
   CheckoutSavingsCard,
   ProductOrderSummary,
@@ -66,6 +67,13 @@ export function ProductCheckoutForm({ s, actions, breakup }: Readonly<ProductChe
         addressRequired
         deliveryStatus={s.deliveryStatus}
         onRetryDelivery={s.retryDelivery}
+        beforePay={
+          <BookingTermsCard
+            productIds={s.lines.map((line) => line.product_id)}
+            currency={breakup.currency}
+            atCheckout
+          />
+        }
         onPincodeChange={s.setDeliveryPincode}
         onSubmit={actions.submit}
       />

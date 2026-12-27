@@ -6154,6 +6154,42 @@ export type BookingDetail = {
   status: MembershipStatus;
 };
 
+/** A brand whose products are in the order. Its street address is given only when it holds a GSTIN; otherwise the city and state. */
+export type BookingSupplier = {
+  __typename?: 'BookingSupplier';
+  address: Scalars['String']['output'];
+  brand_id: Scalars['ID']['output'];
+  brand_name: Scalars['String']['output'];
+  gstin: Scalars['String']['output'];
+  /** The name it is registered under, blank when the brand has not given one. */
+  legal_name: Scalars['String']['output'];
+};
+
+/**
+ * What a guest is told before paying: who hosts, where, through whom they book,
+ * and what they get back when plans change. A field nobody has filled in is blank.
+ */
+export type BookingTerms = {
+  __typename?: 'BookingTerms';
+  /** Kept from the refund when a guest backs out and somebody takes the spot. Nobody taking it means no refund. */
+  backout_deduction_pct: Scalars['Float']['output'];
+  /** The company the booking is made through, as the Legal portal publishes it. */
+  booked_through: Scalars['String']['output'];
+  booked_through_address: Scalars['String']['output'];
+  host_names: Array<Scalars['String']['output']>;
+  /** When that minimum is checked. Null without a minimum. */
+  min_guests_checked_at?: Maybe<Scalars['String']['output']>;
+  /** Paid guests the pod needs to go ahead. 0 = no minimum. */
+  min_paid_guests: Scalars['Int']['output'];
+  /** Days within which a refund is sent. */
+  refund_days: Scalars['Int']['output'];
+  suppliers: Array<BookingSupplier>;
+  support_email: Scalars['String']['output'];
+  support_phone: Scalars['String']['output'];
+  venue_address: Scalars['String']['output'];
+  venue_name: Scalars['String']['output'];
+};
+
 export type BouncerActor = {
   __typename?: 'BouncerActor';
   avatar_url?: Maybe<Scalars['String']['output']>;
@@ -55562,6 +55598,8 @@ export type Query = {
   bankChecksTable: BankCheckTablePage;
   /** Resolve a booking deep link. Only the user who owns the booking may read it. */
   bookingDetail: BookingDetail;
+  /** Public: the terms shown before a pod booking, a pod shop order, or both. */
+  bookingTerms: BookingTerms;
   /** A single callback request by id — backs the agent callback detail page (deep-linkable). */
   bouncerCallbackRequest?: Maybe<BouncerCallbackRequest>;
   bouncerCallbackRequests: BouncerCallbackRequestPage;
@@ -59883,6 +59921,12 @@ export type QueryBankChecksTableArgs = {
 
 export type QueryBookingDetailArgs = {
   booking_id: Scalars['ID']['input'];
+};
+
+
+export type QueryBookingTermsArgs = {
+  pod_id?: InputMaybe<Scalars['ID']['input']>;
+  product_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
 };
 
 

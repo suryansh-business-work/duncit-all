@@ -19,6 +19,7 @@ import { STUDIO_HOME_PATH } from '../../studio-mode';
 import LocationMismatchDialog from '../../components/LocationMismatchDialog';
 import { useStatusUpload } from '../../components/status-upload/StatusUploadProvider';
 import { PodDetailsSkeleton } from '../pod-details-page/queries';
+import BookingTermsCard from '../../components/booking-terms/BookingTermsCard';
 import PodCommerceSection from './PodCommerceSection';
 import { usePodRentalPicks } from '../pod-rent/usePodRentalPicks';
 import PodDetailsDialogs from './PodDetailsDialogs';
@@ -88,9 +89,6 @@ export default function PodDetailsPage() {
     };
   });
 
-  const media = pod.pod_images_and_videos ?? [];
-  const membershipState = data?.podMembershipState;
-  const backoutAttemptsLeft = attemptsLeftFor(membershipState);
   return (
     <Stack
       spacing={2.5}
@@ -104,7 +102,7 @@ export default function PodDetailsPage() {
       }}
     >
       <PodHero
-        media={media}
+        media={pod.pod_images_and_videos ?? []}
         title={pod.pod_title}
         saved={actions.displaySaved}
         saveLoading={actions.savePending}
@@ -139,6 +137,8 @@ export default function PodDetailsPage() {
         joined={joined}
         isExpired={isExpired}
       />
+
+      {!isFree && !isExpired && <BookingTermsCard podId={pod.id} spotPrice={Number(pod.pod_amount)} currency={priceCurrency} />}
 
       <PodDetailAccordions
         pod={pod}
@@ -189,7 +189,7 @@ export default function PodDetailsPage() {
         actions={actions}
         membershipState={data?.podMembershipState}
         currency={priceCurrency}
-        backoutAttemptsLeft={backoutAttemptsLeft}
+        backoutAttemptsLeft={attemptsLeftFor(data?.podMembershipState)}
       />
       <SmartIncentiveOfferDialog incentive={smartIncentive} unitPrice={Number(pod.pod_amount) || 0} onBook={placeCharges.confirmFirst(actions.onPaidCheckout)} />
       <PlaceChargesConfirmDialog {...placeCharges.dialog} />

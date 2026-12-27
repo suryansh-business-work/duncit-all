@@ -2,7 +2,10 @@ import { getFinanceSettings } from '@modules/finance/finance/finance.model';
 import { RENTAL_INVOICE_SECTION, rentalInvoiceLines } from '@modules/venues/venueRental/rentalLines';
 import { normalizeSeats } from '@modules/pods/pod/pod.seats';
 import { idText } from '@modules/commerce/store/store.shared';
-import type { InvoiceData, InvoiceLineItem } from '@services/invoice/invoice.pdf';
+import type { InvoiceData, InvoiceLineItem, InvoiceSupplier } from '@services/invoice/invoice.pdf';
+import type { BookingTerms } from '@modules/finance/bookingTerms/bookingTerms.service';
+import { grievanceService } from '@modules/content/grievance/grievance.service';
+import { logs } from '@observability/log';
 import {
   invoiceLinePhotos,
   lineOwnPhoto,
@@ -134,6 +137,33 @@ export function buildInvoiceItems(doc: IPayment, photos: InvoiceLinePhotos = NO_
 }
 
 /**
+ * Who supplies what this payment bought: the pod's hosts, and each brand whose
+ * products are on it. Read off the copy kept at checkout, so a reprint names
+ * them as they stood; a payment from before that copy names nobody.
+ */
+export function invoiceSuppliers(doc: Pick<IPayment, 'metadata'>): InvoiceSupplier[] {
+  const terms: Partial<BookingTerms> = doc.metadata?.booking_terms ?? {};
+  const hosts = (terms.host_names ?? []).join(', ');
+  const brands = (terms.suppliers ?? []).map((brand) => ({
+    label: 'Products supplied by',
+    name: brand.legal_name || brand.brand_name,
+    detail: [brand.address, brand.gstin ? `GSTIN: ${brand.gstin}` : ''].filter(Boolean).join(' · '),
+  }));
+  return [...(hosts ? [{ label: 'Hosted by', name: hosts, detail: '' }] : []), ...brands];
+}
+
+/** The Grievance Officer in one line, blank until Legal names one. An invoice is never held up by it. */
+async function grievanceContact(): Promise<string> {
+  try {
+    const officer = await grievanceService.officer();
+    return officer.name ? [officer.name, officer.email, officer.phone].filter(Boolean).join(', ') : '';
+  } catch (error) {
+    logs.server.error('payment', 'invoiceGrievanceOfficer', { error });
+    return '';
+  }
+}
+
+/**
  * Everything the invoice renderer needs, from one payment.
  *
  * `paymentMethod` is passed in because the caller knows which gateway actually
@@ -144,7 +174,11 @@ export async function invoiceDataForPayment(
   doc: IPayment,
   options: { paymentMethod: string; currencySymbol?: string }
 ): Promise<InvoiceData> {
-  const [fs, photos] = await Promise.all([getFinanceSettings(), invoiceLinePhotos(doc)]);
+  const [fs, photos, grievance_contact] = await Promise.all([
+    getFinanceSettings(),
+    invoiceLinePhotos(doc),
+    grievanceContact(),
+  ]);
   // Read off the payment, never the current switch: a bill charged no GST is a
   // plain invoice with no GSTIN, and one that was charged GST stays a tax invoice.
   const taxed = (Number(doc.gst_pct) || 0) > 0;
@@ -157,6 +191,8 @@ export async function invoiceDataForPayment(
     business_name: fs.business_name,
     business_address: fs.business_address,
     business_gstin: taxed ? fs.business_gstin : '',
+    suppliers: invoiceSuppliers(doc),
+    grievance_contact,
     currency_symbol: options.currencySymbol ?? fs.currency_symbol,
     items: buildInvoiceItems(doc, photos),
     subtotal: doc.subtotal,

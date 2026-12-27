@@ -6,6 +6,7 @@ import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import { useCart } from '../../components/cart/CartContext';
 import EmptyState from '../../components/EmptyState';
 import PageHeader from '../../components/PageHeader';
+import BookingTermsCard from '../../components/booking-terms/BookingTermsCard';
 import { buildBreakup } from '../checkout-page/checkoutMath';
 import CheckoutSuccess from '../checkout-page/CheckoutSuccess';
 import GatewayChip from '../checkout-page/GatewayChip';
@@ -160,6 +161,7 @@ export default function ProductCheckoutPage() {
             addressRequired
             deliveryStatus={delivery.status}
             onRetryDelivery={delivery.retry}
+            beforePay={<BookingTermsCard productIds={lines.map((line) => line.product_id)} currency={breakup.currency} atCheckout />}
           />
         </Stack>
       </Stack>

@@ -10,6 +10,7 @@ import { whatsappService } from '@modules/platform/whatsapp/whatsapp.service';
 import { loadNotifyRecipients, recipientName } from '@services/notify/notify.recipients';
 import { getFinanceSettings } from '@modules/finance/finance/finance.model';
 import { effectiveGstPct } from '@modules/finance/finance/gstRegistration';
+import { bookingTermsService, type BookingTerms } from '@modules/finance/bookingTerms/bookingTerms.service';
 import { invoiceDataForPayment } from './payment.invoice';
 import { generateInvoicePdf } from '@services/invoice/invoice.pdf';
 import { paymentFinalizer } from './payment.finalize';
@@ -741,7 +742,10 @@ async function priceCheckout(input: Parameters<typeof resolvePayable>[0], userId
   const discountsOff = round2(payable.smartIncentive.amount);
   const couponed = await applyCoupon(input, payable.payableAmount, userId, discountsOff, uncharged, untaxed);
   const { quote, coinsRedeemed } = await applyCoins(input.redeem_coins, userId, couponed.quote, uncharged, untaxed);
+  const booking_terms = await bookingTermsService.get(input.pod_id, payable.products.lines.map((line) => line.product_id));
   const metadata = {
+    // What the guest was shown before paying, kept as it stood.
+    booking_terms,
     ...paymentMetadata(input, payable.pod, payable.products, payable.rentals),
     original_total: couponed.originalTotal,
   };
@@ -770,6 +774,7 @@ interface ProductPayableResolution {
   needs_shipping: boolean;
   shipping: { total: number; breakup: any[]; all_quoted: boolean };
   deliveryPincode: string;
+  bookingTerms: BookingTerms;
 }
 
 /**
@@ -811,8 +816,11 @@ async function resolveProductPayable(input: any): Promise<ProductPayableResoluti
     );
   }
   const { shiprocketService } = await import('@modules/commerce/shiprocket/shiprocket.service');
-  const shipping = await shiprocketService.quoteShipping(items, deliveryPincode);
-  return { lines, productsTotal, needs_shipping: needsShipping, shipping, deliveryPincode };
+  const [shipping, bookingTerms] = await Promise.all([
+    shiprocketService.quoteShipping(items, deliveryPincode),
+    bookingTermsService.get(null, lines.map((line) => line.product_id)),
+  ]);
+  return { lines, productsTotal, needs_shipping: needsShipping, shipping, deliveryPincode, bookingTerms };
 }
 
 /** Coupon + GST for a product cart: the discount applies to the product subtotal
@@ -842,6 +850,7 @@ async function applyProductCoupon(input: any, productsTotal: number, shippingCha
  * per-pod/per-warehouse product-order split + the invoice's delivery line. */
 const productPaymentMetadata = (input: any, resolution: ProductPayableResolution) => ({
   source: 'app_product_checkout',
+  booking_terms: resolution.bookingTerms,
   checkout_url: input.checkout_url,
   pod_id: null,
   ticket_amount: null,

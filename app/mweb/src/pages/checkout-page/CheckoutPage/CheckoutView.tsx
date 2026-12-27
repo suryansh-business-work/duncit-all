@@ -12,6 +12,7 @@ import type { useCheckoutSession } from '../useCheckoutSession';
 import type { usePodCheckoutBill } from '../usePodCheckoutBill';
 import { PaymentFailureDialog, type usePaymentFailure } from '../../../components/payment-failure';
 import { IssueNotice, type useServerIssue } from '../../../components/issue-notice';
+import BookingTermsCard from '../../../components/booking-terms/BookingTermsCard';
 import { useTranslation } from '../../../i18n/useTranslation';
 import { RentalBillRows, RentalTermsConsent } from '../../pod-rent/RentalCheckoutBlock';
 import type { CheckoutRentals } from '../../pod-rent/useCheckoutRentals';
@@ -113,7 +114,12 @@ export default function CheckoutView({
             onApplyCoupon={(code) => session.applyCoupon(base, code)}
             onRemoveCoupon={session.removeCoupon}
             coins={coins}
-            beforePay={<RentalTermsConsent rentals={rentals} />}
+            beforePay={
+              <>
+                <BookingTermsCard podId={pod?.id} spotPrice={unitAmount} currency={breakup.currency} atCheckout />
+                <RentalTermsConsent rentals={rentals} />
+              </>
+            }
           />
         </Stack>
       </Box>

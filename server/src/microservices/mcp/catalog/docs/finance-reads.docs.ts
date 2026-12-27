@@ -78,6 +78,14 @@ export const FINANCE_READ_DOCS: FieldDocs = {
   'QUERY:financeSettings': {
     summary: `Every finance setting: platform fee, default shares and commissions, GST and whether Duncit is registered, payout modes and day, refund days, invoice details and test mode. ${FINANCE_ONLY}`,
   },
+  'QUERY:bookingTerms': {
+    summary:
+      'What a guest is told before paying: hosts, venue, the company they book through, the brands supplying products, the minimum paid guests and the refund rules.',
+    args: {
+      pod_id: 'The pod being booked. Leave out for a pod shop order alone.',
+      product_ids: 'Products in the order, to name the brands that supply them.',
+    },
+  },
   'QUERY:publicFinanceSettings': {
     summary:
       'The finance settings a shopper sees: platform fee, the GST charged now (0 while Duncit is not GST-registered), the default back-out deduction, the currency and whether payments run live. No sign-in needed.',

@@ -1,9 +1,9 @@
 import { useQuery } from '@apollo/client/react';
 import { Alert, Box, Stack } from '@mui/material';
 import RedeemRoundedIcon from '@mui/icons-material/RedeemRounded';
-import { Loader } from '@duncit/ui';
 import { parseApiError } from '@duncit/utils';
 
+import { PageSkeleton } from '../../components/PageSkeleton';
 import { ComboCard } from '../../components/combos/ComboCard';
 import { EmptyState } from '../../components/EmptyState';
 import { SectionHeading } from '../../components/SectionHeading';
@@ -27,7 +27,7 @@ export function CombosPage() {
     <Stack sx={{ gap: SECTION_GAP }}>
       <Stack sx={{ gap: { xs: '24px', md: '36px' } }}>
         <ShelfHeading title={t('ecommStore.combos.title')} description={t('ecommStore.combos.intro')} />
-        {loading && !data ? <Loader label={t('ecommStore.common.loading')} /> : null}
+        {loading && !data ? <PageSkeleton of="cards" /> : null}
         {error ? <Alert severity="error">{parseApiError(error, t('ecommStore.common.loadFailed'))}</Alert> : null}
         {data && combos.length === 0 ? <EmptyState icon={<RedeemRoundedIcon />} title={t('ecommStore.combos.emptyTitle')} body={t('ecommStore.combos.emptyBody')} /> : null}
         <Box component="ul" sx={GRID_SX}>

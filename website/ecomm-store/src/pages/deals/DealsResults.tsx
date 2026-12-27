@@ -3,9 +3,9 @@ import { useQuery } from '@apollo/client/react';
 import { Alert, Stack, Typography } from '@mui/material';
 import LocalOfferOutlinedIcon from '@mui/icons-material/LocalOfferOutlined';
 import { DuncitButton } from '@duncit/buttons';
-import { Loader } from '@duncit/ui';
 import { parseApiError } from '@duncit/utils';
 
+import { PageSkeleton } from '../../components/PageSkeleton';
 import { EmptyState } from '../../components/EmptyState';
 import { ProductGrid } from '../../components/ProductGrid';
 import { STORE_SEARCH, type StoreSearchInput } from '../../graphql/catalog';
@@ -27,7 +27,7 @@ function DealsChunk({ min, page }: Readonly<{ min: number | null; page: number }
   const { t } = useStoreT();
   const { data, error } = useQuery(STORE_SEARCH, { variables: { input: dealsInput(min, page) } });
   if (error) return <Alert severity="error">{parseApiError(error, t('ecommStore.common.loadFailed'))}</Alert>;
-  if (!data) return <Loader label={t('ecommStore.common.loading')} />;
+  if (!data) return <PageSkeleton of="cards" />;
   const { items } = data.storeSearch;
   return items.length > 0 ? <ProductGrid products={items} /> : null;
 }
@@ -44,7 +44,7 @@ export function DealsResults({ min, onShowAll }: Readonly<{ min: number | null; 
   const first = data?.storeSearch;
 
   if (error && !first) return <Alert severity="error">{parseApiError(error, t('ecommStore.common.loadFailed'))}</Alert>;
-  if (loading && !first) return <Loader label={t('ecommStore.common.loading')} />;
+  if (loading && !first) return <PageSkeleton of="cards" />;
   if (!first || first.items.length === 0) {
     return (
       <EmptyState

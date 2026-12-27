@@ -3,9 +3,9 @@ import { useQuery } from '@apollo/client/react';
 import { Alert, Box } from '@mui/material';
 import SearchOffRoundedIcon from '@mui/icons-material/SearchOffRounded';
 import { DuncitButton } from '@duncit/buttons';
-import { Loader } from '@duncit/ui';
 import { parseApiError } from '@duncit/utils';
 
+import { PageSkeleton } from '../../components/PageSkeleton';
 import { EmptyState } from '../../components/EmptyState';
 import { STORE_SEARCH } from '../../graphql/catalog';
 import { useStoreT } from '../../i18n';
@@ -32,7 +32,7 @@ export function ShelfView({ scope, header }: Readonly<ShelfViewProps>) {
       {header}
       <FilterBar page={page} controls={controls} scope={scope} />
       {error ? <Alert severity="error">{parseApiError(error, t('ecommStore.common.loadFailed'))}</Alert> : null}
-      {loading && !page ? <Loader label={t('ecommStore.common.loading')} /> : null}
+      {loading && !page ? <PageSkeleton of="cards" /> : null}
       {page?.items.length === 0 ? (
         <EmptyState
           icon={<SearchOffRoundedIcon />}

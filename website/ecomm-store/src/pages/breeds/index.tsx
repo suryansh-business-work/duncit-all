@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { Link as RouterLink, useSearchParams } from 'react-router';
 import { useQuery } from '@apollo/client/react';
 import { Alert, Box, ButtonBase, Link, Stack, TextField, Typography } from '@mui/material';
-import { Loader } from '@duncit/ui';
 import { parseApiError } from '@duncit/utils';
 
+import { PageSkeleton } from '../../components/PageSkeleton';
 import { useStoreSession } from '../../app/providers/SessionProvider';
 import { BreedCircle } from '../../components/breeds/BreedCircle';
 import { NameBreedDialog } from '../../components/breeds/name-breed-form';
@@ -109,7 +109,7 @@ export function BreedsPage() {
         <TextField type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t('ecommStore.breeds.search')} slotProps={{ htmlInput: { 'aria-label': t('ecommStore.breeds.search') } }} sx={{ width: { md: 280 } }} />
         <VoteLine signedIn={signedIn} counted={counted} named={named} leader={leaderOf(breeds)} />
       </Stack>
-      {loading && !data ? <Loader label={t('ecommStore.common.loading')} /> : null}
+      {loading && !data ? <PageSkeleton of="cards" /> : null}
       {error ? <Alert severity="error">{parseApiError(error, t('ecommStore.common.loadFailed'))}</Alert> : null}
       {breeds.length > 0 && shown.length === 0 ? <Typography>{t('ecommStore.breeds.noMatch', { vars: { text: search.trim() } })}</Typography> : null}
       {data ? (

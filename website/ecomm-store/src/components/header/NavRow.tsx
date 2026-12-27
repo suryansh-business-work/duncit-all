@@ -7,10 +7,10 @@ import { isInternalLink, paths } from '../../lib/paths';
 import { useStoreT } from '../../i18n';
 import { STORE_TOKENS as T } from '../../theme/tokens';
 import { NewTabHint } from '../footer/NewTabHint';
-import { MegaMenu } from './mega-menu';
-import { menuChildren, useNavigationData } from './navigation';
+import { useNavigationData } from './navigation';
+import { PetMenus } from './pet-menu';
 
-/** How many top aisles fit beside the pet menu before the row would wrap. */
+/** How many top aisles the row lists for a store that sells for no pet in particular. */
 const MAX_AISLES = 4;
 
 const LINK_SX = {
@@ -47,17 +47,17 @@ function NavLink({ to, label, active }: Readonly<{ to: string; label: string; ac
 }
 
 /**
- * The desktop nav row: the operator's links (Sections), or the top aisles,
- * Combos, Breeds, Pet pods, About and Deals when it set none. "Shop by pet" joins it once
- * there is more to browse than the row itself can show: sub-aisles or collections.
+ * The desktop nav row: a menu per pet, then the operator's links (Sections), or
+ * Combos, Breeds, Pet pods, About and Deals when it set none. The aisles are in
+ * the pets' menus; without pets the top ones stand in the row.
  */
 export function NavRow() {
   const { t } = useStoreT();
   const { pathname } = useLocation();
   const nav = useNavigationData();
   const { nav_links: operatorLinks } = useStoreSettings();
-  const aisles = nav.categories.filter((c) => c.show_in_menu).slice(0, MAX_AISLES);
-  const hasMore = nav.collections.length > 0 || nav.categories.some((c) => menuChildren(c).length > 0);
+  const hasPets = nav.pet_types.length > 0;
+  const aisles = hasPets ? [] : nav.categories.filter((c) => c.show_in_menu).slice(0, MAX_AISLES);
   const links =
     operatorLinks.length > 0
       ? operatorLinks.map((l) => ({ key: `op-${l.label}-${l.link}`, to: l.link, label: l.label }))
@@ -71,7 +71,7 @@ export function NavRow() {
         ];
   return (
     <Stack component="nav" direction="row" aria-label={t('ecommStore.menu.main')} sx={{ alignItems: 'center', gap: '36px', height: 52, minWidth: 0 }}>
-      {hasMore ? <MegaMenu nav={nav} /> : null}
+      {hasPets ? <PetMenus nav={nav} /> : null}
       <Stack component="ul" direction="row" sx={{ listStyle: 'none', m: 0, p: 0, gap: '36px', flexGrow: 1, minWidth: 0, overflowX: 'auto', scrollbarWidth: 'none' }}>
         {links.map((link) => (
           <NavLink key={link.key} to={link.to} label={link.label} active={pathname === link.to} />

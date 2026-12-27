@@ -1,9 +1,9 @@
 import { useQuery } from '@apollo/client/react';
 import { Alert, Box, Stack } from '@mui/material';
 import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
-import { Loader } from '@duncit/ui';
 import { parseApiError } from '@duncit/utils';
 
+import { PageSkeleton } from '../../components/PageSkeleton';
 import { BlogCard } from '../../components/BlogCard';
 import { EmptyState } from '../../components/EmptyState';
 import { STORE_BLOG_POSTS } from '../../graphql/blog';
@@ -20,7 +20,7 @@ export function BlogPage() {
   return (
     <Stack sx={{ gap: { xs: '28px', md: '48px' } }}>
       <ShelfHeading title={t('ecommStore.blog.title')} description={t('ecommStore.blog.intro')} />
-      {loading && !posts ? <Loader label={t('ecommStore.common.loading')} /> : null}
+      {loading && !posts ? <PageSkeleton of="cards" /> : null}
       {error ? <Alert severity="error">{parseApiError(error, t('ecommStore.common.loadFailed'))}</Alert> : null}
       {posts?.length === 0 ? <EmptyState icon={<ArticleOutlinedIcon />} title={t('ecommStore.blog.emptyTitle')} body={t('ecommStore.blog.emptyBody')} /> : null}
       {posts && posts.length > 0 ? (

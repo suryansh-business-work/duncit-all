@@ -63,6 +63,20 @@ describe('a shelf’s filters', () => {
     expect(at()).toBe('/shop?q=bed');
   });
 
+  it('find one breed in a long list', async () => {
+    const breeds = ['Pug', 'Pomeranian', ...Array.from({ length: 12 }, (_, n) => `Breed ${n}`)].map((label) => ({ label, slug: label.toLowerCase().replaceAll(' ', '-'), count: 2, selected: false, __typename: 'StoreFacetOption' }));
+    const { user, at } = await openShelf('/shop', { facets: [{ id: 'breed', name: 'Breed', slug: 'breed', options: breeds, __typename: 'StoreFacetPanel' } as never] });
+    await user.click(within(await filters()).getByRole('button', { name: 'Breed' }));
+    const panel = within(await screen.findByRole('dialog', { name: 'Breed' }));
+    expect(panel.getAllByRole('checkbox')).toHaveLength(14);
+    await user.type(panel.getByRole('textbox', { name: 'Find in Breed' }), 'zebra');
+    expect(panel.getByRole('status').textContent).toBe('Nothing by that name');
+    await user.clear(panel.getByRole('textbox', { name: 'Find in Breed' }));
+    await user.type(panel.getByRole('textbox', { name: 'Find in Breed' }), 'PUG');
+    await user.click(panel.getByRole('checkbox', { name: /Pug/ }));
+    expect(at()).toBe('/shop?f_breed=pug');
+  });
+
   it('cap the price from the slider, and lift the cap at its top end', async () => {
     const { user, at } = await openShelf('/shop?max=500');
     await user.click(within(await filters()).getByRole('button', { name: 'Price' }));

@@ -3,19 +3,34 @@ import { useQuery } from '@apollo/client/react';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import { Box, Dialog, DialogContent, DialogTitle, Divider, Link, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
-import { DuncitIconButton } from '@duncit/buttons';
 
 import { signupUrl } from '../../config/env';
 import { GOOGLE_SIGN_IN_CONFIG } from '../../graphql/settings';
 import { useStoreSession } from '../../app/providers/SessionProvider';
 import { useStoreT } from '../../i18n';
 import { STORE_TOKENS as T } from '../../theme/tokens';
+import { withMotion } from '../../theme/motion';
+import { CircleButton } from '../CircleButton';
 import { GoogleSignInButton } from './GoogleSignInButton';
 import { OtpSignInForm } from './otp-sign-in';
 import { PasswordSignInForm } from './password-sign-in';
 import { SignInWelcome } from './SignInWelcome';
 
-const PAPER_SX = { borderRadius: `${T.radius.card}px`, bgcolor: T.page, backgroundImage: 'none', overflow: 'hidden', m: { xs: '16px', md: '32px' }, width: { xs: 'calc(100% - 32px)' } } as const;
+const RADIUS = `${T.radius.card}px`;
+/** A card in the middle from a tablet up; on a phone a sheet that rises from the bottom, in reach of the thumb. */
+const PAPER_SX = {
+  borderRadius: { xs: `${RADIUS} ${RADIUS} 0 0`, md: RADIUS },
+  bgcolor: T.page,
+  backgroundImage: 'none',
+  overflow: 'hidden',
+  m: { xs: 0, md: '32px' },
+  width: '100%',
+  maxWidth: { xs: '100%', md: 900 },
+  maxHeight: { xs: '94dvh', md: 'calc(100% - 64px)' },
+  ...withMotion({ '@keyframes signInSheet': { from: { transform: 'translateY(48px)' }, to: { transform: 'none' } }, animation: 'signInSheet 260ms cubic-bezier(.2,.8,.2,1)' }),
+} as const;
+const DIALOG_SX = { '& .MuiDialog-container': { alignItems: { xs: 'flex-end', md: 'center' } } } as const;
+const CLOSE_SX = { position: 'absolute', top: '12px', right: '12px', zIndex: 1 } as const;
 
 const METHOD_SX = {
   bgcolor: T.brandTint,
@@ -41,18 +56,16 @@ export function SignInDialog() {
   const { data } = useQuery(GOOGLE_SIGN_IN_CONFIG, { fetchPolicy: 'cache-first', skip: !dialogOpen });
   const googleClientId = data?.publicClientConfig.google_client_id.trim() ?? '';
   return (
-    <Dialog open={dialogOpen} onClose={closeSignIn} aria-labelledby={titleId} fullWidth maxWidth="md" slotProps={{ paper: { sx: PAPER_SX } }}>
+    <Dialog open={dialogOpen} onClose={closeSignIn} aria-labelledby={titleId} fullWidth maxWidth="md" sx={DIALOG_SX} slotProps={{ paper: { sx: PAPER_SX } }}>
+      <CircleButton aria-label={t('ecommStore.auth.close')} onClick={closeSignIn} sx={CLOSE_SX}>
+        <CloseIcon />
+      </CircleButton>
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 5fr) minmax(0, 6fr)' }, overflow: 'auto' }}>
         <SignInWelcome />
         <Box sx={{ p: { xs: '4px', md: '24px' } }}>
-          <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', pr: 1 }}>
-            <DialogTitle id={titleId} sx={{ typography: 'h2', fontSize: '1.875rem' }}>
-              {t('ecommStore.auth.title')}
-            </DialogTitle>
-            <DuncitIconButton aria-label={t('ecommStore.auth.close')} onClick={closeSignIn}>
-              <CloseIcon />
-            </DuncitIconButton>
-          </Stack>
+          <DialogTitle id={titleId} sx={{ typography: 'h2', fontSize: { xs: '1.5rem', md: '1.875rem' }, pb: { xs: '12px', md: '16px' } }}>
+            {t('ecommStore.auth.title')}
+          </DialogTitle>
           <DialogContent>
             <Stack spacing={2.5}>
               <ToggleButtonGroup

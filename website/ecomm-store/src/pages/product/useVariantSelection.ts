@@ -50,5 +50,8 @@ export function useVariantSelection(product: StoreProduct) {
     else setSelection({ [option]: value });
   };
 
-  return { selection, variant, stateOf, choose };
+  /** The photo of the first version with this value; '' when none has its own. */
+  const photoOf = (option: string, value: string): string => product.variants.find((v) => valueOf(v, option) === value && v.images.length > 0)?.images[0] ?? '';
+
+  return { selection, variant, stateOf, choose, photoOf };
 }

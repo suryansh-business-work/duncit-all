@@ -14,7 +14,7 @@ import { POLICY_LINKS } from './policyLinks';
 /** How many aisles the Shop column lists. */
 const MAX_AISLES = 8;
 
-/** The menu aisles, then Combos, Breeds, Pet pods and Deals. */
+/** The menu aisles, then Combos and Deals. */
 export function ShopColumn() {
   const { t } = useStoreT();
   const { categories } = useNavigationData();
@@ -29,14 +29,29 @@ export function ShopColumn() {
       <Link component={RouterLink} to={paths.combos}>
         {t('ecommStore.menu.combos')}
       </Link>
+      <Link component={RouterLink} to={paths.deals}>
+        {t('ecommStore.menu.deals')}
+      </Link>
+    </FooterColumn>
+  );
+}
+
+/** Everything for each pet, then the breeds and the pods they meet at. */
+export function PetsColumn() {
+  const { t } = useStoreT();
+  const { pet_types: pets } = useNavigationData();
+  return (
+    <FooterColumn title={t('ecommStore.menu.petTypes')}>
+      {pets.map((pet) => (
+        <Link key={pet.id} component={RouterLink} to={paths.petType(pet.slug)}>
+          {t('ecommStore.menu.shopAllPet', { vars: { pet: pet.name } })}
+        </Link>
+      ))}
       <Link component={RouterLink} to={paths.breeds}>
         {t('ecommStore.menu.breeds')}
       </Link>
       <Link component={RouterLink} to={paths.petPods}>
         {t('ecommStore.pods.title')}
-      </Link>
-      <Link component={RouterLink} to={paths.deals}>
-        {t('ecommStore.menu.deals')}
       </Link>
     </FooterColumn>
   );
@@ -77,10 +92,10 @@ export function HelpColumn() {
   );
 }
 
-/** About the store, how to reach it, Earn with Duncit, the social pages, then the operator's extra links (Sections). */
+/** About the store, how to reach it, Earn with Duncit, then the operator's extra links (Sections). */
 export function AboutColumn() {
   const { t } = useStoreT();
-  const { support_email: email, social_links: social, footer_links: extra } = useStoreSettings();
+  const { support_email: email, footer_links: extra } = useStoreSettings();
   return (
     <FooterColumn title={t('ecommStore.footer.about')}>
       <Link component={RouterLink} to={paths.page('about')}>
@@ -94,11 +109,6 @@ export function AboutColumn() {
         {t('ecommStore.menu.earnWith')}
         <NewTabHint />
       </Link>
-      {social.map((link) => (
-        <Link key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" aria-label={t('ecommStore.footer.followOn', { vars: { name: link.label } })}>
-          {link.label}
-        </Link>
-      ))}
       {extra.map((link) => (
         <SmartLink key={`${link.label}-${link.link}`} to={link.link}>
           {link.label}

@@ -1,7 +1,7 @@
 import { Suspense, useRef, useState } from 'react';
 import { Outlet, ScrollRestoration, useLocation, type Location as RouterLocation } from 'react-router';
 import { Box, Link } from '@mui/material';
-import { Loader, mergeSx, useRouteFocus } from '@duncit/ui';
+import { mergeSx, useRouteFocus } from '@duncit/ui';
 
 import { CartDrawer } from '../../components/cart/CartDrawer';
 import { Footer } from '../../components/footer';
@@ -10,6 +10,7 @@ import { PageBanners, StoreStrips } from '../../components/banners';
 import { OfferPopup } from '../../components/offer-popup';
 import { SignInDialog } from '../../components/auth/SignInDialog';
 import { PreferencesProvider } from '../../components/preferences';
+import { PageSkeleton } from '../../components/PageSkeleton';
 import { StoreErrorBoundary } from '../../components/StoreErrorBoundary';
 import { visuallyHidden } from '../../lib/a11y';
 import { startsFromServer } from '../../lib/hydration';
@@ -96,7 +97,7 @@ export function AppShell() {
         <Header />
         <MobileTopBar />
         <Box component="main" id={MAIN_ID} ref={mainRef} tabIndex={-1} sx={{ outline: 'none', flexGrow: 1, minHeight: '60vh' }}>
-          {withBoundary ? <Suspense fallback={<Loader label={t('ecommStore.common.loading')} />}>{page}</Suspense> : page}
+          {withBoundary ? <Suspense fallback={<Box sx={{ ...CONTENT_SX, pt: '28px' }}><PageSkeleton of="shelf" /></Box>}>{page}</Suspense> : page}
         </Box>
         <Footer />
         <BottomNav />

@@ -16,9 +16,9 @@ const typed = (name: string) => ({ __typename: name });
 
 export const PET = { id: 'pet-dogs', name: 'Dogs', slug: 'dogs', icon_url: '', image_url: 'https://img.test/dogs.jpg', description: '', __typename: 'StorePetType' };
 
-export const aisle = (id: string, name: string, children: StoreCategoryNode[] = []): StoreCategoryNode => ({ id, name, slug: id, pet_type_ids: [PET.id], show_in_menu: true, children, ...typed('StoreCategoryNode') });
+export const aisle = (id: string, name: string, children: StoreCategoryNode[] = []): StoreCategoryNode => ({ id, name, slug: id, image_url: '', pet_type_ids: [PET.id], show_in_menu: true, children, ...typed('StoreCategoryNode') });
 
-export const NAVIGATION = { pet_types: [PET], categories: [aisle('dog-food', 'Dog food'), aisle('dog-gear', 'Dog accessories')], collections: [], pages: [], __typename: 'StoreNavigation' };
+export const NAVIGATION = { pet_types: [PET], categories: [aisle('dog-food', 'Dog food'), aisle('dog-gear', 'Dog accessories')], collections: [], pages: [], pet_menus: [], __typename: 'StoreNavigation' };
 
 export const SETTINGS = {
   store_enabled: true,

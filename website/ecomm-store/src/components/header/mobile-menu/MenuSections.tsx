@@ -16,15 +16,13 @@ interface MenuLinkProps {
   label: string;
   onNavigate: () => void;
   testId: string;
-  /** A sub-aisle, drawn under its aisle. */
-  indent?: boolean;
 }
 
 /** One row of the menu: a real link that closes the drawer as it goes. */
-export function MenuLink({ to, label, onNavigate, testId, indent = false }: Readonly<MenuLinkProps>) {
+export function MenuLink({ to, label, onNavigate, testId }: Readonly<MenuLinkProps>) {
   return (
     <ListItem disablePadding>
-      <ListItemButton component={RouterLink} to={to} onClick={onNavigate} sx={{ minHeight: 44, pl: indent ? 4 : 2 }} data-testid={testId}>
+      <ListItemButton component={RouterLink} to={to} onClick={onNavigate} sx={{ minHeight: 44, pl: 2 }} data-testid={testId}>
         <ListItemText primary={label} />
       </ListItemButton>
     </ListItem>

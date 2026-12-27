@@ -1,8 +1,8 @@
 import { Link as RouterLink } from 'react-router';
 import { useQuery } from '@apollo/client/react';
 import { Box, ButtonBase, Stack, Typography } from '@mui/material';
-import { Loader } from '@duncit/ui';
 
+import { PageSkeleton } from '../../components/PageSkeleton';
 import { StoreImage } from '../../components/StoreImage';
 import { STORE_BRANDS } from '../../graphql/catalog';
 import { paths } from '../../lib/paths';
@@ -20,7 +20,7 @@ export function BrandsPage() {
   return (
     <Stack sx={{ gap: { xs: '28px', md: '40px' } }}>
       <ShelfHeading title={t('ecommStore.menu.brands')} description={t('ecommStore.brands.intro')} />
-      {loading && brands.length === 0 ? <Loader label={t('ecommStore.common.loading')} /> : null}
+      {loading && brands.length === 0 ? <PageSkeleton of="cards" /> : null}
       <Box component="ul" sx={{ listStyle: 'none', p: 0, m: 0, display: 'grid', gap: { xs: '16px', md: '24px' }, gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'repeat(2, minmax(0, 1fr))' } }}>
         {brands.map((brand) => (
           <Box component="li" key={brand.id}>

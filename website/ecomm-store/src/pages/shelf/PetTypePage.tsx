@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import { useParams } from 'react-router';
 import { useQuery } from '@apollo/client/react';
-import { Loader } from '@duncit/ui';
 
+import { PageSkeleton } from '../../components/PageSkeleton';
 import { useNavigationData } from '../../components/header/navigation';
 import { PetTypeChips } from '../../components/PetTypeChips';
 import { STORE_PET_TYPE } from '../../graphql/product';
@@ -24,7 +24,7 @@ export function PetTypePage() {
   const pet = data?.storePetType;
   usePageSeo(pet?.name ?? '', pet?.description);
   const scope = useMemo(() => ({ pet_type: slug }), [slug]);
-  if (loading && !pet) return <Loader label={t('ecommStore.common.loading')} />;
+  if (loading && !pet) return <PageSkeleton of="shelf" />;
   if (!pet) return <NotFoundContent />;
   return (
     <ShelfView

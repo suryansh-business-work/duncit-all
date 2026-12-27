@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import { useParams, useSearchParams } from 'react-router';
 import { useQuery } from '@apollo/client/react';
-import { Loader } from '@duncit/ui';
 
+import { PageSkeleton } from '../../components/PageSkeleton';
 import { STORE_BRANDS } from '../../graphql/catalog';
 import { usePageSeo } from '../../lib/usePageSeo';
 import { useStoreT } from '../../i18n';
@@ -39,7 +39,7 @@ export function BrandPage() {
   const brandId = brand?.id ?? '';
   usePageSeo(brand?.name ?? '', brand?.tagline);
   const scope = useMemo(() => ({ brand_ids: [brandId] }), [brandId]);
-  if (loading && !brand) return <Loader label={t('ecommStore.common.loading')} />;
+  if (loading && !brand) return <PageSkeleton of="shelf" />;
   if (!brand) return <NotFoundContent />;
   return (
     <ShelfView

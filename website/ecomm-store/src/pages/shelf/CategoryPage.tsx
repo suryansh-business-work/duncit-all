@@ -2,8 +2,8 @@ import { useMemo } from 'react';
 import { Link as RouterLink, useParams } from 'react-router';
 import { useQuery } from '@apollo/client/react';
 import { Chip, Stack } from '@mui/material';
-import { Loader } from '@duncit/ui';
 
+import { PageSkeleton } from '../../components/PageSkeleton';
 import { STORE_CATEGORY } from '../../graphql/product';
 import { paths } from '../../lib/paths';
 import { firstFilled } from '../../lib/text';
@@ -22,7 +22,7 @@ export function CategoryPage() {
   const category = data?.storeCategory;
   usePageSeo(firstFilled(category?.seo_title, category?.name), firstFilled(category?.seo_description, category?.description));
   const scope = useMemo(() => ({ category: slug }), [slug]);
-  if (loading && !category) return <Loader label={t('ecommStore.common.loading')} />;
+  if (loading && !category) return <PageSkeleton of="shelf" />;
   if (!category) return <NotFoundContent />;
   const crumbs = category.parent ? [{ label: category.parent.name, to: paths.category(category.parent.slug) }] : [];
   return (

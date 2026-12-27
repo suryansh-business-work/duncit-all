@@ -4,7 +4,7 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 
 import { NO_FACTS, SETTINGS, card, cartLine, cartOf, cards, product, variant } from '../../../__tests__/support/fixtures';
 import { openStore, setUpStoreApp, signInAs, type Answers } from '../../../__tests__/support/store-app';
-import type { StoreProduct } from '../../../graphql/product';
+import type { StoreProduct, StoreVariant } from '../../../graphql/product';
 import { splitFacts } from '../productFacts';
 
 setUpStoreApp();
@@ -144,6 +144,32 @@ describe('buying', () => {
     expect(within(sizes).getByRole('button', { name: '400 g' }).getAttribute('aria-pressed')).toBe('true');
     await user.click(within(sizes).getByRole('button', { name: '3 kg, sold out' }));
     expect(screen.queryByRole('button', { name: 'Add to Cart' })).toBeNull();
+  });
+
+  it('picks a colour by its photo and a size by its name, and keeps the size when the colour changes', async () => {
+    const coat = (colour: string, size: string, over: Partial<StoreVariant> = {}) => variant(`${colour} / ${size}`, { option_values: [{ name: 'Colour', value: colour }, { name: 'Size', value: size }], images: [`https://img.test/${colour}.jpg`], ...over });
+    const { user } = await openProduct({
+      has_variants: true,
+      options: [{ name: 'Colour', values: ['Red', 'Blue'] }, { name: 'Size', values: ['S', 'M'] }],
+      variants: [coat('Red', 'S'), coat('Red', 'M'), coat('Blue', 'M'), coat('Blue', 'S', { in_stock: false, available: 0 })],
+      default_variant_id: 'variant-Red / M',
+    });
+    const colours = within(screen.getByRole('group', { name: 'Colour' }));
+    expect(colours.getByRole('button', { name: 'Blue' }).querySelector('img')?.getAttribute('src')).toBe('https://img.test/Blue.jpg');
+    expect(screen.getByText('Colour').parentElement?.textContent).toBe('Colour Red');
+    await user.click(colours.getByRole('button', { name: 'Blue' }));
+    expect(screen.getByText('Colour').parentElement?.textContent).toBe('Colour Blue');
+    const sizes = within(screen.getByRole('group', { name: 'Size' }));
+    expect(sizes.getByRole('button', { name: 'M' }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getAllByRole('tabpanel', { hidden: true })[0].querySelector('img')?.getAttribute('src')).toBe('https://img.test/Blue.jpg');
+    await user.click(sizes.getByRole('button', { name: 'S, sold out' }));
+    expect(screen.queryByRole('button', { name: 'Add to Cart' })).toBeNull();
+  });
+
+  it('names the colours while one of them has no photo', async () => {
+    const plain = (colour: string, images: string[]) => variant(colour, { option_values: [{ name: 'Colour', value: colour }], images });
+    await openProduct({ has_variants: true, options: [{ name: 'Colour', values: ['Red', 'Blue'] }], variants: [plain('Red', ['https://img.test/Red.jpg']), plain('Blue', [])], default_variant_id: 'variant-Red' });
+    expect(within(screen.getByRole('group', { name: 'Colour' })).getByRole('button', { name: 'Blue' }).textContent).toBe('Blue');
   });
 
   it('adds as many as the pill says, within the limits', async () => {

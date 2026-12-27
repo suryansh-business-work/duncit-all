@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 
-import { NAVIGATION, SETTINGS, aisle, card, cartLine, cartOf, searchPage } from '../../__tests__/support/fixtures';
+import { NAVIGATION, PET, SETTINGS, aisle, card, cartLine, cartOf, searchPage } from '../../__tests__/support/fixtures';
 import { openStore, setUpStoreApp, signInAs, type Answers } from '../../__tests__/support/store-app';
 
 setUpStoreApp();
@@ -29,14 +29,20 @@ describe('the announcement bar', () => {
 });
 
 describe('the menu row', () => {
-  it('lists the aisles, combos, breeds, pet pods, about and deals, and marks the page it is on', async () => {
+  it('starts with a menu per pet, then combos, breeds, pet pods, about and deals, and marks the page it is on', async () => {
     await openStore('/deals', { EcommStoreHome: { storeHome: [] }, EcommStorePageSections: { storePageSections: [] }, EcommStoreSearch: { storeSearch: searchPage([]) } });
     const row = await navRow();
-    await within(row).findByRole('link', { name: 'Dog food' });
-    expect(within(row).getAllByRole('link').map((a) => a.textContent)).toEqual(['Dog food', 'Dog accessories', 'Combos', 'Breeds', 'Pet pods', 'About us', 'Deals']);
+    expect((await within(row).findByRole('button', { name: 'Dogs' })).getAttribute('aria-expanded')).toBe('false');
+    expect(within(row).getAllByRole('link').map((a) => a.textContent)).toEqual(['Combos', 'Breeds', 'Pet pods', 'About us', 'Deals']);
     expect(within(row).getByRole('link', { name: 'Deals' }).getAttribute('aria-current')).toBe('page');
     expect(within(row).getByRole('link', { name: 'Breeds' }).getAttribute('aria-current')).toBeNull();
-    expect(within(row).queryByTestId('mega-menu-open')).toBeNull();
+  });
+
+  it('lists the aisles of a store that sells for no pet in particular', async () => {
+    await openStore('/contact', withNavigation({ pet_types: [] }));
+    const row = await navRow();
+    expect(await within(row).findByRole('link', { name: 'Dog food' })).toBeTruthy();
+    expect(within(row).queryByRole('button')).toBeNull();
   });
 
   it('is the operator’s own links once there are any', async () => {
@@ -49,13 +55,112 @@ describe('the menu row', () => {
     expect(within(row).queryByRole('link', { name: 'Deals' })).toBeNull();
   });
 
-  it('adds the pet menu when there is more to browse than it can show', async () => {
-    const { user } = await openStore('/contact', withNavigation({ categories: [aisle('dog-food', 'Dog food', [aisle('wet', 'Wet food')])] }));
-    await user.click(await screen.findByTestId('mega-menu-open'));
-    expect(screen.getByTestId('mega-menu-open').getAttribute('aria-expanded')).toBe('true');
-    expect(await screen.findByRole('link', { name: 'Wet food' })).toBeTruthy();
+});
+
+describe('a pet’s menu', () => {
+  const CAT = { ...PET, id: 'pet-cats', name: 'Cats', slug: 'cats', image_url: '' };
+  const FULL = {
+    pet_types: [PET, CAT],
+    categories: [{ ...aisle('dog-food', 'Dog food', [aisle('wet', 'Wet food')]), image_url: 'https://img.test/food.jpg' }],
+    collections: [{ id: 'winter', name: 'Winter', slug: 'winter', image_url: '', __typename: 'StoreCollectionLink' }],
+    pet_menus: [
+      {
+        pet_type_id: PET.id,
+        breed_facet: 'breed',
+        groups: [{ name: 'Age', facet: 'age', options: [{ label: 'Puppy', slug: 'puppy', __typename: 'StoreFacetOptionCount' }], __typename: 'StoreMenuGroup' }],
+        breeds: [{ id: 'pug', name: 'Pug', slug: 'pug', image_url: 'https://img.test/pug.jpg', __typename: 'StoreMenuBreed' }],
+        __typename: 'StorePetMenu',
+      },
+    ],
+  };
+  const button = (name: string) => within(screen.getByRole('navigation', { name: 'Shop menu' })).getByRole('button', { name });
+  const open = async () => {
+    const store = await openStore('/contact', withNavigation(FULL));
+    await within(await navRow()).findByRole('button', { name: 'Cats' });
+    return store;
+  };
+  const hrefs = () => within(screen.getByTestId('pet-menu-panel')).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')]);
+
+  it('holds the pet’s aisles, filters, collections and breeds, and closes as one is opened', async () => {
+    const { user, at } = await open();
+    await user.click(button('Dogs'));
+    expect(button('Dogs').getAttribute('aria-expanded')).toBe('true');
+    expect(hrefs()).toEqual([
+      ['Everything for Dogs', '/pet/dogs'],
+      ['Dog food', '/c/dog-food'],
+      ['Wet food', '/c/wet'],
+      ['Puppy', '/pet/dogs?f_age=puppy'],
+      ['Winter', '/collections/winter'],
+      ['Pug', '/pet/dogs?f_breed=pug'],
+      ['All breeds', '/breeds'],
+    ]);
+    await user.click(within(screen.getByTestId('pet-menu-panel')).getByRole('link', { name: 'Wet food' }));
+    expect(at()).toBe('/c/wet');
+    expect(screen.queryByTestId('pet-menu-panel')).toBeNull();
+  });
+
+  it('leaves out the collections while there are none', async () => {
+    const { user } = await openStore('/contact');
+    await user.click(await within(await navRow()).findByRole('button', { name: 'Dogs' }));
+    expect(screen.getByTestId('pet-menu-panel')).toBeTruthy();
+    expect(screen.queryByRole('region', { name: 'Collections' })).toBeNull();
+  });
+
+  it('opens and closes from the keyboard, giving the focus back', async () => {
+    const { user } = await open();
+    button('Cats').focus();
     await user.keyboard('{Escape}');
-    await waitFor(() => expect(screen.getByTestId('mega-menu-open').getAttribute('aria-expanded')).toBe('false'));
+    await user.keyboard('{Enter}');
+    // Nothing is known of cats beside their page and the collections.
+    expect(hrefs()).toEqual([['Everything for Cats', '/pet/cats'], ['Winter', '/collections/winter']]);
+    await user.keyboard('{Enter}');
+    expect(screen.queryByTestId('pet-menu-panel')).toBeNull();
+    await user.keyboard('{Enter}');
+    await user.tab();
+    await user.keyboard('a{Escape}');
+    expect(screen.queryByTestId('pet-menu-panel')).toBeNull();
+    expect(document.activeElement).toBe(button('Cats'));
+    await user.keyboard('{Enter}');
+    act(() => screen.getByRole('contentinfo').querySelector('a')?.focus());
+    expect(screen.queryByTestId('pet-menu-panel')).toBeNull();
+  });
+
+  it('opens under a resting mouse and closes once it has left, but not for a finger', async () => {
+    const { user } = await open();
+    const region = button('Dogs').parentElement as HTMLElement;
+    vi.useFakeTimers();
+    try {
+      fireEvent.pointerEnter(button('Dogs'), { pointerType: 'touch' });
+      act(() => vi.advanceTimersByTime(500));
+      expect(screen.queryByTestId('pet-menu-panel')).toBeNull();
+      fireEvent.pointerEnter(button('Dogs'), { pointerType: 'mouse' });
+      act(() => vi.advanceTimersByTime(500));
+      expect(screen.getByRole('region', { name: 'Dogs' })).toBeTruthy();
+      fireEvent.pointerLeave(region, { pointerType: 'touch' });
+      act(() => vi.advanceTimersByTime(500));
+      expect(screen.queryByTestId('pet-menu-panel')).not.toBeNull();
+      fireEvent.pointerLeave(region, { pointerType: 'mouse' });
+      fireEvent.pointerEnter(region, { pointerType: 'mouse' });
+      act(() => vi.advanceTimersByTime(500));
+      expect(screen.queryByTestId('pet-menu-panel')).not.toBeNull();
+      fireEvent.pointerLeave(region, { pointerType: 'mouse' });
+      act(() => vi.advanceTimersByTime(500));
+      expect(screen.queryByTestId('pet-menu-panel')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+    await user.click(button('Dogs'));
+    await user.click(document.body);
+    expect(screen.queryByTestId('pet-menu-panel')).toBeNull();
+  });
+
+  it('is in the phone’s menu too, under each pet', async () => {
+    const { user, at } = await open();
+    await user.click(screen.getByRole('button', { name: 'Open menu' }));
+    const pets = within(await screen.findByTestId('mobile-menu-pets'));
+    await user.click(pets.getByRole('button', { name: 'Dogs' }));
+    await user.click(pets.getByRole('link', { name: 'Pug' }));
+    expect(at()).toBe('/pet/dogs?f_breed=pug');
   });
 });
 
@@ -147,7 +252,7 @@ describe('the footer', () => {
       ...withSettings({
         support_email: 'care@duncit.com',
         support_phone: '+919000000000',
-        social_links: [{ label: 'Instagram', url: 'https://instagram.com/duncit_app' }],
+        social_links: [{ label: 'Instagram', url: 'https://instagram.com/duncit_app' }, { label: 'Our forum', url: 'https://forum.test' }],
         footer_links: [{ label: 'Gift cards', link: '/pages/gifts' }, { label: 'Blog', link: 'https://duncit.com/blog' }],
         payment_badges: [{ label: 'UPI', image_url: 'https://img.test/upi.svg' }, { label: 'No mark', image_url: '' }],
       }),
@@ -158,11 +263,13 @@ describe('the footer', () => {
     // Reached by email and tickets: a number left in the settings is not printed.
     expect(about.queryByText('+919000000000')).toBeNull();
     expect(about.getByRole('link', { name: 'Pet care blog' }).getAttribute('href')).toBe('/blog');
-    expect(about.getByRole('link', { name: 'Follow us on Instagram' })).toBeTruthy();
+    const social = within(footer().getByRole('list', { name: 'Follow us' }));
+    expect(social.getAllByRole('link').map((a) => [a.getAttribute('aria-label'), a.querySelector('svg')?.getAttribute('data-testid')])).toEqual([['Follow us on Instagram', 'InstagramIcon'], ['Follow us on Our forum', 'PublicRoundedIcon']]);
+    expect(within(footer().getByRole('region', { name: 'Pets' })).getAllByRole('link').map((a) => a.textContent)).toEqual(['Everything for Dogs', 'Breeds', 'Pet pods']);
     expect(about.getByRole('link', { name: 'Gift cards' }).getAttribute('href')).toBe('/pages/gifts');
     expect(about.getByRole('link', { name: /Blog/ }).textContent).toContain('opens in a new tab');
     expect((await footer().findByTestId('footer-page-size-guide')).getAttribute('href')).toBe('/pages/size-guide');
-    expect(within(footer().getByRole('region', { name: 'Shop' })).getAllByRole('link').map((a) => a.textContent)).toEqual(['Dog food', 'Dog accessories', 'Combos', 'Breeds', 'Pet pods', 'Deals']);
+    expect(within(footer().getByRole('region', { name: 'Shop' })).getAllByRole('link').map((a) => a.textContent)).toEqual(['Dog food', 'Dog accessories', 'Combos', 'Deals']);
     expect(footer().getByRole('img', { name: 'UPI' })).toBeTruthy();
     expect(footer().queryByRole('img', { name: 'No mark' })).toBeNull();
   });

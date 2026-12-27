@@ -17,6 +17,7 @@ describe('the sign-in dialog', () => {
   it('says what an account is for, and takes a password or a one-time code', async () => {
     const { user, dialog } = await open('');
     expect(dialog.getByText('Track orders and start returns')).toBeTruthy();
+    expect(dialog.getByTestId('sign-in-welcome').querySelector('img')?.getAttribute('src')).toBe('/store-art/hero-home.webp');
     const password = dialog.getByRole('button', { name: 'Password', pressed: true });
     await user.click(password);
     expect(dialog.getByLabelText(/^Password/, { selector: 'input' })).toBeTruthy();

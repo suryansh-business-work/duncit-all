@@ -228,6 +228,7 @@ export interface StoreCategoryNode {
   id: string;
   name: string;
   slug: string;
+  image_url: string;
   pet_type_ids: string[];
   show_in_menu: boolean;
   /** Selected two levels deep; the deepest level carries none. */
@@ -248,8 +249,18 @@ export interface StorePageLink {
   slug: string;
 }
 
+/** What a pet's menu offers beside its aisles: filters that lead somewhere, and breeds by their photo. */
+export interface StorePetMenu {
+  pet_type_id: string;
+  groups: { name: string; facet: string; options: { label: string; slug: string }[] }[];
+  /** The filter the breeds belong to. */
+  breed_facet: string;
+  breeds: { id: string; name: string; slug: string; image_url: string }[];
+}
+
 export interface StoreNavigation {
   pet_types: StorePetType[];
+  pet_menus: StorePetMenu[];
   categories: StoreCategoryNode[];
   collections: StoreCollectionLink[];
   pages: StorePageLink[];
@@ -266,22 +277,31 @@ export const STORE_NAVIGATION: TypedDocumentNode<{ storeNavigation: StoreNavigat
         image_url
         description
       }
+      pet_menus {
+        pet_type_id
+        groups { name facet options { label slug } }
+        breed_facet
+        breeds { id name slug image_url }
+      }
       categories {
         id
         name
         slug
+        image_url
         pet_type_ids
         show_in_menu
         children {
           id
           name
           slug
+          image_url
           pet_type_ids
           show_in_menu
           children {
             id
             name
             slug
+            image_url
             pet_type_ids
             show_in_menu
           }

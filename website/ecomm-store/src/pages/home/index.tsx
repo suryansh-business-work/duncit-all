@@ -1,8 +1,8 @@
 import { useQuery } from '@apollo/client/react';
 import { Alert, Stack, Typography } from '@mui/material';
-import { Loader } from '@duncit/ui';
 import { parseApiError } from '@duncit/utils';
 
+import { PageSkeleton } from '../../components/PageSkeleton';
 import { useStoreSettings } from '../../app/providers/StoreSettingsProvider';
 import { GreetingRibbon } from '../../components/festive';
 import { STORE_HOME } from '../../graphql/catalog';
@@ -10,6 +10,7 @@ import { visuallyHidden } from '../../lib/a11y';
 import { usePageSeo } from '../../lib/usePageSeo';
 import { useStoreT } from '../../i18n';
 import { SECTION_GAP } from '../../theme/layout';
+import { REVEAL_SECTIONS_SX } from '../../theme/motion';
 import { HomeGreeting } from './HomeGreeting';
 import { Section } from './sections';
 
@@ -32,8 +33,8 @@ export function HomePage() {
       </Typography>
       <HomeGreeting />
       <GreetingRibbon />
-      <Stack sx={{ gap: SECTION_GAP }}>
-        {loading && sections.length === 0 ? <Loader label={t('ecommStore.common.loading')} /> : null}
+      <Stack sx={{ gap: SECTION_GAP, ...REVEAL_SECTIONS_SX }}>
+        {loading && sections.length === 0 ? <PageSkeleton of="home" /> : null}
         {error ? <Alert severity="error">{parseApiError(error, t('ecommStore.common.loadFailed'))}</Alert> : null}
         {sections.map((section) => (
           <Section key={section.id} section={section} />

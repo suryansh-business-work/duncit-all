@@ -1,9 +1,9 @@
 import { useQuery } from '@apollo/client/react';
 import { useParams } from 'react-router';
 import { Alert, Box, Stack, Typography } from '@mui/material';
-import { Loader } from '@duncit/ui';
 import { parseApiError } from '@duncit/utils';
 
+import { PageSkeleton } from '../../components/PageSkeleton';
 import { ComboBuy } from '../../components/combos/ComboBuy';
 import { ComboCard } from '../../components/combos/ComboCard';
 import { ComboItems } from '../../components/combos/ComboItems';
@@ -61,7 +61,7 @@ export function ComboPage() {
   const { data, loading, error } = useQuery(STORE_COMBO, { variables: { slug } });
   const combo = data?.storeCombo;
   usePageSeo(combo?.name ?? t('ecommStore.combos.title'), combo?.description);
-  if (loading && !data) return <Loader label={t('ecommStore.common.loading')} />;
+  if (loading && !data) return <PageSkeleton of="product" />;
   if (error) return <Alert severity="error">{parseApiError(error, t('ecommStore.common.loadFailed'))}</Alert>;
   if (!data?.storeCombo) return <NotFoundContent />;
   const others = data.storeCombos.filter((other) => other.id !== data.storeCombo?.id);

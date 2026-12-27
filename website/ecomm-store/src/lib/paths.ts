@@ -10,6 +10,8 @@ export const paths = {
   product: (slug: string) => `/p/${encodeURIComponent(slug)}`,
   category: (slug: string) => `/c/${encodeURIComponent(slug)}`,
   petType: (slug: string) => `/pet/${encodeURIComponent(slug)}`,
+  /** A pet's shelf already narrowed to one option of a filter (useShelfFilters reads `f_…`). */
+  petShelf: (slug: string, facet: string, option: string) => `/pet/${encodeURIComponent(slug)}?f_${encodeURIComponent(facet)}=${encodeURIComponent(option)}`,
   collection: (slug: string) => `/collections/${encodeURIComponent(slug)}`,
   brand: (slug: string) => `/brand/${encodeURIComponent(slug)}`,
   brands: '/brands',

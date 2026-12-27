@@ -4,6 +4,8 @@ import { storeUrl } from '../runtime';
 export const storeLinks = {
   home: (): string => storeUrl(),
   deals: (): string => storeUrl() + '/deals',
+  /** Where a shopper with no order raises a ticket. */
+  contact: (): string => storeUrl() + '/contact',
   blog: (): string => storeUrl() + '/blog',
   /** The store wearing an occasion's look, whatever the date. */
   occasion: (theme: string): string => storeUrl() + '/?occasion=' + encodeURIComponent(theme),

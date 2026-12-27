@@ -7,6 +7,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { notifyError } from '@duncit/dialogs';
 import { downloadBase64File, parseApiError } from '@duncit/utils';
 
+import { OrderHelpButton } from '../../components/support-tickets';
 import { INVOICE_PDF, type StoreOrder } from '../../graphql/orders';
 import { useStoreT } from '../../i18n';
 import { CancelOrderDialog } from './cancel-order';
@@ -14,7 +15,7 @@ import { ReturnRequestDialog } from './return-request';
 
 type Open = 'cancel' | 'return' | null;
 
-/** Invoice download, and (when the order still allows it) cancel or return. */
+/** Invoice download, help with the order, and (when it still allows it) cancel or return. */
 export function OrderActions({ order, orderKey }: Readonly<{ order: StoreOrder; orderKey?: string }>) {
   const { t } = useStoreT();
   const client = useApolloClient();
@@ -42,6 +43,7 @@ export function OrderActions({ order, orderKey }: Readonly<{ order: StoreOrder; 
             {t('ecommStore.order.invoice')}
           </DuncitButton>
         ) : null}
+        <OrderHelpButton order={order} orderKey={orderKey} />
         {order.can_cancel ? (
           <DuncitButton variant="outlined" color="error" onClick={() => setOpen('cancel')}>
             {t('ecommStore.order.cancel')}

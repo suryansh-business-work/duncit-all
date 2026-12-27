@@ -19,6 +19,7 @@ export const paths = {
   order: (orderNo: string) => `/account/orders/${encodeURIComponent(orderNo)}`,
   addresses: '/account/addresses',
   returns: '/account/returns',
+  support: '/account/support',
   petProfile: '/account/pet',
   autoship: '/autoship',
   track: '/track',

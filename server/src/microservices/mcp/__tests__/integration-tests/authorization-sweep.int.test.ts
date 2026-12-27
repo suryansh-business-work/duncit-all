@@ -48,6 +48,7 @@ const PET_STORE_SHOPPER = [
   'storeClearCart',
   'storeCreateSupportTicket',
   'storePlaceOrder',
+  'storeReplySupportTicket',
   'storeRequestReturn',
   'storeSetCartQty',
   'storeSubscribeStockAlert',

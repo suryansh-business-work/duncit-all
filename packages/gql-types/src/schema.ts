@@ -33402,6 +33402,8 @@ export type Mutation = {
   storeAdminCancelOrder: ProductOrder;
   storeAdminSetSubscriptionStatus: StoreAdminSubscriptionRow;
   storeAnswerNdr: ProductOrder;
+  /** The team's reply, emailed to the shopper. */
+  storeAnswerSupportTicket: StoreSupportTicket;
   /** Remember a coupon on the cart; an empty code removes it. */
   storeApplyCoupon: StoreCart;
   storeBookReturnPickup: StoreReturn;
@@ -33416,7 +33418,7 @@ export type Mutation = {
   storeClearCart: StoreCart;
   storeCreateShipment: ProductOrder;
   storeCreateSubscription: StoreSubscription;
-  /** A shopper's question or complaint, filed as a support ticket tagged with the Pet Store source. */
+  /** A shopper's question or complaint, answered by the store's own team in the ecomm portal. */
   storeCreateSupportTicket: StoreSupportTicketResult;
   storeDeleteBanner: Scalars['Boolean']['output'];
   storeDeleteBlogPost: Scalars['Boolean']['output'];
@@ -33455,6 +33457,8 @@ export type Mutation = {
   storeReorderPetTypes: Scalars['Boolean']['output'];
   storeReorderSections: Scalars['Boolean']['output'];
   storeReplyReview: Scalars['Boolean']['output'];
+  /** A shopper's reply. It puts a resolved ticket back to OPEN; a closed one refuses it. */
+  storeReplySupportTicket: StoreShopperTicket;
   storeRequestCodOtp: StoreCodOtp;
   storeRequestReturn: StoreReturn;
   storeRestockReturn: StoreReturn;
@@ -33491,6 +33495,7 @@ export type Mutation = {
   /** Publish, move to draft or archive many at once. Answers how many changed — a product not ready to publish is skipped. */
   storeSetProductStatus: Scalars['Int']['output'];
   storeSetReviewStatus: Scalars['Boolean']['output'];
+  storeSetSupportTicketStatus: StoreSupportTicket;
   /** One PDF (label, invoice or manifest) for the given orders, as a file to print or save. */
   storeShipmentFile: ShipmentFile;
   /** Log in to ShipRocket once more with the saved credentials, clearing an earlier refusal. */
@@ -42804,6 +42809,12 @@ export type MutationStoreAnswerNdrArgs = {
 };
 
 
+export type MutationStoreAnswerSupportTicketArgs = {
+  id: Scalars['ID']['input'];
+  message: Scalars['String']['input'];
+};
+
+
 export type MutationStoreApplyCouponArgs = {
   cart_token?: InputMaybe<Scalars['String']['input']>;
   code?: InputMaybe<Scalars['String']['input']>;
@@ -43033,6 +43044,13 @@ export type MutationStoreReplyReviewArgs = {
 };
 
 
+export type MutationStoreReplySupportTicketArgs = {
+  access_key?: InputMaybe<Scalars['String']['input']>;
+  id: Scalars['ID']['input'];
+  message: Scalars['String']['input'];
+};
+
+
 export type MutationStoreRequestCodOtpArgs = {
   cart_token?: InputMaybe<Scalars['String']['input']>;
   phone_extension: Scalars['String']['input'];
@@ -43174,6 +43192,12 @@ export type MutationStoreSetProductStatusArgs = {
 export type MutationStoreSetReviewStatusArgs = {
   id: Scalars['ID']['input'];
   status: ReviewStatus;
+};
+
+
+export type MutationStoreSetSupportTicketStatusArgs = {
+  id: Scalars['ID']['input'];
+  status: StoreSupportTicketStatus;
 };
 
 
@@ -58418,12 +58442,16 @@ export type Query = {
   storeMyReturns: Array<StoreReturn>;
   /** The signed-in buyer's Autoship subscriptions. */
   storeMySubscriptions: Array<StoreSubscription>;
+  /** The signed-in shopper's own pet-store tickets, latest activity first. */
+  storeMySupportTickets: Array<StoreShopperTicket>;
   storeNavigation: StoreNavigation;
   /** The ecomm store's festive windows, managed in Marketing → Occasions (store operators and marketing). */
   storeOccasions: Array<StoreOccasion>;
   storeOrder: StoreOrder;
   storeOrderConfirmation: StorePlaceOrderResult;
   storeOrderReturns: Array<StoreReturn>;
+  /** The tickets on one order, for its buyer: the account that placed it, or a guest with the order's key. */
+  storeOrderSupportTickets: Array<StoreShopperTicket>;
   storeOrdersTable: StoreOrderTablePage;
   /** Packaging of every approved product and variant (or just product_ids), for the CSV export. */
   storePackagingExport: Array<StorePackagingRow>;
@@ -58470,6 +58498,12 @@ export type Query = {
   storeStockAlertsTable: StoreStockAlertTablePage;
   storeSubscriptionsTable: StoreSubscriptionTablePage;
   storeSuggest: StoreSuggest;
+  /** One pet-store ticket with its whole conversation, the shopper and the order it names. For the store's own team. */
+  storeSupportTicket: StoreSupportTicket;
+  /** Every ticket naming one pet-store order (its id, not its number), newest first, proved or not. For the store's own team. */
+  storeSupportTicketsForOrder: Array<StoreSupportTicket>;
+  /** Pet-store tickets for the store's own team, latest activity first. Searches number, shopper, order and subject; filters by status, category and date. */
+  storeSupportTicketsTable: StoreSupportTicketTablePage;
   /** A guest's lookup: order number + the email or phone it was placed with. */
   storeTrackOrder: StoreOrder;
   storeWishlist: Array<StoreProductCard>;
@@ -65569,6 +65603,12 @@ export type QueryStoreOrderReturnsArgs = {
 };
 
 
+export type QueryStoreOrderSupportTicketsArgs = {
+  access_key?: InputMaybe<Scalars['String']['input']>;
+  order_no: Scalars['String']['input'];
+};
+
+
 export type QueryStoreOrdersTableArgs = {
   query?: InputMaybe<TableQueryInput>;
 };
@@ -65689,6 +65729,21 @@ export type QueryStoreSubscriptionsTableArgs = {
 
 export type QueryStoreSuggestArgs = {
   q: Scalars['String']['input'];
+};
+
+
+export type QueryStoreSupportTicketArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryStoreSupportTicketsForOrderArgs = {
+  order_id: Scalars['ID']['input'];
+};
+
+
+export type QueryStoreSupportTicketsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
 };
 
 
@@ -79413,6 +79468,23 @@ export type StoreShiprocketStatus = {
   webhook_path: Scalars['String']['output'];
 };
 
+/** A shopper's own pet-store ticket. */
+export type StoreShopperTicket = {
+  __typename?: 'StoreShopperTicket';
+  /** False once it is closed. */
+  can_reply: Scalars['Boolean']['output'];
+  category: TicketCategory;
+  created_at: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  last_message_at: Scalars['String']['output'];
+  messages: Array<StoreSupportTicketMessage>;
+  /** The order it is about; blank when it is not about one. */
+  order_no: Scalars['String']['output'];
+  status: StoreSupportTicketStatus;
+  subject: Scalars['String']['output'];
+  ticket_no: Scalars['String']['output'];
+};
+
 export type StoreSitemapEntry = {
   __typename?: 'StoreSitemapEntry';
   kind: StoreSitemapKind;
@@ -79599,20 +79671,86 @@ export type StoreSuggestBrand = {
   slug: Scalars['String']['output'];
 };
 
+/** A pet-store ticket as the store's team works it (SST-000001). Never in Duncit's Support console. */
+export type StoreSupportTicket = {
+  __typename?: 'StoreSupportTicket';
+  /** False once it is closed; reopen it to reply. */
+  can_reply: Scalars['Boolean']['output'];
+  category: TicketCategory;
+  created_at: Scalars['String']['output'];
+  email: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  is_guest: Scalars['Boolean']['output'];
+  last_message_at: Scalars['String']['output'];
+  messages: Array<StoreSupportTicketStaffMessage>;
+  name: Scalars['String']['output'];
+  /** The order with that number, when there is one. */
+  order_id?: Maybe<Scalars['ID']['output']>;
+  /** As the shopper typed it, which may match no order. */
+  order_no: Scalars['String']['output'];
+  /** True when the shopper proved the order is theirs. */
+  order_verified: Scalars['Boolean']['output'];
+  phone: Scalars['String']['output'];
+  status: StoreSupportTicketStatus;
+  subject: Scalars['String']['output'];
+  ticket_no: Scalars['String']['output'];
+};
+
+export type StoreSupportTicketAuthor =
+  | 'SHOPPER'
+  | 'STAFF'
+  /** A note carried over from the Support console. */
+  | 'SYSTEM';
+
 export type StoreSupportTicketInput = {
+  /** A guest's key to that order. With it, the ticket also shows on the order's page. */
+  access_key?: InputMaybe<Scalars['String']['input']>;
   category?: InputMaybe<TicketCategory>;
   email: Scalars['String']['input'];
   message: Scalars['String']['input'];
   name: Scalars['String']['input'];
-  /** The order it is about, when there is one — goes into the subject. */
+  /** The order it is about, when there is one. */
   order_no?: InputMaybe<Scalars['String']['input']>;
   phone?: InputMaybe<Scalars['String']['input']>;
   subject: Scalars['String']['input'];
 };
 
+export type StoreSupportTicketMessage = {
+  __typename?: 'StoreSupportTicketMessage';
+  author: StoreSupportTicketAuthor;
+  body: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+};
+
 export type StoreSupportTicketResult = {
   __typename?: 'StoreSupportTicketResult';
   ticket_no: Scalars['String']['output'];
+};
+
+export type StoreSupportTicketStaffMessage = {
+  __typename?: 'StoreSupportTicketStaffMessage';
+  author: StoreSupportTicketAuthor;
+  body: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  /** Who on the team wrote it; blank for anyone else. */
+  staff_name: Scalars['String']['output'];
+};
+
+/** OPEN waits on the store's team, PENDING waits on the shopper. */
+export type StoreSupportTicketStatus =
+  | 'CLOSED'
+  | 'OPEN'
+  | 'PENDING'
+  | 'RESOLVED';
+
+export type StoreSupportTicketTablePage = {
+  __typename?: 'StoreSupportTicketTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<StoreSupportTicket>;
+  total: Scalars['Int']['output'];
 };
 
 export type StoreTopProduct = {
@@ -82945,8 +83083,8 @@ export type TicketPriority =
 /**
  * Where the request came from. WEBSITE is the contact form on duncit.com,
  * which anyone can use without an account. EMAIL is a message that arrived in a
- * mailbox connected under Mail Automation. STORE is the pet store's Contact page
- * (ecomm.duncit.com) — a shopper, signed in or not.
+ * mailbox connected under Mail Automation. STORE is no longer written: the pet
+ * store's tickets are its own (storeSupportTicketsTable). It stays for older apps.
  */
 export type TicketSource =
   | 'APP'

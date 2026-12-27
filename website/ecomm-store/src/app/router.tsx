@@ -47,6 +47,7 @@ const OrdersPage = page(() => import('../pages/account/OrdersPage'), 'OrdersPage
 const AccountOrderPage = page(() => import('../pages/account/AccountOrderPage'), 'AccountOrderPage');
 const AddressesPage = page(() => import('../pages/account/addresses'), 'AddressesPage');
 const ReturnsPage = page(() => import('../pages/account/ReturnsPage'), 'ReturnsPage');
+const SupportPage = page(() => import('../pages/account/SupportPage'), 'SupportPage');
 const PetProfilePage = page(() => import('../pages/account/pet-profile'), 'PetProfilePage');
 const AutoshipPage = page(() => import('../pages/autoship'), 'AutoshipPage');
 const WishlistPage = page(() => import('../pages/wishlist'), 'WishlistPage');
@@ -98,6 +99,7 @@ export const storeRoutes: RouteObject[] = [
       pageRoute(STORE_PATHS.order, AccountOrderPage),
       pageRoute(STORE_PATHS.addresses, AddressesPage),
       pageRoute(STORE_PATHS.returns, ReturnsPage),
+      pageRoute(STORE_PATHS.support, SupportPage),
       pageRoute(STORE_PATHS.petProfile, PetProfilePage),
       pageRoute(STORE_PATHS.autoship, AutoshipPage),
       pageRoute(STORE_PATHS.wishlist, WishlistPage),

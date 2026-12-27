@@ -263,6 +263,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   storeTypeDefs: 'ecomm-store',
   storeAdminTypeDefs: 'ecomm-store',
   storeShippingTypeDefs: 'ecomm-store',
+  storeSupportTypeDefs: 'ecomm-store',
 
   referralTypeDefs: 'engagement',
   // The admin side of referrals is run from the Loyalty console (Refer & Earn).

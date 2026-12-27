@@ -20,7 +20,6 @@ import {
 import { storeOrderService } from './store.order.service';
 import { storeReturnService, type ReturnRequestInput } from './store.return.service';
 import { storeAutoshipService } from './store.autoship.service';
-import { ticketFromStore } from '@modules/support/ticket/ticket.fromStore';
 import { badInput, forbidden, notFound, sameSecret, toObjectId } from './store.shared';
 
 /**
@@ -117,7 +116,6 @@ export const storeResolvers = {
     storeSubscribeStockAlert: (_p: unknown, a: Args, ctx: Ctx) =>
       storeCartService.subscribeStockAlert(ctx, a.product_id, a.variant_id ?? null, a.email),
     storeRecordView: (_p: unknown, a: Args) => storeCatalogService.recordView(a.product_id),
-    storeCreateSupportTicket: (_p: unknown, a: Args, ctx: Ctx) => ticketFromStore(ctx.user?.id ?? null, a.input ?? {}),
     storeRequestCodOtp: (_p: unknown, a: Args, ctx: Ctx) =>
       storeCheckoutService.requestCodOtp(ctx, a.cart_token, a.phone_extension, a.phone_number),
     storeVerifyCodOtp: (_p: unknown, a: Args) => storeCheckoutService.verifyCodOtp(a.challenge_id, a.code),

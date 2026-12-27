@@ -34,7 +34,8 @@ import AutoshipPage from './pages/autoship/AutoshipPage';
 import SettingsPage from './pages/settings/SettingsPage';
 import PagesPage from './pages/pages/PagesPage';
 import PaymentLogsPage from './pages/logs/PaymentLogsPage';
-import SupportPage from './pages/support/SupportPage';
+import TicketsPage from './pages/support/TicketsPage';
+import TicketDetailPage from './pages/support/ticket-detail';
 
 const authed = createAuthed({
   getToken: runtime.session.getToken,
@@ -80,7 +81,8 @@ const SIGNED_IN: ReadonlyArray<{ path: string; element: ReactElement }> = [
   { path: '/autoship', element: <AutoshipPage /> },
   { path: '/pages', element: <PagesPage /> },
   { path: '/logs/payments', element: <PaymentLogsPage /> },
-  { path: '/support', element: <SupportPage /> },
+  { path: '/support', element: <TicketsPage /> },
+  { path: '/support/:id', element: <TicketDetailPage /> },
   { path: '/settings', element: <SettingsPage /> },
   { path: '/profile', element: <ProfilePage /> },
 ];

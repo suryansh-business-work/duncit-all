@@ -167,21 +167,6 @@ export const storeTypeDefs = /* GraphQL */ `
     restricted: Boolean!
   }
 
-  input StoreSupportTicketInput {
-    name: String!
-    email: String!
-    phone: String
-    subject: String!
-    category: TicketCategory
-    message: String!
-    "The order it is about, when there is one — goes into the subject."
-    order_no: String
-  }
-
-  type StoreSupportTicketResult {
-    ticket_no: String!
-  }
-
   type StorePetType {
     id: ID!
     name: String!
@@ -1192,8 +1177,6 @@ export const storeTypeDefs = /* GraphQL */ `
     storeToggleWishlist(cart_token: String, product_id: ID!): [ID!]!
     storeSubscribeStockAlert(product_id: ID!, variant_id: String, email: String!): Boolean!
     storeRecordView(product_id: ID!): Boolean!
-    "A shopper's question or complaint, filed as a support ticket tagged with the Pet Store source."
-    storeCreateSupportTicket(input: StoreSupportTicketInput!): StoreSupportTicketResult!
     storeRequestCodOtp(cart_token: String, phone_extension: String!, phone_number: String!): StoreCodOtp!
     storeVerifyCodOtp(challenge_id: ID!, code: String!): Boolean!
     storePlaceOrder(input: StorePlaceOrderInput!): StorePlaceOrderResult!

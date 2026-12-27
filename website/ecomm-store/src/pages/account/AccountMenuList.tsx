@@ -9,6 +9,7 @@ import Inventory2OutlinedIcon from '@mui/icons-material/Inventory2Outlined';
 import LogoutRoundedIcon from '@mui/icons-material/LogoutRounded';
 import PetsRoundedIcon from '@mui/icons-material/PetsRounded';
 import AssignmentReturnOutlinedIcon from '@mui/icons-material/AssignmentReturnOutlined';
+import SupportAgentRoundedIcon from '@mui/icons-material/SupportAgentRounded';
 import SyncRoundedIcon from '@mui/icons-material/SyncRounded';
 
 import { useStoreSession } from '../../app/providers/SessionProvider';
@@ -53,6 +54,7 @@ export function AccountMenuList() {
     { key: 'wishlist', to: paths.wishlist, icon: <FavoriteBorderRoundedIcon />, title: t('ecommStore.account.wishlist'), detail: t('ecommStore.account.itemsCount', { count: saved }) },
     { key: 'addresses', to: paths.addresses, icon: <HomeWorkOutlinedIcon />, title: t('ecommStore.account.addresses'), detail: t('ecommStore.account.addressesDetail') },
     { key: 'returns', to: paths.returns, icon: <AssignmentReturnOutlinedIcon />, title: t('ecommStore.account.returns'), detail: t('ecommStore.account.returnsDetail') },
+    { key: 'support', to: paths.support, icon: <SupportAgentRoundedIcon />, title: t('ecommStore.account.support'), detail: t('ecommStore.account.supportDetail') },
     { key: 'signout', onClick: () => signOut().catch(logFailure('account', 'signOut')), icon: <LogoutRoundedIcon />, title: t('ecommStore.auth.signOut') },
   ];
   return (

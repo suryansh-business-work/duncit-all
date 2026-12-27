@@ -27,10 +27,11 @@ interface TableProps<T> {
   fetchRows: () => Promise<T[]>;
   refetchRef?: { current: (() => void) | null };
   ariaLabel: string;
+  onRowClick?: (row: T) => void;
 }
 
 /** The grid as a plain table: each column's cell, or its value, for every row the server answers. */
-export function DuncitTable<T extends { id: string }>({ columns, fetchRows, refetchRef, ariaLabel }: Readonly<TableProps<T>>) {
+export function DuncitTable<T extends { id: string }>({ columns, fetchRows, refetchRef, ariaLabel, onRowClick }: Readonly<TableProps<T>>) {
   const [rows, setRows] = useState<T[]>([]);
   const load = () => {
     fetchRows().then(setRows, () => setRows([]));
@@ -44,9 +45,9 @@ export function DuncitTable<T extends { id: string }>({ columns, fetchRows, refe
     <table aria-label={ariaLabel}>
       <tbody>
         {rows.map((row) => (
-          <tr key={row.id}>
+          <tr key={row.id} onClick={() => onRowClick?.(row)}>
             {columns.map((column) => (
-              <td key={column.field}>{(column.cellRenderer?.(row) ?? column.valueGetter?.(row) ?? String((row as Record<string, unknown>)[column.field] ?? '')) as ReactNode}</td>
+              <td key={column.field} data-value={String(column.valueGetter?.(row) ?? '')}>{(column.cellRenderer?.(row) ?? column.valueGetter?.(row) ?? String((row as Record<string, unknown>)[column.field] ?? '')) as ReactNode}</td>
             ))}
           </tr>
         ))}

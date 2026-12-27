@@ -515,6 +515,15 @@ export const CATALOGUE_FALLBACK: Record<string, string> = {
   'email.storeAutoshipDue.title': 'Your next delivery is due',
   'email.storeAutoshipDue.body':
     'Your Autoship subscription says it is time for the next one. Order it in one tap — your autoship discount is applied at checkout.',
+  'email.storeTicketReceived.title': 'We have your message',
+  'email.storeTicketReceived.body':
+    'Thank you for writing to the Duncit Pet Store. Our team will reply by email, and your ticket number is below.',
+  'email.storeTicketReply.title': 'We have replied',
+  'email.storeTicketReply.body':
+    'The Duncit Pet Store team has answered your ticket. The reply is below, and you can write back from the store.',
+  'email.storeTicketResolved.title': 'Your ticket is resolved',
+  'email.storeTicketResolved.body':
+    'We have marked your pet store ticket as resolved. If something is still not right, write to us from the store.',
   'email.storeCartReminder.title': 'You left something in your cart',
   'email.storeCartReminder.body':
     'Your pet store cart is saved and waiting. Pick up where you left off whenever you are ready.',

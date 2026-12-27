@@ -17,4 +17,5 @@ export const createAuthed =
     wrap(element);
 export const resolvePortalGraphqlUrl = () => 'https://staging.server.duncit.com/graphql';
 export const parseEnvRoles = (_value: unknown, fallback: string[]) => fallback;
+export const EmailValidateButton = () => null;
 export const ProfilePage = () => <p>profile</p>;

@@ -12,6 +12,7 @@ const FULL_SAVE =
 
 const ORDER_ID = 'The order: an id from ecomm_store_store_orders_table (not the order number).';
 const RETURN_ID = 'The return: an id from ecomm_store_store_returns_table.';
+const TICKET_ID = 'The ticket: an id from ecomm_store_store_support_tickets_table.';
 const SUB_ID_OWN = "One of the signed-in person's own subscriptions: an id from ecomm_store_store_my_subscriptions.";
 const SLUG = 'The URL key. Blank makes one from the name; it must be unique.';
 const ACTIVE = 'Shown on the store unless false.';
@@ -446,6 +447,40 @@ export const STORE_ADMIN_DOCS: FieldDocs = {
   'MUTATION:storeRestockReturn': {
     summary: `${OPS} Put a received pet-store return's units back in stock. Only once: a return already restocked is left as it is.`,
     args: { id: `${RETURN_ID} It must be RECEIVED, REFUNDED or CLOSED.` },
+  },
+
+  /* --- support tickets ------------------------------------------------ */
+  'MUTATION:storeCreateSupportTicket': {
+    summary:
+      "Raise a pet-store support ticket. The store's own team answers it in the ecomm portal, never Duncit's Support console, and the shopper is emailed the ticket number.",
+    args: {
+      input: 'The ticket.',
+      'input.name': 'Who is asking.',
+      'input.email': 'Where the answer is emailed.',
+      'input.phone': 'Their phone number, optional.',
+      'input.subject': 'One line on what it is about. Longer than 160 characters is cut.',
+      'input.category': 'What kind of question: PAYMENT, BOOKING (an order or a delivery), GENERAL or OTHER. Default GENERAL.',
+      'input.message': 'What happened. Up to 5000 characters.',
+      'input.order_no': "The order number, when it is about one. The person's own order also shows the ticket on its page.",
+      'input.access_key': "A guest order's access key; not needed for the person's own orders.",
+    },
+  },
+  'MUTATION:storeReplySupportTicket': {
+    summary:
+      "Reply, as the shopper, to one of the signed-in person's own pet-store tickets. It goes back to OPEN for the store's team; a CLOSED ticket refuses it. To answer a shopper as the team use ecomm_store_store_answer_support_ticket.",
+    args: {
+      id: "One of the person's own tickets: an id from ecomm_store_store_my_support_tickets.",
+      message: 'The reply. Up to 5000 characters.',
+      access_key: "A guest order's access key; not needed for the person's own tickets.",
+    },
+  },
+  'MUTATION:storeAnswerSupportTicket': {
+    summary: `${OPS} Answer a pet-store ticket as the team. The shopper is emailed the reply as written, and an OPEN ticket becomes PENDING. A CLOSED ticket must be reopened first.`,
+    args: { id: TICKET_ID, message: 'The reply, as the shopper reads it. Up to 5000 characters.' },
+  },
+  'MUTATION:storeSetSupportTicketStatus': {
+    summary: `${OPS} Move a pet-store ticket to another status. The shopper is emailed once, when it is first RESOLVED or CLOSED.`,
+    args: { id: TICKET_ID, status: "OPEN (waits on the team), PENDING (waits on the shopper), RESOLVED (a shopper's reply reopens it) or CLOSED (no more replies)." },
   },
 
   /* --- carts, reviews, coupons, pincodes, subscriptions --------------- */

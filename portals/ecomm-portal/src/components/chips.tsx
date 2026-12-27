@@ -9,6 +9,8 @@ import {
   PRODUCT_STATUS_KEYS,
   RETURN_STATUS_COLORS,
   RETURN_STATUS_KEYS,
+  TICKET_STATUS_COLORS,
+  TICKET_STATUS_KEYS,
   codeLabel,
 } from '../lib/status';
 
@@ -22,6 +24,12 @@ export function OrderStatusChip({ status }: Readonly<{ status: string }>) {
 export function ReturnStatusChip({ status }: Readonly<{ status: string }>) {
   const { t } = useTranslation();
   return <StatusChip status={status} label={codeLabel(RETURN_STATUS_KEYS, status, t)} colorMap={RETURN_STATUS_COLORS} />;
+}
+
+/** Whose turn it is on a support ticket, or that it is settled. */
+export function TicketStatusChip({ status }: Readonly<{ status: string }>) {
+  const { t } = useTranslation();
+  return <StatusChip status={status} label={codeLabel(TICKET_STATUS_KEYS, status, t)} colorMap={TICKET_STATUS_COLORS} />;
 }
 
 /** Whether a store product is a draft, on sale, or retired. */

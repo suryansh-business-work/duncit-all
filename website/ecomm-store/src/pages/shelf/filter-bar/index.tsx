@@ -87,7 +87,8 @@ export function FilterBar({ page, controls, scope }: Readonly<FilterBarProps>) {
       <FilterMenus page={page} controls={controls} scope={scope} />
       {/* Sold-out products come last on every shelf, so this shows only where a link asked for it. */}
       {filters.inStock ? <ToggleChip label={t('ecommStore.filters.inStock')} on onToggle={() => controls.setInStock(false)} /> : null}
-      <ToggleChip label={t('ecommStore.filters.onSale')} on={filters.onSale} onToggle={() => controls.setOnSale(!filters.onSale)} />
+      {/* A filter that would empty the shelf is not offered. */}
+      {filters.onSale || (page?.on_sale_count ?? 0) > 0 ? <ToggleChip label={t('ecommStore.filters.onSale')} on={filters.onSale} onToggle={() => controls.setOnSale(!filters.onSale)} /> : null}
       {narrowed ? (
         <DuncitButton color="inherit" onClick={controls.clearAll} sx={{ flexShrink: 0 }}>
           {t('ecommStore.filters.clearAll')}

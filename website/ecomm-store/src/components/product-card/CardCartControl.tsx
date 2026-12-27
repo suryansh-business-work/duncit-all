@@ -95,6 +95,8 @@ export function CardCartControl({ product }: Readonly<{ product: StoreProductCar
           quantity={line.quantity}
           // Once in the cart the line carries the server's own limit (order cap and stock).
           max={line.max_qty}
+          // A product inside a set leaves only with the set.
+          min={line.set_quantity}
           labels={labels}
           onChange={change}
           busy={busy}

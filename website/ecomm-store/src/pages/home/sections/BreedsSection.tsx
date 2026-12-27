@@ -8,7 +8,7 @@ import type { SectionProps } from './types';
 /** BREEDS, "Which one is yours?": a row of breeds to tap, and the way to all of them. */
 export function BreedsSection({ section }: Readonly<SectionProps>) {
   const { t } = useStoreT();
-  const { mine, toggle } = useBreedVotes();
+  const { mine, toggle, signedIn } = useBreedVotes();
   if (section.breeds.length === 0) return null;
   return (
     <Rail
@@ -17,7 +17,7 @@ export function BreedsSection({ section }: Readonly<SectionProps>) {
       viewAll={paths.breeds}
       cardWidth={{ xs: 116, md: 160 }}
       gap={{ xs: '16px', md: '28px' }}
-      items={section.breeds.map((breed) => ({ key: breed.id, node: <BreedCircle breed={breed} mine={mine.includes(breed.id)} onToggle={toggle} /> }))}
+      items={section.breeds.map((breed) => ({ key: breed.id, node: <BreedCircle breed={breed} mine={mine.includes(breed.id)} locked={!signedIn} onToggle={toggle} /> }))}
     />
   );
 }

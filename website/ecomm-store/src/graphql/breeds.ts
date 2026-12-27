@@ -32,3 +32,13 @@ export const VOTE_BREED: TypedDocumentNode<{ storeVoteBreed: StoreBreed }, { car
     storeVoteBreed(cart_token: $cart_token, breed_id: $breed_id, voted: $voted) { ${BREED_FIELDS} }
   }
 `;
+
+/** "Other": a breed that is not on the list. `breed` comes back when it was on it after all, voted for. */
+export const NAME_BREED: TypedDocumentNode<{ storeNameBreed: { name: string; breed: StoreBreed | null } }, { name: string; pet: StoreBreedPet }> = gql`
+  mutation EcommStoreNameBreed($name: String!, $pet: StoreBreedPet!) {
+    storeNameBreed(name: $name, pet: $pet) {
+      name
+      breed { ${BREED_FIELDS} }
+    }
+  }
+`;

@@ -10,6 +10,7 @@ import { paths } from '../../lib/paths';
 import { useStoreT } from '../../i18n';
 import { STORE_TOKENS as T } from '../../theme/tokens';
 import { StoreImage } from '../StoreImage';
+import { setUnits } from './cartSets';
 import { useCartControlLabels } from './useCartControlLabels';
 
 const ISSUE_KEYS: Record<StoreLineIssue, string> = {
@@ -41,11 +42,15 @@ const QUANTITY_SX = { bgcolor: T.surface, border: 1, borderColor: T.inputBorder,
 
 interface CartLineRowProps {
   line: StoreCartLine;
+  /** Units that belong to the set this row sits in: they stay until the set goes. */
+  own?: number;
+  /** Units of the same product another set in the cart holds; they are shown there. */
+  elsewhere?: number;
   roomy?: boolean;
 }
 
 /** One cart line: what, how many, the line total, and anything stopping its purchase. */
-export function CartLineRow({ line, roomy = false }: Readonly<CartLineRowProps>) {
+export function CartLineRow({ line, own = 0, elsewhere = 0, roomy = false }: Readonly<CartLineRowProps>) {
   const { t } = useStoreT();
   const money = useMoney();
   const { setQty } = useCart();
@@ -56,7 +61,7 @@ export function CartLineRow({ line, roomy = false }: Readonly<CartLineRowProps>)
   const change = async (next: number) => {
     setBusy(true);
     try {
-      await setQty(line.product_id, line.variant_id, next);
+      await setQty(line.product_id, line.variant_id, next + elsewhere);
     } finally {
       setBusy(false);
     }
@@ -79,12 +84,16 @@ export function CartLineRow({ line, roomy = false }: Readonly<CartLineRowProps>)
         )}
         {line.variant_label ? <Typography sx={{ color: T.subtle }}>{line.variant_label}</Typography> : null}
         {line.quantity > 1 ? <Typography sx={{ color: T.subtle, fontSize: '0.9375rem' }}>{t('ecommStore.cart.unitPrice', { vars: { price: money(line.unit_price) } })}</Typography> : null}
+        {own > 0 ? (
+          <Typography sx={{ color: T.subtle, fontSize: '0.9375rem' }}>{setUnits(t, own, line.quantity)}</Typography>
+        ) : (
         <Link component="button" type="button" onClick={remove} aria-label={t('ecommStore.cart.remove', { vars: { name } })} sx={{ display: 'block', color: T.subtle, fontSize: '0.9375rem', minHeight: 32, textDecoration: 'underline' }}>
           {t('ecommStore.cart.removeShort')}
         </Link>
+        )}
       </Box>
       <Box sx={{ gridArea: 'qty' }}>
-        {canStep ? <CartQuantityControl quantity={line.quantity} max={line.max_qty} labels={labels} onChange={change} busy={busy} testIdPrefix="cart-line" sx={{ ...QUANTITY_SX, ...(roomy ? ROOMY_QUANTITY_SX : {}) }} /> : null}
+        {canStep ? <CartQuantityControl quantity={line.quantity} min={own} max={line.max_qty - elsewhere} labels={labels} onChange={change} busy={busy} testIdPrefix="cart-line" sx={{ ...QUANTITY_SX, ...(roomy ? ROOMY_QUANTITY_SX : {}) }} /> : null}
       </Box>
       <Typography sx={{ gridArea: 'total', textAlign: 'right', fontWeight: 600, fontSize: '1.25rem' }}>{money(line.line_total)}</Typography>
       {line.issue ? (

@@ -4,6 +4,7 @@ export const paths = {
   shop: '/shop',
   deals: '/deals',
   combos: '/combos',
+  combo: (slug: string) => `/combos/${encodeURIComponent(slug)}`,
   breeds: '/breeds',
   petPods: '/pet-pods',
   product: (slug: string) => `/p/${encodeURIComponent(slug)}`,

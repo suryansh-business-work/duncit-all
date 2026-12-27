@@ -36,16 +36,18 @@ const TICK_SX = { position: 'absolute', right: '6%', bottom: '4%', width: 32, he
 interface BreedCircleProps {
   breed: StoreBreed;
   mine: boolean;
+  /** Nobody is signed in: a tap asks for that first, so nothing is counted yet. */
+  locked?: boolean;
   onToggle: (breed: StoreBreed) => void;
 }
 
 /** A breed's round photo with its name and count. A tap says "I have one": the count goes up and a +1 floats off; another tap takes it back. */
-export function BreedCircle({ breed, mine, onToggle }: Readonly<BreedCircleProps>) {
+export function BreedCircle({ breed, mine, locked = false, onToggle }: Readonly<BreedCircleProps>) {
   const { t } = useStoreT();
   /** Taps that added a vote here: each one plays the +1 afresh. */
   const [added, setAdded] = useState(0);
   const tap = () => {
-    if (!mine) setAdded((count) => count + 1);
+    if (!mine && !locked) setAdded((count) => count + 1);
     onToggle(breed);
   };
   const count = breed.votes > 0 ? t('ecommStore.breeds.votes', { count: breed.votes }) : t('ecommStore.breeds.beFirst');
@@ -53,6 +55,7 @@ export function BreedCircle({ breed, mine, onToggle }: Readonly<BreedCircleProps
     <ButtonBase
       onClick={tap}
       aria-pressed={mine}
+      aria-haspopup={locked ? 'dialog' : undefined}
       aria-label={t('ecommStore.breeds.haveOne', { vars: { name: breed.name, count } })}
       sx={{ display: 'block', width: '100%', textAlign: 'center', borderRadius: `${T.radius.card}px`, fontFamily: 'inherit', color: T.ink, '&:hover .breed-photo': { borderColor: T.ink } }}
     >

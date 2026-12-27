@@ -33,6 +33,7 @@ const ShopPage = page(() => import('../pages/shelf/ShelfPages'), 'ShopPage');
 const SearchPage = page(() => import('../pages/shelf/ShelfPages'), 'SearchPage');
 const DealsPage = page(() => import('../pages/deals'), 'DealsPage');
 const CombosPage = page(() => import('../pages/combos'), 'CombosPage');
+const ComboPage = page(() => import('../pages/combos/ComboPage'), 'ComboPage');
 const BreedsPage = page(() => import('../pages/breeds'), 'BreedsPage');
 const PetPodsPage = page(() => import('../pages/pet-pods'), 'PetPodsPage');
 const PetTypePage = page(() => import('../pages/shelf/PetTypePage'), 'PetTypePage');
@@ -91,6 +92,7 @@ export const storeRoutes: RouteObject[] = [
       pageRoute(STORE_PATHS.search, SearchPage),
       pageRoute(STORE_PATHS.deals, DealsPage),
       pageRoute(STORE_PATHS.combos, CombosPage),
+      pageRoute(STORE_PATHS.combo, ComboPage),
       pageRoute(STORE_PATHS.breeds, BreedsPage),
       pageRoute(STORE_PATHS.petPods, PetPodsPage),
       pageRoute(STORE_PATHS.petType, PetTypePage),

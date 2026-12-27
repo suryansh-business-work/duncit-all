@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useApolloClient, useQuery } from '@apollo/client/react';
 
 import { STORE_ME, type StoreMe } from '../../graphql/account';
@@ -18,6 +18,8 @@ interface SessionValue {
   signOut: () => Promise<void>;
   dialogOpen: boolean;
   openSignIn: () => void;
+  /** Opens sign-in and, once it has worked, does what the shopper came for. Closing the dialog drops it. */
+  signInThen: (action: () => void) => void;
   closeSignIn: () => void;
 }
 
@@ -28,6 +30,7 @@ export function SessionProvider({ children }: Readonly<{ children: ReactNode }>)
   // Signed out on the server's page; the stored session is picked up right after hydration.
   const [token, setToken] = useBrowserState<string | null>(() => readStored(STORAGE_KEYS.token), null);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const afterSignIn = useRef<(() => void) | null>(null);
   const { data, loading } = useQuery(STORE_ME, {
     skip: !token,
     fetchPolicy: 'cache-and-network',
@@ -53,6 +56,9 @@ export function SessionProvider({ children }: Readonly<{ children: ReactNode }>)
         storeLog.warn('session', 'mergeGuest', { error });
       }
       await client.resetStore();
+      const action = afterSignIn.current;
+      afterSignIn.current = null;
+      action?.();
     },
     [client, setToken],
   );
@@ -64,7 +70,14 @@ export function SessionProvider({ children }: Readonly<{ children: ReactNode }>)
   }, [client, setToken]);
 
   const openSignIn = useCallback(() => setDialogOpen(true), []);
-  const closeSignIn = useCallback(() => setDialogOpen(false), []);
+  const signInThen = useCallback((action: () => void) => {
+    afterSignIn.current = action;
+    setDialogOpen(true);
+  }, []);
+  const closeSignIn = useCallback(() => {
+    afterSignIn.current = null;
+    setDialogOpen(false);
+  }, []);
 
   const value = useMemo<SessionValue>(
     () => ({
@@ -75,9 +88,10 @@ export function SessionProvider({ children }: Readonly<{ children: ReactNode }>)
       signOut,
       dialogOpen,
       openSignIn,
+      signInThen,
       closeSignIn,
     }),
-    [token, me, loading, completeSignIn, signOut, dialogOpen, openSignIn, closeSignIn],
+    [token, me, loading, completeSignIn, signOut, dialogOpen, openSignIn, signInThen, closeSignIn],
   );
 
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;

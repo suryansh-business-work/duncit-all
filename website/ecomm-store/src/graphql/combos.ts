@@ -11,6 +11,19 @@ export const STORE_COMBOS: TypedDocumentNode<{ storeCombos: StoreCombo[] }, NoVa
   }
 `;
 
+export const STORE_COMBO: TypedDocumentNode<{ storeCombo: StoreCombo | null; storeCombos: StoreCombo[] }, { slug: string }> = gql`
+  query EcommStoreCombo($slug: String!) {
+    storeCombo(slug: $slug) { ${COMBO_FIELDS} }
+    storeCombos { ${COMBO_FIELDS} }
+  }
+`;
+
+export const REMOVE_COMBO: TypedDocumentNode<{ storeRemoveComboFromCart: StoreCart }, { cart_token: string; combo_id: string }> = gql`
+  mutation EcommStoreRemoveCombo($cart_token: String, $combo_id: ID!) {
+    storeRemoveComboFromCart(cart_token: $cart_token, combo_id: $combo_id) { ${CART_FIELDS} }
+  }
+`;
+
 export const ADD_COMBO: TypedDocumentNode<{ storeAddComboToCart: StoreCart }, { cart_token: string; combo_id: string }> = gql`
   mutation EcommStoreAddCombo($cart_token: String, $combo_id: ID!) {
     storeAddComboToCart(cart_token: $cart_token, combo_id: $combo_id) { ${CART_FIELDS} }

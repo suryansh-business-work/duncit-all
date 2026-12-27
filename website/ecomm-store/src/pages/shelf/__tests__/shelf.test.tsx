@@ -35,6 +35,14 @@ describe('a shelf’s filters', () => {
     expect(within(bar).queryByRole('button', { name: 'Clear all' })).toBeNull();
   });
 
+  it('leave out “On sale” when it would empty the shelf, and keep it while it is on', async () => {
+    const { unmount } = await openShelf('/shop', { on_sale_count: 0 });
+    expect(within(await filters()).queryByRole('button', { name: 'On sale' })).toBeNull();
+    unmount();
+    await openShelf('/shop?sale=1', { on_sale_count: 0 });
+    expect(within(await filters()).getByRole('button', { name: 'On sale' }).getAttribute('aria-pressed')).toBe('true');
+  });
+
   it('offer the brands only where a link picked one, and take it off again', async () => {
     const { user, at } = await openShelf('/shop?q=bed&brand=brand-duncit');
     const bar = await filters();

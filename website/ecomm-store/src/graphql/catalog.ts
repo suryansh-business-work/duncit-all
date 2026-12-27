@@ -117,6 +117,8 @@ export interface StoreSearchPage {
   sort: StoreSort;
   price_min: number;
   price_max: number;
+  /** How many of these are on sale; 0 leaves the filter off the bar. */
+  on_sale_count: number;
   brands: StoreCountOption[];
   facets: StoreFacetPanel[];
   pet_types: StoreCountOption[];
@@ -132,6 +134,7 @@ export const STORE_SEARCH: TypedDocumentNode<{ storeSearch: StoreSearchPage }, {
       sort
       price_min
       price_max
+      on_sale_count
       brands { id name count selected }
       facets { id name slug options { label slug count selected } }
       pet_types { id name slug count selected }

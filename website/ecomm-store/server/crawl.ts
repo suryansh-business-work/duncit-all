@@ -16,6 +16,7 @@ const PREFIX: Record<SitemapKind, string> = {
   BRAND: '/brand/',
   PAGE: '/pages/',
   BLOG: '/blog/',
+  COMBO: '/combos/',
 };
 
 /** The fixed pages worth indexing; everything else comes from the catalogue. */

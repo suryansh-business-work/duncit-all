@@ -170,11 +170,21 @@ describe('/checkout', () => {
     await checkout({ savings: 100, coupon_discount: 20, shipping_total: 40, cod_fee: 10, round_off: 0.5, gst_amount: 90, etd: '29 Dec', total: 1029 });
     const panel = await main().findByRole('complementary', { name: 'Order summary' });
     expect(await within(panel).findByText('₹1,029')).toBeTruthy();
-    expect(within(panel).getAllByRole('listitem').map((li) => li.textContent)).toEqual(['Product bedLarge, Qty 1₹499', 'This productQty 1₹499']);
+    expect(within(panel).getAllByRole('listitem').map((li) => li.textContent)).toEqual(['Product bedLarge, Qty 11₹499', 'This productQty 11₹499']);
     expect(within(panel).getByText('₹40')).toBeTruthy();
     expect(within(panel).getByText(/29 Dec/)).toBeTruthy();
     expect(within(panel).getByText('-₹20')).toBeTruthy();
     expect(within(panel).getByText('We round the bill up to the next whole rupee.')).toBeTruthy();
+  });
+
+  it('lets a quantity change right there, never below one, and prices the order again', async () => {
+    const { user, asked } = await checkout();
+    const panel = within(await main().findByRole('complementary', { name: 'Order summary' }));
+    await waitFor(() => expect(asked('EcommStoreCheckoutQuote')).toHaveLength(1));
+    expect(panel.getByRole<HTMLButtonElement>('button', { name: 'One fewer Product bed' }).disabled).toBe(true);
+    await user.click(panel.getByRole('button', { name: 'One more Product bed' }));
+    await waitFor(() => expect(asked('EcommStoreCheckoutQuote')).toHaveLength(2));
+    expect(asked('EcommStoreSetCartQty')).toMatchObject([{ product_id: 'bed', qty: 2 }]);
   });
 
   it('says why an order cannot be priced or placed as it stands', async () => {

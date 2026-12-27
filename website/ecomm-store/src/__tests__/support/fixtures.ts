@@ -146,6 +146,7 @@ export const searchPage = (items: StoreProductCard[], over: Partial<StoreSearchP
     sort: 'RELEVANCE',
     price_min: 69,
     price_max: 1299,
+    on_sale_count: 3,
     brands: [],
     facets: [],
     pet_types: [],
@@ -170,6 +171,7 @@ export const cartLine = (id: string, over: Partial<StoreCartLine> = {}): StoreCa
   line_total: 499,
   available: 40,
   max_qty: 10,
+  set_quantity: 0,
   cod_available: true,
   issue: null,
   ...over,
@@ -180,6 +182,7 @@ export const cartOf = (lines: StoreCartLine[], over: Partial<StoreCart> = {}): S
   return {
     id: 'cart-1',
     lines,
+    sets: [],
     item_count: lines.reduce((sum, line) => sum + line.quantity, 0),
     items_total: itemsTotal,
     mrp_total: itemsTotal,
@@ -361,10 +364,11 @@ export const breed = (id: string, over: Partial<StoreBreed> = {}): StoreBreed =>
 
 export const combo = (id: string, over: Partial<StoreCombo> = {}): StoreCombo => ({
   id,
+  slug: id,
   name: 'Puppy starter',
   description: '',
   image_url: '',
-  items: ['food', 'bowl'].map((product_id) => ({ product_id, variant_id: '', variant_label: '', name: `Puppy ${product_id}`, slug: product_id, image_url: '', quantity: 1, ...typed('StoreCartLine') })),
+  items: ['food', 'bowl'].map((product_id) => ({ product_id, variant_id: '', variant_label: '', name: `Puppy ${product_id}`, slug: product_id, image_url: '', quantity: 1, unit_price: 100, ...typed('StoreCartLine') })),
   items_total: 358,
   price: 323,
   saving: 35,

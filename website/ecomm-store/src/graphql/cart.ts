@@ -18,6 +18,8 @@ export interface StoreCartLine {
   line_total: number;
   available: number;
   max_qty: number;
+  /** Units held by the sets in the cart: the quantity stops there. */
+  set_quantity: number;
   cod_available: boolean;
   issue: StoreLineIssue | null;
 }
@@ -38,6 +40,7 @@ const LINE_FIELDS = `
   line_total
   available
   max_qty
+  set_quantity
   cod_available
   issue
 `;
@@ -50,9 +53,27 @@ export interface StoreAppliedCombo {
   saving: number;
 }
 
+/** One product of a set in the cart, and how many of it belong to the set. */
+export interface StoreCartSetItem {
+  product_id: string;
+  variant_id: string;
+  quantity: number;
+  image_url: string;
+}
+
+/** A combo added as one set. Its products are in `lines` too, and leave only with it. */
+export interface StoreCartSet {
+  combo_id: string;
+  name: string;
+  slug: string;
+  quantity: number;
+  items: StoreCartSetItem[];
+}
+
 export interface StoreCart {
   id: string;
   lines: StoreCartLine[];
+  sets: StoreCartSet[];
   item_count: number;
   items_total: number;
   mrp_total: number;
@@ -71,6 +92,7 @@ export interface StoreCart {
 export const CART_FIELDS = `
   id
   lines { ${LINE_FIELDS} }
+  sets { combo_id name slug quantity items { product_id variant_id quantity image_url } }
   item_count
   items_total
   mrp_total

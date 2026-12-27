@@ -4,7 +4,7 @@ import { notifyError } from '@duncit/dialogs';
 import { parseApiError } from '@duncit/utils';
 
 import { ADD_TO_CART, APPLY_COUPON, SET_CART_QTY, STORE_CART, type StoreCart } from '../../graphql/cart';
-import { ADD_COMBO } from '../../graphql/combos';
+import { ADD_COMBO, REMOVE_COMBO } from '../../graphql/combos';
 import { getCartToken } from '../../lib/cartToken';
 import { useBrowserState } from '../../lib/hydration';
 import { useStoreT } from '../../i18n';
@@ -22,6 +22,8 @@ interface CartValue {
   addToCart: (productId: string, variantId: string, qty: number, options?: AddToCartOptions) => Promise<boolean>;
   /** Adds one full set of a combo and opens the drawer. */
   addCombo: (comboId: string) => Promise<boolean>;
+  /** Takes one set of a combo out, with the units that belong to it. */
+  removeCombo: (comboId: string) => Promise<boolean>;
   setQty: (productId: string, variantId: string, qty: number) => Promise<boolean>;
   /** Apply (or, with '', remove) a coupon. Resolves to the server's refusal, if any. */
   applyCoupon: (code: string) => Promise<string | null>;
@@ -94,6 +96,21 @@ export function CartProvider({ children }: Readonly<{ children: ReactNode }>) {
     [client, cartToken, replaceCart, showAdded, t],
   );
 
+  const removeCombo = useCallback(
+    async (comboId: string) => {
+      try {
+        const result = await client.mutate({ mutation: REMOVE_COMBO, variables: { cart_token: cartToken, combo_id: comboId } });
+        if (result.data) replaceCart(result.data.storeRemoveComboFromCart);
+        setAnnouncement(t('ecommStore.cart.removed'));
+        return true;
+      } catch (error) {
+        notifyError(parseApiError(error, t('ecommStore.cart.updateFailed')));
+        return false;
+      }
+    },
+    [client, cartToken, replaceCart, t],
+  );
+
   const setQty = useCallback(
     async (productId: string, variantId: string, qty: number) => {
       try {
@@ -131,6 +148,7 @@ export function CartProvider({ children }: Readonly<{ children: ReactNode }>) {
       cartToken,
       addToCart,
       addCombo,
+      removeCombo,
       setQty,
       applyCoupon,
       replaceCart,
@@ -139,7 +157,7 @@ export function CartProvider({ children }: Readonly<{ children: ReactNode }>) {
       setDrawerOpen,
       announcement,
     }),
-    [data, loading, cartToken, addToCart, addCombo, setQty, applyCoupon, replaceCart, drawer, setDrawerOpen, announcement],
+    [data, loading, cartToken, addToCart, addCombo, removeCombo, setQty, applyCoupon, replaceCart, drawer, setDrawerOpen, announcement],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

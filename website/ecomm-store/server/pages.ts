@@ -12,12 +12,14 @@ import {
   SEO_BRANDS,
   SEO_CATEGORY,
   SEO_COLLECTION,
+  SEO_COMBO,
   SEO_PAGE,
   SEO_PET_TYPE,
   SEO_PRODUCT,
   SEO_SETTINGS,
   type SeoBlogPost,
   type SeoBrand,
+  type SeoCombo,
   type SeoPage,
   type SeoProduct,
   type SeoSettings,
@@ -224,7 +226,25 @@ async function blogHead(s: SeoSettings, slug: string, path: string): Promise<Pag
   };
 }
 
-type RouteKind = ShelfKind | 'product' | 'brand' | 'page' | 'blog';
+async function comboHead(s: SeoSettings, slug: string, path: string): Promise<PageHead | null> {
+  const data = await askApi<{ storeCombo: SeoCombo | null }>(SEO_COMBO, { slug });
+  const combo = data?.storeCombo;
+  if (!combo) return null;
+  const url = `${siteUrl()}${path}`;
+  const crumbs: Crumb[] = [
+    { name: s.store_name, url: `${siteUrl()}/` },
+    { name: copy('ecommStore.combos.title'), url: `${siteUrl()}/combos` },
+    { name: combo.name, url },
+  ];
+  const image = firstFilled(combo.image_url, combo.items[0]?.image_url, s.og_image_url);
+  return {
+    meta: { title: combo.name, description: clip(firstFilled(combo.description, s.seo_description)), url, siteName: s.store_name, imageUrl: image || null },
+    structured: [breadcrumbList(crumbs)],
+    favicon: faviconOf(s),
+  };
+}
+
+type RouteKind = ShelfKind | 'product' | 'brand' | 'page' | 'blog' | 'combo';
 
 const ROUTES: Array<{ pattern: RegExp; kind: RouteKind }> = [
   { pattern: /^\/p\/([^/]+)\/?$/, kind: 'product' },
@@ -234,6 +254,7 @@ const ROUTES: Array<{ pattern: RegExp; kind: RouteKind }> = [
   { pattern: /^\/brand\/([^/]+)\/?$/, kind: 'brand' },
   { pattern: /^\/pages\/([^/]+)\/?$/, kind: 'page' },
   { pattern: /^\/blog\/([^/]+)\/?$/, kind: 'blog' },
+  { pattern: /^\/combos\/([^/]+)\/?$/, kind: 'combo' },
 ];
 
 function routedHead(s: SeoSettings, kind: RouteKind, slug: string, path: string): Promise<PageHead | null> {
@@ -241,6 +262,7 @@ function routedHead(s: SeoSettings, kind: RouteKind, slug: string, path: string)
   if (kind === 'brand') return brandHead(s, slug, path);
   if (kind === 'page') return pageHead(s, slug, path);
   if (kind === 'blog') return blogHead(s, slug, path);
+  if (kind === 'combo') return comboHead(s, slug, path);
   return shelfHead(s, kind, slug, path);
 }
 

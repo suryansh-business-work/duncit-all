@@ -6,6 +6,7 @@ import {
   SEO_BLOG_POST,
   SEO_BRANDS,
   SEO_CATEGORY,
+  SEO_COMBO,
   SEO_PAGE,
   SEO_PRODUCT,
   SEO_SETTINGS,
@@ -179,5 +180,22 @@ describe('a blog post', () => {
     const xml = await sitemapXml();
     expect(xml).toContain(`<loc>${SITE}/blog/collar-or-harness</loc>`);
     expect(xml).toContain(`<loc>${SITE}/blog</loc>`);
+  });
+});
+
+describe('a combo', () => {
+  const combo = { name: 'Puppy starter', description: 'First food and a bowl.', image_url: '', items: [{ image_url: 'https://img.duncit.com/food.webp' }] };
+
+  it('has a head of its own, a place in the sitemap, and a 404 once it has ended', async () => {
+    answers.set(SEO_COMBO, { storeCombo: combo });
+    const head = await headFor('/combos/puppy-starter');
+    expect(head?.meta).toMatchObject({ title: 'Puppy starter', description: 'First food and a bowl.', url: `${SITE}/combos/puppy-starter`, imageUrl: 'https://img.duncit.com/food.webp' });
+    expect(head?.structured[0]).toMatchObject({ '@type': 'BreadcrumbList', itemListElement: [{ name: 'Duncit Pet Store' }, { name: 'Better together', item: `${SITE}/combos` }, { name: 'Puppy starter' }] });
+    answers.set(SEO_COMBO, { storeCombo: { ...combo, description: '', items: [] } });
+    expect((await headFor('/combos/puppy-starter'))?.meta).toMatchObject({ description: 'Food and toys', imageUrl: null });
+    answers.set(SEO_COMBO, { storeCombo: null });
+    expect((await headFor('/combos/puppy-starter'))?.notFound).toBe(true);
+    answers.set(SEO_SITEMAP, { storeSitemap: [{ kind: 'COMBO', slug: 'puppy-starter', updated_at: null }] });
+    expect(await sitemapXml()).toContain(`<loc>${SITE}/combos/puppy-starter</loc>`);
   });
 });

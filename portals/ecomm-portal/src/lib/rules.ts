@@ -11,6 +11,8 @@ const isLink = (value: string) => value === '' || value.startsWith('/') || PUBLI
 const isHttps = (value: string) => value.toLowerCase().startsWith('https://') && PUBLIC_URL_PATTERN.test(value);
 /** Blank, a path on the store (`/x`, never the protocol-relative `//host`), or a secure link. */
 const isStoreLink = (value: string) => value === '' || (value.startsWith('/') && !value.startsWith('//')) || isHttps(value);
+/** Blank keeps the store's own page colour. */
+const HEX_COLOR = /^(#[\da-f]{6})?$/i;
 const isEmail = (value: string) => value === '' || z.email().safeParse(value).success;
 
 /**
@@ -40,6 +42,13 @@ export function makeRules(t: Translate) {
     storeLink: () => z.string().trim().refine(isStoreLink, t('ecommPortal.form.invalidLink')),
     /** A required https:// address — a picture the store serves on its own pages. */
     httpsUrl: () => z.string().trim().refine(isHttps, t('ecommPortal.form.invalidUrl')),
+    /** Blank, or an https:// address: a picture that may be left out. */
+    optionalHttpsUrl: () =>
+      z
+        .string()
+        .trim()
+        .refine((value) => value === '' || isHttps(value), t('ecommPortal.form.invalidUrl')),
+    color: () => z.string().trim().regex(HEX_COLOR, t('ecommPortal.form.color')),
     /** A required absolute http(s) address — a social profile, say. */
     webUrl: () => z.string().trim().regex(PUBLIC_URL_PATTERN, t('ecommPortal.form.invalidUrl')),
     email: () => z.string().trim().refine(isEmail, t('ecommPortal.form.invalidEmail')),

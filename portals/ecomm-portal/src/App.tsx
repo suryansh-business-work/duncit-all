@@ -22,7 +22,10 @@ import CollectionsPage from './pages/collections/CollectionsPage';
 import CollectionEditorPage from './pages/collections/collection-editor';
 import SectionsPage from './pages/sections/SectionsPage';
 import { sectionsTabPath } from './pages/sections/sections-tabs';
-import ReviewsPage from './pages/reviews/ReviewsPage';
+import BannersPage, { bannersTabPath } from './pages/banners/BannersPage';
+import BlogPage from './pages/blog/BlogPage';
+import OccasionsPage from './pages/occasions/OccasionsPage';
+import ReviewsPage, { reviewsTabPath } from './pages/reviews/ReviewsPage';
 import CouponsPage from './pages/coupons/CouponsPage';
 import ServiceablePincodesPage from './pages/serviceable-pincodes/ServiceablePincodesPage';
 import CartsPage from './pages/carts/CartsPage';
@@ -65,7 +68,12 @@ const SIGNED_IN: ReadonlyArray<{ path: string; element: ReactElement }> = [
   { path: '/sections/:tab', element: <SectionsPage /> },
   // The old Home page builder is now the Sections console's Home tab; old bookmarks still land there.
   { path: '/home-page', element: <Navigate to={sectionsTabPath('home')} replace /> },
-  { path: '/reviews', element: <ReviewsPage /> },
+  { path: '/banners', element: <Navigate to={bannersTabPath('strips')} replace /> },
+  { path: '/banners/:tab', element: <BannersPage /> },
+  { path: '/blog', element: <BlogPage /> },
+  { path: '/occasions', element: <OccasionsPage /> },
+  { path: '/reviews', element: <Navigate to={reviewsTabPath('products')} replace /> },
+  { path: '/reviews/:tab', element: <ReviewsPage /> },
   { path: '/coupons', element: <CouponsPage /> },
   { path: '/carts', element: <CartsPage /> },
   { path: '/stock-alerts', element: <StockAlertsPage /> },

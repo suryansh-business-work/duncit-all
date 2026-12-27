@@ -30,6 +30,9 @@ const shapedItemOf = (item: SectionItemValues, fields: readonly string[]): Secti
     subtitle: keep('subtitle'),
     image_url: keep('image_url'),
     mobile_image_url: keep('mobile_image_url'),
+    dark_image_url: keep('dark_image_url'),
+    dark_mobile_image_url: keep('dark_mobile_image_url'),
+    video_url: keep('video_url'),
     cta_label: keep('cta_label'),
     link: keep('link'),
   };
@@ -40,8 +43,8 @@ const itemsOf = (values: HomeSectionValues): HomeSectionValues['items'] => {
   if (!ITEM_KINDS.has(values.kind)) return [];
   const shape = ITEM_SHAPES[values.kind];
   if (shape) return values.items.slice(0, shape.max).map((item) => shapedItemOf(item, shape.fields));
-  if (MOBILE_IMAGE_KINDS.has(values.kind)) return values.items;
-  return values.items.map((item) => ({ ...item, mobile_image_url: '' }));
+  const phone = MOBILE_IMAGE_KINDS.has(values.kind);
+  return values.items.map((item) => ({ ...item, video_url: '', ...(phone ? {} : { mobile_image_url: '', dark_mobile_image_url: '' }) }));
 };
 
 /** A hand-picked slider sends its picks; a spotlight sends the one product it shows. */

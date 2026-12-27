@@ -23,6 +23,7 @@ export interface SectionShape {
   discount_tiers: string;
   starts_at: string;
   ends_at: string;
+  items: { video_url: string }[];
 }
 
 /** A rule the section breaks: the field to flag and the message key. */
@@ -56,6 +57,9 @@ export function findIssues(values: SectionShape): SectionIssue[] {
   if (slider) issues.push(slider);
   if (values.kind === 'PRODUCT_FEATURE' && values.product_ids.length === 0) {
     issues.push({ path: 'product_ids', key: 'ecommPortal.homePage.featureProductRequired' });
+  }
+  if (values.kind === 'VIDEO' && !values.items[0]?.video_url) {
+    issues.push({ path: 'items', key: 'ecommPortal.homePage.videoRequired' });
   }
   if (values.kind === 'FLASH_SALE' && !values.ends_at) {
     issues.push({ path: 'ends_at', key: 'ecommPortal.homePage.saleEndRequired' });

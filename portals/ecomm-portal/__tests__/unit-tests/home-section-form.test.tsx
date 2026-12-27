@@ -9,7 +9,7 @@ import type { SectionKind, StoreSection } from '../../src/pages/home-page/querie
 import { SECTION_KINDS, SECTION_KIND_HINT_KEYS, SECTION_KIND_KEYS } from '../../src/pages/home-page/section-kinds';
 import { renderConsole } from './harness';
 
-const item = (over: Partial<StoreSection['items'][number]> = {}) => ({ id: 'i', eyebrow: 'e', title: 't', subtitle: 's', image_url: 'https://img.test/a.jpg', mobile_image_url: 'https://img.test/m.jpg', cta_label: 'c', link: '/shop', ...over });
+const item = (over: Partial<StoreSection['items'][number]> = {}) => ({ id: 'i', eyebrow: 'e', title: 't', subtitle: 's', image_url: 'https://img.test/a.jpg', mobile_image_url: 'https://img.test/m.jpg', dark_image_url: 'https://img.test/d.jpg', dark_mobile_image_url: 'https://img.test/dm.jpg', video_url: 'https://media.test/a.mp4', cta_label: 'c', link: '/shop', ...over });
 
 const saved = (kind: SectionKind, over: Partial<StoreSection> = {}): StoreSection => ({
   id: 's1',
@@ -119,6 +119,42 @@ describe('the other kinds', () => {
   });
 });
 
+describe('the newer bands', () => {
+  it('ask a question and its answer', () => {
+    openForm(saved('FAQS', { items: [item()] }));
+    expect(screen.getByLabelText('ecommPortal.homePage.question')).toBeTruthy();
+    expect(screen.getByLabelText('ecommPortal.homePage.answer')).toBeTruthy();
+    expect(screen.getByText('ecommPortal.homePage.faqsItemHint')).toBeTruthy();
+  });
+
+  it('take a film with its poster', () => {
+    openForm(saved('VIDEO', { items: [item()] }));
+    expect(screen.getByLabelText(/ecommPortal\.homePage\.videoUrl/)).toBeTruthy();
+    expect(screen.queryByLabelText('ecommPortal.homePage.mobileImage')).toBeNull();
+  });
+
+  it('take circles, or categories in their place', () => {
+    openForm(saved('CATEGORY_ICONS'));
+    expect(screen.getByText('ecommPortal.homePage.noCircles')).toBeTruthy();
+    expect(screen.getByRole('combobox', { name: 'ecommPortal.nav.categories' })).toBeTruthy();
+  });
+
+  it('pick categories for a grid, and how many products two tabs hold', () => {
+    openForm(saved('CATEGORY_GRID'));
+    expect(screen.getByText('ecommPortal.homePage.categoriesHint')).toBeTruthy();
+    openForm(saved('PRODUCT_TABS'));
+    expect(screen.getByLabelText('ecommPortal.homePage.productLimit')).toBeTruthy();
+  });
+
+  it.each([
+    ['BLOG', 'ecommPortal.homePage.blogNote'],
+    ['REVIEWS', 'ecommPortal.homePage.reviewsNote'],
+  ] as const)('%s says where its content comes from', (kind, note) => {
+    openForm(saved(kind));
+    expect(screen.getByText(note)).toBeTruthy();
+  });
+});
+
 describe('what a section sends', () => {
   const input = (section: StoreSection) => toHomeSectionInput(toHomeSectionValues(section));
 
@@ -128,12 +164,16 @@ describe('what a section sends', () => {
     expect(feature.product_ids).toEqual(['a']);
     expect(feature.product_source).toBeUndefined();
     expect(feature.items).toHaveLength(4);
-    expect(feature.items[0]).toEqual({ eyebrow: '', title: 't', subtitle: 's', image_url: '', mobile_image_url: '', cta_label: '', link: '' });
-    expect(input(saved('FREE_DELIVERY', picks)).items).toEqual([{ eyebrow: '', title: '', subtitle: '', image_url: '', mobile_image_url: '', cta_label: 'c', link: '/shop' }]);
+    expect(feature.items[0]).toEqual({ eyebrow: '', title: 't', subtitle: 's', image_url: '', mobile_image_url: '', dark_image_url: '', dark_mobile_image_url: '', video_url: '', cta_label: '', link: '' });
+    expect(input(saved('FREE_DELIVERY', picks)).items).toEqual([{ eyebrow: '', title: '', subtitle: '', image_url: '', mobile_image_url: '', dark_image_url: '', dark_mobile_image_url: '', video_url: '', cta_label: 'c', link: '/shop' }]);
     expect(input(saved('PRODUCT_SLIDER', picks))).toMatchObject({ product_ids: ['a', 'b'], product_source: 'MANUAL', items: [] });
     expect(input(saved('PRODUCT_SLIDER', { ...picks, product_source: 'NEWEST' })).product_ids).toEqual([]);
-    expect(input(saved('HERO_SLIDER', picks)).items[0].mobile_image_url).toBe('https://img.test/m.jpg');
-    expect(input(saved('USP_STRIP', picks)).items[0].mobile_image_url).toBe('');
+    expect(input(saved('HERO_SLIDER', picks)).items[0]).toMatchObject({ mobile_image_url: 'https://img.test/m.jpg', dark_mobile_image_url: 'https://img.test/dm.jpg', video_url: '' });
+    // Only a slider and photos draw a phone picture; every band can have one for the dark look.
+    expect(input(saved('USP_STRIP', picks)).items[0]).toMatchObject({ mobile_image_url: '', dark_mobile_image_url: '', dark_image_url: 'https://img.test/d.jpg' });
+    expect(input(saved('VIDEO', picks)).items).toEqual([{ eyebrow: 'e', title: 't', subtitle: 's', image_url: 'https://img.test/a.jpg', mobile_image_url: '', dark_image_url: 'https://img.test/d.jpg', dark_mobile_image_url: '', video_url: 'https://media.test/a.mp4', cta_label: 'c', link: '/shop' }]);
+    expect(input(saved('FAQS', picks)).items[0]).toMatchObject({ title: 't', subtitle: 's', image_url: '', link: '' });
+    expect(input(saved('CATEGORY_ICONS', { ...picks, category_ids: ['c1'] }))).toMatchObject({ category_ids: ['c1'] });
   });
 });
 
@@ -144,5 +184,7 @@ describe('what a section is missing', () => {
     expect(issues({ kind: 'PRODUCT_FEATURE' })).toEqual(['featureProductRequired']);
     expect(issues({ kind: 'PRODUCT_FEATURE', product_ids: ['a'] })).toEqual([]);
     expect(issues({ kind: 'PET_PODS' })).toEqual([]);
+    expect(issues({ kind: 'VIDEO' })).toEqual(['videoRequired']);
+    expect(issues({ kind: 'VIDEO', items: [{ ...toHomeSectionValues(null).items[0], video_url: 'https://media.test/a.mp4' } as HomeSectionValues['items'][number]] })).toEqual([]);
   });
 });

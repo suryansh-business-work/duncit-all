@@ -42,6 +42,7 @@ const allow = (reason: string, fields: readonly string[]): Record<string, string
   Object.fromEntries(fields.map((field) => [field, reason]));
 
 const PET_STORE_SHOPPER = [
+  'storeAddComboToCart',
   'storeAddToCart',
   'storeApplyCoupon',
   'storeCancelOrder',
@@ -53,6 +54,8 @@ const PET_STORE_SHOPPER = [
   'storeSetCartQty',
   'storeSubscribeStockAlert',
   'storeToggleWishlist',
+  // One vote per shopper per breed, under the same cart secret; rate-limited.
+  'storeVoteBreed',
 ];
 // storeVerifyPayment, verifyVenueFoodOrderPayment and storeRecordView never become tools
 // (catalog/denylist.ts): a payment signature and a product view belong to the shopper's own page.
@@ -73,6 +76,7 @@ const PUBLIC_MUTATIONS: Readonly<Record<string, string>> = {
   ...allow('public form behind a captcha', CAPTCHA_FORMS),
   ...allow('anonymous product analytics — writes only its own event', ANALYTICS_PINGS),
   ...allow('ordering food at a venue table from its QR code; rate-limited by the Venue food rules', TABLE_FOOD_ORDERING),
+  storeClaimOffer: 'the first-order popup on the pet store — hands out a public coupon code and keeps the contact typed in; rate-limited',
   incrementPodHits: 'a pod page view counter',
   sharePodIdea: 'counts a share of a public pod idea',
   shareLink: 'resolves a public short link',

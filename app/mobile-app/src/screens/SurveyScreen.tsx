@@ -3,6 +3,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Spinner, Text, YStack } from 'tamagui';
 
 import { AppHeader } from '@/components/AppHeader';
+import { DuncitButton } from '@/components/DuncitButton';
 import { useLoadingRegion } from '@/components/Skeleton';
 import { SuperCategoryGroup } from '@/components/survey/SuperCategoryGroup';
 import { SurveyFooter } from '@/components/survey/SurveyFooter';
@@ -10,12 +11,14 @@ import { SurveyProgress } from '@/components/survey/SurveyProgress';
 import { MIN_PICKS } from '@/constants/survey-palette';
 import { useMeasuredHeight } from '@/hooks/useMeasuredHeight';
 import { useSurveyData, useSurveyTree } from '@/hooks/useSurvey';
+import { useTranslation } from '@/hooks/useTranslation';
 import { useAuthStore } from '@/stores/auth.store';
 import { useSurveyStore } from '@/stores/survey.store';
 import { toErrorMessage } from '@/utils/errors';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 
 export function SurveyScreen() {
+  const { t } = useTranslation();
   const { data, isLoading, error } = useSurveyData();
   const save = useSurveyStore((s) => s.save);
   const saving = useSurveyStore((s) => s.saving);
@@ -100,6 +103,12 @@ export function SurveyScreen() {
             <Text fontSize={14} color="$muted">
               Pick at least {MIN_PICKS} interests across categories to find your tribe.
             </Text>
+            <DuncitButton
+              testID="survey-skip"
+              variant="ghost"
+              label={t('mweb.interests.skip')}
+              onPress={completeSurvey}
+            />
           </YStack>
 
           {isLoading && !data ? (

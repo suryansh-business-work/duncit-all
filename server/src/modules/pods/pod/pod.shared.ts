@@ -5,6 +5,7 @@
  */
 import { GraphQLError } from 'graphql';
 import { podSeatsAvailable, podSeatsTaken } from './pod.seats';
+import { placeChargeRows } from './pod.placeCharges';
 import { UserModel } from '@modules/access/user/user.model';
 import { ClubModel } from '@modules/clubs/club/club.model';
 import { appDate, appDateTime, appTime } from '@utils/app-time';
@@ -81,11 +82,7 @@ export const toPub = (d: any, clubSlugById?: Map<string, string>) => {
     what_this_pod_offers: d.what_this_pod_offers ?? [],
     available_perks: d.available_perks ?? [],
     payment_terms: d.payment_terms ?? null,
-    place_charges: (d.place_charges ?? []).map((c: any) => ({
-      label: c.label,
-      amount: c.amount ?? 0,
-      note: c.note ?? null,
-    })),
+    place_charges: placeChargeRows(d.place_charges),
     products_enabled: !!d.products_enabled,
     product_requests: (d.product_requests ?? []).map((item: any) => ({
       product_id: String(item.product_id),

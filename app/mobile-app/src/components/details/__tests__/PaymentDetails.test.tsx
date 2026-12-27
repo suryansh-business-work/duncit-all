@@ -24,4 +24,14 @@ describe('PaymentDetails (pod page)', () => {
     expect(screen.getByText('This pod is free to join. No payment required.')).toBeOnTheScreen();
     expect(screen.queryByText(/GST/)).toBeNull();
   });
+
+  it('says what every guest still pays at the venue, on a free and a paid pod', () => {
+    const { rerender } = renderWithProviders(
+      <PaymentDetails amount={0} isFree gstPct={0} currency="₹" venueDue={200} />,
+    );
+    expect(screen.queryByText('This pod is free to join. No payment required.')).toBeNull();
+    expect(screen.getByText(/₹200/)).toBeOnTheScreen();
+    rerender(<PaymentDetails amount={500} isFree={false} gstPct={0} currency="₹" venueDue={200} />);
+    expect(screen.getByTestId('pod-payment-venue-due')).toHaveTextContent(/₹200/);
+  });
 });

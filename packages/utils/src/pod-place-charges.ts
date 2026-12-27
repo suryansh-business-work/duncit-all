@@ -9,6 +9,39 @@ export interface PodPlaceCharge {
   label: string;
   amount: number;
   note?: string | null;
+  /** True: every guest pays it. False: paid only if used. Null or missing: the
+   * host has not said, so the apps claim neither. */
+  is_mandatory?: boolean | null;
+}
+
+/** The copy key behind a charge's tag; null when the host has not said. */
+export function placeChargeTagKey(charge: Pick<PodPlaceCharge, 'is_mandatory'>): string | null {
+  if (charge.is_mandatory == null) return null;
+  return charge.is_mandatory ? 'mweb.podDetails.chargeMandatory' : 'mweb.podDetails.chargeOptional';
+}
+
+export interface PodPriceText {
+  /** The ticket as the surface already writes it: "Free" or "₹299". */
+  price: string;
+  isFree: boolean;
+  /** `Pod.mandatory_charges_total`: what every guest pays at the venue. */
+  mandatoryCharges?: number | null;
+  money: (amount: number) => string;
+  t: (key: string, options: { vars: Record<string, string> }) => string;
+}
+
+/**
+ * The price a guest reads on a card, the pod page and the booking bar. A charge
+ * every guest must pay at the venue is part of what the pod costs, so it is said
+ * beside the ticket, and a pod that has one never reads plain "Free".
+ */
+export function podPriceText({ price, isFree, mandatoryCharges, money, t }: PodPriceText): string {
+  const due = Number(mandatoryCharges) || 0;
+  if (due <= 0) return price;
+  const amount = money(due);
+  return isFree
+    ? t('mweb.podDetails.payAtVenue', { vars: { amount } })
+    : t('mweb.podDetails.pricePlusAtVenue', { vars: { price, amount } });
 }
 
 /** What the listed charges add up to; a missing or non-numeric amount counts as 0. */

@@ -13,6 +13,7 @@ export const SAVED_ITEMS = gql`
       zone_name
       pod_type
       pod_amount
+      mandatory_charges_total
       pod_images_and_videos {
         url
         type
@@ -54,5 +55,6 @@ export interface SavedPod {
   zone_name?: string | null;
   pod_type?: string | null;
   pod_amount?: number | null;
+  mandatory_charges_total?: number | null;
   pod_images_and_videos?: Array<{ url: string; type: string }> | null;
 }

@@ -1,14 +1,10 @@
 import { Box, Stack, Typography } from '@mui/material';
+import type { PodPlaceCharge } from '@duncit/utils';
+import PlaceChargeTag from './PlaceChargeTag';
 import { useTranslation } from '../../i18n/useTranslation';
 
-interface Charge {
-  label: string;
-  amount: number;
-  note?: string | null;
-}
-
 interface Props {
-  charges: Charge[];
+  charges: PodPlaceCharge[];
   currency?: string;
 }
 
@@ -43,6 +39,7 @@ export default function PodPlaceChargesSection({ charges, currency = '\u20b9' }:
               }}>
                 {c.label}
               </Typography>
+              <PlaceChargeTag charge={c} />
               {c.note && (
                 <Typography variant="caption" sx={{
                   color: "text.secondary"

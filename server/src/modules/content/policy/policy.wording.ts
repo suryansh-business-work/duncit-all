@@ -61,6 +61,7 @@ export const REFUND_POLICY_HTML =
     'you were charged but your booking was not confirmed, or you were charged twice.'
   ) +
   '<p>You do not have to ask for this refund when a pod is cancelled. We start it ourselves.</p>' +
+  '<p>If the date, the time or the venue changed and you choose to cancel, products from the same payment that have already reached you, or that the courier can no longer stop, stay with you and are not part of this refund. Section 4 still applies to them. The amount you will get back is shown before you confirm.</p>' +
   '<h3>2. When you back out yourself</h3>' +
   '<p>If you give up your seat and the pod still goes ahead, you get a refund only if another person books and pays for your seat. We then keep a percentage of what you paid and refund the rest. If nobody takes your seat, there is no refund.</p>' +
   `<p>The percentage and the amount you would get back are shown before you pay and again before you confirm. The full rules are in our ${BACKOUT_TERMS}.</p>` +

@@ -26,9 +26,10 @@ import { podCancellationService, type PodCancelKind } from './podCancellation.se
 import { isRazorpayConfigured } from '@modules/finance/payment/razorpay.gateway';
 import { PodModel } from '@modules/pods/pod/pod.model';
 import { UserModel } from '@modules/access/user/user.model';
+import { VenueModel } from '@modules/venues/venue/venue.model';
 import { userAuditService } from '@modules/access/userAudit/userAudit.service';
-import type { GraphQLContext } from '@context';
-import { FINANCE_READER, requireRole, requireAuth } from '@middleware/rbac';
+import type { AuthUser, GraphQLContext } from '@context';
+import { FINANCE_READER, hasRole, requireRole, requireAuth } from '@middleware/rbac';
 import type { TableQueryInput } from '@utils/table-query';
 import {
   assertPlatformFinanceWrite,
@@ -51,6 +52,22 @@ const COMMISSION_DEFAULT_READ = [...ADMIN_RW, 'ZONAL_ADMIN', 'ONBOARDING_MANAGER
 // (setHostDeductions), and the host themself for their own.
 const HOST_PRICING_STAFF = [...ADMIN_RW, 'ONBOARDING_MANAGER'];
 const HOST_SELF = ['HOST'];
+// Consoles that price a venue before it is live.
+const PREVIEW_STAFF = [...ADMIN_POD, 'ONBOARDING_MANAGER'];
+
+/**
+ * A preview shows the venue's own commission, so it is answered only for a venue
+ * the caller may price: their own, one they already host at, or any live venue
+ * hosts can book. Staff preview any.
+ */
+async function assertPreviewVenue(user: AuthUser, venueId?: string | null): Promise<void> {
+  if (!venueId || !Types.ObjectId.isValid(venueId) || hasRole(user, PREVIEW_STAFF)) return;
+  const venue = await VenueModel.findById(venueId).select('owner_user_id status is_active').lean();
+  const bookable = venue?.status === 'APPROVED' && venue.is_active !== false;
+  if (bookable || String(venue?.owner_user_id) === user.id) return;
+  const hostsThere = await PodModel.exists({ venue_id: venueId, pod_hosts_id: user.id });
+  if (!hostsThere) throw new GraphQLError('Venue not found', { extensions: { code: 'NOT_FOUND' } });
+}
 
 async function assertPodActor(ctx: GraphQLContext, podId: string) {
   const user = requireAuth(ctx);
@@ -167,6 +184,17 @@ function validatePayoutInputs(input: any) {
   }
 }
 
+/**
+ * A GST rate sent through the general settings form, saved through the
+ * registration's own checked and logged path. Registration stays as it is, and
+ * an unchanged rate (a form sending every field back) writes nothing.
+ */
+async function changeGstPct(gstPct: number, gstin: string | undefined, actorId: string): Promise<void> {
+  const current = await getGstRegistration();
+  if (gstPct === current.gst_pct) return;
+  await updateGstRegistration({ registered: current.registered, gstin, gst_pct: gstPct }, actorId);
+}
+
 export const financeResolvers = {
   // The multi-ticket discount was removed; app and portal versions still in use
   // select this non-null field, so it always answers 0.
@@ -227,6 +255,7 @@ export const financeResolvers = {
         gst_pct: effectiveGstPct(doc),
         gst_registered: isGstRegistered(doc),
         default_backout_deduction_pct: doc.default_backout_deduction_pct ?? 0,
+        refund_processing_days: refundProcessingDaysOf(doc),
         currency_symbol: doc.currency_symbol,
         dummy_mode: doc.dummy_mode,
         razorpay_enabled: await isRazorpayConfigured(),
@@ -313,6 +342,7 @@ export const financeResolvers = {
       if (args.venue_hours != null && (!Number.isFinite(args.venue_hours) || args.venue_hours < 0 || args.venue_hours > 720)) {
         throw new GraphQLError('venue_hours must be from 0 to 720', { extensions: { code: 'BAD_USER_INPUT' } });
       }
+      await assertPreviewVenue(user, args.venue_id);
       return breakdownService.potentialPodEarnings(
         user.id,
         args.pod_amount,
@@ -370,6 +400,7 @@ export const financeResolvers = {
       ctx: GraphQLContext
     ) => {
       const user = requireAuth(ctx);
+      await assertPreviewVenue(user, args.venue_id);
       return breakdownService.suggestedTicketPrices(
         user.id,
         args.no_of_spots,
@@ -408,7 +439,7 @@ export const financeResolvers = {
   },
   Mutation: {
     updateFinanceSettings: async (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
-      requireRole(ctx, ADMIN_RW);
+      const actor = requireRole(ctx, ADMIN_RW);
       // Fees, shares and payout rules apply to every city at once.
       assertPlatformFinanceWrite(ctx, ADMIN_RW);
       const input = withoutNulls(args.input);
@@ -423,6 +454,10 @@ export const financeResolvers = {
       // silently wiped the other three; the next read then died on the
       // non-nullable `label` and took the Finance invoice pages with it.
       const set: Record<string, any> = { ...input };
+      // The GST rate has one write path, the registration switch: written here it
+      // could turn GST on by itself on a document saved before the switch.
+      delete set.gst_pct;
+      if (input.gst_pct !== undefined) await changeGstPct(input.gst_pct, input.business_gstin, actor.id);
       if (input.invoice_templates) {
         delete set.invoice_templates;
         for (const kind of INVOICE_TEMPLATE_KINDS) {

@@ -1,5 +1,6 @@
 import { useQuery } from '@apollo/client/react';
 import { Alert, CircularProgress, Stack } from '@mui/material';
+import CoinTerms from '../../components/CoinTerms';
 import PageHeader from '../../components/PageHeader';
 import CoinBalanceCard from './CoinBalanceCard';
 import CoinHistoryList from './CoinHistoryList';
@@ -27,6 +28,7 @@ export default function DuncitCoinPage() {
       {error && <Alert data-testid="coin-error" severity="error">{t('mweb.coin.loadError')}</Alert>}
 
       <CoinBalanceCard balance={balance} currencySymbol={currencySymbol} />
+      <CoinTerms place="coinPage" />
 
       {loading && !data ? (
         <Stack

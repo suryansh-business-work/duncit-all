@@ -155,6 +155,7 @@ const placeChargesOf = (values: PodFormValues) =>
     label: c.label.trim(),
     amount: Number(c.amount) || 0,
     note: c.note?.trim() || null,
+    is_mandatory: c.is_mandatory ?? null,
   }));
 
 /**
@@ -207,7 +208,7 @@ export interface AutoPodTemplateRow {
   what_this_pod_offers?: string[] | null;
   available_perks?: string[] | null;
   payment_terms?: string | null;
-  place_charges?: { label: string; amount: number; note?: string | null }[] | null;
+  place_charges?: { label: string; amount: number; note?: string | null; is_mandatory?: boolean | null }[] | null;
   product_requests?: { product_id: string; quantity: number }[] | null;
 }
 
@@ -241,6 +242,7 @@ export function autoPodToFormValues(row: AutoPodTemplateRow): PodFormValues {
       label: c.label ?? '',
       amount: c.amount ?? 0,
       note: c.note ?? '',
+      is_mandatory: c.is_mandatory ?? null,
     })),
     products_enabled: (row.product_requests ?? []).length > 0,
     product_requests: (row.product_requests ?? []).map((item) => ({
@@ -303,6 +305,7 @@ export function podToFormValues(pod: any): PodFormValues {
       label: c.label ?? '',
       amount: c.amount ?? 0,
       note: c.note ?? '',
+      is_mandatory: c.is_mandatory ?? null,
     })),
     products_enabled: isVirtual ? false : !!pod.products_enabled,
     product_requests: isVirtual

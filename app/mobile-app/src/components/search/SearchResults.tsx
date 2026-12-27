@@ -3,6 +3,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 
 import { SearchResultsSection } from './SearchResultsSection';
+import { PodOrderingLink } from '@/components/pod-ordering/PodOrderingLink';
 import { SearchEmptyState } from './SearchEmptyState';
 import { SearchSortSheet } from './SearchSortSheet';
 import { SearchFilterSheet } from './SearchFilterSheet';
@@ -104,6 +105,8 @@ export function SearchResults({
           </Text>
         </XStack>
       </XStack>
+
+      <PodOrderingLink />
 
       {loading && isEmpty ? (
         <YStack alignItems="center" paddingVertical={24}>

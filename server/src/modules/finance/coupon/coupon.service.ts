@@ -1,5 +1,6 @@
 import { GraphQLError } from 'graphql';
-import { Types, type ClientSession } from 'mongoose';
+import { Types } from 'mongoose';
+import { CONSUMED_REDEMPTION, redeemerFilter, releaseCoupon, reserveCoupon, spendCoupon } from './coupon.holds';
 import { CouponModel, type CouponScope, type ICoupon } from './coupon.model';
 import { PaymentModel, type IPayment } from '@modules/finance/payment/payment.model';
 import { RAZORPAY_ID_SEARCH_FIELDS } from '@modules/finance/payment/payment.gatewayIds';
@@ -155,22 +156,6 @@ export interface CouponEvaluation {
 export interface CouponRedeemContext {
   channel?: 'STORE';
   email?: string | null;
-}
-
-/** Payments that consumed a coupon: the captured ones, plus pet-store COD
- * orders that are booked but whose cash is only collected on delivery. */
-const CONSUMED_REDEMPTION = {
-  $or: [
-    { status: 'SUCCESS' },
-    { gateway: 'COD', finalize_state: { $in: ['CORE_DONE', 'COMPLETE'] } },
-  ],
-};
-
-/** Who the per-person limit is counted against: the account, else a guest's email. */
-function redeemerFilter(userId: string | null | undefined, email: string | null | undefined) {
-  if (userId) return { user_id: new Types.ObjectId(userId) };
-  const address = String(email ?? '').trim().toLowerCase();
-  return address ? { user_email: address } : null;
 }
 
 /** Why an active coupon's own terms (scope, window, minimum, usage cap) rule
@@ -431,18 +416,16 @@ export const couponService = {
     };
   },
 
+  /** Hold one use for a checkout about to be paid, and give it back when it is not. */
+  reserve: reserveCoupon,
+  release: releaseCoupon,
+
   /**
-   * Increment the redemption counter after a successful paid checkout.
+   * Count the redemption of a paid checkout, never past the coupon's limits.
    *
    * Runs inside the finalizer's transaction, so `used_count` and the payment
    * that consumed the coupon can never disagree: it used to be a separate call
    * at each checkout call site, skipped entirely whenever finalization threw.
    */
-  async recordRedemption(code: string, session?: ClientSession) {
-    await CouponModel.updateOne(
-      { code: String(code).toUpperCase().trim() },
-      { $inc: { used_count: 1 } },
-      { session }
-    );
-  },
+  recordRedemption: spendCoupon,
 };

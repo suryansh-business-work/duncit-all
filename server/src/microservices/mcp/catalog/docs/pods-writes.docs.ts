@@ -82,6 +82,8 @@ const POD_FIELDS: Record<string, string | ArgDoc> = {
   'place_charges[].label': 'What the charge is for.',
   'place_charges[].amount': 'Amount in rupees.',
   'place_charges[].note': 'Optional note.',
+  'place_charges[].is_mandatory':
+    'True when every guest must pay it at the venue, false when it is paid only if used. Ask the host; leave it out when they have not said.',
   products_enabled: 'Attach store products to the pod. Without it product_requests is ignored.',
   product_requests: "Products reserved for the pod: each must be active and of the club's category. Stock is held until the pod is cancelled.",
   'product_requests[].product_id': "An active inventory product id that matches the club's category.",
@@ -206,7 +208,7 @@ export const POD_WRITE_DOCS: FieldDocs = {
   },
   'MUTATION:hostDeletePod': {
     summary:
-      "A pod's own host cancels it. Refunds every successful payment (held until the pod's start when Hold cancellation refunds is on in Pod Settings), emails and messages the attendees, frees the venue slot, product stock and commission offers, and soft-deletes the pod. Read pods_host_pod_delete_impact first and tell the user who is refunded. Only staff can undo it (pods_revoke_pod_cancellation, before the start), and refunds already paid stay paid.",
+      "A pod's own host cancels it. Refunds every successful payment (held until the pod's start, or the end of the Finance refund window if sooner, when Hold cancellation refunds is on in Pod Settings), emails and messages the attendees, frees the venue slot, product stock and commission offers, and soft-deletes the pod. Read pods_host_pod_delete_impact first and tell the user who is refunded. Only staff can undo it (pods_revoke_pod_cancellation, before the start), and refunds already paid stay paid.",
     args: {
       pod_doc_id: 'One of your own pods: an id from pods_my_host_pods_table.',
       reason_subject: 'Exactly one of: Event cancelled, Venue unavailable, Low attendance, Rescheduling, Other.',
@@ -415,6 +417,20 @@ export const POD_WRITE_DOCS: FieldDocs = {
       'input.token': 'The text inside the ticket QR code.',
       'input.ticket_doc_id': 'The ticket: an id from pods_event_tickets_table.',
       ...COMPANIONS,
+    },
+  },
+  'QUERY:myPodScheduleChange': {
+    summary:
+      "The signed-in person's own open choice on a pod whose time or venue changed after they paid: the plan before and now, and refund_amount, what giving up the spot pays back. Null when there is nothing to choose.",
+    args: { pod_doc_id: 'The pod they booked: the pod id of one of their own bookings.' },
+  },
+  'MUTATION:answerPodScheduleChange': {
+    summary:
+      "Answer pods_my_pod_schedule_change for the signed-in person's own booking. accept true keeps the spot. accept false gives it up for a full refund with no back-out deduction, voids the ticket and cancels products not yet sent; it cannot be undone. Show both plans and refund_amount first. Refused once the pod has started, after check-in, or when the pod moved again.",
+    args: {
+      pod_doc_id: 'The pod they booked: the same id pods_my_pod_schedule_change was read with.',
+      change_id: 'The id pods_my_pod_schedule_change returned, so the answer fits what the person was shown.',
+      accept: 'true keeps the spot, false gives it up for the refund.',
     },
   },
   'MUTATION:redeemPodReferral': {

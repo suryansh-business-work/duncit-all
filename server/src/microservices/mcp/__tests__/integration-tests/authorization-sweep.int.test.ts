@@ -123,6 +123,7 @@ const OWN_ACCOUNT = [
   'setAllMyMailPreferences',
   'setAllMyWhatsappPreferences',
   'setMyMailPreference',
+  'setMyMarketingConsent',
   'noteMyMailOptOutReason',
   'noteMyWhatsappOptOutReason',
   'setMyWhatsappPreference',

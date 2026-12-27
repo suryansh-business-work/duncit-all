@@ -6,6 +6,7 @@ import {
   PAYMENT_TOTALS,
   PAYMENTS_TABLE,
   REFUND_PAYMENT,
+  RELEASED_PAYOUTS,
   SHOP_PAYMENTS_TABLE,
 } from '../../src/pages/finance/payment-logs-page/queries';
 
@@ -155,6 +156,23 @@ export const invoicePdfMock = (
     ? { error: new Error('pdf failed') }
     : { result: { data: { paymentInvoicePdfBase64: base64 } } }),
   maxUsageCount: 20,
+});
+
+/** What the refund dialog asks before the refund: the payouts the pod has already made. */
+export const releasedPayoutsMock = (amounts: number[] | 'fail'): MockedResponse => ({
+  request: { query: RELEASED_PAYOUTS, variables: () => true },
+  ...(amounts === 'fail'
+    ? { error: new Error('payout check failed') }
+    : {
+        result: {
+          data: {
+            paymentDetail: {
+              __typename: 'PaymentDetail',
+              released_payouts: amounts.map((amount, index) => ({ __typename: 'PaymentReleasedPayout', release_id: `rel${index}`, amount })),
+            },
+          },
+        },
+      }),
 });
 
 export const refundPaymentMock = (over: { fail?: boolean; delay?: number } = {}): MockedResponse => ({

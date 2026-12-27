@@ -148,6 +148,7 @@ export function buildPodSections({
           isFree={isFree}
           gstPct={gstPct}
           currency={currency}
+          venueDue={pod.mandatory_charges_total ?? 0}
         />
       ),
     },

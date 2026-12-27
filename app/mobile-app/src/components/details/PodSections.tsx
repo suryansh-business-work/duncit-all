@@ -1,11 +1,13 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import type { PodPlaceCharge } from '@duncit/utils';
 
 import { AppImage } from '@/components/AppImage';
 import type { PodDetail } from '@/hooks/useDetails';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { type HostPerson } from './AttendeesSection';
+import { PlaceChargeTag } from './PlaceChargeTag';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 export { AttendeesSection, buildAttendeePeople, buildHostPeople } from './AttendeesSection';
@@ -134,7 +136,7 @@ export function HostsSection({
 export function ChargesSection({
   charges,
 }: Readonly<{
-  charges: { label: string; amount: number; note?: string | null }[];
+  charges: PodPlaceCharge[];
 }>) {
   return (
     <YStack gap={8}>
@@ -144,6 +146,7 @@ export function ChargesSection({
             <Text fontSize={13.5} fontWeight="700" color="$color">
               {c.label}
             </Text>
+            <PlaceChargeTag charge={c} />
             {c.note ? (
               <Text fontSize={11.5} color="$muted">
                 {c.note}

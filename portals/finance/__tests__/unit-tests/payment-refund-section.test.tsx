@@ -165,7 +165,7 @@ describe('RefundSection — the state of a refund', () => {
       }),
     ]);
 
-    expect(screen.getByText('Held until the pod starts')).toBeInTheDocument();
+    expect(screen.getByText('Held for now')).toBeInTheDocument();
     expect(screen.getByText('Held cancellation refund')).toBeInTheDocument();
     expect(screen.getByText('on 2026-09-20T06:30:00.000Z')).toBeInTheDocument();
     expect(screen.queryByText('Requested')).not.toBeInTheDocument();

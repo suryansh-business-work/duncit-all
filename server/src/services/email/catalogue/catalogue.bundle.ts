@@ -59,6 +59,8 @@ export const CATALOGUE_FALLBACK: Record<string, string> = {
   'email.field.returnNo': 'Return',
   'email.field.autoshipEvery': 'Every (weeks)',
   'email.field.eachDelivery': 'Each delivery',
+  'email.field.nextOrderOn': 'Order goes out on',
+  'email.field.totalToday': 'Total at today’s price',
 
   // --- Shared callout captions --------------------------------------------
   'email.label.pod': 'Pod',
@@ -93,6 +95,7 @@ export const CATALOGUE_FALLBACK: Record<string, string> = {
   'email.cta.joinMeeting': 'Join the meeting',
   'email.cta.viewPayout': 'View your payouts',
   'email.cta.manageStock': 'Manage your stock',
+  'email.cta.manageAutoship': 'Skip or cancel',
   'email.cta.viewOrder': 'View your order',
   'email.cta.viewGiftCard': 'View your gift cards',
   'email.cta.retryPayment': 'Try booking again',
@@ -133,7 +136,7 @@ export const CATALOGUE_FALLBACK: Record<string, string> = {
     'Refunds go back to the method you paid with. Your bank decides exactly when it appears — if it has not by then, reply to this email and we will trace it.',
   'email.help.noAction': 'Nothing is needed from you — this is just so you know.',
   'email.help.invoiceAttached':
-    'Your tax invoice is attached to this email as a PDF. Keep it — it is the document you claim against, and we cannot re-issue it with different details later.',
+    'Your invoice is attached to this email as a PDF. Keep it — it is the document you claim against, and we cannot re-issue it with different details later.',
   'email.help.onboardingNext':
     'We will confirm the call and send you the link. If the time no longer works, reply to this email and we will move it.',
   'email.help.meetingMoved':
@@ -531,6 +534,9 @@ export const CATALOGUE_FALLBACK: Record<string, string> = {
   'email.storeAutoshipDue.title': 'Your next delivery is due',
   'email.storeAutoshipDue.body':
     'Your Autoship subscription says it is time for the next one. Order it in one tap — your autoship discount is applied at checkout.',
+  'email.storeAutoshipUpcoming.title': 'Your next order is coming up',
+  'email.storeAutoshipUpcoming.body':
+    'Your Autoship places the next order by itself on the date below, and you pay when it arrives. The total includes delivery and fees. If you do not want it, skip or cancel it before that date. It takes one tap.',
   'email.storeCartReminder.title': 'You left something in your cart',
   'email.storeCartReminder.body':
     'Your pet store cart is saved and waiting. Pick up where you left off whenever you are ready.',

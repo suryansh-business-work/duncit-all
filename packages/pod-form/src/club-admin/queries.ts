@@ -60,7 +60,7 @@ export const CLUB_ADMIN_POD_ROW_FIELDS = gql`
     what_this_pod_offers
     available_perks
     payment_terms
-    place_charges { label amount note }
+    place_charges { label amount note is_mandatory }
     products_enabled
     product_requests { product_id quantity }
     pod_attendees

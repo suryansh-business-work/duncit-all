@@ -109,6 +109,8 @@ export default function CheckoutFlow({ ctx, bill }: Readonly<Props>) {
       coupon_code: session.coupon?.ok ? session.coupon.code : null,
       redeem_coins: coins.applied,
       selected_rentals: rentals.selections,
+      // The amount on the Pay button: the server refuses to charge anything else.
+      expected_total: coins.effectiveTotal + rentals.totals.total,
     };
     await session.persistMainAddress(values);
     try {

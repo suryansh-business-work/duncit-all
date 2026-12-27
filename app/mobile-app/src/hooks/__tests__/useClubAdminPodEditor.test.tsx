@@ -144,6 +144,16 @@ describe('useClubAdminPodEditor — loading', () => {
     ]);
   });
 
+  it('keeps whether each venue charge is compulsory, and leaves an old one unanswered', async () => {
+    const charge = { label: 'Entry', amount: 50, note: null };
+    serve({ pod: { ...pod, place_charges: [{ ...charge, is_mandatory: true }, charge] } });
+    const { result } = await mount('p1');
+    expect(result.current.initialValues?.place_charges).toEqual([
+      { label: 'Entry', amount: 50, note: '', is_mandatory: true },
+      { label: 'Entry', amount: 50, note: '', is_mandatory: null },
+    ]);
+  });
+
   it('is not found when the club is missing', async () => {
     serve({ club: null });
     const { result } = await mount();

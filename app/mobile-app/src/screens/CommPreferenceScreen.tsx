@@ -80,6 +80,15 @@ export function CommPreferenceScreen() {
           );
         })}
       </SurfaceCard>
+      <SurfaceCard padding={0} overflow="hidden">
+        <ChannelLinkCard
+          channel="MARKETING"
+          icon="campaign"
+          name={t('privacy.marketing.title')}
+          summary={t('privacy.marketing.summary')}
+          onPress={() => navigation.navigate('MarketingPreference')}
+        />
+      </SurfaceCard>
     </RefreshScrollView>
   );
 

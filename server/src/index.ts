@@ -18,6 +18,7 @@ import { startPodAutoCancelScheduler } from '@modules/pods/pod/pod.autoCancel';
 import { startMinPaidGuestsScheduler } from '@modules/pods/pod/pod.minPaidGuests';
 import { startHostPerformanceScheduler } from '@modules/clubs/clubAdmin/hosts/hostPerformance.job';
 import { startRefundHoldReleaseScheduler } from '@modules/pods/pod/pod.refundHold';
+import { startBackoutRefundReminders } from '@modules/pods/podMember/backoutRefundDue';
 import { startSlotRequestExpiryScheduler } from '@modules/venues/venueSlot/venueSlot.expiry';
 import { startCoinExpiryScheduler } from '@modules/finance/coin/coin.expiry';
 import { startTelemetryCleanupScheduler } from './observability/telemetryScheduler';
@@ -822,6 +823,10 @@ async function bootstrap() {
   // is also the moment its cancellation stopped being revocable. Nothing to do
   // unless an admin turned the hold on.
   startRefundHoldReleaseScheduler();
+
+  // Back-out refunds: remind Finance once about each one still unpaid as its
+  // due date comes up. Pays nothing itself.
+  startBackoutRefundReminders();
 
   // Venue slot requests: once a slot has started, an unanswered request can no
   // longer be answered — decline it so the host is told and the slot frees up.

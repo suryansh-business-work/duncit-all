@@ -2,6 +2,7 @@ import {
   buildPodShareMessage,
   meetingPlatformName,
   podPhase,
+  podPriceText,
   type PodPhase,
   type PodShareLinks,
 } from '@duncit/utils';
@@ -32,14 +33,22 @@ export function podDateLabel(pod: FormatPod<'pod_date_time'>): string {
   return formatDateTime(pod.pod_date_time) || 'Date pending';
 }
 
-/** "Free" for a free pod, else the rupee amount. `t` comes from the rendering
- * screen so the word follows the reader's language; the bundled English is the
- * default for call sites that have none. */
+/** "Free" for a free pod, else the rupee amount — plus what every guest also
+ * pays at the venue. `t` comes from the rendering screen so the words follow the
+ * reader's language; the bundled English is the default for call sites that have
+ * none. mWeb twin: utils/podPrice. */
 export function podPriceLabel(
-  pod: FormatPod<'pod_type' | 'pod_amount'>,
+  pod: FormatPod<'pod_type' | 'pod_amount'> & { mandatory_charges_total?: number | null },
   t: Translate = fallbackT,
 ): string {
-  return pod.pod_type === 'FREE' ? t('mweb.podDetails.free') : `₹${pod.pod_amount}`;
+  const isFree = pod.pod_type === 'FREE';
+  return podPriceText({
+    price: isFree ? t('mweb.podDetails.free') : `₹${pod.pod_amount}`,
+    isFree,
+    mandatoryCharges: pod.mandatory_charges_total,
+    money: (amount) => `₹${amount}`,
+    t,
+  });
 }
 
 /** "Free" / "Paid" from the pod type. `t` comes from the rendering screen so

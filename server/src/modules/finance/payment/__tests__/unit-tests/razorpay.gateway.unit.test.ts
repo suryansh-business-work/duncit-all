@@ -1,6 +1,7 @@
 import crypto from 'crypto';
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import {
+  fetchRazorpayPayment,
   createRazorpayOrder,
   getRazorpayKeys,
   isRazorpayConfigured,
@@ -45,6 +46,20 @@ describe('razorpay.gateway', () => {
     expect(await verifyRazorpaySignature({ orderId: 'order_1', paymentId: 'pay_1', signature: wrong })).toBe(false);
     // different length
     expect(await verifyRazorpaySignature({ orderId: 'order_1', paymentId: 'pay_1', signature: 'short' })).toBe(false);
+  });
+
+  it('fetchRazorpayPayment gives up after the time limit it is given, and has none otherwise', async () => {
+    keysSet();
+    const fetchMock = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ id: 'pay_1', status: 'captured', order_id: 'order_1' }) });
+    (global as any).fetch = fetchMock;
+    expect(await fetchRazorpayPayment('pay_1')).toMatchObject({ id: 'pay_1', status: 'captured' });
+    expect(fetchMock.mock.calls[0][1].signal).toBeUndefined();
+
+    // A gateway that never answers: only the limit ends the wait.
+    fetchMock.mockImplementation((_url: string, init: { signal: AbortSignal }) =>
+      new Promise((_resolve, reject) => init.signal.addEventListener('abort', () => reject(init.signal.reason)))
+    );
+    await expect(fetchRazorpayPayment('pay_1', undefined, 20)).rejects.toThrow(/TimeoutError/);
   });
 
   it('createRazorpayOrder posts and returns the order id', async () => {

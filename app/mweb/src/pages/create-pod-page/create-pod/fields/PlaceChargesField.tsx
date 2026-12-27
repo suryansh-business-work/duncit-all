@@ -1,5 +1,15 @@
 import { useRef } from 'react';
-import { Box, Stack, TextField, Typography } from '@mui/material';
+import {
+  Box,
+  FormControl,
+  FormControlLabel,
+  FormLabel,
+  Radio,
+  RadioGroup,
+  Stack,
+  TextField,
+  Typography,
+} from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
 import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
@@ -13,9 +23,18 @@ interface Props {
   helperText?: string;
 }
 
-const blank: PodPlaceCharge = { label: '', amount: 0, note: '' };
+// A new charge starts as one every guest pays: the cautious reading, so a guest
+// is never told less than they may have to pay.
+const blank: PodPlaceCharge = { label: '', amount: 0, note: '', is_mandatory: true };
 
-/** Optional venue-side charges (entry, table, etc.) shown separately to users. */
+/** Which choice is picked; '' while an older charge has not been asked yet. */
+const payerOf = (row: PodPlaceCharge) => {
+  if (row.is_mandatory == null) return '';
+  return row.is_mandatory ? 'everyone' : 'ifUsed';
+};
+
+/** Venue-side charges (entry, table, etc.), each said to be for every guest or
+ * only for those who use it. Native twin: components/create-pod/PlaceChargesField. */
 export default function PlaceChargesField({ value, onChange, helperText }: Readonly<Props>) {
   const { t } = useTranslation();
   // Stable per-row keys (the rows have no id) so edits don't remount inputs and
@@ -52,53 +71,62 @@ export default function PlaceChargesField({ value, onChange, helperText }: Reado
         {value.map((row, idx) => (
           <Stack
             key={keys.current[idx]}
-            direction={{ xs: 'column', sm: 'row' }}
-            spacing={1}
-            sx={{
-              alignItems: { xs: 'stretch', sm: 'center' },
-              p: 1.5,
-              border: 1,
-              borderColor: 'divider',
-              borderRadius: '16px'
-            }}
+            spacing={0.5}
+            sx={{ p: 1.5, border: 1, borderColor: 'divider', borderRadius: '16px' }}
           >
-            <TextField
-              data-testid={`charge-label-${idx}`}
-              label={t('mweb.createPod.chargeLabel')}
-              size="small"
-              value={row.label}
-              onChange={(e) => update(idx, { label: e.target.value })}
-              sx={{ flex: 2 }}
-              slotProps={{
-                htmlInput: { 'data-testid': `charge-label-${idx}-input` }
-              }}
-            />
-            <TextField
-              data-testid={`charge-amount-${idx}`}
-              label={t('mweb.createPod.chargeAmount')}
-              type="number"
-              size="small"
-              value={row.amount}
-              onChange={(e) => update(idx, { amount: Number(e.target.value) || 0 })}
-              sx={{ flex: 1 }}
-              slotProps={{
-                htmlInput: { min: 0, max: 100000, 'data-testid': `charge-amount-${idx}-input` }
-              }}
-            />
-            <TextField
-              data-testid={`charge-note-${idx}`}
-              label={t('mweb.createPod.chargeNote')}
-              size="small"
-              value={row.note}
-              onChange={(e) => update(idx, { note: e.target.value })}
-              sx={{ flex: 2 }}
-              slotProps={{
-                htmlInput: { 'data-testid': `charge-note-${idx}-input` }
-              }}
-            />
-            <DuncitIconButton data-testid={`charge-remove-${idx}`} aria-label={t('mweb.createPod.removeCharge')} onClick={() => remove(idx)} size="small">
-              <DeleteOutlineIcon fontSize="small" />
-            </DuncitIconButton>
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ alignItems: { xs: 'stretch', sm: 'center' } }}>
+              <TextField
+                data-testid={`charge-label-${idx}`}
+                label={t('mweb.createPod.chargeLabel')}
+                size="small"
+                value={row.label}
+                onChange={(e) => update(idx, { label: e.target.value })}
+                sx={{ flex: 2 }}
+                slotProps={{
+                  htmlInput: { 'data-testid': `charge-label-${idx}-input` }
+                }}
+              />
+              <TextField
+                data-testid={`charge-amount-${idx}`}
+                label={t('mweb.createPod.chargeAmount')}
+                type="number"
+                size="small"
+                value={row.amount}
+                onChange={(e) => update(idx, { amount: Number(e.target.value) || 0 })}
+                sx={{ flex: 1 }}
+                slotProps={{
+                  htmlInput: { min: 0, max: 100000, 'data-testid': `charge-amount-${idx}-input` }
+                }}
+              />
+              <TextField
+                data-testid={`charge-note-${idx}`}
+                label={t('mweb.createPod.chargeNote')}
+                size="small"
+                value={row.note}
+                onChange={(e) => update(idx, { note: e.target.value })}
+                sx={{ flex: 2 }}
+                slotProps={{
+                  htmlInput: { 'data-testid': `charge-note-${idx}-input` }
+                }}
+              />
+              <DuncitIconButton data-testid={`charge-remove-${idx}`} aria-label={t('mweb.createPod.removeCharge')} onClick={() => remove(idx)} size="small">
+                <DeleteOutlineIcon fontSize="small" />
+              </DuncitIconButton>
+            </Stack>
+            <FormControl>
+              <FormLabel id={`${keys.current[idx]}-payer`} sx={{ typography: 'caption' }}>
+                {t('mweb.createPod.chargeWhoPays')}
+              </FormLabel>
+              <RadioGroup
+                row
+                aria-labelledby={`${keys.current[idx]}-payer`}
+                value={payerOf(row)}
+                onChange={(_e, payer) => update(idx, { is_mandatory: payer === 'everyone' })}
+              >
+                <FormControlLabel value="everyone" control={<Radio size="small" />} label={t('mweb.createPod.chargeEveryone')} />
+                <FormControlLabel value="ifUsed" control={<Radio size="small" />} label={t('mweb.createPod.chargeOnlyIfUsed')} />
+              </RadioGroup>
+            </FormControl>
           </Stack>
         ))}
         <DuncitButton data-testid="charge-add" startIcon={<AddIcon />} onClick={add} size="small" sx={{ alignSelf: 'flex-start' }}>

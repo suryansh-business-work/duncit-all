@@ -164,8 +164,8 @@ export const STAFF_OPS_PORTAL_FLOWS: readonly CatalogueFlow[] = [
         name: 'Delete a policy',
         description: 'Deleting keeps acceptance records.',
         steps: [
-          ['Click Delete on a policy', 'Confirm "Delete policy?" — "This permanently deletes “<title>”, its wording history and nothing else. The acceptance records stay."'],
-          ['Confirm', 'Toast "Policy deleted" and the row disappears'],
+          ['Click Delete on a policy', 'Confirm "Remove policy?" — "“<title>” will no longer be shown or asked for at sign-up. Its wording history and the acceptance records are kept."'],
+          ['Confirm', 'Toast "Policy removed" and the row disappears'],
           ['Open /policy-acceptance-logs and open an acceptance of the deleted policy', 'The record still reads correctly with "This policy has since been deleted..."'],
         ],
       },

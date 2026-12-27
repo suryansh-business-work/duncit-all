@@ -104,6 +104,8 @@ export const GrievancePage = lazy(() =>
 export const CommPreferencePage = lazy(() => import('../../pages/comm-preference-page'));
 export const MailPreferencePage = lazy(() => import('../../pages/mail-preference-page'));
 export const WhatsAppPreferencePage = lazy(() => import('../../pages/whatsapp-preference-page'));
+export const PodOrderingPage = lazy(() => import('../../pages/pod-ordering-page'));
+export const MarketingPreferencePage = lazy(() => import('../../pages/marketing-preference-page'));
 export const SmsPreferencePage = lazy(() => import('../../pages/sms-preference-page'));
 export const PrivacyPage = lazy(() => import('../../pages/privacy-page'));
 export const AiUsagePage = lazy(() => import('../../pages/ai-usage-page'));

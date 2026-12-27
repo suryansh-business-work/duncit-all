@@ -10,6 +10,7 @@
  */
 import { POD_VISIBLE_FILTER } from '@utils/hidden';
 import { PodModel } from './pod.model';
+import { mandatoryChargesTotal, type StoredCharge } from './pod.placeCharges';
 import { loadClubSlugMap } from './pod.shared';
 
 /** How many pods a rail asks for by default, and the most it may ask for. */
@@ -31,6 +32,7 @@ interface RailPodDoc {
   zone_name?: string | null;
   pod_type: string;
   pod_amount?: number | null;
+  place_charges?: StoredCharge[] | null;
   club_id?: unknown;
 }
 
@@ -58,7 +60,7 @@ export async function websiteUpcomingPods(limit?: number | null) {
   const docs = await PodModel.find({ ...PUBLIC_POD_FILTER, pod_date_time: { $gt: new Date() } })
     .sort({ pod_date_time: 1 })
     .limit(size)
-    .select('pod_id pod_title pod_date_time pod_images_and_videos zone_name pod_type pod_amount club_id')
+    .select('pod_id pod_title pod_date_time pod_images_and_videos zone_name pod_type pod_amount place_charges club_id')
     .lean<RailPodDoc[]>();
   const clubSlugs = await loadClubSlugMap(docs);
   // A pod without a club has no mWeb address, so it cannot be offered here.
@@ -76,6 +78,7 @@ export async function websiteUpcomingPods(limit?: number | null) {
         zone_name: doc.zone_name ?? null,
         pod_type: doc.pod_type,
         pod_amount: doc.pod_amount ?? 0,
+        mandatory_charges_total: mandatoryChargesTotal(doc.place_charges),
       },
     ];
   });

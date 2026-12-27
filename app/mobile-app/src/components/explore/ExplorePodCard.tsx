@@ -80,8 +80,9 @@ export function ExplorePodCard({
   const expired = phase === 'PREVIOUS';
   const joinLabel = expired ? 'Expired' : `${attendees}${spotsSuffix}`;
   // Free pods need no payment, so the "Confirm with UPI" copy is hidden for them.
-  const paidSubtitle = `${podPriceLabel(pod)} · Confirm with UPI`;
-  const ctaSubtitle = pod.pod_type === 'FREE' ? 'Free spot' : paidSubtitle;
+  const price = podPriceLabel(pod, t);
+  const freeSubtitle = pod.mandatory_charges_total ? price : 'Free spot';
+  const ctaSubtitle = pod.pod_type === 'FREE' ? freeSubtitle : `${price} · Confirm with UPI`;
 
   const share = async () => {
     // The tracked pod link, so a reel passed on from Explore is measured — and

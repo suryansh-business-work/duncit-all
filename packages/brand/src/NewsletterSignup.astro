@@ -27,8 +27,9 @@ interface Props {
   button?: string;
   /** `card` for a bordered panel, `inline` for a footer row. */
   variant?: 'card' | 'inline';
-  /** Consent copy. Omit it and no checkbox is asked for. */
+  /** The one sentence they agree to. Omit it and no checkbox is asked for. */
   consent?: string | null;
+  /** The privacy policy, linked under the box and never part of what is agreed to. */
   consentLinkLabel?: string;
   consentLinkHref?: string;
   /**
@@ -113,16 +114,19 @@ const id = `newsletter-${Math.random().toString(36).slice(2, 9)}`;
 
     {
       consent && (
-        <label class="newsletter-consent">
-          <input type="checkbox" name="consent" required />
-          <span>
-            {consent}{' '}
+        <div class="newsletter-consent">
+          <label>
+            <input type="checkbox" name="consent" value={consent} required />
+            <span>{consent}</span>
+          </label>
+          <p>
+            {t('website.brand.newsletter.policyLead')}{' '}
             <a href={consentLinkHref} target="_blank" rel="noopener noreferrer">
               {consentLinkText}
             </a>
             .
-          </span>
-        </label>
+          </p>
+        </div>
       )
     }
   </form>
@@ -159,7 +163,10 @@ const id = `newsletter-${Math.random().toString(36).slice(2, 9)}`;
       // consent box, never becomes a round trip, and the message is the one
       // the field already knows how to say.
       if (!form.reportValidity()) return;
-      const email = new FormData(form).get('email');
+      const answers = new FormData(form);
+      const email = answers.get('email');
+      // Read off the box itself: what is kept is what this visitor was shown.
+      const consent_wording = answers.get('consent') ?? undefined;
       button.disabled = true;
       say(copy.busy, false);
       try {
@@ -170,7 +177,7 @@ const id = `newsletter-${Math.random().toString(36).slice(2, 9)}`;
             query: `mutation Subscribe($input: SubscribeNewsletterInput!) {
               subscribeNewsletter(input: $input) { ok message }
             }`,
-            variables: { input: { email, source, ...captchaFieldsFrom(form) } },
+            variables: { input: { email, source, consent_wording, ...captchaFieldsFrom(form) } },
           }),
         });
         const json = await res.json();
@@ -269,12 +276,19 @@ const id = `newsletter-${Math.random().toString(36).slice(2, 9)}`;
   }
 
   .newsletter-consent {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.5rem;
+    display: grid;
+    gap: 0.25rem;
     width: 100%;
     font-size: 0.75rem;
     color: var(--color-ink-soft, #4b4651);
+  }
+  .newsletter-consent label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .newsletter-consent p {
+    margin: 0;
   }
   .newsletter-consent input {
     margin-top: 0.15rem;

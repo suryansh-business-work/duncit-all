@@ -52,6 +52,11 @@ describe('needsConfirmation', () => {
     expect(needsConfirmation('MUTATION', 'creditCoins')).toBe(true);
   });
 
+  it('asks a person before their paid booking can be given up', () => {
+    expect(needsConfirmation('MUTATION', 'answerPodScheduleChange')).toBe(true);
+    expect(needsConfirmation('QUERY', 'myPodScheduleChange')).toBe(false);
+  });
+
   it('requires confirmation before muting, holding or hanging up a live CRM call', () => {
     expect(needsConfirmation('MUTATION', 'controlCrmCall')).toBe(true);
     expect(reachesOutside('MUTATION', 'controlCrmCall')).toBe(true);

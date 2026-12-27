@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { GraphQLError } from 'graphql';
 import { NewsletterSubscriberModel, type INewsletterSubscriber } from './newsletter.model';
 import { sendEmail } from '@services/email/email.service';
+import { wordingVersion } from '@modules/content/marketingConsent/marketingWording';
 import { settingsService } from '@modules/platform/settings/settings.service';
 import { getUrlConfigs } from '@config/url-configs';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
@@ -17,6 +18,7 @@ const subscribeSchema = obj(
       email: str(z.string().check(filled('Email required'), email('Invalid email'), maxLen(160)), {
         required: 'Email required',
       }),
+      consent_wording: str(z.string().check(maxLen(500)).nullable().optional()),
       source: mixed(z.enum(SOURCES), { oneOf: SOURCES, default: 'WEBSITE_FOOTER' }),
     },
     { loose: true }
@@ -28,9 +30,17 @@ const toPub = (s: INewsletterSubscriber) => ({
   email: s.email,
   source: s.source,
   unsubscribed_at: s.unsubscribed_at ? s.unsubscribed_at.toISOString() : null,
+  consent_wording: s.consent?.wording ?? '',
+  consent_at: s.consent?.at.toISOString() ?? null,
   created_at: s.created_at.toISOString(),
   updated_at: s.updated_at.toISOString(),
 });
+
+/** The proof of a ticked box. A form that sent no words leaves whatever is already on file. */
+const consentFrom = (wording?: string | null) => {
+  const text = wording?.trim();
+  return text ? { consent: { wording: text, wording_version: wordingVersion(text), at: new Date() } } : {};
+};
 
 /** Allowlists for the shared table engine (newsletterSubscribersTable — DUNCIT TABLE CONTRACT v1). */
 const NEWSLETTER_TABLE_CONFIG: TableEntityConfig = {
@@ -69,7 +79,7 @@ export const newsletterService = {
     return { rows: docs.map(toPub), total, page, page_size };
   },
 
-  async subscribe(input: { email: string; source?: string }) {
+  async subscribe(input: { email: string; source?: string; consent_wording?: string | null }) {
     const parsed = await subscribeSchema.safeParseAsync(input);
     if (!parsed.success) {
       throw new GraphQLError(summaryOf(parsed.error) || 'Invalid input', {
@@ -79,13 +89,11 @@ export const newsletterService = {
     const payload = parsed.data;
     const existing = await NewsletterSubscriberModel.findOne({ email: payload.email }).exec();
     if (existing) {
-      if (existing.unsubscribed_at) {
-        existing.unsubscribed_at = null;
-        await existing.save();
-      }
+      existing.set({ unsubscribed_at: null, ...consentFrom(payload.consent_wording) });
+      await existing.save();
       return { ok: true, message: 'You are subscribed.' };
     }
-    await NewsletterSubscriberModel.create({ email: payload.email, source: payload.source });
+    await NewsletterSubscriberModel.create({ email: payload.email, source: payload.source, ...consentFrom(payload.consent_wording) });
     // Best-effort welcome email; never block the response.
     try {
       const branding = await settingsService.getBranding();

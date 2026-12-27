@@ -55,6 +55,10 @@ export type RootStackParamList = {
   MailPreference: undefined;
   /** Profile → WhatsApp Preference, mWeb's /account/whatsapp-preference. */
   WhatsAppPreference: undefined;
+  /** What decides the order of the pod lists, mWeb's /how-pods-are-ordered. */
+  PodOrdering: undefined;
+  /** Communication Preferences → Offers and news, mWeb's /account/marketing-preference. */
+  MarketingPreference: undefined;
   /** Profile → SMS Preference, mWeb's /account/sms-preference. */
   SmsPreference: undefined;
   Verification: undefined;

@@ -49,6 +49,7 @@ export const PodDetailsDocument = gql(`
       meeting_notes
       pod_type
       pod_amount
+      mandatory_charges_total
       no_of_spots
       seats_taken
       seats_available
@@ -86,6 +87,7 @@ export const PodDetailsDocument = gql(`
         label
         amount
         note
+        is_mandatory
       }
       # Only whether the host offers it: the viewer's own offer (its % and
       # delay) is podSmartIncentive's answer, asked only when this is true.
@@ -222,13 +224,16 @@ export const PublicInventoryProductDocument = gql(`
       breadth_cm
       weight_kg
       unit_cost
-      selling_price
+      mrp
+      expiry_date
+      return_window_days
       variants {
         id
         option_label
         color
         size_label
         unit_cost
+        mrp
         inventory_count
         images
       }
@@ -547,6 +552,7 @@ export const ClubDetailsDocument = gql(`
       pod_end_date_time
       pod_type
       pod_amount
+      mandatory_charges_total
       pod_attendees
       no_of_spots
       seats_taken

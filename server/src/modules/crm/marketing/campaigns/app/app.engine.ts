@@ -3,6 +3,7 @@ import type { Types } from 'mongoose';
 import { writeInbox } from '@modules/engagement/notification/notification.inbox';
 import { NotificationModel, type INotification } from '@modules/engagement/notification/notification.model';
 import { pushToDevices, tallyPushes, type PushOutcome } from '@modules/engagement/notification/notification.push';
+import { promotionalPushOff } from '@modules/content/marketingConsent/pushPreference.service';
 import { logs } from '@observability/log';
 import { inSequence } from '@utils/in-sequence';
 import { CAMPAIGN_DEVICES, CAMPAIGN_ENGINE, MINUTE_MS, type CampaignDevice } from '../campaign.types';
@@ -92,13 +93,15 @@ async function countPushes(doc: AppCampaignDoc, notice: Notice, outcomes: readon
   await NotificationModel.updateOne({ _id: notice._id }, { $inc: { delivered_count: delivered, failed_count: failed } });
 }
 
-/** Put it in these people's inboxes and push it to the devices that were chosen. Nothing here fails once anybody has been pushed to. */
+/** Put it in these people's inboxes and push it to the devices that were chosen, unless they switched promotional push off. Nothing here fails once anybody has been pushed to. */
 async function hand(doc: AppCampaignDoc, notice: Notice, rows: readonly AppRecipientDoc[]): Promise<Handed> {
   const userIds = rows.map((row) => String(row.user_id));
   const { campaign_id, devices } = doc;
+  // Read again here: somebody may have switched promotional push off since the campaign was planned.
+  const off = notice.silent ? new Set<string>() : await promotionalPushOff(userIds);
   const everyDevice = CAMPAIGN_DEVICES.every((device) => devices.includes(device));
   await writeInbox(notice._id, userIds, { campaign_id, ...(everyDevice ? {} : { devices }) });
-  const outcomes = notice.silent ? [] : await pushToDevices({ ...notice, campaign_id }, userIds, devices);
+  const outcomes = notice.silent ? [] : await pushToDevices({ ...notice, campaign_id }, userIds.filter((id) => !off.has(id)), devices);
   const mine = byPerson(outcomes);
   return { results: rows.map((row) => resultOf(row, mine.get(String(row.user_id)) ?? [])), outcomes };
 }

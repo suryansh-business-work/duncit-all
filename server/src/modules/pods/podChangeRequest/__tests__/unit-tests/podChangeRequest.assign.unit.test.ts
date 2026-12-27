@@ -32,6 +32,7 @@ jest.mock('@modules/pods/pod/pod.service', () => ({
 jest.mock('@modules/pods/podAudit/podAudit.service', () => ({ podAuditService: { record: jest.fn() } }));
 jest.mock('../../podChangeRequest.notify', () => ({ notifyAttendeesOfVenueChange: jest.fn() }));
 jest.mock('@modules/pods/pod/pod.rescheduleNotify', () => ({ notifyPodRescheduled: jest.fn() }));
+jest.mock('@modules/pods/podMember/podMember.scheduleChange', () => ({ offerScheduleChoice: jest.fn().mockResolvedValue(['guest-1']) }));
 jest.mock('@utils/app-time', () => ({
   ...jest.requireActual('@utils/app-time'),
   appDateTime: (d: Date) => `AT(${new Date(d).toISOString()})`,
@@ -49,6 +50,7 @@ import { assertActiveHost, resolveVenueLocation } from '@modules/pods/pod/pod.se
 import { podAuditService } from '@modules/pods/podAudit/podAudit.service';
 import { notifyAttendeesOfVenueChange } from '../../podChangeRequest.notify';
 import { notifyPodRescheduled } from '@modules/pods/pod/pod.rescheduleNotify';
+import { offerScheduleChoice } from '@modules/pods/podMember/podMember.scheduleChange';
 import {
   applyReplacement,
   logAssignFailure,
@@ -136,6 +138,7 @@ beforeEach(() => {
   activeHost.mockResolvedValue(undefined);
   audit.mockResolvedValue(undefined);
   notifyAttendees.mockResolvedValue(undefined);
+  (offerScheduleChoice as jest.Mock).mockResolvedValue(['guest-1']);
   notifyRescheduled.mockResolvedValue(undefined);
   syncRoles.mockResolvedValue(undefined);
 });
@@ -148,6 +151,13 @@ describe('venueWindowRequest', () => {
 });
 
 describe('applyReplacement — VENUE', () => {
+  it('tells the guests with a blank name when the venue has none', async () => {
+    venueFind.mockReturnValue(selectOf({ owner_user_id: REPLACEMENT }));
+    const pod = makePod();
+    await applyReplacement(request('VENUE'), pod, offer(), WINDOW);
+    expect(notifyAttendees).toHaveBeenCalledWith(pod, '', `AT(${START.toISOString()})`, ['guest-1']);
+  });
+
   it('books the venue window at its frozen price BEFORE releasing the old booking, and moves the pod onto it approved', async () => {
     const pod = makePod();
     const theOffer = offer();
@@ -213,7 +223,9 @@ describe('applyReplacement — VENUE', () => {
       before: { snapshot: 'before' },
       note: `Change request DUN-CRQ-000007: venue moved to Play Arena (AT(${START.toISOString()}))`,
     });
-    expect(notifyAttendees).toHaveBeenCalledWith(pod, 'Play Arena', `AT(${START.toISOString()})`);
+    expect(notifyAttendees).toHaveBeenCalledWith(pod, 'Play Arena', `AT(${START.toISOString()})`, ['guest-1']);
+    // Guests who paid are asked about the plan they first booked.
+    expect(offerScheduleChoice).toHaveBeenCalledWith(pod, { snapshot: 'before' });
     // Guests not looking at the app are told by WhatsApp and email; the in-app row is the one above.
     expect(notifyRescheduled).toHaveBeenCalledWith(pod, { inApp: false });
     expect(outcome).toEqual({

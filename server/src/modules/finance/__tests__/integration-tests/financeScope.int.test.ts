@@ -2,6 +2,7 @@ import { Types } from 'mongoose';
 import type { GraphQLContext } from '@context';
 import { PodModel } from '@modules/pods/pod/pod.model';
 import { LocationModel } from '@modules/platform/location/location.model';
+import { VenueModel } from '@modules/venues/venue/venue.model';
 import { UserModel } from '@modules/access/user/user.model';
 import { PaymentModel } from '../../payment/payment.model';
 import { paymentService } from '../../payment/payment.service';
@@ -317,5 +318,111 @@ describe('pod coupons and pod expenses', () => {
     expect(
       await podExpenseResolvers.Mutation.deletePodExpense(undefined, { expense_doc_id: String(bill._id) }, financeManager())
     ).toBe(true);
+  });
+});
+
+describe('reading payments', () => {
+  const Q = paymentResolvers.Query;
+  let puneId: string;
+  let mumbaiId: string;
+  let buyer: Types.ObjectId;
+
+  beforeEach(async () => {
+    const pune = await seedPayment(punePod._id);
+    const mumbai = await seedPayment(mumbaiPod._id);
+    await seedPayment(null);
+    buyer = new Types.ObjectId();
+    await PaymentModel.updateMany({}, { $set: { user_id: buyer, round_off_amount: 1 } });
+    puneId = String(pune._id);
+    mumbaiId = String(mumbai._id);
+  });
+
+  const idsOf = (rows: { id: string }[]) => rows.map((row) => row.id);
+
+  it('lists, totals and tables hold only the pods of the reader’s own city', async () => {
+    const ctx = puneAdmin();
+    expect(idsOf(await Q.payments(undefined, {}, ctx))).toEqual([puneId]);
+    expect(await Q.paymentTotals(undefined, {}, ctx)).toMatchObject({ count: 1, gross: 500 });
+    expect(idsOf((await Q.paymentsTable(undefined, {}, ctx)).rows)).toEqual([puneId]);
+    expect((await Q.shopPaymentsTable(undefined, { shop: 'POD_SHOP' }, ctx)).total).toBe(0);
+    expect((await Q.userFinanceSummary(undefined, { user_id: String(buyer) }, ctx)).payment_count).toBe(1);
+    expect((await Q.paymentRoundOffsTable(undefined, {}, ctx)).total).toBeLessThanOrEqual(1);
+    expect((await Q.shopOrderRefundsTable(undefined, { shop: 'POD_SHOP' }, ctx)).total).toBe(0);
+    const table = jest.spyOn(paymentService, 'table');
+    const pdf = await Q.paymentLogsPdfBase64(undefined, {}, ctx);
+    expect(Buffer.from(pdf, 'base64').subarray(0, 4).toString()).toBe('%PDF');
+    expect(idsOf((await table.mock.results[0].value).rows)).toEqual([puneId]);
+    table.mockRestore();
+    await PaymentModel.updateMany({}, { $set: { status: 'REFUNDED', metadata: { refunded_at: new Date().toISOString() } } });
+    expect((await Q.userRefundsTable(undefined, {}, ctx)).total).toBe(1);
+  });
+
+  it('are whole for a platform finance reader', async () => {
+    const ctx = financeManager();
+    expect(await Q.payments(undefined, {}, ctx)).toHaveLength(3);
+    expect(await Q.paymentTotals(undefined, {}, ctx)).toMatchObject({ count: 3, gross: 1500 });
+    expect(await Q.paymentTotals(undefined, { shop: 'POD_SHOP' }, ctx)).toMatchObject({ count: 0, gross: 0 });
+    expect((await Q.shopPaymentsTable(undefined, { shop: 'POD_SHOP' }, ctx)).total).toBe(0);
+    expect((await Q.userFinanceSummary(undefined, { user_id: String(buyer) }, ctx)).payment_count).toBe(3);
+  });
+
+  it('follow a zonal admin’s zones, and show nothing to an admin assigned nowhere', async () => {
+    const zonal = ctxFor(['ZONAL_ADMIN'], { assigned_zones: ['bandra'] });
+    expect(idsOf(await Q.payments(undefined, {}, zonal))).toEqual([mumbaiId]);
+    expect(await Q.payments(undefined, {}, ctxFor(['CITY_ADMIN']))).toEqual([]);
+    expect(await Q.payments(undefined, {}, ctxFor(['ZONAL_ADMIN']))).toEqual([]);
+  });
+
+  it('refuse one payment, its detail and its invoice from another city', async () => {
+    const ctx = puneAdmin();
+    expect(await Q.payment(undefined, { payment_doc_id: puneId }, ctx)).toMatchObject({ id: puneId });
+    for (const read of [Q.payment, Q.paymentDetail, Q.paymentInvoicePdfBase64]) {
+      await expect(read(undefined, { payment_doc_id: mumbaiId }, ctx)).rejects.toMatchObject(FORBIDDEN);
+    }
+  });
+
+  it('let a city admin open the invoice of a booking they paid for themselves, anywhere', async () => {
+    const spy = jest.spyOn(paymentService, 'invoicePdfBase64').mockResolvedValue('pdf' as never);
+    const ctx = puneAdmin();
+    await PaymentModel.updateOne({ _id: mumbaiId }, { $set: { user_id: ctx.user?.id } });
+    expect(await Q.paymentInvoicePdfBase64(undefined, { payment_doc_id: mumbaiId }, ctx)).toBe('pdf');
+    expect(await Q.paymentInvoicePdfBase64(undefined, { payment_doc_id: puneId }, ctx)).toBe('pdf');
+    expect(spy).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('previewing earnings at a venue', () => {
+  const owner = new Types.ObjectId();
+  const venueOf = async (over: Record<string, unknown>) => {
+    const { insertedId } = await VenueModel.collection.insertOne({ venue_name: 'Hall', owner_user_id: owner, is_active: true, ...over } as never);
+    return String(insertedId);
+  };
+  const asUser = (id = new Types.ObjectId(), roles = ['HOST']) => ({ user: { id: String(id), roles } }) as unknown as GraphQLContext;
+  const preview = (venue_id: string | null, ctx: GraphQLContext) =>
+    financeResolvers.Query.potentialPodEarnings(undefined, { pod_amount: 500, no_of_spots: 10, venue_id }, ctx);
+  const suggest = (venue_id: string, ctx: GraphQLContext) =>
+    financeResolvers.Query.suggestedTicketPrices(undefined, { no_of_spots: 10, venue_id }, ctx);
+  const NOT_FOUND = { extensions: { code: 'NOT_FOUND' } };
+
+  it('answers any host for a live venue, and with no venue at all', async () => {
+    const live = await venueOf({ status: 'APPROVED' });
+    await expect(preview(live, asUser())).resolves.toBeTruthy();
+    await expect(suggest(live, asUser())).resolves.toBeTruthy();
+    await expect(preview(null, asUser())).resolves.toBeTruthy();
+  });
+
+  it('keeps a venue that is not live, or does not exist, from everyone but its owner, its hosts and staff', async () => {
+    const draft = await venueOf({ status: 'PENDING' });
+    const closed = await venueOf({ status: 'APPROVED', is_active: false });
+    for (const id of [draft, closed, String(new Types.ObjectId())]) {
+      await expect(preview(id, asUser())).rejects.toMatchObject(NOT_FOUND);
+      await expect(suggest(id, asUser())).rejects.toMatchObject(NOT_FOUND);
+    }
+    await expect(preview(draft, asUser(owner, ['VENUE_OWNER']))).resolves.toBeTruthy();
+    await expect(preview(draft, asUser(undefined, ['ONBOARDING_MANAGER']))).resolves.toBeTruthy();
+    const host = new Types.ObjectId();
+    const pod = await seedPod(null, null, host);
+    await PodModel.updateOne({ _id: pod._id }, { $set: { venue_id: closed } });
+    await expect(preview(closed, asUser(host))).resolves.toBeTruthy();
   });
 });

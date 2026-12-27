@@ -19,8 +19,9 @@ import type { TableQueryInput } from '@utils/table-query';
 import type { GraphQLContext } from '@context';
 import { FINANCE_READER, hasRole, LOGS_READER, requireAuth, requireRole } from '@middleware/rbac';
 import { validate } from '@utils/validate';
-import { assertPodFinanceScope } from '../financeScope';
+import { assertPodFinanceScope, podFinanceReadScope } from '../financeScope';
 import { financeTargets } from '../financeScope.targets';
+import { releasedPayoutsOut, reversalOut } from './payment.reversal';
 import {
   dummyCheckoutSchema,
   dummyGiftCardCheckoutSchema,
@@ -49,6 +50,13 @@ const LOG_READ = [...ADMIN_READ, LOGS_READER];
  * still select these non-null fields, so they always answer 0. */
 const retiredTicketDiscount = (): number => 0;
 
+/** This checkout sells pod bookings, priced on the server. Without a pod the
+ * only price would be the one the client typed, so there is nothing to sell. */
+function assertPodCheckout(input: { pod_id?: string | null }): void {
+  if (input.pod_id) return;
+  throw new GraphQLError('Choose a pod to book', { extensions: { code: 'BAD_USER_INPUT' } });
+}
+
 export const paymentResolvers = {
   Payment: {
     pod: (parent: { pod_id?: IdLike }, _a: unknown, ctx: GraphQLContext) => loadPodSummary(ctx, parent.pod_id),
@@ -62,55 +70,62 @@ export const paymentResolvers = {
     // Lazy: the audit read does not pay for the Refund area unless the page selects it.
     refunds: (parent: { payment: { id: string } }, _a: unknown, ctx: GraphQLContext) =>
       paymentRefundSections(parent.payment.id, refundViewerFor(requireAuth(ctx))),
+    released_payouts: (parent: { payment: { pod_id?: string | null } }) => releasedPayoutsOut(parent.payment.pod_id),
+    reversal: (parent: { payment: { id: string } }) => reversalOut(parent.payment.id),
   },
   CheckoutQuote: {
     ticket_discount_amount: retiredTicketDiscount,
     ticket_discount_pct: retiredTicketDiscount,
   },
   Query: {
-    payments: (_p: unknown, args: { filter?: any; limit?: number }, ctx: GraphQLContext) => {
+    // A city or zone admin reads the money of their own pods only, on every
+    // list, total and single payment below.
+    payments: async (_p: unknown, args: { filter?: any; limit?: number }, ctx: GraphQLContext) => {
       requireRole(ctx, ADMIN_READ);
-      return paymentService.list(args.filter, args.limit ?? 200);
+      return paymentService.list(args.filter, args.limit ?? 200, await podFinanceReadScope(ctx, ADMIN_READ));
     },
-    paymentTotals: (_p: unknown, args: { filter?: any; shop?: PaymentShop | null }, ctx: GraphQLContext) => {
+    paymentTotals: async (_p: unknown, args: { filter?: any; shop?: PaymentShop | null }, ctx: GraphQLContext) => {
       requireRole(ctx, LOG_READ);
-      return paymentService.totals(args.filter, args.shop);
+      return paymentService.totals(args.filter, args.shop, await podFinanceReadScope(ctx, LOG_READ));
     },
     // The three reads below are Payment Logs seen another way — one shop's
     // payments, the payments rounding added to, one shop's order refunds — so
     // they carry the same read roles and nothing wider.
-    shopPaymentsTable: (_p: unknown, args: { shop: PaymentShop; query?: TableQueryInput | null }, ctx: GraphQLContext) => {
+    shopPaymentsTable: async (_p: unknown, args: { shop: PaymentShop; query?: TableQueryInput | null }, ctx: GraphQLContext) => {
       requireRole(ctx, LOG_READ);
-      return paymentService.tableForShop(args.shop, args.query);
+      return paymentService.tableForShop(args.shop, args.query, await podFinanceReadScope(ctx, LOG_READ));
     },
-    paymentRoundOffsTable: (_p: unknown, args: { query?: TableQueryInput | null }, ctx: GraphQLContext) => {
+    paymentRoundOffsTable: async (_p: unknown, args: { query?: TableQueryInput | null }, ctx: GraphQLContext) => {
       requireRole(ctx, LOG_READ);
-      return paymentRoundOffService.table(args.query);
+      return paymentRoundOffService.table(args.query, await podFinanceReadScope(ctx, LOG_READ));
     },
-    shopOrderRefundsTable: (_p: unknown, args: { shop: PaymentShop; query?: TableQueryInput | null }, ctx: GraphQLContext) => {
+    shopOrderRefundsTable: async (_p: unknown, args: { shop: PaymentShop; query?: TableQueryInput | null }, ctx: GraphQLContext) => {
       requireRole(ctx, LOG_READ);
-      return orderRefundService.table(args.shop, args.query);
+      return orderRefundService.table(args.shop, args.query, await podFinanceReadScope(ctx, LOG_READ));
     },
-    paymentsTable: (_p: unknown, args: { query?: any }, ctx: GraphQLContext) => {
+    paymentsTable: async (_p: unknown, args: { query?: any }, ctx: GraphQLContext) => {
       requireRole(ctx, LOG_READ);
-      return paymentService.table(args.query);
+      return paymentService.table(args.query, await podFinanceReadScope(ctx, LOG_READ));
     },
-    userRefundsTable: (_p: unknown, args: { query?: any }, ctx: GraphQLContext) => {
+    userRefundsTable: async (_p: unknown, args: { query?: any }, ctx: GraphQLContext) => {
       requireRole(ctx, LOG_READ);
-      return paymentRefundService.table(args.query);
+      return paymentRefundService.table(args.query, await podFinanceReadScope(ctx, LOG_READ));
     },
     // Same read as the payment and refund logs; the coin half follows the
     // Duncit Coin ledger's own read, so a role without it gets coins: null.
-    userFinanceSummary: (_p: unknown, args: { user_id: string }, ctx: GraphQLContext) => {
+    userFinanceSummary: async (_p: unknown, args: { user_id: string }, ctx: GraphQLContext) => {
       requireRole(ctx, LOG_READ);
-      return paymentUserSummaryService.summary(args.user_id, !!ctx.user && hasRole(ctx.user, COIN_LOG_READ));
+      const scope = await podFinanceReadScope(ctx, LOG_READ);
+      return paymentUserSummaryService.summary(args.user_id, !!ctx.user && hasRole(ctx.user, COIN_LOG_READ), scope);
     },
-    payment: (_p: unknown, args: { payment_doc_id: string }, ctx: GraphQLContext) => {
+    payment: async (_p: unknown, args: { payment_doc_id: string }, ctx: GraphQLContext) => {
       requireRole(ctx, ADMIN_READ);
+      await assertPodFinanceScope(ctx, ADMIN_READ, () => financeTargets.payment(args.payment_doc_id));
       return paymentService.getById(args.payment_doc_id);
     },
     paymentDetail: async (_p: unknown, args: { payment_doc_id: string }, ctx: GraphQLContext) => {
       requireRole(ctx, LOG_READ);
+      await assertPodFinanceScope(ctx, LOG_READ, () => financeTargets.payment(args.payment_doc_id));
       const detail = await paymentDetailService.detail(args.payment_doc_id);
       if (!detail) {
         throw new GraphQLError('Payment not found', { extensions: { code: 'NOT_FOUND' } });
@@ -140,14 +155,19 @@ export const paymentResolvers = {
       requireAuth(ctx);
       throw multiDateCheckoutRetired();
     },
-    paymentLogsPdfBase64: (_p: unknown, args: { query?: TableQueryInput | null; shop?: PaymentShop | null }, ctx: GraphQLContext) => {
+    paymentLogsPdfBase64: async (_p: unknown, args: { query?: TableQueryInput | null; shop?: PaymentShop | null }, ctx: GraphQLContext) => {
       requireRole(ctx, LOG_READ);
-      return paymentLogsPdf(args);
+      return paymentLogsPdf(args, await podFinanceReadScope(ctx, LOG_READ));
     },
-    paymentInvoicePdfBase64: (_p: unknown, args: { payment_doc_id: string }, ctx: GraphQLContext) => {
-      // The buyer can download their own invoice; admins (support/finance) any.
+    paymentInvoicePdfBase64: async (_p: unknown, args: { payment_doc_id: string }, ctx: GraphQLContext) => {
+      // The buyer can download their own invoice; admins (support/finance) any,
+      // a city admin those of their own city's pods.
       const u = requireAuth(ctx);
-      return paymentService.invoicePdfBase64(args.payment_doc_id, u.id, hasRole(u, INVOICE_READ));
+      const staff = hasRole(u, INVOICE_READ);
+      if (staff && !(await paymentService.getForUser(args.payment_doc_id, u.id))) {
+        await assertPodFinanceScope(ctx, INVOICE_READ, () => financeTargets.payment(args.payment_doc_id));
+      }
+      return paymentService.invoicePdfBase64(args.payment_doc_id, u.id, staff);
     },
     productShippingQuote: async (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
       requireAuth(ctx);
@@ -173,6 +193,7 @@ export const paymentResolvers = {
       const input = await validate(dummyCheckoutSchema, args.input);
       await assertCheckoutEligible(u.id);
       assertNotMultiDateCheckout(input);
+      assertPodCheckout(input);
       return paymentService.dummyCheckout(input, u.id);
     },
     createRazorpayOrder: async (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {
@@ -180,6 +201,7 @@ export const paymentResolvers = {
       const input = await validate(razorpayOrderSchema, args.input);
       await assertCheckoutEligible(u.id);
       assertNotMultiDateCheckout(input);
+      assertPodCheckout(input);
       return paymentService.createRazorpayCheckout(input, u.id);
     },
     verifyRazorpayPayment: async (_p: unknown, args: { input: any }, ctx: GraphQLContext) => {

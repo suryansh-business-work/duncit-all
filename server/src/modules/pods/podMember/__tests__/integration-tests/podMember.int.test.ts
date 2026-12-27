@@ -831,7 +831,7 @@ describe('rejoin (no-payment)', () => {
   it('flips a backed-out membership back to JOINED and re-adds the attendee', async () => {
     const pod = await makePaidPod();
     const user = uid();
-    await backedOut(pod._id, user, { payment_id: new Types.ObjectId(), refund_status: 'PROCESSED' });
+    await backedOut(pod._id, user, { payment_id: new Types.ObjectId() });
 
     const res = await podMemberService.rejoin(String(pod._id), user);
     expect(res.status).toBe('JOINED');

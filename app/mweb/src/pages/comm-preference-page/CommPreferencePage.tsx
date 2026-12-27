@@ -1,4 +1,5 @@
 import { Alert, Card, Divider, Skeleton, Stack, Typography } from '@mui/material';
+import CampaignIcon from '@mui/icons-material/CampaignOutlined';
 import {
   buildCommPreferenceLabels,
   commChannelSummary,
@@ -82,6 +83,15 @@ export default function CommPreferencePage() {
             );
           })}
         </Stack>
+      </Card>
+      <Card>
+        <ChannelLinkCard
+          channel="MARKETING"
+          icon={<CampaignIcon />}
+          to="/account/marketing-preference"
+          name={t('privacy.marketing.title')}
+          summary={t('privacy.marketing.summary')}
+        />
       </Card>
     </Stack>
   );

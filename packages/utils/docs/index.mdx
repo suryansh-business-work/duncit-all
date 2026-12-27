@@ -6342,6 +6342,31 @@ commissionLabel(0, 'Platform default'); // '0%'
 | `isCommissionText(text)` | Blank, or a number from 0 to 100. |
 | `commissionLabel(pct, fallback)` | `"12%"`, or `fallback` when nothing was filled in. |
 
+## A pod that moved after it was paid for — `schedule-change`
+
+The documents mWeb and the app share for a guest's choice when a pod moves to another time or venue:
+`MY_SCHEDULE_CHANGE_SDL` reads it (null when there is none to make) and `ANSWER_SCHEDULE_CHANGE_SDL` answers
+it with the `id` that was shown, so an answer never lands on a newer change. Type: `PodScheduleChange`.
+Word it with `scheduleChangeCopy` from `@duncit/i18n`.
+
+## A yes to marketing — `marketing-consent`
+
+What mWeb's Offers and news page and the app's twin screen say about one channel (`EMAIL`, `WHATSAPP`,
+`PUSH`). `marketingConsentSentence(t, channel)` is the sentence a yes agrees to: the server stores the same
+key's text and its version, so never build another one. `needsMarketingAnswer(row)` is true for a channel that
+is on from before anybody was asked. `marketingConsentNote(t, row, formatDate)` is the line under the switch.
+
+## Mandatory and optional place charges — `pod-place-charges`
+
+A place charge carries `is_mandatory`: true, false, or null for a charge saved before the question existed, which
+reads as it always did. A pod with a mandatory charge never reads plain "Free".
+
+## What decides the order of a list, and the coin rules — `pod-ordering`, `coin-terms`
+
+`podOrderingSections(t)` is the public "How pods are ordered" page: one section per list, the strongest reason
+first. It describes the sorting code, so a change to the order changes the words too. `coinTerms(t, place)`
+gives the coin and round-up rules: `'checkout'` has the two that change the bill, `'coinPage'` has them all.
+
 ## A guest's Duncit feedback on a venue — `venue-feedback`
 
 Reviews & ratings: what mWeb and the Duncit app send when a guest rates a visit Duncit saw happen

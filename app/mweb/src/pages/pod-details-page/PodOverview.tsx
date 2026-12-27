@@ -15,6 +15,7 @@ import PodQuickStats from './PodQuickStats';
 import CategoryBreadcrumb from '../../components/CategoryBreadcrumb';
 import PodMetaRow from '../../components/pod-details/PodMetaRow';
 import { useTranslation } from '../../i18n/useTranslation';
+import { podPriceLabel } from '../../utils/podPrice';
 import { hasVenueChat, podPhase, podSeatsTaken, venueChatPath } from '@duncit/utils';
 
 interface Props {
@@ -130,7 +131,7 @@ export default function PodOverview({ pod, isFree, isHost, priceFormat, onAddSta
           price, Physical/Virtual, and when it runs. */}
       <Stack direction="row" data-tour="pod-summary" sx={{ flexWrap: 'wrap', gap: 1 }}>
         <Chip
-          label={isFree ? t('mweb.podDetails.free') : priceFormat(pod.pod_amount)}
+          label={podPriceLabel(pod, priceFormat, t)}
           data-testid="pod-info-price-chip"
           sx={(theme) => ({
             fontWeight: 700,

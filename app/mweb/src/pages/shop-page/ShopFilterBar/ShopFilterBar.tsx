@@ -13,6 +13,7 @@ import {
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import TuneRoundedIcon from '@mui/icons-material/TuneRounded';
 import { DuncitIconButton } from '@duncit/buttons';
+import PodOrderingLink from '../../../components/PodOrderingLink';
 import { SHOP_SORT_OPTIONS, type ShopSort } from '../queries';
 import { SHOP_RATING_OPTIONS, type ShopFilters } from '../useShopFilters';
 import { useTranslation } from '../../../i18n/useTranslation';
@@ -95,6 +96,7 @@ export default function ShopFilterBar({ filters }: Readonly<{ filters: ShopFilte
           </Badge>
         </DuncitIconButton>
       </Stack>
+      <PodOrderingLink />
       <Collapse in={open}>
         <Stack spacing={1.5} sx={{ pt: 1.5 }}>
           {/* The super-category pills sit on the page itself (ShopCategoryPills);

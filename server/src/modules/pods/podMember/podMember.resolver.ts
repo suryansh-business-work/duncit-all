@@ -2,6 +2,7 @@ import { GraphQLError } from 'graphql';
 import { participationForMembership } from './membershipTimeline.service';
 import { podMemberService, type BackoutRefundPart } from './podMember.service';
 import { myBookingClashes } from './podMember.clash';
+import { decideScheduleChange, myScheduleChange } from './podMember.scheduleChange';
 import { podService } from '@modules/pods/pod/pod.service';
 import type { GraphQLContext } from '@context';
 import { FINANCE_READER, hasRole, requireRole } from '@middleware/rbac';
@@ -109,6 +110,8 @@ export const podMemberResolvers = {
       const uid = requireUser(ctx);
       return podMemberService.listMine(uid, args.status);
     },
+    myPodScheduleChange: async (_p: unknown, args: { pod_doc_id: string }, ctx: GraphQLContext) =>
+      myScheduleChange(args.pod_doc_id, requireUser(ctx)),
     myBookingClashes: async (_p: unknown, args: { pod_doc_ids: string[] }, ctx: GraphQLContext) =>
       myBookingClashes(requireUser(ctx), args.pod_doc_ids),
     podMembershipState: async (
@@ -151,6 +154,17 @@ export const podMemberResolvers = {
     },
   },
   Mutation: {
+    answerPodScheduleChange: async (
+      _p: unknown,
+      args: { pod_doc_id: string; change_id: string; accept: boolean },
+      ctx: GraphQLContext
+    ) =>
+      decideScheduleChange({
+        podId: args.pod_doc_id,
+        changeId: args.change_id,
+        accept: args.accept,
+        userId: requireUser(ctx),
+      }),
     joinFreePod: async (
       _p: unknown,
       args: { pod_doc_id: string; referral_token?: string | null; seats?: number | null },

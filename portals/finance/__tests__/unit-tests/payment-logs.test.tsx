@@ -4,7 +4,7 @@ import { Route, useParams } from 'react-router';
 import { downloadBase64File } from '@duncit/utils';
 import PaymentLogsPage from '../../src/pages/finance/PaymentLogsPage';
 import { resetTableControls, tableControls } from './mocks/table';
-import { renderWithProviders } from '../testkit';
+import { flush, renderWithProviders } from '../testkit';
 import {
   invoicePdfMock,
   makePayment,
@@ -15,6 +15,7 @@ import {
   paymentTotalsMock,
   paymentsTableMock,
   refundPaymentMock,
+  releasedPayoutsMock,
   shopPaymentsTableMock,
 } from '../mocks/payment-logs.mock';
 
@@ -101,6 +102,32 @@ describe('PaymentLogsPage', () => {
     fireEvent.change(within(dialog).getByLabelText(/reason/i), { target: { value: 'duplicate' } });
     fireEvent.click(within(dialog).getByRole('button', { name: /confirm refund/i }));
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+
+  it.each([
+    ['adds up what the pod already paid its partners', [600, 150], /₹750(\.00)? has already been paid out for this pod/],
+    ['says so when the payouts cannot be checked', 'fail' as const, /Could not check whether this pod has already been paid out/],
+  ])('before a refund, %s', async (_what, payouts, warning) => {
+    renderWithProviders(<PaymentLogsPage />, {
+      mocks: [paymentTotalsMock(listItems), paymentsTableMock([paymentSuccess()]), releasedPayoutsMock(payouts)],
+    });
+    await waitFor(() => expect(screen.getByText('Riya')).toBeInTheDocument());
+    fireEvent.click(enabledButtonFor('UndoIcon'));
+    const dialog = await screen.findByRole('dialog');
+    expect(await within(dialog).findByText(warning)).toBeInTheDocument();
+    // A warning, not a block: the refund stays Finance's decision.
+    expect(within(dialog).getByRole('button', { name: /confirm refund/i })).toBeEnabled();
+  });
+
+  it('warns of nothing when the pod has paid nobody', async () => {
+    renderWithProviders(<PaymentLogsPage />, {
+      mocks: [paymentTotalsMock(listItems), paymentsTableMock([paymentSuccess()]), releasedPayoutsMock([])],
+    });
+    await waitFor(() => expect(screen.getByText('Riya')).toBeInTheDocument());
+    fireEvent.click(enabledButtonFor('UndoIcon'));
+    const dialog = await screen.findByRole('dialog');
+    await flush();
+    expect(within(dialog).queryByText(/already been paid out/)).not.toBeInTheDocument();
   });
 
   it('surfaces a refund error', async () => {

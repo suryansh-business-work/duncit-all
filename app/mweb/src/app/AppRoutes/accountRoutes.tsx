@@ -1,5 +1,5 @@
 import { Navigate, Route } from 'react-router';
-import { AccountHealthPage, AiUsagePage, AllTicketsPage, AskDuncitPage, BadgesPage, BookingPage, CallbackPage, CommPreferencePage, DuncitCoinPage, DuncitCoinTransactionPage, FaqsPage, FeedbackPage, LearningsPage, GiftCardCheckoutPage, GiftCardClaimPage, GiftCardOrderPage, GiftCardRedeemPage, GiftCardsPage, GrievancePage, LeaderboardPage, LiveTicketsPage, MailPreferencePage, MembershipPage, PodHistoryDetailsPage, PodHistoryPage, PodIdeasPage, PodPlansPage, PoliciesListPage, PolicyPage, PrivacyPage, ReferralPage, SignupReferralPage, SignupSurveyPage, SmsPreferencePage, SosPage, SupportChatPage, SupportHubPage, SupportTicketsPage, TicketDetailPage, VenueHealthPage, WhatsAppPreferencePage } from './lazyPages';
+import { AccountHealthPage, AiUsagePage, AllTicketsPage, AskDuncitPage, BadgesPage, BookingPage, CallbackPage, CommPreferencePage, DuncitCoinPage, DuncitCoinTransactionPage, FaqsPage, FeedbackPage, LearningsPage, GiftCardCheckoutPage, GiftCardClaimPage, GiftCardOrderPage, GiftCardRedeemPage, GiftCardsPage, GrievancePage, LeaderboardPage, LiveTicketsPage, MailPreferencePage, MarketingPreferencePage, MembershipPage, PodHistoryDetailsPage, PodHistoryPage, PodIdeasPage, PodPlansPage, PoliciesListPage, PolicyPage, PrivacyPage, ReferralPage, SignupReferralPage, SignupSurveyPage, SmsPreferencePage, SosPage, SupportChatPage, SupportHubPage, SupportTicketsPage, TicketDetailPage, VenueHealthPage, WhatsAppPreferencePage } from './lazyPages';
 import { AI_USAGE_PATH, TUTORIALS_PATH } from '@duncit/utils';
 import { withAuth } from './routeGuards';
 
@@ -61,6 +61,7 @@ export function accountRoutes() {
           path="/account/whatsapp-preference"
           element={withAuth(<WhatsAppPreferencePage />)}
         />
+        <Route path="/account/marketing-preference" element={withAuth(<MarketingPreferencePage />)} />
         <Route path="/account/sms-preference" element={withAuth(<SmsPreferencePage />)} />
         <Route path="/account/privacy" element={withAuth(<PrivacyPage />)} />
         <Route path={AI_USAGE_PATH} element={withAuth(<AiUsagePage />)} />

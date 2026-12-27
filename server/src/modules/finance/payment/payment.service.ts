@@ -22,6 +22,7 @@ import { processGatewayRefund, publicRefundStatus, queueGatewayRefund } from './
 import { recordPaymentEvent } from '@modules/finance/failedPayment/paymentEvent.service';
 import {
   createRazorpayOrder,
+  fetchRazorpayPayment,
   getRazorpayKeys,
   isRazorpayConfigured,
   verifyRazorpaySignature,
@@ -38,7 +39,10 @@ import { toPostalAddress, composeAddressLine, type PostalAddress } from '@utils/
 import { maxSeatsForBooking, normalizeSeats } from '@modules/pods/pod/pod.seats';
 import { smartIncentiveFor } from '@modules/engagement/smartIncentive/smartIncentive.rules';
 import { smartIncentiveService } from '@modules/engagement/smartIncentive/smartIncentive.service';
-import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
+import { assertTotalAsShown, CART_REFRESH } from './payment.expectedTotal';
+import { recordPaymentReversal } from './payment.reversal';
+import { combineFilters, runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
+import type { PodScope } from '../financeScope';
 import { logs } from '@observability/log';
 import { sendEmail } from '@services/email/email.service';
 import { getUrlConfigs } from '@config/url-configs';
@@ -742,6 +746,7 @@ async function priceCheckout(input: Parameters<typeof resolvePayable>[0], userId
   const discountsOff = round2(payable.smartIncentive.amount);
   const couponed = await applyCoupon(input, payable.payableAmount, userId, discountsOff, uncharged, untaxed);
   const { quote, coinsRedeemed } = await applyCoins(input.redeem_coins, userId, couponed.quote, uncharged, untaxed);
+  assertTotalAsShown(quote.total, input.expected_total);
   const booking_terms = await bookingTermsService.get(input.pod_id, payable.products.lines.map((line) => line.product_id));
   const metadata = {
     // What the guest was shown before paying, kept as it stood.
@@ -917,6 +922,17 @@ export interface RazorpaySheetArgs {
   payment: any;
 }
 
+/** Open the Razorpay order; when Razorpay will not, the coupon use held for it goes back. */
+async function openCouponedOrder(couponCode: string | null, order: Parameters<typeof createRazorpayOrder>[0]) {
+  try {
+    return await createRazorpayOrder(order);
+  } catch (error) {
+    // The receipt is the payment id the use was held under.
+    await couponService.release(couponCode, order.receipt);
+    throw error;
+  }
+}
+
 /** Build the RazorpayOrder sheet payload the client opens (shared by the pod +
  * product live-checkout flows). */
 export function razorpaySheet(a: RazorpaySheetArgs) {
@@ -1080,6 +1096,58 @@ async function settleGroupSiblings(primary: IPayment, razorpayPaymentId: string,
   }
 }
 
+/** How long to give Razorpay's automatic capture before a second look. */
+const CAPTURE_RECHECK_MS = 1500;
+const CAPTURE_LOOKUP_TIMEOUT_MS = 6000;
+
+/** Razorpay's own word on this payment, or null when it could not be asked. */
+async function gatewayPayment(doc: IPayment, input: RazorpayVerifyInput, component: string) {
+  try {
+    return await fetchRazorpayPayment(input.razorpay_payment_id, doc.metadata?.razorpay_account, CAPTURE_LOOKUP_TIMEOUT_MS);
+  } catch (error) {
+    logs.server.warn('payment', component, {
+      error,
+      payment_id: doc.payment_id,
+      msg: 'Razorpay could not be asked whether this payment was captured; settling on its signature',
+    });
+    return null;
+  }
+}
+
+/**
+ * A valid signature proves Razorpay accepted the payment, not that it took the
+ * money: an AUTHORIZED payment is returned to the buyer unless it is captured.
+ * So Razorpay is asked, twice when the capture may only be a moment away. Not
+ * captured (or another order's payment) leaves ours PENDING, and the webhook or
+ * the reconciler books it the moment the capture lands. A Razorpay that does
+ * not answer must not strand a buyer who paid: the signature then settles it,
+ * as it always did.
+ */
+async function assertCaptured(doc: IPayment, input: RazorpayVerifyInput, component: string): Promise<void> {
+  let seen = await gatewayPayment(doc, input, component);
+  if (seen?.status === 'authorized') {
+    await new Promise((resolve) => setTimeout(resolve, CAPTURE_RECHECK_MS));
+    seen = await gatewayPayment(doc, input, component);
+  }
+  if (!seen || (seen.status === 'captured' && seen.order_id === input.razorpay_order_id)) return;
+  await recordPaymentEvent({
+    paymentDocId: doc._id,
+    type: 'VERIFY_FAILED',
+    source: 'SERVER',
+    data: {
+      razorpay_order_id: input.razorpay_order_id,
+      razorpay_payment_id: input.razorpay_payment_id,
+      gateway_status: seen.status,
+      gateway_order_id: seen.order_id,
+      component,
+    },
+  });
+  throw new GraphQLError(
+    'Razorpay has not confirmed this payment yet. If money was taken, your booking is made as soon as it is confirmed.',
+    { extensions: { code: 'PAYMENT_NOT_CAPTURED' } }
+  );
+}
+
 /**
  * Check a Razorpay checkout's signature and, when it holds, hand the payment to
  * the finalizer. The caller has already decided the payment is theirs to verify
@@ -1129,6 +1197,8 @@ export async function verifyRazorpayAndSettle(doc: IPayment, input: any, compone
       extensions: { code: 'BAD_USER_INPUT' },
     });
   }
+
+  await assertCaptured(doc, input, component);
 
   // Only the gateway's own facts are written here — the status, paid_at and
   // invoice number all belong to the finalizer, which is the single place a
@@ -1267,8 +1337,8 @@ export const paymentService = {
     return { ...(await settled(priced.payableAmount)), ...quoteDiscounts(priced.smartIncentive) };
   },
 
-  async list(filter?: PaymentListFilter, limit = 200) {
-    const docs = await PaymentModel.find(await buildListFilter(filter)).sort({ created_at: -1 }).limit(limit);
+  async list(filter?: PaymentListFilter, limit = 200, scope: PodScope = null) {
+    const docs = await PaymentModel.find(combineFilters(scope ?? {}, await buildListFilter(filter))).sort({ created_at: -1 }).limit(limit);
     return docs.map(toPub);
   },
 
@@ -1278,14 +1348,14 @@ export const paymentService = {
    * (no row cap), counting SUCCESS money only — so a filter narrowed to another
    * status matches nothing, exactly like SUCCESS-only cards over that list.
    */
-  async totals(filter?: PaymentListFilter, shop?: PaymentShop | null) {
+  async totals(filter?: PaymentListFilter, shop?: PaymentShop | null, scope: PodScope = null) {
     const empty = { count: 0, gross: 0, fee: 0, gst: 0, smart_incentive_total: 0 };
     const q = await buildListFilter(filter);
     if (q.status && q.status !== 'SUCCESS') return empty;
     q.status = 'SUCCESS';
     // One shop's cards: AND-ed with the shop's own filter, never merged into
     // it — both sides can carry an `$or` (the search, the pod shop's rule).
-    const match = shop ? { $and: [PAYMENT_SHOP_FILTER[shop], q] } : q;
+    const match = combineFilters(scope ?? {}, shop ? { $and: [PAYMENT_SHOP_FILTER[shop], q] } : q);
     const [row] = await PaymentModel.aggregate([
       { $match: match },
       {
@@ -1311,10 +1381,10 @@ export const paymentService = {
   },
 
   /** Server-side table page (search/filter/sort/paginate) for the paymentsTable query. */
-  async table(input?: TableQueryInput | null) {
+  async table(input?: TableQueryInput | null, scope: PodScope = null) {
     const { docs, total, page, page_size } = await runTableQuery<IPayment>(
       PaymentModel,
-      {},
+      scope ?? {},
       input,
       PAYMENT_TABLE_CONFIG,
       { searchAlso: await paymentSearchAlso(input?.search) }
@@ -1351,10 +1421,10 @@ export const paymentService = {
    * both. The shop is the BASE filter (payment.source.ts), so nothing in the
    * query input can widen a pod-shop log into the pet store's or back.
    */
-  async tableForShop(shop: PaymentShop, input?: TableQueryInput | null) {
+  async tableForShop(shop: PaymentShop, input: TableQueryInput | null | undefined, scope: PodScope) {
     const { docs, total, page, page_size } = await runTableQuery<IPayment>(
       PaymentModel,
-      PAYMENT_SHOP_FILTER[shop],
+      combineFilters(scope ?? {}, PAYMENT_SHOP_FILTER[shop]),
       input,
       PAYMENT_TABLE_CONFIG,
       { searchAlso: await paymentSearchAlso(input?.search) }
@@ -1418,8 +1488,10 @@ export const paymentService = {
     // that promotes a payment to SUCCESS, so there is exactly one promotion
     // path however the money arrived.
     const failed = !!input.simulate_failure;
+    const payment_id = newPaymentId();
+    if (!failed) await couponService.reserve(couponCode, { payment_id, userId });
     const doc = await PaymentModel.create({
-      payment_id: newPaymentId(),
+      payment_id,
       invoice_no: null,
       user_id: user._id,
       ...buildBuyerFields(input, user),
@@ -1465,6 +1537,7 @@ export const paymentService = {
     const { description, smartIncentive, quote, couponCode, couponDiscount, coinsRedeemed, metadata } =
       await priceCheckout(input, userId);
     const payment_id = newPaymentId();
+    await couponService.reserve(couponCode, { payment_id, userId });
     const base = {
       payment_id,
       user_id: user._id,
@@ -1518,7 +1591,7 @@ export const paymentService = {
     }
 
     const amountPaise = Math.round(quote.total * 100);
-    const order = await createRazorpayOrder({
+    const order = await openCouponedOrder(couponCode, {
       amountPaise,
       currency: 'INR',
       receipt: payment_id,
@@ -1607,11 +1680,14 @@ export const paymentService = {
       userId
     );
     const { quote, coinsRedeemed } = await applyCoins(input.redeem_coins, userId, couponedQuote);
+    assertTotalAsShown(quote.total, input.expected_total, CART_REFRESH);
 
     // PENDING until the finalizer promotes it — see dummyCheckout.
     const failed = !!input.simulate_failure;
+    const payment_id = newPaymentId();
+    if (!failed) await couponService.reserve(couponCode, { payment_id, userId });
     const doc = await PaymentModel.create({
-      payment_id: newPaymentId(),
+      payment_id,
       invoice_no: null,
       user_id: user._id,
       ...buildBuyerFields(input, user),
@@ -1662,7 +1738,9 @@ export const paymentService = {
       userId
     );
     const { quote, coinsRedeemed } = await applyCoins(input.redeem_coins, userId, couponedQuote);
+    assertTotalAsShown(quote.total, input.expected_total, CART_REFRESH);
     const payment_id = newPaymentId();
+    await couponService.reserve(couponCode, { payment_id, userId });
     const description = input.description || 'Product order';
     const base = {
       payment_id,
@@ -1718,7 +1796,7 @@ export const paymentService = {
     }
 
     const amountPaise = Math.round(quote.total * 100);
-    const order = await createRazorpayOrder({
+    const order = await openCouponedOrder(couponCode, {
       amountPaise,
       currency: 'INR',
       receipt: payment_id,
@@ -1761,6 +1839,7 @@ export const paymentService = {
     await giftcardService.assertPurchaseEnabled();
     const facts = await giftcardService.purchaseFacts(input);
     const quote = await giftCardQuote(facts);
+    assertTotalAsShown(quote.total, input.expected_total);
 
     // PENDING until the finalizer promotes it — see dummyCheckout.
     const failed = !!input.simulate_failure;
@@ -1810,6 +1889,7 @@ export const paymentService = {
     await giftcardService.assertPurchaseEnabled();
     const facts = await giftcardService.purchaseFacts(input);
     const quote = await giftCardQuote(facts);
+    assertTotalAsShown(quote.total, input.expected_total);
     const payment_id = newPaymentId();
     const description = giftCardDescription(facts);
 
@@ -1919,6 +1999,7 @@ export const paymentService = {
       initiatedBy: 'FINANCE',
       initiatorId: actorId ?? null,
     });
+    await recordPaymentReversal(doc, { amount: owed, reason, actorId });
     if (record?.status === 'QUEUED') await processGatewayRefund(record._id);
     await mailRefund(doc, reason);
     return toPub((await PaymentModel.findById(doc._id)) ?? doc);

@@ -134,6 +134,11 @@ vi.mock('../../components/chat-preview/ChatPreviewCard', () => ({
     <div data-expired={String(isExpired)}>{`chat:${kind}:${id}`}</div>
   ),
 }));
+vi.mock('../../components/booking-terms/ScheduleChangeCard', () => ({
+  default: ({ podId, onAnswered }: { podId: string; onAnswered: () => Promise<unknown> }) => (
+    <button onClick={() => onAnswered().catch(() => undefined)}>{`moved:${podId}`}</button>
+  ),
+}));
 vi.mock('../pod-details-page/PodSocialBar', () => ({
   default: () => <div data-testid="social" />,
 }));
@@ -260,6 +265,19 @@ describe('PodDetailsPage', () => {
     expect(screen.getByText('commerce')).toBeInTheDocument();
     // The pod's chat sits at the foot of its details, for this pod's room.
     expect(screen.getByText('chat:POD:pod1')).toBeInTheDocument();
+  });
+
+  it('reads the pod again once a guest answers a changed plan', async () => {
+    const left = { ...podData, pod: { ...podData.pod, pod_title: 'Sunset Yoga, one spot freed' } };
+    setup([slugMock('pod1'), detailsMock, peopleMock, { ...detailsMock, result: { data: left } }]);
+    fireEvent.click(await screen.findByText('moved:pod1'));
+    expect(await screen.findByText('Sunset Yoga, one spot freed')).toBeInTheDocument();
+  });
+
+  it('offers a visitor who is not signed in no choice on a changed plan', async () => {
+    setup([slugMock('pod1'), { ...detailsMock, result: { data: { ...podData, me: null } } }, peopleMock]);
+    expect(await screen.findByText('Sunset Yoga')).toBeInTheDocument();
+    expect(screen.queryByText('moved:pod1')).toBeNull();
   });
 
   it.each([

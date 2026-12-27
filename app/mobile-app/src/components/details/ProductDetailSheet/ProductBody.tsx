@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react';
 import { Text, XStack, YStack } from 'tamagui';
+import { productTermRows } from '@duncit/utils';
 
 import { ProductQuantityBar } from '@/components/details/ProductQuantityBar';
 import { ProductReviews } from '@/components/details/ProductReviews';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { useTranslation } from '@/hooks/useTranslation';
+import { formatDate } from '@/utils/date-format';
 import { formatRupees, productSpecs } from '@/utils/product-specs';
 import { BrandPill, ProductGallery, ProductInfoCard, VariantChips } from './parts';
 import type { Product, Variant } from './types';
@@ -18,8 +20,8 @@ export interface BodyProps {
   onSelectVariant: (id: string) => void;
   images: string[];
   price: number;
+  /** This item's own MRP when it is above the price, else 0. */
   mrp: number;
-  hasMrp: boolean;
   brandId: string | null;
   selectedVariant: Variant | null;
   quantity: number;
@@ -46,7 +48,6 @@ export function ProductBody({
   images,
   price,
   mrp,
-  hasMrp,
   brandId,
   selectedVariant,
   quantity,
@@ -61,7 +62,10 @@ export function ProductBody({
   if (!product) return null;
   const description = product.description || product.short_description;
   // Specs reflect the selected variant's colour/size when one is chosen.
-  const specs = productSpecs(selectedVariant ? { ...product, ...selectedVariant } : product);
+  const specs = [
+    ...productSpecs(selectedVariant ? { ...product, ...selectedVariant } : product),
+    ...productTermRows(product, { t, formatDate }),
+  ];
   // The bar only exists while there is something to buy with it.
   const canBuy = !readOnly && !!onUpdateQuantity;
 
@@ -84,9 +88,9 @@ export function ProductBody({
               <Text testID="product-detail-price" fontSize={20} fontWeight="700" color="$color">
                 {formatRupees(price)}
               </Text>
-              {hasMrp ? (
+              {mrp > 0 ? (
                 <Text fontSize={13} color="$muted" textDecorationLine="line-through">
-                  {formatRupees(mrp)}
+                  {t('mweb.productDetailPage.mrp', { vars: { amount: formatRupees(mrp) } })}
                 </Text>
               ) : null}
             </XStack>

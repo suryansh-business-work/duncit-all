@@ -89,6 +89,7 @@ export function useProductCheckoutState() {
     couponCode: appliedCode,
     pickedContact: toPickedContact(pickedAddress),
     redeemCoins: coins.applied,
+    expectedTotal: coins.effectiveTotal,
   };
 
   return {

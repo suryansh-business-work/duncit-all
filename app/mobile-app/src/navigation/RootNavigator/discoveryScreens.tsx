@@ -19,6 +19,8 @@ import { GiftCardOrderScreen } from '@/screens/GiftCardOrderScreen';
 import { GiftCardRedeemScreen } from '@/screens/GiftCardRedeemScreen';
 import { GiftCardsScreen } from '@/screens/GiftCardsScreen';
 import { HappeningNearbyScreen } from '@/screens/HappeningNearbyScreen';
+import { MarketingPreferenceScreen } from '@/screens/MarketingPreferenceScreen';
+import { PodOrderingScreen } from '@/screens/PodOrderingScreen';
 import { DiscoverNearbyScreen } from '@/screens/DiscoverNearbyScreen';
 import { HostPageScreen } from '@/screens/HostPageScreen';
 import { HostsVenuesScreen } from '@/screens/HostsVenuesScreen';
@@ -75,6 +77,8 @@ export function renderDiscoveryScreens() {
       <Stack.Screen name="DuncitCoinTransaction" component={DuncitCoinTransactionScreen} />
       <Stack.Screen name="PreviousPods" component={PreviousPodsScreen} />
       <Stack.Screen name="HappeningNearby" component={HappeningNearbyScreen} />
+      <Stack.Screen name="MarketingPreference" component={MarketingPreferenceScreen} />
+      <Stack.Screen name="PodOrdering" component={PodOrderingScreen} />
       <Stack.Screen name="DiscoverNearby" component={DiscoverNearbyScreen} />
       <Stack.Screen name="Faqs" component={FaqsScreen} />
       <Stack.Screen name="Tutorials" component={TutorialsScreen} />

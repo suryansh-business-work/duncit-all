@@ -20,6 +20,7 @@ import LocationMismatchDialog from '../../components/LocationMismatchDialog';
 import { useStatusUpload } from '../../components/status-upload/StatusUploadProvider';
 import { PodDetailsSkeleton } from '../pod-details-page/queries';
 import BookingTermsCard from '../../components/booking-terms/BookingTermsCard';
+import ScheduleChangeCard from '../../components/booking-terms/ScheduleChangeCard';
 import PodCommerceSection from './PodCommerceSection';
 import { usePodRentalPicks } from '../pod-rent/usePodRentalPicks';
 import PodDetailsDialogs from './PodDetailsDialogs';
@@ -41,7 +42,7 @@ export default function PodDetailsPage() {
   const {
     slugResolution, id, data, error, peopleData, spotFillData, onJoinMeeting,
     seatsByUser, pod, locationPrompt, productSelection, actions,
-    isFree, isPodHost, joined, isExpired, smartIncentive,
+    isFree, isPodHost, joined, isExpired, smartIncentive, refetch,
   } = usePodDetailsData({ clubSlug, podSlug, referralFromUrl, navigate });
   // Held here (not in the shop card) because Book reads them: a free pod with picks goes through checkout.
   const rentalPicks = usePodRentalPicks(id);
@@ -67,11 +68,7 @@ export default function PodDetailsPage() {
   if (!pod) return <Alert severity="warning" data-testid="pod-details-not-found">{t('mweb.podDetails.notFound')}</Alert>;
 
   const club = (data?.clusters ?? data?.clubs ?? []).find((c: any) => c.id === pod.club_id) ?? null;
-  const clubCategoryCrumbs = categoryPath(
-    data?.categories ?? [],
-    club?.super_category_id,
-    club?.category_id,
-  );
+  const clubCategoryCrumbs = categoryPath(data?.categories ?? [], club?.super_category_id, club?.category_id);
   const location = (data?.locations ?? []).find((l: any) => l.id === pod.location_id);
   const venue = (data?.publicVenues ?? []).find((item: any) => item.id === pod.venue_id);
   const allPeople: any[] = peopleData?.publicUsersByIds ?? [];
@@ -112,6 +109,8 @@ export default function PodDetailsPage() {
       />
 
       <PodOverview pod={pod} isFree={isFree} isHost={isPodHost} priceFormat={priceFormat} onAddStatus={() => openPodPicker(pod.id)} categoryCrumbs={clubCategoryCrumbs} isExpired={isExpired} />
+
+      {data?.me && <ScheduleChangeCard podId={pod.id} onAnswered={refetch} />}
 
       <PodChallengesSection podId={pod.id} />
 

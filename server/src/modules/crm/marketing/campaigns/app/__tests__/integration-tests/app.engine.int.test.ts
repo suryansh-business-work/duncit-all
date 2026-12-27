@@ -14,6 +14,7 @@ import { Types } from 'mongoose';
 import { logs } from '@observability/log';
 import { ExpoPushTokenModel, NotificationModel, PushKeyModel, PushSubscriptionModel, UserNotificationModel } from '@modules/engagement/notification/notification.model';
 import { notificationEvents } from '@modules/engagement/notification/notification.events';
+import { setPromotionalPush } from '@modules/content/marketingConsent/pushPreference.service';
 import { UserModel } from '@modules/access/user/user.model';
 import { CampaignEventModel } from '../../../campaignEvent.model';
 import { INTERRUPTED } from '../../../campaignEngine';
@@ -70,6 +71,22 @@ describe('who a notification reaches', () => {
     await runAppTick();
     expect(setVapidDetails).toHaveBeenCalledWith('mailto:kept@duncit.test', 'kept-public', 'kept-private');
     expect(await rowOf(id, asha)).toMatchObject({ push_devices: ['WEB'] });
+  });
+
+  it('puts it in the inbox of whoever switched offers off, and pushes to nobody but the others', async () => {
+    const asha = await member({ first_name: 'Asha' });
+    const bilal = await member({ first_name: 'Bilal' });
+    await phone(asha);
+    await phone(bilal);
+    await setPromotionalPush(String(asha._id), false);
+    const id = await launch(written());
+    await runAppTick();
+    expect((await rowsOf(id)).map((row) => [row.name, row.status, row.push_devices])).toEqual([
+      ['Asha', 'SENT', []],
+      ['Bilal', 'SENT', ['ANDROID']],
+    ]);
+    expect(pushes.pushed.map((push) => push.to)).toEqual([`ExponentPushToken[${String(bilal._id)}-android]`]);
+    expect(await inboxOf(asha)).toHaveLength(1);
   });
 
   it('reaches accounts on the chosen devices, and only those devices are pushed to', async () => {

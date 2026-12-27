@@ -38,6 +38,7 @@ const BACKOUT_REFUND_ROW_FIELDS = gql`
     refund_parts
     pending_refund_parts
     refund_processed_at
+    refund_due_at
     created_at
     pod {
       id
@@ -126,6 +127,7 @@ export const BACKOUT_REFUND_DETAIL = gql`
       refund_parts
       pending_refund_parts
       refund_processed_at
+      refund_due_at
       events {
         status
         backout_count
@@ -291,6 +293,8 @@ export interface BackoutRefundRequest {
   deduction_pct: number;
   refund_amount: number | null;
   refund_processed_at: string | null;
+  /** The day the refund must be paid by; null while nothing is owed. */
+  refund_due_at: string | null;
   created_at: string;
   pod: BackoutRefundPod | null;
 }

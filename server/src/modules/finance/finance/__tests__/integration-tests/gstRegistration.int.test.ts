@@ -145,6 +145,43 @@ describe('the GSTIN on the general settings form', () => {
   });
 });
 
+describe('the GST rate on the general settings form', () => {
+  it('is saved through the registration, which logs it, and never turns GST on', async () => {
+    await seedSettings({ gst_registered: false, gst_pct: 5, business_gstin: GSTIN });
+    const info = jest.spyOn(logs.server, 'info');
+    expect(await updateSettings({ gst_pct: 18, platform_fee_pct: 6 })).toMatchObject({ platform_fee_pct: 6 });
+    expect(await read(finance)).toMatchObject({ registered: false, gst_pct: 18, effective_gst_pct: 0 });
+    expect(info).toHaveBeenCalledWith(
+      'finance-settings',
+      'gstRegistration',
+      expect.objectContaining({ after: { registered: false, gstin: GSTIN, gst_pct: 18 } })
+    );
+    info.mockRestore();
+  });
+
+  it('keeps a document from before the switch unregistered when a rate is typed with no GSTIN', async () => {
+    await seedSettings({ gst_pct: 0 });
+    await updateSettings({ gst_pct: 18 });
+    expect(await read(finance)).toMatchObject({ registered: false, effective_gst_pct: 0 });
+  });
+
+  it('writes nothing when the form sends the same rate back', async () => {
+    await seedSettings({ gst_pct: 18 });
+    const info = jest.spyOn(logs.server, 'info');
+    await updateSettings({ gst_pct: 18, platform_fee_pct: 6 });
+    expect(info).not.toHaveBeenCalledWith('finance-settings', 'gstRegistration', expect.anything());
+    expect(await read(finance)).toMatchObject({ registered: true, collecting_without_gstin: true });
+    info.mockRestore();
+  });
+
+  it('refuses a new rate while GST is on without a GSTIN, and accepts it with one', async () => {
+    await seedSettings({ gst_registered: true });
+    await expect(updateSettings({ gst_pct: 12 })).rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT' } });
+    await updateSettings({ gst_pct: 12, business_gstin: GSTIN });
+    expect(await read(finance)).toMatchObject({ registered: true, gst_pct: 12, gstin: GSTIN });
+  });
+});
+
 describe('the customer invoice', () => {
   const payment = (gst_pct: number, gst_amount: number) =>
     PaymentModel.create({

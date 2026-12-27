@@ -83,7 +83,7 @@ async function podSide(podId?: string | null) {
 
 export const bookingTermsService = {
   /** What the guest is shown before paying, and what their payment then keeps a copy of. */
-  async get(podId?: string | null, productIds: readonly unknown[]): Promise<BookingTerms> {
+  async get(podId: string | null | undefined, productIds: readonly unknown[]): Promise<BookingTerms> {
     const [pod, suppliers, company, finance] = await Promise.all([
       podSide(podId),
       suppliersOf(productIds),

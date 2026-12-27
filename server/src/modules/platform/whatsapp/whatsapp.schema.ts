@@ -143,6 +143,10 @@ export const waAutomationTypeDefs = gql`
     "Why, as a PreferenceOptOutReason key. Empty when they did not say."
     reason: String!
     reason_at: String
+    "Marketing only: the words they said yes to. Empty on a no, or when not recorded."
+    wording: String!
+    "Fingerprint of those words."
+    wording_version: String!
     created_at: String
   }
 

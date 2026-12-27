@@ -146,6 +146,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'MUTATION:setAllMyMailPreferences',
       'MUTATION:setAllMyWhatsappPreferences',
       'MUTATION:setMyMailPreference',
+      'MUTATION:setMyMarketingConsent',
       'MUTATION:setMyWhatsappPreference',
       'MUTATION:setPodChallengeItem',
       'MUTATION:setPodChallengeRoster',

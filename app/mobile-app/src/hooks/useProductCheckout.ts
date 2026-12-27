@@ -39,6 +39,8 @@ export interface ProductPayContext {
   pickedContact?: PickedContact | null;
   /** Duncit Coins the buyer applied at checkout (clamped again server-side). */
   redeemCoins?: number;
+  /** The amount on the Pay button: the server refuses to charge anything else. */
+  expectedTotal: number;
 }
 
 /**
@@ -88,6 +90,7 @@ export function useProductCheckout() {
       couponCode: ctx.couponCode,
       pickedContact: ctx.pickedContact,
       redeemCoins: ctx.redeemCoins,
+      expectedTotal: ctx.expectedTotal,
     });
 
   const payProduct = async (

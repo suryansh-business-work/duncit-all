@@ -31,7 +31,7 @@ export const DEFAULT_MEMBERSHIP_PLANS = [
   {
     key: 'access',
     name: 'Access',
-    tagline: 'No booking fee and a head start on every pod.',
+    tagline: 'A head start on every pod.',
     price_label: '₹499',
     price_note: '/ year',
     badge_label: '',
@@ -46,7 +46,7 @@ export const DEFAULT_MEMBERSHIP_PLANS = [
     tagline: 'Held spots, member-only pods and guest passes.',
     price_label: '₹1,499',
     price_note: '/ year · or ₹199 / mo',
-    badge_label: 'Most popular',
+    badge_label: '',
     accent_color: '#B4532A',
     cta_label: 'Notify me',
     sort_order: 2,
@@ -97,7 +97,6 @@ const SEED_BENEFITS: readonly SeedBenefit[] = [
   { group: 'Getting a spot', label: 'Member-only pods', cells: [N, N, Y, Y, Y] },
   { group: 'Getting a spot', label: 'Private / bespoke pods', cells: [N, N, N, N, Y] },
   // Money.
-  { group: 'Money', label: 'Convenience fee / booking', cells: ['₹29', '₹0', '₹0', '₹0', '₹0'] },
   { group: 'Money', label: 'Coins earned', cells: ['10%', '10%', '10%', '10%', '10%'] },
   { group: 'Money', label: 'Monthly coin drop', cells: [N, N, N, '500', '2,000'] },
   { group: 'Money', label: 'Shop delivery', cells: ['₹49', 'Free >₹499', 'Free', 'Free', 'Free'] },

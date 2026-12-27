@@ -80,8 +80,8 @@ describe('OrderSummary', () => {
             pod_title: 'Sunset Pod',
             pod_images_and_videos: [],
             place_charges: [
-              { label: 'Entry fee', amount: 100, note: 'Paid at the gate' },
-              { label: 'Table charge', amount: 50, note: null },
+              { label: 'Entry fee', amount: 100, note: 'Paid at the gate', is_mandatory: true },
+              { label: 'Table charge', amount: 50, note: null, is_mandatory: false },
             ],
           } as never
         }
@@ -97,11 +97,12 @@ describe('OrderSummary', () => {
     fireEvent.press(screen.getByTestId('venue-charges-info'));
     expect(screen.UNSAFE_getByType(Modal).props.visible).toBe(true);
     expect(
-      screen.getByText('Optional venue-side charges to be paid to the Venue.'),
+      screen.getByText('Charges paid directly to the venue, not to Duncit.'),
     ).toBeOnTheScreen();
     expect(screen.getByText('Entry fee')).toBeOnTheScreen();
     expect(screen.getByText('Paid at the gate')).toBeOnTheScreen();
     expect(screen.getByText('Table charge')).toBeOnTheScreen();
+    expect(screen.getAllByTestId('place-charge-tag')).toHaveLength(2);
     expect(screen.getByText('Total venue charges')).toBeOnTheScreen();
     // The summed total now shows in both the row and the sheet; per-charge ₹50 is unique.
     expect(screen.getAllByText('₹150.00')).toHaveLength(2);

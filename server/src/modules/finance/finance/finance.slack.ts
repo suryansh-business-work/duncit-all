@@ -1,4 +1,5 @@
 import { queueSlackAlert, type SlackAlertNotice } from '@modules/platform/slack/alerts/slackAlert.notify';
+import { appDate } from '@utils/app-time';
 import { getFinanceSettings } from './finance.model';
 
 /**
@@ -307,21 +308,32 @@ export function announceBookingFailed(input: {
   );
 }
 
-export function announceBackoutRefundDue(request: {
+interface BackoutRefundLike {
   _id: unknown;
   backout_no: string;
   refund_amount?: number | null;
   payment_amount?: number | null;
-}, podTitle: string | null | undefined): void {
-  const id = String(request._id);
+}
+
+const backoutRefundNotice = (request: BackoutRefundLike, podTitle: string | null | undefined) => ({
+  event: 'FINANCE_BACKOUT_REFUND_DUE' as const,
+  entityId: String(request._id),
+  reference: request.backout_no,
+  path: `/backout-refunds/${String(request._id)}`,
+  fields: [{ label: F('pod'), value: podTitle }],
+});
+
+export function announceBackoutRefundDue(request: BackoutRefundLike, podTitle: string | null | undefined): void {
+  queueWithAmount(backoutRefundNotice(request, podTitle), request.refund_amount ?? request.payment_amount);
+}
+
+/** The same refund, still unpaid as its due date comes up. Sent once: the sweep claims it first. */
+export function announceBackoutRefundReminder(
+  request: BackoutRefundLike & { refund_due_at?: Date | null },
+  podTitle: string | null | undefined
+): void {
   queueWithAmount(
-    {
-      event: 'FINANCE_BACKOUT_REFUND_DUE',
-      entityId: id,
-      reference: request.backout_no,
-      path: `/backout-refunds/${id}`,
-      fields: [{ label: F('pod'), value: podTitle }],
-    },
+    { ...backoutRefundNotice(request, podTitle), summary: `Not refunded yet. Pay it by ${appDate(request.refund_due_at)}.` },
     request.refund_amount ?? request.payment_amount
   );
 }

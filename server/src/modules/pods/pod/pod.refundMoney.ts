@@ -30,6 +30,8 @@ export async function returnCancellationMoney(input: {
   payment: IPayment;
   refund: number;
   pct: number;
+  /** Coins of this payment already returned, or spent on something the buyer keeps. */
+  coinsSettled?: number;
   reason: string;
   initiatedBy: string;
   initiatorId?: string | null;
@@ -49,7 +51,8 @@ export async function returnCancellationMoney(input: {
   // their coins back and keeps half the reward, since they paid for half.
   const share = Math.min(100, Math.max(0, Number(input.pct) || 0)) / 100;
   try {
-    await creditCoinsBack(payment, Math.floor((Number(payment.coins_redeemed) || 0) * share), key, reason);
+    const coinsBack = Math.floor((Number(payment.coins_redeemed) || 0) * share) - (input.coinsSettled ?? 0);
+    await creditCoinsBack(payment, coinsBack, key, reason);
     const revoke = Math.floor((Number(payment.coins_earned) || 0) * share);
     if (payment.user_id && revoke > 0) {
       await coinService.revokeEarnForBackout({

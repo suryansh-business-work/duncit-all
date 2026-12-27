@@ -1,4 +1,4 @@
-import { smartIncentiveFor } from '@duncit/utils';
+import { podPriceText, smartIncentiveFor } from '@duncit/utils';
 import { BarLabel } from './BarLabel';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { SmartIncentiveOffer } from './useSmartIncentiveOffer';
@@ -21,11 +21,14 @@ interface Props {
  */
 export default function BookingPriceLabel({ pod, isFree, seats, priceFormat, offer = null }: Readonly<Props>) {
   const { t } = useTranslation();
+  // Every guest pays the mandatory venue charges, so they grow with the seats.
+  const withVenue = (price: string) =>
+    podPriceText({ price, isFree, mandatoryCharges: (Number(pod.mandatory_charges_total) || 0) * seats, money: priceFormat, t });
   if (isFree) {
     return (
       <BarLabel
         caption={t('mweb.podDetails.entry')}
-        value={t('mweb.podDetails.free')}
+        value={withVenue(t('mweb.podDetails.free'))}
         emphasis="price"
         valueTestId="pod-price"
       />
@@ -36,7 +39,7 @@ export default function BookingPriceLabel({ pod, isFree, seats, priceFormat, off
   return (
     <BarLabel
       caption={t('mweb.podDetails.price')}
-      value={priceFormat(incentive.net)}
+      value={withVenue(priceFormat(incentive.net))}
       emphasis="price"
       valueTestId="pod-price"
       note={incentive.pct > 0 ? t('mweb.smartIncentive.unlockedNote', { vars: { pct: incentive.pct } }) : null}

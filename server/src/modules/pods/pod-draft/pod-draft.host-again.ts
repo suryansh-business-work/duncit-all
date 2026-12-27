@@ -105,6 +105,7 @@ export function buildHostAgainPayload(pod: IPod, source: HostAgainSource) {
       label: charge.label,
       amount: charge.amount,
       note: charge.note ?? '',
+      is_mandatory: charge.is_mandatory ?? null,
     })),
     // Text, like the amounts above: the forms hold the percentage as typed. It
     // is re-checked against Loyalty's current maximum when the copy is published.

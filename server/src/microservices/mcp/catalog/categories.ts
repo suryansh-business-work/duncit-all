@@ -399,6 +399,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   emailFragmentTypeDefs: 'communications',
   emailLogTypeDefs: 'communications',
   mailPreferenceTypeDefs: 'communications',
+  marketingConsentTypeDefs: 'communications',
   emailTemplateTypeDefs: 'communications',
   mailAutomationTypeDefs: 'communications',
   emailWarmupTypeDefs: 'communications',

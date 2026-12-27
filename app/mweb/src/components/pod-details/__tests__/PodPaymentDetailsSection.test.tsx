@@ -26,6 +26,17 @@ describe('PodPaymentDetailsSection', () => {
 
   it('says a free pod is free to join', () => {
     render(<PodPaymentDetailsSection amount={0} isFree priceCompute={priceAt(18)} />);
-    expect(screen.getByTestId('pod-payment-free')).toBeInTheDocument();
+    expect(screen.getByTestId('pod-payment-free')).toHaveTextContent('This pod is free to join. No payment required.');
+  });
+
+  it('says what every guest still pays at the venue, on a free and a paid pod', () => {
+    const { rerender } = render(<PodPaymentDetailsSection amount={0} isFree priceCompute={priceAt(0)} venueDue={200} />);
+    expect(screen.getByTestId('pod-payment-free')).toHaveTextContent('₹200');
+    expect(screen.getByTestId('pod-payment-free')).not.toHaveTextContent('No payment required');
+
+    rerender(<PodPaymentDetailsSection amount={500} isFree={false} priceCompute={priceAt(0)} venueDue={200} />);
+    expect(screen.getByTestId('pod-payment-venue-due')).toHaveTextContent('₹200');
+    rerender(<PodPaymentDetailsSection amount={500} isFree={false} priceCompute={priceAt(0)} />);
+    expect(screen.queryByTestId('pod-payment-venue-due')).not.toBeInTheDocument();
   });
 });

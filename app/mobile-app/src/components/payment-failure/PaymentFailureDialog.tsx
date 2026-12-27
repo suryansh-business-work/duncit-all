@@ -5,6 +5,7 @@ import { PAYMENT_FAILURE_KEYS, type PaymentFailure } from '@duncit/utils';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { DeductedNotice } from './DeductedNotice';
 import { PaymentIdLine } from './PaymentIdLine';
 import { PaymentSupportSection } from './PaymentSupportSection';
 
@@ -98,16 +99,7 @@ export function PaymentFailureDialog({
           </Text>
         ) : null}
 
-        <YStack
-          padding={12}
-          borderRadius={16}
-          backgroundColor="$soft"
-          testID="payment-deducted-notice"
-        >
-          <Text fontSize={13} color="$color">
-            {t('mweb.payment.deductedNotice')}
-          </Text>
-        </YStack>
+        <DeductedNotice />
 
         {failure.raisesTicket ? (
           <YStack gap={4} testID="payment-ticket-status">

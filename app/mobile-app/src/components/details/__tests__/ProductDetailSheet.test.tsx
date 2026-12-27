@@ -26,7 +26,9 @@ const product = (over: Record<string, unknown> = {}) => ({
   length_cm: 10,
   breadth_cm: 5,
   unit_cost: 200,
-  selling_price: 0,
+  mrp: null,
+  expiry_date: null,
+  return_window_days: 0,
   ...over,
 });
 
@@ -82,18 +84,25 @@ describe('ProductDetailSheet', () => {
     });
     renderWithProviders(<ProductDetailSheet productId="pr1" onClose={jest.fn()} />);
     await waitFor(() => expect(screen.getByText('No description provided.')).toBeOnTheScreen());
-    // With no spec fields the spec grid is omitted.
-    expect(screen.queryByTestId('product-detail-specs')).toBeNull();
+    // With no spec fields only the return terms are left, and they are always said.
+    expect(screen.getByTestId('product-detail-specs')).toHaveTextContent(/^Returns/);
   });
 
   it('shows price, MRP and the spec grid, and opens the zoom + brand sheets', async () => {
-    mockRequest.mockResolvedValue({ publicInventoryProduct: product({ selling_price: 300 }) });
+    mockRequest.mockResolvedValue({ publicInventoryProduct: product({
+        mrp: 300,
+        expiry_date: '2027-01-31T00:00:00.000Z',
+        return_window_days: 7,
+      }),
+    });
     renderWithProviders(<ProductDetailSheet productId="pr1" onClose={jest.fn()} />);
     await waitFor(() =>
       expect(screen.getByTestId('product-detail-price')).toHaveTextContent('₹200'),
     );
-    // MRP (selling_price) is struck through when higher than the pod price.
-    expect(screen.getByText('₹300')).toBeOnTheScreen();
+    // The product's own MRP is struck through when higher than the price.
+    expect(screen.getByText('MRP ₹300')).toBeOnTheScreen();
+    expect(screen.getByText('Best before')).toBeOnTheScreen();
+    expect(screen.getByText(/2027/)).toBeOnTheScreen();
     // Spec grid renders the physical attributes from the Product portal.
     expect(screen.getByTestId('product-detail-specs')).toBeOnTheScreen();
     expect(screen.getByText('Large')).toBeOnTheScreen();
@@ -134,6 +143,7 @@ describe('ProductDetailSheet', () => {
             color: 'Red',
             size_label: 'M',
             unit_cost: 250,
+            mrp: 400,
             inventory_count: 4,
             images: ['https://cdn/r.jpg'],
           },
@@ -167,9 +177,11 @@ describe('ProductDetailSheet', () => {
     expect(screen.getByTestId('variant-v1')).toBeOnTheScreen();
     // A variant with no labels falls back to "Variant".
     expect(screen.getByText('Variant')).toBeOnTheScreen();
-    // Tapping the second variant swaps the displayed price.
+    expect(screen.getByText('MRP ₹400')).toBeOnTheScreen();
+    // Tapping the second variant swaps the displayed price, and red's MRP goes with red.
     fireEvent.press(screen.getByTestId('variant-v2'));
     expect(screen.getByTestId('product-detail-price')).toHaveTextContent('₹300');
+    expect(screen.queryByText(/^MRP/)).toBeNull();
   });
 
   it('manages the selected variant line: selection map read, bounded stock and the pick payload', async () => {

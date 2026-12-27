@@ -13,6 +13,7 @@ interface Props {
   images: string[];
   specs: ProductSpec[];
   price: number;
+  /** This item's own MRP when it is above the price, else 0. */
   mrp: number;
   variants: ProductVariantOption[];
   selectedVariantId: string | undefined;
@@ -76,14 +77,14 @@ export default function ProductDetailBody({
         >
           {formatRupees(price)}
         </Typography>
-        {mrp > price && (
+        {mrp > 0 && (
           <Typography
             variant="body2"
             sx={{
               color: "text.secondary",
               textDecoration: 'line-through'
             }}>
-            {formatRupees(mrp)}
+            {t('mweb.productDetailPage.mrp', { vars: { amount: formatRupees(mrp) } })}
           </Typography>
         )}
       </Stack>
@@ -115,7 +116,7 @@ export default function ProductDetailBody({
         }}>
         {description || 'No description provided.'}
       </Typography>
-      {specs.length > 0 && <ProductSpecsTable specs={specs} />}
+      <ProductSpecsTable specs={specs} />
       <ProductReviews productId={product.id} />
     </Stack>
   );

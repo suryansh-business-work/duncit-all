@@ -3,7 +3,9 @@ import { Box, Card, CardMedia, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { coverImageUrl } from '@duncit/utils';
 import LocalityChip from '../../components/LocalityChip';
+import { useTranslation } from '../../i18n/useTranslation';
 import { formatDate } from '../../utils/dateFormat';
+import { podPriceLabel } from '../../utils/podPrice';
 
 interface Props {
   pod: any;
@@ -23,7 +25,7 @@ const LOCALITY_ROW = 30;
  * that opens the pod, then the pod's locality chip.
  */
 export default function ClubPodRailCard({ pod, priceFormat, onOpen }: Readonly<Props>) {
-  const isFree = pod.pod_type === 'FREE';
+  const { t } = useTranslation();
   const cover = coverImageUrl(pod.pod_images_and_videos);
   const dateLabel = formatDate(pod.pod_date_time).toUpperCase() || 'TBA';
   const hasLocality = Boolean(pod.locality?.trim());
@@ -79,7 +81,7 @@ export default function ClubPodRailCard({ pod, priceFormat, onOpen }: Readonly<P
           onClick={() => onOpen(pod.id)}
           sx={{ mt: 1, minHeight: 36 }}
         >
-          {isFree ? 'Free' : priceFormat(pod.pod_amount)}
+          {podPriceLabel(pod, priceFormat, t)}
         </DuncitButton>
         {hasLocality && (
           <Box sx={{ display: 'flex', mt: 0.75 }}>

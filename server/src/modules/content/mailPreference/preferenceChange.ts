@@ -7,6 +7,8 @@
  * why. Rows written before this carry none of them and read as "not recorded".
  */
 
+import { MARKETING_WORDING_KEYS, type MarketingWordingKey } from '@modules/content/marketingConsent/marketingWording';
+
 export const PREFERENCE_TRIGGERS = [
   'SIGNUP',
   'SETTINGS',
@@ -20,6 +22,16 @@ export type PreferenceTrigger = (typeof PREFERENCE_TRIGGERS)[number];
 export const OPT_OUT_REASONS = ['TOO_MANY', 'NOT_RELEVANT', 'NEVER_ASKED', 'PRIVACY', 'OTHER'] as const;
 export type OptOutReason = (typeof OPT_OUT_REASONS)[number];
 
+/** The words a yes to marketing answered, by what the person did. A keyword reply answers no words of ours. */
+export function wordingKeyOf(
+  { trigger, wordingKey }: Pick<PreferenceChange, 'trigger' | 'wordingKey'>,
+  switchKey: MarketingWordingKey
+): MarketingWordingKey | null {
+  if (wordingKey) return wordingKey;
+  if (!trigger || trigger === 'REPLY_KEYWORD') return null;
+  return trigger === 'SIGNUP' ? MARKETING_WORDING_KEYS.SIGNUP : switchKey;
+}
+
 /** What a caller knows about the change it is making. */
 export interface PreferenceChange {
   trigger?: PreferenceTrigger;
@@ -27,6 +39,8 @@ export interface PreferenceChange {
   ref?: string | null;
   /** False where telling the person is wrong: a new member who left a box unticked opted out of nothing. */
   confirm?: boolean;
+  /** The words they answered, when they are not the switch's own. */
+  wordingKey?: MarketingWordingKey;
 }
 
 /** How long after an opt-out a reason still belongs to it. */

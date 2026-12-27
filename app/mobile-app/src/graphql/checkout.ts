@@ -13,6 +13,15 @@ export const MobilePublicFinanceDocument = gql(`
   }
 `);
 
+/** How long a refund takes, for the payment failure dialog. Asked alone, so a checkout never waits on it. */
+export const MobileRefundDaysDocument = gql(`
+  query MobileRefundDays {
+    publicFinanceSettings {
+      refund_processing_days
+    }
+  }
+`);
+
 /** Contact + main-address prefill for checkout — mWeb's CHECKOUT_ME. */
 export const MobileCheckoutMeDocument = gql(`
   query MobileCheckoutMe {
@@ -72,6 +81,7 @@ export const MobileCheckoutPodDocument = gql(`
         label
         amount
         note
+        is_mandatory
       }
       products_enabled
       product_requests {

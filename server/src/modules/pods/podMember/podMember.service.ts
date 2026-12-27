@@ -55,6 +55,7 @@ import { addOnMoneyOf } from '@modules/venues/venueRental/rentalLines';
 import { rentalLifecycleService } from '@modules/venues/venueRental/rentalLifecycle.service';
 import type { ClubWaTrigger } from '@modules/clubs/clubWhatsapp/clubWa.constants';
 import { announceBackoutRefundDue } from '@modules/finance/finance/finance.slack';
+import { backoutRefundDueAt } from './backoutRefundDue';
 
 // Legacy display constant kept for schema compatibility (refund_threshold_pct).
 const REFUND_THRESHOLD_PCT = 80;
@@ -491,7 +492,9 @@ export async function markSpotFilled(pod: any, request: IBackoutRequest, replace
     // Who Finance can point at when the refund is questioned. Recorded with
     // the transition so it can never disagree with the SPOT_FILLED event.
     request.replacement_user_id = new Types.ObjectId(replacementUserId);
-    request.events.push({ status: 'SPOT_FILLED', backout_count: request.attempt_no, at: new Date() });
+    const filledAt = new Date();
+    request.events.push({ status: 'SPOT_FILLED', backout_count: request.attempt_no, at: filledAt });
+    if (request.payment_id) request.refund_due_at = await backoutRefundDueAt(filledAt);
     await request.save();
     // Only the TRANSITION is news. Outside this guard a re-run of the fill
     // sweep told the same member their spot was filled all over again — free on
@@ -771,6 +774,7 @@ const toBackoutRefund = (
   refund_parts: backoutRefundParts(request),
   pending_refund_parts: pendingBackoutRefundParts(request),
   refund_processed_at: iso(request.refund_processed_at),
+  refund_due_at: iso(request.refund_due_at),
   events: (request.events ?? []).map((e) => ({
     status: e.status,
     backout_count: e.backout_count,
@@ -793,6 +797,7 @@ const BACKOUT_REFUND_TABLE_CONFIG: TableEntityConfig = {
     created_at: 'created_at',
     payment_amount: 'payment_amount',
     coins_refunded: 'coins_refunded',
+    refund_due_at: 'refund_due_at',
   },
   filterFields: {
     backout_no: { type: 'string' },
@@ -802,6 +807,7 @@ const BACKOUT_REFUND_TABLE_CONFIG: TableEntityConfig = {
     created_at: { type: 'date' },
     payment_amount: { type: 'number' },
     coins_refunded: { type: 'number' },
+    refund_due_at: { type: 'date' },
   },
   defaultSort: { created_at: -1 },
 };
@@ -1590,6 +1596,7 @@ export const podMemberService = {
     }
 
     if (isFreePod(pod)) return this.rejoinFree(pod, userId);
+    assertBookableRow(pod);
 
     const uid = new Types.ObjectId(userId);
     const alreadyJoined = await PodMemberModel.findOne({ pod_id: pod._id, user_id: uid, status: 'JOINED' });
@@ -1603,6 +1610,12 @@ export const podMemberService = {
     if (!membership) {
       throw new GraphQLError('You have no backed-out booking for this pod', {
         extensions: { code: 'NOT_FOUND' },
+      });
+    }
+    // Money already back in full: coming again is a new booking, never a free seat.
+    if (membership.refund_status === 'PROCESSED') {
+      throw new GraphQLError('This booking was refunded — please book the pod again.', {
+        extensions: { code: 'BAD_REQUEST' },
       });
     }
     const latestRequest = await BackoutRequestModel.findOne({ member_id: membership._id }).sort({

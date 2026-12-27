@@ -1,6 +1,7 @@
 import type { ComponentProps } from 'react';
 import { YStack } from 'tamagui';
 
+import { CoinTerms } from '@/components/duncit-coin/CoinTerms';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import type { CoinRedemption } from '@/hooks/useCoinRedemption';
 
@@ -24,6 +25,7 @@ export function CheckoutSavingsCard({ coins, originalTotal, ...coupon }: Readonl
       <CouponField {...coupon} />
       <YStack height={1} backgroundColor="$borderColor" />
       <CoinRedeemField coins={coins} />
+      <CoinTerms place="checkout" />
       <CouponTotal
         currency={coupon.currency}
         effectiveTotal={coins.effectiveTotal}

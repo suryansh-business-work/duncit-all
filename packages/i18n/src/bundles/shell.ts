@@ -1711,7 +1711,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       projectionHost: 'You earn {amount}',
       projectionVenue: 'Venue: {amount}',
       projectionClub: 'Club admin: {amount}',
-      projectionFees: 'Duncit fee and GST: {amount}',
+      projectionFees: 'Duncit fee and any tax: {amount}',
       projectionNotViable: 'At this price you would earn nothing — raise the ticket price or the number of spots.',
       pickLocationFirst: 'Select your city at the top first — this pod takes its city from you.',
       willPinTo: 'This pod will be set to {city}.',

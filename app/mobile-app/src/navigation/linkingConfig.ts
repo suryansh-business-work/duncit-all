@@ -51,6 +51,8 @@ export const linkingConfig: NonNullable<LinkingOptions<RootStackParamList>['conf
     Privacy: 'account/privacy',
     AiUsage: 'account/ai-usage',
     WhatsAppPreference: 'account/whatsapp-preference',
+    PodOrdering: 'how-pods-are-ordered',
+    MarketingPreference: 'account/marketing-preference',
     SmsPreference: 'account/sms-preference',
     VenueHealth: 'venues/:venueId/health',
     Saved: 'saved',

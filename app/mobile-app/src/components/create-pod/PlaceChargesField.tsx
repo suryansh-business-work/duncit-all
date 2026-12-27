@@ -21,9 +21,15 @@ const inputStyle = {
   borderColor: '$borderColor',
 } as const;
 
-/** Optional venue-side charges (entry, table, etc.) shown separately to users. */
+const PAYERS = [
+  { mandatory: true, id: 'everyone', copy: 'mweb.createPod.chargeEveryone' },
+  { mandatory: false, id: 'if-used', copy: 'mweb.createPod.chargeOnlyIfUsed' },
+] as const;
+
+/** Venue-side charges (entry, table, etc.), each said to be for every guest or
+ * only for those who use it. mWeb twin: create-pod/fields/PlaceChargesField. */
 export function PlaceChargesField({ value, onChange }: Readonly<Props>) {
-  const { primary, danger } = useThemeColors();
+  const { primary, danger, muted } = useThemeColors();
   const { t } = useTranslation();
   const chargeLabel = t('mweb.createPod.chargeLabel');
   const chargeAmount = t('mweb.createPod.chargeAmount');
@@ -38,7 +44,9 @@ export function PlaceChargesField({ value, onChange }: Readonly<Props>) {
   }
   const update = (idx: number, patch: Partial<PodPlaceCharge>) =>
     onChange(value.map((row, i) => (i === idx ? { ...row, ...patch } : row)));
-  const add = () => onChange([...value, { label: '', amount: 0, note: '' }]);
+  // A new charge starts as one every guest pays: the cautious reading, so a
+  // guest is never told less than they may have to pay.
+  const add = () => onChange([...value, { label: '', amount: 0, note: '', is_mandatory: true }]);
   const remove = (idx: number) => {
     keys.current.splice(idx, 1);
     onChange(value.filter((_, i) => i !== idx));
@@ -81,6 +89,38 @@ export function PlaceChargesField({ value, onChange }: Readonly<Props>) {
             placeholder={chargeNote}
             aria-label={chargeNote}
           />
+          <Text fontSize={12} color="$muted">
+            {t('mweb.createPod.chargeWhoPays')}
+          </Text>
+          <YStack role="radiogroup" aria-label={t('mweb.createPod.chargeWhoPays')}>
+            {PAYERS.map(({ mandatory, id, copy }) => {
+              const checked = row.is_mandatory === mandatory;
+              return (
+                <XStack
+                  key={id}
+                  testID={`charge-payer-${idx}-${id}`}
+                  tabIndex={0}
+                  role="radio"
+                  aria-checked={checked}
+                  aria-label={t(copy)}
+                  onPress={() => update(idx, { is_mandatory: mandatory })}
+                  alignItems="center"
+                  gap={8}
+                  minHeight={44}
+                  pressStyle={PRESS_STYLE.row}
+                >
+                  <MaterialIcons
+                    name={checked ? 'radio-button-checked' : 'radio-button-unchecked'}
+                    size={20}
+                    color={checked ? primary : muted}
+                  />
+                  <Text flex={1} fontSize={13} color="$color">
+                    {t(copy)}
+                  </Text>
+                </XStack>
+              );
+            })}
+          </YStack>
           <XStack
             testID={`charge-remove-${idx}`}
             tabIndex={0}

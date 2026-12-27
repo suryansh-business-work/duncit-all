@@ -2,7 +2,8 @@ import { GraphQLError } from 'graphql';
 import { logs } from '@observability/log';
 import { UserModel } from '@modules/access/user/user.model';
 import { currentEmailSource } from '@modules/content/emailLog/emailLog.service';
-import { REASON_WINDOW_MS, type OptOutReason, type PreferenceTrigger } from '@modules/content/mailPreference/preferenceChange';
+import { MARKETING_WORDING_KEYS, NO_WORDING, marketingWording, type MarketingWordingKey } from '@modules/content/marketingConsent/marketingWording';
+import { REASON_WINDOW_MS, wordingKeyOf, type OptOutReason, type PreferenceTrigger } from '@modules/content/mailPreference/preferenceChange';
 import { destinationFor } from '@modules/crm/marketing/waCampaign.recipients';
 import {
   WA_EVENTS,
@@ -78,7 +79,8 @@ async function apply(
   userId: string | null,
   categories: readonly string[],
   enabled: boolean,
-  trigger: PreferenceTrigger
+  trigger: PreferenceTrigger,
+  wordingKey?: MarketingWordingKey
 ): Promise<Sheet> {
   const update = enabled
     ? { $pullAll: { opted_out: [...categories] } }
@@ -94,6 +96,9 @@ async function apply(
     .orFail();
 
   const surface = currentEmailSource();
+  const shown = enabled && categories.includes('marketing')
+    ? await marketingWording(wordingKeyOf({ trigger, wordingKey }, MARKETING_WORDING_KEYS.WHATSAPP_SWITCH))
+    : NO_WORDING;
   await WaPreferenceEventModel.insertMany(
     categories.map((category) => ({
       destination,
@@ -103,6 +108,7 @@ async function apply(
       source: surface.source,
       source_detail: surface.detail,
       trigger,
+      ...(category === 'marketing' ? shown : NO_WORDING),
     }))
   ).catch((error) => logs.server.warn('whatsapp', 'preferenceEvent', { error, destination }));
 
@@ -151,7 +157,8 @@ export const whatsappPreferenceService = {
     userId: string,
     category: string,
     enabled: boolean,
-    trigger: PreferenceTrigger = 'SETTINGS'
+    trigger: PreferenceTrigger = 'SETTINGS',
+    wordingKey?: MarketingWordingKey
   ): Promise<Sheet> {
     if (isRequiredWaCategory(category)) {
       throw badInput('This kind of message cannot be switched off');
@@ -159,7 +166,7 @@ export const whatsappPreferenceService = {
     if (!optional().includes(category as never)) throw badInput('Unknown message type');
     const destination = await destinationOf(userId);
     if (!destination) throw badInput('Add your WhatsApp number first');
-    return apply(destination, userId, [category], enabled, trigger);
+    return apply(destination, userId, [category], enabled, trigger, wordingKey);
   },
 
   async setAllMine(userId: string, enabled: boolean): Promise<Sheet> {

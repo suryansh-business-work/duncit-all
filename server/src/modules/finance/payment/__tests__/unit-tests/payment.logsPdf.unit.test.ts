@@ -317,7 +317,7 @@ describe('fetchPaymentLogRows', () => {
     tableForShop.mockResolvedValueOnce(page(rowsOf(2), 2));
     const result = await fetchPaymentLogRows({ search: 'x' }, 'POD_SHOP');
     expect(result.rows).toHaveLength(2);
-    expect(tableForShop).toHaveBeenCalledWith('POD_SHOP', expect.objectContaining({ search: 'x', page: 1, page_size: 100 }));
+    expect(tableForShop).toHaveBeenCalledWith('POD_SHOP', expect.objectContaining({ search: 'x', page: 1, page_size: 100 }), null);
     expect(table).not.toHaveBeenCalled();
   });
 
@@ -342,7 +342,7 @@ describe('paymentLogsPdf', () => {
     const pdf = Buffer.from(base64, 'base64');
     expect(pdf.subarray(0, 5).toString()).toBe('%PDF-');
     expect(pages(pdf)).toBe(1);
-    expect(table).toHaveBeenCalledWith(expect.objectContaining({ search: 'asha' }));
+    expect(table).toHaveBeenCalledWith(expect.objectContaining({ search: 'asha' }), null);
   });
 
   it('fails loudly rather than answering a blank file when the table cannot be read', async () => {

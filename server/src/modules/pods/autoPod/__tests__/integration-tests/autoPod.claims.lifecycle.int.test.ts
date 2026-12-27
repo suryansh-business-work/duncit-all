@@ -110,7 +110,7 @@ describe('materializeAutoPod', () => {
       stage: 'CLAIMING',
       pod_amount: 450,
       no_of_spots: 12,
-      place_charges: [{ label: 'Court', amount: 200, note: null }],
+      place_charges: [{ label: 'Court', amount: 200, note: null, is_mandatory: true }],
       product_requests: [{ product_id: oid(), quantity: 2 }],
       products_enabled: true,
       venue_claim: venueClaim(),
@@ -143,7 +143,7 @@ describe('materializeAutoPod', () => {
       pod_date_time: doc.venue_claim.pod_date_time.toISOString(),
       pod_end_date_time: doc.venue_claim.pod_end_date_time.toISOString(),
       pod_images_and_videos: [IMAGE],
-      place_charges: [{ label: 'Court', amount: 200, note: null }],
+      place_charges: [{ label: 'Court', amount: 200, note: null, is_mandatory: true }],
       products_enabled: true,
       is_active: true,
     });

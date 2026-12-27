@@ -45,6 +45,7 @@ export function useProductPayment({ session, items, coins, onPaymentFailure }: A
       mainAddress: session.me?.address ?? null,
       couponCode: session.coupon?.ok ? session.coupon.code : null,
       redeemCoins: coins.applied,
+      expectedTotal: coins.effectiveTotal,
       pickedContact: session.pickedContact,
     });
     await session.persistMainAddress(values);

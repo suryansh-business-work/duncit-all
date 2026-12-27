@@ -3,12 +3,18 @@ import { Platform } from 'react-native';
 
 import {
   handleNotification,
+  pushAllowed,
   registerForPushNotifications,
   scheduleLocalNotification,
 } from '@/services/notifications.service';
 import { ApiError } from '@/utils/errors';
 
 jest.mock('expo-notifications');
+const mockStore = new Map<string, string>();
+jest.mock('@/services/secure-storage', () => ({
+  getItem: async (key: string) => mockStore.get(key) ?? null,
+  setItem: async (key: string, value: string) => void mockStore.set(key, value),
+}));
 
 const mockedNotifications = jest.mocked(Notifications);
 
@@ -16,6 +22,7 @@ describe('notifications.service', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     Platform.OS = 'ios';
+    mockStore.clear();
   });
 
   it('returns the push token when permission is granted', async () => {
@@ -43,6 +50,23 @@ describe('notifications.service', () => {
     mockedNotifications.requestPermissionsAsync.mockResolvedValue({ status: 'denied' } as never);
 
     await expect(registerForPushNotifications()).resolves.toBeNull();
+  });
+
+  it('asks once: after a no, later launches never ask again', async () => {
+    mockedNotifications.getPermissionsAsync.mockResolvedValue({ status: 'denied' } as never);
+    mockedNotifications.requestPermissionsAsync.mockResolvedValue({ status: 'denied' } as never);
+    await registerForPushNotifications();
+    await registerForPushNotifications();
+    expect(mockedNotifications.requestPermissionsAsync).toHaveBeenCalledTimes(1);
+  });
+
+  it('registers after a no once the phone settings allow it, without asking', async () => {
+    mockStore.set('duncit.push.asked', '1');
+    mockedNotifications.getPermissionsAsync.mockResolvedValue({ status: 'granted' } as never);
+    mockedNotifications.getExpoPushTokenAsync.mockResolvedValue({ data: 'later' } as never);
+    await expect(registerForPushNotifications()).resolves.toBe('later');
+    expect(mockedNotifications.requestPermissionsAsync).not.toHaveBeenCalled();
+    await expect(pushAllowed()).resolves.toBe(true);
   });
 
   it('configures an Android channel', async () => {

@@ -4,6 +4,7 @@ import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { useLocation } from 'react-router';
 import { useTranslation } from '../i18n/useTranslation';
+import { rememberOpenInAppDismissal, wasOpenInAppDismissed } from '../lib/open-in-app-dismissal';
 import { Box, Paper, Stack, Typography } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import InstallMobileIcon from '@mui/icons-material/InstallMobile';
@@ -50,14 +51,13 @@ function packageFromStoreUrl(url: string | null | undefined): string | null {
 /**
  * Mobile-only "open in app" bar: a shared mWeb link opens the installed app via
  * the duncit:// deep link (same path — native linking mirrors mWeb routes);
- * without the app the store link downloads it. Dismissal is deliberately NOT
- * persisted — it hides the bar for the current visit and comes back on the next
- * load, so the install prompt keeps reaching users who never chose the app.
+ * without the app the store link downloads it. Closing it is an answer: this
+ * browser remembers it, and the bar does not come back.
  */
 export default function OpenInAppBanner() {
   const { t } = useTranslation();
   const location = useLocation();
-  const [dismissed, setDismissed] = useState(false);
+  const [dismissed, setDismissed] = useState(wasOpenInAppDismissed);
   const paperRef = useRef<HTMLDivElement | null>(null);
   const mobile = isMobileUa();
   const { data } = useQuery<any>(APP_VERSION_INFO, { skip: !mobile || dismissed, fetchPolicy: 'cache-first' });
@@ -89,7 +89,10 @@ export default function OpenInAppBanner() {
     ? data?.appVersionInfo?.ios_store_url
     : data?.appVersionInfo?.android_store_url;
 
-  const dismiss = () => setDismissed(true);
+  const dismiss = () => {
+    setDismissed(true);
+    rememberOpenInAppDismissal();
+  };
 
   const openInApp = () => {
     /*

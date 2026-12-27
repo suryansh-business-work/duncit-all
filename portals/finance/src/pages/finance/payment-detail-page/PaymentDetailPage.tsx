@@ -9,6 +9,7 @@ import AmountBreakupCard from './AmountBreakupCard';
 import RentalBreakupCard from './RentalBreakupCard';
 import PaymentSection from './PaymentSection';
 import RefundSection from './RefundSection';
+import PayoutsReleasedAlert from './PayoutsReleasedAlert';
 import CheckoutTabs from './CheckoutTabs';
 import CoinsCard from './CoinsCard';
 import CouponCard from './CouponCard';
@@ -56,6 +57,12 @@ function PaymentDetailBody({ detail, formatDateTime }: Readonly<Props>) {
         </Stack>
 
         <RentalBreakupCard payment={detail.payment} />
+
+        <PayoutsReleasedAlert
+          copyKey="finance.payment.refundedAfterPayout"
+          payouts={detail.reversal?.payouts}
+          currencySymbol={p.currency_symbol}
+        />
 
         <RefundSection
           paymentDocId={p.id}

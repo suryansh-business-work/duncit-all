@@ -21,6 +21,7 @@ export const NearbyPodsDocument = gql(`
         pod_end_date_time
         pod_type
         pod_amount
+        mandatory_charges_total
         no_of_spots
         pod_attendees
         seats_taken

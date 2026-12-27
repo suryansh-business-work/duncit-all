@@ -132,6 +132,18 @@ export const PAYMENT_LOGS_PDF = gql`
   }
 `;
 
+/** What the refund dialog warns about: payouts already made for the booking's pod. */
+export const RELEASED_PAYOUTS = gql`
+  query PaymentReleasedPayouts($id: ID!) {
+    paymentDetail(payment_doc_id: $id) {
+      released_payouts {
+        release_id
+        amount
+      }
+    }
+  }
+`;
+
 export const REFUND_PAYMENT = gql`
   mutation RefundPayment($id: ID!, $reason: String) {
     refundPayment(payment_doc_id: $id, reason: $reason) {

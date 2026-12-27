@@ -84,6 +84,8 @@ const CONFIRM_FIELDS = new Set([
   'setLearningVideosStatus',
   // Sends ₹1 to a partner's saved bank account or UPI ID through Razorpay: real money leaves Duncit.
   'startRecordBankCheck',
+  // Not accepting gives up the caller's own paid booking: the seat, the ticket and its unsent products go.
+  'answerPodScheduleChange',
   // Rings a partner's own phone through Duncit's line, recorded: a real call to a real person.
   'startEngagementCall',
   // Pushes a notice to every phone on an older version of an app: real people, at once.

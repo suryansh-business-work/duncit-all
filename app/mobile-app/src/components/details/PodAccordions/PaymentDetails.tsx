@@ -10,12 +10,22 @@ export function PaymentDetails({
   isFree,
   gstPct,
   currency,
-}: Readonly<{ amount: number; isFree: boolean; gstPct: number; currency: string }>) {
+  venueDue = 0,
+}: Readonly<{
+  amount: number;
+  isFree: boolean;
+  gstPct: number;
+  currency: string;
+  /** What every guest also pays at the venue; 0 when nothing is mandatory. */
+  venueDue?: number;
+}>) {
   const { t } = useTranslation();
   if (isFree || amount <= 0) {
     return (
       <Text fontSize={13.5} color="$muted">
-        {t('mweb.podDetails.freeToJoin')}
+        {venueDue > 0
+          ? t('mweb.podDetails.freeToJoinPayAtVenue', { vars: { amount: `${currency}${venueDue}` } })
+          : t('mweb.podDetails.freeToJoin')}
       </Text>
     );
   }
@@ -51,6 +61,11 @@ export function PaymentDetails({
       {taxed ? (
         <Text fontSize={11.5} color="$muted">
           {t('mweb.podDetails.inclusiveOfGst')}
+        </Text>
+      ) : null}
+      {venueDue > 0 ? (
+        <Text testID="pod-payment-venue-due" fontSize={13.5} color="$color">
+          {t('mweb.podDetails.plusPayAtVenue', { vars: { amount: `${currency}${venueDue}` } })}
         </Text>
       ) : null}
     </YStack>

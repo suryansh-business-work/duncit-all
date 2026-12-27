@@ -133,6 +133,12 @@ afterEach(() => {
 });
 
 describe('ExplorePodCard', () => {
+  it('puts the charge every guest pays at the venue where "Free spot" was', () => {
+    setup({ pod: { pod_type: 'FREE', pod_amount: 0, mandatory_charges_total: 150 } });
+    expect(screen.getByTestId('explore-join-bar')).toHaveTextContent('₹150');
+    expect(screen.queryByText('Free spot')).not.toBeInTheDocument();
+  });
+
   it('renders active pod: join label with spots, like/comment counts, CTA', () => {
     setup();
     expect(screen.getByTestId('reel-video')).toHaveTextContent('video:https://cdn/reel.mp4');

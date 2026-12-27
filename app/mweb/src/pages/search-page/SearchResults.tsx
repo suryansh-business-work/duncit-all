@@ -3,6 +3,7 @@ import { Box, CircularProgress, Stack } from '@mui/material';
 import SortIcon from '@mui/icons-material/SwapVert';
 import FilterIcon from '@mui/icons-material/TuneOutlined';
 import { DuncitButton } from '@duncit/buttons';
+import PodOrderingLink from '../../components/PodOrderingLink';
 import SearchResultsSection from './SearchResultsSection';
 import SearchSortMenu from './SearchSortMenu';
 import SearchFilterSheet from './SearchFilterSheet';
@@ -111,6 +112,8 @@ export default function SearchResults({
           Filter
         </DuncitButton>
       </Stack>
+
+      <PodOrderingLink />
 
       {loading && isEmpty ? (
         <Box data-testid="search-results-loading" sx={{ display: 'flex', justifyContent: 'center', py: 4 }}>

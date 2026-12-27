@@ -57,6 +57,25 @@ export const PRIVACY_BUNDLE: NestedCatalogue = {
     signup: {
       marketingOptIn: 'Send me offers, new pods and news from Duncit by email and WhatsApp. I can stop this any time.',
     },
+    // Offers and news: one switch per channel, each beside the sentence the person agrees to.
+    marketing: {
+      title: 'Offers and news',
+      summary: 'Email, WhatsApp and notifications',
+      subtitle: 'Choose where offers and news from Duncit can reach you.',
+      always: 'Booking updates, messages and other alerts about your account are not affected.',
+      email: 'Send me offers, new pods and news from Duncit by email. I can stop this any time.',
+      whatsapp: 'Send me offers, new pods and news from Duncit on WhatsApp. I can stop this any time.',
+      push: 'Send me offers, new pods and news from Duncit as notifications. I can stop this any time.',
+      agreedOn: 'You said yes on {date}.',
+      notAsked: 'This is on, but you have not told us yes or no yet.',
+      agree: 'Yes, keep it on',
+      phoneOff: 'Notifications from Duncit are turned off on this phone. You can turn them on in the phone settings.',
+      openSettings: 'Open settings',
+      noEmail: 'Add an email address to your account to choose this.',
+      noNumber: 'Add a phone number to your account to choose this.',
+      loadFailed: 'Could not load your choices. Please try again.',
+      saveFailed: 'Could not save your choice. Please try again.',
+    },
     // Shown before the first contacts sync on either app.
     contacts: {
       title: 'Before you sync your contacts',

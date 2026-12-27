@@ -170,6 +170,7 @@ export default function BackoutRefundInfoCards({ request, sym }: Readonly<Props>
           label={t('finance.backoutRefund.refundPayable')}
           value={request.refund_amount == null ? '—' : money(sym, request.refund_amount)}
         />
+        <InfoRow variant="split" label={t('finance.backoutRefund.refundDueBy')} value={fmtDate(request.refund_due_at)} />
         <InfoRow variant="split" label={t('finance.backoutRefund.processedAt')} value={fmtDate(request.refund_processed_at)} />
       </InfoCard>
     </Stack>

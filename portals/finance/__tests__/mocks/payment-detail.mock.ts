@@ -46,6 +46,10 @@ export type RefundSectionMock = Typed<Omit<PaymentRefundSection, 'entries' | 'ev
   events: RefundEventMock[];
 };
 
+export type ReversalMock = Typed<{ id: string }, 'PaymentReversal'> & {
+  payouts: Typed<{ release_id: string; amount: number }, 'PaymentReleasedPayout'>[];
+};
+
 type DetailNodes =
   | 'payment'
   | 'steps'
@@ -55,7 +59,8 @@ type DetailNodes =
   | 'pod_booking'
   | 'product_orders'
   | 'gift_card'
-  | 'refunds';
+  | 'refunds'
+  | 'reversal';
 
 export type PaymentDetailMock = Typed<Omit<PaymentDetail, DetailNodes>, 'PaymentDetail'> & {
   payment: DetailPaymentMock;
@@ -67,6 +72,7 @@ export type PaymentDetailMock = Typed<Omit<PaymentDetail, DetailNodes>, 'Payment
   product_orders: ProductOrderMock[];
   gift_card: GiftCardMock | null;
   refunds: RefundSectionMock[];
+  reversal: ReversalMock | null;
 };
 
 export const PAID_AT = '2026-09-01T10:00:00.000Z';
@@ -271,7 +277,15 @@ export const makePaymentDetail = (over: Partial<PaymentDetailMock> = {}): Paymen
   // Nothing refunded: the Refund area is hidden. Every fixture carries the
   // field, because the page's one query selects it.
   refunds: [],
+  reversal: null,
   ...over,
+});
+
+/** What Finance is told after a refund of a pod that had already paid its partners. */
+export const makeReversal = (amounts: number[]): ReversalMock => ({
+  __typename: 'PaymentReversal',
+  id: 'rev1',
+  payouts: amounts.map((amount, index) => ({ __typename: 'PaymentReleasedPayout', release_id: `rel${index}`, amount })),
 });
 
 export const REFUND_PAID_AT = '2026-09-03T08:15:00.000Z';

@@ -49,6 +49,13 @@ describe('PodBookingBar', () => {
     expect(screen.getByText('Free')).toBeOnTheScreen();
   });
 
+  it('never calls a pod with a compulsory venue charge plainly free, and counts it for every guest', () => {
+    const charged = { ...pod, mandatory_charges_total: 150 } as PodDetail;
+    renderBar({ pod: charged, isFree: true, seats: 2 });
+    expect(screen.queryByText('Free')).toBeNull();
+    expect(screen.getByText(/₹300/)).toBeOnTheScreen();
+  });
+
   it('disables the CTA when the pod is full', () => {
     const onCheckout = jest.fn();
     renderBar({ onCheckout, membershipState: ms({ can_join: false }) });

@@ -8,10 +8,12 @@
  *                      might yet turn out to have been unnecessary — it is HELD
  *   at / after it      the cancellation is final, so the refund is RELEASED
  *
- * That is why there is no second deadline setting to keep in step with the
- * first. Revoking before the start cancels a held refund outright and the money
- * never leaves; the sweep below pays every held refund the moment its pod's
- * start passes. With the setting off nothing here runs at all and a
+ * One cap sits on top: a hold never outlasts the refund window guests are quoted
+ * (Finance > refund_processing_days). A pod cancelled a month ahead pays its
+ * guests inside that window; revoking it later voids those bookings, as any
+ * refund already paid does. Revoking while a refund is still held cancels it
+ * outright and the money never leaves; the sweep below pays every held refund
+ * the moment it comes due. With the setting off nothing here runs at all and a
  * cancellation refunds immediately, exactly as it always did.
  *
  * A held payment stays `SUCCESS` on purpose: the money genuinely is still
@@ -23,6 +25,7 @@
 import { PodModel } from './pod.model';
 import { PaymentModel } from '@modules/finance/payment/payment.model';
 import { sendSoon } from '@modules/finance/payment/payment.gatewayRefund';
+import { getFinanceSettings, refundProcessingDaysOf } from '@modules/finance/finance/finance.model';
 import { settingsService } from '@modules/platform/settings/settings.service';
 import { returnCancellationMoney } from './pod.refundMoney';
 import { sendPodRefundEmail } from '@services/email/email.service';
@@ -31,6 +34,7 @@ import { startClusterJob } from '@utils/clusterJob';
 
 const SWEEP_INTERVAL_MS = 5 * 60_000;
 const FIRST_SWEEP_DELAY_MS = 60_000;
+const DAY_MS = 24 * 60 * 60_000;
 
 const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 
@@ -63,12 +67,18 @@ export function isRevokeWindowOpen(
  * Null in three cases that all mean the same thing: the operator has not asked
  * for holds, the pod has no usable start, or its start is already behind us —
  * and a cancellation that can never be revoked has nothing to wait for.
+ *
+ * Otherwise the pod's start, or the end of the quoted refund window when that
+ * comes first: a refund is owed whatever happens to the pod later.
  */
 export async function refundHoldReleaseAt(pod: {
   pod_date_time?: PodStartValue;
 }): Promise<Date | null> {
   if (!(await settingsService.getPodCancelRefundHold())) return null;
-  return isRevokeWindowOpen(pod) ? podRevokeDeadline(pod) : null;
+  const start = podRevokeDeadline(pod);
+  if (!start || !isRevokeWindowOpen(pod)) return null;
+  const windowEnd = Date.now() + refundProcessingDaysOf(await getFinanceSettings()) * DAY_MS;
+  return new Date(Math.min(start.getTime(), windowEnd));
 }
 
 /**
@@ -201,7 +211,7 @@ async function releaseHeldRefund(payment: any): Promise<boolean> {
 }
 
 /**
- * One sweep: pay every held refund whose pod has started. Exported so it can be
+ * One sweep: pay every held refund that has come due. Exported so it can be
  * run on demand. Returns how many refunds this run released.
  *
  * The query reads PAYMENTS, not pods: the due date is stamped on the hold, so

@@ -12,6 +12,9 @@ export const newsletterTypeDefs = /* GraphQL */ `
     email: String!
     source: NewsletterSource!
     unsubscribed_at: String
+    "The words beside the box they ticked. Empty when the form had no box, or before this was recorded."
+    consent_wording: String!
+    consent_at: String
     created_at: String!
     updated_at: String!
   }
@@ -27,6 +30,8 @@ export const newsletterTypeDefs = /* GraphQL */ `
   input SubscribeNewsletterInput {
     email: String!
     source: NewsletterSource
+    "The words beside the box they ticked, exactly as shown. Kept as the proof of their yes."
+    consent_wording: String
     "Human check, required only when nobody is signed in. See the captchaChallenge query."
     captcha_token: String
     captcha_answer: String

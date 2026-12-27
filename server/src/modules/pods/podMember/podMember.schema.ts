@@ -320,6 +320,8 @@ export const podMemberTypeDefs = /* GraphQL */ `
     pending_refund_parts: [BackoutRefundPart!]!
     "Set once Finance processed EVERY part of the refund (one refund per request)."
     refund_processed_at: String
+    "When the refund must be paid by, from the day the spot was refilled. Null while nothing is owed."
+    refund_due_at: String
     "Immutable, chronological Backout lifecycle timeline."
     events: [BackoutEvent!]!
     """
@@ -420,7 +422,34 @@ export const podMemberTypeDefs = /* GraphQL */ `
     page_size: Int!
   }
 
+  enum PodScheduleDecision {
+    ACCEPTED
+    CANCELLED
+  }
+
+  """
+  A pod the caller paid for has moved to another time or venue. They may keep
+  the spot or give it up for a full refund until the pod starts; no answer keeps it.
+  """
+  type PodScheduleChange {
+    "Changes when the pod moves again, so an answer always fits what was shown."
+    id: ID!
+    pod_id: ID!
+    previous_date_time: String
+    "Blank for an online pod."
+    previous_venue_name: String!
+    new_date_time: String!
+    new_venue_name: String!
+    "Null until the guest answers."
+    decision: PodScheduleDecision
+    "Before an answer: what giving the spot up pays back. After: what was paid back."
+    refund_amount: Float!
+    currency_symbol: String!
+  }
+
   extend type Query {
+    "The caller's open choice on a pod that moved after they paid. Null when there is none to make."
+    myPodScheduleChange(pod_doc_id: ID!): PodScheduleChange
     myPodMemberships(status: MembershipStatus): [PodMember!]!
     """
     The caller's JOINED pods whose time overlaps any of pod_doc_ids — asked just
@@ -473,6 +502,13 @@ export const podMemberTypeDefs = /* GraphQL */ `
     On a free pod backoutPod does the same thing, for installed app builds.
     """
     cancelFreeSpot(pod_doc_id: ID!): PodMember!
+    """
+    Answer myPodScheduleChange: accept keeps the booking, otherwise it is
+    cancelled and everything paid is refunded, with no back-out deduction.
+    Idempotent. Errors: CONFLICT (moved again, already answered or refunded),
+    BAD_REQUEST (pod started), ALREADY_CHECKED_IN.
+    """
+    answerPodScheduleChange(pod_doc_id: ID!, change_id: ID!, accept: Boolean!): PodScheduleChange!
     "Keep My Spot — cancel an in-process backout and restore the booking (seat must still be free)."
     cancelBackoutPod(pod_doc_id: ID!, backout_id: ID): PodMember!
     redeemPodReferral(token: String!): PodMember!

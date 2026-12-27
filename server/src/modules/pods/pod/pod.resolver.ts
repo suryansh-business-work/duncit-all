@@ -27,6 +27,7 @@ import { websiteUpcomingPods } from './pod.websiteRail';
 import { podMinAdvanceDaysFor } from './pod.minAdvance';
 import { podMinPeople, type MinPeoplePod } from './pod.minPeople';
 import { listPodViewers } from './pod.views';
+import { mandatoryChargesTotal, type StoredCharge } from './pod.placeCharges';
 import { websitePodPage, websitePodSitemap } from './pod.websitePage';
 import { canSeeHidden } from '@utils/hidden';
 import { consoleReaders } from '@modules/portals/console-access';
@@ -90,6 +91,7 @@ export const podResolvers = {
     is_hidden: (parent: HiddenPodParent): boolean => !!parent.is_hidden,
     hidden_by_club: (parent: HiddenPodParent): boolean => !!parent.hidden_by_club,
     is_test: (parent: { is_test?: boolean | null }): boolean => !!parent.is_test,
+    mandatory_charges_total: (parent: { place_charges?: StoredCharge[] | null }): number => mandatoryChargesTotal(parent.place_charges),
     // The multi-ticket discount was removed. App versions already in the stores
     // still select these non-null fields, so they always answer "off".
     ticket_discount_enabled: (): boolean => false,

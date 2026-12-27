@@ -6,6 +6,7 @@ import GroupsRoundedIcon from '@mui/icons-material/GroupsRounded';
 import EventRoundedIcon from '@mui/icons-material/EventRounded';
 import VerifiedIcon from '@mui/icons-material/Verified';
 import { usePricing } from '../../hooks/usePricing';
+import { podPriceLabel } from '../../utils/podPrice';
 import { formatDateTime } from '../../utils/dateFormat';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -74,7 +75,6 @@ export default function ExplorePodOverlay({ pod, club, location }: Readonly<Prop
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { format } = usePricing();
-  const isFree = pod.pod_type === 'FREE';
   const description: string = pod.pod_description ?? '';
 
   return (
@@ -147,7 +147,7 @@ export default function ExplorePodOverlay({ pod, club, location }: Readonly<Prop
             alignItems: "center",
             flexWrap: "wrap"
           }}>
-          <Chip data-testid="explore-price-chip" label={isFree ? 'Free' : format(pod.pod_amount)} sx={CHIP_SX} />
+          <Chip data-testid="explore-price-chip" label={podPriceLabel(pod, format, t)} sx={CHIP_SX} />
           {pod.pod_date_time && (
             <Chip data-testid="explore-date-chip" icon={<EventRoundedIcon />} label={formatDateTime(pod.pod_date_time)} sx={CHIP_SX} />
           )}

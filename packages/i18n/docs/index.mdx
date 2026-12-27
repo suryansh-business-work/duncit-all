@@ -352,6 +352,13 @@ recipient's language from `profile.locale` — no call site passes a locale.
 `bookingTerms.*`: the parties (blank ones left out), the refund rules, the policy link and the line
 that paying is agreeing. `spot` is `null` when no spot is paid for, which drops the rules.
 
+## A pod that moved — `schedule-change`
+
+`scheduleChangeCopy(t, facts)` words the card a guest answers when a pod they paid for moved to another
+time or venue: the plan before and now, the two buttons, what saying nothing does, and the confirm step.
+Pass the facts already formatted; a blank `refund` drops every promise of money.
+`scheduleChangeAnswered(t, decision, refund)` is the line shown once they answered. Keys: `bookingTerms.moved.*`.
+
 ## Duncit's social profiles — `brand-social`
 
 The words around `brandSocialLinks`, so every surface says the same thing. Each takes the surface's `t` and

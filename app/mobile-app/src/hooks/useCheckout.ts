@@ -259,6 +259,7 @@ export function useCheckout(podId: string, seats = 1) {
     couponCode?: string | null,
     redeemCoins = 0,
     selectedRentals: RentalSelection[] = [],
+    expectedTotal?: number,
   ) => ({
     pod_id: podId || null,
     amount,
@@ -276,6 +277,8 @@ export function useCheckout(podId: string, seats = 1) {
     redeem_coins: redeemCoins,
     // Rented items: ids and quantities only — the server prices them, charged in full.
     selected_rentals: selectedRentals,
+    // The amount on the Pay button: the server refuses to charge anything else.
+    expected_total: expectedTotal,
   });
 
   const pay = async (
@@ -284,13 +287,14 @@ export function useCheckout(podId: string, seats = 1) {
     couponCode?: string | null,
     redeemCoins = 0,
     selectedRentals: RentalSelection[] = [],
+    expectedTotal?: number,
   ): Promise<CheckoutPayment> => {
     await maybeSaveMainAddress(values, me);
     const data = await graphqlRequest(
       MobileDummyCheckoutDocument,
       {
         input: {
-          ...contactInput(values, amount, couponCode, redeemCoins, selectedRentals),
+          ...contactInput(values, amount, couponCode, redeemCoins, selectedRentals, expectedTotal),
           simulate_failure: values.simulate_failure,
         },
       },
@@ -305,11 +309,21 @@ export function useCheckout(podId: string, seats = 1) {
     couponCode?: string | null,
     redeemCoins = 0,
     selectedRentals: RentalSelection[] = [],
+    expectedTotal?: number,
   ): Promise<RazorpayOrder> => {
     await maybeSaveMainAddress(values, me);
     const data = await graphqlRequest(
       MobileCreateRazorpayOrderDocument,
-      { input: contactInput(values, amount, couponCode, redeemCoins, selectedRentals) },
+      {
+        input: contactInput(
+          values,
+          amount,
+          couponCode,
+          redeemCoins,
+          selectedRentals,
+          expectedTotal,
+        ),
+      },
       { auth: true },
     );
     return data.createRazorpayOrder;

@@ -13,6 +13,7 @@ import { appDateTime, getAppTimeZone } from '@utils/app-time';
 import type { TableQueryInput } from '@utils/table-query';
 import { paymentService } from './payment.service';
 import type { PaymentShop } from './payment.source';
+import type { PodScope } from '../financeScope';
 import {
   PAYMENT_LOGS_PDF_MAX_ROWS,
   capLine,
@@ -75,14 +76,15 @@ export const paymentLogsTitle = (shop?: PaymentShop | null): string => {
  */
 export async function fetchPaymentLogRows(
   query: TableQueryInput | null | undefined,
-  shop: PaymentShop | null | undefined
+  shop: PaymentShop | null | undefined,
+  scope: PodScope = null
 ): Promise<{ rows: PaymentLogRow[]; total: number }> {
   const rows: PaymentLogRow[] = [];
   let total = 0;
   let page = 1;
   while (rows.length < PAYMENT_LOGS_PDF_MAX_ROWS) {
     const input = { ...query, page, page_size: PAGE_SIZE };
-    const result = shop ? await paymentService.tableForShop(shop, input) : await paymentService.table(input);
+    const result = shop ? await paymentService.tableForShop(shop, input, scope) : await paymentService.table(input, scope);
     total = result.total;
     if (result.rows.length === 0) break;
     rows.push(...result.rows);
@@ -341,9 +343,12 @@ export async function renderPaymentLogsPdf(
  * The caller (the resolver) has already checked the same read roles the table
  * itself needs; this only reads what the table reads.
  */
-export async function paymentLogsPdf(args: { query?: TableQueryInput | null; shop?: PaymentShop | null }): Promise<string> {
+export async function paymentLogsPdf(
+  args: { query?: TableQueryInput | null; shop?: PaymentShop | null },
+  scope: PodScope = null
+): Promise<string> {
   const [{ rows, total }, settings] = await Promise.all([
-    fetchPaymentLogRows(args.query, args.shop),
+    fetchPaymentLogRows(args.query, args.shop, scope),
     getFinanceSettings(),
   ]);
   const pdf = await renderPaymentLogsPdf(

@@ -1,5 +1,6 @@
 import type { Types } from 'mongoose';
 import { ExpoPushTokenModel, PushSubscriptionModel } from '@modules/engagement/notification/notification.model';
+import { promotionalPushOff } from '@modules/content/marketingConsent/pushPreference.service';
 import { oneOf } from '@utils/one-of';
 import { NOBODY_BY_HAND, standing, type ByHand } from '../campaignByHand';
 import { accountsBehind, type CampaignPerson, type IsExcluded } from '../campaignPeople';
@@ -18,7 +19,7 @@ export interface AppReach extends ReachPlan {
   no_account: number;
   /** How many of the people reached each chosen device can push to. */
   push: Record<CampaignDevice, number>;
-  /** Reached with no push on a chosen device: they see it when they open the app. */
+  /** Reached with no push on a chosen device, or by somebody who switched promotional push off: they see it when they open the app. */
   without_push: number;
 }
 
@@ -55,7 +56,8 @@ function usesOne(account: CampaignPerson, push: ReadonlySet<CampaignDevice> | un
  */
 export async function appPlan(people: readonly CampaignPerson[], { isExcluded, devices, byHand = NOBODY_BY_HAND }: AppReachOptions): Promise<AppReach> {
   const behind = await accountsBehind(people);
-  const push = await pushDevices([...new Set(behind.values())].map((account) => account.id));
+  const ids = [...new Set(behind.values())].map((account) => account.id);
+  const [push, off] = await Promise.all([pushDevices(ids), promotionalPushOff(ids)]);
   const plan: AppReach = { send: [], skip: [], accounts: 0, no_account: 0, push: { WEB: 0, ANDROID: 0, IOS: 0 }, without_push: 0 };
   const taken = new Set<string>();
   const held = heldBy(people, byHand.isRemoved, (person) => behind.get(person)?.id.toHexString() ?? '');
@@ -89,7 +91,7 @@ export async function appPlan(people: readonly CampaignPerson[], { isExcluded, d
       continue;
     }
     plan.send.push({ person, address: key, name: account.name || person.name });
-    const on = devices.filter((device) => push.get(key)?.has(device));
+    const on = devices.filter((device) => !off.has(key) && push.get(key)?.has(device));
     for (const device of on) plan.push[device] += 1;
     if (on.length === 0) plan.without_push += 1;
   }

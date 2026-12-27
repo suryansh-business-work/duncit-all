@@ -92,7 +92,7 @@ const makeBill = (over: Record<string, any> = {}) => ({
   amount: 1000,
   base: 1000,
   breakup: { total: 1180, currency: '₹' },
-  coins: { applied: 30 },
+  coins: { applied: 30, effectiveTotal: 970 },
   payBreakup: null,
   coinSummary: null,
   discounts: [],
@@ -215,12 +215,20 @@ describe('CheckoutFlow dummy gateway', () => {
       redeem_coins: 30,
       coupon_code: null,
       selected_rentals: [],
+      expected_total: 970,
       simulate_failure: false,
     });
     expect(input.billing.line1).toBe('1 St');
     expect(ctx.session.finishSuccess).toHaveBeenCalledWith({ status: 'SUCCESS', id: 'pay1' });
     expect(ctx.session.setError).toHaveBeenCalledWith(null);
     expect(ctx.session.setSubmitting).toHaveBeenLastCalledWith(false);
+  });
+
+  it('sends the amount on the Pay button with rented items on top', async () => {
+    const rentals = { blocked: false, selections: [{ rental_id: 'r1', quantity: 1 }], settings: undefined, totals: { count: 1, total: 250 } };
+    flow(makeCtx({ rentals }));
+    await pay();
+    expect(h.dummy.mock.calls[0][0].variables.input).toMatchObject({ expected_total: 1220, selected_rentals: rentals.selections });
   });
 
   it('reports a failed payment and sends the applied coupon code only when it was accepted', async () => {

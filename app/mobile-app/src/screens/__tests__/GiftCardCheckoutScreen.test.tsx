@@ -136,7 +136,7 @@ describe('GiftCardCheckoutScreen — summary', () => {
 
   it('summarises the design, who it is for and the total', () => {
     renderWithProviders(<GiftCardCheckoutScreen />);
-    expect(mockedCheckout).toHaveBeenCalledWith(mockSelection);
+    expect(mockedCheckout).toHaveBeenCalledWith(mockSelection, 500);
     expect(screen.getAllByText('Pet Lovers').length).toBeGreaterThan(0);
     expect(screen.getByTestId('gift-card-checkout-recipient')).toHaveTextContent(
       fallbackT('mweb.giftCards.checkoutFor', { vars: { who: 'friend@example.com' } }),

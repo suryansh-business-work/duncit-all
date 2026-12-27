@@ -1,7 +1,7 @@
-import { formatMoney } from '@duncit/utils';
+import { formatMoney, placeChargesTotal } from '@duncit/utils';
 import { linesToMedia } from '../build-input';
 import { fallbackT, type Translate } from '../i18n/useTranslation';
-import type { PodFormData, PodFormValues } from '../types';
+import type { PodFormData, PodFormValues, PodPlaceCharge } from '../types';
 
 export interface PodPreviewMedia {
   url: string;
@@ -30,7 +30,7 @@ export interface PodPreviewModel {
   offers: string[];
   perks: string[];
   hashtags: string[];
-  charges: { label: string; amount: number; note: string }[];
+  charges: PodPlaceCharge[];
   paymentTerms: string;
 }
 
@@ -67,9 +67,15 @@ function whenLine(formatter: PodFormData['dateFormatter'], start: Date | null, e
   return `${day} – ${formatter.formatTime(end)}`;
 }
 
-function priceLine(t: Translate, isFree: boolean, amount: number, symbol: string | undefined): string {
-  if (isFree) return t('podForm.preview.free');
-  return formatMoney(Number(amount) || 0, { symbol: symbol || '₹' });
+function priceLine(t: Translate, isFree: boolean, values: PodFormValues, symbol: string | undefined): string {
+  const money = (amount: number) => formatMoney(Number(amount) || 0, { symbol: symbol || '₹' });
+  const price = isFree ? t('podForm.preview.free') : money(values.pod_amount);
+  const due = placeChargesTotal(values.place_charges.filter((charge) => charge.is_mandatory));
+  if (due <= 0) return price;
+  const amount = money(due);
+  return isFree
+    ? t('podForm.placeChargesField.atVenue', { vars: { amount } })
+    : t('podForm.placeChargesField.pricePlusAtVenue', { vars: { price, amount } });
 }
 
 /** Spots as the card writes them: capacity, or the "not set yet" dash. */
@@ -106,7 +112,7 @@ export function buildPodPreview(
     isVirtual,
     modeText: isVirtual ? 'Virtual' : 'Physical',
     isFree,
-    priceText: priceLine(t, isFree, values.pod_amount, data.finance?.currency_symbol),
+    priceText: priceLine(t, isFree, values, data.finance?.currency_symbol),
     whenText: whenLine(data.dateFormatter, values.pod_date_time, values.pod_end_date_time),
     spotsTotal,
     spotsText: spotsLine(spotsTotal),

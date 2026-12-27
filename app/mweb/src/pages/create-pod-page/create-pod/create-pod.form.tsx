@@ -131,6 +131,7 @@ export function makeCreatePodSchema(
               .min(0)
               .max(100000),
             note: z.string().trim().max(200),
+            is_mandatory: z.boolean().nullish(),
           })
         )
         .max(10),

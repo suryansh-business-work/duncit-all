@@ -35,6 +35,8 @@ interface BuildContext {
   pickedContact?: PickedContact | null;
   /** Duncit Coins the buyer asked to redeem — the server re-clamps it. */
   redeemCoins?: number;
+  /** The amount on the Pay button: the server refuses to charge anything else. */
+  expectedTotal: number;
 }
 
 /** A saved address-book entry carries its own recipient. Returns null when the
@@ -100,6 +102,7 @@ export function buildProductCheckoutInput(
     checkout_url: CHECKOUT_URL,
     coupon_code: ctx.couponCode,
     redeem_coins: ctx.redeemCoins ?? 0,
+    expected_total: ctx.expectedTotal,
   };
   return { input, simulate_failure: values.simulate_failure };
 }

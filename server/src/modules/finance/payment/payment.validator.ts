@@ -168,8 +168,12 @@ const contactFields = () => ({
   checkout_url: checkoutUrl(),
 });
 
+/** The total the buyer was looking at; undeclared, it would be dropped and never compared. */
+const expectedTotal = () => num(finite().check(gte(0)).nullable(), { default: null });
+
 const podCheckoutHead = {
   pod_id: nullableText(),
+  expected_total: expectedTotal(),
   amount: amount(),
   seats: optionalSeats(),
   redeem_coins: optionalRedeemCoins(),
@@ -212,6 +216,7 @@ export const verifyRazorpaySchema = obj(
 // enforced by the GraphQL input type; the array itself just can't be empty.
 const productCheckoutFields = {
   items: cartItems(),
+  expected_total: expectedTotal(),
   redeem_coins: optionalRedeemCoins(),
   description: str(z.string().check(maxLen(300)), { transforms: [trim], default: 'Product order' }),
   ...contactFields(),
@@ -262,6 +267,7 @@ export const productShippingQuoteSchema = obj(
 // (scope_type + scope_category_id — apps installed before the catalogue), which
 // keeps working unchanged. purchaseFacts tells them apart.
 const giftCardCheckoutFields = {
+  expected_total: expectedTotal(),
   scope_type: str(z.enum(GIFT_CARD_SCOPES).nullable(), { oneOf: GIFT_CARD_SCOPES, default: null }),
   scope_category_id: nullableText(),
   design_id: nullableText(64),

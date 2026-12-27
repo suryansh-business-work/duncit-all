@@ -31,7 +31,9 @@ const fullProduct = {
   breadth_cm: 60,
   weight_kg: 1.2,
   unit_cost: 1499,
-  selling_price: 1799,
+  mrp: 1799,
+  expiry_date: '2027-01-31T00:00:00.000Z',
+  return_window_days: 7,
   variants: [
     {
       id: 'var-1',
@@ -39,6 +41,7 @@ const fullProduct = {
       color: 'Blue',
       size_label: 'M',
       unit_cost: 1499,
+      mrp: null,
       inventory_count: 10,
       images: ['https://img/var1.jpg'],
     },
@@ -48,6 +51,7 @@ const fullProduct = {
       color: 'Red',
       size_label: 'L',
       unit_cost: 1999,
+      mrp: null,
       inventory_count: 3,
       images: [],
     },
@@ -147,6 +151,9 @@ describe('ProductDetailPage', () => {
     expect(screen.getByText('Size')).toBeInTheDocument();
     expect(screen.getByText('Dimensions')).toBeInTheDocument();
     expect(screen.getByText('180 × 60 × 2 cm')).toBeInTheDocument();
+    // What a buyer is told before paying.
+    expect(screen.getByText('Best before')).toBeInTheDocument();
+    expect(screen.getByText('Returns')).toBeInTheDocument();
     // Browse-only notice — once the pod lookup has come back empty.
     expect(await screen.findByText(/purchased from a pod's shop/i)).toBeInTheDocument();
   });

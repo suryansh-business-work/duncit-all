@@ -26,6 +26,23 @@ describe('PlaceChargesField', () => {
     expect(screen.getByLabelText('Label')).toBeInTheDocument();
     expect(screen.getByLabelText('Amount (₹)')).toBeInTheDocument();
     expect(screen.getByLabelText('Note')).toBeInTheDocument();
+    // The cautious reading: a new charge is one every guest pays.
+    expect(screen.getByRole('radio', { name: 'Every guest must pay' })).toBeChecked();
+  });
+
+  it('asks who pays an older charge instead of answering for the host', async () => {
+    const user = userEvent.setup();
+    render(<Controlled initial={[{ label: 'Locker', amount: 50, note: '' }]} />);
+    const everyone = screen.getByRole('radio', { name: 'Every guest must pay' });
+    const ifUsed = screen.getByRole('radio', { name: 'Only guests who use it' });
+    expect(everyone).not.toBeChecked();
+    expect(ifUsed).not.toBeChecked();
+
+    await user.click(ifUsed);
+    expect(ifUsed).toBeChecked();
+    await user.click(everyone);
+    expect(everyone).toBeChecked();
+    expect(ifUsed).not.toBeChecked();
   });
 
   it('edits label, amount and note fields', async () => {

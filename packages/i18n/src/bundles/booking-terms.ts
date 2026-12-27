@@ -30,5 +30,25 @@ export const BOOKING_TERMS_BUNDLE: NestedCatalogue = {
     },
     policyLink: 'Read the refund and cancellation policy',
     agree: 'By paying, you agree to these terms.',
+    // A pod that moved to another time or venue after the guest paid.
+    moved: {
+      title: 'This pod has changed',
+      intro: 'Keep your spot, or give it up and get {refund} back. You can choose until the pod starts.',
+      introNoRefund: 'Keep your spot, or give it up. You can choose until the pod starts.',
+      before: 'Before',
+      now: 'Now',
+      silence: 'If you do nothing, you keep your spot.',
+      keep: 'Keep my spot',
+      leave: 'Give up my spot',
+      confirmTitle: 'Give up your spot?',
+      confirmBody:
+        'You get {refund} back the way you paid. Products bought with this booking that have not been sent are cancelled too.',
+      confirmBodyNoRefund: 'There is nothing left to refund on this booking.',
+      confirmYes: 'Give up my spot',
+      confirmNo: 'Go back',
+      kept: 'You kept your spot. See you there.',
+      left: 'You gave up your spot. {refund} is on its way back to you.',
+      leftNoRefund: 'You gave up your spot.',
+    },
   },
 };

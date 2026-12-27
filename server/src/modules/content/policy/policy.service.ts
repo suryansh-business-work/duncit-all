@@ -510,8 +510,8 @@ export const policyService = {
    *
    * Only a policy that still reads exactly as it did when the correction was
    * written is changed, so an edit Legal made in the meantime always wins. The
-   * old wording goes into the history, and everyone is asked to accept the new
-   * one, the same as after an edit in the portal.
+   * old wording goes into the history, and an acceptance of it no longer counts
+   * for the new one. Telling members is Legal's own step: the notice in the portal.
    */
   async applyRewordings(rewordings = POLICY_REWORDINGS): Promise<{ reworded: string[] }> {
     const reworded: string[] = [];

@@ -29,6 +29,7 @@ import { ensureOwnedVenue, venueSlotService } from '@modules/venues/venueSlot/ve
 import { settingsService } from '@modules/platform/settings/settings.service';
 import { accountHealthService } from '@modules/access/accountHealth/accountHealth.service';
 import { VenueSlotModel } from '@modules/venues/venueSlot/venueSlot.model';
+import { placeChargeRows } from '@modules/pods/pod/pod.placeCharges';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { logs } from '@observability/log';
 
@@ -274,11 +275,7 @@ export const autoPodToPub = (d: IAutoPod | null) => {
     what_this_pod_offers: d.what_this_pod_offers ?? [],
     available_perks: d.available_perks ?? [],
     payment_terms: d.payment_terms ?? null,
-    place_charges: (d.place_charges ?? []).map((c) => ({
-      label: c.label,
-      amount: c.amount ?? 0,
-      note: c.note ?? null,
-    })),
+    place_charges: placeChargeRows(d.place_charges),
     products_enabled: !!d.products_enabled,
     product_requests: (d.product_requests ?? []).map((item) => ({
       product_id: String(item.product_id),

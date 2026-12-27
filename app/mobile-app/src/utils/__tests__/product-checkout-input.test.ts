@@ -108,6 +108,7 @@ describe('buildProductCheckoutInput', () => {
       items,
       mainAddress: null,
       couponCode: null,
+      expectedTotal: 230,
     });
     expect(simulate_failure).toBe(false);
     expect(input).toMatchObject({
@@ -146,7 +147,7 @@ describe('buildProductCheckoutInput', () => {
     };
     const { input } = buildProductCheckoutInput(
       { ...values, same_as_main: true },
-      { items, mainAddress, couponCode: 'TEN' },
+      { items, mainAddress, couponCode: 'TEN', expectedTotal: 230 },
     );
     expect(input.billing).toMatchObject({ line1: 'Main St 1', city: 'Delhi' });
     expect(input.shipping_address).toMatchObject({ line1: '12 Main Street' });
@@ -158,6 +159,7 @@ describe('buildProductCheckoutInput', () => {
       items,
       mainAddress: null,
       couponCode: null,
+      expectedTotal: 230,
       pickedContact: { name: 'Ravi Kumar', phone: '+91 9000000000', email: 'ravi@d.com' },
     });
     expect(input.shipping_address).toMatchObject({
@@ -170,7 +172,7 @@ describe('buildProductCheckoutInput', () => {
   it('leaves the shipping phone empty when the buyer has none on file', () => {
     const { input } = buildProductCheckoutInput(
       { ...values, phone_number: '' },
-      { items, mainAddress: null, couponCode: null, pickedContact: null },
+      { items, mainAddress: null, couponCode: null, expectedTotal: 230, pickedContact: null },
     );
     expect(input.shipping_address).toMatchObject({ phone: '' });
   });
@@ -189,7 +191,7 @@ describe('buildProductCheckoutInput', () => {
         pincode: blank,
         simulate_failure: true,
       },
-      { items, couponCode: null },
+      { items, couponCode: null, expectedTotal: 230 },
     );
     expect(simulate_failure).toBe(true);
     expect(input.shipping_address).toMatchObject({

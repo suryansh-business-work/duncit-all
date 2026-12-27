@@ -55,6 +55,13 @@ describe('pod-format', () => {
     expect(podPriceLabel(withPod({ pod_type: 'PAID', pod_amount: 250 }))).toBe('₹250');
   });
 
+  it('adds what every guest pays at the venue, and never says plain Free then', () => {
+    const free = withPod({ pod_type: 'FREE', mandatory_charges_total: 200 } as never);
+    expect(podPriceLabel(free)).toBe('₹200 at venue');
+    const paid = withPod({ pod_type: 'PAID', pod_amount: 250, mandatory_charges_total: 200 } as never);
+    expect(podPriceLabel(paid)).toBe('₹250 + ₹200 at venue');
+  });
+
   it('joins place label and detail, or returns empty', () => {
     expect(podPlaceLabel(withPod({ place_label: 'Cafe', place_detail: 'MG Road' }))).toBe(
       'Cafe · MG Road',

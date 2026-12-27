@@ -20,7 +20,7 @@ import { withTransaction } from '@utils/mongoTransaction';
 import { getFinanceSettings, nextInvoiceNumber } from '@modules/finance/finance/finance.model';
 import { coinService } from '@modules/finance/coin/coin.service';
 import { couponService } from '@modules/finance/coupon/coupon.service';
-import { PodModel } from '@modules/pods/pod/pod.model';
+import { assertBookableRow, PodModel } from '@modules/pods/pod/pod.model';
 import { podPlaceLine } from '@modules/pods/pod/pod.place';
 import { claimSeats } from '@modules/pods/pod/pod.seats.service';
 import { normalizeSeats } from '@modules/pods/pod/pod.seats';
@@ -207,6 +207,12 @@ async function claimAndRecordSeat(ctx: CoreContext, seats: number): Promise<IPod
       { extensions: { code: 'ALREADY_BOOKED' } }
     );
   }
+  // The pod can be taken down, sent back to its venue or cancelled between the
+  // checkout and the capture: money for a pod that is not on is refunded, never
+  // turned into a seat.
+  const pod = await PodModel.findById(podId).session(ctx.session ?? null);
+  if (!pod) throw new GraphQLError('This pod was cancelled before the booking was made', { extensions: { code: 'POD_NOT_BOOKABLE' } });
+  assertBookableRow(pod);
   // A failed claim aborts the whole transaction: never book a seat nobody holds.
   await claimSeats(podId, String(p.user_id), seats, ctx.session);
   step(ctx, 'SEATS_CLAIMED', 'DONE', plural(seats, 'seat', 'seats'), [podId]);
@@ -357,6 +363,12 @@ const isGroupSibling = (payment: { metadata?: Record<string, unknown> | null }) 
 
 const GROUP_SIBLING_DETAIL = 'Sent with the first date of this multi-date booking';
 
+const couponUseOf = (p: IPayment) => ({
+  payment_id: p.payment_id,
+  userId: p.user_id ? String(p.user_id) : null,
+  email: p.user_email,
+});
+
 async function runCouponLeg(ctx: CoreContext): Promise<void> {
   const code = ctx.payment.coupon_code;
   if (!code) {
@@ -375,7 +387,7 @@ async function runCouponLeg(ctx: CoreContext): Promise<void> {
   // contended only by concurrent redemptions of the same coupon, which is rare,
   // and a rolled-back payment that left a redemption counted would quietly eat a
   // use of a limited coupon. Correctness wins over contention here.
-  await couponService.recordRedemption(code, ctx.session);
+  await couponService.recordRedemption(code, couponUseOf(ctx.payment), ctx.session);
   step(ctx, 'COUPON_REDEEMED', 'DONE', code, [code]);
 }
 
@@ -470,7 +482,7 @@ async function runCore(
  * @returns whether the payment was actually marked FAILED.
  */
 async function markFinalizeFailed(paymentDocId: string, message: string): Promise<boolean> {
-  const captured = await PaymentModel.findById(paymentDocId).select('total');
+  const captured = await PaymentModel.findById(paymentDocId).select('total payment_id coupon_code');
   const res = await PaymentModel.updateOne(
     { _id: paymentDocId, finalize_state: { $nin: ['CORE_DONE', 'COMPLETE'] } },
     {
@@ -484,7 +496,10 @@ async function markFinalizeFailed(paymentDocId: string, message: string): Promis
       $inc: { finalize_attempts: 1 },
     }
   );
-  return res.matchedCount > 0;
+  const failed = res.matchedCount > 0;
+  // Nothing was booked, so the coupon use this checkout held is free again.
+  if (failed && captured) await couponService.release(captured.coupon_code, captured.payment_id);
+  return failed;
 }
 
 /* ------------------------------------------------------------------ *

@@ -55,6 +55,27 @@ describe('newsletterService integration', () => {
     expect(page2.page_size).toBe(1);
   });
 
+  it('keeps the words of the box they ticked, until they tick a newer one', async () => {
+    const email = 'yes@duncit.com';
+    await newsletterService.subscribe({ email, consent_wording: '  Yes, email me.  ' });
+    const [first] = await newsletterService.list();
+    expect(first).toMatchObject({ consent_wording: 'Yes, email me.', consent_at: expect.any(String) });
+    const stored = await NewsletterSubscriberModel.findOne({ email }).lean();
+    expect(stored?.consent?.wording_version).toMatch(/^[0-9a-f]{12}$/);
+
+    // A form with no box proves nothing new, and wipes nothing.
+    await newsletterService.subscribe({ email });
+    expect((await newsletterService.list())[0]).toMatchObject({ consent_wording: 'Yes, email me.', consent_at: first.consent_at });
+    await newsletterService.subscribe({ email, consent_wording: 'Newer words.' });
+    expect((await newsletterService.list())[0].consent_wording).toBe('Newer words.');
+  });
+
+  it('records no yes for a form without a box, and refuses words longer than a sentence', async () => {
+    await newsletterService.subscribe({ email: 'plain@duncit.com', consent_wording: null });
+    expect((await newsletterService.list())[0]).toMatchObject({ consent_wording: '', consent_at: null });
+    await expect(newsletterService.subscribe({ email: 'long@duncit.com', consent_wording: 'x'.repeat(501) })).rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT' } });
+  });
+
   it('unsubscribes then re-subscribes (clearing unsubscribed_at)', async () => {
     await newsletterService.subscribe({ email: 'back@duncit.com' });
     expect(await newsletterService.unsubscribe('back@duncit.com')).toBe(true);

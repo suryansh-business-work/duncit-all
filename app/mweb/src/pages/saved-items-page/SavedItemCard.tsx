@@ -4,6 +4,9 @@ import PlaceIcon from '@mui/icons-material/PlaceOutlined';
 import SellIcon from '@mui/icons-material/SellOutlined';
 import { isVideoMedia, videoSourceUrl } from '@duncit/utils';
 import type { SavedPod } from './queries';
+import { usePricing } from '../../hooks/usePricing';
+import { useTranslation } from '../../i18n/useTranslation';
+import { podPriceLabel } from '../../utils/podPrice';
 import { formatDateTime } from '../../utils/dateFormat';
 
 function formatDate(value?: string | null) {
@@ -20,6 +23,8 @@ interface Props {
 }
 
 export default function SavedItemCard({ pod, onOpen }: Readonly<Props>) {
+  const { t } = useTranslation();
+  const { format } = usePricing();
   const media = pod.pod_images_and_videos?.[0];
   const isVideo = isVideoMedia(media);
   return (
@@ -53,7 +58,9 @@ export default function SavedItemCard({ pod, onOpen }: Readonly<Props>) {
             }}>
               <Chip icon={<EventIcon />} label={formatDate(pod.pod_date_time)} size="small" />
               {pod.zone_name ? <Chip icon={<PlaceIcon />} label={pod.zone_name} size="small" /> : null}
-              {pod.pod_amount ? <Chip icon={<SellIcon />} label={`₹${pod.pod_amount}`} size="small" /> : null}
+              {pod.pod_amount || pod.mandatory_charges_total ? (
+                <Chip icon={<SellIcon />} label={podPriceLabel(pod, format, t)} size="small" />
+              ) : null}
             </Stack>
           </Stack>
         </Stack>

@@ -73,6 +73,7 @@ export const CHECKOUT_POD = gql`
         label
         amount
         note
+        is_mandatory
       }
       products_enabled
       product_cost_total

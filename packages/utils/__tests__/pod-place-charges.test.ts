@@ -1,5 +1,41 @@
 import { describe, expect, it } from 'vitest';
-import { placeChargesTicketDraft, placeChargesTotal } from '../src/pod-place-charges';
+import {
+  placeChargeTagKey,
+  placeChargesTicketDraft,
+  placeChargesTotal,
+  podPriceText,
+} from '../src/pod-place-charges';
+
+describe('placeChargeTagKey', () => {
+  it('names who pays only when the host has said', () => {
+    expect(placeChargeTagKey({ is_mandatory: true })).toBe('mweb.podDetails.chargeMandatory');
+    expect(placeChargeTagKey({ is_mandatory: false })).toBe('mweb.podDetails.chargeOptional');
+    expect(placeChargeTagKey({ is_mandatory: null })).toBeNull();
+    expect(placeChargeTagKey({})).toBeNull();
+  });
+});
+
+describe('podPriceText', () => {
+  const base = {
+    money: (amount: number) => `₹${amount}`,
+    t: (key: string, { vars }: { vars: Record<string, string> }) => `${key}:${Object.values(vars).join('+')}`,
+  };
+
+  it('leaves the ticket price alone when nobody has to pay at the venue', () => {
+    expect(podPriceText({ ...base, price: 'Free', isFree: true, mandatoryCharges: null })).toBe('Free');
+    expect(podPriceText({ ...base, price: '₹299', isFree: false, mandatoryCharges: 0 })).toBe('₹299');
+  });
+
+  it('never reads plain Free when every guest pays at the venue', () => {
+    expect(podPriceText({ ...base, price: 'Free', isFree: true, mandatoryCharges: 200 })).toBe('mweb.podDetails.payAtVenue:₹200');
+  });
+
+  it('says the venue charge beside a paid ticket', () => {
+    expect(podPriceText({ ...base, price: '₹299', isFree: false, mandatoryCharges: 200 })).toBe(
+      'mweb.podDetails.pricePlusAtVenue:₹299+₹200',
+    );
+  });
+});
 
 describe('placeChargesTotal', () => {
   it('adds every listed amount', () => {

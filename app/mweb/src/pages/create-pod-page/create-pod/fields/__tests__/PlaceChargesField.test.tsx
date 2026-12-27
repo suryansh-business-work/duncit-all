@@ -35,12 +35,25 @@ describe('PlaceChargesField', () => {
     const onValue = vi.fn();
     render(<Harness initial={[]} onValue={onValue} />);
     fireEvent.click(screen.getByTestId('charge-add'));
-    expect(onValue).toHaveBeenLastCalledWith([{ label: '', amount: 0, note: '' }]);
+    expect(onValue).toHaveBeenLastCalledWith([{ label: '', amount: 0, note: '', is_mandatory: true }]);
 
     fireEvent.change(inputOf('charge-label-0-input'), { target: { value: 'Table fee' } });
     fireEvent.change(inputOf('charge-amount-0-input'), { target: { value: '250' } });
     fireEvent.change(inputOf('charge-note-0-input'), { target: { value: 'Per table' } });
-    expect(onValue).toHaveBeenLastCalledWith([{ label: 'Table fee', amount: 250, note: 'Per table' }]);
+    expect(onValue).toHaveBeenLastCalledWith([{ label: 'Table fee', amount: 250, note: 'Per table', is_mandatory: true }]);
+  });
+
+  it('leaves who pays an older charge unanswered until the host picks', () => {
+    const onValue = vi.fn();
+    render(<Harness initial={[{ label: 'Locker', amount: 50, note: '' }]} onValue={onValue} />);
+    const [everyone, ifUsed] = screen.getAllByRole('radio');
+    expect(everyone).not.toBeChecked();
+    expect(ifUsed).not.toBeChecked();
+    fireEvent.click(ifUsed);
+    expect(onValue).toHaveBeenLastCalledWith([{ label: 'Locker', amount: 50, note: '', is_mandatory: false }]);
+    fireEvent.click(everyone);
+    expect(onValue).toHaveBeenLastCalledWith([{ label: 'Locker', amount: 50, note: '', is_mandatory: true }]);
+    expect(everyone).toBeChecked();
   });
 
   it('treats a cleared or non-numeric amount as zero rather than NaN', () => {

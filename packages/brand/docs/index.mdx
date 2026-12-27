@@ -103,7 +103,9 @@ import SocialLinks from '@duncit/brand/SocialLinks.astro';
 ```
 
 `NewsletterSignup` renders as a bordered card by default and as a footer row with
-`variant="inline"`. Pass `consent` to require a ticked box before the address is sent.
+`variant="inline"`. Pass `consent` to require a ticked box before the address is sent;
+the sentence beside the box is sent with it (`consent_wording`) and kept as the proof, so it says one
+thing only and the privacy policy link sits on a line of its own.
 `PolicyStrip` renders every policy on one wrapping row separated by pipes, and nothing at
 all when the list is empty — a build that could not reach the API shows no empty heading.
 `SocialLinks` draws Duncit's own profiles from Marketing → Social Accounts → Profile Links; no

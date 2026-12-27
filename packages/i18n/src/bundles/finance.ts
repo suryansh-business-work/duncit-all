@@ -87,6 +87,10 @@ export const FINANCE_BUNDLE: NestedCatalogue = {
       // The refund confirmation.
       refundDialogTitle: 'Refund payment',
       refundReason: 'Reason (optional)',
+      payoutsReleased:
+        '{amount} has already been paid out for this pod. Refunding the buyer does not bring that money back.',
+      payoutsCheckFailed: 'Could not check whether this pod has already been paid out. Check Payment Release before you refund.',
+      refundedAfterPayout: 'Refunded after {amount} had already been paid out for this pod.',
       cancel: 'Cancel',
       refunding: 'Refunding…',
       confirmRefund: 'Confirm refund',
@@ -282,7 +286,7 @@ export const FINANCE_BUNDLE: NestedCatalogue = {
         statusFailed: 'Failed',
         statusReconciliation: 'Needs reconciliation',
         statusNotApplicable: 'Recorded only (no gateway money)',
-        statusHeld: 'Held until the pod starts',
+        statusHeld: 'Held for now',
         statusProcessed: 'Refunded',
         statusRecorded: 'Recorded',
         statusPending: 'Pending',
@@ -732,6 +736,7 @@ export const FINANCE_BUNDLE: NestedCatalogue = {
       processedAt: 'Processed at',
       processRefund: 'Process refund',
       refundBreakup: 'Refund breakup',
+      refundDueBy: 'Refund due by',
       refundPayable: 'Refund payable',
       refundStatus: 'Refund status',
       replacement: 'Replacement',

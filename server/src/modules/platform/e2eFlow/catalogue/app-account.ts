@@ -894,6 +894,17 @@ export const APP_ACCOUNT_FLOWS: readonly CatalogueFlow[] = [
         ],
       },
       {
+        name: 'Offers and news',
+        description: 'A separate yes or no to marketing by email, WhatsApp and push.',
+        steps: [
+          ['On the hub tap "Offers and news"', 'The app opens /account/marketing-preference with one switch per channel, each beside the sentence it agrees to'],
+          ['Look at a channel that was on before you were asked', 'It says "This is on, but you have not told us yes or no yet." with "Yes, keep it on"'],
+          ['Tap "Yes, keep it on"', 'The line becomes "You said yes on {date}." and the button goes away'],
+          ['Turn the notifications switch off, then launch an app campaign that includes you', 'The campaign is in the in-app inbox and no push arrives; booking updates still push'],
+          ['Make a save fail', '"Could not save your choice. Please try again." shows and the switch stays as it was'],
+        ],
+      },
+      {
         name: 'SMS preference',
         description: 'SMS carries authentication messages only.',
         steps: [

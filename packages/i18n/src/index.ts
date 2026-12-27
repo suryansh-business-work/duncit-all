@@ -180,6 +180,12 @@ export {
   type BookingTermsTranslate,
 } from './booking-terms';
 export {
+  scheduleChangeAnswered,
+  scheduleChangeCopy,
+  type ScheduleChangeCopy,
+  type ScheduleChangeFacts,
+} from './schedule-change';
+export {
   grievanceEscalationCopy,
   grievanceTicketFieldCopy,
   grievanceOfficerDetails,

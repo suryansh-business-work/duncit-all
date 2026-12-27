@@ -481,7 +481,7 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
          * Consent is taken before the address is sent, not assumed from typing
          * one in — and it names what is being agreed to.
          */
-        consent: 'I agree to receive emails from Duncit and accept the',
+        consent: 'Yes, send me emails from Duncit. I can unsubscribe any time.',
       },
       footer: {
         tagline: 'Advertising for the Duncit network.',
@@ -722,7 +722,7 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
         text: 'What is working for hosts, venues and clubs on Duncit.',
         placeholder: 'you@example.com',
         button: 'Subscribe',
-        consent: 'I agree to receive emails from Duncit and accept the',
+        consent: 'Yes, send me emails from Duncit. I can unsubscribe any time.',
         consentLinkLabel: 'privacy policy',
       },
       platform: {
@@ -1919,6 +1919,7 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
       newsletter: {
         placeholder: 'you@example.com',
         button: 'Subscribe',
+        policyLead: 'See how we use your email in our',
         consentLink: 'privacy policy',
         busy: 'Subscribing…',
         ok: 'You are on the list.',
@@ -2019,6 +2020,8 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
         eyebrow: 'Happening soon',
         heading: 'Pods you can join',
         free: 'Free',
+        // Every guest also pays this much at the venue.
+        atVenue: '{amount} at venue',
         previous: 'Scroll back',
         next: 'Scroll forward',
         open: 'Open pod',

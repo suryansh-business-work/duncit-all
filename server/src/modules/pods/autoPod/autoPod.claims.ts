@@ -33,6 +33,7 @@ import {
   validateFutureDates,
   validateMeetingDetails,
 } from '@modules/pods/pod/pod.service';
+import { placeChargeRows } from '@modules/pods/pod/pod.placeCharges';
 import { breakdownService } from '@modules/finance/finance/breakdown.service';
 import { clubAdminService } from '@modules/clubs/clubAdmin/clubAdmin.service';
 import { logs } from '@observability/log';
@@ -732,11 +733,7 @@ async function createPodFromAutoPod(doc: IAutoPod) {
     what_this_pod_offers: doc.what_this_pod_offers ?? [],
     available_perks: doc.available_perks ?? [],
     payment_terms: doc.payment_terms ?? null,
-    place_charges: (doc.place_charges ?? []).map((c) => ({
-      label: c.label,
-      amount: c.amount ?? 0,
-      note: c.note ?? null,
-    })),
+    place_charges: placeChargeRows(doc.place_charges),
     products_enabled: !!doc.products_enabled,
     product_requests: (doc.product_requests ?? []).map((item) => ({
       product_id: String(item.product_id),

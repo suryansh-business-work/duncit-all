@@ -163,6 +163,8 @@ export const financeTypeDefs = /* GraphQL */ `
     gst_registered: Boolean!
     "Global backout deduction % applied to a refund when a replacement fills the spot (Default Deductions → Backouts)."
     default_backout_deduction_pct: Float!
+    "The most days a refund takes to go out."
+    refund_processing_days: Int!
     currency_symbol: String!
     dummy_mode: Boolean!
     razorpay_enabled: Boolean!

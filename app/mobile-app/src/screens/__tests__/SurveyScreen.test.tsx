@@ -65,6 +65,13 @@ describe('SurveyScreen', () => {
     expect(mockComplete).toHaveBeenCalled();
   });
 
+  it('can be left for later with nothing picked and nothing saved', () => {
+    renderWithProviders(<SurveyScreen />);
+    fireEvent.press(screen.getByTestId('survey-skip'));
+    expect(mockComplete).toHaveBeenCalledTimes(1);
+    expect(mockSave).not.toHaveBeenCalled();
+  });
+
   it('toggles a chip off when tapped twice', () => {
     renderWithProviders(<SurveyScreen />);
     fireEvent.press(screen.getByTestId('chip-c1')); // select

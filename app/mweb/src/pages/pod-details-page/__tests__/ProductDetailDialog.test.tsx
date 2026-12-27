@@ -42,7 +42,9 @@ const product = {
   breadth_cm: 3,
   weight_kg: 0.5,
   unit_cost: 100,
-  selling_price: 150,
+  mrp: 900,
+  expiry_date: '2027-01-31T00:00:00.000Z',
+  return_window_days: 7,
   variants: [
     {
       id: 'var1',
@@ -50,6 +52,7 @@ const product = {
       color: 'Red',
       size_label: 'M',
       unit_cost: 120,
+      mrp: 150,
       inventory_count: 5,
       images: ['vimg1'],
     },
@@ -59,6 +62,7 @@ const product = {
       color: 'Green',
       size_label: 'L',
       unit_cost: 130,
+      mrp: null,
       inventory_count: 0,
       images: [],
     },
@@ -140,11 +144,15 @@ describe('ProductDetailDialog', () => {
     expect(await screen.findByText('Cool Mug')).toBeInTheDocument();
     // default variant is var1 → unit_cost 120; mrp 150 shown struck-through
     expect(screen.getByText('₹120')).toBeInTheDocument();
-    expect(screen.getByText('₹150')).toBeInTheDocument();
+    expect(screen.getByText('MRP ₹150')).toBeInTheDocument();
     expect(screen.getByText('A very cool mug')).toBeInTheDocument();
     // spec rows
     expect(screen.getByText('Dimensions')).toBeInTheDocument();
     expect(screen.getByText('5 × 3 × 10 cm')).toBeInTheDocument();
+    // Best-before and returns are said before anybody pays.
+    expect(screen.getByText('Best before')).toBeInTheDocument();
+    expect(screen.getByText(/2027/)).toBeInTheDocument();
+    expect(screen.getByText('Returns')).toBeInTheDocument();
     // brand link (has brand_id → button)
     expect(screen.getByRole('button', { name: /by MugCo/i })).toBeInTheDocument();
     // reviews child gets the product id
@@ -173,6 +181,8 @@ describe('ProductDetailDialog', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Green' }));
     // var2 unit_cost 130 becomes the shown price
     await waitFor(() => expect(screen.getByText('₹130')).toBeInTheDocument());
+    // Green has no MRP of its own: neither Red's nor the product's is borrowed.
+    expect(screen.queryByText(/^MRP/)).not.toBeInTheDocument();
   });
 
   it('adds the active variant to the selection via the quantity bar', async () => {

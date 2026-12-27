@@ -120,6 +120,7 @@ export const AUTO_POD_FOR_EDIT = gql`
         label
         amount
         note
+        is_mandatory
       }
       product_requests {
         product_id

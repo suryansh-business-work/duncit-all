@@ -32,6 +32,17 @@ export interface IPodCompanion {
   otp_challenge_id: Types.ObjectId | null;
 }
 
+/** The pod moved after this guest paid: what they first booked, and what they chose. */
+export interface IPodScheduleChange {
+  change_id: Types.ObjectId;
+  changed_at: Date;
+  previous_date_time: Date | null;
+  previous_venue_id: Types.ObjectId | null;
+  /** Null until the guest answers; no answer keeps the booking. */
+  decision: 'ACCEPTED' | 'CANCELLED' | null;
+  decided_at: Date | null;
+}
+
 export interface IPodMember extends Document {
   pod_id: Types.ObjectId;
   user_id: Types.ObjectId;
@@ -68,6 +79,7 @@ export interface IPodMember extends Document {
   /** How many times this booking's spot was cancelled — the audit trail of a
    * row that is re-activated on every re-join instead of copied. */
   spot_cancel_count: number;
+  schedule_change: IPodScheduleChange | null;
   created_at: Date;
   updated_at: Date;
 }
@@ -131,6 +143,20 @@ const podMemberSchema = new Schema<IPodMember>(
     active_backout_id: { type: Schema.Types.ObjectId, ref: 'BackoutRequest', default: null },
     spot_cancelled_at: { type: Date, default: null },
     spot_cancel_count: { type: Number, default: 0 },
+    schedule_change: {
+      type: new Schema<IPodScheduleChange>(
+        {
+          change_id: { type: Schema.Types.ObjectId, required: true },
+          changed_at: { type: Date, required: true },
+          previous_date_time: { type: Date, default: null },
+          previous_venue_id: { type: Schema.Types.ObjectId, ref: 'Venue', default: null },
+          decision: { type: String, enum: ['ACCEPTED', 'CANCELLED', null], default: null },
+          decided_at: { type: Date, default: null },
+        },
+        { _id: false }
+      ),
+      default: null,
+    },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );

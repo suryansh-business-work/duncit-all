@@ -19,7 +19,7 @@ export const newsletterResolvers = {
   Mutation: {
     subscribeNewsletter: (
       _p: unknown,
-      args: { input: { email: string; source?: string } & CaptchaCarrier },
+      args: { input: { email: string; source?: string; consent_wording?: string | null } & CaptchaCarrier },
       ctx: GraphQLContext
     ) => {
       requireHuman(ctx, args.input);

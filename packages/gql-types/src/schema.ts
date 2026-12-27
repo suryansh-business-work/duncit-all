@@ -5821,6 +5821,8 @@ export type BackoutRefundRequest = {
   pod_id: Scalars['ID']['output'];
   /** Estimated refund after deduction (null for free bookings). */
   refund_amount?: Maybe<Scalars['Float']['output']>;
+  /** When the refund must be paid by, from the day the spot was refilled. Null while nothing is owed. */
+  refund_due_at?: Maybe<Scalars['String']['output']>;
   /** Every part this refund is actioned in, one per way the booking was paid. */
   refund_parts: Array<BackoutRefundPart>;
   /** Set once Finance processed EVERY part of the refund (one refund per request). */
@@ -17514,6 +17516,8 @@ export type DummyCheckoutInput = {
   /** @deprecated Recurring pods are retired; a non-empty list is refused. */
   date_pod_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
   description?: InputMaybe<Scalars['String']['input']>;
+  /** The total the buyer was shown. When the server's total differs, the checkout is refused (TOTAL_CHANGED) instead of charged. Omitted by older apps. */
+  expected_total?: InputMaybe<Scalars['Float']['input']>;
   /** How the add-on products are delivered (default PICKUP). */
   fulfilment_method?: InputMaybe<FulfilmentMethod>;
   pod_id?: InputMaybe<Scalars['ID']['input']>;
@@ -17543,6 +17547,8 @@ export type DummyGiftCardCheckoutInput = {
   delivery_mode?: InputMaybe<GiftCardDeliveryMode>;
   /** The catalogue design. Omitted with scope_type omitted = the current default design. */
   design_id?: InputMaybe<Scalars['ID']['input']>;
+  /** The total the buyer was shown. When the server's total differs, the checkout is refused (TOTAL_CHANGED) instead of charged. Omitted by older apps. */
+  expected_total?: InputMaybe<Scalars['Float']['input']>;
   message?: InputMaybe<Scalars['String']['input']>;
   /** How many cards (each worth amount), 1 to the configured maximum. Omitted = 1. */
   quantity?: InputMaybe<Scalars['Int']['input']>;
@@ -17567,6 +17573,8 @@ export type DummyProductCheckoutInput = {
   coupon_code?: InputMaybe<Scalars['String']['input']>;
   delivery_pincode?: InputMaybe<Scalars['String']['input']>;
   description?: InputMaybe<Scalars['String']['input']>;
+  /** The total the buyer was shown. When the server's total differs, the checkout is refused (TOTAL_CHANGED) instead of charged. Omitted by older apps. */
+  expected_total?: InputMaybe<Scalars['Float']['input']>;
   fulfilment_method?: InputMaybe<FulfilmentMethod>;
   items: Array<ProductCartItemInput>;
   /** Duncit Coins to spend (1 coin = 1 rupee off). Clamped server-side to the live balance and to the bill. */
@@ -21467,6 +21475,8 @@ export type GiftCardCheckoutInput = {
   delivery_mode?: InputMaybe<GiftCardDeliveryMode>;
   /** The catalogue design. Omitted with scope_type omitted = the current default design. */
   design_id?: InputMaybe<Scalars['ID']['input']>;
+  /** The total the buyer was shown. When the server's total differs, the checkout is refused (TOTAL_CHANGED) instead of charged. Omitted by older apps. */
+  expected_total?: InputMaybe<Scalars['Float']['input']>;
   /** Personal note printed on the card and in the email. */
   message?: InputMaybe<Scalars['String']['input']>;
   /** How many cards (each worth amount), 1 to the configured maximum. Omitted = 1. */
@@ -27297,6 +27307,10 @@ export type MailPreferenceLog = {
   user_id?: Maybe<Scalars['ID']['output']>;
   /** The account behind the address, when there is one. Empty for a contact. */
   user_name: Scalars['String']['output'];
+  /** Marketing only: the words they said yes to. Empty on a no, or when not recorded. */
+  wording: Scalars['String']['output'];
+  /** Fingerprint of those words. */
+  wording_version: Scalars['String']['output'];
 };
 
 /** One change in full: where, how and why, what the person receives now, and everything else they changed. */
@@ -28223,6 +28237,31 @@ export type MarketingCampaignVariable = {
   name: Scalars['String']['output'];
   /** What this variable renders to right now. */
   sample: Scalars['String']['output'];
+};
+
+export type MarketingChannel =
+  | 'EMAIL'
+  /** Offers and news as phone or browser notifications. Booking updates and messages are not marketing. */
+  | 'PUSH'
+  | 'WHATSAPP';
+
+/** Where the signed-in person stands on marketing on one channel, and whether they ever said yes. */
+export type MarketingConsent = {
+  __typename?: 'MarketingConsent';
+  /** Whether they said yes themselves. False on a channel that was simply on from before they were asked. */
+  agreed: Scalars['Boolean']['output'];
+  agreed_at?: Maybe<Scalars['String']['output']>;
+  channel: MarketingChannel;
+  /** Whether marketing reaches them on this channel today. */
+  enabled: Scalars['Boolean']['output'];
+  /** False when there is no address or number to write to. */
+  reachable: Scalars['Boolean']['output'];
+  /** Where they said yes: MWEB, NATIVE, WEBSITE or PORTAL. Empty when not agreed or not recorded. */
+  source: Scalars['String']['output'];
+  /** The words they said yes to, as they read that day. Empty when it was not recorded. */
+  wording: Scalars['String']['output'];
+  /** Fingerprint of those words. */
+  wording_version: Scalars['String']['output'];
 };
 
 /** Everything the Marketing console opens on, in one round trip. */
@@ -30121,6 +30160,13 @@ export type Mutation = {
   announcePodOnWhatsapp?: Maybe<WhatsappCommunication>;
   /** Competitor: answer the open question. The first answer stands. */
   answerPodChallengeQuiz: PodChallenge;
+  /**
+   * Answer myPodScheduleChange: accept keeps the booking, otherwise it is
+   * cancelled and everything paid is refunded, with no back-out deduction.
+   * Idempotent. Errors: CONFLICT (moved again, already answered or refunded),
+   * BAD_REQUEST (pod started), ALREADY_CHECKED_IN.
+   */
+  answerPodScheduleChange: PodScheduleChange;
   /** Authorise one build-artifact upload through the server. Tech/Super admin only. */
   appBuildUploadAuth: AppBuildUploadAuth;
   /**
@@ -31078,6 +31124,7 @@ export type Mutation = {
   /** Removes a pod OR club chat message: your own, or anyone's in a room you moderate. */
   deletePodMessage?: Maybe<PodMessage>;
   deletePodPlan: Scalars['Boolean']['output'];
+  /** Take a policy out of use. Its record and every wording are kept for the acceptance log. */
   deletePolicy: Scalars['Boolean']['output'];
   deletePost: Scalars['Boolean']['output'];
   deletePostComment: Post;
@@ -33158,6 +33205,8 @@ export type Mutation = {
    * unsubscribe link (campaign:<id> or template:<slug>), when they came from one.
    */
   setMyMailPreference: MailPreference;
+  /** Say yes or no to marketing on one channel, for the signed-in person only. */
+  setMyMarketingConsent: Array<MarketingConsent>;
   /**
    * Turn one-time codes on or off for one channel.
    *
@@ -34969,6 +35018,13 @@ export type MutationAnswerPodChallengeQuizArgs = {
   id: Scalars['ID']['input'];
   option_index: Scalars['Int']['input'];
   tool_instance_id: Scalars['String']['input'];
+};
+
+
+export type MutationAnswerPodScheduleChangeArgs = {
+  accept: Scalars['Boolean']['input'];
+  change_id: Scalars['ID']['input'];
+  pod_doc_id: Scalars['ID']['input'];
 };
 
 
@@ -42062,6 +42118,12 @@ export type MutationSetMyMailPreferenceArgs = {
 };
 
 
+export type MutationSetMyMarketingConsentArgs = {
+  agreed: Scalars['Boolean']['input'];
+  channel: MarketingChannel;
+};
+
+
 export type MutationSetMyOtpChannelArgs = {
   channel: CommChannel;
   enabled: Scalars['Boolean']['input'];
@@ -46137,6 +46199,9 @@ export type NewsletterSubscribeResult = {
 
 export type NewsletterSubscriber = {
   __typename?: 'NewsletterSubscriber';
+  consent_at?: Maybe<Scalars['String']['output']>;
+  /** The words beside the box they ticked. Empty when the form had no box, or before this was recorded. */
+  consent_wording: Scalars['String']['output'];
   created_at: Scalars['String']['output'];
   email: Scalars['String']['output'];
   id: Scalars['ID']['output'];
@@ -49108,8 +49173,12 @@ export type PaymentDetail = {
    * refunded or is owed. Read lazily: only a query that selects it pays for it.
    */
   refunds?: Maybe<Array<PaymentRefundSection>>;
+  /** Payouts already released for this payment's pod. Refunding the buyer does not bring them back. */
+  released_payouts: Array<PaymentReleasedPayout>;
   /** Every deferred step still owed. What the page's Retry all sends. */
   retryable_step_keys: Array<Scalars['String']['output']>;
+  /** The record of a Finance refund of this payment. Null when there was none. */
+  reversal?: Maybe<PaymentReversal>;
   steps: Array<PaymentStep>;
 };
 
@@ -49450,6 +49519,14 @@ export type PaymentReleaseStatus =
   | 'PENDING'
   | 'REJECTED';
 
+export type PaymentReleasedPayout = {
+  __typename?: 'PaymentReleasedPayout';
+  amount: Scalars['Float']['output'];
+  kind: PaymentReleaseKind;
+  release_id: Scalars['String']['output'];
+  released_at?: Maybe<Scalars['String']['output']>;
+};
+
 /** One rented item on a pod payment, frozen at checkout: collected at the venue, its deposit settled there. */
 export type PaymentRentalLine = {
   __typename?: 'PaymentRentalLine';
@@ -49464,6 +49541,16 @@ export type PaymentRentalLine = {
   unit: VenueRentalUnit;
   /** 1 for a SLOT item, the pod's hours for an HOUR item. */
   units: Scalars['Int']['output'];
+};
+
+/** A booking Finance refunded, with the payouts already made for its pod by then. Not a tax credit note. */
+export type PaymentReversal = {
+  __typename?: 'PaymentReversal';
+  amount: Scalars['Float']['output'];
+  created_at: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  payouts: Array<PaymentReleasedPayout>;
+  reason?: Maybe<Scalars['String']['output']>;
 };
 
 /** One payment whose bill was rounded up to a whole rupee (Finance › Round Offs). */
@@ -50281,6 +50368,8 @@ export type Pod = {
   /** The pod's area for its card chip: the venue's locality, else its zone; null for virtual pods. */
   locality?: Maybe<Scalars['String']['output']>;
   location_id?: Maybe<Scalars['ID']['output']>;
+  /** Sum of the place charges marked mandatory: what everyone pays at the venue on top of the ticket. */
+  mandatory_charges_total?: Maybe<Scalars['Float']['output']>;
   meeting_notes?: Maybe<Scalars['String']['output']>;
   meeting_platform?: Maybe<Scalars['String']['output']>;
   meeting_url?: Maybe<Scalars['String']['output']>;
@@ -52499,12 +52588,16 @@ export type PodPaymentReleaseTablePage = {
 export type PodPlaceCharge = {
   __typename?: 'PodPlaceCharge';
   amount: Scalars['Int']['output'];
+  /** True: everyone pays it. False: paid only if used. Null: the host has not said. */
+  is_mandatory?: Maybe<Scalars['Boolean']['output']>;
   label: Scalars['String']['output'];
   note?: Maybe<Scalars['String']['output']>;
 };
 
 export type PodPlaceChargeInput = {
   amount: Scalars['Int']['input'];
+  /** True when everyone must pay it, false when it is paid only if used. */
+  is_mandatory?: InputMaybe<Scalars['Boolean']['input']>;
   label: Scalars['String']['input'];
   note?: InputMaybe<Scalars['String']['input']>;
 };
@@ -52966,6 +53059,31 @@ export type PodRowStatus =
   | 'DRAFT'
   /** The venue owner declined the slot request. */
   | 'VENUE_REJECTED';
+
+/**
+ * A pod the caller paid for has moved to another time or venue. They may keep
+ * the spot or give it up for a full refund until the pod starts; no answer keeps it.
+ */
+export type PodScheduleChange = {
+  __typename?: 'PodScheduleChange';
+  currency_symbol: Scalars['String']['output'];
+  /** Null until the guest answers. */
+  decision?: Maybe<PodScheduleDecision>;
+  /** Changes when the pod moves again, so an answer always fits what was shown. */
+  id: Scalars['ID']['output'];
+  new_date_time: Scalars['String']['output'];
+  new_venue_name: Scalars['String']['output'];
+  pod_id: Scalars['ID']['output'];
+  previous_date_time?: Maybe<Scalars['String']['output']>;
+  /** Blank for an online pod. */
+  previous_venue_name: Scalars['String']['output'];
+  /** Before an answer: what giving the spot up pays back. After: what was paid back. */
+  refund_amount: Scalars['Float']['output'];
+};
+
+export type PodScheduleDecision =
+  | 'ACCEPTED'
+  | 'CANCELLED';
 
 /** One date of a recurring plan. */
 export type PodSeriesDate = {
@@ -54319,6 +54437,8 @@ export type ProductCheckoutInput = {
   /** Destination pincode for the ShipRocket rate; falls back to shipping_address.pincode. */
   delivery_pincode?: InputMaybe<Scalars['String']['input']>;
   description?: InputMaybe<Scalars['String']['input']>;
+  /** The total the buyer was shown. When the server's total differs, the checkout is refused (TOTAL_CHANGED) instead of charged. Omitted by older apps. */
+  expected_total?: InputMaybe<Scalars['Float']['input']>;
   /** Cart-level default fulfilment method (default PICKUP). */
   fulfilment_method?: InputMaybe<FulfilmentMethod>;
   items: Array<ProductCartItemInput>;
@@ -55103,6 +55223,8 @@ export type PublicFinanceSettings = {
   gst_registered: Scalars['Boolean']['output'];
   platform_fee_pct: Scalars['Float']['output'];
   razorpay_enabled: Scalars['Boolean']['output'];
+  /** The most days a refund takes to go out. */
+  refund_processing_days: Scalars['Int']['output'];
 };
 
 /** Public payload for the mWeb /s/:token fill page. */
@@ -57206,6 +57328,8 @@ export type Query = {
   myLoginActivity: LoginActivityHistory;
   /** The signed-in person's own mail preferences. */
   myMailPreferences: MailPreference;
+  /** The signed-in person's marketing choices, one row per channel. */
+  myMarketingConsents: Array<MarketingConsent>;
   myMcpConnections: Array<McpConnection>;
   /** Current user's meeting request for a kind. */
   myMeeting?: Maybe<OnboardingMeeting>;
@@ -57249,6 +57373,8 @@ export type Query = {
   myPodMinAdvanceDays: Scalars['Int']['output'];
   /** The caller's Pod Requests on one side (venue_id narrows a venue owner's list). */
   myPodPartnerRequests: Array<PodPartnerRequest>;
+  /** The caller's open choice on a pod that moved after they paid. Null when there is none to make. */
+  myPodScheduleChange?: Maybe<PodScheduleChange>;
   /** The signed-in buyer's pod-shop returns. */
   myPodShopReturns: Array<PodShopReturn>;
   /** My own pods that carry at least one co-host. */
@@ -63311,6 +63437,11 @@ export type QueryMyPodPartnerRequestsArgs = {
 };
 
 
+export type QueryMyPodScheduleChangeArgs = {
+  pod_doc_id: Scalars['ID']['input'];
+};
+
+
 export type QueryMyProductAnalyticsArgs = {
   product_doc_id: Scalars['ID']['input'];
 };
@@ -67803,6 +67934,8 @@ export type RazorpayOrderInput = {
   /** @deprecated Recurring pods are retired; a non-empty list is refused. */
   date_pod_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
   description?: InputMaybe<Scalars['String']['input']>;
+  /** The total the buyer was shown. When the server's total differs, the checkout is refused (TOTAL_CHANGED) instead of charged. Omitted by older apps. */
+  expected_total?: InputMaybe<Scalars['Float']['input']>;
   fulfilment_method?: InputMaybe<FulfilmentMethod>;
   pod_id?: InputMaybe<Scalars['ID']['input']>;
   /** Duncit Coins to spend (1 coin = 1 rupee off). Clamped server-side to the live balance and to the bill. */
@@ -77124,6 +77257,9 @@ export type StoreAdminProduct = {
   cod_available: Scalars['Boolean']['output'];
   description: Scalars['String']['output'];
   facet_values: Array<StoreFacetValue>;
+  facts: StoreProductFacts;
+  /** Facts its page must still state (empty = complete). */
+  facts_missing: Array<StoreProductFact>;
   faqs: Array<StoreFaq>;
   featured: Scalars['Boolean']['output'];
   feeding_guide: Scalars['String']['output'];
@@ -77153,6 +77289,11 @@ export type StoreAdminProduct = {
   published_at?: Maybe<Scalars['String']['output']>;
   return_window_days?: Maybe<Scalars['Int']['output']>;
   returnable: Scalars['Boolean']['output'];
+  /** The server stops charging and showing the sale price at this moment. */
+  sale_ends_at?: Maybe<Scalars['String']['output']>;
+  /** Charged instead of price inside the sale window; 0 = none. */
+  sale_price: Scalars['Float']['output'];
+  sale_starts_at?: Maybe<Scalars['String']['output']>;
   search_keywords: Array<Scalars['String']['output']>;
   seo_description: Scalars['String']['output'];
   seo_title: Scalars['String']['output'];
@@ -77181,6 +77322,7 @@ export type StoreAdminProduct = {
 };
 
 export type StoreAdminProductInput = {
+  /** Ignored: a best seller is worked out from units sold. */
   badge?: InputMaybe<Scalars['String']['input']>;
   brand_id?: InputMaybe<Scalars['ID']['input']>;
   breadth_cm?: InputMaybe<Scalars['Float']['input']>;
@@ -77189,6 +77331,8 @@ export type StoreAdminProductInput = {
   cod_available?: InputMaybe<Scalars['Boolean']['input']>;
   description?: InputMaybe<Scalars['String']['input']>;
   facet_values?: InputMaybe<Array<StoreFacetValueInput>>;
+  /** Every fact but importer is required before a new product can be published; importer when it is made outside India. */
+  facts?: InputMaybe<StoreProductFactsInput>;
   faqs?: InputMaybe<Array<StoreFaqInput>>;
   featured?: InputMaybe<Scalars['Boolean']['input']>;
   feeding_guide?: InputMaybe<Scalars['String']['input']>;
@@ -77214,6 +77358,11 @@ export type StoreAdminProductInput = {
   /** Null uses the store default. */
   return_window_days?: InputMaybe<Scalars['Int']['input']>;
   returnable?: InputMaybe<Scalars['Boolean']['input']>;
+  /** When the sale price stops, required with a sale price. */
+  sale_ends_at?: InputMaybe<Scalars['String']['input']>;
+  /** Below price; needs sale_ends_at. With variants, set it on each variant instead. */
+  sale_price?: InputMaybe<Scalars['Float']['input']>;
+  sale_starts_at?: InputMaybe<Scalars['String']['input']>;
   search_keywords?: InputMaybe<Array<Scalars['String']['input']>>;
   seo_description?: InputMaybe<Scalars['String']['input']>;
   seo_title?: InputMaybe<Scalars['String']['input']>;
@@ -77243,6 +77392,8 @@ export type StoreAdminProductRow = {
   category_ids: Array<Scalars['ID']['output']>;
   /** What a courier bills for one unit: the higher of packed and volumetric weight. */
   chargeable_weight_kg: Scalars['Float']['output'];
+  /** Facts its page must still state: a product not live yet cannot be published without them (empty = complete). */
+  facts_missing: Array<StoreProductFact>;
   featured: Scalars['Boolean']['output'];
   /** False until a Duncit warehouse is picked — a product cannot be published without one. */
   has_warehouse: Scalars['Boolean']['output'];
@@ -77286,6 +77437,8 @@ export type StoreAdminProductVariant = {
   mrp: Scalars['Float']['output'];
   option_label: Scalars['String']['output'];
   price: Scalars['Float']['output'];
+  /** Charged instead of price inside the product's sale window; 0 = none. */
+  sale_price: Scalars['Float']['output'];
   sku: Scalars['String']['output'];
   stock: Scalars['Int']['output'];
   weight_kg: Scalars['Float']['output'];
@@ -77343,6 +77496,8 @@ export type StoreAdminVariantInput = {
   mrp?: InputMaybe<Scalars['Float']['input']>;
   option_label: Scalars['String']['input'];
   price: Scalars['Float']['input'];
+  /** Below price; needs the product's sale_ends_at. */
+  sale_price?: InputMaybe<Scalars['Float']['input']>;
   sku?: InputMaybe<Scalars['String']['input']>;
   stock: Scalars['Int']['input'];
   weight_kg?: InputMaybe<Scalars['Float']['input']>;
@@ -77444,6 +77599,7 @@ export type StoreCartLine = {
   image_url: Scalars['String']['output'];
   issue?: Maybe<StoreLineIssue>;
   line_total: Scalars['Float']['output'];
+  lowest_price_30d?: Maybe<Scalars['Float']['output']>;
   max_qty: Scalars['Int']['output'];
   mrp: Scalars['Float']['output'];
   name: Scalars['String']['output'];
@@ -77558,6 +77714,12 @@ export type StoreCheckoutMethod =
   | 'COD'
   /** Razorpay (UPI, cards, net banking, wallets) — or captured at once in dummy mode. */
   | 'ONLINE';
+
+export type StoreCheckoutPolicy = {
+  __typename?: 'StoreCheckoutPolicy';
+  slug: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+};
 
 export type StoreCheckoutQuote = {
   __typename?: 'StoreCheckoutQuote';
@@ -77782,6 +77944,8 @@ export type StoreDeliveryCheck = {
   checked: Scalars['Boolean']['output'];
   cod_available: Scalars['Boolean']['output'];
   courier_name: Scalars['String']['output'];
+  /** What delivering one unit here costs right now (0 = free); null when the courier could not say. */
+  delivery_charge?: Maybe<Scalars['Float']['output']>;
   /** Estimated delivery date, as the courier words it. */
   etd: Scalars['String']['output'];
   pincode: Scalars['String']['output'];
@@ -78630,10 +78794,14 @@ export type StorePlaceOrderInput = {
   cod_challenge_id?: InputMaybe<Scalars['ID']['input']>;
   contact: StoreContactInput;
   coupon_code?: InputMaybe<Scalars['String']['input']>;
+  /** The total the buyer was shown. The order is refused, not charged, when it has changed since. */
+  expected_total?: InputMaybe<Scalars['Float']['input']>;
   gstin?: InputMaybe<Scalars['String']['input']>;
   payment_method: StoreCheckoutMethod;
   redeem_coins?: InputMaybe<Scalars['Int']['input']>;
   shipping_address: StoreAddressInput;
+  /** The terms_hash whose policies the checkout page showed the buyer; the order records that they agreed to it. */
+  terms_hash?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type StorePlaceOrderResult = {
@@ -78661,6 +78829,7 @@ export type StorePodClub = {
 export type StoreProduct = {
   __typename?: 'StoreProduct';
   available: Scalars['Int']['output'];
+  /** @deprecated Always blank: typed tags are no longer shown. Read is_bestseller. */
   badge: Scalars['String']['output'];
   brand?: Maybe<StoreBrandInfo>;
   brand_id?: Maybe<Scalars['ID']['output']>;
@@ -78673,6 +78842,7 @@ export type StoreProduct = {
   description: Scalars['String']['output'];
   discount_pct: Scalars['Int']['output'];
   facets: Array<StoreFacetDisplay>;
+  facts: StoreProductFacts;
   faqs: Array<StoreFaq>;
   featured: Scalars['Boolean']['output'];
   feeding_guide: Scalars['String']['output'];
@@ -78684,7 +78854,9 @@ export type StoreProduct = {
   images: Array<Scalars['String']['output']>;
   in_stock: Scalars['Boolean']['output'];
   ingredients: Scalars['String']['output'];
+  is_bestseller: Scalars['Boolean']['output'];
   low_stock: Scalars['Boolean']['output'];
+  lowest_price_30d?: Maybe<Scalars['Float']['output']>;
   max_per_order: Scalars['Int']['output'];
   min_order_qty: Scalars['Int']['output'];
   mrp: Scalars['Float']['output'];
@@ -78696,6 +78868,7 @@ export type StoreProduct = {
   rating_count: Scalars['Int']['output'];
   return_window_days: Scalars['Int']['output'];
   returnable: Scalars['Boolean']['output'];
+  sale_ends_at?: Maybe<Scalars['String']['output']>;
   seo_description: Scalars['String']['output'];
   seo_title: Scalars['String']['output'];
   short_description: Scalars['String']['output'];
@@ -78714,9 +78887,11 @@ export type StoreProduct = {
 /** A product as a shelf card. */
 export type StoreProductCard = {
   __typename?: 'StoreProductCard';
+  /** @deprecated Always blank: typed tags are no longer shown. Read is_bestseller. */
   badge: Scalars['String']['output'];
   brand_id?: Maybe<Scalars['ID']['output']>;
   brand_name: Scalars['String']['output'];
+  /** Percent below lowest_price_30d — never counted from the MRP. 0 when no earlier price is recorded. */
   discount_pct: Scalars['Int']['output'];
   featured: Scalars['Boolean']['output'];
   has_variants: Scalars['Boolean']['output'];
@@ -78724,19 +78899,63 @@ export type StoreProductCard = {
   id: Scalars['ID']['output'];
   image_url: Scalars['String']['output'];
   in_stock: Scalars['Boolean']['output'];
+  /** One of the shelf's best sellers, worked out from units sold. */
+  is_bestseller: Scalars['Boolean']['output'];
   /** The variant the card's price and photo are for — what its add-to-cart button adds. Blank for a product with no variants. */
   lead_variant_id: Scalars['String']['output'];
   low_stock: Scalars['Boolean']['output'];
-  /** Compare-at price; 0 when there is none. */
+  /** The lowest price of the 30 days before this price began; null when none is recorded. */
+  lowest_price_30d?: Maybe<Scalars['Float']['output']>;
+  /** The printed maximum retail price, shown as MRP; 0 when there is none. */
   mrp: Scalars['Float']['output'];
   /** A short offer line, e.g. Buy 2, get 1 free; blank when there is none. */
   offer_text: Scalars['String']['output'];
   price: Scalars['Float']['output'];
   rating: Scalars['Float']['output'];
   rating_count: Scalars['Int']['output'];
+  /** When the sale price ends, by the server's clock; null when it is the regular price. */
+  sale_ends_at?: Maybe<Scalars['String']['output']>;
   short_description: Scalars['String']['output'];
   slug: Scalars['String']['output'];
   title: Scalars['String']['output'];
+};
+
+/** A fact a product page must state. */
+export type StoreProductFact =
+  | 'best_before'
+  | 'country_of_origin'
+  | 'customer_care'
+  /** Only for goods made outside India. */
+  | 'importer'
+  | 'manufacturer'
+  | 'net_quantity'
+  | 'return_shipping'
+  | 'seller';
+
+/** What the operator states about the goods, in their own words. A blank one is not shown. */
+export type StoreProductFacts = {
+  __typename?: 'StoreProductFacts';
+  best_before: Scalars['String']['output'];
+  country_of_origin: Scalars['String']['output'];
+  customer_care: Scalars['String']['output'];
+  importer: Scalars['String']['output'];
+  manufacturer: Scalars['String']['output'];
+  net_quantity: Scalars['String']['output'];
+  return_shipping: Scalars['String']['output'];
+  seller: Scalars['String']['output'];
+  /** Days a sealed unit stays good; null when not stated. */
+  shelf_life_days?: Maybe<Scalars['Int']['output']>;
+};
+
+export type StoreProductFactsInput = {
+  best_before?: InputMaybe<Scalars['String']['input']>;
+  country_of_origin?: InputMaybe<Scalars['String']['input']>;
+  customer_care?: InputMaybe<Scalars['String']['input']>;
+  importer?: InputMaybe<Scalars['String']['input']>;
+  manufacturer?: InputMaybe<Scalars['String']['input']>;
+  net_quantity?: InputMaybe<Scalars['String']['input']>;
+  return_shipping?: InputMaybe<Scalars['String']['input']>;
+  seller?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type StoreProductOption = {
@@ -78764,7 +78983,11 @@ export type StorePublicSettings = {
   autoship_enabled: Scalars['Boolean']['output'];
   /** Delivery intervals a subscription may choose, in weeks. */
   autoship_frequencies: Array<Scalars['Int']['output']>;
+  /** How many days before each automatic order its buyer is emailed. */
+  autoship_reminder_days: Scalars['Int']['output'];
   cancel_reasons: Array<Scalars['String']['output']>;
+  /** The policies a buyer agrees to when placing an order; title is blank for the built-in ones. */
+  checkout_policies: Array<StoreCheckoutPolicy>;
   cod_enabled: Scalars['Boolean']['output'];
   cod_fee: Scalars['Float']['output'];
   cod_requires_otp: Scalars['Boolean']['output'];
@@ -78772,6 +78995,8 @@ export type StorePublicSettings = {
   /** On: no Razorpay account is configured and Finance's test switch is on, so checkout captures without taking money. */
   dummy_mode: Scalars['Boolean']['output'];
   favicon_url: Scalars['String']['output'];
+  /** What delivery starts from when the courier's own rate is not known yet. */
+  flat_shipping_fee: Scalars['Float']['output'];
   /** Extra links in the footer's About column. */
   footer_links: Array<StoreNavLink>;
   free_shipping_above: Scalars['Float']['output'];
@@ -78802,6 +79027,8 @@ export type StorePublicSettings = {
   support_email: Scalars['String']['output'];
   support_phone: Scalars['String']['output'];
   tagline: Scalars['String']['output'];
+  /** Names the wording of the store's terms, shipping and returns policies as they read now. Send it back when placing an order. */
+  terms_hash: Scalars['String']['output'];
   terms_html: Scalars['String']['output'];
   whatsapp_number: Scalars['String']['output'];
 };
@@ -79133,9 +79360,11 @@ export type StoreSearchInput = {
   /** Collection slug. */
   collection?: InputMaybe<Scalars['String']['input']>;
   facets?: InputMaybe<Array<StoreFacetFilterInput>>;
+  /** A FLASH_SALE section's id: only products whose sale price ends with it; nothing once it has ended. */
+  flash_sale?: InputMaybe<Scalars['ID']['input']>;
   in_stock_only?: InputMaybe<Scalars['Boolean']['input']>;
   max_price?: InputMaybe<Scalars['Float']['input']>;
-  /** At least this much off MRP (a flash sale tab). */
+  /** At least this much below the lowest price of the last 30 days (a flash sale tab). */
   min_discount_pct?: InputMaybe<Scalars['Int']['input']>;
   min_price?: InputMaybe<Scalars['Float']['input']>;
   on_sale?: InputMaybe<Scalars['Boolean']['input']>;
@@ -79638,9 +79867,11 @@ export type StoreVariant = {
   images: Array<Scalars['String']['output']>;
   in_stock: Scalars['Boolean']['output'];
   label: Scalars['String']['output'];
+  lowest_price_30d?: Maybe<Scalars['Float']['output']>;
   mrp: Scalars['Float']['output'];
   option_values: Array<StoreOptionValue>;
   price: Scalars['Float']['output'];
+  sale_ends_at?: Maybe<Scalars['String']['output']>;
   sku: Scalars['String']['output'];
   weight_kg: Scalars['Float']['output'];
 };
@@ -81074,6 +81305,8 @@ export type SubscribeNewsletterInput = {
   captcha_answer?: InputMaybe<Scalars['String']['input']>;
   /** Human check, required only when nobody is signed in. See the captchaChallenge query. */
   captcha_token?: InputMaybe<Scalars['String']['input']>;
+  /** The words beside the box they ticked, exactly as shown. Kept as the proof of their yes. */
+  consent_wording?: InputMaybe<Scalars['String']['input']>;
   email: Scalars['String']['input'];
   source?: InputMaybe<NewsletterSource>;
 };
@@ -91860,6 +92093,10 @@ export type WaPreferenceLog = {
   user_id?: Maybe<Scalars['ID']['output']>;
   /** The account behind the number, when there is one. */
   user_name: Scalars['String']['output'];
+  /** Marketing only: the words they said yes to. Empty on a no, or when not recorded. */
+  wording: Scalars['String']['output'];
+  /** Fingerprint of those words. */
+  wording_version: Scalars['String']['output'];
 };
 
 /** One WhatsApp switch in full, with what the number receives now and everything else it changed. */
@@ -94082,6 +94319,8 @@ export type WebsitePod = {
   club_slug: Scalars['String']['output'];
   id: Scalars['ID']['output'];
   image_url?: Maybe<Scalars['String']['output']>;
+  /** What every guest pays at the venue on top of the ticket. */
+  mandatory_charges_total?: Maybe<Scalars['Float']['output']>;
   pod_amount: Scalars['Float']['output'];
   pod_date_time: Scalars['String']['output'];
   pod_id: Scalars['String']['output'];

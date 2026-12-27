@@ -7,6 +7,7 @@ import PodCardRowInfo from './PodCardRowInfo';
 import { PodCategoryPill, PodDatePill } from './PodCardOverlays';
 import { podPhase, podSeatsTaken } from '@duncit/utils';
 import { formatDateTime } from '../../utils/dateFormat';
+import { podPriceLabel } from '../../utils/podPrice';
 import { UI } from '../../components/ui-standard';
 
 /** Every pod card's footprint — the same numbers native's PodCard draws (rule
@@ -42,7 +43,6 @@ export default function PodCard({
   /** `row`: the image on the left and the text beside it (the design standard's club card). */
   layout?: 'stacked' | 'row';
 }>) {
-  const isFree = pod.pod_type === 'FREE';
   const { format } = usePricing();
   const { t } = useTranslation();
   const placeText = showPlace ? [pod.place_label, pod.place_detail].filter(Boolean).join(' - ') : '';
@@ -63,7 +63,7 @@ export default function PodCard({
   let joiningText = spotsTaken > 0 ? t('mweb.home.joiningNow', { count: spotsTaken }) : '';
   if (expired) joiningText = attended > 0 ? t('mweb.home.attendedCount', { count: attended }) : '';
   const dateText = formatDateTime(pod.pod_date_time) || '—';
-  const priceText = isFree ? t('mweb.slots.free') : format(pod.pod_amount);
+  const priceText = podPriceLabel(pod, format, t);
   // One spoken name for the whole card, title first (2.5.3).
   const cardLabel = [pod.pod_title, dateText, priceText, spotsText].join(', ');
   const row = layout === 'row';

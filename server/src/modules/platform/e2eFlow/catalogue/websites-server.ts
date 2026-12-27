@@ -1163,7 +1163,7 @@ export const WEBSITE_SERVER_FLOWS: readonly CatalogueFlow[] = [
   {
     name: 'Server: Held cancellation refunds',
     description:
-      'With Admin > Pods > Pod Settings "Hold cancellation refunds" on, refunds are scheduled for the pod start; the sweep every 5 minutes (first ~1 min) releases due ones.',
+      'With Admin > Pods > Pod Settings "Hold cancellation refunds" on, refunds are scheduled for the pod start or the end of the Finance refund window, whichever is first; the sweep every 5 minutes (first ~1 min) releases due ones.',
     sub_flows: [
       {
         name: 'Hold then release at pod start',

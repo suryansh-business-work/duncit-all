@@ -1,6 +1,7 @@
 import type { ComponentProps } from 'react';
 import { useNavigate } from 'react-router';
 import { Box, Stack } from '@mui/material';
+import PodOrderingLink from '../../components/PodOrderingLink';
 import HomeFeaturedPods from './HomeFeaturedPods';
 import HomeNearbyHeader from './HomeNearbyHeader';
 
@@ -20,6 +21,7 @@ export default function HomeNearbySection(props: Readonly<Props>) {
       <Box data-tour="home-pods">
         <HomeFeaturedPods {...props} />
       </Box>
+      <PodOrderingLink />
     </Stack>
   );
 }

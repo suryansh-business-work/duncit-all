@@ -80,7 +80,7 @@ beforeEach(() => {
   m(FailedPaymentCaseModel.findOneAndUpdate).mockResolvedValue(claimed());
   m(FailedPaymentCaseModel.updateOne).mockResolvedValue({ modifiedCount: 1 });
   m(PaymentModel.findById).mockResolvedValue({ _id: '65aa00000000000000000002', metadata: { razorpay_account: 'acct_1' } });
-  m(PaymentModel.updateOne).mockResolvedValue({ modifiedCount: 1 });
+  m(PaymentModel.updateOne).mockResolvedValue({ matchedCount: 1 });
   m(bookingFor).mockResolvedValue({ exists: false, bookedRazorpayPaymentId: null });
   m(fetchRazorpayPayment).mockResolvedValue(live());
   m(listRazorpayRefunds).mockResolvedValue([]);
@@ -299,9 +299,22 @@ describe('initiateFailedPaymentRefund', () => {
   it('keeps the reconciler off a capture whose money is going back', async () => {
     await initiateFailedPaymentRefund(CASE_ID, 'req-12345678', actor);
     expect(PaymentModel.updateOne).toHaveBeenCalledWith(
-      { _id: '65aa00000000000000000002' },
+      { _id: '65aa00000000000000000002', finalize_state: { $nin: ['CORE_DONE', 'COMPLETE'] } },
       { $set: { 'metadata.failed_payment_refund_case': CASE_ID } }
     );
+  });
+
+  it('sends nothing when the payment was booked a moment before the refund', async () => {
+    m(PaymentModel.updateOne).mockResolvedValue({ matchedCount: 0 });
+    await expect(initiateFailedPaymentRefund(CASE_ID, 'req-12345678', actor)).rejects.toThrow('has just been booked');
+    expect(createRazorpayRefund).not.toHaveBeenCalled();
+  });
+
+  it('leaves the booking open when the money going back is a second capture of a booked payment', async () => {
+    m(bookingFor).mockResolvedValue({ exists: true, bookedRazorpayPaymentId: 'pay_other' });
+    await initiateFailedPaymentRefund(CASE_ID, 'req-12345678', actor);
+    expect(PaymentModel.updateOne).not.toHaveBeenCalled();
+    expect(createRazorpayRefund).toHaveBeenCalledTimes(1);
   });
 
   it('flags a gateway error FAILED (for a safe retry) instead of throwing', async () => {

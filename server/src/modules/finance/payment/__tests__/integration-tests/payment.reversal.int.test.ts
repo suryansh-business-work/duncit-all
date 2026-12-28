@@ -49,7 +49,7 @@ describe('refunding after payouts', () => {
     const at = new Date('2026-12-02T10:00:00Z');
     await release(pod, { release_id: 'REL-HOST', approved_amount: 60, reviewed_at: at });
     await release(pod, { release_id: 'REL-VENUE', kind: 'VENUE_BILLING' });
-    await release(pod, { release_id: 'REL-WAIT', status: 'PENDING' });
+    await release(pod, { release_id: 'REL-WAIT', status: 'PENDING', host_user_id: new Types.ObjectId() });
     const payment = await pay(pod);
     const payouts = [
       { release_id: 'REL-VENUE', kind: 'VENUE_BILLING', amount: 70, released_at: null },

@@ -422,6 +422,11 @@ async function allocateInvoiceNumber(paymentDocId: string): Promise<string | nul
   return nextInvoiceNumber();
 }
 
+/** A payment whose money went back, or is on its way (Failed Payments): booking it too would give both away. */
+const REFUND_UNDER_WAY = 'REFUND_UNDER_WAY';
+const isRefundUnderWay = (error: unknown) =>
+  error instanceof GraphQLError && error.extensions.code === REFUND_UNDER_WAY;
+
 async function runCore(
   paymentDocId: string,
   methodLabel: string,
@@ -433,6 +438,13 @@ async function runCore(
   // Idempotent: a replayed webhook or a second verify finds the core already
   // written and does nothing at all.
   if (payment.finalize_state === 'CORE_DONE' || payment.finalize_state === 'COMPLETE') return;
+  // Read inside the transaction, and the refund writes the same document before
+  // it sends anything, so of a booking and a refund racing only one goes through.
+  if (payment.status === 'REFUNDED' || payment.metadata?.failed_payment_refund_case) {
+    throw new GraphQLError('This payment is being refunded, so it was not booked', {
+      extensions: { code: REFUND_UNDER_WAY },
+    });
+  }
 
   const ctx: CoreContext = { payment, session, steps: [], coinsEarned: 0, invoiceNo };
   runCaptureLeg(ctx, methodLabel);
@@ -1119,6 +1131,8 @@ export const paymentFinalizer = {
       await withTransaction((session) => runCore(paymentDocId, methodLabel, invoiceNo, session));
     } catch (error) {
       logs.server.error('payment', 'finalizePayment', { error, paymentDocId });
+      // The refund has its own case and its own messages: nothing failed here, and nothing more is owed.
+      if (isRefundUnderWay(error)) throw error;
       const marked = await markFinalizeFailed(paymentDocId, messageOf(error));
       // The core is on disk despite the throw (an unknown commit result, or the
       // other racer won). The booking is real, so this is not the caller's

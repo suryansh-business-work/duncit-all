@@ -124,7 +124,8 @@ export async function revokeCancellation(id: string, actorUserId: string, replac
   // The filter names deleted_at itself, so the soft-delete hook stands down and only one revoke wins.
   const restored = await PodModel.findOneAndUpdate(
     { _id: doc._id, deleted_at: { $ne: null } },
-    { $set: { deleted_at: null, is_active: isActiveAfterRevoke(doc) } },
+    // A refund not recorded yet is not owed any more; one being recorded right now is settled first.
+    { $set: { deleted_at: null, is_active: isActiveAfterRevoke(doc), cancel_refunds_due: null } },
     { new: true }
   ).setOptions({ includeDeleted: true });
   if (!restored) refuse({ ...plan, blocked: ['NOT_CANCELLED'] });
@@ -140,9 +141,10 @@ export async function revokeCancellation(id: string, actorUserId: string, replac
     // Refunded bookings stay voided: they were refunded whatever happens next.
     await venueSlotService.releaseForCancelledPod(String(restored._id));
     if (taken.length) await applyProductDeltas(taken, []);
-    await PodModel.updateOne({ _id: restored._id }, { $set: { deleted_at: cancelledAt, is_active: false } }).setOptions({
-      includeDeleted: true,
-    });
+    await PodModel.updateOne(
+      { _id: restored._id },
+      { $set: { deleted_at: cancelledAt, is_active: false, cancel_refunds_due: doc.cancel_refunds_due ?? null } }
+    ).setOptions({ includeDeleted: true });
     throw error;
   }
   // Cancelled again while this ran. That cancel already released the slot and

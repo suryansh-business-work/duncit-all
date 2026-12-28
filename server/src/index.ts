@@ -18,6 +18,7 @@ import { startAutoPodSweepScheduler } from '@modules/pods/autoPod/autoPod.recove
 import { startPodAutoCancelScheduler } from '@modules/pods/pod/pod.autoCancel';
 import { startMinPaidGuestsScheduler } from '@modules/pods/pod/pod.minPaidGuests';
 import { startHostPerformanceScheduler } from '@modules/clubs/clubAdmin/hosts/hostPerformance.job';
+import { startCancellationRefundScheduler } from '@modules/pods/pod/pod.cancelMoney';
 import { startRefundHoldReleaseScheduler } from '@modules/pods/pod/pod.refundHold';
 import { startBackoutRefundReminders } from '@modules/pods/podMember/backoutRefundDue';
 import { startSlotRequestExpiryScheduler } from '@modules/venues/venueSlot/venueSlot.expiry';
@@ -46,6 +47,7 @@ import { startUploadSessionSweeper } from '@modules/platform/uploadedFile/upload
 import { startMcpDownloadSweeper } from '@microservices/mcp/tools/uploads/download-file.store';
 import { startPaymentReconciler } from '@modules/finance/payment/payment.reconciler';
 import { startFailedPaymentRefundPoller } from '@modules/finance/failedPayment/failedPayment.refundPoller';
+import { startRazorpayWebhookReplay } from '@modules/finance/failedPayment/failedPayment.webhookReplay';
 import { startGatewayRefundSweep } from '@modules/finance/payment/payment.gatewayRefund';
 import { buildRazorpayWebhookRouter } from '@modules/finance/failedPayment/failedPayment.webhook';
 import { startVenueFoodReconciler } from '@modules/venues/venueFood/venueFoodOrder.payment';
@@ -850,6 +852,10 @@ async function bootstrap() {
   // unless an admin turned the hold on.
   startRefundHoldReleaseScheduler();
 
+  // Cancelled pods whose refunds stopped half way (a restart, a database
+  // hiccup): finish them, so no guest of a cancelled pod is left unpaid.
+  startCancellationRefundScheduler();
+
   // Back-out refunds: remind Finance once about each one still unpaid as its
   // due date comes up. Pays nothing itself.
   startBackoutRefundReminders();
@@ -956,6 +962,8 @@ async function bootstrap() {
   startPaymentReconciler();
   // Failed-payment refunds whose end no webhook reported: finish them from Razorpay.
   startFailedPaymentRefundPoller();
+  // Razorpay deliveries we accepted and then failed to apply: apply them again.
+  startRazorpayWebhookReplay();
   // Pod payment refunds (cancellations, Finance refunds, Backouts): send what was
   // queued, retry what failed, and confirm what Razorpay has not reported yet.
   startGatewayRefundSweep();

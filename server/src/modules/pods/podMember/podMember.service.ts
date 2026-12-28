@@ -18,6 +18,9 @@ import {
 } from './podMember.freeSpot';
 import { PaymentModel, type IPayment } from '@modules/finance/payment/payment.model';
 import { processGatewayRefund, queueGatewayRefund } from '@modules/finance/payment/payment.gatewayRefund';
+import type { IPaymentGatewayRefund } from '@modules/finance/payment/payment.gatewayRefund.model';
+import { addRefunded } from '@modules/finance/payment/payment.refundRecord';
+import { withTransaction } from '@utils/mongoTransaction';
 import {
   coinService,
   coinsForBackoutRefund,
@@ -472,37 +475,54 @@ async function notifyRefundProcessed(request: IBackoutRequest, payment: any) {
  * its seats and keep the rest, so one membership can have more than one release
  * outstanding and the membership alone cannot say which of them was filled.
  * Only a request that gave back the WHOLE booking ends the membership.
+ *
+ * Answers false when the request was closed meanwhile ("Keep My Spot" got there
+ * first): the member has their seats back, so nothing is owed to them. The two
+ * used to overwrite each other, and a member could keep the spot AND be refunded.
  */
-export async function markSpotFilled(pod: any, request: IBackoutRequest, replacementUserId: string) {
-  const member = await PodMemberModel.findById(request.member_id);
+export async function markSpotFilled(pod: any, request: IBackoutRequest, replacementUserId: string): Promise<boolean> {
   const wholeBooking = (request.seats ?? 1) >= (request.seats_before ?? 1);
-  if (member && wholeBooking) {
-    member.status = 'BACKED_OUT';
-    member.active_backout_id = null;
-    await member.save();
-    // The guest is out of the pod for good: their rented items go back to it.
-    if (member.payment_id) {
-      await rentalLifecycleService.releaseForPayment(member.payment_id).catch((error: unknown) => {
-        logs.server.error('podMember', 'markSpotFilled', { error, msg: 'rental release failed' });
-      });
-    }
+  const filledAt = new Date();
+  const refundDueAt = request.payment_id ? await backoutRefundDueAt(filledAt) : null;
+  const done = await withTransaction(async (session) => {
+    const filled = await BackoutRequestModel.findOneAndUpdate(
+      { _id: request._id, status: 'IN_PROCESS' },
+      {
+        $set: {
+          status: 'SPOT_FILLED',
+          // Who Finance can point at when the refund is questioned. Recorded with
+          // the transition so it can never disagree with the SPOT_FILLED event.
+          replacement_user_id: new Types.ObjectId(replacementUserId),
+          ...(refundDueAt ? { refund_due_at: refundDueAt } : {}),
+        },
+        $push: { events: { status: 'SPOT_FILLED', backout_count: request.attempt_no, at: filledAt } },
+      },
+      { new: true, session }
+    );
+    if (!filled) return null;
+    const member = wholeBooking
+      ? await PodMemberModel.findOneAndUpdate(
+          { _id: request.member_id },
+          { $set: { status: 'BACKED_OUT', active_backout_id: null } },
+          { new: true, session }
+        )
+      : await PodMemberModel.findById(request.member_id, null, { session });
+    return { filled, member };
+  });
+  // Only the TRANSITION is news. A re-run of the fill sweep must not tell the
+  // same member all over again — free on email, a second billed message on WhatsApp.
+  if (!done) return false;
+  const { filled, member } = done;
+  // The guest is out of the pod for good: their rented items go back to it.
+  if (wholeBooking && member?.payment_id) {
+    await rentalLifecycleService.releaseForPayment(member.payment_id).catch((error: unknown) => {
+      logs.server.error('podMember', 'markSpotFilled', { error, msg: 'rental release failed' });
+    });
   }
-  if (request.status === 'IN_PROCESS') {
-    request.status = 'SPOT_FILLED';
-    // Who Finance can point at when the refund is questioned. Recorded with
-    // the transition so it can never disagree with the SPOT_FILLED event.
-    request.replacement_user_id = new Types.ObjectId(replacementUserId);
-    const filledAt = new Date();
-    request.events.push({ status: 'SPOT_FILLED', backout_count: request.attempt_no, at: filledAt });
-    if (request.payment_id) request.refund_due_at = await backoutRefundDueAt(filledAt);
-    await request.save();
-    // Only the TRANSITION is news. Outside this guard a re-run of the fill
-    // sweep told the same member their spot was filled all over again — free on
-    // email, a second billed message on WhatsApp.
-    if (member) await notifySpotFilled(pod, member, request);
-    // The refund is processed by hand in Finance > Backout refunds.
-    announceBackoutRefundDue(request, pod?.title);
-  }
+  if (member) await notifySpotFilled(pod, member, filled);
+  // The refund is processed by hand in Finance > Backout refunds.
+  announceBackoutRefundDue(filled, pod?.title);
+  return true;
 }
 
 /**
@@ -532,9 +552,9 @@ export async function fillBackoutsAfterJoin(pod: any, joiningUserId: string) {
   let overflow = podSeatsTaken(pod) + reserved - spots;
   for (const request of requests) {
     if (overflow <= 0) break;
-    await markSpotFilled(pod, request, joiningUserId);
-    // Filling a release gives up every seat it held open, not one.
-    overflow -= normalizeSeats(request.seats ?? 1);
+    // Filling a release gives up every seat it held open, not one. One its member
+    // has just taken back still counts: those seats are occupied again.
+    if (await markSpotFilled(pod, request, joiningUserId)) overflow -= normalizeSeats(request.seats);
   }
 }
 
@@ -583,119 +603,121 @@ function refundBadRequest(message: string): never {
 /** Records this request's gateway refund on the payment it reverses, as the
  * running total across every release on the booking. Status stays SUCCESS
  * here — only the completed refund of a WHOLE booking flips it. */
-async function stampPaymentRefund(payment: IPayment, request: IBackoutRequest, amount: number) {
-  const meta = (payment.metadata ?? {}) as Record<string, unknown>;
-  (payment.metadata as any) = {
-    ...meta,
-    refund_reason: 'backout_spot_filled',
-    refunded_at: new Date().toISOString(),
-    backout_no: request.backout_no,
-    refunded_amount: round2(Number(meta.refunded_amount ?? 0) + amount),
-  };
-  await payment.save();
+async function stampPaymentRefund(payment: IPayment, request: IBackoutRequest, amount: number, session?: ClientSession) {
+  const stamped = await PaymentModel.updateOne(
+    // A cancelled pod has already refunded everything that was left on it.
+    { _id: payment._id, status: 'SUCCESS' },
+    [
+      addRefunded(amount, {
+        'metadata.refund_reason': 'backout_spot_filled',
+        'metadata.refunded_at': new Date().toISOString(),
+        'metadata.backout_no': request.backout_no,
+      }),
+    ],
+    { session }
+  );
+  if (stamped.matchedCount === 0) refundConflict('The linked payment cannot be refunded');
+}
+
+/** Gives back (or takes back) what one part is about. Answers the Razorpay refund to send, for the cash part. */
+async function movePart(
+  request: IBackoutRequest,
+  payment: IPayment,
+  part: BackoutRefundPart,
+  session?: ClientSession
+): Promise<IPaymentGatewayRefund | null> {
+  const reason = `Backout ${request.backout_no}`;
+  if (part === 'CASH') {
+    const amount = Number(request.refund_amount);
+    await stampPaymentRefund(payment, request, amount, session);
+    // The money itself, back through Razorpay — keyed on this request, so a
+    // second click or a retry after a lost answer never sends it twice. A
+    // send that fails stays queued for the refund sweep to retry.
+    return queueGatewayRefund({
+      payment,
+      amount,
+      key: `backout:${String(request._id)}`,
+      source: 'BACKOUT',
+      reason,
+      initiatedBy: 'FINANCE',
+      session,
+    });
+  }
+  // Keyed on the backout, not the payment: a booking released in parts
+  // reaches here once per release. The ledger's unique index is the second
+  // line of defence behind the claim in runRefundPart.
+  const move = { userId: String(request.user_id), backoutId: String(request._id), paymentId: payment.payment_id, reason, session };
+  if (part === 'COINS') {
+    await coinService.refundForBackout({ ...move, coins: request.coins_refunded });
+    return null;
+  }
+  const revoked = await coinService.revokeEarnForBackout({ ...move, coins: request.coins_to_revoke });
+  await BackoutRequestModel.updateOne({ _id: request._id }, { $set: { coins_revoked: revoked } }, { session });
+  if (revoked < request.coins_to_revoke) {
+    logs.server.warn('podMember', 'revokeEarnForBackout', {
+      msg: '[backout] earned coins only partly revoked — balance already spent',
+      backout_no: request.backout_no,
+      to_revoke: request.coins_to_revoke,
+      revoked,
+    });
+  }
+  return null;
 }
 
 /**
- * Runs ONE part's money movement. The part's stamp is claimed atomically first
- * (filter on it still being null), so two Finance clicks racing the same part
- * cannot both pay it; if the movement then fails the claim is released, so the
- * part is retryable rather than stuck as "processed" with nothing paid.
+ * Runs ONE part: its stamp, the money it moves and — when it was the last one —
+ * the end of the request, saved together. The stamp is claimed on it still being
+ * empty, so two Finance clicks racing the same part cannot both pay it, and a
+ * part that fails (or a server that stops) leaves nothing marked as paid.
  */
 async function runRefundPart(request: IBackoutRequest, payment: IPayment, part: BackoutRefundPart) {
   const stamp = PART_STAMP[part];
-  const claimed = await BackoutRequestModel.findOneAndUpdate(
-    { _id: request._id, refund_processed_at: null, [stamp]: null },
-    { $set: { [stamp]: new Date() } },
-    { new: true }
-  );
-  if (!claimed) refundConflict('This part of the refund has already been processed');
-  const reason = `Backout ${request.backout_no}`;
-  try {
-    if (part === 'CASH') {
-      const amount = Number(request.refund_amount ?? 0);
-      await stampPaymentRefund(payment, request, amount);
-      // The money itself, back through Razorpay — keyed on this request, so a
-      // second click or a retry after a lost answer never sends it twice. A
-      // send that fails stays queued for the refund sweep to retry.
-      const record = await queueGatewayRefund({
-        payment,
-        amount,
-        key: `backout:${String(request._id)}`,
-        source: 'BACKOUT',
-        reason,
-        initiatedBy: 'FINANCE',
-      });
-      if (record?.status === 'QUEUED') await processGatewayRefund(record._id);
-    } else if (part === 'COINS') {
-      // Keyed on the backout, not the payment: a booking released in parts
-      // reaches here once per release. The ledger's unique index is the second
-      // line of defence behind the claim above.
-      await coinService.refundForBackout({
-        userId: String(request.user_id),
-        backoutId: String(request._id),
-        paymentId: payment.payment_id,
-        coins: request.coins_refunded,
-        reason,
-      });
-    } else {
-      const revoked = await coinService.revokeEarnForBackout({
-        userId: String(request.user_id),
-        backoutId: String(request._id),
-        paymentId: payment.payment_id,
-        coins: request.coins_to_revoke,
-        reason,
-      });
-      await BackoutRequestModel.updateOne({ _id: request._id }, { $set: { coins_revoked: revoked } });
-      if (revoked < (request.coins_to_revoke ?? 0)) {
-        logs.server.warn('podMember', 'revokeEarnForBackout', {
-          msg: '[backout] earned coins only partly revoked — balance already spent',
-          backout_no: request.backout_no,
-          to_revoke: request.coins_to_revoke,
-          revoked,
-        });
-      }
-    }
-  } catch (err) {
-    await BackoutRequestModel.updateOne({ _id: request._id }, { $set: { [stamp]: null } });
-    throw err;
-  }
+  const { record, closed } = await withTransaction(async (session) => {
+    const claimed = await BackoutRequestModel.findOneAndUpdate(
+      { _id: request._id, refund_processed_at: null, [stamp]: null },
+      { $set: { [stamp]: new Date() } },
+      { new: true, session }
+    );
+    if (!claimed) refundConflict('This part of the refund has already been processed');
+    const queued = await movePart(claimed, payment, part, session);
+    const last = pendingBackoutRefundParts(claimed).length === 0;
+    return { record: queued, closed: last ? await closeBackoutRefund(claimed, payment, session) : null };
+  });
+  if (record?.status === 'QUEUED') await processGatewayRefund(record._id);
+  if (closed) await notifyRefundProcessed(closed, payment);
 }
 
 /**
- * Closes a request once its last part is paid. Claimed atomically on
- * `refund_processed_at`, so when two parts finish together only one of them
- * flips the payment and notifies the member.
+ * Closes a request once its last part is paid. Claimed on `refund_processed_at`,
+ * so it happens once. Null when it was already closed.
  */
-async function completeBackoutRefund(request: IBackoutRequest, payment: IPayment) {
+async function closeBackoutRefund(request: IBackoutRequest, payment: IPayment, session?: ClientSession) {
   const closed = await BackoutRequestModel.findOneAndUpdate(
     { _id: request._id, refund_processed_at: null },
     { $set: { refund_processed_at: new Date() } },
-    { new: true }
+    { new: true, session }
   );
-  if (!closed) return request;
+  if (!closed) return null;
   const partial = normalizeSeats(closed.seats ?? 1) < normalizeSeats(closed.seats_before ?? 1);
   // A booking with no gateway money (paid in coins, or a free coupon) still
   // gets the refund stamp, so it lists in User Refund Logs like any other.
-  if (!backoutRefundParts(closed).includes('CASH')) await stampPaymentRefund(payment, closed, 0);
+  if (!backoutRefundParts(closed).includes('CASH')) await stampPaymentRefund(payment, closed, 0, session);
   // Only a release of the WHOLE booking ends the payment. Marking a payment
   // REFUNDED for a partial release said the pod collected nothing from a
   // buyer who is still attending on the seats they kept — `collectedForPod`
   // counts SUCCESS payments only, so the host and the venue would have
   // settled on a booking that never left. It also made the payment
   // un-refundable, so a second released seat could never be paid back.
-  if (!partial) {
-    payment.status = 'REFUNDED';
-    await payment.save();
-  }
-  const member = await PodMemberModel.findById(closed.member_id);
   // A partially-refunded member is still going, so their membership-level
-  // refund state must not read as settled.
-  if (member && !partial) {
-    member.refund_status = 'PROCESSED';
-    member.refund_payment_id = payment._id;
-    await member.save();
+  // refund state must not read as settled either.
+  if (!partial) {
+    await PaymentModel.updateOne({ _id: payment._id }, { $set: { status: 'REFUNDED' } }, { session });
+    await PodMemberModel.updateOne(
+      { _id: closed.member_id },
+      { $set: { refund_status: 'PROCESSED', refund_payment_id: payment._id } },
+      { session }
+    );
   }
-  await notifyRefundProcessed(closed, payment);
   return closed;
 }
 
@@ -1311,48 +1333,64 @@ export const podMemberService = {
     );
     const attemptNo = attemptsUsed + 1;
     const now = new Date();
-    const request = await BackoutRequestModel.create({
-      backout_no: await nextBackoutNo(),
-      pod_id: pod._id,
-      user_id: uid,
-      member_id: membership._id,
-      payment_id: membership.payment_id,
-      attempt_no: attemptNo,
-      seats: release,
-      seats_before: held,
-      status: 'IN_PROCESS',
-      payment_amount: paymentAmount,
-      deduction_pct: deductionPct,
-      refund_amount: refundAmount,
-      coins_paid: coinsPaidShare,
-      coins_refunded: coinsRefund,
-      coins_earned_share: earn.earnedShare,
-      coins_to_revoke: earn.toRevoke,
-      events: [{ status: 'IN_PROCESS', backout_count: attemptNo, at: now }],
+    const requestId = new Types.ObjectId();
+    const backoutNo = await nextBackoutNo();
+    // Still going with a smaller party, a partial release changes the seats and nothing else.
+    const change = wholeBooking
+      ? {
+          status: 'BACKOUT_IN_PROCESS',
+          backed_out_at: now,
+          active_backout_id: requestId,
+          refund_status: membership.payment_id ? 'PENDING' : 'NOT_ELIGIBLE',
+        }
+      : { seats: held - release };
+    const booking = await withTransaction(async (session) => {
+      // Exactly as just read: two releases pressed together both priced the same
+      // seats, and the second one refunded a seat the first had already given back.
+      const changed = await PodMemberModel.findOneAndUpdate(
+        { _id: membership._id, status: 'JOINED', seats: held > 1 ? held : { $in: [1, null] } },
+        { $set: { ...change, backout_count: attemptNo, referral_token: membership.referral_token || newToken() } },
+        { new: true, session }
+      );
+      if (!changed) {
+        throw new GraphQLError('Your booking has just changed. Please try again.', { extensions: { code: 'CONFLICT' } });
+      }
+      await BackoutRequestModel.create(
+        [
+          {
+            _id: requestId,
+            backout_no: backoutNo,
+            pod_id: pod._id,
+            user_id: uid,
+            member_id: membership._id,
+            payment_id: membership.payment_id,
+            attempt_no: attemptNo,
+            seats: release,
+            seats_before: held,
+            status: 'IN_PROCESS',
+            payment_amount: paymentAmount,
+            deduction_pct: deductionPct,
+            refund_amount: refundAmount,
+            coins_paid: coinsPaidShare,
+            coins_refunded: coinsRefund,
+            coins_earned_share: earn.earnedShare,
+            coins_to_revoke: earn.toRevoke,
+            events: [{ status: 'IN_PROCESS', backout_count: attemptNo, at: now }],
+          },
+        ],
+        { session }
+      );
+      // On a partial release the id stays in the identity list (their chat, their
+      // permissions, their own ticket) and only the seat counter moves.
+      if (wholeBooking) await releaseSeats(pod._id, userId, held, session);
+      else await releaseExtraSeats(pod._id, userId, release, session);
+      return changed;
     });
-
-    membership.backout_count = attemptNo;
-    if (!membership.referral_token) membership.referral_token = newToken();
-    if (wholeBooking) {
-      membership.status = 'BACKOUT_IN_PROCESS';
-      membership.backed_out_at = now;
-      membership.active_backout_id = request._id as Types.ObjectId;
-      membership.refund_status = membership.payment_id ? 'PENDING' : 'NOT_ELIGIBLE';
-      await membership.save();
-      await removeAttendee(pod, userId, held);
-    } else {
-      // Still going, just with a smaller party: the id stays in the identity
-      // list (their chat, their permissions, their own ticket) and only the
-      // seat counter moves.
-      membership.seats = held - release;
-      await membership.save();
-      await releaseExtraSeats(pod._id, userId, release);
-      await syncTicketSeats(membership);
-    }
+    if (!wholeBooking) await syncTicketSeats(booking);
 
     // Keyed on the backout request (or the smaller party), so a replayed call is one happening.
-    tellSpotReleased(`backout:${String(membership._id)}:${membership.seats}:${String(membership.active_backout_id ?? '')}`, pod._id, userId);
-    return toPub(membership);
+    tellSpotReleased(`backout:${String(booking._id)}:${booking.seats}:${String(booking.active_backout_id ?? '')}`, pod._id, userId);
+    return toPub(booking);
   },
 
   /**
@@ -1383,7 +1421,8 @@ export const podMemberService = {
 
     const seats = normalizeSeats(request.seats ?? 1);
     const wholeBooking = seats >= (request.seats_before ?? 1);
-    // The membership has to be in the state this request implies. Keeping a
+    // The membership has to be in the state this request implies (checked by the
+    // write below, so nothing can change it in between). Keeping a
     // PARTIAL release after the member has since left entirely would hand the
     // seats back to somebody who is no longer in `pod_attendees` — the counter
     // would climb, the pod would show seats occupied by nobody, and that
@@ -1391,36 +1430,36 @@ export const podMemberService = {
     // with no replacement behind them. The request id is a public argument, so
     // this is reachable, not theoretical.
     const expected = wholeBooking ? 'BACKOUT_IN_PROCESS' : 'JOINED';
-    if (membership.status !== expected) {
-      throw new GraphQLError('That backout can no longer be cancelled', {
-        extensions: { code: 'CONFLICT' },
-      });
-    }
-    // Take the seats back BEFORE the request is closed — if they have gone, the
-    // claim throws and the backout stays open rather than leaving the member
-    // "kept" with nothing to sit on.
-    if (wholeBooking) {
-      await addAttendee(pod, userId, seats);
-    } else {
-      await claimExtraSeats(pod._id, userId, seats);
-    }
+    const kept = await withTransaction(async (session) => {
+      const booking = await PodMemberModel.findOneAndUpdate(
+        { _id: membership._id, status: expected },
+        wholeBooking
+          ? { $set: { status: 'JOINED', backed_out_at: null, refund_status: 'NONE', active_backout_id: null } }
+          : { $inc: { seats } },
+        { new: true, session }
+      );
+      if (!booking) {
+        throw new GraphQLError('That backout can no longer be cancelled', { extensions: { code: 'CONFLICT' } });
+      }
+      // Take the seats back BEFORE the request is closed — if they have gone, the
+      // claim throws and the backout stays open rather than leaving the member
+      // "kept" with nothing to sit on.
+      if (wholeBooking) await claimSeats(pod._id, userId, seats, session);
+      else await claimExtraSeats(pod._id, userId, seats, session);
+      // Still open, or a replacement (or a second press) got there first.
+      const closed = await BackoutRequestModel.updateOne(
+        { _id: request._id, status: 'IN_PROCESS' },
+        { $set: { status: 'CANCELLED' }, $push: { events: { status: 'CANCELLED', backout_count: request.attempt_no, at: new Date() } } },
+        { session }
+      );
+      if (closed.matchedCount === 0) {
+        throw new GraphQLError(REPLACEMENT_CONFIRMED_MESSAGE, { extensions: { code: 'CONFLICT' } });
+      }
+      return booking;
+    });
+    if (!wholeBooking) await syncTicketSeats(kept);
 
-    request.status = 'CANCELLED';
-    request.events.push({ status: 'CANCELLED', backout_count: request.attempt_no, at: new Date() });
-    await request.save();
-
-    if (wholeBooking) {
-      membership.status = 'JOINED';
-      membership.backed_out_at = null;
-      membership.refund_status = 'NONE';
-      membership.active_backout_id = null;
-    } else {
-      membership.seats = normalizeSeats(membership.seats ?? 1) + seats;
-    }
-    await membership.save();
-    if (!wholeBooking) await syncTicketSeats(membership);
-
-    return toPub(membership);
+    return toPub(kept);
   },
 
   async redeemReferral(token: string, userId: string) {
@@ -1882,10 +1921,14 @@ export const podMemberService = {
       await runRefundPart(request, payment, next);
     }
 
+    // Every part was paid before the close was saved with the last one: a request left like that is closed now.
+    if (pending.length === 0) {
+      const closed = await withTransaction((session) => closeBackoutRefund(request, payment, session));
+      if (closed) await notifyRefundProcessed(closed, payment);
+    }
+
     const fresh = (await BackoutRequestModel.findById(request._id)) ?? request;
-    const settled =
-      pendingBackoutRefundParts(fresh).length === 0 ? await completeBackoutRefund(fresh, payment) : fresh;
-    const [row] = await hydrateBackoutRequests([settled]);
+    const [row] = await hydrateBackoutRequests([fresh]);
     return row;
   },
 };

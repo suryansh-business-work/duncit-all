@@ -27,6 +27,9 @@ import { PaymentModel } from '@modules/finance/payment/payment.model';
 import { sendSoon } from '@modules/finance/payment/payment.gatewayRefund';
 import { getFinanceSettings, refundProcessingDaysOf } from '@modules/finance/finance/finance.model';
 import { settingsService } from '@modules/platform/settings/settings.service';
+import type { ClientSession } from 'mongoose';
+import { withTransaction } from '@utils/mongoTransaction';
+import { addRefunded } from '@modules/finance/payment/payment.refundRecord';
 import { returnCancellationMoney } from './pod.refundMoney';
 import { sendPodRefundEmail } from '@services/email/email.service';
 import { logs } from '@observability/log';
@@ -102,6 +105,7 @@ export async function holdRefundForPayment(input: {
   initiatorId: string;
   /** The share of the ticket money refunded — coins come back in proportion at release. */
   pct?: number;
+  session?: ClientSession;
 }): Promise<boolean> {
   const claimed = await PaymentModel.findOneAndUpdate(
     { _id: input.paymentId, status: 'SUCCESS', 'metadata.refund_hold': { $ne: true } },
@@ -115,7 +119,8 @@ export async function holdRefundForPayment(input: {
         'metadata.refund_hold_initiated_by': input.initiatedBy,
         'metadata.refund_hold_initiator_id': input.initiatorId,
       },
-    }
+    },
+    { session: input.session }
   );
   return Boolean(claimed);
 }
@@ -158,37 +163,50 @@ async function releaseHeldRefund(payment: any): Promise<boolean> {
     return false;
   }
   const meta = payment.metadata ?? {};
-  const amount = round2(Number(meta.refund_hold_amount) || 0);
-  const alreadyRefunded = Number(meta.refunded_amount ?? 0);
-  const flipped = await PaymentModel.findOneAndUpdate(
-    { _id: payment._id, status: 'SUCCESS', 'metadata.refund_hold': true },
-    {
-      $set: {
-        status: 'REFUNDED',
-        'metadata.refunded_amount': round2(alreadyRefunded + amount),
-        // The cancellation's own share, as the immediate path records it too.
-        'metadata.cancel_refund_amount': amount,
-        'metadata.refund_reason': meta.refund_hold_reason ?? '',
-        'metadata.refunded_at': new Date().toISOString(),
-        'metadata.refund_initiated_by': meta.refund_hold_initiated_by ?? 'SYSTEM',
-        'metadata.refund_initiator_id': meta.refund_hold_initiator_id ?? '',
-        'metadata.refund_hold': false,
-        'metadata.refund_hold_released_at': new Date(),
-      },
-    }
-  );
-  if (!flipped) return false;
-  // The money moves now, not at cancellation: the Razorpay refund and the
-  // coins, keyed like the immediate path so a pod cancelled twice pays once.
-  const record = await returnCancellationMoney({
-    payment: flipped,
-    refund: amount,
-    pct: Number(meta.refund_hold_pct ?? 100),
-    reason: meta.refund_hold_reason ?? '',
-    initiatedBy: meta.refund_hold_initiated_by ?? 'SYSTEM',
-    initiatorId: meta.refund_hold_initiator_id ?? '',
+  const reason = meta.refund_hold_reason ?? '';
+  const initiatedBy = meta.refund_hold_initiated_by ?? 'SYSTEM';
+  const initiatorId = meta.refund_hold_initiator_id ?? '';
+  // The payment closes, the Razorpay refund is queued and the coins come back
+  // together or not at all: a closed payment whose money never left would be
+  // skipped by every later sweep.
+  const released = await withTransaction(async (session) => {
+    const held = await PaymentModel.findOne({ _id: payment._id, status: 'SUCCESS', 'metadata.refund_hold': true }, null, { session });
+    if (!held) return null;
+    // Never more than is left: a Backout refunded while this waited came out of the same payment.
+    const left = Math.max(0, held.total - (Number(held.metadata.refunded_amount) || 0));
+    const amount = round2(Math.min(Number(held.metadata.refund_hold_amount) || 0, left));
+    await PaymentModel.updateOne(
+      { _id: held._id },
+      [
+        addRefunded(amount, {
+          status: 'REFUNDED',
+          // The cancellation's own share, as the immediate path records it too.
+          'metadata.cancel_refund_amount': amount,
+          'metadata.refund_reason': reason,
+          'metadata.refunded_at': new Date().toISOString(),
+          'metadata.refund_initiated_by': initiatedBy,
+          'metadata.refund_initiator_id': initiatorId,
+          'metadata.refund_hold': false,
+          'metadata.refund_hold_released_at': new Date(),
+        }),
+      ],
+      { session }
+    );
+    // Keyed like the immediate path, so a pod cancelled twice pays once.
+    const record = await returnCancellationMoney({
+      payment: held,
+      refund: amount,
+      pct: Number(held.metadata.refund_hold_pct ?? 100),
+      reason,
+      initiatedBy,
+      initiatorId,
+      session,
+    });
+    return { amount, record };
   });
-  sendSoon([record]);
+  if (!released) return false;
+  const { amount } = released;
+  sendSoon([released.record]);
   if (amount <= 0) return true;
   // Best-effort, exactly as the immediate path treats it: the money has moved
   // whether or not the note about it lands.

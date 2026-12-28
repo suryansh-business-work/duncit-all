@@ -105,7 +105,7 @@ export const waCampaignTypeDefs = gql`
     template_category: String!
     "The per-message rate frozen at send time. A later price change never moves it."
     msg_rate: Float!
-    "msg_rate × sent_count — what the messages that actually went out cost."
+    "What AiSensy billed for it; until that is known, msg_rate × sent_count."
     cost: Float!
     template_params: [String!]!
     "The header asset every message in this send carried. Null for a text template."

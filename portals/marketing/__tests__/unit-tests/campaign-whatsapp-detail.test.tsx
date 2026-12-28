@@ -190,12 +190,27 @@ describe('what AiSensy says happened to it', () => {
 describe('what it adds to the overview', () => {
   it('is what it cost, and who was left out and why', async () => {
     renderOverview([whatsappCampaignMock()], detailOf({ stats: makeCampaignStats({ sent: 900, cost: 981, clicked: 90, conversions: 9 }) }));
-    expect(await screen.findByTestId('kpi-spent')).toHaveTextContent('Cost so far₹981.00900 messages sent, before tax');
+    expect(await screen.findByTestId('kpi-spent')).toHaveTextContent('Cost so far₹981.00Estimate for 900 messages sent, before tax. AiSensy has not billed them yet.');
     expect(screen.getByTestId('kpi-rate')).toHaveTextContent('₹1.09Marketing');
     expect(screen.getByTestId('kpi-per-click')).toHaveTextContent('₹10.90');
     expect(screen.getByTestId('kpi-wallet-before')).toHaveTextContent('₹5,000.00');
     expect(screen.queryByTestId('kpi-wallet-now')).not.toBeInTheDocument();
     expect(screen.getByTestId('skip-OPTED_OUT')).toHaveTextContent('372');
+    expect(screen.queryByTestId('failure-reasons')).not.toBeInTheDocument();
+  });
+
+  it('is what AiSensy billed, and why messages failed in plain words over WhatsApp’s own', async () => {
+    const failures = [
+      { code: '131049', reason: 'Healthy ecosystem engagement', count: 68 },
+      { code: '', reason: 'Invalid number', count: 4 },
+    ];
+    renderOverview([whatsappCampaignMock(makeWhatsappSource({}, { billed_cost: 78.48, billed_messages: 72, failures }))]);
+    expect(await screen.findByTestId('kpi-spent')).toHaveTextContent('₹78.48Billed by AiSensy for 72 delivered messages');
+    expect(screen.getByText('Why messages failed')).toBeInTheDocument();
+    const known = screen.getByTestId('failure-131049');
+    expect(known).toHaveTextContent('Wait at least a day before you try again.68');
+    expect(known).toHaveTextContent('WhatsApp said (131049): Healthy ecosystem engagement');
+    expect(screen.getByTestId('failure-other').textContent).toBe('Invalid number4');
   });
 
   it('is nothing of a draft', async () => {

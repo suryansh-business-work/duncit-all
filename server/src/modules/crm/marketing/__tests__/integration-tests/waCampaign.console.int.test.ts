@@ -79,6 +79,16 @@ describe('the dashboard', () => {
     expect(board.top_campaigns[1].sent_at).not.toBeNull();
   });
 
+  it('uses what AiSensy billed for a campaign once that is known, wherever its cost is read', async () => {
+    await campaign('billed', { sent_count: 20, billed_cost: 26.58 });
+    await campaign('free', { sent_count: 5, billed_cost: 0, created_at: ago(2) });
+    await campaign('estimated', { sent_count: 3, billed_cost: null, created_at: ago(3) });
+    expect((await waCampaignService.dashboard({})).total_cost).toBeCloseTo(29.58, 5);
+    expect((await waLogService.table()).rows.map((row) => [(row as { name: string }).name, (row as { cost: number }).cost])).toEqual([['billed', 26.58], ['free', 0], ['estimated', 3]]);
+    await campaign('older', { msg_rate: null, sent_count: null });
+    expect(await Promise.all(['billed', 'free', 'estimated', 'older'].map(async (id) => (await waCampaignService.byId(id)).cost))).toEqual([26.58, 0, 3, 0]);
+  });
+
   it('reads everything when no window, or no real one, is given', async () => {
     await campaign('old', { sent_count: 5, created_at: ago(400) });
     await campaign('draft', { status: 'DRAFT', sent_count: 5 });

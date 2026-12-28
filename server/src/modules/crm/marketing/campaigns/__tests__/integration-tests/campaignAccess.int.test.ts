@@ -14,6 +14,7 @@ jest.mock('@modules/platform/aisensy/aisensy.insights', () => ({
   aisensyWallet: jest.fn(),
   campaignUsage: jest.fn(),
   campaignOutcome: jest.fn(async () => []),
+  campaignBill: jest.fn(async () => ({ messages: 0, credit: 0, countries: [], conversations: [] })),
 }));
 
 import { GraphQLError } from 'graphql';

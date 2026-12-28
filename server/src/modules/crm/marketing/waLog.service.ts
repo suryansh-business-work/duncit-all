@@ -5,6 +5,7 @@ import {
   type TableEntityConfig,
   type TableQueryInput,
 } from '@utils/table-query';
+import { CAMPAIGN_COST } from './waCampaign.cost';
 import { WaCampaignModel } from './waCampaign.model';
 
 /**
@@ -92,8 +93,6 @@ type BranchStage = Exclude<PipelineStage, PipelineStage.Merge | PipelineStage.Ou
 const NUMBER = (path: string) => ({ $ifNull: [path, 0] });
 const TEXT = (path: string) => ({ $ifNull: [path, ''] });
 
-/** A campaign's cost is the rate it froze times the messages that actually went
- * out — skipped and failed people were never billed. */
 const CAMPAIGN_PROJECTION = {
   _id: 0,
   id: '$campaign_id',
@@ -109,7 +108,7 @@ const CAMPAIGN_PROJECTION = {
   failed_count: NUMBER('$failed_count'),
   skipped_count: NUMBER('$skipped_count'),
   msg_rate: NUMBER('$msg_rate'),
-  cost: { $multiply: [NUMBER('$msg_rate'), NUMBER('$sent_count')] },
+  cost: CAMPAIGN_COST,
   reason: TEXT('$error'),
   created_at: '$created_at',
 };

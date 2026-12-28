@@ -31,7 +31,7 @@ export const listAllTemplatesTool = defineTool({
   name: 'aisensy_list_all_templates',
   title: 'All AiSensy templates',
   description:
-    '[Communications · Read-only] Every WhatsApp template in AiSensy, paged through in full (not only the first 100): name, language, approval status, Meta’s rejection reason, quality, category, body, header, footer, buttons and links (static links exactly as approved). truncated true means AiSensy stopped the list short, so some may be missing. Narrow by status or name text. fresh reads AiSensy again instead of the 5-minute copy.',
+    '[Communications · Read-only] Every WhatsApp template in AiSensy, paged through in full (not only the first 100): name, language, approval status, Meta’s rejection reason, quality, category, body, header, footer, buttons and links (static links exactly as approved). truncated true means AiSensy stopped the list short (the templates its campaigns send are added all the same), so some may be missing. Narrow by status or name text. fresh reads AiSensy again instead of the 5-minute copy.',
   category: 'communications',
   listedOn: LISTED_ON,
   schema: z
@@ -112,7 +112,7 @@ export const getCampaignAnalyticsTool = defineTool({
   name: 'aisensy_get_campaign_analytics',
   title: 'AiSensy campaign analytics',
   description:
-    '[Communications · Read-only] What AiSensy counted for one campaign in a window (default the last 7 days, at most 92): delivered, read, replied, clicked and failed contacts, and what it billed by category — beside what Duncit’s own log counted for the same campaign, so a gap shows. Needs the AiSensy Project API.',
+    '[Communications · Read-only] What AiSensy counted for one campaign in a window (default the last 7 days, at most 92): delivered, read, replied, clicked and failed contacts, and what it billed for the delivered ones by template category (empty when the template is not known) — beside what Duncit’s own log counted for the same campaign, so a gap shows. Needs the AiSensy Project API.',
   category: 'communications',
   listedOn: LISTED_ON,
   schema: z.object({ name: campaignName, from: isoDate, to: isoDate }).strict(),

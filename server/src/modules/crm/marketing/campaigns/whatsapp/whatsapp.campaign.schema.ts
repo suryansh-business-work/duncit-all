@@ -20,6 +20,15 @@ export const campaignWhatsappTypeDefs = /* GraphQL */ `
     number: String!
   }
 
+  "One reason messages were refused, and how many were."
+  type WhatsappCampaignFailure {
+    "WhatsApp's own error code, when it is one with a known meaning; empty otherwise."
+    code: String!
+    "In the words it was refused with."
+    reason: String!
+    count: Int!
+  }
+
   type WhatsappCampaignContent {
     wa_campaign_name: String!
     template_name: String!
@@ -33,6 +42,14 @@ export const campaignWhatsappTypeDefs = /* GraphQL */ `
     msg_rate: Float!
     "What the AiSensy wallet held when it started; null when it could not be read."
     wallet_before: Float
+    "What AiSensy billed for its delivered messages, by the country each went to; null until it has said, when the campaign's cost is an estimate at msg_rate."
+    billed_cost: Float
+    "How many delivered messages that bill covers."
+    billed_messages: Int!
+    "When AiSensy was last asked what it billed."
+    billed_at: String
+    "Why messages failed, the most common first."
+    failures: [WhatsappCampaignFailure!]!
     "Days between runs; 0 sends once."
     repeat_every_days: Int!
     "Shared by every run of one repeating campaign."

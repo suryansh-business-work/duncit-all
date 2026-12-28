@@ -28,6 +28,8 @@ export interface AisensyWallet {
   currency: string;
   /** The messaging tier, as AiSensy writes it. */
   tier: string;
+  /** How many people a day the number may write to first, as AiSensy counts it; '' when it does not say. */
+  template_limit: string;
   /** GREEN, YELLOW or RED. */
   quality: string;
   status: string;
@@ -45,11 +47,14 @@ export async function aisensyWallet(account?: string | null): Promise<AisensyWal
   const row = isRow(raw.data) ? raw.data : raw;
   const tier = text(row.wa_messaging_tier);
   // The names of what AiSensy answered, not the values: enough to see whether it says the limit some other way.
-  if (tier && dailyLimit(tier) === undefined) logs.server.warn('aisensy', 'messagingTier', { msg: 'AiSensy names a tier that is not one of Meta’s', tier, fields: Object.keys(row) });
+  const limit = row.daily_template_limit;
+  const template_limit = typeof dailyLimit(limit) === 'number' ? text(limit) : '';
+  if (tier && !template_limit && dailyLimit(tier) === undefined) logs.server.warn('aisensy', 'messagingTier', { msg: 'AiSensy names a tier that is not one of Meta’s', tier, fields: Object.keys(row) });
   return {
     balance: Math.round((amount(row.credit) / CREDIT_UNIT) * 100) / 100,
     currency: text(row.billing_currency) || 'INR',
     tier,
+    template_limit,
     quality: text(row.wa_quality_rating),
     status: text(row.status),
     plan: text(row.active_plan),
@@ -71,6 +76,9 @@ export interface AisensyContactOutcome {
   sent_at: Date | null;
   delivered_at: Date | null;
   read_at: Date | null;
+  failed_at: Date | null;
+  /** Meta's error code for a failed message; '' when the report carries none. */
+  failure_code: string;
   /** AiSensy's own words for a failed message, when its report carries any. */
   failure_reason: string;
 }
@@ -95,16 +103,21 @@ async function pagesFrom(path: string, params: Record<string, string>, after: st
   return isLast ? rows : [...rows, ...(await pagesFrom(path, params, next, left - 1))];
 }
 
+/** Why WhatsApp refused it: Meta's own error, which AiSensy relays as `failurePayload`, or whichever older field holds it. */
+function reasonOf(row: Row): string {
+  const failure = rowOf(row.failurePayload);
+  const said = [failure.reason, failure.message, rowOf(failure.error_data).details, row.failureReason, row.failedReason, row.failure_reason, row.reason];
+  return said.map(text).find(Boolean) ?? '';
+}
+
 const contactOf = (row: Row): AisensyContactOutcome => ({
   number: text(row.userNumber).replaceAll(/\D/g, ''),
   sent_at: moment(row.sentAt),
   delivered_at: moment(row.deliveredAt),
   read_at: moment(row.readAt),
-  failure_reason:
-    text(row.failureReason) ||
-    text(row.failedReason) ||
-    text(row.failure_reason) ||
-    text(row.reason),
+  failed_at: moment(row.failedAt),
+  failure_code: text(rowOf(row.failurePayload).code),
+  failure_reason: reasonOf(row),
 });
 
 /** Everybody one outcome happened to, of one AiSensy campaign, in a window. */
@@ -118,27 +131,71 @@ export type RateCategory = 'MARKETING' | 'UTILITY' | 'AUTHENTICATION' | 'SERVICE
 
 /** How many messages of one kind were billed, and for how much. */
 export interface CategoryUsage {
-  category: RateCategory;
+  /** '' when AiSensy billed them without a kind and the template's is not known. */
+  category: RateCategory | '';
   messages: number;
   credit: number;
 }
 
-const USAGE: readonly [RateCategory, string, string][] = [
+/** What messages to one country were billed. */
+export interface CountryUsage {
+  /** The dialling code, digits only. */
+  code: string;
+  messages: number;
+  credit: number;
+}
+
+export interface CampaignBill {
+  /** Messages billed one by one, which is how WhatsApp bills a template now. */
+  messages: number;
+  credit: number;
+  countries: CountryUsage[];
+  /** What the older bill, by conversation, holds for each kind. A kind with none is left out. */
+  conversations: CategoryUsage[];
+}
+
+const CONVERSATIONS: readonly [RateCategory, string, string][] = [
   ['MARKETING', 'mcCount', 'mcCreditUsage'],
   ['UTILITY', 'ucCount', 'ucCreditUsage'],
   ['AUTHENTICATION', 'acCount', 'acCreditUsage'],
   ['SERVICE', 'scCount', 'scCreditUsage'],
 ];
 
-/** What one campaign's messages were billed in a window, by kind. A kind with none is left out. */
-export async function campaignUsage(campaignId: string, from: Date, to: Date): Promise<CategoryUsage[]> {
+const DIALLING_CODE = /^\d{1,4}$/;
+
+/** The days' messages and credit by country, one row for each dialling code. */
+function byCountry(days: readonly Row[]): CountryUsage[] {
+  const totals = new Map<string, CountryUsage>();
+  for (const [code, value] of days.flatMap((day) => Object.entries(rowOf(day.templateCreditUsedCountryWise)))) {
+    const { count, amount: credit } = rowOf(value);
+    const known = totals.get(code) ?? { code, messages: 0, credit: 0 };
+    totals.set(code, { code, messages: known.messages + amount(count), credit: known.credit + amount(credit) / CREDIT_UNIT });
+  }
+  return [...totals.values()].filter(({ code, messages }) => DIALLING_CODE.test(code) && messages > 0);
+}
+
+/** What AiSensy took from the wallet for one campaign's messages in a window. */
+export async function campaignBill(campaignId: string, from: Date, to: Date): Promise<CampaignBill> {
   const answer = rowOf(
     await projectRequest(`campaign/analytics/${encodeURIComponent(campaignId)}`, { startDate: from.toISOString(), endDate: to.toISOString() })
   );
   const days = rowsOf(answer.chats);
-  return USAGE.map(([category, count, credit]) => ({
-    category,
-    messages: days.reduce((sum, day) => sum + amount(day[count]), 0),
-    credit: days.reduce((sum, day) => sum + amount(day[credit]), 0) / CREDIT_UNIT,
-  })).filter((usage) => usage.messages > 0);
+  const sum = (field: string) => days.reduce((total, day) => total + amount(day[field]), 0);
+  return {
+    messages: sum('templateMessagesCount'),
+    credit: sum('templateCreditUsedCount') / CREDIT_UNIT,
+    countries: byCountry(days),
+    conversations: CONVERSATIONS.map(([category, count, credit]) => ({ category, messages: sum(count), credit: sum(credit) / CREDIT_UNIT })).filter(
+      (usage) => usage.messages > 0
+    ),
+  };
+}
+
+/**
+ * What one campaign's messages were billed in a window, by kind. A message
+ * billed by itself carries no kind, so it is its template's: `category`.
+ */
+export async function campaignUsage(campaignId: string, from: Date, to: Date, category: RateCategory | ''): Promise<CategoryUsage[]> {
+  const { messages, credit, conversations } = await campaignBill(campaignId, from, to);
+  return messages > 0 ? [{ category, messages, credit }] : conversations;
 }

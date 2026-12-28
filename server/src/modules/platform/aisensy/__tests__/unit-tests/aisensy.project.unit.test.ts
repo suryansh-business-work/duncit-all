@@ -13,6 +13,7 @@ jest.mock('@config/runtimeEnv', () => ({
   getRuntimeEnvValue: jest.fn(async (key: string) => mockEnv[key] ?? ''),
 }));
 
+import { logs } from '@observability/log';
 import {
   bracketedSample,
   createCampaign,
@@ -122,7 +123,7 @@ describe('every request', () => {
     fetchMock.mockResolvedValue(reply('nope', 500));
 
     await expect(listTemplates()).rejects.toThrow(
-      `AiSensy Project API: GET ${BASE}/wa_template/?limit=100&skip=0&page=1 → HTTP 500 nope`
+      `AiSensy Project API: GET ${BASE}/wa_template/?limit=100 → HTTP 500 nope`
     );
   });
 
@@ -336,8 +337,9 @@ describe('listCampaigns', () => {
         type: 'API',
         media_url: 'https://cdn.example.com/w.jpg',
         media_filename: 'w.jpg',
+        template: null,
       },
-      { id: 'c2', name: 'promo', status: 'STOPPED', template_name: 'promo_tpl', type: 'BROADCAST', media_url: '', media_filename: '' },
+      { id: 'c2', name: 'promo', status: 'STOPPED', template_name: 'promo_tpl', type: 'BROADCAST', media_url: '', media_filename: '', template: null },
     ]);
   });
 
@@ -357,7 +359,7 @@ describe('listTemplates', () => {
     await listTemplates();
 
     const [url, init] = lastCall();
-    expect(url).toBe(`${BASE}/wa_template/?limit=100&skip=0&page=1`);
+    expect(url).toBe(`${BASE}/wa_template/?limit=100`);
     expect(init.method).toBeUndefined();
     expect(init.headers).toEqual({ Accept: 'application/json', 'X-AiSensy-Project-API-Pwd': 'project-key' });
   });
@@ -495,6 +497,25 @@ describe('listTemplates', () => {
     expect(bracketed.body).toBe('Pick [one]');
   });
 
+  it('reads the header, footer and buttons a template carries as AiSensy writes them now', async () => {
+    configure();
+    const url = { type: 'URL', button_title: 'Join', button_value: 'https://duncit.com/w/{{1}}' };
+    fetchMock.mockResolvedValue(
+      reply([
+        { name: 'all', language: 'en', text: 'Hi', header: { type: 'TEXT', text: ' Big match ' }, footer: ' Team Duncit ', call_to_action: [], buttons: [url] },
+        { name: 'plain', language: 'en', text: 'Hi', header: null, footer: null, buttons: null },
+        { name: 'both', language: 'en', text: 'Hi', call_to_action: [url], buttons: [url, { ...url, button_title: 'Again' }] },
+      ])
+    );
+
+    const [all, plain, both] = await listTemplates();
+
+    expect(all).toMatchObject({ header: 'Big match', header_format: 'TEXT', footer: 'Team Duncit', buttons: ['Join'] });
+    expect(all.cta_buttons).toEqual([{ type: 'URL', text: 'Join', url: 'https://duncit.com/w/{{1}}', url_param: 1 }]);
+    expect(plain).toMatchObject({ header: '', footer: '', cta_buttons: [] });
+    expect(both.cta_buttons.map((button) => button.text)).toEqual(['Join']);
+  });
+
   it('keeps one template per language when rows carry no id', async () => {
     configure();
     fetchMock.mockResolvedValue(
@@ -514,7 +535,7 @@ describe('reading every page', () => {
   const rows = (from: number, count: number) => Array.from({ length: count }, (_, i) => ({ _id: `r${from + i}` }));
   const keyOf = (row: Record<string, unknown>) => String(row._id);
 
-  it('asks for each page by offset, page number and the cursor AiSensy handed over', async () => {
+  it('asks for each page after the cursor AiSensy handed over, or after the last row it answered', async () => {
     const page = jest
       .fn()
       .mockResolvedValueOnce({ data: rows(0, 100), paging: { cursors: { after: ' c1 ' } } })
@@ -527,8 +548,8 @@ describe('reading every page', () => {
     expect(page.mock.calls.map(([cursor]) => cursor)).toEqual([
       { skip: 0, page: 1, after: '' },
       { skip: 100, page: 2, after: 'c1' },
-      // The same cursor again is no cursor at all: the walk falls back to the offset.
-      { skip: 200, page: 3, after: '' },
+      // The same cursor again is no cursor at all: the walk goes on from the last row read.
+      { skip: 200, page: 3, after: 'r199' },
     ]);
   });
 
@@ -581,11 +602,11 @@ describe('reading every page', () => {
   });
 
   it('builds the template page path with the cursor only when there is one', () => {
-    expect(templatesPagePath({ skip: 200, page: 3, after: '' })).toBe('wa_template/?limit=100&skip=200&page=3');
-    expect(templatesPagePath({ skip: 100, page: 2, after: 'c 1&x' })).toBe('wa_template/?limit=100&skip=100&page=2&after=c+1%26x');
+    expect(templatesPagePath({ skip: 200, page: 3, after: '' })).toBe('wa_template/?limit=100');
+    expect(templatesPagePath({ skip: 100, page: 2, after: 'c 1&x' })).toBe('wa_template/?limit=100&after=c+1%26x');
   });
 
-  it('tells the template reader when AiSensy cut the list short', async () => {
+  it('tells the template reader when AiSensy cut the list short, having asked its campaigns too', async () => {
     configure();
     const full = Array.from({ length: 100 }, (_, i) => ({ _id: `t${i}`, name: `t${i}`, language: 'en' }));
     fetchMock.mockResolvedValue(reply(full));
@@ -595,9 +616,60 @@ describe('reading every page', () => {
     expect(templates).toHaveLength(100);
     expect(truncated).toBe(true);
     expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
-      `${BASE}/wa_template/?limit=100&skip=0&page=1`,
-      `${BASE}/wa_template/?limit=100&skip=100&page=2`,
+      `${BASE}/wa_template/?limit=100`,
+      `${BASE}/wa_template/?limit=100&after=t99`,
+      // A full page of campaigns is asked past too.
+      `${BASE}/campaigns`,
+      `${BASE}/campaigns`,
     ]);
+  });
+
+  it('adds the templates a cut list left out from the campaigns that send them, once each, the list’s own copy winning', async () => {
+    configure();
+    const full = Array.from({ length: 100 }, (_, i) => ({ _id: `t${i}`, name: `t${i}`, language: 'en', text: 'From the list' }));
+    const invite = { id: 'new1', name: 'cricket_invite', status: 'APPROVED', category: 'MARKETING', language: 'en', text: 'Hey {{1}}!', footer: 'Reply STOP' };
+    const campaign = (name: string, template: unknown) => ({ id: name, name, message_payload: { template } });
+    fetchMock.mockImplementation(async (url: string) =>
+      url.endsWith('/campaigns')
+        ? reply([
+            campaign('c1', invite),
+            campaign('c2', { ...invite, text: 'An older wording' }),
+            campaign('c3', { ...invite, id: 'new2', language: 'hi' }),
+            campaign('c4', { name: 't5', language: 'en', text: 'From a campaign' }),
+            campaign('c5', { name: 'only_named' }),
+            { id: 'c6', name: 'c6' },
+          ])
+        : reply(full)
+    );
+
+    const { templates, truncated } = await listTemplatesDetailed();
+
+    expect(truncated).toBe(true);
+    expect(templates).toHaveLength(102);
+    expect(templates.slice(100)).toMatchObject([
+      { id: 'new1', name: 'cricket_invite', language: 'en', category: 'MARKETING', body: 'Hey {{1}}!', param_count: 1, footer: 'Reply STOP' },
+      { id: 'new2', name: 'cricket_invite', language: 'hi' },
+    ]);
+    expect(templates.find((template) => template.name === 't5')?.body).toBe('From the list');
+  });
+
+  it('is still a list when the campaigns cannot be read', async () => {
+    configure();
+    const warn = jest.spyOn(logs.server, 'warn').mockImplementation(() => undefined);
+    const full = Array.from({ length: 100 }, (_, i) => ({ _id: `t${i}`, name: `t${i}`, language: 'en' }));
+    fetchMock.mockImplementation(async (url: string) => (url.endsWith('/campaigns') ? reply('nope', 500) : reply(full)));
+
+    const { templates, truncated } = await listTemplatesDetailed();
+
+    expect([templates.length, truncated]).toEqual([100, true]);
+    expect(warn).toHaveBeenCalledWith('aisensy', 'templatesOfCampaigns', { error: expect.objectContaining({ message: expect.stringContaining('HTTP 500') }) });
+    warn.mockRestore();
+  });
+
+  it('reads a page whose rows carry no id as the end of the way', async () => {
+    const page = jest.fn().mockResolvedValue({ data: Array.from({ length: 100 }, (_, i) => ({ name: `n${i}` })) });
+    await expect(listAllDetailed(page, (row) => String(row.name))).resolves.toMatchObject({ truncated: true });
+    expect(page.mock.calls.map(([cursor]) => cursor.after)).toEqual(['', '']);
   });
 
   it('follows a template cursor to the second page and calls the list complete', async () => {
@@ -611,7 +683,7 @@ describe('reading every page', () => {
 
     expect(templates.map((template) => template.id).slice(-2)).toEqual(['t99', 'last']);
     expect(truncated).toBe(false);
-    expect(fetchMock.mock.calls[1][0]).toBe(`${BASE}/wa_template/?limit=100&skip=100&page=2&after=next1`);
+    expect(fetchMock.mock.calls[1][0]).toBe(`${BASE}/wa_template/?limit=100&after=next1`);
   });
 });
 
@@ -711,7 +783,7 @@ describe('a second AiSensy number (account)', () => {
     await expect(listTemplates('second')).resolves.toEqual([]);
 
     const [url, init] = lastCall();
-    expect(url).toBe(`${SECOND_BASE}/wa_template/?limit=100&skip=0&page=1`);
+    expect(url).toBe(`${SECOND_BASE}/wa_template/?limit=100`);
     expect(init.headers).toEqual({ Accept: 'application/json', 'X-AiSensy-Project-API-Pwd': 'second-key' });
   });
 });

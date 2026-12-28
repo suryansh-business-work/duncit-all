@@ -92306,7 +92306,7 @@ export type WaCampaign = {
   campaign_id: Scalars['ID']['output'];
   /** MANUAL_NUMBERS only — the numbers this send was given. */
   contacts: Array<WaManualContact>;
-  /** msg_rate × sent_count — what the messages that actually went out cost. */
+  /** What AiSensy billed for it; until that is known, msg_rate × sent_count. */
   cost: Scalars['Float']['output'];
   created_at?: Maybe<Scalars['String']['output']>;
   error?: Maybe<Scalars['String']['output']>;
@@ -95645,7 +95645,15 @@ export type WhatsappCampaignButtonInput = {
 export type WhatsappCampaignContent = {
   __typename?: 'WhatsappCampaignContent';
   audience: CampaignAudienceChoice;
+  /** When AiSensy was last asked what it billed. */
+  billed_at?: Maybe<Scalars['String']['output']>;
+  /** What AiSensy billed for its delivered messages, by the country each went to; null until it has said, when the campaign's cost is an estimate at msg_rate. */
+  billed_cost?: Maybe<Scalars['Float']['output']>;
+  /** How many delivered messages that bill covers. */
+  billed_messages: Scalars['Int']['output'];
   buttons: Array<WhatsappCampaignButton>;
+  /** Why messages failed, the most common first. */
+  failures: Array<WhatsappCampaignFailure>;
   ignore_quiet: Scalars['Boolean']['output'];
   /** People with no name on record get it too, filed under their number. */
   include_unnamed: Scalars['Boolean']['output'];
@@ -95669,6 +95677,16 @@ export type WhatsappCampaignContent = {
   wa_campaign_name: Scalars['String']['output'];
   /** What the AiSensy wallet held when it started; null when it could not be read. */
   wallet_before?: Maybe<Scalars['Float']['output']>;
+};
+
+/** One reason messages were refused, and how many were. */
+export type WhatsappCampaignFailure = {
+  __typename?: 'WhatsappCampaignFailure';
+  /** WhatsApp's own error code, when it is one with a known meaning; empty otherwise. */
+  code: Scalars['String']['output'];
+  count: Scalars['Int']['output'];
+  /** In the words it was refused with. */
+  reason: Scalars['String']['output'];
 };
 
 export type WhatsappCampaignInput = {

@@ -1,3 +1,4 @@
+import { CAMPAIGN_COST } from './waCampaign.cost';
 import { WaCampaignModel } from './waCampaign.model';
 import { getWaPricing } from './waPricing.model';
 
@@ -5,12 +6,10 @@ import { getWaPricing } from './waPricing.model';
  * What WhatsApp cost and reached over a window.
  *
  * Every figure is read from the campaigns themselves, never recomputed from the
- * current rate card: each send froze the rate it was created under, so a price
- * change today cannot rewrite what last month cost.
+ * current rate card: each send keeps what AiSensy billed for it, or the rate it
+ * was created under until that is known, so a price change today cannot rewrite
+ * what last month cost.
  */
-
-/** Messages that actually went out, times the rate that send froze. */
-const COST = { $multiply: ['$msg_rate', '$sent_count'] };
 
 export interface WaDashboardRange {
   from?: string | null;
@@ -50,7 +49,7 @@ async function byCategory(match: Record<string, unknown>): Promise<CategoryRow[]
         messages: { $sum: '$sent_count' },
         failed: { $sum: '$failed_count' },
         skipped: { $sum: '$skipped_count' },
-        cost: { $sum: COST },
+        cost: { $sum: CAMPAIGN_COST },
       },
     },
     { $sort: { cost: -1 } },
@@ -69,7 +68,7 @@ async function byCategory(match: Record<string, unknown>): Promise<CategoryRow[]
 async function topCampaigns(match: Record<string, unknown>) {
   const rows = await WaCampaignModel.aggregate([
     { $match: match },
-    { $addFields: { cost: COST } },
+    { $addFields: { cost: CAMPAIGN_COST } },
     { $sort: { cost: -1, created_at: -1 } },
     { $limit: 5 },
   ]).exec();

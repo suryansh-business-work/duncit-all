@@ -2,17 +2,20 @@ jest.mock('@config/runtimeEnv', () => ({ getRuntimeEnvValue: jest.fn(async () =>
 jest.mock('@modules/platform/aisensy/aisensy.project', () => ({
   ...jest.requireActual('@modules/platform/aisensy/aisensy.project'),
   isProjectApiConfigured: jest.fn(),
+  listCampaigns: jest.fn(),
+  listTemplates: jest.fn(),
 }));
 jest.mock('@modules/platform/aisensy/aisensy.insights', () => ({
   ...jest.requireActual('@modules/platform/aisensy/aisensy.insights'),
   campaignOutcome: jest.fn(),
+  campaignBill: jest.fn(),
 }));
 
 import mongoose, { Types } from 'mongoose';
 import express from 'express';
 import request from 'supertest';
-import { campaignOutcome, type AisensyContactOutcome, type AisensyOutcome } from '@modules/platform/aisensy/aisensy.insights';
-import { isProjectApiConfigured } from '@modules/platform/aisensy/aisensy.project';
+import { campaignBill, campaignOutcome, type AisensyContactOutcome, type AisensyOutcome } from '@modules/platform/aisensy/aisensy.insights';
+import { isProjectApiConfigured, listCampaigns, listTemplates } from '@modules/platform/aisensy/aisensy.project';
 import { WaPreferenceEventModel } from '@modules/platform/whatsapp/waPreference.model';
 import { WaCampaignModel, type WaCampaignDoc } from '../../../waCampaign.model';
 import { WaCampaignRecipientModel, type WaCampaignRecipientDoc } from '../../../waCampaignRecipient.model';
@@ -20,6 +23,7 @@ import { buildCampaignTrackingRouter } from '../../../tracking.router';
 import { UNDELIVERED, parseReceipt, recordOutcome, refreshOutcomes, syncCampaign, syncOutcomes, takeReceipt } from '../../whatsapp/whatsapp.outcomes';
 import { LinkCodeModel, codeFor } from '../../whatsapp/whatsapp.links';
 import { CRAWLER, PHONE, ago, events } from '../helpers';
+import { aisensyCampaign, aisensyTemplate, bill } from '../whatsappHelpers';
 
 /**
  * What happened to a WhatsApp message after AiSensy took it, whichever way it
@@ -31,6 +35,9 @@ beforeAll(() => Promise.all(Object.values(mongoose.models).map((model) => model.
 beforeEach(() => {
   jest.mocked(isProjectApiConfigured).mockResolvedValue(true);
   jest.mocked(campaignOutcome).mockReset().mockResolvedValue([]);
+  jest.mocked(campaignBill).mockReset().mockResolvedValue(bill());
+  jest.mocked(listCampaigns).mockReset().mockResolvedValue([aisensyCampaign()]);
+  jest.mocked(listTemplates).mockReset().mockResolvedValue([aisensyTemplate()]);
 });
 
 const MINUTE = 60_000;
@@ -48,6 +55,7 @@ const campaignDoc = (over: Record<string, unknown> = {}) =>
     engine: 2,
     started_at: ago(30 * MINUTE),
     sent_count: 1,
+    template_category: 'MARKETING',
     msg_rate: 1,
     tracked_links: [{ url: 'https://duncit.com/diwali', kind: 'TEXT' }],
     utm: { source: 'whatsapp', medium: 'campaign', campaign: 'diwali-x' },
@@ -76,7 +84,7 @@ const recipient = (over: Partial<WaCampaignRecipientDoc> = {}) => {
 const rowNow = async (row: { _id: Types.ObjectId }) => (await WaCampaignRecipientModel.findById(row._id).lean<WaCampaignRecipientDoc>()) as WaCampaignRecipientDoc;
 const now = async () => (await WaCampaignModel.findOne({ campaign_id: CAMPAIGN }).lean<WaCampaignDoc>()) as WaCampaignDoc;
 const heard = (by: Partial<Record<AisensyOutcome, Partial<AisensyContactOutcome>[]>>) =>
-  jest.mocked(campaignOutcome).mockImplementation((_id, outcome) => Promise.resolve((by[outcome] ?? []).map((one) => ({ number: '', sent_at: null, delivered_at: null, read_at: null, failure_reason: '', ...one }))));
+  jest.mocked(campaignOutcome).mockImplementation((_id, outcome) => Promise.resolve((by[outcome] ?? []).map((one) => ({ number: '', sent_at: null, delivered_at: null, read_at: null, failed_at: null, failure_code: '', failure_reason: '', ...one }))));
 
 describe('asked of AiSensy', () => {
   it('who it was delivered to, read by, answered by and followed by, with the times AiSensy has', async () => {
@@ -150,6 +158,36 @@ describe('asked of AiSensy', () => {
     expect(await recordOutcome(row.toObject() as WaCampaignRecipientDoc, 'FAILED', new Date(), { code: '1', reason: 'other' })).toBe(false);
   });
 
+  it('a failure is kept with WhatsApp’s code, its words and when it was, and one recorded without a reason takes it once', async () => {
+    const doc = await campaignDoc();
+    const failed_at = ago(19 * MINUTE);
+    const reason = 'Not delivered to maintain healthy ecosystem engagement';
+    const fresh = await recipient();
+    const blank = await recipient({ status: 'FAILED', reason: UNDELIVERED, failed_at: ago(MINUTE) });
+    const told = await recipient({ status: 'FAILED', reason: 'Not on WhatsApp', failed_at: ago(MINUTE) });
+    const quiet = await recipient({ status: 'FAILED', reason: UNDELIVERED, failed_at: ago(MINUTE) });
+    heard({
+      FAILED: [...[fresh, blank, told].map(({ destination }) => ({ number: destination, failed_at, failure_code: '131049', failure_reason: reason })), { number: quiet.destination }],
+      // Refused by WhatsApp: nothing else heard of its number is about this message.
+      READ: [{ number: blank.destination }],
+    });
+    await syncCampaign(doc);
+    const explained = { status: 'FAILED', reason, failure_reason: reason, failure_code: '131049', failed_at, cost: 0 };
+    expect(await rowNow(fresh)).toMatchObject(explained);
+    expect(await rowNow(blank)).toMatchObject({ ...explained, read_at: null });
+    expect(await rowNow(told)).toMatchObject({ reason: 'Not on WhatsApp', failure_code: '' });
+    expect(await rowNow(quiet)).toMatchObject({ reason: UNDELIVERED, failure_code: '' });
+  });
+
+  it('a failure from before this message left was another message’s', async () => {
+    const doc = await campaignDoc();
+    const [row, same] = [await recipient(), await recipient()];
+    heard({ FAILED: [{ number: row.destination, failed_at: ago(26 * MINUTE), failure_reason: 'x' }, { number: same.destination, failed_at: ago(24 * MINUTE), failure_reason: 'x' }] });
+    await syncCampaign(doc);
+    expect((await rowNow(row)).status).toBe('SENT');
+    expect((await rowNow(same)).status).toBe('FAILED');
+  });
+
   it('a figure belongs to the message sent nearest to when AiSensy says it was', async () => {
     const doc = await campaignDoc();
     const row = await recipient();
@@ -167,7 +205,7 @@ describe('asked of AiSensy', () => {
     const doc = await campaignDoc();
     const row = await recipient();
     jest.mocked(campaignOutcome).mockImplementation(async (_id, outcome) => {
-      if (outcome === 'DELIVERED') return [{ number: row.destination, sent_at: null, delivered_at: null, read_at: null, failure_reason: '' }];
+      if (outcome === 'DELIVERED') return [{ number: row.destination, sent_at: null, delivered_at: null, read_at: null, failed_at: null, failure_code: '', failure_reason: '' }];
       throw new Error('HTTP 500');
     });
     await syncCampaign(doc);
@@ -196,6 +234,71 @@ describe('asked of AiSensy', () => {
     const row = await recipient({ person_type: null, person_id: null });
     expect(await recordOutcome(row.toObject() as WaCampaignRecipientDoc, 'DELIVERED', new Date())).toBe(true);
     expect(await events(CAMPAIGN)).toMatchObject([{ kind: 'DELIVERED', recipient_id: null }]);
+  });
+});
+
+describe('what AiSensy billed', () => {
+  it('is what each delivered message cost by the country it went to, the longest code deciding; an undelivered one costs nothing', async () => {
+    const doc = await campaignDoc({ started_at: ago(3 * DAY) });
+    const at = { sent_at: ago(3 * DAY), delivered_at: ago(3 * DAY) };
+    const [india, uk, barbados, usa, unbilled] = [
+      await recipient(at),
+      await recipient({ ...at, destination: '447700900001' }),
+      await recipient({ ...at, destination: '12465550001' }),
+      await recipient({ ...at, destination: '12125550001' }),
+      await recipient({ ...at, destination: '4915550001' }),
+    ];
+    const waiting = await recipient({ sent_at: ago(3 * DAY) });
+    const refused = await recipient({ ...at, status: 'FAILED', cost: 0 });
+    jest.mocked(campaignBill).mockResolvedValue(
+      bill({ code: '1246', messages: 1, credit: 7 }, { code: '91', messages: 91, credit: 99.19 }, { code: '1', messages: 2, credit: 5 }, { code: '44', messages: 1, credit: 5.87245 })
+    );
+    const asked = new Date();
+    await syncCampaign(doc, asked);
+    const costs = await Promise.all([india, uk, barbados, usa, unbilled, waiting, refused].map(async (row) => (await rowNow(row)).cost));
+    expect(costs).toEqual([expect.closeTo(1.09, 6), 5.87245, 7, 2.5, 1, 0, 0]);
+    const stored = await now();
+    expect(stored).toMatchObject({ billed_messages: 5, billed_at: asked, sync_error: '' });
+    expect(stored.billed_cost).toBeCloseTo(17.46245, 5);
+    expect(campaignBill).toHaveBeenCalledWith('as1', new Date((doc.started_at as Date).getTime() - DAY), asked);
+  });
+
+  it('is read for ten days after it started, and one that says nothing changes no earlier bill', async () => {
+    const doc = await campaignDoc({ started_at: ago(30 * DAY), billed_cost: 12.5, billed_messages: 10 });
+    const row = await recipient({ sent_at: ago(30 * DAY), delivered_at: ago(30 * DAY), cost: 1.25 });
+    const asked = new Date();
+    await syncCampaign(doc, asked);
+    expect(campaignBill).toHaveBeenCalledWith('as1', expect.any(Date), new Date((doc.started_at as Date).getTime() + 10 * DAY));
+    expect(await now()).toMatchObject({ billed_cost: 12.5, billed_messages: 10, billed_at: asked });
+    expect((await rowNow(row)).cost).toBe(1.25);
+  });
+
+  it('is nothing for this campaign when only another one on the same AiSensy campaign was delivered', async () => {
+    const doc = await campaignDoc({ started_at: null });
+    await recipient();
+    jest.mocked(campaignBill).mockResolvedValue(bill({ code: '91', messages: 4, credit: 4.36 }));
+    await syncCampaign(doc);
+    expect(await now()).toMatchObject({ billed_cost: 0, billed_messages: 0, billed_at: expect.any(Date) });
+  });
+
+  it('teaches a campaign its template’s kind and rate when AiSensy could not say at launch', async () => {
+    const unknown = { template_category: '', template_name: '', msg_rate: 0 };
+    const doc = await campaignDoc(unknown);
+    const row = await recipient({ delivered_at: ago(MINUTE), destination: '4915550002', cost: 0 });
+    jest.mocked(campaignBill).mockResolvedValue(bill({ code: '91', messages: 1, credit: 1.09 }));
+    await syncCampaign(doc);
+    expect(await now()).toMatchObject({ template_category: 'MARKETING', template_name: 'diwali_tpl', msg_rate: 1.09, billed_cost: 1.09 });
+    expect((await rowNow(row)).cost).toBe(1.09);
+    jest.mocked(listTemplates).mockResolvedValue([]);
+    await syncCampaign(await campaignDoc({ ...unknown, campaign_id: 'still-unknown' }));
+    expect(await WaCampaignModel.findOne({ campaign_id: 'still-unknown' }).lean()).toMatchObject(unknown);
+  });
+
+  it('that cannot be read is kept as why, and asked for again', async () => {
+    const doc = await campaignDoc();
+    jest.mocked(campaignBill).mockRejectedValue(new Error('HTTP 502'));
+    await syncCampaign(doc);
+    expect(await now()).toMatchObject({ sync_error: 'HTTP 502', billed_at: null, billed_cost: null });
   });
 });
 
@@ -228,7 +331,7 @@ describe('whoever asked to stop', () => {
 });
 
 describe('when it is asked', () => {
-  it('every few minutes on the first day, hourly after it, and no more once it is old', async () => {
+  it('every few minutes on the first day, hourly after it, and once it is old only until its bill is known', async () => {
     const young = (campaign_id: string, synced_at: Date | null) => campaignDoc({ campaign_id, started_at: ago(2 * 60 * MINUTE), synced_at });
     const old = (campaign_id: string, synced_at: Date | null, started_at = ago(3 * DAY)) => campaignDoc({ campaign_id, started_at, synced_at });
     await young('young-new', null);
@@ -237,12 +340,16 @@ describe('when it is asked', () => {
     await old('old-due', ago(61 * MINUTE));
     await old('old-just', ago(6 * MINUTE));
     await old('old-never', null);
-    await old('over', null, ago(11 * DAY));
+    await old('unbilled', null, ago(11 * DAY));
+    await old('unbilled-just', ago(6 * MINUTE), ago(11 * DAY));
+    await old('ancient', null, ago(91 * DAY));
+    await campaignDoc({ campaign_id: 'billed', started_at: ago(11 * DAY), billed_at: ago(DAY) });
+    await campaignDoc({ campaign_id: 'no-id', started_at: ago(11 * DAY), aisensy_campaign_id: '' });
     await campaignDoc({ campaign_id: 'nobody', sent_count: 0 });
     await campaignDoc({ campaign_id: 'older-engine', engine: null });
-    expect(await syncOutcomes()).toBe(4);
+    expect(await syncOutcomes()).toBe(5);
     const asked = await WaCampaignModel.find({ synced_at: { $gte: ago(MINUTE / 2) } }).sort({ campaign_id: 1 }).lean<WaCampaignDoc[]>();
-    expect(asked.map((doc) => doc.campaign_id)).toEqual(['old-due', 'old-never', 'young-due', 'young-new']);
+    expect(asked.map((doc) => doc.campaign_id)).toEqual(['old-due', 'old-never', 'unbilled', 'young-due', 'young-new']);
     expect(await syncOutcomes()).toBe(0);
   });
 

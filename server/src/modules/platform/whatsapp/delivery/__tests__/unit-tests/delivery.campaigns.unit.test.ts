@@ -57,7 +57,7 @@ const errorOf = async (promise: Promise<unknown>) => {
 
 beforeEach(() => {
   jest.mocked(catalogue).mockReset().mockResolvedValue(CAT);
-  jest.mocked(campaignOutcome).mockReset().mockImplementation((_id, outcome) => Promise.resolve(Array.from({ length: outcome === 'DELIVERED' ? 3 : 1 }, () => ({ number: '', sent_at: null, delivered_at: null, read_at: null, failure_reason: '' }))));
+  jest.mocked(campaignOutcome).mockReset().mockImplementation((_id, outcome) => Promise.resolve(Array.from({ length: outcome === 'DELIVERED' ? 3 : 1 }, () => ({ number: '', sent_at: null, delivered_at: null, read_at: null, failed_at: null, failure_code: '', failure_reason: '' }))));
   jest.mocked(campaignUsage).mockReset().mockResolvedValue([{ category: 'UTILITY', messages: 3, credit: 0.3456 }] as never);
   jest.mocked(deliveryStats).mockReset().mockResolvedValue({ campaigns: [{ campaign: 'other' }, { campaign: 'welcome_v2', attempts: 4 }] } as never);
 });
@@ -96,7 +96,7 @@ describe('campaignAnalytics', () => {
     const from = new Date('2026-12-01T00:00:00Z');
     const to = new Date('2026-12-05T00:00:00Z');
     expect(campaignOutcome).toHaveBeenCalledWith('c1', 'DELIVERED', from, to);
-    expect(campaignUsage).toHaveBeenCalledWith('c1', from, to);
+    expect(campaignUsage).toHaveBeenCalledWith('c1', from, to, 'UTILITY');
     expect(deliveryStats).toHaveBeenCalledWith({ from: from.toISOString(), to: to.toISOString(), provider: 'AISENSY' });
     expect(result).toEqual({
       campaign: expect.objectContaining({ id: 'c1', name: 'welcome_v2' }),
@@ -112,6 +112,12 @@ describe('campaignAnalytics', () => {
       billed: [{ category: 'UTILITY', messages: 3, credit: 0.35 }],
       local: { campaign: 'welcome_v2', attempts: 4 },
     });
+  });
+
+  it('bills messages of no known kind to none when AiSensy no longer has the template', async () => {
+    jest.mocked(catalogue).mockResolvedValue({ ...CAT, templates: [] });
+    await campaignAnalytics('welcome_v2');
+    expect(campaignUsage).toHaveBeenCalledWith('c1', expect.any(Date), expect.any(Date), '');
   });
 
   it('has no local row when our log never sent on that campaign in the window', async () => {

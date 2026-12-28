@@ -53,6 +53,7 @@ const notConfigured = () =>
 function momentFor(outcome: AisensyOutcome, contact: AisensyContactOutcome): Date | null {
   if (outcome === 'DELIVERED') return contact.delivered_at;
   if (outcome === 'READ') return contact.read_at;
+  if (outcome === 'FAILED') return contact.failed_at;
   return null;
 }
 
@@ -83,7 +84,7 @@ async function reconcileGroup(campaignId: string, rows: readonly Row[], now: Dat
         state: STATE_OF[outcome],
         provider_status: outcome,
         at: momentFor(outcome, contact) ?? now,
-        failure_code: '',
+        failure_code: outcome === 'FAILED' ? contact.failure_code : '',
         failure_reason: outcome === 'FAILED' ? contact.failure_reason : '',
         event_id: '',
       };

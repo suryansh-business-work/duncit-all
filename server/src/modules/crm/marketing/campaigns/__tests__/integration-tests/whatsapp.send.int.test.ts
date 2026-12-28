@@ -392,6 +392,15 @@ describe('trying again', () => {
     ]);
   });
 
+  it('forgets what the earlier try failed on', async () => {
+    await ana();
+    jest.mocked(aisensyService.send).mockRejectedValueOnce(new Error('Busy'));
+    const first = await sent();
+    await WaCampaignRecipientModel.updateOne({ campaign_id: first.campaign_id }, { $set: { failed_at: new Date(), failure_code: '131049', failure_reason: 'Not delivered' } });
+    await retryWhatsappCampaign(await doc(first.campaign_id));
+    expect(await waRows(first.campaign_id)).toMatchObject([{ status: 'PENDING', failed_at: null, failure_code: '', failure_reason: '', reason: '' }]);
+  });
+
   it('never goes to whoever was being written to when a send was cut off, nor to their number', async () => {
     await ana();
     const second = await bo();

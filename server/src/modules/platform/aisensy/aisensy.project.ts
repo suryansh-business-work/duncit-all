@@ -1,5 +1,6 @@
 import { GraphQLError } from 'graphql';
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
+import { logs } from '@observability/log';
 import { AISENSY_PROJECT_ID_RE, aisensyCredentials } from './aisensy.accounts';
 import { recordApiCall, type AisensyApiCall } from './aisensy.logs.service';
 import { projectIds, projectOperation } from './aisensy.logs.ops';
@@ -205,6 +206,12 @@ export interface AisensyCampaign {
    */
   media_url: string;
   media_filename: string;
+  /**
+   * The template it sends, as AiSensy answers it inside the campaign itself.
+   * The template list stops at its first page once a project holds more than a
+   * hundred, so for a newer template this is the only place it can be read.
+   */
+  template?: AisensyTemplate | null;
 }
 
 /** One interactive button under the message — what AiSensy calls a
@@ -335,7 +342,7 @@ function headerOf(row: Record<string, any>): { header: string; header_format: st
   }
   const type = str(row, 'type', 'header_type', 'headerType').toUpperCase();
   if (needsMedia(type)) return { header: '', header_format: type };
-  const header = str(row, 'header_text', 'headerText');
+  const header = str(row, 'header_text', 'headerText') || trimmed(row.header?.text);
   return { header, header_format: header ? 'TEXT' : '' };
 }
 
@@ -355,7 +362,9 @@ function urlParam(url: string): number {
  *
  * The Project API returns `call_to_action` ({type, button_title, button_value})
  * rather than a BUTTONS component, so reading only the component left this
- * permanently empty and nothing knew a template had a dynamic link at all.
+ * permanently empty and nothing knew a template had a dynamic link at all. A
+ * template whose `message_action_type` is "All" keeps the same rows under
+ * `buttons` instead, with `call_to_action` empty.
  */
 function ctaButtons(row: Record<string, any>): AisensyTemplateButton[] {
   const fromComponent = arrayOf(componentOf(row, 'BUTTONS')?.buttons).map((button) => ({
@@ -363,7 +372,8 @@ function ctaButtons(row: Record<string, any>): AisensyTemplateButton[] {
     text: button?.text,
     url: button?.url,
   }));
-  const fromProject = arrayOf(row.call_to_action).map((button) => ({
+  const actions = arrayOf(row.call_to_action);
+  const fromProject = (actions.length > 0 ? actions : arrayOf(row.buttons)).map((button) => ({
     type: button?.type,
     text: button?.button_title,
     // `button_value` is the link on a URL button and the number on a phone one.
@@ -415,6 +425,9 @@ export function nextCursorOf(payload: unknown): string {
   return typeof after === 'string' ? after.trim() : '';
 }
 
+/** A row's own id, which AiSensy pages by when it hands over no cursor. */
+const idOf = (row: Record<string, unknown>): string => str(row, '_id', 'id');
+
 export async function listAllDetailed(
   page: (cursor: PageCursor) => Promise<unknown>,
   keyOf: (row: Record<string, unknown>) => string
@@ -434,7 +447,7 @@ export async function listAllDetailed(
     const next = nextCursorOf(payload);
     if (batch.length < PAGE_SIZE) return { rows, truncated: false };
     if (fresh.length === 0) return { rows, truncated: !next || next === after };
-    after = next && next !== after ? next : '';
+    after = next && next !== after ? next : batch.slice(-1).map(idOf).join('');
   }
   return { rows, truncated: true };
 }
@@ -569,6 +582,12 @@ function paramCount(body: string): number {
   return numbers.length > 0 ? Math.max(...numbers) : 0;
 }
 
+/** The template AiSensy answers inside a campaign, or null when it only named it. */
+function templateInside(payload?: { template?: Record<string, unknown> }): AisensyTemplate | null {
+  const template = payload?.template;
+  return template?.text || template?.components ? toTemplate(template) : null;
+}
+
 /** The project's campaigns, as AiSensy has them right now. */
 export async function listCampaigns(account?: AisensyAccountKey): Promise<AisensyCampaign[]> {
   const rows = await listAll(
@@ -584,17 +603,44 @@ export async function listCampaigns(account?: AisensyAccountKey): Promise<Aisens
     type: str(row, 'type', 'campaignType'),
     media_url: trimmed(row.message_payload?.media?.url),
     media_filename: trimmed(row.message_payload?.media?.filename),
+    template: templateInside(row.message_payload),
   }));
 }
 
-/** One page of templates: `skip` and `page` for an offset, `after` when AiSensy handed over a cursor. */
+/**
+ * One page of templates: after the last row read, or from the start. Never an
+ * offset beside it: an endpoint that took both would skip rows nobody has read.
+ */
 export function templatesPagePath(cursor: PageCursor): string {
-  const params = new URLSearchParams({ limit: String(PAGE_SIZE), skip: String(cursor.skip), page: String(cursor.page) });
+  const params = new URLSearchParams({ limit: String(PAGE_SIZE) });
   if (cursor.after) params.set('after', cursor.after);
   return `${TEMPLATES_PATH}?${params.toString()}`;
 }
 
-/** Every template AiSensy would hand over, and whether it stopped short (see {@link ListResult}). */
+/** The templates the list left out that a campaign carries, one per name and language. */
+async function templatesOfCampaigns(listed: readonly AisensyTemplate[], account?: AisensyAccountKey): Promise<AisensyTemplate[]> {
+  const keyOf = (template: AisensyTemplate) => `${template.name}:${template.language}`;
+  const known = new Set(listed.map(keyOf));
+  const found = new Map<string, AisensyTemplate>();
+  // Newest first, so the first copy met of a template is the latest one.
+  const campaigns = await listCampaigns(account).catch((error: unknown) => {
+    // The list itself was read: it is worth having without them.
+    logs.server.warn('aisensy', 'templatesOfCampaigns', { error });
+    return [];
+  });
+  for (const { template } of campaigns) {
+    if (template && !known.has(keyOf(template)) && !found.has(keyOf(template))) found.set(keyOf(template), template);
+  }
+  return [...found.values()];
+}
+
+/**
+ * Every template AiSensy would hand over, and whether it stopped short (see
+ * {@link ListResult}). When it did, the ones its campaigns carry are added: a
+ * campaign's template is then always known, and with it what a message says
+ * and which rate it is billed at. `truncated` stays true, because a template no
+ * campaign sends may still be missing.
+ */
 export async function listTemplatesDetailed(account?: AisensyAccountKey): Promise<{ templates: AisensyTemplate[]; truncated: boolean }> {
   const { rows, truncated } = await listAllDetailed(
     (cursor) => projectRequest(templatesPagePath(cursor), undefined, undefined, account),
@@ -603,7 +649,8 @@ export async function listTemplatesDetailed(account?: AisensyAccountKey): Promis
       str(row, '_id', 'id') ||
       `${str(row, 'name', 'templateName', 'elementName')}:${str(row, 'language', 'languageCode', 'language_code')}`
   );
-  return { templates: rows.map(toTemplate), truncated };
+  const templates = rows.map(toTemplate);
+  return { templates: truncated ? [...templates, ...(await templatesOfCampaigns(templates, account))] : templates, truncated };
 }
 
 /** The project's WhatsApp message templates. */
@@ -634,7 +681,7 @@ function toTemplate(row: Record<string, any>): AisensyTemplate {
     param_count: fromBody > 0 ? fromBody : declaredCount,
     ...header,
     needs_media: needsMedia(header.header_format),
-    footer: trimmed(componentOf(row, 'FOOTER')?.text) || trimmed(row.footerText),
+    footer: trimmed(componentOf(row, 'FOOTER')?.text) || str(row, 'footerText', 'footer_text', 'footer'),
     buttons: [...cta_buttons.map((button) => button.text), ...quickReplies].filter(Boolean),
     cta_buttons,
     rejected_reason: str(row, 'rejected_reason', 'rejectedReason', 'rejection_reason'),

@@ -5,7 +5,7 @@ import { toMedia } from '@modules/platform/aisensy/aisensy.service';
 import { WaCampaignModel, type WaCampaignAudience, type WaCampaignButton, type WaCampaignDoc } from '../../waCampaign.model';
 import { assertKnownTokens, withoutTokens } from '../../waCampaign.recipients';
 import { resolveCampaign, sendExtras, type ResolvedCampaign } from '../../waCampaign.template';
-import { audienceSnapshot, cleanAudience, handPickedOf, keptByHand, type AudienceInput, type CleanAudience } from '../campaignAudience';
+import { assertListSendable, audienceSnapshot, cleanAudience, handPickedOf, keptByHand, type AudienceInput, type CleanAudience } from '../campaignAudience';
 import { campaignSettings } from '../campaignSettings.service';
 import { utmFor } from '../campaignUtm';
 import { CAMPAIGN_LIMITS, WHATSAPP_LIMITS } from '../campaign.limits';
@@ -212,6 +212,7 @@ export async function launchWhatsappCampaign(campaignId: string, at: Date | null
 /** Try the people it did not reach again, read as they are now. */
 export async function retryWhatsappCampaign(doc: WaCampaignDoc): Promise<WaCampaignDoc> {
   if (!(await isAisensyConfigured())) throw bad('Add the AiSensy API key in the Tech portal before sending');
+  await assertListSendable(doc.audience_list_id);
   if ((await requeueUnreached(doc)) === 0) throw bad('Nothing to retry: nobody it did not reach can be reached now');
   const now = new Date();
   const restarted = await WaCampaignModel.findOneAndUpdate({ _id: doc._id }, { $set: startFields(now, doc.prepared_at ?? now) }, { new: true });

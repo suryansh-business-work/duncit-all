@@ -6,6 +6,7 @@ import type { Actor } from '@modules/platform/whatsapp/delivery/delivery.actor';
 import { isAisensyConfigured } from '@modules/platform/aisensy/aisensy.gateway';
 import { cancelMessages } from './campaigns/campaignMessages';
 import { CampaignEventModel } from './campaigns/campaignEvent.model';
+import { assertListSendable } from './campaigns/campaignAudience';
 import { peopleOf } from './campaigns/campaignPeople';
 import { whatsappPlan } from './campaigns/reach/whatsapp.reach';
 import { audienceOf, startFields, whatsappEngine } from './campaigns/whatsapp/whatsapp.engine';
@@ -512,6 +513,7 @@ export const waCampaignService = {
       throw badInput('Add the AiSensy API key in the Tech portal before sending');
     }
     const payload = await validateSendInput(input);
+    await assertListSendable(payload.audience_list_id);
     const campaignId = crypto.randomUUID();
     const start = payload.scheduled_at ? { status: 'SCHEDULED' } : startFields(new Date(), null);
     const doc = await WaCampaignModel.create({

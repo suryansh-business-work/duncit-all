@@ -652,7 +652,7 @@ limits the server checks (`campaign.limits.ts`).
 
 | Tool | Field | Notes |
 | --- | --- | --- |
-| `marketing_campaign_audience_check` | `campaignAudienceCheck` | Who a channel reaches in an audience, who it leaves out and why, before anything is sent. |
+| `marketing_campaign_audience_check` | `campaignAudienceCheck` | Who a channel reaches in an audience, who it leaves out and why, before anything is sent. A list whose name says "Do Not Send" is refused here, at launch, at a retry and when a booked or repeating run is prepared; it may still be an excluded list. |
 | `marketing_campaign_audience_people` | `campaignAudiencePeople` | The same, person by person. `removed` and `forced` of an audience take people out or add them over a reason; somebody who asked not to be contacted is never added. |
 | `marketing_save_email_campaign`, `marketing_preview_email_campaign`, `marketing_email_campaign_variables`, `marketing_send_email_campaign_test` | `saveEmailCampaign`, `previewEmailCampaign`, `emailCampaignVariables`, `sendEmailCampaignTest` | MJML, rich text or plain text. Saving and the test are confirmed. |
 | `marketing_save_whatsapp_campaign`, `marketing_whatsapp_estimate`, `marketing_whatsapp_wallet`, `marketing_send_whatsapp_campaign_test`, `marketing_sync_whatsapp_campaign` | `saveWhatsappCampaign`, `whatsappEstimate`, `whatsappWallet`, `sendWhatsappCampaignTest`, `syncWhatsappCampaign` | On a live AiSensy campaign whose template Meta approved; never started when the wallet cannot pay for it and the settings say so. `marketing_campaign_detail` answers what one really cost: `billed_cost` over `billed_messages` delivered (null until AiSensy has billed, when `cost` is an estimate), and `failures`, WhatsApp's own reasons with their codes. |

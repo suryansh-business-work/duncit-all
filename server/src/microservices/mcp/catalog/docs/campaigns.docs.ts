@@ -70,7 +70,7 @@ const range = (field: keyof typeof SETTING_RANGES, text: string): ArgDoc => {
 export const CAMPAIGN_DOCS: FieldDocs = {
   'QUERY:campaignAudienceCheck': {
     summary:
-      'Marketing: before anything is sent, how many of an audience one channel reaches (has an email, is on WhatsApp, has a Duncit account on the chosen devices), how many it leaves out and why. The send is made from the same plan. Show it to the user before launching.',
+      'Marketing: before anything is sent, how many of an audience one channel reaches (has an email, is on WhatsApp, has a Duncit account on the chosen devices), how many it leaves out and why. The send is made from the same plan. Show it to the user before launching. A list whose name says Do Not Send is refused.',
     args: {
       channel: 'EMAIL, WHATSAPP, NOTIFICATION, POPUP or STATUS. A social post has no audience to check.',
       ...audienceArgs('audience', 'Who it would go to.'),
@@ -162,7 +162,7 @@ export const CAMPAIGN_DOCS: FieldDocs = {
     args: { input: 'What would be sent.', ...EMAIL_WORDS, to: `The addresses the user gave, at most ${LIMITS.testAddresses}; the ones in Campaign Settings when left out.` },
   },
   'MUTATION:launchCampaign': {
-    summary: 'Marketing: start a saved campaign now, or book it. It then writes to real people (or publishes as the brand): show the user the audience check, and for WhatsApp the estimate and the wallet, and wait for a yes.',
+    summary: 'Marketing: start a saved campaign now, or book it. It then writes to real people (or publishes as the brand): show the user the audience check, and for WhatsApp the estimate and the wallet, and wait for a yes. Refused for a list whose name says Do Not Send: never rename it or copy its people to get round that, unless the user says they have agreed to be contacted.',
     args: { channel: CHANNEL, id: CAMPAIGN_ID, ...scheduleArgs('schedule') },
   },
   'MUTATION:pauseCampaign': { summary: 'Marketing: stop a campaign that is going out, after the message on its way. It can be resumed.', args: { channel: CHANNEL, id: CAMPAIGN_ID } },

@@ -4,7 +4,7 @@ import { sendHtmlEmail } from '@services/email/email.service';
 import { inSequence } from '@utils/in-sequence';
 import { EmailCampaignRecipientModel } from '../../emailCampaignRecipient.model';
 import { MarketingCampaignModel, type IMarketingCampaign, type MarketingCampaignAudience } from '../../marketing.model';
-import { cleanAudience, audienceSnapshot, handPickedOf, keptByHand, type AudienceInput, type CleanAudience } from '../campaignAudience';
+import { assertListSendable, cleanAudience, audienceSnapshot, handPickedOf, keptByHand, type AudienceInput, type CleanAudience } from '../campaignAudience';
 import { campaignSettings } from '../campaignSettings.service';
 import { INTERRUPTED, refreshCounts } from '../campaignEngine';
 import { utmFor } from '../campaignUtm';
@@ -152,6 +152,7 @@ export async function launchEmailCampaign(campaignId: string, at: Date | null): 
  * who got one, asked not to, or may have got one is written to.
  */
 export async function retryEmail(doc: IMarketingCampaign): Promise<IMarketingCampaign> {
+  await assertListSendable(doc.audience_list_id);
   const { modifiedCount } = await EmailCampaignRecipientModel.updateMany(
     { campaign_id: doc.campaign_id, status: 'FAILED', reason: { $ne: INTERRUPTED } },
     { $set: { status: 'PENDING', reason: '', claimed_at: null } }

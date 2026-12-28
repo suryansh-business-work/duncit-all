@@ -12,6 +12,7 @@ import type { FoundContact } from '../contactMap/contactMap.types';
 import type { AudienceLead } from '../crmAudience/crmAudience.query';
 import { leadNumber } from '../crmAudience/crmAudience.contact';
 import { destinationFor, manualUsers, type ManualContact } from '../waCampaign.recipients';
+import { assertListSendable } from './campaignAudience';
 import type { CampaignAudienceKind, CampaignPersonType } from './campaign.types';
 import { askInChunks } from './reach/reach.types';
 
@@ -181,6 +182,7 @@ export const accountsByIds = (ids: readonly unknown[]): Promise<AccountPerson[]>
 async function recordsOf(audience: CampaignAudience): Promise<CampaignPerson[]> {
   switch (audience.kind) {
     case 'LIST':
+      await assertListSendable(audience.list_id);
       return listPeople(audience.list_id ?? '');
     case 'ALL_USERS':
       return accounts({ 'metadata.status': 'ACTIVE', 'metadata.deleted_at': null });

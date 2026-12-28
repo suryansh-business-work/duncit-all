@@ -463,6 +463,16 @@ describe('provision', () => {
     expect(board.rows).toHaveLength(WA_EVENTS.length);
   });
 
+  it.each(['HOST_VENUE_AGREEMENT', 'VENUE_BOOKING_AGREEMENT'])('submits %s with a document header, for the PDF that goes with it', async (key) => {
+    catalogue([campaign()], [template()]);
+    submitTemplate.mockResolvedValue({ name: key.toLowerCase(), status: 'PENDING', reason: '' });
+
+    await whatsappAdminService.provision(key, ACTOR);
+
+    expect(submitTemplate).toHaveBeenCalledWith(expect.objectContaining({ name: key.toLowerCase(), category: 'UTILITY', type: 'FILE' }));
+    expect(bindCampaign).not.toHaveBeenCalled();
+  });
+
   it('refuses to bind a template Meta has not approved', async () => {
     catalogue([campaign()], [template({ name: 'host_onboarding_rejection', status: 'PENDING' })]);
 

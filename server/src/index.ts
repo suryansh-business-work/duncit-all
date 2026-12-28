@@ -59,6 +59,7 @@ import { startStoreScheduler } from '@modules/commerce/store/store.scheduler';
 import { startRedressScheduler } from '@services/redress/redress.scheduler';
 import { startProductCartReminderScheduler } from '@modules/commerce/productCart/productCart.scheduler';
 import { startCatalogDeletionScheduler } from '@modules/commerce/catalogDeletion/catalogDeletion.scheduler';
+import { startPodShopRefundScheduler } from '@modules/commerce/productOrder/productOrder.refundSweep';
 import { startShiprocketScheduler } from '@modules/commerce/shiprocket/shiprocket.scheduler';
 import { whatsappAdminService } from '@modules/platform/whatsapp/whatsapp.admin';
 import { startWhatsappScheduler } from '@modules/platform/whatsapp/whatsapp.scheduler';
@@ -70,6 +71,7 @@ import { startCommissionOfferScheduler } from '@modules/engagement/commissionOff
 import { startEmployeeTargetReminderScheduler } from '@modules/targets/employeeTarget/employeeTarget.reminder';
 import { startEngagementRefreshScheduler } from '@modules/engagement/partnerEngagement/partnerEngagement.refresh';
 import { startPayrollScheduler } from '@modules/hr/payroll/payroll.scheduler';
+import { startPayoutSweep } from '@modules/finance/payout/payout.sweep';
 import { startHrExitSweepScheduler } from '@modules/hr/employee/employee.exitSweep';
 import { startDbBackupScheduler } from '@modules/platform/dbBackup/dbBackup.scheduler';
 import { startAppStoreReleaseScheduler } from '@modules/platform/appBuild/appStoreRelease.scheduler';
@@ -868,6 +870,10 @@ async function bootstrap() {
   // (Loyalty > Duncit Coin > Coin Settings, 30 days by default) has passed.
   startCoinExpiryScheduler();
 
+  // Pod-shop cancellations and refunds cut off half way (a restart, a crash):
+  // finish them, so no buyer is left with a cancelled order and no money back.
+  startPodShopRefundScheduler();
+
   // Brand/product deletion requests: carry out the approved ones whose date has
   // come, once every order and return on them is settled (Products portal).
   startCatalogDeletionScheduler();
@@ -1071,6 +1077,7 @@ async function bootstrap() {
   startEngagementRefreshScheduler();
   // HR payroll: drafts runs when HR switched the scheduler on, pays released runs on their pay day.
   startPayrollScheduler();
+  startPayoutSweep();
   // HR: exits whose notice period has ended become EXITED and lose the
   // Employee console (HR > Employees > Exit).
   startHrExitSweepScheduler();

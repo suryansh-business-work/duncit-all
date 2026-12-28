@@ -1,7 +1,8 @@
 jest.mock('@observability/log', () => ({ logs: { server: { warn: jest.fn(), error: jest.fn(), info: jest.fn() } } }));
 jest.mock('@modules/commerce/productOrder/productOrder.notify', () => ({ notifyReturnUpdate: jest.fn().mockResolvedValue(undefined) }));
 jest.mock('@modules/commerce/productOrder/productOrder.refund', () => ({
-  issueRefund: jest.fn(async (target: { refund: { status: string } }) => {
+  claimRefund: jest.fn().mockResolvedValue(true),
+  sendRefund: jest.fn(async (target: { refund: { status: string } }) => {
     target.refund.status = 'PROCESSED';
   }),
   retryRefund: jest.fn().mockResolvedValue(undefined),
@@ -11,7 +12,7 @@ jest.mock('../../podShopReturn.pickup', () => ({ bookPodShopReturnPickup: jest.f
 import { Types } from 'mongoose';
 import { logs } from '@observability/log';
 import { notifyReturnUpdate } from '@modules/commerce/productOrder/productOrder.notify';
-import { issueRefund, retryRefund } from '@modules/commerce/productOrder/productOrder.refund';
+import { claimRefund, retryRefund, sendRefund } from '@modules/commerce/productOrder/productOrder.refund';
 import { ProductOrderModel } from '@modules/commerce/productOrder/productOrder.model';
 import { InventoryProductModel } from '@modules/venues/inventory/inventory.model';
 import { EcommBrandModel } from '@modules/venues/ecommBrand/ecommBrand.model';
@@ -26,7 +27,8 @@ import { podShopReturnService as svc, type ReturnActor } from '../../podShopRetu
  */
 
 const mockNotify = notifyReturnUpdate as jest.Mock;
-const mockIssue = issueRefund as jest.Mock;
+const mockClaim = claimRefund as jest.Mock;
+const mockSend = sendRefund as jest.Mock;
 const mockRetry = retryRefund as jest.Mock;
 const mockPickup = bookPodShopReturnPickup as jest.Mock;
 const staff: ReturnActor = { kind: 'STAFF', userId: new Types.ObjectId().toHexString(), label: 'products@x.com' };
@@ -387,7 +389,7 @@ describe('refund', () => {
   it('refuses until the goods are back', async () => {
     const ret = await seedReturn({ status: 'APPROVED' });
     await expect(svc.refund(staff, String(ret._id))).rejects.toThrow('Refund once the goods are back');
-    expect(mockIssue).not.toHaveBeenCalled();
+    expect(mockClaim).not.toHaveBeenCalled();
   });
 
   it('puts the units back on the shelf and refunds exactly once', async () => {
@@ -401,10 +403,12 @@ describe('refund', () => {
     const pub = await svc.refund(staff, String(ret._id));
 
     expect(pub.status).toBe('REFUNDED');
-    expect(pub.events.at(-1)?.note).toBe('Refund PROCESSED');
+    expect(pub.refund.status).toBe('PROCESSED');
+    expect(pub.events.at(-1)).toMatchObject({ status: 'REFUNDED', note: 'Refund started', by: staff.label });
     expect((await InventoryProductModel.findById(product._id))?.inventory_count).toBe(8);
-    expect(mockIssue).toHaveBeenCalledTimes(1);
-    expect(mockIssue.mock.calls[0][1]).toMatchObject({ gross: 300, receipt: ret.return_no, initiatedBy: 'POD_SHOP_RETURN' });
+    expect(mockSend).toHaveBeenCalledTimes(1);
+    expect(mockClaim).toHaveBeenCalledTimes(1);
+    expect(mockClaim.mock.calls[0][1]).toMatchObject({ gross: 300, receipt: ret.return_no, initiatedBy: 'POD_SHOP_RETURN' });
     // A second press cannot restock or refund again.
     await expect(svc.refund(staff, String(ret._id))).rejects.toThrow('Refund once the goods are back');
     expect((await InventoryProductModel.findById(product._id))?.inventory_count).toBe(8);
@@ -413,7 +417,8 @@ describe('refund', () => {
   it('refuses a refund another request already claimed', async () => {
     const ret = await seedReturn({ status: 'RECEIVED', refund: { status: 'PENDING' } });
     await expect(svc.refund(staff, String(ret._id))).rejects.toThrow('This refund is already on its way');
-    expect(mockIssue).not.toHaveBeenCalled();
+    expect(mockClaim).not.toHaveBeenCalled();
+    expect(mockSend).not.toHaveBeenCalled();
   });
 
   it('retries a refund with the return’s own amounts', async () => {

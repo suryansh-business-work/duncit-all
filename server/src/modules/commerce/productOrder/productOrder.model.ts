@@ -137,6 +137,19 @@ export interface IOrderRefund {
 }
 
 /**
+ * A cancelled order whose stock and money are still to be settled. Set with the
+ * cancellation and cleared by the write that settles it; one left behind by a
+ * crash is finished by the sweep.
+ */
+export interface IOrderCancelDue {
+  at: Date;
+  /** Who started it, as the refund log names them. */
+  initiated_by: string;
+  /** The pet store's staff may give the money back as coins. */
+  refund_mode: 'ORIGINAL' | 'COINS';
+}
+
+/**
  * The parcel we declared to ShipRocket — kept so a weight dispute can be
  * checked against what we actually sent. OVERRIDE is an operator's correction
  * made before the shipment was created; AUTO is buildParcel over the lines.
@@ -223,6 +236,9 @@ export interface IProductOrder extends Document {
   cancelled_at: Date | null;
   cancel_reason: string;
   cancelled_by: string;
+  cancel_due: IOrderCancelDue | null;
+  /** Moves with every write that weighs this order's returns as a whole, so two at once cannot both count the same units or money as left. */
+  returns_rev: number;
   /** The deletion request that cancelled this order (a brand or product being removed), when one did. */
   deletion_request_id: Types.ObjectId | null;
   /** That request's number, kept beside the id so refund lists need no second read. */
@@ -267,6 +283,15 @@ export const orderRefundSchema = new Schema<IOrderRefund>(
     error: { type: String, default: '' },
     initiated_by: { type: String, default: '' },
     finance_recorded: { type: Boolean, default: false },
+  },
+  { _id: false }
+);
+
+const cancelDueSchema = new Schema<IOrderCancelDue>(
+  {
+    at: { type: Date, required: true },
+    initiated_by: { type: String, default: '' },
+    refund_mode: { type: String, enum: ['ORIGINAL', 'COINS'], default: 'ORIGINAL' },
   },
   { _id: false }
 );
@@ -391,6 +416,8 @@ const productOrderSchema = new Schema<IProductOrder>(
     cancelled_at: { type: Date, default: null },
     cancel_reason: { type: String, default: '', trim: true, maxlength: 500 },
     cancelled_by: { type: String, default: '' },
+    cancel_due: { type: cancelDueSchema, default: null },
+    returns_rev: { type: Number, default: 0 },
     deletion_request_id: { type: Schema.Types.ObjectId, ref: 'CatalogDeletionRequest', default: null },
     deletion_request_no: { type: String, default: '' },
     notes: { type: [orderNoteSchema], default: [] },
@@ -428,5 +455,7 @@ productOrderSchema.index({ cancelled_by: 1, cancelled_at: -1 });
 // refund record, and the pet store's cancelled orders (additive, built by autoIndex).
 productOrderSchema.index({ channel: 1, 'refund.status': 1 });
 productOrderSchema.index({ channel: 1, cancelled_at: -1 });
+// The settle sweep: cancellations a crash left half done (almost always none).
+productOrderSchema.index({ 'cancel_due.at': 1 }, { sparse: true });
 
 export const ProductOrderModel = model<IProductOrder>('ProductOrder', productOrderSchema);

@@ -25,6 +25,7 @@ import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@ut
 import { razorpaySearchAlso } from '@modules/finance/payment/payment.razorpaySearch';
 import { logs } from '@observability/log';
 import { notifyEach } from '@services/notify/notify.service';
+import { alertStaff } from '@services/notify/staffAlert';
 import { notifyOrderStatus } from './productOrder.notify';
 import { notifyBrandsOfDeliveryIssue } from './productOrder.brandNotify';
 import type { ShipmentDocument } from '@modules/commerce/shiprocket/shiprocket.shipment';
@@ -639,12 +640,30 @@ function storeSharesFor(
 }
 
 /**
+ * The courier called this one off, or brought a pod-shop parcel back, and
+ * nobody has cancelled the order: its buyer has paid and gets nothing until the
+ * team cancels it, which refunds them. (A returned pet-store parcel settles
+ * itself.)
+ */
+async function tellStaffBuyerIsOwed(order: IProductOrder, previous: FulfilmentStatus) {
+  const status = order.fulfilment_status;
+  const owed = status === 'CANCELLED' || (status === 'RTO_DELIVERED' && order.channel !== 'PET_STORE');
+  if (!owed || status === previous || order.cancelled_at) return;
+  await alertStaff({
+    desk: order.channel === 'PET_STORE' ? 'STORE' : 'FINANCE',
+    title: `Order needs a refund: ${order.order_no}`,
+    lines: [`The courier reported it as ${status}.`, 'Cancel the order from its page to refund the buyer.'],
+  });
+}
+
+/**
  * Every path that moves an order's status ends here once it is saved — the
  * operator's button, the courier's webhook and a tracking pull. The pet store
  * settles a delivered COD order and tells its buyer; the pod shop has no
  * reaction of its own yet. Imported lazily: the store module imports this one.
  */
 export async function afterStatusChange(order: IProductOrder, previous: FulfilmentStatus) {
+  await tellStaffBuyerIsOwed(order, previous);
   if (order.channel !== 'PET_STORE') {
     await afterPodShopStatusChange(order, previous);
     return;

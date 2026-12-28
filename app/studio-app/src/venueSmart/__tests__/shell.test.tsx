@@ -50,6 +50,8 @@ describe('More', () => {
     expect(mockNavigate).toHaveBeenLastCalledWith('VenueSmartCameras');
     fireEvent.press(screen.getByTestId('venue-smart-more-devices'));
     expect(mockNavigate).toHaveBeenLastCalledWith('VenueSmartDevices');
+    fireEvent.press(screen.getByTestId('venue-smart-more-live-desk'));
+    expect(mockNavigate).toHaveBeenLastCalledWith('VenueSmartLiveDesk');
     fireEvent.press(screen.getByTestId('venue-smart-more-insights'));
     expect(mockNavigate).toHaveBeenLastCalledWith('VenueSmartInsights');
     expect(
@@ -68,6 +70,7 @@ describe('More', () => {
     fireEvent.press(screen.getByTestId('venue-smart-more-plans'));
     expect(mockNavigate).toHaveBeenLastCalledWith('VenuePlans');
     expect(moreRowsFor(() => true, true).map((row) => row.key)).toEqual([
+      'live-desk',
       'cameras',
       'devices',
       'insights',
@@ -86,6 +89,7 @@ describe('More', () => {
 
   it('keeps the rows in one order: settings first, then studio and account', () => {
     expect(moreRowsFor(() => true).map((row) => row.key)).toEqual([
+      'live-desk',
       'cameras',
       'devices',
       'insights',

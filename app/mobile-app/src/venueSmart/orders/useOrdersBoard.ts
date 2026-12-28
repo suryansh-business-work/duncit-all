@@ -27,18 +27,19 @@ export interface OrdersBoard {
 /**
  * Keeps a read fresh while its screen is in view: again on coming back to it
  * (never on the first view: that one has its own load), and every
- * BOARD_POLL_MS until the screen leaves view.
+ * `everyMs` (the board's own pace unless given) until the screen leaves view.
  */
-export function useLiveRefresh(reload: () => Promise<void>) {
+export function useLiveRefresh(reload: () => void | Promise<void>, everyMs = BOARD_POLL_MS) {
   const focused = useIsFocused();
   const seen = useRef(false);
   useEffect(() => {
     if (!focused) return undefined;
-    if (seen.current) fireAndForget(reload());
+    const again = () => fireAndForget(Promise.resolve(reload()));
+    if (seen.current) again();
     seen.current = true;
-    const timer = setInterval(() => fireAndForget(reload()), BOARD_POLL_MS);
+    const timer = setInterval(again, everyMs);
     return () => clearInterval(timer);
-  }, [focused, reload]);
+  }, [focused, reload, everyMs]);
 }
 
 /**

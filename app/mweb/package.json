@@ -1,6 +1,6 @@
 {
   "name": "mweb-app",
-  "version": "1.95.0",
+  "version": "1.95.7",
   "private": true,
   "scripts": {
     "deps:check": "node ../../scripts/deps.mjs check",
@@ -27,6 +27,7 @@
     "@duncit/auth-tokens": "workspace:*",
     "@duncit/auto-pods": "workspace:*",
     "@duncit/availability-calendar": "workspace:*",
+    "@duncit/brand-studio": "workspace:*",
     "@duncit/buttons": "workspace:*",
     "@duncit/category": "workspace:*",
     "@duncit/club-form": "workspace:*",
@@ -60,8 +61,9 @@
     "@duncit/user-core": "workspace:*",
     "@duncit/utils": "workspace:*",
     "@duncit/venue-food": "workspace:*",
-    "@duncit/venue-smart": "workspace:*",
+    "@duncit/venue-registration": "workspace:*",
     "@duncit/venue-rentals": "workspace:*",
+    "@duncit/venue-smart": "workspace:*",
     "@duncit/verification": "workspace:*",
     "@duncit/virtual-scroll": "workspace:*",
     "@duncit/whatsapp-groups": "workspace:*",

@@ -77,6 +77,9 @@ importers:
       '@duncit/availability-calendar':
         specifier: workspace:*
         version: link:../../packages/availability-calendar
+      '@duncit/brand-studio':
+        specifier: workspace:*
+        version: link:../../packages/brand-studio
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../../packages/buttons
@@ -176,6 +179,9 @@ importers:
       '@duncit/venue-food':
         specifier: workspace:*
         version: link:../../packages/venue-food
+      '@duncit/venue-registration':
+        specifier: workspace:*
+        version: link:../../packages/venue-registration
       '@duncit/venue-rentals':
         specifier: workspace:*
         version: link:../../packages/venue-rentals
@@ -1208,6 +1214,127 @@ importers:
         specifier: 3.2.4
         version: 3.2.4(@types/debug@4.1.13)(@types/node@26.6.11)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@2.4.0))(lightningcss@1.33.0)(sass@1.108.2)(supports-color@8.1.1)(terser@5.51.4)(yaml@2.9.1)
 
+  packages/brand-studio:
+    dependencies:
+      '@duncit/ad-request-form':
+        specifier: workspace:*
+        version: link:../ad-request-form
+      '@duncit/ai-monitoring':
+        specifier: workspace:*
+        version: link:../ai-monitoring
+      '@duncit/app-settings':
+        specifier: workspace:*
+        version: link:../app-settings
+      '@duncit/buttons':
+        specifier: workspace:*
+        version: link:../buttons
+      '@duncit/category':
+        specifier: workspace:*
+        version: link:../category
+      '@duncit/dialogs':
+        specifier: workspace:*
+        version: link:../dialogs
+      '@duncit/forms':
+        specifier: workspace:*
+        version: link:../forms
+      '@duncit/logs':
+        specifier: workspace:*
+        version: link:../logs
+      '@duncit/media-picker':
+        specifier: workspace:*
+        version: link:../media-picker
+      '@duncit/table':
+        specifier: workspace:*
+        version: link:../table
+      '@duncit/tabs':
+        specifier: workspace:*
+        version: link:../tabs
+      '@duncit/ui':
+        specifier: workspace:*
+        version: link:../ui
+      '@duncit/utils':
+        specifier: workspace:*
+        version: link:../utils
+      '@duncit/venue-registration':
+        specifier: workspace:*
+        version: link:../venue-registration
+    devDependencies:
+      '@apollo/client':
+        specifier: 4.3.8
+        version: 4.3.8(graphql-ws@6.4.3(crossws@0.3.5)(graphql@16.14.2)(ws@8.23.1))(graphql@16.14.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+      '@duncit/gql-types':
+        specifier: workspace:*
+        version: link:../gql-types
+      '@duncit/i18n':
+        specifier: workspace:*
+        version: link:../i18n
+      '@hookform/resolvers':
+        specifier: ^7.0.10
+        version: 7.0.10(@standard-schema/spec@1.1.0)(ajv-formats@3.0.1(ajv@8.20.0))(ajv@8.20.0)(react-hook-form@7.92.0(@types/react@19.3.3)(react@19.3.1))(yup@1.7.1)(zod@4.6.7)
+      '@mui/icons-material':
+        specifier: ^9.6.0
+        version: 9.6.0(@mui/material@9.6.0(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)
+      '@mui/material':
+        specifier: ^9.6.0
+        version: 9.6.0(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mui/x-date-pickers':
+        specifier: ^9.18.0
+        version: 9.18.0(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@mui/material@9.6.0(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mui/system@9.6.0(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(date-fns@4.4.0)(dayjs@1.11.21)(luxon@3.7.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@testing-library/dom':
+        specifier: ^10.4.2
+        version: 10.4.2
+      '@testing-library/jest-dom':
+        specifier: ^7.0.1
+        version: 7.0.1(@testing-library/dom@10.4.2)(vitest@3.2.4(@types/debug@4.1.13)(@types/node@26.6.11)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@2.4.0))(lightningcss@1.33.0)(sass@1.108.2)(supports-color@8.1.1)(terser@5.51.4)(yaml@2.9.1))
+      '@testing-library/react':
+        specifier: ^16.3.3
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@types/react':
+        specifier: ^19.3.3
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.3)
+      '@vitest/coverage-v8':
+        specifier: 3.2.4
+        version: 3.2.4(supports-color@8.1.1)(vitest@3.2.4(@types/debug@4.1.13)(@types/node@26.6.11)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@2.4.0))(lightningcss@1.33.0)(sass@1.108.2)(supports-color@8.1.1)(terser@5.51.4)(yaml@2.9.1))
+      ag-grid-community:
+        specifier: ~36.2.0
+        version: 36.2.0
+      ag-grid-react:
+        specifier: ~36.2.0
+        version: 36.2.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      date-fns:
+        specifier: ^4.4.0
+        version: 4.4.0
+      graphql:
+        specifier: 16.14.2
+        version: 16.14.2
+      jsdom:
+        specifier: ^30.1.1
+        version: 30.1.1(@noble/hashes@2.4.0)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
+      react-hook-form:
+        specifier: ^7.92.0
+        version: 7.92.0(@types/react@19.3.3)(react@19.3.1)
+      react-router:
+        specifier: ^8.5.3
+        version: 8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vitest:
+        specifier: 3.2.4
+        version: 3.2.4(@types/debug@4.1.13)(@types/node@26.6.11)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@2.4.0))(lightningcss@1.33.0)(sass@1.108.2)(supports-color@8.1.1)(terser@5.51.4)(yaml@2.9.1)
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
+
   packages/breadcrumb:
     devDependencies:
       '@mui/icons-material':
@@ -1437,6 +1564,10 @@ importers:
         version: 3.2.4(@types/debug@4.1.13)(@types/node@26.6.11)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@2.4.0))(lightningcss@1.33.0)(sass@1.108.2)(supports-color@8.1.1)(terser@5.51.4)(yaml@2.9.1)
 
   packages/category:
+    dependencies:
+      '@duncit/utils':
+        specifier: workspace:*
+        version: link:../utils
     devDependencies:
       '@apollo/client':
         specifier: 4.3.8
@@ -1981,6 +2112,9 @@ importers:
       '@duncit/availability-calendar':
         specifier: workspace:*
         version: link:../availability-calendar
+      '@duncit/brand-studio':
+        specifier: workspace:*
+        version: link:../brand-studio
       '@duncit/breadcrumb':
         specifier: workspace:*
         version: link:../breadcrumb
@@ -2140,6 +2274,9 @@ importers:
       '@duncit/venue-food':
         specifier: workspace:*
         version: link:../venue-food
+      '@duncit/venue-registration':
+        specifier: workspace:*
+        version: link:../venue-registration
       '@duncit/venue-smart':
         specifier: workspace:*
         version: link:../venue-smart
@@ -2537,6 +2674,9 @@ importers:
       '@duncit/datetime':
         specifier: workspace:*
         version: link:../datetime
+      '@duncit/i18n':
+        specifier: workspace:*
+        version: link:../i18n
       '@duncit/regex':
         specifier: workspace:*
         version: link:../regex
@@ -4487,6 +4627,124 @@ importers:
       react-hook-form:
         specifier: ^7.92.0
         version: 7.92.0(@types/react@19.3.3)(react@19.3.1)
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vitest:
+        specifier: 3.2.4
+        version: 3.2.4(@types/debug@4.1.13)(@types/node@26.6.11)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@2.4.0))(lightningcss@1.33.0)(sass@1.108.2)(supports-color@8.1.1)(terser@5.51.4)(yaml@2.9.1)
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
+
+  packages/venue-registration:
+    dependencies:
+      '@duncit/app-settings':
+        specifier: workspace:*
+        version: link:../app-settings
+      '@duncit/availability-calendar':
+        specifier: workspace:*
+        version: link:../availability-calendar
+      '@duncit/buttons':
+        specifier: workspace:*
+        version: link:../buttons
+      '@duncit/category':
+        specifier: workspace:*
+        version: link:../category
+      '@duncit/datetime':
+        specifier: workspace:*
+        version: link:../datetime
+      '@duncit/forms':
+        specifier: workspace:*
+        version: link:../forms
+      '@duncit/i18n':
+        specifier: workspace:*
+        version: link:../i18n
+      '@duncit/location':
+        specifier: workspace:*
+        version: link:../location
+      '@duncit/logs':
+        specifier: workspace:*
+        version: link:../logs
+      '@duncit/media-picker':
+        specifier: workspace:*
+        version: link:../media-picker
+      '@duncit/public-page':
+        specifier: workspace:*
+        version: link:../public-page
+      '@duncit/regex':
+        specifier: workspace:*
+        version: link:../regex
+      '@duncit/tabs':
+        specifier: workspace:*
+        version: link:../tabs
+      '@duncit/ui':
+        specifier: workspace:*
+        version: link:../ui
+      '@duncit/utils':
+        specifier: workspace:*
+        version: link:../utils
+      '@duncit/venue-food':
+        specifier: workspace:*
+        version: link:../venue-food
+    devDependencies:
+      '@apollo/client':
+        specifier: 4.3.8
+        version: 4.3.8(graphql-ws@6.4.3(crossws@0.3.5)(graphql@16.14.2)(ws@8.23.1))(graphql@16.14.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+      '@duncit/dialogs':
+        specifier: workspace:*
+        version: link:../dialogs
+      '@hookform/resolvers':
+        specifier: ^7.0.10
+        version: 7.0.10(@standard-schema/spec@1.1.0)(ajv-formats@3.0.1(ajv@8.20.0))(ajv@8.20.0)(react-hook-form@7.92.0(@types/react@19.3.3)(react@19.3.1))(yup@1.7.1)(zod@4.6.7)
+      '@mui/icons-material':
+        specifier: ^9.6.0
+        version: 9.6.0(@mui/material@9.6.0(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)
+      '@mui/material':
+        specifier: ^9.6.0
+        version: 9.6.0(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mui/x-date-pickers':
+        specifier: ^9.18.0
+        version: 9.18.0(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@mui/material@9.6.0(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mui/system@9.6.0(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(date-fns@4.4.0)(dayjs@1.11.21)(luxon@3.7.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@testing-library/dom':
+        specifier: ^10.4.2
+        version: 10.4.2
+      '@testing-library/jest-dom':
+        specifier: ^7.0.1
+        version: 7.0.1(@testing-library/dom@10.4.2)(vitest@3.2.4(@types/debug@4.1.13)(@types/node@26.6.11)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@2.4.0))(lightningcss@1.33.0)(sass@1.108.2)(supports-color@8.1.1)(terser@5.51.4)(yaml@2.9.1))
+      '@testing-library/react':
+        specifier: ^16.3.3
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@types/react':
+        specifier: ^19.3.3
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.3)
+      '@vitest/coverage-v8':
+        specifier: 3.2.4
+        version: 3.2.4(supports-color@8.1.1)(vitest@3.2.4(@types/debug@4.1.13)(@types/node@26.6.11)(jiti@2.7.0)(jsdom@30.1.1(@noble/hashes@2.4.0))(lightningcss@1.33.0)(sass@1.108.2)(supports-color@8.1.1)(terser@5.51.4)(yaml@2.9.1))
+      date-fns:
+        specifier: ^4.4.0
+        version: 4.4.0
+      graphql:
+        specifier: 16.14.2
+        version: 16.14.2
+      jsdom:
+        specifier: ^30.1.1
+        version: 30.1.1(@noble/hashes@2.4.0)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
+      react-hook-form:
+        specifier: ^7.92.0
+        version: 7.92.0(@types/react@19.3.3)(react@19.3.1)
+      react-router:
+        specifier: ^8.5.3
+        version: 8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
@@ -8855,6 +9113,9 @@ importers:
       '@duncit/availability-calendar':
         specifier: workspace:*
         version: link:../../packages/availability-calendar
+      '@duncit/brand-studio':
+        specifier: workspace:*
+        version: link:../../packages/brand-studio
       '@duncit/buttons':
         specifier: workspace:*
         version: link:../../packages/buttons
@@ -8942,6 +9203,9 @@ importers:
       '@duncit/venue-food':
         specifier: workspace:*
         version: link:../../packages/venue-food
+      '@duncit/venue-registration':
+        specifier: workspace:*
+        version: link:../../packages/venue-registration
       '@duncit/venue-rentals':
         specifier: workspace:*
         version: link:../../packages/venue-rentals

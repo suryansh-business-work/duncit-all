@@ -263,24 +263,20 @@ describe('EarnScreen', () => {
     expect(mockNavigate).toHaveBeenCalledWith('HostManage');
   });
 
-  it('sends each approved venue/brand/club CTA to its OWN Partner Portal deep link', async () => {
+  it('sends each approved venue, brand and club CTA to that studio in the app', async () => {
     const openSpy = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
     mockUseMe.mockReturnValue({
       data: { me: { roles: ['VENUE_OWNER', 'ECOMM_MANAGER', 'CLUB_ADMIN'] } },
     });
     renderWithProviders(<EarnScreen />);
-    // Assert each button in isolation (toHaveBeenLastCalledWith) so a
-    // button->URL cross-wiring would be caught, not just the URL set.
+    // One button at a time, so a crossed wire is caught, not just the set of screens.
     fireEvent.press(await screen.findByTestId('earn-box-VENUE_OWNER-cta'));
-    expect(openSpy).toHaveBeenLastCalledWith('https://partners-app.duncit.com/register-venue/new');
+    expect(mockNavigate).toHaveBeenLastCalledWith('VenueList');
     fireEvent.press(screen.getByTestId('earn-box-ECOMM_MANAGER-cta'));
-    expect(openSpy).toHaveBeenLastCalledWith('https://partners-app.duncit.com/ecomm-brand');
+    expect(mockNavigate).toHaveBeenLastCalledWith('BrandList');
     fireEvent.press(screen.getByTestId('earn-box-CLUB_ADMIN-cta'));
-    expect(openSpy).toHaveBeenLastCalledWith(
-      'https://partners-app.duncit.com/club-admin/dashboard',
-    );
-    // Partner CTAs leave in-app navigation untouched.
-    expect(mockNavigate).not.toHaveBeenCalled();
+    expect(mockNavigate).toHaveBeenLastCalledWith('ClubAdminDashboard');
+    expect(openSpy).not.toHaveBeenCalled();
     openSpy.mockRestore();
   });
 });

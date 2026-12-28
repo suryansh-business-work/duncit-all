@@ -87779,13 +87779,37 @@ export type VenueCancellationTierInput = {
 /** One named capacity the venue offers (e.g. 'Banquet hall' seats 120). */
 export type VenueCapacityItem = {
   __typename?: 'VenueCapacityItem';
+  /** TABLE only: a table camera may move this table between free and busy. Always false in public answers. */
+  ai_enabled: Scalars['Boolean']['output'];
   capacity: Scalars['Int']['output'];
+  /** What the space is for. Null for a space saved before this was asked. */
+  kind?: Maybe<VenueSpaceKind>;
+  /** What an OTHER space is, in the venue's own words; empty otherwise. */
+  kind_other: Scalars['String']['output'];
   label: Scalars['String']['output'];
+  /** Empty when the space has no photo. */
+  photo_url: Scalars['String']['output'];
+  /** TABLE only: the floor-plan table this space is. Send it back on a save, so a renamed table stays the same table. */
+  table_id?: Maybe<Scalars['ID']['output']>;
 };
 
+/**
+ * One space of a venue. An omitted optional field keeps what is stored for
+ * that space (matched by table_id, then by label).
+ */
 export type VenueCapacityItemInput = {
+  /** Only for a TABLE; on when omitted for a new one. */
+  ai_enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  /** A TABLE holds at most venueRegistrationConfig.table_seats_max people. */
   capacity: Scalars['Int']['input'];
+  kind?: InputMaybe<VenueSpaceKind>;
+  /** Required for OTHER. */
+  kind_other?: InputMaybe<Scalars['String']['input']>;
+  /** A TABLE follows the floor plan's rules: venueRegistrationConfig.table_label_max_length, letters, numbers, spaces, - and _. */
   label: Scalars['String']['input'];
+  /** The https address of an uploaded picture; empty removes it. */
+  photo_url?: InputMaybe<Scalars['String']['input']>;
+  table_id?: InputMaybe<Scalars['ID']['input']>;
 };
 
 export type VenueCardTerminal = {
@@ -90492,6 +90516,15 @@ export type VenueRegistrationConfig = {
   rental_terms_max: Scalars['Int']['output'];
   rental_units: Array<VenueRentalUnit>;
   security: Array<Scalars['String']['output']>;
+  space_capacity_max: Scalars['Int']['output'];
+  space_kind_other_max_length: Scalars['Int']['output'];
+  /** What a space can be for, in the order to offer them. */
+  space_kinds: Array<VenueSpaceKind>;
+  space_label_max_length: Scalars['Int']['output'];
+  /** Characters in the name of a TABLE space. */
+  table_label_max_length: Scalars['Int']['output'];
+  /** People one TABLE space may hold. */
+  table_seats_max: Scalars['Int']['output'];
   venue_types: Array<Scalars['String']['output']>;
   /** Videos the venue page may carry. */
   venue_video_limit: Scalars['Int']['output'];
@@ -91015,6 +91048,17 @@ export type VenueSlotStatus =
   | 'BOOKED'
   | 'PENDING';
 
+/** What one of a venue's spaces is for. */
+export type VenueSpaceKind =
+  | 'COURT'
+  | 'GARDEN'
+  | 'HALL'
+  | 'OTHER'
+  | 'ROOFTOP'
+  | 'ROOM'
+  | 'STUDIO'
+  | 'TABLE';
+
 /** A guest's staff call. */
 export type VenueStaffCall = {
   __typename?: 'VenueStaffCall';
@@ -91182,6 +91226,8 @@ export type VenueStreamGap = {
 export type VenueTable = {
   __typename?: 'VenueTable';
   active: Scalars['Boolean']['output'];
+  /** False when the owner turned AI table status off for this table: a camera never moves it. */
+  ai_status_enabled: Scalars['Boolean']['output'];
   /** e.g. Window side. */
   area: Scalars['String']['output'];
   automations: VenueTableAutomations;
@@ -92306,7 +92352,7 @@ export type WaCampaign = {
   campaign_id: Scalars['ID']['output'];
   /** MANUAL_NUMBERS only — the numbers this send was given. */
   contacts: Array<WaManualContact>;
-  /** msg_rate × sent_count — what the messages that actually went out cost. */
+  /** What AiSensy billed for it; until that is known, msg_rate × sent_count. */
   cost: Scalars['Float']['output'];
   created_at?: Maybe<Scalars['String']['output']>;
   error?: Maybe<Scalars['String']['output']>;
@@ -95645,7 +95691,15 @@ export type WhatsappCampaignButtonInput = {
 export type WhatsappCampaignContent = {
   __typename?: 'WhatsappCampaignContent';
   audience: CampaignAudienceChoice;
+  /** When AiSensy was last asked what it billed. */
+  billed_at?: Maybe<Scalars['String']['output']>;
+  /** What AiSensy billed for its delivered messages, by the country each went to; null until it has said, when the campaign's cost is an estimate at msg_rate. */
+  billed_cost?: Maybe<Scalars['Float']['output']>;
+  /** How many delivered messages that bill covers. */
+  billed_messages: Scalars['Int']['output'];
   buttons: Array<WhatsappCampaignButton>;
+  /** Why messages failed, the most common first. */
+  failures: Array<WhatsappCampaignFailure>;
   ignore_quiet: Scalars['Boolean']['output'];
   /** People with no name on record get it too, filed under their number. */
   include_unnamed: Scalars['Boolean']['output'];
@@ -95669,6 +95723,16 @@ export type WhatsappCampaignContent = {
   wa_campaign_name: Scalars['String']['output'];
   /** What the AiSensy wallet held when it started; null when it could not be read. */
   wallet_before?: Maybe<Scalars['Float']['output']>;
+};
+
+/** One reason messages were refused, and how many were. */
+export type WhatsappCampaignFailure = {
+  __typename?: 'WhatsappCampaignFailure';
+  /** WhatsApp's own error code, when it is one with a known meaning; empty otherwise. */
+  code: Scalars['String']['output'];
+  count: Scalars['Int']['output'];
+  /** In the words it was refused with. */
+  reason: Scalars['String']['output'];
 };
 
 export type WhatsappCampaignInput = {

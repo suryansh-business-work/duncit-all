@@ -247,9 +247,11 @@ on the primary and filters on any.
 
 **One capacity.** The server derives the scalar `capacity` from
 `capacity_items` whenever a save carries any. So once a venue has named spaces
-the Total capacity field is read-only and shows their sum (`capacityTotal`), and
+the Total capacity field is read-only and shows their sum (`spacesTotal`), and
 `valuesToStep1` sends that sum; only a venue with NO named spaces has a total
-that is typed in.
+that is typed in. The spaces themselves are the shared `VenueSpacesEditor`
+(`@duncit/availability-calendar`), the one the owner uses, except that staff may
+remove the last space.
 
 **One set of formats.** Fields both forms validate use one source: GSTIN, PAN
 and the postal code from `@duncit/forms`; the owner's phone (`PHONE_INTL_PLUS`),

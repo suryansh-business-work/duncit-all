@@ -10,7 +10,7 @@ import {
 import { MaterialIcons } from '@expo/vector-icons';
 import { Input, Text, XStack, YStack } from 'tamagui';
 
-import { FIELD_HEIGHT, FIELD_RADIUS } from '@/components/Field';
+import { FIELD_HEIGHT, FIELD_RADIUS, FieldLabel } from '@/components/Field';
 import { KeyboardScreen } from '@/components/KeyboardScreen';
 import { ModalThemeScope } from '@/components/ModalThemeScope';
 import { useDateFormat } from '@/hooks/useDateFormat';
@@ -28,6 +28,10 @@ interface DobDateFieldProps<T extends FieldValues> {
   name?: Path<T>;
   /** Admin-configured minimum joining age (Admin > Settings). */
   minAge?: number;
+  /** The field's own words where it is not the member's birthday; the sign-up copy otherwise. */
+  label?: string;
+  hint?: string;
+  required?: boolean;
 }
 
 /**
@@ -50,6 +54,9 @@ export function DobDateField<T extends FieldValues>({
   control,
   name,
   minAge = DEFAULT_MIN_ACCOUNT_AGE_YEARS,
+  label,
+  hint,
+  required = false,
 }: Readonly<DobDateFieldProps<T>>) {
   const { color: ink, muted } = useThemeColors();
   const { t } = useTranslation();
@@ -78,12 +85,11 @@ export function DobDateField<T extends FieldValues>({
   // picked; the schema still re-checks a typed value.
   const maxDate = latestEligibleDob(minAge);
   const error = fieldState.error?.message;
+  const fieldLabel = label ?? t('mweb.auth.dateOfBirth');
 
   return (
     <YStack gap={6}>
-      <Text fontSize={14} fontWeight="500" color="$color">
-        {t('mweb.auth.dateOfBirth')}
-      </Text>
+      <FieldLabel label={fieldLabel} required={required} />
       <XStack gap={8} alignItems="center">
         <Input
           testID="field-dob"
@@ -100,7 +106,8 @@ export function DobDateField<T extends FieldValues>({
           onBlur={field.onBlur}
           placeholder={t('mweb.signup.dobPlaceholder', { vars: { format: fmt.datePlaceholder } })}
           autoCapitalize="none"
-          aria-label={t('mweb.auth.dateOfBirth')}
+          aria-label={fieldLabel}
+          aria-required={required}
         />
         <XStack
           testID="dob-open"
@@ -126,7 +133,7 @@ export function DobDateField<T extends FieldValues>({
         </Text>
       ) : (
         <Text testID="dob-hint" fontSize={12} color="$muted">
-          {t('mweb.signup.dobOptionalHint', { vars: { years: minAge } })}
+          {hint ?? t('mweb.signup.dobOptionalHint', { vars: { years: minAge } })}
         </Text>
       )}
 

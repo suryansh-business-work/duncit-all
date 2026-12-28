@@ -162,35 +162,16 @@ describe('EarnPage', () => {
     expect(navigateMock).toHaveBeenCalledWith('/host/pods');
   });
 
-  it('sends approved venue/brand/club users to the Partner Portal deep link', async () => {
-    const replace = vi.fn();
-    const original = globalThis.window.location;
-    Object.defineProperty(globalThis.window, 'location', {
-      configurable: true,
-      value: { ...original, replace },
-    });
-    try {
-      setup(makeMock(['VENUE_OWNER', 'ECOMM_MANAGER', 'CLUB_ADMIN'], []));
-      // Assert each button in isolation (toHaveBeenLastCalledWith) so a
-      // button->URL cross-wiring would be caught, not just the URL set.
-      fireEvent.click(
-        await screen.findByRole('button', { name: 'Ready to register another venue?' }),
-      );
-      expect(replace).toHaveBeenLastCalledWith(
-        'https://partners-app.duncit.com/register-venue/new',
-      );
-      fireEvent.click(screen.getByRole('button', { name: 'Ready to add another brand?' }));
-      expect(replace).toHaveBeenLastCalledWith('https://partners-app.duncit.com/ecomm-brand');
-      fireEvent.click(screen.getByRole('button', { name: 'Manage your clubs' }));
-      expect(replace).toHaveBeenLastCalledWith(
-        'https://partners-app.duncit.com/club-admin/dashboard',
-      );
-    } finally {
-      Object.defineProperty(globalThis.window, 'location', {
-        configurable: true,
-        value: original,
-      });
-    }
+  it('sends each approved venue, brand and club user to that studio in the app', async () => {
+    navigateMock.mockClear();
+    setup(makeMock(['VENUE_OWNER', 'ECOMM_MANAGER', 'CLUB_ADMIN'], []));
+    // One button at a time, so a crossed wire is caught, not just the set of paths.
+    fireEvent.click(await screen.findByRole('button', { name: 'Ready to register another venue?' }));
+    expect(navigateMock).toHaveBeenLastCalledWith('/venues/list');
+    fireEvent.click(screen.getByRole('button', { name: 'Ready to add another brand?' }));
+    expect(navigateMock).toHaveBeenLastCalledWith('/products/brands');
+    fireEvent.click(screen.getByRole('button', { name: 'Manage your clubs' }));
+    expect(navigateMock).toHaveBeenLastCalledWith('/clubs/dashboard');
   });
 
   it('hides the product-seller card and its CTA when products are gated off', async () => {

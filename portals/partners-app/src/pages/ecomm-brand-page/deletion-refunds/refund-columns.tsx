@@ -1,7 +1,7 @@
 import type { DuncitColumn } from '@duncit/table';
 import { formatDate, formatDateTime } from '@duncit/app-settings';
 import { StatusChip } from '@duncit/ui';
-import type { Translate } from '../brand-wizard/wizard-steps';
+import type { Translate } from '@duncit/forms/schemas';
 import {
   REFUND_STATUS_COLORS, REFUND_STATUSES, orderItemsSummary, orderTotal, refundAmount, refundStatusLabel,
 } from '../orders/order-labels';

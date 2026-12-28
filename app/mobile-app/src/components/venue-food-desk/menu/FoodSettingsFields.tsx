@@ -1,6 +1,12 @@
+import type { ReactNode } from 'react';
 import { Controller, useWatch, type Control } from 'react-hook-form';
 import { YStack } from 'tamagui';
-import type { FoodMenuConfig, FoodMenuFormValues, FoodMenuVenue } from '@duncit/utils';
+import {
+  isFoodMenuEditable,
+  type FoodMenuConfig,
+  type FoodMenuFormValues,
+  type FoodMenuVenue,
+} from '@duncit/utils';
 
 import { ToggleRow } from '@/components/ToggleRow';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -12,14 +18,16 @@ interface Props {
   control: Control<FoodMenuFormValues>;
   config: FoodMenuConfig;
   venue: FoodMenuVenue;
+  /** The dish list, before approval — after it the dishes have the Food Menu to themselves. */
+  dishes: ReactNode;
 }
 
 /**
  * Food Settings: whether the venue serves food, then (while it does) its
  * licences, QR ordering with its GST and the invoice GST number, and its
- * tables. The dishes are on the Food Menu.
+ * tables. The dishes are on the Food Menu, or here until the venue is approved.
  */
-export function FoodSettingsFields({ control, config, venue }: Readonly<Props>) {
+export function FoodSettingsFields({ control, config, venue, dishes }: Readonly<Props>) {
   const { t } = useTranslation();
   const offersFood = useWatch({ control, name: 'offers_food' });
 
@@ -41,7 +49,13 @@ export function FoodSettingsFields({ control, config, venue }: Readonly<Props>) 
       {offersFood ? (
         <YStack gap={12}>
           <FoodMenuLicences control={control} />
-          <FoodMenuOrdering control={control} config={config} savedGstin={venue.gstin ?? ''} />
+          {dishes}
+          <FoodMenuOrdering
+            control={control}
+            config={config}
+            savedGstin={venue.gstin ?? ''}
+            approved={isFoodMenuEditable(venue)}
+          />
           <FoodMenuTables
             control={control}
             limit={config.food_table_limit}

@@ -141,7 +141,8 @@ export function FormTextField<T extends FieldValues>({
           borderColor={hasError ? '$danger' : '$borderColor'}
           focusStyle={{ borderColor: hasError ? '$danger' : '$primary', borderWidth: 1.5 }}
           paddingRight={isSecure ? 44 : undefined}
-          value={(field.value as string) ?? ''}
+          // A saved number (a price, a stock count) shows too: the box only draws text.
+          value={field.value == null ? '' : String(field.value)}
           onChangeText={(text) => field.onChange(storedValue(text, format, digitsOnly))}
           onFocus={() => trackFormField('focus', name)}
           onBlur={() => {

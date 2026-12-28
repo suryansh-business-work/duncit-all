@@ -5,10 +5,10 @@ import { Card, CardContent, Stack } from '@mui/material';
 import { DuncitTable, useApolloTableFetch } from '@duncit/table';
 import { fireAndForget, logs } from '@duncit/logs';
 import { useTranslation } from '@duncit/shell';
-import BrandDeleteButton from '../BrandDeleteButton';
+import { BrandDeleteButton } from '@duncit/brand-studio';
 import BrandPicker, { ALL_BRANDS } from '../BrandPicker';
 import BrandToolHero from '../BrandToolHero';
-import { MY_BRAND_OPTIONS, type BrandOption } from '../queries';
+import { MY_BRAND_OPTIONS, type BrandOption } from '@duncit/brand-studio';
 import { buildOrderColumns, getOrderRowId } from './orders-columns';
 import { BRAND_ORDERS_TABLE, type OrderRow } from './orders.queries';
 

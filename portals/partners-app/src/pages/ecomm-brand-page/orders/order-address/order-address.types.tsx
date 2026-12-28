@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { makeShipToSchema, shipToValues } from '@duncit/forms/schemas';
 import { EMAIL } from '@duncit/regex';
-import type { Translate } from '../../brand-wizard/wizard-steps';
+import type { Translate } from '@duncit/forms/schemas';
 import type { OrderShipTo } from '../orders.queries';
 
 /**

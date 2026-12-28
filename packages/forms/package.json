@@ -25,6 +25,7 @@
   "devDependencies": {
     "@duncit/buttons": "workspace:*",
     "@duncit/datetime": "workspace:*",
+    "@duncit/i18n": "workspace:*",
     "@duncit/regex": "workspace:*",
     "@duncit/utils": "workspace:*",
     "@hookform/resolvers": "^7.0.10",

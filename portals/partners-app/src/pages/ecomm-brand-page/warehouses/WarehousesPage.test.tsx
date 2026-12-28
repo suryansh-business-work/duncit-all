@@ -5,8 +5,9 @@ import { renderWithProviders } from '../../../__tests__/render';
 import { scriptedLink, type ScriptedAnswer } from '../../../__tests__/groupC-link';
 
 // The warehouse list, editor and sync have their own suites; this page only chooses which brand they show.
-vi.mock('../brand-settings/BrandSettingsPage', () => ({
-  default: ({ brandId }: { brandId?: string }) => <p data-testid="settings-for">{brandId}</p>,
+vi.mock('@duncit/brand-studio', async (importActual) => ({
+  ...(await importActual<typeof import('@duncit/brand-studio')>()),
+  BrandSettingsPage: ({ brandId }: { brandId?: string }) => <p data-testid="settings-for">{brandId}</p>,
 }));
 
 afterEach(cleanup);

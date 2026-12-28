@@ -18,7 +18,7 @@ import { rangeSchema } from './venueFootfall.service';
  * between AVAILABLE and IN_USE: a table staff set to CLEANING or RESERVED is
  * left alone, and a report older than the table's last change is ignored —
  * which also makes a replayed report harmless. No order or payment is read
- * for writing; a vacated table with a paid order raises one cleaning task.
+ * for writing; a table whose AI switch is off is never moved; a vacated table with a paid order raises one cleaning task.
  */
 
 type Session = string | null | undefined;
@@ -44,6 +44,7 @@ async function hadPaidOrder(table: Pick<IVenueTable, 'venue_id' | 'label'>, sinc
 
 async function applyOne(table: IVenueTable, occupied: boolean, at: Date, label: string): Promise<Outcome> {
   if (at < table.status_changed_at) return 'STALE';
+  if (!table.ai_status_enabled) return 'STAFF_HOLD';
   if (table.status === 'CLEANING' || table.status === 'RESERVED') return 'STAFF_HOLD';
   const target = occupied ? 'IN_USE' : 'AVAILABLE';
   if (table.status === target) return 'UNCHANGED';

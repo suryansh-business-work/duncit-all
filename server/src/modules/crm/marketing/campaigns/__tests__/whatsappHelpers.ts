@@ -1,5 +1,5 @@
 import type { AisensyCampaign, AisensyTemplate } from '@modules/platform/aisensy/aisensy.project';
-import type { AisensyWallet } from '@modules/platform/aisensy/aisensy.insights';
+import type { AisensyWallet, CampaignBill } from '@modules/platform/aisensy/aisensy.insights';
 import { saveWhatsappCampaign, type WhatsappCampaignInput } from '../whatsapp/whatsapp.service';
 
 /** What the WhatsApp campaign suites share: AiSensy's catalogue and wallet as it would answer, and a campaign to send. */
@@ -44,6 +44,7 @@ export const wallet = (over: Partial<AisensyWallet> = {}): AisensyWallet => ({
   balance: 1_000,
   currency: 'INR',
   tier: 'TIER_1K',
+  template_limit: '',
   quality: 'GREEN',
   status: 'CONNECTED',
   plan: 'PRO',
@@ -53,6 +54,14 @@ export const wallet = (over: Partial<AisensyWallet> = {}): AisensyWallet => ({
   number: '919999999999',
   name: 'Duncit',
   ...over,
+});
+
+/** AiSensy's bill for a campaign: messages and credit by the country they went to. */
+export const bill = (...countries: CampaignBill['countries']): CampaignBill => ({
+  messages: countries.reduce((total, country) => total + country.messages, 0),
+  credit: countries.reduce((total, country) => total + country.credit, 0),
+  countries,
+  conversations: [],
 });
 
 export const whatsappInput = (over: Partial<WhatsappCampaignInput> = {}): WhatsappCampaignInput => ({

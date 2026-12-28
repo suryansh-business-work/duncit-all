@@ -5,7 +5,7 @@ import { useTranslation } from '@duncit/shell';
 import { parseApiError } from '@duncit/utils';
 import StudioPageHeader from '../../components/studio/StudioPageHeader';
 import VenueStudioBody from '../../components/venue/VenueStudioBody';
-import { MY_VENUES } from '../register-venue-page/queries';
+import { MY_VENUES } from '@duncit/venue-registration';
 
 /** A venue as the venue list reads it — with its settings (hours, weekly off, holidays). */
 export interface SetupVenue {

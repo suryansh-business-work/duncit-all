@@ -1,4 +1,5 @@
 import {
+  chooseOption,
   copyOf,
   countOperation,
   expectNotSent,
@@ -7,6 +8,7 @@ import {
   gridRow,
   loadCopy,
   marked,
+  rememberVenue,
   signInPartner,
   type PartnerWorld,
 } from '../../support/partner-world-1';
@@ -19,7 +21,8 @@ import {
  *
  * Every scenario here stops at the form's own refusal: nothing is saved, so no
  * venue changes and nothing needs restoring. That is proved by counting the
- * save operations (V1 / VFinal / UpdateApprovedVenue) the page sent.
+ * save operations (V1 / VFinal / UpdateApprovedVenue / UpdateVenueSpaces) the page sent.
+ * The type and the spaces are on Venue Options > Type & Capacity (/venues/type-capacity).
  *
  * Not here: the full register-and-submit path and document appends (they upload
  * to ImageKit, which the run's purge does not cover outside /pods), a SUBMITTED
@@ -28,7 +31,6 @@ import {
  * sectioned date field).
  */
 
-const CONFIG_QUERY = `query E2eUiVenueConfig { venueRegistrationConfig { capacity_item_limit } }`;
 const VENUE_QUERY = `query E2eUiVenueForm($id: ID) {
   myVenue(venue_id: $id) { id cover_image_url capacity_items { label } }
 }`;
@@ -46,9 +48,20 @@ function openForm(path: string): void {
   cy.wait('@MyVenue');
 }
 
+/** Venue Options > Type & Capacity on one venue, once its spaces have loaded. */
+function openSpaces(venueId: string): void {
+  rememberVenue(venueId);
+  cy.interceptOperation('VenueSpaces');
+  cy.visitApp('/venues/type-capacity');
+  cy.wait('@VenueSpaces').its('request.body.variables.venue_id').should('eq', venueId);
+  cy.byTestId('venue-spaces').should('be.visible');
+}
+
+const spaceInput = (name: string) => cy.get(`[data-testid="space-form"] input[name="${name}"]`);
+const spaces = (key: string, shipped: string) => copyOf(`partners.venueSpaces.${key}`, shipped);
+
 describe('Partners UI · Venue registration', () => {
   let world: PartnerWorld;
-  let capacityLimit = 0;
   let approvedForm: VenueForm;
 
   before(() => {
@@ -63,9 +76,6 @@ describe('Partners UI · Venue registration', () => {
       cy.gql<{ myVenue: VenueForm }>(VENUE_QUERY, { id: found.venue.id }).then(({ myVenue }) => {
         approvedForm = myVenue;
       });
-    });
-    cy.gql<{ venueRegistrationConfig: { capacity_item_limit: number } }>(CONFIG_QUERY).then((data) => {
-      capacityLimit = data.venueRegistrationConfig.capacity_item_limit;
     });
   });
 
@@ -170,14 +180,15 @@ describe('Partners UI · Venue registration', () => {
     expectNotSent(step1, 'V1');
   });
 
-  it('VR-09 saving Type & Capacity first steers back to Venue Details with Complete the Venue Details section first.', () => {
+  it('VR-09 saving Documents first steers back to Venue Details with Complete the Venue Details section first.', () => {
     const step1 = countOperation('V1');
-    openForm('/register-venue/new?selectedtab=type-capacity');
-    cy.byTestId('capacity-add').should('be.visible');
+    openForm('/register-venue/new?selectedtab=documents');
     cy.byTestId('register-venue-save').click();
     cy.byTestId('register-venue-error').should('have.text', 'Complete the Venue Details section first.');
     cy.location('search').should('contain', 'selectedtab=details');
     cy.byTestId('register-venue-section-details').should('have.attr', 'aria-current', 'true');
+    // The type and the spaces have their own Venue Options page, so the form does not ask for them.
+    cy.byTestId('register-venue-section-type-capacity').should('not.exist');
     expectNotSent(step1, 'V1');
   });
 
@@ -193,39 +204,41 @@ describe('Partners UI · Venue registration', () => {
     expectNotSent(step1, 'V1');
   });
 
-  it('VR-11 a capacity entry needs a label and a whole number from 1 to 100000', () => {
-    const step1 = countOperation('V1');
-    openForm('/register-venue/new?selectedtab=type-capacity');
-    cy.byTestId('capacity-item-0-label').find('input').should('have.value', marked('venue space')).clear().blur();
-    cy.byTestId('capacity-item-0-label').should('contain.text', 'Give this capacity a label (e.g. Banquet hall)');
-    const capacity = () => cy.byTestId('capacity-item-0-capacity');
-    capacity().find('input').clear().type('0').blur();
-    capacity().should('contain.text', 'Capacity must be at least 1');
-    capacity().find('input').clear().type('1.5');
-    capacity().should('contain.text', 'Capacity must be a whole number');
-    capacity().find('input').clear().type('100001');
-    capacity().should('contain.text', 'Capacity is unrealistic');
-    capacity().find('input').clear().type('120');
-    capacity().should('contain.text', 'People it holds');
-    cy.byTestId('capacity-item-0-label').find('input').type(marked('hall'));
-    cy.byTestId('capacity-item-0-label').should('contain.text', 'e.g. Banquet hall, Rooftop tables');
-    cy.contains('.MuiChip-label', 'Total: 120').should('be.visible');
-    expectNotSent(step1, 'V1');
+  it('VR-11 a new space needs a kind, a name and digits only; Table alone offers the AI switch, Other asks what it is', () => {
+    const save = countOperation('UpdateVenueSpaces');
+    openSpaces(world.venue.id);
+    cy.byTestId('space-add').click();
+    cy.byTestId('space-save').click();
+    cy.byTestId('space-form')
+      .should('contain.text', spaces('kindRequired', 'Choose what this capacity is for'))
+      .and('contain.text', spaces('nameRequired', 'Give this space a name'))
+      .and('contain.text', spaces('peopleRequired', 'Enter how many people it holds'));
+    spaceInput('capacity').type('a1b2.');
+    spaceInput('capacity').should('have.value', '12').clear().type('0').blur();
+    cy.byTestId('space-form').should('contain.text', spaces('peopleMin', 'It must hold at least 1 person'));
+    chooseOption('space-kind', 'TABLE');
+    cy.byTestId('space-ai').should('be.visible');
+    spaceInput('kind_other').should('not.exist');
+    chooseOption('space-kind', 'HALL');
+    cy.byTestId('space-ai').should('not.exist');
+    chooseOption('space-kind', 'OTHER');
+    cy.byTestId('space-ai').should('not.exist');
+    spaceInput('kind_other').should('be.visible');
+    cy.byTestId('space-save').click();
+    cy.byTestId('space-form').should('contain.text', spaces('otherRequired', 'Say what this space is'));
+    expectNotSent(save, 'UpdateVenueSpaces');
   });
 
-  it('VR-12 the capacity list stops at the configured limit and reopens when an entry is removed', () => {
-    openForm('/register-venue/new?selectedtab=type-capacity');
-    cy.byTestId('capacity-item-0-label').find('input').should('have.value', marked('venue space'));
-    cy.get('[data-testid$="-remove"][data-testid^="capacity-item-"]').then(($rows) => {
-      const toAdd = capacityLimit - $rows.length;
-      expect(toAdd, 'entries the limit still allows').to.be.greaterThan(0);
-      Cypress._.times(toAdd, () => cy.byTestId('capacity-add').click());
-    });
-    cy.byTestId('capacity-add').should('be.disabled');
-    cy.byTestId('capacity-limit').should('have.text', `At most ${capacityLimit} capacity entries are allowed.`);
-    cy.byTestId(`capacity-item-${capacityLimit - 1}-remove`).click();
-    cy.byTestId('capacity-limit').should('not.exist');
-    cy.byTestId('capacity-add').should('be.enabled');
+  it('VR-12 a space cannot take the name of another space of the venue', () => {
+    const save = countOperation('UpdateVenueSpaces');
+    openSpaces(world.venue.id);
+    cy.byTestId('space-add').click();
+    chooseOption('space-kind', 'HALL');
+    spaceInput('label').type(approvedForm.capacity_items[0].label.toUpperCase(), { delay: 0 });
+    spaceInput('capacity').type('10');
+    cy.byTestId('space-save').click();
+    cy.byTestId('space-form').should('contain.text', spaces('nameTaken', 'Another space already has this name'));
+    expectNotSent(save, 'UpdateVenueSpaces');
   });
 
   it('VR-13 sections are URL-backed tabs, and a phone shows them as a scrollable strip instead of the rail', () => {
@@ -240,9 +253,8 @@ describe('Partners UI · Venue registration', () => {
     cy.byTestId('register-venue-section-rail').should('not.be.visible');
     cy.byTestId('register-venue-section-tabs').should('be.visible');
     cy.byTestId('register-venue-section-tab-owner').should('have.attr', 'aria-selected', 'true');
-    cy.byTestId('register-venue-section-tab-type-capacity').click();
-    cy.location('search').should('contain', 'selectedtab=type-capacity');
-    cy.byTestId('capacity-add').should('be.visible');
+    cy.byTestId('register-venue-section-tab-documents').click();
+    cy.location('search').should('contain', 'selectedtab=documents');
   });
 
   it('VR-14 another partner’s venue id shows the not-found alert instead of the form', () => {
@@ -269,17 +281,14 @@ describe('Partners UI · Venue registration', () => {
     expectNotSent(update, 'UpdateApprovedVenue');
   });
 
-  it('VR-16 approved: the venue type is locked, and an emptied capacity list is refused before any update', () => {
-    const update = countOperation('UpdateApprovedVenue');
-    openForm(`/register-venue/${world.venue.id}?selectedtab=type-capacity`);
-    cy.byTestId('register-venue-type').find('[role="combobox"]').should('have.attr', 'aria-disabled', 'true');
-    cy.byTestId('capacity-item-0-label').find('input').should('have.value', approvedForm.capacity_items[0]?.label);
-    expect(approvedForm.capacity_items.length, 'capacity entries on the approved venue').to.be.greaterThan(0);
-    Cypress._.times(approvedForm.capacity_items.length, () => cy.byTestId('capacity-item-0-remove').click());
-    cy.byTestId('capacity-item-0-label').should('not.exist');
-    cy.byTestId('register-venue-save-approved').click();
-    cy.byTestId('capacity-list-error').should('have.text', 'Add at least one capacity entry for your venue');
-    expectNotSent(update, 'UpdateApprovedVenue');
+  it('VR-16 approved: the venue type is locked, and the only space left offers no Remove', () => {
+    openSpaces(world.venue.id);
+    cy.byTestId('venue-type-locked').should('be.visible');
+    cy.byTestId('venue-type-form').find('[role="combobox"]').should('have.attr', 'aria-disabled', 'true');
+    cy.byTestId('venue-type-save').should('not.exist');
+    expect(approvedForm.capacity_items.length, 'spaces on the approved venue').to.be.greaterThan(0);
+    approvedForm.capacity_items.forEach((space, index) => cy.byTestId(`space-${index}`).should('contain.text', space.label));
+    cy.byTestId('space-0-remove').should(approvedForm.capacity_items.length > 1 ? 'exist' : 'not.exist');
   });
 
   it('VR-17 approved: the owner email stays locked, and a malformed phone is refused before any update', () => {

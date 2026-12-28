@@ -24,7 +24,7 @@ import type { Translate } from './translate';
  */
 
 /** The server validator's limits (saveVenueTable): the form says no before the server has to. */
-export const VENUE_TABLE_LIMITS = { labelMax: 12, textMax: 40, seatsMin: 1, seatsMax: 50 } as const;
+export const VENUE_TABLE_LIMITS = { labelMax: 20, textMax: 40, seatsMin: 1, seatsMax: 50 } as const;
 
 /** What the add/edit table form holds; seats stay text while typed. */
 export interface VenueTableFormValues {

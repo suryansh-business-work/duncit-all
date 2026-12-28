@@ -31,7 +31,7 @@ const bad = (message: string): never => {
 const text = (value: unknown) => (typeof value === 'string' ? value.trim() : '');
 
 /** An absolute http(s) address, or null. */
-function webUrl(raw: string): URL | null {
+export function webUrl(raw: string): URL | null {
   if (raw.length > MEDIA_URL_MAX) return null;
   try {
     const url = new URL(raw);

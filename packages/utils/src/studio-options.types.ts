@@ -85,19 +85,16 @@ export interface StudioOptionItem {
   termsKey: string;
   icon: StudioOptionIcon;
   group: StudioGroupKey | StudioSharedGroupKey;
-  /** mWeb path; absent → the option opens the Partner console (`portal`). */
-  path?: string;
-  /** Native route name (no params); absent → the option opens `portal`. */
-  route?: string;
+  /** mWeb path. Every option has its own page in the apps: none opens the Partner console. */
+  path: string;
+  /** Native route name (no params). */
+  route: string;
   /** Partner console path. */
   portal: string;
   /** Shown only while the `auto_pods` feature flag is on. */
   autoPods?: boolean;
   /** The count behind the option's badge, when it has one. */
   badge?: StudioBadgeSource;
-  /** A Partner console page the apps have no screen for yet — the apps open it
-   * in the Partner app. */
-  consoleOnly?: boolean;
   /**
    * The Admin feature flag that shows this option in the apps (mWeb + native).
    * Off, the apps hide it; the Partner console always lists it.

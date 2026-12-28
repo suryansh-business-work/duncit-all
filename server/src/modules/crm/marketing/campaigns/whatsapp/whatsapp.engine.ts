@@ -213,6 +213,9 @@ const keyOf = (row: WaCampaignRecipientDoc): string => {
   return row.user_id ? `USER:${String(row.user_id)}` : `#${row.name}`;
 };
 
+/** What an earlier try failed on says nothing about the next one. */
+const NO_FAILURE = { failed_at: null, failure_code: '', failure_reason: '' };
+
 /**
  * Line up the people a campaign did not reach, read again: a retry exists for
  * data that may have changed since. Nobody who joined the audience meanwhile is
@@ -241,7 +244,7 @@ export async function requeueUnreached(doc: WaCampaignDoc): Promise<number> {
   const again = plan.send
     .filter((planned) => !taken.has(planned.address))
     .map((planned) =>
-      write(planned.person, { ...toRow(doc, planned), slot: planned.address, status: 'PENDING', reason_code: '', attempts: rowOf.get(planned.person)?.attempts ?? 1 })
+      write(planned.person, { ...toRow(doc, planned), slot: planned.address, status: 'PENDING', reason_code: '', ...NO_FAILURE, attempts: rowOf.get(planned.person)?.attempts ?? 1 })
     );
   const skip = [...plan.skip, ...plan.send.filter((planned) => taken.has(planned.address)).map((planned) => ({ ...planned, reason: 'DUPLICATE' as const }))];
   const still = skip.map((row) => write(row.person, { status: 'SKIPPED', reason_code: row.reason, reason: reasonText(row.reason, doc, row.person) }));

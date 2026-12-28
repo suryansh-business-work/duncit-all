@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { partnersFoodAccount } from './AddRazorpayAccount';
-import { connection } from '../../../ecomm-brand-page/integrations/__tests__/harness';
+import { connection } from '@duncit/brand-studio/test-fixtures';
 import { renderWithProviders } from '../../../../__tests__/render';
 import { scriptedLink } from '../../../../__tests__/groupC-link';
 

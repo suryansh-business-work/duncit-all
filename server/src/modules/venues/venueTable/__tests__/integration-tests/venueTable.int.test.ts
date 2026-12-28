@@ -82,7 +82,7 @@ describe('adding and changing tables', () => {
   it('refuses bad fields one by one', async () => {
     const venue = await makeVenue();
     expect(await refusal(() => save(venue, { label: '  ' }))).toMatchObject({ code: 'BAD_USER_INPUT', fields: { label: 'Name the table' } });
-    expect((await refusal(() => save(venue, { label: 'T'.repeat(13) }))).message).toBe('Use at most 12 characters for the table name');
+    expect((await refusal(() => save(venue, { label: 'T'.repeat(21) }))).message).toBe('Use at most 20 characters for the table name');
     expect((await refusal(() => save(venue, { label: '#1' }))).message).toBe('Use letters, numbers, spaces, - or _ for the table name');
     expect((await refusal(() => save(venue, { seats: 0 }))).message).toBe('A table has at least 1 seat');
     expect((await refusal(() => save(venue, { seats: 51 }))).message).toBe('A table has at most 50 seats');
@@ -341,7 +341,8 @@ describe('the QR picture of a table', () => {
     // A manager tablet gets the same address; the link is minted for the owner of the venue.
     const manager = await pairDevice(venue, 'MANAGER');
     expect((await Query.venueTableQrCode({}, { id: table.id, deviceSession: manager.session }, guest())).url).toBe(qr.url);
-  });
+    // Draws two real PNGs: about a second each here, several on a busy CI runner.
+  }, 30_000);
 
   it('needs food turned on and a live venue, and is refused to a register', async () => {
     const venue = await makeVenue();

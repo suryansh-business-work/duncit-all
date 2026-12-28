@@ -5,8 +5,8 @@ import { DuncitButton } from '@duncit/buttons';
 import { formatDate } from '@duncit/app-settings';
 import { InfoRow, IntegrationLogo, SectionCard } from '@duncit/ui';
 import { useTranslation } from '@duncit/shell';
-import type { EcommBrand } from '../queries';
-import { integrationReady } from '../brand-wizard/wizard-steps';
+import type { EcommBrand } from '@duncit/brand-studio';
+import { brandAccountsReady } from '@duncit/forms/schemas';
 
 type Translate = ReturnType<typeof useTranslation>['t'];
 
@@ -18,7 +18,7 @@ const shippingLabel = (brand: EcommBrand, t: Translate) =>
 function GoLiveCard({ brand }: Readonly<{ brand: EcommBrand }>) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const ready = integrationReady(brand.shipping_mode, brand.integrations);
+  const ready = brandAccountsReady(brand.shipping_mode, brand.integrations);
   const shippingOk = brand.shipping_mode === 'DUNCIT_COURIER' || brand.integrations?.shiprocket.connected === true;
   const razorpayOk = brand.integrations?.razorpay.connected === true;
   const chip = (ok: boolean) => (

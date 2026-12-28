@@ -14,6 +14,8 @@ interface Props {
   placeholder: string;
   disabled?: boolean;
   hasError: boolean;
+  /** Set by a dropdown that opens in place under the trigger. */
+  expanded?: boolean;
   leading?: ReactNode;
   onOpen: () => void;
 }
@@ -29,6 +31,7 @@ export function SelectTrigger({
   placeholder,
   disabled,
   hasError,
+  expanded,
   leading,
   onOpen,
 }: Readonly<Props>) {
@@ -39,6 +42,7 @@ export function SelectTrigger({
       role="button"
       aria-label={label}
       aria-disabled={disabled}
+      aria-expanded={expanded}
       accessibilityHint={text || placeholder}
       tabIndex={0}
       onPress={disabled ? undefined : onOpen}
@@ -57,7 +61,7 @@ export function SelectTrigger({
       <Text flex={1} fontSize={15} color={text ? '$color' : '$muted'} numberOfLines={1}>
         {text || placeholder}
       </Text>
-      <MaterialIcons name="expand-more" size={22} color={muted} />
+      <MaterialIcons name={expanded ? 'expand-less' : 'expand-more'} size={22} color={muted} />
     </XStack>
   );
 }

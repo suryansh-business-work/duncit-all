@@ -1,6 +1,5 @@
 import { useEffect, useState, type ComponentProps } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Linking } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { YStack } from 'tamagui';
@@ -17,7 +16,6 @@ import { fireAndForget } from '@/utils/fire-and-forget';
 import {
   EARN_JOURNEYS,
   earnBoxState,
-  partnerPortalUrl,
   type EarnCardImages,
   type EarnJourney,
   type EarnJourneyCta,
@@ -73,15 +71,8 @@ export function EarnScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [navigation]);
 
-  // Approved-user next step: an in-app route (host) or the Partner Portal
-  // (venue/ecomm/club — opening the deep link there preserves it through login).
-  const runCta = (cta: EarnJourneyCta) => {
-    if (cta.target === 'internal') {
-      navigation.navigate(cta.internalRoute as never);
-      return;
-    }
-    fireAndForget(Linking.openURL(partnerPortalUrl(cta.partnerPath)));
-  };
+  // Approved-user next step: always a screen of this app.
+  const runCta = (cta: EarnJourneyCta) => navigation.navigate(cta.internalRoute as never);
 
   // Roles default to [] and meetings starts null while either request is in
   // flight — rendering the cards against that placeholder state flashes the

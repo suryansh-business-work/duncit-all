@@ -13,27 +13,29 @@ import { PRESS_STYLE } from '@duncit/buttons-native';
 import { SelectOptionRow } from './SelectOptionRow';
 import { SelectTrigger } from './SelectTrigger';
 
-export interface SelectOption {
-  value: string;
+export interface SelectOption<Value extends string = string> {
+  value: Value;
   label: string;
   flag?: string;
   /** Optional trailing text (e.g. a dial code). */
   hint?: string;
+  /** Listed, with its hint saying why, but not pickable. */
+  disabled?: boolean;
 }
 
-interface Props {
+interface Props<Value extends string> {
   testID: string;
   label: string;
   value: string;
   /** Text shown in the trigger when a value is set (e.g. a dial code). */
   display?: string;
   placeholder: string;
-  options: SelectOption[];
+  options: SelectOption<Value>[];
   disabled?: boolean;
   error?: string;
   /** Trigger affordance: 'left' shows a flag, 'right' an icon. */
   leading?: ReactNode;
-  onPick: (value: string) => void;
+  onPick: (value: Value) => void;
 }
 
 const matches = (option: SelectOption, query: string) => {
@@ -51,7 +53,7 @@ const matches = (option: SelectOption, query: string) => {
  * (wrapped in ModalThemeScope). Tamagui has no native <select>; this mirrors
  * mWeb's MUI dropdowns/autocomplete so both apps offer an identical picker.
  */
-export function SelectSheet({
+export function SelectSheet<Value extends string = string>({
   testID,
   label,
   value,
@@ -62,7 +64,7 @@ export function SelectSheet({
   error,
   leading,
   onPick,
-}: Readonly<Props>) {
+}: Readonly<Props<Value>>) {
   const { t } = useTranslation();
   const { muted } = useThemeColors();
   const [open, setOpen] = useState(false);
@@ -169,6 +171,7 @@ export function SelectSheet({
                         active={option.value === value}
                         testID={`${testID}-option-${option.value}`}
                         onPress={() => {
+                          if (option.disabled) return;
                           onPick(option.value);
                           close();
                         }}

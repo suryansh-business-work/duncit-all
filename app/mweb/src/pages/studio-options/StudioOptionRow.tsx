@@ -1,7 +1,6 @@
 import { Badge, Box, ButtonBase, IconButton, Typography } from '@mui/material';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
-import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { layout } from '@duncit/auth-tokens';
 import type { StudioOptionItem } from '@duncit/utils';
 import { profileIcon } from '../../components/app-header/profile-drawer/profileIcons';
@@ -20,14 +19,12 @@ interface Props {
 
 /**
  * One Studio row, the same on every studio and in search results: icon, title,
- * its one-line hint, a red count when work waits, then a chevron (or the
- * "opens in the Partner app" glyph). The ⓘ beside it is its own button, never
+ * its one-line hint, a red count when work waits, then a chevron. The ⓘ beside it is its own button, never
  * inside the row's link, and opens the option's longer explanation.
  */
 export default function StudioOptionRow({ item, studioTag, count = 0, onOpen, onInfo }: Readonly<Props>) {
   const { t } = useTranslation();
   const label = t(item.labelKey);
-  const outside = item.path === undefined;
   return (
     <Box sx={{ display: 'flex', alignItems: 'center', minHeight: layout.menuRowMinHeight }}>
       <ButtonBase
@@ -52,15 +49,7 @@ export default function StudioOptionRow({ item, studioTag, count = 0, onOpen, on
         {count > 0 ? (
           <Badge badgeContent={count} color="error" max={99} data-testid={`studio-option-${item.key}-count`} sx={{ mr: 1.5 }} />
         ) : null}
-        {outside ? (
-          <OpenInNewIcon
-            data-testid={`studio-option-${item.key}-external`}
-            titleAccess={t('mweb.studioOptions.opensInPartnerApp')}
-            sx={{ fontSize: 20, color: 'text.secondary' }}
-          />
-        ) : (
-          <ChevronRightIcon aria-hidden sx={{ fontSize: 20, color: 'text.secondary' }} />
-        )}
+        <ChevronRightIcon aria-hidden sx={{ fontSize: 20, color: 'text.secondary' }} />
       </ButtonBase>
       <IconButton
         aria-label={t('studioMenu.infoButton', { vars: { label } })}

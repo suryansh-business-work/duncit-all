@@ -73,6 +73,8 @@ export function usePagedTable<Row>({ fetchPage, sortBy, loadFailed }: Options<Ro
     /** Puts one row back as the server now has it (an action answered with it). */
     replaceRow: (match: (row: Row) => boolean, next: Row) =>
       setRows((current) => current.map((row) => (match(row) ? next : row))),
+    /** The same read as a promise, for a screen that reloads when it regains focus. */
+    refetch,
     reload: () => {
       // A failed reload lands in `error` through onError; this only hands the promise off.
       fireAndForget(refetch());

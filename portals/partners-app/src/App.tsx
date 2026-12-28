@@ -14,19 +14,23 @@ import VenueChatsPage from './pages/venue-chats-page/VenueChatsPage';
 import BecomeHostPage from './pages/become-host-page/BecomeHostPage';
 import HostDashboardPage from './pages/host-dashboard-page/HostDashboardPage';
 import EcommBrandPage from './pages/ecomm-brand-page/EcommBrandPage';
-import { BrandWizardRoute } from './pages/ecomm-brand-page/brand-wizard';
+import {
+  BrandSettingsPage,
+  BrandStudioHost,
+  BrandWizardRoute,
+  IntegrationsPage,
+  ListProductsPage,
+  ProductDetailPage,
+  ProductListingEditorPage,
+  ProductSettingsPage,
+} from '@duncit/brand-studio';
+import { ProductListingsTable } from '@duncit/brand-studio/listings-table';
 import BrandDetailsRoute from './pages/ecomm-brand-page/brand-details';
-import BrandSettingsPage from './pages/ecomm-brand-page/brand-settings/BrandSettingsPage';
-import IntegrationsPage from './pages/ecomm-brand-page/integrations/IntegrationsPage';
 import ReturnsPage from './pages/ecomm-brand-page/returns';
 import OrdersPage, { OrderDetailPage } from './pages/ecomm-brand-page/orders';
 import WarehousesPage from './pages/ecomm-brand-page/warehouses';
 import DeletionRefundsPage from './pages/ecomm-brand-page/deletion-refunds';
 import EcommDashboardPage from './pages/ecomm-dashboard-page/EcommDashboardPage';
-import ListProductsPage from './pages/list-products-page/ListProductsPage';
-import ProductListingEditorPage from './pages/list-products-page/ProductListingEditorPage';
-import ProductDetailPage from './pages/list-products-page/ProductDetailPage';
-import ProductSettingsPage from './pages/list-products-page/ProductSettingsPage';
 import WalletPage from './pages/wallet-page';
 import ClubAdminDashboardPage from './pages/club-admin-dashboard-page/ClubAdminDashboardPage';
 import ClubAdminClubPodsPage from './pages/club-admin-club-pods-page/ClubAdminClubPodsPage';
@@ -66,6 +70,7 @@ import PartnerPoliciesPage from './pages/policies-page/PartnerPoliciesPage';
 import AppShell from './components/AppShell';
 import SectionGate from './components/SectionGate';
 import { getToken } from './lib/session';
+import { urlConfigs } from './config/url-configs';
 
 const authed = createAuthed({
   getToken,
@@ -76,8 +81,11 @@ const authed = createAuthed({
   ),
 });
 
+const apiOrigin = new URL(urlConfigs.graphqlUrl).origin;
+
 export default function App() {
   return (
+    <BrandStudioHost apiOrigin={apiOrigin}>
     <Routes>
       <Route path="/login" element={<LoginPage />} />
       {/* A venue's staff order screen (the kitchen TV link): its own e-mail and password
@@ -157,7 +165,7 @@ export default function App() {
       <Route path="/ecomm/dashboard" element={authed(<EcommDashboardPage />)} />
       <Route path="/ecomm-brand/:brandId/settings" element={authed(<BrandSettingsPage />)} />
       <Route path="/pods" element={<Navigate to="/host/pods" replace />} />
-      <Route path="/ecomm-brand/:brandId/products" element={authed(<ListProductsPage />)} />
+      <Route path="/ecomm-brand/:brandId/products" element={authed(<ListProductsPage Listings={ProductListingsTable} />)} />
       <Route path="/ecomm-brand/:brandId/products/new" element={authed(<ProductListingEditorPage />)} />
       <Route path="/ecomm-brand/:brandId/products/:productId/view" element={authed(<ProductDetailPage />)} />
       <Route path="/ecomm-brand/:brandId/products/:productId/settings" element={authed(<ProductSettingsPage />)} />
@@ -196,5 +204,6 @@ export default function App() {
       {partnerToolRoutes(authed)}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </BrandStudioHost>
   );
 }

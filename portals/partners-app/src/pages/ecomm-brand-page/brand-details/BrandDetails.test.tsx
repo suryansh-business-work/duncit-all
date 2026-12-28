@@ -3,11 +3,14 @@ import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/re
 import BrandDetailsRoute from './index';
 import { renderWithProviders } from '../../../__tests__/render';
 import { scriptedLink, type ScriptedAnswer, type SentOperation } from '../../../__tests__/groupC-link';
-import { integrationsOf, wizardBrand } from '../brand-wizard/__tests__/harness';
+import { integrationsOf, wizardBrand } from '@duncit/brand-studio/test-fixtures';
 
 // The tab bodies have suites of their own; only the details shell is under test here.
-vi.mock('../../list-products-page/ListProductsPage', () => ({ default: () => <p>products tab</p> }));
-vi.mock('../brand-settings/BrandSettingsPage', () => ({ default: () => <p>warehouses tab</p> }));
+vi.mock('@duncit/brand-studio', async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  ListProductsPage: () => <p>products tab</p>,
+  BrandSettingsPage: () => <p>warehouses tab</p>,
+}));
 vi.mock('@duncit/shell', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   BrandAnalyticsPanel: ({ brandId }: { brandId: string }) => <p>{`analytics tab for ${brandId}`}</p>,

@@ -94,8 +94,7 @@ export function brandActionItems(
   return items;
 }
 
-/** The Partner app pages the app does not draw yet — shared with mWeb. */
-export { brandPortalPath, pendingBrandChange as pendingChange } from '@duncit/utils';
+export { pendingBrandChange as pendingChange } from '@duncit/utils';
 
 /** The change waiting for the partner's yes. */
 export type PendingBrandChange = SharedPendingBrandChange<BrandListRow, DeletionRequestRow>;

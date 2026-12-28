@@ -79,6 +79,15 @@ describe('a table camera reports its tables', () => {
     expect((await report([{ table_id: tables[0].id, occupied: true, at: ago(1) }]))[0].outcome).toBe('UNCHANGED');
   });
 
+  it('never moves a table whose AI switch the owner turned off', async () => {
+    const venue = await makeVenue();
+    const { tables, report } = await watchedFloor(venue, ['T1']);
+    await backdate(tables[0].id, 'AVAILABLE', 30);
+    await VenueTableModel.updateOne({ _id: tables[0].id }, { $set: { ai_status_enabled: false } });
+    expect(await report([{ table_id: tables[0].id, occupied: true, at: ago(1) }])).toEqual([{ table_id: tables[0].id, outcome: 'STAFF_HOLD', status: 'AVAILABLE' }]);
+    expect(await VenueTableEventModel.countDocuments({ table_id: tables[0].id })).toBe(0);
+  });
+
   it('leaves a table staff are cleaning or have reserved alone', async () => {
     const venue = await makeVenue();
     const { tables, report } = await watchedFloor(venue, ['T1', 'T2']);

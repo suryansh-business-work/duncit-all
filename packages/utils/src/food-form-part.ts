@@ -6,6 +6,17 @@
  */
 export type FoodFormPart = 'all' | 'menu' | 'settings';
 
+/**
+ * What a food page draws for this venue. An approved venue's page draws its own
+ * half. Before approval the owner sets everything up on Food Settings, dishes
+ * included, so that page draws both halves — and the Food Menu, or a console
+ * editor's page, draws no form (null) and says where to go.
+ */
+export function editableFoodPart(status: string, part: FoodFormPart, mode: 'owner' | 'admin'): FoodFormPart | null {
+  if (status === 'APPROVED') return part;
+  return mode === 'owner' && part !== 'menu' ? 'all' : null;
+}
+
 /** The one field the Food Menu draws; Food Settings draws every other. */
 const MENU_FIELD = 'food_menu';
 

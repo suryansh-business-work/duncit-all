@@ -11,6 +11,7 @@ import {
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { FieldLabel } from '@/components/Field';
+import { VenueClipUpload } from '@/components/venue-registration/VenueClipUpload';
 import { FormTextField } from '@/components/FormTextField';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
@@ -20,17 +21,19 @@ interface Props {
   videos: string[];
   onChange: (videos: string[]) => void;
   limit: number;
+  /** The dish's name, for the upload button's full label. */
+  name: string;
   testID: string;
   error?: string;
 }
 
 /**
- * A dish's videos on the app: each one listed (a YouTube link, or a clip
- * uploaded from the web console) with a remove, and a YouTube link to add —
+ * A dish's videos on the app: each one listed (a YouTube link or an uploaded
+ * clip) with a remove, a clip to upload, and a YouTube link to add —
  * checked by the shared `makeYoutubeLinkSchema` (@duncit/regex YOUTUBE_URL).
  * Tamagui twin of @duncit/venue-food's VideoLinksField.
  */
-export function FoodDishVideos({ videos, onChange, limit, testID, error }: Readonly<Props>) {
+export function FoodDishVideos({ videos, onChange, limit, name, testID, error }: Readonly<Props>) {
   const { t } = useTranslation();
   const schema = useMemo(() => makeYoutubeLinkSchema(t), [t]);
   const { control, handleSubmit, reset } = useForm<YoutubeLinkValues>({
@@ -39,8 +42,9 @@ export function FoodDishVideos({ videos, onChange, limit, testID, error }: Reado
   });
   const atLimit = videos.length >= limit;
 
+  const addVideo = (url: string) => onChange(Array.from(new Set([...videos, url])));
   const add = handleSubmit((values) => {
-    onChange(Array.from(new Set([...videos, values.url.trim()])));
+    addVideo(values.url.trim());
     reset(youtubeLinkDefaults);
   });
 
@@ -81,6 +85,7 @@ export function FoodDishVideos({ videos, onChange, limit, testID, error }: Reado
       })}
       {atLimit ? null : (
         <>
+          <VenueClipUpload name={name} onUploaded={addVideo} />
           <FormTextField
             control={control}
             name="url"

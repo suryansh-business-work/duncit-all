@@ -1,0 +1,88 @@
+---
+name: '@duncit/brand-studio'
+summary: 'The Partner Brand pages — the brand wizard, pickup addresses, courier and payment accounts, products, product settings and deletion requests — as one MUI set the Partners console and mWeb both mount.'
+category: 'domain'
+zeroDeps: false
+frameworkFree: false
+coverageGate: false
+consumers:
+  - 'app/mweb'
+  - 'portals/partners-app'
+exports:
+  - 'BrandStudioHost'
+  - 'BrandWizardRoute'
+  - 'BrandSettingsPage'
+  - 'BrandDeleteButton'
+  - 'BrandPauseDialog'
+  - 'DeletionStateChip'
+  - 'IntegrationsPage'
+  - 'ConnectionDialog'
+  - 'ListProductsPage'
+  - 'useListingManager'
+  - 'ListingProduct'
+  - 'ListingStatus'
+  - 'QuantityCell'
+  - 'ProductRowActions'
+  - 'ProductListingEditorPage'
+  - 'ProductDetailPage'
+  - 'ProductSettingsPage'
+---
+
+## Why this exists
+
+A brand partner works the same brand in the Partners console, mWeb and the app. These pages used to
+live only in the Partners console, and the other two linked to it. Both web surfaces now mount the
+same pages **at the same paths** (`/ecomm-brand/*`), so a link in a notification opens in whichever
+app the partner is in. The native apps draw the same pages with Tamagui from the same rules.
+
+This is the **Partner Brand** studio. It is not the shopper's store (`ecomm.duncit.com`): keep the
+two apart.
+
+## Mounting it
+
+Wrap the routes in `BrandStudioHost`. It carries the one thing the pages cannot know themselves: the
+API server's origin in this environment, shown to the partner as ShipRocket's tracking webhook. An
+app that gives none shows no address, because a wrong one is worse than none.
+
+```tsx
+import { BrandStudioHost, BrandWizardRoute, BrandSettingsPage } from '@duncit/brand-studio';
+
+<BrandStudioHost apiOrigin={apiOrigin}>
+  <Routes>
+    <Route path="/ecomm-brand/:brandId/edit" element={<BrandWizardRoute />} />
+    <Route path="/ecomm-brand/:brandId/settings" element={<BrandSettingsPage />} />
+  </Routes>
+</BrandStudioHost>
+```
+
+## The listings: a grid or cards
+
+`ListProductsPage` takes the component that draws the listings. The Partners console passes the
+`@duncit/table` grid, mWeb passes cards. The grid has its own entry point so that mWeb never
+downloads the grid library:
+
+```tsx
+import { ListProductsPage } from '@duncit/brand-studio';
+import { ProductListingsTable } from '@duncit/brand-studio/listings-table';
+```
+
+`useListingManager` holds the row actions (pause, delete, withdraw, quantity), so both drawings do
+the same thing. `ListingStatus` shows a switched-off listing as Paused, never as Approved.
+
+## Where the rules live
+
+| What | Where |
+| --- | --- |
+| Wizard steps, what each lacks, the consent rule | `@duncit/forms/schemas` → `brand-wizard-steps` |
+| What a listing's state is and what can be done to it | `@duncit/forms/schemas` → `product-listing-actions` |
+| The listing form's rules and commission range | `@duncit/forms/schemas` → `product-listing`, `COMMISSION_RANGE` |
+| The ad request form | `@duncit/forms/schemas` → `ad-request` |
+| Analytics tiles, change log cards | `@duncit/utils` → `brand-console` |
+
+Only an `ECOMM_MANAGER` may change listings. The pages hide what a partner cannot do and the server
+refuses it again.
+
+## Tests
+
+`npx vitest run --coverage` in the package. `@duncit/brand-studio/test-fixtures`, `/test-products`
+and `/test-link` are its Apollo fixtures, shared with the two apps' own route tests.

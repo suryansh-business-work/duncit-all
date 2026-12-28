@@ -126,7 +126,7 @@ export const getBillingLogsTool = defineTool({
   name: 'aisensy_get_billing_logs',
   title: 'AiSensy billing',
   description:
-    '[Communications · Read-only] What WhatsApp sends cost in a window (default the last 7 days): the billable AiSensy messages, newest first, with each one’s cost (the rate at send time — AiSensy bills per campaign and category, not per message), the window’s estimated total, what AiSensy actually reported billing where it did (null when it reported nothing), and the wallet. For one campaign’s bill use aisensy_get_campaign_analytics.',
+    '[Communications · Read-only] What WhatsApp sends cost in a window (default the last 7 days): the billable AiSensy messages, newest first, with each one’s cost (a delivered campaign message at the price AiSensy billed its country, any other at the rate when it was sent — AiSensy bills a campaign by country, not per message), the window’s estimated total, what AiSensy actually reported billing where it did (null when it reported nothing), and the wallet. For one campaign’s bill use aisensy_get_campaign_analytics.',
   category: 'communications',
   listedOn: LISTED_ON,
   schema: z.object({ from: isoDate, to: isoDate, ...pageArgs }).strict(),

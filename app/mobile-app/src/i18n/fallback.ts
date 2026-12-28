@@ -47,6 +47,7 @@ import {
   VENUE_SMART_ORDERS_BUNDLE,
   VENUE_SMART_POS_BUNDLE,
   VENUE_REPUTATION_BUNDLE,
+  VENUE_LIVE_DESK_SLICE,
   type NestedCatalogue,
   type Translator,
 } from '@duncit/i18n';
@@ -138,6 +139,8 @@ export const NATIVE_FALLBACK: NestedCatalogue = {
   ...VENUE_SMART_CAMERAS_BUNDLE,
   // venueReputation.*: Reviews & ratings, the same keys the Partners console and mWeb pages read.
   ...VENUE_REPUTATION_BUNDLE,
+  // venueSmartWebFloor.liveDesk.*: Live Desk, in the Partner console's own words.
+  ...VENUE_LIVE_DESK_SLICE,
   // venuePlans.*: what each venue plan is called and gives, as the web pages say it.
   ...VENUE_PLANS_BUNDLE,
   // venueFeedback.*: a guest's review landing, Duncit feedback form, Duncit

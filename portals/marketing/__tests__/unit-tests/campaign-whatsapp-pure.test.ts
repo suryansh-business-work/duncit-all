@@ -14,7 +14,7 @@ import { costTiles, UNFINISHED } from '../../src/pages/campaigns/whatsapp/overvi
 import { rateCopy, savedPrice, windowLabel, WINDOWS, withFee } from '../../src/pages/campaigns/whatsapp/rates/rates-copy';
 import { mayEditRates } from '../../src/pages/campaigns/whatsapp/rates/roles';
 import { RATE_NUMBERS } from '../../src/pages/campaigns/whatsapp/rates/whatsapp-rates-form';
-import { categoryLabel, dailyLimitLabel, pricePerMessage, qualityColor, qualityLabel, trackingLabel, unnamedText, variableLabel } from '../../src/pages/campaigns/whatsapp/whatsapp-copy';
+import { categoryLabel, dailyLimitLabel, failureLabel, pricePerMessage, qualityColor, qualityLabel, trackingLabel, unnamedText, variableLabel } from '../../src/pages/campaigns/whatsapp/whatsapp-copy';
 import { useCampaignNumbers, type CampaignNumbers } from '../../src/pages/campaigns/rates';
 import type { CampaignState } from '../../src/pages/campaigns/queries';
 import { makeAudienceCheck, makeCampaignLink, makeCampaignStats } from '../mocks';
@@ -391,6 +391,18 @@ describe('the rates', () => {
   });
 });
 
+describe('why messages failed', () => {
+  it('is said in plain words for each code with a known meaning, and in WhatsApp’s own for any other', () => {
+    const codes = ['130429', '130472', '131026', '131030', '131042', '131047', '131048', '131049', '131050', '132000', '132001', '132015', '132016'];
+    const labels = codes.map((code) => failureLabel(t, { code, reason: 'raw' }));
+    expect(new Set(labels).size).toBe(codes.length);
+    expect(labels.some((label) => label === 'raw' || label.includes('marketing.'))).toBe(false);
+    expect(failureLabel(t, { code: '131049', reason: 'raw' })).toContain('Wait at least a day');
+    expect(failureLabel(t, { code: '', reason: 'Not on WhatsApp' })).toBe('Not on WhatsApp');
+    expect(failureLabel(t, { code: '', reason: '' })).toBe('WhatsApp gave no reason');
+  });
+});
+
 describe('what a campaign has cost', () => {
   const tiles = (over: { state?: CampaignState; stats?: Parameters<typeof makeCampaignStats>[0]; whatsapp?: Parameters<typeof makeWhatsappContent>[0]; wallet?: ReturnType<typeof makeWallet> | null } = {}) =>
     costTiles({
@@ -405,7 +417,7 @@ describe('what a campaign has cost', () => {
 
   it('is its cost, its rate, and what a click and a conversion came to', () => {
     expect(tiles()).toEqual([
-      ['spent', '₹981.00', '900 messages sent, before tax'],
+      ['spent', '₹981.00', 'Estimate for 900 messages sent, before tax. AiSensy has not billed them yet.'],
       ['rate', '₹1.09', 'Marketing'],
       ['per-click', '₹10.90', 'Over the people who followed a link'],
       ['per-conversion', '₹109.00', 'Over bookings, payments and sign-ups'],
@@ -413,9 +425,20 @@ describe('what a campaign has cost', () => {
     ]);
   });
 
+  it('is what AiSensy billed once that is known, and what a delivered message came to', () => {
+    expect(tiles({ stats: { sent: 26, cost: 26.58 }, whatsapp: { billed_cost: 26.58, billed_messages: 20 } }).slice(0, 2)).toEqual([
+      ['spent', '₹26.58', 'Billed by AiSensy for 20 delivered messages'],
+      ['rate', '₹1.329', 'Marketing'],
+    ]);
+    expect(tiles({ whatsapp: { billed_cost: 0, billed_messages: 0 } }).slice(0, 2)).toEqual([
+      ['spent', '₹0.00', 'Billed by AiSensy for 0 delivered messages'],
+      ['rate', '—', 'Marketing'],
+    ]);
+  });
+
   it('says nothing it does not know', () => {
     expect(tiles({ stats: { sent: 1, clicked: 0, conversions: 2, cost: 0 }, whatsapp: { msg_rate: 0, template_category: '', wallet_before: null } })).toEqual([
-      ['spent', '₹0.00', '1 message sent, before tax'],
+      ['spent', '₹0.00', 'Estimate for 1 message sent, before tax. AiSensy has not billed it yet.'],
       ['rate', '—', 'Not known'],
       ['per-click', '—', 'Over the people who followed a link'],
       ['per-conversion', '—', 'Over bookings, payments and sign-ups'],

@@ -1,6 +1,6 @@
 import type { OrderRefundStatus, PodShopReturnStatus, ReturnPickupState } from '@duncit/gql-types';
 import type { StatusColorMap } from '@duncit/ui';
-import type { Translate } from '../brand-wizard/wizard-steps';
+import type { Translate } from '@duncit/forms/schemas';
 
 /** Chip colours for a return's status. */
 export const RETURN_STATUS_COLORS: StatusColorMap = {

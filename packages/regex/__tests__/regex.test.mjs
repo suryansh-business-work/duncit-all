@@ -28,6 +28,7 @@ import {
   OTP_6,
   PERSON_NAME,
   PAN,
+  ACCOUNT_HOLDER_NAME,
   isPan,
   AADHAAR,
   isAadhaar,
@@ -44,6 +45,7 @@ import {
   toDigits,
   UPI_ID,
   HTTPS_URL,
+  RICH_TEXT_LINK,
   YEAR_4,
   BRAND_UPI_ID,
   HSN_CODE,
@@ -294,6 +296,19 @@ describe('IFSC', () => {
   });
 });
 
+describe('ACCOUNT_HOLDER_NAME', () => {
+  it('takes one or more words of letters', () => {
+    expect(ACCOUNT_HOLDER_NAME.test('Asha')).toBe(true);
+    expect(ACCOUNT_HOLDER_NAME.test('Asha Devi Rao')).toBe(true);
+  });
+
+  it('refuses digits, dots, doubled or outer spaces and a blank', () => {
+    for (const name of ['Asha 2', 'A. Rao', 'Asha  Rao', ' Asha', 'Asha ', '']) {
+      expect(ACCOUNT_HOLDER_NAME.test(name)).toBe(false);
+    }
+  });
+});
+
 describe('UPI_ID', () => {
   it('accepts a normal VPA and one with dots, dashes and underscores', () => {
     expect(UPI_ID.test('john@okhdfcbank')).toBe(true);
@@ -336,6 +351,17 @@ describe('BRAND_UPI_ID', () => {
     expect(BRAND_UPI_ID.test('a@b@c')).toBe(false);
     expect(BRAND_UPI_ID.test('paws@ok.axis')).toBe(false);
   });
+});
+
+describe('RICH_TEXT_LINK', () => {
+  it.each(['https://duncit.com/a?b=1', 'http://x.in', 'HTTPS://X.in', 'mailto:a@b.co', 'tel:+911234'])(
+    'takes %s',
+    (link) => expect(RICH_TEXT_LINK.test(link)).toBe(true),
+  );
+  it.each(['duncit.com', 'https://', 'https:///x', 'mailto:', 'javascript:alert(1)', 'data:text/html,x', 'https://a b'])(
+    'refuses %s',
+    (link) => expect(RICH_TEXT_LINK.test(link)).toBe(false),
+  );
 });
 
 describe('HTTPS_URL', () => {

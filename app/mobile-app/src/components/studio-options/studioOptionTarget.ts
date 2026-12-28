@@ -1,7 +1,6 @@
 import type { ComponentProps } from 'react';
 import type { MaterialIcons } from '@expo/vector-icons';
-import { partnerPortalUrl } from '@duncit/onboarding';
-import type { StudioOptionIcon, StudioOptionItem } from '@duncit/utils';
+import type { StudioOptionIcon } from '@duncit/utils';
 
 import type { MenuStackRoute } from '@/navigation/types';
 
@@ -59,16 +58,4 @@ export const STUDIO_OPTION_ICON: Readonly<Record<StudioOptionIcon, IconName>> = 
  */
 export function studioRoute(route: string): MenuStackRoute {
   return route as MenuStackRoute;
-}
-
-export type StudioOptionTarget =
-  { kind: 'route'; route: MenuStackRoute } | { kind: 'portal'; url: string };
-
-/** Where an option goes in the app: its own screen, or — for an option the app
- * has no screen for (a brand's catalogue, say) — the Partner console. */
-export function studioOptionTarget(
-  item: Pick<StudioOptionItem, 'route' | 'portal'>,
-): StudioOptionTarget {
-  if (item.route) return { kind: 'route', route: studioRoute(item.route) };
-  return { kind: 'portal', url: partnerPortalUrl(item.portal) };
 }

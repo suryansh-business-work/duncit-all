@@ -1,8 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, screen, within } from '@testing-library/react';
-import { KITCHEN_BOARD_POLL_MS, VENUE_SMART_FLAGS, type VenueSmartFlagKey } from '@duncit/utils';
+import { KITCHEN_BOARD_POLL_MS, LIVE_DESK_REFRESH_MS, VENUE_SMART_FLAGS, type VenueSmartFlagKey } from '@duncit/utils';
 import { VenueSmartLiveDesk } from '../../src/live-desk';
-import { LIVE_DESK_REFRESH_MS } from '../../src/live-desk/useLiveDeskData';
 import { list, row } from '../cameras/camerasMount';
 import { appSettings, currency, footfall, NOW, sales } from '../insights/insightFixtures';
 import { LIVE, makeHost, mountFloor, q, sentAs, STAY_PENDING, VENUE, type SentOperation } from '../common/floor';

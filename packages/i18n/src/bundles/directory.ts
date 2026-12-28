@@ -321,8 +321,6 @@ export const DIRECTORY_BUNDLE: NestedCatalogue = {
       categoryLimitOne: 'A venue can have only 1 category.',
       categoryLimitMany: 'A venue can have at most {max} categories.',
       capacityDerivedHint: 'The sum of the spaces below.',
-      capacitySpacesHint:
-        'Name each bookable space and what it seats. The total capacity is their sum.',
 
       basics: 'The space',
       venueName: 'Venue name',
@@ -333,10 +331,6 @@ export const DIRECTORY_BUNDLE: NestedCatalogue = {
       description: 'Description',
       capacityItemsHint:
         'Name each bookable space and what it seats. The total capacity above should be their sum.',
-      spaceName: 'Space',
-      seats: 'Seats',
-      addSpace: 'Add a space',
-      removeSpace: 'Remove this space',
       // The Food Menu section is the shared food fields (@duncit/venue-food): their words are venueFoodOwner.menu.*.
       amenities: 'Amenities',
       facilities: 'Facilities',

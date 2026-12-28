@@ -7,8 +7,8 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
-export interface ChipOption {
-  value: string;
+export interface ChipOption<Value extends string = string> {
+  value: Value;
   label: string;
   /** Where the option is, shown after the label as "| (pin) place" — only clubs set it. */
   place?: string;
@@ -68,11 +68,11 @@ function ChipNote({
   );
 }
 
-interface Props {
+interface Props<Value extends string> {
   label: string;
-  options: ChipOption[];
+  options: ChipOption<Value>[];
   value: string;
-  onChange: (value: string) => void;
+  onChange: (value: Value) => void;
   error?: string;
   emptyHint?: string;
   /** Guidance shown under the label, before the choices — what this pick means,
@@ -84,7 +84,7 @@ interface Props {
 
 /** A labelled wrap of selectable chips — the screen's picker control for
  * clubs, venues, venue space, mode and pod type. */
-export function ChipSelectField({
+export function ChipSelectField<Value extends string = string>({
   label,
   options,
   value,
@@ -94,7 +94,7 @@ export function ChipSelectField({
   hint,
   required,
   testID,
-}: Readonly<Props>) {
+}: Readonly<Props<Value>>) {
   const { t } = useTranslation();
   const { muted, onPrimary } = useThemeColors();
   return (

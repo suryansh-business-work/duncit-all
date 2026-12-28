@@ -278,7 +278,6 @@ export const APP_OPERATIONS: ReadonlySet<string> = new Set([
   'MUTATION:sendVenuePosKot',
   'MUTATION:setAllMyMailPreferences',
   'MUTATION:setAllMyWhatsappPreferences',
-  'MUTATION:setBrandShippingMode',
   'MUTATION:setClubHostEngagement',
   'MUTATION:setContactPhoneNumber',
   'MUTATION:setDefaultMyBrandPickupLocation',

@@ -18,6 +18,15 @@ export interface WhatsappMedia {
   filename: string;
 }
 
+/** One reason messages were refused, and how many were. */
+export interface WhatsappCampaignFailure {
+  /** WhatsApp's own error code, when its meaning is known; empty otherwise. */
+  code: string;
+  /** In the words it was refused with. */
+  reason: string;
+  count: number;
+}
+
 export interface WhatsappCampaignContent {
   wa_campaign_name: string;
   template_name: string;
@@ -31,6 +40,12 @@ export interface WhatsappCampaignContent {
   msg_rate: number;
   /** What the wallet held when it started; null when it could not be read. */
   wallet_before: number | null;
+  /** What AiSensy billed for its delivered messages; null until it has said. */
+  billed_cost: number | null;
+  /** How many delivered messages that bill covers. */
+  billed_messages: number;
+  /** Why messages failed, the most common first. */
+  failures: WhatsappCampaignFailure[];
   repeat_every_days: number;
   series_id: string;
   ignore_quiet: boolean;
@@ -212,6 +227,13 @@ export const WHATSAPP_CAMPAIGN = gql`
         }
         msg_rate
         wallet_before
+        billed_cost
+        billed_messages
+        failures {
+          code
+          reason
+          count
+        }
         repeat_every_days
         series_id
         ignore_quiet

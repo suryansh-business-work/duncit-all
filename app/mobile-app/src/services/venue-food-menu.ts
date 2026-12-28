@@ -3,6 +3,7 @@ import {
   FOOD_MENU_CONFIG_QUERY,
   OWNER_FOOD_MENU_QUERY,
   UPDATE_VENUE_FOOD_MENU_MUTATION,
+  UPDATE_VENUE_FOOD_SETUP_MUTATION,
   type FoodMenuConfig,
   type FoodMenuSaveInput,
   type FoodMenuVenue,
@@ -19,6 +20,7 @@ import { graphqlRequest } from '@/services/graphql.client';
 const OWNER_FOOD_MENU = parse(OWNER_FOOD_MENU_QUERY);
 const FOOD_MENU_CONFIG = parse(FOOD_MENU_CONFIG_QUERY);
 const UPDATE_VENUE_FOOD_MENU = parse(UPDATE_VENUE_FOOD_MENU_MUTATION);
+const UPDATE_VENUE_FOOD_SETUP = parse(UPDATE_VENUE_FOOD_SETUP_MUTATION);
 
 const AUTH = { auth: true } as const;
 
@@ -51,4 +53,16 @@ export async function saveFoodMenu(
     { venue_id: string; input: FoodMenuSaveInput }
   >(UPDATE_VENUE_FOOD_MENU, { venue_id: venueId, input }, AUTH);
   return data.updateApprovedVenue;
+}
+
+/** The same save before approval, through `updateVenueSetup`, which takes any status. */
+export async function saveFoodSetup(
+  venueId: string,
+  input: FoodMenuSaveInput,
+): Promise<FoodMenuVenue> {
+  const data = await graphqlRequest<
+    { updateVenueSetup: FoodMenuVenue },
+    { venue_id: string; input: FoodMenuSaveInput }
+  >(UPDATE_VENUE_FOOD_SETUP, { venue_id: venueId, input }, AUTH);
+  return data.updateVenueSetup;
 }

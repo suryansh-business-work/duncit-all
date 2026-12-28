@@ -4,7 +4,7 @@ import type { MockedResponse } from '@apollo/client/testing';
 import { GraphQLError } from 'graphql';
 import { formatDay } from '@duncit/app-settings';
 import LeavesSection from './LeavesSection';
-import { UPDATE_VENUE_HOLIDAYS } from '../queries';
+import { UPDATE_VENUE_HOLIDAYS } from '@duncit/venue-registration';
 import { renderWithProviders } from '../../../__tests__/render';
 
 /**

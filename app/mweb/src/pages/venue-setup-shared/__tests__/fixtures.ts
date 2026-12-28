@@ -8,8 +8,6 @@ export const setupVenue = (over: Partial<SetupVenue> = {}): SetupVenue => ({
   __typename: 'Venue',
   id: VENUE_ID,
   status: 'PENDING',
-  venue_type: 'Cafe',
-  capacity_items: [{ __typename: 'VenueCapacityItem', label: 'Main hall', capacity: 40 }],
   amenities: ['Wi-Fi'],
   facilities: [],
   security: ['CCTV', 'Bouncer on duty'],
@@ -18,8 +16,6 @@ export const setupVenue = (over: Partial<SetupVenue> = {}): SetupVenue => ({
 
 export const setupConfig = (over: Partial<SetupConfig> = {}): SetupConfig => ({
   __typename: 'VenueRegistrationConfig',
-  venue_types: ['Cafe', 'Studio'],
-  capacity_item_limit: 3,
   amenities: ['Wi-Fi', 'Parking'],
   facilities: ['Projector', 'Stage'],
   security: ['CCTV'],

@@ -5,7 +5,7 @@ import { useTranslation } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 import { fireAndForget, type LevelFns } from '@duncit/logs';
 import type { UploadSurface } from '@duncit/media-picker';
-import { isFoodMenuEditable, parseApiError, type FoodMenuMode, type FoodMenuVenue } from '@duncit/utils';
+import { editableFoodPart, parseApiError, type FoodMenuMode, type FoodMenuVenue } from '@duncit/utils';
 import { ADMIN_FOOD_MENU, FOOD_MENU_CONFIG, OWNER_FOOD_MENU } from '../documents';
 import type { FoodAccountMode } from './fields/FoodOrderingFields';
 import { FoodMenuForm, type FoodFormPart } from './food-menu';
@@ -23,7 +23,7 @@ export interface VenueFoodMenuProps {
   uploadSurface?: UploadSurface;
   /** The mounting surface's logger; a failed retry is filed against it. */
   logger: LevelFns;
-  /** What to offer on a venue that is not approved yet — its menu lives in the venue form until then. */
+  /** What to offer where a venue not approved yet cannot be edited: the owner's way to Food Settings, or a console editor's to the venue. */
   notApprovedAction?: ReactNode;
   /**
    * Which half of the food block to draw: the dishes (Food Menu), the rest
@@ -40,7 +40,7 @@ export interface VenueFoodMenuProps {
  * A venue's food menu editor — the dishes, QR ordering with its discount and
  * GST, and the invoice GST number — as ONE MUI tool the Partners console, the
  * Venues console and mWeb all mount. It reads the venue and the menu's caps,
- * and saves through `updateApprovedVenue`.
+ * and saves through `updateApprovedVenue`, or `updateVenueSetup` before approval.
  */
 export default function VenueFoodMenu({
   venueId,
@@ -93,10 +93,11 @@ export default function VenueFoodMenu({
       </Alert>
     );
   }
-  if (!isFoodMenuEditable(venue)) {
+  const drawn = editableFoodPart(venue.status, part, mode);
+  if (!drawn) {
     return (
       <Alert severity="info" data-testid={`${idPrefix}-not-approved`} action={notApprovedAction}>
-        {t('venueFoodOwner.menu.notApproved')}
+        {t(mode === 'admin' ? 'venueFoodOwner.menu.notApproved' : 'venueFoodOwner.menu.notApprovedOwner')}
       </Alert>
     );
   }
@@ -121,7 +122,7 @@ export default function VenueFoodMenu({
           account={account}
           upload={{ venueId: venue.id, surface: uploadSurface }}
           idPrefix={idPrefix}
-          part={part}
+          part={drawn}
           onSaved={onSaved}
         />
       </CardContent>

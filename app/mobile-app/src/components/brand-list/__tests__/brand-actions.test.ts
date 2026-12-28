@@ -1,6 +1,5 @@
 import {
   brandActionItems,
-  brandPortalPath,
   connectedCount,
   pendingChange,
 } from '@/components/brand-list/brand-actions';
@@ -100,17 +99,6 @@ describe('brandActionItems', () => {
     expect(brandActionItems(brand(), request({ parent_id: 'p1' })).at(-1)).toMatchObject({
       disabled: true,
     });
-  });
-});
-
-describe('brandPortalPath', () => {
-  it('points at the Partner app page for each step the app hands over', () => {
-    expect(brandPortalPath({ id: 'b1' }, 'setup')).toBe('/ecomm-brand/b1/edit');
-    expect(brandPortalPath({ id: 'b1' }, 'integrations')).toBe(
-      '/ecomm-brand/b1/edit?step=integration',
-    );
-    expect(brandPortalPath({ id: 'b1' }, 'products')).toBe('/ecomm-brand/b1/products');
-    expect(brandPortalPath({ id: 'b1' }, 'settings')).toBe('/ecomm-brand/b1/settings');
   });
 });
 

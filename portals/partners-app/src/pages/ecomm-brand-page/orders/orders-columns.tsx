@@ -2,7 +2,7 @@ import type { DuncitColumn } from '@duncit/table';
 import { formatDate } from '@duncit/app-settings';
 import { StatusChip } from '@duncit/ui';
 import { ALL_FULFILMENT_STATUSES, fulfilmentLabel, statusLabel } from '@duncit/utils';
-import type { Translate } from '../brand-wizard/wizard-steps';
+import type { Translate } from '@duncit/forms/schemas';
 import {
   ORDER_STATUS_COLORS, REFUND_STATUS_COLORS, REFUND_STATUSES, orderItemsSummary, orderTotal, refundStatusLabel,
 } from './order-labels';

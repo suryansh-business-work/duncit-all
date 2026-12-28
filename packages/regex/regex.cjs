@@ -85,6 +85,9 @@ const UPI_ID = /^[A-Za-z0-9._-]{2,256}@[A-Za-z][A-Za-z0-9.-]{2,64}$/;
 const BANK_ACCOUNT_NUMBER = /^\d{6,18}$/;
 /** A secure absolute link — what a vendor API address must be (ShipRocket's sandbox URL). */
 const HTTPS_URL = /^https:\/\/\S+$/i;
+
+/** A link rich text may carry: a complete http, https, mailto or tel address. */
+const RICH_TEXT_LINK = /^(?:https?:\/\/|mailto:|tel:)[^\s/]\S*$/i;
 /** A four-digit calendar year, as a brand types the year it was established. */
 const YEAR_4 = /^\d{4}$/;
 /**
@@ -125,6 +128,8 @@ const verhoeffValid = (digits) => [...digits].reverse().reduce((c, d, i) => verh
 
 /** Indian PAN — 5 letters, 4 digits, 1 letter. See regex.mjs. */
 const PAN = /^[A-Z]{5}\d{4}[A-Z]$/;
+/** The name on a bank account. See regex.mjs. */
+const ACCOUNT_HOLDER_NAME = /^[A-Za-z]+(?: [A-Za-z]+)*$/;
 
 /** EPFO UAN — 12 digits. See regex.mjs. */
 const UAN = /^\d{12}$/;
@@ -312,11 +317,13 @@ module.exports = {
   UPI_ID,
   BANK_ACCOUNT_NUMBER,
   HTTPS_URL,
+  RICH_TEXT_LINK,
   YEAR_4,
   BRAND_UPI_ID,
   HSN_CODE,
   GSTIN,
   PAN,
+  ACCOUNT_HOLDER_NAME,
   AADHAAR,
   DRIVING_LICENCE,
   VOTER_ID,

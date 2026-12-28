@@ -212,7 +212,7 @@ export const foodMenuToValues = (venue: FoodMenuVenue): FoodMenuFormValues => ({
 export const canTakeFoodOrders = (menu: readonly Pick<FoodDishValues, 'is_available'>[], accountReady: boolean): boolean =>
   accountReady && menu.some((dish) => dish.is_available);
 
-/** Only an approved venue's menu is edited on its own; before that the venue form owns it. */
+/** Whether the food block is saved as an approved venue's (`updateApprovedVenue`) or as part of its setup (`updateVenueSetup`). */
 export const isFoodMenuEditable = (venue: Pick<FoodMenuVenue, 'status'>): boolean => venue.status === 'APPROVED';
 
 export interface VenueFoodInputOptions {
@@ -389,6 +389,15 @@ export const FOOD_MENU_CONFIG_QUERY = /* GraphQL */ `
 export const UPDATE_VENUE_FOOD_MENU_MUTATION = /* GraphQL */ `
   mutation UpdateVenueFoodMenu($venue_id: ID!, $input: UpdateApprovedVenueInput!) {
     updateApprovedVenue(venue_id: $venue_id, input: $input) {
+      ${FOOD_MENU_VENUE_FIELDS}
+    }
+  }
+`;
+
+/** The same save for a venue still on its way to approval — the owner's setup save, which takes any status. */
+export const UPDATE_VENUE_FOOD_SETUP_MUTATION = /* GraphQL */ `
+  mutation UpdateVenueFoodSetup($venue_id: ID!, $input: VenueSetupInput!) {
+    updateVenueSetup(venue_id: $venue_id, input: $input) {
       ${FOOD_MENU_VENUE_FIELDS}
     }
   }

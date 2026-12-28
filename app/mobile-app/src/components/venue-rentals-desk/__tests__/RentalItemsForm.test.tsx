@@ -1,6 +1,4 @@
-import { Linking } from 'react-native';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
-import { partnerPortalUrl } from '@duncit/onboarding';
 import type { RentalItemsConfig, RentalsVenue, VenueRentalItem } from '@duncit/utils';
 
 import { RentalItemsForm } from '@/components/venue-rentals-desk/RentalItemsForm';
@@ -8,6 +6,7 @@ import { renderWithProviders } from '@/utils/test-utils';
 
 // The photo picker/upload has its own spec; the stand-in "uploads" one more
 // photo when pressed, through the card's wiring.
+jest.mock('@/hooks/useUploadSettings', () => ({ useUploadSettings: () => null }));
 jest.mock('@/components/create-pod/MediaUploadField/MediaUploadField', () => {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { Text } = require('react-native');
@@ -108,24 +107,28 @@ describe('RentalItemsForm', () => {
     );
   });
 
-  it('reads the venue’s terms as plain text and sends the owner to the Partner console to edit them', () => {
-    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
-    renderForm();
-    expect(screen.getByText('Return items clean.')).toBeOnTheScreen();
-    expect(
-      screen.getByText('Your rental terms are written with formatting in the Partner console.'),
-    ).toBeOnTheScreen();
-
-    fireEvent.press(screen.getByTestId('rental-items-edit-terms'));
-    expect(open).toHaveBeenCalledWith(
-      partnerPortalUrl('/venues/rented-items?selectedtab_rentals=items'),
-    );
-    open.mockRestore();
+  it('edits the venue’s terms here and saves what was written', async () => {
+    const onSave = renderForm();
+    expect(screen.getByText('Your rental terms')).toBeOnTheScreen();
+    fireEvent(screen.getByTestId('rental-items-terms-page'), 'message', {
+      nativeEvent: {
+        data: JSON.stringify({ type: 'change', html: '<p>Bring it <b>dry</b>.</p>' }),
+      },
+    });
+    fireEvent.press(screen.getByTestId('rental-items-save'));
+    await waitFor(() => expect(onSave).toHaveBeenCalled());
+    expect(onSave.mock.calls[0][0].rental_terms_html).toBe('<p>Bring it <b>dry</b>.</p>');
   });
 
-  it('shows the hint alone when the venue wrote no terms, and the empty note with no items', () => {
-    renderForm(venue({ rental_terms_html: '', rental_items: [] }));
-    expect(screen.queryByText('Return items clean.')).toBeNull();
+  it('refuses terms over the limit', async () => {
+    const onSave = renderForm(venue({ rental_terms_html: 'x'.repeat(20001) }));
+    fireEvent.press(screen.getByTestId('rental-items-save'));
+    await waitFor(() => expect(screen.getByTestId('rental-items-terms-error')).toBeOnTheScreen());
+    expect(onSave).not.toHaveBeenCalled();
+  });
+
+  it('shows the empty note with no items', () => {
+    renderForm(venue({ rental_items: [] }));
     expect(screen.getByTestId('rental-items-empty')).toBeOnTheScreen();
   });
 

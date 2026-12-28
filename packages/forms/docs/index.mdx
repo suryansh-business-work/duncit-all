@@ -1915,3 +1915,26 @@ import { makeVenueTableSchema, venueTableFormDefaults } from '@duncit/forms/sche
 
 makeVenueTableSchema(t).safeParse({ ...venueTableFormDefaults(null), label: 'T1', seats: '4' }).success; // true
 ```
+
+### A venue's spaces and opening hours — `venue-spaces`, `venue-setup`
+
+"Your spaces" on every surface. The limits come from the server (`venueRegistrationConfig`):
+
+- `makeVenueSpaceSchema(t, limits, taken)` — what the space is for, a name no other space has
+  (`takenSpaceNames`), how many people as digits only, and the words for Other. A `TABLE` follows the floor
+  plan's own name and seat limits.
+- `venueSpacesOf(venue)` fills the form, `toVenueSpaceInput(space)` is what a save sends (the AI switch
+  only for a table), `withSpace` / `withoutSpace` change the list, `spaceSummary(t, space)` is its line.
+- `makeOpeningHoursSchema(t)`, `openingHoursValues`, `toOpeningHoursInput` and `openingHoursSummary` are the
+  Opening hours page.
+
+### A brand's setup, listings and ads — `brand-wizard-steps`, `product-listing-actions`, `ad-request`
+
+One copy for `@duncit/brand-studio` and the native apps:
+
+- `brandStepProblems` lists what each wizard step still lacks, `brandReviewSections` is the review step,
+  `makeBrandConsentSchema(t)` the signature.
+- `listingState(product)` (a switched-off listing is `PAUSED`), `listingActions(t, product, options)` the row
+  menu, `pickupUnusableReason` why a pickup address cannot be picked, `COMMISSION_RANGE` the allowed commission.
+- `makeAdRequestSchema(window, t)` and `toSubmitAdRequestInput` are the ad request; `@duncit/ad-request-form`
+  re-exports them for the web.

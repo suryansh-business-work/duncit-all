@@ -6,24 +6,19 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  CAPACITY_LABEL_MAX,
-  CAPACITY_MAX,
   NO_OWN_OPTION_CAP,
   addOwnEntry,
-  capacityTotal,
   makeOpeningHoursSchema,
   makeOwnEntrySchema,
-  makeVenueTypeCapacitySchema,
   matchesSearch,
+  openingHoursSummary,
   openingHoursValues,
   optionKey,
   ownEntriesOf,
   ownOptionLimitsOf,
   ownOptionListView,
   toOpeningHoursInput,
-  toVenueTypeCapacityInput,
   toggleOption,
-  venueTypeCapacityValues,
 } from '../src/schemas';
 
 const t = (key: string, options?: { vars?: Record<string, string | number> }) =>
@@ -148,68 +143,20 @@ describe('amenity helpers', () => {
   });
 });
 
-describe('venue type and capacity', () => {
-  const schema = makeVenueTypeCapacitySchema(t);
-  const valid = { venue_type: 'Cafe', capacity_items: [{ label: 'Rooftop', capacity: '40' }] };
+describe('the opening hours in one sentence', () => {
+  const words = (key: string, options?: { vars?: Record<string, string | number> }) => `${key} ${Object.values(options?.vars ?? {}).join('|')}`.trim();
+  const names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const say = (over: object) =>
+    openingHoursSummary(words, { open: '09:00', close: '22:00', weekly_off_days: [], ...over }, (time) => `at ${time}`, names);
 
-  it('reads a stored venue into the form, numbers as text', () => {
-    expect(venueTypeCapacityValues({ venue_type: 'Cafe', capacity_items: [{ label: 'Hall', capacity: 120 }] })).toEqual({
-      venue_type: 'Cafe',
-      capacity_items: [{ label: 'Hall', capacity: '120' }],
-    });
-    expect(venueTypeCapacityValues({})).toEqual({ venue_type: '', capacity_items: [] });
+  it('says every day, the closed days in week order, or closed all week', () => {
+    expect(say({})).toBe('partners.venueSetup.openEveryDay at 09:00|at 22:00');
+    expect(say({ weekly_off_days: [6, 1] })).toBe('partners.venueSetup.openExcept at 09:00|at 22:00|Monday, Saturday');
+    expect(say({ weekly_off_days: [0, 1, 2, 3, 4, 5, 6] })).toBe('partners.venueSetup.closedAllWeek');
   });
 
-  it('sends the type and the filled rows, trimmed and numeric', () => {
-    expect(
-      toVenueTypeCapacityInput({
-        venue_type: 'Cafe',
-        capacity_items: [
-          { label: ' Hall ', capacity: '120' },
-          { label: '', capacity: ' ' },
-          { label: 'Deck', capacity: 'x' },
-        ],
-      }),
-    ).toEqual({
-      venue_type: 'Cafe',
-      capacity_items: [
-        { label: 'Hall', capacity: 120 },
-        { label: 'Deck', capacity: 0 },
-      ],
-    });
-  });
-
-  it('totals the rows, a blank or bad number counting as nothing', () => {
-    expect(capacityTotal([{ label: 'a', capacity: '40' }, { label: 'b', capacity: '' }, { label: 'c', capacity: '12' }])).toBe(52);
-  });
-
-  it('accepts a type with one space', () => {
-    expect(schema.safeParse(valid).success).toBe(true);
-  });
-
-  it('needs a venue type and at least one space', () => {
-    expect(messages(schema.safeParse({ venue_type: ' ', capacity_items: [] }))).toEqual([
-      'partners.venueSetup.venueTypeRequired',
-      'partners.venueSetup.capacityRequired',
-    ]);
-  });
-
-  it('needs each label, within the server limit', () => {
-    const row = (label: string) => ({ ...valid, capacity_items: [{ label, capacity: '10' }] });
-    expect(messages(schema.safeParse(row('  ')))).toEqual(['partners.venueSetup.capacityLabelRequired']);
-    expect(messages(schema.safeParse(row('x'.repeat(CAPACITY_LABEL_MAX + 1))))).toEqual([
-      `partners.venueSetup.capacityLabelTooLong:{"max":${CAPACITY_LABEL_MAX}}`,
-    ]);
-  });
-
-  it('needs each capacity to be a whole number from 1 to the server maximum', () => {
-    const first = (capacity: string) =>
-      messages(schema.safeParse({ ...valid, capacity_items: [{ label: 'Hall', capacity }] }))[0];
-    expect(first('')).toBe('partners.venueSetup.capacityNumber');
-    expect(first('abc')).toBe('partners.venueSetup.capacityNumber');
-    expect(first('2.5')).toBe('partners.venueSetup.capacityWhole');
-    expect(first('0')).toBe('partners.venueSetup.capacityMin');
-    expect(first(String(CAPACITY_MAX + 1))).toBe('partners.venueSetup.capacityMax');
-    expect(first(String(CAPACITY_MAX))).toBeUndefined();
+  it('says nothing while the times cannot be saved', () => {
+    expect(say({ close: '' })).toBe('');
+    expect(say({ close: '08:00' })).toBe('');
   });
 });

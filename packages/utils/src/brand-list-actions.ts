@@ -1,16 +1,15 @@
 /**
  * The brand list in the apps — what mWeb and the native Studio both decide
- * when a partner picks a row's menu item: which Partner app page opens for the
- * parts the apps do not draw, which change waits for a yes, and what that
+ * when a partner picks a row's menu item: which page opens, which change waits for a yes, and what that
  * confirmation says. Labels are literal keys so the localization gate sees them.
  */
 
 type Translate = (key: string, options?: { vars?: Record<string, string | number> }) => string;
 
-/** The Partner app pages the apps open by their portal path. */
+/** A brand's own pages. mWeb and the native apps draw them at the Partner app's paths. */
 export type BrandPortalPage = 'setup' | 'integrations' | 'products' | 'settings';
 
-/** The setup wizard, the integrations step, a brand's products or its settings, by portal path. */
+/** The setup wizard, the integrations step, a brand's products or its settings. */
 export function brandPortalPath(brand: Readonly<{ id: string }>, page: BrandPortalPage): string {
   const base = `/ecomm-brand/${brand.id}`;
   if (page === 'setup') return `${base}/edit`;

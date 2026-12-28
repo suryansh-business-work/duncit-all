@@ -1,34 +1,13 @@
 import { Box } from '@mui/material';
 import { StatCard } from '@duncit/ui';
-import { formatCount, formatINR } from '@duncit/utils';
+import { brandAnalyticsTiles } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { BrandAnalytics } from './queries';
-
-interface Tile {
-  id: string;
-  label: string;
-  value: string;
-}
 
 /** The headline figures, zeros included — an empty window still reads as one. */
 export function KpiTiles({ analytics }: Readonly<{ analytics: BrandAnalytics }>) {
   const { t } = useTranslation();
-  const tiles: Tile[] = [
-    { id: 'orders', label: t('shell.brandConsole.kpiOrders'), value: formatCount(analytics.orders) },
-    { id: 'units', label: t('shell.brandConsole.kpiUnits'), value: formatCount(analytics.units_sold) },
-    { id: 'gross', label: t('shell.brandConsole.kpiGross'), value: formatINR(analytics.gross_revenue) },
-    { id: 'net', label: t('shell.brandConsole.kpiNet'), value: formatINR(analytics.net_earnings) },
-    { id: 'aov', label: t('shell.brandConsole.kpiAov'), value: formatINR(analytics.average_order_value) },
-    { id: 'views', label: t('shell.brandConsole.kpiViews'), value: formatCount(analytics.product_views) },
-    { id: 'clicks', label: t('shell.brandConsole.kpiClicks'), value: formatCount(analytics.product_clicks) },
-    {
-      id: 'live',
-      label: t('shell.brandConsole.kpiLive'),
-      value: t('shell.brandConsole.liveOf', {
-        vars: { live: formatCount(analytics.live_products), total: formatCount(analytics.total_products) },
-      }),
-    },
-  ];
+  const tiles = brandAnalyticsTiles(t, analytics);
   return (
     <Box
       component="ul"

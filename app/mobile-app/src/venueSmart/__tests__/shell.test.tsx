@@ -7,6 +7,8 @@ import { renderWithProviders } from '@/utils/test-utils';
 import { CamerasScreen } from '../cameras/CamerasScreen';
 import { DevicesScreen } from '../devices/DevicesScreen';
 import { InsightsScreen } from '../insights/InsightsScreen';
+import { LiveDeskScreen } from '../live-desk/LiveDeskScreen';
+import { LIVE_DESK_SCREENS } from '../live-desk/routes';
 import { PosSettingsScreen } from '../pos/PosSettingsScreen';
 import { ReputationScreen } from '../reputation/ReputationScreen';
 import {
@@ -80,6 +82,7 @@ const ENTRY_SCREENS: readonly [string, ComponentType, string, string][] = [
   ['Tables', VenueSmartFloorScreen, VENUE_SMART_FLAGS.TABLES, 'venue-smart-tables-screen'],
   ['Phones and tablets', DevicesScreen, VENUE_SMART_FLAGS.DEVICES, 'venue-smart-devices-screen'],
   ['Cameras', CamerasScreen, VENUE_SMART_FLAGS.PHONE_CAMERAS, 'venue-smart-cameras-screen'],
+  ['Live Desk', LiveDeskScreen, VENUE_SMART_FLAGS.TABLES, 'venue-smart-live-desk-screen'],
   ['Reports', InsightsScreen, VENUE_SMART_FLAGS.REPORTS, 'venue-smart-insights-screen'],
   [
     'Reviews & ratings',
@@ -171,6 +174,7 @@ it('registers the stack screens of every feature folder once, with no route name
     DEVICES_SCREENS,
     CAMERAS_SCREENS,
     INSIGHTS_SCREENS,
+    LIVE_DESK_SCREENS,
     REPUTATION_SCREENS,
     PLANS_SCREENS,
   ];
@@ -189,6 +193,7 @@ it('registers the stack screens of every feature folder once, with no route name
       'VenueSmartCameras',
       'VenueSmartDevices',
       'VenueSmartInsights',
+      'VenueSmartLiveDesk',
       'VenueSmartReputation',
       'VenueSmartPosSettings',
       'VenuePlans',
@@ -197,9 +202,8 @@ it('registers the stack screens of every feature folder once, with no route name
 });
 
 describe('Venue Smart paths', () => {
-  // Live Desk is console-only for now: the app opens it in the Partner app, so it has no screen here yet.
   const smart = STUDIO_OPTION_LIST.VENUE.filter(
-    (item) => (item.group === 'smart' && !item.consoleOnly) || item.key === 'plans',
+    (item) => item.group === 'smart' || item.key === 'plans',
   );
 
   it('opens every Studio option on the path the catalogue gives it, mWeb’s path', () => {

@@ -82,6 +82,14 @@ const NO_E2E_SURFACE = new Map([
     '@duncit/venue-smart',
     'library — the Venue Smart screens are rendered end-to-end by mWeb /venues/smart/* and the partners-app /venues/smart/* pages',
   ],
+  [
+    '@duncit/venue-registration',
+    'library — the venue form is rendered end-to-end by mWeb /register-venue/* and the partners-app /register-venue/* pages',
+  ],
+  [
+    '@duncit/brand-studio',
+    'library — the brand and product pages are rendered end-to-end by mWeb /ecomm-brand/* and the partners-app /ecomm-brand/* pages',
+  ],
   ['@duncit/i18n', 'string bundles; verified by scripts/verify-translation-keys.mjs'],
   [
     '@duncit/pod-change-requests',

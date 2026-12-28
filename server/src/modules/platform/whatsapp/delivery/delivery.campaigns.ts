@@ -1,6 +1,7 @@
 import { GraphQLError } from 'graphql';
 import { AISENSY_OUTCOMES, campaignOutcome, campaignUsage } from '@modules/platform/aisensy/aisensy.insights';
 import { inSequence } from '@utils/in-sequence';
+import { toTemplateCategory } from '@modules/crm/marketing/waPricing.model';
 import { catalogue, templatesNamed } from './delivery.catalogue';
 import { deliveryStats, statsWindow } from './delivery.stats';
 
@@ -47,7 +48,7 @@ export async function campaignAnalytics(name: string, from?: string | null, to?:
     outcomes.push({ outcome, count: contacts.length });
   });
   const [usage, ours] = await Promise.all([
-    campaignUsage(detail.id, window.from, window.to),
+    campaignUsage(detail.id, window.from, window.to, toTemplateCategory(detail.template_category) ?? ''),
     deliveryStats({
       from: window.from.toISOString(),
       to: window.to.toISOString(),
@@ -94,7 +95,7 @@ export const AISENSY_CAPABILITIES = [
   {
     operation: 'PER_MESSAGE_BILLING',
     supported: false,
-    reason: 'AiSensy bills by campaign and category per day, not per message; per-message cost is the rate at send time',
+    reason: 'AiSensy bills a campaign by country per day, not per message; a campaign message costs what its country was billed at, any other the rate at send time',
   },
   {
     operation: 'WEBHOOK_SIGNATURE',

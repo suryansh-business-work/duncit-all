@@ -18,6 +18,8 @@ export interface BlockedViolation {
 
 interface Props {
   violations: BlockedViolation[];
+  /** What was refused, in the caller's words; the pod's unless given. */
+  description?: string;
   onJump: (stepIndex: number) => void;
   onClose: () => void;
 }
@@ -28,7 +30,12 @@ interface Props {
  * On {@link DuncitDialog} because the preflight can flag many violations at
  * once: with no cap and no scroller, the Close button was pushed off the bottom
  * and the dialog could only be dismissed with the hardware back button. */
-export function ModerationBlockedDialog({ violations, onJump, onClose }: Readonly<Props>) {
+export function ModerationBlockedDialog({
+  violations,
+  description,
+  onJump,
+  onClose,
+}: Readonly<Props>) {
   const { primary } = useThemeColors();
   const { t } = useTranslation();
   const close = t('mweb.auth.close');
@@ -52,7 +59,7 @@ export function ModerationBlockedDialog({ violations, onJump, onClose }: Readonl
       testID="moderation-blocked-dialog"
       variant="center"
       title={t('mweb.createPod.moderationTitle')}
-      subtitle={t('mweb.createPod.moderationDescription')}
+      subtitle={description ?? t('mweb.createPod.moderationDescription')}
       closeLabel={close}
       showCloseButton={false}
       footer={footer}

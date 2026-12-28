@@ -12,7 +12,7 @@ const mount = (mocks: MockedResponse[], probe: (setup: LoadedSetup) => void = ()
       <VenueSetupBody venueId={VENUE_ID} testId="body">
         {(setup) => {
           probe(setup);
-          return <p data-testid="body-ready">{setup.venue.venue_type}</p>;
+          return <p data-testid="body-ready">{setup.venue.amenities.join()}</p>;
         }}
       </VenueSetupBody>
     </MockedProvider>,
@@ -28,8 +28,8 @@ describe('VenueSetupBody', () => {
   it('draws the card for the loaded venue and catalogue', async () => {
     let seen: LoadedSetup | undefined;
     mount([venueMock(), configMock()], (setup) => (seen = setup));
-    expect(await screen.findByTestId('body-ready')).toHaveTextContent('Cafe');
-    expect(seen?.config.venue_types).toEqual(['Cafe', 'Studio']);
+    expect(await screen.findByTestId('body-ready')).toHaveTextContent('Wi-Fi');
+    expect(seen?.config.amenities).toEqual(['Wi-Fi', 'Parking']);
   });
 
   it('says the server’s reason when the venue cannot be read, and reads again on Try again', async () => {
@@ -58,19 +58,19 @@ describe('VenueSetupBody', () => {
   it('saves only what the card sends, then reads the venue again', async () => {
     const sent: unknown[] = [];
     let seen: LoadedSetup | undefined;
-    mount([venueMock(), configMock(), saveMock(sent), venueMock(setupVenue({ venue_type: 'Studio' }))], (setup) => (seen = setup));
+    mount([venueMock(), configMock(), saveMock(sent), venueMock(setupVenue({ amenities: ['Parking'] }))], (setup) => (seen = setup));
     await screen.findByTestId('body-ready');
     await seen?.save({ amenities: ['Parking'] });
     expect(sent).toEqual([{ amenities: ['Parking'] }]);
-    await waitFor(() => expect(screen.getByTestId('body-ready')).toHaveTextContent('Studio'));
+    await waitFor(() => expect(screen.getByTestId('body-ready')).toHaveTextContent('Parking'));
   });
 
   it('logs a refused save and hands the refusal to the card', async () => {
     const warn = vi.spyOn(logs.mWeb, 'warn').mockImplementation(() => undefined);
     let seen: LoadedSetup | undefined;
-    mount([venueMock(), configMock(), saveMock([], 'Type is locked')], (setup) => (seen = setup));
+    mount([venueMock(), configMock(), saveMock([], 'Venue is under review')], (setup) => (seen = setup));
     await screen.findByTestId('body-ready');
-    await expect(seen?.save({ venue_type: 'Studio' })).rejects.toThrow('Type is locked');
+    await expect(seen?.save({ amenities: [] })).rejects.toThrow('Venue is under review');
     expect(warn).toHaveBeenCalledWith('venueSetup', 'save', expect.objectContaining({ venue_id: VENUE_ID }));
     warn.mockRestore();
   });

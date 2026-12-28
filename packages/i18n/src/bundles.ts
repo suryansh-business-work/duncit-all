@@ -332,11 +332,28 @@ export const SHELL_FOOD_TAX_SLICE: NestedCatalogue = {
 
 const shellBranch = (key: string) => catalogueBranch(catalogueBranch(SHELL_BUNDLE, 'shell'), key);
 const partnersBranch = (key: string) => catalogueBranch(catalogueBranch(PARTNERS_BUNDLE, 'partners'), key);
+/** A few keys of a branch, so a slice does not carry a whole page for two words. */
+const only = (branch: NestedCatalogue, ...keys: readonly string[]): NestedCatalogue =>
+  Object.fromEntries(Object.entries(branch).filter(([key]) => keys.includes(key)));
+
+/**
+ * "Your spaces" (`partners.venueSpaces`, `partners.venueSetup`): the shared spaces editor of
+ * @duncit/availability-calendar, which the Partner app, mWeb and the Venues console all draw.
+ */
+export const VENUE_SPACES_SLICE: NestedCatalogue = {
+  partners: { venueSpaces: partnersBranch('venueSpaces'), venueSetup: partnersBranch('venueSetup') },
+};
+
+/** Live Desk's words (`venueSmartWebFloor.liveDesk`) for the native apps, whose other Venue Smart screens carry their own bundles. */
+export const VENUE_LIVE_DESK_SLICE: NestedCatalogue = {
+  venueSmartWebFloor: { liveDesk: catalogueBranch(catalogueBranch(VENUE_SMART_WEB_FLOOR_BUNDLE, 'venueSmartWebFloor'), 'liveDesk') },
+};
 
 /**
  * The words of the Venue and Host Options pages the native app now draws
  * itself — Banner Kit and Banners (`shell.bannerKit`, `shell.podBanners`), the
- * venue setup pages (`partners.venueSetup`, `partners.registerVenuePage`), MCP and
+ * formatted-text editor (`shell.richText`), the
+ * venue setup pages (`partners.venueSetup`, `partners.venueSpaces`, `partners.registerVenuePage`), MCP and
  * Price Rules / the calendar's date switches (`venuePricing`) — the same keys
  * the Partner app renders, so the app reads its sentences offline too. Its
  * `shell` carries `foodTax` as well, so spreading it after
@@ -348,13 +365,21 @@ export const NATIVE_STUDIO_SETUP_SLICE: NestedCatalogue = {
     ...catalogueBranch(SHELL_FOOD_TAX_SLICE, 'shell'),
     bannerKit: shellBranch('bannerKit'),
     podBanners: shellBranch('podBanners'),
+    // The formatted-text editor (RichTextField), in the web editor's words.
+    richText: shellBranch('richText'),
     common: shellBranch('common'),
+    a11y: shellBranch('a11y'),
   },
   partners: {
+    a11y: partnersBranch('a11y'),
     venueSetup: partnersBranch('venueSetup'),
+    venueSpaces: partnersBranch('venueSpaces'),
     // MCP: connecting Claude or ChatGPT to the partner's studio.
     mcp: partnersBranch('mcp'),
+    // Registering and editing a venue (@duncit/venue-registration).
     registerVenuePage: partnersBranch('registerVenuePage'),
+    venueListingsPage: partnersBranch('venueListingsPage'),
+    page: partnersBranch('page'),
     common: partnersBranch('common'),
   },
 };
@@ -396,7 +421,14 @@ const brandStudioBranch = (key: string) => catalogueBranch(catalogueBranch(PARTN
  * fallback (it shares the `partners` and `shell` namespaces with other slices).
  */
 export const NATIVE_BRAND_STUDIO_SLICE: NestedCatalogue = {
+  // Running an ad for a product (@duncit/ad-request-form) and a listing's packed size.
+  ...AD_REQUEST_BUNDLE,
+  ...PACKAGING_BUNDLE,
   partners: {
+    // Three labels the listing editor borrows from other Partner pages.
+    becomeHostPage: only(partnersBranch('becomeHostPage'), 'upload'),
+    venueAvailabilityPage: only(partnersBranch('venueAvailabilityPage'), 'back', 'next'),
+    a11y: partnersBranch('a11y'),
     common: brandStudioBranch('common'),
     ecommBrandPage: brandStudioBranch('ecommBrandPage'),
     brandDetails: brandStudioBranch('brandDetails'),
@@ -408,10 +440,14 @@ export const NATIVE_BRAND_STUDIO_SLICE: NestedCatalogue = {
     returns: brandStudioBranch('returns'),
     orders: brandStudioBranch('orders'),
     warehouses: brandStudioBranch('warehouses'),
+    listProductsPage: brandStudioBranch('listProductsPage'),
+    productSettings: brandStudioBranch('productSettings'),
   },
   shell: {
     common: catalogueBranch(catalogueBranch(SHELL_BUNDLE, 'shell'), 'common'),
     brandConsole: catalogueBranch(catalogueBranch(SHELL_BUNDLE, 'shell'), 'brandConsole'),
+    nav: only(shellBranch('nav'), 'documents', 'orders', 'settings'),
+    a11y: only(shellBranch('a11y'), 'loading'),
   },
 };
 

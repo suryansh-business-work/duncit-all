@@ -4,6 +4,7 @@ import { VenueRentalsBody } from '@/components/venue-rentals-desk/VenueRentalsBo
 import { useVenueRentalBookings, useVenueRentalItems } from '@/hooks/useVenueRentalDesk';
 import { renderWithProviders } from '@/utils/test-utils';
 
+jest.mock('@/hooks/useUploadSettings', () => ({ useUploadSettings: () => null }));
 jest.mock('@/hooks/useVenueRentalDesk', () => ({
   useVenueRentalBookings: jest.fn(),
   useVenueRentalItems: jest.fn(),

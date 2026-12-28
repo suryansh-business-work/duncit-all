@@ -7,11 +7,6 @@ import VenueListPage from '..';
 import { MY_VENUES_SWITCHER } from '../../venue-manage-page/queries';
 import { SELECTED_VENUE_KEY } from '../../../hooks/useSelectedVenue';
 
-const openPartnerPortal = vi.fn();
-vi.mock('../../studio-options/openPartnerPortal', () => ({
-  openPartnerPortal: (path: string) => openPartnerPortal(path),
-}));
-
 const venues = [
   { __typename: 'Venue', id: 'v-turf', venue_name: 'Turf', city: 'Lucknow', status: 'APPROVED' },
   { __typename: 'Venue', id: 'v-draft', venue_name: '', city: null, status: 'DRAFT' },
@@ -59,12 +54,16 @@ describe('VenueListPage', () => {
     expect(screen.getByTestId('where')).toHaveTextContent('/venues/dashboard');
   });
 
-  it('adds and edits a venue through the registration wizard in the Partner app', async () => {
+  it('edits a venue on its registration page in the app', async () => {
     renderPage(listMock);
     fireEvent.click(await screen.findByTestId('venue-list-edit-v-turf'));
-    expect(openPartnerPortal).toHaveBeenCalledWith('/register-venue/v-turf');
-    fireEvent.click(screen.getByTestId('venue-list-add'));
-    expect(openPartnerPortal).toHaveBeenCalledWith('/register-venue/new');
+    expect(screen.getByTestId('where')).toHaveTextContent('/register-venue/v-turf');
+  });
+
+  it('adds a venue on the registration page in the app', async () => {
+    renderPage(listMock);
+    fireEvent.click(await screen.findByTestId('venue-list-add'));
+    expect(screen.getByTestId('where')).toHaveTextContent('/register-venue/new');
   });
 
   it('says so when there is no venue yet, and still offers Add', async () => {

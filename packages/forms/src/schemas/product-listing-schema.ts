@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { HSN_CODE } from '@duncit/regex';
 import { PACKAGE_TYPES, PACKAGING_LIMITS, type ParcelDims } from '@duncit/utils';
+import { COMMISSION_RANGE } from './product-listing';
 import type { Translate } from './translate';
 
 /**
@@ -78,7 +79,10 @@ export const productListingSchema = z.object({
     .array(variantSchema)
     .min(1, 'Add at least one variant')
     .refine(hasStock, { message: 'Total stock across variants must be at least 1' }),
-  commission_pct: z.number().min(5, 'Commission starts at 5%').max(50, 'Commission cannot exceed 50%'),
+  commission_pct: z
+    .number()
+    .min(COMMISSION_RANGE.min, `Commission starts at ${COMMISSION_RANGE.min}%`)
+    .max(COMMISSION_RANGE.max, `Commission cannot exceed ${COMMISSION_RANGE.max}%`),
   delivery_target: z.literal('SHIPROCKET'),
   pickup_location_id: z.string().min(1, 'Select a pickup address'),
   free_delivery_above: z.preprocess(

@@ -168,16 +168,16 @@ describe('Partners · Venue food menu (the run’s own venue)', () => {
     );
   });
 
-  it('VFM-04 a venue that is not approved is sent to the venue form’s Food section', () => {
+  it('VFM-04 a venue that is not approved is sent to Food Settings', () => {
     openMenu(draftOf(world).id);
     cy.byTestId('venue-picker').should('have.value', draftOf(world).id);
     cy.byTestId(`${PREFIX}-not-approved`).should(
       'contain.text',
-      'This venue is not approved yet. Until it is, its food menu is edited in the venue form with the rest of the application.',
+      'This venue is not approved yet. Until it is, set up its dishes in Food Settings.',
     );
     cy.byTestId(`${PREFIX}-form`).should('not.exist');
     cy.byTestId('venue-food-menu-open-form')
-      .should('have.text', 'Edit venue')
-      .and('have.attr', 'href', `/register-venue/${draftOf(world).id}?selectedtab=food`);
+      .should('have.text', 'Open Food Settings')
+      .and('have.attr', 'href', '/venues/food-settings');
   });
 });

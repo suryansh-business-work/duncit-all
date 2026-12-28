@@ -599,6 +599,15 @@ compares those two, so a second copy is the drift rule 40 exists to stop.
   <DashboardTiles client:load />
 </Preview>
 
+## `primaryHeroBackground` — the accent banner
+
+The gradient behind the white title of the brand, product, venue-registration and host pages. It paints
+`primary.dark`, which keeps white text at 4.5:1 in both modes; `primary.main` does not in dark mode.
+
+```tsx
+<Box sx={{ color: 'common.white', background: primaryHeroBackground }}>…</Box>
+```
+
 ## `mergeSx` — always merge, never overwrite
 
 Every component here takes an `sx` override and merges it through `mergeSx(defaults, override)`,

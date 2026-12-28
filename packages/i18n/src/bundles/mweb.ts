@@ -6014,8 +6014,10 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       // How a venue is set up — Partner console pages of their own.
       venueCalendar: 'Calendar',
       venueCalendarHint: 'Bookings, blocked dates and holidays by month',
-      typeCapacity: 'Type, Capacity & Hours',
-      typeCapacityHint: 'Your venue type, its spaces and when it opens and closes',
+      typeCapacity: 'Type & Capacity',
+      typeCapacityHint: 'What your venue is, and the tables, halls and areas in it',
+      openingHours: 'Opening hours',
+      openingHoursHint: 'When you open and close, and your weekly day off',
       amenities: 'Amenities & Security',
       amenitiesHint: 'Facilities, amenities and safety at your venue',
       leaves: 'Leaves & Holidays',
@@ -6118,7 +6120,6 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       // The Options page and the pages it opens.
       selectedVenue: 'Venue',
       selectVenueHint: 'Every venue option opens for this venue',
-      opensInPartnerApp: 'Opens in the Partner app',
       noVenuesYet: 'You have no venues yet.',
       addVenue: 'Add a venue',
       editVenue: 'Edit',
@@ -6202,7 +6203,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
     // BrandWarehouses): a brand's pickup addresses and their ShipRocket standing.
     brandWarehouses: {
       brand: 'Brand',
-      noBrands: 'You have no brands yet. Create one in the Partner app.',
+      noBrands: 'You have no brands yet. Add one from Your Brands.',
       empty: 'This brand has no pickup addresses yet.',
       loadFailed: 'Could not load the pickup addresses. Try again.',
       retry: 'Try again',
@@ -6221,8 +6222,8 @@ export const MWEB_BUNDLE: NestedCatalogue = {
         other: '{count} pickup addresses taken in from your ShipRocket account.',
       },
       syncFailed: 'ShipRocket could not be read: {error}',
-      manage: 'Add / edit in Partner app',
-      manageHint: 'Pickup addresses are added and edited in the Partner app.',
+      manage: 'Add or edit addresses',
+      manageHint: 'Add, edit or remove pickup addresses in the brand settings.',
     },
     // The partner studio menu (@duncit/utils studio-nav): the same groups the
     // Partner console's studios use. mWeb and native render these keys.

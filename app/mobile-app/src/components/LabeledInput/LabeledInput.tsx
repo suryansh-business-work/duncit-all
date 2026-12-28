@@ -12,6 +12,8 @@ export interface LabeledInputProps extends PassthroughProps {
   label: string;
   value: string;
   onChangeText: (text: string) => void;
+  /** Enter was pressed on the keyboard. */
+  onSubmitEditing?: () => void;
   /** Muted helper under the box when there is no error. */
   hint?: string;
   error?: string;

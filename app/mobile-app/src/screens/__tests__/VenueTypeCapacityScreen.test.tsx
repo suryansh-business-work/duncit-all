@@ -1,7 +1,12 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import {
+  act,
+  fireEvent,
+  screen,
+  waitFor,
+  waitForElementToBeRemoved,
+} from '@testing-library/react-native';
 
 import { VenueStatus } from '@/generated/graphql/graphql';
-import { UpdateVenueSettingsDocument } from '@/graphql/venue-availability';
 import {
   UpdateVenueSetupDocument,
   VenueSetupConfigDocument,
@@ -20,16 +25,24 @@ jest.mock('@/components/AppHeader', () => {
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({ canGoBack: () => true, goBack: jest.fn() }),
 }));
-// The hour-chip sheet has its own suite; here a time is typed straight in.
-jest.mock('@/components/venue-availability/TimePickerField', () => {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const { TextInput } = require('react-native');
-  return {
-    TimePickerField: (props: { testID: string; value: string; onChange: (v: string) => void }) => (
-      <TextInput testID={props.testID} value={props.value} onChangeText={props.onChange} />
-    ),
-  };
-});
+// The library, the crop sheet and the upload have their own suites.
+const mockPick = jest.fn().mockResolvedValue(undefined);
+let mockUploaded: (url: string) => void;
+let mockFolder = '';
+jest.mock('@/hooks/useMediaUpload', () => ({
+  useMediaUpload: (folder: string, onUploaded: (url: string) => void) => {
+    mockFolder = folder;
+    mockUploaded = onUploaded;
+    return {
+      uploading: false,
+      pending: null,
+      pick: mockPick,
+      confirm: jest.fn(),
+      cancel: jest.fn(),
+    };
+  },
+}));
+jest.mock('@/hooks/useUploadSettings', () => ({ useUploadSettings: () => null }));
 jest.mock('@/services/graphql.client', () => ({ graphqlRequest: jest.fn() }));
 jest.mock('@/hooks/useVenuesWithSettings', () => ({ useVenuesWithSettings: jest.fn() }));
 const mockRequest = graphqlRequest as jest.Mock;
@@ -54,11 +67,30 @@ const frame = (over: Record<string, unknown> = {}) => ({
   ...over,
 });
 
-let setupVenue = {
+const HALL = {
+  label: 'Hall',
+  capacity: 40,
+  kind: 'HALL',
+  kind_other: '',
+  photo_url: '',
+  ai_enabled: false,
+  table_id: null,
+};
+const TABLE = {
+  ...HALL,
+  label: 'Table number 5',
+  capacity: 4,
+  kind: 'TABLE',
+  ai_enabled: true,
+  table_id: 't5',
+  photo_url: 'https://cdn/t5.jpg',
+};
+
+let setupVenue: Record<string, unknown> = {
   id: 'v1',
   status: VenueStatus.Submitted,
   venue_type: 'Cafe',
-  capacity_items: [{ label: 'Hall', capacity: 40 }],
+  capacity_items: [HALL],
   amenities: [],
   facilities: [],
   security: [],
@@ -66,6 +98,12 @@ let setupVenue = {
 const config = {
   venue_types: ['Cafe', 'Rooftop'],
   capacity_item_limit: 2,
+  space_kinds: ['TABLE', 'HALL', 'OTHER'],
+  space_kind_other_max_length: 40,
+  space_label_max_length: 60,
+  space_capacity_max: 5000,
+  table_label_max_length: 20,
+  table_seats_max: 50,
   amenities: [],
   facilities: [],
   security: [],
@@ -83,13 +121,12 @@ beforeEach(() => {
     ...setupVenue,
     status: VenueStatus.Submitted,
     venue_type: 'Cafe',
-    capacity_items: [{ label: 'Hall', capacity: 40 }],
+    capacity_items: [HALL],
   };
   handlers = new Map<unknown, Handler>([
     [VenueSetupDocument, () => ({ myVenue: setupVenue })],
     [VenueSetupConfigDocument, () => ({ venueRegistrationConfig: config })],
     [UpdateVenueSetupDocument, () => ({ updateVenueSetup: { id: 'v1' } })],
-    [UpdateVenueSettingsDocument, () => ({ updateVenueSettings: { id: 'v1' } })],
   ]);
   mockRequest.mockImplementation(async (document: unknown, variables: Record<string, unknown>) =>
     handlers.get(document)?.(variables),
@@ -102,97 +139,39 @@ const mount = async () => {
   await screen.findByTestId('venue-type-capacity');
 };
 
-describe('VenueTypeCapacityScreen — type & capacity', () => {
-  it('shows the venue type, its spaces and their total for the picked venue', async () => {
+const saved = () => calls(UpdateVenueSetupDocument).map(([, variables]) => variables);
+const pickKind = (kind: string) => {
+  fireEvent.press(screen.getByTestId('space-kind-trigger'));
+  fireEvent.press(screen.getByTestId(`space-kind-${kind}`));
+};
+
+describe('VenueTypeCapacityScreen — the venue type', () => {
+  it('saves only the type, then re-reads the venue', async () => {
     await mount();
     expect(screen.getByTestId('venue-type-capacity-screen-title')).toHaveTextContent(
-      'Type, Capacity & Hours',
+      'Type & Capacity',
     );
     expect(screen.getByTestId('venue-type-Cafe').props['aria-checked']).toBe(true);
-    expect(screen.getByTestId('field-capacity_items.0.label').props.value).toBe('Hall');
-    expect(screen.getByTestId('capacity-total')).toHaveTextContent('Total: 40');
-    expect(screen.queryByTestId('venue-type-capacity-locked')).toBeNull();
-    expect(calls(VenueSetupDocument)[0][1]).toEqual({ venue_id: 'v1' });
-  });
-
-  it('keeps Save off until something changes', async () => {
-    await mount();
-    expect(screen.getByTestId('venue-type-capacity-save')).toBeDisabled();
-  });
-
-  it('saves only the type and the spaces, then re-reads the venue', async () => {
-    await mount();
+    expect(screen.getByTestId('venue-type-save')).toBeDisabled();
     fireEvent.press(screen.getByTestId('venue-type-Rooftop'));
-    fireEvent.press(screen.getByTestId('capacity-add'));
-    fireEvent.changeText(screen.getByTestId('field-capacity_items.1.label'), ' Deck ');
-    fireEvent.changeText(screen.getByTestId('field-capacity_items.1.capacity'), '25');
-    expect(screen.getByTestId('capacity-total')).toHaveTextContent('Total: 65');
-    expect(screen.getByTestId('capacity-limit')).toHaveTextContent(
-      'At most 2 capacity entries are allowed.',
-    );
-    expect(screen.getByTestId('capacity-add')).toBeDisabled();
-    fireEvent.press(screen.getByTestId('venue-type-capacity-save'));
-    await waitFor(() => expect(screen.getByTestId('venue-type-capacity-saved')).toBeOnTheScreen());
-    expect(calls(UpdateVenueSetupDocument)).toEqual([
-      [
-        UpdateVenueSetupDocument,
-        {
-          venue_id: 'v1',
-          input: {
-            venue_type: 'Rooftop',
-            capacity_items: [
-              { label: 'Hall', capacity: 40 },
-              { label: 'Deck', capacity: 25 },
-            ],
-          },
-        },
-        { auth: true },
-      ],
-    ]);
+    fireEvent.press(screen.getByTestId('venue-type-save'));
+    await waitFor(() => expect(screen.getByTestId('venue-type-saved')).toBeOnTheScreen());
+    expect(saved()).toEqual([{ venue_id: 'v1', input: { venue_type: 'Rooftop' } }]);
     expect(calls(VenueSetupDocument)).toHaveLength(2);
-    expect(screen.getByTestId('venue-type-capacity-save')).toBeDisabled();
+    expect(screen.getByTestId('venue-type-save')).toBeDisabled();
   });
 
-  it('refuses a row without a label or a whole capacity, and sends nothing', async () => {
-    await mount();
-    fireEvent.changeText(screen.getByTestId('field-capacity_items.0.label'), '  ');
-    fireEvent.changeText(screen.getByTestId('field-capacity_items.0.capacity'), '2.5');
-    fireEvent.press(screen.getByTestId('venue-type-capacity-save'));
-    expect(
-      await screen.findByText('Give this capacity a label (e.g. Banquet hall)'),
-    ).toBeOnTheScreen();
-    expect(screen.getByText('Capacity must be a whole number')).toBeOnTheScreen();
-    expect(calls(UpdateVenueSetupDocument)).toEqual([]);
-  });
-
-  it('needs a venue type and at least one space', async () => {
-    setupVenue = {
-      ...setupVenue,
-      venue_type: '',
-      capacity_items: [{ label: 'Hall', capacity: 40 }],
-    };
-    await mount();
-    fireEvent.press(screen.getByTestId('capacity-item-0-remove'));
-    expect(screen.queryByTestId('capacity-total')).toBeNull();
-    fireEvent.press(screen.getByTestId('venue-type-capacity-save'));
-    expect(await screen.findByTestId('venue-type-error')).toHaveTextContent('Select a venue type');
-    expect(screen.getByTestId('capacity-list-error')).toHaveTextContent(
-      'Add at least one capacity entry for your venue',
-    );
-    expect(calls(UpdateVenueSetupDocument)).toEqual([]);
-  });
-
-  it('says why the server refused a save', async () => {
+  it('says why the server refused a type', async () => {
     handlers.set(UpdateVenueSetupDocument, () => {
       throw new Error('Pick one of the listed venue types');
     });
     await mount();
     fireEvent.press(screen.getByTestId('venue-type-Rooftop'));
-    fireEvent.press(screen.getByTestId('venue-type-capacity-save'));
-    expect(await screen.findByTestId('venue-type-capacity-error')).toHaveTextContent(
+    fireEvent.press(screen.getByTestId('venue-type-save'));
+    expect(await screen.findByTestId('venue-type-error')).toHaveTextContent(
       'Pick one of the listed venue types',
     );
-    expect(screen.queryByTestId('venue-type-capacity-saved')).toBeNull();
+    expect(screen.queryByTestId('venue-type-saved')).toBeNull();
   });
 
   it('fixes an approved venue’s type and says so, leaving its spaces editable', async () => {
@@ -201,20 +180,168 @@ describe('VenueTypeCapacityScreen — type & capacity', () => {
     expect(screen.getByTestId('venue-type-capacity-locked')).toBeOnTheScreen();
     expect(screen.getByTestId('venue-type-locked')).toHaveTextContent('Cafe');
     expect(screen.queryByTestId('venue-type-Rooftop')).toBeNull();
-    expect(screen.getByText('Locked after approval')).toBeOnTheScreen();
-    expect(screen.getByTestId('field-capacity_items.0.capacity')).toBeOnTheScreen();
+    expect(screen.queryByTestId('venue-type-save')).toBeNull();
+    expect(screen.getByTestId('space-0-edit')).toBeEnabled();
   });
 
   it('lets a venue approved without a type pick one', async () => {
-    setupVenue = { ...setupVenue, status: VenueStatus.Approved, venue_type: '' };
+    setupVenue = { ...setupVenue, status: VenueStatus.Approved, venue_type: null };
     await mount();
     expect(screen.queryByTestId('venue-type-capacity-locked')).toBeNull();
     fireEvent.press(screen.getByTestId('venue-type-Rooftop'));
-    fireEvent.press(screen.getByTestId('venue-type-capacity-save'));
-    await waitFor(() => expect(calls(UpdateVenueSetupDocument)).toHaveLength(1));
-    expect(calls(UpdateVenueSetupDocument)[0][1]).toMatchObject({
-      input: { venue_type: 'Rooftop' },
+    fireEvent.press(screen.getByTestId('venue-type-save'));
+    await waitFor(() => expect(saved()).toHaveLength(1));
+  });
+});
+
+describe('VenueTypeCapacityScreen — your spaces', () => {
+  it('lists each space with what it is, and offers the AI switch on a table only', async () => {
+    setupVenue = { ...setupVenue, capacity_items: [HALL, TABLE] };
+    await mount();
+    expect(screen.getByTestId('space-0')).toHaveTextContent(/Hall.*Hall · 40 people/);
+    expect(screen.getByTestId('space-1')).toHaveTextContent(/Table number 5.*Table · 4 people/);
+    expect(screen.getByTestId('venue-spaces-total')).toHaveTextContent('44 people in all');
+    expect(screen.queryByTestId('space-0-ai')).toBeNull();
+    expect(screen.getByTestId('space-1-ai-switch').props.value).toBe(true);
+    expect(screen.getByLabelText('AI table status for Table number 5')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Photo of Table number 5')).toBeOnTheScreen();
+    expect(screen.getByTestId('space-add')).toBeDisabled();
+    expect(screen.getByTestId('venue-spaces-limit')).toHaveTextContent(
+      'You can add up to 2 spaces.',
+    );
+  });
+
+  it('asks what an older space is for, and never offers to remove the only one', async () => {
+    setupVenue = { ...setupVenue, capacity_items: [{ ...HALL, kind: null }] };
+    await mount();
+    expect(screen.getByTestId('space-0-kind-missing')).toBeOnTheScreen();
+    expect(screen.queryByTestId('space-0-remove')).toBeNull();
+  });
+
+  it('says so when there are no spaces yet', async () => {
+    setupVenue = { ...setupVenue, capacity_items: [] };
+    await mount();
+    expect(screen.getByTestId('venue-spaces-empty')).toBeOnTheScreen();
+    expect(screen.queryByTestId('venue-spaces-total')).toBeNull();
+  });
+
+  it('turns a table’s AI off there and then, sending only the spaces', async () => {
+    const bare = { ...TABLE, photo_url: '' };
+    setupVenue = { ...setupVenue, capacity_items: [HALL, bare] };
+    await mount();
+    expect(screen.queryByTestId('space-photo')).toBeNull();
+    fireEvent(screen.getByTestId('space-1-ai-switch'), 'valueChange', false);
+    await waitFor(() => expect(saved()).toHaveLength(1));
+    expect(saved()[0]).toEqual({
+      venue_id: 'v1',
+      input: { capacity_items: [HALL, { ...bare, ai_enabled: false }] },
     });
+  });
+
+  it('says why a switch was refused', async () => {
+    setupVenue = { ...setupVenue, capacity_items: [TABLE] };
+    handlers.set(UpdateVenueSetupDocument, () => {
+      throw new Error('Try later');
+    });
+    await mount();
+    fireEvent(screen.getByTestId('space-0-ai-switch'), 'valueChange', false);
+    expect(await screen.findByTestId('venue-spaces-error')).toHaveTextContent('Try later');
+  });
+
+  it('adds a table: the AI switch shows the moment Table is picked, and people take numbers only', async () => {
+    await mount();
+    fireEvent.press(screen.getByTestId('space-add'));
+    expect(screen.queryByTestId('space-ai')).toBeNull();
+    pickKind('TABLE');
+    expect(screen.queryByTestId('space-kind-options')).toBeNull();
+    expect(screen.getByTestId('space-ai-enabled-switch').props.value).toBe(true);
+    fireEvent(screen.getByTestId('space-ai-enabled-switch'), 'valueChange', false);
+    fireEvent.changeText(screen.getByTestId('field-label'), ' Table number 5 ');
+    fireEvent.changeText(screen.getByTestId('field-capacity'), '4 people');
+    expect(screen.getByTestId('field-capacity').props.value).toBe('4');
+    fireEvent.press(screen.getByTestId('space-save'));
+    await waitForElementToBeRemoved(() => screen.queryByTestId('space-sheet'));
+    expect(saved()[0].input).toEqual({
+      capacity_items: [HALL, { ...TABLE, ai_enabled: false, table_id: null, photo_url: '' }],
+    });
+  });
+
+  it('asks what Other is, and offers it no AI', async () => {
+    await mount();
+    fireEvent.press(screen.getByTestId('space-add'));
+    pickKind('OTHER');
+    expect(screen.queryByTestId('space-ai')).toBeNull();
+    fireEvent.changeText(screen.getByTestId('field-label'), 'Deck');
+    fireEvent.changeText(screen.getByTestId('field-capacity'), '9');
+    fireEvent.press(screen.getByTestId('space-save'));
+    expect(await screen.findByText('Say what this space is')).toBeOnTheScreen();
+    expect(saved()).toEqual([]);
+    fireEvent.changeText(screen.getByTestId('field-kind_other'), 'Pool side');
+    fireEvent.press(screen.getByTestId('space-save'));
+    await waitFor(() => expect(saved()).toHaveLength(1));
+    expect(saved()[0].input.capacity_items[1]).toMatchObject({
+      kind: 'OTHER',
+      kind_other: 'Pool side',
+      label: 'Deck',
+    });
+  });
+
+  it('refuses an empty form and a name already used, and sends nothing', async () => {
+    await mount();
+    fireEvent.press(screen.getByTestId('space-add'));
+    fireEvent.press(screen.getByTestId('space-save'));
+    expect(await screen.findByTestId('space-kind-error')).toHaveTextContent(
+      'Choose what this capacity is for',
+    );
+    expect(screen.getByText('Enter how many people it holds')).toBeOnTheScreen();
+    fireEvent.changeText(screen.getByTestId('field-label'), 'hall');
+    expect(await screen.findByText('Another space already has this name')).toBeOnTheScreen();
+    expect(saved()).toEqual([]);
+    fireEvent.press(screen.getByTestId('space-cancel'));
+    expect(screen.queryByTestId('space-sheet')).toBeNull();
+  });
+
+  it('keeps the sheet open with the server’s reason, and forgets it on the next open', async () => {
+    handlers.set(UpdateVenueSetupDocument, () => {
+      throw new Error('A table named Hall exists');
+    });
+    await mount();
+    fireEvent.press(screen.getByTestId('space-0-edit'));
+    fireEvent.changeText(screen.getByTestId('field-capacity'), '50');
+    fireEvent.press(screen.getByTestId('space-save'));
+    expect(await screen.findByTestId('space-error')).toHaveTextContent('A table named Hall exists');
+    expect(saved()[0].input.capacity_items[0].capacity).toBe(50);
+    fireEvent.press(screen.getByTestId('space-cancel'));
+    fireEvent.press(screen.getByTestId('space-0-edit'));
+    expect(screen.queryByTestId('space-error')).toBeNull();
+  });
+
+  it('puts a photo from the phone on a space, or takes it off', async () => {
+    setupVenue = { ...setupVenue, capacity_items: [TABLE] };
+    await mount();
+    fireEvent.press(screen.getByTestId('space-0-edit'));
+    fireEvent.press(screen.getByTestId('space-photo-remove'));
+    expect(screen.queryByTestId('space-photo-remove')).toBeNull();
+    fireEvent.press(screen.getByTestId('space-photo-pick'));
+    expect(mockPick).toHaveBeenCalledWith(1, ['images']);
+    act(() => mockUploaded('https://cdn/new.jpg'));
+    fireEvent.press(screen.getByTestId('space-save'));
+    await waitFor(() => expect(saved()).toHaveLength(1));
+    expect(saved()[0].input.capacity_items[0].photo_url).toBe('https://cdn/new.jpg');
+    expect(mockFolder).toBe('/venues/spaces');
+  });
+
+  it('removes a space only after the owner confirms', async () => {
+    setupVenue = { ...setupVenue, capacity_items: [HALL, TABLE] };
+    await mount();
+    fireEvent.press(screen.getByTestId('space-1-remove'));
+    expect(screen.getByText('Remove Table number 5?')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('space-remove-cancel'));
+    expect(saved()).toEqual([]);
+    fireEvent.press(screen.getByTestId('space-1-remove'));
+    fireEvent.press(screen.getByTestId('space-remove-confirm-btn'));
+    await waitForElementToBeRemoved(() => screen.queryByTestId('space-remove-confirm'));
+    expect(saved()).toEqual([{ venue_id: 'v1', input: { capacity_items: [HALL] } }]);
   });
 });
 
@@ -255,58 +382,5 @@ describe('VenueTypeCapacityScreen — loading and failures', () => {
     renderWithProviders(<VenueTypeCapacityScreen />);
     expect(screen.getByTestId('venue-type-capacity-screen-empty')).toBeOnTheScreen();
     expect(mockRequest).not.toHaveBeenCalled();
-  });
-});
-
-describe('VenueTypeCapacityScreen — opening hours', () => {
-  it('shows the stored window and off days, and saves them through the venue settings', async () => {
-    await mount();
-    expect(screen.getByTestId('opening-hours-open').props.value).toBe('10:00');
-    expect(screen.getByTestId('opening-hours-off-1').props['aria-checked']).toBe(true);
-    fireEvent.changeText(screen.getByTestId('opening-hours-close'), '23:30');
-    fireEvent.press(screen.getByTestId('opening-hours-off-1'));
-    fireEvent.press(screen.getByTestId('opening-hours-off-6'));
-    fireEvent.press(screen.getByTestId('opening-hours-off-0'));
-    fireEvent.press(screen.getByTestId('opening-hours-save'));
-    await waitFor(() => expect(screen.getByTestId('opening-hours-saved')).toBeOnTheScreen());
-    expect(calls(UpdateVenueSettingsDocument)).toEqual([
-      [
-        UpdateVenueSettingsDocument,
-        {
-          venue_doc_id: 'v1',
-          input: { operating_hours: { open: '10:00', close: '23:30' }, weekly_off_days: [0, 6] },
-        },
-        { auth: true },
-      ],
-    ]);
-    expect(refetchVenues).toHaveBeenCalledTimes(1);
-  });
-
-  it('refuses a closing time before the opening time, and a missing time', async () => {
-    await mount();
-    fireEvent.changeText(screen.getByTestId('opening-hours-close'), '09:00');
-    fireEvent.changeText(screen.getByTestId('opening-hours-open'), '');
-    fireEvent.press(screen.getByTestId('opening-hours-save'));
-    expect(await screen.findByTestId('opening-hours-open-error')).toHaveTextContent('Pick a time');
-    expect(calls(UpdateVenueSettingsDocument)).toEqual([]);
-    fireEvent.changeText(screen.getByTestId('opening-hours-open'), '10:00');
-    fireEvent.press(screen.getByTestId('opening-hours-save'));
-    expect(await screen.findByTestId('opening-hours-close-error')).toHaveTextContent(
-      'Closing time must be after opening time',
-    );
-    expect(calls(UpdateVenueSettingsDocument)).toEqual([]);
-  });
-
-  it('says why the hours were refused and re-reads nothing', async () => {
-    handlers.set(UpdateVenueSettingsDocument, () => {
-      throw new Error('');
-    });
-    await mount();
-    fireEvent.press(screen.getByTestId('opening-hours-off-3'));
-    fireEvent.press(screen.getByTestId('opening-hours-save'));
-    expect(await screen.findByTestId('opening-hours-error')).toHaveTextContent(
-      'Could not save. Try again.',
-    );
-    expect(refetchVenues).not.toHaveBeenCalled();
   });
 });

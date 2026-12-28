@@ -6,6 +6,7 @@
  * semantic names each app draws with its own glyphs, and each destination is
  * given in every shape it has.
  */
+import { LIVE_DESK_FLAGS } from './venue-live-desk';
 import { VENUE_SMART_FLAGS } from './venue-smart-flags';
 import type { PartnerStudioMode, StudioGroupKey, StudioOptionItem } from './studio-options.types';
 
@@ -45,6 +46,8 @@ export const STUDIO_OPTION_LIST: Readonly<Record<PartnerStudioMode, readonly Stu
     option({ key: 'plans', label: 'venuePlans', hint: 'venuePlansHint', copy: 'venuePlans', icon: 'earnings', group: 'venues', path: '/venues/plans', route: 'VenuePlans', portal: '/venues/plans' }),
     option({ key: 'features', label: 'venueFeatures', hint: 'venueFeaturesHint', copy: 'venueFeatures', icon: 'features', group: 'venues', path: '/venues/features', route: 'VenueFeatures', portal: '/venues/features' }),
     option({ key: 'type-capacity', label: 'typeCapacity', hint: 'typeCapacityHint', copy: 'typeCapacity', icon: 'venue', group: 'venues', path: '/venues/type-capacity', route: 'VenueTypeCapacity', portal: '/venues/type-capacity', appFlag: 'app_studio_venue_type_capacity' }),
+    // Its own page since the hours left Type & Capacity; the same app flag still shows or hides both.
+    option({ key: 'opening-hours', label: 'openingHours', hint: 'openingHoursHint', copy: 'openingHours', icon: 'availability', group: 'venues', path: '/venues/opening-hours', route: 'VenueOpeningHours', portal: '/venues/opening-hours', appFlag: 'app_studio_venue_type_capacity' }),
     option({ key: 'amenities', label: 'amenities', hint: 'amenitiesHint', copy: 'amenities', icon: 'settings', group: 'venues', path: '/venues/amenities', route: 'VenueAmenities', portal: '/venues/amenities', appFlag: 'app_studio_venue_amenities' }),
     option({ key: 'leaves', label: 'leaves', hint: 'leavesHint', copy: 'leaves', icon: 'calendar', group: 'venues', path: '/venues/leaves', route: 'VenueLeaves', portal: '/venues/leaves', appFlag: 'app_studio_venue_leaves' }),
     option({ key: 'fees', label: 'venueFees', hint: 'venueFeesHint', copy: 'venueFees', icon: 'earnings', group: 'venues', path: '/venues/fees', route: 'VenueFees', portal: '/venues/fees' }),
@@ -72,8 +75,7 @@ export const STUDIO_OPTION_LIST: Readonly<Record<PartnerStudioMode, readonly Stu
     option({ key: 'food-coupons', label: 'foodCoupons', hint: 'foodCouponsHint', copy: 'foodCoupons', icon: 'orders', group: 'food', path: '/venues/food-coupons', route: 'VenueFoodCoupons', portal: '/venues/food-coupons', optional: true }),
     option({ key: 'food-settings', label: 'foodSettings', hint: 'foodSettingsHint', copy: 'foodSettings', icon: 'settings', group: 'food', path: '/venues/food-settings', route: 'VenueFoodSettings', portal: '/venues/food-settings', optional: true }),
     // Venue Smart — the counter, the floor and its cameras; each shows once Tech turns its flag on.
-    // Live Desk: the venue's live view. Partner console only for now (`consoleOnly`): the apps open it in the Partner app until their own screens ship.
-    option({ key: 'smart-live-desk', label: 'smartLiveDesk', hint: 'smartLiveDeskHint', copy: 'smartLiveDesk', icon: 'monitoring', group: 'smart', portal: '/venues/smart/live-desk', consoleOnly: true, featureFlags: [VENUE_SMART_FLAGS.FOOTFALL, VENUE_SMART_FLAGS.TABLES, VENUE_SMART_FLAGS.REPORTS, VENUE_SMART_FLAGS.KITCHEN_ORDERS, VENUE_SMART_FLAGS.PHONE_CAMERAS, VENUE_SMART_FLAGS.NETWORK_CAMERAS], optional: true }),
+    option({ key: 'smart-live-desk', label: 'smartLiveDesk', hint: 'smartLiveDeskHint', copy: 'smartLiveDesk', icon: 'monitoring', group: 'smart', path: '/venues/smart/live-desk', route: 'VenueSmartLiveDesk', portal: '/venues/smart/live-desk', featureFlags: LIVE_DESK_FLAGS, optional: true }),
     option({ key: 'smart-pos', label: 'smartPos', hint: 'smartPosHint', copy: 'smartPos', icon: 'pos', group: 'smart', path: '/venues/smart/pos', route: 'VenueSmartPos', portal: '/venues/smart/pos', featureFlags: [VENUE_SMART_FLAGS.POS], optional: true }),
     option({ key: 'smart-kitchen', label: 'smartKitchen', hint: 'smartKitchenHint', copy: 'smartKitchen', icon: 'orders', group: 'smart', path: '/venues/smart/kitchen', route: 'VenueSmartKitchen', portal: '/venues/smart/kitchen', featureFlags: [VENUE_SMART_FLAGS.KITCHEN_ORDERS], optional: true }),
     option({ key: 'smart-tables', label: 'smartTables', hint: 'smartTablesHint', copy: 'smartTables', icon: 'tables', group: 'smart', path: '/venues/smart/tables', route: 'VenueSmartFloor', portal: '/venues/smart/tables', featureFlags: [VENUE_SMART_FLAGS.TABLES], optional: true }),

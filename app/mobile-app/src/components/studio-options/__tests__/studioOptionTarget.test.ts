@@ -1,8 +1,7 @@
 import { STUDIO_OPTION_LIST, STUDIO_OPTIONS_ENTRY, STUDIO_SHARED_SECTIONS } from '@duncit/utils';
-import { partnerPortalUrl } from '@duncit/onboarding';
 
 import { linking } from '@/navigation/linking';
-import { studioOptionTarget } from '../studioOptionTarget';
+import { studioRoute } from '../studioOptionTarget';
 
 jest.mock('expo-linking', () => ({ createURL: (path: string) => `duncit://${path}` }));
 
@@ -23,30 +22,16 @@ const EVERY_OPTION = [
   ...STUDIO_SHARED_SECTIONS.flatMap((section) => section.items),
 ];
 
-describe('studioOptionTarget', () => {
-  it('opens an option with a native route on that screen', () => {
-    const dashboard = STUDIO_OPTION_LIST.VENUE.find((item) => item.key === 'dashboard');
-    expect(dashboard && studioOptionTarget(dashboard)).toEqual({
-      kind: 'route',
-      route: 'VenueManage',
-    });
-  });
-
-  it('opens an option the app has no screen for in the Partner console', () => {
-    // Every catalogue option has an app screen now; an option without a route
-    // (e.g. a newer Partner page an older app build does not know) still opens
-    // the Partner console.
-    expect(studioOptionTarget({ portal: '/ecomm-brand/new-page' })).toEqual({
-      kind: 'portal',
-      url: partnerPortalUrl('/ecomm-brand/new-page'),
-    });
+describe('studio option routes', () => {
+  it('keeps the catalogue’s route name when it opens a screen', () => {
+    expect(studioRoute('VenueManage')).toBe('VenueManage');
   });
 
   it('only points at screens the app registers a deep link for', () => {
     const known = new Set(linkedScreens(linking.config?.screens));
     const routes = [
       ...Object.values(STUDIO_OPTIONS_ENTRY).map((entry) => entry.route),
-      ...EVERY_OPTION.flatMap((item) => (item.route ? [item.route] : [])),
+      ...EVERY_OPTION.map((item) => item.route),
     ];
     expect(routes.length).toBeGreaterThan(0);
     expect(routes.filter((route) => !known.has(route))).toEqual([]);
@@ -77,12 +62,5 @@ describe('studioOptionTarget', () => {
       HostManage: { path: 'host/pods', alias: ['host/manage'] },
       VenueManage: { path: 'venues/dashboard', alias: ['venues/manage'] },
     });
-  });
-
-  it('sends every option, the shared ones included, somewhere: a screen or the Partner app', () => {
-    for (const item of EVERY_OPTION) {
-      const target = studioOptionTarget(item);
-      expect(target.kind === 'route' ? target.route : target.url).toBeTruthy();
-    }
   });
 });

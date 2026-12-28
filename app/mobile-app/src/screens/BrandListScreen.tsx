@@ -1,18 +1,16 @@
 import { useState } from 'react';
-import { Linking } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
-import { partnerPortalUrl } from '@duncit/onboarding';
 
 import { BrandActionsSheet } from '@/components/brand-list/BrandActionsSheet';
 import { BrandConfirmDialog } from '@/components/brand-list/BrandConfirmDialog';
 import { BrandRow } from '@/components/brand-list/BrandRow';
 import { DeletionRequestSheet } from '@/components/brand-list/DeletionRequestSheet';
+import { openBrandPage } from '@/components/brand-list/brand-pages';
 import {
   brandActionItems,
-  brandPortalPath,
   pendingChange,
   type BrandActionKey,
   type PendingBrandChange,
@@ -31,16 +29,13 @@ import { useBrandList, type BrandListRow } from '@/hooks/useBrandList';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
-import { fireAndForget } from '@/utils/fire-and-forget';
-
-const openPortal = (path: string) => fireAndForget(Linking.openURL(partnerPortalUrl(path)));
 
 /**
  * Brand Studio → Your Brands (/products/brands): the partner's own brands with
  * their status, setup progress and integrations, and what can be done with
- * each — details, pausing, deleting (a LIVE brand by request) and withdrawing
- * a deletion request. The setup wizard, a brand's products and its settings
- * still open in the Partner app. Partner app twin: /ecomm-brand.
+ * each — details, setup, products, pickup addresses, pausing, deleting (a LIVE
+ * brand by request) and withdrawing a deletion request. Partner app twin:
+ * /ecomm-brand.
  */
 export function BrandListScreen() {
   const { t } = useTranslation();
@@ -54,12 +49,11 @@ export function BrandListScreen() {
   const pick = (brand: BrandListRow, key: BrandActionKey) => {
     setMenuFor(null);
     desk.clearNotice();
-    if (key === 'view') navigation.navigate('BrandDetails', { id: brand.id });
-    else if (key === 'delete' && brand.status === EcommBrandStatus.Approved)
+    if (key === 'delete' && brand.status === EcommBrandStatus.Approved)
       setDeletion({ id: brand.id, name: desk.nameOf(brand) });
     else if (key === 'pause' || key === 'delete' || key === 'withdraw-deletion')
       setPending(pendingChange(key, brand, desk.deletionFor(brand.id)));
-    else openPortal(brandPortalPath(brand, key));
+    else openBrandPage(navigation, brand.id, key);
   };
 
   return (
@@ -78,7 +72,7 @@ export function BrandListScreen() {
               size="sm"
               icon={<MaterialIcons name="add" size={16} color={onPrimary} />}
               testID="brands-new-brand"
-              onPress={() => openPortal('/ecomm-brand/new')}
+              onPress={() => navigation.navigate('BrandWizard')}
             />
           </XStack>
           <DeskSearch

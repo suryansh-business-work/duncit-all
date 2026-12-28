@@ -85,6 +85,9 @@ export const UPI_ID = /^[A-Za-z0-9._-]{2,256}@[A-Za-z][A-Za-z0-9.-]{2,64}$/;
 export const BANK_ACCOUNT_NUMBER = /^\d{6,18}$/;
 /** A secure absolute link — what a vendor API address must be (ShipRocket's sandbox URL). */
 export const HTTPS_URL = /^https:\/\/\S+$/i;
+
+/** A link rich text may carry: a complete http, https, mailto or tel address. */
+export const RICH_TEXT_LINK = /^(?:https?:\/\/|mailto:|tel:)[^\s/]\S*$/i;
 /** A four-digit calendar year, as a brand types the year it was established. */
 export const YEAR_4 = /^\d{4}$/;
 /**
@@ -112,6 +115,12 @@ export const GSTIN = /^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z0-9]Z[A-Z0-9]$/;
 
 /** Indian PAN (Permanent Account Number) — 5 letters, 4 digits, 1 letter, uppercase. */
 export const PAN = /^[A-Z]{5}\d{4}[A-Z]$/;
+
+/**
+ * The name on a bank account, as a payout form takes it: words of letters, one space
+ * apart. Stricter than PERSON_NAME on purpose: no dots, digits or apostrophes.
+ */
+export const ACCOUNT_HOLDER_NAME = /^[A-Za-z]+(?: [A-Za-z]+)*$/;
 
 /**
  * Aadhaar number shape — 12 digits, never starting with 0 or 1 (UIDAI does not

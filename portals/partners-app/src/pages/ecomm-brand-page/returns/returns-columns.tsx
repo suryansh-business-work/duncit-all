@@ -2,7 +2,7 @@ import type { DuncitColumn } from '@duncit/table';
 import { formatDate } from '@duncit/app-settings';
 import { StatusChip } from '@duncit/ui';
 import { formatMoney } from '@duncit/utils';
-import type { Translate } from '../brand-wizard/wizard-steps';
+import type { Translate } from '@duncit/forms/schemas';
 import { RETURN_STATUSES, RETURN_STATUS_COLORS, returnStatusLabel } from './return-labels';
 import type { ReturnRow } from './returns.queries';
 

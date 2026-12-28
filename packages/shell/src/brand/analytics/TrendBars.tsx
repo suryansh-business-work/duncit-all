@@ -1,7 +1,7 @@
 import { Box, Stack, Typography } from '@mui/material';
-import { formatCount } from '@duncit/utils';
+import { brandTrendSummary } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
-import { trendBarPercents, trendPeak, type BrandAnalytics } from './queries';
+import { trendBarPercents, type BrandAnalytics } from './queries';
 
 /**
  * Orders per day as plain bars, each scaled to the busiest day. Drawn with Box
@@ -11,13 +11,7 @@ import { trendBarPercents, trendPeak, type BrandAnalytics } from './queries';
 export function TrendBars({ analytics }: Readonly<{ analytics: BrandAnalytics }>) {
   const { t } = useTranslation();
   const percents = trendBarPercents(analytics.trend);
-  const summary = t('shell.brandConsole.trendSummary', {
-    vars: {
-      days: analytics.days,
-      orders: formatCount(analytics.orders),
-      peak: formatCount(trendPeak(analytics.trend)),
-    },
-  });
+  const summary = brandTrendSummary(t, analytics);
   return (
     <Stack spacing={1}>
       <Typography variant="subtitle2" component="h3">

@@ -1,6 +1,6 @@
 import { FULFILMENT_TONE, TONE_CHIP_COLOR, formatMoney } from '@duncit/utils';
 import type { StatusColorMap } from '@duncit/ui';
-import type { Translate } from '../brand-wizard/wizard-steps';
+import type { Translate } from '@duncit/forms/schemas';
 import type { OrderRow } from './orders.queries';
 
 /** Chip colours for a fulfilment status — the shared tone, read as an MUI chip colour. */

@@ -8,6 +8,7 @@ import { WaCampaignRecipientModel, type WaCampaignRecipientDoc } from '../../waC
 import { refreshCounts } from '../campaignEngine';
 import { recordEvent } from '../campaignEvent.service';
 import { CAMPAIGN_ENGINE, DAY_MS, MINUTE_MS, type CampaignEventKind } from '../campaign.types';
+import { billCampaign } from './whatsapp.billing';
 import { whatsappEngine } from './whatsapp.engine';
 import { parseDeliveryReceipt, type DeliveryReceipt } from '@modules/platform/whatsapp/delivery/delivery.receipt';
 
@@ -44,7 +45,9 @@ export async function recordOutcome(row: WaCampaignRecipientDoc, outcome: Aisens
     // The provider's own words when it gave any; the plain fact otherwise — never a reason made up here.
     const reason = failure.reason ? failure.reason.slice(0, 500) : UNDELIVERED;
     const set = { status: 'FAILED', reason, cost: 0, failed_at: at, failure_code: failure.code, failure_reason: failure.reason.slice(0, 1000) };
-    const { modifiedCount } = await WaCampaignRecipientModel.updateOne({ _id: row._id, status: 'SENT', delivered_at: null }, { $set: set });
+    // A failure already recorded with no reason takes the reason once it is known.
+    const open = failure.reason ? { $or: [{ status: 'SENT' }, { status: 'FAILED', reason: UNDELIVERED }] } : { status: 'SENT' };
+    const { modifiedCount } = await WaCampaignRecipientModel.updateOne({ _id: row._id, delivered_at: null, ...open }, { $set: set });
     return modifiedCount > 0;
   }
   const { field, kind } = STAMP[outcome];
@@ -83,11 +86,19 @@ export async function refreshOutcomes(campaignId: string): Promise<void> {
 /** The same AiSensy campaign may be sent twice in a day: a figure belongs to the message sent nearest to when AiSensy says it was. */
 const SAME_MESSAGE_MS = 30 * MINUTE_MS;
 
-const isTheirs = (row: WaCampaignRecipientDoc, contact: AisensyContactOutcome): boolean =>
-  !contact.sent_at || !row.sent_at || Math.abs(row.sent_at.getTime() - contact.sent_at.getTime()) <= SAME_MESSAGE_MS;
+/** AiSensy's clock and ours may differ a little. */
+const SLACK_MS = 5 * MINUTE_MS;
+
+function isTheirs(row: WaCampaignRecipientDoc, contact: AisensyContactOutcome): boolean {
+  if (!row.sent_at) return true;
+  if (contact.sent_at) return Math.abs(row.sent_at.getTime() - contact.sent_at.getTime()) <= SAME_MESSAGE_MS;
+  // It cannot have failed before it left: that was an earlier message to the same number.
+  return !contact.failed_at || contact.failed_at.getTime() >= row.sent_at.getTime() - SLACK_MS;
+}
 
 const momentOf = (outcome: AisensyOutcome, contact: AisensyContactOutcome, now: Date): Date => {
   if (outcome === 'DELIVERED') return contact.delivered_at ?? now;
+  if (outcome === 'FAILED') return contact.failed_at ?? now;
   return outcome === 'READ' ? (contact.read_at ?? now) : now;
 };
 
@@ -95,7 +106,7 @@ async function syncOutcome(doc: WaCampaignDoc, rows: ReadonlyMap<string, WaCampa
   const contacts = await campaignOutcome(doc.aisensy_campaign_id, outcome, from, now);
   await inSequence(contacts, async (contact) => {
     const row = rows.get(contact.number);
-    if (row && isTheirs(row, contact)) await recordOutcome(row, outcome, momentOf(outcome, contact, now), { code: '', reason: contact.failure_reason });
+    if (row && isTheirs(row, contact)) await recordOutcome(row, outcome, momentOf(outcome, contact, now), { code: contact.failure_code, reason: contact.failure_reason });
   });
 }
 
@@ -118,17 +129,24 @@ async function syncLeavers(doc: WaCampaignDoc, rows: ReadonlyMap<string, WaCampa
   await inSequence(events, (event) => noteLeaver(doc, rows.get(event.destination), event.created_at));
 }
 
-/** AiSensy's clock and ours may differ a little. */
-const SLACK_MS = 5 * MINUTE_MS;
+const byNumber = (rows: readonly WaCampaignRecipientDoc[]) => new Map(rows.map((row) => [row.destination, row]));
+
+/** Everything AiSensy knows of a campaign: what happened to each message, then what they were billed. */
+async function readCampaign(doc: WaCampaignDoc, rows: ReadonlyMap<string, WaCampaignRecipientDoc>, from: Date, now: Date): Promise<void> {
+  const unexplained = await WaCampaignRecipientModel.find({ campaign_id: doc.campaign_id, status: 'FAILED', reason: UNDELIVERED }).lean<WaCampaignRecipientDoc[]>();
+  const failable = new Map([...byNumber(unexplained), ...rows]);
+  await inSequence(AISENSY_OUTCOMES, (outcome) => syncOutcome(doc, outcome === 'FAILED' ? failable : rows, outcome, from, now));
+  await billCampaign(doc, now);
+}
 
 export async function syncCampaign(doc: WaCampaignDoc, now = new Date()): Promise<void> {
   const sent = await WaCampaignRecipientModel.find({ campaign_id: doc.campaign_id, status: 'SENT' }).lean<WaCampaignRecipientDoc[]>();
-  const rows = new Map(sent.map((row) => [row.destination, row]));
+  const rows = byNumber(sent);
   const from = new Date((doc.started_at ?? now).getTime() - SLACK_MS);
   await syncLeavers(doc, rows);
   let sync_error = '';
   try {
-    if (doc.aisensy_campaign_id) await inSequence(AISENSY_OUTCOMES, (outcome) => syncOutcome(doc, rows, outcome, from, now));
+    if (doc.aisensy_campaign_id) await readCampaign(doc, rows, from, now);
   } catch (error) {
     // What was read before it failed is kept; the rest is asked for again.
     sync_error = error instanceof Error ? error.message.slice(0, 300) : 'AiSensy did not answer';
@@ -144,8 +162,10 @@ const YOUNG_MS = DAY_MS;
 const SYNC_YOUNG_MS = 5 * MINUTE_MS;
 const SYNC_OLD_MS = 60 * MINUTE_MS;
 const PER_TICK = 20;
+/** How far back a campaign that was never billed is still asked about. */
+const UNBILLED_MS = 90 * DAY_MS;
 
-/** Read what happened to recent campaigns: every few minutes on the first day, hourly after it. */
+/** Read what happened to recent campaigns: every few minutes on the first day, hourly after it. An older one is read until its bill is known. */
 export async function syncOutcomes(now = new Date()): Promise<number> {
   if (!(await isProjectApiConfigured())) return 0;
   const ago = (ms: number) => new Date(now.getTime() - ms);
@@ -153,10 +173,10 @@ export async function syncOutcomes(now = new Date()): Promise<number> {
   const due = await WaCampaignModel.find({
     engine: CAMPAIGN_ENGINE,
     sent_count: { $gt: 0 },
-    started_at: { $gte: ago(WATCHED_MS) },
     $or: [
       { started_at: { $gte: ago(YOUNG_MS) }, $or: notSince(SYNC_YOUNG_MS) },
-      { started_at: { $lt: ago(YOUNG_MS) }, $or: notSince(SYNC_OLD_MS) },
+      { started_at: { $gte: ago(WATCHED_MS), $lt: ago(YOUNG_MS) }, $or: notSince(SYNC_OLD_MS) },
+      { started_at: { $gte: ago(UNBILLED_MS), $lt: ago(WATCHED_MS) }, billed_at: null, aisensy_campaign_id: { $gt: '' }, $or: notSince(SYNC_OLD_MS) },
     ],
   })
     .sort({ synced_at: 1 })

@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import { Schema, model, type Document, type Types } from 'mongoose';
 import {
   TABLE_LABEL_MAX,
@@ -39,6 +40,8 @@ export interface IVenueTable extends Document<Types.ObjectId> {
   /** False once deleted. A deleted table keeps its history. */
   active: boolean;
   automations: TableAutomations;
+  /** Off: a table camera never moves this table. */
+  ai_status_enabled: boolean;
   created_at: Date;
   updated_at: Date;
 }
@@ -63,6 +66,7 @@ const venueTableSchema = new Schema<IVenueTable>(
       notify_staff: { type: Boolean, default: true },
       request_cleaning: { type: Boolean, default: true },
     },
+    ai_status_enabled: { type: Boolean, default: true },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' }, collection: 'venue_tables' }
 );
@@ -76,5 +80,8 @@ venueTableSchema.index(
 );
 // A guest's QR opens exactly one table.
 venueTableSchema.index({ qr_token: 1 }, { unique: true, name: 'venue_tables_qr' });
+
+/** What a table's QR sticker carries: random, so it cannot be guessed. */
+export const newQrToken = () => crypto.randomBytes(18).toString('base64url');
 
 export const VenueTableModel = model<IVenueTable>('VenueTable', venueTableSchema);

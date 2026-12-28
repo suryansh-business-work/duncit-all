@@ -98,11 +98,3 @@ export interface MeetingSlot {
   end_at: string;
   available: boolean;
 }
-
-/** Internal route to continue to after the gate (PartnerRedirect handles the external jump). */
-export const PARTNER_PATH: Record<SurveyKind, string> = {
-  VENUE: '/register-venue',
-  HOST: '/become-host',
-  ECOMM: '/products/manage',
-  CLUB_ADMIN: '/club-admin',
-};

@@ -16,6 +16,7 @@ import {
   VenueAmenitiesScreen,
   VenueCalendarScreen,
   VenueLeavesScreen,
+  VenueOpeningHoursScreen,
   VenuePriceRulesScreen,
   VenueTypeCapacityScreen,
 } from '@/screens/VenueSetupScreens';
@@ -55,6 +56,11 @@ const GatedVenueTypeCapacity = withStudioOptionGate(VenueTypeCapacityScreen, {
   ...VENUE,
   flag: 'app_studio_venue_type_capacity',
 });
+// The hours used to sit on Type & Capacity, so they stay behind its switch.
+const GatedVenueOpeningHours = withStudioOptionGate(VenueOpeningHoursScreen, {
+  ...VENUE,
+  flag: 'app_studio_venue_type_capacity',
+});
 const GatedVenueAmenities = withStudioOptionGate(VenueAmenitiesScreen, {
   ...VENUE,
   flag: 'app_studio_venue_amenities',
@@ -89,6 +95,7 @@ export function renderStudioScreens() {
       <Stack.Screen name="VenueBanners" component={GatedVenueBanners} />
       <Stack.Screen name="VenueCalendar" component={GatedVenueCalendar} />
       <Stack.Screen name="VenueTypeCapacity" component={GatedVenueTypeCapacity} />
+      <Stack.Screen name="VenueOpeningHours" component={GatedVenueOpeningHours} />
       <Stack.Screen name="VenueAmenities" component={GatedVenueAmenities} />
       <Stack.Screen name="VenueLeaves" component={GatedVenueLeaves} />
       <Stack.Screen name="VenuePriceRules" component={GatedVenuePriceRules} />

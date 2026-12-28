@@ -7,11 +7,10 @@ import { DuncitTabs, tabPanelProps, useTabParam } from '@duncit/tabs';
 import { BackHeader } from '@duncit/ui';
 import { parseApiError } from '@duncit/utils';
 import { BrandAnalyticsPanel, BrandLogsPanel, useTranslation } from '@duncit/shell';
-import { MY_BRAND, type EcommBrand } from '../queries';
+import { BrandSettingsPage, ListProductsPage, MY_BRAND, type EcommBrand } from '@duncit/brand-studio';
 import BrandDetailsHeader from './BrandDetailsHeader';
 import BrandOverviewTab from './BrandOverviewTab';
-import ListProductsPage from '../../list-products-page/ListProductsPage';
-import BrandSettingsPage from '../brand-settings/BrandSettingsPage';
+import { ProductListingsTable } from '@duncit/brand-studio/listings-table';
 
 const BRANDS_PATH = '/ecomm-brand';
 const TAB_PREFIX = 'brand-details';
@@ -85,7 +84,7 @@ export default function BrandDetailsRoute() {
       <DuncitTabs {...tabs} idPrefix={TAB_PREFIX} aria-label={t('partners.brandDetails.tabsLabel')} searchable={false} />
       <Box {...tabPanelProps(TAB_PREFIX, tabs.value)}>
         {tabs.value === 'overview' && <BrandOverviewTab brand={brand} />}
-        {tabs.value === 'products' && <ListProductsPage embedded />}
+        {tabs.value === 'products' && <ListProductsPage embedded Listings={ProductListingsTable} />}
         {tabs.value === 'warehouses' && <BrandSettingsPage embedded />}
         {tabs.value === 'logs' && <BrandLogsPanel brandId={brand.id} tableId="partners-app-brand-logs" />}
         {tabs.value === 'analytics' && <BrandAnalyticsPanel brandId={brand.id} />}

@@ -303,7 +303,12 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "mweb.studioOptions.brandWarehouses": ["ShipRocket Warehouses"],
   "mweb.brandWarehouses.empty": ["This brand has no warehouses yet."],
   "mweb.brandWarehouses.loadFailed": ["Could not load the warehouses. Try again."],
-  "mweb.brandWarehouses.manageHint": ["Warehouses are added and edited in the Partner app."],
+  "mweb.brandWarehouses.manage": ["Add / edit in Partner app"],
+  "mweb.brandWarehouses.manageHint": [
+    "Warehouses are added and edited in the Partner app.",
+    "Pickup addresses are added and edited in the Partner app.",
+  ],
+  "mweb.brandWarehouses.noBrands": ["You have no brands yet. Create one in the Partner app."],
   "partners.brandDetails.tabWarehouses": ["Warehouses"],
   "partners.ecommBrandPage.deleteWarehouse": ["Delete warehouse"],
   "partners.ecommBrandPage.useAsTheDefaultWarehouseFor": ["Use as the default warehouse for this brand"],
@@ -924,4 +929,22 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "ecommPortal.homePage.hintPetPods": ["The next three pet pods, each with a Book button. Hidden while none is coming up."],
   "ecommPortal.reviews.subtitle": ["Every review on a listed product. Reply in the store’s name, or remove one."],
   "ecommPortal.reviews.search": ["Search comment or reviewer"],
+  // Opening hours became a page of its own; Type & Capacity kept the type and the spaces.
+  "mweb.studioOptions.typeCapacity": ["Type, Capacity & Hours"],
+  "mweb.studioOptions.typeCapacityHint": ["Your venue type, its spaces and when it opens and closes"],
+  "studioMenu.info.typeCapacity": [
+    "What kind of place your venue is, how many people each space holds, and your opening hours.",
+  ],
+  "studioMenu.terms.typeCapacity": ["type, capacity, hours, timing, open, close, spaces, rooms"],
+  "partners.venueSetup.weeklyOff": ["Weekly off days"],
+  // Their document name was printed inside braces.
+  "partners.registerVenuePage.duplicateDocumentError": [
+    "This file is already uploaded as \"{{type}}\". The same document cannot be used more than once.",
+  ],
+  "partners.registerVenuePage.taxDocumentRequired": ["Upload the {{type}} — it is required while this switch is on."],
+  // The Razorpay account is picked inside every app now, not only on the Partner console.
+  "venueFoodOwner.menu.accountMissing": [
+    "No Razorpay account is linked yet — the owner connects one from the Partner console before ordering can be switched on.",
+  ],
+  "partners.venueSetup.weeklyOffHint": ["Days your venue is closed every week."],
 };

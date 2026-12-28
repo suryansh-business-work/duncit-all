@@ -7,7 +7,7 @@ import AddIcon from '@mui/icons-material/Add';
 import SaveIcon from '@mui/icons-material/Save';
 import EventBusyIcon from '@mui/icons-material/EventBusy';
 import { DuncitButton } from '@duncit/buttons';
-import { UPDATE_VENUE_HOLIDAYS } from '../queries';
+import { UPDATE_VENUE_HOLIDAYS } from '@duncit/venue-registration';
 import { formatDay } from '@duncit/app-settings';
 import { useTranslation } from '@duncit/shell';
 import { fireAndForget, logs } from '@duncit/logs';

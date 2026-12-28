@@ -4,7 +4,7 @@ import { aisensyWallet, campaignUsage, type AisensyWallet, type RateCategory } f
 import { isProjectApiConfigured, listCampaigns } from '@modules/platform/aisensy/aisensy.project';
 import { dailyLimitView, isOverDailyLimit, type DailyLimitView } from '@modules/platform/whatsapp/messagingLimit';
 import { WaCampaignModel } from '../../waCampaign.model';
-import { getWaPricing, ratePerMessage } from '../../waPricing.model';
+import { getWaPricing, ratePerMessage, toTemplateCategory } from '../../waPricing.model';
 import { campaignSettings } from '../campaignSettings.service';
 import { DAY_MS } from '../campaign.types';
 import { reportedLimit, type LimitSource } from './whatsapp.limit';
@@ -17,7 +17,7 @@ import { reportedLimit, type LimitSource } from './whatsapp.limit';
  */
 
 /** The wallet and number as AiSensy has them, with the limit of whoever knows it best. */
-interface WalletReading extends AisensyWallet, DailyLimitView {
+interface WalletReading extends Omit<AisensyWallet, 'template_limit'>, DailyLimitView {
   /** Who named the tier. */
   tier_source: LimitSource;
 }
@@ -58,8 +58,9 @@ export const forgetWallet = (): void => {
 
 async function readWallet(fresh: boolean): Promise<WalletReading> {
   if (!fresh && kept && Date.now() - kept.at < KEEP_MS) return kept.wallet;
-  const read = await aisensyWallet();
-  const { raw, source } = await reportedLimit(read.tier);
+  const { template_limit, ...read } = await aisensyWallet();
+  // Its count of people says more than its name for the tier, which is not always one Meta uses.
+  const { raw, source } = await reportedLimit(template_limit || read.tier);
   const wallet = { ...read, tier: raw, tier_source: source, ...dailyLimitView(raw) };
   kept = { at: Date.now(), wallet };
   return wallet;
@@ -136,26 +137,33 @@ interface SentCampaign {
   wa_campaign_name: string;
 }
 
-/** AiSensy campaigns used in the window, by the ids its bills are kept under. */
-async function campaignIds(since: Date): Promise<string[]> {
+interface BilledCampaign {
+  id: string;
+  category: RateCategory | '';
+}
+
+/** AiSensy campaigns used in the window: the id its bills are kept under, and the kind of message it sends. */
+async function billedCampaigns(since: Date): Promise<BilledCampaign[]> {
   const [used, known] = await Promise.all([
     WaCampaignModel.find({ sent_at: { $gte: since } }).sort({ sent_at: -1 }).limit(SAMPLE * 2).select('wa_campaign_name').lean<SentCampaign[]>(),
     listCampaigns(),
   ]);
-  const idByName = new Map(known.map((campaign) => [campaign.name, campaign.id ?? '']));
-  const ids = used.map((doc) => idByName.get(doc.wa_campaign_name) ?? '').filter(Boolean);
+  const names = new Set(used.map((doc) => doc.wa_campaign_name));
+  const billed = known.flatMap(({ id, name, template }) => (id ? [{ id, name, category: toTemplateCategory(template?.category) ?? ('' as const) }] : []));
+  const ours = billed.filter(({ name }) => names.has(name));
   // Nothing sent from here yet: any of the project's own campaigns says what a message costs.
-  const any = known.map((campaign) => campaign.id ?? '').filter(Boolean);
-  return [...new Set(ids.length > 0 ? ids : any)].slice(0, SAMPLE);
+  return (ours.length > 0 ? ours : billed).slice(0, SAMPLE);
 }
 
 /** What each kind of message was really billed at lately, read from AiSensy. A kind nothing was sent of is not in it. */
 export async function observedRates(days: number, now = new Date()): Promise<ObservedRate[]> {
   const since = new Date(now.getTime() - days * DAY_MS);
   const totals = new Map<RateCategory, { messages: number; credit: number }>();
-  await inSequence(await campaignIds(since), async (id) => {
+  await inSequence(await billedCampaigns(since), async ({ id, category }) => {
     try {
-      for (const usage of await campaignUsage(id, since, now)) {
+      for (const usage of await campaignUsage(id, since, now, category)) {
+        // Billed, but for what kind of message nobody can say: it is no rate of any.
+        if (!usage.category) continue;
         const known = totals.get(usage.category) ?? { messages: 0, credit: 0 };
         totals.set(usage.category, { messages: known.messages + usage.messages, credit: known.credit + usage.credit });
       }

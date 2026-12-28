@@ -142,6 +142,9 @@ export const makeWhatsappContent = (over: Partial<WhatsappCampaignContent> = {})
   buttons: [],
   msg_rate: 1.09,
   wallet_before: 5_000,
+  billed_cost: null,
+  billed_messages: 0,
+  failures: [],
   repeat_every_days: 0,
   series_id: '',
   ignore_quiet: false,
@@ -168,6 +171,7 @@ const typedContent = (content: WhatsappCampaignContent) => ({
   media: content.media && typed('AisensyMedia', content.media),
   buttons: typedList('WhatsappCampaignButton', content.buttons),
   audience: typed('CampaignAudienceChoice', content.audience),
+  failures: typedList('WhatsappCampaignFailure', content.failures),
   numbers: typedList('CampaignContact', content.numbers),
 });
 

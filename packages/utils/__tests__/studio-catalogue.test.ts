@@ -30,7 +30,7 @@ describe('STUDIO_OPTION_LIST', () => {
   it('groups the Venue Studio as agreed: Insights, Venues, Pods (with the Calendar), Requests, Food, Venue Smart, Finance', () => {
     expect(groupOf('VENUE')).toEqual({
       insights: ['dashboard'],
-      venues: ['venues', 'plans', 'features', 'type-capacity', 'amenities', 'leaves', 'fees', 'price-rules', 'settings', 'publish', 'banner-kit', 'verification'],
+      venues: ['venues', 'plans', 'features', 'type-capacity', 'opening-hours', 'amenities', 'leaves', 'fees', 'price-rules', 'settings', 'publish', 'banner-kit', 'verification'],
       pods: ['pods', 'calendar', 'chat', 'rented-items', 'banners'],
       requests: ['slot-requests', 'pod-requests', 'change-requests', 'auto-pods', 'nearby'],
       food: ['food-dashboard', 'food-menu', 'food-orders', 'food-coupons', 'food-settings'],
@@ -137,7 +137,6 @@ describe('STUDIO_OPTION_LIST', () => {
   it('opens Food Settings in every app, beside the Food Menu that no longer holds the food switch', () => {
     const settings = findStudioOption('VENUE', 'food-settings');
     expect(settings).toMatchObject({ path: '/venues/food-settings', route: 'VenueFoodSettings', portal: '/venues/food-settings' });
-    expect(settings?.consoleOnly).toBeFalsy();
   });
 });
 
@@ -257,19 +256,20 @@ describe('studioOptionsFor', () => {
         '/ecomm-brand', '/ecomm-brand/deletion-refunds', '/ecomm-brand/integrations', '/ecomm-brand/returns',
         '/host/banner-kit', '/host/banners', '/host/event-requests',
         '/venues/amenities', '/venues/banner-kit', '/venues/banners', '/venues/calendar', '/venues/leaves',
-        '/venues/price-rules', '/venues/type-capacity',
+        '/venues/opening-hours', '/venues/price-rules', '/venues/type-capacity',
       ],
     );
     for (const option of flagged) {
       expect(option.path).toMatch(/^\//);
       expect(option.route).toBeTruthy();
-      expect(option.consoleOnly).toBeFalsy();
     }
-    expect(new Set(flagged.map((option) => option.appFlag)).size).toBe(flagged.length);
-    // Only a console-only option may have neither: the apps open it in the Partner app.
-    const noScreen = MODES.flatMap((mode) => STUDIO_OPTION_LIST[mode]).filter((option) => !option.path && !option.route);
-    expect(noScreen.map((option) => option.key)).toEqual(['smart-live-desk']);
-    expect(noScreen.every((option) => option.consoleOnly)).toBe(true);
+    // Opening hours came out of Type & Capacity and shares its switch, so an admin who hid that page keeps both hidden.
+    const switches = flagged.filter((option) => option.key !== 'opening-hours').map((option) => option.appFlag);
+    expect(new Set(switches).size).toBe(switches.length);
+    expect(flagged.find((option) => option.key === 'opening-hours')?.appFlag).toBe(flagged.find((option) => option.key === 'type-capacity')?.appFlag);
+    // No option may lack an app screen: nothing opens the Partner app.
+    const noScreen = MODES.flatMap((mode) => STUDIO_OPTION_LIST[mode]).filter((option) => !option.path || !option.route);
+    expect(noScreen.map((option) => option.key)).toEqual([]);
   });
 
   it('hides an option in the apps only when its app flag is switched off', () => {

@@ -13,7 +13,7 @@ interface Args {
   money: Money;
   state: CampaignState;
   stats: CampaignStats;
-  whatsapp: Pick<WhatsappCampaignContent, 'msg_rate' | 'template_category' | 'wallet_before'>;
+  whatsapp: Pick<WhatsappCampaignContent, 'msg_rate' | 'template_category' | 'wallet_before' | 'billed_cost' | 'billed_messages'>;
   /** The wallet now; null when it was not asked, or could not be read. */
   wallet: WhatsappWallet | null;
 }
@@ -26,12 +26,29 @@ const each = (money: Money, cost: number, count: number): string => (count > 0 &
 
 const tile = (key: string, label: string, value: string, hint: string): Kpi => ({ key, label, value, hint });
 
+/** What AiSensy took for it and what one message came to, or both as the saved rate has them until AiSensy has said. */
+function paid({ t, numbers, money, stats, whatsapp: { msg_rate, billed_cost, billed_messages } }: Args): { spent: string; hint: string; rate: string } {
+  if (billed_cost === null) {
+    return {
+      spent: money.amount(stats.cost),
+      hint: t('marketing.campaigns.whatsapp.overview.estimatedHint', { count: stats.sent, vars: { n: numbers.count(stats.sent) } }),
+      rate: msg_rate > 0 ? money.price(msg_rate) : EM_DASH,
+    };
+  }
+  return {
+    spent: money.amount(billed_cost),
+    hint: t('marketing.campaigns.whatsapp.overview.billedHint', { count: billed_messages, vars: { n: numbers.count(billed_messages) } }),
+    rate: billed_messages > 0 ? money.price(billed_cost / billed_messages) : EM_DASH,
+  };
+}
+
 /** What it has cost. */
-function spentTiles({ t, numbers, money, stats, whatsapp: { msg_rate, template_category, wallet_before } }: Args): Kpi[] {
-  const sent = t('marketing.campaigns.whatsapp.overview.spentHint', { count: stats.sent, vars: { n: numbers.count(stats.sent) } });
+function spentTiles(args: Args): Kpi[] {
+  const { t, money, stats, whatsapp: { template_category, wallet_before } } = args;
+  const { spent, hint, rate } = paid(args);
   return [
-    tile('spent', t('marketing.campaigns.whatsapp.overview.spent'), money.amount(stats.cost), sent),
-    tile('rate', t('marketing.campaigns.whatsapp.cost.perMessage'), msg_rate > 0 ? money.price(msg_rate) : EM_DASH, categoryLabel(t, template_category)),
+    tile('spent', t('marketing.campaigns.whatsapp.overview.spent'), spent, hint),
+    tile('rate', t('marketing.campaigns.whatsapp.cost.perMessage'), rate, categoryLabel(t, template_category)),
     tile('per-click', t('marketing.campaigns.whatsapp.overview.perClick'), each(money, stats.cost, stats.clicked), t('marketing.campaigns.whatsapp.overview.perClickHint')),
     tile('per-conversion', t('marketing.campaigns.whatsapp.overview.perConversion'), each(money, stats.cost, stats.conversions), t('marketing.campaigns.whatsapp.overview.perConversionHint')),
     wallet_before === null

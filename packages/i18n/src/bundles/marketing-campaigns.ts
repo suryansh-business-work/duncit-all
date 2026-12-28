@@ -581,9 +581,13 @@ export const MARKETING_CAMPAIGNS_BUNDLE: NestedCatalogue = {
         },
         overview: {
           spent: 'Cost so far',
-          spentHint: {
-            one: '{n} message sent, before tax',
-            other: '{n} messages sent, before tax',
+          estimatedHint: {
+            one: 'Estimate for {n} message sent, before tax. AiSensy has not billed it yet.',
+            other: 'Estimate for {n} messages sent, before tax. AiSensy has not billed them yet.',
+          },
+          billedHint: {
+            one: 'Billed by AiSensy for {n} delivered message',
+            other: 'Billed by AiSensy for {n} delivered messages',
           },
           perClick: 'Cost per click',
           perClickHint: 'Over the people who followed a link',
@@ -600,6 +604,25 @@ export const MARKETING_CAMPAIGNS_BUNDLE: NestedCatalogue = {
           walletNow: 'Wallet now',
           walletNowHint: 'What AiSensy holds',
           perDayHint: 'Per rolling 24h, shared across the business portfolio ({tier})',
+        },
+        failures: {
+          title: 'Why messages failed',
+          text: 'WhatsApp refused these. You are not billed for them.',
+          said: 'WhatsApp said ({code}): {reason}',
+          unknown: 'WhatsApp gave no reason',
+          c130429: 'Too many messages were sent at once. Try again later.',
+          c130472: 'WhatsApp is holding back marketing messages to this person as part of its own test. Sending again does not help.',
+          c131026: 'The number is not on WhatsApp, or its WhatsApp cannot get this message.',
+          c131030: 'The number is not on the list this WhatsApp number may write to.',
+          c131042: 'There is a payment problem with the WhatsApp account.',
+          c131047: 'The person last wrote more than 24 hours ago, so only an approved template may be sent.',
+          c131048: 'WhatsApp is limiting this number because people blocked or reported its messages.',
+          c131049: 'WhatsApp limits how many marketing messages a person gets, and this person has had enough for now. Wait at least a day before you try again.',
+          c131050: 'The person has stopped marketing messages from you on WhatsApp.',
+          c132000: 'The message had the wrong number of variables for its template.',
+          c132001: 'The template does not exist in that language, or is not approved.',
+          c132015: 'WhatsApp paused the template because of low quality.',
+          c132016: 'WhatsApp switched the template off because of low quality.',
         },
         sync: {
           title: 'Results from AiSensy',

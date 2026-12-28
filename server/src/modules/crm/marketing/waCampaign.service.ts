@@ -28,6 +28,7 @@ import {
   type WaCampaignDoc,
 } from './waCampaign.model';
 import { getWaPricing, WaPricingModel, type IWaPricing } from './waPricing.model';
+import { campaignCost } from './waCampaign.cost';
 import { resolveCampaign, sendExtras } from './waCampaign.template';
 import { waDashboard, type WaDashboardRange } from './waCampaign.dashboard';
 import { WaCampaignNameModel } from './waCampaignName.model';
@@ -48,10 +49,6 @@ const str = (v: unknown) => String(v ?? '').trim();
 const digitsOnly = (v: unknown) => str(v).replaceAll(/\D/g, '');
 const iso = (d?: Date | null) => (d ? d.toISOString() : null);
 
-/** What a send cost: the rate it froze times the messages that actually went
- * out. Skipped and failed people were never billed, so they never count. */
-const costOf = (doc: any) => Number(doc.msg_rate ?? 0) * Number(doc.sent_count ?? 0);
-
 /** This API has no word for a pause: the campaign is still going. */
 const statusOf = (doc: any) => (doc.status === 'PAUSED' ? 'SENDING' : doc.status);
 
@@ -70,7 +67,7 @@ const toPub = (doc: any) => ({
   template_name: doc.template_name ?? '',
   template_category: doc.template_category ?? '',
   msg_rate: Number(doc.msg_rate ?? 0),
-  cost: costOf(doc),
+  cost: campaignCost(doc),
   template_params: doc.template_params ?? [],
   media: doc.media?.url ? { url: doc.media.url, filename: doc.media.filename ?? '' } : null,
   buttons: (doc.buttons ?? []).map((button: any) => ({

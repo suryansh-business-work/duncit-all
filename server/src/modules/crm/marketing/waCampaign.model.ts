@@ -73,6 +73,11 @@ export interface WaCampaignDoc extends Document<Types.ObjectId>, CampaignCommon 
   sync_error: string;
   /** What the wallet held when it started. */
   wallet_before: number | null;
+  /** What AiSensy billed for its delivered messages; null until it has said. */
+  billed_cost: number | null;
+  billed_messages: number;
+  /** When AiSensy last answered what it billed, whether or not there was anything yet. */
+  billed_at: Date | null;
   error: string | null;
   sent_at: Date | null;
   created_by: Types.ObjectId | null;
@@ -184,6 +189,9 @@ const waCampaignSchema = new Schema<WaCampaignDoc>(
     synced_at: { type: Date, default: null },
     sync_error: { type: String, default: '' },
     wallet_before: { type: Number, default: null },
+    billed_cost: { type: Number, default: null, min: 0 },
+    billed_messages: { type: Number, default: 0, min: 0 },
+    billed_at: { type: Date, default: null },
     error: { type: String, default: null },
     sent_at: { type: Date, default: null },
     created_by: { type: Schema.Types.ObjectId, ref: 'User', default: null },

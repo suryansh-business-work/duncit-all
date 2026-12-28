@@ -45,8 +45,8 @@ function focusSubtitle(t: Translate, focus?: EarnFocus): string {
 
 /** "Earn with Duncit" — the shared journey cards (@duncit/earn) inside the
  * Partners shell. Same cards and lock rules as mWeb/native; navigation
- * inverts: `partner` CTA paths are THIS portal's own routes, while surveys and
- * the host CTA open on mWeb.
+ * inverts: a CTA with a `partnerPath` opens THIS portal's own page, while surveys
+ * and the other CTAs open on mWeb.
  *
  * `focus` narrows the page to one journey without changing any of that: the
  * card, its locked/pending/approved state and its actions are the same ones the
@@ -60,11 +60,8 @@ export default function EarnPage({ focus }: Readonly<{ focus?: EarnFocus }>) {
     () => ({
       openJourney: (journey) => openOnMweb(journey.surveyPath),
       runCta: (cta) => {
-        if (cta.target === 'internal') {
-          openOnMweb(cta.internalTo);
-          return;
-        }
-        navigate(cta.partnerPath);
+        if (cta.partnerPath) navigate(cta.partnerPath);
+        else openOnMweb(cta.internalTo);
       },
       meetingSlotLabels: (rescheduling) => shellMeetingLabels(t, rescheduling),
       currentSlotBadge: shellCurrentLabel(t),

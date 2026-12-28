@@ -105,6 +105,8 @@ export type RootStackParamList = {
   /** Post-create waiting screen while the venue slot request is PENDING. */
   PodPending: { podId: string };
   RegisterVenue: undefined;
+  /** Add a venue (`venueId: 'new'`) or edit one, on the Partner app's paths. */
+  VenueForm: { venueId: string };
   VenueManage: undefined;
   VenueEarnings: undefined;
   /** /venues/slot-requests — the old path; opens Workshop & Event Requests. */
@@ -202,6 +204,7 @@ export type RootStackParamList = {
   /** Venue Options → the venue setup pages, Banner Kit and Banners (each behind its app flag). */
   VenueCalendar: undefined;
   VenueTypeCapacity: undefined;
+  VenueOpeningHours: undefined;
   VenueAmenities: undefined;
   VenueLeaves: undefined;
   VenuePriceRules: undefined;
@@ -221,7 +224,7 @@ export type RootStackParamList = {
   /** The brand wizard: a new brand without `id`; `step` opens one step (e.g. `integration`). */
   BrandWizard: { id?: string; step?: string } | undefined;
   /** One brand's products: the list, one product, its settings, and the listing editor (new without `productId`). */
-  BrandProducts: { brandId: string };
+  BrandProducts: { brandId: string; notice?: 'submitted' | 'updated' };
   BrandProductDetail: { brandId: string; productId: string };
   BrandProductSettings: { brandId: string; productId: string };
   BrandProductEditor: { brandId: string; productId?: string };

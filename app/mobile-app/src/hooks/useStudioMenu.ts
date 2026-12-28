@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Linking } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { logs } from '@duncit/logs';
@@ -17,7 +16,7 @@ import {
   type StudioSearchEntry,
 } from '@duncit/utils';
 
-import { studioOptionTarget } from '@/components/studio-options/studioOptionTarget';
+import { studioRoute } from '@/components/studio-options/studioOptionTarget';
 import { VenueRequestsWaitingDocument } from '@/graphql/studio-menu';
 import { usePublicFeatureFlags } from '@/hooks/useFeatureFlag';
 import { useHiddenVenueFlags } from '@/hooks/useHiddenVenueOptions';
@@ -126,9 +125,7 @@ export function useStudioMenu(
     setRecent(next);
     fireAndForget(setItem(STUDIO_RECENT_KEY, JSON.stringify(next)));
     if (entry.mode && entry.mode !== mode) setStudioMode(entry.mode);
-    const target = studioOptionTarget(entry.item);
-    if (target.kind === 'route') navigate(target.route);
-    else fireAndForget(Linking.openURL(target.url));
+    navigate(studioRoute(entry.item.route));
   };
 
   return {

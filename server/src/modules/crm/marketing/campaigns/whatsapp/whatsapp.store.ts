@@ -1,5 +1,7 @@
 import { Types, type PipelineStage } from 'mongoose';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
+import { resolveFailureCode } from '@modules/platform/whatsapp/delivery/delivery.failures';
+import { CAMPAIGN_COST } from '../../waCampaign.cost';
 import { WaCampaignModel } from '../../waCampaign.model';
 import { WaCampaignRecipientModel, type WaCampaignRecipientDoc } from '../../waCampaignRecipient.model';
 import { clicksByLink } from '../campaignEvent.service';
@@ -30,7 +32,7 @@ const STAGES: PipelineStage[] = [
       replied: zero('replied_count'),
       failed: zero('failed_count'),
       opens: zero('read_count'),
-      cost: { $round: [{ $multiply: [zero('msg_rate'), zero('sent_count')] }, 2] },
+      cost: { $round: [CAMPAIGN_COST, 2] },
     },
   },
 ];
@@ -154,9 +156,34 @@ export const whatsappRecipients: RecipientSource = {
   ofPerson,
 };
 
+interface FailureCount {
+  code: string;
+  reason: string;
+  count: number;
+}
+
+/** Why its messages failed, one line for each known code or, without one, each wording. */
+async function failuresOf(campaign_id: string): Promise<FailureCount[]> {
+  const groups = await WaCampaignRecipientModel.aggregate<{ _id: { code?: string; reason?: string }; count: number }>([
+    { $match: { campaign_id, status: 'FAILED' } },
+    { $group: { _id: { code: '$failure_code', reason: '$reason' }, count: { $sum: 1 } } },
+    { $sort: { count: -1, '_id.reason': 1 } },
+  ]);
+  const lines = new Map<string, FailureCount>();
+  for (const { _id, count } of groups) {
+    const reason = _id.reason ?? '';
+    const code = resolveFailureCode(_id.code ?? '', reason);
+    const line = lines.get(code || reason) ?? { code, reason, count: 0 };
+    lines.set(code || reason, { ...line, count: line.count + count });
+  }
+  const failures = [...lines.values()];
+  failures.sort((one, other) => other.count - one.count);
+  return failures;
+}
+
 async function detail(campaignId: string): Promise<CampaignDetailParts> {
   const doc = await whatsappCampaignById(campaignId);
-  const clicks = await clicksByLink(campaignId);
+  const [clicks, failures] = await Promise.all([clicksByLink(campaignId), failuresOf(campaignId)]);
   const links = (doc.tracked_links ?? []).map((link, index) => {
     const seen = clicks.get(index);
     return { index, url: link.url, kind: link.kind, clicks: link.click_count, people: seen?.people ?? 0, last_at: seen?.last_at ?? null };
@@ -176,6 +203,10 @@ async function detail(campaignId: string): Promise<CampaignDetailParts> {
         buttons: doc.buttons.map(({ index, value, url }) => ({ index, value: value ?? '', url: url ?? '' })),
         msg_rate: doc.msg_rate,
         wallet_before: doc.wallet_before ?? null,
+        billed_cost: doc.billed_cost ?? null,
+        billed_messages: doc.billed_messages,
+        billed_at: doc.billed_at?.toISOString() ?? null,
+        failures,
         repeat_every_days: doc.repeat_every_days,
         series_id: doc.series_id,
         ignore_quiet: doc.ignore_quiet ?? false,

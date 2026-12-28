@@ -1,0 +1,75 @@
+{
+  "name": "@duncit/venue-registration",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The venue application and edit form, one MUI set the Partner app and mWeb both mount: details, documents, owner, payout and review, saved step by step. The server contract is venue (submitVenueStep1..3, submitVenueFinal, updateApprovedVenue).",
+  "exports": {
+    ".": "./src/index.ts",
+    "./date-field": "./src/DateField.tsx"
+  },
+  "files": [
+    "src"
+  ],
+  "dependencies": {
+    "@duncit/app-settings": "workspace:*",
+    "@duncit/availability-calendar": "workspace:*",
+    "@duncit/buttons": "workspace:*",
+    "@duncit/category": "workspace:*",
+    "@duncit/datetime": "workspace:*",
+    "@duncit/forms": "workspace:*",
+    "@duncit/i18n": "workspace:*",
+    "@duncit/location": "workspace:*",
+    "@duncit/logs": "workspace:*",
+    "@duncit/media-picker": "workspace:*",
+    "@duncit/public-page": "workspace:*",
+    "@duncit/regex": "workspace:*",
+    "@duncit/tabs": "workspace:*",
+    "@duncit/ui": "workspace:*",
+    "@duncit/utils": "workspace:*",
+    "@duncit/venue-food": "workspace:*"
+  },
+  "peerDependencies": {
+    "@apollo/client": ">=3",
+    "@hookform/resolvers": ">=3",
+    "@mui/icons-material": ">=5",
+    "@mui/material": ">=5",
+    "@mui/x-date-pickers": ">=6",
+    "react": ">=18",
+    "react-dom": ">=18",
+    "react-hook-form": ">=7",
+    "react-router": ">=7",
+    "zod": ">=4"
+  },
+  "devDependencies": {
+    "@apollo/client": "4.3.8",
+    "@duncit/dialogs": "workspace:*",
+    "@hookform/resolvers": "^7.0.10",
+    "@mui/icons-material": "^9.6.0",
+    "@mui/material": "^9.6.0",
+    "@mui/x-date-pickers": "^9.18.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitest/coverage-v8": "^4.1.11",
+    "date-fns": "^4.4.0",
+    "graphql": "^16.14.2",
+    "jsdom": "^30.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.92.0",
+    "react-router": "^8.5.3",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.11",
+    "zod": "^4.6.7"
+  },
+  "scripts": {
+    "deps:check": "node ../../scripts/deps.mjs check",
+    "deps:update": "node ../../scripts/deps.mjs update",
+    "e2e": "node ../../scripts/e2e-no-surface.mjs @duncit/venue-registration",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  }
+}

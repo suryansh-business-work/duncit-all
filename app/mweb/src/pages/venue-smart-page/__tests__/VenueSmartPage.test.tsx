@@ -83,6 +83,7 @@ vi.mock('@duncit/venue-smart/pos-settings', () => ({ VenueSmartPosSettings: stub
 vi.mock('@duncit/venue-smart/tables', () => ({ VenueSmartTables: stub('tables'), VenueSmartTable: stub('table') }));
 vi.mock('@duncit/venue-smart/devices', () => ({ VenueSmartDevices: stub('devices') }));
 vi.mock('@duncit/venue-smart/cameras', () => ({ VenueSmartCameras: stub('cameras'), VenueSmartCamera: stub('camera') }));
+vi.mock('@duncit/venue-smart/live-desk', () => ({ VenueSmartLiveDesk: stub('live-desk') }));
 vi.mock('@duncit/venue-smart/insights', () => ({ VenueSmartInsights: stub('insights') }));
 vi.mock('@duncit/venue-smart/reputation', async (orig) => ({ ...(await orig<object>()), VenueSmartReputation: stub('reputation') }));
 
@@ -104,6 +105,7 @@ const Back = () => {
 
 const ROUTES: ReadonlyArray<readonly [string, VenueSmartTool]> = [
   ['/venues/plans', 'plans'],
+  ['/venues/smart/live-desk', 'live-desk'],
   ['/venues/smart/pos', 'pos'],
   ['/venues/smart/kitchen', 'kitchen'],
   ['/venues/smart/pos-settings', 'pos-settings'],
@@ -154,6 +156,7 @@ afterEach(() => {
 describe('Venue Smart pages on mWeb', () => {
   it.each([
     ['plans', 'plans', '/venues/plans', 'Plans'],
+    ['live-desk', 'smart-live-desk', '/venues/smart/live-desk', 'Live Desk'],
     ['pos', 'smart-pos', '/venues/smart/pos', 'POS counter'],
     ['kitchen', 'smart-kitchen', '/venues/smart/kitchen', 'Kitchen orders'],
     ['pos-settings', 'smart-pos-settings', '/venues/smart/pos-settings', 'POS settings'],
@@ -327,9 +330,8 @@ describe('Venue Smart pages on mWeb', () => {
 
 describe('smartOption', () => {
   it('reads every Venue Smart option the catalogue lists', () => {
-    // Console-only options (Live Desk) open in the Partner console, never in this frame.
-    const smart = STUDIO_OPTION_LIST.VENUE.filter((option) => option.group === 'smart' && !option.consoleOnly);
-    expect(smart).toHaveLength(8);
+    const smart = STUDIO_OPTION_LIST.VENUE.filter((option) => option.group === 'smart');
+    expect(smart).toHaveLength(9);
     for (const option of smart) expect(smartOption(option.key as SmartOptionKey)).toBe(option);
   });
 

@@ -37,11 +37,47 @@ export const venueTypeDefs = /* GraphQL */ `
   type VenueCapacityItem {
     label: String!
     capacity: Int!
+    "What the space is for. Null for a space saved before this was asked."
+    kind: VenueSpaceKind
+    "What an OTHER space is, in the venue's own words; empty otherwise."
+    kind_other: String!
+    "Empty when the space has no photo."
+    photo_url: String!
+    "TABLE only: a table camera may move this table between free and busy. Always false in public answers."
+    ai_enabled: Boolean!
+    "TABLE only: the floor-plan table this space is. Send it back on a save, so a renamed table stays the same table."
+    table_id: ID
   }
 
+  """
+  One space of a venue. An omitted optional field keeps what is stored for
+  that space (matched by table_id, then by label).
+  """
   input VenueCapacityItemInput {
+    "A TABLE follows the floor plan's rules: venueRegistrationConfig.table_label_max_length, letters, numbers, spaces, - and _."
     label: String!
+    "A TABLE holds at most venueRegistrationConfig.table_seats_max people."
     capacity: Int!
+    kind: VenueSpaceKind
+    "Required for OTHER."
+    kind_other: String
+    "The https address of an uploaded picture; empty removes it."
+    photo_url: String
+    "Only for a TABLE; on when omitted for a new one."
+    ai_enabled: Boolean
+    table_id: ID
+  }
+
+  "What one of a venue's spaces is for."
+  enum VenueSpaceKind {
+    TABLE
+    HALL
+    ROOM
+    ROOFTOP
+    GARDEN
+    STUDIO
+    COURT
+    OTHER
   }
 
   enum VenueFoodDiet {
@@ -272,6 +308,15 @@ export const venueTypeDefs = /* GraphQL */ `
     "The doc_types entry uploaded beside a PAN, not from the general list."
     pan_doc_type: String!
     capacity_item_limit: Int!
+    "What a space can be for, in the order to offer them."
+    space_kinds: [VenueSpaceKind!]!
+    space_kind_other_max_length: Int!
+    space_label_max_length: Int!
+    space_capacity_max: Int!
+    "Characters in the name of a TABLE space."
+    table_label_max_length: Int!
+    "People one TABLE space may hold."
+    table_seats_max: Int!
     "The most categories one venue may belong to (venue_categories)."
     category_limit: Int!
     amenities: [String!]!

@@ -1,5 +1,5 @@
 import type { MockedResponse } from '@apollo/client/testing';
-import { MY_VENUES } from '../pages/register-venue-page/queries';
+import { MY_VENUES } from '@duncit/venue-registration';
 
 /** One `myVenues` row, shaped the way the MY_VENUES selection answers. */
 export const myVenue = (id: string, venue_name: string, status = 'APPROVED') => ({

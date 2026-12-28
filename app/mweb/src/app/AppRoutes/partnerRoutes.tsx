@@ -1,8 +1,7 @@
 import { Route } from 'react-router';
-import { BrandOrderDetailPage, BrandOrdersPage, BrandWarehousesPage, ChangeRequestsPage, ClubAdminDashboardPage, ClubAutoPodEditorPage, ClubAutoPodsPage, ClubEditPage, ClubHostDetailPage, ClubHostsPage, ClubMonitoringPage, ClubPodDetailsPage, ClubPodEditorPage, ClubPodsPage, ClubStudioPage, ClubWhatsappPage, EarnPage, FreelancerProfilePage, GigDetailPage, GigEditorPage, GigsPage, HostAutoPodsPage, MyGigsPage, HostCategoriesPage, HostPublishPage, HostSharePage, NearbyHostsPage, PodRequestsPage, ProductsManagePage, StudioOptionsPage, TourGuidePage, VenueAutoPodsPage, VenueAvailabilityPage, VenueCalendarPage, VenueChatsPage, VenueEarningsPage, VenueFeaturesPage, VenueFeesPage, VenueFoodPage, VenueRentedItemsPage, VenueListPage, VenueManagePage, VenuePodsPage, VenuePriceRulesPage, VenuePublishPage, VenueSettingsPage, VenueSlotRequestsPage } from './lazyPages';
+import { BrandOrderDetailPage, BrandOrdersPage, BrandWarehousesPage, ChangeRequestsPage, ClubAdminDashboardPage, ClubAutoPodEditorPage, ClubAutoPodsPage, ClubEditPage, ClubHostDetailPage, ClubHostsPage, ClubMonitoringPage, ClubPodDetailsPage, ClubPodEditorPage, ClubPodsPage, ClubStudioPage, ClubWhatsappPage, EarnPage, FreelancerProfilePage, GigDetailPage, GigEditorPage, GigsPage, HostAutoPodsPage, MyGigsPage, HostCategoriesPage, HostPublishPage, HostSharePage, NearbyHostsPage, PodRequestsPage, ProductsManagePage, RegisterVenuePage, StudioOptionsPage, TourGuidePage, VenueAutoPodsPage, VenueAvailabilityPage, VenueChatsPage, VenueEarningsPage, VenueFeaturesPage, VenueFeesPage, VenueFoodPage, VenueRentedItemsPage, VenueListPage, VenueManagePage, VenuePodsPage, VenuePublishPage, VenueSettingsPage, VenueSlotRequestsPage } from './lazyPages';
 import { MovedRoute, withAuth, withProducts, type AppRoutesProps } from './routeGuards';
-import { partnerAppStudioRoutes } from './partnerAppStudioRoutes';
-import { withStudioPage } from './StudioPageGate';
+import { studioOptionRoutes } from './studioOptionRoutes';
 import { venueSmartRoutes } from './venueSmartRoutes';
 
 /** Earn, venue, club and Auto Pod routes. */
@@ -29,6 +28,9 @@ export function partnerRoutes({ locationId }: Readonly<Pick<AppRoutesProps, 'loc
         <Route path="/products/orders" element={withProducts(<BrandOrdersPage />)} />
         <Route path="/products/orders/:id" element={withProducts(<BrandOrderDetailPage />)} />
         <Route path="/products/warehouses" element={withProducts(<BrandWarehousesPage />)} />
+        {/* Add a venue or edit one, at the Partner app's paths. */}
+        <Route path="/register-venue/new" element={withAuth(<RegisterVenuePage />)} />
+        <Route path="/register-venue/:venueId" element={withAuth(<RegisterVenuePage />)} />
         <Route path="/venues/list" element={withAuth(<VenueListPage />)} />
         <Route path="/venues/publish" element={withAuth(<VenuePublishPage />)} />
         {/* The venue's food desk — the same tools the Partners and Venues consoles mount. */}
@@ -71,10 +73,8 @@ export function partnerRoutes({ locationId }: Readonly<Pick<AppRoutesProps, 'loc
         <Route path="/venues/settings" element={withAuth(<VenueSettingsPage />)} />
         <Route path="/venues/features" element={withAuth(<VenueFeaturesPage />)} />
         <Route path="/venues/fees" element={withAuth(<VenueFeesPage />)} />
-        {/* Venue Options pages that used to open the Partner app: each needs the venue role and its Admin flag. */}
-        <Route path="/venues/calendar" element={withStudioPage('VENUE', 'app_studio_venue_calendar', <VenueCalendarPage />)} />
-        <Route path="/venues/price-rules" element={withStudioPage('VENUE', 'app_studio_venue_price_rules', <VenuePriceRulesPage />)} />
-        {partnerAppStudioRoutes()}
+        {/* Studio options with an Admin flag: each needs its studio's role and that flag. */}
+        {studioOptionRoutes()}
         {/* Club Studio. `/clubs/manage` and NOT `/club/manage`, which would sit
             under the `/club/:clubSlug` pattern and shadow a real club slug. */}
         <Route path="/clubs/manage" element={withAuth(<ClubStudioPage />)} />

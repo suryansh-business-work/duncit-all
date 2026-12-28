@@ -33,6 +33,13 @@ export const VENUE_DOC_TYPES = [
 
 /** Bounds for the dynamic capacity list on registration. */
 export const VENUE_CAPACITY_ITEM_LIMIT = 50;
+export const VENUE_CAPACITY_LABEL_MAX = 80;
+export const VENUE_CAPACITY_MAX = 100_000;
+
+/** What one of a venue's spaces is for. OTHER is named by the venue; only a TABLE is on the floor plan. */
+export const VENUE_SPACE_KINDS = ['TABLE', 'HALL', 'ROOM', 'ROOFTOP', 'GARDEN', 'STUDIO', 'COURT', 'OTHER'] as const;
+export type VenueSpaceKind = (typeof VENUE_SPACE_KINDS)[number];
+export const VENUE_SPACE_KIND_OTHER_MAX = 40;
 
 /** The most Super → Category → Sub triples one venue may belong to. */
 export const VENUE_CATEGORY_LIMIT = 10;

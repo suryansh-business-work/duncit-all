@@ -8,9 +8,9 @@ import { ConfirmDialog, notifyError, notifySuccess } from '@duncit/dialogs';
 import { useApolloTableFetch } from '@duncit/table';
 import { parseApiError } from '@duncit/utils';
 import { useTranslation } from '@duncit/shell';
-import BrandPauseDialog from './BrandPauseDialog';
+import { BrandPauseDialog } from '@duncit/brand-studio';
 import PartnerBrandsTable from './PartnerBrandsTable';
-import { DELETE_MY_BRAND, MY_BRANDS_TABLE, type EcommBrandRow } from './queries';
+import { DELETE_MY_BRAND, MY_BRANDS_TABLE, type EcommBrandRow } from '@duncit/brand-studio';
 import {
   DeletionRequestDialog,
   WithdrawDeletionDialog,
@@ -18,7 +18,7 @@ import {
   type DeletionRequestRow,
   type DeletionTarget,
   type WithdrawTarget,
-} from './deletion-request';
+} from '@duncit/brand-studio';
 import { primaryHeroBackground } from '../../components/primaryHero';
 
 const detailsPath = (brand: EcommBrandRow) => `/ecomm-brand/${brand.id}`;

@@ -57,15 +57,18 @@ export async function pickVerificationPdf(): Promise<PickedDoc | null> {
   };
 }
 
-/** Upload a picked document to the verifications folder and return its URL. */
-export async function uploadVerificationDoc(doc: PickedDoc): Promise<string> {
+/** Upload a picked document (to the verifications folder unless told another) and return its URL. */
+export async function uploadVerificationDoc(
+  doc: PickedDoc,
+  folder = '/verifications',
+): Promise<string> {
   const uploaded = await graphqlRequest(
     UploadImageDocument,
     {
       fileBase64: `data:${doc.mimeType};base64,${doc.base64}`,
       fileName: doc.fileName,
       mimeType: doc.mimeType,
-      folder: '/verifications',
+      folder,
       allowDocuments: true,
     },
     { auth: true },

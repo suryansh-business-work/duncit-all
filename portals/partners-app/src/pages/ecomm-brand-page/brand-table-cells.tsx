@@ -1,6 +1,6 @@
 import { Avatar, Box, Chip, LinearProgress, Stack, Tooltip, Typography } from '@mui/material';
 import { useTranslation } from '@duncit/shell';
-import type { EcommBrand, EcommBrandRow } from './queries';
+import type { EcommBrand, EcommBrandRow } from '@duncit/brand-studio';
 
 const STATUS_COLOR: Record<string, 'default' | 'info' | 'success' | 'warning' | 'error'> = {
   DRAFT: 'warning',

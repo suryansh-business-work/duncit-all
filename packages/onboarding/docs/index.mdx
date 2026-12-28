@@ -55,7 +55,12 @@ same journey is a path on the web and a stack screen on native:
   iconKey: 'venue',
   surveyPath: '/survey/venue',      // mWeb + partner portal
   nativeRoute: 'RegisterVenue',     // native stack
-  cta: { label: 'Ready to register another venue?', partnerPath: '/register-venue/new' },
+  cta: {
+    label: 'Ready to register another venue?',
+    internalTo: '/venues/list',           // mWeb path
+    internalRoute: 'VenueList',           // native stack
+    partnerPath: '/register-venue/new',   // the partner portal's own page, when it has one
+  },
 }
 ```
 

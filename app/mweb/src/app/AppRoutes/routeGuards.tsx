@@ -1,7 +1,6 @@
-import { JSX, useEffect } from 'react';
+import { JSX } from 'react';
 import { Navigate, useLocation } from 'react-router';
 import { useProductVisibility } from '@duncit/app-settings';
-import { partnerPortalUrl } from '@duncit/onboarding';
 import { RedirectIfAuthed, RequireAuth } from '../AuthGuards';
 import RouteFallback from '../RouteFallback';
 
@@ -22,13 +21,6 @@ export const redirectIfAuthed = (element: JSX.Element) => <RedirectIfAuthed>{ele
 export function MovedRoute({ to }: Readonly<{ to: string }>) {
   const { search, hash } = useLocation();
   return <Navigate to={{ pathname: to, search, hash }} replace />;
-}
-
-export function PartnerRedirect({ path }: Readonly<{ path: string }>) {
-  useEffect(() => {
-    globalThis.window.location.replace(partnerPortalUrl(path));
-  }, [path]);
-  return null;
 }
 
 /**

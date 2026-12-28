@@ -1,4 +1,5 @@
 import { isCompleteCategory, type AdminCategoryValue } from '@duncit/category';
+import { spacesTotal, toVenueSpaceInput, venueSpacesOf } from '@duncit/forms/schemas';
 import {
   foodDishToValues,
   foodLicencesToValues,
@@ -41,16 +42,6 @@ const toCategoryRow = (entry: VenueCategoryRecord): AdminCategoryValue => ({
 });
 
 /**
- * What the venue seats, from its named spaces.
- *
- * The server derives the scalar `capacity` from `capacity_items` whenever a
- * save carries any (`buildStep1Patch`), so the form shows and sends the same
- * sum instead of a second number that could disagree with it.
- */
-export const capacityTotal = (items: readonly { capacity: number | string }[]): number =>
-  items.reduce((sum, item) => sum + (Number(item.capacity) || 0), 0);
-
-/**
  * `inherited` is Finance's venue-offer pricing defaults — what a switch the
  * venue left to follow shows (null until they answer; see `pricingInclusionValues`).
  */
@@ -66,10 +57,7 @@ export function venueToValues(
     venue_name: venue.venue_name,
     venue_type: venue.venue_type,
     capacity: venue.capacity,
-    capacity_items: venue.capacity_items.map((item) => ({
-      label: item.label,
-      capacity: item.capacity,
-    })),
+    capacity_items: venueSpacesOf(venue),
     offers_food: venue.offers_food,
     food_menu: venue.food_menu.map((dish) => foodDishToValues(dish)),
     // What the server resolved: the venue's own GST, or Finance's default while it follows it.
@@ -159,11 +147,8 @@ export const valuesToStep1 = (values: VenueFormValues) => ({
   venue_type: values.venue_type,
   // With named spaces the total IS their sum (the server derives the same); the
   // typed scalar is only what a venue without any is saved with.
-  capacity: values.capacity_items.length > 0 ? capacityTotal(values.capacity_items) : values.capacity,
-  capacity_items: values.capacity_items.map((item) => ({
-    label: item.label,
-    capacity: item.capacity,
-  })),
+  capacity: values.capacity_items.length > 0 ? spacesTotal(values.capacity_items) : values.capacity,
+  capacity_items: values.capacity_items.map((space) => toVenueSpaceInput(space)),
   // The shared food mapping. The Razorpay account is DELIBERATELY never named:
   // it is the owner's, linked from the Partners portal, and leaving the key out
   // is what leaves the link alone. Switched off, only the switch goes — the

@@ -4,7 +4,7 @@ import { useApolloClient } from '@apollo/client/react';
 import { notifyError, notifySuccess } from '@duncit/dialogs';
 import { parseApiError } from '@duncit/utils';
 import { useTranslation } from '@duncit/shell';
-import type { Translate } from '../brand-wizard/wizard-steps';
+import type { Translate } from '@duncit/forms/schemas';
 import {
   APPROVE_RETURN,
   MARK_RETURN_RECEIVED,

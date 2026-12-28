@@ -19,8 +19,8 @@ import {
   type RegisterVenueValues,
   type SetupSectionKey,
   type VenueRegistrationConfig,
-} from '../register-venue-page/register-venue';
-import { MY_VENUE, REGISTRATION_CONFIG } from '../register-venue-page/queries';
+} from '@duncit/venue-registration';
+import { MY_VENUE, REGISTRATION_CONFIG } from '@duncit/venue-registration';
 import { UPDATE_VENUE_SETUP } from './queries';
 
 interface VenueRecord {

@@ -27,6 +27,7 @@ export const STUDIO_OPTION_ROWS: Readonly<Record<StudioFlagStudio, readonly Opti
     ["plans", "venuePlans", "venuePlansHint"],
     ["features", "venueFeatures", "venueFeaturesHint"],
     ["type-capacity", "typeCapacity", "typeCapacityHint"],
+    ["opening-hours", "openingHours", "openingHoursHint"],
     ["amenities", "amenities", "amenitiesHint"],
     ["leaves", "leaves", "leavesHint"],
     ["fees", "venueFees", "venueFeesHint"],

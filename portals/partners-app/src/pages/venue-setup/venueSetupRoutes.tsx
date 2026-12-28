@@ -5,6 +5,7 @@ import CalendarPage from './CalendarPage';
 import FeesPage from './FeesPage';
 import FoodSettingsPage from './FoodSettingsPage';
 import LeavesPage from './LeavesPage';
+import OpeningHoursPage from './OpeningHoursPage';
 import PriceRulesPage from './PriceRulesPage';
 import TypeCapacityPage from './TypeCapacityPage';
 
@@ -18,6 +19,7 @@ export function venueSetupRoutes(authed: (page: ReactElement) => ReactElement) {
     <>
       <Route path="/venues/calendar" element={authed(<CalendarPage />)} />
       <Route path="/venues/type-capacity" element={authed(<TypeCapacityPage />)} />
+      <Route path="/venues/opening-hours" element={authed(<OpeningHoursPage />)} />
       <Route path="/venues/amenities" element={authed(<AmenitiesPage />)} />
       <Route path="/venues/leaves" element={authed(<LeavesPage />)} />
       <Route path="/venues/fees" element={authed(<FeesPage />)} />

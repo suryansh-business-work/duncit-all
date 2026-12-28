@@ -5,8 +5,8 @@ import { useTranslation } from '@duncit/shell';
 import { parseApiError } from '@duncit/utils';
 import BrandPicker from '../BrandPicker';
 import BrandToolHero from '../BrandToolHero';
-import BrandSettingsPage from '../brand-settings/BrandSettingsPage';
-import { MY_BRAND_OPTIONS, type BrandOption } from '../queries';
+import { BrandSettingsPage } from '@duncit/brand-studio';
+import { MY_BRAND_OPTIONS, type BrandOption } from '@duncit/brand-studio';
 
 /**
  * Every brand's warehouses in one place: pick the brand (when there is more

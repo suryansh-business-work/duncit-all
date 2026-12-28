@@ -1,5 +1,5 @@
 import { Box, Card, CardContent, Stack, Typography } from '@mui/material';
-import { venueSalesTrend } from '@duncit/utils';
+import { liveDeskPaidMethods, venueSalesTrend } from '@duncit/utils';
 import { useFloorCopy } from '../common/copy';
 import LoadState from '../common/LoadState';
 import { useCurrencySymbol } from '../common/useCurrencySymbol';
@@ -10,7 +10,7 @@ import type { LiveRead } from './useLiveDeskData';
 function Methods({ sales }: Readonly<{ sales: SalesReport }>) {
   const { t } = useFloorCopy();
   const symbol = useCurrencySymbol();
-  const paid = sales.by_method.filter((row) => row.paise > 0);
+  const paid = liveDeskPaidMethods(sales);
   if (paid.length === 0) {
     return (
       <Typography sx={{ color: 'text.secondary' }} data-testid="sales-none">
@@ -29,7 +29,7 @@ function Methods({ sales }: Readonly<{ sales: SalesReport }>) {
             </Typography>
           </Stack>
           <Box aria-hidden sx={{ height: 8, borderRadius: 1, bgcolor: 'action.hover', overflow: 'hidden' }}>
-            <Box sx={{ height: '100%', width: `${Math.round((row.paise / sales.total_paise) * 100)}%`, bgcolor: 'primary.main' }} />
+            <Box sx={{ height: '100%', width: `${row.percent}%`, bgcolor: 'primary.main' }} />
           </Box>
         </Box>
       ))}

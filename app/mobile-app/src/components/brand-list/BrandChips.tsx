@@ -2,14 +2,10 @@ import { XStack } from 'tamagui';
 import type { FulfilmentTone } from '@duncit/utils';
 
 import { ToneChip } from '@/components/brand-orders/ToneChip';
-import {
-  BrandShippingMode,
-  CatalogDeletionStatus,
-  EcommBrandStatus,
-} from '@/generated/graphql/graphql';
+import { DeletionChip } from '@/components/brand-studio/DeletionChip';
+import { BrandShippingMode, EcommBrandStatus } from '@/generated/graphql/graphql';
 import type { DeletionRequestRow } from '@/hooks/useBrandDeletionRequests';
 import type { BrandListRow } from '@/hooks/useBrandList';
-import { useDateFormat } from '@/hooks/useDateFormat';
 import { useTranslation } from '@/hooks/useTranslation';
 
 /** The Partner table's status chip colours, as this app's tones. */
@@ -32,20 +28,7 @@ export function BrandStatusChips({
   request,
 }: Readonly<{ brand: StatusFacts; request: DeletionRequestRow | null }>) {
   const { t } = useTranslation();
-  const { formatDate } = useDateFormat();
   const approved = brand.status === EcommBrandStatus.Approved;
-  let deletion: string | null = null;
-  if (request?.status === CatalogDeletionStatus.Pending)
-    deletion = t('partners.deletionRequest.chipPending');
-  else if (request?.blocked_reason) {
-    deletion = t('partners.deletionRequest.chipWaiting', {
-      vars: { reason: request.blocked_reason },
-    });
-  } else if (request) {
-    deletion = t('partners.deletionRequest.chipScheduled', {
-      vars: { date: formatDate(request.scheduled_for) },
-    });
-  }
   return (
     <XStack gap={6} flexWrap="wrap">
       <ToneChip
@@ -71,17 +54,7 @@ export function BrandStatusChips({
           testID="brand-live-chip"
         />
       ) : null}
-      {deletion ? (
-        <ToneChip
-          label={deletion}
-          tone={
-            request?.status === CatalogDeletionStatus.Approved && !request.blocked_reason
-              ? 'failed'
-              : 'pending'
-          }
-          testID="deletion-chip"
-        />
-      ) : null}
+      <DeletionChip request={request} />
     </XStack>
   );
 }

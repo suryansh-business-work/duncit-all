@@ -233,7 +233,8 @@ describe('launching', () => {
 describe('the wallet', () => {
   it('is what AiSensy says, read at most once a minute unless it must be fresh', async () => {
     const view = await walletView();
-    expect(view).toEqual({ ...wallet(), tier_source: 'AISENSY', daily_limit: 1_000, daily_limit_state: 'LIMITED', configured: true, low: false, low_at: 500, checked_at: expect.any(String), error: '' });
+    const { template_limit: _askedFor, ...said } = wallet();
+    expect(view).toEqual({ ...said, tier_source: 'AISENSY', daily_limit: 1_000, daily_limit_state: 'LIMITED', configured: true, low: false, low_at: 500, checked_at: expect.any(String), error: '' });
     await walletView();
     expect(aisensyWallet).toHaveBeenCalledTimes(1);
     await walletView(true);
@@ -370,7 +371,6 @@ describe('the rates', () => {
   });
 
   it('are read off AiSensy’s own bills: what it took, over what it sent', async () => {
-    jest.mocked(listCampaigns).mockResolvedValue([aisensyCampaign(), aisensyCampaign({ id: 'as2', name: 'other' }), aisensyCampaign({ id: undefined, name: 'third' })]);
     const used = (campaign_id: string, wa_campaign_name: string, sent_at = new Date()) =>
       WaCampaignModel.create({ campaign_id, name: 'Used', wa_campaign_name, audience: 'ALL_USERS', status: 'SENT', sent_at });
     await used('c1', 'diwali_offer');
@@ -379,8 +379,10 @@ describe('the rates', () => {
     await used('c4', 'unknown');
     await used('c5', 'diwali_offer', new Date(Date.now() - 60 * 86_400_000));
     jest.mocked(campaignUsage).mockImplementation(async (id) => (id === 'as1' ? [usage('MARKETING', 100, 78.46), usage('UTILITY', 10, 0)] : [usage('MARKETING', 100, 78.46)]));
+    jest.mocked(listCampaigns).mockResolvedValue([aisensyCampaign({ template: aisensyTemplate() }), aisensyCampaign({ id: 'as2', name: 'other', template: null }), aisensyCampaign({ id: undefined, name: 'third' })]);
     expect(await observedRates(30)).toEqual([{ category: 'MARKETING', messages: 200, spent: 156.92, per_message: 0.7846 }]);
-    expect(jest.mocked(campaignUsage).mock.calls.map(([id]) => id).sort()).toEqual(['as1', 'as2']);
+    // Each bill is read as the kind its campaign's template is; one nobody knows is of none.
+    expect(jest.mocked(campaignUsage).mock.calls.map(([id, , , category]) => [id, category])).toEqual([['as1', 'MARKETING'], ['as2', '']]);
   });
 
   it('are read off any of the project’s campaigns when none was sent from here, and one that cannot be read is passed over', async () => {
@@ -389,12 +391,28 @@ describe('the rates', () => {
     expect(await observedRates(7)).toEqual([{ category: 'UTILITY', messages: 4, spent: 0.6, per_message: 0.15 }]);
   });
 
+  it('never come from messages whose kind nobody can say', async () => {
+    jest.mocked(campaignUsage).mockResolvedValue([{ category: '', messages: 5, credit: 5.45 }]);
+    expect(await observedRates(7)).toEqual([]);
+  });
+
   it('are set to what was billed, which already holds any fee', async () => {
     await updateRates({ platform_fee_per_msg: 0.5 });
     jest.mocked(campaignUsage).mockResolvedValue([usage('MARKETING', 10, 8.5), usage('UTILITY', 10, 1.2)]);
     expect(await applyObserved(30)).toMatchObject({ marketing_per_msg: 0.85, utility_per_msg: 0.12, authentication_per_msg: 0, platform_fee_per_msg: 0, source: 'AISENSY', updated_at: expect.any(String) });
     jest.mocked(campaignUsage).mockResolvedValue([]);
     await expect(applyObserved(null)).rejects.toMatchObject(bad('AiSensy has no bills for that time to read the rates from'));
+  });
+});
+
+describe('how many people a day', () => {
+  it('is AiSensy’s own count when it gives one, whatever it calls the tier', async () => {
+    jest.mocked(aisensyWallet).mockResolvedValue(wallet({ tier: 'tier_2', template_limit: '2000' }));
+    const view = await walletView(true);
+    expect(view).toMatchObject({ daily_limit: 2_000, daily_limit_state: 'LIMITED', tier: '2000', tier_source: 'AISENSY' });
+    expect(view).not.toHaveProperty('template_limit');
+    jest.mocked(aisensyWallet).mockResolvedValue(wallet({ tier: 'tier_2' }));
+    expect(await walletView(true)).toMatchObject({ daily_limit: null, daily_limit_state: 'UNKNOWN', tier: 'tier_2' });
   });
 });
 
@@ -407,7 +425,7 @@ describe('a campaign as its own page reads it', () => {
     expect(await whatsappStore.detail(campaign_id)).toMatchObject({ audience: null, skips: [], links: [], content: { whatsapp: { tracked: false, synced_at: null, wallet_before: null } } });
     await whatsappStore.launch(campaign_id, null);
     await runWhatsapp(campaign_id);
-    await WaCampaignModel.updateOne({ campaign_id }, { $set: { synced_at: new Date('2026-11-30T10:00:00Z'), sync_error: 'HTTP 500' } });
+    await WaCampaignModel.updateOne({ campaign_id }, { $set: { synced_at: new Date('2026-11-30T10:00:00Z'), sync_error: 'HTTP 500', billed_cost: 1.09, billed_messages: 1, billed_at: new Date('2026-11-30T10:00:00Z') } });
     expect(await whatsappStore.detail(campaign_id)).toMatchObject({
       audience: { name: 'Everyone' },
       skips: [{ reason: 'NO_NUMBER', count: 1 }],
@@ -422,6 +440,10 @@ describe('a campaign as its own page reads it', () => {
           buttons: [],
           msg_rate: 1.09,
           wallet_before: 1_000,
+          billed_cost: 1.09,
+          billed_messages: 1,
+          billed_at: '2026-11-30T10:00:00.000Z',
+          failures: [],
           repeat_every_days: 0,
           series_id: '',
           ignore_quiet: false,
@@ -435,6 +457,26 @@ describe('a campaign as its own page reads it', () => {
       },
     });
     expect(await whatsappStore.listIds(campaign_id)).toEqual([list.id]);
+  });
+
+  it('says why messages failed, each reason once and the most common first', async () => {
+    const { campaign_id } = await draftWhatsapp();
+    const failed = (n: number, reason: string, failure_code?: string) =>
+      WaCampaignRecipientModel.collection.insertMany(Array.from({ length: n }, () => ({ campaign_id, status: 'FAILED', reason, failure_code })) as never);
+    await failed(2, 'Not on WhatsApp', '');
+    await failed(2, 'Not delivered to maintain healthy ecosystem engagement', '131049');
+    await failed(1, 'This message was not delivered to maintain healthy ecosystem engagement.');
+    await WaCampaignRecipientModel.collection.insertMany([{ campaign_id, status: 'FAILED' }, { campaign_id, status: 'SENT', reason: 'x' }] as never);
+    expect((await whatsappStore.detail(campaign_id)).content.whatsapp).toMatchObject({
+      billed_cost: null,
+      billed_messages: 0,
+      billed_at: null,
+      failures: [
+        { code: '131049', reason: 'Not delivered to maintain healthy ecosystem engagement', count: 3 },
+        { code: '', reason: 'Not on WhatsApp', count: 2 },
+        { code: '', reason: '', count: 1 },
+      ],
+    });
   });
 
   it('one from before this page reads as it is', async () => {
@@ -452,7 +494,7 @@ describe('a campaign as its own page reads it', () => {
       created_at: new Date(),
       updated_at: new Date(),
     } as never);
-    await WaCampaignModel.collection.updateOne({ campaign_id: 'before' }, { $set: { 'buttons.0.url': null, 'buttons.0.value': null, sync_error: null, ignore_quiet: null, 'media.filename': null, tracked_links: null, wallet_before: null } });
+    await WaCampaignModel.collection.updateOne({ campaign_id: 'before' }, { $set: { 'buttons.0.url': null, 'buttons.0.value': null, sync_error: null, ignore_quiet: null, 'media.filename': null, tracked_links: null, wallet_before: null }, $unset: { billed_cost: 1, billed_messages: 1, billed_at: 1 } });
     expect((await whatsappStore.detail('before')).content).toMatchObject({
       whatsapp: { media: { url: 'https://cdn.test/a.jpg', filename: '' }, buttons: [{ index: 0, value: '', url: '' }], numbers: [{ name: 'Ravi', extension: '91', number: '9876500001' }], sync_error: '', ignore_quiet: false, audience: { kind: 'NUMBERS' } },
     });

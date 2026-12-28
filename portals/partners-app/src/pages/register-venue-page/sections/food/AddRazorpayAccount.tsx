@@ -3,8 +3,7 @@ import AddIcon from '@mui/icons-material/Add';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/shell';
 import type { FoodAccountMode } from '@duncit/venue-food';
-import ConnectionDialog from '../../../ecomm-brand-page/integrations/ConnectionDialog';
-import type { PartnerIntegration } from '../../../ecomm-brand-page/integrations/integrations.queries';
+import { ConnectionDialog, type PartnerIntegration } from '@duncit/brand-studio';
 
 interface Props {
   /** Picks the account just saved in the venue's food ordering. */

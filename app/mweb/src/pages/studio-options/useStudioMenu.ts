@@ -20,7 +20,6 @@ import { useStudioMode } from '../../StudioModeContext';
 import { useAutoPodCounts } from '../../hooks/useAutoPodCounts';
 import { usePublicFeatureFlags } from '../../hooks/useFeatureFlag';
 import { useTranslation } from '../../i18n/useTranslation';
-import { openPartnerPortal } from './openPartnerPortal';
 
 /** Where the Studio pages opened lately are remembered, per browser. */
 export const STUDIO_RECENT_KEY = 'mweb_studio_recent';
@@ -114,8 +113,7 @@ export function useStudioMenu(mode: PartnerStudioMode, roles: readonly string[],
       // Remembering recent pages is a convenience; opening the page is what matters.
     }
     if (entry.mode && entry.mode !== mode) setMode(entry.mode);
-    if (entry.item.path) navigate(entry.item.path);
-    else openPartnerPortal(entry.item.portal);
+    navigate(entry.item.path);
   };
 
   const toggleRecent = () => {

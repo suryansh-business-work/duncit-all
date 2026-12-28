@@ -98,7 +98,7 @@ describe('Studio Options screens', () => {
     const rendered = screen
       .getAllByTestId(/^studio-option-[a-z-]+$/)
       .map((row) => row.props.testID)
-      .filter((id: string) => !/-(external|info|count)$/.test(id));
+      .filter((id: string) => !/-(info|count)$/.test(id));
     expect(rendered).toEqual([
       // Every option, in group order: one with no screen here opens the Partner app.
       // Venue Smart's stay hidden: none of their flags is on until the server says so.
@@ -187,8 +187,6 @@ describe('Studio Options screens', () => {
     renderWithProviders(<BrandOptionsScreen />);
 
     expect(screen.getByTestId('brand-options-screen-title')).toHaveTextContent('Brand Options');
-    // The brand list is an app screen now, so it carries no "Opens in the Partner app" marker.
-    expect(screen.queryByTestId('studio-option-brands-external')).toBeNull();
 
     fireEvent.press(screen.getByTestId('studio-option-brands'));
     expect(mockNavigate).toHaveBeenCalledWith('BrandList');

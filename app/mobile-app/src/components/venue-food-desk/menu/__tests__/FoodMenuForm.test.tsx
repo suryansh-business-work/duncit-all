@@ -1,14 +1,15 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import {
   blankFoodLicences,
+  type FoodFormPart,
   type FoodMenuConfig,
   type FoodMenuVenue,
   type VenueFoodItem,
 } from '@duncit/utils';
 
-import { FoodMenuForm, type FoodScreenPart } from '@/components/venue-food-desk/menu/FoodMenuForm';
+import { FoodMenuForm } from '@/components/venue-food-desk/menu/FoodMenuForm';
 import { foodMenuTextValues } from '@/components/venue-food-desk/menu/foodMenuText';
-import { saveFoodMenu } from '@/services/venue-food-menu';
+import { saveFoodMenu, saveFoodSetup } from '@/services/venue-food-menu';
 import { renderWithProviders } from '@/utils/test-utils';
 
 // Finance's currency, the save request, the sticker request, the photo upload
@@ -17,7 +18,10 @@ import { renderWithProviders } from '@/utils/test-utils';
 jest.mock('@/hooks/usePublicFinance', () => ({
   usePublicFinance: () => ({ currency: '$', gstPct: 0 }),
 }));
-jest.mock('@/services/venue-food-menu', () => ({ saveFoodMenu: jest.fn() }));
+jest.mock('@/services/venue-food-menu', () => ({
+  saveFoodMenu: jest.fn(),
+  saveFoodSetup: jest.fn(),
+}));
 jest.mock('@/components/public-page/publicPageRequests', () => ({
   fetchTableStickersBase64: jest.fn(),
   shareBase64File: jest.fn(),
@@ -60,10 +64,17 @@ const venue = (over: Partial<FoodMenuVenue> = {}): FoodMenuVenue => ({
   food_menu: [DISH],
   food_licences: { ...blankFoodLicences, fssai_number: '12345678901234' },
   food_tables: ['1', '2'],
+  food_ordering: {
+    enabled: false,
+    razorpay_integration_id: 'rzp-1',
+    razorpay_linked: true,
+    discount_pct: 0,
+    tax_override: false,
+  },
   ...over,
 });
 
-const mount = (part: FoodScreenPart, over: Partial<FoodMenuVenue> = {}, config = CONFIG) => {
+const mount = (part: FoodFormPart, over: Partial<FoodMenuVenue> = {}, config = CONFIG) => {
   const onSaved = jest.fn();
   const view = renderWithProviders(
     <FoodMenuForm venue={venue(over)} config={config} part={part} onSaved={onSaved} />,
@@ -91,7 +102,12 @@ const SAVED_INPUT = {
       saving_display: 'AMOUNT',
     },
   ],
-  food_ordering: { enabled: false, discount_pct: 0, tax_override: false },
+  food_ordering: {
+    enabled: false,
+    razorpay_integration_id: 'rzp-1',
+    discount_pct: 0,
+    tax_override: false,
+  },
   food_licences: { ...blankFoodLicences, fssai_number: '12345678901234' },
   food_tables: ['1', '2'],
 };
@@ -228,7 +244,7 @@ describe('FoodMenuForm on the Food Menu', () => {
     expect(screen.getByTestId('food-menu-add').props['aria-disabled']).toBe(true);
   });
 
-  it("saves the owner's menu without the account, then shows the server's copy", async () => {
+  it("saves the owner's menu with the account it already has, then shows the server's copy", async () => {
     const saved = venue({ food_menu: [DISH, { ...DISH, id: 'd2', name: 'Chai' }] });
     jest.mocked(saveFoodMenu).mockResolvedValueOnce(saved);
     const { onSaved } = mount('menu');
@@ -257,8 +273,7 @@ describe('FoodMenuForm on the Food Menu', () => {
     fireEvent.press(screen.getByTestId('food-menu-save'));
 
     expect(await screen.findByTestId('food-menu-notice')).toHaveTextContent(
-      'Check Food Settings first: No Razorpay account is linked yet',
-      { exact: false },
+      'Check Food Settings first: Pick a Razorpay account before taking food orders',
     );
     expect(saveFoodMenu).not.toHaveBeenCalled();
     expect(onSaved).not.toHaveBeenCalled();
@@ -288,6 +303,23 @@ describe('FoodMenuForm on the Food Menu', () => {
     expect(onSaved).not.toHaveBeenCalled();
     expect(screen.getByTestId('food-dish-0')).toBeOnTheScreen();
     expect(screen.getByTestId('food-menu-save').props['aria-disabled']).toBe(false);
+  });
+});
+
+describe('FoodMenuForm before the venue is approved', () => {
+  it('shows the dishes with the settings and saves them with the venue setup', async () => {
+    const saved = venue({ status: 'SUBMITTED' });
+    jest.mocked(saveFoodSetup).mockResolvedValueOnce(saved);
+    const { onSaved } = mount('all', { status: 'SUBMITTED' });
+
+    expect(screen.getByTestId('food-menu-offers-food')).toBeOnTheScreen();
+    expect(screen.getByTestId('food-dish-0')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('food-menu-save'));
+
+    await waitFor(() => expect(onSaved).toHaveBeenCalledWith(saved));
+    expect(saveFoodSetup).toHaveBeenCalledWith('v1', SAVED_INPUT);
+    expect(saveFoodMenu).not.toHaveBeenCalled();
+    expect(screen.getByTestId('food-menu-notice')).toHaveTextContent('Food settings saved');
   });
 });
 

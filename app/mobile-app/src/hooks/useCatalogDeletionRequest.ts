@@ -21,8 +21,9 @@ export type DeletionPreview = ResultOf<
   typeof CatalogDeletionPreviewDocument
 >['catalogDeletionPreview'];
 
-/** The approved brand to delete. */
+/** The approved brand (or product, when `kind` says so) to delete. */
 export interface BrandDeletionTarget {
+  kind?: CatalogDeletionKind;
   id: string;
   name: string;
 }
@@ -34,7 +35,7 @@ const MODE_ENUM: Readonly<Record<DeletionMode, CatalogDeletionMode>> = {
 };
 
 /**
- * Deleting a LIVE brand: what it would affect (running orders, open returns,
+ * Deleting a LIVE brand or product: what it would affect (running orders, open returns,
  * the date window), then the request the Products team reviews. RN twin of the
  * Partner app's DeletionRequestDialog.
  */
@@ -44,17 +45,18 @@ export function useCatalogDeletionRequest(target: BrandDeletionTarget) {
   const [previewError, setPreviewError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const targetId = target.id;
+  const kind = target.kind ?? CatalogDeletionKind.Brand;
 
   const load = useCallback(async () => {
     setPreview(null);
     setPreviewError(null);
     const data = await graphqlRequest(
       CatalogDeletionPreviewDocument,
-      { kind: CatalogDeletionKind.Brand, targetId },
+      { kind, targetId },
       { auth: true },
     );
     setPreview(data.catalogDeletionPreview);
-  }, [targetId]);
+  }, [kind, targetId]);
   const { refetch } = useReloadableQuery(load, {
     onError: (err) =>
       setPreviewError(toErrorMessage(err, t('partners.deletionRequest.previewUnavailable'))),
@@ -64,10 +66,7 @@ export function useCatalogDeletionRequest(target: BrandDeletionTarget) {
   const submit = async (values: DeletionRequestValues) => {
     setBusy(true);
     try {
-      const input = toDeletionRequestInput(
-        { kind: CatalogDeletionKind.Brand, id: targetId },
-        values,
-      );
+      const input = toDeletionRequestInput({ kind, id: targetId }, values);
       await graphqlRequest(
         RequestCatalogDeletionDocument,
         { input: { ...input, mode: MODE_ENUM[values.mode] } },

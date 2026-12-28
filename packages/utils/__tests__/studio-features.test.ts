@@ -29,7 +29,7 @@ describe('hiddenVenueFlags', () => {
   it('keeps setup, bookings, requests and money always on', () => {
     const always = STUDIO_OPTION_LIST.VENUE.filter((option) => !option.optional).map((option) => option.key);
     expect(always).toEqual([
-      'dashboard', 'venues', 'plans', 'features', 'type-capacity', 'amenities', 'leaves', 'fees', 'price-rules', 'settings', 'publish',
+      'dashboard', 'venues', 'plans', 'features', 'type-capacity', 'opening-hours', 'amenities', 'leaves', 'fees', 'price-rules', 'settings', 'publish',
       'verification', 'pods', 'calendar', 'chat', 'slot-requests', 'pod-requests', 'change-requests', 'auto-pods', 'earnings', 'withdrawal',
     ]);
   });

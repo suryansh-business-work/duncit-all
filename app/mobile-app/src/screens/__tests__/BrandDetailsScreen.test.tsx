@@ -1,8 +1,7 @@
-import { Linking } from 'react-native';
-import { fireEvent, screen } from '@testing-library/react-native';
-import { partnerPortalUrl } from '@duncit/onboarding';
+import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import { BrandShippingMode, EcommBrandStatus } from '@/generated/graphql/graphql';
+import { BrandAnalyticsDocument, BrandChangeLogsDocument } from '@/graphql/brand-console';
 import { MyBrandDetailsDocument } from '@/graphql/brand-list';
 import { BrandDetailsScreen } from '@/screens/BrandDetailsScreen';
 import { graphqlRequest } from '@/services/graphql.client';
@@ -59,21 +58,17 @@ describe('BrandDetailsScreen', () => {
     expect(screen.getByTestId('brand-details-products')).toBeTruthy();
   });
 
-  it('opens setup, products, settings and the connect step in the Partner app, and warehouses here', async () => {
-    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+  it('opens setup, products, warehouses and the connect step', async () => {
     mockRequest.mockResolvedValue({ myEcommBrand: BRAND });
     renderWithProviders(<BrandDetailsScreen />);
     fireEvent.press(await screen.findByTestId('brand-details-setup'));
-    expect(open).toHaveBeenCalledWith(partnerPortalUrl('/ecomm-brand/b1/edit'));
+    expect(mockNavigate).toHaveBeenLastCalledWith('BrandWizard', { id: 'b1' });
     fireEvent.press(screen.getByTestId('brand-details-products'));
-    expect(open).toHaveBeenCalledWith(partnerPortalUrl('/ecomm-brand/b1/products'));
-    fireEvent.press(screen.getByTestId('brand-details-settings'));
-    expect(open).toHaveBeenCalledWith(partnerPortalUrl('/ecomm-brand/b1/settings'));
+    expect(mockNavigate).toHaveBeenLastCalledWith('BrandProducts', { brandId: 'b1' });
     fireEvent.press(screen.getByTestId('brand-details-connect'));
-    expect(open).toHaveBeenCalledWith(partnerPortalUrl('/ecomm-brand/b1/edit?step=integration'));
+    expect(mockNavigate).toHaveBeenLastCalledWith('BrandWizard', { id: 'b1', step: 'integration' });
     fireEvent.press(screen.getByTestId('brand-details-warehouses'));
-    expect(mockNavigate).toHaveBeenCalledWith('BrandWarehouses');
-    open.mockRestore();
+    expect(mockNavigate).toHaveBeenLastCalledWith('BrandWarehouses', { brandId: 'b1' });
   });
 
   it('hides products and the connect step on a ready brand still in setup', async () => {
@@ -146,5 +141,127 @@ describe('BrandDetailsScreen', () => {
     mockRequest.mockResolvedValueOnce({ myEcommBrand: BRAND });
     fireEvent.press(screen.getByTestId('brand-details-retry'));
     expect(await screen.findByTestId('brand-details-header')).toBeTruthy();
+  });
+});
+
+describe('its sales and its activity log', () => {
+  const ANALYTICS = {
+    days: 30,
+    since: '2026-11-28T00:00:00.000Z',
+    orders: 12,
+    units_sold: 15,
+    gross_revenue: 150000,
+    net_earnings: 120000,
+    average_order_value: 12500,
+    product_views: 900,
+    product_clicks: 80,
+    total_products: 5,
+    live_products: 2,
+    trend: [
+      { date: '2026-12-26', orders: 4, gross_revenue: 50000 },
+      { date: '2026-12-27', orders: 8, gross_revenue: 100000 },
+    ],
+    top_products: [
+      { product_id: 'p1', name: 'Collar', units_sold: 9, gross_revenue: 90000, net_earnings: 7200 },
+    ],
+  };
+  const LOG = {
+    id: 'l1',
+    field: 'tagline',
+    field_label: 'Tagline',
+    old_value: '',
+    new_value: 'Pet things',
+    action: 'UPDATE',
+    actor_type: 'OWNER',
+    actor_name: 'Asha',
+    source: 'NATIVE',
+    created_at: '2026-12-01T10:00:00.000Z',
+  };
+  type Vars = Record<string, unknown>;
+  const answer = (doc: unknown, reply: (vars: Vars) => unknown) =>
+    mockRequest.mockImplementation((sent: unknown, vars: Vars) =>
+      Promise.resolve().then(() => (sent === doc ? reply(vars) : { myEcommBrand: BRAND })),
+    );
+  const sentTo = (doc: unknown) =>
+    mockRequest.mock.calls.filter(([sent]) => sent === doc).map(([, vars]) => vars);
+  const openTab = async (tab: string) =>
+    fireEvent.press(await screen.findByTestId(`brand-details-tab-${tab}`));
+
+  it('shows the last 30 days, then the window picked', async () => {
+    answer(BrandAnalyticsDocument, ({ days }) => ({
+      brandAnalytics:
+        days === 7 ? { ...ANALYTICS, days: 7, orders: 0, trend: [], top_products: [] } : ANALYTICS,
+    }));
+    renderWithProviders(<BrandDetailsScreen />);
+    await openTab('analytics');
+    expect(screen.queryByTestId('brand-go-live')).toBeNull();
+    expect(await screen.findByTestId('brand-analytics-tile-gross')).toHaveTextContent(/₹1,50,000/);
+    expect(screen.getByTestId('brand-analytics-tile-live')).toHaveTextContent(/2 of 5/);
+    expect(screen.getByTestId('brand-analytics-trend').props['aria-label']).toMatch(
+      /last 30 days: 12 in total, at most 8/,
+    );
+    expect(screen.getByTestId('brand-analytics-top')).toHaveTextContent(
+      /CollarUnits sold: 9 · Gross sales: ₹90,000 · Net earnings: ₹7,200/,
+    );
+    expect(screen.queryByTestId('brand-analytics-none')).toBeNull();
+    fireEvent.press(screen.getByTestId('brand-analytics-window-7'));
+    expect(await screen.findByTestId('brand-analytics-none')).toHaveTextContent(/last 7 days/);
+    expect(screen.getByTestId('brand-analytics-top')).toHaveTextContent(/No products sold/);
+    expect(sentTo(BrandAnalyticsDocument)).toEqual([
+      { brandId: 'b1', days: 30 },
+      { brandId: 'b1', days: 7 },
+    ]);
+  });
+
+  it('retries sales that would not load, and keeps the last figures when a window fails', async () => {
+    let reads = 0;
+    answer(BrandAnalyticsDocument, ({ days }) => {
+      reads += 1;
+      if (reads === 1 || days === 90) throw new Error('Server down');
+      return { brandAnalytics: ANALYTICS };
+    });
+    renderWithProviders(<BrandDetailsScreen />);
+    await openTab('analytics');
+    expect(await screen.findByTestId('brand-analytics-error')).toHaveTextContent(/Server down/);
+    fireEvent.press(screen.getByTestId('brand-analytics-retry'));
+    expect(await screen.findByTestId('brand-analytics-tile-orders')).toHaveTextContent(/12/);
+    fireEvent.press(screen.getByTestId('brand-analytics-window-90'));
+    expect(await screen.findByTestId('brand-analytics-stale')).toHaveTextContent('Server down');
+    expect(screen.getByTestId('brand-analytics-tile-orders')).toBeTruthy();
+  });
+
+  it('lists every change with who made it, page by page and by search', async () => {
+    answer(BrandChangeLogsDocument, () => ({
+      entityChangeLogsTable: { total: 45, page_size: 20, rows: [LOG] },
+    }));
+    renderWithProviders(<BrandDetailsScreen />);
+    await openTab('logs');
+    const row = await screen.findByTestId('brand-log-l1');
+    expect(row).toHaveTextContent(/TaglineUpdatedOld value: —New value: Pet things/);
+    expect(row).toHaveTextContent(/Asha · Owner · App/);
+    fireEvent.press(screen.getByTestId('brand-logs-pager-next'));
+    await waitFor(() => expect(sentTo(BrandChangeLogsDocument)).toHaveLength(2));
+    fireEvent.changeText(screen.getByTestId('brand-logs-search'), 'tag');
+    await waitFor(() => expect(sentTo(BrandChangeLogsDocument)).toHaveLength(3));
+    expect(sentTo(BrandChangeLogsDocument).map((vars) => vars.query)).toMatchObject([
+      { page: 1, sort_by: 'created_at' },
+      { page: 2 },
+      { page: 1, search: 'tag' },
+    ]);
+    expect(sentTo(BrandChangeLogsDocument)[0].entityId).toBe('b1');
+  });
+
+  it('says when nothing was changed yet, or the log would not load', async () => {
+    let reads = 0;
+    answer(BrandChangeLogsDocument, () => {
+      reads += 1;
+      if (reads === 1) throw new Error('Server down');
+      return { entityChangeLogsTable: { total: 0, page_size: 20, rows: [] } };
+    });
+    renderWithProviders(<BrandDetailsScreen />);
+    await openTab('logs');
+    expect(await screen.findByTestId('brand-logs-error')).toHaveTextContent(/Server down/);
+    fireEvent.press(screen.getByTestId('brand-logs-retry'));
+    expect(await screen.findByTestId('brand-logs-empty')).toHaveTextContent(/No changes recorded/);
   });
 });

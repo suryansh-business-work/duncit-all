@@ -32,7 +32,7 @@ const campaigns = jest.mocked(listCampaigns);
 const outcome = jest.mocked(campaignOutcome);
 
 const campaign = (name: string, id: string): AisensyCampaign => ({ id, name, status: 'LIVE', template_name: 't', type: 'API', media_url: '', media_filename: '' });
-const contact = (over: Partial<AisensyContactOutcome>): AisensyContactOutcome => ({ number: '', sent_at: null, delivered_at: null, read_at: null, failure_reason: '', ...over });
+const contact = (over: Partial<AisensyContactOutcome>): AisensyContactOutcome => ({ number: '', sent_at: null, delivered_at: null, read_at: null, failed_at: null, failure_code: '', failure_reason: '', ...over });
 const heard = (by: Partial<Record<AisensyOutcome, AisensyContactOutcome[]>>) => outcome.mockImplementation((_id, which) => Promise.resolve(by[which] ?? []));
 
 beforeEach(() => {
@@ -74,7 +74,7 @@ describe('reconcileRows', () => {
       DELIVERED: [contact({ number: a.destination, delivered_at })],
       READ: [contact({ number: b.destination, read_at })],
       CLICKED: [contact({ number: c.destination })],
-      FAILED: [contact({ number: d.destination, failure_reason: 'Not on WhatsApp' })],
+      FAILED: [contact({ number: d.destination, failed_at: ago(40 * MINUTE), failure_code: '131026', failure_reason: 'Not on WhatsApp' })],
     });
     const results = await reconcileRows([a, b, c, d], NOW);
     expect(outcome.mock.calls.map((call) => call[1])).toEqual(['DELIVERED', 'READ', 'REPLIED', 'CLICKED', 'FAILED']);
@@ -84,7 +84,7 @@ describe('reconcileRows', () => {
     expect((await rowNow(b._id)).read_at).toEqual(read_at);
     // A click proves it was read; AiSensy gives no time for it, so it is the moment it was asked.
     expect((await rowNow(c._id)).read_at).toEqual(NOW);
-    expect(await rowNow(d._id)).toMatchObject({ failure_reason: 'Not on WhatsApp', provider_status: 'FAILED' });
+    expect(await rowNow(d._id)).toMatchObject({ failed_at: ago(40 * MINUTE), failure_code: '131026', failure_reason: 'Not on WhatsApp', provider_status: 'FAILED' });
     expect((await rowNow(a._id)).delivery_events[0]).toMatchObject({ source: 'RECONCILE', detail: 'DELIVERED' });
     for (const row of await Promise.all([a, b, c, d].map((one) => rowNow(one._id)))) expect(row).toMatchObject({ last_checked_at: NOW, check_error: '' });
   });

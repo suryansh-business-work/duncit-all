@@ -1,6 +1,11 @@
 import type { ComponentProps } from 'react';
 import type { MaterialIcons } from '@expo/vector-icons';
-import { anyVenueCameraOn, VENUE_SMART_FLAGS, type VenueSmartFlagKey } from '@duncit/utils';
+import {
+  anyVenueCameraOn,
+  liveDeskOn,
+  VENUE_SMART_FLAGS,
+  type VenueSmartFlagKey,
+} from '@duncit/utils';
 
 type IsOn = (flag: VenueSmartFlagKey) => boolean;
 
@@ -8,6 +13,7 @@ type IsOn = (flag: VenueSmartFlagKey) => boolean;
 export type MoreTarget =
   | {
       stack:
+        | 'VenueSmartLiveDesk'
         | 'VenueSmartCameras'
         | 'VenueSmartDevices'
         | 'VenueSmartInsights'
@@ -32,6 +38,14 @@ const always = () => true;
 
 /** More's rows, top to bottom: the switched-on Venue Smart settings, then the plan, Venue Studio and the account. */
 export const MORE_ROWS: readonly MoreRow[] = [
+  {
+    key: 'live-desk',
+    labelKey: 'mweb.studioOptions.smartLiveDesk',
+    hintKey: 'mweb.studioOptions.smartLiveDeskHint',
+    icon: 'monitor',
+    target: { stack: 'VenueSmartLiveDesk' },
+    shown: liveDeskOn,
+  },
   {
     key: 'cameras',
     labelKey: 'venueSmart.more.cameras',

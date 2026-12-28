@@ -708,6 +708,7 @@ export {
   toFoodMenuSaveInput,
   toVenueFoodInput,
   UPDATE_VENUE_FOOD_MENU_MUTATION,
+  UPDATE_VENUE_FOOD_SETUP_MUTATION,
   type FoodDishValues,
   type FoodMenuConfig,
   type FoodMenuFormValues,
@@ -724,7 +725,7 @@ export {
   foodTablesToValues,
 } from './venue-food-menu';
 // Food Menu vs Food Settings: which half of the food block a page draws.
-export { hiddenFoodErrorKey, hiddenFoodErrorMessage, type FoodFormPart } from './food-form-part';
+export { editableFoodPart, hiddenFoodErrorKey, hiddenFoodErrorMessage, type FoodFormPart } from './food-form-part';
 // A dish's struck-through MRP and its saving label — display only, never charged.
 export {
   FOOD_CURRENCY_QUERY,
@@ -3717,12 +3718,18 @@ export {
   DEFAULT_BRAND_ANALYTICS_WINDOW,
   actionOptions as brandLogActionOptions,
   actorOptions as brandLogActorOptions,
+  brandAnalyticsTiles,
+  brandLogCard,
+  brandTrendSummary,
   labelOf as brandLogLabelOf,
   sourceOptions as brandLogSourceOptions,
   trendBarPercents,
   trendPeak,
+  type BrandAnalyticsFigures,
   type BrandAnalyticsPoint,
+  type BrandAnalyticsTile,
   type BrandAnalyticsWindow,
+  type BrandLogSource,
   type BrandChangeAction,
   type BrandChangeActorType,
   type BrandChangeSource,
@@ -3751,6 +3758,15 @@ export {
   type VenueCameraKind,
   type VenueSmartFlagKey,
 } from './venue-smart-flags';
+export {
+  LIVE_DESK_FLAGS,
+  LIVE_DESK_ORDERS_SHOWN,
+  LIVE_DESK_REFRESH_MS,
+  liveDeskOn,
+  liveDeskPaidMethods,
+  liveDeskWaitedMinutes,
+  liveDeskWaitingOrders,
+} from './venue-live-desk';
 // Reviews & ratings: a guest's Duncit feedback on a venue (mWeb + the Duncit app).
 export {
   VENUE_FEEDBACK_CATEGORIES,
@@ -4140,3 +4156,4 @@ export {
   type NotetakerMeetingActions,
   type NotetakerMeetingFacts,
 } from './notetaker-meeting';
+export { duplicateCategoryRows, EMPTY_CATEGORY, isCompleteCategory, type AdminCategoryValue } from './category-rows';

@@ -11,20 +11,13 @@ import { SURFACE_SX } from '../../theme';
 import { useSelectedVenue } from '../../hooks/useSelectedVenue';
 import { useTranslation } from '../../i18n/useTranslation';
 import { MY_VENUES_SWITCHER } from '../venue-manage-page/queries';
-import { openPartnerPortal } from '../studio-options/openPartnerPortal';
-
-/** A venue's application status, as a chip colour. */
-function statusColor(status: string | null | undefined): 'success' | 'error' | 'warning' {
-  if (status === 'APPROVED') return 'success';
-  if (status === 'REJECTED') return 'error';
-  return 'warning';
-}
+import { venueStatusColor } from './venueStatusColor';
 
 /**
  * Venue Options → Your Venues: every venue the owner runs — name, city and
  * status. Tapping one makes it THE venue (remembered for every venue page)
- * and opens its dashboard; Add and Edit open the registration wizard in the
- * Partner app, the same one the Partner console's venue list opens.
+ * and opens its dashboard; Add and Edit open the registration form here,
+ * the same one the Partner app opens.
  */
 export default function VenueListPage() {
   const { t } = useTranslation();
@@ -63,13 +56,13 @@ export default function VenueListPage() {
                     <Typography noWrap variant="caption" sx={{ color: 'text.secondary' }}>{venue.city}</Typography>
                   )}
                 </Box>
-                {venue.status && <Chip size="small" label={venue.status} color={statusColor(venue.status)} />}
+                {venue.status && <Chip size="small" label={venue.status} color={venueStatusColor(venue.status)} />}
               </ListItemButton>
               <DuncitButton
                 size="small"
                 variant="text"
                 startIcon={<EditRoundedIcon />}
-                onClick={() => openPartnerPortal(`/register-venue/${venue.id}`)}
+                onClick={() => navigate(`/register-venue/${venue.id}`)}
                 aria-label={`${t('mweb.studioOptions.editVenue')} ${venueLabel(venue, untitled)}`}
                 data-testid={`venue-list-edit-${venue.id}`}
               >
@@ -92,7 +85,7 @@ export default function VenueListPage() {
             size="small"
             variant="contained"
             startIcon={<AddRoundedIcon />}
-            onClick={() => openPartnerPortal('/register-venue/new')}
+            onClick={() => navigate('/register-venue/new')}
             data-testid="venue-list-add"
           >
             {t('mweb.studioOptions.addVenue')}

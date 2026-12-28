@@ -8,7 +8,8 @@ const CATALOGUE = resolve(__dirname, "../../../../../../../packages/utils/src/st
 describe("STUDIO_APP_FLAGS", () => {
   it("names exactly the app flags the Studio catalogue gates its options with", () => {
     const source = readFileSync(CATALOGUE, "utf8");
-    const catalogueFlags = [...source.matchAll(/appFlag: '([a-z_]+)'/g)].map((match) => match[1]).sort();
+    // Type & Capacity and Opening hours were one page: they share its flag, so a flag switched off keeps hiding both.
+    const catalogueFlags = [...new Set([...source.matchAll(/appFlag: '([a-z_]+)'/g)].map((match) => match[1]))].sort();
     expect(catalogueFlags).toHaveLength(14);
     expect(STUDIO_APP_FLAGS.map((flag) => flag.key).sort()).toEqual(catalogueFlags);
   });

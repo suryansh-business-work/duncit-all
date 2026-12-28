@@ -1,4 +1,5 @@
 import { gql } from '@apollo/client';
+import type { VenueSpaceLimits } from '@duncit/forms/schemas';
 import type { VenueFoodDiet, VenueFoodSpiceLevel } from '../detail/queries';
 
 /**
@@ -17,6 +18,12 @@ export const VENUE_REGISTRATION_CONFIG = gql`
       venue_types
       doc_types
       capacity_item_limit
+      space_kinds
+      space_kind_other_max_length
+      space_label_max_length
+      space_capacity_max
+      table_label_max_length
+      table_seats_max
       category_limit
       amenities
       facilities
@@ -137,10 +144,9 @@ export const SET_VENUE_ACTIVE = gql`
   }
 `;
 
-export interface VenueRegistrationConfig {
+export interface VenueRegistrationConfig extends VenueSpaceLimits {
   venue_types: string[];
   doc_types: string[];
-  capacity_item_limit: number;
   /** The most categories one venue may belong to. */
   category_limit: number;
   amenities: string[];

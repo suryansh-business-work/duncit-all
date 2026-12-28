@@ -95,15 +95,51 @@ describe('SHELL_FOOD_TAX_SLICE', () => {
   });
 });
 
+describe('NATIVE_BRAND_STUDIO_SLICE', () => {
+  const PARTNER_PAGES = [
+    'a11y', 'common', 'ecommBrandPage', 'brandDetails', 'brandWizard', 'brandPicker', 'integrations', 'deletionRequest',
+    'deletionRefunds', 'returns', 'orders', 'warehouses', 'listProductsPage', 'productSettings',
+  ].map((page) => `partners.${page}.`);
+  const PREFIXES = [...PARTNER_PAGES, 'adRequest.', 'packaging.', 'shell.common.', 'shell.brandConsole.'];
+  const SINGLE_KEYS = new Set([
+    'partners.becomeHostPage.upload',
+    'partners.venueAvailabilityPage.back',
+    'partners.venueAvailabilityPage.next',
+    'shell.nav.documents',
+    'shell.nav.orders',
+    'shell.nav.settings',
+    'shell.a11y.loading',
+  ]);
+
+  it('is exactly the Partner app words of the brand pages the apps draw, unchanged', () => {
+    const slice = flattenCatalogue(bundles.NATIVE_BRAND_STUDIO_SLICE);
+    const all = {
+      ...flattenCatalogue(bundles.AD_REQUEST_BUNDLE),
+      ...flattenCatalogue(bundles.PACKAGING_BUNDLE),
+      ...flattenCatalogue(SHELL_BUNDLE),
+      ...flattenCatalogue(bundles.PARTNERS_BUNDLE),
+    };
+    const expected = Object.keys(all).filter((key) => SINGLE_KEYS.has(key) || PREFIXES.some((prefix) => key.startsWith(prefix)));
+    expect(Object.keys(slice).sort()).toEqual(expected.sort());
+    for (const key of [...expected, ...SINGLE_KEYS]) expect(slice[key], key).toBe(all[key]);
+  });
+});
+
 describe('NATIVE_STUDIO_SETUP_SLICE', () => {
   const PREFIXES = [
     'venuePricing.',
     'shell.foodTax.',
     'shell.bannerKit.',
     'shell.podBanners.',
+    'shell.richText.',
     'shell.common.',
+    'shell.a11y.',
+    'partners.a11y.',
+    'partners.page.',
+    'partners.venueListingsPage.',
     'partners.mcp.',
     'partners.venueSetup.',
+    'partners.venueSpaces.',
     'partners.registerVenuePage.',
     'partners.common.',
   ];
@@ -124,6 +160,24 @@ describe('NATIVE_STUDIO_SETUP_SLICE', () => {
     const slice = flattenCatalogue(bundles.NATIVE_STUDIO_SETUP_SLICE);
     for (const key of Object.keys(flattenCatalogue(bundles.SHELL_FOOD_TAX_SLICE))) expect(slice[key]).toBeDefined();
     expect(Object.keys(slice).some((key) => key.startsWith('shell.bannerKit.'))).toBe(true);
+  });
+});
+
+describe('VENUE_SPACES_SLICE', () => {
+  it('is exactly the spaces editor’s words from the Partner app, unchanged', () => {
+    const all = Object.entries(flattenCatalogue(bundles.PARTNERS_BUNDLE));
+    const expected = all.filter(([key]) => key.startsWith('partners.venueSpaces.') || key.startsWith('partners.venueSetup.'));
+    expect(expected.length).toBeGreaterThan(0);
+    expect(flattenCatalogue(bundles.VENUE_SPACES_SLICE)).toEqual(Object.fromEntries(expected));
+  });
+});
+
+describe('VENUE_LIVE_DESK_SLICE', () => {
+  it('is exactly Live Desk’s words from the web floor bundle, unchanged', () => {
+    const all = Object.entries(flattenCatalogue(bundles.VENUE_SMART_WEB_FLOOR_BUNDLE));
+    const expected = all.filter(([key]) => key.startsWith('venueSmartWebFloor.liveDesk.'));
+    expect(expected.length).toBeGreaterThan(0);
+    expect(flattenCatalogue(bundles.VENUE_LIVE_DESK_SLICE)).toEqual(Object.fromEntries(expected));
   });
 });
 

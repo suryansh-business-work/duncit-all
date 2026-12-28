@@ -44,6 +44,8 @@ export const UPI_ID: RegExp;
 export const BANK_ACCOUNT_NUMBER: RegExp;
 /** A secure absolute link — what a vendor API address must be (ShipRocket's sandbox URL). */
 export const HTTPS_URL: RegExp;
+/** A link rich text may carry: a complete http, https, mailto or tel address. */
+export const RICH_TEXT_LINK: RegExp;
 /** A four-digit calendar year, as a brand types the year it was established. */
 export const YEAR_4: RegExp;
 /** A brand's payout UPI id as the Partner brand wizard accepts it — looser than UPI_ID on purpose. */
@@ -57,6 +59,8 @@ export const HSN_CODE: RegExp;
 export const GSTIN: RegExp;
 /** Indian PAN (Permanent Account Number) — 5 letters, 4 digits, 1 letter, uppercase. */
 export const PAN: RegExp;
+/** The name on a bank account: words of letters, one space apart. */
+export const ACCOUNT_HOLDER_NAME: RegExp;
 /** Aadhaar number shape — 12 digits, first 2–9. Use isAadhaar for the checksum too. */
 export const AADHAAR: RegExp;
 /** Indian driving licence, separators removed — `MH0220080012345` (state, RTO, year, serial). */

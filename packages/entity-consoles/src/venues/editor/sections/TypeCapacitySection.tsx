@@ -1,12 +1,12 @@
 import { useEffect } from 'react';
 import { Grid, MenuItem, Stack } from '@mui/material';
 import CategoryIcon from '@mui/icons-material/Category';
+import { VenueSpacesEditor } from '@duncit/availability-calendar';
 import { RhfTextField } from '@duncit/forms';
+import { spacesTotal } from '@duncit/forms/schemas';
 import { useTranslation } from '@duncit/shell';
 import { useWatch, type Control, type UseFormSetValue } from 'react-hook-form';
 import SectionCard from '../../detail/SectionCard';
-import CapacityItemsField from '../fields/CapacityItemsField';
-import { capacityTotal } from '../mappers';
 import type { VenueRegistrationConfig } from '../queries';
 import type { VenueFormValues } from '../types';
 import { sectionAnchor } from './venue-editor-sections';
@@ -33,7 +33,7 @@ export default function TypeCapacitySection({
   const { t } = useTranslation();
   const spaces = useWatch({ control, name: 'capacity_items' });
   const derived = spaces.length > 0;
-  const total = capacityTotal(spaces);
+  const total = spacesTotal(spaces);
 
   useEffect(() => {
     if (derived) setValue('capacity', total, { shouldDirty: true, shouldValidate: true });
@@ -77,7 +77,12 @@ export default function TypeCapacitySection({
           </Grid>
         </Grid>
 
-        <CapacityItemsField control={control} limit={config.capacity_item_limit} />
+        <VenueSpacesEditor
+          spaces={spaces}
+          limits={config}
+          mayBeEmpty
+          onChange={(next) => setValue('capacity_items', next, { shouldDirty: true, shouldValidate: true })}
+        />
       </Stack>
     </SectionCard>
   );

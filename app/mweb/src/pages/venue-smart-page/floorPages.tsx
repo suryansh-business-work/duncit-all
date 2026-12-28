@@ -3,6 +3,7 @@ import { useFloorCopy } from '@duncit/venue-smart/common';
 import { VenueSmartCamera, VenueSmartCameras } from '@duncit/venue-smart/cameras';
 import { VenueSmartDevices } from '@duncit/venue-smart/devices';
 import { VenueSmartInsights } from '@duncit/venue-smart/insights';
+import { VenueSmartLiveDesk } from '@duncit/venue-smart/live-desk';
 import { useReputationCopy, VenueSmartReputation } from '@duncit/venue-smart/reputation';
 import { VenueSmartTable, VenueSmartTables } from '@duncit/venue-smart/tables';
 import { useTabParamValue } from '@duncit/tabs';
@@ -11,6 +12,17 @@ import DetailFrame from './DetailFrame';
 import SmartFrame from './SmartFrame';
 import { useVenueSmartHost } from './useVenueSmartHost';
 import { venueLiveServer } from './venueLiveServer';
+
+/** /venues/smart/live-desk: the picked venue right now — guests, tables, the live camera, sales and waiting orders (@duncit/venue-smart/live-desk). */
+export function VenueSmartLiveDeskPage() {
+  const { t } = useFloorCopy();
+  const host = useVenueSmartHost();
+  return (
+    <SmartFrame option="smart-live-desk" info={t('venueSmartWebFloor.nav.liveDeskHint')}>
+      {(venueId) => <VenueSmartLiveDesk venueId={venueId} live={venueLiveServer} {...host} />}
+    </SmartFrame>
+  );
+}
 
 /** /venues/smart/tables: the picked venue's floor plan (@duncit/venue-smart/tables). */
 export function VenueSmartTablesPage() {

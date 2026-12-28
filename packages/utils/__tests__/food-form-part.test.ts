@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { hiddenFoodErrorKey, hiddenFoodErrorMessage } from '../src/food-form-part';
+import { editableFoodPart, hiddenFoodErrorKey, hiddenFoodErrorMessage } from '../src/food-form-part';
 
 /** react-hook-form files each refusal as `{ type, message, ref }`, nested like the values. */
 const refusal = (message: string) => ({ type: 'custom', message, ref: { name: 'field' } });
@@ -49,5 +49,23 @@ describe('hiddenFoodErrorKey', () => {
   it('points the Food Menu at Food Settings, and Food Settings at the Food Menu', () => {
     expect(hiddenFoodErrorKey('menu')).toBe('venueFoodOwner.menu.fixInSettings');
     expect(hiddenFoodErrorKey('settings')).toBe('venueFoodOwner.menu.fixInMenu');
+  });
+});
+
+describe('editableFoodPart', () => {
+  it('draws each page its own half once the venue is approved', () => {
+    expect(editableFoodPart('APPROVED', 'menu', 'owner')).toBe('menu');
+    expect(editableFoodPart('APPROVED', 'settings', 'owner')).toBe('settings');
+    expect(editableFoodPart('APPROVED', 'all', 'admin')).toBe('all');
+  });
+
+  it('gives the owner dishes and settings together on Food Settings before approval', () => {
+    expect(editableFoodPart('SUBMITTED', 'settings', 'owner')).toBe('all');
+    expect(editableFoodPart('DRAFT', 'all', 'owner')).toBe('all');
+  });
+
+  it('draws nothing on the Food Menu, or for a console editor, before approval', () => {
+    expect(editableFoodPart('DRAFT', 'menu', 'owner')).toBeNull();
+    expect(editableFoodPart('SUBMITTED', 'all', 'admin')).toBeNull();
   });
 });

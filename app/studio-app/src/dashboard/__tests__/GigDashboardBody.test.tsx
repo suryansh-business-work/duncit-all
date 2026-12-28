@@ -1,6 +1,5 @@
-import { Linking } from 'react-native';
+import { StackActions } from '@react-navigation/native';
 import { fireEvent, screen } from '@testing-library/react-native';
-import { partnerPortalUrl } from '@duncit/onboarding';
 import { STUDIO_SHARED_SECTIONS, type StudioOptionItem } from '@duncit/utils';
 
 import { renderWithProviders } from '@/utils/test-utils';
@@ -27,13 +26,11 @@ beforeEach(() => {
   jest.clearAllMocks();
 });
 
-it('opens a gig option the app has no screen for in the Partner console', () => {
-  const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
-  mockOptions = gigOptions(['gigs-browse', { route: undefined, portal: '/gigs' }]);
+it('opens a gig option on its own screen, pushed so Back returns here', () => {
+  mockOptions = gigOptions(['gigs-browse', { route: 'GigJobs' }]);
   renderWithProviders(<GigDashboardBody studio={STUDIO_VARIANTS.gig} />);
   fireEvent.press(screen.getByTestId('quick-action-gigs-browse'));
-  expect(openURL).toHaveBeenCalledWith(partnerPortalUrl('/gigs'));
-  expect(mockDispatch).not.toHaveBeenCalled();
+  expect(mockDispatch).toHaveBeenCalledWith(StackActions.push('GigJobs'));
 });
 
 it('shows only the app’s own quick actions, in its order', () => {

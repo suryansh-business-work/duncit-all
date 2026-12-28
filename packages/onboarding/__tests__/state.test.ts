@@ -43,13 +43,26 @@ describe('EARN_JOURNEYS', () => {
     const freelancer = EARN_JOURNEYS.find((j) => j.kind === 'FREELANCER') as EarnJourney;
     expect(freelancer.role).toBe('FREELANCER');
     expect(freelancer.cta).toEqual({
-      target: 'internal',
       label: 'Browse gig jobs',
       internalTo: '/gigs',
       internalRoute: 'GigJobs',
     });
     expect(earnBoxState(freelancer, ['USER', 'FREELANCER'], [])).toMatchObject({ disabled: true, approved: true });
     expect(earnBoxState(freelancer, ['USER'], [])).toMatchObject({ disabled: false, approved: false });
+  });
+
+  it('gives every next step a page in the apps, and the partner portal its own page where it has one', () => {
+    for (const journey of EARN_JOURNEYS) {
+      expect(journey.cta.internalTo).toMatch(/^\//);
+      expect(journey.cta.internalRoute).not.toBe('');
+    }
+    expect(EARN_JOURNEYS.map((j) => [j.kind, j.cta.partnerPath])).toEqual([
+      ['HOST', undefined],
+      ['VENUE', '/register-venue/new'],
+      ['ECOMM', '/ecomm-brand'],
+      ['CLUB_ADMIN', '/club-admin/dashboard'],
+      ['FREELANCER', undefined],
+    ]);
   });
 
   it('builds an absolute partner-portal URL', () => {

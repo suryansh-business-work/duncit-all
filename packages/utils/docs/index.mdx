@@ -3987,11 +3987,34 @@ deletionRefundFacts(t, row, { formatDate, formatDateTime });
 ### The brand list in the apps — `brand-list-actions`
 
 ```ts
-brandPortalPath({ id: 'b1' }, 'integrations'); // '/ecomm-brand/b1/edit?step=integration' — the Partner app page the apps open
+brandPortalPath({ id: 'b1' }, 'integrations'); // '/ecomm-brand/b1/edit?step=integration' — the same path in the Partner app, mWeb and the native apps
 pendingBrandChange('withdraw-deletion', brand, null); // null — the request closed after the menu opened
 brandChangeDialog(t, { kind: 'pause', brand: { is_active: false } }, 'Pawsome');
 // { title, message, confirmLabel, destructive: false } — the reactivate words; delete is destructive
 ```
+
+### A brand's analytics and change log — `brand-console`
+
+The Partner app, mWeb and the native apps show the same figures and the same log:
+
+```ts
+brandAnalyticsTiles(t, figures); // the tiles, in order, each { id, label, value }
+brandTrendSummary(t, figures); // what a screen reader hears for the trend bars
+brandLogCard(t, row); // a log row as a card: what changed, who did it and from where
+```
+
+### Rows of categories — `category-rows`
+
+`isCompleteCategory(row)` is true once super, category and sub are all chosen; `duplicateCategoryRows(rows)`
+gives the indexes of the rows that repeat an earlier sub category. `@duncit/category`, the Zod rules and
+the native form all flag the same rows from here.
+
+### The venue's Live Desk — `venue-live-desk`
+
+`liveDeskOn(isOn)` says whether any of the desk's flags is on, `liveDeskWaitingOrders(cards)` gives the orders
+still waiting, `liveDeskWaitedMinutes(seconds)` a wait in whole minutes (never 0), and
+`liveDeskPaidMethods(sales)` the day's sales by payment method with each one's share.
+`LIVE_DESK_REFRESH_MS` is how often the desk reads again.
 
 ### A card's save state — `save-state`
 

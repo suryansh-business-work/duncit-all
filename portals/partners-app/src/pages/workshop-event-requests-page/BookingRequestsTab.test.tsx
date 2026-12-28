@@ -5,7 +5,7 @@ import { myVenue } from '../../__tests__/venue-fixtures';
 import { renderWithProviders } from '../../__tests__/render';
 import { shapeOf } from '../../__tests__/doc-shape';
 import { scriptedLink } from '../../__tests__/groupC-link';
-import { MY_VENUES } from '../register-venue-page/queries';
+import { MY_VENUES } from '@duncit/venue-registration';
 
 vi.mock('@duncit/availability-calendar', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),

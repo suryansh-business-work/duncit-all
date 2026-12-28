@@ -35,7 +35,6 @@ export const EARN_JOURNEYS: readonly EarnJourney[] = [
     nativeRoute: 'BecomeHost',
     // In-app: Host Studio → "Ready to Host More Experiences" → Apply Now.
     cta: {
-      target: 'internal',
       label: 'Ready to host more experiences?',
       internalTo: '/host/pods',
       internalRoute: 'HostManage',
@@ -49,7 +48,12 @@ export const EARN_JOURNEYS: readonly EarnJourney[] = [
     iconKey: 'venue',
     surveyPath: '/survey/venue',
     nativeRoute: 'RegisterVenue',
-    cta: { target: 'partner', label: 'Ready to register another venue?', partnerPath: '/register-venue/new' },
+    cta: {
+      label: 'Ready to register another venue?',
+      internalTo: '/venues/list',
+      internalRoute: 'VenueList',
+      partnerPath: '/register-venue/new',
+    },
   },
   {
     role: 'ECOMM_MANAGER',
@@ -59,7 +63,12 @@ export const EARN_JOURNEYS: readonly EarnJourney[] = [
     iconKey: 'ecomm',
     surveyPath: '/survey/ecomm',
     nativeRoute: 'ListProduct',
-    cta: { target: 'partner', label: 'Ready to add another brand?', partnerPath: '/ecomm-brand' },
+    cta: {
+      label: 'Ready to add another brand?',
+      internalTo: '/products/brands',
+      internalRoute: 'BrandList',
+      partnerPath: '/ecomm-brand',
+    },
   },
   {
     role: 'CLUB_ADMIN',
@@ -69,7 +78,12 @@ export const EARN_JOURNEYS: readonly EarnJourney[] = [
     iconKey: 'club',
     surveyPath: '/survey/club_admin',
     nativeRoute: 'BeClubAdmin',
-    cta: { target: 'partner', label: 'Manage your clubs', partnerPath: '/club-admin/dashboard' },
+    cta: {
+      label: 'Manage your clubs',
+      internalTo: '/clubs/dashboard',
+      internalRoute: 'ClubAdminDashboard',
+      partnerPath: '/club-admin/dashboard',
+    },
   },
   {
     // Self-serve: no survey, no meeting. Saving the freelancer profile grants
@@ -82,11 +96,11 @@ export const EARN_JOURNEYS: readonly EarnJourney[] = [
     iconKey: 'freelancer',
     surveyPath: '/earn/freelancer',
     nativeRoute: 'FreelancerProfile',
-    cta: { target: 'internal', label: 'Browse gig jobs', internalTo: '/gigs', internalRoute: 'GigJobs' },
+    cta: { label: 'Browse gig jobs', internalTo: '/gigs', internalRoute: 'GigJobs' },
   },
 ];
 
-/** Absolute URL for a journey CTA that lives on the partner portal. */
+/** Absolute URL of a partner portal page, for a link that is meant to be shared (a kitchen screen). */
 export function partnerPortalUrl(path: string): string {
   return `${partnerPortalOrigin}${path}`;
 }

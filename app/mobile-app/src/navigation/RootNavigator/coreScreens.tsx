@@ -81,6 +81,7 @@ import {
   HostOptionsScreen,
   VenueOptionsScreen,
 } from '@/screens/StudioOptionsScreen';
+import { VenueFormScreen } from '@/screens/VenueFormScreen';
 import { VenueListScreen } from '@/screens/VenueListScreen';
 import { VenuePodsScreen } from '@/screens/VenuePodsScreen';
 import { VenueChatsScreen } from '@/screens/VenueChatsScreen';
@@ -177,6 +178,7 @@ export function renderCoreScreens() {
       <Stack.Screen name="ClubOptions" component={ClubOptionsScreen} />
       <Stack.Screen name="BrandOptions" component={GatedBrandOptionsScreen} />
       <Stack.Screen name="VenueList" component={VenueListScreen} />
+      <Stack.Screen name="VenueForm" component={VenueFormScreen} />
       <Stack.Screen name="VenuePublish" component={VenuePublishScreen} />
       <Stack.Screen name="HostPublish" component={HostPublishScreen} />
       <Stack.Screen name="HostShare" component={HostOptionScreens.HostShareScreen} />

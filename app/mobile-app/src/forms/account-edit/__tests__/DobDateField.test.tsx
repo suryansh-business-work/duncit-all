@@ -96,6 +96,27 @@ describe('DobDateField', () => {
     expect(shown()).toBe(asTyped('1995-06-15'));
   });
 
+  it('carries the form’s own words and requirement when the date is not the member’s birthday', () => {
+    function OwnerHarness() {
+      const { control } = useForm<{ owner_dob: string }, any, { owner_dob: string }>({
+        defaultValues: { owner_dob: '' },
+      });
+      return (
+        <DobDateField
+          control={control}
+          name="owner_dob"
+          label="Owner date of birth"
+          hint="As on the ID"
+          required
+        />
+      );
+    }
+    renderWithProviders(<OwnerHarness />);
+    const field = screen.getByLabelText('Owner date of birth');
+    expect(field.props['aria-required']).toBe(true);
+    expect(screen.getByTestId('dob-hint')).toHaveTextContent('As on the ID');
+  });
+
   it('renders an empty input when the bound value is unset', () => {
     renderWithProviders(<Harness unset />);
     expect(shown()).toBe('');

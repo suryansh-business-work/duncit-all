@@ -1,4 +1,5 @@
 import type { AdminCategoryValue } from '@duncit/category';
+import type { VenueSpaceValues } from '@duncit/forms/schemas';
 import {
   blankFoodLicences,
   blankFoodOrdering,
@@ -24,11 +25,6 @@ import { pricingInclusionValues } from '../../shared/pricingInclusion';
 export interface VenueDocEntry {
   type: string;
   url: string;
-}
-
-export interface VenueCapacityRow {
-  label: string;
-  capacity: number;
 }
 
 export interface VenueChargeTierRow {
@@ -84,7 +80,7 @@ export interface VenueFormValues {
   venue_name: string;
   venue_type: string;
   capacity: number;
-  capacity_items: VenueCapacityRow[];
+  capacity_items: VenueSpaceValues[];
   offers_food: boolean;
   // The food block every venue form shares (@duncit/utils). The Razorpay account is the
   // owner's: the console reads `razorpay_linked` and a save never names the account.

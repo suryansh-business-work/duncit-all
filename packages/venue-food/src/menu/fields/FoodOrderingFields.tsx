@@ -13,11 +13,10 @@ import { menuPath, orderingPath, type FoodControlProps } from './food-paths';
 /**
  * How a surface handles the Razorpay account guests pay: an owner surface that
  * can pick it (the picker, plus its own way to add one), or a read-only state —
- * the Venues console, or an owner surface that sends the owner elsewhere to
- * change it. Which one also decides whether a save names the account at all
+ * the Venues console. Which one also decides whether a save names the account at all
  * (`toVenueFoodInput`'s `sendAccount`).
  */
-export type FoodAccountMode = { kind: 'picker'; addAccount?: AddFoodAccount } | { kind: 'status'; manageHref?: string };
+export type FoodAccountMode = { kind: 'picker'; addAccount?: AddFoodAccount } | { kind: 'status' };
 
 /** Whether a save from this surface names the account — only the picker edits it. */
 export const sendsFoodAccount = (account: FoodAccountMode): boolean => account.kind === 'picker';
@@ -79,7 +78,7 @@ export default function FoodOrderingFields<T extends FieldValues, TOut = T>({
           addAccount={account.addAccount}
         />
       ) : (
-        <FoodAccountStatus linked={linked} manageHref={account.manageHref} idPrefix={idPrefix} />
+        <FoodAccountStatus linked={linked} idPrefix={idPrefix} />
       )}
       <Controller
         name={orderingPath<T>('enabled')}

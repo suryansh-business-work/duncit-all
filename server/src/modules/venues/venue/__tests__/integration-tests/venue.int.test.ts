@@ -86,7 +86,7 @@ describe('venueService integration', () => {
       },
     });
     expect(saved.capacity).toBe(20); // sum of items wins over the scalar sent
-    expect(saved.capacity_items).toEqual([
+    expect(saved.capacity_items).toMatchObject([
       { label: 'Turf A', capacity: 12 },
       { label: 'Turf B', capacity: 8 },
     ]);

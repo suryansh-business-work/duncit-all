@@ -1,34 +1,46 @@
 import { useNavigate, useParams } from 'react-router';
 import { useQuery } from '@apollo/client/react';
-import { Avatar, Stack, Typography } from '@mui/material';
+import { Avatar, Box, Stack, Typography } from '@mui/material';
 import StorefrontRoundedIcon from '@mui/icons-material/StorefrontRounded';
 import { DuncitButton } from '@duncit/buttons';
 import { fireAndForget, logs } from '@duncit/logs';
+import { DuncitTabs, tabPanelProps, useTabParam, type DuncitTabItem } from '@duncit/tabs';
 import { parseApiError } from '@duncit/utils';
 import StudioPageHeader from '../../components/StudioPageHeader';
 import { SURFACE_SX } from '../../theme';
+import type { Translate } from '../../i18n/fallback';
 import { useTranslation } from '../../i18n/useTranslation';
-import { openPartnerPortal } from '../studio-options/openPartnerPortal';
 import DeskBody from '../brand-studio-shared/DeskBody';
 import { brandPortalPath } from '../brand-list-page/brand-actions';
 import { BrandStatusChips } from '../brand-list-page/BrandChips';
+import BrandAnalytics from './BrandAnalytics';
+import BrandLogs from './BrandLogs';
 import BrandOverview from './BrandOverview';
 import { MY_BRAND_DETAILS } from './queries';
 
+const TAB_PREFIX = 'brand-details';
+type BrandTab = 'overview' | 'analytics' | 'logs';
+const tabItems = (t: Translate): DuncitTabItem<BrandTab>[] => [
+  { value: 'overview', label: t('partners.brandDetails.tabOverview'), testId: 'brand-details-tab-overview' },
+  { value: 'analytics', label: t('partners.brandDetails.tabAnalytics'), testId: 'brand-details-tab-analytics' },
+  { value: 'logs', label: t('partners.brandDetails.tabLogs'), testId: 'brand-details-tab-logs' },
+];
+
 /**
  * Brand Studio → a brand (/products/brands/:brandId): its header, go-live
- * standing and facts. The setup wizard, products and settings open in the
- * Partner app; warehouses open the mWeb warehouses page on this brand.
+ * standing and facts, its sales and its activity log, with the doors to its setup, products and settings;
+ * warehouses open the mWeb warehouses page on this brand.
  * Native twin: BrandDetailsScreen.
  */
 export default function BrandDetailsPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { brandId = '' } = useParams();
+  const tabs = useTabParam<BrandTab>({ items: tabItems(t), fallback: 'overview' });
   const result = useQuery(MY_BRAND_DETAILS, { variables: { id: brandId }, fetchPolicy: 'cache-and-network' });
   const brand = result.data?.myEcommBrand ?? null;
   const name = brand?.brand_name || t('partners.ecommBrandPage.untitledBrand');
-  const open = (key: 'setup' | 'integrations' | 'products' | 'settings') => openPartnerPortal(brandPortalPath({ id: brandId }, key));
+  const open = (key: 'setup' | 'integrations' | 'products' | 'settings') => navigate(brandPortalPath({ id: brandId }, key));
   const approved = brand?.status === 'APPROVED';
   const locked = brand?.status === 'SUBMITTED' || approved;
   const failure = !brand && result.error ? parseApiError(result.error, t('mweb.brandOrders.loadFailed')) : null;
@@ -67,7 +79,12 @@ export default function BrandDetailsPage() {
                 {button('brand-details-settings', t('partners.ecommBrandPage.brandSettings'), () => open('settings'))}
               </Stack>
             </Stack>
-            <BrandOverview brand={brand} onConnect={() => open('integrations')} />
+            <DuncitTabs {...tabs} idPrefix={TAB_PREFIX} aria-label={t('partners.brandDetails.tabsLabel')} searchable={false} variant="fullWidth" />
+            <Box {...tabPanelProps(TAB_PREFIX, tabs.value)}>
+              {tabs.value === 'overview' && <BrandOverview brand={brand} onConnect={() => open('integrations')} />}
+              {tabs.value === 'analytics' && <BrandAnalytics brandId={brand.id} />}
+              {tabs.value === 'logs' && <BrandLogs brandId={brand.id} />}
+            </Box>
           </Stack>
         )}
       </DeskBody>

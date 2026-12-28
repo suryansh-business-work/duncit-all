@@ -1,9 +1,7 @@
 import { useMemo, useState } from 'react';
-import { Linking } from 'react-native';
 import { Controller, useFieldArray, useForm } from 'react-hook-form';
 import { Text, YStack } from 'tamagui';
 import { makeRentalItemsSchema } from '@duncit/forms/schemas';
-import { partnerPortalUrl } from '@duncit/onboarding';
 import {
   emptyRentalItem,
   rentalItemsToValues,
@@ -13,12 +11,12 @@ import {
 } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { RichTextField } from '@/components/RichTextField';
 import { ToggleRow } from '@/components/ToggleRow';
 import { useTranslation } from '@/hooks/useTranslation';
 import { toErrorMessage } from '@/utils/errors';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import { formResolver } from '@/utils/form-resolver';
-import { stripHtml } from '@/utils/html';
 
 import { RentalItemCard } from './RentalItemCard';
 import { RentalItemSheet } from './RentalItemSheet';
@@ -49,8 +47,7 @@ const textValues = (venue: RentalsVenue): RentalItemsValues => {
 /**
  * The venue's rented items on the app — the Tamagui twin of
  * @duncit/venue-rentals' editor, on the same rules (`makeRentalItemsSchema`)
- * and mapping, saved through `updateApprovedVenue`. The venue's terms are
- * rich text, written in the Partner console; here they are read.
+ * and mapping, saved through `updateApprovedVenue`.
  */
 export function RentalItemsForm({ venue, config, onSave }: Readonly<Props>) {
   const { t } = useTranslation();
@@ -63,7 +60,6 @@ export function RentalItemsForm({ venue, config, onSave }: Readonly<Props>) {
   const [editing, setEditing] = useState<{ index: number; isNew: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
-  const terms = stripHtml(venue.rental_terms_html);
 
   const submit = handleSubmit(async (values) => {
     setBusy(true);
@@ -98,30 +94,21 @@ export function RentalItemsForm({ venue, config, onSave }: Readonly<Props>) {
           />
         )}
       />
-      <YStack gap={6} testID="rental-items-terms">
-        <Text fontSize={14} fontWeight="700" color="$color">
-          {t('venueRentals.items.terms')}
-        </Text>
-        {terms ? (
-          <Text fontSize={13} color="$color">
-            {terms}
-          </Text>
-        ) : null}
-        <Text fontSize={12} color="$muted">
-          {t('venueRentals.items.termsReadOnly')}
-        </Text>
-        <DuncitButton
-          testID="rental-items-edit-terms"
-          label={t('venueRentals.items.editTerms')}
-          variant="ghost"
-          size="sm"
-          onPress={() =>
-            fireAndForget(
-              Linking.openURL(partnerPortalUrl('/venues/rented-items?selectedtab_rentals=items')),
-            )
-          }
-        />
-      </YStack>
+      <Controller
+        control={control}
+        name="rental_terms_html"
+        render={({ field, fieldState }) => (
+          <RichTextField
+            testID="rental-items-terms"
+            label={t('venueRentals.items.terms')}
+            hint={t('venueRentals.items.termsHint')}
+            error={fieldState.error?.message}
+            value={field.value}
+            onChange={field.onChange}
+            imageFolder="/venues"
+          />
+        )}
+      />
       {fields.length === 0 ? (
         <Text role="status" fontSize={13} color="$muted" testID="rental-items-empty">
           {t('venueRentals.items.empty')}

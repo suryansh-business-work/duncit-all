@@ -46,6 +46,13 @@ const EMPTY_CONFIG: VenueRegistrationConfig = {
   venue_types: [],
   doc_types: [],
   capacity_item_limit: 50,
+  // No kind to pick, and no bound, until the server names its own.
+  space_kinds: [],
+  space_kind_other_max_length: NO_CATEGORY_LIMIT,
+  space_label_max_length: NO_CATEGORY_LIMIT,
+  space_capacity_max: NO_CATEGORY_LIMIT,
+  table_label_max_length: NO_CATEGORY_LIMIT,
+  table_seats_max: NO_CATEGORY_LIMIT,
   // Uncapped until the catalogue answers — the cap is the server's to state.
   category_limit: NO_CATEGORY_LIMIT,
   amenities: [],

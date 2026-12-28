@@ -1,18 +1,13 @@
 import { Box, Card, CardContent, Chip, Stack, Typography } from '@mui/material';
+import { LIVE_DESK_ORDERS_SHOWN, liveDeskWaitedMinutes, liveDeskWaitingOrders } from '@duncit/utils';
 import { useFloorCopy } from '../common/copy';
 import LoadState from '../common/LoadState';
 import type { OrdersBoard } from '../kitchen/board.documents';
 import type { LiveRead } from './useLiveDeskData';
 
-const SECONDS_PER_MINUTE = 60;
-/** The orders worth a look from the desk: the ones not made yet, the longest wait first. */
-const WAITING = new Set(['NEW', 'PREPARING']);
-/** How many the card lists; the count above them is every waiting order. */
-const SHOWN = 5;
-
 function Waiting({ board }: Readonly<{ board: OrdersBoard }>) {
   const { t } = useFloorCopy();
-  const waiting = board.cards.filter((card) => WAITING.has(card.status)).sort((a, b) => b.age_seconds - a.age_seconds);
+  const waiting = liveDeskWaitingOrders(board.cards);
   if (waiting.length === 0) {
     return (
       <Typography sx={{ color: 'text.secondary' }} data-testid="orders-empty">
@@ -22,13 +17,13 @@ function Waiting({ board }: Readonly<{ board: OrdersBoard }>) {
   }
   return (
     <Stack spacing={1} role="list" data-testid="orders-list">
-      {waiting.slice(0, SHOWN).map((card) => (
+      {waiting.slice(0, LIVE_DESK_ORDERS_SHOWN).map((card) => (
         <Stack key={card.id} direction="row" role="listitem" sx={{ alignItems: 'center', gap: 2, py: 0.75, borderBottom: 1, borderColor: 'divider' }} data-testid={`order-${card.id}`}>
           <Typography sx={{ fontWeight: 700, flex: 1 }}>{card.title}</Typography>
           <Typography variant="body2" sx={{ flex: 1 }}>
             {card.table_label ? t('venueSmartWebFloor.liveDesk.orders.table', { vars: { label: card.table_label } }) : t('venueSmartWebFloor.liveDesk.orders.counter')}
           </Typography>
-          <Chip size="small" color="error" variant="outlined" label={t('venueSmartWebFloor.liveDesk.orders.age', { vars: { count: Math.max(1, Math.ceil(card.age_seconds / SECONDS_PER_MINUTE)) } })} />
+          <Chip size="small" color="error" variant="outlined" label={t('venueSmartWebFloor.liveDesk.orders.age', { vars: { count: liveDeskWaitedMinutes(card.age_seconds) } })} />
         </Stack>
       ))}
     </Stack>

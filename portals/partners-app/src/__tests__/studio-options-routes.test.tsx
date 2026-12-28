@@ -16,7 +16,9 @@ import { sectionRoleFor } from '../config/partner-sections';
 import { EventRequestsPage } from '@duncit/shell';
 import WorkshopEventRequestsPage from '../pages/workshop-event-requests-page/WorkshopEventRequestsPage';
 
-const routesElement = App() as ReactElement<{ children: ReactNode }>;
+// The brand pages' host wraps the one `<Routes>` the console has.
+const host = App() as ReactElement<{ children: ReactElement<{ children: ReactNode }> }>;
+const routesElement = host.props.children;
 const routes = createRoutesFromElements(routesElement.props.children);
 
 /** The route pattern a path lands on (search string dropped), or null. */
@@ -69,6 +71,7 @@ describe('studio options routes', () => {
     for (const path of [
       '/venues/calendar',
       '/venues/type-capacity',
+      '/venues/opening-hours',
       '/venues/amenities',
       '/venues/leaves',
       '/venues/fees',

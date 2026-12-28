@@ -18,39 +18,43 @@ const OPEN_STATUSES: ReadonlySet<CatalogDeletionStatus> = new Set([
 ]);
 
 /**
- * The partner's open brand deletion requests, looked up by brand. A failed
+ * The partner's open deletion requests, looked up by brand or product — every
+ * brand's, or one brand's with its products (`brandId`). A failed
  * lookup is reported through `onError`; the list still works without it (the
  * row then offers Delete, which the server refuses while a request is open).
  * RN twin of the Partner app's useDeletionRequests.
  */
-export function useBrandDeletionRequests(onError: (error: unknown) => void) {
+export function useBrandDeletionRequests(
+  onError: (error: unknown) => void,
+  brandId: string | null = null,
+) {
   const [requests, setRequests] = useState<DeletionRequestRow[]>([]);
   const load = useCallback(async () => {
     const data = await graphqlRequest(
       MyCatalogDeletionRequestsDocument,
-      { brandId: null },
+      { brandId },
       { auth: true },
     );
     setRequests(data.myCatalogDeletionRequests);
-  }, []);
+  }, [brandId]);
   const { refetch } = useReloadableQuery(load, { onError });
 
   const open = useMemo(() => {
-    const byBrand = new Map<string, DeletionRequestRow>();
+    const byTarget = new Map<string, DeletionRequestRow>();
     for (const request of requests) {
-      if (
-        request.kind === CatalogDeletionKind.Brand &&
-        OPEN_STATUSES.has(request.status) &&
-        !byBrand.has(request.brand_id)
-      ) {
-        byBrand.set(request.brand_id, request);
-      }
+      const target =
+        request.kind === CatalogDeletionKind.Brand ? request.brand_id : request.product_id;
+      const key = `${request.kind}:${target}`;
+      if (OPEN_STATUSES.has(request.status) && !byTarget.has(key)) byTarget.set(key, request);
     }
-    return byBrand;
+    return byTarget;
   }, [requests]);
 
   return {
-    openFor: useCallback((brandId: string) => open.get(brandId) ?? null, [open]),
+    openFor: useCallback(
+      (id: string, kind = CatalogDeletionKind.Brand) => open.get(`${kind}:${id}`) ?? null,
+      [open],
+    ),
     reload: () => fireAndForget(refetch()),
   };
 }

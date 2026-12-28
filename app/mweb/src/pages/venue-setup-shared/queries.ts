@@ -31,21 +31,17 @@ export const MY_VENUES_SETUP: TypedDocumentNode<{ myVenues: SetupListVenue[] }> 
   }
 `;
 
-/** One venue as Type & Capacity and Amenities & Security edit it. */
+/** One venue as Amenities & Security edits it (Type & Capacity reads its own, in @duncit/availability-calendar). */
 export interface SetupVenue {
   id: string;
   status: string;
-  venue_type?: string | null;
-  capacity_items?: { label: string; capacity: number }[] | null;
   amenities: string[];
   facilities: string[];
   security: string[];
 }
 
-/** The catalogue those pages pick from — the server's lists and limits, never typed into the app. */
+/** The catalogue that page picks from — the server's lists and limits, never typed into the app. */
 export interface SetupConfig {
-  venue_types: string[];
-  capacity_item_limit: number;
   amenities: string[];
   facilities: string[];
   security: string[];
@@ -59,11 +55,6 @@ export const VENUE_SETUP: TypedDocumentNode<{ myVenue: SetupVenue | null }, { ve
     myVenue(venue_id: $venue_id) {
       id
       status
-      venue_type
-      capacity_items {
-        label
-        capacity
-      }
       amenities
       facilities
       security
@@ -74,8 +65,6 @@ export const VENUE_SETUP: TypedDocumentNode<{ myVenue: SetupVenue | null }, { ve
 export const VENUE_SETUP_CONFIG: TypedDocumentNode<{ venueRegistrationConfig: SetupConfig }> = gql`
   query VenueSetupConfig {
     venueRegistrationConfig {
-      venue_types
-      capacity_item_limit
       amenities
       facilities
       security
@@ -87,8 +76,6 @@ export const VENUE_SETUP_CONFIG: TypedDocumentNode<{ venueRegistrationConfig: Se
 
 /** What one setup page sends — only its own fields change. */
 export interface VenueSetupInput {
-  venue_type?: string;
-  capacity_items?: { label: string; capacity: number }[];
   amenities?: string[];
   facilities?: string[];
   security?: string[];
@@ -102,11 +89,6 @@ export const UPDATE_VENUE_SETUP: TypedDocumentNode<
     updateVenueSetup(venue_id: $venue_id, input: $input) {
       id
       status
-      venue_type
-      capacity_items {
-        label
-        capacity
-      }
       amenities
       facilities
       security

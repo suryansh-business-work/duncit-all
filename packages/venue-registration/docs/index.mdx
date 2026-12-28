@@ -1,0 +1,85 @@
+---
+name: '@duncit/venue-registration'
+summary: 'The venue application and edit form — details, documents, owner, payout and review, saved step by step — as one MUI set the Partners console and mWeb both mount, so an owner never leaves the app they are in.'
+category: 'domain'
+zeroDeps: false
+frameworkFree: false
+coverageGate: false
+consumers:
+  - 'app/mweb'
+  - 'portals/partners-app'
+exports:
+  - 'VenueRegistration'
+  - 'RegisterVenueForm'
+  - 'registerVenueSchema'
+  - 'SECTION_FIELDS'
+  - 'useRegisterVenueForm'
+  - 'venueToValues'
+  - 'toStep1Input'
+  - 'toStep2Input'
+  - 'toStep3Input'
+  - 'toApprovedUpdateInput'
+  - 'DateField'
+  - 'MY_VENUE'
+  - 'MY_VENUES'
+  - 'REGISTRATION_CONFIG'
+  - 'UPDATE_VENUE_HOLIDAYS'
+---
+
+## Why this exists
+
+The form used to live only in the Partners console, so mWeb and the app sent an owner there to
+register or edit a venue. It is one package now: both web surfaces mount it at `/register-venue/*`.
+The native apps draw the same form with Tamagui. Everything that is not drawing (the rules, the
+sections, the inputs of each save) is shared below both, in `@duncit/forms/schemas`
+(`venue-registration/`).
+
+## Mounting it
+
+`VenueRegistration` reads the owner's venue and the registration settings, says where the
+application stands, and draws the form in the right mode. The app only brings its page header and
+says where to go after submitting:
+
+```tsx
+import { VenueRegistration } from '@duncit/venue-registration';
+
+<VenueRegistration
+  venueId={venueId}
+  header={({ title, status }) => <PageHeader title={title} status={status} />}
+  onSubmitted={(id) => navigate(`/venues/${id}`)}
+/>
+```
+
+| Prop | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `venueId` | `string` | no | The venue to open. Without it a new application starts, or an open draft resumes. |
+| `current` | `boolean` | no | Open the owner's latest venue whatever its status. |
+| `header` | `(info: VenueRegistrationHeader) => ReactNode` | yes | `{ title, status? }`; each app draws its own header. |
+| `onSubmitted` | `(venueId: string) => void` | yes | Called after the server accepted the application. |
+
+## What each status allows
+
+| Venue status | Mode | The owner can |
+| --- | --- | --- |
+| none, `DRAFT`, `REJECTED` | `register` | fill every section; a rejected venue shows the reviewer's notes |
+| `SUBMITTED` | `view` | read only, while it is under review |
+| `APPROVED` | `edit-approved` | change the fields the server allows after approval |
+
+The server checks the owner, the status and every rule again on each save.
+
+## Type, spaces and food are not asked here
+
+They live on their own Venue Options pages (Type & Capacity, Opening hours, Food), so the
+registration rules never hold an application back for them. `makeVenueRegistrationSchema` takes a
+`scope`: `'registration'` (the default) leaves them alone, `'setup'` requires them.
+
+```ts
+import { blankRegisterVenueValues, registerVenueSchema } from '@duncit/venue-registration';
+
+registerVenueSchema(t).safeParse(blankRegisterVenueValues).success; // false, one issue per missing field
+```
+
+## Tests
+
+`npx vitest run --coverage` in the package: the form spec (`register-venue.form.cy.tsx`) and
+`__tests__/`. The shared rules are tested in `@duncit/forms`.

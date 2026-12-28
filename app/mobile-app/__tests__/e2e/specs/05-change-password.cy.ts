@@ -104,7 +104,9 @@ describe('Native · 05 change password', () => {
       });
       cy.interceptOperation('MobileRequestPasswordChangeOtp');
       // The first wait is a real 30 seconds; the control says when it is over.
-      cy.byTestId('change-password-resend', { timeout: 45_000 }).should('have.text', 'Resend OTP').click();
+      cy.byTestId('change-password-resend', { timeout: 45_000 })
+        .should('have.text', 'Resend OTP')
+        .click();
       cy.wait('@MobileRequestPasswordChangeOtp');
       cy.get<string>('@olderCode').then(submitCode);
       cy.byTestId('new-password-error').should('have.text', 'Incorrect code — 4 attempts left');

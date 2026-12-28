@@ -96,7 +96,9 @@ describe('Native · 08 delete', () => {
       });
       cy.interceptOperation('MobileRequestAccountDeletionOtp');
       // The first wait is a real 30 seconds; the control says when it is over.
-      cy.byTestId('delete-account-resend', { timeout: 45_000 }).should('have.text', 'Resend code').click();
+      cy.byTestId('delete-account-resend', { timeout: 45_000 })
+        .should('have.text', 'Resend code')
+        .click();
       cy.wait('@MobileRequestAccountDeletionOtp');
       cy.get<string>('@olderCode').then((code) => {
         submitDeletion(code);

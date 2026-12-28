@@ -136,8 +136,9 @@ export async function syncPaymentStatuses(orders: IGiftCardOrder[]): Promise<voi
     const next = readPaymentStatus(byId.get(String(order.payment_doc_id)));
     if (!next || next === order.payment_status) continue;
     if (next === 'FAILED' && order.payment_status === 'PAID') continue;
-    order.payment_status = next;
-    await GiftCardOrderModel.updateOne({ _id: order._id }, { $set: { payment_status: next } });
+    // Only over the status that was read: the finalizer may have marked the order PAID meanwhile.
+    const moved = await GiftCardOrderModel.updateOne({ _id: order._id, payment_status: order.payment_status }, { $set: { payment_status: next } });
+    if (moved.matchedCount === 1) order.payment_status = next;
   }
 }
 

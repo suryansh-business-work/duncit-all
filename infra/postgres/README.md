@@ -1,0 +1,108 @@
+# PostgreSQL for Duncit's financial records
+
+One PostgreSQL 19 server for the money Duncit itself handles: payments, refunds, wallets, coins,
+payouts. Pods, users, venues and every café bill stay in MongoDB. **MongoDB is still the owner of
+every record**; nothing in the app reads PostgreSQL to make a decision until a money flow is switched
+over, one at a time.
+
+| | |
+| --- | --- |
+| Images | `postgres:19.0-trixie`, `sosedoff/pgweb:0.17.0` for the web view |
+| On the host | `/opt/duncit-postgres` (`stack` is a copy of this folder; `data` and `admin` are made there) |
+| Network | `duncit-staging_default` only, so production cannot reach it. Host port on loopback only |
+| Limits | 1.5 GB memory, 2 CPUs, 60 connections |
+| Web view | `https://sql.duncit.com`, behind a login, read only |
+| Backups | `/opt/duncit-postgres-backups`, nightly, 14 days |
+
+## Who can do what
+
+`setup.sh` makes one database per environment (`finance_staging`) with three roles:
+
+| Role | Used by | May |
+| --- | --- | --- |
+| `finance_staging_owner` | the server's migrations | change tables |
+| `finance_staging_app` | the server | read, add and update. Never delete a row, never drop a table |
+| `finance_staging_viewer` | the web view | read schema `finance` |
+
+Personal data that Finance does not need on a screen (billing addresses, raw gateway payloads) goes in
+schema `restricted`, which the viewer cannot open. A database role enforces each of these rules, so a
+mistake in the server or in the web view cannot break them.
+
+## Install
+
+```bash
+# as root on the host, from a copy of this folder at /opt/duncit-postgres/stack
+./setup.sh host                    # folders, superuser password, web login
+docker compose up -d postgres
+./setup.sh staging                 # database, roles, /opt/duncit-staging/postgres.env
+docker compose up -d view-staging
+./backup.sh schedule
+```
+
+Every secret is made on the host and none is printed. Running a step again changes no existing
+password and puts the grants back.
+
+For the web address, add an A record `sql`, then:
+
+```bash
+cp nginx/sql.duncit.com.conf /etc/nginx/sites-enabled/   # the first time, without the certbot lines
+nginx -t && systemctl reload nginx
+certbot --nginx -d sql.duncit.com --redirect
+```
+
+## Where the passwords are
+
+All in `/opt/duncit-postgres/admin`, readable by root only:
+
+| File | Holds |
+| --- | --- |
+| `web-login.txt` | the login for `https://sql.duncit.com` |
+| `connection-staging.txt` | connection strings for a desktop client |
+| `passwords.env` | everything `setup.sh` made |
+
+The connection strings use `127.0.0.1`, so open a tunnel first and keep it open:
+
+```bash
+ssh -L 5432:127.0.0.1:5432 root@<host>
+```
+
+To change the web login, delete its line (`WEB_PASSWORD=`) from `passwords.env` and run `./setup.sh host`.
+To change a database password, delete its line, run `./setup.sh staging`, then recreate the container
+that uses it.
+
+## Backups and restore
+
+```bash
+./backup.sh now
+./backup.sh list
+./backup.sh test-restore    # restores the newest beside the live database, compares every table, deletes the copy
+```
+
+A real restore, after stopping the staging server:
+
+```bash
+docker exec duncit-postgres psql -U postgres -c "ALTER DATABASE finance_staging RENAME TO finance_staging_old"
+docker exec duncit-postgres psql -U postgres -c "CREATE DATABASE finance_staging OWNER finance_staging_owner"
+docker exec duncit-postgres pg_restore -U postgres --exit-on-error -d finance_staging /backups/<file>
+./setup.sh staging          # the grants
+```
+
+**Not enough for production yet.** The backups are on the same disk as the data and a night apart.
+Before any money flow moves here, this needs continuous log archiving to another place and a second
+server that holds a copy.
+
+## Remove
+
+```bash
+rm /etc/nginx/sites-enabled/sql.duncit.com.conf && systemctl reload nginx
+rm /etc/cron.d/duncit-postgres-backup /opt/duncit-staging/postgres.env
+docker compose down         # the data stays in /opt/duncit-postgres/data
+```
+
+While MongoDB owns the records, nothing is lost by removing this.
+
+## Upgrade
+
+A minor version (19.0 to 19.1): change the image tag, `./backup.sh now`, `docker compose up -d postgres`.
+A major version needs a dump and restore into a new `data` folder: PostgreSQL cannot open the files of
+an older major version.

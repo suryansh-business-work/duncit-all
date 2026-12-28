@@ -5153,6 +5153,7 @@ export const PACKAGE_MANIFEST: ManifestPackage[] = [
       { name: "@modelcontextprotocol/server", range: "2.4.0", kind: "dependencies" },
       { name: "@modelcontextprotocol/server-legacy", range: "2.4.0", kind: "dependencies" },
       { name: "@ngrok/ngrok", range: "^1.8.1", kind: "dependencies" },
+      { name: "@opensearch-project/opensearch", range: "3.10.0", kind: "dependencies" },
       { name: "@opentelemetry/api", range: "^1.9.1", kind: "dependencies" },
       { name: "@opentelemetry/api-logs", range: "^0.222.0", kind: "dependencies" },
       { name: "@opentelemetry/auto-instrumentations-node", range: "^0.80.0", kind: "dependencies" },

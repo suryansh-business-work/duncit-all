@@ -341,7 +341,8 @@ describe('the QR picture of a table', () => {
     // A manager tablet gets the same address; the link is minted for the owner of the venue.
     const manager = await pairDevice(venue, 'MANAGER');
     expect((await Query.venueTableQrCode({}, { id: table.id, deviceSession: manager.session }, guest())).url).toBe(qr.url);
-  });
+    // Draws two real PNGs: about a second each here, several on a busy CI runner.
+  }, 30_000);
 
   it('needs food turned on and a live venue, and is refused to a register', async () => {
     const venue = await makeVenue();

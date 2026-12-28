@@ -1,5 +1,5 @@
 import { GraphQLError } from 'graphql';
-import { Types } from 'mongoose';
+import { Types, type ClientSession } from 'mongoose';
 import { logs } from '@observability/log';
 import { PodModel } from '@modules/pods/pod/pod.model';
 import { podLiveEnd } from '@modules/pods/pod/pod.lifecycle';
@@ -153,16 +153,19 @@ async function afterCapture(paymentDocId: unknown): Promise<void> {
 }
 
 /** The rental money a pod cancellation must return with this payment: every item still out. */
-async function cancellableMoney(paymentDocId: unknown): Promise<number> {
-  const open = await RentalBookingModel.find({ payment_doc_id: paymentDocId, status: 'BOOKED' })
+async function cancellableMoney(paymentDocId: unknown, session?: ClientSession): Promise<number> {
+  const open = await RentalBookingModel.find({ payment_doc_id: paymentDocId, status: 'BOOKED' }, null, { session })
     .select('rent_amount deposit_amount')
     .lean();
   return open.reduce((sum, b) => sum + b.rent_amount + b.deposit_amount, 0);
 }
 
-/** The payment's cancellation refund now carries these rentals' money. Stock stays held: a revoke restores them. */
-async function cancelForPayment(paymentDocId: unknown): Promise<void> {
-  const open = await RentalBookingModel.find({ payment_doc_id: paymentDocId, status: 'BOOKED' }).lean<IRentalBooking[]>();
+/**
+ * The payment's cancellation refund now carries these rentals' money. Stock stays held: a revoke restores them.
+ * Answers what it cancelled, for `announceCancelled` once the caller's transaction is saved.
+ */
+async function cancelForPayment(paymentDocId: unknown, session?: ClientSession): Promise<IRentalBooking[]> {
+  const open = await RentalBookingModel.find({ payment_doc_id: paymentDocId, status: 'BOOKED' }, null, { session }).lean<IRentalBooking[]>();
   const cancelled: IRentalBooking[] = [];
   for (const b of open) {
     const owed = b.rent_amount + b.deposit_amount;
@@ -177,10 +180,15 @@ async function cancelForPayment(paymentDocId: unknown): Promise<void> {
           detail: 'Pod cancelled: the money returns with the booking cancellation refund',
         }),
       },
-      { new: true }
+      { new: true, session }
     ).lean<IRentalBooking>();
     if (done) cancelled.push(done);
   }
+  return cancelled;
+}
+
+/** Tell the guest and the venue that these rentals went with the cancelled booking. Never throws. */
+async function announceCancelled(cancelled: readonly IRentalBooking[]): Promise<void> {
   await notifyRentalsEnded(cancelled, 'POD_CANCELLED');
 }
 
@@ -251,6 +259,7 @@ export const rentalLifecycleService = {
   afterCapture,
   cancellableMoney,
   cancelForPayment,
+  announceCancelled,
   restoreForPayments,
   runDepositAutoRelease,
   markRefunded,

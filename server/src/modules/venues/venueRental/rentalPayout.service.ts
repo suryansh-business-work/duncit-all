@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import { logs } from '@observability/log';
 import { startClusterJob } from '@utils/clusterJob';
+import { withTransaction } from '@utils/mongoTransaction';
 import { PodModel } from '@modules/pods/pod/pod.model';
 import { podLiveEnd } from '@modules/pods/pod/pod.lifecycle';
 import { VenueModel } from '@modules/venues/venue/venue.model';
@@ -80,43 +81,48 @@ async function payoutForPod(podId: unknown) {
     logs.server.warn('rentalPayout', 'payoutForPod', { pod_id: String(pod._id), msg: 'venue has no owner email — rental payout waits' });
     return null;
   }
-  // Claim first, sum second: the bookings this payout carries are exactly the
-  // ones it stamped, so two sweeps can never both pay the same booking.
-  const id = releaseId();
-  await RentalBookingModel.updateMany(
-    { pod_id: pod._id, status: { $in: EARNING_STATUSES }, venue_amount: { $gt: 0 }, release_id: null },
-    { $set: { release_id: id } }
-  );
-  const carried = await RentalBookingModel.find({ release_id: id })
-    .select('venue_amount status deposit_amount deposit_at_venue refund_due deposit_policy')
-    .lean();
-  const amount = round2(carried.reduce((sum, b) => sum + b.venue_amount, 0));
-  if (amount <= 0) return null;
-  const split = payoutSplit(carried);
   const { currency_symbol: cur } = await getFinanceSettings();
-  try {
-    return await PaymentReleaseModel.create({
-      release_id: id,
-      kind: 'VENUE_RENTAL',
-      pod_id: pod._id,
-      pod_title: pod.pod_title,
-      venue_id: venue._id,
-      host_user_id: null,
-      beneficiary_name: venue.venue_name || venue.owner_name || 'Venue',
-      beneficiary_email: venue.owner_email,
-      amount_requested: amount,
-      notes:
-        `Rented items: ${carried.length} booking${carried.length === 1 ? '' : 's'} · ` +
-        `rent after commission ${cur}${split.rent} + deposits kept ${cur}${split.deposits}` +
-        (split.handedBack > 0 ? ` (${cur}${split.handedBack} handed back to guests at the venue on older bookings)` : ''),
-      requested_by: null,
-      requested_at: new Date(),
-    });
-  } catch (error) {
-    // The payout did not land: hand the bookings back for the next sweep.
-    await RentalBookingModel.updateMany({ release_id: id }, { $set: { release_id: null } });
-    throw error;
-  }
+  // The stamp on the bookings and the payout that carries them are saved
+  // together: a booking can never point at a payout that was not raised.
+  return withTransaction(async (session) => {
+    // Claim first, sum second: the bookings this payout carries are exactly the
+    // ones it stamped, so two sweeps can never both pay the same booking.
+    const id = releaseId();
+    await RentalBookingModel.updateMany(
+      { pod_id: pod._id, status: { $in: EARNING_STATUSES }, venue_amount: { $gt: 0 }, release_id: null },
+      { $set: { release_id: id } },
+      { session }
+    );
+    const carried = await RentalBookingModel.find({ release_id: id }, null, { session })
+      .select('venue_amount status deposit_amount deposit_at_venue refund_due deposit_policy')
+      .lean();
+    const amount = round2(carried.reduce((sum, b) => sum + b.venue_amount, 0));
+    if (amount <= 0) return null;
+    const split = payoutSplit(carried);
+    const [release] = await PaymentReleaseModel.create(
+      [
+        {
+          release_id: id,
+          kind: 'VENUE_RENTAL',
+          pod_id: pod._id,
+          pod_title: pod.pod_title,
+          venue_id: venue._id,
+          host_user_id: null,
+          beneficiary_name: venue.venue_name || venue.owner_name || 'Venue',
+          beneficiary_email: venue.owner_email,
+          amount_requested: amount,
+          notes:
+            `Rented items: ${carried.length} booking${carried.length === 1 ? '' : 's'} · ` +
+            `rent after commission ${cur}${split.rent} + deposits kept ${cur}${split.deposits}` +
+            (split.handedBack > 0 ? ` (${cur}${split.handedBack} handed back to guests at the venue on older bookings)` : ''),
+          requested_by: null,
+          requested_at: new Date(),
+        },
+      ],
+      { session }
+    );
+    return release;
+  });
 }
 
 /** Raise every payout owed: one per pod with settled, unpaid rental money. */

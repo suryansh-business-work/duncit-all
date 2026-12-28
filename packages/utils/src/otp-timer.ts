@@ -9,7 +9,6 @@
  * The server owns both numbers (the wait grows with every code asked for in a
  * row) and refuses on its own clock; this only shows them.
  */
-import { interpolate } from '@duncit/i18n';
 import { firstGraphQLError } from './parse-api-error';
 
 /** What the server uses, for an answer from one too old to say. */
@@ -158,4 +157,7 @@ export const otpTimerCopy = (t: (key: string) => string): OtpTimerCopy => ({
 export const otpCopyT =
   (copy: Readonly<Partial<OtpTimerCopy>>): Translate =>
   (key, options) =>
-    interpolate(copy[key.replace('otpTimer.', '') as keyof OtpTimerCopy] ?? key, options?.vars);
+    Object.entries(options?.vars ?? {}).reduce(
+      (text, [name, value]) => text.replaceAll(`{${name}}`, String(value)),
+      copy[key.replace('otpTimer.', '') as keyof OtpTimerCopy] ?? key,
+    );

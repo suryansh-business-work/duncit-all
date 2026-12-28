@@ -15,13 +15,16 @@ const row = (over: Record<string, unknown> = {}) =>
     ...over,
   }) as unknown as Verification;
 
+/** What the server answers when a code went out and may be asked for again at once. */
+const SENT = { expires_at: null, resend_after_seconds: 0, test_code: null };
+
 function setup(
   item: Verification,
   over: Partial<Record<'onRequest' | 'onConfirm', jest.Mock>> = {},
   busy = false,
 ) {
   const props = {
-    onRequest: jest.fn().mockResolvedValue(null),
+    onRequest: jest.fn().mockResolvedValue(SENT),
     onConfirm: jest.fn().mockResolvedValue(undefined),
     ...over,
   };
@@ -56,7 +59,9 @@ describe('ContactNumberCard (native)', () => {
   });
 
   it('shows the test code when no provider is set up and says the WhatsApp code went on WhatsApp', async () => {
-    setup(row({ type: 'WHATSAPP' }), { onRequest: jest.fn().mockResolvedValue('424242') });
+    setup(row({ type: 'WHATSAPP' }), {
+      onRequest: jest.fn().mockResolvedValue({ ...SENT, test_code: '424242' }),
+    });
     await press('verification-whatsapp-send-code');
     expect(await screen.findByTestId('verification-whatsapp-otp-sent')).toHaveTextContent(
       'Code sent on WhatsApp to +91 ******5678',
@@ -64,6 +69,22 @@ describe('ContactNumberCard (native)', () => {
     expect(screen.getByTestId('verification-whatsapp-test-code')).toHaveTextContent(
       'Test code (no SMS or WhatsApp provider is set up yet): 424242',
     );
+  });
+
+  it('counts the code down, and holds the next one for the wait the server names', async () => {
+    const answer = {
+      expires_at: new Date(Date.now() + 300_000).toISOString(),
+      resend_after_seconds: 60,
+      test_code: null,
+    };
+    setup(row(), { onRequest: jest.fn().mockResolvedValue(answer) });
+    await press('verification-phone-send-code');
+    expect(await screen.findByTestId('otp-expiry')).toHaveTextContent(
+      /^Code expires in (5:00|4:5\d)$/,
+    );
+    await press('verification-phone-change-number');
+    expect(screen.getByText(/^Resend in (1:00|0:5\d)$/)).toBeOnTheScreen();
+    expect(screen.getByTestId('verification-phone-send-code').props['aria-disabled']).toBe(true);
   });
 
   it('asks for six digits before confirming', async () => {
@@ -83,6 +104,16 @@ describe('ContactNumberCard (native)', () => {
       'SMS could not be sent',
     );
     expect(screen.getByTestId('verification-phone-send-code')).toBeOnTheScreen();
+  });
+
+  it('opens the code box when a code is already out', async () => {
+    const refusal = Object.assign(new Error('Please wait'), {
+      extensions: { retry_after_seconds: 45 },
+    });
+    setup(row(), { onRequest: jest.fn().mockRejectedValue(refusal) });
+    await press('verification-phone-send-code');
+    expect(await screen.findByTestId('field-otp')).toBeOnTheScreen();
+    expect(screen.getByTestId('verification-phone-error')).toHaveTextContent('Please wait');
   });
 
   it('says a wrong code is wrong and lets the person ask for a new one', async () => {

@@ -95,11 +95,12 @@ export function useKycActions(reload: () => Promise<void>) {
   const requestAadhaarOtp = useCallback(async (value: string) => {
     setBusyType('AADHAAR');
     try {
-      await graphqlRequest(
+      const data = await graphqlRequest(
         RequestAadhaarOtpDocument,
         { aadhaar_number: DOCUMENT_NUMBER_CONFIG.AADHAAR.toInput(value) },
         { auth: true },
       );
+      return data.requestAadhaarOtp;
     } finally {
       setBusyType(null);
     }

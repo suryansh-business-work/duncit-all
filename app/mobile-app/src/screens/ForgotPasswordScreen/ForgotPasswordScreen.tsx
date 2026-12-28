@@ -55,7 +55,7 @@ export function ForgotPasswordScreen() {
     // Once per arrival; the handoff is fixed for this mount.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const { state, error, notFound, notSent, expiresInMinutes, testCode, resendIn, busy } = recovery;
+  const { state, error, notFound, notSent, expiresInMinutes, testCode, timer, busy } = recovery;
 
   if (state.step === 'DONE') {
     return (
@@ -108,7 +108,7 @@ export function ForgotPasswordScreen() {
           testCode={testCode}
           busy={busy.verifying}
           resending={busy.requesting}
-          resendIn={resendIn}
+          timer={timer}
           onVerify={(otp) => {
             recovery.submitCode(otp).catch(() => undefined);
           }}

@@ -1,5 +1,6 @@
 import { Text, XStack } from 'tamagui';
 
+import type { OtpTimerView } from '@/hooks/useOtpTimer';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
@@ -11,6 +12,7 @@ interface Props {
   sent: boolean;
   /** This row's send is in flight. */
   sending: boolean;
+  timer: OtpTimerView;
   onStart: () => void;
 }
 
@@ -26,12 +28,19 @@ interface Props {
  * rather than recomputed here, so no branch lives on only one render path
  * (rule 26g).
  */
-export function CompanionSendButton({ index, ready, sent, sending, onStart }: Readonly<Props>) {
+export function CompanionSendButton({
+  index,
+  ready,
+  sent,
+  sending,
+  timer,
+  onStart,
+}: Readonly<Props>) {
   const { t } = useTranslation();
 
   let label = t('mweb.hostScan.companionVerifyCta');
   if (sending) label = t('mweb.attendance.otpSending');
-  else if (sent) label = t('mweb.attendance.otpResend');
+  else if (sent) label = timer.resendText(t('mweb.attendance.otpResend'));
 
   return (
     <XStack

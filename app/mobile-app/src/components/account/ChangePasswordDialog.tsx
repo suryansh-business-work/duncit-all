@@ -2,6 +2,8 @@ import type { Translate } from '@/i18n/fallback';
 import { useState } from 'react';
 import { Text, YStack } from 'tamagui';
 
+import { OtpExpiry } from '@/components/OtpExpiry';
+import { OtpResendLink } from '@/components/OtpResendLink';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import {
   CurrentPasswordForm,
@@ -15,8 +17,8 @@ import {
 } from '@/graphql/account';
 import { graphqlRequest } from '@/services/graphql.client';
 import { SecuritySheet } from './SecuritySheet';
+import { useOtpTimer } from '@/hooks/useOtpTimer';
 import { useTranslation } from '@/hooks/useTranslation';
-import { PRESS_STYLE } from '@duncit/buttons-native';
 
 export interface ChangePasswordDialogProps {
   open: boolean;
@@ -96,6 +98,7 @@ export function ChangePasswordDialog({
   const [currentPassword, setCurrentPassword] = useState('');
   const [info, setInfo] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const timer = useOtpTimer();
   const [loading, setLoading] = useState(false);
 
   const close = () => {
@@ -114,7 +117,12 @@ export function ChangePasswordDialog({
     setError(null);
     try {
       const input = password ? { current_password: password } : {};
-      await graphqlRequest(MobileRequestPasswordChangeOtpDocument, { input }, { auth: true });
+      const res = await graphqlRequest(
+        MobileRequestPasswordChangeOtpDocument,
+        { input },
+        { auth: true },
+      );
+      timer.sent(res.requestPasswordChangeOtp);
       setCurrentPassword(password);
       setStep(2);
       setInfo(t('mweb.changePassword.otpSentToYourEmail'));
@@ -123,21 +131,15 @@ export function ChangePasswordDialog({
     }
   };
 
-  const handleRequest = async (values: CurrentPasswordValues) => {
-    try {
-      await sendOtp(values.current_password);
-    } catch (e) {
+  const send = (password: string) =>
+    sendOtp(password).catch((e) => {
+      // "Too soon": the code already emailed still works, so its box opens all the same.
+      if (timer.refused(e)) {
+        setCurrentPassword(password);
+        setStep(2);
+      }
       setError(errMsg(e, t));
-    }
-  };
-
-  const handleSendCode = () => {
-    sendOtp('').catch((e) => setError(errMsg(e, t)));
-  };
-
-  const handleResend = () => {
-    sendOtp(currentPassword).catch((e) => setError(errMsg(e, t)));
-  };
+    });
 
   const handleChange = async (values: NewPasswordValues) => {
     if (values.new_password === currentPassword) {
@@ -170,8 +172,8 @@ export function ChangePasswordDialog({
           hasPassword={hasPassword}
           loading={loading}
           errorMessage={error}
-          onSubmit={handleRequest}
-          onSendCode={handleSendCode}
+          onSubmit={(values) => send(values.current_password)}
+          onSendCode={() => send('')}
         />
       ) : (
         <YStack gap={12}>
@@ -179,19 +181,15 @@ export function ChangePasswordDialog({
             {info}
           </Text>
           <NewPasswordForm loading={loading} errorMessage={error} onSubmit={handleChange} />
-          <Text
-            pressStyle={PRESS_STYLE.inline}
+          <OtpExpiry clock={timer.clock} />
+          <OtpResendLink
             testID="change-password-resend"
-            role="button"
-            aria-label={t('mweb.account.resendOtp')}
-            onPress={handleResend}
-            fontSize={14}
-            fontWeight="600"
-            color="$accent"
-            textAlign="center"
-          >
-            {t('mweb.account.resendOtp')}
-          </Text>
+            timer={timer}
+            label={t('mweb.account.resendOtp')}
+            busyLabel={t('mweb.account.resendOtp')}
+            busy={loading}
+            onResend={() => send(currentPassword)}
+          />
         </YStack>
       )}
     </SecuritySheet>

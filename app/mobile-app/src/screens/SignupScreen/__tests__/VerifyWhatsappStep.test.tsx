@@ -1,5 +1,5 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
-import { buildSignupStepperLabels } from '@duncit/utils';
+import { buildSignupStepperLabels, type OtpAnswer } from '@duncit/utils';
 
 import { fallbackT } from '@/i18n/fallback';
 import { requestSignupWhatsAppOtp, verifySignupWhatsAppOtp } from '@/services/auth.service';
@@ -15,6 +15,9 @@ jest.mock('@/services/auth.service', () => ({
 const mockRequest = requestSignupWhatsAppOtp as jest.Mock;
 const mockVerify = verifySignupWhatsAppOtp as jest.Mock;
 const labels = buildSignupStepperLabels(fallbackT);
+
+/** A code that went out and may be asked for again at once. */
+const SENT: OtpAnswer = { expires_at: null, resend_after_seconds: 0 };
 
 interface MountProps {
   extension?: string;
@@ -44,7 +47,7 @@ const isDisabled = (testID: string) => {
 
 /** Mounts with the automatic send already answered. */
 async function ready(props: MountProps = {}, testCode: string | null = null) {
-  mockRequest.mockResolvedValueOnce({ testCode });
+  mockRequest.mockResolvedValueOnce({ testCode, answer: SENT });
   const view = mount(props);
   await waitFor(() => expect(screen.getByTestId('signup-resend')).toHaveTextContent(labels.resend));
   return view;
@@ -83,7 +86,7 @@ describe('VerifyWhatsappStep — sending', () => {
   });
 
   it('shows the sending label while the code is on its way, then offers a resend', async () => {
-    let resolve: (v: { testCode: string | null }) => void = () => undefined;
+    let resolve: (v: { testCode: string | null; answer: OtpAnswer }) => void = () => undefined;
     mockRequest.mockReturnValueOnce(
       new Promise((r) => {
         resolve = r;
@@ -93,12 +96,21 @@ describe('VerifyWhatsappStep — sending', () => {
     await waitFor(() =>
       expect(screen.getByTestId('signup-resend')).toHaveTextContent(labels.sending),
     );
-    await act(async () => resolve({ testCode: null }));
+    await act(async () => resolve({ testCode: null, answer: SENT }));
     expect(screen.getByTestId('signup-resend')).toHaveTextContent(labels.resend);
 
-    mockRequest.mockResolvedValueOnce({ testCode: '654321' });
+    mockRequest.mockResolvedValueOnce({
+      testCode: '654321',
+      answer: { expires_in_seconds: 300, resend_after_seconds: 60 },
+    });
     fireEvent.press(screen.getByTestId('signup-resend'));
     await waitFor(() => expect(screen.getByTestId('signup-test-code')).toBeOnTheScreen());
+    expect(mockRequest).toHaveBeenCalledTimes(2);
+
+    // The second code starts both clocks: no third one until its wait is over.
+    expect(screen.getByTestId('signup-resend')).toHaveTextContent(/^Resend in (1:00|0:5\d)$/);
+    expect(screen.getByTestId('otp-expiry')).toHaveTextContent(/^Code expires in (5:00|4:5\d)$/);
+    fireEvent.press(screen.getByTestId('signup-resend'));
     expect(mockRequest).toHaveBeenCalledTimes(2);
   });
 

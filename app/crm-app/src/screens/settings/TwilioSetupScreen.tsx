@@ -62,6 +62,7 @@ export function TwilioSetupScreen() {
         <EnvAccessForm
           sentTo={setup.sentTo}
           codeSent={setup.challenge !== null}
+          timer={setup.timer}
           onSendCode={sendCode}
           onSubmit={unlock}
           error={error}

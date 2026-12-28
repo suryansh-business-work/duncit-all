@@ -53,7 +53,7 @@ export function useOtpLogin(
     notSent: flow.notSent,
     expiresInMinutes: flow.expiresInMinutes,
     testCode: flow.testCode,
-    resendIn: flow.resendIn,
+    timer: flow.timer,
     busy: { requesting: flow.requesting, verifying },
     setChannel: flow.setChannel,
     sendCode: flow.sendCode,

@@ -11,6 +11,11 @@ import { useNumberVerification } from '@/hooks/useNumberVerification';
 jest.mock('@/services/graphql.client', () => ({ graphqlRequest: jest.fn() }));
 
 const mockRequest = graphqlRequest as jest.Mock;
+const SENT = {
+  expires_at: '2026-12-28T10:05:00.000Z',
+  resend_after_seconds: 30,
+  test_code: '123456',
+};
 const AUTH = { auth: true };
 
 function setup() {
@@ -22,14 +27,14 @@ function setup() {
 beforeEach(() => mockRequest.mockReset());
 
 describe('useNumberVerification', () => {
-  it('asks for an SMS code for the phone and answers the test code', async () => {
-    mockRequest.mockResolvedValue({ requestMyNumberVerificationOtp: { test_code: '123456' } });
+  it('asks for an SMS code for the phone and answers all of it: the test code and the clocks', async () => {
+    mockRequest.mockResolvedValue({ requestMyNumberVerificationOtp: SENT });
     const { result } = setup();
-    let code: string | null = null;
+    let answer: unknown = null;
     await act(async () => {
-      code = await result.current.request('PHONE');
+      answer = await result.current.request('PHONE');
     });
-    expect(code).toBe('123456');
+    expect(answer).toEqual(SENT);
     expect(mockRequest).toHaveBeenCalledWith(
       RequestMyNumberVerificationOtpDocument,
       { field: ContactPhoneField.Phone },
@@ -38,14 +43,14 @@ describe('useNumberVerification', () => {
     expect(result.current.busyField).toBeNull();
   });
 
-  it('answers null when a real provider sent the code', async () => {
-    mockRequest.mockResolvedValue({ requestMyNumberVerificationOtp: { test_code: null } });
+  it('answers no test code when a real provider sent the code', async () => {
+    mockRequest.mockResolvedValue({ requestMyNumberVerificationOtp: { ...SENT, test_code: null } });
     const { result } = setup();
-    let code: string | null = 'x';
+    let answer: unknown;
     await act(async () => {
-      code = await result.current.request('WHATSAPP');
+      answer = await result.current.request('WHATSAPP');
     });
-    expect(code).toBeNull();
+    expect(answer).toMatchObject({ test_code: null });
     expect(mockRequest).toHaveBeenCalledWith(
       RequestMyNumberVerificationOtpDocument,
       { field: ContactPhoneField.Whatsapp },
@@ -84,7 +89,7 @@ describe('useNumberVerification', () => {
     let resolve: (value: unknown) => void = () => undefined;
     mockRequest.mockReturnValue(new Promise((r) => (resolve = r)));
     const { result } = setup();
-    let pending: Promise<string | null> = Promise.resolve(null);
+    let pending: Promise<unknown> = Promise.resolve(null);
     act(() => {
       pending = result.current.request('PHONE');
     });

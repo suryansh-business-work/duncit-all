@@ -9,6 +9,7 @@ import {
 } from '@/graphql/account';
 import { useLogout } from '@/hooks/useLogout';
 import { graphqlRequest } from '@/services/graphql.client';
+import { otpTimer } from '@/utils/otp-timer-fixture';
 import { renderWithProviders } from '@/utils/test-utils';
 
 jest.mock('@/services/graphql.client', () => ({ graphqlRequest: jest.fn() }));
@@ -17,6 +18,13 @@ jest.mock('@/hooks/useLogout', () => ({ useLogout: jest.fn() }));
 const mockRequest = graphqlRequest as jest.Mock;
 const mockedUseLogout = useLogout as jest.Mock;
 const logout = jest.fn();
+/** A code that went out and may be asked for again at once. */
+const SENT = { ok: true, expires_at: null, resend_after_seconds: 0 };
+
+/** The server's answer while an earlier code still works. */
+const TOO_SOON = Object.assign(new Error('Please wait'), {
+  extensions: { retry_after_seconds: 45 },
+});
 
 beforeEach(() => {
   jest.clearAllMocks();
@@ -54,7 +62,7 @@ describe('ChangePasswordDialog', () => {
 
   it('runs the full two-step flow, resends, and changes the password', async () => {
     const onChanged = jest.fn();
-    mockRequest.mockResolvedValue({ requestPasswordChangeOtp: { ok: true } });
+    mockRequest.mockResolvedValue({ requestPasswordChangeOtp: SENT });
     renderWithProviders(
       <ChangePasswordDialog open hasPassword onClose={jest.fn()} onChanged={onChanged} />,
     );
@@ -81,6 +89,28 @@ describe('ChangePasswordDialog', () => {
     );
   });
 
+  it('counts the code down and holds the resend for the wait the server names', async () => {
+    mockRequest.mockResolvedValue({
+      requestPasswordChangeOtp: {
+        ok: true,
+        expires_at: new Date(Date.now() + 300_000).toISOString(),
+        resend_after_seconds: 120,
+      },
+    });
+    renderWithProviders(
+      <ChangePasswordDialog open hasPassword onClose={jest.fn()} onChanged={jest.fn()} />,
+    );
+    fireEvent.changeText(screen.getByTestId('field-current_password'), 'OldPass123');
+    fireEvent.press(screen.getByTestId('current-password-submit'));
+    await waitFor(() => expect(screen.getByTestId('change-password-resend')).toBeOnTheScreen());
+    expect(screen.getByTestId('change-password-resend')).toHaveTextContent(
+      /^Resend in (2:00|1:5\d)$/,
+    );
+    expect(screen.getByTestId('otp-expiry')).toHaveTextContent(/^Code expires in (5:00|4:5\d)$/);
+    fireEvent.press(screen.getByTestId('change-password-resend'));
+    expect(mockRequest).toHaveBeenCalledTimes(1);
+  });
+
   it('surfaces a request error and a non-Error rejection on resend', async () => {
     mockRequest.mockRejectedValueOnce(new Error('Wrong password'));
     renderWithProviders(
@@ -93,10 +123,36 @@ describe('ChangePasswordDialog', () => {
     );
   });
 
+  it('sends a code at once to an account with no password yet', async () => {
+    mockRequest.mockResolvedValue({ requestPasswordChangeOtp: SENT });
+    renderWithProviders(
+      <ChangePasswordDialog open hasPassword={false} onClose={jest.fn()} onChanged={jest.fn()} />,
+    );
+    fireEvent.press(screen.getByTestId('change-password-send-code'));
+    await waitFor(() => expect(screen.getByTestId('field-otp')).toBeOnTheScreen());
+    expect(mockRequest).toHaveBeenCalledWith(
+      MobileRequestPasswordChangeOtpDocument,
+      { input: {} },
+      { auth: true },
+    );
+  });
+
+  it('opens the code step with the reason when a code is already out', async () => {
+    mockRequest.mockRejectedValueOnce(TOO_SOON);
+    renderWithProviders(
+      <ChangePasswordDialog open hasPassword onClose={jest.fn()} onChanged={jest.fn()} />,
+    );
+    fireEvent.changeText(screen.getByTestId('field-current_password'), 'OldPass123');
+    fireEvent.press(screen.getByTestId('current-password-submit'));
+    await waitFor(() => expect(screen.getByTestId('field-otp')).toBeOnTheScreen());
+    expect(screen.getByText('Please wait')).toBeOnTheScreen();
+    expect(screen.getByTestId('change-password-resend')).toHaveTextContent(/^Resend in 0:4\d$/);
+  });
+
   it('surfaces a change error then closes', async () => {
     const onClose = jest.fn();
     mockRequest
-      .mockResolvedValueOnce({ requestPasswordChangeOtp: { ok: true } })
+      .mockResolvedValueOnce({ requestPasswordChangeOtp: SENT })
       .mockRejectedValueOnce('nope');
     renderWithProviders(
       <ChangePasswordDialog open hasPassword onClose={onClose} onChanged={jest.fn()} />,
@@ -115,7 +171,7 @@ describe('ChangePasswordDialog', () => {
 
   it('surfaces a non-Error rejection while resending in step 2', async () => {
     mockRequest
-      .mockResolvedValueOnce({ requestPasswordChangeOtp: { ok: true } })
+      .mockResolvedValueOnce({ requestPasswordChangeOtp: SENT })
       .mockRejectedValueOnce('boom');
     renderWithProviders(
       <ChangePasswordDialog open hasPassword onClose={jest.fn()} onChanged={jest.fn()} />,
@@ -133,7 +189,12 @@ describe('ChangePasswordDialog', () => {
 describe('DeleteAccountDialog', () => {
   it('is hidden when closed', () => {
     renderWithProviders(
-      <DeleteAccountDialog open={false} onClose={jest.fn()} onSubmitted={jest.fn()} />,
+      <DeleteAccountDialog
+        open={false}
+        timer={otpTimer()}
+        onClose={jest.fn()}
+        onSubmitted={jest.fn()}
+      />,
     );
     expect(screen.queryByTestId('delete-account-submit')).toBeNull();
   });
@@ -143,7 +204,9 @@ describe('DeleteAccountDialog', () => {
     mockRequest.mockResolvedValue({
       submitAccountDeletionRequest: { id: 'r1', request_id: 'DUN-ADR-1A2B3C' },
     });
-    renderWithProviders(<DeleteAccountDialog open onClose={jest.fn()} onSubmitted={onSubmitted} />);
+    renderWithProviders(
+      <DeleteAccountDialog open timer={otpTimer()} onClose={jest.fn()} onSubmitted={onSubmitted} />,
+    );
     fireEvent.changeText(screen.getByTestId('field-otp'), '123456');
     fireEvent.press(screen.getByTestId('delete-account-submit'));
     await waitFor(() => expect(onSubmitted).toHaveBeenCalled());
@@ -156,7 +219,9 @@ describe('DeleteAccountDialog', () => {
 
   it('resends the OTP', async () => {
     mockRequest.mockResolvedValue({ requestAccountDeletionOtp: { ok: true } });
-    renderWithProviders(<DeleteAccountDialog open onClose={jest.fn()} onSubmitted={jest.fn()} />);
+    renderWithProviders(
+      <DeleteAccountDialog open timer={otpTimer()} onClose={jest.fn()} onSubmitted={jest.fn()} />,
+    );
     fireEvent.press(screen.getByTestId('delete-account-resend'));
     await waitFor(() =>
       expect(mockRequest).toHaveBeenCalledWith(MobileRequestAccountDeletionOtpDocument, undefined, {
@@ -165,9 +230,28 @@ describe('DeleteAccountDialog', () => {
     );
   });
 
+  it('counts the code down and will not resend until the wait is over', () => {
+    const timer = otpTimer({
+      clock: { resendIn: 45, expiresIn: 0 },
+      waiting: true,
+      resendText: () => 'Resend in 0:45',
+    });
+    renderWithProviders(
+      <DeleteAccountDialog open timer={timer} onClose={jest.fn()} onSubmitted={jest.fn()} />,
+    );
+    expect(screen.getByTestId('otp-expiry')).toHaveTextContent('This code has expired.', {
+      exact: false,
+    });
+    expect(screen.getByText('Resend in 0:45')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('delete-account-resend'));
+    expect(mockRequest).not.toHaveBeenCalled();
+  });
+
   it('surfaces a resend error and a submit error', async () => {
     mockRequest.mockRejectedValueOnce(new Error('rate limited'));
-    renderWithProviders(<DeleteAccountDialog open onClose={jest.fn()} onSubmitted={jest.fn()} />);
+    renderWithProviders(
+      <DeleteAccountDialog open timer={otpTimer()} onClose={jest.fn()} onSubmitted={jest.fn()} />,
+    );
     fireEvent.press(screen.getByTestId('delete-account-resend'));
     await waitFor(() =>
       expect(screen.getByTestId('delete-account-error')).toHaveTextContent('rate limited'),
@@ -182,7 +266,9 @@ describe('DeleteAccountDialog', () => {
 
   it('closes via the sheet header', () => {
     const onClose = jest.fn();
-    renderWithProviders(<DeleteAccountDialog open onClose={onClose} onSubmitted={jest.fn()} />);
+    renderWithProviders(
+      <DeleteAccountDialog open timer={otpTimer()} onClose={onClose} onSubmitted={jest.fn()} />,
+    );
     fireEvent.press(screen.getByTestId('delete-account-dialog-close'));
     expect(onClose).toHaveBeenCalled();
   });
@@ -190,7 +276,7 @@ describe('DeleteAccountDialog', () => {
 
 describe('SecuritySection', () => {
   it('opens the change-password sheet and shows the success dialog', async () => {
-    mockRequest.mockResolvedValue({ requestPasswordChangeOtp: { ok: true } });
+    mockRequest.mockResolvedValue({ requestPasswordChangeOtp: SENT });
     renderWithProviders(<SecuritySection />);
     fireEvent.press(screen.getByTestId('open-change-password'));
     expect(screen.getByTestId('current-password-submit')).toBeOnTheScreen();
@@ -259,6 +345,16 @@ describe('SecuritySection', () => {
     expect(screen.queryByTestId('delete-account-submit')).toBeNull();
   });
 
+  it('opens the code step when a code is already out, without an error', async () => {
+    failDeletionOtp(TOO_SOON);
+    renderWithProviders(<SecuritySection />);
+    fireEvent.press(screen.getByTestId('open-delete-account'));
+    fireEvent.press(screen.getByTestId('confirm-dialog-confirm'));
+    await waitFor(() => expect(screen.getByTestId('delete-account-submit')).toBeOnTheScreen());
+    expect(screen.queryByTestId('deletion-panel-error')).toBeNull();
+    expect(screen.getByText(/^Resend in 0:4\d$/)).toBeOnTheScreen();
+  });
+
   it('surfaces an Error message from a failed deletion request', async () => {
     failDeletionOtp(new Error('Too many requests'));
     renderWithProviders(<SecuritySection />);
@@ -270,7 +366,7 @@ describe('SecuritySection', () => {
   });
 
   it('closes the success dialog via cancel', async () => {
-    mockRequest.mockResolvedValue({ requestPasswordChangeOtp: { ok: true } });
+    mockRequest.mockResolvedValue({ requestPasswordChangeOtp: SENT });
     renderWithProviders(<SecuritySection />);
     fireEvent.press(screen.getByTestId('open-change-password'));
     fireEvent.changeText(screen.getByTestId('field-current_password'), 'OldPass123');

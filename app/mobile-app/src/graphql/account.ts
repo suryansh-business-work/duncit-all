@@ -146,6 +146,7 @@ export const MobileRequestContactPhoneChangeOtpDocument = gql(`
   mutation MobileRequestContactPhoneChangeOtp($field: ContactPhoneField!, $ext: String!, $num: String!) {
     requestContactPhoneChangeOtp(field: $field, phone_extension: $ext, phone_number: $num) {
       challenge_id
+      expires_at
       resend_after_seconds
       test_code
     }
@@ -189,6 +190,8 @@ export const MobileRequestEmailChangeOtpDocument = gql(`
     requestEmailChangeOtp(email: $email) {
       ok
       dev_otp
+      expires_at
+      resend_after_seconds
     }
   }
 `);
@@ -209,6 +212,8 @@ export const MobileRequestPasswordChangeOtpDocument = gql(`
   mutation MobileRequestPasswordChangeOtp($input: RequestPasswordChangeInput!) {
     requestPasswordChangeOtp(input: $input) {
       ok
+      expires_at
+      resend_after_seconds
     }
   }
 `);
@@ -225,6 +230,8 @@ export const MobileRequestAccountDeletionOtpDocument = gql(`
   mutation MobileRequestAccountDeletionOtp {
     requestAccountDeletionOtp {
       ok
+      expires_at
+      resend_after_seconds
     }
   }
 `);
@@ -325,6 +332,8 @@ export const MobileRequestEmailVerificationOtpDocument = gql(`
     requestEmailVerificationOtp {
       ok
       dev_otp
+      expires_at
+      resend_after_seconds
     }
   }
 `);

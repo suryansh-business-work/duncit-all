@@ -4,10 +4,12 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Text, XStack, YStack } from 'tamagui';
 import { buildSignupStepperLabels } from '@duncit/utils';
 import { makeContactOtpSchema, type ContactOtpValues } from '@duncit/forms/schemas';
-import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { FormTextField } from '@/components/FormTextField';
+import { OtpExpiry } from '@/components/OtpExpiry';
+import { OtpResendLink } from '@/components/OtpResendLink';
 import { PrimaryButton } from '@/components/PrimaryButton';
+import { useOtpTimer } from '@/hooks/useOtpTimer';
 import { useTranslation } from '@/hooks/useTranslation';
 import { requestSignupWhatsAppOtp, verifySignupWhatsAppOtp } from '@/services/auth.service';
 import { toErrorMessage } from '@/utils/errors';
@@ -50,6 +52,7 @@ export function VerifyWhatsappStep({
   const [testCode, setTestCode] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const [proving, setProving] = useState(false);
+  const timer = useOtpTimer();
   /** The first send is automatic; this stops a re-render sending twice. */
   const asked = useRef(false);
 
@@ -71,9 +74,11 @@ export function VerifyWhatsappStep({
     setError(null);
     setSending(true);
     try {
-      const { testCode: code } = await requestSignupWhatsAppOtp(extension, number, email);
-      setTestCode(code);
+      const sent = await requestSignupWhatsAppOtp(extension, number, email);
+      timer.sent(sent.answer);
+      setTestCode(sent.testCode);
     } catch (e) {
+      timer.refused(e);
       setError(toErrorMessage(e, t('mweb.auth.somethingWentWrong')));
     } finally {
       setSending(false);
@@ -135,6 +140,7 @@ export function VerifyWhatsappStep({
         maxLength={6}
         required
       />
+      <OtpExpiry clock={timer.clock} />
       {shownError ? (
         <Text fontSize={14} color="$danger" testID="signup-verify-error" role="alert">
           {shownError}
@@ -153,24 +159,14 @@ export function VerifyWhatsappStep({
         <Text fontSize={14} color="$muted">
           {labels.didntGetIt}
         </Text>
-        <Text
+        <OtpResendLink
           testID="signup-resend"
-          role="button"
-          aria-disabled={sending}
-          pressStyle={PRESS_STYLE.inline}
-          fontSize={14}
-          fontWeight="600"
-          color={sending ? '$muted' : '$accent'}
-          onPress={
-            sending
-              ? undefined
-              : () => {
-                  send().catch(() => undefined);
-                }
-          }
-        >
-          {sending ? labels.sending : labels.resend}
-        </Text>
+          timer={timer}
+          label={labels.resend}
+          busyLabel={labels.sending}
+          busy={sending}
+          onResend={send}
+        />
       </XStack>
     </YStack>
   );

@@ -51,7 +51,9 @@ beforeEach(() => {
   answers = new Map<unknown, Answer>([
     [
       docs.CrmAppRequestPasswordChangeOtpDocument,
-      () => ({ requestPasswordChangeOtp: { ok: true } }),
+      () => ({
+        requestPasswordChangeOtp: { ok: true, expires_at: null, resend_after_seconds: 0 },
+      }),
     ],
     [docs.CrmAppChangePasswordWithOtpDocument, () => ({ changePasswordWithOtp: true })],
     [docs.CrmAppStartTwoFactorSetupDocument, () => ({ startTwoFactorSetup: SETUP })],
@@ -190,6 +192,20 @@ describe('the password', () => {
       'That code is wrong',
     );
     expect(screen.getByTestId('change-password')).toBeOnTheScreen();
+  });
+
+  it('opens the code step when a code is already out, and shows how long it works', async () => {
+    serve(docs.CrmAppRequestPasswordChangeOtpDocument, () => {
+      throw Object.assign(new Error('Please wait'), { extensions: { retry_after_seconds: 45 } });
+    });
+    await open();
+    press('profile-change-password');
+    type('change-password-current', 'old-secret');
+    press('current-password-submit');
+    expect(await screen.findByTestId('change-password-otp', {}, WAIT)).toBeOnTheScreen();
+    expect(screen.getByTestId('new-password-error')).toHaveTextContent('Please wait');
+    expect(screen.getByText(/^Resend in 0:4\d$/)).toBeOnTheScreen();
+    expect(screen.queryByTestId('change-password-notice')).toBeNull();
   });
 
   it('creates one for an account that has none, sending no current password', async () => {

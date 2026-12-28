@@ -2,14 +2,16 @@ import { formResolver } from '../../utils/form-resolver';
 import { useForm } from 'react-hook-form';
 import { Text, XStack, YStack } from 'tamagui';
 import type { PasswordRecoveryLabels } from '@duncit/utils';
-import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { FormTextField } from '@/components/FormTextField';
+import { OtpExpiry } from '@/components/OtpExpiry';
+import { OtpResendLink } from '@/components/OtpResendLink';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import {
   recoveryCodeSchema,
   type RecoveryCodeValues,
 } from '@/forms/password-recovery/password-recovery.types';
+import type { OtpTimerView } from '@/hooks/useOtpTimer';
 
 interface Props {
   labels: PasswordRecoveryLabels;
@@ -20,8 +22,8 @@ interface Props {
   testCode: string | null;
   busy: boolean;
   resending: boolean;
-  /** Seconds left on the cooldown; 0 when another code may be asked for. */
-  resendIn: number;
+  /** How long the code still works, and how long until another may be asked for. */
+  timer: OtpTimerView;
   onVerify: (otp: string) => void;
   onResend: () => void;
 }
@@ -39,7 +41,7 @@ export function RecoveryCodeStep({
   testCode,
   busy,
   resending,
-  resendIn,
+  timer,
   onVerify,
   onResend,
 }: Readonly<Props>) {
@@ -54,11 +56,6 @@ export function RecoveryCodeStep({
   });
 
   const submit = handleSubmit((values) => onVerify(values.otp));
-  // Computed once here rather than inside the JSX: a chain of conditions in a
-  // prop is the nesting Sonar counts (S3358), and the answer is one string.
-  const waiting = resendIn > 0;
-  const idleResendLabel = waiting ? labels.resendIn(resendIn) : labels.resend;
-  const resendLabel = resending ? labels.resending : idleResendLabel;
 
   return (
     <YStack gap={16}>
@@ -84,6 +81,7 @@ export function RecoveryCodeStep({
       <Text fontSize={12} color="$muted">
         {labels.codeExpiry(expiresInMinutes)}
       </Text>
+      <OtpExpiry clock={timer.clock} />
       <PrimaryButton
         testID="recovery-verify-code"
         label={busy ? labels.verifying : labels.verify}
@@ -95,18 +93,14 @@ export function RecoveryCodeStep({
         <Text fontSize={14} color="$muted">
           {labels.didntGetIt}
         </Text>
-        <Text
+        <OtpResendLink
           testID="recovery-resend"
-          role="button"
-          aria-disabled={waiting || resending}
-          pressStyle={PRESS_STYLE.inline}
-          fontSize={14}
-          fontWeight="600"
-          color={waiting || resending ? '$muted' : '$accent'}
-          onPress={waiting || resending ? undefined : onResend}
-        >
-          {resendLabel}
-        </Text>
+          timer={timer}
+          label={labels.resend}
+          busyLabel={labels.resending}
+          busy={resending}
+          onResend={onResend}
+        />
       </XStack>
     </YStack>
   );

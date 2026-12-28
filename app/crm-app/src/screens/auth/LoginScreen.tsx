@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { LoginForm, type LoginFormValues } from '@/forms/login';
+import { useOtpTimer } from '@/hooks/useOtpTimer';
 import { useTranslation } from '@/hooks/useTranslation';
 import { NoCrmAccessError, useAuthStore } from '@/stores/auth.store';
 import { useWorkspaceStore } from '@/stores/workspace.store';
@@ -18,6 +19,7 @@ export function LoginScreen() {
   const signInWithCode = useAuthStore((s) => s.signInWithCode);
   const demo = useWorkspaceStore((s) => s.demo) !== null;
   const [error, setError] = useState<string | null>(null);
+  const timer = useOtpTimer();
   const [otpError, setOtpError] = useState<string | null>(null);
 
   const word = (err: unknown) =>
@@ -37,11 +39,12 @@ export function LoginScreen() {
   const requestCode = async (email: string) => {
     setOtpError(null);
     try {
-      await requestLoginCode(email);
+      timer.sent(await requestLoginCode(email));
       return true;
     } catch (err) {
       setOtpError(word(err));
-      return false;
+      // "Too soon" means a code is already out, so its box opens.
+      return timer.refused(err);
     }
   };
 
@@ -63,7 +66,12 @@ export function LoginScreen() {
       {/* The demo workspace sends no mail, so it takes a password only. */}
       {demo ? null : (
         <>
-          <OtpLoginPanel onRequestCode={requestCode} onSubmitCode={submitCode} error={otpError} />
+          <OtpLoginPanel
+            timer={timer}
+            onRequestCode={requestCode}
+            onSubmitCode={submitCode}
+            error={otpError}
+          />
           <DemoLink />
         </>
       )}

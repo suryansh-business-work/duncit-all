@@ -3,6 +3,7 @@ import { Text, YStack } from 'tamagui';
 import type { Translator } from '@duncit/i18n';
 import type { CompanionEntry, CompanionOtpState } from '@duncit/utils';
 
+import { OtpExpiry } from '@/components/OtpExpiry';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { CompanionOtpApi } from '@/hooks/useCompanionOtp';
 import { CompanionSendButton } from './CompanionSendButton';
@@ -82,12 +83,14 @@ export function CompanionOtpPanel({ index, entry, state, otp, onVerified }: Read
       </Text>
       <CompanionSendButton
         index={index}
-        ready={state === 'READY'}
+        ready={state === 'READY' && !(live && otp.timer.waiting)}
         sent={sent}
         sending={otp.sending && live}
+        timer={otp.timer}
         onStart={start}
       />
 
+      {sent ? <OtpExpiry clock={otp.timer.clock} /> : null}
       {sent ? (
         <CompanionCodeEntry
           index={index}
@@ -100,7 +103,7 @@ export function CompanionOtpPanel({ index, entry, state, otp, onVerified }: Read
         />
       ) : null}
 
-      {live && otp.error ? (
+      {(live || otp.failedIndex === index) && otp.error ? (
         <Text role="alert" testID={`companion-otp-error-${index}`} fontSize={12} color="$danger">
           {otp.error}
         </Text>

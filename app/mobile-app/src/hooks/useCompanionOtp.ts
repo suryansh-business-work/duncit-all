@@ -3,6 +3,7 @@ import { isOtpCodeShape, type CompanionEntry } from '@duncit/utils';
 
 import { OtpMedium as GqlOtpMedium } from '@/generated/graphql/graphql';
 import { RequestCompanionOtpDocument, VerifyAttendanceOtpDocument } from '@/graphql/attendance';
+import { useOtpTimer, type OtpTimerView } from '@/hooks/useOtpTimer';
 import { graphqlRequest } from '@/services/graphql.client';
 
 export interface CompanionOtpApi {
@@ -14,6 +15,9 @@ export interface CompanionOtpApi {
   sending: boolean;
   verifying: boolean;
   error: string;
+  /** The row whose send was refused, so its reason shows without blocking the others. */
+  failedIndex: number | null;
+  timer: OtpTimerView;
   start: (index: number, entry: CompanionEntry) => void;
   /** Resolves with the spendable challenge, or null when the code is wrong. */
   submit: (code: string) => Promise<string | null>;
@@ -44,17 +48,22 @@ export function useCompanionOtp(
   const [sending, setSending] = useState(false);
   const [verifying, setVerifying] = useState(false);
   const [error, setError] = useState('');
+  const [failedIndex, setFailedIndex] = useState<number | null>(null);
+  const timer = useOtpTimer();
+  const { clear, refused, sent } = timer;
 
   const cancel = useCallback(() => {
     setActiveIndex(null);
     setChallengeId('');
     setTestCode('');
     setError('');
-  }, []);
+    clear();
+  }, [clear]);
 
   const start = useCallback(
     (index: number, entry: CompanionEntry) => {
       setError('');
+      setFailedIndex(null);
       setActiveIndex(index);
       setChallengeId('');
       setTestCode('');
@@ -76,16 +85,19 @@ export function useCompanionOtp(
         { auth: true },
       )
         .then((res) => {
+          sent(res.requestPodCompanionOtp);
           setChallengeId(res.requestPodCompanionOtp.challenge_id);
           setTestCode(res.requestPodCompanionOtp.test_code ?? '');
         })
         .catch((e: unknown) => {
           setError((e as Error)?.message || sendFailed);
+          refused(e);
+          setFailedIndex(index);
           setActiveIndex(null);
         })
         .finally(() => setSending(false));
     },
-    [membershipId, podId, sendFailed],
+    [membershipId, podId, refused, sendFailed, sent],
   );
 
   const submit = useCallback(
@@ -114,5 +126,17 @@ export function useCompanionOtp(
     [cancel, challengeId, codeInvalid],
   );
 
-  return { activeIndex, challengeId, testCode, sending, verifying, error, start, submit, cancel };
+  return {
+    activeIndex,
+    challengeId,
+    testCode,
+    sending,
+    verifying,
+    error,
+    failedIndex,
+    timer,
+    start,
+    submit,
+    cancel,
+  };
 }

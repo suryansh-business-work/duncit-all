@@ -1,6 +1,7 @@
 import { fireEvent, screen } from '@testing-library/react-native';
 
 import { CompanionSendButton } from '../CompanionSendButton';
+import { otpTimer } from '@/utils/otp-timer-fixture';
 import { renderWithProviders } from '@/utils/test-utils';
 
 /**
@@ -17,6 +18,7 @@ describe('CompanionSendButton', () => {
     ready: true,
     sent: false,
     sending: false,
+    timer: otpTimer(),
     onStart: jest.fn(),
   };
 
@@ -59,6 +61,20 @@ describe('CompanionSendButton', () => {
     renderWithProviders(<CompanionSendButton {...props} sent />);
 
     expect(screen.getByText('Send again')).toBeOnTheScreen();
+  });
+
+  it('counts down, and cannot be pressed, until another code may be asked for', () => {
+    const onStart = jest.fn();
+    const timer = otpTimer({ waiting: true, resendText: () => 'Resend in 0:29' });
+    renderWithProviders(
+      <CompanionSendButton {...props} sent ready={false} timer={timer} onStart={onStart} />,
+    );
+
+    expect(screen.getByText('Resend in 0:29')).toBeOnTheScreen();
+    const cta = screen.getByTestId('companion-otp-send-0');
+    expect(cta.props['aria-disabled']).toBe(true);
+    fireEvent.press(cta);
+    expect(onStart).not.toHaveBeenCalled();
   });
 
   it('prefers "sending" over "send again" when a resend is in flight', () => {

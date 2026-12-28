@@ -1,6 +1,6 @@
 import { formResolver } from '../utils/form-resolver';
 import { useCallback, useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import type { PodAttendanceLabels, PodAttendanceRow } from '@duncit/utils';
 
 import {
@@ -12,6 +12,7 @@ import {
 } from '@/forms/attendance-otp';
 import { OtpMedium as GqlOtpMedium } from '@/generated/graphql/graphql';
 import { RequestAttendanceOtpDocument, VerifyAttendanceOtpDocument } from '@/graphql/attendance';
+import { useOtpTimer } from '@/hooks/useOtpTimer';
 import { graphqlRequest } from '@/services/graphql.client';
 
 /**
@@ -52,6 +53,8 @@ export function useAttendanceOtp(
   const [sending, setSending] = useState(false);
   const [verifying, setVerifying] = useState(false);
   const [sendError, setSendError] = useState('');
+  const timer = useOtpTimer();
+  const { clear, refused, sent } = timer;
 
   // A different attendee is a different challenge — never carry the previous
   // one's verified code onto somebody else's row.
@@ -61,6 +64,11 @@ export function useAttendanceOtp(
     setTestCode('');
     setSendError('');
   }, [row, reset]);
+
+  // The wait belongs to the number the code went to: a corrected one starts fresh.
+  const extension = useWatch({ control: form.control, name: 'extension' });
+  const number = useWatch({ control: form.control, name: 'number' });
+  useEffect(() => clear(), [row, extension, number, clear]);
 
   const send = useCallback(() => {
     if (!row) return;
@@ -79,12 +87,16 @@ export function useAttendanceOtp(
       })
       .then((res) => {
         if (!res) return;
+        sent(res.requestPodAttendanceOtp);
         setChallengeId(res.requestPodAttendanceOtp.challenge_id);
         setTestCode(res.requestPodAttendanceOtp.test_code ?? '');
       })
-      .catch((e: unknown) => setSendError((e as Error)?.message ?? ''))
+      .catch((e: unknown) => {
+        refused(e);
+        setSendError((e as Error)?.message ?? '');
+      })
       .finally(() => setSending(false));
-  }, [getValues, podId, row, trigger]);
+  }, [getValues, podId, refused, row, sent, trigger]);
 
   /** Resolves with the spendable challenge id, or null when the code is wrong. */
   const verify = useCallback(async (): Promise<string | null> => {
@@ -117,7 +129,8 @@ export function useAttendanceOtp(
     sending,
     verifying,
     error: sendError,
-    sendLabel: sendButtonLabel(sending, !!challengeId, labels),
+    timer,
+    sendLabel: timer.resendText(sendButtonLabel(sending, !!challengeId, labels)),
     send,
     verify,
   };

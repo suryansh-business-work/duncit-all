@@ -8,8 +8,8 @@ const DRAFT = { ...emptyContactDraft(), email: 'riya@duncit.com' };
 const outcome = (over: Partial<CodeRequestOutcome> = {}): CodeRequestOutcome => ({
   registered: true,
   sent: true,
-  resendAfterSeconds: 30,
-  expiresInMinutes: 10,
+  expiresInMinutes: 5,
+  answer: { expires_in_minutes: 5, resend_after_seconds: 30 },
   testCode: null,
   ...over,
 });
@@ -90,5 +90,47 @@ describe('useCodeRequest', () => {
 
     expect(hook.result.current.notSent).toBe(false);
     expect(hook.result.current.state.channel).toBe('PHONE');
+  });
+
+  it('starts both clocks from the answer, and keeps a refused resend on the wait it names', async () => {
+    const { send, hook } = setup(outcome());
+    expect(hook.result.current.timer.waiting).toBe(false);
+
+    await act(async () => {
+      await hook.result.current.sendCode(DRAFT);
+    });
+    expect(hook.result.current.timer.clock).toEqual({ resendIn: 30, expiresIn: 300 });
+
+    send.mockRejectedValueOnce(
+      Object.assign(new Error('Please wait'), { extensions: { retry_after_seconds: 90 } }),
+    );
+    await act(async () => {
+      await hook.result.current.sendCode(DRAFT);
+    });
+    expect(hook.result.current.timer.clock.resendIn).toBe(90);
+    expect(hook.result.current.timer.resendText('Resend')).toBe('Resend in 1:30');
+  });
+
+  it('opens the code step when the first send is refused as too soon, since a code is already out', async () => {
+    const { send, hook } = setup(outcome());
+    send.mockRejectedValueOnce(
+      Object.assign(new Error('Please wait'), { extensions: { retry_after_seconds: 45 } }),
+    );
+    await act(async () => {
+      await hook.result.current.sendCode(DRAFT);
+    });
+    expect(hook.result.current.state).toMatchObject({ step: 'CODE', draft: DRAFT });
+    expect(hook.result.current.error).toBe('Please wait');
+    expect(hook.result.current.timer.clock.resendIn).toBe(45);
+  });
+
+  it('stays on the channel step when a send fails for any other reason', async () => {
+    const { send, hook } = setup(outcome());
+    send.mockRejectedValueOnce(new Error('Offline'));
+    await act(async () => {
+      await hook.result.current.sendCode(DRAFT);
+    });
+    expect(hook.result.current.state.step).toBe('CHANNEL');
+    expect(hook.result.current.timer.waiting).toBe(false);
   });
 });

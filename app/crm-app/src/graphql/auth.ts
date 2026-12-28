@@ -25,7 +25,7 @@ export const CrmAppTwoFactorDocument = gql(`
 /** Sign in with an emailed code instead of a password — the portal's "Login with OTP". */
 export const CrmAppRequestLoginOtpDocument = gql(`
   mutation CrmAppRequestLoginOtp($input: PortalLoginOtpRequestInput!) {
-    requestPortalLoginOtp(input: $input) { ok }
+    requestPortalLoginOtp(input: $input) { ok expires_at resend_after_seconds }
   }
 `);
 

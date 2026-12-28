@@ -8,6 +8,7 @@ import {
   register,
   completePasswordReset,
   requestPasswordResetCode,
+  requestSignupWhatsAppOtp,
   verifyPasswordResetCode,
   signupWithGoogle,
   splitName,
@@ -203,8 +204,12 @@ describe('auth.service mutations', () => {
     expect(res).toEqual({
       registered: true,
       sent: true,
-      resendAfterSeconds: 30,
       expiresInMinutes: 10,
+      // The clocks read the server's own answer.
+      answer: expect.objectContaining({
+        expires_at: '2026-08-31T10:00:00.000Z',
+        resend_after_seconds: 30,
+      }),
       testCode: null,
     });
     expect(mockedSetToken).not.toHaveBeenCalled();
@@ -242,6 +247,22 @@ describe('auth.service mutations', () => {
       input: { channel: 'EMAIL', email: 'hello@duncit.com', otp: '123456' },
     });
     expect(token).toBe('challenge.secret');
+  });
+
+  it('requestSignupWhatsAppOtp cleans what was typed and hands the whole answer on', async () => {
+    const answer = { expires_at: null, resend_after_seconds: 30, dev_otp: null };
+    mockedRequest.mockResolvedValue({ requestSignupWhatsAppOtp: answer } as never);
+    expect(await requestSignupWhatsAppOtp(' +91 ', ' 9876543210 ', ' Hello@Duncit.com ')).toEqual({
+      testCode: null,
+      answer,
+    });
+    expect(mockedRequest.mock.calls[0]?.[1]).toEqual({
+      ext: '+91',
+      num: '9876543210',
+      email: 'hello@duncit.com',
+    });
+    await requestSignupWhatsAppOtp('+91', '9876543210');
+    expect(mockedRequest.mock.calls[1]?.[1]).toMatchObject({ email: null });
   });
 
   it('completePasswordReset spends the grant and returns the boolean result', async () => {

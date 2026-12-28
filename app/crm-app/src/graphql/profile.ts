@@ -93,7 +93,7 @@ export const CrmAppMyLoginActivityDocument = gql(`
 
 export const CrmAppRequestPasswordChangeOtpDocument = gql(`
   mutation CrmAppRequestPasswordChangeOtp($input: RequestPasswordChangeInput!) {
-    requestPasswordChangeOtp(input: $input) { ok }
+    requestPasswordChangeOtp(input: $input) { ok expires_at resend_after_seconds }
   }
 `);
 

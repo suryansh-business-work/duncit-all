@@ -1,4 +1,5 @@
 import type { CompanionOtpApi } from '@/hooks/useCompanionOtp';
+import { otpTimer } from '@/utils/otp-timer-fixture';
 
 /**
  * A CompanionOtpApi with nothing in flight, plus whatever the case overrides.
@@ -15,6 +16,8 @@ export function otpApi(overrides: Partial<CompanionOtpApi> = {}): CompanionOtpAp
     sending: false,
     verifying: false,
     error: '',
+    failedIndex: null,
+    timer: otpTimer(),
     start: jest.fn(),
     submit: jest.fn().mockResolvedValue(null),
     cancel: jest.fn(),

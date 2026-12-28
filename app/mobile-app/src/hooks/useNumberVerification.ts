@@ -16,7 +16,8 @@ const FIELD: Readonly<Record<ContactField, ContactPhoneField>> = {
 
 /**
  * PHONE and WHATSAPP: a code to the number already on the account — the same two
- * mutations mWeb's ContactNumberCard sends. `request` answers with the test code
+ * mutations mWeb's ContactNumberCard sends. `request` answers with what the server said:
+ * how long the code works, when another may be sent, and the test code
  * (only while no SMS or WhatsApp provider is set up); `confirm` re-reads the
  * verifications once the number is proved. Both throw on failure, so the card
  * that started them can say what went wrong.
@@ -32,7 +33,7 @@ export function useNumberVerification(reload: () => Promise<void>) {
         { field: FIELD[field] },
         { auth: true },
       );
-      return data.requestMyNumberVerificationOtp.test_code ?? null;
+      return data.requestMyNumberVerificationOtp;
     } finally {
       setBusyField(null);
     }

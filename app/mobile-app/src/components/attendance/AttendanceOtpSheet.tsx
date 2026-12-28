@@ -8,6 +8,7 @@ import {
 } from '@duncit/utils';
 
 import { DuncitDialog } from '@/components/DuncitDialog';
+import { OtpExpiry } from '@/components/OtpExpiry';
 import { FormTextField } from '@/components/FormTextField';
 import { MediumToggle, PillButton } from '@/components/attendance/AttendanceOtpControls';
 import { NoticeCard } from '@/components/attendance/NoticeCard';
@@ -155,7 +156,7 @@ export function AttendanceOtpSheet({ podId, row, labels, onClose, onVerified }: 
           label={otp.sendLabel}
           onPress={otp.send}
           variant={otp.challengeId ? 'ghost' : 'solid'}
-          disabled={otp.sending}
+          disabled={otp.sending || otp.timer.waiting}
         />
         {otp.error ? (
           <Text testID="attendance-otp-error" role="alert" fontSize={12} color="$danger">
@@ -176,6 +177,7 @@ export function AttendanceOtpSheet({ podId, row, labels, onClose, onVerified }: 
               maxLength={6}
               required
             />
+            <OtpExpiry clock={otp.timer.clock} />
           </YStack>
         ) : null}
       </YStack>

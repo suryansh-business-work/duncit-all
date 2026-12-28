@@ -11,6 +11,7 @@ import {
   CrmAppVerifyEnvAccessCodeDocument,
 } from '@/graphql/twilio';
 import { useGqlQuery } from '@/hooks/useGqlQuery';
+import { useOtpTimer } from '@/hooks/useOtpTimer';
 import type { Translate } from '@/i18n/fallback';
 import { gqlRequest } from '@/services/graphql.client';
 import {
@@ -43,11 +44,18 @@ export function useTwilioSetup(t: Translate, provider: CrmCallProvider = 'TWILIO
     { fallbackError, skip: !unlocked },
   );
   const [challenge, setChallenge] = useState<CodeChallenge | null>(null);
+  const timer = useOtpTimer();
   const entry = pickCarrierEntry(entries.data?.envEntries);
 
   const requestCode = async () => {
-    const { requestEnvAccessCode } = await gqlRequest(CrmAppRequestEnvAccessCodeDocument);
-    setChallenge({ id: requestEnvAccessCode.challenge_id, sentTo: requestEnvAccessCode.sent_to });
+    try {
+      const { requestEnvAccessCode: issued } = await gqlRequest(CrmAppRequestEnvAccessCodeDocument);
+      timer.sent(issued);
+      setChallenge({ id: issued.challenge_id, sentTo: issued.sent_to });
+    } catch (err) {
+      timer.refused(err);
+      throw err;
+    }
   };
 
   const verify = async (code: string) => {
@@ -87,6 +95,7 @@ export function useTwilioSetup(t: Translate, provider: CrmCallProvider = 'TWILIO
     unlocked,
     sentTo: challenge?.sentTo ?? status.data?.envAccessStatus.sent_to ?? '',
     challenge,
+    timer,
     entries,
     entry,
     requestCode,

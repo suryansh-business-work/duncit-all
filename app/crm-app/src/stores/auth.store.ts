@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { hasAppAccess } from '@duncit/user-core';
+import type { OtpAnswer } from '@duncit/utils';
 import { CrmTelephony } from 'crm-telephony';
 
 import { config } from '@/constants/config';
@@ -40,7 +41,7 @@ interface AuthState {
   bootstrap: () => Promise<void>;
   signIn: (email: string, password: string) => Promise<void>;
   /** Email a one-time code. Resolves the same whether or not the address can sign in. */
-  requestLoginCode: (email: string) => Promise<void>;
+  requestLoginCode: (email: string) => Promise<OtpAnswer>;
   signInWithCode: (email: string, code: string) => Promise<void>;
   completeTwoFactor: (code: string) => Promise<void>;
   completeSecurity: (token: string) => Promise<void>;
@@ -131,11 +132,12 @@ export const useAuthStore = create<AuthState>((set, get) => {
       }),
 
     requestLoginCode: async (email) => {
-      await gqlRequest(
+      const { requestPortalLoginOtp } = await gqlRequest(
         CrmAppRequestLoginOtpDocument,
         { input: { email, portal_key: config.portalKey } },
         { auth: false },
       );
+      return requestPortalLoginOtp;
     },
 
     // A code is not a lesser credential: the same role gate, 2FA and Security Verification.

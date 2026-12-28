@@ -12,6 +12,7 @@ import {
   MobileRequestAccountDeletionOtpDocument,
 } from '@/graphql/account';
 import { useLogout } from '@/hooks/useLogout';
+import { useOtpTimer } from '@/hooks/useOtpTimer';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { graphqlRequest } from '@/services/graphql.client';
@@ -49,8 +50,8 @@ export function DeletionRequestPanel({ onDone }: Readonly<Props>) {
   const [pending, setPending] = useState<PendingRequest | null>(null);
   const [submitted, setSubmitted] = useState<PendingRequest | null>(null);
   const [retentionDays, setRetentionDays] = useState<number | null>(null);
-  const [confirmOpen, setConfirmOpen] = useState(false);
-  const [otpOpen, setOtpOpen] = useState(false);
+  const [step, setStep] = useState<'CONFIRM' | 'CODE' | null>(null);
+  const timer = useOtpTimer();
   const [requesting, setRequesting] = useState(false);
   const [cancelling, setCancelling] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -86,14 +87,18 @@ export function DeletionRequestPanel({ onDone }: Readonly<Props>) {
   }, []);
 
   const startFlow = () => {
-    setRequesting(true);
     setError(null);
+    setRequesting(true);
     graphqlRequest(MobileRequestAccountDeletionOtpDocument, undefined, { auth: true })
-      .then(() => {
-        setConfirmOpen(false);
-        setOtpOpen(true);
+      .then((res) => {
+        timer.sent(res.requestAccountDeletionOtp);
+        setStep('CODE');
       })
-      .catch((e) => setError(errMsg(e, t)))
+      .catch((e) => {
+        // "Too soon" means a code is already out, so its box opens.
+        if (timer.refused(e)) setStep('CODE');
+        else setError(errMsg(e, t));
+      })
       .finally(() => setRequesting(false));
   };
 
@@ -108,7 +113,7 @@ export function DeletionRequestPanel({ onDone }: Readonly<Props>) {
   };
 
   const onSubmitted = (request: PendingRequest) => {
-    setOtpOpen(false);
+    setStep(null);
     setSubmitted(request);
   };
 
@@ -150,7 +155,7 @@ export function DeletionRequestPanel({ onDone }: Readonly<Props>) {
         role="button"
         aria-label={t('mweb.account.deletion.action')}
         tabIndex={0}
-        onPress={() => setConfirmOpen(true)}
+        onPress={() => setStep('CONFIRM')}
         alignItems="center"
         gap={16}
         pressStyle={PRESS_STYLE.row}
@@ -164,7 +169,7 @@ export function DeletionRequestPanel({ onDone }: Readonly<Props>) {
       {errorLine}
 
       <ConfirmDialog
-        open={confirmOpen}
+        open={step === 'CONFIRM'}
         title={t('mweb.account.deletion.confirmTitle')}
         message={confirmMessage}
         confirmLabel={
@@ -173,11 +178,12 @@ export function DeletionRequestPanel({ onDone }: Readonly<Props>) {
         cancelLabel={t('mweb.common.cancel')}
         destructive
         onConfirm={startFlow}
-        onCancel={() => setConfirmOpen(false)}
+        onCancel={() => setStep(null)}
       />
       <DeleteAccountDialog
-        open={otpOpen}
-        onClose={() => setOtpOpen(false)}
+        open={step === 'CODE'}
+        onClose={() => setStep(null)}
+        timer={timer}
         onSubmitted={onSubmitted}
       />
       <DeletionSubmittedDialog

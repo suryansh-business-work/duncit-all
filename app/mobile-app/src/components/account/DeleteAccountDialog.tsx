@@ -7,6 +7,8 @@ import {
   releaseSessionRevoked,
 } from '@duncit/user-core';
 
+import { OtpExpiry } from '@/components/OtpExpiry';
+import { OtpResendLink } from '@/components/OtpResendLink';
 import { DeleteAccountForm, type DeleteAccountValues } from '@/forms/delete-account';
 import {
   MobileRequestAccountDeletionOtpDocument,
@@ -16,12 +18,14 @@ import { AccountDeletionSurface } from '@/generated/graphql/graphql';
 import { graphqlRequest } from '@/services/graphql.client';
 import { SecuritySheet } from './SecuritySheet';
 import type { PendingRequest } from './DeletionRequestPanel';
+import type { OtpTimerView } from '@/hooks/useOtpTimer';
 import { useTranslation } from '@/hooks/useTranslation';
-import { PRESS_STYLE } from '@duncit/buttons-native';
 
 export interface DeleteAccountDialogProps {
   open: boolean;
   onClose: () => void;
+  /** Started by the parent, which sent the first code. */
+  timer: OtpTimerView;
   /** Hands the filed request up: the parent tells the member the date on it,
    * then signs them out. */
   onSubmitted: (request: PendingRequest) => void;
@@ -40,6 +44,7 @@ const errMsg = (e: unknown, t: Translate) =>
 export function DeleteAccountDialog({
   open,
   onClose,
+  timer,
   onSubmitted,
 }: Readonly<DeleteAccountDialogProps>) {
   const { t } = useTranslation();
@@ -52,8 +57,14 @@ export function DeleteAccountDialog({
     setResending(true);
     setError(null);
     graphqlRequest(MobileRequestAccountDeletionOtpDocument, undefined, { auth: true })
-      .then(() => setInfo(t('mweb.account.deletion.otpSent')))
-      .catch((e) => setError(errMsg(e, t)))
+      .then((res) => {
+        timer.sent(res.requestAccountDeletionOtp);
+        setInfo(t('mweb.account.deletion.otpSent'));
+      })
+      .catch((e) => {
+        timer.refused(e);
+        setError(errMsg(e, t));
+      })
       .finally(() => setResending(false));
   };
 
@@ -100,20 +111,15 @@ export function DeleteAccountDialog({
           {t('mweb.account.deletion.otpIntro')}
         </Text>
         <DeleteAccountForm loading={submitting} errorMessage={error} onSubmit={handleSubmit} />
-        <Text
-          pressStyle={PRESS_STYLE.inline}
+        <OtpExpiry clock={timer.clock} />
+        <OtpResendLink
           testID="delete-account-resend"
-          role="button"
-          aria-label={t('mweb.account.deletion.resend')}
-          aria-busy={resending}
-          onPress={handleResend}
-          fontSize={14}
-          fontWeight="600"
-          color="$accent"
-          textAlign="center"
-        >
-          {resending ? t('mweb.account.deletion.resending') : t('mweb.account.deletion.resend')}
-        </Text>
+          timer={timer}
+          label={t('mweb.account.deletion.resend')}
+          busyLabel={t('mweb.account.deletion.resending')}
+          busy={resending}
+          onResend={handleResend}
+        />
       </YStack>
     </SecuritySheet>
   );

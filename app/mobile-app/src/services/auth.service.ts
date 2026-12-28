@@ -1,4 +1,4 @@
-import type { PasswordRecoveryChannel, SocialCredential } from '@duncit/utils';
+import type { OtpAnswer, PasswordRecoveryChannel, SocialCredential } from '@duncit/utils';
 import {
   RegisterDocument,
   LoginDocument,
@@ -187,8 +187,9 @@ export interface PasswordResetRequestOutcome {
    * outcome the code box must not be shown for.
    */
   sent: boolean;
-  resendAfterSeconds: number;
   expiresInMinutes: number;
+  /** The server's own answer, which the expiry and resend clocks read. */
+  answer: OtpAnswer;
   /** Echoed back only while no medium could really carry the code. */
   testCode: string | null;
 }
@@ -212,8 +213,8 @@ export async function requestPasswordResetCode(
     // Absent (an older server) reads as sent: a missing field must never be
     // what stops somebody signing in.
     sent: result.sent !== false,
-    resendAfterSeconds: result.resend_after_seconds,
     expiresInMinutes: result.expires_in_minutes,
+    answer: result,
     testCode: result.test_code ?? null,
   };
 }
@@ -255,8 +256,8 @@ export async function requestLoginOtp(
     // Absent (an older server) reads as sent: a missing field must never be
     // what stops somebody signing in.
     sent: result.sent !== false,
-    resendAfterSeconds: result.resend_after_seconds,
     expiresInMinutes: result.expires_in_minutes,
+    answer: result,
     testCode: result.test_code ?? null,
   };
 }
@@ -435,13 +436,14 @@ export async function requestSignupWhatsAppOtp(
   extension: string,
   number: string,
   email?: string,
-): Promise<{ testCode: string | null }> {
+): Promise<{ testCode: string | null; answer: OtpAnswer }> {
   const data = await graphqlRequest(RequestSignupWhatsAppOtpDocument, {
     ext: extension.trim(),
     num: number.trim(),
     email: email?.trim().toLowerCase() ?? null,
   });
-  return { testCode: data.requestSignupWhatsAppOtp.dev_otp ?? null };
+  const answer = data.requestSignupWhatsAppOtp;
+  return { testCode: answer.dev_otp ?? null, answer };
 }
 
 /**

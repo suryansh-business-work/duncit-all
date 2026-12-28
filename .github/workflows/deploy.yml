@@ -40,6 +40,12 @@ env:
   # deploy of all 49 services stopped at the 32nd on "You have reached your pull
   # rate limit" each time. Nothing here reads the attestation.
   BUILDX_NO_DEFAULT_ATTESTATIONS: '1'
+  # ---- a stalled checkout gives up and retries -------------------------------------
+  # git has no timeout of its own: a fetch GitHub never answered sat for 40 minutes
+  # and held back the whole deploy, three runs in a row. Under 1000 bytes/s for 60s
+  # git stops with an error, and actions/checkout tries again (3 attempts).
+  GIT_HTTP_LOW_SPEED_LIMIT: '1000'
+  GIT_HTTP_LOW_SPEED_TIME: '60'
   # ---- branch-aware deployment identity --------------------------------------
   # Pushes to `staging` deploy the full replica stack to staging.*.duncit.com:
   # images are tagged :staging with the staging URLs baked into every frontend

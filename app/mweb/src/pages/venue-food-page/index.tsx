@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import { useQuery } from '@apollo/client/react';
 import { Link as RouterLink } from 'react-router';
 import { Alert, Stack } from '@mui/material';
-import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { DuncitButton } from '@duncit/buttons';
 import { logs } from '@duncit/logs';
 import { partnerPortalUrl } from '@duncit/onboarding';
@@ -21,6 +20,7 @@ import { profileIcon } from '../../components/app-header/profile-drawer/profileI
 import { useSelectedVenue } from '../../hooks/useSelectedVenue';
 import { useTranslation } from '../../i18n/useTranslation';
 import VenuePageFrame from '../venue-manage-page/VenuePageFrame';
+import AddRazorpayAccount from './AddRazorpayAccount';
 
 /** The food desk options this page draws — their catalogue keys. */
 export type VenueFoodTool = 'food-dashboard' | 'food-menu' | 'food-settings' | 'food-orders' | 'food-coupons';
@@ -28,32 +28,13 @@ export type VenueFoodTool = 'food-dashboard' | 'food-menu' | 'food-settings' | '
 /** The table-id prefix the food desk's tables remember their columns under on mWeb. */
 const SURFACE = 'mweb';
 
-/** The venue form's Food section, in the Partner console — where food is switched on before approval. */
-const venueFormUrl = (venueId: string) => partnerPortalUrl(`/register-venue/${venueId}?selectedtab=food`);
-
-/** The owner picks a saved Razorpay account here; a new one is added on the Partner console's Food Menu page. */
+/** The owner picks a saved Razorpay account, or adds one, without leaving the page. */
 const MWEB_ACCOUNT: FoodAccountMode = {
   kind: 'picker',
-  addAccount: () => <AddAccountLink />,
+  addAccount: (select) => <AddRazorpayAccount select={select} />,
 };
 
-function AddAccountLink() {
-  const { t } = useTranslation();
-  return (
-    <DuncitButton
-      variant="outlined"
-      href={partnerPortalUrl('/venues/food-menu')}
-      target="_blank"
-      rel="noopener noreferrer"
-      endIcon={<OpenInNewIcon fontSize="small" />}
-      sx={{ flexShrink: 0 }}
-    >
-      {t('venueFoodOwner.menu.addAccount')}
-    </DuncitButton>
-  );
-}
-
-/** On the Food Menu of a venue that serves no food: the way to Food Settings, where food is switched on. */
+/** The way to Food Settings, where food is switched on and, before approval, the dishes are set up. */
 function FoodSettingsLink() {
   const { t } = useTranslation();
   return (
@@ -66,7 +47,7 @@ function FoodSettingsLink() {
 interface ToolEntry {
   /** What the venue misses while food is off; absent for the menu and the settings, which say it themselves. */
   noFoodKey?: string;
-  render: (venueId: string, editVenue: ReactNode) => ReactNode;
+  render: (venueId: string) => ReactNode;
 }
 
 const TOOLS: Readonly<Record<VenueFoodTool, ToolEntry>> = {
@@ -75,7 +56,7 @@ const TOOLS: Readonly<Record<VenueFoodTool, ToolEntry>> = {
     render: (venueId) => <VenueFoodDashboard venueId={venueId} logger={logs.mWeb} />,
   },
   'food-menu': {
-    render: (venueId, editVenue) => (
+    render: (venueId) => (
       <VenueFoodMenu
         venueId={venueId}
         surface={SURFACE}
@@ -84,13 +65,13 @@ const TOOLS: Readonly<Record<VenueFoodTool, ToolEntry>> = {
         account={MWEB_ACCOUNT}
         uploadSurface="MWEB"
         logger={logs.mWeb}
-        notApprovedAction={editVenue}
+        notApprovedAction={<FoodSettingsLink />}
         settingsAction={<FoodSettingsLink />}
       />
     ),
   },
   'food-settings': {
-    render: (venueId, editVenue) => (
+    render: (venueId) => (
       <VenueFoodMenu
         venueId={venueId}
         surface={SURFACE}
@@ -99,7 +80,6 @@ const TOOLS: Readonly<Record<VenueFoodTool, ToolEntry>> = {
         account={MWEB_ACCOUNT}
         uploadSurface="MWEB"
         logger={logs.mWeb}
-        notApprovedAction={editVenue}
       />
     ),
   },
@@ -123,8 +103,8 @@ const TOOLS: Readonly<Record<VenueFoodTool, ToolEntry>> = {
  * Venue Options → Food Dashboard / Food Menu / Food Settings / Food Orders /
  * Food Coupons for the selected venue — the same tools the Partners console and
  * the Venues console mount (@duncit/venue-food). A venue that serves no food has
- * nothing on the dashboard, orders or coupons; it gets the way to switch food
- * on — Food Settings, or before approval the venue form in the Partner console.
+ * nothing on the dashboard, orders or coupons; it gets the way to Food Settings,
+ * which switches food on.
  */
 export default function VenueFoodPage({ tool }: Readonly<{ tool: VenueFoodTool }>) {
   const { t } = useTranslation();
@@ -133,11 +113,6 @@ export default function VenueFoodPage({ tool }: Readonly<{ tool: VenueFoodTool }
   const { venue, selectVenue } = useSelectedVenue(venues);
   const option = STUDIO_OPTION_LIST.VENUE.find((item) => item.key === tool);
   const { noFoodKey, render } = TOOLS[tool];
-  const editVenue = (
-    <DuncitButton size="small" color="inherit" href={venueFormUrl(venue?.id ?? '')}>
-      {t('venueFoodOwner.common.editVenue')}
-    </DuncitButton>
-  );
 
   return (
     <VenuePageFrame
@@ -152,10 +127,10 @@ export default function VenueFoodPage({ tool }: Readonly<{ tool: VenueFoodTool }
     >
       {venue && (venue.offers_food || !noFoodKey) ? (
         <div key={venue.id} data-testid={`venue-${tool}`}>
-          {render(venue.id, editVenue)}
+          {render(venue.id)}
         </div>
       ) : (
-        <Alert severity="info" data-testid={`venue-${tool}-no-food`} action={editVenue}>
+        <Alert severity="info" data-testid={`venue-${tool}-no-food`} action={<FoodSettingsLink />}>
           {noFoodKey ? t(noFoodKey) : null}
         </Alert>
       )}

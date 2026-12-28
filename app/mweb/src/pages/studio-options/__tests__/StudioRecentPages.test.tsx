@@ -14,7 +14,6 @@ vi.mock('../../../hooks/useFeatureFlag', () => ({
   usePublicFeatureFlags: () => undefined,
 }));
 vi.mock('../../../StudioModeContext', () => ({ useStudioMode: () => ({ mode: 'HOST', setMode: vi.fn() }) }));
-vi.mock('../openPartnerPortal', () => ({ openPartnerPortal: vi.fn() }));
 
 function renderHostStudio() {
   return render(

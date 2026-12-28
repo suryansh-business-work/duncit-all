@@ -5,7 +5,6 @@ import { MemoryRouter, useLocation } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { PUBLIC_FEATURE_FLAGS } from '@duncit/app-settings';
-import { PARTNER_PORTAL_URL, setPartnerPortalOrigin } from '@duncit/onboarding';
 import AppRoutes from '../AppRoutes';
 
 // Bypass the real auth guards so route elements render directly.
@@ -23,6 +22,7 @@ vi.mock('../../pages/HomePage', () => ({
   ),
 }));
 vi.mock('../../pages/LoginPage', () => ({ default: () => <div>LoginPageStub</div> }));
+vi.mock('../../pages/survey-gate', () => ({ default: () => <div>SurveyGateStub</div> }));
 vi.mock('../../pages/shop-page', () => ({ default: () => <div>ShopPageStub</div> }));
 vi.mock('../../pages/NotFoundPage', () => ({ default: () => <div>NotFoundStub</div> }));
 vi.mock('../../pages/support-hub', () => ({
@@ -36,7 +36,7 @@ vi.mock('../../pages/support-hub', () => ({
 
 function LocationProbe() {
   const location = useLocation();
-  return <div data-testid="pathname">{location.pathname}</div>;
+  return <div data-testid="pathname">{location.pathname + location.search}</div>;
 }
 
 const props = { superCategory: 'nightlife', locationId: 'loc-1', zoneName: 'Zone A' };
@@ -100,7 +100,8 @@ describe('AppRoutes', () => {
 
   it('opens a product route once the product system flag is on', async () => {
     renderAt('/shop', [flagsMock(true)]);
-    expect(await screen.findByText('ShopPageStub')).toBeInTheDocument();
+    // The first lazy page of the run: loading its chunk can take longer than findBy's 1 s.
+    expect(await screen.findByText('ShopPageStub', undefined, { timeout: 10_000 })).toBeInTheDocument();
     expect(screen.getByTestId('pathname')).toHaveTextContent('/shop');
   });
 
@@ -120,45 +121,11 @@ describe('AppRoutes', () => {
     expect(screen.getByTestId('pathname')).toHaveTextContent('/shop');
   });
 
-  it('redirects a partner route to the partners app via window.location.replace', async () => {
-    const replace = vi.fn();
-    const original = globalThis.window.location;
-    Object.defineProperty(globalThis.window, 'location', {
-      configurable: true,
-      value: { ...original, replace },
-    });
-    try {
-      renderAt('/become-host');
-      await waitFor(() =>
-        expect(replace).toHaveBeenCalledWith('https://partners-app.duncit.com/become-host'),
-      );
-    } finally {
-      Object.defineProperty(globalThis.window, 'location', {
-        configurable: true,
-        value: original,
-      });
-    }
-  });
-
-  it('redirects to this environment’s partners app, not production, once the server names it', async () => {
-    const replace = vi.fn();
-    const original = globalThis.window.location;
-    Object.defineProperty(globalThis.window, 'location', {
-      configurable: true,
-      value: { ...original, replace },
-    });
-    setPartnerPortalOrigin('https://staging-partners.example.com');
-    try {
-      renderAt('/register-venue');
-      await waitFor(() =>
-        expect(replace).toHaveBeenCalledWith('https://staging-partners.example.com/register-venue'),
-      );
-    } finally {
-      setPartnerPortalOrigin(PARTNER_PORTAL_URL);
-      Object.defineProperty(globalThis.window, 'location', {
-        configurable: true,
-        value: original,
-      });
-    }
+  it.each([
+    ['/become-host', '/survey/host'],
+    ['/register-venue', '/survey/venue'],
+  ])('opens the application in the app for the old partner link %s, query kept', async (from, to) => {
+    renderAt(`${from}?utm_source=mail`);
+    await waitFor(() => expect(screen.getByTestId('pathname')).toHaveTextContent(`${to}?utm_source=mail`));
   });
 });

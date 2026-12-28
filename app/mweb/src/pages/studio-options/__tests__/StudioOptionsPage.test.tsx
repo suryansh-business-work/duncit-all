@@ -22,8 +22,6 @@ vi.mock('../../../hooks/useFeatureFlag', () => ({
 }));
 const setMode = vi.fn();
 vi.mock('../../../StudioModeContext', () => ({ useStudioMode: () => ({ mode: 'USER', setMode }) }));
-const openPartnerPortal = vi.fn();
-vi.mock('../openPartnerPortal', () => ({ openPartnerPortal: (path: string) => openPartnerPortal(path) }));
 
 const venuesMock = {
   request: { query: MY_VENUES_SWITCHER },
@@ -159,7 +157,6 @@ describe('StudioOptionsPage', () => {
     renderPage('VENUE', ['VENUE_OWNER']);
     fireEvent.click(screen.getByTestId('studio-option-price-rules'));
     expect(screen.getByTestId('where')).toHaveTextContent('/venues/price-rules');
-    expect(openPartnerPortal).not.toHaveBeenCalled();
   });
 
   it('explains an option in a bottom sheet from its info button', async () => {
@@ -244,7 +241,6 @@ describe('StudioOptionsPage', () => {
     expect(renderedRows()).toEqual(expect.arrayContaining(smart.map((option) => `studio-option-${option.key}`)));
     fireEvent.click(screen.getByTestId('studio-option-smart-pos'));
     expect(screen.getByTestId('where')).toHaveTextContent('/venues/smart/pos');
-    expect(openPartnerPortal).not.toHaveBeenCalled();
   });
 
   it('keeps a Venue Smart option hidden while every one of its flags is off', () => {
@@ -254,14 +250,10 @@ describe('StudioOptionsPage', () => {
     expect(screen.queryByTestId('studio-option-smart-pos')).not.toBeInTheDocument();
   });
 
-  it('opens the brand pages in the app, with no Partner app glyph on any brand option', () => {
+  it('opens the brand pages in the app', () => {
     renderPage('ECOMM', ['ECOMM_MANAGER']);
-    // Brands, integrations, returns and deletion refunds now have app pages too.
-    expect(screen.queryByTitle('Opens in the Partner app')).not.toBeInTheDocument();
-    expect(screen.queryByTestId('studio-option-brands-external')).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId('studio-option-brands'));
     expect(screen.getByTestId('where')).toHaveTextContent('/products/brands');
-    expect(openPartnerPortal).not.toHaveBeenCalled();
   });
 
   it('shows no role switcher to a partner with a single role', () => {

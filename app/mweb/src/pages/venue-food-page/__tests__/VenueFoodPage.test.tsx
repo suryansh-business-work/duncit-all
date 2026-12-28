@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import type { ReactNode } from 'react';
 
+import type { FoodAccountMode } from '@duncit/venue-food';
 import VenueFoodPage, { type VenueFoodTool } from '..';
 
 /**
@@ -29,6 +30,13 @@ vi.mock('../../venue-manage-page/VenuePageFrame', () => ({
       <h1>{p.title}</h1>
       {p.children}
     </main>
+  ),
+}));
+vi.mock('../AddRazorpayAccount', () => ({
+  default: ({ select }: { select: (id: string) => void }) => (
+    <button type="button" onClick={() => select('c9')}>
+      Add Razorpay account
+    </button>
   ),
 }));
 vi.mock('@duncit/venue-food', async (orig) => ({
@@ -77,7 +85,8 @@ describe('VenueFoodPage', () => {
 
   it('hands the Food Menu the way to Food Settings, where food is switched on', () => {
     open('food-menu', false);
-    const link = screen.getByTestId('venue-food-menu-open-settings');
+    // Once for a venue with food switched off, once for one not approved yet.
+    const [link] = screen.getAllByTestId('venue-food-menu-open-settings');
     expect(link).toHaveTextContent('Open Food Settings');
     fireEvent.click(link);
     expect(screen.getByTestId('where')).toHaveTextContent('/venues/food-settings');
@@ -88,16 +97,34 @@ describe('VenueFoodPage', () => {
     expect(screen.getByRole('heading', { name: 'Food Settings' })).toBeInTheDocument();
     expect(screen.getByTestId('stub-menu')).toHaveTextContent('v1:settings');
     expect(h.menuProps?.settingsAction).toBeUndefined();
-    // Before approval the venue's food lives in its venue form, in the Partner console.
-    expect(screen.getByRole('link', { name: 'Edit venue' }).getAttribute('href')).toMatch(
-      /\/register-venue\/v1\?selectedtab=food$/,
-    );
+    // Food Settings opens at any status, so there is nowhere else to send the owner.
+    expect(h.menuProps?.notApprovedAction).toBeUndefined();
   });
 
-  it('stops the coupons of a venue that serves no food', () => {
+  it('stops the coupons of a venue that serves no food, and opens Food Settings in the app', () => {
     open('food-coupons', false);
     expect(screen.getByTestId('venue-food-coupons-no-food')).toBeInTheDocument();
     expect(screen.queryByTestId('stub-coupons')).toBeNull();
+    fireEvent.click(screen.getByRole('link', { name: 'Open Food Settings' }));
+    expect(screen.getByTestId('where')).toHaveTextContent('/venues/food-settings');
+  });
+
+  it('adds a Razorpay account in the app itself', () => {
+    open('food-settings');
+    const account = h.menuProps?.account as FoodAccountMode;
+    if (account.kind !== 'picker') throw new Error('mWeb picks a saved account');
+    const select = vi.fn();
+    render(<>{account.addAccount?.(select)}</>);
+    fireEvent.click(screen.getByRole('button', { name: 'Add Razorpay account' }));
+    expect(select).toHaveBeenCalledWith('c9');
+  });
+
+  it.each([
+    ['food-dashboard', 'stub-dashboard'],
+    ['food-coupons', 'stub-coupons'],
+  ] as const)('mounts %s for a venue that serves food', (tool, stub) => {
+    open(tool);
+    expect(screen.getByTestId(stub)).toHaveTextContent('v1');
   });
 
   it('mounts the orders board with the kitchen screens for a venue that serves food', () => {

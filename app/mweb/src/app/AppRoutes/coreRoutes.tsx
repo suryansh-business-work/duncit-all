@@ -1,6 +1,6 @@
 import { Route } from 'react-router';
 import { AccountPage, CityLaunchPage, ClubDetailsPage, CreatePodPage, FollowPage, FreeJoinSuccessPage, FoodOrdersPage, RentedItemsPage, HomePage, HostApplyPage, HostDashboardPage, HostDraftPodsPage, HostPage, HostRequestedPodsPage, HostYourPodsPage, HostsVenuesPage, MenuPage, NearbyVenuesPage, HostPodChallengesPage, PodAttendancePage, PodChallengeArenaPage, PodDetailsPage, PodFeedbackPage, PodMediaPage, PodPendingPage, PodRequestDetailPage, PostPage, ProfilePage, PublicProfilePage, SurveyGatePage, VenueDetailsPage, VenueFoodItemPage, VenueFoodOrderPage, VenuesPage, VerificationPage, WalletPage } from './lazyPages';
-import { MovedRoute, PartnerRedirect, withAuth, type AppRoutesProps } from './routeGuards';
+import { MovedRoute, withAuth, type AppRoutesProps } from './routeGuards';
 import { MY_RENTED_ITEMS_PATH } from '@duncit/utils';
 
 /** Home, profile, pod and host routes. Rendered as a fragment so `<Routes>` still sees plain `<Route>` children. */
@@ -64,8 +64,9 @@ export function coreRoutes({ superCategory, locationId, zoneName }: Readonly<App
             viewer may see (signed-in attendees can also vote). */}
         <Route path="/pod/:podId/challenges/:challengeId/live" element={<PodChallengeArenaPage />} />
         <Route path="/u/:handle" element={withAuth(<PublicProfilePage />)} />
-        <Route path="/become-host" element={<PartnerRedirect path="/become-host" />} />
-        <Route path="/register-venue" element={<PartnerRedirect path="/register-venue" />} />
+        {/* The old partner links open the same application here, as the native app does. */}
+        <Route path="/become-host" element={<MovedRoute to="/survey/host" />} />
+        <Route path="/register-venue" element={<MovedRoute to="/survey/venue" />} />
         <Route path="/survey/:kind" element={withAuth(<SurveyGatePage />)} />
         <Route path="/hosts-venues" element={withAuth(<HostsVenuesPage />)} />
         <Route path="/host/dashboard" element={withAuth(<HostDashboardPage />)} />

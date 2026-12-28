@@ -52,6 +52,10 @@ export const VenueFeesPage = lazy(() => import('../../pages/venue-fees-page'));
 // Venue Options > Calendar and Price Rules — the Partner app's venue setup pages, on the phone.
 export const VenueCalendarPage = lazy(() => import('../../pages/venue-calendar-page'));
 export const VenuePriceRulesPage = lazy(() => import('../../pages/venue-price-rules-page'));
+export const VenueTypeCapacityPage = lazy(() => import('../../pages/venue-type-capacity-page'));
+export const VenueOpeningHoursPage = lazy(() => import('../../pages/venue-opening-hours-page'));
+export const VenueAmenitiesPage = lazy(() => import('../../pages/venue-amenities-page'));
+export const VenueLeavesPage = lazy(() => import('../../pages/venue-leaves-page'));
 export const VenueDetailsPage = lazy(() => import('../../pages/VenueDetailsPage'));
 export const VenueFoodOrderPage = lazy(() => import('../../pages/venue-food-order-page'));
 export const VenueFoodItemPage = lazy(() => import('../../pages/venue-food-item-page'));
@@ -162,6 +166,7 @@ export const VenueAutoPodsPage = lazy(() => import('../../pages/venue-auto-pods-
 export const HostAutoPodsPage = lazy(() => import('../../pages/host-auto-pods-page'));
 export const ClubAutoPodsPage = lazy(() => import('../../pages/club-auto-pods-page'));
 export const StudioOptionsPage = lazy(() => import('../../pages/studio-options'));
+export const RegisterVenuePage = lazy(() => import('../../pages/register-venue-page'));
 export const VenueListPage = lazy(() => import('../../pages/venue-list-page'));
 export const VenuePublishPage = lazy(() => import('../../pages/venue-publish-page'));
 // Venue Options → the food desk: Dashboard, Food Orders, Food Coupons (@duncit/venue-food).
@@ -176,3 +181,14 @@ export const HostCategoriesPage = lazy(() => import('../../pages/host-categories
 export const BrandOrdersPage = lazy(() => import('../../pages/brand-orders-page'));
 export const BrandOrderDetailPage = lazy(() => import('../../pages/brand-order-detail-page'));
 export const BrandWarehousesPage = lazy(() => import('../../pages/brand-warehouses-page'));
+// Studio options with an Admin flag of their own (studioOptionRoutes).
+export const HostEventRequestsPage = lazy(() => import('../../pages/host-event-requests-page'));
+export const BannerKitPage = lazy(() => import('../../pages/banner-kit-page/BannerKitPage'));
+export const BannersPage = lazy(() => import('../../pages/banner-kit-page/BannersPage'));
+export const BrandListPage = lazy(() => import('../../pages/brand-list-page'));
+export const BrandDetailsPage = lazy(() => import('../../pages/brand-details-page'));
+// Brand setup, settings and products (@duncit/brand-studio).
+export const BrandStudioPage = lazy(() => import('../../pages/brand-studio-page'));
+export const BrandIntegrationsPage = lazy(() => import('../../pages/brand-integrations-page'));
+export const BrandReturnsPage = lazy(() => import('../../pages/brand-returns-page'));
+export const BrandDeletionRefundsPage = lazy(() => import('../../pages/brand-deletion-refunds-page'));

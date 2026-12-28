@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import { Stack, Typography } from '@mui/material';
 import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
 import { DuncitRoundButton } from '@duncit/buttons';
-import { EARN_KINDS, partnerPortalUrl } from '@duncit/onboarding';
+import { EARN_KINDS } from '@duncit/onboarding';
 import { mwebCurrentLabel, mwebMeetingLabels } from '@duncit/slots';
 import {
   EarnJourneyList,
@@ -15,8 +15,8 @@ import { useFeatureFlag } from '../../hooks/useFeatureFlag';
 import { useTranslation } from '../../i18n/useTranslation';
 
 /** "Earn with Duncit" — the shared journey cards (@duncit/earn) with mWeb's
- * page chrome and navigation: surveys are in-app routes, approved venue/brand/
- * club CTAs deep-link to the Partner Portal (preserved through login). */
+ * page chrome and navigation: surveys and every
+ * approved next step are in-app routes. */
 export default function EarnPage() {
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -27,13 +27,7 @@ export default function EarnPage() {
   const config = useMemo<EarnSurfaceConfig>(
     () => ({
       openJourney: (journey) => navigate(journey.surveyPath),
-      runCta: (cta) => {
-        if (cta.target === 'internal') {
-          navigate(cta.internalTo);
-          return;
-        }
-        globalThis.window.location.replace(partnerPortalUrl(cta.partnerPath));
-      },
+      runCta: (cta) => navigate(cta.internalTo),
       meetingSlotLabels: (rescheduling) => mwebMeetingLabels(t, rescheduling),
       currentSlotBadge: mwebCurrentLabel(t),
       meetingLabels: mwebEarnMeetingLabels(t),

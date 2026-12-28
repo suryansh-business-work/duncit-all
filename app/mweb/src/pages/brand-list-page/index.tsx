@@ -8,7 +8,6 @@ import { parseApiError } from '@duncit/utils';
 import StudioPageHeader from '../../components/StudioPageHeader';
 import { SURFACE_SX } from '../../theme';
 import { useTranslation } from '../../i18n/useTranslation';
-import { openPartnerPortal } from '../studio-options/openPartnerPortal';
 import DeskBody from '../brand-studio-shared/DeskBody';
 import DeskNotice from '../brand-studio-shared/DeskNotice';
 import DeskPager from '../brand-studio-shared/DeskPager';
@@ -26,8 +25,8 @@ import { useBrandList } from './useBrandList';
  * Brand Studio → Your Brands (/products/brands): the partner's brands with
  * their review, live and integration standing, and the row menu — details,
  * pause / resume, delete, the deletion request a live brand needs and its
- * withdrawal. Creating and editing a brand, its products and its settings stay
- * in the Partner app. Native twin: BrandListScreen.
+ * withdrawal. Setting a brand up, its products and its settings open their own
+ * pages (brand-studio-page). Native twin: BrandListScreen.
  */
 export default function BrandListPage() {
   const { t } = useTranslation();
@@ -44,7 +43,7 @@ export default function BrandListPage() {
     if (key === 'view') openDetails(brand);
     else if (key === 'delete' && brand.status === 'APPROVED') setDeletion({ id: brand.id, name: desk.nameOf(brand) });
     else if (key === 'pause' || key === 'delete' || key === 'withdraw-deletion') setPending(pendingChange(key, brand, desk.deletionFor(brand.id)));
-    else openPartnerPortal(brandPortalPath(brand, key));
+    else navigate(brandPortalPath(brand, key));
   };
 
   const confirm = (change: PendingBrandChange) => {
@@ -58,7 +57,7 @@ export default function BrandListPage() {
         icon={<StorefrontRoundedIcon fontSize="small" />}
         title={t('mweb.studioOptions.yourBrands')}
         action={
-          <DuncitButton variant="contained" size="small" startIcon={<AddRoundedIcon />} onClick={() => openPartnerPortal('/ecomm-brand/new')} data-testid="brands-new-brand">
+          <DuncitButton variant="contained" size="small" startIcon={<AddRoundedIcon />} onClick={() => navigate('/ecomm-brand/new')} data-testid="brands-new-brand">
             {t('partners.ecommBrandPage.newBrand')}
           </DuncitButton>
         }

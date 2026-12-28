@@ -16,7 +16,8 @@ import {
 export type ConnectionAction = 'recheck' | 'delete';
 
 /**
- * The partner's connections: add or edit one (a refusal stays in the form),
+ * The partner's connections: add or edit one (a refusal stays in the form;
+ * `onSaved` gets the server's copy, for a caller that picks the new account),
  * recheck it with the provider, delete one no brand uses. Native twin:
  * hooks/useBrandIntegrations.
  */
@@ -31,10 +32,16 @@ export function useBrandIntegrations() {
   const [deleteConnection] = useMutation(DELETE_PARTNER_INTEGRATION, { refetchQueries: [MY_PARTNER_INTEGRATIONS] });
   const connections: PartnerIntegration[] = result.data?.myPartnerIntegrations ?? [];
 
-  const save = async (provider: IntegrationProvider, id: string | null, values: ConnectionFormValues) => {
+  const save = async (
+    provider: IntegrationProvider,
+    id: string | null,
+    values: ConnectionFormValues,
+    onSaved?: (saved: PartnerIntegration) => void,
+  ) => {
     setSaving(true);
     try {
-      await saveConnection({ variables: { id, provider, input: toConnectionInput(provider, values) } });
+      const { data } = await saveConnection({ variables: { id, provider, input: toConnectionInput(provider, values) } });
+      if (data) onSaved?.(data.savePartnerIntegration);
       setNotice({ tone: 'success', text: t('partners.integrations.saved') });
       return null;
     } catch (err) {

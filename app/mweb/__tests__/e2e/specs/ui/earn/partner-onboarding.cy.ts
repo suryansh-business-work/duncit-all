@@ -1,5 +1,5 @@
 /// <reference types="cypress" />
-import { ALREADY_ENABLED_LABEL, partnerPortalUrl } from '@duncit/onboarding';
+import { ALREADY_ENABLED_LABEL } from '@duncit/onboarding';
 import { runMarker } from '@duncit/utils';
 import { revokeRunRoles, signInRunAs, signInRunMember } from '../../../support/access-steps';
 import { openSignedOut } from '../../../support/account-steps';
@@ -217,13 +217,16 @@ describe('Partner onboarding (plain member)', () => {
     cy.byTestId('survey-gate-page').should('not.exist');
   });
 
-  (['/become-host', '/register-venue'] as const).forEach((legacy, index) => {
-    it(`PO-${String(index + 9).padStart(2, '0')} ${legacy} hands the member to the Partner Portal's ${legacy}`, () => {
-      cy.intercept(partnerPortalUrl(legacy), { statusCode: 200, headers: { 'content-type': 'text/html' }, body: '' }).as(
-        'partnerPortal',
-      );
+  (
+    [
+      ['/become-host', '/survey/host'],
+      ['/register-venue', '/survey/venue'],
+    ] as const
+  ).forEach(([legacy, application], index) => {
+    it(`PO-${String(index + 9).padStart(2, '0')} ${legacy} opens the application in the app`, () => {
       cy.visitApp(legacy);
-      cy.wait('@partnerPortal').its('request.url').should('eq', partnerPortalUrl(legacy));
+      cy.location('pathname').should('eq', application);
+      cy.byTestId('gate-header-title').should('be.visible');
     });
   });
 
@@ -251,12 +254,9 @@ describe('Partner onboarding (approved product seller)', () => {
     declineTracking();
   });
 
-  it('PO-12 a held role locks its card as Already enabled with a next step that opens the Partner Portal', () => {
+  it('PO-12 a held role locks its card as Already enabled with a next step that opens the brand studio', () => {
     const ecomm = journeyOf('ECOMM');
     const box = earnBox(ecomm);
-    if (ecomm.cta.target !== 'partner') throw new Error('The product-seller next step is expected on the Partner Portal.');
-    const target = partnerPortalUrl(ecomm.cta.partnerPath);
-    cy.intercept(target, { statusCode: 200, headers: { 'content-type': 'text/html' }, body: '' }).as('partnerPortal');
     openEarn();
     cy.byTestId(`${box}-open`).should('be.disabled');
     cy.byTestId(`${box}-enabled`).should('have.text', ALREADY_ENABLED_LABEL);
@@ -265,6 +265,6 @@ describe('Partner onboarding (approved product seller)', () => {
       .filter((journey) => journey.kind !== 'ECOMM')
       .forEach((journey) => cy.byTestId(`${earnBox(journey)}-open`).should('be.enabled'));
     cy.byTestId(`${box}-cta`).click();
-    cy.wait('@partnerPortal').its('request.url').should('eq', target);
+    cy.location('pathname').should('eq', ecomm.cta.internalTo);
   });
 });

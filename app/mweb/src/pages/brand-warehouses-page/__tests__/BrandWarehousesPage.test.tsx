@@ -2,14 +2,9 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import type { MockedResponse } from '@apollo/client/testing';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { MemoryRouter } from 'react-router';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import BrandWarehousesPage from '..';
 import { MY_BRAND_OPTIONS, MY_BRAND_WAREHOUSES, SYNC_MY_BRAND_WAREHOUSES } from '../queries';
-
-const openPartnerPortal = vi.fn();
-vi.mock('../../studio-options/openPartnerPortal', () => ({
-  openPartnerPortal: (path: string) => openPartnerPortal(path),
-}));
 
 const warehouse = (id: string, over: Record<string, unknown> = {}) => ({
   __typename: 'BrandPickupLocation',
@@ -53,8 +48,6 @@ function renderPage(mocks: MockedResponse[]) {
     </MockedProvider>,
   );
 }
-
-afterEach(() => vi.clearAllMocks());
 
 describe('BrandWarehousesPage', () => {
   it('lists the brand’s warehouses with their default, review and ShipRocket standing', async () => {
@@ -101,11 +94,10 @@ describe('BrandWarehousesPage', () => {
     expect(await screen.findByTestId('brand-warehouses-sync-error')).toHaveTextContent('ShipRocket could not be read: Bad token');
   });
 
-  it('opens the Partner app to add or edit warehouses', async () => {
+  it('opens the brand’s own settings to add or edit pickup addresses', async () => {
     renderPage([brandsMock([{ id: 'b1', brand_name: 'Paws' }]), listMock('b1', [])]);
     expect(await screen.findByTestId('brand-warehouses-empty')).toBeInTheDocument();
-    fireEvent.click(screen.getByTestId('brand-warehouses-manage'));
-    expect(openPartnerPortal).toHaveBeenCalledWith('/ecomm-brand/warehouses');
+    expect(screen.getByTestId('brand-warehouses-manage')).toHaveAttribute('href', '/ecomm-brand/b1/settings');
   });
 
   it('tells a partner with no brand so, with nothing to sync', async () => {

@@ -1,19 +1,16 @@
 import { Alert, Box, Divider, MenuItem, Skeleton, Stack, TextField, Typography } from '@mui/material';
 import WarehouseRoundedIcon from '@mui/icons-material/WarehouseRounded';
 import SyncRoundedIcon from '@mui/icons-material/SyncRounded';
-import OpenInNewRoundedIcon from '@mui/icons-material/OpenInNewRounded';
+import EditRoundedIcon from '@mui/icons-material/EditRounded';
+import { Link as RouterLink } from 'react-router';
 import { DuncitButton } from '@duncit/buttons';
-import { parseApiError } from '@duncit/utils';
+import { brandPortalPath, parseApiError } from '@duncit/utils';
 import StudioPageHeader from '../../components/StudioPageHeader';
 import { SURFACE_SX } from '../../theme';
 import { useTranslation } from '../../i18n/useTranslation';
-import { openPartnerPortal } from '../studio-options/openPartnerPortal';
 import { useBrandWarehouses } from './useBrandWarehouses';
 import WarehouseRow from './WarehouseRow';
 import type { BrandPickupSync } from './queries';
-
-/** The Partner console's warehouse desk, where warehouses are added and edited. */
-const MANAGE_PATH = '/ecomm-brand/warehouses';
 
 /** Said once a sync is back: what ShipRocket answered, and what it brought in. */
 function SyncOutcome({ result }: Readonly<{ result: BrandPickupSync }>) {
@@ -37,7 +34,7 @@ function SyncOutcome({ result }: Readonly<{ result: BrandPickupSync }>) {
  * Brand Studio → ShipRocket Warehouses (/products/warehouses): a brand's pickup
  * addresses with their review and ShipRocket standing, and a sync that checks
  * them against ShipRocket (taking in pickups the brand's own account has).
- * Adding and editing stay in the Partner app. Native twin: BrandWarehousesScreen.
+ * Adding and editing open the brand's settings. Native twin: BrandWarehousesScreen.
  */
 export default function BrandWarehousesPage() {
   const { t } = useTranslation();
@@ -100,14 +97,14 @@ export default function BrandWarehousesPage() {
           <DuncitButton variant="contained" size="small" startIcon={<SyncRoundedIcon />} loading={desk.syncing} onClick={desk.sync} data-testid="brand-warehouses-sync">
             {t(desk.syncing ? 'mweb.brandWarehouses.syncing' : 'mweb.brandWarehouses.sync')}
           </DuncitButton>
-          <DuncitButton variant="outlined" size="small" startIcon={<OpenInNewRoundedIcon />} onClick={() => openPartnerPortal(MANAGE_PATH)} data-testid="brand-warehouses-manage">
+          <DuncitButton variant="outlined" size="small" startIcon={<EditRoundedIcon />} component={RouterLink} to={brandPortalPath({ id: desk.brandId }, 'settings')} data-testid="brand-warehouses-manage">
             {t('mweb.brandWarehouses.manage')}
           </DuncitButton>
         </Stack>
       )}
       {desk.outcome && <SyncOutcome result={desk.outcome} />}
       {body}
-      <Typography variant="caption" sx={{ color: 'text.secondary' }}>{t('mweb.brandWarehouses.manageHint')}</Typography>
+      {desk.brandId && <Typography variant="caption" sx={{ color: 'text.secondary' }}>{t('mweb.brandWarehouses.manageHint')}</Typography>}
     </Stack>
   );
 }

@@ -2,6 +2,7 @@ import 'dotenv/config';
 // Before ANY model compiles — a global plugin only reaches models compiled after it.
 import './modules/platform/tableChangeLog/tableChangeLog.register';
 import './modules/platform/auditFields/auditFields.register';
+import './services/search/search.register';
 import './otel'; // OTLP log export to SignOz (gated on OTEL_EXPORTER_OTLP_ENDPOINT)
 import { logs, ingestRemoteLog } from './observability/log';
 import {
@@ -124,6 +125,7 @@ import type { ApolloServerPlugin } from '@apollo/server';
 import { unwrapResolverError } from '@apollo/server/errors';
 import { depthLimitRule, MAX_QUERY_DEPTH } from '@utils/graphqlDepthLimit';
 import { startSchedulerLease } from '@utils/schedulerLeader';
+import { startSearch } from '@services/search/search.sync';
 import { expressMiddleware } from '@as-integrations/express5';
 import { ApolloServerPluginDrainHttpServer } from '@apollo/server/plugin/drainHttpServer';
 import { describeFetchFailure, humanFetchMessage } from '@utils/outboundFetch';
@@ -800,6 +802,10 @@ async function bootstrap() {
   // earliest of them ticks. The samplers and flushers further down are per
   // process by nature and do not take part.
   startSchedulerLease();
+
+  // OpenSearch: every process learns which searches it answers, and the leader
+  // builds the indexes and follows MongoDB's changes. A no-op without OPENSEARCH_URL.
+  startSearch();
 
   // Job queue consumers (gated on REDIS_QUEUE_URL — a no-op without it). Every
   // process consumes; BullMQ hands each job to one of them, and the notify

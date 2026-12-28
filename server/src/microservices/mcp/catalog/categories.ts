@@ -496,6 +496,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   runtimeHealthTypeDefs: 'tech',
   // Scheduled jobs: every timer job's last runs (read-only).
   scheduledJobTypeDefs: 'tech',
+  searchEngineTypeDefs: 'tech',
   whisperTypeDefs: 'tech',
   simulatorTypeDefs: 'simulator',
   simulatorStudioTypeDefs: 'simulator',

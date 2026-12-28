@@ -1,0 +1,11 @@
+_meta: { type: "roles", config_version: 2 }
+# The staging server: its own indexes and nothing else on the node.
+duncit_staging_search:
+  reserved: true
+  cluster_permissions: ["cluster:monitor/main", "cluster:monitor/health", "cluster:monitor/state", "cluster:monitor/nodes/info", "cluster:monitor/nodes/stats", "indices:data/write/bulk"]
+  index_permissions:
+    - index_patterns: ["duncit-staging-*"]
+      allowed_actions: ["indices_all"]
+duncit_health:
+  reserved: true
+  cluster_permissions: ["cluster:monitor/health"]

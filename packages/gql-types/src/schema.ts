@@ -32012,6 +32012,8 @@ export type Mutation = {
   readSocialFollowers: Array<SocialFollowerAccount>;
   /** Read a PDF and say which of the people in it Duncit already has. Nothing is saved. */
   readStrategicNearbyPdf: StrategicNearbyPdf;
+  /** Build these record types' indexes again; none given means all. Searches keep working meanwhile. */
+  rebuildSearchIndexes: Scalars['Int']['output'];
   /** Rescore one lead now. external: also run the checks that call Instagram, Google Maps and the website (reverify). deep: Deep Verification, reading Instagram afresh with more posts (implies external). */
   recalculateCrmLeadQuality: CrmLeadQualityScoreResponse;
   /** Rescore many leads in the background: the given ids, or every lead of the type when none are given. */
@@ -32676,6 +32678,8 @@ export type Mutation = {
   retryProductOrderRefund: ProductOrder;
   /** Send the networks that refused it again; the ones it reached are left alone. */
   retryScheduledSocialPost: SocialScheduledPost;
+  /** Try every refused record again, including the ones given up on. */
+  retrySearchFailures: Scalars['Int']['output'];
   retrySendMoneyTransfer: SendMoneyTransfer;
   retrySimulatorRender: SimulatorRender;
   /** Carry on a failed or cancelled research from where it stopped. */
@@ -32761,6 +32765,8 @@ export type Mutation = {
   revokeTeamStructureShare: Scalars['Boolean']['output'];
   /** Venue owner or a manager device: sign a device out for good. It must be paired again. */
   revokeVenueDevice: VenueDevice;
+  /** Put one record type's earlier index back, brought up to date first. */
+  rollBackSearchIndex: Scalars['Boolean']['output'];
   rollbackAskDuncitAction: AskDuncitAction;
   rollbackClickstreamConfig: ClickstreamConfig;
   /** Point every field a run rewrote back at the original file. */
@@ -33291,6 +33297,10 @@ export type Mutation = {
   setRateLimitRuleEnabled: RateLimitRule;
   /** Pick the frame the cover is taken from, in milliseconds from the start. */
   setReelCover: ReelProject;
+  /** Choose what answers text searches. Reaches every server process within a few seconds. */
+  setSearchEngineMode: Scalars['Boolean']['output'];
+  /** Replace the synonym groups: up to 200 groups of 2 to 20 words. */
+  setSearchEngineSynonyms: Array<Array<Scalars['String']['output']>>;
   /** Retire or revive a link without deleting its click history. */
   setShortLinkActive: ShortLink;
   /** Who owns and may use it. Open sessions of anybody who no longer may are closed. */
@@ -39456,6 +39466,11 @@ export type MutationReadStrategicNearbyPdfArgs = {
 };
 
 
+export type MutationRebuildSearchIndexesArgs = {
+  entities?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+
 export type MutationRecalculateCrmLeadQualityArgs = {
   deep?: InputMaybe<Scalars['Boolean']['input']>;
   entity_type: CrmEntityType;
@@ -41069,6 +41084,11 @@ export type MutationRevokeVenueDeviceArgs = {
 };
 
 
+export type MutationRollBackSearchIndexArgs = {
+  entity: Scalars['String']['input'];
+};
+
+
 export type MutationRollbackAskDuncitActionArgs = {
   id: Scalars['ID']['input'];
   surface?: InputMaybe<AskDuncitSurface>;
@@ -42350,6 +42370,16 @@ export type MutationSetRateLimitRuleEnabledArgs = {
 export type MutationSetReelCoverArgs = {
   at_ms: Scalars['Int']['input'];
   project_id: Scalars['ID']['input'];
+};
+
+
+export type MutationSetSearchEngineModeArgs = {
+  mode: SearchEngineMode;
+};
+
+
+export type MutationSetSearchEngineSynonymsArgs = {
+  groups: Array<Array<Scalars['String']['input']>>;
 };
 
 
@@ -58381,6 +58411,10 @@ export type Query = {
   searchCrmLeads: CrmLeadSearchPage;
   /** Club-centric discovery search grouped by upcoming-pod availability. */
   searchDiscovery: SearchResults;
+  /** Check one record type's searches against MongoDB. Reads only. */
+  searchEngineCompare: SearchEngineComparison;
+  /** How the search engine and its indexes are doing. */
+  searchEngineOverview: SearchEngineOverview;
   /** Find something that was said on this line. */
   searchStaffMessages: Array<StaffMessage>;
   /** Type-ahead suggestions across clubs, categories, pods and activities. */
@@ -65243,6 +65277,11 @@ export type QuerySearchDiscoveryArgs = {
 };
 
 
+export type QuerySearchEngineCompareArgs = {
+  entity: Scalars['String']['input'];
+};
+
+
 export type QuerySearchStaffMessagesArgs = {
   filter?: InputMaybe<StaffSearchInput>;
   peer_id: Scalars['ID']['input'];
@@ -70623,6 +70662,134 @@ export type SearchClubResult = {
 export type SearchDiscoveryInput = {
   category_id?: InputMaybe<Scalars['ID']['input']>;
   query?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** The OpenSearch node this environment uses. */
+export type SearchEngineCluster = {
+  __typename?: 'SearchEngineCluster';
+  /** Whether it answered just now. */
+  available: Scalars['Boolean']['output'];
+  disk_free_bytes?: Maybe<Scalars['Float']['output']>;
+  disk_used_percent?: Maybe<Scalars['Int']['output']>;
+  heap_used_percent?: Maybe<Scalars['Int']['output']>;
+  /** green, yellow or red. */
+  status?: Maybe<Scalars['String']['output']>;
+  version?: Maybe<Scalars['String']['output']>;
+};
+
+/** The same searches asked of OpenSearch and of MongoDB, on pieces of real stored values. The text is never returned. */
+export type SearchEngineComparison = {
+  __typename?: 'SearchEngineComparison';
+  compared: Scalars['Int']['output'];
+  /** Searches where the two did not find the same records. */
+  different: Scalars['Int']['output'];
+  entity: Scalars['String']['output'];
+  extra: Scalars['Int']['output'];
+  missing: Scalars['Int']['output'];
+  mongo_ms: Scalars['Float']['output'];
+  /** Average time of one search. */
+  opensearch_ms: Scalars['Float']['output'];
+};
+
+/** A name with how often it was counted. */
+export type SearchEngineCount = {
+  __typename?: 'SearchEngineCount';
+  count: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+};
+
+/** Records OpenSearch refused, by record type. */
+export type SearchEngineFailure = {
+  __typename?: 'SearchEngineFailure';
+  entity: Scalars['String']['output'];
+  /** Records that are no longer retried by themselves. */
+  gave_up: Scalars['Int']['output'];
+  /** Why the latest one was refused. */
+  last_error: Scalars['String']['output'];
+  records: Scalars['Int']['output'];
+};
+
+/** The index of one record type. */
+export type SearchEngineIndex = {
+  __typename?: 'SearchEngineIndex';
+  built_at?: Maybe<Scalars['String']['output']>;
+  /** Whether an earlier index is kept that can be put back. */
+  can_roll_back: Scalars['Boolean']['output'];
+  checked_at?: Maybe<Scalars['String']['output']>;
+  documents: Scalars['Int']['output'];
+  /** The record type, e.g. Club. */
+  entity: Scalars['String']['output'];
+  last_error?: Maybe<Scalars['String']['output']>;
+  /** Whether searches of this record type are answered by OpenSearch now. */
+  live: Scalars['Boolean']['output'];
+  size_bytes: Scalars['Float']['output'];
+  state: SearchEngineIndexState;
+  /** Records MongoDB held when the two were last compared. */
+  stored: Scalars['Int']['output'];
+  /** A rebuild or a rollback was asked for and has not started. */
+  waiting: Scalars['Boolean']['output'];
+};
+
+export type SearchEngineIndexState =
+  | 'BUILDING'
+  | 'FAILED'
+  | 'READY';
+
+/** How search has done in the server process that answered, since it started. Counts and timings only. */
+export type SearchEngineMetrics = {
+  __typename?: 'SearchEngineMetrics';
+  /** Share of searches answered from the two-second cache, from 0 to 1. */
+  cache_hit_rate: Scalars['Float']['output'];
+  /** Searches that matched more records than one search may return. */
+  capped: Scalars['Int']['output'];
+  /** From 0 to 1. */
+  error_rate: Scalars['Float']['output'];
+  errors: Scalars['Int']['output'];
+  /** Searches nothing matched exactly, answered with near spellings. */
+  near_matches: Scalars['Int']['output'];
+  /** Text searches that ran in MongoDB because their field is not indexed, as Record.field. */
+  not_indexed: Array<SearchEngineCount>;
+  p50_ms: Scalars['Float']['output'];
+  p95_ms: Scalars['Float']['output'];
+  p99_ms: Scalars['Float']['output'];
+  per_minute: Scalars['Float']['output'];
+  searches: Scalars['Int']['output'];
+  since: Scalars['String']['output'];
+  /** The latest slow searches, newest first. */
+  slow: Array<SearchEngineSlowSearch>;
+  /** Searches that found nothing, by record type. */
+  zero_results: Array<SearchEngineCount>;
+};
+
+export type SearchEngineMode =
+  /** Text searches run in MongoDB as they did before OpenSearch: the rollback switch. */
+  | 'MONGO'
+  /** Text searches are answered by OpenSearch. */
+  | 'OPENSEARCH';
+
+export type SearchEngineOverview = {
+  __typename?: 'SearchEngineOverview';
+  cluster: SearchEngineCluster;
+  /** Whether this environment has an OpenSearch at all. False: every search runs in MongoDB. */
+  configured: Scalars['Boolean']['output'];
+  failures: Array<SearchEngineFailure>;
+  indexes: Array<SearchEngineIndex>;
+  metrics: SearchEngineMetrics;
+  mode: SearchEngineMode;
+  /** Seconds since synced_at; the sync reports at least every 10 seconds, so over a minute means it stopped. */
+  sync_age_seconds?: Maybe<Scalars['Int']['output']>;
+  /** When the last change was indexed or the sync last found nothing to do. */
+  synced_at?: Maybe<Scalars['String']['output']>;
+  /** Groups of words a search treats as the same. */
+  synonyms: Array<Array<Scalars['String']['output']>>;
+};
+
+/** One search that took 200 ms or longer. What was typed is never kept. */
+export type SearchEngineSlowSearch = {
+  __typename?: 'SearchEngineSlowSearch';
+  at: Scalars['String']['output'];
+  entity: Scalars['String']['output'];
+  ms: Scalars['Int']['output'];
 };
 
 export type SearchResults = {

@@ -1,0 +1,43 @@
+cluster.name: duncit-search
+node.name: duncit-search-1
+network.host: 0.0.0.0
+discovery.type: single-node
+bootstrap.memory_lock: true
+
+path.repo: ["/snapshots"]
+
+# Stop writing long before the shared disk is full. The server's sync waits and
+# carries on by itself once there is room (search.write.ts).
+cluster.routing.allocation.disk.watermark.low: 40gb
+cluster.routing.allocation.disk.watermark.high: 30gb
+cluster.routing.allocation.disk.watermark.flood_stage: 20gb
+
+# One index per record type and up to three versions of it during a rebuild.
+cluster.max_shards_per_node: 2000
+# A mistyped name must never create an index with a guessed mapping.
+action.auto_create_index: ".opendistro*,.opensearch*,.plugins*,security-auditlog*"
+action.destructive_requires_name: true
+
+# Query insights keeps the text of the slowest searches: people's names and numbers.
+# Search timings without the text are on Tech > Search.
+search.insights.top_queries.latency.enabled: false
+search.insights.top_queries.cpu.enabled: false
+search.insights.top_queries.memory.enabled: false
+
+plugins.security.ssl.transport.pemcert_filepath: certs/node.pem
+plugins.security.ssl.transport.pemkey_filepath: certs/node.key
+plugins.security.ssl.transport.pemtrustedcas_filepath: certs/ca.pem
+plugins.security.ssl.transport.enforce_hostname_verification: false
+plugins.security.ssl.http.enabled: true
+plugins.security.ssl.http.pemcert_filepath: certs/node.pem
+plugins.security.ssl.http.pemkey_filepath: certs/node.key
+plugins.security.ssl.http.pemtrustedcas_filepath: certs/ca.pem
+plugins.security.allow_unsafe_democertificates: false
+plugins.security.allow_default_init_securityindex: true
+plugins.security.authcz.admin_dn:
+  - "CN=admin,O=Duncit"
+plugins.security.nodes_dn:
+  - "CN=opensearch,O=Duncit"
+plugins.security.restapi.roles_enabled: ["all_access"]
+plugins.security.enable_snapshot_restore_privilege: true
+plugins.security.check_snapshot_restore_write_privileges: true

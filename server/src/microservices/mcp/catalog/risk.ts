@@ -121,6 +121,11 @@ const CONFIRM_FIELDS = new Set([
   'runClickstreamJob',
   'saveClickstreamAccess',
   'compareClickstreamSession',
+  // How every search on every app and portal is answered from then on, and jobs that rebuild all of it.
+  'setSearchEngineMode',
+  'setSearchEngineSynonyms',
+  'rebuildSearchIndexes',
+  'rollBackSearchIndex',
   // What every AI feature runs on, and so what OpenAI bills from then on.
   'setOpenAiDefaultModel',
   // The Publishing Guard: one switch stops every post from going out, and its limits decide what may be scheduled at all.

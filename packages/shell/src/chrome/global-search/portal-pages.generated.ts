@@ -476,6 +476,7 @@ export const PORTAL_PAGES: readonly ManifestPage[] = [
   {"portal":"tech","path":"/rate-limiting/settings","label":"Settings","labelKey":"shell.nav.settings","section":"Platform Controls › Rate Limiting"},
   {"portal":"tech","path":"/table-api/settings","label":"Settings","labelKey":"shell.nav.settings","section":"Platform Controls › Table API"},
   {"portal":"tech","path":"/runtime-health","label":"Runtime Health","labelKey":"shell.nav.runtimeHealth","section":"Infrastructure"},
+  {"portal":"tech","path":"/search-engine","label":"Search Engine","labelKey":"shell.nav.searchEngine","section":"Infrastructure"},
   {"portal":"tech","path":"/notetaker","label":"Notetaker","labelKey":"shell.nav.notetaker","section":"Infrastructure"},
   {"portal":"tech","path":"/server/info","label":"Info","labelKey":"shell.nav.info","section":"Infrastructure › Server"},
   {"portal":"tech","path":"/server/docker","label":"Docker","labelKey":"shell.nav.docker","section":"Infrastructure › Server"},

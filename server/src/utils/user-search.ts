@@ -11,12 +11,12 @@ export const USER_SEARCH_MIN_LENGTH = 2;
 const PHONE_MIN_DIGITS = 4;
 
 /** First and last name as one string, so "Riya Shah" finds the account it names. */
-const FULL_NAME = {
+export const FULL_NAME = {
   $concat: [{ $ifNull: ['$profile.first_name', ''] }, ' ', { $ifNull: ['$profile.last_name', ''] }],
 };
 
 /** The stored number with its country code in front, as members and staff tend to type it. */
-const FULL_PHONE = {
+export const FULL_PHONE = {
   $concat: [{ $ifNull: ['$auth.phone.extension', ''] }, { $ifNull: ['$auth.phone.number', ''] }],
 };
 

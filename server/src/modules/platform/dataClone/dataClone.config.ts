@@ -126,6 +126,12 @@ export const EXCLUDED_COLLECTIONS: readonly string[] = [
   // hand staging production's credentials and overwrite the settings of the
   // server running the clone, mid-clone.
   'datacloneconnections',
+
+  // --- OpenSearch bookkeeping: the names of production's own indexes and its
+  //     place in production's change stream, neither of which staging has ---
+  'search_indexes',
+  'search_settings',
+  'search_failures',
 ];
 
 /**

@@ -153,6 +153,13 @@ async function ownJob(userId: string, id: string) {
   return job;
 }
 
+/** The poster's own gig, unless Legal took it down — an edit or a reopen would put it back. */
+async function changeableJob(userId: string, id: string) {
+  const job = await ownJob(userId, id);
+  if (job.taken_down_at) throw fail('FORBIDDEN', 'This gig was removed after a report and cannot be changed');
+  return job;
+}
+
 /** What an edit may keep although an admin has since switched it off. */
 interface Kept {
   categoryId?: string;
@@ -197,7 +204,7 @@ async function notifyPoster(job: IGigJob, freelancerName: string) {
 async function findRow(viewerId: string, id: string) {
   if (!Types.ObjectId.isValid(id)) return null;
   const job = await GigJobModel.findById(id);
-  if (!job) return null;
+  if (!job || (job.taken_down_at && String(job.poster_user_id) !== viewerId)) return null;
   const [row] = await rowsFor(viewerId, [job]);
   return row;
 }
@@ -273,7 +280,7 @@ export const gigJobService = {
   },
 
   async update(userId: string, id: string, raw: unknown) {
-    const job = await ownJob(userId, id);
+    const job = await changeableJob(userId, id);
     const values = await postable(userId, raw, {
       categoryId: String(job.category_id),
       locationId: job.location_id ? String(job.location_id) : null,
@@ -285,7 +292,7 @@ export const gigJobService = {
 
   async setStatus(userId: string, id: string, status: GigJobStatus) {
     if (!GIG_JOB_STATUSES.includes(status)) throw fail('BAD_USER_INPUT', 'Unknown status');
-    const job = await ownJob(userId, id);
+    const job = await changeableJob(userId, id);
     job.status = status;
     await job.save();
     return readBack(userId, id);
@@ -307,10 +314,11 @@ export const gigJobService = {
   async revealContact(viewerId: string, jobId: string) {
     if (!Types.ObjectId.isValid(jobId)) throw fail('NOT_FOUND', 'Gig not found');
     const job = await GigJobModel.findById(jobId)
-      .select('poster_user_id status contact_name contact_phone contact_email')
+      .select('poster_user_id status taken_down_at contact_name contact_phone contact_email')
       .lean();
     if (!job) throw fail('NOT_FOUND', 'Gig not found');
     const own = String(job.poster_user_id) === viewerId;
+    if (job.taken_down_at && !own) throw fail('NOT_FOUND', 'Gig not found');
     if (!own && job.status !== 'OPEN') {
       const interested =
         Types.ObjectId.isValid(viewerId) &&

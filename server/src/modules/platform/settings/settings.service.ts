@@ -687,6 +687,14 @@ const DEFAULT_FLAGS: {
     enabled: false,
   },
   {
+    // Seeded OFF: the Gig Jobs app always offers Report; this opens it here too.
+    key: "gig_reports",
+    name: "Report a Gig",
+    description:
+      "Show Report on a gig's page in the mobile app and mobile web, which files it with Legal. The Gig Jobs app always shows it.",
+    enabled: false,
+  },
+  {
     key: "leaderboard",
     name: "Leaderboard",
     description:

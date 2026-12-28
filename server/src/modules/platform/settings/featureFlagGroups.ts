@@ -163,6 +163,7 @@ export const FLAG_PARENT: Readonly<Record<string, string | null>> = {
   auto_pods: FLAG_GROUP.PODS,
   pod_plans_section: FLAG_GROUP.PODS,
   gift_cards: FLAG_GROUP.PAYMENTS,
+  gig_reports: FLAG_GROUP.ENGAGEMENT,
   leaderboard: FLAG_GROUP.ENGAGEMENT,
   membership: FLAG_GROUP.ENGAGEMENT,
   ask_duncit: FLAG_GROUP.AI,

@@ -4,11 +4,13 @@ import { logs } from '@duncit/logs';
 import {
   MyOpenReportDocument,
   ReportCategoriesDocument,
+  ReportGigDocument,
   ReportPostDocument,
   ReportProfileDocument,
   ReportTutorialDocument,
 } from '@/graphql/report';
 import {
+  reportGig,
   reportPost,
   reportProfile,
   reportTutorial,
@@ -188,6 +190,16 @@ describe('reportPost / reportProfile', () => {
     expect(mockRequest).toHaveBeenCalledWith(
       ReportTutorialDocument,
       { id: 't1', reason: 'SPAM', details: 'wrong steps' },
+      { auth: true },
+    );
+  });
+
+  it('files a report of a gig and answers with its reference', async () => {
+    mockRequest.mockResolvedValueOnce({ reportGig: { id: 'r4', report_no: 'REP-12' } });
+    await expect(reportGig('g1', 'SPAM', 'asks for money')).resolves.toBe('REP-12');
+    expect(mockRequest).toHaveBeenCalledWith(
+      ReportGigDocument,
+      { id: 'g1', reason: 'SPAM', details: 'asks for money' },
       { auth: true },
     );
   });

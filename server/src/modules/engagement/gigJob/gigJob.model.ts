@@ -84,6 +84,8 @@ export interface IGigJob extends Document {
   contact_phone: string;
   contact_email: string;
   status: GigJobStatus;
+  /** When Legal took a reported gig down: closed for good, and only its poster still sees it. */
+  taken_down_at: Date | null;
   interest_count: number;
   created_at: Date;
   updated_at: Date;
@@ -110,6 +112,7 @@ const gigJobSchema = new Schema<IGigJob>(
     contact_phone: { type: String, default: '' },
     contact_email: { type: String, default: '' },
     status: { type: String, enum: GIG_JOB_STATUSES, default: 'OPEN' },
+    taken_down_at: { type: Date, default: null },
     interest_count: { type: Number, default: 0, min: 0 },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }

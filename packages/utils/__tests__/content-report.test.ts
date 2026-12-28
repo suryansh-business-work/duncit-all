@@ -65,6 +65,11 @@ describe('canTakeDownReport', () => {
     expect(canTakeDownReport({ ...OPEN, target_type: 'MESSAGE', target_live: false })).toBe(false);
   });
 
+  it('offers it for a gig still on the board', () => {
+    expect(canTakeDownReport({ ...OPEN, target_type: 'GIG' })).toBe(true);
+    expect(canTakeDownReport({ ...OPEN, target_type: 'GIG', target_live: false })).toBe(false);
+  });
+
   it('withholds it once the content is no longer up', () => {
     expect(canTakeDownReport({ ...OPEN, target_live: false })).toBe(false);
     expect(

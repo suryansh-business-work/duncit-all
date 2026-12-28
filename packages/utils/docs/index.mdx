@@ -4611,6 +4611,7 @@ const problem = reportSubmitError(pickedCategory, details); // a translation key
 | `REPORT_CATEGORIES_SDL` | query | The active report reasons, in Legal's order. |
 | `REPORT_POST_SDL` / `REPORT_PROFILE_SDL` | mutation `($id, $reason, $details)` | File a report on a post/story or a profile; answers `{ id, report_no }`. Refused with `REPORT_ALREADY_PENDING` while the same person's earlier report on it is still open. |
 | `REPORT_CHAT_MESSAGE_SDL` | mutation `($id, $reason, $details)` | File a report on a line in a pod's or club's chat. Only a member of that room can; the server snapshots the text (or photo) at report time, and Legal's take-down blanks the line for everyone. Same receipt and `REPORT_ALREADY_PENDING` rule. |
+| `REPORT_GIG_SDL` | mutation `($id, $reason, $details)` | File a report on a gig. The server snapshots its title, poster name and description, never the contact; Legal's take-down closes the gig and its poster cannot reopen it. Same receipt and `REPORT_ALREADY_PENDING` rule. |
 | `MY_OPEN_REPORT_SDL` | query `($id)` | The viewer's own still-open report on a post, story or profile (`{ id, report_no }`), or null — the report sheet opens to "Already reported by you" when it is set. |
 | `REPORT_ALREADY_PENDING_CODE` | `'REPORT_ALREADY_PENDING'` | The `extensions.code` of that refusal. |
 | `reportErrorKey` | `(code) => string \| null` | The translation key for a refusal the server names by code, or null for the caller's generic copy. Takes the code because Apollo and the native `ApiError` carry it in different places. |
@@ -5164,7 +5165,8 @@ native included — shares:
   falls back to a real label), and `gigBudgetText` (null = to be discussed).
 - **Rules** — `canPostGigs(viewer)`; `gigViewerAction(job, viewer)` = MANAGE / CONTACT_SHARED /
   CLOSED / JOIN_AS_FREELANCER / INTEREST, the one button a viewer gets; `canRevealGigContact(job)`
-  (open, not theirs, contact not already shown); `gigBoardFilter(picked, selectedLocationId)` (the
+  (open, not theirs, contact not already shown); `canReportGig(job)` (not theirs) with
+  `GIG_REPORTS_FLAG`, its switch in the member app and mWeb; `gigBoardFilter(picked, selectedLocationId)` (the
   viewer's own filter, else their selected city); `gigRoleOptions`, `freelancerSkillOptions`,
   `prunedGigRoles` (roles a new category still offers, null = no change); `settledGigFilter` +
   `GIG_FILTER_SETTLE_MS` for the board's search box (the city is a pick, not typing);

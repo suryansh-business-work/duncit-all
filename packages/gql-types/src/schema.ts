@@ -32372,6 +32372,12 @@ export type Mutation = {
    */
   reportE2eScenarios: Scalars['Int']['output'];
   /**
+   * Report a gig. Its title, poster name and description are snapshotted
+   * server-side, never the poster's contact. Same REPORT_ALREADY_PENDING rule as
+   * reportPost.
+   */
+  reportGig: ContentReportReceipt;
+  /**
    * The player's heartbeat. Records which part of a video was really played, how
    * fast, with what skipped, and works out completion on the server (never taken
    * from the client). Safe to send twice. The video must be published and
@@ -40276,6 +40282,13 @@ export type MutationReportE2eRunArgs = {
 
 export type MutationReportE2eScenariosArgs = {
   input: ReportE2eScenariosInput;
+};
+
+
+export type MutationReportGigArgs = {
+  details?: InputMaybe<Scalars['String']['input']>;
+  gig_id: Scalars['ID']['input'];
+  reason: Scalars['String']['input'];
 };
 
 
@@ -70194,6 +70207,8 @@ export type ReportStressRunInput = {
  */
 export type ReportTargetType =
   | 'CLUB'
+  /** A gig posted on Gig Jobs. */
+  | 'GIG'
   /** A line in a pod's or club's chat. */
   | 'MESSAGE'
   | 'POD'

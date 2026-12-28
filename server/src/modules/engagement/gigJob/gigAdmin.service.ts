@@ -155,7 +155,9 @@ export const gigAdminService = {
 
   async setStatus(actorId: string, id: string, status: GigJobStatus) {
     if (!GIG_JOB_STATUSES.includes(status)) throw fail('BAD_USER_INPUT', 'Unknown status');
-    const res = await GigJobModel.updateOne({ _id: requireJobId(id) }, { $set: { status } });
+    // Staff reopening a gig also lifts Legal's take-down; its poster cannot.
+    const change = status === 'OPEN' ? { status, taken_down_at: null } : { status };
+    const res = await GigJobModel.updateOne({ _id: requireJobId(id) }, { $set: change });
     if (res.matchedCount === 0) throw fail('NOT_FOUND', 'Gig not found');
     logs.server.info('gigAdmin', 'setStatus', { actorId, jobId: id, status });
     return true;

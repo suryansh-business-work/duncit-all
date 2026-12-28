@@ -12,8 +12,6 @@ interface Props {
   icon: IconName;
   title: string;
   hint: string;
-  /** Set when the option opens the Partner app — said under the hint. */
-  external?: string;
   /** Work waiting behind the option — the red count. */
   count?: number;
   /** The ⓘ button's accessible name; with `onInfo`, the row gets one. */
@@ -25,15 +23,13 @@ interface Props {
 
 /**
  * One Studio row: icon disc, title, its one-line hint, a red count when work
- * waits, then a chevron (or an open-in-new arrow when it leaves the app). The
- * ⓘ beside it is its own button, never inside the row's control, and opens the
- * option's longer explanation. mWeb twin: studio-options/StudioOptionRow.
+ * waits, then a chevron. The ⓘ beside it is its own button, never inside the
+ * row's control, and opens the option's longer explanation. mWeb twin: studio-options/StudioOptionRow.
  */
 export function StudioOptionRow({
   icon,
   title,
   hint,
-  external,
   count = 0,
   infoLabel,
   onInfo,
@@ -47,7 +43,7 @@ export function StudioOptionRow({
         testID={testID}
         role="button"
         aria-label={title}
-        accessibilityHint={external ? `${hint}. ${external}` : hint}
+        accessibilityHint={hint}
         tabIndex={0}
         onPress={onPress}
         pressStyle={PRESS_STYLE.row}
@@ -76,11 +72,6 @@ export function StudioOptionRow({
           <Text fontSize={13} color="$muted" numberOfLines={1}>
             {hint}
           </Text>
-          {external ? (
-            <Text testID={`${testID}-external`} fontSize={12} fontWeight="600" color="$accent">
-              {external}
-            </Text>
-          ) : null}
         </YStack>
         {count > 0 ? (
           <YStack
@@ -98,7 +89,7 @@ export function StudioOptionRow({
             </Text>
           </YStack>
         ) : null}
-        <MaterialIcons name={external ? 'open-in-new' : 'chevron-right'} size={20} color={muted} />
+        <MaterialIcons name="chevron-right" size={20} color={muted} />
       </XStack>
       {onInfo ? (
         <XStack

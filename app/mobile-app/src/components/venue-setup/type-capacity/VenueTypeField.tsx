@@ -1,6 +1,6 @@
 import { Controller, type Control } from 'react-hook-form';
 import { Text, XStack, YStack } from 'tamagui';
-import type { VenueTypeCapacityValues } from '@duncit/forms/schemas';
+import type { VenueTypeValues } from '@duncit/forms/schemas';
 
 import { FieldLabel } from '@/components/Field';
 import { SelectChip } from '@/components/venue-availability/SelectChip';
@@ -8,7 +8,7 @@ import { FieldError } from '@/forms/venue-pricing/ControlledTimeField';
 import { useTranslation } from '@/hooks/useTranslation';
 
 interface Props {
-  control: Control<VenueTypeCapacityValues>;
+  control: Control<VenueTypeValues>;
   /** The catalogue's types (`venueRegistrationConfig.venue_types`). */
   types: readonly string[];
   /** An approved venue's type is fixed; it is shown, not offered. */

@@ -21,8 +21,10 @@ export function SelectOptionRow({
       role="radio"
       aria-label={option.label}
       aria-checked={active}
+      aria-disabled={option.disabled === true}
       tabIndex={0}
       onPress={onPress}
+      opacity={option.disabled ? 0.5 : 1}
       alignItems="center"
       gap={10}
       minHeight={48}

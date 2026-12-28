@@ -45,6 +45,20 @@ const CROP: CropResult = {
 
 beforeEach(() => jest.clearAllMocks());
 
+describe('what the library offers', () => {
+  it('shows photos and videos, or only photos for a field that takes only those', async () => {
+    mockPermission.mockResolvedValue({ granted: true });
+    mockLaunch.mockResolvedValue({ canceled: true });
+    const { result } = renderHook(() => useMediaUpload('/pods', jest.fn()));
+    await act(async () => result.current.pick());
+    await act(async () => result.current.pick(1, ['images']));
+    expect(mockLaunch.mock.calls.map(([options]) => options.mediaTypes)).toEqual([
+      ['images', 'videos'],
+      ['images'],
+    ]);
+  });
+});
+
 async function pick(result: { current: ReturnType<typeof useMediaUpload> }) {
   await act(async () => {
     await result.current.pick();

@@ -1,9 +1,7 @@
-import { Linking } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
-import { partnerPortalUrl } from '@duncit/onboarding';
-import { isFoodMenuEditable } from '@duncit/utils';
+import { editableFoodPart, type FoodFormPart } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -11,19 +9,18 @@ import { useFoodMenu } from '@/hooks/useFoodMenu';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 import { fireAndForget } from '@/utils/fire-and-forget';
-import { FOOD_SETTINGS_PATH } from '../FoodDeskBits';
-import { FoodMenuForm, type FoodScreenPart } from './FoodMenuForm';
+import { FoodMenuForm } from './FoodMenuForm';
 
 /**
  * The selected venue's Food Menu or Food Settings: read with the menu's caps,
- * then that half of the form. A venue still on its way to approval edits its
- * food in the venue form, a Partner console page, which this links to; a venue
- * that serves no food has no menu yet, and is pointed at Food Settings.
+ * then that half of the form. A venue still on its way to approval sets up its
+ * dishes on Food Settings with the rest, and one that serves no food has no
+ * menu yet: from the Food Menu both are pointed there.
  */
 export function VenueFoodMenuBody({
   venueId,
   part,
-}: Readonly<{ venueId: string; part: FoodScreenPart }>) {
+}: Readonly<{ venueId: string; part: Exclude<FoodFormPart, 'all'> }>) {
   const { t } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { venue, config, error, isLoading, refetch, replaceVenue } = useFoodMenu(venueId);
@@ -52,17 +49,18 @@ export function VenueFoodMenuBody({
       </SurfaceCard>
     );
   }
-  if (!isFoodMenuEditable(venue)) {
+  const drawn = editableFoodPart(venue.status, part, 'owner');
+  if (!drawn) {
     return (
       <SurfaceCard gap={12} testID="food-menu-not-approved">
         <Text role="status" fontSize={14} color="$muted">
-          {t('venueFoodOwner.menu.notApproved')}
+          {t('venueFoodOwner.menu.notApprovedOwner')}
         </Text>
         <DuncitButton
-          testID="food-menu-edit-venue"
-          label={t('venueFoodOwner.common.editVenue')}
+          testID="food-menu-open-setup"
+          label={t('venueFoodOwner.menu.openFoodSettings')}
           variant="ghost"
-          onPress={() => fireAndForget(Linking.openURL(partnerPortalUrl(FOOD_SETTINGS_PATH)))}
+          onPress={() => navigation.navigate('VenueFoodSettings')}
         />
       </SurfaceCard>
     );
@@ -90,7 +88,7 @@ export function VenueFoodMenuBody({
         key={venue.id}
         venue={venue}
         config={config}
-        part={part}
+        part={drawn}
         onSaved={replaceVenue}
       />
     </YStack>

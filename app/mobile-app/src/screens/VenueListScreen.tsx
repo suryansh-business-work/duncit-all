@@ -1,9 +1,7 @@
-import { Linking } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, YStack } from 'tamagui';
-import { partnerPortalUrl } from '@duncit/onboarding';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -14,16 +12,11 @@ import { useMyVenues } from '@/hooks/useMyVenues';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
-import { fireAndForget } from '@/utils/fire-and-forget';
-
-/** Registering and editing a venue are Partner console flows; the app opens them there. */
-const openPortal = (path: string) => fireAndForget(Linking.openURL(partnerPortalUrl(path)));
 
 /**
  * Venue Options → Your Venues (/venues/list): every venue the owner has, with
  * its city and status. Tapping one selects it for every venue screen and opens
- * the Venue dashboard on it; "Add a venue" and Edit open the Partner console's
- * venue registration. mWeb twin: pages/venues/VenueListPage.
+ * the Venue dashboard on it; "Add a venue" and Edit open the venue form. mWeb twin: pages/venues/VenueListPage.
  */
 export function VenueListScreen() {
   const { t } = useTranslation();
@@ -47,10 +40,15 @@ export function VenueListScreen() {
             testID="venue-list-add"
             label={t('mweb.studioOptions.addVenue')}
             icon={<MaterialIcons name="add" size={18} color={onPrimary} />}
-            onPress={() => openPortal('/register-venue/new')}
+            onPress={() => navigation.navigate('VenueForm', { venueId: 'new' })}
           />
           {isLoading && venues.length === 0 ? (
-            <Spinner role="progressbar" aria-label={t('mweb.a11y.loading')} color="$primary" />
+            <Spinner
+              testID="venue-list-loading"
+              role="progressbar"
+              aria-label={t('mweb.a11y.loading')}
+              color="$primary"
+            />
           ) : null}
           {error ? (
             <Text role="alert" testID="venue-list-error" fontSize={13} color="$danger">
@@ -74,7 +72,7 @@ export function VenueListScreen() {
                     venue={venue}
                     selected={venue.id === venueId}
                     onOpen={() => open(venue.id)}
-                    onEdit={() => openPortal(`/register-venue/${venue.id}`)}
+                    onEdit={() => navigation.navigate('VenueForm', { venueId: venue.id })}
                   />
                 </YStack>
               ))}

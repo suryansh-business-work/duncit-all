@@ -24,9 +24,8 @@ export function studioLinkScreens(
   options: readonly StudioOptionItem[],
 ): PathConfigMap<StudioStackParamList> {
   const screens: Record<string, string> = {};
-  // An option with no app screen opens the Partner console instead: no link.
   for (const { route, path } of options) {
-    if (route && path) screens[route] = path.replace(/^\//, '');
+    screens[route] = path.replace(/^\//, '');
   }
   return screens as PathConfigMap<StudioStackParamList>;
 }

@@ -4,10 +4,9 @@ import { ConfirmDialog } from '@/components/ConfirmDialog';
 import type { BrandAction } from '@/hooks/useBrandList';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
-import type { PendingBrandChange } from './brand-actions';
 
 interface Props {
-  pending: PendingBrandChange;
+  pending: { kind: BrandAction; brand: { is_active?: boolean | null } };
   busy: BrandAction | null;
   /** The brand's name as the partner reads it. */
   name: string;

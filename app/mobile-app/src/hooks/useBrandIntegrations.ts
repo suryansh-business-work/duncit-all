@@ -26,7 +26,7 @@ export type PartnerIntegration = ResultOf<
 export type ConnectionAction = 'recheck' | 'delete';
 
 /** The shared schema's provider names as the generated GraphQL enum. */
-const PROVIDER_ENUM: Readonly<Record<IntegrationProvider, BrandIntegrationProvider>> = {
+export const PROVIDER_ENUM: Readonly<Record<IntegrationProvider, BrandIntegrationProvider>> = {
   SHIPROCKET: BrandIntegrationProvider.Shiprocket,
   RAZORPAY: BrandIntegrationProvider.Razorpay,
 };
@@ -65,12 +65,14 @@ export function useBrandIntegrations() {
 
   /**
    * Saves (and vendor-checks) one connection. Resolves null once saved, or the
-   * reason the server refused the save — which stays in the form.
+   * reason the server refused the save — which stays in the form. `onSaved`
+   * gets the server's copy, for a caller that picks the account just added.
    */
   const save = async (
     provider: IntegrationProvider,
     id: string | null,
     values: ConnectionFormValues,
+    onSaved?: (saved: PartnerIntegration) => void,
   ) => {
     setSaving(true);
     try {
@@ -80,6 +82,7 @@ export function useBrandIntegrations() {
         { auth: true },
       );
       upsert(data.savePartnerIntegration);
+      onSaved?.(data.savePartnerIntegration);
       setNotice({ tone: 'success', text: t('partners.integrations.saved') });
       return null;
     } catch (err) {

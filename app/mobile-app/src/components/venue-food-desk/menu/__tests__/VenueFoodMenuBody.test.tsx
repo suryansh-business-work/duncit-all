@@ -1,4 +1,3 @@
-import { Linking } from 'react-native';
 import { fireEvent, screen } from '@testing-library/react-native';
 import type { FoodMenuConfig, FoodMenuVenue } from '@duncit/utils';
 
@@ -117,8 +116,7 @@ describe('VenueFoodMenuBody', () => {
     expect(screen.queryByTestId('food-menu-form-stub')).toBeNull();
   });
 
-  it("sends a venue still under review to the venue form's Food tab", () => {
-    const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+  it('sends a venue still under review from the menu to Food Settings, in the app', () => {
     mockState({ venue: venue('PENDING'), config: CONFIG });
     renderWithProviders(<VenueFoodMenuBody venueId="v1" part="menu" />);
 
@@ -128,8 +126,15 @@ describe('VenueFoodMenuBody', () => {
     );
     expect(screen.queryByTestId('food-menu-form-stub')).toBeNull();
 
-    fireEvent.press(screen.getByTestId('food-menu-edit-venue'));
-    expect(openURL).toHaveBeenCalledWith(expect.stringMatching(/\/venues\/food-settings$/));
+    fireEvent.press(screen.getByTestId('food-menu-open-setup'));
+    expect(mockNavigate).toHaveBeenCalledWith('VenueFoodSettings');
+  });
+
+  it('opens Food Settings with the dishes too for a venue still under review', () => {
+    mockState({ venue: venue('SUBMITTED'), config: CONFIG });
+    renderWithProviders(<VenueFoodMenuBody venueId="v1" part="settings" />);
+
+    expect(screen.getByTestId('food-menu-form-stub')).toHaveTextContent('v1:all');
   });
 
   it('points a venue that serves no food from the menu to Food Settings, where food is switched on', () => {

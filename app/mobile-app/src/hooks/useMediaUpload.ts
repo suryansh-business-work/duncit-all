@@ -44,7 +44,8 @@ export function useMediaUpload(folder: string, onUploaded: (url: string) => void
   const [stage, setStage] = useState<UploadStage>('processing');
   const [progress, setProgress] = useState<number | null>(null);
 
-  const pick = async (limit = 1) => {
+  /** Opens the library; a field that takes only a photo passes `['images']`. */
+  const pick = async (limit = 1, mediaTypes: ImagePicker.MediaType[] = ['images', 'videos']) => {
     setError(undefined);
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permission.granted) {
@@ -53,7 +54,7 @@ export function useMediaUpload(folder: string, onUploaded: (url: string) => void
     }
     const room = Math.max(1, Math.floor(limit) || 1);
     const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ['images', 'videos'],
+      mediaTypes,
       base64: true,
       quality: 0.8,
       allowsMultipleSelection: room > 1,

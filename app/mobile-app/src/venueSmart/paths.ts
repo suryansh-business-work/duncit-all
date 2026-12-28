@@ -6,6 +6,7 @@ import type { VenueSmartStackParamList } from './routes';
  * each child screen beneath its option. A bill, a table or a camera carries its id in the path.
  */
 export const VENUE_SMART_PATHS: Readonly<Record<keyof VenueSmartStackParamList, string>> = {
+  VenueSmartLiveDesk: 'venues/smart/live-desk',
   VenueSmartPos: 'venues/smart/pos',
   VenueSmartPosOrder: 'venues/smart/pos/order',
   VenueSmartPosBill: 'venues/smart/pos/bills/:orderId',

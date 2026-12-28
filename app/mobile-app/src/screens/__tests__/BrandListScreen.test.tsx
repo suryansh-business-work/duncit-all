@@ -1,6 +1,4 @@
-import { Linking } from 'react-native';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react-native';
-import { partnerPortalUrl } from '@duncit/onboarding';
 
 import {
   BrandShippingMode,
@@ -65,6 +63,7 @@ const PAUSED = {
   completion: null,
   is_active: false,
 };
+const UNCONNECTED = { ...LIVE, id: 'b4', brand_name: 'Hooves', live: false };
 const OPEN_REQUEST = {
   id: 'r1',
   kind: CatalogDeletionKind.Brand,
@@ -115,7 +114,9 @@ function serve(extra: [unknown, Handler][] = [], requests: unknown[] = []) {
   const handlers = new Map<unknown, Handler>([
     [
       MyBrandsTableDocument,
-      () => ({ myEcommBrandsTable: { rows: [DRAFT, LIVE, PAUSED], total: 3, page_size: 20 } }),
+      () => ({
+        myEcommBrandsTable: { rows: [DRAFT, LIVE, PAUSED, UNCONNECTED], total: 4, page_size: 20 },
+      }),
     ],
     [MyCatalogDeletionRequestsDocument, () => ({ myCatalogDeletionRequests: requests })],
     ...extra,
@@ -154,12 +155,14 @@ describe('BrandListScreen', () => {
     expect(within(live).getByTestId('brand-live-chip')).toHaveTextContent(/Live/);
     expect(within(live).getByTestId('brand-courier-b2')).toBeTruthy();
     expect(within(live).getByTestId('deletion-chip')).toHaveTextContent(/20/);
+    expect(
+      within(screen.getByTestId('brand-row-b4')).getByTestId('brand-live-chip'),
+    ).not.toHaveTextContent(/^Live$/);
     expect(screen.getByTestId('brand-paused-b3')).toBeTruthy();
     expect(screen.getByTestId('brand-row-b3')).toHaveTextContent(/Untitled brand/);
   });
 
-  it('opens a brand’s details and hands the setup steps to the Partner app', async () => {
-    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+  it('opens every page of a brand, and a new one’s setup, in the app', async () => {
     serve();
     renderWithProviders(<BrandListScreen />);
     fireEvent.press(await screen.findByTestId('brand-row-b1'));
@@ -169,10 +172,18 @@ describe('BrandListScreen', () => {
     expect(mockNavigate).toHaveBeenLastCalledWith('BrandDetails', { id: 'b1' });
     await openMenu('b1');
     fireEvent.press(screen.getByTestId('brand-action-setup'));
-    expect(open).toHaveBeenCalledWith(partnerPortalUrl('/ecomm-brand/b1/edit'));
+    expect(mockNavigate).toHaveBeenLastCalledWith('BrandWizard', { id: 'b1' });
+    await openMenu('b1');
+    fireEvent.press(screen.getByTestId('brand-action-integrations'));
+    expect(mockNavigate).toHaveBeenLastCalledWith('BrandWizard', { id: 'b1', step: 'integration' });
+    await openMenu('b2');
+    fireEvent.press(screen.getByTestId('brand-action-products'));
+    expect(mockNavigate).toHaveBeenLastCalledWith('BrandProducts', { brandId: 'b2' });
+    await openMenu('b2');
+    fireEvent.press(screen.getByTestId('brand-action-settings'));
+    expect(mockNavigate).toHaveBeenLastCalledWith('BrandWarehouses', { brandId: 'b2' });
     fireEvent.press(screen.getByTestId('brands-new-brand'));
-    expect(open).toHaveBeenCalledWith(partnerPortalUrl('/ecomm-brand/new'));
-    open.mockRestore();
+    expect(mockNavigate).toHaveBeenLastCalledWith('BrandWizard');
   });
 
   it('pauses a live brand after confirming, and says so', async () => {

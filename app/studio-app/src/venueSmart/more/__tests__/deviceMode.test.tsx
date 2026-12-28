@@ -36,7 +36,7 @@ describe('More on a paired manager device', () => {
   it('keeps the Venue Smart settings and drops Plans, Studio and Account, which need an account', () => {
     const keys = (device: boolean) => moreRowsFor(() => true, device).map((row) => row.key);
     // Reviews & ratings work on a manager device too: only Plans, Studio and Account need the owner's account.
-    expect(keys(true)).toEqual(['cameras', 'devices', 'insights', 'reputation', 'pos-settings']);
+    expect(keys(true)).toEqual(['live-desk', 'cameras', 'devices', 'insights', 'reputation', 'pos-settings']);
     expect(keys(false)).toEqual([...keys(true), 'plans', 'studio', 'account']);
   });
 

@@ -12,7 +12,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { StudioInfoSheet } from './StudioInfoSheet';
 import { StudioMenuGroup } from './StudioMenuGroup';
 import { StudioOptionRow } from './StudioOptionRow';
-import { STUDIO_OPTION_ICON, studioOptionTarget } from './studioOptionTarget';
+import { STUDIO_OPTION_ICON } from './studioOptionTarget';
 
 interface Props {
   mode: PartnerStudioMode;
@@ -31,8 +31,8 @@ interface Props {
 /**
  * The Studio's menu: while searching, the matches across every studio (each
  * naming its studio); otherwise the recent pages, then this studio's groups in
- * the order the Partner sidebar lists them, then Help, Gig Jobs and Earn. An
- * option without a screen here opens the Partner app. mWeb twin: StudioOptionsList.
+ * the order the Partner sidebar lists them, then Help, Gig Jobs and Earn.
+ * mWeb twin: StudioOptionsList.
  */
 export function StudioOptionsList({
   mode,
@@ -47,7 +47,6 @@ export function StudioOptionsList({
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const [info, setInfo] = useState<StudioOptionItem | null>(null);
-  const external = t('mweb.studioOptions.opensInPartnerApp');
   const row = (entry: StudioSearchEntry, tagged: boolean) => {
     const label = t(entry.item.labelKey);
     const studio = t(`studioMenu.studio.${entry.mode ?? 'shared'}`);
@@ -59,7 +58,6 @@ export function StudioOptionsList({
           icon={STUDIO_OPTION_ICON[entry.item.icon]}
           title={tagged ? t('studioMenu.search.inStudio', { vars: { label, studio } }) : label}
           hint={t(entry.item.hintKey)}
-          external={studioOptionTarget(entry.item).kind === 'portal' ? external : undefined}
           count={countFor(entry.item, entry.mode)}
           infoLabel={t('studioMenu.infoButton', { vars: { label } })}
           onInfo={() => setInfo(entry.item)}

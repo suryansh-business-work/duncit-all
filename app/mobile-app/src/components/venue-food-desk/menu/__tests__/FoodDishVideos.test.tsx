@@ -1,5 +1,5 @@
 import { Linking } from 'react-native';
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import { FoodDishVideos } from '@/components/venue-food-desk/menu/FoodDishVideos';
 import { renderWithProviders } from '@/utils/test-utils';
@@ -9,6 +9,23 @@ const CLIP = 'https://ik.imagekit.io/duncit/venues/v1/tikka.mp4';
 const OTHER_YOUTUBE = 'https://www.youtube.com/shorts/abcdefghijk';
 
 const onChange = jest.fn();
+let mockUploaded: (url: string) => void;
+// The picker and cropper have their own suite; here only the clip they hand back matters.
+jest.mock('@/hooks/useMediaUpload', () => ({
+  useMediaUpload: (_folder: string, onUploaded: (url: string) => void) => {
+    mockUploaded = onUploaded;
+    return {
+      pick: jest.fn(),
+      confirm: jest.fn(),
+      cancel: jest.fn(),
+      pending: null,
+      uploading: false,
+      stage: null,
+      progress: 0,
+      error: null,
+    };
+  },
+}));
 let openURL: jest.SpyInstance;
 
 const field = (videos: string[], over: { limit?: number; error?: string } = {}) => (
@@ -16,6 +33,7 @@ const field = (videos: string[], over: { limit?: number; error?: string } = {}) 
     videos={videos}
     onChange={onChange}
     limit={over.limit ?? 3}
+    name="Paneer Tikka"
     testID="dish-videos"
     error={over.error}
   />
@@ -54,6 +72,19 @@ describe('FoodDishVideos', () => {
 
     await waitFor(() => expect(onChange).toHaveBeenCalledWith([CLIP, OTHER_YOUTUBE]));
     await waitFor(() => expect(screen.getByTestId('field-url')).toHaveProp('value', ''));
+  });
+
+  it('adds an uploaded clip once, on a button that names the dish', () => {
+    renderWithProviders(field([YOUTUBE]));
+
+    expect(screen.getByTestId('venue-video-upload')).toHaveProp(
+      'aria-label',
+      expect.stringContaining('Paneer Tikka'),
+    );
+    act(() => mockUploaded(CLIP));
+    expect(onChange).toHaveBeenLastCalledWith([YOUTUBE, CLIP]);
+    act(() => mockUploaded(YOUTUBE));
+    expect(onChange).toHaveBeenLastCalledWith([YOUTUBE]);
   });
 
   it('does not list the same link twice', async () => {

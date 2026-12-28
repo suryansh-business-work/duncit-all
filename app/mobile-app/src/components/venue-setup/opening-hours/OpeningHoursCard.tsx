@@ -1,16 +1,16 @@
-import { useMemo } from 'react';
-import { Controller, useForm, type Control } from 'react-hook-form';
+import { useEffect, useMemo } from 'react';
+import { Controller, useForm, useWatch, type Control } from 'react-hook-form';
 import { Text, XStack, YStack } from 'tamagui';
 import { weekdayLabels } from '@duncit/slots';
 import {
   makeOpeningHoursSchema,
+  openingHoursSummary,
   openingHoursValues,
   toOpeningHoursInput,
   type OpeningHoursSource,
   type OpeningHoursValues,
 } from '@duncit/forms/schemas';
 
-import { SectionHeader } from '@/components/SectionHeader';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { SelectChip } from '@/components/venue-availability/SelectChip';
 import { TimePickerField } from '@/components/venue-availability/TimePickerField';
@@ -18,6 +18,7 @@ import { SetupSaveBar } from '@/components/venue-setup/SetupSaveBar';
 import { useSetupSave } from '@/components/venue-setup/useSetupSave';
 import { FieldError } from '@/forms/venue-pricing/ControlledTimeField';
 import { UpdateVenueSettingsDocument } from '@/graphql/venue-availability';
+import { useDateFormat } from '@/hooks/useDateFormat';
 import { useTranslation } from '@/hooks/useTranslation';
 import { graphqlRequest } from '@/services/graphql.client';
 import { fireAndForget } from '@/utils/fire-and-forget';
@@ -56,43 +57,55 @@ interface Props {
   onSaved: () => void;
 }
 
-/** When the venue opens and closes, and the days it is closed every week — `updateVenueSettings`. */
+/**
+ * When the venue opens and closes, the days it is closed every week, and both
+ * said back in one plain sentence. Web twin: OpeningHoursCard in
+ * `@duncit/availability-calendar`.
+ */
 export function OpeningHoursCard({ venueId, settings, onSaved }: Readonly<Props>) {
   const { t } = useTranslation();
+  const { formatClock } = useDateFormat();
   const days = weekdayLabels(t);
   const schema = useMemo(() => makeOpeningHoursSchema(t), [t]);
-  const form = useForm<OpeningHoursValues, unknown, OpeningHoursValues>({
+  // Compared as text: a background refresh hands back a fresh object, and
+  // resetting on that would wipe what the owner is changing.
+  const stored = JSON.stringify(openingHoursValues(settings));
+  const { control, handleSubmit, reset, formState } = useForm<
+    OpeningHoursValues,
+    unknown,
+    OpeningHoursValues
+  >({
     resolver: formResolver<OpeningHoursValues>(schema),
     defaultValues: openingHoursValues(settings),
   });
+  const [open, close, weekly_off_days] = useWatch({
+    control,
+    name: ['open', 'close', 'weekly_off_days'],
+  });
   const status = useSetupSave();
+  useEffect(() => reset(JSON.parse(stored) as OpeningHoursValues), [stored, reset]);
+  const summary = openingHoursSummary(t, { open, close, weekly_off_days }, formatClock, days.full);
 
-  const submit = form.handleSubmit((values) =>
+  const submit = handleSubmit((values) =>
     status.run(async () => {
       await graphqlRequest(
         UpdateVenueSettingsDocument,
         { venue_doc_id: venueId, input: toOpeningHoursInput(values) },
         { auth: true },
       );
-      form.reset(values);
+      reset(values);
       onSaved();
     }),
   );
 
   return (
     <SurfaceCard gap={16} testID="opening-hours">
-      <YStack gap={4}>
-        <SectionHeader title={t('partners.venueSetup.hoursTitle')} />
-        <Text fontSize={13} color="$muted">
-          {t('partners.venueSetup.hoursSubtitle')}
-        </Text>
-      </YStack>
       <XStack gap={12}>
-        <TimeField control={form.control} name="open" label={t('partners.venueSetup.opensAt')} />
-        <TimeField control={form.control} name="close" label={t('partners.venueSetup.closesAt')} />
+        <TimeField control={control} name="open" label={t('partners.venueSetup.opensAt')} />
+        <TimeField control={control} name="close" label={t('partners.venueSetup.closesAt')} />
       </XStack>
       <Controller
-        control={form.control}
+        control={control}
         name="weekly_off_days"
         render={({ field }) => (
           <YStack gap={6}>
@@ -130,12 +143,23 @@ export function OpeningHoursCard({ venueId, settings, onSaved }: Readonly<Props>
           </YStack>
         )}
       />
+      {summary ? (
+        <Text
+          role="status"
+          testID="opening-hours-summary"
+          fontSize={14}
+          fontWeight="600"
+          color="$color"
+        >
+          {summary}
+        </Text>
+      ) : null}
       <SetupSaveBar
         testID="opening-hours"
         saving={status.saving}
-        saved={status.saved}
+        saved={status.saved && !formState.isDirty}
         error={status.error}
-        dirty={form.formState.isDirty}
+        dirty={formState.isDirty}
         onSave={() => fireAndForget(submit())}
       />
     </SurfaceCard>

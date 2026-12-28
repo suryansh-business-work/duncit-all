@@ -1,6 +1,5 @@
 import { Linking } from 'react-native';
 import { fireEvent, screen } from '@testing-library/react-native';
-import { partnerPortalUrl } from '@duncit/onboarding';
 
 import { useMe } from '@/hooks/useMe';
 import { useMyVenues } from '@/hooks/useMyVenues';
@@ -69,15 +68,30 @@ describe('VenueListScreen', () => {
     expect(mockNavigate).toHaveBeenCalledWith('VenueManage');
   });
 
-  it('adds and edits a venue in the Partner app', () => {
+  it('adds and edits a venue in the app itself, never in the Partner app', () => {
     const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
     renderWithProviders(<VenueListScreen />);
     fireEvent.press(screen.getByTestId('venue-list-add'));
-    expect(open).toHaveBeenCalledWith(partnerPortalUrl('/register-venue/new'));
+    expect(mockNavigate).toHaveBeenCalledWith('VenueForm', { venueId: 'new' });
     fireEvent.press(screen.getByTestId('venue-list-edit-v2'));
-    expect(open).toHaveBeenCalledWith(partnerPortalUrl('/register-venue/v2'));
+    expect(mockNavigate).toHaveBeenCalledWith('VenueForm', { venueId: 'v2' });
+    expect(open).not.toHaveBeenCalled();
     expect(selectVenue).not.toHaveBeenCalled();
     open.mockRestore();
+  });
+
+  it('shows progress while the first load runs, and the list during a reload', () => {
+    mockedVenues.mockReturnValue(
+      venuesState({ venues: [], venue: null, venueId: null, isLoading: true }),
+    );
+    const { unmount } = renderWithProviders(<VenueListScreen />);
+    expect(screen.getByTestId('venue-list-loading')).toBeOnTheScreen();
+    expect(screen.queryByTestId('venue-list-empty')).toBeNull();
+    unmount();
+    mockedVenues.mockReturnValue(venuesState({ isLoading: true }));
+    renderWithProviders(<VenueListScreen />);
+    expect(screen.queryByTestId('venue-list-loading')).toBeNull();
+    expect(screen.getByTestId('venue-list-edit-v2')).toBeOnTheScreen();
   });
 
   it('tells an owner with no venues so, but never on a failed load', () => {

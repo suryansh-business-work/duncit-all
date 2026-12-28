@@ -10,6 +10,8 @@ export interface ToggleRowProps {
   value: boolean;
   onChange: (next: boolean) => void;
   disabled?: boolean;
+  /** What a screen reader calls the switch when the label alone repeats down a list. */
+  switchLabel?: string;
   testID: string;
   /** Beside the label, e.g. an ⓘ with the longer explanation. */
   labelAction?: ReactNode;
@@ -27,6 +29,7 @@ export function ToggleRow({
   value,
   onChange,
   disabled = false,
+  switchLabel = label,
   testID,
   labelAction,
 }: Readonly<ToggleRowProps>) {
@@ -53,7 +56,7 @@ export function ToggleRow({
       </YStack>
       <AppSwitch
         testID={`${testID}-switch`}
-        aria-label={label}
+        aria-label={switchLabel}
         // The caption under the label is what the switch changes — read it
         // with the switch rather than as a stray line after it.
         accessibilityHint={hint}

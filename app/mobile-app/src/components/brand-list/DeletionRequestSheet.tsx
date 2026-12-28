@@ -14,7 +14,7 @@ import { DeletionImpact } from './DeletionImpact';
 import { DeletionRequestForm } from './DeletionRequestForm';
 
 interface Props {
-  /** The approved brand to delete. */
+  /** The approved brand or product to delete. */
   target: BrandDeletionTarget;
   onClose: () => void;
   /** The request was raised — with the words that say so. */
@@ -22,7 +22,7 @@ interface Props {
 }
 
 /**
- * Deleting a LIVE brand: warn about what is still running, then raise a
+ * Deleting a LIVE brand or product: warn about what is still running, then raise a
  * request for the Products team. Mounted only while open. RN twin of the Partner app's
  * DeletionRequestDialog.
  */

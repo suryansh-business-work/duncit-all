@@ -22,14 +22,6 @@ describe('studioLinkScreens', () => {
       VenueCalendar: 'venues/calendar',
     });
   });
-
-  it('skips an option that has no app route or no path', () => {
-    const screens = studioLinkScreens([
-      option({ route: undefined, path: '/partner/only' }),
-      option({ route: 'VenueLeaves', path: undefined }),
-    ]);
-    expect(screens).toEqual({});
-  });
 });
 
 describe('linkOptionsOf', () => {

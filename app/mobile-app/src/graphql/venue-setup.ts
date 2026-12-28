@@ -1,7 +1,7 @@
 import { gql } from '@/generated/graphql';
 
 /**
- * The Venue Options setup pages — Type, Capacity & Hours and Amenities &
+ * The Venue Options setup pages — Type & Capacity and Amenities &
  * Security — for a venue owner on their phone: the same `myVenue`,
  * `venueRegistrationConfig` and `updateVenueSetup` the Partner app sends, at
  * any venue status, each page saving only its own fields.
@@ -15,6 +15,11 @@ export const VenueSetupDocument = gql(`
       capacity_items {
         label
         capacity
+        kind
+        kind_other
+        photo_url
+        ai_enabled
+        table_id
       }
       amenities
       facilities
@@ -29,6 +34,12 @@ export const VenueSetupConfigDocument = gql(`
     venueRegistrationConfig {
       venue_types
       capacity_item_limit
+      space_kinds
+      space_kind_other_max_length
+      space_label_max_length
+      space_capacity_max
+      table_label_max_length
+      table_seats_max
       amenities
       facilities
       security
@@ -47,6 +58,11 @@ export const UpdateVenueSetupDocument = gql(`
       capacity_items {
         label
         capacity
+        kind
+        kind_other
+        photo_url
+        ai_enabled
+        table_id
       }
       amenities
       facilities

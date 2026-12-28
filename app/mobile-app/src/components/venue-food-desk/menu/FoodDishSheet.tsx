@@ -1,4 +1,4 @@
-import { Controller, type Control, type UseFormTrigger } from 'react-hook-form';
+import { Controller, useWatch, type Control, type UseFormTrigger } from 'react-hook-form';
 import { YStack } from 'tamagui';
 import {
   FOOD_SAVING_DISPLAYS,
@@ -51,6 +51,7 @@ export function FoodDishSheet({
   isNew,
 }: Readonly<Props>) {
   const { t } = useTranslation();
+  const dishes = useWatch({ control, name: 'food_menu' });
   if (index === null) return null;
   const name = (
     field: 'name' | 'category' | 'description' | 'price' | 'original_price' | 'barcode',
@@ -179,6 +180,10 @@ export function FoodDishSheet({
               videos={field.value}
               onChange={field.onChange}
               limit={config.food_video_limit}
+              name={
+                dishes[index]?.name ||
+                t('venueFoodOwner.menu.dishNumber', { vars: { n: index + 1 } })
+              }
               testID="food-dish-videos"
               error={fieldState.error?.message}
             />

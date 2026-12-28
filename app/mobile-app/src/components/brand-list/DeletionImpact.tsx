@@ -2,13 +2,14 @@ import { Text, XStack, YStack } from 'tamagui';
 import { formatMoney } from '@duncit/utils';
 
 import { ToneChip } from '@/components/brand-orders/ToneChip';
+import { CatalogDeletionKind } from '@/generated/graphql/graphql';
 import type { DeletionPreview } from '@/hooks/useCatalogDeletionRequest';
 import { useDateFormat } from '@/hooks/useDateFormat';
 import { useTranslation } from '@/hooks/useTranslation';
 
 /**
- * The warning before a live brand is deleted: what is still running on it,
- * its products, and how the request plays out. RN twin of the Partner app's
+ * The warning before a live brand or product is deleted: what is still running
+ * on it, a brand's products, and how the request plays out. RN twin of the Partner app's
  * DeletionImpact.
  */
 export function DeletionImpact({ preview }: Readonly<{ preview: DeletionPreview }>) {
@@ -16,6 +17,7 @@ export function DeletionImpact({ preview }: Readonly<{ preview: DeletionPreview 
   const { formatDate } = useDateFormat();
   const { open_orders: openOrders, open_returns: openReturns, orders, products } = preview.impact;
   const running = openOrders > 0 || openReturns > 0;
+  const isBrand = preview.kind === CatalogDeletionKind.Brand;
   const productsHeading = t('partners.deletionRequest.productsHeading', {
     vars: { count: products.length },
   });
@@ -48,9 +50,11 @@ export function DeletionImpact({ preview }: Readonly<{ preview: DeletionPreview 
       <Text fontSize={13} color="$color">
         {t('partners.deletionRequest.howItWorks')}
       </Text>
-      <Text fontSize={13} color="$color">
-        {t('partners.deletionRequest.brandWaitsForProducts')}
-      </Text>
+      {isBrand ? (
+        <Text fontSize={13} color="$color">
+          {t('partners.deletionRequest.brandWaitsForProducts')}
+        </Text>
+      ) : null}
       {orders.length > 0 ? (
         <YStack gap={6} testID="deletion-orders">
           <Text role="heading" fontSize={14} fontWeight="700" color="$color">
@@ -95,7 +99,7 @@ export function DeletionImpact({ preview }: Readonly<{ preview: DeletionPreview 
           ) : null}
         </YStack>
       ) : null}
-      {products.length > 0 ? (
+      {isBrand && products.length > 0 ? (
         <YStack gap={6} testID="deletion-products">
           <Text role="heading" fontSize={14} fontWeight="700" color="$color">
             {productsHeading}

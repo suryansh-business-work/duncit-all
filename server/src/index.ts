@@ -126,6 +126,7 @@ import { unwrapResolverError } from '@apollo/server/errors';
 import { depthLimitRule, MAX_QUERY_DEPTH } from '@utils/graphqlDepthLimit';
 import { startSchedulerLease } from '@utils/schedulerLeader';
 import { startSearch } from '@services/search/search.sync';
+import { startFinanceDbCopy } from '@services/financeDb/financeDb.follow';
 import { expressMiddleware } from '@as-integrations/express5';
 import { ApolloServerPluginDrainHttpServer } from '@apollo/server/plugin/drainHttpServer';
 import { describeFetchFailure, humanFetchMessage } from '@utils/outboundFetch';
@@ -806,6 +807,10 @@ async function bootstrap() {
   // OpenSearch: every process learns which searches it answers, and the leader
   // builds the indexes and follows MongoDB's changes. A no-op without OPENSEARCH_URL.
   startSearch();
+
+  // PostgreSQL: the leader copies the financial records there and keeps the copy in step.
+  // MongoDB still owns them. A no-op without POSTGRES_URL.
+  startFinanceDbCopy();
 
   // Job queue consumers (gated on REDIS_QUEUE_URL — a no-op without it). Every
   // process consumes; BullMQ hands each job to one of them, and the notify

@@ -1,0 +1,266 @@
+import { createHash } from 'node:crypto';
+import mongoose, { Types } from 'mongoose';
+import type { PoolClient } from 'pg';
+import { logs } from '@observability/log';
+import { asFinanceDbOwner, financeDb, inFinanceTransaction } from './financeDb.client';
+import { SQL_TYPE, readColumn } from './financeDb.columns';
+import type { CopySource, CopyTable, MongoRecord } from './financeDb.sources';
+
+/** Records read and written together. */
+const BATCH = 200;
+/** Copies of one collection take turns, wherever they run. */
+const COPY_LOCK = 7_301_002;
+/** The kinds of PostgreSQL error that are about the row itself: bad data, a broken rule, the same row twice. */
+const ABOUT_THE_ROW = new Set(['22', '23', '21']);
+
+const { EJSON } = mongoose.mongo.BSON;
+
+interface Problem {
+  record_id: string;
+  field: string;
+  problem: string;
+}
+
+/** What one table receives from a batch, and how many rows its records should have there. */
+interface TableRows {
+  table: CopyTable;
+  rows: Record<string, unknown>[];
+}
+
+interface Prepared {
+  ids: string[];
+  originals: { id: string; doc: string; hash: string }[];
+  tables: TableRows[];
+  problems: Problem[];
+}
+
+export interface CopyResult {
+  /** Rows that were not there yet or were different. */
+  changed: number;
+  /** PostgreSQL has rows MongoDB no longer has. Only a fresh copy can take them out. */
+  stale: boolean;
+}
+
+function prepare(source: CopySource, records: readonly MongoRecord[]): Prepared {
+  const problems = new Map<string, Problem>();
+  const note = (record_id: string, field: string, problem: string) => problems.set(`${record_id} ${field}`, { record_id, field, problem });
+  const tables = source.tables.map((table) => ({
+    table,
+    rows: records.flatMap((record) =>
+      (table.rows?.(record) ?? [record]).map((raw) => {
+        const row: Record<string, unknown> = {};
+        for (const [name, column] of Object.entries(table.columns)) {
+          const read = readColumn(raw, column);
+          row[name] = read.value;
+          if (read.problem) note(String(record._id), `${table.name}.${name}`, read.problem);
+        }
+        return row;
+      })
+    ),
+  }));
+  const originals = records.map((record) => {
+    const doc = EJSON.stringify(record, { relaxed: false });
+    return { id: String(record._id), doc, hash: createHash('sha256').update(doc).digest('hex') };
+  });
+  return { ids: originals.map(({ id }) => id), originals, tables, problems: [...problems.values()] };
+}
+
+/** Add what is missing and update what differs, in one statement whatever the number of rows. */
+function upsertSql({ name, key, columns }: CopyTable): string {
+  const names = Object.keys(columns);
+  const others = names.filter((column) => !key.includes(column));
+  const list = (prefix: string, of = others) => of.map((column) => `${prefix}"${column}"`).join(', ');
+  return `INSERT INTO ${name} AS saved (${list('', names)})
+    SELECT ${list('', names)} FROM jsonb_to_recordset($1::jsonb) AS fresh (${names.map((column) => `"${column}" ${SQL_TYPE[columns[column][0]]}`).join(', ')})
+    ON CONFLICT (${list('', [...key])}) DO UPDATE SET ${others.map((column) => `"${column}" = EXCLUDED."${column}"`).join(', ')}
+    WHERE (${list('saved.')}) IS DISTINCT FROM (${list('EXCLUDED.')})`;
+}
+
+async function writeRows(db: PoolClient, prepared: Prepared, collection: string): Promise<CopyResult> {
+  const originals = await db.query(
+    `INSERT INTO restricted.source_document AS saved (collection, id, doc, hash)
+     SELECT $1, id, doc::json, hash FROM jsonb_to_recordset($2::jsonb) AS fresh (id text, doc text, hash text)
+     ON CONFLICT (collection, id) DO UPDATE SET doc = EXCLUDED.doc, hash = EXCLUDED.hash, copied_at = now()
+     WHERE saved.hash <> EXCLUDED.hash`,
+    [collection, JSON.stringify(prepared.originals)]
+  );
+  const result: CopyResult = { changed: Number(originals.rowCount), stale: false };
+  for (const { table, rows } of prepared.tables) {
+    if (rows.length > 0) result.changed += Number((await db.query(upsertSql(table), [JSON.stringify(rows)])).rowCount);
+    const { rows: found } = await db.query<{ count: number }>(`SELECT count(*) FROM ${table.name} WHERE ${table.parent} = ANY ($1)`, [prepared.ids]);
+    result.stale ||= found[0].count > rows.length;
+  }
+  return result;
+}
+
+async function writeProblems(db: PoolClient, collection: string, ids: readonly string[], problems: readonly Problem[]): Promise<void> {
+  await db.query('UPDATE finance.migration_exception SET resolved_at = now() WHERE collection = $1 AND record_id = ANY ($2) AND resolved_at IS NULL', [
+    collection,
+    ids,
+  ]);
+  if (problems.length === 0) return;
+  await db.query(
+    `INSERT INTO finance.migration_exception AS saved (collection, record_id, field, problem)
+     SELECT $1, record_id, field, problem FROM jsonb_to_recordset($2::jsonb) AS fresh (record_id text, field text, problem text)
+     ON CONFLICT (collection, record_id, field) DO UPDATE SET problem = EXCLUDED.problem, last_seen_at = now(), resolved_at = NULL`,
+    [collection, JSON.stringify(problems)]
+  );
+}
+
+/** Why PostgreSQL refused a row: the rule it broke, never the row. */
+function refusal(error: unknown): Pick<Problem, 'field' | 'problem'> | null {
+  const { code, table, column, constraint } = error as { code?: string; table?: string; column?: string; constraint?: string };
+  // Anything that is not about the row itself (a lost connection, a lock) is tried again, not written down.
+  if (!code || !ABOUT_THE_ROW.has(code.slice(0, 2))) return null;
+  return { field: [table, column ?? constraint].filter(Boolean).join('.') || 'record', problem: `PostgreSQL refused the record (${code})` };
+}
+
+const inSavepoint = async <T>(db: PoolClient, work: () => Promise<T>): Promise<T> => {
+  await db.query('SAVEPOINT attempt');
+  try {
+    const result = await work();
+    await db.query('RELEASE SAVEPOINT attempt');
+    return result;
+  } catch (error) {
+    await db.query('ROLLBACK TO SAVEPOINT attempt');
+    throw error;
+  }
+};
+
+/**
+ * Write a batch of records. When PostgreSQL refuses it, they are written one by
+ * one, so a single bad record is reported by itself and keeps nothing else back.
+ */
+async function writeRecords(db: PoolClient, source: CopySource, records: readonly MongoRecord[]): Promise<CopyResult> {
+  const prepared = prepare(source, records);
+  try {
+    const result = await inSavepoint(db, () => writeRows(db, prepared, source.collection));
+    await writeProblems(db, source.collection, prepared.ids, prepared.problems);
+    return result;
+  } catch (error) {
+    const reason = refusal(error);
+    if (!reason) throw error;
+    if (records.length === 1) {
+      await writeProblems(db, source.collection, prepared.ids, [...prepared.problems, { record_id: prepared.ids[0], ...reason }]);
+      return { changed: 0, stale: false };
+    }
+  }
+  const total: CopyResult = { changed: 0, stale: false };
+  for (const record of records) {
+    const one = await writeRecords(db, source, [record]);
+    total.changed += one.changed;
+    total.stale ||= one.stale;
+  }
+  return total;
+}
+
+function mongoCollection(source: CopySource) {
+  const { db } = mongoose.connection;
+  if (!db) throw new Error('MongoDB is not connected');
+  return db.collection(source.collection);
+}
+
+/** One batch at a time per collection, read only once it is our turn: an older reading can then never overwrite a newer one. */
+const inTurn = <T>(source: CopySource, work: (db: PoolClient) => Promise<T>): Promise<T> =>
+  inFinanceTransaction(async (db) => {
+    await db.query('SELECT pg_advisory_xact_lock($1, hashtext($2))', [COPY_LOCK, source.collection]);
+    return work(db);
+  });
+
+/** Copy these records as they are now. One that is gone from MongoDB makes the copy stale. */
+export async function copyRecords(source: CopySource, ids: readonly unknown[]): Promise<CopyResult> {
+  const total: CopyResult = { changed: 0, stale: false };
+  for (let start = 0; start < ids.length; start += BATCH) {
+    const some = ids.slice(start, start + BATCH);
+    const one = await inTurn(source, async (db) => {
+      const records = await mongoCollection(source).find({ _id: { $in: some as Types.ObjectId[] } }).toArray();
+      const written = await writeRecords(db, source, records);
+      const { rows } = await db.query<{ count: number }>('SELECT count(*) FROM restricted.source_document WHERE collection = $1 AND id = ANY ($2)', [
+        source.collection,
+        some.map(String),
+      ]);
+      await db.query(
+        `INSERT INTO finance.copy_state (collection, last_change_at) VALUES ($1, now())
+         ON CONFLICT (collection) DO UPDATE SET last_change_at = now()`,
+        [source.collection]
+      );
+      return { changed: written.changed, stale: written.stale || rows[0].count > records.length };
+    });
+    total.changed += one.changed;
+    total.stale ||= one.stale;
+  }
+  return total;
+}
+
+/** Whether PostgreSQL holds a record MongoDB no longer has. */
+async function hasVanished(source: CopySource): Promise<boolean> {
+  let after = '';
+  for (;;) {
+    const { rows } = await financeDb().query<{ id: string }>(
+      'SELECT id FROM restricted.source_document WHERE collection = $1 AND id > $2 ORDER BY id LIMIT $3',
+      [source.collection, after, BATCH]
+    );
+    if (rows.length === 0) return false;
+    const ids = rows.map(({ id }) => new Types.ObjectId(id));
+    if ((await mongoCollection(source).countDocuments({ _id: { $in: ids } })) < ids.length) return true;
+    after = rows[rows.length - 1].id;
+  }
+}
+
+/** Empty a collection's tables, to be filled again. Only the owner role can take a row out. */
+export async function emptyTables(source: CopySource): Promise<void> {
+  await asFinanceDbOwner(async (db) => {
+    await db.query('BEGIN');
+    await db.query('SELECT pg_advisory_xact_lock($1, hashtext($2))', [COPY_LOCK, source.collection]);
+    await db.query(`TRUNCATE ${source.tables.map(({ name }) => name).join(', ')}`);
+    await db.query('DELETE FROM restricted.source_document WHERE collection = $1', [source.collection]);
+    await db.query('DELETE FROM finance.migration_exception WHERE collection = $1', [source.collection]);
+    await db.query(
+      `INSERT INTO finance.copy_state (collection) VALUES ($1)
+       ON CONFLICT (collection) DO UPDATE SET needs_copy = true, records = 0`,
+      [source.collection]
+    );
+    await db.query('COMMIT');
+  });
+}
+
+/**
+ * Copy a whole collection, and check it: every record is read again and compared,
+ * so this is also what finds a difference nobody noticed. Returns the number of
+ * rows that were missing or different.
+ */
+export async function copyCollection(source: CopySource, keepGoing: () => boolean = () => true): Promise<number> {
+  let after: unknown = null;
+  let records = 0;
+  let changed = 0;
+  let stale = await hasVanished(source);
+  while (keepGoing() && !stale) {
+    const batch = await inTurn(source, async (db) => {
+      const found = await mongoCollection(source)
+        .find(after ? { _id: { $gt: after as Types.ObjectId } } : {})
+        .sort({ _id: 1 })
+        .limit(BATCH)
+        .toArray();
+      return { found, result: await writeRecords(db, source, found) };
+    });
+    records += batch.found.length;
+    changed += batch.result.changed;
+    stale = batch.result.stale;
+    if (batch.found.length < BATCH) break;
+    after = batch.found[batch.found.length - 1]._id;
+  }
+  if (stale) {
+    logs.server.warn('financeDb', 'copy', { collection: source.collection, msg: 'records were removed from MongoDB; copying again from the start' });
+    await emptyTables(source);
+    return copyCollection(source, keepGoing);
+  }
+  if (!keepGoing()) return changed;
+  await financeDb().query(
+    `INSERT INTO finance.copy_state (collection, needs_copy, records, changed_in_last_copy, last_full_copy_at) VALUES ($1, false, $2, $3, now())
+     ON CONFLICT (collection) DO UPDATE
+     SET needs_copy = false, records = EXCLUDED.records, changed_in_last_copy = EXCLUDED.changed_in_last_copy, last_full_copy_at = now()`,
+    [source.collection, records, changed]
+  );
+  logs.server.info('financeDb', 'copy', { collection: source.collection, records, changed });
+  return changed;
+}

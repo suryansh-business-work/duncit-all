@@ -106,3 +106,20 @@ While MongoDB owns the records, nothing is lost by removing this.
 A minor version (19.0 to 19.1): change the image tag, `./backup.sh now`, `docker compose up -d postgres`.
 A major version needs a dump and restore into a new `data` folder: PostgreSQL cannot open the files of
 an older major version.
+
+## The copy of the payment records
+
+MongoDB still owns every payment. The server copies the payment records here and keeps the copy in step
+(`server/src/services/financeDb`). It runs only where `POSTGRES_URL` is set, on the scheduler leader.
+
+- At start-up `POSTGRES_MIGRATE_URL` (the owner role) makes the tables from `financeDb/migrations`. A migration
+  that already ran is never edited: add the next one.
+- Every change in MongoDB is copied within seconds. Once a day each collection is read again whole and compared,
+  and `finance.copy_state` says when that was and how many rows it had to correct.
+- A value that cannot be copied as it is goes to `finance.migration_exception`. Nothing is guessed.
+- When records are removed from MongoDB, that collection's tables are emptied and filled again.
+- Contact details and the original documents are in the schema `restricted`, which the web view cannot read.
+
+To read it, open the web view, or ask Duncit MCP for the payment logs: `finance_finance_database` lists the tables
+and how fresh they are, `finance_finance_database_rows` returns rows. Both need the Finance Manager or Super Admin
+role and only read.

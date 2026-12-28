@@ -62,6 +62,12 @@ packages:
 # the install — it fails later, at the first vite build or the first image
 # upload, pointing at the wrong thing.
 allowBuilds:
+  # PostgreSQL itself, for the server's tests only: the install script puts the library links back.
+  '@embedded-postgres/darwin-arm64': true
+  '@embedded-postgres/darwin-x64': true
+  '@embedded-postgres/linux-arm64': true
+  '@embedded-postgres/linux-x64': true
+  '@embedded-postgres/windows-x64': true
   '@apollo/protobufjs': true
   '@parcel/watcher': true
   cypress: true

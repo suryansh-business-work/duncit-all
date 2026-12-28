@@ -20850,6 +20850,59 @@ export type FinanceDashboardStats = {
   total_revenue: FinanceStat;
 };
 
+export type FinanceDatabase = {
+  __typename?: 'FinanceDatabase';
+  /** False where this environment has no PostgreSQL yet; everything else is then empty. */
+  available: Scalars['Boolean']['output'];
+  copies: Array<FinanceDatabaseCopy>;
+  tables: Array<FinanceDatabaseTable>;
+};
+
+export type FinanceDatabaseColumn = {
+  __typename?: 'FinanceDatabaseColumn';
+  name: Scalars['String']['output'];
+  /** PostgreSQL's type: text, bigint, numeric, timestamp with time zone… */
+  type: Scalars['String']['output'];
+};
+
+/** How far one kind of record has been copied from MongoDB. */
+export type FinanceDatabaseCopy = {
+  __typename?: 'FinanceDatabaseCopy';
+  collection: Scalars['String']['output'];
+  /** False until the first full copy is done, and again while it is copied afresh. */
+  complete: Scalars['Boolean']['output'];
+  /** Rows the last full check had to add or correct. 0 means it already matched. */
+  corrected_in_last_check: Scalars['Int']['output'];
+  last_change_at?: Maybe<Scalars['String']['output']>;
+  last_full_check_at?: Maybe<Scalars['String']['output']>;
+  /** Values that could not be copied as they were and nobody has corrected yet. */
+  open_problems: Scalars['Int']['output'];
+  records: Scalars['Int']['output'];
+};
+
+export type FinanceDatabasePage = {
+  __typename?: 'FinanceDatabasePage';
+  /** Names of the values of each row, in order. */
+  columns: Array<Scalars['String']['output']>;
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<Array<Maybe<Scalars['String']['output']>>>;
+  table: Scalars['String']['output'];
+  total: Scalars['Int']['output'];
+};
+
+export type FinanceDatabaseTable = {
+  __typename?: 'FinanceDatabaseTable';
+  /** What one row is. */
+  about?: Maybe<Scalars['String']['output']>;
+  columns: Array<FinanceDatabaseColumn>;
+  /** True for a ready-made reading of other tables, with amounts in rupees. */
+  is_view: Scalars['Boolean']['output'];
+  name: Scalars['String']['output'];
+  /** Null for a view. */
+  records?: Maybe<Scalars['Int']['output']>;
+};
+
 export type FinanceSettings = {
   __typename?: 'FinanceSettings';
   business_address: Scalars['String']['output'];
@@ -56735,6 +56788,8 @@ export type Query = {
   featureFlags: Array<FeatureFlag>;
   featureFlagsTable: FeatureFlagTablePage;
   financeDashboardStats: FinanceDashboardStats;
+  financeDatabase: FinanceDatabase;
+  financeDatabaseRows: FinanceDatabasePage;
   financeSettings: FinanceSettings;
   /** People who follow the given user (their public profiles). */
   followersOf: Array<PublicProfile>;
@@ -62000,6 +62055,12 @@ export type QueryFeatureFlagArgs = {
 
 export type QueryFeatureFlagsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryFinanceDatabaseRowsArgs = {
+  query?: InputMaybe<TableQueryInput>;
+  table?: InputMaybe<Scalars['String']['input']>;
 };
 
 

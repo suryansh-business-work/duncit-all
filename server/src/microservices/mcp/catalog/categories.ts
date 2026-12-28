@@ -227,6 +227,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   bookingTermsTypeDefs: 'finance',
   failedPaymentTypeDefs: 'finance',
   paymentTraceTypeDefs: 'finance',
+  financeDatabaseTypeDefs: 'finance',
   couponTypeDefs: 'finance',
   expenseTypeDefs: 'finance',
   expenseOptionTypeDefs: 'finance',

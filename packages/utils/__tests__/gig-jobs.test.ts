@@ -17,6 +17,7 @@ import {
   SET_GIG_JOB_STATUS_MUTATION,
   UPDATE_GIG_JOB_MUTATION,
   canPostGigs,
+  canReportGig,
   canRevealGigContact,
   emptyGigJobValues,
   freelancerSkillOptions,
@@ -140,6 +141,14 @@ describe('gigPlaceText', () => {
     expect(gigPlaceText({ locality: '', city: 'Lucknow' })).toBe('Lucknow');
     expect(gigPlaceText({ city: '  Pune ' })).toBe('Pune');
     expect(gigPlaceText({ locality: null, city: null })).toBe('');
+  });
+});
+
+describe('canReportGig', () => {
+  it('lets anyone but the poster report a gig, open or closed', () => {
+    expect(canReportGig(JOB)).toBe(true);
+    expect(canReportGig({ ...JOB, status: 'CLOSED' })).toBe(true);
+    expect(canReportGig({ ...JOB, is_mine: true })).toBe(false);
   });
 });
 

@@ -45,6 +45,11 @@ that need and where freelancers find it.
   screen that shares a contact shows an info notice that it may become a paid feature. On the
   server, `contactVisibleTo` and `revealContact` in `gigJob.service.ts` are the only reads that
   hand a poster's contact out — that is where a paid unlock would sit.
+- **Report** is for anyone but the poster (`canReportGig`), when the surface gives
+  `GigSurfaceConfig.reportGig` — mWeb does while the `gig_reports` flag (`GIG_REPORTS_FLAG`,
+  seeded off) is on; the Partners console does not. The native twin is always on in the Gig Jobs
+  app. It files into Legal > UGC Monitoring; a take-down closes the gig, hides it from everyone
+  but its poster, and the poster cannot reopen it.
 - A failed load shows one fixed line, and the parsed cause goes to the surface's `logger`
   (`useLoggedError`), so a `GRAPHQL_VALIDATION_FAILED` can be diagnosed.
 

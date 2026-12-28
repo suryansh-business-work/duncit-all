@@ -91,6 +91,9 @@ jest.mock('@/components/gigs/GigContactCard', () => ({
 jest.mock('@/components/gigs/GigContactReveal', () => ({
   GigContactReveal: (p: Record<string, unknown>) => mockStub('contact-reveal')(p),
 }));
+jest.mock('@/components/gigs/GigReportAction', () => ({
+  GigReportAction: (p: Record<string, unknown>) => mockStub('report')(p),
+}));
 jest.mock('@/components/gigs/GigInterestsList', () => ({
   GigInterestsList: (p: Record<string, unknown>) => mockStub('interests')(p),
 }));

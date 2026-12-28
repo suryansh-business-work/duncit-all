@@ -20,6 +20,11 @@ export interface GigSurfaceConfig {
    * on every city.
    */
   selectedLocationId?: string;
+  /**
+   * Opens the surface's report dialog on a gig. Left out, a gig's page offers
+   * no Report (the Partners console has no report dialog).
+   */
+  reportGig?: (gigId: string) => void;
 }
 
 const GigSurfaceContext = createContext<GigSurfaceConfig | null>(null);

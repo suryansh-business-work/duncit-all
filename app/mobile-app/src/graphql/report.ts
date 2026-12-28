@@ -4,6 +4,7 @@ import {
   MY_OPEN_REPORT_SDL,
   REPORT_CATEGORIES_SDL,
   REPORT_CHAT_MESSAGE_SDL,
+  REPORT_GIG_SDL,
   REPORT_TUTORIAL_SDL,
   REPORT_POST_SDL,
   REPORT_PROFILE_SDL,
@@ -32,6 +33,9 @@ export const ReportChatMessageDocument = gql(REPORT_CHAT_MESSAGE_SDL);
 
 /** Flag a Learnings video for the Legal team. */
 export const ReportTutorialDocument = gql(REPORT_TUTORIAL_SDL);
+
+/** Flag a gig for the Legal team. */
+export const ReportGigDocument = gql(REPORT_GIG_SDL);
 
 /** Block / unblock a member from their profile. */
 export const BlockUserDocument = gql(BLOCK_USER_SDL);

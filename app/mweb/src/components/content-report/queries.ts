@@ -4,6 +4,7 @@ import {
   MY_OPEN_REPORT_SDL,
   REPORT_CATEGORIES_SDL,
   REPORT_CHAT_MESSAGE_SDL,
+  REPORT_GIG_SDL,
   REPORT_POST_SDL,
   REPORT_PROFILE_SDL,
   REPORT_TUTORIAL_SDL,
@@ -35,6 +36,9 @@ export const REPORT_CHAT_MESSAGE = gql(REPORT_CHAT_MESSAGE_SDL);
 /** Flag a Learnings video for the Legal team. */
 export const REPORT_TUTORIAL = gql(REPORT_TUTORIAL_SDL);
 
+/** Flag a gig for the Legal team. */
+export const REPORT_GIG = gql(REPORT_GIG_SDL);
+
 /** The mutation each report kind files through; posts and stories share one. */
 export const REPORT_MUTATION_OF: Record<ReportDialogKind, typeof REPORT_POST> = {
   STORY: REPORT_POST,
@@ -42,6 +46,7 @@ export const REPORT_MUTATION_OF: Record<ReportDialogKind, typeof REPORT_POST> = 
   PROFILE: REPORT_PROFILE,
   MESSAGE: REPORT_CHAT_MESSAGE,
   TUTORIAL: REPORT_TUTORIAL,
+  GIG: REPORT_GIG,
 };
 
 /** Block / unblock a member from their profile. */

@@ -25,7 +25,8 @@ export type ReportTargetType =
   | 'PROFILE'
   | 'PRODUCT'
   | 'MESSAGE'
-  | 'TUTORIAL';
+  | 'TUTORIAL'
+  | 'GIG';
 
 /** Where the Legal team has taken it. Mirrors `ReportStatus`. */
 export type ReportStatus = 'RECEIVED' | 'IN_REVIEW' | 'ACTIONED' | 'DISMISSED';
@@ -49,7 +50,7 @@ export type ReportableKind = 'STORY' | 'POST';
  * is not a content-menu kind: it has no Delete, and its menu is the profile's
  * own (Block / Report).
  */
-export type ReportDialogKind = ReportableKind | 'PROFILE' | 'MESSAGE' | 'TUTORIAL';
+export type ReportDialogKind = ReportableKind | 'PROFILE' | 'MESSAGE' | 'TUTORIAL' | 'GIG';
 
 /** One reason the report dialog offers, as `reportCategories` returns it. */
 export interface ReportCategoryOption {
@@ -119,6 +120,16 @@ export const REPORT_CHAT_MESSAGE_SDL = `
 export const REPORT_TUTORIAL_SDL = `
   mutation ReportTutorial($id: ID!, $reason: String!, $details: String) {
     reportTutorial(tutorial_id: $id, reason: $reason, details: $details) {
+      id
+      report_no
+    }
+  }
+`;
+
+/** Report a gig. The server copies its title, poster name and description at report time. */
+export const REPORT_GIG_SDL = `
+  mutation ReportGig($id: ID!, $reason: String!, $details: String) {
+    reportGig(gig_id: $id, reason: $reason, details: $details) {
       id
       report_no
     }
@@ -231,6 +242,7 @@ export const REPORT_DIALOG_TITLE: Record<ReportDialogKind, string> = {
   PROFILE: 'contentReport.titleProfile',
   MESSAGE: 'contentReport.titleMessage',
   TUTORIAL: 'contentReport.titleTutorial',
+  GIG: 'contentReport.titleGig',
 };
 
 /**
@@ -314,6 +326,7 @@ export const REPORT_TARGET_KEY: Record<ReportTargetType, string> = {
   PRODUCT: 'reportLogs.targetProduct',
   MESSAGE: 'reportLogs.targetMessage',
   TUTORIAL: 'reportLogs.targetTutorial',
+  GIG: 'reportLogs.targetGig',
 };
 
 /** What each line of a report's activity log says happened. */
@@ -335,12 +348,12 @@ export interface ReportDecisionState {
 }
 
 /**
- * Posts, stories, chat messages and Learnings videos can be taken down, and only
+ * Posts, stories, chat messages, Learnings videos and gigs can be taken down, and only
  * while they are still up: an expired story or a post its owner already deleted leaves
  * nothing to remove, and its reports are closed from the status instead.
  */
 export function canTakeDownReport(report: ReportDecisionState): boolean {
-  const removable = ['POST', 'STORY', 'MESSAGE', 'TUTORIAL'].includes(report.target_type);
+  const removable = ['POST', 'STORY', 'MESSAGE', 'TUTORIAL', 'GIG'].includes(report.target_type);
   return removable && report.target_live;
 }
 

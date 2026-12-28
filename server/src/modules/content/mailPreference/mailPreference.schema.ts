@@ -63,6 +63,10 @@ export const mailPreferenceTypeDefs = /* GraphQL */ `
     "Why, as a PreferenceOptOutReason key. Empty when they did not say."
     reason: String!
     reason_at: String
+    "Marketing only: the words they said yes to. Empty on a no, or when not recorded."
+    wording: String!
+    "Fingerprint of those words."
+    wording_version: String!
     "What the link they used was in: campaign, template, or empty."
     ref_kind: String!
     ref_id: String!

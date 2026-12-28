@@ -5,6 +5,7 @@ import { notifySuccess } from '@duncit/dialogs';
 import GrievanceTicketsPage from '../../src/pages/grievance/GrievanceTicketsPage';
 import { renderWithProviders } from '../testkit';
 import {
+  grievanceStatsMock,
   makeGrievanceTicket,
   updateGrievanceStatusErrorMock,
   updateGrievanceStatusMock,
@@ -27,6 +28,8 @@ const SKIPPED_SUPPORT = makeGrievanceTicket({
   status: 'RECEIVED',
   support_ticket_ref: '',
   address: '',
+  acknowledged_at: null,
+  redress_due_at: '2026-03-19T09:30:00.000Z',
 });
 const RESOLVED = makeGrievanceTicket({
   id: 'grv-2',
@@ -37,6 +40,10 @@ const RESOLVED = makeGrievanceTicket({
   resolution: 'Spoke to the host; warning issued.',
   resolved_at: '2026-03-06T12:00:00.000Z',
   handled_by_name: 'Priya Sharma',
+  history: [
+    { __typename: 'GrievanceEvent', status: 'RECEIVED', note: '', by_name: '', at: '2026-03-04T09:30:00.000Z' },
+    { __typename: 'GrievanceEvent', status: 'RESOLVED', note: 'Warning issued.', by_name: 'Priya Sharma', at: '2026-03-06T12:00:00.000Z' },
+  ],
 });
 
 const renderPage = (mocks: MockedResponse[] = []) => renderWithProviders(<GrievanceTicketsPage />, { mocks });
@@ -53,12 +60,24 @@ beforeEach(() => {
 });
 
 describe('GrievanceTicketsPage — the queue', () => {
-  it('names the grievances that skipped support and shows each status', async () => {
+  it('says when grievances are past their time limit, and nothing when none is', async () => {
+    const { unmount } = renderPage([grievanceStatsMock(2)]);
+    expect(await screen.findByText('2 grievances are past their time limit. Decide them first.')).toBeInTheDocument();
+    const [late, closed] = screen.getAllByTestId('table-row');
+    expect(within(late).getByText(/^Overdue since /)).toBeInTheDocument();
+    expect(within(closed).queryByText(/^Overdue since /)).not.toBeInTheDocument();
+    unmount();
+    renderPage([grievanceStatsMock(0)]);
+    await screen.findByText('Refund for the cancelled badminton pod');
+    expect(screen.queryByText(/past their time limit/)).not.toBeInTheDocument();
+  });
+
+  it('names the support ticket when there is one and shows each status', async () => {
     renderPage();
     await screen.findByText('Refund for the cancelled badminton pod');
     const [skipped, resolved] = screen.getAllByTestId('table-row');
 
-    expect(within(skipped).getByText('None — support was never contacted')).toBeInTheDocument();
+    expect(within(skipped).getByText('No ticket (none is needed)')).toBeInTheDocument();
     expect(within(skipped).getAllByText('Received').length).toBeGreaterThan(0);
     expect(within(resolved).getByText('ST-000981')).toBeInTheDocument();
     expect(within(resolved).getAllByText('Resolved').length).toBeGreaterThan(0);
@@ -75,7 +94,9 @@ describe('GrievanceTicketsPage — the dialog', () => {
     expect(within(dialog).getByTestId('grievance-dialog-subject')).toHaveTextContent(
       'Refund for the cancelled badminton pod',
     );
-    expect(within(dialog).getByText('None — support was never contacted')).toBeInTheDocument();
+    expect(within(dialog).getByText('Not yet: the email has not gone out')).toBeInTheDocument();
+    expect(within(dialog).queryByText('History')).not.toBeInTheDocument();
+    expect(within(dialog).getByText('No ticket (none is needed)')).toBeInTheDocument();
     // A blank address shows the em-dash every empty fact shows.
     expect(within(dialog).getByText('—')).toBeInTheDocument();
     expect(within(dialog).queryByText('Closed')).not.toBeInTheDocument();
@@ -91,7 +112,12 @@ describe('GrievanceTicketsPage — the dialog', () => {
 
     expect(within(dialog).getByText('Closed')).toBeInTheDocument();
     expect(within(dialog).getByText('Priya Sharma')).toBeInTheDocument();
-    expect(within(dialog).getByLabelText('Resolution note')).toHaveValue('Spoke to the host; warning issued.');
+    expect(within(dialog).getByLabelText('Answer to the complainant')).toHaveValue('Spoke to the host; warning issued.');
+    const steps = within(within(dialog).getByRole('list', { name: 'History' })).getAllByRole('listitem');
+    expect(steps.map((step) => step.textContent)).toEqual([
+      expect.stringMatching(/^ResolvedWarning issued\.Priya Sharma · /),
+      expect.stringMatching(/^Received\d/),
+    ]);
   });
 
   it('answers a grievance and re-reads the queue', async () => {
@@ -100,7 +126,12 @@ describe('GrievanceTicketsPage — the dialog', () => {
 
     fireEvent.mouseDown(within(dialog).getByRole('combobox', { name: 'Status' }));
     fireEvent.click(screen.getByRole('option', { name: 'Resolved' }));
-    fireEvent.change(within(dialog).getByLabelText('Resolution note'), {
+    // Closing emails the complainant, so it cannot go out empty.
+    expect(within(dialog).getByText('Saving emails this answer to asha.rao@example.com.')).toBeInTheDocument();
+    fireEvent.click(within(dialog).getByTestId('grievance-dialog-apply'));
+    expect(await within(dialog).findByText('Write what was decided and why before closing it')).toBeInTheDocument();
+    expect(notifySuccess).not.toHaveBeenCalled();
+    fireEvent.change(within(dialog).getByLabelText('Answer to the complainant'), {
       target: { value: 'Refunded ₹499 to the original card.' },
     });
     fireEvent.click(within(dialog).getByTestId('grievance-dialog-apply'));

@@ -318,6 +318,12 @@ describe('ClubPodRailCard', () => {
     expect(screen.getByTestId('pod-card-locality')).toHaveTextContent('Indiranagar');
   });
 
+  it('never says plain Free when every guest pays at the venue', () => {
+    card({ pod_type: 'FREE', mandatory_charges_total: 200 });
+    expect(screen.getByTestId('pod-card-p1-price')).toHaveTextContent('₹200');
+    expect(screen.getByTestId('pod-card-p1-price')).not.toHaveTextContent('Free');
+  });
+
   it('shows TBA for a pod with no date, and ignores a blank locality', () => {
     card({ pod_date_time: null, locality: '   ' });
     expect(screen.getByTestId('pod-card-p1')).toHaveTextContent('TBA');

@@ -261,6 +261,12 @@ export const SHIPPED_AFTER_REDESIGN: ReadonlySet<string> = new Set<string>([
   // Each side's venue booking contract, first shipped 2026-12-10.
   'host-venue-agreement',
   'venue-booking-agreement',
+  // Pet-store support tickets (received, replied, resolved), first shipped 2026-12-27.
+  'store-ticket-received',
+  'store-ticket-reply',
+  'store-ticket-resolved',
+  // The pet store's reminder before Autoship orders again, first shipped 2026-12-27.
+  'store-autoship-upcoming',
   // A new career application, told to the job's HR address, first shipped 2026-12-12.
   'careers-new-application',
   // The account health appeal answers, first shipped 2026-10-29.
@@ -324,4 +330,9 @@ export const SHIPPED_AFTER_REDESIGN: ReadonlySet<string> = new Set<string>([
   'survey-results',
   // The Contact for purchase confirmation of duncit.com/solutions/plans, first shipped 2026-12-23.
   'venue-plan-request-received',
+  // 2026-12-27: the pet store's own complaint emails.
+  'store-grievance-received',
+  'store-grievance-in-review',
+  'store-grievance-resolved',
+  'store-grievance-rejected',
 ]);

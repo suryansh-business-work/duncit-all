@@ -2,6 +2,7 @@ import type { Control, UseFormSetValue } from 'react-hook-form';
 import { z } from 'zod';
 import { makeRules, type Rules } from '../../../../lib/rules';
 import type { Translate } from '../../../../lib/translate';
+import { saleIssues } from './sale.rules';
 
 /** What the server keeps: photos per product and per variant, variants, highlights. */
 export const MAX_PHOTOS = 20;
@@ -10,6 +11,7 @@ export const MAX_VARIANTS = 60;
 export const MAX_HIGHLIGHTS = 12;
 export const MAX_SPECS = 40;
 export const MAX_FAQS = 20;
+export const MAX_PAIRS = 3;
 
 /** An HSN code on the GST invoice: 4 to 8 digits. */
 const HSN = /^\d{4,8}$/;
@@ -22,6 +24,7 @@ const makeVariantSchema = (r: Rules, t: Translate) =>
     sku: r.optionalText(60),
     price: r.amount(),
     mrp: r.amount(),
+    sale_price: r.amount(),
     stock: r.whole(),
     weight_kg: r.measure(),
     length_cm: r.measure(),
@@ -68,13 +71,15 @@ export const makeProductSchema = (t: Translate) => {
     shelf_life_days: r.whole(),
     title: r.optionalText(150),
     slug: r.optionalText(120),
-    badge: r.optionalText(40),
+
     featured: z.boolean(),
     sort_rank: r.whole(),
     pet_type_ids: r.ids(),
     category_ids: r.ids(),
-    /** Chosen option slugs per filter id. */
-    facet_values: z.record(z.string(), z.array(z.string())),
+    /** Offered beside this product and in a cart holding it. */
+    pairs_with: r.ids(),
+    /** Chosen option slugs per filter id; a filter nobody touched has none. */
+    facet_values: z.record(z.string(), z.array(z.string()).optional()),
     highlights: z
       .array(z.object({ text: r.optionalText(200) }))
       .max(MAX_HIGHLIGHTS, t('ecommPortal.listing.highlightsMax', { vars: { max: MAX_HIGHLIGHTS } })),
@@ -93,6 +98,23 @@ export const makeProductSchema = (t: Translate) => {
     faqs: z
       .array(z.object({ question: r.optionalText(200), answer: r.optionalText(2000) }))
       .max(MAX_FAQS, t('ecommPortal.productEditor.faqsMax', { vars: { max: MAX_FAQS } })),
+    sale_price: r.amount(),
+    sale_starts_at: z.string(),
+    sale_ends_at: z.string(),
+    facts: z.object({
+      seller: r.optionalText(400),
+      manufacturer: r.optionalText(400),
+      country_of_origin: r.optionalText(60),
+      importer: r.optionalText(400),
+      net_quantity: r.optionalText(120),
+      best_before: r.optionalText(200),
+      customer_care: r.optionalText(400),
+      return_shipping: r.optionalText(200),
+    }),
+  }).superRefine((values, ctx) => {
+    for (const issue of saleIssues(values)) {
+      ctx.addIssue({ code: 'custom', path: issue.path, message: t(issue.key) });
+    }
   });
 };
 
@@ -116,6 +138,7 @@ export const blankVariant = (): VariantValues => ({
   sku: '',
   price: '',
   mrp: '',
+  sale_price: '',
   stock: '',
   weight_kg: '',
   length_cm: '',

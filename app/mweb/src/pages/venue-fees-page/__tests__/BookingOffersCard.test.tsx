@@ -65,6 +65,19 @@ const field = (testId: string) => within(screen.getByTestId(testId)).getByRole('
 const row = (index: number) => within(screen.getByTestId(`booking-offers-min-business-row-${index}`));
 
 describe('BookingOffersCard', () => {
+  it('keeps auto-accept on when something else is saved', async () => {
+    const { mock, sent } = saveMock();
+    mount([mock], {
+      settings: {
+        offers: { min_guests: 0, response_hours: 0, min_business: [{ model: 'PER_GUEST', amount: 200 }], min_spend: 0, auto_accept: true },
+      },
+    });
+    expect((screen.getByRole('switch', { name: 'Auto-accept offers that meet your minimums' }) as HTMLInputElement).checked).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Save booking offers' }));
+    await waitFor(() => expect(sent).toHaveLength(1));
+    expect(sent[0]).toMatchObject({ input: { offers: { auto_accept: true } } });
+  });
+
   it('starts from the venue’s stored values and amounts, one row per basis it named', () => {
     mount([], {
       settings: {

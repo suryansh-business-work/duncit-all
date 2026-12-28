@@ -1372,7 +1372,7 @@ export const PARTNER_GAP_FLOWS_B: readonly CatalogueFlow[] = [
       },
       {
         name: 'Denied roles cannot open or call Store support (/contact)',
-        description: 'The Contact page files a support ticket with or without an account; it never reveals other tickets.',
+        description: 'The Contact page files a pet-store ticket with or without an account; it never reveals other tickets.',
         steps: [
           ['Signed out, open /contact', 'The "Contact us" form renders'],
           ['Submit the form signed out', 'A ticket is created and only its ticket number is returned'],
@@ -1531,11 +1531,11 @@ export const PARTNER_GAP_FLOWS_B: readonly CatalogueFlow[] = [
       },
       {
         name: 'Denied roles cannot open or call Store support (/support)',
-        description: 'The console Support page only explains tagging and links out to the Support console (tickets?source=STORE) and the store Contact page; the tickets themselves are guarded by the Support console.',
+        description: 'The console Support pages read and answer the pet store\'s own tickets; every query and mutation behind them needs ECOMM_STORE_MANAGER or SUPER_ADMIN.',
         steps: [
           ['Sign in with PRODUCTS_MANAGER only and type /support', 'Refused with "You do not have access to Duncit E-commerce. Please contact your administrator."'],
-          ['As ECOMM_STORE_MANAGER open Support > "Store tickets"', 'The page shows two link buttons that open in a new tab: the Support console tickets filtered to the store and the store\'s /contact page'],
-          ['Check the page\'s network calls', 'No ticket data is fetched by this page'],
+          ['As ECOMM_STORE_MANAGER open Support > "Store tickets"', 'The tickets table loads'],
+          ['Call storeSupportTicketsTable and storeAnswerSupportTicket with a SUPPORT_MANAGER token', 'Both FORBIDDEN "Access Denied"'],
         ],
       },
       {

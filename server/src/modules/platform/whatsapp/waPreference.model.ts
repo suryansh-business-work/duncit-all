@@ -70,6 +70,9 @@ export interface IWaPreferenceEvent {
   /** Why, when they chose to say. Only ever on an opt-out. */
   reason: OptOutReason | '';
   reason_at: Date | null;
+  /** Marketing only: the words they said yes to, and their fingerprint. Empty on a no, and where none were shown. */
+  wording: string;
+  wording_version: string;
   created_at: Date;
 }
 
@@ -84,6 +87,8 @@ const waPreferenceEventSchema = new Schema<IWaPreferenceEvent>(
     trigger: { type: String, enum: [...PREFERENCE_TRIGGERS, ''], default: '', index: true },
     reason: { type: String, enum: [...OPT_OUT_REASONS, ''], default: '', index: true },
     reason_at: { type: Date, default: null },
+    wording: { type: String, default: '' },
+    wording_version: { type: String, default: '' },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: false } }
 );

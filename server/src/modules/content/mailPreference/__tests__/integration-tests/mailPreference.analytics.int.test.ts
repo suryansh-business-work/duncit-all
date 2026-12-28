@@ -61,6 +61,8 @@ describe('logsTable', () => {
         trigger: 'UNSUBSCRIBE_LINK',
         reason: 'TOO_MANY',
         reason_at: '2026-11-20T10:05:00.000Z',
+        wording: '',
+        wording_version: '',
         ref_kind: 'campaign',
         ref_id: 'diwali-2026',
         ref_name: 'Diwali pods',

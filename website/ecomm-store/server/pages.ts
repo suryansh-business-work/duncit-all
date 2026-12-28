@@ -2,26 +2,30 @@ import { buildOrganizationJsonLd, buildWebSiteJsonLd } from '@duncit/brand/seo';
 import type { SiteMetaInput } from '@duncit/brand/site-meta';
 import { ECOMM_STORE_BUNDLE, flattenCatalogue, interpolate } from '@duncit/i18n';
 
-import { isStorePath } from '../src/app/route-paths';
+import { isOpenWhileClosed, isStorePath } from '../src/app/route-paths';
 import { firstFilled } from '../src/lib/text';
 
 import { askApi } from './api';
 import { siteUrl } from './config';
 import {
+  SEO_BLOG_POST,
   SEO_BRANDS,
   SEO_CATEGORY,
   SEO_COLLECTION,
+  SEO_COMBO,
   SEO_PAGE,
   SEO_PET_TYPE,
   SEO_PRODUCT,
   SEO_SETTINGS,
+  type SeoBlogPost,
   type SeoBrand,
+  type SeoCombo,
   type SeoPage,
   type SeoProduct,
   type SeoSettings,
   type SeoShelf,
 } from './documents';
-import { breadcrumbList, faqPageLd, productLd, type Crumb } from './structured';
+import { blogPostLd, breadcrumbList, faqPageLd, productLd, type Crumb } from './structured';
 
 /** What a page's head carries: the social/SEO tags, any structured data, and the favicon. */
 export interface PageHead {
@@ -44,9 +48,15 @@ const FIXED_TITLES: Record<string, string> = {
   '/brands': 'ecommStore.menu.brands',
   '/shop': 'ecommStore.shelf.shopTitle',
   '/deals': 'ecommStore.deals.title',
+  '/combos': 'ecommStore.combos.title',
+  '/breeds': 'ecommStore.breeds.title',
   '/pet-pods': 'ecommStore.pods.title',
   '/search': 'ecommStore.shelf.shopTitle',
   '/contact': 'ecommStore.contact.title',
+  '/legal': 'ecommStore.legal.title',
+  '/how-we-order-products': 'ecommStore.ranking.title',
+  '/grievance': 'ecommStore.complaint.title',
+  '/blog': 'ecommStore.blog.title',
   '/track': 'ecommStore.track.title',
   '/cart': 'ecommStore.cart.title',
   '/account': 'ecommStore.account.title',
@@ -198,7 +208,43 @@ async function pageHead(s: SeoSettings, slug: string, path: string): Promise<Pag
   };
 }
 
-type RouteKind = ShelfKind | 'product' | 'brand' | 'page';
+async function blogHead(s: SeoSettings, slug: string, path: string): Promise<PageHead | null> {
+  const data = await askApi<{ storeBlogPost: SeoBlogPost | null }>(SEO_BLOG_POST, { slug });
+  const post = data?.storeBlogPost;
+  if (!post) return null;
+  const url = `${siteUrl()}${path}`;
+  const description = clip(firstFilled(post.seo_description, post.excerpt, s.seo_description));
+  const crumbs: Crumb[] = [
+    { name: s.store_name, url: `${siteUrl()}/` },
+    { name: copy('ecommStore.blog.title'), url: `${siteUrl()}/blog` },
+    { name: post.title, url },
+  ];
+  return {
+    meta: { title: firstFilled(post.seo_title, post.title), description, url, siteName: s.store_name, imageUrl: post.image_url || s.og_image_url || null, largeImage: Boolean(post.image_url) },
+    structured: [blogPostLd(post, url, description, s.store_name), breadcrumbList(crumbs)],
+    favicon: faviconOf(s),
+  };
+}
+
+async function comboHead(s: SeoSettings, slug: string, path: string): Promise<PageHead | null> {
+  const data = await askApi<{ storeCombo: SeoCombo | null }>(SEO_COMBO, { slug });
+  const combo = data?.storeCombo;
+  if (!combo) return null;
+  const url = `${siteUrl()}${path}`;
+  const crumbs: Crumb[] = [
+    { name: s.store_name, url: `${siteUrl()}/` },
+    { name: copy('ecommStore.combos.title'), url: `${siteUrl()}/combos` },
+    { name: combo.name, url },
+  ];
+  const image = firstFilled(combo.image_url, combo.items[0]?.image_url, s.og_image_url);
+  return {
+    meta: { title: combo.name, description: clip(firstFilled(combo.description, s.seo_description)), url, siteName: s.store_name, imageUrl: image || null },
+    structured: [breadcrumbList(crumbs)],
+    favicon: faviconOf(s),
+  };
+}
+
+type RouteKind = ShelfKind | 'product' | 'brand' | 'page' | 'blog' | 'combo';
 
 const ROUTES: Array<{ pattern: RegExp; kind: RouteKind }> = [
   { pattern: /^\/p\/([^/]+)\/?$/, kind: 'product' },
@@ -207,12 +253,16 @@ const ROUTES: Array<{ pattern: RegExp; kind: RouteKind }> = [
   { pattern: /^\/pet\/([^/]+)\/?$/, kind: 'pet' },
   { pattern: /^\/brand\/([^/]+)\/?$/, kind: 'brand' },
   { pattern: /^\/pages\/([^/]+)\/?$/, kind: 'page' },
+  { pattern: /^\/blog\/([^/]+)\/?$/, kind: 'blog' },
+  { pattern: /^\/combos\/([^/]+)\/?$/, kind: 'combo' },
 ];
 
 function routedHead(s: SeoSettings, kind: RouteKind, slug: string, path: string): Promise<PageHead | null> {
   if (kind === 'product') return productHead(s, slug, path);
   if (kind === 'brand') return brandHead(s, slug, path);
   if (kind === 'page') return pageHead(s, slug, path);
+  if (kind === 'blog') return blogHead(s, slug, path);
+  if (kind === 'combo') return comboHead(s, slug, path);
   return shelfHead(s, kind, slug, path);
 }
 
@@ -239,7 +289,7 @@ function closedHead(s: SeoSettings, path: string): PageHead {
 export async function headFor(path: string): Promise<PageHead | null> {
   const s = await seoSettings();
   if (!s) return null;
-  if (!s.store_enabled) return closedHead(s, path);
+  if (!s.store_enabled && !isOpenWhileClosed(path)) return closedHead(s, path);
   if (path === '/') return homeHead(s);
   const fixedKey = lookup(FIXED_TITLES, withoutTrailingSlash(path));
   if (fixedKey) return baseHead(s, path, copy(fixedKey));

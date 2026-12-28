@@ -2,9 +2,9 @@ import { useEffect, useRef } from 'react';
 import { useParams } from 'react-router';
 import { useMutation, useQuery } from '@apollo/client/react';
 import { Alert, Box, Stack } from '@mui/material';
-import { Loader } from '@duncit/ui';
 import { parseApiError } from '@duncit/utils';
 
+import { PageSkeleton } from '../../components/PageSkeleton';
 import { STORE_PRODUCT, RECORD_VIEW, type StoreProduct } from '../../graphql/product';
 import { logFailure } from '../../lib/log';
 import { paths } from '../../lib/paths';
@@ -20,6 +20,7 @@ import { RecentlyViewed, RelatedProducts } from './MoreProducts';
 import { ProductDetails } from './ProductDetails';
 import { ProductFaqs } from './ProductFaqs';
 import { ProductGallery } from './product-gallery';
+import { ProductPairs } from './ProductPairs';
 import { ProductReviews } from './reviews';
 import { ProductTitleBlock } from './ProductTitleBlock';
 import { useVariantSelection } from './useVariantSelection';
@@ -36,7 +37,7 @@ function ProductView({ product }: Readonly<{ product: StoreProduct }>) {
   const images = galleryFor(product, selection.variant?.images ?? []);
   const crumbs = product.breadcrumbs.map((b) => ({ label: b.name, to: paths.category(b.slug) }));
   const picker = product.has_variants ? (
-    <VariantPicker options={product.options} selection={selection.selection} stateOf={selection.stateOf} onChoose={selection.choose} />
+    <VariantPicker options={product.options} selection={selection.selection} stateOf={selection.stateOf} onChoose={selection.choose} photoOf={selection.photoOf} />
   ) : null;
   return (
     <Box>
@@ -58,6 +59,7 @@ function ProductView({ product }: Readonly<{ product: StoreProduct }>) {
         </Box>
       </Box>
       <Stack sx={{ gap: SECTION_GAP, pt: SECTION_GAP }}>
+        <ProductPairs product={product} variant={selection.variant} />
         <ProductDetails product={product} />
         {product.faqs.length > 0 ? <ProductFaqs faqs={product.faqs} /> : null}
         <ProductReviews product={product} />
@@ -85,7 +87,7 @@ export function ProductPage() {
     recordView({ variables: { product_id: product.id } }).catch(logFailure('product', 'recordView'));
   }, [product, recordView]);
 
-  if (loading && !product) return <Loader label={t('ecommStore.common.loading')} />;
+  if (loading && !product) return <PageSkeleton of="product" />;
   if (error) return <Alert severity="error">{parseApiError(error, t('ecommStore.common.loadFailed'))}</Alert>;
   if (!product) return <NotFoundContent />;
   return <ProductView key={product.id} product={product} />;

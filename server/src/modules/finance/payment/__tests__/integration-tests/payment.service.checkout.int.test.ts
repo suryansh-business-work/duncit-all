@@ -3,6 +3,7 @@
 // SMTP behind the deferred phase 2 are stubbed so that phase can finish fast.
 jest.mock('../../razorpay.gateway', () => ({
   getRazorpayKeys: jest.fn(),
+  isRazorpayConfigured: jest.fn().mockResolvedValue(false),
   createRazorpayOrder: jest.fn(),
   verifyRazorpaySignature: jest.fn(),
   findCapturedPaymentForOrder: jest.fn(),
@@ -18,7 +19,7 @@ jest.mock('@modules/finance/giftcard/giftcard.service', () => ({
 }));
 
 import { Types } from 'mongoose';
-import { createRazorpayOrder, getRazorpayKeys, verifyRazorpaySignature } from '../../razorpay.gateway';
+import { createRazorpayOrder, getRazorpayKeys, isRazorpayConfigured, verifyRazorpaySignature } from '../../razorpay.gateway';
 import { giftcardService } from '@modules/finance/giftcard/giftcard.service';
 import { GiftCardOrderModel } from '@modules/finance/giftcardOrder/giftCardOrder.model';
 import { FinanceSettingsModel } from '@modules/finance/finance/finance.model';
@@ -225,6 +226,16 @@ describe('dummyCheckout guards', () => {
     await expect(paymentService.dummyCheckout(checkoutInput(), new Types.ObjectId().toHexString())).rejects.toThrow(
       'User not found'
     );
+  });
+
+  it('refuses every dummy checkout while Razorpay is configured, even with the test switch on', async () => {
+    await FinanceSettingsModel.updateOne({ singleton_key: 'finance' }, { $set: { dummy_mode: true } }, { upsert: true });
+    const user = await seedUser();
+    for (const pay of ['dummyCheckout', 'dummyProductCheckout', 'dummyGiftCardCheckout'] as const) {
+      jest.mocked(isRazorpayConfigured).mockResolvedValueOnce(true);
+      await expect(paymentService[pay](checkoutInput(), String(user._id))).rejects.toThrow('Online payment is live. Pay through Razorpay.');
+    }
+    expect(await PaymentModel.countDocuments()).toBe(0);
   });
 
   it('refuses a pod that already took place, or one this account already holds', async () => {

@@ -53,19 +53,14 @@ export function buildGrievanceSchema(t: GrievanceTranslate) {
       .min(1, required(label('phone')))
       .max(GRIEVANCE_MAX_LENGTH.phone, tooLong(label('phone')))
       .refine((v) => PHONE_INTL_PLUS.test(phoneDigits(v)), t('grievance.errorPhone')),
-    // The one optional field.
+    // Optional, like the ticket below: a grievance needs neither.
     address: z
       .string()
       .trim()
       .max(GRIEVANCE_MAX_LENGTH.address, tooLong(label('address'))),
-    // Required on the form even though the server accepts a blank: support is
-    // the first step and the grievance desk is the last, and a grievance with
-    // no ticket behind it is one the officer rejects. Stopping it here is
-    // kinder than accepting it and rejecting it a week later.
     support_ticket_ref: z
       .string()
       .trim()
-      .min(1, required(label('support_ticket_ref')))
       .max(GRIEVANCE_MAX_LENGTH.support_ticket_ref, tooLong(label('support_ticket_ref'))),
     subject: z
       .string()

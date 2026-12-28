@@ -20,6 +20,8 @@ const TYPES = new Map<string, string>([
   ['woff', 'font/woff'],
   ['json', 'application/json'],
   ['webmanifest', 'application/manifest+json'],
+  ['mp4', 'video/mp4'],
+  ['webm', 'video/webm'],
   ['txt', 'text/plain; charset=utf-8'],
   ['map', 'application/json'],
 ]);
@@ -79,11 +81,30 @@ export function sendServiceWorker(req: IncomingMessage, res: ServerResponse, fil
   sendBody(req, res, readFileSync(file), 'text/javascript; charset=utf-8', 'no-cache', { 'Service-Worker-Allowed': '/' });
 }
 
+/** The bytes a `Range: bytes=from-to` header asks for; null for none, or one this file cannot satisfy. */
+export function byteRange(header: string | undefined, size: number): { from: number; to: number } | null {
+  const match = /^bytes=(\d*)-(\d*)$/.exec(header ?? '');
+  if (!match || (!match[1] && !match[2])) return null;
+  const from = match[1] ? Number(match[1]) : Math.max(size - Number(match[2]), 0);
+  const to = match[1] && match[2] ? Math.min(Number(match[2]), size - 1) : size - 1;
+  return from <= to ? { from, to } : null;
+}
+
+/** A film, in the pieces a player asks for: iOS plays nothing from a server that ignores ranges. */
+function sendVideo(req: IncomingMessage, res: ServerResponse, file: Buffer, type: string, cache: string): void {
+  const range = byteRange(req.headers.range, file.length);
+  if (!range) return sendBody(req, res, file, type, cache, { 'Accept-Ranges': 'bytes' });
+  const { from, to } = range;
+  return sendBody(req, res, file.subarray(from, to + 1), type, cache, { 'Accept-Ranges': 'bytes', 'Content-Range': ['bytes', `${from}-${to}/${file.length}`].join(' ') }, 206);
+}
+
 /** A built asset: hashed /assets/* never change under their name; everything else revalidates. */
 export function sendStatic(req: IncomingMessage, res: ServerResponse, file: string, urlPath: string): void {
   const type = TYPES.get(extname(file).slice(1).toLowerCase()) ?? 'application/octet-stream';
   const cache = urlPath.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'public, max-age=3600';
-  sendBody(req, res, readFileSync(file), type, cache);
+  const body = readFileSync(file);
+  if (type.startsWith('video/')) return sendVideo(req, res, body, type, cache);
+  return sendBody(req, res, body, type, cache);
 }
 
 let shell: string | null = null;

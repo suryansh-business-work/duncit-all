@@ -8,6 +8,7 @@ import {
   DIRECTORY_BUNDLE,
   flattenCatalogue,
   GRIEVANCE_BUNDLE,
+  BOOKING_TERMS_BUNDLE,
   HEALTH_APPEAL_BUNDLE,
   DISCOVER_NEARBY_BUNDLE,
   AI_LIMITS_BUNDLE,
@@ -79,6 +80,7 @@ export const NATIVE_FALLBACK: NestedCatalogue = {
   ...EARNINGS_BUNDLE,
   ...POD_TIMELINE_BUNDLE,
   ...GRIEVANCE_BUNDLE,
+  ...BOOKING_TERMS_BUNDLE,
   ...HEALTH_APPEAL_BUNDLE,
   ...DISCOVER_NEARBY_BUNDLE,
   // aiLimits.*: the AI usage screen and the "limit reached" dialog, as mWeb shows them.

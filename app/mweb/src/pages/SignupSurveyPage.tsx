@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
 import { useLocation, useNavigate } from 'react-router';
 import { getSafeRedirectPath } from '../utils/redirect';
@@ -11,7 +11,9 @@ import {
   Stack,
   Typography,
 } from '@mui/material';
-import { SuperCategoryGroup, SurveyCategory } from './signup-survey/SuperCategoryGroup';
+import { DuncitButton } from '@duncit/buttons';
+import { SuperCategoryGroup } from './signup-survey/SuperCategoryGroup';
+import { useSurveyTree } from './signup-survey/useSurveyTree';
 import {
   MIN_PICKS,
   SAVE_INTERESTS,
@@ -37,23 +39,7 @@ export default function SignupSurveyPage() {
     setSelected(new Set(data?.me?.interest_category_ids ?? []));
   }, [data?.me?.interest_category_ids]);
 
-  const tree: SurveyCategory[] = data?.categoryTree ?? [];
-
-  const { supers, childrenByParent, total, superIds } = useMemo(() => {
-    const map = new Map<string | null, SurveyCategory[]>();
-    const active = tree.filter((c: any) => c.is_active);
-    active.forEach((c: SurveyCategory) => {
-      const key = c.parent_id ?? null;
-      map.set(key, [...(map.get(key) ?? []), c]);
-    });
-    const supersArr = map.get(null) ?? [];
-    return {
-      supers: supersArr,
-      childrenByParent: map,
-      total: active.length - supersArr.length,
-      superIds: new Set(supersArr.map((s) => s.id)),
-    };
-  }, [tree]);
+  const { supers, childrenByParent, total, superIds } = useSurveyTree(data?.categoryTree);
 
   useEffect(() => {
     if (!superIds.size) return;
@@ -81,6 +67,11 @@ export default function SignupSurveyPage() {
     });
   };
 
+  // The survey is a stop on the way: resume whatever deep link sent the user to
+  // login (an emailed /booking/:id) instead of dumping them on the home page.
+  const goOn = () =>
+    navigate(getSafeRedirectPath(new URLSearchParams(location.search).get('redirect')) || '/');
+
   const submit = async () => {
     setOpError(null);
     const category_ids = Array.from(selected);
@@ -94,9 +85,7 @@ export default function SignupSurveyPage() {
       // Reported from the submit success itself, not from leaving the page —
       // navigating away without saving is not a finished survey.
       reportJourneyStep('SURVEY_DONE');
-      // The survey is a gate: resume whatever deep link sent the user to login
-      // (an emailed /booking/:id) instead of dumping them on the home page.
-      navigate(getSafeRedirectPath(new URLSearchParams(location.search).get('redirect')) || '/');
+      goOn();
     } catch (e: any) {
       setOpError(e?.errors?.[0] ?? e.message ?? 'Could not save your interests');
     }
@@ -114,7 +103,20 @@ export default function SignupSurveyPage() {
       </Stack>
     );
   }
-  if (error) return <Alert severity="error" data-testid="survey-error">{error.message}</Alert>;
+  const skip = (
+    <DuncitButton data-testid="survey-skip" variant="text" onClick={goOn} sx={{ alignSelf: 'flex-start' }}>
+      {t('mweb.interests.skip')}
+    </DuncitButton>
+  );
+
+  if (error) {
+    return (
+      <Stack spacing={1}>
+        <Alert severity="error" data-testid="survey-error">{error.message}</Alert>
+        {skip}
+      </Stack>
+    );
+  }
 
   const count = selected.size;
   const progress = Math.min(100, Math.round((count / Math.max(MIN_PICKS, 1)) * 100));
@@ -166,6 +168,7 @@ export default function SignupSurveyPage() {
           }}>
           Pick at least {MIN_PICKS} interests across categories to find your tribe.
         </Typography>
+        {skip}
       </Box>
 
       <Stack spacing={2} sx={{ pb: 1 }}>

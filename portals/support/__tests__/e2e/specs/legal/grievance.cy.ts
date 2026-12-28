@@ -2,7 +2,7 @@ import type { RunAccount } from '../../support/run-account';
 import { countOperation, expectNotSent, staffAccount } from '../../support/ui-staff';
 
 /**
- * Legal › Grievance › Grievance Info (/grievance/info): the Grievance Officer
+ * Legal › Grievance › Company & Officer (/grievance/info): the Grievance Officer
  * the app and the websites publish. That record is the platform's one public
  * officer, so the spec never saves it — it proves the form's own rules
  * (React Hook Form + Zod) refuse a bad entry before anything is sent, and
@@ -24,21 +24,22 @@ describe('Legal · Grievance (run account, password CHANGED)', () => {
     cy.interceptOperation('GrievanceOfficer');
     cy.visitPortal('legal', '/grievance/info');
     cy.wait('@GrievanceOfficer');
-    cy.byTestId('page-header-title').should('have.text', 'Grievance Info');
+    cy.byTestId('page-header-title').should('have.text', 'Company & Officer');
 
     const saves = countOperation('SaveGrievanceOfficer');
-    cy.byTestId('grievance-officer-name').clear().type('x').clear().blur();
-    cy.byTestId('grievance-officer-form').should('contain.text', 'Name is required');
-    cy.byTestId('grievance-officer-email').clear().type('abc', { delay: 0 }).blur();
-    cy.byTestId('grievance-officer-form').should('contain.text', 'Enter a valid email address');
-    cy.byTestId('grievance-officer-phone').clear().type('12', { delay: 0 }).blur();
-    cy.byTestId('grievance-officer-form').should('contain.text', 'Enter a valid phone number');
+    const field = (name: string) => cy.byTestId('legal-officer-form').find(`input[name="${name}"]`);
+    field('name').clear().type('x').clear().blur();
+    cy.byTestId('legal-officer-form').should('contain.text', 'This is required');
+    field('email').clear().type('abc', { delay: 0 }).blur();
+    cy.byTestId('legal-officer-form').should('contain.text', 'Enter a valid email address');
+    field('phone').clear().type('12', { delay: 0 }).blur();
+    cy.byTestId('legal-officer-form').should('contain.text', 'Enter a valid phone number');
 
     // The form is dirty now, so Save is live — and the schema still stops it.
-    cy.byTestId('grievance-officer-save').should('be.enabled').click();
-    cy.byTestId('grievance-officer-name').should('have.attr', 'aria-invalid', 'true');
-    cy.byTestId('grievance-officer-email').should('have.attr', 'aria-invalid', 'true');
-    cy.byTestId('grievance-officer-phone').should('have.attr', 'aria-invalid', 'true');
+    cy.byTestId('legal-officer-form').contains('button', 'Save').should('be.enabled').click();
+    field('name').should('have.attr', 'aria-invalid', 'true');
+    field('email').should('have.attr', 'aria-invalid', 'true');
+    field('phone').should('have.attr', 'aria-invalid', 'true');
     expectNotSent(saves, 'SaveGrievanceOfficer');
   });
 });

@@ -227,6 +227,7 @@ export const ClubAdminPodForEditDocument = gql(`
         label
         amount
         note
+        is_mandatory
       }
       products_enabled
       product_requests {

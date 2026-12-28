@@ -11,7 +11,7 @@ import { buildGrievanceSchema, grievanceDefaults, type GrievanceValues } from '.
 
 interface Props {
   loading?: boolean;
-  /** The user's own support tickets — what this grievance can escalate. */
+  /** The user's own support tickets, one of which this grievance may follow. */
   tickets: GrievanceSupportTicketOption[];
   ticketsLoading?: boolean;
   /** The signed-in account's contact details, once loaded. */
@@ -23,10 +23,6 @@ interface Props {
  * Raise a grievance (RHF + Zod + MUI) — the mWeb twin of the native
  * GrievanceForm. Both build their rules from the same shared spec and render
  * the same localization keys, so the two forms accept and say the same things.
- *
- * Submitting is blocked while the user has no support ticket to point at: the
- * grievance desk is the step AFTER support, and a grievance with nothing behind
- * it is one the officer rejects.
  */
 export default function GrievanceForm({
   loading,
@@ -39,7 +35,6 @@ export default function GrievanceForm({
   const [submitError, setSubmitError] = useState<string | null>(null);
   // Rebuilt when the language changes so the messages follow it.
   const schema = useMemo(() => buildGrievanceSchema(t), [t]);
-  const noTickets = !ticketsLoading && tickets.length === 0;
   // What the account already answered is shown, not asked again: the person
   // the officer writes back to has to be the one signed in. A field the
   // account left blank (no phone or address on file yet) stays typeable, so a
@@ -70,7 +65,6 @@ export default function GrievanceForm({
   return (
     <form data-testid="grievance-form" noValidate onSubmit={submit}>
       <Stack spacing={1.5}>
-        <SupportTicketField control={control} options={tickets} loading={ticketsLoading} />
         <RhfTextField
           control={control}
           name="name"
@@ -120,13 +114,14 @@ export default function GrievanceForm({
           multiline
           minRows={4}
         />
+        <SupportTicketField control={control} options={tickets} loading={ticketsLoading} />
         {submitError && <Alert data-testid="grievance-form-error" severity="error">{submitError}</Alert>}
         <DuncitButton
           data-testid="grievance-form-submit"
           type="submit"
           variant="contained"
           size="large"
-          disabled={loading || noTickets}
+          disabled={loading}
         >
           {loading ? t('grievance.submitting') : t('grievance.submit')}
         </DuncitButton>

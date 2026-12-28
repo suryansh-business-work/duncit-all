@@ -2,6 +2,8 @@ import { GraphQLError } from 'graphql';
 import { logs } from '@observability/log';
 import { InventoryProductModel } from '@modules/venues/inventory/inventory.model';
 import { StoreProductModel } from '@modules/commerce/store/storeProduct.model';
+import { EcommBrandModel } from '@modules/venues/ecommBrand/ecommBrand.model';
+import { getGstRegistration, sellerGstPct } from '@modules/finance/finance/gstRegistration';
 import { PACKAGING_LIMITS } from '@modules/venues/inventory/inventory.packaging';
 import type { IProductOrder } from '@modules/commerce/productOrder/productOrder.model';
 import { getBrandShiprocketAccount, getShiprocketAccount, type ShiprocketAccount } from './shiprocket.account';
@@ -144,14 +146,35 @@ interface TaxFacts {
   tax: number;
 }
 
+/**
+ * The GSTIN the seller of an order invoices under: the brand's own, or Duncit's
+ * while its registration is on for a Duncit-owned order. Blank means the seller
+ * may not charge GST (CGST Act s.32). An order's lines share one brand.
+ */
+async function sellerGstin(order: IProductOrder): Promise<string> {
+  const brandId = order.line_items.find((line) => line.brand_id)?.brand_id;
+  if (brandId) {
+    const brand = await EcommBrandModel.findById(brandId).select('gstin').lean();
+    return brand?.gstin ?? '';
+  }
+  const duncit = await getGstRegistration();
+  return duncit.registered ? duncit.gstin : '';
+}
+
 async function taxByProduct(order: IProductOrder): Promise<Map<string, TaxFacts>> {
   // The pet store sells from its own catalogue; the pod shop from the inventory.
   const ids = { _id: { $in: order.line_items.map((l) => l.product_id) } };
-  const products: { _id: unknown; hsn_code?: string; tax_percent?: number }[] =
-    order.channel === 'PET_STORE'
-      ? await StoreProductModel.find(ids).select('hsn_code').lean()
-      : await InventoryProductModel.find(ids).select('hsn_code tax_percent').lean();
-  return new Map(products.map((p) => [String(p._id), { hsn: p.hsn_code ?? '', tax: Number(p.tax_percent) || 0 }]));
+  if (order.channel === 'PET_STORE') {
+    const items = await StoreProductModel.find(ids).select('hsn_code').lean();
+    return new Map(items.map((p) => [String(p._id), { hsn: p.hsn_code ?? '', tax: 0 }]));
+  }
+  const [products, gstin] = await Promise.all([
+    InventoryProductModel.find(ids).select('hsn_code tax_percent').lean(),
+    sellerGstin(order),
+  ]);
+  return new Map(
+    products.map((p) => [String(p._id), { hsn: p.hsn_code ?? '', tax: sellerGstPct(p.tax_percent, gstin) }])
+  );
 }
 
 function adhocPayload(order: IProductOrder, pickup: string, parcel: Parcel, facts: Map<string, TaxFacts>): Json {

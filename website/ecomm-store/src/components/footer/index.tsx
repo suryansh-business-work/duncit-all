@@ -1,18 +1,16 @@
 import { Box, Divider } from '@mui/material';
 import { ThemeProvider, type Theme } from '@mui/material/styles';
 
-import { useStoreT } from '../../i18n';
 import { CONTENT_SX } from '../../theme/layout';
 import { STORE_TOKENS as T } from '../../theme/tokens';
-import { NewsletterForm } from '../newsletter-form';
 import { FooterBottom } from './FooterBottom';
 import { FooterBrand } from './FooterBrand';
-import { AboutColumn, HelpColumn, ShopColumn } from './FooterLinkColumns';
-import { FooterColumn } from './FooterColumn';
+import { AboutColumn, HelpColumn, PetsColumn, ShopColumn } from './FooterLinkColumns';
+import { FooterSocial } from './FooterSocial';
 
 export { POLICY_LINKS } from './policyLinks';
 
-const GRID_COLUMNS = { xs: 'repeat(2, minmax(0, 1fr))', md: '1.6fr 1fr 1fr 1fr 1.6fr' } as const;
+const GRID_COLUMNS = { xs: 'repeat(2, minmax(0, 1fr))', md: 'repeat(4, minmax(0, 1fr))' } as const;
 
 /** Every text colour the footer's own parts and forms ask the theme for, in white. */
 const onInk = (outer: Theme): Theme => {
@@ -35,25 +33,24 @@ const FOOTER_SX = {
 } as const;
 
 /**
- * The tagline, Shop, Help & Support, About and the newsletter; then the
- * copyright, accessibility and cookie controls and the payment marks.
+ * The tagline, the newsletter and the pets; Shop, Shop by pet, Help & Support and
+ * About; then the social pages, the copyright, accessibility and cookie
+ * controls and the payment marks.
  */
 export function Footer() {
-  const { t } = useStoreT();
   return (
     <ThemeProvider theme={onInk}>
       <Box component="footer" sx={FOOTER_SX}>
         <Box sx={{ ...CONTENT_SX, pt: { xs: '44px', md: '56px' }, pb: { xs: '24px', md: '32px' } }}>
-          <Box sx={{ display: 'grid', columnGap: { xs: '20px', md: '40px' }, rowGap: '28px', gridTemplateColumns: GRID_COLUMNS }}>
-            <FooterBrand />
+          <FooterBrand />
+          <Box sx={{ display: 'grid', columnGap: { xs: '20px', md: '40px' }, rowGap: '32px', gridTemplateColumns: GRID_COLUMNS, borderTop: 1, borderColor: T.navBarHover, pt: { xs: '32px', md: '44px' }, mb: '36px' }}>
             <ShopColumn />
+            <PetsColumn />
             <HelpColumn />
             <AboutColumn />
-            <FooterColumn title={t('ecommStore.footer.newsletterTitle')} wide>
-              <NewsletterForm source="WEBSITE_FOOTER" />
-            </FooterColumn>
           </Box>
-          <Divider sx={{ mt: '40px', mb: '24px', borderColor: T.navBarHover }} />
+          <FooterSocial />
+          <Divider sx={{ mt: '32px', mb: '24px', borderColor: T.navBarHover }} />
           <FooterBottom />
         </Box>
       </Box>

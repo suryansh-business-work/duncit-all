@@ -1,5 +1,6 @@
 import type { ParsedIssue } from '@duncit/errors';
 
+import { BookingTermsCard } from '@/components/booking-terms/BookingTermsCard';
 import { CheckoutSavingsCard, OrderSummary } from '@/components/checkout';
 import { RentalCheckoutCard } from '@/components/checkout/RentalCheckoutCard';
 import { RentalTermsConsent } from '@/components/checkout/RentalTermsConsent';
@@ -72,7 +73,17 @@ export function CheckoutPayForm({ s, actions, breakup }: Readonly<CheckoutPayFor
             amount: formatMoney(breakup.currency, coins.effectiveTotal + s.rentals.totals.total),
           },
         })}
-        beforePay={<RentalTermsConsent rentals={s.rentals} />}
+        beforePay={
+          <>
+            <BookingTermsCard
+              podId={pod?.id}
+              spotPrice={Number(pod?.pod_amount) || 0}
+              currency={breakup.currency}
+              atCheckout
+            />
+            <RentalTermsConsent rentals={s.rentals} />
+          </>
+        }
         onSubmit={actions.submit}
       />
     </RefreshScrollView>

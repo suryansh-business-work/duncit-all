@@ -63,6 +63,9 @@ export interface IMailPreferenceEvent extends Document {
   reason_at: Date | null;
   /** The campaign or template whose link they came from: `campaign:<id>` or `template:<slug>`. */
   ref: string;
+  /** Marketing only: the words they said yes to, and their fingerprint. Empty on a no, and where none were shown. */
+  wording: string;
+  wording_version: string;
   created_at: Date;
 }
 
@@ -78,6 +81,8 @@ const mailPreferenceEventSchema = new Schema<IMailPreferenceEvent>(
     reason: { type: String, enum: [...OPT_OUT_REASONS, ''], default: '', index: true },
     reason_at: { type: Date, default: null },
     ref: { type: String, default: '' },
+    wording: { type: String, default: '' },
+    wording_version: { type: String, default: '' },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: false } }
 );

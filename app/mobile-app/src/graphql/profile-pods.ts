@@ -18,6 +18,7 @@ export const MobileUserJoinedPodsDocument = gql(`
       pod_date_time
       pod_type
       pod_amount
+      mandatory_charges_total
       no_of_spots
       pod_attendees
       seats_taken
@@ -45,6 +46,7 @@ export const MobileUserHostedPodsDocument = gql(`
       pod_date_time
       pod_type
       pod_amount
+      mandatory_charges_total
       no_of_spots
       pod_attendees
       seats_taken

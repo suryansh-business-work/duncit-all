@@ -5,10 +5,8 @@ import { grievanceTicketFieldCopy } from '@duncit/i18n';
 import type { GrievanceSupportTicketOption } from '@duncit/utils';
 import { Text, XStack, YStack } from 'tamagui';
 
-import { RequiredMark } from '@/components/Field';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
-import { GrievanceTicketEmpty } from './GrievanceTicketEmpty';
 import { GrievanceTicketOptions } from './GrievanceTicketOptions';
 import type { GrievanceValues } from './grievance.types';
 import { PRESS_STYLE } from '@duncit/buttons-native';
@@ -21,8 +19,8 @@ interface Props {
 }
 
 /**
- * Pick the support ticket this grievance escalates — the RN twin of mWeb's
- * `SupportTicketField`, built on the same expand-in-place pattern as the
+ * Pick the support ticket this grievance follows, if there is one — the RN twin
+ * of mWeb's `SupportTicketField`, built on the same expand-in-place pattern as the
  * support form's `CategorySelect`.
  *
  * A dropdown rather than a box to type in, because the app knows who is signed
@@ -37,8 +35,9 @@ export function GrievanceTicketField({ control, options, loading }: Readonly<Pro
   const { color: ink, muted } = useThemeColors();
   const copy = grievanceTicketFieldCopy(t);
 
-  // Nothing to escalate: the field becomes the way forward instead.
-  if (!loading && options.length === 0) return <GrievanceTicketEmpty />;
+  // Optional, so its first choice is "no ticket", and with no tickets there is nothing to ask.
+  if (options.length === 0) return null;
+  const choices = [{ value: '', label: copy.placeholder }, ...options];
 
   return (
     <Controller
@@ -58,7 +57,6 @@ export function GrievanceTicketField({ control, options, loading }: Readonly<Pro
           <YStack gap={4}>
             <Text fontSize={12} fontWeight="600" color="$muted">
               {copy.label}
-              <RequiredMark required testID="grievance-support_ticket_ref" />
             </Text>
             <XStack
               pressStyle={PRESS_STYLE.surface}
@@ -67,6 +65,8 @@ export function GrievanceTicketField({ control, options, loading }: Readonly<Pro
               tabIndex={0}
               aria-label={copy.label}
               aria-expanded={open}
+              aria-disabled={loading}
+              disabled={loading}
               onPress={() => setOpen((o) => !o)}
               alignItems="center"
               height={46}
@@ -83,7 +83,7 @@ export function GrievanceTicketField({ control, options, loading }: Readonly<Pro
               <MaterialIcons name={open ? 'expand-less' : 'expand-more'} size={20} color={ink} />
             </XStack>
             {open ? (
-              <GrievanceTicketOptions options={options} value={field.value} onPick={pick} />
+              <GrievanceTicketOptions options={choices} value={field.value} onPick={pick} />
             ) : null}
             <Text fontSize={11} color={captionColor} testID="grievance-support_ticket_ref-caption">
               {caption}

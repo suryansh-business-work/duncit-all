@@ -109,12 +109,16 @@ export const podTypeDefs = /* GraphQL */ `
     label: String!
     amount: Int!
     note: String
+    "True: everyone pays it. False: paid only if used. Null: the host has not said."
+    is_mandatory: Boolean
   }
 
   input PodPlaceChargeInput {
     label: String!
     amount: Int!
     note: String
+    "True when everyone must pay it, false when it is paid only if used."
+    is_mandatory: Boolean
   }
 
   type PodProductRequest {
@@ -249,6 +253,8 @@ export const podTypeDefs = /* GraphQL */ `
     available_perks: [String!]!
     payment_terms: String
     place_charges: [PodPlaceCharge!]!
+    "Sum of the place charges marked mandatory: what everyone pays at the venue on top of the ticket."
+    mandatory_charges_total: Float
     products_enabled: Boolean!
     product_requests: [PodProductRequest!]!
     product_cost_total: Float!
@@ -686,6 +692,8 @@ export const podTypeDefs = /* GraphQL */ `
     zone_name: String
     pod_type: String!
     pod_amount: Float!
+    "What every guest pays at the venue on top of the ticket."
+    mandatory_charges_total: Float
   }
 
   """

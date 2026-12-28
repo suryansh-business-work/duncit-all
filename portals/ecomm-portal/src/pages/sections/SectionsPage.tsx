@@ -6,9 +6,11 @@ import HomePageBuilder from '../home-page/HomePageBuilder';
 import HeaderFooterPanel from './HeaderFooterPanel';
 import { isSectionsTab, SECTIONS_TAB_KEYS, SECTIONS_TABS, sectionsTabPath, type SectionsTab } from './sections-tabs';
 
+const TAB_PAGES = { home: 'HOME', deals: 'DEALS', about: 'ABOUT' } as const;
+
 /**
- * Everything on ecomm.duncit.com that used to be fixed: the Home and Deals
- * pages band by band, and the header and footer every page wears. The open tab
+ * Everything on ecomm.duncit.com that used to be fixed: the Home, Deals and
+ * About pages band by band, and the header and footer every page wears. The open tab
  * is the path (`/sections/deals`), so a reload or a shared link lands on it.
  */
 export default function SectionsPage() {
@@ -29,5 +31,5 @@ export default function SectionsPage() {
   );
   if (tab === 'header-footer') return <HeaderFooterPanel tabs={strip} />;
   // Keyed by page, so switching tabs closes any open dialog and starts from that page's own list.
-  return <HomePageBuilder key={tab} page={tab === 'deals' ? 'DEALS' : 'HOME'} tabs={strip} />;
+  return <HomePageBuilder key={tab} page={TAB_PAGES[tab]} tabs={strip} />;
 }

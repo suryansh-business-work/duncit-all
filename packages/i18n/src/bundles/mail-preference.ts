@@ -167,6 +167,7 @@ export const MAIL_PREFERENCE_BUNDLE: NestedCatalogue = {
         where: 'Where',
         how: 'How',
         why: 'Why',
+        wording: 'Agreed to',
         message: 'Came from',
         campaign: 'Campaign “{name}”',
         template: 'Email template “{name}”',

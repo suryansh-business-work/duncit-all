@@ -175,8 +175,9 @@ describe('PodOverview', () => {
   });
 
   it('says Free rather than a zero price', () => {
-    const { container } = overview({ isFree: true, pod: pod({ pod_amount: 0 }) });
+    const { container } = overview({ isFree: true, pod: pod({ pod_type: 'FREE', pod_amount: 0 }) });
 
+    expect(container.textContent).toContain('Free');
     expect(container.textContent).not.toContain('₹0');
   });
 

@@ -16,11 +16,13 @@ const SettingsContext = createContext<StoreSettings | null>(null);
  */
 export function StoreSettingsProvider({ children }: Readonly<{ children: ReactNode }>) {
   const { t } = useStoreT();
-  const { data, error } = useQuery(STORE_SETTINGS, {
+  const { data, previousData, error } = useQuery(STORE_SETTINGS, {
     fetchPolicy: 'cache-first',
   });
-  if (data?.storeSettings) {
-    return <SettingsContext.Provider value={data.storeSettings}>{children}</SettingsContext.Provider>;
+  // Signing in or out empties the cache: the page stays up, with what was typed on it, while these come back.
+  const settings = (data ?? previousData)?.storeSettings;
+  if (settings) {
+    return <SettingsContext.Provider value={settings}>{children}</SettingsContext.Provider>;
   }
   if (error) {
     return (

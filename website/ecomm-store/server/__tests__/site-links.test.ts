@@ -3,12 +3,15 @@ import { setProductDomains } from '@duncit/utils';
 
 import { robotsTxt, sitemapXml } from '../crawl';
 import {
+  SEO_BLOG_POST,
   SEO_BRANDS,
   SEO_CATEGORY,
+  SEO_COMBO,
   SEO_PAGE,
   SEO_PRODUCT,
   SEO_SETTINGS,
   SEO_SITEMAP,
+  type SeoBlogPost,
   type SeoBrand,
   type SeoPage,
   type SeoProduct,
@@ -123,10 +126,76 @@ describe('canonical links follow the Tech-portal ecomm_url', () => {
     expect(xml).toContain(`<loc>${SITE}/p/kibble</loc>`);
   });
 
+  it('a switched-off store hides the shop from search but not its legal and complaint pages', async () => {
+    answers.set(SEO_SETTINGS, { storeSettings: { ...settings, store_enabled: false } });
+    expect((await headFor('/shop'))?.meta).toMatchObject({ noindex: true });
+    const legal = await headFor('/legal');
+    expect(legal?.meta.noindex ?? false).toBe(false);
+    expect(legal?.meta.title).toContain('Legal');
+  });
+
   it('a later answer from the Tech portal lands on the next request', async () => {
     expect(robotsTxt()).toContain(`Sitemap: ${SITE}/sitemap.xml`);
     setProductDomains({ ecomm_url: 'https://store.example.com' });
     expect(robotsTxt()).toContain('Sitemap: https://store.example.com/sitemap.xml');
     expect((await headFor('/deals'))?.meta.url).toBe('https://store.example.com/deals');
+  });
+});
+
+describe('a blog post', () => {
+  const post: SeoBlogPost = {
+    title: 'Collar or harness',
+    slug: 'collar-or-harness',
+    excerpt: 'Which one for walks.',
+    image_url: 'https://img.duncit.com/walk.webp',
+    published_at: '2026-12-20T10:00:00.000Z',
+    updated_at: '2026-12-21T10:00:00.000Z',
+    seo_title: '',
+    seo_description: '',
+  };
+
+  it('describes itself to a search engine and a shared link', async () => {
+    answers.set(SEO_SETTINGS, { storeSettings: settings });
+    answers.set(SEO_BLOG_POST, { storeBlogPost: post });
+    const head = await headFor('/blog/collar-or-harness');
+    expect(head?.meta).toMatchObject({ title: 'Collar or harness', description: 'Which one for walks.', url: `${SITE}/blog/collar-or-harness`, imageUrl: post.image_url, largeImage: true });
+    expect(head?.structured[0]).toMatchObject({ '@type': 'BlogPosting', headline: 'Collar or harness', image: [post.image_url], datePublished: post.published_at, publisher: { name: 'Duncit Pet Store' } });
+    expect(head?.structured[1]).toMatchObject({ '@type': 'BreadcrumbList', itemListElement: [{ name: 'Duncit Pet Store' }, { item: `${SITE}/blog` }, { name: 'Collar or harness' }] });
+  });
+
+  it('claims no picture when it has none, and is a 404 once it is gone', async () => {
+    answers.set(SEO_SETTINGS, { storeSettings: settings });
+    answers.set(SEO_BLOG_POST, { storeBlogPost: { ...post, image_url: '' } });
+    const head = await headFor('/blog/collar-or-harness');
+    expect(head?.meta).toMatchObject({ imageUrl: null, largeImage: false });
+    expect(head?.structured[0]).not.toHaveProperty('image');
+    answers.set(SEO_BLOG_POST, { storeBlogPost: null });
+    expect((await headFor('/blog/collar-or-harness'))?.notFound).toBe(true);
+    expect((await headFor('/blog'))?.meta.title).toBe('Pet care blog');
+  });
+
+  it('is in the sitemap', async () => {
+    answers.set(SEO_SETTINGS, { storeSettings: settings });
+    answers.set(SEO_SITEMAP, { storeSitemap: [{ kind: 'BLOG', slug: 'collar-or-harness', updated_at: post.updated_at }] });
+    const xml = await sitemapXml();
+    expect(xml).toContain(`<loc>${SITE}/blog/collar-or-harness</loc>`);
+    expect(xml).toContain(`<loc>${SITE}/blog</loc>`);
+  });
+});
+
+describe('a combo', () => {
+  const combo = { name: 'Puppy starter', description: 'First food and a bowl.', image_url: '', items: [{ image_url: 'https://img.duncit.com/food.webp' }] };
+
+  it('has a head of its own, a place in the sitemap, and a 404 once it has ended', async () => {
+    answers.set(SEO_COMBO, { storeCombo: combo });
+    const head = await headFor('/combos/puppy-starter');
+    expect(head?.meta).toMatchObject({ title: 'Puppy starter', description: 'First food and a bowl.', url: `${SITE}/combos/puppy-starter`, imageUrl: 'https://img.duncit.com/food.webp' });
+    expect(head?.structured[0]).toMatchObject({ '@type': 'BreadcrumbList', itemListElement: [{ name: 'Duncit Pet Store' }, { name: 'Better together', item: `${SITE}/combos` }, { name: 'Puppy starter' }] });
+    answers.set(SEO_COMBO, { storeCombo: { ...combo, description: '', items: [] } });
+    expect((await headFor('/combos/puppy-starter'))?.meta).toMatchObject({ description: 'Food and toys', imageUrl: null });
+    answers.set(SEO_COMBO, { storeCombo: null });
+    expect((await headFor('/combos/puppy-starter'))?.notFound).toBe(true);
+    answers.set(SEO_SITEMAP, { storeSitemap: [{ kind: 'COMBO', slug: 'puppy-starter', updated_at: null }] });
+    expect(await sitemapXml()).toContain(`<loc>${SITE}/combos/puppy-starter</loc>`);
   });
 });

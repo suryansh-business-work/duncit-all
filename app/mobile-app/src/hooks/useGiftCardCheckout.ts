@@ -38,7 +38,7 @@ const GIFT_CARD_CHECKOUT_URL = 'duncit-mobile://gift-cards/checkout';
  * rides the shared Razorpay verification. RN twin of mWeb's gift-card
  * checkout data layer (rule 27); modeled on useProductCheckout.
  */
-export function useGiftCardCheckout(selection: GiftCardSelection) {
+export function useGiftCardCheckout(selection: GiftCardSelection, total: number) {
   const [finance, setFinance] = useState<FinanceSettings | null>(null);
   // The buyer's contact and main address are the user info already in the
   // store — a checkout visit does not ask for the account again (mWeb twin).
@@ -71,6 +71,8 @@ export function useGiftCardCheckout(selection: GiftCardSelection) {
       selection.delivery_mode === 'PHYSICAL' ? GqlDeliveryMode.Physical : GqlDeliveryMode.Digital,
     shipping_address: shipTo,
     amount: selection.amount,
+    // The amount on the Pay button: the server refuses to charge anything else.
+    expected_total: total,
     recipient_email: selection.recipient_email || null,
     recipient_name: selection.recipient_name || null,
     message: selection.message || null,

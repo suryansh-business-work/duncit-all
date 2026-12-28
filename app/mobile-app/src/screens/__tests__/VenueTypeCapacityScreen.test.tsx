@@ -204,6 +204,18 @@ describe('VenueTypeCapacityScreen — type & capacity', () => {
     expect(screen.getByText('Locked after approval')).toBeOnTheScreen();
     expect(screen.getByTestId('field-capacity_items.0.capacity')).toBeOnTheScreen();
   });
+
+  it('lets a venue approved without a type pick one', async () => {
+    setupVenue = { ...setupVenue, status: VenueStatus.Approved, venue_type: '' };
+    await mount();
+    expect(screen.queryByTestId('venue-type-capacity-locked')).toBeNull();
+    fireEvent.press(screen.getByTestId('venue-type-Rooftop'));
+    fireEvent.press(screen.getByTestId('venue-type-capacity-save'));
+    await waitFor(() => expect(calls(UpdateVenueSetupDocument)).toHaveLength(1));
+    expect(calls(UpdateVenueSetupDocument)[0][1]).toMatchObject({
+      input: { venue_type: 'Rooftop' },
+    });
+  });
 });
 
 describe('VenueTypeCapacityScreen — loading and failures', () => {

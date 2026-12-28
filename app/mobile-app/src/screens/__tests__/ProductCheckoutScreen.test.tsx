@@ -429,7 +429,7 @@ describe('ProductCheckoutScreen', () => {
     await waitFor(() =>
       expect(payProduct).toHaveBeenCalledWith(
         expect.anything(),
-        expect.objectContaining({ couponCode: 'TEN' }),
+        expect.objectContaining({ couponCode: 'TEN', expectedTotal: 240 }),
       ),
     );
   });

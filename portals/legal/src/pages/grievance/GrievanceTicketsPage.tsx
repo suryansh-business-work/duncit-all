@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react';
-import { useApolloClient } from '@apollo/client/react';
-import { Stack } from '@mui/material';
+import { useApolloClient, useQuery } from '@apollo/client/react';
+import { Alert, Stack } from '@mui/material';
 import { useApolloTableFetch } from '@duncit/table';
 import { useDateFormat } from '@duncit/app-settings';
 import { notifySuccess } from '@duncit/dialogs';
 import { PageHeader } from '@duncit/ui';
-import { GRIEVANCE_TICKETS_TABLE, type GrievanceTicket } from '../../graphql/grievance';
+import { GRIEVANCE_STATS, GRIEVANCE_TICKETS_TABLE, type GrievanceTicket } from '../../graphql/grievance';
 import GrievanceTicketsTable from './GrievanceTicketsTable';
 import GrievanceDetailDialog from './GrievanceDetailDialog';
 import { useTranslation } from '@duncit/shell';
@@ -24,6 +24,11 @@ export default function GrievanceTicketsPage() {
     'grievanceTicketsTable',
   );
 
+  const stats = useQuery<{ grievanceStats: { overdue: number } }>(GRIEVANCE_STATS, {
+    fetchPolicy: 'cache-and-network',
+  });
+  const overdue = stats.data?.grievanceStats.overdue ?? 0;
+
   const [open, setOpen] = useState<GrievanceTicket | null>(null);
 
   return (
@@ -33,6 +38,10 @@ export default function GrievanceTicketsPage() {
         subtitle={t('legal.grievance.ticketsSubtitle')}
       />
 
+      {overdue > 0 && (
+        <Alert severity="error">{t('legal.grievance.overdueAlert', { count: overdue })}</Alert>
+      )}
+
       <GrievanceTicketsTable
         fetchRows={fetchRows}
         refetchRef={refetchRef}
@@ -40,15 +49,18 @@ export default function GrievanceTicketsPage() {
         onOpen={setOpen}
       />
 
-      <GrievanceDetailDialog
-        ticket={open}
-        formatDateTime={formatDateTime}
-        onClose={() => setOpen(null)}
-        onSaved={() => {
-          notifySuccess('Grievance updated');
-          refetchRef.current?.();
-        }}
-      />
+      {open && (
+        <GrievanceDetailDialog
+          ticket={open}
+          formatDateTime={formatDateTime}
+          onClose={() => setOpen(null)}
+          onSaved={() => {
+            setOpen(null);
+            notifySuccess(t('legal.grievance.updated'));
+            refetchRef.current?.();
+          }}
+        />
+      )}
     </Stack>
   );
 }

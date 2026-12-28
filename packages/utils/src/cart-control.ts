@@ -24,6 +24,8 @@ export interface CartControlState {
   decrease: CartControlDecrease;
   /** False at the stock — or with none to sell, where even the "+" is off. */
   canIncrease: boolean;
+  /** False at the fewest that must stay (a set's own units), and with none in the cart. */
+  canDecrease: boolean;
 }
 
 /** The copy a surface hands the control, already translated and named. */
@@ -54,13 +56,15 @@ function wholeCount(value: number): number {
   return Number.isFinite(value) && value > 0 ? Math.floor(value) : 0;
 }
 
-/** What the control shows for a quantity against the most that can be bought. */
-export function cartControlState(quantity: number, max: number): CartControlState {
+/** What the control shows for a quantity against the most that can be bought, and the fewest that must stay. */
+export function cartControlState(quantity: number, max: number, min = 0): CartControlState {
   const count = wholeCount(quantity);
+  const floor = wholeCount(min);
   return {
     mode: count > 0 ? 'stepper' : 'add',
-    decrease: count > 1 ? 'decrease' : 'remove',
+    decrease: count > 1 || floor > 0 ? 'decrease' : 'remove',
     canIncrease: count < wholeCount(max),
+    canDecrease: count > floor,
   };
 }
 

@@ -103,7 +103,7 @@ describe('buildPodInput', () => {
         reel_url: '  https://a.com/reel.mp4 ',
         payment_terms: 'no refunds',
         place_charges: [
-          { label: ' Entry ', amount: 100, note: ' door ' },
+          { label: ' Entry ', amount: 100, note: ' door ', is_mandatory: true },
           { label: 'Table', amount: 0, note: '' },
         ],
         products_enabled: true,
@@ -129,8 +129,8 @@ describe('buildPodInput', () => {
     expect(input.pod_end_date_time).toBe('2030-01-01T12:00:00.000Z');
     expect(input.reel_url).toBe('https://a.com/reel.mp4');
     expect(input.place_charges).toEqual([
-      { label: 'Entry', amount: 100, note: 'door' },
-      { label: 'Table', amount: 0, note: null },
+      { label: 'Entry', amount: 100, note: 'door', is_mandatory: true },
+      { label: 'Table', amount: 0, note: null, is_mandatory: null },
     ]);
     expect(input.products_enabled).toBe(true);
     expect(input.product_requests).toEqual([{ product_id: 'p1', quantity: 2 }]);
@@ -391,7 +391,8 @@ describe('podToFormValues', () => {
     expect(values.pod_end_date_time).toBeInstanceOf(Date);
     expect(values.pod_hashtag_text).toBe('chess fun');
     expect(values.media_text).toBe('https://a.com/x.jpg\nhttps://a.com/y.mp4');
-    expect(values.place_charges).toEqual([{ label: 'Entry', amount: 100, note: '' }]);
+    // A charge stored before the question existed stays unanswered.
+    expect(values.place_charges).toEqual([{ label: 'Entry', amount: 100, note: '', is_mandatory: null }]);
     expect(values.products_enabled).toBe(true);
     expect(values.product_requests).toEqual([{ product_id: 'p1', quantity: 3 }]);
   });
@@ -399,11 +400,11 @@ describe('podToFormValues', () => {
   it('fills defaults for place charges and product requests missing fields', () => {
     const values = podToFormValues({
       pod_mode: 'PHYSICAL',
-      place_charges: [{ note: 'only note' }],
+      place_charges: [{ note: 'only note', is_mandatory: false }],
       products_enabled: true,
       product_requests: [{}],
     });
-    expect(values.place_charges).toEqual([{ label: '', amount: 0, note: 'only note' }]);
+    expect(values.place_charges).toEqual([{ label: '', amount: 0, note: 'only note', is_mandatory: false }]);
     expect(values.product_requests).toEqual([{ product_id: '', quantity: 1 }]);
   });
 
@@ -566,7 +567,7 @@ describe('autoPodToFormValues', () => {
     what_this_pod_offers: ['Boards'],
     available_perks: ['Coffee'],
     payment_terms: 'Pay on arrival.',
-    place_charges: [{ label: 'Entry', amount: 50, note: 'at door' }],
+    place_charges: [{ label: 'Entry', amount: 50, note: 'at door', is_mandatory: true }],
   };
 
   it('rehydrates every template field the form edits', () => {
@@ -585,7 +586,7 @@ describe('autoPodToFormValues', () => {
     expect(values.payment_terms).toBe('Pay on arrival.');
     expect(values.what_this_pod_offers).toEqual(['Boards']);
     expect(values.available_perks).toEqual(['Coffee']);
-    expect(values.place_charges).toEqual([{ label: 'Entry', amount: 50, note: 'at door' }]);
+    expect(values.place_charges).toEqual([{ label: 'Entry', amount: 50, note: 'at door', is_mandatory: true }]);
   });
 
   it('falls back to the paid-template defaults on a sparse legacy row', () => {
@@ -607,7 +608,7 @@ describe('autoPodToFormValues', () => {
     expect(values.payment_terms).toBe('');
     expect(values.what_this_pod_offers).toEqual([]);
     expect(values.available_perks).toEqual([]);
-    expect(values.place_charges).toEqual([{ label: 'Entry', amount: 0, note: '' }]);
+    expect(values.place_charges).toEqual([{ label: 'Entry', amount: 0, note: '', is_mandatory: null }]);
   });
 
   // Auto Pods written before these columns were required come back with nulls
@@ -629,7 +630,7 @@ describe('autoPodToFormValues', () => {
     expect(values.super_category_id).toBe('');
     expect(values.sub_category_id).toBe('');
     expect(values.media_text).toBe('');
-    expect(values.place_charges).toEqual([{ label: '', amount: 50, note: '' }]);
+    expect(values.place_charges).toEqual([{ label: '', amount: 50, note: '', is_mandatory: null }]);
   });
 });
 

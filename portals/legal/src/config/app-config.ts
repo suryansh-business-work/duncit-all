@@ -42,7 +42,7 @@ export const appConfig = {
       icon: 'flag',
       children: [
         { label: 'Grievance Tickets', labelKey: 'shell.nav.grievanceTickets', to: '/grievance/tickets', icon: 'ticket' },
-        { label: 'Grievance Info', labelKey: 'shell.nav.grievanceInfo', to: '/grievance/info', icon: 'contactMail' },
+        { label: 'Company & Officer', labelKey: 'shell.nav.grievanceInfo', to: '/grievance/info', icon: 'contactMail' },
       ],
     },
   ],

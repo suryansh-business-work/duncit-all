@@ -35,6 +35,8 @@ export interface PreferenceChangeRow {
   trigger: string;
   /** A PreferenceOptOutReason key; empty when they did not say. */
   reason: string;
+  /** The words they said yes to; empty on a no, and on changes from before it was recorded. */
+  wording: string;
   created_at: string | null;
 }
 
@@ -105,6 +107,7 @@ export const MAIL_PREFERENCE_LOGS_TABLE = gql`
         source_detail
         trigger
         reason
+        wording
         ref_kind
         ref_id
         ref_name
@@ -131,6 +134,7 @@ export const MAIL_PREFERENCE_LOG_DETAIL = gql`
         source_detail
         trigger
         reason
+        wording
         ref_kind
         ref_id
         ref_name
@@ -155,6 +159,7 @@ export const MAIL_PREFERENCE_LOG_DETAIL = gql`
         source_detail
         trigger
         reason
+        wording
         ref_kind
         ref_id
         ref_name
@@ -178,6 +183,7 @@ export const WA_PREFERENCE_LOGS_TABLE = gql`
         source_detail
         trigger
         reason
+        wording
         created_at
       }
       total
@@ -201,6 +207,7 @@ export const WA_PREFERENCE_LOG_DETAIL = gql`
         source_detail
         trigger
         reason
+        wording
         created_at
       }
       preference {
@@ -222,6 +229,7 @@ export const WA_PREFERENCE_LOG_DETAIL = gql`
         source_detail
         trigger
         reason
+        wording
         created_at
       }
     }

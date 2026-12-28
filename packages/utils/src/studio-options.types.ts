@@ -44,7 +44,11 @@ export type StudioOptionIcon =
   | 'devices'
   | 'cameras'
   // Venue Smart: review QR, feedback and the Google Business Profile.
-  | 'reviews';
+  | 'reviews'
+  // MCP: the partner's own AI assistant.
+  | 'assistant'
+  // Choose features: the switches of the partner's own menu.
+  | 'features';
 
 /**
  * The menu group an option sits under, on every surface: a sidebar group on
@@ -64,8 +68,8 @@ export type StudioGroupKey =
   | 'orders'
   | 'clubs';
 
-/** The bottom groups every studio shares: Help, Gig Jobs, Earn with Duncit. */
-export type StudioSharedGroupKey = 'help' | 'gigs' | 'earn';
+/** The bottom groups every studio shares: MCP, Help, Gig Jobs, Earn with Duncit. */
+export type StudioSharedGroupKey = 'mcp' | 'help' | 'gigs' | 'earn';
 
 /** A count each app reads for an option's red badge (work waiting on the partner). */
 export type StudioBadgeSource = 'venueRequests' | 'autoPods';
@@ -105,6 +109,12 @@ export interface StudioOptionItem {
    * OFF: Venue Smart ships switched off and shows only once Tech turns it on.
    */
   featureFlags?: readonly VenueSmartFlagKey[];
+  /**
+   * The partner may switch it off for themselves on Choose features. The rest
+   * always show: setup, bookings, requests and money. The server's
+   * OPTIONAL_VENUE_OPTIONS is its twin.
+   */
+  optional?: boolean;
 }
 
 /** One group of a studio's menu, its options in catalogue order. */

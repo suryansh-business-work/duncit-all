@@ -5,6 +5,7 @@ import { Spinner, Text, YStack } from 'tamagui';
 import { StackScreen } from '@/components/StackScreen';
 import { useLoadingRegion } from '@/components/Skeleton';
 import { CoinBalanceCard, CoinHistoryList } from '@/components/duncit-coin';
+import { CoinTerms } from '@/components/duncit-coin/CoinTerms';
 import { useCoinLedger } from '@/hooks/useCoins';
 import { usePublicFinance } from '@/hooks/usePublicFinance';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -33,6 +34,7 @@ export function DuncitCoinScreen() {
           ) : null}
 
           <CoinBalanceCard balance={balance} currencySymbol={currency} />
+          <CoinTerms place="coinPage" />
 
           {pending ? (
             <YStack alignItems="center" paddingVertical={24}>

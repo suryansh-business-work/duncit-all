@@ -10,12 +10,11 @@
  * The admin's uploaded logo (Branding → Website Logos) is what renders, and the
  * caller passes the URL it already fetched — no second build-time request.
  *
- * BUT the build is not the only chance to get it. A deployed build runs inside
- * a container that may not reach the API at all, and when that happened the
- * site shipped the wordmark while the same page rendered the real logo locally.
- * So when the build came back empty the mark asks the browser, once, and swaps
- * itself for the image. `graphqlUrl` is what makes that possible; without it the
- * wordmark simply stays, which is the old behaviour.
+ * BUT the build is not the only chance to get it. The browser asks Branding once
+ * as each page opens (`widgets/brand-logo`), so a logo changed in Admin shows
+ * without a deploy, and a build that reached no logo swaps its wordmark for the
+ * picture. `graphqlUrl` is what makes that possible; without it the mark stays as
+ * the build drew it.
  */
 interface Props {
   /** The admin's logo URL. Empty or missing renders the wordmark instead. */
@@ -29,7 +28,7 @@ interface Props {
   class?: string;
   /** `eager` on the mark in the header — it is above the fold on every page. */
   loading?: 'eager' | 'lazy';
-  /** Lets an empty mark fetch branding in the browser. Omit and it will not. */
+  /** Lets the mark read the current logo in the browser. Omit and it will not. */
   graphqlUrl?: string | null;
   /** Which admin logo to ask for when it does. Also marks the mark (`data-brand-logo`) for an occasion's own logo. */
   variant?: 'header' | 'footer';
@@ -53,16 +52,13 @@ const fontSize = Math.round(height * 0.5);
 
 {
   href ? (
-    <a href={href} class:list={['duncit-mark', className]} data-brand-logo={variant} aria-label={`${name} — home`}>
+    <a href={href} class:list={['duncit-mark', className]} data-brand-logo={variant} data-graphql={graphqlUrl ?? undefined} aria-label={`${name} — home`}>
       {src ? (
         <img src={src} alt={name} style={`height:${height}px; width:auto`} loading={loading} />
       ) : (
         <span
           class="duncit-wordmark"
           style={`height:${height}px; padding-inline:${padding}px`}
-          data-brand-fallback={graphqlUrl ? '' : undefined}
-          data-graphql={graphqlUrl ?? undefined}
-          data-variant={variant}
           data-height={String(height)}
           data-name={name}
         >
@@ -73,16 +69,13 @@ const fontSize = Math.round(height * 0.5);
       )}
     </a>
   ) : (
-    <span class:list={['duncit-mark', className]} data-brand-logo={variant}>
+    <span class:list={['duncit-mark', className]} data-brand-logo={variant} data-graphql={graphqlUrl ?? undefined}>
       {src ? (
         <img src={src} alt={name} style={`height:${height}px; width:auto`} loading={loading} />
       ) : (
         <span
           class="duncit-wordmark"
           style={`height:${height}px; padding-inline:${padding}px`}
-          data-brand-fallback={graphqlUrl ? '' : undefined}
-          data-graphql={graphqlUrl ?? undefined}
-          data-variant={variant}
           data-height={String(height)}
           data-name={name}
         >
@@ -122,54 +115,7 @@ const fontSize = Math.round(height * 0.5);
 </style>
 
 <script>
-  // The build's last chance was the build. This is the page's.
-  //
-  // A deployed image builds inside a container that may not reach the API, and
-  // when that happens every site ships the wordmark while the same page renders
-  // the real logo locally — which is exactly what was reported. So a wordmark
-  // that was left as a stand-in asks the browser for branding ONCE, and every
-  // stand-in on the page swaps together.
-  const stubs = [...document.querySelectorAll<HTMLElement>('[data-brand-fallback]')];
-  if (stubs.length > 0) {
-    const endpoint = stubs[0].dataset.graphql ?? '';
+  import { refreshBrandLogos } from './widgets/brand-logo';
 
-    const swap = (stub: HTMLElement, url: string) => {
-      const img = document.createElement('img');
-      img.src = url;
-      img.alt = stub.dataset.name ?? 'Duncit';
-      img.style.height = `${stub.dataset.height ?? 56}px`;
-      img.style.width = 'auto';
-      img.loading = 'lazy';
-      stub.replaceWith(img);
-    };
-
-    if (endpoint) {
-      fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          query:
-            'query WebsiteBrandingMark { branding { website_header_logo_url website_footer_logo_url } }',
-        }),
-      })
-        .then((res) => res.json())
-        .then((json) => {
-          const branding = json?.data?.branding;
-          if (!branding) return;
-          for (const stub of stubs) {
-            // The footer prefers its own logo, then the header's — the same
-            // rule FooterLogo applies at build time.
-            const url =
-              stub.dataset.variant === 'footer'
-                ? branding.website_footer_logo_url || branding.website_header_logo_url
-                : branding.website_header_logo_url;
-            if (url) swap(stub, url);
-          }
-        })
-        .catch(() => {
-          // No branding reachable from here either: the wordmark stays, which
-          // is a real Duncit mark and not a broken image.
-        });
-    }
-  }
+  refreshBrandLogos();
 </script>

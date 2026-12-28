@@ -25,7 +25,7 @@ export const POD_FORM_BUNDLE: NestedCatalogue = {
       // The template's own rules, mirroring the server's validateTemplate. The
       // price hint is the ordinary Payment section's — the template itself
       // carries no price: the host sets it when they assign themselves.
-      priceHint: 'GROSS price per person (incl. fee + GST). 1 – 1999 — an Auto Pod is never free.',
+      priceHint: 'GROSS price per person (incl. fee and any tax). 1 – 1999 — an Auto Pod is never free.',
       mediaRequired: 'At least one image is required',
       // The three steps of the template stepper, and its buttons.
       stepCategory: 'Pod category',
@@ -226,7 +226,7 @@ export const POD_FORM_BUNDLE: NestedCatalogue = {
       boundsHintRange: 'This activity needs at least {min}, and the space booked holds {max}.',
       noOfSpots: 'No. of spots',
       occurrence: 'Occurrence',
-      optionalVenueSideChargesEntryTable: 'Optional venue-side charges (entry, table, etc.) shown separately to users.',
+      optionalVenueSideChargesEntryTable: 'Charges guests pay at the venue (entry, table, etc.). Say who pays each one.',
       podType: 'Pod type',
       // Under the pod type when the venue is asked for free: Free is the only type.
       freeVenueTicket: 'The venue booking is free, so this pod is free too.',
@@ -241,6 +241,12 @@ export const POD_FORM_BUNDLE: NestedCatalogue = {
       label: 'Label',
       note: 'Note',
       title: 'Place charges',
+      whoPays: 'Who pays this charge?',
+      everyone: 'Every guest must pay',
+      onlyIfUsed: 'Only guests who use it',
+      // The preview's price when every guest also pays at the venue.
+      atVenue: '{amount} at venue',
+      pricePlusAtVenue: '{price} + {amount} at venue',
     },
     podSections: {
       aboutThisPod: 'About this Pod',
@@ -314,7 +320,7 @@ export const POD_FORM_BUNDLE: NestedCatalogue = {
           'With every spot filled, the ticket money is less than the venue costs. Raise the ticket price or the number of spots.',
         noEarningsTitle: 'The host earns nothing',
         noEarnings:
-          'After GST, fees, the venue and commissions the host earns nothing at this ticket price. The lowest ticket price that works is {price}.',
+          'After any tax, fees, the venue and commissions the host earns nothing at this ticket price. The lowest ticket price that works is {price}.',
         checkFailed: 'Could not project the earnings for this price. Try again.',
         retry: 'Try again',
         saveBlocked: 'Save stays off until the earnings projection says this pod works.',

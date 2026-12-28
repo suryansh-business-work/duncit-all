@@ -52,21 +52,23 @@ function uid(ctx: GraphQLContext) {
  * request resolves — keyed on the request's own context object.
  */
 const foodTaxDefaultsByRequest = new WeakMap<object, ReturnType<typeof getFoodTaxDefaults>>();
-const foodTaxFor = async (parent: FoodTaxOverride, ctx: GraphQLContext) => {
+type FoodTaxParent = FoodTaxOverride & { venue_gstin?: string | null };
+const foodTaxFor = async (parent: FoodTaxParent, ctx: GraphQLContext) => {
   let defaults = foodTaxDefaultsByRequest.get(ctx);
   if (!defaults) {
     defaults = getFoodTaxDefaults();
     foodTaxDefaultsByRequest.set(ctx, defaults);
   }
-  return effectiveFoodTax(parent, await defaults);
+  return effectiveFoodTax(parent, await defaults, parent.venue_gstin);
 };
 
 export const venueResolvers = {
   // What the venue's orders are priced with: its own GST while it overrides,
-  // otherwise Finance's default — resolved here so no client ever decides it.
+  // otherwise Finance's default, and 0 without its GSTIN — resolved here so no
+  // client ever decides it.
   VenueFoodOrdering: {
-    tax_mode: async (parent: FoodTaxOverride, _a: unknown, ctx: GraphQLContext) => (await foodTaxFor(parent, ctx)).tax_mode,
-    gst_pct: async (parent: FoodTaxOverride, _a: unknown, ctx: GraphQLContext) => (await foodTaxFor(parent, ctx)).gst_pct,
+    tax_mode: async (parent: FoodTaxParent, _a: unknown, ctx: GraphQLContext) => (await foodTaxFor(parent, ctx)).tax_mode,
+    gst_pct: async (parent: FoodTaxParent, _a: unknown, ctx: GraphQLContext) => (await foodTaxFor(parent, ctx)).gst_pct,
   },
   Venue: {
     // A booking offer's floor and response window: the venue's own setting,

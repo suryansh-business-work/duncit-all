@@ -40,11 +40,19 @@ export interface StoreFacetOption {
   slug: string;
 }
 
+/** Typed here, every listed breed, or what the products' own versions come in. */
+export type StoreFacetSource = 'OPTIONS' | 'BREEDS' | 'VARIANTS';
+
 export interface StoreFacet {
   id: string;
   name: string;
   slug: string;
   options: StoreFacetOption[];
+  source: StoreFacetSource;
+  /** A product with nothing chosen suits every option. */
+  blank_suits_all: boolean;
+  /** Empty = every pet. */
+  pet_type_ids: string[];
   sort_order: number;
   is_active: boolean;
 }
@@ -97,6 +105,9 @@ const FACET_FIELDS = `
     label
     slug
   }
+  source
+  blank_suits_all
+  pet_type_ids
   sort_order
   is_active
 `;

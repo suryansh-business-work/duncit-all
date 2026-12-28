@@ -20,6 +20,7 @@ import {
 import { studioOptionTarget } from '@/components/studio-options/studioOptionTarget';
 import { VenueRequestsWaitingDocument } from '@/graphql/studio-menu';
 import { usePublicFeatureFlags } from '@/hooks/useFeatureFlag';
+import { useHiddenVenueFlags } from '@/hooks/useHiddenVenueOptions';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { MenuStackRoute, RootStackParamList } from '@/navigation/types';
 import { graphqlRequest } from '@/services/graphql.client';
@@ -56,8 +57,11 @@ export function useStudioMenu(
   const [recent, setRecent] = useState<string[]>([]);
   const [recentShown, setRecentShown] = useState(true);
   const [venueWaiting, setVenueWaiting] = useState(0);
-  // An option whose Admin app flag is off is hidden here and in the search.
-  const appFlags = usePublicFeatureFlags();
+  // An option whose Admin app flag is off, or that the venue owner switched off
+  // on Choose features, is hidden here and in the search.
+  const serverFlags = usePublicFeatureFlags();
+  const hidden = useHiddenVenueFlags(roles);
+  const appFlags = useMemo(() => [...(serverFlags ?? []), ...hidden], [serverFlags, hidden]);
   const items = useMemo(
     () => studioOptionsFor(mode, roles, { autoPods, appFlags }),
     [mode, roles, autoPods, appFlags],

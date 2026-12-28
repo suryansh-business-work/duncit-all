@@ -84,6 +84,9 @@ async function seedLocation() {
 
 const missingId = () => String(new Types.ObjectId());
 
+/** What a venue must have before it may be approved (its category is set per test). */
+const readyToApprove = () => ({ location_id: new Types.ObjectId(), venue_type: 'Studio', capacity: 40 });
+
 describe('approve', () => {
   it('refuses a venue that does not exist', async () => {
     await expect(venueService.approve(missingId())).rejects.toThrow('Venue not found');
@@ -98,6 +101,7 @@ describe('approve', () => {
       owner_name: 'Olu',
       owner_email: 'olu@example.com',
       venue_category: { sub_category_name: 'Box Cricket' },
+      ...readyToApprove(),
     });
 
     const out = await venueService.approve(String(v._id), 'Docs verified', ['  wifi ', '', 'parking']);
@@ -137,6 +141,7 @@ describe('approve', () => {
         { category_name: 'Wellness' },
         { sub_category_name: 'Yoga' },
       ],
+      ...readyToApprove(),
     });
 
     await venueService.approve(String(v._id));
@@ -146,6 +151,25 @@ describe('approve', () => {
       event: 'VENUE_NEW_REQUESTED',
       params: ['Olu', 'Rooftop Hall', 'Box Cricket, Yoga'],
     });
+  });
+
+  it('refuses a venue with no city, category, type or capacity, names them, and changes nothing', async () => {
+    const owner = await makeOwner();
+    const v = await VenueModel.create({ owner_user_id: owner._id, status: 'SUBMITTED', venue_name: 'Bare Hall' });
+
+    await expect(venueService.approve(String(v._id), 'Looks fine')).rejects.toMatchObject({
+      message: 'This venue cannot be approved yet. Fill first: city, category, venue type, capacity',
+      extensions: {
+        code: 'BAD_USER_INPUT',
+        reason: 'VENUE_SETUP_INCOMPLETE',
+        missing: ['CITY', 'CATEGORY', 'VENUE_TYPE', 'CAPACITY'],
+      },
+    });
+
+    const after = await VenueModel.findById(v._id);
+    expect(after).toMatchObject({ status: 'SUBMITTED', approved_at: null });
+    expect(assignRoles).not.toHaveBeenCalled();
+    expect(notifyMany).not.toHaveBeenCalled();
   });
 
   it('re-approving keeps notes and tags it was not given, and sends no second welcome', async () => {
@@ -285,6 +309,9 @@ describe('adminUpdate', () => {
       step_completed: 1,
       gstin: 'KEEP',
       tags: ['keep'],
+      venue_type: 'Studio',
+      capacity: 40,
+      venue_category: { sub_category_name: 'Box Cricket' },
     });
 
     const out = await venueService.adminUpdate(String(v._id), {
@@ -308,6 +335,25 @@ describe('adminUpdate', () => {
     expect(out.approved_at).not.toBeNull();
     expect(out.documents).toHaveLength(1);
     expect(assignRoles).toHaveBeenCalledWith(String(owner._id), ['USER', 'VENUE_OWNER']);
+  });
+
+  it('refuses to approve through an edit while the capacity is missing, but still edits an approved one', async () => {
+    await seedLocation();
+    const owner = await makeOwner();
+    const bare = { owner_user_id: owner._id, venue_type: 'Studio', venue_category: { sub_category_name: 'Yoga' } };
+    const edit = { step1: { city: 'Pune' }, step2: {}, step3, status: 'APPROVED' };
+
+    const waiting = await VenueModel.create({ ...bare, status: 'SUBMITTED' });
+    await expect(venueService.adminUpdate(String(waiting._id), edit)).rejects.toMatchObject({
+      extensions: { reason: 'VENUE_SETUP_INCOMPLETE', missing: ['CAPACITY'] },
+    });
+    expect((await VenueModel.findById(waiting._id))?.status).toBe('SUBMITTED');
+
+    const approved = await VenueModel.create({ ...bare, status: 'APPROVED' });
+    await expect(venueService.adminUpdate(String(approved._id), edit)).resolves.toMatchObject({
+      status: 'APPROVED',
+      owner_name: 'Ravi',
+    });
   });
 
   it('SUBMITTED stamps a submission date once; REJECTED keeps its date; no status leaves it alone', async () => {

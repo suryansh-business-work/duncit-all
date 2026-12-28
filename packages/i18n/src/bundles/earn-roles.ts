@@ -85,7 +85,7 @@ export const EARN_ROLES_BUNDLE: NestedCatalogue = {
         tool3Text: 'See who has booked and mark attendance from your phone.',
         tool4Title: 'Track earnings',
         tool4Text: 'See what each pod made and when your share is settled.',
-        earningsText: 'You set the ticket price. Each ticket is split between you, the venue, the club if your pod runs under one, Duncit’s fee and government tax (GST).',
+        earningsText: 'You set the ticket price. Each ticket is split between you, the venue, the club if your pod runs under one, Duncit’s fee and any government tax that applies.',
         earningsPoint1: 'Tickets are paid up front, when people book',
         earningsPoint2: 'Your share is settled to your bank account after the pod',
         earningsPoint3: 'You can see how each ticket is split in the app',

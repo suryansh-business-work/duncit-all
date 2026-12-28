@@ -1,5 +1,5 @@
 import { gql } from '@apollo/client';
-import type { VenueFoodLicences, VenueFoodTaxMode } from '@duncit/utils';
+import type { VenueFoodLicences, VenueFoodTaxMode, VenueSetupProgressView } from '@duncit/utils';
 
 /** The whole venue record, read-only. The admin console never writes a venue —
  * approvals and edits live in the Onboarding portal — so this is one query with
@@ -11,6 +11,17 @@ export const VENUE_DETAIL = gql`
       venue_no
       owner_user_id
       step_completed
+      setup_progress {
+        percent
+        ready
+        sections {
+          key
+          required
+          done
+          total
+          missing
+        }
+      }
       venue_name
       venue_type
       status
@@ -292,6 +303,8 @@ export interface AdminVenueDetail {
   venue_no?: string | null;
   owner_user_id: string;
   step_completed: number;
+  /** What is filled and what is missing; absent on a fixture or an answer from before it existed. */
+  setup_progress?: VenueSetupProgressView | null;
   venue_name: string;
   venue_type: string;
   status: VenueStatus;

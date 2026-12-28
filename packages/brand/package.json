@@ -62,6 +62,8 @@
     "./widgets/faq": "./src/widgets/faq.ts",
     "./widgets/help-center": "./src/widgets/help-center.ts",
     "./widgets/grievance-form": "./src/widgets/grievance-form.ts",
+    "./widgets/grievance-track": "./src/widgets/grievance-track.ts",
+    "./widgets/legal-details": "./src/widgets/legal-details.ts",
     "./widgets/venue-kit-interest": "./src/widgets/venue-kit-interest.ts",
     "./widgets/plan-request": "./src/widgets/plan-request.ts",
     "./widgets/policy-list": "./src/widgets/policy-list.ts",
@@ -73,6 +75,7 @@
     "./SearchButton.astro": "./src/SearchButton.astro",
     "./HeaderLinks.astro": "./src/HeaderLinks.astro",
     "./widgets/header-links": "./src/widgets/header-links.ts",
+    "./widgets/brand-logo": "./src/widgets/brand-logo.ts",
     "./cms-design": "./src/cms-design.ts"
   },
   "files": [

@@ -175,7 +175,7 @@ describe('listSavedPods', () => {
       seats_available: 7,
       pod_date_time: '2026-11-01T06:00:00.000Z',
       pod_amount: 100,
-      place_charges: [{ label: 'Court', amount: 50, note: null }],
+      place_charges: [{ label: 'Court', amount: 50, note: null, is_mandatory: null }],
       product_requests: [
         { product_id: String(productId), product_name: 'Water', unit_cost: 20, quantity: 3, total_cost: 60 },
       ],

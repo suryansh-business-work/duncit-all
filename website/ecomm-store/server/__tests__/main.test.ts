@@ -110,4 +110,11 @@ describe('the HTML server', () => {
     expect(page.html).toContain('<h1>Kibble</h1>');
     expect(page.html).toContain(SCRIPT);
   });
+
+  it('answers the plain shell when the page’s head cannot be asked for, or there is no address at all', async () => {
+    mocks.headFor.mockRejectedValue(new Error('API down'));
+    expect(await request('/p/nothing')).toMatchObject({ status: 200 });
+    mocks.headFor.mockResolvedValue(null);
+    expect((await request(undefined as never)).html).toContain('Loading');
+  });
 });

@@ -4,9 +4,18 @@ import { requireAuth } from '@middleware/rbac';
 import { ProductOrderModel } from '@modules/commerce/productOrder/productOrder.model';
 import { paymentService } from '@modules/finance/payment/payment.service';
 import { productReviewService } from '@modules/venues/productReview/productReview.service';
-import { storeCatalogService, type StoreSearchInput } from './store.catalog.service';
+import { listedFilter, storeCatalogService, type StoreSearchInput } from './store.catalog.service';
+import { StoreProductModel } from './storeProduct.model';
 import { storeStorefrontService } from './store.storefront.service';
 import { storePetPods } from './store.petPods.service';
+import { storeLiveBanners } from './store.banners.service';
+import { submitFeedback } from './store.feedback.service';
+import { storeBlogPost, storeBlogPosts } from './store.blog.service';
+import { myBreedVotes, nameBreed, storeBreeds, voteBreed } from './store.breeds.service';
+import { storeComboBySlug, storeCombos } from './store.combos.service';
+import { storeCoupons } from './store.coupons.service';
+import { claimStoreOffer, storeOfferPopup } from './store.offer.service';
+import { cartSuggestions, pairsOf } from './store.pairs.service';
 import { storeCartService } from './store.cart.service';
 import {
   storeCheckoutService,
@@ -16,7 +25,6 @@ import {
 import { storeOrderService } from './store.order.service';
 import { storeReturnService, type ReturnRequestInput } from './store.return.service';
 import { storeAutoshipService } from './store.autoship.service';
-import { ticketFromStore } from '@modules/support/ticket/ticket.fromStore';
 import { badInput, forbidden, notFound, sameSecret, toObjectId } from './store.shared';
 
 /**
@@ -41,18 +49,15 @@ async function buyerOrder(ctx: Ctx, orderNo: string, accessKey?: string | null) 
   forbidden('This order link is not valid');
 }
 
-/** A review is for goods the reviewer actually received from the store. */
-async function assertPurchased(userId: string, productId: string) {
-  const id = toObjectId(productId);
-  const bought = id
-    ? await ProductOrderModel.exists({
-        channel: 'PET_STORE',
-        buyer_id: new Types.ObjectId(userId),
-        fulfilment_status: 'DELIVERED',
-        'line_items.product_id': id,
-      })
-    : null;
-  if (!bought) badInput('You can review a product once it has been delivered to you');
+/** Whether the store delivered this product to them: their review carries "Verified buyer". */
+async function hasReceived(userId: string, productId: string) {
+  const order = await ProductOrderModel.exists({
+    channel: 'PET_STORE',
+    buyer_id: new Types.ObjectId(userId),
+    fulfilment_status: 'DELIVERED',
+    'line_items.product_id': toObjectId(productId),
+  });
+  return order !== null;
 }
 
 export const storeResolvers = {
@@ -61,7 +66,18 @@ export const storeResolvers = {
     storeNavigation: () => storeStorefrontService.navigation(),
     storeHome: () => storeStorefrontService.home(),
     storePageSections: (_p: unknown, a: { page?: string | null }) => storeStorefrontService.pageSections(a.page),
-    storePetPods: (_p: unknown, a: { limit?: number | null }) => storePetPods(a.limit),
+    storeBanners: () => storeLiveBanners(),
+    storeBlogPosts: (_p: unknown, a: { limit?: number | null }) => storeBlogPosts(Math.min(Math.max(a.limit ?? 60, 1), 60)),
+    storeBlogPost: (_p: unknown, a: { slug: string }) => storeBlogPost(a.slug),
+    storeCombos: () => storeCombos(),
+    storeCombo: (_p: unknown, a: Args) => storeComboBySlug(a.slug),
+    storeOfferPopup: () => storeOfferPopup(),
+    storeProductPairs: (_p: unknown, a: Args) => pairsOf(a.product_id),
+    storeCartSuggestions: (_p: unknown, a: Args, ctx: Ctx) => cartSuggestions(ctx, a.cart_token),
+    storeCoupons: () => storeCoupons(),
+    storeBreeds: () => storeBreeds(),
+    storeMyBreeds: (_p: unknown, a: Args, ctx: Ctx) => myBreedVotes(ctx),
+    storePetPods: (_p: unknown, a: { limit?: number | null; include_past?: boolean | null }) => storePetPods(a.limit, a.include_past),
     storeSearch: (_p: unknown, a: { input: StoreSearchInput }) => storeCatalogService.search(a.input ?? {}),
     storeProduct: (_p: unknown, a: Args) => storeCatalogService.productBySlug(a.slug),
     storeProductsByIds: (_p: unknown, a: Args) => storeCatalogService.productsByIds(a.ids ?? []),
@@ -103,6 +119,11 @@ export const storeResolvers = {
   Mutation: {
     storeAddToCart: (_p: unknown, a: Args, ctx: Ctx) =>
       storeCartService.add(ctx, a.cart_token, a.product_id, a.variant_id ?? '', a.qty),
+    storeAddComboToCart: (_p: unknown, a: Args, ctx: Ctx) => storeCartService.addCombo(ctx, a.cart_token, a.combo_id),
+    storeRemoveComboFromCart: (_p: unknown, a: Args, ctx: Ctx) => storeCartService.removeCombo(ctx, a.cart_token, a.combo_id),
+    storeClaimOffer: (_p: unknown, a: Args, ctx: Ctx) => claimStoreOffer(ctx, a.input),
+    storeVoteBreed: (_p: unknown, a: Args, ctx: Ctx) => voteBreed(ctx, a.breed_id, a.voted),
+    storeNameBreed: (_p: unknown, a: Args, ctx: Ctx) => nameBreed(ctx, a.name, a.pet),
     storeSetCartQty: (_p: unknown, a: Args, ctx: Ctx) =>
       storeCartService.setQty(ctx, a.cart_token, a.product_id, a.variant_id ?? '', a.qty),
     storeClearCart: (_p: unknown, a: Args, ctx: Ctx) => storeCartService.clear(ctx, a.cart_token),
@@ -113,7 +134,6 @@ export const storeResolvers = {
     storeSubscribeStockAlert: (_p: unknown, a: Args, ctx: Ctx) =>
       storeCartService.subscribeStockAlert(ctx, a.product_id, a.variant_id ?? null, a.email),
     storeRecordView: (_p: unknown, a: Args) => storeCatalogService.recordView(a.product_id),
-    storeCreateSupportTicket: (_p: unknown, a: Args, ctx: Ctx) => ticketFromStore(ctx.user?.id ?? null, a.input ?? {}),
     storeRequestCodOtp: (_p: unknown, a: Args, ctx: Ctx) =>
       storeCheckoutService.requestCodOtp(ctx, a.cart_token, a.phone_extension, a.phone_number),
     storeVerifyCodOtp: (_p: unknown, a: Args) => storeCheckoutService.verifyCodOtp(a.challenge_id, a.code),
@@ -126,9 +146,11 @@ export const storeResolvers = {
       storeReturnService.request(ctx, a.input),
     storeSubmitReview: async (_p: unknown, a: Args, ctx: Ctx) => {
       const user = requireAuth(ctx);
-      await assertPurchased(user.id, a.input?.product_id);
-      return productReviewService.create(user.id, a.input);
+      const listed = await StoreProductModel.exists(listedFilter({ _id: toObjectId(a.input.product_id) }));
+      if (!listed) badInput('That product is not in the store');
+      return productReviewService.create(user.id, a.input, await hasReceived(user.id, a.input.product_id));
     },
+    storeSubmitFeedback: (_p: unknown, a: Args, ctx: Ctx) => submitFeedback(requireAuth(ctx).id, a.input),
     storeCreateSubscription: (_p: unknown, a: Args, ctx: Ctx) => storeAutoshipService.create(ctx, a.input),
     storeUpdateSubscription: (_p: unknown, a: Args, ctx: Ctx) => storeAutoshipService.update(ctx, a.id, a.input ?? {}),
     storePauseSubscription: (_p: unknown, a: Args, ctx: Ctx) => storeAutoshipService.pause(ctx, a.id, a.paused),

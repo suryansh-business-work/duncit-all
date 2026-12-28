@@ -25,6 +25,7 @@ import { StoreProductModel } from '../../storeProduct.model';
 import { StoreSettingsModel } from '../../storeSettings.model';
 import { StoreServiceablePincodeModel } from '../../storeServiceablePincode.model';
 import { StoreSubscriptionModel } from '../../storeSubscription.model';
+import { appDate } from '@utils/app-time';
 import { storeAutoshipService } from '../../store.autoship.service';
 
 /**
@@ -314,6 +315,82 @@ describe('storeAutoshipService.runDue — reminders', () => {
   });
 });
 
+describe('storeAutoshipService.remindUpcoming — the notice before an automatic order', () => {
+  const inTwoDays = () => new Date(Date.now() + 2 * DAY);
+
+  it('emails the buyer once, with the date, the full cost today and where to cancel', async () => {
+    await openStore();
+    const buyer = await seedBuyer();
+    const product = await seedProduct();
+    const next = inTwoDays();
+    const sub = await seedSub(buyer._id, product._id, { next_run_at: next });
+
+    expect(await storeAutoshipService.remindUpcoming()).toBe(1);
+    expect(await storeAutoshipService.remindUpcoming()).toBe(0);
+
+    expect(mockMail).toHaveBeenCalledTimes(1);
+    expect(mockMail).toHaveBeenCalledWith({
+      to: 'asha.verma@example.com',
+      subject: 'Your next Drools Adult Chicken 3 kg order is on its way soon',
+      template: 'store-autoship-upcoming',
+      category: 'transactional',
+      vars: {
+        name: 'Asha',
+        product_name: 'Drools Adult Chicken 3 kg',
+        order_on: appDate(next),
+        qty: '2',
+        frequency: '4',
+        total: '₹1702',
+        autoship_url: 'https://ecomm.example.test/autoship',
+      },
+    });
+    const after = (await StoreSubscriptionModel.findById(sub._id).lean())!;
+    expect(after.events.map((e) => e.action)).toEqual(['REMINDED']);
+    expect(after.next_run_at!.getTime()).toBe(next.getTime());
+    expect(await PaymentModel.countDocuments()).toBe(0);
+  });
+
+  it('sends once when two sweeps overlap', async () => {
+    await openStore();
+    const product = await seedProduct();
+    await seedSub(new Types.ObjectId(), product._id, { next_run_at: inTwoDays() });
+    const counts = await Promise.all([storeAutoshipService.remindUpcoming(), storeAutoshipService.remindUpcoming()]);
+    expect(counts[0] + counts[1]).toBe(1);
+    expect(mockMail).toHaveBeenCalledTimes(1);
+  });
+
+  it('leaves alone a far-off, due, paused or reminder-only cycle, and everything when Autoship is off', async () => {
+    await openStore();
+    const product = await seedProduct();
+    const user = new Types.ObjectId();
+    await seedSub(user, product._id, { next_run_at: new Date(Date.now() + 5 * DAY) });
+    await seedSub(user, product._id);
+    await seedSub(user, product._id, { next_run_at: inTwoDays(), status: 'PAUSED' });
+    await seedSub(user, product._id, { next_run_at: inTwoDays(), mode: 'REMIND' });
+    expect(await storeAutoshipService.remindUpcoming()).toBe(0);
+
+    await seedSub(user, product._id, { next_run_at: inTwoDays() });
+    await openStore({ autoship_enabled: false });
+    expect(await storeAutoshipService.remindUpcoming()).toBe(0);
+    expect(mockMail).not.toHaveBeenCalled();
+  });
+
+  it('still warns, without a figure, when the order cannot be priced, and tries again after a failed email', async () => {
+    await openStore();
+    const product = await seedProduct({ inventory_count: 0 });
+    const sub = await seedSub(new Types.ObjectId(), product._id, { next_run_at: inTwoDays() });
+    mockMail.mockRejectedValueOnce(new Error('SMTP down'));
+
+    expect(await storeAutoshipService.remindUpcoming()).toBe(0);
+    expect((await StoreSubscriptionModel.findById(sub._id).lean())!).toMatchObject({ reminded_for: null, events: [] });
+
+    expect(await storeAutoshipService.remindUpcoming()).toBe(1);
+    expect(mockMail).toHaveBeenLastCalledWith(
+      expect.objectContaining({ vars: expect.objectContaining({ total: 'We cannot price it right now. Open your subscriptions to check it.' }) })
+    );
+  });
+});
+
 describe('storeAutoshipService console', () => {
   it('pages every subscription for the console, soonest first, filterable by status', async () => {
     const product = await seedProduct();
@@ -357,6 +434,25 @@ describe('storeAutoshipService console', () => {
 
     const events = (await StoreSubscriptionModel.findById(id).lean())!.events.map((e) => e.action);
     expect(events).toEqual(['ADMIN_ACTIVE', 'ADMIN_PAUSED', 'ADMIN_CANCELLED']);
+  });
+
+  it.each(['ACTIVE', 'PAUSED'] as const)('never lets staff move a subscription its buyer cancelled to %s', async (status) => {
+    const product = await seedProduct();
+    const sub = await seedSub(new Types.ObjectId(), product._id, {
+      status: 'CANCELLED',
+      next_run_at: null,
+      events: [{ action: 'ADMIN_CANCELLED' }, { action: 'ADMIN_ACTIVE' }, { action: 'CANCELLED' }],
+    });
+    await expect(storeAutoshipService.adminSetStatus(String(sub._id), status)).rejects.toThrow('The customer cancelled this subscription');
+    expect(await StoreSubscriptionModel.findById(sub._id).lean()).toMatchObject({ status: 'CANCELLED', next_run_at: null });
+  });
+
+  it('lets staff undo their own cancellation, but treats one with no record as the buyer’s', async () => {
+    const product = await seedProduct();
+    const own = await seedSub(new Types.ObjectId(), product._id, { status: 'CANCELLED', events: [{ action: 'ADMIN_CANCELLED' }] });
+    expect((await storeAutoshipService.adminSetStatus(String(own._id), 'ACTIVE')).status).toBe('ACTIVE');
+    const unknown = await seedSub(new Types.ObjectId(), product._id, { status: 'CANCELLED' });
+    await expect(storeAutoshipService.adminSetStatus(String(unknown._id), 'ACTIVE')).rejects.toThrow('Only they can start a new one');
   });
 
   it('keeps a future cycle when re-activating, and refuses an unknown status or subscription', async () => {

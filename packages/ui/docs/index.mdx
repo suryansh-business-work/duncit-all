@@ -727,7 +727,8 @@ below `seats_taken`.
 The pod shop, the product page, the cart, a venue's food menu and the store each had their own
 "add" button and their own stepper. They are one control now: a round "+" until the product is
 in the cart, then — in the same spot — a pill holding a bin while one unit is there, a minus
-from two up, the count, and a "+" that stops at the stock.
+from two up, the count, and a "+" that stops at the stock. Pass `min` when some units must stay (a
+product inside a set in the cart): the minus stops there and is never a bin.
 
 ```tsx
 import { CartControlNoticeChip, CartQuantityControl, useCartControlNotice } from '@duncit/ui';
@@ -1037,6 +1038,19 @@ import { TranscriptBubble } from '@duncit/ui';
 | `speaker` | `AGENT` on the right, anything else on the left |
 | `text`, `at` | the words, and the ISO time (left out when null) |
 | `agentLabel`, `leadLabel` | who spoke, translated |
+
+## `PartnerMcpConnections` — connect Claude or ChatGPT to a partner's studio
+
+The MCP page of the Partners console and mWeb below its header: what MCP is and how it stays safe, then one card
+per studio connector the partner holds, ready to copy into an AI app or locked with the reason. The page reads
+`myPartnerMcpConnectors` and passes the rows; the words and snippets come from `@duncit/utils`
+(`partner-mcp-connect`), which the native apps' `McpScreen` draws too.
+
+| Prop | What it is |
+| --- | --- |
+| `connectors` | the rows; `undefined` until they load |
+| `failed` / `onRetry` | the read failed, and how to try again |
+| `plansAction` | the control beside "comes with the AI Smart Plus plan" |
 
 ## `DetailsDrawer`, `CopyButton` and `CodeBlock` — a row's details, and text to copy
 

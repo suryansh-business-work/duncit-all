@@ -117,6 +117,10 @@ const BY_CATEGORY: Record<EmailCategory, string[]> = {
     'grievance-in-review',
     'grievance-resolved',
     'grievance-rejected',
+    'store-grievance-received',
+    'store-grievance-in-review',
+    'store-grievance-resolved',
+    'store-grievance-rejected',
     'policy-acceptance',
     'policy-updated',
     // Goes to the counterparty of a contract, who is not staff.

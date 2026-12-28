@@ -274,19 +274,23 @@ describe('useCheckout', () => {
     const { result } = renderHook(() => useCheckout('p1'));
     await waitFor(() => expect(result.current.isLoading).toBe(false));
     await act(async () => {
-      await result.current.pay(values, 450, 'TEN');
+      await result.current.pay(values, 500, 'TEN', 0, [], 450);
     });
     expect(mockRequest).toHaveBeenCalledWith(
       MobileDummyCheckoutDocument,
-      expect.objectContaining({ input: expect.objectContaining({ coupon_code: 'TEN' }) }),
+      expect.objectContaining({
+        input: expect.objectContaining({ coupon_code: 'TEN', expected_total: 450 }),
+      }),
       { auth: true },
     );
     await act(async () => {
-      await result.current.createRazorpayOrder(values, 450, 'TEN');
+      await result.current.createRazorpayOrder(values, 500, 'TEN', 0, [], 450);
     });
     expect(mockRequest).toHaveBeenCalledWith(
       MobileCreateRazorpayOrderDocument,
-      expect.objectContaining({ input: expect.objectContaining({ coupon_code: 'TEN' }) }),
+      expect.objectContaining({
+        input: expect.objectContaining({ coupon_code: 'TEN', expected_total: 450 }),
+      }),
       { auth: true },
     );
   });

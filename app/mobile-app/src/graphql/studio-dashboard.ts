@@ -82,6 +82,27 @@ export const VenueDashboardDocument = gql(`
   }
 `);
 
+/** How far each of the owner's venues is set up. Its own query, so the
+ * dashboard still loads if this one fails. mWeb twin: MyVenuesSetup. */
+export const VenuesSetupDocument = gql(`
+  query MobileVenuesSetup {
+    myVenues {
+      id
+      setup_progress {
+        percent
+        ready
+        sections {
+          key
+          required
+          done
+          total
+          missing
+        }
+      }
+    }
+  }
+`);
+
 /** Venue Earnings — summary tiles + payout history across the owner's venues. */
 export const VenueEarningsDocument = gql(`
   query MobileVenueEarnings {

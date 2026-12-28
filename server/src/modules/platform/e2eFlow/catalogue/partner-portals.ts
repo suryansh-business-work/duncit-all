@@ -4983,7 +4983,7 @@ export const PARTNER_PORTAL_FLOWS: readonly CatalogueFlow[] = [
           ['Turn on "Auto-Cancel Finance-Negative Pods"', 'Caption "On — loss-making pods inside their venue’s cancellation trigger are cancelled and refunded automatically."'],
           ['Set "Auto-Cancel Lead Window (Hours)" to 24 and Save', '"Pod settings saved"'],
           ['Set "Cancellation Risk Alerts (Every N Hours)" to 200', 'Warning "Enter a whole number between 1 and 168."'],
-          ['Turn on "Hold cancellation refunds until the pod starts"', 'Caption says a cancellation schedules its refunds for the pod start'],
+          ['Turn on "Hold cancellation refunds while the pod can be reopened"', 'Caption says refunds go out when the pod starts, or at the end of the refund window if that is sooner'],
         ],
       },
       {

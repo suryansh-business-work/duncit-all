@@ -46,6 +46,7 @@ export interface IAutoPodPlaceCharge {
   label: string;
   amount: number;
   note: string | null;
+  is_mandatory?: boolean | null;
 }
 
 /** A Duncit product the admin attached to the template — id + quantity only;
@@ -205,6 +206,7 @@ const placeChargeSchema = new Schema<IAutoPodPlaceCharge>(
     label: { type: String, required: true, trim: true, maxlength: 80 },
     amount: { type: Number, required: true, min: 0, max: 100000 },
     note: { type: String, default: null, trim: true, maxlength: 200 },
+    is_mandatory: { type: Boolean, default: null },
   },
   { _id: false }
 );

@@ -274,6 +274,9 @@ describe('BackoutRefundDetailPage', () => {
     expect(screen.getByText('+91 9876543210')).toBeInTheDocument();
     expect(screen.getByText('u1')).toBeInTheDocument();
 
+    // The day Finance must pay it by.
+    expect(screen.getByText('Refund due by').parentElement).toHaveTextContent(/2024/);
+
     // Replacement card — who closed this Backout.
     expect(screen.getByText('Priya')).toBeInTheDocument();
     expect(screen.getByText('priya@x.com')).toBeInTheDocument();

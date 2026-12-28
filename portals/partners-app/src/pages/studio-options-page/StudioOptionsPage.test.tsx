@@ -31,7 +31,7 @@ const flagsMock = (autoPods: boolean, off: string[] = []): MockedResponse => ({
 const optionLinks = () => screen.queryAllByTestId(/^studio-option-item-/);
 
 describe('StudioOptionsPage', () => {
-  it('lists every Host option under its group, as a link with its hint, then Help, Gig Jobs and Earn', async () => {
+  it('lists every Host option under its group, as a link with its hint, then MCP, Help, Gig Jobs and Earn', async () => {
     renderWithProviders(<StudioOptionsPage mode="HOST" />, {
       mocks: [flagsMock(false)],
       user: partnerUser({ roles: ['USER', 'HOST'] }),
@@ -43,9 +43,9 @@ describe('StudioOptionsPage', () => {
     await screen.findByText('Start a new pod in a few steps');
     expect(optionLinks().map((link) => link.getAttribute('href'))).toEqual([
       ...expected.map((o) => o.portal),
-      '/faqs', '/support', '/policies', '/gigs', '/gigs/new', '/gigs/mine', '/earn',
+      '/mcp', '/faqs', '/support', '/policies', '/gigs', '/gigs/new', '/gigs/mine', '/earn',
     ]);
-    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['Insights', 'Pods', 'Requests', 'Profile', 'Finance', 'Help', 'Gig Jobs', 'Earn']);
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['Insights', 'Pods', 'Requests', 'Profile', 'Finance', 'AI assistant', 'Help', 'Gig Jobs', 'Earn']);
     expect(screen.getByTestId('studio-option-item-publish').textContent).toContain('Publish Your Host Page');
     expect(screen.queryByText('Auto Pods')).toBeNull();
   });

@@ -4,7 +4,7 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 
 import { NAVIGATION, PET, SETTINGS, aisle, card, cards, petPod, searchPage, section, sectionItem } from '../../../__tests__/support/fixtures';
 import { openStore, setUpStoreApp, signInAs, type Answers } from '../../../__tests__/support/store-app';
-import type { StoreHomeSection } from '../../../graphql/catalog';
+import type { StoreHomeSection, StoreSearchInput } from '../../../graphql/catalog';
 
 setUpStoreApp();
 
@@ -12,13 +12,9 @@ const openHome = (sections: StoreHomeSection[], answers: Answers = {}) => openSt
 const region = (name: string) => screen.findByRole('region', { name });
 
 describe('the home page', () => {
-  it('names the store in its one h1 and ends with the five roles to book a call for', async () => {
+  it('names the store in its one h1', async () => {
     await openHome([]);
-    await screen.findByTestId('onboarding-meeting');
-    expect(screen.getAllByRole('heading', { level: 1 }).map((h) => h.textContent)).toEqual(['Duncit Pet Store']);
-    const roles = within(await screen.findByTestId('onboarding-meeting')).getAllByRole('link');
-    expect(roles).toHaveLength(5);
-    for (const link of roles) expect(link.getAttribute('target')).toBe('_blank');
+    expect((await screen.findAllByRole('heading', { level: 1 })).map((h) => h.textContent)).toEqual(['Duncit Pet Store']);
   });
 
   it('says why when its sections cannot load', async () => {
@@ -68,6 +64,43 @@ describe('HERO_SLIDER', () => {
     expect(screen.getByRole('button', { name: /slide 1/i }).getAttribute('aria-current')).toBe('true');
     await user.click(screen.getByRole('button', { name: /previous/i }));
     expect(second.hasAttribute('inert')).toBe(false);
+  });
+
+  it('names every slide on its tab, and fills the line of the one showing while it moves on by itself', async () => {
+    const { user } = await openHome([section('HERO_SLIDER', { items: [slides[0], sectionItem('two', { title: 'Second title' }), sectionItem('bare', { title: '' })] })]);
+    const tab = async (name: string) => (await screen.findByRole('button', { name })) as HTMLElement;
+    expect((await tab('New here. Show slide 1')).textContent).toBe('New here');
+    expect((await tab('Second title. Show slide 2')).textContent).toBe('Second title');
+    const filling = () => getComputedStyle(screen.getByTestId('hero-progress')).animation;
+    expect(filling()).toContain('6000ms');
+    await user.click(screen.getByRole('button', { name: /pause/i }));
+    expect(filling()).toBe('');
+    await user.click(await tab('Show slide 3'));
+    expect(within(await tab('Show slide 3')).getByTestId('hero-progress')).toBeTruthy();
+  });
+
+  it('says what a slide’s product costs, and its picture opens it too', async () => {
+    const products = [card('harness', { price: 799, mrp: 999, has_variants: true }), card('bowl', { price: 249, mrp: 0 })];
+    await openHome([section('HERO_SLIDER', { products, items: [sectionItem('a', { title: 'Pulls?', link: '/p/harness', cta_label: 'See it' }), sectionItem('b', { title: 'Hungry?', link: '/p/bowl' }), sectionItem('c', { title: 'Breeds', link: '/breeds' })] })]);
+    const first = await screen.findByRole('group', { name: '1 of 3' });
+    expect(within(first).getByText('From ₹799')).toBeTruthy();
+    expect(within(first).getByText(/₹999/)).toBeTruthy();
+    expect(within(first).getAllByRole('link')).toHaveLength(1);
+    expect(first.querySelector('img')?.closest('a')?.getAttribute('href')).toBe('/p/harness');
+    const second = screen.getByRole('group', { name: '2 of 3', hidden: true });
+    expect(within(second).getByText('₹249')).toBeTruthy();
+    expect(screen.getByRole('group', { name: '3 of 3', hidden: true }).textContent).toBe('Breeds');
+  });
+
+  it('does not open a slide the mouse only swiped', async () => {
+    await openHome([section('HERO_SLIDER', { items: [sectionItem('a', { title: 'One', link: '/breeds' }), sectionItem('b', { title: 'Two', link: '/deals' })] })]);
+    const first = await screen.findByRole('group', { name: '1 of 2' });
+    const link = first.querySelector('img')?.closest('a') as HTMLElement;
+    fireEvent.pointerDown(link, { clientX: 200, clientY: 0 });
+    fireEvent.pointerUp(link, { clientX: 80, clientY: 0 });
+    expect(fireEvent.click(link)).toBe(false);
+    expect(first.hasAttribute('inert')).toBe(true);
+    expect(globalThis.location.pathname).not.toBe('/breeds');
   });
 
   it('can be stopped and started again', async () => {
@@ -179,8 +212,8 @@ describe('product rails', () => {
   });
 
   it('leave no empty band behind', async () => {
-    await openHome([section('PRODUCT_SLIDER', { title: 'Empty rail' }), section('COLLECTION_CAROUSEL', { title: 'Empty collection' }), section('CATEGORY_ICONS', { title: 'Empty icons' }), section('CATEGORY_GRID', { title: 'Empty grid' }), section('BRANDS', { title: 'Empty brands' }), section('RANGE_SHOWCASE', { title: 'Empty range' }), section('PROMO_BANNERS', { title: 'Empty promos' }), section('PAGE_INTRO')]);
-    expect(await screen.findByTestId('onboarding-meeting')).toBeTruthy();
+    await openHome([section('PRODUCT_SLIDER', { title: 'Empty rail' }), section('COLLECTION_CAROUSEL', { title: 'Empty collection' }), section('CATEGORY_ICONS', { title: 'Empty icons' }), section('CATEGORY_GRID', { title: 'Empty grid' }), section('BRANDS', { title: 'Empty brands' }), section('RANGE_SHOWCASE', { title: 'Empty range' }), section('PROMO_BANNERS', { title: 'Empty promos' }), section('PAGE_INTRO'), section('COMBOS', { title: 'Empty combos' }), section('BREEDS', { title: 'Empty breeds' }), section('PET_PODS', { title: 'Last band' })], { EcommStorePetPods: { storePetPods: [petPod('walk')] } });
+    expect(await screen.findByRole('heading', { name: 'Last band' })).toBeTruthy();
     expect(screen.queryByRole('region', { name: /^Empty/ })).toBeNull();
   });
 
@@ -351,8 +384,28 @@ describe('the other bands', () => {
     );
     const sale = await region('Weekend sale');
     expect(await within(sale).findAllByRole('article')).toHaveLength(2);
+    expect(asked('EcommStoreSearch')[0]).toMatchObject({ input: { flash_sale: 'section-FLASH_SALE', collection: 'winter' } });
+    expect((asked('EcommStoreSearch')[0].input as Record<string, unknown>).min_discount_pct).toBeUndefined();
     await user.click(within(sale).getByRole('button', { name: /20%/ }));
     await waitFor(() => expect(asked('EcommStoreSearch').at(-1)).toMatchObject({ input: { min_discount_pct: 20, collection: 'winter' } }));
+    await user.click(within(sale).getByRole('button', { name: /20%/ }));
+    expect(within(sale).getByRole('button', { name: /20%/ }).getAttribute('aria-pressed')).toBe('true');
     expect(screen.queryByText('From a later release')).toBeNull();
+  });
+
+  it('hides a flash sale with nothing in it, or whose time is up, and keeps one whose step is empty', async () => {
+    const sale = (over = {}) => section('FLASH_SALE', { discount_tiers: [20], ...over });
+    const { asked, unmount } = await openHome([sale()], { EcommStoreSearch: { storeSearch: searchPage([]) } });
+    await waitFor(() => expect(asked('EcommStoreSearch')).toHaveLength(1));
+    expect(screen.queryByRole('region', { name: 'Flash Sale!' })).toBeNull();
+    unmount();
+    const ended = await openHome([sale({ ends_at: '2020-01-01T00:00:00.000Z' })], { EcommStoreSearch: { storeSearch: searchPage(cards(1)) } });
+    expect(ended.asked('EcommStoreSearch')).toHaveLength(0);
+    expect(screen.queryByRole('region', { name: 'Flash Sale!' })).toBeNull();
+    ended.unmount();
+    const stepped = await openHome([sale()], { EcommStoreSearch: ({ input }: { input: StoreSearchInput }) => ({ storeSearch: searchPage(input.min_discount_pct ? [] : cards(1)) }) });
+    await stepped.user.click(await screen.findByRole('button', { name: '20%' }));
+    await waitFor(() => expect(screen.queryByRole('article')).toBeNull());
+    expect(await region('Flash Sale!')).toBeTruthy();
   });
 });

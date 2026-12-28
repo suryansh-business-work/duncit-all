@@ -1,10 +1,11 @@
-import { gql } from '@apollo/client';
+import { gql, type TypedDocumentNode } from '@apollo/client';
+import type { PartnerMcpConnectorView } from '@duncit/utils';
 
 /**
  * The partner MCP connectors (Venue, Host, Club Admin, Brand) and whether the
  * signed-in partner may use each. Only what the page draws.
  */
-export const MY_PARTNER_MCP_CONNECTORS = gql`
+export const MY_PARTNER_MCP_CONNECTORS: TypedDocumentNode<{ myPartnerMcpConnectors: PartnerMcpConnectorView[] }> = gql`
   query MyPartnerMcpConnectors {
     myPartnerMcpConnectors {
       key
@@ -16,26 +17,3 @@ export const MY_PARTNER_MCP_CONNECTORS = gql`
     }
   }
 `;
-
-/**
- * Why a connector cannot be used yet: the partner does not hold its role, the
- * venue is not on the plan that includes it, or it is not switched on yet.
- */
-export type PartnerMcpLockedReason = 'NO_ROLE' | 'PLAN' | 'FLAG';
-
-/**
- * Typed here until `@duncit/gql-types` is regenerated with the server's
- * `PartnerMcpConnector` type; the field names follow that type.
- */
-export interface PartnerMcpConnector {
-  key: string;
-  label: string;
-  url: string;
-  tool_count: number;
-  accessible: boolean;
-  locked_reason: PartnerMcpLockedReason | null;
-}
-
-export interface MyPartnerMcpConnectorsData {
-  myPartnerMcpConnectors: PartnerMcpConnector[];
-}

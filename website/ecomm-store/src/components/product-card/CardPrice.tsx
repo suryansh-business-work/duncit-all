@@ -5,6 +5,7 @@ import type { StoreProductCard } from '../../graphql/catalog';
 import { useMoney } from '../../lib/money';
 import { useStoreT } from '../../i18n';
 import { STORE_TOKENS as T } from '../../theme/tokens';
+import { Mrp, PriceDrop } from '../PriceNotes';
 
 /** "1.2K" for 1,234, in the shopper's own number format. */
 const COMPACT = new Intl.NumberFormat(undefined, { notation: 'compact', maximumFractionDigits: 1 });
@@ -33,29 +34,19 @@ export function CardRating({ product }: Readonly<{ product: StoreProductCard }>)
   );
 }
 
-/**
- * The price with the struck list price beside it, then what it saves and any
- * offer.
- */
+/** The price with the MRP beside it, then what it is down from and any offer. */
 export function CardPrice({ product }: Readonly<{ product: StoreProductCard }>) {
   const { t } = useStoreT();
   const money = useMoney();
   // A product with sizes shows its cheapest one's price.
   const price = product.has_variants ? t('ecommStore.price.from', { vars: { price: money(product.price) } }) : money(product.price);
-  const reduced = product.mrp > product.price;
   return (
     <Box sx={{ minWidth: 0 }}>
       <Stack direction="row" useFlexGap sx={{ alignItems: 'baseline', flexWrap: 'wrap', columnGap: '8px' }}>
         <Typography sx={{ fontWeight: 600, fontSize: '1.3125rem', lineHeight: 1.2 }}>{price}</Typography>
-        {reduced ? (
-          <Typography component="s" sx={{ fontSize: '0.9375rem', color: T.subtle }} aria-label={t('ecommStore.price.wasNamed', { vars: { price: money(product.mrp) } })}>
-            {money(product.mrp)}
-          </Typography>
-        ) : null}
+        <Mrp price={product.price} mrp={product.mrp} />
       </Stack>
-      {reduced && product.discount_pct > 0 ? (
-        <Typography sx={{ fontWeight: 600, fontSize: '0.875rem', color: T.ctaInk }}>{t('ecommStore.price.off', { vars: { pct: product.discount_pct } })}</Typography>
-      ) : null}
+      <PriceDrop pct={product.discount_pct} lowest={product.lowest_price_30d} />
       {product.offer_text ? (
         <Typography sx={{ fontWeight: 600, fontSize: '0.875rem' }} data-testid="product-card-offer">
           {product.offer_text}

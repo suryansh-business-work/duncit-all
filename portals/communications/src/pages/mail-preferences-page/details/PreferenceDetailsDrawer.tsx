@@ -76,6 +76,7 @@ export default function PreferenceDetailsDrawer<R extends PreferenceChangeRow>({
             <InfoRow label={t('mailPreference.analytics.details.where')} value={sourceLabel(t, log.source, log.source_detail)} />
             <InfoRow label={t('mailPreference.analytics.details.how')} value={triggerLabel(t, log.trigger)} />
             <InfoRow label={t('mailPreference.analytics.details.why')} value={reasonLabel(t, log)} />
+            {log.wording && <InfoRow label={t('mailPreference.analytics.details.wording')} value={log.wording} />}
             {message && <InfoRow label={t('mailPreference.analytics.details.message')} value={message} />}
           </Stack>
           <Section title={t('mailPreference.analytics.details.receivesNow')}>

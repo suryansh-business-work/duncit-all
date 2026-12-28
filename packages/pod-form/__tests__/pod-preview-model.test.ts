@@ -111,6 +111,16 @@ describe('buildPodPreview', () => {
     expect(model.placeText).toContain('Indiranagar Courts');
   });
 
+  it('never previews a pod with a charge every guest pays as plain Free', () => {
+    const place_charges = [
+      { label: 'Entry', amount: 200, note: '', is_mandatory: true },
+      { label: 'Locker', amount: 50, note: '', is_mandatory: false },
+    ];
+    const free = buildPodPreview(values({ pod_type: 'FREE', pod_amount: 0, place_charges }), data());
+    expect(free.priceText).toBe('₹200 at venue');
+    expect(buildPodPreview(values({ pod_amount: 250, place_charges }), data()).priceText).toBe('₹250 + ₹200 at venue');
+  });
+
   it('counts the spots, and survives a field that is still empty text', () => {
     expect(buildPodPreview(values({ no_of_spots: 8 }), data()).spotsTotal).toBe(8);
     expect(buildPodPreview(values({ no_of_spots: '' as unknown as number }), data()).spotsTotal).toBe(0);

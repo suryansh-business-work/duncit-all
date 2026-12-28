@@ -3,6 +3,7 @@ import { trimTrailingSlash } from '@utils/url';
 import type { GraphQLContext } from '@context';
 import { requireAuth } from '@middleware/rbac';
 import { logs } from '@observability/log';
+import { appDate } from '@utils/app-time';
 import { getUrlConfigs } from '@config/url-configs';
 import { sendEmail } from '@services/email/email.service';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
@@ -11,6 +12,7 @@ import { StoreProductModel } from './storeProduct.model';
 import { ProductOrderModel } from '@modules/commerce/productOrder/productOrder.model';
 import { buildBuyerFields } from '@modules/finance/payment/payment.service';
 import {
+  AUTOSHIP_REMINDER_DAYS,
   STORE_SUBSCRIPTION_MODES,
   STORE_SUBSCRIPTION_STATUSES,
   StoreSubscriptionModel,
@@ -174,8 +176,8 @@ async function sellableProduct(productId: string, variantId: string) {
  * One due cycle
  * ------------------------------------------------------------------ */
 
-/** Book this cycle's Cash-on-Delivery order. Throws with a reason the buyer can read. */
-async function bookCycle(sub: IStoreSubscription, settings: IStoreSettings): Promise<string> {
+/** What this cycle would cost right now, delivery and fees included. Throws with a reason the buyer can read. */
+async function quoteCycle(sub: IStoreSubscription, settings: IStoreSettings) {
   if (!settings.store_enabled) throw new Error('The store is closed');
   if (!settings.cod_enabled) throw new Error('Cash on Delivery is switched off');
   const lines = await resolveStoreLines(
@@ -195,6 +197,12 @@ async function bookCycle(sub: IStoreSubscription, settings: IStoreSettings): Pro
   });
   if (!quote.shipping.serviceable) throw new Error('We cannot deliver to this address');
   if (quote.cod_block) throw new Error('Cash on Delivery is not available for this order');
+  return { address, quote };
+}
+
+/** Book this cycle's Cash-on-Delivery order. Throws with a reason the buyer can read. */
+async function bookCycle(sub: IStoreSubscription, settings: IStoreSettings): Promise<string> {
+  const { address, quote } = await quoteCycle(sub, settings);
   const user = await UserModel.findById(sub.user_id);
   if (!user) throw new Error('The account behind this subscription no longer exists');
   const buyerFields = buildBuyerFields(
@@ -223,19 +231,52 @@ async function bookCycle(sub: IStoreSubscription, settings: IStoreSettings): Pro
   return order?.order_no ?? payment.payment_id;
 }
 
+const autoshipUrl = async () => `${trimTrailingSlash((await getUrlConfigs()).ecommUrl)}/autoship`;
+
+const firstName = (sub: IStoreSubscription) => sub.buyer_name.split(/\s+/)[0] || 'there';
+
+/** What the coming order will cost, in words: the live price, or a plain note when it cannot be priced yet. */
+async function expectedTotal(sub: IStoreSubscription, settings: IStoreSettings): Promise<string> {
+  try {
+    const { quote } = await quoteCycle(sub, settings);
+    return `${quote.quote.currency_symbol}${quote.quote.total}`;
+  } catch (error) {
+    logs.server.info('store', 'autoshipQuote', { id: String(sub._id), msg: (error as Error).message });
+    return 'We cannot price it right now. Open your subscriptions to check it.';
+  }
+}
+
+/** The notice before an automatic order: when it goes out, what it will cost, and where to stop it. */
+async function sendUpcoming(sub: IStoreSubscription, settings: IStoreSettings) {
+  await sendEmail({
+    to: sub.buyer_email,
+    subject: `Your next ${sub.product_name} order is on its way soon`,
+    template: 'store-autoship-upcoming',
+    category: 'transactional',
+    vars: {
+      name: firstName(sub),
+      product_name: sub.product_name,
+      order_on: appDate(sub.next_run_at),
+      qty: String(sub.qty),
+      frequency: String(sub.frequency_weeks),
+      total: await expectedTotal(sub, settings),
+      autoship_url: await autoshipUrl(),
+    },
+  });
+}
+
 async function remind(sub: IStoreSubscription) {
-  const { ecommUrl } = await getUrlConfigs();
   await sendEmail({
     to: sub.buyer_email,
     subject: `Time for your next ${sub.product_name}`,
     template: 'store-autoship-due',
     category: 'transactional',
     vars: {
-      name: sub.buyer_name.split(/\s+/)[0] || 'there',
+      name: firstName(sub),
       product_name: sub.product_name,
       qty: String(sub.qty),
       frequency: String(sub.frequency_weeks),
-      autoship_url: `${trimTrailingSlash(ecommUrl)}/autoship`,
+      autoship_url: await autoshipUrl(),
     },
   });
 }
@@ -271,6 +312,13 @@ async function runOne(sub: IStoreSubscription, settings: IStoreSettings) {
     }
   }
   await sub.save();
+}
+
+/** Was this subscription last cancelled by its buyer, not by staff? */
+function cancelledByBuyer(sub: IStoreSubscription): boolean {
+  if (sub.status !== 'CANCELLED') return false;
+  const last = sub.events.filter((e) => e.action === 'CANCELLED' || e.action === 'ADMIN_CANCELLED').at(-1);
+  return last?.action !== 'ADMIN_CANCELLED';
 }
 
 export const storeAutoshipService = {
@@ -405,6 +453,10 @@ export const storeAutoshipService = {
     if (!STORE_SUBSCRIPTION_STATUSES.includes(status)) badInput('Unknown status');
     const sub = await StoreSubscriptionModel.findById(toObjectId(id));
     if (!sub) notFound('Subscription not found');
+    // Orders and money would start again without the buyer asking for them.
+    if (status !== 'CANCELLED' && cancelledByBuyer(sub)) {
+      badInput('The customer cancelled this subscription. Only they can start a new one.');
+    }
     sub.status = status;
     if (status === 'CANCELLED') sub.next_run_at = null;
     if (status === 'ACTIVE') {
@@ -414,6 +466,46 @@ export const storeAutoshipService = {
     pushEvent(sub, `ADMIN_${status}`);
     await sub.save();
     return adminRow(sub);
+  },
+
+  /**
+   * Email each buyer whose automatic order goes out in the next few days. The
+   * run is claimed on the row before the email leaves, so overlapping sweeps
+   * send it once; a mail that fails gives the claim back for the next sweep.
+   */
+  async remindUpcoming(limit = 100) {
+    const settings = await getStoreSettings();
+    if (!settings.autoship_enabled) return 0;
+    const now = Date.now();
+    const soon = await StoreSubscriptionModel.find({
+      status: 'ACTIVE',
+      mode: 'COD_AUTO',
+      next_run_at: { $gt: new Date(now), $lte: new Date(now + AUTOSHIP_REMINDER_DAYS * DAY_MS) },
+      $expr: { $ne: ['$reminded_for', '$next_run_at'] },
+    })
+      .sort({ next_run_at: 1 })
+      .limit(limit);
+    let sent = 0;
+    for (const sub of soon) {
+      const run = { _id: sub._id, status: 'ACTIVE', next_run_at: sub.next_run_at };
+      const claim = await StoreSubscriptionModel.updateOne(
+        { ...run, reminded_for: { $ne: sub.next_run_at } },
+        { $set: { reminded_for: sub.next_run_at } }
+      );
+      if (claim.modifiedCount === 0) continue;
+      try {
+        await sendUpcoming(sub, settings);
+        await StoreSubscriptionModel.updateOne(
+          { _id: sub._id },
+          { $push: { events: { $each: [{ action: 'REMINDED', note: '', at: new Date() }], $slice: -MAX_EVENTS } } }
+        );
+        sent += 1;
+      } catch (error) {
+        logs.server.warn('store', 'autoshipUpcoming', { error, id: String(sub._id) });
+        await StoreSubscriptionModel.updateOne(run, { $set: { reminded_for: sub.reminded_for } });
+      }
+    }
+    return sent;
   },
 
   /** Book (or remind) every cycle that is due. Returns how many were handled. */

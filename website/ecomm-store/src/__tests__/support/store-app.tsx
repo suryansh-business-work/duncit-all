@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, configure, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { RouterProvider, createMemoryRouter } from 'react-router';
 
@@ -35,6 +35,11 @@ const BASE: Answers = {
   PublicTranslations: { publicTranslations: [] },
   EcommStoreWishlistIds: { storeWishlistIds: [] },
   EcommStoreCart: { storeCart: cartOf([]) },
+  EcommStoreBanners: { storeBanners: [] },
+  EcommStoreOfferPopup: { storeOfferPopup: null },
+  EcommStoreCartSuggestions: { storeCartSuggestions: [] },
+  EcommStoreMyBreeds: { storeMyBreeds: [] },
+  EcommStoreProductPairs: { storeProductPairs: [] },
 };
 
 /** A signed-in shopper: the stored token, and the profile the server answers it with. */
@@ -55,12 +60,16 @@ class RouterRequest extends NodeRequest {
 
 const json = (body: unknown) => new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } });
 
+// The first test to open a page also loads its code, which a busy CI machine takes over a second to do.
+configure({ asyncUtilTimeout: 5000 });
+
 /** Registers the browser stand-ins every page test needs. Call once at the top of a test file. */
 export function setUpStoreApp(): void {
   beforeEach(() => {
     localStorage.clear();
     sessionStorage.clear();
     writeStored(STORAGE_KEYS.onboarded, '1');
+    writeStored(STORAGE_KEYS.locationAsked, new Date().toDateString());
     vi.stubGlobal('matchMedia', (query: string) => ({ matches: false, media: query, addEventListener: () => undefined, removeEventListener: () => undefined }));
     vi.stubGlobal('Request', RouterRequest);
     vi.stubGlobal('scrollTo', () => undefined);
@@ -89,7 +98,7 @@ export async function openStore(path: string, answers: Answers = {}) {
     try {
       return json({ data: typeof answer === 'function' ? await (answer as (v: Variables) => unknown)(variables) : answer });
     } catch (error) {
-      return json({ errors: [{ message: (error as Error).message }] });
+      return json({ errors: [{ message: (error as Error).message, extensions: (error as { extensions?: unknown }).extensions }] });
     }
   });
   const router = createMemoryRouter(storeRoutes, { initialEntries: [path] });
@@ -99,7 +108,8 @@ export async function openStore(path: string, answers: Answers = {}) {
       <RouterProvider router={router} />
     </App>,
   );
-  await screen.findByRole('main');
+  // Hidden while the location question is up over it.
+  await screen.findByRole('main', { hidden: true });
   return {
     ...view,
     user,

@@ -153,6 +153,18 @@ describe('fetchGrievanceOfficer', () => {
   });
 });
 
+describe('fetchLegalInfo', () => {
+  it('returns the company as the Legal portal saved it, blanks included', async () => {
+    fetchMock.mockResolvedValue(ok({ legalInfo: { legal_name: 'Duncit', gstin: '' } }));
+    await expect(siteData.fetchLegalInfo()).resolves.toEqual({ legal_name: 'Duncit', gstin: '' });
+  });
+
+  it('answers null when the request fails, rather than breaking the build', async () => {
+    fetchMock.mockResolvedValue({ ok: false, json: async () => ({}) });
+    await expect(siteData.fetchLegalInfo()).resolves.toBeNull();
+  });
+});
+
 describe('the build-time request cache', () => {
   /**
    * A static build renders many pages and every one of them asks for the same

@@ -69,6 +69,8 @@ async function toLogs(docs: readonly EventDoc[]) {
     trigger: doc.trigger ?? '',
     reason: doc.reason ?? '',
     reason_at: doc.reason_at?.toISOString() ?? null,
+    wording: doc.wording ?? '',
+    wording_version: doc.wording_version ?? '',
     created_at: doc.created_at?.toISOString() ?? null,
   }));
 }

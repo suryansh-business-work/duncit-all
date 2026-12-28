@@ -4,13 +4,13 @@ import { useTranslation } from '../../i18n/useTranslation';
 import { SURFACE_SX } from '../../theme';
 
 /**
- * Support first, grievance after — the ladder, as a timeline.
+ * What happens to a grievance, as a timeline.
  *
  * The mWeb twin of the native `GrievanceEscalationNotice` and of the block the
  * website renders above its own form. All three read the SAME three steps and
- * the SAME warning from `grievanceEscalationCopy`, because this is the sentence
- * a rejected grievance is measured against: a complainant told one thing on the
- * website and another in the app has a fair argument that they were misled.
+ * the SAME note from `grievanceEscalationCopy`, because these are promises: a
+ * complainant told one thing on the website and another in the app has a fair
+ * argument that they were misled.
  *
  * Every step is rendered `active` and `completed={false}` — this is a policy,
  * not progress, so nothing here is ticked off as the person fills the form.
@@ -43,7 +43,7 @@ export default function GrievanceEscalationNotice() {
             </Step>
           ))}
         </Stepper>
-        <Alert severity="warning">{copy.warning}</Alert>
+        <Alert severity="info">{copy.warning}</Alert>
       </Stack>
     </Paper>
   );

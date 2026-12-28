@@ -3,7 +3,6 @@ import { AppBar, Badge, Box, Link, Stack } from '@mui/material';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import PersonOutlineRoundedIcon from '@mui/icons-material/PersonOutlineRounded';
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
-import TuneRoundedIcon from '@mui/icons-material/TuneRounded';
 
 import { useCart } from '../../app/providers/CartProvider';
 import { useStoreSession } from '../../app/providers/SessionProvider';
@@ -15,7 +14,6 @@ import { CONTENT_SX } from '../../theme/layout';
 import { STORE_TOKENS as T } from '../../theme/tokens';
 import { CircleButton, PLAIN_ICON_SX } from '../CircleButton';
 import { DeliverToPill } from '../DeliverToPill';
-import { usePreferencesDrawer } from '../preferences';
 import { StoreLogo } from '../StoreLogo';
 import { AccountMenu } from './AccountMenu';
 import { AnnouncementBar } from './AnnouncementBar';
@@ -48,17 +46,14 @@ export function HomeLink({ height }: Readonly<{ height?: number }>) {
   );
 }
 
-/** Preferences, account, wishlist and cart: each an icon over its caption. */
+/** Account, wishlist and cart: each an icon over its caption. */
 function HeaderActions() {
   const { t } = useStoreT();
   const { count: savedCount } = useWishlist();
   const { cart, setDrawerOpen } = useCart();
-  const { openPreferences } = usePreferencesDrawer();
   const itemCount = cart?.item_count ?? 0;
-  const prefsLabel = t('ecommStore.prefs.button');
   return (
     <Stack direction="row" spacing="4px" sx={{ flexShrink: 0, mr: '-12px' }}>
-      <HeaderAction icon={<TuneRoundedIcon />} caption={prefsLabel} aria-label={prefsLabel} aria-haspopup="dialog" onClick={openPreferences} testId="header-preferences" />
       <AccountMenu />
       <HeaderAction
         icon={<FavoriteBorderIcon />}
@@ -124,23 +119,26 @@ function AccountButton() {
   );
 }
 
-/** Every phone page's top: the menu, the logo and pincode, account and cart, then search. */
+/** Every phone page's top: the menu and logo, the delivery pin, account and cart, then search. The announcement scrolls away; the rest stays. */
 export function MobileTopBar() {
   return (
-    <Box component="header" sx={{ display: { xs: 'block', md: 'none' }, position: 'sticky', top: 0, zIndex: 2, bgcolor: T.page }}>
-      <AnnouncementBar />
-      <Stack direction="row" sx={{ alignItems: 'center', gap: '8px', px: '20px', pt: '12px' }}>
-        <MobileMenuButton />
-        <HomeLink height={24} />
-        <Box sx={{ flexGrow: 1, minWidth: 0 }}>
-          <DeliverToPill />
-        </Box>
-        <AccountButton />
-        <CartButton />
-      </Stack>
-      <Box sx={{ px: '20px', pt: '12px', pb: '14px' }}>
-        <SearchForm id="mobile-top-search" />
+    <>
+      <Box sx={{ display: { md: 'none' } }}>
+        <AnnouncementBar />
       </Box>
-    </Box>
+      <Box component="header" sx={{ display: { xs: 'block', md: 'none' }, position: 'sticky', top: 0, zIndex: 2, bgcolor: T.page }}>
+        <Stack direction="row" sx={{ alignItems: 'center', gap: '4px', px: '20px', pt: '8px' }}>
+          <MobileMenuButton />
+          <HomeLink height={24} />
+          <Box sx={{ flexGrow: 1 }} />
+          <DeliverToPill />
+          <AccountButton />
+          <CartButton />
+        </Stack>
+        <Box sx={{ px: '20px', pt: '8px', pb: '12px' }}>
+          <SearchForm id="mobile-top-search" />
+        </Box>
+      </Box>
+    </>
   );
 }

@@ -100,10 +100,17 @@ export function stagingUrls(): ProductionUrls {
   return out;
 }
 
+const isStaging = async () => (await getRuntimeEnvValue('SERVER_URL')).includes('://staging.');
+
 /** Development, staging (the server's own address is a staging one) or production defaults. */
 async function defaultUrls(isDevelopment: boolean): Promise<ProductionUrls> {
   if (isDevelopment) return developmentUrls;
-  return (await getRuntimeEnvValue('SERVER_URL')).includes('://staging.') ? stagingUrls() : productionUrls;
+  return (await isStaging()) ? stagingUrls() : productionUrls;
+}
+
+/** True only on a development or staging server: where sample data may show. Anything unsure counts as production. */
+export async function isTestServer(): Promise<boolean> {
+  return isTrue(await getRuntimeEnvValue('IS_DEVELOPMENT')) || isStaging();
 }
 
 export async function getUrlConfigs() {

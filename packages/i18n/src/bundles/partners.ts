@@ -1180,8 +1180,6 @@ export const PARTNERS_BUNDLE: NestedCatalogue = {
 
     // The MCP page: connect Claude or ChatGPT to the studios a partner runs.
     mcp: {
-      nav: 'MCP',
-      navHint: 'Use Claude or ChatGPT with your studio',
       title: 'MCP',
       subtitle: 'Manage your studio from Claude or ChatGPT.',
       introTitle: 'What is MCP?',

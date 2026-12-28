@@ -43,6 +43,7 @@ export const PODS = gql`
         label
         amount
         note
+        is_mandatory
       }
       products_enabled
       product_requests {
@@ -148,6 +149,7 @@ const POD_ROW_FIELDS = gql`
       label
       amount
       note
+      is_mandatory
     }
     products_enabled
     product_requests {

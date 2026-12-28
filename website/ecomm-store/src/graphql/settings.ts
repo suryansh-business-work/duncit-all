@@ -73,6 +73,12 @@ export interface StoreNavLink {
   link: string;
 }
 
+/** A policy the buyer agrees to at checkout; title is blank for the built-in ones. */
+export interface StoreCheckoutPolicy {
+  slug: string;
+  title: string;
+}
+
 export interface StoreSettings {
   store_enabled: boolean;
   store_name: string;
@@ -92,6 +98,11 @@ export interface StoreSettings {
   prepaid_discount_pct: number;
   min_order_value: number;
   free_shipping_above: number;
+  /** What delivery starts from before the courier has priced it. */
+  flat_shipping_fee: number;
+  /** Names the wording of `checkout_policies` as it reads now. */
+  terms_hash: string;
+  checkout_policies: StoreCheckoutPolicy[];
   max_qty_per_line: number;
   returns_enabled: boolean;
   return_window_days: number;
@@ -116,6 +127,8 @@ export interface StoreSettings {
   autoship_discount_pct: number;
   /** Delivery intervals a subscription may choose, in weeks. */
   autoship_frequencies: number[];
+  /** How many days before each automatic order the buyer is emailed. */
+  autoship_reminder_days: number;
   /** On: delivery is limited to the operator's pincode list (storePincodeServiceable says which). */
   serviceable_pincodes_enabled: boolean;
   /** On: no payment gateway is configured, so checkout confirms without taking money. */
@@ -144,6 +157,12 @@ export const STORE_SETTINGS: TypedDocumentNode<{ storeSettings: StoreSettings },
       prepaid_discount_pct
       min_order_value
       free_shipping_above
+      flat_shipping_fee
+      terms_hash
+      checkout_policies {
+        slug
+        title
+      }
       max_qty_per_line
       returns_enabled
       return_window_days
@@ -176,6 +195,7 @@ export const STORE_SETTINGS: TypedDocumentNode<{ storeSettings: StoreSettings },
       autoship_enabled
       autoship_discount_pct
       autoship_frequencies
+      autoship_reminder_days
       serviceable_pincodes_enabled
       dummy_mode
       active_occasion {
@@ -208,6 +228,7 @@ export interface StoreCategoryNode {
   id: string;
   name: string;
   slug: string;
+  image_url: string;
   pet_type_ids: string[];
   show_in_menu: boolean;
   /** Selected two levels deep; the deepest level carries none. */
@@ -228,8 +249,18 @@ export interface StorePageLink {
   slug: string;
 }
 
+/** What a pet's menu offers beside its aisles: filters that lead somewhere, and breeds by their photo. */
+export interface StorePetMenu {
+  pet_type_id: string;
+  groups: { name: string; facet: string; options: { label: string; slug: string }[] }[];
+  /** The filter the breeds belong to. */
+  breed_facet: string;
+  breeds: { id: string; name: string; slug: string; image_url: string }[];
+}
+
 export interface StoreNavigation {
   pet_types: StorePetType[];
+  pet_menus: StorePetMenu[];
   categories: StoreCategoryNode[];
   collections: StoreCollectionLink[];
   pages: StorePageLink[];
@@ -246,22 +277,31 @@ export const STORE_NAVIGATION: TypedDocumentNode<{ storeNavigation: StoreNavigat
         image_url
         description
       }
+      pet_menus {
+        pet_type_id
+        groups { name facet options { label slug } }
+        breed_facet
+        breeds { id name slug image_url }
+      }
       categories {
         id
         name
         slug
+        image_url
         pet_type_ids
         show_in_menu
         children {
           id
           name
           slug
+          image_url
           pet_type_ids
           show_in_menu
           children {
             id
             name
             slug
+            image_url
             pet_type_ids
             show_in_menu
           }

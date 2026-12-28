@@ -55,6 +55,10 @@ export type RootStackParamList = {
   MailPreference: undefined;
   /** Profile → WhatsApp Preference, mWeb's /account/whatsapp-preference. */
   WhatsAppPreference: undefined;
+  /** What decides the order of the pod lists, mWeb's /how-pods-are-ordered. */
+  PodOrdering: undefined;
+  /** Communication Preferences → Offers and news, mWeb's /account/marketing-preference. */
+  MarketingPreference: undefined;
   /** Profile → SMS Preference, mWeb's /account/sms-preference. */
   SmsPreference: undefined;
   Verification: undefined;
@@ -238,6 +242,8 @@ export type RootStackParamList = {
   /** One row of the member's coin ledger — mWeb's /duncit-coin/:txnId. */
   DuncitCoinTransaction: { txnId: string };
   Faqs: undefined;
+  Mcp: undefined;
+  VenueFeatures: undefined;
   /** Filters ride as the same query names mWeb uses (q, topic, lang) plus v, a tutorial to open on. */
   Tutorials: { q?: string; topic?: string; lang?: string; show?: string; v?: string } | undefined;
   Badges: undefined;

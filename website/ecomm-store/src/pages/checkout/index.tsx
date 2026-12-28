@@ -1,13 +1,16 @@
 import { Link as RouterLink } from 'react-router';
 import { Box, Link, Typography } from '@mui/material';
+import FmdGoodOutlinedIcon from '@mui/icons-material/FmdGoodOutlined';
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import { DuncitButton } from '@duncit/buttons';
 import { Loader } from '@duncit/ui';
 
 import { useCart } from '../../app/providers/CartProvider';
 import { EmptyState } from '../../components/EmptyState';
+import { LocationNeeded } from '../../components/LocationNeeded';
 import { WITH_SUMMARY_SX } from '../../components/SummaryPanel';
 import { paths } from '../../lib/paths';
+import { usePincode } from '../../lib/usePincode';
 import { usePageSeo } from '../../lib/usePageSeo';
 import { useStoreT } from '../../i18n';
 import { STORE_TOKENS as T } from '../../theme/tokens';
@@ -39,6 +42,7 @@ export function CheckoutPage() {
   const { cart, loading } = useCart();
   const controls = useCheckoutState();
   const quoteState = useCheckoutQuote(controls);
+  const [pincode] = usePincode();
   usePageSeo(t('ecommStore.checkout.title'));
   if (loading && !cart) return <Loader label={t('ecommStore.common.loading')} />;
   if (!cart || cart.item_count === 0) {
@@ -54,6 +58,9 @@ export function CheckoutPage() {
         }
       />
     );
+  }
+  if (!pincode) {
+    return <EmptyState icon={<FmdGoodOutlinedIcon />} title={t('ecommStore.deliverTo.askTitle')} action={<LocationNeeded />} />;
   }
   const { step } = controls.state;
   const bodies = [

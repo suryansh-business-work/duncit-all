@@ -7,6 +7,7 @@ import { VenueSlotModel } from '@modules/venues/venueSlot/venueSlot.model';
 import { PaymentModel } from '@modules/finance/payment/payment.model';
 import { PaymentReleaseModel, type IPaymentRelease } from './paymentRelease.model';
 import { getFinanceSettings } from './finance.model';
+import { venueGstPct } from './gstRegistration';
 import {
   collectedSplitForPod,
   freePodWaterfall,
@@ -400,14 +401,15 @@ async function venueCostReducer(opts: {
 }): Promise<(cost: VenueCost) => VenueCost> {
   const reduces = opts.discount.VENUE_COMMISSION > 0;
   if (!opts.venueId || !reduces) return (cost) => cost;
-  const [inclusion, fs] = await Promise.all([
+  const [inclusion, fs, venue] = await Promise.all([
     resolvePricingInclusion({ hostUserId: opts.hostUserId, venueId: opts.venueId }),
     getFinanceSettings(),
+    VenueModel.findById(opts.venueId).select('gstin').lean(),
   ]);
-  // An offer's GST is the VENUE's, inside its agreed price — the same configured
-  // rate its quote used (venuePricing moneyRates), whatever Duncit's own GST
-  // registration says about the ticket.
-  const offerGstPct = Number(fs.gst_pct) || 0;
+  // An offer's GST is the VENUE's, inside its agreed price — the same rate its
+  // quote used (venuePricing moneyRates): none without the venue's GSTIN,
+  // whatever Duncit's own GST registration says about the ticket.
+  const offerGstPct = venueGstPct(fs.gst_pct, venue?.gstin);
   return (cost) =>
     discountedVenueCost(cost, {
       discountPct: opts.discount.VENUE_COMMISSION,

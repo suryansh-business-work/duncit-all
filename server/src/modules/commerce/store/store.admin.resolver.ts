@@ -5,6 +5,12 @@ import { paymentService } from '@modules/finance/payment/payment.service';
 import { storeAdminCatalogService } from './store.admin.catalog.service';
 import { storeLinkTargets } from './store.admin.links.service';
 import { storePodClubs } from './store.petPods.service';
+import { storeAdminBannersService } from './store.banners.service';
+import { storeAdminFeedbackService } from './store.feedback.service';
+import { storeAdminBlogService } from './store.blog.service';
+import { storeAdminBreedsService } from './store.breeds.service';
+import { storeAdminCombosService } from './store.combos.service';
+import { storeAdminOfferService } from './store.offer.service';
 import { storeAdminProductsService } from './store.admin.products.service';
 import { storeAdminPackagingService } from './store.admin.packaging.service';
 import { storeAdminPincodeService } from './store.admin.pincode.service';
@@ -76,6 +82,14 @@ export const storeAdminResolvers = {
     storeAdminProduct: admin((a) => storeAdminProductsService.get(a.id)),
     storeAdminWarehouses: admin(() => storeAdminProductsService.warehouses()),
     storeAdminBrands: admin(() => storeAdminMerchService.brands()),
+    storeAdminFeedback: admin((a) => storeAdminFeedbackService.list(a.status)),
+    storeAdminBlogPosts: admin(() => storeAdminBlogService.list()),
+    storeAdminCombos: admin(() => storeAdminCombosService.list()),
+    storeAdminBreeds: admin(() => storeAdminBreedsService.list()),
+    storeAdminNamedBreeds: admin(() => storeAdminBreedsService.named()),
+    storeAdminOfferPopup: admin(() => storeAdminOfferService.popup()),
+    storeOfferContactsTable: admin((a) => storeAdminOfferService.contactsTable(a.query, a.agreed)),
+    storeAdminBanners: admin((a) => storeAdminBannersService.list(a.kind)),
     storeAdminPages: admin(() => storeAdminMerchService.pages()),
     storeAdminLinkTargets: admin(() => storeLinkTargets()),
     storeAdminPodClubs: admin(() => storePodClubs()),
@@ -125,7 +139,26 @@ export const storeAdminResolvers = {
     storeSaveBrand: admin((a) => storeAdminMerchService.saveBrand(a.id, a.input)),
     storeDeleteBrand: admin((a) => storeAdminMerchService.deleteBrand(a.id)),
     storeReorderBrands: admin((a) => storeAdminMerchService.reorderBrands(a.ids)),
-    storeSavePage: admin((a) => storeAdminMerchService.savePage(a.id, a.input)),
+    storeSaveBanner: admin((a) => storeAdminBannersService.save(a.id, a.input)),
+    storeDeleteBanner: admin((a) => storeAdminBannersService.remove(a.id)),
+    storeReorderBanners: admin((a) => storeAdminBannersService.reorder(a.ids)),
+    storeSetReviewStatus: admin((a) => storeAdminCatalogService.setReviewStatus(a.id, a.status)),
+    storeSaveFeedback: admin((a) => storeAdminFeedbackService.save(a.id, a.input)),
+    storeSetFeedbackStatus: admin((a) => storeAdminFeedbackService.setStatus(a.id, a.status)),
+    storeDeleteFeedback: admin((a) => storeAdminFeedbackService.remove(a.id)),
+    storeSaveBlogPost: admin((a) => storeAdminBlogService.save(a.id, a.input)),
+    storeDeleteBlogPost: admin((a) => storeAdminBlogService.remove(a.id)),
+    storeReorderBlogPosts: admin((a) => storeAdminBlogService.reorder(a.ids)),
+    storeSaveCombo: admin((a) => storeAdminCombosService.save(a.id, a.input)),
+    storeDeleteCombo: admin((a) => storeAdminCombosService.remove(a.id)),
+    storeReorderCombos: admin((a) => storeAdminCombosService.reorder(a.ids)),
+    storeSaveBreed: admin((a) => storeAdminBreedsService.save(a.id, a.input)),
+    storeDeleteBreed: admin((a) => storeAdminBreedsService.remove(a.id)),
+    storeDismissNamedBreed: admin((a) => storeAdminBreedsService.dismissNamed(a.name, a.pet)),
+    storeReorderBreeds: admin((a) => storeAdminBreedsService.reorder(a.ids)),
+    storeSaveOfferPopup: admin((a) => storeAdminOfferService.savePopup(a.input)),
+    storeDeleteOfferContact: admin((a) => storeAdminOfferService.removeContact(a.id)),
+    storeSavePage: admin((a, ctx) => storeAdminMerchService.savePage(a.id, a.input, ctx.user?.id)),
     storeDeletePage: admin((a) => storeAdminMerchService.deletePage(a.id)),
     storeReorderPages: admin((a) => storeAdminMerchService.reorderPages(a.ids)),
     storeUpdateOrderStatus: admin((a) => storeOrderService.updateStatus(a.id, a.status, a.note ?? '')),

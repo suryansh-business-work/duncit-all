@@ -275,6 +275,26 @@ export const paymentTypeDefs = /* GraphQL */ `
     refunded or is owed. Read lazily: only a query that selects it pays for it.
     """
     refunds: [PaymentRefundSection!]
+    "Payouts already released for this payment's pod. Refunding the buyer does not bring them back."
+    released_payouts: [PaymentReleasedPayout!]!
+    "The record of a Finance refund of this payment. Null when there was none."
+    reversal: PaymentReversal
+  }
+
+  type PaymentReleasedPayout {
+    release_id: String!
+    kind: PaymentReleaseKind!
+    amount: Float!
+    released_at: String
+  }
+
+  "A booking Finance refunded, with the payouts already made for its pod by then. Not a tax credit note."
+  type PaymentReversal {
+    id: ID!
+    amount: Float!
+    reason: String
+    payouts: [PaymentReleasedPayout!]!
+    created_at: String!
   }
 
   "Which kind of refund a section of the payment's Refund area is."
@@ -656,6 +676,8 @@ export const paymentTypeDefs = /* GraphQL */ `
   }
 
   input DummyCheckoutInput {
+    "The total the buyer was shown. When the server's total differs, the checkout is refused (TOTAL_CHANGED) instead of charged. Omitted by older apps."
+    expected_total: Float
     pod_id: ID
     date_pod_ids: [ID!] @deprecated(reason: "Recurring pods are retired; a non-empty list is refused.")
     amount: Float!
@@ -694,6 +716,8 @@ export const paymentTypeDefs = /* GraphQL */ `
 
   "Live checkout — same contact/billing fields as the dummy flow (no simulate_failure)."
   input RazorpayOrderInput {
+    "The total the buyer was shown. When the server's total differs, the checkout is refused (TOTAL_CHANGED) instead of charged. Omitted by older apps."
+    expected_total: Float
     pod_id: ID
     date_pod_ids: [ID!] @deprecated(reason: "Recurring pods are retired; a non-empty list is refused.")
     amount: Float!
@@ -758,6 +782,8 @@ export const paymentTypeDefs = /* GraphQL */ `
 
   "Standalone product-cart checkout (no pod ticket). Shipping is quoted live from ShipRocket and charged on top."
   input ProductCheckoutInput {
+    "The total the buyer was shown. When the server's total differs, the checkout is refused (TOTAL_CHANGED) instead of charged. Omitted by older apps."
+    expected_total: Float
     items: [ProductCartItemInput!]!
     description: String
     contact_name: String
@@ -780,6 +806,8 @@ export const paymentTypeDefs = /* GraphQL */ `
   }
 
   input DummyProductCheckoutInput {
+    "The total the buyer was shown. When the server's total differs, the checkout is refused (TOTAL_CHANGED) instead of charged. Omitted by older apps."
+    expected_total: Float
     items: [ProductCartItemInput!]!
     description: String
     contact_name: String
@@ -811,6 +839,8 @@ export const paymentTypeDefs = /* GraphQL */ `
   only on payment success.
   """
   input GiftCardCheckoutInput {
+    "The total the buyer was shown. When the server's total differs, the checkout is refused (TOTAL_CHANGED) instead of charged. Omitted by older apps."
+    expected_total: Float
     "Legacy (apps before the catalogue): the card's theme. SUPER/CATEGORY/SUB need scope_category_id; SHOP must not send one. Current apps send design_id/quantity/delivery_mode instead."
     scope_type: GiftCardScopeType
     scope_category_id: ID
@@ -840,6 +870,8 @@ export const paymentTypeDefs = /* GraphQL */ `
   }
 
   input DummyGiftCardCheckoutInput {
+    "The total the buyer was shown. When the server's total differs, the checkout is refused (TOTAL_CHANGED) instead of charged. Omitted by older apps."
+    expected_total: Float
     scope_type: GiftCardScopeType
     scope_category_id: ID
     "The catalogue design. Omitted with scope_type omitted = the current default design."

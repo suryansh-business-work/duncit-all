@@ -210,6 +210,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   // money are denied by name in denylist.ts.
   venuePlanTypeDefs: 'venues',
   venuePlanRequestTypeDefs: 'venues',
+  studioFeatureTypeDefs: 'venues',
   podVenueOfferTypeDefs: 'venues',
   podPartnerRequestTypeDefs: 'venues',
   slotTemplateTypeDefs: 'venues',
@@ -223,6 +224,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
 
   financeTypeDefs: 'finance',
   paymentTypeDefs: 'finance',
+  bookingTermsTypeDefs: 'finance',
   failedPaymentTypeDefs: 'finance',
   paymentTraceTypeDefs: 'finance',
   couponTypeDefs: 'finance',
@@ -262,7 +264,9 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
 
   storeTypeDefs: 'ecomm-store',
   storeAdminTypeDefs: 'ecomm-store',
+  storeLegalTypeDefs: 'ecomm-store',
   storeShippingTypeDefs: 'ecomm-store',
+  storeSupportTypeDefs: 'ecomm-store',
 
   referralTypeDefs: 'engagement',
   // The admin side of referrals is run from the Loyalty console (Refer & Earn).
@@ -339,6 +343,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   legalDocumentTypeDefs: 'legal',
   contractTypeDefs: 'legal',
   grievanceTypeDefs: 'legal',
+  legalInfoTypeDefs: 'legal',
   // Decided in Legal > Account Health Appeals; filing one is a member action,
   // which the app connector reaches through this category too.
   healthAppealTypeDefs: 'legal',
@@ -396,6 +401,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   emailFragmentTypeDefs: 'communications',
   emailLogTypeDefs: 'communications',
   mailPreferenceTypeDefs: 'communications',
+  marketingConsentTypeDefs: 'communications',
   emailTemplateTypeDefs: 'communications',
   mailAutomationTypeDefs: 'communications',
   emailWarmupTypeDefs: 'communications',

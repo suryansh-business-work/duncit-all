@@ -202,6 +202,13 @@ describe('PlaceChargesField', () => {
     fireEvent.changeText(screen.getByTestId('charge-amount-0'), 'abc');
     fireEvent.changeText(screen.getByTestId('charge-note-0'), 'cash');
     expect(screen.getByTestId('charge-amount-0').props.value).toBe('0');
+    // A new charge is one every guest pays until the host says otherwise.
+    const everyone = screen.getByTestId('charge-payer-0-everyone');
+    const ifUsed = screen.getByTestId('charge-payer-0-if-used');
+    expect(everyone.props['aria-checked'] ?? everyone.props.accessibilityState?.checked).toBe(true);
+    fireEvent.press(ifUsed);
+    const nowUsed = screen.getByTestId('charge-payer-0-if-used');
+    expect(nowUsed.props['aria-checked'] ?? nowUsed.props.accessibilityState?.checked).toBe(true);
     fireEvent.press(screen.getByTestId('charge-remove-1'));
     fireEvent.press(screen.getByTestId('charge-remove-0'));
     expect(screen.queryByTestId('charge-label-0')).toBeNull();

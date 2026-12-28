@@ -20,12 +20,8 @@ const filters = () => screen.findByRole('group', { name: 'Filter' });
 
 describe('a shelf’s filters', () => {
   it('switch on and off from their chips and live in the address', async () => {
-    const { user, at, asked } = await openShelf();
+    const { user, at, asked } = await openShelf('/shop?stock=1');
     const bar = await filters();
-    const stock = within(bar).getByRole('button', { name: 'In stock only' });
-    expect(stock.getAttribute('aria-pressed')).toBe('false');
-    await user.click(stock);
-    expect(at()).toBe('/shop?stock=1');
     expect(within(bar).getByRole('button', { name: 'In stock only' }).getAttribute('aria-pressed')).toBe('true');
     await user.click(within(bar).getByRole('button', { name: 'On sale' }));
     await user.click(await within(bar).findByRole('button', { name: 'Cats' }));
@@ -34,23 +30,51 @@ describe('a shelf’s filters', () => {
     await user.click(within(bar).getByRole('button', { name: 'On sale' }));
     await user.click(within(bar).getByRole('button', { name: 'In stock only' }));
     expect(at()).toBe('/shop');
+    // Sold-out products come last anyway: the shelf itself never offers this one.
+    expect(within(bar).queryByRole('button', { name: 'In stock only' })).toBeNull();
     expect(within(bar).queryByRole('button', { name: 'Clear all' })).toBeNull();
   });
 
-  it('open the brand and the size choices in a panel that Escape closes', async () => {
-    const { user, at } = await openShelf('/shop?q=bed');
+  it('leave out “On sale” when it would empty the shelf, and keep it while it is on', async () => {
+    const { unmount } = await openShelf('/shop', { on_sale_count: 0 });
+    expect(within(await filters()).queryByRole('button', { name: 'On sale' })).toBeNull();
+    unmount();
+    await openShelf('/shop?sale=1', { on_sale_count: 0 });
+    expect(within(await filters()).getByRole('button', { name: 'On sale' }).getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('offer the brands only where a link picked one, and take it off again', async () => {
+    const { user, at } = await openShelf('/shop?q=bed&brand=brand-duncit');
     const bar = await filters();
     await user.click(await within(bar).findByRole('button', { name: 'Brand' }));
     await user.click(within(await screen.findByRole('dialog', { name: 'Brand' })).getByRole('checkbox', { name: /Duncit/ }));
-    expect(at()).toBe('/shop?q=bed&brand=brand-duncit');
-    await user.keyboard('{Escape}');
-    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Brand' })).toBeNull());
+    expect(at()).toBe('/shop?q=bed');
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Brand' })).toBeNull());
+  });
+
+  it('open the size choices in a panel that Escape closes', async () => {
+    const { user, at } = await openShelf('/shop?q=bed');
+    const bar = await filters();
     await user.click(within(bar).getByRole('button', { name: 'Size' }));
     await user.click(within(await screen.findByRole('dialog', { name: 'Size' })).getByRole('checkbox', { name: /Small/ }));
     expect(at()).toContain('f_size=small');
     await user.keyboard('{Escape}');
     await user.click(await within(bar).findByRole('button', { name: 'Clear all' }));
     expect(at()).toBe('/shop?q=bed');
+  });
+
+  it('find one breed in a long list', async () => {
+    const breeds = ['Pug', 'Pomeranian', ...Array.from({ length: 12 }, (_, n) => `Breed ${n}`)].map((label) => ({ label, slug: label.toLowerCase().replaceAll(' ', '-'), count: 2, selected: false, __typename: 'StoreFacetOption' }));
+    const { user, at } = await openShelf('/shop', { facets: [{ id: 'breed', name: 'Breed', slug: 'breed', options: breeds, __typename: 'StoreFacetPanel' } as never] });
+    await user.click(within(await filters()).getByRole('button', { name: 'Breed' }));
+    const panel = within(await screen.findByRole('dialog', { name: 'Breed' }));
+    expect(panel.getAllByRole('checkbox')).toHaveLength(14);
+    await user.type(panel.getByRole('textbox', { name: 'Find in Breed' }), 'zebra');
+    expect(panel.getByRole('status').textContent).toBe('Nothing by that name');
+    await user.clear(panel.getByRole('textbox', { name: 'Find in Breed' }));
+    await user.type(panel.getByRole('textbox', { name: 'Find in Breed' }), 'PUG');
+    await user.click(panel.getByRole('checkbox', { name: /Pug/ }));
+    expect(at()).toBe('/shop?f_breed=pug');
   });
 
   it('cap the price from the slider, and lift the cap at its top end', async () => {
@@ -181,16 +205,46 @@ describe('a product card', () => {
     expect(within(bed).getByText('Few left')).toBeTruthy();
     expect(within(bed).getByTestId('product-card-offer').textContent).toBe('Buy 2, save 10%');
     expect(within(bed).getByRole('img', { name: /4\.8/ }).textContent).toContain('(1.2K)');
-    expect(within(bed).getByText('33% off')).toBeTruthy();
+    expect(within(bed).getByText('MRP ₹749')).toBeTruthy();
+    expect(within(bed).getByText('33% off ₹749, the lowest price in the 30 days before')).toBeTruthy();
     expect(bed.querySelector('img[src="https://img.test/hover.jpg"]')).toBeTruthy();
   });
 
   it('shows one plain price when nothing is off', async () => {
-    await show({ mrp: 0, discount_pct: 0, badge: 'New' });
+    await show({ mrp: 0, discount_pct: 0, lowest_price_30d: null });
     const bed = await theCard();
-    expect(within(bed).getByText('New')).toBeTruthy();
-    expect(bed.querySelector('s')).toBeNull();
+    expect(bed.textContent).not.toContain('MRP');
     expect(bed.textContent).not.toContain('off');
+  });
+
+  it('claims no percentage from the MRP alone, and none without the price it is counted from', async () => {
+    const { unmount } = await show({ discount_pct: 0, lowest_price_30d: null });
+    expect((await theCard()).textContent).toContain('MRP ₹749');
+    expect((await theCard()).textContent).not.toContain('off');
+    unmount();
+    await show({ discount_pct: 20, lowest_price_30d: null });
+    expect((await theCard()).textContent).not.toContain('off');
+  });
+
+  it('tags a best seller the server worked out, ahead of few left', async () => {
+    await show({ is_bestseller: true, low_stock: true });
+    const bed = await theCard();
+    expect(within(bed).getByText('Bestseller')).toBeTruthy();
+    expect(within(bed).queryByText('Few left')).toBeNull();
+  });
+
+  it('explains its order one tap away, what counts most first', async () => {
+    const { user, at } = await show({});
+    await theCard();
+    await user.click(within(screen.getByRole('group', { name: 'Filter' })).getByRole('link', { name: 'How we order products' }));
+    expect(at()).toBe('/how-we-order-products');
+    expect(await screen.findByRole('heading', { level: 1, name: 'How we order products' })).toBeTruthy();
+    const factors = within(within(screen.getByRole('main')).getByRole('list')).getAllByRole('listitem').map((li) => li.textContent);
+    expect(factors).toHaveLength(5);
+    expect(factors[0]).toContain('in stock');
+    expect(factors[1]).toContain('featured');
+    expect(factors[4]).toContain('newest');
+    expect(screen.getByRole('heading', { name: 'The “Bestseller” tag' })).toBeTruthy();
   });
 
   it('shows where the prices of a product with sizes start', async () => {

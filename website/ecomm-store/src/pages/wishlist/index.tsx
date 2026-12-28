@@ -3,8 +3,8 @@ import { useQuery } from '@apollo/client/react';
 import { Stack, Typography } from '@mui/material';
 import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded';
 import { DuncitButton } from '@duncit/buttons';
-import { Loader } from '@duncit/ui';
 
+import { PageSkeleton } from '../../components/PageSkeleton';
 import { useCart } from '../../app/providers/CartProvider';
 import { EmptyState } from '../../components/EmptyState';
 import { ProductGrid } from '../../components/ProductGrid';
@@ -23,7 +23,7 @@ export function WishlistPage() {
   return (
     <Stack spacing={2}>
       <Typography variant="h1">{t('ecommStore.account.wishlist')}</Typography>
-      {loading && products.length === 0 ? <Loader label={t('ecommStore.common.loading')} /> : null}
+      {loading && products.length === 0 ? <PageSkeleton of="cards" /> : null}
       {!loading && products.length === 0 ? (
         <EmptyState
           icon={<FavoriteBorderRoundedIcon />}

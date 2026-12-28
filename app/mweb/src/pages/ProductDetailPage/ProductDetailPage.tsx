@@ -6,6 +6,8 @@ import { useNavigate, useParams } from 'react-router';
 import { Alert, Chip, CircularProgress, Stack, Typography } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { DuncitRoundButton } from '@duncit/buttons';
+import { productTermRows } from '@duncit/utils';
+import { formatDate } from '../../utils/dateFormat';
 import MomentLightbox from '../../components/moments/MomentLightbox';
 import BrandDetailDialog from '../pod-details-page/BrandDetailDialog';
 import ProductReviews from '../pod-details-page/ProductReviews';
@@ -60,7 +62,12 @@ export default function ProductDetailPage() {
   // `product` is undefined while loading and after a failed read — the loading
   // and error states render below, so there are no specs to build yet.
   let specs: ReturnType<typeof productSpecs> = [];
-  if (product) specs = productSpecs(selectedVariant ? { ...product, ...selectedVariant } : product);
+  if (product) {
+    specs = [
+      ...productSpecs(selectedVariant ? { ...product, ...selectedVariant } : product),
+      ...productTermRows(product, { t, formatDate }),
+    ];
+  }
 
   // Auto-pick the cheapest live pod that stocks the product so the buyer can add
   // it here (the pod stays invisible — the product is the hero, per req 3).

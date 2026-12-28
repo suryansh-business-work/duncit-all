@@ -68,7 +68,7 @@ describe('place charges confirmation (native)', () => {
     expect(screen.getByText('Includes one drink')).toBeOnTheScreen();
     expect(screen.getByTestId('venue-charges-total')).toHaveTextContent('₹500.00');
     expect(
-      screen.getByText('You pay these charges directly to the venue, at the venue.'),
+      screen.getByText('These charges are paid directly to the venue, at the venue.'),
     ).toBeOnTheScreen();
     expect(
       screen.getByText(/Duncit does not collect these charges and has no role in them/),

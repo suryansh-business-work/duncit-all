@@ -158,7 +158,7 @@ describe('the sweep at the cutoff', () => {
 
     await expect(runMinPaidGuestsSweep()).resolves.toBe(1);
 
-    expect(cancel).toHaveBeenCalledWith(w.podId, shortfallReason(8), 100);
+    expect(cancel).toHaveBeenCalledWith(w.podId, shortfallReason(8));
     expect(await outcomeOf(w.podId)).toBe('CANCELLED');
     expect(await PodModel.findById(w.podId).lean()).toBeNull();
     expect(await VenueSlotModel.findOne({ _id: slotId, status: 'BOOKED', booked_by_pod_id: w.podId }).lean()).toBeNull();

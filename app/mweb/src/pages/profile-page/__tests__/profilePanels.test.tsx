@@ -372,6 +372,18 @@ describe('ProfileHandleLink', () => {
     expect(h.success).not.toHaveBeenCalled();
     warn.mockRestore();
   });
+
+  it('logs a warning instead of throwing when the browser has no clipboard', async () => {
+    const warn = vi.spyOn(logs.mWeb, 'warn').mockImplementation(() => undefined);
+    Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true });
+    render(<ProfileHandleLink username="asha" fallback="Member" />);
+    fireEvent.click(screen.getByTestId('profile-handle-link'));
+    await waitFor(() =>
+      expect(warn).toHaveBeenCalledWith('ProfileHandleLink', 'copyLink', { error: expect.any(TypeError) }),
+    );
+    expect(h.success).not.toHaveBeenCalled();
+    warn.mockRestore();
+  });
 });
 
 describe('ProfilePage', () => {

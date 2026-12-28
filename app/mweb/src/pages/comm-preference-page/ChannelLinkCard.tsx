@@ -11,7 +11,7 @@ interface Props {
   /** Where it goes now — destination plus whether auth messages arrive. */
   summary: string;
   to: string;
-  channel: CommChannelState['channel'];
+  channel: CommChannelState['channel'] | 'MARKETING';
 }
 
 /**

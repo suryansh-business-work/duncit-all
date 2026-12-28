@@ -8,6 +8,7 @@ import type { AvailableCoupon, CheckoutContact, CheckoutForm, CouponPreview } fr
 import { CheckoutFields, type PostalAddressParts } from './checkout';
 import { CHECKOUT_FIELD_SX } from './checkoutFieldSx';
 import CouponField from './CouponField';
+import CoinTerms from '../../components/CoinTerms';
 import CoinRedeemField from './CoinRedeemField';
 import type { CoinRedemption } from './useCoinRedemption';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -126,6 +127,7 @@ export default function PaymentDetailsCard({
           />
           <Divider />
           <CoinRedeemField coins={coins} />
+          <CoinTerms place="checkout" />
           {error && <Alert data-testid="checkout-error" severity="error">{error}</Alert>}
           {discounted && (
             <Typography data-testid="payment-details-card-savings" variant="caption" sx={{ color: 'text.secondary', textAlign: 'center' }}>

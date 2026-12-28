@@ -71,7 +71,7 @@ describe('place charges confirmation (mWeb)', () => {
     expect(dialog).toHaveTextContent('Entry');
     expect(dialog).toHaveTextContent('Includes one drink');
     expect(within(dialog).getByTestId('venue-charges-total')).toHaveTextContent('₹500.00');
-    expect(dialog).toHaveTextContent('You pay these charges directly to the venue, at the venue.');
+    expect(dialog).toHaveTextContent('These charges are paid directly to the venue, at the venue.');
     expect(dialog).toHaveTextContent(/Duncit does not collect these charges and has no role in them/);
   });
 

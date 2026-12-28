@@ -5,7 +5,7 @@ import { useMoney } from '../../../lib/money';
 import { useStoreT } from '../../../i18n';
 
 interface PriceFilterProps {
-  /** The range the current results span, from the search. */
+  /** The range on offer, from the search: counted before the price filter, so the slider can always go back up. */
   floor: number;
   ceiling: number;
   max: number | null;

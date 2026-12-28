@@ -17,22 +17,22 @@ import { formatPhoneLine } from './contact-change';
 
 /** A field on the grievance form, in the order every surface renders them. */
 export type GrievanceField =
-  | 'support_ticket_ref'
   | 'name'
   | 'email'
   | 'phone'
   | 'address'
   | 'subject'
-  | 'description';
+  | 'description'
+  | 'support_ticket_ref';
 
 export const GRIEVANCE_FIELDS: readonly GrievanceField[] = [
-  'support_ticket_ref',
   'name',
   'email',
   'phone',
   'address',
   'subject',
   'description',
+  'support_ticket_ref',
 ];
 
 /** Maximum accepted length per field. Mirrors the server's schema exactly. */
@@ -47,12 +47,13 @@ export const GRIEVANCE_MAX_LENGTH: Readonly<Record<GrievanceField, number>> = {
 };
 
 /**
- * Address is the only optional field.
+ * What a grievance can be raised without.
  *
- * A grievance is answerable by email and phone; demanding a postal address
- * would turn a legally-required channel into an obstacle.
+ * It is answerable by email and phone, so no postal address is needed. And the
+ * consumer rules give everyone the right to a grievance officer, so a support
+ * ticket is a useful pointer, never a condition.
  */
-export const GRIEVANCE_OPTIONAL_FIELDS: readonly GrievanceField[] = ['address'];
+export const GRIEVANCE_OPTIONAL_FIELDS: readonly GrievanceField[] = ['address', 'support_ticket_ref'];
 
 export function isGrievanceFieldRequired(field: GrievanceField): boolean {
   return !GRIEVANCE_OPTIONAL_FIELDS.includes(field);
@@ -65,17 +66,9 @@ export function grievanceFieldLabelKey(field: GrievanceField): string {
 
 export interface GrievanceDraft {
   /**
-   * The support ticket this grievance escalates — `ST-A1B2C3`, `CB-…`, `CH-…`
-   * or `SOS-…`.
-   *
-   * A grievance is the LAST step, not the first: support gets the issue first,
-   * and only what support could not settle reaches the Grievance Officer. The
-   * reference is how the officer finds that history, and a grievance arriving
-   * without one is what gets rejected — which is why every form demands it and
-   * says so before the person starts typing.
-   *
-   * It leads the form for the same reason: somebody who has not been to support
-   * should find that out before writing five paragraphs, not after.
+   * The support ticket this grievance follows, if there is one — `ST-A1B2C3`,
+   * `CB-…`, `CH-…` or `SOS-…`. It lets the officer read what support already
+   * said. Blank is fine.
    */
   support_ticket_ref: string;
   name: string;
@@ -156,12 +149,19 @@ export function isGrievanceOpen(status: GrievanceStatus): boolean {
   return status === 'RECEIVED' || status === 'IN_REVIEW';
 }
 
+/** Still owed an answer, and past the date it was due by. */
+export function isGrievanceOverdue(
+  grievance: Readonly<{ status: GrievanceStatus; redress_due_at: string }>,
+  now = Date.now()
+): boolean {
+  return isGrievanceOpen(grievance.status) && Date.parse(grievance.redress_due_at) < now;
+}
+
 /**
- * The steps a complainant has to have walked before a grievance is accepted.
+ * What happens to a grievance: raised, confirmed, decided.
  *
  * Rendered as a numbered timeline above the form on mWeb, native AND the
- * website. The order is the policy, so it lives here rather than three times
- * in three layouts — and the copy for each step is resolved from
+ * website, so it lives here rather than three times in three layouts — and the copy for each step is resolved from
  * `grievanceEscalationCopy` in @duncit/i18n, which owns the words.
  */
 export type GrievanceEscalationStep = 'raise' | 'wait' | 'escalate';

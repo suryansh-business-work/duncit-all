@@ -15,6 +15,10 @@ export interface StoreCoupon {
   is_active: boolean;
   /** The products the code applies to; empty = the whole store. */
   product_ids: string[];
+  /** Listed on the store's combos and offers page. */
+  show_on_store: boolean;
+  /** Refused to anyone who has already ordered from the store. */
+  new_customers_only: boolean;
   created_at: string;
 }
 
@@ -31,6 +35,8 @@ const COUPON_FIELDS = `
   used_count
   is_active
   product_ids
+  show_on_store
+  new_customers_only
   created_at
 `;
 

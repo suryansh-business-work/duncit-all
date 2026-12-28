@@ -104,10 +104,15 @@ const sharedOption = (
 });
 
 /**
- * The groups at the bottom of every studio, on every surface: Help, Gig Jobs
- * and Earn with Duncit. The same pages stay reachable from the apps' menu too.
+ * The groups at the bottom of every studio, on every surface: MCP, Help, Gig
+ * Jobs and Earn with Duncit. The same pages stay reachable from the apps' menu too.
  */
 export const STUDIO_SHARED_SECTIONS: readonly StudioMenuSection[] = [
+  {
+    key: 'mcp',
+    labelKey: studioGroupLabelKey('mcp'),
+    items: [sharedOption('mcp', 'mcp', 'mcp', 'assistant', '/mcp', 'Mcp')],
+  },
   {
     key: 'help',
     labelKey: studioGroupLabelKey('help'),

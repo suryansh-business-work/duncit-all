@@ -7,11 +7,12 @@ import {
 import { logs } from '@observability/log';
 import type { VenueFoodTaxMode } from '@modules/venues/venue/venue.model';
 import { FinanceSettingsModel, getFinanceSettings, type IFinanceSettings } from './finance.model';
+import { venueGstPct } from './gstRegistration';
 
 /**
  * GST on venue food orders: Finance's default (Finance → Food Menu Defaults),
  * and the one rule that says which applies to a venue — its own override, or
- * that default. Placing an order, previewing a coupon and the public venue all
+ * that default, and nothing at all without the venue's GSTIN. Placing an order, previewing a coupon and the public venue all
  * read the tax through `effectiveFoodTax`, so a client never decides it.
  */
 
@@ -77,11 +78,19 @@ export async function updateFoodTaxDefaults(input: { tax_mode: unknown; gst_pct:
   return getFoodTaxDefaults();
 }
 
-/** The tax a venue's orders are priced with: its own while it overrides, otherwise Finance's default. */
-export function effectiveFoodTax(override: FoodTaxOverride | null | undefined, defaults: FoodTax): FoodTax {
-  if (override?.tax_override !== true) return { tax_mode: defaults.tax_mode, gst_pct: defaults.gst_pct };
+/**
+ * The tax a venue's orders are priced with: its own while it overrides,
+ * otherwise Finance's default. The rate is 0 while the venue has no valid GSTIN,
+ * whatever either of them says.
+ */
+export function effectiveFoodTax(
+  override: FoodTaxOverride | null | undefined,
+  defaults: FoodTax,
+  venueGstin: string | null | undefined
+): FoodTax {
+  const own = override?.tax_override === true ? override : null;
   return {
-    tax_mode: isFoodTaxMode(override.tax_mode) ? override.tax_mode : defaults.tax_mode,
-    gst_pct: override.gst_pct ?? defaults.gst_pct,
+    tax_mode: isFoodTaxMode(own?.tax_mode) ? own.tax_mode : defaults.tax_mode,
+    gst_pct: venueGstPct(own?.gst_pct ?? defaults.gst_pct, venueGstin),
   };
 }

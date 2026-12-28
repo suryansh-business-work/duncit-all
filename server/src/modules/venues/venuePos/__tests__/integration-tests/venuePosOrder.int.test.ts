@@ -70,6 +70,11 @@ describe('ringing a bill up', () => {
     expect(await ringUp(inclusive, await makeTill(inclusive))).toMatchObject({ taxable_paise: 53333, tax_paise: 2667, total_paise: 56000 });
   });
 
+  it('adds no GST to a bill at a venue with no GSTIN, even when a rate is set', async () => {
+    const venue = await makePosVenue({ taxMode: 'EXCLUSIVE', gstPct: 5, gstin: '' });
+    expect(await ringUp(venue, await makeTill(venue))).toMatchObject({ gst_pct: 0, tax_paise: 0, total_paise: 56000 });
+  });
+
   it('answers a retried create, or two taps landing together, with the one bill', async () => {
     const venue = await makePosVenue();
     const till = await makeTill(venue);

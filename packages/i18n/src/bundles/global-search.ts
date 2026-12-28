@@ -129,6 +129,7 @@ export const GLOBAL_SEARCH_BUNDLE: NestedCatalogue = {
         storeOrder: 'Store order',
         storeProduct: 'Store product',
         storeReturn: 'Store return',
+        storeTicket: 'Store ticket',
         telemetryLog: 'Log',
         translation: 'Translation key',
         uploadedFile: 'Uploaded file',

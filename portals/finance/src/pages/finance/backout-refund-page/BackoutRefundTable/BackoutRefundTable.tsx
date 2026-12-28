@@ -133,6 +133,13 @@ export default function BackoutRefundTable({
         valueGetter: (row) => row.refund_status,
       },
       {
+        field: 'refund_due_at',
+        headerName: t('finance.backoutRefund.refundDueBy'),
+        type: 'date',
+        width: 170,
+        valueGetter: (row) => fmtDate(row.refund_due_at),
+      },
+      {
         field: 'joined_at',
         headerName: t('finance.backoutRefund.joined'),
         hide: true,

@@ -3,10 +3,15 @@ export const paths = {
   home: '/',
   shop: '/shop',
   deals: '/deals',
+  combos: '/combos',
+  combo: (slug: string) => `/combos/${encodeURIComponent(slug)}`,
+  breeds: '/breeds',
   petPods: '/pet-pods',
   product: (slug: string) => `/p/${encodeURIComponent(slug)}`,
   category: (slug: string) => `/c/${encodeURIComponent(slug)}`,
   petType: (slug: string) => `/pet/${encodeURIComponent(slug)}`,
+  /** A pet's shelf already narrowed to one option of a filter (useShelfFilters reads `f_…`). */
+  petShelf: (slug: string, facet: string, option: string) => `/pet/${encodeURIComponent(slug)}?f_${encodeURIComponent(facet)}=${encodeURIComponent(option)}`,
   collection: (slug: string) => `/collections/${encodeURIComponent(slug)}`,
   brand: (slug: string) => `/brand/${encodeURIComponent(slug)}`,
   brands: '/brands',
@@ -19,6 +24,7 @@ export const paths = {
   order: (orderNo: string) => `/account/orders/${encodeURIComponent(orderNo)}`,
   addresses: '/account/addresses',
   returns: '/account/returns',
+  support: '/account/support',
   petProfile: '/account/pet',
   autoship: '/autoship',
   track: '/track',
@@ -27,6 +33,11 @@ export const paths = {
   orderSuccess: (paymentDocId: string, key: string) =>
     `/order/success?payment=${encodeURIComponent(paymentDocId)}&key=${encodeURIComponent(key)}`,
   contact: '/contact',
+  legal: '/legal',
+  howWeOrder: '/how-we-order-products',
+  grievance: '/grievance',
+  blog: '/blog',
+  blogPost: (slug: string) => `/blog/${encodeURIComponent(slug)}`,
   page: (slug: string) => `/pages/${slug}`,
 } as const;
 

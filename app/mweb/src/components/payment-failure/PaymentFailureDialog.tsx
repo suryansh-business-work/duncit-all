@@ -1,5 +1,4 @@
 import {
-  Alert,
   Box,
   Dialog,
   DialogActions,
@@ -13,6 +12,7 @@ import ErrorOutlineIcon from '@mui/icons-material/ErrorOutlineRounded';
 import { DuncitButton } from '@duncit/buttons';
 import { PAYMENT_FAILURE_KEYS, type PaymentFailure } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
+import DeductedNotice from './DeductedNotice';
 import PaymentIdLine from './PaymentIdLine';
 import PaymentSupportSection from './PaymentSupportSection';
 
@@ -88,9 +88,7 @@ export default function PaymentFailureDialog({
             </Typography>
           )}
 
-          <Alert severity="info" icon={false} data-testid="payment-deducted-notice">
-            <Typography variant="body2">{t('mweb.payment.deductedNotice')}</Typography>
-          </Alert>
+          <DeductedNotice />
 
           {failure.raisesTicket && (
             <Box data-testid="payment-ticket-status">

@@ -5,6 +5,7 @@
  */
 import { Types } from 'mongoose';
 import { makeContext } from '@test/harness';
+import { VenueModel } from '@modules/venues/venue/venue.model';
 import { breakdownService } from '../../breakdown.service';
 import { financeResolvers } from '../../finance.resolver';
 
@@ -43,6 +44,7 @@ describe('potentialPodEarnings at the fewest guests', () => {
   });
 
   it('is asked for through the API with min_spots and the venue figures at it', async () => {
+    await VenueModel.collection.insertOne({ _id: new Types.ObjectId(venueId), owner_user_id: new Types.ObjectId(), venue_name: 'The Hall', status: 'APPROVED', is_active: true });
     const ctx = makeContext({ id: hostId });
     const resolve = financeResolvers.Query.potentialPodEarnings as (p: unknown, a: unknown, c: unknown) => Promise<{ minimum?: unknown }>;
     const withMin = await resolve(

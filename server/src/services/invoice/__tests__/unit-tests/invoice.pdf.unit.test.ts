@@ -194,7 +194,7 @@ const texts = async (data: InvoiceData) => (await drawn(data)).map((entry) => en
 
 /** The business name drawn on the header band (the meta row prints it again lower down). */
 const headerName = (text: readonly { text: string; x: number; y: number }[]) =>
-  text.filter((entry) => entry.text === 'Duncit' && entry.y === 36);
+  text.filter((entry) => entry.text === 'Duncit' && entry.y === 40);
 
 describe('generateInvoicePdf totals block', () => {
   it('prints the Smart Incentive row with its percentage', async () => {
@@ -418,5 +418,68 @@ describe('invoice brand mark missing from the bundle', () => {
 
     expect(imageSpy).not.toHaveBeenCalled();
     expect(headerName(text)).toEqual([expect.objectContaining({ x: 48 })]);
+  });
+});
+
+describe('generateInvoicePdf suppliers and complaints', () => {
+  const texts = async (data: InvoiceData) => (await drawn(data)).map((entry) => entry.text);
+
+  it('names every supplier above the bill-to card, with its details', async () => {
+    const text = await drawn({
+      ...base,
+      suppliers: [
+        { label: 'Hosted by', name: 'Asha Rao', detail: '' },
+        { label: 'Products supplied by', name: 'Mugs LLP', detail: 'Pune · GSTIN: G1' },
+      ],
+    });
+    const host = drawnOnce(text, 'Asha Rao');
+    const brand = drawnOnce(text, 'Mugs LLP');
+    expect(brand.y).toBeGreaterThan(host.y);
+    expect(drawnOnce(text, 'BILL TO').y).toBeGreaterThan(brand.y);
+    expect(drawnOnce(text, 'Pune · GSTIN: G1').y).toBeGreaterThan(brand.y);
+  });
+
+  it('says no GST was charged only on a bill without GST', async () => {
+    expect(await texts({ ...base, gst_pct: 0, gst_amount: 0 })).toContain('No GST charged on this bill');
+    expect(await texts(base)).not.toContain('No GST charged on this bill');
+  });
+
+  it('gives the helpline always, and the officer when there is one', async () => {
+    expect(await texts(base)).toContain('National Consumer Helpline: 1915');
+    expect(await texts({ ...base, grievance_contact: 'Officer A, o@example.test' })).toContain(
+      'Grievance Officer: Officer A, o@example.test   ·   National Consumer Helpline: 1915'
+    );
+  });
+});
+
+describe('what the ticket price includes', () => {
+  const ticket_parts = { total: 1000, pod_price: 805.09, platform_fee_pct: 5, platform_fee: 42.37, gst: 152.54 };
+  const texts = async (data: InvoiceData) => (await drawn(data)).map((entry) => entry.text);
+
+  it('prints the pod price, the platform fee and the GST under the paid total', async () => {
+    const text = await texts({ ...base, ticket_parts });
+    const from = text.indexOf('Your ticket price of INR 1000.00 includes');
+    expect(from).toBeGreaterThan(text.indexOf('Total Paid'));
+    expect(text.slice(from + 1, from + 7)).toEqual(['Pod price', 'INR 805.09', 'Platform fee (5%)', 'INR 42.37', 'GST (18%)', 'INR 152.54']);
+  });
+
+  it('has no GST row on a bill charged none, and no block without a fee', async () => {
+    const untaxed = await texts({ ...base, gst_pct: 0, gst_amount: 0, ticket_parts: { ...ticket_parts, gst: 0, pod_price: 950, platform_fee: 50 } });
+    expect(untaxed).toEqual(expect.arrayContaining(['Pod price', 'Platform fee (5%)']));
+    expect(untaxed.some((line) => line.startsWith('GST ('))).toBe(false);
+    expect((await texts(base)).some((line) => line.startsWith('Platform fee'))).toBe(false);
+  });
+
+  it('moves the totals to a new page when the block would run off this one', async () => {
+    const items = Array.from({ length: 9 }, () => base.items[0]);
+    const pages = async (data: InvoiceData) => {
+      const doc = new PDFDocument({ ...INVOICE_PAGE, bufferPages: true });
+      drawInvoice(doc, data, null);
+      const { count } = doc.bufferedPageRange();
+      doc.end();
+      return count;
+    };
+    expect(await pages({ ...base, items })).toBe(1);
+    expect(await pages({ ...base, items, ticket_parts })).toBe(2);
   });
 });

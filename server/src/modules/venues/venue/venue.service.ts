@@ -48,6 +48,7 @@ import { notifyEach } from '@services/notify/notify.service';
 import { alertBankAccountChanged, bankAccountChanged } from '@modules/finance/finance/bankAccount.notify';
 import { getUrlConfigs } from '@config/url-configs';
 import { normalizeOfferSettingsInput, toOfferSettingsPub } from './venue.offerSettings';
+import { missingToApprove, venueSetupProgress, type VenueSetupField, type VenueSetupProgress } from './venue.setupProgress';
 import { toStoredBannerKit } from '@modules/venues/bannerKit/bannerKit.pub';
 import {
   VENUE_FOOD_INPUT_KEYS,
@@ -386,6 +387,7 @@ const toPub = (v: IVenue) => ({
   venue_commission_inclusive: v.venue_commission_inclusive ?? null,
   host_requests_limit_override: v.host_requests_limit_override ?? null,
   settings: toSettingsPub(v.settings),
+  setup_progress: venueSetupProgress(v) as VenueSetupProgress | null,
   step_completed: v.step_completed ?? 0,
   status: v.status,
   is_active: v.is_active ?? true,
@@ -429,6 +431,7 @@ const redactForPublic = (v: ReturnType<typeof toPub>) => ({
   owner_phone: '',
   owner_dob: null,
   owner_address: '',
+  setup_progress: null,
   reviewer_notes: '',
   venue_share_pct: 0,
   venue_commission_pct: 0,
@@ -648,7 +651,8 @@ export interface VenueSetupInput extends VenueFoodInput {
 }
 
 /** The type and capacity of a venue its owner sets up from Venue Options. The
- * type is fixed once the venue is approved (it decides how Duncit reviewed it). */
+ * type is fixed once the venue is approved (it decides how Duncit reviewed it) —
+ * but a venue approved before one was picked may still set it, once. */
 function applySetupTypeAndCapacity(
   v: Pick<IVenue, 'status' | 'venue_type' | 'capacity' | 'capacity_items'>,
   input: VenueSetupInput,
@@ -656,7 +660,7 @@ function applySetupTypeAndCapacity(
   if (input.venue_type !== undefined && input.venue_type !== null) {
     const type = String(input.venue_type).trim();
     if (!(VENUE_TYPES as readonly string[]).includes(type)) fail('BAD_USER_INPUT', 'Select a venue type');
-    if (v.status === 'APPROVED' && type !== v.venue_type) {
+    if (v.status === 'APPROVED' && v.venue_type && type !== v.venue_type) {
       fail('FORBIDDEN', 'The venue type cannot be changed after approval — ask Duncit support to change it');
     }
     v.venue_type = type;
@@ -667,6 +671,24 @@ function applySetupTypeAndCapacity(
     v.capacity_items = capacityItems;
     v.capacity = capacityItems.reduce((sum, item) => sum + item.capacity, 0);
   }
+}
+
+/** The words a refused approval names each missing field by. */
+const APPROVAL_FIELD_NAMES: Partial<Record<VenueSetupField, string>> = {
+  CITY: 'city',
+  CATEGORY: 'category',
+  VENUE_TYPE: 'venue type',
+  CAPACITY: 'capacity',
+};
+
+/** Refuses to approve a venue nobody could find or size a booking for, naming what to fill first. */
+function assertReadyToApprove(v: IVenue) {
+  const missing = missingToApprove(v);
+  if (missing.length === 0) return;
+  const names = missing.map((field) => APPROVAL_FIELD_NAMES[field]).join(', ');
+  throw new GraphQLError(`This venue cannot be approved yet. Fill first: ${names}`, {
+    extensions: { code: 'BAD_USER_INPUT', reason: 'VENUE_SETUP_INCOMPLETE', missing },
+  });
 }
 
 /** Normalizes a full step-1 payload (location + capacity list + categories) into
@@ -866,6 +888,7 @@ function applyAdminGstin(v: { gstin?: string | null }, raw: unknown) {
 
 /** Applies an admin status transition and its timestamp side-effects. */
 function applyAdminStatus(v: any, status: string) {
+  if (status === 'APPROVED' && v.status !== 'APPROVED') assertReadyToApprove(v);
   v.status = status as any;
   if (status === 'APPROVED' && !v.approved_at) v.approved_at = new Date();
   if (status === 'SUBMITTED' && !v.submitted_at) v.submitted_at = new Date();
@@ -1143,6 +1166,7 @@ export const venueService = {
     // the transition. It carries no entity, so nothing downstream can spot the
     // duplicate.
     const wasApproved = v.status === 'APPROVED';
+    if (!wasApproved) assertReadyToApprove(v);
     v.status = 'APPROVED';
     v.approved_at = new Date();
     v.reviewer_notes = notes ?? v.reviewer_notes;

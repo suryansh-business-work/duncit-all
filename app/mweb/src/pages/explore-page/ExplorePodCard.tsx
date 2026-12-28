@@ -18,6 +18,7 @@ import ExplorePodOverlay from './ExplorePodOverlay';
 import LikesListDialog from './LikesListDialog';
 import PodCommentsSheet from '../../components/PodCommentsSheet';
 import { usePricing } from '../../hooks/usePricing';
+import { podPriceLabel } from '../../utils/podPrice';
 import { likersWithViewer, shareExplorePod } from './explorePodActions';
 import { useExploreLike } from './useExploreLike';
 import { useReelSoundAction } from './useReelSoundAction';
@@ -56,9 +57,9 @@ export default function ExplorePodCard({
   // still joinable, the bar says it is ongoing. Same rule as Pod details.
   const phase = podPhase(pod.pod_date_time, pod.pod_end_date_time);
   const expired = phase === 'PREVIOUS';
-  const ctaSubtitle = pod.pod_type === 'FREE'
-    ? 'Free spot'
-    : `${format(pod.pod_amount)} · Confirm with UPI`;
+  const price = podPriceLabel(pod, format, t);
+  const freeSubtitle = pod.mandatory_charges_total ? price : 'Free spot';
+  const ctaSubtitle = pod.pod_type === 'FREE' ? freeSubtitle : `${price} · Confirm with UPI`;
   const { liked, likeCount, onLike } = useExploreLike(pod);
   const [commentCount, setCommentCount] = useState<number>(pod.comment_count ?? 0);
   const [commentsOpen, setCommentsOpen] = useState(false);

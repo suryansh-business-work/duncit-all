@@ -360,6 +360,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       commPreference: { title: 'Communication preferences' },
       mailPreference: { title: 'Mail preferences' },
       whatsappPreference: { title: 'WhatsApp preferences' },
+      marketingPreference: { title: 'Offers and news' },
       smsPreference: { title: 'SMS preferences' },
       signupSurvey: { title: 'Tell us about you' },
       signupWhatsapp: { title: 'WhatsApp updates' },
@@ -379,6 +380,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       previousPods: { title: 'Previous pods' },
       happeningNearby: { title: 'Happening nearby' },
       search: { title: 'Search' },
+      podOrdering: { title: 'How pods are ordered' },
       saved: { title: 'Saved' },
       contacts: { title: 'Your Contacts on Duncit' },
       clubs: { title: 'Clubs' },
@@ -925,6 +927,33 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       validation: {
         otpInvalid: 'Enter the 6 digit OTP',
       },
+    },
+    // What decides the order of each list (podOrderingSections in @duncit/utils). It must match the code that sorts them.
+    podOrdering: {
+      title: 'How pods are ordered',
+      intro: 'This is what decides what you see first. In each list, the main reason comes first.',
+      pods: 'Pods on Home and Happening nearby',
+      podsMatch: 'We show upcoming pods that match your city, category and filters.',
+      podsSoonest: 'The pod that starts soonest comes first. Happening nearby shows only the coming days.',
+      podsSort: 'If you choose another sort on Home, such as price, we use your choice.',
+      podsPrevious: 'Previous pods show the latest one first.',
+      clubs: 'Clubs on Home',
+      clubsName: 'Clubs are listed by name, from A to Z.',
+      map: 'Discover nearby map',
+      mapDistance: 'The pods closest to you come first.',
+      mapTime: 'If two pods are equally close, the one that starts sooner comes first.',
+      search: 'Search',
+      searchWeek: 'Clubs with a pod in the next 7 days come before other clubs.',
+      searchFollowers: 'In each group, clubs with more followers come first.',
+      searchTie: 'If followers are equal, the club with the sooner pod comes first, then the one updated most recently.',
+      explore: 'Explore',
+      exploreDate: 'Pod videos are ordered by the date of the pod.',
+      exploreTrending: 'Where you can choose Trending, likes count the most, then comments, then people who joined.',
+      shop: 'Pod Shop',
+      shopMatch: 'We show products that match your filters and can be delivered to your pincode. Products out of stock are hidden unless you ask for them.',
+      shopName: 'Products are listed by name, from A to Z, unless you sort by price.',
+      ads: 'Ads',
+      adsApart: 'Paid ads are marked “Sponsored” and have their own places. Paying for an ad does not move a pod or product up these lists.',
     },
     home: {
       closeMenu: 'Close menu',
@@ -1545,11 +1574,20 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       inclusiveOfGst: 'Price is inclusive of GST.',
       // mWeb only — the native charges section only renders when there are any.
       noVenueCharges: 'No additional venue charges listed.',
+      // A charge the host marked as one every guest pays, or one paid only if used.
+      chargeMandatory: 'Every guest must pay this',
+      chargeOptional: 'Pay only if you use it',
+      // The price on a card, the pod page and the booking bar when every guest
+      // also pays something at the venue. A free pod shows the first form.
+      payAtVenue: '{amount} at venue',
+      pricePlusAtVenue: '{price} + {amount} at venue',
+      freeToJoinPayAtVenue: 'Joining on Duncit is free. Every guest pays {amount} at the venue.',
+      plusPayAtVenue: 'Every guest also pays {amount} at the venue. It is not part of the payment on Duncit.',
       // Asked before Join / Book on a pod that lists place charges. They are
       // paid to the venue at the venue, and Duncit plays no part in them:
       // that is the one thing this copy has to make unmistakable.
       placeChargesConfirmTitle: 'This pod has place charges',
-      placeChargesConfirmIntro: 'You pay these charges directly to the venue, at the venue.',
+      placeChargesConfirmIntro: 'These charges are paid directly to the venue, at the venue.',
       placeChargesConfirmNoRole:
         'Duncit does not collect these charges and has no role in them. They are not part of any payment you make on Duncit.',
       placeChargesTotal: 'Total place charges',
@@ -2009,7 +2047,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
         'The payment gateway stopped responding, so we cannot confirm whether this went through.',
       // The reassurance, and the reference to hold us to it.
       moneySafe:
-        'Your money is safe. If it was deducted it will be refunded within 7–10 business days.',
+        'Your money is safe. If it was deducted, we will refund it to the way you paid.',
       ticketRaised: 'Your support ticket is {ticket}',
       ticketPending: 'Opening a support ticket…',
       ticketFailed:
@@ -2022,7 +2060,12 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       copyTransactionId: 'Copy transaction ID',
       transactionIdCopied: 'Transaction ID copied',
       deductedNotice:
-        'If your payment has been deducted, the amount will be refunded within 5–10 business days. You can retry the payment or explore the support option below.',
+        'If your payment has been deducted, we will refund it to the way you paid. You can retry the payment or use the support option below.',
+      // The same, once the refund time set in Finance has loaded.
+      deductedNoticeDays: {
+        one: 'If your payment has been deducted, we will refund it to the way you paid within {count} day. You can retry the payment or use the support option below.',
+        other: 'If your payment has been deducted, we will refund it to the way you paid within {count} days. You can retry the payment or use the support option below.',
+      },
       supportHeading: 'Support',
       deductedButton: 'My payment was deducted but booking was not completed.',
       // "My payment was deducted" — the evidence a buyer gives before a
@@ -2200,6 +2243,11 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       // row, after the tax lines — it is not taxed — and only when above zero.
       roundOff: 'Round off',
       totalPayable: 'Total payable',
+      // The ticket price taken apart: every row is already inside it.
+      includedTitle: 'Your ticket price of {amount} includes',
+      includedPodPrice: 'Pod price',
+      includedPlatformFee: 'Platform fee ({pct}%)',
+      includedNote: 'These are already in your total. Nothing extra is added.',
       // What an account must have before it can pay. The server refuses the
       // payment without these, so the buyer is told BEFORE entering a card
       // rather than being turned away at the end. Keys are looked up by
@@ -2214,7 +2262,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       venueCharges: 'Venue Charges',
       venueChargesAbout: 'About venue charges',
       venuePayAtVenue: 'Payable directly at the venue',
-      venueChargesIntro: 'Optional venue-side charges to be paid to the Venue.',
+      venueChargesIntro: 'Charges paid directly to the venue, not to Duncit.',
       venueChargesTotal: 'Total venue charges',
       venueChargesNote: 'Pay this directly at the venue — it is not included in your online payment.',
       venueChargesPaid: 'Venue charges {amount} are payable directly at the venue.',
@@ -2322,7 +2370,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       successTitle: 'Payment successful',
       // mWeb only — its confirmation is a full page with room to say more.
       successOverline: 'You are in',
-      successSubtitle: 'Your slot is booked. A receipt with the tax invoice has been emailed to you.',
+      successSubtitle: 'Your slot is booked. A receipt with the invoice has been emailed to you.',
       // A FREE pod's instant join lands on the same confirmation, with nothing paid.
       freeJoinTitle: 'Spot confirmed',
       freeJoinSubtitle:
@@ -2934,7 +2982,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
         venueNotCovered:
           'With every spot filled, your ticket money is less than the venue costs. Set the ticket price to at least {price}.',
         noEarnings:
-          'After GST, fees, the venue and commissions you would earn nothing at this ticket price. Set it to at least {price} to earn from this pod.',
+          'After any tax, fees, the venue and commissions you would earn nothing at this ticket price. Set it to at least {price} to earn from this pod.',
         checkFailed: "We couldn't check your earnings for this price. Check your connection and try again.",
         retry: 'Try again',
       },
@@ -2984,10 +3032,13 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       placeCharges: 'Place charges',
       // mWeb only — the native charges field carries no helper line.
       placeChargesHint:
-        'Optional venue-side charges (entry, table, etc.) shown separately to users.',
+        'Charges guests pay at the venue (entry, table, etc.). Say who pays each one.',
       chargeLabel: 'Label',
       chargeAmount: 'Amount (₹)',
       chargeNote: 'Note',
+      chargeWhoPays: 'Who pays this charge?',
+      chargeEveryone: 'Every guest must pay',
+      chargeOnlyIfUsed: 'Only guests who use it',
       addCharge: 'Add charge',
       removeCharge: 'Remove charge',
       // Step 4's products block moved to the shared full-page picker, whose copy
@@ -3629,6 +3680,14 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       validTill: 'Valid till {date}',
       nextExpiry: '{coins} coins expire on {date}',
       loadError: 'Could not load your Duncit Coins. Please try again.',
+      // The rules of coins and of the round-off, in small print (coinTerms in @duncit/utils).
+      terms: {
+        owner: 'Duncit gives you these coins and sets the rules for them. Hosts, venues and brands do not.',
+        use: 'Use coins to pay for pod bookings and Pod Shop orders. Each coin takes one rupee off the bill.',
+        expiry: 'Coins that expire show their last day in your history. The coins that expire soonest are used first.',
+        roundUp: 'Your bill is rounded up to the next whole rupee before coins are used. This adds less than one rupee, shown as “Round off”.',
+        refund: 'If you cancel a booking paid with coins, coins come back with the same deduction as money.',
+      },
       checkoutTitle: 'Duncit Coins',
       checkoutAvailable: '{coins} coins available',
       checkoutApply: 'Use coins',
@@ -4194,7 +4253,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       projectionHost: 'You earn {amount}',
       projectionVenue: 'Venue: {amount}',
       projectionClub: 'Club admin: {amount}',
-      projectionFees: 'Duncit fee and GST: {amount}',
+      projectionFees: 'Duncit fee and any tax: {amount}',
       projectionNotViable: 'At this price you would earn nothing — raise the ticket price or the number of spots.',
       pickLocationFirst: 'Select your city at the top first — this pod takes its city from you.',
       willPinTo: 'This pod will be set to {city}.',
@@ -5054,6 +5113,14 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       productNotFound: 'Product not found.',
       loadError: 'Could not load this product. Please try again.',
       noDescription: 'No description provided.',
+      // Told before buying: how long it is good for and whether it can come back.
+      bestBefore: 'Best before',
+      returns: 'Returns',
+      returnWithinOneDay: 'Within 1 day of delivery',
+      returnWithinDays: 'Within {days} days of delivery',
+      notReturnable: 'Not returnable',
+      // Struck through beside the price: this item's own MRP.
+      mrp: 'MRP {amount}',
       noPod:
         "Products are purchased from a pod's shop while booking — find this product in a pod near you.",
       podsError: 'Could not check which pods stock this product.',
@@ -5171,6 +5238,8 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       verified: 'Verified',
       saved: '{channelName} updated',
     },
+    // The interests survey after sign-up. It can always be left for later.
+    interests: { skip: 'Skip for now' },
     smsPreference: {
       title: 'SMS Preference',
       subtitle: 'These are the texts we send to {destination}.',
@@ -5934,6 +6003,8 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       yourVenuesHint: 'Add a venue or edit the ones you run',
       venuePlans: 'Plans',
       venuePlansHint: 'The plan each venue is on, and what it opens',
+      venueFeatures: 'Choose features',
+      venueFeaturesHint: 'Keep what you use, switch off the rest',
       workshopEventRequests: 'Workshop & Event Requests',
       workshopEventRequestsHint: 'Accept, reject or counter what members ask for at your venue',
       autoPods: 'Auto Pods',

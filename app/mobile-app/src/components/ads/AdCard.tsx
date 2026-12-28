@@ -21,12 +21,11 @@ export function SponsoredBadge({ testID }: Readonly<{ testID: string }>) {
   return (
     <YStack
       testID={testID}
-      paddingHorizontal={6}
-      paddingVertical={2}
+      paddingHorizontal={4}
       borderRadius={999}
-      style={{ backgroundColor: 'rgba(0,0,0,0.55)' }}
+      style={{ backgroundColor: 'rgba(0,0,0,0.75)' }}
     >
-      <Text fontSize={9} fontWeight="600" letterSpacing={0.4} color="rgba(255,255,255,0.92)">
+      <Text fontSize="$2" fontWeight="600" color="#ffffff" numberOfLines={1}>
         {t('mweb.ads.sponsored')}
       </Text>
     </YStack>
@@ -51,15 +50,18 @@ function AdTile({
       gap={6}
       pressStyle={onPress ? { opacity: 0.8 } : undefined}
     >
-      <YStack
-        width={63}
-        height={63}
-        borderRadius={999}
-        overflow="hidden"
-        backgroundColor="$surface"
-      >
-        <AdMedia ad={ad} testID={testID} />
-        <YStack position="absolute" bottom={2} alignSelf="center">
+      <YStack alignItems="center">
+        <YStack
+          width={63}
+          height={63}
+          borderRadius={999}
+          overflow="hidden"
+          backgroundColor="$surface"
+        >
+          <AdMedia ad={ad} testID={testID} />
+        </YStack>
+        {/* Outside the circle's clip, so the whole word can be read. */}
+        <YStack position="absolute" bottom={0}>
           <SponsoredBadge testID={`${testID}-sponsored`} />
         </YStack>
       </YStack>

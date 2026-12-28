@@ -15,6 +15,7 @@ export const EXPLORE_PODS = gql`
       pod_end_date_time
       pod_type
       pod_amount
+      mandatory_charges_total
       pod_attendees
       seats_taken
       no_of_spots

@@ -17,10 +17,18 @@ export type SectionKind =
   | 'FREE_DELIVERY'
   | 'PAGE_INTRO'
   | 'PRODUCT_FEATURE'
-  | 'PET_PODS';
+  | 'PET_PODS'
+  | 'FAQS'
+  | 'PRODUCT_TABS'
+  | 'TRUST_BAND'
+  | 'VIDEO'
+  | 'BLOG'
+  | 'REVIEWS'
+  | 'COMBOS'
+  | 'BREEDS';
 
 /** The storefront page a section belongs to. */
-export type SectionPage = 'HOME' | 'DEALS';
+export type SectionPage = 'HOME' | 'DEALS' | 'ABOUT';
 
 /** Where a product slider takes its products from. */
 export type ProductSource = 'MANUAL' | 'COLLECTION' | 'CATEGORY' | 'BESTSELLING' | 'NEWEST' | 'DISCOUNT' | 'FEATURED';
@@ -33,6 +41,11 @@ export interface StoreSectionItem {
   subtitle: string;
   image_url: string;
   mobile_image_url: string;
+  /** The pictures for the dark look; blank keeps the ones above. */
+  dark_image_url: string;
+  dark_mobile_image_url: string;
+  /** A video section's film. */
+  video_url: string;
   cta_label: string;
   link: string;
 }
@@ -71,6 +84,9 @@ const SECTION_FIELDS = `
     subtitle
     image_url
     mobile_image_url
+    dark_image_url
+    dark_mobile_image_url
+    video_url
     cta_label
     link
   }
@@ -115,7 +131,7 @@ export const REORDER_SECTIONS = gql`
   }
 `;
 
-export type StoreLinkTargetGroup = 'PET_TYPE' | 'CATEGORY' | 'COLLECTION' | 'BRAND' | 'PAGE';
+export type StoreLinkTargetGroup = 'PET_TYPE' | 'CATEGORY' | 'COLLECTION' | 'BRAND' | 'PAGE' | 'BLOG';
 
 /** A live storefront page a tile or banner can link to: its name and its same-site path. */
 export interface StoreLinkTarget {

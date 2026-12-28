@@ -214,7 +214,7 @@ const renderPage = (mocks: readonly MockedResponse[]) =>
 const PENALTY_LABEL = 'Account Health Penalty (Points)';
 const RETENTION_LABEL = 'Draft Pod Retention Period (Days)';
 const PENALTY_INVALID = 'Enter a whole number of 0 or more.';
-const REFUND_HOLD_TITLE = 'Hold cancellation refunds until the pod starts';
+const REFUND_HOLD_TITLE = 'Hold cancellation refunds while the pod can be reopened';
 
 /** The card wrapping one setting — the page renders many, each with a Save. */
 const cardOf = (input: HTMLElement) => {

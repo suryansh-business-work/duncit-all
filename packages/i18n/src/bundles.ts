@@ -29,6 +29,7 @@ import { EMPLOYEE_TARGETS_BUNDLE } from './bundles/employee-targets';
 import { POD_TIMELINE_BUNDLE } from './bundles/pod-timeline';
 import { FINANCE_BUNDLE } from './bundles/finance';
 import { GPU_BRIDGE_BUNDLE } from './bundles/gpu-bridge';
+import { BOOKING_TERMS_BUNDLE } from './bundles/booking-terms';
 import { GRIEVANCE_BUNDLE } from './bundles/grievance';
 import { VENUE_KIT_BUNDLE } from './bundles/venue-kit';
 import { VENUE_PLANS_BUNDLE } from './bundles/venue-plans';
@@ -201,6 +202,7 @@ export {
   POD_TIMELINE_BUNDLE,
   FINANCE_BUNDLE,
   GRIEVANCE_BUNDLE,
+  BOOKING_TERMS_BUNDLE,
   VENUE_KIT_BUNDLE,
   VENUE_PLANS_BUNDLE,
   VENUE_PLAN_REQUESTS_BUNDLE,
@@ -334,7 +336,7 @@ const partnersBranch = (key: string) => catalogueBranch(catalogueBranch(PARTNERS
 /**
  * The words of the Venue and Host Options pages the native app now draws
  * itself — Banner Kit and Banners (`shell.bannerKit`, `shell.podBanners`), the
- * venue setup pages (`partners.venueSetup`, `partners.registerVenuePage`) and
+ * venue setup pages (`partners.venueSetup`, `partners.registerVenuePage`), MCP and
  * Price Rules / the calendar's date switches (`venuePricing`) — the same keys
  * the Partner app renders, so the app reads its sentences offline too. Its
  * `shell` carries `foodTax` as well, so spreading it after
@@ -350,6 +352,8 @@ export const NATIVE_STUDIO_SETUP_SLICE: NestedCatalogue = {
   },
   partners: {
     venueSetup: partnersBranch('venueSetup'),
+    // MCP: connecting Claude or ChatGPT to the partner's studio.
+    mcp: partnersBranch('mcp'),
     registerVenuePage: partnersBranch('registerVenuePage'),
     common: partnersBranch('common'),
   },
@@ -481,6 +485,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   podTimeline: POD_TIMELINE_BUNDLE,
   finance: FINANCE_BUNDLE,
   grievance: GRIEVANCE_BUNDLE,
+  bookingTerms: BOOKING_TERMS_BUNDLE,
   venueKit: VENUE_KIT_BUNDLE,
   venuePlans: VENUE_PLANS_BUNDLE,
   venuePlanRequests: VENUE_PLAN_REQUESTS_BUNDLE,

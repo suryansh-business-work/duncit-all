@@ -36,6 +36,8 @@ export const op = (prefix = 'op') => {
 export interface PosVenueOptions {
   taxMode?: 'INCLUSIVE' | 'EXCLUSIVE';
   gstPct?: number;
+  /** Blank for a venue that is not GST registered. */
+  gstin?: string;
   razorpay?: boolean;
 }
 
@@ -55,6 +57,7 @@ export async function makePosVenue(options: PosVenueOptions = {}) {
     is_active: true,
     locality: 'Hazratganj',
     city: 'Lucknow',
+    gstin: options.gstin ?? '09ABCDE1234F1Z5',
     offers_food: true,
     food_menu: [
       {

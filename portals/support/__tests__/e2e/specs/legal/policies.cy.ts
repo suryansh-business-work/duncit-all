@@ -185,7 +185,7 @@ describe('Legal · Policies (run account, password CHANGED)', () => {
     createHiddenPolicy(`${marker} policy to delete`, '<p>Wording to delete.</p>').then((policy) => {
       openPolicy(policy);
       cy.byTestId(`policy-delete-${policy.id}`).click();
-      expectConfirm('Delete policy?');
+      expectConfirm('Remove policy?');
       cy.byTestId('confirm-dialog-message').should(
         'contain.text',
         `This permanently deletes “${policy.title}”, its wording history and nothing else. The acceptance records stay.`,
@@ -193,7 +193,7 @@ describe('Legal · Policies (run account, password CHANGED)', () => {
       cy.interceptOperation('DeleteLegalPolicy');
       cy.byTestId('confirm-dialog-confirm').click();
       cy.wait('@DeleteLegalPolicy').its('response.body.data.deletePolicy').should('eq', true);
-      expectNotify('success', 'Policy deleted');
+      expectNotify('success', 'Policy removed');
       cy.byTestId(`${TABLE}-row-${policy.id}`).should('not.exist');
       openTable('legal', '/policies', POLICIES);
       searchTable(POLICIES, policy.title);

@@ -130,6 +130,7 @@ export function ExplorePodOverlay({
   onOpenClub,
   bottom = 150,
 }: Readonly<ExplorePodOverlayProps>) {
+  const { t } = useTranslation();
   const [expanded, setExpanded] = useState(false);
   const description = pod.pod_description ?? '';
   const collapsible = description.length > CAPTION_COLLAPSE_AT;
@@ -158,7 +159,7 @@ export function ExplorePodOverlay({
           />
         ) : null}
         <XStack gap={8} flexWrap="wrap">
-          <Chip label={podPriceLabel(pod)} />
+          <Chip label={podPriceLabel(pod, t)} />
           {pod.pod_date_time ? <Chip icon="event" label={podDateLabel(pod)} /> : null}
         </XStack>
       </YStack>

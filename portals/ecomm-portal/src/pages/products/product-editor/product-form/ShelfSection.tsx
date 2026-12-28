@@ -6,11 +6,20 @@ import { SectionCard } from '@duncit/ui';
 import RhfMultiSelect from '../../../../components/form/RhfMultiSelect';
 import RhfNumberField from '../../../../components/form/RhfNumberField';
 import RhfSwitch from '../../../../components/form/RhfSwitch';
-import { STORE_FACETS } from '../../../../queries/taxonomy';
+import { STORE_FACETS, type StoreFacet } from '../../../../queries/taxonomy';
 import { useTaxonomyOptions } from '../../../../queries/useTaxonomyOptions';
 import type { ProductControl } from './product.types';
 
-/** One multi-select per shopper filter, offering that filter's own options. */
+/** Blank means something on a filter that suits all; elsewhere the hint is how to add an option. */
+const facetHint = (facet: StoreFacet) => {
+  if (facet.blank_suits_all) return facet.source === 'BREEDS' ? 'ecommPortal.productEditor.facetAllBreeds' : 'ecommPortal.productEditor.facetSuitsAll';
+  return 'ecommPortal.productEditor.facetNewOption';
+};
+
+/**
+ * One multi-select per shopper filter, offering that filter's own options.
+ * Colour and size are left out: they are read off the versions.
+ */
 function FacetFields({ control }: Readonly<{ control: ProductControl }>) {
   const { t } = useTranslation();
   const facets = useQuery(STORE_FACETS, { fetchPolicy: 'cache-and-network' }).data?.storeAdminFacets ?? [];
@@ -23,15 +32,16 @@ function FacetFields({ control }: Readonly<{ control: ProductControl }>) {
   }
   return (
     <>
-      {facets.map((facet) => (
+      {facets.filter((facet) => facet.source !== 'VARIANTS').map((facet) => (
         <RhfMultiSelect
           key={facet.id}
           control={control}
           name={`facet_values.${facet.id}`}
           label={facet.name}
           options={facet.options.map((option) => ({ value: option.slug, label: option.label }))}
-          hint={t('ecommPortal.productEditor.facetNewOption')}
-          freeSolo
+          hint={t(facetHint(facet))}
+          // A breed is added under Breeds, with its photo.
+          freeSolo={facet.source === 'OPTIONS'}
           testId="product-facet"
         />
       ))}
@@ -39,7 +49,7 @@ function FacetFields({ control }: Readonly<{ control: ProductControl }>) {
   );
 }
 
-/** How the product sits on the shelf — its store title, URL key, badge and rank — and where it is filed. */
+/** How the product sits on the shelf — its store title, URL key and rank — and where it is filed. */
 export default function ShelfSection({ control }: Readonly<{ control: ProductControl }>) {
   const { t } = useTranslation();
   const taxonomy = useTaxonomyOptions();
@@ -48,7 +58,7 @@ export default function ShelfSection({ control }: Readonly<{ control: ProductCon
       <Stack spacing={1} data-testid="product-section-shelf">
         <RhfTextField control={control} name="title" label={t('ecommPortal.listing.title')} hint={t('ecommPortal.listing.titleHint')} data-testid="product-title" />
         <RhfTextField control={control} name="slug" label={t('ecommPortal.form.slug')} hint={t('ecommPortal.form.slugHint')} data-testid="product-slug" />
-        <RhfTextField control={control} name="badge" label={t('ecommPortal.listing.badge')} hint={t('ecommPortal.listing.badgeHint')} data-testid="product-badge" />
+
         <RhfNumberField
           control={control}
           name="sort_rank"

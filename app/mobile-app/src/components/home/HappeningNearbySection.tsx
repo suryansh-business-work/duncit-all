@@ -4,6 +4,7 @@ import { YStack } from 'tamagui';
 import { Reveal } from '@/animations/Reveal';
 import { HappeningNearbyHeader } from '@/components/home/HappeningNearbyHeader';
 import { HomeFeaturedPods } from '@/components/home/HomeFeaturedPods';
+import { PodOrderingLink } from '@/components/pod-ordering/PodOrderingLink';
 import { TourAnchor } from '@/tours/TourAnchor';
 
 /** The "Happening nearby" title and its rail. With no pod nearby the whole
@@ -23,6 +24,9 @@ export function HappeningNearbySection(props: Readonly<ComponentProps<typeof Hom
           <HomeFeaturedPods {...props} />
         </TourAnchor>
       </Reveal>
+      <YStack paddingHorizontal={16}>
+        <PodOrderingLink />
+      </YStack>
     </YStack>
   );
 }

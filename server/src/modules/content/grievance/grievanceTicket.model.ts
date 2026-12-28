@@ -1,21 +1,10 @@
-import mongoose, { Schema, Types, type Document } from 'mongoose';
+import mongoose, { Schema } from 'mongoose';
 import { nextEntityNo } from '@modules/venues/entityIdCounter';
+import { REDRESS_STATUSES, redressFields, type RedressRecord, type RedressStatus } from '@services/redress/redress.model';
 
-/**
- * Where a grievance is in its redressal.
- *
- * Deliberately shorter than a support ticket's life: a grievance is a legal
- * record with a clock on it, not a conversation. It is received, someone is
- * working on it, and then it is either resolved or explained away — and the
- * complainant is told which.
- */
-export type GrievanceStatus = 'RECEIVED' | 'IN_REVIEW' | 'RESOLVED' | 'REJECTED';
-export const GRIEVANCE_STATUSES: GrievanceStatus[] = [
-  'RECEIVED',
-  'IN_REVIEW',
-  'RESOLVED',
-  'REJECTED',
-];
+/** Where a grievance is in its redressal: the shared desk's own statuses. */
+export type GrievanceStatus = RedressStatus;
+export const GRIEVANCE_STATUSES = REDRESS_STATUSES;
 
 /** Which surface the grievance was raised from. EMAIL is a mailbox connected
  * under Mail Automation — the complainant wrote in rather than filling a form,
@@ -23,69 +12,35 @@ export const GRIEVANCE_STATUSES: GrievanceStatus[] = [
 export type GrievanceSource = 'APP' | 'WEBSITE' | 'PORTAL' | 'EMAIL';
 export const GRIEVANCE_SOURCES: GrievanceSource[] = ['APP', 'WEBSITE', 'PORTAL', 'EMAIL'];
 
-export interface IGrievanceTicket extends Document {
-  /**
-   * The permanent handle: GRV-000001.
-   *
-   * A grievance is quoted back in acknowledgements, escalations and, if it
-   * ever comes to it, in front of a regulator. It is minted from a counter
-   * that only counts up, so a deleted grievance's number is never given to
-   * another one — a reused id makes every older reference to it a lie.
-   */
-  grievance_no: string | null;
-  /** Set when a signed-in user raised it; null for a website visitor. */
-  user_id: Types.ObjectId | null;
+/**
+ * A grievance raised with DUNCIT: the app, mWeb, duncit.com or its mailbox. A
+ * pet-store complaint never lands here — the store keeps its own queue
+ * (commerce/storeLegal), with its own officer, numbers and staff.
+ *
+ * `grievance_no` is the permanent handle, GRV-000001. It is quoted back in
+ * acknowledgements, escalations and, if it ever comes to it, in front of a
+ * regulator. It is minted from a counter that only counts up, so a number is
+ * never given to another grievance.
+ */
+export interface IGrievanceTicket extends RedressRecord {
   source: GrievanceSource;
-  /** Who is complaining. Kept on the record even for a signed-in user, because
-   *  the details they gave at the time are what the grievance was filed under. */
-  name: string;
-  email: string;
-  /** '' when it arrived by email. Every form still demands a phone, so the
-   *  relaxed model does not weaken them — but somebody who simply wrote to the
-   *  grievance mailbox never had a field to type one in, and a grievance is
-   *  answerable by email. */
-  phone: string;
   /** Optional — a grievance is answerable by email; a postal address is not required. */
   address: string;
   /**
-   * The support ticket this grievance escalates — `ST-A1B2C3`, `CB-…`, `CH-…`
-   * or `SOS-…`, as the complainant picked it from their own history.
-   *
-   * Every form demands one and says, before the person starts typing, that a
-   * grievance without one is rejected. The MODEL still accepts a blank, and
-   * deliberately: a grievance that arrived in the mailbox never had a field to
-   * type it in, and an app build shipped before this field existed is still out
-   * there. Blank is not "fine" — it is the thing the officer rejects on — but
-   * losing the record of a complaint is worse than recording an incomplete one.
+   * The support ticket this grievance follows, when there is one — `ST-A1B2C3`,
+   * `CB-…`, `CH-…` or `SOS-…`. Optional: a consumer may come straight to the
+   * Grievance Officer, and a grievance is never refused for lack of a ticket.
    */
   support_ticket_ref: string;
-  subject: string;
-  description: string;
-  status: GrievanceStatus;
-  /** What the legal team did about it, shown to nobody but staff. */
-  resolution: string;
-  resolved_at: Date | null;
-  handled_by: Types.ObjectId | null;
-  created_at: Date;
-  updated_at: Date;
 }
 
 const grievanceTicketSchema = new Schema<IGrievanceTicket>(
   {
     grievance_no: { type: String, default: null, unique: true, sparse: true, index: true },
-    user_id: { type: Schema.Types.ObjectId, ref: 'User', default: null, index: true },
+    ...redressFields(),
     source: { type: String, enum: GRIEVANCE_SOURCES, default: 'APP', index: true },
-    name: { type: String, required: true, trim: true, maxlength: 120 },
-    email: { type: String, required: true, trim: true, lowercase: true, maxlength: 200, index: true },
-    phone: { type: String, default: '', trim: true, maxlength: 30 },
     address: { type: String, default: '', trim: true, maxlength: 500 },
     support_ticket_ref: { type: String, default: '', trim: true, maxlength: 60, index: true },
-    subject: { type: String, required: true, trim: true, maxlength: 200 },
-    description: { type: String, required: true, trim: true, maxlength: 5000 },
-    status: { type: String, enum: GRIEVANCE_STATUSES, default: 'RECEIVED', index: true },
-    resolution: { type: String, default: '', trim: true, maxlength: 5000 },
-    resolved_at: { type: Date, default: null },
-    handled_by: { type: Schema.Types.ObjectId, ref: 'User', default: null },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );

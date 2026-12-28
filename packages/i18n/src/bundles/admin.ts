@@ -1001,11 +1001,11 @@ changeRequests: {
         "When on, a host marking an attendee present by hand must first verify that attendee's name and phone number with a one-time code. Scanning a ticket is proof on its own and is never gated by this, and a Club Admin's override never asks for a code either.",
       otpOn: 'On — the host verifies the attendee’s number before the Mark Attendance button unlocks.',
       otpOff: 'Off — the host can mark an attendee present without verifying their number.',
-      refundHoldTitle: 'Hold cancellation refunds until the pod starts',
+      refundHoldTitle: 'Hold cancellation refunds while the pod can be reopened',
       refundHoldDesc:
-        "A cancellation can be revoked right up to the pod's date and time, and no further. Holding the refunds until that same moment means a cancellation undone in time costs nothing — and one that stands pays out the instant it becomes final.",
+        "A cancellation can be revoked until the pod's date and time. Holding the refunds means a cancellation undone in time costs nothing. The hold ends when the pod starts, or at the end of the refund window set in Finance, whichever comes first.",
       refundHoldOn:
-        "On — a cancellation schedules its refunds for the pod's start. Revoking before then cancels them; attendees wait until then for their money.",
+        "On — refunds go out when the pod starts, or at the end of the refund window set in Finance if that is sooner. Revoking before then cancels them.",
       refundHoldOff:
         'Off — a cancellation refunds every attendee immediately. Revoking afterwards cannot recover that money.',
       autoCancelTitle: 'Auto-Cancel Finance-Negative Pods',

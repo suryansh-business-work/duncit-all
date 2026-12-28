@@ -35,7 +35,8 @@ import { ProductOrderModel } from '@modules/commerce/productOrder/productOrder.m
 import { PodShopReturnModel } from '@modules/commerce/podShopReturn/podShopReturn.model';
 import { StoreReturnModel } from '@modules/commerce/store/storeReturn.model';
 import { PaymentModel } from './payment.model';
-import type { PaymentShop } from './payment.source';
+import { PAYMENT_SHOP_FILTER, type PaymentShop } from './payment.source';
+import type { PodScope } from '../financeScope';
 import { razorpaySearchAlso } from './payment.razorpaySearch';
 import {
   buildTableFilter,
@@ -281,13 +282,20 @@ async function pageLookups(rows: RefundEvent[]) {
   };
 }
 
+/** An order or return has no city of its own: it is placed by the payment that paid for it. */
+async function scopedPayments(shop: PaymentShop, scope: NonNullable<PodScope>): Promise<PipelineStage> {
+  const ids = await PaymentModel.distinct('_id', { $and: [scope, PAYMENT_SHOP_FILTER[shop]] });
+  return { $match: { payment_id: { $in: ids } } };
+}
+
 export const orderRefundService = {
   /** Server-side table page plus filter-wide totals for shopOrderRefundsTable. */
-  async table(shop: PaymentShop, input?: TableQueryInput | null) {
+  async table(shop: PaymentShop, input?: TableQueryInput | null, scope: PodScope = null) {
     const q = input ?? {};
     const { page, pageSize } = clampPage(q);
     const pipeline: PipelineStage[] = [
       ...(shop === 'ECOMM' ? storeBranches() : podShopBranches()),
+      ...(scope ? [await scopedPayments(shop, scope)] : []),
       ...unifiedFields(shop),
       { $match: buildTableFilter(q, ORDER_REFUND_TABLE_CONFIG, await razorpaySearchAlso(q.search, 'payment_id', 'docId')) },
       {

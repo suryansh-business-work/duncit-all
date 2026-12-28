@@ -40,7 +40,7 @@ import { VenueModel } from '@modules/venues/venue/venue.model';
 import { settingsService } from '@modules/platform/settings/settings.service';
 import { startClusterJob } from '@utils/clusterJob';
 import {
-  autoCancelRefundPct,
+  venueLadderRefundPct,
   runPodAutoCancelSweep,
   startPodAutoCancelScheduler,
   venueTriggerHours,
@@ -68,7 +68,7 @@ const oid = (n: number) => new Types.ObjectId(`65f3000000000000000000${String(n)
 const policy = (over: Record<string, unknown> = {}) =>
   ({ reschedule_only: false, tiers: [], trigger_hours: 6, refund_tiers: [], ...over }) as any;
 
-describe('autoCancelRefundPct', () => {
+describe('venueLadderRefundPct', () => {
   const ladder = policy({
     refund_tiers: [
       { hours_before: 24, refund_pct: 100 },
@@ -78,29 +78,29 @@ describe('autoCancelRefundPct', () => {
   });
 
   it('returns null for a reschedule_only venue — cancelling is off the table', () => {
-    expect(autoCancelRefundPct(policy({ reschedule_only: true }), 10)).toBeNull();
+    expect(venueLadderRefundPct(policy({ reschedule_only: true }), 10)).toBeNull();
   });
 
   it('refunds in full when the venue has no ladder (or no policy at all)', () => {
-    expect(autoCancelRefundPct(policy(), 1)).toBe(100);
-    expect(autoCancelRefundPct(null, 1)).toBe(100);
-    expect(autoCancelRefundPct(undefined, 1)).toBe(100);
-    expect(autoCancelRefundPct({ reschedule_only: false } as any, 1)).toBe(100);
+    expect(venueLadderRefundPct(policy(), 1)).toBe(100);
+    expect(venueLadderRefundPct(null, 1)).toBe(100);
+    expect(venueLadderRefundPct(undefined, 1)).toBe(100);
+    expect(venueLadderRefundPct({ reschedule_only: false } as any, 1)).toBe(100);
   });
 
   it('pays the widest band the notice clears', () => {
-    expect(autoCancelRefundPct(ladder, 30)).toBe(100);
-    expect(autoCancelRefundPct(ladder, 7)).toBe(50);
-    expect(autoCancelRefundPct(ladder, 3)).toBe(25);
+    expect(venueLadderRefundPct(ladder, 30)).toBe(100);
+    expect(venueLadderRefundPct(ladder, 7)).toBe(50);
+    expect(venueLadderRefundPct(ladder, 3)).toBe(25);
   });
 
   it('requires the notice to strictly CLEAR a band — equal is not enough', () => {
-    expect(autoCancelRefundPct(ladder, 6)).toBe(25);
-    expect(autoCancelRefundPct(ladder, 2)).toBe(0);
+    expect(venueLadderRefundPct(ladder, 6)).toBe(25);
+    expect(venueLadderRefundPct(ladder, 2)).toBe(0);
   });
 
   it('refunds nothing when no band is cleared', () => {
-    expect(autoCancelRefundPct(ladder, 1)).toBe(0);
+    expect(venueLadderRefundPct(ladder, 1)).toBe(0);
   });
 
   it('picks the widest band even when the ladder is stored out of order', () => {
@@ -111,13 +111,13 @@ describe('autoCancelRefundPct', () => {
         { hours_before: 6, refund_pct: 40 },
       ],
     });
-    expect(autoCancelRefundPct(unordered, 20)).toBe(80);
+    expect(venueLadderRefundPct(unordered, 20)).toBe(80);
   });
 
   it('clamps the band’s percentage into 0..100 and treats garbage as 0', () => {
-    expect(autoCancelRefundPct(policy({ refund_tiers: [{ hours_before: 0, refund_pct: 150 }] }), 1)).toBe(100);
-    expect(autoCancelRefundPct(policy({ refund_tiers: [{ hours_before: 0, refund_pct: -20 }] }), 1)).toBe(0);
-    expect(autoCancelRefundPct(policy({ refund_tiers: [{ hours_before: 0, refund_pct: 'abc' }] }), 1)).toBe(0);
+    expect(venueLadderRefundPct(policy({ refund_tiers: [{ hours_before: 0, refund_pct: 150 }] }), 1)).toBe(100);
+    expect(venueLadderRefundPct(policy({ refund_tiers: [{ hours_before: 0, refund_pct: -20 }] }), 1)).toBe(0);
+    expect(venueLadderRefundPct(policy({ refund_tiers: [{ hours_before: 0, refund_pct: 'abc' }] }), 1)).toBe(0);
   });
 });
 
@@ -215,7 +215,7 @@ describe('runPodAutoCancelSweep', () => {
     expect(podFind.mock.calls[1][0].pod_date_time.$lte).toEqual(at(6));
   });
 
-  it('cancels a negative pod inside its venue’s window with the ladder’s refund on the reason', async () => {
+  it('cancels a negative pod inside its venue’s window with the venue’s own share only on the reason, never on the guests’ refund', async () => {
     const pod = { _id: oid(1), id: String(oid(1)), venue_id: oid(2), pod_date_time: at(5) };
     cursorPods = [pod];
     venueFindById.mockReturnValue(
@@ -228,13 +228,12 @@ describe('runPodAutoCancelSweep', () => {
     expect(financeNow).toHaveBeenCalledWith(pod);
     expect(cancel).toHaveBeenCalledWith(
       String(oid(1)),
-      'Cancelled automatically — the pod could not cover its venue cost (venue policy refund: 33.33%)',
-      33.333
+      'Cancelled automatically — the pod could not cover its venue cost (guests refunded in full; venue policy gives back 33.33% to Duncit)'
     );
     expect(logInfo).toHaveBeenCalledWith('pod-auto-cancel', 'cancelIfNegative', {
       pod_id: String(oid(1)),
       refunded_payments: 2,
-      refund_pct: 33.333,
+      venue_refund_pct: 33.333,
       msg: 'finance-negative pod auto-cancelled',
     });
   });
@@ -276,8 +275,7 @@ describe('runPodAutoCancelSweep', () => {
     expect(financeNow).toHaveBeenCalledWith(inside);
     expect(cancel).toHaveBeenCalledWith(
       String(oid(4)),
-      'Cancelled automatically — the pod could not cover its venue cost (venue policy refund: 100%)',
-      100
+      'Cancelled automatically — the pod could not cover its venue cost (guests refunded in full; venue policy gives back 100% to Duncit)'
     );
   });
 
@@ -286,7 +284,7 @@ describe('runPodAutoCancelSweep', () => {
     venueFindById.mockReturnValue({ select: () => ({ lean: () => Promise.resolve({}) }) });
 
     await expect(runPodAutoCancelSweep()).resolves.toBe(1);
-    expect(cancel).toHaveBeenCalledWith(String(oid(5)), expect.stringContaining('100%'), 100);
+    expect(cancel).toHaveBeenCalledWith(String(oid(5)), expect.stringContaining('100%'));
   });
 
   it('does not cancel a pod whose finance is healthy', async () => {
@@ -304,8 +302,7 @@ describe('runPodAutoCancelSweep', () => {
     await expect(runPodAutoCancelSweep()).resolves.toBe(1);
     expect(cancel).toHaveBeenCalledWith(
       String(oid(11)),
-      'Cancelled automatically — minimum bookings not met (venue minimum business 1000) (venue policy refund: 100%)',
-      100
+      'Cancelled automatically — minimum bookings not met (venue minimum business 1000) (guests refunded in full; venue policy gives back 100% to Duncit)'
     );
   });
 
@@ -361,7 +358,7 @@ describe('runPodAutoCancelSweep', () => {
       pod_id: 'broken-pod',
       msg: 'auto-cancel evaluation failed',
     });
-    expect(cancel).toHaveBeenCalledWith(String(oid(10)), expect.any(String), 100);
+    expect(cancel).toHaveBeenCalledWith(String(oid(10)), expect.any(String));
   });
 });
 

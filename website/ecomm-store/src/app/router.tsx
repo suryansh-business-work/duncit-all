@@ -1,7 +1,7 @@
 import { lazy, type ComponentType } from 'react';
 import { matchRoutes, type RouteObject } from 'react-router';
 
-import { AppShell } from './layout/AppShell';
+import { StoreDoor } from './layout/StoreDoor';
 import { STORE_PATHS } from './route-paths';
 
 type PageComponent = ComponentType & { preload: () => Promise<unknown> };
@@ -32,6 +32,9 @@ const HomePage = page(() => import('../pages/home'), 'HomePage');
 const ShopPage = page(() => import('../pages/shelf/ShelfPages'), 'ShopPage');
 const SearchPage = page(() => import('../pages/shelf/ShelfPages'), 'SearchPage');
 const DealsPage = page(() => import('../pages/deals'), 'DealsPage');
+const CombosPage = page(() => import('../pages/combos'), 'CombosPage');
+const ComboPage = page(() => import('../pages/combos/ComboPage'), 'ComboPage');
+const BreedsPage = page(() => import('../pages/breeds'), 'BreedsPage');
 const PetPodsPage = page(() => import('../pages/pet-pods'), 'PetPodsPage');
 const PetTypePage = page(() => import('../pages/shelf/PetTypePage'), 'PetTypePage');
 const CategoryPage = page(() => import('../pages/shelf/CategoryPage'), 'CategoryPage');
@@ -47,12 +50,19 @@ const OrdersPage = page(() => import('../pages/account/OrdersPage'), 'OrdersPage
 const AccountOrderPage = page(() => import('../pages/account/AccountOrderPage'), 'AccountOrderPage');
 const AddressesPage = page(() => import('../pages/account/addresses'), 'AddressesPage');
 const ReturnsPage = page(() => import('../pages/account/ReturnsPage'), 'ReturnsPage');
+const SupportPage = page(() => import('../pages/account/SupportPage'), 'SupportPage');
 const PetProfilePage = page(() => import('../pages/account/pet-profile'), 'PetProfilePage');
 const AutoshipPage = page(() => import('../pages/autoship'), 'AutoshipPage');
 const WishlistPage = page(() => import('../pages/wishlist'), 'WishlistPage');
 const TrackPage = page(() => import('../pages/track'), 'TrackPage');
+const AboutPage = page(() => import('../pages/info/AboutPage'), 'AboutPage');
 const PolicyPage = page(() => import('../pages/info/PolicyPage'), 'PolicyPage');
 const ContactPage = page(() => import('../pages/info/ContactPage'), 'ContactPage');
+const LegalPage = page(() => import('../pages/legal/LegalPage'), 'LegalPage');
+const RankingPage = page(() => import('../pages/info/RankingPage'), 'RankingPage');
+const GrievancePage = page(() => import('../pages/legal/GrievancePage'), 'GrievancePage');
+const BlogPage = page(() => import('../pages/blog'), 'BlogPage');
+const BlogPostPage = page(() => import('../pages/blog/BlogPostPage'), 'BlogPostPage');
 const NotFoundPage = page(() => import('../pages/info/NotFoundPage'), 'NotFoundPage');
 
 interface PageHandle {
@@ -75,12 +85,15 @@ export const NOT_FOUND_ROUTE_ID = 'not-found';
  */
 export const storeRoutes: RouteObject[] = [
   {
-    element: <AppShell />,
+    element: <StoreDoor />,
     children: [
       pageRoute(STORE_PATHS.home, HomePage),
       pageRoute(STORE_PATHS.shop, ShopPage),
       pageRoute(STORE_PATHS.search, SearchPage),
       pageRoute(STORE_PATHS.deals, DealsPage),
+      pageRoute(STORE_PATHS.combos, CombosPage),
+      pageRoute(STORE_PATHS.combo, ComboPage),
+      pageRoute(STORE_PATHS.breeds, BreedsPage),
       pageRoute(STORE_PATHS.petPods, PetPodsPage),
       pageRoute(STORE_PATHS.petType, PetTypePage),
       pageRoute(STORE_PATHS.category, CategoryPage),
@@ -96,12 +109,19 @@ export const storeRoutes: RouteObject[] = [
       pageRoute(STORE_PATHS.order, AccountOrderPage),
       pageRoute(STORE_PATHS.addresses, AddressesPage),
       pageRoute(STORE_PATHS.returns, ReturnsPage),
+      pageRoute(STORE_PATHS.support, SupportPage),
       pageRoute(STORE_PATHS.petProfile, PetProfilePage),
       pageRoute(STORE_PATHS.autoship, AutoshipPage),
       pageRoute(STORE_PATHS.wishlist, WishlistPage),
       pageRoute(STORE_PATHS.track, TrackPage),
+      pageRoute(STORE_PATHS.about, AboutPage),
       pageRoute(STORE_PATHS.page, PolicyPage),
       pageRoute(STORE_PATHS.contact, ContactPage),
+      pageRoute(STORE_PATHS.legal, LegalPage),
+      pageRoute(STORE_PATHS.howWeOrder, RankingPage),
+      pageRoute(STORE_PATHS.grievance, GrievancePage),
+      pageRoute(STORE_PATHS.blog, BlogPage),
+      pageRoute(STORE_PATHS.blogPost, BlogPostPage),
       { ...pageRoute('*', NotFoundPage), id: NOT_FOUND_ROUTE_ID },
     ],
   },

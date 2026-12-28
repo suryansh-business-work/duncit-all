@@ -16,6 +16,14 @@ export const GRIEVANCE_FIELDS = gql`
     status
     resolution
     resolved_at
+    acknowledged_at
+    redress_due_at
+    history {
+      status
+      note
+      by_name
+      at
+    }
     handled_by_name
     created_at
     updated_at
@@ -43,10 +51,31 @@ export const UPDATE_GRIEVANCE_STATUS = gql`
   ${GRIEVANCE_FIELDS}
 `;
 
+export const GRIEVANCE_STATS = gql`
+  query GrievanceStats {
+    grievanceStats {
+      overdue
+    }
+  }
+`;
+
+/** Everything Duncit publishes about itself. The pet store's is separate, in the ecomm portal. */
 export const GRIEVANCE_OFFICER = gql`
   query GrievanceOfficer {
+    legalInfo {
+      legal_name
+      entity_type
+      registration_no
+      gstin
+      registered_address
+      business_address
+      support_email
+      support_phone
+      updated_at
+    }
     grievanceOfficer {
       name
+      designation
       email
       phone
       address
@@ -58,10 +87,14 @@ export const GRIEVANCE_OFFICER = gql`
 export const SAVE_GRIEVANCE_OFFICER = gql`
   mutation SaveGrievanceOfficer($input: SaveGrievanceOfficerInput!) {
     saveGrievanceOfficer(input: $input) {
-      name
-      email
-      phone
-      address
+      updated_at
+    }
+  }
+`;
+
+export const SAVE_LEGAL_INFO = gql`
+  mutation SaveLegalInfo($input: LegalInfoInput!) {
+    saveLegalInfo(input: $input) {
       updated_at
     }
   }
@@ -78,24 +111,27 @@ export interface GrievanceTicket {
   email: string;
   phone: string;
   address: string;
-  /** The support ticket this grievance escalates. Blank = support was never contacted. */
+  /** The support ticket it follows. Blank is fine: a grievance needs none. */
   support_ticket_ref: string;
   subject: string;
   description: string;
   status: GrievanceStatus;
   resolution: string;
   resolved_at: string | null;
+  acknowledged_at: string | null;
+  /** The limit for deciding it. */
+  redress_due_at: string;
+  /** What happened to it, oldest first. */
+  history: { status: GrievanceStatus; note: string; by_name: string; at: string }[];
   handled_by_name: string;
   created_at: string;
   updated_at: string;
 }
 
-export interface GrievanceOfficer {
-  name: string;
-  email: string;
-  phone: string;
-  address: string;
-  updated_at: string | null;
+/** The two published records, each edited by its own form. */
+export interface PublishedLegalDetails {
+  legalInfo: { updated_at: string | null };
+  grievanceOfficer: { updated_at: string | null };
 }
 
 /** Status labels, and the colour each one wears in the queue. */

@@ -17,6 +17,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { useScreenRefreshControl } from '@/components/PullToRefresh';
 import { PodCard } from '@/components/home/PodCard';
 import { PodListSearchRow } from '@/components/pod-list/PodListSearchRow';
+import { PodOrderingLink } from '@/components/pod-ordering/PodOrderingLink';
 import type { ActiveAd } from '@/hooks/useActiveAds';
 import { useDetailNav } from '@/hooks/useDetailNav';
 import type { HomePod } from '@/hooks/useHomeFeed';
@@ -185,6 +186,9 @@ export function PodListView({
         onQueryChange={setQuery}
         filterAction={filterAction}
       />
+      <YStack paddingHorizontal={16}>
+        <PodOrderingLink />
+      </YStack>
       {listBody}
     </YStack>
   );

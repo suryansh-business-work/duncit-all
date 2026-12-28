@@ -25,22 +25,46 @@ export const grievanceTypeDefs = /* GraphQL */ `
     phone: String!
     "Optional — a grievance is answerable without a postal address."
     address: String!
-    """
-    The support ticket this grievance escalates (ST-/CB-/CH-/SOS-).
-
-    Blank means the complainant reached the officer without going through
-    support first — the ground the officer rejects on.
-    """
+    "The support ticket this grievance follows (ST-/CB-/CH-/SOS-), when there is one. Never a condition."
     support_ticket_ref: String!
     subject: String!
     description: String!
     status: GrievanceStatus!
-    "What the legal team did about it. Staff-only."
+    "What was decided and why. Emailed to the complainant when the grievance closes."
     resolution: String!
     resolved_at: String
+    "When the acknowledgement, with a copy of the grievance, was emailed."
+    acknowledged_at: String
+    "The 48-hour limit for that acknowledgement."
+    acknowledge_due_at: String!
+    "The limit for deciding it."
+    redress_due_at: String!
+    "Everything that happened to it, oldest first. Empty on a grievance from before this was kept."
+    history: [GrievanceEvent!]!
     handled_by_name: String!
     created_at: String!
     updated_at: String!
+  }
+
+  "One step in a grievance's life. Appended, never edited."
+  type GrievanceEvent {
+    status: GrievanceStatus!
+    note: String!
+    by_name: String!
+    at: String!
+  }
+
+  "What a complainant may read about their own grievance."
+  type GrievanceTrack {
+    grievance_no: String!
+    subject: String!
+    status: GrievanceStatus!
+    "The answer; blank until the grievance is closed."
+    resolution: String!
+    created_at: String!
+    acknowledged_at: String
+    redress_due_at: String!
+    resolved_at: String
   }
 
   type GrievanceTicketTablePage {
@@ -57,6 +81,8 @@ export const grievanceTypeDefs = /* GraphQL */ `
 
   type GrievanceStats {
     total: Int!
+    "Open grievances past their time limit."
+    overdue: Int!
     by_status: [GrievanceStatusCount!]!
   }
 
@@ -69,6 +95,8 @@ export const grievanceTypeDefs = /* GraphQL */ `
   """
   type GrievanceOfficer {
     name: String!
+    "Their post, e.g. Grievance Officer."
+    designation: String!
     email: String!
     phone: String!
     "Optional."
@@ -81,11 +109,7 @@ export const grievanceTypeDefs = /* GraphQL */ `
     email: String!
     phone: String!
     address: String
-    """
-    The support ticket being escalated. Nullable in the SCHEMA only so a build
-    that predates the field, or a grievance forwarded from the mailbox, is still
-    recorded — every form requires it.
-    """
+    "The support ticket this follows, when there is one. Never required."
     support_ticket_ref: String
     subject: String!
     description: String!
@@ -97,11 +121,13 @@ export const grievanceTypeDefs = /* GraphQL */ `
 
   input UpdateGrievanceStatusInput {
     status: GrievanceStatus
+    "Required to resolve or reject: it is emailed to the complainant as the answer."
     resolution: String
   }
 
   input SaveGrievanceOfficerInput {
     name: String!
+    designation: String
     email: String!
     phone: String!
     address: String
@@ -113,6 +139,13 @@ export const grievanceTypeDefs = /* GraphQL */ `
     grievanceStats: GrievanceStats!
     "Public: the officer the app and website publish."
     grievanceOfficer: GrievanceOfficer!
+    """
+    Where a grievance stands, for whoever holds its number and the email it was
+    raised with. Null when the pair does not match.
+    """
+    trackGrievance(grievance_no: String!, email: String!): GrievanceTrack
+    "The signed-in person's own grievances, newest first."
+    myGrievances: [GrievanceTrack!]!
   }
 
   extend type Mutation {

@@ -3,13 +3,13 @@
 //
 // The apps carry the same form, but a person with a grievance about Duncit may
 // well have already deleted their account, so this page asks for no login at
-// all. The officer block and the escalation ladder (GrievanceLadder) come
-// first; the Legal portal fills the officer in and this page reads it at
-// build time.
+// all. The officer block and what happens next (GrievanceLadder) come
+// first, and a grievance already raised can be followed below the form.
 import { captchaCopy, grievanceTicketFieldCopy } from '@duncit/i18n';
 import Captcha from '@duncit/captcha/Captcha.astro';
 import PageLayout from '../layouts/PageLayout.astro';
 import GrievanceLadder from '../components/page/GrievanceLadder.astro';
+import GrievanceTrack from '../components/page/GrievanceTrack.astro';
 import { getTranslator } from '../lib/i18n';
 import { urlConfigs } from '../config/url-configs';
 import '../styles/widgets.css';
@@ -27,7 +27,7 @@ const fields = [
 const optionalSuffix = ` (${t('grievance.optional')})`;
 // The website has nobody signed in, so it cannot offer a dropdown of the
 // visitor's own tickets the way mWeb and the app do. It asks for the number
-// instead, and requires it, because a grievance with nothing behind it is rejected.
+// instead, and never insists on one.
 const ticketField = grievanceTicketFieldCopy(t);
 ---
 
@@ -57,22 +57,6 @@ const ticketField = grievanceTicketFieldCopy(t);
         data-failed={t('grievance.failed')}
         data-sending={t('grievance.submitting')}
       >
-        {/* First, and required: it is the gate the rest of the form stands
-            behind, and somebody who has not been to support should find that
-            out before writing five paragraphs. */}
-        <label class="form-label">
-          {ticketField.label}
-          <input
-            name="support_ticket_ref"
-            type="text"
-            required
-            maxlength="60"
-            placeholder={ticketField.refPlaceholder}
-            aria-describedby="grievanceTicketHint"
-            class="form-field"
-          />
-          <span id="grievanceTicketHint" class="form-hint">{ticketField.refHint}</span>
-        </label>
         <div class="grid gap-5 sm:grid-cols-2">
           {
             fields.map((field) => (
@@ -89,6 +73,18 @@ const ticketField = grievanceTicketFieldCopy(t);
         <label class="form-label">
           {t('grievance.field.description')}
           <textarea name="description" required rows="5" class="form-field" placeholder={t('grievance.descriptionHint')}></textarea>
+        </label>
+        <label class="form-label">
+          <span>{ticketField.label}{optionalSuffix}</span>
+          <input
+            name="support_ticket_ref"
+            type="text"
+            maxlength="60"
+            placeholder={ticketField.refPlaceholder}
+            aria-describedby="grievanceTicketHint"
+            class="form-field"
+          />
+          <span id="grievanceTicketHint" class="form-hint">{ticketField.refHint}</span>
         </label>
         <Captcha graphqlUrl={urlConfigs.graphqlUrl} copy={captchaCopy(t)} />
         <p id="grievanceErr" data-form-error class="form-error hidden" role="alert"></p>
@@ -108,6 +104,9 @@ const ticketField = grievanceTicketFieldCopy(t);
       </div>
     </section>
   </div>
+
+  <GrievanceTrack />
+  <p class="not-prose mt-6 text-sm text-ink-soft">{t('grievance.helpline')}</p>
 </PageLayout>
 
 <script>

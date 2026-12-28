@@ -14,7 +14,7 @@ import { buildGrievanceSchema, grievanceDefaults, type GrievanceValues } from '.
 interface Props {
   submitting?: boolean;
   errorMessage?: string;
-  /** The user's own support tickets — what this grievance can escalate. */
+  /** The user's own support tickets, one of which this grievance may follow. */
   tickets: GrievanceSupportTicketOption[];
   ticketsLoading?: boolean;
   /** The signed-in account's contact details, once loaded. */
@@ -27,10 +27,6 @@ interface Props {
  *
  * Same fields in the same order, same shared rules, same localization keys.
  * Only the widgets differ.
- *
- * Submitting is blocked while the user has no support ticket to point at: the
- * grievance desk is the step AFTER support, and a grievance with nothing behind
- * it is one the officer rejects.
  */
 export function GrievanceForm({
   submitting,
@@ -43,7 +39,6 @@ export function GrievanceForm({
   const { t } = useTranslation();
   // Rebuilt when the language changes so the messages follow it.
   const schema = useMemo(() => buildGrievanceSchema(t), [t]);
-  const noTickets = !ticketsLoading && tickets.length === 0;
   // What the account already answered is shown, not asked again: the person
   // the officer writes back to has to be the one signed in. A field the
   // account left blank (no phone or address on file yet) stays typeable, so a
@@ -62,7 +57,6 @@ export function GrievanceForm({
 
   return (
     <SurfaceCard testID="grievance-form" gap={12}>
-      <GrievanceTicketField control={control} options={tickets} loading={ticketsLoading} />
       <GrievanceField
         control={control}
         name="name"
@@ -106,6 +100,7 @@ export function GrievanceForm({
         required
         multiline
       />
+      <GrievanceTicketField control={control} options={tickets} loading={ticketsLoading} />
       {errorMessage ? (
         <Text role="alert" fontSize={12} color="$danger" testID="grievance-error">
           {errorMessage}
@@ -115,7 +110,7 @@ export function GrievanceForm({
         testID="grievance-submit"
         size="lg"
         fullWidth
-        disabled={submitting || noTickets}
+        disabled={submitting}
         label={submitting ? t('grievance.submitting') : t('grievance.submit')}
         onPress={handleSubmit(onSubmit)}
       />

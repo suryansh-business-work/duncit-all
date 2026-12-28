@@ -3,7 +3,8 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { MemoryRouter } from 'react-router';
 import { gql } from '@apollo/client';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { logs } from '@duncit/logs';
 import OpenInAppBanner from '../OpenInAppBanner';
 
 const APP_VERSION_INFO = gql`
@@ -116,22 +117,33 @@ describe('OpenInAppBanner', () => {
     expect(assigned).toBe('duncit://pods?ref=x');
   });
 
-  it('dismisses without persisting, so a fresh load shows the banner again', async () => {
+  it('stays closed once closed, on every later load', async () => {
     setUserAgent(ANDROID_UA);
     const { unmount } = renderBanner([storeMock(null, 'https://play.google.com/app')]);
-
     await screen.findByTestId('open-in-app-banner');
     fireEvent.click(screen.getByRole('button', { name: 'Dismiss' }));
-
     await waitFor(() =>
       expect(screen.queryByTestId('open-in-app-banner')).not.toBeInTheDocument(),
     );
-    expect(Object.keys(localStorage)).toHaveLength(0);
 
-    // A reload remounts the component with no stored flag — the bar is back.
     unmount();
     renderBanner([storeMock(null, 'https://play.google.com/app')]);
-    expect(await screen.findByTestId('open-in-app-banner')).toBeInTheDocument();
+    expect(screen.queryByTestId('open-in-app-banner')).not.toBeInTheDocument();
+  });
+
+  it('still shows and closes in a browser that blocks storage', async () => {
+    setUserAgent(ANDROID_UA);
+    const blocked = () => {
+      throw new Error('blocked');
+    };
+    const read = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(blocked);
+    const write = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(blocked);
+    const warn = vi.spyOn(logs.mWeb, 'warn').mockImplementation(() => undefined);
+    renderBanner([storeMock(null, 'https://play.google.com/app')]);
+    fireEvent.click(await screen.findByRole('button', { name: 'Dismiss' }));
+    expect(screen.queryByTestId('open-in-app-banner')).not.toBeInTheDocument();
+    expect(warn).toHaveBeenCalledWith('OpenInAppBanner', 'rememberDismissal', { error: expect.any(Error) });
+    for (const spy of [read, write, warn]) spy.mockRestore();
   });
 
   it('sits above the bottom nav and publishes its height for other overlays', async () => {

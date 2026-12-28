@@ -53,6 +53,8 @@ const jerky = (warehouseId: unknown, over: Partial<StoreLine> = {}): StoreLine =
   requested_qty: 2,
   unit_cost: 349,
   mrp: 399,
+  lowest_price_30d: null,
+  discount_pct: 0,
   gross: 698,
   available: 40,
   max_qty: 10,

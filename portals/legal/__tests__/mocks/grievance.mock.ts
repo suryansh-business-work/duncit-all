@@ -1,8 +1,10 @@
 import type { MockedResponse } from '@apollo/client/testing';
-import type { GrievanceOfficer, GrievanceTicket } from '@duncit/gql-types';
+import type { GrievanceOfficer, GrievanceTicket, LegalInfo } from '@duncit/gql-types';
 import {
   GRIEVANCE_OFFICER,
+  GRIEVANCE_STATS,
   SAVE_GRIEVANCE_OFFICER,
+  SAVE_LEGAL_INFO,
   UPDATE_GRIEVANCE_STATUS,
 } from '../../src/graphql/grievance';
 
@@ -27,6 +29,9 @@ export type GrievanceTicketMock = Pick<
   | 'status'
   | 'resolution'
   | 'resolved_at'
+  | 'acknowledged_at'
+  | 'redress_due_at'
+  | 'history'
   | 'handled_by_name'
   | 'created_at'
   | 'updated_at'
@@ -49,6 +54,9 @@ export const makeGrievanceTicket = (
   status: 'IN_REVIEW',
   resolution: '',
   resolved_at: null,
+  acknowledged_at: ISO,
+  redress_due_at: '2099-03-19T09:30:00.000Z',
+  history: [],
   handled_by_name: '',
   created_at: ISO,
   updated_at: ISO,
@@ -69,7 +77,7 @@ export const updateGrievanceStatusErrorMock = (message: string): MockedResponse 
 
 export type GrievanceOfficerMock = Pick<
   GrievanceOfficer,
-  'name' | 'email' | 'phone' | 'address' | 'updated_at'
+  'name' | 'designation' | 'email' | 'phone' | 'address' | 'updated_at'
 > & { __typename: 'GrievanceOfficer' };
 
 export const makeGrievanceOfficer = (
@@ -77,6 +85,7 @@ export const makeGrievanceOfficer = (
 ): GrievanceOfficerMock => ({
   __typename: 'GrievanceOfficer',
   name: 'Priya Sharma',
+  designation: 'Grievance Officer',
   email: 'grievance@duncit.com',
   phone: '+91 98765 43210',
   address: 'Duncit HQ, Bengaluru',
@@ -84,11 +93,39 @@ export const makeGrievanceOfficer = (
   ...over,
 });
 
+export type LegalInfoMock = LegalInfo & { __typename: 'LegalInfo' };
+
+export const makeLegalInfo = (over: Partial<LegalInfoMock> = {}): LegalInfoMock => ({
+  __typename: 'LegalInfo',
+  legal_name: 'Example Events Company',
+  entity_type: '',
+  registration_no: '',
+  gstin: '',
+  registered_address: '1 Test Road',
+  business_address: '',
+  support_email: 'support@example.com',
+  support_phone: '+91 90000 00000',
+  updated_at: null,
+  ...over,
+});
+
+/** The page reads both published records together. */
 export const grievanceOfficerMock = (
-  officer: GrievanceOfficerMock | null = makeGrievanceOfficer(),
+  officer: GrievanceOfficerMock = makeGrievanceOfficer(),
+  legalInfo: LegalInfoMock = makeLegalInfo(),
 ): MockedResponse => ({
   request: { query: GRIEVANCE_OFFICER },
-  result: { data: { grievanceOfficer: officer } },
+  result: { data: { grievanceOfficer: officer, legalInfo } },
+});
+
+export const saveLegalInfoMock = (legalInfo: LegalInfoMock): MockedResponse => ({
+  request: { query: SAVE_LEGAL_INFO, variables: () => true },
+  result: { data: { saveLegalInfo: legalInfo } },
+});
+
+export const grievanceStatsMock = (overdue: number): MockedResponse => ({
+  request: { query: GRIEVANCE_STATS },
+  result: { data: { grievanceStats: { __typename: 'GrievanceStats', overdue } } },
 });
 
 export const saveGrievanceOfficerMock = (

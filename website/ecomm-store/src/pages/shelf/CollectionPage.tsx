@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import { useParams } from 'react-router';
 import { useQuery } from '@apollo/client/react';
-import { Loader } from '@duncit/ui';
 
+import { PageSkeleton } from '../../components/PageSkeleton';
 import { STORE_COLLECTION } from '../../graphql/product';
 import { firstFilled } from '../../lib/text';
 import { usePageSeo } from '../../lib/usePageSeo';
@@ -19,7 +19,7 @@ export function CollectionPage() {
   const collection = data?.storeCollection;
   usePageSeo(firstFilled(collection?.seo_title, collection?.name), firstFilled(collection?.seo_description, collection?.description));
   const scope = useMemo(() => ({ collection: slug }), [slug]);
-  if (loading && !collection) return <Loader label={t('ecommStore.common.loading')} />;
+  if (loading && !collection) return <PageSkeleton of="shelf" />;
   if (!collection) return <NotFoundContent />;
   return (
     <ShelfView

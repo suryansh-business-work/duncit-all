@@ -3,6 +3,7 @@ import type { GraphQLContext } from '@context';
 import { storeAdminResolvers } from '../../store.admin.resolver';
 import { storeShippingResolvers } from '../../store.shipping.resolver';
 import { STORE_ADMIN_ROLES } from '../../store.shared';
+import { StorePolicyVersionModel } from '../../storePolicyVersion.model';
 
 /**
  * Who runs the pet store (ecomm.duncit.com).
@@ -50,6 +51,14 @@ describe('store operator API — role gate', () => {
     await expect(call(storeAdminResolvers.Query.storeOrdersTable as Field, anonymous)).rejects.toMatchObject({
       extensions: { code: 'UNAUTHENTICATED' },
     });
+  });
+
+  it('keeps who saved a store page beside the wording they saved', async () => {
+    const ctx = ctxFor(['ECOMM_STORE_MANAGER']);
+    const save = storeAdminResolvers.Mutation.storeSavePage as Field;
+    await save(undefined, { input: { title: 'Cancellation', content_html: '<p>Cancel any time</p>' } }, ctx);
+    const row = await StorePolicyVersionModel.findOne({ kind: 'PAGE', slug: 'cancellation' }).lean();
+    expect(String(row!.first_seen_by)).toBe(ctx.user!.id);
   });
 
   it.each([['ECOMM_STORE_MANAGER'], ['SUPER_ADMIN']])('lets %s read and write the store', async (role) => {

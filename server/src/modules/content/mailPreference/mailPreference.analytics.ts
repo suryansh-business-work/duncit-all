@@ -73,7 +73,7 @@ const HISTORY_LIMIT = 100;
 
 type EventDoc = Pick<
   IMailPreferenceEvent,
-  'email' | 'user_id' | 'category' | 'enabled' | 'source' | 'source_detail' | 'trigger' | 'reason' | 'reason_at' | 'ref' | 'created_at'
+  'email' | 'user_id' | 'category' | 'enabled' | 'source' | 'source_detail' | 'trigger' | 'reason' | 'reason_at' | 'ref' | 'wording' | 'wording_version' | 'created_at'
 > & { _id: unknown };
 
 /**
@@ -111,6 +111,8 @@ async function toLogs(docs: readonly EventDoc[]) {
       trigger: doc.trigger ?? '',
       reason: doc.reason ?? '',
       reason_at: doc.reason_at?.toISOString() ?? null,
+      wording: doc.wording ?? '',
+      wording_version: doc.wording_version ?? '',
       ref_kind: ref?.kind ?? '',
       ref_id: ref?.id ?? '',
       ref_name: refs.get(doc.ref ?? '') ?? ref?.id ?? '',

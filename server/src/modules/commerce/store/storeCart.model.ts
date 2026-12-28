@@ -16,12 +16,19 @@ export interface IStoreCartItem {
   added_at: Date;
 }
 
+/** A combo put in the cart as one set. Its products are in `items` like any other; this says which of them belong together. */
+export interface IStoreCartSet {
+  combo_id: Types.ObjectId;
+  qty: number;
+}
+
 export type StoreCartStatus = 'ACTIVE' | 'CONVERTED';
 
 export interface IStoreCart extends Document {
   owner_key: string;
   user_id: Types.ObjectId | null;
   items: IStoreCartItem[];
+  sets: IStoreCartSet[];
   coupon_code: string;
   /** Contact typed at checkout — lets the portal follow up an abandoned cart. */
   email: string;
@@ -44,11 +51,20 @@ const cartItemSchema = new Schema<IStoreCartItem>(
   { _id: false }
 );
 
+const cartSetSchema = new Schema<IStoreCartSet>(
+  {
+    combo_id: { type: Schema.Types.ObjectId, ref: 'StoreCombo', required: true },
+    qty: { type: Number, required: true, min: 1 },
+  },
+  { _id: false }
+);
+
 const cartSchema = new Schema<IStoreCart>(
   {
     owner_key: { type: String, required: true, unique: true },
     user_id: { type: Schema.Types.ObjectId, ref: 'User', default: null, index: true },
     items: { type: [cartItemSchema], default: [] },
+    sets: { type: [cartSetSchema], default: [] },
     coupon_code: { type: String, default: '', uppercase: true, trim: true },
     email: { type: String, default: '', trim: true, lowercase: true, maxlength: 254 },
     phone: { type: String, default: '', trim: true, maxlength: 24 },

@@ -19,6 +19,9 @@ interface CtaPillProps {
   sx?: SxProps<Theme>;
 }
 
+/** The full width of its card on a phone, its own width from there up. */
+export const PHONE_WIDE_SX = { width: { xs: '100%', md: 'auto' } } as const;
+
 const INVERSE_SX = { bgcolor: T.onBrand, color: T.navBar, '&:hover': { bgcolor: T.onBrand } } as const;
 
 /**

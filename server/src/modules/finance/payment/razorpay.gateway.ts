@@ -189,12 +189,15 @@ export async function fetchRazorpayOrderPayments(
 /** One payment, live from Razorpay — what a refund re-checks right before it sends money. */
 export async function fetchRazorpayPayment(
   paymentId: string,
-  account?: RazorpayAccount
+  account?: RazorpayAccount,
+  /** Give up after this long: a buyer is waiting on the answer. */
+  timeoutMs?: number
 ): Promise<RazorpayPaymentSummary> {
   const { keyId, keySecret } = await getRazorpayKeys(account);
   const auth = 'Basic ' + Buffer.from(`${keyId}:${keySecret}`).toString('base64');
   const res = await outboundFetch('Razorpay', `${RAZORPAY_API}/payments/${encodeURIComponent(paymentId)}`, {
     headers: { Authorization: auth },
+    signal: timeoutMs ? AbortSignal.timeout(timeoutMs) : undefined,
   });
   const json = ((await res.json().catch(() => ({}))) ?? {}) as RazorpayPaymentJson;
   if (!res.ok || !json.id) {

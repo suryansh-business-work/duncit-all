@@ -30,7 +30,10 @@ import { StoreSettingsModel } from '../../storeSettings.model';
 import { StoreServiceablePincodeModel } from '../../storeServiceablePincode.model';
 import { StoreCartModel } from '../../storeCart.model';
 import { StoreSubscriptionModel } from '../../storeSubscription.model';
+import { StorePageModel } from '../../storePage.model';
+import { StorePolicyVersionModel } from '../../storePolicyVersion.model';
 import { storeCheckoutService } from '../../store.checkout.service';
+import { storeStorefrontService } from '../../store.storefront.service';
 
 /**
  * Placing a pet-store order and coming back to it. Each way of paying writes
@@ -298,6 +301,68 @@ describe('storeCheckoutService.place — paying online', () => {
     expect(out.total).toBe(1578);
     const payment = (await PaymentModel.findById(out.payment_doc_id).lean())!;
     expect(payment.metadata.store).toMatchObject({ autoship_id: String(sub._id), autoship_discount: 169, discount_total: 169 });
+  });
+});
+
+describe('storeCheckoutService.place — policies accepted and the total shown', () => {
+  const shownHash = async () => (await storeStorefrontService.settings()).terms_hash;
+
+  it.each([['guest'], ['signed-in']])('records which wording a %s buyer accepted, and keeps those words', async (who) => {
+    await openStore({ terms_html: '<p>Terms v1</p>', returns_policy_html: '<p>Returns v1</p>', about_html: '<p>About</p>' });
+    await StorePageModel.create([
+      { title: 'Privacy policy', slug: 'privacy-policy', content_html: '<p>Privacy v1</p>' },
+      { title: 'Size guide', slug: 'size-guide', content_html: '<p>S, M, L</p>' },
+    ]);
+    const user = who === 'guest' ? null : await UserModel.create({ auth: { email: 'terms@example.com' }, profile: { first_name: 'Asha' } });
+    await seedBasket(user ? `u:${String(user._id)}` : undefined);
+    const terms_hash = await shownHash();
+    expect((await storeStorefrontService.settings()).checkout_policies).toEqual([
+      { slug: 'terms', title: '' },
+      { slug: 'returns', title: '' },
+      { slug: 'privacy-policy', title: 'Privacy policy' },
+    ]);
+
+    const before = Date.now();
+    const out = await storeCheckoutService.place(user ? signedIn(String(user._id)) : guest, order({ terms_hash }));
+
+    const accepted = (await PaymentModel.findById(out.payment_doc_id).lean())!.metadata.store.terms_acceptance;
+    expect(accepted.terms_hash).toBe(terms_hash);
+    expect(new Date(accepted.accepted_at).getTime()).toBeGreaterThanOrEqual(before);
+    expect(accepted.policies.map((p: { slug: string }) => p.slug)).toEqual(['terms', 'returns', 'privacy-policy']);
+    const words = await StorePolicyVersionModel.find({ content_hash: { $in: accepted.policies.map((p: { content_hash: string }) => p.content_hash) } }).lean();
+    expect(words.map((w) => w.content).sort()).toEqual(['<p>Privacy v1</p>', '<p>Returns v1</p>', '<p>Terms v1</p>']);
+  });
+
+  it('asks the buyer to read again when the wording changed, and takes no order', async () => {
+    await openStore({ terms_html: '<p>Terms v1</p>' });
+    await seedBasket();
+    const terms_hash = await shownHash();
+    await openStore({ terms_html: '<p>Terms v2</p>' });
+    await expect(storeCheckoutService.place(guest, order({ terms_hash }))).rejects.toMatchObject({ extensions: { code: 'TERMS_CHANGED' } });
+    expect(await PaymentModel.countDocuments()).toBe(0);
+  });
+
+  it('still takes an order from a checkout page that sends no hash, and claims no acceptance on it', async () => {
+    await openStore({ terms_html: '<p>Terms v1</p>' });
+    await seedBasket();
+    const out = await storeCheckoutService.place(guest, order());
+    expect((await PaymentModel.findById(out.payment_doc_id).lean())!.metadata.store).not.toHaveProperty('terms_acceptance');
+  });
+
+  it('charges the regular price once a sale has ended, but never without showing the new total first', async () => {
+    await openStore();
+    const product = await seedBasket(undefined, 1, { sale_price: 500, sale_ends_at: new Date(Date.now() + 60_000) });
+    const shown = (await storeCheckoutService.quote(guest, { cart_token: TOKEN })).total;
+    expect(shown).toBe(549);
+
+    await StoreProductModel.updateOne({ _id: product._id }, { $set: { sale_ends_at: new Date(Date.now() - 1) } });
+    await expect(storeCheckoutService.place(guest, order({ expected_total: shown }))).rejects.toMatchObject({
+      extensions: { code: 'TOTAL_CHANGED' },
+    });
+    expect(await PaymentModel.countDocuments()).toBe(0);
+
+    const out = await storeCheckoutService.place(guest, order({ expected_total: 898 }));
+    expect(out.total).toBe(898);
   });
 });
 

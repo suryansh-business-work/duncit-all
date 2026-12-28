@@ -14,10 +14,11 @@
  * falls to the platform-wide lead hours in Admin > Pods > Pod Settings, which is
  * also the switch that turns the whole sweep on.
  *
- * The refund percentage comes from THAT venue's refund ladder, not a global
- * constant: the widest band the remaining notice still clears is what attendees
- * get back, a ladder with no matching band refunds nothing, an empty ladder
- * refunds in full, and a `reschedule_only` venue is skipped entirely — the
+ * Attendees always get ALL their money back: they did nothing to cause this, so
+ * a venue's cancellation charge is never taken out of their refund. The venue's
+ * refund ladder says only what the VENUE keeps from Duncit — the widest band the
+ * remaining notice still clears — and that share is written on the audit note
+ * for Finance to settle. A `reschedule_only` venue is skipped entirely — the
  * platform does not force a cancellation on a venue that has taken cancelling
  * off the table; that pod is left for an operator to resolve.
  *
@@ -53,8 +54,9 @@ const MINIMUM_NOT_MET_REASON =
 const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 
 /**
- * The share of their ticket money the venue's refund ladder leaves the
- * attendees, for a cancellation `hoursUntilStart` before the pod starts.
+ * The share of its price the venue's refund ladder has the venue give back to
+ * Duncit, for a cancellation `hoursUntilStart` before the pod starts. It never
+ * reduces what an attendee is refunded.
  *
  * A band pays when the notice CLEARS it, and the widest band it clears is the
  * one that pays — so more notice can never buy a worse refund. A ladder no band
@@ -63,7 +65,7 @@ const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
  * venue does until Onboarding sets one. Returns null when the venue is
  * reschedule_only — cancellation is off the table there.
  */
-export function autoCancelRefundPct(
+export function venueLadderRefundPct(
   policy: IVenueCancellationPolicy | null | undefined,
   hoursUntilStart: number
 ): number | null {
@@ -112,8 +114,8 @@ async function cancelIfNegative(pod: any, now: number, platformLeadHours: number
 
   if (!fallsShort(await podFinanceNow(pod))) return false;
 
-  const refundPct = autoCancelRefundPct(venue?.settings?.cancellation, hoursUntilStart);
-  if (refundPct === null) {
+  const venueRefundPct = venueLadderRefundPct(venue?.settings?.cancellation, hoursUntilStart);
+  if (venueRefundPct === null) {
     logs.server.warn('pod-auto-cancel', 'cancelIfNegative', {
       pod_id: String(pod._id),
       msg: 'finance-negative pod skipped: venue is reschedule_only',
@@ -129,21 +131,20 @@ async function cancelIfNegative(pod: any, now: number, platformLeadHours: number
   const finance = await podFinanceNow(fresh);
   if (!fallsShort(finance)) return false;
 
-  // The policy share rides on the reason: it is the DELETE audit note Finance's
-  // Cancel & Refunds row shows, so the operator can see why refunded < collected.
+  // The venue's share rides on the reason: it is the DELETE audit note Finance's
+  // Cancel & Refunds row shows, so the operator can settle with the venue.
   const why = finance.belowMinBusiness
     ? `${MINIMUM_NOT_MET_REASON} (venue minimum business ${round2(finance.minBusiness ?? 0)})`
     : AUTO_CANCEL_REASON;
   const refunded = await podService.systemCancelPod(
     String(pod._id),
-    `${why} (venue policy refund: ${round2(refundPct)}%)`,
-    refundPct
+    `${why} (guests refunded in full; venue policy gives back ${round2(venueRefundPct)}% to Duncit)`
   );
   if (refunded === null) return false;
   logs.server.info('pod-auto-cancel', 'cancelIfNegative', {
     pod_id: String(pod._id),
     refunded_payments: refunded,
-    refund_pct: refundPct,
+    venue_refund_pct: venueRefundPct,
     msg: 'finance-negative pod auto-cancelled',
   });
   return true;

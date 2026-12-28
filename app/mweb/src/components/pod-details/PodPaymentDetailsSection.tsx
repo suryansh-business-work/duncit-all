@@ -4,6 +4,8 @@ import { useTranslation } from '../../i18n/useTranslation';
 interface Props {
   amount: number;
   isFree: boolean;
+  /** What every guest also pays at the venue; 0 when nothing is mandatory. */
+  venueDue?: number;
   priceCompute: (amt: number) => {
     subtotal: number;
     fee: number;
@@ -18,19 +20,23 @@ interface Props {
 export default function PodPaymentDetailsSection({
   amount,
   isFree,
+  venueDue = 0,
   priceCompute,
 }: Readonly<Props>) {
   const { t } = useTranslation();
+  const p = priceCompute(amount);
+  const venueAmount = `${p.currency}${venueDue}`;
   if (isFree || !Number(amount)) {
     return (
       <Typography data-testid="pod-payment-free" variant="body2" sx={{
         color: "text.secondary"
       }}>
-        {t('mweb.podDetails.freeToJoin')}
+        {venueDue > 0
+          ? t('mweb.podDetails.freeToJoinPayAtVenue', { vars: { amount: venueAmount } })
+          : t('mweb.podDetails.freeToJoin')}
       </Typography>
     );
   }
-  const p = priceCompute(amount);
   // No GST is charged while Duncit is not GST-registered: no tax line, no "inclusive of GST".
   const taxed = p.gstPct > 0;
   return (
@@ -90,6 +96,11 @@ export default function PodPaymentDetailsSection({
             mt: 1
           }}>
           {t('mweb.podDetails.inclusiveOfGst')}
+        </Typography>
+      )}
+      {venueDue > 0 && (
+        <Typography data-testid="pod-payment-venue-due" variant="body2" sx={{ mt: 1 }}>
+          {t('mweb.podDetails.plusPayAtVenue', { vars: { amount: venueAmount } })}
         </Typography>
       )}
     </Box>

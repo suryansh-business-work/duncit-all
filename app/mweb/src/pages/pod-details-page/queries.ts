@@ -36,6 +36,7 @@ export const POD_DETAILS = gql`
       meeting_notes
       pod_type
       pod_amount
+      mandatory_charges_total
       pod_occurrence
       no_of_spots
       seats_taken
@@ -70,6 +71,7 @@ export const POD_DETAILS = gql`
         label
         amount
         note
+        is_mandatory
       }
       # Whether to ask for the viewer's Smart Incentive at all — the offer
       # itself (its %, delay and lock) is podSmartIncentive's, per member.
@@ -225,13 +227,16 @@ export const PUBLIC_PRODUCT = gql`
       breadth_cm
       weight_kg
       unit_cost
-      selling_price
+      mrp
+      expiry_date
+      return_window_days
       variants {
         id
         option_label
         color
         size_label
         unit_cost
+        mrp
         inventory_count
         images
       }

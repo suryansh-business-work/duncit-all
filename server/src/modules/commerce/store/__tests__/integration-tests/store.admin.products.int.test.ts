@@ -28,7 +28,17 @@ async function seedShelf() {
   return { warehouse, brand, category };
 }
 
-/** Everything a sellable product needs: price, photo, category, warehouse, brand, packed parcel, HSN. */
+const FACTS = {
+  seller: 'Test Seller, 1 Test Road, Delhi 110001',
+  manufacturer: 'Test Maker, 2 Test Road, Delhi 110001',
+  country_of_origin: 'India',
+  net_quantity: '3 kg',
+  best_before: '12 months from packing',
+  customer_care: 'care@example.test',
+  return_shipping: 'Paid by the buyer',
+};
+
+/** Everything a sellable product needs: price, photo, category, warehouse, brand, packed parcel, HSN, page facts. */
 function sellable(shelf: Awaited<ReturnType<typeof seedShelf>>, over: Record<string, unknown> = {}) {
   return {
     product_name: 'Drools Adult Chicken 3 kg',
@@ -44,6 +54,7 @@ function sellable(shelf: Awaited<ReturnType<typeof seedShelf>>, over: Record<str
     breadth_cm: 28,
     height_cm: 10,
     hsn_code: '2309',
+    facts: FACTS,
     ...over,
   };
 }
@@ -187,6 +198,127 @@ describe('storeAdminProductsService.save — publishing', () => {
       'Product not found'
     );
     await expect(storeAdminProductsService.get(missing)).rejects.toThrow('Product not found');
+  });
+});
+
+describe('storeAdminProductsService — product facts', () => {
+  it('stops a product that is not live yet, names each missing fact, and lists them for the portal', async () => {
+    const shelf = await seedShelf();
+    const input = sellable(shelf, { facts: { ...FACTS, seller: ' ', country_of_origin: 'Thailand', best_before: '' } });
+
+    await expect(storeAdminProductsService.save(OPERATOR, null, input, 'PUBLISHED')).rejects.toThrow(
+      'Before publishing, add the seller’s name and address, the importer’s name and address, the best before date or shelf life'
+    );
+    const draft = await storeAdminProductsService.save(OPERATOR, null, input, 'DRAFT');
+    expect(draft.facts_missing).toEqual(['seller', 'importer', 'best_before']);
+    expect(await storeAdminProductsService.setStatus([draft.id], 'PUBLISHED')).toBe(0);
+    expect((await StoreProductModel.findById(draft.id).lean())?.status).toBe('DRAFT');
+  });
+
+  it('accepts a shelf life in place of a best before line, and asks for no return cost when it cannot be returned', async () => {
+    const shelf = await seedShelf();
+    const product = await storeAdminProductsService.save(
+      OPERATOR,
+      null,
+      sellable(shelf, { shelf_life_days: 365, returnable: false, facts: { ...FACTS, best_before: '', return_shipping: '' } }),
+      'PUBLISHED'
+    );
+    expect(product).toMatchObject({ status: 'PUBLISHED', facts_missing: [] });
+    const page = await storeCatalogService.productBySlug(product.slug);
+    expect(page?.facts).toMatchObject({ seller: FACTS.seller, importer: '', best_before: '', shelf_life_days: 365 });
+  });
+
+  it('keeps a product already live on the store and editable while its facts are missing, and flags it', async () => {
+    const shelf = await seedShelf();
+    const live = await storeAdminProductsService.save(OPERATOR, null, sellable(shelf), 'PUBLISHED');
+    // As every product published before the facts existed reads: no facts at all.
+    await StoreProductModel.updateOne({ _id: live.id }, { $unset: { 'store.facts': 1 } });
+
+    const row = (await storeAdminProductsService.table(null)).rows[0];
+    expect(row.facts_missing).toEqual([
+      'seller',
+      'manufacturer',
+      'country_of_origin',
+      'net_quantity',
+      'best_before',
+      'customer_care',
+      'return_shipping',
+    ]);
+    const edited = await storeAdminProductsService.save(
+      OPERATOR,
+      live.id,
+      sellable(shelf, { stock: 3, facts: undefined }),
+      'PUBLISHED'
+    );
+    expect(edited).toMatchObject({ status: 'PUBLISHED', stock: 3 });
+    expect(edited.facts_missing).toHaveLength(7);
+    expect(await storeAdminProductsService.setStatus([live.id], 'PUBLISHED')).toBe(1);
+
+    await storeAdminProductsService.setStatus([live.id], 'DRAFT');
+    expect(await storeAdminProductsService.setStatus([live.id], 'PUBLISHED')).toBe(0);
+  });
+});
+
+describe('storeAdminProductsService — sale prices and price history', () => {
+  const inDays = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString();
+
+  it('records a price change while live, and counts the percentage from the earlier price, not the MRP', async () => {
+    const shelf = await seedShelf();
+    const live = await storeAdminProductsService.save(OPERATOR, null, sellable(shelf, { price: 800, mrp: 1600 }), 'PUBLISHED');
+    expect(await storeCatalogService.productBySlug(live.slug)).toMatchObject({ price: 800, mrp: 1600, discount_pct: 0, lowest_price_30d: null });
+
+    await storeAdminProductsService.save(OPERATOR, live.id, sellable(shelf, { price: 600, mrp: 1600 }), 'PUBLISHED');
+    expect(await storeCatalogService.productBySlug(live.slug)).toMatchObject({ price: 600, mrp: 1600, discount_pct: 25, lowest_price_30d: 800 });
+    const doc = await StoreProductModel.findById(live.id).lean();
+    expect(doc!.price_trail.log.map((e) => [e.price, e.to === null])).toEqual([[800, false], [600, true]]);
+  });
+
+  it('never lets a price typed into a draft become the earlier price', async () => {
+    const shelf = await seedShelf();
+    const draft = await storeAdminProductsService.save(OPERATOR, null, sellable(shelf, { price: 5000, mrp: 0 }), 'DRAFT');
+    await storeAdminProductsService.save(OPERATOR, draft.id, sellable(shelf, { price: 500 }), 'PUBLISHED');
+    expect(await storeCatalogService.productBySlug(draft.slug)).toMatchObject({ price: 500, discount_pct: 0, lowest_price_30d: null });
+  });
+
+  it('charges a sale price only until it ends, and keeps it when an older portal page saves without it', async () => {
+    const shelf = await seedShelf();
+    const live = await storeAdminProductsService.save(OPERATOR, null, sellable(shelf), 'PUBLISHED');
+    const ends = inDays(2);
+    const onSale = await storeAdminProductsService.save(OPERATOR, live.id, sellable(shelf, { sale_price: 679.2, sale_ends_at: ends }), 'PUBLISHED');
+    expect(onSale).toMatchObject({ price: 849, sale_price: 679.2, sale_starts_at: null, sale_ends_at: ends });
+    expect(await storeCatalogService.productBySlug(live.slug)).toMatchObject({ price: 679.2, discount_pct: 20, lowest_price_30d: 849, sale_ends_at: ends });
+
+    const resaved = await storeAdminProductsService.save(OPERATOR, live.id, sellable(shelf), 'PUBLISHED');
+    expect(resaved).toMatchObject({ sale_price: 679.2, sale_ends_at: ends });
+
+    const off = await storeAdminProductsService.save(OPERATOR, live.id, sellable(shelf, { sale_price: 0, sale_ends_at: '' }), 'PUBLISHED');
+    expect(off).toMatchObject({ sale_price: 0, sale_ends_at: null });
+    expect(await storeCatalogService.productBySlug(live.slug)).toMatchObject({ price: 849, discount_pct: 0, sale_ends_at: null });
+  });
+
+  it('prices each variant’s own sale, and keeps a variant’s sale when it is not sent', async () => {
+    const shelf = await seedShelf();
+    const variant = { option_label: '3 kg', price: 800, stock: 5, weight_kg: 3.2 };
+    const input = sellable(shelf, { variant_option: 'Size', sale_price: 5, sale_ends_at: inDays(1), variants: [{ ...variant, sale_price: 600 }] });
+    const created = await storeAdminProductsService.save(OPERATOR, null, input, 'PUBLISHED');
+    expect(created).toMatchObject({ sale_price: 0 });
+    expect(created.variants[0].sale_price).toBe(600);
+
+    const again = await storeAdminProductsService.save(OPERATOR, created.id, { ...input, variants: [{ ...variant, id: created.variants[0].id }] }, 'PUBLISHED');
+    expect(again.variants[0].sale_price).toBe(600);
+    expect((await storeCatalogService.productBySlug(created.slug))?.price).toBe(600);
+  });
+
+  it.each([
+    ['The product: the sale price must be below the selling price', { sale_price: 849, sale_ends_at: inDays(1) }],
+    ['Say when the sale ends', { sale_price: 500 }],
+    ['Say when the sale ends', { sale_price: 500, sale_ends_at: 'soon' }],
+    ['The sale must end after it starts', { sale_price: 500, sale_starts_at: inDays(3), sale_ends_at: inDays(1) }],
+    ['3 kg: the sale price must be below the selling price', { sale_ends_at: inDays(1), variant_option: 'Size', variants: [{ option_label: '3 kg', price: 100, sale_price: 120, stock: 1, weight_kg: 1 }] }],
+  ])('refuses a sale with "%s"', async (message, over) => {
+    const shelf = await seedShelf();
+    await expect(storeAdminProductsService.save(OPERATOR, null, sellable(shelf, over), 'DRAFT')).rejects.toThrow(message);
+    expect(await StoreProductModel.countDocuments()).toBe(0);
   });
 });
 

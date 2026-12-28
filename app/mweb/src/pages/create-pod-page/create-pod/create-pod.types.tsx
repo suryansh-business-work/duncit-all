@@ -52,6 +52,8 @@ export interface PodPlaceCharge {
   label: string;
   amount: number;
   note: string;
+  /** True: every guest pays. False: only if used. Null or missing: not said yet. */
+  is_mandatory?: boolean | null;
 }
 
 /** `free_reason` / `free_details` / `free_accepted`: why the pod or its venue is

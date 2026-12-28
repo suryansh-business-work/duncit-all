@@ -1,11 +1,11 @@
-import { useQuery } from '@apollo/client/react';
-import { Box, LinearProgress, Paper, Rating, Stack, Typography } from '@mui/material';
+import { useMutation, useQuery } from '@apollo/client/react';
+import { Box, Chip, LinearProgress, Paper, Rating, Stack, Typography } from '@mui/material';
 import StarRoundedIcon from '@mui/icons-material/StarRounded';
 import { useDateFormat } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 
 import { useStoreSession } from '../../../app/providers/SessionProvider';
-import { PRODUCT_REVIEWS, type ProductReview, type StoreProduct } from '../../../graphql/product';
+import { PRODUCT_REVIEWS, SUBMIT_REVIEW, type ProductReview, type StoreProduct } from '../../../graphql/product';
 import { useStoreT } from '../../../i18n';
 import { SPLIT_SX } from '../../../theme/layout';
 import { STORE_TOKENS as T } from '../../../theme/tokens';
@@ -60,7 +60,11 @@ function ReviewItem({ review }: Readonly<{ review: ProductReview }>) {
     <Paper component="li" sx={{ p: 2, listStyle: 'none' }}>
       <Stack spacing={0.75}>
         <Stack direction="row" spacing={1} sx={{ justifyContent: 'space-between' }}>
-          <Typography sx={{ fontWeight: 800 }}>{review.user_name}</Typography>
+          <Stack direction="row" sx={{ alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+            <Typography sx={{ fontWeight: 600 }}>{review.user_name}</Typography>
+            {review.verified_buyer ? <Chip size="small" label={t('ecommStore.reviews.verifiedBuyer')} /> : null}
+            {review.status === 'APPROVED' ? null : <Chip size="small" variant="outlined" label={t(review.status === 'PENDING' ? 'ecommStore.reviews.waiting' : 'ecommStore.reviews.notShown')} />}
+          </Stack>
           <Typography variant="caption" color="text.secondary">
             {formatDate(review.created_at)}
           </Typography>
@@ -80,11 +84,12 @@ function ReviewItem({ review }: Readonly<{ review: ProductReview }>) {
   );
 }
 
-/** Ratings summary, the reviews, and, for a signed-in buyer, the review form. */
+/** Ratings summary, the reviews, and, for a signed-in shopper, the review form. */
 export function ProductReviews({ product }: Readonly<{ product: StoreProduct }>) {
   const { t } = useStoreT();
   const { signedIn, openSignIn } = useStoreSession();
   const { data } = useQuery(PRODUCT_REVIEWS, { variables: { product_id: product.id } });
+  const [submitReview] = useMutation(SUBMIT_REVIEW, { refetchQueries: ['EcommStoreProductReviews'] });
   const reviews = data?.storeProductReviews ?? [];
   return (
     <Box component="section" aria-labelledby="reviews-heading" sx={SPLIT_SX}>
@@ -107,7 +112,7 @@ export function ProductReviews({ product }: Readonly<{ product: StoreProduct }>)
             ))}
           </Stack>
         ) : null}
-        {signedIn ? <ReviewForm productId={product.id} /> : null}
+        {signedIn ? <ReviewForm title={t('ecommStore.reviews.write')} onSave={({ rating, comment }) => submitReview({ variables: { input: { product_id: product.id, rating, comment: comment || undefined } } })} /> : null}
       </Stack>
     </Box>
   );

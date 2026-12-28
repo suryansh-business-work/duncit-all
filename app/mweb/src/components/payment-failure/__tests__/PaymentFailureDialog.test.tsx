@@ -6,6 +6,8 @@ import PaymentFailureDialog from '../PaymentFailureDialog';
 
 const h = vi.hoisted(() => ({ copy: vi.fn(), claimProps: undefined as undefined | Record<string, any> }));
 vi.mock('@duncit/utils', async (orig) => ({ ...(await orig<object>()), copyToClipboard: h.copy }));
+// The notice reads the refund time from Finance and has its own suite; here it only has to be in the dialog.
+vi.mock('../DeductedNotice', () => ({ default: () => <p data-testid="payment-deducted-notice" /> }));
 // The claim dialog has its own suite; here it only has to open with the payment.
 vi.mock('../PaymentClaimDialog', () => ({
   default: (p: Record<string, any>) => {
@@ -56,7 +58,7 @@ describe('PaymentFailureDialog — what it says', () => {
     expect(
       screen.getByText(fallbackT('mweb.payment.gatewaySaid', { vars: { reason: 'Your payment has been declined by the bank.' } })),
     ).toBeInTheDocument();
-    expect(screen.getByTestId('payment-deducted-notice')).toHaveTextContent(fallbackT('mweb.payment.deductedNotice'));
+    expect(screen.getByTestId('payment-deducted-notice')).toBeInTheDocument();
     // The old 7–10 day promise is gone from this dialog.
     expect(screen.queryByText(fallbackT('mweb.payment.moneySafe'))).not.toBeInTheDocument();
   });

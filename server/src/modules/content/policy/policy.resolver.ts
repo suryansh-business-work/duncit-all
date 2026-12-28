@@ -81,8 +81,8 @@ export const policyResolvers = {
       );
     },
     deletePolicy: (_p: unknown, args: { policy_doc_id: string }, ctx: GraphQLContext) => {
-      requireRole(ctx, ADMIN_RW);
-      return policyService.remove(args.policy_doc_id);
+      const actor = requireRole(ctx, ADMIN_RW);
+      return policyService.remove(args.policy_doc_id, actor.id);
     },
     backfillPolicyIds: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
       requireRole(ctx, ADMIN_RW);

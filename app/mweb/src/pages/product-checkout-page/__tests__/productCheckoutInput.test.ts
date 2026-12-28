@@ -69,6 +69,7 @@ describe('productCheckoutInput helpers', () => {
       items,
       mainAddress: null,
       couponCode: 'SAVE10',
+      expectedTotal: 230,
     });
     expect(simulate_failure).toBe(true);
     expect(input.items).toEqual(items);
@@ -86,6 +87,7 @@ describe('productCheckoutInput helpers', () => {
     });
     expect(input.delivery_pincode).toBe('123456');
     expect(input.coupon_code).toBe('SAVE10');
+    expect(input.expected_total).toBe(230);
     expect(typeof input.checkout_url).toBe('string');
     // Never leaks a simulate_failure into the shared input payload.
     expect('simulate_failure' in input).toBe(false);
@@ -96,6 +98,7 @@ describe('productCheckoutInput helpers', () => {
       items: mapLinesToItems([line()]),
       mainAddress: null,
       couponCode: null,
+      expectedTotal: 230,
       pickedContact: { name: 'Ravi Kumar', phone: '+91 9000000000', email: 'ravi@example.com' },
     });
     expect(input.shipping_address).toMatchObject({
@@ -108,7 +111,7 @@ describe('productCheckoutInput helpers', () => {
   it('leaves the shipping phone empty when the buyer has none on file', () => {
     const { input } = buildProductCheckoutInput(
       { ...form, phone_number: '' },
-      { items: mapLinesToItems([line()]), mainAddress: null, couponCode: null },
+      { items: mapLinesToItems([line()]), mainAddress: null, couponCode: null, expectedTotal: 230 },
     );
     expect(input.shipping_address.phone).toBe('');
   });
@@ -118,6 +121,7 @@ describe('productCheckoutInput helpers', () => {
       items: mapLinesToItems([line()]),
       mainAddress: null,
       couponCode: null,
+      expectedTotal: 230,
     });
     expect(input.coupon_code).toBeNull();
   });

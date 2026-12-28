@@ -61,6 +61,7 @@ const SITES: Readonly<Record<WxSite, Omit<WxSiteDef, 'site'>>> = {
       page('/grievance', 'Grievance'),
       page('/guidelines', 'Guidelines'),
       page('/help', 'Help'),
+      page('/legal', 'Legal'),
       page('/newsroom', 'Newsroom'),
       page('/policies', 'Policies'),
       page('/policy/*', 'Policy pages'),

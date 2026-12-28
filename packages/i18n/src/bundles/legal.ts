@@ -151,9 +151,12 @@ export const LEGAL_BUNDLE: NestedCatalogue = {
     },
 
     grievance: {
-      infoTitle: 'Grievance Info',
+      infoTitle: 'Company & Officer',
       infoSubtitle:
-        'The Grievance Officer we publish. These details appear in the app, on the website and in every grievance acknowledgement.',
+        'Who runs Duncit and who answers grievances, as shown on duncit.com, in the app and in every acknowledgement. The pet store’s own details are in the Ecomm portal.',
+      companyTitle: 'Company details',
+      officerTitle: 'Duncit’s Grievance Officer',
+      detailsSaved: 'Published details updated',
       ticketsTitle: 'Grievance Tickets',
       ticketsSubtitle:
         'Every grievance raised from the app, the website and this portal — each with its own reference number.',
@@ -167,18 +170,30 @@ export const LEGAL_BUNDLE: NestedCatalogue = {
       handledBy: 'Handled by',
       address: 'Address',
       colSupportTicket: 'Support ticket',
-      // The escalation the grievance is built on. Blank is the officer's cue,
-      // not a formatting gap: nobody went to support first.
-      noSupportTicket: 'None — support was never contacted',
-      resolutionNote: 'Resolution note',
-      resolutionHint: 'Internal — what was done about this grievance.',
+      // A grievance needs no ticket behind it, so a blank one is no reason to reject it.
+      noSupportTicket: 'No ticket (none is needed)',
+      resolutionNote: 'Answer to the complainant',
+      resolutionHint: 'Say what was decided and why. It is emailed to them when you resolve or reject the grievance.',
+      willEmail: 'Saving emails this answer to {email}.',
+      decideBy: 'Decide by',
+      overdueSince: 'Overdue since {when}',
+      overdueAlert: {
+        one: '{count} grievance is past its time limit. Decide it first.',
+        other: '{count} grievances are past their time limit. Decide them first.',
+      },
+      acknowledged: 'Acknowledged',
+      notAcknowledged: 'Not yet: the email has not gone out',
+      history: 'History',
+      dialogTitle: 'Grievance',
+      theirWords: 'What they told us',
+      apply: 'Apply',
+      updated: 'Grievance updated',
       // Where the grievance came from. Kept as copy rather than the raw enum,
       // because the column is read by a person, not matched by the server.
       sourceApp: 'App',
       sourceWebsite: 'Website',
       sourcePortal: 'Portal',
       sourceEmail: 'Email',
-      officerNamePlaceholder: 'e.g. Priya Sharma',
     },
 
     brandConsent: {
@@ -205,7 +220,7 @@ export const LEGAL_BUNDLE: NestedCatalogue = {
       title: 'Policies',
       subtitle: 'Website & app policies — managed in one place.',
       empty: 'No policies yet.',
-      deleteTitle: 'Delete policy?',
+      deleteTitle: 'Remove policy?',
       titleRequired: 'Title is required',
       slugRequired: 'Slug is required',
       colId: 'Policy ID',
@@ -224,8 +239,8 @@ export const LEGAL_BUNDLE: NestedCatalogue = {
       editTitle: 'Edit · {title}',
       created: 'Policy created',
       updated: 'Policy updated',
-      deleted: 'Policy deleted',
-      deleteMessage: 'This permanently deletes “{title}”, its wording history and nothing else. The acceptance records stay.',
+      deleted: 'Policy removed',
+      deleteMessage: '“{title}” will no longer be shown or asked for at sign-up. Its wording history and the acceptance records are kept.',
       search: 'Search policy ID, title or slug',
 
       // Telling everyone who already accepted that the wording changed. A tick,

@@ -160,6 +160,19 @@ describe('Type, Capacity & Hours setup page', () => {
     expect(screen.getByRole('combobox', { name: /Venue type/ }).getAttribute('aria-disabled')).toBe('true');
   });
 
+  it('lets a venue approved without a type pick one, and saves it', async () => {
+    const sent: SentOperation[] = [];
+    mount(<TypeCapacityPage />, 'APPROVED', {}, sent, { venue_type: '' });
+    const type = await screen.findByRole('combobox', { name: /Venue type/ });
+    expect(type.getAttribute('aria-disabled')).toBeNull();
+    expect(screen.queryByText(/Your venue type is fixed/)).toBeNull();
+    fireEvent.mouseDown(type);
+    fireEvent.click(await screen.findByRole('option', { name: 'Cafe' }));
+    fireEvent.click(screen.getByTestId('venue-type-capacity-save'));
+    await waitFor(() => expect(setupWrites(sent)).toHaveLength(1));
+    expect(setupWrites(sent)[0].variables).toMatchObject({ venue_id: 'v1', input: { venue_type: 'Cafe' } });
+  });
+
   it('leaves the venue type open before approval', async () => {
     mount(<TypeCapacityPage />, 'DRAFT');
     await screen.findByTestId('venue-type-capacity');

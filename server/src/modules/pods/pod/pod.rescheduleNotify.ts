@@ -40,6 +40,18 @@ export function podWhenWhereChanged(before: PodWhenWhere, after: PodWhenWhere): 
   );
 }
 
+/** Added for a guest who paid for the old time or place. */
+const CHOICE_LINE = ' If the new plan does not suit you, open the pod to give up your spot for a full refund before it starts.';
+
+/** The in-app notice, split between guests with a choice to make and the rest. Empty groups are left out. */
+export function scheduleNotices(attendees: readonly string[], choiceFor: readonly string[]) {
+  const asked = new Set(choiceFor);
+  return [
+    { userIds: attendees.filter((id) => !asked.has(id)), choice: '' },
+    { userIds: attendees.filter((id) => asked.has(id)), choice: CHOICE_LINE },
+  ].filter((notice) => notice.userIds.length > 0);
+}
+
 /**
  * Tell everyone booked on a pod that its date, time or venue moved — WhatsApp
  * and email from one set of values, plus an in-app row unless the caller has
@@ -48,7 +60,7 @@ export function podWhenWhereChanged(before: PodWhenWhere, after: PodWhenWhere): 
  * Keyed on the pod AND the new slot, so a pod moved twice tells people twice
  * and a retried save tells them once. Never throws: the move is already saved.
  */
-export async function notifyPodRescheduled(pod: MovedPod, opts: { inApp?: boolean } = {}): Promise<void> {
+export async function notifyPodRescheduled(pod: MovedPod, opts: { inApp?: boolean; choiceFor?: readonly string[] } = {}): Promise<void> {
   // The club's WhatsApp group hears of the move with the same key: once per new slot.
   await import('@modules/clubs/clubWhatsapp/clubWa.events')
     .then(({ recordClubWaEvent }) =>
@@ -75,16 +87,18 @@ export async function notifyPodRescheduled(pod: MovedPod, opts: { inApp?: boolea
     const entityId = `${pod._id.toString()}:${new Date(pod.pod_date_time).getTime()}:${pod.venue_id?.toString() ?? ''}`;
 
     if (opts.inApp !== false) {
-      await notificationService
-        .create({
-          title: `${pod.pod_title} has moved`,
-          body: `${pod.pod_title} now runs at ${venueName} on ${date}, ${time}. Your spot moved with it.`,
-          image_url: pod.pod_images_and_videos?.[0]?.url ?? null,
-          link_url: path,
-          scope: 'USER',
-          target_user_ids: attendees,
-        })
-        .catch((error: unknown) => logs.server.warn('pod', 'rescheduleInApp', { error, pod_id: String(pod._id) }));
+      for (const notice of scheduleNotices(attendees, opts.choiceFor ?? [])) {
+        await notificationService
+          .create({
+            title: `${pod.pod_title} has moved`,
+            body: `${pod.pod_title} now runs at ${venueName} on ${date}, ${time}. Your spot moved with it.${notice.choice}`,
+            image_url: pod.pod_images_and_videos?.[0]?.url ?? null,
+            link_url: path,
+            scope: 'USER',
+            target_user_ids: notice.userIds,
+          })
+          .catch((error: unknown) => logs.server.warn('pod', 'rescheduleInApp', { error, pod_id: String(pod._id) }));
+      }
     }
 
     await notifyEach(

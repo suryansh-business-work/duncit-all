@@ -39,7 +39,7 @@ const BOTH_ON_TOP = { quoted_price: 10_000, venue_price: 10_000, taxes: 1800, ve
 
 async function seedTaxedWorld(): Promise<World> {
   const w = await seedWorld();
-  await VenueModel.updateOne({ _id: w.venueId }, { $set: { 'pricing.gst_enabled': true } });
+  await VenueModel.updateOne({ _id: w.venueId }, { $set: { 'pricing.gst_enabled': true, gstin: '09ABCDE1234F1Z5' } });
   return w;
 }
 

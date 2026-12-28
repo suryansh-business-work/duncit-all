@@ -16,6 +16,7 @@ import {
 } from '@modules/finance/payment/payment.service';
 import { createRazorpayOrder, getRazorpayKeys, isRazorpayConfigured } from '@modules/finance/payment/razorpay.gateway';
 import { ProductOrderModel } from '@modules/commerce/productOrder/productOrder.model';
+import { couponService } from '@modules/finance/coupon/coupon.service';
 import { otpService } from '@modules/platform/otp/otp.service';
 import { StoreCartModel } from './storeCart.model';
 import { getStoreSettings, type IStoreSettings } from './storeSettings.model';
@@ -24,6 +25,7 @@ import { assertBuyable, lineOut, priceStoreCart, resolveStoreLines, type StoreQu
 import { addressProblems } from '@modules/commerce/shiprocket/shiprocket.address';
 import { toStoreOrder } from './store.order.mapper';
 import { autoshipDiscountFor } from './store.autoship.discount';
+import { acceptCheckoutPolicies } from './store.policyVersions';
 import { badInput, forbidden, idText, notFound, resolveOwner, sameSecret, secretKey, type StoreOwner } from './store.shared';
 
 /**
@@ -84,6 +86,10 @@ export interface StorePlaceOrderArgs extends StoreQuoteArgs {
   gstin?: string | null;
   cod_challenge_id?: string | null;
   checkout_url?: string | null;
+  /** Names the policy wording the checkout page showed (StorePublicSettings.terms_hash). */
+  terms_hash?: string | null;
+  /** The total the buyer was looking at when they pressed the button. */
+  expected_total?: number | null;
 }
 
 const PHONE = /^\d{10}$/;
@@ -169,6 +175,8 @@ const quoteOut = (q: StoreQuote, currencySymbol: string) => ({
   items_total: q.items_total,
   mrp_total: q.mrp_total,
   savings: q.savings,
+  combo_discount: q.combo_discount,
+  combos: q.combos,
   coupon_code: q.coupon_code ?? '',
   coupon_discount: q.coupon_discount,
   coupon_error: q.coupon_error,
@@ -312,6 +320,8 @@ export function draftStorePayment(input: {
     channel: 'PET_STORE',
     payment_method: input.method === 'COD' ? 'COD' : 'PREPAID',
     discount_total: quote.discount_total,
+    combo_discount: quote.combo_discount,
+    combos: quote.combos,
     coupon_discount: quote.coupon_discount,
     prepaid_discount: quote.prepaid_discount,
     autoship_discount: quote.autoship_discount,
@@ -343,6 +353,14 @@ export async function bookCodPayment(draft: StorePaymentDraft, component: string
 }
 
 export const describeBasket = (count: number) => `Pet store order · ${count} item${count === 1 ? '' : 's'}`;
+
+/** A price that moved since the buyer saw it — a sale that ended, a new courier rate — is shown, never just charged. */
+function assertTotalAsShown(quote: StoreQuote, shown: number | null | undefined) {
+  if (shown === null || shown === undefined || Math.abs(quote.quote.total - shown) < 0.01) return;
+  throw new GraphQLError('The total has changed since you opened this page. Check the new total, then place your order.', {
+    extensions: { code: 'TOTAL_CHANGED' },
+  });
+}
 
 /** The checks a priced basket must pass before any payment row is written. */
 async function assertPlaceable(
@@ -387,6 +405,12 @@ async function openRazorpay(
   const { keyId } = await getRazorpayKeys(account);
   const q = quote.quote;
   const amountPaise = Math.round(q.total * 100);
+  // The sheet takes money, so a limited coupon's use is held before it opens.
+  await couponService.reserve(quote.coupon_code, {
+    payment_id: String(draft.base.payment_id),
+    userId: idText(draft.base.user_id),
+    email: contact.email,
+  });
   const order = await createRazorpayOrder({
     amountPaise,
     currency: 'INR',
@@ -440,7 +464,7 @@ async function resultFor(payment: IPayment, status: string, accessKey: string, r
 async function markConverted(ownerKey: string, paymentId: unknown) {
   await StoreCartModel.updateOne(
     { owner_key: ownerKey },
-    { $set: { items: [], coupon_code: '', converted_payment_id: paymentId, last_activity_at: new Date() } }
+    { $set: { items: [], sets: [], coupon_code: '', converted_payment_id: paymentId, last_activity_at: new Date() } }
   );
 }
 
@@ -511,6 +535,8 @@ export const storeCheckoutService = {
       settings,
       true
     );
+    assertTotalAsShown(quote, args.expected_total);
+    const terms = await acceptCheckoutPolicies(settings, args.terms_hash);
     await assertPlaceable(settings, quote, args, method, contact.phone_number);
     await storeCartService.rememberContact(owner, contact.email, contact.phone_number);
 
@@ -524,7 +550,10 @@ export const storeCheckoutService = {
       address,
       checkoutUrl: args.checkout_url ?? '',
       description: describeBasket(quote.lines.length),
-      extraFacts: args.autoship_id ? { autoship_id: String(args.autoship_id) } : {},
+      extraFacts: {
+        ...(args.autoship_id ? { autoship_id: String(args.autoship_id) } : {}),
+        ...(terms ? { terms_acceptance: terms } : {}),
+      },
     });
 
     if (method === 'COD') {

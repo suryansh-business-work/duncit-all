@@ -138,6 +138,7 @@ describe('CLUB_ADMIN_PODS_TABLE', () => {
       'label',
       'amount',
       'note',
+      'is_mandatory',
     ]);
     expect(
       fieldsAt(CLUB_ADMIN_PODS_TABLE, 'clubAdminPodsTable', 'rows', 'pod_images_and_videos'),

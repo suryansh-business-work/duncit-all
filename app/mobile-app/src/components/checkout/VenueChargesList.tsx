@@ -1,6 +1,7 @@
 import { Text, XStack, YStack } from 'tamagui';
 import { placeChargesTotal, type PodPlaceCharge } from '@duncit/utils';
 
+import { PlaceChargeTag } from '@/components/details/PlaceChargeTag';
 import { formatMoney } from '@/utils/checkout-math';
 
 interface Props {
@@ -27,6 +28,7 @@ export function VenueChargesList({ charges, currency, totalLabel }: Readonly<Pro
             <Text fontSize={13} fontWeight="700" color="$color">
               {charge.label}
             </Text>
+            <PlaceChargeTag charge={charge} />
             {charge.note ? (
               <Text fontSize={11.5} color="$muted">
                 {charge.note}

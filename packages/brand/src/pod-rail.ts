@@ -18,10 +18,13 @@ export interface RailPod {
   zone_name: string | null;
   pod_type: string;
   pod_amount: number;
+  /** What every guest pays at the venue on top of the ticket. */
+  mandatory_charges_total?: number | null;
 }
 
 export interface PodRailCopy {
   free: string;
+  atVenue: string;
   previous: string;
   next: string;
   open: string;
@@ -30,6 +33,7 @@ export interface PodRailCopy {
 /** The `website.brand.podRail.*` key behind every word the cards draw (WEBSITE_BUNDLE). */
 export const POD_RAIL_KEYS: Readonly<Record<keyof PodRailCopy, string>> = {
   free: 'website.brand.podRail.free',
+  atVenue: 'website.brand.podRail.atVenue',
   previous: 'website.brand.podRail.previous',
   next: 'website.brand.podRail.next',
   open: 'website.brand.podRail.open',
@@ -49,7 +53,7 @@ export const POD_RAIL_REFRESH_MS = 60_000;
 
 const WEBSITE_PODS_QUERY = `query WebsiteUpcomingPods($limit: Int) {
   websiteUpcomingPods(limit: $limit) {
-    id pod_id club_slug pod_title pod_date_time image_url zone_name pod_type pod_amount
+    id pod_id club_slug pod_title pod_date_time image_url zone_name pod_type pod_amount mandatory_charges_total
   }
 }`;
 
@@ -77,10 +81,20 @@ export async function fetchRailPods(graphqlUrl: string): Promise<RailPod[]> {
 export const railPodUrl = (mwebUrl: string, pod: Pick<RailPod, 'club_slug' | 'pod_id'>): string =>
   `${mwebUrl.replace(/\/+$/, '')}/club/${encodeURIComponent(pod.club_slug)}/pod/${encodeURIComponent(pod.pod_id)}`;
 
-/** The ticket line: the copy's word for a free pod, else the price in rupees. */
-export function railPodPrice(pod: Pick<RailPod, 'pod_type' | 'pod_amount'>, copy: Pick<PodRailCopy, 'free'>, locale?: string): string {
-  if (pod.pod_type === 'FREE' || !(pod.pod_amount > 0)) return copy.free;
-  return new Intl.NumberFormat(locale, { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(pod.pod_amount);
+/** The ticket line: the copy's word for a free pod, else the price in rupees.
+ * A charge every guest pays at the venue is added, and replaces "Free". */
+export function railPodPrice(
+  pod: Pick<RailPod, 'pod_type' | 'pod_amount' | 'mandatory_charges_total'>,
+  copy: Pick<PodRailCopy, 'free' | 'atVenue'>,
+  locale?: string,
+): string {
+  const rupees = (amount: number) =>
+    new Intl.NumberFormat(locale, { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(amount);
+  const free = pod.pod_type === 'FREE' || !(pod.pod_amount > 0);
+  const due = pod.mandatory_charges_total ?? 0;
+  if (due <= 0) return free ? copy.free : rupees(pod.pod_amount);
+  const atVenue = copy.atVenue.replace('{amount}', () => rupees(due));
+  return free ? atVenue : `${rupees(pod.pod_amount)} + ${atVenue}`;
 }
 
 /** When the pod runs, in the visitor's own locale and clock. */

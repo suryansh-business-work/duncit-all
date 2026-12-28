@@ -112,6 +112,7 @@ export {
   EMPTY_GRIEVANCE_DRAFT,
   isGrievanceFieldRequired,
   isGrievanceOpen,
+  isGrievanceOverdue,
   grievanceFieldLabelKey,
   grievanceDraftFromUser,
   grievanceSupportTicketOptions,
@@ -124,10 +125,23 @@ export {
   type GrievanceSupportTicketSource,
 } from './grievance';
 export {
+  BOOKING_TERMS_SDL,
+  REFUND_POLICY_SLUG,
+  backoutRefundPerSpot,
+  type BookingSupplier,
+  type BookingTerms,
+} from './booking-terms';
+export { ANSWER_SCHEDULE_CHANGE_SDL, MY_SCHEDULE_CHANGE_SDL, type PodScheduleChange } from './schedule-change';
+export {
   SUBMIT_GRIEVANCE_SDL,
   GRIEVANCE_OFFICER_SDL,
+  LEGAL_INFO_SDL,
+  MY_GRIEVANCES_SDL,
+  TRACK_GRIEVANCE_SDL,
   type PublicGrievanceOfficer,
+  type PublicLegalInfo,
   type SubmittedGrievance,
+  type TrackedGrievance,
 } from './grievance-gql';
 export {
   canMarkReportOk,
@@ -313,10 +327,21 @@ export {
   type RazorpayErrorLike,
 } from './payment-failure';
 export {
+  productTermRows,
+  struckMrp,
+  type ProductTermsFormat,
+  type ProductTermsInput,
+} from './product-terms';
+export {
+  newPlaceCharge,
+  placeChargePayer,
+  placeChargeTagKey,
   placeChargesTicketDraft,
   placeChargesTotal,
+  podPriceText,
   type PlaceChargesTicketContext,
   type PodPlaceCharge,
+  type PodPriceText,
 } from './pod-place-charges';
 export {
   CONFIRM_OUTCOME_KEYS,
@@ -1148,6 +1173,15 @@ export {
   type CommTranslate,
 } from './comm-preference';
 export {
+  marketingConsentNote,
+  marketingConsentSentence,
+  needsMarketingAnswer,
+  type MarketingChannel,
+  type MarketingConsentState,
+} from './marketing-consent';
+export { podOrderingSections, type OrderingSection } from './pod-ordering';
+export { coinTerms } from './coin-terms';
+export {
   CONTACT_CHANNELS,
   CONTACT_NUMBER_FIELDS,
   PHONE_OTP_FLAG,
@@ -1627,6 +1661,12 @@ export {
   type StudioOptionsEntry,
   type StudioSharedGroupKey,
 } from './studio-options';
+export {
+  hiddenVenueFlags,
+  venueFeatureSections,
+  type VenueFeatureRow,
+  type VenueFeatureSection,
+} from './studio-features';
 // The "Get the <app> app" card on each studio's Options screen and on Gig Jobs (mWeb + native).
 export {
   GIG_STUDIO_APP,
@@ -3942,6 +3982,27 @@ export {
   type VenueLiveSocketLike,
   type WatchVenueCameraOptions,
 } from './venue-live-viewer';
+// Connecting Claude or ChatGPT to a partner's studio: the page's words and snippets on every surface.
+export {
+  heldMcpConnectors,
+  MCP_CONNECTOR_COPY,
+  MCP_SAFETY_KEYS,
+  mcpConnectorCopy,
+  mcpServerName,
+  mcpSnippets,
+  type McpConnectorCopy,
+  type McpSnippet,
+  type PartnerMcpConnectorView,
+} from './partner-mcp-connect';
+// How far a venue is set up, on every surface; the server's `Venue.setup_progress` in words.
+export {
+  isVenueTypeLocked,
+  venueSetupNoteKey,
+  venueSetupRows,
+  type VenueSetupProgressView,
+  type VenueSetupRow,
+  type VenueSetupTarget,
+} from './venue-setup-progress';
 export {
   addVenueChannels,
   guessVenueStreamPath,

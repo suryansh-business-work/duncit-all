@@ -19,6 +19,22 @@ export interface InvoiceLineItem {
 /** Loaded line photos, keyed by `image_url`. */
 export type InvoicePhotos = ReadonlyMap<string, Buffer>;
 
+/** Who supplies something on the bill, beside the company that issues it. */
+export interface InvoiceSupplier {
+  label: string;
+  name: string;
+  detail: string;
+}
+
+/** What a pod's ticket price is made of. Every part is inside `total`, never on top. */
+export interface InvoiceTicketParts {
+  total: number;
+  pod_price: number;
+  platform_fee_pct: number;
+  platform_fee: number;
+  gst: number;
+}
+
 export interface InvoiceData {
   invoice_no: string;
   invoice_date: Date;
@@ -34,6 +50,11 @@ export interface InvoiceData {
   business_name: string;
   business_address: string;
   business_gstin: string;
+  // The hosts and brands behind this bill. Optional: gift cards and older
+  // payments have none, and nothing prints.
+  suppliers?: InvoiceSupplier[];
+  // The Grievance Officer in one line; blank prints only the helpline.
+  grievance_contact?: string;
   currency_symbol: string;
   items: InvoiceLineItem[];
   subtotal: number;
@@ -45,6 +66,8 @@ export interface InvoiceData {
   // prints nothing.
   round_off?: number;
   total: number;
+  // Pod bookings only: the ticket price taken apart, printed under the total.
+  ticket_parts?: InvoiceTicketParts;
   payment_id: string;
   payment_method: string;
   // Duncit Coins on this order. Both halves print: what the buyer spent comes
@@ -85,6 +108,8 @@ const DESC_WIDTH = 252;
 const PAGE_BOTTOM = 790;
 /** Room the totals, the coins and the footer need below the last item. */
 const TOTALS_HEIGHT = 250;
+/** And the block that takes the ticket price apart, when the bill has one. */
+const TICKET_PARTS_HEIGHT = 90;
 
 // Bundled white brand mark embedded on the header band (loaded once).
 const BRAND_MARK_PATH = path.resolve(__dirname, '../_assets/duncit-mark-white.png');
@@ -107,6 +132,21 @@ async function loadLogo(url?: string): Promise<Buffer | null> {
   } catch {
     return null;
   }
+}
+
+/** The issuing company and every supplier print at this one size: the law asks for the seller's name as large as the platform's. */
+const ENTITY_NAME_SIZE = 16;
+
+/** The suppliers' names under the company block. Returns the cursor below them. */
+function drawSuppliers(doc: PDFKit.PDFDocument, data: InvoiceData, L: number, R: number, top: number): number {
+  let y = top;
+  for (const supplier of data.suppliers ?? []) {
+    doc.fillColor(MUTED).fontSize(9).font('Helvetica').text(supplier.label, L, y);
+    doc.fillColor(INK).fontSize(ENTITY_NAME_SIZE).font('Helvetica-Bold').text(supplier.name, L, doc.y + 1, { width: R - L });
+    if (supplier.detail) doc.fillColor(MUTED).fontSize(9).font('Helvetica').text(supplier.detail, L, doc.y + 1, { width: R - L });
+    y = doc.y + 8;
+  }
+  return y;
 }
 
 /** Bill-To card (name · GSTIN · contact + billing email · address) drawn at `y`.
@@ -169,7 +209,7 @@ function drawBrandHeader(doc: PDFKit.PDFDocument, data: InvoiceData, logo: Buffe
       brandX = L;
     }
   }
-  doc.fillColor('#ffffff').fontSize(22).font('Helvetica-Bold').text(data.business_name, brandX, 36);
+  doc.fillColor('#ffffff').fontSize(ENTITY_NAME_SIZE).font('Helvetica-Bold').text(data.business_name, brandX, 40);
   doc
     .fillColor('#ffffff')
     .fontSize(20)
@@ -232,7 +272,7 @@ export function drawInvoice(
     .text(`Payment ID: ${data.payment_id}`, 360, doc.y + 2, { width: R - 360, align: 'right' });
 
   // ---- Bill To card (name · GSTIN · contact + billing email · address) ----
-  y = Math.max(doc.y, y + 64) + 14;
+  y = drawSuppliers(doc, data, L, R, Math.max(doc.y, y + 64) + 14);
   const cardH = drawBillToCard(doc, data, L, R, y);
 
   // ---- Items table ----
@@ -249,7 +289,8 @@ export function drawInvoice(
 
   // ---- Totals ----
   // The totals, the coins and the footer stay together on one page.
-  if (y > PAGE_BOTTOM - TOTALS_HEIGHT) {
+  const parts = data.ticket_parts;
+  if (y > PAGE_BOTTOM - TOTALS_HEIGHT - (parts ? TICKET_PARTS_HEIGHT : 0)) {
     doc.addPage(INVOICE_PAGE);
     y = L;
   }
@@ -282,12 +323,25 @@ export function drawInvoice(
   // After the taxes, before the total: taxable + GST + round off = total paid.
   const roundOff = Math.max(0, Number(data.round_off) || 0);
   if (roundOff > 0) totalsRow('Round off', `+ ${fmt(roundOff)}`);
+  if (data.gst_pct <= 0) totalsRow('No GST charged on this bill', fmt(0));
   doc.moveTo(300, y).lineTo(R, y).strokeColor('#cbd5e1').stroke();
   y += 8;
   // The figure the reader is looking for sits on its own soft band.
   doc.roundedRect(300, y - 6, R - 300, 28, 8).fill(ACCENT_SOFT);
   totalsRow('Total Paid', fmt(data.total), true);
   y += 6;
+
+  // ---- What the ticket price includes ----
+  // Under the paid total, so nobody reads the platform fee as an extra charge.
+  if (parts) {
+    doc.fillColor(INK).fontSize(9.5).font('Helvetica-Bold');
+    doc.text(`Your ticket price of ${fmt(parts.total)} includes`, L, y, { width: R - CELL_PAD - L, align: 'right' });
+    y += 16;
+    totalsRow('Pod price', fmt(parts.pod_price));
+    totalsRow(`Platform fee (${parts.platform_fee_pct}%)`, fmt(parts.platform_fee));
+    if (data.gst_pct > 0) totalsRow(`GST (${data.gst_pct}%)`, fmt(parts.gst));
+    y += 4;
+  }
 
   // ---- Duncit Coins ----
   // Below the paid total on purpose: coins are not money the tax lines
@@ -439,6 +493,8 @@ function drawFooter(doc: PDFKit.PDFDocument, data: InvoiceData, L: number, R: nu
     .filter(Boolean)
     .join('   ·   ');
   if (support) doc.fillColor(MUTED).fontSize(9).text(support, L, doc.y + 4);
+  const officer = data.grievance_contact ? `Grievance Officer: ${data.grievance_contact}   ·   ` : '';
+  doc.fillColor(MUTED).fontSize(9).text(`${officer}National Consumer Helpline: 1915`, L, doc.y + 4, { width: R - L });
   if (data.invoice_terms) {
     doc.fillColor(INK).fontSize(8.5).font('Helvetica-Bold').text('Terms', L, doc.y + 12);
     doc.fillColor(MUTED).fontSize(8).font('Helvetica').text(data.invoice_terms, L, doc.y + 2, { width: R - L });

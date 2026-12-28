@@ -17,7 +17,6 @@ interface CouponFormProps {
   onSubmit: (input: ReturnType<typeof toCouponInput>) => Promise<void>;
 }
 
-
 /** Create or edit a pet-store coupon: its code, its discount, the limits on using it, and the products it is for. */
 export default function CouponForm({ initial, busy, onClose, onSubmit }: Readonly<CouponFormProps>) {
   const { t, form } = useSchemaForm<CouponValues>(makeCouponSchema, toCouponValues(initial));
@@ -44,6 +43,8 @@ export default function CouponForm({ initial, busy, onClose, onSubmit }: Readonl
           <RhfNumberField control={control} name="per_user_limit" label={t('ecommPortal.coupons.perUser')} hint={unlimited} whole />
         </Box>
         <RhfSwitch control={control} name="is_active" label={t('shell.common.active')} hint={t('ecommPortal.coupons.activeHint')} />
+        <RhfSwitch control={control} name="show_on_store" label={t('ecommPortal.coupons.showOnStore')} hint={t('ecommPortal.coupons.showOnStoreHint')} />
+        <RhfSwitch control={control} name="new_customers_only" label={t('ecommPortal.coupons.newOnly')} hint={t('ecommPortal.coupons.newOnlyHint')} />
         <Divider />
         <Typography component="h3" variant="subtitle2">
           {t('ecommPortal.coupons.products')}

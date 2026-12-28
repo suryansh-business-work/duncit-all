@@ -1,15 +1,7 @@
 import { sendEmail } from '@services/email/email.service';
 import { settingsService } from '@modules/platform/settings/settings.service';
 import { GrievanceOfficerModel } from './grievanceOfficer.model';
-import type { GrievanceStatus } from './grievanceTicket.model';
-
-interface AcknowledgeInput {
-  grievance_no: string;
-  name: string;
-  email: string;
-  subject: string;
-  description: string;
-}
+import type { GrievanceStatus, IGrievanceTicket } from './grievanceTicket.model';
 
 /**
  * The officer's details as one readable block.
@@ -21,7 +13,7 @@ interface AcknowledgeInput {
 async function officerBlock(): Promise<string> {
   const officer = await GrievanceOfficerModel.findOne({ key: 'default' });
   if (!officer?.name) return '';
-  return [officer.name, officer.email, officer.phone, officer.address]
+  return [officer.name, officer.designation, officer.email, officer.phone, officer.address]
     .map((line) => (line ?? '').trim())
     .filter(Boolean)
     .join(' · ');
@@ -32,18 +24,20 @@ async function officerBlock(): Promise<string> {
  *
  * The id is the whole point of the email: it is what they quote when they
  * chase it, and the only thing they have that proves they raised it at all.
+ * Answers whether it was handed to a mail provider, so a held or refused email
+ * is not recorded as an acknowledgement.
  */
-export async function sendGrievanceAcknowledgement(input: AcknowledgeInput): Promise<void> {
+export async function sendGrievanceAcknowledgement(input: IGrievanceTicket): Promise<boolean> {
   const branding = await settingsService.getBranding();
   const appName = branding?.app_name || 'Duncit';
-  await sendEmail({
+  const sent = await sendEmail({
     to: input.email,
     subject: `${input.grievance_no} — ${appName}`,
     template: 'grievance-received',
     category: 'legal',
     vars: {
       name: input.name,
-      grievance_no: input.grievance_no,
+      grievance_no: input.grievance_no ?? '',
       subject: input.subject,
       description: input.description,
       officer_block: await officerBlock(),
@@ -51,6 +45,7 @@ export async function sendGrievanceAcknowledgement(input: AcknowledgeInput): Pro
       logo_url: branding?.logo_url || 'https://duncit.com/duncit-logo.svg',
     },
   });
+  return !sent.skipped;
 }
 
 /**
@@ -64,23 +59,18 @@ const STATUS_TEMPLATES: Partial<Record<GrievanceStatus, string>> = {
   REJECTED: 'grievance-rejected',
 };
 
-interface StatusUpdateInput extends AcknowledgeInput {
-  status: GrievanceStatus;
-  resolution: string;
-}
-
 /** Tell the complainant their grievance moved, and — when it closed — why. */
-export async function sendGrievanceStatusUpdate(input: StatusUpdateInput): Promise<void> {
+export async function sendGrievanceStatusUpdate(input: IGrievanceTicket): Promise<void> {
   const template = STATUS_TEMPLATES[input.status];
   if (!template) return;
   await sendEmail({
     to: input.email,
-    subject: input.grievance_no,
+    subject: input.grievance_no ?? '',
     template,
     category: 'legal',
     vars: {
       name: input.name,
-      grievance_no: input.grievance_no,
+      grievance_no: input.grievance_no ?? '',
       subject: input.subject,
       resolution: input.resolution || '—',
     },

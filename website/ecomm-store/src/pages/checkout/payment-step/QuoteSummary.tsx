@@ -2,6 +2,7 @@ import { Link as RouterLink } from 'react-router';
 import { Alert, Divider, Link, Stack, Typography } from '@mui/material';
 
 import type { StoreCheckoutQuote } from '../../../graphql/cart';
+import { ComboSavings } from '../../../components/cart/ComboSavings';
 import { SummaryRow } from '../../../components/SummaryPanel';
 import { useMoney } from '../../../lib/money';
 import { paths } from '../../../lib/paths';
@@ -27,7 +28,9 @@ export function QuoteSummary({ quote }: Readonly<{ quote: StoreCheckoutQuote }>)
   return (
     <Stack spacing={1.5} aria-live="polite">
       <SummaryRow label={t('ecommStore.quote.items', { count: quote.lines.length })} value={money(quote.items_total)} />
-      {quote.savings > 0 ? <SummaryRow label={t('ecommStore.quote.mrpSavings')} value={`-${money(quote.savings)}`} /> : null}
+      {/* Already inside the items' prices, so it carries no minus: only what comes off the total does. */}
+      {quote.savings > 0 ? <SummaryRow label={t('ecommStore.quote.mrpSavings')} value={money(quote.savings)} /> : null}
+      <ComboSavings combos={quote.combos} />
       {discounts
         .filter((d) => d.amount > 0)
         .map((d) => (
@@ -40,7 +43,14 @@ export function QuoteSummary({ quote }: Readonly<{ quote: StoreCheckoutQuote }>)
         </Typography>
       ) : null}
       {quote.cod_fee > 0 ? <SummaryRow label={t('ecommStore.quote.codFee')} value={money(quote.cod_fee)} /> : null}
-      {quote.round_off > 0 ? <SummaryRow label={t('ecommStore.quote.roundOff')} value={`+${money(quote.round_off)}`} /> : null}
+      {quote.round_off > 0 ? (
+        <>
+          <SummaryRow label={t('ecommStore.quote.roundOff')} value={`+${money(quote.round_off)}`} />
+          <Typography variant="caption" color="text.secondary">
+            {t('ecommStore.quote.roundOffNote')}
+          </Typography>
+        </>
+      ) : null}
       <Divider />
       <SummaryRow label={t('ecommStore.quote.total')} value={money(quote.total)} strong />
       {quote.gst_amount > 0 ? (

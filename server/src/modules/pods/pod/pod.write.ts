@@ -12,6 +12,7 @@ import { breakdownService } from '@modules/finance/finance/breakdown.service';
 import { assertPortalEditEconomics, editedPodView, minBusinessForBooking, venueCostForCreate } from './pod.economics';
 import { sendPodUpdatedEmail } from '@services/email/email.service';
 import { notifyPodRescheduled, podWhenWhereChanged } from './pod.rescheduleNotify';
+import { offerScheduleChoice } from '@modules/pods/podMember/podMember.scheduleChange';
 import { moderationService } from '@modules/moderation/moderation.service';
 import { assertInvitable } from './coHost.service';
 import { podAuditService, snapshotPod } from '@modules/pods/podAudit/podAudit.service';
@@ -425,7 +426,10 @@ export const podWriteMethods = {
     await resyncCommissionOffers(doc);
     // A portal moving a live pod's time or venue used to tell nobody, so guests
     // turned up at the old place. A cancelled pod has nobody left to tell.
-    if (!doc.deleted_at && podWhenWhereChanged(was, doc)) await notifyPodRescheduled(doc);
+    // Whoever paid for the old time or place may also give the spot up for a full refund.
+    if (!doc.deleted_at && podWhenWhereChanged(was, doc)) {
+      await notifyPodRescheduled(doc, { choiceFor: await offerScheduleChoice(doc, was) });
+    }
     await podAuditService.record({
       pod: doc,
       action: 'UPDATE',

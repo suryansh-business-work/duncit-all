@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router';
 import { useQuery } from '@apollo/client/react';
 import SimpleBarChart, { buildMonthlyCounts } from '../components/SimpleBarChart';
 import { MY_VENUE_HEALTH, type HealthScore } from '../components/health/queries';
@@ -5,7 +6,7 @@ import { Alert, Card, CardContent, CircularProgress, Stack } from '@mui/material
 import SectionHeader from '../components/SectionHeader';
 import CommissionOfferBanner from '../components/commission-offer/CommissionOfferBanner';
 import { emptyVenueOwnerStats, type VenueOwnerStats } from '@duncit/utils';
-import { UpcomingBookings } from '@duncit/availability-calendar';
+import { UpcomingBookings, VenueSetupCard } from '@duncit/availability-calendar';
 import VenueEarningsLinkCard from './venue-earnings-page/VenueEarningsLinkCard';
 import VenueHealthCard from './venue-manage-page/VenueHealthCard';
 import NoVenuesAlert from './venue-manage-page/NoVenuesAlert';
@@ -30,6 +31,7 @@ import { useSelectedVenue } from '../hooks/useSelectedVenue';
  */
 export default function VenueManagePage() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const { data, loading, error } = useQuery<any>(MY_VENUES_DETAILS, {
     fetchPolicy: 'cache-and-network',
   });
@@ -77,6 +79,8 @@ export default function VenueManagePage() {
       <VenueSwitcher venues={venues} venueId={venue?.id ?? null} onChange={selectVenue} />
 
       {venue?.id && <CommissionOfferBanner kind="VENUE" venueId={venue.id} />}
+
+      {venue?.id && <VenueSetupCard venueId={venue.id} onOpen={(target) => navigate(target.path)} />}
 
       <VenueStatTiles listed={venues.length} capacity={capacity} status={venue?.status ?? 'New'} />
 

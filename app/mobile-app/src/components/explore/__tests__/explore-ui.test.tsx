@@ -289,6 +289,29 @@ describe('ExplorePodCard', () => {
     shareSpy.mockRestore();
   });
 
+  it('puts the charge every guest pays at the venue where "Free spot" was', () => {
+    renderWithProviders(
+      <ExplorePodCard
+        soundOn={false}
+        onToggleSound={jest.fn()}
+        pod={{ ...(pod('3') as Record<string, unknown>), mandatory_charges_total: 150 } as never}
+        width={390}
+        height={700}
+        isActive={false}
+        saved={false}
+        like={{ liked_by_me: false, like_count: 0 }}
+        commentCount={0}
+        onToggleLike={jest.fn()}
+        onToggleSave={jest.fn()}
+        onComment={jest.fn()}
+        onOpen={jest.fn()}
+      />,
+    );
+    expect(screen.queryByText('Free spot')).toBeNull();
+    // On the reel's price chip and on the join bar.
+    expect(screen.getAllByText(/₹150/)).toHaveLength(2);
+  });
+
   it('shows the "Confirm with UPI" payment copy for paid pods (BUG-9)', () => {
     renderWithProviders(
       <ExplorePodCard

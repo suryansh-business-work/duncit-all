@@ -62,4 +62,12 @@ describe('FinanceSettings.refund_processing_days', () => {
     expect(saved).toMatchObject({ refund_processing_days: 9, platform_fee_pct: 6 });
     expect(await stored()).toBe(9);
   });
+
+  it.each([
+    [{ refund_processing_days: 12 }, 12],
+    [{ refund_processing_days: null }, 7],
+  ])('tells the apps the same number, signed in or not: %p', async (saved, days) => {
+    await FinanceSettingsModel.collection.insertOne({ singleton_key: 'finance', updated_at: new Date(), ...saved });
+    expect(await financeResolvers.Query.publicFinanceSettings()).toMatchObject({ refund_processing_days: days });
+  });
 });

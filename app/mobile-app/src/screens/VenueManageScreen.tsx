@@ -15,6 +15,7 @@ import {
   useVenueStudioPods,
 } from '@/components/studio';
 import { UpcomingBookingsCard } from '@/components/venue-pricing/UpcomingBookingsCard';
+import { VenueSetupCard } from '@/components/venue-setup/progress/VenueSetupCard';
 import { useVenueDashboard } from '@/hooks/useStudioDashboards';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useVenueOwnerStats } from '@/hooks/useVenueOwnerStats';
@@ -54,6 +55,7 @@ export function VenueManageScreen() {
           ) : null}
           <VenueSwitcher venues={venues} venueId={venueId} onSelect={selectVenue} />
           {venue ? <CommissionOfferBanner kind="VENUE" venueId={venue.id} /> : null}
+          {venue ? <VenueSetupCard venueId={venue.id} /> : null}
           <XStack gap={10}>
             <StatTile label={t('mweb.venueManagePage.listed')} value={venues.length} size="lg" />
             <StatTile label={t('mweb.common.capacity')} value={capacity || '-'} size="lg" />

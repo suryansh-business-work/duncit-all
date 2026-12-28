@@ -3,6 +3,7 @@ import { useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, Card, CardContent, Stack } from '@mui/material';
 import { fireAndForget, logs } from '@duncit/logs';
+import { isVenueTypeLocked } from '@duncit/utils';
 import { useTranslation } from '../../../i18n/useTranslation';
 import type { LoadedSetup } from '../../venue-setup-shared/VenueSetupBody';
 import SetupSaveBar from '../../venue-setup-shared/SetupSaveBar';
@@ -30,7 +31,7 @@ export default function TypeCapacityForm({ venue, config, save }: Readonly<Loade
   );
   const form = useForm<VenueTypeCapacityValues>({ resolver, defaultValues: venueTypeCapacityValues(venue) });
   const status = useSetupSave();
-  const locked = venue.status === 'APPROVED';
+  const locked = isVenueTypeLocked(venue);
 
   const submit = form.handleSubmit((values) =>
     status.run(async () => {

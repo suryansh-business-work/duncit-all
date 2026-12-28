@@ -58,8 +58,11 @@ export const appConfig = {
       icon: 'storefront',
       children: [
         { label: 'Sections', labelKey: 'ecommPortal.nav.sections', to: '/sections', icon: 'image' },
+        { label: 'Banners & strips', labelKey: 'ecommPortal.nav.banners', to: '/banners', icon: 'campaign' },
+        { label: 'Occasion looks', labelKey: 'ecommPortal.nav.occasions', to: '/occasions', icon: 'celebration' },
+        { label: 'Blog', labelKey: 'ecommPortal.nav.blog', to: '/blog', icon: 'newspaper' },
+        { label: 'Breeds', labelKey: 'ecommPortal.nav.breeds', to: '/breeds', icon: 'volunteer-activism' },
         { label: 'Reviews', labelKey: 'ecommPortal.nav.reviews', to: '/reviews', icon: 'feedback' },
-        { label: 'Policies & pages', labelKey: 'ecommPortal.nav.pages', to: '/pages', icon: 'article' },
       ],
     },
     {
@@ -67,9 +70,20 @@ export const appConfig = {
       icon: 'marketing',
       children: [
         { label: 'Coupons', labelKey: 'ecommPortal.nav.coupons', to: '/coupons', icon: 'percent' },
+        { label: 'Combos', labelKey: 'ecommPortal.nav.combos', to: '/combos', icon: 'product' },
+        { label: 'Offer popup', labelKey: 'ecommPortal.nav.offerPopup', to: '/offer-popup', icon: 'campaign' },
         { label: 'Abandoned carts', labelKey: 'ecommPortal.nav.carts', to: '/carts', icon: 'sales' },
         { label: 'Stock alerts', labelKey: 'ecommPortal.nav.stockAlerts', to: '/stock-alerts', icon: 'notifications' },
         { label: 'Autoship', labelKey: 'ecommPortal.nav.autoship', to: '/autoship', icon: 'timeline' },
+      ],
+    },
+    {
+      label: 'Legal', labelKey: 'ecommPortal.nav.legal',
+      icon: 'policy',
+      children: [
+        { label: 'Complaints & disputes', labelKey: 'ecommPortal.nav.complaints', to: '/legal/complaints', icon: 'feedback' },
+        { label: 'Business & officer', labelKey: 'ecommPortal.nav.legalDetails', to: '/legal/details', icon: 'policy' },
+        { label: 'Policies & pages', labelKey: 'ecommPortal.nav.pages', to: '/pages', icon: 'article' },
       ],
     },
     {

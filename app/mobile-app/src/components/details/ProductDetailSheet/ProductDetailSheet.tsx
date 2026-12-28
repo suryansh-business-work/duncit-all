@@ -16,6 +16,7 @@ import {
 import { graphqlRequest } from '@/services/graphql.client';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import { logs } from '@duncit/logs';
+import { struckMrp } from '@duncit/utils';
 import { selectionKey } from '@/utils/product-selection';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useRefreshRegistration } from '@/components/PullToRefresh';
@@ -110,8 +111,7 @@ export function ProductDetailSheet({
   const selectedVariant = variants.find((v) => v.id === variantId) ?? variants[0] ?? null;
   const images = productImages(product, selectedVariant);
   const price = selectedVariant?.unit_cost ?? product?.unit_cost ?? 0;
-  const mrp = product?.selling_price ?? 0;
-  const hasMrp = mrp > price;
+  const mrp = struckMrp(product, selectedVariant, price);
   // Non-empty only when the product carries a brand link → the brand is tappable.
   const brandId = product?.brand_id ?? null;
   // The pod cap (stocked − sold) bounds every purchase; a variant is further
@@ -147,7 +147,6 @@ export function ProductDetailSheet({
       images={images}
       price={price}
       mrp={mrp}
-      hasMrp={hasMrp}
       brandId={brandId}
       selectedVariant={selectedVariant}
       quantity={lineQuantity}

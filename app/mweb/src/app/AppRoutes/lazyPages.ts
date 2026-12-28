@@ -47,6 +47,7 @@ export const NearbyHostsPage = lazy(() => import('../../pages/nearby-partners-pa
 export const ChangeRequestsPage = lazy(() => import('../../pages/change-requests-page'));
 export const VenueAvailabilityPage = lazy(() => import('../../pages/venue-availability-page'));
 export const VenueSettingsPage = lazy(() => import('../../pages/venue-settings-page'));
+export const VenueFeaturesPage = lazy(() => import('../../pages/venue-features-page'));
 export const VenueFeesPage = lazy(() => import('../../pages/venue-fees-page'));
 // Venue Options > Calendar and Price Rules — the Partner app's venue setup pages, on the phone.
 export const VenueCalendarPage = lazy(() => import('../../pages/venue-calendar-page'));
@@ -59,6 +60,7 @@ export const RentedItemsPage = lazy(() => import('../../pages/rented-items-page'
 export const ShopTabsPage = lazy(() => import('../../pages/shop-page/ShopTabsPage'));
 export const VenuesPage = lazy(() => import('../../pages/venues-page'));
 export const FaqsPage = lazy(() => import('../../pages/FaqsPage'));
+export const McpPage = lazy(() => import('../../pages/mcp-page'));
 export const LearningsPage = lazy(() => import('../../pages/learnings-page'));
 export const BadgesPage = lazy(() => import('../../pages/badges-page'));
 export const PolicyPage = lazy(() => import('../../pages/PolicyPage'));
@@ -104,6 +106,8 @@ export const GrievancePage = lazy(() =>
 export const CommPreferencePage = lazy(() => import('../../pages/comm-preference-page'));
 export const MailPreferencePage = lazy(() => import('../../pages/mail-preference-page'));
 export const WhatsAppPreferencePage = lazy(() => import('../../pages/whatsapp-preference-page'));
+export const PodOrderingPage = lazy(() => import('../../pages/pod-ordering-page'));
+export const MarketingPreferencePage = lazy(() => import('../../pages/marketing-preference-page'));
 export const SmsPreferencePage = lazy(() => import('../../pages/sms-preference-page'));
 export const PrivacyPage = lazy(() => import('../../pages/privacy-page'));
 export const AiUsagePage = lazy(() => import('../../pages/ai-usage-page'));

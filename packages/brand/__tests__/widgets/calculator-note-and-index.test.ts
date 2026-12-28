@@ -32,6 +32,8 @@ describe('WIDGET_LOADERS', () => {
         'earnings-calculator',
         'faq',
         'grievance-form',
+        'grievance-track',
+        'legal-details',
         'help-center',
         'policy-list',
         'policy-reader',

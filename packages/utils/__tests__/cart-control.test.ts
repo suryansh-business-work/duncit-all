@@ -9,11 +9,11 @@ import {
 
 describe('cartControlState', () => {
   it('shows a lone add while the product is not in the cart', () => {
-    expect(cartControlState(0, 5)).toEqual({ mode: 'add', decrease: 'remove', canIncrease: true });
+    expect(cartControlState(0, 5)).toEqual({ mode: 'add', decrease: 'remove', canIncrease: true, canDecrease: false });
   });
 
   it('turns the left button into remove while exactly one unit is in', () => {
-    expect(cartControlState(1, 5)).toEqual({ mode: 'stepper', decrease: 'remove', canIncrease: true });
+    expect(cartControlState(1, 5)).toEqual({ mode: 'stepper', decrease: 'remove', canIncrease: true, canDecrease: true });
   });
 
   it('makes it a minus from two up', () => {
@@ -28,13 +28,19 @@ describe('cartControlState', () => {
   });
 
   it('cannot add anything when there is none to sell', () => {
-    expect(cartControlState(0, 0)).toEqual({ mode: 'add', decrease: 'remove', canIncrease: false });
+    expect(cartControlState(0, 0)).toEqual({ mode: 'add', decrease: 'remove', canIncrease: false, canDecrease: false });
+  });
+
+  it('stops the minus at the fewest that must stay, where it is never a bin', () => {
+    expect(cartControlState(1, 5, 1)).toEqual({ mode: 'stepper', decrease: 'decrease', canIncrease: true, canDecrease: false });
+    expect(cartControlState(2, 5, 1).canDecrease).toBe(true);
+    expect(cartControlState(1, 5, Number.NaN)).toMatchObject({ decrease: 'remove', canDecrease: true });
   });
 
   it('reads a broken quantity or stock as nothing', () => {
     expect(cartControlState(Number.NaN, 5).mode).toBe('add');
     expect(cartControlState(-2, 5).mode).toBe('add');
-    expect(cartControlState(2.9, 5)).toEqual({ mode: 'stepper', decrease: 'decrease', canIncrease: true });
+    expect(cartControlState(2.9, 5)).toEqual({ mode: 'stepper', decrease: 'decrease', canIncrease: true, canDecrease: true });
     expect(cartControlState(1, Number.NaN).canIncrease).toBe(false);
     expect(cartControlState(1, Number.POSITIVE_INFINITY).canIncrease).toBe(false);
   });

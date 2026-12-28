@@ -32,11 +32,19 @@ export const storeTypeDefs = /* GraphQL */ `
     prepaid_discount_pct: Float!
     min_order_value: Float!
     free_shipping_above: Float!
+    "What delivery starts from when the courier's own rate is not known yet."
+    flat_shipping_fee: Float!
+    "Names the wording of the store's terms, shipping and returns policies as they read now. Send it back when placing an order."
+    terms_hash: String!
+    "The policies a buyer agrees to when placing an order; title is blank for the built-in ones."
+    checkout_policies: [StoreCheckoutPolicy!]!
     max_qty_per_line: Int!
     autoship_enabled: Boolean!
     autoship_discount_pct: Float!
     "Delivery intervals a subscription may choose, in weeks."
     autoship_frequencies: [Int!]!
+    "How many days before each automatic order its buyer is emailed."
+    autoship_reminder_days: Int!
     returns_enabled: Boolean!
     return_window_days: Int!
     return_reasons: [String!]!
@@ -66,6 +74,11 @@ export const storeTypeDefs = /* GraphQL */ `
     active_occasion: StoreActiveOccasion
   }
 
+  type StoreCheckoutPolicy {
+    slug: String!
+    title: String!
+  }
+
   "A header or footer link: a same-site path or an https URL."
   type StoreNavLink {
     label: String!
@@ -76,6 +89,7 @@ export const storeTypeDefs = /* GraphQL */ `
   enum StoreSectionPage {
     HOME
     DEALS
+    ABOUT
   }
 
   type StorePaymentBadge {
@@ -167,21 +181,6 @@ export const storeTypeDefs = /* GraphQL */ `
     restricted: Boolean!
   }
 
-  input StoreSupportTicketInput {
-    name: String!
-    email: String!
-    phone: String
-    subject: String!
-    category: TicketCategory
-    message: String!
-    "The order it is about, when there is one — goes into the subject."
-    order_no: String
-  }
-
-  type StoreSupportTicketResult {
-    ticket_no: String!
-  }
-
   type StorePetType {
     id: ID!
     name: String!
@@ -224,8 +223,33 @@ export const storeTypeDefs = /* GraphQL */ `
     image_url: String!
   }
 
+  "One filter in a pet's menu, with the options that lead to some product."
+  type StoreMenuGroup {
+    name: String!
+    "The filter's slug."
+    facet: String!
+    options: [StoreFacetOptionCount!]!
+  }
+
+  type StoreMenuBreed {
+    id: ID!
+    name: String!
+    slug: String!
+    image_url: String!
+  }
+
+  "What a pet's menu offers beside its aisles."
+  type StorePetMenu {
+    pet_type_id: ID!
+    groups: [StoreMenuGroup!]!
+    "The slug of the filter the breeds belong to; blank when the store has none."
+    breed_facet: String!
+    breeds: [StoreMenuBreed!]!
+  }
+
   type StoreNavigation {
     pet_types: [StorePetType!]!
+    pet_menus: [StorePetMenu!]!
     categories: [StoreCategoryNode!]!
     collections: [StoreCollectionLink!]!
     "The store's own pages that show in the footer, in order."
@@ -242,21 +266,42 @@ export const storeTypeDefs = /* GraphQL */ `
     image_url: String!
     hover_image_url: String!
     price: Float!
-    "Compare-at price; 0 when there is none."
+    "The printed maximum retail price, shown as MRP; 0 when there is none."
     mrp: Float!
+    "Percent below lowest_price_30d — never counted from the MRP. 0 when no earlier price is recorded."
     discount_pct: Int!
+    "The lowest price of the 30 days before this price began; null when none is recorded."
+    lowest_price_30d: Float
+    "When the sale price ends, by the server's clock; null when it is the regular price."
+    sale_ends_at: String
     has_variants: Boolean!
     "The variant the card's price and photo are for — what its add-to-cart button adds. Blank for a product with no variants."
     lead_variant_id: String!
     in_stock: Boolean!
     low_stock: Boolean!
-    badge: String!
+    badge: String! @deprecated(reason: "Always blank: typed tags are no longer shown. Read is_bestseller.")
+    "One of the shelf's best sellers, worked out from units sold."
+    is_bestseller: Boolean!
     featured: Boolean!
     rating: Float!
     rating_count: Int!
     short_description: String!
     "A short offer line, e.g. Buy 2, get 1 free; blank when there is none."
     offer_text: String!
+    "The sizes (or flavours) to pick from on the card; empty without variants."
+    options: [StoreCardOption!]!
+  }
+
+  "One size a shopper can pick on the card itself."
+  type StoreCardOption {
+    variant_id: ID!
+    label: String!
+    price: Float!
+    mrp: Float!
+    "Percent below lowest_price_30d, as on the card."
+    discount_pct: Int!
+    lowest_price_30d: Float
+    in_stock: Boolean!
   }
 
   type StoreFacetOptionCount {
@@ -304,8 +349,11 @@ export const storeTypeDefs = /* GraphQL */ `
     page: Int!
     page_size: Int!
     sort: StoreSort!
+    "The cheapest and dearest of this search, before its own price filter, so a range can be widened again."
     price_min: Float!
     price_max: Float!
+    "How many of these products are on sale; 0 means the on-sale filter would show nothing."
+    on_sale_count: Int!
     brands: [StoreBrandCount!]!
     facets: [StoreFacetPanel!]!
     pet_types: [StorePetCount!]!
@@ -332,8 +380,10 @@ export const storeTypeDefs = /* GraphQL */ `
     max_price: Float
     in_stock_only: Boolean
     on_sale: Boolean
-    "At least this much off MRP (a flash sale tab)."
+    "At least this much below the lowest price of the last 30 days (a flash sale tab)."
     min_discount_pct: Int
+    "A FLASH_SALE section's id: only products whose sale price ends with it; nothing once it has ended."
+    flash_sale: ID
     sort: StoreSort
     page: Int
     page_size: Int
@@ -352,6 +402,8 @@ export const storeTypeDefs = /* GraphQL */ `
     price: Float!
     mrp: Float!
     discount_pct: Int!
+    lowest_price_30d: Float
+    sale_ends_at: String
     available: Int!
     in_stock: Boolean!
     images: [String!]!
@@ -388,6 +440,20 @@ export const storeTypeDefs = /* GraphQL */ `
     values: [String!]!
   }
 
+  "What the operator states about the goods, in their own words. A blank one is not shown."
+  type StoreProductFacts {
+    seller: String!
+    manufacturer: String!
+    importer: String!
+    country_of_origin: String!
+    net_quantity: String!
+    best_before: String!
+    "Days a sealed unit stays good; null when not stated."
+    shelf_life_days: Int
+    customer_care: String!
+    return_shipping: String!
+  }
+
   "A product page."
   type StoreProduct {
     id: ID!
@@ -400,10 +466,14 @@ export const storeTypeDefs = /* GraphQL */ `
     price: Float!
     mrp: Float!
     discount_pct: Int!
+    lowest_price_30d: Float
+    sale_ends_at: String
+    facts: StoreProductFacts!
     has_variants: Boolean!
     in_stock: Boolean!
     low_stock: Boolean!
-    badge: String!
+    is_bestseller: Boolean!
+    badge: String! @deprecated(reason: "Always blank: typed tags are no longer shown. Read is_bestseller.")
     featured: Boolean!
     rating: Float!
     rating_count: Int!
@@ -481,6 +551,122 @@ export const storeTypeDefs = /* GraphQL */ `
     PRODUCT_FEATURE
     "The upcoming pet pods of the clubs picked in the settings (storePetPods lists them)."
     PET_PODS
+    "Questions and answers: each item's title is the question, its subtitle the answer."
+    FAQS
+    "New arrivals and bestsellers in two tabs; tabs holds each one's products."
+    PRODUCT_TABS
+    "Why shop here, between a cat and a dog: items are the points."
+    TRUST_BAND
+    "A film with its words beside it: the first item's video_url, image_url (the poster), title, subtitle and button."
+    VIDEO
+    "The latest posts of the store's own blog, in posts."
+    BLOG
+    "Approved reviews of products and of the store (4 and 5 stars), in reviews."
+    REVIEWS
+    "The live combos: products sold together for less, in combos."
+    COMBOS
+    "Round breed photos shoppers tap to say which one they have, in breeds."
+    BREEDS
+  }
+
+  "One tab of a PRODUCT_TABS section."
+  type StoreProductTab {
+    source: StoreSectionProductSource!
+    products: [StoreProductCard!]!
+  }
+
+  "A post on the pet store's own blog (/blog/its-slug). Not the marketing website's blog."
+  type StoreBlogPost {
+    id: ID!
+    title: String!
+    slug: String!
+    "What it is about, e.g. Food."
+    topic: String!
+    excerpt: String!
+    content_html: String!
+    image_url: String!
+    dark_image_url: String!
+    image_alt: String!
+    "Minutes to read, from its words."
+    minutes: Int!
+    is_active: Boolean!
+    sort_order: Int!
+    published_at: String!
+    updated_at: String!
+    seo_title: String!
+    seo_description: String!
+  }
+
+  "Where a review of the store came from: written on the storefront, copied in by an operator, or a sample for trying the design."
+  enum StoreFeedbackSource {
+    STORE
+    INSTAGRAM
+    WHATSAPP
+    GOOGLE
+    EMAIL
+    IN_PERSON
+    SAMPLE
+  }
+
+  "An approved review as the home page quotes it. The product fields are blank for one about the store itself."
+  type StoreHomeReview {
+    id: ID!
+    rating: Int!
+    comment: String!
+    reviewer: String!
+    source: StoreFeedbackSource!
+    created_at: String!
+    product_title: String!
+    product_slug: String!
+    product_image_url: String!
+  }
+
+  "A STRIP is a line above the header of every page; a PAGE banner sits on the pages it names."
+  enum StoreBannerKind {
+    STRIP
+    PAGE
+  }
+
+  "A strip or page banner of the pet store. Separate from the marketing websites' banners (WebsiteBanner)."
+  type StoreBanner {
+    id: ID!
+    kind: StoreBannerKind!
+    "For the console only."
+    name: String!
+    sort_order: Int!
+    is_active: Boolean!
+    "Whether a shopper may close it."
+    dismissible: Boolean!
+    "INK, RED, SAND or LIGHT."
+    theme: String!
+    text: String!
+    "NONE, GIFT, OFFER, DELIVERY, MEGAPHONE, STAR, PAW or INFO."
+    icon: String!
+    link: String!
+    link_label: String!
+    terms_link: String!
+    terms_label: String!
+    "NONE, MARQUEE or PULSE."
+    animation: String!
+    "SLOW, NORMAL or FAST."
+    marquee_speed: String!
+    "LEFT or RIGHT."
+    marquee_direction: String!
+    "Paths (/deals) or patterns ending in * (/p/*); empty is every page."
+    pages: [String!]!
+    "TOP or BOTTOM of the page."
+    position: String!
+    "PLAIN (words and a button) or IMAGE."
+    style: String!
+    heading: String!
+    body: String!
+    image_url: String!
+    mobile_image_url: String!
+    dark_image_url: String!
+    dark_mobile_image_url: String!
+    image_alt: String!
+    starts_at: String
+    ends_at: String
   }
 
   "An upcoming Duncit pod for pets and their people, as the store lists it: what any visitor of the pod page sees."
@@ -496,6 +682,8 @@ export const storeTypeDefs = /* GraphQL */ `
     "The ticket price in rupees; 0 for a free pod."
     price: Float!
     sold_out: Boolean!
+    "The pod is over: shown as a look back, with nothing to book."
+    ended: Boolean!
     "What the pod offers, e.g. Water bowls."
     perks: [String!]!
     club_slug: String!
@@ -504,12 +692,18 @@ export const storeTypeDefs = /* GraphQL */ `
 
   type StoreSectionItem {
     id: ID!
-    "The small line above a title, or the badge on a tile."
+    "The small line above a title, the badge on a tile, or a HERO_SLIDER slide's name on its tab."
     eyebrow: String!
     title: String!
     subtitle: String!
     image_url: String!
     mobile_image_url: String!
+    "The picture for the dark look; blank keeps image_url."
+    dark_image_url: String!
+    "The phone picture for the dark look; blank uses dark_image_url."
+    dark_mobile_image_url: String!
+    "A VIDEO's film: an mp4 or webm file, or a YouTube address."
+    video_url: String!
     cta_label: String!
     link: String!
   }
@@ -521,7 +715,7 @@ export const storeTypeDefs = /* GraphQL */ `
     subtitle: String!
     items: [StoreSectionItem!]!
     collection: StoreRef
-    "The products it shows; for PROMO_BANNERS, those its items link to."
+    "The products it shows; for HERO_SLIDER and PROMO_BANNERS, those its items link to."
     products: [StoreProductCard!]!
     categories: [StoreCategory!]!
     pet_types: [StorePetType!]!
@@ -530,6 +724,16 @@ export const storeTypeDefs = /* GraphQL */ `
     discount_tiers: [Int!]!
     "When the block stops showing; a FLASH_SALE counts down to it."
     ends_at: String
+    "PRODUCT_TABS: each tab with its products."
+    tabs: [StoreProductTab!]!
+    "BLOG: the latest posts."
+    posts: [StoreBlogPost!]!
+    "REVIEWS: what shoppers wrote."
+    reviews: [StoreHomeReview!]!
+    "COMBOS: the live combos."
+    combos: [StoreCombo!]!
+    "BREEDS: the breeds to pick from."
+    breeds: [StoreBreed!]!
   }
 
   type StorePetTypePage {
@@ -578,6 +782,8 @@ export const storeTypeDefs = /* GraphQL */ `
     etd: String!
     courier_name: String!
     cod_available: Boolean!
+    "What delivering one unit here costs right now (0 = free); null when the courier could not say."
+    delivery_charge: Float
   }
 
   enum StoreSitemapKind {
@@ -587,6 +793,8 @@ export const storeTypeDefs = /* GraphQL */ `
     PET_TYPE
     BRAND
     PAGE
+    BLOG
+    COMBO
   }
 
   type StoreSitemapEntry {
@@ -617,20 +825,160 @@ export const storeTypeDefs = /* GraphQL */ `
     unit_price: Float!
     mrp: Float!
     discount_pct: Int!
+    lowest_price_30d: Float
     line_total: Float!
     available: Int!
     max_qty: Int!
+    "Units held by the sets in the cart: the quantity cannot go below this. 0 outside the cart."
+    set_quantity: Int!
     cod_available: Boolean!
     issue: StoreLineIssue
+  }
+
+  enum StoreComboOfferType {
+    "offer_value percent off the set."
+    PERCENT
+    "The whole set for offer_value rupees."
+    FIXED_PRICE
+  }
+
+  "Products sold together for less. The saving comes off any cart holding the full set, with no code."
+  type StoreCombo {
+    id: ID!
+    name: String!
+    slug: String!
+    description: String!
+    "A picture of the set; blank shows the products' own."
+    image_url: String!
+    offer_type: StoreComboOfferType!
+    offer_value: Float!
+    "Whether a coupon may also come off the products in the set."
+    allow_coupon: Boolean!
+    "The products of one set, at today's prices; quantity is how many of each."
+    items: [StoreCartLine!]!
+    "What the set costs bought one by one."
+    items_total: Float!
+    "What it costs together."
+    price: Float!
+    saving: Float!
+    "Every product is in stock for one set."
+    available: Boolean!
+    starts_at: String
+    ends_at: String
+    is_active: Boolean!
+    sort_order: Int!
+  }
+
+  "A combo the cart earned."
+  type StoreAppliedCombo {
+    combo_id: ID!
+    name: String!
+    slug: String!
+    "How many full sets the cart holds."
+    times: Int!
+    saving: Float!
+  }
+
+  "A code the store shows to every shopper."
+  type StorePublicCoupon {
+    code: String!
+    description: String!
+    discount_pct: Float!
+    min_order_amount: Float!
+    new_customers_only: Boolean!
+    valid_until: String
+    for_all_products: Boolean!
+    "Some of the products it is for; empty when it is for all of them."
+    products: [StoreProductCard!]!
+  }
+
+  "The first-order popup, while it is on and its code works."
+  type StoreOfferPopup {
+    "The coupon's own percentage."
+    discount_pct: Float!
+    min_order_amount: Float!
+    new_customers_only: Boolean!
+    delay_seconds: Int!
+    body: String!
+    gift_label: String!
+    "The words beside each permission box; both boxes start empty."
+    whatsapp_text: String!
+    email_text: String!
+  }
+
+  input StoreClaimOfferInput {
+    name: String!
+    "A 10-digit mobile number or an email address."
+    contact: String!
+    "True only when the person ticked the box themselves."
+    whatsapp_ok: Boolean!
+    email_ok: Boolean!
+  }
+
+  type StoreClaimedOffer {
+    code: String!
+    discount_pct: Float!
+    gift_label: String!
+    gift_url: String!
+  }
+
+  enum StoreBreedPet {
+    DOG
+    CAT
+  }
+
+  "A breed, and how many shoppers say they have one."
+  type StoreBreed {
+    id: ID!
+    name: String!
+    slug: String!
+    pet: StoreBreedPet!
+    image_url: String!
+    votes: Int!
+    is_active: Boolean!
+    sort_order: Int!
+  }
+
+  "One product of a set in the cart."
+  type StoreCartSetItem {
+    product_id: ID!
+    variant_id: String!
+    "The units that belong to the set; the cart line may hold more."
+    quantity: Int!
+    "The product's cover, as on its shelf card."
+    image_url: String!
+  }
+
+  "A combo added to the cart as one set. Its products are in lines too; they leave only with the set."
+  type StoreCartSet {
+    combo_id: ID!
+    name: String!
+    slug: String!
+    "How many of this set the cart holds."
+    quantity: Int!
+    items: [StoreCartSetItem!]!
+  }
+
+  "What naming a breed did."
+  type StoreNamedBreed {
+    "The name as it was kept."
+    name: String!
+    "The breed it matched on the list, now voted for; null when it is a new one."
+    breed: StoreBreed
   }
 
   type StoreCart {
     id: ID!
     lines: [StoreCartLine!]!
+    "The combos added as sets, each with the products that belong to it."
+    sets: [StoreCartSet!]!
     item_count: Int!
     items_total: Float!
     mrp_total: Float!
     savings: Float!
+    "What the combos in the cart take off."
+    combo_discount: Float!
+    combos: [StoreAppliedCombo!]!
     coupon_code: String!
     coupon_discount: Float!
     coupon_error: String
@@ -672,6 +1020,9 @@ export const storeTypeDefs = /* GraphQL */ `
     items_total: Float!
     mrp_total: Float!
     savings: Float!
+    "What the combos in the cart take off; already inside total."
+    combo_discount: Float!
+    combos: [StoreAppliedCombo!]!
     coupon_code: String!
     coupon_discount: Float!
     coupon_error: String
@@ -730,6 +1081,10 @@ export const storeTypeDefs = /* GraphQL */ `
     cod_challenge_id: ID
     checkout_url: String
     autoship_id: ID
+    "The terms_hash whose policies the checkout page showed the buyer; the order records that they agreed to it."
+    terms_hash: String
+    "The total the buyer was shown. The order is refused, not charged, when it has changed since."
+    expected_total: Float
   }
 
   enum StoreOrderResultStatus {
@@ -917,6 +1272,11 @@ export const storeTypeDefs = /* GraphQL */ `
     images: [String!]
   }
 
+  input StoreFeedbackSubmitInput {
+    rating: Int!
+    comment: String!
+  }
+
   input StoreReviewInput {
     product_id: ID!
     rating: Int!
@@ -992,8 +1352,8 @@ export const storeTypeDefs = /* GraphQL */ `
     storeHome: [StoreHomeSection!]!
     "The live sections of one storefront page; omitted = the home page."
     storePageSections(page: StoreSectionPage): [StoreHomeSection!]!
-    "The soonest upcoming pods of the clubs the operator picked (pet_pod_clubs), at most 24; empty when none is picked."
-    storePetPods(limit: Int): [StorePetPod!]!
+    "The soonest upcoming pods of the clubs the operator picked (pet_pod_clubs), at most 24; empty when none is picked. With include_past, the latest past pods when none is coming up."
+    storePetPods(limit: Int, include_past: Boolean): [StorePetPod!]!
     storeSearch(input: StoreSearchInput!): StoreSearchPage!
     "A product page by slug; null when it is not on the shelf."
     storeProduct(slug: String!): StoreProduct
@@ -1003,9 +1363,31 @@ export const storeTypeDefs = /* GraphQL */ `
     storePetType(slug: String!): StorePetTypePage
     storeCategory(slug: String!): StoreCategoryPage
     storeCollection(slug: String!): StoreCollectionPage
+    "The strips and page banners live right now, in the operator's order."
+    storeBanners: [StoreBanner!]!
     storeBrands: [StoreBrandInfo!]!
     "One of the store's own pages by slug; null when there is none (or it is switched off)."
     storePage(slug: String!): StorePage
+    "The live posts of the store's own blog, in the operator's order."
+    storeBlogPosts(limit: Int): [StoreBlogPost!]!
+    "A blog post by slug; null when there is none, or it is not live."
+    storeBlogPost(slug: String!): StoreBlogPost
+    "The first-order popup; null while it is off."
+    storeOfferPopup: StoreOfferPopup
+    "What the operator says goes well with a product."
+    storeProductPairs(product_id: ID!): [StoreProductCard!]!
+    "Up to two products worth adding to this cart."
+    storeCartSuggestions(cart_token: String): [StoreProductCard!]!
+    "The live combos, in the operator's order."
+    storeCombos: [StoreCombo!]!
+    "One live combo by its page address; null when there is none, or it has ended."
+    storeCombo(slug: String!): StoreCombo
+    "The codes the operator shows on the store, best first."
+    storeCoupons: [StorePublicCoupon!]!
+    "The breeds on the breed page, in the operator's order."
+    storeBreeds: [StoreBreed!]!
+    "The ids of the breeds this shopper has said they have."
+    storeMyBreeds(cart_token: String): [ID!]!
     "Whether the operator's pincode list allows delivery there — instant, no courier call."
     storePincodeServiceable(pincode: String!): StorePincodeCheck!
     storeDeliveryCheck(product_id: ID!, variant_id: ID, pincode: String!): StoreDeliveryCheck!
@@ -1031,6 +1413,16 @@ export const storeTypeDefs = /* GraphQL */ `
 
   extend type Mutation {
     storeAddToCart(cart_token: String, product_id: ID!, variant_id: String, qty: Int!): StoreCart!
+    "Put one full set of a combo in the cart."
+    storeAddComboToCart(cart_token: String, combo_id: ID!): StoreCart!
+    "Take one set of a combo out of the cart. Extra units of its products stay."
+    storeRemoveComboFromCart(cart_token: String, combo_id: ID!): StoreCart!
+    "Ask for the popup's code. It is given whether or not offers are agreed to."
+    storeClaimOffer(input: StoreClaimOfferInput!): StoreClaimedOffer!
+    "Say you have a breed (voted true) or take it back; repeating it changes nothing. Needs a signed-in shopper. Answers with the breed's new count."
+    storeVoteBreed(cart_token: String, breed_id: ID!, voted: Boolean!): StoreBreed!
+    "Say you have a breed that is not on the list. One that is on it is voted for instead. Needs a signed-in shopper."
+    storeNameBreed(name: String!, pet: StoreBreedPet!): StoreNamedBreed!
     "Set a line's quantity; 0 removes it."
     storeSetCartQty(cart_token: String, product_id: ID!, variant_id: String, qty: Int!): StoreCart!
     storeClearCart(cart_token: String): StoreCart!
@@ -1042,16 +1434,16 @@ export const storeTypeDefs = /* GraphQL */ `
     storeToggleWishlist(cart_token: String, product_id: ID!): [ID!]!
     storeSubscribeStockAlert(product_id: ID!, variant_id: String, email: String!): Boolean!
     storeRecordView(product_id: ID!): Boolean!
-    "A shopper's question or complaint, filed as a support ticket tagged with the Pet Store source."
-    storeCreateSupportTicket(input: StoreSupportTicketInput!): StoreSupportTicketResult!
     storeRequestCodOtp(cart_token: String, phone_extension: String!, phone_number: String!): StoreCodOtp!
     storeVerifyCodOtp(challenge_id: ID!, code: String!): Boolean!
     storePlaceOrder(input: StorePlaceOrderInput!): StorePlaceOrderResult!
     storeVerifyPayment(input: StoreVerifyPaymentInput!): StorePlaceOrderResult!
     storeCancelOrder(order_no: String!, reason: String!, access_key: String): StoreOrder!
     storeRequestReturn(input: StoreReturnRequestInput!): StoreReturn!
-    "A signed-in buyer's review of a product they received."
+    "A signed-in shopper's review of a product. It shows once the store's team approves it."
     storeSubmitReview(input: StoreReviewInput!): ProductReview!
+    "A signed-in shopper's review of the store itself, one per account. It shows once the store's team approves it."
+    storeSubmitFeedback(input: StoreFeedbackSubmitInput!): Boolean!
     storeCreateSubscription(input: StoreSubscriptionInput!): StoreSubscription!
     storeUpdateSubscription(id: ID!, input: StoreSubscriptionUpdateInput!): StoreSubscription!
     storePauseSubscription(id: ID!, paused: Boolean!): StoreSubscription!

@@ -2,6 +2,7 @@ import { Box, Stack, Typography } from '@mui/material';
 
 import { StoreImage } from '../../../components/StoreImage';
 import { earnwithUrl } from '../../../config/env';
+import { useItemPicture } from '../../../lib/itemPicture';
 import { useStoreT } from '../../../i18n';
 import { STORE_TOKENS as T } from '../../../theme/tokens';
 import { CtaPill } from './CtaPill';
@@ -19,7 +20,7 @@ export function EarnPromoSection({ section }: Readonly<SectionProps>) {
   const title = item?.title || section.title || t('ecommStore.earn.title');
   const subtitle = item?.subtitle || section.subtitle || t('ecommStore.earn.subtitle');
   const cta = item?.cta_label || t('ecommStore.earn.cta');
-  const image = item?.image_url ?? '';
+  const image = useItemPicture(item ?? { image_url: '', dark_image_url: '' }).wide;
   return (
     <Box
       component="section"

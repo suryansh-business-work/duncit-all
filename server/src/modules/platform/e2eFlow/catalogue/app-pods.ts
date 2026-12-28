@@ -452,7 +452,7 @@ export const APP_POD_FLOWS: readonly CatalogueFlow[] = [
         steps: [
           ['With Razorpay enabled in Finance settings tap "Pay <amount>"', 'Processing overlay "Processing your payment…" with "Please don\'t close this tab." (app: "this screen"), then the Razorpay sheet opens'],
           ['Complete payment with a Razorpay test method', 'Verification runs and the success screen "Payment successful" / "You are in" shows'],
-          ['Read the success screen', '"Your slot is booked. A receipt with the tax invoice has been emailed to you." with Payment ID, Amount paid, Paid on and Invoice'],
+          ['Read the success screen', '"Your slot is booked. A receipt with the invoice has been emailed to you." with Payment ID, Amount paid, Paid on and Invoice'],
           ['Tap "Ticket & invoice"', 'A PDF with the ticket QR (and invoice for paid) downloads; "Ticket not ready yet — check your email shortly." if the ticket is still being issued'],
           ['Tap "Home" / "My Profile"', 'Navigates to / and /profile'],
           ['Check the server', 'Payment SUCCESS, membership JOINED (source PAID) with the paid seats, ticket issued, receipt email sent'],

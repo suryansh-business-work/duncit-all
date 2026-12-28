@@ -51,6 +51,7 @@ const placeChargeSchema = (t: Translate) =>
         .max(100000),
     ),
     note: z.string().trim().max(200).default(''),
+    is_mandatory: z.boolean().nullish(),
   });
 
 const productRequestSchema = (t: Translate) =>

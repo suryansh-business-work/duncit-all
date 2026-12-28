@@ -2,7 +2,7 @@
 // Shared footer used across all pages. Link columns come from the Website
 // portal (Navigation manager) and the Policy Hub strip from the Legal portal's
 // active policies, both baked in at build time with localized fallbacks.
-import { fetchBranding, fetchNavGroups, fetchPolicies } from '../lib/site-data';
+import { fetchBranding, fetchLegalInfo, fetchNavGroups, fetchPolicies } from '../lib/site-data';
 import { navFallback } from '../lib/nav-fallback';
 import { getTranslator } from '../lib/i18n';
 import FooterLogo from '@duncit/brand/FooterLogo.astro';
@@ -20,6 +20,8 @@ const { t } = await getTranslator();
 const branding = await fetchBranding();
 const columns = await fetchNavGroups('MAIN', 'FOOTER', navFallback(t, branding.support_email));
 const policies = await fetchPolicies();
+const company = await fetchLegalInfo();
+const companyLine = [company?.legal_name, company?.registration_no, company?.registered_address].filter(Boolean).join(' · ');
 const year = new Date().getFullYear();
 ---
 
@@ -121,7 +123,9 @@ const year = new Date().getFullYear();
     </p>
 
     <div class="mt-8 border-t border-line pt-6 text-center text-sm text-ink-soft">
-      © {branding.app_name} {year} | {t('website.footer.rights')}
+      {companyLine && <p class="mb-2 break-words">{companyLine}</p>}
+      © {branding.app_name} {year} | {t('website.footer.rights')} |
+      <a href="/legal" class="font-semibold underline underline-offset-4 hover:text-primary-ink">{t('website.main.legal.title')}</a>
     </div>
   </div>
 </footer>

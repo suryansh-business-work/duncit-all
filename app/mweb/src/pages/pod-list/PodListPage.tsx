@@ -6,6 +6,7 @@ import SearchOffIcon from '@mui/icons-material/SearchOff';
 import { buildFeedRows, computeColumns, filterByQuery, rowForPodIndex } from '@duncit/virtual-scroll';
 import type { PublicAd } from '../../components/ads/useActiveAds';
 import EmptyState from '../../components/EmptyState';
+import PodOrderingLink from '../../components/PodOrderingLink';
 import PageHeader from '../../components/PageHeader';
 import { useVirtualRows } from '../../hooks/useVirtualRows';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -163,6 +164,7 @@ export default function PodListPage(props: Readonly<PodListPageProps>) {
         />
         {filterAction}
       </Stack>
+      <PodOrderingLink />
       {body}
     </Stack>
   );

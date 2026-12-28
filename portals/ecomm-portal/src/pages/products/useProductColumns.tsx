@@ -6,6 +6,8 @@ import { ProductStatusChip } from '../../components/chips';
 import ProductThumb from '../../components/ProductThumb';
 import { money } from '../../lib/format';
 import { codeLabel, codeOptions, PRODUCT_STATUS_KEYS } from '../../lib/status';
+import FactsCell from './FactsCell';
+import { factsSummary } from './product-facts';
 import PackagingCell from './packaging/PackagingCell';
 import type { StoreProductRow } from './queries';
 
@@ -13,6 +15,7 @@ const nameOf = (row: StoreProductRow) => row.title || row.product_name;
 
 const renderImage = (row: StoreProductRow) => <ProductThumb src={row.image_url} />;
 const renderPackaging = (row: StoreProductRow) => <PackagingCell row={row} />;
+const renderFacts = (row: StoreProductRow) => <FactsCell row={row} />;
 
 const renderName = (row: StoreProductRow) => (
   <Stack component="span" sx={{ lineHeight: 1.2, minWidth: 0 }} data-testid="product-row-name">
@@ -56,6 +59,16 @@ export function useProductColumns(): DuncitColumn<StoreProductRow>[] {
           row.packaging_missing.length > 0
             ? t('packaging.missing')
             : t('ecommPortal.shipping.kg', { vars: { value: row.chargeable_weight_kg } }),
+      },
+      {
+        field: 'facts',
+        headerName: t('ecommPortal.productFacts.title'),
+        type: 'text',
+        width: 170,
+        sortable: false,
+        filterable: false,
+        cellRenderer: renderFacts,
+        valueGetter: (row) => factsSummary(row, t),
       },
       {
         field: 'status',

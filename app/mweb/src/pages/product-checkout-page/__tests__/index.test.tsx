@@ -134,7 +134,8 @@ const couponPreviewMock = (): MockedResponse => ({
 });
 
 const dummyMock = (): MockedResponse => ({
-  request: { query: DUMMY_PRODUCT_CHECKOUT, variables: () => true },
+  // Answers only a payment that sends the total on the button: 2 x 100 + 100 + 80 delivery.
+  request: { query: DUMMY_PRODUCT_CHECKOUT, variables: (vars) => vars.input.expected_total === 380 },
   result: {
     data: {
       dummyProductCheckout: {

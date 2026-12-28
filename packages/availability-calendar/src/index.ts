@@ -78,6 +78,11 @@ export { EVENT_REQUEST_OFFER_FIELDS, RESPOND_TO_EVENT_REQUEST } from './event-re
 export type { EventRequestOfferView, VenueEventRequest } from './event-requests/queries';
 export { default as SlotRequestHistory } from './bookings/SlotRequestHistory';
 export { default as UpcomingBookings } from './bookings/UpcomingBookings';
+// How far a venue is set up: the owner's checklist (Partners console, mWeb) and the read-only list (Venues console).
+export { default as BookingOffersCard } from './offers/booking-offers/BookingOffersCard';
+export { UPDATE_VENUE_OFFER_SETTINGS, type BookingOffersVenue } from './offers/booking-offers/queries';
+export { default as VenueSetupCard } from './setup/VenueSetupCard';
+export { default as VenueSetupProgress } from './setup/VenueSetupProgress';
 export type { SlotRequestHistoryRow, UpcomingBooking } from './bookings/queries';
 // A host's booking offer, as the venue answers it: the inbox (Accept / Counter /
 // Reject), and the pieces the request's own page builds from.

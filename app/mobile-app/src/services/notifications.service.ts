@@ -1,7 +1,11 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
+import { getItem, setItem } from '@/services/secure-storage';
 import { ApiError } from '@/utils/errors';
+
+/** Set once this phone has been asked for notifications. Never cleared: a no is an answer, for every account on the phone. */
+const PUSH_ASKED_KEY = 'duncit.push.asked';
 
 /** Whether a push is a pod or club room's (its tag is `chat:<room>`). */
 function isChatRoomPush(notification?: Notifications.Notification): boolean {
@@ -28,7 +32,13 @@ export async function handleNotification(
 
 Notifications.setNotificationHandler({ handleNotification });
 
-/** Requests push permission and returns the Expo push token, or null if unavailable. */
+/** Whether this phone lets Duncit show notifications. Never asks. */
+export async function pushAllowed(): Promise<boolean> {
+  const { status } = await Notifications.getPermissionsAsync();
+  return status === 'granted';
+}
+
+/** Asks for push permission once in the life of the install; after that only the phone's settings can change it. Returns the Expo push token, or null if unavailable. */
 export async function registerForPushNotifications(): Promise<string | null> {
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync('default', {
@@ -37,17 +47,12 @@ export async function registerForPushNotifications(): Promise<string | null> {
     });
   }
 
-  const { status: existing } = await Notifications.getPermissionsAsync();
-  let status = existing;
-
-  if (existing !== 'granted') {
-    const requested = await Notifications.requestPermissionsAsync();
-    status = requested.status;
+  let allowed = await pushAllowed();
+  if (!allowed && !(await getItem(PUSH_ASKED_KEY))) {
+    allowed = (await Notifications.requestPermissionsAsync()).status === 'granted';
+    await setItem(PUSH_ASKED_KEY, '1');
   }
-
-  if (status !== 'granted') {
-    return null;
-  }
+  if (!allowed) return null;
 
   const token = await Notifications.getExpoPushTokenAsync();
   return token.data;

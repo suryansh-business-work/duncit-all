@@ -9,6 +9,7 @@ import { notifyEvent } from '@services/notify/notify.service';
 import { notificationService } from '@modules/engagement/notification/notification.service';
 import { podImageAssets } from '@modules/platform/whatsapp/whatsapp.assets';
 import { loadPodClubSlugMap, podNotificationLink } from '@modules/pods/pod/pod.shared';
+import { scheduleNotices } from '@modules/pods/pod/pod.rescheduleNotify';
 import { CONTACT_FIELDS, contactName, waWhen } from './podChangeRequest.common';
 import type { IPodChangeRequest, PodChangeRole } from './podChangeRequest.model';
 
@@ -244,21 +245,29 @@ export async function notifyOfferPassed(
  * Not in the spec, and not optional either: a seat somebody paid for now sits
  * somewhere else. In-app only — the cancellation mails are the ones that carry
  * money, and this is a change of address, not a refund. */
-export async function notifyAttendeesOfVenueChange(pod: any, venueName: string, when: string) {
+export async function notifyAttendeesOfVenueChange(
+  pod: any,
+  venueName: string,
+  when: string,
+  choiceFor: readonly string[] = []
+) {
   try {
     const targets = (pod.pod_attendees ?? [])
       .map(String)
       .filter((id: string) => Types.ObjectId.isValid(id));
     if (targets.length === 0) return;
-    await notificationService.create({
-      title: `New venue for ${pod.pod_title}`,
-      body: `${pod.pod_title} now runs at ${venueName} on ${when}. Your seat moved with it.`,
-      image_url: pod.pod_images_and_videos?.[0]?.url ?? null,
-      // Opens the pod's page, where the new venue now shows.
-      link_url: podNotificationLink(pod, await loadPodClubSlugMap([pod])),
-      scope: 'USER',
-      target_user_ids: targets,
-    });
+    // Opens the pod's page, where the new venue now shows.
+    const link = podNotificationLink(pod, await loadPodClubSlugMap([pod]));
+    for (const notice of scheduleNotices(targets, choiceFor)) {
+      await notificationService.create({
+        title: `New venue for ${pod.pod_title}`,
+        body: `${pod.pod_title} now runs at ${venueName} on ${when}. Your seat moved with it.${notice.choice}`,
+        image_url: pod.pod_images_and_videos?.[0]?.url ?? null,
+        link_url: link,
+        scope: 'USER',
+        target_user_ids: notice.userIds,
+      });
+    }
   } catch (error) {
     logs.server.error('podChangeRequest', 'notifyAttendeesOfVenueChange', {
       error,

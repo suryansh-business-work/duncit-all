@@ -102,6 +102,7 @@ describe('NATIVE_STUDIO_SETUP_SLICE', () => {
     'shell.bannerKit.',
     'shell.podBanners.',
     'shell.common.',
+    'partners.mcp.',
     'partners.venueSetup.',
     'partners.registerVenuePage.',
     'partners.common.',

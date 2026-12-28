@@ -7,8 +7,8 @@ import { useTranslation } from '../../i18n/useTranslation';
 
 /**
  * A sponsored tile shaped exactly like HomeStatusTile (70×90 with a 62px circle
- * in a 96px rail) so it blends into the status rail, plus a tiny "Sponsored"
- * badge over the circle.
+ * in a 96px rail) so it sits in the status rail, plus a "Sponsored" badge over
+ * the foot of the circle — outside its clip, so the whole word can be read.
  *
  * Tapping it opens the ad AS A STORY — it never leaves for the advertiser's
  * page. A tile in a story rail promises a story; the landing page, when the ad
@@ -38,32 +38,36 @@ export default function AdTile({ ad, onOpen }: Readonly<{ ad: PublicAd; onOpen: 
         cursor: 'pointer',
         overflow: 'visible'
       }}>
-      <Box
-        sx={{
-          width: 62,
-          height: 62,
-          borderRadius: '50%',
-          overflow: 'hidden',
-          position: 'relative',
-          border: 1,
-          borderColor: 'divider',
-          bgcolor: 'background.paper',
-        }}
-      >
-        <AdMedia ad={ad} />
+      <Box sx={{ position: 'relative' }}>
+        <Box
+          sx={{
+            width: 62,
+            height: 62,
+            borderRadius: '50%',
+            overflow: 'hidden',
+            position: 'relative',
+            border: 1,
+            borderColor: 'divider',
+            bgcolor: 'background.paper',
+          }}
+        >
+          <AdMedia ad={ad} />
+        </Box>
         <Typography
           component="span"
+          variant="caption"
+          data-testid="ad-tile-sponsored"
           sx={{
             position: 'absolute',
-            left: 0,
-            right: 0,
+            left: '50%',
             bottom: 0,
-            textAlign: 'center',
-            fontSize: 8.5,
+            transform: 'translateX(-50%)',
+            px: 0.5,
+            borderRadius: 1,
+            whiteSpace: 'nowrap',
             fontWeight: 600,
-            lineHeight: '14px',
             color: 'common.white',
-            bgcolor: 'rgba(0,0,0,0.6)',
+            bgcolor: 'rgba(0,0,0,0.75)',
           }}
         >
           {t('mweb.ads.sponsored')}

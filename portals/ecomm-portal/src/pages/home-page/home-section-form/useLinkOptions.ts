@@ -10,8 +10,11 @@ const STORE_PAGES: readonly { path: string; key: string }[] = [
   { path: '/', key: 'ecommPortal.homePage.linkHome' },
   { path: '/shop', key: 'ecommPortal.homePage.linkShop' },
   { path: '/deals', key: 'ecommPortal.homePage.linkDeals' },
+  { path: '/combos', key: 'ecommPortal.nav.combos' },
+  { path: '/breeds', key: 'ecommPortal.nav.breeds' },
   { path: '/brands', key: 'ecommPortal.homePage.linkBrands' },
   { path: '/pet-pods', key: 'ecommPortal.homePage.linkPetPods' },
+  { path: '/blog', key: 'ecommPortal.homePage.linkBlog' },
   { path: '/wishlist', key: 'ecommPortal.homePage.linkWishlist' },
   { path: '/cart', key: 'ecommPortal.homePage.linkCart' },
   { path: '/track', key: 'ecommPortal.homePage.linkTrack' },
@@ -30,6 +33,7 @@ const GROUP_KEYS: Record<StoreLinkTargetGroup, string> = {
   COLLECTION: 'ecommPortal.homePage.linkGroupCollections',
   BRAND: 'ecommPortal.homePage.linkGroupBrands',
   PAGE: 'ecommPortal.homePage.linkGroupPages',
+  BLOG: 'ecommPortal.homePage.linkGroupBlog',
 };
 
 /** Same order as the server sends within a group; the groups in the order the editor lists them. */

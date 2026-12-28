@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
+import { useLocation } from 'react-router';
 import VenueDashboardPage from './VenueDashboardPage';
 import { MY_VENUES } from '../register-venue-page/queries';
 import { shapeOf } from '../../__tests__/doc-shape';
@@ -15,6 +16,11 @@ vi.mock('@duncit/public-page', async (importOriginal) => ({
 }));
 vi.mock('@duncit/availability-calendar', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
+  VenueSetupCard: (props: { venueId: string; onOpen: (target: { portal: string }) => void }) => (
+    <button type="button" data-testid="setup-card" onClick={() => props.onOpen({ portal: '/venues/fees' })}>
+      {props.venueId}
+    </button>
+  ),
   UpcomingBookings: (props: { venueId: string | null; showVenue: boolean }) => (
     <div data-testid="upcoming">{`${String(props.venueId)}|${props.showVenue}`}</div>
   ),
@@ -45,6 +51,8 @@ const events = {
   venuePodsSummary: { __typename: 'VenuePodSummary', events_conducted: 7, upcoming: 2, ongoing: 0 },
 };
 
+const Where = () => <p data-testid="where">{useLocation().pathname}</p>;
+
 const mount = (venues: unknown[], answers: Record<string, ScriptedAnswer> = {}, sent: SentOperation[] = []) =>
   renderWithProviders(<VenueDashboardPage />, {
     route: '/venues/dashboard',
@@ -64,6 +72,26 @@ describe('VenueDashboardPage', () => {
     await waitFor(() => expect(sent.filter((op) => op.name === 'VenueOwnerStats').at(-1)?.variables).toEqual({ venue_id: 'v1' }));
     await waitFor(() => expect(screen.getByTestId('venue-events-conducted').textContent).toContain('7'));
     expect(sent.filter((op) => op.name === 'VenueEventFigures').at(-1)?.variables).toEqual({ venue_id: 'v1' });
+  });
+
+  it('shows the selected venue’s setup checklist and opens the page of the part picked in it', async () => {
+    renderWithProviders(
+      <>
+        <VenueDashboardPage />
+        <Where />
+      </>,
+      {
+        route: '/venues/dashboard',
+        link: scriptedLink(
+          { MyVenues: shapeOf(MY_VENUES, { myVenues: [venue('v1', 'Cafe Mocha')] }), VenueOwnerStats: stats, VenueEventFigures: events },
+          [],
+        ),
+      },
+    );
+    const card = await screen.findByTestId('setup-card');
+    expect(card.textContent).toBe('v1');
+    fireEvent.click(card);
+    expect(screen.getByTestId('where').textContent).toBe('/venues/fees');
   });
 
   it('offers the public page of an approved venue that has no name yet under an empty title', async () => {
@@ -88,6 +116,8 @@ describe('VenueDashboardPage', () => {
     fireEvent.mouseDown(await screen.findByRole('combobox', { name: 'Venue' }));
     fireEvent.click(await screen.findByRole('option', { name: 'All venues' }));
     await waitFor(() => expect(screen.getByTestId('upcoming').textContent).toBe('null|true'));
+    // One checklist is about one venue.
+    expect(screen.queryByTestId('setup-card')).toBeNull();
     expect(screen.queryByTestId('publish-card')).toBeNull();
   });
 

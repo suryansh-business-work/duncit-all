@@ -12,6 +12,7 @@ import {
   makeDetailPayment,
   makePaymentDetail,
   makePodBooking,
+  makeReversal,
   makeStep,
   paymentDetailErrorMock,
   paymentDetailMock,
@@ -105,6 +106,12 @@ describe('PaymentDetailPage — guards', () => {
 });
 
 describe('PaymentDetailPage — the audit', () => {
+  it('says how much the pod had already paid out when its booking was refunded', async () => {
+    mount([paymentDetailMock(makePaymentDetail({ reversal: makeReversal([600, 150]) }))]);
+    await waitForPage();
+    expect(screen.getByText(/Refunded after ₹750(\.00)? had already been paid out for this pod\./)).toBeInTheDocument();
+  });
+
   it('renders the header, the money waterfall, the coins, the pod tab, the coupon and the customer', async () => {
     mount([paymentDetailMock()]);
     await waitForPage();

@@ -1,5 +1,6 @@
 import { GraphQLError } from 'graphql';
-import { Types, type ClientSession } from 'mongoose';
+import { Types } from 'mongoose';
+import { CONSUMED_REDEMPTION, redeemerFilter, releaseCoupon, reserveCoupon, spendCoupon } from './coupon.holds';
 import { CouponModel, type CouponScope, type ICoupon } from './coupon.model';
 import { PaymentModel, type IPayment } from '@modules/finance/payment/payment.model';
 import { RAZORPAY_ID_SEARCH_FIELDS } from '@modules/finance/payment/payment.gatewayIds';
@@ -25,6 +26,8 @@ const toPub = (c: ICoupon) => ({
   used_count: c.used_count,
   is_active: c.is_active,
   product_ids: (c.product_ids ?? []).map(String),
+  show_on_store: c.show_on_store === true,
+  new_customers_only: c.new_customers_only === true,
   created_at: c.created_at.toISOString(),
   updated_at: c.updated_at.toISOString(),
 });
@@ -129,6 +132,8 @@ function buildDoc(input: any) {
     min_order_amount: input.min_order_amount ?? 0,
     is_active: input.is_active !== false,
     product_ids: productIdsOf(input.scope, input.product_ids),
+    show_on_store: input.scope === 'STORE' && input.show_on_store === true,
+    new_customers_only: input.scope === 'STORE' && input.new_customers_only === true,
   };
 }
 
@@ -157,22 +162,6 @@ export interface CouponRedeemContext {
   email?: string | null;
 }
 
-/** Payments that consumed a coupon: the captured ones, plus pet-store COD
- * orders that are booked but whose cash is only collected on delivery. */
-const CONSUMED_REDEMPTION = {
-  $or: [
-    { status: 'SUCCESS' },
-    { gateway: 'COD', finalize_state: { $in: ['CORE_DONE', 'COMPLETE'] } },
-  ],
-};
-
-/** Who the per-person limit is counted against: the account, else a guest's email. */
-function redeemerFilter(userId: string | null | undefined, email: string | null | undefined) {
-  if (userId) return { user_id: new Types.ObjectId(userId) };
-  const address = String(email ?? '').trim().toLowerCase();
-  return address ? { user_email: address } : null;
-}
-
 /** Why an active coupon's own terms (scope, window, minimum, usage cap) rule
  * this order out, or null when they all allow it. */
 function couponTermsRejection(
@@ -195,6 +184,10 @@ function couponTermsRejection(
     return 'Coupon usage limit reached';
   return null;
 }
+
+/** Whether this buyer has a paid (or booked cash-on-delivery) pet-store order behind them. */
+const hasStoreOrder = (redeemer: Record<string, unknown>) =>
+  PaymentModel.exists({ ...redeemer, 'metadata.source': 'store_checkout', $and: [CONSUMED_REDEMPTION] });
 
 async function evaluate(
   code: string,
@@ -227,6 +220,9 @@ async function evaluate(
     });
     if (used >= coupon.per_user_limit) return fail('You have already used this coupon');
   }
+
+  if (coupon.new_customers_only && redeemer && (await hasStoreOrder(redeemer)))
+    return fail('This coupon is only for a first order');
 
   // A coupon comes off in WHOLE rupees, rounded DOWN. Paise are the reason a
   // ₹399 ticket at 10% used to leave ₹359.10 — a bill Duncit Coins (whole
@@ -431,18 +427,16 @@ export const couponService = {
     };
   },
 
+  /** Hold one use for a checkout about to be paid, and give it back when it is not. */
+  reserve: reserveCoupon,
+  release: releaseCoupon,
+
   /**
-   * Increment the redemption counter after a successful paid checkout.
+   * Count the redemption of a paid checkout, never past the coupon's limits.
    *
    * Runs inside the finalizer's transaction, so `used_count` and the payment
    * that consumed the coupon can never disagree: it used to be a separate call
    * at each checkout call site, skipped entirely whenever finalization threw.
    */
-  async recordRedemption(code: string, session?: ClientSession) {
-    await CouponModel.updateOne(
-      { code: String(code).toUpperCase().trim() },
-      { $inc: { used_count: 1 } },
-      { session }
-    );
-  },
+  recordRedemption: spendCoupon,
 };

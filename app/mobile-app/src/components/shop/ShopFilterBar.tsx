@@ -3,6 +3,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Input, Text, XStack, YStack } from 'tamagui';
 
 import { OptionChipRow, Section } from '@/components/home/HomeFilterParts';
+import { PodOrderingLink } from '@/components/pod-ordering/PodOrderingLink';
 import { SHOP_RATING_OPTIONS, type ShopFilters } from '@/hooks/useShopFilters';
 import type { ShopSort } from '@/screens/ShopScreen';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -91,6 +92,7 @@ export function ShopFilterBar({ filters, sortOptions, muted }: Readonly<Props>) 
           ) : null}
         </XStack>
       </XStack>
+      <PodOrderingLink />
       {open ? (
         <YStack gap={14} paddingBottom={4}>
           {/* The super-category pills sit on the screen itself (ShopScreen);

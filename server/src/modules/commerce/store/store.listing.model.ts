@@ -24,6 +24,26 @@ export interface IStoreFaq {
   answer: string;
 }
 
+/**
+ * What the law asks a product page to say about the goods. Each is the
+ * operator's own words; a blank one is not shown and holds a new product back
+ * from publishing (`factsMissing`).
+ */
+export interface IStoreProductFacts {
+  /** Name and address of who sells it, and of who makes or packs it. */
+  seller: string;
+  manufacturer: string;
+  /** Name and address of the importer — for goods made outside India. */
+  importer: string;
+  country_of_origin: string;
+  net_quantity: string;
+  /** "Best before 12 months from packing"; blank falls back to the shelf life. */
+  best_before: string;
+  customer_care: string;
+  /** Who pays for sending it back, and how much. */
+  return_shipping: string;
+}
+
 export interface IStoreListing {
   /** Public URL key — ecomm.duncit.com/p/<slug>. Unique among published products. */
   slug: string;
@@ -39,6 +59,7 @@ export interface IStoreListing {
   ingredients: string;
   feeding_guide: string;
   care_instructions: string;
+  /** Legacy, never shown: a best seller is told by `sold_count` alone. */
   badge: string;
   featured: boolean;
   sort_rank: number;
@@ -54,7 +75,10 @@ export interface IStoreListing {
   max_per_order: number;
   /** A short offer line beside the price ("Buy 2, get 1 free"); '' = none. */
   offer_text: string;
+  /** Up to three products the operator says go well with this one, for the cart and the product page. */
+  pairs_with: Types.ObjectId[];
   faqs: IStoreFaq[];
+  facts: IStoreProductFacts;
   sold_count: number;
   view_count: number;
   wishlist_count: number;
@@ -86,6 +110,20 @@ const faqSchema = new Schema<IStoreFaq>(
   { _id: false }
 );
 
+const factsSchema = new Schema<IStoreProductFacts>(
+  {
+    seller: { type: String, default: '', trim: true, maxlength: 400 },
+    manufacturer: { type: String, default: '', trim: true, maxlength: 400 },
+    importer: { type: String, default: '', trim: true, maxlength: 400 },
+    country_of_origin: { type: String, default: '', trim: true, maxlength: 60 },
+    net_quantity: { type: String, default: '', trim: true, maxlength: 120 },
+    best_before: { type: String, default: '', trim: true, maxlength: 200 },
+    customer_care: { type: String, default: '', trim: true, maxlength: 400 },
+    return_shipping: { type: String, default: '', trim: true, maxlength: 200 },
+  },
+  { _id: false }
+);
+
 export const storeListingSchema = new Schema<IStoreListing>(
   {
     slug: { type: String, default: '', trim: true, lowercase: true, maxlength: 160 },
@@ -111,7 +149,9 @@ export const storeListingSchema = new Schema<IStoreListing>(
     return_window_days: { type: Number, default: null, min: 0, max: 365 },
     max_per_order: { type: Number, default: 0, min: 0 },
     offer_text: { type: String, default: '', trim: true, maxlength: 80 },
+    pairs_with: { type: [Schema.Types.ObjectId], ref: 'StoreProduct', default: [] },
     faqs: { type: [faqSchema], default: [] },
+    facts: { type: factsSchema, default: () => ({}) },
     sold_count: { type: Number, default: 0, min: 0 },
     view_count: { type: Number, default: 0, min: 0 },
     wishlist_count: { type: Number, default: 0, min: 0 },
@@ -119,6 +159,17 @@ export const storeListingSchema = new Schema<IStoreListing>(
   },
   { _id: false }
 );
+
+export const EMPTY_PRODUCT_FACTS: IStoreProductFacts = {
+  seller: '',
+  manufacturer: '',
+  importer: '',
+  country_of_origin: '',
+  net_quantity: '',
+  best_before: '',
+  customer_care: '',
+  return_shipping: '',
+};
 
 /** A product with no listing yet reads as an empty one. */
 export const EMPTY_STORE_LISTING: IStoreListing = {
@@ -145,7 +196,9 @@ export const EMPTY_STORE_LISTING: IStoreListing = {
   return_window_days: null,
   max_per_order: 0,
   offer_text: '',
+  pairs_with: [],
   faqs: [],
+  facts: EMPTY_PRODUCT_FACTS,
   sold_count: 0,
   view_count: 0,
   wishlist_count: 0,

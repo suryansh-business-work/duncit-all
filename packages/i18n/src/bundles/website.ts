@@ -481,7 +481,7 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
          * Consent is taken before the address is sent, not assumed from typing
          * one in — and it names what is being agreed to.
          */
-        consent: 'I agree to receive emails from Duncit and accept the',
+        consent: 'Yes, send me emails from Duncit. I can unsubscribe any time.',
       },
       footer: {
         tagline: 'Advertising for the Duncit network.',
@@ -722,7 +722,7 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
         text: 'What is working for hosts, venues and clubs on Duncit.',
         placeholder: 'you@example.com',
         button: 'Subscribe',
-        consent: 'I agree to receive emails from Duncit and accept the',
+        consent: 'Yes, send me emails from Duncit. I can unsubscribe any time.',
         consentLinkLabel: 'privacy policy',
       },
       platform: {
@@ -854,6 +854,7 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
           contact: { title: 'Contact us', words: 'contact, support, email, phone, reach' },
           faq: { title: 'FAQs', words: 'faq, questions, answers, how to' },
           grievance: { title: 'Grievance redressal', words: 'grievance, complaint, officer, report, issue' },
+          legal: { title: 'Legal and company details', words: 'legal, company, address, registration, gstin, officer, terms' },
           guidelines: { title: 'Community guidelines', words: 'guidelines, rules, conduct, behaviour' },
           help: { title: 'Help centre', words: 'help, support, problem, assistance' },
           newsroom: { title: 'Newsroom', words: 'news, press, media, announcements' },
@@ -1850,6 +1851,15 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
         formKicker: 'The form',
         formHeading: 'Tell us what happened',
       },
+      legal: {
+        title: 'Legal and company details',
+        eyebrow: 'Legal',
+        intro: 'Who runs Duncit, who answers your complaint, and every policy we publish.',
+        companyKicker: 'The company',
+        policiesTitle: 'Our policies',
+        complaintKicker: 'Something went wrong?',
+        complaintTitle: 'You can always complain',
+      },
     },
     /**
      * The shared Astro chrome in @duncit/brand, rendered by all four sites.
@@ -1909,6 +1919,7 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
       newsletter: {
         placeholder: 'you@example.com',
         button: 'Subscribe',
+        policyLead: 'See how we use your email in our',
         consentLink: 'privacy policy',
         busy: 'Subscribing…',
         ok: 'You are on the list.',
@@ -2009,6 +2020,8 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
         eyebrow: 'Happening soon',
         heading: 'Pods you can join',
         free: 'Free',
+        // Every guest also pays this much at the venue.
+        atVenue: '{amount} at venue',
         previous: 'Scroll back',
         next: 'Scroll forward',
         open: 'Open pod',

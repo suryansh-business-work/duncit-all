@@ -435,3 +435,26 @@ describe('refundAndNotifyCancellation — shared email failure path', () => {
     );
   });
 });
+
+describe('podService.systemCancelPod — the guest always gets everything back', () => {
+  it("refunds the whole payment, tickets and products, even where the venue's own ladder gives nothing back", async () => {
+    const { venue, pod, payer } = await seedBookedPod();
+    await VenueModel.updateOne(
+      { _id: venue._id },
+      { $set: { 'settings.cancellation.refund_tiers': [{ hours_before: 48, refund_pct: 0 }] } }
+    );
+    const second = await seedPayment(pod._id as Types.ObjectId, payer._id as Types.ObjectId, {
+      total: 450,
+      metadata: { product_cost_total: 150, refunded_amount: 100 },
+    });
+
+    await expect(podService.systemCancelPod(String(pod._id), 'Cancelled automatically')).resolves.toBe(2);
+
+    const refunds = await PaymentModel.find({ pod_id: pod._id }).sort({ total: 1 }).lean();
+    expect(refunds.map((p) => [p.status, p.metadata?.cancel_refund_amount])).toEqual([
+      ['REFUNDED', 300],
+      ['REFUNDED', 350],
+    ]);
+    expect((await PaymentModel.findById(second._id).lean())?.metadata?.refunded_amount).toBe(450);
+  });
+});

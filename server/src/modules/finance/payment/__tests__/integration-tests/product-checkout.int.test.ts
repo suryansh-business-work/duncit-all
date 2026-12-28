@@ -4,6 +4,7 @@ jest.mock('@services/invoice/invoice.pdf', () => ({
 }));
 jest.mock('../../razorpay.gateway', () => ({
   getRazorpayKeys: jest.fn().mockResolvedValue({ keyId: 'rzp_test', keySecret: 's' }),
+  isRazorpayConfigured: jest.fn().mockResolvedValue(false),
   createRazorpayOrder: jest.fn().mockResolvedValue({ id: 'order_test_1' }),
   verifyRazorpaySignature: jest.fn(),
 }));

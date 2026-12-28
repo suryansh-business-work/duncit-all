@@ -151,7 +151,7 @@ describe('autoPodToPub', () => {
     });
     expect(pub.club_claim).toMatchObject({ club_id: String(club.club_id), user_id: String(club.user_id) });
     expect(pub.location).toMatchObject({ location_id: String(city), bound_by: 'HOST', bound_at: '2026-09-01T00:00:00.000Z' });
-    expect(pub.place_charges).toEqual([{ label: 'Court', amount: 200, note: null }]);
+    expect(pub.place_charges).toEqual([{ label: 'Court', amount: 200, note: null, is_mandatory: null }]);
     expect(pub.product_requests).toHaveLength(1);
     expect(pub.events).toEqual([
       { action: 'CREATE', actor_user_id: null, actor_name: '', note: '', at: '2026-10-01T00:00:00.000Z' },

@@ -30,7 +30,7 @@ describe('STUDIO_OPTION_LIST', () => {
   it('groups the Venue Studio as agreed: Insights, Venues, Pods (with the Calendar), Requests, Food, Venue Smart, Finance', () => {
     expect(groupOf('VENUE')).toEqual({
       insights: ['dashboard'],
-      venues: ['venues', 'plans', 'type-capacity', 'amenities', 'leaves', 'fees', 'price-rules', 'settings', 'publish', 'banner-kit', 'verification'],
+      venues: ['venues', 'plans', 'features', 'type-capacity', 'amenities', 'leaves', 'fees', 'price-rules', 'settings', 'publish', 'banner-kit', 'verification'],
       pods: ['pods', 'calendar', 'chat', 'rented-items', 'banners'],
       requests: ['slot-requests', 'pod-requests', 'change-requests', 'auto-pods', 'nearby'],
       food: ['food-dashboard', 'food-menu', 'food-orders', 'food-coupons', 'food-settings'],
@@ -142,10 +142,11 @@ describe('STUDIO_OPTION_LIST', () => {
 });
 
 describe('STUDIO_SHARED_SECTIONS', () => {
-  it('ends every studio with Help, Gig Jobs and Earn, each opening the same screen everywhere', () => {
+  it('ends every studio with MCP, Help, Gig Jobs and Earn, each opening the same screen everywhere', () => {
     expect(
       STUDIO_SHARED_SECTIONS.map((section) => [section.key, section.items.map((item) => [item.path, item.route, item.portal])]),
     ).toEqual([
+      ['mcp', [['/mcp', 'Mcp', '/mcp']]],
       ['help', [['/faqs', 'Faqs', '/faqs'], ['/support', 'Support', '/support'], ['/policies', 'Policies', '/policies']]],
       ['gigs', [['/gigs', 'GigJobs', '/gigs'], ['/gigs/new', 'GigJobForm', '/gigs/new'], ['/gigs/mine', 'MyGigJobs', '/gigs/mine']]],
       ['earn', [['/earn', 'Earn', '/earn']]],

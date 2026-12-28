@@ -5,6 +5,9 @@ import type { ShopFilters } from '@/hooks/useShopFilters';
 import type { ShopSort } from '@/screens/ShopScreen';
 import { renderWithProviders } from '@/utils/test-utils';
 
+// The list links to How pods are ordered; its own suite follows the link.
+jest.mock('@react-navigation/native', () => ({ useNavigation: () => ({ navigate: jest.fn() }) }));
+
 const SORT_OPTIONS = [
   ['NAME', 'Name'],
   ['PRICE_ASC', 'Price ↑'],

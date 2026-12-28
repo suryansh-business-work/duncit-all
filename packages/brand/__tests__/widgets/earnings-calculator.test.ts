@@ -210,6 +210,13 @@ describe('earnings-calculator PDF button', () => {
     expect(save).not.toHaveBeenCalled();
   });
 
+  it('prints the logo the page holds at the click, not the one it was built with', async () => {
+    await mounted();
+    (q('#r') as HTMLElement).dataset.printLogo = 'https://cdn.test/changed.png';
+    q('[data-print-estimate]').click();
+    await vi.waitFor(() => expect(lib.loadLogo).toHaveBeenCalledWith('https://cdn.test/changed.png'));
+  });
+
   it('uses an empty logo source when the page gives none', async () => {
     await mounted({ logo: false });
     q('[data-print-estimate]').click();

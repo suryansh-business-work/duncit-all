@@ -88,6 +88,8 @@ exports:
   - 'EVENT_REQUEST_OFFER_FIELDS'
   - 'SlotRequestHistory'
   - 'UpcomingBookings'
+  - 'VenueSetupCard'
+  - 'VenueSetupProgress'
   - 'VenueOfferInbox'
   - 'OfferRequestCard'
   - 'OfferTermsPanel'
@@ -133,6 +135,7 @@ exports:
   - 'useVenueChatLineActions'
   - 'useMarkReadWhileVisible'
   - 'OfferImages'
+  - 'BookingOffersCard'
   - 'MinBusinessFields'
   - 'MinSpendField'
   - 'FreeBookingField'
@@ -628,6 +631,19 @@ frozen on the request. The Partners console passes it to the shell's `EventReque
 `SlotRequestHistory` is the read-only history of the booking requests the venue has answered, and
 `UpcomingBookings` the venue dashboard's next confirmed bookings with their payout.
 
+## Venue setup — what is filled and what is missing
+
+`VenueSetupCard` is the checklist on the venue dashboard of the Partners console and mWeb: how much of
+the venue is set up, and each part with the fields it still lacks. The server works it out
+(`Venue.setup_progress`), so every app shows the same percentage. It is hidden once everything is filled,
+and when the answer does not arrive. `VenueSetupProgress` is the same list to read only — the Venues
+console shows it on a venue's Overview.
+
+```tsx
+<VenueSetupCard venueId={venue.id} onOpen={(target) => navigate(target.portal)} />
+<VenueSetupProgress progress={venue.setup_progress} />
+```
+
 ## Booking requests — a host's offer, answered by the venue
 
 A host books a venue by offering terms (per guest, per hour, for the slot or a flat price). The
@@ -726,7 +742,9 @@ reacts, edits, deletes and marks read, and `VenueChatLineDialogs` asks for the e
 `useMarkReadWhileVisible` marks the thread read when a line from the other side arrives while the
 page is in view.
 
-The venue's Booking offers settings draw `MinBusinessFields` (the business it hopes each booking
+`BookingOffersCard` is the whole Booking offers & minimum spend card of ONE venue (saved with
+`updateVenueSettings`), mounted by the Partners console and by the Venues console's Pricing tab. The
+settings draw `MinBusinessFields` (the business it hopes each booking
 brings — at least one amount, one per basis), `MinSpendField` (the minimum spend per booking) and
 `FreeBookingField` — the switch that opens the venue to free bookings for initiatives
 (`free_booking`): only then does Create Pod offer hosts the Free option, a ₹0 booking with no

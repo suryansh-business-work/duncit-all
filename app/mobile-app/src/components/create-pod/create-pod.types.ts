@@ -26,6 +26,8 @@ export interface PodPlaceCharge {
   label: string;
   amount: number;
   note: string;
+  /** True: every guest pays. False: only if used. Null or missing: not said yet. */
+  is_mandatory?: boolean | null;
 }
 
 /** RN inputs are strings; numbers/dates are parsed by the schema + mapper.

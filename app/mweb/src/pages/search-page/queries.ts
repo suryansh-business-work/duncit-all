@@ -38,6 +38,7 @@ export const SEARCH_DISCOVERY = gql`
       pod_title
       pod_date_time
       pod_amount
+      mandatory_charges_total
       pod_type
       no_of_spots
       pod_attendees

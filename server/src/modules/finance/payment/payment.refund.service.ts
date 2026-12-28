@@ -21,9 +21,10 @@
  *    kept the rest shows here as a part refund instead of a settled one.
  */
 import { PaymentModel, type IPayment } from './payment.model';
-import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
+import { combineFilters, runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { RAZORPAY_ID_SEARCH_FIELDS, razorpayIdsOf } from './payment.gatewayIds';
 import { publicRefundStatus } from './payment.gatewayRefund';
+import type { PodScope } from '../financeScope';
 
 /** What a refunded payment actually returned, as an aggregation expression: the
  * stamped figure when a policy refund (the auto-cancel sweep) kept part of
@@ -123,10 +124,10 @@ const toRefundRow = (p: IPayment) => {
 
 export const paymentRefundService = {
   /** Server-side table page for the userRefundsTable query. */
-  async table(input?: TableQueryInput | null) {
+  async table(input?: TableQueryInput | null, scope: PodScope = null) {
     const { docs, total, page, page_size } = await runTableQuery<IPayment>(
       PaymentModel,
-      REFUNDED_ONLY,
+      combineFilters(scope ?? {}, REFUNDED_ONLY),
       input,
       USER_REFUND_TABLE_CONFIG
     );

@@ -1,8 +1,13 @@
 import type { ComponentType } from 'react';
 
 import type { StoreHomeSectionKind } from '../../../graphql/catalog';
+import { BlogSection } from './BlogSection';
+import { BreedsSection } from './BreedsSection';
+import { CategoryIconsSection } from './CategoryIconsSection';
 import { CollectionSection, NewsletterSection } from './ContentSections';
+import { CombosSection } from './CombosSection';
 import { EarnPromoSection } from './EarnPromoSection';
+import { FaqsSection } from './FaqsSection';
 import { FlashSale } from './flash-sale';
 import { FreeDeliverySection } from './FreeDeliverySection';
 import { HeroSlider } from './hero-slider';
@@ -12,10 +17,14 @@ import { PetTypesSection } from './pet-types';
 import { ProductFeatureSection } from './ProductFeatureSection';
 import { PromoBannersSection } from './PromoBannersSection';
 import { RangeShowcaseSection } from './RangeShowcaseSection';
-import { CategoryIconsSection, ProductSliderSection } from './SliderSections';
+import { ProductTabsSection } from './ProductTabsSection';
+import { ReviewsSection } from './ReviewsSection';
+import { ProductSliderSection } from './SliderSections';
 import { BrandsSection, CategoryGridSection } from './TileSections';
+import { TrustBandSection } from './TrustBandSection';
 import type { SectionProps } from './types';
 import { UspStripSection } from './UspStripSection';
+import { VideoSection } from './video';
 
 /** Which component draws each kind of section the operator arranges, on any arranged page. */
 export const SECTION_RENDERERS: Record<StoreHomeSectionKind, ComponentType<SectionProps>> = {
@@ -36,6 +45,14 @@ export const SECTION_RENDERERS: Record<StoreHomeSectionKind, ComponentType<Secti
   PAGE_INTRO: PageIntroSection,
   PRODUCT_FEATURE: ProductFeatureSection,
   PET_PODS: PetPodsSection,
+  FAQS: FaqsSection,
+  PRODUCT_TABS: ProductTabsSection,
+  TRUST_BAND: TrustBandSection,
+  VIDEO: VideoSection,
+  BLOG: BlogSection,
+  REVIEWS: ReviewsSection,
+  COMBOS: CombosSection,
+  BREEDS: BreedsSection,
 };
 
 /** One arranged section through its renderer; a kind this build does not know draws nothing. */

@@ -128,16 +128,24 @@ describe('GST on a food order', () => {
 
 describe('which GST a venue is priced with', () => {
   const defaults = { tax_mode: 'INCLUSIVE' as const, gst_pct: 5 };
+  const GSTIN = '22ABCDE1234F1Z5';
 
   it("follows Finance's default unless the venue overrides it", () => {
-    expect(effectiveFoodTax(null, defaults)).toEqual(defaults);
-    expect(effectiveFoodTax({ tax_override: false, tax_mode: 'EXCLUSIVE', gst_pct: 18 }, defaults)).toEqual(defaults);
-    expect(effectiveFoodTax({ tax_override: true, tax_mode: 'EXCLUSIVE', gst_pct: 18 }, defaults)).toEqual({ tax_mode: 'EXCLUSIVE', gst_pct: 18 });
+    expect(effectiveFoodTax(null, defaults, GSTIN)).toEqual(defaults);
+    expect(effectiveFoodTax({ tax_override: false, tax_mode: 'EXCLUSIVE', gst_pct: 18 }, defaults, GSTIN)).toEqual(defaults);
+    expect(effectiveFoodTax({ tax_override: true, tax_mode: 'EXCLUSIVE', gst_pct: 18 }, defaults, GSTIN)).toEqual({ tax_mode: 'EXCLUSIVE', gst_pct: 18 });
   });
 
   it('fills a part the override is missing from the default', () => {
-    expect(effectiveFoodTax({ tax_override: true, tax_mode: null, gst_pct: 0 }, defaults)).toEqual({ tax_mode: 'INCLUSIVE', gst_pct: 0 });
-    expect(effectiveFoodTax({ tax_override: true, tax_mode: 'EXCLUSIVE' }, defaults)).toEqual({ tax_mode: 'EXCLUSIVE', gst_pct: 5 });
+    expect(effectiveFoodTax({ tax_override: true, tax_mode: null, gst_pct: 0 }, defaults, GSTIN)).toEqual({ tax_mode: 'INCLUSIVE', gst_pct: 0 });
+    expect(effectiveFoodTax({ tax_override: true, tax_mode: 'EXCLUSIVE' }, defaults, GSTIN)).toEqual({ tax_mode: 'EXCLUSIVE', gst_pct: 5 });
+  });
+
+  it('is none without a valid GSTIN, whoever set the rate', () => {
+    for (const gstin of ['', null, undefined, 'APPLIED FOR']) {
+      expect(effectiveFoodTax(null, defaults, gstin).gst_pct).toBe(0);
+      expect(effectiveFoodTax({ tax_override: true, tax_mode: 'EXCLUSIVE', gst_pct: 18 }, defaults, gstin)).toEqual({ tax_mode: 'EXCLUSIVE', gst_pct: 0 });
+    }
   });
 });
 
@@ -151,7 +159,7 @@ describe('the food invoice', () => {
   it('says how the prices meet the GST, and what it always said for an order without one', () => {
     expect(taxNote({ tax_mode: 'INCLUSIVE', gst_pct: 5 })).toBe('Prices include GST.');
     expect(taxNote({ tax_mode: 'EXCLUSIVE', gst_pct: 5 })).toBe('GST added to prices.');
-    expect(taxNote({ tax_mode: 'EXCLUSIVE', gst_pct: 0 })).toBe('Prices are inclusive of all applicable taxes.');
+    expect(taxNote({ tax_mode: 'EXCLUSIVE', gst_pct: 0 })).toBe('No GST is charged on this order.');
   });
 });
 

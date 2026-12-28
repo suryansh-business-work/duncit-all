@@ -13,6 +13,7 @@
 import { Types } from 'mongoose';
 import { PaymentModel } from './payment.model';
 import { REFUNDED_MONEY_EXPR } from './payment.refund.service';
+import type { PodScope } from '../financeScope';
 import { CoinBalanceModel, CoinTransactionModel } from '../coin/coin.model';
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
@@ -31,9 +32,9 @@ interface PaymentAgg {
   last_paid_at: Date | null;
 }
 
-async function paymentFigures(userId: Types.ObjectId) {
+async function paymentFigures(userId: Types.ObjectId, scope: PodScope) {
   const [row] = await PaymentModel.aggregate<PaymentAgg>([
-    { $match: { user_id: userId } },
+    { $match: { ...scope, user_id: userId } },
     {
       $group: {
         _id: null,
@@ -70,7 +71,7 @@ async function coinFigures(userId: Types.ObjectId) {
 
 export const paymentUserSummaryService = {
   /** `withCoins` is false for a caller without the Duncit Coin read — the coin half is then null. */
-  async summary(userId: string, withCoins: boolean) {
+  async summary(userId: string, withCoins: boolean, scope: PodScope = null) {
     const empty = {
       currency_symbol: null,
       payment_count: 0,
@@ -86,8 +87,8 @@ export const paymentUserSummaryService = {
     if (!Types.ObjectId.isValid(userId)) return empty;
     const id = new Types.ObjectId(userId);
     const [figures, latest, coins] = await Promise.all([
-      paymentFigures(id),
-      PaymentModel.findOne({ user_id: id }).sort({ created_at: -1 }).select('currency_symbol').lean(),
+      paymentFigures(id, scope),
+      PaymentModel.findOne({ ...scope, user_id: id }).sort({ created_at: -1 }).select('currency_symbol').lean(),
       withCoins ? coinFigures(id) : Promise.resolve(null),
     ]);
     if (!figures) return { ...empty, currency_symbol: latest?.currency_symbol ?? null, coins };

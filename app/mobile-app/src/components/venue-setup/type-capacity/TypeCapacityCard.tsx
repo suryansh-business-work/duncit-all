@@ -7,9 +7,9 @@ import {
   venueTypeCapacityValues,
   type VenueTypeCapacityValues,
 } from '@duncit/forms/schemas';
+import { isVenueTypeLocked } from '@duncit/utils';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
-import { VenueStatus } from '@/generated/graphql/graphql';
 import type { LoadedSetup } from '@/components/venue-setup/VenueSetupBody';
 import { SetupSaveBar } from '@/components/venue-setup/SetupSaveBar';
 import { useSetupSave } from '@/components/venue-setup/useSetupSave';
@@ -33,7 +33,7 @@ export function TypeCapacityCard({ venue, config, save }: Readonly<LoadedSetup>)
     defaultValues: defaults,
   });
   const status = useSetupSave();
-  const locked = venue.status === VenueStatus.Approved;
+  const locked = isVenueTypeLocked(venue);
 
   const submit = async () => {
     if (!(await form.trigger(undefined, { shouldFocus: true }))) return;

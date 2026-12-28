@@ -11,6 +11,7 @@ import {
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/app-settings';
 import { fmt } from './helpers';
+import RefundPayoutWarning from './RefundPayoutWarning';
 
 interface Props {
   refundFor: any;
@@ -48,6 +49,7 @@ export default function RefundDialog({
             }}>
               Payment ID: {refundFor.payment_id}
             </Typography>
+            <RefundPayoutWarning paymentDocId={refundFor.id} currencySymbol={refundFor.currency_symbol} />
             <TextField
               label={t('finance.payment.refundReason')}
               value={refundReason}

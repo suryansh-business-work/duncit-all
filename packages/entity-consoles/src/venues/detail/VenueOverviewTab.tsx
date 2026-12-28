@@ -1,8 +1,11 @@
 import { useMemo } from 'react';
 import { Box, Stack } from '@mui/material';
+import ChecklistIcon from '@mui/icons-material/Checklist';
 import PhotoLibraryIcon from '@mui/icons-material/PhotoLibrary';
+import { VenueSetupProgress } from '@duncit/availability-calendar';
 import { useTranslation } from '@duncit/shell';
 import MediaGallery from '../../shared/MediaGallery';
+import SectionCard from './SectionCard';
 import VenueAboutCard from './VenueAboutCard';
 import VenueFoodCard from './VenueFoodCard';
 import VenueLocationCard from './VenueLocationCard';
@@ -38,6 +41,11 @@ export default function VenueOverviewTab({ venue }: Readonly<{ venue: AdminVenue
       </Stack>
 
       <Stack spacing={2.5} sx={{ minWidth: 0 }}>
+        {venue.setup_progress && (
+          <SectionCard icon={<ChecklistIcon color="primary" />} title={t('venueSettings.progress.title')}>
+            <VenueSetupProgress progress={venue.setup_progress} />
+          </SectionCard>
+        )}
         <VenueLocationCard venue={venue} />
         <VenueOwnerCard venue={venue} />
         <VenueRecordCard venue={venue} />

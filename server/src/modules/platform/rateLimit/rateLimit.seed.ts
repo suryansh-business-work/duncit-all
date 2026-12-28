@@ -193,6 +193,23 @@ const SEED_RULES = [
     message: 'Too many attempts. Please wait a few minutes before trying again.',
   },
   {
+    name: 'Pet store breed votes and offer codes',
+    description:
+      'Anyone may say which breed they have and ask for the first-order code. A household taps a few breeds once; a script would tap for hours, so an address is held to a small number a minute.',
+    priority: 6,
+    mode: 'ENFORCE',
+    surface: 'ALL',
+    app: '*',
+    channel: 'GRAPHQL',
+    operations: ['storeVoteBreed', 'storeNameBreed', 'storeClaimOffer'],
+    key_by: 'IP',
+    algorithm: 'SLIDING_WINDOW',
+    limit: 40,
+    window_seconds: 300,
+    block_seconds: 300,
+    message: 'That is a lot of taps. Please try again in a few minutes.',
+  },
+  {
     name: 'Venue food ordering',
     description:
       'A venue QR answers anonymous callers: placing a food order opens a Razorpay order on the Razorpay account of that venue, and paying or reading one takes an order id and its key. Enforcing from day one — a real guest does each of these a handful of times.',

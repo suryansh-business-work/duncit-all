@@ -44,7 +44,7 @@ export default function GiftCardCheckoutPage() {
     amount: totals.total,
     currencySymbol,
   }));
-  const payment = useGiftCardPayment({ onPaymentFailure: failure.report });
+  const payment = useGiftCardPayment({ total: totals.total, onPaymentFailure: failure.report });
   const deliveryForm = useDeliveryAddressForm(payment.me);
   // Same three account facts the server checks before it will take money.
   // Must sit with the other hooks: the early returns below would otherwise

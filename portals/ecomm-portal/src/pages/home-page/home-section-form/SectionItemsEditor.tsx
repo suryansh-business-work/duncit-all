@@ -28,9 +28,14 @@ export default function SectionItemsEditor({ kind, control }: Readonly<SectionIt
     ...(MOBILE_IMAGE_KINDS.has(kind)
       ? [{ key: 'mobile_image_url', label: t('ecommPortal.homePage.mobileImage'), kind: 'image' as const, fit: preset?.mobile }]
       : []),
+    { key: 'dark_image_url', label: t('ecommPortal.form.darkImage'), kind: 'image', fit: preset?.image, hint: t('ecommPortal.form.darkImageHint') },
+    ...(MOBILE_IMAGE_KINDS.has(kind)
+      ? [{ key: 'dark_mobile_image_url', label: t('ecommPortal.form.darkMobileImage'), kind: 'image' as const, fit: preset?.mobile }]
+      : []),
+    ...(kind === 'VIDEO' ? [{ key: 'video_url', label: t('ecommPortal.homePage.videoUrl'), required: true, hint: t('ecommPortal.homePage.videoUrlHint') }] : []),
     { key: 'eyebrow', label: t('ecommPortal.homePage.eyebrow') },
-    { key: 'title', label: t('shell.common.title') },
-    { key: 'subtitle', label: t('ecommPortal.homePage.subtitleField') },
+    { key: 'title', label: t(kind === 'FAQS' ? 'ecommPortal.homePage.question' : 'shell.common.title') },
+    { key: 'subtitle', label: t(kind === 'FAQS' ? 'ecommPortal.homePage.answer' : 'ecommPortal.homePage.subtitleField'), kind: kind === 'FAQS' ? 'multiline' : 'text' },
     { key: 'cta_label', label: t('ecommPortal.homePage.ctaLabel') },
     { key: 'link', label: t('ecommPortal.homePage.link'), kind: 'link', options: linkOptions, hint: t('ecommPortal.homePage.linkHint') },
   ];

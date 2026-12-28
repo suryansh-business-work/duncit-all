@@ -58,6 +58,8 @@ export function checkoutActions(s: CheckoutState) {
       setError(t('venueRentals.guest.agreeRequired'));
       return;
     }
+    // The amount on the Pay button: the server refuses to charge anything else.
+    const expectedTotal = coins.effectiveTotal + rentals.totals.total;
     setSubmitting(true);
     setError(null);
     try {
@@ -68,6 +70,7 @@ export function checkoutActions(s: CheckoutState) {
           appliedCode,
           coins.applied,
           rentals.selections,
+          expectedTotal,
         );
         // 100%-off coupon → completed server-side, skip the gateway sheet.
         // A free order never carries rentals: coupons and coins never cover rent or deposits.
@@ -82,6 +85,7 @@ export function checkoutActions(s: CheckoutState) {
           appliedCode,
           coins.applied,
           rentals.selections,
+          expectedTotal,
         );
         if (result?.status === 'SUCCESS') setPayment(result);
         else setError(t('mweb.checkout.errorFailed'));

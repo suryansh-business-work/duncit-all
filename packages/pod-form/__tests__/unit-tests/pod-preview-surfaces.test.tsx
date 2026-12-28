@@ -15,7 +15,7 @@
  * as an empty heading the author has to wonder about.
  */
 import { ThemeProvider, createTheme } from '@mui/material/styles';
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import PodPreviewCard from '../../src/preview/PodPreviewCard';
@@ -287,6 +287,21 @@ describe('the preview sections', () => {
     expect(container.textContent).toContain('INR 200');
     expect(container.textContent).toContain('INR 50');
     expect(container.textContent).toContain('per hour');
+  });
+
+  it('tags who pays each charge, and nothing when the host has not said', () => {
+    wrap(
+      <PreviewCharges
+        charges={[
+          { label: 'Entry', amount: 200, note: '', is_mandatory: true },
+          { label: 'Locker', amount: 50, note: '', is_mandatory: false },
+          { label: 'Court fee', amount: 10, note: '' },
+        ]}
+        money={(n) => String(n)}
+      />,
+    );
+    expect(screen.getAllByText('Every guest must pay')).toHaveLength(1);
+    expect(screen.getAllByText('Only guests who use it')).toHaveLength(1);
   });
 
   it('renders a pod with no extra charges', () => {

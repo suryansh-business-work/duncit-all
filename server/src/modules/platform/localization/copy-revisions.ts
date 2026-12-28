@@ -268,6 +268,16 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   // an Address Nickname, one of them the Primary.
   "ecommPortal.products.published": [
     "{changed} of {total} products published. A product still missing a price, photo, category, warehouse or weight is skipped.",
+    "{changed} of {total} products published. A product still missing a price, photo, category, pickup address or weight is skipped.",
+  ],
+  // The MRP is shown as MRP, never as a struck-through "was" price, and a flash
+  // sale only shows products whose own sale price is running.
+  "ecommPortal.productEditor.pricingHint": [
+    "The selling price, the MRP it is struck through from, and how many are on hand.",
+  ],
+  "ecommPortal.productEditor.mrpHint": ["Leave 0 for no strike-through price"],
+  "ecommPortal.homePage.hintFlashSale": [
+    "A countdown sale with discount tabs, storewide or for one collection.",
   ],
   "ecommPortal.listing.noWarehouse": [
     "No Duncit warehouse is set for this product, so it ships from the default pickup location.",
@@ -811,4 +821,107 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "crm.call.introCarrier": [
     "Duncit calls this contact from the carrier’s number below, then rings your phone and joins you in.",
   ],
+  // A grievance's acknowledgement states the time limit and where else to go.
+  "email.grievance.intro": ["Thanks for writing in. Your grievance has been recorded and our Grievance Officer will look into it."],
+  "email.grievance.footer": ["Reply to this email if you have anything to add."],
+  // The Legal portal's answer is emailed, and a grievance needs no support ticket.
+  "legal.grievance.infoTitle": ["Grievance Info"],
+  "legal.grievance.infoSubtitle": [
+    "The Grievance Officer we publish. These details appear in the app, on the website and in every grievance acknowledgement.",
+  ],
+  "legal.grievance.noSupportTicket": ["None — support was never contacted"],
+  "legal.grievance.resolutionNote": ["Resolution note"],
+  "legal.grievance.resolutionHint": ["Internal — what was done about this grievance."],
+  "shell.nav.grievanceInfo": ["Grievance Info"],
+  // Raising a grievance needs no support ticket: the rules give everyone the right to it.
+  "grievance.escalationTitle": [
+    "Support first, grievance after",
+  ],
+  "grievance.escalationWarning": [
+    "A grievance raised without a support ticket behind it will be rejected. Please raise a support ticket first and give our team a chance to resolve it.",
+  ],
+  "grievance.step.raise.title": [
+    "Raise a support ticket",
+  ],
+  "grievance.step.raise.body": [
+    "Start with our support team. Almost every issue — refunds, pods, payouts, accounts — is settled there, and usually far faster.",
+  ],
+  "grievance.step.wait.title": [
+    "Let support try to resolve it",
+  ],
+  "grievance.step.wait.body": [
+    "Reply on the ticket and give the team a chance to close it. A grievance filed while support is still working on it is sent back.",
+  ],
+  "grievance.step.escalate.title": [
+    "Only then, raise a grievance",
+  ],
+  "grievance.step.escalate.body": [
+    "If your support ticket could not be resolved, pick it below and our Grievance Officer takes it from there.",
+  ],
+  "grievance.ticketSelectHint": [
+    "Pick the support ticket this grievance is about.",
+  ],
+  "grievance.ticketRefHint": [
+    "Your support ticket number, e.g. ST-A1B2C3. You will find it on the ticket in the app, or in the email we sent when you raised it.",
+  ],
+  "grievance.ticketNonePlaceholder": [
+    "Select a support ticket",
+  ],
+  // A held cancellation refund is now also paid at the end of the refund window.
+  "admin.podSettings.refundHoldTitle": ["Hold cancellation refunds until the pod starts"],
+  "admin.podSettings.refundHoldDesc": [
+    "A cancellation can be revoked right up to the pod's date and time, and no further. Holding the refunds until that same moment means a cancellation undone in time costs nothing — and one that stands pays out the instant it becomes final.",
+  ],
+  "admin.podSettings.refundHoldOn": [
+    "On — a cancellation schedules its refunds for the pod's start. Revoking before then cancels them; attendees wait until then for their money.",
+  ],
+  "finance.payment.refundArea.statusHeld": ["Held until the pod starts"],
+  // The pet store states its stock plainly, without pushing the shopper.
+  "ecommStore.product.lowStock": ["Hurry — only {count} left."],
+  // Removing a policy archives it: the wording people accepted is kept.
+  "legal.policies.deleteTitle": ["Delete policy?"],
+  "legal.policies.deleted": ["Policy deleted"],
+  "legal.policies.deleteMessage": [
+    "This permanently deletes “{title}”, its wording history and nothing else. The acceptance records stay.",
+  ],
+  // A host now says who pays each venue charge, so they are no longer all "optional".
+  "mweb.createPod.placeChargesHint": [
+    "Optional venue-side charges (entry, table, etc.) shown separately to users.",
+  ],
+  "podForm.paymentSection.optionalVenueSideChargesEntryTable": [
+    "Optional venue-side charges (entry, table, etc.) shown separately to users.",
+  ],
+  "mweb.checkout.venueChargesIntro": ["Optional venue-side charges to be paid to the Venue."],
+  "mweb.podDetails.placeChargesConfirmIntro": ["You pay these charges directly to the venue, at the venue."],
+  // Agreeing to emails no longer means accepting the privacy policy as well.
+  "website.ads.newsletter.consent": ["I agree to receive emails from Duncit and accept the"],
+  "website.earn.newsletter.consent": ["I agree to receive emails from Duncit and accept the"],
+  // Refund time comes from the Finance setting, never from the sentence.
+  "mweb.payment.moneySafe": ["Your money is safe. If it was deducted it will be refunded within 7–10 business days."],
+  "mweb.payment.deductedNotice": [
+    "If your payment has been deducted, the amount will be refunded within 5–10 business days. You can retry the payment or explore the support option below.",
+  ],
+  // An invoice is a tax invoice only while Duncit is GST-registered; the PDF says which.
+  "mweb.checkout.successSubtitle": ["Your slot is booked. A receipt with the tax invoice has been emailed to you."],
+  "email.paymentReceipt.body": ["Thanks for your booking. Your slot is confirmed and a tax invoice is attached to this email."],
+  "email.help.invoiceAttached": [
+    "Your tax invoice is attached to this email as a PDF. Keep it — it is the document you claim against, and we cannot re-issue it with different details later.",
+  ],
+  "mweb.autoPods.projectionFees": ["Duncit fee and GST: {amount}"],
+  "shell.autoPods.projectionFees": ["Duncit fee and GST: {amount}"],
+  "earnRoles.roles.host.earningsText": [
+    "You set the ticket price. Each ticket is split between you, the venue, the club if your pod runs under one, Duncit’s fee and government tax (GST).",
+  ],
+  "podForm.autoPod.priceHint": ["GROSS price per person (incl. fee + GST). 1 – 1999 — an Auto Pod is never free."],
+  "mweb.createPod.viability.noEarnings": [
+    "After GST, fees, the venue and commissions you would earn nothing at this ticket price. Set it to at least {price} to earn from this pod.",
+  ],
+  "podForm.priceBreakdown.viability.noEarnings": [
+    "After GST, fees, the venue and commissions the host earns nothing at this ticket price. The lowest ticket price that works is {price}.",
+  ],
+  // The pet store's reviews wait for its team, and its past pet pods show while none is coming up.
+  "ecommStore.reviews.thanks": ["Thank you — your review is in."],
+  "ecommPortal.homePage.hintPetPods": ["The next three pet pods, each with a Book button. Hidden while none is coming up."],
+  "ecommPortal.reviews.subtitle": ["Every review on a listed product. Reply in the store’s name, or remove one."],
+  "ecommPortal.reviews.search": ["Search comment or reviewer"],
 };

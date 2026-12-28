@@ -5,6 +5,7 @@ import { useTranslation } from '@duncit/shell';
 import { SectionCard } from '@duncit/ui';
 import RhfNumberField from '../../../../components/form/RhfNumberField';
 import DiscountHelper from './DiscountHelper';
+import SaleFields from './SaleFields';
 import { TWO_COLUMNS } from './layout';
 import type { ProductControl, ProductSetValue } from './product.types';
 
@@ -30,6 +31,7 @@ export default function PricingSection({ control, setValue }: Readonly<{ control
             <DiscountHelper control={control} setValue={setValue} />
           </Box>
         )}
+        <SaleFields control={control} hasVariants={hasVariants} />
         <RhfTextField
           control={control}
           name="offer_text"

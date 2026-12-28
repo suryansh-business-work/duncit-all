@@ -7,6 +7,8 @@ import { useClubFollow } from '@/hooks/useFollow';
 import type { SearchCategory, SearchClubResult } from '@/hooks/useSearch';
 import { renderWithProviders } from '@/utils/test-utils';
 
+// The list links to How pods are ordered; its own suite follows the link.
+jest.mock('@react-navigation/native', () => ({ useNavigation: () => ({ navigate: jest.fn() }) }));
 jest.mock('@/hooks/useFollow', () => ({ useClubFollow: jest.fn() }));
 (useClubFollow as jest.Mock).mockReturnValue({ following: false, busy: false, toggle: jest.fn() });
 

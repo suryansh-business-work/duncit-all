@@ -37,8 +37,8 @@ export const openPodShopOrderFilter = (extra: Record<string, unknown> = {}) => (
   ...extra,
 });
 
-/** Who cancelled: the Products/Finance team, a deletion request, or the brand that sold it. */
-export type CancelSource = 'ADMIN' | 'DELETION' | 'BRAND';
+/** Who cancelled: the Products/Finance team, a deletion request, the brand that sold it, or a guest giving up a booking on a moved pod. */
+export type CancelSource = 'ADMIN' | 'DELETION' | 'BRAND' | 'GUEST';
 
 export interface CancelInput {
   source: CancelSource;
@@ -57,6 +57,7 @@ const INITIATED_BY: Record<CancelSource, string> = {
   ADMIN: 'POD_SHOP_ADMIN_CANCEL',
   DELETION: 'POD_SHOP_DELETION_CANCEL',
   BRAND: 'POD_SHOP_BRAND_CANCEL',
+  GUEST: 'POD_SHOP_GUEST_CANCEL',
 };
 
 /** Stop the courier. Answers a warning when the parcel is already moving and cannot be stopped. */

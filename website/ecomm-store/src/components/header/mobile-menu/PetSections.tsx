@@ -1,4 +1,3 @@
-import { Fragment } from 'react';
 import { Accordion, AccordionDetails, AccordionSummary, Avatar, Box, List, Stack, Typography } from '@mui/material';
 import ExpandMoreRoundedIcon from '@mui/icons-material/ExpandMoreRounded';
 
@@ -6,7 +5,8 @@ import type { StoreNavigation } from '../../../graphql/settings';
 import { paths } from '../../../lib/paths';
 import { useStoreT } from '../../../i18n';
 import { STORE_TOKENS as T } from '../../../theme/tokens';
-import { categoriesForPet, menuChildren } from '../navigation';
+import { categoriesForPet } from '../navigation';
+import { AisleTiles, BreedLinks, FilterLinks, petMenuOf } from '../pet-menu/MenuParts';
 import { MenuLink } from './MenuSections';
 
 interface PetSectionsProps {
@@ -16,7 +16,8 @@ interface PetSectionsProps {
 
 /**
  * "Shop by pet": one disclosure per pet. The summary only opens it; inside are
- * "Everything for {pet}", then that pet's aisles with their sub-aisles.
+ * "Everything for {pet}", then what a desktop's pet menu holds: its aisles by
+ * picture, its filters and its breeds.
  */
 export function PetSections({ nav, onNavigate }: Readonly<PetSectionsProps>) {
   const { t } = useStoreT();
@@ -42,15 +43,14 @@ export function PetSections({ nav, onNavigate }: Readonly<PetSectionsProps>) {
                 onNavigate={onNavigate}
                 testId={`mobile-menu-pet-all-${pet.id}`}
               />
-              {categoriesForPet(nav.categories, pet.id).map((aisle) => (
-                <Fragment key={aisle.id}>
-                  <MenuLink to={paths.category(aisle.slug)} label={aisle.name} onNavigate={onNavigate} testId={`mobile-menu-aisle-${aisle.id}`} />
-                  {menuChildren(aisle).map((child) => (
-                    <MenuLink key={child.id} to={paths.category(child.slug)} label={child.name} onNavigate={onNavigate} indent testId={`mobile-menu-aisle-${child.id}`} />
-                  ))}
-                </Fragment>
-              ))}
             </List>
+            <Stack sx={{ px: 2, pt: 1, pb: 3, gap: '24px' }}>
+              <AisleTiles aisles={categoriesForPet(nav.categories, pet.id)} onNavigate={onNavigate} />
+              <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '20px' }}>
+                <FilterLinks pet={pet} menu={petMenuOf(nav, pet)} onNavigate={onNavigate} />
+              </Box>
+              <BreedLinks pet={pet} menu={petMenuOf(nav, pet)} onNavigate={onNavigate} />
+            </Stack>
           </AccordionDetails>
         </Accordion>
       ))}

@@ -1,13 +1,22 @@
+import { Link as RouterLink } from 'react-router';
 import { Container, Link, Stack, Typography } from '@mui/material';
 import PetsRoundedIcon from '@mui/icons-material/PetsRounded';
 
+import { STORE_PATHS } from '../../app/route-paths';
 import { useStoreSettings } from '../../app/providers/StoreSettingsProvider';
 import { StoreLogo } from '../../components/StoreLogo';
 import { usePageSeo } from '../../lib/usePageSeo';
 import { useStoreT } from '../../i18n';
 import { STORE_TOKENS as T } from '../../theme/tokens';
 
-/** Every route while the operator has the store switched off. */
+/** What somebody who already bought still needs from a closed store. */
+const PAST_ORDER_LINKS = [
+  { to: STORE_PATHS.track, key: 'ecommStore.track.title' },
+  { to: STORE_PATHS.grievance, key: 'ecommStore.complaint.title' },
+  { to: STORE_PATHS.legal, key: 'ecommStore.legal.title' },
+];
+
+/** Every shopping route while the operator has the store switched off. */
 export function StoreClosedPage() {
   const { t } = useStoreT();
   const s = useStoreSettings();
@@ -24,6 +33,14 @@ export function StoreClosedPage() {
             {t('ecommStore.closed.contact')} <Link href={`mailto:${s.support_email}`}>{s.support_email}</Link>
           </Typography>
         ) : null}
+        <Typography>{t('ecommStore.closed.pastOrders')}</Typography>
+        <Stack direction="row" useFlexGap sx={{ gap: 2, flexWrap: 'wrap', justifyContent: 'center' }}>
+          {PAST_ORDER_LINKS.map(({ to, key }) => (
+            <Link key={to} component={RouterLink} to={to}>
+              {t(key)}
+            </Link>
+          ))}
+        </Stack>
       </Stack>
     </Container>
   );

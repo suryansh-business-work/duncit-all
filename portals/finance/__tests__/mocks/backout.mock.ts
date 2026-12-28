@@ -32,6 +32,7 @@ export type BackoutRowMock = { __typename?: 'BackoutRefundRequest' } & Pick<
   | 'deduction_pct'
   | 'refund_amount'
   | 'refund_processed_at'
+  | 'refund_due_at'
   | 'refund_status'
   | 'coins_paid'
   | 'coins_refunded'
@@ -63,6 +64,7 @@ export const makeBackoutRow = (over: Partial<BackoutRowMock> = {}): BackoutRowMo
   deduction_pct: 10,
   refund_amount: 900,
   refund_processed_at: null,
+  refund_due_at: '2024-01-09T10:00:00Z',
   refund_status: 'PENDING',
   coins_paid: 0,
   coins_refunded: 0,
@@ -273,6 +275,7 @@ interface DetailRequestMock {
   refund_parts: string[];
   pending_refund_parts: string[];
   refund_processed_at: string | null;
+  refund_due_at: string | null;
   events: DetailEventMock[];
   participation: DetailParticipationMock | null;
   created_at: string;
@@ -338,6 +341,7 @@ export const makeBackoutDetail = (over: Partial<DetailRequestMock> = {}): Detail
   refund_parts: ['CASH'],
   pending_refund_parts: ['CASH'],
   refund_processed_at: null,
+  refund_due_at: '2024-01-09T10:00:00Z',
   events: [
     { __typename: 'BackoutEvent', status: 'IN_PROCESS', backout_count: 1, at: '2024-01-02T09:00:00Z' },
     { __typename: 'BackoutEvent', status: 'SPOT_FILLED', backout_count: 1, at: '2024-01-03T09:00:00Z' },

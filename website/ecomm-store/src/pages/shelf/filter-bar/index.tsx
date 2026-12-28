@@ -1,9 +1,11 @@
-import { ButtonBase, Stack, Typography } from '@mui/material';
+import { Link as RouterLink } from 'react-router';
+import { ButtonBase, Link, Stack, Typography } from '@mui/material';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import { DuncitButton } from '@duncit/buttons';
 
 import type { StoreSearchPage } from '../../../graphql/catalog';
 import { useStoreT } from '../../../i18n';
+import { paths } from '../../../lib/paths';
 import { GUTTER } from '../../../theme/layout';
 import { STORE_TOKENS as T } from '../../../theme/tokens';
 import type { ShelfControls, ShelfScope } from '../useShelfFilters';
@@ -42,8 +44,9 @@ function FilterMenus({ page, controls, scope }: Readonly<FilterBarProps>) {
           <PriceFilter floor={page.price_min} ceiling={page.price_max} max={filters.max} onCommit={controls.setPrice} />
         </FilterMenu>
       ) : null}
-      {brands.length > 0 ? (
-        <FilterMenu label={t('ecommStore.filters.brand')} active={filters.brands.length > 0}>
+      {/* The store sells its own brand: only a shelf opened with a brand picked says so. */}
+      {filters.brands.length > 0 && brands.length > 0 ? (
+        <FilterMenu label={t('ecommStore.filters.brand')} active>
           <FacetGroup title={t('ecommStore.filters.brand')} options={brands.map((b) => ({ value: b.id, label: b.name, count: b.count, selected: b.selected }))} onToggle={controls.toggleBrand} />
         </FilterMenu>
       ) : null}
@@ -82,8 +85,10 @@ export function FilterBar({ page, controls, scope }: Readonly<FilterBarProps>) {
         <ToggleChip key={pet.id} label={pet.name} on={filters.pet === pet.slug} onToggle={() => controls.setPet(pet.slug ?? pet.id)} />
       ))}
       <FilterMenus page={page} controls={controls} scope={scope} />
-      <ToggleChip label={t('ecommStore.filters.inStock')} on={filters.inStock} onToggle={() => controls.setInStock(!filters.inStock)} />
-      <ToggleChip label={t('ecommStore.filters.onSale')} on={filters.onSale} onToggle={() => controls.setOnSale(!filters.onSale)} />
+      {/* Sold-out products come last on every shelf, so this shows only where a link asked for it. */}
+      {filters.inStock ? <ToggleChip label={t('ecommStore.filters.inStock')} on onToggle={() => controls.setInStock(false)} /> : null}
+      {/* A filter that would empty the shelf is not offered. */}
+      {filters.onSale || (page?.on_sale_count ?? 0) > 0 ? <ToggleChip label={t('ecommStore.filters.onSale')} on={filters.onSale} onToggle={() => controls.setOnSale(!filters.onSale)} /> : null}
       {narrowed ? (
         <DuncitButton color="inherit" onClick={controls.clearAll} sx={{ flexShrink: 0 }}>
           {t('ecommStore.filters.clearAll')}
@@ -93,6 +98,9 @@ export function FilterBar({ page, controls, scope }: Readonly<FilterBarProps>) {
         {t('ecommStore.shelf.results', { count: page?.total ?? 0 })}
       </Typography>
       <SortSelect value={filters.sort ?? page?.sort ?? 'RELEVANCE'} onChange={controls.setSort} />
+      <Link component={RouterLink} to={paths.howWeOrder} sx={{ color: T.subtle, flexShrink: 0, fontSize: '0.9375rem' }}>
+        {t('ecommStore.ranking.link')}
+      </Link>
     </Stack>
   );
 }

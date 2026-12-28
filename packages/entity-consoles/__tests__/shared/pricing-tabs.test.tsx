@@ -3,10 +3,12 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { GraphQLError } from 'graphql';
 import { Route } from 'react-router';
 import type { MockedResponse } from '@apollo/client/testing';
+import { UPDATE_VENUE_OFFER_SETTINGS, UPDATE_VENUE_PRICING, VENUE_PRICING } from '@duncit/availability-calendar';
 import HostDetailsPage from '../../src/hosts/detail/HostDetailsPage';
 import { hostDetailMock, hostPayload } from '../../src/hosts/__tests__/host-response';
 import { SET_HOST_PRICING_INCLUSION } from '../../src/hosts/queries';
 import VenueDetailsPage from '../../src/venues/detail/VenueDetailsPage';
+import VenuePricingTab from '../../src/venues/detail/VenuePricingTab';
 import { makeVenue, venuePayload } from '../../src/venues/detail/__tests__/fixtures';
 import { VENUE_DETAIL, type AdminVenueDetail } from '../../src/venues/detail/queries';
 import { SET_VENUE_PRICING_INCLUSION } from '../../src/venues/editor/queries';
@@ -43,10 +45,37 @@ const write = (query: MockedResponse['request']['query'], sent: Sent, answer: Re
   },
 });
 
+/** The venue's own fees and rules, as its owner saved them. */
+const PRICING = {
+  __typename: 'VenuePricing',
+  model: 'PER_PAX',
+  configured: true,
+  base_rate: 300,
+  min_pax: 1,
+  max_pax: 0,
+  min_hours: 1,
+  max_hours: 0,
+  booking_increment_minutes: 60,
+  slots: [],
+  operating_hours: [],
+  price_rules: [],
+  deposit: 100,
+  cleaning_fee: 50,
+  pet_fee: 25,
+  gst_enabled: false,
+  blocked_dates: ['2026-12-20'],
+};
+const venuePricingMock: MockedResponse = {
+  request: { query: VENUE_PRICING, variables: { venue_id: 'venue-1' } },
+  result: { data: { venuePricing: PRICING } },
+  maxUsageCount: Number.POSITIVE_INFINITY,
+};
+
 const venuePage = (venue: AdminVenueDetail, mocks: MockedResponse[] = []) =>
   renderWithProviders(<></>, {
     mocks: [
-      { request: { query: VENUE_DETAIL, variables: { venue_doc_id: 'venue-1' } }, result: { data: { venue: venuePayload(venue) } } },
+      { request: { query: VENUE_DETAIL, variables: { venue_doc_id: 'venue-1' } }, result: { data: { venue: venuePayload(venue) } }, maxUsageCount: Number.POSITIVE_INFINITY },
+      venuePricingMock,
       ...mocks,
     ],
     initialEntries: ['/venues/venue-1?selectedtab=pricing'],
@@ -173,6 +202,56 @@ describe("a venue's page in the Venues console", () => {
 
     expect(await screen.findByText('Could not load the pricing settings. Please try again.', {}, SETTLED)).toBeInTheDocument();
     expect(screen.queryByRole('switch', { name: GST })).not.toBeInTheDocument();
+  });
+});
+
+describe("the owner's own prices, set from the Venues console", () => {
+  it('saves the booking offers for the owner, auto-accept included, and says so', async () => {
+    const sent: Sent = [];
+    const venue = makeVenue();
+    const offers = { ...venue.settings.offers!, min_spend: 2000, auto_accept: true };
+    venuePage(makeVenue({ settings: { ...venue.settings, offers } }), [
+      pricingDefaultsMock(),
+      write(UPDATE_VENUE_OFFER_SETTINGS, sent, {
+        updateVenueSettings: { __typename: 'Venue', id: 'venue-1', offer_min_guests: 10, offer_response_hours: 24 },
+      }),
+    ]);
+
+    fireEvent.change(await screen.findByLabelText('Minimum spend per booking (₹)', {}, SETTLED), { target: { value: '5000' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save booking offers' }));
+
+    expect(await screen.findByText('Booking offers saved.', {}, SETTLED)).toBeInTheDocument();
+    expect(sent).toHaveLength(1);
+    expect(sent[0]).toMatchObject({ venue_doc_id: 'venue-1', input: { offers: { min_guests: 10, min_spend: 5000, auto_accept: true } } });
+  });
+
+  it('shows the stored fees and saves the one that changed, with the rest as it was', async () => {
+    const sent: Sent = [];
+    venuePage(makeVenue(), [pricingDefaultsMock(), write(UPDATE_VENUE_PRICING, sent, { updateVenuePricing: { ...PRICING, cleaning_fee: 75 } })]);
+
+    const fees = within(await screen.findByTestId('venue-console-fees', {}, SETTLED));
+    expect(fees.getByRole('heading', { level: 2 })).toBeInTheDocument();
+    fireEvent.change(await fees.findByLabelText(/^Cleaning fee/, {}, SETTLED), { target: { value: '75' } });
+    fireEvent.click(await fees.findByTestId('venue-pricing-fees-save'));
+
+    await waitFor(() => expect(sent).toHaveLength(1), SETTLED);
+    expect(sent[0]).toMatchObject({ venue_id: 'venue-1', input: { cleaning_fee: 75, deposit: 100, pet_fee: 25, blocked_dates: ['2026-12-20'] } });
+  });
+
+  it('has the price rules on the same tab', async () => {
+    venuePage(makeVenue(), [pricingDefaultsMock()]);
+    const rules = within(await screen.findByTestId('venue-console-rules', {}, SETTLED));
+    expect(await rules.findByTestId('venue-pricing-rules', {}, SETTLED)).toBeInTheDocument();
+  });
+
+  it.each([
+    ['its offer settings', { settings: { ...makeVenue().settings, offers: null } }],
+    ['the minimum guests in effect', { offer_min_guests: undefined }],
+    ['the response time in effect', { offer_response_hours: undefined }],
+  ])('leaves the booking offers out for an older record without %s', async (_what, over) => {
+    renderWithProviders(<VenuePricingTab venue={makeVenue(over)} />, { mocks: [pricingDefaultsMock(), venuePricingMock] });
+    expect(await screen.findByTestId('venue-pricing-fees', {}, SETTLED)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Save booking offers' })).not.toBeInTheDocument();
   });
 });
 

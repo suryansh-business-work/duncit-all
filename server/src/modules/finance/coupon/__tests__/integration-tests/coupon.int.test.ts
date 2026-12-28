@@ -143,7 +143,7 @@ describe('couponService integration', () => {
     const updated = await couponService.update(c.id, { discount_pct: 30 });
     expect(updated.discount_pct).toBe(30);
 
-    await couponService.recordRedemption('PREV');
+    await couponService.recordRedemption('PREV', { payment_id: 'pay_prev' });
     expect((await couponService.getById(c.id))?.used_count).toBe(1);
 
     expect(await couponService.remove(c.id)).toBe(true);

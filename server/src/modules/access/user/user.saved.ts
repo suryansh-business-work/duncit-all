@@ -9,6 +9,7 @@ import { UserSavedPodModel } from './relations';
 import { podSeatsAvailable, podSeatsTaken } from '@modules/pods/pod/pod.seats';
 import { CategoryModel } from '@modules/pods/category/category.model';
 import { PodModel } from '@modules/pods/pod/pod.model';
+import { placeChargeRows } from '@modules/pods/pod/pod.placeCharges';
 import { ClubModel } from '@modules/clubs/club/club.model';
 import { POD_VISIBLE_FILTER } from '@utils/hidden';
 
@@ -101,11 +102,7 @@ const podToPublic = (d: any, clubSlug = '') => ({
   what_this_pod_offers: d.what_this_pod_offers ?? [],
   available_perks: d.available_perks ?? [],
   payment_terms: d.payment_terms ?? null,
-  place_charges: (d.place_charges ?? []).map((c: any) => ({
-    label: c.label,
-    amount: c.amount ?? 0,
-    note: c.note ?? null,
-  })),
+  place_charges: placeChargeRows(d.place_charges),
   products_enabled: !!d.products_enabled,
   product_requests: (d.product_requests ?? []).map((item: any) => ({
     product_id: String(item.product_id),

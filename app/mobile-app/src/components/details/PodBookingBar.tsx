@@ -137,6 +137,7 @@ export function PodBookingBar({
                 isFree={isFree}
                 isFull={isFull}
                 podAmount={pod.pod_amount}
+                venueCharges={pod.mandatory_charges_total ?? 0}
                 smartIncentivePct={smartIncentivePct}
                 seats={seats}
                 maxSeats={Number(membershipState?.max_seats_per_booking ?? 1)}

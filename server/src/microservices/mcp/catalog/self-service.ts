@@ -41,6 +41,7 @@ export const MEMBER_SELF_SERVICE_FIELDS: ReadonlySet<string> = new Set([
   'myHostRequests',
   // Communications
   'myMailPreferences',
+  'myMarketingConsents',
   'myWhatsappPreference',
   // Venues (as a guest)
   'myRentalBookings',

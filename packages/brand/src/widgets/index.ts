@@ -27,6 +27,8 @@ export const WIDGET_LOADERS: Record<string, () => Promise<CmsWidget>> = {
   faq: () => import('./faq'),
   'help-center': () => import('./help-center'),
   'grievance-form': () => import('./grievance-form'),
+  'grievance-track': () => import('./grievance-track'),
+  'legal-details': () => import('./legal-details'),
   'venue-kit-interest': () => import('./venue-kit-interest'),
   'plan-request': () => import('./plan-request'),
   'policy-list': () => import('./policy-list'),

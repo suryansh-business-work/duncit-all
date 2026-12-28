@@ -31,4 +31,10 @@ describe('/pet-pods', () => {
     await openStore('/pet-pods', { EcommStorePetPods: () => { throw new Error('Pods are asleep'); } });
     expect((await screen.findByRole('alert')).textContent).toContain('Pods are asleep');
   });
+
+  it('shows the latest ones that are over while none is coming up, and says so', async () => {
+    await openStore('/pet-pods', { EcommStorePetPods: { storePetPods: [petPod('walk', { ended: true })] } });
+    expect(await screen.findByText(/No pet pod is open for booking right now/)).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'See Pod walk (opens in a new tab)' })).toBeTruthy();
+  });
 });

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { screen, waitFor, within } from '@testing-library/react';
 
 import { SETTINGS, cartLine, cartOf, order, quoteOf } from '../../../__tests__/support/fixtures';
@@ -8,6 +8,8 @@ import type { StoreCart } from '../../../graphql/cart';
 import { addressLine, contactLine } from '../stepLines';
 
 setUpStoreApp();
+// These shoppers have said where to deliver; the ones who have not are in delivery-location.test.tsx.
+beforeEach(() => localStorage.setItem('ecomm_pincode', '201017'));
 
 /** A cart the server keeps: quantities, removals and one good coupon change it. */
 function keptCart(start: StoreCart): Answers {
@@ -128,7 +130,8 @@ describe('/checkout', () => {
   };
   const giveAddress = async ({ user }: Store) => {
     await user.type(await main().findByRole('textbox', { name: /House number/ }), '12 Park View');
-    await user.type(main().getByRole('textbox', { name: /Pincode/ }), '201017');
+    // The pincode is the one the store already knows.
+    expect(main().getByRole<HTMLInputElement>('textbox', { name: /Pincode/ }).value).toBe('201017');
     await user.type(main().getByRole('textbox', { name: /City/ }), 'Ghaziabad');
     await user.type(main().getByRole('textbox', { name: /State/ }), 'Uttar Pradesh');
     await user.click(main().getByRole('button', { name: 'Deliver here' }));
@@ -167,10 +170,23 @@ describe('/checkout', () => {
     await checkout({ savings: 100, coupon_discount: 20, shipping_total: 40, cod_fee: 10, round_off: 0.5, gst_amount: 90, etd: '29 Dec', total: 1029 });
     const panel = await main().findByRole('complementary', { name: 'Order summary' });
     expect(await within(panel).findByText('₹1,029')).toBeTruthy();
-    expect(within(panel).getAllByRole('listitem').map((li) => li.textContent)).toEqual(['Product bedLarge, Qty 1₹499', 'This productQty 1₹499']);
+    expect(within(panel).getAllByRole('listitem').map((li) => li.textContent)).toEqual(['Product bedLarge, Qty 11₹499', 'This productQty 11₹499']);
     expect(within(panel).getByText('₹40')).toBeTruthy();
     expect(within(panel).getByText(/29 Dec/)).toBeTruthy();
     expect(within(panel).getByText('-₹20')).toBeTruthy();
+    // The prices already are below MRP: only the coupon comes off the total.
+    expect(within(panel).getByText('Savings on MRP').nextSibling?.textContent).toBe('₹100');
+    expect(within(panel).getByText('We round the bill up to the next whole rupee.')).toBeTruthy();
+  });
+
+  it('lets a quantity change right there, never below one, and prices the order again', async () => {
+    const { user, asked } = await checkout();
+    const panel = within(await main().findByRole('complementary', { name: 'Order summary' }));
+    await waitFor(() => expect(asked('EcommStoreCheckoutQuote')).toHaveLength(1));
+    expect(panel.getByRole<HTMLButtonElement>('button', { name: 'One fewer Product bed' }).disabled).toBe(true);
+    await user.click(panel.getByRole('button', { name: 'One more Product bed' }));
+    await waitFor(() => expect(asked('EcommStoreCheckoutQuote')).toHaveLength(2));
+    expect(asked('EcommStoreSetCartQty')).toMatchObject([{ product_id: 'bed', qty: 2 }]);
   });
 
   it('says why an order cannot be priced or placed as it stands', async () => {
@@ -212,6 +228,7 @@ describe('/checkout', () => {
     await store.user.click(main().getByRole('checkbox', { name: 'Save this address to my account' }));
     await giveAddress(store);
     const coins = await main().findByRole('switch', { name: /Duncit Coins/ });
+    expect(main().getByText(/Each coin takes ₹1 off what you pay/)).toBeTruthy();
     await waitFor(() => expect((coins as HTMLInputElement).disabled).toBe(false));
     await store.user.click(coins);
     await waitFor(() => expect(store.asked('EcommStoreCheckoutQuote').at(-1)).toMatchObject({ input: { redeem_coins: 120 } }));
@@ -222,6 +239,49 @@ describe('/checkout', () => {
   it('has nothing to check out with an empty cart', async () => {
     await openStore('/checkout');
     expect(await main().findByRole('link', { name: 'Start shopping' })).toBeTruthy();
+  });
+
+  describe('what placing an order agrees to', () => {
+    const policies = [{ slug: 'terms', title: '', __typename: 'StoreCheckoutPolicy' }, { slug: 'privacy-policy', title: 'Privacy policy', __typename: 'StoreCheckoutPolicy' }, { slug: 'cancellation', title: '', __typename: 'StoreCheckoutPolicy' }];
+    const refusing = (code: string, answers: Answers = {}) => checkout({ total: 998 }, {
+      EcommStorePlaceOrder: () => { throw Object.assign(new Error(`Refused: ${code}`), { extensions: { code } }); },
+      ...answers,
+    });
+    const toReview = async (store: Store) => {
+      await giveContact(store);
+      await giveAddress(store);
+      await store.user.click(await main().findByRole('button', { name: 'Review order' }));
+    };
+    const place = (store: Store) => store.user.click(main().getByRole('button', { name: /Place order/ }));
+
+    it('is linked, sent with the total on screen, and read again when it changed meanwhile', async () => {
+      let hash = 'terms-1';
+      const store = await refusing('TERMS_CHANGED', { EcommStoreSettings: () => ({ storeSettings: { ...SETTINGS, checkout_policies: policies, terms_hash: hash } }) });
+      await toReview(store);
+      const links = within(main().getByTestId('checkout-terms')).getAllByRole('link');
+      expect(links.map((a) => [a.textContent, a.getAttribute('href'), a.getAttribute('target')])).toEqual([
+        ['Terms of sale(opens in a new tab)', '/pages/terms', '_blank'],
+        ['Privacy policy(opens in a new tab)', '/pages/privacy-policy', '_blank'],
+        ['cancellation(opens in a new tab)', '/pages/cancellation', '_blank'],
+      ]);
+      hash = 'terms-2';
+      await place(store);
+      expect(await main().findByText('Refused: TERMS_CHANGED')).toBeTruthy();
+      expect(store.asked('EcommStorePlaceOrder')[0]).toMatchObject({ input: { terms_hash: 'terms-1', expected_total: 998 } });
+      await waitFor(() => expect(store.asked('EcommStoreSettings')).toHaveLength(2));
+      await place(store);
+      await waitFor(() => expect(store.asked('EcommStorePlaceOrder').at(-1)).toMatchObject({ input: { terms_hash: 'terms-2' } }));
+    });
+
+    it('is not claimed by a store with no policies, and a changed total is priced again', async () => {
+      const store = await refusing('TOTAL_CHANGED', { EcommStoreSettings: { storeSettings: { ...SETTINGS, terms_hash: '' } } });
+      await toReview(store);
+      expect(main().queryByTestId('checkout-terms')).toBeNull();
+      const priced = store.asked('EcommStoreCheckoutQuote').length;
+      await place(store);
+      await waitFor(() => expect(store.asked('EcommStoreCheckoutQuote').length).toBeGreaterThan(priced));
+      expect((store.asked('EcommStorePlaceOrder')[0].input as Record<string, unknown>).terms_hash).toBeUndefined();
+    });
   });
 
   it('says so in place when the order is refused', async () => {

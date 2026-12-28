@@ -1,5 +1,10 @@
 import gql from 'graphql-tag';
-import { GRIEVANCE_OFFICER_SDL, SUBMIT_GRIEVANCE_SDL } from '@duncit/utils';
+import {
+  GRIEVANCE_OFFICER_SDL,
+  LEGAL_INFO_SDL,
+  MY_GRIEVANCES_SDL,
+  SUBMIT_GRIEVANCE_SDL,
+} from '@duncit/utils';
 
 /**
  * The grievance operations. Their source is single-sourced from @duncit/utils
@@ -7,3 +12,5 @@ import { GRIEVANCE_OFFICER_SDL, SUBMIT_GRIEVANCE_SDL } from '@duncit/utils';
  */
 export const SubmitGrievanceDocument = gql(SUBMIT_GRIEVANCE_SDL);
 export const GrievanceOfficerDocument = gql(GRIEVANCE_OFFICER_SDL);
+export const LegalInfoDocument = gql(LEGAL_INFO_SDL);
+export const MyGrievancesDocument = gql(MY_GRIEVANCES_SDL);

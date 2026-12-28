@@ -7,6 +7,9 @@ import { StoreCartModel, StoreWishlistModel, type IStoreCart } from './storeCart
 import { StoreStockAlertModel } from './storeReturn.model';
 import { getStoreSettings } from './storeSettings.model';
 import { cardsFor, listedFilter } from './store.catalog.service';
+import { mergeBreedVotes } from './store.breeds.service';
+import { heldSetOut, loadHeldSets, setsWith, unitsInSets } from './store.cart.sets';
+import { liveComboById } from './store.combos.service';
 import { lineOut, priceStoreCart, resolveStoreLines } from './store.pricing';
 import { availableFor, findVariant } from './store.product';
 import { badInput, guestKeyOf, resolveOwner, round2, toObjectId, type StoreOwner } from './store.shared';
@@ -42,14 +45,18 @@ async function cartView(cart: IStoreCart, userId: string | null) {
     userId,
     email: cart.email,
   });
+  const held = await loadHeldSets(cart);
   const goods = priced.items_total;
   return {
     id: String(cart._id),
-    lines: lines.map(lineOut),
+    lines: lines.map((line) => ({ ...lineOut(line), set_quantity: unitsInSets(held, line) })),
+    sets: held.map((set) => heldSetOut(set, lines)),
     item_count: lines.reduce((s, l) => s + l.quantity, 0),
     items_total: goods,
     mrp_total: priced.mrp_total,
     savings: priced.savings,
+    combo_discount: priced.combo_discount,
+    combos: priced.combos,
     coupon_code: priced.coupon_code ?? '',
     coupon_discount: priced.coupon_discount,
     coupon_error: priced.coupon_error,
@@ -80,6 +87,20 @@ async function assertAddable(productId: Types.ObjectId, variantId: string) {
 const sameLine = (item: { product_id: Types.ObjectId; variant_id: string }, id: Types.ObjectId, variantId: string) =>
   String(item.product_id) === String(id) && (item.variant_id ?? '') === variantId;
 
+/** Put units of one product on the cart document, checked but not yet saved. */
+async function putInCart(cart: IStoreCart, productId: unknown, variant: string, qty: number) {
+  const id = assertProductId(String(productId));
+  const product = await assertAddable(id, variant);
+  if (availableFor(product as any, findVariant(product as any, variant)) <= 0) badInput('This product is out of stock');
+  const existing = cart.items.find((i) => sameLine(i, id, variant));
+  if (existing) existing.qty += qty;
+  else {
+    if (cart.items.length >= MAX_CART_LINES) badInput('Your cart is full — check out or remove something first');
+    cart.items.push({ product_id: id, variant_id: variant, qty, added_at: new Date() });
+  }
+  cart.last_activity_at = new Date();
+}
+
 export const storeCartService = {
   async get(ctx: GraphQLContext, token?: string | null) {
     const owner = resolveOwner(ctx, token);
@@ -88,22 +109,41 @@ export const storeCartService = {
 
   async add(ctx: GraphQLContext, token: string | null | undefined, productId: string, variantId: string, qty: number) {
     const owner = resolveOwner(ctx, token);
-    const id = assertProductId(productId);
-    const variant = String(variantId ?? '');
-    const product = await assertAddable(id, variant);
-    const units = Math.max(1, Math.floor(Number(qty) || 1));
-    if (availableFor(product as any, findVariant(product as any, variant)) <= 0) {
-      badInput('This product is out of stock');
-    }
     const cart = await cartOf(owner);
-    const existing = cart.items.find((i) => sameLine(i, id, variant));
-    if (existing) existing.qty += units;
-    else {
-      if (cart.items.length >= MAX_CART_LINES) badInput('Your cart is full — check out or remove something first');
-      cart.items.push({ product_id: id, variant_id: variant, qty: units, added_at: new Date() });
-    }
-    cart.last_activity_at = new Date();
+    await putInCart(cart, productId, variantId, Math.max(1, Math.floor(Number(qty) || 1)));
     await cart.save();
+    return cartView(cart, ctx.user?.id ?? null);
+  },
+
+  /** Put one full set of a combo in the cart: all of its products, or none. They stay together until the set is taken out. */
+  async addCombo(ctx: GraphQLContext, token: string | null | undefined, comboId: string) {
+    const owner = resolveOwner(ctx, token);
+    const combo = await liveComboById(comboId);
+    const cart = await cartOf(owner);
+    const held = await loadHeldSets(cart);
+    for (const item of combo.items) await putInCart(cart, item.product_id, item.variant_id, item.qty);
+    const already = held.some((set) => String(set.combo._id) === String(combo._id));
+    cart.sets = setsWith(held, String(combo._id), 1);
+    if (!already) cart.sets.push({ combo_id: combo._id, qty: 1 });
+    await cart.save();
+    return cartView(cart, ctx.user?.id ?? null);
+  },
+
+  /** Take one set out: its own units go, any extra ones the shopper added stay. A set that is gone already changes nothing. */
+  async removeCombo(ctx: GraphQLContext, token: string | null | undefined, comboId: string) {
+    const cart = await cartOf(resolveOwner(ctx, token));
+    const held = await loadHeldSets(cart);
+    const set = held.find((s) => String(s.combo._id) === comboId);
+    if (set) {
+      for (const item of cart.items) {
+        const part = set.combo.items.find((p) => sameLine(item, p.product_id, p.variant_id));
+        if (part) item.qty -= part.qty;
+      }
+      cart.set('items', cart.items.filter((i) => i.qty > 0));
+      cart.sets = setsWith(held, comboId, -1);
+      cart.last_activity_at = new Date();
+      await cart.save();
+    }
     return cartView(cart, ctx.user?.id ?? null);
   },
 
@@ -112,7 +152,8 @@ export const storeCartService = {
     const id = assertProductId(productId);
     const variant = String(variantId ?? '');
     const cart = await cartOf(owner);
-    const units = Math.floor(Number(qty) || 0);
+    const units = Math.max(0, Math.floor(Number(qty) || 0));
+    if (units < unitsInSets(await loadHeldSets(cart), { product_id: id, variant_id: variant })) badInput('This product is part of a set in your cart. Remove the set to take it out');
     if (units <= 0) {
       cart.items = cart.items.filter((i) => !sameLine(i, id, variant)) as any;
     } else {
@@ -129,6 +170,7 @@ export const storeCartService = {
     const owner = resolveOwner(ctx, token);
     const cart = await cartOf(owner);
     cart.items = [] as any;
+    cart.sets = [];
     cart.coupon_code = '';
     await cart.save();
     return cartView(cart, ctx.user?.id ?? null);
@@ -158,6 +200,11 @@ export const storeCartService = {
         if (existing) existing.qty = Math.max(existing.qty, item.qty);
         else if (cart.items.length < MAX_CART_LINES) cart.items.push(item);
       }
+      for (const set of guest?.sets ?? []) {
+        const own = cart.sets.find((s) => String(s.combo_id) === String(set.combo_id));
+        if (own) own.qty = Math.max(own.qty, set.qty);
+        else cart.sets.push(set);
+      }
       if (guest?.coupon_code && !cart.coupon_code) cart.coupon_code = guest.coupon_code;
       await StoreCartModel.deleteOne({ owner_key: guestKey });
       const [guestWish, ownWish] = await Promise.all([
@@ -179,6 +226,7 @@ export const storeCartService = {
         );
       }
       await StoreWishlistModel.deleteOne({ owner_key: guestKey });
+      await mergeBreedVotes(guestKey, owner.owner_key);
     }
     cart.last_activity_at = new Date();
     await cart.save();

@@ -11,6 +11,7 @@ export const PodSearchDocument = gql(`
       pod_date_time
       pod_type
       pod_amount
+      mandatory_charges_total
       no_of_spots
       host_names
       pod_images_and_videos {
@@ -58,6 +59,7 @@ export const SearchDiscoveryDocument = gql(`
           pod_date_time
           pod_type
           pod_amount
+          mandatory_charges_total
           no_of_spots
           host_names
           pod_images_and_videos {
@@ -98,6 +100,7 @@ export const SearchDiscoveryDocument = gql(`
           pod_date_time
           pod_type
           pod_amount
+          mandatory_charges_total
           no_of_spots
           host_names
           pod_images_and_videos {

@@ -5,6 +5,8 @@ import { podPhase } from '@duncit/utils';
 import { Reveal } from '@/animations/Reveal';
 import { AdSlot } from '@/components/ads/AdSlot';
 import { DetailHero, HeroButton } from '@/components/details/DetailHero';
+import { BookingTermsCard } from '@/components/booking-terms/BookingTermsCard';
+import { ScheduleChangeCard } from '@/components/booking-terms/ScheduleChangeCard';
 import { PodAccordions } from '@/components/details/PodAccordions';
 import { PodContactSupportLink } from '@/components/details/PodContactSupportLink';
 import { ChatPreviewCard } from '@/components/chat-preview/ChatPreviewCard';
@@ -109,6 +111,7 @@ export function PodDetailsContent(props: Readonly<PodDetailsContentProps>) {
           onJoinMeeting={() => actions.onJoinMeeting(pod.id)}
         />
       </Reveal>
+      <ScheduleChangeCard podId={pod.id} onAnswered={props.refetch} />
       {/* The venue booking's agreement — only its host and the venue's owner get one. */}
       {pod.my_venue_agreement ? (
         <YStack paddingHorizontal={16} paddingTop={16}>
@@ -141,6 +144,15 @@ export function PodDetailsContent(props: Readonly<PodDetailsContentProps>) {
         )}
         isExpired={isExpired}
       />
+      {!props.isFree && !isExpired ? (
+        <YStack paddingHorizontal={16} paddingTop={16}>
+          <BookingTermsCard
+            podId={pod.id}
+            spotPrice={Number(pod.pod_amount)}
+            currency={props.finance.currency}
+          />
+        </YStack>
+      ) : null}
       <Reveal index={4}>
         <PodAccordions
           pod={pod}

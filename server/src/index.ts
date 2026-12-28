@@ -18,6 +18,7 @@ import { startPodAutoCancelScheduler } from '@modules/pods/pod/pod.autoCancel';
 import { startMinPaidGuestsScheduler } from '@modules/pods/pod/pod.minPaidGuests';
 import { startHostPerformanceScheduler } from '@modules/clubs/clubAdmin/hosts/hostPerformance.job';
 import { startRefundHoldReleaseScheduler } from '@modules/pods/pod/pod.refundHold';
+import { startBackoutRefundReminders } from '@modules/pods/podMember/backoutRefundDue';
 import { startSlotRequestExpiryScheduler } from '@modules/venues/venueSlot/venueSlot.expiry';
 import { startCoinExpiryScheduler } from '@modules/finance/coin/coin.expiry';
 import { startTelemetryCleanupScheduler } from './observability/telemetryScheduler';
@@ -52,6 +53,7 @@ import { startStrategicScheduler } from '@modules/crm/strategic/strategic.schedu
 import { startStrategicMapScheduler } from '@modules/crm/strategicMap/strategicMap.scheduler';
 import { startVenuePlanSweep } from '@modules/venues/venuePlan/venuePlan.payment';
 import { startStoreScheduler } from '@modules/commerce/store/store.scheduler';
+import { startRedressScheduler } from '@services/redress/redress.scheduler';
 import { startProductCartReminderScheduler } from '@modules/commerce/productCart/productCart.scheduler';
 import { startCatalogDeletionScheduler } from '@modules/commerce/catalogDeletion/catalogDeletion.scheduler';
 import { startShiprocketScheduler } from '@modules/commerce/shiprocket/shiprocket.scheduler';
@@ -325,7 +327,7 @@ async function bootstrap() {
   await safeSeed('storeCatalogue', async () => {
     const { migrateStoreCatalogue } = await import('@modules/commerce/store/store.migration');
     const result = await migrateStoreCatalogue();
-    if (result.brands_named > 0) logs.server.info('bootstrap', 'storeCatalogue', result);
+    if (result.brands_named + result.price_histories_started > 0) logs.server.info('bootstrap', 'storeCatalogue', result);
   });
   // The Settings › Shipping pincode list moves to its own collection once,
   // then the old field is emptied — a no-op on every later boot.
@@ -361,6 +363,18 @@ async function bootstrap() {
     const result = await migrateHomeDesign();
     if (result.sections_added > 0) logs.server.info('bootstrap', 'storeHomeDesign', result);
   });
+  // More breeds, example combos and shelf filters for a store already laid out, once.
+  await safeSeed('storeContent', async () => {
+    const { migrateStoreContent } = await import('@modules/commerce/store/store.content.migration');
+    const result = await migrateStoreContent();
+    if (result.batch_added > 0) logs.server.info('bootstrap', 'storeContent', result);
+  });
+  // Pet-store tickets leave Duncit's support queue for the store's own.
+  await safeSeed('storeTickets', async () => {
+    const { moveStoreTickets } = await import('@modules/commerce/storeSupport/storeTicket.migration');
+    const result = await moveStoreTickets();
+    if (result.moved > 0) logs.server.info('bootstrap', 'storeTickets', result);
+  });
   await safeSeed('settings', () => settingsService.seedDefaults());
   // Marketing → Occasions: ship any built-in festival look the database does not have yet.
   await safeSeed('occasions', async () => {
@@ -392,6 +406,16 @@ async function bootstrap() {
   await safeSeed('videoGenProfiles', () => seedVideoProfiles());
   await safeSeed('vapid', () => notificationService.ensureVapid());
   await safeSeed('policy', () => policyService.seedDefaults());
+  // Corrected legal wording. A policy Legal has edited since is left alone.
+  await safeSeed('policyWording', async () => {
+    const { reworded } = await policyService.applyRewordings();
+    if (reworded.length > 0) logs.server.info('bootstrap', 'policyWording', { reworded });
+  });
+  await safeSeed('storeWording', async () => {
+    const { applyStoreWording } = await import('@modules/commerce/storeLegal/storePolicyWording');
+    const result = await applyStoreWording();
+    if (result.reworded.length > 0 || result.page_added) logs.server.info('bootstrap', 'storeWording', result);
+  });
   // Stamp the signup-acceptance flag onto policies written before it existed,
   // so the admin console filters the same set the signup gate actually asks for.
   await safeSeed('policySignupFlag', async () => {
@@ -812,6 +836,10 @@ async function bootstrap() {
   // unless an admin turned the hold on.
   startRefundHoldReleaseScheduler();
 
+  // Back-out refunds: remind Finance once about each one still unpaid as its
+  // due date comes up. Pays nothing itself.
+  startBackoutRefundReminders();
+
   // Venue slot requests: once a slot has started, an unanswered request can no
   // longer be answered — decline it so the host is told and the slot frees up.
   startSlotRequestExpiryScheduler();
@@ -931,6 +959,8 @@ async function bootstrap() {
 
   // Pet store: email everyone waiting on a product that is back in stock.
   startStoreScheduler();
+  // Grievances and store complaints: resend a missed acknowledgement, warn staff before the legal limit.
+  startRedressScheduler();
   startShiprocketScheduler();
   // Pod Shop: the "your cart is calling" reminder email (Products > Cart Settings).
   startProductCartReminderScheduler();

@@ -5,7 +5,13 @@
  */
 import { describe, expect, it } from 'vitest';
 import { captchaCopy, captchaFallbackWord, CAPTCHA_FALLBACK_COPY } from '../src/captcha';
-import { grievanceEscalationCopy, grievanceTicketFieldCopy } from '../src/grievance';
+import {
+  companyDetails,
+  grievanceEscalationCopy,
+  grievanceOfficerDetails,
+  grievanceStatusCopy,
+  grievanceTicketFieldCopy,
+} from '../src/grievance';
 import { mailCategoryCopy } from '../src/mail-preference';
 import { policyAcceptanceMethodLabel } from '../src/policy-acceptance';
 import { whatsappCategoryCopy } from '../src/whatsapp';
@@ -58,7 +64,7 @@ describe('captchaCopy', () => {
 });
 
 describe('grievanceEscalationCopy', () => {
-  it('states the consequence and the three steps, in the order they happen', () => {
+  it('states the note and the three steps, in the order they happen', () => {
     const copy = grievanceEscalationCopy(t);
 
     expect(copy.title).toBe('t:grievance.escalationTitle');
@@ -99,10 +105,44 @@ describe('grievanceTicketFieldCopy', () => {
       refHint: 't:grievance.ticketRefHint',
       placeholder: 't:grievance.ticketNonePlaceholder',
       refPlaceholder: 't:grievance.ticketRefPlaceholder',
-      emptyTitle: 't:grievance.ticketEmptyTitle',
-      emptyBody: 't:grievance.ticketEmptyBody',
-      emptyCta: 't:grievance.ticketEmptyCta',
     });
+  });
+});
+
+describe('the published grievance details', () => {
+  it('labels the officer in reading order, trimmed, a missing field blank', () => {
+    expect(grievanceOfficerDetails(t, { name: ' Asha ', email: null })).toEqual([
+      { field: 'name', label: 't:grievance.officerName', value: 'Asha' },
+      { field: 'designation', label: 't:grievance.officerDesignation', value: '' },
+      { field: 'email', label: 't:grievance.officerEmail', value: '' },
+      { field: 'phone', label: 't:grievance.officerPhone', value: '' },
+      { field: 'address', label: 't:grievance.officerAddress', value: '' },
+    ]);
+  });
+
+  it('lists every company field before anything has loaded', () => {
+    const rows = companyDetails(t, undefined);
+    expect(rows.map((row) => row.field)).toEqual([
+      'legal_name',
+      'entity_type',
+      'registration_no',
+      'gstin',
+      'registered_address',
+      'business_address',
+      'support_email',
+      'support_phone',
+    ]);
+    expect(rows.every((row) => row.value === '')).toBe(true);
+  });
+
+  it('ships words for every label and status', () => {
+    const labels = [
+      ...grievanceOfficerDetails(t, null).map((row) => row.label),
+      ...companyDetails(t, null).map((row) => row.label),
+      ...Object.values(grievanceStatusCopy(t)),
+    ];
+    expect(labels).toHaveLength(17);
+    for (const label of labels) expect(shipped, label).toHaveProperty(label.slice(2));
   });
 });
 

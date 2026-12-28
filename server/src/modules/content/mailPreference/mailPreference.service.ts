@@ -2,6 +2,7 @@ import { GraphQLError } from 'graphql';
 import { logs } from '@observability/log';
 import { UserModel } from '@modules/access/user/user.model';
 import { currentEmailSource } from '@modules/content/emailLog/emailLog.service';
+import { MARKETING_WORDING_KEYS, NO_WORDING, marketingWording } from '@modules/content/marketingConsent/marketingWording';
 import {
   MAIL_PREFERENCE_CATEGORIES,
   OPTIONAL_MAIL_CATEGORIES,
@@ -9,7 +10,7 @@ import {
   isOptionalMailCategory,
 } from './mailPreference.categories';
 import { MailPreferenceEventModel, MailPreferenceModel } from './mailPreference.model';
-import { REASON_WINDOW_MS, REF_CAMPAIGN, changeFields, parsePreferenceRef, type OptOutReason, type PreferenceChange } from './preferenceChange';
+import { REASON_WINDOW_MS, REF_CAMPAIGN, changeFields, parsePreferenceRef, wordingKeyOf, type OptOutReason, type PreferenceChange } from './preferenceChange';
 
 /**
  * Who has asked not to hear from us, and about what.
@@ -212,6 +213,9 @@ export const mailPreferenceService = {
       { new: true, upsert: true, setDefaultsOnInsert: true }
     ).lean();
 
+    const shown = enabled && categories.includes('marketing')
+      ? await marketingWording(wordingKeyOf(change, MARKETING_WORDING_KEYS.EMAIL_SWITCH))
+      : NO_WORDING;
     await MailPreferenceEventModel.insertMany(
       categories.map((mailCategory) => ({
         email,
@@ -221,6 +225,7 @@ export const mailPreferenceService = {
         source: surface.source,
         source_detail: surface.detail,
         ...changeFields(change),
+        ...(mailCategory === 'marketing' ? shown : NO_WORDING),
       }))
     );
     logs.server.info('mailPreference', 'change', {

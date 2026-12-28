@@ -7,7 +7,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 interface Props {
-  channel: CommChannel;
+  channel: CommChannel | 'MARKETING';
   icon: keyof typeof MaterialIcons.glyphMap;
   name: string;
   /** Where it goes now — destination plus whether auth messages arrive. */

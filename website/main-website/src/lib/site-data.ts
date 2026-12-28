@@ -8,8 +8,11 @@ import {
 import { clientIdentityHeaders } from '@duncit/user-core';
 import {
   GRIEVANCE_OFFICER_SDL,
+  LEGAL_INFO_SDL,
   resolveVenuePlans,
   venueKitFallbackSolution,
+  type PublicGrievanceOfficer,
+  type PublicLegalInfo,
   type SolutionItem,
   type VenuePlanOffer,
 } from '@duncit/utils';
@@ -213,19 +216,18 @@ export async function fetchStudioApps(): Promise<SiteStudioApp[]> {
 }
 
 /** The Grievance Officer the Legal portal publishes. Blank until they fill it in. */
-export interface SiteGrievanceOfficer {
-  name: string;
-  email: string;
-  phone: string;
-  address: string;
-}
-
-export async function fetchGrievanceOfficer(): Promise<SiteGrievanceOfficer | null> {
-  const data = await gqlFetch<{ grievanceOfficer: SiteGrievanceOfficer }>(GRIEVANCE_OFFICER_SDL);
+export async function fetchGrievanceOfficer(): Promise<PublicGrievanceOfficer | null> {
+  const data = await gqlFetch<{ grievanceOfficer: PublicGrievanceOfficer }>(GRIEVANCE_OFFICER_SDL);
   const officer = data?.grievanceOfficer;
   // A row exists from the first save, so the record being there is not enough:
   // "published" means the name is filled in.
   return officer?.name ? officer : null;
+}
+
+/** Who runs Duncit, from the Legal portal. Null when it cannot be read; blank fields until they are filled in. */
+export async function fetchLegalInfo(): Promise<PublicLegalInfo | null> {
+  const data = await gqlFetch<{ legalInfo: PublicLegalInfo }>(LEGAL_INFO_SDL);
+  return data?.legalInfo ?? null;
 }
 export interface SiteNavLink {
   id: string;

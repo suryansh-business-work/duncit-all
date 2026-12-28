@@ -136,7 +136,7 @@ export const CORE_EMAIL_FALLBACK: Record<string, string> = {
   'email.eventTicket.keepSafe': 'Keep this ticket safe — the QR code is your entry pass.',
   'email.paymentReceipt.title': 'Payment received',
   'email.paymentReceipt.body':
-    'Thanks for your booking. Your slot is confirmed and a tax invoice is attached to this email.',
+    'Thanks for your booking. Your slot is confirmed and an invoice is attached to this email.',
   'email.paymentReceipt.amountLabel': 'Amount paid',
   'email.paymentReceipt.bookingLabel': 'Booking',
   'email.paymentReceipt.paymentIdLabel': 'Payment ID',

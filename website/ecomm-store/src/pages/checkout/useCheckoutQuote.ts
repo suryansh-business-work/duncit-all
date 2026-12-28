@@ -1,9 +1,11 @@
+import { useEffect, useRef } from 'react';
 import { useQuery } from '@apollo/client/react';
 
 import { useCart } from '../../app/providers/CartProvider';
 import { useStoreSession } from '../../app/providers/SessionProvider';
 import { MY_COIN_BALANCE } from '../../graphql/account';
 import { CHECKOUT_QUOTE } from '../../graphql/cart';
+import { logFailure } from '../../lib/log';
 import type { CheckoutControls } from './useCheckoutState';
 
 /**
@@ -32,6 +34,15 @@ export function useCheckoutQuote(controls: CheckoutControls) {
     skip: !cart || cart.item_count === 0,
     fetchPolicy: 'cache-and-network',
   });
+  // The server prices its own cart, so a quantity changed here is not in the question asked: ask it again.
+  const { refetch } = quote;
+  const goods = cart?.lines.map((line) => `${line.product_id}:${line.variant_id}:${line.quantity}`).join() ?? '';
+  const priced = useRef(goods);
+  useEffect(() => {
+    const changed = priced.current !== '' && goods !== '' && priced.current !== goods;
+    priced.current = goods;
+    if (changed) refetch().catch(logFailure('checkout', 'quote'));
+  }, [goods, refetch]);
   return {
     quote: (quote.data ?? quote.previousData)?.storeCheckoutQuote ?? null,
     loading: quote.loading,

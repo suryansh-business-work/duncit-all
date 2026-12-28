@@ -79,7 +79,7 @@ describe('railPodUrl', () => {
 });
 
 describe('railPodPrice', () => {
-  const copy = { free: 'Free' };
+  const copy = { free: 'Free', atVenue: '{amount} at venue' };
 
   it('says the copy’s word for a FREE pod, or one priced at nothing', () => {
     expect(railPodPrice(pod({ pod_type: 'FREE', pod_amount: 0 }), copy)).toBe('Free');
@@ -89,6 +89,16 @@ describe('railPodPrice', () => {
 
   it('prices a paid pod in whole rupees', () => {
     expect(railPodPrice(pod({ pod_amount: 1499 }), copy, 'en-IN')).toBe('₹1,499');
+  });
+
+  it('never says Free for a pod whose guests all pay at the venue', () => {
+    expect(railPodPrice(pod({ pod_type: 'FREE', pod_amount: 0, mandatory_charges_total: 200 }), copy, 'en-IN')).toBe('₹200 at venue');
+  });
+
+  it('adds the venue charge to a paid ticket, and ignores a total of nothing', () => {
+    expect(railPodPrice(pod({ mandatory_charges_total: 150 }), copy, 'en-IN')).toBe('₹299 + ₹150 at venue');
+    expect(railPodPrice(pod({ mandatory_charges_total: 0 }), copy, 'en-IN')).toBe('₹299');
+    expect(railPodPrice(pod({ mandatory_charges_total: null }), copy, 'en-IN')).toBe('₹299');
   });
 });
 
@@ -121,6 +131,7 @@ describe('podRailCopy', () => {
     const copy = podRailCopy((key) => `t:${key}`);
     expect(copy).toEqual({
       free: `t:${POD_RAIL_KEYS.free}`,
+      atVenue: `t:${POD_RAIL_KEYS.atVenue}`,
       previous: `t:${POD_RAIL_KEYS.previous}`,
       next: `t:${POD_RAIL_KEYS.next}`,
       open: `t:${POD_RAIL_KEYS.open}`,

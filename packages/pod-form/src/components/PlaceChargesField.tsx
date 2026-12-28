@@ -1,8 +1,19 @@
 import { useRef } from 'react';
-import { Box, Stack, TextField, Typography } from '@mui/material';
+import {
+  Box,
+  FormControl,
+  FormControlLabel,
+  FormLabel,
+  Radio,
+  RadioGroup,
+  Stack,
+  TextField,
+  Typography,
+} from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
 import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
+import { newPlaceCharge, placeChargePayer } from '@duncit/utils';
 import type { PodPlaceCharge } from '../types';
 import { useTranslation } from '../i18n/useTranslation';
 
@@ -11,8 +22,6 @@ interface Props {
   onChange: (next: PodPlaceCharge[]) => void;
   helperText?: string;
 }
-
-const blank: PodPlaceCharge = { label: '', amount: 0, note: '' };
 
 export default function PlaceChargesField({ value, onChange, helperText }: Readonly<Props>) {
   const { t } = useTranslation();
@@ -29,7 +38,7 @@ export default function PlaceChargesField({ value, onChange, helperText }: Reado
     const next = value.map((row, i) => (i === idx ? { ...row, ...patch } : row));
     onChange(next);
   };
-  const add = () => onChange([...value, { ...blank }]);
+  const add = () => onChange([...value, newPlaceCharge()]);
   const remove = (idx: number) => onChange(value.filter((_, i) => i !== idx));
 
   return (
@@ -50,42 +59,57 @@ export default function PlaceChargesField({ value, onChange, helperText }: Reado
       )}
       <Stack spacing={1.5}>
         {rows.map(({ row, key }, idx) => (
-          <Stack
-            key={key}
-            direction={{ xs: 'column', sm: 'row' }}
-            spacing={1}
-            sx={{
-              alignItems: { xs: 'stretch', sm: 'center' }
-            }}
-          >
-            <TextField
-              label={t('podForm.placeChargesField.label')}
-              size="small"
-              value={row.label}
-              onChange={(e) => update(idx, { label: e.target.value })}
-              sx={{ flex: 2 }}
-            />
-            <TextField
-              label={t('podForm.common.amount')}
-              type="number"
-              size="small"
-              value={row.amount}
-              onChange={(e) => update(idx, { amount: Number(e.target.value) || 0 })}
-              sx={{ flex: 1 }}
-              slotProps={{
-                htmlInput: { min: 0, max: 100000 }
+          <Stack key={key} spacing={0.5}>
+            <Stack
+              direction={{ xs: 'column', sm: 'row' }}
+              spacing={1}
+              sx={{
+                alignItems: { xs: 'stretch', sm: 'center' }
               }}
-            />
-            <TextField
-              label={t('podForm.placeChargesField.note')}
-              size="small"
-              value={row.note}
-              onChange={(e) => update(idx, { note: e.target.value })}
-              sx={{ flex: 2 }}
-            />
-            <DuncitIconButton aria-label={t('podForm.common.remove')} onClick={() => remove(idx)} size="small">
-              <DeleteOutlineIcon fontSize="small" />
-            </DuncitIconButton>
+            >
+              <TextField
+                label={t('podForm.placeChargesField.label')}
+                size="small"
+                value={row.label}
+                onChange={(e) => update(idx, { label: e.target.value })}
+                sx={{ flex: 2 }}
+              />
+              <TextField
+                label={t('podForm.common.amount')}
+                type="number"
+                size="small"
+                value={row.amount}
+                onChange={(e) => update(idx, { amount: Number(e.target.value) || 0 })}
+                sx={{ flex: 1 }}
+                slotProps={{
+                  htmlInput: { min: 0, max: 100000 }
+                }}
+              />
+              <TextField
+                label={t('podForm.placeChargesField.note')}
+                size="small"
+                value={row.note}
+                onChange={(e) => update(idx, { note: e.target.value })}
+                sx={{ flex: 2 }}
+              />
+              <DuncitIconButton aria-label={t('podForm.common.remove')} onClick={() => remove(idx)} size="small">
+                <DeleteOutlineIcon fontSize="small" />
+              </DuncitIconButton>
+            </Stack>
+            <FormControl>
+              <FormLabel id={`${key}-payer`} sx={{ typography: 'caption' }}>
+                {t('podForm.placeChargesField.whoPays')}
+              </FormLabel>
+              <RadioGroup
+                row
+                aria-labelledby={`${key}-payer`}
+                value={placeChargePayer(row)}
+                onChange={(_e, payer) => update(idx, { is_mandatory: payer === 'everyone' })}
+              >
+                <FormControlLabel value="everyone" control={<Radio size="small" />} label={t('podForm.placeChargesField.everyone')} />
+                <FormControlLabel value="ifUsed" control={<Radio size="small" />} label={t('podForm.placeChargesField.onlyIfUsed')} />
+              </RadioGroup>
+            </FormControl>
           </Stack>
         ))}
         <DuncitButton startIcon={<AddIcon />} onClick={add} size="small" sx={{ alignSelf: 'flex-start' }}>

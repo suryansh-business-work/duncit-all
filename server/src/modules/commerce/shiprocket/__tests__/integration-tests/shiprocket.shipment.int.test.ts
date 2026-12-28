@@ -10,6 +10,11 @@ jest.mock('../../shiprocket.gateway', () => ({
   walletBalance: jest.fn(),
 }));
 
+import { Types } from 'mongoose';
+import { FinanceSettingsModel } from '@modules/finance/finance/finance.model';
+import { EcommBrandModel } from '@modules/venues/ecommBrand/ecommBrand.model';
+import { StoreProductModel } from '@modules/commerce/store/storeProduct.model';
+import { InventoryProductModel } from '@modules/venues/inventory/inventory.model';
 import { EnvEntryModel } from '@modules/platform/envEntry/envEntry.model';
 import { shiprocketError } from '../../shiprocket.client';
 import {
@@ -164,6 +169,13 @@ describe('createShipment — booking', () => {
     });
   });
 
+  it('sends a blank HSN for a pet-store product saved before the field existed', async () => {
+    const product = await seedProduct();
+    await StoreProductModel.collection.updateOne({ _id: product._id }, { $unset: { hsn_code: '' } });
+    await createShipment(await paidOrder({ line_items: [{ product_id: product._id, name: 'KONG Classic', sku: 'KONG-CL', qty: 1, unit_cost: 899, gross: 899, weight_kg: 0.3, length_cm: 12, breadth_cm: 9, height_cm: 9 }] }));
+    expect(sentPayload().order_items).toMatchObject([{ sku: 'KONG-CL', hsn: '' }]);
+  });
+
   it('ships from the Tech portal default pickup when the order names no warehouse', async () => {
     const order = await paidOrder({ pickup_location_id: '' });
     await createShipment(order);
@@ -268,5 +280,70 @@ describe('createShipment — pickup', () => {
     expect(scheduled.last_error).toBe('');
     expect(mockCreate).toHaveBeenCalledTimes(1);
     expect(mockAwb).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('createShipment — the GST declared on a pod-shop parcel', () => {
+  const GSTIN = '27AAAAA0000A1Z5';
+
+  /** The tax sent for one 18% inventory product sold by this brand (or by Duncit). */
+  async function declaredTax(brandId: unknown): Promise<unknown> {
+    const item = await InventoryProductModel.create({
+      product_name: 'Yoga Mat',
+      sku: `MAT-${new Types.ObjectId().toHexString()}`,
+      unit_cost: 500,
+      tax_percent: 18,
+      hsn_code: '9506',
+    });
+    const order = await paidOrder({
+      channel: 'POD_SHOP',
+      line_items: [
+        { product_id: item._id, brand_id: brandId, name: 'Yoga Mat', sku: item.sku, qty: 1, unit_cost: 500, gross: 500, weight_kg: 1, length_cm: 20, breadth_cm: 10, height_cm: 10 },
+      ],
+    });
+    await createShipment(order);
+    const [line] = sentPayload().order_items as { tax: unknown; hsn: string }[];
+    expect(line.hsn).toBe('9506');
+    return line.tax;
+  }
+  const brand = (gstin: string) =>
+    EcommBrandModel.create({
+      owner_user_id: new Types.ObjectId(),
+      brand_name: `Mats ${gstin}`,
+      gstin,
+      shipping_mode: 'OWN_SHIPROCKET',
+      integrations: { shiprocket: { email: 'api@mats.in', password: ['sr', 'brand', 'key'].join('-'), connected: true } },
+    });
+  const duncitGst = (gst_registered: boolean) =>
+    FinanceSettingsModel.create({ singleton_key: 'finance', gst_registered, business_gstin: GSTIN, gst_pct: 18 });
+
+  it('sends a blank HSN for an inventory product saved before the field existed', async () => {
+    const { insertedId } = await InventoryProductModel.collection.insertOne({ product_name: 'Old Mat', sku: 'OLD-MAT', unit_cost: 500 } as never);
+    await createShipment(
+      await paidOrder({
+        channel: 'POD_SHOP',
+        line_items: [{ product_id: insertedId, name: 'Old Mat', sku: 'OLD-MAT', qty: 1, unit_cost: 500, gross: 500, weight_kg: 1, length_cm: 20, breadth_cm: 10, height_cm: 10 }],
+      })
+    );
+    expect(sentPayload().order_items).toMatchObject([{ sku: 'OLD-MAT', hsn: '', tax: 0 }]);
+  });
+
+  it("charges a brand's product tax under the brand's own GSTIN only", async () => {
+    expect(await declaredTax((await brand(GSTIN))._id)).toBe(18);
+  });
+
+  it('declares no tax for a brand with no GSTIN, or one that no longer exists, whatever Duncit holds', async () => {
+    await duncitGst(true);
+    expect(await declaredTax((await brand(''))._id)).toBe(0);
+    await EnvEntryModel.deleteMany({});
+    expect(await declaredTax(new Types.ObjectId())).toBe(0);
+  });
+
+  it("follows Duncit's registration for a Duncit-owned product", async () => {
+    await duncitGst(true);
+    expect(await declaredTax(null)).toBe(18);
+    await FinanceSettingsModel.updateOne({ singleton_key: 'finance' }, { $set: { gst_registered: false } });
+    await EnvEntryModel.deleteMany({});
+    expect(await declaredTax(null)).toBe(0);
   });
 });

@@ -33,7 +33,7 @@ const mockRequest = graphqlRequest as jest.Mock;
 const isAvailable = Sharing.isAvailableAsync as jest.Mock;
 
 const items: ProductCartItemInput[] = [{ product_id: 'a', pod_id: 'p1', quantity: 2 }];
-const ctx = { items, couponCode: null };
+const ctx = { items, couponCode: null, expectedTotal: 230 };
 
 const values: CheckoutFormValues = {
   full_name: 'Riya Sharma',
@@ -245,6 +245,7 @@ describe('useProductCheckout', () => {
     });
     const call = mockRequest.mock.calls.find((c) => c[0] === MobileDummyProductCheckoutDocument);
     expect(call![1].input.coupon_code).toBe('TEN');
+    expect(call![1].input.expected_total).toBe(230);
   });
 
   it('previews a coupon without a pod scope', async () => {

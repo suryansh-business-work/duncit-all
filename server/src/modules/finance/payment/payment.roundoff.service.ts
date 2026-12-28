@@ -26,6 +26,7 @@ import {
   type TableFilterInput,
   type TableQueryInput,
 } from '@utils/table-query';
+import type { PodScope } from '../financeScope';
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
@@ -132,8 +133,9 @@ async function summaryFor(filter: Record<string, unknown>) {
 
 export const paymentRoundOffService = {
   /** Server-side table page plus filter-wide totals for paymentRoundOffsTable. */
-  async table(input?: TableQueryInput | null) {
-    const { base, query } = splitSourceFilter(input);
+  async table(input?: TableQueryInput | null, scope: PodScope = null) {
+    const { base: source, query } = splitSourceFilter(input);
+    const base = combineFilters(scope ?? {}, source);
     const [{ docs, total, page, page_size }, summary] = await Promise.all([
       runTableQuery<IPayment>(PaymentModel, base, query, ROUND_OFF_TABLE_CONFIG),
       // The exact filter the page was read with — one match for rows, count and totals.

@@ -46,16 +46,23 @@ export type PodVenueApproval = 'NONE' | 'PENDING' | 'APPROVED' | 'DECLINED';
 export type PodSeriesRole = 'PARENT' | 'DATE';
 
 /**
- * A date of a retired recurring pod is sold only once its venue has accepted
- * it, as before the retirement. A retired PARENT row never held seats and is
- * not reachable at all — see the `retiredSeriesParent` hook below.
+ * A pod is sold only while it is live and its venue has not still to accept it
+ * or turned it down. Checked when a booking starts and again when it is paid:
+ * a link opened earlier must not book a pod taken down since. A retired
+ * recurring PARENT row never held seats and is not reachable at all — see the
+ * `retiredSeriesParent` hook below.
  */
 export function assertBookableRow(pod: {
-  series_role?: PodSeriesRole | null;
+  is_active?: boolean | null;
   venue_approval_status?: PodVenueApproval | null;
 }): void {
-  if (pod.series_role === 'DATE' && (pod.venue_approval_status === 'PENDING' || pod.venue_approval_status === 'DECLINED')) {
+  if (pod.venue_approval_status === 'PENDING' || pod.venue_approval_status === 'DECLINED') {
     throw new GraphQLError('This pod is not confirmed by the venue yet.', {
+      extensions: { code: 'BAD_USER_INPUT' },
+    });
+  }
+  if (pod.is_active === false) {
+    throw new GraphQLError('This pod is not open for booking right now.', {
       extensions: { code: 'BAD_USER_INPUT' },
     });
   }
@@ -91,6 +98,7 @@ export interface IPodPlaceCharge {
   label: string;
   amount: number;
   note?: string | null;
+  is_mandatory?: boolean | null;
 }
 
 export interface IPodProductRequest {
@@ -301,6 +309,8 @@ const placeChargeSchema = new Schema<IPodPlaceCharge>(
     label: { type: String, required: true, trim: true, maxlength: 80 },
     amount: { type: Number, required: true, min: 0, max: 100000 },
     note: { type: String, default: null, trim: true, maxlength: 200 },
+    // Null on rows saved before the question existed: read as "not stated".
+    is_mandatory: { type: Boolean, default: null },
   },
   { _id: false }
 );

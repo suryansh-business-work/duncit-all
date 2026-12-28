@@ -51,6 +51,10 @@ export interface StorePlaceOrderInput {
   cod_challenge_id?: string;
   autoship_id?: string;
   checkout_url: string;
+  /** Names the policy wording this page showed; the order records it as accepted. */
+  terms_hash?: string;
+  /** The total on screen; the order is refused when it has changed since. */
+  expected_total: number;
 }
 
 export interface RazorpaySheet {

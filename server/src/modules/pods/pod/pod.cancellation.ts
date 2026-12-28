@@ -154,13 +154,12 @@ export const podCancellationMethods = {
 
   /**
    * Platform-initiated cancellation (the auto-cancel sweep): the same
-   * money-and-mail path as every other cancel, except the refund follows the
-   * venue's cancellation policy — `refundPct` of each payment's refundable
-   * remainder — and the host is emailed that their pod was cancelled for them.
+   * money-and-mail path as every other cancel, full refund included, and the
+   * host is emailed that their pod was cancelled for them.
    * Returns the refunded payment count, or null when the pod was already
    * cancelled (or never existed) — the caller must then treat it as done.
    */
-  async systemCancelPod(podDocId: string, reason: string, refundPct: number) {
+  async systemCancelPod(podDocId: string, reason: string) {
     if (!Types.ObjectId.isValid(podDocId)) return null;
     // The soft-delete pre-find hook hides already-cancelled pods, which is
     // exactly the answer wanted here: null, nothing left to do.
@@ -174,7 +173,6 @@ export const podCancellationMethods = {
       '',
       reason,
       'SYSTEM',
-      refundPct,
       podOwnerId(doc)
     );
     if (refunded !== null) await emailHostAutoCancelled(doc);

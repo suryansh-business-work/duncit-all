@@ -179,7 +179,53 @@ export const SEO_PAGE = /* GraphQL */ `
   }
 `;
 
-export type SitemapKind = 'PRODUCT' | 'CATEGORY' | 'COLLECTION' | 'PET_TYPE' | 'BRAND' | 'PAGE';
+export interface SeoBlogPost {
+  title: string;
+  slug: string;
+  excerpt: string;
+  image_url: string;
+  published_at: string;
+  updated_at: string;
+  seo_title: string;
+  seo_description: string;
+}
+
+export const SEO_BLOG_POST = /* GraphQL */ `
+  query EcommSeoBlogPost($slug: String!) {
+    storeBlogPost(slug: $slug) {
+      title
+      slug
+      excerpt
+      image_url
+      published_at
+      updated_at
+      seo_title
+      seo_description
+    }
+  }
+`;
+
+export interface SeoCombo {
+  name: string;
+  description: string;
+  image_url: string;
+  items: { image_url: string }[];
+}
+
+export const SEO_COMBO = /* GraphQL */ `
+  query EcommSeoCombo($slug: String!) {
+    storeCombo(slug: $slug) {
+      name
+      description
+      image_url
+      items {
+        image_url
+      }
+    }
+  }
+`;
+
+export type SitemapKind = 'PRODUCT' | 'CATEGORY' | 'COLLECTION' | 'PET_TYPE' | 'BRAND' | 'PAGE' | 'BLOG' | 'COMBO';
 
 export const SEO_SITEMAP = /* GraphQL */ `
   query EcommSeoSitemap {

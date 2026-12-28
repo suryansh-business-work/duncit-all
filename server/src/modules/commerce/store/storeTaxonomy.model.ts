@@ -79,11 +79,23 @@ export interface IStoreFacetOption {
   slug: string;
 }
 
+/**
+ * Where a filter's options come from: typed by the operator, the breeds on the
+ * Breeds page, or the colours and sizes the products' own versions come in.
+ */
+export type StoreFacetSource = 'OPTIONS' | 'BREEDS' | 'VARIANTS';
+export const STORE_FACET_SOURCES: StoreFacetSource[] = ['OPTIONS', 'BREEDS', 'VARIANTS'];
+
 /** A filter shoppers narrow a shelf by — Life stage, Breed size, Diet… */
 export interface IStoreFacet extends Document {
   name: string;
   slug: string;
   options: IStoreFacetOption[];
+  source: StoreFacetSource;
+  /** A product with nothing chosen suits every option: a food for all breeds is a food for a Labrador. */
+  blank_suits_all: boolean;
+  /** The pets it is a filter for; empty = every pet. */
+  pet_type_ids: Types.ObjectId[];
   sort_order: number;
   is_active: boolean;
   created_at: Date;
@@ -103,6 +115,9 @@ const facetSchema = new Schema<IStoreFacet>(
     name: { type: String, required: true, trim: true, maxlength: 60 },
     slug: { type: String, required: true, unique: true, trim: true, lowercase: true, maxlength: 80 },
     options: { type: [facetOptionSchema], default: [] },
+    source: { type: String, enum: STORE_FACET_SOURCES, default: 'OPTIONS' },
+    blank_suits_all: { type: Boolean, default: false },
+    pet_type_ids: { type: [Schema.Types.ObjectId], ref: 'StorePetType', default: [] },
     sort_order: { type: Number, default: 0 },
     is_active: { type: Boolean, default: true, index: true },
   },

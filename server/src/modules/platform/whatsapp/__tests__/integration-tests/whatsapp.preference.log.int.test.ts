@@ -38,6 +38,8 @@ describe('table', () => {
         trigger: 'SETTINGS',
         reason: 'PRIVACY',
         reason_at: '2026-11-20T10:05:00.000Z',
+        wording: '',
+        wording_version: '',
         created_at: '2026-11-20T10:00:00.000Z',
       },
     ]);

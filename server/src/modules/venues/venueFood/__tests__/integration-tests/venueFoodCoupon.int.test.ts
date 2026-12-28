@@ -43,7 +43,7 @@ interface VenueTax {
   gst_pct: number;
 }
 
-async function makeVenue(options: { dishes?: Dish[]; discountPct?: number; owner?: Types.ObjectId; tax?: VenueTax } = {}) {
+async function makeVenue(options: { dishes?: Dish[]; discountPct?: number; owner?: Types.ObjectId; tax?: VenueTax; gstin?: string } = {}) {
   const owner = options.owner ?? new Types.ObjectId();
   const account = await PartnerIntegrationModel.create({
     owner_user_id: owner,
@@ -55,6 +55,7 @@ async function makeVenue(options: { dishes?: Dish[]; discountPct?: number; owner
     venue_name: 'Cafe Uno',
     status: 'APPROVED',
     is_active: true,
+    gstin: options.gstin ?? '27ABCDE1234F1Z5',
     offers_food: true,
     food_menu: (options.dishes ?? [{ name: 'Paneer Tikka', price: 240 }]).map((dish) => ({ ...dish, diet: 'VEG' })),
     food_ordering: {
@@ -239,6 +240,16 @@ describe('GST on a placed order', () => {
     // Razorpay is opened for the total WITH the GST added.
     expect(razorpay?.amount).toBe(50400);
     expect(rzp.createRazorpayOrder).toHaveBeenCalledWith(expect.objectContaining({ amountPaise: 50400 }));
+  });
+
+  it('charges no GST at a venue with no GSTIN, whatever Finance or the venue itself set', async () => {
+    await updateFoodTaxDefaults({ tax_mode: 'EXCLUSIVE', gst_pct: 5 }, null);
+    const own = { tax_mode: 'EXCLUSIVE', gst_pct: 18 } as const;
+    for (const venue of [await makeVenue({ gstin: '' }), await makeVenue({ gstin: '', tax: own })]) {
+      const { order, razorpay } = await place(venue);
+      expect(order).toMatchObject({ gst_pct: 0, tax_amount: 0, total: 480 });
+      expect(razorpay?.amount).toBe(48000);
+    }
   });
 
   it('quotes a coupon with the same GST that placing then charges', async () => {

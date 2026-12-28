@@ -105,6 +105,31 @@ export async function assertPodFinanceScope(
   await assertPodsInScope(user, await podIds());
 }
 
+/** A Mongo filter on records carrying a `pod_id`; null when the caller sees every city. */
+export type PodScope = { pod_id: { $in: Types.ObjectId[] } } | null;
+
+const exactly = (text: string) => new RegExp(`^${escapeRegExp(text.trim())}$`, 'i');
+
+/**
+ * What a list or total of booking money must be narrowed to for this caller:
+ * nothing for a platform-wide reader, the pods of their own city or zones for a
+ * city-bound admin. Fail-closed like the writes: no assigned city or zone
+ * matches no pod, and money tied to no pod is not theirs to read.
+ */
+export async function podFinanceReadScope(ctx: GraphQLContext, allowed: readonly string[]): Promise<PodScope> {
+  const user = requireAuth(ctx);
+  if (!isScopedOnly(user, allowed)) return null;
+  const cityName = hasRole(user, ['CITY_ADMIN']) ? norm(user.assigned_city) : '';
+  const zones = hasRole(user, ['ZONAL_ADMIN']) ? (user.assigned_zones ?? []).map(norm).filter(Boolean) : [];
+  const locations = await locationsNamed(cityName);
+  // distinct() skips the soft-delete hook on purpose: a cancelled pod's
+  // payments and refunds stay in the city's books.
+  const ids = await PodModel.distinct('_id', {
+    $or: [{ location_id: { $in: locations.map((loc) => loc._id) } }, { zone_name: { $in: zones.map(exactly) } }],
+  });
+  return { pod_id: { $in: ids as Types.ObjectId[] } };
+}
+
 /**
  * A money write on a venue's own takings (a food-order refund): the venue's
  * city (its Location, or its own city text) must be a CITY_ADMIN's, or its

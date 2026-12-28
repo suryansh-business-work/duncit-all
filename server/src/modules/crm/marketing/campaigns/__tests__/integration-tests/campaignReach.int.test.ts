@@ -18,6 +18,7 @@ import { checkAudience, type CheckInput } from '../../campaignCheck';
 import { accountsBehind, exclusionOf, peopleOf, type CampaignPerson } from '../../campaignPeople';
 import { forgetCampaignSettings, updateCampaignSettings } from '../../campaignSettings.service';
 import { CAMPAIGN_AUDIENCE_KINDS, type CampaignDevice } from '../../campaign.types';
+import { setPromotionalPush } from '@modules/content/marketingConsent/pushPreference.service';
 import { appPlan } from '../../reach/app.reach';
 import { paramsFor, whatsappDetails, whatsappPlan } from '../../reach/whatsapp.reach';
 import type { ReachPlan } from '../../reach/reach.types';
@@ -283,6 +284,19 @@ describe('in the app', () => {
     expect(ios.send.map(({ name }) => name)).toEqual(['Both']);
     expect(ios.skip.map(({ name, reason }) => `${name} ${reason}`).sort()).toEqual(['Android NO_DEVICE', 'Unknown NO_DEVICE', 'Web NO_DEVICE']);
     expect(ios).toMatchObject({ push: { WEB: 0, ANDROID: 0, IOS: 1 }, without_push: 0, accounts: 4 });
+  });
+
+  it('still reaches whoever switched offers off for push, without pushing to them', async () => {
+    const off = await member({ email: 'off@x.com', first_name: 'Off' });
+    const on = await member({ email: 'on@x.com', first_name: 'On' });
+    await phone(off._id, 'android');
+    await phone(on._id, 'android');
+    await setPromotionalPush(String(off._id), false);
+
+    // Android only: the phone still says which device they use, so they stay in the campaign.
+    const reach = await appPlan(await everybody(), { isExcluded: nobodyExcluded, devices: ['ANDROID'] });
+    expect(reach.send.map(({ name }) => name).sort()).toEqual(['Off', 'On']);
+    expect(reach).toMatchObject({ push: { ANDROID: 1 }, without_push: 1 });
   });
 
   it('an account with no name of its own goes by its lead’s', async () => {

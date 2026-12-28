@@ -11,10 +11,12 @@ import {
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { DuncitIconButton } from '@duncit/buttons';
+import { productTermRows, struckMrp } from '@duncit/utils';
 import MomentLightbox from '../../../components/moments/MomentLightbox';
 import BrandDetailDialog from '../BrandDetailDialog';
 import ProductQuantityBar from '../ProductQuantityBar';
 import { PUBLIC_PRODUCT, RECORD_PRODUCT_CLICK, RECORD_PRODUCT_VIEW } from '../queries';
+import { formatDate } from '../../../utils/dateFormat';
 import { selectionKey } from '../../../utils/product-selection';
 import { useTranslation } from '../../../i18n/useTranslation';
 import { deriveProductMedia } from './deriveProductMedia';
@@ -75,7 +77,7 @@ export default function ProductDetailDialog({
   const { images, specs } = deriveProductMedia(product, selectedVariant);
   const description = product?.description || product?.short_description || '';
   const price = selectedVariant?.unit_cost ?? product?.unit_cost ?? 0;
-  const mrp = product?.selling_price ?? 0;
+  const mrp = struckMrp(product, selectedVariant, price);
   const brandId = product?.brand_id ?? null;
   // The pod cap (stocked − sold) bounds every purchase; a variant is further
   // bounded by its own stock.
@@ -119,7 +121,7 @@ export default function ProductDetailDialog({
       <ProductDetailBody
         product={product}
         images={images}
-        specs={specs}
+        specs={[...specs, ...productTermRows(product, { t, formatDate })]}
         price={price}
         mrp={mrp}
         variants={variants}

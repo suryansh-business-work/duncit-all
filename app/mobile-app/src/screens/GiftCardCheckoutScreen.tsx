@@ -37,6 +37,14 @@ export function GiftCardCheckoutScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const route = useRoute<RouteProp<RootStackParamList, 'GiftCardCheckout'>>();
   const selection = route.params.selection;
+  const totals = giftCardPurchaseTotals(
+    {
+      amount: String(selection.amount),
+      quantity: String(selection.quantity),
+      delivery_mode: selection.delivery_mode,
+    },
+    selection.shipping_fee,
+  );
   const {
     finance,
     me,
@@ -47,7 +55,7 @@ export function GiftCardCheckoutScreen() {
     verifyRazorpay,
     confirmingMessage,
     downloadInvoice,
-  } = useGiftCardCheckout(selection);
+  } = useGiftCardCheckout(selection, totals.total);
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -57,14 +65,6 @@ export function GiftCardCheckoutScreen() {
 
   const currency = finance?.currency_symbol ?? '';
   const printed = selection.delivery_mode === 'PHYSICAL';
-  const totals = giftCardPurchaseTotals(
-    {
-      amount: String(selection.amount),
-      quantity: String(selection.quantity),
-      delivery_mode: selection.delivery_mode,
-    },
-    selection.shipping_fee,
-  );
   const totalLabel = formatMoney(currency, totals.total);
   const deliveryForm = useGiftCardDeliveryForm(me);
   const razorpayEnabled = !!finance?.razorpay_enabled;

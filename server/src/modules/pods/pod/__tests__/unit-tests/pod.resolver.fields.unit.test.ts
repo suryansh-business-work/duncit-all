@@ -50,6 +50,11 @@ describe('Pod simple fields', () => {
     expect(Pod.hidden_by_club({ hidden_by_club: undefined })).toBe(false);
   });
 
+  it('totals what every guest pays at the venue', () => {
+    expect(Pod.mandatory_charges_total({ place_charges: [{ label: 'Entry', amount: 200, is_mandatory: true }, { label: 'Locker', amount: 50 }] })).toBe(200);
+    expect(Pod.mandatory_charges_total({})).toBe(0);
+  });
+
   it('reads a pod from before the test flag existed as a real event', () => {
     expect(Pod.is_test({})).toBe(false);
     expect(Pod.is_test({ is_test: true })).toBe(true);

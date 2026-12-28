@@ -23,6 +23,8 @@ import type { GiftCardSelection } from '../gift-cards-page/queries';
 import { CREATE_RAZORPAY_GIFT_CARD_ORDER, DUMMY_GIFT_CARD_CHECKOUT } from './queries';
 
 interface Args {
+  /** The amount on the Pay button: the server refuses to charge anything else. */
+  total: number;
   /** Told what Razorpay said, so the page can explain it and open a ticket. */
   onPaymentFailure: (error: RazorpayErrorLike | null) => void;
 }
@@ -33,7 +35,7 @@ interface Args {
  * gateway is the local fallback. Charged at face value — no coupons, coins or
  * fees, which is why this never touches the checkout session's extras.
  */
-export function useGiftCardPayment({ onPaymentFailure }: Readonly<Args>) {
+export function useGiftCardPayment({ total, onPaymentFailure }: Readonly<Args>) {
   const { t } = useTranslation();
   const { data: financeData, loading: financeLoading } = useQuery<any>(PUBLIC_FINANCE);
   // USER_INFO already holds these fields, so this answers from the cache.
@@ -82,6 +84,7 @@ export function useGiftCardPayment({ onPaymentFailure }: Readonly<Args>) {
       delivery_mode: selection.delivery_mode,
       shipping_address: shipTo,
       amount: selection.amount,
+      expected_total: total,
       recipient_email: selection.recipient_email || null,
       recipient_name: selection.recipient_name || null,
       message: selection.message || null,

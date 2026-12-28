@@ -1,3 +1,5 @@
+import { activeFacets } from './store.facets';
+import { petMenu } from './store.menu';
 import { BrandPickupLocationModel } from '@modules/venues/brandPickupLocation/brandPickupLocation.model';
 import { getFinanceSettings } from '@modules/finance/finance/finance.model';
 import { isRazorpayConfigured } from '@modules/finance/payment/razorpay.gateway';
@@ -8,11 +10,17 @@ import { StoreCollectionModel, StoreHomeSectionModel, pageFilter } from './store
 import { activeOccasionAt, getStoreSettings, type IStoreSettings } from './storeSettings.model';
 import { isPincodeServed, restrictsPincodes } from './storeServiceablePincode.model';
 import { StorePageModel } from './storePage.model';
+import { AUTOSHIP_REMINDER_DAYS } from './storeSubscription.model';
+import { checkoutPolicies } from './store.policyVersions';
 import { StoreProductModel } from './storeProduct.model';
 import { cardsFor, listedFilter, storeCatalogService, type StoreSort } from './store.catalog.service';
 import { findVariant, listingOf, unitPriceOf } from './store.product';
 import { parcelOf } from '@modules/venues/inventory/inventory.packaging';
-import { iso, toObjectId } from './store.shared';
+import { storeBlogPosts } from './store.blog.service';
+import { storeBreeds } from './store.breeds.service';
+import { storeCombos } from './store.combos.service';
+import { storeHomeReviews } from './store.homeReviews.service';
+import { iso, round2, toObjectId } from './store.shared';
 
 /** A lean document of any store collection — only its public fields are read. */
 type Doc = Record<string, any>;
@@ -90,10 +98,13 @@ export async function publicSettingsOut(s: IStoreSettings) {
     prepaid_discount_pct: s.prepaid_discount_pct,
     min_order_value: s.min_order_value,
     free_shipping_above: s.free_shipping_above,
+    flat_shipping_fee: s.flat_shipping_fee,
+    ...(await checkoutPolicies(s)),
     max_qty_per_line: s.max_qty_per_line,
     autoship_enabled: s.autoship_enabled,
     autoship_discount_pct: s.autoship_discount_pct,
     autoship_frequencies: s.autoship_frequencies,
+    autoship_reminder_days: AUTOSHIP_REMINDER_DAYS,
     returns_enabled: s.returns_enabled,
     return_window_days: s.return_window_days,
     return_reasons: s.return_reasons,
@@ -182,6 +193,19 @@ async function sliderProducts(section: Doc) {
   return { products: page.items, collection: null, category: null };
 }
 
+async function livePets() {
+  const pets = await StorePetTypeModel.find({ is_active: true }).sort({ sort_order: 1, name: 1 }).lean();
+  return pets.map(petOut);
+}
+
+/** New arrivals, then bestsellers; a tab with nothing in it is left out. */
+async function productTabs(limit: number) {
+  const tabs = await Promise.all(
+    (['NEWEST', 'BESTSELLING'] as const).map(async (source) => ({ source, products: (await storeCatalogService.search({ sort: source, page_size: limit })).items }))
+  );
+  return tabs.filter((tab) => tab.products.length > 0);
+}
+
 /** The categories a CATEGORY_GRID or CATEGORY_ICONS block shows: the picked ones, else the top level. */
 async function sectionCategories(section: Doc) {
   const filter = section.category_ids?.length
@@ -204,6 +228,9 @@ async function linkedProducts(items: { link: string }[]) {
   return cardsFor(await StoreProductModel.find(listedFilter({ 'store.slug': { $in: slugs } })).lean());
 }
 
+/** A typed "Bestseller" tag is a claim nobody checked: units sold decide that, so it is never shown. */
+const honestTag = (eyebrow: string) => (/best\W*sell/i.test(eyebrow) ? '' : eyebrow);
+
 /** A home-page block with whatever it points at resolved. */
 async function resolveSection(section: Doc) {
   const base = {
@@ -213,11 +240,14 @@ async function resolveSection(section: Doc) {
     subtitle: section.subtitle ?? '',
     items: (section.items ?? []).map((i: any) => ({
       id: String(i._id ?? ''),
-      eyebrow: i.eyebrow ?? '',
+      eyebrow: honestTag(i.eyebrow ?? ''),
       title: i.title ?? '',
       subtitle: i.subtitle ?? '',
       image_url: i.image_url ?? '',
       mobile_image_url: i.mobile_image_url ?? '',
+      dark_image_url: i.dark_image_url ?? '',
+      dark_mobile_image_url: i.dark_mobile_image_url ?? '',
+      video_url: i.video_url ?? '',
       cta_label: i.cta_label ?? '',
       link: i.link ?? '',
     })),
@@ -226,13 +256,18 @@ async function resolveSection(section: Doc) {
     categories: [] as any[],
     pet_types: [] as any[],
     brands: [] as any[],
+    tabs: [] as Awaited<ReturnType<typeof productTabs>>,
+    posts: [] as Awaited<ReturnType<typeof storeBlogPosts>>,
+    reviews: [] as Awaited<ReturnType<typeof storeHomeReviews>>,
+    combos: [] as Awaited<ReturnType<typeof storeCombos>>,
+    breeds: [] as Awaited<ReturnType<typeof storeBreeds>>,
     discount_tiers: (section.discount_tiers ?? []) as number[],
     ends_at: iso(section.ends_at),
   };
   switch (section.kind) {
     case 'FLASH_SALE': {
       // The storefront asks for each tab's products itself (storeSearch with
-      // on_sale + min_discount_pct), so only the scope travels here.
+      // flash_sale + min_discount_pct), so only the scope travels here.
       const collection = section.collection_id
         ? await StoreCollectionModel.findOne({ _id: section.collection_id, is_active: true }).lean()
         : null;
@@ -255,8 +290,20 @@ async function resolveSection(section: Doc) {
         products: page.items,
       };
     }
-    case 'CATEGORY_GRID':
+    case 'PRODUCT_TABS':
+      return { ...base, tabs: await productTabs(section.product_limit) };
+    case 'BLOG':
+      return { ...base, posts: await storeBlogPosts(8) };
+    case 'REVIEWS':
+      return { ...base, reviews: await storeHomeReviews() };
+    case 'COMBOS':
+      return { ...base, combos: await storeCombos(section.product_limit) };
+    case 'BREEDS':
+      return { ...base, breeds: await storeBreeds(section.product_limit) };
     case 'CATEGORY_ICONS':
+      // Circles the operator built (own picture and link each) replace the category list.
+      return base.items.length > 0 ? base : { ...base, categories: await sectionCategories(section) };
+    case 'CATEGORY_GRID':
       return { ...base, categories: await sectionCategories(section) };
     case 'PRODUCT_SLIDER': {
       const slider = await sliderProducts(section);
@@ -269,14 +316,17 @@ async function resolveSection(section: Doc) {
     }
     case 'PRODUCT_FEATURE':
       return { ...base, products: await storeCatalogService.productsByIds((section.product_ids ?? []).slice(0, 1).map(String)) };
+    case 'HERO_SLIDER':
     case 'PROMO_BANNERS':
       return { ...base, products: await linkedProducts(base.items) };
     case 'PET_TYPES': {
       // Tiles the operator built (own picture + link each) replace the pet-type list.
       if (base.items.length > 0) return base;
-      const pets = await StorePetTypeModel.find({ is_active: true }).sort({ sort_order: 1, name: 1 }).lean();
-      return { ...base, pet_types: pets.map(petOut) };
+      return { ...base, pet_types: await livePets() };
     }
+    case 'TRUST_BAND':
+      // The first two pets stand at its sides.
+      return { ...base, pet_types: (await livePets()).slice(0, 2) };
     case 'BRANDS':
       return { ...base, brands: await shelfBrands(24) };
     default:
@@ -294,14 +344,16 @@ export const storeStorefrontService = {
   },
 
   async navigation() {
-    const [pets, categories, collections, pages] = await Promise.all([
+    const [pets, categories, collections, pages, facets] = await Promise.all([
       StorePetTypeModel.find({ is_active: true }).sort({ sort_order: 1, name: 1 }).lean(),
       StoreCategoryModel.find({ is_active: true }).sort({ sort_order: 1, name: 1 }).lean(),
       StoreCollectionModel.find({ is_active: true }).sort({ sort_order: 1, name: 1 }).lean(),
       StorePageModel.find({ is_active: true, show_in_footer: true }).sort({ sort_order: 1, title: 1 }).lean(),
+      activeFacets(),
     ]);
     return {
       pet_types: pets.map(petOut),
+      pet_menus: await Promise.all(pets.map((pet) => petMenu(pet, facets))),
       categories: categoryTree(categories),
       collections: collections.map((c) => ({
         id: String(c._id),
@@ -398,6 +450,7 @@ export const storeStorefrontService = {
       etd: '',
       courier_name: '',
       cod_available: false,
+      delivery_charge: null as number | null,
     };
     if (!/^\d{6}$/.test(clean)) return empty;
     // The operator's own list answers before the courier is asked.
@@ -411,6 +464,8 @@ export const storeStorefrontService = {
     if (!warehouse?.pincode) return empty;
     const variant = findVariant(product as any, variantId ?? '');
     const parcel = parcelOf(product, variant);
+    const { price } = unitPriceOf(product as any, variant);
+    const free = settings.free_shipping_above > 0 && price >= settings.free_shipping_above;
     const lane = {
       pickupPincode: String(warehouse.pincode),
       deliveryPincode: clean,
@@ -418,7 +473,7 @@ export const storeStorefrontService = {
       lengthCm: parcel.length_cm,
       breadthCm: parcel.breadth_cm,
       heightCm: parcel.height_cm,
-      declaredValue: unitPriceOf(product as any, variant).price,
+      declaredValue: price,
     };
     const codAllowed =
       settings.cod_enabled && listingOf(product).cod_available && !settings.cod_blocked_pincodes.includes(clean);
@@ -434,6 +489,7 @@ export const storeStorefrontService = {
         etd: prepaid?.etd ?? '',
         courier_name: prepaid?.courier_name ?? '',
         cod_available: !!cod,
+        delivery_charge: prepaid ? round2(free ? 0 : prepaid.freight_charge) : null,
       };
     } catch (error) {
       logs.server.warn('store', 'deliveryCheck', { error, pincode: clean });
@@ -444,13 +500,15 @@ export const storeStorefrontService = {
   /** Every public URL key, for the storefront's sitemap.xml. */
   async sitemap() {
     const brandIds = await StoreProductModel.distinct('brand_id', listedFilter({ brand_id: { $ne: null } }));
-    const [products, categories, collections, pets, brands, pages] = await Promise.all([
+    const [products, categories, collections, pets, brands, pages, posts, combos] = await Promise.all([
       StoreProductModel.find(listedFilter()).select('store.slug updated_at').lean(),
       StoreCategoryModel.find({ is_active: true }).select('slug updated_at').lean(),
       StoreCollectionModel.find({ is_active: true }).select('slug updated_at').lean(),
       StorePetTypeModel.find({ is_active: true }).select('slug updated_at').lean(),
       StoreBrandModel.find({ _id: { $in: brandIds }, is_active: true }).select('slug updated_at').lean(),
       StorePageModel.find({ is_active: true }).select('slug updated_at').lean(),
+      storeBlogPosts(),
+      storeCombos(),
     ]);
     const row = (kind: string) => (d: any) => ({
       kind,
@@ -464,6 +522,8 @@ export const storeStorefrontService = {
       ...pets.map(row('PET_TYPE')),
       ...brands.map(row('BRAND')),
       ...pages.map(row('PAGE')),
+      ...posts.map((post) => ({ kind: 'BLOG', slug: post.slug, updated_at: post.updated_at })),
+      ...combos.map((combo) => ({ kind: 'COMBO', slug: combo.slug, updated_at: null })),
     ].filter((r) => r.slug);
   },
 

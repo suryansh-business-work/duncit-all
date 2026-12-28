@@ -42,7 +42,7 @@ describe('buildNav — every studio is grouped the same way', () => {
   it('lists each Venue group’s options in the agreed order', () => {
     const nav = buildNav(['VENUE_OWNER'], { autoPods: true });
     expect(childRoutes(nav, 'studioMenu.group.venues')).toEqual([
-      '/register-venue', '/venues/plans', '/venues/type-capacity', '/venues/amenities', '/venues/leaves', '/venues/fees',
+      '/register-venue', '/venues/plans', '/venues/features', '/venues/type-capacity', '/venues/amenities', '/venues/leaves', '/venues/fees',
       '/venues/price-rules', '/venues/settings', '/venues/publish', '/venues/banner-kit', '/verification',
     ]);
     expect(childRoutes(nav, 'studioMenu.group.pods')).toEqual([
@@ -149,13 +149,13 @@ describe('buildNav — the MCP, Help, Gig Jobs and Earn tail', () => {
     for (const nav of [buildNav([]), buildNav(['HOST']), buildNav(['VENUE_OWNER']), buildNav(['ECOMM_MANAGER'], { products: true })]) {
       expect(keysOf(nav.slice(-tailKeys.length))).toEqual(tailKeys);
     }
-    expect(tailKeys).toEqual(['partners.mcp.nav', 'studioMenu.group.help', 'studioMenu.group.gigs', 'studioMenu.shared.earn']);
+    expect(tailKeys).toEqual(['studioMenu.shared.mcp', 'studioMenu.group.help', 'studioMenu.group.gigs', 'studioMenu.shared.earn']);
   });
 
   it('puts MCP right before Help, as one link to the MCP page with its hint', () => {
     const nav = buildNav(['VENUE_OWNER']);
-    const mcp = nav.findIndex((item) => item.labelKey === 'partners.mcp.nav');
-    expect(nav[mcp]).toMatchObject({ to: '/mcp', icon: 'hub', captionKey: 'partners.mcp.navHint' });
+    const mcp = nav.findIndex((item) => item.labelKey === 'studioMenu.shared.mcp');
+    expect(nav[mcp]).toMatchObject({ to: '/mcp', icon: 'hub', captionKey: 'studioMenu.shared.mcpHint' });
     expect(nav[mcp].children).toBeUndefined();
     expect(nav[mcp + 1].labelKey).toBe('studioMenu.group.help');
   });

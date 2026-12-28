@@ -1,7 +1,7 @@
 /** The details drawer a row opens: what, who, where, how and why — and what it says when there is nothing to show. */
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, screen, within } from '@testing-library/react';
 import type { MockedResponse } from '@apollo/client/testing';
 import { MailPreferenceDetails, WaPreferenceDetails } from '../../src/pages/mail-preferences-page/details';
 import { MAIL_PREFERENCE_LOG_DETAIL, WA_PREFERENCE_LOG_DETAIL } from '../../src/pages/mail-preferences-page/queries';
@@ -59,6 +59,16 @@ describe('an email change', () => {
     expect(await fact('How')).toHaveTextContent('The unsubscribe link in an email');
     expect(await fact('Why')).toHaveTextContent('Not useful to me');
     expect(screen.queryByText('Came from')).not.toBeInTheDocument();
+  });
+
+  it('shows the words they agreed to, and no such line when none were kept', async () => {
+    const wording = 'Send me offers and news by email.';
+    openMail(makeMailPreferenceDetail({ log: makeMailPreferenceLogRow({ enabled: true, wording }) }));
+    expect(await fact('Agreed to')).toHaveTextContent(wording);
+    cleanup();
+    openMail(makeMailPreferenceDetail());
+    await fact('Who');
+    expect(screen.queryByText('Agreed to')).not.toBeInTheDocument();
   });
 
   it('names the campaign it came from', async () => {

@@ -47,6 +47,7 @@ export {
   type AiUsageRequestDialogProps,
   type AiUsageSectionProps,
 } from './ai-usage-request';
+export { default as LegalDetailsForm, type LegalDetailsFormProps } from './LegalDetailsForm';
 export {
   default as FormField,
   type FormFieldProps,

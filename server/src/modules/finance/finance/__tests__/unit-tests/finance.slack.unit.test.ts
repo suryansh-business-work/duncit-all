@@ -17,6 +17,7 @@ jest.mock('../../finance.model', () => ({
 
 import {
   announceBackoutRefundDue,
+  announceBackoutRefundReminder,
   announceBookingFailed,
   announceExpenseClaim,
   announcePaymentClaim,
@@ -413,6 +414,20 @@ describe('announceBackoutRefundDue', () => {
       { label: F('amount'), value: '₹200.00' },
       { label: F('pod'), value: null },
     ]);
+  });
+});
+
+describe('announceBackoutRefundReminder', () => {
+  it('asks for the same refund again, with the day to pay it by', async () => {
+    const due = { _id: 'b3', backout_no: 'BO-3', payment_amount: 200, refund_due_at: new Date('2026-12-30T06:00:00Z') };
+    announceBackoutRefundReminder(due, 'Pottery');
+    const notice = await queued();
+    expect(notice).toMatchObject({ event: 'FINANCE_BACKOUT_REFUND_DUE', reference: 'BO-3', path: '/backout-refunds/b3' });
+    expect(notice.summary).toMatch(/^Not refunded yet\. Pay it by .*30.*2026\.$/);
+    expect(notice.fields[0]).toEqual({ label: F('amount'), value: '₹200.00' });
+    queueSlackAlert.mockClear();
+    announceBackoutRefundReminder({ ...due, refund_amount: 150 }, null);
+    expect((await queued()).fields[0].value).toBe('₹150.00');
   });
 });
 

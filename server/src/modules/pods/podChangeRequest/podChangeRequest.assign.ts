@@ -12,6 +12,7 @@ import { assertActiveHost, resolveVenueLocation } from '@modules/pods/pod/pod.se
 import { podAuditService } from '@modules/pods/podAudit/podAudit.service';
 import { changeRequestFail } from './podChangeRequest.common';
 import { notifyPodRescheduled } from '@modules/pods/pod/pod.rescheduleNotify';
+import { offerScheduleChoice } from '@modules/pods/podMember/podMember.scheduleChange';
 import { notifyAttendeesOfVenueChange } from './podChangeRequest.notify';
 import type { IPodChangeOffer, IPodChangeRequest } from './podChangeRequest.model';
 import { appDateTime } from '@utils/app-time';
@@ -149,7 +150,8 @@ async function replaceVenue(
     before,
     note: `Change request ${request.change_request_no}: venue moved to ${venue!.venue_name} (${when})`,
   });
-  await notifyAttendeesOfVenueChange(pod, venue!.venue_name ?? '', when);
+  const choiceFor = await offerScheduleChoice(pod, before);
+  await notifyAttendeesOfVenueChange(pod, venue!.venue_name ?? '', when, choiceFor);
   // The in-app row above reaches only someone with the app open; a guest who
   // is not looking would still turn up at the old venue.
   await notifyPodRescheduled(pod, { inApp: false });

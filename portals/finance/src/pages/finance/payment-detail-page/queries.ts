@@ -172,6 +172,13 @@ export const PAYMENT_DETAIL_FIELDS = gql`
         created_at
       }
     }
+    reversal {
+      id
+      payouts {
+        release_id
+        amount
+      }
+    }
   }
 `;
 
@@ -393,6 +400,12 @@ export interface PaymentRefundSection {
   events: PaymentEvent[];
 }
 
+/** A payout already made for the payment's pod. */
+export interface ReleasedPayout {
+  release_id: string;
+  amount: number;
+}
+
 export interface PaymentDetail {
   payment: DetailPayment;
   finalize_state: string;
@@ -415,4 +428,6 @@ export interface PaymentDetail {
   coins_earned: number;
   /** Every refund the payment has seen, one section per kind, in the server's order. Optional so older fixtures stay valid. */
   refunds?: PaymentRefundSection[] | null;
+  /** The record of a Finance refund, with what the pod had already paid out by then. */
+  reversal?: { id: string; payouts: ReleasedPayout[] } | null;
 }

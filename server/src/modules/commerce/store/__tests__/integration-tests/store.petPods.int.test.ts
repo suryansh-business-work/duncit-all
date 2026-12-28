@@ -100,6 +100,7 @@ describe('storePetPods', () => {
       place: 'High Tails Pet Cafe, Gomti Nagar, Lucknow',
       price: 746,
       sold_out: true,
+      ended: false,
       perks: ['Water bowls'],
       club_slug: 'pawfect',
       pod_slug: 'meetup',
@@ -115,6 +116,21 @@ describe('storePetPods', () => {
       locality: 'Gomti Nagar',
       city: 'Lucknow',
     });
+  });
+});
+
+describe('storePetPods with the past', () => {
+  it('shows the latest pods that are over, marked so, only while nothing is coming up', async () => {
+    const paws = await seedClub('pawfect');
+    await pickClubs(['pawfect']);
+    await seedPod(paws, { pod_id: 'long-ago', pod_date_time: new Date(Date.now() - 9 * HOUR) });
+    await seedPod(paws, { pod_id: 'just-over', pod_date_time: new Date(Date.now() - HOUR) });
+
+    expect(await storePetPods()).toEqual([]);
+    expect((await storePetPods(5, true)).map((pod) => [pod.pod_slug, pod.ended])).toEqual([['just-over', true], ['long-ago', true]]);
+
+    await seedPod(paws, { pod_id: 'soon', pod_date_time: new Date(Date.now() + HOUR) });
+    expect((await storePetPods(5, true)).map((pod) => [pod.pod_slug, pod.ended])).toEqual([['soon', false]]);
   });
 });
 

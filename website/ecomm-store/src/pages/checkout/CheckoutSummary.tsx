@@ -1,11 +1,13 @@
 import { Stack, Typography } from '@mui/material';
 import { Loader } from '@duncit/ui';
 
-import { OrderedItem } from '../../components/OrderedItem';
+import { CartSetBox } from '../../components/cart/CartSetBox';
+import { splitCart } from '../../components/cart/cartSets';
 import { SummaryPanel, SummaryRow } from '../../components/SummaryPanel';
 import type { StoreCart } from '../../graphql/cart';
 import { useMoney } from '../../lib/money';
 import { useStoreT } from '../../i18n';
+import { CheckoutItem } from './CheckoutItem';
 import { QuoteSummary } from './payment-step/QuoteSummary';
 import type { CheckoutQuoteState } from './useCheckoutQuote';
 
@@ -14,18 +16,23 @@ export function CheckoutSummary({ cart, quoteState }: Readonly<{ cart: StoreCart
   const { t } = useStoreT();
   const money = useMoney();
   const { quote, loading } = quoteState;
-  const lines = quote?.lines ?? cart.lines;
+  const { sets, loose } = splitCart(quote?.lines ?? cart.lines, cart.sets);
   return (
     <SummaryPanel title={t('ecommStore.checkout.summary')}>
       <Stack component="ul" sx={{ listStyle: 'none', p: 0, m: 0, mb: '20px', gap: '20px' }}>
-        {lines.map((line) => (
-          <OrderedItem
-            key={`${line.product_id}:${line.variant_id}`}
-            name={line.name || t('ecommStore.cart.unnamed')}
-            detail={[line.variant_label, t('ecommStore.order.qty', { vars: { qty: line.quantity } })].filter(Boolean).join(', ')}
-            image={line.image_url}
-            total={money(line.line_total)}
-          />
+        {sets.map(({ set, rows }) => (
+          <li key={set.combo_id}>
+            <CartSetBox set={set} saving={cart.combos.find((c) => c.combo_id === set.combo_id)?.saving ?? 0}>
+              <Stack component="ul" sx={{ listStyle: 'none', p: '14px', m: 0, gap: '16px' }}>
+                {rows.map((row) => (
+                  <CheckoutItem key={`${row.line.product_id}:${row.line.variant_id}`} {...row} />
+                ))}
+              </Stack>
+            </CartSetBox>
+          </li>
+        ))}
+        {loose.map((line) => (
+          <CheckoutItem key={`${line.product_id}:${line.variant_id}`} line={line} own={0} elsewhere={0} />
         ))}
       </Stack>
       {loading ? <Loader variant="inline" label={t('ecommStore.checkout.pricing')} showLabel /> : null}

@@ -32,6 +32,8 @@ import { askDuncitDemos } from './utils/ask-duncit';
 import { venueKitDemos } from './utils/venue-kit';
 import { strategicNearbyDemos } from './utils/strategic-nearby';
 import { venueLiveDemos } from './utils/venue-live';
+import { partnerMcpConnectDemos } from './utils/partner-mcp-connect';
+import { venueSetupDemos } from './utils/venue-setup';
 import { venuePlansDemos } from './utils/venue-plans';
 import { screenScrollDemos } from './utils/screen-scroll';
 import { productDomainsDemos } from './utils/product-domains';
@@ -78,6 +80,8 @@ export default defineDemos('utils', [
   ...venueKitDemos,
   ...strategicNearbyDemos,
   ...venueLiveDemos,
+  ...venueSetupDemos,
+  ...partnerMcpConnectDemos,
   ...venuePlansDemos,
   ...screenScrollDemos,
   ...productDomainsDemos,

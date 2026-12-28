@@ -1,11 +1,11 @@
 import { useQuery } from '@apollo/client/react';
-import { Link as RouterLink } from 'react-router';
+import { Link as RouterLink, useNavigate } from 'react-router';
 import { Alert, Box, Card, MenuItem, Stack, TextField, Typography } from '@mui/material';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import EventAvailableIcon from '@mui/icons-material/EventAvailable';
 import StorefrontIcon from '@mui/icons-material/Storefront';
 import { DuncitButton } from '@duncit/buttons';
-import { UpcomingBookings } from '@duncit/availability-calendar';
+import { UpcomingBookings, VenueSetupCard } from '@duncit/availability-calendar';
 import { DuncitDashboard, type DashboardWidget } from '@duncit/dashboard';
 import { emptyVenueOwnerStats } from '@duncit/utils';
 import { MY_VENUES } from '../register-venue-page/queries';
@@ -34,6 +34,7 @@ const PICKER_SX = {
 
 export default function VenueDashboardPage() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const venuesQuery = useQuery<any>(MY_VENUES, { fetchPolicy: 'cache-and-network' });
   const venues = venuesQuery.data?.myVenues ?? [];
   // Opens on the venue picked last on any venue page; "All venues" stays a choice.
@@ -138,6 +139,10 @@ export default function VenueDashboardPage() {
           </Card>
 
           {statsQuery.error && <Alert severity="error">{statsQuery.error.message}</Alert>}
+
+          {filter.venueIdOrNull && (
+            <VenueSetupCard venueId={filter.venueIdOrNull} onOpen={(target) => navigate(target.portal)} />
+          )}
 
           {!venuesQuery.loading && venues.length === 0 && (
             <Alert severity="info" action={<DuncitButton component={RouterLink} to="/register-venue/new" size="small">{t('partners.venueDashboardPage.registerVenue')}</DuncitButton>}>

@@ -1,3 +1,7 @@
+import type { StoreBanner } from '../../graphql/banners';
+import type { StoreBlogCard } from '../../graphql/blog';
+import type { StoreBreed } from '../../graphql/breeds';
+import type { StoreCombo } from '../../graphql/combo-fields';
 import type { StoreCart, StoreCartLine, StoreCheckoutQuote } from '../../graphql/cart';
 import type { StoreHomeSection, StoreHomeSectionKind, StoreProductCard, StoreSearchPage, StoreSectionItem } from '../../graphql/catalog';
 import type { StoreOrder } from '../../graphql/orders';
@@ -12,9 +16,9 @@ const typed = (name: string) => ({ __typename: name });
 
 export const PET = { id: 'pet-dogs', name: 'Dogs', slug: 'dogs', icon_url: '', image_url: 'https://img.test/dogs.jpg', description: '', __typename: 'StorePetType' };
 
-export const aisle = (id: string, name: string, children: StoreCategoryNode[] = []): StoreCategoryNode => ({ id, name, slug: id, pet_type_ids: [PET.id], show_in_menu: true, children, ...typed('StoreCategoryNode') });
+export const aisle = (id: string, name: string, children: StoreCategoryNode[] = []): StoreCategoryNode => ({ id, name, slug: id, image_url: '', pet_type_ids: [PET.id], show_in_menu: true, children, ...typed('StoreCategoryNode') });
 
-export const NAVIGATION = { pet_types: [PET], categories: [aisle('dog-food', 'Dog food'), aisle('dog-gear', 'Dog accessories')], collections: [], pages: [], __typename: 'StoreNavigation' };
+export const NAVIGATION = { pet_types: [PET], categories: [aisle('dog-food', 'Dog food'), aisle('dog-gear', 'Dog accessories')], collections: [], pages: [], pet_menus: [], __typename: 'StoreNavigation' };
 
 export const SETTINGS = {
   store_enabled: true,
@@ -35,6 +39,9 @@ export const SETTINGS = {
   prepaid_discount_pct: 0,
   min_order_value: 0,
   free_shipping_above: 499,
+  flat_shipping_fee: 79,
+  terms_hash: 'terms-1',
+  checkout_policies: [] as { slug: string; title: string }[],
   max_qty_per_line: 10,
   returns_enabled: true,
   return_window_days: 7,
@@ -55,6 +62,7 @@ export const SETTINGS = {
   autoship_enabled: false,
   autoship_discount_pct: 0,
   autoship_frequencies: [] as number[],
+  autoship_reminder_days: 3,
   serviceable_pincodes_enabled: false,
   dummy_mode: false,
   active_occasion: null as unknown,
@@ -72,21 +80,23 @@ export const card = (id: string, over: Partial<StoreProductCard> = {}): StorePro
     price: 499,
     mrp: 749,
     discount_pct: 33,
+    lowest_price_30d: 749,
     has_variants: false,
     lead_variant_id: '',
     in_stock: true,
     low_stock: false,
-    badge: '',
+    is_bestseller: false,
     rating: 0,
     rating_count: 0,
     offer_text: '',
+    options: [],
     ...typed('StoreProductCard'),
     ...over,
   });
 
 export const cards = (count: number, prefix = 'item'): StoreProductCard[] => Array.from({ length: count }, (_, i) => card(`${prefix}-${i + 1}`));
 
-export const sectionItem = (id: string, over: Partial<StoreSectionItem> = {}): StoreSectionItem => ({ id, eyebrow: '', title: '', subtitle: '', image_url: '', mobile_image_url: '', cta_label: '', link: '', ...typed('StoreSectionItem'), ...over });
+export const sectionItem = (id: string, over: Partial<StoreSectionItem> = {}): StoreSectionItem => ({ id, eyebrow: '', title: '', subtitle: '', image_url: '', mobile_image_url: '', dark_image_url: '', dark_mobile_image_url: '', video_url: '', cta_label: '', link: '', ...typed('StoreSectionItem'), ...over });
 
 export const section = (kind: StoreHomeSectionKind, over: Partial<StoreHomeSection> = {}): StoreHomeSection => ({
     id: `section-${kind}`,
@@ -101,6 +111,11 @@ export const section = (kind: StoreHomeSectionKind, over: Partial<StoreHomeSecti
     brands: [],
     discount_tiers: [],
     ends_at: null,
+    tabs: [],
+    posts: [],
+    reviews: [],
+    combos: [],
+    breeds: [],
     ...typed('StoreHomeSection'),
     ...over,
   });
@@ -112,6 +127,7 @@ export const petPod = (id: string, over: Partial<StorePetPod> = {}): StorePetPod
   image_url: `https://img.test/${id}.jpg`,
   starts_at: '2027-01-09T10:30:00.000Z',
   ends_at: '2027-01-09T11:30:00.000Z',
+  ended: false,
   place: 'High Tails Pet Cafe, Lucknow',
   price: 746,
   sold_out: false,
@@ -130,6 +146,7 @@ export const searchPage = (items: StoreProductCard[], over: Partial<StoreSearchP
     sort: 'RELEVANCE',
     price_min: 69,
     price_max: 1299,
+    on_sale_count: 3,
     brands: [],
     facets: [],
     pet_types: [],
@@ -154,6 +171,7 @@ export const cartLine = (id: string, over: Partial<StoreCartLine> = {}): StoreCa
   line_total: 499,
   available: 40,
   max_qty: 10,
+  set_quantity: 0,
   cod_available: true,
   issue: null,
   ...over,
@@ -164,6 +182,7 @@ export const cartOf = (lines: StoreCartLine[], over: Partial<StoreCart> = {}): S
   return {
     id: 'cart-1',
     lines,
+    sets: [],
     item_count: lines.reduce((sum, line) => sum + line.quantity, 0),
     items_total: itemsTotal,
     mrp_total: itemsTotal,
@@ -171,6 +190,8 @@ export const cartOf = (lines: StoreCartLine[], over: Partial<StoreCart> = {}): S
     coupon_code: '',
     coupon_discount: 0,
     coupon_error: null,
+    combo_discount: 0,
+    combos: [],
     free_shipping_above: 499,
     amount_to_free_shipping: Math.max(0, 499 - itemsTotal),
     min_order_value: 0,
@@ -189,6 +210,8 @@ export const quoteOf = (cart: StoreCart, over: Partial<StoreCheckoutQuote> = {})
   coupon_code: '',
   coupon_discount: 0,
   coupon_error: null,
+  combo_discount: 0,
+  combos: [],
   prepaid_discount: 0,
   shipping_total: 0,
   shipping_quoted: true,
@@ -217,6 +240,8 @@ export const variant = (label: string, over: Partial<StoreVariant> = {}): StoreV
     price: 275,
     mrp: 290,
     discount_pct: 5,
+    lowest_price_30d: 290,
+    sale_ends_at: null,
     available: 40,
     in_stock: true,
     images: [],
@@ -224,8 +249,12 @@ export const variant = (label: string, over: Partial<StoreVariant> = {}): StoreV
     ...over,
   });
 
+export const NO_FACTS = { seller: '', manufacturer: '', importer: '', country_of_origin: '', net_quantity: '', best_before: '', shelf_life_days: null, customer_care: '', return_shipping: '', ...typed('StoreProductFacts') };
+
 export const product = (over: Partial<StoreProduct> = {}): StoreProduct => ({
-    ...card('puppy', { title: 'Puppy Chicken, Egg & Milk', price: 275, mrp: 290, discount_pct: 5 }),
+    ...card('puppy', { title: 'Puppy Chicken, Egg & Milk', price: 275, mrp: 290, discount_pct: 5, lowest_price_30d: 290 }),
+    sale_ends_at: null,
+    facts: NO_FACTS,
     short_description: '',
     available: 40,
     images: ['https://img.test/a.jpg', 'https://img.test/b.jpg'],
@@ -284,5 +313,66 @@ export const order = (over: Partial<StoreOrder> = {}): StoreOrder => ({
   can_cancel: false,
   can_return: false,
   return_deadline: null,
+  ...over,
+});
+
+/** A strip or page banner, as the operator's plainest one comes back. */
+export const banner = (id: string, over: Partial<StoreBanner> = {}): StoreBanner => ({
+  id,
+  kind: 'STRIP',
+  dismissible: true,
+  theme: 'INK',
+  text: `Strip ${id}`,
+  icon: 'NONE',
+  link: '',
+  link_label: '',
+  terms_link: '',
+  terms_label: '',
+  animation: 'NONE',
+  marquee_speed: 'NORMAL',
+  marquee_direction: 'LEFT',
+  pages: [],
+  position: 'TOP',
+  style: 'PLAIN',
+  heading: `Banner ${id}`,
+  body: '',
+  image_url: '',
+  mobile_image_url: '',
+  dark_image_url: '',
+  dark_mobile_image_url: '',
+  image_alt: '',
+  ...typed('StoreBanner'),
+  ...over,
+});
+
+export const blogPost = (slug: string, over: Partial<StoreBlogCard> = {}): StoreBlogCard => ({
+  id: slug,
+  title: `Post ${slug}`,
+  slug,
+  topic: 'Food',
+  excerpt: 'Short and useful.',
+  image_url: `https://img.test/${slug}.webp`,
+  dark_image_url: '',
+  image_alt: 'A dog eating',
+  minutes: 2,
+  published_at: '2026-12-20T10:00:00.000Z',
+  ...typed('StoreBlogPost'),
+  ...over,
+});
+
+export const breed = (id: string, over: Partial<StoreBreed> = {}): StoreBreed => ({ id, name: id, pet: 'DOG', image_url: `https://img.test/${id}.jpg`, votes: 0, ...typed('StoreBreed'), ...over });
+
+export const combo = (id: string, over: Partial<StoreCombo> = {}): StoreCombo => ({
+  id,
+  slug: id,
+  name: 'Puppy starter',
+  description: '',
+  image_url: '',
+  items: ['food', 'bowl'].map((product_id) => ({ product_id, variant_id: '', variant_label: '', name: `Puppy ${product_id}`, slug: product_id, image_url: '', quantity: 1, unit_price: 100, ...typed('StoreCartLine') })),
+  items_total: 358,
+  price: 323,
+  saving: 35,
+  available: true,
+  ...typed('StoreCombo'),
   ...over,
 });

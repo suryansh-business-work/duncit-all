@@ -105,7 +105,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-/** A studio's catalogue as the apps list it — every option, in group order — then Help, Gig Jobs and Earn.
+/** A studio's catalogue as the apps list it — every option, in group order — then MCP, Help, Gig Jobs and Earn.
  * Venue Smart's options stay hidden here: none of their flags is on until the server says so. */
 const appOptionIds = (mode: PartnerStudioMode) => [
   ...STUDIO_OPTION_LIST[mode].filter((option) => !option.featureFlags).map((option) => `studio-option-${option.key}`),
@@ -127,7 +127,7 @@ describe('StudioOptionsPage', () => {
     ['HOST', ['HOST']],
     ['CLUB', ['CLUB_ADMIN']],
     ['ECOMM', ['ECOMM_MANAGER']],
-  ] as const)('lists the %s options in the shared catalogue’s groups and order, then Help, Gig Jobs and Earn', (mode, roles) => {
+  ] as const)('lists the %s options in the shared catalogue’s groups and order, then MCP, Help, Gig Jobs and Earn', (mode, roles) => {
     renderPage(mode, [...roles]);
     expect(renderedRows()).toEqual(appOptionIds(mode));
   });
@@ -148,7 +148,7 @@ describe('StudioOptionsPage', () => {
   it('heads each group as the Partner sidebar does, and folds a group away on tap', () => {
     renderPage('VENUE', ['VENUE_OWNER']);
     const headings = screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent);
-    expect(headings).toEqual(['Insights', 'Venues', 'Pods', 'Requests', 'Food', 'Finance', 'Help', 'Gig Jobs', 'Earn']);
+    expect(headings).toEqual(['Insights', 'Venues', 'Pods', 'Requests', 'Food', 'Finance', 'AI assistant', 'Help', 'Gig Jobs', 'Earn']);
     const toggle = screen.getByTestId('studio-group-food-toggle');
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
     fireEvent.click(toggle);

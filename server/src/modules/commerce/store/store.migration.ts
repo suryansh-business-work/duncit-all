@@ -4,6 +4,8 @@ import { EcommBrandModel } from '@modules/venues/ecommBrand/ecommBrand.model';
 import { INDIAN_PINCODE, StoreServiceablePincodeModel } from './storeServiceablePincode.model';
 import { StoreSettingsModel } from './storeSettings.model';
 import { StoreHomeSectionModel } from './storeMerch.model';
+import { StoreProductModel } from './storeProduct.model';
+import { nextPriceTrail } from './store.priceHistory';
 
 /** The kinds after which the storefront used to slot the free-delivery strip on its own. */
 const PRODUCT_KINDS = new Set(['COLLECTION_CAROUSEL', 'PRODUCT_SLIDER']);
@@ -39,6 +41,43 @@ export async function migrateStoreSections() {
 }
 
 /**
+ * Start the price history of products already on the store: what they sell at
+ * today, known from today. Nothing earlier is guessed, so none of them can
+ * claim a percentage off until a price really changes. Acts only on a product
+ * with no history, and only if nobody saved it meanwhile.
+ */
+export async function migratePriceHistory() {
+  const now = new Date();
+  const start = (unit_cost: number) =>
+    nextPriceTrail({
+      before: { unit_cost },
+      wasSelling: true,
+      selling: true,
+      unit_cost,
+      sale_price: 0,
+      window: { starts_at: null, ends_at: null },
+      now,
+    });
+  const products = await StoreProductModel.find({
+    status: 'PUBLISHED',
+    'price_trail.since': null,
+    // Not `null`: that never matches a product whose variants list is empty.
+    $nor: [{ 'variants.price_trail.since': { $type: 'date' } }],
+  })
+    .select('unit_cost variants updated_at')
+    .lean();
+  let started = 0;
+  for (const p of products) {
+    const set = p.variants?.length
+      ? Object.fromEntries(p.variants.map((v, i) => [`variants.${i}.price_trail`, start(v.unit_cost)]))
+      : { price_trail: start(p.unit_cost) };
+    const res = await StoreProductModel.updateOne({ _id: p._id, updated_at: p.updated_at }, { $set: set }, { timestamps: false });
+    started += res.modifiedCount;
+  }
+  return { price_histories_started: started };
+}
+
+/**
  * Catalogue repairs the pet store depends on. Idempotent: each step only fills
  * a value that is empty, so running it on every boot changes nothing twice.
  *
@@ -70,7 +109,8 @@ export async function migrateStoreCatalogue() {
   // Runs with the catalogue repair so it rides the same boot step.
   const sections = await migrateStoreSections();
   if (sections.sections_paged > 0) logs.server.info('bootstrap', 'storeSections', sections);
-  return { brands_named: writes.length, ...sections };
+  const prices = await migratePriceHistory();
+  return { brands_named: writes.length, ...sections, ...prices };
 }
 
 /**

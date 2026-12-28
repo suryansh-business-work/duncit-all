@@ -42,12 +42,15 @@ const allow = (reason: string, fields: readonly string[]): Record<string, string
   Object.fromEntries(fields.map((field) => [field, reason]));
 
 const PET_STORE_SHOPPER = [
+  'storeAddComboToCart',
   'storeAddToCart',
   'storeApplyCoupon',
   'storeCancelOrder',
   'storeClearCart',
   'storeCreateSupportTicket',
   'storePlaceOrder',
+  'storeRemoveComboFromCart',
+  'storeReplySupportTicket',
   'storeRequestReturn',
   'storeSetCartQty',
   'storeSubscribeStockAlert',
@@ -55,7 +58,7 @@ const PET_STORE_SHOPPER = [
 ];
 // storeVerifyPayment, verifyVenueFoodOrderPayment and storeRecordView never become tools
 // (catalog/denylist.ts): a payment signature and a product view belong to the shopper's own page.
-const CAPTCHA_FORMS = ['submitContactForm', 'submitFaqQuestion', 'submitGrievance', 'submitStatusReport', 'subscribeNewsletter'];
+const CAPTCHA_FORMS = ['submitContactForm', 'submitFaqQuestion', 'submitGrievance', 'storeSubmitGrievance', 'submitStatusReport', 'subscribeNewsletter'];
 // recordActivePing, recordAppEvents and recordAppEvent are the apps' own calls and never become
 // tools (catalog/denylist.ts): an agent is nobody's app, so its events would be made up.
 // Nor do member checkout and payment-failure reports (PAYMENT_SHEET_REASON): the app keeps them for the person.
@@ -72,6 +75,7 @@ const PUBLIC_MUTATIONS: Readonly<Record<string, string>> = {
   ...allow('public form behind a captcha', CAPTCHA_FORMS),
   ...allow('anonymous product analytics — writes only its own event', ANALYTICS_PINGS),
   ...allow('ordering food at a venue table from its QR code; rate-limited by the Venue food rules', TABLE_FOOD_ORDERING),
+  storeClaimOffer: 'the first-order popup on the pet store — hands out a public coupon code and keeps the contact typed in; rate-limited',
   incrementPodHits: 'a pod page view counter',
   sharePodIdea: 'counts a share of a public pod idea',
   shareLink: 'resolves a public short link',
@@ -123,6 +127,7 @@ const OWN_ACCOUNT = [
   'setAllMyMailPreferences',
   'setAllMyWhatsappPreferences',
   'setMyMailPreference',
+  'setMyMarketingConsent',
   'noteMyMailOptOutReason',
   'noteMyWhatsappOptOutReason',
   'setMyWhatsappPreference',
@@ -168,11 +173,14 @@ const MEMBER_MUTATIONS: Readonly<Record<string, string>> = {
     'storeCancelSubscription',
     'storeCreateSubscription',
     'storeMergeGuest',
+    'storeNameBreed',
     'storePauseSubscription',
     'storeSkipSubscription',
+    'storeSubmitFeedback',
     'storeSubmitReview',
     'storeSubscriptionOrderNow',
     'storeUpdateSubscription',
+    'storeVoteBreed',
   ]),
   ...allow('pod challenges: players and hosts act on a challenge they belong to (checked after it loads)', CHALLENGE_PLAY),
   ...allow('their own account, wallet, verification and preferences', OWN_ACCOUNT),

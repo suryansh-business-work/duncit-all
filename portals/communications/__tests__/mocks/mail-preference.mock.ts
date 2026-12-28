@@ -29,6 +29,7 @@ export const makeMailPreferenceLogRow = (over: Partial<MailPreferenceLogRow> = {
   source_detail: 'mweb.duncit.com',
   trigger: 'SETTINGS',
   reason: '',
+  wording: '',
   ref_kind: '',
   ref_id: '',
   ref_name: '',
@@ -47,6 +48,7 @@ export const makeWaPreferenceLogRow = (over: Partial<WaPreferenceLogRow> = {}): 
   source_detail: 'android',
   trigger: 'SETTINGS',
   reason: '',
+  wording: '',
   created_at: '2026-09-10T09:00:00.000Z',
   ...over,
 });

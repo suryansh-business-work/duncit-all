@@ -69,6 +69,7 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     COLLECTION
     BRAND
     PAGE
+    BLOG
   }
 
   "A storefront page a home tile or banner can link to: its name and its same-site path."
@@ -274,11 +275,26 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     slug: String!
   }
 
+  "Where a filter's options come from."
+  enum StoreFacetSource {
+    "Typed under Filters."
+    OPTIONS
+    "Every breed listed under Breeds."
+    BREEDS
+    "The colours or sizes the products' own versions come in; the filter's slug names which."
+    VARIANTS
+  }
+
   type StoreFacet {
     id: ID!
     name: String!
     slug: String!
     options: [StoreFacetOption!]!
+    source: StoreFacetSource!
+    "A product with nothing chosen suits every option."
+    blank_suits_all: Boolean!
+    "The pets it is a filter for; empty = every pet."
+    pet_type_ids: [ID!]!
     sort_order: Int!
     is_active: Boolean!
   }
@@ -291,7 +307,11 @@ export const storeAdminTypeDefs = /* GraphQL */ `
   input StoreFacetInput {
     name: String!
     slug: String
+    "Needed for OPTIONS; the other sources fill their own list."
     options: [StoreFacetOptionInput!]!
+    source: StoreFacetSource
+    blank_suits_all: Boolean
+    pet_type_ids: [ID!]
     is_active: Boolean
   }
 
@@ -396,6 +416,9 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     subtitle: String
     image_url: String
     mobile_image_url: String
+    dark_image_url: String
+    dark_mobile_image_url: String
+    video_url: String
     cta_label: String
     link: String
   }
@@ -427,6 +450,19 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     ARCHIVED
   }
 
+  "A fact a product page must state."
+  enum StoreProductFact {
+    seller
+    manufacturer
+    country_of_origin
+    "Only for goods made outside India."
+    importer
+    net_quantity
+    best_before
+    customer_care
+    return_shipping
+  }
+
   type StoreAdminProductRow {
     id: ID!
     product_name: String!
@@ -440,6 +476,8 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     available: Int!
     "Packaging values still missing before this product can ship with ShipRocket (empty = ready)."
     packaging_missing: [String!]!
+    "Facts its page must still state: a product not live yet cannot be published without them (empty = complete)."
+    facts_missing: [StoreProductFact!]!
     "What a courier bills for one unit: the higher of packed and volumetric weight."
     chargeable_weight_kg: Float!
     variant_count: Int!
@@ -473,6 +511,8 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     sku: String!
     price: Float!
     mrp: Float!
+    "Charged instead of price inside the product's sale window; 0 = none."
+    sale_price: Float!
     stock: Int!
     images: [String!]!
     weight_kg: Float!
@@ -553,7 +593,28 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     max_per_order: Int!
     "A short offer line shown beside the price, e.g. Buy 2, get 1 free."
     offer_text: String!
+    "The products picked to go with this one."
+    pairs_with: [ID!]!
     faqs: [StoreFaq!]!
+    "Charged instead of price inside the sale window; 0 = none."
+    sale_price: Float!
+    sale_starts_at: String
+    "The server stops charging and showing the sale price at this moment."
+    sale_ends_at: String
+    facts: StoreProductFacts!
+    "Facts its page must still state (empty = complete)."
+    facts_missing: [StoreProductFact!]!
+  }
+
+  input StoreProductFactsInput {
+    seller: String
+    manufacturer: String
+    importer: String
+    country_of_origin: String
+    net_quantity: String
+    best_before: String
+    customer_care: String
+    return_shipping: String
   }
 
   input StoreFacetValueInput {
@@ -573,6 +634,8 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     sku: String
     price: Float!
     mrp: Float
+    "Below price; needs the product's sale_ends_at."
+    sale_price: Float
     stock: Int!
     images: [String!]
     weight_kg: Float
@@ -619,6 +682,7 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     ingredients: String
     feeding_guide: String
     care_instructions: String
+    "Ignored: a best seller is worked out from units sold."
     badge: String
     featured: Boolean
     sort_rank: Int
@@ -632,7 +696,16 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     return_window_days: Int
     max_per_order: Int
     offer_text: String
+    "Up to three products that go well with it; left out, the picks stay as they are."
+    pairs_with: [ID!]
     faqs: [StoreFaqInput!]
+    "Below price; needs sale_ends_at. With variants, set it on each variant instead."
+    sale_price: Float
+    sale_starts_at: String
+    "When the sale price stops, required with a sale price."
+    sale_ends_at: String
+    "Every fact but importer is required before a new product can be published; importer when it is made outside India."
+    facts: StoreProductFactsInput
   }
 
   "One of Duncit's own warehouses — where a store product ships from."
@@ -683,6 +756,141 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     is_active: Boolean
   }
 
+  input StoreBannerInput {
+    kind: StoreBannerKind!
+    name: String!
+    is_active: Boolean
+    dismissible: Boolean
+    theme: String
+    text: String
+    icon: String
+    link: String
+    link_label: String
+    terms_link: String
+    terms_label: String
+    animation: String
+    marquee_speed: String
+    marquee_direction: String
+    pages: [String!]
+    position: String
+    style: String
+    heading: String
+    body: String
+    image_url: String
+    mobile_image_url: String
+    dark_image_url: String
+    dark_mobile_image_url: String
+    image_alt: String
+    starts_at: String
+    ends_at: String
+  }
+
+  input StoreBlogPostInput {
+    title: String!
+    slug: String
+    topic: String
+    excerpt: String
+    content_html: String
+    image_url: String
+    dark_image_url: String
+    image_alt: String
+    is_active: Boolean
+    published_at: String
+    seo_title: String
+    seo_description: String
+  }
+
+  input StoreComboItemInput {
+    product_id: ID!
+    "The size or colour in the set; required for a product that has them."
+    variant_id: String
+    "1 to 10; left out it is 1."
+    qty: Int
+  }
+
+  input StoreComboInput {
+    name: String!
+    slug: String
+    description: String
+    image_url: String
+    offer_type: StoreComboOfferType!
+    "Percent off the set (1 to 90), or the set's price in rupees."
+    offer_value: Float!
+    "Let coupons come off the products in the set too. Off unless true."
+    allow_coupon: Boolean
+    "One to six products, at least two units in all."
+    items: [StoreComboItemInput!]!
+    starts_at: String
+    ends_at: String
+    is_active: Boolean
+  }
+
+  "The popup's settings."
+  type StoreOfferPopupSettings {
+    enabled: Boolean!
+    coupon_code: String!
+    delay_seconds: Int!
+    body: String!
+    gift_label: String!
+    gift_url: String!
+    whatsapp_text: String!
+    email_text: String!
+  }
+
+  input StoreOfferPopupInput {
+    enabled: Boolean!
+    "A store coupon's code. It must work today for the popup to be on."
+    coupon_code: String!
+    "20 to 600."
+    delay_seconds: Int!
+    body: String
+    gift_label: String
+    gift_url: String
+    whatsapp_text: String!
+    email_text: String!
+  }
+
+  enum StoreOfferChannel {
+    WHATSAPP
+    EMAIL
+  }
+
+  "Someone who asked for the popup's code. An agreed_at that is null means they did not say yes to that channel: do not write to them there."
+  type StoreOfferContact {
+    id: ID!
+    name: String!
+    email: String!
+    phone: String!
+    whatsapp_agreed_at: String
+    "The words they agreed to."
+    whatsapp_text: String!
+    email_agreed_at: String
+    email_text: String!
+    coupon_code: String!
+    created_at: String!
+  }
+
+  type StoreOfferContactTablePage {
+    rows: [StoreOfferContact!]!
+    total: Int!
+    page: Int!
+    page_size: Int!
+  }
+
+  type StoreNamedBreedCount {
+    name: String!
+    pet: StoreBreedPet!
+    "How many shoppers typed it."
+    count: Int!
+  }
+
+  input StoreBreedInput {
+    name: String!
+    pet: StoreBreedPet!
+    image_url: String!
+    is_active: Boolean
+  }
+
   type StoreOrderTablePage {
     rows: [ProductOrder!]!
     total: Int!
@@ -700,6 +908,7 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     coupon_code: String!
     coupon_discount: Float!
     coins_redeemed: Int!
+    combo_discount: Float!
     prepaid_discount: Float!
     cod_fee: Float!
     refunded_amount: Float!
@@ -825,7 +1034,29 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     comment: String!
     images: [String!]!
     seller_reply: String!
+    status: ReviewStatus!
+    verified_buyer: Boolean!
     created_at: String!
+  }
+
+  "A review of the store itself: a shopper's own, or one an operator added."
+  type StoreFeedback {
+    id: ID!
+    name: String!
+    rating: Int!
+    comment: String!
+    source: StoreFeedbackSource!
+    status: ReviewStatus!
+    "A signed-in shopper wrote it, so its words cannot be edited."
+    by_shopper: Boolean!
+    created_at: String!
+  }
+
+  input StoreFeedbackInput {
+    name: String!
+    rating: Int!
+    comment: String!
+    source: StoreFeedbackSource!
   }
 
   type StoreReviewTablePage {
@@ -923,6 +1154,20 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     storeAdminProduct(id: ID!): StoreAdminProduct!
     storeAdminWarehouses: [StoreWarehouse!]!
     storeAdminBrands: [StoreAdminBrand!]!
+    "Every strip or page banner, live or not, in the store's order."
+    storeAdminBanners(kind: StoreBannerKind!): [StoreBanner!]!
+    "Every post of the store's own blog, live or not."
+    storeAdminBlogPosts: [StoreBlogPost!]!
+    "Every combo offer, live or not, priced from its products today."
+    storeAdminCombos: [StoreCombo!]!
+    "Every breed on the breed page with its votes, live or not."
+    storeAdminBreeds: [StoreBreed!]!
+    "Breeds shoppers typed under Other because they are not on the list, most asked for first."
+    storeAdminNamedBreeds: [StoreNamedBreedCount!]!
+    "The first-order popup's settings: whether it is on, its coupon code, timing and words."
+    storeAdminOfferPopup: StoreOfferPopupSettings!
+    "With agreed, only the people who said yes to that channel."
+    storeOfferContactsTable(query: TableQueryInput, agreed: StoreOfferChannel): StoreOfferContactTablePage!
     storeAdminPages: [StoreAdminPage!]!
     "Every live storefront page the store's data makes (pets, aisles, collections, brands, pages), for link pickers."
     storeAdminLinkTargets: [StoreLinkTarget!]!
@@ -941,6 +1186,8 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     storeCustomersTable(query: TableQueryInput): StoreCustomerTablePage!
     storeCartsTable(query: TableQueryInput, abandoned_only: Boolean): StoreCartTablePage!
     storeStockAlertsTable(query: TableQueryInput): StoreStockAlertTablePage!
+    "Reviews of the store itself, the waiting ones first."
+    storeAdminFeedback(status: ReviewStatus): [StoreFeedback!]!
     storeReviewsTable(query: TableQueryInput): StoreReviewTablePage!
     storeCouponsTable(query: TableQueryInput): CouponTablePage!
     storeServiceablePincodesTable(query: TableQueryInput): StoreServiceablePincodeTablePage!
@@ -1041,6 +1288,22 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     storeSaveBrand(id: ID, input: StoreBrandInput!): StoreAdminBrand!
     storeDeleteBrand(id: ID!): Boolean!
     storeReorderBrands(ids: [ID!]!): Boolean!
+    storeSaveBanner(id: ID, input: StoreBannerInput!): StoreBanner!
+    storeDeleteBanner(id: ID!): Boolean!
+    storeReorderBanners(ids: [ID!]!): Boolean!
+    storeSaveBlogPost(id: ID, input: StoreBlogPostInput!): StoreBlogPost!
+    storeDeleteBlogPost(id: ID!): Boolean!
+    storeReorderBlogPosts(ids: [ID!]!): Boolean!
+    storeSaveCombo(id: ID, input: StoreComboInput!): StoreCombo!
+    storeDeleteCombo(id: ID!): Boolean!
+    storeReorderCombos(ids: [ID!]!): Boolean!
+    storeSaveBreed(id: ID, input: StoreBreedInput!): StoreBreed!
+    storeDeleteBreed(id: ID!): Boolean!
+    "Drop a typed name that is no breed."
+    storeDismissNamedBreed(name: String!, pet: StoreBreedPet!): Boolean!
+    storeReorderBreeds(ids: [ID!]!): Boolean!
+    storeSaveOfferPopup(input: StoreOfferPopupInput!): StoreOfferPopupSettings!
+    storeDeleteOfferContact(id: ID!): Boolean!
     storeSavePage(id: ID, input: StorePageInput!): StoreAdminPage!
     storeDeletePage(id: ID!): Boolean!
     storeReorderPages(ids: [ID!]!): Boolean!
@@ -1058,6 +1321,10 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     storeSendBackInStock: Int!
     storeDeleteReview(id: ID!): Boolean!
     storeReplyReview(id: ID!, reply: String!): Boolean!
+    storeSetReviewStatus(id: ID!, status: ReviewStatus!): Boolean!
+    storeSaveFeedback(id: ID, input: StoreFeedbackInput!): StoreFeedback!
+    storeSetFeedbackStatus(id: ID!, status: ReviewStatus!): Boolean!
+    storeDeleteFeedback(id: ID!): Boolean!
     "Create (no id) or update a STORE-scoped coupon."
     storeSaveCoupon(id: ID, input: CreateCouponInput!): Coupon!
     storeDeleteCoupon(id: ID!): Boolean!

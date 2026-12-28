@@ -1,7 +1,7 @@
 import { Route, Routes } from 'react-router';
 import { accountRoutes } from './accountRoutes';
 import { coreRoutes } from './coreRoutes';
-import { AddressBookPage, CartPage, ChatRoomPage, ChatsPage, CheckoutPage, ClubsPage, ContactsPage, DiscoverNearbyPage, ExplorePage, ForgotPasswordPage, HappeningNearbyPage, LoginPage, NotFoundPage, OrderDetailPage, OrdersHistoryPage, PreviousPodsPage, ProductCheckoutPage, ProductDetailPage, RegisterPage, SavedItemsPage, SearchPage, ShopTabsPage, VenueChatPage } from './lazyPages';
+import { AddressBookPage, CartPage, ChatRoomPage, ChatsPage, CheckoutPage, ClubsPage, ContactsPage, DiscoverNearbyPage, ExplorePage, ForgotPasswordPage, HappeningNearbyPage, LoginPage, NotFoundPage, OrderDetailPage, OrdersHistoryPage, PodOrderingPage, PreviousPodsPage, ProductCheckoutPage, ProductDetailPage, RegisterPage, SavedItemsPage, SearchPage, ShopTabsPage, VenueChatPage } from './lazyPages';
 import { partnerRoutes } from './partnerRoutes';
 import { redirectIfAuthed, withAuth, withProducts, type AppRoutesProps } from './routeGuards';
 import { venueFeedbackRoutes } from './venueFeedbackRoutes';
@@ -19,6 +19,8 @@ export default function AppRoutes({ superCategory, locationId, zoneName }: Reado
         <Route path="/checkout/:podId" element={withAuth(<CheckoutPage />)} />
         <Route path="/product-checkout" element={withProducts(<ProductCheckoutPage />)} />
         <Route path="/cart" element={withProducts(<CartPage />)} />
+        {/* What decides the order of the pod lists. Public: anybody may read it. */}
+        <Route path="/how-pods-are-ordered" element={<PodOrderingPage />} />
         <Route path="/shop" element={withProducts(<ShopTabsPage />)} />
         <Route path="/product/:productId" element={withProducts(<ProductDetailPage />)} />
         <Route path="/orders" element={withProducts(<OrdersHistoryPage />)} />

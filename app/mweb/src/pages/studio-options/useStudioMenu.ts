@@ -15,6 +15,7 @@ import {
   type StudioOptionItem,
   type StudioSearchEntry,
 } from '@duncit/utils';
+import { useHiddenVenueFlags } from '@duncit/venue-smart/features';
 import { useStudioMode } from '../../StudioModeContext';
 import { useAutoPodCounts } from '../../hooks/useAutoPodCounts';
 import { usePublicFeatureFlags } from '../../hooks/useFeatureFlag';
@@ -73,8 +74,11 @@ export function useStudioMenu(mode: PartnerStudioMode, roles: readonly string[],
   const [query, setQuery] = useState('');
   const [recent, setRecent] = useState(readRecent);
   const [recentShown, setRecentShown] = useState(readRecentShown);
-  // An option whose Admin app flag is off is hidden here and in the search.
-  const appFlags = usePublicFeatureFlags();
+  // An option whose Admin app flag is off, or that the venue owner switched off
+  // on Choose features, is hidden here and in the search.
+  const serverFlags = usePublicFeatureFlags();
+  const hidden = useHiddenVenueFlags(roles);
+  const appFlags = useMemo(() => [...(serverFlags ?? []), ...hidden], [serverFlags, hidden]);
   const items = useMemo(() => studioOptionsFor(mode, roles, { autoPods, appFlags }), [mode, roles, autoPods, appFlags]);
   const sections = useMemo(() => studioMenuSections(mode, items), [mode, items]);
   const entries = useMemo(

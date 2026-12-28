@@ -20,7 +20,7 @@ function GrievanceTicketOptionRow({ option, selected, onPick }: Readonly<RowProp
   const ink = selected ? '$onPrimary' : '$color';
   return (
     <XStack
-      testID={`grievance-ticket-option-${option.value}`}
+      testID={`grievance-ticket-option-${option.value || 'none'}`}
       role="button"
       tabIndex={0}
       aria-label={option.label}

@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import McpPage from '.';
-import type { PartnerMcpConnector } from './queries';
+import type { PartnerMcpConnectorView } from '@duncit/utils';
 import { partnerUser, renderWithProviders } from '../../__tests__/render';
 import { scriptedLink, STAY_PENDING, type ScriptedAnswer } from '../../__tests__/groupC-link';
 
 const HOST_URL = 'https://mcp.duncit.com/partners/host-studio/mcp';
 
-const connector = (over: Partial<PartnerMcpConnector>) => ({
+const connector = (over: Partial<PartnerMcpConnectorView>) => ({
   __typename: 'PartnerMcpConnector',
   key: 'host-studio',
   label: 'Host Studio',

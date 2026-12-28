@@ -9,6 +9,7 @@ import { startProductDomainsRefresh, withProductDomains } from './domains';
 import { distFile, indexHtml, sendBody, sendServiceWorker, sendStatic } from './files';
 import { manifestJson } from './manifest';
 import { isServerRenderedPath } from '../src/app/route-paths';
+import { cachedPage, type CachedPage } from './page-cache';
 import { headFor, type PageHead } from './pages';
 import { injectApp, renderStorePage } from './ssr';
 import { jsonLdTag } from './structured';
@@ -55,21 +56,21 @@ function withRootText(html: string, head: PageHead): string {
  * slow get the shell with the heading and summary under the boot loader.
  * The plain shell (200) if the API cannot say.
  */
-async function renderPage(path: string, url: string): Promise<{ html: string; status: number }> {
+async function renderPage(path: string, url: string): Promise<CachedPage> {
   // One snapshot per page: the server render and the browser's hydration draw the same links.
   const domains = productDomains();
   const html = withProductDomains(indexHtml(), domains);
   try {
     const head = await headFor(path);
-    if (!head) return { html, status: 200 };
+    if (!head) return { html, status: 200, rendered: false };
     const tags = [buildSiteMetaTags(head.meta), ...head.structured.map(jsonLdTag), faviconTag(head.favicon)].filter(Boolean).join('\n    ');
     const page = injectSiteMeta(html, tags);
     const status = head.notFound ? 404 : 200;
     const rendered = !head.notFound && isServerRenderedPath(path) ? await renderStorePage(url, domains) : null;
-    if (rendered) return { html: injectApp(page, rendered), status: Math.max(status, rendered.status) };
-    return { html: withRootText(page, head), status };
+    if (rendered) return { html: injectApp(page, rendered), status: Math.max(status, rendered.status), rendered: true };
+    return { html: withRootText(page, head), status, rendered: false };
   } catch {
-    return { html, status: 200 };
+    return { html, status: 200, rendered: false };
   }
 }
 
@@ -97,7 +98,8 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
     res.end();
     return;
   }
-  const page = await renderPage(path, req.url ?? path);
+  const url = req.url ?? path;
+  const page = await cachedPage(url, () => renderPage(path, url));
   sendBody(req, res, page.html, HTML_TYPE, NO_CACHE, {}, page.status);
 }
 

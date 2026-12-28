@@ -49,7 +49,6 @@ function wirePdfButton(root: HTMLElement, view: EarnView, copy: EarnCopy, snapsh
   const button = root.querySelector<HTMLButtonElement>('[data-print-estimate]');
   if (!button) return;
   const idleLabel = button.innerHTML;
-  const logoSrc = root.dataset.printLogo ?? '';
   button.addEventListener('click', async () => {
     // Nothing to put in it yet — the figures are the server's, not a guess.
     const snap = snapshot();
@@ -57,7 +56,8 @@ function wirePdfButton(root: HTMLElement, view: EarnView, copy: EarnCopy, snapsh
     button.disabled = true;
     button.textContent = copy.pdf.preparing;
     try {
-      const [JsPDF, logo] = await Promise.all([loadJsPdf(), loadLogo(logoSrc)]);
+      // Read on the click: the page brings this up to date after it has loaded.
+      const [JsPDF, logo] = await Promise.all([loadJsPdf(), loadLogo(root.dataset.printLogo ?? '')]);
       buildEstimatePdf(JsPDF, logo, snap).save(copy.pdf.fileName);
     } catch {
       // Saying nothing would look like a dead button.

@@ -2,6 +2,20 @@ import { gql, type TypedDocumentNode } from '@apollo/client';
 import type { PackageType } from '@duncit/utils';
 import type { ProductStatus } from '../../lib/status';
 
+/** What a product page has to state by law. */
+export const PRODUCT_FACT_KEYS = [
+  'seller',
+  'manufacturer',
+  'country_of_origin',
+  'importer',
+  'net_quantity',
+  'best_before',
+  'customer_care',
+  'return_shipping',
+] as const;
+export type ProductFactKey = (typeof PRODUCT_FACT_KEYS)[number];
+export type ProductFacts = Record<ProductFactKey, string>;
+
 /** One of the store's own products as the products table shows it. */
 export interface StoreProductRow {
   id: string;
@@ -16,6 +30,8 @@ export interface StoreProductRow {
   variant_count: number;
   /** What still stops it shipping with ShipRocket (empty = ready). */
   packaging_missing: string[];
+  /** What its page still has to state (empty = complete). */
+  facts_missing: ProductFactKey[];
   /** What a courier bills for one unit: the higher of packed and volumetric weight. */
   chargeable_weight_kg: number;
   status: ProductStatus;
@@ -23,7 +39,6 @@ export interface StoreProductRow {
   has_warehouse: boolean;
   slug: string;
   title: string;
-  badge: string;
   featured: boolean;
   sort_rank: number;
   pet_type_ids: string[];
@@ -41,6 +56,8 @@ export interface StoreProductVariant {
   sku: string;
   price: number;
   mrp: number;
+  /** Charged instead of the price inside the product's sale window; 0 = none. */
+  sale_price: number;
   stock: number;
   images: string[];
   weight_kg: number;
@@ -69,6 +86,8 @@ export interface StoreProduct extends StoreProductRow {
   /** What the variants differ by, e.g. Size. */
   variant_option: string;
   variants: StoreProductVariant[];
+  /** Up to three products that go well with this one. */
+  pairs_with: string[];
   facet_values: { facet_id: string; values: string[] }[];
   highlights: string[];
   specifications: { label: string; value: string }[];
@@ -87,6 +106,11 @@ export interface StoreProduct extends StoreProductRow {
   /** A short offer line shown beside the price, e.g. Buy 2, get 1 free. */
   offer_text: string;
   faqs: { question: string; answer: string }[];
+  /** Charged instead of the price inside the sale window; 0 = none. */
+  sale_price: number;
+  sale_starts_at: string | null;
+  sale_ends_at: string | null;
+  facts: ProductFacts;
 }
 
 /** One of Duncit's own warehouses — where a store product ships from. */
@@ -112,12 +136,12 @@ const ROW_FIELDS = `
   available
   variant_count
   packaging_missing
+  facts_missing
   chargeable_weight_kg
   status
   has_warehouse
   slug
   title
-  badge
   featured
   sort_rank
   pet_type_ids
@@ -153,6 +177,7 @@ const PRODUCT_FIELDS = `
     sku
     price
     mrp
+    sale_price
     stock
     images
     weight_kg
@@ -160,6 +185,7 @@ const PRODUCT_FIELDS = `
     breadth_cm
     height_cm
   }
+  pairs_with
   facet_values {
     facet_id
     values
@@ -184,6 +210,19 @@ const PRODUCT_FIELDS = `
   faqs {
     question
     answer
+  }
+  sale_price
+  sale_starts_at
+  sale_ends_at
+  facts {
+    seller
+    manufacturer
+    country_of_origin
+    importer
+    net_quantity
+    best_before
+    customer_care
+    return_shipping
   }
 `;
 

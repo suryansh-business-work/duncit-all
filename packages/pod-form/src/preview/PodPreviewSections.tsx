@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { Box, Chip, Divider, Stack, Typography } from '@mui/material';
 import CheckCircleIcon from '@mui/icons-material/CheckCircleOutlined';
 import RedeemIcon from '@mui/icons-material/RedeemOutlined';
+import { useTranslation } from '../i18n/useTranslation';
+import type { PodPlaceCharge } from '../types';
 
 /** A titled block of the pod page, hidden entirely when it has nothing to say. */
 export function PreviewSection({
@@ -67,7 +69,8 @@ export function PreviewChips({ items, prefix }: Readonly<{ items: string[]; pref
 export function PreviewCharges({
   charges,
   money,
-}: Readonly<{ charges: { label: string; amount: number; note: string }[]; money: (n: number) => string }>) {
+}: Readonly<{ charges: PodPlaceCharge[]; money: (n: number) => string }>) {
+  const { t } = useTranslation();
   return (
     <Stack spacing={0.5} divider={<Divider flexItem />}>
       {charges.map((charge) => (
@@ -76,6 +79,11 @@ export function PreviewCharges({
         }}>
           <Box sx={{ minWidth: 0 }}>
             <Typography variant="body2">{charge.label}</Typography>
+            {charge.is_mandatory != null && (
+              <Typography variant="caption" sx={{ display: 'block', fontWeight: 600 }}>
+                {t(charge.is_mandatory ? 'podForm.placeChargesField.everyone' : 'podForm.placeChargesField.onlyIfUsed')}
+              </Typography>
+            )}
             {charge.note && (
               <Typography variant="caption" sx={{
                 color: "text.secondary"

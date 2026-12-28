@@ -80,6 +80,10 @@ export interface IBackoutRequest extends Document {
   earn_revoke_processed_at: Date | null;
   /** Set once EVERY part of the refund is processed — one refund per request. */
   refund_processed_at: Date | null;
+  /** When the refund must be paid by, set as the spot is refilled. Null while nothing is owed. */
+  refund_due_at: Date | null;
+  /** When Finance was reminded that it falls due: once per request. */
+  refund_due_alerted_at: Date | null;
   events: IBackoutEvent[];
   created_at: Date;
   updated_at: Date;
@@ -120,6 +124,8 @@ const backoutRequestSchema = new Schema<IBackoutRequest>(
     coins_refund_processed_at: { type: Date, default: null },
     earn_revoke_processed_at: { type: Date, default: null },
     refund_processed_at: { type: Date, default: null },
+    refund_due_at: { type: Date, default: null },
+    refund_due_alerted_at: { type: Date, default: null },
     events: { type: [backoutEventSchema], default: [] },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }

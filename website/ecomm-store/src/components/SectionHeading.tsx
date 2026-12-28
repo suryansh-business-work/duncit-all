@@ -18,7 +18,7 @@ interface SectionHeadingProps {
 export function SectionHeading({ title, subtitle, viewAll, id, actions }: Readonly<SectionHeadingProps>) {
   const { t } = useStoreT();
   return (
-    <Stack direction="row" sx={{ alignItems: 'flex-end', justifyContent: 'space-between', gap: '24px', mb: { xs: '20px', md: '32px' } }}>
+    <Stack direction="row" sx={{ alignItems: 'flex-end', justifyContent: 'space-between', columnGap: '24px', rowGap: '12px', flexWrap: { xs: viewAll ? 'nowrap' : 'wrap', md: 'nowrap' }, mb: { xs: '20px', md: '32px' } }}>
       <Stack spacing="10px" sx={{ minWidth: 0 }}>
         <Typography id={id} variant="h2" component="h2">
           {title}

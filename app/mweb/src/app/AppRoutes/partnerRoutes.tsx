@@ -1,5 +1,5 @@
 import { Route } from 'react-router';
-import { BrandOrderDetailPage, BrandOrdersPage, BrandWarehousesPage, ChangeRequestsPage, ClubAdminDashboardPage, ClubAutoPodEditorPage, ClubAutoPodsPage, ClubEditPage, ClubHostDetailPage, ClubHostsPage, ClubMonitoringPage, ClubPodDetailsPage, ClubPodEditorPage, ClubPodsPage, ClubStudioPage, ClubWhatsappPage, EarnPage, FreelancerProfilePage, GigDetailPage, GigEditorPage, GigsPage, HostAutoPodsPage, MyGigsPage, HostCategoriesPage, HostPublishPage, HostSharePage, NearbyHostsPage, PodRequestsPage, ProductsManagePage, StudioOptionsPage, TourGuidePage, VenueAutoPodsPage, VenueAvailabilityPage, VenueCalendarPage, VenueChatsPage, VenueEarningsPage, VenueFeesPage, VenueFoodPage, VenueRentedItemsPage, VenueListPage, VenueManagePage, VenuePodsPage, VenuePriceRulesPage, VenuePublishPage, VenueSettingsPage, VenueSlotRequestsPage } from './lazyPages';
+import { BrandOrderDetailPage, BrandOrdersPage, BrandWarehousesPage, ChangeRequestsPage, ClubAdminDashboardPage, ClubAutoPodEditorPage, ClubAutoPodsPage, ClubEditPage, ClubHostDetailPage, ClubHostsPage, ClubMonitoringPage, ClubPodDetailsPage, ClubPodEditorPage, ClubPodsPage, ClubStudioPage, ClubWhatsappPage, EarnPage, FreelancerProfilePage, GigDetailPage, GigEditorPage, GigsPage, HostAutoPodsPage, MyGigsPage, HostCategoriesPage, HostPublishPage, HostSharePage, NearbyHostsPage, PodRequestsPage, ProductsManagePage, StudioOptionsPage, TourGuidePage, VenueAutoPodsPage, VenueAvailabilityPage, VenueCalendarPage, VenueChatsPage, VenueEarningsPage, VenueFeaturesPage, VenueFeesPage, VenueFoodPage, VenueRentedItemsPage, VenueListPage, VenueManagePage, VenuePodsPage, VenuePriceRulesPage, VenuePublishPage, VenueSettingsPage, VenueSlotRequestsPage } from './lazyPages';
 import { MovedRoute, withAuth, withProducts, type AppRoutesProps } from './routeGuards';
 import { partnerAppStudioRoutes } from './partnerAppStudioRoutes';
 import { withStudioPage } from './StudioPageGate';
@@ -69,6 +69,7 @@ export function partnerRoutes({ locationId }: Readonly<Pick<AppRoutesProps, 'loc
         <Route path="/venues/pricing" element={withAuth(<VenueAvailabilityPage />)} />
         <Route path="/venues/availability" element={<MovedRoute to="/venues/pricing" />} />
         <Route path="/venues/settings" element={withAuth(<VenueSettingsPage />)} />
+        <Route path="/venues/features" element={withAuth(<VenueFeaturesPage />)} />
         <Route path="/venues/fees" element={withAuth(<VenueFeesPage />)} />
         {/* Venue Options pages that used to open the Partner app: each needs the venue role and its Admin flag. */}
         <Route path="/venues/calendar" element={withStudioPage('VENUE', 'app_studio_venue_calendar', <VenueCalendarPage />)} />

@@ -19,6 +19,14 @@ jest.mock('@react-navigation/native', () => ({
     addListener: () => jest.fn(),
   }),
 }));
+jest.mock('@/components/venue-setup/progress/VenueSetupCard', () => {
+  const { Text } = jest.requireActual('react-native');
+  return {
+    VenueSetupCard: ({ venueId }: { venueId: string }) => (
+      <Text testID="venue-setup-card">{venueId}</Text>
+    ),
+  };
+});
 jest.mock('@/hooks/useStudioDashboards', () => ({ useVenueDashboard: jest.fn() }));
 // The per-venue stats, pods and change-request panels fetch on their own; their
 // suites cover the answers. Held pending here so this screen's own layout is
@@ -60,6 +68,8 @@ describe('VenueManageScreen (venue dashboard)', () => {
     expect(values[0]).toHaveTextContent('2');
     expect(values[1]).toHaveTextContent('40');
     expect(values[2]).toHaveTextContent('APPROVED');
+    // The setup checklist is the picked venue's.
+    expect(screen.getByTestId('venue-setup-card')).toHaveTextContent('v1');
     // Two venues, so the switcher is offered.
     expect(screen.getByTestId('venue-switcher')).toBeOnTheScreen();
     expect(screen.getByTestId('venue-pods-chart')).toBeOnTheScreen();
@@ -78,6 +88,7 @@ describe('VenueManageScreen (venue dashboard)', () => {
     mockedUse.mockReturnValue({ ...none, isLoading: false });
     renderWithProviders(<VenueManageScreen />);
     expect(screen.getByTestId('venue-dashboard-empty')).toBeOnTheScreen();
+    expect(screen.queryByTestId('venue-setup-card')).toBeNull();
     // No venue: status reads New and there is no venue row or pods list.
     expect(screen.getAllByTestId('stat-tile-value')[2]).toHaveTextContent('New');
     expect(screen.queryByTestId('venue-studio-pods')).toBeNull();

@@ -401,6 +401,10 @@ export const authTypeDefs = gql`
   type OtpRequestResult {
     ok: Boolean!
     dev_otp: String
+    "ISO instant the code stops working. Null when no new code was issued."
+    expires_at: String
+    "Seconds to wait before another code can be requested. Grows with each code asked for in a row."
+    resend_after_seconds: Int
     "Password-reset only: false when the email is not a registered account (no OTP is sent)."
     registered: Boolean
   }

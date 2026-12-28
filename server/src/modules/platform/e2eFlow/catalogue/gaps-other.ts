@@ -384,10 +384,10 @@ export const OTHER_GAP_FLOWS: readonly CatalogueFlow[] = [
       {
         name: 'Change password with OTP from Profile > Security',
         description:
-          'requestPasswordChangeOtp checks the current password and emails a 6-digit code valid 10 minutes; changePasswordWithOtp sets the new one. It does not end other sessions.',
+          'requestPasswordChangeOtp checks the current password and emails a 6-digit code valid 5 minutes; changePasswordWithOtp sets the new one. It does not end other sessions.',
         steps: [
           ['Click Change password and submit a wrong current password', '"Current password is incorrect"; no code is sent'],
-          ['Submit the right current password', 'A 6-digit code is emailed (expires in 10 minutes)'],
+          ['Submit the right current password', 'A 6-digit code is emailed (expires in 5 minutes)'],
           ['Submit a wrong code with a new password', '"Invalid OTP"'],
           ['Submit the right code with the current password as the new one', '"New password must be different from your current password"'],
           ['Submit the right code with a new password', 'true; the success alert shows and a password-changed email is sent'],

@@ -714,6 +714,7 @@ export const PACKAGE_MANIFEST: ManifestPackage[] = [
       { name: "@duncit/i18n", range: "workspace:*", kind: "dependencies" },
       { name: "@duncit/user-context", range: "workspace:*", kind: "dependencies" },
       { name: "@duncit/user-core", range: "workspace:*", kind: "dependencies" },
+      { name: "@duncit/utils", range: "workspace:*", kind: "dependencies" },
       { name: "@apollo/client", range: "4.3.8", kind: "devDependencies" },
       { name: "@mui/material", range: "^9.6.0", kind: "devDependencies" },
       { name: "@mui/x-date-pickers", range: "^9.18.0", kind: "devDependencies" },

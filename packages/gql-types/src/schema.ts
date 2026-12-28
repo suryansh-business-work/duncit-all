@@ -48743,9 +48743,13 @@ export type OtpMedium =
 export type OtpRequestResult = {
   __typename?: 'OtpRequestResult';
   dev_otp?: Maybe<Scalars['String']['output']>;
+  /** ISO instant the code stops working. Null when no new code was issued. */
+  expires_at?: Maybe<Scalars['String']['output']>;
   ok: Scalars['Boolean']['output'];
   /** Password-reset only: false when the email is not a registered account (no OTP is sent). */
   registered?: Maybe<Scalars['Boolean']['output']>;
+  /** Seconds to wait before another code can be requested. Grows with each code asked for in a row. */
+  resend_after_seconds?: Maybe<Scalars['Int']['output']>;
 };
 
 export type OutreachDraft = {
@@ -95537,7 +95541,11 @@ export type WebsiteStripIcon =
 export type WhatsAppOtpRequestResult = {
   __typename?: 'WhatsAppOtpRequestResult';
   dev_otp?: Maybe<Scalars['String']['output']>;
+  /** ISO instant the code stops working. */
+  expires_at?: Maybe<Scalars['String']['output']>;
   ok: Scalars['Boolean']['output'];
+  /** Seconds to wait before another code can be requested. Grows with each code asked for in a row. */
+  resend_after_seconds?: Maybe<Scalars['Int']['output']>;
 };
 
 export type WhatsappActivity = {

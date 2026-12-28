@@ -19,6 +19,8 @@ import {
 
 jest.mock('@config/runtimeEnv', () => ({ getRuntimeEnvValue: jest.fn() }));
 jest.mock('@modules/platform/envEntry/envEntry.service', () => ({ envEntryService: { resolveRuntime: jest.fn() } }));
+const record = jest.fn();
+jest.mock('../../aisensy.logs.service', () => ({ recordApiCall: (call: unknown) => record(call) }));
 jest.mock('../../aisensy.transport', () => ({ postJson: jest.fn() }));
 
 const env: Record<string, string> = {};
@@ -125,7 +127,20 @@ describe('sendCampaign', () => {
     env.AISENSY_BASE_URL = 'https://proxy.test/';
     post.mockResolvedValue({ ok: true, status: 200, data: { success: 'true', submitted_message_id: 'mid-1' } });
     await expect(sendCampaign(message())).resolves.toBe('mid-1');
-    expect(post).toHaveBeenCalledWith('https://proxy.test/campaign/t1/api/v2', expect.objectContaining({ apiKey: 'secret-key', campaignName: 'welcome' }));
+    const sent = expect.objectContaining({ apiKey: 'secret-key', campaignName: 'welcome' });
+    // Nothing secret in it, so the logs see the message itself.
+    expect(post).toHaveBeenCalledWith('https://proxy.test/campaign/t1/api/v2', sent, sent);
+  });
+
+  it('sends a one-time code whole and keeps it out of everything that is logged', async () => {
+    configure();
+    post.mockResolvedValue({ ok: true, status: 200, data: { success: 'true', submitted_message_id: 'mid-2' } });
+    await sendCampaign(message({ template_params: ['482913'], buttons: [{ index: 0, value: '482913' }], secret_params: true }));
+    const [, body, logged] = post.mock.calls[0];
+    expect(JSON.stringify(body).match(/482913/g)).toHaveLength(2);
+    expect(JSON.stringify(logged)).not.toContain('482913');
+    expect(logged).toMatchObject({ campaignName: 'welcome', templateParams: ['[redacted]'] });
+    expect(JSON.stringify(record.mock.calls)).not.toContain('482913');
   });
 
   it('returns an empty id when the vendor accepted the message without one', async () => {

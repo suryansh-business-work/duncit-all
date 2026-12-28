@@ -1,5 +1,6 @@
 import { deliverOtp, hasOtpTransport } from '../../otp.delivery';
 import type { OtpMedium } from '../../otp.model';
+import * as mail from '@services/email/email.service';
 import { sendLoginOtpEmail } from '@services/email/email.service';
 import {
   isAisensyConfigured,
@@ -12,6 +13,10 @@ jest.mock('@services/email/email.service', () => ({
   sendLoginOtpEmail: jest.fn(),
   sendPasswordResetOtpEmail: jest.fn(),
   sendSurveyOtpEmail: jest.fn(),
+  sendEmailVerificationOtpEmail: jest.fn(),
+  sendPasswordChangeOtpEmail: jest.fn(),
+  sendAccountDeletionOtpEmail: jest.fn(),
+  sendPortalLoginOtpEmail: jest.fn(),
 }));
 
 /*
@@ -139,6 +144,21 @@ describe('deliverOtp — EMAIL', () => {
     await expect(deliverOtp({ ...input, purpose: 'EXTERNAL_SURVEY_EMAIL' })).resolves.toMatchObject({ medium: 'EMAIL', status: 'SENT' });
     expect(sendSurveyOtpEmail).toHaveBeenCalledWith(expect.objectContaining({ to: input.email }));
     expect(mockedSend).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['EMAIL_VERIFICATION', 'sendEmailVerificationOtpEmail'],
+    ['EMAIL_CHANGE', 'sendEmailVerificationOtpEmail'],
+    ['PASSWORD_CHANGE', 'sendPasswordChangeOtpEmail'],
+    ['ACCOUNT_DELETION', 'sendAccountDeletionOtpEmail'],
+    ['PORTAL_LOGIN', 'sendPortalLoginOtpEmail'],
+  ] as const)('mails a %s code on its own template, with the real expiry', async (purpose, sender) => {
+    const send = mail[sender] as jest.Mock;
+    send.mockResolvedValue(delivered());
+    await expect(deliverOtp({ ...input, purpose, portal: 'finance' })).resolves.toMatchObject({ status: 'SENT' });
+    expect(send).toHaveBeenCalledWith(
+      expect.objectContaining({ to: input.email, name: 'Riya', otp: input.code, expiresMinutes: '5', portal: 'finance' }),
+    );
   });
 
   it('refuses a purpose with no email template wired', async () => {

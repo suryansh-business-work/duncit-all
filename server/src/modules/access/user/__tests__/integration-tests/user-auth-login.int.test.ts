@@ -160,6 +160,7 @@ describe('requestLoginOtp', () => {
       deliveries: [{ medium: 'EMAIL', status: 'SENT' } as any],
       resend_after_seconds: 30,
       test_code: null,
+      dev_otp: null,
     });
     const res = await userService.requestLoginOtp({ channel: 'EMAIL', email });
     expect(request).toHaveBeenCalledWith(
@@ -192,6 +193,7 @@ describe('requestLoginOtp', () => {
       deliveries: [{ medium: 'EMAIL', status: 'STUBBED' } as any],
       resend_after_seconds: 30,
       test_code: '123456',
+      dev_otp: '123456',
     });
     const res = await userService.requestLoginOtp({ channel: 'EMAIL', email });
     expect(res.sent).toBe(false);

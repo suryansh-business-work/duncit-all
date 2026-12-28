@@ -355,7 +355,7 @@ describe("userService integration", () => {
           otp: "000000",
           new_password: "BrandNew123",
         } as any),
-      ).rejects.toThrow(/invalid otp/i);
+      ).rejects.toThrow(/incorrect code/i);
     });
 
     it("rejects a change when no OTP was requested", async () => {
@@ -365,7 +365,7 @@ describe("userService integration", () => {
           otp: "123456",
           new_password: "BrandNew123",
         } as any),
-      ).rejects.toThrow(/otp expired/i);
+      ).rejects.toThrow(/expired — send a new one/i);
     });
   });
 
@@ -456,14 +456,14 @@ describe("userService integration", () => {
       await userService.requestAccountDeletionOtp(userId);
       await expect(
         accountDeletionService.submitRequest(userId, { otp: "000000" }),
-      ).rejects.toThrow(/invalid otp/i);
+      ).rejects.toThrow(/incorrect code/i);
     });
 
     it("rejects a request when no OTP was asked for", async () => {
       const userId = await registerUser("delete-no-otp@duncit.com");
       await expect(
         accountDeletionService.submitRequest(userId, { otp: "123456" }),
-      ).rejects.toThrow(/otp expired/i);
+      ).rejects.toThrow(/expired — send a new one/i);
     });
   });
 

@@ -97,9 +97,15 @@ async function attemptOnce(url: string, body: Record<string, unknown>): Promise<
 /**
  * POST JSON with retries. Returns the vendor's answer as-is — judging it is the
  * gateway's job, because "success" is vendor vocabulary.
+ *
+ * `logged` stands in for the body in the logs when the body itself carries a secret.
  */
-export async function postJson(url: string, body: Record<string, unknown>): Promise<JsonResponse> {
-  const safeBody = redact(body);
+export async function postJson(
+  url: string,
+  body: Record<string, unknown>,
+  logged: Record<string, unknown> = body
+): Promise<JsonResponse> {
+  const safeBody = redact(logged);
   let lastError: unknown;
 
   for (let attempt = 1; attempt <= ATTEMPTS; attempt += 1) {

@@ -18,6 +18,7 @@ import { logs } from '@observability/log';
 import { commPreferenceService } from '@modules/access/commPreference/commPreference.service';
 import { holdRunAccountCode } from '@modules/platform/e2eRun/e2eRun.codes';
 import { msg91VerifyOtp, runtimeMsg91Credentials } from '@modules/platform/msg91/msg91.gateway';
+import { hashOtp } from '@modules/access/user/email-otp';
 import { deliverOtp } from '../../otp.delivery';
 import { OtpChallengeModel } from '../../otp.model';
 import { OTP_MAX_ATTEMPTS, OTP_RESEND_COOLDOWN_SEC, OTP_TTL_MS } from '../../otp.constants';
@@ -63,9 +64,9 @@ describe('normalizing a destination', () => {
   });
 
   it('validates only the halves the requested mediums need', () => {
-    expect(normalizeTarget({ email: 'a@b.co' }, ['EMAIL'])).toEqual({ phone_extension: '', phone_number: '', email: 'a@b.co' });
-    expect(normalizeTarget({ phone_extension: '91', phone_number: '9876543210' }, ['WHATSAPP'])).toEqual({ ...PHONE, email: '' });
-    expect(normalizeTarget({ ...PHONE, email: 'a@b.co' }, ['SMS', 'EMAIL'])).toEqual({ ...PHONE, email: 'a@b.co' });
+    expect(normalizeTarget({ email: 'a@b.co' }, ['EMAIL'])).toEqual({ phone_extension: '', phone_number: '', email: 'a@b.co', scope: '' });
+    expect(normalizeTarget({ phone_extension: '91', phone_number: '9876543210' }, ['WHATSAPP'])).toEqual({ ...PHONE, email: '', scope: '' });
+    expect(normalizeTarget({ ...PHONE, email: 'a@b.co' }, ['SMS', 'EMAIL'])).toEqual({ ...PHONE, email: 'a@b.co', scope: '' });
     expect(() => normalizeTarget({ email: 'a@b.co' }, ['WHATSAPP'])).toThrow('Country code is required');
     expect(() => normalizeTarget({ ...PHONE }, ['EMAIL'])).toThrow('Enter a valid email address');
   });
@@ -89,9 +90,10 @@ describe('request', () => {
     expect(deliver).toHaveBeenCalledTimes(2);
     expect(lastCode()).toMatch(/^\d{6}$/);
     const doc = await OtpChallengeModel.findById(out.challenge_id).lean();
-    expect(doc).toMatchObject({ purpose: 'ATTENDANCE', mediums: ['WHATSAPP', 'SMS'], ...PHONE, email: '', recipient_name: 'Asha', code_hash: sha(lastCode()), attempts: 0, verified_at: null, consumed_at: null, context: { pod: 'p1' } });
+    expect(doc).toMatchObject({ purpose: 'ATTENDANCE', mediums: ['WHATSAPP', 'SMS'], ...PHONE, email: '', recipient_name: 'Asha', code_hash: hashOtp(lastCode()), attempts: 0, verified_at: null, consumed_at: null, context: { pod: 'p1' } });
     expect(new Date(out.expires_at).getTime() - Date.now()).toBeLessThanOrEqual(OTP_TTL_MS);
-    expect(JSON.stringify(out)).not.toContain(lastCode());
+    // Echoed only outside production, in the one field made for it; never as the test code.
+    expect(out).toMatchObject({ dev_otp: lastCode(), test_code: null });
   });
 
   it('addresses a mailbox when the medium is email, with no phone required', async () => {
@@ -129,8 +131,8 @@ describe('request', () => {
     expect(second.challenge_id).toBe(first.challenge_id);
     expect(await OtpChallengeModel.countDocuments()).toBe(1);
     const after = await OtpChallengeModel.findById(first.challenge_id).select('+grant_hash').lean();
-    expect(after).toMatchObject({ attempts: 0, verified_at: null, grant_hash: '', code_hash: sha(lastCode()) });
-    expect(sha(firstCode)).not.toBe(after?.code_hash);
+    expect(after).toMatchObject({ attempts: 0, verified_at: null, grant_hash: '', code_hash: hashOtp(lastCode()) });
+    expect(hashOtp(firstCode)).not.toBe(after?.code_hash);
   });
 
   it('keeps challenges for different purposes and destinations apart', async () => {
@@ -144,7 +146,7 @@ describe('request', () => {
     deliver.mockImplementation(async ({ medium }: { medium: string }) => ({ medium, status: 'STUBBED', reason: 'no provider' }));
     const stubbed = await otpService.request({ purpose: 'ATTENDANCE', mediums: ['WHATSAPP', 'SMS'], ...PHONE });
     expect(stubbed.test_code).toBe('123456');
-    expect(await OtpChallengeModel.findById(stubbed.challenge_id).lean()).toMatchObject({ code_hash: sha('123456') });
+    expect(await OtpChallengeModel.findById(stubbed.challenge_id).lean()).toMatchObject({ code_hash: hashOtp('123456') });
     await OtpChallengeModel.deleteMany({});
     process.env.OTP_TEST_CODE = '654321';
     expect((await otpService.request({ purpose: 'ATTENDANCE', mediums: ['SMS'], ...PHONE })).test_code).toBe('654321');

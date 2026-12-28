@@ -1,6 +1,6 @@
 import { LoginActivityModel } from '@modules/access/auth/login-activity/loginActivity.model';
 import { UserModel } from '@modules/access/user/user.model';
-import { OtpChallengeModel } from '@modules/platform/otp/otp.model';
+import { otpStore } from '@modules/platform/otp/otp.store';
 import {
   PortalSecurityExceptionModel,
   PortalSecurityVerificationModel,
@@ -145,8 +145,6 @@ export const countRequestsWaiting = () => PortalSecurityExceptionModel.countDocu
 
 /* ----------------------------- one-time codes ---------------------------- */
 
-const HOUR_MS = 60 * 60 * 1000;
-
 export interface RecentCodes {
   sent: number;
   verified: number;
@@ -154,25 +152,10 @@ export interface RecentCodes {
 }
 
 /**
- * Codes sent in the last hour. A code's row is removed an hour after it
- * expires, so this is all that is ever recorded. A number another service had
+ * Codes sent in the last hour, which is all that is ever kept about them. A number another service had
  * already proven was sent nothing and is not counted.
  */
 export async function loadRecentCodes(now: Date): Promise<RecentCodes> {
-  const [found] = await OtpChallengeModel.aggregate<{
-    totals: Array<{ sent: number; verified: number }>;
-    channels: Tally[];
-  }>([
-    { $match: { last_sent_at: { $gte: new Date(now.getTime() - HOUR_MS) }, 'mediums.0': { $exists: true } } },
-    {
-      $facet: {
-        totals: [
-          { $group: { _id: null, sent: { $sum: 1 }, verified: whenTrue({ $gt: ['$verified_at', null] }) } },
-        ],
-        channels: [{ $unwind: '$mediums' }, tallyOf('$mediums')],
-      },
-    },
-  ]);
-  const totals = found.totals.at(0) ?? { sent: 0, verified: 0 };
-  return { ...totals, channels: found.channels };
+  const { channels, ...totals } = await otpStore.recentCounts(now);
+  return { ...totals, channels: [...channels].map(([channel, count]) => ({ _id: channel, count })) };
 }

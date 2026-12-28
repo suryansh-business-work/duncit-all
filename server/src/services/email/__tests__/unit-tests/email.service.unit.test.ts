@@ -11,6 +11,7 @@
 const renderMock = jest.fn();
 const sendMailMock = jest.fn().mockResolvedValue({ messageId: 'm1' });
 const getBrandingMock = jest.fn();
+const recordLogMock = jest.fn().mockResolvedValue(undefined);
 // An active template by default; the disabled path is exercised separately.
 const bySlugMock = jest.fn().mockResolvedValue({ is_active: true });
 
@@ -92,8 +93,14 @@ jest.mock('@modules/access/commPreference/commPreference.service', () => ({
 }));
 // Every outcome is journalled; the row itself is the email-log contract suite's
 // subject, not this one's.
+// A code mail first asks the database whether it is addressed to the e2e run account.
+jest.mock('@modules/platform/e2eRun/e2eRun.codes', () => ({
+  ...jest.requireActual('@modules/platform/e2eRun/e2eRun.codes'),
+  holdRunAccountCode: jest.fn().mockResolvedValue(false),
+}));
+
 jest.mock('@modules/content/emailLog/emailLog.service', () => ({
-  emailLogService: { record: jest.fn().mockResolvedValue(undefined) },
+  emailLogService: { record: (entry: unknown) => recordLogMock(entry) },
 }));
 
 import { verifyMailPreferenceToken } from '@modules/content/mailPreference/mailPreference.token';
@@ -235,6 +242,18 @@ describe('email.service dynamic logo', () => {
     expect(renderMock).toHaveBeenCalledWith('earn-meeting-otp', expect.objectContaining({ name: 'Asha', otp: '482913', expiresMinutes: '10' }));
     expect(sendMailMock.mock.calls[0][0]).toMatchObject({ to: 'asha@example.com', subject: 'Your Duncit meeting verification code' });
     expect(result.skipped).toBeFalsy();
+  });
+
+  it('mails the real code but keeps it out of the email log', async () => {
+    getBrandingMock.mockResolvedValue({ logo_url: 'https://cdn.test/brand.png' });
+    renderMock.mockResolvedValue({ html: '<p>Code 482913</p>', subject: '482913 is your code' });
+
+    await loadService().sendPortalLoginOtpEmail({ to: 'asha@example.com', name: 'Asha', otp: '482913', expiresMinutes: '5', portal: 'finance' });
+
+    expect(sendMailMock.mock.calls[0][0].html).toContain('482913');
+    const logged = recordLogMock.mock.calls.at(-1)?.[0];
+    expect(JSON.stringify(logged)).not.toContain('482913');
+    expect(logged).toMatchObject({ html: expect.stringContaining('Code ••••••'), vars: { name: 'Asha', otp: '••••••' } });
   });
 
   it('sendSurveyOtpEmail mails the duncit.com survey code on its own template', async () => {

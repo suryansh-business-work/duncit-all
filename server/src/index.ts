@@ -129,6 +129,7 @@ import { ApolloServerPluginDrainHttpServer } from '@apollo/server/plugin/drainHt
 import { describeFetchFailure, humanFetchMessage } from '@utils/outboundFetch';
 import { duplicateKeyMessage } from '@utils/mongo-error';
 import { connectDB } from './config/db';
+import { otpRedis } from './config/queue';
 import { initRedis } from './config/redis';
 import { startNotifyWorker } from '@services/notify/notify.service';
 import { redisResponseCachePlugin } from './config/redisResponseCache';
@@ -215,6 +216,8 @@ async function bootstrap() {
   // dev and tests run cache-less). `?noRedis=true` on any portal/mWeb URL
   // bypasses it per request via the x-no-redis header.
   initRedis();
+  // Opened now, so the first one-time code after a deploy already finds it ready.
+  otpRedis();
   await safeSeed('rbac', () => rbacService.seedDefaults());
   await safeSeed('simulatorRegistry', () => seedSimulatorRegistry());
   // Sample leads on the review server only; a no-op on every other stack.

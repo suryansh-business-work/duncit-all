@@ -33,7 +33,7 @@ jest.mock('@services/email/email.service', () => {
   return Object.fromEntries(
     Object.entries(actual).map(([key, value]) => [
       key,
-      typeof value === 'function' ? jest.fn().mockResolvedValue(undefined) : value,
+      typeof value === 'function' ? jest.fn().mockResolvedValue({}) : value,
     ]),
   );
 });
@@ -44,7 +44,7 @@ import { Types } from 'mongoose';
 
 import { decodeAuthUser } from '@context';
 import { OTP_MAX_ATTEMPTS } from '@modules/platform/otp/otp.constants';
-import { OtpChallengeModel } from '@modules/platform/otp/otp.model';
+import { OtpChallengeModel, type OtpPurpose } from '@modules/platform/otp/otp.model';
 
 import {
   sendAccountDeletionOtpEmail,
@@ -53,6 +53,7 @@ import {
   sendPasswordResetOtpEmail,
 } from '@services/email/email.service';
 
+import { hashOtp } from '../../email-otp';
 import { userService } from '../../user.service';
 import { accountDeletionService } from '@modules/access/accountDeletion/accountDeletion.service';
 import { UserModel } from '../../user.model';
@@ -80,20 +81,18 @@ const codeFrom = (mock: jest.Mock): string => {
   return (call?.[0] as { otp: string })?.otp ?? '';
 };
 
-/** What is actually persisted for one flow. */
-const storedOtp = async (id: string, field: string) => {
-  const doc = await UserModel.findById(id).select(`+auth.${field}_hash +auth.${field}_expires_at`).lean<any>();
-  return {
-    hash: doc?.auth?.[`${field}_hash`] as string | undefined,
-    expiresAt: doc?.auth?.[`${field}_expires_at`] as Date | undefined,
-  };
-};
+/** What is actually persisted for one flow. No Redis in this suite, so it is the database copy. */
+const storedOtp = (id: string, purpose: OtpPurpose) =>
+  OtpChallengeModel.findOne({ purpose, 'context.user_id': id }).lean();
 
-const expireOtp = (id: string, field: string) =>
-  UserModel.updateOne(
-    { _id: id },
-    { $set: { [`auth.${field}_expires_at`]: new Date(Date.now() - 60_000) } }
+const expireOtp = (id: string, purpose: OtpPurpose) =>
+  OtpChallengeModel.updateOne(
+    { purpose, 'context.user_id': id },
+    { $set: { expires_at: new Date(Date.now() - 60_000) } }
   );
+
+/** A code that is certainly not the one sent. */
+const notThe = (code: string) => (code === '000000' ? '111111' : '000000');
 
 beforeEach(() => {
   jest.clearAllMocks();
@@ -105,11 +104,11 @@ describe('verifying an email address', () => {
 
     await userService.requestEmailVerificationOtp(id);
 
-    const stored = await storedOtp(id, 'email_verification_otp');
+    const stored = await storedOtp(id, 'EMAIL_VERIFICATION');
     const sent = codeFrom(sendEmailVerificationOtpEmail as jest.Mock);
     expect(sent).toMatch(/^\d{6}$/);
-    expect(stored.hash).toBeTruthy();
-    expect(stored.hash).not.toBe(sent);
+    expect(stored?.code_hash).toBe(hashOtp(sent));
+    expect(stored?.code_hash).not.toBe(sent);
   });
 
   it('echoes the code back only as a development convenience, and it is the SAME code', async () => {
@@ -139,15 +138,18 @@ describe('verifying an email address', () => {
     const code = codeFrom(sendEmailVerificationOtpEmail as jest.Mock);
     await userService.verifyEmailVerificationOtp(id, code);
 
-    const stored = await storedOtp(id, 'email_verification_otp');
-    expect(stored.hash).toBeUndefined();
+    expect((await storedOtp(id, 'EMAIL_VERIFICATION'))?.consumed_at).toBeInstanceOf(Date);
+    await UserModel.updateOne({ _id: id }, { $set: { 'auth.is_email_verified': false } });
+    await expect(userService.verifyEmailVerificationOtp(id, code)).rejects.toThrow('expired');
   });
 
   it('refuses a wrong code', async () => {
     const { id } = await makeUser();
     await userService.requestEmailVerificationOtp(id);
 
-    await expect(userService.verifyEmailVerificationOtp(id, '000000')).rejects.toThrow('Invalid OTP');
+    const wrong = notThe(codeFrom(sendEmailVerificationOtpEmail as jest.Mock));
+
+    await expect(userService.verifyEmailVerificationOtp(id, wrong)).rejects.toThrow('Incorrect code — 4 attempts left');
   });
 
   it('refuses one that is not six digits, before touching the account at all', async () => {
@@ -161,7 +163,7 @@ describe('verifying an email address', () => {
     const { id } = await makeUser();
     await userService.requestEmailVerificationOtp(id);
     const code = codeFrom(sendEmailVerificationOtpEmail as jest.Mock);
-    await expireOtp(id, 'email_verification_otp');
+    await expireOtp(id, 'EMAIL_VERIFICATION');
 
     await expect(userService.verifyEmailVerificationOtp(id, code)).rejects.toThrow('expired');
   });
@@ -178,7 +180,7 @@ describe('verifying an email address', () => {
 
     const result = await userService.requestEmailVerificationOtp(id);
 
-    expect(result).toEqual({ ok: true, dev_otp: null });
+    expect(result).toEqual({ ok: true, dev_otp: null, expires_at: null, resend_after_seconds: 30 });
     expect(sendEmailVerificationOtpEmail).not.toHaveBeenCalled();
   });
 
@@ -192,6 +194,17 @@ describe('verifying an email address', () => {
     await expect(userService.requestEmailVerificationOtp(String(doc._id))).rejects.toThrow(
       'Add an email address'
     );
+  });
+
+  it('takes no code from an account that has no address one could have gone to', async () => {
+    const doc = await UserModel.create({ profile: { first_name: 'Nobody' }, auth: {}, metadata: { status: 'ACTIVE' } });
+    const id = String(doc._id);
+
+    await expect(userService.verifyEmailVerificationOtp(id, '123456')).rejects.toThrow('expired');
+    await expect(
+      userService.changePasswordWithOtp(id, { otp: '123456', new_password: 'BrandNew123' } as never)
+    ).rejects.toThrow('expired');
+    await expect(userService.consumeAccountDeletionOtp(id, '123456')).rejects.toThrow('expired');
   });
 
   it('refuses an account that does not exist', async () => {
@@ -410,10 +423,10 @@ describe('changing a known password', () => {
     const code = codeFrom(sendPasswordChangeOtpEmail as jest.Mock);
 
     await expect(
-      userService.changePasswordWithOtp(id, { otp: '000000', new_password: 'X' } as never)
-    ).rejects.toThrow('Invalid OTP');
+      userService.changePasswordWithOtp(id, { otp: notThe(code), new_password: 'X' } as never)
+    ).rejects.toThrow('Incorrect code');
 
-    await expireOtp(id, 'password_change_otp');
+    await expireOtp(id, 'PASSWORD_CHANGE');
     await expect(
       userService.changePasswordWithOtp(id, { otp: code, new_password: 'X' } as never)
     ).rejects.toThrow('expired');
@@ -511,11 +524,11 @@ describe('deleting an account', () => {
     await userService.requestAccountDeletionOtp(id);
     const code = codeFrom(sendAccountDeletionOtpEmail as jest.Mock);
 
-    await expect(accountDeletionService.submitRequest(id, { otp: '000000' })).rejects.toThrow(
-      'Invalid OTP'
+    await expect(accountDeletionService.submitRequest(id, { otp: notThe(code) })).rejects.toThrow(
+      'Incorrect code'
     );
 
-    await expireOtp(id, 'account_deletion_otp');
+    await expireOtp(id, 'ACCOUNT_DELETION');
     await expect(accountDeletionService.submitRequest(id, { otp: code })).rejects.toThrow(
       'expired'
     );

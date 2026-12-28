@@ -1,4 +1,4 @@
-import { Schema, model, Types, type Document } from 'mongoose';
+import { Schema, model, type Types } from 'mongoose';
 
 /** How a one-time code reaches the person it is proving. */
 export const OTP_MEDIUMS = ['SMS', 'WHATSAPP', 'EMAIL'] as const;
@@ -60,6 +60,13 @@ export const OTP_PURPOSES = [
   // number, and a code minted to confirm one must never move it.
   'PHONE_VERIFY',
   'WHATSAPP_VERIFY',
+  // The emailed codes of a signed-in account, and the console sign-in code. Each
+  // is its own purpose because the mail says what typing the code will do.
+  'EMAIL_VERIFICATION',
+  'EMAIL_CHANGE',
+  'PASSWORD_CHANGE',
+  'ACCOUNT_DELETION',
+  'PORTAL_LOGIN',
 ] as const;
 export type OtpPurpose = (typeof OTP_PURPOSES)[number];
 
@@ -77,11 +84,17 @@ export interface IOtpDelivery {
 /**
  * One outstanding one-time code.
  *
+ * It lives in Redis (`otp.store.redis`). This collection is the fallback for when
+ * Redis is not configured, down or full, so an outage never stops codes.
+ *
  * The code is stored HASHED, exactly as a password would be: a challenge row is
  * readable by anything with database access, and a plaintext code there is the
  * whole verification given away.
  */
-export interface IOtpChallenge extends Document {
+export interface IOtpChallenge {
+  _id: Types.ObjectId;
+  /** Which store holds it; absent on a raw database row. */
+  store?: 'REDIS' | 'MONGO';
   purpose: OtpPurpose;
   /** Every medium the caller asked for — the request fans out to all of them. */
   mediums: OtpMedium[];
@@ -93,6 +106,12 @@ export interface IOtpChallenge extends Document {
    * number. Exactly one of the two identifies a challenge — see `otpTargetKey`.
    */
   email: string;
+  /**
+   * What the challenge is found by when a destination alone is not enough: the
+   * console a sign-in code opens, the account an address change belongs to. ''
+   * means it is found by its mailbox or number.
+   */
+  scope: string;
   /** The name being proven alongside the number, '' when only the number is. */
   recipient_name: string;
   code_hash: string;
@@ -113,7 +132,11 @@ export interface IOtpChallenge extends Document {
    */
   grant_hash: string;
   expires_at: Date;
+  /** Set when the code is accepted: the code's own end, `expires_at` then being the proof's. */
+  code_expires_at: Date | null;
   attempts: number;
+  /** Codes sent in a row to this destination — what the next wait is read from. */
+  send_count: number;
   verified_at: Date | null;
   /** Stamped when the flow that asked for the proof actually used it. A
    * verified challenge is single-use, or one OTP would mark a whole roster. */
@@ -144,6 +167,7 @@ const otpChallengeSchema = new Schema<IOtpChallenge>(
     phone_extension: { type: String, default: '' },
     phone_number: { type: String, default: '', index: true },
     email: { type: String, default: '', lowercase: true, trim: true, index: true },
+    scope: { type: String, default: '' },
     recipient_name: { type: String, default: '' },
     code_hash: { type: String, required: true },
     sms_request_id: { type: String, default: '', select: false },
@@ -152,7 +176,9 @@ const otpChallengeSchema = new Schema<IOtpChallenge>(
     // the dot, so a just-expired challenge can still answer "that code has
     // expired" instead of the misleading "no such challenge".
     expires_at: { type: Date, required: true, index: { expireAfterSeconds: 3600 } },
+    code_expires_at: { type: Date, default: null },
     attempts: { type: Number, default: 0 },
+    send_count: { type: Number, default: 1 },
     verified_at: { type: Date, default: null },
     consumed_at: { type: Date, default: null },
     last_sent_at: { type: Date, default: () => new Date() },

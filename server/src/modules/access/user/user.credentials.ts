@@ -4,10 +4,9 @@
  * `userService` in user.service.ts.
  */
 import bcrypt from 'bcryptjs';
-import crypto from 'node:crypto';
 import { GraphQLError } from 'graphql';
 import { UserModel } from './user.model';
-import { EMAIL_OTP_MINUTES, hashOtp } from './email-otp';
+import { acceptAccountCode, sendAccountCode, type CodeRequestResult } from './account-code';
 import { isAccountLocked } from '@modules/access/accountDeletion/accountDeletion.lock';
 import { userAuditService } from '@modules/access/userAudit/userAudit.service';
 import type {
@@ -20,55 +19,51 @@ import { assertPortalLogin, signInClaimFor } from '@modules/portals';
 import { twoFactorService } from '@modules/access/auth/two-factor/two-factor.service';
 import { passwordResetService } from '@modules/access/auth/password-reset.service';
 import { noteSignIn, type SignInContext } from './user.signin';
-import {
-  sendEmailVerificationOtpEmail,
-  sendPasswordChangedEmail,
-  sendPortalLoginOtpEmail,
-  sendPasswordChangeOtpEmail,
-  sendAccountDeletionOtpEmail,
-} from '@services/email/email.service';
+import { sendPasswordChangedEmail } from '@services/email/email.service';
+import { OTP_RESEND_COOLDOWN_SEC } from '@modules/platform/otp/otp.constants';
+import { anyDelivered, otpService } from '@modules/platform/otp/otp.service';
+import { logs } from '@observability/log';
 import { authPayload, toPublic } from './user.public';
 
-/**
- * How long a sign-in code has to run before another will be sent.
- *
- * Measured from the END of its life rather than its start, so "still valid with
- * this much left" is one comparison. A minute is long enough to stop a loop and
- * short enough that somebody who genuinely lost the mail is not stuck.
- */
-const RESEND_COOLDOWN_MS = (EMAIL_OTP_MINUTES * 60 - 60) * 1000;
+/** One live code per console: a code for Finance and one for HR do not replace each other. */
+const portalLoginScope = (email: string, portalKey: string) => `${email}|${portalKey}`;
 
-const isDev = (process.env.NODE_ENV || 'development') !== 'production';
+/** The seconds left when a code was refused for being asked too soon; null for any other error. */
+function waitLeft(error: unknown): number | null {
+  const seconds = error instanceof GraphQLError ? error.extensions.retry_after_seconds : null;
+  return typeof seconds === 'number' ? seconds : null;
+}
+
+/** The gate the password login ends with: an active, unsealed account with a role for this console. */
+async function mayUsePortal(user: any, portalKey: string): Promise<boolean> {
+  if (!user || isAccountLocked(String(user._id)) || user.metadata?.status !== 'ACTIVE') return false;
+  const { roles } = (await toPublic(user)) as { roles: string[] };
+  try {
+    assertPortalLogin(portalKey, roles);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 export const userCredentialMethods = {
-  async requestEmailVerificationOtp(user_id: string) {
-    const user = await UserModel.findById(user_id).select(
-      '+auth.email_verification_otp_hash +auth.email_verification_otp_expires_at'
-    );
+  async requestEmailVerificationOtp(user_id: string): Promise<CodeRequestResult> {
+    const user = await UserModel.findById(user_id);
     if (!user) throw new GraphQLError('User not found', { extensions: { code: 'NOT_FOUND' } });
     if (!user.auth?.email) {
       throw new GraphQLError('Add an email address before requesting OTP', {
         extensions: { code: 'BAD_USER_INPUT' },
       });
     }
-    if (user.auth?.is_email_verified) return { ok: true, dev_otp: null };
-    const otp = String(crypto.randomInt(100000, 1000000));
-    await UserModel.updateOne(
-      { _id: user._id },
-      {
-        $set: {
-          'auth.email_verification_otp_hash': hashOtp(otp),
-          'auth.email_verification_otp_expires_at': new Date(Date.now() + EMAIL_OTP_MINUTES * 60_000),
-        },
-      }
-    );
-    await sendEmailVerificationOtpEmail({
-      to: user.auth.email,
-      name: user.profile?.first_name,
-      otp,
-      expiresMinutes: String(EMAIL_OTP_MINUTES),
+    if (user.auth?.is_email_verified) {
+      return { ok: true, dev_otp: null, expires_at: null, resend_after_seconds: OTP_RESEND_COOLDOWN_SEC };
+    }
+    return sendAccountCode({
+      purpose: 'EMAIL_VERIFICATION',
+      user_id,
+      email: user.auth.email,
+      first_name: user.profile?.first_name,
     });
-    return { ok: true, dev_otp: isDev ? otp : null };
   },
 
   async verifyEmailVerificationOtp(user_id: string, otp: string) {
@@ -76,29 +71,17 @@ export const userCredentialMethods = {
     if (!/^\d{6}$/.test(code)) {
       throw new GraphQLError('Enter the 6 digit OTP', { extensions: { code: 'BAD_USER_INPUT' } });
     }
-    const user = await UserModel.findById(user_id).select(
-      '+auth.email_verification_otp_hash +auth.email_verification_otp_expires_at'
-    );
+    const user = await UserModel.findById(user_id);
     if (!user) throw new GraphQLError('User not found', { extensions: { code: 'NOT_FOUND' } });
     if (user.auth?.is_email_verified) return toPublic(user);
-    const expiresAt = (user as any).auth?.email_verification_otp_expires_at as Date | undefined;
-    const storedHash = (user as any).auth?.email_verification_otp_hash as string | undefined;
-    if (!storedHash || !expiresAt || expiresAt.getTime() < Date.now()) {
-      throw new GraphQLError('OTP expired. Request a new OTP.', { extensions: { code: 'BAD_USER_INPUT' } });
-    }
-    if (hashOtp(code) !== storedHash) {
-      throw new GraphQLError('Invalid OTP', { extensions: { code: 'BAD_USER_INPUT' } });
-    }
-    await UserModel.updateOne(
-      { _id: user._id },
-      {
-        $set: { 'auth.is_email_verified': true },
-        $unset: {
-          'auth.email_verification_otp_hash': '',
-          'auth.email_verification_otp_expires_at': '',
-        },
-      }
-    );
+    const accepted = await acceptAccountCode({
+      purpose: 'EMAIL_VERIFICATION',
+      user_id,
+      code,
+      target: { email: user.auth?.email },
+    });
+    await accepted.spend();
+    await UserModel.updateOne({ _id: user._id }, { $set: { 'auth.is_email_verified': true } });
     const fresh = await UserModel.findById(user_id);
     await userAuditService.record({ userId: user_id, before: user, after: fresh });
     return toPublic(fresh);
@@ -116,71 +99,57 @@ export const userCredentialMethods = {
    * "not active" and "no access to Finance" told apart would make this page a
    * directory of who works here and what they can reach.
    */
-  async requestPortalLoginOtp(input: { email: string; portal_key?: string | null }) {
+  async requestPortalLoginOtp(input: {
+    email: string;
+    portal_key?: string | null;
+  }): Promise<CodeRequestResult> {
     const email = String(input.email || '').trim().toLowerCase();
     const portalKey = String(input.portal_key || '').trim();
     const user = await UserModel.findOne({ 'auth.email': email });
-    const silent = { ok: true, dev_otp: null as string | null };
-    // A sealed account gets the same silent answer an unknown address does —
-    // no code is minted and no mail goes out, because the code could only ever
-    // open a door that is now closed.
-    if (!user || isAccountLocked(String(user._id))) return silent;
-    if ((user as any).metadata?.status !== 'ACTIVE') return silent;
-
-    const pub = await toPublic(user);
+    const allowed = await mayUsePortal(user, portalKey);
     try {
-      assertPortalLogin(portalKey, pub?.roles ?? []);
-    } catch {
-      return silent;
-    }
-
-    /*
-      One code in flight at a time.
-
-      This mutation takes no token and sends mail, so without a cooldown anyone
-      who knows a colleague's address can post it in a loop and fill their inbox.
-      A live code is left alone rather than replaced — the answer is the same
-      either way, so a caller cannot tell a cooldown from a send, and the person
-      still has the code they were sent.
-    */
-    const live = await UserModel.findOne({ _id: user._id })
-      .select('+auth.portal_login_otp_expires_at +auth.portal_login_otp_portal')
-      .lean();
-    const liveAuth = (live as any)?.auth ?? {};
-    const liveExpiry = liveAuth.portal_login_otp_expires_at as Date | undefined;
-    const stillValid =
-      liveExpiry &&
-      liveExpiry.getTime() - RESEND_COOLDOWN_MS > Date.now() &&
-      liveAuth.portal_login_otp_portal === portalKey;
-    if (stillValid) return silent;
-
-    const otp = String(crypto.randomInt(100000, 1000000));
-    await UserModel.updateOne(
-      { _id: user._id },
-      {
-        $set: {
-          'auth.portal_login_otp_hash': hashOtp(otp),
-          'auth.portal_login_otp_expires_at': new Date(Date.now() + EMAIL_OTP_MINUTES * 60_000),
-          'auth.portal_login_otp_portal': portalKey,
-        },
+      /*
+        An address that may not sign in goes through the same request, with a code
+        nobody is sent: the answer, the expiry and the growing wait before another
+        one are then the same for every address.
+      */
+      const issued = await otpService.request({
+        purpose: 'PORTAL_LOGIN',
+        mediums: ['EMAIL'],
+        email,
+        scope: portalLoginScope(email, portalKey),
+        portal: portalKey,
+        recipient_name: allowed ? user?.profile?.first_name : '',
+        context: { user_id: allowed ? String(user?._id) : '' },
+        deliver: allowed,
+      });
+      if (allowed && !anyDelivered(issued.deliveries)) {
+        logs.server.warn('user.credentials', 'requestPortalLoginOtp', {
+          msg: 'the sign-in code did not go out',
+          portal: portalKey,
+          reason: issued.deliveries.map((delivery) => delivery.reason).join('; '),
+        });
       }
-    );
-    await sendPortalLoginOtpEmail({
-      to: email,
-      name: user.profile?.first_name || 'there',
-      otp,
-      portal: portalKey || 'Duncit',
-      expiresMinutes: String(EMAIL_OTP_MINUTES),
-    });
-    return { ok: true, dev_otp: isDev ? otp : null };
+      return {
+        ok: true,
+        dev_otp: allowed ? issued.dev_otp : null,
+        expires_at: issued.expires_at,
+        resend_after_seconds: issued.resend_after_seconds,
+      };
+    } catch (error) {
+      // Asked again too soon: the code already sent still works, and the screen
+      // only needs to know how long to wait.
+      const seconds = waitLeft(error);
+      if (seconds === null) throw error;
+      return { ok: true, dev_otp: null, expires_at: null, resend_after_seconds: seconds };
+    }
   },
 
   /**
    * Trade a correct code for the same session a password would have produced.
    *
-   * The code is spent whether or not the rest succeeds: a six-digit secret that
-   * survives a failed attempt is a six-digit secret somebody can keep guessing.
-   * The portal it was issued for is checked too, so a code emailed for the one
+   * The code is spent as soon as it is right, whether or not the rest succeeds, and
+   * a wrong one costs one of the few guesses every code has. The portal it was issued for is checked too, so a code emailed for the one
    * console this person can reach cannot be typed into another.
    */
   async loginWithPortalOtp(
@@ -193,37 +162,21 @@ export const userCredentialMethods = {
     const invalid = () =>
       new GraphQLError('Invalid or expired code', { extensions: { code: 'UNAUTHENTICATED' } });
 
-    const user = await UserModel.findOne({ 'auth.email': email }).select(
-      '+auth.portal_login_otp_hash +auth.portal_login_otp_expires_at +auth.portal_login_otp_portal'
-    );
+    const user = await UserModel.findOne({ 'auth.email': email });
     if (!user) throw invalid();
-
-    const auth = (user as any).auth ?? {};
-    const storedHash = auth.portal_login_otp_hash as string | undefined;
-    const expiresAt = auth.portal_login_otp_expires_at as Date | undefined;
-    const issuedFor = (auth.portal_login_otp_portal as string | undefined) ?? '';
-
-    const clearOtp = () =>
-      UserModel.updateOne(
-        { _id: user._id },
-        {
-          $unset: {
-            'auth.portal_login_otp_hash': '',
-            'auth.portal_login_otp_expires_at': '',
-            'auth.portal_login_otp_portal': '',
-          },
-        }
-      );
-
-    if (!storedHash || !expiresAt || expiresAt.getTime() < Date.now()) {
-      await clearOtp();
+    try {
+      const accepted = await acceptAccountCode({
+        purpose: 'PORTAL_LOGIN',
+        user_id: String(user._id),
+        code,
+        target: { scope: portalLoginScope(email, portalKey) },
+        legacy: { 'auth.portal_login_otp_portal': portalKey },
+      });
+      await accepted.spend();
+    } catch (error) {
+      logs.server.info('user.credentials', 'loginWithPortalOtp', { portal: portalKey, error });
       throw invalid();
     }
-    if (hashOtp(code) !== storedHash || issuedFor !== portalKey) {
-      await clearOtp();
-      throw invalid();
-    }
-    await clearOtp();
 
     // Checked after the code is spent, so a sealed account cannot be told apart
     // from a wrong code by how quickly it answers.
@@ -307,23 +260,12 @@ export const userCredentialMethods = {
         extensions: { code: 'BAD_USER_INPUT' },
       });
     }
-    const otp = String(crypto.randomInt(100000, 1000000));
-    await UserModel.updateOne(
-      { _id: user._id },
-      {
-        $set: {
-          'auth.password_change_otp_hash': hashOtp(otp),
-          'auth.password_change_otp_expires_at': new Date(Date.now() + EMAIL_OTP_MINUTES * 60_000),
-        },
-      }
-    );
-    await sendPasswordChangeOtpEmail({
-      to: email,
-      name: user.profile?.first_name || 'there',
-      otp,
-      expiresMinutes: String(EMAIL_OTP_MINUTES),
+    return sendAccountCode({
+      purpose: 'PASSWORD_CHANGE',
+      user_id,
+      email,
+      first_name: user.profile?.first_name,
     });
-    return { ok: true, dev_otp: isDev ? otp : null };
   },
 
   /** Re-verify the signed-in user's OWN email + password to authorize a sensitive
@@ -352,23 +294,17 @@ export const userCredentialMethods = {
   },
 
   // Auth-required: confirm the OTP from requestPasswordChangeOtp and set the new
-  // password. On success the change OTP is cleared and password_changed_at set.
+  // password. On success the OTP is spent and password_changed_at set.
   async changePasswordWithOtp(user_id: string, input: ChangePasswordDTO) {
     const code = String(input.otp || '').trim();
-    const user = await UserModel.findById(user_id).select(
-      '+auth.password +auth.password_change_otp_hash +auth.password_change_otp_expires_at'
-    );
+    const user = await UserModel.findById(user_id).select('+auth.password');
     if (!user) throw new GraphQLError('User not found', { extensions: { code: 'NOT_FOUND' } });
-    const expiresAt = (user as any).auth?.password_change_otp_expires_at as Date | undefined;
-    const storedHash = (user as any).auth?.password_change_otp_hash as string | undefined;
-    if (!storedHash || !expiresAt || expiresAt.getTime() < Date.now()) {
-      throw new GraphQLError('OTP expired. Request a new OTP.', {
-        extensions: { code: 'BAD_USER_INPUT' },
-      });
-    }
-    if (hashOtp(code) !== storedHash) {
-      throw new GraphQLError('Invalid OTP', { extensions: { code: 'BAD_USER_INPUT' } });
-    }
+    const accepted = await acceptAccountCode({
+      purpose: 'PASSWORD_CHANGE',
+      user_id,
+      code,
+      target: { email: user.auth?.email },
+    });
     // Re-setting the same password is not a change: the OTP is already proven
     // here, so this is the last gate before the hash is written.
     const currentHash = (user as any).auth?.password as string | undefined;
@@ -377,16 +313,11 @@ export const userCredentialMethods = {
         extensions: { code: 'BAD_USER_INPUT' },
       });
     }
+    await accepted.spend();
     const hashed = await bcrypt.hash(input.new_password, 10);
     await UserModel.updateOne(
       { _id: user._id },
-      {
-        $set: { 'auth.password': hashed, 'security.password_changed_at': new Date() },
-        $unset: {
-          'auth.password_change_otp_hash': '',
-          'auth.password_change_otp_expires_at': '',
-        },
-      }
+      { $set: { 'auth.password': hashed, 'security.password_changed_at': new Date() } }
     );
     await sendPasswordChangedEmail(
       (user as any).auth?.email ?? '',
@@ -405,23 +336,12 @@ export const userCredentialMethods = {
         extensions: { code: 'BAD_USER_INPUT' },
       });
     }
-    const otp = String(crypto.randomInt(100000, 1000000));
-    await UserModel.updateOne(
-      { _id: user._id },
-      {
-        $set: {
-          'auth.account_deletion_otp_hash': hashOtp(otp),
-          'auth.account_deletion_otp_expires_at': new Date(Date.now() + EMAIL_OTP_MINUTES * 60_000),
-        },
-      }
-    );
-    await sendAccountDeletionOtpEmail({
-      to: email,
-      name: user.profile?.first_name || 'there',
-      otp,
-      expiresMinutes: String(EMAIL_OTP_MINUTES),
+    return sendAccountCode({
+      purpose: 'ACCOUNT_DELETION',
+      user_id,
+      email,
+      first_name: user.profile?.first_name,
     });
-    return { ok: true, dev_otp: isDev ? otp : null };
   },
 
   /**
@@ -431,37 +351,21 @@ export const userCredentialMethods = {
    * no longer something this service does: it reaches into every collection the
    * member appears in and cannot be undone, so it is queued as a request and a
    * human in the Tech portal carries it out. What has NOT changed is the proof
-   * required to ask, which is this — and it stays here because hashOtp and the
-   * OTP fields are this module's, not the queue's.
+   * required to ask, which is this — a member's proof, not the queue's business.
    *
-   * Single use: the hash is cleared as soon as it matches, so one code files
-   * one request.
+   * Single use: one code files one request.
    */
   async consumeAccountDeletionOtp(user_id: string, otp: string) {
     const code = String(otp || '').trim();
-    const user = await UserModel.findById(user_id).select(
-      '+auth.account_deletion_otp_hash +auth.account_deletion_otp_expires_at'
-    );
+    const user = await UserModel.findById(user_id);
     if (!user) throw new GraphQLError('User not found', { extensions: { code: 'NOT_FOUND' } });
-    const expiresAt = (user as any).auth?.account_deletion_otp_expires_at as Date | undefined;
-    const storedHash = (user as any).auth?.account_deletion_otp_hash as string | undefined;
-    if (!storedHash || !expiresAt || expiresAt.getTime() < Date.now()) {
-      throw new GraphQLError('OTP expired. Request a new OTP.', {
-        extensions: { code: 'BAD_USER_INPUT' },
-      });
-    }
-    if (hashOtp(code) !== storedHash) {
-      throw new GraphQLError('Invalid OTP', { extensions: { code: 'BAD_USER_INPUT' } });
-    }
-    await UserModel.updateOne(
-      { _id: user._id },
-      {
-        $unset: {
-          'auth.account_deletion_otp_hash': '',
-          'auth.account_deletion_otp_expires_at': '',
-        },
-      }
-    );
+    const accepted = await acceptAccountCode({
+      purpose: 'ACCOUNT_DELETION',
+      user_id,
+      code,
+      target: { email: user.auth?.email },
+    });
+    await accepted.spend();
     return user;
   },
 };

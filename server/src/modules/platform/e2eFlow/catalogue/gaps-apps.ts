@@ -439,7 +439,7 @@ export const APP_GAP_FLOWS: readonly CatalogueFlow[] = [
           ['Open /signin?next=/tickets signed out', 'Card "Sign in" with "Enter your email. Duncit members get their usual code; everyone else gets one from us.", the Email field and "Send me a code"'],
           ['Type "abc" and tap "Send me a code"', 'Field error "Enter a valid email address" and nothing is sent'],
           ['Enter the email of an existing Duncit account and send', 'The code step reads "Your Duncit account emailed you a 6-digit code for <email>. It works for <n> minutes." and has no name field'],
-          ['Enter a new email that has no Duncit account', 'The code step reads "We emailed a 6-digit code to <email>. It works for 10 minutes." with a "Your name" field; with no mailbox configured an info alert shows "No mailbox is configured yet, so use this code: <code>"'],
+          ['Enter a new email that has no Duncit account', 'The code step reads "We emailed a 6-digit code to <email>. It works for 5 minutes." with a "Your name" field; with no mailbox configured an info alert shows "No mailbox is configured yet, so use this code: <code>"'],
           ['Tap "Send a new code" straight away', 'The button is disabled as "Send a new code in <n>s"; calling liteRequestSignInCode inside 45s returns "Please wait <n>s before asking for another code"'],
           ['Type a wrong 6-digit code and tap "Continue"', 'Error alert "That code is not right"; after 5 tries "Too many tries. Ask for a new code"; an old code gives "That code has expired. Ask for a new one"'],
           ['Type the right code and tap "Continue"', 'The account is created or found (a Duncit sign-in links duncit_user_id), the token is stored and /signin sends the reader to ?next (/tickets)'],

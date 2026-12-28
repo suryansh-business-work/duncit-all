@@ -103,7 +103,7 @@ export const APP_ACCOUNT_FLOWS: readonly CatalogueFlow[] = [
           ['Enter wrong codes until the attempt limit (5) is used', '"Too many wrong codes — send a new one" shows'],
           ['Tap "Send again" within 30 seconds of the last send', 'An error "Wait {n}s before asking for another code" shows'],
           ['Wait 30 seconds and tap "Send again"', 'The link reads "Sending…" and a new code is issued; the previous one no longer works'],
-          ['Wait more than 10 minutes and submit the old code', '"That code has expired — send a new one" shows'],
+          ['Wait more than 5 minutes and submit the old code', '"That code has expired — send a new one" shows'],
           ['Close the tab on step 4 and search for the email in Admin', 'No account exists for that email or number'],
         ],
       },
@@ -236,7 +236,7 @@ export const APP_ACCOUNT_FLOWS: readonly CatalogueFlow[] = [
         description: 'Passwordless sign-in with a code mailed to the account email.',
         steps: [
           ['On /login tap "Continue with OTP"', '"Sign in with a code" shows Email/Phone tabs, the hint "We’ll email your code to this address.", an Email address box and "Send code" (disabled until valid)'],
-          ['Enter the E2E test account email and tap "Send code"', 'The code step says "We sent a 6-digit code to {email}." with a "6-digit code" box and the hint "The code is valid for 10 minutes and can be used once."'],
+          ['Enter the E2E test account email and tap "Send code"', 'The code step says "We sent a 6-digit code to {email}." with a "6-digit code" box and the hint "The code is valid for 5 minutes and can be used once."'],
           ['Enter the test code shown by the stubbed OTP (or the emailed code) and tap "Verify & sign in"', 'The button reads "Signing in…" and the app opens Home; last_login_provider is OTP'],
           ['Try to sign in again with the same code', 'The code is refused because it was already used'],
         ],
@@ -454,7 +454,7 @@ export const APP_ACCOUNT_FLOWS: readonly CatalogueFlow[] = [
   {
     name: 'App: Password Recovery',
     description:
-      'Forgot password on mWeb (/forgot-password) and native (ForgotPassword screen): choose email or WhatsApp, prove the code, set a new password. Uses the shared OTP service (10 minute codes, 5 attempts, 30s resend).',
+      'Forgot password on mWeb (/forgot-password) and native (ForgotPassword screen): choose email or WhatsApp, prove the code, set a new password. Uses the shared OTP service (5 minute codes, 5 attempts, a resend wait that grows 30s, 1, 2, 4, 5 minutes).',
     sub_flows: [
       {
         name: 'Reset password by email',
@@ -501,7 +501,7 @@ export const APP_ACCOUNT_FLOWS: readonly CatalogueFlow[] = [
           ['Type 5 digits', '"Verify code" stays disabled'],
           ['Enter a wrong code', 'The alert shows "Incorrect code — 4 attempts left"'],
           ['Look at the resend link immediately after sending', '"Didn’t get it?" with "Resend in {seconds}s" disabled until the cooldown ends, then "Resend code"'],
-          ['Wait past 10 minutes and submit the code', '"That code has expired — send a new one" shows'],
+          ['Wait past 5 minutes and submit the code', '"That code has expired — send a new one" shows'],
           ['Use 5 wrong attempts', '"Too many wrong codes — send a new one" shows'],
         ],
       },

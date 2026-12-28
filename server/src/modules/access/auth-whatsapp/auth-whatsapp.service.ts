@@ -178,6 +178,8 @@ export const whatsappAuthService = {
       // no AiSensy key at all (nothing is wired yet), and the E2E bypass — the
       // two `assertDelivered` lets through. An outage still refuses above.
       dev_otp: result.test_code,
+      expires_at: result.expires_at,
+      resend_after_seconds: result.resend_after_seconds,
     };
   },
 

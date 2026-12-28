@@ -1,28 +1,15 @@
 import crypto from 'node:crypto';
 
 /**
- * The primitives every EMAIL one-time code on a user document shares.
+ * How a one-time code is stored and echoed, for every code `otpService` issues.
  *
- * Phone codes live in `otpService` (rule 41). The email codes — sign-in,
- * password reset, account deletion, verifying an address and changing one —
- * still keep a hash/expiry pair per purpose on the user document, and that is
- * known debt. What must NOT also be duplicated is the hash itself: a second
- * definition that salted differently would write codes the first one could
- * never match, and the mismatch would only show as "Invalid OTP" against a
- * code the person typed correctly.
+ * One definition of the hash: a second one that salted differently would write
+ * codes the first could never match, and the mismatch would only show as a wrong
+ * code against a code the person typed correctly.
  */
 
-/** How long an emailed code stays usable. */
-export const EMAIL_OTP_MINUTES = 10;
-
-/** ISO-free helper: the instant a code issued now stops working. */
-export const emailOtpExpiry = () => new Date(Date.now() + EMAIL_OTP_MINUTES * 60_000);
-
-/** A six-digit code, drawn from the same source everywhere. */
-export const emailOtpCode = () => String(crypto.randomInt(100000, 1000000));
-
 /**
- * Salted with the server's signing secret so a stolen database of hashes is
+ * Salted with the server's signing secret so a stolen store of hashes is
  * not a table of codes: without the secret the six digits cannot be walked.
  */
 export const hashOtp = (otp: string) =>

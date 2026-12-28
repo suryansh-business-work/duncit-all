@@ -68,6 +68,33 @@ export function queueProducerConnection(): Redis | null {
   return url ? producerConnection(url) : null;
 }
 
+/** How long one one-time-code command may take before the caller falls back. */
+const OTP_COMMAND_TIMEOUT_MS = 2_000;
+let otpConnection: Redis | null = null;
+
+/**
+ * The connection one-time codes are kept over, or null while it is not usable.
+ *
+ * This Redis and not the cache: the cache evicts under memory pressure, and an
+ * evicted code is a person locked out. Its own connection because these commands
+ * must time out — a Redis that hangs must not hang a sign-in with it.
+ */
+export function otpRedis(): Redis | null {
+  const url = queueUrl();
+  if (!url) return null;
+  if (!otpConnection) {
+    otpConnection = new Redis(url, {
+      enableOfflineQueue: false,
+      maxRetriesPerRequest: 1,
+      commandTimeout: OTP_COMMAND_TIMEOUT_MS,
+      retryStrategy: (times) => Math.min(times * 500, 10_000),
+    });
+    // Reconnect noise; `otp.store` reports the fallback itself.
+    otpConnection.on('error', () => undefined);
+  }
+  return otpConnection.status === 'ready' ? otpConnection : null;
+}
+
 function queueFor(name: string): Queue | null {
   const url = queueUrl();
   if (!url) return null;

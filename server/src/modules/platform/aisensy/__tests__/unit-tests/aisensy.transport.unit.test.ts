@@ -76,6 +76,13 @@ describe('postJson', () => {
     expect(logs.server.debug).toHaveBeenCalledWith('aisensy', 'transport', expect.objectContaining({ body: { apiKey: '[redacted]', n: 1 } }));
   });
 
+  it('logs the stand-in and posts the real body when the body holds a secret', async () => {
+    fetchMock.mockResolvedValue(answer(200, { success: 'true' }));
+    await run(postJson('https://x.test/api', { code: '482913' }, { code: '[redacted]' }));
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ code: '482913' });
+    expect(JSON.stringify(jest.mocked(logs.server.debug).mock.calls.at(-1))).not.toContain('482913');
+  });
+
   it('does not retry a 4xx, which would repeat identically', async () => {
     fetchMock.mockResolvedValue(answer(400, { error: 'bad' }));
     const out = await run(postJson('https://x.test/api', {}));

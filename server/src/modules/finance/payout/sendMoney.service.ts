@@ -14,7 +14,7 @@ import {
   type VerifiedAccount,
 } from './payout.accounts';
 import { runClaimedPayout } from './payout.run';
-import { refreshPayoutStatus } from './payout.refresh';
+import { resumePayout } from './payout.refresh';
 import {
   SEND_MONEY_CATEGORIES,
   SendMoneyTransferModel,
@@ -269,10 +269,8 @@ export async function retryTransfer(id: string, actor: PayoutActor): Promise<ISe
     throw new GraphQLError('This transfer is already paid.', { extensions: { code: 'BAD_USER_INPUT' } });
   }
   await assertPayoutsConfigured();
-  if (payout.status === 'PROCESSING' && payout.razorpay_payout_id) {
-    await refreshPayoutStatus('SEND_MONEY', id, actor);
-  } else if (payout.status === 'PROCESSING') {
-    await sendTransferPayout(id, actor);
+  if (payout.status === 'PROCESSING') {
+    await resumePayout('SEND_MONEY', id, actor, () => sendTransferPayout(id, actor));
   } else {
     const claimed = await SendMoneyTransferModel.findOneAndUpdate(
       { transfer_id: id, 'payout.status': 'FAILED', 'payout.attempt': payout.attempt },

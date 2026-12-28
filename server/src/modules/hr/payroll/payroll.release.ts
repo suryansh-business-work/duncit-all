@@ -25,7 +25,7 @@ import { openField } from '@modules/portals/portalSecurity/portalSecurity.crypto
 import { assertPayoutsConfigured, idempotencyKeyFor } from '@modules/finance/payout/payout.dispatch';
 import { retryAttemptPatch } from '@modules/finance/payout/payout.patch';
 import { runClaimedPayout } from '@modules/finance/payout/payout.run';
-import { refreshPayoutStatus } from '@modules/finance/payout/payout.refresh';
+import { resumePayout } from '@modules/finance/payout/payout.refresh';
 import { HrPayrollLineModel, HrPayrollRunModel, type IPayrollActor, type IPayrollBank, type IPayrollLine, type IPayrollRun } from './payroll.model';
 import { loadRun } from './payroll.service';
 import { payrollSettingsService } from './payroll.settings';
@@ -122,7 +122,8 @@ export async function dispatchRun(runId: Types.ObjectId, actor: IPayrollActor = 
         if (!isPayable(line)) return;
         if (!line.payout && !(await claimLine(line, actor))) return;
         try {
-          await sendLinePayout(line.line_ref, actor);
+          const send = () => sendLinePayout(line.line_ref, actor);
+          await (line.payout ? resumePayout('PAYROLL', line.line_ref, payoutActorOf(actor), send) : send());
           sent += 1;
         } catch (error) {
           // One salary failing to send must not stop the rest; it stays PROCESSING or FAILED for a retry.
@@ -210,10 +211,8 @@ export const payrollReleaseService = {
         await recordRunEvent({ runId: line.run_id, lineId: line._id, action: 'PAYOUT_RETRIED', actor, detail: { attempt, employee_code: line.employee.code } });
         await sendLinePayout(line.line_ref, actor, user);
       }
-    } else if (payout.razorpay_payout_id) {
-      await refreshPayoutStatus('PAYROLL', line.line_ref, payoutActorOf(actor, user));
     } else {
-      await sendLinePayout(line.line_ref, actor, user);
+      await resumePayout('PAYROLL', line.line_ref, payoutActorOf(actor, user), () => sendLinePayout(line.line_ref, actor, user));
     }
     return (await HrPayrollLineModel.findById(line._id).lean<IPayrollLine>()) ?? line;
   },
@@ -237,14 +236,19 @@ export const payrollReleaseService = {
     if (blocking.length > 0 || line.net_paise <= 0) fail('BAD_REQUEST', 'This salary cannot be paid as it stands. HR must fix it in a later payroll.');
     await assertPayoutsConfigured();
     const actor = await payrollActor(user);
-    const updated = await HrPayrollLineModel.findOneAndUpdate(
-      { _id: line._id, hold: { $ne: null }, payout: null },
-      { $set: { hold: null, bank, issues: line.issues.filter((issue) => issue !== 'NO_BANK') } },
-      { new: true }
-    ).lean<IPayrollLine>();
-    if (!updated) return fail('CONFLICT', 'This salary was changed by someone else. Reload it.');
-    await HrPayrollRunModel.updateOne({ _id: run._id, status: 'COMPLETED' }, { $set: { status: 'RELEASED' } });
-    await recordRunEvent({ runId: run._id, lineId: line._id, action: 'LINE_RELEASED', actor, note, detail: { employee_code: line.employee.code } });
+    // The hold comes off and the run is open again in one commit: the scheduler only pays lines of a RELEASED run.
+    const updated = await withTransaction(async (session) => {
+      const freed = await HrPayrollLineModel.findOneAndUpdate(
+        { _id: line._id, hold: { $ne: null }, payout: null },
+        { $set: { hold: null, bank, issues: line.issues.filter((issue) => issue !== 'NO_BANK') } },
+        { new: true, session }
+      ).lean<IPayrollLine>();
+      if (!freed) return fail('CONFLICT', 'This salary was changed by someone else. Reload it.');
+      // The new revision also stops a completion that looked for unpaid lines before this one was freed.
+      await HrPayrollRunModel.updateOne({ _id: run._id }, { $set: { status: 'RELEASED' }, $inc: { revision: 1 } }, { session });
+      await recordRunEvent({ runId: run._id, lineId: line._id, action: 'LINE_RELEASED', actor, note, detail: { employee_code: line.employee.code }, session });
+      return freed;
+    });
     if (run.pay_on && run.pay_on <= todayKey() && (await claimLine(updated, actor))) await sendLinePayout(updated.line_ref, actor, user);
     return (await HrPayrollLineModel.findById(line._id).lean<IPayrollLine>()) ?? updated;
   },

@@ -205,6 +205,18 @@ export async function fetchPayout(payoutId: string): Promise<RazorpayPayoutSumma
   return summaryOf(await call(`/payouts/${encodeURIComponent(payoutId)}`, { method: 'GET' }));
 }
 
+/**
+ * The payouts Razorpay holds under one of our references: how a request whose
+ * answer never reached us is found again before anything is sent a second time.
+ */
+export async function findPayoutsByReference(reference: string): Promise<RazorpayPayoutSummary[]> {
+  const reference_id = reference.slice(0, 40);
+  const query = new URLSearchParams({ account_number: await payoutAccountNumber(), reference_id, count: '100' });
+  const json = await call(`/payouts?${query}`, { method: 'GET' });
+  const items = Array.isArray(json.items) ? (json.items as Record<string, unknown>[]) : [];
+  return items.map(summaryOf).filter((payout) => payout.id && payout.reference_id === reference_id);
+}
+
 // --- Fund account validation (the ₹1 bank check) ------------------------------
 
 /** A fund account validation as this system reads it. */

@@ -243,16 +243,18 @@ export const payrollRunService = {
     await assertTargetsStillReviewed(lines);
     const actor = await payrollActor(user);
     const claims = lines.flatMap((l) => l.variable.map((v) => ({ target_id: v.target_id, run_id: run._id, line_id: l._id, employee_id: l.employee_id })));
-    // Claims first: the unique index is what stops two runs paying one target. Undone by hand if anything after fails.
+    // One commit. The run is written first, so a second approval of it stops there and never reaches the
+    // first one's claims; the claims' unique index is what stops two runs paying one target.
     try {
-      if (claims.length > 0) await HrPayrollVariableClaimModel.insertMany(claims, { ordered: true });
-      await writeRun(run, expectedRevision, { status: 'APPROVED', approved: { by: actor, at: new Date(), note } });
+      await withTransaction(async (session) => {
+        await writeRun(run, expectedRevision, { status: 'APPROVED', approved: { by: actor, at: new Date(), note } }, session);
+        if (claims.length > 0) await HrPayrollVariableClaimModel.insertMany(claims, { ordered: true, session });
+        await recordRunEvent({ runId: run._id, action: 'APPROVED', actor, note, detail: { employees: lines.length, net_paise: run.totals.net_paise }, session });
+      });
     } catch (error) {
-      await HrPayrollVariableClaimModel.deleteMany({ run_id: run._id });
       if (isDuplicateKeyError(error)) fail('CONFLICT', 'Target-linked pay in this run was already approved in another run. Recompute this run.');
       throw error;
     }
-    await recordRunEvent({ runId: run._id, action: 'APPROVED', actor, note, detail: { employees: lines.length, net_paise: run.totals.net_paise } });
     logs.server.info('payroll.service', 'approved', { runId: id, month: run.month, userId: user.id });
     const approved = await loadRun(run._id);
     await notifyRunApproved(approved);
@@ -265,9 +267,11 @@ export const payrollRunService = {
     const run = await loadRun(id);
     if (!canReturnRun(run.status)) fail('BAD_REQUEST', 'Only an approved payroll that is not released yet can be sent back');
     const actor = await payrollActor(user);
-    await writeRun(run, run.revision, { status: 'DRAFT', approved: null, returned: { by: actor, at: new Date(), note } });
-    await HrPayrollVariableClaimModel.deleteMany({ run_id: run._id });
-    await recordRunEvent({ runId: run._id, action: 'RETURNED', actor, note });
+    await withTransaction(async (session) => {
+      await writeRun(run, run.revision, { status: 'DRAFT', approved: null, returned: { by: actor, at: new Date(), note } }, session);
+      await HrPayrollVariableClaimModel.deleteMany({ run_id: run._id }, { session });
+      await recordRunEvent({ runId: run._id, action: 'RETURNED', actor, note, session });
+    });
     const returned = await loadRun(run._id);
     await notifyRunReturned(returned, user.id);
     return returned;

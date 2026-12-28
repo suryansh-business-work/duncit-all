@@ -2,6 +2,7 @@ const gateway = {
   createContact: jest.fn(),
   createFundAccount: jest.fn(),
   createPayout: jest.fn(),
+  findPayoutsByReference: jest.fn().mockResolvedValue([]),
   isPayoutConfigured: jest.fn(),
 };
 const notify = jest.fn();
@@ -11,6 +12,7 @@ jest.mock('../../razorpayX.gateway', () => ({
   createContact: (...a: unknown[]) => gateway.createContact(...a),
   createFundAccount: (...a: unknown[]) => gateway.createFundAccount(...a),
   createPayout: (...a: unknown[]) => gateway.createPayout(...a),
+  findPayoutsByReference: (...a: unknown[]) => gateway.findPayoutsByReference(...a),
   isPayoutConfigured: () => gateway.isPayoutConfigured(),
 }));
 jest.mock('../../payout.notify', () => ({ notifyMoneyOut: (...a: unknown[]) => notify(...a) }));

@@ -1,7 +1,7 @@
 import type { Types } from 'mongoose';
 import { SYSTEM_ACTOR, recordPayoutEvent } from '@modules/finance/payout/payout.audit';
 import { payoutPatch, settleFilter, type SettleArgs, type SettleResult } from '@modules/finance/payout/payout.patch';
-import { HrPayrollLineModel, HrPayrollRunModel, type IPayrollLine } from './payroll.model';
+import { HrPayrollLineModel, HrPayrollRunModel, type IPayrollLine, type IPayrollRun } from './payroll.model';
 import { SCHEDULER_ACTOR, recordRunEvent } from './payroll.history';
 import { notifyPayoutFailed, notifySalaryPaid } from './payroll.notify';
 
@@ -41,12 +41,14 @@ export async function settlePayrollLine(args: SettleArgs): Promise<SettleResult>
 
 /** A released run is COMPLETED once every line it pays through Razorpay is paid. Held lines wait outside that. */
 export async function completeIfAllPaid(runId: Types.ObjectId): Promise<void> {
+  const open = await HrPayrollRunModel.findOne({ _id: runId, status: 'RELEASED' }).select('revision').lean<Pick<IPayrollRun, 'revision'>>();
+  if (!open) return;
   const outstanding = await HrPayrollLineModel.exists({
     run_id: runId,
     bank: { $ne: null },
     $or: [{ payout: null }, { 'payout.status': { $ne: 'PAID' } }],
   });
   if (outstanding) return;
-  const run = await HrPayrollRunModel.findOneAndUpdate({ _id: runId, status: 'RELEASED' }, { $set: { status: 'COMPLETED' }, $inc: { revision: 1 } });
+  const run = await HrPayrollRunModel.findOneAndUpdate({ _id: runId, status: 'RELEASED', revision: open.revision }, { $set: { status: 'COMPLETED' }, $inc: { revision: 1 } });
   if (run) await recordRunEvent({ runId, action: 'COMPLETED', actor: SCHEDULER_ACTOR });
 }

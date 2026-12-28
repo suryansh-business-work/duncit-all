@@ -5,6 +5,7 @@ import {
   FOOD_RAZORPAY_CONNECTIONS_QUERY,
   OWNER_FOOD_MENU_QUERY,
   UPDATE_VENUE_FOOD_MENU_MUTATION,
+  UPDATE_VENUE_FOOD_SETUP_MUTATION,
   type FoodMenuConfig,
   type FoodMenuVenue,
   type FoodRazorpayConnection,
@@ -93,6 +94,12 @@ export const UPDATE_VENUE_FOOD_MENU: TypedDocumentNode<
   { updateApprovedVenue: FoodMenuVenue },
   { venue_id: string; input: FoodMenuSaveInput }
 > = gql(UPDATE_VENUE_FOOD_MENU_MUTATION);
+
+/** Before approval the owner's food block is saved with the rest of the venue's setup. */
+export const UPDATE_VENUE_FOOD_SETUP: TypedDocumentNode<
+  { updateVenueSetup: FoodMenuVenue },
+  { venue_id: string; input: FoodMenuSaveInput }
+> = gql(UPDATE_VENUE_FOOD_SETUP_MUTATION);
 
 export const FOOD_RAZORPAY_CONNECTIONS: TypedDocumentNode<
   { myPartnerIntegrations: FoodRazorpayConnection[] },

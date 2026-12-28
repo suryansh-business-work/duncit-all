@@ -19,7 +19,7 @@ const fullVenue = {
     sub_category_name: 'Box Cricket',
   },
   capacity_items: [
-    { label: 'Tables', capacity: 10 },
+    { label: 'Tables', capacity: 10, kind: 'TABLE', kind_other: '' },
     { label: 'Turf', capacity: 2 },
   ],
   locality: 'Kothrud',
@@ -42,7 +42,7 @@ describe('VenueReviewSummary', () => {
     expect(screen.getByText('PAN AAAPL1234C')).toBeInTheDocument();
     expect(screen.getByTestId('record-check')).toHaveTextContent('VENUE:v1');
     expect(screen.getByText('Sports › Cricket › Box Cricket')).toBeInTheDocument();
-    expect(screen.getByText('Tables: 10')).toBeInTheDocument();
+    expect(screen.getByText('Tables: Table · 10 people')).toBeInTheDocument();
     expect(screen.getByText('Kothrud, Pune, Maharashtra, India · PIN 411038')).toBeInTheDocument();
     expect(screen.getByText('Documents')).toBeInTheDocument();
     expect(screen.getByText('GST_CERTIFICATE').closest('a')).toHaveAttribute(

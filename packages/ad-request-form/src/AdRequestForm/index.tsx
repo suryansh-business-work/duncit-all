@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Grid, MenuItem } from '@mui/material';
 import SendIcon from '@mui/icons-material/Send';
 import { RhfTextField } from '@duncit/forms';
+import { adDayLabel } from '@duncit/forms/schemas';
 import { FormActionsRow } from '@duncit/ui';
 import { adPositionOptions } from '../ad-options';
 import AdMediaField from '../AdMediaField';
@@ -16,7 +17,6 @@ import {
 } from '../ad-request.types';
 import AdScheduleFields from './AdScheduleFields';
 import AdTypeField from './AdTypeField';
-import { dayLabel } from './dayLabel';
 
 /** The shared ad-request form (RHF + Zod), used by the Ads portal Create Ad page
  * and the Partner portal's "Run ad" dialog. */
@@ -40,8 +40,8 @@ export default function AdRequestForm({
   const schema = useMemo(() => makeAdRequestSchema(window, t), [window, t]);
   const durationMarks = useMemo(
     () => [
-      { value: window.min, label: dayLabel(window.min, t) },
-      { value: window.max, label: dayLabel(window.max, t) },
+      { value: window.min, label: adDayLabel(window.min, t) },
+      { value: window.max, label: adDayLabel(window.max, t) },
     ],
     [window, t]
   );

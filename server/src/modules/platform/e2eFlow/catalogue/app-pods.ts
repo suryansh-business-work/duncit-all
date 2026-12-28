@@ -893,7 +893,7 @@ export const APP_POD_FLOWS: readonly CatalogueFlow[] = [
         description: 'Only an approved, active host may use the stepper.',
         steps: [
           ['Sign in as a user without the HOST role or approved host profile and open /create-pod', 'Info alert "An approved host profile is required before creating pods." with a "Become a host" button'],
-          ['Tap "Become a host"', 'Navigates to /become-host (partner redirect)'],
+          ['Tap "Become a host"', 'Opens the host application (/survey/host)'],
           ['Call createPartnerPod via API as that user', 'Server refuses with "Host access is required before creating pods"'],
           ['Repeat as a deactivated host', 'Server refuses with "Your host account has been deactivated"'],
         ],

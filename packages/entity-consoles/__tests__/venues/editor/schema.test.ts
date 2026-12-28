@@ -157,10 +157,10 @@ describe('makeVenueFormSchema', () => {
     expect(errorAt({ ...valid(), venue_type: '' }, 'venue_type')).toContain('errRequired');
   });
 
-  it('requires both halves of every capacity row', () => {
-    const values = valid();
-    values.capacity_items = [{ label: '', capacity: 10 }];
-    expect(errorAt(values, 'capacity_items.0.label')).toContain('errRequired');
+  it('keeps every part of a space, the ones the form never shows included', () => {
+    const table = { label: 'Table 5', capacity: '4', kind: 'TABLE', kind_other: '', photo_url: '', ai_enabled: true, table_id: 't5' };
+    const result = schema.safeParse({ ...valid(), capacity_items: [table] });
+    expect(result.success && result.data.capacity_items).toEqual([table]);
   });
 
   it('requires both halves of every document row', () => {

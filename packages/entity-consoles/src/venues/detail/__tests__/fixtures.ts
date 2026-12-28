@@ -161,7 +161,15 @@ export const venuePayload = (venue: AdminVenueDetail) => {
   return {
     ...venue,
     __typename: 'Venue',
-    capacity_items: venue.capacity_items.map((item) => ({ ...item, __typename: 'VenueCapacityItem' })),
+    capacity_items: venue.capacity_items.map((item) => ({
+      kind: null,
+      kind_other: '',
+      photo_url: '',
+      ai_enabled: false,
+      table_id: null,
+      ...item,
+      __typename: 'VenueCapacityItem',
+    })),
     food_menu: venue.food_menu.map((item) => ({ ...item, __typename: 'VenueFoodItem' })),
     food_ordering: { ...venue.food_ordering, __typename: 'VenueFoodOrdering' },
     food_licences: venue.food_licences ? { ...venue.food_licences, __typename: 'VenueFoodLicences' } : null,

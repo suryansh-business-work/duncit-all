@@ -121,6 +121,9 @@ const LEARNING_COMMENTS = 'packages/shell/src/learning-comments';
 // The "Ask AI about what you learned" chat (@duncit/shell): ask, read the saved chat and clear it.
 const LEARNING_ASK = 'packages/shell/src/learning-ask';
 
+// The brand pages and the venue application (@duncit/brand-studio, @duncit/venue-registration): the Partners app and mWeb mount both.
+const PARTNER_PAGES = ['packages/brand-studio/src', 'packages/venue-registration/src'];
+
 const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; atLeast: number; chrome?: ReadonlySet<string> }> = [
   // A user's Chats tab is the CRM console's own section, mounted from its source.
   // A user's Verification tab mounts the trail table from @duncit/verification/logs.
@@ -156,7 +159,7 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
   { connector: 'mcp', sources: ['portals/mcp/src'], atLeast: 6 },
   // Verification › Logs is the trail table from @duncit/verification/logs.
   { connector: 'onboarding', sources: ['portals/onboarding/src', VERIFICATION_LOGS, STRATEGIC], atLeast: 40 },
-  { connector: 'partners', sources: ['portals/partners-app/src', CLUB_WHATSAPP, CLUB_HOSTS, LEARNING_PLAYER], atLeast: 65 },
+  { connector: 'partners', sources: ['portals/partners-app/src', CLUB_WHATSAPP, CLUB_HOSTS, LEARNING_PLAYER, ...PARTNER_PAGES], atLeast: 65 },
   { connector: 'pods', sources: ['portals/pods/src', `${ENTITY_CONSOLES}/pods`], atLeast: 25 },
   { connector: 'products', sources: ['portals/products/src', STUDIO_FLAGS], atLeast: 35 },
   { connector: 'regional-club-admin', sources: ['portals/regional-club-admin/src'], atLeast: 5 },
@@ -272,7 +275,7 @@ describe('the member apps', () => {
   // apps mount the member app's screens and add a few documents of their own (the login slider).
   const operations = [
     ...new Set(
-      ['app/mweb/src', 'app/mobile-app/src', STUDIO_APP, EARN].flatMap((source) => sourceFiles(path.join(REPO_ROOT, source)).flatMap((file) => documentsIn(file).flatMap(rootFieldsOf)))
+      ['app/mweb/src', 'app/mobile-app/src', STUDIO_APP, EARN, ...PARTNER_PAGES].flatMap((source) => sourceFiles(path.join(REPO_ROOT, source)).flatMap((file) => documentsIn(file).flatMap(rootFieldsOf)))
     ),
   ];
   const lent = [...(CONNECTOR_SHARED_FIELDS.get('app') ?? [])];

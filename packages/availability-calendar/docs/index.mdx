@@ -631,6 +631,24 @@ frozen on the request. The Partners console passes it to the shell's `EventReque
 `SlotRequestHistory` is the read-only history of the booking requests the venue has answered, and
 `UpcomingBookings` the venue dashboard's next confirmed bookings with their payout.
 
+## Type & Capacity, and Opening hours
+
+Two Venue Options pages of the Partners console and mWeb. They are separate pages, each with its own Save:
+
+- **`VenueTypeSpaces`** — the venue's type, then "Your spaces". A space says what it is for (a list with
+  Other, which asks for a name), how many people it holds (digits only) and may carry a photo. Choosing
+  Table shows the AI switch at once; no other kind has one. An approved venue keeps at least one space.
+- **`VenueSpacesEditor`** — the spaces on their own, for a form that keeps its own Save (the Venues
+  console). `mayBeEmpty` lets staff clear the list.
+- **`OpeningHoursCard`** — the days and the hours the venue is open.
+
+```tsx
+<VenueSpacesEditor spaces={spaces} limits={config} onChange={setSpaces} />
+```
+
+The rules are `makeVenueSpaceSchema` and `makeOpeningHoursSchema` in `@duncit/forms/schemas`; the native
+apps use the same ones.
+
 ## Venue setup — what is filled and what is missing
 
 `VenueSetupCard` is the checklist on the venue dashboard of the Partners console and mWeb: how much of

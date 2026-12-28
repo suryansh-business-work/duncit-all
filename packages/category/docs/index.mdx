@@ -75,7 +75,7 @@ schema must model the object.
 A venue hosts pods in several categories, a product sells in several: the field is then an ARRAY of
 `AdminCategoryValue`, primary first, and the control is a repeatable row of the same picker. Do not
 hand-roll `useFieldArray` around `RhfAdminCategory` again — two screens had, and a third and fourth
-were about to. From `portals/partners-app/src/pages/register-venue-page/sections/VenueDetailsSection.tsx`:
+were about to. From `packages/venue-registration/src/sections/VenueDetailsSection.tsx`:
 
 ```tsx
 import AddIcon from '@mui/icons-material/Add';

@@ -1,4 +1,3 @@
-import crypto from 'node:crypto';
 import { Types } from 'mongoose';
 import { z } from 'zod';
 import type { GraphQLContext } from '@context';
@@ -19,9 +18,10 @@ import {
   type StaffTaskKind,
 } from './venueTable.constants';
 import { tableHistory } from './venueTable.history';
-import { VenueTableModel } from './venueTable.model';
+import { VenueTableModel, newQrToken } from './venueTable.model';
 import { openTableOrder } from './venueTable.openOrder';
 import { toTablePub } from './venueTable.pub';
+import { syncSpaceFromTable } from './venueTable.spaces';
 import { applyTableStatus } from './venueTable.status';
 import { VenueStaffTaskModel } from './venueStaffTask.model';
 import { VenueModel } from '@modules/venues/venue/venue.model';
@@ -73,8 +73,6 @@ export type SaveTableInput = z.input<typeof saveSchema>;
 const tableIdSchema = idField('Choose a table');
 const statusSchema = z.enum(TABLE_STATUSES, { error: 'Choose a table status' });
 const floorFilter = z.string().trim().max(TABLE_TEXT_MAX).nullish();
-
-const newQrToken = () => crypto.randomBytes(18).toString('base64url');
 
 /** A live table and the actor allowed `power` on its venue. */
 async function tableFor(ctx: GraphQLContext, idRaw: unknown, session: Session, power: Parameters<typeof requireVenueActor>[3]) {
@@ -157,6 +155,7 @@ export const venueTableService = {
           )
         : await VenueTableModel.create({ ...fields, ...automations, venue_id: new Types.ObjectId(actor.venueId), qr_token: newQrToken() });
       if (!saved) return fail('NOT_FOUND', 'Table not found');
+      if (parsed.id) await syncSpaceFromTable(saved);
       logs.server.info(TABLE_LOG, parsed.id ? 'table-updated' : 'table-added', { venueId: actor.venueId, tableId: saved._id.toHexString(), by: actor.kind });
       return toTablePub(saved);
     } catch (error) {

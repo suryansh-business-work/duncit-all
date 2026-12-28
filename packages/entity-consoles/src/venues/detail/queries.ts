@@ -1,4 +1,5 @@
 import { gql } from '@apollo/client';
+import type { VenueSpaceSource } from '@duncit/forms/schemas';
 import type { VenueFoodLicences, VenueFoodTaxMode, VenueSetupProgressView } from '@duncit/utils';
 
 /** The whole venue record, read-only. The admin console never writes a venue —
@@ -31,6 +32,11 @@ export const VENUE_DETAIL = gql`
       capacity_items {
         label
         capacity
+        kind
+        kind_other
+        photo_url
+        ai_enabled
+        table_id
       }
       offers_food
       food_menu {
@@ -197,11 +203,6 @@ export interface VenueCategoryRecord {
   sub_category_name: string;
 }
 
-export interface VenueCapacityItem {
-  label: string;
-  capacity: number;
-}
-
 export type VenueFoodDiet = 'VEG' | 'NON_VEG' | 'EGG' | 'VEGAN';
 
 export type VenueFoodSpiceLevel = 'NONE' | 'MILD' | 'MEDIUM' | 'HOT' | 'EXTRA_HOT';
@@ -311,7 +312,7 @@ export interface AdminVenueDetail {
   is_active: boolean;
   pod_count: number;
   capacity: number;
-  capacity_items: VenueCapacityItem[];
+  capacity_items: VenueSpaceSource[];
   offers_food: boolean;
   food_menu: VenueFoodItem[];
   food_ordering: VenueFoodOrdering;

@@ -24,7 +24,8 @@ export type TableEventKind = (typeof TABLE_EVENT_KINDS)[number];
 export const TABLE_HISTORY_KINDS = [...TABLE_EVENT_KINDS, 'ORDER_PLACED', 'ORDER_PAID'] as const;
 export type TableHistoryKind = (typeof TABLE_HISTORY_KINDS)[number];
 
-export const TABLE_LABEL_MAX = 12;
+/** The same length a food order's table may have. */
+export const TABLE_LABEL_MAX = 20;
 export const TABLE_TEXT_MAX = 40;
 export const TABLE_SEATS_MIN = 1;
 export const TABLE_SEATS_MAX = 50;

@@ -55,9 +55,9 @@ describe('a table', () => {
     });
   });
 
-  it('needs a name of at most 12 characters', () => {
+  it('needs a name of at most 20 characters', () => {
     expect(errorsOf({ ...valid, label: '   ' })).toEqual(['label=venueSmartFloor.form.errors.nameRequired']);
-    expect(errorsOf({ ...valid, label: 'ABCDEFGHIJKLM' })).toEqual(['label=venueSmartFloor.form.errors.tooLong:{"max":12}']);
+    expect(errorsOf({ ...valid, label: 'A'.repeat(21) })).toEqual(['label=venueSmartFloor.form.errors.tooLong:{"max":20}']);
   });
 
   it('takes only letters, numbers, spaces, - and _ in the name, starting with a letter or number', () => {

@@ -5,6 +5,10 @@
  * localization gate sees them; nothing is frozen at module scope.
  */
 
+import { formatCount } from './club-admin-dashboard';
+import { formatINR } from './format-money';
+import type { FulfilmentTone } from './product-orders';
+
 type Translate = (key: string, options?: { vars?: Record<string, string | number> }) => string;
 
 /** The windows the analytics selector offers, in days. */
@@ -62,3 +66,80 @@ export const sourceOptions = (t: Translate): BrandLogOption[] => [
 /** The label for a stored enum value, or the raw value when the server sends a new one. */
 export const labelOf = (options: BrandLogOption[], value: string) =>
   options.find((option) => option.value === value)?.label ?? value;
+
+/** The figures the analytics tiles and the trend sentence read. */
+export interface BrandAnalyticsFigures {
+  days: number;
+  orders: number;
+  units_sold: number;
+  gross_revenue: number;
+  net_earnings: number;
+  average_order_value: number;
+  product_views: number;
+  product_clicks: number;
+  live_products: number;
+  total_products: number;
+  trend: readonly BrandAnalyticsPoint[];
+}
+
+export interface BrandAnalyticsTile {
+  id: string;
+  label: string;
+  value: string;
+}
+
+/** The headline figures, zeros included — an empty window still reads as one. */
+export const brandAnalyticsTiles = (t: Translate, figures: Readonly<BrandAnalyticsFigures>): BrandAnalyticsTile[] => [
+  { id: 'orders', label: t('shell.brandConsole.kpiOrders'), value: formatCount(figures.orders) },
+  { id: 'units', label: t('shell.brandConsole.kpiUnits'), value: formatCount(figures.units_sold) },
+  { id: 'gross', label: t('shell.brandConsole.kpiGross'), value: formatINR(figures.gross_revenue) },
+  { id: 'net', label: t('shell.brandConsole.kpiNet'), value: formatINR(figures.net_earnings) },
+  { id: 'aov', label: t('shell.brandConsole.kpiAov'), value: formatINR(figures.average_order_value) },
+  { id: 'views', label: t('shell.brandConsole.kpiViews'), value: formatCount(figures.product_views) },
+  { id: 'clicks', label: t('shell.brandConsole.kpiClicks'), value: formatCount(figures.product_clicks) },
+  {
+    id: 'live',
+    label: t('shell.brandConsole.kpiLive'),
+    value: t('shell.brandConsole.liveOf', {
+      vars: { live: formatCount(figures.live_products), total: formatCount(figures.total_products) },
+    }),
+  },
+];
+
+/** The daily strip in one sentence: what a screen reader hears instead of the bars. */
+export const brandTrendSummary = (
+  t: Translate,
+  figures: Readonly<Pick<BrandAnalyticsFigures, 'days' | 'orders' | 'trend'>>,
+): string =>
+  t('shell.brandConsole.trendSummary', {
+    vars: { days: figures.days, orders: formatCount(figures.orders), peak: formatCount(trendPeak(figures.trend)) },
+  });
+
+/** One changed field, as the server logs it. */
+export interface BrandLogSource {
+  field: string;
+  field_label: string;
+  old_value: string;
+  new_value: string;
+  action: string;
+  actor_type: string;
+  actor_name: string;
+  source: string;
+}
+
+const LOG_TONES: Readonly<Record<string, FulfilmentTone>> = { CREATE: 'done', UPDATE: 'moving', DELETE: 'failed' };
+const EMPTY_SIDE = '—';
+
+/** One log row as a phone card reads it: the field, both values, what happened, and who did it from where. */
+export function brandLogCard(t: Translate, row: Readonly<BrandLogSource>) {
+  return {
+    title: row.field_label || row.field,
+    action: labelOf(actionOptions(t), row.action),
+    tone: LOG_TONES[row.action] ?? 'neutral',
+    oldValue: row.old_value || EMPTY_SIDE,
+    newValue: row.new_value || EMPTY_SIDE,
+    by: [row.actor_name, labelOf(actorOptions(t), row.actor_type), labelOf(sourceOptions(t), row.source)]
+      .filter(Boolean)
+      .join(' · '),
+  };
+}

@@ -8,7 +8,10 @@ import {
 import { nextEntityNo } from '@modules/venues/entityIdCounter';
 import { attachEntityAudit } from '@modules/platform/entityAudit/entityAudit.attach';
 import { bannerKitSchema, blankBannerKit, type IBannerKit } from '@modules/venues/bannerKit/bannerKit.model';
+import type { IVenueCapacityItem } from './venue.capacity';
 import {
+  VENUE_CAPACITY_LABEL_MAX,
+  VENUE_CAPACITY_MAX,
   VENUE_FOOD_DIETS,
   VENUE_FOOD_DISCOUNT_MAX_PCT,
   VENUE_FOOD_GST_PCT_MAX,
@@ -17,6 +20,8 @@ import {
   VENUE_FOOD_SPICE_LEVELS,
   VENUE_FOOD_TAX_DEFAULTS,
   VENUE_FOOD_TAX_MODES,
+  VENUE_SPACE_KINDS,
+  VENUE_SPACE_KIND_OTHER_MAX,
 } from './venue.constants';
 import { hasVenueCategory, pickVenueCategory, venueCategoryKey } from './venue.categories';
 import { venuePricingSchema } from '@modules/venues/venuePricing/venuePricing.schema.model';
@@ -49,10 +54,7 @@ export interface IVenueCategory {
 /** One named capacity the venue offers (e.g. "Banquet hall" → 120,
  * "Rooftop tables" → 40). The scalar `capacity` stays the sum of these so
  * existing consumers (listings, admin review, booking) keep working. */
-export interface IVenueCapacityItem {
-  label: string;
-  capacity: number;
-}
+export type { IVenueCapacityItem } from './venue.capacity';
 
 export type VenueFoodDiet = (typeof VENUE_FOOD_DIETS)[number];
 export type VenueFoodSpiceLevel = (typeof VENUE_FOOD_SPICE_LEVELS)[number];
@@ -314,8 +316,14 @@ const venueCategorySchema = new Schema<IVenueCategory>(
 
 const venueCapacityItemSchema = new Schema<IVenueCapacityItem>(
   {
-    label: { type: String, required: true, trim: true, maxlength: 80 },
-    capacity: { type: Number, required: true, min: 1, max: 100_000 },
+    label: { type: String, required: true, trim: true, maxlength: VENUE_CAPACITY_LABEL_MAX },
+    capacity: { type: Number, required: true, min: 1, max: VENUE_CAPACITY_MAX },
+    // No defaults below: a space saved before these existed stays exactly as it was stored.
+    kind: { type: String, enum: VENUE_SPACE_KINDS },
+    kind_other: { type: String, trim: true, maxlength: VENUE_SPACE_KIND_OTHER_MAX },
+    photo_url: { type: String },
+    ai_enabled: { type: Boolean },
+    table_id: { type: Schema.Types.ObjectId, ref: 'VenueTable' },
   },
   { _id: false }
 );

@@ -1,9 +1,9 @@
 import { Controller, type Control } from 'react-hook-form';
 import { Box, Grid, Slider, Typography } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
+import { adDayLabel } from '@duncit/forms/schemas';
 import { useTranslation } from '../i18n/useTranslation';
 import type { AdRequestFormValues } from '../ad-request.types';
-import { dayLabel } from './dayLabel';
 
 interface Props {
   control: Control<AdRequestFormValues, any, AdRequestFormValues>;
@@ -58,8 +58,8 @@ export default function AdScheduleFields({ control, window, durationMarks }: Rea
                 {t('adRequest.form.duration', {
                   vars: {
                     days: t('adRequest.days', { count: field.value }),
-                    from: dayLabel(window.min, t),
-                    to: dayLabel(window.max, t),
+                    from: adDayLabel(window.min, t),
+                    to: adDayLabel(window.max, t),
                   },
                 })}
               </Typography>

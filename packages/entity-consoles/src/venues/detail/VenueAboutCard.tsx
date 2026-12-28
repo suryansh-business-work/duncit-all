@@ -1,5 +1,6 @@
 import { Box, Stack, Typography } from '@mui/material';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+import { spaceSummary, venueSpaceValues } from '@duncit/forms/schemas';
 import { ChipList, InfoRow } from '@duncit/ui';
 import { useTranslation } from '@duncit/shell';
 import SectionCard from './SectionCard';
@@ -39,7 +40,7 @@ export default function VenueAboutCard({ venue }: Readonly<{ venue: AdminVenueDe
           ) : (
             <Stack spacing={0.5} sx={{ mt: 0.5 }}>
               {spaces.map((s) => (
-                <InfoRow key={s.label} variant="split" label={s.label} value={s.capacity} />
+                <InfoRow key={s.label} variant="split" label={s.label} value={spaceSummary(t, venueSpaceValues(s))} />
               ))}
             </Stack>
           )}

@@ -254,8 +254,14 @@ export function makeVenueFormSchema(
     capacity_items: z
       .array(
         z.object({
-          label: z.string().trim().min(1, m.required(t('directory.venueEditor.spaceName'))),
-          capacity: wholeNumber(m, t('directory.venueEditor.seats'), 1, 100_000),
+          // The spaces editor checks a space's rules before it hands the space over.
+          kind: z.string(),
+          kind_other: z.string(),
+          label: z.string(),
+          capacity: z.string(),
+          photo_url: z.string(),
+          ai_enabled: z.boolean(),
+          table_id: z.string().nullable(),
         }),
       )
       .max(50)

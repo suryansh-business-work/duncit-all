@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import {
-  capacityTotal,
   valuesToSettingsInput,
   valuesToStep1,
   valuesToStep2,
@@ -24,9 +23,9 @@ describe('venueToValues', () => {
     expect(values.id).toBe(venueRecord.id);
     expect(values.owner_user_id).toBe(venueRecord.owner_user_id);
     expect(values.venue_name).toBe('Third Wave Coffee, Indiranagar');
-    expect(values.capacity_items).toEqual([
-      { label: 'Ground floor', capacity: 40 },
-      { label: 'Terrace', capacity: 20 },
+    expect(values.capacity_items).toMatchObject([
+      { label: 'Ground floor', capacity: '40', kind: '' },
+      { label: 'Terrace', capacity: '20', kind: '' },
     ]);
     expect(values.documents).toEqual([
       { type: 'GST Certificate', url: 'https://ik.imagekit.io/d/gst.pdf' },
@@ -220,14 +219,6 @@ describe('venueToValues', () => {
   });
 });
 
-describe('capacityTotal', () => {
-  it('adds up the spaces, reading a typed number from its string and a blank as nothing', () => {
-    // A number input hands its value back as a string, and '' while it is empty.
-    expect(capacityTotal([{ capacity: '12' }, { capacity: '' }, { capacity: 8 }])).toBe(20);
-    expect(capacityTotal([])).toBe(0);
-  });
-});
-
 describe('valuesToStep1', () => {
   it('sends every category as its id triple, primary first', () => {
     const step1 = valuesToStep1(venueToValues(venueRecord));
@@ -273,6 +264,13 @@ describe('valuesToStep1', () => {
     const values = venueToValues(venueRecord);
     values.capacity = 999;
     expect(valuesToStep1(values).capacity).toBe(60);
+  });
+
+  it('sends a table back whole, so its photo, AI switch and floor-plan table survive a staff save', () => {
+    const table = { label: 'Table 5', capacity: 4, kind: 'TABLE', kind_other: '', photo_url: 'https://cdn.test/t5.jpg', ai_enabled: true, table_id: 't5' };
+    const step1 = valuesToStep1(venueToValues({ ...venueRecord, capacity_items: [table] }));
+    expect(step1.capacity_items).toEqual([table]);
+    expect(step1.capacity).toBe(4);
   });
 
   it('keeps the typed total for a venue with no named spaces', () => {

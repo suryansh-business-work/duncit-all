@@ -12,7 +12,7 @@ export const STUDIO_APP_FLAGS: readonly { key: string; name: string; description
   ['app_studio_host_banner_kit', 'Host Banner Kit', 'Host Studio > Banner Kit'],
   ['app_studio_host_banners', 'Host Banners', 'Host Studio > Banners'],
   ['app_studio_venue_calendar', 'Venue Calendar', 'Venue Studio > Calendar'],
-  ['app_studio_venue_type_capacity', 'Venue Type & Capacity', 'Venue Studio > Type & Capacity'],
+  ['app_studio_venue_type_capacity', 'Venue Type & Capacity', 'Venue Studio > Type & Capacity and Opening hours'],
   ['app_studio_venue_amenities', 'Venue Amenities', 'Venue Studio > Amenities'],
   ['app_studio_venue_leaves', 'Venue Leaves', 'Venue Studio > Leaves'],
   ['app_studio_venue_price_rules', 'Venue Price Rules', 'Venue Studio > Price Rules'],

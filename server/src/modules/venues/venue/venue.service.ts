@@ -49,6 +49,8 @@ import { alertBankAccountChanged, bankAccountChanged } from '@modules/finance/fi
 import { getUrlConfigs } from '@config/url-configs';
 import { normalizeOfferSettingsInput, toOfferSettingsPub } from './venue.offerSettings';
 import { missingToApprove, venueSetupProgress, type VenueSetupField, type VenueSetupProgress } from './venue.setupProgress';
+import { normalizeCapacityItems, redactCapacityItemForPublic, toCapacityItemPub, totalCapacity, venueSpaceConfig, type IVenueCapacityItem } from './venue.capacity';
+import { linkTableSpaces } from '@modules/venues/venueTable/venueTable.spaces';
 import { toStoredBannerKit } from '@modules/venues/bannerKit/bannerKit.pub';
 import {
   VENUE_FOOD_INPUT_KEYS,
@@ -334,10 +336,7 @@ const toPub = (v: IVenue) => ({
   venue_name: v.venue_name ?? '',
   venue_type: v.venue_type ?? '',
   capacity: v.capacity ?? 0,
-  capacity_items: (v.capacity_items ?? []).map((item) => ({
-    label: item.label,
-    capacity: item.capacity,
-  })),
+  capacity_items: (v.capacity_items ?? []).map(toCapacityItemPub),
   ...toVenueFoodPub(v),
   ...toVenueRentalPub(v),
   // Primary first. A venue saved before the list existed answers with its one
@@ -417,6 +416,7 @@ const redactForPublic = (v: ReturnType<typeof toPub>) => ({
   ...v,
   ...redactVenueFoodForPublic(v),
   ...redactVenueRentalForPublic(v),
+  capacity_items: v.capacity_items.map(redactCapacityItemForPublic),
   documents: [],
   gstin: '',
   pan: '',
@@ -594,29 +594,6 @@ async function resolveVenueCategories(
   return [primary, ...(samePrimary ? current.slice(1).map(pickVenueCategory) : [])];
 }
 
-/** Cleans the dynamic capacity list: labels required, capacities whole
- * numbers ≥ 1. Returns null when the input did not include the field. */
-function normalizeCapacityItems(items: unknown) {
-  if (items === undefined || items === null) return null;
-  const list = (items as any[])
-    .map((item) => ({
-      label: String(item?.label ?? '').trim(),
-      capacity: Math.trunc(Number(item?.capacity)),
-    }))
-    .filter((item) => item.label || Number.isFinite(item.capacity));
-  if (list.length > VENUE_CAPACITY_ITEM_LIMIT) {
-    fail('BAD_USER_INPUT', `At most ${VENUE_CAPACITY_ITEM_LIMIT} capacity entries are allowed`);
-  }
-  for (const item of list) {
-    if (!item.label) fail('BAD_USER_INPUT', 'Every capacity entry needs a label');
-    if (item.label.length > 80) fail('BAD_USER_INPUT', 'Capacity labels must be 80 characters or fewer');
-    if (!Number.isFinite(item.capacity) || item.capacity < 1 || item.capacity > 100_000) {
-      fail('BAD_USER_INPUT', `Enter a capacity between 1 and 100000 for "${item.label}"`);
-    }
-  }
-  return list;
-}
-
 /** One of the venue's chip lists (amenities, facilities, security): the
  * catalogue's options plus up to VENUE_OWN_OPTION_LIMIT entries of the venue's
  * own, each once. Spellings are compared without case, so a typed "wi-fi" is
@@ -650,11 +627,20 @@ export interface VenueSetupInput extends VenueFoodInput {
   gstin?: string | null;
 }
 
+/** The venue's spaces as sent: checked, its tables put on the floor plan, and the total kept in step. */
+async function applySpaces(v: Pick<IVenue, '_id' | 'capacity' | 'capacity_items'>, raw: unknown) {
+  const items = normalizeCapacityItems(raw, v.capacity_items);
+  if (items === null) return;
+  if (items.length === 0) fail('BAD_USER_INPUT', 'Keep at least one capacity entry');
+  v.capacity_items = await linkTableSpaces(v._id, items, v.capacity_items);
+  v.capacity = totalCapacity(items);
+}
+
 /** The type and capacity of a venue its owner sets up from Venue Options. The
  * type is fixed once the venue is approved (it decides how Duncit reviewed it) —
  * but a venue approved before one was picked may still set it, once. */
-function applySetupTypeAndCapacity(
-  v: Pick<IVenue, 'status' | 'venue_type' | 'capacity' | 'capacity_items'>,
+async function applySetupTypeAndCapacity(
+  v: Pick<IVenue, '_id' | 'status' | 'venue_type' | 'capacity' | 'capacity_items'>,
   input: VenueSetupInput,
 ) {
   if (input.venue_type !== undefined && input.venue_type !== null) {
@@ -665,12 +651,7 @@ function applySetupTypeAndCapacity(
     }
     v.venue_type = type;
   }
-  const capacityItems = normalizeCapacityItems(input.capacity_items);
-  if (capacityItems !== null) {
-    if (capacityItems.length === 0) fail('BAD_USER_INPUT', 'Keep at least one capacity entry');
-    v.capacity_items = capacityItems;
-    v.capacity = capacityItems.reduce((sum, item) => sum + item.capacity, 0);
-  }
+  await applySpaces(v, input.capacity_items);
 }
 
 /** The words a refused approval names each missing field by. */
@@ -693,8 +674,8 @@ function assertReadyToApprove(v: IVenue) {
 
 /** Normalizes a full step-1 payload (location + capacity list + categories) into
  * a patch shared by owner submit and admin create/update. `current` is the
- * category list of the venue being edited (none on create). */
-async function buildStep1Patch(input: any, current: readonly VenueCategoryRef[] = []) {
+ * category list and `spaces` the spaces of the venue being edited (none on create). */
+async function buildStep1Patch(input: any, current: readonly VenueCategoryRef[] = [], spaces: readonly IVenueCapacityItem[] = []): Promise<any> {
   const patch: any = await normalizeStep1Location(input);
   // Type and capacity are set up from Venue Options now: a registration save
   // that leaves them out keeps what is stored.
@@ -706,7 +687,7 @@ async function buildStep1Patch(input: any, current: readonly VenueCategoryRef[] 
   // Videos are checked (YouTube or an uploaded clip) — never spread on raw. Left out = kept.
   delete patch.videos;
   if (Array.isArray(input.videos)) patch.videos = normalizeVenueVideos(input.videos);
-  const capacityItems = normalizeCapacityItems(input.capacity_items);
+  const capacityItems = normalizeCapacityItems(input.capacity_items, spaces);
   if (capacityItems === null) {
     delete patch.capacity_items;
   } else {
@@ -714,7 +695,7 @@ async function buildStep1Patch(input: any, current: readonly VenueCategoryRef[] 
     // The scalar stays the source of truth for existing consumers — keep it
     // in lock-step with the itemised list whenever one is supplied.
     if (capacityItems.length > 0) {
-      patch.capacity = capacityItems.reduce((sum, item) => sum + item.capacity, 0);
+      patch.capacity = totalCapacity(capacityItems);
     }
   }
   // Never spread on raw: the list and its mirror are written together or not at all.
@@ -725,6 +706,17 @@ async function buildStep1Patch(input: any, current: readonly VenueCategoryRef[] 
     patch.venue_categories = categories;
     patch.venue_category = categories[0];
   }
+  return patch;
+}
+
+/** Everything step 1 changes on a venue that exists, with its table spaces put on the floor plan once the rest is checked. */
+async function step1Patch(v: IVenue, input: any) {
+  const patch = {
+    ...(await buildStep1Patch(input, venueCategoriesOf(v), v.capacity_items)),
+    ...(await buildVenueFoodPatch(input, v)),
+    ...(await buildVenueRentalPatch(input, v, normalizeVenueCategoryInput)),
+  };
+  if (patch.capacity_items) patch.capacity_items = await linkTableSpaces(v._id, patch.capacity_items, v.capacity_items);
   return patch;
 }
 
@@ -844,12 +836,6 @@ function applyApprovedVenueInput(v: any, input: any, isAdmin: boolean) {
     v.gallery = (input.gallery as unknown[]).map(String).filter(Boolean);
   }
   if (Array.isArray(input.videos)) v.videos = normalizeVenueVideos(input.videos);
-  const capacityItems = normalizeCapacityItems(input.capacity_items);
-  if (capacityItems !== null) {
-    if (capacityItems.length === 0) fail('BAD_USER_INPUT', 'Keep at least one capacity entry');
-    v.capacity_items = capacityItems as any;
-    v.capacity = capacityItems.reduce((sum, item) => sum + item.capacity, 0);
-  }
   if (input.add_documents !== undefined) {
     const added = (input.add_documents as any[])
       .filter((d) => d?.type && d?.url)
@@ -903,6 +889,7 @@ export const venueService = {
       gstin_doc_type: VENUE_GSTIN_DOC_TYPE,
       pan_doc_type: VENUE_PAN_DOC_TYPE,
       capacity_item_limit: VENUE_CAPACITY_ITEM_LIMIT,
+      ...venueSpaceConfig(),
       category_limit: VENUE_CATEGORY_LIMIT,
       amenities: VENUE_AMENITIES,
       facilities: VENUE_FACILITIES,
@@ -1044,12 +1031,7 @@ export const venueService = {
   },
   async submitStep1(userId: string, input: any, venueId?: string | null) {
     const v = await resolveEditableVenue(userId, venueId);
-    Object.assign(
-      v,
-      await buildStep1Patch(input, venueCategoriesOf(v)),
-      await buildVenueFoodPatch(input, v),
-      await buildVenueRentalPatch(input, v, normalizeVenueCategoryInput)
-    );
+    Object.assign(v, await step1Patch(v, input));
     if (v.step_completed < 1) v.step_completed = 1;
     if (v.status === 'REJECTED') v.status = 'DRAFT';
     await v.save();
@@ -1120,7 +1102,7 @@ export const venueService = {
     const v = await VenueModel.findById(venueId);
     if (!v) return fail('NOT_FOUND', 'Venue not found');
     if (String(v.owner_user_id) !== String(userId)) fail('FORBIDDEN', 'Not your venue');
-    applySetupTypeAndCapacity(v, input);
+    // The GST number, amenities and food are checked before a table is added to the floor plan.
     const lists = [
       ['amenities', VENUE_AMENITIES],
       ['facilities', VENUE_FACILITIES],
@@ -1132,6 +1114,7 @@ export const venueService = {
     }
     applyGstin(v, input.gstin, false);
     Object.assign(v, await buildVenueFoodPatch(input, v));
+    await applySetupTypeAndCapacity(v, input);
     await v.save();
     return toPub(v);
   },
@@ -1154,6 +1137,7 @@ export const venueService = {
       await buildVenueFoodPatch(input, v),
       await buildVenueRentalPatch(input, v, normalizeVenueCategoryInput)
     );
+    await applySpaces(v, input.capacity_items);
     await v.save();
     return toPub(v);
   },
@@ -1285,17 +1269,16 @@ export const venueService = {
       status: opts.submit ? 'SUBMITTED' : 'DRAFT',
       submitted_at: opts.submit ? new Date() : null,
     });
+    if (normalized.capacity_items) {
+      v.capacity_items = await linkTableSpaces(v._id, normalized.capacity_items);
+      await v.save();
+    }
     return toPub(v);
   },
   async adminUpdate(id: string, opts: { step1: any; step2: any; step3: any; status?: string }) {
     const v = await VenueModel.findById(id);
     if (!v) throw new GraphQLError('Venue not found', { extensions: { code: 'NOT_FOUND' } });
-    Object.assign(
-      v,
-      await buildStep1Patch(opts.step1, venueCategoriesOf(v)),
-      await buildVenueFoodPatch(opts.step1, v),
-      await buildVenueRentalPatch(opts.step1, v, normalizeVenueCategoryInput)
-    );
+    Object.assign(v, await step1Patch(v, opts.step1));
     v.documents = (opts.step2.documents || [])
       .filter((d: any) => d?.type && d?.url)
       .map((d: any) => ({ type: String(d.type).trim(), url: String(d.url).trim(), uploaded_at: new Date() }));

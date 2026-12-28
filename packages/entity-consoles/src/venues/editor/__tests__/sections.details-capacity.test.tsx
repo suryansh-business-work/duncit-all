@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { venueSpacesOf, type VenueSpaceSource } from '@duncit/forms/schemas';
 import VenueDetailsSection from '../sections/VenueDetailsSection';
 import TypeCapacitySection from '../sections/TypeCapacitySection';
 import type { VenueFormValues } from '../types';
@@ -125,14 +126,11 @@ describe('TypeCapacitySection', () => {
     expect(form().getValues('capacity')).toBe('75');
   });
 
+  const spaces = (...sources: VenueSpaceSource[]) => venueSpacesOf({ capacity_items: sources });
+  const HALL = { label: 'Ground floor', capacity: 40, kind: 'HALL' };
+
   it('shows the total as the sum of the spaces, read-only, overriding a stale stored number', async () => {
-    const { form } = mount({
-      capacity: 999,
-      capacity_items: [
-        { label: 'Ground floor', capacity: 40 },
-        { label: 'Terrace', capacity: 20 },
-      ],
-    });
+    const { form } = mount({ capacity: 999, capacity_items: spaces(HALL, { label: 'Terrace', capacity: 20 }) });
 
     await waitFor(() => expect(form().getValues('capacity')).toBe(60));
     expect(total()).toHaveValue(60);
@@ -141,37 +139,33 @@ describe('TypeCapacitySection', () => {
     expect(screen.getByText('The sum of the spaces below.')).toBeInTheDocument();
   });
 
-  it('keeps the total in step as a space is resized, added and removed', async () => {
-    const { form } = mount({ capacity: 40, capacity_items: [{ label: 'Ground floor', capacity: 40 }] });
+  it('keeps an added space in the form, and the total in step, until the record is saved', async () => {
+    const { form } = mount({ capacity: 40, capacity_items: spaces(HALL) });
 
-    fireEvent.change(screen.getByRole('spinbutton', { name: 'Seats' }), { target: { value: '55' } });
-    await waitFor(() => expect(form().getValues('capacity')).toBe(55));
+    fireEvent.click(screen.getByTestId('space-add'));
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: /What is this capacity for/ }));
+    fireEvent.click(screen.getByRole('option', { name: 'Table' }));
+    fireEvent.change(screen.getByLabelText(/Name/), { target: { value: 'Table 5' } });
+    fireEvent.change(screen.getByLabelText(/How many people/), { target: { value: '4' } });
+    fireEvent.click(screen.getByTestId('space-save'));
 
-    fireEvent.click(screen.getByRole('button', { name: 'Add a space' }));
-    await waitFor(() => expect(form().getValues('capacity')).toBe(56));
-
-    fireEvent.click(screen.getAllByRole('button', { name: 'Remove this space' })[0]);
-    await waitFor(() => expect(form().getValues('capacity')).toBe(1));
+    await waitFor(() => expect(form().getValues('capacity')).toBe(44));
+    expect(form().getValues('capacity_items')[1]).toMatchObject({ kind: 'TABLE', label: 'Table 5', capacity: '4', ai_enabled: true });
   });
 
-  it('hands the total back to the keyboard once the last space is removed, keeping the last sum', async () => {
-    const { form } = mount({ capacity: 40, capacity_items: [{ label: 'Ground floor', capacity: 40 }] });
+  it('hands the total back to the keyboard once staff remove the last space, keeping the last sum', async () => {
+    const { form } = mount({ capacity: 40, capacity_items: spaces(HALL) });
     await waitFor(() => expect(total()).toHaveAttribute('readonly'));
 
-    fireEvent.click(screen.getByRole('button', { name: 'Remove this space' }));
+    fireEvent.click(screen.getByTestId('space-0-remove'));
+    fireEvent.click(await screen.findByRole('button', { name: 'Remove' }));
 
     await waitFor(() => expect(total()).not.toHaveAttribute('readonly'));
     expect(form().getValues('capacity')).toBe(40);
   });
 
   it('stops adding spaces at the limit the config states', () => {
-    mount({
-      capacity_items: [
-        { label: 'A', capacity: 1 },
-        { label: 'B', capacity: 1 },
-        { label: 'C', capacity: 1 },
-      ],
-    });
-    expect(screen.getByRole('button', { name: 'Add a space' })).toBeDisabled();
+    mount({ capacity_items: spaces(HALL, { ...HALL, label: 'B' }, { ...HALL, label: 'C' }) });
+    expect(screen.getByTestId('space-add')).toBeDisabled();
   });
 });

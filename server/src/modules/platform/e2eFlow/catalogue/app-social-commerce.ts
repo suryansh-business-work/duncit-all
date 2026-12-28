@@ -1677,20 +1677,20 @@ export const APP_SOCIAL_COMMERCE_FLOWS: readonly CatalogueFlow[] = [
       },
       {
         name: 'Approved role shows next-step CTA',
-        description: 'A held role shows "Already enabled" with a CTA: host goes in-app, the others open the Partner Portal.',
+        description: 'A held role shows "Already enabled" with a CTA that opens that studio in the app.',
         steps: [
           ['Open /earn as an approved host', 'The host card shows "Already enabled" and "Ready to host more experiences?"'],
           ['Tap "Ready to host more experiences?"', 'Host Studio /host/manage opens'],
-          ['As an approved venue owner tap "Ready to register another venue?"', 'The browser opens partners-app.duncit.com/register-venue/new'],
-          ['As a club admin tap "Manage your clubs"', 'The Partner Portal club admin dashboard opens'],
+          ['As an approved venue owner tap "Ready to register another venue?"', 'Your Venues /venues/list opens'],
+          ['As a club admin tap "Manage your clubs"', 'The club dashboard /clubs/dashboard opens'],
         ],
       },
       {
         name: 'Become-host and register-venue links',
-        description: 'Direct /become-host and /register-venue paths differ by surface.',
+        description: 'Direct /become-host and /register-venue paths open the application in the app.',
         steps: [
-          ['Open https://mweb.duncit.com/become-host', 'mWeb replaces the page with https://partners-app.duncit.com/become-host'],
-          ['Open /register-venue on mWeb', 'mWeb replaces the page with https://partners-app.duncit.com/register-venue'],
+          ['Open https://mweb.duncit.com/become-host', 'The host application /survey/host opens'],
+          ['Open /register-venue on mWeb', 'The venue application /survey/venue opens'],
           ['Open the become-host deep link in the native app', 'The in-app BecomeHost screen opens the onboarding gate'],
         ],
       },

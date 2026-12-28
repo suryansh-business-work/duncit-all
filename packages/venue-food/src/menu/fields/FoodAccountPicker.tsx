@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useController, type FieldValues } from 'react-hook-form';
-import { Chip, MenuItem, Stack, TextField, Typography } from '@mui/material';
+import { Box, Chip, MenuItem, Stack, TextField, Typography } from '@mui/material';
 import { useTranslation } from '@duncit/app-settings';
 import type { FoodRazorpayConnection } from '@duncit/utils';
 import { orderingPath, type FoodControlProps } from './food-paths';
@@ -77,7 +77,12 @@ export default function FoodAccountPicker<T extends FieldValues, TOut = T>({
           </MenuItem>
         ))}
       </TextField>
-      {addAccount?.((connectionId) => onChange(connectionId))}
+      {addAccount && (
+        // The add dialog holds a form of its own: React bubbles its submit up to this one, which must not save.
+        <Box onSubmit={(event) => event.stopPropagation()} sx={{ flexShrink: 0 }}>
+          {addAccount((connectionId) => onChange(connectionId))}
+        </Box>
+      )}
     </Stack>
   );
 }

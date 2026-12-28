@@ -93,6 +93,8 @@ export interface ProductListingValues {
 export const GST_RATE_OPTIONS = [0, 5, 12, 18, 28] as const;
 export const DEFAULT_GST_RATE = 18;
 const DEFAULT_COMMISSION = 15;
+/** What a brand may offer Duncit on each sale, in percent. */
+export const COMMISSION_RANGE = { min: 5, max: 50 } as const;
 
 export const emptyVariant: ProductVariantValues = {
   option_label: '',

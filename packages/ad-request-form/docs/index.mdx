@@ -341,11 +341,12 @@ and one MUI in the tree. `@duncit/forms`, `@duncit/ui`, `@duncit/media-picker` a
 `@duncit/utils` are real workspace dependencies; a portal adopting this package must have
 those resolvable, and any Dockerfile building it needs their `package.json` files copied in.
 
-This is an MUI package. It is web-only by construction and has no native twin — the mobile app
-does not sell ads.
+This is an MUI package, so it is web-only. The phone apps draw their own "Run ad" sheet and share the
+rules, the vocabulary and the prices through `@duncit/forms/schemas` (`ad-request.ts`), which this
+package re-exports.
 
 ## Coverage
 
 `vitest.config.ts` sets no thresholds, so this package is **not** on the 100% gate. The
-schema is exercised by `src/ad-request.types.test.ts`; the real form flows are covered from
+schema is exercised by `packages/forms/__tests__/schemas.ad-request.test.ts`; the real form flows are covered from
 the consuming portals (`portals/ads-portal/__tests__/unit-tests/CreateAdPage.test.tsx`).

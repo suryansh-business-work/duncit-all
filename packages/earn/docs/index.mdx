@@ -72,10 +72,7 @@ const config: EarnSurfaceConfig = {
   // Unlocked card click — the application flow.
   openJourney: (journey) => navigate(journey.surveyPath),
   // Approved-role next step.
-  runCta: (cta) => {
-    if (cta.target === 'internal') { navigate(cta.internalTo); return; }
-    globalThis.window.location.replace(partnerPortalUrl(cta.partnerPath));
-  },
+  runCta: (cta) => navigate(cta.internalTo),
   // Slot-picker copy from the surface's namespace (portal: shellMeetingLabels).
   meetingSlotLabels: (rescheduling) => mwebMeetingLabels(t, rescheduling),
   currentSlotBadge: mwebCurrentLabel(t),
@@ -89,9 +86,9 @@ const config: EarnSurfaceConfig = {
 </EarnSurfaceProvider>;
 ```
 
-On the Partners portal the same four callbacks invert: `partner` CTA paths are
-*in-portal* routes (`navigate(cta.partnerPath)`), while the survey flow and the
-host CTA live on mWeb and open externally via `urlConfigs.mwebUrl`.
+On the Partners portal the same four callbacks invert: a CTA with a
+`partnerPath` opens that *in-portal* route, while the survey flow and the CTAs
+without one live on mWeb and open externally via `urlConfigs.mwebUrl`.
 
 ## Host apply (`/host/apply` on mWeb and on Partners)
 

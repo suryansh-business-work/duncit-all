@@ -37,6 +37,7 @@ export { DetailsDrawer } from './DetailsDrawer';
 export type { DetailsDrawerProps } from './DetailsDrawer';
 export { vocabularyColors, vocabularyOptions } from './chipVocabulary';
 export type { ChipVocabulary, ChipVocabularyEntry } from './chipVocabulary';
+export { primaryHeroBackground } from './primaryHero';
 export { PageHeader } from './PageHeader';
 export type { PageHeaderProps } from './PageHeader';
 export { BackButton, BackHeader } from './BackHeader';

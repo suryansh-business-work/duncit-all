@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { Box, Chip, Link, Paper, Stack, Typography } from '@mui/material';
 import { useTranslation } from '@duncit/app-settings';
+import { spaceSummary, venueSpaceValues } from '@duncit/forms/schemas';
 import { venueCategoryPaths } from '@duncit/utils';
 import { RecordBankCheck } from '@duncit/verification/mui';
 
@@ -46,7 +47,7 @@ export default function VenueReviewSummary({ active }: Readonly<VenueReviewSumma
         {capacityItems.length > 0 && (
           <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', rowGap: 1, mb: 1 }}>
             {capacityItems.map((item: any) => (
-              <Chip key={item.label} size="small" label={`${item.label}: ${item.capacity}`} />
+              <Chip key={item.label} size="small" label={`${item.label}: ${spaceSummary(t, venueSpaceValues(item))}`} />
             ))}
           </Stack>
         )}

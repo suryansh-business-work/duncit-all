@@ -19,6 +19,7 @@ type TableRow = Pick<
   | 'qr_token'
   | 'active'
   | 'automations'
+  | 'ai_status_enabled'
 >;
 
 /** A table as the floor plan, the table page and the register see it. */
@@ -41,6 +42,8 @@ export const toTablePub = (table: TableRow, openTasks: readonly StaffTaskKind[] 
     notify_staff: table.automations.notify_staff,
     request_cleaning: table.automations.request_cleaning,
   },
+  // Read lean, a table from before the switch has no value: it is on.
+  ai_status_enabled: table.ai_status_enabled !== false,
   open_tasks: [...openTasks],
 });
 

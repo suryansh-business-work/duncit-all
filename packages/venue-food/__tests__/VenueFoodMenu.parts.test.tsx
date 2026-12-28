@@ -9,7 +9,13 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { blankFoodLicences, type FoodFormPart, type FoodMenuConfig, type FoodMenuVenue, type VenueFoodItem } from '@duncit/utils';
 import VenueFoodMenu from '../src/menu/VenueFoodMenu';
-import { FOOD_MENU_CONFIG, OWNER_FOOD_MENU } from '../src/documents';
+import {
+  ADMIN_FOOD_MENU,
+  FOOD_MENU_CONFIG,
+  FOOD_RAZORPAY_CONNECTIONS,
+  OWNER_FOOD_MENU,
+  UPDATE_VENUE_FOOD_SETUP,
+} from '../src/documents';
 
 const CONFIG: FoodMenuConfig = {
   food_diets: ['VEG'],
@@ -34,9 +40,14 @@ const DISH: VenueFoodItem = {
   is_available: true,
 };
 
+const ACCOUNTS = [
+  { id: 'rzp-1', provider: 'RAZORPAY', label: 'Cafe account', status: { connected: true, identifier: 'rzp_live_1', live_mode: true } },
+];
+
 const h = vi.hoisted(() => ({
   venue: null as FoodMenuVenue | null,
   save: vi.fn(),
+  saveSetup: vi.fn(),
   notify: vi.fn(),
 }));
 
@@ -44,10 +55,12 @@ vi.mock('@apollo/client/react', async (orig) => ({
   ...(await orig<object>()),
   useQuery: (doc: unknown) => {
     if (doc === OWNER_FOOD_MENU) return { data: { myVenue: h.venue }, loading: false, refetch: vi.fn() };
+    if (doc === ADMIN_FOOD_MENU) return { data: { venue: h.venue }, loading: false, refetch: vi.fn() };
+    if (doc === FOOD_RAZORPAY_CONNECTIONS) return { data: { myPartnerIntegrations: ACCOUNTS }, loading: false, refetch: vi.fn() };
     if (doc === FOOD_MENU_CONFIG) return { data: { venueRegistrationConfig: CONFIG }, loading: false, refetch: vi.fn() };
     return { data: undefined, loading: false, refetch: vi.fn() };
   },
-  useMutation: () => [h.save, { loading: false }],
+  useMutation: (doc: unknown) => [doc === UPDATE_VENUE_FOOD_SETUP ? h.saveSetup : h.save, { loading: false }],
   useApolloClient: () => ({}),
 }));
 vi.mock('@duncit/dialogs', async (orig) => ({ ...(await orig<object>()), notifySuccess: h.notify }));
@@ -90,6 +103,7 @@ const open = (part: FoodFormPart | undefined, over: Partial<FoodMenuVenue> = {})
 
 beforeEach(() => {
   h.save.mockReset();
+  h.saveSetup.mockReset();
   h.notify.mockReset();
 });
 
@@ -100,6 +114,14 @@ describe('the Food Menu', () => {
     expect(screen.queryByTestId(`${prefix}-offers-food`)).toBeNull();
     expect(screen.queryByTestId(`${prefix}-food-ordering`)).toBeNull();
     expect(screen.queryByTestId(`${prefix}-food-licences`)).toBeNull();
+  });
+
+  it.each([
+    [true, 'success'],
+    [false, 'info'],
+  ])('says whether the owner linked a Razorpay account (%s), without a picker', (linked, severity) => {
+    const prefix = open('settings', { food_ordering: { enabled: false, razorpay_linked: linked, discount_pct: 0, tax_override: false } });
+    expect(screen.getByTestId(`${prefix}-food-account-status`).className.toLowerCase()).toContain(severity);
   });
 
   it('starts an empty menu at its empty line and "Add your first dish", then lists the new dish', () => {
@@ -206,5 +228,102 @@ describe('the whole food block (Venues console)', () => {
     fireEvent.click(screen.getByTestId(`${prefix}-save`));
     expect(await screen.findByText('Give this menu item a name')).toBeInTheDocument();
     expect(screen.queryByTestId(`${prefix}-error`)).toBeNull();
+  });
+});
+
+describe('before the venue is approved', () => {
+  const mount = (props: Partial<Parameters<typeof VenueFoodMenu>[0]>, over: Partial<FoodMenuVenue> = {}) => {
+    h.venue = venue({ status: 'SUBMITTED', ...over });
+    render(
+      <ThemeProvider theme={createTheme()}>
+        <VenueFoodMenu
+          venueId="v1"
+          surface="mweb"
+          mode="owner"
+          account={{ kind: 'picker' }}
+          logger={{ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() }}
+          notApprovedAction={<button type="button">Go there</button>}
+          {...props}
+        />
+      </ThemeProvider>,
+    );
+  };
+
+  it('sets up the dishes on Food Settings and saves them with the venue setup', async () => {
+    h.saveSetup.mockResolvedValue({ data: { updateVenueSetup: venue({ status: 'SUBMITTED' }) } });
+    mount({ part: 'settings' });
+    const prefix = PREFIX.settings;
+    expect(screen.getByTestId(`${prefix}-offers-food`)).toBeInTheDocument();
+    expect(screen.getByTestId(`${prefix}-food-item-0-name`)).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId(`${prefix}-save`));
+    await waitFor(() => expect(h.notify).toHaveBeenCalledWith('Food settings saved'));
+    expect(h.saveSetup.mock.calls[0][0].variables).toMatchObject({
+      venue_id: 'v1',
+      input: { offers_food: true, food_menu: [{ id: 'd1' }] },
+    });
+    expect(h.save).not.toHaveBeenCalled();
+  });
+
+  it('asks for a first GST number with the documents, and shows a saved one', () => {
+    mount({ part: 'settings' });
+    expect(screen.getByTestId(`${PREFIX.settings}-food-gstin-documents`)).toHaveTextContent(
+      'Add your GST number in the Documents section',
+    );
+    expect(screen.queryByTestId(`${PREFIX.settings}-food-gstin`)).toBeNull();
+  });
+
+  it('shows the GST number the venue already gave', () => {
+    mount({ part: 'settings' }, { gstin: '29ABCDE1234F1Z5' });
+    expect(screen.queryByTestId(`${PREFIX.settings}-food-gstin-documents`)).toBeNull();
+    expect(screen.getByTestId(`${PREFIX.settings}-food-gstin-locked`).querySelector('input')).toHaveValue('29ABCDE1234F1Z5');
+  });
+
+  it('points the owner from the Food Menu to Food Settings', () => {
+    mount({ part: 'menu' });
+    expect(screen.getByTestId(`${PREFIX.menu}-not-approved`)).toHaveTextContent('set up its dishes in Food Settings');
+    expect(screen.getByRole('button', { name: 'Go there' })).toBeInTheDocument();
+    expect(screen.queryByTestId(`${PREFIX.menu}-form`)).toBeNull();
+  });
+
+  it('keeps a console editor on the venue form, in its own words', () => {
+    mount({ mode: 'admin', account: { kind: 'status' } });
+    expect(screen.getByTestId(`${PREFIX.all}-not-approved`)).toHaveTextContent('its food menu is edited in the venue form');
+  });
+});
+
+describe('adding a Razorpay account from the food form', () => {
+  it('picks the account without the dialog’s own submit saving the food form', async () => {
+    h.venue = venue();
+    render(
+      <ThemeProvider theme={createTheme()}>
+        <VenueFoodMenu
+          venueId="v1"
+          surface="mweb"
+          mode="owner"
+          part="settings"
+          account={{
+            kind: 'picker',
+            addAccount: (select) => (
+              <button
+                type="button"
+                data-testid="add"
+                onClick={(event) => {
+                  select('rzp-1');
+                  event.currentTarget.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+                }}
+              >
+                Add
+              </button>
+            ),
+          }}
+          logger={{ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() }}
+        />
+      </ThemeProvider>,
+    );
+    fireEvent.click(screen.getByTestId('add'));
+    expect(await screen.findByText('Cafe account')).toBeInTheDocument();
+    // Had the submit reached the form, its save would have been queued by now.
+    await waitFor(() => expect(screen.getByTestId(`${PREFIX.settings}-food-ordering-enabled`).querySelector('input')).toBeEnabled());
+    expect(h.save).not.toHaveBeenCalled();
   });
 });

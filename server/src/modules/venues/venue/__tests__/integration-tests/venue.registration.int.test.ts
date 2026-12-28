@@ -144,7 +144,7 @@ describe('step 1 — capacity list', () => {
       capacity: 7,
       capacity_items: [{ label: '  Hall  ', capacity: 10.9 }, { label: '', capacity: 'x' }, null],
     });
-    expect(out.capacity_items).toEqual([{ label: 'Hall', capacity: 10 }]);
+    expect(out.capacity_items).toEqual([expect.objectContaining({ label: 'Hall', capacity: 10, kind: null })]);
     expect(out.capacity).toBe(10);
 
     const cleared = await venueService.submitStep1(owner, { location_id: locId, capacity: 7, capacity_items: [] });

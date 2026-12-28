@@ -19,6 +19,7 @@ import {
   toFoodMenuSaveInput,
   toVenueFoodInput,
   UPDATE_VENUE_FOOD_MENU_MUTATION,
+  UPDATE_VENUE_FOOD_SETUP_MUTATION,
   type FoodDishValues,
   type FoodMenuFormValues,
   type FoodMenuVenue,
@@ -114,6 +115,8 @@ describe('the menu documents', () => {
     expect(OWNER_FOOD_MENU_QUERY).toContain('myVenue(venue_id: $venue_id)');
     expect(ADMIN_FOOD_MENU_QUERY).toContain('venue(venue_doc_id: $venue_id)');
     expect(UPDATE_VENUE_FOOD_MENU_MUTATION).toContain('updateApprovedVenue(venue_id: $venue_id, input: $input)');
+    expect(UPDATE_VENUE_FOOD_SETUP_MUTATION).toContain('updateVenueSetup(venue_id: $venue_id, input: $input)');
+    expect(UPDATE_VENUE_FOOD_SETUP_MUTATION).toContain('$input: VenueSetupInput!');
     for (const doc of [OWNER_FOOD_MENU_QUERY, ADMIN_FOOD_MENU_QUERY, UPDATE_VENUE_FOOD_MENU_MUTATION]) {
       expect(doc).toContain('razorpay_linked');
       expect(doc).toContain('gstin');

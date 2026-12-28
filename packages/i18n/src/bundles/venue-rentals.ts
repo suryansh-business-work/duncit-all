@@ -258,8 +258,6 @@ export const VENUE_RENTALS_BUNDLE: NestedCatalogue = {
       saved: 'Rented items saved',
       itemTitle: 'Item {n}',
       cardSummary: '{rate} {unit} · {stock} per pod',
-      termsReadOnly: 'Your rental terms are written with formatting in the Partner console.',
-      editTerms: 'Edit rental terms',
       wholeInvalid: 'Enter a whole number from {min} to {max}',
       nameRequired: 'Give the item a name',
       nameTooLong: 'Keep the name to 80 characters',

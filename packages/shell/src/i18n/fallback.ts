@@ -21,6 +21,7 @@ import {
   MAIL_PREFERENCE_BUNDLE,
   MWEB_BUNDLE,
   STUDIO_MENU_BUNDLE,
+  VENUE_SPACES_SLICE,
   WHATSAPP_BUNDLE,
   type NestedCatalogue,
   type Translator,
@@ -88,6 +89,8 @@ export const SHELL_FALLBACK: NestedCatalogue = {
   // venuePricing.*: the Venue Pricing Module and Workshop & Event Requests
   // (@duncit/availability-calendar), shared with mWeb.
   ...VENUE_PRICING_BUNDLE,
+  // partners.venueSpaces|venueSetup.*: the shared spaces editor, in the Partners, Venues and Onboarding consoles.
+  ...VENUE_SPACES_SLICE,
   // publicPage.* is the publish card the Partners console, mWeb and native all render.
   ...PUBLIC_PAGE_BUNDLE,
   ...VENUE_SETTINGS_BUNDLE,

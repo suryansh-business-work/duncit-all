@@ -215,9 +215,8 @@ export const VENUE_FOOD_OWNER_BUNDLE: NestedCatalogue = {
       account: 'Razorpay account',
       accountHint: 'Only an account that passed its connection check can be picked.',
       accountLinked: 'A Razorpay account is linked for these orders.',
-      accountManage: 'Change it in the Partner console',
       accountMissing:
-        'No Razorpay account is linked yet — the owner connects one from the Partner console before ordering can be switched on.',
+        'No Razorpay account is linked yet. The venue owner adds one in Food Settings before ordering can be switched on.',
       accountRequired: 'Pick a Razorpay account before taking food orders',
       addAccount: 'Add Razorpay account',
       addDish: 'Add menu item',
@@ -251,6 +250,7 @@ export const VENUE_FOOD_OWNER_BUNDLE: NestedCatalogue = {
       noDishes: 'No menu items yet.',
       notApproved:
         'This venue is not approved yet. Until it is, its food menu is edited in the venue form with the rest of the application.',
+      notApprovedOwner: 'This venue is not approved yet. Until it is, set up its dishes in Food Settings.',
       notConnected: 'Not connected',
       openFoodSettings: 'Open Food Settings',
       offersFood: 'Does this venue offer food?',

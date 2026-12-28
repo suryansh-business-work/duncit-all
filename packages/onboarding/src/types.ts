@@ -14,29 +14,19 @@ export interface EarnMeeting {
 }
 
 /**
- * Where a journey's "next step" CTA sends an already-approved user. A union
- * rather than three optional fields, so "in-app OR partner portal, never
- * neither" is a type guarantee: after a consumer handles the in-app case and
- * returns, `partnerPath` narrows to a string and needs no second guard — which
- * would otherwise be an unreachable branch under the 100% coverage gate.
+ * Where a journey's "next step" CTA sends an already-approved user: always a
+ * page of the app they are in. mWeb and native never hand over to the partner
+ * portal; the portal opens its own page for the same step when it has one.
  */
-export type EarnJourneyCta =
-  | {
-      /** Discriminant. Truthiness alone cannot narrow this — an empty string is
-       * falsy, so TS would keep both members alive and force a dead guard. */
-      target: 'internal';
-      label: string;
-      /** Path inside mWeb (`/host/pods`). */
-      internalTo: string;
-      /** Native stack screen for the same destination as `internalTo`. */
-      internalRoute: string;
-    }
-  | {
-      target: 'partner';
-      label: string;
-      /** Path on the partner portal, opened as an external deep link. */
-      partnerPath: string;
-    };
+export interface EarnJourneyCta {
+  label: string;
+  /** Path inside mWeb (`/host/pods`). */
+  internalTo: string;
+  /** Native stack screen for the same destination as `internalTo`. */
+  internalRoute: string;
+  /** The partner portal's own page for this step; absent → it opens `internalTo` on mWeb. */
+  partnerPath?: string;
+}
 
 /**
  * A journey's identity and copy. Deliberately holds no icon element and no

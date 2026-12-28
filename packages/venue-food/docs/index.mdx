@@ -104,7 +104,7 @@ lives below it:
 
 `VenueFoodFields` is the menu editor's body on its own — the switch, the dish list, the ordering
 fields — generic over any react-hook-form form that holds the food block under the standard names
-(`offers_food`, `food_menu`, `food_ordering`). The Partners venue form's Food section and the
+(`offers_food`, `food_menu`, `food_ordering`). The Partners console's Food Settings page and the
 Venues console editor's Food Menu section mount it, so there is ONE dish list and ONE set of
 ordering fields; their schemas use the shared `makeVenueFoodRefinement` and their saves the
 shared `toVenueFoodInput`. `FoodGstinField` is the invoice GST number, passed in as `gstin`
@@ -234,9 +234,9 @@ import { logs } from '@duncit/logs';
 
 | Surface | Where | Venue selection |
 | --- | --- | --- |
-| Partners console | `/venues/food-dashboard`, `/venues/food-menu`, `/venues/food-orders` (with `VenueKitchenScreens` under the board), `/venues/food-coupons`; the venue form's Food section (`VenueFoodFields`) | `VenueStudioBody` (remembered pick) |
+| Partners console | `/venues/food-dashboard`, `/venues/food-menu`, `/venues/food-settings` (`VenueFoodFields`), `/venues/food-orders` (with `VenueKitchenScreens` under the board), `/venues/food-coupons` | `VenueStudioBody` (remembered pick) |
 | Venues console | the venue record's Food Menu tab (every venue, `mode="admin"`) and Food dashboard / Food orders / Food coupons tabs (URL `selectedtab`, only when the venue serves food); the venue editor's Food Menu section (`VenueFoodFields`) | the record being viewed |
-| mWeb | `/venues/food-dashboard`, `/venues/food-menu`, `/venues/food-orders` (with `VenueKitchenScreens`), `/venues/food-coupons` | `VenuePageFrame` + `useSelectedVenue` |
+| mWeb | `/venues/food-dashboard`, `/venues/food-menu`, `/venues/food-settings`, `/venues/food-orders` (with `VenueKitchenScreens`), `/venues/food-coupons` | `VenuePageFrame` + `useSelectedVenue` |
 | Native app | the Tamagui twin `VenueKitchenScreensCard` under the Food Orders board (`services/venue-kitchen.ts`) | `FoodDeskFrame` |
 
 ## Copy

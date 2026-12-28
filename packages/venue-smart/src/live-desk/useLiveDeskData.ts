@@ -1,13 +1,10 @@
 import { useQuery } from '@apollo/client/react';
-import { KITCHEN_BOARD_POLL_MS } from '@duncit/utils';
+import { KITCHEN_BOARD_POLL_MS, LIVE_DESK_REFRESH_MS } from '@duncit/utils';
 import { useReread } from '../common/host';
 import { footfallVars, salesVars, type InsightWindow } from '../insights/insightWindow';
 import { WEB_FOOTFALL, WEB_SALES_REPORT } from '../insights/insights.documents';
 import { ORDERS_BOARD } from '../kitchen/board.documents';
 import { WEB_FLOOR_TABLES } from '../tables/tables.documents';
-
-/** How often the figures, the floor and the sales are read again while the Live Desk is open; waiting orders follow the kitchen board's own pace. */
-export const LIVE_DESK_REFRESH_MS = 30_000;
 
 /** What each part of the desk asks the server for: a part whose flag is off is never read. */
 export interface LiveDeskReads {

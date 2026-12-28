@@ -26,6 +26,8 @@ export const VENUES = gql`
       capacity_items {
         label
         capacity
+        kind
+        kind_other
       }
       venue_category {
         super_category_id
@@ -142,6 +144,8 @@ const VENUE_ROW_FIELDS = gql`
     capacity_items {
       label
       capacity
+      kind
+      kind_other
     }
     venue_category {
       super_category_id

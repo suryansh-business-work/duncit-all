@@ -58,6 +58,11 @@ export { usePricingModule } from './pricing/usePricingModule';
 export { default as VenuePricingPartEditor, pricingWithPart, type PricingPart } from './pricing/VenuePricingPartEditor';
 export { default as DayToggles } from './pricing/calendar/DayToggles';
 export { default as MonthNavigator } from './MonthNavigator';
+// Venue Options > Type & Capacity and Opening hours (Partner app, mWeb), and the
+// spaces editor on its own for the console forms that keep their own Save.
+export { default as VenueTypeSpaces } from './venue-spaces/VenueTypeSpaces';
+export { default as VenueSpacesEditor, type VenueSpacesEditorProps } from './venue-spaces/VenueSpacesEditor';
+export { default as OpeningHoursCard } from './opening-hours/OpeningHoursCard';
 // An 'HH:mm' opening-hours field on the MUI X time picker, for mWeb and the Partner app.
 export { default as TimeOfDayField } from './TimeOfDayField';
 export { holidaysWith, pricingWithBlocked } from './pricing/calendar/day-edits';

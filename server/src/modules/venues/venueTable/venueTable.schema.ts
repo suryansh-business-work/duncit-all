@@ -85,6 +85,8 @@ export const venueTableTypeDefs = /* GraphQL */ `
     qr_token: String!
     active: Boolean!
     automations: VenueTableAutomations!
+    "False when the owner turned AI table status off for this table: a camera never moves it."
+    ai_status_enabled: Boolean!
     "Kinds of the table's open staff tasks."
     open_tasks: [VenueStaffTaskKind!]!
   }

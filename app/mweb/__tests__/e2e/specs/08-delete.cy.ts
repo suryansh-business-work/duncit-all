@@ -91,7 +91,7 @@ describe('08 Delete account', { testIsolation: false }, () => {
   it('AD-03 a wrong code is refused', () => {
     fill('field-otp', wrongCode(firstCode));
     submitDeletion();
-    cy.byTestId('delete-account-error').should('contain.text', 'Invalid OTP');
+    cy.byTestId('delete-account-error').should('contain.text', 'Incorrect code — 4 attempts left');
   });
 
   it('AD-04 a reason over 1,000 characters is refused', () => {
@@ -103,14 +103,15 @@ describe('08 Delete account', { testIsolation: false }, () => {
 
   it('AD-05 Resend code makes the older code fail', () => {
     sendAndReadCode('ACCOUNT_DELETION', emailTarget, 'RequestAccountDeletionOtp', () => {
-      cy.byTestId('delete-account-resend').should('have.text', 'Resend code').click();
+      // The first wait is a real 30 seconds; the control says when it is over.
+      cy.byTestId('delete-account-resend', { timeout: 45_000 }).should('have.text', 'Resend code').click();
     }).then((code) => {
       newestCode = code;
     });
     fill('field-reason', `E2E run ${account.stamp}`, { delay: 0 });
     fill('field-otp', firstCode);
     submitDeletion();
-    deletionError().should('contain.text', 'Invalid OTP');
+    deletionError().should('contain.text', 'Incorrect code — 4 attempts left');
   });
 
   it('AD-06 the newest code files the request; the dialog stays until Sign out, which lands on /login', () => {

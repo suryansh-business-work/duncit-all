@@ -53,7 +53,6 @@ describe('Native · 03 forgot password', () => {
   // that reached them, so these scenarios share it.
   describe('the reset', { testIsolation: false }, () => {
     let issuedBefore = '';
-    let cooldownSeconds = 0;
 
     it('FP-03 Send code moves to Enter your code, with no test code', () => {
       openReset();
@@ -76,23 +75,24 @@ describe('Native · 03 forgot password', () => {
       cy.byTestId('recovery-error').should('have.text', 'Incorrect code — 4 attempts left');
     });
 
-    it('FP-05 Back, then Send code inside 30 seconds, is asked to wait', () => {
+    it('FP-05 Back, then Send code inside 30 seconds, is asked to wait and returns to the code', () => {
       tap('recovery-back');
       cy.byTestId('field-email').should('have.value', account.email);
       sendCode('MobileRequestPasswordResetCode');
       cy.byTestId('recovery-error')
         .invoke('text')
-        .should('match', /^Wait \d+s before asking for another code$/)
-        .then((text) => {
-          cooldownSeconds = Number(/Wait (\d+)s/.exec(text)?.[1]);
-        });
+        .should('match', /^Wait \d+s before asking for another code$/);
+      // The code already sent still works, so its box is open again.
+      cy.byTestId('recovery-verify-code').should('be.visible');
     });
 
     it('FP-06 the held code opens Create a new password, which refuses a short or unmatched pair', () => {
       // The one clock this suite waits on: what is left of the resend cooldown.
-      cy.wait((cooldownSeconds + 1) * 1000);
+      cy.byTestId('recovery-resend', { timeout: 45_000 }).should('have.text', 'Resend code');
       cy.lastOtpIssuedAt('PASSWORD_RESET', { email: account.email }).then((older) => {
-        sendCode('MobileRequestPasswordResetCode');
+        cy.interceptOperation('MobileRequestPasswordResetCode', 'resend');
+        tap('recovery-resend');
+        cy.wait('@resend');
         cy.readOtp('PASSWORD_RESET', { email: account.email }, older).then(fillCode);
       });
       cy.interceptOperation('MobileVerifyPasswordResetCode');

@@ -80,7 +80,7 @@ describe('Native · 08 delete', () => {
 
     it('AD-03 a wrong code is refused', () => {
       cy.readOtp('ACCOUNT_DELETION', mailbox, issuedBefore).then(submitWrongCode);
-      cy.byTestId('delete-account-error').should('have.text', 'Invalid OTP');
+      cy.byTestId('delete-account-error').should('have.text', 'Incorrect code — 4 attempts left');
     });
 
     it('AD-04 a reason over 1,000 characters is refused', () => {
@@ -95,12 +95,13 @@ describe('Native · 08 delete', () => {
         issuedBefore = older;
       });
       cy.interceptOperation('MobileRequestAccountDeletionOtp');
-      cy.byTestId('delete-account-resend').should('have.text', 'Resend code').click();
+      // The first wait is a real 30 seconds; the control says when it is over.
+      cy.byTestId('delete-account-resend', { timeout: 45_000 }).should('have.text', 'Resend code').click();
       cy.wait('@MobileRequestAccountDeletionOtp');
       cy.get<string>('@olderCode').then((code) => {
         submitDeletion(code);
       });
-      cy.byTestId('delete-account-error').should('have.text', 'Invalid OTP');
+      cy.byTestId('delete-account-error').should('have.text', 'Incorrect code — 4 attempts left');
     });
 
     it('AD-06 the newest code and a reason file the request; the dialog waits for Sign out', () => {

@@ -282,7 +282,7 @@ describe('Native · 04 profile', () => {
     changeEmailTo(next);
     cy.get<string>('@emailCode').then((code) => {
       verifyContactCode(wrongCode(code));
-      cy.byTestId('contact-change-error').should('have.text', 'Invalid OTP');
+      cy.byTestId('contact-change-error').should('have.text', 'Incorrect code — 4 attempts left');
       verifyContactCode(code);
     });
     cy.byTestId('change-contact-sheet').should('not.exist');

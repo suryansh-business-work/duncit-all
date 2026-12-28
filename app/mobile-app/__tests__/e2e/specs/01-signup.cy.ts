@@ -256,13 +256,11 @@ describe('Native · 01 signup', () => {
       cy.byTestId('signup-verify-error').should('have.text', 'Incorrect code — 4 attempts left');
     });
 
-    it('SU-17 Send again inside 30 seconds is asked to wait', () => {
-      cy.interceptOperation('MobileRequestSignupWhatsAppOtp');
-      cy.byTestId('signup-resend').should('have.text', 'Send again').click();
-      cy.wait('@MobileRequestSignupWhatsAppOtp');
-      cy.byTestId('signup-verify-error')
+    it('SU-17 Send again counts down and stays shut until another code may go out', () => {
+      expectDisabled('signup-resend');
+      cy.byTestId('signup-resend')
         .invoke('text')
-        .should('match', /^Wait \d+s before asking for another code$/);
+        .should('match', /^Resend in \d+s$/);
     });
 
     it('SU-18 the held code creates the account, saves a token and opens the survey', () => {

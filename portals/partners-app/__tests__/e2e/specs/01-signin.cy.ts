@@ -5,10 +5,8 @@ import { runAccount, type RunAccount } from '../support/run-account';
 /**
  * Partners sign-in, with the account the mWeb suite created (password CHANGED).
  *
- * The two code scenarios need no wait between them: a portal code is spent the
- * moment it is tried — right or wrong — so SI-P4's successful sign-in leaves no
- * live code, and SI-P5's request is issued at once instead of meeting the
- * one-code-in-flight cooldown.
+ * The two code scenarios need no wait between them: an accepted code starts the
+ * resend waits afresh, so after SI-P4's sign-in SI-P5's code goes out at once.
  */
 
 const LANDING = '/earn';

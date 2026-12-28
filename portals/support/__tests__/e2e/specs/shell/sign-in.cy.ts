@@ -92,7 +92,7 @@ describe('Portal Shell · Sign in (Support, run account)', () => {
     });
   });
 
-  it('SI-04 a wrong code is refused, spends the code, and the panel folds back to the button', () => {
+  it('SI-04 a wrong code is refused, the real one still works after it, and the panel folds back to the button', () => {
     openLogin('support');
     cy.byTestId('continue-with-otp').click();
     cy.byTestId('otp-login-email').type('not-an-address');
@@ -111,9 +111,9 @@ describe('Portal Shell · Sign in (Support, run account)', () => {
         cy.wait('@ConsoleOtpLogin').its('response.body.errors.0.message').should('eq', INVALID_CODE);
         cy.byTestId('otp-login-error').should('have.text', INVALID_CODE);
         storedToken('support').should('equal', null);
-        // A wrong guess burns the real code too.
+        // One slip costs one of five tries, not the code.
         gqlRaw('support', OTP_LOGIN_API, { input: { email: account.email, otp: code, portal_key: 'support' } }, null).then(
-          (body) => expect(body.errors?.[0]?.message, 'the real code after a wrong guess').to.equal(INVALID_CODE),
+          (body) => expect(body.data?.loginWithPortalOtp, 'the real code after a wrong guess').to.have.property('token'),
         );
       });
     });

@@ -10,9 +10,6 @@ import { declineTracking } from './ui-apps-3';
  * twin's testIDs carry — and copy is asserted ON that element.
  */
 
-/** The server's resend cooldown (`OTP_RESEND_COOLDOWN_SEC`, 30 s) plus a second of margin. */
-const RESEND_COOLDOWN_MS = 31_000;
-
 const SESSION_USER_QUERY = `query E2eSessionUser {
   me { user_id email }
 }`;
@@ -54,13 +51,6 @@ export function sendAndReadCode(
   return cy.lastOtpIssuedAt(purpose, target).then((before) => {
     sendCode(operation, press);
     return cy.readOtp(purpose, target, before);
-  });
-}
-
-/** Wait out what is left of the resend cooldown since `sentAt` (a `Date.now()`). */
-export function waitOutResendCooldown(sentAt: number): void {
-  cy.then(() => {
-    cy.wait(Math.max(0, RESEND_COOLDOWN_MS - (Date.now() - sentAt)));
   });
 }
 

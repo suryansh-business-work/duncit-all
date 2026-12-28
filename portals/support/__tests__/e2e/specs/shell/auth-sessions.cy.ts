@@ -56,8 +56,8 @@ describe('Portal Shell · Auth (sessions) (Support, run account)', () => {
         cy.byTestId('change-password-confirm').find('input').clear().type(next, { log: false });
         cy.interceptOperation('ShellChangePasswordWithOtp');
         cy.byTestId('new-password-submit').click();
-        cy.wait('@ShellChangePasswordWithOtp').its('response.body.errors.0.message').should('eq', 'Invalid OTP');
-        cy.byTestId('new-password-error').should('have.text', 'Invalid OTP');
+        cy.wait('@ShellChangePasswordWithOtp').its('response.body.errors.0.message').should('eq', 'Incorrect code — 4 attempts left');
+        cy.byTestId('new-password-error').should('have.text', 'Incorrect code — 4 attempts left');
       });
     });
     cy.get('body').type('{esc}');

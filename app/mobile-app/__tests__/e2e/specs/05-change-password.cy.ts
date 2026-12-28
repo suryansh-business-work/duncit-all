@@ -72,7 +72,7 @@ describe('Native · 05 change password', () => {
       cy.readOtp('PASSWORD_CHANGE', mailbox, issuedBefore).then((code) => {
         submitCode(wrongCode(code));
       });
-      cy.byTestId('new-password-error').should('have.text', 'Invalid OTP');
+      cy.byTestId('new-password-error').should('have.text', 'Incorrect code — 4 attempts left');
     });
 
     it('CP-06 a new password equal to the current one is refused', () => {
@@ -103,10 +103,11 @@ describe('Native · 05 change password', () => {
         issuedBefore = older;
       });
       cy.interceptOperation('MobileRequestPasswordChangeOtp');
-      cy.byTestId('change-password-resend').should('have.text', 'Resend OTP').click();
+      // The first wait is a real 30 seconds; the control says when it is over.
+      cy.byTestId('change-password-resend', { timeout: 45_000 }).should('have.text', 'Resend OTP').click();
       cy.wait('@MobileRequestPasswordChangeOtp');
       cy.get<string>('@olderCode').then(submitCode);
-      cy.byTestId('new-password-error').should('have.text', 'Invalid OTP');
+      cy.byTestId('new-password-error').should('have.text', 'Incorrect code — 4 attempts left');
     });
 
     it('CP-09 the newest code updates the password; the old one is refused, CHANGED signs in', () => {

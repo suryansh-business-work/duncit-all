@@ -80,7 +80,6 @@ function itRefusesOnStepOne({ title, box, value, message }: Readonly<StepOneRefu
 }
 
 const verifyButton = () => cy.byTestId('signup-verify');
-const verifyError = () => cy.byTestId('signup-verify-error');
 
 describe('01 Sign up', () => {
   const account = runAccount();
@@ -248,11 +247,8 @@ describe('01 Sign up', () => {
       cy.byTestId('signup-verify-error').should('contain.text', 'Incorrect code — 4 attempts left');
     });
 
-    it('SU-17 Send again inside 30 seconds is refused', () => {
-      sendCode('RequestSignupWhatsAppOtp', () => {
-        cy.byTestId('signup-resend').should('have.text', 'Send again').click();
-      });
-      verifyError().invoke('text').should('match', /^Wait \d+s before asking for another code$/);
+    it('SU-17 Send again counts down and stays shut until another code may go out', () => {
+      cy.byTestId('signup-resend').should('be.disabled').invoke('text').should('match', /^Resend in \d+s$/);
     });
 
     it('SU-18 the code and Verify number create the account, save a token and open the survey', () => {

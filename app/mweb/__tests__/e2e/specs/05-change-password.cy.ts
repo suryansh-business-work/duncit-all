@@ -82,7 +82,7 @@ describe('05 Change password', { testIsolation: false }, () => {
   it('CP-05 a wrong code is refused', () => {
     fillNewPassword(wrongCode(firstCode), next);
     submitNewPassword();
-    cy.byTestId('new-password-error').should('contain.text', 'Invalid OTP');
+    cy.byTestId('new-password-error').should('contain.text', 'Incorrect code — 4 attempts left');
   });
 
   it('CP-06 the current password is refused as the new one', () => {
@@ -102,13 +102,14 @@ describe('05 Change password', { testIsolation: false }, () => {
 
   it('CP-08 Resend OTP makes the older code fail', () => {
     sendAndReadCode('PASSWORD_CHANGE', emailTarget, 'RequestPasswordChangeOtp', () => {
-      cy.byTestId('change-password-resend').should('have.text', 'Resend OTP').click();
+      // The first wait is a real 30 seconds; the control says when it is over.
+      cy.byTestId('change-password-resend', { timeout: 45_000 }).should('have.text', 'Resend OTP').click();
     }).then((code) => {
       newestCode = code;
     });
     fillNewPassword(firstCode, next);
     submitNewPassword();
-    newPasswordError().should('contain.text', 'Invalid OTP');
+    newPasswordError().should('contain.text', 'Incorrect code — 4 attempts left');
   });
 
   it('CP-09 the newest code changes it; the old password is refused and the CHANGED one signs in', () => {

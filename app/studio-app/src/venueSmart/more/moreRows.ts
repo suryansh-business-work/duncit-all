@@ -1,6 +1,11 @@
 import type { ComponentProps } from 'react';
 import type { MaterialIcons } from '@expo/vector-icons';
-import { anyVenueCameraOn, liveDeskOn, VENUE_SMART_FLAGS, type VenueSmartFlagKey } from '@duncit/utils';
+import {
+  anyVenueCameraOn,
+  liveDeskOn,
+  VENUE_SMART_FLAGS,
+  type VenueSmartFlagKey,
+} from '@duncit/utils';
 
 type IsOn = (flag: VenueSmartFlagKey) => boolean;
 

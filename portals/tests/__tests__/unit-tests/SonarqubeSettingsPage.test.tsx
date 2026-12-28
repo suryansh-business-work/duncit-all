@@ -7,20 +7,25 @@ vi.mock('../../../tech/src/pages/environment/EnvVariablesTab', () => ({
 }));
 // Behind the emailed-code gate; a LOCKED session must not reach the keys.
 const gate = vi.hoisted(() => ({ unlocked: true }));
-vi.mock('../../../tech/src/pages/environment/access-gate/useEnvAccess', () => ({
-  useEnvAccess: () => ({
-    access: { unlocked: gate.unlocked, expires_at: null, sent_to: 'ad***@duncit.com' },
-    loading: false,
-    pending: null,
-    sending: false,
-    verifying: false,
-    locking: false,
-    retry: vi.fn(),
-    send: vi.fn(),
-    verify: vi.fn(),
-    lock: vi.fn(),
-  }),
-}));
+vi.mock('../../../tech/src/pages/environment/access-gate/useEnvAccess', async () => {
+  // The real resend clock: the locked page renders the code form, which reads it.
+  const { useOtpTimer } = await import('@duncit/app-settings');
+  return {
+    useEnvAccess: () => ({
+      access: { unlocked: gate.unlocked, expires_at: null, sent_to: 'ad***@duncit.com' },
+      loading: false,
+      pending: null,
+      timer: useOtpTimer(),
+      sending: false,
+      verifying: false,
+      locking: false,
+      retry: vi.fn(),
+      send: vi.fn(),
+      verify: vi.fn(),
+      lock: vi.fn(),
+    }),
+  };
+});
 
 import SonarqubeSettingsPage from '../../src/pages/sonarqube-settings';
 
@@ -37,6 +42,7 @@ describe('SonarqubeSettingsPage', () => {
     renderWithProviders(<SonarqubeSettingsPage />);
     expect(screen.queryByTestId('env-tab')).not.toBeInTheDocument();
     expect(screen.getByTestId('env-secret-warning')).toBeInTheDocument();
-    expect(screen.getByTestId('env-access-send')).toBeInTheDocument();
+    // Nothing was sent yet, so no wait holds the button back.
+    expect(screen.getByTestId('env-access-send')).toBeEnabled();
   });
 });

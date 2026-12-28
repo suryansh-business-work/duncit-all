@@ -19,6 +19,7 @@ import {
 } from './podShopReturn.model';
 import { RETURN_STATUS_WORDS, returnableLines, type ReturnableLine } from './podShopReturn.rules';
 import { bookPodShopReturnPickup } from './podShopReturn.pickup';
+import { roundAmount as round2 } from '@utils/money';
 
 /**
  * Pod-shop returns, end to end: the buyer asks (mWeb / app), the brand
@@ -50,7 +51,6 @@ function notFound(): never {
 }
 
 const newReturnNo = () => `RET-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
-const round2 = (n: number) => Math.round(n * 100) / 100;
 
 export const toReturnPub = (r: IPodShopReturn) => ({
   id: String(r._id),

@@ -15,8 +15,7 @@ import { PaymentModel } from './payment.model';
 import { REFUNDED_MONEY_EXPR } from './payment.refund.service';
 import type { PodScope } from '../financeScope';
 import { CoinBalanceModel, CoinTransactionModel } from '../coin/coin.model';
-
-const round2 = (n: number) => Math.round(n * 100) / 100;
+import { roundAmount as round2 } from '@utils/money';
 
 const CAPTURED = { $in: ['$status', ['SUCCESS', 'REFUNDED']] };
 const IS_REFUNDED = { $ne: [{ $ifNull: ['$metadata.refunded_at', null] }, null] };

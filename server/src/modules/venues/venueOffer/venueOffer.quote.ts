@@ -26,6 +26,7 @@ import {
   type VenueOfferTerms,
   type VenuePriceBasis,
 } from './venueOffer.types';
+import { toPaise as paise } from '@utils/money';
 
 const CALC_MODEL: Record<VenueOfferModel, VenuePricingModel> = {
   PER_GUEST: 'PER_PAX',
@@ -175,8 +176,6 @@ export function priceForGuests(
   );
   return result.ok ? atAgreedMinSpend(result.breakdown, basis.charges.min_spend) : null;
 }
-
-const paise = (rupees: number) => Math.round((Number(rupees) || 0) * 100);
 
 /**
  * Legacy only. A per-guest booking agreed while a venue's minimum spend still

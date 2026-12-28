@@ -11,10 +11,10 @@ import { expenseOptionService } from '@modules/finance/expenseOption/expenseOpti
 import { findEntity } from '@modules/finance/expenseOption/expenseOption.sources';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { withTransaction } from '@utils/mongoTransaction';
+import { round2 } from '@utils/money';
 
 const expenseId = () => `exp_${Date.now().toString(36)}${crypto.randomBytes(3).toString('hex')}`;
 const refundId = () => `ref_${Date.now().toString(36)}${crypto.randomBytes(3).toString('hex')}`;
-const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 const clean = (value: string | number | null | undefined, max = 1000) => String(value ?? '').trim().slice(0, max);
 const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
 

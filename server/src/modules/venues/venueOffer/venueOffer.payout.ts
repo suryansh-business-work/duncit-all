@@ -25,6 +25,7 @@ import {
 import { getAppTimeZone } from '@utils/app-time';
 import { priceForGuests } from './venueOffer.quote';
 import type { OfferCharges, OfferModel, OfferQuote, VenueOfferProposal } from './venueOffer.types';
+import { roundAmount as round2 } from '@utils/money';
 
 /** The terms on the table, as the payout prices them. */
 export interface PayoutTerms {
@@ -69,8 +70,6 @@ export interface BookingPayout {
   host: SidePayout;
   venue: SidePayout;
 }
-
-const round2 = (rupees: number) => Math.round(rupees * 100) / 100;
 
 /** The pod a booking is for, as the payout reads it. */
 export type PayoutPod = OfferedPod & { no_of_spots?: number | null };

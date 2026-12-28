@@ -22,6 +22,7 @@ import {
 } from './payment.steps';
 import { toPub } from './payment.service';
 import { roundOffOf } from './payment.roundoff';
+import { roundAmount as round2 } from '@utils/money';
 
 /**
  * The audit behind Finance > Payment Logs > detail.
@@ -608,8 +609,6 @@ function buildGiftCard(card: IGiftCard | null): PaymentGiftCardInfo | null {
     redeemed_at: card.redeemed_at?.toISOString() ?? null,
   };
 }
-
-const round2 = (n: number) => Math.round(n * 100) / 100;
 
 /**
  * The gross the cart was worth before every discount came off — the

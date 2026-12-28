@@ -27,8 +27,7 @@ import {
   type TableQueryInput,
 } from '@utils/table-query';
 import type { PodScope } from '../financeScope';
-
-const round2 = (n: number) => Math.round(n * 100) / 100;
+import { roundAmount as round2 } from '@utils/money';
 
 /** A payment appears here only when rounding added something to it. */
 const HAS_ROUND_OFF = { round_off: { $gt: 0 } };

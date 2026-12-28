@@ -19,6 +19,7 @@
 import { GraphQLError } from 'graphql';
 import { settingsService } from '@modules/platform/settings/settings.service';
 import { FREE_OFFER_MODEL, MAX_OFFER_RATE, VENUE_OFFER_MODELS, type VenueOfferModel } from '@modules/venues/venueOffer/venueOffer.types';
+import { roundAmount as round2 } from '@utils/money';
 
 /** Roughly what the venue hopes to earn on one pricing basis, in rupees. */
 export interface IVenueMinBusiness {
@@ -51,8 +52,6 @@ const clampWhole = (value: unknown, max: number, fallback: number) => {
   const n = Math.floor(Number(value));
   return Number.isFinite(n) ? Math.min(max, Math.max(0, n)) : fallback;
 };
-
-const round2 = (rupees: number) => Math.round(rupees * 100) / 100;
 
 const isModel = (model: unknown): model is VenueOfferModel => (VENUE_OFFER_MODELS as readonly unknown[]).includes(model);
 

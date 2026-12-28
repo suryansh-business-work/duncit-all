@@ -17,6 +17,7 @@ import {
   type WithdrawalMethod,
   type WithdrawalStatus,
 } from './wallet.model';
+import { toPaise } from '@utils/money';
 
 /**
  * The partner's wallet account statement — READ-ONLY reporting over the wallet
@@ -134,7 +135,6 @@ interface ReleaseFacts {
 
 const badInput = (message: string) => new GraphQLError(message, { extensions: { code: 'BAD_USER_INPUT' } });
 
-const toPaise = (value: number) => Math.round((Number(value) || 0) * 100);
 const fromPaise = (paise: number) => paise / 100;
 
 /** A real yyyy-MM-dd calendar day, or null — "2026-02-30" and "1/4/26" are not. */

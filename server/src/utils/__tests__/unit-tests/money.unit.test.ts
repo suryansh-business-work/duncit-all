@@ -1,4 +1,4 @@
-import { round2, toPaise } from '../../money';
+import { round2, roundAmount, toPaise } from '../../money';
 
 it.each([
   [1.005, 101],
@@ -23,4 +23,10 @@ it('rounds rupees to the paisa', () => {
   expect(round2(1.005)).toBe(1.01);
   expect(round2(-1.005)).toBe(-1.01);
   expect(round2(33.333)).toBe(33.33);
+});
+
+it('rounds an amount the same way, and never turns a broken one into nothing', () => {
+  expect(roundAmount(1.005)).toBe(1.01);
+  expect(roundAmount(0)).toBe(0);
+  expect(roundAmount(Number.NaN)).toBeNaN();
 });

@@ -23,6 +23,9 @@ import { rentalLifecycleService } from '@modules/venues/venueRental/rentalLifecy
 import { PodModel, type IPod, type IPodRefundsDue } from './pod.model';
 import { holdRefundForPayment, refundHoldReleaseAt } from './pod.refundHold';
 import { returnCancellationMoney } from './pod.refundMoney';
+import { round2 } from '@utils/money';
+
+export { round2 };
 
 const MINUTE_MS = 60_000;
 const SWEEP_INTERVAL_MS = 5 * MINUTE_MS;
@@ -34,9 +37,6 @@ const BATCH_LIMIT = 20;
 /** Every cancellation refund is the whole refundable amount. Stored on the refund
  * record, where cancellations made before this rule may hold less. */
 const FULL_REFUND_PCT = 100;
-
-/** Round to whole paise — refund figures are printed to people. */
-export const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 
 /** A payment the cancellation has not settled yet. A held refund is already promised. */
 const OWED = { status: 'SUCCESS', 'metadata.refund_hold': { $ne: true } } as const;

@@ -27,6 +27,7 @@ import type { IOrderRefund } from '@modules/commerce/productOrder/productOrder.m
 import type { ICaseRefund, IFailedPaymentCase } from '@modules/finance/failedPayment/failedPaymentCase.model';
 import type { ICoinTransaction } from '@modules/finance/coin/coin.model';
 import { FAILED_PAYMENT_WRITE } from '@modules/finance/failedPayment/failedPayment.types';
+import { round2 } from '@utils/money';
 
 /** In the order the page lists them: coins first, then the payment itself, then what hangs off it. */
 export const REFUND_KINDS = ['COIN', 'POD_PAYMENT', 'PAYMENT', 'RENTAL', 'POD_SHOP', 'ECOMM', 'FAILED_PAYMENT'] as const;
@@ -97,7 +98,6 @@ export const GATEWAY_REFUND_KINDS: ReadonlySet<RefundKind> = new Set(['POD_PAYME
 /** A refund sent to Razorpay with no answer recorded is only abandoned after this long (same window the pod-shop retry uses). */
 export const ORDER_REFUND_IN_FLIGHT_MS = 15 * 60_000;
 
-const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 const iso = (value: Date | string | null | undefined): string | null => (value ? new Date(value).toISOString() : null);
 const orNull = (value: unknown): string | null => (typeof value === 'string' && value.trim() ? value.trim() : null);
 

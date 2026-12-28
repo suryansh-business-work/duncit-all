@@ -10,6 +10,7 @@ import { getFinanceSettings } from '@modules/finance/finance/finance.model';
 import { RentalBookingModel } from './rentalBooking.model';
 import { rentalLifecycleService } from './rentalLifecycle.service';
 import { runRentalRefundSweep } from './rentalRefund.service';
+import { roundAmount as round2 } from '@utils/money';
 
 /**
  * The venue's rental money, handed to Finance as a VENUE_RENTAL payout.
@@ -27,7 +28,6 @@ const FIRST_SWEEP_DELAY_MS = 3 * MINUTE_MS;
 const EARNING_STATUSES = ['RETURNED', 'DAMAGED', 'RELEASED'];
 
 const releaseId = () => `rel_${Date.now().toString(36)}${crypto.randomBytes(4).toString('hex')}`;
-const round2 = (n: number) => Math.round(n * 100) / 100;
 
 interface CarriedBooking {
   venue_amount: number;

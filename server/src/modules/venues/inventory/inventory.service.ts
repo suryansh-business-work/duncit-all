@@ -36,6 +36,7 @@ import { InventoryActivityLogModel } from './inventoryActivityLog.model';
 import { InventoryStockMovementModel } from './inventoryStockMovement.model';
 import { ADMIN_RW } from './inventory.roles';
 import { POD_VISIBLE_FILTER } from '@utils/hidden';
+import { roundAmount as round2 } from '@utils/money';
 
 const ECOMM_MANAGER_ROLE = 'ECOMM_MANAGER';
 const SKU_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -1340,7 +1341,6 @@ export const inventoryService = {
     }
 
     const commissionPct = Math.min(100, Math.max(0, Number(doc.commission_pct) || 0));
-    const round2 = (n: number) => Math.round(n * 100) / 100;
     const linkedPods = await PodModel.countDocuments({ 'product_requests.product_id': doc._id });
 
     return {

@@ -22,6 +22,7 @@ import {
   type SendMoneyCategory,
 } from './payout.model';
 import type { PayoutPurpose } from './razorpayX.gateway';
+import { round2 } from '@utils/money';
 
 /**
  * Send Money — a one-off transfer from Finance to a person's VERIFIED account:
@@ -56,7 +57,6 @@ export interface SendMoneyInput {
   actor: PayoutActor;
 }
 
-const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 const clean = (value: unknown, max: number) => String(value ?? '').trim().slice(0, max);
 const transferId = () => `sm_${Date.now().toString(36)}${crypto.randomBytes(3).toString('hex')}`;
 const badInput = (message: string, field: string) =>

@@ -37,8 +37,7 @@ import {
   type PodCommissionOffer,
 } from '@modules/engagement/commissionOffer/commissionOffer.rules';
 import { discountForNextPod, offersForNextPod } from '@modules/engagement/commissionOffer/commissionOffer.live';
-
-const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
+import { round2 } from '@utils/money';
 
 export type SettlementStatus = 'LIVE' | 'PENDING_APPROVAL' | 'SETTLED';
 

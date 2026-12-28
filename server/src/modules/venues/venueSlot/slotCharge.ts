@@ -1,3 +1,4 @@
+import { roundAmount as round2 } from '@utils/money';
 /**
  * What a venue charges for one booked slot, by the slot's pricing mode.
  *
@@ -31,8 +32,6 @@ export interface SlotCharge {
   overtime: number;
   total: number;
 }
-
-const round2 = (n: number) => Math.round(n * 100) / 100;
 
 export const pricingModeOf = (raw: string | null | undefined): SlotPricingMode =>
   raw === 'HOURLY' || raw === 'PER_PAX' ? raw : 'FLAT';

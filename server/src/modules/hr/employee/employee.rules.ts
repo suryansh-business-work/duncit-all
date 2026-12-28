@@ -24,6 +24,9 @@ import {
   type HrEmployeeStatus,
   type HrPayComponentType,
 } from '@modules/hr/hr.constants';
+import { toPaise } from '@utils/money';
+
+export { toPaise };
 
 /** Birth dates reach back further than any target month, so HR keeps its own range. */
 const YEAR_MIN = 1900;
@@ -67,8 +70,6 @@ export type {
 
 const L = HR_EMPLOYEE_LIMITS;
 
-/** Money at rest is integer paise; on the wire it is rupees with two decimals. */
-export const toPaise = (rupees: number): number => Math.round(rupees * 100);
 export const toRupees = (paise: number): number => Math.round(paise) / 100;
 
 /** A display code from the settings prefix and the next sequence number: `EMP-0042`. */

@@ -1,5 +1,6 @@
 import { appDate } from '@utils/app-time';
 import type { TableFilterInput, TableQueryInput } from '@utils/table-query';
+import { roundAmount as round2 } from '@utils/money';
 
 /**
  * The plain words the Payment Logs PDF prints. Kept apart from the drawing so
@@ -144,8 +145,6 @@ export interface CurrencyTotals {
   failed_count: number;
   pending_count: number;
 }
-
-const round2 = (n: number) => Math.round(n * 100) / 100;
 
 /**
  * Totals over the rows printed, one entry per currency (a log is one currency

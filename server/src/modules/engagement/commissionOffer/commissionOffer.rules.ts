@@ -23,6 +23,7 @@ import {
   splitVenuePrice,
   type PriceInclusion,
 } from '@modules/venues/venuePricing/venuePricing.split';
+import { roundAmount as round2 } from '@utils/money';
 
 /** The Duncit lines an offer may reduce. */
 export const COMMISSION_COMPONENTS = ['PLATFORM_FEE', 'HOST_COMMISSION', 'VENUE_COMMISSION', 'CLUB_ADMIN'] as const;
@@ -255,8 +256,6 @@ export interface DuncitLines {
   venue_commission_amount: number;
   club_admin_amount: number;
 }
-
-const round2 = (n: number) => Math.round(n * 100) / 100;
 
 /**
  * The standard waterfall's Duncit lines less the discounted one's. A line the

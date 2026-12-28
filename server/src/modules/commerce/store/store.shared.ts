@@ -5,6 +5,9 @@ import type { GraphQLContext } from '@context';
 import { requireRole } from '@middleware/rbac';
 import { escapeRegExp } from '@utils/regex';
 import { isPathOrWebLink } from '@utils/url';
+import { roundAmount as round2 } from '@utils/money';
+
+export { round2 };
 
 /**
  * Small pieces every part of the pet store shares: who may run it, how a
@@ -19,8 +22,6 @@ import { isPathOrWebLink } from '@utils/url';
 export const STORE_ADMIN_ROLES = ['SUPER_ADMIN', 'ECOMM_STORE_MANAGER'] as const;
 
 export const requireStoreAdmin = (ctx: GraphQLContext) => requireRole(ctx, STORE_ADMIN_ROLES);
-
-export const round2 = (n: number) => Math.round(n * 100) / 100;
 
 export function badInput(message: string): never {
   throw new GraphQLError(message, { extensions: { code: 'BAD_USER_INPUT' } });

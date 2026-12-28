@@ -10,6 +10,7 @@ import { recordPayoutEvent, type PayoutActor } from './payout.audit';
 import { matchVerified, verifiedAccountsFor, type VerifiedAccount } from './payout.accounts';
 import { notifyMoneyOut } from './payout.notify';
 import { approvalOf } from './withdrawal.state';
+import { round2 } from '@utils/money';
 
 /**
  * Finance's decision on a withdrawal: approve, partially approve, or reject.
@@ -38,7 +39,6 @@ export interface DecideInput {
   actor: PayoutActor;
 }
 
-const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 const clean = (value: unknown, max: number) => String(value ?? '').trim().slice(0, max);
 
 const badInput = (message: string, field: string, code = 'BAD_USER_INPUT') =>

@@ -59,6 +59,7 @@ import { rentalLifecycleService } from '@modules/venues/venueRental/rentalLifecy
 import type { ClubWaTrigger } from '@modules/clubs/clubWhatsapp/clubWa.constants';
 import { announceBackoutRefundDue } from '@modules/finance/finance/finance.slack';
 import { backoutRefundDueAt } from './backoutRefundDue';
+import { roundAmount as round2 } from '@utils/money';
 
 // Legacy display constant kept for schema compatibility (refund_threshold_pct).
 const REFUND_THRESHOLD_PCT = 80;
@@ -78,8 +79,6 @@ const iso = (v?: Date | null) => (v instanceof Date ? v.toISOString() : null);
 
 /** The pod's own start time has passed — nothing about the seat can change now. */
 const podHasHappened = podHasStarted;
-
-const round2 = (n: number) => Math.round(n * 100) / 100;
 
 const clampPct = (pct: unknown) => Math.max(0, Math.min(100, Number(pct) || 0));
 

@@ -6,8 +6,7 @@
  * service would close a module cycle. This file imports nothing but the model.
  */
 import { PodExpenseModel } from './podExpense.model';
-
-const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
+import { round2 } from '@utils/money';
 
 /** Total pod spend in a calendar window (`from` inclusive, `to` exclusive). */
 export async function podExpenseSpend(from?: Date, to?: Date): Promise<number> {

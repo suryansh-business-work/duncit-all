@@ -10,6 +10,7 @@ import { queueGatewayRefund, sendSoon } from '@modules/finance/payment/payment.g
 import { RentalBookingModel, rentalEventPush, type IRentalBooking } from './rentalBooking.model';
 import { rentalRefundMoney } from './rentalRefundState';
 import { notifyRentalRefundDelayed, notifyRentalRefundProcessed } from './rentalNotify';
+import { toPaise as paise } from '@utils/money';
 
 /**
  * A rented item's refund, sent through Razorpay by Duncit — never marked paid
@@ -36,8 +37,6 @@ const fail = (code: string, message: string): never => {
 };
 
 type RefundPayment = Pick<IPayment, '_id' | 'payment_id' | 'pod_id' | 'user_id' | 'gateway' | 'gateway_ref' | 'metadata' | 'total'>;
-
-const paise = (rupees: number) => Math.round((Number(rupees) || 0) * 100);
 
 /**
  * What already went (or is going) back on this payment, in paise: every

@@ -24,8 +24,8 @@ import type {
 } from './venuePricing.types';
 import { clockMinutes, localParts } from './venuePricing.time';
 import { splitVenuePrice } from './venuePricing.split';
+import { toPaise } from '@utils/money';
 
-const toPaise = (rupees: number) => Math.round((Number(rupees) || 0) * 100);
 const toRupees = (paise: number) => paise / 100;
 const pctOf = (paise: number, pct: number) => Math.round((paise * pct) / 100);
 

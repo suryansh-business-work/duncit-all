@@ -27,6 +27,7 @@ import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@ut
 import { withTransaction } from '@utils/mongoTransaction';
 import { allocateWithdrawal, consumedByRelease, type PodCredit } from './withdrawal-allocation';
 import { withdrawalStatePub } from '@modules/finance/payout/withdrawal.state';
+import { round2 } from '@utils/money';
 
 const withdrawalId = () => `wd_${Date.now().toString(36)}${crypto.randomBytes(3).toString('hex')}`;
 
@@ -103,7 +104,6 @@ async function allocationsFor(userId: string, amount: number) {
   ]);
   return allocateWithdrawal(credits, consumedByRelease(existing as any), amount);
 }
-const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 const clean = (value: string | number | null | undefined, max = 160) => String(value ?? '').trim().slice(0, max);
 
 /**

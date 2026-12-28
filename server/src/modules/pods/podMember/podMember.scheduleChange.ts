@@ -30,12 +30,11 @@ import { sendPodRefundEmail } from '@services/email/email.service';
 import { BackoutRequestModel } from './backoutRequest.model';
 import { PodMemberModel, type IPodMember, type IPodScheduleChange } from './podMember.model';
 import { CHECKED_IN_CANCEL_MESSAGE, podHasStarted } from './podMember.freeSpot';
+import { roundAmount as round2 } from '@utils/money';
 
 const REFUND_REASON = 'The pod moved to another time or venue and the guest gave up the spot';
 /** Written on the payment and the refund record: the guest chose this, nobody at Duncit did. */
 const INITIATED_BY = 'GUEST';
-
-const round2 = (value: number) => Math.round(value * 100) / 100;
 
 type Booking = IPodMember & { schedule_change: IPodScheduleChange };
 

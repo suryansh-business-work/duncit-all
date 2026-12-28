@@ -8,6 +8,7 @@ import { roundOffOf } from '@modules/finance/payment/payment.roundoff';
 import { createRazorpayRefund, listRazorpayRefunds } from '@modules/finance/payment/razorpay.gateway';
 import type { IOrderRefund } from './productOrder.model';
 import { alertStaff } from '@services/notify/staffAlert';
+import { roundAmount as round2 } from '@utils/money';
 
 /**
  * Money going back to a pod-shop buyer — for a cancelled order or a returned
@@ -29,8 +30,6 @@ import { alertStaff } from '@services/notify/staffAlert';
  *     (productOrder.refundSweep) and looked up by its receipt before anything
  *     is sent a second time.
  */
-
-const round2 = (n: number) => Math.round(n * 100) / 100;
 
 /** Anything carrying a refund record: a product order or a pod-shop return. */
 export interface Refundable {

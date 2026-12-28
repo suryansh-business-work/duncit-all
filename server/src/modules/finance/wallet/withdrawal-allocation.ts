@@ -1,3 +1,4 @@
+import { round2 } from '@utils/money';
 /**
  * Deciding WHICH pod's earnings a withdrawal took.
  *
@@ -36,8 +37,6 @@ export interface PodAllocation {
   kind: string;
   amount: number;
 }
-
-const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 
 /**
  * Draw `amount` from `credits` oldest-first, skipping what earlier withdrawals

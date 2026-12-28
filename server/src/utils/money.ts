@@ -13,3 +13,9 @@ export function toPaise(rupees: unknown): number {
 
 /** Rupees rounded to the paisa. */
 export const round2 = (rupees: unknown): number => toPaise(rupees) / 100;
+
+/**
+ * As {@link round2}, for an amount about to be charged, refunded or saved: what is
+ * not a number stays NaN, so the database refuses it instead of keeping ₹0.
+ */
+export const roundAmount = (rupees: number): number => (Number.isNaN(rupees) ? rupees : round2(rupees));

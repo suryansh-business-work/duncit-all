@@ -18,11 +18,11 @@ import {
 } from './commissionOffer.model';
 import { FREE_DISCOUNT_PCT, offerState, type BeneficiaryKind } from './commissionOffer.rules';
 import { badOffer } from './commissionOffer.validator';
+import { round2 } from '@utils/money';
 
 /** How many campaigns and how many members the dashboard ranks. */
 const TOP = 10;
 
-const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 const percent = (part: number, whole: number) => (whole > 0 ? Math.round((part / whole) * 1000) / 10 : 0);
 const sumOf = <T>(rows: readonly T[], pick: (row: T) => number) => round2(rows.reduce((total, row) => total + (Number(pick(row)) || 0), 0));
 

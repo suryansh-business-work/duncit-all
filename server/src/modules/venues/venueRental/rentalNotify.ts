@@ -9,6 +9,7 @@ import { notifyEvent, type NotifyOutcome } from '@services/notify/notify.service
 import { alertStaff } from '@services/notify/staffAlert';
 import { loadNotifyRecipients, recipientName, type NotifyUser } from '@services/notify/notify.recipients';
 import { RentalBookingModel, rentalEventPush, type IRentalBooking } from './rentalBooking.model';
+import { roundAmount as round2 } from '@utils/money';
 
 /**
  * The rental's own messages, email and WhatsApp together (`notifyEvent`), to
@@ -47,7 +48,6 @@ interface RentalContext {
 }
 
 const trimBase = (url: string) => url.replace(/\/$/, '');
-const round2 = (n: number) => Math.round(n * 100) / 100;
 
 /** "UNO Cards × 1, Chess set × 2" */
 export const rentalItemsText = (bookings: readonly Pick<IRentalBooking, 'name' | 'quantity'>[]) =>

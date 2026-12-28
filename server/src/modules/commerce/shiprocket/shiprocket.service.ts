@@ -11,8 +11,7 @@ import type { IProductOrder } from '@modules/commerce/productOrder/productOrder.
 import { InventoryProductModel } from '@modules/venues/inventory/inventory.model';
 import { BrandPickupLocationModel } from '@modules/venues/brandPickupLocation/brandPickupLocation.model';
 import { PodModel } from '@modules/pods/pod/pod.model';
-
-const round2 = (n: number) => Math.round(n * 100) / 100;
+import { roundAmount as round2 } from '@utils/money';
 
 export interface ShipQuoteLine {
   /** The pod this shipment group belongs to ('' when the cart line had no pod). */

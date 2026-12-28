@@ -55,8 +55,7 @@ import {
   isFeatureEnabled,
   PRODUCT_VISIBILITY_FLAG,
 } from '@modules/platform/settings/featureFlag.gate';
-
-const round2 = (n: number) => Math.round(n * 100) / 100;
+import { roundAmount as round2 } from '@utils/money';
 
 /**
  * The dummy gateway marks a payment paid without taking any money, so it may

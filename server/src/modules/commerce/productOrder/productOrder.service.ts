@@ -29,8 +29,8 @@ import { alertStaff } from '@services/notify/staffAlert';
 import { notifyOrderStatus } from './productOrder.notify';
 import { notifyBrandsOfDeliveryIssue } from './productOrder.brandNotify';
 import type { ShipmentDocument } from '@modules/commerce/shiprocket/shiprocket.shipment';
+import { roundAmount as round2 } from '@utils/money';
 
-const round2 = (n: number) => Math.round(n * 100) / 100;
 const newOrderNo = () =>
   `ord_${Date.now().toString(36)}${crypto.randomBytes(4).toString('hex')}`;
 const newPickupRef = () => `PU-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;

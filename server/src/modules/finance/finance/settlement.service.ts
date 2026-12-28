@@ -32,10 +32,9 @@ import {
   type CommissionWaived,
   type PodCommissionOffer,
 } from '@modules/engagement/commissionOffer/commissionOffer.rules';
+import { round2, toPaise } from '@utils/money';
 
-const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 const clampPct = (n: number) => Math.min(100, Math.max(0, Number(n) || 0));
-const toPaise = (rupees: number) => Math.round((Number(rupees) || 0) * 100);
 const toRupees = (paise: number) => round2(paise / 100);
 
 // One party's payout statement. The same shape backs both the host's

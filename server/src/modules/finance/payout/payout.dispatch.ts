@@ -11,6 +11,9 @@ import {
   type PayoutPurpose,
   type RazorpayPayoutSummary,
 } from './razorpayX.gateway';
+import { toPaise } from '@utils/money';
+
+export { toPaise };
 
 /**
  * One attempt at sending money, with no database in it.
@@ -28,8 +31,6 @@ import {
  *     Razorpay DID take it → UNKNOWN. The record stays PROCESSING and a resend
  *     with the SAME idempotency key returns the original payout, never a second.
  */
-
-export const toPaise = (rupees: number): number => Math.round((Number(rupees) || 0) * 100);
 
 export interface PayoutPayee {
   name: string;

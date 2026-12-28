@@ -32,10 +32,10 @@ import {
   type TableQueryInput,
 } from '@utils/table-query';
 import { announceExpenseClaim } from '@modules/finance/finance/finance.slack';
+import { round2 } from '@utils/money';
 
 /** `DUN-EXP-4F2A19` — the id shape the rest of the product already uses. */
 const claimId = () => `DUN-EXP-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
-const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 const clean = (value: string | number | null | undefined, max = 1000) =>
   String(value ?? '').trim().slice(0, max);
 

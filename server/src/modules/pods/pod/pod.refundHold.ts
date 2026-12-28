@@ -34,12 +34,11 @@ import { returnCancellationMoney } from './pod.refundMoney';
 import { sendPodRefundEmail } from '@services/email/email.service';
 import { logs } from '@observability/log';
 import { startClusterJob } from '@utils/clusterJob';
+import { round2 } from '@utils/money';
 
 const SWEEP_INTERVAL_MS = 5 * 60_000;
 const FIRST_SWEEP_DELAY_MS = 60_000;
 const DAY_MS = 24 * 60 * 60_000;
-
-const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 
 /** A pod's stored start, as a document or a serialised row carries it. */
 type PodStartValue = Date | string | null;

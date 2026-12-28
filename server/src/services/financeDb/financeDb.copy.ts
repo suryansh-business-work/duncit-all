@@ -4,7 +4,7 @@ import type { PoolClient } from 'pg';
 import { logs } from '@observability/log';
 import { asFinanceDbOwner, financeDb, inFinanceTransaction } from './financeDb.client';
 import { SQL_TYPE, readColumn } from './financeDb.columns';
-import type { CopySource, CopyTable, MongoRecord } from './financeDb.sources';
+import type { CopySource, CopyTable, MongoRecord } from './financeDb.table';
 
 /** Records read and written together. */
 const BATCH = 200;
@@ -37,9 +37,18 @@ interface Prepared {
 export interface CopyResult {
   /** Rows that were not there yet or were different. */
   changed: number;
-  /** PostgreSQL has rows MongoDB no longer has. Only a fresh copy can take them out. */
-  stale: boolean;
+  /** Records of which PostgreSQL has rows MongoDB no longer has. */
+  stale: string[];
 }
+
+/** The rows a record makes in a table, with what is worked out about each beside it. */
+const rowsOf = ({ rows, made }: CopyTable, record: MongoRecord): MongoRecord[] =>
+  (rows?.(record) ?? [record]).map((row) => (made ? { ...row, made: made(row) } : row));
+
+const add = (total: CopyResult, one: CopyResult) => {
+  total.changed += one.changed;
+  total.stale.push(...one.stale);
+};
 
 function prepare(source: CopySource, records: readonly MongoRecord[]): Prepared {
   const problems = new Map<string, Problem>();
@@ -47,7 +56,7 @@ function prepare(source: CopySource, records: readonly MongoRecord[]): Prepared 
   const tables = source.tables.map((table) => ({
     table,
     rows: records.flatMap((record) =>
-      (table.rows?.(record) ?? [record]).map((raw) => {
+      rowsOf(table, record).map((raw) => {
         const row: Record<string, unknown> = {};
         for (const [name, column] of Object.entries(table.columns)) {
           const read = readColumn(raw, column);
@@ -84,11 +93,16 @@ async function writeRows(db: PoolClient, prepared: Prepared, collection: string)
      WHERE saved.hash <> EXCLUDED.hash`,
     [collection, JSON.stringify(prepared.originals)]
   );
-  const result: CopyResult = { changed: Number(originals.rowCount), stale: false };
+  const result: CopyResult = { changed: Number(originals.rowCount), stale: [] };
   for (const { table, rows } of prepared.tables) {
     if (rows.length > 0) result.changed += Number((await db.query(upsertSql(table), [JSON.stringify(rows)])).rowCount);
-    const { rows: found } = await db.query<{ count: number }>(`SELECT count(*) FROM ${table.name} WHERE ${table.parent} = ANY ($1)`, [prepared.ids]);
-    result.stale ||= found[0].count > rows.length;
+    const { rows: found } = await db.query<{ id: string; count: number }>(
+      `SELECT ${table.parent} AS id, count(*) FROM ${table.name} WHERE ${table.parent} = ANY ($1) GROUP BY 1`,
+      [prepared.ids]
+    );
+    const made = new Map<unknown, number>();
+    for (const row of rows) made.set(row[table.parent], (made.get(row[table.parent]) ?? 0) + 1);
+    result.stale.push(...found.filter(({ id, count }) => count > (made.get(id) ?? 0)).map(({ id }) => id));
   }
   return result;
 }
@@ -142,15 +156,11 @@ async function writeRecords(db: PoolClient, source: CopySource, records: readonl
     if (!reason) throw error;
     if (records.length === 1) {
       await writeProblems(db, source.collection, prepared.ids, [...prepared.problems, { record_id: prepared.ids[0], ...reason }]);
-      return { changed: 0, stale: false };
+      return { changed: 0, stale: [] };
     }
   }
-  const total: CopyResult = { changed: 0, stale: false };
-  for (const record of records) {
-    const one = await writeRecords(db, source, [record]);
-    total.changed += one.changed;
-    total.stale ||= one.stale;
-  }
+  const total: CopyResult = { changed: 0, stale: [] };
+  for (const record of records) add(total, await writeRecords(db, source, [record]));
   return total;
 }
 
@@ -167,74 +177,91 @@ const inTurn = <T>(source: CopySource, work: (db: PoolClient) => Promise<T>): Pr
     return work(db);
   });
 
-/** Copy these records as they are now. One that is gone from MongoDB makes the copy stale. */
-export async function copyRecords(source: CopySource, ids: readonly unknown[]): Promise<CopyResult> {
-  const total: CopyResult = { changed: 0, stale: false };
-  for (let start = 0; start < ids.length; start += BATCH) {
-    const some = ids.slice(start, start + BATCH);
-    const one = await inTurn(source, async (db) => {
-      const records = await mongoCollection(source).find({ _id: { $in: some as Types.ObjectId[] } }).toArray();
-      const written = await writeRecords(db, source, records);
-      const { rows } = await db.query<{ count: number }>('SELECT count(*) FROM restricted.source_document WHERE collection = $1 AND id = ANY ($2)', [
-        source.collection,
-        some.map(String),
-      ]);
-      await db.query(
-        `INSERT INTO finance.copy_state (collection, last_change_at) VALUES ($1, now())
-         ON CONFLICT (collection) DO UPDATE SET last_change_at = now()`,
-        [source.collection]
-      );
-      return { changed: written.changed, stale: written.stale || rows[0].count > records.length };
-    });
-    total.changed += one.changed;
-    total.stale ||= one.stale;
-  }
-  return total;
+/** Copy these records as they are now, and say which of them PostgreSQL has too much of. */
+async function writeAsTheyAre(source: CopySource, ids: readonly unknown[]): Promise<CopyResult> {
+  return inTurn(source, async (db) => {
+    const records = await mongoCollection(source).find({ _id: { $in: ids as Types.ObjectId[] } }).toArray();
+    const written = await writeRecords(db, source, records);
+    const { rows: gone } = await db.query<{ id: string }>(
+      'SELECT id FROM restricted.source_document WHERE collection = $1 AND id = ANY ($2) AND id <> ALL ($3)',
+      [source.collection, ids.map(String), records.map(({ _id }) => String(_id))]
+    );
+    await db.query(
+      `INSERT INTO finance.copy_state (collection, last_change_at) VALUES ($1, now())
+       ON CONFLICT (collection) DO UPDATE SET last_change_at = now()`,
+      [source.collection]
+    );
+    return { changed: written.changed, stale: [...written.stale, ...gone.map(({ id }) => id)] };
+  });
 }
 
-/** Whether PostgreSQL holds a record MongoDB no longer has. */
-async function hasVanished(source: CopySource): Promise<boolean> {
+/**
+ * Take out all that was copied of these records. Only the owner role can: the
+ * everyday one may never delete. The last table goes first, for its rows belong
+ * to those of the one before it.
+ */
+async function removeRecords(source: CopySource, ids: readonly string[]): Promise<void> {
+  await asFinanceDbOwner(async (db) => {
+    await db.query('BEGIN');
+    await db.query('SELECT pg_advisory_xact_lock($1, hashtext($2))', [COPY_LOCK, source.collection]);
+    for (const { name, parent } of [...source.tables].reverse()) await db.query(`DELETE FROM ${name} WHERE ${parent} = ANY ($1)`, [ids]);
+    await db.query('DELETE FROM restricted.source_document WHERE collection = $1 AND id = ANY ($2)', [source.collection, ids]);
+    await db.query('DELETE FROM finance.migration_exception WHERE collection = $1 AND record_id = ANY ($2)', [source.collection, ids]);
+    await db.query('COMMIT');
+  });
+}
+
+/** Records with rows too many are taken out, then copied again when MongoDB still has them. */
+async function putRight(source: CopySource, stale: readonly string[]): Promise<void> {
+  const ids = [...new Set(stale)];
+  if (ids.length === 0) return;
+  await removeRecords(source, ids);
+  await writeAsTheyAre(source, ids.map((id) => new Types.ObjectId(id)));
+}
+
+/** Make PostgreSQL say what MongoDB says now about these records. Returns the number of rows that were missing, different or too many. */
+export async function copyRecords(source: CopySource, ids: readonly unknown[]): Promise<number> {
+  let changed = 0;
+  for (let start = 0; start < ids.length; start += BATCH) {
+    const written = await writeAsTheyAre(source, ids.slice(start, start + BATCH));
+    await putRight(source, written.stale);
+    changed += written.changed + written.stale.length;
+  }
+  return changed;
+}
+
+/** Take out the records MongoDB no longer has. Returns how many. */
+async function removeVanished(source: CopySource): Promise<number> {
   let after = '';
+  let removed = 0;
   for (;;) {
     const { rows } = await financeDb().query<{ id: string }>(
       'SELECT id FROM restricted.source_document WHERE collection = $1 AND id > $2 ORDER BY id LIMIT $3',
       [source.collection, after, BATCH]
     );
-    if (rows.length === 0) return false;
-    const ids = rows.map(({ id }) => new Types.ObjectId(id));
-    if ((await mongoCollection(source).countDocuments({ _id: { $in: ids } })) < ids.length) return true;
-    after = rows[rows.length - 1].id;
+    if (rows.length === 0) return removed;
+    const ids = rows.map(({ id }) => id);
+    const there = await mongoCollection(source)
+      .find({ _id: { $in: ids.map((id) => new Types.ObjectId(id)) } }, { projection: { _id: 1 } })
+      .toArray();
+    const known = new Set(there.map(({ _id }) => String(_id)));
+    const gone = ids.filter((id) => !known.has(id));
+    if (gone.length > 0) await removeRecords(source, gone);
+    removed += gone.length;
+    after = ids[ids.length - 1];
   }
-}
-
-/** Empty a collection's tables, to be filled again. Only the owner role can take a row out. */
-export async function emptyTables(source: CopySource): Promise<void> {
-  await asFinanceDbOwner(async (db) => {
-    await db.query('BEGIN');
-    await db.query('SELECT pg_advisory_xact_lock($1, hashtext($2))', [COPY_LOCK, source.collection]);
-    await db.query(`TRUNCATE ${source.tables.map(({ name }) => name).join(', ')}`);
-    await db.query('DELETE FROM restricted.source_document WHERE collection = $1', [source.collection]);
-    await db.query('DELETE FROM finance.migration_exception WHERE collection = $1', [source.collection]);
-    await db.query(
-      `INSERT INTO finance.copy_state (collection) VALUES ($1)
-       ON CONFLICT (collection) DO UPDATE SET needs_copy = true, records = 0`,
-      [source.collection]
-    );
-    await db.query('COMMIT');
-  });
 }
 
 /**
  * Copy a whole collection, and check it: every record is read again and compared,
  * so this is also what finds a difference nobody noticed. Returns the number of
- * rows that were missing or different.
+ * rows that were missing, different or too many.
  */
 export async function copyCollection(source: CopySource, keepGoing: () => boolean = () => true): Promise<number> {
   let after: unknown = null;
   let records = 0;
   let changed = 0;
-  let stale = await hasVanished(source);
-  while (keepGoing() && !stale) {
+  while (keepGoing()) {
     const batch = await inTurn(source, async (db) => {
       const found = await mongoCollection(source)
         .find(after ? { _id: { $gt: after as Types.ObjectId } } : {})
@@ -243,18 +270,14 @@ export async function copyCollection(source: CopySource, keepGoing: () => boolea
         .toArray();
       return { found, result: await writeRecords(db, source, found) };
     });
+    await putRight(source, batch.result.stale);
     records += batch.found.length;
-    changed += batch.result.changed;
-    stale = batch.result.stale;
+    changed += batch.result.changed + batch.result.stale.length;
     if (batch.found.length < BATCH) break;
     after = batch.found[batch.found.length - 1]._id;
   }
-  if (stale) {
-    logs.server.warn('financeDb', 'copy', { collection: source.collection, msg: 'records were removed from MongoDB; copying again from the start' });
-    await emptyTables(source);
-    return copyCollection(source, keepGoing);
-  }
   if (!keepGoing()) return changed;
+  changed += await removeVanished(source);
   await financeDb().query(
     `INSERT INTO finance.copy_state (collection, needs_copy, records, changed_in_last_copy, last_full_copy_at) VALUES ($1, false, $2, $3, now())
      ON CONFLICT (collection) DO UPDATE

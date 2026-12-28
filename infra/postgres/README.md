@@ -24,8 +24,9 @@ over, one at a time.
 | `finance_staging_app` | the server | read, add and update. Never delete a row, never drop a table |
 | `finance_staging_viewer` | the web view | read schema `finance` |
 
-Personal data that Finance does not need on a screen (billing addresses, raw gateway payloads) goes in
-schema `restricted`, which the viewer cannot open. A database role enforces each of these rules, so a
+Personal data that Finance does not need on a screen (billing addresses, raw gateway payloads, bank
+account numbers, gift card codes and passcodes) goes in schema `restricted`, which the viewer cannot
+open. So do salaries: who may read those is decided by the HR portal's own permissions. A database role enforces each of these rules, so a
 mistake in the server or in the web view cannot break them.
 
 ## Install
@@ -107,9 +108,11 @@ A minor version (19.0 to 19.1): change the image tag, `./backup.sh now`, `docker
 A major version needs a dump and restore into a new `data` folder: PostgreSQL cannot open the files of
 an older major version.
 
-## The copy of the payment records
+## The copy of the financial records
 
-MongoDB still owns every payment. The server copies the payment records here and keeps the copy in step
+MongoDB still owns every record. The server copies all of Duncit's own financial records here (payments, refunds,
+wallets, coins, gift cards, withdrawals, transfers, expenses, the money side of orders, rentals and venue plans,
+salaries) and keeps the copy in step
 (`server/src/services/financeDb`). It runs only where `POSTGRES_URL` is set, on the scheduler leader.
 
 - At start-up `POSTGRES_MIGRATE_URL` (the owner role) makes the tables from `financeDb/migrations`. A migration
@@ -117,7 +120,12 @@ MongoDB still owns every payment. The server copies the payment records here and
 - Every change in MongoDB is copied within seconds. Once a day each collection is read again whole and compared,
   and `finance.copy_state` says when that was and how many rows it had to correct.
 - A value that cannot be copied as it is goes to `finance.migration_exception`. Nothing is guessed.
-- When records are removed from MongoDB, that collection's tables are emptied and filled again.
+- A record removed from MongoDB is taken out here by the owner role; the everyday role can never delete.
+- Every movement of a wallet, of coins and of a gift card is also an entry of a double-entry ledger
+  (`finance.journal_entry`, `finance.journal_line`). The database refuses an entry whose lines do not add up to zero.
+- Once a day both databases are asked for their number of records and the total of every amount, and each balance is
+  compared with its movements and each approved release with what reached the wallet. The answers are in `finance.migration_check`: `ok` is false where they differ. A failed
+  check is made again after ten minutes and logged.
 - Contact details and the original documents are in the schema `restricted`, which the web view cannot read.
 
 To read it, open the web view, or ask Duncit MCP for the payment logs: `finance_finance_database` lists the tables

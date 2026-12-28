@@ -62,12 +62,12 @@ export function useFinancePostgres(): FinancePostgres {
     await server.start();
     stop = async () => {
       await server.stop();
-      rmSync(databaseDir, { recursive: true, force: true, maxRetries: 5 });
+      rmSync(databaseDir, { recursive: true, force: true, maxRetries: 20, retryDelay: 250 });
     };
     await server.createDatabase('finance');
     for (const role of ['owner', 'app', 'viewer']) await ask(`CREATE ROLE finance_${role} LOGIN PASSWORD '${PASSWORD}'`);
     await ask('GRANT CREATE ON DATABASE finance TO finance_owner');
-    const rights = readFileSync(ROLES, 'utf8').split(/^\\connect :db$/m)[1];
+    const rights = readFileSync(ROLES, 'utf8').split(/^\\connect :db\r?$/m)[1];
     await ask(rights.replaceAll(/:"(owner|app|viewer)"/g, 'finance_$1'));
     process.env.POSTGRES_URL = url('app');
     process.env.POSTGRES_MIGRATE_URL = url('owner');

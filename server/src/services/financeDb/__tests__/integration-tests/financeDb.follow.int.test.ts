@@ -4,11 +4,10 @@ import { logs } from '@observability/log';
 import type { Change, ChangeSource } from '@utils/followCollections';
 import { isSchedulerLeader } from '@utils/schedulerLeader';
 import { useFinancePostgres } from '@test/finance-postgres';
-import { emptyTables } from '../../financeDb.copy';
 import { applyFinanceChanges, copyWhatIsDue, followFinanceChanges, startFinanceDbCopy } from '../../financeDb.follow';
 import { migrateFinanceDb } from '../../financeDb.migrate';
 import { COPY_SOURCES } from '../../financeDb.sources';
-import { seedCase, seedEvent, seedPayment } from './financeDb.seed';
+import { seedCase, seedEvent, seedPayment, wipe } from './financeDb.seed';
 
 jest.mock('@utils/schedulerLeader', () => ({ ...jest.requireActual('@utils/schedulerLeader'), isSchedulerLeader: jest.fn(() => true) }));
 
@@ -43,9 +42,7 @@ beforeEach(() => {
   jest.mocked(isSchedulerLeader).mockReturnValue(true);
 });
 afterEach(async () => {
-  for (const each of COPY_SOURCES) await emptyTables(each);
-  await ask('DELETE FROM restricted.copy_stream');
-  await ask('DELETE FROM finance.copy_state');
+  await wipe(ask);
   jest.restoreAllMocks();
 });
 
@@ -59,28 +56,31 @@ describe('a batch of changes', () => {
     expect(await stateOf('payments')).toEqual({ needs_copy: true, records: 0, changed: true });
   });
 
-  it('has the collection copied afresh when it was dropped, or a record is gone', async () => {
+  it('has the collection copied whole when it was dropped, and takes out a record that is gone', async () => {
     const id = await seedPayment();
     await seedCase(id);
     await copyWhatIsDue(() => true);
     expect(await stateOf('payments')).toMatchObject({ needs_copy: false, records: 1 });
+    await mongoose.connection.collection('failedpaymentcases').deleteMany({});
     await applyFinanceChanges([{ _id: 1, operationType: 'drop', ns: { coll: 'failedpaymentcases' } }]);
-    expect([await count('finance.failed_payment_case'), await count('finance.payment')]).toEqual([0, 1]);
     expect(await stateOf('failedpaymentcases')).toMatchObject({ needs_copy: true });
+    expect(await stateOf('payments')).toMatchObject({ needs_copy: false });
     await applyFinanceChanges([changed('payments', String(new Types.ObjectId()))]);
     expect(await count('finance.payment')).toBe(1);
     await mongoose.connection.collection('payments').deleteMany({});
     await applyFinanceChanges([changed('payments', id)]);
     expect(await count('finance.payment')).toBe(0);
     await copyWhatIsDue(() => true);
-    expect(await count('finance.failed_payment_case')).toBe(1);
+    expect(await count('finance.failed_payment_case')).toBe(0);
   });
 
-  it('starts everything over when the whole database was dropped', async () => {
+  it('checks everything again when the whole database was dropped', async () => {
     await seedPayment();
     await copyWhatIsDue(() => true);
+    await mongoose.connection.collection('payments').deleteMany({});
     await applyFinanceChanges([{ _id: 1, operationType: 'dropDatabase' }]);
     expect(await ask('SELECT DISTINCT needs_copy FROM finance.copy_state')).toEqual([{ needs_copy: true }]);
+    await copyWhatIsDue(() => true);
     expect(await count('finance.payment')).toBe(0);
   });
 });
@@ -153,9 +153,10 @@ describe('starting', () => {
     jest.spyOn(mongoose.connection.db as NonNullable<typeof mongoose.connection.db>, 'watch').mockImplementation(() => streamOf() as never);
     process.env.NODE_ENV = 'production';
     const stop = startFinanceDbCopy();
-    for (let tries = 0; tries < 100 && (await stateOf('paymentreleases'))?.needs_copy !== false; tries += 1) await new Promise((resolve) => setTimeout(resolve, 100));
-    stop();
+    for (let tries = 0; tries < 100 && (await count('finance.migration_check')) === 0; tries += 1) await new Promise((resolve) => setTimeout(resolve, 100));
     expect(await ask('SELECT id FROM finance.payment')).toEqual([{ id }]);
+    expect(await ask('SELECT name FROM finance.migration_check WHERE NOT ok')).toEqual([]);
+    stop();
     // Let the follower and the ten-second wait of the copy notice it was stopped.
     await new Promise((resolve) => setTimeout(resolve, 600));
   }, 30_000);

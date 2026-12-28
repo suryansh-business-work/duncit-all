@@ -3,11 +3,12 @@ import mongoose, { Types } from 'mongoose';
 import { useFinancePostgres } from '@test/finance-postgres';
 import { closeFinanceDb, financeDb, financeDbConfigured, inFinanceTransaction } from '../../financeDb.client';
 import { SQL_TYPE } from '../../financeDb.columns';
-import { copyCollection, copyRecords, emptyTables } from '../../financeDb.copy';
+import { copyCollection, copyRecords } from '../../financeDb.copy';
 import { migrateFinanceDb } from '../../financeDb.migrate';
 import { FINANCE_DB_MIGRATIONS } from '../../migrations';
-import { COPY_SOURCES, type CopySource } from '../../financeDb.sources';
-import { seedCase, seedEvent, seedPayment } from './financeDb.seed';
+import { COPY_SOURCES } from '../../financeDb.sources';
+import type { CopySource } from '../../financeDb.table';
+import { seedCase, seedEvent, seedPayment, wipe } from './financeDb.seed';
 
 const { ask } = useFinancePostgres();
 const source = (collection: string): CopySource => COPY_SOURCES.find((each) => each.collection === collection) as CopySource;
@@ -18,22 +19,20 @@ const mongo = (collection: string) => mongoose.connection.collection(collection)
 beforeAll(async () => {
   await migrateFinanceDb();
 }, 30_000);
-afterEach(async () => {
-  for (const each of COPY_SOURCES) await emptyTables(each);
-});
+afterEach(() => wipe(ask));
 
 describe('the tables', () => {
   it('are made once, whoever starts first', async () => {
     await expect(Promise.all([migrateFinanceDb(), migrateFinanceDb()])).resolves.toEqual([[], []]);
-    expect(await ask('SELECT name FROM finance.schema_migration')).toEqual([{ name: '0001-payment-logs' }]);
+    expect(await ask('SELECT name FROM finance.schema_migration ORDER BY name')).toEqual(FINANCE_DB_MIGRATIONS.map(({ name }) => ({ name })));
   });
 
   it('refuse a migration that was changed after it ran, and keep nothing of one that fails', async () => {
     const [first] = FINANCE_DB_MIGRATIONS;
     await expect(migrateFinanceDb([{ ...first, sql: `${first.sql} ` }])).rejects.toThrow('was changed after it was applied');
-    await expect(migrateFinanceDb([...FINANCE_DB_MIGRATIONS, { name: '0002-broken', sql: 'CREATE TABLE finance.half (id int); SELECT nothing' }])).rejects.toThrow();
+    await expect(migrateFinanceDb([...FINANCE_DB_MIGRATIONS, { name: '9999-broken', sql: 'CREATE TABLE finance.half (id int); SELECT nothing' }])).rejects.toThrow();
     expect(await ask(`SELECT to_regclass('finance.half') AS half`)).toEqual([{ half: null }]);
-    expect(await ask('SELECT count(*)::int AS applied FROM finance.schema_migration')).toEqual([{ applied: 1 }]);
+    expect(await ask('SELECT count(*)::int AS applied FROM finance.schema_migration')).toEqual([{ applied: FINANCE_DB_MIGRATIONS.length }]);
   });
 
   it('have every column the copy writes, of the type it writes', async () => {
@@ -69,7 +68,7 @@ describe('one payment', () => {
 
   it('becomes rows that say the same thing, to the paisa', async () => {
     const id = await seedPayment({ coupon_code: 'WELCOME', coupon_discount: 50, ticket_discount_amount: 20.5, metadata: { ticket_amount: 1.15, shipping: { total: 30 } } });
-    expect(await copyRecords(payments, [oid(id)])).toEqual({ changed: expect.any(Number), stale: false });
+    expect(await copyRecords(payments, [oid(id)])).toBeGreaterThan(0);
     const [row] = await ask('SELECT * FROM finance.payment');
     expect(row).toMatchObject({ id, status: 'SUCCESS', sold_by: 'POD_BOOKING', total_paise: '49999', subtotal_paise: '48475', gst_paise: '1524', ticket_paise: '115', ticket_discount_paise: '2050', shipping_paise: '3000', invoice_no: expect.stringMatching(/^INV-/), created_at: new Date('2026-12-01T09:59:00Z') });
     expect(await ask('SELECT key, position, status, detail, refs FROM finance.payment_step ORDER BY position')).toEqual([
@@ -118,24 +117,48 @@ describe('a record that changed', () => {
   it('is updated, and one that did not costs nothing', async () => {
     const id = await seedPayment({ status: 'PENDING' });
     await copyRecords(payments, [oid(id)]);
-    expect(await copyRecords(payments, [oid(id)])).toEqual({ changed: 0, stale: false });
+    expect(await copyRecords(payments, [oid(id)])).toBe(0);
     await mongo('payments').updateOne({ _id: oid(id) }, { $set: { status: 'SUCCESS' } });
-    expect((await copyRecords(payments, [oid(id)])).changed).toBeGreaterThan(0);
+    expect(await copyRecords(payments, [oid(id)])).toBeGreaterThan(0);
     expect(await ask('SELECT status FROM finance.payment')).toEqual([{ status: 'SUCCESS' }]);
   });
 
-  it('makes the copy stale when a row must go, and a fresh copy puts it right', async () => {
-    const gone = await seedPayment();
+  const loseOneStepAndOnePayment = async () => {
+    const gone = await seedPayment({ paid_at: 'soon' });
     const shorter = await seedPayment();
     await copyCollection(payments);
     await mongo('payments').updateOne({ _id: oid(shorter) }, { $pop: { steps: 1 } } as never);
-    expect((await copyRecords(payments, [oid(shorter)])).stale).toBe(true);
     await mongo('payments').deleteOne({ _id: oid(gone) });
-    expect((await copyRecords(payments, [oid(gone)])).stale).toBe(true);
-    await copyCollection(payments);
+    return { gone, shorter };
+  };
+  const expectOnly = async (shorter: string) => {
     expect(await ask('SELECT id FROM finance.payment')).toEqual([{ id: shorter }]);
     expect(await ask('SELECT key FROM finance.payment_step')).toEqual([{ key: 'TICKET' }]);
     expect(await ask('SELECT needs_copy, records FROM finance.copy_state WHERE collection = $1', ['payments'])).toEqual([{ needs_copy: false, records: '1' }]);
+    expect(await ask('SELECT * FROM finance.migration_exception')).toEqual([]);
+  };
+
+  it('loses the rows it no longer has, and so does one that was deleted; nothing else is touched', async () => {
+    const { gone, shorter } = await loseOneStepAndOnePayment();
+    expect(await copyRecords(payments, [oid(gone), oid(shorter)])).toBeGreaterThan(0);
+    await copyCollection(payments);
+    await expectOnly(shorter);
+  });
+
+  it('loses a table it is no longer about', async () => {
+    const id = await seedPayment({ coupon_code: 'WELCOME' });
+    await copyRecords(payments, [oid(id)]);
+    await mongo('payments').updateOne({ _id: oid(id) }, { $set: { coupon_code: null } });
+    await copyRecords(payments, [oid(id)]);
+    expect(await ask('SELECT * FROM finance.coupon_redemption')).toEqual([]);
+    expect(await ask('SELECT id FROM finance.payment')).toEqual([{ id }]);
+  });
+
+  it('is put right by the daily check in the same way', async () => {
+    const { shorter } = await loseOneStepAndOnePayment();
+    expect(await copyCollection(payments)).toBeGreaterThan(0);
+    await expectOnly(shorter);
+    expect(await copyCollection(payments)).toBe(0);
   });
 
   it('is found by the daily check even when nobody said so', async () => {
@@ -200,7 +223,7 @@ describe('many records', () => {
   it('stop when asked to, and are not called complete', async () => {
     await seedPayment();
     expect(await copyCollection(payments, () => false)).toBe(0);
-    expect(await ask('SELECT needs_copy FROM finance.copy_state WHERE collection = $1', ['payments'])).toEqual([{ needs_copy: true }]);
+    expect(await ask('SELECT needs_copy FROM finance.copy_state WHERE collection = $1', ['payments'])).toEqual([]);
   });
 });
 

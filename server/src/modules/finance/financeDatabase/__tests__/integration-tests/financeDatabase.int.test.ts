@@ -45,7 +45,7 @@ describe('who may look', () => {
 describe('the overview', () => {
   it('lists what can be read, what each row is, and how far the copy is', async () => {
     const { tables, copies } = await financeDatabase(null, {}, as('SUPER_ADMIN'));
-    expect(tables[0]).toMatchObject({ name: 'payment_log', is_view: true, records: null, about: expect.stringContaining('one row per payment') });
+    expect(tables.find(({ name }) => name === 'payment_log')).toMatchObject({ is_view: true, records: null, about: expect.stringContaining('one row per payment') });
     expect(tables.find(({ name }) => name === 'payment')).toMatchObject({ is_view: false, records: 3, columns: expect.arrayContaining([{ name: 'id', type: 'text' }, { name: 'total_paise', type: 'bigint' }]) });
     expect(tables.map(({ name }) => name)).not.toEqual(expect.arrayContaining(['payment_billing']));
     expect(copies.find(({ collection }) => collection === 'payments')).toMatchObject({ records: 3, complete: true, open_problems: 0, last_full_check_at: expect.stringMatching(/Z$/), last_change_at: null });

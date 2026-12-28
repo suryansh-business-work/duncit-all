@@ -1,17 +1,17 @@
 import type { FieldDocs } from '../field-docs';
 
-/** Finance’s records in PostgreSQL, read directly: payment logs, refunds, payouts and their history. */
+/** Finance’s records in PostgreSQL, read directly: payments, refunds, wallets, coins, payouts, orders and their ledger. */
 export const FINANCE_DATABASE_DOCS: FieldDocs = {
   'QUERY:financeDatabase': {
     summary:
-      'What is in the PostgreSQL finance database: every table and view with its columns and record count, and how far the copy from MongoDB is (complete, last checked, values that could not be copied). Read it before financeDatabaseRows when you do not know the table. available false means this environment has no PostgreSQL yet. Finance roles only.',
+      'What is in the PostgreSQL finance database: every table and view with its columns and record count, and how far the copy from MongoDB is (complete, last checked, values that could not be copied). Read it before financeDatabaseRows when you do not know the table. To prove both databases agree, read the table migration_check: one row per comparison, ok false where they differ. available false means this environment has no PostgreSQL yet. Finance roles only.',
   },
   'QUERY:financeDatabaseRows': {
     summary:
-      'Fetches payment logs, or any other finance table, straight from the PostgreSQL database: rows as lists in the order of columns, newest first, with the total. Read only. Until the switch-over MongoDB owns these records and this is a copy seconds behind it; test payments are included. Contact and billing details are not in here. Finance roles only.',
+      'Fetches payment logs, wallet and coin transactions, withdrawals, gift cards, expenses, orders, rentals, venue plans or any other finance table straight from the PostgreSQL database: rows as lists in the order of columns, newest first, with the total. Read only. Until the switch-over MongoDB owns these records and this is a copy seconds behind it; test payments are included. Contact and billing details, bank account numbers, gift card codes and salaries are not in here. Finance roles only.',
     args: {
       table:
-        'payment_log (the default): one row per payment with its bill, refund and failure, in rupees. payment_timeline: every step, event and refund of a payment; filter by payment_no. Others are listed by financeDatabase; there, columns ending in _paise are paise: divide by 100 for rupees.',
+        'payment_log (the default): one row per payment with its bill, refund and failure, in rupees. payment_timeline: every step, event and refund of a payment; filter by payment_no. wallet_log: wallet transactions. coin_log: Duncit Coin transactions. withdrawal_log: withdrawals with their payout. pod_settlement: what each finished pod pays out. balance_check: each balance next to the sum of its movements. release_check: each release next to what reached the wallet, in paise. These are in rupees, or in coins. Others are listed by financeDatabase; there, columns ending in _paise are paise: divide by 100 for rupees.',
       'query.search': 'Finds this text in any text column, such as a payment number, a buyer’s name or a Razorpay id.',
       'query.sort_by': 'A column of the table. Left out: the newest first.',
       'query.filters':

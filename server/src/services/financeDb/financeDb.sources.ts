@@ -1,56 +1,23 @@
 import { paymentSourceOf } from '@modules/finance/payment/payment.source';
-import type { Column } from './financeDb.columns';
-
-/** What the row makers below look at; every other field is read by its path. */
-export interface MongoRecord {
-  [field: string]: unknown;
-  _id?: unknown;
-  status?: string;
-  target_type?: string | null;
-  metadata?: { [field: string]: unknown; store?: { channel?: string | null } | null } | null;
-  steps?: readonly object[] | null;
-  refund?: { status?: string } | null;
-}
-
-export interface CopyTable {
-  /** With its schema: `finance.payment`. */
-  name: string;
-  /** Its primary key. */
-  key: readonly string[];
-  /** The column holding the id of the MongoDB record a row came from. */
-  parent: string;
-  columns: Readonly<Record<string, Column>>;
-  /** The rows one record makes, when that is not exactly itself. */
-  rows?: (record: MongoRecord) => MongoRecord[];
-}
-
-/** One MongoDB collection and the tables its records become. */
-export interface CopySource {
-  collection: string;
-  tables: readonly CopyTable[];
-}
-
-/** One row, only when the record has what the table is about. */
-const when = (has: (record: MongoRecord) => unknown) => (record: MongoRecord) => (has(record) ? [record] : []);
+import { BUSINESS_SOURCES } from './financeDb.sources.business';
+import { MONEY_SOURCES } from './financeDb.sources.money';
+import { when, type CopySource, type CopyTable, type Made, type MongoRecord } from './financeDb.table';
 
 const PAID = new Set(['SUCCESS', 'REFUNDED']);
 
 /** What was worked out here, beside what the record says itself. A ticket discount was kept on the payment first, in its metadata later. */
-const paymentRow = (payment: MongoRecord): MongoRecord[] => [
-  {
-    ...payment,
-    sold_by: paymentSourceOf(payment),
-    ticket_discount: payment.ticket_discount_amount ?? payment.metadata?.ticket_discount_amount,
-    ticket_discount_rate: payment.ticket_discount_pct ?? payment.metadata?.ticket_discount_pct,
-  },
-];
+const paymentFacts = (payment: MongoRecord): Made => ({
+  sold_by: paymentSourceOf(payment),
+  ticket_discount: payment.ticket_discount_amount ?? payment.metadata?.ticket_discount_amount,
+  ticket_discount_rate: payment.ticket_discount_pct ?? payment.metadata?.ticket_discount_pct,
+});
 
 const PAYMENT: CopyTable['columns'] = {
   id: ['id', '_id'],
   payment_no: ['text', 'payment_id'],
   invoice_no: ['text', 'invoice_no'],
   status: ['text', 'status'],
-  sold_by: ['text', 'sold_by'],
+  sold_by: ['text', 'made.sold_by'],
   target_type: ['text', 'target_type'],
   description: ['text', 'description'],
   user_id: ['id', 'user_id'],
@@ -67,8 +34,8 @@ const PAYMENT: CopyTable['columns'] = {
   currency_symbol: ['text', 'currency_symbol'],
   ticket_paise: ['paise', 'metadata.ticket_amount'],
   ticket_gross_paise: ['paise', 'metadata.ticket_gross'],
-  ticket_discount_paise: ['paise', 'ticket_discount'],
-  ticket_discount_pct: ['number', 'ticket_discount_rate'],
+  ticket_discount_paise: ['paise', 'made.ticket_discount'],
+  ticket_discount_pct: ['number', 'made.ticket_discount_rate'],
   products_paise: ['paise', 'metadata.product_cost_total'],
   shipping_paise: ['paise', 'metadata.shipping.total'],
   rental_paise: ['paise', 'metadata.rental_total'],
@@ -117,7 +84,7 @@ const PAYMENTS: CopySource = {
       key: ['id'],
       parent: 'id',
       columns: PAYMENT,
-      rows: paymentRow,
+      made: paymentFacts,
     },
     {
       name: 'finance.payment_capture',
@@ -435,7 +402,7 @@ const RELEASES: CopySource = {
   ],
 };
 
-/** Everything copied to PostgreSQL so far. */
+/** Everything copied to PostgreSQL. */
 export const COPY_SOURCES: readonly CopySource[] = [
   PAYMENTS,
   PAYMENT_EVENTS,
@@ -444,4 +411,6 @@ export const COPY_SOURCES: readonly CopySource[] = [
   REVERSALS,
   FAILED_PAYMENTS,
   RELEASES,
+  ...MONEY_SOURCES,
+  ...BUSINESS_SOURCES,
 ];

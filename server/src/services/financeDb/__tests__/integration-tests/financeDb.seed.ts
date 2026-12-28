@@ -1,4 +1,5 @@
 import mongoose, { Types } from 'mongoose';
+import type { FinancePostgres } from '@test/finance-postgres';
 
 type Fields = Record<string, unknown>;
 let seq = 0;
@@ -63,3 +64,11 @@ export const seedCase = (payment: string, over: Fields = {}): Promise<string> =>
     created_at: new Date('2026-12-02T10:00:00Z'),
     ...over,
   });
+
+/** Empty every table, as if nothing had been copied yet. What was migrated stays. */
+export async function wipe(ask: FinancePostgres['ask']): Promise<void> {
+  const [{ tables }] = await ask(
+    `SELECT string_agg(format('%I.%I', schemaname, tablename), ', ') AS tables FROM pg_tables WHERE schemaname IN ('finance', 'restricted') AND tablename <> 'schema_migration'`
+  );
+  await ask(`TRUNCATE ${tables}`);
+}

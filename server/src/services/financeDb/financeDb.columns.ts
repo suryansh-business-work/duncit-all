@@ -1,3 +1,4 @@
+import { Types } from 'mongoose';
 import { toPaise } from '@utils/money';
 
 /**
@@ -36,6 +37,7 @@ const PAISA_NOISE = 0.1;
 const refuse = (problem: string): Reading => ({ value: null, problem });
 
 function readText(value: unknown): Reading {
+  if (value instanceof Types.ObjectId) return { value: value.toHexString() };
   if (typeof value === 'object') return refuse('Expected text');
   const text = String(value);
   if (text === '') return { value: null };

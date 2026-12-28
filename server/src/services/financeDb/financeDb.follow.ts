@@ -1,6 +1,7 @@
 import { followCollections, startLeaderWork, type Change, type Follower, type OpenedStream } from '@utils/followCollections';
 import { financeDb, financeDbConfigured } from './financeDb.client';
-import { copyCollection, copyRecords, emptyTables } from './financeDb.copy';
+import { checkWhatIsDue } from './financeDb.check';
+import { copyCollection, copyRecords } from './financeDb.copy';
 import { migrateFinanceDb } from './financeDb.migrate';
 import { COPY_SOURCES } from './financeDb.sources';
 
@@ -27,10 +28,10 @@ export async function applyFinanceChanges(batch: readonly Change[]): Promise<voi
   }
   for (const source of COPY_SOURCES) {
     const ids = changed.get(source.collection);
-    // Refilled: the collection was dropped, renamed or loaded again whole (a data clone does this).
-    const stale = refilled.has(source.collection) || (ids !== undefined && (await copyRecords(source, [...ids.values()])).stale);
-    if (stale) await emptyTables(source);
+    if (ids) await copyRecords(source, [...ids.values()]);
   }
+  // Dropped, renamed or loaded again whole (a data clone does this): a full copy finds what is gone and what is new.
+  if (refilled.size > 0) await requestCopy([...refilled]);
 }
 
 const follower: Follower = {
@@ -74,7 +75,10 @@ export function startFinanceDbCopy(): () => void {
     name: 'financeDb',
     prepare: () => migrateFinanceDb(),
     follow: followFinanceChanges,
-    maintain: copyWhatIsDue,
+    maintain: async (keepGoing) => {
+      await copyWhatIsDue(keepGoing);
+      await checkWhatIsDue(keepGoing);
+    },
     maintainEveryMs: MAINTAIN_MS,
   });
 }

@@ -27,6 +27,8 @@ export interface IPayoutState {
   razorpay_contact_id: string;
   razorpay_fund_account_id: string;
   razorpay_payout_id: string;
+  /** Razorpay ids of the attempts before this one. News about them never settles the current attempt. */
+  previous_payout_ids?: string[];
   /** Bank reference (UTR / RRN) — only once the bank has it. */
   utr: string;
   failure_reason: string;
@@ -44,6 +46,7 @@ export const payoutStateSchema = new Schema<IPayoutState>(
     razorpay_contact_id: { type: String, default: '' },
     razorpay_fund_account_id: { type: String, default: '' },
     razorpay_payout_id: { type: String, default: '', index: true },
+    previous_payout_ids: { type: [String], default: undefined },
     utr: { type: String, default: '' },
     failure_reason: { type: String, default: '', maxlength: 500 },
     attempt: { type: Number, default: 1, min: 1 },

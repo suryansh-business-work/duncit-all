@@ -91,10 +91,15 @@ async function detectTransactionSupport(): Promise<boolean | null> {
  * topology has none. Callers thread the handle into every read and write they
  * perform; `{ session: undefined }` and `.session(null)` are no-ops for
  * Mongoose, so nothing has to branch on it.
+ *
+ * `joined` is the session of a transaction the caller is already in: the work
+ * then runs inside that one, and commits or rolls back with everything else in it.
  */
 export async function withTransaction<T>(
-  fn: (session: ClientSession | undefined) => Promise<T>
+  fn: (session: ClientSession | undefined) => Promise<T>,
+  joined?: ClientSession
 ): Promise<T> {
+  if (joined) return fn(joined);
   transactionsSupported ??= await detectTransactionSupport();
   // ONLY a definite "this topology has none" runs the sequence unsessioned. An
   // inconclusive probe leaves the cache null (so the next call re-probes) and

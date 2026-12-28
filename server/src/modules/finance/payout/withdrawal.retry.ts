@@ -31,12 +31,19 @@ export async function retryWithdrawalPayout(id: string, actor: PayoutActor): Pro
   const payout = row.payout;
   if (payout.status === 'FAILED') {
     await assertPayoutsConfigured();
-    const attempt = payout.attempt + 1;
-    // Compare-and-set on the attempt number: two Retry clicks claim ONE new attempt.
+    // Compare-and-set on the attempt number: two Retry clicks claim ONE new
+    // attempt. The decision is part of the claim too — a rejection that landed
+    // since the read above has already put the money back in the wallet.
     const claimed = await WalletWithdrawalModel.findOneAndUpdate(
-      { _id: row._id, 'payout.status': 'FAILED', 'payout.attempt': payout.attempt },
       {
-        $set: retryAttemptPatch(row.withdrawal_id, attempt, actor.id ? new Types.ObjectId(actor.id) : null),
+        _id: row._id,
+        status: 'PENDING',
+        approval_status: { $in: ['APPROVED', 'PARTIALLY_APPROVED'] },
+        'payout.status': 'FAILED',
+        'payout.attempt': payout.attempt,
+      },
+      {
+        $set: retryAttemptPatch(row.withdrawal_id, payout, actor.id ? new Types.ObjectId(actor.id) : null),
       },
       { new: true }
     );

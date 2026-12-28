@@ -202,7 +202,7 @@ export const payrollReleaseService = {
       const claimed = await HrPayrollLineModel.findOneAndUpdate(
         { _id: line._id, 'payout.status': 'FAILED', 'payout.attempt': payout.attempt },
         {
-          $set: retryAttemptPatch(line.line_ref, attempt, actor.user_id),
+          $set: retryAttemptPatch(line.line_ref, payout, actor.user_id),
         },
         { new: true }
       );

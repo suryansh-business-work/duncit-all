@@ -274,11 +274,10 @@ export async function retryTransfer(id: string, actor: PayoutActor): Promise<ISe
   } else if (payout.status === 'PROCESSING') {
     await sendTransferPayout(id, actor);
   } else {
-    const attempt = payout.attempt + 1;
     const claimed = await SendMoneyTransferModel.findOneAndUpdate(
       { transfer_id: id, 'payout.status': 'FAILED', 'payout.attempt': payout.attempt },
       {
-        $set: retryAttemptPatch(id, attempt, actor.id ? new Types.ObjectId(actor.id) : null),
+        $set: retryAttemptPatch(id, payout, actor.id ? new Types.ObjectId(actor.id) : null),
       },
       { new: true }
     );

@@ -256,6 +256,16 @@ describe('a Send Money payout settling and retrying', () => {
   });
 });
 
+it('retries a failed transfer for the system, which is nobody in particular', async () => {
+  gateway.createPayout.mockRejectedValueOnce(refusal);
+  const { user, accountId } = await seedRecipient();
+  const failed = await sendMoney(input(user, accountId));
+  gateway.createPayout.mockResolvedValue(queued('pout_3'));
+
+  const retried = await retryTransfer(failed.transfer_id, { ...actor, id: null });
+  expect(retried.payout).toMatchObject({ status: 'PROCESSING', attempt: 2, initiated_by: null });
+});
+
 describe('Send Money reads', () => {
   it('finds people by every word of a search, and loads their verified accounts only on selection', async () => {
     const { user } = await seedRecipient();

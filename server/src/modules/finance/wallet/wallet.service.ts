@@ -384,8 +384,14 @@ export async function refundWithdrawal(
 
 export const walletService = {
   /** Credit a host's wallet for an approved pod-completion payout. Idempotent
-   * per release_id so a re-review never double-credits. */
-  async creditPodPayout(userId: string, amount: number, opts: { pod_id?: any; release_id?: string; reason?: string }) {
+   * per release_id so a re-review never double-credits. Given a `session`, it
+   * joins the caller's transaction, so the credit stands or falls with the
+   * approval that ordered it. */
+  async creditPodPayout(
+    userId: string,
+    amount: number,
+    opts: { pod_id?: any; release_id?: string; reason?: string; session?: ClientSession }
+  ) {
     const value = round2(amount);
     if (!Types.ObjectId.isValid(userId) || value <= 0) return;
     const fs = await getFinanceSettings();
@@ -420,7 +426,7 @@ export const walletService = {
         ],
         { session }
       );
-    });
+    }, opts.session);
   },
 
   async getMyWallet(userId: string) {

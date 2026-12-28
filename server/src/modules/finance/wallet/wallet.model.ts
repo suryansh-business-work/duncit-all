@@ -126,6 +126,11 @@ const txnSchema = new Schema<IWalletTransaction>(
   { timestamps: { createdAt: 'created_at', updatedAt: false } }
 );
 txnSchema.index({ user_id: 1, created_at: -1 });
+// One payout request credits a wallet once, whatever retries or races write it.
+txnSchema.index(
+  { release_id: 1, type: 1 },
+  { unique: true, name: 'one_credit_per_release', partialFilterExpression: { release_id: { $type: 'string' } } }
+);
 
 const allocationSchema = new Schema<IWithdrawalAllocation>(
   {

@@ -299,23 +299,24 @@ describe('partnerDashboardService trend, venue scope and club section', () => {
     const owner = new Types.ObjectId(ownerId);
     const early = pod('2026-11-02T10:00:00Z', { pod_hosts_id: [owner] });
     const late = pod('2026-11-20T10:00:00Z', { pod_hosts_id: [owner] });
+    const waiting = pod('2026-11-21T10:00:00Z', { pod_hosts_id: [owner] });
     const outside = pod('2026-12-05T10:00:00Z', { pod_hosts_id: [owner] });
-    await PodModel.collection.insertMany([early, late, outside] as never);
+    await PodModel.collection.insertMany([early, late, waiting, outside] as never);
     await PaymentReleaseModel.create([
       release({ kind: 'HOST_PAYMENT', host_user_id: owner, pod_id: early._id, amount_requested: 400, approved_amount: 400 }),
       release({ kind: 'HOST_PAYMENT', host_user_id: owner, pod_id: late._id, amount_requested: 250, approved_amount: 250 }),
       release({ kind: 'HOST_PAYMENT', host_user_id: owner, pod_id: outside._id, amount_requested: 999, approved_amount: 999 }),
       // Not approved yet: never an earning.
-      release({ kind: 'HOST_PAYMENT', status: 'PENDING', host_user_id: owner, pod_id: late._id, amount_requested: 77 }),
+      release({ kind: 'HOST_PAYMENT', status: 'PENDING', host_user_id: owner, pod_id: waiting._id, amount_requested: 77 }),
     ]);
 
     const result = await partnerDashboardService.get(ownerId, NOV);
     expect(result.host.host_earning).toBe(650);
-    expect(result.host.number_of_pods).toBe(2);
+    expect(result.host.number_of_pods).toBe(3);
     const { trend } = result.host;
     expect(trend.map((point) => point.unit)).toEqual(['WEEK', 'WEEK', 'WEEK', 'WEEK', 'WEEK']);
     expect(trend.map((point) => point.earning)).toEqual([400, 0, 250, 0, 0]);
-    expect(trend.map((point) => point.pods)).toEqual([1, 0, 1, 0, 0]);
+    expect(trend.map((point) => point.pods)).toEqual([1, 0, 2, 0, 0]);
     expect(trend.every((point) => point.orders === 0)).toBe(true);
     expect(trend.reduce((sum, point) => sum + point.earning, 0)).toBe(result.host.total_earning);
     expect(result.summary.trend.map((point) => point.earning)).toEqual([400, 0, 250, 0, 0]);

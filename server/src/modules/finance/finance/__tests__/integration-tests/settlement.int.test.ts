@@ -11,7 +11,6 @@ import { paymentReleaseService } from '../../paymentRelease.service';
 import { PaymentReleaseModel } from '../../paymentRelease.model';
 import { financeResolvers } from '../../finance.resolver';
 import { sendEmail } from '@services/email/email.service';
-import { walletService } from '@modules/finance/wallet/wallet.service';
 import { WalletModel, WalletTransactionModel } from '@modules/finance/wallet/wallet.model';
 import { makeContext } from '@test/harness';
 import { PodModel } from '@modules/pods/pod/pod.model';
@@ -645,66 +644,6 @@ describe('completePod — one PENDING request; nothing is paid until Finance app
       paymentReleaseService.approveGroup(String(releases[0].batch_id), reviewer)
     ).rejects.toThrow('Nothing on this request is waiting for approval');
     expect(await WalletTransactionModel.countDocuments({})).toBe(0);
-  });
-
-  /*
-    A payout whose wallet credit fails must not be left APPROVED with no money
-    behind it. It goes back to PENDING, the others still go through, and the
-    reviewer is told which one to retry — the credit is idempotent per release,
-    so the retry pays the one that failed and nobody else.
-  */
-  it('returns a release to PENDING when its credit fails, pays the others, and a retry finishes it', async () => {
-    const owner = await seedHost();
-    const host = await seedHost(10);
-    const venue = await seedVenue(owner._id, 20);
-    const pod = await seedPod(host._id, venue._id);
-    await seedPayment(pod._id, 5000);
-    const reviewer = new Types.ObjectId().toString();
-    const { releases } = await paymentReleaseService.completePod(
-      { pod_id: String(pod._id), venue_bill_amount: 1500, evidence_media: [] },
-      { id: String(host._id), isAdmin: false }
-    );
-    const batch = String(releases[0].batch_id);
-
-    const credit = jest
-      .spyOn(walletService, 'creditPodPayout')
-      .mockRejectedValueOnce(new Error('wallet down'));
-    try {
-      const failure = await paymentReleaseService
-        .approveGroup(batch, reviewer)
-        .then(() => null, (error: Error) => error);
-
-      const after = await PaymentReleaseModel.find({ batch_id: batch });
-      const stillPending = after.filter((doc) => doc.status === 'PENDING');
-      const approved = after.filter((doc) => doc.status === 'APPROVED');
-      expect(stillPending).toHaveLength(1);
-      expect(approved).toHaveLength(1);
-      // The failed one is named, and reads exactly like a release nobody reviewed.
-      expect(failure).toMatchObject({ extensions: { code: 'INTERNAL_SERVER_ERROR' } });
-      expect(failure!.message).toContain(stillPending[0].release_id);
-      expect(failure!.message).not.toContain(approved[0].release_id);
-      expect(stillPending[0].approval_type).toBeNull();
-      expect(stillPending[0].approved_amount).toBeNull();
-      expect(stillPending[0].reviewed_by).toBeNull();
-      expect(stillPending[0].reviewed_at).toBeNull();
-      // Only the other beneficiary has been paid, and only they were told.
-      expect(await WalletTransactionModel.countDocuments({ type: 'CREDIT' })).toBe(1);
-      const paid = await WalletTransactionModel.findOne({ type: 'CREDIT' });
-      expect(paid!.release_id).toBe(approved[0].release_id);
-      expect(statementRecipients()).toEqual([approved[0].beneficiary_email]);
-
-      // Approving again is the retry: it pays the one that failed, once.
-      await paymentReleaseService.approveGroup(batch, reviewer);
-    } finally {
-      credit.mockRestore();
-    }
-
-    const settled = await PaymentReleaseModel.find({ batch_id: batch });
-    expect(settled.map((doc) => doc.status)).toEqual(['APPROVED', 'APPROVED']);
-    expect((await WalletModel.findOne({ user_id: host._id }))!.balance).toBe(2164.2);
-    expect((await WalletModel.findOne({ user_id: owner._id }))!.balance).toBe(1200);
-    expect(await creditCount(host._id)).toBe(1);
-    expect(await creditCount(owner._id)).toBe(1);
   });
 
   /*

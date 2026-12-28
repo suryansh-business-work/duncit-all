@@ -229,5 +229,18 @@ const paymentReleaseSchema = new Schema<IPaymentRelease>(
 
 paymentReleaseSchema.index({ status: 1, created_at: -1 });
 paymentReleaseSchema.index({ pod_id: 1, kind: 1, status: 1 });
+// A pod owes each party one payout at a time; one Finance turned down can be asked for again. Rental
+// payouts are left out: a pod can owe its venue several, as damage claims arrive later.
+paymentReleaseSchema.index(
+  { pod_id: 1, kind: 1, venue_id: 1, host_user_id: 1 },
+  {
+    unique: true,
+    name: 'one_live_release_per_party',
+    partialFilterExpression: {
+      kind: { $in: ['VENUE_BILLING', 'HOST_PAYMENT', 'CLUB_ADMIN', 'ECOMM_PAYMENT'] },
+      status: { $in: ['PENDING', 'APPROVED'] },
+    },
+  }
+);
 
 export const PaymentReleaseModel = model<IPaymentRelease>('PaymentRelease', paymentReleaseSchema);

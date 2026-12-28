@@ -164,7 +164,7 @@ async function seed() {
         reviewed: ago(3),
         reason: 'Auto-approved on pod completion',
       }),
-      release({ kind: 'HOST_PAYMENT', status: 'APPROVED', pod: POD_C, title: 'Salsa', asked: 900, approved: 900, raised: ago(45), reviewed: ago(41) }),
+      release({ kind: 'HOST_PAYMENT', status: 'APPROVED', pod: new Types.ObjectId(), title: 'Salsa', asked: 900, approved: 900, raised: ago(45), reviewed: ago(41) }),
       release({ kind: 'HOST_PAYMENT', status: 'REJECTED', pod: POD_C, title: 'Salsa', asked: 5, raised: ago(75), reviewed: ago(70) }),
     ]),
   ]);

@@ -36,6 +36,7 @@ export const REQUEST_PHONE_CHANGE_OTP = gql`
       phone_number: $num
     ) {
       challenge_id
+      expires_at
       resend_after_seconds
       test_code
     }
@@ -70,6 +71,8 @@ export const REQUEST_EMAIL_CHANGE_OTP = gql`
     requestEmailChangeOtp(email: $email) {
       ok
       dev_otp
+      expires_at
+      resend_after_seconds
     }
   }
 `;

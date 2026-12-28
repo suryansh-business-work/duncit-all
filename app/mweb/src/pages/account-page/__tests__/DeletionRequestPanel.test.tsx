@@ -157,6 +157,28 @@ describe('DeletionRequestPanel — no open request', () => {
     expect(h.logout).not.toHaveBeenCalled();
   });
 
+  it('reopens on the code already sent when the server says it is too soon for another', async () => {
+    renderPanel([
+      requestMock(null),
+      settingsMock(30),
+      {
+        request: { query: REQUEST_ACCOUNT_DELETION_OTP },
+        result: { data: { requestAccountDeletionOtp: { ok: true, expires_at: null, resend_after_seconds: 60 } } },
+      },
+      {
+        request: { query: REQUEST_ACCOUNT_DELETION_OTP },
+        result: { errors: [{ message: 'Please wait', extensions: { retry_after_seconds: 45 } }] },
+      },
+    ]);
+    for (let round = 0; round < 2; round += 1) {
+      fireEvent.click(await screen.findByTestId('open-delete-account'));
+      fireEvent.click(await screen.findByTestId('confirm-dialog-confirm'));
+      fireEvent.click(await screen.findByRole('button', { name: 'close-otp' }));
+      await waitFor(() => expect(screen.queryByTestId('confirm-dialog')).not.toBeInTheDocument());
+    }
+    expect(screen.queryByText('Please wait')).not.toBeInTheDocument();
+  });
+
   it('shows the server error when the code cannot be sent, and the error can be dismissed', async () => {
     renderPanel([
       requestMock(null),

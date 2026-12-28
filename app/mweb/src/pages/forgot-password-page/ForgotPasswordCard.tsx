@@ -20,8 +20,6 @@ import type { PasswordRecovery } from './usePasswordRecovery';
 
 interface Props {
   recovery: PasswordRecovery;
-  /** Seconds left before another code may be asked for. Ticks in the page. */
-  resendIn: number;
 }
 
 /**
@@ -31,11 +29,11 @@ interface Props {
  * grant step two earns is spent by step three and nothing else, so a URL for
  * either would offer a step whose credential no longer exists.
  */
-export default function ForgotPasswordCard({ recovery, resendIn }: Readonly<Props>) {
+export default function ForgotPasswordCard({ recovery }: Readonly<Props>) {
   const { t } = useTranslation();
   const labels = buildPasswordRecoveryLabels(t);
   const authLink = useWithRedirect();
-  const { state, error, notFound, notSent, expiresInMinutes, testCode, busy } = recovery;
+  const { state, error, notFound, notSent, expiresInMinutes, testCode, timer, busy } = recovery;
 
   if (state.step === 'DONE') {
     return (
@@ -97,7 +95,7 @@ export default function ForgotPasswordCard({ recovery, resendIn }: Readonly<Prop
               testCode={testCode}
               busy={busy.verifying}
               resending={busy.requesting}
-              resendIn={resendIn}
+              timer={timer}
               onVerify={(otp) => {
                 recovery.submitCode(otp).catch(() => undefined);
               }}

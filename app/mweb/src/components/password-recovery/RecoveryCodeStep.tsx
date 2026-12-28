@@ -1,6 +1,7 @@
 import { useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, Link, Stack, Typography } from '@mui/material';
+import { OtpExpiry, type OtpTimerView } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 import type { PasswordRecoveryLabels } from '@duncit/utils';
 import RhfTextField from '../../forms/components/RhfTextField';
@@ -16,8 +17,8 @@ interface Props {
   testCode: string | null;
   busy: boolean;
   resending: boolean;
-  /** Seconds left on the cooldown; 0 when another code may be asked for. */
-  resendIn: number;
+  /** How long the code still works, and how long until another may be asked for. */
+  timer: OtpTimerView;
   onVerify: (otp: string) => void;
   onResend: () => void;
 }
@@ -38,7 +39,7 @@ export default function RecoveryCodeStep({
   testCode,
   busy,
   resending,
-  resendIn,
+  timer,
   onVerify,
   onResend,
 }: Readonly<Props>) {
@@ -57,7 +58,6 @@ export default function RecoveryCodeStep({
   });
 
   const submit = handleSubmit((values) => onVerify(values.otp));
-  const resendLabel = resendIn > 0 ? labels.resendIn(resendIn) : labels.resend;
 
   return (
     <form noValidate onSubmit={submit}>
@@ -79,6 +79,7 @@ export default function RecoveryCodeStep({
           size="small"
           slotProps={{ inputLabel: { shrink: true }, htmlInput: otpInput }}
         />
+        <OtpExpiry clock={timer.clock} />
         <DuncitButton
           data-testid="recovery-verify-code"
           type="submit"
@@ -98,11 +99,11 @@ export default function RecoveryCodeStep({
             component="button"
             type="button"
             onClick={onResend}
-            disabled={resending || resendIn > 0}
+            disabled={resending || timer.waiting}
             underline="hover"
             variant="body2"
           >
-            {resending ? labels.resending : resendLabel}
+            {resending ? labels.resending : timer.resendText(labels.resend)}
           </Link>
         </Stack>
       </Stack>

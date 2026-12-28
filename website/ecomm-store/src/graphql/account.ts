@@ -40,6 +40,7 @@ export interface LoginOtpRequest {
   ok: boolean;
   registered: boolean;
   sent: boolean;
+  expires_at: string | null;
   resend_after_seconds: number;
   test_code: string | null;
 }
@@ -50,6 +51,7 @@ export const REQUEST_LOGIN_OTP: TypedDocumentNode<{ requestLoginOtp: LoginOtpReq
       ok
       registered
       sent
+      expires_at
       resend_after_seconds
       test_code
     }

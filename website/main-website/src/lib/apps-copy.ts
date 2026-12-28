@@ -5,6 +5,7 @@
  * the translation-key check can find each one.
  */
 import type { Translator } from '@duncit/i18n';
+import { otpTimerCopy, type OtpTimerCopy } from '@duncit/utils';
 import type { PlayerCopy } from '../scripts/video-player/dom';
 
 export interface LearningCopy {
@@ -53,7 +54,7 @@ export interface OtpCopy {
   invalidCode: string;
   sentTo: string;
   resend: string;
-  resendIn: string;
+  timer: OtpTimerCopy;
   notRegistered: string;
   rateLimited: string;
   failed: string;
@@ -156,7 +157,7 @@ export function appPageCopy(t: Translator['t']): AppPageCopy {
       invalidCode: t('website.main.apps.otp.invalidCode'),
       sentTo: t('website.main.apps.otp.sentTo'),
       resend: t('website.main.apps.otp.resend'),
-      resendIn: t('website.main.apps.otp.resendIn'),
+      timer: otpTimerCopy(t),
       notRegistered: t('website.main.apps.otp.notRegistered'),
       rateLimited: t('website.main.apps.otp.rateLimited'),
       failed: t('website.main.apps.otp.failed'),

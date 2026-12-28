@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
+import { useOtpTimer } from '@duncit/app-settings';
 import { useUserData } from '@duncit/user-context';
 import { ACCOUNT_DELETION_REVOKE_REASON, releaseSessionRevoked } from '@duncit/user-core';
 import { Alert, AlertTitle, Stack, Typography } from '@mui/material';
@@ -36,8 +37,8 @@ interface Props {
 export default function DeletionRequestPanel({ onToast }: Readonly<Props>) {
   const { t } = useTranslation();
   const { logout } = useUserData();
-  const [confirmOpen, setConfirmOpen] = useState(false);
-  const [otpOpen, setOtpOpen] = useState(false);
+  const [step, setStep] = useState<'CONFIRM' | 'CODE' | null>(null);
+  const timer = useOtpTimer();
   const [submitted, setSubmitted] = useState<PendingRequest | null>(null);
   const [error, setError] = useState<string | null>(null);
   const { data, refetch } = useQuery<any>(MY_ACCOUNT_DELETION_REQUEST, {
@@ -53,11 +54,13 @@ export default function DeletionRequestPanel({ onToast }: Readonly<Props>) {
   const startFlow = async () => {
     setError(null);
     try {
-      await requestOtp();
-      setConfirmOpen(false);
-      setOtpOpen(true);
+      const res = await requestOtp();
+      timer.sent(res.data?.requestAccountDeletionOtp);
+      setStep('CODE');
     } catch (e) {
-      setError(parseApiError(e));
+      // "Too soon" means a code is already out, so its box opens.
+      if (timer.refused(e)) setStep('CODE');
+      else setError(parseApiError(e));
     }
   };
 
@@ -73,7 +76,7 @@ export default function DeletionRequestPanel({ onToast }: Readonly<Props>) {
   };
 
   const onSubmitted = (request: PendingRequest) => {
-    setOtpOpen(false);
+    setStep(null);
     setSubmitted(request);
   };
 
@@ -142,7 +145,7 @@ export default function DeletionRequestPanel({ onToast }: Readonly<Props>) {
           </IconDisc>
         }
         endIcon={<ChevronRightIcon />}
-        onClick={() => setConfirmOpen(true)}
+        onClick={() => setStep('CONFIRM')}
         data-testid="open-delete-account"
         sx={{
           justifyContent: 'flex-start',
@@ -164,7 +167,7 @@ export default function DeletionRequestPanel({ onToast }: Readonly<Props>) {
       )}
 
       <ConfirmDialog
-        open={confirmOpen}
+        open={step === 'CONFIRM'}
         title={t('mweb.account.deletion.confirmTitle')}
         message={
           retentionDays === null
@@ -177,11 +180,12 @@ export default function DeletionRequestPanel({ onToast }: Readonly<Props>) {
         onConfirm={() => {
           startFlow().catch(() => undefined);
         }}
-        onClose={() => setConfirmOpen(false)}
+        onClose={() => setStep(null)}
       />
       <DeleteAccountDialog
-        open={otpOpen}
-        onClose={() => setOtpOpen(false)}
+        open={step === 'CODE'}
+        onClose={() => setStep(null)}
+        timer={timer}
         onSubmitted={onSubmitted}
       />
       <DeletionSubmittedDialog

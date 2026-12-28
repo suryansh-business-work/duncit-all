@@ -7,7 +7,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { captchaErrorCode } from '@duncit/captcha';
 import { CaptchaField, useCaptcha } from '@duncit/captcha/mui';
 import { errorsOf, errorText, fill, gqlRequest, REQUEST_EMAIL_OTP, verifyEmailCode, type EmailOtpSent } from '@duncit/earn-meeting';
-import type { EmailStepProps } from '@duncit/earn-meeting/react';
+import { useProofTimer, type EmailStepProps } from '@duncit/earn-meeting/react';
 import { CodeEntry } from './CodeEntry';
 
 interface CaptchaValues {
@@ -25,7 +25,8 @@ export function EmailStep({ graphqlUrl, name, email, copy, captchaCopy, onVerifi
   const { control, handleSubmit, setError, setValue } = useForm<CaptchaValues>({ resolver: zodResolver(schema), defaultValues: { answer: '' } });
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
-  const [sent, setSent] = useState<EmailOtpSent | null>(null);
+  const [sent, setSent] = useState<Pick<EmailOtpSent, 'test_code'> | null>(null);
+  const timer = useProofTimer(copy);
 
   const send = handleSubmit(async ({ answer }) => {
     setSending(true);
@@ -33,10 +34,14 @@ export function EmailStep({ graphqlUrl, name, email, copy, captchaCopy, onVerifi
     const input = { name, email, captcha_token: captcha.token, captcha_answer: answer };
     try {
       const data = await gqlRequest<{ requestEarnMeetingEmailOtp: EmailOtpSent }>(graphqlUrl, REQUEST_EMAIL_OTP, { input }, copy.genericError);
+      timer.sent(data.requestEarnMeetingEmailOtp);
       setSent(data.requestEarnMeetingEmailOtp);
     } catch (error) {
+      const tooSoon = timer.refused(error);
       const code = captchaErrorCode(errorsOf(error));
       if (code) setError('answer', { message: captchaCopy[code] });
+      // Asked again too soon: the code already sent is the one to type.
+      else if (tooSoon) setSent({ test_code: null });
       else setSendError(errorText(error, copy.genericError));
     } finally {
       // A captcha code is spent whether the answer was right or wrong.
@@ -51,7 +56,7 @@ export function EmailStep({ graphqlUrl, name, email, copy, captchaCopy, onVerifi
   };
 
   if (sent) {
-    return <CodeEntry copy={copy} destination={email} testCode={sent.test_code} onVerify={verify} onResend={() => setSent(null)} />;
+    return <CodeEntry copy={copy} destination={email} testCode={sent.test_code} timer={timer} onVerify={verify} onResend={() => setSent(null)} />;
   }
 
   return (

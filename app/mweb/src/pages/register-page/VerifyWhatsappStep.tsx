@@ -3,6 +3,7 @@ import { useMutation } from '@apollo/client/react';
 import { useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, Link, Stack, Typography } from '@mui/material';
+import { OtpExpiry, useOtpTimer } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 import { buildSignupStepperLabels } from '@duncit/utils';
 import { makeContactOtpSchema, type ContactOtpValues } from '@duncit/forms/schemas';
@@ -50,6 +51,7 @@ export default function VerifyWhatsappStep({
   const [verifyOtp, { loading: proving }] = useMutation<any>(VERIFY_SIGNUP_OTP);
   const [error, setError] = useState<string | null>(null);
   const [testCode, setTestCode] = useState<string | null>(null);
+  const timer = useOtpTimer();
   /** The first send is automatic; this stops React's double-effect sending twice. */
   const asked = useRef(false);
 
@@ -73,8 +75,10 @@ export default function VerifyWhatsappStep({
       const res = await requestOtp({
         variables: { ext: extension, num: number, email: email ?? null },
       });
+      timer.sent(res.data?.requestSignupWhatsAppOtp);
       setTestCode(res.data?.requestSignupWhatsAppOtp?.dev_otp ?? null);
     } catch (e) {
+      timer.refused(e);
       setError(parseApiError(e));
     }
   };
@@ -131,6 +135,7 @@ export default function VerifyWhatsappStep({
           size="small"
           slotProps={{ inputLabel: { shrink: true }, htmlInput: otpInput }}
         />
+        <OtpExpiry clock={timer.clock} />
         {shownError && (
           <Alert severity="error" data-testid="signup-verify-error">
             {shownError}
@@ -154,14 +159,14 @@ export default function VerifyWhatsappStep({
             data-testid="signup-resend"
             component="button"
             type="button"
-            disabled={sending}
+            disabled={sending || timer.waiting}
             onClick={() => {
               send().catch(() => undefined);
             }}
             underline="hover"
             variant="body2"
           >
-            {sending ? labels.sending : labels.resend}
+            {sending ? labels.sending : timer.resendText(labels.resend)}
           </Link>
         </Stack>
       </Stack>

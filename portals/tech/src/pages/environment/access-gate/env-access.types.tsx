@@ -12,10 +12,9 @@ export type EnvAccessValues = z.infer<ReturnType<typeof envAccessSchema>>;
 /** A pasted "123 456" or "Code: 123456" still lands as the six digits. */
 export const cleanCode = (value: string) => toDigits(value).slice(0, 6);
 
-/** The code request in flight: which challenge to verify against, and when to allow a resend. */
+/** The code request in flight: which challenge to verify against, and where its code went. */
 export interface PendingCode {
   challengeId: string;
   expiresAt: string;
   sentTo: string;
-  resendAt: number;
 }

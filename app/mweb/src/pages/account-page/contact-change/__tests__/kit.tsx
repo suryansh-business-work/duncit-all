@@ -16,7 +16,9 @@ export const wrap = (mocks: MockedResponse[]) =>
     );
   };
 
-export const refusal = (message: string) => ({ errors: [new GraphQLError(message)] });
+export const refusal = (message: string, extensions?: Record<string, unknown>) => ({
+  errors: [new GraphQLError(message, { extensions })],
+});
 
 export function flagLink(phoneOtp: boolean, mocks: MockedResponse[]) {
   const mock = new MockLink(mocks);

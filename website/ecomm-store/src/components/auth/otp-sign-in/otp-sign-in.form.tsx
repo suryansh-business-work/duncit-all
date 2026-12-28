@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@apollo/client/react';
 import { Alert, Stack, Typography } from '@mui/material';
+import { OtpExpiry } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 import { RhfTextField } from '@duncit/forms';
 import { parseApiError } from '@duncit/utils';
@@ -11,14 +12,18 @@ import { LOGIN_WITH_OTP } from '../../../graphql/account';
 import { useStoreT } from '../../../i18n';
 import { OtpRequestStep, type OtpSent } from './OtpRequestStep';
 import { contactInput, makeOtpVerifySchema, type OtpVerifyValues } from './otp-sign-in.types';
+import { useLoginCode, type LoginCode } from './useLoginCode';
 
 interface VerifyProps {
   sent: OtpSent;
+  code: LoginCode;
+  /** A second code went out; its test code replaces the first one's. */
+  onSent: (sent: OtpSent) => void;
   onBack: () => void;
   onToken: (token: string) => Promise<void>;
 }
 
-function OtpVerifyStep({ sent, onBack, onToken }: Readonly<VerifyProps>) {
+function OtpVerifyStep({ sent, code: loginCode, onSent, onBack, onToken }: Readonly<VerifyProps>) {
   const { t } = useStoreT();
   const [error, setError] = useState('');
   const schema = useMemo(() => makeOtpVerifySchema(t), [t]);
@@ -39,6 +44,15 @@ function OtpVerifyStep({ sent, onBack, onToken }: Readonly<VerifyProps>) {
     }
   });
 
+  const resend = async () => {
+    setError('');
+    try {
+      onSent({ ...sent, testCode: await loginCode.send(sent.channel, sent.contact) });
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  };
+
   return (
     <Stack component="form" spacing={1.5} onSubmit={submit} noValidate>
       <Typography variant="body2">{t('ecommStore.auth.codeSentTo', { vars: { contact: sent.contact } })}</Typography>
@@ -52,9 +66,13 @@ function OtpVerifyStep({ sent, onBack, onToken }: Readonly<VerifyProps>) {
         label={t('ecommStore.auth.code')}
         slotProps={{ htmlInput: { maxLength: 6, inputMode: 'numeric' } }}
       />
+      <OtpExpiry clock={loginCode.timer.clock} />
       <Stack aria-live="assertive">{error ? <Alert severity="error">{error}</Alert> : null}</Stack>
       <DuncitButton type="submit" variant="contained" size="large" loading={formState.isSubmitting}>
         {t('ecommStore.auth.verifyAndSignIn')}
+      </DuncitButton>
+      <DuncitButton onClick={resend} loading={loginCode.sending} disabled={loginCode.timer.waiting}>
+        {loginCode.timer.resendText(t('ecommStore.cod.resend'))}
       </DuncitButton>
       <DuncitButton onClick={onBack}>{t('ecommStore.auth.changeContact')}</DuncitButton>
     </Stack>
@@ -64,6 +82,7 @@ function OtpVerifyStep({ sent, onBack, onToken }: Readonly<VerifyProps>) {
 /** Sign in with a one-time code sent to an email address or a mobile number. */
 export function OtpSignInForm({ onToken }: Readonly<{ onToken: (token: string) => Promise<void> }>) {
   const [sent, setSent] = useState<OtpSent | null>(null);
-  if (sent) return <OtpVerifyStep sent={sent} onBack={() => setSent(null)} onToken={onToken} />;
-  return <OtpRequestStep onSent={setSent} />;
+  const code = useLoginCode();
+  if (sent) return <OtpVerifyStep sent={sent} code={code} onSent={setSent} onBack={() => setSent(null)} onToken={onToken} />;
+  return <OtpRequestStep code={code} onSent={setSent} />;
 }

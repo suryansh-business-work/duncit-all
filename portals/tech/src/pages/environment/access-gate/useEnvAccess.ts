@@ -4,7 +4,7 @@ import type { EnvAccessStatus } from '@duncit/gql-types';
 import { notifyError, notifySuccess } from '@duncit/dialogs';
 import { parseApiError } from '@duncit/utils';
 import { logs } from '@duncit/logs';
-import { useTranslation } from '@duncit/app-settings';
+import { useOtpTimer, useTranslation } from '@duncit/app-settings';
 import { ENV_ACCESS_STATUS, LOCK_ENV_ACCESS, REQUEST_ENV_ACCESS_CODE, VERIFY_ENV_ACCESS_CODE } from './access-queries';
 import type { PendingCode } from './env-access.types';
 
@@ -24,6 +24,8 @@ export function useEnvAccess() {
   const { t } = useTranslation();
   const client = useApolloClient();
   const [pending, setPending] = useState<PendingCode | null>(null);
+  const timer = useOtpTimer();
+  const { sent: codeSent, refused: sendRefused } = timer;
   const status = useQuery(ENV_ACCESS_STATUS, { fetchPolicy: 'network-only' });
   const [requestCode, requestState] = useMutation(REQUEST_ENV_ACCESS_CODE);
   const [verifyCode, verifyState] = useMutation(VERIFY_ENV_ACCESS_CODE);
@@ -74,13 +76,14 @@ export function useEnvAccess() {
         challengeId: issued.challenge_id,
         expiresAt: issued.expires_at,
         sentTo: issued.sent_to,
-        resendAt: Date.now() + issued.resend_after_seconds * 1000,
       });
+      codeSent(issued);
       notifySuccess(t('tech.environment.accessSent', { vars: { email: issued.sent_to } }));
     } catch (err) {
+      sendRefused(err);
       notifyError(parseApiError(err));
     }
-  }, [requestCode, t]);
+  }, [codeSent, requestCode, sendRefused, t]);
 
   const verify = useCallback(
     async (code: string) => {
@@ -113,6 +116,7 @@ export function useEnvAccess() {
     error: status.error,
     retry,
     pending,
+    timer,
     sending: requestState.loading,
     verifying: verifyState.loading,
     locking: lockState.loading,

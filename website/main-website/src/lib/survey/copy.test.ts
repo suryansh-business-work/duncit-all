@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SURVEY_PUBLIC_BUNDLE, flattenCatalogue } from '@duncit/i18n';
-import { SURVEY_COPY_KEYS, optionIndexForKey, parseCopy, problemText, say, secondsUntil, shortcutLetter } from './copy';
+import { SURVEY_COPY_KEYS, optionIndexForKey, parseCopy, problemText, say, shortcutLetter } from './copy';
 import { question } from './__tests__/fixtures';
 
 const fallback = flattenCatalogue(SURVEY_PUBLIC_BUNDLE);
@@ -56,11 +56,5 @@ describe('keyboard shortcuts', () => {
   it('turn a pressed letter into the option it names, either case', () => {
     expect([optionIndexForKey('a', 3), optionIndexForKey('C', 3)]).toEqual([0, 2]);
     expect([optionIndexForKey('d', 3), optionIndexForKey('1', 3), optionIndexForKey('Enter', 3), optionIndexForKey('', 3)]).toEqual([-1, -1, -1, -1]);
-  });
-});
-
-describe('the resend countdown', () => {
-  it('counts whole seconds up, and stops at zero', () => {
-    expect([secondsUntil(10_000, 0), secondsUntil(10_000, 9_001), secondsUntil(10_000, 10_000), secondsUntil(10_000, 12_000)]).toEqual([10, 1, 0, 0]);
   });
 });

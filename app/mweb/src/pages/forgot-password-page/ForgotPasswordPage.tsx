@@ -42,7 +42,7 @@ export default function ForgotPasswordPage() {
 
   return (
     <AuthBackground>
-      <ForgotPasswordCard recovery={recovery} resendIn={recovery.resendIn} />
+      <ForgotPasswordCard recovery={recovery} />
     </AuthBackground>
   );
 }

@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import type { OtpTimerView } from '@duncit/app-settings';
 import { buildPasswordRecoveryLabels } from '@duncit/utils';
 
 import RecoveryCodeStep from '../RecoveryCodeStep';
@@ -7,6 +8,17 @@ import RecoveryPasswordStep from '../../../pages/forgot-password-page/RecoveryPa
 import { fallbackT } from '../../../i18n/fallback';
 
 const labels = buildPasswordRecoveryLabels(fallbackT);
+
+/** A code step's clocks, standing still unless the test moves them. */
+const clocks = (over: Partial<OtpTimerView> = {}): OtpTimerView => ({
+  clock: { resendIn: 0, expiresIn: null },
+  waiting: false,
+  resendText: (idle) => idle,
+  sent: vi.fn(),
+  refused: vi.fn(),
+  clear: vi.fn(),
+  ...over,
+});
 
 const typeInto = (testId: string, value: string) =>
   fireEvent.change(screen.getByTestId(testId).querySelector('input') as HTMLInputElement, { target: { value } });
@@ -22,7 +34,7 @@ function renderCode(over: Partial<Parameters<typeof RecoveryCodeStep>[0]> = {}) 
       testCode={null}
       busy={false}
       resending={false}
-      resendIn={0}
+      timer={clocks()}
       onVerify={onVerify}
       onResend={onResend}
       {...over}
@@ -54,7 +66,7 @@ describe('RecoveryCodeStep', () => {
         testCode="999111"
         busy={false}
         resending={false}
-        resendIn={0}
+        timer={clocks()}
         onVerify={vi.fn()}
         onResend={vi.fn()}
       />,
@@ -73,10 +85,11 @@ describe('RecoveryCodeStep', () => {
 
   it('shuts the resend link during the cooldown and while resending', () => {
     const { unmount } = render(
-      <RecoveryCodeStep labels={labels} destination="x" expiresInMinutes={5} testCode={null} busy={false} resending={false} resendIn={30} onVerify={vi.fn()} onResend={vi.fn()} />,
+      <RecoveryCodeStep labels={labels} destination="x" expiresInMinutes={5} testCode={null} busy={false} resending={false} timer={clocks({ clock: { resendIn: 30, expiresIn: 270 }, waiting: true, resendText: () => 'Resend in 0:30' })} onVerify={vi.fn()} onResend={vi.fn()} />,
     );
     expect(screen.getByTestId('recovery-resend')).toBeDisabled();
-    expect(screen.getByTestId('recovery-resend')).toHaveTextContent(labels.resendIn(30));
+    expect(screen.getByTestId('recovery-resend')).toHaveTextContent('Resend in 0:30');
+    expect(screen.getByRole('timer')).toHaveTextContent('Code expires in 4:30');
     unmount();
     renderCode({ resending: true });
     expect(screen.getByTestId('recovery-resend')).toBeDisabled();

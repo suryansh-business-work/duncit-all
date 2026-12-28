@@ -19,7 +19,7 @@ interface Props {
 export default function LoginOtpStep({ otp, onBack }: Readonly<Props>) {
   const { t } = useTranslation();
   const labels = buildOtpLoginLabels(t);
-  const { state, error, notFound, notSent, expiresInMinutes, testCode, resendIn, busy } = otp;
+  const { state, error, notFound, notSent, expiresInMinutes, testCode, timer, busy } = otp;
   const onCode = state.step === 'CODE';
 
   return (
@@ -32,7 +32,7 @@ export default function LoginOtpStep({ otp, onBack }: Readonly<Props>) {
           testCode={testCode}
           busy={busy.verifying}
           resending={busy.requesting}
-          resendIn={resendIn}
+          timer={timer}
           onVerify={(code) => {
             otp.submitCode(code).catch(() => undefined);
           }}

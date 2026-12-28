@@ -8,7 +8,7 @@ import { CaptchaField, type CaptchaValue } from '../verify/CaptchaField';
 import { CodeEntry } from '../verify/CodeEntry';
 import { EmailStep } from '../verify/EmailStep';
 import { WhatsAppStep } from '../verify/WhatsAppStep';
-import { CAPTCHA, captchaCopy, copy, deferred, mockApi, ok, refused, URL } from '@duncit/earn-meeting/testing';
+import { CAPTCHA, captchaCopy, copy, deferred, mockApi, ok, proofTimer, refused, tooSoon, URL } from '@duncit/earn-meeting/testing';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -71,7 +71,7 @@ describe('CodeEntry', () => {
     const onVerify = vi.fn().mockRejectedValueOnce(new BookingApiError('That code is wrong')).mockRejectedValueOnce(new Error('offline')).mockResolvedValue(undefined);
     const onResend = vi.fn();
     const user = userEvent.setup();
-    render(<CodeEntry copy={copy} destination="asha@example.com" testCode="123456" onVerify={onVerify} onResend={onResend} />);
+    render(<CodeEntry copy={copy} destination="asha@example.com" testCode="123456" timer={proofTimer()} onVerify={onVerify} onResend={onResend} />);
 
     expect(screen.getByText(fill(copy.codeSentTo, { destination: 'asha@example.com' }))).toBeInTheDocument();
     expect(screen.getByText(fill(copy.testCode, { code: '123456' }))).toBeInTheDocument();
@@ -98,10 +98,17 @@ describe('CodeEntry', () => {
 
   it('asks for a new code on Resend, and shows no test code when the server sent a real one', async () => {
     const onResend = vi.fn();
-    render(<CodeEntry copy={copy} destination="+91 98765" testCode={null} onVerify={vi.fn()} onResend={onResend} />);
+    render(<CodeEntry copy={copy} destination="+91 98765" testCode={null} timer={proofTimer()} onVerify={vi.fn()} onResend={onResend} />);
     await userEvent.setup().click(screen.getByRole('button', { name: copy.resend }));
     expect(onResend).toHaveBeenCalledTimes(1);
     expect(screen.queryByText(fill(copy.testCode, { code: '' }))).not.toBeInTheDocument();
+  });
+
+  it('shows how long the code works, and holds Resend with the wait on it', () => {
+    const timer = proofTimer({ expiryText: 'Code expires in 4:59', waiting: true, resendText: () => 'Resend in 0:29' });
+    render(<CodeEntry copy={copy} destination="+91 98765" testCode={null} timer={timer} onVerify={vi.fn()} onResend={vi.fn()} />);
+    expect(screen.getByRole('timer')).toHaveTextContent('Code expires in 4:59');
+    expect(screen.getByRole('button', { name: 'Resend in 0:29' })).toBeDisabled();
   });
 });
 
@@ -115,7 +122,7 @@ describe('EmailStep', () => {
   it('passes the human check, sends the code and returns the proof it verifies', async () => {
     const api = mockApi({
       ...CAPTCHA,
-      RequestEarnMeetingEmailOtp: () => ok({ requestEarnMeetingEmailOtp: { expires_in_minutes: 10, resend_after_seconds: 30, sent: false, test_code: '654321' } }),
+      RequestEarnMeetingEmailOtp: () => ok({ requestEarnMeetingEmailOtp: { expires_in_minutes: 10, resend_after_seconds: 0, sent: false, test_code: '654321' } }),
       VerifyEarnMeetingEmailOtp: () => ok({ verifyEarnMeetingEmailOtp: { token: 'email-proof', has_account: false } }),
     });
     const { onVerified, user } = renderStep();
@@ -158,7 +165,7 @@ describe('EmailStep', () => {
   });
 
   it('goes back to the human check for a new code on Resend', async () => {
-    mockApi({ ...CAPTCHA, RequestEarnMeetingEmailOtp: () => ok({ requestEarnMeetingEmailOtp: { expires_in_minutes: 10, resend_after_seconds: 30, sent: true, test_code: null } }) });
+    mockApi({ ...CAPTCHA, RequestEarnMeetingEmailOtp: () => ok({ requestEarnMeetingEmailOtp: { expires_in_minutes: 10, resend_after_seconds: 0, sent: true, test_code: null } }) });
     const { user } = renderStep();
     await screen.findByRole('img', { name: captchaCopy.imageAlt });
     await user.type(screen.getByLabelText(captchaCopy.label), 'abc');
@@ -166,12 +173,23 @@ describe('EmailStep', () => {
     await user.click(await screen.findByRole('button', { name: copy.resend }));
     expect(await screen.findByRole('button', { name: copy.sendCode })).toBeInTheDocument();
   });
+
+  it('opens the code box on "too soon", for the code already in that inbox', async () => {
+    mockApi({ ...CAPTCHA, RequestEarnMeetingEmailOtp: () => tooSoon(45) });
+    const { user } = renderStep();
+    await screen.findByRole('img', { name: captchaCopy.imageAlt });
+    await user.type(screen.getByLabelText(captchaCopy.label), 'abc');
+    await user.click(screen.getByRole('button', { name: copy.sendCode }));
+    expect(await screen.findByLabelText(copy.codeLabel)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Resend in 0:4\d$/ })).toBeDisabled();
+    expect(screen.queryByText('Please wait')).not.toBeInTheDocument();
+  });
 });
 
 describe('WhatsAppStep', () => {
   it('sends the signup code as soon as it opens and returns the WhatsApp proof', async () => {
     const api = mockApi({
-      EarnRoleWhatsAppOtp: () => ok({ requestSignupWhatsAppOtp: { ok: true, dev_otp: '111222' } }),
+      EarnRoleWhatsAppOtp: () => ok({ requestSignupWhatsAppOtp: { ok: true, dev_otp: '111222', resend_after_seconds: 0 } }),
       EarnRoleWhatsAppVerify: () => ok({ verifySignupWhatsAppOtp: { whatsapp_token: 'wa-proof' } }),
     });
     const onVerified = vi.fn();
@@ -189,7 +207,7 @@ describe('WhatsAppStep', () => {
 
   it('shows why the code could not go out, retries, and resends on request', async () => {
     let down = true;
-    const api = mockApi({ EarnRoleWhatsAppOtp: () => (down ? refused('This number already has an account') : ok({ requestSignupWhatsAppOtp: { ok: true, dev_otp: null } })) });
+    const api = mockApi({ EarnRoleWhatsAppOtp: () => (down ? refused('This number already has an account') : ok({ requestSignupWhatsAppOtp: { ok: true, dev_otp: null, resend_after_seconds: 0 } })) });
     const user = userEvent.setup();
     render(<WhatsAppStep graphqlUrl={URL} phoneExtension="+91" phoneNumber="9876543210" email="asha@example.com" copy={copy} onVerified={vi.fn()} />);
 

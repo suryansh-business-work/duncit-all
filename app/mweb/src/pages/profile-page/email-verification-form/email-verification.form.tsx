@@ -6,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Alert, CircularProgress, Stack, TextField, Typography } from '@mui/material';
 import MarkEmailReadIcon from '@mui/icons-material/MarkEmailRead';
+import { OtpExpiry, useOtpTimer } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 import { OTP_6 } from '@duncit/regex';
 import type { EmailVerificationFormProps, EmailVerificationValues } from './email-verification.types';
@@ -17,6 +18,8 @@ const REQUEST_EMAIL_OTP = gql`
     requestEmailVerificationOtp {
       ok
       dev_otp
+      expires_at
+      resend_after_seconds
     }
   }
 `;
@@ -46,6 +49,7 @@ export default function EmailVerificationForm({ email, verified, onVerified, aut
   const [devOtp, setDevOtp] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const timer = useOtpTimer();
   const [showVerified, setShowVerified] = useState(false);
   const { control, handleSubmit } = useForm<EmailVerificationValues, any, EmailVerificationValues>({
     defaultValues: { otp: '' },
@@ -70,9 +74,11 @@ export default function EmailVerificationForm({ email, verified, onVerified, aut
     try {
       const res = await requestOtp();
       setRequested(true);
+      timer.sent(res.data?.requestEmailVerificationOtp);
       setDevOtp(res.data?.requestEmailVerificationOtp?.dev_otp ?? null);
       setMessage(`OTP sent to ${email}`);
     } catch (e: any) {
+      timer.refused(e);
       setError(e?.message ?? 'Could not send the OTP');
     }
   };
@@ -137,12 +143,12 @@ export default function EmailVerificationForm({ email, verified, onVerified, aut
             data-testid="email-verification-form-send"
             variant="outlined"
             onClick={sendOtp}
-            disabled={!email || requestState.loading}
+            disabled={!email || requestState.loading || timer.waiting}
             startIcon={
               requestState.loading ? <CircularProgress size={16} color="inherit" aria-hidden /> : undefined
             }
           >
-            {requested ? 'Resend OTP' : 'Send OTP'}
+            {timer.resendText(requested ? 'Resend OTP' : 'Send OTP')}
           </DuncitButton>
           <Controller
             control={control}
@@ -178,6 +184,7 @@ export default function EmailVerificationForm({ email, verified, onVerified, aut
             {t('mweb.common.verify')}
           </DuncitButton>
         </Stack>
+        <OtpExpiry clock={timer.clock} />
       </form>
     </Stack>
     </>

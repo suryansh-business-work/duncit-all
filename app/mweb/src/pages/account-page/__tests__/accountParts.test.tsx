@@ -12,6 +12,7 @@ import AccountInfoRow from '../AccountInfoRow';
 import PrivacyDataEntryCard from '../PrivacyDataEntryCard';
 import CommPreferenceEntryCard from '../comm-preference/CommPreferenceEntryCard';
 import ContactRows from '../contact-change/ContactRows';
+import type { OtpTimerView } from '@duncit/app-settings';
 import { fallbackT } from '../../../i18n/fallback';
 
 const h = vi.hoisted(() => ({
@@ -128,11 +129,27 @@ describe('SecuritySection', () => {
   });
 });
 
+/** A code step's clocks, standing still unless the test moves them. */
+const clocks = (over: Partial<OtpTimerView> = {}): OtpTimerView => ({
+  clock: { resendIn: 0, expiresIn: null },
+  waiting: false,
+  resendText: (idle) => idle,
+  sent: vi.fn(),
+  refused: vi.fn(),
+  clear: vi.fn(),
+  ...over,
+});
+
 describe('DeleteAccountDialog', () => {
-  const dialog = (requestOtp = vi.fn().mockResolvedValue({}), submit = vi.fn().mockResolvedValue({ data: { submitAccountDeletionRequest: { id: 'r1', scheduled_for: 'x' } } })) => {
+  const answer = { ok: true, expires_at: null, resend_after_seconds: 60 };
+  const dialog = (
+    requestOtp = vi.fn().mockResolvedValue({ data: { requestAccountDeletionOtp: answer } }),
+    submit = vi.fn().mockResolvedValue({ data: { submitAccountDeletionRequest: { id: 'r1', scheduled_for: 'x' } } }),
+    timer = clocks(),
+  ) => {
     let call = 0;
     h.useMutation.mockImplementation(() => (call++ % 2 === 0 ? [requestOtp, { loading: false }] : [submit, { loading: false }]));
-    const props = { open: true, onClose: vi.fn(), onSubmitted: vi.fn() };
+    const props = { open: true, onClose: vi.fn(), onSubmitted: vi.fn(), timer };
     render(<DeleteAccountDialog {...props} />);
     return { ...props, requestOtp, submit };
   };
@@ -173,21 +190,34 @@ describe('DeleteAccountDialog', () => {
   });
 
   it('resends the code and says so, or shows why it could not', async () => {
-    const { requestOtp } = dialog();
+    const { requestOtp, timer } = dialog();
     fireEvent.click(screen.getByTestId('delete-account-resend'));
     await waitFor(() => expect(requestOtp).toHaveBeenCalledTimes(1));
+    expect(timer.sent).toHaveBeenCalledWith(answer);
     expect(screen.getByTestId('delete-account-info')).toHaveTextContent(fallbackT('mweb.account.deletion.otpSent'));
   });
 
   it('shows why a resend failed', async () => {
-    dialog(vi.fn().mockRejectedValue(new Error('Too many requests')));
+    const refusal = new Error('Too many requests');
+    const { timer } = dialog(vi.fn().mockRejectedValue(refusal));
     fireEvent.click(screen.getByTestId('delete-account-resend'));
     await waitFor(() => expect(screen.getByTestId('delete-account-info')).toHaveTextContent('Too many requests'));
+    expect(timer.refused).toHaveBeenCalledWith(refusal);
+  });
+
+  it('counts the code down and holds the resend for its wait', () => {
+    const { requestOtp } = dialog(undefined, undefined, clocks({ clock: { resendIn: 45, expiresIn: 285 }, waiting: true, resendText: () => 'Resend in 0:45' }));
+    expect(screen.getByRole('timer')).toHaveTextContent('Code expires in 4:45');
+    const resend = screen.getByTestId('delete-account-resend');
+    expect(resend).toBeDisabled();
+    expect(resend).toHaveTextContent('Resend in 0:45');
+    fireEvent.click(resend);
+    expect(requestOtp).not.toHaveBeenCalled();
   });
 
   it('shows the resending label while the code is on its way', () => {
     h.useMutation.mockImplementation((_doc: unknown) => [vi.fn(), { loading: true }]);
-    render(<DeleteAccountDialog open onClose={vi.fn()} onSubmitted={vi.fn()} />);
+    render(<DeleteAccountDialog open timer={clocks()} onClose={vi.fn()} onSubmitted={vi.fn()} />);
     expect(screen.getByTestId('delete-account-resend')).toBeDisabled();
     expect(screen.getByTestId('delete-account-resend')).toHaveTextContent(fallbackT('mweb.account.deletion.resending'));
   });

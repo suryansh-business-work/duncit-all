@@ -34,8 +34,8 @@ export function useOtpLogin(onAuthed: (token: string, user: any) => Promise<void
         // Absent (an older server) reads as sent: a missing field must never be
         // what stops somebody signing in.
         sent: result?.sent !== false,
-        resendAfterSeconds: result?.resend_after_seconds ?? 30,
-        expiresInMinutes: result?.expires_in_minutes ?? 10,
+        expiresInMinutes: result?.expires_in_minutes ?? 5,
+        answer: result,
         testCode: result?.test_code ?? null,
       };
     },
@@ -73,7 +73,7 @@ export function useOtpLogin(onAuthed: (token: string, user: any) => Promise<void
     notSent: flow.notSent,
     expiresInMinutes: flow.expiresInMinutes,
     testCode: flow.testCode,
-    resendIn: flow.resendIn,
+    timer: flow.timer,
     busy: { requesting: flow.requesting, verifying },
     setChannel: flow.setChannel,
     sendCode: flow.sendCode,

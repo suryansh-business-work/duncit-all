@@ -35,7 +35,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   h.requestLoading = false;
   h.verifyLoading = false;
-  h.request.mockResolvedValue({ data: { requestEmailVerificationOtp: { ok: true, dev_otp: null } } });
+  h.request.mockResolvedValue({ data: { requestEmailVerificationOtp: { ok: true, dev_otp: null, expires_at: null, resend_after_seconds: 0 } } });
   h.verify.mockResolvedValue({ data: {} });
 });
 
@@ -72,6 +72,17 @@ describe('EmailVerificationForm', () => {
     expect(screen.queryByTestId('email-verification-form-dev-otp')).not.toBeInTheDocument();
   });
 
+  it('counts the code down, and holds the resend for the wait the server names', async () => {
+    h.request.mockResolvedValue({
+      data: { requestEmailVerificationOtp: { ok: true, dev_otp: null, expires_at: new Date(Date.now() + 300_000).toISOString(), resend_after_seconds: 60 } },
+    });
+    form();
+    fireEvent.click(screen.getByTestId('email-verification-form-send'));
+    expect(await screen.findByRole('timer')).toHaveTextContent(/^Code expires in (5:00|4:5\d)$/);
+    expect(screen.getByTestId('email-verification-form-send')).toBeDisabled();
+    expect(screen.getByTestId('email-verification-form-send')).toHaveTextContent(/^Resend in (1:00|0:5\d)$/);
+  });
+
   it('shows the development code when the server returns one', async () => {
     h.request.mockResolvedValue({ data: { requestEmailVerificationOtp: { ok: true, dev_otp: '424242' } } });
     form();
@@ -84,10 +95,8 @@ describe('EmailVerificationForm', () => {
     form();
     fireEvent.click(screen.getByTestId('email-verification-form-send'));
     expect(await screen.findByTestId('email-verification-form-message')).toBeInTheDocument();
-    expect(screen.queryByTestId('email-verification-form-dev-otp')).not.toBeInTheDocument();
-    h.request.mockResolvedValue({ data: { requestEmailVerificationOtp: null } });
-    fireEvent.click(screen.getByTestId('email-verification-form-send'));
-    await waitFor(() => expect(h.request).toHaveBeenCalledTimes(2));
+    // With nothing to go by, the first wait is assumed.
+    expect(screen.getByTestId('email-verification-form-send')).toBeDisabled();
     expect(screen.queryByTestId('email-verification-form-dev-otp')).not.toBeInTheDocument();
   });
 

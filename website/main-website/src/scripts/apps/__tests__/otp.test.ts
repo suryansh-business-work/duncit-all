@@ -74,6 +74,7 @@ describe('createSignIn', () => {
     expect(api.sent[1].variables).toEqual({ input: { channel: 'PHONE', phone_extension: '+91', phone_number: '9876543210', otp: '123456' } });
     expect(readToken()).toBe('tok');
     expect(readName()).toBe('Asha');
+    expect(q('[data-otp-expiry]').textContent).toBe('');
     expect(dialog.hasAttribute('open')).toBe(false);
     expect(document.querySelector('[data-toast]')?.textContent).toBe(copy.otp.signedIn);
   });
@@ -136,6 +137,17 @@ describe('createSignIn', () => {
     expect(q<HTMLButtonElement>('[data-otp-phone] [type="submit"]').disabled).toBe(false);
   });
 
+  it('opens the code box when a code is already out for that number', async () => {
+    stubApi({ SiteRequestLoginOtp: new Refusal('wait', 'TOO_MANY_REQUESTS', { retry_after_seconds: 45 }) });
+    start();
+    type(q('#otpPhone'), '9876543210');
+    submit(phoneForm());
+    await settle();
+    expect(codeForm().hidden).toBe(false);
+    expect(q('[data-otp-sent]').textContent).toBe('Code sent to +91 9876543210');
+    expect(q('[data-otp-resend]').textContent).toMatch(/^Resend in 0:4\d$/);
+  });
+
   it('says a wrong code did not work', async () => {
     await toCodeStep();
     stubApi({ SiteLoginWithOtp: new Refusal('bad code') });
@@ -156,9 +168,11 @@ describe('createSignIn', () => {
     await vi.advanceTimersByTimeAsync(0);
     const resend = q<HTMLButtonElement>('[data-otp-resend]');
     expect(resend.disabled).toBe(true);
-    expect(resend.textContent).toBe('Send again in 2s');
+    expect(resend.textContent).toBe('Resend in 0:02');
+    expect(q('[data-otp-expiry]').textContent).toBe('Code expires in 5:00');
     await vi.advanceTimersByTimeAsync(1000);
-    expect(resend.textContent).toBe('Send again in 1s');
+    expect(resend.textContent).toBe('Resend in 0:01');
+    expect(q('[data-otp-expiry]').textContent).toBe('Code expires in 4:59');
     await vi.advanceTimersByTimeAsync(1000);
     expect(resend.disabled).toBe(false);
     expect(resend.textContent).toBe(copy.otp.resend);
@@ -170,10 +184,12 @@ describe('createSignIn', () => {
   it('says so when a code cannot be sent again', async () => {
     await toCodeStep(0);
     expect(q<HTMLButtonElement>('[data-otp-resend]').disabled).toBe(false);
-    stubApi({ SiteRequestLoginOtp: new Refusal('wait', 'RATE_LIMITED') });
+    stubApi({ SiteRequestLoginOtp: new Refusal('wait', 'RATE_LIMITED', { retry_after_seconds: 60 }) });
     q<HTMLButtonElement>('[data-otp-resend]').click();
     await settle();
     expect(codeError()).toBe(copy.otp.rateLimited);
+    expect(q<HTMLButtonElement>('[data-otp-resend]').disabled).toBe(true);
+    expect(q('[data-otp-resend]').textContent).toMatch(/^Resend in (1:00|0:59)$/);
   });
 
   it('goes back to the number, and closes unsigned with the close button or Escape', async () => {

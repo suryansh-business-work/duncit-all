@@ -15,6 +15,7 @@ import {
   Typography,
 } from '@mui/material';
 import { DeleteAccountForm, type DeleteAccountValues } from '../../forms/delete-account';
+import { OtpExpiry, type OtpTimerView } from '@duncit/app-settings';
 import { parseApiError } from '../../utils/parseApiError';
 import {
   REQUEST_ACCOUNT_DELETION_OTP,
@@ -26,6 +27,8 @@ import { useTranslation } from '../../i18n/useTranslation';
 interface Props {
   open: boolean;
   onClose: () => void;
+  /** Started by the parent, which sent the first code. */
+  timer: OtpTimerView;
   /** Hands the filed request up: the parent tells the member the date on it,
    * then signs them out. */
   onSubmitted: (request: PendingRequest) => void;
@@ -39,7 +42,7 @@ interface Props {
  * dialog that still said "permanently delete" would be describing something
  * that no longer happens here.
  */
-export default function DeleteAccountDialog({ open, onClose, onSubmitted }: Readonly<Props>) {
+export default function DeleteAccountDialog({ open, onClose, timer, onSubmitted }: Readonly<Props>) {
   const { t } = useTranslation();
   const [info, setInfo] = useState<string | null>(t('mweb.account.deletion.otpSent'));
   const [requestOtp, { loading: requesting }] = useMutation<any>(REQUEST_ACCOUNT_DELETION_OTP);
@@ -47,8 +50,14 @@ export default function DeleteAccountDialog({ open, onClose, onSubmitted }: Read
 
   const handleResend = () => {
     requestOtp()
-      .then(() => setInfo(t('mweb.account.deletion.otpSent')))
-      .catch((e) => setInfo(parseApiError(e)));
+      .then((res) => {
+        timer.sent(res.data?.requestAccountDeletionOtp);
+        setInfo(t('mweb.account.deletion.otpSent'));
+      })
+      .catch((e) => {
+        timer.refused(e);
+        setInfo(parseApiError(e));
+      });
   };
 
   const handleSubmit = async (values: DeleteAccountValues) => {
@@ -79,6 +88,7 @@ export default function DeleteAccountDialog({ open, onClose, onSubmitted }: Read
             {t('mweb.account.deletion.otpIntro')}
           </Typography>
           <DeleteAccountForm loading={submitting} onSubmit={handleSubmit} />
+          <OtpExpiry clock={timer.clock} />
           <Typography
             variant="body2"
             sx={{
@@ -91,12 +101,12 @@ export default function DeleteAccountDialog({ open, onClose, onSubmitted }: Read
               component="button"
               type="button"
               onClick={handleResend}
-              disabled={requesting}
+              disabled={requesting || timer.waiting}
               underline="hover"
             >
               {requesting
                 ? t('mweb.account.deletion.resending')
-                : t('mweb.account.deletion.resend')}
+                : timer.resendText(t('mweb.account.deletion.resend'))}
             </Link>
           </Typography>
         </Stack>

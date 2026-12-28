@@ -4,6 +4,7 @@
 // scripts/survey/page.ts draws it one question at a time. Never indexed: a
 // survey is a form, open for a while.
 import { captchaCopy } from '@duncit/i18n';
+import { otpTimerCopy } from '@duncit/utils';
 import Captcha from '@duncit/captcha/Captcha.astro';
 import Layout from '../../layouts/Layout.astro';
 import BrandLogo from '../../components/BrandLogo.astro';
@@ -107,6 +108,7 @@ const copy = Object.fromEntries(SURVEY_COPY_KEYS.map((key) => [key, s(key)]));
               />
             </label>
             <p id="survey-code-note" class="form-hint" aria-live="polite" data-survey-code-note></p>
+            <p class="form-hint" role="timer" data-survey-code-expiry data-copy={JSON.stringify(otpTimerCopy(t))}></p>
             <p id="survey-code-error" class="form-error" role="alert" data-survey-code-error></p>
           </div>
           <div class="sv-actions">

@@ -81,6 +81,7 @@ export default function EnvAccessGate({ children }: Readonly<{ children: ReactNo
             <SecretWarning />
             <EnvAccessForm
               pending={gate.pending}
+              timer={gate.timer}
               sending={gate.sending}
               verifying={gate.verifying}
               onSend={gate.send}

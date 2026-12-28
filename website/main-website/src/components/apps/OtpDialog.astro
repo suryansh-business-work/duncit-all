@@ -44,6 +44,7 @@ const link = 'font-head text-sm font-extrabold text-primary-ink underline-offset
     <label for="otpCode" class="font-head text-sm font-extrabold">{t('website.main.apps.otp.codeLabel')}</label>
     <input id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required aria-describedby="otpCodeError" class={`${field} tracking-[0.4em]`} />
     <p id="otpCodeError" data-otp-error role="alert" class="text-sm font-semibold text-primary-ink"></p>
+    <p data-otp-expiry class="text-sm text-ink-soft" role="timer"></p>
     <button type="submit" class={submit}>{t('website.main.apps.otp.verify')}</button>
     <div class="flex justify-between gap-3">
       <button type="button" data-otp-change class={link}>{t('website.main.apps.otp.change')}</button>

@@ -9,6 +9,7 @@ import {
   Stack,
   Typography,
 } from '@mui/material';
+import { OtpExpiry, useOtpTimer } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 import {
   CurrentPasswordForm,
@@ -94,6 +95,7 @@ export default function ChangePasswordDialog({
   const [currentPassword, setCurrentPassword] = useState('');
   const [info, setInfo] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const timer = useOtpTimer();
   const [requestOtp, { loading: requesting }] = useMutation<any>(REQUEST_PASSWORD_CHANGE_OTP);
   const [changePassword, { loading: changing }] = useMutation<any>(CHANGE_PASSWORD_WITH_OTP);
 
@@ -109,10 +111,18 @@ export default function ChangePasswordDialog({
   // create path rather than a wrong current password.
   const sendOtp = async (password: string) => {
     const input = password ? { current_password: password } : {};
-    await requestOtp({ variables: { input } });
+    let note = t('mweb.changePassword.otpSentToYourEmail');
+    try {
+      const res = await requestOtp({ variables: { input } });
+      timer.sent(res.data?.requestPasswordChangeOtp);
+    } catch (e) {
+      // "Too soon": the code already emailed still works, so its box opens all the same.
+      if (!timer.refused(e)) throw e;
+      note = parseApiError(e);
+    }
     setCurrentPassword(password);
     setStep(2);
-    setInfo(t('mweb.changePassword.otpSentToYourEmail'));
+    setInfo(note);
   };
 
   const handleRequest = async (values: CurrentPasswordValues) => {
@@ -167,6 +177,7 @@ export default function ChangePasswordDialog({
           <Stack spacing={1.5}>
             {info && <Alert data-testid="change-password-info" severity="success">{info}</Alert>}
             <NewPasswordForm loading={changing} onSubmit={handleChange} />
+            <OtpExpiry clock={timer.clock} />
             <Typography variant="body2" sx={{ color: 'text.secondary', textAlign: 'center' }}>
               {t('mweb.account.didntGetIt')}{' '}
               <Link
@@ -174,10 +185,10 @@ export default function ChangePasswordDialog({
                 component="button"
                 type="button"
                 onClick={handleResend}
-                disabled={requesting}
+                disabled={requesting || timer.waiting}
                 underline="hover"
               >
-                {t('mweb.account.resendOtp')}
+                {timer.resendText(t('mweb.account.resendOtp'))}
               </Link>
             </Typography>
           </Stack>

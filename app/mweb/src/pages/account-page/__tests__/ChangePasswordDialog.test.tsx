@@ -53,9 +53,10 @@ vi.mock('../../../forms/change-password', async () => {
   };
 });
 
+const SENT = { ok: true, expires_at: new Date(Date.now() + 300_000).toISOString(), resend_after_seconds: 0 };
 const requestOtpMock = (input: Record<string, string>, over: Partial<MockedResponse> = {}): MockedResponse => ({
   request: { query: REQUEST_PASSWORD_CHANGE_OTP, variables: { input } },
-  result: { data: { requestPasswordChangeOtp: { ok: true } } },
+  result: { data: { requestPasswordChangeOtp: SENT } },
   ...over,
 });
 
@@ -113,6 +114,15 @@ describe('ChangePasswordDialog — account with a password', () => {
     expect(screen.queryByTestId('change-password-info')).not.toBeInTheDocument();
   });
 
+  it('opens the code step with the reason when a code is already out', async () => {
+    renderDialog(true, [
+      requestOtpMock({ current_password: 'Old-pass-1' }, { result: { errors: [{ message: 'Please wait', extensions: { retry_after_seconds: 45 } }] } }),
+    ]);
+    fireEvent.click(screen.getByTestId('current-password-submit'));
+    expect(await screen.findByTestId('change-password-info')).toHaveTextContent('Please wait');
+    expect(screen.getByTestId('new-password-submit')).toBeInTheDocument();
+  });
+
   it('refuses a new password equal to the current one without calling the server', async () => {
     const { onChanged } = renderDialog(true, [requestOtpMock({ current_password: 'Old-pass-1' })]);
 
@@ -154,7 +164,7 @@ describe('ChangePasswordDialog — account with a password', () => {
             return true;
           },
         },
-        result: { data: { requestPasswordChangeOtp: { ok: true } } },
+        result: { data: { requestPasswordChangeOtp: SENT } },
       },
     ]);
 
@@ -164,6 +174,17 @@ describe('ChangePasswordDialog — account with a password', () => {
 
     await waitFor(() => expect(sent).toHaveBeenCalledWith({ input: { current_password: 'Old-pass-1' } }));
     expect(screen.getByTestId('change-password-info')).toHaveTextContent('OTP sent to your email.');
+  });
+
+  it('counts the code down, and holds the resend for the wait the server names', async () => {
+    renderDialog(true, [
+      requestOtpMock({ current_password: 'Old-pass-1' }, { result: { data: { requestPasswordChangeOtp: { ...SENT, resend_after_seconds: 60 } } } }),
+    ]);
+    fireEvent.click(screen.getByTestId('current-password-submit'));
+    await screen.findByTestId('change-password-info');
+    expect(screen.getByRole('timer')).toHaveTextContent(/^Code expires in \d:\d\d$/);
+    expect(screen.getByTestId('change-password-resend')).toBeDisabled();
+    expect(screen.getByTestId('change-password-resend')).toHaveTextContent(/^Resend in (1:00|0:5\d)$/);
   });
 
   it('shows why a resend failed in place of the sent notice', async () => {

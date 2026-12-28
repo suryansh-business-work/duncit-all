@@ -92,7 +92,6 @@ describe('useEnvAccess / sending and verifying the code', () => {
   };
 
   it('holds the issued challenge, with a resend allowed after the server wait, and says where it went', async () => {
-    vi.spyOn(Date, 'now').mockReturnValue(1_000_000);
     ops.mut.RequestEnvAccessCode = vi.fn().mockResolvedValue({ data: { requestEnvAccessCode: issued } });
     const { result } = renderHook(() => useEnvAccess());
 
@@ -102,8 +101,8 @@ describe('useEnvAccess / sending and verifying the code', () => {
       challengeId: 'ch-1',
       expiresAt: '2026-10-20T10:10:00.000Z',
       sentTo: 'root@example.test',
-      resendAt: 1_030_000,
     });
+    expect(result.current.timer).toMatchObject({ waiting: true, clock: { resendIn: 30 } });
     expect(ops.notifySuccess).toHaveBeenCalledWith('Code sent to root@example.test');
   });
 
@@ -118,13 +117,16 @@ describe('useEnvAccess / sending and verifying the code', () => {
   });
 
   it('reports a refused code request', async () => {
-    ops.mut.RequestEnvAccessCode = vi.fn().mockRejectedValue(new Error('Too many codes'));
+    ops.mut.RequestEnvAccessCode = vi.fn().mockRejectedValue(
+      Object.assign(new Error('Too many codes'), { errors: [{ message: 'Too many codes', extensions: { retry_after_seconds: 42 } }] }),
+    );
     const { result } = renderHook(() => useEnvAccess());
 
     await act(() => result.current.send());
 
     expect(ops.notifyError).toHaveBeenCalledWith('Too many codes');
     expect(result.current.pending).toBeNull();
+    expect(result.current.timer).toMatchObject({ waiting: true, clock: { resendIn: 42, expiresIn: null } });
   });
 
   it('ignores a verify with no code requested first', async () => {

@@ -6,7 +6,7 @@ import { STUDIO_OPTION_LIST } from '@duncit/utils';
 import { partnerUser, renderWithProviders } from '../../__tests__/render';
 import { myVenue as venue, myVenuesMock as venuesMock } from '../../__tests__/venue-fixtures';
 import { SELECTED_VENUE_KEY } from '../../components/venue/useSelectedVenue';
-import { MY_VENUES } from '../register-venue-page/queries';
+import { MY_VENUES } from '@duncit/venue-registration';
 import StudioOptionsPage from './StudioOptionsPage';
 
 afterEach(() => {

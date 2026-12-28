@@ -22,10 +22,10 @@ vi.mock('@duncit/earn', async (importOriginal) => {
           <button type="button" onClick={() => surface.openJourney({ surveyPath: '/survey/host' } as never)}>
             open journey
           </button>
-          <button type="button" onClick={() => surface.runCta({ target: 'internal', internalTo: '/host/pods' } as never)}>
+          <button type="button" onClick={() => surface.runCta({ internalTo: '/host/pods' } as never)}>
             run internal cta
           </button>
-          <button type="button" onClick={() => surface.runCta({ target: 'partner', partnerPath: '/host/pods' } as never)}>
+          <button type="button" onClick={() => surface.runCta({ internalTo: '/venues/list', partnerPath: '/host/pods' } as never)}>
             run partner cta
           </button>
         </section>

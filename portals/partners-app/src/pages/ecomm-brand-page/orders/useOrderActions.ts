@@ -4,7 +4,7 @@ import { useApolloClient } from '@apollo/client/react';
 import { notifyError, notifySuccess } from '@duncit/dialogs';
 import { parseApiError } from '@duncit/utils';
 import { useTranslation } from '@duncit/shell';
-import type { Translate } from '../brand-wizard/wizard-steps';
+import type { Translate } from '@duncit/forms/schemas';
 import type { OrderAddressValues } from './order-address';
 import { BOOK_ORDER_SHIPMENT, CANCEL_ORDER, REFRESH_ORDER_TRACKING, UPDATE_ORDER_ADDRESS, type OrderRow } from './orders.queries';
 

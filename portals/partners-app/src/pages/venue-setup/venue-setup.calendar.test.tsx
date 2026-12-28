@@ -4,7 +4,7 @@ import { VENUE_PRICING, VENUE_SLOTS, VenueCalendar } from '@duncit/availability-
 import { formatDay } from '@duncit/app-settings';
 import CalendarPage from './CalendarPage';
 import LeavesPage from './LeavesPage';
-import { MY_VENUES } from '../register-venue-page/queries';
+import { MY_VENUES } from '@duncit/venue-registration';
 import { shapeOf } from '../../__tests__/doc-shape';
 import { renderWithProviders } from '../../__tests__/render';
 import { scriptedLink, type ScriptedAnswer, type SentOperation } from '../../__tests__/groupC-link';

@@ -8,7 +8,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { UpcomingBookings, VenueSetupCard } from '@duncit/availability-calendar';
 import { DuncitDashboard, type DashboardWidget } from '@duncit/dashboard';
 import { emptyVenueOwnerStats } from '@duncit/utils';
-import { MY_VENUES } from '../register-venue-page/queries';
+import { MY_VENUES } from '@duncit/venue-registration';
 import { VENUE_OWNER_STATS } from './queries';
 import VenueStatCards from './VenueStatCards';
 import VenueEventCards from './VenueEventCards';

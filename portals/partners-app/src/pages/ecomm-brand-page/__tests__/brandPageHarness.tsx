@@ -4,7 +4,7 @@ import { fireEvent, screen } from '@testing-library/react';
 import EcommBrandPage from '../EcommBrandPage';
 import { renderWithProviders } from '../../../__tests__/render';
 import { scriptedLink, type ScriptedAnswer, type SentOperation } from '../../../__tests__/groupC-link';
-import { brandRow, brandsPage, connected } from './brandRows';
+import { brandRow, brandsPage, connected } from '@duncit/brand-studio/test-fixtures';
 
 export const TABLE = 'MyEcommBrandsTable';
 export const REQUESTS = 'PartnerMyCatalogDeletionRequests';

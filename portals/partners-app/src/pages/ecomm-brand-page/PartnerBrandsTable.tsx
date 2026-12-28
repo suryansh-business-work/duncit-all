@@ -12,8 +12,8 @@ import { Stack } from '@mui/material';
 import { DuncitTable, rowMenuColumn, type DuncitColumn, type RowMenuItem, type TableFetch } from '@duncit/table';
 import { formatDate } from '@duncit/app-settings';
 import { useTranslation } from '@duncit/shell';
-import type { EcommBrandRow } from './queries';
-import { DeletionStateChip, type DeletionRequestRow } from './deletion-request';
+import type { EcommBrandRow } from '@duncit/brand-studio';
+import { DeletionStateChip, type DeletionRequestRow } from '@duncit/brand-studio';
 import { BrandCell, IntegrationsCell, ProgressCell, StatusCell, connectedCount, percentOf } from './brand-table-cells';
 
 const STATUS_OPTIONS = ['DRAFT', 'SUBMITTED', 'APPROVED', 'REJECTED'].map((value) => ({ value, label: value }));

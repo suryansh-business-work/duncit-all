@@ -4,7 +4,7 @@ import SaveIcon from '@mui/icons-material/Save';
 import { DuncitButton } from '@duncit/buttons';
 import { fireAndForget, logs } from '@duncit/logs';
 import { useTranslation } from '@duncit/shell';
-import type { SetupSectionKey } from '../register-venue-page/register-venue';
+import type { SetupSectionKey } from '@duncit/venue-registration';
 import { useVenueSetupForm, type VenueSetupForm } from './useVenueSetupForm';
 
 /** What a setup page draws inside the editor: the section, given the loaded form. */

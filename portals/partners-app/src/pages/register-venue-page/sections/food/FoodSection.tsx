@@ -4,7 +4,7 @@ import { Alert, AlertTitle, Stack } from '@mui/material';
 import RestaurantMenuIcon from '@mui/icons-material/RestaurantMenu';
 import { useTranslation } from '@duncit/shell';
 import { VenueFoodFields } from '@duncit/venue-food';
-import type { RegisterVenueMode, RegisterVenueValues, VenueRegistrationConfig } from '../../register-venue';
+import type { RegisterVenueMode, RegisterVenueValues, VenueRegistrationConfig } from '@duncit/venue-registration';
 import { partnersFoodAccount } from './AddRazorpayAccount';
 import FoodGstinField from './FoodGstinField';
 

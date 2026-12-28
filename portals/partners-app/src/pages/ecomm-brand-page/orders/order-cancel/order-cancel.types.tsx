@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { Translate } from '../../brand-wizard/wizard-steps';
+import type { Translate } from '@duncit/forms/schemas';
 
 /** The longest reason the server keeps on a cancelled order. */
 export const CANCEL_REASON_MAX = 500;

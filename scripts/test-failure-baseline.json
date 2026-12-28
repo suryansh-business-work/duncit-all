@@ -275,19 +275,7 @@
   "partners-app": [
     "src/pages/club-admin-club-pods-page/__tests__/queries.test.ts",
     "src/pages/club-admin-club-pods-page/PodActivityDialog.test.tsx",
-    "src/pages/club-admin-edit-club-page/ClubAdminEditClubPage.test.tsx",
-    "src/pages/list-products-page/list-products/list-products.form.cy.tsx",
-    "src/pages/list-products-page/list-products/list-products.form.new.test.tsx",
-    "src/pages/list-products-page/list-products/list-products.form.test.tsx",
-    "src/pages/list-products-page/list-products/list-products.map.test.ts",
-    "src/pages/list-products-page/list-products/ListProductsPreview.test.tsx",
-    "src/pages/list-products-page/list-products/VariantTabs.test.tsx",
-    "src/pages/list-products-page/ProductListingsTable.test.tsx",
-    "src/pages/list-products-page/RunAdDialog.test.tsx",
-    "src/pages/register-venue-page/register-venue/register-venue.form.cy.tsx",
-    "src/pages/register-venue-page/register-venue/register-venue.form.test.tsx",
-    "src/pages/register-venue-page/register-venue/useRegisterVenueForm.test.tsx",
-    "src/pages/register-venue-page/sections/DocumentsSection.test.tsx"
+    "src/pages/club-admin-edit-club-page/ClubAdminEditClubPage.test.tsx"
   ],
   "products": [
     "__tests__/unit-tests/App.test.tsx",

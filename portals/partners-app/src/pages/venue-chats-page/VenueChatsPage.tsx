@@ -8,7 +8,7 @@ import { useTranslation } from '@duncit/shell';
 import { VenueChatThreadList } from '@duncit/ui';
 import { VENUE_CHAT_THREADS_PAGE } from '@duncit/utils';
 import { ALL_VENUES, useVenueFilter } from '../../components/venue/useSelectedVenue';
-import { MY_VENUES } from '../register-venue-page/queries';
+import { MY_VENUES } from '@duncit/venue-registration';
 import { venueChatRoute } from '../venue-chat-page/queries';
 import { MY_VENUE_CHAT_THREADS } from './queries';
 

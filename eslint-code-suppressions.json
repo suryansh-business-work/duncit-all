@@ -1595,6 +1595,106 @@
       "count": 1
     }
   },
+  "packages/brand-studio/src/brand/BrandPauseDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "packages/brand-studio/src/brand/brand-settings/BrandSettingsPage/BrandSettingsPage.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "packages/brand-studio/src/brand/brand-settings/warehouse-form/warehouse.form.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "packages/brand-studio/src/brand/brand-wizard/BrandWizardPage.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "packages/brand-studio/src/brand/brand-wizard/steps/ConsentStep.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "packages/brand-studio/src/brand/brand-wizard/useBrandWizard.ts": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "packages/brand-studio/src/brand/brand-wizard/useBrandWizardActions.ts": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "packages/brand-studio/src/products/ListProductsPage.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "packages/brand-studio/src/products/ListingPauseDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "packages/brand-studio/src/products/ProductAnalyticsPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "packages/brand-studio/src/products/ProductDetailPage.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "packages/brand-studio/src/products/ProductDetailView.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "packages/brand-studio/src/products/ProductListingEditorPage.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "packages/brand-studio/src/products/ProductReviewsPanel/ProductReviewsPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "packages/brand-studio/src/products/ProductSettingsPage.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
+  "packages/brand-studio/src/products/RunAdDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "packages/brand-studio/src/products/list-products/ListProductsPreview.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "packages/brand-studio/src/products/list-products/list-products.form-ui.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "packages/brand-studio/src/products/list-products/list-products.form.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "packages/brand-studio/src/products/list-products/useProductModeration.ts": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
   "packages/club-form/src/ClubForm.tsx": {
     "no-restricted-syntax": {
       "count": 2
@@ -1869,6 +1969,11 @@
   "packages/forms/src/PackagingFields.tsx": {
     "no-restricted-syntax": {
       "count": 1
+    }
+  },
+  "packages/forms/src/schemas/venue-registration/mappers.ts": {
+    "no-restricted-syntax": {
+      "count": 8
     }
   },
   "packages/host-pod-actions/src/PodCancelDialog/index.tsx": {
@@ -2224,6 +2329,16 @@
   "packages/utils/src/product-category.ts": {
     "no-restricted-syntax": {
       "count": 6
+    }
+  },
+  "packages/venue-registration/src/register-venue/register-venue.form.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "packages/venue-registration/src/register-venue/useRegisterVenueForm.ts": {
+    "no-restricted-syntax": {
+      "count": 12
     }
   },
   "packages/verification/src/mui/AddressCard.tsx": {
@@ -3747,54 +3862,9 @@
       "count": 3
     }
   },
-  "portals/partners-app/src/pages/ecomm-brand-page/BrandPauseDialog.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
   "portals/partners-app/src/pages/ecomm-brand-page/EcommBrandPage.tsx": {
     "no-restricted-syntax": {
       "count": 1
-    }
-  },
-  "portals/partners-app/src/pages/ecomm-brand-page/brand-settings/BrandSettingsPage/BrandSettingsPage.tsx": {
-    "no-restricted-syntax": {
-      "count": 5
-    }
-  },
-  "portals/partners-app/src/pages/ecomm-brand-page/brand-settings/warehouse-form/warehouse.form.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
-  "portals/partners-app/src/pages/ecomm-brand-page/brand-wizard/BrandDangerZone.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "portals/partners-app/src/pages/ecomm-brand-page/brand-wizard/BrandWizardPage.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
-  "portals/partners-app/src/pages/ecomm-brand-page/brand-wizard/steps/ConsentStep.tsx": {
-    "no-restricted-syntax": {
-      "count": 4
-    }
-  },
-  "portals/partners-app/src/pages/ecomm-brand-page/brand-wizard/steps/IntegrationCard.tsx": {
-    "no-restricted-syntax": {
-      "count": 5
-    }
-  },
-  "portals/partners-app/src/pages/ecomm-brand-page/brand-wizard/useBrandWizard.ts": {
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
-  "portals/partners-app/src/pages/ecomm-brand-page/brand-wizard/useBrandWizardActions.ts": {
-    "no-restricted-syntax": {
-      "count": 3
     }
   },
   "portals/partners-app/src/pages/ecomm-dashboard-page/EcommDashboardPage.tsx": {
@@ -3817,81 +3887,6 @@
       "count": 4
     }
   },
-  "portals/partners-app/src/pages/list-products-page/ListProductsPage.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "portals/partners-app/src/pages/list-products-page/ListingPauseDialog.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "portals/partners-app/src/pages/list-products-page/ProductAnalyticsPanel.tsx": {
-    "no-restricted-syntax": {
-      "count": 3
-    }
-  },
-  "portals/partners-app/src/pages/list-products-page/ProductDetailPage.tsx": {
-    "no-restricted-syntax": {
-      "count": 4
-    }
-  },
-  "portals/partners-app/src/pages/list-products-page/ProductDetailView.tsx": {
-    "no-restricted-syntax": {
-      "count": 8
-    }
-  },
-  "portals/partners-app/src/pages/list-products-page/ProductListingEditorPage.tsx": {
-    "no-restricted-syntax": {
-      "count": 4
-    }
-  },
-  "portals/partners-app/src/pages/list-products-page/ProductListingsTable/ProductListingsTable.tsx": {
-    "react-hooks/exhaustive-deps": {
-      "count": 2
-    }
-  },
-  "portals/partners-app/src/pages/list-products-page/ProductReviewsPanel/ProductReviewsPanel.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
-  "portals/partners-app/src/pages/list-products-page/ProductSettingsPage.tsx": {
-    "no-restricted-syntax": {
-      "count": 7
-    }
-  },
-  "portals/partners-app/src/pages/list-products-page/RunAdDialog.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "portals/partners-app/src/pages/list-products-page/list-products/ListProductsPreview.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "portals/partners-app/src/pages/list-products-page/list-products/list-products.form-ui.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "portals/partners-app/src/pages/list-products-page/list-products/list-products.form.tsx": {
-    "no-restricted-syntax": {
-      "count": 5
-    }
-  },
-  "portals/partners-app/src/pages/list-products-page/list-products/list-products.map.ts": {
-    "no-restricted-syntax": {
-      "count": 8
-    }
-  },
-  "portals/partners-app/src/pages/list-products-page/list-products/useProductModeration.ts": {
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
   "portals/partners-app/src/pages/pods-page/PartnerPodsPage.tsx": {
     "no-restricted-syntax": {
       "count": 6
@@ -3907,29 +3902,9 @@
       "count": 1
     }
   },
-  "portals/partners-app/src/pages/register-venue-page/register-venue/register-venue.form.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
-  "portals/partners-app/src/pages/register-venue-page/register-venue/register-venue.mappers.ts": {
-    "no-restricted-syntax": {
-      "count": 8
-    }
-  },
-  "portals/partners-app/src/pages/register-venue-page/register-venue/useRegisterVenueForm.ts": {
-    "no-restricted-syntax": {
-      "count": 12
-    }
-  },
   "portals/partners-app/src/pages/register-venue-page/sections/LeavesSection.tsx": {
     "no-restricted-syntax": {
       "count": 1
-    }
-  },
-  "portals/partners-app/src/pages/register-venue-page/sections/ReviewSection.tsx": {
-    "no-restricted-syntax": {
-      "count": 5
     }
   },
   "portals/partners-app/src/pages/slot-decision-page/SlotDecisionPage.tsx": {

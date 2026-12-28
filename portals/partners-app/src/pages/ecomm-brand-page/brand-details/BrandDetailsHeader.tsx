@@ -6,7 +6,7 @@ import Inventory2Icon from '@mui/icons-material/Inventory2';
 import SettingsIcon from '@mui/icons-material/Settings';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/shell';
-import type { EcommBrand } from '../queries';
+import type { EcommBrand } from '@duncit/brand-studio';
 import { StatusCell } from '../brand-table-cells';
 
 /** Logo, name, status + live, and the doors into setup, products and settings. */

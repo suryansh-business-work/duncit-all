@@ -4,7 +4,7 @@ import { Alert, Skeleton } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/shell';
 import type { SwitchableVenue } from '@duncit/utils';
-import { MY_VENUES } from '../register-venue-page/queries';
+import { MY_VENUES } from '@duncit/venue-registration';
 import VenuePicker from '../../components/venue/VenuePicker';
 import { useSelectedVenue } from '../../components/venue/useSelectedVenue';
 

@@ -2,7 +2,7 @@ import type { Control } from 'react-hook-form';
 import { Typography } from '@mui/material';
 import { useTranslation } from '@duncit/shell';
 import { FoodGstinField as SharedFoodGstinField } from '@duncit/venue-food';
-import type { RegisterVenueMode, RegisterVenueValues } from '../../register-venue';
+import type { RegisterVenueMode, RegisterVenueValues } from '@duncit/venue-registration';
 
 interface Props {
   control: Control<RegisterVenueValues, unknown, RegisterVenueValues>;

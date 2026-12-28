@@ -2,7 +2,7 @@ import { useQuery } from '@apollo/client/react';
 import { MenuItem, Stack, TextField } from '@mui/material';
 import { VenueOfferInbox } from '@duncit/availability-calendar';
 import { useTranslation } from '@duncit/shell';
-import { MY_VENUES } from '../register-venue-page/queries';
+import { MY_VENUES } from '@duncit/venue-registration';
 import { ALL_VENUES, useVenueFilter } from '../../components/venue/useSelectedVenue';
 
 /** Hosts' booking offers for the owner's venues — one venue or all of them — answered with Accept, Counter or Reject. */

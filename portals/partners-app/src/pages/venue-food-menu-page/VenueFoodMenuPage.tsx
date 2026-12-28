@@ -66,7 +66,7 @@ export default function VenueFoodMenuPage() {
                 to="/venues/food-settings"
                 data-testid="venue-food-menu-open-form"
               >
-                {t('venueFoodOwner.common.editVenue')}
+                {t('venueFoodOwner.menu.openFoodSettings')}
               </DuncitButton>
             }
           />

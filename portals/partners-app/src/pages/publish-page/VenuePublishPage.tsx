@@ -3,7 +3,7 @@ import { Alert, Stack } from '@mui/material';
 import { PublishPageCard } from '@duncit/public-page';
 import { useTranslation } from '@duncit/shell';
 import { venueLabel, type SwitchableVenue } from '@duncit/utils';
-import { MY_VENUES } from '../register-venue-page/queries';
+import { MY_VENUES } from '@duncit/venue-registration';
 import StudioPageHeader from '../../components/studio/StudioPageHeader';
 import VenueStudioBody from '../../components/venue/VenueStudioBody';
 

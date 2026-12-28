@@ -6,12 +6,12 @@
 import type { ReactElement } from 'react';
 import { useForm, type Resolver, type UseFormReturn } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { registerVenueSchema, type VenueSchemaScope } from '../../register-venue/register-venue.schema';
+import { registerVenueSchema, type VenueSchemaScope } from '@duncit/venue-registration';
 import {
   blankRegisterVenueValues,
   type RegisterVenueValues,
   type VenueRegistrationConfig,
-} from '../../register-venue/register-venue.types';
+} from '@duncit/venue-registration';
 import { renderWithProviders, type RenderOptions } from '../../../../__tests__/render';
 
 export type SectionForm = UseFormReturn<RegisterVenueValues>;

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { recordNotices } from '../../__tests__/groupC-notices';
 import type { SentOperation } from '../../__tests__/groupC-link';
-import { brandsPage, deletionRequest } from './__tests__/brandRows';
+import { brandsPage, deletionRequest } from '@duncit/brand-studio/test-fixtures';
 import { REQUESTS, TABLE, draft, live, mount, openMenu, paused, rowOf, submitted, where } from './__tests__/brandPageHarness';
 
 let notices: ReturnType<typeof recordNotices>;

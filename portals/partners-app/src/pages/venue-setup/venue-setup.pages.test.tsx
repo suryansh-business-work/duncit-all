@@ -2,8 +2,9 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import AmenitiesPage from './AmenitiesPage';
 import FoodSettingsPage from './FoodSettingsPage';
+import OpeningHoursPage from './OpeningHoursPage';
 import TypeCapacityPage from './TypeCapacityPage';
-import { MY_VENUE, MY_VENUES, REGISTRATION_CONFIG } from '../register-venue-page/queries';
+import { MY_VENUE, MY_VENUES, REGISTRATION_CONFIG } from '@duncit/venue-registration';
 import { sectionConfig } from '../register-venue-page/sections/__tests__/sectionHarness';
 import { shapeOf } from '../../__tests__/doc-shape';
 import { renderWithProviders } from '../../__tests__/render';
@@ -150,58 +151,64 @@ describe('Amenities & Security setup page', () => {
   });
 });
 
-describe('Type, Capacity & Hours setup page', () => {
-  it('locks the venue type of an approved venue, says why, and shows the hours form', async () => {
-    mount(<TypeCapacityPage />, 'APPROVED');
-    expect(
-      await screen.findByText('Your venue type is fixed once the venue is approved. Ask Duncit support to change it.'),
-    ).toBeTruthy();
-    expect(screen.getByTestId('opening-hours')).toBeTruthy();
+describe('Type & Capacity setup page', () => {
+  const space = { label: 'Table 5', capacity: 4, kind: 'TABLE', kind_other: '', photo_url: '', ai_enabled: false, table_id: 't5' };
+  const spaces = (status: string, venue_type = 'Cafe', rows = [space]) => ({
+    VenueSpaces: { myVenue: { __typename: 'Venue', id: 'v1', status, venue_type, capacity_items: rows } },
+    VenueSpacesConfig: {
+      venueRegistrationConfig: {
+        __typename: 'VenueRegistrationConfig',
+        venue_types: ['Cafe'],
+        capacity_item_limit: 50,
+        space_kinds: ['TABLE', 'HALL', 'OTHER'],
+        space_kind_other_max_length: 40,
+        space_label_max_length: 80,
+        space_capacity_max: 1000,
+        table_label_max_length: 20,
+        table_seats_max: 50,
+      },
+    },
+  });
+
+  it('shows the picked venue’s spaces and leaves the opening hours to their own page', async () => {
+    mount(<TypeCapacityPage />, 'APPROVED', spaces('APPROVED'));
+    expect(await screen.findByText('Table 5')).toBeTruthy();
+    expect(screen.queryByTestId('opening-hours')).toBeNull();
     expect(screen.getByRole('combobox', { name: /Venue type/ }).getAttribute('aria-disabled')).toBe('true');
   });
 
-  it('lets a venue approved without a type pick one, and saves it', async () => {
+  it('turns a table’s AI on with a save of the spaces only', async () => {
     const sent: SentOperation[] = [];
-    mount(<TypeCapacityPage />, 'APPROVED', {}, sent, { venue_type: '' });
-    const type = await screen.findByRole('combobox', { name: /Venue type/ });
-    expect(type.getAttribute('aria-disabled')).toBeNull();
-    expect(screen.queryByText(/Your venue type is fixed/)).toBeNull();
-    fireEvent.mouseDown(type);
-    fireEvent.click(await screen.findByRole('option', { name: 'Cafe' }));
-    fireEvent.click(screen.getByTestId('venue-type-capacity-save'));
-    await waitFor(() => expect(setupWrites(sent)).toHaveLength(1));
-    expect(setupWrites(sent)[0].variables).toMatchObject({ venue_id: 'v1', input: { venue_type: 'Cafe' } });
+    mount(
+      <TypeCapacityPage />,
+      'APPROVED',
+      {
+        ...spaces('APPROVED'),
+        UpdateVenueSpaces: {
+          updateVenueSetup: { __typename: 'Venue', id: 'v1', status: 'APPROVED', venue_type: 'Cafe', capacity_items: [{ ...space, ai_enabled: true }] },
+        },
+      },
+      sent,
+    );
+    fireEvent.click(await screen.findByRole('switch'));
+    await waitFor(() => expect(sent.filter((op) => op.name === 'UpdateVenueSpaces')).toHaveLength(1));
+    const [write] = sent.filter((op) => op.name === 'UpdateVenueSpaces');
+    expect(write.variables).toMatchObject({ venue_id: 'v1', input: { capacity_items: [{ label: 'Table 5', capacity: 4, ai_enabled: true }] } });
+    expect((write.variables as { input: object }).input).not.toHaveProperty('venue_type');
   });
+});
 
-  it('leaves the venue type open before approval', async () => {
-    mount(<TypeCapacityPage />, 'DRAFT');
-    await screen.findByTestId('venue-type-capacity');
-    expect(
-      screen.queryByText('Your venue type is fixed once the venue is approved. Ask Duncit support to change it.'),
-    ).toBeNull();
-    expect(screen.getByRole('combobox', { name: /Venue type/ }).getAttribute('aria-disabled')).toBeNull();
-  });
-
-  it('stops a save that leaves the venue with no capacity entry and names the problem', async () => {
+describe('Opening hours setup page', () => {
+  it('shows the picked venue’s hours, saves a new day off and reads the venues again', async () => {
     const sent: SentOperation[] = [];
-    mount(<TypeCapacityPage />, 'APPROVED', {}, sent);
-    await screen.findByTestId('venue-type-capacity');
-    fireEvent.click(screen.getByRole('button', { name: 'Remove capacity entry' }));
-    fireEvent.click(screen.getByTestId('venue-type-capacity-save'));
-    expect(await screen.findByText('Add at least one capacity entry for your venue')).toBeTruthy();
-    expect(setupWrites(sent)).toHaveLength(0);
-  });
-
-  it('saves the type and spaces only', async () => {
-    const sent: SentOperation[] = [];
-    mount(<TypeCapacityPage />, 'DRAFT', {}, sent);
-    const label = await screen.findByLabelText(/What is this capacity for\?/);
-    fireEvent.change(label, { target: { value: 'Terrace' } });
-    fireEvent.click(screen.getByTestId('venue-type-capacity-save'));
-    await waitFor(() => expect(setupWrites(sent)).toHaveLength(1));
-    expect(setupWrites(sent)[0].variables).toEqual({
-      venue_id: 'v1',
-      input: { venue_type: 'Cafe', capacity_items: [{ label: 'Terrace', capacity: 30 }] },
+    mount(<OpeningHoursPage />, 'DRAFT', { UpdateVenueSettings: { updateVenueSettings: { __typename: 'Venue', id: 'v1' } } }, sent);
+    fireEvent.click(await screen.findByTestId('opening-hours-off-2'));
+    fireEvent.click(screen.getByTestId('opening-hours-save'));
+    await waitFor(() => expect(sent.filter((op) => op.name === 'MyVenues').length).toBeGreaterThanOrEqual(2));
+    const write = sent.find((op) => op.name === 'UpdateVenueSettings');
+    expect(write?.variables).toMatchObject({
+      venue_doc_id: 'v1',
+      input: { operating_hours: { open: '09:00', close: '22:00' }, weekly_off_days: [1, 2] },
     });
   });
 });

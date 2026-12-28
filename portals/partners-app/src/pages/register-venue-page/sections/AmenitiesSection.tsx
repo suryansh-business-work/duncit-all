@@ -4,7 +4,7 @@ import { Alert, InputAdornment, Stack, TextField, Typography } from '@mui/materi
 import ClearIcon from '@mui/icons-material/Clear';
 import SearchIcon from '@mui/icons-material/Search';
 import { DuncitIconButton } from '@duncit/buttons';
-import type { RegisterVenueValues, VenueRegistrationConfig } from '../register-venue';
+import type { RegisterVenueValues, VenueRegistrationConfig } from '@duncit/venue-registration';
 import { useTranslation } from '@duncit/shell';
 import AmenityGroup, { type AmenityGroupDef } from './amenities/AmenityGroup';
 import { ownOptionLimitsOf } from './amenities/amenity-options';

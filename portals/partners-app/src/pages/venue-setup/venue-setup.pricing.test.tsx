@@ -3,7 +3,7 @@ import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { VENUE_PRICING, pricingWithPart, type VenuePricingData } from '@duncit/availability-calendar';
 import FeesPage from './FeesPage';
 import PriceRulesPage from './PriceRulesPage';
-import { MY_VENUES } from '../register-venue-page/queries';
+import { MY_VENUES } from '@duncit/venue-registration';
 import { MY_VENUES_OFFERS } from './booking-offers/queries';
 import { shapeOf } from '../../__tests__/doc-shape';
 import { renderWithProviders } from '../../__tests__/render';

@@ -1,7 +1,7 @@
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import { useTranslation } from '@duncit/shell';
-import type { BrandOption } from './queries';
+import type { BrandOption } from '@duncit/brand-studio';
 
 /** The "every brand" choice — the server reads a blank brand_id as all of the caller's brands. */
 export const ALL_BRANDS = '';

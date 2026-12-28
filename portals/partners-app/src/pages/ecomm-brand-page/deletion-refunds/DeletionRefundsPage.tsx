@@ -6,7 +6,7 @@ import { DuncitTable, useApolloTableFetch } from '@duncit/table';
 import { useTranslation } from '@duncit/shell';
 import BrandPicker, { ALL_BRANDS } from '../BrandPicker';
 import BrandToolHero from '../BrandToolHero';
-import { MY_BRAND_OPTIONS, type BrandOption } from '../queries';
+import { MY_BRAND_OPTIONS, type BrandOption } from '@duncit/brand-studio';
 import { getOrderRowId } from '../orders/orders-columns';
 import { MY_DELETION_REFUNDS_TABLE, type OrderRow } from '../orders/orders.queries';
 import { buildRefundColumns } from './refund-columns';

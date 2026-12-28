@@ -9,7 +9,7 @@ import {
   type VenueCancelPodResult,
   type VenuePodPhase,
 } from '@duncit/utils';
-import { MY_VENUES } from '../register-venue-page/queries';
+import { MY_VENUES } from '@duncit/venue-registration';
 import { useRequestPodChange } from '@duncit/pod-change-requests';
 import { changeRequestMenuKey } from '@duncit/utils';
 import VenuePodsTable from './VenuePodsTable';

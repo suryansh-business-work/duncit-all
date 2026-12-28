@@ -551,7 +551,23 @@ describe('AttendanceOtpDialog', () => {
 
     expect(screen.getByText(labels.otpTestCode('123456'))).toBeInTheDocument();
     expect(screen.getByLabelText(labels.otpCode)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: labels.otpResend })).toBeInTheDocument();
+    // The next one waits its turn, and the code on the phone says how long it lasts.
+    expect(screen.getByTestId('attendance-otp-send')).toBeDisabled();
+    expect(screen.getByTestId('attendance-otp-send')).toHaveTextContent(/^Resend in 0:(30|29)$/);
+    expect(screen.getByRole('timer')).toHaveTextContent(/^Code expires in /);
+  });
+
+  it('drops the wait when the number is corrected: another phone owes nothing to the first', async () => {
+    dialog({}, [requestMock()]);
+    await settle();
+    await press(labels.otpSend);
+    expect(screen.getByTestId('attendance-otp-send')).toBeDisabled();
+
+    fireEvent.change(screen.getByLabelText(labels.otpPhone), { target: { value: '9000000099' } });
+    await settle();
+
+    expect(screen.getByRole('button', { name: labels.otpResend })).toBeEnabled();
+    expect(screen.queryByRole('timer')).not.toBeInTheDocument();
   });
 
   it('states the reason when the code could not be issued', async () => {

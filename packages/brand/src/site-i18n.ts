@@ -8,6 +8,7 @@ import {
   VENUE_PLANS_BUNDLE,
   EARN_ROLES_BUNDLE,
   ONBOARDING_MEETING_BUNDLE,
+  OTP_TIMER_BUNDLE,
   SURVEY_PUBLIC_BUNDLE,
   UI_BUNDLE,
   WEBSITE_BUNDLE,
@@ -54,6 +55,8 @@ export const WEBSITE_FALLBACK: NestedCatalogue = {
   ...EARN_ROLES_BUNDLE,
   // The "Set an onboarding meeting with us" role cards every site draws.
   ...ONBOARDING_MEETING_BUNDLE,
+  // The two clocks beside every one-time code box.
+  ...OTP_TIMER_BUNDLE,
   // The duncit.com survey page: questions, steps, the email code and the thank-you.
   ...SURVEY_PUBLIC_BUNDLE,
   // The shared component words, among them the "Follow Duncit" row's network

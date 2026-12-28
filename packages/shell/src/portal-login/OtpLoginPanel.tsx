@@ -10,17 +10,18 @@ import {
 } from '@mui/material';
 import MailOutlineIcon from '@mui/icons-material/MailOutlined';
 import { useTranslation } from '../i18n/useTranslation';
-import LoginIcon from '@mui/icons-material/Login';
+import { useOtpTimer } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
-
-const OTP_LENGTH = 6;
-const pillSx = {
-  '& .MuiOutlinedInput-root': { borderRadius: 999, bgcolor: 'background.paper' },
-} as const;
+import type { OtpAnswer } from '@duncit/utils';
+import OtpCodeStep from './OtpCodeStep';
+import { linkSx, pillSx } from './otp-login.styles';
 
 export interface OtpLoginPanelProps {
-  /** Send a code to this address. Resolves whether or not one was actually sent. */
-  onRequestCode: (email: string) => Promise<void>;
+  /**
+   * Send a code to this address. Resolves whether or not one was actually sent;
+   * rejects after setting `errorMessage` when asking itself was refused.
+   */
+  onRequestCode: (email: string) => Promise<OtpAnswer | null | undefined>;
   /** Trade the code for a session. Rejects with a message worth showing. */
   onSubmitCode: (email: string, code: string) => Promise<void>;
   busy: boolean;
@@ -48,7 +49,7 @@ export default function OtpLoginPanel({
   const [open, setOpen] = useState(false);
   const { t } = useTranslation();
   const [email, setEmail] = useState('');
-  const [code, setCode] = useState('');
+  const timer = useOtpTimer();
   const [sent, setSent] = useState(false);
 
   if (!open) {
@@ -77,14 +78,22 @@ export default function OtpLoginPanel({
   }
 
   const requestCode = async () => {
-    await onRequestCode(email.trim());
-    setSent(true);
+    try {
+      timer.sent(await onRequestCode(email.trim()));
+      setSent(true);
+    } catch (e) {
+      // The page already shows why; the clock still learns how long to wait. "Too soon"
+      // means a code is already out, so its box opens.
+      if (timer.refused(e)) setSent(true);
+    }
   };
 
-  const submitCode = () => onSubmitCode(email.trim(), code.trim());
+  const leaveCodeStep = () => {
+    setSent(false);
+    timer.clear();
+  };
 
   const emailReady = /^\S+@\S+\.\S+$/.test(email.trim());
-  const codeReady = new RegExp(String.raw`^\d{${OTP_LENGTH}}$`).test(code.trim());
 
   return (
     <Stack spacing={1.5}>
@@ -111,57 +120,13 @@ export default function OtpLoginPanel({
       />
 
       {sent ? (
-        <>
-          <Typography data-testid="otp-login-code-sent" role="status" variant="caption" sx={{ color: "text.secondary" }}>
-            If that address can sign in here, a {OTP_LENGTH}-digit code is on its way. It expires in
-            a few minutes and only works for this portal.
-          </Typography>
-          <TextField
-            value={code}
-            onChange={(event) => setCode(event.target.value.replaceAll(/\D/g, '').slice(0, OTP_LENGTH))}
-            placeholder={`${OTP_LENGTH}-digit code`}
-            fullWidth
-            size="small"
-            sx={pillSx}
-            disabled={busy}
-            slotProps={{
-              htmlInput: {
-                inputMode: 'numeric',
-                autoComplete: 'one-time-code',
-                'aria-label': 'One-time code',
-                'data-testid': 'field-otp',
-              }
-            }}
-          />
-          <DuncitButton
-            type="button"
-            data-testid="recovery-verify-code"
-            onClick={submitCode}
-            variant="contained"
-            fullWidth
-            disabled={busy || !codeReady}
-            startIcon={busy ? <CircularProgress size={16} color="inherit" /> : <LoginIcon />}
-            sx={{ borderRadius: 999, fontWeight: 700 }}
-          >
-            {busy ? 'Signing in…' : 'Sign in'}
-          </DuncitButton>
-          <Link
-            component="button"
-            type="button"
-            onClick={() => {
-              setSent(false);
-              setCode('');
-            }}
-            underline="none"
-            sx={{
-              color: "text.secondary",
-              alignSelf: 'center',
-              fontSize: 13,
-              fontWeight: 600
-            }}>
-            {t('shell.login.differentAddress')}
-          </Link>
-        </>
+        <OtpCodeStep
+          busy={busy}
+          timer={timer}
+          onSubmit={(code) => onSubmitCode(email.trim(), code)}
+          onResend={requestCode}
+          onDifferentAddress={leaveCodeStep}
+        />
       ) : (
         <DuncitButton
           type="button"
@@ -169,11 +134,11 @@ export default function OtpLoginPanel({
           onClick={requestCode}
           variant="contained"
           fullWidth
-          disabled={busy || !emailReady}
+          disabled={busy || !emailReady || timer.waiting}
           startIcon={busy ? <CircularProgress size={16} color="inherit" /> : <MailOutlineIcon />}
           sx={{ borderRadius: 999, fontWeight: 700 }}
         >
-          {busy ? 'Sending…' : 'Email me a code'}
+          {busy ? 'Sending…' : timer.resendText('Email me a code')}
         </DuncitButton>
       )}
 
@@ -183,16 +148,11 @@ export default function OtpLoginPanel({
         data-testid="otp-login-use-password"
         onClick={() => {
           setOpen(false);
-          setSent(false);
-          setCode('');
+          leaveCodeStep();
         }}
         underline="none"
-        sx={{
-          color: "text.secondary",
-          alignSelf: 'center',
-          fontSize: 13,
-          fontWeight: 600
-        }}>
+        sx={linkSx}
+      >
         {t('shell.login.usePassword')}
       </Link>
     </Stack>

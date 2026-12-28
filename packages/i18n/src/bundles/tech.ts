@@ -1451,7 +1451,6 @@ export const TECH_BUNDLE: NestedCatalogue = {
         'A one-time code is needed for every session, even when you are already signed in. It is emailed to the root admin at {email}.',
       accessSend: 'Send code',
       accessResend: 'Resend code',
-      accessResendIn: 'Resend in {seconds}s',
       accessCodeLabel: '6-digit code',
       accessCodeHint: 'Sent to {email}. It works once and expires at {time}.',
       accessCodeInvalid: 'Enter the 6-digit code from the email.',

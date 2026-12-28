@@ -518,7 +518,11 @@ exports:
   - 'readRecoveryHandoff'
   - 'recoveryHandoffSendable'
   - 'recoveryStateFrom'
-  - 'recoveryResendSeconds'
+  - 'createOtpTimer'
+  - 'otpRetryAfterSeconds'
+  - 'formatOtpTime'
+  - 'otpExpiryText'
+  - 'otpResendText'
   - 'recoveryDestination'
   - 'buildPasswordRecoveryLabels'
   - 'buildOtpLoginLabels'
@@ -3503,16 +3507,26 @@ recoveryHandoffSendable(handoff, { email: EMAIL, extension: DIAL_CODE, number: P
 recoveryStateFrom(handoff).channel; // 'PHONE' — the code goes to the number, not an email
 ```
 
-`recoveryResendSeconds` counts from when the last code was SENT rather than from a server
-timestamp, because the button being counted down is on the screen that sent it — a clock a
-few seconds off the server must not leave somebody pressing a button that answers "wait 1s"
-forever:
+`createOtpTimer` is the pair of clocks beside every box a one-time code is typed into: how long
+the code still works and how long until another may be asked for. The server decides both (the
+wait grows 30 s, 1, 2, 4, then 5 minutes for codes asked for in a row); the timer only shows
+them. Tell it `sent(answer)` with whatever the send came back with, and `refused(error)` when
+asking failed — a "too soon" refusal carries `retry_after_seconds`, and any other error leaves
+the clocks alone. `refused` answers `true` for that "too soon" case: a code is already out, so
+the screen should open its code box. It counts from the end time, so a tab that slept is right when it wakes:
 
 ```ts
-const sent = { lastSentAt: Date.now() - 12_000, resendAfterSeconds: 30 };
-recoveryResendSeconds(sent);                       // 18
-recoveryResendSeconds({ ...sent, lastSentAt: 0 }); // 0 — never below zero
+const timer = createOtpTimer();
+timer.sent({ expires_at: '2026-12-28T10:05:00.000Z', resend_after_seconds: 60 });
+timer.getSnapshot();                 // { resendIn: 60, expiresIn: 300 }
+otpExpiryText(timer.getSnapshot(), t); // 'Code expires in 5:00'
+otpResendText(timer.getSnapshot(), 'Resend code', t); // 'Resend in 1:00'
+```
 
+React web screens use `useOtpTimer` and `<OtpExpiry/>` from `@duncit/app-settings`; the native
+apps have the same hook of their own; an Astro page calls `subscribe`.
+
+```ts
 recoveryDestination('PHONE', { email: '', extension: '+91', number: '9845012345' });
 // '+91 9845012345' — what "We sent a code to …" says back
 ```

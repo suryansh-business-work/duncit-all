@@ -145,6 +145,44 @@ describe('OtpLoginPanel', () => {
     expect(screen.getByRole('button', { name: /Email me a code/i })).toBeInTheDocument();
   });
 
+  it('counts the code down and holds the resend, then sends again to the same address', async () => {
+    const onRequestCode = vi.fn().mockResolvedValue({ expires_at: new Date(Date.now() + 300_000).toISOString(), resend_after_seconds: 30 });
+    const { rerender } = await reachCodeStep({ onRequestCode });
+
+    expect(screen.getByRole('timer')).toHaveTextContent(/^Code expires in (5:00|4:5\d)$/);
+    expect(screen.getByTestId('otp-login-resend')).toBeDisabled();
+    expect(screen.getByTestId('otp-login-resend')).toHaveTextContent(/^Resend in 0:(30|29)$/);
+
+    // Leaving for another address owes the first one's wait nothing.
+    fireEvent.click(screen.getByRole('button', { name: /Use a different address/i }));
+    expect(screen.getByRole('button', { name: 'Email me a code' })).toBeEnabled();
+
+    onRequestCode.mockResolvedValue({ expires_at: null, resend_after_seconds: 0 });
+    rerender(<OtpLoginPanel onRequestCode={onRequestCode} onSubmitCode={vi.fn()} busy={false} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Email me a code' }));
+    await settle();
+    fireEvent.click(screen.getByTestId('otp-login-resend'));
+    await settle();
+    expect(onRequestCode).toHaveBeenCalledTimes(3);
+    expect(onRequestCode).toHaveBeenLastCalledWith('asha@duncit.com');
+  });
+
+  it('opens the code box when a code is already out, holding the resend for as long as the refusal says', async () => {
+    const refusal = Object.assign(new Error('Please wait'), { errors: [{ message: 'Please wait', extensions: { retry_after_seconds: 45 } }] });
+    await reachCodeStep({ onRequestCode: vi.fn().mockRejectedValue(refusal) });
+
+    expect(codeField()).toBeInTheDocument();
+    expect(screen.getByTestId('otp-login-resend')).toBeDisabled();
+    expect(screen.getByTestId('otp-login-resend')).toHaveTextContent(/^Resend in 0:4\d$/);
+  });
+
+  it('stays on the address when asking fails for any other reason', async () => {
+    await reachCodeStep({ onRequestCode: vi.fn().mockRejectedValue(new Error('offline')) });
+
+    expect(screen.queryByLabelText('One-time code')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Email me a code' })).toBeEnabled();
+  });
+
   it('shows the caller’s failure message', async () => {
     await reachCodeStep({ errorMessage: 'That code has expired.' });
 

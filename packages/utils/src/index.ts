@@ -1216,6 +1216,21 @@ export {
   type ContactValueStepView,
 } from './contact-change';
 export {
+  OTP_FIRST_WAIT_SECONDS,
+  OTP_LIFE_SECONDS,
+  createOtpTimer,
+  formatOtpTime,
+  otpCopyT,
+  otpExpiryText,
+  otpResendText,
+  otpRetryAfterSeconds,
+  otpTimerCopy,
+  type OtpAnswer,
+  type OtpClock,
+  type OtpTimer,
+  type OtpTimerCopy,
+} from './otp-timer';
+export {
   PASSWORD_RECOVERY_CHANNELS,
   PASSWORD_RECOVERY_STEP_COUNT,
   PASSWORD_RECOVERY_STEPS,
@@ -1232,7 +1247,6 @@ export {
   recoveryDestination,
   recoveryHeading,
   recoveryLookup,
-  recoveryResendSeconds,
   recoveryWithChannel,
   recoveryHandoffFrom,
   readRecoveryHandoff,

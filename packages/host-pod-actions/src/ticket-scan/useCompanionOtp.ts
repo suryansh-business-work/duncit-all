@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useMutation } from '@apollo/client/react';
+import { useOtpTimer, type OtpTimerView } from '@duncit/app-settings';
 import { isOtpCodeShape, type CompanionEntry } from '@duncit/utils';
 import { VERIFY_ATTENDANCE_OTP } from '../attendance/queries';
 import { REQUEST_COMPANION_OTP } from '../queries';
@@ -15,6 +16,9 @@ export interface CompanionOtpApi {
   sending: boolean;
   verifying: boolean;
   error: string;
+  /** The row whose send was refused, so its reason shows without blocking the others. */
+  failedIndex: number | null;
+  timer: OtpTimerView;
   start: (index: number, entry: CompanionEntry) => Promise<void>;
   /** Resolves with the spendable challenge, or null when the code is wrong. */
   submit: (code: string) => Promise<string | null>;
@@ -43,6 +47,8 @@ export function useCompanionOtp(
   const [challengeId, setChallengeId] = useState('');
   const [testCode, setTestCode] = useState('');
   const [error, setError] = useState('');
+  const [failedIndex, setFailedIndex] = useState<number | null>(null);
+  const timer = useOtpTimer();
   const [request, requestState] = useMutation<any>(REQUEST_COMPANION_OTP);
   const [verify, verifyState] = useMutation<any>(VERIFY_ATTENDANCE_OTP);
 
@@ -51,10 +57,12 @@ export function useCompanionOtp(
     setChallengeId('');
     setTestCode('');
     setError('');
+    timer.clear();
   };
 
   const start = async (index: number, entry: CompanionEntry) => {
     setError('');
+    setFailedIndex(null);
     setActiveIndex(index);
     setChallengeId('');
     setTestCode('');
@@ -74,10 +82,13 @@ export function useCompanionOtp(
         },
       });
       const issued = res.data?.requestPodCompanionOtp;
+      timer.sent(issued);
       setChallengeId(issued?.challenge_id ?? '');
       setTestCode(issued?.test_code ?? '');
     } catch (e: unknown) {
       setError(writeFailure(e, labels.companionOtpFailed));
+      timer.refused(e);
+      setFailedIndex(index);
       setActiveIndex(null);
     }
   };
@@ -105,6 +116,8 @@ export function useCompanionOtp(
     sending: requestState.loading,
     verifying: verifyState.loading,
     error,
+    failedIndex,
+    timer,
     start,
     submit,
     cancel: reset,

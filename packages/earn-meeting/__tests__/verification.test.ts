@@ -21,16 +21,16 @@ describe('verifyEmailCode', () => {
 });
 
 describe('requestWhatsAppCode', () => {
-  it('sends the number and email and resolves the test-mode code', async () => {
-    const api = mockApi({ EarnRoleWhatsAppOtp: () => ok({ requestSignupWhatsAppOtp: { dev_otp: '4321' } }) });
-    await expect(requestWhatsAppCode(URL, PHONE, 'asha@example.com', 'fallback')).resolves.toBe('4321');
+  it('sends the number and email and resolves the whole answer: the test-mode code and the clocks', async () => {
+    const api = mockApi({ EarnRoleWhatsAppOtp: () => ok({ requestSignupWhatsAppOtp: { dev_otp: '4321', resend_after_seconds: 30 } }) });
+    await expect(requestWhatsAppCode(URL, PHONE, 'asha@example.com', 'fallback')).resolves.toEqual({ dev_otp: '4321', resend_after_seconds: 30 });
     expect(api.calls[0]).toEqual({ op: 'EarnRoleWhatsAppOtp', variables: { ...PHONE, email: 'asha@example.com' } });
   });
 
   it('resolves no code outside test mode, and rejects a number already registered', async () => {
     let taken = false;
     mockApi({ EarnRoleWhatsAppOtp: () => (taken ? refused('This number is already registered', 'CONFLICT') : ok({ requestSignupWhatsAppOtp: { dev_otp: null } })) });
-    await expect(requestWhatsAppCode(URL, PHONE, 'asha@example.com', 'fallback')).resolves.toBeNull();
+    await expect(requestWhatsAppCode(URL, PHONE, 'asha@example.com', 'fallback')).resolves.toEqual({ dev_otp: null });
     taken = true;
     await expect(requestWhatsAppCode(URL, PHONE, 'asha@example.com', 'fallback')).rejects.toBeInstanceOf(BookingApiError);
   });

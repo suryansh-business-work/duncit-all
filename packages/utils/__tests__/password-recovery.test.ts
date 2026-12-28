@@ -18,7 +18,6 @@ import {
   recoveryDestination,
   recoveryHeading,
   recoveryLookup,
-  recoveryResendSeconds,
   readRecoveryHandoff,
   recoveryHandoffFrom,
   recoveryHandoffSendable,
@@ -62,42 +61,8 @@ describe('initialRecoveryState', () => {
     expect(state.step).toBe('CHANNEL');
     expect(state.channel).toBe('EMAIL');
     expect(state.resetToken).toBe('');
-    expect(state.lastSentAt).toBeNull();
-    expect(state.resendAfterSeconds).toBe(30);
   });
 
-  it('takes the cooldown the caller was told about', () => {
-    expect(initialRecoveryState(emptyContactDraft(), 45).resendAfterSeconds).toBe(45);
-  });
-});
-
-describe('recoveryResendSeconds', () => {
-  const now = 1_700_000_000_000;
-
-  it('is zero before anything has been sent', () => {
-    expect(recoveryResendSeconds({ lastSentAt: null, resendAfterSeconds: 30 }, now)).toBe(0);
-  });
-
-  it('counts down from the send', () => {
-    expect(
-      recoveryResendSeconds({ lastSentAt: now - 12_000, resendAfterSeconds: 30 }, now),
-    ).toBe(18);
-  });
-
-  it('never goes below zero once the cooldown has passed', () => {
-    expect(
-      recoveryResendSeconds({ lastSentAt: now - 90_000, resendAfterSeconds: 30 }, now),
-    ).toBe(0);
-  });
-
-  it('defaults `now` to the clock, so a caller need not pass one', () => {
-    const seconds = recoveryResendSeconds({
-      lastSentAt: Date.now() - 5_000,
-      resendAfterSeconds: 30,
-    });
-    expect(seconds).toBeGreaterThan(20);
-    expect(seconds).toBeLessThanOrEqual(25);
-  });
 });
 
 describe('recoveryDestination', () => {
@@ -160,7 +125,6 @@ describe('buildPasswordRecoveryLabels', () => {
       'mweb.passwordRecovery.codeSubtitle:{"destination":"+91 9845012345"}',
     );
     expect(labels.codeExpiry(10)).toBe('mweb.passwordRecovery.codeExpiry:{"minutes":10}');
-    expect(labels.resendIn(18)).toBe('mweb.passwordRecovery.resendIn:{"seconds":18}');
     expect(labels.testCode('123456')).toBe('mweb.passwordRecovery.testCode:{"code":"123456"}');
     expect(labels.stepOf(2, 3)).toBe('mweb.passwordRecovery.stepOf:{"current":2,"total":3}');
   });
@@ -212,24 +176,16 @@ describe('the transitions', () => {
     expect(next.step).toBe('CHANNEL');
   });
 
-  it('a sent code moves to the code step and starts the cooldown', () => {
-    const next = recoveryAfterSend(start, draft, 45, 1_700_000_000_000);
+  it('a sent code moves to the code step', () => {
+    const next = recoveryAfterSend(start, draft);
     expect(next.step).toBe('CODE');
     expect(next.draft).toEqual(draft);
-    expect(next.lastSentAt).toBe(1_700_000_000_000);
-    expect(next.resendAfterSeconds).toBe(45);
     // Copied, not aliased: the form keeps editing its own object.
     expect(next.draft).not.toBe(draft);
   });
 
-  it('defaults the send instant to now', () => {
-    const before = Date.now();
-    const next = recoveryAfterSend(start, draft, 30);
-    expect(next.lastSentAt).toBeGreaterThanOrEqual(before);
-  });
-
   it('a verified code holds the grant and asks for the password', () => {
-    const next = recoveryAfterVerify(recoveryAfterSend(start, draft, 30), 'challenge.secret');
+    const next = recoveryAfterVerify(recoveryAfterSend(start, draft), 'challenge.secret');
     expect(next.step).toBe('PASSWORD');
     expect(next.resetToken).toBe('challenge.secret');
   });
@@ -300,7 +256,6 @@ describe('buildOtpLoginLabels', () => {
     expect(labels.sendCode).toBe(recovery.sendCode);
     expect(labels.notFound).toBe(recovery.notFound);
     expect(labels.resend).toBe(recovery.resend);
-    expect(labels.resendIn(18)).toBe(recovery.resendIn(18));
     expect(labels.codeExpiry(10)).toBe(recovery.codeExpiry(10));
     expect(labels.testCode('123456')).toBe(recovery.testCode('123456'));
   });
@@ -363,7 +318,7 @@ describe('the forgot-password handoff from the sign-in step', () => {
 
   it('opens recovery on the handed-over channel holding the draft, on the first step', () => {
     const state = recoveryStateFrom(recoveryHandoffFrom('PHONE', boxes));
-    expect(state).toMatchObject({ step: 'CHANNEL', channel: 'PHONE', lastSentAt: null, resetToken: '' });
+    expect(state).toMatchObject({ step: 'CHANNEL', channel: 'PHONE', resetToken: '' });
     expect(state.draft.number).toBe('9876543210');
   });
 

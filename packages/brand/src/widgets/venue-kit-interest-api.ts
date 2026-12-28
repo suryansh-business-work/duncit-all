@@ -8,6 +8,7 @@ import { postGraphql } from './dom';
 /** A code that went out: when it lapses, and the test code ONLY while no provider is set up. */
 export interface CodeRequest {
   expires_in_minutes: number;
+  expires_at?: string | null;
   resend_after_seconds: number;
   sent: boolean;
   test_code: string | null;

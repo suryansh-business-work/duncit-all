@@ -347,13 +347,11 @@ describe('buildContactChangeLabels', () => {
     calls.length = 0;
 
     expect(built.codeSentTo('ravi@duncit.com')).toBe('t:mweb.contactChange.codeSentTo');
-    expect(built.resendIn(30)).toBe('t:mweb.contactChange.resendIn');
     expect(built.testCode('123456')).toBe('t:mweb.contactChange.testCode');
     expect(built.saved('WhatsApp number')).toBe('t:mweb.contactChange.saved');
 
     expect(calls).toEqual([
       { key: 'mweb.contactChange.codeSentTo', vars: { destination: 'ravi@duncit.com' } },
-      { key: 'mweb.contactChange.resendIn', vars: { seconds: 30 } },
       { key: 'mweb.contactChange.testCode', vars: { code: '123456' } },
       { key: 'mweb.contactChange.saved', vars: { channelName: 'WhatsApp number' } },
     ]);

@@ -839,6 +839,9 @@ importers:
       '@duncit/user-core':
         specifier: workspace:*
         version: link:../user-core
+      '@duncit/utils':
+        specifier: workspace:*
+        version: link:../utils
     devDependencies:
       '@apollo/client':
         specifier: 4.3.8

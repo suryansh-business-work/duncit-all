@@ -400,7 +400,6 @@ export interface ContactChangeLabels {
   verifyAndSave: string;
   verifying: string;
   resend: string;
-  resendIn: (seconds: number) => string;
   editValue: string;
   cancel: string;
   /** Refusals raised before the server is asked. */
@@ -479,7 +478,6 @@ export function buildContactChangeLabels(t: ContactTranslate): ContactChangeLabe
     verifyAndSave: t('mweb.contactChange.verifyAndSave'),
     verifying: t('mweb.contactChange.verifying'),
     resend: t('mweb.contactChange.resend'),
-    resendIn: (seconds) => t('mweb.contactChange.resendIn', { vars: { seconds } }),
     editValue: t('mweb.contactChange.editValue'),
     cancel: t('mweb.contactChange.cancel'),
     unchanged: t('mweb.contactChange.unchanged'),

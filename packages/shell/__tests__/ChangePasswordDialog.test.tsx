@@ -16,7 +16,7 @@ const loading = { requesting: false, changing: false };
 beforeEach(() => {
   loading.requesting = false;
   loading.changing = false;
-  requestOtp.mockReset().mockResolvedValue({ data: { requestPasswordChangeOtp: { ok: true } } });
+  requestOtp.mockReset().mockResolvedValue({ data: { requestPasswordChangeOtp: { ok: true, expires_at: '2026-12-28T10:05:00.000Z', resend_after_seconds: 0 } } });
   changePassword.mockReset().mockResolvedValue({ data: { changePasswordWithOtp: true } });
   apollo.useMutation.mockReset().mockImplementation((doc: unknown) => {
     if (doc === REQUEST_PASSWORD_CHANGE_OTP) return [requestOtp, { loading: loading.requesting }];
@@ -154,6 +154,28 @@ describe('ChangePasswordDialog — with a password', () => {
     await waitFor(() => expect(requestOtp).toHaveBeenCalledTimes(2));
     expect(requestOtp).toHaveBeenLastCalledWith({ variables: { input: { current_password: 'old-secret' } } });
     expect(screen.getByTestId('change-password-notice')).toHaveTextContent(CODE_SENT);
+  });
+
+  it('shows how long the code works, and holds the resend for the wait the server names', async () => {
+    requestOtp.mockResolvedValue({ data: { requestPasswordChangeOtp: { ok: true, expires_at: new Date(Date.now() + 300_000).toISOString(), resend_after_seconds: 120 } } });
+    const u = userEvent.setup();
+    renderDialog(true);
+    await proveCurrentPassword(u);
+
+    expect(screen.getByRole('timer')).toHaveTextContent(/^Code expires in (5:00|4:5\d)$/);
+    expect(screen.getByTestId('change-password-resend')).toBeDisabled();
+    expect(screen.getByTestId('change-password-resend')).toHaveTextContent(/^Resend in (2:00|1:5\d)$/);
+  });
+
+  it('opens the code step with the reason when a code is already out', async () => {
+    requestOtp.mockRejectedValueOnce(Object.assign(new Error('Please wait'), { errors: [{ message: 'Please wait', extensions: { retry_after_seconds: 45 } }] }));
+    const u = userEvent.setup();
+    renderDialog(true);
+    await proveCurrentPassword(u);
+
+    expect(screen.getByTestId('change-password-notice')).toHaveTextContent('Please wait');
+    expect(screen.getByTestId('change-password-notice')).toHaveClass('MuiAlert-colorError');
+    expect(screen.getByTestId('change-password-resend')).toHaveTextContent(/^Resend in 0:4\d$/);
   });
 
   it('turns a failed resend into an error notice', async () => {

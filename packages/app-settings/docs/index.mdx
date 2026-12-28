@@ -28,9 +28,25 @@ exports:
   - 'LocaleProvider'
   - 'AppLocaleProvider'
   - 'useTranslation'
+  - 'useOtpTimer'
+  - 'OtpExpiry'
   - 'PUBLIC_LOCALES'
   - 'PUBLIC_TRANSLATIONS'
 ---
+
+## The clocks beside a one-time code
+
+`useOtpTimer()` + `<OtpExpiry clock={…}/>` are how every web screen that takes a code shows how
+long it still works and when another may be asked for. The rules live in `@duncit/utils`
+(`createOtpTimer`); this is the React and MUI face of them.
+
+```tsx
+const timer = useOtpTimer();
+const send = () => requestOtp().then((res) => timer.sent(res.data?.requestOtp)).catch(timer.refused);
+
+<OtpExpiry clock={timer.clock} />
+<Link component="button" disabled={timer.waiting} onClick={send}>{timer.resendText(t('…resend'))}</Link>
+```
 
 ## Why this exists
 

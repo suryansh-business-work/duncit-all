@@ -91,8 +91,8 @@ describe('buildCompleteTwoFactorMutation', () => {
 });
 
 describe('REQUEST_OTP', () => {
-  it('asks for a sign-in code and reads back only whether it was accepted', () => {
+  it('asks for a sign-in code and reads back whether it was accepted and its clocks, never whether an account exists', () => {
     const shape = shapeOf(REQUEST_OTP);
-    expect(shape).toMatchObject({ name: 'ConsoleRequestLoginOtp', root: 'requestPortalLoginOtp', fields: ['ok'] });
+    expect(shape).toMatchObject({ name: 'ConsoleRequestLoginOtp', root: 'requestPortalLoginOtp', fields: ['ok', 'expires_at', 'resend_after_seconds'] });
   });
 });

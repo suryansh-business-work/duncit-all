@@ -115,8 +115,6 @@ export interface PasswordRecoveryMock {
   extension: string;
   number: string;
   email: string;
-  /** Seconds since the last code went out. */
-  sentSecondsAgo: number;
   resendAfterSeconds: number;
 }
 

@@ -184,6 +184,8 @@ export const REQUEST_PASSWORD_CHANGE_OTP = gql`
   mutation ShellRequestPasswordChangeOtp($input: RequestPasswordChangeInput!) {
     requestPasswordChangeOtp(input: $input) {
       ok
+      expires_at
+      resend_after_seconds
     }
   }
 `;

@@ -3,6 +3,7 @@ import { useMutation } from '@apollo/client/react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack, Typography } from '@mui/material';
+import { OtpExpiry, useOtpTimer, type OtpAnswer } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 
 import { submissionErrorMessage } from '../error-message';
@@ -32,10 +33,11 @@ export default function ContactNumberCard({ item, onChanged, onError }: Readonly
   const copy = CONTACT_NUMBER_COPY[item.type];
   const prefix = `verification-${item.type.toLowerCase()}`;
   const [sent, setSent] = useState<{ testCode: string | null } | null>(null);
+  const timer = useOtpTimer();
   const [busy, setBusy] = useState(false);
   const otpSchema = useMemo(() => makeOtpSchema(t), [t]);
   const otpForm = useForm<OtpValues>({ resolver: zodResolver(otpSchema), defaultValues: blankOtpValues });
-  const [requestCode] = useMutation<{ requestMyNumberVerificationOtp: { test_code: string | null } }>(REQUEST_NUMBER_VERIFICATION_OTP);
+  const [requestCode] = useMutation<{ requestMyNumberVerificationOtp: OtpAnswer & { test_code: string | null } }>(REQUEST_NUMBER_VERIFICATION_OTP);
   const [confirmCode] = useMutation(CONFIRM_NUMBER_VERIFICATION_OTP);
 
   const onFile = item.contact_number ? (
@@ -60,6 +62,8 @@ export default function ContactNumberCard({ item, onChanged, onError }: Readonly
     try {
       await work();
     } catch (e) {
+      // "Too soon" means a code is already out, so its box opens.
+      if (timer.refused(e)) setSent((prev) => prev ?? { testCode: null });
       onError(submissionErrorMessage(e, t('verification.numberFailed')));
     } finally {
       setBusy(false);
@@ -69,8 +73,10 @@ export default function ContactNumberCard({ item, onChanged, onError }: Readonly
   const send = () =>
     run(async () => {
       const result = await requestCode({ variables: { field: item.type } });
+      const answer = result.data?.requestMyNumberVerificationOtp;
+      timer.sent(answer);
       otpForm.reset(blankOtpValues);
-      setSent({ testCode: result.data?.requestMyNumberVerificationOtp?.test_code ?? null });
+      setSent({ testCode: answer?.test_code ?? null });
     });
 
   const verify = otpForm.handleSubmit((values) =>
@@ -81,11 +87,16 @@ export default function ContactNumberCard({ item, onChanged, onError }: Readonly
     }),
   );
 
-  const testCode = sent?.testCode ? (
-    <Typography variant="caption" data-testid={`${prefix}-test-code`} sx={CAPTION}>
-      {t('verification.testCode', { vars: { code: sent.testCode } })}
-    </Typography>
-  ) : null;
+  const note = (
+    <>
+      {sent?.testCode && (
+        <Typography variant="caption" data-testid={`${prefix}-test-code`} sx={CAPTION}>
+          {t('verification.testCode', { vars: { code: sent.testCode } })}
+        </Typography>
+      )}
+      <OtpExpiry clock={timer.clock} />
+    </>
+  );
 
   return (
     <VerificationCardShell item={item}>
@@ -95,8 +106,8 @@ export default function ContactNumberCard({ item, onChanged, onError }: Readonly
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
             {t(copy.noteKey)}
           </Typography>
-          <DuncitButton variant="contained" disabled={busy} onClick={send} data-testid={`${prefix}-send-code`} sx={{ borderRadius: 999, fontWeight: 700, alignSelf: 'flex-start' }}>
-            {busy ? t('verification.sendingOtp') : t('verification.sendCode')}
+          <DuncitButton variant="contained" disabled={busy || timer.waiting} onClick={send} data-testid={`${prefix}-send-code`} sx={{ borderRadius: 999, fontWeight: 700, alignSelf: 'flex-start' }}>
+            {busy ? t('verification.sendingOtp') : timer.resendText(t('verification.sendCode'))}
           </DuncitButton>
         </Stack>
       ) : (
@@ -109,7 +120,7 @@ export default function ContactNumberCard({ item, onChanged, onError }: Readonly
           testIdPrefix={prefix}
           sentKey={copy.sentKey}
           backKey="verification.sendNewCode"
-          note={testCode}
+          note={note}
         />
       )}
     </VerificationCardShell>

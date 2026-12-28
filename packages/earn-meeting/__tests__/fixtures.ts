@@ -1,25 +1,39 @@
 import { vi } from 'vitest';
 import { CAPTCHA_FALLBACK_COPY } from '@duncit/captcha';
-import { EARN_ROLES_BUNDLE } from '@duncit/i18n';
+import { EARN_ROLES_BUNDLE, OTP_TIMER_BUNDLE } from '@duncit/i18n';
 import { bookingCopy } from '../src/copy';
+import type { ProofTimer } from '../src/react/useProofTimer';
 import type { ActiveSurvey, MeetingSlot, SignupPolicy } from '../src/operations';
 
 /** The shipped English, looked up the way the page's translator would; a missing key throws. */
 export const english = (key: string): string => {
-  let node: unknown = EARN_ROLES_BUNDLE;
+  let node: unknown = { ...EARN_ROLES_BUNDLE, ...OTP_TIMER_BUNDLE };
   for (const part of key.split('.')) node = (node as Record<string, unknown> | undefined)?.[part];
   if (typeof node !== 'string') throw new Error(`No shipped copy for ${key}`);
   return node;
 };
 
 export const copy = bookingCopy(english);
+/** A code step's clocks, standing still: nothing to wait for unless the test says so. */
+export const proofTimer = (over: Partial<ProofTimer> = {}): ProofTimer => ({
+  expiryText: '',
+  waiting: false,
+  resendText: (idle) => idle,
+  sent: () => undefined,
+  refused: () => false,
+  ...over,
+});
 export const captchaCopy = CAPTCHA_FALLBACK_COPY;
 export const URL = 'https://api.test/graphql';
 
-type Body = { data?: unknown; errors?: { message?: string; extensions?: { code?: string; field?: string } }[] };
+type Body = { data?: unknown; errors?: { message?: string; extensions?: { code?: string; field?: string; retry_after_seconds?: number } }[] };
 type Handler = (variables: Record<string, unknown>) => Body | Promise<Body>;
 
 export const ok = (data: unknown): Body => ({ data });
+/** "Too soon": a code went out moments ago, and this long is left before another may. */
+export const tooSoon = (seconds: number): Body => ({
+  errors: [{ message: 'Please wait', extensions: { code: 'TOO_MANY_REQUESTS', retry_after_seconds: seconds } }],
+});
 export const refused = (message: string, code?: string, field?: string): Body => ({ errors: [{ message, extensions: code ? { code, ...(field ? { field } : {}) } : {} }] });
 
 /**

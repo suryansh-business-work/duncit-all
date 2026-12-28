@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Alert, Chip, Stack, TextField, Typography } from '@mui/material';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+import { OtpExpiry } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 import type { CompanionEntry, CompanionOtpState } from '@duncit/utils';
 import type { HostPodActionLabels } from '../labels';
@@ -82,7 +83,7 @@ export default function CompanionOtpPanel({
   */
   const sent = live && !!otp.challengeId;
   let sendLabel = labels.companionVerifyCta;
-  if (sent) sendLabel = otp.sending ? labels.otpSending : labels.otpResend;
+  if (sent) sendLabel = otp.sending ? labels.otpSending : otp.timer.resendText(labels.otpResend);
 
   return (
     <Stack spacing={0.75}>
@@ -93,7 +94,7 @@ export default function CompanionOtpPanel({
         size="small"
         variant={sent ? 'text' : 'outlined'}
         startIcon={<WhatsAppIcon />}
-        disabled={state !== 'READY' || otp.sending}
+        disabled={state !== 'READY' || otp.sending || (live && otp.timer.waiting)}
         onClick={send}
         data-testid={`companion-otp-send-${index}`}
         sx={{ alignSelf: 'flex-start', borderRadius: 999, fontWeight: 800 }}
@@ -112,6 +113,7 @@ export default function CompanionOtpPanel({
             slotProps={{ htmlInput: { inputMode: 'numeric', maxLength: 6 } }}
             data-testid={`companion-otp-code-${index}`}
           />
+          <OtpExpiry clock={otp.timer.clock} />
           <Stack direction="row" spacing={1}>
             <DuncitButton
               size="small"
@@ -134,7 +136,7 @@ export default function CompanionOtpPanel({
         </Stack>
       )}
 
-      {live && otp.error && <Alert severity="error">{otp.error}</Alert>}
+      {(live || otp.failedIndex === index) && otp.error && <Alert severity="error">{otp.error}</Alert>}
     </Stack>
   );
 }

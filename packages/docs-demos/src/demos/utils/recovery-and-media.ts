@@ -4,7 +4,8 @@ import {
   passwordRecoveryStepIndex,
   previousRecoveryStep,
   recoveryDestination,
-  recoveryResendSeconds,
+  createOtpTimer,
+  formatOtpTime,
   normalizeUsername,
   usernameBlocksSave,
   usernameFieldState,
@@ -26,29 +27,28 @@ export const recoveryAndMediaDemos: PackageDemo[] = [
     note:
       'Move `step` to CODE and `Back goes to` becomes CHANNEL; move it to DONE and Back ' +
       'disappears — the password has already changed, and going back would offer to change ' +
-      'it again with a code that was spent. Raise `sentSecondsAgo` past ' +
-      '`resendAfterSeconds` and `Resend in` reaches 0, which is when the Resend link wakes up.',
+      'it again with a code that was spent. Raise `resendAfterSeconds` the way the server does ' +
+      'for each code in a row (30, 60, 120, 240, 300) and watch `Resend in`.',
     mock: {
       channel: 'PHONE',
       step: 'CODE',
       extension: '+91',
       number: '9845012345',
       email: 'ravi@duncit.com',
-      sentSecondsAgo: 12,
       resendAfterSeconds: 30,
     },
     compute: (mock) => {
       const draft = { email: mock.email, extension: mock.extension, number: mock.number };
       const back = previousRecoveryStep(mock.step);
-      const secondsLeft = recoveryResendSeconds({
-        lastSentAt: Date.now() - mock.sentSecondsAgo * 1000,
-        resendAfterSeconds: mock.resendAfterSeconds,
-      });
+      const timer = createOtpTimer();
+      timer.sent({ resend_after_seconds: mock.resendAfterSeconds });
+      const { resendIn, expiresIn } = timer.getSnapshot();
       return {
         'Code went to': recoveryDestination(mock.channel, draft),
         'Step': `${passwordRecoveryStepIndex(mock.step)} of ${PASSWORD_RECOVERY_STEP_COUNT}`,
         'Back goes to': back ?? '(nowhere — this step is final)',
-        'Resend in': `${secondsLeft}s`,
+        'Resend in': formatOtpTime(resendIn),
+        'Code expires in': formatOtpTime(expiresIn ?? 0),
         'Channels offered': PASSWORD_RECOVERY_CHANNELS.join(' · '),
       };
     },

@@ -3,14 +3,14 @@ import { bookingCopy, fill } from '../src/copy';
 import { copy, english } from './fixtures';
 
 describe('bookingCopy', () => {
-  it('reads every booking key from the earnRoles.booking catalogue', () => {
+  it('reads every key from the earnRoles.booking catalogue, and the code clocks from their own', () => {
     const asked: string[] = [];
     const words = bookingCopy((key) => {
       asked.push(key);
       return `<${key}>`;
     });
 
-    expect(asked.every((key) => key.startsWith('earnRoles.booking.'))).toBe(true);
+    expect(asked.every((key) => key.startsWith('earnRoles.booking.') || key.startsWith('otpTimer.'))).toBe(true);
     expect(new Set(asked).size).toBe(asked.length);
     expect(words.back).toBe('<earnRoles.booking.back>');
   });

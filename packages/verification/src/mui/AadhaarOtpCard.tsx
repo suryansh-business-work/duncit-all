@@ -3,6 +3,7 @@ import { useMutation } from '@apollo/client/react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Typography } from '@mui/material';
+import { OtpExpiry, useOtpTimer, type OtpAnswer } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 
 import { submissionErrorMessage } from '../error-message';
@@ -34,12 +35,13 @@ export default function AadhaarOtpCard({ item, onChanged, onError }: Readonly<Pr
   const { t } = useTranslation();
   const [useCard, setUseCard] = useState(false);
   const [sentTo, setSentTo] = useState<string | null>(null);
+  const timer = useOtpTimer();
   const [busy, setBusy] = useState(false);
   const numberSchema = useMemo(() => makeDocumentNumberSchema(AADHAAR, t), [t]);
   const otpSchema = useMemo(() => makeOtpSchema(t), [t]);
   const numberForm = useForm<DocumentNumberValues>({ resolver: zodResolver(numberSchema), defaultValues: blankDocumentNumberValues });
   const otpForm = useForm<OtpValues>({ resolver: zodResolver(otpSchema), defaultValues: blankOtpValues });
-  const [requestOtp] = useMutation(REQUEST_AADHAAR_OTP);
+  const [requestOtp] = useMutation<{ requestAadhaarOtp: OtpAnswer }>(REQUEST_AADHAAR_OTP);
   const [verifyOtp] = useMutation(VERIFY_AADHAAR_OTP);
 
   const switchButton = (toCard: boolean) => (
@@ -80,7 +82,8 @@ export default function AadhaarOtpCard({ item, onChanged, onError }: Readonly<Pr
   const send = numberForm.handleSubmit((values) =>
     run(async () => {
       const digits = AADHAAR.toInput(values.value);
-      await requestOtp({ variables: { aadhaar_number: digits } });
+      const result = await requestOtp({ variables: { aadhaar_number: digits } });
+      timer.sent(result.data?.requestAadhaarOtp);
       otpForm.reset(blankOtpValues);
       setSentTo(`XXXX XXXX ${digits.slice(-4)}`);
     }),
@@ -100,7 +103,14 @@ export default function AadhaarOtpCard({ item, onChanged, onError }: Readonly<Pr
       {sentTo === null ? (
         <AadhaarNumberStep control={numberForm.control} busy={busy} onSubmit={send} footer={switchButton(true)} />
       ) : (
-        <AadhaarOtpStep control={otpForm.control} busy={busy} sentTo={sentTo} onSubmit={verify} onChangeNumber={() => setSentTo(null)} />
+        <AadhaarOtpStep
+          control={otpForm.control}
+          busy={busy}
+          sentTo={sentTo}
+          onSubmit={verify}
+          onChangeNumber={() => setSentTo(null)}
+          note={<OtpExpiry clock={timer.clock} />}
+        />
       )}
     </VerificationCardShell>
   );

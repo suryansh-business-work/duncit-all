@@ -15,6 +15,7 @@ import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { OtpTimerView } from '@duncit/app-settings';
 import type { CompanionEntry } from '@duncit/utils';
 
 import CompanionOtpPanel from '../src/ticket-scan/CompanionOtpPanel';
@@ -57,6 +58,17 @@ const entry = (over: Partial<CompanionEntry> = {}): CompanionEntry => ({
   ...over,
 });
 
+/** A code step's clocks, standing still unless the test moves them. */
+const clocks = (over: Partial<OtpTimerView> = {}): OtpTimerView => ({
+  clock: { resendIn: 0, expiresIn: null },
+  waiting: false,
+  resendText: (idle) => idle,
+  sent: vi.fn(),
+  refused: vi.fn(),
+  clear: vi.fn(),
+  ...over,
+});
+
 /** A hand-made api, so a panel can be put in a state the door reaches rarely. */
 const otpApi = (over: Partial<CompanionOtpApi> = {}): CompanionOtpApi => ({
   activeIndex: null,
@@ -65,6 +77,8 @@ const otpApi = (over: Partial<CompanionOtpApi> = {}): CompanionOtpApi => ({
   sending: false,
   verifying: false,
   error: '',
+  failedIndex: null,
+  timer: clocks(),
   start: vi.fn().mockResolvedValue(undefined),
   submit: vi.fn().mockResolvedValue(null),
   cancel: vi.fn(),
@@ -111,6 +125,21 @@ describe('the button that sends one companion a code', () => {
     expect(screen.getByTestId('companion-otp-send-0')).toHaveTextContent(labels.otpResend);
   });
 
+  it('holds the resend for its wait, beside how long the code works', () => {
+    const timer = clocks({ clock: { resendIn: 60, expiresIn: 240 }, waiting: true, resendText: () => 'Resend in 1:00' });
+    const otp = otpApi({ activeIndex: 0, challengeId: 'otp-9', timer });
+    const row = (index: number) => (
+      <CompanionOtpPanel index={index} entry={entry()} state="READY" labels={labels} otp={otp} onVerified={vi.fn()} />
+    );
+    wrap(<>{row(0)}{row(1)}</>);
+
+    expect(screen.getByTestId('companion-otp-send-0')).toBeDisabled();
+    expect(screen.getByTestId('companion-otp-send-0')).toHaveTextContent('Resend in 1:00');
+    expect(screen.getByRole('timer')).toHaveTextContent('Code expires in 4:00');
+    // The wait belongs to that number: the next person's is not held by it.
+    expect(screen.getByTestId('companion-otp-send-1')).toBeEnabled();
+  });
+
   it('says a resend is on its way while it is in flight', () => {
     wrap(
       <CompanionOtpPanel
@@ -151,7 +180,7 @@ describe('the button that sends one companion a code', () => {
         entry={entry()}
         state="READY"
         labels={labels}
-        otp={otpApi({ activeIndex: 0, error: 'That number is not on WhatsApp' })}
+        otp={otpApi({ failedIndex: 0, error: 'That number is not on WhatsApp' })}
         onVerified={vi.fn()}
       />,
     );

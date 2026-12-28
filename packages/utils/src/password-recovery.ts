@@ -3,8 +3,8 @@
  *
  * The two render this with MUI and Tamagui respectively, but the decisions
  * underneath are one set: which channels a code can be sent on, which of the
- * four steps the screen is on, how long is left on the resend cooldown, and
- * every word either surface prints. Rule 40 — the pair shares LOGIC, never UI,
+ * four steps the screen is on, and every word either surface prints. The clocks
+ * beside the code box are every code's, and live in `otp-timer`. Rule 40 — the pair shares LOGIC, never UI,
  * and a second copy of this drifts on exactly the step machine that decides
  * whether somebody can go back a step at all.
  *
@@ -67,41 +67,15 @@ export interface PasswordRecoveryState {
   draft: ContactDraft;
   /** The one-shot grant step two earned, '' until it has. */
   resetToken: string;
-  /** When the last code went out, so the cooldown can be counted down. */
-  lastSentAt: number | null;
-  /** Seconds the server said to wait between codes. */
-  resendAfterSeconds: number;
 }
 
 /** A fresh attempt. Email first: it is the channel every account has. */
-export const initialRecoveryState = (
-  draft: ContactDraft,
-  resendAfterSeconds = 30,
-): PasswordRecoveryState => ({
+export const initialRecoveryState = (draft: ContactDraft): PasswordRecoveryState => ({
   step: 'CHANNEL',
   channel: 'EMAIL',
   draft,
   resetToken: '',
-  lastSentAt: null,
-  resendAfterSeconds,
 });
-
-/**
- * Seconds left before another code may be asked for, never below zero.
- *
- * Counted from when the last one was SENT rather than from a server timestamp,
- * because the button being counted down is on the screen that sent it — and a
- * clock that disagrees with the server by a few seconds must not leave a person
- * pressing a button that answers "wait 1s" forever.
- */
-export function recoveryResendSeconds(
-  state: Readonly<Pick<PasswordRecoveryState, 'lastSentAt' | 'resendAfterSeconds'>>,
-  now: number = Date.now(),
-): number {
-  if (state.lastSentAt === null) return 0;
-  const elapsed = Math.floor((now - state.lastSentAt) / 1000);
-  return Math.max(state.resendAfterSeconds - elapsed, 0);
-}
 
 /** What the code was sent to, as the screen says it back. */
 export function recoveryDestination(
@@ -226,18 +200,14 @@ export const recoveryStateFrom = (handoff: Readonly<RecoveryHandoff>): PasswordR
   channel: handoff.channel,
 });
 
-/** A code just went out: move to the code step and start the cooldown. */
+/** A code just went out: move to the code step. Its clocks are `createOtpTimer`'s. */
 export const recoveryAfterSend = (
   state: Readonly<PasswordRecoveryState>,
   draft: Readonly<ContactDraft>,
-  resendAfterSeconds: number,
-  sentAt: number = Date.now(),
 ): PasswordRecoveryState => ({
   ...state,
   step: 'CODE',
   draft: { ...draft },
-  lastSentAt: sentAt,
-  resendAfterSeconds,
 });
 
 /** The code was accepted: hold the grant and ask for the new password. */
@@ -340,7 +310,6 @@ export interface PasswordRecoveryLabels {
   didntGetIt: string;
   resend: string;
   resending: string;
-  resendIn: (seconds: number) => string;
   /** The code the server echoes back while a medium cannot really carry it. */
   testCode: (code: string) => string;
   /** Step three. */
@@ -476,7 +445,6 @@ export function buildPasswordRecoveryLabels(
     didntGetIt: t('mweb.passwordRecovery.didntGetIt'),
     resend: t('mweb.passwordRecovery.resend'),
     resending: t('mweb.passwordRecovery.resending'),
-    resendIn: (seconds) => t('mweb.passwordRecovery.resendIn', { vars: { seconds } }),
     testCode: (code) => t('mweb.passwordRecovery.testCode', { vars: { code } }),
     passwordTitle: t('mweb.passwordRecovery.passwordTitle'),
     passwordTitleAccent: t('mweb.passwordRecovery.passwordTitleAccent'),

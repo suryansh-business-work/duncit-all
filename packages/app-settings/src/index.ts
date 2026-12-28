@@ -17,6 +17,8 @@ export type { TableApiAccess } from './useTableApiAccess';
 export type { ProductVisibility } from './useProductVisibility';
 export { applyPageMeta, pageTitle, usePageMeta } from './usePageMeta';
 export type { PageMetaInput } from './usePageMeta';
+export { OtpExpiry, useOtpTimer, type OtpTimerView } from './otp-timer';
+export type { OtpAnswer } from '@duncit/utils';
 export { useSession } from './useSession';
 export type { SessionValue } from './useSession';
 // The session shape and its pure derivations, re-exported so a surface reads

@@ -1,6 +1,7 @@
 import { Controller, type Control } from 'react-hook-form';
 import { Alert, TextField } from '@mui/material';
-import type { PodAttendanceLabels } from '@duncit/utils';
+import { OtpExpiry } from '@duncit/app-settings';
+import type { OtpClock, PodAttendanceLabels } from '@duncit/utils';
 import type { AttendanceOtpValues } from '../otp.form';
 
 interface Props {
@@ -8,12 +9,14 @@ interface Props {
   labels: PodAttendanceLabels;
   /** The stubbed delivery's code, shown because nothing is actually sent yet. */
   testCode: string;
+  /** How long the code still works. */
+  clock: OtpClock;
   /** Why the last check of the code was refused, if it was. */
   verifyError?: Readonly<{ message: string }>;
 }
 
 /** The second step: type back the code the attendee was sent. */
-export default function OtpCodeField({ control, labels, testCode, verifyError }: Readonly<Props>) {
+export default function OtpCodeField({ control, labels, testCode, clock, verifyError }: Readonly<Props>) {
   return (
     <>
       {testCode && <Alert severity="info">{labels.otpTestCode(testCode)}</Alert>}
@@ -35,6 +38,7 @@ export default function OtpCodeField({ control, labels, testCode, verifyError }:
           />
         )}
       />
+      <OtpExpiry clock={clock} />
       {verifyError && <Alert severity="error">{verifyError.message}</Alert>}
     </>
   );

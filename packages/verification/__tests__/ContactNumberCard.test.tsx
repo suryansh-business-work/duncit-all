@@ -23,11 +23,11 @@ const row = (over: Partial<ContactRow> = {}): ContactRow => ({
   ...over,
 });
 
-const requestMock = (field: ContactField, test_code: string | null = null): MockedResponse => ({
+const requestMock = (field: ContactField, test_code: string | null = null, resend_after_seconds = 30): MockedResponse => ({
   request: { query: REQUEST_NUMBER_VERIFICATION_OTP, variables: { field } },
   result: {
     data: {
-      requestMyNumberVerificationOtp: { expires_at: '2026-12-07T10:10:00.000Z', resend_after_seconds: 30, test_code },
+      requestMyNumberVerificationOtp: { expires_at: '2026-12-07T10:10:00.000Z', resend_after_seconds, test_code },
     },
   },
 });
@@ -115,13 +115,35 @@ describe('ContactNumberCard', () => {
     expect(screen.queryByTestId('verification-phone-otp-step')).not.toBeInTheDocument();
   });
 
+  it('opens the code box when a code is already out, and still says why no new one went', async () => {
+    const { onError } = setup(row(), [
+      {
+        request: { query: REQUEST_NUMBER_VERIFICATION_OTP, variables: { field: 'PHONE' } },
+        result: { errors: [{ message: 'Please wait', extensions: { retry_after_seconds: 45 } }] },
+      },
+    ]);
+    fireEvent.click(screen.getByTestId('verification-phone-send-code'));
+    expect(await screen.findByTestId('verification-phone-otp-step')).toBeInTheDocument();
+    expect(onError).toHaveBeenCalledWith('Please wait');
+  });
+
   it('goes back to send a new code', async () => {
-    setup(row(), [requestMock('PHONE')]);
+    setup(row(), [requestMock('PHONE', null, 0)]);
     fireEvent.click(screen.getByTestId('verification-phone-send-code'));
     await screen.findByTestId('verification-phone-otp-sent');
     fireEvent.click(screen.getByTestId('verification-phone-change-number'));
-    expect(screen.getByTestId('verification-phone-send-code')).toBeInTheDocument();
+    expect(screen.getByTestId('verification-phone-send-code')).toBeEnabled();
     expect(screen.getByText('Send code')).toBeInTheDocument();
+  });
+
+  it('counts the code down, and holds the next one for the wait the server names', async () => {
+    setup(row(), [requestMock('PHONE', null, 60)]);
+    fireEvent.click(screen.getByTestId('verification-phone-send-code'));
+    await screen.findByTestId('verification-phone-otp-sent');
+    expect(screen.getByRole('timer')).toHaveTextContent(/^Code expires in /);
+    fireEvent.click(screen.getByTestId('verification-phone-change-number'));
+    expect(screen.getByTestId('verification-phone-send-code')).toBeDisabled();
+    expect(screen.getByTestId('verification-phone-send-code')).toHaveTextContent(/^Resend in (1:00|0:5\d)$/);
   });
 
   it('asks for a number in the profile when the account has none', () => {

@@ -1,3 +1,4 @@
+import { withTransaction } from '@utils/mongoTransaction';
 import { ProductOrderModel, type IProductOrder } from '@modules/commerce/productOrder/productOrder.model';
 import { productOrderService } from '@modules/commerce/productOrder/productOrder.service';
 import {
@@ -169,12 +170,16 @@ export const storeShippingService = {
     const ret = await StoreReturnModel.findById(toObjectId(id));
     if (!ret) notFound('Return not found');
     if (!['RECEIVED', 'REFUNDED', 'CLOSED'].includes(ret.status)) badInput('Restock a return once it has been received');
-    if (!ret.restocked) {
-      await restock(ret.items);
-      ret.restocked = true;
-      ret.events.push({ status: ret.status, note: 'Restocked', by: 'ecomm portal', at: new Date() });
-      await ret.save();
-    }
-    return toReturnPub(ret);
+    const event = { status: ret.status, note: 'Restocked', by: 'ecomm portal', at: new Date() };
+    const restocked = await withTransaction(async (session) => {
+      const moved = await StoreReturnModel.findOneAndUpdate(
+        { _id: ret._id, restocked: { $ne: true } },
+        { $set: { restocked: true }, $push: { events: event } },
+        { new: true, session }
+      );
+      if (moved) await restock(moved.items, session);
+      return moved;
+    });
+    return toReturnPub(restocked ?? ret);
   },
 };

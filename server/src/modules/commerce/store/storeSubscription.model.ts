@@ -56,6 +56,8 @@ export interface IStoreSubscription extends Document {
   run_count: number;
   /** Consecutive automatic cycles that could not be booked; three pause it. */
   failures: number;
+  /** When a sweep took this cycle's order in hand; empty again once it is booked or refused. */
+  run_hold_at: Date | null;
   reminded_for: Date | null;
   events: IStoreSubscriptionEvent[];
   created_at: Date;
@@ -108,6 +110,7 @@ const subscriptionSchema = new Schema<IStoreSubscription>(
     last_order_no: { type: String, default: '' },
     run_count: { type: Number, default: 0, min: 0 },
     failures: { type: Number, default: 0, min: 0 },
+    run_hold_at: { type: Date, default: null },
     reminded_for: { type: Date, default: null },
     events: { type: [eventSchema], default: [] },
   },

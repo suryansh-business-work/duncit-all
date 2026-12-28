@@ -2,9 +2,11 @@ import { logs } from '@observability/log';
 import { startClusterJob } from '@utils/clusterJob';
 import { storeAdminCatalogService } from './store.admin.catalog.service';
 import { storeAutoshipService } from './store.autoship.service';
+import { storeOrderService } from './store.order.service';
 
 /**
- * The pet store's background sweep, every half hour: email the people who
+ * The pet store's background sweep, every half hour: finish the cancellations
+ * and settlements a restart cut off half way, email the people who
  * asked to be told when a sold-out product came back (stock moves through many
  * doors — the products portal, a cancellation, a return — so a sweep is the one
  * place that never misses one), email the buyers whose next automatic order is
@@ -16,6 +18,12 @@ const FIRST_RUN_DELAY_MS = 2 * 60 * 1000;
 /** Every part runs every tick: a failed back-in-stock or notice pass must not
  * hold up the Autoship cycles, so each catches its own failure. */
 async function tick() {
+  try {
+    const settled = await storeOrderService.resumeSettlements();
+    if (settled > 0) logs.server.info('store', 'resumeSettlements', { settled });
+  } catch (error) {
+    logs.server.error('store', 'resumeSettlements', { error, msg: 'order settlement sweep failed' });
+  }
   try {
     const sent = await storeAdminCatalogService.sendBackInStock();
     if (sent > 0) logs.server.info('store', 'backInStock', { sent });

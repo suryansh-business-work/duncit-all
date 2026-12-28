@@ -7,6 +7,7 @@ import LocationOffOutlinedIcon from '@mui/icons-material/LocationOffOutlined';
 import EmptyState from '../components/EmptyState';
 import SearchPillField from './pod-list/SearchPillField';
 import ClubsGroupedBody from './clubs-page/ClubsGroupedBody';
+import { useNearClubIds } from './clubs-page/useNearClubIds';
 import { useOpenCityParam } from './clubs-page/useOpenCityParam';
 import ClubCategoryChips from './clubs-page/ClubCategoryChips';
 import { scopeCategoryButtons, useSearchCategories } from './search-page/useSearchDiscovery';
@@ -67,6 +68,7 @@ export default function ClubsPage({
   // and changing the header location closes it.
   const [openCityId, setOpenCityId] = useOpenCityParam(locationId ?? '');
   const [q, setQ] = useState('');
+  const nearIds = useNearClubIds(q);
   const [categoryId, setCategoryId] = useState('');
   const { all, buttons, matchesCategory } = useSearchCategories();
   const selectedSuperId = useMemo(
@@ -105,10 +107,11 @@ export default function ClubsPage({
         (c: any) =>
           !term ||
           c.club_name?.toLowerCase().includes(term) ||
-          c.club_description?.toLowerCase().includes(term),
+          c.club_description?.toLowerCase().includes(term) ||
+          nearIds.has(c.id),
       )
       .sort((a: any, b: any) => a.club_name.localeCompare(b.club_name));
-  }, [data, q, categoryId, selectedSuperId, matchesCategory]);
+  }, [data, q, nearIds, categoryId, selectedSuperId, matchesCategory]);
 
   if (loading && !data)
     return (

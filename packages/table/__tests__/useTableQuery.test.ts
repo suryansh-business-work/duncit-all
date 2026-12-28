@@ -19,7 +19,7 @@ describe('useTableQuery', () => {
       vi.useRealTimers();
     });
 
-    it('debounces search input (800ms by default) and resets page to 1', async () => {
+    it('debounces search input (250 ms by default) and resets page to 1', async () => {
       const fetchRows = okFetch();
       const { result } = renderHook(() => useTableQuery({ fetchRows }));
       await act(async () => {

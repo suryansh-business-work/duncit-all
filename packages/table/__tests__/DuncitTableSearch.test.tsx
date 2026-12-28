@@ -64,7 +64,7 @@ describe('search settings', () => {
   it('opens beside the search box with the delay and the Enter switch, and no AI without a console that provides it', async () => {
     setup();
     const panel = await openSettings();
-    expect(within(panel).getByRole('spinbutton', { name: 'Wait after typing (milliseconds)' })).toHaveValue(800);
+    expect(within(panel).getByRole('spinbutton', { name: 'Wait after typing (milliseconds)' })).toHaveValue(250);
     expect(within(panel).getByRole('switch', { name: 'Search only on Enter or the search icon' })).not.toBeChecked();
     expect(within(panel).queryByRole('switch', { name: 'AI search' })).toBeNull();
   });
@@ -106,7 +106,7 @@ describe('search settings', () => {
 
     fireEvent.change(delay, { target: { value: '' } });
     fireEvent.blur(delay);
-    expect(delay).toHaveValue(800);
+    expect(delay).toHaveValue(250);
   });
 
   it('with the Enter switch on, typing does not search; Enter and the search icon do', async () => {

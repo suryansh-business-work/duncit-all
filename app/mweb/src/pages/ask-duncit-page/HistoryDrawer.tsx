@@ -6,8 +6,9 @@ import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
 import CloseIcon from '@mui/icons-material/Close';
 import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
 import { useConfirm } from '@duncit/dialogs';
-import { roleLabelKey } from '@duncit/utils';
+import { SEARCH_DEBOUNCE_MS, roleLabelKey } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
+import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { useDateFormat } from '../../utils/dateFormat';
 import { notifyError } from '../../components/notify';
 import { ASK_DUNCIT_CONVERSATIONS, ASK_DUNCIT_MEMORY, DELETE_ASK_DUNCIT_CONVERSATION, FORGET_ASK_DUNCIT_FACT, type ConversationItem } from './queries';
@@ -26,8 +27,9 @@ export default function HistoryDrawer({ open, activeId, showMemory, onClose }: R
   const confirm = useConfirm();
   const { formatDateTime } = useDateFormat();
   const [search, setSearch] = useState('');
+  const settled = useDebouncedValue(search.trim(), SEARCH_DEBOUNCE_MS);
   const list = useQuery<{ askDuncitConversations: { items: ConversationItem[]; has_more: boolean } }>(ASK_DUNCIT_CONVERSATIONS, {
-    variables: { search: search.trim() || null },
+    variables: { search: settled || null },
     skip: !open,
     fetchPolicy: 'cache-and-network',
   });

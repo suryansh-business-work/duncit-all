@@ -3,6 +3,8 @@ import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { Autocomplete, Stack, TextField, Typography } from '@mui/material';
 import { Controller, type Control, type FieldValues, type Path } from 'react-hook-form';
+import { useDebouncedValue } from '@duncit/ui';
+import { SEARCH_DEBOUNCE_MS } from '@duncit/utils';
 
 /**
  * Which Duncit account a record belongs to.
@@ -59,7 +61,8 @@ export default function AccountPicker<T extends FieldValues>({
   hint,
   onPicked,
 }: Readonly<AccountPickerProps<T>>) {
-  const [search, setSearch] = useState('');
+  const [typed, setTyped] = useState('');
+  const search = useDebouncedValue(typed, SEARCH_DEBOUNCE_MS);
   // The chosen account is HELD, not looked up in the current page of results:
   // after a pick the input shows its label, a search for that label can come
   // back without it, and a value that blinks to null resets the input, which
@@ -99,7 +102,7 @@ export default function AccountPicker<T extends FieldValues>({
               // Only what the person types (or clears) is a search; the input
               // filling in a picked label is not.
               onInputChange={(_event, next, reason) => {
-                if (reason !== 'reset') setSearch(next);
+                if (reason !== 'reset') setTyped(next);
               }}
               onChange={(_event, account) => {
                 setPicked(account);

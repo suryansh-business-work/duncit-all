@@ -71,7 +71,7 @@ export interface UseTableQueryResult<T> {
 }
 
 /**
- * Server-driven table state machine: raw search input debounced (800 ms unless the table's
+ * Server-driven table state machine: raw search input debounced (250 ms unless the table's
  * search settings say otherwise, or never when it only searches on submit) into the applied
  * query, 1-based page that resets whenever search/filters/pageSize/sort change, and fetch
  * orchestration with a monotonic sequence guard so stale responses are dropped.

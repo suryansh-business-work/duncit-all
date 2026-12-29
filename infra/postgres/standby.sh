@@ -8,13 +8,15 @@
 set -euo pipefail
 umask 077
 cd "$(dirname "$(realpath "$0")")"
+# Which environment this is; without the file it is staging.
+[ ! -f .env ] || . ./.env
 
-ROOT=/opt/duncit-postgres
-MAIN=duncit-postgres
-STANDBY=duncit-postgres-standby
+ROOT=${PG_ROOT:-/opt/duncit-postgres}
+MAIN=${PG_NAME:-duncit-postgres}
+STANDBY=$MAIN-standby
 ROLE=duncit_standby
 SLOT=standby
-NETWORK=duncit-staging_default
+NETWORK=${PG_NETWORK:-duncit-staging_default}
 SECRETS="$ROOT/admin/passwords.env"
 IMAGE=$(docker inspect -f '{{.Config.Image}}' "$MAIN")
 OWNER=999:999

@@ -5,10 +5,15 @@
 #   ./backup.sh list
 #   ./backup.sh test-restore   restore the newest one beside the live database, compare every table, delete it
 set -euo pipefail
-DIR=/opt/duncit-postgres-backups
+SELF=$(realpath "$0")
+cd "$(dirname "$SELF")"
+# Which environment this is; without the file it is staging.
+[ ! -f .env ] || . ./.env
+NAME=${PG_NAME:-duncit-postgres}
+DIR=${PG_ROOT:-/opt/duncit-postgres}-backups
 KEEP_DAYS=14
 
-pg() { docker exec duncit-postgres "$@"; }
+pg() { docker exec "$NAME" "$@"; }
 sql() { pg psql -X -At -v ON_ERROR_STOP=1 -U postgres -d "$1" -c "$2"; }
 databases() { sql postgres "SELECT datname FROM pg_database WHERE datname LIKE 'finance\_%' AND datname NOT LIKE '%\_restore\_test' ORDER BY 1"; }
 counts() { # database -> one "schema.table rows" line per table
@@ -20,7 +25,7 @@ counts() { # database -> one "schema.table rows" line per table
 
 case "${1:-}" in
   schedule)
-    echo "45 20 * * * root $(realpath "$0") now >> /var/log/duncit-postgres-backup.log 2>&1" > /etc/cron.d/duncit-postgres-backup
+    echo "45 20 * * * root $SELF now >> /var/log/$NAME-backup.log 2>&1" > "/etc/cron.d/$NAME-backup"
     echo "scheduled" ;;
   now)
     stamp=$(date -u +%Y%m%dT%H%M%SZ)

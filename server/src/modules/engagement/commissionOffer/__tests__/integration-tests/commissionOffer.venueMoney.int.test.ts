@@ -6,10 +6,14 @@
  */
 import { Types } from 'mongoose';
 
-jest.mock('@services/notify/notify.service', () => ({
-  notifyEvent: jest.fn().mockResolvedValue({ wa: { status: 'SENT', reason: '', message_id: 'x' }, mail: null }),
-  notifyEach: jest.fn().mockResolvedValue(undefined),
-}));
+jest.mock('@services/notify/notify.service', () => {
+  const mocked = {
+    notifyEvent: jest.fn().mockResolvedValue({ wa: { status: 'SENT', reason: '', message_id: 'x' }, mail: null }),
+    notifyEach: jest.fn().mockResolvedValue(undefined),
+  };
+  // The fire-and-forget door sends the same event, so one mock records both.
+  return { ...mocked, notifyLater: mocked.notifyEvent };
+});
 jest.mock('@services/email/email.service', () => ({ sendEmail: jest.fn().mockResolvedValue(undefined) }));
 
 import { logs } from '@observability/log';

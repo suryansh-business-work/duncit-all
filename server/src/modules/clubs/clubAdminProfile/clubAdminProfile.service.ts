@@ -7,7 +7,7 @@ import { CategoryModel } from '@modules/pods/category/category.model';
 import { UserModel } from '@modules/access/user/user.model';
 import { nextEntityNo } from '@modules/venues/entityIdCounter';
 import { ClubAdminProfileModel, type IClubAdminProfile } from './clubAdminProfile.model';
-import { notifyEvent } from '@services/notify/notify.service';
+import { notifyLater } from '@services/notify/notify.service';
 import { transitionEntityId } from '@modules/platform/whatsapp/whatsapp.entity';
 import { getUrlConfigs } from '@config/url-configs';
 import { normalizeBankAccountInput, toBankAccountPub } from '@modules/finance/finance/bankAccount';
@@ -291,7 +291,7 @@ export const clubAdminProfileService = {
       // than on the meeting decision.
       const { partnersUrl } = await getUrlConfigs();
       const email = doc.email ?? '';
-      await notifyEvent({
+      await notifyLater({
         event: 'CLUB_ADMIN_ONBOARDING_APPROVED',
         entityId: transitionEntityId(doc.id, doc.approved_at),
         user: await waRecipient(doc.user_id),
@@ -323,7 +323,7 @@ export const clubAdminProfileService = {
     doc.reviewer_notes = notes;
     await doc.save();
     if (!wasRejected) {
-      await notifyEvent({
+      await notifyLater({
         event: 'CLUB_ADMIN_ONBOARDING_REJECTED',
         entityId: transitionEntityId(doc.id),
         user: await waRecipient(doc.user_id),
@@ -358,7 +358,7 @@ export const clubAdminProfileService = {
     // The club admin was the one partner kind with no email for this: a host,
     // a venue and a brand each have their own activated/deactivated pair, and
     // a club admin found out only if they had WhatsApp.
-    await notifyEvent({
+    await notifyLater({
       event: is_active ? 'CLUB_ADMIN_ACCOUNT_REACTIVATED' : 'CLUB_ADMIN_ACCOUNT_SUSPENDED',
       entityId: transitionEntityId(doc.id),
       user: await waRecipient(doc.user_id),

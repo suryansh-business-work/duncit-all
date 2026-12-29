@@ -22,7 +22,7 @@ jest.mock('@modules/commerce/shiprocket/shiprocket.account', () => ({
   getShiprocketAccount: jest.fn().mockResolvedValue({ pickupLocation: 'Duncit HQ' }),
 }));
 jest.mock('@services/notify/notify.service', () => ({
-  notifyEvent: jest.fn().mockResolvedValue({ wa: { status: 'SENT' }, mail: null }),
+  notifyLater: jest.fn().mockResolvedValue({ wa: { status: 'SENT' }, mail: null }),
 }));
 jest.mock('@config/url-configs', () => ({
   getUrlConfigs: jest.fn().mockResolvedValue({ appUrl: 'https://app.example.test' }),
@@ -31,7 +31,7 @@ jest.mock('@config/url-configs', () => ({
 import { Types } from 'mongoose';
 import * as gateway from '@modules/commerce/shiprocket/shiprocket.gateway';
 import { applyWebhookEvent } from '@modules/commerce/shiprocket/shiprocket.tracking';
-import { notifyEvent } from '@services/notify/notify.service';
+import { notifyLater } from '@services/notify/notify.service';
 import { GiftCardOrderModel, type IGiftCardOrder } from '../../giftCardOrder.model';
 import { GiftCardActivityModel } from '../../giftCardActivity.model';
 import {
@@ -47,7 +47,7 @@ import {
  */
 
 const sr = jest.mocked(gateway);
-const mockNotify = jest.mocked(notifyEvent);
+const mockNotify = jest.mocked(notifyLater);
 const admin = new Types.ObjectId().toHexString();
 let seq = 0;
 

@@ -11,7 +11,7 @@ import { sendEmail } from '@services/email/email.service';
 import { whatsappService } from '@modules/platform/whatsapp/whatsapp.service';
 import { transitionEntityId } from '@modules/platform/whatsapp/whatsapp.entity';
 import { logs } from '@observability/log';
-import { notifyEach, notifyEvent } from '@services/notify/notify.service';
+import { notifyEach, notifyLater } from '@services/notify/notify.service';
 import { getUrlConfigs } from '@config/url-configs';
 import { policyAcceptanceService } from '@modules/content/policyAcceptance/policyAcceptance.service';
 import { toPub as policyToPub } from '@modules/content/policy/policy.service';
@@ -272,7 +272,7 @@ async function brandUrl(brand: IEcommBrand) {
 /** The owner, on both channels, for one lifecycle event. Best effort — never fails the mutation. */
 async function notifyOwner(brand: IEcommBrand, event: string, params: string[], vars: Record<string, string>) {
   try {
-    await notifyEvent({
+    await notifyLater({
       event,
       // Keyed on the moment, not the brand: a brand rejected and resubmitted
       // is told again, which the per-entity duplicate index would otherwise stop.

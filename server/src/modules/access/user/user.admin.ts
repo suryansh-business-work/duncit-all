@@ -28,7 +28,7 @@ import {
   type TableQueryInput,
 } from '@utils/table-query';
 import { userScopeFilter, type ReadScope } from '@middleware/rbac';
-import { notifyEvent } from '@services/notify/notify.service';
+import { notifyLater } from '@services/notify/notify.service';
 import { transitionEntityId } from '@modules/platform/whatsapp/whatsapp.entity';
 import { publishSession, toPublic } from './user.public';
 import {
@@ -472,7 +472,7 @@ export const userAdminMethods = {
       // that can happen to an account, and it used to be told over WhatsApp
       // alone — which most accounts have no number for, since signup never
       // asks for one.
-      await notifyEvent({
+      await notifyLater({
         event: statusEvent,
         entityId: transitionEntityId(user_id),
         user: fresh,

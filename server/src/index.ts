@@ -144,6 +144,11 @@ import { connectDB } from './config/db';
 import { otpRedis } from './config/queue';
 import { initRedis } from './config/redis';
 import { startNotifyWorker } from '@services/notify/notify.service';
+import { drainOnShutdown } from '@utils/shutdown';
+import { startEmailWorker } from '@services/email/email.queue';
+import { startPushWorker } from '@modules/engagement/notification/notification.push.queue';
+import { startSlackAlertWorker } from '@modules/platform/slack/alerts/slackAlert.notify';
+import { startAttendanceNoticeWorker } from '@modules/pods/ticket/ticket.service';
 import { redisResponseCachePlugin } from './config/redisResponseCache';
 import { typeDefs, typeDefsByModule, resolvers } from './modules';
 import { buildContext, GraphQLContext } from './context';
@@ -825,6 +830,13 @@ async function bootstrap() {
   // process consumes; BullMQ hands each job to one of them, and the notify
   // queue's global concurrency keeps AiSensy at one message in flight.
   startNotifyWorker();
+  // Notices to many mailboxes, pushes, Slack alerts and attendance notes: queued
+  // by the request that caused them, sent from here.
+  startEmailWorker();
+  startPushWorker();
+  startSlackAlertWorker();
+  startAttendanceNoticeWorker();
+  drainOnShutdown();
 
   // Status-page history: probe every monitored service every 5 minutes.
   if (process.env.NODE_ENV !== 'test' && process.env.STATUS_PROBES_DISABLED !== '1') {

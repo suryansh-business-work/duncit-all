@@ -6,7 +6,7 @@ import { ClubModel } from '@modules/clubs/club/club.model';
 import { UserModel } from '@modules/access/user/user.model';
 import { getUrlConfigs } from '@config/url-configs';
 import { logs } from '@observability/log';
-import { notifyEvent } from '@services/notify/notify.service';
+import { notifyLater } from '@services/notify/notify.service';
 import { podImageAssets } from '@modules/platform/whatsapp/whatsapp.assets';
 import { appDate, appTime } from '@utils/app-time';
 
@@ -85,7 +85,7 @@ async function announcePodFilled(pod: any, gained: number): Promise<void> {
   ]);
   const hostName = fullName(host) || 'there';
   const clubSlug = (club as any)?.club_id ?? '';
-  await notifyEvent({
+  await notifyLater({
     event: 'HOST_POD_FULL',
     // The pod itself: one "your pod is full" per pod, however many times the
     // last spot changes hands.

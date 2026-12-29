@@ -10,10 +10,14 @@ jest.mock('@observability/log', () => ({ logs: { server: { debug: jest.fn(), inf
 jest.mock('@utils/open-graph', () => ({ isFetchable: jest.fn().mockResolvedValue(true) }));
 jest.mock('@modules/crm/whatsapp/whatsapp.accounts', () => ({ connectedAccounts: jest.fn().mockResolvedValue([{ key: 'wa-onboarding' }]) }));
 jest.mock('@modules/ai/automation/bot/bot.send', () => ({ sendOpenWaMessage: jest.fn().mockResolvedValue(undefined) }));
-jest.mock('@services/notify/notify.service', () => ({
-  notifyEvent: jest.fn().mockResolvedValue({ wa: { ok: true }, mail: { ok: true } }),
-  notifyEach: jest.fn().mockResolvedValue([]),
-}));
+jest.mock('@services/notify/notify.service', () => {
+  const mocked = {
+    notifyEvent: jest.fn().mockResolvedValue({ wa: { ok: true }, mail: { ok: true } }),
+    notifyEach: jest.fn().mockResolvedValue([]),
+  };
+  // The fire-and-forget door sends the same event, so one mock records both.
+  return { ...mocked, notifyLater: mocked.notifyEvent };
+});
 jest.mock('@services/email/email.service', () => {
   const actual = jest.requireActual('@services/email/email.service');
   return Object.fromEntries(Object.entries(actual).map(([k, v]) => [k, typeof v === 'function' ? jest.fn().mockResolvedValue({}) : v]));

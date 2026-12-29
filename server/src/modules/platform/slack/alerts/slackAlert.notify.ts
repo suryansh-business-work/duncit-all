@@ -1,3 +1,4 @@
+import { enqueue, startWorker } from '@config/queue';
 import { logs } from '@observability/log';
 import { appDateTime } from '@utils/app-time';
 import { consoleUrl } from '@modules/platform/portalMode/portalMode.links';
@@ -132,7 +133,29 @@ export async function notifySlackAlert(notice: SlackAlertNotice): Promise<SlackA
   }
 }
 
-/** Fire and forget, for callers that must not wait on Slack. */
+const ALERT_QUEUE = 'slack-alert';
+
+/** A queued notice: the moment travels as text, and is the moment it was raised. */
+type AlertJob = Omit<SlackAlertNotice, 'at'> & { at: string };
+
+/**
+ * Fire and forget, for callers that must not wait on Slack. With the job queue
+ * up, an alert survives a restart and a failed post is tried again.
+ */
 export function queueSlackAlert(notice: SlackAlertNotice): void {
-  notifySlackAlert(notice).catch(() => undefined);
+  const job: AlertJob = { ...notice, at: (notice.at ?? new Date()).toISOString() };
+  enqueue<AlertJob>(ALERT_QUEUE, [{ name: notice.event, data: job }])
+    .then((queued) => (queued ? undefined : notifySlackAlert(notice)))
+    .catch((error: unknown) => logs.server.error('slack-alert', 'queue', { error, event: notice.event }));
+}
+
+/** One queued alert. Throwing is what makes the queue try a failed post again. */
+export async function deliverSlackAlert({ at, ...notice }: AlertJob): Promise<void> {
+  const outcome = await notifySlackAlert({ ...notice, at: new Date(at) });
+  if (outcome.attempted && outcome.error) throw new Error(outcome.error);
+}
+
+/** Consume the alert queue in this process (a no-op without REDIS_QUEUE_URL). */
+export function startSlackAlertWorker(): void {
+  startWorker<AlertJob>(ALERT_QUEUE, (job) => deliverSlackAlert(job.data));
 }

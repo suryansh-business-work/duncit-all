@@ -27,10 +27,14 @@ const HOUR = 3_600_000;
   fan-out as the WhatsApp message — one entry per attendee, off one array.
   Sending both would have put two cancellation emails in front of everybody.
 */
-jest.mock('@services/notify/notify.service', () => ({
-  notifyEach: jest.fn().mockResolvedValue([]),
-  notifyEvent: jest.fn().mockResolvedValue({ wa: { ok: true }, mail: { ok: true } }),
-}));
+jest.mock('@services/notify/notify.service', () => {
+  const mocked = {
+    notifyEach: jest.fn().mockResolvedValue([]),
+    notifyEvent: jest.fn().mockResolvedValue({ wa: { ok: true }, mail: { ok: true } }),
+  };
+  // The fire-and-forget door sends the same event, so one mock records both.
+  return { ...mocked, notifyLater: mocked.notifyEvent };
+});
 
 beforeEach(() => {
   (notifyEach as jest.Mock).mockClear();

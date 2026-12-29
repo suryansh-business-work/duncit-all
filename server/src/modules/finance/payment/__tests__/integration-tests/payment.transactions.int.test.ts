@@ -14,7 +14,13 @@ jest.mock('../../razorpay.gateway', () => ({
 }));
 jest.mock('@services/email/email.service', () => ({ sendEmail: jest.fn().mockResolvedValue(undefined) }));
 jest.mock('@modules/platform/whatsapp/whatsapp.service', () => ({ whatsappService: { send: jest.fn().mockResolvedValue(undefined) } }));
-jest.mock('@services/notify/notify.service', () => ({ notifyEvent: jest.fn() }));
+jest.mock('@services/notify/notify.service', () => {
+  const mocked = {
+    notifyEvent: jest.fn(),
+  };
+  // The fire-and-forget door sends the same event, so one mock records both.
+  return { ...mocked, notifyLater: mocked.notifyEvent };
+});
 jest.mock('@services/notify/staffAlert', () => ({ alertStaff: jest.fn().mockResolvedValue(undefined) }));
 jest.mock('@modules/finance/finance/finance.slack', () => ({ announceRefundStuck: jest.fn() }));
 

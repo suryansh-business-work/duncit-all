@@ -239,6 +239,9 @@ for s in "${to_restart[@]}"; do
   save_for_rollback "$s" "$cname"
 
   if docker ps -a --format '{{.Names}}' | grep -qx "$cname"; then
+    # The API is asked to stop first, so queue jobs in flight finish instead of
+    # being cut in half. The other containers hold no such work.
+    if [ "$s" = server ]; then docker stop -t 30 "$cname" || true; fi
     echo ">>> Removing existing $cname"
     docker rm -f "$cname" || true
   fi

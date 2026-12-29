@@ -28,6 +28,8 @@ const DEFAULT_JOB_OPTIONS: JobsOptions = {
 };
 
 const queues = new Map<string, Queue>();
+/** Every worker this process started, so a shutdown can let their jobs finish. */
+const workers: { close: () => Promise<void> }[] = [];
 let producer: Redis | null = null;
 /** One warning per outage, never one per fan-out while it lasts. */
 let outageReported = false;
@@ -107,13 +109,20 @@ function queueFor(name: string): Queue | null {
   return queue;
 }
 
+/** One job to add: `opts` overrides the defaults above for this job only. */
+export interface QueueJob<T> {
+  name: string;
+  data: T;
+  opts?: JobsOptions;
+}
+
 /**
  * Put jobs on a queue. True when they are queued; false when there is no queue,
  * its Redis is down, or it refused them — the caller must then do the work itself.
  */
 export async function enqueue<T>(
   name: string,
-  jobs: readonly { name: string; data: T }[]
+  jobs: readonly QueueJob<T>[]
 ): Promise<boolean> {
   const queue = queueFor(name);
   if (!queue || jobs.length === 0) return false;
@@ -125,7 +134,9 @@ export async function enqueue<T>(
     return false;
   }
   try {
-    await queue.addBulk(jobs.map((job) => ({ name: job.name, data: job.data })));
+    await queue.addBulk(
+      jobs.map((job) => ({ name: job.name, data: job.data, ...(job.opts ? { opts: job.opts } : {}) }))
+    );
     return true;
   } catch (error) {
     logs.server.warn('queue', 'enqueue', { error, queue: name, count: jobs.length });
@@ -139,26 +150,38 @@ export async function enqueue<T>(
  * `globalConcurrency` caps jobs in flight across EVERY process consuming the
  * queue, not just this one — a provider that wants one request at a time still
  * gets one when the server runs as two containers.
+ *
+ * `maxStalledCount: 0` is for a job that must not run twice: one whose process
+ * died half way is filed as failed instead of being picked up again.
  */
 export function startWorker<T>(
   name: string,
   processor: (job: Job<T>) => Promise<unknown>,
-  options: { globalConcurrency?: number } = {}
+  options: { globalConcurrency?: number; maxStalledCount?: number } = {}
 ): void {
   const url = queueUrl();
   if (!url) return;
   // A worker blocks on Redis between jobs, so it must retry forever rather
   // than give up on a request (BullMQ requires `maxRetriesPerRequest: null`).
-  const worker = new Worker<T>(name, processor, { connection: { url, maxRetriesPerRequest: null } });
+  const { globalConcurrency, maxStalledCount } = options;
+  const worker = new Worker<T>(name, processor, {
+    connection: { url, maxRetriesPerRequest: null },
+    ...(maxStalledCount === undefined ? {} : { maxStalledCount }),
+  });
   worker.on('failed', (job, error) =>
     logs.server.error('queue', 'job', { error, queue: name, job: job?.name, attempts: job?.attemptsMade })
   );
   worker.on('error', (error) => logs.server.warn('queue', 'worker', { error, queue: name }));
-  const { globalConcurrency } = options;
   if (globalConcurrency) {
     queueFor(name)
       ?.setGlobalConcurrency(globalConcurrency)
       .catch((error: unknown) => logs.server.warn('queue', 'concurrency', { error, queue: name }));
   }
+  workers.push(worker);
   logs.server.info('queue', 'worker', { msg: 'Worker started', queue: name });
+}
+
+/** Take no new jobs and wait for the ones in flight. Never rejects. */
+export async function closeWorkers(): Promise<void> {
+  await Promise.allSettled(workers.splice(0).map((worker) => worker.close()));
 }

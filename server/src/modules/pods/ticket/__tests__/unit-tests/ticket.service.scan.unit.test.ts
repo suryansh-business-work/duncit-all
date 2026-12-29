@@ -12,6 +12,8 @@ import { Types } from 'mongoose';
 jest.mock('@observability/log', () => ({
   logs: { server: { error: jest.fn(), warn: jest.fn(), info: jest.fn() } },
 }));
+// No queue unless a test says so, so the notice is sent where it is asked for.
+jest.mock('@config/queue', () => ({ enqueue: jest.fn().mockResolvedValue(false), startWorker: jest.fn() }));
 jest.mock('../../ticket.model', () => ({
   TicketModel: { findOne: jest.fn(), findById: jest.fn(), find: jest.fn(), create: jest.fn() },
 }));
@@ -68,7 +70,9 @@ import { findHostedPod } from '@modules/pods/pod/pod.service';
 import { settingsService } from '@modules/platform/settings/settings.service';
 import { notificationService } from '@modules/engagement/notification/notification.service';
 import { signTicketToken } from '../../ticket.token';
-import { notifyAttendanceMarked, ticketService } from '../../ticket.service';
+import { enqueue, startWorker } from '@config/queue';
+import { currentEmailSource, withEmailSource } from '@modules/content/emailLog/emailLog.service';
+import { notifyAttendanceMarked, startAttendanceNoticeWorker, ticketService } from '../../ticket.service';
 
 const ticketFindOne = TicketModel.findOne as jest.Mock;
 const ticketFindById = TicketModel.findById as jest.Mock;
@@ -757,5 +761,46 @@ describe('notifyAttendanceMarked', () => {
     notify.mockRejectedValueOnce(new Error('down'));
     await notifyAttendanceMarked(marked({ _id: undefined }));
     expect(logError.mock.calls[0][2].ticket_id).toBe('');
+  });
+});
+
+describe('the attendance notice on the queue', () => {
+  const APP = { source: 'ANDROID' as const, detail: '2.1.0' };
+  const runJob = () => {
+    startAttendanceNoticeWorker();
+    return (startWorker as jest.Mock).mock.calls.at(-1)![1] as (job: { data: unknown }) => Promise<void>;
+  };
+
+  it('queues the ticket id and returns without sending anything', async () => {
+    (enqueue as jest.Mock).mockResolvedValueOnce(true);
+    await withEmailSource(APP, () => notifyAttendanceMarked(makeTicket() as any));
+
+    expect(enqueue).toHaveBeenLastCalledWith('attendance-notice', [
+      { name: 'marked', data: { ticketId: String(TICKET), source: APP } },
+    ]);
+    expect(notify).not.toHaveBeenCalled();
+    expect(email).not.toHaveBeenCalled();
+    expect(waSend).not.toHaveBeenCalled();
+  });
+
+  it('loads the ticket and sends the notice as the surface that marked it, never twice', async () => {
+    ticketFindById.mockResolvedValue(makeTicket({ status: 'CHECKED_IN', checked_in_at: CHECKED_AT }));
+    const seen: unknown[] = [];
+    email.mockImplementationOnce(async () => seen.push(currentEmailSource()));
+
+    await runJob()({ data: { ticketId: String(TICKET), source: APP } });
+
+    expect(ticketFindById).toHaveBeenLastCalledWith(String(TICKET));
+    expect(notify).toHaveBeenCalledTimes(1);
+    expect(waSend).toHaveBeenCalledTimes(1);
+    expect(seen).toEqual([APP]);
+    expect((startWorker as jest.Mock).mock.calls.at(-1)![2]).toEqual({ maxStalledCount: 0 });
+  });
+
+  it('sends nothing for a ticket deleted while the job waited', async () => {
+    ticketFindById.mockResolvedValue(null);
+    await runJob()({ data: { ticketId: String(TICKET), source: APP } });
+    expect(notify).not.toHaveBeenCalled();
+    expect(email).not.toHaveBeenCalled();
   });
 });

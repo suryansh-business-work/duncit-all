@@ -12,7 +12,7 @@ import type { ClientSession, Types } from 'mongoose';
 import { logs } from '@observability/log';
 import { startClusterJob } from '@utils/clusterJob';
 import { withTransaction } from '@utils/mongoTransaction';
-import { sendPodRefundEmail } from '@services/email/email.service';
+import { mailEach } from '@services/email/email.queue';
 import { PaymentModel, type IPayment } from '@modules/finance/payment/payment.model';
 import { sendSoon } from '@modules/finance/payment/payment.gatewayRefund';
 import { addRefunded } from '@modules/finance/payment/payment.refundRecord';
@@ -195,21 +195,20 @@ export async function settleCancelledPod(pod: IPod, due: IPodRefundsDue): Promis
 
 /** A payer with nothing left to refund gets no "refund initiated" note. Best-effort: the money has moved either way. */
 async function mailRefundNotes(pod: IPod, due: IPodRefundsDue, refunds: CancellationRefund[]): Promise<void> {
-  const sent = await Promise.allSettled(
+  const failures = await mailEach(
+    'pod-refund',
     refunds
       .filter((entry) => entry.settled && entry.refund > 0)
-      .map(async ({ payment, refund }) =>
-        sendPodRefundEmail({
-          to: payment.user_email,
-          name: payment.user_name,
-          pod_title: pod.pod_title,
-          amount: `${payment.currency_symbol}${refund}`,
-          reason: due.reason,
-        })
-      )
+      .map(({ payment, refund }) => ({
+        to: payment.user_email,
+        name: payment.user_name,
+        pod_title: pod.pod_title,
+        amount: `${payment.currency_symbol}${refund}`,
+        reason: due.reason,
+      }))
   );
-  for (const result of sent) {
-    if (result.status === 'rejected') logs.server.warn('pod', 'mailRefundNotes', { error: result.reason, pod_id: String(pod._id) });
+  for (const error of failures) {
+    logs.server.warn('pod', 'mailRefundNotes', { error, pod_id: String(pod._id) });
   }
 }
 

@@ -23,10 +23,14 @@ import { notifyEvent } from '@services/notify/notify.service';
   email module left the applicant's leg of a scheduled/approved/denied meeting
   looking as though nothing was sent at all.
 */
-jest.mock('@services/notify/notify.service', () => ({
-  notifyEvent: jest.fn().mockResolvedValue({ wa: { ok: true }, mail: { ok: true } }),
-  notifyEach: jest.fn().mockResolvedValue([]),
-}));
+jest.mock('@services/notify/notify.service', () => {
+  const mocked = {
+    notifyEvent: jest.fn().mockResolvedValue({ wa: { ok: true }, mail: { ok: true } }),
+    notifyEach: jest.fn().mockResolvedValue([]),
+  };
+  // The fire-and-forget door sends the same event, so one mock records both.
+  return { ...mocked, notifyLater: mocked.notifyEvent };
+});
 
 jest.mock('@services/email/email.service', () => ({
   sendMeetingScheduledEmail: jest.fn().mockResolvedValue(undefined),

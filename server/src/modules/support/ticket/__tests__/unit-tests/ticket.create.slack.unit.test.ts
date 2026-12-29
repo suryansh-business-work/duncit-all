@@ -27,7 +27,7 @@ jest.mock('@microservices/chat/support/supportChat.socket', () => ({
   emitToSupportAgents: (...a: unknown[]) => emitToSupportAgents(...a),
   emitToSupportUser: jest.fn(),
 }));
-jest.mock('@services/notify/notify.service', () => ({ notifyEvent: async () => null }));
+jest.mock('@services/notify/notify.service', () => ({ notifyLater: async () => null }));
 
 import { Types } from 'mongoose';
 import { ticketService } from '../../ticket.service';

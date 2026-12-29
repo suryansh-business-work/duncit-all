@@ -16,7 +16,7 @@ import { round2, settleCancelledPod } from './pod.cancelMoney';
 import { podAuditService } from '@modules/pods/podAudit/podAudit.service';
 import type { PodAuditSource } from '@modules/pods/podAudit/podAudit.model';
 import { logs } from '@observability/log';
-import { notifyEach, notifyEvent } from '@services/notify/notify.service';
+import { notifyEach, notifyLater } from '@services/notify/notify.service';
 import {
   loadClubSlugMap,
   notFound,
@@ -258,7 +258,7 @@ export async function whatsappHostCancellationRequested(doc: any, hostUserId: st
     ? await VenueModel.findById(doc.venue_id).select('venue_name').lean()
     : null;
   const hostName = `${host?.profile?.first_name ?? ''} ${host?.profile?.last_name ?? ''}`.trim() || 'there';
-  await notifyEvent({
+  await notifyLater({
     event: 'HOST_POD_CANCELLATION_REQUESTED',
     entityId: String(doc._id),
     user: host,

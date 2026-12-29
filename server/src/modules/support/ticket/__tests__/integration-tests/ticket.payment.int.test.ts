@@ -8,7 +8,7 @@ jest.mock('@services/email/email.service', () => ({
   sendEmail: jest.fn().mockResolvedValue(undefined),
   sendHtmlEmail: jest.fn().mockResolvedValue(undefined),
 }));
-jest.mock('@services/notify/notify.service', () => ({ notifyEvent: jest.fn().mockResolvedValue(undefined) }));
+jest.mock('@services/notify/notify.service', () => ({ notifyLater: jest.fn().mockResolvedValue(undefined) }));
 
 import { Types } from 'mongoose';
 import { sendEmail } from '@services/email/email.service';

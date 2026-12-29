@@ -23,7 +23,7 @@ import { podImageAssets } from '@modules/platform/whatsapp/whatsapp.assets';
 import { whatsappService } from '@modules/platform/whatsapp/whatsapp.service';
 import { getFinanceSettings } from '@modules/finance/finance/finance.model';
 import { emailTranslationVars, recipientLocale } from '@services/email/email-i18n';
-import { notifyEvent } from '@services/notify/notify.service';
+import { notifyEvent, notifyLater } from '@services/notify/notify.service';
 import { getUrlConfigs } from '@config/url-configs';
 import { trimTrailingSlash } from '@utils/url';
 import { escapeHtml } from '@utils/html';
@@ -203,7 +203,7 @@ export async function tellHostsOfCounter(args: { slot: IVenueSlot; podId: string
       const name = contactName(host) || t('email.field.host');
       const pays = span(facts.symbol, (args.terms.quote_min ?? args.terms.quote).total, args.terms.quote.total);
       // eslint-disable-next-line no-await-in-loop -- AiSensy is rate-limited; the sends go one at a time anyway
-      await notifyEvent({
+      await notifyLater({
         event: 'HOST_VENUE_COUNTER_OFFER',
         entityId: `${String(args.slot._id)}:r${args.round}`,
         user: host,

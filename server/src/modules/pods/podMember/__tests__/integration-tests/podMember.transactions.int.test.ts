@@ -8,7 +8,13 @@ jest.mock('@services/email/email.service', () => ({
   sendPodRefundEmail: jest.fn().mockResolvedValue(undefined),
   sendBackoutSpotFilledEmail: jest.fn().mockResolvedValue(undefined),
 }));
-jest.mock('@services/notify/notify.service', () => ({ notifyEach: jest.fn().mockResolvedValue([]), notifyEvent: jest.fn().mockResolvedValue(undefined) }));
+jest.mock('@services/notify/notify.service', () => {
+  const mocked = {
+    notifyEach: jest.fn().mockResolvedValue([]), notifyEvent: jest.fn().mockResolvedValue(undefined),
+  };
+  // The fire-and-forget door sends the same event, so one mock records both.
+  return { ...mocked, notifyLater: mocked.notifyEvent };
+});
 jest.mock('@modules/platform/whatsapp/whatsapp.service', () => ({ whatsappService: { send: jest.fn().mockResolvedValue(undefined) } }));
 jest.mock('@modules/engagement/notification/notification.service', () => ({ notificationService: { create: jest.fn().mockResolvedValue({}) } }));
 

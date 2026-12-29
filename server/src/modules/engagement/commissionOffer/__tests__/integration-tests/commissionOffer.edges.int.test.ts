@@ -6,7 +6,13 @@
  */
 import { Types } from 'mongoose';
 
-jest.mock('@services/notify/notify.service', () => ({ notifyEvent: jest.fn(), notifyEach: jest.fn() }));
+jest.mock('@services/notify/notify.service', () => {
+  const mocked = {
+    notifyEvent: jest.fn(), notifyEach: jest.fn(),
+  };
+  // The fire-and-forget door sends the same event, so one mock records both.
+  return { ...mocked, notifyLater: mocked.notifyEvent };
+});
 jest.mock('@services/email/email.service', () => ({ sendEmail: jest.fn().mockResolvedValue(undefined) }));
 jest.mock('@utils/clusterJob', () => ({ startClusterJob: jest.fn(() => () => undefined) }));
 

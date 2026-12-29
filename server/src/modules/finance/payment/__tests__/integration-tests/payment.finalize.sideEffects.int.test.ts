@@ -23,7 +23,13 @@ jest.mock('@modules/finance/giftcard/giftcard.service', () => ({
 }));
 jest.mock('@modules/commerce/store/store.whatsapp', () => ({ whatsappStoreOrdersPlaced: jest.fn() }));
 jest.mock('@modules/pods/pod/pod.place', () => ({ podPlaceLine: jest.fn().mockResolvedValue('Hall A, Pune') }));
-jest.mock('@services/notify/notify.service', () => ({ notifyEvent: jest.fn() }));
+jest.mock('@services/notify/notify.service', () => {
+  const mocked = {
+    notifyEvent: jest.fn(),
+  };
+  // The fire-and-forget door sends the same event, so one mock records both.
+  return { ...mocked, notifyLater: mocked.notifyEvent };
+});
 
 import { Types } from 'mongoose';
 import { generateInvoicePdf } from '@services/invoice/invoice.pdf';

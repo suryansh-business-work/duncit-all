@@ -1,12 +1,12 @@
 jest.mock('@services/notify/notify.service', () => ({
-  notifyEvent: jest.fn().mockResolvedValue({ wa: { status: 'SENT' }, mail: null }),
+  notifyLater: jest.fn().mockResolvedValue({ wa: { status: 'SENT' }, mail: null }),
 }));
 jest.mock('@config/url-configs', () => ({
   getUrlConfigs: jest.fn().mockResolvedValue({ appUrl: 'https://app.example.test' }),
 }));
 
 import { Types } from 'mongoose';
-import { notifyEvent } from '@services/notify/notify.service';
+import { notifyLater } from '@services/notify/notify.service';
 import { UserModel } from '@modules/access/user/user.model';
 import { settingsService } from '@modules/platform/settings/settings.service';
 import { PaymentModel, type IPayment } from '@modules/finance/payment/payment.model';
@@ -31,7 +31,7 @@ import { giftCardOrderAdminService } from '../../giftCardOrder.admin.service';
  * it takes, and who may read it afterwards.
  */
 
-const mockNotify = jest.mocked(notifyEvent);
+const mockNotify = jest.mocked(notifyLater);
 const ADDRESS = {
   name: 'Priya Nair',
   phone: '9876543210',

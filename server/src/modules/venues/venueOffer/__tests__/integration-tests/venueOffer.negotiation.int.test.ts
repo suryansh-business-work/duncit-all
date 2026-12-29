@@ -40,6 +40,10 @@ beforeEach(() => {
   inApp = jest.spyOn(notificationService, 'create').mockResolvedValue({} as never);
   event = jest.spyOn(notify, 'notifyEvent').mockResolvedValue({ wa: SENT, mail: null } as never);
   jest.spyOn(notify, 'notifyEach').mockResolvedValue(undefined as never);
+  // The fire-and-forget door sends the same event, so one spy records both.
+  jest.spyOn(notify, 'notifyLater').mockImplementation(async (input) => {
+    await event(input);
+  });
   waSend = jest.spyOn(whatsappService, 'send').mockResolvedValue(SENT as never);
   jest.spyOn(console, 'error').mockImplementation(() => {});
 });

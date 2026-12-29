@@ -1,7 +1,7 @@
 import { Types } from 'mongoose';
 import { PolicyAcceptanceModel } from '@modules/content/policyAcceptance/policyAcceptance.model';
 import { UserModel } from '@modules/access/user/user.model';
-import { sendPolicyUpdatedEmail } from '@services/email/email.service';
+import { mailEach } from '@services/email/email.queue';
 import { getUrlConfigs } from '@config/url-configs';
 import { logs } from '@observability/log';
 import type { IPolicy } from './policy.model';
@@ -19,9 +19,6 @@ import type { IPolicy } from './policy.model';
  * one recipient, and somebody who accepted a version that has since been
  * superseded is exactly who this notice exists for.
  */
-
-/** How many addresses one pass hands the mail service at a time. */
-const BATCH = 20;
 
 /** The public page the notice links to — where the new wording actually reads. */
 async function policyUrl(slug: string): Promise<string> {
@@ -88,8 +85,8 @@ export const policyNotifyService = {
    * not stop the other nine hundred — still less undo the edit that triggered
    * it, which is already saved by the time this runs.
    *
-   * Returns how many addresses were handed to the mail service, which is what
-   * the portal reports and what the policy stores as `last_notified_count`.
+   * Returns how many addresses were handed to the mail service (or its queue,
+   * so saving does not wait for every mailbox), which is what the portal reports and what the policy stores as `last_notified_count`.
    */
   async notifyAccepted(policy: IPolicy, summary: string): Promise<number> {
     const ids = await acceptorIds(policy._id.toString());
@@ -99,31 +96,28 @@ export const policyNotifyService = {
     const url = await policyUrl(policy.slug);
     const updatedAt = policy.updated_at?.toISOString() ?? new Date().toISOString();
 
-    for (let i = 0; i < recipients.length; i += BATCH) {
-      const batch = recipients.slice(i, i + BATCH);
-      await Promise.all(
-        batch.map((recipient) =>
-          sendPolicyUpdatedEmail({
-            to: recipient.email,
-            name: recipient.name,
-            // The policy's own title and Legal's own note: API data, not copy,
-            // so both are joined in as they are while every label around them
-            // stays a `{{t:}}` key in the template (rule 38).
-            policy_title: policy.title,
-            // An em dash rather than a hidden row: the template states what it
-            // is showing, and a label with nothing under it reads as broken.
-            summary: summary || '—',
-            policy_url: url,
-            updated_at: updatedAt,
-          }).catch((error) =>
-            logs.server.error('policy.notify', 'notifyAccepted', {
-              error,
-              msg: 'policy update notice failed',
-              policyId: policy._id.toString(),
-            })
-          )
-        )
-      );
+    const failures = await mailEach(
+      'policy-updated',
+      recipients.map((recipient) => ({
+        to: recipient.email,
+        name: recipient.name,
+        // The policy's own title and Legal's own note: API data, not copy,
+        // so both are joined in as they are while every label around them
+        // stays a `{{t:}}` key in the template (rule 38).
+        policy_title: policy.title,
+        // An em dash rather than a hidden row: the template states what it
+        // is showing, and a label with nothing under it reads as broken.
+        summary: summary || '—',
+        policy_url: url,
+        updated_at: updatedAt,
+      }))
+    );
+    for (const error of failures) {
+      logs.server.error('policy.notify', 'notifyAccepted', {
+        error,
+        msg: 'policy update notice failed',
+        policyId: policy._id.toString(),
+      });
     }
     return recipients.length;
   },

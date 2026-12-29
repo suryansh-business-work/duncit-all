@@ -9,6 +9,15 @@ export {
   type NestedCatalogue,
 } from './catalogue';
 export {
+  catalogueNamespaces,
+  createCatalogueLoader,
+  createNamespaceNeeds,
+  keyNamespace,
+  noteReads,
+  type CatalogueLoader,
+  type CatalogueSource,
+} from './namespaces';
+export {
   ADMIN_BUNDLE,
   ADS_BUNDLE,
   ANALYTICS_BUNDLE,

@@ -1,7 +1,7 @@
 import type { MockedResponse } from '@apollo/client/testing';
 import { screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { PUBLIC_LOCALES, PUBLIC_TRANSLATIONS } from '@duncit/app-settings';
+import { PUBLIC_LOCALES, PUBLIC_NAMESPACE_TRANSLATIONS } from '@duncit/app-settings';
 import { LITE_SET_MY_LOCALE } from '../../../../shared/graphql/documents';
 import { useWebT } from '../../../../shared/i18n';
 import { LiteLocale } from '../../../app/providers/LiteLocale';
@@ -17,7 +17,7 @@ const localesMock: MockedResponse = {
 };
 
 const translationsMock = (code: string, discover: string): MockedResponse => ({
-  request: { query: PUBLIC_TRANSLATIONS, variables: { locale: code } },
+  request: { query: PUBLIC_NAMESPACE_TRANSLATIONS, variables: (asked) => asked.locale === code },
   result: { data: { publicTranslations: [typed('PublicTranslation', { key: 'liteWeb.nav.discover', value: discover })] } },
   maxUsageCount: Number.POSITIVE_INFINITY,
 });

@@ -31,7 +31,8 @@ const toTemplate = (d: any) => ({
 export const adminResolvers = {
   Query: {
     publicLocales: () => localizationService.publicLocales(),
-    publicTranslations: (_p: unknown, args: Args) => localizationService.publicTranslations(args.locale),
+    publicTranslations: (_p: unknown, args: Args) =>
+      localizationService.publicTranslations(args.locale, args.namespaces),
     publicAppSettings: async () => {
       const settings = await settingsService.get();
       return {

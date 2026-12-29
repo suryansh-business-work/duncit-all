@@ -13,7 +13,7 @@ vi.mock('@apollo/client/react', () => ({
 }));
 
 // Import AFTER the mock is registered.
-const { LocaleProvider, PUBLIC_LOCALES, PUBLIC_TRANSLATIONS, useTranslation } = await import(
+const { LocaleProvider, PUBLIC_LOCALES, PUBLIC_NAMESPACE_TRANSLATIONS, PUBLIC_TRANSLATIONS, useTranslation } = await import(
   '../src/useTranslation'
 );
 
@@ -36,7 +36,7 @@ interface Wiring {
 }
 
 /** Last options object each query was called with, for skip/variables assertions. */
-let translationsCall: { variables?: { locale: string }; skip?: boolean } | undefined;
+let translationsCall: { variables?: { locale: string; namespaces: string[] }; skip?: boolean } | undefined;
 
 function wire({ locales, translations }: Wiring = {}) {
   translationsCall = undefined;
@@ -44,8 +44,12 @@ function wire({ locales, translations }: Wiring = {}) {
     if (document === PUBLIC_LOCALES) {
       return { data: locales ? { publicLocales: locales } : undefined };
     }
-    if (document !== PUBLIC_TRANSLATIONS) throw new Error('unexpected query');
-    translationsCall = options as typeof translationsCall;
+    // The whole catalogue is asked for only when the narrowed one fails.
+    if (document === PUBLIC_TRANSLATIONS) return { data: undefined };
+    if (document !== PUBLIC_NAMESPACE_TRANSLATIONS) throw new Error('unexpected query');
+    // The first list is the fallback's own namespaces; later ones are keys read outside it.
+    const asked = (options.variables as { namespaces: string[] }).namespaces;
+    if (asked.includes('app')) translationsCall = options as typeof translationsCall;
     if (options.skip === true) return { data: undefined };
     return { data: translations ? { publicTranslations: translations } : undefined };
   });
@@ -123,7 +127,7 @@ describe('LocaleProvider — locale resolution', () => {
     expect(text('codes')).toBe('en-IN,hi-IN');
     expect(text('hello')).toBe('Server hello');
     expect(translationsCall?.skip).toBe(false);
-    expect(translationsCall?.variables).toEqual({ locale: 'en-IN' });
+    expect(translationsCall?.variables).toEqual({ locale: 'en-IN', namespaces: ['app'] });
   });
 
   it('keeps bundled copy when the catalogue query has not resolved yet', () => {

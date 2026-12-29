@@ -1,6 +1,8 @@
 import {
   MWEB_BUNDLE,
+  catalogueNamespaces,
   flattenCatalogue,
+  keyNamespace,
   mergeCatalogues,
   missingKeys,
   nestCatalogue,
@@ -59,5 +61,23 @@ export default defineDemos('i18n', [
       'nestCatalogue(flat)': nestCatalogue(mock.flat),
       'flattenCatalogue(that)': flattenCatalogue(nestCatalogue(mock.flat)),
     }),
+  }),
+
+  defineDemo<{ shipped: Record<string, string>; read: string[] }>({
+    id: 'namespaces',
+    title: 'Download only your own namespaces',
+    note:
+      'A surface asks the server for the first key segments its fallback ships. Read a key from any other one and that namespace is fetched too, so no screen is left showing a key.',
+    mock: {
+      shipped: { 'mweb.giftCards.title': 'Gift Cards', 'shell.nav.back': 'Back' },
+      read: ['mweb.giftCards.title', 'crm.lead.name'],
+    },
+    compute: (mock) => {
+      const upFront = catalogueNamespaces(mock.shipped);
+      return {
+        'Asked for when the app opens': upFront,
+        'Fetched when a screen reads them': mock.read.map(keyNamespace).filter((name) => !upFront.includes(name)),
+      };
+    },
   }),
 ]);

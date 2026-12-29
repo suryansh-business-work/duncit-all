@@ -1,4 +1,5 @@
 import { Schema, model, type Document } from "mongoose";
+import { bumpCatalogueVersion } from "./catalogueVersion";
 
 /** A language/country the platform can render in, e.g. en-IN, hi-IN, ar-AE. */
 export interface ILocale extends Document {
@@ -30,6 +31,16 @@ const localeSchema = new Schema<ILocale>(
   },
   { timestamps: { createdAt: "created_at", updatedAt: "updated_at" } },
 );
+
+/** Every way a row can change. A write retires the cached public catalogues. */
+function retireCataloguesOnWrite(schema: { post: Schema["post"] }): void {
+  schema.post(
+    ["save", "updateOne", "updateMany", "deleteOne", "deleteMany", "findOneAndUpdate", "findOneAndDelete", "insertMany", "bulkWrite"] as never,
+    () => bumpCatalogueVersion(),
+  );
+}
+
+retireCataloguesOnWrite(localeSchema);
 
 export const LocaleModel = model<ILocale>("Locale", localeSchema);
 
@@ -74,6 +85,8 @@ const translationSchema = new Schema<ITranslation>(
   },
   { timestamps: { createdAt: "created_at", updatedAt: "updated_at" } },
 );
+
+retireCataloguesOnWrite(translationSchema);
 
 export const TranslationModel = model<ITranslation>("Translation", translationSchema);
 

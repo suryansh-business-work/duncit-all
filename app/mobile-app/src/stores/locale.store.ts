@@ -1,13 +1,20 @@
 import { create } from 'zustand';
 import type { ResultOf } from '@graphql-typed-document-node/core';
-import { resolveLocale, type Locale } from '@duncit/i18n';
+import { createCatalogueLoader, resolveLocale, type Locale } from '@duncit/i18n';
+import { logs } from '@duncit/logs';
 
-import { PublicLocalesDocument, PublicTranslationsDocument } from '@/graphql/localization';
+import {
+  MobileNamespaceTranslationsDocument,
+  PublicLocalesDocument,
+  PublicTranslationsDocument,
+} from '@/graphql/localization';
+import { NATIVE_FALLBACK_FLAT } from '@/i18n/fallback';
 import { graphqlRequest } from '@/services/graphql.client';
 import { getItem, setItem } from '@/services/secure-storage';
 
 type LocalesData = ResultOf<typeof PublicLocalesDocument>;
 type TranslationsData = ResultOf<typeof PublicTranslationsDocument>;
+type NamespaceData = ResultOf<typeof MobileNamespaceTranslationsDocument>;
 
 const STORAGE_KEY = 'duncit_locale';
 
@@ -33,6 +40,34 @@ interface LocaleState {
 
 const DEFAULT_LOCALE = 'en-IN';
 
+/** The server's text for the namespaces the app draws, and any other read later. */
+const catalogueLoader = createCatalogueLoader({
+  fallback: NATIVE_FALLBACK_FLAT,
+  source: {
+    some: async (locale, namespaces) => {
+      const data: NamespaceData = await graphqlRequest(MobileNamespaceTranslationsDocument, {
+        locale,
+        namespaces,
+      });
+      return data.publicTranslations;
+    },
+    whole: async (locale) => {
+      const data: TranslationsData = await graphqlRequest(PublicTranslationsDocument, { locale });
+      return data.publicTranslations;
+    },
+  },
+  onMore: (locale, rows) => {
+    const state = useLocaleStore.getState();
+    if (state.locale === locale) {
+      useLocaleStore.setState({ catalogue: { ...state.catalogue, ...rows } });
+    }
+  },
+  onError: (error) => logs.mobileApp.warn('i18n', 'namespace-load', { error }),
+});
+
+/** Told each key the app reads, so copy outside the fallback is fetched too. */
+export const noteTranslationKey = catalogueLoader.noteKey;
+
 /**
  * The app's language. Kept in a store rather than React context so plain
  * helpers can translate too — the same reason app-formatter reads its settings
@@ -45,12 +80,7 @@ const DEFAULT_LOCALE = 'en-IN';
 export const useLocaleStore = create<LocaleState>((set, get) => {
   const loadCatalogue = async (code: string) => {
     try {
-      const data: TranslationsData = await graphqlRequest(PublicTranslationsDocument, {
-        locale: code,
-      });
-      const catalogue: Record<string, string> = {};
-      for (const row of data.publicTranslations) catalogue[row.key] = row.value;
-      set({ catalogue });
+      set({ catalogue: await catalogueLoader.load(code) });
     } catch {
       // Offline or the API is down — the bundled fallback still renders.
       set({ catalogue: {} });

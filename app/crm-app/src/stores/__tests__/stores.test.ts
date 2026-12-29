@@ -1,10 +1,11 @@
+import { logs } from '@duncit/logs';
 import * as SecureStore from 'expo-secure-store';
 
 import { gqlRequest } from '@/services/graphql.client';
 import { STORAGE_KEYS } from '@/services/secure-storage';
 import { resolveColorMode, resolveCrmTheme, useAppearanceStore } from '../appearance.store';
 import { DEFAULT_FEATURES, parseFeatures, useFeaturesStore } from '../features.store';
-import { useLocaleStore } from '../locale.store';
+import { noteTranslationKey, useLocaleStore } from '../locale.store';
 import { usePostCallStore } from '../postCall.store';
 
 const mockPhone = { setFeatures: jest.fn(), takePendingPostCall: jest.fn() };
@@ -79,7 +80,94 @@ describe('locale', () => {
       locale: 'hi-IN',
       catalogue: { 'crmApp.tabs.home': 'होम' },
     });
+    // Only the namespaces the app draws, not every portal's copy.
+    expect(request.mock.calls[1][1]).toEqual({
+      locale: 'hi-IN',
+      namespaces: expect.arrayContaining(['crm', 'crmApp', 'shell']),
+    });
+  });
+
+  it('fetches a namespace outside its own copy when a key from it is read', async () => {
+    useLocaleStore.setState({
+      locale: 'en-IN',
+      isRtl: false,
+      locales: [{ code: 'hi-IN', label: 'Hindi' }],
+      catalogue: {},
+    });
+    request.mockResolvedValueOnce({
+      publicTranslations: [{ key: 'crmApp.tabs.home', value: 'होम' }],
+    });
+    await useLocaleStore.getState().setLocale('hi-IN');
+
+    request.mockResolvedValueOnce({
+      publicTranslations: [{ key: 'tech.page.title', value: 'तकनीक' }],
+    });
+    noteTranslationKey('tech.page.title');
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(request.mock.calls[1][1]).toEqual({ locale: 'hi-IN', namespaces: ['tech'] });
+    expect(useLocaleStore.getState().catalogue).toEqual({
+      'crmApp.tabs.home': 'होम',
+      'tech.page.title': 'तकनीक',
+    });
+  });
+
+  it('takes the whole catalogue from a server too old to narrow it', async () => {
+    useLocaleStore.setState({
+      locale: 'en-IN',
+      locales: [{ code: 'hi-IN', label: 'Hindi' }],
+      catalogue: {},
+    });
+    request
+      .mockRejectedValueOnce(new Error('Unknown argument "namespaces"'))
+      .mockResolvedValueOnce({ publicTranslations: [{ key: 'crmApp.tabs.home', value: 'होम' }] });
+    await useLocaleStore.getState().setLocale('hi-IN');
+
     expect(request.mock.calls[1][1]).toEqual({ locale: 'hi-IN' });
+    expect(useLocaleStore.getState().catalogue).toEqual({ 'crmApp.tabs.home': 'होम' });
+  });
+
+  it('keeps what is loaded and logs it when a later namespace cannot be fetched', async () => {
+    const warn = jest.spyOn(logs.crmApp, 'warn').mockImplementation(() => {});
+    useLocaleStore.setState({
+      locale: 'en-IN',
+      locales: [{ code: 'hi-IN', label: 'Hindi' }],
+      catalogue: {},
+    });
+    request.mockResolvedValueOnce({
+      publicTranslations: [{ key: 'crmApp.tabs.home', value: 'होम' }],
+    });
+    await useLocaleStore.getState().setLocale('hi-IN');
+
+    const failure = new Error('offline');
+    request.mockRejectedValueOnce(new Error('offline')).mockRejectedValueOnce(failure);
+    noteTranslationKey('zzOffline.page.title');
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(warn).toHaveBeenCalledWith('crm-app', 'namespace-load', { error: failure });
+    expect(useLocaleStore.getState().catalogue).toEqual({ 'crmApp.tabs.home': 'होम' });
+    warn.mockRestore();
+  });
+
+  it('does not put late rows into another language', async () => {
+    useLocaleStore.setState({
+      locale: 'en-IN',
+      locales: [{ code: 'hi-IN', label: 'Hindi' }],
+      catalogue: {},
+    });
+    request.mockResolvedValueOnce({ publicTranslations: [] });
+    await useLocaleStore.getState().setLocale('hi-IN');
+
+    let answer: (rows: unknown) => void = () => {};
+    request.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+    noteTranslationKey('zzLate.page.title');
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    useLocaleStore.setState({ locale: 'en-IN', catalogue: {} });
+    answer({ publicTranslations: [{ key: 'zzLate.page.title', value: 'पुराना' }] });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(useLocaleStore.getState().catalogue).toEqual({});
   });
 
   it('lists the languages, and does not load the one already showing again', async () => {
@@ -134,7 +222,8 @@ describe('locale', () => {
     await useLocaleStore.getState().setLocale('en-IN');
     await useLocaleStore.getState().setLocale('fr-FR');
     expect(request).not.toHaveBeenCalled();
-    request.mockRejectedValueOnce(new Error('offline'));
+    // Neither the narrowed query nor the whole catalogue gets through.
+    request.mockRejectedValueOnce(new Error('offline')).mockRejectedValueOnce(new Error('offline'));
     await expect(useLocaleStore.getState().setLocale('hi-IN')).rejects.toThrow('offline');
     expect(useLocaleStore.getState().locale).toBe('en-IN');
   });

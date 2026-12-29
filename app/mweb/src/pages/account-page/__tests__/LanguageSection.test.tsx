@@ -6,7 +6,7 @@ import {
   LANGUAGE_PREFERENCE_FLAG,
   LocaleProvider,
   PUBLIC_LOCALES,
-  PUBLIC_TRANSLATIONS,
+  PUBLIC_NAMESPACE_TRANSLATIONS,
 } from '@duncit/app-settings';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import LanguageSection from '../LanguageSection';
@@ -36,7 +36,7 @@ const localesMock: MockedResponse = {
 };
 
 const catalogueMock = (locale: string, entries: { key: string; value: string }[]): MockedResponse => ({
-  request: { query: PUBLIC_TRANSLATIONS, variables: { locale } },
+  request: { query: PUBLIC_NAMESPACE_TRANSLATIONS, variables: (asked) => asked.locale === locale },
   result: { data: { publicTranslations: entries } },
   maxUsageCount: 5,
 });

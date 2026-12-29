@@ -77,6 +77,7 @@ export {
   createBundleTranslation,
   LocaleProvider,
   PUBLIC_LOCALES,
+  PUBLIC_NAMESPACE_TRANSLATIONS,
   PUBLIC_TRANSLATIONS,
   useTranslation,
 } from './useTranslation';

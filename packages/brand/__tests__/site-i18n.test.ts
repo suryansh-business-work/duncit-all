@@ -67,7 +67,12 @@ describe('getSiteTranslator', () => {
     });
     vi.stubGlobal('fetch', fetchMock);
     const t = await getSiteTranslator('https://api.test/gql', 'hi-IN');
-    expect(JSON.parse(fetchMock.mock.calls[0][1].body).variables).toEqual({ locale: 'hi-IN' });
+    const { variables } = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(variables.locale).toBe('hi-IN');
+    // Only the namespaces the sites ship, not every app's copy.
+    expect(variables.namespaces).toEqual(expect.arrayContaining(['grievance', 'privacy', 'website']));
+    expect(variables.namespaces).not.toContain('tech');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(t.t('privacy.banner.title')).toBe('Gopniyata');
     expect(t.t('privacy.banner.acceptAll')).toBe(WEBSITE_FALLBACK_FLAT['privacy.banner.acceptAll']);
     expect(t.t('missing.key')).toBe('missing.key');
@@ -77,8 +82,20 @@ describe('getSiteTranslator', () => {
     const fetchMock = vi.fn().mockRejectedValue(new Error('down'));
     vi.stubGlobal('fetch', fetchMock);
     const t = await getSiteTranslator('u');
-    expect(JSON.parse(fetchMock.mock.calls[0][1].body).variables).toEqual({ locale: 'en-IN' });
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).variables.locale).toBe('en-IN');
     expect(t.t('privacy.banner.title')).toBe(WEBSITE_FALLBACK_FLAT['privacy.banner.title']);
+  });
+
+  it('asks a server too old to narrow the catalogue for all of it', async () => {
+    const rows = { data: { publicTranslations: [{ key: 'privacy.banner.title', value: 'Gopniyata' }] } };
+    const fetchMock = answer(rows);
+    fetchMock.mockResolvedValueOnce({ ok: true, json: async () => ({ errors: [{ message: 'Unknown argument' }] }) });
+    vi.stubGlobal('fetch', fetchMock);
+
+    const t = await getSiteTranslator('u', 'hi-IN');
+
+    expect(JSON.parse(fetchMock.mock.calls[1][1].body).variables).toEqual({ locale: 'hi-IN' });
+    expect(t.t('privacy.banner.title')).toBe('Gopniyata');
   });
 
   it('uses the bundle when the response has no translations', async () => {

@@ -88,6 +88,10 @@ describe('localizationService reads', () => {
     expect(Object.fromEntries(hi.map((t) => [t.key, t.value]))).toEqual({ 'web.cta': 'पंजीकरण', 'web.title': 'Discover' });
     const en = await localizationService.publicTranslations('en-IN');
     expect(Object.fromEntries(en.map((t) => [t.key, t.value]))).toEqual({ 'web.cta': 'Register', 'web.title': 'Discover' });
+
+    await expect(localizationService.publicTranslations('en-IN', ['web'])).resolves.toHaveLength(2);
+    await expect(localizationService.publicTranslations('en-IN', ['portal'])).resolves.toEqual([]);
+    await expect(localizationService.publicTranslations('en-IN', [])).resolves.toHaveLength(2);
   });
 });
 

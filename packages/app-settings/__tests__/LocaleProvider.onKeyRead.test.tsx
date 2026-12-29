@@ -13,7 +13,7 @@ vi.mock('@apollo/client/react', () => ({
 }));
 
 // Import AFTER the mock is registered.
-const { LocaleProvider, PUBLIC_LOCALES, PUBLIC_TRANSLATIONS, useTranslation } = await import(
+const { LocaleProvider, PUBLIC_LOCALES, PUBLIC_NAMESPACE_TRANSLATIONS, PUBLIC_TRANSLATIONS, useTranslation } = await import(
   '../src/useTranslation'
 );
 
@@ -45,7 +45,9 @@ beforeEach(() => {
   globalThis.localStorage.clear();
   useQueryMock.mockImplementation((document: unknown, options: Record<string, unknown>) => {
     if (document === PUBLIC_LOCALES) return { data: { publicLocales: [EN] } };
-    if (document !== PUBLIC_TRANSLATIONS) throw new Error('unexpected query');
+    // The whole catalogue is asked for only when the narrowed one fails.
+    if (document === PUBLIC_TRANSLATIONS) return { data: undefined };
+    if (document !== PUBLIC_NAMESPACE_TRANSLATIONS) throw new Error('unexpected query');
     if (options.skip === true) return { data: undefined };
     return { data: { publicTranslations: [{ key: 'app.hello', value: 'Server hello' }] } };
   });

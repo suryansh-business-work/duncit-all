@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { MockLink } from '@apollo/client/testing';
-import { PUBLIC_APP_SETTINGS, PUBLIC_LOCALES, PUBLIC_TRANSLATIONS } from '@duncit/app-settings';
+import { PUBLIC_APP_SETTINGS, PUBLIC_LOCALES, PUBLIC_NAMESPACE_TRANSLATIONS } from '@duncit/app-settings';
 import { STORAGE_KEYS } from '../../shared/env';
 import { LITE_ME, LITE_SET_MY_LOCALE } from '../../shared/graphql/documents';
 import { App } from '../App';
@@ -25,7 +25,7 @@ const locale = (code: string, label: string, english: string, isDefault: boolean
 
 const platform = (locales: ReturnType<typeof locale>[]): MockLink.MockedResponse[] => [
   { request: { query: PUBLIC_LOCALES }, result: { data: { publicLocales: locales } } },
-  { request: { query: PUBLIC_TRANSLATIONS, variables: () => true }, result: { data: { publicTranslations: [] } }, maxUsageCount: Number.POSITIVE_INFINITY },
+  { request: { query: PUBLIC_NAMESPACE_TRANSLATIONS, variables: () => true }, result: { data: { publicTranslations: [] } }, maxUsageCount: Number.POSITIVE_INFINITY },
   {
     request: { query: PUBLIC_APP_SETTINGS },
     result: {

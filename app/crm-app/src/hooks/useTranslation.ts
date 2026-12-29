@@ -1,7 +1,7 @@
-import { createTranslator, type Translator } from '@duncit/i18n';
+import { createTranslator, noteReads, type Translator } from '@duncit/i18n';
 
 import { CRM_FALLBACK_FLAT } from '@/i18n/fallback';
-import { useLocaleStore } from '@/stores/locale.store';
+import { noteTranslationKey, useLocaleStore } from '@/stores/locale.store';
 
 let shared: { locale: string; catalogue: Record<string, string>; translator: Translator } | null =
   null;
@@ -13,12 +13,10 @@ export function translatorFor(
   catalogue: Record<string, string>,
 ): Translator {
   if (shared?.locale === locale && shared.catalogue === catalogue) return shared.translator;
-  const translator = createTranslator({
-    locale,
-    isRtl,
-    fallback: CRM_FALLBACK_FLAT,
-    server: catalogue,
-  });
+  const translator = noteReads(
+    createTranslator({ locale, isRtl, fallback: CRM_FALLBACK_FLAT, server: catalogue }),
+    noteTranslationKey,
+  );
   shared = { locale, catalogue, translator };
   return translator;
 }

@@ -1,4 +1,5 @@
 import {
+  catalogueNamespaces,
   CAPTCHA_BUNDLE,
   createTranslator,
   flattenCatalogue,
@@ -66,6 +67,13 @@ export const WEBSITE_FALLBACK: NestedCatalogue = {
 
 export const WEBSITE_FALLBACK_FLAT = flattenCatalogue(WEBSITE_FALLBACK);
 
+/** What a build asks the server for: the namespaces the sites ship. */
+const WEBSITE_NAMESPACES = catalogueNamespaces(WEBSITE_FALLBACK_FLAT);
+
+interface TranslationRows {
+  publicTranslations: { key: string; value: string }[];
+}
+
 async function gqlFetch<T>(
   graphqlUrl: string,
   query: string,
@@ -116,15 +124,26 @@ export async function getSiteTranslator(
   graphqlUrl: string,
   locale = 'en-IN',
 ): Promise<Translator> {
-  const data = await gqlFetch<{ publicTranslations: { key: string; value: string }[] }>(
-    graphqlUrl,
-    `
-      query PublicTranslations($locale: String!) {
-        publicTranslations(locale: $locale) { key value }
-      }
-    `,
-    { locale },
-  );
+  // A server too old to narrow the catalogue refuses the first; ask it for all of it.
+  const data =
+    (await gqlFetch<TranslationRows>(
+      graphqlUrl,
+      `
+        query PublicNamespaceTranslations($locale: String!, $namespaces: [String!]) {
+          publicTranslations(locale: $locale, namespaces: $namespaces) { key value }
+        }
+      `,
+      { locale, namespaces: WEBSITE_NAMESPACES },
+    )) ??
+    (await gqlFetch<TranslationRows>(
+      graphqlUrl,
+      `
+        query PublicTranslations($locale: String!) {
+          publicTranslations(locale: $locale) { key value }
+        }
+      `,
+      { locale },
+    ));
   const server: Record<string, string> = {};
   for (const row of data?.publicTranslations ?? []) server[row.key] = row.value;
   return createTranslator({ locale, fallback: WEBSITE_FALLBACK_FLAT, server });

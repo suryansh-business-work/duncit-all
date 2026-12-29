@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { LocaleProvider, PUBLIC_LOCALES, PUBLIC_TRANSLATIONS } from '@duncit/app-settings';
+import { LocaleProvider, PUBLIC_LOCALES, PUBLIC_NAMESPACE_TRANSLATIONS } from '@duncit/app-settings';
 import { PORTAL_FALLBACK } from '../../../shared/i18n';
 import { ConsoleAppBar } from '../../layout/ConsoleAppBar';
 import { Providers, type GqlMock } from '../test-utils';
@@ -21,7 +21,7 @@ const locale = (code: string, label: string, english: string, isDefault: boolean
 
 const localeMocks = (locales: ReturnType<typeof locale>[]): GqlMock[] => [
   { request: { query: PUBLIC_LOCALES }, result: { data: { publicLocales: locales } } },
-  { request: { query: PUBLIC_TRANSLATIONS, variables: () => true }, result: { data: { publicTranslations: [] } }, maxUsageCount: Number.POSITIVE_INFINITY },
+  { request: { query: PUBLIC_NAMESPACE_TRANSLATIONS, variables: () => true }, result: { data: { publicTranslations: [] } }, maxUsageCount: Number.POSITIVE_INFINITY },
 ];
 
 const renderBar = (mocks: GqlMock[], onLocaleChange = vi.fn(), onOpenNav = vi.fn()) => {

@@ -58731,6 +58731,9 @@ export type Query = {
    * Flat key/value catalogue for one locale, merged over the default locale so a
    * partially translated locale still returns complete text. Clients merge this
    * over their bundled fallback, so a key missing here still renders.
+   *
+   * With namespaces, only the keys whose first segment is listed ("mweb",
+   * "shell"), so an app downloads its own copy rather than every app’s.
    */
   publicTranslations: Array<TranslationEntry>;
   /**
@@ -65499,6 +65502,7 @@ export type QueryPublicTeamStructureArgs = {
 
 export type QueryPublicTranslationsArgs = {
   locale: Scalars['String']['input'];
+  namespaces?: InputMaybe<Array<Scalars['String']['input']>>;
 };
 
 

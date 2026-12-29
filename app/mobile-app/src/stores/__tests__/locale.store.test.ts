@@ -1,6 +1,8 @@
+import { logs } from '@duncit/logs';
+
 import { graphqlRequest } from '@/services/graphql.client';
 import { getItem, setItem } from '@/services/secure-storage';
-import { useLocaleStore } from '@/stores/locale.store';
+import { noteTranslationKey, useLocaleStore } from '@/stores/locale.store';
 
 jest.mock('@/services/graphql.client', () => ({ graphqlRequest: jest.fn() }));
 jest.mock('@/services/secure-storage', () => ({ getItem: jest.fn(), setItem: jest.fn() }));
@@ -119,5 +121,72 @@ describe('useLocaleStore.setLocale', () => {
     await useLocaleStore.getState().setLocale('fr-FR');
     expect(useLocaleStore.getState().locale).toBe('fr-FR');
     expect(useLocaleStore.getState().isRtl).toBe(false);
+  });
+});
+
+describe('namespaces outside the bundled copy', () => {
+  const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+  it("asks only for the app's namespaces, then fetches another when a key from it is read", async () => {
+    mockFetches(LOCALES, [{ key: 'mweb.home.title', value: 'होम' }]);
+    await useLocaleStore.getState().hydrate('hi-IN');
+    expect(mockRequest.mock.calls[1][1]).toEqual({
+      locale: 'hi-IN',
+      namespaces: expect.arrayContaining(['mweb']),
+    });
+
+    mockRequest.mockResolvedValueOnce({
+      publicTranslations: [{ key: 'zzAdmin.page.title', value: 'शीर्षक' }],
+    });
+    noteTranslationKey('zzAdmin.page.title');
+    await settle();
+
+    expect(mockRequest.mock.calls[2][1]).toEqual({ locale: 'hi-IN', namespaces: ['zzAdmin'] });
+    expect(useLocaleStore.getState().catalogue).toEqual({
+      'mweb.home.title': 'होम',
+      'zzAdmin.page.title': 'शीर्षक',
+    });
+  });
+
+  it('takes the whole catalogue from a server too old to narrow it', async () => {
+    mockRequest
+      .mockResolvedValueOnce({ publicLocales: LOCALES })
+      .mockRejectedValueOnce(new Error('Unknown argument "namespaces"'))
+      .mockResolvedValueOnce({ publicTranslations: [{ key: 'mweb.home.title', value: 'होम' }] });
+    await useLocaleStore.getState().hydrate('hi-IN');
+
+    expect(mockRequest.mock.calls[2][1]).toEqual({ locale: 'hi-IN' });
+    expect(useLocaleStore.getState().catalogue).toEqual({ 'mweb.home.title': 'होम' });
+  });
+
+  it('keeps what is loaded and logs it when a later namespace cannot be fetched', async () => {
+    const warn = jest.spyOn(logs.mobileApp, 'warn').mockImplementation(() => {});
+    mockFetches(LOCALES, [{ key: 'mweb.home.title', value: 'होम' }]);
+    await useLocaleStore.getState().hydrate('hi-IN');
+
+    // Neither the narrowed query nor the whole catalogue gets through.
+    const failure = new Error('offline');
+    mockRequest.mockRejectedValueOnce(new Error('offline')).mockRejectedValueOnce(failure);
+    noteTranslationKey('zzOffline.page.title');
+    await settle();
+
+    expect(warn).toHaveBeenCalledWith('i18n', 'namespace-load', { error: failure });
+    expect(useLocaleStore.getState().catalogue).toEqual({ 'mweb.home.title': 'होम' });
+    warn.mockRestore();
+  });
+
+  it('does not put late rows into another language', async () => {
+    mockFetches(LOCALES, []);
+    await useLocaleStore.getState().hydrate('hi-IN');
+    let answer: (rows: unknown) => void = () => {};
+    mockRequest.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+    noteTranslationKey('zzLate.page.title');
+    await settle();
+
+    useLocaleStore.setState({ locale: 'en-IN', catalogue: {} });
+    answer({ publicTranslations: [{ key: 'zzLate.page.title', value: 'पुराना' }] });
+    await settle();
+
+    expect(useLocaleStore.getState().catalogue).toEqual({});
   });
 });

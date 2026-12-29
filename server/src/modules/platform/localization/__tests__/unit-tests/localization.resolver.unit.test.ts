@@ -25,7 +25,8 @@ beforeEach(() => jest.clearAllMocks());
 describe('reads', () => {
   it('serve the public ones to anyone, and the admin ones to the console roles', async () => {
     await Q.publicLocales();
-    await Q.publicTranslations({}, { locale: 'hi' });
+    svc.publicTranslations.mockResolvedValue([{ key: 'mweb.a', value: 'A' }, { key: 'tech.b', value: 'B' }]);
+    await expect(Q.publicTranslations({}, { locale: 'hi', namespaces: ['tech'] })).resolves.toEqual([{ key: 'tech.b', value: 'B' }]);
     expect(svc.listPublicLocales).toHaveBeenCalledTimes(1);
     expect(svc.publicTranslations).toHaveBeenCalledWith('hi');
     await Q.locales({}, {}, support);

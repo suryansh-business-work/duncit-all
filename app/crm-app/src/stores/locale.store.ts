@@ -1,8 +1,13 @@
 import { create } from 'zustand';
 import { logs } from '@duncit/logs';
-import type { Locale } from '@duncit/i18n';
+import { createCatalogueLoader, type Locale } from '@duncit/i18n';
 
-import { CrmAppLocalesDocument, CrmAppTranslationsDocument } from '@/graphql/localization';
+import {
+  CrmAppLocalesDocument,
+  CrmAppNamespaceTranslationsDocument,
+  CrmAppTranslationsDocument,
+} from '@/graphql/localization';
+import { CRM_FALLBACK_FLAT } from '@/i18n/fallback';
 import { gqlRequest } from '@/services/graphql.client';
 
 interface LocaleState {
@@ -20,17 +25,34 @@ interface LocaleState {
 
 const FALLBACK_LOCALE = 'en-IN';
 
-/** One language's catalogue from the server, by key. */
-async function readCatalogue(locale: string): Promise<Record<string, string>> {
-  const { publicTranslations } = await gqlRequest(
-    CrmAppTranslationsDocument,
-    { locale },
-    { auth: false },
-  );
-  const catalogue: Record<string, string> = {};
-  for (const row of publicTranslations) catalogue[row.key] = row.value;
-  return catalogue;
-}
+/** The server's text for the namespaces the app draws, and any other read later. */
+const catalogueLoader = createCatalogueLoader({
+  fallback: CRM_FALLBACK_FLAT,
+  source: {
+    some: async (locale, namespaces) => {
+      const data = await gqlRequest(
+        CrmAppNamespaceTranslationsDocument,
+        { locale, namespaces },
+        { auth: false },
+      );
+      return data.publicTranslations;
+    },
+    whole: async (locale) => {
+      const data = await gqlRequest(CrmAppTranslationsDocument, { locale }, { auth: false });
+      return data.publicTranslations;
+    },
+  },
+  onMore: (locale, rows) => {
+    const state = useLocaleStore.getState();
+    if (state.locale === locale) {
+      useLocaleStore.setState({ catalogue: { ...state.catalogue, ...rows } });
+    }
+  },
+  onError: (error) => logs.crmApp.warn('crm-app', 'namespace-load', { error }),
+});
+
+/** Told each key the app reads, so copy outside the fallback is fetched too. */
+export const noteTranslationKey = catalogueLoader.noteKey;
 
 /**
  * Server-first localisation (rule 24): the catalogue the server holds for the
@@ -52,7 +74,7 @@ export const useLocaleStore = create<LocaleState>((set, get) => ({
         publicLocales.find((l) => l.is_default) ??
         publicLocales[0];
       const locale = chosen?.code ?? FALLBACK_LOCALE;
-      const catalogue = await readCatalogue(locale);
+      const catalogue = await catalogueLoader.load(locale);
       set({ locale, isRtl: chosen?.is_rtl ?? false, locales: publicLocales, catalogue });
     } catch (error) {
       logs.crmApp.warn('crm-app', 'locale-load', {
@@ -64,7 +86,7 @@ export const useLocaleStore = create<LocaleState>((set, get) => ({
   setLocale: async (code) => {
     const chosen = get().locales.find((l) => l.code === code);
     if (!chosen || code === get().locale) return;
-    const catalogue = await readCatalogue(code);
+    const catalogue = await catalogueLoader.load(code);
     set({ locale: code, isRtl: chosen.is_rtl ?? false, catalogue });
   },
 }));

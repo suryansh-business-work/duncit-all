@@ -86,6 +86,28 @@ async function detectTransactionSupport(): Promise<boolean | null> {
   return null;
 }
 
+/** Work in another database that belongs to a transaction and ends the way the transaction ends. Neither may fail. */
+export interface Companion {
+  commit(): Promise<void>;
+  rollback(): Promise<void>;
+}
+
+/** The transactions under way here, each with its companion once it has one. */
+const companions = new WeakMap<ClientSession, Companion | null>();
+
+/** The companion of a transaction under way; null when it has none yet, undefined when it did not start in `withTransaction`. */
+export const companionOf = (session: ClientSession): Companion | null | undefined => companions.get(session);
+
+export const accompany = (session: ClientSession, companion: Companion): void => {
+  companions.set(session, companion);
+};
+
+const release = async (session: ClientSession, how: keyof Companion): Promise<void> => {
+  const companion = companions.get(session);
+  companions.set(session, null);
+  await companion?.[how]();
+};
+
 /**
  * Execute `fn` with a transaction session, or with `undefined` when the
  * topology has none. Callers thread the handle into every read and write they
@@ -112,11 +134,18 @@ export async function withTransaction<T>(
     // withTransaction retries the callback on TransientTransactionError and
     // WriteConflict. Everything the callback wrote is rolled back before a
     // retry, so a re-run starts from exactly the state the first attempt saw.
-    return await session.withTransaction(fn, {
-      writeConcern: { w: 'majority' },
-      readPreference: 'primary',
-    });
+    const result = await session.withTransaction(
+      async (current) => {
+        await release(current, 'rollback');
+        return fn(current);
+      },
+      { writeConcern: { w: 'majority' }, readPreference: 'primary' }
+    );
+    await release(session, 'commit');
+    return result;
   } finally {
+    await release(session, 'rollback');
+    companions.delete(session);
     await session.endSession();
   }
 }

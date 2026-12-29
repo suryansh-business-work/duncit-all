@@ -92,6 +92,23 @@ docker exec duncit-postgres pg_restore -U postgres --exit-on-error -d finance_st
 Before any money flow moves here, this needs continuous log archiving to another place and a second
 server that holds a copy.
 
+## Writing in both databases at once
+
+A movement of a wallet, of coins or of a gift card can be written in PostgreSQL in the same moment as in
+MongoDB, instead of a moment later by the copy. It is off until someone turns it on, and it can be turned
+off at any time; the servers notice within ten seconds:
+
+```sh
+docker exec duncit-postgres psql -U postgres -d finance_staging \
+  -c "UPDATE finance.write_switch SET together = true, changed_at = now() WHERE flow = 'balances'"
+```
+
+- MongoDB still decides. When PostgreSQL is away, or comes to another balance, only its part is undone, the
+  payment goes on, and the copy brings the movement. After a failure PostgreSQL is left alone for 30 seconds.
+- A payment waits at most about three seconds for a PostgreSQL that does not answer.
+- The row `movements written together` of `finance.shadow_read` counts them; `finance.shadow_difference`
+  names each one that came to another balance.
+
 ## Load and crash test
 
 Done on staging on 2026-12-29, with marked records of people who do not exist: 6,000 records a minute, the

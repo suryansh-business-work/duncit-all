@@ -11,16 +11,18 @@ import { ID, STAMPS, same, when, type CopyTable, type MongoRecord } from './fina
 type Currency = 'INR' | 'COIN';
 
 /** What holds a balance: whose it is, and in which currency. */
-interface Holder {
+export interface Holder {
   account: (id: unknown) => string;
   currency: Currency;
   /** The field with the owner's id in a movement. */
   owner: 'user_id' | 'gift_card_id';
+  /** Where MongoDB keeps the balances and their movements. */
+  collections: readonly [balances: string, movements: string];
 }
 
-export const WALLET: Holder = { account: (id) => `USER:${id}:WALLET:INR`, currency: 'INR', owner: 'user_id' };
-export const COINS: Holder = { account: (id) => `USER:${id}:COINS:COIN`, currency: 'COIN', owner: 'user_id' };
-export const GIFT_CARD: Holder = { account: (id) => `GIFT_CARD:${id}:VALUE:INR`, currency: 'INR', owner: 'gift_card_id' };
+export const WALLET: Holder = { account: (id) => `USER:${id}:WALLET:INR`, currency: 'INR', owner: 'user_id', collections: ['wallets', 'wallettransactions'] };
+export const COINS: Holder = { account: (id) => `USER:${id}:COINS:COIN`, currency: 'COIN', owner: 'user_id', collections: ['coinbalances', 'cointransactions'] };
+export const GIFT_CARD: Holder = { account: (id) => `GIFT_CARD:${id}:VALUE:INR`, currency: 'INR', owner: 'gift_card_id', collections: ['giftcards', 'giftcardtransactions'] };
 
 /** A movement that undoes another one goes back where that one came from. */
 export const UNDOES: Readonly<Record<string, string>> = { WITHDRAWAL_REVERSAL: 'WITHDRAWAL' };
@@ -78,7 +80,8 @@ export const ledgerTables = (holder: Holder): CopyTable[] => [
 /** The balance MongoDB keeps for a holder, to be proven by the movements. `owner` is the field with the holder's id. */
 export const balanceTable = (holder: Holder, owner: '_id' | 'user_id'): CopyTable => ({
   name: 'finance.account_balance',
-  key: ['id'],
+  // Not by id: PostgreSQL opens an account by itself when it writes a first movement, and then takes MongoDB's id over.
+  key: ['account_id'],
   parent: 'id',
   made: (record) => ({ account_id: holder.account(record[owner]), currency: holder.currency }),
   columns: {

@@ -170,6 +170,14 @@ function mongoCollection(source: CopySource) {
   return db.collection(source.collection);
 }
 
+/**
+ * Keep the copy of these collections waiting until this transaction has ended. It
+ * reads MongoDB only after that, so it can never put an older balance over the one written here.
+ */
+export async function lockForWriting(db: PoolClient, collections: readonly string[]): Promise<void> {
+  for (const collection of collections) await db.query('SELECT pg_advisory_xact_lock_shared($1, hashtext($2))', [COPY_LOCK, collection]);
+}
+
 /** One batch at a time per collection, read only once it is our turn: an older reading can then never overwrite a newer one. */
 const inTurn = <T>(source: CopySource, work: (db: PoolClient) => Promise<T>): Promise<T> =>
   inFinanceTransaction(async (db) => {

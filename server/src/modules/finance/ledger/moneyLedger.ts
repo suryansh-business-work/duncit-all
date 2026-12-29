@@ -1,7 +1,9 @@
-import type { ClientSession, Types } from 'mongoose';
+import { Types, type ClientSession } from 'mongoose';
 import { CoinBalanceModel, CoinTransactionModel, type ICoinBalance, type ICoinTransaction } from '@modules/finance/coin/coin.model';
 import { GiftCardModel, GiftCardTransactionModel, type IGiftCard, type IGiftCardTransaction } from '@modules/finance/giftcard/giftcard.model';
 import { WalletModel, WalletTransactionModel, type IWalletTransaction } from '@modules/finance/wallet/wallet.model';
+import { COINS, GIFT_CARD, WALLET } from '@services/financeDb/financeDb.ledger';
+import { writeTogether } from '@services/financeDb/financeDb.together';
 import { round2 } from '@utils/money';
 
 /**
@@ -9,6 +11,9 @@ import { round2 } from '@utils/money';
  * the ledger row that explains it are written here and nowhere else, so whatever
  * keeps the balances one day has one place to answer. Call it inside
  * `withTransaction` and hand over its session: the two writes stand or fall together.
+ *
+ * PostgreSQL gets the same movement in the same moment while its switch is on
+ * (see `writeTogether`), under the id of the ledger row.
  */
 interface Movement<Row> {
   userId: Types.ObjectId;
@@ -17,6 +22,21 @@ interface Movement<Row> {
   /** What the ledger row says besides the person, the amount and the balance it left. */
   row: Row;
   session: ClientSession | undefined;
+}
+
+type Way = 'CREDIT' | 'DEBIT';
+
+async function explainWallet({ userId, amount, row, session, floor }: WalletMovement & { floor?: number }, type: Way, balance: number): Promise<void> {
+  const id = new Types.ObjectId();
+  const balanceAfter = round2(balance);
+  await WalletTransactionModel.create([{ ...row, _id: id, user_id: userId, type, amount, balance_after: balanceAfter }], { session });
+  await writeTogether(session, WALLET, { id, owner: userId, direction: type, amount, source: row.source, balanceAfter, floor });
+}
+
+async function explainCoins({ userId, amount, row, session }: CoinMovement, type: Way, balanceAfter: number): Promise<void> {
+  const id = new Types.ObjectId();
+  await CoinTransactionModel.create([{ ...row, _id: id, user_id: userId, type, amount, balance_after: balanceAfter }], { session });
+  await writeTogether(session, COINS, { id, owner: userId, direction: type, amount, source: row.source, balanceAfter });
 }
 
 type WalletMovement = Movement<Pick<IWalletTransaction, 'source' | 'reason'> & Partial<Pick<IWalletTransaction, 'pod_id' | 'release_id' | 'withdrawal_id'>>>;
@@ -28,7 +48,7 @@ export async function creditWallet({ userId, amount, row, session, currency }: W
     { $inc: { balance: amount }, ...(currency ? { $setOnInsert: { currency_symbol: currency } } : {}) },
     { upsert: true, new: true, setDefaultsOnInsert: true, session }
   );
-  await WalletTransactionModel.create([{ ...row, user_id: userId, type: 'CREDIT', amount, balance_after: round2(wallet.balance) }], { session });
+  await explainWallet({ userId, amount, row, session }, 'CREDIT', wallet.balance);
 }
 
 /**
@@ -43,7 +63,7 @@ export async function debitWallet({ userId, amount, row, session, floor }: Walle
     { new: true, session }
   );
   if (!wallet) return false;
-  await WalletTransactionModel.create([{ ...row, user_id: userId, type: 'DEBIT', amount, balance_after: round2(wallet.balance) }], { session });
+  await explainWallet({ userId, amount, row, session, floor }, 'DEBIT', wallet.balance);
   return true;
 }
 
@@ -56,7 +76,7 @@ export async function creditCoins({ userId, amount, row, session, earned }: Coin
     { $inc: { balance: amount, lifetime_earned: earned ? amount : 0 } },
     { upsert: true, new: true, setDefaultsOnInsert: true, session }
   );
-  await CoinTransactionModel.create([{ ...row, user_id: userId, type: 'CREDIT', amount, balance_after: balance.balance }], { session });
+  await explainCoins({ userId, amount, row, session }, 'CREDIT', balance.balance);
   return balance;
 }
 
@@ -68,7 +88,7 @@ export async function debitCoins({ userId, amount, row, session }: CoinMovement)
     { new: true, session }
   );
   if (!balance) return null;
-  await CoinTransactionModel.create([{ ...row, user_id: userId, type: 'DEBIT', amount, balance_after: balance.balance }], { session });
+  await explainCoins({ userId, amount, row, session }, 'DEBIT', balance.balance);
   return balance;
 }
 
@@ -82,7 +102,7 @@ export async function debitCoinsUpTo({ userId, amount, row, session }: CoinMovem
   const held = before?.balance ?? 0;
   const taken = Math.min(Math.floor(held), amount);
   if (taken <= 0) return 0;
-  await CoinTransactionModel.create([{ ...row, user_id: userId, type: 'DEBIT', amount: taken, balance_after: held - taken }], { session });
+  await explainCoins({ userId, amount: taken, row, session }, 'DEBIT', held - taken);
   return taken;
 }
 
@@ -95,7 +115,10 @@ type GiftCardRow = Pick<IGiftCardTransaction, 'user_id' | 'type' | 'source' | 'b
  */
 async function explainGiftCard(card: IGiftCard, row: GiftCardRow, session: ClientSession | undefined): Promise<void> {
   if (await GiftCardTransactionModel.exists({ gift_card_id: card._id, source: row.source }).session(session ?? null)) return;
-  await GiftCardTransactionModel.create([{ ...row, gift_card_id: card._id, code: card.code, amount: card.initial_amount }], { session });
+  const id = new Types.ObjectId();
+  const { initial_amount: amount } = card;
+  await GiftCardTransactionModel.create([{ ...row, _id: id, gift_card_id: card._id, code: card.code, amount }], { session });
+  await writeTogether(session, GIFT_CARD, { id, owner: card._id, direction: row.type, amount, source: row.source, balanceAfter: row.balance_after });
 }
 
 /** The row that says a card was issued. A card an earlier, interrupted run left without one gets it here. */

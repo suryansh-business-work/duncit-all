@@ -67,7 +67,8 @@ export async function compareAnswer(read: ShadowRead, userId: string, answered?:
   return differs;
 }
 
-async function keepOutcome(query: string, userId: string, differs: readonly string[], compared = 1): Promise<void> {
+/** Count comparisons and write down the one that differed. `userId` is empty when it is about nobody in particular. */
+export async function keepOutcome(query: string, userId: string, differs: readonly string[], compared = 1): Promise<void> {
   const wrong = differs.length > 0;
   await financeDb().query(
     `INSERT INTO finance.shadow_read AS kept (query, compared, differed, last_differed_at) VALUES ($1, $3, $2::boolean::int, CASE WHEN $2::boolean THEN now() END)

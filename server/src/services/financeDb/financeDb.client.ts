@@ -1,4 +1,4 @@
-import { Client, Pool, types, type PoolClient } from 'pg';
+import { Client, Pool, types, type PoolClient, type PoolConfig } from 'pg';
 import { logs } from '@observability/log';
 
 /** PostgreSQL's type number for bigint. */
@@ -6,7 +6,11 @@ const BIGINT = 20;
 const POOL_SIZE = 10;
 const CONNECT_TIMEOUT_MS = 5_000;
 
-let pool: Pool | null = null;
+/** How long a payment may wait for PostgreSQL, for a connection and for each statement. */
+const PAYMENT_WAIT_MS = 3_000;
+
+type Purpose = 'everyday' | 'payments';
+const pools = new Map<Purpose, Pool>();
 
 const env = (key: string): string => process.env[key]?.trim() ?? '';
 
@@ -25,27 +29,34 @@ function wholeNumber(text: string): number {
   return value;
 }
 
-/** The connections of everyday work: this role can read, add and update, and can never delete. */
-export function financeDb(): Pool {
-  if (pool) return pool;
-  pool = new Pool({
+function poolFor(purpose: Purpose, limits: PoolConfig): Pool {
+  const known = pools.get(purpose);
+  if (known) return known;
+  const pool = new Pool({
     connectionString: env('POSTGRES_URL'),
     max: POOL_SIZE,
-    connectionTimeoutMillis: CONNECT_TIMEOUT_MS,
+    ...limits,
     types: {
       getTypeParser: ((oid: number, format?: 'text') => (oid === BIGINT ? wholeNumber : types.getTypeParser(oid, format))) as typeof types.getTypeParser,
     },
   });
   // Without a listener, a connection the server closes while idle would end the process.
   pool.on('error', (error) => logs.server.warn('financeDb', 'pool', { error }));
+  pools.set(purpose, pool);
   return pool;
 }
 
+/** The connections of everyday work: this role can read, add and update, and can never delete. */
+export const financeDb = (): Pool => poolFor('everyday', { connectionTimeoutMillis: CONNECT_TIMEOUT_MS });
+
+/** Connections of the same role for what happens inside a payment: other work never uses them up, and none is waited for long. */
+export const paymentsDb = (): Pool => poolFor('payments', { connectionTimeoutMillis: PAYMENT_WAIT_MS, query_timeout: PAYMENT_WAIT_MS });
+
 /** Close every connection; the next use opens new ones. */
 export async function closeFinanceDb(): Promise<void> {
-  const open = pool;
-  pool = null;
-  await open?.end();
+  const open = [...pools.values()];
+  pools.clear();
+  await Promise.all(open.map((pool) => pool.end()));
 }
 
 /**
@@ -54,26 +65,55 @@ export async function closeFinanceDb(): Promise<void> {
  */
 const ignoreLoss = () => undefined;
 
-/** Run `work` so that all of it is saved or none of it is. */
-export async function inFinanceTransaction<T>(work: (db: PoolClient) => Promise<T>): Promise<T> {
-  const db = await financeDb().connect();
-  let broken: Error | undefined;
+export interface FinanceTransaction {
+  db: PoolClient;
+  /** End it, once, one way or the other; its connection is then free again. Undoing never fails. */
+  commit: () => Promise<void>;
+  rollback: () => Promise<void>;
+  /** End it without waiting for an answer, by closing its connection. */
+  abandon: () => void;
+}
+
+/** Begin a transaction that the caller ends. */
+export async function openFinanceTransaction(pool: Pool = financeDb()): Promise<FinanceTransaction> {
+  const db = await pool.connect();
   db.on('error', ignoreLoss);
-  try {
-    await db.query('BEGIN');
-    const result = await work(db);
-    await db.query('COMMIT');
-    return result;
-  } catch (error) {
-    await db.query('ROLLBACK').catch((failure: Error) => {
-      // The connection itself is gone: the server has rolled back already, and it must not be used again.
-      broken = failure;
-    });
-    throw error;
-  } finally {
+  const free = (broken?: Error) => {
     db.off('error', ignoreLoss);
     db.release(broken);
+  };
+  // A connection that cannot even roll back is gone: the server has rolled back already, and it must not be used again.
+  const rollback = () => db.query('ROLLBACK').then(() => free(), free);
+  const commit = async () => {
+    try {
+      await db.query('COMMIT');
+    } catch (error) {
+      await rollback();
+      throw error;
+    }
+    free();
+  };
+  try {
+    await db.query('BEGIN');
+  } catch (error) {
+    await rollback();
+    throw error;
   }
+  return { db, commit, rollback, abandon: () => free(new Error('abandoned')) };
+}
+
+/** Run `work` so that all of it is saved or none of it is. */
+export async function inFinanceTransaction<T>(work: (db: PoolClient) => Promise<T>): Promise<T> {
+  const { db, commit, rollback } = await openFinanceTransaction();
+  let result: T;
+  try {
+    result = await work(db);
+  } catch (error) {
+    await rollback();
+    throw error;
+  }
+  await commit();
+  return result;
 }
 
 /** One connection of the role that may change tables. Only migrations and a fresh copy use it. */

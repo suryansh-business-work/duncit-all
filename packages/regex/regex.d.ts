@@ -343,6 +343,11 @@ export const VENUE_TABLE_LABEL: RegExp;
 /** Table-name shape check. */
 export function isVenueTableLabel(value: string): boolean;
 
+/** The name of a copy of a database: small letters, digits and `_`, 40 at most, starting with a letter or digit. */
+export const DATABASE_COPY_NAME: RegExp;
+/** Copy-name shape check. Trim before calling it. */
+export function isDatabaseCopyName(value: string): boolean;
+
 /**
  * What separates one word from the next in any script: everything that is not a letter,
  * a combining mark or a digit. For `split`, so a slug keeps Hindi and accented words whole.

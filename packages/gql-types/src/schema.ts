@@ -30734,6 +30734,8 @@ export type Mutation = {
    */
   clearStaffThread: Scalars['Int']['output'];
   cloneLegalDocument: LegalDocument;
+  /** Starts a whole copy and answers at once; postgresJob says when it is done. The live database is only read. */
+  clonePostgresDatabase: PostgresJob;
   closeBouncerCallback: BouncerCallbackRequest;
   /** Closes the browser. A running recording is finished first. */
   closeSimulatorSession: SimulatorSession;
@@ -31344,6 +31346,9 @@ export type Mutation = {
   deletePolicy: Scalars['Boolean']['output'];
   deletePost: Scalars['Boolean']['output'];
   deletePostComment: Post;
+  deletePostgresBackup: PostgresBackup;
+  /** Deletes a copy. The live database cannot be named here. */
+  deletePostgresCopy: PostgresCopy;
   deletePushSubscription: Scalars['Boolean']['output'];
   deleteRateLimitRule: Scalars['Boolean']['output'];
   /** Delete an export and its file on the server. Its download link stops working. */
@@ -32714,6 +32719,8 @@ export type Mutation = {
   requestPortalLoginOtp: OtpRequestResult;
   /** Declined or could not share a location: ask an administrator for another way. Recorded. */
   requestPortalSecurityException: PortalSecurityExceptionStatus;
+  /** A link for one backup that works for a few minutes. */
+  requestPostgresBackupDownload: PostgresBackupDownload;
   /**
    * Render the reel to an H.264 MP4 on a cloud runner (GitHub Actions) and keep the file on the server. This is how
    * to export without a browser, and what an AI chat uses. It answers at once with the QUEUED export; read it with
@@ -33032,6 +33039,8 @@ export type Mutation = {
   runOnboardingSafeTests: Array<OnboardingApiTestResult>;
   /** Run every safe read against the live gateway and keep each result as that capability's last test. */
   runOpenwaLiveChecks: Array<OpenWaLiveCheckResult>;
+  /** Starts a backup and answers at once; postgresJob says when it is done. */
+  runPostgresBackup: PostgresJob;
   /** Runs up to 40 steps in order and stops at the first that fails. Never types passwords, codes or cards. */
   runSimulatorSteps: SimulatorStepsOutcome;
   /** Starts a workflow. Steps that change data follow its approval rules. */
@@ -33125,6 +33134,7 @@ export type Mutation = {
    * ObjectId is BAD_USER_INPUT.
    */
   savePodDraft: PodDraft;
+  savePostgresBackupSettings: PostgresBackupSettings;
   savePushSubscription: Scalars['Boolean']['output'];
   /**
    * Save an edit made by hand on the timeline. spec_json is the whole ReelSpec as
@@ -36043,6 +36053,11 @@ export type MutationCloneLegalDocumentArgs = {
 };
 
 
+export type MutationClonePostgresDatabaseArgs = {
+  input: PostgresCloneInput;
+};
+
+
 export type MutationCloseBouncerCallbackArgs = {
   conclusion?: InputMaybe<Scalars['String']['input']>;
   duration_seconds?: InputMaybe<Scalars['Int']['input']>;
@@ -37729,6 +37744,16 @@ export type MutationDeletePostArgs = {
 export type MutationDeletePostCommentArgs = {
   comment_id: Scalars['ID']['input'];
   post_doc_id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeletePostgresBackupArgs = {
+  name: Scalars['String']['input'];
+};
+
+
+export type MutationDeletePostgresCopyArgs = {
+  name: Scalars['String']['input'];
 };
 
 
@@ -40667,6 +40692,11 @@ export type MutationRequestPortalSecurityExceptionArgs = {
 };
 
 
+export type MutationRequestPostgresBackupDownloadArgs = {
+  name: Scalars['String']['input'];
+};
+
+
 export type MutationRequestReelExportArgs = {
   input?: InputMaybe<ReelCloudExportInput>;
   project_id: Scalars['ID']['input'];
@@ -41632,6 +41662,11 @@ export type MutationSavePartnerIntegrationArgs = {
 export type MutationSavePodDraftArgs = {
   draft_id?: InputMaybe<Scalars['ID']['input']>;
   input: PodDraftInput;
+};
+
+
+export type MutationSavePostgresBackupSettingsArgs = {
+  input: PostgresBackupSettingsInput;
 };
 
 
@@ -54730,6 +54765,145 @@ export type PostalAddressInput = {
   state?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type PostgresBackup = {
+  __typename?: 'PostgresBackup';
+  database: Scalars['String']['output'];
+  /** The name of its file, by which the other operations know it. */
+  name: Scalars['String']['output'];
+  sizeBytes: Scalars['Float']['output'];
+  takenAt: Scalars['String']['output'];
+  trigger: PostgresBackupTrigger;
+};
+
+export type PostgresBackupDownload = {
+  __typename?: 'PostgresBackupDownload';
+  expiresInSeconds: Scalars['Int']['output'];
+  fileName: Scalars['String']['output'];
+  url: Scalars['String']['output'];
+};
+
+export type PostgresBackupFrequency =
+  | 'DAILY'
+  | 'WEEKLY';
+
+export type PostgresBackupPage = {
+  __typename?: 'PostgresBackupPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<PostgresBackup>;
+  total: Scalars['Int']['output'];
+};
+
+export type PostgresBackupSettings = {
+  __typename?: 'PostgresBackupSettings';
+  enabled: Scalars['Boolean']['output'];
+  frequency: PostgresBackupFrequency;
+  /** How many scheduled backups to keep. One taken by hand is never deleted by the schedule. */
+  keepLast: Scalars['Int']['output'];
+  lastRunAt?: Maybe<Scalars['String']['output']>;
+  /** Null when the schedule is off. */
+  nextRunAt?: Maybe<Scalars['String']['output']>;
+  /** 24-hour HH:mm in India's time. */
+  timeOfDay: Scalars['String']['output'];
+  /** 0 = Sunday. Only used when frequency is WEEKLY. */
+  weekday: Scalars['Int']['output'];
+};
+
+export type PostgresBackupSettingsInput = {
+  enabled: Scalars['Boolean']['input'];
+  frequency: PostgresBackupFrequency;
+  keepLast: Scalars['Int']['input'];
+  timeOfDay: Scalars['String']['input'];
+  weekday: Scalars['Int']['input'];
+};
+
+export type PostgresBackupTrigger =
+  | 'MANUAL'
+  | 'SCHEDULED';
+
+export type PostgresCloneInput = {
+  /** The name of a backup to make it from. Left out: from the live database as it is now. */
+  backup?: InputMaybe<Scalars['String']['input']>;
+  /** Small letters, numbers and _. The copy is called copy_ and this. */
+  name: Scalars['String']['input'];
+};
+
+/** A whole second database on the same server, to try things in. Nothing in the app reads it. */
+export type PostgresCopy = {
+  __typename?: 'PostgresCopy';
+  /** The database or backup it was made from, and when. */
+  madeFrom?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  sizeBytes: Scalars['Float']['output'];
+};
+
+export type PostgresCopyPage = {
+  __typename?: 'PostgresCopyPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<PostgresCopy>;
+  total: Scalars['Int']['output'];
+};
+
+/** A backup or a copy being made, or how the last one ended. */
+export type PostgresJob = {
+  __typename?: 'PostgresJob';
+  error?: Maybe<Scalars['String']['output']>;
+  finishedAt?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  kind: PostgresJobKind;
+  /** The backup a copy is made from. Null for the live database. */
+  source?: Maybe<Scalars['String']['output']>;
+  startedAt: Scalars['String']['output'];
+  /** Null when the schedule started it. */
+  startedBy?: Maybe<Scalars['String']['output']>;
+  status: PostgresJobStatus;
+  /** The backup or the copy it makes. */
+  target: Scalars['String']['output'];
+};
+
+export type PostgresJobKind =
+  | 'BACKUP'
+  | 'CLONE';
+
+export type PostgresJobStatus =
+  | 'FAILED'
+  | 'RUNNING'
+  | 'SUCCEEDED';
+
+export type PostgresStorage = {
+  __typename?: 'PostgresStorage';
+  /** False where this environment has no PostgreSQL yet; everything else is then empty. */
+  available: Scalars['Boolean']['output'];
+  /** All backups together. */
+  backupsBytes: Scalars['Float']['output'];
+  /** All copies together. */
+  copiesBytes: Scalars['Float']['output'];
+  database?: Maybe<Scalars['String']['output']>;
+  databaseBytes: Scalars['Float']['output'];
+  diskFreeBytes: Scalars['Float']['output'];
+  diskTotalBytes: Scalars['Float']['output'];
+  version?: Maybe<Scalars['String']['output']>;
+};
+
+export type PostgresTableSize = {
+  __typename?: 'PostgresTableSize';
+  /** Schema and table, such as finance.payment. */
+  name: Scalars['String']['output'];
+  /** PostgreSQL's own estimate. */
+  records: Scalars['Float']['output'];
+  /** With its indexes. */
+  sizeBytes: Scalars['Float']['output'];
+};
+
+export type PostgresTableSizePage = {
+  __typename?: 'PostgresTableSizePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<PostgresTableSize>;
+  total: Scalars['Int']['output'];
+};
+
 /** Why somebody stopped a kind of message, when they chose to say. */
 export type PreferenceOptOutReason =
   /** They never asked for these. */
@@ -58348,6 +58522,13 @@ export type Query = {
   /** The verification log (Tech > Security > Login verifications). SUPER_ADMIN and TECH_MANAGER only. */
   portalSecurityLogsTable: PortalSecurityLogPage;
   post?: Maybe<Post>;
+  postgresBackupSettings: PostgresBackupSettings;
+  postgresBackups: PostgresBackupPage;
+  postgresCopies: PostgresCopyPage;
+  /** The backup or copy that is being made, or the last one. */
+  postgresJob?: Maybe<PostgresJob>;
+  postgresStorage: PostgresStorage;
+  postgresTableSizes: PostgresTableSizePage;
   posts: Array<Post>;
   /**
    * Potential-earnings preview for Create-a-Pod, using the signed-in host's
@@ -64956,6 +65137,21 @@ export type QueryPortalSecurityLogsTableArgs = {
 
 export type QueryPostArgs = {
   post_doc_id: Scalars['ID']['input'];
+};
+
+
+export type QueryPostgresBackupsArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryPostgresCopiesArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryPostgresTableSizesArgs = {
+  query?: InputMaybe<TableQueryInput>;
 };
 
 

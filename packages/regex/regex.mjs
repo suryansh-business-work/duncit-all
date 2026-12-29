@@ -701,6 +701,14 @@ export const VENUE_TABLE_LABEL = /^[A-Za-z0-9][A-Za-z0-9 _-]*$/;
 export const isVenueTableLabel = (v) => VENUE_TABLE_LABEL.test(v);
 
 /**
+ * The name a person gives a copy of a database: small letters, digits and `_`, 40 at
+ * most, starting with a letter or digit. One bounded class — linear.
+ */
+export const DATABASE_COPY_NAME = /^[a-z0-9][a-z0-9_]{0,39}$/;
+/** Copy-name shape check. Trim before calling it. */
+export const isDatabaseCopyName = (v) => DATABASE_COPY_NAME.test(v);
+
+/**
  * What separates one word from the next in any script: everything that is not a letter,
  * a combining mark or a digit. For `split`, so a slug keeps Hindi and accented words whole.
  */

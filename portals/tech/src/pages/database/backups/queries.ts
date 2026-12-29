@@ -214,6 +214,9 @@ export interface BackupSettings {
   nextRunAt: string | null;
 }
 
+/** What the schedule itself is, the same for MongoDB and PostgreSQL. */
+export type BackupSchedule = Omit<BackupSettings, 'liveDatabase' | 'uploadMaxBytes'>;
+
 /** Where the archives live on this server; `latest` is the one to download. */
 export interface BackupStore {
   directory: string;

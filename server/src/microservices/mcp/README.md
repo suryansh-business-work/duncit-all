@@ -781,6 +781,21 @@ Clips are rendered by ComfyUI on the person's own computer, through the Duncit G
 
 `startVideoGenPairing` and the watch page's own calls (`watchVideo`, `startWatchVideo`, `recordWatchVideo`) are kept out of MCP (`catalog/denylist.ts`). The bridge has an MCP server of its own over stdio (`packages/gpu-bridge`, command `mcp`) for a chat client on the same computer. The `make_video` prompt walks an agent through it.
 
+### PostgreSQL: storage, backups, copies (`tech` category; derived from GraphQL)
+
+Tech › Database › PostgreSQL, one tool for each thing the page does. The records inside are read with
+`finance_finance_database` and `finance_finance_database_rows`. No tool runs SQL or writes a financial record in
+PostgreSQL: a record is changed by the tool of its own page (a refund, a payout), which keeps both databases alike.
+
+| Tools | For | Needs a person |
+|---|---|---|
+| `tech_postgres_storage`, `tech_postgres_table_sizes` | Room taken by the database, its backups and copies, and free on the disk | No, reads |
+| `tech_postgres_backups`, `tech_postgres_copies`, `tech_postgres_job`, `tech_postgres_backup_settings` | What is there, what is being made, and the schedule | No, reads. `SUPER_ADMIN` |
+| `tech_run_postgres_backup`, `tech_save_postgres_backup_settings` | A backup now, and the schedule | A reason. `SUPER_ADMIN` |
+| `tech_clone_postgres_database`, `tech_delete_postgres_backup`, `tech_delete_postgres_copy` | A whole copy beside the live database, and deleting a backup or a copy. The live database cannot be named | `mcp_confirm`. `SUPER_ADMIN` |
+
+`requestPostgresBackupDownload` is refused (`denylist.ts`): its link is the whole database in a file.
+
 ### Social post pictures (`tools/marketing/`)
 
 The actual creatives of Duncit's Facebook and Instagram posts, returned as **native MCP `image`

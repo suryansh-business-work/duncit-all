@@ -16,6 +16,7 @@ import MediaOrganizerMovedPage from './pages/media-organizer';
 import AccountDeletionsPage from './pages/account-deletions';
 import DbBackupsPage from './pages/database/backups';
 import DbInfoPage from './pages/database/info';
+import PostgresPage from './pages/database/postgres';
 import RateLimitSystemsPage from './pages/rate-limiting/systems';
 import RateLimitRulesPage from './pages/rate-limiting/rules';
 import RateLimitBlockedPage from './pages/rate-limiting/blocked';
@@ -95,6 +96,7 @@ export default function App() {
         <Route path="/database" element={<Navigate to="/database/info" replace />} />
         <Route path="/database/info" element={authed(<DbInfoPage />)} />
         <Route path="/database/backups" element={authed(<DbBackupsPage />)} />
+        <Route path="/database/postgresql" element={authed(<PostgresPage />)} />
         <Route path="/database/data-clone" element={authed(<DataClonePage />)} />
         {/* The Media Organizer moved to the Uploads console; the old address says so and links there. */}
         <Route path="/database/media-organizer" element={authed(<MediaOrganizerMovedPage />)} />

@@ -207,6 +207,7 @@ const CLOCK_TIME = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 /** A Slack channel id or name. See regex.mjs for the full note. */
 const SLACK_CHANNEL = /^#?[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/;
 const VENUE_TABLE_LABEL = /^[A-Za-z0-9][A-Za-z0-9 _-]*$/;
+const DATABASE_COPY_NAME = /^[a-z0-9][a-z0-9_]{0,39}$/;
 /**
  * A hex colour as design data stores it: `#rgb` or `#rrggbb` (case-insensitive).
  * No alpha form — a festive look fades colours itself — and no named colours.
@@ -350,6 +351,7 @@ module.exports = {
   CLOCK_TIME,
   SLACK_CHANNEL,
   VENUE_TABLE_LABEL,
+  DATABASE_COPY_NAME,
   HEX_COLOR,
   SVG_PATH_DATA,
   SOCIAL_HANDLE,
@@ -417,6 +419,7 @@ module.exports = {
   isClockTime: (v) => CLOCK_TIME.test(v),
   isSlackChannel: (v) => SLACK_CHANNEL.test(v),
   isVenueTableLabel: (v) => VENUE_TABLE_LABEL.test(v),
+  isDatabaseCopyName: (v) => DATABASE_COPY_NAME.test(v),
   isHexColor: (v) => HEX_COLOR.test(v),
   isSvgPathData: (v) => SVG_PATH_DATA.test(v),
   isSocialHandle: (v) => SOCIAL_HANDLE.test(v),

@@ -1322,6 +1322,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       // payment log and order-level refunds. Round Offs spans every checkout.
       roundOffs: 'Round Offs',
       podShop: 'Pod Shop',
+      postgresql: 'PostgreSQL',
       ecommPetStore: 'Ecomm (Pet Store)',
       orderRefunds: 'Order Refunds',
       paymentRelease: 'Payment Release',

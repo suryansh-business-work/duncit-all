@@ -76,6 +76,7 @@ import { startPayrollScheduler } from '@modules/hr/payroll/payroll.scheduler';
 import { startPayoutSweep } from '@modules/finance/payout/payout.sweep';
 import { startHrExitSweepScheduler } from '@modules/hr/employee/employee.exitSweep';
 import { startDbBackupScheduler } from '@modules/platform/dbBackup/dbBackup.scheduler';
+import { startPostgresBackupScheduler } from '@modules/platform/postgresAdmin/postgresAdmin.scheduler';
 import { startAppStoreReleaseScheduler } from '@modules/platform/appBuild/appStoreRelease.scheduler';
 import { startStoreReleaseScheduler } from '@modules/platform/appBuild/storeRelease.scheduler';
 import { startBuildRetentionScheduler } from '@modules/platform/appBuild/appBuild.retention.scheduler';
@@ -96,6 +97,7 @@ import { startAccountLockRefresh } from '@modules/access/accountDeletion/account
 import { startSessionSealRefresh } from '@modules/access/auth/session-seal';
 import { startPolicyVersionRefresh } from '@modules/portals/portalSecurity/portalSecurity.policy';
 import { buildDbBackupRouter } from '@modules/platform/dbBackup/dbBackup.router';
+import { POSTGRES_BACKUPS_PATH, buildPostgresBackupRouter } from '@modules/platform/postgresAdmin/postgresAdmin.router';
 import { buildTicketRouter } from '@modules/pods/ticket/ticket.router';
 import { buildAgreementRouter } from '@modules/venues/venueOffer/venueOffer.agreement.document';
 import { buildEmailAssetsRouter } from '@services/email/emailAssets.router';
@@ -1001,6 +1003,7 @@ async function bootstrap() {
   // admin-configured window has passed (Tech > Database > Backups; off until
   // an operator turns it on) and prunes past the keep-last count.
   startDbBackupScheduler();
+  startPostgresBackupScheduler();
 
   // App Store pushes: an upload, then Apple's processing, then the listing and
   // the review submission — longer than any request, and longer than a deploy.
@@ -1392,6 +1395,7 @@ async function bootstrap() {
   // is this route, behind a signed link that names one backup and lives for
   // minutes. See dbBackup.router.ts.
   app.use('/db-backups', buildDbBackupRouter());
+  app.use(POSTGRES_BACKUPS_PATH, buildPostgresBackupRouter());
 
   // The ticket PDF for a WhatsApp booking confirmation. AiSensy fetches a
   // document header from a URL on its own servers, so the file has to be

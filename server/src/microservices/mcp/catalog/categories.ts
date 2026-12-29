@@ -510,6 +510,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   packageUpdatesTypeDefs: 'tech',
   dataCloneTypeDefs: 'tech',
   dbBackupTypeDefs: 'tech',
+  postgresAdminTypeDefs: 'tech',
   dnsTypeDefs: 'tech',
   sslTypeDefs: 'tech',
   // Tech > Security > Login verifications. Only the masked log tables reach an

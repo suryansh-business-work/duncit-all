@@ -100,6 +100,7 @@ export const appConfig = {
           children: [
             { label: 'Info', labelKey: 'shell.nav.info', to: '/database/info', icon: 'info' },
             { label: 'Backups', labelKey: 'shell.nav.backups', to: '/database/backups', icon: 'backup' },
+            { label: 'PostgreSQL', labelKey: 'shell.nav.postgresql', to: '/database/postgresql', icon: 'storage' },
             { label: 'Data Clone', labelKey: 'shell.nav.dataClone', to: '/database/data-clone', icon: 'warehouse' },
             // Moved to the Uploads console (uploads.duncit.com, /organizer); this
             // entry opens the page that says so and links there.

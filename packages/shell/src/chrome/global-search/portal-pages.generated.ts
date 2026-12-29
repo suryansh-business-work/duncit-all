@@ -483,6 +483,7 @@ export const PORTAL_PAGES: readonly ManifestPage[] = [
   {"portal":"tech","path":"/server/terminal","label":"Terminal","labelKey":"shell.nav.terminal","section":"Infrastructure › Server"},
   {"portal":"tech","path":"/database/info","label":"Info","labelKey":"shell.nav.info","section":"Infrastructure › Database"},
   {"portal":"tech","path":"/database/backups","label":"Backups","labelKey":"shell.nav.backups","section":"Infrastructure › Database"},
+  {"portal":"tech","path":"/database/postgresql","label":"PostgreSQL","labelKey":"shell.nav.postgresql","section":"Infrastructure › Database"},
   {"portal":"tech","path":"/database/data-clone","label":"Data Clone","labelKey":"shell.nav.dataClone","section":"Infrastructure › Database"},
   {"portal":"tech","path":"/database/media-organizer","label":"Media Organizer","labelKey":"shell.nav.mediaOrganizer","section":"Infrastructure › Database"},
   {"portal":"tech","path":"/domain/overview","label":"Overview","labelKey":"shell.nav.overview","section":"Infrastructure › Domain"},

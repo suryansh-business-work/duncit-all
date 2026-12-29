@@ -14,7 +14,7 @@ import { paymentsDb } from '../../financeDb.client';
 import { copyCollection } from '../../financeDb.copy';
 import { migrateFinanceDb } from '../../financeDb.migrate';
 import { COPY_SOURCES } from '../../financeDb.sources';
-import { RECORDS, allCounted, askTheSwitchAgain } from '../../financeDb.together';
+import { RECORDS, allCopied, allCounted, askTheSwitchAgain } from '../../financeDb.together';
 import { seedPayment, wipe } from './financeDb.seed';
 
 useReplicaSet();
@@ -35,6 +35,7 @@ beforeEach(async () => {
   await wipe(ask);
 });
 afterEach(async () => {
+  await allCopied();
   await allCounted();
   jest.restoreAllMocks();
 });
@@ -88,7 +89,7 @@ describe('the rules', () => {
   });
 
   it('gives no more back of an order or a rental than it cost, and sells one plan for one payment', async () => {
-    const order = (total: number, refund?: number) => add('productorders', { order_no: String(id()), total, ...(refund && { refund: { status: 'PROCESSED', amount: refund } }) });
+    const order = (total: number, refund?: number) => add('productorders', { payment_id: id(), order_no: String(id()), total, ...(refund && { refund: { status: 'PROCESSED', amount: refund } }) });
     const sentBack = (order_id: string, amount: number) => add('podshopreturns', { return_no: String(id()), order_id: new Types.ObjectId(order_id), refund: { status: 'PROCESSED', amount } });
     const whole = await order(100);
     await sentBack(whole, 60);
@@ -182,9 +183,10 @@ describe('a transaction that breaks one', () => {
   it('does not happen when a record does not fit its table', async () => {
     await turn(true);
     const [withdrawal] = await WalletWithdrawalModel.create([{ withdrawal_id: 'W1', user_id: new Types.ObjectId(), amount: 100, scheduled_for: new Date() }]);
+    await allCopied();
     await expect(withTransaction((session) => WalletWithdrawalModel.updateOne({ _id: withdrawal._id }, { $set: { amount: -1 } }, { session }))).rejects.toMatchObject(REFUSED);
     expect((await WalletWithdrawalModel.findById(withdrawal._id))?.amount).toBe(100);
-    expect(await ask('SELECT id FROM finance.withdrawal')).toEqual([]);
+    expect(await ask('SELECT amount_paise::int AS paise FROM finance.withdrawal')).toEqual([{ paise: 10_000 }]);
   }, 20_000);
 
   it('lets one of two refunds asked for at the same moment through', async () => {

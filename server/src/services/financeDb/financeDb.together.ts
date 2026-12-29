@@ -3,8 +3,8 @@ import mongoose, { Types, type ClientSession } from 'mongoose';
 import { logs } from '@observability/log';
 import { accompany, companionOf, followTouched, type Touched } from '@utils/mongoTransaction';
 import { toPaise } from '@utils/money';
-import { financeDbConfigured, openFinanceTransaction, paymentsDb, type FinanceTransaction } from './financeDb.client';
-import { brokenRules, copyFromTransaction, lockForWriting } from './financeDb.copy';
+import { financeDb, financeDbConfigured, openFinanceTransaction, paymentsDb, type FinanceTransaction } from './financeDb.client';
+import { brokenRules, copyAlone, copyFromTransaction, lockForWriting } from './financeDb.copy';
 import { UNDOES, type Holder } from './financeDb.ledger';
 import { postMovement, type Posting } from './financeDb.post';
 import { keepOutcome } from './financeDb.shadow';
@@ -40,7 +40,11 @@ export interface WrittenMovement extends Pick<Posting, 'direction' | 'floor'> {
 
 /** How long the switch is not looked at again after it was found off. */
 const OFF_MS = 10_000;
-/** How long PostgreSQL is left alone after it failed, so that no payment waits for it again and again. */
+/**
+ * How long PostgreSQL is left alone after it failed, so that no payment waits for
+ * it again and again: a moment at first, twice as long each time it fails again.
+ */
+const FIRST_AWAY_MS = 1_000;
 const AWAY_MS = 30_000;
 
 /** How often what PostgreSQL disagrees with is tried again: the copy may be in the middle of bringing something earlier. */
@@ -50,14 +54,20 @@ export const TRY_AGAIN_MS = 250;
 const LAST_MOVEMENTS = 50;
 
 let quietUntil = 0;
+let awayMs = FIRST_AWAY_MS;
 /** The same for a balance that is read: PostgreSQL may take part in the writing and not decide. */
 let readsQuietUntil = 0;
 /** How often PostgreSQL has disagreed with each transaction under way. */
 const refusals = new WeakMap<ClientSession, number>();
 
+/** The same for records written outside a transaction. */
+let aloneQuietUntil = 0;
+
 /** Look at the switch at once, however recently it was found off. For tests. */
 export function askTheSwitchAgain(): void {
   quietUntil = 0;
+  awayMs = FIRST_AWAY_MS;
+  aloneQuietUntil = 0;
   readsQuietUntil = 0;
 }
 
@@ -166,6 +176,7 @@ class Beside {
     this.open = false;
     try {
       await this.tx.commit();
+      awayMs = FIRST_AWAY_MS;
       if (this.written > 0) countLater(TOGETHER, this.differs, this.written);
       if (this.copied > 0) countLater(RECORDS, this.broken, this.copied);
     } catch (error) {
@@ -181,7 +192,11 @@ class Beside {
 }
 
 function leaveAlone(error: unknown): void {
-  quietUntil = Date.now() + AWAY_MS;
+  // Those that were under way together fail together: that is one failure.
+  if (Date.now() >= quietUntil) {
+    quietUntil = Date.now() + awayMs;
+    awayMs = Math.min(awayMs * 2, AWAY_MS);
+  }
   readsQuietUntil = quietUntil;
   logs.server.error('financeDb', 'writeTogether', { error, msg: 'PostgreSQL did not follow a transaction; the copy brings it later' });
 }
@@ -263,6 +278,28 @@ async function besideOf(session: ClientSession): Promise<Beside | null> {
   }
 }
 
+/** At most this many are copied at once; the rest is left to the copy, which comes within a second anyway. */
+const MAX_ALONE = 5;
+const alone = new Set<Promise<void>>();
+
+/** Resolves once every record written outside a transaction so far has been copied. For tests. */
+export async function allCopied(): Promise<void> {
+  await Promise.all(alone);
+}
+
+async function copyWrittenAlone(collection: string, ids: readonly unknown[]): Promise<void> {
+  const source = COPY_SOURCES.find((one) => one.collection === collection);
+  if (!source) return;
+  try {
+    const { rows } = await financeDb().query("SELECT FROM finance.write_switch WHERE flow = 'records' AND together");
+    if (rows.length === 0) aloneQuietUntil = Date.now() + OFF_MS;
+    else countLater(RECORDS, await copyAlone(source, ids), ids.length);
+  } catch (error) {
+    aloneQuietUntil = Date.now() + AWAY_MS;
+    logs.server.warn('financeDb', 'writeTogether', { error, collection, msg: 'PostgreSQL did not follow a record; the copy brings it later' });
+  }
+}
+
 followTouched({
   wanted: () => financeDbConfigured() && Date.now() >= quietUntil,
   async copy(session, records) {
@@ -270,6 +307,11 @@ followTouched({
     if (!beside?.on.records) return;
     const wrong = await beside.copy(session, records);
     if (wrong && beside.on.rules) await refuse(session, beside, wrong, RULE);
+  },
+  alone(collection, ids) {
+    if (Date.now() < aloneQuietUntil || alone.size >= MAX_ALONE) return;
+    const copied = copyWrittenAlone(collection, ids).finally(() => alone.delete(copied));
+    alone.add(copied);
   },
 });
 

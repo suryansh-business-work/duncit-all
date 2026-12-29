@@ -109,6 +109,8 @@ export type Touched = ReadonlyMap<string, ReadonlySet<unknown>>;
 export interface TouchedFollower {
   wanted(): boolean;
   copy(session: ClientSession, records: Touched): Promise<void>;
+  /** Records written outside any transaction. Nobody waits for what is done with them, and it may not fail. */
+  alone(collection: string, ids: readonly unknown[]): void;
 }
 
 let follower: TouchedFollower | undefined;
@@ -133,6 +135,14 @@ export function touch(session: MaybeSession, collection: string, id: unknown): v
   records.set(collection, (records.get(collection) ?? new Set()).add(id));
   touched.set(session, { by, records });
 }
+
+/** Tell that these records were just written on their own, outside a transaction. */
+export function touchAlone(collection: string, ids: readonly unknown[]): void {
+  if (ids.length > 0 && follower?.wanted()) follower.alone(collection, ids);
+}
+
+/** Whether somebody wants to know what is written outside a transaction. */
+export const followsAlone = (): boolean => follower?.wanted() === true;
 
 async function copyTouched(session: ClientSession): Promise<void> {
   const written = touched.get(session);

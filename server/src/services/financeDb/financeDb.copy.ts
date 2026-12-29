@@ -1,15 +1,24 @@
 import { createHash } from 'node:crypto';
 import mongoose, { Types, type ClientSession } from 'mongoose';
-import type { PoolClient } from 'pg';
+import type { ClientBase, PoolClient } from 'pg';
 import { logs } from '@observability/log';
 import { asFinanceDbOwner, financeDb, inFinanceTransaction } from './financeDb.client';
 import { SQL_TYPE, readColumn } from './financeDb.columns';
 import type { CopySource, CopyTable, MongoRecord } from './financeDb.table';
 
-/** Records read and written together. */
-const BATCH = 200;
+/** Records read and written together. Few enough that a payment waiting for them hardly notices. */
+const BATCH = 50;
 /** Copies of one collection take turns, wherever they run. */
 const COPY_LOCK = 7_301_002;
+/** And so do two writers of one record. */
+const RECORD_LOCK = 7_301_003;
+/** How long the copy only goes when no payment is writing, and how soon it looks again. */
+const STEP_ASIDE_MS = 2_000;
+const LOOK_AGAIN_MS = 20;
+/** After that it queues, and payments behind it: never for longer than this at a time. */
+const QUEUE_MS = 200;
+/** PostgreSQL's code for a lock that was not given in time. */
+const NOT_IN_TIME = '55P03';
 /** The kinds of PostgreSQL error that are about the row itself: bad data, a broken rule, the same row twice. */
 const ABOUT_THE_ROW = new Set(['22', '23', '21']);
 
@@ -149,7 +158,7 @@ function refusal(error: unknown): Pick<Problem, 'field' | 'problem'> | null {
   return { field: [table, column ?? constraint].filter(Boolean).join('.') || 'record', problem: `PostgreSQL refused the record (${code})` };
 }
 
-const inSavepoint = async <T>(db: PoolClient, work: () => Promise<T>): Promise<T> => {
+const inSavepoint = async <T>(db: ClientBase, work: () => Promise<T>): Promise<T> => {
   await db.query('SAVEPOINT attempt');
   try {
     const result = await work();
@@ -199,10 +208,34 @@ export async function lockForWriting(db: PoolClient, collections: readonly strin
 }
 
 /**
+ * Two who write the same record here take turns. Whoever reads MongoDB after this
+ * lock and writes before it is given back can never put an older record over a newer one.
+ */
+async function lockRecords(db: PoolClient, ids: readonly unknown[]): Promise<void> {
+  const inOrder = ids.map(String).sort((a, b) => a.localeCompare(b));
+  await db.query('SELECT pg_advisory_xact_lock($1, hashtext(id)) FROM unnest($2::text[]) AS id', [RECORD_LOCK, inOrder]);
+}
+
+/**
+ * Copy records that were written outside a transaction, at once instead of when the copy comes by.
+ * Answers what is wrong with them, if anything.
+ */
+export async function copyAlone(source: CopySource, ids: readonly unknown[]): Promise<string[]> {
+  return inFinanceTransaction(async (db) => {
+    await lockForWriting(db, [source.collection]);
+    await lockRecords(db, ids);
+    const records = await mongoCollection(source).find({ _id: { $in: ids as Types.ObjectId[] } }).toArray();
+    const { refused } = await writeRecords(db, source, records, 'payment');
+    return [...refused, ...(await brokenRules(db, ids.map(String)))];
+  });
+}
+
+/**
  * Copy these records as the transaction that is writing them sees them, before it ends. Lock the collection for writing first.
  * Returns those PostgreSQL did not take.
  */
 export async function copyFromTransaction(db: PoolClient, source: CopySource, ids: readonly unknown[], session: ClientSession): Promise<string[]> {
+  await lockRecords(db, ids);
   const records = await mongoCollection(source).find({ _id: { $in: ids as Types.ObjectId[] } }, { session }).toArray();
   return (await writeRecords(db, source, records, 'payment')).refused;
 }
@@ -219,10 +252,39 @@ export async function brokenRules(db: PoolClient, ids: readonly string[]): Promi
   return rows.map(({ record_id, rule }) => `${record_id}: ${rule}`);
 }
 
+/**
+ * Wait for the turn of the copy. Whoever merely queues for this lock already holds
+ * up every payment that comes after, so the copy lets them go first, and queues
+ * only when they leave it no gap.
+ */
+async function takeTurn(db: ClientBase, collection: string): Promise<void> {
+  const queueFrom = Date.now() + STEP_ASIDE_MS;
+  for (;;) {
+    const { rows } = await db.query<{ ours: boolean }>('SELECT pg_try_advisory_xact_lock($1, hashtext($2)) AS ours', [COPY_LOCK, collection]);
+    if (rows[0].ours || (Date.now() >= queueFrom && (await queueForTurn(db, collection)))) return;
+    await new Promise((resolve) => setTimeout(resolve, LOOK_AGAIN_MS));
+  }
+}
+
+/** Whether the turn came within `QUEUE_MS`. */
+async function queueForTurn(db: ClientBase, collection: string): Promise<boolean> {
+  try {
+    await inSavepoint(db, async () => {
+      await db.query(`SET LOCAL lock_timeout = ${QUEUE_MS}`);
+      await db.query('SELECT pg_advisory_xact_lock($1, hashtext($2))', [COPY_LOCK, collection]);
+      await db.query('SET LOCAL lock_timeout TO DEFAULT');
+    });
+    return true;
+  } catch (error) {
+    if ((error as { code?: string }).code !== NOT_IN_TIME) throw error;
+    return false;
+  }
+}
+
 /** One batch at a time per collection, read only once it is our turn: an older reading can then never overwrite a newer one. */
 const inTurn = <T>(source: CopySource, work: (db: PoolClient) => Promise<T>): Promise<T> =>
   inFinanceTransaction(async (db) => {
-    await db.query('SELECT pg_advisory_xact_lock($1, hashtext($2))', [COPY_LOCK, source.collection]);
+    await takeTurn(db, source.collection);
     return work(db);
   });
 
@@ -252,7 +314,7 @@ async function writeAsTheyAre(source: CopySource, ids: readonly unknown[]): Prom
 async function removeRecords(source: CopySource, ids: readonly string[]): Promise<void> {
   await asFinanceDbOwner(async (db) => {
     await db.query('BEGIN');
-    await db.query('SELECT pg_advisory_xact_lock($1, hashtext($2))', [COPY_LOCK, source.collection]);
+    await takeTurn(db, source.collection);
     for (const { name, parent } of [...source.tables].reverse()) await db.query(`DELETE FROM ${name} WHERE ${parent} = ANY ($1)`, [ids]);
     await db.query('DELETE FROM restricted.source_document WHERE collection = $1 AND id = ANY ($2)', [source.collection, ids]);
     await db.query('DELETE FROM finance.migration_exception WHERE collection = $1 AND record_id = ANY ($2)', [source.collection, ids]);

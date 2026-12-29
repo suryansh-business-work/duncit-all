@@ -1,27 +1,42 @@
-import type { Document, Schema } from 'mongoose';
-import { followsTouched, touch } from './mongoTransaction';
+import mongoose, { type ClientSession, type Document, type Schema } from 'mongoose';
+import { followsAlone, followsTouched, touch, touchAlone } from './mongoTransaction';
+
+type MaybeSession = ClientSession | null | undefined;
+
+/** These records were written: PostgreSQL gets them with their transaction, or at once when they have none. */
+function written(session: MaybeSession, collection: string, ids: readonly unknown[]): void {
+  if (session) ids.forEach((id) => touch(session, collection, id));
+  else touchAlone(collection, ids);
+}
+
+/** The records an update is about, asked for before it runs, since it does not say afterwards which they were. */
+const ABOUT = new WeakMap<object, unknown[]>();
 
 /**
- * For the schema of a financial record: whatever a transaction writes of it is
- * remembered, so that PostgreSQL can get the same records before the transaction
- * ends. A write outside a transaction is left to the copy that follows MongoDB,
- * and so is a delete or a `bulkWrite`.
+ * For the schema of a financial record: whatever is written of it is remembered,
+ * so that PostgreSQL gets the same records before the transaction ends, or right
+ * after a write that is in none. A delete and a `bulkWrite` are left to the copy
+ * that follows MongoDB.
  */
 export function copiedInTransaction(schema: Schema): void {
   schema.post('save', function () {
-    touch(this.$session(), this.collection.name, this._id);
+    written(this.$session(), this.collection.name, [this._id]);
   });
   schema.post('insertMany', function (docs: Document[]) {
-    for (const doc of docs) touch(doc.$session(), doc.collection.name, doc._id);
+    if (docs.length > 0) written(docs[0].$session(), docs[0].collection.name, docs.map(({ _id }) => _id));
   });
   schema.post('findOneAndUpdate', function (doc: { _id?: unknown } | null) {
-    touch(this.getOptions().session, this.model.collection.name, doc?._id);
+    if (doc?._id) written(this.getOptions().session, this.model.collection.name, [doc._id]);
   });
-  // These do not say which records they changed, so that is asked first.
   schema.pre(['updateOne', 'updateMany'], { document: false, query: true }, async function () {
     const { session } = this.getOptions();
-    if (!followsTouched(session)) return;
-    const found = await this.model.find(this.getFilter(), { _id: 1 }, { session }).lean();
-    for (const { _id } of found) touch(session, this.model.collection.name, _id);
+    if (!(session ? followsTouched(session) : followsAlone())) return;
+    const { _id } = this.getFilter();
+    // Most updates name their record; the others are asked which ones they are about.
+    const about = _id instanceof mongoose.Types.ObjectId ? [{ _id }] : await this.model.find(this.getFilter(), { _id: 1 }, { session }).lean();
+    ABOUT.set(this, about.map((record) => record._id));
+  });
+  schema.post(['updateOne', 'updateMany'], { document: false, query: true }, function () {
+    written(this.getOptions().session, this.model.collection.name, ABOUT.get(this) ?? []);
   });
 }

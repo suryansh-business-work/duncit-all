@@ -105,8 +105,10 @@ docker exec duncit-postgres psql -U postgres -d finance_staging \
 
 - MongoDB still decides, unless `decides` is on too (below). When PostgreSQL is away, or comes to another
   balance, only its part is undone, the payment goes on, and the copy brings the movement. After a failure
-  PostgreSQL is left alone for 30 seconds.
+  PostgreSQL is left alone for one second, and twice as long each time it fails again, up to 30 seconds.
 - A payment waits at most about one second for a PostgreSQL that does not answer.
+- The copy lets payments go first. Only when they leave it no gap for two seconds does it queue, and then for at
+  most 0.2 seconds at a time, because every payment that comes after it has to wait too.
 - A whole booking (seats, ticket, order, rental, coupon and coins) takes about 7 ms longer with both switches on.
   Counting, and whatever the copy checks again anyway, is left out of the payment.
 - The row `movements written together` of `finance.shadow_read` counts them; `finance.shadow_difference`
@@ -115,7 +117,9 @@ docker exec duncit-postgres psql -U postgres -d finance_staging \
 The row `records` of the same table does this for every other financial record a transaction writes: payments,
 refunds, releases, withdrawals, orders, rentals, venue plans and payroll. They are copied as the transaction
 leaves them, just before it ends, and counted in the row `records written together`. What is written outside a
-transaction still comes with the copy. A new financial model takes part with
+transaction is copied right after, in the background, so nobody waits for it; it is held against the rules too,
+but it has already happened. Deletes and `bulkWrite` still come with the copy, and so do records when more than
+five are on their way at once. A new financial model takes part with
 `schema.plugin(copiedInTransaction)`.
 
 ### PostgreSQL has the last word
@@ -145,7 +149,7 @@ wallet. It is always empty; the daily check `rules: records that break a rule of
   does a record that does not fit its table. The person reads that the amounts do not add up (`MONEY_RULE_BROKEN`).
 - Before turning it on, look at `SELECT * FROM finance.broken_rule`: a record that is already there can no
   longer be changed in a transaction until it is put right.
-- What is written outside a transaction is only seen by the daily check.
+- What is written outside a transaction is never stopped, only counted and named.
 - A new rule is a new migration that replaces the view. It must be one the code already keeps.
 
 ## Load and crash test

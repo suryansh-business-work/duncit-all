@@ -120,7 +120,18 @@ export const REPLAY = 'movements posted again';
 
 async function compareReplay(accountId: string): Promise<string[]> {
   const { posted, differs } = await replayAccount(accountId);
-  await keepOutcome(REPLAY, accountId.split(':')[1], differs, posted);
+  await keepOutcome(REPLAY, ownerOf(accountId), differs, posted);
+  return differs;
+}
+
+/** The person of `USER:<id>:WALLET:INR`. */
+const ownerOf = (accountId: string): string => accountId.split(':')[1];
+
+/** One record that cannot be read must not end the sweep for everybody after it: it is kept as a difference. */
+async function notCompared(query: string, userId: string, error: unknown): Promise<string[]> {
+  logs.server.error('financeDb', 'shadowRead', { query, error, msg: 'A money question could not be compared' });
+  const differs = ['could not be compared'];
+  await keepOutcome(query, userId, differs);
   return differs;
 }
 
@@ -143,15 +154,20 @@ export async function sweepWhatIsDue(reads: readonly ShadowRead[], keepGoing: ()
   const { rows } = await financeDb().query<{ query: string }>(`SELECT query FROM finance.shadow_read WHERE last_sweep_at > now() - interval '1 day'`);
   const fresh = new Set(rows.map(({ query }) => query));
   const sweeps = [
-    ...reads.map((read) => ({ query: read.query, about: () => peopleOf(read), compare: (userId: string) => compareAnswer(read, userId, undefined, lagMs) })),
-    { query: REPLAY, about: accountsToReplay, compare: compareReplay },
+    ...reads.map((read) => ({
+      query: read.query,
+      about: () => peopleOf(read),
+      compare: (userId: string) => compareAnswer(read, userId, undefined, lagMs),
+      person: (userId: string) => userId,
+    })),
+    { query: REPLAY, about: accountsToReplay, compare: compareReplay, person: ownerOf },
   ];
-  for (const { query, about, compare } of sweeps) {
+  for (const { query, about, compare, person } of sweeps) {
     if (fresh.has(query)) continue;
     let differed = 0;
     for (const who of await about()) {
       if (!keepGoing()) return;
-      const differs = await compare(who);
+      const differs = await compare(who).catch((error: unknown) => notCompared(query, person(who), error));
       if (differs.length > 0) differed += 1;
       if (differed >= ENOUGH_DIFFERENCES) break;
     }

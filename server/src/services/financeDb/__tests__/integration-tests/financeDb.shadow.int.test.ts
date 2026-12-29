@@ -172,6 +172,32 @@ describe('the daily sweep', () => {
     expect(await kept()).toBeUndefined();
   });
 
+  it('says when one record cannot be read, and still asks for everybody else', async () => {
+    const error = jest.spyOn(logs.server, 'error').mockImplementation(() => undefined);
+    const other = String(new Types.ObjectId());
+    await Promise.all([inMongo(1), inPostgres(1), inMongo(2, other), inPostgres(2, other)]);
+    const broken = { ...myCoins, ask: async (userId: string) => (userId === other ? Promise.reject(new Error('no date')) : 1) };
+    await sweepWhatIsDue([broken], () => true, 0);
+    expect(await kept()).toMatchObject({ compared: '2', differed: '1', last_sweep_at: expect.any(Date) });
+    expect(await differences()).toEqual([{ query: 'myCoins', user_id: other, fields: 'could not be compared' }]);
+    expect(error).toHaveBeenCalledWith('financeDb', 'shadowRead', expect.objectContaining({ query: 'myCoins', error: expect.objectContaining({ message: 'no date' }) }));
+  });
+
+  it('fails when PostgreSQL is away, so that it is made again', async () => {
+    jest.spyOn(logs.server, 'error').mockImplementation(() => undefined);
+    await inMongo(1);
+    const { financeDb } = client;
+    let asked = 0;
+    jest.spyOn(client, 'financeDb').mockImplementation(() => {
+      asked += 1;
+      if (asked > 1) throw new Error('PostgreSQL is away');
+      return financeDb();
+    });
+    await expect(sweepWhatIsDue([myCoins], () => true, 0)).rejects.toThrow('PostgreSQL is away');
+    jest.restoreAllMocks();
+    expect(await kept()).toBeUndefined();
+  });
+
   it('moves on when everyone gets a different answer', async () => {
     await mongoose.connection.collection(COINS).insertMany(Array.from({ length: 25 }, () => ({ user_id: new Types.ObjectId(), coins: 1 })));
     await sweepWhatIsDue([myCoins], () => true, 0);

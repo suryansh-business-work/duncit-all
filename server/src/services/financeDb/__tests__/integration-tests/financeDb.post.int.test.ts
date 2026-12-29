@@ -138,6 +138,11 @@ describe('the rehearsal', () => {
   it('does not hide that PostgreSQL failed', async () => {
     await ask('ALTER TABLE finance.journal_line ADD CONSTRAINT closed CHECK (false) NOT VALID');
     await expect(replayAccount(WALLET)).rejects.toThrow('closed');
+    const error = jest.spyOn(logs.server, 'error').mockImplementation(() => undefined);
+    jest.spyOn(logs.server, 'warn').mockImplementation(() => undefined);
+    await sweepWhatIsDue([], () => true);
     await ask('ALTER TABLE finance.journal_line DROP CONSTRAINT closed');
+    expect(error).toHaveBeenCalledTimes(2);
+    expect(await ask('SELECT DISTINCT user_id, fields FROM finance.shadow_difference')).toEqual([{ user_id: String(user), fields: 'could not be compared' }]);
   });
 });

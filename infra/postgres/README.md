@@ -11,7 +11,7 @@ over, one at a time.
 | On the host | `/opt/duncit-postgres` (`stack` is a copy of this folder; `data` and `admin` are made there) |
 | Network | `duncit-staging_default` only, so production cannot reach it. Host port on loopback only |
 | Limits | 1.5 GB memory, 2 CPUs, 60 connections |
-| Web view | `https://sql.duncit.com`, behind a login, read only |
+| Web view | `https://sql.duncit.com` and `https://staging.sql.duncit.com`, behind one login, read only. Both show staging until production has a database |
 | Backups | `/opt/duncit-postgres-backups`, nightly, 14 days |
 
 ## Who can do what
@@ -46,9 +46,10 @@ password and puts the grants back.
 For the web address, add an A record `sql`, then:
 
 ```bash
-cp nginx/sql.duncit.com.conf /etc/nginx/sites-enabled/   # the first time, without the certbot lines
+cp nginx/sql.duncit.com.conf nginx/staging.sql.duncit.com.conf /etc/nginx/sites-enabled/   # the first time, without the certbot lines
 nginx -t && systemctl reload nginx
 certbot --nginx -d sql.duncit.com --redirect
+certbot --nginx -d staging.sql.duncit.com --redirect
 ```
 
 ## Where the passwords are
@@ -135,12 +136,14 @@ five are on their way at once. A new financial model takes part with
 - While `records` is on as well, every list of financial records (payments, refunds, releases, withdrawals, transfers,
   expenses, gift cards, orders, returns, rentals, backouts, payroll) is searched, filtered and sorted here too, and
   handed out from `restricted.source_document` exactly as MongoDB had it. MongoDB answers a question that cannot be
-  said in SQL with the same meaning, such as the orders of one brand, and every question for ten seconds after a
+  said in SQL with the same meaning, and every question for ten seconds after a
   delete or a write that comes only with the copy, so nobody sees what they have just changed as it was before.
   Coins, wallet and gift card movements are still listed from MongoDB.
 - With the same two switches, every other read of those records made by a GraphQL query comes from here as well
   (`financeDb.look.ts`), over connections of its own that nobody waits for longer than 300 ms. A mutation, a webhook, a
-  job, a totals pipeline and anything inside a transaction read MongoDB, so a payment is never decided on this copy.
+  job and anything inside a transaction read MongoDB, so a payment is never decided on this copy.
+- The totals such a query adds up (`aggregate`) are said in SQL by `financeDb.totals.ts` when that can be done with the
+  same meaning. MongoDB still adds up what joins other collections, such as the best sellers of the store.
 
 ### PostgreSQL has the last word
 
@@ -184,7 +187,7 @@ There is one PostgreSQL container for every environment. Once production uses it
 ## Remove
 
 ```bash
-rm /etc/nginx/sites-enabled/sql.duncit.com.conf && systemctl reload nginx
+rm /etc/nginx/sites-enabled/{sql,staging.sql}.duncit.com.conf && systemctl reload nginx
 rm /etc/cron.d/duncit-postgres-backup /opt/duncit-staging/postgres.env
 docker compose down         # the data stays in /opt/duncit-postgres/data
 ```

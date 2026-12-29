@@ -1,5 +1,5 @@
 import { PaymentModel } from '@modules/finance/payment/payment.model';
-import { reportFromPostgres } from '@services/financeDb/financeDb.reports';
+import { reportFromPostgres, reportRows } from '@services/financeDb/financeDb.reports';
 import { ExpenseModel } from '@modules/finance/expense/expense.model';
 import { UserModel } from '@modules/access/user/user.model';
 import { PodModel } from '@modules/pods/pod/pod.model';
@@ -74,13 +74,22 @@ async function sumPayments(created_at: { $gte: Date; $lte?: Date; $lt?: Date }):
   return { amount: row?.amount ?? 0, fee: row?.fee ?? 0, count: row?.count ?? 0 };
 }
 
-async function sumExpenses(match: Record<string, unknown>): Promise<number> {
-  const [row] = await ExpenseModel.aggregate([
-    { $match: match },
-    { $group: { _id: null, amount: { $sum: '$amount' } } },
-  ]);
+const EXPENSE_SUM = `
+  SELECT coalesce(sum(amount_paise), 0) / 100.0::float8 AS amount FROM finance.expense
+  WHERE date >= $1 AND date <= coalesce($2, 'infinity'::timestamptz) AND date < coalesce($3, 'infinity'::timestamptz)`;
+
+async function sumExpenses(date: { $gte: Date; $lte?: Date; $lt?: Date }): Promise<number> {
+  const [row] = await reportRows(['expenses'], EXPENSE_SUM, [date.$gte, date.$lte, date.$lt], () =>
+    ExpenseModel.aggregate<{ amount: number }>([{ $match: { date } }, { $group: { _id: null, amount: { $sum: '$amount' } } }])
+  );
   return row?.amount ?? 0;
 }
+
+const STATUS_COUNTS = 'SELECT status AS _id, count(*) AS n FROM finance.payment WHERE created_at BETWEEN $1 AND $2 GROUP BY status';
+/** Buyers with more than one payment that succeeded. */
+const RETURNING = `
+  SELECT count(*) AS n FROM (
+    SELECT user_id FROM finance.payment WHERE status = 'SUCCESS' AND created_at BETWEEN $1 AND $2 GROUP BY user_id HAVING count(*) >= 2) again`;
 
 /**
  * Compute every DB-derivable founder metric for [from, to]. Returns a map of
@@ -96,7 +105,6 @@ export async function computeMetrics(
   const prevTo = new Date(from);
   const prevFrom = new Date(from.getTime() - lenMs);
   const inRange = { created_at: { $gte: from, $lte: to } };
-  const expRange = { date: { $gte: from, $lte: to } };
   const now = new Date();
   const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
   const dayStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
@@ -133,19 +141,23 @@ export async function computeMetrics(
     sumPayments({ $gte: prevFrom, $lte: prevTo }),
     sumPayments({ $gte: monthStart }),
     sumPayments({ $gte: dayStart }),
-    sumExpenses(expRange),
-    sumExpenses({ date: { $gte: prevFrom, $lte: prevTo } }),
-    PaymentModel.aggregate([{ $match: inRange }, { $group: { _id: '$status', n: { $sum: 1 } } }]),
+    sumExpenses(inRange.created_at),
+    sumExpenses({ $gte: prevFrom, $lte: prevTo }),
+    reportRows(['payments'], STATUS_COUNTS, [from, to], () =>
+      PaymentModel.aggregate<{ _id: string; n: number }>([{ $match: inRange }, { $group: { _id: '$status', n: { $sum: 1 } } }])
+    ),
     UserModel.countDocuments({}),
     UserModel.countDocuments({ 'metadata.status': 'ACTIVE' }),
     UserModel.countDocuments({ 'metadata.created_at': { $gte: from, $lte: to } }),
     UserModel.countDocuments({ 'metadata.created_at': { $gte: prevFrom, $lte: prevTo } }),
-    PaymentModel.aggregate([
-      { $match: { status: 'SUCCESS', ...inRange } },
-      { $group: { _id: '$user_id', n: { $sum: 1 } } },
-      { $match: { n: { $gte: 2 } } },
-      { $count: 'n' },
-    ]),
+    reportRows(['payments'], RETURNING, [from, to], () =>
+      PaymentModel.aggregate<{ n: number }>([
+        { $match: { status: 'SUCCESS', ...inRange } },
+        { $group: { _id: '$user_id', n: { $sum: 1 } } },
+        { $match: { n: { $gte: 2 } } },
+        { $count: 'n' },
+      ])
+    ),
     VenueModel.countDocuments({}),
     VenueModel.countDocuments({ is_active: true, status: 'APPROVED' }),
     HostModel.countDocuments({}),
@@ -167,7 +179,7 @@ export async function computeMetrics(
     buckets.map(async (b) => ({ label: b.label, value: (await sumPayments({ $gte: b.start, $lt: b.end })).amount }))
   );
   const expSeries = await Promise.all(
-    buckets.map(async (b) => ({ label: b.label, value: await sumExpenses({ date: { $gte: b.start, $lt: b.end } }) }))
+    buckets.map(async (b) => ({ label: b.label, value: await sumExpenses({ $gte: b.start, $lt: b.end }) }))
   );
 
   const statusMap: Record<string, number> = {};

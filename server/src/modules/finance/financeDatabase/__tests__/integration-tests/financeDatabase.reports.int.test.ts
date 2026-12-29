@@ -1,5 +1,5 @@
 /** Totals and reports answered by PostgreSQL say what MongoDB says, and MongoDB answers whenever PostgreSQL cannot. */
-import { Types } from 'mongoose';
+import mongoose, { Types } from 'mongoose';
 import { useFinancePostgres } from '@test/finance-postgres';
 import { logs } from '@observability/log';
 import { computeMetrics } from '@modules/finance/founder/founder.compute';
@@ -16,7 +16,7 @@ const { ask } = useFinancePostgres();
 const member = new Types.ObjectId();
 const from = new Date('2026-10-01T00:00:00Z');
 const to = new Date('2026-12-31T00:00:00Z');
-const MONEY = ['total_revenue', 'gross_profit', 'aov', 'mrr', 'todays_revenue', 'revenue_growth_pct'];
+const MONEY = ['total_revenue', 'gross_profit', 'aov', 'mrr', 'todays_revenue', 'revenue_growth_pct', 'total_expenses', 'net_profit', 'successful_payments', 'failed_payments', 'returning_customers'];
 let warn: jest.SpyInstance;
 
 const turn = async (decides: boolean) => {
@@ -26,7 +26,9 @@ const turn = async (decides: boolean) => {
   );
   askForReportsAgain();
 };
-const copyPayments = () => copyCollection(COPY_SOURCES.find(({ collection }) => collection === 'payments')!);
+const copyMoney = async () => {
+  for (const source of COPY_SOURCES.filter(({ collection }) => ['payments', 'expenses'].includes(collection))) await copyCollection(source);
+};
 const summary = (who = member, scope: Parameters<typeof paymentUserSummaryService.summary>[2] = null) => paymentUserSummaryService.summary(String(who), false, scope);
 const revenue = async () => {
   const metrics = await computeMetrics(from, to, {});
@@ -51,7 +53,9 @@ beforeEach(async () => {
   await seedPayment({ user_id: member, total: 200, metadata: { refunded_at: '2026-12-02T10:00:00.000Z', refunded_amount: 50.05 }, ...at('2026-09-15T00:00:00Z') });
   await seedPayment({ user_id: member, total: 80, status: 'FAILED', paid_at: null, created_at: from });
   await seedPayment({ total: 1000, platform_fee_amount: 50, ...at(new Date().toISOString()) });
-  await copyPayments();
+  const spent = (day: string, amount: number) => ({ expense_id: `EXP-${day}`, date: new Date(day), amount, created_at: new Date(day) });
+  await mongoose.connection.collection('expenses').insertMany([spent('2026-10-01', 40.4), spent('2026-12-31', 9.6), spent('2026-08-15', 100)]);
+  await copyMoney();
 });
 afterEach(async () => {
   jest.restoreAllMocks();
@@ -62,8 +66,10 @@ afterEach(async () => {
 it('says the same from PostgreSQL as from MongoDB, without asking MongoDB', async () => {
   const before = [await summary(), await revenue()];
   expect(before[0]).toMatchObject({ payment_count: 4, failed_count: 1, paid_total: 1000.09, refund_count: 2, refunded_total: 350.05, coins_redeemed: 20, last_paid_at: '2026-12-01T10:00:00.000Z' });
+  expect(Object.fromEntries(before[1] as [string, { value: number }][])).toMatchObject({ total_expenses: { value: 50 }, failed_payments: { value: 1 }, returning_customers: { value: 1 } });
   await turn(true);
   expect([await summary(), await revenue()]).toEqual(before);
+  expect(await asksMongo(revenue)).toBe(false);
   expect(await asksMongo(summary)).toBe(false);
 });
 

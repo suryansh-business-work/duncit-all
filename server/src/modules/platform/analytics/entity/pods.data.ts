@@ -6,6 +6,8 @@ import { BouncerFeedbackModel } from '@modules/support/bouncer/bouncer.model';
 import { dayKeyExpr, inRange } from './window';
 import { loadHeldPods, loadOutcomes, sumPods, type HeldPod, type PodTotals } from './held-pods';
 import { NO_CITY, type CityScope } from './city';
+import * as sql from './pods.sql';
+import { reportRows } from '@services/financeDb/financeDb.reports';
 
 /**
  * Everything the Pods page reads for ONE period. The page loads it twice —
@@ -59,6 +61,10 @@ async function guestCounts(bookings: readonly BookingRow[], from: Date) {
   return { unique: ids.length, returning: returning.length };
 }
 
+/** One city is a question for MongoDB: PostgreSQL does not know where a pod was. */
+const ticketRows = <Row extends object>(scope: CityScope, question: string, values: readonly unknown[], inMongo: () => Promise<Row[]>) =>
+  scope === NO_CITY ? reportRows(['payments'], question, values, inMongo) : inMongo();
+
 interface SumRow {
   total: number;
   count: number;
@@ -74,10 +80,12 @@ export async function loadPodPeriod(from: Date, to: Date, scope: CityScope = NO_
     PodModel.countDocuments({ created_at: inRange(from, to), ...scope.location }).setOptions({ includeDeleted: true }),
     PodModel.countDocuments({ deleted_at: inRange(from, to), ...scope.location }),
     PodMemberModel.countDocuments(backedOutIn(from, to, scope)),
-    PaymentModel.aggregate<SumRow>([
-      { $match: { target_type: 'POD', status: 'SUCCESS', created_at: inRange(from, to), ...scope.pods } },
-      { $group: { _id: null, total: { $sum: '$total' }, count: { $sum: 1 } } },
-    ]),
+    ticketRows(scope, sql.TICKET_MONEY, [from, to], () =>
+      PaymentModel.aggregate<SumRow>([
+        { $match: { target_type: 'POD', status: 'SUCCESS', created_at: inRange(from, to), ...scope.pods } },
+        { $group: { _id: null, total: { $sum: '$total' }, count: { $sum: 1 } } },
+      ])
+    ),
     BouncerFeedbackModel.aggregate<SumRow>([
       { $match: { created_at: inRange(from, to), ...scope.pods } },
       { $group: { _id: null, total: { $sum: '$rating' }, count: { $sum: 1 } } },
@@ -118,10 +126,12 @@ export async function loadPodDays(from: Date, to: Date, zone: string, scope: Cit
       { $match: backedOutIn(from, to, scope) },
       { $group: { _id: dayKeyExpr('backed_out_at', zone), value: { $sum: 1 } } },
     ]),
-    PaymentModel.aggregate<DayRow>([
-      { $match: { target_type: 'POD', status: 'SUCCESS', created_at: inRange(from, to), ...scope.pods } },
-      { $group: { _id: dayKeyExpr('created_at', zone), value: { $sum: '$total' } } },
-    ]),
+    ticketRows(scope, sql.TICKET_DAYS, [from, to, zone], () =>
+      PaymentModel.aggregate<DayRow>([
+        { $match: { target_type: 'POD', status: 'SUCCESS', created_at: inRange(from, to), ...scope.pods } },
+        { $group: { _id: dayKeyExpr('created_at', zone), value: { $sum: '$total' } } },
+      ])
+    ),
   ]);
   return { cancelled, backouts, revenue };
 }

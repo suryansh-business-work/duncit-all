@@ -127,7 +127,8 @@ five are on their way at once. A new financial model takes part with
 `UPDATE finance.write_switch SET together = true, decides = true, changed_at = now() WHERE flow = 'reports'`
 
 - The payment totals of the founder dashboard and of a member's payment summary are then added up here, and so are
-  the Revenue & Finance, Payouts and Payment Health pages of the Analytics console. Nothing is
+  the Revenue & Finance, Payouts, Payment Health, Expenses, and Coins & Gift Cards pages of the Analytics console,
+  with the ticket money and coupons on its other pages. Nothing is
   written by this switch, and no checkout reads through it.
 - MongoDB answers instead when PostgreSQL does not, when the payments were not copied whole and checked within two
   days, and for people who may see only some cities. Going back is `SET decides = false`.

@@ -216,10 +216,14 @@ describe('the copy, while payments are being written', () => {
 
   it('fails, to be made again, when its connection is lost in the queue', async () => {
     const open = await payment();
-    const copied = expect(copyRecords(withdrawals, [missing])).rejects.toThrow(/connection|ECONNRESET/);
-    await ask('SELECT pg_terminate_backend($1)', [await until(true)]);
-    await copied;
-    await open.commit();
+    const copied = expect(copyRecords(withdrawals, [missing])).rejects.toThrow(/connection|ECONNRESET/i);
+    try {
+      await ask('SELECT pg_terminate_backend($1)', [await until(true)]);
+      await copied;
+    } finally {
+      // Left open, it would also hold up the tests that follow.
+      await open.commit();
+    }
     expect(await inPostgres()).toEqual({});
   });
 });

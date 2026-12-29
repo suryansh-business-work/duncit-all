@@ -165,7 +165,8 @@ const inSavepoint = async <T>(db: ClientBase, work: () => Promise<T>): Promise<T
     await db.query('RELEASE SAVEPOINT attempt');
     return result;
   } catch (error) {
-    await db.query('ROLLBACK TO SAVEPOINT attempt');
+    // On a lost connection this fails too: the first error says why, and whatever is asked next fails as well.
+    await db.query('ROLLBACK TO SAVEPOINT attempt').catch(() => undefined);
     throw error;
   }
 };

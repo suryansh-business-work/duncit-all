@@ -35,7 +35,11 @@ export function AuthWordmark({ size }: Readonly<{ size: number }>) {
       testID="auth-wordmark"
       source={remote ? { uri: remote } : BUNDLED}
       onError={() => setFailed(remote)}
-      onLoad={({ nativeEvent: { source } }) => setRatio(source.width / source.height)}
+      onLoad={({ nativeEvent }) => {
+        // In a browser this is the DOM's own event, with no `source`: the artwork's shape stays.
+        const { source } = nativeEvent as Partial<typeof nativeEvent>;
+        if (source) setRatio(source.width / source.height);
+      }}
       resizeMode="contain"
       accessible
       accessibilityRole="image"

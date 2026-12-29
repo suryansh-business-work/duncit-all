@@ -31,6 +31,14 @@ describe('AuthWordmark', () => {
     expect(mark()).toHaveStyle({ width: 60, height: 60 });
   });
 
+  it('keeps its shape in a browser, whose load event names no source', () => {
+    branding({ branding: { app_name: 'Duncit', website_header_logo_url: URL } });
+    renderWithProviders(<AuthWordmark size={40} />);
+
+    fireEvent(mark(), 'load', { nativeEvent: { type: 'load' } });
+    expect(mark()).toHaveStyle({ width: 136, height: 60 });
+  });
+
   it('falls back to the bundled artwork when the picture cannot load', () => {
     branding({ branding: { app_name: 'Duncit', website_header_logo_url: URL } });
     renderWithProviders(<AuthWordmark size={40} />);

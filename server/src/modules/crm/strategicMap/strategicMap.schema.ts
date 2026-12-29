@@ -121,6 +121,55 @@ export const strategicMapTypeDefs = /* GraphQL */ `
     centre: StrategicNearbyCentre
   }
 
+  """
+  How ready the zone inside the radius is: level 1 to 12, decided by the weakest of onboarded hosts, onboarded venues and members against their targets.
+  """
+  type StrategicNearbyArea {
+    level: Int!
+    levels: Int!
+    "Onboarded hosts inside the radius, the record itself included when it is one."
+    hosts: Int!
+    venues: Int!
+    "Hosts inside the radius who are not onboarded yet."
+    host_leads: Int!
+    venue_leads: Int!
+    "Members who booked inside the radius or picked an area inside it, each counted once."
+    users: Int!
+    booked_users: Int!
+    selected_users: Int!
+    "Members who picked the city but no area, so they are not counted as nearby."
+    city_only_users: Int!
+    city_only_city: String!
+    target_hosts: Int!
+    target_venues: Int!
+    target_users: Int!
+    counted_at: String!
+  }
+
+  "A member counted in a zone. No phone, email or birthday is returned."
+  type StrategicNearbyAreaUser {
+    id: ID!
+    name: String!
+    username: String!
+    city: String!
+    "The area picked in the app; empty when none was."
+    area: String!
+    "Has booked a pod held inside the radius."
+    booked: Boolean!
+    "Has picked an area inside the radius."
+    selected: Boolean!
+    "Bookings of pods held inside the radius."
+    bookings: Int!
+    last_booked_at: String
+  }
+
+  type StrategicNearbyAreaUserPage {
+    rows: [StrategicNearbyAreaUser!]!
+    total: Int!
+    page: Int!
+    page_size: Int!
+  }
+
   "One record's nearby list as it stands: where it is measured from, how far it reaches and what is on it."
   type StrategicNearbyMap {
     anchor: StrategicNearbyRecord!
@@ -150,6 +199,8 @@ export const strategicMapTypeDefs = /* GraphQL */ `
     next_refresh_at: String
     "Whether the person asking may search, save, import, export and open contacts here. False: they may only read."
     can_manage: Boolean!
+    "Null until a list made since the benchmark has counted the zone."
+    area: StrategicNearbyArea
   }
 
   type StrategicNearbyAnchor {
@@ -160,6 +211,10 @@ export const strategicMapTypeDefs = /* GraphQL */ `
     centre_source: StrategicNearbyCentreSource
     radius_km: Float
     total: Int!
+    "Zone readiness, 1 to 12; null until counted."
+    level: Int
+    "Members in the zone; null until counted."
+    users: Int
     refreshed_at: String
   }
 
@@ -306,6 +361,10 @@ export const strategicMapTypeDefs = /* GraphQL */ `
     "HH:mm in the time zone set in Admin."
     run_time: String!
     default_radius_km: Float!
+    "What a zone needs to be fully ready."
+    target_hosts: Int!
+    target_venues: Int!
+    target_users: Int!
     next_run_at: String
     running: Boolean!
     last_started_at: String
@@ -342,6 +401,10 @@ export const strategicMapTypeDefs = /* GraphQL */ `
     "HH:mm, 24-hour."
     run_time: String!
     default_radius_km: Float!
+    "1 to 100000. Left out, the saved target stays."
+    target_hosts: Int
+    target_venues: Int
+    target_users: Int
   }
 
   extend type Query {
@@ -357,6 +420,8 @@ export const strategicMapTypeDefs = /* GraphQL */ `
     strategicNearbyMatchesTable(anchor_id: ID!, query: TableQueryInput): StrategicNearbyMatchPage!
     "The same matches as strategicNearbyMatchesTable, for the map."
     strategicNearbyMapPins(anchor_id: ID!, query: TableQueryInput): StrategicNearbyPins!
+    "The members counted in a list's zone. Managers only; every read is audited. Filters: city, area, booked, selected, bookings, last_booked_at."
+    strategicNearbyAreaUsersTable(anchor_id: ID!, query: TableQueryInput): StrategicNearbyAreaUserPage!
     "Contact details of one listed record. Every read is audited."
     strategicNearbyContact(anchor_id: ID!, record_id: ID!): StrategicNearbyContact!
     "The rule-based compatibility of one record with the centre, from the CRM as it is now."

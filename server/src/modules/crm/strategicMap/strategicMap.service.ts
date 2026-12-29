@@ -10,6 +10,7 @@ import { auditFor, seenRecord } from '@modules/crm/strategic/strategic.service';
 import { saveShortlist, shortlistsOf } from '@modules/crm/strategic/strategic.shortlist';
 import { distanceKm } from '@modules/platform/location/location.geo';
 import type { TableQueryInput } from '@utils/table-query';
+import { areaScope, areaUserRows } from './strategicMap.area';
 import { centreOptions, firstPlaced } from './strategicMap.centres';
 import { checkedFind, checkedSettings } from './strategicMap.config';
 import { MAP_LIMITS, TYPE_OF_LEAD } from './strategicMap.constants';
@@ -23,7 +24,7 @@ import { centreSide, refreshMap, scoreRecord, stageOutcomes, type MapRequest } f
 import { measureRoutes } from './strategicMap.routes';
 import { mapSettings, saveMapSettings } from './strategicMap.settings';
 import { allMatches, anchorRows, matchFacets, matchRows, matchesOf, stageTones } from './strategicMap.tables';
-import { centreView, isLocated, mapView, matchView, optionView, pinView, recordView, settingsView } from './strategicMap.view';
+import { areaUserView, centreView, isLocated, mapView, matchView, optionView, pinView, recordView, settingsView } from './strategicMap.view';
 
 /**
  * Everything the Onboarding portal, the CRM, the CRM app and the MCP tools ask
@@ -90,6 +91,8 @@ export const strategicMapService = {
       centre_source: row.map?.centre?.source ?? null,
       radius_km: row.map?.refreshed_at ? row.map.radius_km : null,
       total: row.total,
+      level: row.map?.area?.level ?? null,
+      users: row.map?.area?.users ?? null,
       refreshed_at: row.map?.refreshed_at?.toISOString() ?? null,
     }));
     return { rows, total, page, page_size };
@@ -117,6 +120,14 @@ export const strategicMapService = {
     const map = await mapOf(anchorId);
     const { rows, total } = await allMatches(anchorId, query, viewer, MAP_LIMITS.pins);
     return { anchor: recordView(anchor), centre: map?.centre ? centreView(map.centre, viewer) : null, radius_km: map?.radius_km ?? MAP_LIMITS.radiusKm.default, pins: rows.map(pinView), total };
+  },
+
+  /** Who the zone's user count is made of. Names are personal, so it is for managers and every read is recorded. */
+  async areaUsers(viewer: StrategicViewer, anchorId: string, query: Query) {
+    const { map, centre } = await madeMap(viewer, anchorId);
+    const { docs, total, page, page_size } = await areaUserRows(await areaScope(centre, map.radius_km), query);
+    await auditFor(viewer, { action: 'VIEW_AREA_USERS', entity_id: anchorId, detail: `${total} members within ${map.radius_km} km` });
+    return { rows: docs.map(areaUserView), total, page, page_size };
   },
 
   /* ------------------------------- centre ------------------------------- */

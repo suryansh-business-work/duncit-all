@@ -108,6 +108,35 @@ interface LeanLocation {
   location_zones?: { zone_name: string; lat?: number | null; lng?: number | null }[];
 }
 
+const readLocation = async (locationId: string): Promise<LeanLocation | null> =>
+  Types.ObjectId.isValid(locationId)
+    ? LocationModel.findById(locationId).select('location_name city state country lat lng location_zones').lean<LeanLocation>()
+    : null;
+
+const regionOf = (loc: LeanLocation) => [loc.city || loc.location_name, loc.state, loc.country].filter(Boolean).join(', ');
+
+/** One area of a city, geocoded once and stored on it; null when the city has no such area or Google cannot place it. */
+async function placedZone(loc: LeanLocation, zoneName: string): Promise<GeoPoint | null> {
+  const zone = loc.location_zones?.find((z) => z.zone_name.toLowerCase() === zoneName.trim().toLowerCase());
+  if (!zone) return null;
+  if (isPoint(zone.lat, zone.lng)) return { lat: zone.lat, lng: zone.lng as number };
+  const point = await geocode(`${zone.zone_name}, ${regionOf(loc)}`);
+  if (point) {
+    await LocationModel.updateOne(
+      { _id: loc._id },
+      { $set: { 'location_zones.$[z].lat': point.lat, 'location_zones.$[z].lng': point.lng } },
+      { arrayFilters: [{ 'z.zone_name': zone.zone_name }] }
+    );
+  }
+  return point;
+}
+
+/** An area's own point, never its city's: for counting who is really in that area. */
+export async function zonePoint(locationId: string, zoneName: string): Promise<GeoPoint | null> {
+  const loc = await readLocation(locationId);
+  return loc ? placedZone(loc, zoneName) : null;
+}
+
 /**
  * The point a city — or an area inside it — stands for, the centre every
  * "nearby" search measures from. Admins never enter coordinates: the first
@@ -116,31 +145,12 @@ interface LeanLocation {
  * be geocoded falls back to its city.
  */
 export async function locationPoint(locationId: string, zoneName?: string | null): Promise<GeoPoint | null> {
-  if (!Types.ObjectId.isValid(locationId)) return null;
-  const loc = await LocationModel.findById(locationId)
-    .select('location_name city state country lat lng location_zones')
-    .lean<LeanLocation>();
+  const loc = await readLocation(locationId);
   if (!loc) return null;
-  const cityName = loc.city || loc.location_name;
-  const region = [cityName, loc.state, loc.country].filter(Boolean).join(', ');
-
-  const zone = zoneName
-    ? loc.location_zones?.find((z) => z.zone_name.toLowerCase() === zoneName.trim().toLowerCase())
-    : undefined;
-  if (zone) {
-    if (isPoint(zone.lat, zone.lng)) return { lat: zone.lat, lng: zone.lng as number };
-    const point = await geocode(`${zone.zone_name}, ${region}`);
-    if (point) {
-      await LocationModel.updateOne(
-        { _id: loc._id },
-        { $set: { 'location_zones.$[z].lat': point.lat, 'location_zones.$[z].lng': point.lng } },
-        { arrayFilters: [{ 'z.zone_name': zone.zone_name }] }
-      );
-      return point;
-    }
-  }
+  const inZone = zoneName ? await placedZone(loc, zoneName) : null;
+  if (inZone) return inZone;
   if (isPoint(loc.lat, loc.lng)) return { lat: loc.lat, lng: loc.lng as number };
-  const point = await geocode(region);
+  const point = await geocode(regionOf(loc));
   if (point) await LocationModel.updateOne({ _id: loc._id }, { $set: { lat: point.lat, lng: point.lng } });
   return point;
 }

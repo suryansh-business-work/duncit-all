@@ -273,6 +273,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'MUTATION:retryStrategicResearch',
       'MUTATION:syncStrategicCrm',
       // Every lead's Nearby tab (Onboarding › Strategic Onboarding), on the portal and in the CRM app.
+      'QUERY:strategicNearbyAreaUsersTable',
       'QUERY:strategicNearbyCentres',
       'QUERY:strategicNearbyContact',
       'QUERY:strategicNearbyForLead',

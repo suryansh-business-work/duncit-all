@@ -140,7 +140,7 @@ describe('catalogFor', () => {
       // One tool per OpenWA capability (the gateway registry's), so its count moves with the registry.
       { category: 'openwa', label: 'OpenWA (WhatsApp gateway)', tools: catalog.tools.filter((tool) => tool.category === 'openwa').length },
       // The 18 research tools and the 8 nearby mapping ones of Strategic Onboarding (tools/onboarding).
-      { category: 'onboarding', label: 'Onboarding', tools: 26 },
+      { category: 'onboarding', label: 'Onboarding', tools: 28 },
       // The 24 AiSensy delivery tools (tools/aisensy).
       { category: 'communications', label: 'Communications', tools: 24 },
       // 13 lead research tools (PRD 31) + list_crm_leads_to_move and move_crm_leads + get_lead_verification_diagnostics and preview_lead_quality_recalculation.

@@ -214,6 +214,8 @@ const ANCHORS: TableEntityConfig = {
     total: 'total',
     radius_km: 'radius_km',
     refreshed_at: 'refreshed_at',
+    level: 'level',
+    users: 'users',
   },
   filterFields: {
     city: { type: 'string' },
@@ -223,6 +225,8 @@ const ANCHORS: TableEntityConfig = {
     status: { type: 'enum' },
     total: { type: 'number' },
     refreshed_at: { type: 'date' },
+    level: { type: 'number' },
+    users: { type: 'number' },
   },
   defaultSort: { name: 1 },
 };
@@ -242,7 +246,7 @@ export async function anchorRows(type: StrategicType, query: TableQueryInput | n
     { $set: { anchor_id: { $toString: '$_id' } } },
     { $lookup: { from: StrategicMapModel.collection.name, localField: 'anchor_id', foreignField: 'anchor_id', as: 'map' } },
     { $set: { map: { $ifNull: [{ $first: '$map' }, null] } } },
-    { $set: { status: { $ifNull: ['$map.status', 'NEVER'] }, total: { $ifNull: ['$map.total', 0] }, radius_km: '$map.radius_km', refreshed_at: '$map.refreshed_at' } },
+    { $set: { status: { $ifNull: ['$map.status', 'NEVER'] }, total: { $ifNull: ['$map.total', 0] }, radius_km: '$map.radius_km', refreshed_at: '$map.refreshed_at', level: '$map.area.level', users: '$map.area.users' } },
   ];
   return runTableAggregate<AnchorRow>(StrategicEntityModel, stages, query, ANCHORS);
 }

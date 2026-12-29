@@ -32,6 +32,7 @@ const resolvers = {
     strategicNearbyCentres: (_p: unknown, args: Around & { refresh?: boolean | null }, ctx: GraphQLContext) => service.centres(strategicWriter(ctx), args.anchor_id, args.refresh === true),
     strategicNearbyMatchesTable: (_p: unknown, args: Listing, ctx: GraphQLContext) => service.matches(strategicReader(ctx), args.anchor_id, args.query),
     strategicNearbyMapPins: (_p: unknown, args: Listing, ctx: GraphQLContext) => service.pins(strategicReader(ctx), args.anchor_id, args.query),
+    strategicNearbyAreaUsersTable: (_p: unknown, args: Listing, ctx: GraphQLContext) => service.areaUsers(strategicWriter(ctx), args.anchor_id, args.query),
     strategicNearbyContact: (_p: unknown, args: Pair, ctx: GraphQLContext) => service.contact(strategicWriter(ctx), args.anchor_id, args.record_id),
     strategicNearbyScore: (_p: unknown, args: Pair, ctx: GraphQLContext) => service.score(strategicReader(ctx), args.anchor_id, args.record_id),
     strategicNearbyExport: (_p: unknown, args: Listing & { format: ExportFormat }, ctx: GraphQLContext) => service.export(strategicWriter(ctx), args.anchor_id, args.format, args.query),

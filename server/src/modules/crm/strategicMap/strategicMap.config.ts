@@ -8,6 +8,7 @@ import { MAP_LIMITS, NEARBY_TYPES } from './strategicMap.constants';
 
 const { radiusKm, everyDays } = MAP_LIMITS;
 const radius = z.number().min(radiusKm.min).max(radiusKm.max);
+const target = z.number().int().min(MAP_LIMITS.target.min).max(MAP_LIMITS.target.max);
 const objectId = z.string().refine((id) => isObjectIdOrHexString(id), 'must be a Duncit id');
 
 const findSchema = z
@@ -30,6 +31,10 @@ const settingsSchema = z
     every_days: z.number().int().min(everyDays.min).max(everyDays.max),
     run_time: z.string().refine((time) => /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time), 'must be a time like 06:00'),
     default_radius_km: radius,
+    // Optional so a client from before the benchmark keeps saving: left out, the saved target stays.
+    target_hosts: target.nullish(),
+    target_venues: target.nullish(),
+    target_users: target.nullish(),
   })
   .strict();
 

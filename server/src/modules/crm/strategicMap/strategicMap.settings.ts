@@ -4,7 +4,8 @@ import type { QualityActor } from '@modules/crm/leadQuality/leadQualityConfig.se
 import { appFormat, getAppTimeZone } from '@utils/app-time';
 import { MAP_LIMITS } from './strategicMap.constants';
 import type { MapSettingsInput } from './strategicMap.config';
-import { StrategicMapSettingsModel, type MapSettingsDoc } from './strategicMap.model';
+import { StrategicMapModel, StrategicMapSettingsModel, type MapArea, type MapSettingsDoc } from './strategicMap.model';
+import { levelOf, targetsOf } from './strategicMap.readiness';
 
 /** How often every list is made again, at what time of day, and the radius a new one starts with. */
 
@@ -25,10 +26,26 @@ export async function mapSettings(now = new Date()): Promise<MapSettingsDoc> {
   return (await StrategicMapSettingsModel.findOneAndUpdate({ key: KEY }, { $set: { next_run_at } }, { upsert: true, new: true, setDefaultsOnInsert: true }).lean<MapSettingsDoc>()) as MapSettingsDoc;
 }
 
-/** A new rhythm counts from the last run, and never books one in the past. */
+/** New targets change what every counted zone is worth, so each stored level follows at once. */
+async function relevel(settings: MapSettingsDoc): Promise<void> {
+  const maps = await StrategicMapModel.find({ area: { $ne: null } }).select('area').lean<Array<{ _id: unknown; area: MapArea }>>();
+  const ops = maps.map((map) => ({ updateOne: { filter: { _id: map._id }, update: { $set: { 'area.level': levelOf(map.area, settings) } } } }));
+  if (ops.length > 0) await StrategicMapModel.bulkWrite(ops, { ordered: false });
+}
+
+/** A new rhythm counts from the last run, and never books one in the past. A target left out stays as it was. */
 export async function saveMapSettings(input: MapSettingsInput, actor: QualityActor, now = new Date()): Promise<MapSettingsDoc> {
-  const { last_started_at } = await mapSettings(now);
+  const before = await mapSettings(now);
+  const { last_started_at } = before;
+  const kept = targetsOf(before);
+  const targets = {
+    target_hosts: input.target_hosts ?? kept.target_hosts,
+    target_venues: input.target_venues ?? kept.target_venues,
+    target_users: input.target_users ?? kept.target_users,
+  };
   const due = last_started_at ? runAt(last_started_at, input.every_days, input.run_time) : now;
   const next_run_at = due > now ? due : runAt(now, 0, input.run_time);
-  return (await StrategicMapSettingsModel.findOneAndUpdate({ key: KEY }, { $set: { ...input, next_run_at, updated_by: actor } }, { new: true }).lean<MapSettingsDoc>()) as MapSettingsDoc;
+  const saved = (await StrategicMapSettingsModel.findOneAndUpdate({ key: KEY }, { $set: { ...input, ...targets, next_run_at, updated_by: actor } }, { new: true }).lean<MapSettingsDoc>()) as MapSettingsDoc;
+  await relevel(saved);
+  return saved;
 }

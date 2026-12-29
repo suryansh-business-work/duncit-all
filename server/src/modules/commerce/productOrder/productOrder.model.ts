@@ -1,4 +1,5 @@
 import { Schema, model, Types, type Document } from 'mongoose';
+import { copiedInTransaction } from '@utils/copiedInTransaction';
 
 export type FulfilmentMethod = 'SHIP' | 'PICKUP';
 export type ProductOwnership = 'DUNCIT' | 'BRAND';
@@ -424,6 +425,7 @@ const productOrderSchema = new Schema<IProductOrder>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
+productOrderSchema.plugin(copiedInTransaction);
 
 // The return window counts from delivery: stamp it the first time an order is
 // saved in a delivered state, whichever path (webhook, tracking pull, operator) moved it.

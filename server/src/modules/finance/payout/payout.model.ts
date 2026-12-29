@@ -1,4 +1,5 @@
 import { Schema, model, Types, type Document } from 'mongoose';
+import { copiedInTransaction } from '@utils/copiedInTransaction';
 
 /**
  * The money-out records shared by withdrawals and Send Money: the payout state
@@ -118,6 +119,7 @@ const payoutEventSchema = new Schema<IPayoutEvent>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: false }, strict: true }
 );
+payoutEventSchema.plugin(copiedInTransaction);
 payoutEventSchema.index({ subject_kind: 1, created_at: -1 });
 
 // Append-only, enforced where the data lives rather than trusted to callers: a
@@ -213,6 +215,7 @@ const sendMoneySchema = new Schema<ISendMoneyTransfer>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
+sendMoneySchema.plugin(copiedInTransaction);
 sendMoneySchema.index({ created_at: -1 });
 sendMoneySchema.index({ 'payout.status': 1, created_at: -1 });
 

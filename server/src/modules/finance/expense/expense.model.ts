@@ -1,4 +1,5 @@
 import { Schema, model, Types, type Document } from 'mongoose';
+import { copiedInTransaction } from '@utils/copiedInTransaction';
 
 /**
  * The ORIGINAL compiled category list, kept only as the seed for the editable
@@ -135,6 +136,7 @@ const expenseSchema = new Schema<IExpense>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
+expenseSchema.plugin(copiedInTransaction);
 
 expenseSchema.index({ date: -1 });
 // The dashboard's two headline reads: one entity's whole spend, and the queue

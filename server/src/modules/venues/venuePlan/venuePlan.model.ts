@@ -10,6 +10,7 @@ import {
   type VenuePlanPaymentMethod,
   type VenuePlanPurchaseStatus,
 } from './venuePlan.constants';
+import { copiedInTransaction } from '@utils/copiedInTransaction';
 
 const stamps = { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } };
 
@@ -66,6 +67,7 @@ const holdingSchema = new Schema<IVenuePlanHolding>(
   },
   stamps
 );
+holdingSchema.plugin(copiedInTransaction);
 export const VenuePlanHoldingModel = model<IVenuePlanHolding>('VenuePlanHolding', holdingSchema);
 
 /** One payment for a plan, its amounts frozen when it was made. Rows are never deleted. */
@@ -124,6 +126,7 @@ const purchaseSchema = new Schema<IVenuePlanPurchase>(
   },
   stamps
 );
+purchaseSchema.plugin(copiedInTransaction);
 purchaseSchema.index({ venue_id: 1, created_at: -1 }, { name: 'venue_plan_history' });
 purchaseSchema.index({ status: 1, created_at: 1 }, { name: 'venue_plan_sweep' });
 // The same bank slip or receipt cannot start two plans.

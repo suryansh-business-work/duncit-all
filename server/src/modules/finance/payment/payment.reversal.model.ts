@@ -1,5 +1,6 @@
 import { Schema, model, Types, type Document } from 'mongoose';
 import type { PaymentReleaseKind } from '@modules/finance/finance/paymentRelease.model';
+import { copiedInTransaction } from '@utils/copiedInTransaction';
 
 /** One payout already made for the pod when its booking was refunded. */
 export interface IReversalPayout {
@@ -48,5 +49,6 @@ const paymentReversalSchema = new Schema<IPaymentReversal>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: false } }
 );
+paymentReversalSchema.plugin(copiedInTransaction);
 
 export const PaymentReversalModel = model<IPaymentReversal>('PaymentReversal', paymentReversalSchema);

@@ -1,13 +1,14 @@
 import { GraphQLError } from 'graphql';
 import mongoose, { Types, type ClientSession } from 'mongoose';
 import { logs } from '@observability/log';
-import { accompany, companionOf } from '@utils/mongoTransaction';
+import { accompany, companionOf, followTouched, type Touched } from '@utils/mongoTransaction';
 import { toPaise } from '@utils/money';
 import { financeDbConfigured, openFinanceTransaction, paymentsDb, type FinanceTransaction } from './financeDb.client';
-import { lockForWriting } from './financeDb.copy';
+import { copyFromTransaction, lockForWriting } from './financeDb.copy';
 import { UNDOES, type Holder } from './financeDb.ledger';
 import { postMovement, type Posting } from './financeDb.post';
 import { keepOutcome } from './financeDb.shadow';
+import { COPY_SOURCES } from './financeDb.sources';
 
 /**
  * Every movement of a wallet, of coins and of a gift card written in PostgreSQL in
@@ -20,6 +21,8 @@ import { keepOutcome } from './financeDb.shadow';
  * (`write_switch.decides`): then the movement does not happen in either database.
  */
 export const TOGETHER = 'movements written together';
+/** The same for every other financial record a transaction writes. */
+export const RECORDS = 'records written together';
 
 /** A movement as MongoDB has just written it, in rupees or coins. */
 export interface WrittenMovement extends Pick<Posting, 'direction' | 'floor'> {
@@ -42,23 +45,36 @@ const TRIES = 4;
 const TRY_AGAIN_MS = 1_000;
 
 let quietUntil = 0;
+/** The same for a balance that is read: PostgreSQL may take part in the writing and not decide. */
+let readsQuietUntil = 0;
 /** How often PostgreSQL has disagreed with each transaction under way. */
 const refusals = new WeakMap<ClientSession, number>();
 
 /** Look at the switch at once, however recently it was found off. For tests. */
 export function askTheSwitchAgain(): void {
   quietUntil = 0;
+  readsQuietUntil = 0;
+}
+
+interface Switches {
+  /** Movements of balances are written here too. */
+  balances: boolean;
+  /** And PostgreSQL has the last word on them. */
+  decides: boolean;
+  /** Every other financial record is written here too. */
+  records: boolean;
 }
 
 /** The PostgreSQL side of one MongoDB transaction. */
 class Beside {
   private written = 0;
+  private copied = 0;
   private readonly differs: string[] = [];
   private open = true;
 
   constructor(
     private readonly tx: FinanceTransaction,
-    readonly decides: boolean
+    readonly on: Switches
   ) {}
 
   /** Answers what PostgreSQL says differently, if anything; that movement is then not in it. */
@@ -93,12 +109,29 @@ class Beside {
     }
   }
 
+  /** Copy the records MongoDB is about to keep. */
+  async copy(session: ClientSession, records: Touched): Promise<void> {
+    if (!this.open) return;
+    try {
+      for (const source of COPY_SOURCES) {
+        const ids = [...(records.get(source.collection) ?? [])];
+        if (ids.length > 0) await copyFromTransaction(this.tx.db, source, ids, session);
+        this.copied += ids.length;
+      }
+    } catch (error) {
+      this.open = false;
+      this.tx.abandon();
+      leaveAlone(error);
+    }
+  }
+
   async commit(): Promise<void> {
     if (!this.open) return;
     this.open = false;
     try {
       await this.tx.commit();
-      await keepOutcome(TOGETHER, '', this.differs, this.written);
+      if (this.written > 0) await keepOutcome(TOGETHER, '', this.differs, this.written);
+      if (this.copied > 0) await keepOutcome(RECORDS, '', [], this.copied);
     } catch (error) {
       leaveAlone(error);
     }
@@ -113,7 +146,8 @@ class Beside {
 
 function leaveAlone(error: unknown): void {
   quietUntil = Date.now() + AWAY_MS;
-  logs.server.error('financeDb', 'writeTogether', { error, msg: 'PostgreSQL did not take a movement; the copy brings it later' });
+  readsQuietUntil = quietUntil;
+  logs.server.error('financeDb', 'writeTogether', { error, msg: 'PostgreSQL did not follow a transaction; the copy brings it later' });
 }
 
 /**
@@ -140,8 +174,10 @@ async function refuse(session: ClientSession, beside: Beside, differs: string): 
 async function openBeside(): Promise<Beside | null> {
   const tx = await openFinanceTransaction(paymentsDb());
   try {
-    const { rows } = await tx.db.query<{ together: boolean; decides: boolean }>("SELECT together, decides FROM finance.write_switch WHERE flow = 'balances'");
-    if (rows[0]?.together) return new Beside(tx, rows[0].decides);
+    const { rows } = await tx.db.query<{ flow: string; decides: boolean }>('SELECT flow, decides FROM finance.write_switch WHERE together');
+    const balances = rows.find(({ flow }) => flow === 'balances');
+    const records = rows.some(({ flow }) => flow === 'records');
+    if (balances || records) return new Beside(tx, { balances: !!balances, decides: !!balances?.decides, records });
   } catch (error) {
     await tx.rollback();
     throw error;
@@ -151,21 +187,36 @@ async function openBeside(): Promise<Beside | null> {
   return null;
 }
 
+/** The PostgreSQL side of a transaction under way, opened the first time it is asked for. */
+async function besideOf(session: ClientSession): Promise<Beside | null> {
+  const known = companionOf(session);
+  if (known instanceof Beside) return known;
+  if (known !== null || Date.now() < quietUntil) return null;
+  try {
+    const beside = await openBeside();
+    if (beside) accompany(session, beside);
+    return beside;
+  } catch (error) {
+    leaveAlone(error);
+    return null;
+  }
+}
+
+followTouched({
+  wanted: () => financeDbConfigured() && Date.now() >= quietUntil,
+  async copy(session, records) {
+    const beside = await besideOf(session);
+    if (beside?.on.records) await beside.copy(session, records);
+  },
+});
+
 /** Write a movement in PostgreSQL too. Call it last, with the session MongoDB has just written it in. It fails only when PostgreSQL decides and says no. */
 export async function writeTogether(session: ClientSession | undefined, holder: Holder, movement: WrittenMovement): Promise<void> {
   if (!session || !financeDbConfigured()) return;
-  let beside = companionOf(session);
-  if (beside === null && Date.now() >= quietUntil) {
-    try {
-      beside = await openBeside();
-      if (beside) accompany(session, beside);
-    } catch (error) {
-      leaveAlone(error);
-    }
-  }
-  if (!(beside instanceof Beside)) return;
+  const beside = await besideOf(session);
+  if (!beside?.on.balances) return;
   const differs = await beside.write(holder, movement);
-  if (differs && beside.decides) await refuse(session, beside, differs);
+  if (differs && beside.on.decides) await refuse(session, beside, differs);
 }
 
 /**
@@ -173,7 +224,7 @@ export async function writeTogether(session: ClientSession | undefined, holder: 
  * Null when MongoDB is to be asked: PostgreSQL does not decide, does not answer, or never had the account.
  */
 export async function decidedBalance(holder: Holder, owner: unknown): Promise<number | null> {
-  if (!financeDbConfigured() || Date.now() < quietUntil) return null;
+  if (!financeDbConfigured() || Date.now() < readsQuietUntil) return null;
   try {
     const { rows } = await paymentsDb().query<{ decides: boolean; balance: number | null }>(
       `SELECT decides, balance_minor AS balance FROM finance.write_switch
@@ -181,7 +232,7 @@ export async function decidedBalance(holder: Holder, owner: unknown): Promise<nu
       [holder.account(owner)]
     );
     if (rows[0]?.decides) return rows[0].balance === null ? null : fromUnits(holder, rows[0].balance);
-    quietUntil = Date.now() + OFF_MS;
+    readsQuietUntil = Date.now() + OFF_MS;
   } catch (error) {
     leaveAlone(error);
   }

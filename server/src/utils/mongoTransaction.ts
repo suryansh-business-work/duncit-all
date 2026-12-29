@@ -102,6 +102,43 @@ export const accompany = (session: ClientSession, companion: Companion): void =>
   companions.set(session, companion);
 };
 
+/** The records a transaction has written so far: their ids, by collection. */
+export type Touched = ReadonlyMap<string, ReadonlySet<unknown>>;
+
+/** What wants to know them, just before the transaction ends. `copy` may not fail. */
+export interface TouchedFollower {
+  wanted(): boolean;
+  copy(session: ClientSession, records: Touched): Promise<void>;
+}
+
+let follower: TouchedFollower | undefined;
+const touched = new WeakMap<ClientSession, { by: TouchedFollower; records: Map<string, Set<unknown>> }>();
+
+export const followTouched = (by: TouchedFollower): void => {
+  follower = by;
+};
+
+type MaybeSession = ClientSession | null | undefined;
+
+/** Who will ask which records this transaction wrote, if anybody. */
+const followerOf = (session: MaybeSession): TouchedFollower | undefined => (session && companions.has(session) && follower?.wanted() ? follower : undefined);
+
+export const followsTouched = (session: MaybeSession): boolean => followerOf(session) !== undefined;
+
+/** Remember that this transaction wrote this record. */
+export function touch(session: MaybeSession, collection: string, id: unknown): void {
+  const by = followerOf(session);
+  if (!session || !by || !id) return;
+  const { records } = touched.get(session) ?? { records: new Map<string, Set<unknown>>() };
+  records.set(collection, (records.get(collection) ?? new Set()).add(id));
+  touched.set(session, { by, records });
+}
+
+async function copyTouched(session: ClientSession): Promise<void> {
+  const written = touched.get(session);
+  await written?.by.copy(session, written.records);
+}
+
 const release = async (session: ClientSession, how: keyof Companion): Promise<void> => {
   const companion = companions.get(session);
   companions.set(session, null);
@@ -137,7 +174,10 @@ export async function withTransaction<T>(
     const result = await session.withTransaction(
       async (current) => {
         await release(current, 'rollback');
-        return fn(current);
+        touched.delete(current);
+        const done = await fn(current);
+        await copyTouched(current);
+        return done;
       },
       { writeConcern: { w: 'majority' }, readPreference: 'primary' }
     );

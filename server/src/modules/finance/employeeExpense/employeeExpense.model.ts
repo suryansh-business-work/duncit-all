@@ -1,5 +1,6 @@
 import { Schema, model, Types, type Document } from 'mongoose';
 import { EXPENSE_PAYMENT_METHODS, type ExpensePaymentMethod } from '@modules/finance/expense/expense.model';
+import { copiedInTransaction } from '@utils/copiedInTransaction';
 
 /**
  * What ONE employee paid out of pocket and is claiming back from Duncit.
@@ -87,6 +88,7 @@ const employeeExpenseSchema = new Schema<IEmployeeExpense>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
+employeeExpenseSchema.plugin(copiedInTransaction);
 
 // The employee's own list reads their claims newest-first.
 employeeExpenseSchema.index({ employee_id: 1, date: -1 });

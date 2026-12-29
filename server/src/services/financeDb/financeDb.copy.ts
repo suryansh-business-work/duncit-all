@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import mongoose, { Types } from 'mongoose';
+import mongoose, { Types, type ClientSession } from 'mongoose';
 import type { PoolClient } from 'pg';
 import { logs } from '@observability/log';
 import { asFinanceDbOwner, financeDb, inFinanceTransaction } from './financeDb.client';
@@ -176,6 +176,12 @@ function mongoCollection(source: CopySource) {
  */
 export async function lockForWriting(db: PoolClient, collections: readonly string[]): Promise<void> {
   for (const collection of collections) await db.query('SELECT pg_advisory_xact_lock_shared($1, hashtext($2))', [COPY_LOCK, collection]);
+}
+
+/** Copy these records as the transaction that is writing them sees them, before it ends. The copy waits until it has. */
+export async function copyFromTransaction(db: PoolClient, source: CopySource, ids: readonly unknown[], session: ClientSession): Promise<void> {
+  await lockForWriting(db, [source.collection]);
+  await writeRecords(db, source, await mongoCollection(source).find({ _id: { $in: ids as Types.ObjectId[] } }, { session }).toArray());
 }
 
 /** One batch at a time per collection, read only once it is our turn: an older reading can then never overwrite a newer one. */

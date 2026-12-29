@@ -1,6 +1,7 @@
 import { Schema, Types, model } from 'mongoose';
 import type { RentalUnit } from './rentalLines';
 import type { DepositPolicy } from './rentalOutcome';
+import { copiedInTransaction } from '@utils/copiedInTransaction';
 
 /** Longest proof note, and most photos on one proof. */
 export const RENTAL_PROOF_NOTE_MAX = 1000;
@@ -193,6 +194,7 @@ const rentalBookingSchema = new Schema<IRentalBooking>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
+rentalBookingSchema.plugin(copiedInTransaction);
 
 // One booking per item per payment: a replayed capture can never book an item twice.
 rentalBookingSchema.index({ payment_doc_id: 1, item_id: 1 }, { unique: true });

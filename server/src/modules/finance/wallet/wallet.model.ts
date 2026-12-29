@@ -2,6 +2,7 @@ import { Schema, model, Types, type Document } from 'mongoose';
 import { WITHDRAWER_ROLES, type WithdrawerRole } from '@modules/finance/finance/finance.model';
 import type { PaymentReleaseKind } from '@modules/finance/finance/paymentRelease.model';
 import { APPROVAL_STATES, payoutStateSchema, type ApprovalState, type IPayoutState } from '@modules/finance/payout/payout.model';
+import { copiedInTransaction } from '@utils/copiedInTransaction';
 
 export type WalletTxnType = 'CREDIT' | 'DEBIT';
 export type WalletTxnSource = 'POD_COMPLETION' | 'WITHDRAWAL' | 'WITHDRAWAL_REVERSAL';
@@ -185,6 +186,7 @@ const withdrawalSchema = new Schema<IWalletWithdrawal>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
+withdrawalSchema.plugin(copiedInTransaction);
 withdrawalSchema.index({ status: 1, created_at: -1 });
 withdrawalSchema.index({ approval_status: 1, 'payout.status': 1 });
 // The Finance pod drill-down reads every withdrawal attributed to one pod.

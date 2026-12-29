@@ -1,5 +1,6 @@
 import { Schema, model, type Document, type Types } from 'mongoose';
 import { returnPickupSchema, type IReturnPickup } from '@modules/commerce/shiprocket/returnPickup.schema';
+import { copiedInTransaction } from '@utils/copiedInTransaction';
 
 /**
  * A buyer asking to send pet-store goods back. The order stays as it was — a
@@ -120,6 +121,7 @@ const returnSchema = new Schema<IStoreReturn>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
+returnSchema.plugin(copiedInTransaction);
 
 returnSchema.index({ created_at: -1 });
 // Finance › Ecomm › Order Refunds: the returns that were refunded, newest first.

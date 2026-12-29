@@ -4,6 +4,7 @@ import {
   podCommissionOfferSchema,
 } from '@modules/engagement/commissionOffer/commissionOffer.snapshot.model';
 import type { CommissionWaived, PodCommissionOffer } from '@modules/engagement/commissionOffer/commissionOffer.rules';
+import { copiedInTransaction } from '@utils/copiedInTransaction';
 
 /** VENUE_RENTAL: a venue's rented-item money (rent less Duncit's rental
  * commission, plus deposits it kept) — raised by the rentals sweep, never by a
@@ -226,6 +227,7 @@ const paymentReleaseSchema = new Schema<IPaymentRelease>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
+paymentReleaseSchema.plugin(copiedInTransaction);
 
 paymentReleaseSchema.index({ status: 1, created_at: -1 });
 paymentReleaseSchema.index({ pod_id: 1, kind: 1, status: 1 });

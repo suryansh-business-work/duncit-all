@@ -19,7 +19,7 @@ let userId: Types.ObjectId;
 const paid = { source: 'POD_COMPLETION', reason: 'Dog walk' } as const;
 const taken = { source: 'WITHDRAWAL', reason: 'Withdrawal requested' } as const;
 const given = { source: 'ADMIN_GRANT', reason: 'Goodwill' } as const;
-const turn = (together: boolean, decides: boolean) => ask('UPDATE finance.write_switch SET together = $1, decides = $2', [together, decides]).then(askTheSwitchAgain);
+const turn = (together: boolean, decides: boolean) => ask("UPDATE finance.write_switch SET together = $1, decides = $2 WHERE flow = 'balances'", [together, decides]).then(askTheSwitchAgain);
 const pay = (amount: number) => withTransaction((session) => creditWallet({ userId, amount, row: paid, session }));
 const take = (amount: number) => withTransaction((session) => debitWallet({ userId, amount, floor: 0, row: taken, session }));
 const inMongo = async () => (await WalletModel.findOne({ user_id: userId }).lean())?.balance;

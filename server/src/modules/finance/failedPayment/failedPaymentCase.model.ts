@@ -16,6 +16,7 @@ import {
   type VerificationStatus,
 } from './failedPayment.types';
 import { aiSummarySchema, type ICaseAiSummary } from './failedPaymentAiSummary.model';
+import { copiedInTransaction } from '@utils/copiedInTransaction';
 
 /**
  * One payment that did not end in a booking, as Finance works it: who and what
@@ -261,6 +262,7 @@ const failedPaymentCaseSchema = new Schema<IFailedPaymentCase>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
+failedPaymentCaseSchema.plugin(copiedInTransaction);
 
 // Finance › Failed Payments, newest first, usually narrowed by one status.
 failedPaymentCaseSchema.index({ created_at: -1 });

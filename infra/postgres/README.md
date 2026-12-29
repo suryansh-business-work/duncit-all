@@ -110,6 +110,12 @@ docker exec duncit-postgres psql -U postgres -d finance_staging \
 - The row `movements written together` of `finance.shadow_read` counts them; `finance.shadow_difference`
   names each one that came to another balance.
 
+The row `records` of the same table does this for every other financial record a transaction writes: payments,
+refunds, releases, withdrawals, orders, rentals, venue plans and payroll. They are copied as the transaction
+leaves them, just before it ends, and counted in the row `records written together`. What is written outside a
+transaction still comes with the copy. A new financial model takes part with
+`schema.plugin(copiedInTransaction)`.
+
 ### PostgreSQL has the last word
 
 `UPDATE finance.write_switch SET together = true, decides = true, changed_at = now() WHERE flow = 'balances'`

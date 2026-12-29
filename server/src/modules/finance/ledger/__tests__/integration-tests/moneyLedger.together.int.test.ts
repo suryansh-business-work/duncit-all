@@ -21,7 +21,7 @@ const paid = { source: 'POD_COMPLETION', reason: 'Dog walk' } as const;
 const taken = { source: 'WITHDRAWAL', reason: 'Withdrawal requested' } as const;
 const given = { source: 'ADMIN_GRANT', reason: 'Goodwill' } as const;
 type Work = (session: ClientSession | undefined) => Promise<unknown>;
-const together = (on: boolean) => ask('UPDATE finance.write_switch SET together = $1', [on]).then(askTheSwitchAgain);
+const together = (on: boolean) => ask("UPDATE finance.write_switch SET together = $1 WHERE flow = 'balances'", [on]).then(askTheSwitchAgain);
 const pay = (amount: number) => withTransaction((session) => creditWallet({ userId, amount, row: paid, session }));
 const take = (amount: number, floor = 0) => withTransaction((session) => debitWallet({ userId, amount, floor, row: taken, session }));
 const inPostgres = async () =>
@@ -158,7 +158,7 @@ it('never holds a payment up when PostgreSQL fails in the middle, and leaves it 
   await pay(10);
   expect(await inMongo()).toBe(20);
   expect(await entries()).toEqual([]);
-  expect(said()).toEqual(['PostgreSQL did not take a movement; the copy brings it later']);
+  expect(said()).toEqual(['PostgreSQL did not follow a transaction; the copy brings it later']);
   askTheSwitchAgain();
   await copyWallets();
   await pay(10);
@@ -222,7 +222,7 @@ it('leaves PostgreSQL to the copy while the switch is off or missing, and does n
   await pay(10);
   await pay(10);
   expect(connect).toHaveBeenCalledTimes(1);
-  await ask('DELETE FROM finance.write_switch');
+  await ask("DELETE FROM finance.write_switch WHERE flow = 'balances'");
   askTheSwitchAgain();
   await pay(10);
   await ask("INSERT INTO finance.write_switch (flow) VALUES ('balances')");

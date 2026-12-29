@@ -3,6 +3,7 @@ import { ALL_MONEY } from './0002-all-money';
 import { SHADOW_READS } from './0003-shadow-reads';
 import { WRITE_TOGETHER } from './0004-write-together';
 import { POSTGRES_DECIDES } from './0005-postgres-decides';
+import { RECORDS_TOGETHER } from './0006-records-together';
 
 export interface FinanceDbMigration {
   name: string;
@@ -16,4 +17,5 @@ export const FINANCE_DB_MIGRATIONS: readonly FinanceDbMigration[] = [
   { name: '0003-shadow-reads', sql: SHADOW_READS },
   { name: '0004-write-together', sql: WRITE_TOGETHER },
   { name: '0005-postgres-decides', sql: POSTGRES_DECIDES },
+  { name: '0006-records-together', sql: RECORDS_TOGETHER },
 ];

@@ -1,5 +1,6 @@
 import { Schema, model, Types, type Document } from 'mongoose';
 import type { FulfilmentStatus } from '@modules/commerce/productOrder/productOrder.model';
+import { copiedInTransaction } from '@utils/copiedInTransaction';
 
 export type GiftCardDeliveryMode = 'DIGITAL' | 'PHYSICAL';
 export const GIFT_CARD_DELIVERY_MODES: readonly GiftCardDeliveryMode[] = ['DIGITAL', 'PHYSICAL'];
@@ -237,6 +238,7 @@ const orderSchema = new Schema<IGiftCardOrder>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
+orderSchema.plugin(copiedInTransaction);
 orderSchema.index({ created_at: -1 });
 orderSchema.index({ user_id: 1, created_at: -1 });
 orderSchema.index({ 'shipment.awb': 1 });

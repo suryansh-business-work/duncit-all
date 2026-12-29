@@ -1,4 +1,5 @@
 import { Schema, model, Types, type Document } from 'mongoose';
+import { copiedInTransaction } from '@utils/copiedInTransaction';
 
 /**
  * The card's THEME — what it was bought "for". The three category tiers share
@@ -151,6 +152,7 @@ const giftCardSchema = new Schema<IGiftCard>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
+giftCardSchema.plugin(copiedInTransaction);
 giftCardSchema.index({ created_at: -1 });
 // One card per (payment, position): every replay of the success path lands on
 // the same N cards. Legacy cards carry no line_index and index as null — each

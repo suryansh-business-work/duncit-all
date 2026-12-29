@@ -26,7 +26,7 @@ export function sourceOf({ collection, schema }: Model<unknown>): CopySource | u
   return COPY_SOURCES.find((one) => one.collection === collection.name);
 }
 
-interface Said {
+export interface Said {
   sql: string;
   values: unknown[];
 }

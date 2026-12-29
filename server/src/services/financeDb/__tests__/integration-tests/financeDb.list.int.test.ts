@@ -1,5 +1,5 @@
 /** Every list of financial records says the same whether MongoDB or PostgreSQL answers it, however it is searched, filtered and sorted. */
-import mongoose, { Types, type Model, type SchemaType } from 'mongoose';
+import mongoose, { Types, type Model } from 'mongoose';
 import { useFinancePostgres } from '@test/finance-postgres';
 import { logs } from '@observability/log';
 import * as tables from '@utils/table-query';
@@ -32,7 +32,6 @@ import { copyCollection } from '../../financeDb.copy';
 import { migrateFinanceDb } from '../../financeDb.migrate';
 import { askForReportsAgain } from '../../financeDb.reports';
 import { COPY_SOURCES } from '../../financeDb.sources';
-import type { CopySource } from '../../financeDb.table';
 import { allCopied, allCounted, askTheSwitchAgain } from '../../financeDb.together';
 import { financeDb } from '../../financeDb.client';
 import { pageFromPostgres } from '../../financeDb.list';
@@ -41,8 +40,7 @@ import { ProductOrderModel } from '@modules/commerce/productOrder/productOrder.m
 import { ExpenseModel } from '@modules/finance/expense/expense.model';
 import { CouponModel } from '@modules/finance/coupon/coupon.model';
 import { GiftCardOrderModel } from '@modules/finance/giftcardOrder/giftCardOrder.model';
-import type { Column } from '../../financeDb.columns';
-import { wipe } from './financeDb.seed';
+import { PEOPLE, seedAll, turnReports, wipe } from './financeDb.seed';
 
 jest.mock('@utils/table-query', () => {
   const actual = jest.requireActual('@utils/table-query');
@@ -52,8 +50,9 @@ jest.mock('@utils/table-query', () => {
 const { ask } = useFinancePostgres();
 const { runTableQuery } = jest.requireActual<typeof tables>('@utils/table-query');
 
-const POD = new Types.ObjectId();
-const PEOPLE = [POD, new Types.ObjectId(), new Types.ObjectId()];
+const seed = (collection: string) => seedAll(ask, collection);
+const turn = (on: boolean) => turnReports(ask, on);
+const [POD] = PEOPLE;
 const STAFF = { kind: 'PRODUCTS', userId: String(PEOPLE[1]) } as never;
 const LISTS: [string, () => Promise<unknown>][] = [
   ['payments', () => paymentService.table()],
@@ -94,82 +93,6 @@ const asked = async (work: () => Promise<unknown>): Promise<Asked> => {
   // What the page adds to its rows afterwards is not what is looked at here.
   await work().catch(() => undefined);
   return run.mock.calls[0] as Asked;
-};
-
-const TEXTS = ['Asha Rao', 'asha@x.com', '', null, undefined, 'zed (50%) off', 'Ärger', 'asha rao'];
-const NUMBERS = [0, 12, 499, null, undefined, 7, 12, 100];
-const ids = (row: number) => PEOPLE[row % 3];
-/** A value a field of this kind may have, another for each row. */
-function valueOf(path: string, type: SchemaType, column: Column | undefined, row: number): unknown {
-  const { options } = type as { options: { enum?: unknown; unique?: boolean } };
-  const allowed = ((type as { enumValues?: unknown[] }).enumValues ?? []).filter(Boolean);
-  if (type.instance === 'ObjectId') return options.unique || /_doc_id$|^(order|line|target)_id$/.test(path) ? new Types.ObjectId() : ids(row);
-  if (type.instance === 'Date') return row === 3 ? null : new Date(Date.UTC(2026, 10, 1 + ((row * 5) % 28), 18, 45, row, 7));
-  if (type.instance === 'Boolean') return row % 2 === 0;
-  if (type.instance === 'Number') return column?.[0] === 'paise' ? (NUMBERS[row] ?? 1) + row / 100 : (NUMBERS[row] ?? row);
-  if (allowed.length > 0) return allowed[row % allowed.length];
-  const names = /(^|[._])(id|no|ref|key|code|number|month)$/.test(path);
-  return names ? `${path}-${row}` : TEXTS[row];
-}
-
-const at = (record: Record<string, unknown>, path: string, value: unknown) => {
-  const steps = path.split('.');
-  const last = steps.pop() as string;
-  const inside = steps.reduce((object, step) => (object[step] ??= {}) as Record<string, unknown>, record);
-  if (value !== undefined) inside[last] = value;
-};
-
-const EXTRA: Record<string, (row: number) => Record<string, unknown>> = {
-  payments: (row) => ({
-    metadata: {
-      razorpay_order_id: `order_${row}`,
-      razorpay_payment_id: row % 2 ? `pay_${row}` : undefined,
-      ...(row % 3 ? {} : { refunded_at: `2026-11-1${row}T10:00:00.000Z`, refund_reason: TEXTS[row], refunded_amount: 1 }),
-      ...(row % 2 ? { store: { channel: 'PET_STORE', order_no: `S-${row}` } } : {}),
-    },
-  }),
-  productorders: (row) => ({ line_items: [{ brand_id: ids(row), product_name: TEXTS[row] ?? 'x', quantity: 1 }] }),
-  paymentreleases: (row) => ({ breakdown: { version: 2, coins_converted: row * 5 } }),
-  physicalgiftcardevents: () => ({ card_id: new Types.ObjectId() }),
-  commissionofferusages: () => ({ pod_id: new Types.ObjectId() }),
-  hr_payroll_lines: () => ({ employee_id: new Types.ObjectId() }),
-  hr_payroll_runs: () => ({ live: true }),
-};
-
-/** The fields a table does not let be empty. */
-async function neverEmpty({ tables }: CopySource): Promise<Set<string>> {
-  const never = await ask("SELECT table_schema || '.' || table_name AS name, column_name FROM information_schema.columns WHERE is_nullable = 'NO' AND table_schema IN ('finance', 'restricted')");
-  return new Set(never.flatMap(({ name, column_name }) => tables.filter((table) => table.name === name).flatMap(({ columns }) => columns[String(column_name)]?.[1] ?? [])));
-}
-
-async function seed(collection: string) {
-  const model = Object.values(mongoose.models).find((one) => one.collection.name === collection) as Model<unknown>;
-  const source = COPY_SOURCES.find((one) => one.collection === collection)!;
-  const columns = new Map(source.tables.flatMap((table) => Object.values(table.columns)).map((column) => [column[1], column]));
-  const needed = await neverEmpty(source);
-  const rows = TEXTS.map((_, row) => {
-    const record: Record<string, unknown> = { _id: new Types.ObjectId() };
-    for (const [path, type] of Object.entries(model.schema.paths)) {
-      if (path !== '_id' && path !== '__v' && ['String', 'Number', 'Date', 'Boolean', 'ObjectId'].includes(type.instance)) {
-        const value = valueOf(path, type, columns.get(path), row);
-        const always = needed.has(path) || Boolean((type.options as { default?: unknown }).default);
-        at(record, path, always && !value && value !== 0 && value !== false ? valueOf(path, type, columns.get(path), 0) : value);
-      }
-    }
-    return { ...record, ...EXTRA[collection]?.(row) };
-  });
-  await model.collection.insertMany(rows as never);
-  await copyCollection(source);
-}
-
-const turn = async (on: boolean) => {
-  await ask(
-    `INSERT INTO finance.write_switch (flow, together, decides) SELECT flow, $1, $1 AND flow = 'reports' FROM unnest(ARRAY['reports', 'records']) flow
-     ON CONFLICT (flow) DO UPDATE SET together = excluded.together, decides = excluded.decides`,
-    [on]
-  );
-  askForReportsAgain();
-  askTheSwitchAgain();
 };
 
 const FILTERS: Record<TableFieldType, (samples: unknown[]) => Omit<TableFilterInput, 'field'>[]> = {
@@ -245,14 +168,12 @@ async function compare(call: Asked) {
 
 const refused = () => ask("SELECT collection, field, problem FROM finance.migration_exception WHERE resolved_at IS NULL");
 
-it.each(LISTS)('%s', async (name, work) => {
+it.each(LISTS)('%s', async (_, work) => {
   const call = await asked(work);
   await seed((call[0] as unknown as Model<unknown>).collection.name);
   expect(await refused()).toEqual([]);
   const { left, rows } = await compare(call);
-  // The items of an order are a list inside it, which PostgreSQL is not asked about: a brand's orders, and a search that looks at items.
-  if (name === 'orders of a brand') expect([left[0], rows]).toEqual(['all', 0]);
-  else expect([left, rows > 40]).toEqual([name === 'pod shop returns' ? ['aSHa', '(50%)', 'pay_1', 'nobody at all'] : [], true]);
+  expect([left, rows > 40]).toEqual([[], true]);
 }, 60_000);
 
 it.each([
@@ -356,7 +277,10 @@ describe('a list of expenses', () => {
     ['neither of two', { $nor: [{ expense_id: 'E1' }] }, null],
     ['a remainder', { amount: { $mod: [5, 0] } }, null],
     ['a field nobody knows', { 'no-such.field': { $exists: true } }, null],
-    ['a refund inside', { 'refunds.amount': 5 }, null],
+    ['a refund inside', { 'refunds.amount': 5 }, ''],
+    ['none with such a refund', { 'refunds.amount': { $ne: 5 } }, 'E1 E2'],
+    ['no refund at all', { 'refunds.amount': null }, null],
+    ['one with a first refund', { 'refunds.0': { $exists: true } }, ''],
   ])('finds %s, or leaves it to MongoDB', async (_, filter, found) => {
     expect(await list(filter)).toBe(found);
     if (found !== null) expect((await ExpenseModel.find(filter).sort({ expense_id: 1 })).map(({ expense_id }) => expense_id).join(' ')).toBe(found);

@@ -1,4 +1,4 @@
-import mongoose, { type ClientSession, type Document, type Query, type Schema } from 'mongoose';
+import mongoose, { type Aggregate, type ClientSession, type Document, type Model, type PipelineStage, type Query, type Schema } from 'mongoose';
 import { followsAlone, followsTouched, leftToTheCopy, touch, touchAlone } from './mongoTransaction';
 
 type MaybeSession = ClientSession | null | undefined;
@@ -22,6 +22,14 @@ export const readThrough = (by: Reader): void => {
   reader = by;
 };
 
+/** Gets every pipeline over these records, and answers it or says null. */
+type Adder = (model: Model<unknown>, totals: Aggregate<unknown[]>) => Promise<unknown[] | null>;
+let adder: Adder | undefined;
+
+export const addThrough = (by: Adder): void => {
+  adder = by;
+};
+
 /** The records an update is about, asked for before it runs, since it does not say afterwards which they were. */
 const ABOUT = new WeakMap<object, unknown[]>();
 
@@ -33,8 +41,14 @@ const ABOUT = new WeakMap<object, unknown[]>();
  */
 export function copiedInTransaction(schema: Schema): void {
   copied.add(schema);
-  schema.pre(['find', 'findOne', 'countDocuments'], function () {
+  schema.pre(['find', 'findOne', 'countDocuments', 'distinct'], function () {
     reader?.(this);
+  });
+  schema.static('aggregate', function (this: Model<unknown>, stages?: PipelineStage[], options?: object) {
+    const totals = (mongoose.Model.aggregate as (stages?: PipelineStage[], options?: object) => Aggregate<unknown[]>).call(this, stages, options);
+    const inMongo = totals.exec.bind(totals);
+    totals.exec = async () => (await adder?.(this, totals)) ?? inMongo();
+    return totals;
   });
   schema.post('save', function () {
     written(this.$session(), this.collection.name, [this._id]);

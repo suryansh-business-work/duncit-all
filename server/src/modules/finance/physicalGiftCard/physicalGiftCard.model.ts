@@ -115,6 +115,7 @@ const batchSchema = new Schema<IPhysicalGiftCardBatch>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
+batchSchema.plugin(copiedInTransaction);
 batchSchema.index({ created_at: -1 });
 // One batch per order, however often the payment's success path is replayed.
 batchSchema.index(

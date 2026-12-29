@@ -92,6 +92,15 @@ docker exec duncit-postgres pg_restore -U postgres --exit-on-error -d finance_st
 Before any money flow moves here, this needs continuous log archiving to another place and a second
 server that holds a copy.
 
+## Load and crash test
+
+Done on staging on 2026-12-29, with marked records of people who do not exist: 6,000 records a minute, the
+staging server killed once, then PostgreSQL for eleven seconds. 21,276 records were written, none was lost
+or doubled, and all balances were equal 0.4 seconds after the last write. A record arrives in half a second;
+after the server was killed it took up to 80 seconds, until the next one took over the copying.
+
+There is one PostgreSQL container for every environment. Once production uses it, never stop it for a test.
+
 ## Remove
 
 ```bash

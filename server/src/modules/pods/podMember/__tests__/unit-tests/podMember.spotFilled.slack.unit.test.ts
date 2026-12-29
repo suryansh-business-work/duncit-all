@@ -5,7 +5,10 @@
  * already SPOT_FILLED announces nothing again.
  */
 const announceBackoutRefundDue = jest.fn();
-jest.mock('@utils/mongoTransaction', () => ({ withTransaction: (fn: (session: unknown) => unknown) => fn(undefined) }));
+jest.mock('@utils/mongoTransaction', () => ({
+  ...jest.requireActual<object>('@utils/mongoTransaction'),
+  withTransaction: (fn: (session: unknown) => unknown) => fn(undefined),
+}));
 jest.mock('@modules/finance/finance/finance.slack', () => ({
   announceBackoutRefundDue: (r: unknown, title: unknown) => announceBackoutRefundDue(r, title),
 }));

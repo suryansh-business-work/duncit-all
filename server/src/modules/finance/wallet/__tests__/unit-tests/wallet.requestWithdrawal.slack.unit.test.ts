@@ -38,7 +38,10 @@ jest.mock('@modules/access/user/user.model', () => ({
   },
 }));
 jest.mock('@utils/table-query', () => ({ runTableQuery: jest.fn() }));
-jest.mock('@utils/mongoTransaction', () => ({ withTransaction: (fn: (s: undefined) => unknown) => fn(undefined) }));
+jest.mock('@utils/mongoTransaction', () => ({
+  ...jest.requireActual<object>('@utils/mongoTransaction'),
+  withTransaction: (fn: (s: undefined) => unknown) => fn(undefined),
+}));
 jest.mock('@modules/finance/payout/withdrawal.state', () => ({ withdrawalStatePub: () => ({}) }));
 const withdrawalAccount = jest.fn();
 jest.mock('../../withdrawal.account', () => ({ withdrawalAccount: (...a: unknown[]) => withdrawalAccount(...a) }));

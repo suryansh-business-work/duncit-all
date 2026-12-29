@@ -49,6 +49,7 @@ function mockView(name: string) {
 jest.mock('@studio/navigation/screens/StudioRootNavigator', () => mockView('StudioRootNavigator'));
 jest.mock('@/components/chat/ChatNewBanner', () => mockView('ChatNewBanner'));
 jest.mock('@/components/OfflineBanner', () => mockView('OfflineBanner'));
+jest.mock('@/components/BootScreen', () => mockView('BootScreen'));
 jest.mock('@/components/consent', () => mockView('ConsentHost'));
 jest.mock('@/components/ai-usage', () => mockView('AiLimitGate'));
 jest.mock('@/components/ExitConfirmGate', () => mockView('ExitConfirmGate'));
@@ -56,9 +57,11 @@ jest.mock('@/components/clickstream', () => ({
   ClickstreamRoot: ({ children }: { children: unknown }) => children,
 }));
 
-it('renders nothing until the saved session has been read', () => {
+it('shows the boot screen, not the navigator, until the saved session has been read', () => {
   mockReady = false;
-  expect(render(<StudioApp />).toJSON()).toBeNull();
+  render(<StudioApp />);
+  expect(screen.getByText('BootScreen')).toBeTruthy();
+  expect(screen.queryByText('StudioRootNavigator')).toBeNull();
 });
 
 it('mounts the navigator inside the member providers and global gates', () => {

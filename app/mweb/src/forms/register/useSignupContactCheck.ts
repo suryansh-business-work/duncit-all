@@ -71,21 +71,16 @@ function verdict(value: boolean | null): boolean {
 }
 
 /**
- * Watch the email box and ask the server whether it is free to join with,
- * once the typing stops — the box's status, for the component to render.
+ * Ask the server whether an address is free to join with, once the typing
+ * stops — the box's status, for the component to render.
  *
  * The debounce, the stale-reply rule and what each answer means are
  * `@duncit/utils`' — the native app runs the same logic (rule 40). What is
- * left here is the transport, and the watch: the hook reads the form itself
- * so the component only draws. RN twin: `@/hooks/useSignupContactCheck`.
+ * left here is the transport. RN twin: `@/hooks/useSignupContactCheck`.
  */
-export function useSignupEmailCheck<T extends FieldValues>(
-  control: Control<T>,
-  name: Path<T>,
-): SignupContactStatus {
+export function useEmailAvailability(email: string): SignupContactStatus {
   const client = useApolloClient();
   const [check, setCheck] = useState(IDLE_SIGNUP_CONTACT_CHECK);
-  const email = String(useWatch({ control, name }) ?? '');
   const candidate = signupEmailCandidate(email, EMAIL);
 
   useEffect(
@@ -96,7 +91,7 @@ export function useSignupEmailCheck<T extends FieldValues>(
           askServer(client, { email: mailbox }).then((a) => verdict(a.email_available)),
         onState: setCheck,
         onError: (error, value) =>
-          logs.mWeb.error('useSignupEmailCheck', 'availability', { error, candidate: value }),
+          logs.mWeb.error('useEmailAvailability', 'availability', { error, candidate: value }),
       }),
     [client, candidate],
   );
@@ -104,15 +99,10 @@ export function useSignupEmailCheck<T extends FieldValues>(
   return signupContactStatus(candidate, check);
 }
 
-/** The WhatsApp row's twin of `useSignupEmailCheck`: both boxes, one ask. */
-export function useSignupPhoneCheck<T extends FieldValues>(
-  control: Control<T>,
-  names: { extension: Path<T>; number: Path<T> },
-): SignupContactStatus {
+/** The number's twin of `useEmailAvailability`: dial code and digits, one ask. */
+export function usePhoneAvailability(extension: string, number: string): SignupContactStatus {
   const client = useApolloClient();
   const [check, setCheck] = useState(IDLE_SIGNUP_CONTACT_CHECK);
-  const extension = String(useWatch({ control, name: names.extension }) ?? '');
-  const number = String(useWatch({ control, name: names.number }) ?? '');
   const candidate = signupPhoneCandidate(extension, number, PHONE_SHAPES);
 
   useEffect(
@@ -125,10 +115,20 @@ export function useSignupPhoneCheck<T extends FieldValues>(
           ),
         onState: setCheck,
         onError: (error, value) =>
-          logs.mWeb.error('useSignupPhoneCheck', 'availability', { error, candidate: value }),
+          logs.mWeb.error('usePhoneAvailability', 'availability', { error, candidate: value }),
       }),
     [client, candidate, extension, number],
   );
 
   return signupContactStatus(candidate, check);
+}
+
+/** `usePhoneAvailability` over two boxes of a form. */
+export function useSignupPhoneCheck<T extends FieldValues>(
+  control: Control<T>,
+  names: { extension: Path<T>; number: Path<T> },
+): SignupContactStatus {
+  const extension = String(useWatch({ control, name: names.extension }));
+  const number = String(useWatch({ control, name: names.number }));
+  return usePhoneAvailability(extension, number);
 }

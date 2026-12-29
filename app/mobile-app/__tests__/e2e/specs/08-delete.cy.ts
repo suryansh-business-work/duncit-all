@@ -2,10 +2,9 @@ import {
   expectLogin,
   fill,
   openAccount,
-  openOtpSignIn,
+  openCodeSignIn,
   openPasswordSignIn,
   passwordSignIn,
-  sendCode,
   tap,
   wrongCode,
 } from '../support/flows';
@@ -131,21 +130,23 @@ describe('Native · 08 delete', () => {
   describe('the account is sealed', () => {
     it('AD-07 password sign-in is refused', () => {
       passwordSignIn(account.email, account.password('CHANGED'));
-      cy.byTestId('login-error').should('have.text', 'Invalid email or password');
+      cy.byTestId('password-error').should(
+        'have.text',
+        'That password does not match. Try again or use a code.',
+      );
     });
 
     it('AD-08 code sign-in finds no account', () => {
-      openOtpSignIn();
-      fill('field-email', account.email);
-      sendCode('MobileRequestLoginOtp');
-      cy.byTestId('recovery-not-found').should('have.text', NOT_FOUND);
+      openCodeSignIn(account.email);
+      cy.byTestId('login-code-blocked').should('contain', NOT_FOUND);
     });
 
     it('AD-09 forgot password finds no account', () => {
-      openPasswordSignIn();
+      // The link carries the address across, and the reset asks for its code at once.
+      openPasswordSignIn(account.email);
+      cy.interceptOperation('MobileRequestPasswordResetCode');
       tap('go-forgot-password');
-      fill('field-email', account.email);
-      sendCode('MobileRequestPasswordResetCode');
+      cy.wait('@MobileRequestPasswordResetCode');
       cy.byTestId('recovery-not-found').should('have.text', NOT_FOUND);
     });
   });

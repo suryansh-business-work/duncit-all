@@ -15,14 +15,17 @@ import {
 export interface DeleteAccountFormProps {
   loading?: boolean;
   errorMessage?: string | null;
+  /** The account has no address: the code went to WhatsApp. */
+  byWhatsapp?: boolean;
   onSubmit: (values: DeleteAccountValues) => void | Promise<void>;
 }
 
-/** Confirms the emailed code and sends the deletion request — RN twin of
+/** Confirms the sent code and sends the deletion request — RN twin of
  * mWeb's form, same rules and same copy. */
 export function DeleteAccountForm({
   loading,
   errorMessage,
+  byWhatsapp = false,
   onSubmit,
 }: Readonly<DeleteAccountFormProps>) {
   const { t } = useTranslation();
@@ -46,7 +49,9 @@ export function DeleteAccountForm({
         digitsOnly
         maxLength={6}
         required
-        hint={t('mweb.account.deletion.otpHint')}
+        hint={t(
+          byWhatsapp ? 'mweb.account.deletion.otpHintWhatsapp' : 'mweb.account.deletion.otpHint',
+        )}
       />
       <FormTextField
         control={control}

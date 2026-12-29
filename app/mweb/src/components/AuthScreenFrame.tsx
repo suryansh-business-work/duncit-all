@@ -29,7 +29,9 @@ export default function AuthScreenFrame({ children, center }: Readonly<Props>) {
         maxWidth: 420,
         px: 1,
         animation: `${rise} 0.4s cubic-bezier(.2,.7,.2,1) both`,
-        display: center ? 'flex' : 'block',
+        flex: '1 0 auto',
+        display: 'flex',
+        flexDirection: 'column',
         alignItems: center ? 'center' : undefined,
         '& .MuiOutlinedInput-root': { minHeight: 44 },
         '& .MuiInputAdornment-root .MuiSvgIcon-root': { color: 'text.secondary' },
@@ -37,7 +39,18 @@ export default function AuthScreenFrame({ children, center }: Readonly<Props>) {
         '& .MuiLink-root': { color: 'primary.main', fontWeight: 600 },
       }}
     >
-      <Box sx={{ width: '100%' }}>{children}</Box>
+      {/* The page's stack grows with the column, which is what lets its hero grow. */}
+      <Box
+        sx={{
+          width: '100%',
+          flex: '1 0 auto',
+          display: 'flex',
+          flexDirection: 'column',
+          '& > .MuiStack-root': { flex: '1 0 auto' },
+        }}
+      >
+        {children}
+      </Box>
     </Box>
   );
 }

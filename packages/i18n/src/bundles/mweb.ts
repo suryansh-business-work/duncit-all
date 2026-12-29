@@ -451,6 +451,8 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       createPassword: 'Create password',
       createPasswordHint:
         'You signed in with Google. Create a password so you can also sign in with your email.',
+      passwordNeedsEmail:
+        'Add an email address to set a password. The code that confirms it is sent there.',
       passwordCreated: 'Password created',
       // The short labels the native row uses, where the full sentence does not fit.
       changeAction: 'Change',
@@ -528,6 +530,13 @@ export const MWEB_BUNDLE: NestedCatalogue = {
           'This cannot be undone from the app. We will email you a 6-digit code to confirm it is you, and once you enter it you will be signed out of every device and will not be able to sign in again. To stop the deletion after that you will need to contact support.',
         confirmSealedDays:
           'Your account and everything on it will be deleted {days} days from now. We will email you a 6-digit code to confirm it is you — once you enter it you are signed out of every device and cannot sign in again, so contact support if you change your mind during those {days} days.',
+        // An account with no email address confirms with a WhatsApp code.
+        confirmSealedWhatsapp:
+          'This cannot be undone from the app. We will send you a 6-digit code on WhatsApp to confirm it is you, and once you enter it you will be signed out of every device and will not be able to sign in again. To stop the deletion after that you will need to contact support.',
+        confirmSealedDaysWhatsapp:
+          'Your account and everything on it will be deleted {days} days from now. We will send you a 6-digit code on WhatsApp to confirm it is you — once you enter it you are signed out of every device and cannot sign in again, so contact support if you change your mind during those {days} days.',
+        otpSentWhatsapp: 'Code sent on WhatsApp.',
+        otpHintWhatsapp: 'The code we sent on WhatsApp',
         confirmCta: 'Send code',
         otpSent: 'Code sent to your email.',
         otpIntro: 'Enter the code to send your deletion request.',
@@ -591,6 +600,76 @@ export const MWEB_BUNDLE: NestedCatalogue = {
     // used by BOTH surfaces unless its comment says which surface renders it.
     // `auth.*` holds the atoms more than one auth screen needs; the four screen
     // groups below hold what only that screen says.
+    // The first-visit slider, before the login screen. Both apps render the same
+    // three slides; the pictures come from Admin > Login Pages.
+    intro: {
+      findTitle: 'Find pods near you',
+      findBody: 'Small meetups around you, any day of the week.',
+      meetTitle: 'Meet people, not feeds',
+      meetBody: 'Join a pod and spend an evening with real people.',
+      ticketTitle: 'Your ticket, where you want it',
+      ticketBody: 'On email, on WhatsApp, or both.',
+      getStarted: 'Get started',
+      alreadyMember: 'Already a member?',
+      logIn: 'Log in',
+      slideOf: 'Slide {current} of {total}',
+    },
+    // Login and signup on one screen: one box takes a mobile number or an email.
+    quickAuth: {
+      identifierLabel: 'Mobile number or email',
+      continue: 'Continue',
+      checking: 'Checking…',
+      welcomeTitle: 'Welcome back',
+      welcomeSubtitle: 'Your next plan is waiting.',
+      createAccount: 'Create account',
+      change: 'Change',
+      logIn: 'Log in',
+      emailCodeInstead: 'Email me a code instead',
+      emailMeCode: 'Email me a code',
+      wrongPassword: 'That password does not match. Try again or use a code.',
+      whatsappCodeTitle: 'Check WhatsApp',
+      whatsappCodeSent: 'OTP sent on WhatsApp',
+      emailCodeTitle: 'Check your email',
+      codeLoginBody: 'We sent a 6 digit code to {destination}. It logs you in as soon as you type it.',
+      codeLabel: '6 digit code',
+      usePasswordInstead: 'Use password instead',
+      changeNumber: 'Change number',
+      sendingTitle: 'Sending your code…',
+      sendingWhatsapp: 'To {destination} on WhatsApp',
+      sendingEmail: 'To {destination} by email',
+      sendingHint: 'Usually a few seconds',
+      signupTitle: 'Join Duncit',
+      emailFree: 'This email is free to use',
+      numberFree: 'This number is free to use',
+      codeOnWhatsapp: 'We will send a code on WhatsApp',
+      passwordRule: 'At least 8 characters. No need to type it twice.',
+      consentLabel: 'I’m {years}+ and accept all policies',
+      zeroTolerance:
+        'Duncit has zero tolerance for objectionable content and abusive users.',
+      seeAll: 'See all',
+      policiesTitle: 'Duncit policies',
+      policiesSubtitle: 'Tap one to read it.',
+      sendWhatsappCode: 'Send code on WhatsApp',
+      haveReferral: 'Have a referral code?',
+      haveAccount: 'Have an account?',
+      almostThereTitle: 'Almost there',
+      codeSignupBody: 'Enter the code we sent to {destination} on WhatsApp.',
+      wrongNumber: 'Wrong number?',
+      edit: 'Edit',
+      verifyNoticeTitle: 'Verify your email',
+      verifyNoticeBody: 'Verify {email} to get receipts and tickets there.',
+      verifyNoticeAction: 'Send code',
+      settingUpTitle: 'Setting things up',
+      settingUpAccount: 'Account created',
+      settingUpPods: 'Finding pods near you',
+      settingUpReady: 'Ready',
+      // The new doors ask a Google or Apple account for one tick only. The old
+      // mweb.login.*NotFoundDetail texts stay for app versions that ask more.
+      googleNotFoundDetail:
+        'We will carry this Google sign-in into the next step — you only need to confirm your age and accept the policies. Nothing is created until you finish.',
+      appleNotFoundDetail:
+        'We will carry this Apple sign-in into the next step — you only need to confirm your age and accept the policies. Nothing is created until you finish.',
+    },
     auth: {
       emailLabel: 'Email',
       emailPlaceholder: 'hello@duncit.com',
@@ -656,6 +735,9 @@ export const MWEB_BUNDLE: NestedCatalogue = {
         passwordMin: 'Min 8 characters',
         passwordTooLong: 'Password is too long',
         passwordsMismatch: 'Passwords do not match',
+        identifierRequired: 'Enter your mobile number or email',
+        identifierInvalid: 'Enter a valid email or mobile number',
+        dialMismatch: 'That number has another country code. Pick it from the list first.',
       },
     },
     login: {
@@ -778,6 +860,7 @@ export const MWEB_BUNDLE: NestedCatalogue = {
         nameTooLong: 'Name is too long',
         confirmRequired: 'Please confirm your password',
         ageConfirmRequired: 'Please confirm you’re {years} or older to join Duncit',
+        consentRequired: 'Confirm you’re {years} or older and accept the policies',
         dobInvalid: 'Enter a valid date of birth',
         dobFormat: 'Use the format {format}',
         dobMinAge: 'You must be at least {years} years old to join Duncit',
@@ -2255,6 +2338,24 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       needIntro: 'We need these before you can pay:',
       needPhone: 'A phone number on your profile',
       needEmailVerified: 'A verified email address',
+      needContactVerified: 'A verified email address or WhatsApp number',
+      // Where a pod ticket goes, and the offer to add WhatsApp before paying.
+      ticketGoesTo: 'Ticket goes to {destination}',
+      emailVerifiedNote: 'Your email is verified.',
+      whatsappVerifiedNote: 'Your WhatsApp number is verified.',
+      wantWhatsapp: 'Want it on WhatsApp too? Verify your WhatsApp number.',
+      whatsappAskTitle: 'Get tickets on WhatsApp too?',
+      yesVerifyWhatsapp: 'Yes, verify WhatsApp',
+      noEmailOnly: 'No, email only',
+      emailOnlyNote: 'Ticket will go by email only. You can add WhatsApp later from your profile.',
+      openingPayment: 'Opening secure payment…',
+      oneStepTitle: 'One step before you pay',
+      oneStepBody: 'Where should your ticket go? Verify any one.',
+      oneStepShopBody: 'Verify any one so we can reach you about your order.',
+      receiptEmailHint: 'Your receipt is sent here.',
+      deliveryPhoneHint: 'The courier calls this number.',
+      verifyOnWhatsapp: 'Verify on WhatsApp',
+      verifyMyEmail: 'Verify my email',
       needAction: 'Go to profile',
       // Venue charges are settled at the door and are NOT part of the online
       // payment, which is the one thing this copy has to make unmistakable.
@@ -2309,6 +2410,8 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       contactName: 'Name',
       contactEmail: 'Email',
       contactPhone: 'Phone',
+      // Typed on a shipped order: the courier calls this number.
+      deliveryPhone: 'Phone number for delivery',
       contactEditNote: 'To change these, edit your profile.',
       // Native only — mWeb shows skeleton lines while the profile loads.
       contactLoading: 'Loading your details…',
@@ -5191,6 +5294,8 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       phoneField: 'New phone number',
       phoneEmpty: 'No phone number yet',
       phoneTitle: 'Change phone number',
+      // For a screen that needs a number the account does not hold.
+      addPhone: 'Add a phone number',
       phoneDirectHint:
         'This is the number Duncit will reach you on. It is saved as soon as you enter it.',
       // While the phone_otp_verification flag is on, the number is proved first.
@@ -5281,6 +5386,9 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       userHost: 'User Host',
       userVenues: 'User Venues',
       verifyEmail: 'Verify email',
+      // An account with no email address (it signed up with a number) adds one here.
+      addEmail: 'Add an email address',
+      addEmailHint: 'Add your email to get receipts and updates there too.',
       otpVerifiedTitle: 'OTP verified',
       otpVerifiedBody: '{email} is now verified on your Duncit account.',
       otpVerifiedBodyNoEmail: 'Your email is now verified on your Duncit account.',

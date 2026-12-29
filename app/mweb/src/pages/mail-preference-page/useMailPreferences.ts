@@ -57,6 +57,10 @@ export function useMailPreferences(token: MailPreferenceToken | null, ref: strin
   const { afterSave } = reason;
 
   const active = byToken ? linked : mine;
+  const { refetch } = active;
+  const reload = useCallback(() => {
+    refetch().catch((error: unknown) => logs.mWeb.warn('useMailPreferences', 'reload', { error }));
+  }, [refetch]);
   const preference = byToken
     ? (linked.data?.mailPreferencesByToken ?? null)
     : (mine.data?.myMailPreferences ?? null);
@@ -113,6 +117,8 @@ export function useMailPreferences(token: MailPreferenceToken | null, ref: strin
 
   return {
     preference,
+    /** Re-read after an address is added to the account. */
+    reload,
     loading: active.loading && !preference,
     /** The link was tampered with, or the signing key was rotated. */
     linkInvalid: byToken && !active.loading && !preference,

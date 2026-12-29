@@ -117,7 +117,10 @@ describe('Native · 05 change password', () => {
       cy.byTestId('password-changed-dialog').should('contain', 'Password updated');
 
       passwordSignIn(account.email, current);
-      cy.byTestId('login-error').should('have.text', 'Invalid email or password');
+      cy.byTestId('password-error').should(
+        'have.text',
+        'That password does not match. Try again or use a code.',
+      );
       passwordSignIn(account.email, next);
       expectHome();
     });

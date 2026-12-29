@@ -18,17 +18,19 @@ export interface CheckoutEligibility {
  *
  * While nothing is loaded nothing is claimed to be missing: a gate that flashes
  * on a cold store reads as a rejection. mWeb twin.
+ *
+ * One proved contact, email or WhatsApp, is enough for every checkout.
  */
 export function useCheckoutEligibility(): CheckoutEligibility {
-  // Not re-read on mount: the phone and email verification flows re-read the
+  // Not re-read on mount: the WhatsApp and email verification flows re-read the
   // user info when they save, which is what lifts the gate in this session.
   const data = useMeStore((s) => s.data);
 
   const me = data?.me;
   const missing = me
     ? missingCheckoutRequirements({
-        phoneNumber: me.phone_number,
         isEmailVerified: me.is_email_verified,
+        whatsappVerifiedAt: me.whatsapp_verified_at,
       })
     : [];
   return { missing, loading: !me, ready: !!me && missing.length === 0 };

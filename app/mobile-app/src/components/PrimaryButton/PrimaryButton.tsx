@@ -6,6 +6,8 @@ export interface PrimaryButtonProps {
   disabled?: boolean;
   loading?: boolean;
   testID?: string;
+  /** A corner radius for a screen whose boxes are not pills. */
+  radius?: number;
   /** Screen-reader name when `label` alone is ambiguous; must start with `label`. */
   accessibilityLabel?: string;
   /** What a press does, when the result is not obvious. */
@@ -29,6 +31,7 @@ export function PrimaryButton({
   testID,
   accessibilityLabel,
   accessibilityHint,
+  radius,
 }: Readonly<PrimaryButtonProps>) {
   return (
     <DuncitButton
@@ -42,6 +45,7 @@ export function PrimaryButton({
       elevated
       disabled={disabled}
       loading={loading}
+      radius={radius}
     />
   );
 }

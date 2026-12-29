@@ -1,9 +1,9 @@
 /// <reference types="cypress" />
 import {
+  continueWith,
   expectNoAccount,
   expectPasswordRefused,
   fill,
-  openOtpStep,
   openSignedOut,
   sendAndReadCode,
   sendCode,
@@ -134,9 +134,12 @@ describe('08 Delete account', { testIsolation: false }, () => {
 
   it('AD-08 code sign-in finds no account', () => {
     openSignedOut('/login');
-    openOtpStep();
-    sendCodeToEmail(account.email, 'RequestLoginOtp');
-    expectNoAccount();
+    continueWith(account.email);
+    sendCode('RequestLoginOtp', () => {
+      cy.byTestId('login-use-code').click();
+    });
+    cy.byTestId('otp-login-error').should('contain.text', 'We couldn’t find an account with these details.');
+    cy.byTestId('otp-create-account').should('contain.text', 'Create account');
   });
 
   it('AD-09 forgot password finds no account', () => {

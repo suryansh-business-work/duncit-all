@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { gql } from '@apollo/client';
 import { useMutation } from '@apollo/client/react';
 import { Controller, useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -12,26 +11,8 @@ import { OTP_6 } from '@duncit/regex';
 import type { EmailVerificationFormProps, EmailVerificationValues } from './email-verification.types';
 import { useTranslation } from '../../../i18n/useTranslation';
 import OtpVerifiedDialog from './OtpVerifiedDialog';
-
-const REQUEST_EMAIL_OTP = gql`
-  mutation RequestEmailVerificationOtp {
-    requestEmailVerificationOtp {
-      ok
-      dev_otp
-      expires_at
-      resend_after_seconds
-    }
-  }
-`;
-
-const VERIFY_EMAIL_OTP = gql`
-  mutation VerifyEmailVerificationOtp($otp: String!) {
-    verifyEmailVerificationOtp(otp: $otp) {
-      user_id
-      is_email_verified
-    }
-  }
-`;
+import AddContactPrompt from '../../../components/AddContactPrompt';
+import { REQUEST_EMAIL_OTP, VERIFY_EMAIL_OTP } from './queries';
 
 export const emailVerificationSchema = z.object({
   otp: z
@@ -104,6 +85,19 @@ export default function EmailVerificationForm({ email, verified, onVerified, aut
   if (verified) {
     return verifiedDialog;
   }
+  // No address to send a code to (a number-only account): add one first.
+  if (!email) {
+    return (
+      <AddContactPrompt
+        id="email-verification"
+        channel="EMAIL"
+        testId="email-verification-add"
+        hint={t('mweb.profile.addEmailHint')}
+        label={t('mweb.profile.addEmail')}
+        onAdded={onVerified}
+      />
+    );
+  }
 
   return (
     <>
@@ -119,7 +113,7 @@ export default function EmailVerificationForm({ email, verified, onVerified, aut
       </Stack>
       <Typography variant="body2" sx={{
         color: "text.secondary"
-      }}>{email || 'Add an email address to verify your account.'}</Typography>
+      }}>{email}</Typography>
       {message && (
         <Alert data-testid="email-verification-form-message" severity="success">
           {message}
@@ -143,7 +137,7 @@ export default function EmailVerificationForm({ email, verified, onVerified, aut
             data-testid="email-verification-form-send"
             variant="outlined"
             onClick={sendOtp}
-            disabled={!email || requestState.loading || timer.waiting}
+            disabled={requestState.loading || timer.waiting}
             startIcon={
               requestState.loading ? <CircularProgress size={16} color="inherit" aria-hidden /> : undefined
             }

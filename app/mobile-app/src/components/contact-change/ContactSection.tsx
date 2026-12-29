@@ -3,7 +3,6 @@ import { Text, YStack } from 'tamagui';
 import {
   applyContactDraft,
   buildContactChangeLabels,
-  contactDetailsComplete,
   type ContactChannel,
   type ContactSnapshot,
 } from '@duncit/utils';
@@ -34,11 +33,6 @@ export function ContactSection({ snapshot, onChanged }: Readonly<Props>) {
         {t('mweb.account.contactDetails')}
       </Text>
       <ContactRows labels={labels} snapshot={snapshot} onChange={setChannel} />
-      {contactDetailsComplete(snapshot) ? null : (
-        <Text fontSize={12} color="$danger" testID="contact-required">
-          {labels.allRequired}
-        </Text>
-      )}
       <ChangeContactSheet
         channel={channel}
         snapshot={snapshot}

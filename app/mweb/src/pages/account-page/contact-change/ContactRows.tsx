@@ -45,9 +45,7 @@ function VerifiedBadge({ channel, label }: Readonly<{ channel: ContactChannel; l
  * account until Save is pressed — each is the value the account actually holds,
  * with the one door that can change it beside it.
  *
- * All three are required: a missing one is marked with the same asterisk the
- * form's required boxes carry, and its empty line is coloured as the error it
- * is rather than greyed out like an optional blank.
+ * None is required, so an empty one is greyed out like any optional blank.
  */
 function ContactRow({ channel, labels, value, verified, onChange }: Readonly<RowProps>) {
   const { t } = useTranslation();
@@ -58,15 +56,12 @@ function ContactRow({ channel, labels, value, verified, onChange }: Readonly<Row
       <Stack sx={{ flex: 1, minWidth: 0 }}>
         <Typography variant="caption" sx={{ color: 'text.secondary' }}>
           {copy.name}
-          <Box component="span" aria-hidden sx={{ color: 'error.main', ml: 0.25 }}>
-            *
-          </Box>
         </Typography>
         <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', minWidth: 0 }}>
           <Typography
             data-testid={`contact-change-${channel}-value`}
             noWrap
-            sx={{ fontSize: 15, minWidth: 0, color: value ? 'text.primary' : 'error.main' }}
+            sx={{ fontSize: 15, minWidth: 0, color: value ? 'text.primary' : 'text.secondary' }}
           >
             {value || copy.emptyValue}
           </Typography>

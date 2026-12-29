@@ -26,7 +26,10 @@ jest.mock('../../../../mobile-app/src/hooks/useTranslation', () => ({
 
 beforeEach(() => {
   mockExpoConfig = { extra: { studioApp: 'venue' } };
-  mockServer = { 'mweb.login.title': 'Welcome', 'mweb.login.subtitle': 'Discover local events' };
+  mockServer = {
+    'mweb.login.title': 'Welcome',
+    'mweb.quickAuth.welcomeSubtitle': 'Your next plan is waiting.',
+  };
 });
 
 describe('studio useTranslation', () => {
@@ -39,29 +42,21 @@ describe('studio useTranslation', () => {
   });
 
   it.each([
-    ['venue', 'Run your venue on Duncit', ['Pod requests', 'Hosts & guests', 'Your venue']],
-    ['host', 'Host pods on Duncit', ['Your pods', 'Your guests', 'Venues nearby']],
-    ['club', 'Run your club on Duncit', ['Club pods', 'Members', 'Your city']],
-    ['brand', 'Sell on Duncit', ['Orders', 'Customers', 'Your store']],
-    ['gig', 'Find paid gigs near you', ['Paid gigs', 'People hiring', 'Near you']],
-  ] as const)(
-    '%s: says the sign-in words its own way, not the member app’s',
-    (studio, line, chips) => {
-      mockExpoConfig = { extra: { studioApp: studio } };
-      const { t } = renderHook(() => useTranslation()).result.current;
-      expect(t('mweb.login.subtitle')).toMatch(new RegExp(`^${line}`));
-      expect([
-        t('mweb.login.chipLocalEvents'),
-        t('mweb.login.chipMeetPeople'),
-        t('mweb.login.chipNearbyPods'),
-      ]).toEqual(chips);
-    },
-  );
+    ['venue', 'Run your venue on Duncit'],
+    ['host', 'Host pods on Duncit'],
+    ['club', 'Run your club on Duncit'],
+    ['brand', 'Sell on Duncit'],
+    ['gig', 'Find paid gigs near you'],
+  ] as const)('%s: says the sign-in line its own way, not the member app’s', (studio, line) => {
+    mockExpoConfig = { extra: { studioApp: studio } };
+    const { t } = renderHook(() => useTranslation()).result.current;
+    expect(t('mweb.quickAuth.welcomeSubtitle')).toMatch(new RegExp(`^${line}`));
+  });
 
   it('lets the server’s words for the studio key win over the bundled ones', () => {
     mockServer['studioApp.apps.venue.loginSubtitle'] = 'Server venue line';
     const { result } = renderHook(() => useTranslation());
-    expect(result.current.t('mweb.login.subtitle')).toBe('Server venue line');
+    expect(result.current.t('mweb.quickAuth.welcomeSubtitle')).toBe('Server venue line');
   });
 
   it('keeps one translator across renders', () => {

@@ -1,13 +1,15 @@
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import { ChangePasswordDialog, DeleteAccountDialog, SecuritySection } from '@/components/account';
 import {
+  MobileAccountDeletionSettingsDocument,
   MobileChangePasswordWithOtpDocument,
   MobileRequestAccountDeletionOtpDocument,
   MobileSubmitAccountDeletionRequestDocument,
   MobileRequestPasswordChangeOtpDocument,
 } from '@/graphql/account';
 import { useLogout } from '@/hooks/useLogout';
+import { useMeStore, type MeData } from '@/stores/me.store';
 import { graphqlRequest } from '@/services/graphql.client';
 import { otpTimer } from '@/utils/otp-timer-fixture';
 import { renderWithProviders } from '@/utils/test-utils';
@@ -217,6 +219,19 @@ describe('DeleteAccountDialog', () => {
     );
   });
 
+  it.each([
+    ['riya@duncit.com', 'Code sent to your email.', 'The code we emailed you'],
+    [null, 'Code sent on WhatsApp.', 'The code we sent on WhatsApp'],
+  ])('says where the code went for an account with email %s', (email, sent, hint) => {
+    useMeStore.setState({ data: { me: { email } } as unknown as MeData });
+    renderWithProviders(
+      <DeleteAccountDialog open timer={otpTimer()} onClose={jest.fn()} onSubmitted={jest.fn()} />,
+    );
+    expect(screen.getByTestId('delete-account-info')).toHaveTextContent(sent);
+    expect(screen.getByText(hint)).toBeTruthy();
+    useMeStore.setState({ data: undefined });
+  });
+
   it('resends the OTP', async () => {
     mockRequest.mockResolvedValue({ requestAccountDeletionOtp: { ok: true } });
     renderWithProviders(
@@ -320,6 +335,32 @@ describe('SecuritySection', () => {
     expect(logout).not.toHaveBeenCalled();
     fireEvent.press(screen.getByTestId('deletion-sign-out'));
     await waitFor(() => expect(logout).toHaveBeenCalled());
+  });
+
+  it('warns an account with no address that the code comes on WhatsApp', async () => {
+    useMeStore.setState({ data: { me: { email: '' } } as unknown as MeData });
+    let answer: (value: unknown) => void = () => undefined;
+    const settings = new Promise((resolve) => (answer = resolve));
+    mockRequest.mockImplementation((doc: unknown) =>
+      doc === MobileAccountDeletionSettingsDocument
+        ? settings
+        : Promise.resolve({ myAccountDeletionRequest: null }),
+    );
+    renderWithProviders(<SecuritySection />);
+    fireEvent.press(screen.getByTestId('open-delete-account'));
+    expect(
+      screen.getByText(
+        /cannot be undone from the app. We will send you a 6-digit code on WhatsApp/,
+      ),
+    ).toBeTruthy();
+
+    await act(async () => {
+      answer({ accountDeletionSettings: { retention_days: 30 } });
+    });
+    expect(
+      screen.getByText(/deleted 30 days from now. We will send you a 6-digit code on WhatsApp/),
+    ).toBeTruthy();
+    useMeStore.setState({ data: undefined });
   });
 
   it('closes the delete sheet via its header', async () => {

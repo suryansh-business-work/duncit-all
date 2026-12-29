@@ -8,6 +8,8 @@ import { DuncitButton } from '@duncit/buttons';
 import type { SupportPodOption } from './queries';
 import { SUPPORT_CALL_TARGET, REQUEST_CALLBACK, MY_CALLBACK_REQUESTS } from './queries';
 import CallbackHistory from './CallbackHistory';
+import AddContactPrompt from '../../components/AddContactPrompt';
+import { useUserInfo } from '../../user-info/useUserInfo';
 import { SURFACE_SX } from '../../theme';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -22,6 +24,9 @@ export default function CallbackContent({ selected }: Readonly<Props>) {
   const { t } = useTranslation();
   const { data } = useQuery<any>(SUPPORT_CALL_TARGET, { fetchPolicy: 'cache-first' });
   const target = data?.bouncerSupportTarget;
+  // The team rings the profile phone, else the WhatsApp number.
+  const { me } = useUserInfo();
+  const needsNumber = Boolean(me) && !me?.phone_number && !me?.whatsapp_number;
 
   const [reason, setReason] = useState('');
   const [requested, setRequested] = useState(false);
@@ -121,16 +126,20 @@ export default function CallbackContent({ selected }: Readonly<Props>) {
               Callback requested. We will reach you shortly.
             </Alert>
           )}
-          <DuncitButton
-            data-testid="callback-request"
-            variant="outlined"
-            size="large"
-            startIcon={<PhoneCallbackIcon />}
-            disabled={loading}
-            onClick={handleRequest}
-          >
-            {loading ? 'Requesting…' : 'Request callback'}
-          </DuncitButton>
+          {needsNumber ? (
+            <AddContactPrompt channel="PHONE" testId="callback-add-number" label={t('mweb.contactChange.addPhone')} />
+          ) : (
+            <DuncitButton
+              data-testid="callback-request"
+              variant="outlined"
+              size="large"
+              startIcon={<PhoneCallbackIcon />}
+              disabled={loading}
+              onClick={handleRequest}
+            >
+              {loading ? 'Requesting…' : 'Request callback'}
+            </DuncitButton>
+          )}
         </Stack>
       </Paper>
 

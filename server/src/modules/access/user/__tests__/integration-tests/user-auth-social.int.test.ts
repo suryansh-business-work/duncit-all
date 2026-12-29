@@ -436,6 +436,25 @@ describe('signupWithGoogle / signupWithApple', () => {
     sessionsWithoutTransactions();
   });
 
+  it('opens an account on the provider credential alone, with no number and no proof', async () => {
+    googleVerify.mockResolvedValue({ sub: 'g-nophone', email: 'nophone@example.com', given_name: 'Tara' });
+
+    const res = await userService.signupWithGoogle({
+      id_token: 'tok',
+      age_confirmed: true,
+    } as any);
+
+    expect(res.token).toEqual(expect.any(String));
+    expect(redeem).not.toHaveBeenCalled();
+    expect(spend).not.toHaveBeenCalled();
+    const stored = await UserModel.findById(res.user.user_id).lean<any>();
+    expect(stored.auth.google_id).toBe('g-nophone');
+    expect(stored.auth.is_email_verified).toBe(true);
+    expect(stored.auth.phone).toBeUndefined();
+    expect(stored.communication?.whatsapp?.number).toBeFalsy();
+    expect(stored.communication?.whatsapp?.verified_at).toBeFalsy();
+  });
+
   it('refuses a placeholder phone number before redeeming the proof', async () => {
     googleVerify.mockResolvedValue({ sub: 'g-s0', email: 'p0@example.com' });
     const err = await errorOf(() => userService.signupWithGoogle(signupInput({ phone_number: '0000000000' })));

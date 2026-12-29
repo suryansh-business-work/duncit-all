@@ -21,6 +21,7 @@ import {
   REQUEST_ACCOUNT_DELETION_OTP,
   type PendingRequest,
 } from './security-queries';
+import { sealedBody, useCodeGoesToWhatsapp } from './useCodeGoesToWhatsapp';
 
 interface Props {
   onToast: (message: string) => void;
@@ -37,6 +38,7 @@ interface Props {
 export default function DeletionRequestPanel({ onToast }: Readonly<Props>) {
   const { t } = useTranslation();
   const { logout } = useUserData();
+  const byWhatsapp = useCodeGoesToWhatsapp();
   const [step, setStep] = useState<'CONFIRM' | 'CODE' | null>(null);
   const timer = useOtpTimer();
   const [submitted, setSubmitted] = useState<PendingRequest | null>(null);
@@ -169,11 +171,7 @@ export default function DeletionRequestPanel({ onToast }: Readonly<Props>) {
       <ConfirmDialog
         open={step === 'CONFIRM'}
         title={t('mweb.account.deletion.confirmTitle')}
-        message={
-          retentionDays === null
-            ? t('mweb.account.deletion.confirmSealed')
-            : t('mweb.account.deletion.confirmSealedDays', { vars: { days: retentionDays } })
-        }
+        message={sealedBody(t, byWhatsapp, retentionDays)}
         confirmLabel={t('mweb.account.deletion.confirmCta')}
         destructive
         busy={requesting}
@@ -186,6 +184,7 @@ export default function DeletionRequestPanel({ onToast }: Readonly<Props>) {
         open={step === 'CODE'}
         onClose={() => setStep(null)}
         timer={timer}
+        byWhatsapp={byWhatsapp}
         onSubmitted={onSubmitted}
       />
       <DeletionSubmittedDialog

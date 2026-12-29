@@ -5,6 +5,7 @@ import { AddressBookPage, CartPage, ChatRoomPage, ChatsPage, CheckoutPage, Clubs
 import { partnerRoutes } from './partnerRoutes';
 import { redirectIfAuthed, withAuth, withProducts, type AppRoutesProps } from './routeGuards';
 import { venueFeedbackRoutes } from './venueFeedbackRoutes';
+import IntroGate from '../../components/intro/IntroGate';
 
 export default function AppRoutes({ superCategory, locationId, zoneName }: Readonly<AppRoutesProps>) {
   // The Suspense boundary for these lazy pages lives in App, ABOVE the keyed
@@ -72,7 +73,8 @@ export default function AppRoutes({ superCategory, locationId, zoneName }: Reado
         <Route path="/venue-chat/:podId" element={withAuth(<VenueChatPage />)} />
         <Route path="/register" element={redirectIfAuthed(<RegisterPage />)} />
         {/* The chosen sign-in method is a place too, so Back returns to the options. */}
-        <Route path="/login" element={redirectIfAuthed(<LoginPage />)} />
+        {/* A first visit sees the intro slider in front of it, once. */}
+        <Route path="/login" element={redirectIfAuthed(<IntroGate><LoginPage /></IntroGate>)} />
         <Route path="/login/with-password" element={redirectIfAuthed(<LoginPage />)} />
         <Route path="/login/with-otp" element={redirectIfAuthed(<LoginPage />)} />
         <Route path="/forgot-password" element={redirectIfAuthed(<ForgotPasswordPage />)} />

@@ -500,6 +500,7 @@ export const APP_OPERATIONS: ReadonlySet<string> = new Set([
   'QUERY:mailPreferencesByToken',
   'QUERY:me',
   'QUERY:meetingSlots',
+  'QUERY:memberIntroSlides',
   'QUERY:membershipPricing',
   'QUERY:myAccountDeletionRequest',
   'QUERY:myAccountHealth',

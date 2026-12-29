@@ -142,8 +142,8 @@ const RELEASE_TABLE_CONFIG: TableEntityConfig = {
 
 /**
  * The club-admin beneficiary for a pod: pod.club_id → the club's FIRST admin
- * user. Best-effort — a pod whose club has no admin (or an admin without an
- * email) simply has no club-admin payout, it must never block completion.
+ * user. Best-effort — a pod whose club has no admin simply has no club-admin
+ * payout, it must never block completion.
  */
 async function clubAdminBeneficiary(pod: any) {
   if (!pod.club_id) return null;
@@ -152,12 +152,12 @@ async function clubAdminBeneficiary(pod: any) {
   const adminId = club?.admin_user_ids?.[0];
   if (!adminId) return null;
   const admin = await UserModel.findById(adminId);
-  if (!admin?.email) return null;
+  if (!admin) return null;
+  const email = admin.email ?? '';
   return {
     host_user_id: admin._id,
-    name:
-      [admin.first_name, admin.last_name].filter(Boolean).join(' ').trim() || String(admin.email),
-    email: String(admin.email),
+    name: [admin.first_name, admin.last_name].filter(Boolean).join(' ').trim() || email || 'Club Admin',
+    email,
   };
 }
 
@@ -168,9 +168,8 @@ async function clubAdminBeneficiary(pod: any) {
  * the product invoice bills — so the release can never credit a different
  * number from the one the seller was invoiced for. Sellers with nothing sold
  * (their reserved stock went back to them at completion) get no release at all
- * rather than a ₹0 one, and a seller whose account has no email is skipped for
- * the same reason the other kinds require one: there is nobody to send the
- * statement to. Best-effort — a product hiccup must never fail a completion.
+ * rather than a ₹0 one. Best-effort — a product hiccup must never fail a
+ * completion.
  */
 async function ecommReleaseRows(
   pod: any,
@@ -204,15 +203,15 @@ async function ecommReleaseRows(
     const { net_total } = sellerTotals(bucket);
     if (net_total <= 0) continue;
     const seller: any = sellerById.get(sellerId);
-    const email = seller?.auth?.email;
-    if (!email) {
+    if (!seller) {
       logs.server.warn('paymentRelease', 'ecommReleases', {
         pod_id: String(pod._id),
         sellerId,
-        msg: 'product seller has no email — ECOMM payout skipped',
+        msg: 'product seller account not found — ECOMM payout skipped',
       });
       continue;
     }
+    const email = seller.auth?.email ?? '';
     const name =
       [seller?.profile?.first_name, seller?.profile?.last_name].filter(Boolean).join(' ').trim() ||
       bucket.name;
@@ -257,12 +256,12 @@ async function beneficiaryFor(kind: PaymentReleaseKind, pod: any, hostUserId?: s
   }
   const host = await UserModel.findById(hostId);
   if (!host) throw new GraphQLError('Host user not found', { extensions: { code: 'NOT_FOUND' } });
-  if (!host.email) throw new GraphQLError('Host email is missing', { extensions: { code: 'BAD_USER_INPUT' } });
+  const email = host.email ?? '';
   return {
     venue_id: null,
     host_user_id: host._id,
-    name: [host.first_name, host.last_name].filter(Boolean).join(' ').trim() || host.email,
-    email: host.email,
+    name: [host.first_name, host.last_name].filter(Boolean).join(' ').trim() || email || 'Host',
+    email,
   };
 }
 
@@ -483,6 +482,12 @@ async function notifyApprovalWhatsapp(doc: IPaymentRelease, payout: number) {
   });
 }
 
+/** A payout notice by mail, for a payee who has an address. A blank one is
+ * skipped, so it never stops the WhatsApp message that follows. */
+const mailPayee = async (mail: Parameters<typeof sendEmail>[0]) => {
+  if (mail.to) await sendEmail(mail);
+};
+
 // On approval, email the beneficiary their payout statement and tell them the
 // same on WhatsApp. When the release carries a settlement breakdown (the
 // host-completion flow), a payout PDF is generated and attached with the
@@ -541,7 +546,7 @@ async function notifyApproval(doc: IPaymentRelease) {
         contentType: 'application/pdf',
       });
     }
-    await sendEmail({
+    await mailPayee({
       to: doc.beneficiary_email,
       subject: `Payout approved · ${doc.pod_title}`,
       template: 'payout-statement',
@@ -631,7 +636,7 @@ async function notifyRejection(doc: IPaymentRelease) {
     const fs = await getFinanceSettings();
     const amount = `${fs.currency_symbol}${(Number(doc.amount_requested) || 0).toFixed(2)}`;
     const reason = (doc.approval_reason ?? '').trim() || '-';
-    await sendEmail({
+    await mailPayee({
       to: doc.beneficiary_email,
       subject: `Payout not approved · ${doc.pod_title}`,
       template: 'payout-rejected',

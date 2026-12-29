@@ -150,8 +150,9 @@ const meetingProps = {
   lockName: false,
   ext: '+91',
   phone: '',
-  hasProfilePhone: true,
-  onGoToProfile: jest.fn(),
+  lockPhone: true,
+  setExt: jest.fn(),
+  setPhone: jest.fn(),
   notes: '',
   setNotes: jest.fn(),
   busy: false,
@@ -189,11 +190,11 @@ describe('MeetingPhase slot picker', () => {
     expect(setSelectedSlot).not.toHaveBeenCalled();
   });
 
-  it('locks name and always shows the profile phone read-only', () => {
+  it('locks the name and the phone the profile holds', () => {
     renderWithProviders(
       <MeetingPhase {...meetingProps} name="Asha Roy" lockName phone="9876543210" />,
     );
-    // One "From your profile." for the locked name, one for the always-read-only phone.
+    // One "From your profile." for the locked name, one for the locked phone.
     expect(screen.getAllByText('From your profile.')).toHaveLength(2);
     expect(screen.getByTestId('meeting-phone').props.value).toBe('9876543210');
   });
@@ -207,13 +208,16 @@ describe('MeetingPhase slot picker', () => {
     expect(screen.getByTestId('slots-empty')).toBeOnTheScreen();
   });
 
-  it('prompts to add a missing phone with a Go To Profile action', () => {
-    const onGoToProfile = jest.fn();
+  it('lets an account without a phone type the number here', () => {
+    const setExt = jest.fn();
+    const setPhone = jest.fn();
     renderWithProviders(
-      <MeetingPhase {...meetingProps} hasProfilePhone={false} onGoToProfile={onGoToProfile} />,
+      <MeetingPhase {...meetingProps} lockPhone={false} setExt={setExt} setPhone={setPhone} />,
     );
-    expect(screen.getByTestId('meeting-phone-missing')).toBeOnTheScreen();
-    fireEvent.press(screen.getByTestId('meeting-go-to-profile'));
-    expect(onGoToProfile).toHaveBeenCalled();
+    fireEvent.changeText(screen.getByTestId('meeting-ext'), '+44');
+    fireEvent.changeText(screen.getByTestId('meeting-phone'), '9876500000');
+    expect(setExt).toHaveBeenCalledWith('+44');
+    expect(setPhone).toHaveBeenCalledWith('9876500000');
+    expect(screen.queryByText('From your profile.')).toBeNull();
   });
 });

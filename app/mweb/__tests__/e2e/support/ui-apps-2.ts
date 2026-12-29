@@ -1,5 +1,5 @@
 /// <reference types="cypress" />
-import { openPasswordStep } from './account-steps';
+import { continueWith } from './account-steps';
 import { runAccount } from './run-account';
 
 /**
@@ -81,8 +81,7 @@ export function selectLocation(locationId: string | null): void {
 export function signInOnLoginPage(): void {
   const account = runAccount();
   cy.location('pathname').should('eq', '/login');
-  openPasswordStep();
-  cy.byTestId('field-email').type(account.email);
+  continueWith(account.email);
   cy.byTestId('field-password').type(account.password('CHANGED'), { log: false });
   cy.interceptOperation('Login');
   cy.byTestId('login-submit').click();

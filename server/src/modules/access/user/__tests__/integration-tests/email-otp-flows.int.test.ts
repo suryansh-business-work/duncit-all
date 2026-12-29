@@ -501,6 +501,50 @@ describe('deleting an account', () => {
     );
   });
 
+  it('sends the code over WhatsApp when the account has only a proved number', async () => {
+    const doc = await UserModel.create({
+      profile: { first_name: 'Phone' },
+      auth: {},
+      communication: { whatsapp: { extension: '+91', number: '9812300001', verified_at: new Date() } },
+      metadata: { status: 'ACTIVE' },
+    });
+    const id = String(doc._id);
+
+    const result = await userService.requestAccountDeletionOtp(id);
+
+    expect(sendAccountDeletionOtpEmail).not.toHaveBeenCalled();
+    const challenge = await OtpChallengeModel.findOne({ purpose: 'ACCOUNT_DELETION' }).lean<any>();
+    expect(challenge).toMatchObject({ phone_number: '9812300001', email: '' });
+    const filed = await accountDeletionService.submitRequest(id, { otp: String(result.dev_otp) });
+    expect(filed).toMatchObject({ status: 'PENDING' });
+  });
+
+  it('does not send a deletion code to a proved number stored without its dial code', async () => {
+    const doc = await UserModel.create({
+      profile: { first_name: 'NoDial' },
+      auth: {},
+      communication: { whatsapp: { number: '9812300003', verified_at: new Date() } },
+      metadata: { status: 'ACTIVE' },
+    });
+
+    await expect(userService.requestAccountDeletionOtp(String(doc._id))).rejects.toThrow(
+      'verify your WhatsApp number'
+    );
+  });
+
+  it('does not send a deletion code to a number nobody proved', async () => {
+    const doc = await UserModel.create({
+      profile: { first_name: 'Unproved' },
+      auth: {},
+      communication: { whatsapp: { extension: '+91', number: '9812300002' } },
+      metadata: { status: 'ACTIVE' },
+    });
+
+    await expect(userService.requestAccountDeletionOtp(String(doc._id))).rejects.toThrow(
+      'verify your WhatsApp number'
+    );
+  });
+
   it('files the request only once the code is confirmed, and erases nothing', async () => {
     const { id } = await makeUser();
     await userService.requestAccountDeletionOtp(id);

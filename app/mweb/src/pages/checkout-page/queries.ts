@@ -390,6 +390,8 @@ export interface CheckoutForm {
   email: string;
   phone_extension: string;
   phone_number: string;
+  /** The courier's number; only a shipped order asks for it. */
+  delivery_phone: string;
   same_as_main: boolean;
   line1: string;
   line2: string;

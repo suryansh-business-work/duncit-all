@@ -42,11 +42,12 @@ export const supportSchema = z.object({
     .min(1, 'Name is required')
     .min(2, 'At least 2 characters')
     .refine((v) => PERSON_NAME.test(v), 'Enter a valid name'),
+  // Empty is an account with no email: the ticket is tied to the account, not
+  // to an address, so it must still be raisable.
   email: z
     .string()
     .trim()
-    .min(1, 'Email is required')
-    .refine((v) => EMAIL.test(v), 'Enter a valid email'),
+    .refine((v) => v === '' || EMAIL.test(v), 'Enter a valid email'),
   category: z.enum(categoryValues),
   subject: z
     .string()

@@ -1,4 +1,4 @@
-import { describe, expect, it, vi, beforeEach } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { MockedProvider } from '@apollo/client/testing/react';
@@ -6,12 +6,6 @@ import { gql } from '@apollo/client';
 import MeetingForm from '../MeetingForm';
 import { MEETING_SLOTS } from '../queries';
 import { DuncitLocalizationProvider } from '@duncit/app-settings';
-
-const mockNavigate = vi.fn();
-vi.mock('react-router', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('react-router')>();
-  return { ...actual, useNavigate: () => mockNavigate };
-});
 
 // Mirror the inline query defined inside MeetingForm so the mock matches.
 const MEETING_ME = gql`
@@ -62,8 +56,6 @@ const renderForm = (mocks: unknown[], props: Partial<React.ComponentProps<typeof
   );
 
 describe('MeetingForm', () => {
-  beforeEach(() => mockNavigate.mockReset());
-
   it('shows a spinner while slots are loading', () => {
     renderForm([slotsMock(populatedSlots), meMock(null)]);
     expect(screen.getByRole('progressbar')).toBeInTheDocument();
@@ -126,20 +118,26 @@ describe('MeetingForm', () => {
     });
   });
 
-  it('blocks submission and shows the profile CTA when phone is missing', async () => {
+  it('takes a typed number when the profile has none, and refuses one that is not a number', async () => {
     const onSubmit = vi.fn();
     renderForm(
       [slotsMock(populatedSlots), meMock({ user_id: 'U1', full_name: 'A', phone_number: '', phone_extension: '' })],
       { onSubmit },
     );
-    await screen.findByText(/Phone number is required/);
+    await screen.findByLabelText('Your name');
+    const phone = screen.getByLabelText('Phone') as HTMLInputElement;
+    expect(phone).toBeEnabled();
 
     fireEvent.click(slotTile(SLOT_A));
     fireEvent.click(screen.getByRole('button', { name: 'Book this slot' }));
+    expect(screen.getByTestId('meeting-form-error')).toHaveTextContent('Phone must contain only digits (6-15 digits)');
     expect(onSubmit).not.toHaveBeenCalled();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Go To Profile' }));
-    expect(mockNavigate).toHaveBeenCalledWith('/account');
+    fireEvent.change(phone, { target: { value: '9876543210' } });
+    fireEvent.change(screen.getByLabelText('Ext.'), { target: { value: '+971' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Book this slot' }));
+    expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ contact_phone: '+971 9876543210' }));
+    expect(screen.queryByTestId('meeting-form-error')).not.toBeInTheDocument();
   });
 
   it('lets the user type a name when the profile has none', async () => {

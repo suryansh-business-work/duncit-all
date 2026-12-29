@@ -244,6 +244,13 @@ export const HOSTNAME_LABEL = /^(?!-)[a-z\d-]{1,63}(?<!-)$/i;
 const MAX_HOSTNAME = 253;
 
 /**
+ * Only the characters a phone number is written with: digits, "+", spaces,
+ * brackets and dashes. It says what somebody is typing into a box that takes a
+ * number or an email, not whether the number is real (PHONE_INTL does that).
+ */
+export const PHONE_TYPING = /^[+\d\s()-]+$/;
+
+/**
  * Keep only the digits in a string.
  *
  * The rule behind every number-only box: a phone field is typed into, pasted

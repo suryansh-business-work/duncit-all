@@ -25,9 +25,10 @@ interface Props {
   setName: (v: string) => void;
   lockName: boolean;
   ext: string;
+  setExt: (v: string) => void;
   phone: string;
-  hasProfilePhone: boolean;
-  onGoToProfile: () => void;
+  setPhone: (v: string) => void;
+  lockPhone: boolean;
   notes: string;
   setNotes: (v: string) => void;
   busy: boolean;
@@ -38,7 +39,7 @@ interface Props {
 }
 
 /** Slot booking — shown after the survey; recaps the submitted answers on top.
- * Booked slots come back disabled; phone is required. */
+ * Booked slots come back disabled; a phone number is required. */
 export function MeetingPhase({
   survey,
   answer,
@@ -50,9 +51,10 @@ export function MeetingPhase({
   setName,
   lockName,
   ext,
+  setExt,
   phone,
-  hasProfilePhone,
-  onGoToProfile,
+  setPhone,
+  lockPhone,
   notes,
   setNotes,
   busy,
@@ -135,8 +137,9 @@ export function MeetingPhase({
         <MeetingPhoneFields
           ext={ext}
           phone={phone}
-          hasProfilePhone={hasProfilePhone}
-          onGoToProfile={onGoToProfile}
+          locked={lockPhone}
+          onExtChange={setExt}
+          onPhoneChange={setPhone}
         />
         <Text fontSize={14} fontWeight="600" color="$color">
           Notes (optional)

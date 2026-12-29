@@ -37,7 +37,10 @@ export function opLink(handlers: Record<string, OpHandler>) {
         try {
           observer.next({ data: handler(variables) });
         } catch (e) {
-          observer.next({ errors: [new GraphQLError(e instanceof Error ? e.message : String(e))] });
+          // A GraphQLError goes through whole, so its `extensions` reach the caller.
+          const failure =
+            e instanceof GraphQLError ? e : new GraphQLError(e instanceof Error ? e.message : String(e));
+          observer.next({ errors: [failure] });
         }
         observer.complete();
       }),

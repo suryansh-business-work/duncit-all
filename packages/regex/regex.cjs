@@ -299,6 +299,13 @@ const PLACEHOLDER = new RegExp([BLANK_IN_BRACKETS, BLANK_IN_BRACES, BLANK_IN_ANG
 
 /** Keep only the digits in a string. See regex.mjs for the full note. */
 const toDigits = (v) => String(v ?? '').replaceAll(NON_DIGITS, '');
+
+/**
+ * Only the characters a phone number is written with: digits, "+", spaces,
+ * brackets and dashes. It says what somebody is typing into a box that takes a
+ * number or an email, not whether the number is real (PHONE_INTL does that).
+ */
+const PHONE_TYPING = /^[+\d\s()-]+$/;
 /** An ID number upper-cased, spaces/slashes/dashes dropped. See regex.mjs. */
 const toIdNumber = (v) => String(v ?? '').toUpperCase().replaceAll(ID_NUMBER_SEPARATORS, '');
 
@@ -312,6 +319,7 @@ module.exports = {
   DIGITS,
   PHONE_INTL,
   PHONE_INTL_PLUS,
+  PHONE_TYPING,
   PHONE_E164,
   PINCODE_LOOSE,
   IFSC,

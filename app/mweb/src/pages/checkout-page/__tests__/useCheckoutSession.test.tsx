@@ -220,6 +220,7 @@ describe('useCheckoutSession pickAddress', () => {
     expect(h.form.reset).toHaveBeenCalledWith({
       full_name: ' Asha ',
       email: 'a@x.com',
+      delivery_phone: '99',
       same_as_main: false,
       line1: '1 Road',
       line2: 'Flat 2',

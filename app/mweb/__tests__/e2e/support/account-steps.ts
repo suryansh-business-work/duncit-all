@@ -26,7 +26,7 @@ export const sessionUser = (token: string) => cy.gql<SessionUser>(SESSION_USER_Q
 /** The token the app saved after a sign-in. */
 export const savedToken = () => cy.window().its('localStorage').invoke('getItem', 'token');
 
-/** A screen that sent a code must never print it (`recovery-test-code`, `signup-test-code`). */
+/** A screen that sent a code must never print it (`recovery-test-code`, `otp-test-code`). */
 export function expectNoTestCode(testId: string): void {
   cy.byTestId(testId).should('not.exist');
 }
@@ -60,8 +60,14 @@ export function fill(testId: string, text: string, options: Partial<Cypress.Type
   cy.byTestId(testId).type(text, options);
 }
 
-export const openPasswordStep = () => cy.byTestId('continue-with-password').click();
-export const openOtpStep = () => cy.byTestId('continue-with-otp').click();
+/**
+ * /login's one box: type the number or address and Continue. An address goes on
+ * to its password; a number is sent a WhatsApp code.
+ */
+export function continueWith(identifier: string): void {
+  fill('field-identifier', identifier);
+  cy.byTestId('identifier-submit').click();
+}
 
 /**
  * Signed out, on the page that holds the flow. The tracking question is answered
@@ -76,8 +82,7 @@ export function openSignedOut(path: string): void {
 /** Signed out, submit an email and password on the password step and wait for the server. */
 export function signInWithPassword(email: string, password: string, path = '/login'): void {
   openSignedOut(path);
-  openPasswordStep();
-  cy.byTestId('field-email').type(email);
+  continueWith(email);
   cy.byTestId('field-password').type(password, { log: false });
   cy.interceptOperation('Login');
   cy.byTestId('login-submit').click();
@@ -86,11 +91,11 @@ export function signInWithPassword(email: string, password: string, path = '/log
 
 /** The one refusal a wrong password, an unknown address and a sealed account share. */
 export function expectPasswordRefused(): void {
-  cy.byTestId('login-error').should('contain.text', 'Invalid email or password');
+  cy.byTestId('password-error').should('contain.text', 'That password does not match');
   cy.location('pathname').should('eq', '/login');
 }
 
-/** Both code flows refuse an address with no account with this, beside Create Account. */
+/** Password recovery refuses an address with no account with this, beside Create Account. */
 export function expectNoAccount(): void {
   cy.byTestId('recovery-not-found').should('have.text', 'We couldn’t find an account with these details.');
   cy.byTestId('recovery-create-account')

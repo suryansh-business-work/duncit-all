@@ -9,6 +9,7 @@ import {
 } from '@/graphql/mail-preference';
 import { MailPreferenceScreen } from '@/screens/MailPreferenceScreen';
 import { graphqlRequest } from '@/services/graphql.client';
+import { useMeStore } from '@/stores/me.store';
 import { renderWithProviders } from '@/utils/test-utils';
 
 jest.mock('@/services/graphql.client', () => ({ graphqlRequest: jest.fn() }));
@@ -20,7 +21,21 @@ jest.mock('@/components/comm-preference/AuthMessagesCard', () => ({
   AuthMessagesCard: () => null,
 }));
 
+// The add-and-prove sheet has its own tests; here only that saving it re-reads the screen.
+jest.mock('@/components/contact-change/AddContactButton', () => {
+  const { Text } = jest.requireActual('react-native');
+  return {
+    AddContactButton: (props: { testID: string; channel: string; onAdded: () => void }) => (
+      <Text testID={props.testID} onPress={props.onAdded}>
+        {props.channel}
+      </Text>
+    ),
+  };
+});
+
 const mockRequest = graphqlRequest as jest.Mock;
+const signedInAs = (email: string | null) =>
+  useMeStore.setState({ data: { me: { email } } as never });
 
 const sheet = (marketing = true) => ({
   email: 'asha@example.com',
@@ -67,9 +82,28 @@ const press = async (testID: string) => {
 beforeEach(() => {
   mockRequest.mockReset();
   answers();
+  useMeStore.setState({ data: null as never });
 });
 
 describe('MailPreferenceScreen', () => {
+  it('offers to add an email to a number-only account, and reads again once it is added', async () => {
+    answers(new Map([[MobileMailPreferencesDocument, offline]]));
+    signedInAs(null);
+    renderWithProviders(<MailPreferenceScreen />);
+
+    const add = await screen.findByTestId('mail-preference-add-email');
+    expect(add).toHaveTextContent('EMAIL');
+    expect(screen.queryByTestId('mail-preference-error')).toBeNull();
+
+    answers();
+    signedInAs('asha@example.com');
+    await act(async () => {
+      fireEvent.press(add);
+    });
+    expect(await screen.findByTestId('mail-preference-switch-marketing')).toBeTruthy();
+    expect(callsTo(MobileMailPreferencesDocument)).toHaveLength(2);
+  });
+
   it('asks why once a switch is saved off, and sends the answer', async () => {
     renderWithProviders(<MailPreferenceScreen />);
     await screen.findByTestId('mail-preference-switch-marketing');

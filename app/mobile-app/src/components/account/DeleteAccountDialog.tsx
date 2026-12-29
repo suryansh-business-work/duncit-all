@@ -18,6 +18,7 @@ import { AccountDeletionSurface } from '@/generated/graphql/graphql';
 import { graphqlRequest } from '@/services/graphql.client';
 import { SecuritySheet } from './SecuritySheet';
 import type { PendingRequest } from './DeletionRequestPanel';
+import { useCodeGoesToWhatsapp } from '@/hooks/useCodeGoesToWhatsapp';
 import type { OtpTimerView } from '@/hooks/useOtpTimer';
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -48,7 +49,10 @@ export function DeleteAccountDialog({
   onSubmitted,
 }: Readonly<DeleteAccountDialogProps>) {
   const { t } = useTranslation();
-  const [info, setInfo] = useState(t('mweb.account.deletion.otpSent'));
+  const byWhatsapp = useCodeGoesToWhatsapp();
+  const info = t(
+    byWhatsapp ? 'mweb.account.deletion.otpSentWhatsapp' : 'mweb.account.deletion.otpSent',
+  );
   const [error, setError] = useState<string | null>(null);
   const [resending, setResending] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -59,7 +63,6 @@ export function DeleteAccountDialog({
     graphqlRequest(MobileRequestAccountDeletionOtpDocument, undefined, { auth: true })
       .then((res) => {
         timer.sent(res.requestAccountDeletionOtp);
-        setInfo(t('mweb.account.deletion.otpSent'));
       })
       .catch((e) => {
         timer.refused(e);
@@ -110,7 +113,12 @@ export function DeleteAccountDialog({
         <Text fontSize={13.5} color="$muted">
           {t('mweb.account.deletion.otpIntro')}
         </Text>
-        <DeleteAccountForm loading={submitting} errorMessage={error} onSubmit={handleSubmit} />
+        <DeleteAccountForm
+          loading={submitting}
+          errorMessage={error}
+          byWhatsapp={byWhatsapp}
+          onSubmit={handleSubmit}
+        />
         <OtpExpiry clock={timer.clock} />
         <OtpResendLink
           testID="delete-account-resend"

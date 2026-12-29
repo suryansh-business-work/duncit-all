@@ -40,6 +40,7 @@ const values: CheckoutFormValues = {
   email: 'r@d.com',
   phone_extension: '+91',
   phone_number: '9876543210',
+  delivery_phone: '9123456780',
   same_as_main: false,
   line1: '12 Main Street',
   line2: 'Apt 4',

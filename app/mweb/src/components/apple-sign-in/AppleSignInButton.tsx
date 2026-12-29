@@ -2,13 +2,13 @@ import { useState } from 'react';
 import AppleIcon from '@mui/icons-material/Apple';
 import { useTheme } from '@mui/material/styles';
 import { CircularProgress } from '@mui/material';
-import { auth as authTokens } from '@duncit/auth-tokens';
+import { auth as authTokens, radii } from '@duncit/auth-tokens';
 import { BUTTON_SIZES, DuncitButton, DuncitIconButton } from '@duncit/buttons';
 import type { SocialCredential } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import { appleCredentialOf, isAppleCancel, useAppleJs, useAppleWebConfig } from './useAppleJs';
 
-/** The round button's logo: `socialIconRatio` of the circle (native twin's same number). */
+/** The icon button's logo: `socialIconRatio` of the square (native twin's same number). */
 const ROUND_ICON = Math.round(BUTTON_SIZES.lg.height * authTokens.fit.socialIconRatio);
 
 interface Props {
@@ -18,7 +18,7 @@ interface Props {
   loading?: boolean;
   onCredential: (credential: SocialCredential) => void;
   onError: (message: string) => void;
-  /** Apple's labelled pill (default), or a round logo-only button for a row of providers. */
+  /** Apple's labelled pill (default), or a square logo-only button for a row of providers. */
   variant?: 'pill' | 'icon';
 }
 
@@ -70,8 +70,7 @@ export default function AppleSignInButton({
   };
 
   if (variant === 'icon') {
-    // The label still names the button for a screen reader; the caption under
-    // it is the provider's name, drawn by the row.
+    // Logo only, so the label is what names the button for a screen reader.
     return (
       <DuncitIconButton
         onClick={signIn}
@@ -79,7 +78,7 @@ export default function AppleSignInButton({
         aria-label={busy ? t('mweb.auth.appleConnecting') : label}
         aria-busy={busy || undefined}
         data-testid="apple-auth-button"
-        sx={{ width: BUTTON_SIZES.lg.height, height: BUTTON_SIZES.lg.height, ...ink }}
+        sx={{ width: BUTTON_SIZES.lg.height, height: BUTTON_SIZES.lg.height, borderRadius: `${radii.sm}px`, ...ink }}
       >
         {busy ? (
           <CircularProgress size={BUTTON_SIZES.lg.iconSize} color="inherit" />

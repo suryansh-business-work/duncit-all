@@ -1,153 +1,69 @@
-import { useMemo, useState } from 'react';
 import { useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Alert, InputAdornment, Stack } from '@mui/material';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
-import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
-import VisibilityOffOutlinedIcon from '@mui/icons-material/VisibilityOffOutlined';
-import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
-import { DuncitTabs } from '@duncit/tabs';
-import { LOGIN_CHANNELS, type LoginChannel } from '@duncit/forms/schemas';
-import type { RecoveryHandoff } from '@duncit/utils';
-import RhfTextField from '../components/RhfTextField';
-import { CHANNEL_TABS_SX } from '../../components/password-recovery/channelTabs';
+import { Stack } from '@mui/material';
+import AuthSubmit from '../../components/auth-ui/AuthSubmit';
+import JoinedCard from '../../components/auth-ui/JoinedCard';
+import JoinedField from '../../components/auth-ui/JoinedField';
 import { useTranslation } from '../../i18n/useTranslation';
-import LoginForgotLink from './LoginForgotLink';
-import LoginIdentityFields from './LoginIdentityFields';
 import {
-  loginDefaults,
-  makeLoginSchema,
-  type LoginFormValues,
-  type LoginSubmitValues,
+  loginPasswordDefaults,
+  makeLoginPasswordSchema,
+  type LoginPasswordValues,
 } from './login.types';
 
 interface Props {
-  loading?: boolean;
-  initialValues?: LoginFormValues;
-  errorMessage?: string | null;
-  onSubmit: (values: LoginSubmitValues) => Promise<void> | void;
-  submitLabel?: string;
-  /** "Forgot password?" with the tab and the boxes as they stand. */
-  onForgotPassword?: (handoff: RecoveryHandoff) => void;
+  /** The address or number being signed in, for the password manager. */
+  username: string;
+  loading: boolean;
+  /** What the server said about the last try. */
+  errorMessage: string | null;
+  onSubmit: (values: LoginPasswordValues) => void;
 }
 
-/** One channel's form. Remounted by the parent when the channel changes. */
-function LoginFields({
-  channel,
-  loading,
-  initialValues,
-  errorMessage,
-  onSubmit,
-  submitLabel,
-  onForgotPassword,
-}: Readonly<Props & { channel: LoginChannel }>) {
+/** Step two of sign-in: the password, and nothing else. */
+export default function LoginForm({ username, loading, errorMessage, onSubmit }: Readonly<Props>) {
   const { t } = useTranslation();
-  const [showPwd, setShowPwd] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
-  const schema = useMemo(() => makeLoginSchema(t, channel), [t, channel]);
-  const { control, handleSubmit, getValues } = useForm<LoginFormValues, any, LoginFormValues>({
-    defaultValues: initialValues ?? loginDefaults,
-    resolver: zodResolver(schema) as unknown as Resolver<LoginFormValues, any, LoginFormValues>,
-    mode: 'onTouched',
-  });
-
-  const submit = handleSubmit(async (values) => {
-    setSubmitError(null);
-    try {
-      await onSubmit({ ...values, channel });
-    } catch (e) {
-      setSubmitError(e instanceof Error ? e.message : t('mweb.auth.somethingWentWrong'));
-    }
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<LoginPasswordValues, unknown, LoginPasswordValues>({
+    defaultValues: loginPasswordDefaults,
+    resolver: zodResolver(makeLoginPasswordSchema(t)) as unknown as Resolver<
+      LoginPasswordValues,
+      unknown,
+      LoginPasswordValues
+    >,
   });
 
   return (
-    <form data-testid="login-form" noValidate onSubmit={submit}>
+    <form data-testid="login-form" noValidate onSubmit={handleSubmit(onSubmit)}>
+      {/* A password manager saves the pair; the address was typed a step ago. */}
+      <input type="text" name="username" autoComplete="username" value={username} readOnly hidden />
       <Stack spacing={2}>
-        <LoginIdentityFields channel={channel} control={control} />
-        <RhfTextField
-          control={control}
-          name="password"
-          type={showPwd ? 'text' : 'password'}
-          label={t('mweb.auth.passwordLabel')}
-          required
-          hint={t('mweb.auth.passwordHint')}
-          placeholder={t('mweb.login.passwordPlaceholder')}
-          autoComplete="current-password"
-          size="small"
-          slotProps={{ input: {
-            startAdornment: (
-              <InputAdornment position="start">
-                <LockOutlinedIcon fontSize="small" />
-              </InputAdornment>
-            ),
-            endAdornment: (
-              <InputAdornment position="end">
-                <DuncitIconButton
-                  data-testid="login-password-toggle"
-                  size="small"
-                  onClick={() => setShowPwd((v) => !v)}
-                  edge="end"
-                  aria-label={showPwd ? t('mweb.auth.hidePassword') : t('mweb.auth.showPassword')}
-                >
-                  {showPwd ? (
-                    <VisibilityOffOutlinedIcon fontSize="small" />
-                  ) : (
-                    <VisibilityOutlinedIcon fontSize="small" />
-                  )}
-                </DuncitIconButton>
-              </InputAdornment>
-            ),
-          } }}
-        />
-        <LoginForgotLink channel={channel} read={getValues} onPick={onForgotPassword} />
-        {(submitError || errorMessage) && (
-          <Alert data-testid="login-error" severity="error">{submitError || errorMessage}</Alert>
-        )}
-        <DuncitButton
-          data-testid="login-submit"
-          type="submit"
-          variant="contained"
-          size="large"
-          fullWidth
-          disabled={loading}
+        <JoinedCard
+          messages={[
+            { id: 'password-error', text: errors.password?.message ?? errorMessage, tone: 'error' },
+          ]}
         >
-          {loading ? t('mweb.login.submitting') : (submitLabel ?? t('mweb.login.submit'))}
-        </DuncitButton>
+          <JoinedField
+            control={control}
+            name="password"
+            type="password"
+            label={t('mweb.auth.passwordLabel')}
+            icon={<LockOutlinedIcon />}
+            autoComplete="current-password"
+            // eslint-disable-next-line jsx-a11y/no-autofocus -- focus moves into the password step the person just asked for (WCAG 2.4.3)
+            autoFocus
+            errorText={errorMessage}
+            describedBy="password-error"
+          />
+        </JoinedCard>
+        <AuthSubmit data-testid="login-submit" loading={loading}>
+          {loading ? t('mweb.quickAuth.checking') : t('mweb.quickAuth.logIn')}
+        </AuthSubmit>
       </Stack>
     </form>
   );
 }
-
-/**
- * Continue with password, on either of the two things an account is identified
- * by. The channel lives here rather than in the form values: the two channels
- * validate different boxes, and a resolver swapped underneath a live form
- * leaves the previous channel's errors on fields nobody can see any more — so
- * the form is REMOUNTED per channel, exactly as the recovery step is.
- */
-export default function LoginForm(props: Readonly<Props>) {
-  const { t } = useTranslation();
-  const [channel, setChannel] = useState<LoginChannel>('EMAIL');
-
-  return (
-    <Stack spacing={2}>
-      <DuncitTabs
-        items={LOGIN_CHANNELS.map((value) => ({
-          value,
-          label:
-            value === 'EMAIL'
-              ? t('mweb.passwordRecovery.emailName')
-              : t('mweb.passwordRecovery.phoneName'),
-          testId: `login-channel-${value}`,
-        }))}
-        value={channel}
-        onChange={(next) => setChannel(next as LoginChannel)}
-        variant="fullWidth"
-        sx={CHANNEL_TABS_SX}
-      />
-      <LoginFields key={channel} channel={channel} {...props} />
-    </Stack>
-  );
-}
-
-export type { LoginFormValues, LoginSubmitValues } from './login.types';

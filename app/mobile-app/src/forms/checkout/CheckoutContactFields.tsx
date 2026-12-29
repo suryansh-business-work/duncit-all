@@ -1,6 +1,7 @@
 import { useWatch, type Control } from 'react-hook-form';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 
+import { FormTextField } from '@/components/FormTextField';
 import { useLoadingRegion } from '@/components/Skeleton';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { CheckoutContact, CheckoutFormValues } from './checkout.types';
@@ -12,6 +13,10 @@ export interface CheckoutContactFieldsProps {
   contact?: CheckoutContact | null;
   /** True while the profile is still loading — shows a spinner instead of blanks. */
   loading?: boolean;
+  /** The account holds no address (it joined with a number): one is typed here. */
+  askEmail: boolean;
+  /** The order is shipped, so the courier's number is typed here. */
+  askDeliveryPhone: boolean;
 }
 
 /** One "label · value" row in the read-only contact summary. */
@@ -35,7 +40,8 @@ function SummaryRow({ label, value }: Readonly<{ label: string; value: string }>
   );
 }
 
-/** "Contact details" section — a READ-ONLY summary. The name/email/phone come
+/** "Contact details" section — a summary, read-only but for an address the
+ * account lacks and a shipped order's courier number. The name/email/phone come
  * from the loaded profile (rendered directly, falling back to the form prefill
  * which is still what gets sent on pay) and can only be changed from the
  * profile. While the profile is still loading a spinner shows instead of blanks. */
@@ -43,6 +49,8 @@ export function CheckoutContactFields({
   control,
   contact,
   loading,
+  askEmail,
+  askDeliveryPhone,
 }: Readonly<CheckoutContactFieldsProps>) {
   const { t } = useTranslation();
   const loadingRegion = useLoadingRegion(t('mweb.checkout.contactLoading'));
@@ -87,11 +95,38 @@ export function CheckoutContactFields({
         ) : (
           <>
             <SummaryRow label={t('mweb.checkout.contactName')} value={displayName} />
-            <SummaryRow label={t('mweb.checkout.contactEmail')} value={displayEmail} />
-            <SummaryRow label={t('mweb.checkout.contactPhone')} value={phone} />
+            {askEmail ? null : (
+              <SummaryRow label={t('mweb.checkout.contactEmail')} value={displayEmail} />
+            )}
+            {askDeliveryPhone || !num ? null : (
+              <SummaryRow label={t('mweb.checkout.contactPhone')} value={phone} />
+            )}
           </>
         )}
       </YStack>
+      {askEmail ? (
+        <FormTextField
+          control={control}
+          name="email"
+          label={t('mweb.checkout.contactEmail')}
+          required
+          keyboardType="email-address"
+          autoCapitalize="none"
+          autoComplete="email"
+          textContentType="emailAddress"
+        />
+      ) : null}
+      {askDeliveryPhone ? (
+        <FormTextField
+          control={control}
+          name="delivery_phone"
+          label={t('mweb.checkout.deliveryPhone')}
+          required
+          keyboardType="phone-pad"
+          autoComplete="tel"
+          textContentType="telephoneNumber"
+        />
+      ) : null}
       <Text fontSize={12} color="$muted">
         {t('mweb.checkout.contactEditNote')}
       </Text>

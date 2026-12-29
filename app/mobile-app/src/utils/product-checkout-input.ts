@@ -20,11 +20,11 @@ export const mapLinesToItems = (lines: CartLine[]): ProductCartItemInput[] =>
 export const productSubtotal = (lines: CartLine[]): number =>
   lines.reduce((sum, line) => sum + line.unit_cost * line.quantity, 0);
 
-/** Contact saved on the picked address-book entry — the parcel goes to this
- * person, so it wins over the (possibly phone-less) profile contact. */
+/** Recipient saved on the picked address-book entry — the parcel goes to this
+ * person, so their name and email win over the profile contact. Their phone
+ * prefills the delivery number on the form, which is what is sent. */
 export interface PickedContact {
   name: string;
-  phone: string;
   email: string;
 }
 
@@ -42,12 +42,11 @@ interface BuildContext {
 /** A saved address-book entry carries its own recipient. Returns null when the
  * buyer picked no address, in which case the form contact is used. */
 export const toPickedContact = (
-  address: { name?: string | null; phone?: string | null; email?: string | null } | null,
+  address: { name?: string | null; email?: string | null } | null,
 ): PickedContact | null =>
   address
     ? {
         name: address.name?.trim() ?? '',
-        phone: address.phone?.trim() ?? '',
         email: address.email?.trim() ?? '',
       }
     : null;
@@ -73,13 +72,10 @@ export function buildProductCheckoutInput(
   values: CheckoutFormValues,
   ctx: BuildContext,
 ): BuiltProductCheckout {
-  const formPhone = values.phone_number.trim()
-    ? `${values.phone_extension} ${values.phone_number}`.trim()
-    : '';
   const picked = ctx.pickedContact;
   const shipping_address = {
     name: picked?.name || values.full_name.trim(),
-    phone: picked?.phone || formPhone,
+    phone: values.delivery_phone.trim(),
     email: picked?.email || values.email,
     line1: values.line1 ?? '',
     line2: values.line2 ?? '',

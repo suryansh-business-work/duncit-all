@@ -9,7 +9,7 @@ import { GraphQLError } from 'graphql';
 
 import { settingsResolvers } from '../../settings.resolver';
 import { BrandingModel } from '../../settings.model';
-import { STUDIO_LOGIN_SLIDES_MAX } from '../../studioLoginSlides';
+import { MEMBER_INTRO_SLIDES_MAX, STUDIO_LOGIN_SLIDES_MAX } from '../../studioLoginSlides';
 
 const ctxAs = (...roles: string[]) => ({ user: { id: 'admin-1', roles } }) as unknown as GraphQLContext;
 const anonymous = { user: null } as unknown as GraphQLContext;
@@ -28,6 +28,39 @@ async function rejection(run: () => Promise<unknown>): Promise<GraphQLError> {
   }
   throw new Error('expected a rejection');
 }
+
+describe('Member intro slides', () => {
+  const intro = () => settingsResolvers.Query.memberIntroSlides();
+  const put = (image_urls: string[], ctx: GraphQLContext = admin) =>
+    settingsResolvers.Mutation.updateMemberIntroSlides({}, { image_urls }, ctx);
+
+  beforeEach(async () => {
+    await BrandingModel.deleteMany({});
+  });
+
+  it('answers an empty list before anything is saved', async () => {
+    await expect(intro()).resolves.toEqual([]);
+  });
+
+  it('keeps the pictures in slide order, trimmed, without blanks or repeats', async () => {
+    await put([' https://cdn.duncit.com/1.jpg ', '', 'https://cdn.duncit.com/2.jpg', 'https://cdn.duncit.com/1.jpg']);
+    await expect(intro()).resolves.toEqual(['https://cdn.duncit.com/1.jpg', 'https://cdn.duncit.com/2.jpg']);
+    await put([]);
+    await expect(intro()).resolves.toEqual([]);
+  });
+
+  it('refuses more pictures than there are slides, and an insecure one', async () => {
+    const many = Array.from({ length: MEMBER_INTRO_SLIDES_MAX + 1 }, (_v, i) => `https://cdn.duncit.com/${i}.jpg`);
+    expect((await rejection(() => put(many))).message).toBe('The intro takes at most 3 pictures');
+    expect((await rejection(() => put(['http://cdn.duncit.com/1.jpg']))).extensions.code).toBe('BAD_USER_INPUT');
+  });
+
+  it('lets only a platform admin replace them', async () => {
+    await rejection(() => put(['https://cdn.duncit.com/1.jpg'], ctxAs('USER')));
+    await rejection(() => put(['https://cdn.duncit.com/1.jpg'], anonymous));
+    await expect(intro()).resolves.toEqual([]);
+  });
+});
 
 describe('Studio login slides', () => {
   beforeEach(async () => {

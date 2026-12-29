@@ -1000,7 +1000,7 @@ export const APP_ACCOUNT_FLOWS: readonly CatalogueFlow[] = [
         name: 'Deletion needs an email address',
         description: 'The code can only be sent to an email.',
         steps: [
-          ['On an account without an email tap "Request account deletion" and then "Send code"', 'The error "Add an email address before deleting your account" shows'],
+          ['On an account with no email and no verified WhatsApp tap "Request account deletion" and then "Send code"', 'The error "Add an email address or verify your WhatsApp number before deleting your account" shows'],
         ],
       },
       {

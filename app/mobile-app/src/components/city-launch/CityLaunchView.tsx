@@ -1,7 +1,5 @@
 import { useState } from 'react';
 import type { LayoutChangeEvent } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
 import { LAUNCH_ROLE_SECTIONS } from '@duncit/utils';
 
@@ -10,7 +8,6 @@ import { useLoadingRegion } from '@/components/Skeleton';
 import { useCityLaunch, type CityLaunchStatus } from '@/hooks/useCityLaunch';
 import { useLogout } from '@/hooks/useLogout';
 import { useTranslation } from '@/hooks/useTranslation';
-import type { RootStackParamList } from '@/navigation/types';
 import { fireAndForget } from '@/utils/fire-and-forget';
 
 import { CityLaunchAdded } from './CityLaunchAdded';
@@ -32,7 +29,6 @@ interface Props {
 
 /** The button that adds your name, or what to do once it is added. */
 function CityLaunchCta({ status, launch }: Readonly<{ status: CityLaunchStatus; launch: Launch }>) {
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const logout = useLogout();
   const { location } = status;
   const city = location.location_name;
@@ -52,8 +48,6 @@ function CityLaunchCta({ status, launch }: Readonly<{ status: CityLaunchStatus; 
       subscribing={launch.subscribing}
       problem={launch.problem}
       onSubscribe={launch.subscribe}
-      // The account details, where the WhatsApp number is edited (mWeb's /account).
-      onGoToProfile={() => navigation.navigate('Account')}
       // The server stopped accepting this session: signing out lands on
       // Login, and the saved city brings the member straight back here.
       onSignIn={() => fireAndForget(logout())}

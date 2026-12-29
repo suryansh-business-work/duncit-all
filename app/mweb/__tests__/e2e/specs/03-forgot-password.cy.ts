@@ -1,10 +1,10 @@
 /// <reference types="cypress" />
 import {
+  continueWith,
   expectNoAccount,
   expectNoTestCode,
   expectPasswordRefused,
   fill,
-  openPasswordStep,
   openSignedOut,
   pressSendCode,
   sendAndReadCode,
@@ -51,11 +51,13 @@ describe('03 Forgot password', { testIsolation: false }, () => {
       sessionBeforeReset = token;
     });
     openSignedOut('/login');
-    openPasswordStep();
+    continueWith(account.email);
     cy.byTestId('go-forgot-password').should('have.text', 'Forgot password?').click();
     cy.location('pathname').should('eq', '/forgot-password');
     screen().should('contain.text', 'Forgot password?');
-    cy.byTestId('field-email').type('riya@');
+    // The address typed on /login comes along.
+    cy.byTestId('field-email').should('have.value', account.email);
+    fill('field-email', 'riya@');
     sendButton().should('be.disabled');
     fill('field-email', `nobody-${account.stamp}@example.invalid`);
     sendButton().should('be.enabled');

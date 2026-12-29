@@ -3,6 +3,12 @@ import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MockedProvider } from '@apollo/client/testing/react';
 import CallbackContent from '../CallbackContent';
+
+const h = vi.hoisted(() => ({ me: undefined as undefined | Record<string, unknown> }));
+vi.mock('../../../user-info/useUserInfo', () => ({ useUserInfo: () => ({ me: h.me }) }));
+vi.mock('../../../components/AddContactPrompt', () => ({
+  default: (p: { channel: string; testId: string }) => <div data-testid={p.testId} data-channel={p.channel} />,
+}));
 import {
   SUPPORT_CALL_TARGET,
   REQUEST_CALLBACK,
@@ -74,6 +80,27 @@ function renderContent(mocks: any[], selected: SupportPodOption | null = null) {
 }
 
 describe('CallbackContent', () => {
+  afterEach(() => {
+    h.me = undefined;
+  });
+
+  it('offers to add a number, not a button that fails, to an account with none', () => {
+    h.me = { phone_number: '', whatsapp_number: null };
+    renderContent([targetAvailableMock, emptyHistoryMock]);
+    expect(screen.getByTestId('callback-add-number')).toHaveAttribute('data-channel', 'PHONE');
+    expect(screen.queryByTestId('callback-request')).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ['a contact number', { phone_number: '9876543210', whatsapp_number: null }],
+    ['only a WhatsApp number', { phone_number: '', whatsapp_number: '9876543210' }],
+  ])('lets an account with %s ask to be called', (_name, me) => {
+    h.me = me;
+    renderContent([targetAvailableMock, emptyHistoryMock]);
+    expect(screen.getByTestId('callback-request')).toBeEnabled();
+    expect(screen.queryByTestId('callback-add-number')).not.toBeInTheDocument();
+  });
+
   beforeEach(() => {
     // Provide a mutable window.location.href sink.
     Object.defineProperty(globalThis.window, 'location', {

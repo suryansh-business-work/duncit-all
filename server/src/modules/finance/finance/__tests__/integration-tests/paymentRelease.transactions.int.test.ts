@@ -250,16 +250,23 @@ describe('what a completed pod owes its product sellers', () => {
   }
   const requestsOf = (podId: unknown) => PaymentReleaseModel.find({ pod_id: podId, kind: 'ECOMM_PAYMENT' });
 
-  it('is asked for with the completion, for every seller who can be told about it', async () => {
+  it('is asked for with the completion, for every seller who still has an account', async () => {
     const seller = await seedUser();
-    const unreachable = await UserModel.create({ auth: {}, profile: { first_name: 'No', last_name: 'Mail' } });
-    const pod = await podSelling([seller, unreachable]);
+    // Signed up with a number only: there is no address, and the money is still owed.
+    const numberOnly = await UserModel.create({ auth: {}, profile: { first_name: 'No', last_name: 'Mail' } });
+    const gone = { _id: new Types.ObjectId() };
+    const pod = await podSelling([seller, numberOnly, gone]);
 
     await svc.completePod({ pod_id: String(pod._id) }, admin);
 
-    expect(await requestsOf(pod._id)).toEqual([
-      expect.objectContaining({ status: 'PENDING', host_user_id: seller._id, beneficiary_name: 'Asha Host', amount_requested: 90 }),
-    ]);
+    const requests = await requestsOf(pod._id);
+    expect(requests).toHaveLength(2);
+    expect(requests).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ status: 'PENDING', host_user_id: seller._id, beneficiary_name: 'Asha Host', amount_requested: 90 }),
+        expect.objectContaining({ status: 'PENDING', host_user_id: numberOnly._id, beneficiary_name: 'No Mail', beneficiary_email: '', amount_requested: 90 }),
+      ])
+    );
   });
 
   it('is paid with the host when the pod was settled by hand, once', async () => {

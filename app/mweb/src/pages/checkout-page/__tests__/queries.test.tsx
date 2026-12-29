@@ -240,6 +240,7 @@ describe('checkout-page exported types are usable', () => {
       email: 'a@b.com',
       phone_extension: '+91',
       phone_number: '9999999999',
+      delivery_phone: '',
       same_as_main: true,
       line1: 'L1',
       line2: '',

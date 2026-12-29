@@ -1,8 +1,9 @@
 import '@testing-library/jest-dom/vitest';
 import type { ReactNode } from 'react';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { MemoryRouter } from 'react-router';
+import { gql } from '@apollo/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { dark } from '@duncit/auth-tokens';
 import AuthBackground from '../AuthBackground';
@@ -117,14 +118,53 @@ describe('AuthHero', () => {
 });
 
 describe('AuthHeading', () => {
-  it('opens with the square logo tile, then the two-beat headline and the subtitle', async () => {
+  it('opens with the wordmark, then one headline and the subtitle', async () => {
     wrap(<AuthHeading title="Welcome" accent="back!" subtitle="Sign in to find your people." />);
     const heading = screen.getByTestId('auth-heading');
-    expect(heading).toHaveTextContent('Welcome');
-    expect(heading).toHaveTextContent('back!');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Welcome back!');
+    expect(heading).toContainElement(screen.getByTestId('auth-wordmark'));
     expect(screen.getByTestId('auth-heading-subtitle')).toHaveTextContent('Sign in to find your people.');
-    // The branding read goes unanswered here, so the bundled logo lands in the tile.
-    expect(await screen.findByTestId('auth-logo-tile')).toBeInTheDocument();
+    // The branding read goes unanswered here, so the brand name is drawn.
+    expect(screen.getByRole('img', { name: 'Duncit' })).toHaveAttribute('src', '/duncit-wordmark.png');
+  });
+
+  it('draws the picture Branding holds as the wordmark, and the bundled one if it fails', async () => {
+    render(
+      <MemoryRouter>
+        <MockedProvider
+          mockLinkDefaultOptions={{ delay: 0 }}
+          mocks={[
+            {
+              request: {
+                query: gql`
+                  query AuthWordmark {
+                    branding {
+                      app_name
+                      website_header_logo_url
+                    }
+                  }
+                `,
+              },
+              result: {
+                data: {
+                  branding: {
+                    app_name: 'Duncit Pune',
+                    website_header_logo_url: 'https://cdn.test/wordmark.png',
+                  },
+                },
+              },
+            },
+          ]}
+        >
+          <AuthHeading title="Welcome back" />
+        </MockedProvider>
+      </MemoryRouter>,
+    );
+    const mark = await screen.findByRole('img', { name: 'Duncit Pune' });
+    expect(mark).toHaveAttribute('src', 'https://cdn.test/wordmark.png');
+    fireEvent.error(mark);
+    expect(mark).toHaveAttribute('src', '/duncit-wordmark.png');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Welcome back');
   });
 
   it('leaves the subtitle out when there is none', () => {
@@ -156,5 +196,21 @@ describe('AuthBackground', () => {
     expect(within(screen.getByTestId('auth-hero')).getByTestId('auth-heading')).toBeInTheDocument();
     // The light/dark switch still closes the screen.
     expect(screen.getByTestId('auth-mode-toggle')).toBeInTheDocument();
+  });
+
+  it('lets the photo take the height the form leaves over, never less than its room', () => {
+    branding.image = 'https://cdn.test/login.jpg';
+    wrap(
+      <AuthBackground>
+        <AuthHero room={140} gap={24}>
+          <h1>Welcome back</h1>
+        </AuthHero>
+      </AuthBackground>,
+    );
+    expect(screen.getByTestId('auth-hero')).toHaveStyle({ flex: '1 0 auto' });
+    expect(screen.getByTestId('auth-hero-fade')).toHaveStyle({
+      minHeight: '140px',
+      flex: '1 0 auto',
+    });
   });
 });

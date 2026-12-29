@@ -8,39 +8,23 @@ import {
   TRUECALLER_COPY,
   truecallerSignupPrefill,
 } from '@duncit/utils';
-import { Alert, Divider, Link, Stack, Typography } from '@mui/material';
+import { Alert, Link, Stack, Typography } from '@mui/material';
 import AuthBackground from '../../components/AuthBackground';
 import AuthHeading from '../../components/AuthHeading';
 import AuthScreenFrame from '../../components/AuthScreenFrame';
-import LegalLinks from '../../components/LegalLinks';
+import SettingUp from '../../components/SettingUp';
+import IdentityChip from '../../components/auth-ui/IdentityChip';
+import OrDivider from '../../components/auth-ui/OrDivider';
+import { quickSignupDefaults, RegisterForm, type QuickSignupValues } from '../../forms/register';
+import { SocialSignupForm } from '../../forms/social-signup';
+import { useGoogleSignup } from '../../hooks/useGoogleSignup';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useWithRedirect } from '../../utils/redirect';
-import { useGoogleSignup } from '../../hooks/useGoogleSignup';
-import { useSignupPolicies } from '../../components/policy-acceptance';
-import { RegisterForm, registerDefaults } from '../../forms/register';
-import SignupStepperRail from './SignupStepperRail';
-import GoogleDetailsStep from './GoogleDetailsStep';
 import SocialSignupDoor from './SocialSignupDoor';
 import VerifyWhatsappStep from './VerifyWhatsappStep';
 import { useSignupFlow } from './useSignupFlow';
 import { useTruecallerHandoff } from './useTruecallerHandoff';
 
-/**
- * Join Duncit — four steps.
- *
- * The first three collect the answers and are the form's; the fourth proves the
- * WhatsApp number and is this page's — and it is the one that creates the
- * account, with the proof beside the answers. Nothing exists before it, so
- * there is nothing to leave behind by closing the tab: the step cannot be
- * skipped because there is no account to skip it with.
- *
- * Google is the same four steps with the first three answered for it — so it
- * lands straight on the last one, where it has to ask for the number and the
- * date of birth (a Google credential carries neither) before it can ask for the
- * code. What each door does is `useSignupFlow`'s; this file is the view.
- *
- * RN twin: app/mobile-app/src/screens/SignupScreen.
- */
 /**
  * Which carried credential this tab has already opened the Google door with.
  *
@@ -51,49 +35,40 @@ import { useTruecallerHandoff } from './useTruecallerHandoff';
  */
 const CLAIMS = createGoogleSignupClaims();
 
+/**
+ * Join Duncit on one screen. A number goes on to its WhatsApp code; Google and
+ * Apple go on to the consent step. What each door does is `useSignupFlow`'s;
+ * this file is the view. RN twin: app/mobile-app/src/screens/SignupScreen.
+ */
 export default function RegisterPage() {
   const { t } = useTranslation();
   const authLink = useWithRedirect();
-
-  /*
-    A shared referral link carries its code in the URL, and this page is where
-    it lands — so it arrives as the form's initial value rather than as a
-    separate mutation fired after the account exists. The code now travels WITH
-    the signup, and the server checks it before creating anything: a code that
-    has gone stale fails the form the sender's friend is still looking at,
-    instead of silently costing them both their coins.
-  */
+  // A shared referral link carries its code in the URL; it travels with the signup.
   const linkedCode = readReferralCode(globalThis.location.search) ?? '';
-
-  /*
-    Both signup doors are gated by the same policies, so the list is fetched
-    once here and shared: the form reads it to build its validation rule, and
-    the Google gate reads it to know when the credential can be spent.
-  */
-  const signupPolicies = useSignupPolicies();
-  const flow = useSignupFlow(linkedCode);
-  const google = useGoogleSignup(flow.googleAccepted);
+  const flow = useSignupFlow();
+  const google = useGoogleSignup(flow.socialFound);
   // A number Truecaller proved starts the form filled in, and skips the code.
   useTruecallerHandoff(flow.setTruecallerProof);
   const proof = flow.truecallerProof;
-  const initialValues = {
-    ...registerDefaults,
-    referralCode: linkedCode,
-    ...(proof ? truecallerSignupPrefill(proof) : {}),
-  };
+
+  let initialValues: QuickSignupValues = { ...quickSignupDefaults, referralCode: linkedCode };
+  if (proof) {
+    const prefill = truecallerSignupPrefill(proof);
+    initialValues = {
+      ...initialValues,
+      name: prefill.name,
+      identifier: prefill.phoneNumber,
+      phoneExtension: prefill.phoneExtension,
+    };
+  }
+  // Back from the code step: what they had answered, not a blank form.
+  if (flow.typed) initialValues = flow.typed;
 
   /*
     Arrived from the login screen's "no Duncit account yet" invite, holding the
-    credential Google had already returned — so this door opens on the
-    acceptance gate with it in hand rather than on a Google button they have
-    just pressed.
-
-    CLAIMED, not read. Router state outlives the navigation that carried it: a
-    reload replays it, and going back to login and forward again replays it too.
-    Starting the Google door a second time would reopen the acceptance gate on
-    top of the number and code steps already running, and the credential behind
-    it is the one thing that must be spent once. The claim answers once per
-    credential, which is what makes re-running this a no-op instead.
+    credential Google had already returned. CLAIMED, not read: router state
+    outlives the navigation that carried it, and the credential must be spent
+    once.
   */
   const location = useLocation();
   const carried = readGoogleSignupHandoff(
@@ -113,68 +88,74 @@ export default function RegisterPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [carriedToken]);
 
-  const onNumberStep = flow.askingNumber;
-  const onVerifyStep = flow.step === 'VERIFY' && flow.verifying !== null;
-  // Decided above the JSX (S3358): the two doors reach the same code step from
-  // different places, and only the form door still has a form to show.
-  const showForm = !onNumberStep && !onVerifyStep;
+  const { screen } = flow;
+  const title =
+    screen.step === 'FORM' ? t('mweb.quickAuth.signupTitle') : t('mweb.quickAuth.almostThereTitle');
 
   return (
     <AuthBackground>
       <AuthScreenFrame>
         <Stack spacing={3} data-testid="signup-screen">
-          <AuthHeading title={t('mweb.signup.title')} accent={t('mweb.signup.titleAccent')} />
+          <AuthHeading title={title} />
 
-          <Stack spacing={2}>
-            <SignupStepperRail step={flow.step} askingNumber={flow.askingNumber} />
+          {flow.settingUp && <SettingUp />}
 
-            {onNumberStep && (
-              <GoogleDetailsStep
-                provider={flow.detailsProvider}
-                askName={flow.askName}
-                onSubmit={flow.submitDetails}
+          {!flow.settingUp && screen.step === 'CODE' && (
+            <VerifyWhatsappStep
+              extension={screen.extension}
+              number={screen.number}
+              creating={flow.creating}
+              onVerified={(token) => {
+                flow.createFromCode(screen.answers, token).catch(() => undefined);
+              }}
+              refusal={flow.error}
+              onEdit={flow.backToForm}
+            />
+          )}
+
+          {!flow.settingUp && screen.step === 'SOCIAL' && (
+            <Stack spacing={2}>
+              <IdentityChip
+                value={`${screen.email} · ${t(screen.credential.provider === 'APPLE' ? 'mweb.auth.appleShort' : 'mweb.auth.googleShort')}`}
+                onChange={flow.backToForm}
               />
-            )}
-
-            {onVerifyStep && flow.verifying && (
-              <VerifyWhatsappStep
-                extension={flow.verifying.extension}
-                number={flow.verifying.number}
-                email={flow.pendingEmail}
-                creating={flow.creating}
-                onVerified={flow.createAccount}
-                refusal={flow.error}
+              <SocialSignupForm
+                provider={screen.credential.provider}
+                providerName={screen.credential.name ?? ''}
+                referralCode={linkedCode}
+                busy={flow.creating}
+                errorMessage={flow.error}
+                onSubmit={(values, policyIds) => {
+                  flow.submitSocial(screen.credential, values, policyIds).catch(() => undefined);
+                }}
               />
-            )}
+            </Stack>
+          )}
 
-            {showForm && (
-              <>
-                <SocialSignupDoor google={google} signup={signupPolicies} creating={flow.creating} />
-                <Divider>{t('mweb.auth.orEmail')}</Divider>
-
-                {proof && (
-                  <Alert severity="success" data-testid="truecaller-verified">
-                    {t(TRUECALLER_COPY.verified)}
-                  </Alert>
-                )}
-                <RegisterForm
-                  key={proof?.whatsapp_token ?? 'blank'}
-                  step={flow.step}
-                  onStep={flow.setStep}
-                  initialValues={initialValues}
-                  errorMessage={flow.error}
-                  onSubmit={flow.submitForm}
-                />
-              </>
-            )}
-            <Typography variant="body2" sx={{ color: 'text.secondary', textAlign: 'center' }}>
-              {t('mweb.signup.haveAccount')}{' '}
-              <Link component={RouterLink} to={authLink('/login')} underline="hover" data-testid="go-login">
-                {t('mweb.signup.logIn')}
-              </Link>
-            </Typography>
-            <LegalLinks prefix={t('mweb.auth.legalSignUp')} />
-          </Stack>
+          {!flow.settingUp && screen.step === 'FORM' && (
+            <Stack spacing={2.5}>
+              {proof && (
+                <Alert severity="success" data-testid="truecaller-verified">
+                  {t(TRUECALLER_COPY.verified)}
+                </Alert>
+              )}
+              <RegisterForm
+                key={proof?.whatsapp_token ?? 'blank'}
+                initialValues={initialValues}
+                busy={flow.creating}
+                errorMessage={flow.error}
+                onSubmit={flow.submitForm}
+              />
+              <OrDivider />
+              <SocialSignupDoor google={google} />
+              <Typography variant="body2" sx={{ color: 'text.secondary', textAlign: 'center' }}>
+                {t('mweb.quickAuth.haveAccount')}{' '}
+                <Link component={RouterLink} to={authLink('/login')} underline="always" data-testid="go-login">
+                  {t('mweb.quickAuth.logIn')}
+                </Link>
+              </Typography>
+            </Stack>
+          )}
         </Stack>
       </AuthScreenFrame>
     </AuthBackground>

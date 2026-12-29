@@ -64,12 +64,14 @@ describe('EmailVerificationSection — rendering', () => {
     expect(screen.queryByTestId('email-verification-hint')).toBeNull();
   });
 
-  it('asks for an email and disables sending when there is none', () => {
+  it('offers to add an address, not a dead Send button, when there is none', () => {
     mount({ email: null });
-    expect(screen.getByText('Add an email address to verify your account.')).toBeOnTheScreen();
-    expect(isDisabled(sendButton())).toBe(true);
-    fireEvent.press(sendButton());
-    expect(mockRequestOtp).not.toHaveBeenCalled();
+    expect(
+      screen.getByText('Add your email to get receipts and updates there too.'),
+    ).toBeOnTheScreen();
+    expect(screen.queryByTestId('email-verification-send')).toBeNull();
+    fireEvent.press(screen.getByTestId('email-verification-add'));
+    expect(screen.getByTestId('change-contact-sheet')).toBeOnTheScreen();
   });
 
   it('hints at a short code and enables Verify for a full one', () => {

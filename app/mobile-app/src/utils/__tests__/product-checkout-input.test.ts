@@ -37,6 +37,7 @@ const values: CheckoutFormValues = {
   email: 'r@d.com',
   phone_extension: '+91',
   phone_number: '9876543210',
+  delivery_phone: ' 9123456780 ',
   same_as_main: false,
   line1: '12 Main Street',
   line2: 'Apt 4',
@@ -82,17 +83,14 @@ describe('productOrderDescription', () => {
 
 describe('toPickedContact', () => {
   it('trims the recipient carried by a picked address', () => {
-    expect(
-      toPickedContact({ name: ' Ravi ', phone: ' +91 9000000000 ', email: ' r@d.com ' }),
-    ).toEqual({ name: 'Ravi', phone: '+91 9000000000', email: 'r@d.com' });
+    expect(toPickedContact({ name: ' Ravi ', email: ' r@d.com ' })).toEqual({
+      name: 'Ravi',
+      email: 'r@d.com',
+    });
   });
 
   it('blanks the parts the address book never filled in', () => {
-    expect(toPickedContact({ name: null, phone: undefined, email: null })).toEqual({
-      name: '',
-      phone: '',
-      email: '',
-    });
+    expect(toPickedContact({ name: null, email: null })).toEqual({ name: '', email: '' });
   });
 
   it('returns null when no address was picked', () => {
@@ -125,7 +123,7 @@ describe('buildProductCheckoutInput', () => {
     // Shipping delivers to the entered billing fields + contact.
     expect(input.shipping_address).toMatchObject({
       name: 'Riya Sharma',
-      phone: '+91 9876543210',
+      phone: '9123456780',
       email: 'r@d.com',
       line1: '12 Main Street',
       city: 'Pune',
@@ -160,21 +158,22 @@ describe('buildProductCheckoutInput', () => {
       mainAddress: null,
       couponCode: null,
       expectedTotal: 230,
-      pickedContact: { name: 'Ravi Kumar', phone: '+91 9000000000', email: 'ravi@d.com' },
+      pickedContact: { name: 'Ravi Kumar', email: 'ravi@d.com' },
     });
     expect(input.shipping_address).toMatchObject({
       name: 'Ravi Kumar',
-      phone: '+91 9000000000',
+      phone: '9123456780',
       email: 'ravi@d.com',
     });
   });
 
-  it('leaves the shipping phone empty when the buyer has none on file', () => {
+  it('gives the courier the typed number when the account holds no phone', () => {
     const { input } = buildProductCheckoutInput(
       { ...values, phone_number: '' },
       { items, mainAddress: null, couponCode: null, expectedTotal: 230, pickedContact: null },
     );
-    expect(input.shipping_address).toMatchObject({ phone: '' });
+    expect(input.shipping_address).toMatchObject({ phone: '9123456780' });
+    expect(input.contact_phone_number).toBe('');
   });
 
   it('defaults every empty address field and the country, and carries simulate_failure', () => {

@@ -45,6 +45,26 @@ export {
 } from './auth';
 
 export {
+  DEFAULT_DIAL_CODE,
+  identifierDefaults,
+  loginPasswordDefaults,
+  makeIdentifierSchema,
+  makeLoginPasswordSchema,
+  makeQuickSignupSchema,
+  makeSocialSignupSchema,
+  quickSignupDefaults,
+  readContactIdentifier,
+  socialSignupDefaults,
+  splitName,
+  type ContactIdentifier,
+  type ContactKind,
+  type IdentifierValues,
+  type LoginPasswordValues,
+  type QuickSignupValues,
+  type SocialSignupValues,
+} from './quick-auth';
+
+export {
   currentPasswordDefaults,
   makeCurrentPasswordSchema,
   makeNewPasswordSchema,
@@ -1035,6 +1055,7 @@ export {
   STUDIO_LOGIN_SLIDES_MAX,
   fromStudioLoginSlideUrls,
   makeStudioLoginSlidesSchema,
+  MEMBER_INTRO_SLIDES_MAX,
   studioLoginSlidesDefaults,
   toStudioLoginSlideUrls,
   type StudioLoginSlidesValues,

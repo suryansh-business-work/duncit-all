@@ -1,15 +1,28 @@
 import type { ReactNode } from 'react';
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { logs } from '@duncit/logs';
 
 import { SignupScreen } from '@/screens/SignupScreen';
-import { register, signupWithGoogle, socialSignupStatus } from '@/services/auth.service';
+import {
+  isContactFree,
+  register,
+  requestSignupWhatsAppOtp,
+  signupWithApple,
+  signupWithGoogle,
+  socialSignupStatus,
+  verifySignupWhatsAppOtp,
+} from '@/services/auth.service';
+import { graphqlRequest } from '@/services/graphql.client';
+import { useLoginDraftStore } from '@/stores/login-draft.store';
+import { useSignupWelcomeStore } from '@/stores/signup-welcome.store';
 import { renderWithProviders } from '@/utils/test-utils';
 
 const mockNavigate = jest.fn();
+const mockSetParams = jest.fn();
+let mockRouteParams: Record<string, unknown> | undefined;
 jest.mock('@react-navigation/native', () => ({
-  useNavigation: () => ({ canGoBack: () => true, navigate: mockNavigate }),
-  // No Google hand-off from the login screen: the form starts empty.
-  useRoute: () => ({ params: undefined }),
+  useNavigation: () => ({ navigate: mockNavigate, setParams: mockSetParams }),
+  useRoute: () => ({ params: mockRouteParams }),
 }));
 
 const mockAuthenticate = jest.fn();
@@ -19,229 +32,474 @@ jest.mock('@/stores/auth.store', () => ({
 }));
 
 jest.mock('@/services/auth.service');
-/* Google's fast path is gated on the policy list having answered. Unmocked it
-   never loads, so the sheet opens and the credential is never spent. */
+jest.mock('@/services/graphql.client', () => ({ graphqlRequest: jest.fn() }));
 jest.mock('@/hooks/usePolicies', () => ({
-  useSignupPolicies: () => ({ policies: [], loaded: true }),
+  useSignupPolicies: () => ({
+    policies: [{ id: 'p1', title: 'Terms', content: '<p>Be kind</p>' }],
+    loaded: true,
+    error: null,
+  }),
 }));
+jest.mock('@/hooks/useAppSettings', () => ({ useAppSettings: () => ({ minSignupAge: 18 }) }));
 jest.mock('@/components/AuthScaffold', () => ({
-  AuthScaffold: ({ children, testID }: { children: ReactNode; testID?: string }) => {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { View } = require('react-native');
-    return <View testID={testID}>{children}</View>;
-  },
-}));
-jest.mock('@/components/AuthDivider', () => ({ AuthDivider: () => null }));
-jest.mock('@/components/LegalLinks', () => ({ LegalLinks: () => null }));
-jest.mock('@/components/GoogleAuthButton', () => ({
-  GoogleAuthButton: ({ onIdToken }: { onIdToken: (t: string) => void }) => {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { Pressable, Text } = require('react-native');
+  AuthScaffold: ({
+    children,
+    testID,
+    title,
+  }: {
+    children: ReactNode;
+    testID?: string;
+    title: string;
+  }) => {
+    const { Text, View } = jest.requireActual('react-native');
     return (
-      <Pressable testID="google-btn" onPress={() => onIdToken('idtok')}>
-        <Text>g</Text>
-      </Pressable>
+      <View testID={testID}>
+        <Text testID="title">{title}</Text>
+        {children}
+      </View>
     );
   },
 }));
-/* The code step is its own suite; this stub hands back a proven-number token
-   and shows the refusal the screen passes down, like the real step does. */
-jest.mock('@/screens/SignupScreen/VerifyWhatsappStep', () => ({
-  VerifyWhatsappStep: ({
-    onVerified,
-    refusal,
-    number,
+jest.mock('@/components/SocialRoundButtons', () => ({
+  SocialRoundButtons: ({
+    onCredential,
+    onError,
   }: {
-    onVerified: (token: string) => void;
-    refusal?: string | null;
-    number: string;
+    onCredential: (c: unknown) => void;
+    onError: (message: string) => void;
   }) => {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { Pressable, Text } = require('react-native');
+    const { Text } = jest.requireActual('react-native');
     return (
       <>
-        <Pressable testID="finish-whatsapp" onPress={() => onVerified('wa-tok')}>
-          <Text testID="verify-number">{number}</Text>
-        </Pressable>
-        {refusal ? <Text testID="verify-refusal">{refusal}</Text> : null}
+        <Text
+          testID="google-btn"
+          onPress={() => onCredential({ provider: 'GOOGLE', idToken: 'idtok' })}
+        >
+          g
+        </Text>
+        <Text
+          testID="apple-btn"
+          onPress={() => onCredential({ provider: 'APPLE', idToken: 'aptok', name: '' })}
+        >
+          a
+        </Text>
+        <Text testID="social-error" onPress={() => onError('No Google here')}>
+          e
+        </Text>
       </>
-    );
-  },
-}));
-/* Google's own number + age step, answered in one press (birthday left out). */
-jest.mock('@/screens/SignupScreen/GoogleDetailsStep', () => ({
-  GoogleDetailsStep: ({ onSubmit }: { onSubmit: (v: Record<string, unknown>) => void }) => {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { Pressable, Text } = require('react-native');
-    return (
-      <Pressable
-        testID="submit-google-details"
-        onPress={() =>
-          onSubmit({
-            phoneExtension: '+91',
-            phoneNumber: '9845099999',
-            whatsappIsMobile: true,
-            dob: '',
-            ageConfirmed: true,
-            name: '',
-          })
-        }
-      >
-        <Text>d</Text>
-      </Pressable>
-    );
-  },
-}));
-jest.mock('@/forms/signup', () => ({
-  SignupForm: ({ onSubmit }: { onSubmit: (v: Record<string, string>) => void }) => {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { Pressable, Text } = require('react-native');
-    return (
-      <Pressable
-        testID="submit-signup"
-        onPress={() =>
-          onSubmit({
-            name: 'Riya',
-            dob: '1995-04-23',
-            email: 'r@b.com',
-            phoneExtension: '+91',
-            phoneNumber: '9845012345',
-            password: 'pw',
-          })
-        }
-      >
-        <Text>s</Text>
-      </Pressable>
     );
   },
 }));
 
 const mockedRegister = jest.mocked(register);
+const mockedSendCode = jest.mocked(requestSignupWhatsAppOtp);
+const mockedVerify = jest.mocked(verifySignupWhatsAppOtp);
 const mockedGoogle = jest.mocked(signupWithGoogle);
-
+const mockedApple = jest.mocked(signupWithApple);
 const mockedStatus = jest.mocked(socialSignupStatus);
+const mockedFree = jest.mocked(isContactFree);
+const mockedRequest = jest.mocked(graphqlRequest);
+
+const CODE_ANSWER = { answer: { expires_at: null, resend_after_seconds: 0 }, testCode: '123456' };
+const SESSION = { token: 't', surveyCompleted: false };
+
+const type = async (field: string, value: string) => {
+  await act(async () => {
+    fireEvent.changeText(screen.getByTestId(field), value);
+  });
+};
+const press = async (testID: string) => {
+  await act(async () => {
+    fireEvent.press(screen.getByTestId(testID));
+  });
+};
+
+/** Name, contact (and password for an address), then the tick and submit. */
+async function join(identifier: string, password?: string) {
+  await type('field-name', 'Riya Sharma');
+  await type('field-identifier', identifier);
+  if (password) await type('field-password', password);
+  await press('signup-consent');
+  await press('signup-submit');
+}
 
 beforeEach(() => {
   jest.clearAllMocks();
-  // By default the provider identity is new to Duncit, so signup runs on.
+  mockRouteParams = undefined;
+  useLoginDraftStore.getState().setContact(null);
+  useSignupWelcomeStore.getState().clear();
+  mockedFree.mockResolvedValue(true);
   mockedStatus.mockResolvedValue({ exists: false, email: 'a@b.com' });
+  mockedSendCode.mockResolvedValue(CODE_ANSWER);
 });
 
-describe('SignupScreen', () => {
-  it('moves to the WhatsApp step on the form number, creating nothing yet', async () => {
+describe('SignupScreen — joining with an email address', () => {
+  it('creates the account with the password and every policy, then asks to verify', async () => {
+    mockedRegister.mockResolvedValue(SESSION);
     renderWithProviders(<SignupScreen />);
-    fireEvent.press(screen.getByTestId('submit-signup'));
+    await join('riya@duncit.com', 'long-password');
 
-    await waitFor(() => expect(screen.getByTestId('finish-whatsapp')).toBeOnTheScreen());
-    expect(screen.getByTestId('verify-number')).toHaveTextContent('9845012345');
-    expect(screen.queryByTestId('submit-signup')).toBeNull();
-    /* Nothing exists until the code answers, so leaving here leaves nothing
-       behind — and the auth gate stays shut. */
-    expect(mockedRegister).not.toHaveBeenCalled();
-    expect(mockAuthenticate).not.toHaveBeenCalled();
-  });
-
-  it('creates the account with the WhatsApp proof, then signs in', async () => {
-    mockedRegister.mockResolvedValue({ token: 't', surveyCompleted: false });
-    renderWithProviders(<SignupScreen />);
-    fireEvent.press(screen.getByTestId('submit-signup'));
-    await waitFor(() => expect(screen.getByTestId('finish-whatsapp')).toBeOnTheScreen());
-
-    fireEvent.press(screen.getByTestId('finish-whatsapp'));
     await waitFor(() => expect(mockAuthenticate).toHaveBeenCalledWith('t', false, false));
     expect(mockedRegister).toHaveBeenCalledWith(
       expect.objectContaining({
-        name: 'Riya',
-        email: 'r@b.com',
-        phoneExtension: '+91',
-        phoneNumber: '9845012345',
+        name: 'Riya Sharma',
+        email: 'riya@duncit.com',
+        phoneNumber: '',
+        password: 'long-password',
+        acceptedPolicyIds: ['p1'],
+        ageConfirmed: true,
+        dob: '',
       }),
-      'wa-tok',
+      null,
     );
+    expect(useSignupWelcomeStore.getState().verifyEmail).toBe('riya@duncit.com');
   });
 
-  it('runs Google through its own number step and the code step before signing in', async () => {
-    mockedGoogle.mockResolvedValue({ token: 'g', surveyCompleted: false });
-    renderWithProviders(<SignupScreen />);
-    fireEvent.press(screen.getByTestId('google-btn'));
-
-    // No policies to accept, so the credential goes straight to the number step.
-    await waitFor(() => expect(screen.getByTestId('submit-google-details')).toBeOnTheScreen());
-    expect(mockedGoogle).not.toHaveBeenCalled();
-    fireEvent.press(screen.getByTestId('submit-google-details'));
-    expect(screen.getByTestId('verify-number')).toHaveTextContent('9845099999');
-
-    fireEvent.press(screen.getByTestId('finish-whatsapp'));
-    // The third argument routes Google to the referral step: it had no form to
-    // carry a code, so it is asked for after the account exists.
-    await waitFor(() => expect(mockAuthenticate).toHaveBeenCalledWith('g', false, true));
-    expect(mockedGoogle).toHaveBeenCalledWith(
-      'idtok',
-      [],
-      { extension: '+91', number: '9845099999', alsoMobile: true, whatsappToken: 'wa-tok' },
-      // The tick the details step required travels with the optional birthday.
-      { dob: '', ageConfirmed: true },
-    );
-  });
-
-  it('shows the refusal on the code step and does not sign in when registration fails', async () => {
+  it('stays on the form with the refusal when the account cannot be made', async () => {
     mockedRegister.mockRejectedValue(new Error('email taken'));
     renderWithProviders(<SignupScreen />);
-    fireEvent.press(screen.getByTestId('submit-signup'));
-    await waitFor(() => expect(screen.getByTestId('finish-whatsapp')).toBeOnTheScreen());
-    fireEvent.press(screen.getByTestId('finish-whatsapp'));
+    await join('riya@duncit.com', 'long-password');
 
     await waitFor(() =>
-      expect(screen.getByTestId('verify-refusal')).toHaveTextContent('email taken'),
+      expect(screen.getByTestId('signup-error')).toHaveTextContent('email taken'),
     );
+    expect(mockAuthenticate).not.toHaveBeenCalled();
+    expect(useSignupWelcomeStore.getState().justJoined).toBe(false);
+  });
+
+  it('asks nothing of the server until the tick is made', async () => {
+    renderWithProviders(<SignupScreen />);
+    await type('field-name', 'Riya Sharma');
+    await type('field-identifier', 'riya@duncit.com');
+    await type('field-password', 'long-password');
+    await press('signup-submit');
+
+    expect(screen.getByTestId('signup-consent-error')).toBeOnTheScreen();
+    expect(mockedRegister).not.toHaveBeenCalled();
+  });
+});
+
+describe('SignupScreen — a referral code on the form', () => {
+  it('goes with the account as it is created', async () => {
+    mockedRegister.mockResolvedValue(SESSION);
+    renderWithProviders(<SignupScreen />);
+    await press('signup-have-referral');
+    await type('field-referralCode', 'DUN-1A2B3C');
+    await join('riya@duncit.com', 'long-password');
+
+    await waitFor(() => expect(mockAuthenticate).toHaveBeenCalled());
+    expect(mockedRegister).toHaveBeenCalledWith(
+      expect.objectContaining({ referralCode: 'DUN-1A2B3C' }),
+      null,
+    );
+    expect(screen.queryByTestId('signup-have-referral')).toBeNull();
+  });
+});
+
+describe('SignupScreen — joining with a WhatsApp number', () => {
+  it('sends the code first, and creates the account only once the number is proven', async () => {
+    mockedVerify.mockResolvedValue('wa-tok');
+    mockedRegister.mockResolvedValue(SESSION);
+    renderWithProviders(<SignupScreen />);
+    await join('9845012345');
+
+    expect(screen.getByTestId('title')).toHaveTextContent('Almost there');
+    expect(mockedSendCode).toHaveBeenCalledWith('+91', '9845012345');
+    expect(mockedRegister).not.toHaveBeenCalled();
+    expect(screen.getByTestId('code-test')).toHaveTextContent(/123456/);
+
+    await type('field-otp', '123456');
+    await waitFor(() => expect(mockAuthenticate).toHaveBeenCalledWith('t', false, false));
+    expect(mockedVerify).toHaveBeenCalledWith('+91', '9845012345', '123456');
+    expect(mockedRegister).toHaveBeenCalledWith(
+      expect.objectContaining({ email: '', phoneNumber: '9845012345', password: '' }),
+      'wa-tok',
+    );
+    // A number has no address to verify.
+    expect(useSignupWelcomeStore.getState().verifyEmail).toBeNull();
+  });
+
+  it('shows where the code is going while it is on its way', async () => {
+    mockedSendCode.mockReturnValue(new Promise(() => undefined));
+    renderWithProviders(<SignupScreen />);
+    await join('9845012345');
+
+    expect(screen.getByTestId('sending-code')).toHaveTextContent(/\+91 9845012345/);
+  });
+
+  it('shows why a code could not be sent and sends another on request', async () => {
+    mockedSendCode.mockRejectedValueOnce(new Error('WhatsApp is down'));
+    renderWithProviders(<SignupScreen />);
+    await join('9845012345');
+    expect(screen.getByTestId('code-error')).toHaveTextContent('WhatsApp is down');
+
+    await press('code-resend');
+    expect(mockedSendCode).toHaveBeenCalledTimes(2);
+    expect(screen.queryByTestId('code-error')).toBeNull();
+  });
+
+  it('keeps the code step with the refusal of a wrong code, and of the account', async () => {
+    mockedVerify.mockRejectedValueOnce(new Error('wrong code')).mockResolvedValue('wa-tok');
+    mockedRegister.mockRejectedValue(new Error('number taken'));
+    renderWithProviders(<SignupScreen />);
+    await join('9845012345');
+
+    await type('field-otp', '111111');
+    await waitFor(() => expect(screen.getByTestId('code-error')).toHaveTextContent('wrong code'));
+    await type('field-otp', '');
+    await type('field-otp', '222222');
+    await waitFor(() => expect(screen.getByTestId('code-error')).toHaveTextContent('number taken'));
     expect(mockAuthenticate).not.toHaveBeenCalled();
   });
 
-  it('shows the refusal and does not sign in when Google sign-up fails', async () => {
+  it('goes back to the form as it was left, to change the number', async () => {
+    renderWithProviders(<SignupScreen />);
+    await press('signup-have-referral');
+    await type('field-referralCode', 'DUN-1A2B3C');
+    await join('9845012345');
+    await press('signup-edit-number');
+
+    expect(screen.getByTestId('title')).toHaveTextContent('Join Duncit');
+    expect(screen.getByTestId('field-name').props.value).toBe('Riya Sharma');
+    expect(screen.getByTestId('field-identifier').props.value).toBe('9845012345');
+    expect(screen.getByTestId('field-referralCode').props.value).toBe('DUN-1A2B3C');
+    expect(screen.getByTestId('signup-consent').props['aria-checked']).toBe(true);
+  });
+});
+
+describe('SignupScreen — what it opens with', () => {
+  it('prefills the address the sign-in box was given', () => {
+    useLoginDraftStore.getState().setContact({
+      channel: 'EMAIL',
+      email: 'riya@duncit.com',
+      phoneExtension: '+91',
+      phoneNumber: '',
+    });
+    renderWithProviders(<SignupScreen />);
+    expect(screen.getByTestId('field-identifier').props.value).toBe('riya@duncit.com');
+  });
+
+  it('prefills the number the sign-in box was given', () => {
+    useLoginDraftStore.getState().setContact({
+      channel: 'PHONE',
+      email: '',
+      phoneExtension: '+91',
+      phoneNumber: '9845012345',
+    });
+    renderWithProviders(<SignupScreen />);
+    expect(screen.getByTestId('field-identifier').props.value).toBe('9845012345');
+  });
+
+  it('spends a Truecaller proof in place of the code for the very same number', async () => {
+    mockRouteParams = {
+      truecallerSignup: {
+        whatsapp_token: 'tc-tok',
+        phone_extension: '+91',
+        phone_number: '9845012345',
+        first_name: 'Riya',
+        last_name: 'Sharma',
+      },
+    };
+    mockedRegister.mockResolvedValue(SESSION);
+    renderWithProviders(<SignupScreen />);
+
+    expect(screen.getByTestId('truecaller-verified')).toBeOnTheScreen();
+    expect(screen.getByTestId('field-identifier').props.value).toBe('9845012345');
+    await press('signup-consent');
+    await press('signup-submit');
+
+    await waitFor(() => expect(mockAuthenticate).toHaveBeenCalled());
+    expect(mockedSendCode).not.toHaveBeenCalled();
+    expect(mockedRegister).toHaveBeenCalledWith(expect.anything(), 'tc-tok');
+    expect(mockSetParams).toHaveBeenCalledWith({ truecallerSignup: undefined });
+  });
+});
+
+describe('SignupScreen — Google and Apple', () => {
+  it('asks Google for nothing but the tick, then creates the account', async () => {
+    mockedGoogle.mockResolvedValue(SESSION);
+    renderWithProviders(<SignupScreen />);
+    await press('google-btn');
+
+    expect(screen.getByTestId('auth-chip')).toHaveTextContent(/a@b.com · Google/);
+    expect(screen.queryByTestId('field-name')).toBeNull();
+    expect(screen.queryByTestId('field-identifier')).toBeNull();
+    await press('signup-consent');
+    await press('social-signup-submit');
+
+    await waitFor(() => expect(mockAuthenticate).toHaveBeenCalledWith('t', false, false));
+    expect(mockedGoogle).toHaveBeenCalledWith('idtok', ['p1'], null, {
+      dob: '',
+      ageConfirmed: true,
+    });
+    expect(mockedRequest).not.toHaveBeenCalled();
+  });
+
+  it('asks a nameless Apple account for a name and sends what was typed', async () => {
+    mockedApple.mockResolvedValue(SESSION);
+    renderWithProviders(<SignupScreen />);
+    await press('apple-btn');
+    await type('field-name', 'Riya Sharma');
+    await press('signup-consent');
+    await press('social-signup-submit');
+
+    await waitFor(() => expect(mockAuthenticate).toHaveBeenCalled());
+    expect(mockedApple).toHaveBeenCalledWith('aptok', 'Riya Sharma', ['p1'], null, {
+      dob: '',
+      ageConfirmed: true,
+    });
+  });
+
+  it('applies a typed referral code once the account exists', async () => {
+    mockedGoogle.mockResolvedValue(SESSION);
+    mockedRequest.mockResolvedValue({} as never);
+    renderWithProviders(<SignupScreen />);
+    await press('google-btn');
+    await press('signup-have-referral');
+    await type('field-referralCode', 'dun-1a2b3c');
+    await press('signup-consent');
+    await press('social-signup-submit');
+
+    await waitFor(() => expect(mockAuthenticate).toHaveBeenCalledWith('t', false, false));
+    expect(mockedRequest).toHaveBeenCalledWith(
+      expect.anything(),
+      { code: 'DUN-1A2B3C' },
+      { auth: true },
+    );
+  });
+
+  it('asks for the code again on the next step when it did not apply', async () => {
+    const warn = jest.spyOn(logs.mobileApp, 'warn');
+    mockedGoogle.mockResolvedValue(SESSION);
+    mockedRequest.mockRejectedValue(new Error('no such code'));
+    renderWithProviders(<SignupScreen />);
+    await press('google-btn');
+    await press('signup-have-referral');
+    await type('field-referralCode', 'dun-1a2b3c');
+    await press('signup-consent');
+    await press('social-signup-submit');
+
+    await waitFor(() => expect(mockAuthenticate).toHaveBeenCalledWith('t', false, true));
+    expect(warn).toHaveBeenCalledWith('useQuickSignup', 'applyReferral', {
+      error: expect.any(Error),
+    });
+    warn.mockRestore();
+  });
+
+  it('shows a Google refusal on the consent step, and lets the person start again', async () => {
     mockedGoogle.mockRejectedValue(new Error('google down'));
     renderWithProviders(<SignupScreen />);
-    fireEvent.press(screen.getByTestId('google-btn'));
-    await waitFor(() => expect(screen.getByTestId('submit-google-details')).toBeOnTheScreen());
-    fireEvent.press(screen.getByTestId('submit-google-details'));
-    fireEvent.press(screen.getByTestId('finish-whatsapp'));
+    await press('google-btn');
+    await press('signup-consent');
+    await press('social-signup-submit');
 
     await waitFor(() =>
-      expect(screen.getByTestId('verify-refusal')).toHaveTextContent('google down'),
+      expect(screen.getByTestId('signup-error')).toHaveTextContent('google down'),
     );
-    expect(mockAuthenticate).not.toHaveBeenCalled();
+    await press('auth-chip-change');
+    expect(screen.getByTestId('signup-submit')).toBeOnTheScreen();
+    expect(screen.queryByTestId('signup-error')).toBeNull();
   });
 
-  it('offers log-in instead, and asks nothing more, when the Google person is already on Duncit', async () => {
+  it('shows what a provider button reports on the form', async () => {
+    renderWithProviders(<SignupScreen />);
+    await press('social-error');
+    expect(screen.getByTestId('signup-error')).toHaveTextContent('No Google here');
+  });
+
+  it('offers log-in instead, and asks nothing more, when the person is already on Duncit', async () => {
     mockedStatus.mockResolvedValue({ exists: true, email: 'riya@duncit.com' });
     renderWithProviders(<SignupScreen />);
-    fireEvent.press(screen.getByTestId('google-btn'));
+    await press('google-btn');
 
-    await waitFor(() => expect(screen.getByTestId('social-account-exists')).toBeOnTheScreen());
-    expect(screen.getByText(/riya@duncit.com/)).toBeOnTheScreen();
-    expect(mockedStatus).toHaveBeenCalledWith({ provider: 'GOOGLE', idToken: 'idtok' });
-    expect(screen.queryByTestId('submit-google-details')).toBeNull();
-
-    fireEvent.press(screen.getByTestId('social-account-exists-login'));
+    expect(screen.getByTestId('social-account-exists')).toBeOnTheScreen();
+    expect(screen.queryByTestId('social-signup-submit')).toBeNull();
+    await press('social-account-exists-login');
     expect(mockNavigate).toHaveBeenCalledWith('Login', {
       socialLogin: { idToken: 'idtok', email: 'riya@duncit.com', provider: 'GOOGLE' },
     });
     expect(mockedGoogle).not.toHaveBeenCalled();
   });
 
-  it('stays on signup with nothing opened when the existing-account check fails', async () => {
+  it('says so, and opens nothing, when the existing-account check fails', async () => {
     mockedStatus.mockRejectedValue(new Error('offline'));
     renderWithProviders(<SignupScreen />);
-    fireEvent.press(screen.getByTestId('google-btn'));
+    await press('google-btn');
 
-    await waitFor(() => expect(mockedStatus).toHaveBeenCalled());
-    expect(screen.queryByTestId('social-account-exists')).toBeNull();
-    expect(screen.queryByTestId('submit-google-details')).toBeNull();
-    expect(mockNavigate).not.toHaveBeenCalled();
+    expect(screen.getByTestId('signup-error')).toHaveTextContent('offline');
+    expect(screen.queryByTestId('social-signup-submit')).toBeNull();
   });
 
-  it('navigates to login', () => {
+  it('opens the consent step for a credential carried from the login screen', async () => {
+    mockRouteParams = { googleSignup: { idToken: 'carried-token', email: 'a@b.com' } };
     renderWithProviders(<SignupScreen />);
-    fireEvent.press(screen.getByTestId('go-login'));
+
+    await waitFor(() => expect(screen.getByTestId('social-signup-submit')).toBeOnTheScreen());
+    expect(mockedStatus).toHaveBeenCalledWith(
+      expect.objectContaining({ provider: 'GOOGLE', idToken: 'carried-token' }),
+    );
+  });
+
+  it('opens the policies behind "See all", ticking nothing', async () => {
+    renderWithProviders(<SignupScreen />);
+    await press('signup-see-all');
+    expect(screen.getByTestId('policy-list-sheet')).toBeOnTheScreen();
+    await press('policy-row-p1');
+    expect(screen.getByTestId('policy-list-reader')).toHaveTextContent('Be kind');
+    await press('policy-list-close');
+
+    expect(screen.queryByTestId('policy-list-sheet')).toBeNull();
+    expect(screen.getByTestId('signup-consent').props['aria-checked']).toBe(false);
+  });
+
+  it('asks for a password only for an address, and hides it behind the eye', async () => {
+    renderWithProviders(<SignupScreen />);
+    await type('field-identifier', '9845012345');
+    expect(screen.queryByTestId('field-password')).toBeNull();
+    expect(screen.getByTestId('identifier-hint')).toHaveTextContent(
+      'We will send a code on WhatsApp',
+    );
+
+    await type('field-identifier', 'riya@duncit.com');
+    expect(screen.getByTestId('field-password').props.secureTextEntry).toBe(true);
+    await press('toggle-password');
+    expect(screen.getByTestId('field-password').props.secureTextEntry).toBe(false);
+  });
+
+  it('ticks a number nobody holds, and still says a code is coming', async () => {
+    renderWithProviders(<SignupScreen />);
+    await type('field-identifier', '9845012345');
+
+    await waitFor(() => expect(mockedFree).toHaveBeenCalled());
+    await waitFor(() =>
+      expect(screen.getByTestId('signup-submit').props['aria-disabled']).toBeFalsy(),
+    );
+    expect(screen.getByTestId('identifier-hint')).toHaveTextContent(
+      'We will send a code on WhatsApp',
+    );
+  });
+
+  it('says a new address is free to use', async () => {
+    renderWithProviders(<SignupScreen />);
+    await type('field-identifier', 'riya@duncit.com');
+
+    await waitFor(() =>
+      expect(screen.getByTestId('identifier-hint')).toHaveTextContent('This email is free to use'),
+    );
+  });
+
+  it('will not submit a number or address somebody already holds', async () => {
+    mockedFree.mockResolvedValue(false);
+    renderWithProviders(<SignupScreen />);
+    await type('field-identifier', 'riya@duncit.com');
+
+    await waitFor(() => expect(screen.getByTestId('identifier-error')).toBeOnTheScreen());
+    expect(screen.getByTestId('signup-submit').props['aria-disabled']).toBe(true);
+  });
+
+  it('navigates to login', async () => {
+    renderWithProviders(<SignupScreen />);
+    await press('go-login');
     expect(mockNavigate).toHaveBeenCalledWith('Login');
   });
 });

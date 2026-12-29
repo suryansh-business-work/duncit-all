@@ -15,8 +15,8 @@ const here = path.dirname(fileURLToPath(import.meta.url)).replaceAll('\\', '/');
  * EXPO_PUBLIC_API_URL set to staging, and the specs under `specs/` run IN FILE
  * ORDER as one account's life: signup creates the run account, the next specs
  * sign in, recover the password, edit the profile, change the password, use
- * Help & Support and Pod Ideas, and 08 deletes and purges it; 09 then signs the
- * same number up again through Google and purges that account too. One-time
+ * Help & Support and Pod Ideas, and 08 deletes and purges it; 09 then joins a
+ * second run address through Google and purges that account too. One-time
  * codes come from the OTP testing API (`e2eOneTimeCode`), never from the
  * screen; the only browser APIs stood in for are the ones no automated browser
  * can answer (Google's popup, the location prompt). The run's identity arrives

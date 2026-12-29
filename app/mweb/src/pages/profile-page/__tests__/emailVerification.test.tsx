@@ -19,6 +19,20 @@ vi.mock('@apollo/client/react', async (orig) => ({
       ? [h.request, { loading: h.requestLoading }]
       : [h.verify, { loading: h.verifyLoading }],
 }));
+// Adding an address is the contact-change dialog's own job, tested beside it.
+vi.mock('../../account-page/contact-change/ChangeContactDialog', () => ({
+  default: (p: { channel: string | null; onSaved: () => void; onClose: () => void }) =>
+    p.channel && (
+      <div data-testid="change-contact" data-channel={p.channel}>
+        <button type="button" data-testid="change-saved" onClick={p.onSaved}>
+          saved
+        </button>
+        <button type="button" data-testid="change-closed" onClick={p.onClose}>
+          closed
+        </button>
+      </div>
+    ),
+}));
 vi.mock('../../../components/PaymentLottie', () => ({
   default: (p: { label: string }) => <div data-testid="lottie" aria-label={p.label} />,
 }));
@@ -58,10 +72,18 @@ describe('EmailVerificationForm', () => {
     expect(screen.queryByTestId('email-verification-form-error')).not.toBeInTheDocument();
   });
 
-  it('asks for an address and cannot send without one', () => {
-    form({ email: '' });
-    expect(screen.getByText('Add an email address to verify your account.')).toBeInTheDocument();
-    expect(screen.getByTestId('email-verification-form-send')).toBeDisabled();
+  it('offers to add an address to an account that has none, instead of a dead button', () => {
+    const { onVerified } = form({ email: '' });
+    expect(screen.queryByTestId('email-verification-form-send')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('email-verification-add'));
+    expect(screen.getByTestId('change-contact')).toHaveAttribute('data-channel', 'EMAIL');
+    fireEvent.click(screen.getByTestId('change-closed'));
+    expect(screen.queryByTestId('change-contact')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('email-verification-add'));
+    fireEvent.click(screen.getByTestId('change-saved'));
+    expect(onVerified).toHaveBeenCalledTimes(1);
   });
 
   it('sends the code, says where it went and turns the button into Resend', async () => {

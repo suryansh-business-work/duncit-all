@@ -1,81 +1,104 @@
+import { useEffect, useRef, type ReactNode } from 'react';
+import { useNavigate } from 'react-router';
 import { Alert, Link, Stack } from '@mui/material';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import { buildOtpLoginLabels, recoveryDestination } from '@duncit/utils';
-import RecoveryChannelStep from '../../components/password-recovery/RecoveryChannelStep';
-import RecoveryCodeStep from '../../components/password-recovery/RecoveryCodeStep';
+import { buildOtpLoginLabels, recoveryDestination, type RecoveryHandoff } from '@duncit/utils';
+import AuthSubmit from '../../components/auth-ui/AuthSubmit';
+import OtpCodeStep from '../../components/auth-ui/OtpCodeStep';
+import SendingCode from '../../components/auth-ui/SendingCode';
 import { useTranslation } from '../../i18n/useTranslation';
-import type { OtpLogin } from './useOtpLogin';
+import { useWithRedirect } from '../../utils/redirect';
+import { useOtpLogin } from './useOtpLogin';
 
 interface Props {
-  otp: OtpLogin;
-  onBack: () => void;
+  contact: RecoveryHandoff;
+  onAuthed: (token: string, user: { onboarding_survey_completed?: boolean | null } | null) => Promise<void>;
+  onUsePassword: () => void;
+  onChangeContact: () => void;
 }
 
 /**
- * Continue with OTP: pick a channel, then type the code — the same two steps
- * recovery renders, with sign-in copy and a session at the end. A correct code
- * authenticates from inside the hook, so this step has no third screen.
+ * Signing in with a code. It is sent as the step opens — the person has just
+ * said where to — and a correct one signs them in as soon as it is typed.
  */
-export default function LoginOtpStep({ otp, onBack }: Readonly<Props>) {
+export default function LoginOtpStep({ contact, onAuthed, onUsePassword, onChangeContact }: Readonly<Props>) {
   const { t } = useTranslation();
+  const authLink = useWithRedirect();
+  const navigate = useNavigate();
+  const otp = useOtpLogin(onAuthed, contact);
   const labels = buildOtpLoginLabels(t);
-  const { state, error, notFound, notSent, expiresInMinutes, testCode, timer, busy } = otp;
-  const onCode = state.step === 'CODE';
+  const { state, error, notFound, notSent, testCode, timer, busy } = otp;
+  const isPhone = contact.channel === 'PHONE';
+  const destination = recoveryDestination(contact.channel, contact.draft);
+
+  /** The first send is automatic; this stops React's double-effect sending twice. */
+  const asked = useRef(false);
+  useEffect(() => {
+    if (asked.current) return;
+    asked.current = true;
+    otp.sendCode(contact.draft).catch(() => undefined);
+    // Once per mount: the step is remounted for another address or number.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const resend = () => {
+    otp.sendCode(contact.draft).catch(() => undefined);
+  };
+
+  let failure: string | null = error;
+  if (notFound) failure = labels.notFound;
+  else if (notSent) failure = labels.notSent;
+
+  const ways: ReactNode = (
+    <Stack spacing={1} sx={{ alignItems: 'center' }}>
+      <Link component="button" type="button" onClick={onUsePassword} data-testid="otp-use-password" variant="body2">
+        {t('mweb.quickAuth.usePasswordInstead')}
+      </Link>
+      <Link component="button" type="button" onClick={onChangeContact} data-testid="otp-change" variant="body2">
+        {isPhone ? t('mweb.quickAuth.changeNumber') : t('mweb.quickAuth.change')}
+      </Link>
+    </Stack>
+  );
+
+  if (state.step === 'CODE') {
+    return (
+      <OtpCodeStep
+        title={isPhone ? t('mweb.quickAuth.whatsappCodeSent') : t('mweb.quickAuth.emailCodeTitle')}
+        body={t('mweb.quickAuth.codeLoginBody', { vars: { destination } })}
+        testCode={testCode}
+        error={failure}
+        verifying={busy.verifying}
+        resending={busy.requesting}
+        timer={timer}
+        onComplete={(code) => {
+          otp.submitCode(code).catch(() => undefined);
+        }}
+        onResend={resend}
+      >
+        {ways}
+      </OtpCodeStep>
+    );
+  }
+
+  if (!failure || busy.requesting) {
+    const bodyKey = isPhone ? 'mweb.quickAuth.sendingWhatsapp' : 'mweb.quickAuth.sendingEmail';
+    return <SendingCode body={t(bodyKey, { vars: { destination } })} />;
+  }
 
   return (
     <Stack spacing={2}>
-      {onCode ? (
-        <RecoveryCodeStep
-          labels={labels}
-          destination={recoveryDestination(state.channel, state.draft)}
-          expiresInMinutes={expiresInMinutes}
-          testCode={testCode}
-          busy={busy.verifying}
-          resending={busy.requesting}
-          timer={timer}
-          onVerify={(code) => {
-            otp.submitCode(code).catch(() => undefined);
-          }}
-          onResend={() => {
-            otp.sendCode(state.draft).catch(() => undefined);
-          }}
-        />
+      <Alert severity="error" data-testid="otp-login-error">
+        {failure}
+      </Alert>
+      {notFound ? (
+        <AuthSubmit type="button" onClick={() => navigate(authLink('/register'))} data-testid="otp-create-account">
+          {t('mweb.quickAuth.createAccount')}
+        </AuthSubmit>
       ) : (
-        <RecoveryChannelStep
-          key={state.channel}
-          channel={state.channel}
-          labels={labels}
-          defaultValues={state.draft}
-          busy={busy.requesting}
-          notFound={notFound}
-          notSent={notSent}
-          onChannel={otp.setChannel}
-          onSend={(draft) => {
-            otp.sendCode(draft).catch(() => undefined);
-          }}
-        />
+        <AuthSubmit type="button" onClick={resend} data-testid="otp-retry">
+          {labels.sendCode}
+        </AuthSubmit>
       )}
-
-      {error && (
-        <Alert severity="error" data-testid="otp-login-error">
-          {error}
-        </Alert>
-      )}
-
-      <Stack sx={{ alignItems: 'center' }}>
-        <Link
-          component="button"
-          type="button"
-          onClick={onCode ? otp.goBack : onBack}
-          underline="hover"
-          variant="body2"
-          data-testid="otp-back"
-          sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}
-        >
-          <ArrowBackIcon fontSize="inherit" />
-          {onCode ? labels.back : t('mweb.login.backToOptions')}
-        </Link>
-      </Stack>
+      {ways}
     </Stack>
   );
 }

@@ -3710,10 +3710,11 @@ export type AppleSignupInput = {
   last_name?: InputMaybe<Scalars['String']['input']>;
   /** The signup form's marketing box. Marketing email and WhatsApp start OFF unless it is ticked (GDPR opt-in). */
   marketing_opt_in?: InputMaybe<Scalars['Boolean']['input']>;
-  phone_extension: Scalars['String']['input'];
-  phone_number: Scalars['String']['input'];
+  phone_extension?: InputMaybe<Scalars['String']['input']>;
+  /** Optional, with its code and proof, exactly as on the Google door. */
+  phone_number?: InputMaybe<Scalars['String']['input']>;
   whatsapp_is_mobile?: InputMaybe<Scalars['Boolean']['input']>;
-  whatsapp_token: Scalars['String']['input'];
+  whatsapp_token?: InputMaybe<Scalars['String']['input']>;
   zone?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -22668,20 +22669,18 @@ export type GoogleSignupInput = {
   id_token: Scalars['String']['input'];
   /** The signup form's marketing box. Marketing email and WhatsApp start OFF unless it is ticked (GDPR opt-in). */
   marketing_opt_in?: InputMaybe<Scalars['Boolean']['input']>;
-  phone_extension: Scalars['String']['input'];
+  /** The number's country code, e.g. +91. */
+  phone_extension?: InputMaybe<Scalars['String']['input']>;
   /**
-   * The WhatsApp number joining Duncit, and the proof it answered.
-   *
-   * Google proves an address and nothing else, so this door asks for the same
-   * number the email form asks for, on a step of its own after the credential
-   * comes back — and it is just as required. Which door somebody arrived
-   * through cannot decide whether their number was ever verified.
+   * A WhatsApp number, optional: Google already proved an address, so the
+   * account can be reached without one. When any of the three is sent, all
+   * three are required, and the proof is checked as on the email door.
    */
-  phone_number: Scalars['String']['input'];
+  phone_number?: InputMaybe<Scalars['String']['input']>;
   /** Whether that number is ALSO the account's mobile number. Same tick box. */
   whatsapp_is_mobile?: InputMaybe<Scalars['Boolean']['input']>;
   /** From verifySignupWhatsAppOtp. Spent here, once. */
-  whatsapp_token: Scalars['String']['input'];
+  whatsapp_token?: InputMaybe<Scalars['String']['input']>;
   zone?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -34430,6 +34429,12 @@ export type Mutation = {
   updateMediaFolder: MediaFolder;
   updateMeeting: OnboardingMeeting;
   updateMeetingAvailability: MeetingAvailability;
+  /**
+   * Replace the member app's intro slide pictures (Admin > Login Pages >
+   * Duncit), in slide order: at most 3, each an https:// address. An empty list
+   * removes them.
+   */
+  updateMemberIntroSlides: Array<Scalars['String']['output']>;
   updateMembershipBenefit: MembershipBenefit;
   updateMembershipPlan: MembershipPlan;
   /**
@@ -45258,6 +45263,11 @@ export type MutationUpdateMeetingArgs = {
 
 export type MutationUpdateMeetingAvailabilityArgs = {
   input: MeetingAvailabilityInput;
+};
+
+
+export type MutationUpdateMemberIntroSlidesArgs = {
+  image_urls: Array<Scalars['String']['input']>;
 };
 
 
@@ -57758,6 +57768,12 @@ export type Query = {
   meetingHolidays: Array<MeetingHoliday>;
   /** Bookable slots (others' bookings disabled). Public: signed out (the Earn with Duncit website) every booked slot is disabled. Signed in, pass kind so the user's own other-flow bookings show unavailable; staff pass exclude_meeting_id to keep the meeting being scheduled selectable. */
   meetingSlots: Array<MeetingSlot>;
+  /**
+   * The pictures behind the member app's intro slides (Admin > Login Pages >
+   * Duncit), in slide order: https:// addresses, at most 3. Public: the intro is
+   * shown before anyone signs in. An empty list means the slides have no picture.
+   */
+  memberIntroSlides: Array<Scalars['String']['output']>;
   /** Admin > Membership > Plans > Benefits. */
   membershipBenefits: Array<MembershipBenefit>;
   membershipBenefitsTable: MembershipBenefitTablePage;
@@ -69796,6 +69812,11 @@ export type RegionTreeNode = {
   sub_label: Scalars['String']['output'];
 };
 
+/**
+ * A signup names ONE way to reach the account: an email with a password, or a
+ * WhatsApp number that answered a code (phone_number, phone_extension and
+ * whatsapp_token together). Older builds send both, which is still accepted.
+ */
 export type RegisterInput = {
   /**
    * Every policy the person ticked in the acceptance dialog.
@@ -69817,23 +69838,24 @@ export type RegisterInput = {
   city?: InputMaybe<Scalars['String']['input']>;
   /** Date of birth. Optional — the age tick below is what signup needs; a birthday given here must clear the minimum age. */
   dob?: InputMaybe<Scalars['String']['input']>;
-  email: Scalars['String']['input'];
+  /** Required, with password, when no WhatsApp proof is sent. */
+  email?: InputMaybe<Scalars['String']['input']>;
   first_name: Scalars['String']['input'];
   last_name?: InputMaybe<Scalars['String']['input']>;
   /** The signup form's marketing box. Marketing email and WhatsApp start OFF unless it is ticked (GDPR opt-in). */
   marketing_opt_in?: InputMaybe<Scalars['Boolean']['input']>;
-  password: Scalars['String']['input'];
+  /** Required, with email, when no WhatsApp proof is sent. */
+  password?: InputMaybe<Scalars['String']['input']>;
   /** The dial code the number belongs to, such as +91. Chosen from a list. */
-  phone_extension: Scalars['String']['input'];
+  phone_extension?: InputMaybe<Scalars['String']['input']>;
   /**
    * The account's phone number — digits only, without the dial code.
    *
-   * Required and unique: it is the second way an account is identified, so a
-   * number already registered fails the signup instead of creating a second
-   * person behind the same phone. Google signup collects it later; this door
-   * asks for it up front.
+   * Unique: it is the second way an account is identified, so a number already
+   * registered fails the signup instead of creating a second person behind the
+   * same phone.
    */
-  phone_number: Scalars['String']['input'];
+  phone_number?: InputMaybe<Scalars['String']['input']>;
   /**
    * A friend's referral code. Optional, and checked before the account is
    * created: a code that does not exist fails the signup rather than quietly
@@ -69854,11 +69876,11 @@ export type RegisterInput = {
   /**
    * The proof that the number above answered, from verifySignupWhatsAppOtp.
    *
-   * Required. Signup does not create an account for a number nobody has replied
-   * on — that is the whole reason the code is asked for before this mutation
+   * Required whenever a number is sent. Signup does not record a number nobody
+   * has replied on — that is why the code is asked for before this mutation
    * rather than on a screen after it, which anything could leave.
    */
-  whatsapp_token: Scalars['String']['input'];
+  whatsapp_token?: InputMaybe<Scalars['String']['input']>;
   zone?: InputMaybe<Scalars['String']['input']>;
 };
 

@@ -1,10 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
-import { Text, YStack } from 'tamagui';
 import { logs } from '@duncit/logs';
-import { TRUECALLER_COPY } from '@duncit/utils';
 
-import { useTranslation } from '@/hooks/useTranslation';
 import { truecallerIds, type TruecallerIds } from '@/services/truecaller.service';
 import { TruecallerButton } from './TruecallerButton';
 import { isTruecallerLinked } from './useTruecallerNative';
@@ -22,11 +19,10 @@ const usable = (ids: TruecallerIds | null): ids is TruecallerIds => {
 };
 
 /**
- * Truecaller as a cell of the round-button row: nothing at all unless this
+ * Truecaller as a tile of the social row: nothing at all unless this
  * binary carries the SDK and Tech still holds its identifiers.
  */
 export function TruecallerCell({ intent, loading, onError }: Readonly<Props>) {
-  const { t } = useTranslation();
   const [linked] = useState(isTruecallerLinked);
   const [ids, setIds] = useState<TruecallerIds | null>(null);
 
@@ -44,12 +40,5 @@ export function TruecallerCell({ intent, loading, onError }: Readonly<Props>) {
   }, [linked]);
 
   if (!linked || !usable(ids)) return null;
-  return (
-    <YStack alignItems="center" gap={8}>
-      <TruecallerButton ids={ids} intent={intent} loading={loading} onError={onError} />
-      <Text fontSize={14} color="$muted">
-        {t(TRUECALLER_COPY.short)}
-      </Text>
-    </YStack>
-  );
+  return <TruecallerButton ids={ids} intent={intent} loading={loading} onError={onError} />;
 }

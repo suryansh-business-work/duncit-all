@@ -71,10 +71,11 @@ interface AuthHeroProps {
  * The admin-configured login image or video (Branding > Login background),
  * drawn as a hero across the top with the auth heading ON it.
  *
- * In flow, not pinned behind the screen: the hero is as tall as the photo room
- * plus whatever the heading needs, so the heading can never slide off the
- * darkened part — at any font scale or window height. The photo shows clear
- * across `room`, darkens to `auth.hero.scrim`, and the heading sits on that
+ * In flow, not pinned behind the screen: the hero is at least the photo room
+ * plus whatever the heading needs, and takes the height the form leaves over, so
+ * the form sits at the foot of the screen and the heading can never slide off the
+ * darkened part — at any font scale or window height. The photo shows clear at
+ * the top, darkens to `auth.hero.scrim`, and the heading sits on that
  * scrim drawn in the DARK theme in both modes, which is what keeps
  * "Welcome back!" and its subtitle at AA over any photo (the scrim's numbers
  * are worked in the auth-tokens docs). mWeb twin: components/AuthHero.
@@ -88,7 +89,7 @@ export function AuthHero({ room, children }: Readonly<AuthHeroProps>) {
   if (!hasHero) return <>{children}</>;
 
   return (
-    <YStack testID="auth-hero" overflow="hidden">
+    <YStack testID="auth-hero" overflow="hidden" flexGrow={1}>
       <YStack position="absolute" top={0} left={0} right={0} bottom={0} pointerEvents="none">
         {videoUrl ? (
           <BackdropVideo url={videoUrl} />
@@ -102,7 +103,7 @@ export function AuthHero({ room, children }: Readonly<AuthHeroProps>) {
           />
         )}
       </YStack>
-      <YStack height={room} pointerEvents="none">
+      <YStack testID="auth-hero-room" minHeight={room} flexGrow={1} pointerEvents="none">
         <LinearGradient
           testID="auth-hero-fade"
           colors={SCRIM_FADE}

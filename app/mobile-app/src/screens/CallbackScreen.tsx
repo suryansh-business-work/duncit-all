@@ -4,6 +4,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Text, TextArea, XStack } from 'tamagui';
 import { SUPPORT_FLAGS } from '@duncit/utils';
 
+import { AddContactButton } from '@/components/contact-change/AddContactButton';
 import { Field } from '@/components/Field';
 import { StackScreen } from '@/components/StackScreen';
 import { withSupportFlag } from '@/components/support/withSupportFlag';
@@ -12,6 +13,7 @@ import { SupportAlert } from '@/components/support/SupportAlert';
 import { CallbackHistory } from '@/components/support/CallbackHistory';
 import { useBouncer } from '@/hooks/useBouncer';
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { useMeStore } from '@/stores/me.store';
 import { toErrorMessage } from '@/utils/errors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
@@ -68,6 +70,9 @@ function CallNowCard({ target }: Readonly<{ target: SupportTarget }>) {
 function CallbackContent() {
   const { t } = useTranslation();
   const { loadSupportTarget, requestCallback } = useBouncer();
+  // The team rings the profile phone, else the WhatsApp number.
+  const me = useMeStore((s) => s.data?.me);
+  const needsNumber = Boolean(me) && !me?.phone_number && !me?.whatsapp_number;
   const { accent, muted } = useThemeColors();
   const [target, setTarget] = useState<SupportTarget>(null);
   const [reason, setReason] = useState('');
@@ -150,29 +155,37 @@ function CallbackContent() {
               onClose={() => setRequested(false)}
             />
           ) : null}
-          <XStack
-            testID="callback-request"
-            role="button"
-            aria-label={t('mweb.callback.requestCallback')}
-            aria-disabled={busy}
-            aria-busy={busy}
-            tabIndex={0}
-            onPress={busy ? undefined : () => fireAndForget(request())}
-            height={52}
-            alignItems="center"
-            justifyContent="center"
-            gap={8}
-            borderRadius={999}
-            borderWidth={1}
-            borderColor="$accent"
-            opacity={busy ? 0.6 : 1}
-            pressStyle={PRESS_STYLE.control}
-          >
-            <MaterialIcons name="phone-callback" size={18} color={accent} />
-            <Text fontSize={14} fontWeight="600" color="$accent">
-              {busy ? 'Requesting…' : 'Request callback'}
-            </Text>
-          </XStack>
+          {needsNumber ? (
+            <AddContactButton
+              testID="callback-add-number"
+              channel="PHONE"
+              label={t('mweb.contactChange.addPhone')}
+            />
+          ) : (
+            <XStack
+              testID="callback-request"
+              role="button"
+              aria-label={t('mweb.callback.requestCallback')}
+              aria-disabled={busy}
+              aria-busy={busy}
+              tabIndex={0}
+              onPress={busy ? undefined : () => fireAndForget(request())}
+              height={52}
+              alignItems="center"
+              justifyContent="center"
+              gap={8}
+              borderRadius={999}
+              borderWidth={1}
+              borderColor="$accent"
+              opacity={busy ? 0.6 : 1}
+              pressStyle={PRESS_STYLE.control}
+            >
+              <MaterialIcons name="phone-callback" size={18} color={accent} />
+              <Text fontSize={14} fontWeight="600" color="$accent">
+                {busy ? 'Requesting…' : 'Request callback'}
+              </Text>
+            </XStack>
+          )}
         </SurfaceCard>
 
         <CallbackHistory refreshKey={historyKey} />

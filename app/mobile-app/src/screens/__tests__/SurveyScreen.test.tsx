@@ -2,6 +2,7 @@ import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import { SurveyScreen } from '@/screens/SurveyScreen';
 import { useSurveyData } from '@/hooks/useSurvey';
+import { useSignupWelcomeStore } from '@/stores/signup-welcome.store';
 import { renderWithProviders } from '@/utils/test-utils';
 
 jest.mock('@/components/AppHeader', () => ({ AppHeader: () => null }));
@@ -46,6 +47,7 @@ beforeEach(() => {
   mockSaving = false;
   mockSave.mockResolvedValue(undefined);
   setData();
+  useSignupWelcomeStore.getState().clear();
 });
 
 describe('SurveyScreen', () => {
@@ -86,6 +88,20 @@ describe('SurveyScreen', () => {
     setData({ data: undefined, isLoading: false, error: new Error('boom') });
     rerender(<SurveyScreen />);
     expect(screen.getByTestId('survey-error')).toHaveTextContent('boom');
+  });
+
+  it('greets a new account while it loads, and forgets the greeting on leaving', () => {
+    useSignupWelcomeStore.getState().joined('new@duncit.com');
+    setData({ data: undefined, isLoading: true });
+    const view = renderWithProviders(<SurveyScreen />);
+    expect(screen.getByTestId('setting-up')).toBeOnTheScreen();
+    expect(screen.queryByTestId('survey-loading')).toBeNull();
+    expect(screen.getByTestId('verify-email-notice')).toBeOnTheScreen();
+    view.unmount();
+    expect(useSignupWelcomeStore.getState()).toMatchObject({
+      justJoined: false,
+      verifyEmail: null,
+    });
   });
 
   it('surfaces a save error', async () => {

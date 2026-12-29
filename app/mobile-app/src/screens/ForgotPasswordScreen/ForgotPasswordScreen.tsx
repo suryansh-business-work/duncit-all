@@ -13,6 +13,7 @@ import {
   recoveryHandoffSendable,
   recoveryHeading,
 } from '@duncit/utils';
+import { radii } from '@duncit/auth-tokens';
 
 import { AuthScaffold } from '@/components/AuthScaffold';
 import { PrimaryButton } from '@/components/PrimaryButton';
@@ -68,6 +69,7 @@ export function ForgotPasswordScreen() {
         <YStack alignItems="center" gap={24}>
           <MaterialIcons name="check-circle" size={64} color={success} />
           <PrimaryButton
+            radius={radii.lg}
             testID="recovery-go-login"
             label={labels.continueToLogin}
             onPress={() => navigation.navigate('Login')}
@@ -140,6 +142,7 @@ export function ForgotPasswordScreen() {
             {labels.newToDuncit}
           </Text>
           <PrimaryButton
+            radius={radii.lg}
             testID="recovery-create-account"
             label={labels.createAccount}
             onPress={() => navigation.navigate('Signup')}

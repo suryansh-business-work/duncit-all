@@ -89,7 +89,8 @@ export function useGiftCardPayment({ total, onPaymentFailure }: Readonly<Args>) 
       recipient_name: selection.recipient_name || null,
       message: selection.message || null,
       contact_name: [me?.first_name, me?.last_name].filter(Boolean).join(' ').trim(),
-      contact_email: me?.email ?? '',
+      // The profile's address, or the one typed when the account has none.
+      contact_email: values.email.trim().toLowerCase(),
       contact_phone_extension: me?.phone_extension ?? '',
       contact_phone_number: me?.phone_number ?? '',
       billing: toCheckoutBilling(values, billingForm.mainAddress),

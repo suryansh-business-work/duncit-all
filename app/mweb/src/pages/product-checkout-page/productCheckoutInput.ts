@@ -26,8 +26,8 @@ interface BuildContext {
   /** The amount on the Pay button: the server refuses to charge anything else. */
   expectedTotal: number;
   /** Contact saved on the picked address-book entry — the parcel goes to this
-   * person, so it wins over the (possibly phone-less) profile contact. */
-  pickedContact?: { name: string; phone: string; email: string } | null;
+   * person, so its name and email win over the profile contact's. */
+  pickedContact?: { name: string; email: string } | null;
 }
 
 /** Generic payment description for the combined cart: `Product order · N items`. */
@@ -43,13 +43,11 @@ export function productOrderDescription(items: ProductCartItemInput[]): string {
 export function buildProductCheckoutInput(values: CheckoutForm, ctx: BuildContext) {
   const { simulate_failure, ...contact } = toCheckoutContact(values);
   const billing = toCheckoutBilling(values, ctx.mainAddress);
-  const formPhone = values.phone_number.trim()
-    ? `${values.phone_extension} ${values.phone_number}`.trim()
-    : '';
   const picked = ctx.pickedContact;
   const shipping_address = {
     name: picked?.name || values.full_name,
-    phone: picked?.phone || formPhone,
+    // What the courier reads: the number typed on this checkout.
+    phone: values.delivery_phone.trim(),
     email: picked?.email || values.email,
     line1: values.line1,
     line2: values.line2 || '',

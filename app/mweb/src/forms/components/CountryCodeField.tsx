@@ -9,6 +9,11 @@ interface Props<T extends FieldValues> {
   label: string;
   disabled?: boolean;
   testId?: string;
+  /**
+   * The bare dial code, for a row that already has its own label: no box, no
+   * icons, `label` becomes the accessible name. The auth joined card uses it.
+   */
+  inline?: boolean;
 }
 
 const matches = (option: CountryCode, query: string) => {
@@ -36,6 +41,7 @@ export default function CountryCodeField<T extends FieldValues>({
   label,
   disabled,
   testId,
+  inline = false,
 }: Readonly<Props<T>>) {
   return (
     <Controller
@@ -65,24 +71,30 @@ export default function CountryCodeField<T extends FieldValues>({
               </Box>
             </Box>
           )}
+          disableClearable={inline}
+          forcePopupIcon={inline ? false : 'auto'}
+          slotProps={inline ? { popper: { style: { width: 280 }, placement: 'bottom-start' } } : undefined}
           renderInput={(params) => (
             <TextField
               {...params}
-              label={label}
+              variant={inline ? 'standard' : 'outlined'}
+              label={inline ? undefined : label}
               onBlur={field.onBlur}
               error={!!fieldState.error}
-              helperText={fieldState.error?.message ?? ' '}
+              helperText={inline ? undefined : (fieldState.error?.message ?? ' ')}
               slotProps={{
                 ...params.slotProps,
+                input: { ...params.slotProps?.input, ...(inline ? { disableUnderline: true } : {}) },
                 htmlInput: {
                   ...params.slotProps?.htmlInput,
                   autoComplete: 'tel-country-code',
+                  'aria-label': inline ? label : undefined,
                   'data-testid': testId ? `${testId}-trigger` : undefined,
                 },
               }}
             />
           )}
-          sx={{ minWidth: 132 }}
+          sx={inline ? { width: 72, flexShrink: 0 } : { minWidth: 132 }}
         />
       )}
     />

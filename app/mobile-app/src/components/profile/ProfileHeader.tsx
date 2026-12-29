@@ -86,7 +86,7 @@ export function ProfileHeader({
           ) : null}
         </XStack>
         {/* The handle is also the share link — tapping it copies `/u/<handle>`. */}
-        <ProfileHandleLink username={me.username ?? null} fallback={me.email ?? '—'} />
+        <ProfileHandleLink username={me.username ?? null} fallback={me.email || '—'} />
         {me.bio ? (
           <Text fontSize={14} color="$color" lineHeight={20} textAlign="center" marginTop={4}>
             {me.bio}

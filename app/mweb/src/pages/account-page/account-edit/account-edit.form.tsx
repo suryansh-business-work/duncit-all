@@ -3,7 +3,6 @@ import { useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, Stack, Typography } from '@mui/material';
 import {
-  contactDetailsComplete,
   usernameBlocksSave,
   type ContactSnapshot,
   type UsernameStatus,
@@ -110,11 +109,6 @@ export default function AccountEditForm({
   });
 
   const handleBlocked = usernameBlocksSave(handleStatus, !!defaultValues.username);
-  // The three contact details are required, and none of them rides this Save —
-  // each is its own proved write — so a missing one has to hold the button
-  // rather than a Zod rule over a field the form does not have.
-  const contactsIncomplete = !contactDetailsComplete(contactSnapshot);
-
   const submit = handleSubmit(async (values) => {
     setSubmitError(null);
     try {
@@ -183,7 +177,7 @@ export default function AccountEditForm({
         <AccountEditActions
           loading={loading}
           canDiscard={isDirty}
-          canSave={isDirty && isValid && !handleBlocked && !contactsIncomplete}
+          canSave={isDirty && isValid && !handleBlocked}
           onDiscard={discard}
         />
       </Stack>

@@ -69,8 +69,15 @@ describe('login (password door)', () => {
     expect(err.extensions.code).toBe('UNAUTHENTICATED');
   });
 
+  it('tells an Apple-only account to continue with Apple', async () => {
+    const { email, id } = await makeUser({ auth: { apple_id: 'apple-sub-1' } });
+    await UserModel.updateOne({ _id: id }, { $unset: { 'auth.password': '' } });
+    const err = await errorOf(() => userService.login({ email, password: PASSWORD } as any));
+    expect(err.message).toBe('This account uses Apple sign-in. Continue with Apple.');
+  });
+
   it('tells a password-less (Google-only) account to continue with Google', async () => {
-    const { email, id } = await makeUser();
+    const { email, id } = await makeUser({ auth: { google_id: 'google-sub-1' } });
     await UserModel.updateOne({ _id: id }, { $unset: { 'auth.password': '' } });
     const err = await errorOf(() => userService.login({ email, password: PASSWORD } as any));
     expect(err.message).toMatch(/uses Google sign-in/);

@@ -10,8 +10,7 @@ import { CHECKOUT_REQUIREMENT_KEYS, type CheckoutRequirement } from '@duncit/uti
 /**
  * What is stopping this account paying, and where to go and fix it.
  *
- * Every unmet requirement is listed at once: sending someone to their profile
- * three times, once per discovery, is the thing this card exists to avoid.
+ * The profile is where an email address or a WhatsApp number is proved.
  * mWeb twin.
  */
 export function CheckoutRequirementsCard({
@@ -19,10 +18,6 @@ export function CheckoutRequirementsCard({
 }: Readonly<{ missing: CheckoutRequirement[] }>) {
   const { t } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  // Straight to the email step when that is the only thing left; otherwise the
-  // profile, where both account requirements are edited.
-  const onlyEmail = missing.length === 1 && missing[0] === 'EMAIL_VERIFIED';
-  const params = onlyEmail ? { verifyEmail: true } : undefined;
   if (missing.length === 0) return null;
 
   return (
@@ -49,7 +44,7 @@ export function CheckoutRequirementsCard({
       <PrimaryButton
         testID="checkout-requirements-action"
         label={t('mweb.checkout.needAction')}
-        onPress={() => navigation.navigate('Profile', params)}
+        onPress={() => navigation.navigate('Profile')}
       />
     </YStack>
   );

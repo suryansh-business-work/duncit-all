@@ -30,6 +30,8 @@ export interface DuncitButtonProps {
   icon?: ReactNode;
   iconAfter?: ReactNode;
   testID?: string;
+  /** A corner radius for a screen whose boxes are not pills (the sign-in card). */
+  radius?: number;
   /**
    * The name a screen reader announces when the visible label alone is
    * ambiguous (a row of "Edit" buttons). Must START with `label` (WCAG 2.5.3
@@ -69,6 +71,7 @@ export function DuncitButton({
   testID,
   accessibilityLabel,
   accessibilityHint,
+  radius,
 }: Readonly<DuncitButtonProps>) {
   const spec = buttonSpec({ variant, tone, size, disabled, loading, fullWidth });
   // `sm` draws 36 tall; the touchable area still reaches the 44pt target.
@@ -103,7 +106,7 @@ export function DuncitButton({
       width={spec.width}
       height={spec.height}
       paddingHorizontal={spec.paddingHorizontal}
-      borderRadius={spec.borderRadius}
+      borderRadius={radius ?? spec.borderRadius}
       borderWidth={spec.borderWidth}
       borderColor={spec.borderColor}
       backgroundColor={spec.backgroundColor}

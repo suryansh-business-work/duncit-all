@@ -2,12 +2,7 @@ import { formResolver } from '../../utils/form-resolver';
 import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Text, XStack, YStack } from 'tamagui';
-import {
-  contactDetailsComplete,
-  usernameBlocksSave,
-  type ContactSnapshot,
-  type UsernameStatus,
-} from '@duncit/utils';
+import { usernameBlocksSave, type ContactSnapshot, type UsernameStatus } from '@duncit/utils';
 import { PROFILE_BIO_MAX_LENGTH } from '@duncit/forms/schemas';
 
 import { FormTextField } from '@/components/FormTextField';
@@ -99,10 +94,6 @@ export function AccountEditForm({
 
   const discard = () => reset(accountEditDefaults(me));
   const handleBlocked = usernameBlocksSave(handleStatus, !!me?.username);
-  // The three contact details are required, and none of them rides this Save —
-  // each is its own proved write — so a missing one has to hold the button
-  // rather than a Zod rule over a field the form does not have.
-  const contactsIncomplete = !contactDetailsComplete(contacts);
 
   useEffect(() => {
     onDirtyChange?.(isDirty);
@@ -186,7 +177,7 @@ export function AccountEditForm({
       <AccountEditActions
         loading={loading}
         canDiscard={isDirty}
-        canSave={isDirty && isValid && !handleBlocked && !contactsIncomplete}
+        canSave={isDirty && isValid && !handleBlocked}
         onDiscard={discard}
         onSave={handleSubmit(onSubmit)}
       />

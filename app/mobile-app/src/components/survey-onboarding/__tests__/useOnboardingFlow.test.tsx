@@ -185,7 +185,7 @@ describe('useOnboardingFlow', () => {
       await waitFor(() => expect(result.current.name).toBe('Asha Roy'));
       expect(result.current.phone).toBe('9876543210');
       expect(result.current.ext).toBe('+92');
-      expect(result.current.hasProfilePhone).toBe(true);
+      expect(result.current.lockPhone).toBe(true);
       expect(result.current.lockName).toBe(true);
     } finally {
       useMeStore.getState().reset();
@@ -206,11 +206,52 @@ describe('useOnboardingFlow', () => {
       expect(result.current.name).toBe('');
       expect(result.current.phone).toBe('');
       expect(result.current.ext).toBe('+91');
-      expect(result.current.hasProfilePhone).toBe(false);
+      expect(result.current.lockPhone).toBe(false);
       expect(result.current.lockName).toBe(false);
     } finally {
       useMeStore.getState().reset();
     }
+  });
+
+  it('suggests the WhatsApp number to an account with no phone, and leaves it editable', async () => {
+    route({ meeting: null, survey: null });
+    const { useMeStore } = jest.requireActual('@/stores/me.store');
+    useMeStore.setState({
+      data: {
+        me: {
+          user_id: 'u4',
+          full_name: 'Asha Roy',
+          phone_number: null,
+          phone_extension: null,
+          whatsapp_number: '9876511111',
+          whatsapp_extension: '+44',
+          roles: [],
+        },
+      },
+    });
+    try {
+      const { result } = renderHook(() => useOnboardingFlow('HOST' as never));
+      await waitFor(() => expect(result.current.phone).toBe('9876511111'));
+      expect(result.current.ext).toBe('+44');
+      expect(result.current.lockPhone).toBe(false);
+    } finally {
+      useMeStore.getState().reset();
+    }
+  });
+
+  it('refuses a typed number that is not a phone number', async () => {
+    route({ meeting: null, survey: null });
+    const { result } = renderHook(() => useOnboardingFlow('HOST' as never));
+    await waitFor(() => expect(result.current.phase).toBe('category'));
+    act(() => {
+      result.current.setSelectedSlot('2027-01-04T04:30:00.000Z');
+      result.current.setPhone('12');
+    });
+    await act(async () => {
+      await result.current.submitMeeting();
+    });
+    expect(result.current.error).toBe('Phone must contain only digits (6-15 digits)');
+    expect(result.current.phase).not.toBe('done');
   });
 
   it('keeps the default extension when the profile phone has none', async () => {

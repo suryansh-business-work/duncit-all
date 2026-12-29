@@ -1,195 +1,134 @@
 import { useMemo, useState } from 'react';
-import { useForm, type Resolver } from 'react-hook-form';
+import { useForm, useWatch, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
+import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
+import PersonOutlineRoundedIcon from '@mui/icons-material/PersonOutlineRounded';
 import { Alert, Stack } from '@mui/material';
-import { DuncitButton } from '@duncit/buttons';
-import {
-  SIGNUP_STEP_FIELDS,
-  buildSignupStepperLabels,
-  canLeaveSignupStep,
-  firstStepWithError,
-  nextSignupStep,
-  previousSignupStep,
-  signupContactsBlockContinue,
-  stepSubmitsAccount,
-  type SignupStep,
-} from '@duncit/utils';
-import { WHATSAPP_NUMBER_NAMES } from '@duncit/forms/schemas';
+import { readContactIdentifier } from '@duncit/forms/schemas';
+import { buildSignupStepperLabels, signupContactBlocksContinue } from '@duncit/utils';
+import AuthSubmit from '../../components/auth-ui/AuthSubmit';
+import ConsentRow from '../../components/auth-ui/ConsentRow';
+import IdentifierField from '../../components/auth-ui/IdentifierField';
+import JoinedCard from '../../components/auth-ui/JoinedCard';
+import JoinedField from '../../components/auth-ui/JoinedField';
+import ReferralField, { ReferralLink } from '../../components/auth-ui/ReferralField';
+import { useSignupPolicies } from '../../components/policy-acceptance/useSignupPolicies';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useMinSignupAge } from '../../utils/dateFormat';
-import { useSignupPolicies } from '../../components/policy-acceptance';
-import ContactStep from './steps/ContactStep';
-import SecurityStep from './steps/SecurityStep';
-import WhoStep from './steps/WhoStep';
-import { makeRegisterSchema, registerDefaults, type RegisterFormValues } from './register.types';
-import { useSignupEmailCheck, useSignupPhoneCheck } from './useSignupContactCheck';
+import { signupMessages } from './register.messages';
+import { makeQuickSignupSchema, type QuickSignupValues } from './register.types';
+import { useEmailAvailability, usePhoneAvailability } from './useSignupContactCheck';
 
 interface Props {
-  /** Which of the first three steps is showing. VERIFY is the page's, not the
-   * form's — it proves the number, and creates the account with these answers. */
-  step: SignupStep;
-  onStep: (step: SignupStep) => void;
-  errorMessage?: string | null;
-  initialValues?: RegisterFormValues;
-  onSubmit: (values: RegisterFormValues) => Promise<void> | void;
+  initialValues: QuickSignupValues;
+  busy: boolean;
+  errorMessage: string | null;
+  /** The answers, with every policy the tick accepted. */
+  onSubmit: (values: QuickSignupValues, policyIds: string[]) => void;
 }
 
 /**
- * Join Duncit, steps one to three.
- *
- * ONE react-hook-form across all three, not a form per step: the answers have
- * to survive going back, and `register` needs every one of them at once — held
- * by the page until the code step proves the number they are created against. What
- * the step changes is which boxes are shown and which are validated — "Continue"
- * runs `trigger` over `SIGNUP_STEP_FIELDS[step]` alone, so a person is never
- * told off about a box two screens ahead that they have not reached.
- *
- * The step order and the field lists come from @duncit/utils, which the native
- * signup drives from too (rules 27 and 40).
+ * Join Duncit on one screen: name, mobile number or email, a password for an
+ * address only, and the one consent tick.
  */
-export default function RegisterForm({
-  step,
-  onStep,
-  errorMessage,
-  initialValues,
-  onSubmit,
-}: Readonly<Props>) {
+export default function RegisterForm({ initialValues, busy, errorMessage, onSubmit }: Readonly<Props>) {
   const { t } = useTranslation();
-  const [submitError, setSubmitError] = useState<string | null>(null);
   const minAge = useMinSignupAge();
-  const { policies, loading: policiesLoading, failed: policiesFailed } = useSignupPolicies();
-  const requiredPolicyIds = useMemo(() => policies.map((policy) => policy.id), [policies]);
-  const labels = buildSignupStepperLabels(t);
-  const schema = useMemo(
-    () => makeRegisterSchema(minAge, t, requiredPolicyIds),
-    [minAge, t, requiredPolicyIds],
-  );
+  const signup = useSignupPolicies();
+  const schema = useMemo(() => makeQuickSignupSchema(t, minAge), [t, minAge]);
+  const [referralOpen, setReferralOpen] = useState(Boolean(initialValues.referralCode));
   const {
     control,
     handleSubmit,
-    trigger,
     formState: { errors },
-  } = useForm<RegisterFormValues, any, RegisterFormValues>({
-    defaultValues: initialValues ?? registerDefaults,
-    resolver: zodResolver(schema) as unknown as Resolver<
-      RegisterFormValues,
-      any,
-      RegisterFormValues
-    >,
+  } = useForm<QuickSignupValues, unknown, QuickSignupValues>({
+    defaultValues: initialValues,
+    resolver: zodResolver(schema) as unknown as Resolver<QuickSignupValues, unknown, QuickSignupValues>,
     mode: 'onTouched',
   });
 
-  /*
-    The contact step's boxes ask the server as they are typed, and Continue
-    waits on the answer: a taken email or number is a correction on THIS step,
-    never a refusal on the code step. Both checks run here, above the step, so
-    the statuses flow down as props and nothing has to be lifted back up.
-  */
-  const emailStatus = useSignupEmailCheck(control, 'email');
-  const phoneStatus = useSignupPhoneCheck(control, WHATSAPP_NUMBER_NAMES);
-  const blocked = step === 'CONTACT' && signupContactsBlockContinue([emailStatus, phoneStatus]);
+  const identifier = useWatch({ control, name: 'identifier' });
+  const dial = useWatch({ control, name: 'phoneExtension' });
+  const contact = readContactIdentifier(identifier, dial);
+  const isPhone = contact.kind === 'PHONE';
+  // Asked only of an address: a number proves itself with the code.
+  const isEmail = contact.kind === 'EMAIL';
+  const emailStatus = useEmailAvailability(isPhone ? '' : contact.email);
+  const phoneStatus = usePhoneAvailability(dial, contact.phoneNumber);
+  const status = isPhone ? phoneStatus : emailStatus;
+  // A taken contact, or one still being asked about, cannot be joined with; nor
+  // can anybody before the policies the tick accepts have arrived.
+  const blocked = signupContactBlocksContinue(status) || signup.loading || signup.failed;
 
-  const submit = handleSubmit(async (values) => {
-    setSubmitError(null);
-    try {
-      await onSubmit(values);
-    } catch (e) {
-      setSubmitError(e instanceof Error ? e.message : t('mweb.auth.somethingWentWrong'));
-    }
+  const submit = handleSubmit((values) => {
+    if (blocked) return;
+    onSubmit(values, signup.policies.map((policy) => policy.id));
   });
 
-  /** Continue: check THIS step's boxes, then move on — or create the account. */
-  const advance = async () => {
-    setSubmitError(null);
-    const fields = SIGNUP_STEP_FIELDS[step] as (keyof RegisterFormValues)[];
-    if (!(await trigger(fields))) return;
-
-    if (!stepSubmitsAccount(step)) {
-      const next = nextSignupStep(step);
-      if (next) onStep(next);
-      return;
-    }
-
-    /*
-      The last step submits, and `handleSubmit` re-checks the WHOLE form — so a
-      value that is somehow wrong two steps back would otherwise stop the
-      account being created with nothing on screen to explain it, because that
-      box is not rendered. Check everything first and, if something earlier is
-      wrong, go to the step that owns it: the error is then beside the box.
-    */
-    if (!(await trigger())) {
-      const broken = firstStepWithError(Object.keys(errors));
-      if (broken && broken !== step) onStep(broken);
-      return;
-    }
-    await submit();
-  };
-
-  const back = () => {
-    setSubmitError(null);
-    const previous = previousSignupStep(step);
-    if (previous) onStep(previous);
-  };
-
-  const creating = stepSubmitsAccount(step);
-  const nextLabel = creating ? labels.createAccount : labels.next;
+  let submitLabel = isPhone ? t('mweb.quickAuth.sendWhatsappCode') : t('mweb.quickAuth.createAccount');
+  if (busy) submitLabel = t('mweb.quickAuth.checking');
+  const failure = errorMessage ?? (signup.failed ? t('policyAcceptance.loadFailed') : null);
 
   return (
-    <form
-      noValidate
-      onSubmit={(event) => {
-        // Enter inside a box means "next step", never "submit the account" —
-        // the account is created by the third step's button alone. It also
-        // reaches here past a disabled button, so the contact gate is here too.
-        event.preventDefault();
-        if (blocked) return;
-        advance().catch(() => undefined);
-      }}
-    >
+    <form data-testid="register-form" noValidate onSubmit={submit}>
       <Stack spacing={2}>
-        {step === 'WHO' && <WhoStep control={control} minAge={minAge} />}
-        {step === 'CONTACT' && <ContactStep control={control} emailStatus={emailStatus} phoneStatus={phoneStatus} />}
-        {step === 'SECURITY' && (
-          <SecurityStep
+        <JoinedCard
+          messages={signupMessages({
+            t,
+            labels: buildSignupStepperLabels(t),
+            isPhone,
+            isEmail,
+            status,
+            errors: {
+              name: errors.name?.message,
+              identifier: errors.identifier?.message,
+              password: errors.password?.message,
+            },
+          })}
+        >
+          <JoinedField
             control={control}
-            policies={policies}
-            policiesLoading={policiesLoading}
-            policiesFailed={policiesFailed}
+            name="name"
+            label={t('mweb.signup.nameLabel')}
+            icon={<PersonOutlineRoundedIcon />}
+            autoComplete="name"
+            describedBy="name-message"
           />
-        )}
-      </Stack>
-
-      <Stack spacing={2} sx={{ mt: 2 }}>
-        {(submitError || errorMessage) && <Alert severity="error">{submitError || errorMessage}</Alert>}
-        {/* Back is the outlined green pill, Continue the solid one — native's pair. */}
-        <Stack direction="row" spacing={1.5}>
-          {canLeaveSignupStep(step) && (
-            <DuncitButton
-              type="button"
-              variant="outlined"
-              size="large"
-              onClick={back}
-              data-testid="signup-back"
-              sx={{ flex: 1 }}
-            >
-              {labels.back}
-            </DuncitButton>
+          <IdentifierField
+            emptyIcon="mail"
+            control={control}
+            name="identifier"
+            dialName="phoneExtension"
+            describedBy="identifier-message"
+            end={status === 'AVAILABLE' ? <CheckRoundedIcon color="success" /> : undefined}
+          />
+          {isEmail && (
+            <JoinedField
+              control={control}
+              name="password"
+              type="password"
+              label={t('mweb.auth.passwordLabel')}
+              icon={<LockOutlinedIcon />}
+              autoComplete="new-password"
+              describedBy="password-message"
+            />
           )}
-          <DuncitButton
-            type="submit"
-            variant="contained"
-            size="large"
-            fullWidth
-            disabled={blocked}
-            data-testid="signup-next"
-            sx={{ flex: 2 }}
-          >
-            {nextLabel}
-          </DuncitButton>
-        </Stack>
+        </JoinedCard>
+        {referralOpen && (
+          <ReferralField control={control} name="referralCode" error={errors.referralCode?.message} />
+        )}
+        <ConsentRow control={control} name="consent" minAge={minAge} signup={signup} />
+        {failure && (
+          <Alert severity="error" data-testid="signup-error">
+            {failure}
+          </Alert>
+        )}
+        <AuthSubmit data-testid="signup-submit" loading={busy} disabled={blocked}>
+          {submitLabel}
+        </AuthSubmit>
+        {!referralOpen && <ReferralLink onOpen={() => setReferralOpen(true)} />}
       </Stack>
     </form>
   );
 }
-
-export type { RegisterFormValues } from './register.types';

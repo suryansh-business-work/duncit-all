@@ -6,7 +6,7 @@
 import bcrypt from 'bcryptjs';
 import { GraphQLError } from 'graphql';
 import { UserModel } from './user.model';
-import { acceptAccountCode, sendAccountCode, type CodeRequestResult } from './account-code';
+import { acceptAccountCode, sendAccountCode, type AccountPhone, type CodeRequestResult } from './account-code';
 import { isAccountLocked } from '@modules/access/accountDeletion/accountDeletion.lock';
 import { userAuditService } from '@modules/access/userAudit/userAudit.service';
 import type {
@@ -44,6 +44,25 @@ async function mayUsePortal(user: any, portalKey: string): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+/**
+ * Where a deletion code goes, and what it is checked against: the account's
+ * email, else its proved WhatsApp number (a phone-only signup has no mailbox).
+ * Null when the account has neither.
+ */
+function deletionCodeTarget(user: any): {
+  email?: string;
+  phone?: AccountPhone;
+  target: { email?: string } & Partial<AccountPhone>;
+} | null {
+  const email = user.auth?.email;
+  if (email) return { email, target: { email } };
+  const whatsapp = user.communication?.whatsapp;
+  // Without its dial code a number cannot be messaged, so it is no target.
+  if (!whatsapp?.extension || !whatsapp.number || !whatsapp.verified_at) return null;
+  const phone = { phone_extension: whatsapp.extension, phone_number: whatsapp.number };
+  return { phone, target: phone };
 }
 
 export const userCredentialMethods = {
@@ -326,20 +345,21 @@ export const userCredentialMethods = {
     return true;
   },
 
-  // Auth-required: email a confirmation OTP before self-serve account deletion.
+  // Auth-required: send a confirmation OTP before self-serve account deletion.
   async requestAccountDeletionOtp(user_id: string) {
     const user = await UserModel.findById(user_id);
     if (!user) throw new GraphQLError('User not found', { extensions: { code: 'NOT_FOUND' } });
-    const email = user.auth?.email;
-    if (!email) {
-      throw new GraphQLError('Add an email address before deleting your account', {
+    const to = deletionCodeTarget(user);
+    if (!to) {
+      throw new GraphQLError('Add an email address or verify your WhatsApp number before deleting your account', {
         extensions: { code: 'BAD_USER_INPUT' },
       });
     }
     return sendAccountCode({
       purpose: 'ACCOUNT_DELETION',
       user_id,
-      email,
+      email: to.email,
+      phone: to.phone,
       first_name: user.profile?.first_name,
     });
   },
@@ -363,7 +383,8 @@ export const userCredentialMethods = {
       purpose: 'ACCOUNT_DELETION',
       user_id,
       code,
-      target: { email: user.auth?.email },
+      // No destination means no code was ever sent, which reads as an expired one.
+      target: deletionCodeTarget(user)?.target ?? {},
     });
     await accepted.spend();
     return user;

@@ -23,18 +23,30 @@ export interface CodeRequestResult {
   resend_after_seconds: number;
 }
 
-/** Email a code to `email`. Throws when it could not be sent, so no screen waits for one that is not coming. */
+/** A WhatsApp number a code can go to when the account has no mailbox. */
+export interface AccountPhone {
+  phone_extension: string;
+  phone_number: string;
+}
+
+/**
+ * Send a code to `email`, or over WhatsApp to `phone` for an account with no
+ * address. Throws when it could not be sent, so no screen waits for one that is
+ * not coming.
+ */
 export async function sendAccountCode(input: {
   purpose: AccountCodePurpose;
   user_id: string;
-  email: string;
+  email?: string;
+  phone?: AccountPhone;
   first_name?: string | null;
   scope?: string;
 }): Promise<CodeRequestResult> {
   const issued = await otpService.request({
     purpose: input.purpose,
-    mediums: ['EMAIL'],
+    mediums: input.email ? ['EMAIL'] : ['WHATSAPP'],
     email: input.email,
+    ...input.phone,
     scope: input.scope,
     recipient_name: input.first_name,
     context: { user_id: input.user_id },
@@ -78,8 +90,8 @@ export interface AccountCodeInput {
   purpose: AccountCodePurpose;
   user_id: string;
   code: string;
-  /** What the code was issued for: the mailbox, or the scope that stands in for it. */
-  target: { email?: string | null; scope?: string };
+  /** What the code was issued for: the mailbox, the number, or the scope that stands in for them. */
+  target: { email?: string | null; scope?: string } & Partial<AccountPhone>;
   /** What else a code from before the move must have been issued for. */
   legacy?: Record<string, unknown>;
 }
@@ -109,8 +121,8 @@ async function acceptLegacyCode(input: AccountCodeInput): Promise<AcceptedCode |
 
 /** Check a typed code. Spending it is separate, for a flow with one more thing to refuse first. */
 export async function acceptAccountCode(input: AccountCodeInput): Promise<AcceptedCode> {
-  // No address and nothing standing in for one: no code can have been sent.
-  if (!input.target.email && !input.target.scope) {
+  // No address, no number and nothing standing in for one: no code can have been sent.
+  if (!input.target.email && !input.target.phone_number && !input.target.scope) {
     throw new GraphQLError('That code request has expired — send a new one', { extensions: { code: 'BAD_USER_INPUT' } });
   }
   try {

@@ -50,8 +50,8 @@ export function expectSignInFor(path: string): void {
  */
 export function signInFromHere(): void {
   const account = runAccount();
-  cy.byTestId('continue-with-password').click();
-  cy.byTestId('field-email').type(account.email);
+  cy.byTestId('field-identifier').type(account.email);
+  cy.byTestId('identifier-submit').click();
   cy.byTestId('field-password').type(account.password('CHANGED'), { log: false });
   cy.interceptOperation('Login');
   cy.byTestId('login-submit').click();

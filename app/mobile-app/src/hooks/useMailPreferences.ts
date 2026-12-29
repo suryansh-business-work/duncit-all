@@ -51,7 +51,10 @@ export function useMailPreferences() {
   const { afterSave } = reason;
 
   const [attempt, setAttempt] = useState(0);
-  const refetch = useCallback(() => setAttempt((value) => value + 1), []);
+  const refetch = useCallback(() => {
+    setLoadFailed(false);
+    setAttempt((value) => value + 1);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -114,6 +117,8 @@ export function useMailPreferences() {
 
   return {
     preference,
+    /** Re-read after an address is added to the account. */
+    refetch,
     isLoading,
     loadFailed,
     saveFailed,

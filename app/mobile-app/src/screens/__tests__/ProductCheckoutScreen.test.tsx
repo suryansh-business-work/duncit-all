@@ -57,6 +57,7 @@ const contactValues = {
   email: 'r@d.com',
   phone_extension: '+91',
   phone_number: '9876543210',
+  delivery_phone: '9876543210',
 };
 
 const savedAddress = {

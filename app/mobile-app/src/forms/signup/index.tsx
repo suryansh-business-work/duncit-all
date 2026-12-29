@@ -1,5 +1,9 @@
 export { SignupForm } from './signup.form';
-export { WhatsappNumberFields } from './WhatsappNumberFields';
-export type { WhatsappNumberNames } from './WhatsappNumberFields';
 export type { SignupFormProps } from './signup.form';
-export { signupSchema, signupDefaults, type SignupFormValues } from './signup.types';
+export { SocialSignupForm } from './social-signup.form';
+export type { SocialSignupFormProps } from './social-signup.form';
+export {
+  quickSignupDefaults,
+  type QuickSignupValues,
+  type SocialSignupValues,
+} from './signup.types';

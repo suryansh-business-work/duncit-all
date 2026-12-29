@@ -3,6 +3,7 @@ import { Stack, Typography } from '@mui/material';
 import { useTranslation } from '@duncit/shell';
 import { LOGIN_PAGE_APPS, loginPageApp } from './apps';
 import DuncitLoginPage from './duncit';
+import MemberIntroCard from './duncit/member-intro';
 import StudioLoginPage from './studio';
 
 /**
@@ -26,7 +27,14 @@ export default function LoginPagesPage() {
           {t('admin.loginPages.intro')}
         </Typography>
       </Stack>
-      {entry.app ? <StudioLoginPage key={entry.app} app={entry.app} name={name} /> : <DuncitLoginPage />}
+      {entry.app ? (
+        <StudioLoginPage key={entry.app} app={entry.app} name={name} />
+      ) : (
+        <>
+          <DuncitLoginPage />
+          <MemberIntroCard />
+        </>
+      )}
     </Stack>
   );
 }

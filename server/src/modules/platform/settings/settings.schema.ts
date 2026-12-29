@@ -684,6 +684,12 @@ export const settingsTypeDefs = gql`
     apps (VENUE, HOST, CLUB, BRAND, GIG) have one.
     """
     studioLoginSlides(app: AppBuildApp!): StudioLoginSlides!
+    """
+    The pictures behind the member app's intro slides (Admin > Login Pages >
+    Duncit), in slide order: https:// addresses, at most 3. Public: the intro is
+    shown before anyone signs in. An empty list means the slides have no picture.
+    """
+    memberIntroSlides: [String!]!
     appVersionInfo: AppVersionInfo!
   }
 
@@ -729,6 +735,12 @@ export const settingsTypeDefs = gql`
     pictures the app ships with.
     """
     updateStudioLoginSlides(app: AppBuildApp!, image_urls: [String!]!): StudioLoginSlides!
+    """
+    Replace the member app's intro slide pictures (Admin > Login Pages >
+    Duncit), in slide order: at most 3, each an https:// address. An empty list
+    removes them.
+    """
+    updateMemberIntroSlides(image_urls: [String!]!): [String!]!
     "Replace the occasional-icon windows (Marketing → Occasions → App icons)."
     updateOccasionalIcons(input: [OccasionalIconInput!]!): [OccasionalIcon!]!
   }

@@ -5,6 +5,7 @@ import { Spinner, Text, YStack } from 'tamagui';
 import { AppHeader } from '@/components/AppHeader';
 import { DuncitButton } from '@/components/DuncitButton';
 import { useLoadingRegion } from '@/components/Skeleton';
+import { SettingUp, VerifyEmailNotice } from '@/components/signup-welcome';
 import { SuperCategoryGroup } from '@/components/survey/SuperCategoryGroup';
 import { SurveyFooter } from '@/components/survey/SurveyFooter';
 import { SurveyProgress } from '@/components/survey/SurveyProgress';
@@ -13,6 +14,7 @@ import { useMeasuredHeight } from '@/hooks/useMeasuredHeight';
 import { useSurveyData, useSurveyTree } from '@/hooks/useSurvey';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useAuthStore } from '@/stores/auth.store';
+import { useSignupWelcomeStore } from '@/stores/signup-welcome.store';
 import { useSurveyStore } from '@/stores/survey.store';
 import { toErrorMessage } from '@/utils/errors';
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -32,6 +34,10 @@ export function SurveyScreen() {
   const { height: footerHeight, onLayout: onFooterLayout } = useMeasuredHeight();
 
   const { supers, childrenByParent, total } = useSurveyTree(data?.categoryTree);
+  // A brand-new account lands here: greeted once, and forgotten when it leaves.
+  const justJoined = useSignupWelcomeStore((s) => s.justJoined);
+  const clearWelcome = useSignupWelcomeStore((s) => s.clear);
+  useEffect(() => clearWelcome, [clearWelcome]);
 
   useEffect(() => {
     setSelected(new Set(data?.me?.interest_category_ids ?? []));
@@ -60,6 +66,14 @@ export function SurveyScreen() {
       setOpError(toErrorMessage(e, 'Could not save your interests'));
     }
   };
+
+  const loader = justJoined ? (
+    <SettingUp />
+  ) : (
+    <YStack alignItems="center" paddingVertical={40}>
+      <Spinner testID="survey-loading" color="$primary" {...loadingRegion} />
+    </YStack>
+  );
 
   const surveyBody = error ? (
     <Text color="$danger" testID="survey-error" role="alert">
@@ -97,6 +111,7 @@ export function SurveyScreen() {
           keyboardShouldPersistTaps="handled"
         >
           <YStack gap={4} paddingBottom={24}>
+            <VerifyEmailNotice />
             <Text role="heading" fontSize={24} fontWeight="600" color="$color">
               What&apos;s your vibe? ✨
             </Text>
@@ -111,13 +126,7 @@ export function SurveyScreen() {
             />
           </YStack>
 
-          {isLoading && !data ? (
-            <YStack alignItems="center" paddingVertical={40}>
-              <Spinner testID="survey-loading" color="$primary" {...loadingRegion} />
-            </YStack>
-          ) : (
-            surveyBody
-          )}
+          {isLoading && !data ? loader : surveyBody}
 
           {opError ? (
             <Text marginTop={12} color="$danger" testID="survey-op-error" role="alert">

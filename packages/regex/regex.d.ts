@@ -29,6 +29,8 @@ export function toIdNumber(value: unknown): string;
 
 /** Phone digits only, 6–15 long — the ITU E.164 range without a dial code. */
 export const PHONE_INTL: RegExp;
+/** Only the characters a phone number is typed with: is this a number or an address? */
+export const PHONE_TYPING: RegExp;
 /** {@link PHONE_INTL} tolerating a leading `+` for a pasted full number. */
 export const PHONE_INTL_PLUS: RegExp;
 /** A full international number in E.164: `+`, then 7–15 digits, never starting with 0 (`+14155552671`). */

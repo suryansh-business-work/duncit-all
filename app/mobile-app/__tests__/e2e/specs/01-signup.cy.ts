@@ -1,24 +1,25 @@
-import { APP_TOKEN_KEY } from '../support/commands';
+import { APP_TOKEN_KEY, INTRO_KEY } from '../support/commands';
 import {
   expectDisabled,
-  expectEnabled,
   fill,
   minSignupAge,
-  pickDob,
+  openAccount,
+  openContact,
+  openEditProfile,
   saveSurvey,
   tap,
-  typeDob,
   wrongCode,
-  yearsAgo,
 } from '../support/flows';
 import { runAccount } from '../support/run-account';
 
 /**
- * 01 · Signup (SU). Validations first, with values that never create anything;
- * then the real walk that creates the run account (password stage SIGNUP).
+ * 01 · Signup (SU). The first-visit slider, then validations with values that
+ * never create anything, then the WhatsApp code step (left before the right
+ * code, because an account with no address could not be purged), then the real
+ * walk that creates the run account by email (password stage SIGNUP) and gives
+ * it the run's number as its WhatsApp and phone number for the later specs.
  *
- * Native web: src/screens/SignupScreen + src/forms/signup; the date of birth is
- * the calendar sheet in src/forms/account-edit/DobDateField.tsx.
+ * Native web: src/screens/IntroScreen, src/screens/SignupScreen + src/forms/signup.
  */
 describe('Native · 01 signup', () => {
   const account = runAccount();
@@ -32,246 +33,199 @@ describe('Native · 01 signup', () => {
     });
   });
 
-  /** Step one filled with a name, a birthday well over the minimum age, and the age tick. */
-  const fillWho = (): void => {
-    fill('field-name', NAME);
-    pickDob(new Date().getFullYear() - (minAge + 10), 15);
-    tap('signup-age-confirm');
-    cy.byTestId('signup-age-confirm').should('have.attr', 'aria-checked', 'true');
-  };
-
-  /** Steps one and two filled with the run's own (still free) contacts. */
-  const reachSecurityStep = (): void => {
+  const openSignup = (): void => {
+    cy.clearAuth();
     cy.visitApp('/signup');
-    fillWho();
-    tap('signup-next');
-    fill('field-phoneNumber', account.phone);
-    fill('field-email', account.email);
-    // Continue stays shut while the server checks both are free.
-    tap('signup-next');
-    cy.byTestId('field-password').should('be.visible');
+    cy.byTestId('signup-screen').should('exist');
   };
 
-  describe('validations', () => {
-    beforeEach(() => {
+  const consentChecked = (checked: boolean): void => {
+    cy.byTestId('signup-consent').should('have.attr', 'aria-checked', String(checked));
+  };
+
+  const errorIs = (name: string, text: string): void => {
+    cy.byTestId(`${name}-error`).should('have.text', text);
+  };
+
+  describe('the first visit', () => {
+    const openIntro = (): void => {
       cy.clearAuth();
-    });
+      cy.visitApp('/', { firstVisit: true });
+      cy.byTestId('intro-screen').should('be.visible');
+    };
 
-    it('SU-01 signed out, /signup opens on step 1 with Continue, Google and Log in', () => {
-      cy.visitApp('/signup');
+    const seen = (): void => {
+      cy.window().its('localStorage').invoke('getItem', INTRO_KEY).should('eq', '1');
+    };
+
+    it('SU-25 a first visit shows three slides, and Get started opens signup', () => {
+      openIntro();
+      cy.byTestId('intro-card').should('contain', 'Find pods near you');
+      cy.byTestId('intro-dot-2').click();
+      cy.byTestId('intro-card').should('contain', 'Your ticket, where you want it');
+      tap('intro-start');
       cy.location('pathname').should('eq', '/signup');
-      cy.byTestId('field-name').should('be.visible');
-      cy.byTestId('signup-next').should('contain', 'Continue');
-      cy.byTestId('google-auth-button').should('be.visible');
-      cy.byTestId('signup-screen').should('contain', 'Already have an account?');
-      cy.byTestId('go-login').should('have.text', 'Log in');
+      seen();
     });
 
-    it('SU-02 Continue with step 1 empty asks for the name and the age tick, never the date of birth', () => {
-      cy.visitApp('/signup');
-      tap('signup-next');
-      cy.byTestId('name-error').should('have.text', 'Name is required');
-      cy.byTestId('signup-age-confirm-error').should(
-        'have.text',
-        `Please confirm you’re ${minAge} or older to join Duncit`,
-      );
-      // The birthday is optional (App Store 5.1.1): an empty box is not an error.
-      cy.byTestId('dob-error').should('not.exist');
-    });
-
-    it('SU-03 a name with digits is refused', () => {
-      cy.visitApp('/signup');
-      fill('field-name', 'R2D2');
-      tap('signup-next');
-      cy.byTestId('name-error').should(
-        'have.text',
-        'Name can use letters, spaces, apostrophes and periods only',
-      );
-    });
-
-    it('SU-04 a one-letter name is too short', () => {
-      cy.visitApp('/signup');
-      fill('field-name', 'R');
-      tap('signup-next');
-      cy.byTestId('name-error').should('have.text', 'Name must be at least 2 characters');
-    });
-
-    it('SU-05 a birthday under the minimum age cannot be picked, and typed says so', () => {
-      cy.visitApp('/signup');
-      const latest = yearsAgo(minAge);
-      tap('dob-open');
-      cy.byTestId(`dob-year-${latest.getFullYear()}`).should('exist');
-      cy.byTestId(`dob-year-${latest.getFullYear() + 1}`).should('not.exist');
-      tap('dob-next-month');
-      expectDisabled('dob-day-1');
-      cy.byTestId('dob-sheet-backdrop').click('topLeft');
-      cy.byTestId('dob-sheet').should('not.exist');
-
-      typeDob(yearsAgo(minAge - 1));
-      cy.byTestId('dob-error').should(
-        'have.text',
-        `You must be at least ${minAge} years old to join Duncit`,
-      );
-    });
-
-    it('SU-06 a referral code in the wrong shape is refused', () => {
-      cy.visitApp('/signup');
-      fill('field-referralCode', 'abc');
-      tap('signup-next');
-      cy.byTestId('referralCode-error').should('have.text', 'Enter a code like DUN-XXXXXX');
-    });
-
-    it('SU-08 Continue with step 2 empty asks for the number and the email', () => {
-      cy.visitApp('/signup');
-      fillWho();
-      tap('signup-next');
-      cy.byTestId('field-phoneNumber').should('be.visible');
-      tap('signup-next');
-      cy.byTestId('phoneNumber-error').should('have.text', 'Phone number is required');
-      cy.byTestId('email-error').should('have.text', 'Email is required');
-    });
-
-    it('SU-09 a five-digit WhatsApp number is refused', () => {
-      cy.visitApp('/signup');
-      fillWho();
-      tap('signup-next');
-      fill('field-phoneNumber', '12345');
-      tap('signup-next');
-      cy.byTestId('phoneNumber-error').should(
-        'have.text',
-        'Enter a phone number — digits only, 6 to 15',
-      );
-    });
-
-    it('SU-10 a half-typed email is refused', () => {
-      cy.visitApp('/signup');
-      fillWho();
-      tap('signup-next');
-      fill('field-email', 'riya@');
-      tap('signup-next');
-      cy.byTestId('email-error').should('have.text', 'Enter a valid email');
-    });
-
-    it('SU-11 Back from step 2 keeps the name, date of birth and referral code', () => {
-      cy.visitApp('/signup');
-      fillWho();
-      fill('field-referralCode', 'DUN-A1B2C3');
-      tap('signup-next');
-      cy.byTestId('field-phoneNumber').should('be.visible');
-      tap('signup-back');
-      cy.byTestId('field-name').should('have.value', NAME);
-      cy.byTestId('field-dob').should('not.have.value', '');
-      cy.byTestId('field-referralCode').should('have.value', 'DUN-A1B2C3');
-    });
-
-    it('SU-12 a short password and a different confirmation are refused', () => {
-      reachSecurityStep();
-      cy.byTestId('field-password').type('short', { delay: 0 });
-      cy.byTestId('field-password').blur();
-      cy.byTestId('password-error').should('have.text', 'Min 8 characters');
-
-      fill('field-password', account.password('SIGNUP'));
-      cy.byTestId('field-confirmPassword').type(`${account.password('SIGNUP')}-x`, { delay: 0 });
-      cy.byTestId('field-confirmPassword').blur();
-      cy.byTestId('confirmPassword-error').should('have.text', 'Passwords do not match');
-    });
-
-    it('SU-13 Create account stays shut while the policies are unticked', () => {
-      reachSecurityStep();
-      fill('field-password', account.password('SIGNUP'));
-      fill('field-confirmPassword', account.password('SIGNUP'));
-      cy.byTestId('signup-next').should('contain', 'Create account');
-      expectDisabled('signup-next');
-      cy.byTestId('signup-policies-hint').should('have.text', 'Accept every policy to continue.');
-    });
-
-    it('SU-14 the policies sheet keeps partial ticks on Close, and Accept all ticks every one', () => {
-      reachSecurityStep();
-      tap('signup-policies-checkbox');
-      cy.byTestId('policy-acceptance-sheet')
-        .should('be.visible')
-        .and('contain', 'Policies you need to accept');
-      cy.get('[data-testid^="policy-accept-"]')
-        .should('have.length.at.least', 1)
-        .its('length')
-        .then((total) => {
-          expect(total, 'staging gates signup on more than one policy').to.be.greaterThan(1);
-          cy.get('[data-testid^="policy-accept-"]').first().click();
-          cy.byTestId('policy-acceptance-count').should('have.text', `1 of ${total} accepted`);
-          tap('policy-acceptance-close');
-          cy.byTestId('policy-acceptance-sheet').should('not.exist');
-
-          tap('signup-policies-checkbox');
-          cy.byTestId('policy-acceptance-count').should('have.text', `1 of ${total} accepted`);
-          tap('policy-acceptance-accept-all');
-        });
-      cy.byTestId('policy-acceptance-sheet').should('not.exist');
-      cy.byTestId('signup-policies-checkbox').should('have.attr', 'aria-checked', 'true');
-      cy.byTestId('signup-policies-hint').should('not.exist');
+    it('SU-26 Log in leaves the slider for /login', () => {
+      openIntro();
+      cy.byTestId('intro-login').should('have.text', 'Log in').click();
+      cy.location('pathname').should('eq', '/login');
+      seen();
     });
   });
 
-  // One continuous signup: the code step only exists inside the page that
-  // reached it, so these scenarios share the page rather than each reloading.
-  describe('the real walk', { testIsolation: false }, () => {
-    let issuedBefore = '';
-    let heldCode = '';
+  describe('validations', () => {
+    beforeEach(openSignup);
 
-    it('SU-15 step 4 names the WhatsApp number the code went to, with no test code', () => {
-      cy.clearAuth();
-      cy.visitApp('/signup');
-      fillWho();
-      tap('signup-next');
-      fill('field-phoneNumber', account.phone);
-      fill('field-email', account.email);
-      tap('signup-next');
+    it('SU-01 signed out, /signup is one screen with an unticked consent and Google', () => {
+      cy.location('pathname').should('eq', '/signup');
+      cy.byTestId('signup-screen').should('contain', 'Join Duncit');
+      cy.byTestId('field-name').should('be.visible');
+      cy.byTestId('field-identifier').should('be.visible');
+      cy.byTestId('field-password').should('not.exist');
+      cy.byTestId('field-referralCode').should('not.exist');
+      cy.byTestId('dob-open').should('not.exist');
+      consentChecked(false);
+      cy.byTestId('signup-consent').should('contain', `I’m ${minAge}+ and accept all policies`);
+      cy.byTestId('signup-submit').should('contain', 'Create account');
+      cy.byTestId('google-auth-button').should('be.visible');
+      cy.byTestId('signup-screen').should('contain', 'Have an account?');
+      cy.byTestId('go-login').should('have.text', 'Log in');
+    });
+
+    it('SU-02 submitting nothing asks for the name, the contact and the tick', () => {
+      tap('signup-submit');
+      errorIs('name', 'Name is required');
+      errorIs('identifier', 'Enter your mobile number or email');
+      errorIs('signup-consent', `Confirm you’re ${minAge} or older and accept the policies`);
+    });
+
+    it('SU-03 a name with digits is refused', () => {
+      fill('field-name', 'R2D2');
+      tap('signup-submit');
+      errorIs('name', 'Name can use letters, spaces, apostrophes and periods only');
+    });
+
+    it('SU-04 a one-letter name is too short', () => {
+      fill('field-name', 'R');
+      tap('signup-submit');
+      errorIs('name', 'Name must be at least 2 characters');
+    });
+
+    it('SU-06 a referral code in the wrong shape is refused', () => {
+      tap('signup-have-referral');
+      fill('field-referralCode', 'abc');
+      tap('signup-submit');
+      errorIs('referralCode', 'Enter a code like DUN-XXXXXX');
+    });
+
+    it('SU-08 a number brings the dial code and asks for no password', () => {
+      fill('field-identifier', account.phone);
+      cy.byTestId('dial-code').first().should('contain', DIAL_CODE);
+      cy.byTestId('identifier-hint').should('have.text', 'We will send a code on WhatsApp');
+      cy.byTestId('field-password').should('not.exist');
+      cy.byTestId('signup-submit').should('contain', 'Send code on WhatsApp');
+    });
+
+    it('SU-09 a five-digit number is refused', () => {
+      fill('field-identifier', '12345');
+      tap('signup-submit');
+      errorIs('identifier', 'Enter a phone number — digits only, 6 to 15');
+    });
+
+    it('SU-10 a half-typed email and a short password are refused', () => {
+      fill('field-identifier', 'riya@');
+      fill('field-password', 'short');
+      tap('signup-submit');
+      errorIs('identifier', 'Enter a valid email or mobile number');
+      errorIs('password', 'Min 8 characters');
+    });
+
+    it('SU-13 a filled form with no tick creates nothing', () => {
+      fill('field-name', NAME);
+      fill('field-identifier', account.email);
       fill('field-password', account.password('SIGNUP'));
-      fill('field-confirmPassword', account.password('SIGNUP'));
-      tap('signup-policies-checkbox');
-      tap('policy-acceptance-accept-all');
-      expectEnabled('signup-next');
+      tap('signup-submit');
+      errorIs('signup-consent', `Confirm you’re ${minAge} or older and accept the policies`);
+      cy.location('pathname').should('eq', '/signup');
+      cy.window().its('localStorage').invoke('getItem', APP_TOKEN_KEY).should('be.null');
+    });
 
-      // The code is sent the moment step 4 opens, so the baseline comes first.
+    it('SU-14 See all lists the policies to read, and ticks nothing', () => {
+      tap('signup-see-all');
+      cy.byTestId('policy-list-sheet').should('be.visible').and('contain', 'Duncit policies');
+      cy.byTestIdPrefix('policy-row-').should('have.length.at.least', 1);
+      cy.byTestIdPrefix('policy-row-').first().click();
+      cy.byTestId('policy-list-reader').should('exist');
+      tap('policy-list-close');
+      cy.byTestId('policy-list-sheet').should('not.exist');
+      consentChecked(false);
+    });
+  });
+
+  // One continuous walk: the code step only exists inside the page that reached
+  // it, so these scenarios share the page rather than each reloading.
+  describe('the WhatsApp code step', { testIsolation: false }, () => {
+    let issuedBefore = '';
+
+    it('SU-15 a number gets a WhatsApp code, named on screen, with no test code', () => {
+      openSignup();
+      fill('field-name', NAME);
+      fill('field-identifier', account.phone);
+      tap('signup-consent');
+      consentChecked(true);
+      // The code is sent the moment the step opens, so the baseline comes first.
       cy.lastOtpIssuedAt('WHATSAPP_SIGNUP', { phone: account.phone }).then((issuedAt) => {
         issuedBefore = issuedAt;
       });
       cy.interceptOperation('MobileRequestSignupWhatsAppOtp');
-      tap('signup-next');
+      tap('signup-submit');
       cy.wait('@MobileRequestSignupWhatsAppOtp');
-      cy.byTestId('signup-screen').should(
-        'contain',
-        `We sent a 6-digit code to ${DIAL_CODE} ${account.phone} on WhatsApp.`,
-      );
-      cy.byTestId('signup-test-code').should('not.exist');
+      cy.byTestId('signup-screen').should('contain', 'Almost there');
+      cy.byTestId('code-entry')
+        .should('contain', 'OTP sent on WhatsApp')
+        .and('contain', `Enter the code we sent to ${DIAL_CODE} ${account.phone} on WhatsApp.`);
+      cy.byTestId('code-test').should('not.exist');
     });
 
-    it('SU-16 a wrong code says how many attempts are left', () => {
+    it('SU-16 a wrong code, sent on the sixth digit, says how many attempts are left', () => {
       cy.readOtp('WHATSAPP_SIGNUP', { phone: account.phone }, issuedBefore).then((code) => {
-        heldCode = code;
+        cy.interceptOperation('MobileVerifySignupWhatsAppOtp');
         fill('field-otp', wrongCode(code));
+        cy.wait('@MobileVerifySignupWhatsAppOtp');
       });
-      cy.interceptOperation('MobileVerifySignupWhatsAppOtp');
-      tap('signup-verify');
-      cy.wait('@MobileVerifySignupWhatsAppOtp');
-      cy.byTestId('signup-verify-error').should('have.text', 'Incorrect code — 4 attempts left');
+      errorIs('code', 'Incorrect code — 4 attempts left');
     });
 
     it('SU-17 Send again counts down and stays shut until another code may go out', () => {
-      expectDisabled('signup-resend');
-      cy.byTestId('signup-resend')
+      expectDisabled('code-resend');
+      cy.byTestId('code-resend')
         .invoke('text')
-        .should('match', /^Resend in \d+s$/);
+        .should('match', /^Resend in \d+:\d{2}$/);
     });
 
-    it('SU-18 the held code creates the account, saves a token and opens the survey', () => {
-      fill('field-otp', heldCode);
-      cy.interceptOperation('MobileVerifySignupWhatsAppOtp');
+    it('SU-18 Wrong number? Edit returns to the form as it was left', () => {
+      tap('signup-edit-number');
+      cy.byTestId('field-name').should('have.value', NAME);
+      cy.byTestId('field-identifier').should('have.value', account.phone);
+      consentChecked(true);
+    });
+
+    it('SU-19 the same form with an address and a password creates the account', () => {
+      cy.interceptOperation('MobileSignupContactAvailability');
+      fill('field-identifier', account.email);
+      cy.wait('@MobileSignupContactAvailability');
+      cy.byTestId('identifier-hint').should('have.text', 'This email is free to use');
+      fill('field-password', account.password('SIGNUP'));
+      cy.byTestId('signup-submit').should('contain', 'Create account');
       cy.interceptOperation('MobileRegister');
-      tap('signup-verify');
-      cy.wait('@MobileVerifySignupWhatsAppOtp');
+      tap('signup-submit');
       cy.wait('@MobileRegister');
       cy.byTestId('survey-screen').should('exist');
       cy.location('pathname').should('eq', '/survey');
+      cy.byTestId('verify-email-notice').should('contain', account.email.toLowerCase());
       cy.window()
         .its('localStorage')
         .invoke('getItem', APP_TOKEN_KEY)
@@ -279,50 +233,89 @@ describe('Native · 01 signup', () => {
         .and('not.be.empty');
     });
 
-    it('SU-19 the survey needs three interests, then lands on Home', () => {
-      cy.get('[data-testid^="chip-"]').should('have.length.at.least', 3);
-      cy.get('[data-testid^="chip-"]').eq(0).click();
-      cy.get('[data-testid^="chip-"]').eq(1).click();
-      cy.get('[data-testid^="chip-"]').eq(1).should('have.attr', 'aria-pressed', 'true');
+    it('SU-20 the survey needs three interests, then lands on Home', () => {
+      cy.byTestIdPrefix('chip-').should('have.length.at.least', 3);
+      cy.byTestIdPrefix('chip-').eq(0).click();
+      cy.byTestIdPrefix('chip-').eq(1).click();
+      cy.byTestIdPrefix('chip-').eq(1).should('have.attr', 'aria-checked', 'true');
       expectDisabled('survey-submit');
       cy.byTestId('survey-screen').should(
         'contain',
         'Pick at least 3 interests across categories to find your tribe.',
       );
-
-      cy.get('[data-testid^="chip-"]').eq(2).click();
+      cy.byTestIdPrefix('chip-').eq(2).click();
       saveSurvey();
+    });
+  });
+
+  // 02 signs in by number and 04 expects both rows filled, so the run's number
+  // goes on the account here.
+  describe('the account’s numbers', () => {
+    beforeEach(() => {
+      cy.apiLogin(account.email, account.password('SIGNUP'));
+      openAccount();
+      openEditProfile();
+    });
+
+    /** Type the run's number and wait for the check that must not call it taken. */
+    const typeRunNumber = (): void => {
+      cy.interceptOperation('MobileSignupContactAvailability');
+      fill('field-number', account.phone);
+      cy.wait('@MobileSignupContactAvailability');
+    };
+
+    it('SU-27 the WhatsApp number is added with the code sent to it', () => {
+      openContact('WHATSAPP');
+      typeRunNumber();
+      cy.lastOtpIssuedAt('WHATSAPP_CHANGE', { phone: account.phone }).then((before) => {
+        cy.interceptOperation('MobileRequestContactPhoneChangeOtp');
+        tap('contact-change-send');
+        cy.wait('@MobileRequestContactPhoneChangeOtp');
+        cy.readOtp('WHATSAPP_CHANGE', { phone: account.phone }, before).then((code) => {
+          fill('field-otp', code);
+        });
+      });
+      cy.interceptOperation('MobileConfirmContactPhoneChange');
+      tap('contact-change-verify');
+      cy.wait('@MobileConfirmContactPhoneChange');
+      cy.byTestId('change-contact-sheet').should('not.exist');
+      cy.byTestId('edit-account-dialog').should('contain', account.phone);
+    });
+
+    it('SU-28 the same number saves as the phone number, with no code', () => {
+      openContact('PHONE');
+      typeRunNumber();
+      cy.interceptOperation('MobileSetContactPhoneNumber');
+      tap('contact-change-send');
+      cy.wait('@MobileSetContactPhoneNumber');
+      cy.byTestId('change-contact-sheet').should('not.exist');
     });
   });
 
   describe('the account now exists', () => {
     beforeEach(() => {
-      // Signed out: a fresh boot with no session.
-      cy.clearAuth();
-      cy.visitApp('/signup');
-      fillWho();
-      tap('signup-next');
+      openSignup();
       cy.interceptOperation('MobileSignupContactAvailability');
     });
 
-    it('SU-21 its email is already registered, and Continue stays shut', () => {
-      fill('field-email', account.email);
+    it('SU-21 its email is already registered, and the button stays shut', () => {
+      fill('field-identifier', account.email);
       cy.wait('@MobileSignupContactAvailability');
-      cy.byTestId('email-error').should(
-        'have.text',
+      errorIs(
+        'identifier',
         'This email is already registered. Log in instead, or use a different email.',
       );
-      expectDisabled('signup-next');
+      expectDisabled('signup-submit');
     });
 
-    it('SU-22 its WhatsApp number is already registered', () => {
-      fill('field-phoneNumber', account.phone);
+    it('SU-22 its number is already registered', () => {
+      fill('field-identifier', account.phone);
       cy.wait('@MobileSignupContactAvailability');
-      cy.byTestId('phoneNumber-error').should(
-        'have.text',
+      errorIs(
+        'identifier',
         'This number is already registered. Log in instead, or use a different number.',
       );
-      expectDisabled('signup-next');
+      expectDisabled('signup-submit');
     });
   });
 });

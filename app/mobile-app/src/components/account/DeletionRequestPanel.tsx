@@ -11,6 +11,7 @@ import {
   MobileMyAccountDeletionRequestDocument,
   MobileRequestAccountDeletionOtpDocument,
 } from '@/graphql/account';
+import { useCodeGoesToWhatsapp } from '@/hooks/useCodeGoesToWhatsapp';
 import { useLogout } from '@/hooks/useLogout';
 import { useOtpTimer } from '@/hooks/useOtpTimer';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -47,6 +48,7 @@ export function DeletionRequestPanel({ onDone }: Readonly<Props>) {
   const { t } = useTranslation();
   const { muted } = useThemeColors();
   const logout = useLogout();
+  const byWhatsapp = useCodeGoesToWhatsapp();
   const [pending, setPending] = useState<PendingRequest | null>(null);
   const [submitted, setSubmitted] = useState<PendingRequest | null>(null);
   const [retentionDays, setRetentionDays] = useState<number | null>(null);
@@ -125,10 +127,11 @@ export function DeletionRequestPanel({ onDone }: Readonly<Props>) {
     logout().catch((e) => setError(errMsg(e, t)));
   };
 
+  const channel = byWhatsapp ? 'Whatsapp' : '';
   const confirmMessage =
     retentionDays === null
-      ? t('mweb.account.deletion.confirmSealed')
-      : t('mweb.account.deletion.confirmSealedDays', { vars: { days: retentionDays } });
+      ? t(`mweb.account.deletion.confirmSealed${channel}`)
+      : t(`mweb.account.deletion.confirmSealedDays${channel}`, { vars: { days: retentionDays } });
 
   const errorLine = error ? (
     <Text fontSize={13} color="$danger" testID="deletion-panel-error" role="alert">

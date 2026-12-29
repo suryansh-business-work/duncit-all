@@ -88,6 +88,8 @@ export function useCommPreference() {
     saveFailed,
     saved,
     busyChannel,
+    /** Re-read after a contact is added: a channel may have become reachable. */
+    refetch,
     dismissSaved: useCallback(() => setSaved(false), []),
     setOtpChannel,
   };

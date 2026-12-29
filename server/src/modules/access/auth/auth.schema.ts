@@ -6,21 +6,26 @@ export const authTypeDefs = gql`
     user: User!
   }
 
+  """
+  A signup names ONE way to reach the account: an email with a password, or a
+  WhatsApp number that answered a code (phone_number, phone_extension and
+  whatsapp_token together). Older builds send both, which is still accepted.
+  """
   input RegisterInput {
     first_name: String!
     last_name: String
-    email: String!
+    "Required, with password, when no WhatsApp proof is sent."
+    email: String
     """
     The account's phone number — digits only, without the dial code.
 
-    Required and unique: it is the second way an account is identified, so a
-    number already registered fails the signup instead of creating a second
-    person behind the same phone. Google signup collects it later; this door
-    asks for it up front.
+    Unique: it is the second way an account is identified, so a number already
+    registered fails the signup instead of creating a second person behind the
+    same phone.
     """
-    phone_number: String!
+    phone_number: String
     "The dial code the number belongs to, such as +91. Chosen from a list."
-    phone_extension: String!
+    phone_extension: String
     """
     Whether the WhatsApp number above is ALSO the account's mobile number.
 
@@ -35,12 +40,13 @@ export const authTypeDefs = gql`
     """
     The proof that the number above answered, from verifySignupWhatsAppOtp.
 
-    Required. Signup does not create an account for a number nobody has replied
-    on — that is the whole reason the code is asked for before this mutation
+    Required whenever a number is sent. Signup does not record a number nobody
+    has replied on — that is why the code is asked for before this mutation
     rather than on a screen after it, which anything could leave.
     """
-    whatsapp_token: String!
-    password: String!
+    whatsapp_token: String
+    "Required, with email, when no WhatsApp proof is sent."
+    password: String
     "Date of birth. Optional — the age tick below is what signup needs; a birthday given here must clear the minimum age."
     dob: String
     """
@@ -222,19 +228,17 @@ export const authTypeDefs = gql`
   input GoogleSignupInput {
     id_token: String!
     """
-    The WhatsApp number joining Duncit, and the proof it answered.
-
-    Google proves an address and nothing else, so this door asks for the same
-    number the email form asks for, on a step of its own after the credential
-    comes back — and it is just as required. Which door somebody arrived
-    through cannot decide whether their number was ever verified.
+    A WhatsApp number, optional: Google already proved an address, so the
+    account can be reached without one. When any of the three is sent, all
+    three are required, and the proof is checked as on the email door.
     """
-    phone_number: String!
-    phone_extension: String!
+    phone_number: String
+    "The number's country code, e.g. +91."
+    phone_extension: String
     "Whether that number is ALSO the account's mobile number. Same tick box."
     whatsapp_is_mobile: Boolean = true
     "From verifySignupWhatsAppOtp. Spent here, once."
-    whatsapp_token: String!
+    whatsapp_token: String
     """
     Date of birth. Optional, as on the email door: a Google credential carries
     no birthday, so the client asks for the age tick on the same step as the
@@ -281,10 +285,11 @@ export const authTypeDefs = gql`
     id_token: String!
     first_name: String!
     last_name: String
-    phone_number: String!
-    phone_extension: String!
+    "Optional, with its code and proof, exactly as on the Google door."
+    phone_number: String
+    phone_extension: String
     whatsapp_is_mobile: Boolean = true
-    whatsapp_token: String!
+    whatsapp_token: String
     "Optional, as on the other doors."
     dob: String
     """

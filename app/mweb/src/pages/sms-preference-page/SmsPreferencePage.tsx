@@ -1,7 +1,9 @@
 import { Alert, CircularProgress, Stack, Typography } from '@mui/material';
 import { findCommChannel } from '@duncit/utils';
+import { logs } from '@duncit/logs';
 import { useTranslation } from '@duncit/app-settings';
 import { AuthMessagesCard, useCommPreference } from '../account-page/comm-preference';
+import AddContactPrompt from '../../components/AddContactPrompt';
 
 /**
  * SMS Preference — Mail Preference's and WhatsApp Preference's twin, for the
@@ -57,6 +59,17 @@ export default function SmsPreferencePage() {
           {subtitle}
         </Typography>
       </Stack>
+
+      {!sms.reachable && (
+        <AddContactPrompt
+          channel="PHONE"
+          testId="sms-preference-add-number"
+          label={t('mweb.contactChange.addPhone')}
+          onAdded={() => {
+            state.refetch().catch((error: unknown) => logs.mWeb.warn('SmsPreferencePage', 'refetch', { error }));
+          }}
+        />
+      )}
 
       <AuthMessagesCard channel="SMS" />
 

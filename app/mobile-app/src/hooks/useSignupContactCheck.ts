@@ -13,6 +13,7 @@ import {
 } from '@duncit/utils';
 
 import { SignupContactAvailabilityDocument } from '@/graphql/auth';
+import { isContactFree, type ContactLookup } from '@/services/auth.service';
 import { graphqlRequest } from '@/services/graphql.client';
 
 /** The same two patterns the signup schema runs, so the box asks about
@@ -26,44 +27,38 @@ function verdict(value: boolean | null | undefined): boolean {
 }
 
 /**
- * Watch the email box and ask the server whether it is free to join with,
- * once the typing stops — the box's status, for the component to render.
- *
- * The debounce, the stale-reply rule and what each answer means are
- * `@duncit/utils`' — mWeb runs the same logic (rule 40). What is left here is
- * the transport, and the watch: the hook reads the form itself so the
- * component only draws. mWeb twin: `forms/register/useSignupContactCheck.ts`.
+ * Whether what the one signup box holds is free to join with, asked once the
+ * typing stops. A number and an address are each asked their own way; anything
+ * half typed is not asked about.
  */
-export function useSignupEmailCheck<T extends FieldValues>(
-  control: Control<T>,
-  name: Path<T>,
-): SignupContactStatus {
+export function useContactCheck(contact: Readonly<ContactLookup>): SignupContactStatus {
   const [check, setCheck] = useState(IDLE_SIGNUP_CONTACT_CHECK);
-  const email = String(useWatch({ control, name }) ?? '');
-  const candidate = signupEmailCandidate(email, EMAIL);
+  const byEmail = contact.channel === 'EMAIL';
+  const candidate = byEmail
+    ? signupEmailCandidate(contact.email, EMAIL)
+    : signupPhoneCandidate(contact.phoneExtension, contact.phoneNumber, PHONE_SHAPES);
 
   useEffect(
     () =>
       scheduleSignupContactCheck({
         candidate,
-        ask: (mailbox) =>
-          graphqlRequest(SignupContactAvailabilityDocument, { email: mailbox }).then((data) =>
-            verdict(data.signupContactAvailability.email_available),
-          ),
+        ask: () => isContactFree(contact),
         onState: setCheck,
         onError: (error, value) =>
-          logs.mobileApp.error('useSignupEmailCheck', 'availability', {
+          logs.mobileApp.error('useContactCheck', 'availability', {
             error,
             candidate: value,
           }),
       }),
+    // The candidate is the contact, normalised: it changes when the contact does.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [candidate],
   );
 
   return signupContactStatus(candidate, check);
 }
 
-/** The WhatsApp row's twin of `useSignupEmailCheck`: both boxes, one ask. */
+/** The number row's check, for a form that holds the code and number apart. */
 export function useSignupPhoneCheck<T extends FieldValues>(
   control: Control<T>,
   names: { extension: Path<T>; number: Path<T> },
@@ -77,11 +72,14 @@ export function useSignupPhoneCheck<T extends FieldValues>(
     () =>
       scheduleSignupContactCheck({
         candidate,
+        // Signed, when there is a session: the server then leaves the caller's own
+        // account out, so their WhatsApp number can also be saved as their phone.
         ask: () =>
-          graphqlRequest(SignupContactAvailabilityDocument, {
-            ext: extension.trim(),
-            num: number.trim(),
-          }).then((data) => verdict(data.signupContactAvailability.phone_available)),
+          graphqlRequest(
+            SignupContactAvailabilityDocument,
+            { ext: extension.trim(), num: number.trim() },
+            { auth: true },
+          ).then((data) => verdict(data.signupContactAvailability.phone_available)),
         onState: setCheck,
         onError: (error, value) =>
           logs.mobileApp.error('useSignupPhoneCheck', 'availability', {

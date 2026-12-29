@@ -5,6 +5,11 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 
 import { CheckoutRequirementsCard } from '@/components/checkout/CheckoutRequirementsCard';
+import {
+  PodContactSheet,
+  PodTicketCard,
+  usePodContactGate,
+} from '@/components/checkout/pod-contact';
 import { DeliveryQuoteNotice } from '@/components/checkout/DeliveryQuoteNotice';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { useCheckoutEligibility } from '@/hooks/useCheckoutEligibility';
@@ -41,6 +46,8 @@ export interface CheckoutFormProps {
    * scrolled away. mWeb's button has said this all along (rule 27).
    */
   payLabel?: string;
+  /** A shipped order: the courier's phone number is asked for and required. */
+  shipsParcel?: boolean;
   /** Show required markers on the invoice-address fields. */
   addressRequired?: boolean;
   /** Whether the bill carries GST; without it the buyer's GSTIN is not asked for (mWeb twin). */
@@ -54,6 +61,8 @@ export interface CheckoutFormProps {
   onRetryDelivery?: () => void;
   /** Shown right above Pay — the rental-terms agreement, the last thing read before paying (mWeb twin). */
   beforePay?: ReactNode;
+  /** A pod ticket: Pay may ask about WhatsApp. */
+  pod?: boolean;
   onSubmit: (values: CheckoutFormValues) => void | Promise<void>;
 }
 
@@ -73,23 +82,28 @@ export function CheckoutForm({
   deliveryStatus = 'READY',
   onRetryDelivery,
   beforePay = null,
+  pod = false,
+  shipsParcel = false,
   onSubmit,
 }: Readonly<CheckoutFormProps>) {
   const { primary, color } = useThemeColors();
   const { t } = useTranslation();
-  // The server refuses a payment from an account with no phone or no verified
-  // email. Asking here means the buyer finds out before
-  // filling in a card rather than after. Every checkout screen submits through
-  // this form, so gating it covers pods, products and gift cards alike.
+  // The server refuses a payment from an account that has not proved the
+  // contact it needs. Asking here means the buyer finds out before filling in a
+  // card rather than after. Every checkout screen submits through this form, so
+  // gating it covers pods, products and gift cards alike.
   const eligibility = useCheckoutEligibility();
+  const gate = usePodContactGate();
   // The schemas cannot call `t` at module scope, so they are built here from the
   // reader's own catalogue — the validation messages are copy like any other.
   const schema = useMemo(
-    () => (addressRequired ? makeProductCheckoutSchema(t) : makeCheckoutSchema(t)),
-    [addressRequired, t],
+    () => (shipsParcel ? makeProductCheckoutSchema(t) : makeCheckoutSchema(t)),
+    [shipsParcel, t],
   );
   const { control, handleSubmit } = useForm<CheckoutFormValues, any, CheckoutFormValues>({
     values: { ...checkoutDefaults, ...initialValues },
+    // Verifying a contact re-reads the account: what was typed here stays.
+    resetOptions: { keepDirtyValues: true },
     resolver: formResolver<CheckoutFormValues>(schema),
     mode: 'onBlur',
   });
@@ -101,7 +115,13 @@ export function CheckoutForm({
 
   return (
     <YStack gap={16}>
-      <CheckoutContactFields control={control} contact={contact} loading={contactLoading} />
+      <CheckoutContactFields
+        control={control}
+        contact={contact}
+        loading={contactLoading}
+        askEmail={contact !== null && !contact.email}
+        askDeliveryPhone={shipsParcel}
+      />
       <CheckoutBillingSection
         control={control}
         mainAddress={mainAddress}
@@ -137,7 +157,11 @@ export function CheckoutForm({
         </Text>
       ) : null}
 
-      <CheckoutRequirementsCard missing={eligibility.missing} />
+      {pod ? (
+        <PodTicketCard gate={gate} paying={gate.emailOnly && Boolean(loading)} />
+      ) : (
+        <CheckoutRequirementsCard missing={eligibility.missing} />
+      )}
       <DeliveryQuoteNotice status={deliveryStatus} onRetry={onRetryDelivery} />
       {beforePay}
       <PrimaryButton
@@ -145,11 +169,14 @@ export function CheckoutForm({
         label={loading ? t('mweb.checkout.processing') : (payLabel ?? t('mweb.checkout.payNow'))}
         loading={loading}
         disabled={eligibility.missing.length > 0 || deliveryStatus !== 'READY'}
-        onPress={handleSubmit(onSubmit)}
+        onPress={handleSubmit((values) =>
+          pod ? gate.beforePay(() => onSubmit(values)) : onSubmit(values),
+        )}
       />
       <Text fontSize={11} color="$muted" textAlign="center">
         {dummyMode ? t('mweb.checkout.dummyGatewayNote') : t('mweb.checkout.razorpayNote')}
       </Text>
+      {pod ? <PodContactSheet gate={gate} /> : null}
     </YStack>
   );
 }

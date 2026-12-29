@@ -19,7 +19,6 @@ const fieldByLabel = (label: string) =>
 
 async function fillValid() {
   fireEvent.change(fieldByLabel('^Name'), { target: { value: 'Jane Doe' } });
-  fireEvent.change(fieldByLabel('^Email'), { target: { value: 'jane@example.com' } });
   fireEvent.change(fieldByLabel('Subject'), { target: { value: 'Login broken' } });
   fireEvent.change(fieldByLabel("what's going on"), {
     target: { value: 'I cannot log in to my account anymore.' },
@@ -28,13 +27,18 @@ async function fillValid() {
 
 describe('SupportForm — rendering', () => {
   it('renders all fields and the submit button', () => {
-    renderForm({});
+    renderForm({ initialValues: { email: 'jane@example.com' } });
     expect(screen.getByLabelText(/^Name/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/^Email/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Category/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Subject/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/what's going on/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /send to support/i })).toBeInTheDocument();
+  });
+
+  it('shows no email box to an account that has no address', () => {
+    renderForm({});
+    expect(screen.queryByLabelText(/^Email/i)).not.toBeInTheDocument();
   });
 
   it('marks Name and Email read-only', () => {
@@ -93,7 +97,7 @@ describe('SupportForm — syncing async initialValues', () => {
 describe('SupportForm — submission', () => {
   it('calls onSubmit with valid values', async () => {
     const onSubmit = vi.fn().mockResolvedValue(undefined);
-    renderForm({ onSubmit });
+    renderForm({ onSubmit, initialValues: { email: 'jane@example.com' } });
     await fillValid();
     fireEvent.click(screen.getByRole('button', { name: /send to support/i }));
     await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
@@ -104,6 +108,15 @@ describe('SupportForm — submission', () => {
       message: 'I cannot log in to my account anymore.',
       category: 'QUESTION',
     });
+  });
+
+  it('raises a ticket for an account with no email', async () => {
+    const onSubmit = vi.fn().mockResolvedValue(undefined);
+    renderForm({ onSubmit });
+    await fillValid();
+    fireEvent.click(screen.getByRole('button', { name: /send to support/i }));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+    expect(onSubmit.mock.calls[0][0]).toMatchObject({ name: 'Jane Doe', email: '' });
   });
 
   it('does not call onSubmit when the form is invalid', async () => {

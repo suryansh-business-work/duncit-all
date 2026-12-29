@@ -773,6 +773,56 @@ describe('completePod — one PENDING request; nothing is paid until Finance app
     }
   });
 
+  it.each([
+    ['only a number on the account', {}, 'Club Admin', ''],
+    ['an address and no name', { email: 'club-admin-unnamed@x.com' }, 'club-admin-unnamed@x.com', 'club-admin-unnamed@x.com'],
+    ['no account behind the id', null, null, null],
+  ])('asks for the club-admin cut with %s', async (_label, auth, name, email) => {
+    const { FinanceSettingsModel } = await import('../../finance.model');
+    const { ClubModel } = await import('@modules/clubs/club/club.model');
+    const { UserModel } = await import('@modules/access/user/user.model');
+    await FinanceSettingsModel.updateOne(
+      { singleton_key: 'finance' },
+      { $set: { default_club_admin_pct: 10 } },
+      { upsert: true }
+    );
+    try {
+      // Inserted raw: an old account can sit there with no name on it.
+      const clubAdminId = auth ? (await UserModel.collection.insertOne({ auth, profile: {} } as never)).insertedId : new Types.ObjectId();
+      const host = await seedHost();
+      const club = await ClubModel.create({ club_id: `club-${++seq}`, club_name: `Club ${seq}`, admin_user_ids: [clubAdminId] });
+      const pod = await PodModel.create({
+        pod_id: `pod-${++seq}`,
+        pod_title: 'Club Pod',
+        pod_hosts_id: [host._id],
+        club_id: club._id,
+        pod_description: 'desc',
+        pod_date_time: new Date(Date.now() - 5 * 60 * 60 * 1000),
+        pod_type: 'PAID',
+      });
+      await seedPayment(pod._id, 1000);
+
+      const result = await paymentReleaseService.completePod(
+        { pod_id: String(pod._id), venue_bill_amount: 0, evidence_media: [{ url: 'https://x.com/p.jpg' }] },
+        { id: String(host._id), isAdmin: false }
+      );
+
+      const clubRel = result.releases.find((r) => r.kind === 'CLUB_ADMIN');
+      if (name === null) {
+        expect(clubRel).toBeUndefined();
+      } else {
+        expect(clubRel).toEqual(
+          expect.objectContaining({ status: 'PENDING', beneficiary_name: name, beneficiary_email: email, amount_requested: 80.51 })
+        );
+      }
+    } finally {
+      await FinanceSettingsModel.updateOne(
+        { singleton_key: 'finance' },
+        { $set: { default_club_admin_pct: 0 } }
+      );
+    }
+  });
+
   it('skips the club-admin release when the club has no admin user', async () => {
     const { FinanceSettingsModel } = await import('../../finance.model');
     await FinanceSettingsModel.updateOne(

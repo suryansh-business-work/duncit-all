@@ -7,6 +7,8 @@ import IconDisc from './IconDisc';
 import ChangePasswordDialog from './ChangePasswordDialog';
 import DeletionRequestPanel from './DeletionRequestPanel';
 import { MY_CONNECTED_ACCOUNTS, type ConnectedAccounts } from './connected-queries';
+import AddContactPrompt from '../../components/AddContactPrompt';
+import { useUserInfo } from '../../user-info/useUserInfo';
 import { useTranslation } from '../../i18n/useTranslation';
 
 /**
@@ -17,7 +19,8 @@ import { useTranslation } from '../../i18n/useTranslation';
  * to CREATE one rather than change one it never had — and the flow behind it
  * never asks for a current password there is none of. `has_password` is what
  * decides, straight off the server, because the hash is select:false and only
- * the server can see it. Native twin.
+ * the server can see it. Either way the confirming code is emailed, so an
+ * account with no address is offered the add step instead. Native twin.
  */
 export default function SecuritySection() {
   const { t } = useTranslation();
@@ -27,13 +30,17 @@ export default function SecuritySection() {
     MY_CONNECTED_ACCOUNTS
   );
 
+  const { me } = useUserInfo();
+  const needsEmail = Boolean(me) && !me?.email;
+
   const hasPassword = data?.myConnectedAccounts?.has_password ?? true;
   const action = hasPassword
     ? t('mweb.account.changePassword')
     : t('mweb.account.createPassword');
-  const hint = hasPassword
+  const ownHint = hasPassword
     ? t('mweb.account.changePasswordHint')
     : t('mweb.account.createPasswordHint');
+  const hint = needsEmail ? t('mweb.account.passwordNeedsEmail') : ownHint;
 
   const handleChanged = () => {
     setToast(hasPassword ? t('mweb.account.passwordUpdated') : t('mweb.account.passwordCreated'));
@@ -65,15 +72,19 @@ export default function SecuritySection() {
                 </Typography>
               </Stack>
             </Stack>
-            <DuncitButton
-              color="inherit"
-              disabled={loading}
-              onClick={() => setChangeOpen(true)}
-              data-testid="open-change-password"
-              sx={{ bgcolor: 'action.hover', minHeight: 40, flexShrink: 0 }}
-            >
-              {action}
-            </DuncitButton>
+            {needsEmail ? (
+              <AddContactPrompt channel="EMAIL" testId="security-add-email" label={t('mweb.profile.addEmail')} />
+            ) : (
+              <DuncitButton
+                color="inherit"
+                disabled={loading}
+                onClick={() => setChangeOpen(true)}
+                data-testid="open-change-password"
+                sx={{ bgcolor: 'action.hover', minHeight: 40, flexShrink: 0 }}
+              >
+                {action}
+              </DuncitButton>
+            )}
           </Stack>
 
           <Divider />

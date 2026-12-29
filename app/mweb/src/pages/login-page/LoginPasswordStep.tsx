@@ -1,67 +1,88 @@
-import { Link as RouterLink, useNavigate } from 'react-router';
-import { Link, Stack, Typography } from '@mui/material';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import { LoginForm, type LoginSubmitValues } from '../../forms/login';
-import LegalLinks from '../../components/LegalLinks';
+import { useState } from 'react';
+import { Link, Stack } from '@mui/material';
+import { firstGraphQLError, recoveryDestination, type RecoveryHandoff } from '@duncit/utils';
+import AuthSubmit from '../../components/auth-ui/AuthSubmit';
+import IdentityChip from '../../components/auth-ui/IdentityChip';
+import { LoginForm, type LoginPasswordValues } from '../../forms/login';
 import { useTranslation } from '../../i18n/useTranslation';
-import { useWithRedirect } from '../../utils/redirect';
+import { parseApiError } from '../../utils/parseApiError';
+
+/** What the server answers a wrong password with. */
+const WRONG_PASSWORD = 'Invalid email or password';
 
 interface Props {
+  contact: RecoveryHandoff;
   loading: boolean;
-  errorMessage: string | null;
-  onSubmit: (values: LoginSubmitValues) => Promise<void>;
-  onBack: () => void;
+  onSubmit: (values: LoginPasswordValues) => Promise<void>;
+  onUseCode: () => void;
+  onForgotPassword: () => void;
+  onChangeContact: () => void;
 }
 
 /**
- * The password step: the email and password boxes, and the two links that only
- * make sense beside them.
- *
- * "Forgot password?" lives here rather than on the landing step because it is
- * only ever about a password. The form renders it beside the password box and
- * hands over its tab and boxes, so the code goes straight to that email or number.
+ * The password step: who is signing in, the password, and the other ways in —
+ * a code to the same address or number, or recovery.
  */
 export default function LoginPasswordStep({
+  contact,
   loading,
-  errorMessage,
   onSubmit,
-  onBack,
+  onUseCode,
+  onForgotPassword,
+  onChangeContact,
 }: Readonly<Props>) {
   const { t } = useTranslation();
-  const authLink = useWithRedirect();
-  const navigate = useNavigate();
+  const [failure, setFailure] = useState<{ message: string; refused: boolean } | null>(null);
+  const destination = recoveryDestination(contact.channel, contact.draft);
+  const isEmail = contact.channel === 'EMAIL';
+
+  const submit = async (values: LoginPasswordValues) => {
+    setFailure(null);
+    try {
+      await onSubmit(values);
+    } catch (e) {
+      const message = parseApiError(e);
+      setFailure({
+        message: message === WRONG_PASSWORD ? t('mweb.quickAuth.wrongPassword') : message,
+        refused: firstGraphQLError(e)?.extensions?.code === 'UNAUTHENTICATED',
+      });
+    }
+  };
+
+  const codeLink = isEmail ? t('mweb.quickAuth.emailCodeInstead') : t('mweb.quickAuth.sendWhatsappCode');
+  const codeButton = isEmail ? t('mweb.quickAuth.emailMeCode') : t('mweb.quickAuth.sendWhatsappCode');
 
   return (
     <Stack spacing={2}>
+      <IdentityChip value={destination} onChange={onChangeContact} />
       <LoginForm
+        username={destination}
         loading={loading}
-        errorMessage={errorMessage}
-        onSubmit={onSubmit}
-        onForgotPassword={(recovery) => {
-          navigate(authLink('/forgot-password'), { state: { recovery } });
+        errorMessage={failure?.message ?? null}
+        onSubmit={(values) => {
+          submit(values).catch(() => undefined);
         }}
       />
-
-      <Stack spacing={1.5} sx={{ alignItems: 'center' }}>
+      {failure?.refused && (
+        <AuthSubmit secondary type="button" data-testid="login-use-code" onClick={onUseCode}>
+          {codeButton}
+        </AuthSubmit>
+      )}
+      <Stack spacing={1} sx={{ alignItems: 'center' }}>
+        {!failure?.refused && (
+          <Link component="button" type="button" onClick={onUseCode} data-testid="login-use-code" variant="body2">
+            {codeLink}
+          </Link>
+        )}
         <Link
           component="button"
           type="button"
-          onClick={onBack}
-          underline="hover"
+          onClick={onForgotPassword}
+          data-testid="go-forgot-password"
           variant="body2"
-          data-testid="back-to-options"
-          sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}
         >
-          <ArrowBackIcon fontSize="inherit" />
-          {t('mweb.login.backToOptions')}
+          {t('mweb.login.forgotPassword')}
         </Link>
-        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          {t('mweb.login.newHere')}{' '}
-          <Link component={RouterLink} to={authLink('/register')} underline="hover" data-testid="go-signup">
-            {t('mweb.login.createOne')}
-          </Link>
-        </Typography>
-        <LegalLinks prefix={t('mweb.auth.legalSignIn')} />
       </Stack>
     </Stack>
   );

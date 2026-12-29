@@ -15,6 +15,7 @@ import {
 } from '@/services/email-verification.service';
 import { useTranslation } from '@/hooks/useTranslation';
 
+import { AddEmailCard } from './AddEmailCard';
 import { EmailOtpSendButton } from './EmailOtpSendButton';
 import { OtpVerifiedDialog } from './OtpVerifiedDialog';
 
@@ -107,6 +108,7 @@ export function EmailVerificationSection({
     <OtpVerifiedDialog open={showVerified} email={email} onClose={() => setShowVerified(false)} />
   );
   if (verified) return verifiedDialog;
+  if (!email) return <AddEmailCard onAdded={onVerified} />;
 
   const idleSendLabel = requested ? 'Resend OTP' : 'Send OTP';
   const sendLabel = sending ? 'Sending…' : timer.resendText(idleSendLabel);
@@ -129,7 +131,7 @@ export function EmailVerificationSection({
           </Text>
         </XStack>
         <Text fontSize={14} color="$muted">
-          {email || 'Add an email address to verify your account.'}
+          {email}
         </Text>
 
         {message ? (
@@ -171,7 +173,7 @@ export function EmailVerificationSection({
             idleLabel={idleSendLabel}
             label={sendLabel}
             sending={sending}
-            disabled={sending || !email || timer.waiting}
+            disabled={sending || timer.waiting}
             onPress={() => fireAndForget(sendOtp())}
           />
         </XStack>

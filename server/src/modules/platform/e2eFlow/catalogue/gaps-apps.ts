@@ -1307,7 +1307,7 @@ export const APP_GAP_FLOWS: readonly CatalogueFlow[] = [
           ['Close the Apple popup without choosing an Apple ID', 'Nothing is shown — a cancel is silent; any other Apple failure shows "Apple sign-in failed. Please try again."'],
           ['Press the Apple button on /register with an Apple ID that already has a Duncit account', 'The dialog "You’re already on Duncit" says "<email> already has a Duncit account. Shall we log you in instead?" with "Log me in" and "Cancel"'],
           ['Sign out, open /login and press the Apple button ("Sign in with Apple") with the linked Apple ID', 'loginWithApple returns a session, the app opens Home and last_login_provider is APPLE'],
-          ['On /login use an Apple ID that is linked to nobody and whose email holds no account', 'Server answers "User is not in our system. Please sign up first." (APPLE_ACCOUNT_NOT_FOUND) and the "No Duncit account yet" dialog shows "We will carry this Apple sign-in into the next steps — you only need to add your WhatsApp number and confirm your age. Nothing is created until you finish."'],
+          ['On /login use an Apple ID that is linked to nobody and whose email holds no account', 'Server answers "User is not in our system. Please sign up first." (APPLE_ACCOUNT_NOT_FOUND) and the "No Duncit account yet" dialog shows "We will carry this Apple sign-in into the next step — you only need to confirm your age and accept the policies. Nothing is created until you finish."'],
         ],
       },
     ],

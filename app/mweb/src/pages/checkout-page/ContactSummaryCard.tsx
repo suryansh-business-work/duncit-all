@@ -1,6 +1,7 @@
 import { useWatch, type Control } from 'react-hook-form';
 import { Skeleton, Stack, Typography } from '@mui/material';
 import { useTranslation } from '../../i18n/useTranslation';
+import RhfTextField from '../../forms/components/RhfTextField';
 import type { CheckoutContact, CheckoutForm } from './queries';
 
 interface Props {
@@ -69,7 +70,9 @@ function ContactRowSkeleton({ label, testId }: Readonly<{ label: string; testId:
  * Read-only summary of the buyer's contact details. Values come straight from
  * the loaded `me` query (props), falling back to the form state so the display
  * never depends on the prefill reset landing before render. They stay in the
- * form state (sent on pay) but are edited from the profile, not here.
+ * form state (sent on pay) but are edited from the profile, not here. The one
+ * exception is an account with no email: the receipt still needs an address, so
+ * it is typed here.
  */
 export default function ContactSummaryCard({ control, contact, loading }: Readonly<Props>) {
   const { t } = useTranslation();
@@ -84,7 +87,9 @@ export default function ContactSummaryCard({ control, contact, loading }: Readon
   const resolvedEmail = contact?.email || email || '';
   const resolvedExt = contact?.phoneExtension || ext || '';
   const resolvedPhone = contact?.phoneNumber || phone || '';
-  const phoneLine = [resolvedExt, resolvedPhone].filter(Boolean).join(' ');
+  // A number with no code in front of it, or a code with no number, is not a phone line.
+  const phoneLine = resolvedPhone ? [resolvedExt, resolvedPhone].filter(Boolean).join(' ') : '';
+  const askEmail = !loading && !!contact && !contact.email;
 
   return (
     <Stack data-testid="contact-summary-card" spacing={1.25}>
@@ -111,6 +116,19 @@ export default function ContactSummaryCard({ control, contact, loading }: Readon
           </>
         )}
       </Stack>
+      {askEmail && (
+        <RhfTextField
+          control={control}
+          name="email"
+          type="email"
+          label={emailLabel}
+          hint={t('mweb.checkout.receiptEmailHint')}
+          autoComplete="email"
+          required
+          size="small"
+          data-testid="checkout-receipt-email"
+        />
+      )}
       <Typography variant="caption" sx={{
         color: "text.secondary"
       }}>

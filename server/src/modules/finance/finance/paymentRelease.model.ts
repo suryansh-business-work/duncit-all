@@ -210,7 +210,9 @@ const paymentReleaseSchema = new Schema<IPaymentRelease>(
     venue_id: { type: Schema.Types.ObjectId, ref: 'Venue', default: null, index: true },
     host_user_id: { type: Schema.Types.ObjectId, ref: 'User', default: null, index: true },
     beneficiary_name: { type: String, required: true, trim: true },
-    beneficiary_email: { type: String, required: true, trim: true, lowercase: true },
+    // Where the statement is mailed, blank for an account that joined with a
+    // number alone. The money follows the user id, never this address.
+    beneficiary_email: { type: String, default: '', trim: true, lowercase: true },
     amount_requested: { type: Number, required: true, min: 0 },
     bill_url: { type: String, default: '', trim: true },
     evidence_media: { type: [releaseMediaSchema], default: [] },

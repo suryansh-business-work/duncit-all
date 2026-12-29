@@ -5,6 +5,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { TamaguiProvider } from 'tamagui';
 
 import { AiLimitGate } from '@/components/ai-usage';
+import { BootScreen } from '@/components/BootScreen';
 import { ChatNewBanner } from '@/components/chat/ChatNewBanner';
 import { ClickstreamRoot } from '@/components/clickstream';
 import { ColorThemeLayer } from '@/components/ColorThemeLayer';
@@ -37,12 +38,22 @@ const containerLinking = linkingFor(
  * theme, safe area, error boundary, offline banner, clickstream, navigation —
  * around this app's navigator, plus the member app's global gates (tracking
  * consent, AI limit, Android back-to-exit). Waits for the saved session, so
- * the first screen is the right one.
+ * the first screen is the right one, showing the boot screen meanwhile.
  */
 export function StudioApp() {
   const ready = useStudioAppBoot();
   const { config, mode, navTheme } = useStudioAppTheme();
-  if (!ready) return null;
+  if (!ready) {
+    return (
+      <TamaguiProvider config={config} defaultTheme={mode}>
+        <ColorThemeLayer mode={mode}>
+          <ErrorBoundary scope="root">
+            <BootScreen />
+          </ErrorBoundary>
+        </ColorThemeLayer>
+      </TamaguiProvider>
+    );
+  }
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>

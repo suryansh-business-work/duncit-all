@@ -1,0 +1,1 @@
+export { AuthWordmark } from './AuthWordmark';

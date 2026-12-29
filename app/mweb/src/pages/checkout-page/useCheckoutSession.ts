@@ -146,6 +146,7 @@ export function useCheckoutSession({ couponPodId, onBeforeSuccess, requireAddres
       ...getValues(),
       same_as_main: false,
       full_name: picked.name || getValues().full_name,
+      delivery_phone: picked.phone?.trim() || getValues().delivery_phone,
       line1: picked.line1,
       line2: picked.line2,
       landmark: picked.landmark,

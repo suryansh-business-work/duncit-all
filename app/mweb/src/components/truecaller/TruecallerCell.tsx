@@ -1,7 +1,7 @@
 import ContactPhoneRoundedIcon from '@mui/icons-material/ContactPhoneRounded';
-import { CircularProgress, Stack, Typography } from '@mui/material';
+import { CircularProgress } from '@mui/material';
 import { useNavigate } from 'react-router';
-import { auth as authTokens } from '@duncit/auth-tokens';
+import { auth as authTokens, radii } from '@duncit/auth-tokens';
 import { BUTTON_SIZES, DuncitIconButton } from '@duncit/buttons';
 import { logs } from '@duncit/logs';
 import { TRUECALLER_COPY, TRUECALLER_SIGNUP_STATE_KEY } from '@duncit/utils';
@@ -28,7 +28,7 @@ interface Props {
 }
 
 /**
- * Continue with Truecaller, as a cell of the round-button row. Renders nothing
+ * Continue with Truecaller, as a button of the provider row. Renders nothing
  * off Android or until Tech has configured Truecaller.
  *
  * Both answers are handled here, so login and signup behave the same: a known
@@ -64,32 +64,28 @@ export default function TruecallerCell({ intent, loading, onError }: Readonly<Pr
   };
 
   return (
-    <Stack spacing={1} sx={{ alignItems: 'center' }}>
-      <DuncitIconButton
-        onClick={() => {
-          press().catch(() => undefined);
-        }}
-        disabled={busy}
-        aria-label={t(intent === 'SIGN_UP' ? TRUECALLER_COPY.signUp : TRUECALLER_COPY.signIn)}
-        aria-busy={busy || undefined}
-        data-testid="truecaller-auth-button"
-        sx={{
-          width: BUTTON_SIZES.lg.height,
-          height: BUTTON_SIZES.lg.height,
-          bgcolor: 'info.main',
-          color: 'info.contrastText',
-          '&:hover': { bgcolor: 'info.dark' },
-        }}
-      >
-        {truecaller.busy ? (
-          <CircularProgress size={BUTTON_SIZES.lg.iconSize} color="inherit" />
-        ) : (
-          <ContactPhoneRoundedIcon sx={{ fontSize: ROUND_ICON }} />
-        )}
-      </DuncitIconButton>
-      <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-        {t(TRUECALLER_COPY.short)}
-      </Typography>
-    </Stack>
+    <DuncitIconButton
+      onClick={() => {
+        press().catch(() => undefined);
+      }}
+      disabled={busy}
+      aria-label={t(intent === 'SIGN_UP' ? TRUECALLER_COPY.signUp : TRUECALLER_COPY.signIn)}
+      aria-busy={busy || undefined}
+      data-testid="truecaller-auth-button"
+      sx={{
+        width: BUTTON_SIZES.lg.height,
+        height: BUTTON_SIZES.lg.height,
+        borderRadius: `${radii.sm}px`,
+        bgcolor: 'info.main',
+        color: 'info.contrastText',
+        '&:hover': { bgcolor: 'info.dark' },
+      }}
+    >
+      {truecaller.busy ? (
+        <CircularProgress size={BUTTON_SIZES.lg.iconSize} color="inherit" />
+      ) : (
+        <ContactPhoneRoundedIcon sx={{ fontSize: ROUND_ICON }} />
+      )}
+    </DuncitIconButton>
   );
 }

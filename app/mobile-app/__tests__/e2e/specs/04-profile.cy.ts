@@ -4,6 +4,7 @@ import {
   fill,
   minSignupAge,
   openAccount,
+  openContact,
   openEditProfile,
   pickDob,
   saveProfile,
@@ -89,12 +90,6 @@ describe('Native · 04 profile', () => {
     cy.byTestId(`${select}-search`).type(option, { delay: 0 });
     tap(`${select}-option-${option}`);
     cy.byTestId(`${select}-sheet`).should('not.exist');
-  };
-
-  /** Open one contact row's change sheet. */
-  const openContact = (channel: 'EMAIL' | 'PHONE' | 'WHATSAPP'): void => {
-    tap(`contact-change-${channel}`);
-    cy.byTestId('change-contact-sheet').should('be.visible');
   };
 
   /** Move the account's email with the code the server holds for the new address. */

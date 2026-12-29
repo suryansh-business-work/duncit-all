@@ -57,6 +57,7 @@ export function CheckoutPayForm({ s, actions, breakup }: Readonly<CheckoutPayFor
       />
       <CheckoutIssue issue={s.serverIssue.issue} />
       <CheckoutForm
+        pod
         initialValues={checkout.initialValues}
         mainAddress={me?.address ?? null}
         contact={s.contact}

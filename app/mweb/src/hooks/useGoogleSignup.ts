@@ -13,28 +13,16 @@ export interface ExistingSocialAccount {
 }
 
 /**
- * Google (or Apple) signup, held open across the policy gate AND the WhatsApp code.
+ * The door a returned Google (or Apple) credential goes through first.
  *
- * `signupWithGoogle` is new-account-only, so the credential Google returns is
- * kept unspent — first while the acceptance dialog runs, then while the number
- * step and the code step do. Nothing is created until all three have answered,
- * which is what the dialog's Google wording promises: backing out at any point
- * leaves nothing behind.
- *
- * Before any of that, the server is asked whether the person is already on
- * Duncit. Someone who is gets "log in instead?" rather than a signup that could
- * only end in a refusal after their code was spent.
- *
- * This hook holds the credential and nothing else. The mutation belongs to the
- * SIGNUP FLOW, which is the only thing that knows the number the code proved —
- * and a Google account with no proven number is exactly what must not exist.
+ * `signupWithGoogle` is new-account-only, so before anything else the server is
+ * asked whether the person is already on Duncit. Someone who is gets "log in
+ * instead?"; someone who is not goes to the consent step through `onNew`, with
+ * the credential still unspent.
  */
-export function useGoogleSignup(
-  onAccepted: (credential: SocialCredential, policyIds: string[]) => void,
-) {
+export function useGoogleSignup(onNew: (credential: SocialCredential, email: string) => void) {
   const { t } = useTranslation();
   const client = useApolloClient();
-  const [credential, setCredential] = useState<SocialCredential | null>(null);
   const [existing, setExisting] = useState<ExistingSocialAccount | null>(null);
   const [checking, setChecking] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -56,7 +44,7 @@ export function useGoogleSignup(
       const status = data?.socialSignupStatus;
       if (!status) setError(t('mweb.auth.somethingWentWrong'));
       else if (status.exists) setExisting({ credential: next, email: status.email });
-      else setCredential(next);
+      else onNew(next, status.email);
     } catch (e) {
       // Nothing is opened on a failed ask: the provider button can be pressed again.
       logs.mWeb.error('useGoogleSignup', 'socialSignupStatus', { error: e, provider: next.provider });
@@ -67,28 +55,12 @@ export function useGoogleSignup(
     }
   };
 
-  const accept = (acceptedPolicyIds: string[]) => {
-    const held = credential;
-    setCredential(null);
-    if (held) onAccepted(held, acceptedPolicyIds);
-  };
-
-  // Backing out drops the credential: they can press Google again, and until
-  // every policy is accepted there is nothing to carry forward.
-  const cancel = () => {
-    setCredential(null);
-    setError(t('policyAcceptance.mustAcceptHint'));
-  };
-
   return {
-    credential,
     existing,
     dismissExisting: () => setExisting(null),
     checking,
     error,
     setError,
     start,
-    accept,
-    cancel,
   };
 }

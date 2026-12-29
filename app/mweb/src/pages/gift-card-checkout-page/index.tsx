@@ -11,7 +11,7 @@ import { PUBLIC_FINANCE, type CheckoutContact } from '../checkout-page/queries';
 import CheckoutContactFields from '../checkout-page/CheckoutContactFields';
 import { CHECKOUT_FIELD_SX } from '../checkout-page/checkoutFieldSx';
 import { PaymentFailureDialog, usePaymentFailure } from '../../components/payment-failure';
-import { CheckoutRequirementsCard, useCheckoutEligibility } from '../../components/checkout-gate';
+import { CheckoutContactGate, useContactGate } from '../../components/checkout-gate';
 import { useTranslation } from '../../i18n/useTranslation';
 import GiftCardVisual from '../gift-cards-page/GiftCardVisual';
 import OrderTotalCard from '../gift-cards-page/OrderTotalCard';
@@ -21,8 +21,9 @@ import DeliveryAddressCard, { useDeliveryAddressForm } from './DeliveryAddressCa
 import { useGiftCardPayment } from './useGiftCardPayment';
 
 /** The gift card's own checkout — every card at face value, plus the delivery fee
- * once on a printed order; no coupons or coins. Contact comes from the profile;
- * the cards are created only on payment success. */
+ * once on a printed order; no coupons or coins. Contact comes from the profile
+ * (an account with no email types the receipt address); the cards are created
+ * only on payment success. */
 export default function GiftCardCheckoutPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -46,10 +47,10 @@ export default function GiftCardCheckoutPage() {
   }));
   const payment = useGiftCardPayment({ total: totals.total, onPaymentFailure: failure.report });
   const deliveryForm = useDeliveryAddressForm(payment.me);
-  // Same three account facts the server checks before it will take money.
-  // Must sit with the other hooks: the early returns below would otherwise
-  // skip it and change the hook order between renders.
-  const eligibility = useCheckoutEligibility();
+  // The same rule the server checks before it will take money: one proved
+  // contact. Must sit with the other hooks: the early returns below would
+  // otherwise skip it and change the hook order between renders.
+  const gate = useContactGate(false);
 
   // Reached directly (refresh, pasted URL) — there is nothing to charge yet.
   if (!selection?.design_id) return <Navigate to="/gift-cards" replace />;
@@ -129,13 +130,13 @@ export default function GiftCardCheckoutPage() {
             {payment.error}
           </Alert>
         )}
-        <CheckoutRequirementsCard missing={eligibility.missing} />
+        <CheckoutContactGate gate={gate} paying={payment.submitting} />
         <DuncitButton
           data-testid="gift-card-checkout-pay"
           variant="contained"
           size="large"
           fullWidth
-          disabled={payment.submitting || payment.financeLoading || !me?.email || eligibility.missing.length > 0}
+          disabled={payment.submitting || payment.financeLoading || !me || gate.blocked}
           onClick={onPay}
         >
           {t('mweb.giftCards.payCta', { vars: { amount: formatMoney(totals.total, { symbol: currencySymbol }) } })}

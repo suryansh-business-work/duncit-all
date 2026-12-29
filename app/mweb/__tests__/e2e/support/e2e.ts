@@ -8,6 +8,12 @@ import './commands';
  */
 const scenarioTitle = () => Cypress.currentTest.titlePath.join(' › ');
 
+// The first-visit intro slider stands in front of /login; every scenario starts
+// as a returning visitor.
+Cypress.on('window:before:load', (win) => {
+  win.localStorage.setItem('duncit.intro.seen', '1');
+});
+
 beforeEach(() => {
   cy.task('scenario:start', { spec: Cypress.spec.absolute, title: scenarioTitle() }, { log: false });
   // The app's notification stream and socket are not under test, and would

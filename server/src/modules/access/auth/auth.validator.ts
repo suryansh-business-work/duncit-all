@@ -54,27 +54,50 @@ const registerNames = {
   ),
 };
 
+/** Any part of a number was sent, so the whole proved number is owed. */
+const phoneSent = (parent: Record<string, unknown>) =>
+  !!(parent.phone_number || parent.phone_extension || parent.whatsapp_token);
+
+const withPhone = (schema: z.ZodType) => (parent: Record<string, unknown>) =>
+  phoneSent(parent) ? schema : undefined;
+
+const withoutPhone = (schema: z.ZodType) => (parent: Record<string, unknown>) =>
+  phoneSent(parent) ? undefined : schema;
+
+/*
+  An account is opened through one of two doors: an email with a password, or a
+  WhatsApp number that answered a code. Older builds send both at once, which
+  passes both sets of rules.
+*/
 export const registerSchema = obj(
-  shape({
-    ...registerNames,
-    email: requiredEmail(),
-    // Phone is collected at signup again, and required: it is the second thing an
-    // account is identified by, and the unique index on it only means anything if
-    // every account created through this door actually carries one.
-    phone_number: phoneNumber(),
-    phone_extension: phoneExtension(),
-    // The number is the WhatsApp one; this says whether it is the mobile number
-    // too. Defaulted rather than required, so every shipped build that predates
-    // the tick box keeps writing the phone exactly as it always did.
-    whatsapp_is_mobile: bool(z.boolean(), { default: true }),
-    // The proof that the number above answered, minted by verifySignupWhatsAppOtp
-    // and required: an account is not created for a number nobody has answered on.
-    whatsapp_token: whatsappToken(),
-    password: password(),
-    dob: dateOfBirth(),
-    city: optionalText(),
-    zone: optionalText(),
-  })
+  shape(
+    {
+      ...registerNames,
+      email: str(z.string().check(email()).optional()),
+      phone_number: optionalText(),
+      phone_extension: optionalText(),
+      // The number is the WhatsApp one; this says whether it is the mobile number
+      // too. Defaulted rather than required, so every shipped build that predates
+      // the tick box keeps writing the phone exactly as it always did.
+      whatsapp_is_mobile: bool(z.boolean(), { default: true }),
+      // The proof that the number answered, minted by verifySignupWhatsAppOtp: a
+      // number nobody has answered on is never recorded.
+      whatsapp_token: optionalText(),
+      password: str(z.string().check(minLen(8), maxLen(100)).optional()),
+      dob: dateOfBirth(),
+      city: optionalText(),
+      zone: optionalText(),
+    },
+    {
+      when: {
+        email: withoutPhone(requiredEmail()),
+        password: withoutPhone(password()),
+        phone_number: withPhone(phoneNumber()),
+        phone_extension: withPhone(phoneExtension()),
+        whatsapp_token: withPhone(whatsappToken()),
+      },
+    }
+  )
 );
 
 /** Either half of the phone was typed, so the pair must be a real number. */
@@ -205,15 +228,14 @@ export const changePasswordSchema = obj(
 const googleSignupFields = {
   id_token: str(z.string().check(minLen(20), filled()), { required: true }),
   /*
-    Google proves an email address and nothing else, so this door asks for the
-    same WhatsApp number the email form asks for — and the same proof. Required
-    here exactly as it is there: which door somebody came through cannot decide
-    whether their number was ever answered on.
+    The provider already proved an address, which is one way to reach the
+    account, so a number is optional. Any part of one sent is held to the email
+    form's rule: the whole number, with the proof that it answered.
   */
-  phone_number: phoneNumber(),
-  phone_extension: phoneExtension(),
+  phone_number: optionalText(),
+  phone_extension: optionalText(),
   whatsapp_is_mobile: bool(z.boolean(), { default: true }),
-  whatsapp_token: whatsappToken(),
+  whatsapp_token: optionalText(),
   // Google proves no birthday either — optional here exactly as on the email
   // door's registerSchema, the age tick standing in for it.
   dob: dateOfBirth(),
@@ -221,7 +243,13 @@ const googleSignupFields = {
   zone: optionalText(),
 };
 
-export const googleSignupSchema = obj(shape(googleSignupFields));
+const socialPhoneRules = {
+  phone_number: withPhone(phoneNumber()),
+  phone_extension: withPhone(phoneExtension()),
+  whatsapp_token: withPhone(whatsappToken()),
+};
+
+export const googleSignupSchema = obj(shape(googleSignupFields, { when: socialPhoneRules }));
 
 /**
  * The Apple door: everything the Google door asks, plus the name. Apple never
@@ -230,7 +258,9 @@ export const googleSignupSchema = obj(shape(googleSignupFields));
  * shared it before) — so the first name is as required as it is on the email
  * form, with the email form's own rules.
  */
-export const appleSignupSchema = obj(shape({ ...registerNames, ...googleSignupFields }));
+export const appleSignupSchema = obj(
+  shape({ ...registerNames, ...googleSignupFields }, { when: socialPhoneRules })
+);
 
 /**
  * An authenticator code (six digits) or a recovery code (`ABCD-EFGH`). Only the

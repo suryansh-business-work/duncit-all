@@ -16,8 +16,9 @@ jest.mock("@services/email/email.service", () => {
   );
 });
 
-import { sendPasswordResetOtpEmail } from "@services/email/email.service";
+import { sendPasswordResetOtpEmail, sendWelcomeEmail } from "@services/email/email.service";
 import { userService } from "../../user.service";
+import { welcomeNewAccount } from "../../user.accounts";
 import { accountDeletionService } from "@modules/access/accountDeletion/accountDeletion.service";
 import { UserModel } from "../../user.model";
 import { UserRoleModel } from "../../relations";
@@ -45,6 +46,102 @@ const provenNumber = async () => {
   );
   return { phone_extension, phone_number, whatsapp_token };
 };
+
+describe("signup through one door", () => {
+  const stored = (email: string) => UserModel.findOne({ "auth.email": email }).lean<any>();
+
+  it("opens an account on an email and password alone", async () => {
+    await userService.register({
+      first_name: "Riya",
+      email: "email.only@duncit.com",
+      password: "StrongPass123",
+    } as any);
+
+    const doc = await stored("email.only@duncit.com");
+    expect(doc.auth.phone).toBeUndefined();
+    expect(doc.communication?.whatsapp?.number ?? "").toBe("");
+    expect(doc.auth.is_email_verified).toBe(false);
+  });
+
+  it("opens an account on a proved WhatsApp number alone, with no welcome mail", async () => {
+    const proven = await provenNumber();
+    jest.mocked(sendWelcomeEmail).mockClear();
+
+    const res = await userService.register({ first_name: "Kabir", ...proven } as any);
+
+    const doc = await UserModel.findById(res.user.user_id).select("+auth.password").lean<any>();
+    expect(doc.auth.email).toBeUndefined();
+    expect(doc.auth.password).toBeUndefined();
+    expect(doc.auth.phone).toMatchObject({ number: proven.phone_number, is_verified: true });
+    expect(doc.communication.whatsapp.number).toBe(proven.phone_number);
+    expect(doc.communication.whatsapp.verified_at).toBeInstanceOf(Date);
+    expect(sendWelcomeEmail).not.toHaveBeenCalled();
+
+    // It has no password, so the password door says which door to use instead.
+    await expect(
+      userService.login({
+        channel: "PHONE",
+        phone_extension: proven.phone_extension,
+        phone_number: proven.phone_number,
+        password: "StrongPass123",
+      } as any),
+    ).rejects.toThrow("Sign in with a one-time code");
+  });
+
+  it("leaves the profile phone blank when the number is only the WhatsApp one", async () => {
+    const proven = await provenNumber();
+
+    const res = await userService.register({
+      first_name: "Meera",
+      ...proven,
+      whatsapp_is_mobile: false,
+    } as any);
+
+    const doc = await UserModel.findById(res.user.user_id).lean<any>();
+    expect(doc.auth.phone).toBeUndefined();
+    expect(doc.communication.whatsapp.number).toBe(proven.phone_number);
+  });
+
+  it("refuses a number sent without its code or proof, whatever the validator let through", async () => {
+    await expect(
+      userService.register({ first_name: "Bare", phone_number: "9111111111" } as any),
+    ).rejects.toThrow();
+    expect(await UserModel.countDocuments({ "profile.first_name": "Bare" })).toBe(0);
+  });
+
+  it("opens the account even when the welcome mail cannot be sent", async () => {
+    jest.mocked(sendWelcomeEmail).mockRejectedValueOnce(new Error("SMTP down"));
+
+    const res = await userService.register({
+      first_name: "Nila",
+      email: "mail.down@duncit.com",
+      password: "StrongPass123",
+    } as any);
+
+    expect(res.token).toEqual(expect.any(String));
+    expect(sendWelcomeEmail).toHaveBeenLastCalledWith("mail.down@duncit.com", "Nila");
+  });
+
+  it("records a welcome against a blank address when one was expected and is missing", async () => {
+    jest.mocked(sendWelcomeEmail).mockClear();
+
+    await welcomeNewAccount(
+      { _id: new Types.ObjectId(), profile: { first_name: "Ghost" }, auth: {} },
+      "admin",
+    );
+
+    expect(sendWelcomeEmail).toHaveBeenCalledWith("", "Ghost");
+  });
+
+  it("refuses a second phone-only account on the same number", async () => {
+    const first = await provenNumber();
+    await userService.register({ first_name: "One", ...first } as any);
+
+    await expect(
+      userService.register({ first_name: "Two", ...first } as any),
+    ).rejects.toThrow(/already registered/i);
+  });
+});
 
 describe("userService integration", () => {
   it("rejects login for a non-existent account", async () => {

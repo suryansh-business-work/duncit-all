@@ -89,6 +89,8 @@ docker exec duncit-postgres pg_restore -U postgres --exit-on-error -d finance_st
 ./setup.sh staging          # the grants
 ```
 
+The same can be done in the Tech portal, Database > PostgreSQL (`SUPER_ADMIN`): sizes, the schedule, a backup now, download, delete, and copies of the database. The page writes to the same folder, on by default at 02:15 India time and keeping 14, as the cron does; its cleaning up never touches a backup made by hand, the cron's does after 14 days. Switch one of the two off once the page has made its first nightly backup.
+
 **Not enough for production yet.** The backups are on the same disk as the data and a night apart.
 Before any money flow moves here, this needs continuous log archiving to another place and a second
 server that holds a copy.

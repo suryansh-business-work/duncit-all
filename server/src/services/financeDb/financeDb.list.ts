@@ -3,7 +3,7 @@ import { isCopied } from '@utils/copiedInTransaction';
 import { financeDb, financeDbConfigured } from './financeDb.client';
 import { askPostgres } from './financeDb.reports';
 import type { CopySource } from './financeDb.table';
-import { COPY_SOURCES } from './financeDb.sources';
+import { COPY_SOURCES, sharesItsTable } from './financeDb.sources';
 import { writesArrived } from './financeDb.together';
 import { Where, type Filter } from './financeDb.where';
 
@@ -42,9 +42,10 @@ export function sayInSql(source: CopySource, schema: Schema, filter: Filter, { s
   const order = where.order(sort);
   if (rule === null || order === null) return null;
   const originals = `restricted.source_document s ON s.collection = '${source.collection}' AND s.id`;
+  const shared = sharesItsTable(source);
   const from = (parts: string) => {
     if (!everyOne) return `restricted.source_document s WHERE s.collection = '${source.collection}' AND ${rule}`;
-    return `${main.name} t${parts.includes('s.doc') ? ` JOIN ${originals} = t.id` : ''} WHERE ${rule}`;
+    return `${main.name} t${shared || parts.includes('s.doc') ? ` JOIN ${originals} = t.id` : ''} WHERE ${rule}`;
   };
   const ids = `SELECT ${everyOne ? 't' : 's'}.id, row_number() OVER (ORDER BY ${order}) AS place FROM ${from(rule + order)} ORDER BY place LIMIT ${limit ?? 'ALL'} OFFSET ${skip}`;
   return {

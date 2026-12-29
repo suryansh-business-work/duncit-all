@@ -1,4 +1,5 @@
 import mongoose, { type PipelineStage } from 'mongoose';
+import { sharesItsTable } from './financeDb.sources';
 import type { CopySource } from './financeDb.table';
 import type { Said } from './financeDb.list';
 import { OBJECT_ID, Where, refuse, type Field, type Filter, type Place } from './financeDb.where';
@@ -58,6 +59,7 @@ class Adder extends Where {
   private readonly collection: string;
   /** The table that has every record of the collection, if there is one. */
   private readonly table: string | null;
+  private readonly shared: boolean;
   private readonly rules: string[] = ['true'];
   private readonly added = new Map<string, Field>();
   /** The list each record is taken apart by, one row for every entry. */
@@ -68,9 +70,11 @@ class Adder extends Where {
   /** Whether the `_id` of an answer is one value, an object of several, or left out. */
   private id: 'one' | 'several' | 'none' = 'one';
 
-  constructor({ collection, tables: [main] }: CopySource, schema: mongoose.Schema) {
+  constructor(source: CopySource, schema: mongoose.Schema) {
+    const [main] = source.tables;
     super(main.rows ? {} : main.columns, schema);
-    this.collection = collection;
+    this.collection = source.collection;
+    this.shared = sharesItsTable(source);
     this.table = main.rows ? null : main.name;
   }
 
@@ -113,7 +117,7 @@ class Adder extends Where {
     const original = 'restricted.source_document s';
     const entries = this.unwound ? ` CROSS JOIN LATERAL ${this.entries(this.unwound)} WITH ORDINALITY AS e(doc, place)` : '';
     if (!this.table) return `${original}${entries} WHERE s.collection = '${this.collection}' AND ${rule}`;
-    const join = [entries, rule, columns].some((part) => part.includes('s.doc')) ? ` JOIN ${original} ON s.collection = '${this.collection}' AND s.id = t.id` : '';
+    const join = this.shared || [entries, rule, columns].some((part) => part.includes('s.doc')) ? ` JOIN ${original} ON s.collection = '${this.collection}' AND s.id = t.id` : '';
     return `${this.table} t${join}${entries} WHERE ${rule}`;
   }
 

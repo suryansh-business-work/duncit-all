@@ -32,6 +32,7 @@ import { PodModel } from '@modules/pods/pod/pod.model';
 import { podDashboardService } from '@modules/pods/pod/pod.dashboard';
 import { brandAnalytics } from '@modules/venues/ecommBrand/ecommBrand.analytics';
 import { copyCollection } from '../../financeDb.copy';
+import { recordsOf, sayInSql } from '../../financeDb.list';
 import '../../financeDb.look';
 import { migrateFinanceDb } from '../../financeDb.migrate';
 import { askForReportsAgain } from '../../financeDb.reports';
@@ -88,6 +89,23 @@ afterEach(async () => {
   askForReportsAgain();
   askTheSwitchAgain();
 });
+
+/** Wallets, coins and gift cards have their movements in one table, and their balances in another. */
+it('counts and shows only its own of what shares a table with others', async () => {
+  const shared = ['wallets', 'coinbalances', 'giftcards', 'wallettransactions', 'cointransactions', 'giftcardtransactions'];
+  for (const collection of shared) await seedAll(ask, collection);
+  for (const collection of shared) {
+    const source = COPY_SOURCES.find((one) => one.collection === collection)!;
+    const { collection: mongo, schema } = Object.values(mongoose.models).find((one) => one.collection.name === collection)!;
+    const total = sayTotals(source, schema, [{ $group: { _id: null, total: { $sum: 1 } } }])!;
+    const { page, count } = sayInSql(source, schema, {}, { sort: { _id: 1 }, skip: 0, limit: null })!;
+    const own = (await mongo.find({}).sort({ _id: 1 }).toArray()).map(({ _id }) => String(_id));
+    expect([collection, own.length]).toEqual([collection, 8]);
+    expect([collection, (await ask(total.sql, total.values)).map((row) => total.read(row))]).toEqual([collection, [{ _id: null, total: 8 }]]);
+    expect([collection, Number((await ask(count.sql, count.values))[0].total)]).toEqual([collection, 8]);
+    expect([collection, recordsOf((await ask(page.sql, page.values)) as { doc: string }[]).map(({ _id }) => String(_id))]).toEqual([collection, own]);
+  }
+}, 60_000);
 
 /** With what stays in MongoDB for now: the best sellers of the store look up its products there. */
 const SERVICES: [string, string[], () => PromiseLike<unknown>, string[]?][] = [

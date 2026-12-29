@@ -414,3 +414,6 @@ export const COPY_SOURCES: readonly CopySource[] = [
   ...MONEY_SOURCES,
   ...BUSINESS_SOURCES,
 ];
+
+/** Whether records of other collections are in the same table: wallets, coins and gift cards have one ledger. Then a row's own collection has to be asked for. */
+export const sharesItsTable = ({ tables: [main] }: CopySource): boolean => COPY_SOURCES.filter(({ tables }) => tables[0].name === main.name).length > 1;

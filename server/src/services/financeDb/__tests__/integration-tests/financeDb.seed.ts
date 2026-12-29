@@ -117,6 +117,7 @@ const EXTRA: Record<string, (row: number) => Record<string, unknown>> = {
   }),
   productorders: (row) => ({ line_items: row === 5 ? [] : [{ brand_id: ids(row), product_id: ids(row), name: `item ${row % 3}`, qty: 1 + row, gross: row * 10.25 }, { brand_id: ids(row + 1), product_id: ids(row + 1), name: `item ${(row + 1) % 3}`, qty: 2, gross: 99 }] }),
   paymentreleases: (row) => ({ breakdown: { version: 2, coins_converted: row * 5 } }),
+  giftcardtransactions: () => ({ gift_card_id: new Types.ObjectId() }),
   physicalgiftcardevents: () => ({ card_id: new Types.ObjectId() }),
   commissionofferusages: () => ({ pod_id: new Types.ObjectId() }),
   hr_payroll_lines: () => ({ employee_id: new Types.ObjectId() }),

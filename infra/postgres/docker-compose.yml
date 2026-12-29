@@ -8,7 +8,7 @@
 name: duncit-postgres
 
 services:
-  postgres:
+  postgres: &database
     image: postgres:19.0-trixie
     container_name: duncit-postgres
     restart: unless-stopped
@@ -71,6 +71,20 @@ services:
     networks:
       - staging
       - view
+
+  # A second one that follows the first all the time. TEMPORARY, on the same machine. standby.sh makes it and
+  # lets it take over; it is in a profile so that a plain `up` never starts it.
+  standby:
+    <<: *database
+    container_name: duncit-postgres-standby
+    profiles: [standby]
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - /opt/duncit-postgres/standby:/var/lib/postgresql
+      - /opt/duncit-postgres-backups:/backups
+    networks:
+      - staging
 
   # The web view behind https://sql.duncit.com/staging/ (nginx/sql.duncit.com.conf).
   # It signs in as finance_staging_viewer, which can only read, whatever this program does.

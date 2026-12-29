@@ -13,6 +13,7 @@ over, one at a time.
 | Limits | 1.5 GB memory, 2 CPUs, 60 connections |
 | Web view | `https://sql.duncit.com` and `https://staging.sql.duncit.com`, behind one login, read only. Both show staging until production has a database |
 | Backups | `/opt/duncit-postgres-backups`, nightly, 14 days |
+| Standby | `duncit-postgres-standby`, on the same machine for now |
 
 ## Who can do what
 
@@ -38,6 +39,7 @@ docker compose up -d postgres
 ./setup.sh staging                 # database, roles, /opt/duncit-staging/postgres.env
 docker compose up -d view-staging
 ./backup.sh schedule
+./standby.sh start
 ```
 
 Every secret is made on the host and none is printed. Running a step again changes no existing
@@ -91,9 +93,36 @@ docker exec duncit-postgres pg_restore -U postgres --exit-on-error -d finance_st
 
 The same can be done in the Tech portal, Database > PostgreSQL (`SUPER_ADMIN`): sizes, the schedule, a backup now, download, delete, and copies of the database. The page writes to the same folder, on by default at 02:15 India time and keeping 14, as the cron does; its cleaning up never touches a backup made by hand, the cron's does after 14 days. Switch one of the two off once the page has made its first nightly backup.
 
-**Not enough for production yet.** The backups are on the same disk as the data and a night apart.
-Before any money flow moves here, this needs continuous log archiving to another place and a second
-server that holds a copy.
+**Not enough for production yet.** The backups and the standby below are on the same machine as the data.
+Before any money flow moves there, this needs continuous log archiving to another place and a standby on
+a second server.
+
+## The standby
+
+`duncit-postgres-standby` is a second PostgreSQL that follows the first one all the time, with its own data in
+`/opt/duncit-postgres/standby`. **It is temporary and runs on the same machine**: it helps when the database or
+its files break, not when the machine or its disk does. It can also be read, on `127.0.0.1:5433`.
+
+```bash
+./standby.sh start        # make it, or make it again from nothing; the first database keeps running
+./standby.sh status       # whether it follows, and how many bytes it is behind
+./standby.sh take-over    # stop the first database and let the standby answer under its name
+./standby.sh go-back      # after a take-over: the first database gets what the standby has, and is followed again
+```
+
+- Nothing takes over by itself: a person runs `take-over`. The server keeps its address and needs no restart.
+- When the first database is stopped in order, nothing is lost. When it breaks, the last moment before it may be missing
+  here; MongoDB has it, and the copy brings it.
+- Between `take-over` and `go-back`, do not run `docker compose up`, `backup.sh` or the page in the Tech portal: they
+  look for the first database.
+- `go-back` keeps what the first database had before in `/opt/duncit-postgres/data.before-<time>`. Delete it once all is well.
+- While the standby is away, the first database keeps at most 4 GB of changes for it. After longer than that, run `start`.
+
+Tried on staging on 2026-12-30: the standby answered 1.5 seconds after `take-over` was run, going back took 8 seconds, and all 55 tables
+had the same number of rows before, between and after.
+
+To remove it: `docker rm -f duncit-postgres-standby`, then
+`docker exec duncit-postgres psql -U postgres -c "SELECT pg_drop_replication_slot('standby')"` and delete its folder.
 
 ## Writing in both databases at once
 

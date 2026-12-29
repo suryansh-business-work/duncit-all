@@ -34,3 +34,13 @@ export async function reportFromPostgres<Row extends QueryResultRow>(collections
   quietUntil = Date.now() + QUIET_MS;
   return null;
 }
+
+/** The rows of a report from PostgreSQL, or from MongoDB when PostgreSQL is not to answer. */
+export async function reportRows<Row extends QueryResultRow>(
+  collections: readonly string[],
+  sql: string,
+  values: readonly unknown[],
+  inMongo: () => Promise<Row[]>
+): Promise<Row[]> {
+  return (await reportFromPostgres<Row>(collections, sql, values)) ?? inMongo();
+}

@@ -76,6 +76,18 @@ describe('searchEverywhere', () => {
     expect(ghost?.hits[0]?.url).toBe('/p/1');
   });
 
+  it('opens results on the staging consoles when the server is staging', async () => {
+    const before = process.env.APP_ENV;
+    process.env.APP_ENV = 'staging';
+    try {
+      run.mockImplementation(async (_c, provider: SearchProvider) => ({ kind: 'ok', provider, hits: [hit(provider.key, provider.portal)], total: 9 }));
+      expect((await searchEverywhere(request)).groups[0]?.hits[0]?.url).toBe('https://staging.crm.duncit.com/p/1');
+    } finally {
+      if (before === undefined) delete process.env.APP_ENV;
+      else process.env.APP_ENV = before;
+    }
+  });
+
   it('lists only groups that have hits and counts skipped and failed kinds', async () => {
     run.mockImplementation(async (_c, provider: SearchProvider) =>
       provider.key === 'crm.lead' ? { kind: 'skipped', provider } : { kind: 'failed', provider, reason: 'TIMEOUT' }

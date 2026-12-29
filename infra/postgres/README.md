@@ -138,6 +138,9 @@ five are on their way at once. A new financial model takes part with
   said in SQL with the same meaning, such as the orders of one brand, and every question for ten seconds after a
   delete or a write that comes only with the copy, so nobody sees what they have just changed as it was before.
   Coins, wallet and gift card movements are still listed from MongoDB.
+- With the same two switches, every other read of those records made by a GraphQL query comes from here as well
+  (`financeDb.look.ts`), over connections of its own that nobody waits for longer than 300 ms. A mutation, a webhook, a
+  job, a totals pipeline and anything inside a transaction read MongoDB, so a payment is never decided on this copy.
 
 ### PostgreSQL has the last word
 

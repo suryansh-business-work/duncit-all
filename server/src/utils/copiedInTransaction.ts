@@ -1,4 +1,4 @@
-import mongoose, { type ClientSession, type Document, type Schema } from 'mongoose';
+import mongoose, { type ClientSession, type Document, type Query, type Schema } from 'mongoose';
 import { followsAlone, followsTouched, leftToTheCopy, touch, touchAlone } from './mongoTransaction';
 
 type MaybeSession = ClientSession | null | undefined;
@@ -14,6 +14,14 @@ const copied = new WeakSet<Schema>();
 /** Whether PostgreSQL gets what is written with this schema as it is written. */
 export const isCopied = (schema: Schema): boolean => copied.has(schema);
 
+/** Gets every query of these records before it runs, and may have somebody else answer it. */
+type Reader = (query: Query<unknown, unknown>) => void;
+let reader: Reader | undefined;
+
+export const readThrough = (by: Reader): void => {
+  reader = by;
+};
+
 /** The records an update is about, asked for before it runs, since it does not say afterwards which they were. */
 const ABOUT = new WeakMap<object, unknown[]>();
 
@@ -25,6 +33,9 @@ const ABOUT = new WeakMap<object, unknown[]>();
  */
 export function copiedInTransaction(schema: Schema): void {
   copied.add(schema);
+  schema.pre(['find', 'findOne', 'countDocuments'], function () {
+    reader?.(this);
+  });
   schema.post('save', function () {
     written(this.$session(), this.collection.name, [this._id]);
   });

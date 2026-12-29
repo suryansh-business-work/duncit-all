@@ -30,6 +30,7 @@ import { startRateLimitFlush } from '@modules/platform/rateLimit/rateLimit.enfor
 import { rateLimitMiddleware, rateLimitPlugin } from '@modules/platform/rateLimit/rateLimit.guard';
 import { aiLimitPlugin } from '@modules/ai/aiLimits/aiLimits.plugin';
 import { graphqlMonitorPlugin } from '@modules/platform/graphqlMonitor/graphqlMonitor.plugin';
+import { onlyLooksPlugin } from '@services/financeDb/financeDb.look';
 import { startGraphqlMonitorFlusher } from '@modules/platform/graphqlMonitor/graphqlMonitor.flusher';
 import { startMailAutomationScheduler } from '@modules/platform/mailAutomation/mailAutomation.poller';
 import { startEmailWarmupScheduler } from '@modules/platform/emailWarmup/warmup.engine';
@@ -1210,6 +1211,8 @@ async function bootstrap() {
     plugins: [
       ApolloServerPluginDrainHttpServer({ httpServer }),
       graphqlErrorLogger,
+      // A query may read financial records from PostgreSQL; a mutation never does.
+      onlyLooksPlugin,
       // Ahead of the rate limiter and the cache, so its clock starts before
       // either runs — a refused or cached request is timed like any other.
       graphqlMonitorPlugin,

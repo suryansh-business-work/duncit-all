@@ -9,7 +9,10 @@ const CONNECT_TIMEOUT_MS = 5_000;
 /** How long a payment may wait for PostgreSQL, for a connection and for each statement. */
 const PAYMENT_WAIT_MS = 1_000;
 
-type Purpose = 'everyday' | 'payments';
+/** The same for somebody who looks at one record: MongoDB has it as well, so nobody waits long. */
+const LOOK_WAIT_MS = 300;
+
+type Purpose = 'everyday' | 'payments' | 'looks';
 const pools = new Map<Purpose, Pool>();
 
 const env = (key: string): string => process.env[key]?.trim() ?? '';
@@ -51,6 +54,9 @@ export const financeDb = (): Pool => poolFor('everyday', { connectionTimeoutMill
 
 /** Connections of the same role for what happens inside a payment: other work never uses them up, and none is waited for long. */
 export const paymentsDb = (): Pool => poolFor('payments', { connectionTimeoutMillis: PAYMENT_WAIT_MS, query_timeout: PAYMENT_WAIT_MS });
+
+/** Connections for a screen that looks at single records. */
+export const looksDb = (): Pool => poolFor('looks', { connectionTimeoutMillis: LOOK_WAIT_MS, query_timeout: PAYMENT_WAIT_MS });
 
 /** Close every connection; the next use opens new ones. */
 export async function closeFinanceDb(): Promise<void> {

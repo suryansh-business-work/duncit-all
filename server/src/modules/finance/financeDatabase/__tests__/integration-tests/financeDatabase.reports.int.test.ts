@@ -104,6 +104,9 @@ it.each([
   await turn(true);
   expect(await asksMongo(summary)).toBe(false);
   await ask(`UPDATE finance.copy_state SET ${state} WHERE collection = 'payments'`);
+  // What it said is taken for granted for a second.
+  expect(await asksMongo(summary)).toBe(false);
+  jest.spyOn(Date, 'now').mockReturnValue(Date.now() + 1_001);
   expect(await asksMongo(summary)).toBe(true);
 });
 

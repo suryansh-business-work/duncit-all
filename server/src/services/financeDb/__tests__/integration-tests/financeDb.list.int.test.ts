@@ -33,7 +33,7 @@ import { migrateFinanceDb } from '../../financeDb.migrate';
 import { askForReportsAgain } from '../../financeDb.reports';
 import { COPY_SOURCES } from '../../financeDb.sources';
 import type { CopySource } from '../../financeDb.table';
-import { allCopied, askTheSwitchAgain } from '../../financeDb.together';
+import { allCopied, allCounted, askTheSwitchAgain } from '../../financeDb.together';
 import { financeDb } from '../../financeDb.client';
 import { pageFromPostgres } from '../../financeDb.list';
 import { touch } from '@utils/mongoTransaction';
@@ -288,6 +288,7 @@ describe('a list of expenses', () => {
   });
 
   it('is left to MongoDB for a moment when what was written is slow to arrive', async () => {
+    await allCounted();
     jest.spyOn(financeDb(), 'query').mockImplementationOnce((() => new Promise((resolve) => setTimeout(resolve, 900)).then(() => Promise.reject(new Error('slow')))) as never);
     await ExpenseModel.create(expense('E4'));
     const started = Date.now();
@@ -325,6 +326,8 @@ describe('a list of expenses', () => {
     askForReportsAgain();
     await ask('UPDATE finance.migration_exception SET resolved_at = now()');
     expect(await list()).toBe('E1 E2');
+    // It is asked again after a second.
+    askForReportsAgain();
     await ask("UPDATE finance.write_switch SET together = false WHERE flow = 'records'");
     expect(await list()).toBeNull();
   });

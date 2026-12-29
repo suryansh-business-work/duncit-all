@@ -1,14 +1,18 @@
-import type { QueryResultRow } from 'pg';
+import type { Pool, QueryResultRow } from 'pg';
 import { logs } from '@observability/log';
 import { financeDb, financeDbConfigured } from './financeDb.client';
 
 /** How long PostgreSQL is not asked again about these collections after it failed or said it is not its turn. */
 const QUIET_MS = 10_000;
 const quietUntil = new Map<string, number>();
+/** How long it is taken for granted that it is ready, once it said so. */
+const READY_MS = 1_000;
+const readyUntil = new Map<string, number>();
 
 /** Ask PostgreSQL again at once. For tests. */
 export function askForReportsAgain(): void {
   quietUntil.clear();
+  readyUntil.clear();
 }
 
 /** What has to be on: `reports` for all of them, and `records` for what must have the latest writes. */
@@ -22,15 +26,20 @@ const READY = `
             AND NOT EXISTS (SELECT FROM finance.migration_exception e WHERE e.collection = c.collection AND resolved_at IS NULL AND problem LIKE 'PostgreSQL refused%')) AS copied`;
 
 /** What `work` reads from PostgreSQL about these collections, or null when MongoDB is to be asked. */
-export async function askPostgres<Answer>(collections: readonly string[], needs: Needs, work: () => Promise<Answer>): Promise<Answer | null> {
+export async function askPostgres<Answer>(collections: readonly string[], needs: Needs, work: () => Promise<Answer>, db: Pool = financeDb()): Promise<Answer | null> {
   const about = [...collections, ...needs].join(' ');
   if (!financeDbConfigured() || Date.now() < (quietUntil.get(about) ?? 0)) return null;
   try {
-    const { rows } = await financeDb().query<{ switched_on: number; copied: number }>(READY, [collections, needs]);
-    if (rows[0].switched_on === needs.length && rows[0].copied === collections.length) return await work();
+    if (Date.now() < (readyUntil.get(about) ?? 0)) return await work();
+    const { rows } = await db.query<{ switched_on: number; copied: number }>(READY, [collections, needs]);
+    if (rows[0].switched_on === needs.length && rows[0].copied === collections.length) {
+      readyUntil.set(about, Date.now() + READY_MS);
+      return await work();
+    }
   } catch (error) {
     logs.server.warn('financeDb', 'report', { error, collections: about, msg: 'PostgreSQL did not answer a report; MongoDB does' });
   }
+  readyUntil.delete(about);
   quietUntil.set(about, Date.now() + QUIET_MS);
   return null;
 }

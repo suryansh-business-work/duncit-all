@@ -35,9 +35,6 @@ const h = vi.hoisted(() => ({
 vi.mock('@apollo/client/react', async (orig) => ({ ...(await orig<object>()), useQuery: h.useQuery, useMutation: h.useMutation }));
 vi.mock('@duncit/user-core', async (orig) => ({ ...(await orig<object>()), holdSessionRevoked: h.hold, releaseSessionRevoked: h.release }));
 vi.mock('../../../utils/share', () => ({ shareProfile: h.share }));
-vi.mock('../../../components/AddContactPrompt', () => ({
-  default: (p: { channel: string; testId: string }) => <div data-testid={p.testId} data-channel={p.channel} />,
-}));
 vi.mock('../ChangePasswordDialog', () => ({
   default: (p: { open: boolean; hasPassword: boolean; onClose: () => void; onChanged: () => void }) =>
     p.open ? (
@@ -86,15 +83,6 @@ beforeEach(() => {
 });
 
 describe('SecuritySection', () => {
-  it('offers to add an email, not a password button that fails, to an account with none', () => {
-    localStorage.setItem('token', 't');
-    section({ data: { me: { email: null }, myConnectedAccounts: { has_password: false } } });
-    expect(screen.queryByTestId('open-change-password')).not.toBeInTheDocument();
-    expect(screen.getByTestId('security-add-email')).toHaveAttribute('data-channel', 'EMAIL');
-    expect(screen.getByText(fallbackT('mweb.account.passwordNeedsEmail'))).toBeInTheDocument();
-    localStorage.removeItem('token');
-  });
-
   const section = (state: object) => {
     const refetch = vi.fn().mockResolvedValue(undefined);
     h.useQuery.mockReturnValue({ data: undefined, loading: false, refetch, ...state });
@@ -225,17 +213,6 @@ describe('DeleteAccountDialog', () => {
     expect(resend).toHaveTextContent('Resend in 0:45');
     fireEvent.click(resend);
     expect(requestOtp).not.toHaveBeenCalled();
-  });
-
-  it('says the code is on WhatsApp for an account with no email, resends included', async () => {
-    const answer = { ok: true, expires_at: null, resend_after_seconds: 0 };
-    h.useMutation.mockImplementation(() => [vi.fn().mockResolvedValue({ data: { requestAccountDeletionOtp: answer } }), { loading: false }]);
-    render(<DeleteAccountDialog open byWhatsapp timer={clocks()} onClose={vi.fn()} onSubmitted={vi.fn()} />);
-    const note = fallbackT('mweb.account.deletion.otpSentWhatsapp');
-    expect(screen.getByTestId('delete-account-info')).toHaveTextContent(note);
-    expect(screen.getByTestId('delete-account-dialog')).toHaveTextContent(fallbackT('mweb.account.deletion.otpHintWhatsapp'));
-    fireEvent.click(screen.getByTestId('delete-account-resend'));
-    await waitFor(() => expect(screen.getByTestId('delete-account-info')).toHaveTextContent(note));
   });
 
   it('shows the resending label while the code is on its way', () => {

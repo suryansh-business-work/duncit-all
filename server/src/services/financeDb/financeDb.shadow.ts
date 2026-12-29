@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import { logs } from '@observability/log';
 import { financeDb, financeDbConfigured } from './financeDb.client';
+import { accountsToReplay, replayAccount } from './financeDb.replay';
 
 /** One record of an answer, with only what both databases can say about it. Amounts are whole paise. */
 export interface Fact {
@@ -62,22 +63,22 @@ export async function compareAnswer(read: ShadowRead, userId: string, answered?:
     await new Promise((resolve) => setTimeout(resolve, lagMs));
     differs = await askBoth(read, userId);
   }
-  await keepOutcome(read, userId, differs);
+  await keepOutcome(read.query, userId, differs);
   return differs;
 }
 
-async function keepOutcome(read: ShadowRead, userId: string, differs: readonly string[]): Promise<void> {
+async function keepOutcome(query: string, userId: string, differs: readonly string[], compared = 1): Promise<void> {
   const wrong = differs.length > 0;
   await financeDb().query(
-    `INSERT INTO finance.shadow_read AS kept (query, compared, differed, last_differed_at) VALUES ($1, 1, $2::boolean::int, CASE WHEN $2::boolean THEN now() END)
-     ON CONFLICT (query) DO UPDATE SET compared = kept.compared + 1, differed = kept.differed + EXCLUDED.differed,
+    `INSERT INTO finance.shadow_read AS kept (query, compared, differed, last_differed_at) VALUES ($1, $3, $2::boolean::int, CASE WHEN $2::boolean THEN now() END)
+     ON CONFLICT (query) DO UPDATE SET compared = kept.compared + EXCLUDED.compared, differed = kept.differed + EXCLUDED.differed,
        last_compared_at = now(), last_differed_at = coalesce(EXCLUDED.last_differed_at, kept.last_differed_at)`,
-    [read.query, wrong]
+    [query, wrong, compared]
   );
   if (!wrong) return;
   const fields = differs.slice(0, MAX_FIELDS).join(', ');
-  await financeDb().query('INSERT INTO finance.shadow_difference (query, user_id, fields) VALUES ($1, $2, $3)', [read.query, userId || null, fields]);
-  logs.server.warn('financeDb', 'shadowRead', { query: read.query, fields, msg: 'PostgreSQL would have answered differently' });
+  await financeDb().query('INSERT INTO finance.shadow_difference (query, user_id, fields) VALUES ($1, $2, $3)', [query, userId || null, fields]);
+  logs.server.warn('financeDb', 'shadowRead', { query, fields, msg: 'PostgreSQL would have answered differently' });
 }
 
 let underWay = 0;
@@ -114,6 +115,15 @@ export function withShadowReads<T extends { Query: object }>(resolvers: T, reads
   return { ...resolvers, Query };
 }
 
+/** What `finance.shadow_read` calls the movements that were posted again; it counts them, not the people. */
+export const REPLAY = 'movements posted again';
+
+async function compareReplay(accountId: string): Promise<string[]> {
+  const { posted, differs } = await replayAccount(accountId);
+  await keepOutcome(REPLAY, accountId.split(':')[1], differs, posted);
+  return differs;
+}
+
 /** Everybody a question can be about, or a thousand of them by lot. */
 async function peopleOf({ askedBy }: ShadowRead): Promise<string[]> {
   if (!askedBy) return [''];
@@ -125,22 +135,29 @@ async function peopleOf({ askedBy }: ShadowRead): Promise<string[]> {
   return people.map(({ _id }) => String(_id));
 }
 
-/** Once a day, ask every question for everybody it can be about, so that rare cases are compared without waiting for someone to look. */
+/**
+ * Once a day, ask every question for everybody it can be about, so that rare cases are compared without
+ * waiting for someone to look, and post every movement again.
+ */
 export async function sweepWhatIsDue(reads: readonly ShadowRead[], keepGoing: () => boolean, lagMs = COPY_LAG_MS): Promise<void> {
   const { rows } = await financeDb().query<{ query: string }>(`SELECT query FROM finance.shadow_read WHERE last_sweep_at > now() - interval '1 day'`);
   const fresh = new Set(rows.map(({ query }) => query));
-  for (const read of reads) {
-    if (fresh.has(read.query)) continue;
+  const sweeps = [
+    ...reads.map((read) => ({ query: read.query, about: () => peopleOf(read), compare: (userId: string) => compareAnswer(read, userId, undefined, lagMs) })),
+    { query: REPLAY, about: accountsToReplay, compare: compareReplay },
+  ];
+  for (const { query, about, compare } of sweeps) {
+    if (fresh.has(query)) continue;
     let differed = 0;
-    for (const userId of await peopleOf(read)) {
+    for (const who of await about()) {
       if (!keepGoing()) return;
-      const differs = await compareAnswer(read, userId, undefined, lagMs);
+      const differs = await compare(who);
       if (differs.length > 0) differed += 1;
       if (differed >= ENOUGH_DIFFERENCES) break;
     }
     await financeDb().query(
       'INSERT INTO finance.shadow_read (query, last_sweep_at) VALUES ($1, now()) ON CONFLICT (query) DO UPDATE SET last_sweep_at = now()',
-      [read.query]
+      [query]
     );
   }
 }

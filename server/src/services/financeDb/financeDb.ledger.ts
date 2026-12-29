@@ -23,7 +23,7 @@ export const COINS: Holder = { account: (id) => `USER:${id}:COINS:COIN`, currenc
 export const GIFT_CARD: Holder = { account: (id) => `GIFT_CARD:${id}:VALUE:INR`, currency: 'INR', owner: 'gift_card_id' };
 
 /** A movement that undoes another one goes back where that one came from. */
-const UNDOES: Readonly<Record<string, string>> = { WITHDRAWAL_REVERSAL: 'WITHDRAWAL' };
+export const UNDOES: Readonly<Record<string, string>> = { WITHDRAWAL_REVERSAL: 'WITHDRAWAL' };
 /** The two ways a balance goes up; every other movement takes from it. */
 const GOES_UP = new Set(['CREDIT', 'ISSUE']);
 

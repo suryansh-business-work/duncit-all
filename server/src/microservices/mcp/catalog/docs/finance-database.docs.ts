@@ -4,7 +4,7 @@ import type { FieldDocs } from '../field-docs';
 export const FINANCE_DATABASE_DOCS: FieldDocs = {
   'QUERY:financeDatabase': {
     summary:
-      'What is in the PostgreSQL finance database: every table and view with its columns and record count, and how far the copy from MongoDB is (complete, last checked, values that could not be copied). Read it before financeDatabaseRows when you do not know the table. To prove both databases agree, read the table migration_check: one row per comparison, ok false where they differ; and the table shadow_read: for each money question of the apps, how often PostgreSQL was asked too and how often its answer differed (shadow_difference says in which fields). available false means this environment has no PostgreSQL yet. Finance roles only.',
+      'What is in the PostgreSQL finance database: every table and view with its columns and record count, and how far the copy from MongoDB is (complete, last checked, values that could not be copied). Read it before financeDatabaseRows when you do not know the table. To prove both databases agree, read the table migration_check: one row per comparison, ok false where they differ; and the table shadow_read: for each money question of the apps, how often PostgreSQL was asked too and how often its answer differed (shadow_difference says in which fields); its row movements posted again counts the wallet and coin movements PostgreSQL posted itself, as a daily rehearsal. available false means this environment has no PostgreSQL yet. Finance roles only.',
   },
   'QUERY:financeDatabaseRows': {
     summary:

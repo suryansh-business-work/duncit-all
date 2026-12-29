@@ -34,7 +34,6 @@ export default function ClonePostgresDialog({ backup, busy, onClose, onConfirm }
               error={!!wrong}
               helperText={wrong ?? t('tech.postgres.cloneNameHint')}
               autoComplete="off"
-              autoFocus
               fullWidth
             />
           </Stack>

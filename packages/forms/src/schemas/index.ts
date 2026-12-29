@@ -557,6 +557,7 @@ export {
 export {
   STRATEGIC_SHORTLIST_LIMITS,
   NEARBY_EVERY_DAYS,
+  NEARBY_TARGET,
   makeNearbyMapSchema,
   makeNearbySettingsSchema,
   makeStrategicShortlistSchema,

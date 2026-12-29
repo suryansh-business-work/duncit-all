@@ -3,6 +3,7 @@ import type { ZodType } from 'zod';
 import {
   NEARBY_EVERY_DAYS,
   NEARBY_RADIUS,
+  NEARBY_TARGET,
   STRATEGIC_SHORTLIST_LIMITS,
   makeNearbyMapSchema,
   makeNearbySettingsSchema,
@@ -50,7 +51,7 @@ describe('makeNearbyMapSchema', () => {
 });
 
 describe('makeNearbySettingsSchema', () => {
-  const values = { auto_refresh: true, every_days: 2, run_time: '06:00', default_radius_km: 5 };
+  const values = { auto_refresh: true, every_days: 2, run_time: '06:00', default_radius_km: 5, target_hosts: 3, target_venues: 3, target_users: 100 };
   const issues = (over: Record<string, unknown>) => issuesOf(makeNearbySettingsSchema(t), { ...values, ...over });
 
   it('takes whole days within the limits, ends included, and a 24-hour time', () => {
@@ -64,6 +65,16 @@ describe('makeNearbySettingsSchema', () => {
     expect(issues({ every_days: 1.5 })).toEqual(['every_days:strategic.nearby.settings.everyRange(1-90)']);
     for (const run_time of ['', '24:00', '6:00']) expect(issues({ run_time })).toEqual(['run_time:strategic.nearby.settings.timeRequired']);
     expect(issues({ default_radius_km: 51 })).toEqual([`default_radius_km:${RADIUS_MESSAGE}`]);
+  });
+});
+
+describe('the readiness targets', () => {
+  const values = { auto_refresh: true, every_days: 2, run_time: '06:00', default_radius_km: 5, target_hosts: 3, target_venues: 3, target_users: 100 };
+  const range = `strategic.nearby.settings.targetRange(${NEARBY_TARGET.min}-${NEARBY_TARGET.max})`;
+
+  it.each(['target_hosts', 'target_venues', 'target_users'])('takes a whole %s within the limits, ends included', (field) => {
+    for (const value of [NEARBY_TARGET.min, NEARBY_TARGET.max]) expect(issuesOf(makeNearbySettingsSchema(t), { ...values, [field]: value })).toEqual([]);
+    for (const value of [0, NEARBY_TARGET.max + 1, 1.5, Number.NaN]) expect(issuesOf(makeNearbySettingsSchema(t), { ...values, [field]: value })).toEqual([`${field}:${range}`]);
   });
 });
 

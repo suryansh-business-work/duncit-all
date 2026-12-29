@@ -59218,6 +59218,8 @@ export type Query = {
   strategicMapNetwork: StrategicMapNetwork;
   /** Onboarded hosts, venues or communities with how their nearby list stands. */
   strategicNearbyAnchorsTable: StrategicNearbyAnchorPage;
+  /** The members counted in a list's zone. Managers only; every read is audited. Filters: city, area, booked, selected, bookings, last_booked_at. */
+  strategicNearbyAreaUsersTable: StrategicNearbyAreaUserPage;
   /** Every address the list can be measured from: onboarding, past event venues, CRM and Instagram. Every read is audited. */
   strategicNearbyCentres: StrategicNearbyCentres;
   /** Contact details of one listed record. Every read is audited. */
@@ -66588,6 +66590,12 @@ export type QueryStrategicMapNetworkArgs = {
 export type QueryStrategicNearbyAnchorsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
   type: StrategicType;
+};
+
+
+export type QueryStrategicNearbyAreaUsersTableArgs = {
+  anchor_id: Scalars['ID']['input'];
+  query?: InputMaybe<TableQueryInput>;
 };
 
 
@@ -81603,12 +81611,16 @@ export type StrategicNearbyAnchor = {
   __typename?: 'StrategicNearbyAnchor';
   centre_label: Scalars['String']['output'];
   centre_source?: Maybe<StrategicNearbyCentreSource>;
+  /** Zone readiness, 1 to 12; null until counted. */
+  level?: Maybe<Scalars['Int']['output']>;
   location_verified: Scalars['Boolean']['output'];
   radius_km?: Maybe<Scalars['Float']['output']>;
   record: StrategicNearbyRecord;
   refreshed_at?: Maybe<Scalars['String']['output']>;
   status: StrategicNearbyStatus;
   total: Scalars['Int']['output'];
+  /** Members in the zone; null until counted. */
+  users?: Maybe<Scalars['Int']['output']>;
 };
 
 export type StrategicNearbyAnchorPage = {
@@ -81626,6 +81638,56 @@ export type StrategicNearbyAnchorType =
   | 'ECOMM'
   | 'HOST'
   | 'VENUE';
+
+/** How ready the zone inside the radius is: level 1 to 12, decided by the weakest of onboarded hosts, onboarded venues and members against their targets. */
+export type StrategicNearbyArea = {
+  __typename?: 'StrategicNearbyArea';
+  booked_users: Scalars['Int']['output'];
+  city_only_city: Scalars['String']['output'];
+  /** Members who picked the city but no area, so they are not counted as nearby. */
+  city_only_users: Scalars['Int']['output'];
+  counted_at: Scalars['String']['output'];
+  /** Hosts inside the radius who are not onboarded yet. */
+  host_leads: Scalars['Int']['output'];
+  /** Onboarded hosts inside the radius, the record itself included when it is one. */
+  hosts: Scalars['Int']['output'];
+  level: Scalars['Int']['output'];
+  levels: Scalars['Int']['output'];
+  selected_users: Scalars['Int']['output'];
+  target_hosts: Scalars['Int']['output'];
+  target_users: Scalars['Int']['output'];
+  target_venues: Scalars['Int']['output'];
+  /** Members who booked inside the radius or picked an area inside it, each counted once. */
+  users: Scalars['Int']['output'];
+  venue_leads: Scalars['Int']['output'];
+  venues: Scalars['Int']['output'];
+};
+
+/** A member counted in a zone. No phone, email or birthday is returned. */
+export type StrategicNearbyAreaUser = {
+  __typename?: 'StrategicNearbyAreaUser';
+  /** The area picked in the app; empty when none was. */
+  area: Scalars['String']['output'];
+  /** Has booked a pod held inside the radius. */
+  booked: Scalars['Boolean']['output'];
+  /** Bookings of pods held inside the radius. */
+  bookings: Scalars['Int']['output'];
+  city: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  last_booked_at?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  /** Has picked an area inside the radius. */
+  selected: Scalars['Boolean']['output'];
+  username: Scalars['String']['output'];
+};
+
+export type StrategicNearbyAreaUserPage = {
+  __typename?: 'StrategicNearbyAreaUserPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<StrategicNearbyAreaUser>;
+  total: Scalars['Int']['output'];
+};
 
 /** An address a list can be measured from. */
 export type StrategicNearbyCentre = {
@@ -81721,6 +81783,8 @@ export type StrategicNearbyInstagramStatus =
 export type StrategicNearbyMap = {
   __typename?: 'StrategicNearbyMap';
   anchor: StrategicNearbyRecord;
+  /** Null until a list made since the benchmark has counted the zone. */
+  area?: Maybe<StrategicNearbyArea>;
   attempted_at?: Maybe<Scalars['String']['output']>;
   /** Whether the person asking may search, save, import, export and open contacts here. False: they may only read. */
   can_manage: Scalars['Boolean']['output'];
@@ -81911,6 +81975,10 @@ export type StrategicNearbySettings = {
   /** HH:mm in the time zone set in Admin. */
   run_time: Scalars['String']['output'];
   running: Scalars['Boolean']['output'];
+  /** What a zone needs to be fully ready. */
+  target_hosts: Scalars['Int']['output'];
+  target_users: Scalars['Int']['output'];
+  target_venues: Scalars['Int']['output'];
   updated_by: Scalars['String']['output'];
 };
 
@@ -81921,6 +81989,10 @@ export type StrategicNearbySettingsInput = {
   every_days: Scalars['Int']['input'];
   /** HH:mm, 24-hour. */
   run_time: Scalars['String']['input'];
+  /** 1 to 100000. Left out, the saved target stays. */
+  target_hosts?: InputMaybe<Scalars['Int']['input']>;
+  target_users?: InputMaybe<Scalars['Int']['input']>;
+  target_venues?: InputMaybe<Scalars['Int']['input']>;
 };
 
 export type StrategicNearbyShortlist = {

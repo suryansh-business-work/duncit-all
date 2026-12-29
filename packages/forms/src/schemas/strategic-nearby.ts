@@ -32,15 +32,22 @@ export const nearbyMapDefaults = (map: { centre?: { key: string } | null; radius
 });
 
 export const NEARBY_EVERY_DAYS = { min: 1, max: 90 } as const;
+/** What a zone may be asked to have of each before it counts as ready. The server's own limits. */
+export const NEARBY_TARGET = { min: 1, max: 100_000 } as const;
 
 /** Automatic update: how often every list is made again, at what time, and the radius a new one starts with. */
 export const makeNearbySettingsSchema = (t: Translate) => {
   const daysMessage = t('strategic.nearby.settings.everyRange', { vars: NEARBY_EVERY_DAYS });
+  const targetMessage = t('strategic.nearby.settings.targetRange', { vars: NEARBY_TARGET });
+  const target = z.number({ message: targetMessage }).int(targetMessage).min(NEARBY_TARGET.min, targetMessage).max(NEARBY_TARGET.max, targetMessage);
   return z.object({
     auto_refresh: z.boolean(),
     every_days: z.number({ message: daysMessage }).int(daysMessage).min(NEARBY_EVERY_DAYS.min, daysMessage).max(NEARBY_EVERY_DAYS.max, daysMessage),
     run_time: z.string().refine(isClockTime, t('strategic.nearby.settings.timeRequired')),
     default_radius_km: radiusField(t),
+    target_hosts: target,
+    target_venues: target,
+    target_users: target,
   });
 };
 

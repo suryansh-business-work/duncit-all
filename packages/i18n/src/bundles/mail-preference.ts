@@ -144,6 +144,7 @@ export const MAIL_PREFERENCE_BUNDLE: NestedCatalogue = {
         unsubscribeLink: 'The unsubscribe link in an email',
         unsubscribeLinkAll: 'Unsubscribe from everything, from an email',
         replyKeyword: 'A STOP or START reply on WhatsApp',
+        teamRecorded: 'Recorded by the Duncit team',
       },
       // Where, keyed by the source the server sends.
       sources: {

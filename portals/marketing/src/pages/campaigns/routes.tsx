@@ -3,12 +3,13 @@ import { Route } from 'react-router';
 import { CAMPAIGN_CHANNELS } from '@duncit/utils';
 import { Loader } from '@duncit/ui';
 import Redirect from '../../components/Redirect';
-import { CAMPAIGNS_PATH, CAMPAIGN_SETTINGS_PATH, CHANNEL_PATH, type CampaignChannel } from './channels';
+import { CAMPAIGNS_PATH, CAMPAIGN_SETTINGS_PATH, CHANNEL_PATH, CONSENT_PATH, type CampaignChannel } from './channels';
 import CampaignDashboardPage from './dashboard/CampaignDashboardPage';
 import CampaignDetailPage from './detail/CampaignDetailPage';
 import ChannelCampaignsPage from './list/ChannelCampaignsPage';
 import { screensOf } from './registry';
 import CampaignSettingsPage from './settings/CampaignSettingsPage';
+import ConsentPage from './consent/ConsentPage';
 
 type Authed = (page: JSX.Element) => JSX.Element;
 
@@ -36,6 +37,7 @@ export const campaignRoutes = (authed: Authed) => (
   <>
     <Route path={CAMPAIGNS_PATH} element={authed(<CampaignDashboardPage />)} />
     <Route path={CAMPAIGN_SETTINGS_PATH} element={authed(<CampaignSettingsPage />)} />
+    <Route path={CONSENT_PATH} element={authed(<ConsentPage />)} />
     {CAMPAIGN_CHANNELS.map((channel) => channelRoutes(channel, authed))}
     {/* What these were called before they were campaigns: old bookmarks follow. */}
     <Route path="/notifications" element={<Redirect to={CHANNEL_PATH.NOTIFICATION} />} />

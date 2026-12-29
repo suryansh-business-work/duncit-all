@@ -57,7 +57,7 @@ export const mailPreferenceTypeDefs = /* GraphQL */ `
     source_detail: String!
     """
     What the person did: SIGNUP, SETTINGS, SETTINGS_ALL, UNSUBSCRIBE_LINK,
-    UNSUBSCRIBE_LINK_ALL or REPLY_KEYWORD. Empty on changes made before it was recorded.
+    UNSUBSCRIBE_LINK_ALL, REPLY_KEYWORD or TEAM_RECORDED. Empty on changes made before it was recorded.
     """
     trigger: String!
     "Why, as a PreferenceOptOutReason key. Empty when they did not say."

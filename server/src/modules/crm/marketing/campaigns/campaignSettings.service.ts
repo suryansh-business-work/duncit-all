@@ -17,6 +17,7 @@ const schema = z
     quiet_from: clock,
     quiet_to: clock,
     attribution_days: whole(R.attribution_days),
+    require_consent: z.boolean(),
     utm_enabled: z.boolean(),
     email_per_minute: whole(R.email_per_minute),
     email_cap_count: whole(R.email_cap_count),

@@ -20,6 +20,7 @@ export const isShownChannel = (channel: CampaignChannel | undefined): boolean =>
 
 export const CAMPAIGNS_PATH = '/campaigns';
 export const CAMPAIGN_SETTINGS_PATH = '/campaigns/settings';
+export const CONSENT_PATH = '/campaigns/consent';
 
 /** Each channel's list of campaigns. One campaign, and the wizard, are below it. */
 export const CHANNEL_PATH: Readonly<Record<CampaignChannel, string>> = {

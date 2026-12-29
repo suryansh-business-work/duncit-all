@@ -3530,6 +3530,7 @@ export const ANALYTICS_BUNDLE: NestedCatalogue = {
       cmpMissingVariable: 'A variable would be empty',
       cmpDuplicate: 'Same person twice',
       cmpOptedOut: 'Opted out',
+      cmpNoConsent: 'No yes on record',
       cmpDoNotCampaign: 'Flagged in the CRM',
       cmpWeeklyCap: 'Weekly limit reached',
       cmpRecentlyMessaged: 'Emailed recently',

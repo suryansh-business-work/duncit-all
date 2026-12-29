@@ -490,6 +490,37 @@ export type Address = {
   state?: Maybe<Scalars['String']['output']>;
 };
 
+/** Where one email address or WhatsApp number stands on marketing. */
+export type AddressConsent = {
+  __typename?: 'AddressConsent';
+  address: Scalars['String']['output'];
+  /** Their last answer is yes, and nothing since stops marketing to them. */
+  agreed: Scalars['Boolean']['output'];
+  channel: ConsentAddressChannel;
+  /** WhatsApp: the CRM flagged the number do not campaign. */
+  do_not_campaign: Scalars['Boolean']['output'];
+  /** Newest first. */
+  history: Array<AddressConsentEntry>;
+  /** They asked to stop. Only they can turn it back on. */
+  opted_out: Scalars['Boolean']['output'];
+};
+
+/** One yes or no on record. */
+export type AddressConsentEntry = {
+  __typename?: 'AddressConsentEntry';
+  agreed: Scalars['Boolean']['output'];
+  created_at: Scalars['String']['output'];
+  proof: Scalars['String']['output'];
+  /** Only on an answer the team recorded. */
+  proof_source?: Maybe<ConsentProofSource>;
+  recorded_by_name: Scalars['String']['output'];
+  source: Scalars['String']['output'];
+  /** What happened: SIGNUP, SETTINGS, REPLY_KEYWORD, TEAM_RECORDED and the like. Empty when not recorded. */
+  trigger: Scalars['String']['output'];
+  /** The words they were shown. Empty for a reply or a team record. */
+  wording: Scalars['String']['output'];
+};
+
 export type AdjustHealthInput = {
   delta: Scalars['Int']['input'];
   remark?: InputMaybe<Scalars['String']['input']>;
@@ -7031,6 +7062,8 @@ export type CampaignAudienceCheck = {
   /** App campaigns: how many different Duncit accounts are in the audience. */
   accounts: Scalars['Int']['output'];
   checked_at: Scalars['String']['output'];
+  /** Email and WhatsApp: of the people reached, how many have said yes to marketing. */
+  consented: Scalars['Int']['output'];
   /** WhatsApp: how many of them get a fallback for something they have nothing for. */
   fallbacks: Scalars['Int']['output'];
   /** Of them, how many were put back by hand. Nothing says that it gets to them. */
@@ -7056,6 +7089,8 @@ export type CampaignAudienceCheck = {
   unnamed: Scalars['Int']['output'];
   /** WhatsApp: how many have each variable, of the people reached and those only an empty variable leaves out. */
   variables: Array<CampaignVariableCount>;
+  /** Email and WhatsApp: how many of them have not. */
+  without_consent: Scalars['Int']['output'];
   /** App campaigns: reached without a push, when they open the app. */
   without_push: Scalars['Int']['output'];
 };
@@ -7478,6 +7513,8 @@ export type CampaignSettings = {
   quiet_enabled: Scalars['Boolean']['output'];
   quiet_from: Scalars['String']['output'];
   quiet_to: Scalars['String']['output'];
+  /** Email and WhatsApp campaigns go only to those who said yes. */
+  require_consent: Scalars['Boolean']['output'];
   /** How many days after publishing a post's figures keep being read. */
   social_insight_days: Scalars['Int']['output'];
   social_sync_hours: Scalars['Int']['output'];
@@ -7504,6 +7541,7 @@ export type CampaignSettingsInput = {
   quiet_enabled?: InputMaybe<Scalars['Boolean']['input']>;
   quiet_from?: InputMaybe<Scalars['String']['input']>;
   quiet_to?: InputMaybe<Scalars['String']['input']>;
+  require_consent?: InputMaybe<Scalars['Boolean']['input']>;
   social_insight_days?: InputMaybe<Scalars['Int']['input']>;
   social_sync_hours?: InputMaybe<Scalars['Int']['input']>;
   utm_enabled?: InputMaybe<Scalars['Boolean']['input']>;
@@ -7538,6 +7576,8 @@ export type CampaignSkipReason =
   | 'NOT_ON_WHATSAPP'
   /** Has no Duncit account, and an app campaign only reaches accounts. */
   | 'NO_ACCOUNT'
+  /** Has not said yes to marketing, while the campaign settings require it. */
+  | 'NO_CONSENT'
   /** Uses none of the chosen devices. */
   | 'NO_DEVICE'
   | 'NO_EMAIL'
@@ -12876,6 +12916,21 @@ export type ConnectedGoogleAccount = {
   /** ISO timestamp of when the link was granted. Null for Google-signup accounts linked before this was recorded. */
   linked_at?: Maybe<Scalars['String']['output']>;
 };
+
+/** The channels where a yes belongs to an address or a number, account or not. */
+export type ConsentAddressChannel =
+  | 'EMAIL'
+  | 'WHATSAPP';
+
+/** How somebody gave the team their answer. */
+export type ConsentProofSource =
+  | 'CHAT'
+  | 'EMAIL_REPLY'
+  | 'EVENT'
+  | 'FORM'
+  | 'IN_PERSON'
+  | 'OTHER'
+  | 'PHONE_CALL';
 
 export type ContactEntryInput = {
   /** The phone-book name, shown when the account's own name is blank. */
@@ -27438,7 +27493,7 @@ export type MailPreferenceLog = {
   source_detail: Scalars['String']['output'];
   /**
    * What the person did: SIGNUP, SETTINGS, SETTINGS_ALL, UNSUBSCRIBE_LINK,
-   * UNSUBSCRIBE_LINK_ALL or REPLY_KEYWORD. Empty on changes made before it was recorded.
+   * UNSUBSCRIBE_LINK_ALL, REPLY_KEYWORD or TEAM_RECORDED. Empty on changes made before it was recorded.
    */
   trigger: Scalars['String']['output'];
   user_id?: Maybe<Scalars['ID']['output']>;
@@ -32244,6 +32299,8 @@ export type Mutation = {
   /** Re-read AiSensy and cache each template's category, which sets the rate. */
   reconcileWhatsappScenarios: WaScenarioBoard;
   recordActivePing: Scalars['Boolean']['output'];
+  /** Marketing team: write down a yes or no somebody gave, with the proof. A yes is refused for anybody who asked to stop. */
+  recordAddressConsent: AddressConsent;
   /** Record a portal interaction (a view, a copy, a script copy) for the prompt's analytics. */
   recordAiPromptEvent: Scalars['Boolean']['output'];
   /** Report what the signed-in member did with an app campaign they were sent. Writes only their own row; false when the campaign or the link is not theirs. */
@@ -39761,6 +39818,11 @@ export type MutationReconcileCrmCallArgs = {
 
 export type MutationRecordActivePingArgs = {
   super_category_slug?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationRecordAddressConsentArgs = {
+  input: RecordConsentInput;
 };
 
 
@@ -56110,6 +56172,8 @@ export type Query = {
   adRequest: AdRequest;
   /** All requests, for the Marketing approval queue. */
   adRequestsTable: AdRequestTablePage;
+  /** Marketing team: where an address or number stands, and every answer on record. */
+  addressConsent: AddressConsent;
   /** Admin console table — every Auto Pod at every stage. */
   adminAutoPodsTable: AutoPodTablePage;
   /** Pods console: every free pod and free venue booking with the host's justification, newest first (filters: pod_type, reason, venue_approval_status, is_active, pod_date_time, created_at). */
@@ -60239,6 +60303,12 @@ export type QueryAdRequestArgs = {
 
 export type QueryAdRequestsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryAddressConsentArgs = {
+  address: Scalars['String']['input'];
+  channel: ConsentAddressChannel;
 };
 
 
@@ -68825,6 +68895,16 @@ export type RecordBankCheck = {
   source: BankRecordSource;
   /** NOT_VERIFIED, IN_PROGRESS, VERIFIED, NAME_MISMATCH or FAILED — for the details saved now. */
   status: Scalars['String']['output'];
+};
+
+export type RecordConsentInput = {
+  /** An email address, or a WhatsApp number with its country code. */
+  address: Scalars['String']['input'];
+  agreed: Scalars['Boolean']['input'];
+  channel: ConsentAddressChannel;
+  /** How you know: where, when and what they said. 10 to 500 characters. */
+  proof: Scalars['String']['input'];
+  proof_source: ConsentProofSource;
 };
 
 export type RecordUserContactActionInput = {
@@ -93849,7 +93929,7 @@ export type WaPreferenceLog = {
   /** The surface the change was made from. Empty on changes made before it was recorded. */
   source: Scalars['String']['output'];
   source_detail: Scalars['String']['output'];
-  /** What the person did: SIGNUP, SETTINGS, SETTINGS_ALL or REPLY_KEYWORD. Empty when not recorded. */
+  /** What the person did: SIGNUP, SETTINGS, SETTINGS_ALL, REPLY_KEYWORD or TEAM_RECORDED. Empty when not recorded. */
   trigger: Scalars['String']['output'];
   user_id?: Maybe<Scalars['ID']['output']>;
   /** The account behind the number, when there is one. */

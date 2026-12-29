@@ -543,6 +543,11 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
     ]),
   ],
   [
+    'marketing',
+    // Campaigns › Consent looks up and records a yes to marketing, which Communications' module keeps.
+    new Set(['MUTATION:recordAddressConsent', 'QUERY:addressConsent']),
+  ],
+  [
     'mcp',
     // Names the person behind a call.
     new Set([

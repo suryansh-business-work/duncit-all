@@ -1175,6 +1175,7 @@ export {
   type CommTranslate,
 } from './comm-preference';
 export {
+  asksForMarketingAnswer,
   marketingConsentNote,
   marketingConsentSentence,
   needsMarketingAnswer,

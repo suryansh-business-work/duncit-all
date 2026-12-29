@@ -112,6 +112,9 @@ export interface CampaignAudienceCheck {
   no_account: number;
   push: { device: CampaignDevice; count: number }[];
   without_push: number;
+  /** Email and WhatsApp: of those reached, who said yes to marketing and who never answered. */
+  consented: number;
+  without_consent: number;
   /** WhatsApp: how many of the people reached have a name, have none, and get a fallback for something. */
   named: number;
   unnamed: number;
@@ -588,6 +591,8 @@ export const CAMPAIGN_AUDIENCE_CHECK = gql`
         count
       }
       without_push
+      consented
+      without_consent
       named
       unnamed
       fallbacks

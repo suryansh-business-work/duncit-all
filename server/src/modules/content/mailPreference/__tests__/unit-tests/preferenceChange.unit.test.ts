@@ -1,6 +1,6 @@
 /** What a preference change is recorded as: the ref a link carries, and the fields an event row keeps. */
 import { Kind, parse } from 'graphql';
-import { OPT_OUT_REASONS, changeFields, cleanPreferenceRef, parsePreferenceRef } from '../../preferenceChange';
+import { NO_PROOF, OPT_OUT_REASONS, changeFields, cleanPreferenceRef, parsePreferenceRef } from '../../preferenceChange';
 import { mailPreferenceTypeDefs } from '../../mailPreference.schema';
 
 const LONGEST = 'x'.repeat(80);
@@ -61,11 +61,17 @@ describe('changeFields', () => {
     expect(changeFields({ trigger: 'UNSUBSCRIBE_LINK', ref: ' template:welcome ', confirm: true })).toEqual({
       trigger: 'UNSUBSCRIBE_LINK',
       ref: 'template:welcome',
+      ...NO_PROOF,
     });
   });
 
   it('records an unknown change as empty, and drops a mangled ref without losing the trigger', () => {
-    expect(changeFields({})).toEqual({ trigger: '', ref: '' });
-    expect(changeFields({ trigger: 'SETTINGS', ref: 'javascript:alert(1)' })).toEqual({ trigger: 'SETTINGS', ref: '' });
+    expect(changeFields({})).toEqual({ trigger: '', ref: '', ...NO_PROOF });
+    expect(changeFields({ trigger: 'SETTINGS', ref: 'javascript:alert(1)' })).toEqual({ trigger: 'SETTINGS', ref: '', ...NO_PROOF });
+  });
+
+  it('keeps the proof of an answer the team recorded', () => {
+    const record = { proof_source: 'EVENT' as const, proof: 'Signed the sheet at the desk', recorded_by: 'u1' };
+    expect(changeFields({ trigger: 'TEAM_RECORDED', record })).toEqual({ trigger: 'TEAM_RECORDED', ref: '', ...record });
   });
 });

@@ -138,7 +138,7 @@ export const waAutomationTypeDefs = gql`
     "The surface the change was made from. Empty on changes made before it was recorded."
     source: String!
     source_detail: String!
-    "What the person did: SIGNUP, SETTINGS, SETTINGS_ALL or REPLY_KEYWORD. Empty when not recorded."
+    "What the person did: SIGNUP, SETTINGS, SETTINGS_ALL, REPLY_KEYWORD or TEAM_RECORDED. Empty when not recorded."
     trigger: String!
     "Why, as a PreferenceOptOutReason key. Empty when they did not say."
     reason: String!

@@ -14,6 +14,7 @@ vi.mock('react-router', async () => {
 // exposes an interaction (e.g. vibe onSelect) to drive HomePage state.
 vi.mock('../HomeSkeleton', () => ({ default: () => <div>skeleton</div> }));
 vi.mock('../HomeStatusRail', () => ({ default: () => <div>status-rail</div> }));
+vi.mock('../MarketingAskBanner', () => ({ default: () => null }));
 vi.mock('../HomeFeaturedPods', () => ({
   // The nearby total rides into the featured rail (its See-all card owns the
   // count now), and so does whether a chip/filter has narrowed the rails.

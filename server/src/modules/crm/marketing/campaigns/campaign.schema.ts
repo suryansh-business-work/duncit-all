@@ -92,6 +92,8 @@ export const campaignTypeDefs = /* GraphQL */ `
     "Somebody else in the audience has the same address, number or account."
     DUPLICATE
     OPTED_OUT
+    "Has not said yes to marketing, while the campaign settings require it."
+    NO_CONSENT
     "Flagged in the CRM as not to be put in campaigns."
     DO_NOT_CAMPAIGN
     "Already had this week's marketing messages."
@@ -222,6 +224,10 @@ export const campaignTypeDefs = /* GraphQL */ `
     list_name: String!
     list_kind: AudienceListKind
     list_mode: AudienceListMode
+    "Email and WhatsApp: of the people reached, how many have said yes to marketing."
+    consented: Int!
+    "Email and WhatsApp: how many of them have not."
+    without_consent: Int!
     "Everybody in the audience."
     total: Int!
     "Whoever this channel will reach."
@@ -591,6 +597,8 @@ export const campaignTypeDefs = /* GraphQL */ `
   }
 
   type CampaignSettings {
+    "Email and WhatsApp campaigns go only to those who said yes."
+    require_consent: Boolean!
     "Hold marketing messages between these times, in the admin's time zone."
     quiet_enabled: Boolean!
     quiet_from: String!
@@ -621,6 +629,7 @@ export const campaignTypeDefs = /* GraphQL */ `
 
   "Every field is optional: one left out keeps its value."
   input CampaignSettingsInput {
+    require_consent: Boolean
     quiet_enabled: Boolean
     quiet_from: String
     quiet_to: String

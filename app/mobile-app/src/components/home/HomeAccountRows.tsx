@@ -2,14 +2,16 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import { Reveal } from '@/animations/Reveal';
+import { MarketingAskBanner } from '@/components/home/MarketingAskBanner';
 import { VerifyEmailBanner } from '@/components/home/VerifyEmailBanner';
 import { StatusRail } from '@/components/status/StatusRail';
 import { useMe } from '@/hooks/useMe';
 import type { RootStackParamList } from '@/navigation/types';
 
 /**
- * Home's rows about the member: the stories rail (theirs first) and, while
- * their email is unverified, the banner that opens Profile to verify it.
+ * Home's rows about the member: the stories rail (theirs first), the banner that
+ * opens Profile while their email is unverified, and the one-time ask about
+ * offers and news.
  */
 export function HomeAccountRows() {
   const me = useMe().data?.me;
@@ -25,6 +27,12 @@ export function HomeAccountRows() {
         verified={!!me?.is_email_verified}
         onPress={() => navigation.navigate('Profile', { verifyEmail: true })}
       />
+      {me?.user_id ? (
+        <MarketingAskBanner
+          userId={me.user_id}
+          onChoose={() => navigation.navigate('MarketingPreference')}
+        />
+      ) : null}
     </>
   );
 }

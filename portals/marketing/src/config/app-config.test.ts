@@ -56,6 +56,7 @@ describe('Marketing sidebar', () => {
       '/automation/agents',
       '/campaigns',
       '/audience',
+      '/campaigns/consent',
       '/campaigns/email',
       '/campaigns/whatsapp',
       '/campaigns/app/notifications',
@@ -98,6 +99,7 @@ describe('Marketing sidebar', () => {
     expect(campaigns?.children?.map((child) => [child.labelKey, child.icon])).toEqual([
       ['shell.nav.dashboard', 'dashboard'],
       ['shell.nav.audiences', 'personSearch'],
+      ['shell.nav.marketingConsent', 'rule'],
       ['shell.nav.emailsCampaign', 'email'],
       ['shell.nav.whatsappCampaign', 'whatsapp'],
       ['shell.nav.appCampaign', 'installMobile'],
@@ -133,7 +135,7 @@ describe('Marketing sidebar', () => {
     const all = of(MARKETING_NAV);
     expect(of(buildNav([role]))?.children?.map((child) => child.labelKey)).toEqual(only ?? all?.children?.map((child) => child.labelKey));
     // The shared list itself is never trimmed.
-    expect(all?.children).toHaveLength(8);
+    expect(all?.children).toHaveLength(9);
   });
 
   it('gives Ads and the link tools sections of their own', () => {

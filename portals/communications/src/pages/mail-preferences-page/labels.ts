@@ -11,6 +11,7 @@ const triggers = (t: T): Record<string, string> => ({
   UNSUBSCRIBE_LINK: t('mailPreference.analytics.trigger.unsubscribeLink'),
   UNSUBSCRIBE_LINK_ALL: t('mailPreference.analytics.trigger.unsubscribeLinkAll'),
   REPLY_KEYWORD: t('mailPreference.analytics.trigger.replyKeyword'),
+  TEAM_RECORDED: t('mailPreference.analytics.trigger.teamRecorded'),
 });
 
 const sources = (t: T): Record<string, string> => ({
@@ -59,5 +60,5 @@ export const actionLabel = (t: T, enabled: boolean): string =>
 export const receivesLabel = (t: T, enabled: boolean): string =>
   enabled ? t('mailPreference.analytics.details.on') : t('mailPreference.analytics.details.off');
 
-export const MAIL_TRIGGERS = ['SIGNUP', 'SETTINGS', 'SETTINGS_ALL', 'UNSUBSCRIBE_LINK', 'UNSUBSCRIBE_LINK_ALL'] as const;
-export const WA_TRIGGERS = ['SIGNUP', 'SETTINGS', 'SETTINGS_ALL', 'REPLY_KEYWORD'] as const;
+export const MAIL_TRIGGERS = ['SIGNUP', 'SETTINGS', 'SETTINGS_ALL', 'UNSUBSCRIBE_LINK', 'UNSUBSCRIBE_LINK_ALL', 'TEAM_RECORDED'] as const;
+export const WA_TRIGGERS = ['SIGNUP', 'SETTINGS', 'SETTINGS_ALL', 'REPLY_KEYWORD', 'TEAM_RECORDED'] as const;

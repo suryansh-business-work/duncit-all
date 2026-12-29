@@ -1002,6 +1002,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       appReleases: 'App Releases',
       approvals: 'Approvals',
       audiences: 'Audiences',
+      marketingConsent: 'Consent',
       newChat: 'New Chat',
       chats: 'Chats',
       mediaManager: 'Media Manager',

@@ -1,3 +1,4 @@
+import { agreedAddresses } from '@modules/content/marketingConsent/agreedAddresses';
 import { WaPreferenceModel } from '@modules/platform/whatsapp/waPreference.model';
 import { WaMessageLogModel } from '@modules/platform/whatsapp/waMessageLog.model';
 import { WaUserLeadModel } from '@modules/crm/whatsapp/whatsapp.model';
@@ -6,6 +7,7 @@ import { WaCampaignRecipientModel } from '../../waCampaignRecipient.model';
 import { asAccount, CAMPAIGN_VARIABLES, fillParams } from '../../waCampaign.recipients';
 import { NOBODY_BY_HAND, standing, type ByHand } from '../campaignByHand';
 import type { CampaignPerson, IsExcluded } from '../campaignPeople';
+import { campaignSettings } from '../campaignSettings.service';
 import { DAY_MS, type SkipReason } from '../campaign.types';
 import { askInChunks, heldBy, skipped, type Planned, type ReachPlan, type Skipped } from './reach.types';
 
@@ -108,11 +110,18 @@ export async function whatsappPlan(people: readonly CampaignPerson[], options: W
     else wanted.set(person.whatsapp, planned);
   }
   const numbers = [...wanted.keys()];
-  const [out, stopped, over] = await Promise.all([optedOut(numbers), stoppedNumbers(numbers), capped(numbers, options.cap)]);
+  const { require_consent } = await campaignSettings();
+  const [out, stopped, over, agreed] = await Promise.all([
+    optedOut(numbers),
+    stoppedNumbers(numbers),
+    capped(numbers, options.cap),
+    require_consent ? agreedAddresses('WHATSAPP', numbers) : null,
+  ]);
   const leftOut = ({ person, address }: Planned): SkipReason | null => {
     const reasons = [
       out.has(address) && 'OPTED_OUT',
       stopped.has(address) && 'DO_NOT_CAMPAIGN',
+      agreed && !agreed.has(address) && 'NO_CONSENT',
       options.seen?.has(address) && 'EARLIER_RUN',
       over.has(address) && 'WEEKLY_CAP',
       options.params && !paramsFor(person, options.params) && 'MISSING_VARIABLE',

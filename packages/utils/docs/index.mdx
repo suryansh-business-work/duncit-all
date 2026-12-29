@@ -6406,7 +6406,9 @@ Word it with `scheduleChangeCopy` from `@duncit/i18n`.
 What mWeb's Offers and news page and the app's twin screen say about one channel (`EMAIL`, `WHATSAPP`,
 `PUSH`). `marketingConsentSentence(t, channel)` is the sentence a yes agrees to: the server stores the same
 key's text and its version, so never build another one. `needsMarketingAnswer(row)` is true for a channel that
-is on from before anybody was asked. `marketingConsentNote(t, row, formatDate)` is the line under the switch.
+is on from before anybody was asked. `asksForMarketingAnswer(rows)` says whether any channel still needs one:
+the one-time banner on Home (mWeb and the app) shows while it is true. `marketingConsentNote(t, row, formatDate)`
+is the line under the switch.
 
 ## Mandatory and optional place charges — `pod-place-charges`
 

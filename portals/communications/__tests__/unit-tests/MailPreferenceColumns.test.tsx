@@ -52,7 +52,7 @@ describe('email change-log columns', () => {
     expect(valueOf(columns, 'reason', row)).toBe('—');
   });
 
-  it('filters by the categories in the report and by the ways an email can be stopped', () => {
+  it('filters by the categories in the report and by the ways an email answer can change', () => {
     expect(optionsOf(columns, 'category')).toEqual(['Marketing', 'Activity']);
     expect(optionsOf(columns, 'trigger')).toEqual([
       'The box on the sign-up form',
@@ -60,6 +60,7 @@ describe('email change-log columns', () => {
       'The switch for everything in settings',
       'The unsubscribe link in an email',
       'Unsubscribe from everything, from an email',
+      'Recorded by the Duncit team',
     ]);
     expect(optionsOf(columns, 'reason')).toEqual([
       'Too many messages', 'Not useful to me', 'I never asked for these', 'Privacy', 'Something else',
@@ -108,6 +109,7 @@ describe('WhatsApp change-log columns', () => {
       'One switch in settings',
       'The switch for everything in settings',
       'A STOP or START reply on WhatsApp',
+      'Recorded by the Duncit team',
     ]);
   });
 

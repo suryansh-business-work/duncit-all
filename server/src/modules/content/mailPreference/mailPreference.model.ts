@@ -1,7 +1,7 @@
 import mongoose, { Schema, type Document } from 'mongoose';
 import { EMAIL_CATEGORIES } from '@services/email/email.provider';
 import { EMAIL_LOG_SOURCES, type EmailLogSource } from '@modules/content/emailLog/emailLog.model';
-import { OPT_OUT_REASONS, PREFERENCE_TRIGGERS, type OptOutReason, type PreferenceTrigger } from './preferenceChange';
+import { CONSENT_PROOF_SOURCES, OPT_OUT_REASONS, PREFERENCE_TRIGGERS, type ConsentProofSource, type OptOutReason, type PreferenceTrigger } from './preferenceChange';
 
 /**
  * What one address has asked NOT to receive.
@@ -66,6 +66,10 @@ export interface IMailPreferenceEvent extends Document {
   /** Marketing only: the words they said yes to, and their fingerprint. Empty on a no, and where none were shown. */
   wording: string;
   wording_version: string;
+  /** Only on an answer the team recorded: how it was given, the evidence, and who wrote it down. */
+  proof_source: ConsentProofSource | '';
+  proof: string;
+  recorded_by: string;
   created_at: Date;
 }
 
@@ -83,6 +87,9 @@ const mailPreferenceEventSchema = new Schema<IMailPreferenceEvent>(
     ref: { type: String, default: '' },
     wording: { type: String, default: '' },
     wording_version: { type: String, default: '' },
+    proof_source: { type: String, enum: [...CONSENT_PROOF_SOURCES, ''], default: '' },
+    proof: { type: String, default: '' },
+    recorded_by: { type: String, default: '' },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: false } }
 );

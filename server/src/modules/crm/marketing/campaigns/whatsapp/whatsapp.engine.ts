@@ -57,6 +57,7 @@ const REASON: Readonly<Partial<Record<SkipReason, string>>> = {
   NO_NUMBER: 'No WhatsApp number with a country code',
   INVALID_NUMBER: INVALID_NUMBER_REASON,
   NOT_ON_WHATSAPP: 'This number is not on WhatsApp',
+  NO_CONSENT: 'Has not said yes to marketing',
   NO_NAME: 'No name on the account',
   DUPLICATE: 'Somebody else in this audience has the same number',
   OPTED_OUT: 'Recipient opted out of marketing WhatsApp',

@@ -8,7 +8,7 @@ import type { CampaignSettings } from '../queries';
 
 /** The tabs, each with the settings it saves. */
 export const SECTION_FIELDS = {
-  general: ['quiet_enabled', 'quiet_from', 'quiet_to', 'attribution_days', 'utm_enabled'],
+  general: ['quiet_enabled', 'quiet_from', 'quiet_to', 'attribution_days', 'utm_enabled', 'require_consent'],
   email: ['email_per_minute', 'email_cap_count', 'email_cap_days', 'email_reply_to', 'email_test_to'],
   whatsapp: ['whatsapp_per_minute', 'whatsapp_block_low_wallet', 'whatsapp_low_wallet'],
   app: ['app_per_minute', 'app_devices', 'popup_days'],
@@ -60,6 +60,7 @@ export const campaignSettingsSchema = (t: T) =>
       quiet_to: clock(t),
       attribution_days: numberField(t, 'attribution_days'),
       utm_enabled: z.boolean(),
+      require_consent: z.boolean(),
       email_per_minute: numberField(t, 'email_per_minute'),
       email_cap_count: numberField(t, 'email_cap_count'),
       email_cap_days: numberField(t, 'email_cap_days'),

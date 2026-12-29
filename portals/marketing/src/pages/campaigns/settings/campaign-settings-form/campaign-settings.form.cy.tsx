@@ -26,6 +26,7 @@ const settings: CampaignSettings = {
   popup_days: 7,
   social_sync_hours: 6,
   social_insight_days: 60,
+  require_consent: false,
 };
 
 const problems = (over: Partial<CampaignSettingsValues>): Record<string, string> => {

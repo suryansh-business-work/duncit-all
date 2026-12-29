@@ -27,6 +27,10 @@ export function marketingConsentSentence(t: CommTranslate, channel: MarketingCha
 /** On, with no yes on record: the one state that asks them to answer. */
 export const needsMarketingAnswer = (row: MarketingConsentState): boolean => row.reachable && row.enabled && !row.agreed;
 
+/** Whether any channel is still waiting for their yes or no: when to ask them. */
+export const asksForMarketingAnswer = (rows: readonly MarketingConsentState[] | null | undefined): boolean =>
+  rows?.some(needsMarketingAnswer) ?? false;
+
 /** The line under the sentence. Empty when the switch already says everything. */
 export function marketingConsentNote(t: CommTranslate, row: MarketingConsentState, formatDate: (iso: string) => string): string {
   if (!row.reachable) return row.channel === 'EMAIL' ? t('privacy.marketing.noEmail') : t('privacy.marketing.noNumber');

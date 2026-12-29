@@ -267,6 +267,8 @@ const CONFIRM_FIELDS = new Set([
   'replayAisensyWebhook',
   // How every campaign runs from then on, and what a WhatsApp message is costed at.
   'updateCampaignSettings',
+  // Somebody else's yes or no to marketing, on the team's word.
+  'recordAddressConsent',
   'updateWhatsappRates',
   'applyObservedWhatsappRates',
   'sendLocationLaunchMessage',

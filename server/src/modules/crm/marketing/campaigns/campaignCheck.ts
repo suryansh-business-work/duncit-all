@@ -1,4 +1,5 @@
 import { GraphQLError } from 'graphql';
+import { agreedAddresses } from '@modules/content/marketingConsent/agreedAddresses';
 import { AudienceListModel } from '../audienceList.model';
 import { marketingWeeklyCap } from '../waMarketingCap';
 import { foundCounts } from '../contactMap/contactMap.people';
@@ -36,6 +37,8 @@ export interface AudienceCheck extends WhatsappDetails {
   list_mode: string | null;
   total: number;
   reachable: number;
+  consented: number;
+  without_consent: number;
   /** Of whoever is reached, the people put back by hand. */
   forced: number;
   skips: { reason: SkipReason; count: number }[];
@@ -89,6 +92,14 @@ export async function planAudience(input: CheckInput) {
   return { clean, people, byHand, ...(await planFor(input, people, { isExcluded, byHand })) };
 }
 
+/** Of those a message would reach, how many have said yes. Only email and WhatsApp write to an address. */
+async function consentCounts(channel: CampaignChannel, send: ReachPlan['send']) {
+  if (channel !== 'EMAIL' && channel !== 'WHATSAPP') return { consented: 0, without_consent: 0 };
+  const agreed = await agreedAddresses(channel, send.map((planned) => planned.address));
+  const consented = send.filter((planned) => agreed.has(planned.address)).length;
+  return { consented, without_consent: send.length - consented };
+}
+
 export async function checkAudience(input: CheckInput): Promise<AudienceCheck> {
   const { clean, people, byHand, plan, details, app } = await planAudience(input);
   const list = clean.list_id ? await AudienceListModel.findById(clean.list_id).select('name kind mode').lean<{ name: string; kind?: string; mode?: string }>() : null;
@@ -99,6 +110,7 @@ export async function checkAudience(input: CheckInput): Promise<AudienceCheck> {
     list_mode: list ? (list.mode ?? 'LIVE') : null,
     total: people.length,
     reachable: plan.send.length,
+    ...(await consentCounts(input.channel, plan.send)),
     forced: plan.send.filter(({ person }) => byHand.isForced(person)).length,
     skips: skipCounts(plan.skip),
     found: foundCounts(plan.send),

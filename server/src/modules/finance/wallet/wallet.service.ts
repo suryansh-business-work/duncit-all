@@ -26,6 +26,7 @@ import { UserModel } from '@modules/access/user/user.model';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { withTransaction } from '@utils/mongoTransaction';
 import { allocateWithdrawal, consumedByRelease, type PodCredit } from './withdrawal-allocation';
+import { creditWallet, debitWallet } from '@modules/finance/ledger/moneyLedger';
 import { withdrawalStatePub } from '@modules/finance/payout/withdrawal.state';
 import { round2 } from '@utils/money';
 
@@ -329,23 +330,6 @@ async function ensureWallet(userId: string, currency: string) {
 }
 
 /**
- * Atomic, overdraw-safe debit. The floor rides in the filter as well as in the
- * eligibility guard so two concurrent requests cannot both pass the read and
- * leave the balance under the minimum.
- */
-async function debitWallet(userId: string, amount: number, minimum: number, session: ClientSession | undefined) {
-  const wallet = await WalletModel.findOneAndUpdate(
-    { user_id: new Types.ObjectId(userId), balance: { $gte: Math.max(amount, minimum) } },
-    { $inc: { balance: -amount } },
-    { new: true, session }
-  );
-  if (!wallet) {
-    throw new GraphQLError('Insufficient wallet balance', { extensions: { code: 'BAD_USER_INPUT' } });
-  }
-  return wallet;
-}
-
-/**
  * Hands money from a withdrawal back to the wallet, with its ledger row: all of
  * it for a rejection, or only the part not approved for a partial approval
  * (`amount`, with its own `label`).
@@ -356,30 +340,20 @@ export async function refundWithdrawal(
   session: ClientSession | undefined,
   opts: { amount?: number; label?: string } = {}
 ) {
-  const refund = round2(opts.amount ?? doc.amount);
-  const wallet = await WalletModel.findOneAndUpdate(
-    { user_id: doc.user_id },
-    { $inc: { balance: refund } },
-    { new: true, upsert: true, setDefaultsOnInsert: true, session }
-  );
-  await WalletTransactionModel.create(
-    [
-      {
-        user_id: doc.user_id,
-        type: 'CREDIT',
-        amount: refund,
-        balance_after: round2(wallet!.balance),
-        source: 'WITHDRAWAL_REVERSAL',
-        // Clamped to the transaction's own 300-char `reason` limit: a 500-char
-        // reject reason made this insert fail validation AFTER the wallet had
-        // already been credited, leaving the row PENDING with the money back —
-        // and every retry credited it again.
-        reason: clean(`${opts.label ?? 'Withdrawal rejected'}: ${reason}`, 300),
-        withdrawal_id: doc.withdrawal_id,
-      },
-    ],
-    { session }
-  );
+  await creditWallet({
+    userId: doc.user_id,
+    amount: round2(opts.amount ?? doc.amount),
+    row: {
+      source: 'WITHDRAWAL_REVERSAL',
+      // Clamped to the transaction's own 300-char `reason` limit: a 500-char
+      // reject reason made this insert fail validation AFTER the wallet had
+      // already been credited, leaving the row PENDING with the money back —
+      // and every retry credited it again.
+      reason: clean(`${opts.label ?? 'Withdrawal rejected'}: ${reason}`, 300),
+      withdrawal_id: doc.withdrawal_id,
+    },
+    session,
+  });
 }
 
 export const walletService = {
@@ -406,26 +380,18 @@ export const walletService = {
         );
         if (exists) return;
       }
-      const wallet = await WalletModel.findOneAndUpdate(
-        { user_id: new Types.ObjectId(userId) },
-        { $inc: { balance: value }, $setOnInsert: { currency_symbol: fs.currency_symbol } },
-        { upsert: true, new: true, setDefaultsOnInsert: true, session }
-      );
-      await WalletTransactionModel.create(
-        [
-          {
-            user_id: new Types.ObjectId(userId),
-            type: 'CREDIT',
-            amount: value,
-            balance_after: round2(wallet!.balance),
-            source: 'POD_COMPLETION',
-            reason: opts.reason ?? 'Pod completion payout',
-            pod_id: opts.pod_id ?? null,
-            release_id: opts.release_id ?? null,
-          },
-        ],
-        { session }
-      );
+      await creditWallet({
+        userId: new Types.ObjectId(userId),
+        amount: value,
+        currency: fs.currency_symbol,
+        row: {
+          source: 'POD_COMPLETION',
+          reason: opts.reason ?? 'Pod completion payout',
+          pod_id: opts.pod_id ?? null,
+          release_id: opts.release_id ?? null,
+        },
+        session,
+      });
     }, opts.session);
   },
 
@@ -507,8 +473,14 @@ export const walletService = {
     // The debit, the withdrawal record and its DEBIT ledger row are one unit: a
     // failure after the debit must not leave the balance reduced with no
     // withdrawal for Finance to pay or reject.
+    const withdrawal_id = withdrawalId();
     const doc = await withTransaction(async (session) => {
-      const wallet = await debitWallet(userId, amount, minimum, session);
+      // The minimum is checked again by the write itself: two requests at once
+      // cannot both pass the read above and leave the balance under it.
+      const row = { source: 'WITHDRAWAL', reason: 'Withdrawal requested', withdrawal_id } as const;
+      if (!(await debitWallet({ userId: new Types.ObjectId(userId), amount, floor: minimum, row, session }))) {
+        throw new GraphQLError('Insufficient wallet balance', { extensions: { code: 'BAD_USER_INPUT' } });
+      }
       // Which pods this money came from, decided here and frozen on the record.
       // Read AFTER the debit succeeded so a request that lost the balance race
       // never consumes credits, and never re-derived afterwards.
@@ -516,7 +488,7 @@ export const walletService = {
       const [created] = await WalletWithdrawalModel.create(
         [
           {
-            withdrawal_id: withdrawalId(),
+            withdrawal_id,
             user_id: new Types.ObjectId(userId),
             allocations,
             beneficiary_name: name || user?.auth?.email || 'Host',
@@ -529,20 +501,6 @@ export const walletService = {
             ifsc_code: method === 'UPI' ? '' : clean(account.ifsc_code, 20),
             upi_id: method === 'UPI' ? clean(account.upi_id, 120) : '',
             scheduled_for: payoutCycleOf(fs, { role, choice: payoutChoiceOf(user) }).next_payout_at,
-          },
-        ],
-        { session }
-      );
-      await WalletTransactionModel.create(
-        [
-          {
-            user_id: new Types.ObjectId(userId),
-            type: 'DEBIT',
-            amount,
-            balance_after: round2(wallet.balance),
-            source: 'WITHDRAWAL',
-            reason: 'Withdrawal requested',
-            withdrawal_id: created.withdrawal_id,
           },
         ],
         { session }

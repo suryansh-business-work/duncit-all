@@ -9,6 +9,7 @@ import {
 } from './coin.model';
 import { coinSettingsService } from './coin.settings.service';
 import { consumeLots, expiringLot, nextExpiry, type CoinLotFields } from './coin.expiry';
+import { creditCoins, debitCoins, debitCoinsUpTo } from '@modules/finance/ledger/moneyLedger';
 import { UserModel } from '@modules/access/user/user.model';
 import { withTransaction } from '@utils/mongoTransaction';
 import type { PaymentTargetType } from '@modules/finance/payment/payment.model';
@@ -68,15 +69,7 @@ async function creditOnce(
 ): Promise<number> {
   return withTransaction(async (session) => {
     if (await CoinTransactionModel.exists(key).session(session ?? null)) return 0;
-    const balance = await CoinBalanceModel.findOneAndUpdate(
-      { user_id: userId },
-      { $inc: { balance: value, lifetime_earned: opts.earned ? value : 0 } },
-      { upsert: true, new: true, setDefaultsOnInsert: true, session }
-    );
-    await CoinTransactionModel.create(
-      [{ user_id: userId, type: 'CREDIT', amount: value, balance_after: balance.balance, ...row }],
-      { session }
-    );
+    await creditCoins({ userId, amount: value, row, earned: opts.earned, session });
     return value;
   }, opts.session);
 }
@@ -375,35 +368,15 @@ export const coinService = {
     return withTransaction(async (session) => {
       // Already redeemed for this payment: the coins ARE spent for it, so this is a success.
       if (await CoinTransactionModel.exists(spent).session(session ?? null)) return true;
-      // `balance: { $gte: value }` is the whole guard — a checkout that raced
-      // another one to the same coins simply does not match, and the caller is
-      // told so it can roll the discount back with the rest of the sale.
-      const balance = await CoinBalanceModel.findOneAndUpdate(
-        { user_id: userId, balance: { $gte: value } },
-        { $inc: { balance: -value } },
-        { new: true, session }
-      );
-      if (!balance) {
+      // A checkout that raced another one to the same coins gets nothing, and the
+      // caller is told so it can roll the discount back with the rest of the sale.
+      const row = { ...spent, reason: opts.reason, earn_pct: 0, spend_amount: 0 };
+      if (!(await debitCoins({ userId, amount: value, row, session }))) {
         logs.server.warn('coin', 'redeemForPayment', {
           msg: 'Coin redemption failed — balance moved after checkout was priced',
         });
         return false;
       }
-      await CoinTransactionModel.create(
-        [
-          {
-            ...spent,
-            user_id: userId,
-            type: 'DEBIT',
-            amount: value,
-            balance_after: balance.balance,
-            reason: opts.reason,
-            earn_pct: 0,
-            spend_amount: 0,
-          },
-        ],
-        { session }
-      );
       await consumeLots(userId, value, session);
       return true;
     }, opts.session);
@@ -499,31 +472,10 @@ export const coinService = {
     return withTransaction(async (session) => {
       const first = await CoinTransactionModel.findOne(revoke, { amount: 1 }, { session }).lean();
       if (first) return first.amount;
-      const before = await CoinBalanceModel.findOneAndUpdate(
-        { user_id: userId },
-        [{ $set: { balance: { $max: [0, { $subtract: ['$balance', value] }] } } }],
-        { new: false, projection: { balance: 1 }, session }
-      ).lean();
-      const held = before?.balance ?? 0;
-      const taken = Math.min(Math.floor(held), value);
-      // Nothing held, nothing taken — and no zero-coin row for the ledger to
-      // explain. The request records the whole amount as the shortfall.
-      if (taken <= 0) return 0;
-      await CoinTransactionModel.create(
-        [
-          {
-            ...revoke,
-            user_id: userId,
-            type: 'DEBIT',
-            amount: taken,
-            balance_after: held - taken,
-            reason: opts.reason,
-            earn_pct: 0,
-            spend_amount: 0,
-          },
-        ],
-        { session }
-      );
+      const row = { ...revoke, reason: opts.reason, earn_pct: 0, spend_amount: 0 };
+      const taken = await debitCoinsUpTo({ userId, amount: value, row, session });
+      // Nothing held, nothing taken. The request records the whole amount as the shortfall.
+      if (taken === 0) return 0;
       // The revoked coins come out of the soonest-expiring lots, the same way a
       // checkout spends them, so the expiry sweep never lapses coins already gone.
       await consumeLots(userId, taken, session);
@@ -573,36 +525,10 @@ export const coinService = {
     // draws the lots down the same way a checkout does.
     const lot = grant ? await expiringLot(value) : {};
     const balance = await withTransaction(async (session) => {
-      // The deduct is a single guarded update for the same reason the redemption
-      // is: read-then-write lets two admins both pass the check and overdraw.
-      const moved = grant
-        ? await CoinBalanceModel.findOneAndUpdate(
-            { user_id: userId },
-            { $inc: { balance: value, lifetime_earned: value } },
-            { upsert: true, new: true, setDefaultsOnInsert: true, session }
-          )
-        : await CoinBalanceModel.findOneAndUpdate(
-            { user_id: userId, balance: { $gte: value } },
-            { $inc: { balance: -value } },
-            { new: true, session }
-          );
-      if (!moved) return null;
-      await CoinTransactionModel.create(
-        [
-          {
-            user_id: userId,
-            type: grant ? 'CREDIT' : 'DEBIT',
-            amount: value,
-            balance_after: moved.balance,
-            source: grant ? 'ADMIN_GRANT' : 'ADMIN_DEDUCT',
-            reason,
-            admin_id: new Types.ObjectId(opts.adminId),
-            ...lot,
-          },
-        ],
-        { session }
-      );
-      if (!grant) await consumeLots(userId, value, session);
+      const admin_id = new Types.ObjectId(opts.adminId);
+      if (grant) return creditCoins({ userId, amount: value, row: { source: 'ADMIN_GRANT', reason, admin_id, ...lot }, earned: true, session });
+      const moved = await debitCoins({ userId, amount: value, row: { source: 'ADMIN_DEDUCT', reason, admin_id }, session });
+      if (moved) await consumeLots(userId, value, session);
       return moved;
     });
     if (!balance) {

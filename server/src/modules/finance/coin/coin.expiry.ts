@@ -19,8 +19,9 @@
  */
 import { type ClientSession, type Types } from 'mongoose';
 import { fromZonedTime, toZonedTime } from 'date-fns-tz';
-import { CoinBalanceModel, CoinTransactionModel } from './coin.model';
+import { CoinTransactionModel } from './coin.model';
 import { coinSettingsService } from './coin.settings.service';
+import { debitCoinsUpTo } from '@modules/finance/ledger/moneyLedger';
 import { appDate, getAppTimeZone } from '@utils/app-time';
 import { startClusterJob } from '@utils/clusterJob';
 import { withTransaction } from '@utils/mongoTransaction';
@@ -135,29 +136,8 @@ function expireLot(lotId: Types.ObjectId): Promise<number> {
     ).lean();
     if (!lot) return 0;
 
-    const before = await CoinBalanceModel.findOneAndUpdate(
-      { user_id: lot.user_id },
-      [{ $set: { balance: { $max: [0, { $subtract: ['$balance', lot.remaining] }] } } }],
-      { new: false, projection: { balance: 1 }, session }
-    ).lean();
-    const held = before?.balance ?? 0;
-    const taken = Math.min(lot.remaining, held);
-    if (taken <= 0) return 0;
-
-    await CoinTransactionModel.create(
-      [
-        {
-          user_id: lot.user_id,
-          type: 'DEBIT',
-          amount: taken,
-          balance_after: held - taken,
-          source: 'COIN_EXPIRY',
-          reason: `Unused coins from ${appDate(lot.created_at)} expired`,
-        },
-      ],
-      { session }
-    );
-    return taken;
+    const row = { source: 'COIN_EXPIRY', reason: `Unused coins from ${appDate(lot.created_at)} expired` } as const;
+    return debitCoinsUpTo({ userId: lot.user_id, amount: Number(lot.remaining), row, session });
   });
 }
 

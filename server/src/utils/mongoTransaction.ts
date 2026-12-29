@@ -86,10 +86,14 @@ async function detectTransactionSupport(): Promise<boolean | null> {
   return null;
 }
 
-/** Work in another database that belongs to a transaction and ends the way the transaction ends. Neither may fail. */
+/** Work in another database that belongs to a transaction and ends the way the transaction ends. Only `promise` may fail. */
 export interface Companion {
+  /** Called last, just before the transaction commits. When it fails, the transaction does. */
+  promise(session: ClientSession): Promise<void>;
   commit(): Promise<void>;
   rollback(): Promise<void>;
+  /** The transaction ended with an error, and whether MongoDB kept it may not be known. */
+  unsure(): Promise<void>;
 }
 
 /** The transactions under way here, each with its companion once it has one. */
@@ -111,6 +115,8 @@ export interface TouchedFollower {
   copy(session: ClientSession, records: Touched): Promise<void>;
   /** Records written outside any transaction. Nobody waits for what is done with them, and it may not fail. */
   alone(collection: string, ids: readonly unknown[]): void;
+  /** Whether a write to this collection may only happen together with the other database. */
+  owns(collection: string): Promise<boolean>;
   /** Something was written that nobody can tell the records of: it comes only with the copy that follows MongoDB. */
   left(): void;
 }
@@ -150,12 +156,15 @@ export function touchAlone(collection: string, ids: readonly unknown[]): void {
 /** Whether somebody wants to know what is written outside a transaction. */
 export const followsAlone = (): boolean => follower?.wanted() === true;
 
+/** Whether a write to this collection has to happen in another database too, or not at all. */
+export const isOwned = async (collection: string): Promise<boolean> => (await follower?.owns(collection)) === true;
+
 async function copyTouched(session: ClientSession): Promise<void> {
   const written = touched.get(session);
   await written?.by.copy(session, written.records);
 }
 
-const release = async (session: ClientSession, how: keyof Companion): Promise<void> => {
+const release = async (session: ClientSession, how: Exclude<keyof Companion, 'promise'>): Promise<void> => {
   const companion = companions.get(session);
   companions.set(session, null);
   await companion?.[how]();
@@ -193,6 +202,7 @@ export async function withTransaction<T>(
         touched.delete(current);
         const done = await fn(current);
         await copyTouched(current);
+        await companions.get(current)?.promise(current);
         return done;
       },
       { writeConcern: { w: 'majority' }, readPreference: 'primary' }
@@ -200,10 +210,18 @@ export async function withTransaction<T>(
     await release(session, 'commit');
     return result;
   } finally {
-    await release(session, 'rollback');
+    await release(session, 'unsure');
     companions.delete(session);
     await session.endSession();
   }
+}
+
+/**
+ * Run a write that belongs to no transaction. While another database owns the
+ * collection it gets a transaction of its own, so that both keep it or neither does.
+ */
+export async function writeOwned<T>(collection: string, write: (session?: ClientSession) => Promise<T>): Promise<T> {
+  return (await isOwned(collection)) ? withTransaction(write) : write();
 }
 
 /** Test/bootstrap hook only — forces the next call to probe the topology again. */

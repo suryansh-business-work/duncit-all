@@ -4,8 +4,9 @@ import { logs } from '@observability/log';
 import { accompany, companionOf, followTouched, type Touched } from '@utils/mongoTransaction';
 import { toPaise } from '@utils/money';
 import { financeDb, financeDbConfigured, openFinanceTransaction, paymentsDb, type FinanceTransaction } from './financeDb.client';
-import { brokenRules, copyAlone, copyFromTransaction, lockForWriting } from './financeDb.copy';
+import { brokenRules, copyAlone, copyFromTransaction, keepFromTransaction, lockForWriting } from './financeDb.copy';
 import { UNDOES, type Holder } from './financeDb.ledger';
+import { OWNS, forgetOwner, knownToOwn, learnOwner, newPromise, notePromise, ownerAway, ownsNow, ownsWhileAway, settle } from './financeDb.owner';
 import { postMovement, type Posting } from './financeDb.post';
 import { keepOutcome } from './financeDb.shadow';
 import { COPY_SOURCES } from './financeDb.sources';
@@ -22,6 +23,9 @@ import { COPY_SOURCES } from './financeDb.sources';
  *
  * The other financial records go the same way. There PostgreSQL disagrees when a
  * record breaks a rule of money (`finance.broken_rule`) or does not fit its table.
+ *
+ * While PostgreSQL owns the records (`financeDb.owner.ts`) nothing goes on alone:
+ * what it cannot promise to keep does not happen.
  */
 export const TOGETHER = 'movements written together';
 /** The same for every other financial record a transaction writes. */
@@ -81,6 +85,7 @@ export function askTheSwitchAgain(): void {
   aloneQuietUntil = 0;
   readsQuietUntil = 0;
   behindUntil = 0;
+  forgetOwner();
 }
 
 interface Switches {
@@ -92,6 +97,8 @@ interface Switches {
   records: boolean;
   /** And a transaction that breaks a rule of money does not happen. */
   rules: boolean;
+  /** And neither does one PostgreSQL cannot promise to keep. */
+  owns: boolean;
 }
 
 let counting: Promise<void> = Promise.resolve();
@@ -114,6 +121,8 @@ class Beside {
   private readonly broken: string[] = [];
   private readonly locked = new Set<string>();
   private open = true;
+  /** What PostgreSQL's promise to keep this transaction goes by, once it has given it. */
+  private promised: string | undefined;
 
   constructor(
     private readonly tx: FinanceTransaction,
@@ -153,11 +162,19 @@ class Beside {
       this.differs.push(differs);
       return differs;
     } catch (error) {
-      this.open = false;
-      this.tx.abandon();
-      leaveAlone(error);
+      this.giveUp(error);
       return undefined;
     }
+  }
+
+  /** PostgreSQL has failed: MongoDB goes on alone, or not at all when PostgreSQL owns the records. */
+  private giveUp(error: unknown): void {
+    this.open = false;
+    this.tx.abandon();
+    // Another transaction was in the way in MongoDB, which starts this one again.
+    if (this.on.owns && error instanceof mongoose.mongo.MongoError) throw error;
+    leaveAlone(error);
+    if (this.on.owns) throw ownerAway();
   }
 
   /** Copy the records MongoDB is about to keep. Answers what is wrong with them, if anything. */
@@ -169,37 +186,56 @@ class Beside {
       await this.lock(sources.map(({ collection }) => collection));
       for (const source of sources) {
         const ids = [...(records.get(source.collection) ?? [])];
-        this.broken.push(...(await copyFromTransaction(this.tx.db, source, ids, session)));
+        this.broken.push(...(await (this.on.owns ? keepFromTransaction : copyFromTransaction)(this.tx.db, source, ids, session)));
         written.push(...ids.map(String));
       }
       this.copied = written.length;
       this.broken.push(...(await brokenRules(this.tx.db, written)));
     } catch (error) {
-      this.open = false;
-      this.tx.abandon();
-      leaveAlone(error);
+      this.giveUp(error);
       return undefined;
     }
     return this.broken[0];
   }
 
-  async commit(): Promise<void> {
-    if (!this.open) return;
+  async promise(session: ClientSession): Promise<void> {
+    if (!this.open || !this.on.owns) return;
+    const id = newPromise();
+    await notePromise(id, session);
+    this.promised = id;
     this.open = false;
     try {
-      await this.tx.commit();
+      await this.tx.promise(id);
+    } catch (error) {
+      leaveAlone(error);
+      throw ownerAway();
+    }
+  }
+
+  async commit(): Promise<void> {
+    if (!this.open && !this.promised) return;
+    this.open = false;
+    try {
+      await (this.promised ? settle(this.promised, 'COMMIT') : this.tx.commit());
       awayMs = FIRST_AWAY_MS;
       if (this.written > 0) countLater(TOGETHER, this.differs, this.written);
       if (this.copied > 0) countLater(RECORDS, this.broken, this.copied);
     } catch (error) {
+      // A promise is kept a moment later, by whoever finds it (settleLeftBehind).
       leaveAlone(error);
     }
   }
 
   async rollback(): Promise<void> {
+    if (this.promised) await settle(this.promised, 'ROLLBACK').catch(leaveAlone);
     if (!this.open) return;
     this.open = false;
     await this.tx.rollback();
+  }
+
+  /** A promise stays: the note in MongoDB tells whoever finds it what became of the transaction. */
+  async unsure(): Promise<void> {
+    if (!this.promised) await this.rollback();
   }
 }
 
@@ -262,10 +298,12 @@ async function refuse(session: ClientSession, beside: Beside, differs: string, {
 async function openBeside(): Promise<Beside | null> {
   const tx = await openFinanceTransaction(paymentsDb());
   try {
-    const { rows } = await tx.db.query<{ flow: string; decides: boolean }>('SELECT flow, decides FROM finance.write_switch WHERE together AND flow IN (\'balances\', \'records\')');
+    const { rows } = await tx.db.query<{ flow: string; decides: boolean; owns: boolean }>(`SELECT flow, decides, ${OWNS} AS owns FROM finance.write_switch WHERE together AND flow IN ('balances', 'records')`);
     const balances = rows.find(({ flow }) => flow === 'balances');
     const records = rows.find(({ flow }) => flow === 'records');
-    if (rows.length > 0) return new Beside(tx, { balances: !!balances, decides: !!balances?.decides, records: !!records, rules: !!records?.decides });
+    const owns = !!records?.owns;
+    await learnOwner(owns);
+    if (rows.length > 0) return new Beside(tx, { balances: !!balances, decides: !!balances?.decides, records: !!records, rules: !!records?.decides, owns });
   } catch (error) {
     await tx.rollback();
     throw error;
@@ -279,13 +317,14 @@ async function openBeside(): Promise<Beside | null> {
 async function besideOf(session: ClientSession): Promise<Beside | null> {
   const known = companionOf(session);
   if (known instanceof Beside) return known;
-  if (known !== null || Date.now() < quietUntil) return null;
+  if (known !== null || (Date.now() < quietUntil && !knownToOwn())) return null;
   try {
     const beside = await openBeside();
     if (beside) accompany(session, beside);
     return beside;
   } catch (error) {
     leaveAlone(error);
+    if (await ownsWhileAway()) throw ownerAway();
     return null;
   }
 }
@@ -313,7 +352,8 @@ async function copyWrittenAlone(collection: string, ids: readonly unknown[]): Pr
 }
 
 followTouched({
-  wanted: () => financeDbConfigured() && Date.now() >= quietUntil,
+  wanted: () => financeDbConfigured() && (Date.now() >= quietUntil || knownToOwn()),
+  owns: async (collection) => COPY_SOURCES.some((source) => source.collection === collection) && ownsNow(),
   async copy(session, records) {
     const beside = await besideOf(session);
     if (!beside?.on.records) return;
@@ -355,6 +395,8 @@ export async function writeTogether(session: ClientSession | undefined, holder: 
   if (!beside?.on.balances) return;
   const differs = await beside.write(holder, movement);
   if (!differs || !beside.on.decides) return;
+  // The copy brings nothing PostgreSQL owns: what it does not know yet is on its way to be kept.
+  if (beside.on.owns) return refuse(session, beside, differs);
   // Not a disagreement: MongoDB goes on alone at once, and the copy brings this movement with the ones before it.
   await beside.rollback();
   leftToTheCopy();

@@ -4,7 +4,8 @@ import { requestIdentity } from '@observability/requestIdentity';
 import { addThrough, readThrough } from '@utils/copiedInTransaction';
 import { financeDbConfigured, looksDb } from './financeDb.client';
 import { recordsOf, sayInSql, sourceOf, type Page, type Projection, type Said } from './financeDb.list';
-import { askPostgres } from './financeDb.reports';
+import { knownToOwn, ownsNow } from './financeDb.owner';
+import { askPostgres, type Needs } from './financeDb.reports';
 import type { CopySource } from './financeDb.table';
 import { writesArrived } from './financeDb.together';
 import { facetsOf, hasIdAsText, sayTotals } from './financeDb.totals';
@@ -14,7 +15,10 @@ import type { Filter } from './financeDb.where';
  * While a request only looks (a GraphQL query, never a mutation, a webhook or a
  * job), what it reads of the financial records comes from PostgreSQL. Mongoose
  * goes on doing everything else: it reads the filter, makes the documents and
- * looks up what they refer to. A checkout is a mutation, so it never comes here.
+ * looks up what they refer to. A checkout is a mutation, so it never comes here,
+ * until PostgreSQL owns the records: then every request, webhook and job reads
+ * them there. What is inside a transaction reads MongoDB, where it sees its own
+ * writes; PostgreSQL compares what they were made to with what it has.
  */
 
 type Fields = { [field: string]: Fields | true };
@@ -76,12 +80,21 @@ const isPlain = (options: Options): boolean =>
 /** One dashboard asks more at once than there are connections. A line longer than this is slower than MongoDB. */
 const LONGEST_LINE = 20;
 
+const onlyLooks = (): boolean => requestIdentity.current()?.only_looks === true;
+
+/** The switches that have to be on for this request to read PostgreSQL, or null when it may not. */
+async function needs(): Promise<Needs | null> {
+  if (await ownsNow()) return ['records'];
+  return onlyLooks() ? ['reports', 'records'] : null;
+}
+
 /** The rows PostgreSQL gives, or null when MongoDB is to be asked. */
 async function askFor<Row extends object, Asked extends Said>({ collection }: CopySource, say: () => Asked | null): Promise<{ rows: Row[]; said: Asked } | null> {
   if (looksDb().waitingCount >= LONGEST_LINE || !(await writesArrived())) return null;
   const said = say();
-  if (!said) return null;
-  return askPostgres([collection], ['reports', 'records'], async () => ({ rows: (await looksDb().query<Row>(said.sql, said.values)).rows, said }), looksDb());
+  const switches = said && (await needs());
+  if (!switches) return null;
+  return askPostgres([collection], switches, async () => ({ rows: (await looksDb().query<Row>(said.sql, said.values)).rows, said }), looksDb());
 }
 
 /** Stands where a query has its MongoDB collection, and asks PostgreSQL first. */
@@ -181,11 +194,11 @@ async function workedOut(model: Model<unknown>, stages: readonly PipelineStage[]
   return pipeline && mongoose.connection.db!.aggregate<Records>(pipeline, { allowDiskUse: true }).toArray();
 }
 
-const onlyLooks = (): boolean => requestIdentity.current()?.only_looks === true && financeDbConfigured();
+const looks = (): boolean => financeDbConfigured() && (onlyLooks() || knownToOwn());
 
-/** Sends a query to PostgreSQL when the request it belongs to only looks. */
+/** Sends a query to PostgreSQL when the request it belongs to only looks, or PostgreSQL owns the records. */
 export function lookInPostgres(query: Query<unknown, unknown>): void {
-  if (!onlyLooks()) return;
+  if (!looks()) return;
   const asked = query as unknown as { model: Model<unknown>; mongooseCollection: unknown; getOptions(): { session?: unknown } };
   const source = sourceOf(asked.model);
   if (!source || asked.getOptions().session) return;
@@ -194,7 +207,7 @@ export function lookInPostgres(query: Query<unknown, unknown>): void {
 
 readThrough(lookInPostgres);
 addThrough(async (model: Model<unknown>, totals: Aggregate<unknown[]>) => {
-  const source = onlyLooks() ? sourceOf(model) : undefined;
+  const source = looks() ? sourceOf(model) : undefined;
   // Any other option, such as a session or the order of a language, is MongoDB's to follow.
   const plain = Object.entries(totals.options).every(([name, value]) => name === 'allowDiskUse' || value === undefined);
   if (!source || !plain) return null;

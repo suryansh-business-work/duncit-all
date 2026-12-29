@@ -3,7 +3,7 @@
 #
 # One server per environment, each on its own environment's network alone, so neither can reach the other.
 # Which one this is comes from the file .env beside this one (production.env here); without it, it is staging.
-# MongoDB still owns every record until each money flow is switched.
+# MongoDB owns the records until `owns` is switched on (README.md, "PostgreSQL owns the records").
 #
 # Lives outside deploy/ for the same reason as infra/mongo: a change there rebuilds
 # every image, and no app deploy may recreate a database.
@@ -26,6 +26,9 @@ services:
       - postgres
       - -c
       - max_connections=60
+      # What lets PostgreSQL own the records: a transaction it has promised to keep outlives a crash. The standby needs as many.
+      - -c
+      - max_prepared_transactions=60
       - -c
       - shared_buffers=256MB
       - -c

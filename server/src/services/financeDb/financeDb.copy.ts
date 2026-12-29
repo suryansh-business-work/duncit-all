@@ -62,6 +62,12 @@ const add = (total: CopyResult, one: CopyResult) => {
   total.refused.push(...one.refused);
 };
 
+/** A record as it is kept word for word, and the mark by which two of them are known to be the same. */
+function originalOf(record: MongoRecord): Prepared['originals'][number] {
+  const doc = EJSON.stringify(record, { relaxed: false });
+  return { id: String(record._id), doc, hash: createHash('sha256').update(doc).digest('hex') };
+}
+
 function prepare(source: CopySource, records: readonly MongoRecord[]): Prepared {
   const problems = new Map<string, Problem>();
   const note = (record_id: string, field: string, problem: string) => problems.set(`${record_id} ${field}`, { record_id, field, problem });
@@ -79,10 +85,7 @@ function prepare(source: CopySource, records: readonly MongoRecord[]): Prepared 
       })
     ),
   }));
-  const originals = records.map((record) => {
-    const doc = EJSON.stringify(record, { relaxed: false });
-    return { id: String(record._id), doc, hash: createHash('sha256').update(doc).digest('hex') };
-  });
+  const originals = records.map(originalOf);
   return { ids: originals.map(({ id }) => id), originals, tables, problems: [...problems.values()] };
 }
 
@@ -239,6 +242,36 @@ export async function copyFromTransaction(db: PoolClient, source: CopySource, id
   await lockRecords(db, ids);
   const records = await mongoCollection(source).find({ _id: { $in: ids as Types.ObjectId[] } }, { session }).toArray();
   return (await writeRecords(db, source, records, 'payment')).refused;
+}
+
+const KEPT = prepared('SELECT id, hash FROM restricted.source_document WHERE collection = $1 AND id = ANY ($2)');
+
+/**
+ * Keep these records as the transaction that is writing them leaves them, when
+ * PostgreSQL owns them. The change must have been made to the record PostgreSQL
+ * has: what MongoDB had before this transaction is compared with it, while nobody
+ * else can write either. Lock the collection for writing first.
+ * Answers what is wrong, if anything.
+ */
+export async function keepFromTransaction(db: PoolClient, source: CopySource, ids: readonly unknown[], session: ClientSession): Promise<string[]> {
+  await lockRecords(db, ids);
+  const these = { _id: { $in: ids as Types.ObjectId[] } };
+  const [before, after] = await Promise.all([
+    mongoCollection(source).find(these, { readConcern: { level: 'majority' } }).toArray(),
+    mongoCollection(source).find(these, { session }).toArray(),
+  ]);
+  const { rows } = await db.query<{ id: string; hash: string }>({ ...KEPT, values: [source.collection, ids.map(String)] });
+  const kept = new Map(rows.map(({ id, hash }) => [id, hash]));
+  const had = new Map(before.map(originalOf).map(({ id, hash }) => [id, hash]));
+  const other = ids.map(String).find((id) => kept.get(id) !== had.get(id));
+  if (other) return [`${other} was changed without PostgreSQL`];
+  const there = new Set(after.map(({ _id }) => String(_id)));
+  const gone = [...kept.keys()].filter((id) => !there.has(id));
+  if (gone.length > 0) {
+    const { rows: answer } = await db.query<{ removed: boolean }>('SELECT finance.remove_records($1, $2) AS removed', [source.collection, gone]);
+    if (!answer[0].removed) return [`${gone[0]} may not be deleted`];
+  }
+  return (await writeRecords(db, source, after, 'payment')).refused;
 }
 
 const BROKEN_NOW = prepared('SELECT record_id, rule FROM finance.broken_rule WHERE at_once AND record_id = ANY ($1)');

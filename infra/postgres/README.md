@@ -1,9 +1,9 @@
 # PostgreSQL for Duncit's financial records
 
 One PostgreSQL 19 server per environment for the money Duncit itself handles: payments, refunds, wallets, coins,
-payouts. Pods, users, venues and every café bill stay in MongoDB. **MongoDB is still the owner of
-every record**; nothing in the app reads PostgreSQL to make a decision until a money flow is switched
-over, one at a time.
+payouts. Pods, users, venues and every café bill stay in MongoDB. **MongoDB is the owner of
+every record** until somebody switches it over ([PostgreSQL owns the records](#postgresql-owns-the-records));
+each step before that is a switch of its own.
 
 | | |
 | --- | --- |
@@ -208,6 +208,41 @@ wallet. It is always empty; the daily check `rules: records that break a rule of
 - What is written outside a transaction is never stopped, only counted and named.
 - A new rule is a new migration that replaces the view. It must be one the code already keeps.
 
+## PostgreSQL owns the records
+
+`UPDATE finance.write_switch SET owns = true, changed_at = now() WHERE flow = 'records'`
+
+It needs `together` and `decides` of both `balances` and `records`, and a server started with
+`max_prepared_transactions` above 0 (in `docker-compose.yml`). A container made before that line was there has to be
+recreated first, **the standby before the main one**: `docker compose --profile standby up -d standby`, then
+`docker compose up -d postgres`. PostgreSQL refuses the switch when one of these is missing. Look at
+`SELECT * FROM finance.migration_check WHERE NOT ok` and `finance.broken_rule` before; both should be empty.
+
+- A write to a financial record then happens in both databases or in neither, also one outside a transaction: it gets
+  one of its own. PostgreSQL locks the record and checks that the change was made to the version it has, holds
+  its unique keys and the rules of money, and promises to keep the transaction (`PREPARE TRANSACTION`). Only then
+  does MongoDB commit, with a note in its collection `finance_commits`, and PostgreSQL keeps what it promised.
+- **While PostgreSQL is away nothing financial is written.** The person reads that nothing was changed and to try
+  again in a few minutes (`FINANCE_DB_AWAY`). A server that starts while it is away knows this from the note `owner`
+  in `finance_commits`. Keep the standby running.
+- **MongoDB is still needed.** It works out what each update makes of a record, and holds the unique keys that depend
+  on a status, such as one open release for each person. Its collections cannot be archived yet.
+- After a crash between the two commits, any server settles the promise within about seven seconds: with its note in
+  MongoDB it is kept, without one after five minutes it is undone. Until then its records stay locked, so nothing
+  older is written over them. `SELECT * FROM pg_prepared_xacts` lists them. **Never settle one by hand** without
+  looking for its `gid` in `finance_commits`.
+- A record changed in MongoDB by hand or by a script is still copied, and named in `finance.shadow_difference` under
+  `records changed without PostgreSQL`. Until it has been copied, the app cannot change it.
+- Only expenses, pod expenses, employee expenses and payroll drafts can be deleted, through
+  `finance.remove_records`. Deleting anything else is refused.
+- Mutations, webhooks and jobs read the records here too, except inside a transaction. The daily comparison of answers
+  (`finance.shadow_read`) then says little, because both answers may come from here; `finance.migration_check` still
+  compares the two databases.
+- What Razorpay sends (`razorpaywebhookevents`) and the finance settings stay owned by MongoDB. The first must be kept
+  even while PostgreSQL is away.
+- Going back is `SET owns = false`, at any moment, and loses nothing: MongoDB has every record. The servers notice
+  within ten seconds.
+
 ## Load and crash test
 
 Done on staging on 2026-12-29, with marked records of people who do not exist: 6,000 records a minute, the
@@ -225,7 +260,8 @@ rm /etc/cron.d/duncit-postgres-backup /opt/duncit-staging/postgres.env
 docker compose down         # the data stays in /opt/duncit-postgres/data
 ```
 
-While MongoDB owns the records, nothing is lost by removing this.
+While MongoDB owns the records, nothing is lost by removing this. Set `owns = false` first and wait ten seconds:
+while PostgreSQL owns them, removing it stops every payment.
 
 ## Upgrade
 
@@ -243,7 +279,7 @@ decides everything. To keep a release from using PostgreSQL at all, move that fi
 
 ## The copy of the financial records
 
-MongoDB still owns every record. The server copies all of Duncit's own financial records here (payments, refunds,
+The server copies all of Duncit's own financial records here (payments, refunds,
 wallets, coins, gift cards, withdrawals, transfers, expenses, the money side of orders, rentals and venue plans,
 salaries) and keeps the copy in step
 (`server/src/services/financeDb`). It runs only where `POSTGRES_URL` is set, on the scheduler leader.

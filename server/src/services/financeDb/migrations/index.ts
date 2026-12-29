@@ -6,6 +6,7 @@ import { POSTGRES_DECIDES } from './0005-postgres-decides';
 import { RECORDS_TOGETHER } from './0006-records-together';
 import { MONEY_RULES } from './0007-money-rules';
 import { REPORTS } from './0008-reports';
+import { POSTGRES_OWNS } from './0009-postgres-owns';
 
 export interface FinanceDbMigration {
   name: string;
@@ -22,4 +23,5 @@ export const FINANCE_DB_MIGRATIONS: readonly FinanceDbMigration[] = [
   { name: '0006-records-together', sql: RECORDS_TOGETHER },
   { name: '0007-money-rules', sql: MONEY_RULES },
   { name: '0008-reports', sql: REPORTS },
+  { name: '0009-postgres-owns', sql: POSTGRES_OWNS },
 ];

@@ -75,6 +75,8 @@ export interface FinanceTransaction {
   db: PoolClient;
   /** End it, once, one way or the other; its connection is then free again. Undoing never fails. */
   commit: () => Promise<void>;
+  /** End it with the promise to keep it, whatever happens to this server or to PostgreSQL, until it is settled by this name. */
+  promise: (id: string) => Promise<void>;
   rollback: () => Promise<void>;
   /** End it without waiting for an answer, by closing its connection. */
   abandon: () => void;
@@ -90,22 +92,26 @@ export async function openFinanceTransaction(pool: Pool = financeDb()): Promise<
   };
   // A connection that cannot even roll back is gone: the server has rolled back already, and it must not be used again.
   const rollback = () => db.query('ROLLBACK').then(() => free(), free);
-  const commit = async () => {
+  const end = async (statement: string) => {
     try {
-      await db.query('COMMIT');
+      const { command } = await db.query(statement);
+      // A transaction in which something failed is undone, and PostgreSQL says so only in passing.
+      if (command === 'ROLLBACK') throw new Error('PostgreSQL did not keep the transaction');
     } catch (error) {
       await rollback();
       throw error;
     }
     free();
   };
+  const commit = () => end('COMMIT');
+  const promise = (id: string) => end(`PREPARE TRANSACTION '${id}'`);
   try {
     await db.query('BEGIN');
   } catch (error) {
     await rollback();
     throw error;
   }
-  return { db, commit, rollback, abandon: () => free(new Error('abandoned')) };
+  return { db, commit, promise, rollback, abandon: () => free(new Error('abandoned')) };
 }
 
 /** Run `work` so that all of it is saved or none of it is. */

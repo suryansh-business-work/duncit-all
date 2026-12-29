@@ -54,7 +54,7 @@ export function useFinancePostgres(): FinancePostgres {
       password: PASSWORD,
       persistent: true,
       initdbFlags: ['--encoding=UTF8', '--locale=C'],
-      postgresFlags: ['-c', 'fsync=off', '-c', 'listen_addresses=127.0.0.1'],
+      postgresFlags: ['-c', 'fsync=off', '-c', 'max_prepared_transactions=20', '-c', 'listen_addresses=127.0.0.1'],
       onLog: () => undefined,
       onError: () => undefined,
     });

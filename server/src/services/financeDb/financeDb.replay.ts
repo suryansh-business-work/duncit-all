@@ -5,16 +5,16 @@ import { postMovement, type Posting } from './financeDb.post';
 
 /**
  * The rehearsal of the day PostgreSQL keeps the balances: every movement a person
- * ever had is posted again, in order, by the code that will do it then, and must
+ * or a gift card ever had is posted again, in order, by the code that will do it then, and must
  * leave the balance MongoDB left. It runs in a transaction that is always undone.
  */
 class Undo extends Error {}
 
 type Entry = Pick<Posting, 'currency' | 'direction' | 'amount' | 'event'> & { id: string; balance: number | null; at: Date };
 
-/** Everybody's wallets and coin accounts that ever moved. */
+/** Every wallet, coin account and gift card that ever moved. */
 export async function accountsToReplay(): Promise<string[]> {
-  const { rows } = await financeDb().query<{ account_id: string }>(`SELECT DISTINCT account_id FROM finance.journal_entry WHERE account_id LIKE 'USER:%'`);
+  const { rows } = await financeDb().query<{ account_id: string }>(`SELECT DISTINCT account_id FROM finance.journal_entry WHERE account_id LIKE 'USER:%' OR account_id LIKE 'GIFT_CARD:%'`);
   return rows.map(({ account_id }) => account_id);
 }
 
@@ -26,7 +26,7 @@ export async function replayAccount(accountId: string): Promise<{ posted: number
      FROM finance.journal_entry WHERE account_id = $1 ORDER BY occurred_at, id`,
     [accountId]
   );
-  const rehearsal = `REPLAY:${accountId.slice('USER:'.length)}`;
+  const rehearsal = `REPLAY:${accountId}`;
   try {
     await inFinanceTransaction(async (db) => {
       for (const { id, balance, ...movement } of entries) {

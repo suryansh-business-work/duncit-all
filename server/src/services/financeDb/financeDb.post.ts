@@ -1,12 +1,14 @@
 import type { PoolClient } from 'pg';
+import { GOES_UP } from './financeDb.ledger';
 
-/** One change of a wallet or a coin balance. Amounts are whole paise, or whole coins. */
+/** One change of a wallet, a coin balance or a gift card's value. Amounts are whole paise, or whole coins. */
 export interface Posting {
   /** The id of the entry, a new one for every movement. Posting it again changes nothing. */
   id: string;
   accountId: string;
   currency: 'INR' | 'COIN';
-  direction: 'CREDIT' | 'DEBIT';
+  /** A gift card is issued and redeemed; everything else is credited and debited. */
+  direction: 'CREDIT' | 'DEBIT' | 'ISSUE' | 'REDEEM';
   amount: number;
   /** Why, as `event_type` of the entry; the other side of the movement is Duncit's own account for it. */
   event: string;
@@ -26,8 +28,9 @@ export interface Posting {
  * Answers the balance it left, or null and nothing written when a debit asks for more than is there.
  */
 export async function postMovement(db: PoolClient, { id, accountId, currency, direction, amount, event, undoes, floor = 0, at = new Date() }: Posting): Promise<number | null> {
-  const received = direction === 'CREDIT' ? amount : -amount;
-  if (direction === 'CREDIT') {
+  const goesUp = GOES_UP.has(direction);
+  const received = goesUp ? amount : -amount;
+  if (goesUp) {
     await db.query('INSERT INTO finance.account_balance (id, account_id, currency, balance_minor, created_at) VALUES ($1, $2, $3, 0, $4) ON CONFLICT (account_id) DO NOTHING', [
       id,
       accountId,
@@ -42,7 +45,7 @@ export async function postMovement(db: PoolClient, { id, accountId, currency, di
   const { rows: after } = await db.query<{ balance: number }>(
     `UPDATE finance.account_balance SET balance_minor = balance_minor + $2, updated_at = $4
      WHERE account_id = $1 AND balance_minor >= $3 RETURNING balance_minor AS balance`,
-    [accountId, received, direction === 'DEBIT' ? Math.max(amount, floor) : Number.MIN_SAFE_INTEGER, at]
+    [accountId, received, goesUp ? Number.MIN_SAFE_INTEGER : Math.max(amount, floor), at]
   );
   if (after.length === 0) return null;
   await db.query(

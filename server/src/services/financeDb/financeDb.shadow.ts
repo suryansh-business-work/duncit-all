@@ -124,7 +124,7 @@ async function compareReplay(accountId: string): Promise<string[]> {
   return differs;
 }
 
-/** The person of `USER:<id>:WALLET:INR`. */
+/** The person of `USER:<id>:WALLET:INR`, or the gift card of `GIFT_CARD:<id>:VALUE:INR`. */
 const ownerOf = (accountId: string): string => accountId.split(':')[1];
 
 /** One record that cannot be read must not end the sweep for everybody after it: it is kept as a difference. */

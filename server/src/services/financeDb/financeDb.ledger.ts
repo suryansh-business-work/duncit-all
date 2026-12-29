@@ -25,7 +25,7 @@ export const GIFT_CARD: Holder = { account: (id) => `GIFT_CARD:${id}:VALUE:INR`,
 /** A movement that undoes another one goes back where that one came from. */
 export const UNDOES: Readonly<Record<string, string>> = { WITHDRAWAL_REVERSAL: 'WITHDRAWAL' };
 /** The two ways a balance goes up; every other movement takes from it. */
-const GOES_UP = new Set(['CREDIT', 'ISSUE']);
+export const GOES_UP: ReadonlySet<string> = new Set(['CREDIT', 'ISSUE']);
 
 /** Rupees become paise. Coins are whole already. */
 const amountKind = (currency: Currency) => (currency === 'INR' ? 'paise' : 'whole');

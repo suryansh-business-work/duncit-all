@@ -279,6 +279,8 @@ export const coinService = {
     giftCardId: string;
     coins: number;
     reason: string;
+    /** The transaction the card is emptied in, so that both happen or neither. */
+    session?: ClientSession;
   }): Promise<number> {
     const value = Math.max(0, Math.floor(opts.coins));
     if (!Types.ObjectId.isValid(opts.userId) || !opts.giftCardId || value <= 0) return 0;
@@ -288,7 +290,7 @@ export const coinService = {
       value,
       { source: 'GIFT_CARD_REDEEM', reason: opts.reason, gift_card_id: opts.giftCardId },
       { source: 'GIFT_CARD_REDEEM', gift_card_id: opts.giftCardId },
-      { earned: true }
+      { earned: true, session: opts.session }
     );
   },
 

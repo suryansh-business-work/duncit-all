@@ -1,10 +1,11 @@
 import type { ClientSession, Types } from 'mongoose';
 import { CoinBalanceModel, CoinTransactionModel, type ICoinBalance, type ICoinTransaction } from '@modules/finance/coin/coin.model';
+import { GiftCardModel, GiftCardTransactionModel, type IGiftCard, type IGiftCardTransaction } from '@modules/finance/giftcard/giftcard.model';
 import { WalletModel, WalletTransactionModel, type IWalletTransaction } from '@modules/finance/wallet/wallet.model';
 import { round2 } from '@utils/money';
 
 /**
- * The one door through which a wallet or a coin balance changes. The balance and
+ * The one door through which a wallet, a coin balance or a gift card's value changes. The balance and
  * the ledger row that explains it are written here and nowhere else, so whatever
  * keeps the balances one day has one place to answer. Call it inside
  * `withTransaction` and hand over its session: the two writes stand or fall together.
@@ -83,4 +84,46 @@ export async function debitCoinsUpTo({ userId, amount, row, session }: CoinMovem
   if (taken <= 0) return 0;
   await CoinTransactionModel.create([{ ...row, user_id: userId, type: 'DEBIT', amount: taken, balance_after: held - taken }], { session });
   return taken;
+}
+
+type GiftCardRow = Pick<IGiftCardTransaction, 'user_id' | 'type' | 'source' | 'balance_after' | 'payment_id'>;
+
+/**
+ * The row of a gift card's movement, once: a card is issued once and emptied
+ * once. It is looked for first, because a duplicate the index refuses would end
+ * the transaction this runs in.
+ */
+async function explainGiftCard(card: IGiftCard, row: GiftCardRow, session: ClientSession | undefined): Promise<void> {
+  if (await GiftCardTransactionModel.exists({ gift_card_id: card._id, source: row.source }).session(session ?? null)) return;
+  await GiftCardTransactionModel.create([{ ...row, gift_card_id: card._id, code: card.code, amount: card.initial_amount }], { session });
+}
+
+/** The row that says a card was issued. A card an earlier, interrupted run left without one gets it here. */
+export const explainIssue = (card: IGiftCard, session: ClientSession | undefined): Promise<void> =>
+  explainGiftCard(card, { user_id: card.purchaser_user_id, type: 'ISSUE', source: 'PURCHASE', balance_after: card.initial_amount, payment_id: card.payment_id }, session);
+
+/** Make a card that holds its whole value. */
+export async function issueGiftCard(values: Omit<Partial<IGiftCard>, 'balance' | 'status'> & { initial_amount: number }, session: ClientSession | undefined): Promise<IGiftCard> {
+  const [card] = await GiftCardModel.create([{ ...values, balance: values.initial_amount, status: 'ACTIVE' }], { session });
+  await explainIssue(card, session);
+  return card;
+}
+
+/** The row that says a card was emptied by this person. */
+export const explainRedeem = (card: IGiftCard, userId: Types.ObjectId, session: ClientSession | undefined): Promise<void> =>
+  explainGiftCard(card, { user_id: userId, type: 'REDEEM', source: 'REDEEM_TO_COINS', balance_after: 0, payment_id: null }, session);
+
+/**
+ * Empty a card for one person, or answer null and change nothing when it is not
+ * active any more. The guard is in the filter: of two people with the same code only one gets it.
+ */
+export async function redeemGiftCard(code: string, userId: Types.ObjectId, session: ClientSession | undefined): Promise<IGiftCard | null> {
+  const now = new Date();
+  const card = await GiftCardModel.findOneAndUpdate(
+    { code, status: 'ACTIVE', expires_at: { $gt: now } },
+    { $set: { status: 'REDEEMED', balance: 0, redeemed_by_user_id: userId, redeemed_at: now } },
+    { new: true, session }
+  );
+  if (card) await explainRedeem(card, userId, session);
+  return card;
 }

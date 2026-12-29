@@ -3,8 +3,9 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { Types } from 'mongoose';
 import { CoinBalanceModel, CoinTransactionModel } from '@modules/finance/coin/coin.model';
+import { GiftCardModel, GiftCardTransactionModel } from '@modules/finance/giftcard/giftcard.model';
 import { WalletModel, WalletTransactionModel } from '@modules/finance/wallet/wallet.model';
-import { creditCoins, creditWallet, debitCoins, debitCoinsUpTo, debitWallet } from '../../moneyLedger';
+import { creditCoins, creditWallet, debitCoins, debitCoinsUpTo, debitWallet, explainIssue, explainRedeem, issueGiftCard, redeemGiftCard } from '../../moneyLedger';
 
 const userId = new Types.ObjectId();
 const session = undefined;
@@ -85,10 +86,51 @@ describe('coins', () => {
   });
 });
 
+describe('a gift card', () => {
+  const buyer = new Types.ObjectId();
+  const code = 'ABCD-EFGH-JKMN-PQRS';
+  const issue = (expiresIn = 60_000) =>
+    issueGiftCard({ code, purchaser_user_id: buyer, scope_type: 'SHOP', initial_amount: 500, payment_id: 'DPAY-7', expires_at: new Date(Date.now() + expiresIn) }, session);
+  const cardRows = () => GiftCardTransactionModel.find({ code }).sort({ _id: 1 }).lean();
+  const issued = { user_id: buyer, type: 'ISSUE', source: 'PURCHASE', amount: 500, balance_after: 500, payment_id: 'DPAY-7' };
+  const redeemed = { user_id: userId, type: 'REDEEM', source: 'REDEEM_TO_COINS', amount: 500, balance_after: 0, payment_id: null };
+
+  it('is issued with its whole value and one row that says so', async () => {
+    const card = await issue();
+    expect(card).toMatchObject({ balance: 500, status: 'ACTIVE' });
+    await explainIssue(card, session);
+    expect(await cardRows()).toMatchObject([{ ...issued, gift_card_id: card._id }]);
+  });
+
+  it('is emptied once, by one person', async () => {
+    await issue();
+    const answers = await Promise.all([userId, new Types.ObjectId()].map((who) => redeemGiftCard(code, who, session)));
+    const [card] = answers.filter((each) => each !== null);
+    expect(answers.filter((each) => each !== null)).toHaveLength(1);
+    expect(card).toMatchObject({ balance: 0, status: 'REDEEMED', redeemed_at: expect.any(Date) });
+    await explainRedeem(card, userId, session);
+    expect(await cardRows()).toMatchObject([issued, { ...redeemed, user_id: card.redeemed_by_user_id }]);
+  });
+
+  it('keeps its value when it has expired or the code is unknown', async () => {
+    await issue(-1);
+    expect(await redeemGiftCard(code, userId, session)).toBeNull();
+    expect(await redeemGiftCard('ZZZZ-ZZZZ-ZZZZ-ZZZZ', userId, session)).toBeNull();
+    expect(await GiftCardModel.findOne({ code }).lean()).toMatchObject({ balance: 500, status: 'ACTIVE', redeemed_by_user_id: null });
+    expect(await cardRows()).toHaveLength(1);
+  });
+
+  it('gets the row an interrupted redemption owes it', async () => {
+    const card = await issue();
+    await explainRedeem(card, userId, session);
+    expect(await cardRows()).toMatchObject([issued, redeemed]);
+  });
+});
+
 describe('the door', () => {
   it('is the only place that moves a balance or writes its row', () => {
     const root = path.join(__dirname, '../../../../..');
-    const writes = /(WalletTransactionModel|CoinTransactionModel)\s*\.(create|insertMany|insertOne|bulkWrite)\b|(WalletModel|CoinBalanceModel)\s*\.(create|insertMany|updateOne|updateMany|bulkWrite|findOneAndReplace)\b|\$inc: \{ balance/;
+    const writes = /(WalletTransactionModel|CoinTransactionModel|GiftCardTransactionModel)\s*\.(create|insertMany|insertOne|bulkWrite)\b|(WalletModel|CoinBalanceModel|\bGiftCardModel)\s*\.(create|insertMany|updateOne|updateMany|bulkWrite|findOneAndReplace)\b|\$inc: \{ balance/;
     const elsewhere = readdirSync(root, { recursive: true, encoding: 'utf8' })
       .filter((file) => file.endsWith('.ts') && !file.includes('__tests__') && !file.endsWith('moneyLedger.ts'))
       .filter((file) => writes.test(readFileSync(path.join(root, file), 'utf8')));

@@ -13,7 +13,9 @@ import { wipe } from './financeDb.seed';
 
 const { ask } = useFinancePostgres();
 const user = new Types.ObjectId();
+const card = new Types.ObjectId();
 const WALLET = `USER:${user}:WALLET:INR`;
+const CARD = `GIFT_CARD:${card}:VALUE:INR`;
 const newId = () => String(new Types.ObjectId());
 const post = (over: Partial<Posting> = {}) =>
   inFinanceTransaction((db) => postMovement(db, { id: newId(), accountId: WALLET, currency: 'INR', direction: 'CREDIT', amount: 10_000, event: 'POD_COMPLETION', ...over }));
@@ -77,6 +79,17 @@ describe('posting a movement', () => {
     expect(await problems()).toEqual([]);
   });
 
+  it('issues a gift card and empties it once', async () => {
+    const ofCard = (direction: 'ISSUE' | 'REDEEM', event: string) => post({ accountId: CARD, direction, event, amount: 50_000 });
+    expect(await ofCard('ISSUE', 'PURCHASE')).toBe(50_000);
+    expect((await Promise.all([1, 2, 3].map(() => ofCard('REDEEM', 'REDEEM_TO_COINS')))).sort()).toEqual([0, null, null]);
+    expect(await entries()).toEqual([
+      { direction: 'ISSUE', amount: 50_000, left: 50_000 },
+      { direction: 'REDEEM', amount: 50_000, left: 0 },
+    ]);
+    expect(await problems()).toEqual([]);
+  });
+
   it('leaves nothing when what follows it fails', async () => {
     await expect(
       inFinanceTransaction(async (db) => {
@@ -105,7 +118,11 @@ describe('the rehearsal', () => {
     );
     await add('coinbalances', { balance: 40, lifetime_earned: 40 });
     await add('cointransactions', { type: 'CREDIT', source: 'ADMIN_GRANT', amount: 40, balance_after: 40 });
-    await add('giftcardtransactions', { gift_card_id: new Types.ObjectId(), type: 'ISSUE', source: 'PURCHASE', amount: 500, balance_after: 500 });
+    await add(
+      'giftcardtransactions',
+      { gift_card_id: card, type: 'ISSUE', source: 'PURCHASE', amount: 500, balance_after: 500 },
+      { gift_card_id: card, type: 'REDEEM', source: 'REDEEM_TO_COINS', amount: 500, balance_after: 0 }
+    );
     for (const collection of ['wallets', 'wallettransactions', 'coinbalances', 'cointransactions', 'giftcardtransactions']) {
       await copyCollection(COPY_SOURCES.find((source) => source.collection === collection)!);
     }
@@ -113,7 +130,8 @@ describe('the rehearsal', () => {
 
   it('comes to the balances MongoDB came to, and leaves no trace', async () => {
     const before = await snapshot();
-    expect((await accountsToReplay()).sort()).toEqual([`USER:${user}:COINS:COIN`, WALLET]);
+    expect((await accountsToReplay()).sort()).toEqual([CARD, `USER:${user}:COINS:COIN`, WALLET]);
+    expect(await replayAccount(CARD)).toEqual({ posted: 2, differs: [] });
     expect(await replayAccount(WALLET)).toEqual({ posted: 3, differs: [] });
     expect(await replayAccount(`USER:${user}:COINS:COIN`)).toEqual({ posted: 1, differs: [] });
     expect(await snapshot()).toEqual(before);
@@ -122,7 +140,7 @@ describe('the rehearsal', () => {
   it('is made once a day with the other questions, and counts every movement', async () => {
     await sweepWhatIsDue([], () => true);
     await sweepWhatIsDue([], () => true);
-    expect(await kept()).toEqual({ compared: 4, differed: 0, swept: true });
+    expect(await kept()).toEqual({ compared: 6, differed: 0, swept: true });
   });
 
   it('says which movement would have been refused or left another balance', async () => {
@@ -131,7 +149,7 @@ describe('the rehearsal', () => {
     await ask('UPDATE finance.journal_entry SET amount_minor = 100 WHERE id = $1', [ids[0]]);
     expect(await replayAccount(WALLET)).toEqual({ posted: 3, differs: [`${ids[0]}.balance_after`, `${ids[1]} is refused`, `${ids[2]}.balance_after`] });
     await sweepWhatIsDue([], () => true);
-    expect(await kept()).toEqual({ compared: 4, differed: 1, swept: true });
+    expect(await kept()).toEqual({ compared: 6, differed: 1, swept: true });
     expect(await ask('SELECT user_id, fields FROM finance.shadow_difference')).toEqual([{ user_id: String(user), fields: expect.stringContaining('is refused') }]);
   });
 
@@ -142,7 +160,10 @@ describe('the rehearsal', () => {
     jest.spyOn(logs.server, 'warn').mockImplementation(() => undefined);
     await sweepWhatIsDue([], () => true);
     await ask('ALTER TABLE finance.journal_line DROP CONSTRAINT closed');
-    expect(error).toHaveBeenCalledTimes(2);
-    expect(await ask('SELECT DISTINCT user_id, fields FROM finance.shadow_difference')).toEqual([{ user_id: String(user), fields: 'could not be compared' }]);
+    expect(error).toHaveBeenCalledTimes(3);
+    expect(await ask('SELECT user_id, count(*)::int AS times, fields FROM finance.shadow_difference GROUP BY 1, 3 ORDER BY 1')).toEqual([
+      { user_id: String(user), times: 2, fields: 'could not be compared' },
+      { user_id: String(card), times: 1, fields: 'could not be compared' },
+    ]);
   });
 });

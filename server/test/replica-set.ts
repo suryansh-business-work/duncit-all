@@ -16,7 +16,7 @@ export function useReplicaSet(): void {
   jest.setTimeout(30_000);
 
   beforeAll(async () => {
-    replicaSet = await MongoMemoryReplSet.create({ replSet: { count: 1, storageEngine: 'wiredTiger' } });
+    replicaSet = await MongoMemoryReplSet.create({ replSet: { count: 1, storageEngine: 'wiredTiger' }, instanceOpts: [{ launchTimeout: 60_000 }] });
     await mongoose.disconnect();
     await mongoose.connect(replicaSet.getUri('money'));
     resetTransactionSupportProbe();

@@ -50,8 +50,17 @@ jobs:
       matrix: ${{ steps.plan.outputs.matrix }}
       hashes: ${{ steps.plan.outputs.hashes }}
     steps:
+      # A download GitHub never answers would hold the job to its limit: stop, then try once more.
       - name: Checkout
+        id: checkout
         uses: actions/checkout@v5
+        timeout-minutes: 2
+        continue-on-error: true
+
+      - name: Checkout again when it stalled
+        if: steps.checkout.outcome != 'success'
+        uses: actions/checkout@v5
+        timeout-minutes: 5
 
       # The checkpoint: every portal that passed, keyed by the content it passed
       # on. After one red portal, the fix commit re-checks only that portal (and
@@ -92,7 +101,15 @@ jobs:
 
     steps:
       - name: Checkout
+        id: checkout
         uses: actions/checkout@v5
+        timeout-minutes: 2
+        continue-on-error: true
+
+      - name: Checkout again when it stalled
+        if: steps.checkout.outcome != 'success'
+        uses: actions/checkout@v5
+        timeout-minutes: 5
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4.4.0
@@ -156,7 +173,17 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Checkout
+        id: checkout
         uses: actions/checkout@v5
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          sparse-checkout: scripts
+
+      - name: Checkout again when it stalled
+        if: steps.checkout.outcome != 'success'
+        uses: actions/checkout@v5
+        timeout-minutes: 5
         with:
           sparse-checkout: scripts
 

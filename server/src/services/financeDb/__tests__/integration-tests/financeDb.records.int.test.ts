@@ -10,7 +10,7 @@ import { closeFinanceDb } from '../../financeDb.client';
 import { copyCollection } from '../../financeDb.copy';
 import { migrateFinanceDb } from '../../financeDb.migrate';
 import { COPY_SOURCES } from '../../financeDb.sources';
-import { RECORDS, TOGETHER, askTheSwitchAgain } from '../../financeDb.together';
+import { RECORDS, TOGETHER, allCounted, askTheSwitchAgain } from '../../financeDb.together';
 
 useReplicaSet();
 const { ask } = useFinancePostgres();
@@ -27,7 +27,10 @@ const pay = (session: ClientSession | undefined) => creditWallet({ userId, amoun
 const inPostgres = async () =>
   Object.fromEntries((await ask('SELECT withdrawal_no, status, amount_paise::int AS paise FROM finance.withdrawal ORDER BY 1')).map(({ withdrawal_no, status, paise }) => [withdrawal_no, `${status} ${paise}`]));
 const entries = async () => (await ask('SELECT id FROM finance.journal_entry')).length;
-const counted = async (query: string) => (await ask('SELECT compared::int, differed::int FROM finance.shadow_read WHERE query = $1', [query]))[0];
+const counted = async (query: string) => {
+  await allCounted();
+  return (await ask('SELECT compared::int, differed::int FROM finance.shadow_read WHERE query = $1', [query]))[0];
+};
 
 beforeAll(() => migrateFinanceDb(), 30_000);
 beforeEach(async () => {
@@ -35,6 +38,7 @@ beforeEach(async () => {
   await turn(true);
 });
 afterEach(async () => {
+  await allCounted();
   jest.restoreAllMocks();
   await ask(
     'TRUNCATE finance.withdrawal, finance.withdrawal_allocation, finance.account_balance, finance.journal_line, finance.journal_entry, finance.ledger_account, finance.shadow_read, restricted.source_document CASCADE'

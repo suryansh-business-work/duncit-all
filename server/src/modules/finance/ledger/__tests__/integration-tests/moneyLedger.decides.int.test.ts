@@ -7,7 +7,7 @@ import { paymentsDb } from '@services/financeDb/financeDb.client';
 import { copyCollection } from '@services/financeDb/financeDb.copy';
 import { migrateFinanceDb } from '@services/financeDb/financeDb.migrate';
 import { COPY_SOURCES } from '@services/financeDb/financeDb.sources';
-import { TOGETHER, askTheSwitchAgain } from '@services/financeDb/financeDb.together';
+import { TOGETHER, TRY_AGAIN_MS, allCounted, askTheSwitchAgain } from '@services/financeDb/financeDb.together';
 import { withTransaction } from '@utils/mongoTransaction';
 import { WalletModel, WalletTransactionModel } from '@modules/finance/wallet/wallet.model';
 import { coinsOf, creditCoins, creditWallet, debitWallet, walletOf } from '../../moneyLedger';
@@ -37,6 +37,7 @@ beforeEach(async () => {
   await turn(true, true);
 });
 afterEach(async () => {
+  await allCounted();
   jest.restoreAllMocks();
   await ask('TRUNCATE finance.account_balance, finance.journal_line, finance.journal_entry, finance.ledger_account, finance.shadow_read, finance.shadow_difference, restricted.source_document CASCADE');
 });
@@ -48,17 +49,40 @@ it('moves money both databases agree on, and only what is there', async () => {
   expect(await inPostgres()).toBe(4_000);
 });
 
-it('waits for the copy when PostgreSQL does not know an earlier movement yet', async () => {
+it('goes on in MongoDB at once when PostgreSQL is behind, and the copy brings what it missed', async () => {
   await turn(false, false);
   await pay(100);
   await turn(true, true);
-  const debit = take(60);
-  await new Promise((resolve) => setTimeout(resolve, 300));
+  const from = Date.now();
+  expect(await take(60)).toBe(true);
+  expect(Date.now() - from).toBeLessThan(TRY_AGAIN_MS);
+  expect(await inMongo()).toBe(40);
+  expect(await inPostgres()).toBeUndefined();
+  expect(await ask('SELECT fields FROM finance.shadow_difference')).toEqual([]);
   await copyWallets();
+  expect(await inPostgres()).toBe(4_000);
+  expect(await take(10)).toBe(true);
+  expect(await inPostgres()).toBe(3_000);
+  expect(await ask('SELECT account_id FROM finance.balance_check WHERE NOT ok')).toEqual([]);
+});
+
+it('goes on in MongoDB when it cannot be found out whether PostgreSQL is behind', async () => {
+  await pay(100);
+  await sayInPostgres(5_000);
+  jest.spyOn(paymentsDb(), 'query').mockImplementationOnce((() => Promise.reject(new Error('gone'))) as never);
+  expect(await take(60)).toBe(true);
+  expect(await inMongo()).toBe(40);
+  expect(await inPostgres()).toBe(5_000);
+});
+
+it('waits a moment for a balance the copy is just bringing', async () => {
+  await pay(100);
+  await sayInPostgres(5_000);
+  const debit = take(60);
+  await sayInPostgres(10_000);
   expect(await debit).toBe(true);
   expect(await inMongo()).toBe(40);
   expect(await inPostgres()).toBe(4_000);
-  expect(await ask('SELECT account_id FROM finance.balance_check WHERE NOT ok')).toEqual([]);
 });
 
 it('lets nothing happen in either database when PostgreSQL keeps saying no', async () => {

@@ -27,6 +27,7 @@ import { Types, type ClientSession } from 'mongoose';
 import { logs } from '@observability/log';
 import { startClusterJob } from '@utils/clusterJob';
 import { isDuplicateKeyError } from '@utils/mongo-error';
+import { withTransaction } from '@utils/mongoTransaction';
 import { PaymentModel, type IPayment } from './payment.model';
 import { razorpayPaymentIdOf } from './payment.gatewayIds';
 import { createRazorpayRefund, listRazorpayRefunds, type RazorpayRefund } from './razorpay.gateway';
@@ -172,21 +173,24 @@ export async function queueGatewayRefund(input: {
     initiated_by: input.initiatedBy,
     initiator_id: input.initiatorId ?? '',
   };
-  let record: IPaymentGatewayRefund | null;
   try {
-    record = await PaymentGatewayRefundModel.findOneAndUpdate(
-      { idempotency_key: input.key },
-      { $setOnInsert: fields },
-      { upsert: true, new: true, session: input.session }
-    );
+    return await withTransaction(async (session) => {
+      const record = await PaymentGatewayRefundModel.findOneAndUpdate(
+        { idempotency_key: input.key },
+        { $setOnInsert: fields },
+        { upsert: true, new: true, session }
+      );
+      await mirrorOnPayment(record, session);
+      return record;
+    }, input.session);
   } catch (error) {
     // Two cancels racing on one payment: the loser reads the winner's record. A
     // caller's transaction has already ended on this error, so it must hear it.
     if (input.session || !isDuplicateKeyError(error)) throw error;
-    record = await PaymentGatewayRefundModel.findOne({ idempotency_key: input.key });
+    const record = await PaymentGatewayRefundModel.findOne({ idempotency_key: input.key });
+    if (record) await mirrorOnPayment(record);
+    return record;
   }
-  if (record) await mirrorOnPayment(record, input.session);
-  return record;
 }
 
 /**

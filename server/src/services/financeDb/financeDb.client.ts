@@ -7,7 +7,7 @@ const POOL_SIZE = 10;
 const CONNECT_TIMEOUT_MS = 5_000;
 
 /** How long a payment may wait for PostgreSQL, for a connection and for each statement. */
-const PAYMENT_WAIT_MS = 3_000;
+const PAYMENT_WAIT_MS = 1_000;
 
 type Purpose = 'everyday' | 'payments';
 const pools = new Map<Purpose, Pool>();

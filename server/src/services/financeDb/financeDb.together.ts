@@ -4,7 +4,7 @@ import { logs } from '@observability/log';
 import { accompany, companionOf, followTouched, type Touched } from '@utils/mongoTransaction';
 import { toPaise } from '@utils/money';
 import { financeDbConfigured, openFinanceTransaction, paymentsDb, type FinanceTransaction } from './financeDb.client';
-import { copyFromTransaction, lockForWriting } from './financeDb.copy';
+import { brokenRules, copyFromTransaction, lockForWriting } from './financeDb.copy';
 import { UNDOES, type Holder } from './financeDb.ledger';
 import { postMovement, type Posting } from './financeDb.post';
 import { keepOutcome } from './financeDb.shadow';
@@ -19,6 +19,9 @@ import { COPY_SOURCES } from './financeDb.sources';
  * brings the movement a moment later, as it does while the switch is off. The same
  * happens when PostgreSQL comes to another balance, unless it decides
  * (`write_switch.decides`): then the movement does not happen in either database.
+ *
+ * The other financial records go the same way. There PostgreSQL disagrees when a
+ * record breaks a rule of money (`finance.broken_rule`) or does not fit its table.
  */
 export const TOGETHER = 'movements written together';
 /** The same for every other financial record a transaction writes. */
@@ -40,9 +43,11 @@ const OFF_MS = 10_000;
 /** How long PostgreSQL is left alone after it failed, so that no payment waits for it again and again. */
 const AWAY_MS = 30_000;
 
-/** How often a movement PostgreSQL disagrees with is tried again: the copy may still be bringing an earlier one. */
+/** How often what PostgreSQL disagrees with is tried again: the copy may be in the middle of bringing something earlier. */
 const TRIES = 4;
-const TRY_AGAIN_MS = 1_000;
+export const TRY_AGAIN_MS = 250;
+/** How many of the last movements of an account are looked for in PostgreSQL, to know whether it is behind. */
+const LAST_MOVEMENTS = 50;
 
 let quietUntil = 0;
 /** The same for a balance that is read: PostgreSQL may take part in the writing and not decide. */
@@ -63,19 +68,43 @@ interface Switches {
   decides: boolean;
   /** Every other financial record is written here too. */
   records: boolean;
+  /** And a transaction that breaks a rule of money does not happen. */
+  rules: boolean;
 }
+
+let counting: Promise<void> = Promise.resolve();
+
+/** Count what was written, one after the other and after the person has their answer: they all add to the same row. */
+function countLater(query: string, differs: readonly string[], written: number): void {
+  counting = counting
+    .then(() => keepOutcome(query, '', differs, written))
+    .catch((error: unknown) => logs.server.warn('financeDb', 'writeTogether', { query, error, msg: 'What was written together was not counted' }));
+}
+
+/** Resolves once everything written so far has been counted. For tests. */
+export const allCounted = (): Promise<void> => counting;
 
 /** The PostgreSQL side of one MongoDB transaction. */
 class Beside {
   private written = 0;
   private copied = 0;
   private readonly differs: string[] = [];
+  private readonly broken: string[] = [];
+  private readonly locked = new Set<string>();
   private open = true;
 
   constructor(
     private readonly tx: FinanceTransaction,
     readonly on: Switches
   ) {}
+
+  /** Keep the copy of these collections waiting, each asked for once. */
+  private async lock(collections: readonly string[]): Promise<void> {
+    const more = collections.filter((collection) => !this.locked.has(collection));
+    if (more.length === 0) return;
+    await lockForWriting(this.tx.db, more);
+    more.forEach((collection) => this.locked.add(collection));
+  }
 
   /** Answers what PostgreSQL says differently, if anything; that movement is then not in it. */
   async write(holder: Holder, { id, owner, amount, source, balanceAfter, direction, floor }: WrittenMovement): Promise<string | undefined> {
@@ -92,7 +121,7 @@ class Beside {
       floor: floor && units(floor),
     };
     try {
-      await lockForWriting(this.tx.db, holder.collections);
+      await this.lock(holder.collections);
       await this.tx.db.query('SAVEPOINT movement');
       const left = await postMovement(this.tx.db, posting);
       this.written += 1;
@@ -109,20 +138,27 @@ class Beside {
     }
   }
 
-  /** Copy the records MongoDB is about to keep. */
-  async copy(session: ClientSession, records: Touched): Promise<void> {
-    if (!this.open) return;
+  /** Copy the records MongoDB is about to keep. Answers what is wrong with them, if anything. */
+  async copy(session: ClientSession, records: Touched): Promise<string | undefined> {
+    if (!this.open) return undefined;
     try {
-      for (const source of COPY_SOURCES) {
+      const written: string[] = [];
+      const sources = COPY_SOURCES.filter(({ collection }) => records.has(collection));
+      await this.lock(sources.map(({ collection }) => collection));
+      for (const source of sources) {
         const ids = [...(records.get(source.collection) ?? [])];
-        if (ids.length > 0) await copyFromTransaction(this.tx.db, source, ids, session);
-        this.copied += ids.length;
+        this.broken.push(...(await copyFromTransaction(this.tx.db, source, ids, session)));
+        written.push(...ids.map(String));
       }
+      this.copied = written.length;
+      this.broken.push(...(await brokenRules(this.tx.db, written)));
     } catch (error) {
       this.open = false;
       this.tx.abandon();
       leaveAlone(error);
+      return undefined;
     }
+    return this.broken[0];
   }
 
   async commit(): Promise<void> {
@@ -130,8 +166,8 @@ class Beside {
     this.open = false;
     try {
       await this.tx.commit();
-      if (this.written > 0) await keepOutcome(TOGETHER, '', this.differs, this.written);
-      if (this.copied > 0) await keepOutcome(RECORDS, '', [], this.copied);
+      if (this.written > 0) countLater(TOGETHER, this.differs, this.written);
+      if (this.copied > 0) countLater(RECORDS, this.broken, this.copied);
     } catch (error) {
       leaveAlone(error);
     }
@@ -150,24 +186,49 @@ function leaveAlone(error: unknown): void {
   logs.server.error('financeDb', 'writeTogether', { error, msg: 'PostgreSQL did not follow a transaction; the copy brings it later' });
 }
 
+/** What is written down, and what the person is told. */
+interface Refusal {
+  query: string;
+  message: string;
+  code: string;
+}
+
+const BALANCE: Refusal = { query: TOGETHER, message: 'Your balance is still being updated. Please try again in a few minutes.', code: 'BALANCE_NOT_READY' };
+const RULE: Refusal = { query: RECORDS, message: 'The amounts do not add up, so nothing was changed. Please try again, or contact support.', code: 'MONEY_RULE_BROKEN' };
+
+/**
+ * Whether PostgreSQL does not know a movement of this account that MongoDB has kept.
+ * It is then behind, as after it was away, and what it says about the balance means nothing.
+ */
+async function isBehind({ collections, owner: field }: Holder, owner: Types.ObjectId): Promise<boolean> {
+  const kept = await mongoose.connection
+    .collection(collections[1])
+    .find({ [field]: owner }, { projection: { _id: 1 } })
+    .sort({ created_at: -1 })
+    .limit(LAST_MOVEMENTS)
+    .toArray();
+  const { rows } = await paymentsDb().query<{ known: number }>('SELECT count(*) AS known FROM finance.journal_entry WHERE id = ANY ($1)', [kept.map(({ _id }) => String(_id))]);
+  return rows[0].known < kept.length;
+}
+
 /**
  * End a transaction PostgreSQL disagrees with. MongoDB starts it again after a
  * moment, for the copy may be about to bring what PostgreSQL does not know yet;
  * when that does not help, the person is told.
  */
-async function refuse(session: ClientSession, beside: Beside, differs: string): Promise<never> {
+async function refuse(session: ClientSession, beside: Beside, differs: string, { query, message, code }: Refusal = BALANCE): Promise<never> {
   // First of all, for the copy waits for this transaction.
   await beside.rollback();
   const tries = (refusals.get(session) ?? 0) + 1;
   refusals.set(session, tries);
   if (tries <= TRIES) {
     await new Promise((resolve) => setTimeout(resolve, TRY_AGAIN_MS));
-    const again = new mongoose.mongo.MongoError('PostgreSQL has another balance');
+    const again = new mongoose.mongo.MongoError('PostgreSQL does not agree');
     again.addErrorLabel('TransientTransactionError');
     throw again;
   }
-  await keepOutcome(TOGETHER, '', [differs]).catch(leaveAlone);
-  throw new GraphQLError('Your balance is still being updated. Please try again in a few minutes.', { extensions: { code: 'BALANCE_NOT_READY' } });
+  await keepOutcome(query, '', [differs]).catch(leaveAlone);
+  throw new GraphQLError(message, { extensions: { code } });
 }
 
 /** Open the PostgreSQL side of this transaction, or answer null when the switch is off. */
@@ -176,8 +237,8 @@ async function openBeside(): Promise<Beside | null> {
   try {
     const { rows } = await tx.db.query<{ flow: string; decides: boolean }>('SELECT flow, decides FROM finance.write_switch WHERE together');
     const balances = rows.find(({ flow }) => flow === 'balances');
-    const records = rows.some(({ flow }) => flow === 'records');
-    if (balances || records) return new Beside(tx, { balances: !!balances, decides: !!balances?.decides, records });
+    const records = rows.find(({ flow }) => flow === 'records');
+    if (rows.length > 0) return new Beside(tx, { balances: !!balances, decides: !!balances?.decides, records: !!records, rules: !!records?.decides });
   } catch (error) {
     await tx.rollback();
     throw error;
@@ -206,7 +267,9 @@ followTouched({
   wanted: () => financeDbConfigured() && Date.now() >= quietUntil,
   async copy(session, records) {
     const beside = await besideOf(session);
-    if (beside?.on.records) await beside.copy(session, records);
+    if (!beside?.on.records) return;
+    const wrong = await beside.copy(session, records);
+    if (wrong && beside.on.rules) await refuse(session, beside, wrong, RULE);
   },
 });
 
@@ -216,7 +279,14 @@ export async function writeTogether(session: ClientSession | undefined, holder: 
   const beside = await besideOf(session);
   if (!beside?.on.balances) return;
   const differs = await beside.write(holder, movement);
-  if (differs && beside.on.decides) await refuse(session, beside, differs);
+  if (!differs || !beside.on.decides) return;
+  // Not a disagreement: MongoDB goes on alone at once, and the copy brings this movement with the ones before it.
+  await beside.rollback();
+  const behind = await isBehind(holder, movement.owner).catch((error: unknown) => {
+    leaveAlone(error);
+    return true;
+  });
+  if (!behind) await refuse(session, beside, differs);
 }
 
 /**

@@ -11,6 +11,10 @@ jest.mock('../../payment.finalize', () => ({
 }));
 jest.mock('@modules/finance/failedPayment/failedPaymentCase.service', () => ({ markCaseBooked: jest.fn() }));
 jest.mock('@observability/log', () => ({ logs: { server: { info: jest.fn(), warn: jest.fn(), error: jest.fn() } } }));
+jest.mock('@utils/mongoTransaction', () => ({
+  ...jest.requireActual<object>('@utils/mongoTransaction'),
+  withTransaction: (work: (session: unknown) => unknown) => work('the transaction'),
+}));
 
 import { PaymentModel } from '../../payment.model';
 import { findCapturedPaymentForOrder } from '../../razorpay.gateway';
@@ -95,7 +99,8 @@ describe('adoptRazorpayCapture', () => {
           'metadata.razorpay_payment_id': 'pay_RZP1',
           'metadata.adopted_by': 'WEBHOOK',
         }),
-      }
+      },
+      { session: 'the transaction' }
     );
     expect(paymentFinalizer.finalizePayment).toHaveBeenCalledWith(DOC_ID, 'Razorpay (reconciled)');
     expect(paymentFinalizer.runSideEffects).toHaveBeenCalledWith(DOC_ID);

@@ -59,17 +59,19 @@ async function checkSource(source: CopySource): Promise<Check[]> {
 
 /** What PostgreSQL can prove about its own books. */
 async function checkLedger(): Promise<Check[]> {
-  const { rows } = await financeDb().query<{ balances: number; releases: number; entries: number; open: number }>(
+  const { rows } = await financeDb().query<{ balances: number; releases: number; entries: number; open: number; broken: number }>(
     `SELECT (SELECT count(*) FROM finance.balance_check WHERE NOT ok) AS balances,
             (SELECT count(*) FROM finance.release_check WHERE NOT ok) AS releases,
             (SELECT count(*) FROM finance.trial_balance WHERE total_minor <> 0) AS entries,
-            (SELECT count(*) FROM finance.migration_exception WHERE resolved_at IS NULL) AS open`
+            (SELECT count(*) FROM finance.migration_exception WHERE resolved_at IS NULL) AS open,
+            (SELECT count(*) FROM finance.broken_rule) AS broken`
   );
   return [
     { name: 'ledger: balances that differ from their movements', expected: 0, found: rows[0].balances },
     { name: 'ledger: releases that differ from what reached the wallet', expected: 0, found: rows[0].releases },
     { name: 'ledger: currencies that do not add up to zero', expected: 0, found: rows[0].entries },
     { name: 'copy: values that did not fit', expected: 0, found: rows[0].open },
+    { name: 'rules: records that break a rule of money', expected: 0, found: rows[0].broken },
   ];
 }
 

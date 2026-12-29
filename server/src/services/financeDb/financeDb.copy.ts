@@ -39,6 +39,8 @@ export interface CopyResult {
   changed: number;
   /** Records of which PostgreSQL has rows MongoDB no longer has. */
   stale: string[];
+  /** Records PostgreSQL did not take, with the rule each broke. */
+  refused: string[];
 }
 
 /** The rows a record makes in a table, with what is worked out about each beside it. */
@@ -48,6 +50,7 @@ const rowsOf = ({ rows, made }: CopyTable, record: MongoRecord): MongoRecord[] =
 const add = (total: CopyResult, one: CopyResult) => {
   total.changed += one.changed;
   total.stale.push(...one.stale);
+  total.refused.push(...one.refused);
 };
 
 function prepare(source: CopySource, records: readonly MongoRecord[]): Prepared {
@@ -74,7 +77,18 @@ function prepare(source: CopySource, records: readonly MongoRecord[]): Prepared 
   return { ids: originals.map(({ id }) => id), originals, tables, problems: [...problems.values()] };
 }
 
+/** A statement PostgreSQL reads and plans once per connection, and then knows by name. */
+const prepared = (text: string) => ({ name: createHash('sha256').update(text).digest('hex').slice(0, 32), text });
+
+const upserts = new WeakMap<CopyTable, ReturnType<typeof prepared>>();
+
 /** Add what is missing and update what differs, in one statement whatever the number of rows. */
+function upsertOf(table: CopyTable): ReturnType<typeof prepared> {
+  const known = upserts.get(table) ?? prepared(upsertSql(table));
+  upserts.set(table, known);
+  return known;
+}
+
 function upsertSql({ name, key, columns }: CopyTable): string {
   const names = Object.keys(columns);
   const others = names.filter((column) => !key.includes(column));
@@ -85,20 +99,26 @@ function upsertSql({ name, key, columns }: CopyTable): string {
     WHERE (${list('saved.')}) IS DISTINCT FROM (${list('EXCLUDED.')})`;
 }
 
-async function writeRows(db: PoolClient, prepared: Prepared, collection: string): Promise<CopyResult> {
-  const originals = await db.query(
-    `INSERT INTO restricted.source_document AS saved (collection, id, doc, hash)
+const KEEP_ORIGINALS = prepared(`INSERT INTO restricted.source_document AS saved (collection, id, doc, hash)
      SELECT $1, id, doc::json, hash FROM jsonb_to_recordset($2::jsonb) AS fresh (id text, doc text, hash text)
      ON CONFLICT (collection, id) DO UPDATE SET doc = EXCLUDED.doc, hash = EXCLUDED.hash, copied_at = now()
-     WHERE saved.hash <> EXCLUDED.hash`,
-    [collection, JSON.stringify(prepared.originals)]
-  );
-  const result: CopyResult = { changed: Number(originals.rowCount), stale: [] };
-  for (const { table, rows } of prepared.tables) {
-    if (rows.length > 0) result.changed += Number((await db.query(upsertSql(table), [JSON.stringify(rows)])).rowCount);
+     WHERE saved.hash <> EXCLUDED.hash`);
+
+/**
+ * Who is writing. The copy also finds rows that are too many and settles problems
+ * that are over. A payment does not wait for that: the copy that follows does it.
+ */
+type Writer = 'copy' | 'payment';
+
+async function writeRows(db: PoolClient, batch: Prepared, collection: string, writer: Writer): Promise<CopyResult> {
+  const originals = await db.query({ ...KEEP_ORIGINALS, values: [collection, JSON.stringify(batch.originals)] });
+  const result: CopyResult = { changed: Number(originals.rowCount), stale: [], refused: [] };
+  for (const { table, rows } of batch.tables) {
+    if (rows.length > 0) result.changed += Number((await db.query({ ...upsertOf(table), values: [JSON.stringify(rows)] })).rowCount);
+    if (writer === 'payment') continue;
     const { rows: found } = await db.query<{ id: string; count: number }>(
       `SELECT ${table.parent} AS id, count(*) FROM ${table.name} WHERE ${table.parent} = ANY ($1) GROUP BY 1`,
-      [prepared.ids]
+      [batch.ids]
     );
     const made = new Map<unknown, number>();
     for (const row of rows) made.set(row[table.parent], (made.get(row[table.parent]) ?? 0) + 1);
@@ -145,22 +165,22 @@ const inSavepoint = async <T>(db: PoolClient, work: () => Promise<T>): Promise<T
  * Write a batch of records. When PostgreSQL refuses it, they are written one by
  * one, so a single bad record is reported by itself and keeps nothing else back.
  */
-async function writeRecords(db: PoolClient, source: CopySource, records: readonly MongoRecord[]): Promise<CopyResult> {
-  const prepared = prepare(source, records);
+async function writeRecords(db: PoolClient, source: CopySource, records: readonly MongoRecord[], writer: Writer = 'copy'): Promise<CopyResult> {
+  const batch = prepare(source, records);
   try {
-    const result = await inSavepoint(db, () => writeRows(db, prepared, source.collection));
-    await writeProblems(db, source.collection, prepared.ids, prepared.problems);
+    const result = await inSavepoint(db, () => writeRows(db, batch, source.collection, writer));
+    if (writer === 'copy' || batch.problems.length > 0) await writeProblems(db, source.collection, batch.ids, batch.problems);
     return result;
   } catch (error) {
     const reason = refusal(error);
     if (!reason) throw error;
     if (records.length === 1) {
-      await writeProblems(db, source.collection, prepared.ids, [...prepared.problems, { record_id: prepared.ids[0], ...reason }]);
-      return { changed: 0, stale: [] };
+      await writeProblems(db, source.collection, batch.ids, [...batch.problems, { record_id: batch.ids[0], ...reason }]);
+      return { changed: 0, stale: [], refused: [`${batch.ids[0]}.${reason.field}`] };
     }
   }
-  const total: CopyResult = { changed: 0, stale: [] };
-  for (const record of records) add(total, await writeRecords(db, source, [record]));
+  const total: CopyResult = { changed: 0, stale: [], refused: [] };
+  for (const record of records) add(total, await writeRecords(db, source, [record], writer));
   return total;
 }
 
@@ -175,13 +195,28 @@ function mongoCollection(source: CopySource) {
  * reads MongoDB only after that, so it can never put an older balance over the one written here.
  */
 export async function lockForWriting(db: PoolClient, collections: readonly string[]): Promise<void> {
-  for (const collection of collections) await db.query('SELECT pg_advisory_xact_lock_shared($1, hashtext($2))', [COPY_LOCK, collection]);
+  await db.query('SELECT pg_advisory_xact_lock_shared($1, hashtext(collection)) FROM unnest($2::text[]) AS collection', [COPY_LOCK, collections]);
 }
 
-/** Copy these records as the transaction that is writing them sees them, before it ends. The copy waits until it has. */
-export async function copyFromTransaction(db: PoolClient, source: CopySource, ids: readonly unknown[], session: ClientSession): Promise<void> {
-  await lockForWriting(db, [source.collection]);
-  await writeRecords(db, source, await mongoCollection(source).find({ _id: { $in: ids as Types.ObjectId[] } }, { session }).toArray());
+/**
+ * Copy these records as the transaction that is writing them sees them, before it ends. Lock the collection for writing first.
+ * Returns those PostgreSQL did not take.
+ */
+export async function copyFromTransaction(db: PoolClient, source: CopySource, ids: readonly unknown[], session: ClientSession): Promise<string[]> {
+  const records = await mongoCollection(source).find({ _id: { $in: ids as Types.ObjectId[] } }, { session }).toArray();
+  return (await writeRecords(db, source, records, 'payment')).refused;
+}
+
+const BROKEN_NOW = prepared('SELECT record_id, rule FROM finance.broken_rule WHERE at_once AND record_id = ANY ($1)');
+
+/**
+ * Which of these records break a rule of money now. Two refunds of one payment
+ * wait for each other here, so that the second one sees the first.
+ */
+export async function brokenRules(db: PoolClient, ids: readonly string[]): Promise<string[]> {
+  await db.query('SELECT FROM finance.payment WHERE id IN (SELECT payment_id FROM finance.gateway_refund WHERE id = ANY ($1)) ORDER BY id FOR UPDATE', [ids]);
+  const { rows } = await db.query<{ record_id: string; rule: string }>({ ...BROKEN_NOW, values: [ids] });
+  return rows.map(({ record_id, rule }) => `${record_id}: ${rule}`);
 }
 
 /** One batch at a time per collection, read only once it is our turn: an older reading can then never overwrite a newer one. */
@@ -205,7 +240,7 @@ async function writeAsTheyAre(source: CopySource, ids: readonly unknown[]): Prom
        ON CONFLICT (collection) DO UPDATE SET last_change_at = now()`,
       [source.collection]
     );
-    return { changed: written.changed, stale: [...written.stale, ...gone.map(({ id }) => id)] };
+    return { ...written, stale: [...written.stale, ...gone.map(({ id }) => id)] };
   });
 }
 

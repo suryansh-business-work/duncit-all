@@ -106,7 +106,9 @@ docker exec duncit-postgres psql -U postgres -d finance_staging \
 - MongoDB still decides, unless `decides` is on too (below). When PostgreSQL is away, or comes to another
   balance, only its part is undone, the payment goes on, and the copy brings the movement. After a failure
   PostgreSQL is left alone for 30 seconds.
-- A payment waits at most about three seconds for a PostgreSQL that does not answer.
+- A payment waits at most about one second for a PostgreSQL that does not answer.
+- A whole booking (seats, ticket, order, rental, coupon and coins) takes about 7 ms longer with both switches on.
+  Counting, and whatever the copy checks again anyway, is left out of the payment.
 - The row `movements written together` of `finance.shadow_read` counts them; `finance.shadow_difference`
   names each one that came to another balance.
 
@@ -121,11 +123,30 @@ transaction still comes with the copy. A new financial model takes part with
 `UPDATE finance.write_switch SET together = true, decides = true, changed_at = now() WHERE flow = 'balances'`
 
 - A movement PostgreSQL refuses, or of which it comes to another balance, happens in neither database. It is
-  first tried again for about four seconds, because the copy may be bringing an earlier movement; after that
+  first tried again for about one second, because the copy may be in the middle of something; after that
   the person is asked to try again in a few minutes, and the difference is in `finance.shadow_difference`.
+- When PostgreSQL does not know an earlier movement of that account it is behind, as after it was away. Nobody
+  waits for that: MongoDB goes on alone at once and the copy brings both movements.
 - The balance of a wallet and of coins is read from PostgreSQL.
 - While PostgreSQL is away, MongoDB goes on alone and is asked for the balances. Both hold every movement,
   so going back is `SET decides = false`, at any moment, and loses nothing.
+
+### Rules of money
+
+`finance.broken_rule` names every record that breaks a rule, and the rule: more refunded than was paid, one
+Razorpay payment for two checkouts, more approved than asked for, more of an
+order or rental given back than it cost, a withdrawal or release that differs from the
+wallet. It is always empty; the daily check `rules: records that break a rule of money` says so.
+
+- Records are held against the rules marked `at_once` just before their transaction ends. A broken one is
+  counted as a difference of `records written together`, and the transaction goes on.
+- `UPDATE finance.write_switch SET together = true, decides = true, changed_at = now() WHERE flow = 'records'`
+  makes it stop the transaction instead, in both databases, after the same second of trying again. So
+  does a record that does not fit its table. The person reads that the amounts do not add up (`MONEY_RULE_BROKEN`).
+- Before turning it on, look at `SELECT * FROM finance.broken_rule`: a record that is already there can no
+  longer be changed in a transaction until it is put right.
+- What is written outside a transaction is only seen by the daily check.
+- A new rule is a new migration that replaces the view. It must be one the code already keeps.
 
 ## Load and crash test
 

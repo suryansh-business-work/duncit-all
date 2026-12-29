@@ -7,7 +7,7 @@ import { closeFinanceDb, paymentsDb } from '@services/financeDb/financeDb.client
 import { copyCollection } from '@services/financeDb/financeDb.copy';
 import { migrateFinanceDb } from '@services/financeDb/financeDb.migrate';
 import { COPY_SOURCES } from '@services/financeDb/financeDb.sources';
-import { TOGETHER, askTheSwitchAgain } from '@services/financeDb/financeDb.together';
+import { TOGETHER, allCounted, askTheSwitchAgain } from '@services/financeDb/financeDb.together';
 import { withTransaction } from '@utils/mongoTransaction';
 import { WalletModel, WalletTransactionModel } from '@modules/finance/wallet/wallet.model';
 import { creditCoins, creditWallet, debitCoins, debitCoinsUpTo, debitWallet, issueGiftCard, redeemGiftCard } from '../../moneyLedger';
@@ -29,7 +29,10 @@ const inPostgres = async () =>
 const inMongo = async () => (await WalletModel.findOne({ user_id: userId }).lean())?.balance;
 const entries = () => ask('SELECT id, direction, amount_minor::int AS amount, balance_after_minor::int AS left FROM finance.journal_entry ORDER BY id');
 const wrongBooks = () => ask('SELECT account_id FROM finance.balance_check WHERE NOT ok');
-const counted = async () => (await ask('SELECT compared::int, differed::int FROM finance.shadow_read WHERE query = $1', [TOGETHER]))[0];
+const counted = async () => {
+  await allCounted();
+  return (await ask('SELECT compared::int, differed::int FROM finance.shadow_read WHERE query = $1', [TOGETHER]))[0];
+};
 const said = () => quiet.mock.calls.map(([, , extra]) => (extra as { msg: string }).msg);
 const copy = async (...collections: string[]) => {
   for (const collection of collections) await copyCollection(COPY_SOURCES.find((source) => source.collection === collection)!);
@@ -44,6 +47,7 @@ beforeEach(async () => {
   await together(true);
 });
 afterEach(async () => {
+  await allCounted();
   jest.restoreAllMocks();
   await ask('TRUNCATE finance.account_balance, finance.journal_line, finance.journal_entry, finance.ledger_account, finance.shadow_read, finance.shadow_difference, restricted.source_document CASCADE');
 });
@@ -199,6 +203,18 @@ it('gives the connection back when a transaction cannot even begin', async () =>
   expect(query.mock.calls).toEqual([['BEGIN'], ['ROLLBACK']]);
   expect(release).toHaveBeenCalledWith(expect.objectContaining({ message: 'gone' }));
   expect(await inMongo()).toBe(10);
+});
+
+it('is there even when it cannot be counted', async () => {
+  const warned = jest.spyOn(logs.server, 'warn').mockImplementation(() => undefined);
+  await ask('ALTER TABLE finance.shadow_read RENAME TO hidden');
+  await pay(10);
+  await allCounted();
+  await ask('ALTER TABLE finance.hidden RENAME TO shadow_read');
+  expect(warned.mock.calls.map(([, , extra]) => (extra as { msg: string }).msg)).toEqual(['What was written together was not counted']);
+  await pay(10);
+  expect(await inPostgres()).toEqual({ 'USER:WALLET:INR': 2_000 });
+  expect(await counted()).toEqual({ compared: 1, differed: 0 });
 });
 
 it('goes on when PostgreSQL cannot be reached, or its switch cannot be read', async () => {

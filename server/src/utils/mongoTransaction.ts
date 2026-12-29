@@ -105,7 +105,7 @@ export const accompany = (session: ClientSession, companion: Companion): void =>
 /** The records a transaction has written so far: their ids, by collection. */
 export type Touched = ReadonlyMap<string, ReadonlySet<unknown>>;
 
-/** What wants to know them, just before the transaction ends. `copy` may not fail. */
+/** What wants to know them, just before the transaction ends. When `copy` fails, the transaction does. */
 export interface TouchedFollower {
   wanted(): boolean;
   copy(session: ClientSession, records: Touched): Promise<void>;

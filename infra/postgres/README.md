@@ -126,6 +126,9 @@ salaries) and keeps the copy in step
 - Once a day both databases are asked for their number of records and the total of every amount, and each balance is
   compared with its movements and each approved release with what reached the wallet. The answers are in `finance.migration_check`: `ok` is false where they differ. A failed
   check is made again after ten minutes and logged.
+- When somebody opens their wallet, coins, gift cards, withdrawals or payments, the app still gets the answer of
+  MongoDB. PostgreSQL is then asked the same and the two are compared (`finance.shadow_read`,
+  `finance.shadow_difference`: which fields, never the amounts). Once a day this is done for everybody.
 - Contact details and the original documents are in the schema `restricted`, which the web view cannot read.
 
 To read it, open the web view, or ask Duncit MCP for the payment logs: `finance_finance_database` lists the tables

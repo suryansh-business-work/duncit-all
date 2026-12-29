@@ -139,11 +139,11 @@ describe('starting', () => {
   });
 
   it('does nothing in a test, or without a PostgreSQL', () => {
-    startFinanceDbCopy()();
+    startFinanceDbCopy([])();
     process.env.NODE_ENV = 'production';
     const { POSTGRES_URL } = process.env;
     delete process.env.POSTGRES_URL;
-    startFinanceDbCopy()();
+    startFinanceDbCopy([])();
     process.env.POSTGRES_URL = POSTGRES_URL;
     expect(isSchedulerLeader).not.toHaveBeenCalled();
   });
@@ -152,7 +152,7 @@ describe('starting', () => {
     const id = await seedPayment();
     jest.spyOn(mongoose.connection.db as NonNullable<typeof mongoose.connection.db>, 'watch').mockImplementation(() => streamOf() as never);
     process.env.NODE_ENV = 'production';
-    const stop = startFinanceDbCopy();
+    const stop = startFinanceDbCopy([]);
     for (let tries = 0; tries < 100 && (await count('finance.migration_check')) === 0; tries += 1) await new Promise((resolve) => setTimeout(resolve, 100));
     expect(await ask('SELECT id FROM finance.payment')).toEqual([{ id }]);
     expect(await ask('SELECT name FROM finance.migration_check WHERE NOT ok')).toEqual([]);

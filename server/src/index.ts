@@ -131,6 +131,7 @@ import { depthLimitRule, MAX_QUERY_DEPTH } from '@utils/graphqlDepthLimit';
 import { startSchedulerLease } from '@utils/schedulerLeader';
 import { startSearch } from '@services/search/search.sync';
 import { startFinanceDbCopy } from '@services/financeDb/financeDb.follow';
+import { FINANCE_SHADOW_READS } from '@modules/finance/financeDatabase/financeDatabase.shadowReads';
 import { expressMiddleware } from '@as-integrations/express5';
 import { ApolloServerPluginDrainHttpServer } from '@apollo/server/plugin/drainHttpServer';
 import { describeFetchFailure, humanFetchMessage } from '@utils/outboundFetch';
@@ -814,7 +815,7 @@ async function bootstrap() {
 
   // PostgreSQL: the leader copies the financial records there and keeps the copy in step.
   // MongoDB still owns them. A no-op without POSTGRES_URL.
-  startFinanceDbCopy();
+  startFinanceDbCopy(FINANCE_SHADOW_READS);
 
   // Job queue consumers (gated on REDIS_QUEUE_URL — a no-op without it). Every
   // process consumes; BullMQ hands each job to one of them, and the notify

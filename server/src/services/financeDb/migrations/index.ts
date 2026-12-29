@@ -1,5 +1,6 @@
 import { PAYMENT_LOGS } from './0001-payment-logs';
 import { ALL_MONEY } from './0002-all-money';
+import { SHADOW_READS } from './0003-shadow-reads';
 
 export interface FinanceDbMigration {
   name: string;
@@ -10,4 +11,5 @@ export interface FinanceDbMigration {
 export const FINANCE_DB_MIGRATIONS: readonly FinanceDbMigration[] = [
   { name: '0001-payment-logs', sql: PAYMENT_LOGS },
   { name: '0002-all-money', sql: ALL_MONEY },
+  { name: '0003-shadow-reads', sql: SHADOW_READS },
 ];

@@ -45,7 +45,7 @@ const SIGNS: Readonly<Record<string, string>> = { $subtract: ' - ', $add: ' + ',
 const isPath = (value: Expression): value is string => typeof value === 'string' && value.startsWith('$');
 const isObject = (value: unknown): value is Row => typeof value === 'object' && value !== null && Object.getPrototypeOf(value) === Object.prototype;
 /** A pipeline is not read by Mongoose first: an id given as text finds nothing in MongoDB, and would here. */
-const hasIdAsText = (value: unknown): boolean => {
+export const hasIdAsText = (value: unknown): boolean => {
   if (typeof value === 'string') return OBJECT_ID.test(value);
   return (Array.isArray(value) || isObject(value)) && Object.values(value).some(hasIdAsText);
 };

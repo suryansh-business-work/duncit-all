@@ -8,18 +8,22 @@ import { storeDashboardService } from '@modules/commerce/store/store.dashboard.s
 import { smartIncentiveAdminService } from '@modules/engagement/smartIncentive/smartIncentive.admin.service';
 import { salesByBrand } from '@modules/engagement/partnerEngagement/partnerEngagement.metrics';
 import { ProductOrderModel } from '@modules/commerce/productOrder/productOrder.model';
+import { coinAdminService } from '@modules/finance/coin/coin.admin.service';
 import { coinPayoutConversionService } from '@modules/finance/coin/coin.payoutConversion.service';
 import { CouponModel } from '@modules/finance/coupon/coupon.model';
 import { couponService } from '@modules/finance/coupon/coupon.service';
+import { employeeExpenseService } from '@modules/finance/employeeExpense/employeeExpense.service';
 import { expenseDashboard } from '@modules/finance/expense/expense.dashboard';
 import { expenseService } from '@modules/finance/expense/expense.service';
 import { breakdownService } from '@modules/finance/finance/breakdown.service';
+import { paymentReleaseGroupService } from '@modules/finance/finance/paymentReleaseGroup.service';
 import { podCancellationService } from '@modules/finance/finance/podCancellation.service';
 import { giftCardAdminService } from '@modules/finance/giftcard/giftcard.admin.service';
 import { FailedPaymentCaseModel } from '@modules/finance/failedPayment/failedPaymentCase.model';
 import { GiftCardOrderModel } from '@modules/finance/giftcardOrder/giftCardOrder.model';
 import { giftCardOrderAdminService } from '@modules/finance/giftcardOrder/giftCardOrder.admin.service';
 import { PaymentModel } from '@modules/finance/payment/payment.model';
+import { orderRefundService } from '@modules/finance/payment/payment.orderRefund.service';
 import { paymentRoundOffService } from '@modules/finance/payment/payment.roundoff.service';
 import { paymentService } from '@modules/finance/payment/payment.service';
 import { paymentFiguresInMongo } from '@modules/finance/payment/payment.userSummary.service';
@@ -27,6 +31,7 @@ import { physicalGiftCardAdminService } from '@modules/finance/physicalGiftCard/
 import { podExpenseService } from '@modules/finance/podExpense/podExpense.service';
 import { loadIncentiveDays, loadIncentiveMix, loadIncentivesNow } from '@modules/platform/analytics/entity/incentives.data';
 import { loadPodDays, loadPodPeriod } from '@modules/platform/analytics/entity/pods.data';
+import { loadRewardsDays } from '@modules/platform/analytics/entity/rewards.data';
 import { loadShopPeriod } from '@modules/platform/analytics/entity/shop.data';
 import { PodModel } from '@modules/pods/pod/pod.model';
 import { podDashboardService } from '@modules/pods/pod/pod.dashboard';
@@ -67,12 +72,12 @@ async function request(work: () => PromiseLike<unknown>) {
 }
 
 /** The same answer from both, and MongoDB is not asked for what PostgreSQL has. */
-async function compare(work: () => PromiseLike<unknown>, left: string[] = []) {
+async function compare(work: () => PromiseLike<unknown>) {
   await turnReports(ask, false);
   const before = await request(work);
   expect(before.mongo.length).toBeGreaterThan(0);
   await turnReports(ask, true);
-  expect(await request(work)).toEqual({ answer: before.answer, mongo: left });
+  expect(await request(work)).toEqual({ answer: before.answer, mongo: [] });
   return before.answer;
 }
 
@@ -107,9 +112,8 @@ it('counts and shows only its own of what shares a table with others', async () 
   }
 }, 60_000);
 
-/** With what stays in MongoDB for now: the best sellers of the store look up its products there. */
-const SERVICES: [string, string[], () => PromiseLike<unknown>, string[]?][] = [
-  ['the store', ['productorders', 'storereturns'], () => storeDashboardService.overview(365), ['productorders']],
+const SERVICES: [string, string[], () => PromiseLike<unknown>][] = [
+  ['the store', ['productorders', 'storereturns'], () => storeDashboardService.overview(365)],
   ['customers of the store', ['productorders'], () => storeAdminCatalogService.customersTable()],
   ['sales of brands', ['productorders'], async () => [...(await salesByBrand(PEOPLE))]],
   ['sales of one brand', ['productorders'], () => brandAnalytics(String(ONE), 90)],
@@ -121,7 +125,7 @@ const SERVICES: [string, string[], () => PromiseLike<unknown>, string[]?][] = [
   ['the finance dashboard', ['payments', 'paymentreleases', 'podexpenses'], () => breakdownService.dashboardStats()],
   ['what a host earned', ['paymentreleases'], () => breakdownService.hostEarningsSummary(String(ONE))],
   ['tickets of cancelled pods', ['payments'], () => podCancellationService.stats()],
-  ['gift cards', ['giftcards'], () => giftCardAdminService.stats(), ['giftcardtransactions', 'giftcardtransactions']],
+  ['gift cards', ['giftcards', 'giftcardtransactions'], () => giftCardAdminService.stats()],
   ['gift card orders', ['giftcardorders'], () => giftCardOrderAdminService.stats()],
   ['printed cards', ['physicalgiftcards', 'physicalgiftcardevents', 'physicalgiftcardbatches'], () => physicalGiftCardAdminService.stats()],
   ['round-offs', ['payments'], () => paymentRoundOffService.table()],
@@ -134,15 +138,23 @@ const SERVICES: [string, string[], () => PromiseLike<unknown>, string[]?][] = [
   ['kinds of incentives', ['commissionofferusages', 'giftcardorders', 'physicalgiftcardbatches'], () => loadIncentiveMix(FROM, TO)],
   ['a month of pods', ['payments'], () => loadPodPeriod(FROM, TO)],
   ['days of pods', ['payments'], () => loadPodDays(FROM, TO, 'Asia/Kolkata')],
-  ['a month of the shop', ['productorders'], () => loadShopPeriod(FROM, TO), ['productorders']],
+  ['a month of the shop', ['productorders'], () => loadShopPeriod(FROM, TO)],
+  ['claims of employees', ['employeeexpenses'], () => employeeExpenseService.financeTable()],
+  ['requests to be paid', ['paymentreleases'], () => paymentReleaseGroupService.table({ sort_by: 'total_requested' })],
+  ['refunds of the pod shop', ['productorders', 'podshopreturns'], () => orderRefundService.table('POD_SHOP')],
+  ['refunds of the store', ['productorders', 'storereturns'], () => orderRefundService.table('ECOMM')],
+  ['what pods cost', ['podexpenses'], () => podExpenseService.podsTable()],
+  ['what one pod cost', ['podexpenses'], () => podExpenseService.podSummary(String(ONE))],
+  ['coins', ['coinbalances', 'cointransactions'], () => coinAdminService.stats()],
+  ['days of rewards', ['cointransactions', 'giftcardtransactions'], () => loadRewardsDays(FROM, TO, 'Asia/Kolkata')],
   ['the pod dashboard', ['payments'], () => podDashboardService.load(90)],
 ];
 
-it.each(SERVICES.map(([name, collections, work, left = []]) => [name, collections, work, left] as const))('%s', async (_, collections, work, left) => {
+it.each(SERVICES)('%s', async (_, collections, work) => {
   for (const source of COPY_SOURCES) if (collections.includes(source.collection)) await copyCollection(source);
-  const empty = await compare(work, left);
+  const empty = await compare(work);
   for (const collection of collections) await seedAll(ask, collection);
-  expect(await compare(work, left)).not.toEqual(empty);
+  expect(await compare(work)).not.toEqual(empty);
   expect(warn).not.toHaveBeenCalled();
 }, 30_000);
 
@@ -211,9 +223,10 @@ describe('one pipeline', () => {
     expect(spy).toHaveBeenCalledTimes(1);
   });
 
-  const LEFT: [string, mongoose.Model<never>, unknown[]][] = [
+  /** Not said in SQL: MongoDB works it out from the records PostgreSQL has. */
+  const CARRIED: [string, mongoose.Model<never>, unknown[]][] = [
     ['no groups', PaymentModel, [{ $match: { status: 'SUCCESS' } }]],
-    ['an id as text', PaymentModel, [{ $match: { user_id: { $in: [String(ONE)] } } }, ...group({ $sum: 1 })]],
+    ['a text that looks like a field', PaymentModel, [{ $addFields: { a: '$user_name' } }, { $project: { a: 1, 'metadata.note': 1 } }]],
     ['a stage nobody expects before', PaymentModel, [{ $limit: 3 }, ...group({ $sum: 1 })]],
     ['a stage nobody expects after', PaymentModel, [...group({ $sum: 1 }), { $unwind: '$total' }]],
     ['two lists taken apart', ProductOrderModel, [{ $unwind: '$line_items' }, { $unwind: '$tracking_events' }, ...group({ $sum: 1 })]],
@@ -230,7 +243,6 @@ describe('one pipeline', () => {
     ['a constant that is yes', PaymentModel, group({ $sum: 1 }, { a: true })],
     ['a list of ids', GiftCardOrderModel, group({ $sum: 1 }, '$gift_card_ids')],
     ['no less than nothing', PaymentModel, YES_NO({ $gte: ['$paid_at', null] })],
-    ['a field in a list of words', FailedPaymentCaseModel, [{ $match: { 'sources.kind': 'x' } }, ...group({ $sum: 1 })]],
     ['a list', PaymentModel, group({ $sum: 1 }, '$steps')],
     ['small letters of a number', PaymentModel, group({ $sum: 1 }, { $toLower: '$total' })],
     ['values of several kinds', PaymentModel, group({ $sum: 1 }, { $ifNull: ['$paid_at', 'never'] })],
@@ -245,6 +257,36 @@ describe('one pipeline', () => {
     ['two fields', PaymentModel, YES_NO({ $eq: ['$total', '$subtotal'] })],
     ['words in order', PaymentModel, YES_NO({ $gt: ['$user_name', 'b'] })],
     ['one of several that cannot be said', PaymentModel, [{ $facet: { a: group({ $sum: 1 }), b: group({ $avg: '$total' }) } }]],
+  ];
+  it.each(CARRIED)('has %s worked out from what PostgreSQL has', async (_, model, stages) => {
+    await model.collection.updateMany({}, { $set: { metadata: { note: '$total off' } } });
+    for (const { collection } of [model]) await copyCollection(COPY_SOURCES.find((one) => one.collection === collection.name)!);
+    expect((await both(model, stages)).left).toBe(false);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  const united = (coll: string, pipeline?: unknown[]) => [{ $match: { total: { $gt: 1 } } }, { $unionWith: pipeline ? { coll, pipeline } : coll }, { $sort: { _id: 1 } }, { $project: { total: 1 } }];
+  it('unites records of two collections, all of them or some', async () => {
+    expect((await both(PaymentModel, united('giftcardorders', [{ $match: { total: { $gt: 1 } } }]))).left).toBe(false);
+    expect((await both(PaymentModel, united('giftcardorders'))).left).toBe(false);
+  });
+
+  it.each<[string, () => object[]]>([
+    ['too many', () => Array.from({ length: 5_001 }, (__, no) => ({ payment_id: `P-${no}`, invoice_no: `I-${no}`, created_at: FROM }))],
+    ['too large', () => [{ created_at: FROM, note: 'x'.repeat(8 * 1024 * 1024) }]],
+  ])('does not carry records that are %s', async (_, records) => {
+    await wipe(ask);
+    await PaymentModel.collection.deleteMany({});
+    await PaymentModel.collection.insertMany(records() as never[]);
+    await copyCollection(COPY_SOURCES.find(({ collection }) => collection === 'payments')!);
+    expect((await both(PaymentModel, group({ $avg: { $ifNull: ['$total', 1] } }))).left).toBe(true);
+  }, 60_000);
+
+  const LEFT: [string, mongoose.Model<never>, unknown[]][] = [
+    ['an id as text', PaymentModel, [{ $match: { user_id: { $in: [String(ONE)] } } }, ...group({ $sum: 1 })]],
+    ['a field in a list of words', FailedPaymentCaseModel, [{ $match: { 'sources.kind': 'x' } }, ...group({ $sum: 1 })]],
+    ['records united with what stays there', PaymentModel, united('pods')],
+    ['records united with what has no model', PaymentModel, united('nobody', [])],
   ];
   it.each(LEFT)('leaves %s to MongoDB', async (_, model, stages) => {
     expect((await both(model, stages)).left).toBe(true);

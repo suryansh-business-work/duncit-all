@@ -357,6 +357,7 @@ export async function writeTogether(session: ClientSession | undefined, holder: 
   if (!differs || !beside.on.decides) return;
   // Not a disagreement: MongoDB goes on alone at once, and the copy brings this movement with the ones before it.
   await beside.rollback();
+  leftToTheCopy();
   const behind = await isBehind(holder, movement.owner).catch((error: unknown) => {
     leaveAlone(error);
     return true;

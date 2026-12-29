@@ -5,7 +5,7 @@ import { requestIdentity } from '@observability/requestIdentity';
 import { logs } from '@observability/log';
 import { ProductOrderModel } from '@modules/commerce/productOrder/productOrder.model';
 import { PaymentModel } from '@modules/finance/payment/payment.model';
-import { CoinTransactionModel } from '@modules/finance/coin/coin.model';
+import { RazorpayWebhookEventModel } from '@modules/finance/failedPayment/razorpayWebhookEvent.model';
 import { PodModel } from '@modules/pods/pod/pod.model';
 import { looksDb } from '../../financeDb.client';
 import { copyCollection } from '../../financeDb.copy';
@@ -139,14 +139,14 @@ it('reads them one after another from MongoDB', async () => {
 });
 
 it('leaves records PostgreSQL gets only with the copy to MongoDB', async () => {
-  await CoinTransactionModel.collection.insertOne({ user_id: user, amount: 5 } as never);
-  expect((await request(() => CoinTransactionModel.countDocuments({ user_id: user }))).answer).toBe(1);
+  await RazorpayWebhookEventModel.collection.insertOne({ event_id: 'evt_1' } as never);
+  expect((await request(() => RazorpayWebhookEventModel.countDocuments({ event_id: 'evt_1' }))).answer).toBe(1);
 });
 
-it('does not wait for a connection when all are taken, nor ask where there is no PostgreSQL', async () => {
+it('does not join a long line for a connection, nor ask where there is no PostgreSQL', async () => {
   const look = () => PaymentModel.countDocuments();
   expect((await request(look)).mongo).toBe(0);
-  const taken = jest.spyOn(looksDb(), 'waitingCount', 'get').mockReturnValue(1);
+  const taken = jest.spyOn(looksDb(), 'waitingCount', 'get').mockReturnValue(20);
   expect(await request(look)).toEqual({ answer: 3, mongo: 1 });
   taken.mockRestore();
   const url = process.env.POSTGRES_URL;

@@ -211,6 +211,7 @@ const giftCardSettingsSchema = new Schema<IGiftCardSettings>(
 );
 
 export const GiftCardModel = model<IGiftCard>('GiftCard', giftCardSchema);
+giftCardTxnSchema.plugin(copiedInTransaction);
 export const GiftCardTransactionModel = model<IGiftCardTransaction>(
   'GiftCardTransaction',
   giftCardTxnSchema

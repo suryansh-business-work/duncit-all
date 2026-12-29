@@ -192,6 +192,9 @@ withdrawalSchema.index({ approval_status: 1, 'payout.status': 1 });
 // The Finance pod drill-down reads every withdrawal attributed to one pod.
 withdrawalSchema.index({ 'allocations.pod_id': 1, status: 1 });
 
+walletSchema.plugin(copiedInTransaction);
+txnSchema.plugin(copiedInTransaction);
+
 export const WalletModel = model<IWallet>('Wallet', walletSchema);
 export const WalletTransactionModel = model<IWalletTransaction>('WalletTransaction', txnSchema);
 export const WalletWithdrawalModel = model<IWalletWithdrawal>('WalletWithdrawal', withdrawalSchema);

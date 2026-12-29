@@ -1,4 +1,4 @@
-import type { Aggregate, Model, PipelineStage, Query } from 'mongoose';
+import mongoose, { type Aggregate, type Model, type PipelineStage, type Query } from 'mongoose';
 import type { ApolloServerPlugin } from '@apollo/server';
 import { requestIdentity } from '@observability/requestIdentity';
 import { addThrough, readThrough } from '@utils/copiedInTransaction';
@@ -7,7 +7,7 @@ import { recordsOf, sayInSql, sourceOf, type Page, type Projection, type Said } 
 import { askPostgres } from './financeDb.reports';
 import type { CopySource } from './financeDb.table';
 import { writesArrived } from './financeDb.together';
-import { facetsOf, sayTotals } from './financeDb.totals';
+import { facetsOf, hasIdAsText, sayTotals } from './financeDb.totals';
 import type { Filter } from './financeDb.where';
 
 /**
@@ -73,9 +73,12 @@ function project(record: Records, projection: Projection): Records {
 const isPlain = (options: Options): boolean =>
   Object.entries(options).every(([name, value]) => KNOWN.has(name) || value === undefined) && Object.values(options.projection ?? {}).every((wanted) => wanted === 0 || wanted === 1);
 
-/** The rows PostgreSQL gives, or null when MongoDB is to be asked. With all connections taken, MongoDB is faster than waiting for one. */
+/** One dashboard asks more at once than there are connections. A line longer than this is slower than MongoDB. */
+const LONGEST_LINE = 20;
+
+/** The rows PostgreSQL gives, or null when MongoDB is to be asked. */
 async function askFor<Row extends object, Asked extends Said>({ collection }: CopySource, say: () => Asked | null): Promise<{ rows: Row[]; said: Asked } | null> {
-  if (looksDb().waitingCount > 0 || !(await writesArrived())) return null;
+  if (looksDb().waitingCount >= LONGEST_LINE || !(await writesArrived())) return null;
   const said = say();
   if (!said) return null;
   return askPostgres([collection], ['reports', 'records'], async () => ({ rows: (await looksDb().query<Row>(said.sql, said.values)).rows, said }), looksDb());
@@ -139,6 +142,45 @@ async function totalsOf(source: CopySource, schema: Model<unknown>['schema'], st
   return answer && answer.rows.map((row) => answer.said.read(row));
 }
 
+/** More than this is not carried from one database to the other: MongoDB then reads its own. */
+const MOST_CARRIED = 5_000;
+const MOST_CARRIED_BYTES = 8 * 1024 * 1024;
+
+/** The same pipeline with its records, and those it unites them with, out of PostgreSQL. Null when one of them cannot be. */
+async function carried(model: Model<unknown>, stages: readonly PipelineStage[]): Promise<PipelineStage[] | null> {
+  const source = sourceOf(model);
+  if (!source) return null;
+  const [first] = stages;
+  const filter = first && '$match' in first ? (first.$match as Filter) : null;
+  if (filter && hasIdAsText(filter)) return null;
+  const found = await askFor<{ doc: string }, Said>(source, () => sayInSql(source, model.schema, filter ?? {}, { sort: { _id: 1 }, skip: 0, limit: MOST_CARRIED + 1 })?.page ?? null);
+  if (!found || found.rows.length > MOST_CARRIED || found.rows.reduce((sum, { doc }) => sum + doc.length, 0) > MOST_CARRIED_BYTES) return null;
+  const rest: PipelineStage[] = [];
+  for (const stage of filter ? stages.slice(1) : stages) {
+    const united = '$unionWith' in stage ? await unitedWith(stage.$unionWith) : stage;
+    if (!united) return null;
+    rest.push(united);
+  }
+  // Said to be what it is: a text such as "$5 off" is no field.
+  return [{ $documents: { $literal: recordsOf(found.rows) } } as unknown as PipelineStage, ...rest];
+}
+
+async function unitedWith(other: PipelineStage.UnionWith['$unionWith']): Promise<PipelineStage | null> {
+  const { coll, pipeline = [] } = typeof other === 'string' ? { coll: other } : other;
+  const model = Object.values(mongoose.models).find(({ collection }) => collection.name === coll);
+  const own = model && (await carried(model, pipeline as PipelineStage[]));
+  return own ? ({ $unionWith: { pipeline: own } } as unknown as PipelineStage) : null;
+}
+
+/**
+ * What a pipeline answers that is not said in SQL, such as one that looks up
+ * people: MongoDB works it out, from the records PostgreSQL has.
+ */
+async function workedOut(model: Model<unknown>, stages: readonly PipelineStage[]): Promise<Records[] | null> {
+  const pipeline = await carried(model, stages);
+  return pipeline && mongoose.connection.db!.aggregate<Records>(pipeline, { allowDiskUse: true }).toArray();
+}
+
 const onlyLooks = (): boolean => requestIdentity.current()?.only_looks === true && financeDbConfigured();
 
 /** Sends a query to PostgreSQL when the request it belongs to only looks. */
@@ -155,7 +197,8 @@ addThrough(async (model: Model<unknown>, totals: Aggregate<unknown[]>) => {
   const source = onlyLooks() ? sourceOf(model) : undefined;
   // Any other option, such as a session or the order of a language, is MongoDB's to follow.
   const plain = Object.entries(totals.options).every(([name, value]) => name === 'allowDiskUse' || value === undefined);
-  return source && plain ? totalsOf(source, model.schema, totals.pipeline()) : null;
+  if (!source || !plain) return null;
+  return (await totalsOf(source, model.schema, totals.pipeline())) ?? workedOut(model, totals.pipeline());
 });
 
 /** Tells of every GraphQL request whether it only looks. */

@@ -283,14 +283,14 @@ it('is switched on apart from the balances', async () => {
     await make('records only', session);
     await pay(session);
   });
-  expect([Object.keys(await inPostgres()), await entries()]).toEqual([['records only'], 0]);
+  expect([Object.keys(await inPostgres()), await entries()]).toEqual([['records only'], 1]);
   await turn(false, true);
   await copyCollection(COPY_SOURCES.find(({ collection }) => collection === 'wallets')!);
   await withTransaction(async (session) => {
     await make('balances only', session);
     await pay(session);
   });
-  expect([Object.keys(await inPostgres()), await entries()]).toEqual([['records only'], 1]);
+  expect([Object.keys(await inPostgres()), await entries()]).toEqual([['records only'], 2]);
   await turn(false);
   await withTransaction((session) => make('neither', session));
   expect(Object.keys(await inPostgres())).toEqual(['records only']);

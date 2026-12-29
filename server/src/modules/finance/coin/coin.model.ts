@@ -1,4 +1,5 @@
 import { Schema, model, Types, type Document } from 'mongoose';
+import { copiedInTransaction } from '@utils/copiedInTransaction';
 
 export type CoinTxnType = 'CREDIT' | 'DEBIT';
 /**
@@ -256,6 +257,9 @@ const coinSettingsSchema = new Schema<ICoinSettings>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
+
+coinBalanceSchema.plugin(copiedInTransaction);
+coinTxnSchema.plugin(copiedInTransaction);
 
 export const CoinBalanceModel = model<ICoinBalance>('CoinBalance', coinBalanceSchema);
 export const CoinTransactionModel = model<ICoinTransaction>('CoinTransaction', coinTxnSchema);

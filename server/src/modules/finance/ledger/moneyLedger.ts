@@ -1,9 +1,9 @@
 import { Types, type ClientSession } from 'mongoose';
 import { CoinBalanceModel, CoinTransactionModel, type ICoinBalance, type ICoinTransaction } from '@modules/finance/coin/coin.model';
 import { GiftCardModel, GiftCardTransactionModel, type IGiftCard, type IGiftCardTransaction } from '@modules/finance/giftcard/giftcard.model';
-import { WalletModel, WalletTransactionModel, type IWalletTransaction } from '@modules/finance/wallet/wallet.model';
+import { WalletModel, WalletTransactionModel, type IWallet, type IWalletTransaction } from '@modules/finance/wallet/wallet.model';
 import { COINS, GIFT_CARD, WALLET } from '@services/financeDb/financeDb.ledger';
-import { writeTogether } from '@services/financeDb/financeDb.together';
+import { decidedBalance, writeTogether } from '@services/financeDb/financeDb.together';
 import { round2 } from '@utils/money';
 
 /**
@@ -13,7 +13,8 @@ import { round2 } from '@utils/money';
  * `withTransaction` and hand over its session: the two writes stand or fall together.
  *
  * PostgreSQL gets the same movement in the same moment while its switch is on
- * (see `writeTogether`), under the id of the ledger row.
+ * (see `writeTogether`), under the id of the ledger row. When it is also the one
+ * that decides, the balances people see are PostgreSQL's too.
  */
 interface Movement<Row> {
   userId: Types.ObjectId;
@@ -40,6 +41,24 @@ async function explainCoins({ userId, amount, row, session }: CoinMovement, type
 }
 
 type WalletMovement = Movement<Pick<IWalletTransaction, 'source' | 'reason'> & Partial<Pick<IWalletTransaction, 'pod_id' | 'release_id' | 'withdrawal_id'>>>;
+
+/** A person's wallet, made when there is none yet. */
+export async function walletOf(userId: Types.ObjectId, currency: string): Promise<IWallet> {
+  const wallet = await WalletModel.findOneAndUpdate(
+    { user_id: userId },
+    { $setOnInsert: { balance: 0, currency_symbol: currency } },
+    { upsert: true, new: true, setDefaultsOnInsert: true }
+  );
+  wallet.balance = (await decidedBalance(WALLET, userId)) ?? wallet.balance;
+  return wallet;
+}
+
+/** A person's coins; null when they never had any. */
+export async function coinsOf(userId: Types.ObjectId): Promise<ICoinBalance | null> {
+  const coins = await CoinBalanceModel.findOne({ user_id: userId });
+  if (coins) coins.balance = (await decidedBalance(COINS, userId)) ?? coins.balance;
+  return coins;
+}
 
 /** Add money to a wallet, which is made when the person has none yet. */
 export async function creditWallet({ userId, amount, row, session, currency }: WalletMovement & { currency?: string }): Promise<void> {

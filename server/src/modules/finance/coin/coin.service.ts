@@ -1,7 +1,6 @@
 import { GraphQLError } from 'graphql';
 import { Types, type ClientSession } from 'mongoose';
 import {
-  CoinBalanceModel,
   CoinTransactionModel,
   type CoinTxnSource,
   type ICoinBalance,
@@ -9,7 +8,7 @@ import {
 } from './coin.model';
 import { coinSettingsService } from './coin.settings.service';
 import { consumeLots, expiringLot, nextExpiry, type CoinLotFields } from './coin.expiry';
-import { creditCoins, debitCoins, debitCoinsUpTo } from '@modules/finance/ledger/moneyLedger';
+import { coinsOf, creditCoins, debitCoins, debitCoinsUpTo } from '@modules/finance/ledger/moneyLedger';
 import { UserModel } from '@modules/access/user/user.model';
 import { withTransaction } from '@utils/mongoTransaction';
 import type { PaymentTargetType } from '@modules/finance/payment/payment.model';
@@ -341,7 +340,7 @@ export const coinService = {
   /** Spendable coin count — what a checkout may price a redemption against. */
   async balanceOf(userId: string): Promise<number> {
     if (!Types.ObjectId.isValid(userId)) return 0;
-    const doc = await CoinBalanceModel.findOne({ user_id: new Types.ObjectId(userId) });
+    const doc = await coinsOf(new Types.ObjectId(userId));
     return doc?.balance ?? 0;
   },
 
@@ -557,7 +556,7 @@ export const coinService = {
     if (!Types.ObjectId.isValid(userId)) return balancePub(null, rates, null);
     const id = new Types.ObjectId(userId);
     const [doc, soonest] = await Promise.all([
-      CoinBalanceModel.findOne({ user_id: id }),
+      coinsOf(id),
       nextExpiry(id),
     ]);
     return balancePub(doc, rates, soonest);

@@ -103,11 +103,23 @@ docker exec duncit-postgres psql -U postgres -d finance_staging \
   -c "UPDATE finance.write_switch SET together = true, changed_at = now() WHERE flow = 'balances'"
 ```
 
-- MongoDB still decides. When PostgreSQL is away, or comes to another balance, only its part is undone, the
-  payment goes on, and the copy brings the movement. After a failure PostgreSQL is left alone for 30 seconds.
+- MongoDB still decides, unless `decides` is on too (below). When PostgreSQL is away, or comes to another
+  balance, only its part is undone, the payment goes on, and the copy brings the movement. After a failure
+  PostgreSQL is left alone for 30 seconds.
 - A payment waits at most about three seconds for a PostgreSQL that does not answer.
 - The row `movements written together` of `finance.shadow_read` counts them; `finance.shadow_difference`
   names each one that came to another balance.
+
+### PostgreSQL has the last word
+
+`UPDATE finance.write_switch SET together = true, decides = true, changed_at = now() WHERE flow = 'balances'`
+
+- A movement PostgreSQL refuses, or of which it comes to another balance, happens in neither database. It is
+  first tried again for about four seconds, because the copy may be bringing an earlier movement; after that
+  the person is asked to try again in a few minutes, and the difference is in `finance.shadow_difference`.
+- The balance of a wallet and of coins is read from PostgreSQL.
+- While PostgreSQL is away, MongoDB goes on alone and is asked for the balances. Both hold every movement,
+  so going back is `SET decides = false`, at any moment, and loses nothing.
 
 ## Load and crash test
 

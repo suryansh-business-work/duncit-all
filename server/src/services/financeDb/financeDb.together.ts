@@ -1,4 +1,5 @@
-import { Types, type ClientSession } from 'mongoose';
+import { GraphQLError } from 'graphql';
+import mongoose, { Types, type ClientSession } from 'mongoose';
 import { logs } from '@observability/log';
 import { accompany, companionOf } from '@utils/mongoTransaction';
 import { toPaise } from '@utils/money';
@@ -13,9 +14,10 @@ import { keepOutcome } from './financeDb.shadow';
  * the same moment as in MongoDB. The PostgreSQL transaction stays open beside the
  * MongoDB one, and ends the way that one ends.
  *
- * Nothing here can stop a payment. When PostgreSQL is away, or comes to another
- * balance, its part is undone and MongoDB goes on alone; the copy then brings the
- * movement a moment later, as it does while the switch is off.
+ * PostgreSQL being away never stops a payment: MongoDB goes on alone, and the copy
+ * brings the movement a moment later, as it does while the switch is off. The same
+ * happens when PostgreSQL comes to another balance, unless it decides
+ * (`write_switch.decides`): then the movement does not happen in either database.
  */
 export const TOGETHER = 'movements written together';
 
@@ -35,7 +37,13 @@ const OFF_MS = 10_000;
 /** How long PostgreSQL is left alone after it failed, so that no payment waits for it again and again. */
 const AWAY_MS = 30_000;
 
+/** How often a movement PostgreSQL disagrees with is tried again: the copy may still be bringing an earlier one. */
+const TRIES = 4;
+const TRY_AGAIN_MS = 1_000;
+
 let quietUntil = 0;
+/** How often PostgreSQL has disagreed with each transaction under way. */
+const refusals = new WeakMap<ClientSession, number>();
 
 /** Look at the switch at once, however recently it was found off. For tests. */
 export function askTheSwitchAgain(): void {
@@ -48,10 +56,14 @@ class Beside {
   private readonly differs: string[] = [];
   private open = true;
 
-  constructor(private readonly tx: FinanceTransaction) {}
+  constructor(
+    private readonly tx: FinanceTransaction,
+    readonly decides: boolean
+  ) {}
 
-  async write(holder: Holder, { id, owner, amount, source, balanceAfter, direction, floor }: WrittenMovement): Promise<void> {
-    if (!this.open) return;
+  /** Answers what PostgreSQL says differently, if anything; that movement is then not in it. */
+  async write(holder: Holder, { id, owner, amount, source, balanceAfter, direction, floor }: WrittenMovement): Promise<string | undefined> {
+    if (!this.open) return undefined;
     const units = holder.currency === 'INR' ? toPaise : Number;
     const posting = {
       id: String(id),
@@ -68,13 +80,16 @@ class Beside {
       await this.tx.db.query('SAVEPOINT movement');
       const left = await postMovement(this.tx.db, posting);
       this.written += 1;
-      if (left === units(balanceAfter)) return;
+      if (left === units(balanceAfter)) return undefined;
       await this.tx.db.query('ROLLBACK TO SAVEPOINT movement');
-      this.differs.push(left === null ? `${id} is refused` : `${id}.balance_after`);
+      const differs = left === null ? `${id} is refused` : `${id}.balance_after`;
+      this.differs.push(differs);
+      return differs;
     } catch (error) {
       this.open = false;
       this.tx.abandon();
       leaveAlone(error);
+      return undefined;
     }
   }
 
@@ -101,12 +116,32 @@ function leaveAlone(error: unknown): void {
   logs.server.error('financeDb', 'writeTogether', { error, msg: 'PostgreSQL did not take a movement; the copy brings it later' });
 }
 
+/**
+ * End a transaction PostgreSQL disagrees with. MongoDB starts it again after a
+ * moment, for the copy may be about to bring what PostgreSQL does not know yet;
+ * when that does not help, the person is told.
+ */
+async function refuse(session: ClientSession, beside: Beside, differs: string): Promise<never> {
+  // First of all, for the copy waits for this transaction.
+  await beside.rollback();
+  const tries = (refusals.get(session) ?? 0) + 1;
+  refusals.set(session, tries);
+  if (tries <= TRIES) {
+    await new Promise((resolve) => setTimeout(resolve, TRY_AGAIN_MS));
+    const again = new mongoose.mongo.MongoError('PostgreSQL has another balance');
+    again.addErrorLabel('TransientTransactionError');
+    throw again;
+  }
+  await keepOutcome(TOGETHER, '', [differs]).catch(leaveAlone);
+  throw new GraphQLError('Your balance is still being updated. Please try again in a few minutes.', { extensions: { code: 'BALANCE_NOT_READY' } });
+}
+
 /** Open the PostgreSQL side of this transaction, or answer null when the switch is off. */
 async function openBeside(): Promise<Beside | null> {
   const tx = await openFinanceTransaction(paymentsDb());
   try {
-    const { rows } = await tx.db.query<{ together: boolean }>("SELECT together FROM finance.write_switch WHERE flow = 'balances'");
-    if (rows[0]?.together) return new Beside(tx);
+    const { rows } = await tx.db.query<{ together: boolean; decides: boolean }>("SELECT together, decides FROM finance.write_switch WHERE flow = 'balances'");
+    if (rows[0]?.together) return new Beside(tx, rows[0].decides);
   } catch (error) {
     await tx.rollback();
     throw error;
@@ -116,7 +151,7 @@ async function openBeside(): Promise<Beside | null> {
   return null;
 }
 
-/** Write a movement in PostgreSQL too. Call it last, with the session MongoDB has just written it in. It never fails. */
+/** Write a movement in PostgreSQL too. Call it last, with the session MongoDB has just written it in. It fails only when PostgreSQL decides and says no. */
 export async function writeTogether(session: ClientSession | undefined, holder: Holder, movement: WrittenMovement): Promise<void> {
   if (!session || !financeDbConfigured()) return;
   let beside = companionOf(session);
@@ -128,5 +163,30 @@ export async function writeTogether(session: ClientSession | undefined, holder: 
       leaveAlone(error);
     }
   }
-  if (beside instanceof Beside) await beside.write(holder, movement);
+  if (!(beside instanceof Beside)) return;
+  const differs = await beside.write(holder, movement);
+  if (differs && beside.decides) await refuse(session, beside, differs);
 }
+
+/**
+ * The balance PostgreSQL has, in rupees or coins, while it is the one that decides.
+ * Null when MongoDB is to be asked: PostgreSQL does not decide, does not answer, or never had the account.
+ */
+export async function decidedBalance(holder: Holder, owner: unknown): Promise<number | null> {
+  if (!financeDbConfigured() || Date.now() < quietUntil) return null;
+  try {
+    const { rows } = await paymentsDb().query<{ decides: boolean; balance: number | null }>(
+      `SELECT decides, balance_minor AS balance FROM finance.write_switch
+       LEFT JOIN finance.account_balance ON account_id = $1 WHERE flow = 'balances'`,
+      [holder.account(owner)]
+    );
+    if (rows[0]?.decides) return rows[0].balance === null ? null : fromUnits(holder, rows[0].balance);
+    quietUntil = Date.now() + OFF_MS;
+  } catch (error) {
+    leaveAlone(error);
+  }
+  return null;
+}
+
+/** Paise back to rupees; coins are whole. */
+const fromUnits = ({ currency }: Holder, units: number): number => (currency === 'INR' ? units / 100 : units);

@@ -2,7 +2,6 @@ import crypto from 'node:crypto';
 import { GraphQLError } from 'graphql';
 import { Types, type ClientSession } from 'mongoose';
 import {
-  WalletModel,
   WalletTransactionModel,
   WalletWithdrawalModel,
   WITHDRAWER_ROLE_BY_KIND,
@@ -26,7 +25,7 @@ import { UserModel } from '@modules/access/user/user.model';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { withTransaction } from '@utils/mongoTransaction';
 import { allocateWithdrawal, consumedByRelease, type PodCredit } from './withdrawal-allocation';
-import { creditWallet, debitWallet } from '@modules/finance/ledger/moneyLedger';
+import { creditWallet, debitWallet, walletOf } from '@modules/finance/ledger/moneyLedger';
 import { withdrawalStatePub } from '@modules/finance/payout/withdrawal.state';
 import { round2 } from '@utils/money';
 
@@ -321,14 +320,6 @@ function assertWithdrawalEligible(args: {
   }
 }
 
-async function ensureWallet(userId: string, currency: string) {
-  return WalletModel.findOneAndUpdate(
-    { user_id: new Types.ObjectId(userId) },
-    { $setOnInsert: { balance: 0, currency_symbol: currency } },
-    { upsert: true, new: true, setDefaultsOnInsert: true }
-  );
-}
-
 /**
  * Hands money from a withdrawal back to the wallet, with its ledger row: all of
  * it for a rejection, or only the part not approved for a partial approval
@@ -398,7 +389,7 @@ export const walletService = {
   async getMyWallet(userId: string) {
     const fs = await getFinanceSettings();
     const [wallet, minimums, profile] = await Promise.all([
-      ensureWallet(userId, fs.currency_symbol),
+      walletOf(new Types.ObjectId(userId), fs.currency_symbol),
       getMinWithdrawals(),
       payoutProfileOf(userId),
     ]);
@@ -458,7 +449,7 @@ export const walletService = {
     );
     const [minimums, current] = await Promise.all([
       getMinWithdrawals(),
-      ensureWallet(userId, fs.currency_symbol),
+      walletOf(new Types.ObjectId(userId), fs.currency_symbol),
     ]);
     const role = resolveWithdrawerRole(user?.metadata?.role_keys ?? []);
     const minimum = minimumFor(minimums, role);

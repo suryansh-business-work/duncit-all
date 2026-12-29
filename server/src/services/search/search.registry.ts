@@ -157,6 +157,7 @@ export const SEARCH_ENTITIES: Readonly<Record<string, SearchEntity>> = {
   MembershipBenefit: { fields: ['label', 'group'] },
   MembershipNewsSubscriber: { fields: ['email', 'name'] },
   MembershipPlan: { fields: ['name', 'key', 'tagline'] },
+  MetaAdCampaign: { fields: ['name'] },
   MobileAppAudit: { fields: ['summary', 'actor', 'action'] },
   NewsletterSubscriber: { fields: ['email', 'source'] },
   NotetakerMeeting: { fields: ['title', 'link.label', 'owner_name'] },

@@ -41,6 +41,10 @@ export function stubOfferMessages(): OfferMessages {
   const inApp = jest.spyOn(notificationService, 'create').mockResolvedValue({} as never);
   const event = jest.spyOn(notify, 'notifyEvent').mockResolvedValue({ wa: SENT, mail: null } as never);
   jest.spyOn(notify, 'notifyEach').mockResolvedValue(undefined as never);
+  // A queued message is the same message: it is recorded with the ones sent at once.
+  jest.spyOn(notify, 'notifyLater').mockImplementation(async (input) => {
+    await notify.notifyEvent(input);
+  });
   jest.spyOn(whatsappService, 'send').mockResolvedValue(SENT as never);
   jest.spyOn(console, 'error').mockImplementation(() => {});
   return { inApp, event };

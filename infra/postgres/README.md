@@ -122,6 +122,15 @@ but it has already happened. Deletes and `bulkWrite` still come with the copy, a
 five are on their way at once. A new financial model takes part with
 `schema.plugin(copiedInTransaction)`.
 
+### Reports read from PostgreSQL
+
+`UPDATE finance.write_switch SET together = true, decides = true, changed_at = now() WHERE flow = 'reports'`
+
+- The payment totals of the founder dashboard and of a member's payment summary are then added up here. Nothing is
+  written by this switch, and no checkout reads through it.
+- MongoDB answers instead when PostgreSQL does not, when the payments were not copied whole and checked within two
+  days, and for people who may see only some cities. Going back is `SET decides = false`.
+
 ### PostgreSQL has the last word
 
 `UPDATE finance.write_switch SET together = true, decides = true, changed_at = now() WHERE flow = 'balances'`

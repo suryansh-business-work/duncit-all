@@ -250,7 +250,7 @@ async function refuse(session: ClientSession, beside: Beside, differs: string, {
 async function openBeside(): Promise<Beside | null> {
   const tx = await openFinanceTransaction(paymentsDb());
   try {
-    const { rows } = await tx.db.query<{ flow: string; decides: boolean }>('SELECT flow, decides FROM finance.write_switch WHERE together');
+    const { rows } = await tx.db.query<{ flow: string; decides: boolean }>('SELECT flow, decides FROM finance.write_switch WHERE together AND flow IN (\'balances\', \'records\')');
     const balances = rows.find(({ flow }) => flow === 'balances');
     const records = rows.find(({ flow }) => flow === 'records');
     if (rows.length > 0) return new Beside(tx, { balances: !!balances, decides: !!balances?.decides, records: !!records, rules: !!records?.decides });

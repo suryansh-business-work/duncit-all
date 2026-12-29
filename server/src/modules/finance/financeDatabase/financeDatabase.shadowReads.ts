@@ -1,7 +1,9 @@
+import { Types } from 'mongoose';
 import { coinService } from '@modules/finance/coin/coin.service';
 import { paymentReleaseService } from '@modules/finance/finance/paymentRelease.service';
 import { giftcardService } from '@modules/finance/giftcard/giftcard.service';
 import { paymentService } from '@modules/finance/payment/payment.service';
+import { PAYMENT_FIGURES, paymentFiguresInMongo, type PaymentAgg } from '@modules/finance/payment/payment.userSummary.service';
 import { walletService } from '@modules/finance/wallet/wallet.service';
 import type { Fact, ShadowRead } from '@services/financeDb/financeDb.shadow';
 import { toPaise } from '@utils/money';
@@ -132,6 +134,17 @@ export const FINANCE_SHADOW_READS: readonly ShadowRead[] = [
       FROM finance.gift_card WHERE purchaser_user_id = $1 OR redeemed_by_user_id = $1`,
   },
   { query: 'myPayments', askedBy: ['payments', 'user_id'], ask: paymentService.listForUser, facts: paymentFacts, sql: payments('WHERE p.user_id = $1') },
+  {
+    // The totals behind paymentUserSummary, always asked of MongoDB here, also while PostgreSQL answers the page.
+    query: 'payment totals of a member',
+    askedBy: ['payments', 'user_id'],
+    ask: (userId) => paymentFiguresInMongo(new Types.ObjectId(userId), null),
+    facts: (row: PaymentAgg) => [
+      { id: 'totals', ...row, paid_total: toPaise(row.paid_total), refunded_total: toPaise(row.refunded_total), last_paid_at: row.last_paid_at?.toISOString() ?? null },
+    ],
+    sql: `SELECT 'totals' AS id, payment_count, failed_count, round(paid_total * 100)::bigint AS paid_total, refund_count,
+                 round(refunded_total * 100)::bigint AS refunded_total, coins_redeemed, last_paid_at FROM (${PAYMENT_FIGURES}) f`,
+  },
   { query: 'payments', ask: () => paymentService.list(), facts: paymentFacts, sql: payments('ORDER BY p.created_at DESC LIMIT 200') },
   {
     query: 'paymentReleaseRequests',

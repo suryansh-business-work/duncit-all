@@ -97,6 +97,14 @@ describe('the money questions', () => {
     ]);
   });
 
+  it('has totals too for a member who only tried to pay', async () => {
+    const tried = new Types.ObjectId();
+    await add('payments', { payment_id: 'DPAY-4', user_id: tried, target_type: 'POD', subtotal: 10, total: 10, status: 'FAILED', gateway: 'RAZORPAY' });
+    await copy();
+    expect(await factsOf('payment totals of a member', tried)).toEqual([expect.objectContaining({ payment_count: 0, failed_count: 1, last_paid_at: null })]);
+    expect(await compare('payment totals of a member', tried)).toEqual([]);
+  });
+
   it.each([
     ['myWallet', 'UPDATE finance.account_balance SET balance_minor = balance_minor + 1', 'wallet.balance'],
     ['myWalletTransactions', 'UPDATE finance.journal_entry SET balance_after_minor = balance_after_minor + 1', '.balance_after'],
@@ -106,6 +114,7 @@ describe('the money questions', () => {
     ['myCoinTransactions', 'UPDATE finance.journal_entry SET earn_pct = 1', '.earn_pct'],
     ['myGiftCards', 'UPDATE finance.gift_card SET balance_paise = 1', '.balance'],
     ['myPayments', 'UPDATE finance.payment SET total_paise = total_paise + 1', '.total'],
+    ['payment totals of a member', 'UPDATE finance.payment SET total_paise = total_paise + 1', 'totals.paid_total'],
     ['payments', 'DELETE FROM finance.coupon_redemption', '.coupon_code'],
     ['paymentReleaseRequests', 'UPDATE finance.payment_release SET approved_amount_paise = 1', '.approved_amount'],
   ])('%s: a copy that is wrong is noticed', async (query, spoil, field) => {

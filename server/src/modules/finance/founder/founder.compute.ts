@@ -1,4 +1,5 @@
 import { PaymentModel } from '@modules/finance/payment/payment.model';
+import { reportFromPostgres } from '@services/financeDb/financeDb.reports';
 import { ExpenseModel } from '@modules/finance/expense/expense.model';
 import { UserModel } from '@modules/access/user/user.model';
 import { PodModel } from '@modules/pods/pod/pod.model';
@@ -51,9 +52,23 @@ function monthBuckets(from: Date, to: Date): { label: string; start: Date; end: 
   return buckets;
 }
 
-async function sumPayments(match: Record<string, unknown>): Promise<{ amount: number; fee: number; count: number }> {
+interface PaymentSums {
+  amount: number;
+  fee: number;
+  count: number;
+}
+
+/** Payments that succeeded from `$gte` on, up to and with `$lte` or up to but without `$lt`. */
+const PAYMENT_SUMS = `
+  SELECT coalesce(sum(total_paise), 0) / 100.0::float8 AS amount, coalesce(sum(platform_fee_paise), 0) / 100.0::float8 AS fee, count(*) AS count
+  FROM finance.payment
+  WHERE status = 'SUCCESS' AND created_at >= $1 AND created_at <= coalesce($2, 'infinity'::timestamptz) AND created_at < coalesce($3, 'infinity'::timestamptz)`;
+
+async function sumPayments(created_at: { $gte: Date; $lte?: Date; $lt?: Date }): Promise<PaymentSums> {
+  const answer = await reportFromPostgres<PaymentSums>(['payments'], PAYMENT_SUMS, [created_at.$gte, created_at.$lte, created_at.$lt]);
+  if (answer) return answer[0];
   const [row] = await PaymentModel.aggregate([
-    { $match: { status: 'SUCCESS', ...match } },
+    { $match: { status: 'SUCCESS', created_at } },
     { $group: { _id: null, amount: { $sum: '$total' }, fee: { $sum: '$platform_fee_amount' }, count: { $sum: 1 } } },
   ]);
   return { amount: row?.amount ?? 0, fee: row?.fee ?? 0, count: row?.count ?? 0 };
@@ -114,10 +129,10 @@ export async function computeMetrics(
     ordersPrev,
     cancelledOrders,
   ] = await Promise.all([
-    sumPayments(inRange),
-    sumPayments({ created_at: { $gte: prevFrom, $lte: prevTo } }),
-    sumPayments({ created_at: { $gte: monthStart } }),
-    sumPayments({ created_at: { $gte: dayStart } }),
+    sumPayments(inRange.created_at),
+    sumPayments({ $gte: prevFrom, $lte: prevTo }),
+    sumPayments({ $gte: monthStart }),
+    sumPayments({ $gte: dayStart }),
     sumExpenses(expRange),
     sumExpenses({ date: { $gte: prevFrom, $lte: prevTo } }),
     PaymentModel.aggregate([{ $match: inRange }, { $group: { _id: '$status', n: { $sum: 1 } } }]),
@@ -149,7 +164,7 @@ export async function computeMetrics(
   // Monthly revenue / expense series for the money sparklines.
   const buckets = monthBuckets(from, to);
   const revSeries = await Promise.all(
-    buckets.map(async (b) => ({ label: b.label, value: (await sumPayments({ created_at: { $gte: b.start, $lt: b.end } })).amount }))
+    buckets.map(async (b) => ({ label: b.label, value: (await sumPayments({ $gte: b.start, $lt: b.end })).amount }))
   );
   const expSeries = await Promise.all(
     buckets.map(async (b) => ({ label: b.label, value: await sumExpenses({ date: { $gte: b.start, $lt: b.end } }) }))

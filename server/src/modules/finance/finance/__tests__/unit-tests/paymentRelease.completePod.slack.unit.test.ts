@@ -22,7 +22,7 @@ jest.mock('../../paymentRelease.model', () => ({
   },
 }));
 // The model mocks above and below need no database, so neither does the transaction around them.
-jest.mock('@utils/mongoTransaction', () => ({ withTransaction: (work: (session: undefined) => unknown) => work(undefined) }));
+jest.mock('@utils/mongoTransaction', () => ({ ...jest.requireActual('@utils/mongoTransaction'), withTransaction: (work: (session: undefined) => unknown) => work(undefined) }));
 jest.mock('@modules/pods/pod/pod.model', () => ({
   isFreePod: () => false,
   PodModel: { findById: async () => pod, updateOne: async () => ({ modifiedCount: 0 }) },

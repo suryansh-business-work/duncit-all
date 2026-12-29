@@ -8,7 +8,7 @@ jest.mock('../../failedPaymentCase.model', () => ({
   FailedPaymentCaseModel: { findById: jest.fn(), findOneAndUpdate: jest.fn(), updateOne: jest.fn() },
 }));
 jest.mock('@modules/finance/payment/payment.model', () => ({ PaymentModel: { findById: jest.fn(), updateOne: jest.fn() } }));
-jest.mock('@utils/mongoTransaction', () => ({ withTransaction: (fn: (session: unknown) => unknown) => fn('session') }));
+jest.mock('@utils/mongoTransaction', () => ({ ...jest.requireActual('@utils/mongoTransaction'), withTransaction: (fn: (session: unknown) => unknown) => fn('session') }));
 jest.mock('../../failedPayment.booking', () => ({ bookingFor: jest.fn() }));
 jest.mock('@modules/finance/payment/payment.refundRecord', () => ({ recordPaymentRefund: jest.fn() }));
 jest.mock('@modules/finance/payment/payment.service', () => ({ mailRefund: jest.fn() }));

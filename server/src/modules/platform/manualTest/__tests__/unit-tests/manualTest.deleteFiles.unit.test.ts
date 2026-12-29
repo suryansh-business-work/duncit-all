@@ -5,7 +5,7 @@
  * the link was never an upload. One file that cannot be removed does not stop
  * the others, and is logged.
  */
-jest.mock('@utils/mongoTransaction', () => ({ withTransaction: (fn: (s: undefined) => unknown) => fn(undefined) }));
+jest.mock('@utils/mongoTransaction', () => ({ ...jest.requireActual('@utils/mongoTransaction'), withTransaction: (fn: (s: undefined) => unknown) => fn(undefined) }));
 jest.mock('@modules/platform/uploadedFile/uploadedFile.model', () => ({ MediaFileModel: { findOne: jest.fn() } }));
 jest.mock('@modules/platform/uploadedFile/uploadedFile.service', () => ({ uploadedFileService: { remove: jest.fn() } }));
 jest.mock('../../manualTest.model', () => ({

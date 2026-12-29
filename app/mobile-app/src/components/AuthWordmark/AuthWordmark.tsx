@@ -40,6 +40,8 @@ export function AuthWordmark({ size }: Readonly<{ size: number }>) {
       accessible
       accessibilityRole="image"
       accessibilityLabel={data?.branding?.app_name || DEFAULT_NAME}
+      // The brand's own colours stay as they are when the phone inverts colours.
+      accessibilityIgnoresInvertColors
       style={{ width, height, marginVertical: -Math.round(height * CLEAR_SPACE) }}
     />
   );

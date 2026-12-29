@@ -291,7 +291,8 @@ describe('the picked match', () => {
   it('says when it left the circle, and why it could not be read', async () => {
     let rows: NearbyMatch[] | null = [];
     const answer: Answer = (vars) => {
-      if (!vars.query.filters?.length) return tableOf([VENUE])(vars);
+      // The list is pinned to a kind; only the picked match asks for one record.
+      if (!JSON.stringify(vars.query).includes('record_id')) return tableOf([VENUE])(vars);
       if (!rows) throw new Error('No answer.');
       return tableOf(rows)(vars);
     };

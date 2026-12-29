@@ -167,6 +167,19 @@ describe('the map page', () => {
     ]);
   });
 
+  it('fills the radius with the zone’s readiness shade when it has one, the outline staying the centre’s', () => {
+    const plain = openMap(DRAWING);
+    plain.page.draw();
+    expect(plain.circles[0]?.options).toMatchObject({ fillColor: 'red', fillOpacity: 0.06 });
+    const shaded = openMap({ ...DRAWING, colors: { ...COLORS, area: '#336633' } });
+    shaded.page.draw();
+    expect(shaded.circles[0]?.options).toMatchObject({
+      strokeColor: 'red',
+      fillColor: '#336633',
+      fillOpacity: 0.22,
+    });
+  });
+
   it('draws the chosen partner apart from the pins beside it, with its name and distance', () => {
     const map = openMap(DRAWING);
     map.page.draw();

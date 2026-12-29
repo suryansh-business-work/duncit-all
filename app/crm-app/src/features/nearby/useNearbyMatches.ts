@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { fireAndForget, logs } from '@duncit/logs';
+import { nearbyViewFilters, type NearbyView } from '@duncit/utils';
 
 import { useServerList, type ListSort } from '@/components/list-controls';
 import type { MapNetwork } from '@/features/strategic/strategicTypes';
@@ -24,7 +25,7 @@ const NEAREST_FIRST: ListSort = { field: 'distance_km', dir: 'asc' };
  * of filters, so both always hold the same matches. The pins are read only
  * while the map is shown.
  */
-export function useNearbyMatches(map: NearbyMap, mapShown: boolean) {
+export function useNearbyMatches(map: NearbyMap, mapShown: boolean, view: NearbyView) {
   const { t } = useTranslation();
   const { crm_statuses, categories, refreshed_at } = map;
   const anchorId = map.anchor.id;
@@ -43,6 +44,7 @@ export function useNearbyMatches(map: NearbyMap, mapShown: boolean) {
     [t, crm_statuses, categories],
   );
   const columns = useMemo(() => nearbyColumns(t, fields), [t, fields]);
+  const shown = useMemo(() => nearbyViewFilters(view), [view]);
   const list = useServerList<NearbyMatch>({
     id: 'crm.nearby',
     label: t('strategic.nearby.title'),
@@ -50,11 +52,12 @@ export function useNearbyMatches(map: NearbyMap, mapShown: boolean) {
     fetchRows,
     columns,
     defaultSort: NEAREST_FIRST,
+    pinned: shown,
     scope: SCOPE,
   });
 
-  // The map and a report ask for every match of the list's search and filters, once typing pauses.
-  const { search, filters } = list.controls.toQuery(1, 1);
+  // The map and a report ask for every match of the list's search, filters and kind, once typing pauses.
+  const { search, filters } = list.controls.toQuery(1, 1, shown);
   const query = JSON.parse(useDebouncedValue(JSON.stringify({ search, filters }))) as Pick<
     TableQueryInput,
     'search' | 'filters'

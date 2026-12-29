@@ -71,6 +71,8 @@ interface Props {
   types?: readonly NearbyType[];
   /** What the centre is; the research centre unless the screen says otherwise. */
   centreLabel?: string;
+  /** The zone's readiness shade, which fills the radius circle. */
+  areaColor?: string;
 }
 
 /** The partners around one centre. The list holds the same matches, so nothing depends on the map. */
@@ -82,6 +84,7 @@ export function NetworkMap({
   onSelect,
   types = STRATEGIC_TYPES,
   centreLabel,
+  areaColor,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const [failed, setFailed] = useState(false);
@@ -122,6 +125,7 @@ export function NetworkMap({
         selectedId={selectedId}
         onSelect={onSelect}
         onFailed={() => setFailed(true)}
+        areaColor={areaColor}
       />
       <Legend types={types} centreLabel={centreLabel ?? t('strategic.map.anchor')} />
       <MapNotes network={network} />

@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Text, XStack, YStack } from 'tamagui';
+import { defaultNearbyView, nearbyShade, type NearbyView } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { StateView } from '@/components/StateView';
 import type { NearbyMap } from '@/features/nearby/nearbyTypes';
+import { useBandColors } from '@/features/nearby/useBandColors';
 import { useNearbyMatches } from '@/features/nearby/useNearbyMatches';
 import { useStrategicAction } from '@/features/strategic/useStrategicAction';
 import { CrmAppMeasureNearbyDocument, CrmAppNearbyExportDocument } from '@/graphql/strategicNearby';
@@ -16,6 +18,7 @@ import { PartnerContact } from '../strategic/PartnerContact';
 import { MatchList } from './MatchList';
 import { NearbyContactSheet } from './NearbyContactSheet';
 import { SelectedMatch } from './SelectedMatch';
+import { ViewChips } from './ViewChips';
 
 interface Props {
   map: NearbyMap;
@@ -29,14 +32,16 @@ interface Props {
  */
 export function MatchesSection({ map, onShortlist }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { anchor, centre, can_manage: manage } = map;
+  const { anchor, centre, area, can_manage: manage } = map;
+  const colors = useBandColors();
+  const [view, setView] = useState<NearbyView>(() => defaultNearbyView(anchor.entity_type));
   const [mapShown, setMapShown] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [contactId, setContactId] = useState<string | null>(null);
   // Counted up when the rows changed, so an open match is read again.
   const [version, setVersion] = useState(0);
   const action = useStrategicAction();
-  const matches = useNearbyMatches(map, mapShown);
+  const matches = useNearbyMatches(map, mapShown, view);
   const closeContact = () => setContactId(null);
 
   const measure = (record_ids: string[]) =>
@@ -72,6 +77,14 @@ export function MatchesSection({ map, onShortlist }: Readonly<Props>) {
       <Text fontWeight="700" fontSize="$5" role="heading">
         {t('strategic.nearby.title')}
       </Text>
+      <ViewChips
+        map={map}
+        value={view}
+        onChange={(next) => {
+          setView(next);
+          setSelectedId(null);
+        }}
+      />
       <XStack gap="$2" flexWrap="wrap">
         <DuncitButton
           label={mapShown ? t('strategic.nearby.hideMap') : t('strategic.nearby.showMap')}
@@ -107,6 +120,7 @@ export function MatchesSection({ map, onShortlist }: Readonly<Props>) {
               selectedId={selectedId}
               onSelect={setSelectedId}
               types={map.types}
+              areaColor={area ? nearbyShade(area.level, colors) : undefined}
               centreLabel={t('strategic.nearby.centrePin')}
             />
           )}

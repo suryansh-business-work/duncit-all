@@ -62,6 +62,23 @@ const MAP = gql`
     refreshed_by
     next_refresh_at
     can_manage
+    area {
+      level
+      levels
+      hosts
+      venues
+      host_leads
+      venue_leads
+      users
+      booked_users
+      selected_users
+      city_only_users
+      city_only_city
+      target_hosts
+      target_venues
+      target_users
+      counted_at
+    }
   }
   ${RECORD}
   ${CENTRE}
@@ -173,6 +190,25 @@ export const NEARBY_MAP_PINS = gql`
         lat
         lng
         distance_km
+      }
+      total
+    }
+  }
+`;
+
+export const NEARBY_AREA_USERS = gql`
+  query StrategicNearbyAreaUsersTable($anchor_id: ID!, $query: TableQueryInput) {
+    strategicNearbyAreaUsersTable(anchor_id: $anchor_id, query: $query) {
+      rows {
+        id
+        name
+        username
+        city
+        area
+        booked
+        selected
+        bookings
+        last_booked_at
       }
       total
     }

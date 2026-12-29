@@ -190,6 +190,14 @@ describe('fitting', () => {
     expect(fake.made).toHaveLength(1);
   });
 
+  it('fills the circle with the zone’s shade, and redraws it when the shade changes', async () => {
+    const { show } = await open({ areaColor: '#336633' });
+    expect(fake.circles[0].options).toMatchObject({ fillColor: '#336633', fillOpacity: 0.22, strokeColor: light.brand });
+    show({ areaColor: undefined });
+    expect(fake.circles[0].map).toBeNull();
+    expect(fake.circles[1].options).toMatchObject({ fillColor: light.brand, fillOpacity: 0.06 });
+  });
+
   it('moves the circle with the radius and drops everything on leaving', async () => {
     const { show, unmount } = await open();
     show({ radiusKm: 10 });

@@ -24,10 +24,12 @@ interface Props {
   radiusKm: number | null;
   selectedId: string | null;
   onSelect: (id: string) => void;
+  /** Fills the radius circle instead of the centre's colour. */
+  areaColor?: string;
 }
 
 /** The map itself: the centre, the radius circle, and one layer React draws every pin into. */
-export default function MapCanvas({ maps, anchor, centreLabel, centre, nodes, radiusKm, selectedId, onSelect }: Readonly<Props>) {
+export default function MapCanvas({ maps, anchor, centreLabel, centre, nodes, radiusKm, selectedId, onSelect, areaColor }: Readonly<Props>) {
   const { t } = useTranslation();
   const [box, setBox] = useState<HTMLDivElement | null>(null);
   const [map, setMap] = useState<GMap | null>(null);
@@ -52,12 +54,12 @@ export default function MapCanvas({ maps, anchor, centreLabel, centre, nodes, ra
       strokeColor: ANCHOR_COLOR,
       strokeOpacity: 0.8,
       strokeWeight: 1,
-      fillColor: ANCHOR_COLOR,
-      fillOpacity: 0.06,
+      fillColor: areaColor ?? ANCHOR_COLOR,
+      fillOpacity: areaColor ? 0.22 : 0.06,
       clickable: false,
     });
     return () => circle.setMap(null);
-  }, [map, maps, lat, lng, radiusKm]);
+  }, [map, maps, lat, lng, radiusKm, areaColor]);
 
   const points = useMemo(() => nodes.flatMap(({ entity }) => (typeof entity.lat === 'number' && typeof entity.lng === 'number' ? [{ lat: entity.lat, lng: entity.lng }] : [])), [nodes]);
   const fit = useCallback(() => map?.fitBounds(strategicBounds([{ lat, lng }, ...points], radiusKm ?? 0), FIT_PADDING), [map, lat, lng, points, radiusKm]);

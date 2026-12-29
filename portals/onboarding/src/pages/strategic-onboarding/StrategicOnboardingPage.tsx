@@ -4,7 +4,7 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import UpdateIcon from '@mui/icons-material/Update';
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router';
 import { DuncitButton } from '@duncit/buttons';
-import { NearbyMapping, useStrategicTranslation } from '@duncit/strategic-network';
+import { NearbyMapping, ReadinessScale, useStrategicTranslation } from '@duncit/strategic-network';
 import { PageHeader } from '@duncit/ui';
 import NearbyAnchorsTable from './NearbyAnchorsTable';
 import NearbySettingsDrawer from './NearbySettingsDrawer';
@@ -54,9 +54,12 @@ export default function StrategicOnboardingPage() {
           }
         />
       ) : (
-        <TypeTabs home={HOME} tab={tab}>
-          <NearbyAnchorsTable key={type} type={type} onOpen={open} />
-        </TypeTabs>
+        <>
+          <ReadinessScale />
+          <TypeTabs home={HOME} tab={tab}>
+            <NearbyAnchorsTable key={type} type={type} onOpen={open} />
+          </TypeTabs>
+        </>
       )}
       {settingsOpen ? <NearbySettingsDrawer onClose={() => setSettingsOpen(false)} /> : null}
     </Stack>

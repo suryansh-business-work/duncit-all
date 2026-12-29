@@ -42,6 +42,8 @@ const row = ({ record, ...over }: Partial<Omit<NearbyAnchorRow, 'record'>> & { r
   centre_source: 'EVENT_VENUE',
   radius_km: 7.5,
   total: 12,
+  level: 9,
+  users: 140,
   refreshed_at: '2026-12-18T10:00:00.000Z',
   ...over,
 });
@@ -81,6 +83,13 @@ describe('the partner tables', () => {
     expect(screen.getByRole('textbox', { name: t('strategic.anchors.searchVenue') })).toBeInTheDocument();
   });
 
+  it('explain the twelve shades above the tables, and leave them out of one partner’s list', () => {
+    open('/strategic-onboarding');
+    expect(screen.getByTestId('nearby-scale')).toHaveTextContent(t('strategic.nearby.readiness.rule'));
+    fireEvent.click(screen.getByTestId('nearby-anchor-host-1'));
+    expect(screen.queryByTestId('nearby-scale')).toBeNull();
+  });
+
   it('offer no AI research: that is External Lead Discovery', () => {
     open('/strategic-onboarding');
     expect(screen.queryByTestId('strategic-open-weights')).toBeNull();
@@ -99,6 +108,8 @@ describe('the partner tables', () => {
     expect(['name', 'city', 'area', 'category'].map(shown)).toEqual(['Asha Pottery', 'Mumbai', 'Andheri West', 'Workshops']);
     expect(shown('centre_label')).toBe('Clay Cafe');
     expect(shown('radius_km')).toBe('7.5 km');
+    expect([shown('level'), shown('users')]).toEqual(['9', '140']);
+    expect(cell('level')).toHaveTextContent(`${t('strategic.nearby.readiness.level', { vars: { level: 9, levels: 12 } })}, ${t('strategic.nearby.readiness.bands.HIGH')}`);
     expect(shown('refreshed_at')).toContain('2026');
     expect(cell('onboarding_status')).toHaveTextContent('Onboarded');
     expect(cell('status')).toHaveTextContent('Ready');
@@ -112,8 +123,10 @@ describe('the partner tables', () => {
   });
 
   it('leave out what a partner without a list does not have', () => {
-    rows.current = [row({ centre_label: '', centre_source: null, radius_km: null, total: 0, refreshed_at: null, status: 'NEVER' })] as never;
+    rows.current = [row({ centre_label: '', centre_source: null, radius_km: null, total: 0, level: null, users: null, refreshed_at: null, status: 'NEVER' })] as never;
     open('/strategic-onboarding');
+    expect([cell('level').dataset.value, cell('users').dataset.value]).toEqual(['', '']);
+    expect(cell('level')).toHaveTextContent('');
     expect(cell('centre_label')).toHaveAttribute('data-value', '');
     expect(cell('radius_km')).toHaveAttribute('data-value', '');
     expect(cell('status')).toHaveAttribute('data-value', 'Not made yet');
@@ -163,6 +176,9 @@ describe('the automatic update', () => {
     every_days: 2,
     run_time: '06:00',
     default_radius_km: 5,
+    target_hosts: 3,
+    target_venues: 3,
+    target_users: 100,
     next_run_at: '2026-12-20T00:30:00.000Z',
     running: false,
     last_finished_at: '2026-12-18T00:40:00.000Z',
@@ -172,7 +188,7 @@ describe('the automatic update', () => {
   });
   const read = (over: object = {}): MockedResponse => ({ request: { query: NEARBY_SETTINGS }, result: { data: { strategicNearbySettings: settings(over) } } });
   const save = (result: MockedResponse['result']): MockedResponse => ({
-    request: { query: UPDATE_NEARBY_SETTINGS, variables: { input: { auto_refresh: true, every_days: 3, run_time: '06:00', default_radius_km: 5 } } },
+    request: { query: UPDATE_NEARBY_SETTINGS, variables: { input: { auto_refresh: true, every_days: 3, run_time: '06:00', default_radius_km: 5, target_hosts: 3, target_venues: 3, target_users: 100 } } },
     result,
   });
   const start = (...mocks: MockedResponse[]) => {

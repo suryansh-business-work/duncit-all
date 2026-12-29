@@ -6,6 +6,7 @@ import RouteIcon from '@mui/icons-material/Route';
 import { useApolloClient } from '@apollo/client/react';
 import { DuncitButton } from '@duncit/buttons';
 import { DuncitTable, useApolloTableFetch, type RowMenuItem, type TableQuerySnapshot } from '@duncit/table';
+import { nearbyViewFilters, type NearbyView } from '@duncit/utils';
 import { useTranslation } from '../i18n';
 import type { NearbyMap, NearbyMatch } from '../types';
 import { nearbyColumns } from './nearbyColumns';
@@ -17,6 +18,8 @@ const MEASURE_MAX = 25;
 interface Props {
   map: NearbyMap;
   tableId: string;
+  /** The kind being shown. */
+  view: NearbyView;
   selectedId: string | null;
   reloadRef: RefObject<(() => void) | null>;
   onSelect: (id: string) => void;
@@ -30,7 +33,7 @@ interface Props {
 const rowId = (row: NearbyMatch) => row.record_id;
 
 /** Everybody on the list, with the CRM as it is now. Ticked rows can be shortlisted or measured together. */
-export default function NearbyTable({ map, tableId, selectedId, reloadRef, onSelect, onContact, onMeasure, onShortlist, onQueryChange, menu }: Readonly<Props>) {
+export default function NearbyTable({ map, tableId, view, selectedId, reloadRef, onSelect, onContact, onMeasure, onShortlist, onQueryChange, menu }: Readonly<Props>) {
   const { t } = useTranslation();
   const client = useApolloClient();
   const selectedColor = useTheme().palette.action.selected;
@@ -46,6 +49,7 @@ export default function NearbyTable({ map, tableId, selectedId, reloadRef, onSel
     () => nearbyColumns(t, { crm_statuses, categories }, { onSelect, onContact: can_manage ? onContact : undefined, menu: (row) => menuRef.current(row) }),
     [t, crm_statuses, categories, can_manage, onSelect, onContact]
   );
+  const shown = useMemo(() => nearbyViewFilters(view), [view]);
   const getRowStyle = useCallback((row: NearbyMatch) => (row.record_id === selectedId ? { backgroundColor: selectedColor } : undefined), [selectedId, selectedColor]);
   const selection = useMemo(() => (can_manage ? { onChange: (rows: NearbyMatch[]) => setTicked(rows.map(rowId)), clearRef: clearTicks } : undefined), [can_manage]);
   const tooMany = ticked.length > MEASURE_MAX;
@@ -73,6 +77,7 @@ export default function NearbyTable({ map, tableId, selectedId, reloadRef, onSel
       ariaLabel={t('strategic.nearby.title')}
       columns={columns}
       fetchRows={fetchRows}
+      externalFilters={shown}
       getRowId={rowId}
       onRowClick={(row) => onSelect(row.record_id)}
       getRowStyle={getRowStyle}

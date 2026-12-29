@@ -5,6 +5,7 @@ import type {
   StrategicJob as GqlJob,
   StrategicMapNetwork as GqlMap,
   StrategicMapNode as GqlNode,
+  StrategicNearbyAreaUser as GqlAreaUser,
   StrategicNearbyCentre as GqlCentre,
   StrategicNearbyCentres as GqlCentres,
   StrategicNearbyContact as GqlNearbyContact,
@@ -76,7 +77,9 @@ export type ScoreEvidence = Omit<GqlScores, 'anchor' | 'target' | 'walking' | 'd
 export type NearbyRecord = Omit<GqlRecord, '__typename' | 'partner_id'>;
 export type NearbyCentre = Omit<GqlCentre, '__typename' | 'last_used_at'>;
 export type NearbyCentres = Pick<GqlCentres, 'instagram'> & { options: NearbyCentre[] };
-export type NearbyMap = Omit<GqlNearbyMap, '__typename' | 'anchor' | 'centre' | 'category_ids' | 'attempted_at'> & { anchor: NearbyRecord; centre?: NearbyCentre | null };
+export type NearbyArea = Omit<NonNullable<GqlNearbyMap['area']>, '__typename'>;
+export type NearbyAreaUser = Omit<GqlAreaUser, '__typename'>;
+export type NearbyMap = Omit<GqlNearbyMap, '__typename' | 'anchor' | 'centre' | 'category_ids' | 'attempted_at' | 'area'> & { anchor: NearbyRecord; centre?: NearbyCentre | null; area?: NearbyArea | null };
 export type NearbyMatch = Omit<GqlMatch, '__typename' | 'driving' | 'walking' | 'partner_id' | 'first_seen_at' | 'last_seen_at'> & { driving?: Route | null; walking?: Route | null };
 export type NearbyPins = Pick<GqlPins, 'total'> & { pins: Array<Pick<GqlPins['pins'][number], 'record_id' | 'entity_type' | 'name' | 'lat' | 'lng' | 'distance_km'>> };
 export type NearbyContact = Omit<GqlNearbyContact, '__typename' | 'match'> & { match: NearbyMatch };

@@ -18,6 +18,8 @@ interface Props {
   types?: readonly NearbyType[];
   /** What the star is; the research centre unless the screen says otherwise. */
   centreLabel?: string;
+  /** The zone's readiness shade, which fills the radius circle. */
+  areaColor?: string;
 }
 
 const EMPTY: MapNetwork['nodes'] = [];
@@ -65,7 +67,7 @@ function MapNotes({ network }: Readonly<{ network: MapNetwork }>) {
 }
 
 /** The partners around one research centre. The table beside it always holds the same matches, so nothing depends on the map. */
-export default function NetworkMap({ anchor, network, radiusKm, selectedId, onSelect, types = STRATEGIC_TYPES, centreLabel }: Readonly<Props>) {
+export default function NetworkMap({ anchor, network, radiusKm, selectedId, onSelect, types = STRATEGIC_TYPES, centreLabel, areaColor }: Readonly<Props>) {
   const { t } = useTranslation();
   const star = centreLabel ?? t('strategic.map.anchor');
   const state = useMapsApi(logMapFailure);
@@ -75,7 +77,7 @@ export default function NetworkMap({ anchor, network, radiusKm, selectedId, onSe
   if (state.kind === 'loading') body = <Skeleton variant="rectangular" sx={{ position: 'absolute', inset: 0, height: 'auto' }} data-testid="strategic-map-loading" />;
   else if (state.kind === 'no-key') body = <Alert severity="info">{t('strategic.map.noKey')}</Alert>;
   else if (state.kind === 'failed') body = <Alert severity="warning">{t('strategic.map.failed')}</Alert>;
-  else if (centre) body = <MapCanvas maps={state.maps} anchor={anchor} centreLabel={star} centre={centre} nodes={network?.nodes ?? EMPTY} radiusKm={radiusKm} selectedId={selectedId} onSelect={onSelect} />;
+  else if (centre) body = <MapCanvas maps={state.maps} anchor={anchor} centreLabel={star} centre={centre} nodes={network?.nodes ?? EMPTY} radiusKm={radiusKm} selectedId={selectedId} onSelect={onSelect} areaColor={areaColor} />;
   else body = <Alert severity="info">{t('strategic.map.noAnchor')}</Alert>;
 
   const drawn = state.kind === 'loading' || (state.kind === 'ready' && centre !== null);

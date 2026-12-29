@@ -1,5 +1,5 @@
 import { Stack } from '@mui/material';
-import { CrmStatusChip, OnboardingStatusChip, ResearchStatusChip, ScoreChip, strategicFallbackT as t, TypeChip } from '@duncit/strategic-network';
+import { CrmStatusChip, OnboardingStatusChip, ReadinessChip, ReadinessScale, ResearchStatusChip, ScoreChip, strategicFallbackT as t, TypeChip } from '@duncit/strategic-network';
 import type { StrategicCrmStatus, StrategicOnboardingStatus, StrategicPricing, StrategicResearchStatus, StrategicType } from '@duncit/gql-types';
 import { clusterPins, strategicCapacityText, strategicDistanceText, strategicPriceLines, strategicRouteText, strategicScoreTone, strategicWebUrl, strategicWhatsappUrl } from '@duncit/utils';
 import { defineDemo, defineDemos } from '../types';
@@ -66,6 +66,18 @@ export default defineDemos('strategic-network', [
     note: 'Lower the gap to 5 to pull them apart.',
     mock: { gap: 30, pins: [{ id: 'cafe', x: 100, y: 100 }, { id: 'studio', x: 112, y: 104 }, { id: 'hall', x: 220, y: 80 }] },
     compute: (mock) => ({ Pins: clusterPins(mock.pins.map((pin) => ({ ...pin, item: pin.id })), mock.gap).map((pin) => pin.items.join(' + ')) }),
+  }),
+  defineDemo<{ level: number }>({
+    id: 'readiness',
+    title: 'Zone readiness on twelve shades',
+    note: 'Set the level from 1 to 12: the chip and the ringed step follow, red to yellow to green.',
+    mock: { level: 7 },
+    render: (mock) => (
+      <Stack sx={{ gap: 2 }}>
+        <ReadinessChip level={mock.level} />
+        <ReadinessScale level={mock.level} />
+      </Stack>
+    ),
   }),
   defineDemo<{ whatsapp: string; website: string }>({
     id: 'links',

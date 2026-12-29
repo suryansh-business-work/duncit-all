@@ -2,7 +2,7 @@ import { Chip, Link } from '@mui/material';
 import HubIcon from '@mui/icons-material/Hub';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { dateColumn, rowMenuColumn, type DuncitColumn, type RowMenuItem } from '@duncit/table';
-import { OnboardingStatusChip, type StrategicT } from '@duncit/strategic-network';
+import { OnboardingStatusChip, ReadinessChip, type StrategicT } from '@duncit/strategic-network';
 import { NEARBY_CENTRE_SOURCE_KEY, STRATEGIC_ONBOARDING_STATUS_KEY } from '@duncit/utils';
 import type { StrategicNearbyStatus } from '@duncit/gql-types';
 import type { NearbyAnchorRow } from './queries';
@@ -44,6 +44,16 @@ export function nearbyAnchorColumns(t: StrategicT, onOpen: (id: string) => void)
         </Link>
       ),
     },
+    // What the list is compared by, so it shows without scrolling sideways.
+    {
+      field: 'level',
+      headerName: t('strategic.nearby.readiness.column'),
+      type: 'number',
+      width: 220,
+      valueGetter: ({ level }) => level ?? '',
+      cellRenderer: ({ level }) => (level ? <ReadinessChip level={level} /> : null),
+    },
+    { field: 'users', headerName: t('strategic.nearby.readiness.usersColumn'), type: 'number', width: 130, valueGetter: ({ users }) => users ?? '' },
     { field: 'city', headerName: t('strategic.anchors.city'), type: 'text', width: 130, valueGetter: ({ record }) => record.city },
     { field: 'area', headerName: t('strategic.anchors.area'), type: 'text', sortable: false, width: 150, valueGetter: ({ record }) => record.area },
     { field: 'category', headerName: t('strategic.anchors.category'), type: 'text', minWidth: 160, valueGetter: ({ record }) => record.category },

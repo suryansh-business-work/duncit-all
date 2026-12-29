@@ -191,6 +191,17 @@ pull_service() {
   docker tag "$tagged" "$ref"
 }
 
+# One line per service in $STARTED_DIR/<service>: the deploy run that put it
+# live. The workflow gives this script 12 minutes and then starts it again; with
+# most services rebuilt that is too short, and each retry used to restart
+# everything the one before had already finished.
+STARTED_DIR="$STACK_DIR/.started"
+mkdir -p "$STARTED_DIR"
+started_by_this_run() {
+  [ -f "$STARTED_DIR/$1" ] && [ "$(cat "$STARTED_DIR/$1")" = "$RUN_ID" ] \
+    && [ "$(docker inspect --format '{{.State.Running}}' "${CONTAINER_PREFIX}$1" 2>/dev/null)" = "true" ]
+}
+
 # Both stacks pull a MOVING tag (:latest / :staging); every image is also kept
 # in the registry under its commit tag, so an untagged image here is never the
 # only copy. A failed or partial deploy leaves such images behind; drop them
@@ -206,6 +217,10 @@ disk_report
 # device" (run 38942788492). A pull failure still stops before that service is
 # touched; services restarted before it keep their new, healthy image.
 for s in "${to_restart[@]}"; do
+  if started_by_this_run "$s"; then
+    echo ">>> $s: this run has already started it, leaving it alone"
+    continue
+  fi
   echo ">>> Pulling $s..."
   if ! pull_service "$s"; then
     disk_report
@@ -249,6 +264,7 @@ for s in "${to_restart[@]}"; do
 
   echo ">>> Starting $s"
   docker compose up -d --no-deps "$s"
+  echo "$RUN_ID" > "$STARTED_DIR/$s"
   docker image prune -f >/dev/null
 done
 

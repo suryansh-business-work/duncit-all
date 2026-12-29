@@ -3656,6 +3656,7 @@ export const ANALYTICS_BUNDLE: NestedCatalogue = {
       supStore: 'Pet store',
       legMessage: 'Message',
       legTutorial: 'Learning video',
+      legGig: 'Gig',
       logBrandConsent: 'Brand consent',
       appDuncit: 'Duncit',
       appDuncitCrm: 'Duncit CRM',

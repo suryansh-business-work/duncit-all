@@ -8805,6 +8805,7 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "analytics.slice.legClub": "Club",
   "analytics.slice.legDismissed": "Dismissed",
   "analytics.slice.legEmail": "Email",
+  "analytics.slice.legGig": "Gig",
   "analytics.slice.legHarassment": "Harassment",
   "analytics.slice.legHate": "Hate",
   "analytics.slice.legInReview": "In review",

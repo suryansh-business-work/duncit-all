@@ -132,6 +132,12 @@ five are on their way at once. A new financial model takes part with
   written by this switch, and no checkout reads through it.
 - MongoDB answers instead when PostgreSQL does not, when the payments were not copied whole and checked within two
   days, and for people who may see only some cities. Going back is `SET decides = false`.
+- While `records` is on as well, every list of financial records (payments, refunds, releases, withdrawals, transfers,
+  expenses, gift cards, orders, returns, rentals, backouts, payroll) is searched, filtered and sorted here too, and
+  handed out from `restricted.source_document` exactly as MongoDB had it. MongoDB answers a question that cannot be
+  said in SQL with the same meaning, such as the orders of one brand, and every question for ten seconds after a
+  delete or a write that comes only with the copy, so nobody sees what they have just changed as it was before.
+  Coins, wallet and gift card movements are still listed from MongoDB.
 
 ### PostgreSQL has the last word
 

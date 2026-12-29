@@ -14,6 +14,7 @@
 
 import { AsyncLocalStorage } from 'node:async_hooks';
 import type { PipelineStage } from 'mongoose';
+import { pageFromPostgres } from '@services/financeDb/financeDb.list';
 
 export type TableSortDir = 'asc' | 'desc';
 export type TableFilterOp =
@@ -282,9 +283,13 @@ export async function runTableQuery<TDoc>(
   }
   const { page, pageSize } = clampPage(q);
   const sort = resolveSort(q, config);
+  const skip = (page - 1) * pageSize;
+  // Financial records only, while their lists are read from PostgreSQL.
+  const answer = await pageFromPostgres<TDoc>(Model, filter, { sort, skip, limit: pageSize, projection: options?.projection });
+  if (answer) return { ...answer, page, page_size: pageSize };
   const find = Model.find(filter)
     .sort(sort)
-    .skip((page - 1) * pageSize)
+    .skip(skip)
     .limit(pageSize);
   if (options?.projection) find.select(options.projection);
   const count = Model.countDocuments(filter);

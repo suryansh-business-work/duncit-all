@@ -63,12 +63,24 @@ const refusals = new WeakMap<ClientSession, number>();
 /** The same for records written outside a transaction. */
 let aloneQuietUntil = 0;
 
+/** How long what was not written here right away may take to come with the copy. */
+const BEHIND_MS = 10_000;
+/** How long somebody who wants to read waits for records that are being copied. */
+const ARRIVES_MS = 500;
+let behindUntil = 0;
+
+/** Something was written that PostgreSQL gets only with the copy. */
+const leftToTheCopy = () => {
+  behindUntil = Date.now() + BEHIND_MS;
+};
+
 /** Look at the switch at once, however recently it was found off. For tests. */
 export function askTheSwitchAgain(): void {
   quietUntil = 0;
   awayMs = FIRST_AWAY_MS;
   aloneQuietUntil = 0;
   readsQuietUntil = 0;
+  behindUntil = 0;
 }
 
 interface Switches {
@@ -309,11 +321,32 @@ followTouched({
     if (wrong && beside.on.rules) await refuse(session, beside, wrong, RULE);
   },
   alone(collection, ids) {
-    if (Date.now() < aloneQuietUntil || alone.size >= MAX_ALONE) return;
+    if (Date.now() < aloneQuietUntil) return;
+    if (alone.size >= MAX_ALONE) return leftToTheCopy();
     const copied = copyWrittenAlone(collection, ids).finally(() => alone.delete(copied));
     alone.add(copied);
   },
+  left: leftToTheCopy,
 });
+
+/**
+ * Whether PostgreSQL has every financial record this server has written, so that
+ * nobody who has just changed something is shown what it was before. Waits a
+ * moment for records that are on their way.
+ */
+export async function writesArrived(): Promise<boolean> {
+  if (alone.size > 0) {
+    let timer: NodeJS.Timeout | undefined;
+    const late = new Promise<boolean>((resolve) => {
+      timer = setTimeout(() => resolve(false), ARRIVES_MS);
+    });
+    const arrived = await Promise.race([allCopied().then(() => true), late]);
+    clearTimeout(timer);
+    if (!arrived) return false;
+  }
+  // While PostgreSQL was left alone nothing was written there, and what was missed comes with the copy.
+  return Date.now() >= Math.max(behindUntil, quietUntil + BEHIND_MS, aloneQuietUntil + BEHIND_MS);
+}
 
 /** Write a movement in PostgreSQL too. Call it last, with the session MongoDB has just written it in. It fails only when PostgreSQL decides and says no. */
 export async function writeTogether(session: ClientSession | undefined, holder: Holder, movement: WrittenMovement): Promise<void> {

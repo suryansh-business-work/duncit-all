@@ -1,5 +1,5 @@
 import mongoose, { type ClientSession, type Document, type Schema } from 'mongoose';
-import { followsAlone, followsTouched, touch, touchAlone } from './mongoTransaction';
+import { followsAlone, followsTouched, leftToTheCopy, touch, touchAlone } from './mongoTransaction';
 
 type MaybeSession = ClientSession | null | undefined;
 
@@ -8,6 +8,11 @@ function written(session: MaybeSession, collection: string, ids: readonly unknow
   if (session) ids.forEach((id) => touch(session, collection, id));
   else touchAlone(collection, ids);
 }
+
+const copied = new WeakSet<Schema>();
+
+/** Whether PostgreSQL gets what is written with this schema as it is written. */
+export const isCopied = (schema: Schema): boolean => copied.has(schema);
 
 /** The records an update is about, asked for before it runs, since it does not say afterwards which they were. */
 const ABOUT = new WeakMap<object, unknown[]>();
@@ -19,6 +24,7 @@ const ABOUT = new WeakMap<object, unknown[]>();
  * that follows MongoDB.
  */
 export function copiedInTransaction(schema: Schema): void {
+  copied.add(schema);
   schema.post('save', function () {
     written(this.$session(), this.collection.name, [this._id]);
   });
@@ -39,4 +45,7 @@ export function copiedInTransaction(schema: Schema): void {
   schema.post(['updateOne', 'updateMany'], { document: false, query: true }, function () {
     written(this.getOptions().session, this.model.collection.name, ABOUT.get(this) ?? []);
   });
+  schema.post(['deleteOne', 'deleteMany', 'findOneAndDelete'], leftToTheCopy);
+  schema.post('deleteOne', { document: true, query: false }, leftToTheCopy);
+  schema.post('bulkWrite', leftToTheCopy);
 }

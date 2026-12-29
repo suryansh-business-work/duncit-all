@@ -111,6 +111,8 @@ export interface TouchedFollower {
   copy(session: ClientSession, records: Touched): Promise<void>;
   /** Records written outside any transaction. Nobody waits for what is done with them, and it may not fail. */
   alone(collection: string, ids: readonly unknown[]): void;
+  /** Something was written that nobody can tell the records of: it comes only with the copy that follows MongoDB. */
+  left(): void;
 }
 
 let follower: TouchedFollower | undefined;
@@ -127,8 +129,12 @@ const followerOf = (session: MaybeSession): TouchedFollower | undefined => (sess
 
 export const followsTouched = (session: MaybeSession): boolean => followerOf(session) !== undefined;
 
+/** Tell that something was written which is not followed record by record. */
+export const leftToTheCopy = (): void => follower?.left();
+
 /** Remember that this transaction wrote this record. */
 export function touch(session: MaybeSession, collection: string, id: unknown): void {
+  if (session && !companions.has(session)) leftToTheCopy();
   const by = followerOf(session);
   if (!session || !by || !id) return;
   const { records } = touched.get(session) ?? { records: new Map<string, Set<unknown>>() };

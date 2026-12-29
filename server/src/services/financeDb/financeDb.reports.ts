@@ -2,20 +2,38 @@ import type { QueryResultRow } from 'pg';
 import { logs } from '@observability/log';
 import { financeDb, financeDbConfigured } from './financeDb.client';
 
-/** How long PostgreSQL is not asked again after it failed or said it is not its turn. */
+/** How long PostgreSQL is not asked again about these collections after it failed or said it is not its turn. */
 const QUIET_MS = 10_000;
-let quietUntil = 0;
+const quietUntil = new Map<string, number>();
 
 /** Ask PostgreSQL again at once. For tests. */
 export function askForReportsAgain(): void {
-  quietUntil = 0;
+  quietUntil.clear();
 }
 
-/** The switch is on, and each of these collections has been copied whole and checked within two days. */
+/** What has to be on: `reports` for all of them, and `records` for what must have the latest writes. */
+export type Needs = readonly ('reports' | 'records')[];
+
+/** The switches are on, and each of these collections has been copied whole and checked within two days, with no record left out. */
 const READY = `
-  SELECT decides, (SELECT count(*) FROM finance.copy_state
-                   WHERE collection = ANY ($1) AND NOT needs_copy AND last_full_copy_at > now() - interval '2 days') AS copied
-  FROM finance.write_switch WHERE flow = 'reports'`;
+  SELECT (SELECT count(*) FROM finance.write_switch WHERE flow = ANY ($2) AND together AND (decides OR flow <> 'reports')) AS switched_on,
+         (SELECT count(*) FROM finance.copy_state c
+          WHERE collection = ANY ($1) AND NOT needs_copy AND last_full_copy_at > now() - interval '2 days'
+            AND NOT EXISTS (SELECT FROM finance.migration_exception e WHERE e.collection = c.collection AND resolved_at IS NULL AND problem LIKE 'PostgreSQL refused%')) AS copied`;
+
+/** What `work` reads from PostgreSQL about these collections, or null when MongoDB is to be asked. */
+export async function askPostgres<Answer>(collections: readonly string[], needs: Needs, work: () => Promise<Answer>): Promise<Answer | null> {
+  const about = [...collections, ...needs].join(' ');
+  if (!financeDbConfigured() || Date.now() < (quietUntil.get(about) ?? 0)) return null;
+  try {
+    const { rows } = await financeDb().query<{ switched_on: number; copied: number }>(READY, [collections, needs]);
+    if (rows[0].switched_on === needs.length && rows[0].copied === collections.length) return await work();
+  } catch (error) {
+    logs.server.warn('financeDb', 'report', { error, collections: about, msg: 'PostgreSQL did not answer a report; MongoDB does' });
+  }
+  quietUntil.set(about, Date.now() + QUIET_MS);
+  return null;
+}
 
 /**
  * The rows PostgreSQL answers a report with, or null when MongoDB is to be asked:
@@ -24,15 +42,7 @@ const READY = `
  * payment: a record written a moment ago may not be in it yet.
  */
 export async function reportFromPostgres<Row extends QueryResultRow>(collections: readonly string[], sql: string, values: readonly unknown[]): Promise<Row[] | null> {
-  if (!financeDbConfigured() || Date.now() < quietUntil) return null;
-  try {
-    const { rows: ready } = await financeDb().query<{ decides: boolean; copied: number }>(READY, [collections]);
-    if (ready[0]?.decides && ready[0].copied === collections.length) return (await financeDb().query<Row>(sql, [...values])).rows;
-  } catch (error) {
-    logs.server.warn('financeDb', 'report', { error, msg: 'PostgreSQL did not answer a report; MongoDB does' });
-  }
-  quietUntil = Date.now() + QUIET_MS;
-  return null;
+  return askPostgres(collections, ['reports'], async () => (await financeDb().query<Row>(sql, [...values])).rows);
 }
 
 /** The rows of a report from PostgreSQL, or from MongoDB when PostgreSQL is not to answer. */

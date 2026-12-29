@@ -1,6 +1,6 @@
 # PostgreSQL for Duncit's financial records
 
-One PostgreSQL 19 server for the money Duncit itself handles: payments, refunds, wallets, coins,
+One PostgreSQL 19 server per environment for the money Duncit itself handles: payments, refunds, wallets, coins,
 payouts. Pods, users, venues and every café bill stay in MongoDB. **MongoDB is still the owner of
 every record**; nothing in the app reads PostgreSQL to make a decision until a money flow is switched
 over, one at a time.
@@ -8,16 +8,17 @@ over, one at a time.
 | | |
 | --- | --- |
 | Images | `postgres:19.0-trixie`, `sosedoff/pgweb:0.17.0` for the web view |
-| On the host | `/opt/duncit-postgres` (`stack` is a copy of this folder; `data` and `admin` are made there) |
-| Network | `duncit-staging_default` only, so production cannot reach it. Host port on loopback only |
+| On the host | `/opt/duncit-postgres` for staging, `/opt/duncit-postgres-production` (`stack` is a copy of this folder; `data` and `admin` are made there) |
+| Containers | `duncit-postgres` and `duncit-postgres-production`. Commands below name staging's |
+| Network | each on its own app's network only, so neither environment can reach the other. Host ports on loopback only: 5432 staging, 5434 production |
 | Limits | 1.5 GB memory, 2 CPUs, 60 connections |
-| Web view | `https://sql.duncit.com` and `https://staging.sql.duncit.com`, behind one login, read only. Both show staging until production has a database |
-| Backups | `/opt/duncit-postgres-backups`, nightly, 14 days |
-| Standby | `duncit-postgres-standby`, on the same machine for now |
+| Web view | `https://sql.duncit.com` for production, `https://staging.sql.duncit.com` for staging, behind one login, read only |
+| Backups | `/opt/duncit-postgres-backups` and `/opt/duncit-postgres-production-backups`, nightly, 14 days |
+| Standby | `<container>-standby`, on the same machine for now |
 
 ## Who can do what
 
-`setup.sh` makes one database per environment (`finance_staging`) with three roles:
+`setup.sh` makes one database per environment (`finance_staging`, `finance_production`) with three roles, here for staging:
 
 | Role | Used by | May |
 | --- | --- | --- |
@@ -34,10 +35,11 @@ mistake in the server or in the web view cannot break them.
 
 ```bash
 # as root on the host, from a copy of this folder at /opt/duncit-postgres/stack
+# for production: at /opt/duncit-postgres-production/stack, and first `cp production.env .env`
 ./setup.sh host                    # folders, superuser password, web login
 docker compose up -d postgres
-./setup.sh staging                 # database, roles, /opt/duncit-staging/postgres.env
-docker compose up -d view-staging
+./setup.sh database                # database, roles, postgres.env beside the app's own env files
+docker compose up -d view
 ./backup.sh schedule
 ./standby.sh start
 ```
@@ -56,12 +58,12 @@ certbot --nginx -d staging.sql.duncit.com --redirect
 
 ## Where the passwords are
 
-All in `/opt/duncit-postgres/admin`, readable by root only:
+In the folder `admin` of each environment, readable by root only; the web login is only in staging's:
 
 | File | Holds |
 | --- | --- |
 | `web-login.txt` | the login for `https://sql.duncit.com` |
-| `connection-staging.txt` | connection strings for a desktop client |
+| `connection-<stack>.txt` | connection strings for a desktop client |
 | `passwords.env` | everything `setup.sh` made |
 
 The connection strings use `127.0.0.1`, so open a tunnel first and keep it open:
@@ -71,7 +73,7 @@ ssh -L 5432:127.0.0.1:5432 root@<host>
 ```
 
 To change the web login, delete its line (`WEB_PASSWORD=`) from `passwords.env` and run `./setup.sh host`.
-To change a database password, delete its line, run `./setup.sh staging`, then recreate the container
+To change a database password, delete its line, run `./setup.sh database`, then recreate the container
 that uses it.
 
 ## Backups and restore
@@ -88,7 +90,7 @@ A real restore, after stopping the staging server:
 docker exec duncit-postgres psql -U postgres -c "ALTER DATABASE finance_staging RENAME TO finance_staging_old"
 docker exec duncit-postgres psql -U postgres -c "CREATE DATABASE finance_staging OWNER finance_staging_owner"
 docker exec duncit-postgres pg_restore -U postgres --exit-on-error -d finance_staging /backups/<file>
-./setup.sh staging          # the grants
+./setup.sh database          # the grants
 ```
 
 The same can be done in the Tech portal, Database > PostgreSQL (`SUPER_ADMIN`): sizes, the schedule, a backup now, download, delete, and copies of the database. The page writes to the same folder, on by default at 02:15 India time and keeping 14, as the cron does; its cleaning up never touches a backup made by hand, the cron's does after 14 days. Switch one of the two off once the page has made its first nightly backup.
@@ -101,7 +103,7 @@ a second server.
 
 `duncit-postgres-standby` is a second PostgreSQL that follows the first one all the time, with its own data in
 `/opt/duncit-postgres/standby`. **It is temporary and runs on the same machine**: it helps when the database or
-its files break, not when the machine or its disk does. It can also be read, on `127.0.0.1:5433`.
+its files break, not when the machine or its disk does. It can also be read, on `127.0.0.1:5433` (production: 5435).
 
 ```bash
 ./standby.sh start        # make it, or make it again from nothing; the first database keeps running
@@ -213,7 +215,7 @@ staging server killed once, then PostgreSQL for eleven seconds. 21,276 records w
 or doubled, and all balances were equal 0.4 seconds after the last write. A record arrives in half a second;
 after the server was killed it took up to 80 seconds, until the next one took over the copying.
 
-There is one PostgreSQL container for every environment. Once production uses it, never stop it for a test.
+Tests like this are for staging's container only.
 
 ## Remove
 
@@ -230,6 +232,14 @@ While MongoDB owns the records, nothing is lost by removing this.
 A minor version (19.0 to 19.1): change the image tag, `./backup.sh now`, `docker compose up -d postgres`.
 A major version needs a dump and restore into a new `data` folder: PostgreSQL cannot open the files of
 an older major version.
+
+## Production
+
+Made on 2026-12-30. Its first copy was taken that day by a one-off run that only read MongoDB: 877 records of 37
+collections, all 126 checks equal, every balance and 508 lists, counts and totals the same in both databases.
+The app itself starts keeping the copy in step with the first release that has `financeDb`, because
+`/opt/duncit/postgres.env` is there already; it then copies everything again. All switches are off, so MongoDB
+decides everything. To keep a release from using PostgreSQL at all, move that file away and recreate the server.
 
 ## The copy of the financial records
 

@@ -36,6 +36,7 @@ import { startEmailWarmupScheduler } from '@modules/platform/emailWarmup/warmup.
 import { startSocialAccountsScheduler } from '@modules/crm/marketing/social/social.scheduler';
 import { startSocialAutomationScheduler } from '@modules/crm/marketing/social/social.automation.scheduler';
 import { startSocialFollowersScheduler } from '@modules/crm/marketing/social/followers/follower.scheduler';
+import { startMetaAdsScheduler } from '@modules/crm/marketing/social/metaAds/metaAds.sync';
 import { startMarketingAgentScheduler } from '@modules/crm/marketing/agents/agent.scheduler';
 import { startCompetitorScheduler } from '@modules/crm/marketing/competitors/competitor.scheduler';
 import { startPodPromoScheduler } from '@modules/crm/marketing/podPromo/podPromo.planner';
@@ -933,6 +934,7 @@ async function bootstrap() {
   startSocialAccountsScheduler();
   startSocialAutomationScheduler();
   startSocialFollowersScheduler();
+  startMetaAdsScheduler();
 
   // Marketing agents: every fifteen minutes, run the enabled agents whose
   // time has come as one orchestrator run with a child run per agent.

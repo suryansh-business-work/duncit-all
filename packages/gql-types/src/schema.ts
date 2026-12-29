@@ -228,6 +228,83 @@ export type ActiveUserStats = {
   total_unique_users: Scalars['Int']['output'];
 };
 
+/** A campaign about the topic. A Meta campaign recruiting for several places has a row for each. */
+export type AdAcquisitionCampaign = {
+  __typename?: 'AdAcquisitionCampaign';
+  cost_is_estimate: Scalars['Boolean']['output'];
+  currency: Scalars['String']['output'];
+  evidence: Array<Scalars['String']['output']>;
+  group_acquisition: Scalars['Boolean']['output'];
+  id: Scalars['ID']['output'];
+  /** Null for a WhatsApp campaign. */
+  instagram_spend?: Maybe<Scalars['Float']['output']>;
+  link_clicks: Scalars['Float']['output'];
+  location: Scalars['String']['output'];
+  /** LINK: from where it sends people. NAME: from its names. MULTIPLE or NONE: could not be told. */
+  location_basis: Scalars['String']['output'];
+  messages_delivered?: Maybe<Scalars['Int']['output']>;
+  name: Scalars['String']['output'];
+  other_meta_spend?: Maybe<Scalars['Float']['output']>;
+  source: AdAcquisitionSource;
+  targeted_places: Array<Scalars['String']['output']>;
+  tracking_links: Array<Scalars['String']['output']>;
+  /** Null for a Meta campaign. */
+  whatsapp_spend?: Maybe<Scalars['Float']['output']>;
+};
+
+/** What one place cost. Null money means Meta has not been read yet, which is not the same as nothing. */
+export type AdAcquisitionLocation = {
+  __typename?: 'AdAcquisitionLocation';
+  instagram_spend?: Maybe<Scalars['Float']['output']>;
+  location: Scalars['String']['output'];
+  meta_campaigns: Scalars['Int']['output'];
+  meta_link_clicks: Scalars['Float']['output'];
+  other_meta_spend?: Maybe<Scalars['Float']['output']>;
+  total_spend?: Maybe<Scalars['Float']['output']>;
+  whatsapp_campaigns: Scalars['Int']['output'];
+  whatsapp_link_clicks: Scalars['Float']['output'];
+  whatsapp_messages_delivered: Scalars['Float']['output'];
+  whatsapp_spend: Scalars['Float']['output'];
+};
+
+export type AdAcquisitionReport = {
+  __typename?: 'AdAcquisitionReport';
+  campaigns: Array<AdAcquisitionCampaign>;
+  currency: Scalars['String']['output'];
+  /** Always null: nothing tells Duncit who joined a group from an ad or a message. */
+  group_joins?: Maybe<Scalars['Int']['output']>;
+  keyword: Scalars['String']['output'];
+  locations: Array<AdAcquisitionLocation>;
+  meta_available: Scalars['Boolean']['output'];
+  meta_error: Scalars['String']['output'];
+  meta_synced_at?: Maybe<Scalars['String']['output']>;
+  /** About the topic but not recruiting for a group: not in any total. */
+  other_campaigns: Array<AdAcquisitionCampaign>;
+  /** Charged in another currency than the report's, so not added into it. */
+  other_currency_campaigns: Array<Scalars['String']['output']>;
+  /** Over the group acquisition campaigns only. */
+  totals: AdAcquisitionLocation;
+  tracking_links: Array<AdAcquisitionTrackingLink>;
+  /** Meta's campaign total differs from the sum of its ads, so the rows here may be short. */
+  unreconciled_campaigns: Array<Scalars['String']['output']>;
+};
+
+export type AdAcquisitionSource =
+  | 'META'
+  | 'WHATSAPP';
+
+export type AdAcquisitionTrackingLink = {
+  __typename?: 'AdAcquisitionTrackingLink';
+  code: Scalars['String']['output'];
+  destination_url: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+  /** Opens of the link. Not joins. */
+  link_clicks: Scalars['Int']['output'];
+  location: Scalars['String']['output'];
+  medium: Scalars['String']['output'];
+  source: Scalars['String']['output'];
+};
+
 export type AdIdAnswer =
   | 'NONE'
   /** Nobody recorded the Advertising ID answer yet. */
@@ -29609,6 +29686,83 @@ export type MergeVenuePosOrdersInput = {
   target_order_id: Scalars['ID']['input'];
 };
 
+/** One Meta campaign over its whole life, made in Duncit or in Ads Manager. Money is in currency, in whole units, without tax. */
+export type MetaAdCampaign = {
+  __typename?: 'MetaAdCampaign';
+  ad_account_id: Scalars['String']['output'];
+  /** CAMPAIGN, or AD_SET when the budgets are its ad sets' added up. */
+  budget_level?: Maybe<Scalars['String']['output']>;
+  campaign_id: Scalars['String']['output'];
+  /** Every click on the ad, link clicks included. */
+  clicks: Scalars['Float']['output'];
+  cost_per_result?: Maybe<Scalars['Float']['output']>;
+  created_time?: Maybe<Scalars['String']['output']>;
+  currency: Scalars['String']['output'];
+  /** What may be spent, not what was. Null when no daily budget is set. */
+  daily_budget?: Maybe<Scalars['Float']['output']>;
+  facebook_spend: Scalars['Float']['output'];
+  id: Scalars['ID']['output'];
+  impressions: Scalars['Float']['output'];
+  instagram_spend: Scalars['Float']['output'];
+  lifetime_budget?: Maybe<Scalars['Float']['output']>;
+  /** Clicks through to the destination. Not joins. */
+  link_clicks: Scalars['Float']['output'];
+  name: Scalars['String']['output'];
+  objective: Scalars['String']['output'];
+  /** Audience Network, Messenger and any other platform. */
+  other_spend: Scalars['Float']['output'];
+  reach: Scalars['Float']['output'];
+  /** What a result is, as Meta names it, such as actions:link_click. */
+  result_type: Scalars['String']['output'];
+  /** Meta's count of the outcome the campaign was set to get; null when Meta names none. */
+  results?: Maybe<Scalars['Float']['output']>;
+  /** What was actually spent. */
+  spend: Scalars['Float']['output'];
+  start_time?: Maybe<Scalars['String']['output']>;
+  status: Scalars['String']['output'];
+  stop_time?: Maybe<Scalars['String']['output']>;
+  synced_at?: Maybe<Scalars['String']['output']>;
+  targeted_places: Array<Scalars['String']['output']>;
+};
+
+export type MetaAdCampaignTablePage = {
+  __typename?: 'MetaAdCampaignTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<MetaAdCampaign>;
+  total: Scalars['Int']['output'];
+};
+
+export type MetaAdsAccountSync = {
+  __typename?: 'MetaAdsAccountSync';
+  ad_account_id: Scalars['String']['output'];
+  campaigns: Scalars['Int']['output'];
+  /** False when its settings are no longer saved; its history stays. */
+  configured: Scalars['Boolean']['output'];
+  currency: Scalars['String']['output'];
+  /** Meta's reason the last read failed; empty otherwise. */
+  error: Scalars['String']['output'];
+  last_synced_at?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  syncing: Scalars['Boolean']['output'];
+};
+
+/** One Facebook app entry and which ads settings are saved on it. Never their values. */
+export type MetaAdsAppSettings = {
+  __typename?: 'MetaAdsAppSettings';
+  has_ad_account_id: Scalars['Boolean']['output'];
+  has_ads_token: Scalars['Boolean']['output'];
+  is_default: Scalars['Boolean']['output'];
+  name: Scalars['String']['output'];
+};
+
+export type MetaAdsStatus = {
+  __typename?: 'MetaAdsStatus';
+  accounts: Array<MetaAdsAccountSync>;
+  apps: Array<MetaAdsAppSettings>;
+  configured: Scalars['Boolean']['output'];
+};
+
 /** One of the two mobile applications. */
 export type MobileApp = {
   __typename?: 'MobileApp';
@@ -33928,6 +34082,8 @@ export type Mutation = {
    * slice, and the replacing happens when the slice marked `last` arrives.
    */
   syncContacts: ContactsSyncResult;
+  /** Reads the ad accounts' history from Meta now. Changes nothing on Meta and spends nothing. */
+  syncMetaAds: MetaAdsStatus;
   /** Check an own brand's pickup addresses against its ShipRocket account; on its own account, take in pickups it has there. */
   syncMyBrandPickupLocations: BrandPickupSync;
   /** Mirror the signed-in member's device cart so the reminder email knows what is waiting. An empty list clears it. */
@@ -55762,6 +55918,8 @@ export type Query = {
   /** Most-specific active survey for a chosen taxonomy slot — null when none. */
   activeSurveyFor?: Maybe<Survey>;
   activeUserStats: ActiveUserStats;
+  /** Acquisition spend by place for campaigns about a topic, such as a sport. */
+  adAcquisitionReport: AdAcquisitionReport;
   /** Current per-day prices — powers the cost estimate in the Ads portal and Marketing settings. */
   adPricing: AdPricing;
   /** One request — owner or Marketing. */
@@ -57436,6 +57594,9 @@ export type Query = {
   membershipPlansTable: MembershipPlanTablePage;
   /** The membership pricing screen — mWeb and the native app render this. */
   membershipPricing: MembershipPricing;
+  metaAdCampaignsTable: MetaAdCampaignTablePage;
+  /** Whether Meta ads can be read, per ad account, and when they last were. */
+  metaAdsStatus: MetaAdsStatus;
   /** One mobile application, as mobileApps shows it. Tech/Super admin only. */
   mobileApp: MobileApp;
   /** One application's audit trail, newest first: builds, releases, rollouts, testing, listings, distribution, connections, signing and settings. Tech/Super admin only. */
@@ -59864,6 +60025,11 @@ export type QueryActiveUserStatsArgs = {
   granularity?: InputMaybe<AnalyticsGranularity>;
   super_category_slug?: InputMaybe<Scalars['String']['input']>;
   to: Scalars['String']['input'];
+};
+
+
+export type QueryAdAcquisitionReportArgs = {
+  keyword: Scalars['String']['input'];
 };
 
 
@@ -63524,6 +63690,11 @@ export type QueryMembershipNewsSubscribersTableArgs = {
 
 
 export type QueryMembershipPlansTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryMetaAdCampaignsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
 };
 

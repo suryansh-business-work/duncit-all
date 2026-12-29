@@ -437,6 +437,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   socialPostInsightsTypeDefs: 'marketing',
   // Social › Boosted Posts: an Instagram post run as a Meta ad; starting one spends money (risk.ts).
   socialBoostTypeDefs: 'marketing',
+  metaAdsTypeDefs: 'marketing',
   // Social › Inbox: triage, assign and answer comments where the network allows.
   socialInboxTypeDefs: 'marketing',
   // Direct Messages: the chats themselves, their scores, reviews, exports and tracked links.

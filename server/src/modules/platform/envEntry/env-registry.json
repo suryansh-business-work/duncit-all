@@ -3399,7 +3399,7 @@
           "label": "Ad account ID",
           "hint": "Meta Ads Manager › the number after act_ in the address bar. The ad account needs a payment method and must be allowed to advertise the Page and its Instagram account",
           "envKey": "SOCIAL_FACEBOOK_ADS_ACCOUNT_ID",
-          "description": "Ad account that Marketing › Boosted Posts creates ads in and pays from. Without it posts cannot be boosted.",
+          "description": "Ad account that Marketing › Boosted Posts creates ads in and pays from, and whose campaign history the Meta ads report reads. Without it posts cannot be boosted and ad spend cannot be reported.",
           "validation": {
             "type": "text"
           },
@@ -3408,11 +3408,11 @@
         {
           "name": "ads_access_token",
           "label": "Ads access token",
-          "hint": "Meta Business settings › Users › System users › Generate token, with ads_management, on a system user that has the ad account and the Page",
+          "hint": "Meta Business settings › Users › System users › Generate token, with ads_management (ads_read is enough if you only want the spend report), on a system user that has the ad account and the Page",
           "secret": true,
           "writeOnly": true,
           "envKey": "SOCIAL_FACEBOOK_ADS_ACCESS_TOKEN",
-          "description": "Creates, starts, pauses and reads the boosted-post ads through the Marketing API.",
+          "description": "Creates, starts, pauses and reads the boosted-post ads through the Marketing API, and reads every campaign’s actual spend for the Meta ads report.",
           "validation": {
             "type": "text"
           },
@@ -3423,7 +3423,7 @@
           "label": "Marketing API version (optional)",
           "hint": "e.g. v26.0; default v26.0. Meta retires a Marketing API version about a year after release",
           "envKey": "SOCIAL_FACEBOOK_ADS_API_VERSION",
-          "description": "Marketing API version every boost call is pinned to.",
+          "description": "Marketing API version every boost and ads report call is pinned to.",
           "validation": {
             "type": "text"
           },

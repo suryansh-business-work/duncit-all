@@ -6812,11 +6812,17 @@ export type Branding = {
   mobile_favicon_url: Scalars['String']['output'];
   mobile_font_family: Scalars['String']['output'];
   mobile_logo_url: Scalars['String']['output'];
+  mobile_splash_fold_type: Scalars['String']['output'];
+  /** The splash on a wide screen (an unfolded phone, a tablet); empty keeps mobile_splash_url. */
+  mobile_splash_fold_url: Scalars['String']['output'];
   mobile_splash_type: Scalars['String']['output'];
   mobile_splash_url: Scalars['String']['output'];
   mweb_favicon_url: Scalars['String']['output'];
   mweb_font_family: Scalars['String']['output'];
   mweb_logo_url: Scalars['String']['output'];
+  mweb_splash_fold_type: Scalars['String']['output'];
+  /** The splash on a wide screen (an unfolded phone, a tablet); empty keeps mweb_splash_url. */
+  mweb_splash_fold_url: Scalars['String']['output'];
   mweb_splash_type: Scalars['String']['output'];
   mweb_splash_url: Scalars['String']['output'];
   /** Festive icon windows; the app clock picks which one is active. */
@@ -86459,11 +86465,15 @@ export type UpdateBrandingInput = {
   mobile_favicon_url?: InputMaybe<Scalars['String']['input']>;
   mobile_font_family?: InputMaybe<Scalars['String']['input']>;
   mobile_logo_url?: InputMaybe<Scalars['String']['input']>;
+  mobile_splash_fold_type?: InputMaybe<Scalars['String']['input']>;
+  mobile_splash_fold_url?: InputMaybe<Scalars['String']['input']>;
   mobile_splash_type?: InputMaybe<Scalars['String']['input']>;
   mobile_splash_url?: InputMaybe<Scalars['String']['input']>;
   mweb_favicon_url?: InputMaybe<Scalars['String']['input']>;
   mweb_font_family?: InputMaybe<Scalars['String']['input']>;
   mweb_logo_url?: InputMaybe<Scalars['String']['input']>;
+  mweb_splash_fold_type?: InputMaybe<Scalars['String']['input']>;
+  mweb_splash_fold_url?: InputMaybe<Scalars['String']['input']>;
   mweb_splash_type?: InputMaybe<Scalars['String']['input']>;
   mweb_splash_url?: InputMaybe<Scalars['String']['input']>;
   portals_favicon_url?: InputMaybe<Scalars['String']['input']>;

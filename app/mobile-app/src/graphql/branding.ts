@@ -17,6 +17,8 @@ export const BrandingDocument = gql(`
       mobile_logo_url
       mobile_splash_url
       mobile_splash_type
+      mobile_splash_fold_url
+      mobile_splash_fold_type
       venues_card_video_url
       login_background_image_enabled
       login_background_image_url

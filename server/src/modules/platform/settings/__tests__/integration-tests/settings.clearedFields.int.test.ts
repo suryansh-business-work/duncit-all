@@ -55,6 +55,10 @@ describe('branding with every field cleared', () => {
       mweb_splash_type: 'IMAGE',
       mobile_splash_type: 'IMAGE',
       portals_splash_type: 'IMAGE',
+      mweb_splash_fold_url: '',
+      mweb_splash_fold_type: 'IMAGE',
+      mobile_splash_fold_url: '',
+      mobile_splash_fold_type: 'IMAGE',
       home_header_tagline: 'It All Starts Here!',
       login_background_image_enabled: false,
       home_show_all_vibe_categories: false,
@@ -66,6 +70,21 @@ describe('branding with every field cleared', () => {
     expect(cleared.privacy_url).toBe(fresh.privacy_url);
     expect(cleared.venues_card_video_url).toBe(fresh.venues_card_video_url);
     expect(cleared.theme_token_source).toBe(fresh.theme_token_source);
+  });
+
+  it('keeps each app’s fold splash apart from its ordinary one', async () => {
+    const saved = {
+      mobile_splash_url: 'https://img/phone.jpg',
+      mobile_splash_fold_url: 'https://img/fold.mp4',
+      mobile_splash_fold_type: 'VIDEO',
+      mweb_splash_fold_url: 'https://img/web-fold.jpg',
+    };
+    await settingsService.updateBranding(saved);
+    expect(await settingsService.getBranding()).toMatchObject({
+      ...saved,
+      mobile_splash_type: 'IMAGE',
+      mweb_splash_fold_type: 'IMAGE',
+    });
   });
 
   it('fills the missing parts of a slider entry from the schema defaults', async () => {

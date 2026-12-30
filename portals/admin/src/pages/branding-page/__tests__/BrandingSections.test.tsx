@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import LegalLinksSection from '../LegalLinksSection';
 import PlatformAssetsSection from '../PlatformAssetsSection';
 import WebsiteAssetsSection from '../WebsiteAssetsSection';
@@ -65,6 +65,9 @@ describe('WebsiteAssetsSection', () => {
   });
 });
 
+const splash = () => screen.getByRole('group', { name: 'Splash screen' });
+const foldSplash = () => screen.getByRole('group', { name: 'Splash screen for fold phones and tablets' });
+
 describe('PlatformAssetsSection', () => {
   const [mweb] = PLATFORM_SECTIONS;
 
@@ -76,7 +79,7 @@ describe('PlatformAssetsSection', () => {
       </FormHarness>,
     );
 
-    expect(screen.getByRole('button', { name: 'Image' })).toHaveAttribute('aria-pressed', 'true');
+    expect(within(splash()).getByRole('button', { name: 'Image' })).toHaveAttribute('aria-pressed', 'true');
     typeInto('Favicon', 'https://cdn.duncit.com/mweb/favicon.png');
     typeInto('Logo', 'https://cdn.duncit.com/mweb/logo.svg');
     typeInto('Splash image', 'https://cdn.duncit.com/mweb/splash.jpg');
@@ -98,7 +101,7 @@ describe('PlatformAssetsSection', () => {
       </FormHarness>,
     );
 
-    fireEvent.click(screen.getByRole('button', { name: 'Video' }));
+    fireEvent.click(within(splash()).getByRole('button', { name: 'Video' }));
     expect(lastForm(onForm).mobile_splash_type).toBe('VIDEO');
     expect(screen.getByText(PLATFORM_SECTIONS[1].sizes.splashVideo)).toBeInTheDocument();
 
@@ -106,8 +109,44 @@ describe('PlatformAssetsSection', () => {
     expect(container.querySelector('video')).toHaveAttribute('src', 'https://cdn.duncit.com/mobile/splash.mp4');
 
     const writes = onForm.mock.calls.length;
-    fireEvent.click(screen.getByRole('button', { name: 'Video' }));
+    fireEvent.click(within(splash()).getByRole('button', { name: 'Video' }));
     expect(onForm).toHaveBeenCalledTimes(writes);
+  });
+
+  it.each([['mweb', 0], ['mobile', 1]] as const)('keeps a separate fold splash for %s, with its own type', (prefix, index) => {
+    const onForm = vi.fn();
+    const { container } = render(
+      <FormHarness onForm={onForm} initial={{ [`${prefix}_splash_url`]: 'https://cdn.duncit.com/phone.jpg' }}>
+        {(form, setForm) => (
+          <PlatformAssetsSection prefix={prefix} sizes={PLATFORM_SECTIONS[index].sizes} form={form} setForm={setForm} />
+        )}
+      </FormHarness>,
+    );
+
+    expect(screen.getByText(/2160×2400 px JPG\/PNG/)).toBeInTheDocument();
+    typeInto('Fold splash image', 'https://cdn.duncit.com/fold.jpg');
+    fireEvent.click(within(foldSplash()).getByRole('button', { name: 'Video' }));
+    typeInto('Fold splash video', 'https://cdn.duncit.com/fold.mp4');
+
+    expect(lastForm(onForm)).toMatchObject({
+      [`${prefix}_splash_url`]: 'https://cdn.duncit.com/phone.jpg',
+      [`${prefix}_splash_type`]: 'IMAGE',
+      [`${prefix}_splash_fold_url`]: 'https://cdn.duncit.com/fold.mp4',
+      [`${prefix}_splash_fold_type`]: 'VIDEO',
+    });
+    expect(container.querySelector('video')).toHaveAttribute('src', 'https://cdn.duncit.com/fold.mp4');
+  });
+
+  it('offers no fold splash for the portals', () => {
+    render(
+      <FormHarness onForm={vi.fn()}>
+        {(form, setForm) => (
+          <PlatformAssetsSection prefix="portals" sizes={PLATFORM_SECTIONS[2].sizes} form={form} setForm={setForm} />
+        )}
+      </FormHarness>,
+    );
+    expect(splash()).toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: /fold/ })).toBeNull();
   });
 
   it('shows the size note only for the platforms that carry one', () => {

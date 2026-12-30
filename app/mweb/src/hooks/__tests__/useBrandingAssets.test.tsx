@@ -15,6 +15,8 @@ const BRANDING_ASSETS = gql`
       mweb_logo_url
       mweb_splash_url
       mweb_splash_type
+      mweb_splash_fold_url
+      mweb_splash_fold_type
       venues_card_video_url
       login_background_image_enabled
       login_background_image_url
@@ -63,6 +65,8 @@ describe('useBrandingAssets', () => {
       mweb_logo_url: 'mweb-logo.png',
       mweb_splash_url: 'splash.png',
       mweb_splash_type: 'VIDEO',
+      mweb_splash_fold_url: 'fold.png',
+      mweb_splash_fold_type: 'IMAGE',
       venues_card_video_url: 'venue.mp4',
       // The image backdrop is switched off: its URL alone must draw nothing.
       login_background_image_enabled: false,
@@ -89,6 +93,8 @@ describe('useBrandingAssets', () => {
     expect(result.current.faviconUrl).toBe('favicon.png');
     expect(result.current.splashUrl).toBe('splash.png');
     expect(result.current.splashType).toBe('VIDEO');
+    expect(result.current.splashFoldUrl).toBe('fold.png');
+    expect(result.current.splashFoldType).toBe('IMAGE');
     expect(result.current.venuesCardVideoUrl).toBe('venue.mp4');
     expect(result.current.loginBackgroundVideoUrl).toBe('login-bg.mp4');
     expect(result.current.loginBackgroundImageUrl).toBe('');
@@ -104,6 +110,8 @@ describe('useBrandingAssets', () => {
       mweb_logo_url: '',
       mweb_splash_url: '',
       mweb_splash_type: '',
+      mweb_splash_fold_url: '',
+      mweb_splash_fold_type: '',
       venues_card_video_url: '',
       login_background_image_enabled: true,
       login_background_image_url: 'login-bg.png',
@@ -128,6 +136,8 @@ describe('useBrandingAssets', () => {
     expect(result.current.appName).toBe('Duncit');
     expect(result.current.logoUrl).toBe('global-logo.png');
     expect(result.current.splashType).toBe('IMAGE');
+    expect(result.current.splashFoldUrl).toBe('');
+    expect(result.current.splashFoldType).toBe('IMAGE');
     // Only the switched-on backdrop draws.
     expect(result.current.loginBackgroundVideoUrl).toBe('');
     expect(result.current.loginBackgroundImageUrl).toBe('login-bg.png');

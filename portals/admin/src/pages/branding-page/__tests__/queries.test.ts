@@ -52,6 +52,14 @@ describe('BRANDING', () => {
     }
   });
 
+  it('selects the fold splash for the two apps', () => {
+    const selected = fieldsAt(BRANDING, 'branding');
+    for (const prefix of ['mweb', 'mobile']) {
+      expect(selected).toContain(`${prefix}_splash_fold_url`);
+      expect(selected).toContain(`${prefix}_splash_fold_type`);
+    }
+  });
+
   it('expands the all-vibe icon layout instead of returning an opaque blob', () => {
     expect(fieldsAt(BRANDING, 'branding', 'home_all_vibe_icon_layout')).toEqual([
       'position',
@@ -78,6 +86,8 @@ describe('emptyBrandingForm', () => {
     expect(emptyBrandingForm.mweb_splash_type).toBe('IMAGE');
     expect(emptyBrandingForm.mobile_splash_type).toBe('IMAGE');
     expect(emptyBrandingForm.portals_splash_type).toBe('IMAGE');
+    expect(emptyBrandingForm.mweb_splash_fold_type).toBe('IMAGE');
+    expect(emptyBrandingForm.mobile_splash_fold_type).toBe('IMAGE');
   });
 
   it('ships the MUI default primary and the home tagline as seeded copy', () => {
@@ -103,6 +113,8 @@ describe('emptyBrandingForm', () => {
       'mweb_splash_type',
       'mobile_splash_type',
       'portals_splash_type',
+      'mweb_splash_fold_type',
+      'mobile_splash_fold_type',
       'home_all_vibe_icon_layout',
       'theme_token_source',
       'theme_tokens_light',

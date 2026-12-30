@@ -39,10 +39,14 @@ export const BRANDING_FIELDS = `
   mweb_logo_url
   mweb_splash_url
   mweb_splash_type
+  mweb_splash_fold_url
+  mweb_splash_fold_type
   mobile_favicon_url
   mobile_logo_url
   mobile_splash_url
   mobile_splash_type
+  mobile_splash_fold_url
+  mobile_splash_fold_type
   portals_favicon_url
   portals_logo_url
   portals_splash_url
@@ -122,10 +126,14 @@ export interface BrandingFormState {
   mweb_logo_url: string;
   mweb_splash_url: string;
   mweb_splash_type: string;
+  mweb_splash_fold_url: string;
+  mweb_splash_fold_type: string;
   mobile_favicon_url: string;
   mobile_logo_url: string;
   mobile_splash_url: string;
   mobile_splash_type: string;
+  mobile_splash_fold_url: string;
+  mobile_splash_fold_type: string;
   portals_favicon_url: string;
   portals_logo_url: string;
   portals_splash_url: string;
@@ -167,10 +175,14 @@ export const emptyBrandingForm: BrandingFormState = {
   mweb_logo_url: '',
   mweb_splash_url: '',
   mweb_splash_type: 'IMAGE',
+  mweb_splash_fold_url: '',
+  mweb_splash_fold_type: 'IMAGE',
   mobile_favicon_url: '',
   mobile_logo_url: '',
   mobile_splash_url: '',
   mobile_splash_type: 'IMAGE',
+  mobile_splash_fold_url: '',
+  mobile_splash_fold_type: 'IMAGE',
   portals_favicon_url: '',
   portals_logo_url: '',
   portals_splash_url: '',

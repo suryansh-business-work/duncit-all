@@ -1,4 +1,5 @@
 import { Box, Typography, keyframes } from '@mui/material';
+import { splashMediaFor } from '@duncit/utils';
 import { useBrandingAssets } from '../hooks/useBrandingAssets';
 
 const logoIn = keyframes`
@@ -21,14 +22,20 @@ const fullBleedSx = {
 
 /**
  * Boot splash on the brand red. The media comes from the admin Branding → mWeb
- * accordion: a full-bleed splash image or video when configured, otherwise the
+ * accordion: a full-bleed splash image or video when configured (its own one on
+ * an unfolded phone, a tablet or any wide window), otherwise the
  * brand logo from the same setting, centred — the same thing native's
  * SplashOverlay shows (rule 27).
  */
 export default function SplashScreen() {
-  const { appName, logoUrl, splashUrl, splashType } = useBrandingAssets();
+  const { appName, logoUrl, splashUrl, splashType, splashFoldUrl, splashFoldType } = useBrandingAssets();
+  const media = splashMediaFor(
+    { width: window.innerWidth, height: window.innerHeight },
+    { url: splashUrl, type: splashType },
+    { url: splashFoldUrl, type: splashFoldType },
+  );
 
-  if (splashUrl) {
+  if (media.url) {
     return (
       <Box
         data-testid="splash-screen"
@@ -36,10 +43,10 @@ export default function SplashScreen() {
         aria-label={`Loading ${appName}`}
         sx={{ position: 'fixed', inset: 0, zIndex: (t) => t.zIndex.modal + 100, bgcolor: BRAND_SPLASH }}
       >
-        {splashType === 'VIDEO' ? (
-          <Box component="video" src={splashUrl} autoPlay muted loop playsInline sx={fullBleedSx} />
+        {media.isVideo ? (
+          <Box component="video" src={media.url} autoPlay muted loop playsInline sx={fullBleedSx} />
         ) : (
-          <Box component="img" src={splashUrl} alt={appName} sx={fullBleedSx} />
+          <Box component="img" src={media.url} alt={appName} sx={fullBleedSx} />
         )}
       </Box>
     );

@@ -11,6 +11,8 @@ const BRANDING_ASSETS = gql`
       mweb_logo_url
       mweb_splash_url
       mweb_splash_type
+      mweb_splash_fold_url
+      mweb_splash_fold_type
       venues_card_video_url
       login_background_image_enabled
       login_background_image_url
@@ -37,6 +39,8 @@ export function useBrandingAssets() {
     faviconUrl: b?.mweb_favicon_url || '',
     splashUrl: b?.mweb_splash_url || '',
     splashType: b?.mweb_splash_type || 'IMAGE',
+    splashFoldUrl: b?.mweb_splash_fold_url || '',
+    splashFoldType: b?.mweb_splash_fold_type || 'IMAGE',
     venuesCardVideoUrl: b?.venues_card_video_url || '',
     /*
       A backdrop is its switch AND its asset: an admin who turns one off

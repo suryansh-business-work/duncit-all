@@ -324,10 +324,15 @@ export interface IBranding extends Document {
   mweb_logo_url: string;
   mweb_splash_url: string;
   mweb_splash_type: string;
+  // The splash on an unfolded phone or tablet; blank keeps the ordinary one.
+  mweb_splash_fold_url: string;
+  mweb_splash_fold_type: string;
   mobile_favicon_url: string;
   mobile_logo_url: string;
   mobile_splash_url: string;
   mobile_splash_type: string;
+  mobile_splash_fold_url: string;
+  mobile_splash_fold_type: string;
   portals_favicon_url: string;
   portals_logo_url: string;
   portals_splash_url: string;
@@ -544,10 +549,14 @@ const brandingSchema = new Schema<IBranding>(
     mweb_logo_url: { type: String, default: "" },
     mweb_splash_url: { type: String, default: "" },
     mweb_splash_type: { type: String, default: "IMAGE" },
+    mweb_splash_fold_url: { type: String, default: "" },
+    mweb_splash_fold_type: { type: String, default: "IMAGE" },
     mobile_favicon_url: { type: String, default: "" },
     mobile_logo_url: { type: String, default: "" },
     mobile_splash_url: { type: String, default: "" },
     mobile_splash_type: { type: String, default: "IMAGE" },
+    mobile_splash_fold_url: { type: String, default: "" },
+    mobile_splash_fold_type: { type: String, default: "IMAGE" },
     portals_favicon_url: { type: String, default: "" },
     portals_logo_url: { type: String, default: "" },
     portals_splash_url: { type: String, default: "" },

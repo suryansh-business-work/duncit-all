@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { AppImage } from '@/components/AppImage';
 import { VideoView, useVideoPlayer } from 'expo-video';
+import { splashMediaFor } from '@duncit/utils';
 
 import { AuthLogo } from '@/components/AuthLogo';
 import { useLoadingRegion } from '@/components/Skeleton/useLoadingRegion';
@@ -35,17 +36,21 @@ function SplashVideo({ url }: Readonly<{ url: string }>) {
 /**
  * Branded boot splash shown for a beat on every cold start then removed
  * (mWeb-parity; the native expo-splash-screen only covers the binary launch,
- * not the JS boot). The media is admin-managed: a full-bleed splash image or
- * video when configured, otherwise the brand logo — always centred and sized
- * responsively to the viewport.
+ * not the JS boot). The media is admin-managed: a splash image or video filling
+ * the whole screen when configured (its own one on an unfolded phone or tablet),
+ * otherwise the brand logo — always centred and sized responsively to the
+ * viewport.
  */
 export function SplashOverlay({ onDone }: Readonly<{ onDone?: () => void }>) {
   const [visible, setVisible] = useState(true);
   const { width, height } = useWindowDimensions();
   const { data } = useBranding();
   const branding = data?.branding;
-  const splashUrl = branding?.mobile_splash_url ?? '';
-  const isVideo = splashUrl !== '' && (branding?.mobile_splash_type ?? 'IMAGE') === 'VIDEO';
+  const { url: splashUrl, isVideo } = splashMediaFor(
+    { width, height },
+    { url: branding?.mobile_splash_url, type: branding?.mobile_splash_type },
+    { url: branding?.mobile_splash_fold_url, type: branding?.mobile_splash_fold_type },
+  );
   const displayMs = isVideo ? VIDEO_SPLASH_MS : SPLASH_MS;
   const logoSize = Math.min(Math.round(Math.min(width, height) * LOGO_RATIO), LOGO_MAX);
   // The boot splash covers every screen for a beat; a screen reader hears
@@ -70,7 +75,7 @@ export function SplashOverlay({ onDone }: Readonly<{ onDone?: () => void }>) {
           testID="splash-image"
           source={{ uri: splashUrl }}
           style={StyleSheet.absoluteFill}
-          resizeMode="contain"
+          resizeMode="cover"
         />
       ) : null}
       {splashUrl ? null : <AuthLogo size={logoSize} />}

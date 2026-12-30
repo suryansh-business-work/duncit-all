@@ -85,6 +85,8 @@ describe('the intro pictures', () => {
           mweb_logo_url: '',
           mweb_splash_url: '',
           mweb_splash_type: 'IMAGE',
+          mweb_splash_fold_url: '',
+          mweb_splash_fold_type: 'IMAGE',
           venues_card_video_url: '',
           login_background_image_enabled: true,
           login_background_image_url: login,

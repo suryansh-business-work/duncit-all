@@ -116,7 +116,10 @@ class PortalJob {
     const dir = `${target}.frames`;
     ensureDir(dir);
     try {
-      await Promise.all(files.map((file, index) => this.fetchFile(file, path.join(dir, frameName(index)))));
+      // Every download has ended before the folder is removed: one still writing would bring it back, or stop its removal.
+      const fetched = await Promise.allSettled(files.map((file, index) => this.fetchFile(file, path.join(dir, frameName(index)))));
+      const lost = fetched.find((result) => result.status === 'rejected');
+      if (lost) throw lost.reason;
       await this.deps.frames.encoder.encode(dir, fps, target, this.work.signal);
     } catch (error) {
       if (this.work.signal.aborted) throw new Stopped();

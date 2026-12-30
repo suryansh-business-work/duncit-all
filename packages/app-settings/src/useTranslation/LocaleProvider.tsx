@@ -38,7 +38,7 @@ export function LocaleProvider({
 }: Readonly<ProviderProps>) {
   const [override, setOverride] = useState<string | null>(null);
   const { data: localeData } = useQuery<any>(PUBLIC_LOCALES, { fetchPolicy: 'cache-first' });
-  const locales: Locale[] = localeData?.publicLocales ?? [];
+  const locales: Locale[] = useMemo(() => localeData?.publicLocales ?? [], [localeData]);
 
   const deviceLocale =
     globalThis.navigator === undefined ? null : globalThis.navigator.language;

@@ -17,6 +17,9 @@ const ok = (data: unknown, errors?: unknown[]): FakeResponse => ({
 
 const fetchMock = vi.fn();
 
+/** One namespace per top-level part of the bundle this site ships. */
+const SHIPPED_NAMESPACES = Object.keys(WEBSITE_FALLBACK).sort((a, b) => a.localeCompare(b));
+
 /** The request body of the nth fetch call, as the server would parse it. */
 const sentBody = (call = 0): { query: string; variables?: Record<string, unknown> } =>
   JSON.parse(fetchMock.mock.calls[call][1].body);
@@ -117,7 +120,7 @@ describe('getTranslator', () => {
     expect(t.t('website.footer.rights')).toBe('Sarvadhikar surakshit');
     // Untranslated keys still resolve, from the bundle baked into this build.
     expect(t.t('website.nav.closeMenu')).toBe('Close menu');
-    expect(sentBody().variables).toEqual({ locale: 'hi-IN' });
+    expect(sentBody().variables).toEqual({ locale: 'hi-IN', namespaces: SHIPPED_NAMESPACES });
   });
 
   it('defaults to en-IN when no locale is given', async () => {
@@ -126,7 +129,7 @@ describe('getTranslator', () => {
     const t = await getTranslator();
 
     expect(t.locale).toBe('en-IN');
-    expect(sentBody().variables).toEqual({ locale: 'en-IN' });
+    expect(sentBody().variables).toEqual({ locale: 'en-IN', namespaces: SHIPPED_NAMESPACES });
   });
 
   it('renders entirely from the local bundle when the server is unreachable', async () => {

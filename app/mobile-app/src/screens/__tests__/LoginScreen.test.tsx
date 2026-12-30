@@ -21,13 +21,15 @@ const mockGoBack = jest.fn();
 const mockReplace = jest.fn();
 let mockRouteParams: Record<string, unknown> | undefined;
 let mockStackRoutes: { name: string }[] | undefined;
+let mockRouteNames: string[];
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({
     navigate: mockNavigate,
     push: mockPush,
     goBack: mockGoBack,
     replace: mockReplace,
-    getState: () => (mockStackRoutes ? { routes: mockStackRoutes } : undefined),
+    getState: () =>
+      mockStackRoutes ? { routes: mockStackRoutes, routeNames: mockRouteNames } : undefined,
   }),
   useRoute: () => ({ params: mockRouteParams }),
 }));
@@ -135,6 +137,7 @@ beforeEach(() => {
   jest.clearAllMocks();
   mockRouteParams = undefined;
   mockStackRoutes = [{ name: 'Login' }];
+  mockRouteNames = ['Login', 'Signup', 'Intro'];
   useLoginDraftStore.setState({ contact: null });
 });
 
@@ -157,6 +160,23 @@ describe('LoginScreen — one box', () => {
     expect(screen.getByTestId('legal-links')).toBeTruthy();
     fireEvent.press(screen.getByTestId('go-signup'));
     expect(mockNavigate).toHaveBeenCalledWith('Signup');
+  });
+
+  it('opens the slides again from the top of the screen', () => {
+    renderWithProviders(<LoginScreen />);
+    expect(screen.getByTestId('login-intro')).toHaveTextContent('Getting started');
+    fireEvent.press(screen.getByTestId('login-intro'));
+    expect(mockNavigate).toHaveBeenCalledWith('Intro');
+  });
+
+  it('offers no slides in an app without them, nor on the later steps', async () => {
+    mockRouteNames = ['Login', 'Signup'];
+    const { unmount } = renderWithProviders(<LoginScreen />);
+    expect(screen.queryByTestId('login-intro')).toBeNull();
+    unmount();
+    mockRouteNames = ['Login', 'Signup', 'Intro'];
+    await renderStep('PASSWORD');
+    expect(screen.queryByTestId('login-intro')).toBeNull();
   });
 
   it('will not continue on an empty box', async () => {

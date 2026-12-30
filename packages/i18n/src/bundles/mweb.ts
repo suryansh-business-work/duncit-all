@@ -610,6 +610,8 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       ticketTitle: 'Your ticket, where you want it',
       ticketBody: 'On email, on WhatsApp, or both.',
       getStarted: 'Get started',
+      // The login screen's button back to these slides.
+      gettingStarted: 'Getting started',
       alreadyMember: 'Already a member?',
       logIn: 'Log in',
       slideOf: 'Slide {current} of {total}',

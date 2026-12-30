@@ -35398,6 +35398,7 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "mweb.intro.findBody": "Small meetups around you, any day of the week.",
   "mweb.intro.findTitle": "Find pods near you",
   "mweb.intro.getStarted": "Get started",
+  "mweb.intro.gettingStarted": "Getting started",
   "mweb.intro.logIn": "Log in",
   "mweb.intro.meetBody": "Join a pod and spend an evening with real people.",
   "mweb.intro.meetTitle": "Meet people, not feeds",

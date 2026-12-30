@@ -39,7 +39,8 @@ const WORDMARK_SIZE = 32;
 /**
  * The first-visit slider, before sign-in: three things the app does, swiped by
  * hand (nothing advances on its own), over Admin's pictures. Leaving it by
- * either door marks it seen, so it is shown once per install.
+ * either door marks it seen, so it is shown once per install; the login
+ * screen's "Getting started" opens it again on top of itself.
  */
 export function IntroScreen() {
   const { t } = useTranslation();
@@ -65,7 +66,9 @@ export function IntroScreen() {
   };
   const leave = (to: 'Signup' | 'Login') => {
     markSeen();
-    navigation.replace(to);
+    // Opened from the login screen: that screen is underneath, so go back to it.
+    if (to === 'Login' && navigation.canGoBack()) navigation.goBack();
+    else navigation.replace(to);
   };
 
   return (

@@ -8,6 +8,7 @@ import { userTrace } from '@modules/access/accountDeletion/accountDeletion.trace
 import { purgeReference } from '@modules/access/accountDeletion/accountDeletion.purge';
 import { mediaLibraryService } from '@modules/platform/upload/mediaLibrary.service';
 import { OtpChallengeModel } from '@modules/platform/otp/otp.model';
+import { otpStore } from '@modules/platform/otp/otp.store';
 import { PodModel } from '@modules/pods/pod/pod.model';
 import { PodMemberModel } from '@modules/pods/podMember/podMember.model';
 import { PodAuditLogModel } from '@modules/pods/podAudit/podAudit.model';
@@ -188,10 +189,7 @@ async function purgeAccount(userId: string): Promise<void> {
  * next surface's first request wait out a resend cooldown.
  */
 async function purgeChallenges(accounts: RegExp, phone: string): Promise<PurgedCollection> {
-  const or: Record<string, unknown>[] = [{ email: accounts }];
-  if (phone) or.push({ phone_number: phone });
-  const res = await OtpChallengeModel.deleteMany({ $or: or });
-  return { collection: OtpChallengeModel.collection.name, deleted: res.deletedCount };
+  return { collection: OtpChallengeModel.collection.name, deleted: await otpStore.forget(accounts, phone) };
 }
 
 /**

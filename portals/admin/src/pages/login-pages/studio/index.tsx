@@ -39,7 +39,16 @@ export default function StudioLoginPage({ app, name }: Readonly<{ app: StudioLog
 
   const body = () => {
     if (initialValues) {
-      return <StudioLoginForm name={name} initialValues={initialValues} saving={saveState.loading} error={saveError} onSubmit={submit} />;
+      return (
+        <StudioLoginForm
+          intro={t('admin.loginPages.studioIntro', { vars: { app: name } })}
+          emptyText={t('admin.loginPages.usingDefaults')}
+          initialValues={initialValues}
+          saving={saveState.loading}
+          error={saveError}
+          onSubmit={submit}
+        />
+      );
     }
     if (loading) return <Skeleton variant="rounded" height={120} />;
     return <Alert severity="error">{error ? parseApiError(error) : t('admin.loginPages.loadFailed')}</Alert>;

@@ -82,6 +82,13 @@ describe('@duncit/auth-tokens ESM view (tokens.mjs)', () => {
   });
 });
 
+describe('the auth field height (auth.fieldHeight)', () => {
+  it('is a full touch target and no taller than the large button row', () => {
+    expect(auth.fieldHeight).toBeGreaterThanOrEqual(44);
+    expect(auth.fieldHeight).toBeLessThanOrEqual(52);
+  });
+});
+
 describe('the login landing fit and hero scrim (auth.fit, auth.hero.scrim)', () => {
   const { fit, hero } = auth;
 

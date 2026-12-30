@@ -6,8 +6,7 @@ import { PaymentModel, type IPayment } from '@modules/finance/payment/payment.mo
 import { RAZORPAY_ID_SEARCH_FIELDS } from '@modules/finance/payment/payment.gatewayIds';
 import { getFinanceSettings } from '@modules/finance/finance/finance.model';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
-
-const round2 = (n: number) => Math.round(n * 100) / 100;
+import { roundAmount as round2 } from '@utils/money';
 
 const iso = (d?: Date | null) => (d ? d.toISOString() : null);
 

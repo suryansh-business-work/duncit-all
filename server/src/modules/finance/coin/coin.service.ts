@@ -1,7 +1,6 @@
 import { GraphQLError } from 'graphql';
 import { Types, type ClientSession } from 'mongoose';
 import {
-  CoinBalanceModel,
   CoinTransactionModel,
   type CoinTxnSource,
   type ICoinBalance,
@@ -9,12 +8,11 @@ import {
 } from './coin.model';
 import { coinSettingsService } from './coin.settings.service';
 import { consumeLots, expiringLot, nextExpiry, type CoinLotFields } from './coin.expiry';
+import { coinsOf, creditCoins, debitCoins, debitCoinsUpTo } from '@modules/finance/ledger/moneyLedger';
 import { UserModel } from '@modules/access/user/user.model';
+import { withTransaction } from '@utils/mongoTransaction';
 import type { PaymentTargetType } from '@modules/finance/payment/payment.model';
 import { logs } from '@observability/log';
-
-/** Mongo's duplicate-key error — the unique payment_id index rejecting a repeat. */
-const DUPLICATE_KEY = 11000;
 
 /**
  * The Loyalty console's coin adjustment limits (coin-grant.schema.ts), held
@@ -29,53 +27,50 @@ const badInput = (message: string): never => {
   throw new GraphQLError(message, { extensions: { code: 'BAD_USER_INPUT' } });
 };
 
-/** What a keyed flat credit writes beyond the fields every CREDIT row has. */
-type FlatCreditRow = CoinLotFields & {
+/** What a keyed credit writes beyond the fields every CREDIT row has. */
+type CreditRow = CoinLotFields & {
   source: CoinTxnSource;
   reason: string;
+  payment_id?: string | null;
+  backout_id?: string;
+  earn_pct?: number;
+  spend_amount?: number;
   referral_id?: string;
   gift_card_id?: string;
   feedback_id?: string;
 };
 
+/** The ledger row of one event, by the fields its unique index is keyed on. */
+type LedgerKey = Partial<Pick<ICoinTransaction, 'payment_id' | 'backout_id' | 'referral_id' | 'gift_card_id' | 'feedback_id'>> & {
+  source: CoinTxnSource;
+};
+
 /**
- * Credit a flat reward keyed on the event that earned it — a referral, a gift
- * card, a pod rating. The balance moves first so the row can record
- * balance_after in one write; the row's unique key is what enforces once-only,
- * and a duplicate undoes this attempt's own increment and pays nothing,
- * exactly as the payment path does.
+ * Credit coins once for the event that earned them — a payment, a referral, a
+ * gift card, a pod rating, a refund.
+ *
+ * The ledger is read, the balance moves and the row is written in ONE
+ * transaction: a crash or an error leaves neither, so no balance can hold coins
+ * its ledger does not explain. Two credits of one event write the same balance,
+ * so the second waits, starts again and then finds the first one's row. The
+ * unique index stays behind it as the last guard; a duplicate it refuses ends
+ * the transaction, which is why the row is looked for first and the refusal is
+ * never caught here.
  *
  * @returns the coins credited (0 when this event had already paid out).
  */
 async function creditOnce(
   userId: Types.ObjectId,
   value: number,
-  row: FlatCreditRow
+  row: CreditRow,
+  key: LedgerKey,
+  opts: { earned: boolean; session?: ClientSession }
 ): Promise<number> {
-  try {
-    const balance = await CoinBalanceModel.findOneAndUpdate(
-      { user_id: userId },
-      { $inc: { balance: value, lifetime_earned: value } },
-      { upsert: true, new: true, setDefaultsOnInsert: true }
-    );
-    await CoinTransactionModel.create({
-      user_id: userId,
-      type: 'CREDIT',
-      amount: value,
-      balance_after: balance!.balance,
-      ...row,
-    });
+  return withTransaction(async (session) => {
+    if (await CoinTransactionModel.exists(key).session(session ?? null)) return 0;
+    await creditCoins({ userId, amount: value, row, earned: opts.earned, session });
     return value;
-  } catch (e) {
-    if ((e as { code?: number })?.code === DUPLICATE_KEY) {
-      await CoinBalanceModel.updateOne(
-        { user_id: userId },
-        { $inc: { balance: -value, lifetime_earned: -value } }
-      );
-      return 0;
-    }
-    throw e;
-  }
+  }, opts.session);
 }
 
 /**
@@ -194,8 +189,8 @@ const txnPub = (t: ICoinTransaction) => ({
 export const coinService = {
   /**
    * Grant a buyer their coins for one successful payment. Idempotent per
-   * payment: a retried checkout hits the unique index and the duplicate is
-   * dropped rather than paying the reward twice.
+   * payment: a retried checkout finds the reward already in the ledger and pays
+   * nothing.
    *
    * `targetType` picks the rate — a pod ticket and a shop order earn at their
    * own configured percentages.
@@ -219,51 +214,20 @@ export const coinService = {
     // and must not leave an empty ledger row behind to explain.
     if (value <= 0) return 0;
 
-    const session = opts.session;
-    const userId = new Types.ObjectId(opts.userId);
-    const lot = await expiringLot(value);
-    // The balance moves first so the ledger row can record the resulting
-    // balance_after in one write; the row's unique payment_id is what actually
-    // enforces once-only, and a loser of that race undoes its own increment
-    // below. Ordering it the other way would need a second write to backfill
-    // balance_after, and a crash between the two would shortchange the buyer.
-    try {
-      const balance = await CoinBalanceModel.findOneAndUpdate(
-        { user_id: userId },
-        { $inc: { balance: value, lifetime_earned: value } },
-        { upsert: true, new: true, setDefaultsOnInsert: true, session }
-      );
-      await CoinTransactionModel.create(
-        [
-          {
-            user_id: userId,
-            type: 'CREDIT',
-            amount: value,
-            balance_after: balance!.balance,
-            source: 'PAYMENT_EARN',
-            reason: opts.reason,
-            payment_id: opts.paymentId,
-            earn_pct: earnPct,
-            spend_amount: opts.spendAmount,
-            ...lot,
-          },
-        ],
-        { session }
-      );
-      return value;
-    } catch (e) {
-      if ((e as { code?: number })?.code === DUPLICATE_KEY) {
-        // Already granted for this payment. Roll the balance back to undo the
-        // increment this duplicate attempt just applied.
-        await CoinBalanceModel.updateOne(
-          { user_id: userId },
-          { $inc: { balance: -value, lifetime_earned: -value } },
-          { session }
-        );
-        return 0;
-      }
-      throw e;
-    }
+    return creditOnce(
+      new Types.ObjectId(opts.userId),
+      value,
+      {
+        source: 'PAYMENT_EARN',
+        reason: opts.reason,
+        payment_id: opts.paymentId,
+        earn_pct: earnPct,
+        spend_amount: opts.spendAmount,
+        ...(await expiringLot(value)),
+      },
+      { source: 'PAYMENT_EARN', payment_id: opts.paymentId, backout_id: null },
+      { earned: true, session: opts.session }
+    );
   },
 
   /**
@@ -275,10 +239,7 @@ export const coinService = {
    * earns for making it (REFERRAL_EARN) and the new member earns for arriving
    * through it (REFERRAL_SIGNUP), which is why the source is a parameter.
    *
-   * Idempotent per REFERRAL AND SOURCE, enforced by the unique index rather
-   * than a read-then-write check, because two requests racing to apply the same
-   * code would both pass that check and pay twice. The loser undoes its own
-   * increment, exactly as the payment path does.
+   * Idempotent per REFERRAL AND SOURCE (see creditOnce).
    */
   async creditForReferral(opts: {
     userId: string;
@@ -290,12 +251,13 @@ export const coinService = {
     const value = Math.max(0, Math.floor(opts.coins));
     if (!Types.ObjectId.isValid(opts.userId) || !opts.referralId || value <= 0) return;
 
-    await creditOnce(new Types.ObjectId(opts.userId), value, {
-      source: opts.source,
-      reason: opts.reason,
-      referral_id: opts.referralId,
-      ...(await expiringLot(value)),
-    });
+    await creditOnce(
+      new Types.ObjectId(opts.userId),
+      value,
+      { source: opts.source, reason: opts.reason, referral_id: opts.referralId, ...(await expiringLot(value)) },
+      { source: opts.source, referral_id: opts.referralId },
+      { earned: true }
+    );
   },
 
   /**
@@ -306,10 +268,8 @@ export const coinService = {
    * These coins do NOT expire: they were paid for, not granted, and the card
    * already carried its own validity until the moment it was redeemed.
    *
-   * Idempotent per GIFT CARD, enforced by the unique (gift_card_id, source)
-   * index rather than a read-then-write check, because two holders of a shared
-   * code racing the redeem button would both pass that check and mint the value
-   * twice. The loser undoes its own increment, exactly as the payment path does.
+   * Idempotent per GIFT CARD (see creditOnce), so two holders of a shared code
+   * racing the redeem button mint its value once.
    *
    * @returns the coins actually credited (0 when this card already paid out).
    */
@@ -318,15 +278,19 @@ export const coinService = {
     giftCardId: string;
     coins: number;
     reason: string;
+    /** The transaction the card is emptied in, so that both happen or neither. */
+    session?: ClientSession;
   }): Promise<number> {
     const value = Math.max(0, Math.floor(opts.coins));
     if (!Types.ObjectId.isValid(opts.userId) || !opts.giftCardId || value <= 0) return 0;
 
-    return creditOnce(new Types.ObjectId(opts.userId), value, {
-      source: 'GIFT_CARD_REDEEM',
-      reason: opts.reason,
-      gift_card_id: opts.giftCardId,
-    });
+    return creditOnce(
+      new Types.ObjectId(opts.userId),
+      value,
+      { source: 'GIFT_CARD_REDEEM', reason: opts.reason, gift_card_id: opts.giftCardId },
+      { source: 'GIFT_CARD_REDEEM', gift_card_id: opts.giftCardId },
+      { earned: true, session: opts.session }
+    );
   },
 
   /**
@@ -339,10 +303,7 @@ export const coinService = {
    *
    * Idempotent per RATING, not per pod: submitting again edits the one opinion a
    * guest holds, so a member who reopens the shared feedback link and changes
-   * their stars is paid once, not once per save. Enforced by the unique
-   * (feedback_id, source) index rather than a read-then-write check, because two
-   * taps racing each other would both pass that check. The loser undoes its own
-   * increment, exactly as the payment path does.
+   * their stars is paid once, not once per save (see creditOnce).
    *
    * @returns the coins actually credited (0 when the reward is off or this
    * rating has already been paid for).
@@ -356,12 +317,13 @@ export const coinService = {
     const value = Math.max(0, Math.floor(await coinSettingsService.podFeedbackCoins()));
     if (value <= 0) return 0;
 
-    return creditOnce(new Types.ObjectId(opts.userId), value, {
-      source: 'POD_FEEDBACK',
-      reason: opts.reason,
-      feedback_id: opts.feedbackId,
-      ...(await expiringLot(value)),
-    });
+    return creditOnce(
+      new Types.ObjectId(opts.userId),
+      value,
+      { source: 'POD_FEEDBACK', reason: opts.reason, feedback_id: opts.feedbackId, ...(await expiringLot(value)) },
+      { source: 'POD_FEEDBACK', feedback_id: opts.feedbackId },
+      { earned: true }
+    );
   },
 
   /**
@@ -378,7 +340,7 @@ export const coinService = {
   /** Spendable coin count — what a checkout may price a redemption against. */
   async balanceOf(userId: string): Promise<number> {
     if (!Types.ObjectId.isValid(userId)) return 0;
-    const doc = await CoinBalanceModel.findOne({ user_id: new Types.ObjectId(userId) });
+    const doc = await coinsOf(new Types.ObjectId(userId));
     return doc?.balance ?? 0;
   },
 
@@ -402,56 +364,23 @@ export const coinService = {
     const value = Math.floor(Number(opts.coins) || 0);
     if (!Types.ObjectId.isValid(opts.userId) || !opts.paymentId || value <= 0) return false;
 
-    const session = opts.session;
     const userId = new Types.ObjectId(opts.userId);
-    // `balance: { $gte: value }` is the whole guard — a checkout that raced
-    // another one to the same coins simply does not match, and the caller is
-    // told so it can roll the discount back with the rest of the sale.
-    const balance = await CoinBalanceModel.findOneAndUpdate(
-      { user_id: userId, balance: { $gte: value } },
-      { $inc: { balance: -value } },
-      { new: true, session }
-    );
-    if (!balance) {
-      logs.server.warn('coin', 'redeemForPayment', {
-        msg: 'Coin redemption failed — balance moved after checkout was priced',
-      });
-      return false;
-    }
-    try {
-      await CoinTransactionModel.create(
-        [
-          {
-            user_id: userId,
-            type: 'DEBIT',
-            amount: value,
-            balance_after: balance.balance,
-            source: 'PAYMENT_REDEEM',
-            reason: opts.reason,
-            payment_id: opts.paymentId,
-            earn_pct: 0,
-            spend_amount: 0,
-          },
-        ],
-        { session }
-      );
-    } catch (e) {
-      if ((e as { code?: number })?.code === DUPLICATE_KEY) {
-        // Already redeemed for this payment — put back what this retry took.
-        // The coins ARE spent for this payment, so this is a success.
-        await CoinBalanceModel.updateOne(
-          { user_id: userId },
-          { $inc: { balance: value } },
-          { session }
-        );
-        return true;
+    const spent = { source: 'PAYMENT_REDEEM' as const, payment_id: opts.paymentId };
+    return withTransaction(async (session) => {
+      // Already redeemed for this payment: the coins ARE spent for it, so this is a success.
+      if (await CoinTransactionModel.exists(spent).session(session ?? null)) return true;
+      // A checkout that raced another one to the same coins gets nothing, and the
+      // caller is told so it can roll the discount back with the rest of the sale.
+      const row = { ...spent, reason: opts.reason, earn_pct: 0, spend_amount: 0 };
+      if (!(await debitCoins({ userId, amount: value, row, session }))) {
+        logs.server.warn('coin', 'redeemForPayment', {
+          msg: 'Coin redemption failed — balance moved after checkout was priced',
+        });
+        return false;
       }
-      throw e;
-    }
-    // Only once the row has landed: a duplicate above already drew its lots
-    // down the first time round.
-    await consumeLots(userId, value, session);
-    return true;
+      await consumeLots(userId, value, session);
+      return true;
+    }, opts.session);
   },
 
   /**
@@ -470,7 +399,7 @@ export const coinService = {
    * Idempotent on the BACKOUT, not the payment: a partial release leaves the
    * booking alive and refundable, so one payment can reach here more than once
    * and each release must pay back its own seats. A retry of the SAME release
-   * collides on the unique index and is swallowed as the success it is.
+   * finds its row in the ledger and moves nothing.
    *
    * @returns the coins actually credited (0 when there is nothing to give back
    * or this backout was already refunded).
@@ -486,46 +415,30 @@ export const coinService = {
     const value = Math.floor(Number(opts.coins) || 0);
     if (!Types.ObjectId.isValid(opts.userId) || !opts.backoutId || value <= 0) return 0;
 
-    const session = opts.session;
-    const userId = new Types.ObjectId(opts.userId);
-    const lot = await expiringLot(value);
-    const balance = await CoinBalanceModel.findOneAndUpdate(
-      { user_id: userId },
-      { $inc: { balance: value } },
-      { new: true, upsert: true, session }
+    return creditOnce(
+      new Types.ObjectId(opts.userId),
+      value,
+      {
+        source: 'PAYMENT_REFUND',
+        reason: opts.reason,
+        payment_id: opts.paymentId,
+        backout_id: opts.backoutId,
+        ...(await expiringLot(value)),
+      },
+      { source: 'PAYMENT_REFUND', payment_id: opts.paymentId, backout_id: opts.backoutId },
+      { earned: false, session: opts.session }
     );
-    try {
-      await CoinTransactionModel.create(
-        [
-          {
-            user_id: userId,
-            type: 'CREDIT',
-            amount: value,
-            balance_after: balance.balance,
-            source: 'PAYMENT_REFUND',
-            reason: opts.reason,
-            payment_id: opts.paymentId,
-            backout_id: opts.backoutId,
-            earn_pct: 0,
-            spend_amount: 0,
-            ...lot,
-          },
-        ],
-        { session }
-      );
-    } catch (e) {
-      if ((e as { code?: number })?.code === DUPLICATE_KEY) {
-        // This backout was already refunded — take back what the retry added.
-        await CoinBalanceModel.updateOne(
-          { user_id: userId },
-          { $inc: { balance: -value } },
-          { session }
-        );
-        return 0;
-      }
-      throw e;
-    }
-    return value;
+  },
+
+  /** What the ledger has already moved for one payment: paid coins given back, and reward coins taken back. */
+  async settledForPayment(paymentId: string, session?: ClientSession): Promise<{ returned: number; revoked: number }> {
+    const rows = await CoinTransactionModel.find(
+      { payment_id: paymentId, source: { $in: ['PAYMENT_REFUND', 'EARN_REVOKE'] } },
+      { source: 1, amount: 1 },
+      { session }
+    ).lean();
+    const sum = (source: string) => rows.filter((row) => row.source === source).reduce((total, row) => total + row.amount, 0);
+    return { returned: sum('PAYMENT_REFUND'), revoked: sum('EARN_REVOKE') };
   },
 
   /**
@@ -540,8 +453,7 @@ export const coinService = {
    * could not cover is the caller's shortfall to record.
    *
    * Idempotent on the BACKOUT, exactly like `refundForBackout`: a retry of the
-   * same release collides on the unique index, gives back what it took and
-   * reports what the first attempt revoked.
+   * same release takes nothing and reports what the first attempt revoked.
    *
    * @returns the coins actually revoked.
    */
@@ -551,50 +463,25 @@ export const coinService = {
     paymentId: string | null;
     coins: number;
     reason: string;
+    session?: ClientSession;
   }): Promise<number> {
     const value = Math.floor(Number(opts.coins) || 0);
     if (!Types.ObjectId.isValid(opts.userId) || !opts.backoutId || value <= 0) return 0;
 
     const userId = new Types.ObjectId(opts.userId);
-    const before = await CoinBalanceModel.findOneAndUpdate(
-      { user_id: userId },
-      [{ $set: { balance: { $max: [0, { $subtract: ['$balance', value] }] } } }],
-      { new: false, projection: { balance: 1 } }
-    ).lean();
-    const taken = Math.min(Math.floor(before?.balance ?? 0), value);
-    // Nothing held, nothing taken — and no zero-coin row for the ledger to
-    // explain. The request records the whole amount as the shortfall.
-    if (taken <= 0) return 0;
-    try {
-      await CoinTransactionModel.create({
-        user_id: userId,
-        type: 'DEBIT',
-        amount: taken,
-        balance_after: Math.max(0, (before?.balance ?? 0) - taken),
-        source: 'EARN_REVOKE',
-        reason: opts.reason,
-        payment_id: opts.paymentId,
-        backout_id: opts.backoutId,
-        earn_pct: 0,
-        spend_amount: 0,
-      });
-    } catch (e) {
-      if ((e as { code?: number })?.code === DUPLICATE_KEY) {
-        // Already revoked for this backout — hand back what the retry took.
-        await CoinBalanceModel.updateOne({ user_id: userId }, { $inc: { balance: taken } });
-        const first = await CoinTransactionModel.findOne({
-          payment_id: opts.paymentId,
-          source: 'EARN_REVOKE',
-          backout_id: opts.backoutId,
-        }).select('amount');
-        return first?.amount ?? 0;
-      }
-      throw e;
-    }
-    // The revoked coins come out of the soonest-expiring lots, the same way a
-    // checkout spends them, so the expiry sweep never lapses coins already gone.
-    await consumeLots(userId, taken);
-    return taken;
+    const revoke = { source: 'EARN_REVOKE' as const, payment_id: opts.paymentId, backout_id: opts.backoutId };
+    return withTransaction(async (session) => {
+      const first = await CoinTransactionModel.findOne(revoke, { amount: 1 }, { session }).lean();
+      if (first) return first.amount;
+      const row = { ...revoke, reason: opts.reason, earn_pct: 0, spend_amount: 0 };
+      const taken = await debitCoinsUpTo({ userId, amount: value, row, session });
+      // Nothing held, nothing taken. The request records the whole amount as the shortfall.
+      if (taken === 0) return 0;
+      // The revoked coins come out of the soonest-expiring lots, the same way a
+      // checkout spends them, so the expiry sweep never lapses coins already gone.
+      await consumeLots(userId, taken, session);
+      return taken;
+    }, opts.session);
   },
 
   /**
@@ -603,6 +490,8 @@ export const coinService = {
    *
    * Deliberately NOT idempotent: unlike a payment or a referral there is no
    * external event to key on, and two identical grants are two real decisions.
+   * The balance and its ledger row do land together, so an adjustment that
+   * failed gave nothing and can be typed again.
    * The guard that matters is on the other side — a deduct can never take a
    * balance below zero, and asking for more than the account holds is refused
    * with the real number rather than quietly deducting a different amount than
@@ -633,39 +522,20 @@ export const coinService = {
     if (!(await UserModel.exists({ _id: userId }))) badInput('That account no longer exists');
 
     const grant = opts.direction === 'GRANT';
-    // The deduct is a single guarded update for the same reason the redemption
-    // is: read-then-write lets two admins both pass the check and overdraw.
-    const balance = grant
-      ? await CoinBalanceModel.findOneAndUpdate(
-          { user_id: userId },
-          { $inc: { balance: value, lifetime_earned: value } },
-          { upsert: true, new: true, setDefaultsOnInsert: true }
-        )
-      : await CoinBalanceModel.findOneAndUpdate(
-          { user_id: userId, balance: { $gte: value } },
-          { $inc: { balance: -value } },
-          { new: true }
-        );
-
+    // A grant is a new lot that expires like any other reward; a deduction
+    // draws the lots down the same way a checkout does.
+    const lot = grant ? await expiringLot(value) : {};
+    const balance = await withTransaction(async (session) => {
+      const admin_id = new Types.ObjectId(opts.adminId);
+      if (grant) return creditCoins({ userId, amount: value, row: { source: 'ADMIN_GRANT', reason, admin_id, ...lot }, earned: true, session });
+      const moved = await debitCoins({ userId, amount: value, row: { source: 'ADMIN_DEDUCT', reason, admin_id }, session });
+      if (moved) await consumeLots(userId, value, session);
+      return moved;
+    });
     if (!balance) {
       const held = await this.balanceOf(opts.userId);
       badInput(`That account holds ${held} coins — it cannot give up ${value}`);
     }
-
-    // A grant is a new lot that expires like any other reward; a deduction
-    // draws the lots down the same way a checkout does.
-    const lot = grant ? await expiringLot(value) : {};
-    await CoinTransactionModel.create({
-      user_id: userId,
-      type: grant ? 'CREDIT' : 'DEBIT',
-      amount: value,
-      balance_after: balance!.balance,
-      source: grant ? 'ADMIN_GRANT' : 'ADMIN_DEDUCT',
-      reason,
-      admin_id: new Types.ObjectId(opts.adminId),
-      ...lot,
-    });
-    if (!grant) await consumeLots(userId, value);
 
     return {
       balance: balance!.balance,
@@ -686,7 +556,7 @@ export const coinService = {
     if (!Types.ObjectId.isValid(userId)) return balancePub(null, rates, null);
     const id = new Types.ObjectId(userId);
     const [doc, soonest] = await Promise.all([
-      CoinBalanceModel.findOne({ user_id: id }),
+      coinsOf(id),
       nextExpiry(id),
     ]);
     return balancePub(doc, rates, soonest);

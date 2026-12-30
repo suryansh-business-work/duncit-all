@@ -1148,7 +1148,6 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
           sentTo: 'Code sent to {phone}',
           verify: 'Verify and sign in',
           resend: 'Send again',
-          resendIn: 'Send again in {seconds}s',
           change: 'Change number',
           close: 'Close',
           invalidPhone: 'Enter a valid 10-digit mobile number.',

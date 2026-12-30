@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 import { reportJourneyStep } from '@/services/short-link-attribution';
+import { useIntroStore } from '@/stores/intro.store';
 import { consumePendingBooking } from '../pendingBooking';
 import { consumePendingVenueFeedback } from '../pendingVenueFeedback';
 import { navigationRef } from '../navigationRef';
@@ -16,6 +17,11 @@ export function useRootNavigatorEffects(token: string | null, surveyCompleted: b
   useEffect(() => {
     if (token) reportJourneyStep('SIGNED_UP');
   }, [token]);
+  // Somebody signed in is no first visitor: signing out must land on sign-in.
+  const markIntroSeen = useIntroStore((s) => s.markSeen);
+  useEffect(() => {
+    if (token) markIntroSeen();
+  }, [token, markIntroSeen]);
   useEffect(() => {
     if (token && surveyCompleted && !prevSurveyCompleted.current) {
       reportJourneyStep('SURVEY_DONE');

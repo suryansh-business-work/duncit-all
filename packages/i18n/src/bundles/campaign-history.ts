@@ -101,6 +101,7 @@ export const CAMPAIGN_HISTORY_BUNDLE: NestedCatalogue = {
       missingVariable: 'A variable of the message would be empty for them',
       duplicate: 'Somebody else in the audience has the same address, number or account',
       optedOut: 'Asked not to get marketing messages',
+      noConsent: 'Has not said yes to marketing',
       doNotCampaign: 'Flagged in the CRM as not to be put in campaigns',
       weeklyCap: 'Already had this week’s marketing messages',
       recentlyMessaged: 'Already had as many campaign emails as the settings allow',

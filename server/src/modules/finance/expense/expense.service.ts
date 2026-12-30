@@ -10,14 +10,30 @@ import {
 import { expenseOptionService } from '@modules/finance/expenseOption/expenseOption.service';
 import { findEntity } from '@modules/finance/expenseOption/expenseOption.sources';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
+import { withTransaction } from '@utils/mongoTransaction';
+import { round2 } from '@utils/money';
 
 const expenseId = () => `exp_${Date.now().toString(36)}${crypto.randomBytes(3).toString('hex')}`;
 const refundId = () => `ref_${Date.now().toString(36)}${crypto.randomBytes(3).toString('hex')}`;
-const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 const clean = (value: string | number | null | undefined, max = 1000) => String(value ?? '').trim().slice(0, max);
 const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
 
 const refundTotal = (doc: IExpense) => round2((doc.refunds ?? []).reduce((s, r) => s + Number(r.amount || 0), 0));
+
+/**
+ * Read an expense, check and change it, and save it as one step. Two people
+ * changing one expense conflict on it, and the second one's checks run again on
+ * what the first one saved.
+ */
+function changeExpense(id: string, change: (doc: IExpense) => void) {
+  return withTransaction(async (session) => {
+    const doc = await ExpenseModel.findById(id).session(session ?? null);
+    if (!doc) throw new GraphQLError('Expense not found', { extensions: { code: 'NOT_FOUND' } });
+    change(doc);
+    await doc.save({ session });
+    return toPub(doc);
+  });
+}
 
 export interface ExpenseFilter {
   from?: string | null;
@@ -192,43 +208,37 @@ export const expenseService = {
   },
 
   async update(id: string, input: any, actorId?: string | null) {
-    const doc = await ExpenseModel.findById(id);
-    if (!doc) throw new GraphQLError('Expense not found', { extensions: { code: 'NOT_FOUND' } });
     const fields = await normalizeFields(input);
-    if (fields.amount < refundTotal(doc)) {
-      throw new GraphQLError('Amount cannot be less than refunds already recorded', { extensions: { code: 'BAD_USER_INPUT' } });
-    }
-    Object.assign(doc, fields);
-    if (actorId) doc.updated_by = new Types.ObjectId(actorId);
-    await doc.save();
-    return toPub(doc);
+    return changeExpense(id, (doc) => {
+      if (fields.amount < refundTotal(doc)) {
+        throw new GraphQLError('Amount cannot be less than refunds already recorded', { extensions: { code: 'BAD_USER_INPUT' } });
+      }
+      Object.assign(doc, fields);
+      if (actorId) doc.updated_by = new Types.ObjectId(actorId);
+    });
   },
 
-  async addRefund(id: string, input: any) {
-    const doc = await ExpenseModel.findById(id);
-    if (!doc) throw new GraphQLError('Expense not found', { extensions: { code: 'NOT_FOUND' } });
-    const amount = round2(input.amount);
-    if (!Number.isFinite(amount) || amount <= 0) {
-      throw new GraphQLError('Refund amount must be greater than 0', { extensions: { code: 'BAD_USER_INPUT' } });
-    }
-    if (amount > round2(doc.amount - refundTotal(doc))) {
-      throw new GraphQLError('Refund cannot exceed the remaining expense amount', { extensions: { code: 'BAD_USER_INPUT' } });
-    }
-    const date = new Date(input.date);
-    if (Number.isNaN(date.getTime())) {
-      throw new GraphQLError('Enter a valid refund date', { extensions: { code: 'BAD_USER_INPUT' } });
-    }
-    doc.refunds.push({ refund_id: refundId(), date, amount, note: clean(input.note, 300), created_at: new Date() });
-    await doc.save();
-    return toPub(doc);
+  addRefund(id: string, input: any) {
+    return changeExpense(id, (doc) => {
+      const amount = round2(input.amount);
+      if (!Number.isFinite(amount) || amount <= 0) {
+        throw new GraphQLError('Refund amount must be greater than 0', { extensions: { code: 'BAD_USER_INPUT' } });
+      }
+      if (amount > round2(doc.amount - refundTotal(doc))) {
+        throw new GraphQLError('Refund cannot exceed the remaining expense amount', { extensions: { code: 'BAD_USER_INPUT' } });
+      }
+      const date = new Date(input.date);
+      if (Number.isNaN(date.getTime())) {
+        throw new GraphQLError('Enter a valid refund date', { extensions: { code: 'BAD_USER_INPUT' } });
+      }
+      doc.refunds.push({ refund_id: refundId(), date, amount, note: clean(input.note, 300), created_at: new Date() });
+    });
   },
 
-  async removeRefund(id: string, refund_id: string) {
-    const doc = await ExpenseModel.findById(id);
-    if (!doc) throw new GraphQLError('Expense not found', { extensions: { code: 'NOT_FOUND' } });
-    doc.refunds = doc.refunds.filter((r) => r.refund_id !== refund_id);
-    await doc.save();
-    return toPub(doc);
+  removeRefund(id: string, refund_id: string) {
+    return changeExpense(id, (doc) => {
+      doc.refunds = doc.refunds.filter((r) => r.refund_id !== refund_id);
+    });
   },
 
   async remove(id: string) {

@@ -7,6 +7,7 @@ export class Refusal {
   constructor(
     readonly message: string,
     readonly code?: string,
+    readonly details: Record<string, unknown> = {},
   ) {}
 }
 
@@ -24,7 +25,7 @@ export function stubApi(replies: Record<string, Reply>) {
     sent.push({ op, variables, headers: init.headers });
     const reply = replies[op];
     const value = typeof reply === 'function' ? (reply as (v: Record<string, unknown>) => unknown)(variables) : reply;
-    if (value instanceof Refusal) return { status: 200, json: async () => ({ errors: [{ message: value.message, extensions: value.code ? { code: value.code } : undefined }] }) };
+    if (value instanceof Refusal) return { status: 200, json: async () => ({ errors: [{ message: value.message, extensions: value.code ? { code: value.code, ...value.details } : undefined }] }) };
     if (value === undefined) return { status: 500, json: async () => ({ errors: [{ message: `no reply for ${op}` }] }) };
     return { status: 200, json: async () => ({ data: value }) };
   });

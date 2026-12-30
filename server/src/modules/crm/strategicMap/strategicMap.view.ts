@@ -4,8 +4,10 @@ import { RECORD_LEAD_TYPE } from '@modules/crm/strategic/strategic.constants';
 import type { StrategicEntityDoc } from '@modules/crm/strategic/strategic.model';
 import { leadUrlOf, partnerUrlOf, strategicUrlOf } from '@modules/crm/strategic/strategic.profile';
 import { routeView } from '@modules/crm/strategic/strategic.view';
+import type { AreaUserRow } from './strategicMap.area';
 import type { CentreOption } from './strategicMap.centres';
 import type { MapCentre, MapDoc, MapSettingsDoc } from './strategicMap.model';
+import { levelOf, READINESS_LEVELS, targetsOf, type ZoneTargets } from './strategicMap.readiness';
 import type { Facets, LiveMatch } from './strategicMap.tables';
 
 /** Nearby mapping as the API returns it: ids as text, dates as ISO, links instead of references. */
@@ -74,8 +76,30 @@ export const isLocated = (map: Pick<MapDoc, 'centre'> | null): boolean => Boolea
 
 const NO_FACETS: Facets = { counts: { HOST: 0, VENUE: 0, CREATOR: 0, COMMUNITY: 0 }, in_progress: 0, crm_statuses: [], categories: [] };
 
+type ViewSettings = Pick<MapSettingsDoc, 'auto_refresh' | 'default_radius_km' | 'next_run_at'> & Partial<ZoneTargets>;
+
+/** The zone as last counted, measured against today's targets; null until a list has counted it. */
+function areaView(area: MapDoc['area'] | undefined, settings: Partial<ZoneTargets>) {
+  if (!area) return null;
+  return {
+    level: levelOf(area, settings),
+    levels: READINESS_LEVELS,
+    hosts: area.hosts,
+    venues: area.venues,
+    host_leads: area.host_leads,
+    venue_leads: area.venue_leads,
+    users: area.users,
+    booked_users: area.booked_users,
+    selected_users: area.selected_users,
+    city_only_users: area.city_only_users,
+    city_only_city: area.city_only_city,
+    ...targetsOf(settings),
+    counted_at: area.counted_at.toISOString(),
+  };
+}
+
 /** A record's map; one that was never made is an empty map with the settings' radius. */
-export function mapView(anchor: StrategicEntityDoc, map: MapDoc | null, viewer: StrategicViewer, settings: Pick<MapSettingsDoc, 'auto_refresh' | 'default_radius_km' | 'next_run_at'>, facets: Facets = NO_FACETS) {
+export function mapView(anchor: StrategicEntityDoc, map: MapDoc | null, viewer: StrategicViewer, settings: ViewSettings, facets: Facets = NO_FACETS) {
   return {
     anchor: recordView(anchor),
     status: map?.status ?? 'NEVER',
@@ -98,6 +122,7 @@ export function mapView(anchor: StrategicEntityDoc, map: MapDoc | null, viewer: 
     refreshed_by: map?.refreshed_by?.name ?? '',
     next_refresh_at: map && settings.auto_refresh ? iso(settings.next_run_at) : null,
     can_manage: viewer.canWrite,
+    area: areaView(map?.area, settings),
   };
 }
 
@@ -144,6 +169,18 @@ export function matchView(row: LiveMatch, toneOf: (type: string, status: string)
   };
 }
 
+export const areaUserView = (row: AreaUserRow) => ({
+  id: String(row._id),
+  name: row.name,
+  username: row.username,
+  city: row.city,
+  area: row.area,
+  booked: row.booked,
+  selected: row.selected,
+  bookings: row.bookings,
+  last_booked_at: iso(row.last_booked_at),
+});
+
 export const pinView = (row: LiveMatch) => ({
   record_id: row.target_id,
   entity_type: row.entity_type,
@@ -162,6 +199,7 @@ export const settingsView = (settings: MapSettingsDoc) => ({
   every_days: settings.every_days,
   run_time: settings.run_time,
   default_radius_km: settings.default_radius_km,
+  ...targetsOf(settings),
   next_run_at: settings.auto_refresh ? iso(settings.next_run_at) : null,
   running: settings.run_id !== null && settings.run_id !== undefined,
   last_started_at: iso(settings.last_started_at),

@@ -106,7 +106,6 @@ export const SURVEY_PUBLIC_BUNDLE: NestedCatalogue = {
       verify: 'Confirm my email',
       verifying: 'Checking',
       resend: 'Send a new code',
-      resendIn: 'New code in {seconds}s',
       resent: 'A new code is on its way.',
       testCode: 'Test code: {code}',
       invalid: 'Enter the 6-digit code from the email.',

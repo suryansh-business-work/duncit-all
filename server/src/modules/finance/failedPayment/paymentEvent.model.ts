@@ -6,6 +6,7 @@ import {
   type PaymentEventSource,
   type PaymentEventType,
 } from './failedPayment.types';
+import { copiedInTransaction } from '@utils/copiedInTransaction';
 
 /**
  * One thing that happened to a payment, append-only — the audit trail Finance
@@ -45,6 +46,7 @@ const paymentEventSchema = new Schema<IPaymentEvent>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: false } }
 );
+paymentEventSchema.plugin(copiedInTransaction);
 
 // The timeline: one payment's events, oldest first.
 paymentEventSchema.index({ payment_doc_id: 1, created_at: 1 });

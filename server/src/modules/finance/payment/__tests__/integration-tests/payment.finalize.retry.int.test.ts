@@ -19,7 +19,13 @@ jest.mock('@modules/engagement/leaderboard/leaderboard.service', () => ({
 jest.mock('@modules/crm/marketing/shortLinkJourney.service', () => ({
   shortLinkJourneyService: { attributePayment: jest.fn() },
 }));
-jest.mock('@services/notify/notify.service', () => ({ notifyEvent: jest.fn() }));
+jest.mock('@services/notify/notify.service', () => {
+  const mocked = {
+    notifyEvent: jest.fn(),
+  };
+  // The fire-and-forget door sends the same event, so one mock records both.
+  return { ...mocked, notifyLater: mocked.notifyEvent };
+});
 jest.mock('@modules/pods/pod/pod.place', () => ({ podPlaceLine: jest.fn().mockResolvedValue('Hall A') }));
 
 import { Types } from 'mongoose';

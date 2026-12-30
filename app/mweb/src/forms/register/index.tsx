@@ -1,3 +1,2 @@
 export { default as RegisterForm } from './register.form';
-export { registerSchema, registerDefaults } from './register.types';
-export type { RegisterFormValues } from './register.types';
+export { quickSignupDefaults, type QuickSignupValues } from './register.types';

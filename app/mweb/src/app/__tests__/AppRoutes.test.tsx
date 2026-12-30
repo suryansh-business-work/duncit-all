@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { PUBLIC_FEATURE_FLAGS } from '@duncit/app-settings';
 import AppRoutes from '../AppRoutes';
+import { INTRO_SEEN_KEY } from '../../components/intro/introSeen';
 
 // Bypass the real auth guards so route elements render directly.
 vi.mock('../AuthGuards', () => ({
@@ -71,8 +72,10 @@ describe('AppRoutes', () => {
   });
 
   it('renders the login route via the redirect-if-authed guard', async () => {
+    localStorage.setItem(INTRO_SEEN_KEY, '1');
     renderAt('/login');
     expect(await screen.findByText('LoginPageStub')).toBeInTheDocument();
+    localStorage.removeItem(INTRO_SEEN_KEY);
   });
 
   it('renders the 404 page for an unknown path', async () => {

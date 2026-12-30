@@ -77,7 +77,7 @@ export default function ProfileHeader({ me, postsCount, onNewPost, onSettings, o
           )}
         </Stack>
         {/* The handle is also the share link — tapping it copies `/u/<handle>`. */}
-        <ProfileHandleLink username={me.username ?? null} fallback={me.email ?? `@${me.user_id}`} />
+        <ProfileHandleLink username={me.username ?? null} fallback={me.email || `@${me.user_id}`} />
         {me.bio && (
           <Typography variant="body2" sx={{ mt: 1, whiteSpace: 'pre-wrap' }}>
             {me.bio}

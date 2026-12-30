@@ -2,10 +2,9 @@ import {
   expectLogin,
   fill,
   openAccount,
-  openOtpSignIn,
+  openCodeSignIn,
   openPasswordSignIn,
   passwordSignIn,
-  sendCode,
   tap,
   wrongCode,
 } from '../support/flows';
@@ -80,7 +79,7 @@ describe('Native · 08 delete', () => {
 
     it('AD-03 a wrong code is refused', () => {
       cy.readOtp('ACCOUNT_DELETION', mailbox, issuedBefore).then(submitWrongCode);
-      cy.byTestId('delete-account-error').should('have.text', 'Invalid OTP');
+      cy.byTestId('delete-account-error').should('have.text', 'Incorrect code — 4 attempts left');
     });
 
     it('AD-04 a reason over 1,000 characters is refused', () => {
@@ -95,12 +94,15 @@ describe('Native · 08 delete', () => {
         issuedBefore = older;
       });
       cy.interceptOperation('MobileRequestAccountDeletionOtp');
-      cy.byTestId('delete-account-resend').should('have.text', 'Resend code').click();
+      // The first wait is a real 30 seconds; the control says when it is over.
+      cy.byTestId('delete-account-resend', { timeout: 45_000 })
+        .should('have.text', 'Resend code')
+        .click();
       cy.wait('@MobileRequestAccountDeletionOtp');
       cy.get<string>('@olderCode').then((code) => {
         submitDeletion(code);
       });
-      cy.byTestId('delete-account-error').should('have.text', 'Invalid OTP');
+      cy.byTestId('delete-account-error').should('have.text', 'Incorrect code — 4 attempts left');
     });
 
     it('AD-06 the newest code and a reason file the request; the dialog waits for Sign out', () => {
@@ -128,21 +130,23 @@ describe('Native · 08 delete', () => {
   describe('the account is sealed', () => {
     it('AD-07 password sign-in is refused', () => {
       passwordSignIn(account.email, account.password('CHANGED'));
-      cy.byTestId('login-error').should('have.text', 'Invalid email or password');
+      cy.byTestId('password-error').should(
+        'have.text',
+        'That password does not match. Try again or use a code.',
+      );
     });
 
     it('AD-08 code sign-in finds no account', () => {
-      openOtpSignIn();
-      fill('field-email', account.email);
-      sendCode('MobileRequestLoginOtp');
-      cy.byTestId('recovery-not-found').should('have.text', NOT_FOUND);
+      openCodeSignIn(account.email);
+      cy.byTestId('login-code-blocked').should('contain', NOT_FOUND);
     });
 
     it('AD-09 forgot password finds no account', () => {
-      openPasswordSignIn();
+      // The link carries the address across, and the reset asks for its code at once.
+      openPasswordSignIn(account.email);
+      cy.interceptOperation('MobileRequestPasswordResetCode');
       tap('go-forgot-password');
-      fill('field-email', account.email);
-      sendCode('MobileRequestPasswordResetCode');
+      cy.wait('@MobileRequestPasswordResetCode');
       cy.byTestId('recovery-not-found').should('have.text', NOT_FOUND);
     });
   });

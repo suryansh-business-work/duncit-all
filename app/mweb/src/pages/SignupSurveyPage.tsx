@@ -6,7 +6,6 @@ import { reportJourneyStep } from '../lib/short-link-journey';
 import {
   Alert,
   Box,
-  CircularProgress,
   LinearProgress,
   Stack,
   Typography,
@@ -22,12 +21,15 @@ import {
 } from './signup-survey/queries';
 import SubmitFooter from './signup-survey/SubmitFooter';
 import AuthPodBanner from '../components/AuthPodBanner';
+import { readWelcome, SurveyLoading, VerifyEmailNotice } from '../components/signup-welcome';
 import { useTranslation } from '../i18n/useTranslation';
 
 export default function SignupSurveyPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
+  // Set only for an account signup has just made.
+  const welcome = readWelcome(location.state);
   const { data, loading, error } = useQuery<any>(SURVEY_DATA, {
     fetchPolicy: 'cache-and-network',
   });
@@ -92,16 +94,7 @@ export default function SignupSurveyPage() {
   };
 
   if (loading && !data) {
-    return (
-      <Stack
-        data-testid="survey-loading"
-        sx={{
-          alignItems: "center",
-          p: 6
-        }}>
-        <CircularProgress aria-label={t('mweb.a11y.loading')} />
-      </Stack>
-    );
+    return <SurveyLoading justJoined={welcome !== null} />;
   }
   const skip = (
     <DuncitButton data-testid="survey-skip" variant="text" onClick={goOn} sx={{ alignSelf: 'flex-start' }}>
@@ -155,6 +148,7 @@ export default function SignupSurveyPage() {
       </Box>
 
       <AuthPodBanner />
+      {welcome?.verifyEmail && <VerifyEmailNotice email={welcome.verifyEmail} />}
 
       <Box>
         <Typography variant="h5" component="h1" sx={{ fontWeight: 600 }}>

@@ -5,6 +5,8 @@ import { TicketModel } from '@modules/pods/ticket/ticket.model';
 import { BouncerFeedbackModel } from '@modules/support/bouncer/bouncer.model';
 import { inRange } from './window';
 import { mean, pct } from './shapes';
+import { podRows } from './podRows';
+import { TICKETS_OF_PODS } from './pods.sql';
 
 /**
  * "Pods held in the period" — the set every activity number is read from.
@@ -106,10 +108,12 @@ const aspectOnly = (aspect: string) => ({
 
 async function outcomeRows(ids: Types.ObjectId[]) {
   return Promise.all([
-    PaymentModel.aggregate<OutcomeRow>([
-      { $match: { target_type: 'POD', status: 'SUCCESS', pod_id: { $in: ids } } },
-      { $group: { _id: '$pod_id', revenue: { $sum: '$total' } } },
-    ]),
+    podRows('payments', TICKETS_OF_PODS, [ids.map(String)], () =>
+      PaymentModel.aggregate<OutcomeRow>([
+        { $match: { target_type: 'POD', status: 'SUCCESS', pod_id: { $in: ids } } },
+        { $group: { _id: '$pod_id', revenue: { $sum: '$total' } } },
+      ])
+    ),
     TicketModel.aggregate<OutcomeRow>([
       { $match: { pod_id: { $in: ids }, status: { $ne: 'CANCELLED' } } },
       {

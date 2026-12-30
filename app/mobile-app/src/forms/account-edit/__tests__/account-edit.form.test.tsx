@@ -120,20 +120,18 @@ describe('AccountEditForm', () => {
     expect(screen.getByTestId('contact-change-PHONE')).toBeOnTheScreen();
   });
 
-  it('marks every contact detail required and blocks Save while one is missing', async () => {
+  it.each([
+    ['no WhatsApp number', { whatsapp_number: '' }],
+    ['no phone number', { phone_number: '', whatsapp_number: '' }],
+    ['no email', { email: '' }],
+  ])('saves the profile of an account with %s', async (_label, missing) => {
     const onSubmit = jest.fn();
-    setup({ me: { ...me, whatsapp_number: '' } as AccountMe, onSubmit });
+    setup({ me: { ...me, ...missing } as AccountMe, onSubmit });
 
-    expect(screen.getByTestId('contact-required')).toBeOnTheScreen();
     fireEvent.changeText(screen.getByTestId('field-first_name'), 'Riya R');
-    await waitFor(() => expect(saveDisabled()).toBe(true));
-    expectSaveInert();
-    expect(onSubmit).not.toHaveBeenCalled();
-  });
-
-  it('says nothing about required contacts once the account holds all three', () => {
-    setup();
-    expect(screen.queryByTestId('contact-required')).toBeNull();
+    await waitFor(() => expect(saveDisabled()).toBe(false));
+    fireEvent.press(screen.getByTestId('account-edit-submit'));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
   });
 
   it('renders the error message when provided', () => {

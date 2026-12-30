@@ -2,12 +2,14 @@ import { graphqlRequest } from '@/services/graphql.client';
 import { clearAuthToken, setAuthToken } from '@/services/auth-token';
 import {
   dobToIso,
+  isContactFree,
   login,
   loginWithGoogle,
   logout,
   register,
   completePasswordReset,
   requestPasswordResetCode,
+  requestSignupWhatsAppOtp,
   verifyPasswordResetCode,
   signupWithGoogle,
   splitName,
@@ -203,8 +205,12 @@ describe('auth.service mutations', () => {
     expect(res).toEqual({
       registered: true,
       sent: true,
-      resendAfterSeconds: 30,
       expiresInMinutes: 10,
+      // The clocks read the server's own answer.
+      answer: expect.objectContaining({
+        expires_at: '2026-08-31T10:00:00.000Z',
+        resend_after_seconds: 30,
+      }),
       testCode: null,
     });
     expect(mockedSetToken).not.toHaveBeenCalled();
@@ -244,6 +250,22 @@ describe('auth.service mutations', () => {
     expect(token).toBe('challenge.secret');
   });
 
+  it('requestSignupWhatsAppOtp cleans what was typed and hands the whole answer on', async () => {
+    const answer = { expires_at: null, resend_after_seconds: 30, dev_otp: null };
+    mockedRequest.mockResolvedValue({ requestSignupWhatsAppOtp: answer } as never);
+    expect(await requestSignupWhatsAppOtp(' +91 ', ' 9876543210 ', ' Hello@Duncit.com ')).toEqual({
+      testCode: null,
+      answer,
+    });
+    expect(mockedRequest.mock.calls[0]?.[1]).toEqual({
+      ext: '+91',
+      num: '9876543210',
+      email: 'hello@duncit.com',
+    });
+    await requestSignupWhatsAppOtp('+91', '9876543210');
+    expect(mockedRequest.mock.calls[1]?.[1]).toMatchObject({ email: null });
+  });
+
   it('completePasswordReset spends the grant and returns the boolean result', async () => {
     mockedRequest.mockResolvedValue({ completePasswordReset: true } as never);
     const ok = await completePasswordReset('challenge.secret', 'BrandNew123');
@@ -251,5 +273,92 @@ describe('auth.service mutations', () => {
       input: { reset_token: 'challenge.secret', new_password: 'BrandNew123' },
     });
     expect(ok).toBe(true);
+  });
+});
+
+describe('auth.service — joining with an address alone', () => {
+  afterEach(() => jest.clearAllMocks());
+
+  const VALUES = {
+    name: 'Riya Sharma',
+    dob: '',
+    ageConfirmed: true,
+    email: 'riya@duncit.com',
+    phoneNumber: '',
+    phoneExtension: '+91',
+    whatsappIsMobile: true,
+    password: 'StrongPass123',
+    acceptedPolicyIds: ['pol-1'],
+    marketingOptIn: false,
+  };
+  const answer = { register: { token: 't', user: { onboarding_survey_completed: false } } };
+
+  it('sends no number fields and no proof', async () => {
+    mockedRequest.mockResolvedValue(answer as never);
+    await register(VALUES, null);
+
+    const input = (mockedRequest.mock.calls[0]?.[1] as { input: Record<string, unknown> }).input;
+    expect(input).toMatchObject({ email: 'riya@duncit.com', password: 'StrongPass123' });
+    expect(input).not.toHaveProperty('phone_number');
+    expect(input).not.toHaveProperty('whatsapp_token');
+  });
+
+  it('sends neither address nor password for a number joining by its code', async () => {
+    mockedRequest.mockResolvedValue(answer as never);
+    await register({ ...VALUES, email: '', password: '', phoneNumber: '9845012345' }, 'wa');
+
+    const input = (mockedRequest.mock.calls[0]?.[1] as { input: Record<string, unknown> }).input;
+    expect(input).toMatchObject({ phone_number: '9845012345', whatsapp_token: 'wa' });
+    expect(input).not.toHaveProperty('email');
+    expect(input).not.toHaveProperty('password');
+  });
+
+  it('signs up with Google without a number', async () => {
+    mockedRequest.mockResolvedValue({
+      signupWithGoogle: { token: 'g', user: { onboarding_survey_completed: false } },
+    } as never);
+    await signupWithGoogle('idtok', ['pol-1'], null, { dob: '', ageConfirmed: true });
+
+    expect(mockedRequest.mock.calls[0]?.[1]).toEqual({
+      input: {
+        id_token: 'idtok',
+        age_confirmed: true,
+        accepted_policy_ids: ['pol-1'],
+        accepted_policy_surface: 'APP',
+      },
+    });
+  });
+});
+
+describe('isContactFree', () => {
+  afterEach(() => jest.clearAllMocks());
+
+  const answer = (email: boolean | null, phone: boolean | null) =>
+    mockedRequest.mockResolvedValue({
+      signupContactAvailability: { email_available: email, phone_available: phone },
+    } as never);
+
+  it('asks about the address alone, and reads its half of the answer', async () => {
+    answer(true, false);
+    const free = await isContactFree({
+      channel: 'EMAIL',
+      email: 'riya@duncit.com',
+      phoneExtension: '+91',
+      phoneNumber: '',
+    });
+    expect(free).toBe(true);
+    expect(mockedRequest.mock.calls[0]?.[1]).toEqual({ email: 'riya@duncit.com' });
+  });
+
+  it('asks about the number alone, and treats no answer as taken', async () => {
+    answer(true, null);
+    const free = await isContactFree({
+      channel: 'PHONE',
+      email: '',
+      phoneExtension: '+91',
+      phoneNumber: '9845012345',
+    });
+    expect(free).toBe(false);
+    expect(mockedRequest.mock.calls[0]?.[1]).toEqual({ ext: '+91', num: '9845012345' });
   });
 });

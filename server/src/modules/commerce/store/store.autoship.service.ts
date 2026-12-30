@@ -10,7 +10,8 @@ import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@ut
 import { UserModel } from '@modules/access/user/user.model';
 import { StoreProductModel } from './storeProduct.model';
 import { ProductOrderModel } from '@modules/commerce/productOrder/productOrder.model';
-import { buildBuyerFields } from '@modules/finance/payment/payment.service';
+import { PaymentModel, type IPayment } from '@modules/finance/payment/payment.model';
+import { buildBuyerFields, settle } from '@modules/finance/payment/payment.service';
 import {
   AUTOSHIP_REMINDER_DAYS,
   STORE_SUBSCRIPTION_MODES,
@@ -45,6 +46,8 @@ const WEEK_MS = 7 * 86_400_000;
 const DAY_MS = 86_400_000;
 const MAX_FAILURES = 3;
 const MAX_EVENTS = 50;
+/** A cycle taken in hand longer ago than this was dropped by a crash, and may be taken again. */
+const RUN_HOLD_MS = 15 * 60_000;
 
 type SubInput = {
   product_id: string;
@@ -200,8 +203,28 @@ async function quoteCycle(sub: IStoreSubscription, settings: IStoreSettings) {
   return { address, quote };
 }
 
-/** Book this cycle's Cash-on-Delivery order. Throws with a reason the buyer can read. */
+const orderNoOf = async (payment: IPayment) => {
+  const order = await ProductOrderModel.findOne({ payment_id: payment._id }).select('order_no').lean();
+  return order?.order_no ?? payment.payment_id;
+};
+
+/** This cycle's order when an earlier run booked it and stopped before saying so — finished off if it was cut short. */
+async function alreadyBooked(sub: IStoreSubscription, run: number): Promise<IPayment | null> {
+  const payment = await PaymentModel.findOne({
+    user_id: sub.user_id,
+    'metadata.store.autoship_id': String(sub._id),
+    'metadata.store.autoship_run': run,
+    status: { $ne: 'FAILED' },
+  });
+  if (payment) await settle(String(payment._id), 'Cash on delivery', 'storeAutoship');
+  return payment;
+}
+
+/** Book this cycle's Cash-on-Delivery order, once. Throws with a reason the buyer can read. */
 async function bookCycle(sub: IStoreSubscription, settings: IStoreSettings): Promise<string> {
+  const run = sub.run_count + 1;
+  const booked = await alreadyBooked(sub, run);
+  if (booked) return orderNoOf(booked);
   const { address, quote } = await quoteCycle(sub, settings);
   const user = await UserModel.findById(sub.user_id);
   if (!user) throw new Error('The account behind this subscription no longer exists');
@@ -224,11 +247,9 @@ async function bookCycle(sub: IStoreSubscription, settings: IStoreSettings): Pro
     address,
     checkoutUrl: '',
     description: `Autoship · ${sub.product_name}`,
-    extraFacts: { autoship_id: String(sub._id) },
+    extraFacts: { autoship_id: String(sub._id), autoship_run: run },
   });
-  const payment = await bookCodPayment(draft, 'storeAutoship');
-  const order = await ProductOrderModel.findOne({ payment_id: payment._id }).select('order_no').lean();
-  return order?.order_no ?? payment.payment_id;
+  return orderNoOf(await bookCodPayment(draft, 'storeAutoship'));
 }
 
 const autoshipUrl = async () => `${trimTrailingSlash((await getUrlConfigs()).ecommUrl)}/autoship`;
@@ -281,8 +302,24 @@ async function remind(sub: IStoreSubscription) {
   });
 }
 
-async function runOne(sub: IStoreSubscription, settings: IStoreSettings) {
+/** Take a due cycle in hand, so two sweeps at once cannot both order it. Null when another one has it, or the buyer has changed it since. */
+const holdCycle = (sub: IStoreSubscription, now: number) =>
+  StoreSubscriptionModel.findOneAndUpdate(
+    {
+      _id: sub._id,
+      status: 'ACTIVE',
+      next_run_at: sub.next_run_at,
+      $or: [{ run_hold_at: null }, { run_hold_at: { $lt: new Date(now - RUN_HOLD_MS) } }],
+    },
+    { $set: { run_hold_at: new Date(now) } },
+    { new: true }
+  );
+
+async function runOne(due: IStoreSubscription, settings: IStoreSettings) {
   const now = Date.now();
+  const sub = await holdCycle(due, now);
+  if (!sub) return;
+  sub.run_hold_at = null;
   if (sub.mode === 'REMIND') {
     if (sub.reminded_for?.getTime() !== sub.next_run_at?.getTime()) {
       await remind(sub).catch((error) => logs.server.warn('store', 'autoshipRemind', { error, id: String(sub._id) }));

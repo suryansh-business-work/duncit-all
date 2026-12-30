@@ -1,4 +1,5 @@
 import { Schema, model, Types, type Document } from 'mongoose';
+import { copiedInTransaction } from '@utils/copiedInTransaction';
 
 /**
  * Stored status. EXPIRED is derived from `expires_at` at read time, exactly as
@@ -114,6 +115,7 @@ const batchSchema = new Schema<IPhysicalGiftCardBatch>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
+batchSchema.plugin(copiedInTransaction);
 batchSchema.index({ created_at: -1 });
 // One batch per order, however often the payment's success path is replayed.
 batchSchema.index(
@@ -140,6 +142,7 @@ const cardSchema = new Schema<IPhysicalGiftCard>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
+cardSchema.plugin(copiedInTransaction);
 cardSchema.index({ created_at: -1 });
 
 const eventSchema = new Schema<IPhysicalGiftCardEvent>(
@@ -154,6 +157,7 @@ const eventSchema = new Schema<IPhysicalGiftCardEvent>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: false } }
 );
+eventSchema.plugin(copiedInTransaction);
 eventSchema.index({ created_at: -1 });
 // The redeem path counts one member's recent failed tries before it checks a
 // passcode, so a guessing run is stopped without scanning the whole history.

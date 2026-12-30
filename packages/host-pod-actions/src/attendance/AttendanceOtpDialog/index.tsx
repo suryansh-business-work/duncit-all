@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useForm, type Resolver } from 'react-hook-form';
+import { useForm, useWatch, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@apollo/client/react';
 import {
@@ -11,6 +11,7 @@ import {
   Stack,
   Typography,
 } from '@mui/material';
+import { useOtpTimer } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 import type { PodAttendanceLabels, PodAttendanceRow } from '@duncit/utils';
 import OtpCodeField from './OtpCodeField';
@@ -62,6 +63,8 @@ export default function AttendanceOtpDialog({
   });
   const [challengeId, setChallengeId] = useState('');
   const [testCode, setTestCode] = useState('');
+  const timer = useOtpTimer();
+  const { clear } = timer;
   const [request, requestState] = useMutation<any>(REQUEST_ATTENDANCE_OTP);
   const [verify, verifyState] = useMutation<any>(VERIFY_ATTENDANCE_OTP);
 
@@ -73,6 +76,11 @@ export default function AttendanceOtpDialog({
     setTestCode('');
   }, [row, reset]);
 
+  // The wait belongs to the number the code went to: a corrected one starts fresh.
+  const extension = useWatch({ control, name: 'extension' });
+  const number = useWatch({ control, name: 'number' });
+  useEffect(() => clear(), [row, extension, number, clear]);
+
   const send = async () => {
     // Everything except the code, which does not exist yet.
     const ok = await trigger(['name', 'extension', 'number', 'mediums']);
@@ -81,6 +89,7 @@ export default function AttendanceOtpDialog({
       variables: { input: buildAttendanceOtpInput(getValues(), podId, row.membership_id) },
     });
     const issued = result.data?.requestPodAttendanceOtp;
+    timer.sent(issued);
     setChallengeId(issued?.challenge_id ?? '');
     setTestCode(issued?.test_code ?? '');
   };
@@ -117,13 +126,14 @@ export default function AttendanceOtpDialog({
           <DuncitButton
             variant={challengeId ? 'text' : 'contained'}
             onClick={() => {
-              send().catch(() => undefined);
+              // The refusal itself is shown from requestState below.
+              send().catch(timer.refused);
             }}
-            disabled={requestState.loading}
+            disabled={requestState.loading || timer.waiting}
             data-testid="attendance-otp-send"
             sx={{ borderRadius: 999, fontWeight: 800, alignSelf: 'flex-start' }}
           >
-            {sendLabel(requestState.loading, !!challengeId, labels)}
+            {timer.resendText(sendLabel(requestState.loading, !!challengeId, labels))}
           </DuncitButton>
           {requestState.error && <Alert severity="error">{requestState.error.message}</Alert>}
 
@@ -132,6 +142,7 @@ export default function AttendanceOtpDialog({
               control={control}
               labels={labels}
               testCode={testCode}
+              clock={timer.clock}
               verifyError={verifyState.error}
             />
           )}

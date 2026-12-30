@@ -15,6 +15,8 @@ exports:
   - 'RadiusField'
   - 'ShortlistForm'
   - 'ShortlistCard'
+  - 'ReadinessChip'
+  - 'ReadinessScale'
   - 'useRemoveShortlist'
   - 'StrategicNetwork'
   - 'LeadStrategicNetwork'
@@ -58,6 +60,31 @@ pressed.
    *Show map* draws the circle with the same matches and the same filters.
 4. **Act.** Open the lead, see the contact (audited), measure driving and walking, keep a shortlist,
    export a PDF or Excel sheet, or import a PDF to see who in it Duncit already has.
+
+### Which kind a list shows
+
+A list opens on the other side of the match: a venue opens on **hosts**, a host opens on **venues**,
+anybody else on everybody. The chips above the table switch kinds, and the table, the map pins and a
+download all follow. This is a filter on the stored list, so nothing has to be made again.
+
+### Zone readiness
+
+Every time a list is made, the zone inside its radius is counted:
+
+| Counted | Who |
+| --- | --- |
+| Hosts and venues | Onboarded ones inside the radius, the record itself included. CRM leads are shown as still to onboard. |
+| Users | Members who booked a pod held inside the radius, or picked an area inside it in the app. Each once. |
+| City only | Members who picked the city but no area. Shown apart and never counted as nearby. |
+
+The level runs from 1 to 12, and the **weakest** of the three decides it: 1 to 4 is short supply
+(red), 5 to 8 partly ready (yellow), 9 to 12 ready (green), each darker as it climbs. Onboarding
+sets the three targets in the automatic update settings. `ReadinessScale` draws the benchmark and
+`ReadinessChip` one zone's level, always with its number so it never rests on colour alone.
+
+Only a manager can open the list of users behind the count; every read is written to the audit log,
+and no phone or email leaves the server. A list made before this benchmark says so until it is
+updated once.
 
 Lists are made again by themselves every few days; Onboarding sets how often and at what time.
 Somebody who may only read (`can_manage` is false) sees the list without the actions.

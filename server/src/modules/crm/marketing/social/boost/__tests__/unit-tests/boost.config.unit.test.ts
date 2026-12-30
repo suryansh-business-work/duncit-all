@@ -1,6 +1,14 @@
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { EnvEntryModel } from '@modules/platform/envEntry/envEntry.model';
-import { ADS_API_VERSION, DEFAULT_DAILY_CAP, NOT_SET_UP, adsConfig, requireAdsConfig } from '../../boost.config';
+import {
+  ADS_API_VERSION,
+  DEFAULT_DAILY_CAP,
+  NOT_SET_UP,
+  adsAppSettings,
+  adsConfig,
+  configuredAdAccounts,
+  requireAdsConfig,
+} from '../../boost.config';
 
 jest.mock('@config/runtimeEnv', () => ({ getRuntimeEnvValue: jest.fn() }));
 
@@ -14,6 +22,15 @@ const entry = (config: Record<string, unknown> | undefined) => {
   return find;
 };
 
+/** Every active Facebook app entry, as the database returns them. */
+const saved = (entries: { name?: string; is_default?: boolean; config?: Record<string, unknown> }[]) => {
+  const lean = jest.fn().mockResolvedValue(entries);
+  const sort = jest.fn(() => ({ select: () => ({ lean }) }));
+  jest.spyOn(EnvEntryModel, 'find').mockReturnValue({ sort } as never);
+  return sort;
+};
+
+beforeEach(() => saved([]));
 afterEach(() => jest.restoreAllMocks());
 
 it('reads the default entry, trimming act_ and filling the version and limit', async () => {
@@ -47,4 +64,36 @@ it('reads the entry the account was connected through', async () => {
 it('is not set up when that entry is gone or has no settings', async () => {
   entry(undefined);
   await expect(adsConfig(ENTRY)).resolves.toBeNull();
+});
+
+it('uses the one ad account saved on another Facebook app when the asked one has none', async () => {
+  stored({});
+  const sort = saved([{ config: { ads_account_id: 'act_7', ads_access_token: 'other' } }, { config: undefined }]);
+  await expect(adsConfig()).resolves.toMatchObject({ adAccountId: '7', token: 'other' });
+  entry({});
+  await expect(adsConfig(ENTRY)).resolves.toMatchObject({ adAccountId: '7' });
+  expect(sort).toHaveBeenCalledWith({ is_default: -1, name: 1 });
+});
+
+it('does not guess which account pays when several are saved', async () => {
+  stored({});
+  saved([
+    { config: { ads_account_id: '7', ads_access_token: 'a' } },
+    { config: { ads_account_id: 'act_7', ads_access_token: 'b' } },
+    { config: { ads_account_id: '8', ads_access_token: 'c' } },
+  ]);
+  await expect(adsConfig()).resolves.toBeNull();
+  // The same account saved twice is one account, read with the first entry’s token.
+  await expect(configuredAdAccounts()).resolves.toEqual([
+    expect.objectContaining({ adAccountId: '7', token: 'a' }),
+    expect.objectContaining({ adAccountId: '8', token: 'c' }),
+  ]);
+});
+
+it('reports which settings each app holds without their values', async () => {
+  saved([{ name: 'Main', is_default: true, config: { ads_account_id: '7', ads_access_token: 'secret' } }, {}]);
+  await expect(adsAppSettings()).resolves.toEqual([
+    { name: 'Main', is_default: true, has_ad_account_id: true, has_ads_token: true },
+    { name: '', is_default: false, has_ad_account_id: false, has_ads_token: false },
+  ]);
 });

@@ -82,6 +82,8 @@ describe('the campaigns dashboard', () => {
     const env = globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean };
     env.IS_REACT_ACT_ENVIRONMENT = false;
     screen.getByRole('link', { name: 'Next window' }).click();
+    await vi.waitFor(() => expect(onRequest.mock.calls.length).toBeGreaterThan(1), { timeout: 4000 });
+    // Long enough for a request too many to show itself.
     await new Promise((resolve) => setTimeout(resolve, 300));
     env.IS_REACT_ACT_ENVIRONMENT = true;
     expect(onRequest.mock.calls.map(([vars]) => (vars as { from: string }).from)).toEqual(['2026-10-31T18:30:00.000Z', '2026-11-07T18:30:00.000Z']);

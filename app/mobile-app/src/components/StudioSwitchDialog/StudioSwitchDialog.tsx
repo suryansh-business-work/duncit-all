@@ -62,7 +62,7 @@ export function StudioSwitchDialog({
   const { color, onPrimary, primary } = useThemeColors();
   const emailGate = useStudioEmailGate();
   const [pending, setPending] = useState<StudioMode>(current);
-  const confirm = studioSwitchConfirm(pending, current, emailGate.isEmailVerified);
+  const confirm = studioSwitchConfirm(pending, current, emailGate.cleared);
   const verifyInstead = () => {
     onClose();
     emailGate.verifyEmail();

@@ -31,16 +31,16 @@ export interface WaTemplateDraft {
   /** The same body with sample values in place — what Meta reviews. */
   readonly sample: string;
   /**
-   * An IMAGE header, submitted as the template's `type` exactly as the
+   * An IMAGE header, or a FILE one (a document, AiSensy's name for it), submitted as the template's `type` exactly as the
    * Templates tab submits one. Absent means a plain TEXT template.
    *
-   * No sample picture travels with it: the code that creates templates has no
+   * No sample asset travels with it: the code that creates templates has no
    * field for one (`createTemplate` in aisensy.project) and the asset is
-   * supplied per send. Each send offers its own picture through `assets`, and
-   * the platform default image under Marketing > WhatsApp > Settings covers a
+   * supplied per send. Each send offers its own through `assets`, and
+   * the platform default for that kind under Marketing > WhatsApp > Settings covers a
    * send that has none.
    */
-  readonly header?: 'IMAGE';
+  readonly header?: 'IMAGE' | 'FILE';
 }
 
 export const WA_TEMPLATE_DRAFTS: Readonly<Record<string, WaTemplateDraft>> = {
@@ -956,6 +956,36 @@ export const WA_TEMPLATE_DRAFTS: Readonly<Record<string, WaTemplateDraft>> = {
       'Hi Meera Nair, your venue Sector 62 Sports Arena has a Duncit offer: Diwali zero commission. No Duncit venue commission on the next 5 pods at your venue. ' +
       'It starts 1 Dec 2026, 12:00 AM and ends 31 Dec 2026, 11:59 PM, and is applied on its own when a host creates a pod there. ' +
       'Open your Venue Studio: https://mweb.duncit.com/venues/manage Team Duncit',
+  },
+  /**
+   * The signed terms of a booking, one copy per side, with the PDF as the
+   * document header. UTILITY: only the host and the venue of that booking get it.
+   */
+  HOST_VENUE_AGREEMENT: {
+    header: 'FILE',
+    category: 'UTILITY',
+    language: 'English',
+    body:
+      'Hi {{1}}, your booking is agreed. Pod: {{2}}. Venue: {{3}}. Date: {{4}}. Time: {{5}}. ' +
+      'Agreement number: {{6}}. Your payout as the host: {{7}}. ' +
+      'Your copy of the agreement is attached, and you can also open it here: {{8}} — Team Duncit',
+    sample:
+      'Hi Rohit Sharma, your booking is agreed. Pod: Sunday Badminton Doubles. Venue: Sector 62 Sports Arena. Date: 3 Jan 2027. Time: 06:00 PM – 08:00 PM. ' +
+      'Agreement number: AGR-20270103-DD44EE55. Your payout as the host: ₹916 – ₹2,136. ' +
+      'Your copy of the agreement is attached, and you can also open it here: https://server.duncit.com/agreements/66f0a1/agreement.pdf — Team Duncit',
+  },
+  VENUE_BOOKING_AGREEMENT: {
+    header: 'FILE',
+    category: 'UTILITY',
+    language: 'English',
+    body:
+      'Hi {{1}}, a booking at your venue is agreed. Pod: {{2}}. Venue: {{3}}. Date: {{4}}. Time: {{5}}. ' +
+      'Agreement number: {{6}}. Your payout as the venue: {{7}}. ' +
+      'Your copy of the agreement is attached, and you can also open it here: {{8}} — Team Duncit',
+    sample:
+      'Hi Meera Nair, a booking at your venue is agreed. Pod: Sunday Badminton Doubles. Venue: Sector 62 Sports Arena. Date: 3 Jan 2027. Time: 06:00 PM – 08:00 PM. ' +
+      'Agreement number: AGR-20270103-DD44EE55. Your payout as the venue: ₹1,200 – ₹2,400. ' +
+      'Your copy of the agreement is attached, and you can also open it here: https://server.duncit.com/agreements/66f0a1/agreement.pdf — Team Duncit',
   },
 };
 

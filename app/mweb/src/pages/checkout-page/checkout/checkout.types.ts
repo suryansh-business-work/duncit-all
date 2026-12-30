@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { DIAL_CODE, EMAIL, GSTIN, PERSON_NAME, PHONE_INTL, PINCODE_LOOSE } from '@duncit/regex';
+import { DIAL_CODE, EMAIL, GSTIN, PERSON_NAME, PHONE_INTL, PHONE_NUMBER_IN, PINCODE_LOOSE, toDigits } from '@duncit/regex';
 import { fallbackT, type Translate } from '../../../i18n/fallback';
 import type { CheckoutForm } from '../queries';
 
@@ -68,6 +68,7 @@ function makeCheckoutObject(t: Translate) {
       .string()
       .trim()
       .refine((v) => !v || PHONE_NUMBER_PATTERN.test(v), t('mweb.checkout.validation.phoneInvalid')),
+    delivery_phone: z.string().trim().max(32, t('mweb.checkout.validation.phoneInvalid')),
     same_as_main: z.boolean(),
     line1: z.string().trim().max(200, t('mweb.checkout.validation.line1Max')),
     line2: z.string().trim().max(200, t('mweb.checkout.validation.line2Max')),
@@ -151,12 +152,20 @@ export function makeCheckoutSchema(t: Translate = fallbackT) {
 }
 
 /**
- * Product checkout: the order is physically delivered, so the address stays
- * mandatory (the parcel contact comes from the saved address book). It
- * currently applies the same rules as the pod checkout; this alias is the one
- * place to diverge later.
+ * Product checkout: the order is physically delivered, so the courier's number
+ * is required on top of the pod rules — the same ten-digit rule a ship-to is
+ * judged by (@duncit/forms makeShipToSchema).
  */
-export const makeProductCheckoutSchema = makeCheckoutSchema;
+export function makeProductCheckoutSchema(t: Translate = fallbackT) {
+  return makeCheckoutSchema(t).superRefine((values, ctx) => {
+    if (PHONE_NUMBER_IN.test(toDigits(values.delivery_phone).slice(-10))) return;
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ['delivery_phone'],
+      message: t('mweb.address.validation.phoneInvalid'),
+    });
+  });
+}
 
 export const checkoutSchema = makeCheckoutSchema();
 
@@ -169,6 +178,7 @@ export const checkoutDefaults: CheckoutForm = {
   email: '',
   phone_extension: '+91',
   phone_number: '',
+  delivery_phone: '',
   same_as_main: false,
   line1: '',
   line2: '',

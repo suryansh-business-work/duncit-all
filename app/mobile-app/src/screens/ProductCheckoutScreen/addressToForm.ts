@@ -16,6 +16,7 @@ export function addressToForm(
     ...base,
     same_as_main: false,
     full_name: address.name || base.full_name,
+    delivery_phone: address.phone || base.delivery_phone,
     line1: address.line1,
     line2: address.line2,
     landmark: address.landmark,

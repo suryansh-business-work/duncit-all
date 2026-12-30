@@ -46,7 +46,7 @@ export default function StudioSwitchDialog({ open, roles, showProducts = true, c
   const emailGate = useStudioEmailGate();
   const options = availableModes(roles, { products: showProducts });
   const [pending, setPending] = useState<StudioMode>(current);
-  const confirm = studioSwitchConfirm(pending, current, emailGate.isEmailVerified);
+  const confirm = studioSwitchConfirm(pending, current, emailGate.cleared);
   const verifyInstead = () => {
     onClose();
     emailGate.verifyEmail();

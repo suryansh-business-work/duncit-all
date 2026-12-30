@@ -24,7 +24,8 @@ export interface CancelRefundOrder {
   refund: { status: string; amount: number; coins: number; razorpay_refund_id: string; refunded_at: string | null; error: string };
 }
 
-const CLOSED = new Set(['DELIVERED', 'PICKED_UP', 'CANCELLED', 'RTO_DELIVERED']);
+/** Handed over: a return, not a cancellation. A parcel the courier cancelled or brought back still owes the buyer a refund. */
+const HANDED_OVER = new Set(['DELIVERED', 'PICKED_UP']);
 const IN_TRANSIT = new Set(['SHIPPED', 'OUT_FOR_DELIVERY', 'NDR', 'RTO', 'LOST']);
 const REFUND_COLORS: StatusColorMap = { PROCESSED: 'success', RECORDED: 'info', PENDING: 'warning', FAILED: 'error' };
 
@@ -44,7 +45,7 @@ export default function OrderCancelRefundCard({ order }: Readonly<{ order: Cance
 
   if (order.channel !== 'POD_SHOP') return null;
   const money = (n: number) => formatMoney(n, { symbol: order.currency_symbol, decimals: 2 });
-  const cancellable = !order.cancelled_at && !CLOSED.has(order.fulfilment_status);
+  const cancellable = !order.cancelled_at && !HANDED_OVER.has(order.fulfilment_status);
 
   const confirmCancel = async () => {
     if (!reason.trim()) {

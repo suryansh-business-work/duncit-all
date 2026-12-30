@@ -6,6 +6,15 @@ import { describe, expect, it, vi } from 'vitest';
 import { opLink, type OpHandler } from '../../__tests__/op-link';
 import SignupSurveyPage from '../SignupSurveyPage';
 
+// The code form has its own test; what matters here is that it is offered.
+vi.mock('../profile-page/email-verification-form', () => ({
+  default: (props: { email: string; autoSend?: boolean; onVerified: () => void }) => (
+    <button type="button" data-testid="code-form" data-auto={String(props.autoSend)} onClick={props.onVerified}>
+      {props.email}
+    </button>
+  ),
+}));
+
 vi.mock('../../components/AuthPodBanner', () => ({ default: () => null }));
 
 const category = (id: string, parent_id: string | null, is_active = true) => ({ __typename: 'Category', id, name: id, icon: null, parent_id, level: 1, is_active, sort_order: 0 });
@@ -15,12 +24,12 @@ const survey = {
 };
 const Landing = () => <div data-testid="landed">{useLocation().pathname}</div>;
 
-function mount(over: Record<string, OpHandler> = {}, from = '/signup-survey?redirect=%2Fbooking%2F7') {
+function mount(over: Record<string, OpHandler> = {}, from = '/signup-survey?redirect=%2Fbooking%2F7', state?: unknown) {
   const save = vi.fn((_vars: unknown) => ({ updateMyInterests: { __typename: 'User', user_id: 'u1', interest_category_ids: [], onboarding_survey_completed: true } }));
   const ops = opLink({ SurveyData: () => survey, SignupSurveyData: () => survey, SaveInterests: save, UpdateMyInterests: save, ...over });
   render(
     <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} link={ops.link}>
-      <MemoryRouter initialEntries={[from]}>
+      <MemoryRouter initialEntries={[state ? { pathname: from, state } : from]}>
         <Routes>
           <Route path="/signup-survey" element={<SignupSurveyPage />} />
           <Route path="*" element={<Landing />} />
@@ -32,6 +41,41 @@ function mount(over: Record<string, OpHandler> = {}, from = '/signup-survey?redi
 }
 
 describe('SignupSurveyPage', () => {
+  it('tells a brand-new account what is being set up, then asks it to verify its address', async () => {
+    mount({}, '/signup-survey', { welcome: { verifyEmail: 'riya@example.com' } });
+    expect(screen.getByTestId('setting-up')).toBeInTheDocument();
+
+    expect(await screen.findByTestId('verify-email-notice')).toHaveTextContent('riya@example.com');
+    expect(screen.queryByTestId('code-form')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('verify-email-action'));
+    expect(screen.getByTestId('code-form')).toHaveAttribute('data-auto', 'true');
+
+    // Closing it leaves the notice where it was.
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(screen.queryByTestId('code-form')).not.toBeInTheDocument());
+    fireEvent.click(screen.getByTestId('verify-email-action'));
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByTestId('code-form')).not.toBeInTheDocument());
+
+    fireEvent.click(screen.getByTestId('verify-email-action'));
+    fireEvent.click(screen.getByTestId('code-form'));
+    expect(await screen.findByTestId('verify-email-done')).toHaveTextContent('Email verified');
+    expect(screen.queryByTestId('verify-email-notice')).not.toBeInTheDocument();
+  });
+
+  it('has nothing to verify for an account made with a number, and a plain loader for a visit', async () => {
+    mount({}, '/signup-survey', { welcome: { verifyEmail: null } });
+    expect(screen.getByTestId('setting-up')).toBeInTheDocument();
+    expect(await screen.findByTestId('survey-screen')).toBeInTheDocument();
+    expect(screen.queryByTestId('verify-email-notice')).not.toBeInTheDocument();
+  });
+
+  it('shows only a spinner to someone who is not new', () => {
+    mount();
+    expect(screen.getByTestId('survey-loading')).toBeInTheDocument();
+    expect(screen.queryByTestId('setting-up')).not.toBeInTheDocument();
+  });
+
   it('can be left for later with nothing saved, and goes on to where they were heading', async () => {
     const save = mount();
     fireEvent.click(await screen.findByTestId('survey-skip'));

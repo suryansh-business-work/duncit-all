@@ -47,6 +47,9 @@ function GeneralFields(props: Readonly<FieldsProps>) {
       <Grid size={12}>
         <RhfSwitch control={control} name="utm_enabled" disabled={disabled} label={t('marketing.campaigns.settings.utm')} hint={t('marketing.campaigns.settings.utmHint')} />
       </Grid>
+      <Grid size={12}>
+        <RhfSwitch control={control} name="require_consent" disabled={disabled} label={t('marketing.campaigns.settings.requireConsent')} hint={t('marketing.campaigns.settings.requireConsentHint')} />
+      </Grid>
     </>
   );
 }

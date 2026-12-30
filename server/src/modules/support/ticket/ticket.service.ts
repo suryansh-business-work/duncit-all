@@ -33,7 +33,7 @@ import {
   withColumnFilters,
   type SupportPageOpts,
 } from '@modules/support/support.pagination';
-import { notifyEvent } from '@services/notify/notify.service';
+import { notifyLater } from '@services/notify/notify.service';
 import { logs } from '@observability/log';
 import { getUrlConfigs } from '@config/url-configs';
 import { trimTrailingSlash } from '@utils/url';
@@ -162,7 +162,7 @@ async function notifyTicketRaiser(event: string, doc: ITicket, entityId = String
     `${user?.profile?.first_name ?? ''} ${user?.profile?.last_name ?? ''}`.trim() ||
     doc.guest_name ||
     'User';
-  await notifyEvent({
+  await notifyLater({
     event,
     entityId,
     user,

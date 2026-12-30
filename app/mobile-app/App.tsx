@@ -7,8 +7,10 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { TamaguiProvider } from 'tamagui';
 
 import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { BootScreen } from '@/components/BootScreen';
 import { ColorThemeLayer } from '@/components/ColorThemeLayer';
 import { ClickstreamRoot } from '@/components/clickstream';
+import { useAppBoot } from '@/hooks/useAppBoot';
 import { useBranding } from '@/hooks/useBranding';
 import { useBrandFont } from '@/hooks/useBrandFont';
 import { setWebFavicon } from '@/services/web-favicon';
@@ -35,12 +37,7 @@ import { useAppearancePalettes } from '@/hooks/useAppearancePalettes';
 import { useAppBranding } from '@/hooks/useBrandingAppearance';
 import { loadWebFonts } from '@/services/web-fonts';
 import { useAuthStore } from '@/stores/auth.store';
-import { useAppVersionStore } from '@/stores/app-version.store';
-import { useConfigStore } from '@/stores/config.store';
 import { useThemeStore } from '@/stores/theme.store';
-import { useStudioModeStore } from '@/stores/studio-mode.store';
-import { useCartStore } from '@/stores/cart.store';
-import { useConsentStore } from '@/stores/consent.store';
 import { LOCAL_PALETTES } from './tamagui.config';
 import { useBrandTamaguiConfig } from '@/hooks/useBrandTamaguiConfig';
 import { configureLogs, httpTransport, detectEnvironment } from '@duncit/logs';
@@ -82,19 +79,13 @@ configureLogs(
 
 /**
  * App root: Tamagui theming + SafeArea + React Navigation. The theme store and
- * auth store are hydrated on launch; rendering waits until the persisted token
- * has been read so the navigation gate starts on the correct group.
+ * auth store are hydrated on launch; the app waits until the persisted token and
+ * the intro flag have been read so the navigation gate starts on the correct
+ * group, showing the boot screen meanwhile.
  */
 export default function App() {
   const scheme = useThemeStore((s) => s.scheme);
-  const hydrateTheme = useThemeStore((s) => s.hydrate);
-  const hydrateStudioMode = useStudioModeStore((s) => s.hydrate);
-  const hydrateCart = useCartStore((s) => s.hydrate);
-  const hydrateConsent = useConsentStore((s) => s.hydrate);
-  const bootstrap = useAuthStore((s) => s.bootstrap);
-  const ready = useAuthStore((s) => s.ready);
-  const loadConfig = useConfigStore((s) => s.load);
-  const loadAppVersion = useAppVersionStore((s) => s.fetch);
+  const booted = useAppBoot();
   // The account, its coin balance and the drawer policies: one request per session.
   useUserInfoSession();
   const { data: brandingData } = useBranding();
@@ -118,37 +109,23 @@ export default function App() {
     setWebFavicon(brandingData?.branding?.mobile_favicon_url ?? '');
   }, [brandingData]);
 
-  useEffect(() => {
-    hydrateTheme();
-    hydrateStudioMode();
-    hydrateCart().catch(() => undefined);
-    // The tracking choice: until it is read, nothing optional runs and the
-    // consent sheet stays closed.
-    hydrateConsent().catch(() => undefined);
-    bootstrap();
-    // Pull Google/Maps config from the server (Tech portal source); best-effort,
-    // the env fallback applies until it resolves.
-    loadConfig();
-    // Fetch the latest published app version for the force-update gate (public,
-    // best-effort — a failure leaves the gate open, never locking users out).
-    loadAppVersion();
-  }, [
-    hydrateTheme,
-    hydrateStudioMode,
-    hydrateCart,
-    hydrateConsent,
-    bootstrap,
-    loadConfig,
-    loadAppVersion,
-  ]);
-
   // Short-link attribution: the URL the app was opened with (a duncit.com short link's
   // App Link carries dl/dlc markers) and every URL received while running; unsubscribed on teardown.
   useEffect(() => initShortLinkAttribution(), []);
   // Product analytics + clickstream: app_open, lifecycle, screens, touches (ClickstreamRoot).
   useEffect(() => startProductAnalytics(), []);
 
-  if (!ready) return null;
+  if (!booted) {
+    return (
+      <TamaguiProvider config={tamaguiConfig} defaultTheme={mode}>
+        <ColorThemeLayer mode={mode}>
+          <ErrorBoundary scope="root">
+            <BootScreen />
+          </ErrorBoundary>
+        </ColorThemeLayer>
+      </TamaguiProvider>
+    );
+  }
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>

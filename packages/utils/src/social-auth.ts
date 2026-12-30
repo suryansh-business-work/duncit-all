@@ -57,7 +57,7 @@ export interface SocialAuthCopy {
 
 export const SOCIAL_AUTH_COPY: Readonly<Record<SocialProvider, SocialAuthCopy>> = {
   GOOGLE: {
-    notFoundDetail: 'mweb.login.googleNotFoundDetail',
+    notFoundDetail: 'mweb.quickAuth.googleNotFoundDetail',
     linkTitle: 'mweb.login.linkConsentTitle',
     linkBody: 'mweb.login.linkConsentBody',
     linkDetail: 'mweb.login.linkConsentDetail',
@@ -67,7 +67,7 @@ export const SOCIAL_AUTH_COPY: Readonly<Record<SocialProvider, SocialAuthCopy>> 
     policyIntro: 'policyAcceptance.googleIntro',
   },
   APPLE: {
-    notFoundDetail: 'mweb.login.appleNotFoundDetail',
+    notFoundDetail: 'mweb.quickAuth.appleNotFoundDetail',
     linkTitle: 'mweb.login.appleLinkConsentTitle',
     linkBody: 'mweb.login.appleLinkConsentBody',
     linkDetail: 'mweb.login.appleLinkConsentDetail',

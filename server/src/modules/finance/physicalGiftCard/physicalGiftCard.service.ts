@@ -144,6 +144,16 @@ async function assertNotLockedOut(userId: Types.ObjectId): Promise<void> {
   if (tries >= FAILED_TRY_LIMIT) refuseWith('LOCKED');
 }
 
+/** The history row of a redemption, once: looked for first, because a duplicate the index refuses would end the transaction. */
+async function explainRedemption(card: IPhysicalGiftCard, userId: Types.ObjectId, session: ClientSession | undefined): Promise<void> {
+  const redemption = { card_id: card._id, type: 'REDEEMED' as const };
+  if (await PhysicalGiftCardEventModel.findOne(redemption, '_id', { session })) return;
+  await PhysicalGiftCardEventModel.create(
+    [{ ...redemption, card_number: card.card_number, batch_id: card.batch_id, actor_user_id: userId, coins: card.coins, note: '' }],
+    { session }
+  );
+}
+
 /** Why a card whose passcode matched still cannot pay this member. Null when it can. */
 function refusalFor(card: IPhysicalGiftCard, userId: Types.ObjectId): PhysicalRedeemRefusal | null {
   if (card.status === 'VOID') return 'VOID';
@@ -342,8 +352,9 @@ export const physicalGiftCardService = {
    * A wrong number and a wrong passcode answer with the SAME message, so a
    * guess never learns which card numbers exist; only once the passcode is
    * proven does the answer say why a card cannot pay out. The winner is picked
-   * by one guarded update, and the coin credit is idempotent per card — a retry
-   * after a crash between the two writes lands the credit it missed.
+   * by one guarded update. The card, its coins and the event are written in one
+   * transaction, and the coin credit is idempotent per card — so a card that an
+   * older, interrupted redemption left without its coins gets them on a retry.
    */
   async redeem(cardNumberInput: string, passcodeInput: string, userId: string) {
     const cardNumber = normalizeCardNumber(cardNumberInput);
@@ -361,48 +372,39 @@ export const physicalGiftCardService = {
     const refusal = refusalFor(found, uid);
     if (refusal) refuseWith(refusal);
 
-    const won = await PhysicalGiftCardModel.findOneAndUpdate(
-      {
-        _id: found._id,
-        status: 'ACTIVE',
-        expires_at: { $gt: new Date() },
-        $or: [{ assigned_user_id: null }, { assigned_user_id: uid }],
-      },
-      {
-        $set: {
-          status: 'REDEEMED',
-          redeemed_by_user_id: uid,
-          redeemed_at: new Date(),
-          // A bulk card belongs to whoever redeemed it — that IS the mapping.
-          assigned_user_id: found.assigned_user_id ?? uid,
+    const { card, credited } = await withTransaction(async (session) => {
+      const won = await PhysicalGiftCardModel.findOneAndUpdate(
+        {
+          _id: found._id,
+          status: 'ACTIVE',
+          expires_at: { $gt: new Date() },
+          $or: [{ assigned_user_id: null }, { assigned_user_id: uid }],
         },
-      },
-      { new: true }
-    );
-    // Lost a race to another holder, or this member already redeemed it (the
-    // refusal check let that through so an interrupted credit can heal).
-    const card = won ?? (await PhysicalGiftCardModel.findById(found._id));
-    if (!card || !card.redeemed_by_user_id?.equals(uid)) refuseWith('ALREADY_REDEEMED');
-
-    const credited = await coinService.creditForGiftCard({
-      userId,
-      giftCardId: String(card._id),
-      coins: card.coins,
-      reason: `Physical gift card ${card.card_number}`,
-    });
-    try {
-      await PhysicalGiftCardEventModel.create({
-        card_id: card._id,
-        card_number: card.card_number,
-        batch_id: card.batch_id,
-        type: 'REDEEMED',
-        actor_user_id: uid,
-        coins: card.coins,
-        note: '',
+        {
+          $set: {
+            status: 'REDEEMED',
+            redeemed_by_user_id: uid,
+            redeemed_at: new Date(),
+            // A bulk card belongs to whoever redeemed it — that IS the mapping.
+            assigned_user_id: found.assigned_user_id ?? uid,
+          },
+        },
+        { new: true, session }
+      );
+      // Lost a race to another holder, or this member already redeemed it (the
+      // refusal check let that through so an interrupted credit can heal).
+      const redeemed = won ?? (await PhysicalGiftCardModel.findById(found._id, null, { session }));
+      if (!redeemed?.redeemed_by_user_id?.equals(uid)) refuseWith('ALREADY_REDEEMED');
+      const coins = await coinService.creditForGiftCard({
+        userId,
+        giftCardId: String(redeemed._id),
+        coins: redeemed.coins,
+        reason: `Physical gift card ${redeemed.card_number}`,
+        session,
       });
-    } catch (e) {
-      if ((e as { code?: number })?.code !== DUPLICATE_KEY) throw e;
-    }
+      await explainRedemption(redeemed, uid, session);
+      return { card: redeemed, credited: coins };
+    });
 
     return {
       coins_added: credited,

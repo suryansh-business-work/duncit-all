@@ -34,15 +34,45 @@ describe('auth validators — the signup contract', () => {
     expect(value.whatsapp_is_mobile).toBe(true);
   });
 
+  it('accepts an email and password with no number at all', async () => {
+    const { phone_number, phone_extension, whatsapp_token, ...emailOnly } = registration;
+    const value = await registerSchema.parseAsync(emailOnly);
+    expect(value).toMatchObject({ email: 'riya@duncit.com' });
+    expect(value.phone_number).toBeUndefined();
+  });
+
+  it('accepts a proved number with no email or password', async () => {
+    const { email, password, ...phoneOnly } = registration;
+    const value = await registerSchema.parseAsync(phoneOnly);
+    expect(value).toMatchObject({ phone_number: '9876543210', whatsapp_token: 'wa-proof-token-value' });
+    expect(value.email).toBeUndefined();
+  });
+
+  it('refuses a signup with no way to reach the person', async () => {
+    await expect(registerSchema.parseAsync({ first_name: 'Riya', age_confirmed: true })).rejects.toThrow(
+      /email/i
+    );
+  });
+
+  it('asks for a password whenever the email is the only way in', async () => {
+    await expect(
+      registerSchema.parseAsync({ first_name: 'Riya', email: 'riya@duncit.com' })
+    ).rejects.toThrow(/password/i);
+  });
+
+  it('refuses a short password and a malformed email on the phone door too', async () => {
+    await expect(registerSchema.parseAsync({ ...registration, password: 'short' })).rejects.toThrow();
+    await expect(registerSchema.parseAsync({ ...registration, email: 'not-an-email' })).rejects.toThrow();
+  });
+
   it('still requires first_name, email and password', async () => {
     await expect(
       registerSchema.parseAsync({ email: 'x@duncit.com', password: 'StrongPass123' })
     ).rejects.toThrow();
   });
 
-  // The unique index on the number only means something if every account
-  // created through this door actually carries one.
-  it('refuses a registration with no phone at all', async () => {
+  // Any part of a number means the whole proved number is owed.
+  it('refuses a proof sent without the number it proved', async () => {
     const { phone_number, ...withoutPhone } = registration;
     await expect(registerSchema.parseAsync(withoutPhone)).rejects.toThrow();
   });
@@ -58,9 +88,7 @@ describe('auth validators — the signup contract', () => {
     ).rejects.toThrow(/invalid phone/i);
   });
 
-  // Google proves an email address and nothing else, so this door asks for the
-  // same number and the same proof as the form does.
-  it('makes the Google door ask for the number, its proof and a birthday', async () => {
+  it('takes a number, its proof and a birthday on the Google door', async () => {
     const value = await googleSignupSchema.parseAsync({
       id_token: 'a'.repeat(24),
       phone_number: '9876543210',
@@ -101,8 +129,14 @@ describe('auth validators — the signup contract', () => {
     await expect(registerSchema.parseAsync({ ...registration, dob: 'not a date' })).rejects.toThrow();
   });
 
-  it('refuses a Google signup carrying only the id_token', async () => {
-    await expect(googleSignupSchema.parseAsync({ id_token: 'a'.repeat(24) })).rejects.toThrow();
+  it('takes a Google signup on the credential alone, and refuses half a number', async () => {
+    // The credential alone is a whole signup; half a number is not.
+    await expect(googleSignupSchema.parseAsync({ id_token: 'a'.repeat(24) })).resolves.toMatchObject({
+      whatsapp_is_mobile: true,
+    });
+    await expect(
+      googleSignupSchema.parseAsync({ id_token: 'a'.repeat(24), phone_number: '9000000001' })
+    ).rejects.toThrow();
     await expect(googleSignupSchema.parseAsync({})).rejects.toThrow();
   });
 

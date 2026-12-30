@@ -102,6 +102,12 @@ describe('holdRunAccountCode', () => {
     expect(await E2eOneTimeCodeModel.findOne().lean()).toMatchObject({ phone_number: PHONE, email: '' });
   });
 
+  it('files an address change under the verification code the suites ask for', async () => {
+    await seedRunAccount();
+    await expect(holdRunAccountCode({ purpose: 'EMAIL_CHANGE', email: EMAIL, code: '7' })).resolves.toBe(true);
+    expect((await E2eOneTimeCodeModel.findOne().lean())?.purpose).toBe('EMAIL_VERIFICATION');
+  });
+
   it('names the purpose from an email template when none is given', async () => {
     await seedRunAccount();
     await expect(holdRunAccountCode({ template: 'portal-login-otp', email: EMAIL, code: '1' })).resolves.toBe(true);

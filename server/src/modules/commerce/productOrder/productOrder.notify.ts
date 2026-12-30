@@ -4,7 +4,7 @@ import { trimTrailingSlash } from '@utils/url';
 import { sendEmail } from '@services/email/email.service';
 import { whatsappService } from '@modules/platform/whatsapp/whatsapp.service';
 import { UserModel } from '@modules/access/user/user.model';
-import { notifyEvent } from '@services/notify/notify.service';
+import { notifyLater } from '@services/notify/notify.service';
 import type { FulfilmentStatus, IOrderRefund, IProductOrder } from './productOrder.model';
 
 /**
@@ -118,7 +118,7 @@ export async function notifyOrderStatus(order: IProductOrder) {
       event === 'POD_SHOP_ORDER_SHIPPED'
         ? [name, order.order_no, order.shiprocket?.courier_name || COURIER_FALLBACK, url]
         : [name, order.order_no, url];
-    await notifyEvent({
+    await notifyLater({
       event,
       entityId: `${String(order._id)}:${order.fulfilment_status}`,
       user,

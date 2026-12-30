@@ -15,6 +15,17 @@ export const PublicLocalesDocument = gql(`
   }
 `);
 
+/** The catalogue cut to the namespaces the app draws. A second document: a
+ * server without the argument refuses it, and the whole one answers instead. */
+export const MobileNamespaceTranslationsDocument = gql(`
+  query MobileNamespaceTranslations($locale: String!, $namespaces: [String!]) {
+    publicTranslations(locale: $locale, namespaces: $namespaces) {
+      key
+      value
+    }
+  }
+`);
+
 /** Flat catalogue for one locale, already merged over the default locale
  * server-side. The app merges it over its bundled fallback on top of that. */
 export const PublicTranslationsDocument = gql(`

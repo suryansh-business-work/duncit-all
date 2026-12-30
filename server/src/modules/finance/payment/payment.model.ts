@@ -1,4 +1,5 @@
 import { Schema, model, Types, type Document } from 'mongoose';
+import { copiedInTransaction } from '@utils/copiedInTransaction';
 
 export type PaymentStatus = 'PENDING' | 'SUCCESS' | 'FAILED' | 'REFUNDED';
 export type PaymentTargetType = 'POD' | 'PRODUCT' | 'GIFT_CARD' | 'OTHER';
@@ -216,6 +217,7 @@ const paymentSchema = new Schema<IPayment>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
+paymentSchema.plugin(copiedInTransaction);
 
 paymentSchema.index({ status: 1, created_at: -1 });
 // The reconciler's sweep: every payment stuck short of COMPLETE, newest first.

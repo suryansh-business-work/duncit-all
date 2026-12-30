@@ -30,7 +30,7 @@ const renderForm = (contacts: ContactSnapshot) =>
 
 const saveButton = () => screen.getByRole('button', { name: /^save$/i });
 
-/** Dirty the form so Save is held by the contact gate alone, not by `isDirty`. */
+/** Dirty the form so Save is not held by `isDirty`. */
 const editFirstName = async () => {
   fireEvent.change(screen.getByLabelText(/first name/i), { target: { value: 'Riya R' } });
   await waitFor(() => expect(screen.getByLabelText(/first name/i)).toHaveValue('Riya R'));
@@ -45,17 +45,12 @@ describe('AccountEditForm', () => {
     expect(text.indexOf('Contact details')).toBeLessThan(text.indexOf('Date of birth'));
   });
 
-  it('holds Save while a contact detail is missing, and says which are required', async () => {
-    renderForm({ ...complete, whatsapp_number: '' });
-    expect(screen.getByTestId('contact-required')).toBeInTheDocument();
-
-    await editFirstName();
-    await waitFor(() => expect(saveButton()).toBeDisabled());
-  });
-
-  it('releases Save once the account holds all three contact details', async () => {
-    renderForm(complete);
-    expect(screen.queryByTestId('contact-required')).not.toBeInTheDocument();
+  it.each([
+    ['no email', { ...complete, email: null }],
+    ['no contact number', { ...complete, phone_number: '' }],
+    ['no WhatsApp number', { ...complete, whatsapp_number: '' }],
+  ])('saves an account with %s', async (_name, contacts) => {
+    renderForm(contacts);
 
     await editFirstName();
     await waitFor(() => expect(saveButton()).toBeEnabled());

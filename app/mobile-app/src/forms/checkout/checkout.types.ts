@@ -1,13 +1,21 @@
 import { z } from 'zod';
-import { DIAL_CODE, EMAIL, GSTIN, PERSON_NAME, PHONE_INTL, PINCODE_LOOSE } from '@duncit/regex';
+import {
+  DIAL_CODE,
+  EMAIL,
+  GSTIN,
+  PERSON_NAME,
+  PHONE_INTL,
+  PINCODE_LOOSE,
+  toDigits,
+} from '@duncit/regex';
 
 import { fallbackT, type Translate } from '@/i18n/fallback';
 
 /**
  * Checkout contact + billing contract — RN twin of mWeb's checkout schemas.
  * Email is the ONLY mandatory contact field: the contact block is read-only
- * here (edited from the profile), so requiring a phone the buyer never filled
- * in would dead-end the payment. The billing address is mandatory unless the
+ * here (edited from the profile, typed here only when the account holds no
+ * address), so requiring a profile phone would dead-end the payment. The billing address is mandatory unless the
  * buyer selects their saved main address. Payment-
  * method selection is handled by Razorpay's own sheet.
  *
@@ -38,6 +46,8 @@ function makeCheckoutObject(t: Translate) {
       .string()
       .trim()
       .refine((v) => !v || PHONE_INTL.test(v), t('mweb.checkout.validation.phoneInvalid')),
+    /** The courier's number, asked for only on an order that is shipped. */
+    delivery_phone: z.string().trim().max(20, t('mweb.checkout.validation.phoneInvalid')),
     same_as_main: z.boolean(),
     line1: z.string().trim().max(200, t('mweb.checkout.validation.line1Max')),
     line2: z.string().trim().max(200, t('mweb.checkout.validation.line2Max')),
@@ -117,12 +127,21 @@ export function makeCheckoutSchema(t: Translate = fallbackT) {
 }
 
 /**
- * Product checkout: the order is physically delivered, so the address stays
- * mandatory (the parcel contact comes from the saved address book). It
- * currently applies the same rules as the pod checkout; this alias is the one
- * place to diverge later.
+ * Product checkout: the order is physically delivered, so on top of the address
+ * it needs a number the courier can call. An account need not hold one, so it
+ * is typed here (a saved address or the profile only prefills it).
  */
-export const makeProductCheckoutSchema = makeCheckoutSchema;
+export function makeProductCheckoutSchema(t: Translate = fallbackT) {
+  return makeCheckoutSchema(t).superRefine((values, ctx) => {
+    if (!PHONE_INTL.test(toDigits(values.delivery_phone))) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['delivery_phone'],
+        message: t('mweb.checkout.validation.phoneInvalid'),
+      });
+    }
+  });
+}
 
 export const checkoutSchema = makeCheckoutSchema();
 
@@ -155,6 +174,7 @@ export const checkoutDefaults: CheckoutFormValues = {
   email: '',
   phone_extension: '+91',
   phone_number: '',
+  delivery_phone: '',
   same_as_main: false,
   line1: '',
   line2: '',

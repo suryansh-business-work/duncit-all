@@ -1,32 +1,24 @@
 import { E2E_GOOGLE_CREDENTIAL_QUERY } from '@duncit/utils';
 import { APP_TOKEN_KEY } from '../support/commands';
-import {
-  completeSurvey,
-  expectDisabled,
-  expectHome,
-  expectLogin,
-  fill,
-  minSignupAge,
-  pickDob,
-  tap,
-} from '../support/flows';
+import { completeSurvey, expectHome, expectLogin, fill, tap } from '../support/flows';
 import { googleStandIn } from '../support/google-stand-in';
 import { runAccount } from '../support/run-account';
 
 /**
  * 09 · Google (GA): a second run account, `…-google@…`, joins through Google
- * with the run's WhatsApp number (freed by 08's purge) and signs in with Google
- * again. The popup is the stand-in in support/google-stand-in.ts, answering
- * with a credential this server minted for the address (`e2eGoogleCredential`);
- * everything after it is real. The purge in `after()` removes the account.
+ * with nothing but the consent tick, and signs in with Google again. The popup
+ * is the stand-in in support/google-stand-in.ts, answering with a credential
+ * this server minted for the address (`e2eGoogleCredential`); everything after
+ * it is real. The purge in `after()` removes the account.
  *
  * Native web: src/components/GoogleAuthButton, the invite
  * (src/components/GoogleSignupInviteModal) on src/screens/LoginScreen, and the
- * Google door of src/screens/SignupScreen (the policies sheet, GoogleDetailsStep,
- * VerifyWhatsappStep), then ReferralPromptScreen and the survey.
+ * consent step of src/screens/SignupScreen (src/forms/signup/social-signup.form),
+ * then ReferralPromptScreen and the survey.
  */
 
-const SIGNUP_POLICIES = `query E2eSignupPolicies { signupPolicies { id } }`;
+/** Well shaped and owned by nobody, so it is refused after the account exists. */
+const UNKNOWN_REFERRAL = 'DUN-000000';
 
 describe('Native · 09 google', () => {
   const account = runAccount();
@@ -55,13 +47,15 @@ describe('Native · 09 google', () => {
 
   /** Continue with Google, once the button can open its popup. */
   const pressGoogle = (): void => {
-    cy.byTestId('google-auth-button', { timeout: 30_000 }).should(($button) => {
+    // The login screen stays mounted, hidden, under signup: only the one on show counts.
+    const button = '[data-testid="google-auth-button"]:visible';
+    cy.get(button, { timeout: 30_000 }).should(($button) => {
       expect(
         $button.attr('aria-disabled'),
         'staging prerequisite: a Google client id (publicClientConfig), so Continue with Google is enabled',
       ).not.to.eq('true');
     });
-    cy.byTestId('google-auth-button').click();
+    cy.get(button).click();
   };
 
   describe('no account yet', () => {
@@ -82,65 +76,34 @@ describe('Native · 09 google', () => {
     });
   });
 
-  // One continuous signup: the number and code steps only exist inside the page
-  // that reached them, so these scenarios share the page rather than reloading.
+  // One continuous signup: the consent step only exists inside the page that
+  // reached it, so these scenarios share the page rather than reloading.
   describe('the Google signup', { testIsolation: false }, () => {
-    let issuedBefore = '';
-
-    it('GA-02 Create one › Continue with Google asks for the policies, then for the number', () => {
+    it('GA-02 Create account › Continue with Google asks only for the consent tick', () => {
       openWithGoogle('/login');
       tap('go-signup');
       cy.byTestId('signup-screen').should('exist');
       pressGoogle();
-      cy.gql<{ signupPolicies: { id: string }[] }>(SIGNUP_POLICIES, {}, { token: null }).then(
-        (data) => {
-          if (data.signupPolicies.length === 0) {
-            cy.log('No policy gates signup on this server, so there is nothing to accept.');
-            return;
-          }
-          cy.byTestId('policy-acceptance-sheet').should('be.visible');
-          tap('policy-acceptance-accept-all');
-          cy.byTestId('policy-acceptance-sheet').should('not.exist');
-        },
-      );
-      cy.byTestId('signup-number-continue').should('be.visible');
-      cy.byTestId('google-auth-button').should('not.exist');
+      cy.byTestId('auth-chip')
+        .should('contain', googleEmail.toLowerCase())
+        .and('contain', 'Google');
+      cy.byTestId('signup-consent').should('have.attr', 'aria-checked', 'false');
+      cy.get('[data-testid="field-name"]:visible').should('not.exist');
+      cy.get('[data-testid="field-identifier"]:visible').should('not.exist');
     });
 
-    it('GA-03 the number, "also my mobile", a birthday and the age tick send the WhatsApp code', () => {
-      expectDisabled('signup-number-continue');
-      cy.byTestId('signup-phone-code-trigger').should('contain', '+91');
-      cy.interceptOperation('MobileSignupContactAvailability');
-      fill('field-phoneNumber', account.phone);
-      cy.wait('@MobileSignupContactAvailability');
-      cy.byTestId('signup-same-as-mobile').should('have.attr', 'aria-checked', 'true');
-      minSignupAge().then((minAge) => {
-        pickDob(new Date().getFullYear() - (minAge + 10), 15);
-      });
-      tap('signup-age-confirm');
-      cy.byTestId('signup-age-confirm').should('have.attr', 'aria-checked', 'true');
-
-      cy.lastOtpIssuedAt('WHATSAPP_SIGNUP', { phone: account.phone }).then((issuedAt) => {
-        issuedBefore = issuedAt;
-      });
-      cy.interceptOperation('MobileRequestSignupWhatsAppOtp');
-      tap('signup-number-continue');
-      cy.wait('@MobileRequestSignupWhatsAppOtp');
-      cy.byTestId('signup-screen').should(
-        'contain',
-        `We sent a 6-digit code to +91 ${account.phone} on WhatsApp.`,
-      );
-      cy.byTestId('signup-test-code').should('not.exist');
+    it('GA-03 without the tick nothing is created', () => {
+      tap('social-signup-submit');
+      cy.byTestId('signup-consent-error').should('exist');
+      cy.window().its('localStorage').invoke('getItem', APP_TOKEN_KEY).should('be.null');
     });
 
-    it('GA-04 the held code creates the Google account, and its referral question can be skipped', () => {
-      cy.readOtp('WHATSAPP_SIGNUP', { phone: account.phone }, issuedBefore).then((code) => {
-        fill('field-otp', code);
-      });
-      cy.interceptOperation('MobileVerifySignupWhatsAppOtp');
+    it('GA-04 the tick creates the account; a referral code that fails is asked again', () => {
+      tap('signup-have-referral');
+      fill('field-referralCode', UNKNOWN_REFERRAL);
+      tap('signup-consent');
       cy.interceptOperation('MobileSignupWithGoogle');
-      tap('signup-verify');
-      cy.wait('@MobileVerifySignupWhatsAppOtp');
+      tap('social-signup-submit');
       cy.wait('@MobileSignupWithGoogle');
       cy.byTestId('referral-prompt-screen').should('exist');
       cy.window()

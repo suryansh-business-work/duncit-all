@@ -54,13 +54,12 @@ describe('SocialRoundButtons', () => {
 
     expect(screen.getByTestId('google-stub')).toHaveTextContent('Sign in with Google');
     expect(screen.queryByTestId('apple-stub')).toBeNull();
-    expect(screen.queryByText('Apple')).toBeNull();
 
     fireEvent.press(screen.getByTestId('google-stub'));
     expect(onCredential).toHaveBeenCalledWith({ provider: 'GOOGLE', idToken: 'google-token' });
   });
 
-  it('adds the captioned Apple button once configured, named for signing in', () => {
+  it('adds the Apple button, with no caption, once configured, named for signing in', () => {
     mockedAppleReady.mockReturnValue(true);
     const onCredential = jest.fn();
     renderWithProviders(
@@ -68,7 +67,8 @@ describe('SocialRoundButtons', () => {
     );
 
     expect(screen.getByTestId('apple-stub')).toHaveTextContent('Sign in with Apple:idle');
-    expect(screen.getByText('Apple')).toBeOnTheScreen();
+    // Icon tiles only: the provider's name is the button's label, never a caption.
+    expect(screen.queryByText('Apple')).toBeNull();
 
     fireEvent.press(screen.getByTestId('apple-stub'));
     expect(onCredential).toHaveBeenCalledWith({ provider: 'APPLE', idToken: 'apple-token' });

@@ -4,7 +4,7 @@
  * API that answers each GraphQL operation by name and records what it was sent.
  */
 import { vi } from 'vitest';
-import { SURVEY_PUBLIC_BUNDLE, flattenCatalogue } from '@duncit/i18n';
+import { OTP_TIMER_BUNDLE, SURVEY_PUBLIC_BUNDLE, flattenCatalogue } from '@duncit/i18n';
 import { SURVEY_COPY_KEYS, type SurveyCopy } from '../../../lib/survey/copy';
 import type { PublicSurvey, SurveyOtp } from '../../../lib/survey/api';
 
@@ -51,6 +51,7 @@ export const MARKUP = `
       <p data-survey-code-text></p>
       <input name="code" type="text" />
       <p data-survey-code-note></p>
+      <p role="timer" data-survey-code-expiry data-copy='${JSON.stringify(OTP_TIMER_BUNDLE.otpTimer)}'></p>
       <p data-survey-code-error></p>
       <button type="submit" data-survey-code-verify><span data-label>Confirm my email</span></button>
       <button type="button" data-survey-code-resend>Send a new code</button>

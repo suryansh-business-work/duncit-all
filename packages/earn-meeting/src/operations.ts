@@ -47,6 +47,7 @@ export interface SignupPolicy {
 export interface EmailOtpSent {
   expires_in_minutes: number;
   resend_after_seconds: number;
+  expires_at?: string | null;
   sent: boolean;
   test_code: string | null;
 }
@@ -88,7 +89,7 @@ export const VERIFY_EMAIL_OTP = `mutation VerifyEarnMeetingEmailOtp($input: Earn
 }`;
 
 export const REQUEST_WHATSAPP_OTP = `mutation EarnRoleWhatsAppOtp($phone_extension: String!, $phone_number: String!, $email: String) {
-  requestSignupWhatsAppOtp(phone_extension: $phone_extension, phone_number: $phone_number, email: $email) { ok dev_otp }
+  requestSignupWhatsAppOtp(phone_extension: $phone_extension, phone_number: $phone_number, email: $email) { ok dev_otp expires_at resend_after_seconds }
 }`;
 
 export const VERIFY_WHATSAPP_OTP = `mutation EarnRoleWhatsAppVerify($phone_extension: String!, $phone_number: String!, $otp: String!) {

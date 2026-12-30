@@ -136,7 +136,9 @@ describe('CollectionTab — deleting an entry', () => {
     expect(rows.current).toHaveLength(2);
 
     await openDelete();
-    await waitFor(() => expect(screen.queryByText('Launch week')).not.toBeInTheDocument());
+    await waitFor(() => expect(confirm).toHaveBeenCalledTimes(2));
+    // The delete and then the new list: on a busy machine more than the usual second.
+    await waitFor(() => expect(screen.queryByText('Launch week')).not.toBeInTheDocument(), { timeout: 10_000 });
     expect(screen.getByText('Hiring update')).toBeInTheDocument();
     expect(notifyError).not.toHaveBeenCalled();
   });

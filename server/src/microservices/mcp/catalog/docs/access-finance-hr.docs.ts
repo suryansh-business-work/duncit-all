@@ -346,7 +346,7 @@ export const ACCESS_FINANCE_HR_DOCS: FieldDocs = {
   },
   'MUTATION:createPaymentReleaseRequest': {
     summary:
-      "Admins and Finance (in their city): ask Finance to release a venue's bill or a host's payment for a pod by hand. It also marks the pod completed if it was not. No money moves until Finance approves it with finance_review_payment_release_request. Free pods are refused. Completing a pod normally goes through finance_complete_pod_settlement instead.",
+      "Admins and Finance (in their city): ask Finance to release a venue's bill or a host's payment for a pod by hand. It also marks the pod completed if it was not. No money moves until Finance approves it with finance_review_payment_release_request. Free pods are refused, and so is a second request while the same person or venue has one for this pod that was not rejected. Completing a pod normally goes through finance_complete_pod_settlement instead.",
     args: {
       input: 'The request.',
       'input.pod_id': 'The pod: its id from pods_pods_table.',

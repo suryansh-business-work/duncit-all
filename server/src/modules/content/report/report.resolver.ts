@@ -7,6 +7,7 @@ import { postService } from '@modules/engagement/post/post.service';
 import type { TableQueryInput } from '@utils/table-query';
 import { reportService, type ReportMailRecipient } from './report.service';
 import { profileReportSnapshot } from './report.profile';
+import { gigReportSnapshot } from './report.gig';
 import { chatMessageReportSnapshot } from './report.message';
 import { tutorialReportSnapshot } from './report.tutorial';
 import { reportCategoryService, type ReportCategoryInput } from './reportCategory.service';
@@ -123,6 +124,18 @@ export const contentReportResolvers = {
     ) => {
       const user = requireAuth(ctx);
       const snapshot = await tutorialReportSnapshot(args.tutorial_id);
+      return reportService.submit(user.id, snapshot, {
+        reason: args.reason,
+        details: args.details,
+      });
+    },
+    reportGig: async (
+      _p: unknown,
+      args: { gig_id: string; reason: string; details?: string | null },
+      ctx: GraphQLContext
+    ) => {
+      const user = requireAuth(ctx);
+      const snapshot = await gigReportSnapshot(args.gig_id);
       return reportService.submit(user.id, snapshot, {
         reason: args.reason,
         details: args.details,

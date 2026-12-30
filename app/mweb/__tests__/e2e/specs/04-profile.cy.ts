@@ -210,7 +210,7 @@ describe('04 Profile', () => {
     requestEmailChange(newAddress).then((code) => {
       cy.byTestId('change-contact-sheet').should('contain.text', `We sent a code to ${newAddress}.`);
       confirmEmailCode(wrongCode(code));
-      cy.byTestId('contact-change-error').should('contain.text', 'Invalid OTP');
+      cy.byTestId('contact-change-error').should('contain.text', 'Incorrect code — 4 attempts left');
       confirmEmailCode(code);
     });
     cy.byTestId('change-contact-sheet').should('not.exist');

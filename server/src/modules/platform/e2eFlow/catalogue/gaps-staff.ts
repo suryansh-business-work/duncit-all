@@ -3282,7 +3282,7 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
       {
         name: 'Change password with an OTP',
         description:
-          'ShellRequestPasswordChangeOtp checks the current password and emails a 6-digit code valid for 10 minutes (email only, no SMS); ShellChangePasswordWithOtp sets the new password and the old one stops working. Other open sessions are not signed out by this change.',
+          'ShellRequestPasswordChangeOtp checks the current password and emails a 6-digit code valid for 5 minutes (email only, no SMS); ShellChangePasswordWithOtp sets the new password and the old one stops working. Other open sessions are not signed out by this change.',
         steps: [
           [
             'On /profile Security click "Change password"',

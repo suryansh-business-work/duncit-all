@@ -143,6 +143,33 @@ describe('ChangeContactDialog', () => {
     expect(box()).toHaveValue('9000000009');
   });
 
+  it('sends another code from the code step once the wait is over, and the new code replaces the old', async () => {
+    const ask = (test_code: string, resend_after_seconds: number) => ({
+      request: { query: REQUEST_PHONE_CHANGE_OTP, variables: { field: 'WHATSAPP', ext: '+91', num: '9000000009' } },
+      result: {
+        data: {
+          requestContactPhoneChangeOtp: {
+            challenge_id: 'c',
+            expires_at: new Date(Date.now() + 300_000).toISOString(),
+            resend_after_seconds,
+            test_code,
+          },
+        },
+      },
+    });
+    renderDialog('WHATSAPP', [ask('111222', 0), ask('333444', 60)]);
+    typeInto('9000000009');
+    await waitFor(() => expect(screen.getByTestId('contact-change-send')).toBeEnabled());
+    fireEvent.click(screen.getByTestId('contact-change-send'));
+    expect(await screen.findByTestId('contact-change-test-code')).toHaveTextContent('111222');
+    expect(screen.getByRole('timer')).toHaveTextContent(/^Code expires in /);
+
+    fireEvent.click(screen.getByTestId('contact-change-resend'));
+    await waitFor(() => expect(screen.getByTestId('contact-change-test-code')).toHaveTextContent('333444'));
+    expect(screen.getByTestId('contact-change-resend')).toBeDisabled();
+    expect(screen.getByTestId('contact-change-resend')).toHaveTextContent(/^Resend in (1:00|0:5\d)$/);
+  });
+
   it('stores the contact number straight away while the SMS-code flag is off', async () => {
     const { onSaved, onClose } = renderDialog('PHONE', [
       {

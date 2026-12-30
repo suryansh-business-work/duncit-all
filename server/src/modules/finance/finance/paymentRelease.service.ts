@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { GraphQLError } from 'graphql';
 import { logs } from '@observability/log';
-import { Types } from 'mongoose';
+import { Types, type AnyKeys, type ClientSession } from 'mongoose';
 import { PaymentReleaseModel, type IPaymentRelease, type PaymentReleaseKind } from './paymentRelease.model';
 import { isFreePod, PodModel } from '@modules/pods/pod/pod.model';
 import { POD_COMPLETE_LEAD_MINUTES, podCompletionOpen } from '@modules/pods/pod/pod.lifecycle';
@@ -20,6 +20,7 @@ import { generatePayoutPdf } from '@services/payout/payout.pdf';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { releaseOffersQuietly, settleOffersOfPod } from '@modules/engagement/commissionOffer/commissionOffer.usage';
 import { appDate, appTime } from '@utils/app-time';
+import { withTransaction } from '@utils/mongoTransaction';
 import { announcePaymentReleases } from './finance.slack';
 
 const releaseId = () => `rel_${Date.now().toString(36)}${crypto.randomBytes(4).toString('hex')}`;
@@ -29,6 +30,14 @@ const batchId = () => `set_${Date.now().toString(36)}${crypto.randomBytes(4).toS
 
 const mediaType = (url: string) => (/\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(url) ? 'VIDEO' : 'IMAGE');
 const clean = (value: string | number | null | undefined) => String(value ?? '').trim();
+
+/** A payout request about to be saved. */
+type ReleaseRow = AnyKeys<IPaymentRelease>;
+/** A request that still stands. One Finance turned down can be asked for again. */
+const LIVE_STATUSES = ['PENDING', 'APPROVED'];
+
+const conflict = (message: string) => new GraphQLError(message, { extensions: { code: 'CONFLICT' } });
+const alreadySubmitted = () => conflict('This pod has already been submitted for completion');
 
 export function toPub(doc: IPaymentRelease) {
   return {
@@ -133,8 +142,8 @@ const RELEASE_TABLE_CONFIG: TableEntityConfig = {
 
 /**
  * The club-admin beneficiary for a pod: pod.club_id → the club's FIRST admin
- * user. Best-effort — a pod whose club has no admin (or an admin without an
- * email) simply has no club-admin payout, it must never block completion.
+ * user. Best-effort — a pod whose club has no admin simply has no club-admin
+ * payout, it must never block completion.
  */
 async function clubAdminBeneficiary(pod: any) {
   if (!pod.club_id) return null;
@@ -143,12 +152,12 @@ async function clubAdminBeneficiary(pod: any) {
   const adminId = club?.admin_user_ids?.[0];
   if (!adminId) return null;
   const admin = await UserModel.findById(adminId);
-  if (!admin?.email) return null;
+  if (!admin) return null;
+  const email = admin.email ?? '';
   return {
     host_user_id: admin._id,
-    name:
-      [admin.first_name, admin.last_name].filter(Boolean).join(' ').trim() || String(admin.email),
-    email: String(admin.email),
+    name: [admin.first_name, admin.last_name].filter(Boolean).join(' ').trim() || email || 'Club Admin',
+    email,
   };
 }
 
@@ -159,16 +168,15 @@ async function clubAdminBeneficiary(pod: any) {
  * the product invoice bills — so the release can never credit a different
  * number from the one the seller was invoiced for. Sellers with nothing sold
  * (their reserved stock went back to them at completion) get no release at all
- * rather than a ₹0 one, and a seller whose account has no email is skipped for
- * the same reason the other kinds require one: there is nobody to send the
- * statement to. Best-effort — a product hiccup must never fail a completion.
+ * rather than a ₹0 one. Best-effort — a product hiccup must never fail a
+ * completion.
  */
-async function ecommReleases(
+async function ecommReleaseRows(
   pod: any,
   actorId: string,
   notes: string,
   batch: string | null = null
-): Promise<IPaymentRelease[]> {
+): Promise<ReleaseRow[]> {
   // Idempotency guard, because there are two ways in: completePod creates
   // these up front (so they ride back to the caller and show in the completion
   // summary), and the legacy manual-release path creates them when the host
@@ -190,44 +198,42 @@ async function ecommReleases(
   const sellers = await UserModel.find({ _id: { $in: sellerIds } }).select('auth.email profile.first_name profile.last_name');
   const sellerById = new Map(sellers.map((s: any) => [String(s._id), s]));
 
-  const created: IPaymentRelease[] = [];
+  const rows: ReleaseRow[] = [];
   for (const [sellerId, bucket] of bySeller) {
     const { net_total } = sellerTotals(bucket);
     if (net_total <= 0) continue;
     const seller: any = sellerById.get(sellerId);
-    const email = seller?.auth?.email;
-    if (!email) {
+    if (!seller) {
       logs.server.warn('paymentRelease', 'ecommReleases', {
         pod_id: String(pod._id),
         sellerId,
-        msg: 'product seller has no email — ECOMM payout skipped',
+        msg: 'product seller account not found — ECOMM payout skipped',
       });
       continue;
     }
+    const email = seller.auth?.email ?? '';
     const name =
       [seller?.profile?.first_name, seller?.profile?.last_name].filter(Boolean).join(' ').trim() ||
       bucket.name;
-    created.push(
-      await PaymentReleaseModel.create({
-        release_id: releaseId(),
-        batch_id: batch,
-        kind: 'ECOMM_PAYMENT',
-        pod_id: pod._id,
-        pod_title: pod.pod_title,
-        venue_id: null,
-        host_user_id: seller._id,
-        beneficiary_name: name,
-        beneficiary_email: email,
-        amount_requested: net_total,
-        bill_url: '',
-        evidence_media: [],
-        notes,
-        requested_by: new Types.ObjectId(actorId),
-        requested_at: new Date(),
-      })
-    );
+    rows.push({
+      release_id: releaseId(),
+      batch_id: batch,
+      kind: 'ECOMM_PAYMENT',
+      pod_id: pod._id,
+      pod_title: pod.pod_title,
+      venue_id: null,
+      host_user_id: seller._id,
+      beneficiary_name: name,
+      beneficiary_email: email,
+      amount_requested: net_total,
+      bill_url: '',
+      evidence_media: [],
+      notes,
+      requested_by: new Types.ObjectId(actorId),
+      requested_at: new Date(),
+    });
   }
-  return created;
+  return rows;
 }
 
 async function beneficiaryFor(kind: PaymentReleaseKind, pod: any, hostUserId?: string | null) {
@@ -250,12 +256,12 @@ async function beneficiaryFor(kind: PaymentReleaseKind, pod: any, hostUserId?: s
   }
   const host = await UserModel.findById(hostId);
   if (!host) throw new GraphQLError('Host user not found', { extensions: { code: 'NOT_FOUND' } });
-  if (!host.email) throw new GraphQLError('Host email is missing', { extensions: { code: 'BAD_USER_INPUT' } });
+  const email = host.email ?? '';
   return {
     venue_id: null,
     host_user_id: host._id,
-    name: [host.first_name, host.last_name].filter(Boolean).join(' ').trim() || host.email,
-    email: host.email,
+    name: [host.first_name, host.last_name].filter(Boolean).join(' ').trim() || email || 'Host',
+    email,
   };
 }
 
@@ -391,7 +397,7 @@ function payoutLabel(kind: PaymentReleaseKind): string {
 /**
  * The money a release actually moves — ONE definition, because the same number
  * is quoted to the beneficiary by {@link notifyApproval} and credited to their
- * wallet by {@link applyApproval}.
+ * wallet by {@link creditBeneficiary}.
  *
  * They used to compute it separately: the statement fell through
  * `breakdown.payout_amount` and the wallet did not. A release with no
@@ -476,6 +482,12 @@ async function notifyApprovalWhatsapp(doc: IPaymentRelease, payout: number) {
   });
 }
 
+/** A payout notice by mail, for a payee who has an address. A blank one is
+ * skipped, so it never stops the WhatsApp message that follows. */
+const mailPayee = async (mail: Parameters<typeof sendEmail>[0]) => {
+  if (mail.to) await sendEmail(mail);
+};
+
 // On approval, email the beneficiary their payout statement and tell them the
 // same on WhatsApp. When the release carries a settlement breakdown (the
 // host-completion flow), a payout PDF is generated and attached with the
@@ -534,7 +546,7 @@ async function notifyApproval(doc: IPaymentRelease) {
         contentType: 'application/pdf',
       });
     }
-    await sendEmail({
+    await mailPayee({
       to: doc.beneficiary_email,
       subject: `Payout approved · ${doc.pod_title}`,
       template: 'payout-statement',
@@ -624,7 +636,7 @@ async function notifyRejection(doc: IPaymentRelease) {
     const fs = await getFinanceSettings();
     const amount = `${fs.currency_symbol}${(Number(doc.amount_requested) || 0).toFixed(2)}`;
     const reason = (doc.approval_reason ?? '').trim() || '-';
-    await sendEmail({
+    await mailPayee({
       to: doc.beneficiary_email,
       subject: `Payout not approved · ${doc.pod_title}`,
       template: 'payout-rejected',
@@ -686,7 +698,8 @@ async function sendProductInvoices(doc: IPaymentRelease) {
       // seller invoiced and unpaid.
       const actorId = doc.reviewed_by ? String(doc.reviewed_by) : String(doc.requested_by ?? '');
       if (actorId) {
-        for (const release of await ecommReleases(pod, actorId, doc.notes ?? '')) {
+        const rows = await ecommReleaseRows(pod, actorId, doc.notes);
+        for (const release of (await PaymentReleaseModel.insertMany(rows)) as IPaymentRelease[]) {
           await autoApprove(release, actorId);
         }
       }
@@ -728,110 +741,129 @@ async function sendFreePodProductInvoices(doc: IPaymentRelease) {
   }
 }
 
-// Approval is the moment the pod is officially completed (first release wins).
-// When this approval is the one that stamps it, the unsold stock is released
-// and the monitored trail gets its COMPLETE entry.
-async function completePodOnApproval(doc: IPaymentRelease) {
+/**
+ * Stamps the pod complete, once: true when this call is the one that did it.
+ *
+ * An atomic stamp, not pod.save(): a save re-validates the WHOLE document, so
+ * one unrelated invalid field on an old pod would refuse the completion.
+ */
+async function stampCompleted(podId: unknown, session: ClientSession | undefined): Promise<boolean> {
   const stamped = await PodModel.updateOne(
-    { _id: doc.pod_id, completed_at: null },
-    { $set: { completed_at: new Date() } }
+    { _id: podId, completed_at: null },
+    { $set: { completed_at: new Date() } },
+    { session }
   );
-  if (stamped.modifiedCount === 0) return;
-  // Completion frees the pod's unsold reserved stock back to the brand.
-  const { podService } = await import('@modules/pods/pod/pod.service');
-  await podService.releaseCompletedPodStock(doc.pod_id).catch((e: Error) => {
-    logs.server.warn('paymentRelease', 'applyApproval', { error: e, msg: 'stock release failed' });
-  });
-  // A pod completed by a finance approval (rather than a host submission)
-  // must still leave a COMPLETE entry in the monitored trail.
-  const pod = await PodModel.findById(doc.pod_id).setOptions({ includeDeleted: true });
-  if (!pod) return;
-  const { podAuditService } = await import('@modules/pods/podAudit/podAudit.service');
-  await podAuditService.record({
-    pod,
-    action: 'COMPLETE',
-    source: 'SYSTEM',
-    actorUserId: doc.reviewed_by ? String(doc.reviewed_by) : null,
-    note: `Pod completed by ${doc.kind} payout approval (${doc.release_id})`,
-  });
+  return stamped.modifiedCount > 0;
 }
 
-// Venue money (a venue bill or a rental) goes to the venue owner's wallet.
-async function creditVenueOwner(doc: IPaymentRelease, payout: number) {
-  const { walletService } = await import('@modules/finance/wallet/wallet.service');
+/** What a pod's completion sets off once its stamp is saved: the unsold reserved stock goes back to the
+ * brand, and the monitored trail gets its COMPLETE entry. */
+async function onPodCompleted(
+  pod: any,
+  entry: { source: 'HOST' | 'SYSTEM'; actorUserId: string | null; note: string }
+) {
+  const { podService } = await import('@modules/pods/pod/pod.service');
+  await podService.releaseCompletedPodStock(pod._id).catch((e: Error) => {
+    logs.server.warn('paymentRelease', 'onPodCompleted', { error: e, msg: 'stock release failed' });
+  });
+  const { podAuditService } = await import('@modules/pods/podAudit/podAudit.service');
+  await podAuditService.record({ pod, action: 'COMPLETE', ...entry });
+}
+
+// A pod completed by a finance approval (rather than a host submission) must
+// still leave a COMPLETE entry in the monitored trail. The payout is already
+// saved here, so a failure is logged and never reported as an unpaid release.
+async function onCompletedByApproval(doc: IPaymentRelease) {
+  try {
+    const pod = await PodModel.findById(doc.pod_id).setOptions({ includeDeleted: true }).orFail();
+    await onPodCompleted(pod, {
+      source: 'SYSTEM',
+      actorUserId: doc.reviewed_by ? String(doc.reviewed_by) : null,
+      note: `Pod completed by ${doc.kind} payout approval (${doc.release_id})`,
+    });
+  } catch (error) {
+    logs.server.error('paymentRelease', 'onCompletedByApproval', { error, release_id: doc.release_id });
+  }
+}
+
+/** What the wallet's ledger row says each kind of payout was for. */
+const CREDIT_REASON: Record<PaymentReleaseKind, string> = {
+  HOST_PAYMENT: 'Payout for',
+  VENUE_BILLING: 'Venue payout for',
+  VENUE_RENTAL: 'Venue payout for',
+  CLUB_ADMIN: 'Club admin payout for',
+  // Duncit collected this from the buyer; the seller who listed the stock is owed it.
+  ECOMM_PAYMENT: 'Product sales payout for',
+};
+
+/** Whose wallet a release fills: the venue's owner for venue money (a bill or a rental), else the host,
+ * the club's admin or the product seller named on it. */
+async function walletOwnerOf(doc: IPaymentRelease): Promise<string | null> {
+  if (doc.kind !== 'VENUE_BILLING' && doc.kind !== 'VENUE_RENTAL') {
+    return doc.host_user_id ? String(doc.host_user_id) : null;
+  }
   const venue = doc.venue_id
     ? await VenueModel.findById(doc.venue_id).select('owner_user_id')
     : null;
-  const ownerId = venue?.owner_user_id ? String(venue.owner_user_id) : null;
-  if (ownerId) {
-    await walletService.creditPodPayout(ownerId, payout, {
-      pod_id: doc.pod_id,
-      release_id: doc.release_id,
-      reason: `Venue payout for ${doc.pod_title}`,
-    });
-    return;
-  }
+  if (venue?.owner_user_id) return String(venue.owner_user_id);
   // A venue without a linked owner user gets a statement but no wallet —
   // loud in the logs so Finance can fix the venue record, never silent.
   logs.server.warn('paymentRelease', 'applyApproval', {
     release_id: doc.release_id,
     msg: 'venue payout approved but the venue has no owner_user_id — wallet credit skipped',
   });
+  return null;
 }
 
-// Side effects of an APPROVED release — the wallet leg of every payout. Each
-// kind credits ITS beneficiary's wallet: the host, the venue's owner user, or
-// the club's admin user. Idempotent per release_id in the wallet service.
-async function applyApproval(doc: IPaymentRelease) {
-  // Rental money is raised by the rentals sweep, not by a completion, so
-  // approving it must never stamp the pod complete.
-  if (doc.kind !== 'VENUE_RENTAL') await completePodOnApproval(doc);
-  const payout = releasePayout(doc);
-
-  if (doc.kind === 'VENUE_BILLING' || doc.kind === 'VENUE_RENTAL') {
-    await creditVenueOwner(doc, payout);
-    return;
-  }
-
+/** The wallet leg of an approved release. Idempotent per release_id in the wallet service. */
+async function creditBeneficiary(doc: IPaymentRelease, session: ClientSession | undefined) {
+  const userId = await walletOwnerOf(doc);
+  if (!userId) return;
   const { walletService } = await import('@modules/finance/wallet/wallet.service');
-
-  if (doc.kind === 'CLUB_ADMIN') {
-    // The club-admin cut goes to the club admin's wallet.
-    if (doc.host_user_id) {
-      await walletService.creditPodPayout(String(doc.host_user_id), payout, {
-        pod_id: doc.pod_id,
-        release_id: doc.release_id,
-        reason: `Club admin payout for ${doc.pod_title}`,
-      });
-    }
-    return;
-  }
-
-  if (doc.kind === 'ECOMM_PAYMENT') {
-    // Product-sale money goes to the seller who listed the stock. Duncit
-    // collected it from the buyer, so this is the leg that actually hands it
-    // over — before this existed the seller only ever got an invoice.
-    if (doc.host_user_id) {
-      await walletService.creditPodPayout(String(doc.host_user_id), payout, {
-        pod_id: doc.pod_id,
-        release_id: doc.release_id,
-        reason: `Product sales payout for ${doc.pod_title}`,
-      });
-    }
-    await sendFreePodProductInvoices(doc);
-    return;
-  }
-
-  // HOST_PAYMENT: the host's money is credited to their wallet to withdraw later.
-  if (doc.host_user_id) {
-    await walletService.creditPodPayout(String(doc.host_user_id), payout, {
-      pod_id: doc.pod_id,
-      release_id: doc.release_id,
-      reason: `Payout for ${doc.pod_title}`,
-    });
-  }
-  await sendProductInvoices(doc);
+  await walletService.creditPodPayout(userId, releasePayout(doc), {
+    pod_id: doc.pod_id,
+    release_id: doc.release_id,
+    reason: `${CREDIT_REASON[doc.kind]} ${doc.pod_title}`,
+    session,
+  });
 }
+
+/**
+ * Records the decision on a waiting release and, when it approves, fills the
+ * wallet and stamps the pod — in ONE transaction. A release can therefore never
+ * read APPROVED without its money, and of two people deciding at once only one
+ * counts: the other finds nothing PENDING and gets null.
+ */
+async function decideRelease(id: unknown, decision: AnyKeys<IPaymentRelease>): Promise<IPaymentRelease | null> {
+  const { doc, completedPod } = await withTransaction(async (session) => {
+    const decided = await PaymentReleaseModel.findOneAndUpdate(
+      { _id: id, status: 'PENDING' },
+      { $set: { ...decision, reviewed_at: new Date() } },
+      { new: true, runValidators: true, session }
+    );
+    if (decided?.status !== 'APPROVED') return { doc: decided, completedPod: false };
+    await creditBeneficiary(decided, session);
+    // Rental money is raised by the rentals sweep, not by a completion, so
+    // approving it must never stamp the pod complete.
+    const completes = decided.kind !== 'VENUE_RENTAL';
+    return { doc: decided, completedPod: completes && (await stampCompleted(decided.pod_id, session)) };
+  });
+  if (!doc) return null;
+  if (completedPod) await onCompletedByApproval(doc);
+  if (doc.status === 'APPROVED' && doc.kind === 'HOST_PAYMENT') await sendProductInvoices(doc);
+  if (doc.status === 'APPROVED' && doc.kind === 'ECOMM_PAYMENT') await sendFreePodProductInvoices(doc);
+  await notifyApproval(doc);
+  await notifyRejection(doc);
+  return doc;
+}
+
+/** The decision that pays a release everything it asked for. */
+const fullApproval = (doc: IPaymentRelease, reviewerId: string) => ({
+  status: 'APPROVED',
+  approval_type: 'FULL',
+  approved_amount: doc.amount_requested,
+  reviewed_by: new Types.ObjectId(reviewerId),
+});
 
 /**
  * Approve a release without a manual Finance review — pod completion is the
@@ -840,46 +872,41 @@ async function applyApproval(doc: IPaymentRelease) {
  * Finance portal history reads exactly like a manual approval.
  */
 async function autoApprove(doc: IPaymentRelease, actorId: string) {
-  doc.status = 'APPROVED';
-  doc.approval_type = 'FULL';
-  doc.approved_amount = doc.amount_requested;
-  doc.approval_reason = 'Auto-approved on pod completion';
-  doc.reviewed_by = new Types.ObjectId(actorId);
-  doc.reviewed_at = new Date();
-  await doc.save();
-  await applyApproval(doc);
-  await notifyApproval(doc);
+  await decideRelease(doc._id, {
+    ...fullApproval(doc, actorId),
+    approval_reason: 'Auto-approved on pod completion',
+  });
 }
 
 /**
  * Submitting a pod for settlement is what completes it — the payouts then wait
- * on Finance, the pod does not. Stamps `completed_at` once, frees the unsold
- * reserved stock and leaves the COMPLETE entry in the monitored trail.
+ * on Finance, the pod does not. Its requests and its `completed_at` are saved
+ * together: a request Finance can pay never sits on a pod that did not complete,
+ * and a failure half way leaves nothing behind.
+ *
+ * Every submission writes the pod first, so of two racing ones the second waits,
+ * and `assertOpen` then sees what the first one saved.
  */
-async function markPodSubmitted(pod: any, actorId: string | null) {
-  // An atomic stamp, not pod.save(): a save re-validates the WHOLE document, so
-  // one unrelated invalid field on an old pod would throw here — after the
-  // releases exist — and leave a request Finance can pay on a pod that never
-  // completed. The guard also makes two racing submissions stamp it once.
-  const stamped = await PodModel.updateOne(
-    { _id: pod._id, completed_at: null },
-    { $set: { completed_at: new Date() } }
-  );
-  if (stamped.modifiedCount === 0) return;
-  // Completion frees the pod's unsold reserved stock back to the brand.
-  const { podService } = await import('@modules/pods/pod/pod.service');
-  await podService.releaseCompletedPodStock(pod._id).catch((e: Error) => {
-    logs.server.warn('paymentRelease', 'markPodSubmitted', { error: e, msg: 'stock release failed' });
+async function submitPod(
+  pod: any,
+  rows: ReleaseRow[],
+  actorId: string | null,
+  assertOpen: (session: ClientSession | undefined) => Promise<void>
+): Promise<IPaymentRelease[]> {
+  const { releases, completed } = await withTransaction(async (session) => {
+    await PodModel.updateOne({ _id: pod._id }, { $set: { updated_at: new Date() } }, { session });
+    await assertOpen(session);
+    const saved = await PaymentReleaseModel.insertMany(rows, { session });
+    return { releases: saved as IPaymentRelease[], completed: await stampCompleted(pod._id, session) };
   });
-  // AI-monitored audit trail: completion is a critical pod action.
-  const { podAuditService } = await import('@modules/pods/podAudit/podAudit.service');
-  await podAuditService.record({
-    pod,
-    action: 'COMPLETE',
-    source: actorId ? 'HOST' : 'SYSTEM',
-    actorUserId: actorId,
-    note: 'Pod submitted for completion / settlement',
-  });
+  if (completed) {
+    await onPodCompleted(pod, {
+      source: actorId ? 'HOST' : 'SYSTEM',
+      actorUserId: actorId,
+      note: 'Pod submitted for completion / settlement',
+    });
+  }
+  return releases;
 }
 
 /** The releases one Finance row stands for: a completion's batch, or — for
@@ -929,17 +956,28 @@ function assertMayComplete(pod: CompletingPod, actor: { id: string; isAdmin: boo
  * manual VENUE_BILLING release (the legacy Finance flow) already paid the
  * venue once; completing on top of it would mint a fresh release_id and pay
  * the venue a second time, past the wallet's per-release idempotency. */
-async function assertNotSubmitted(pod: CompletingPod) {
-  const already = await PaymentReleaseModel.findOne({
-    pod_id: pod._id,
-    kind: { $in: ['HOST_PAYMENT', 'VENUE_BILLING', 'CLUB_ADMIN', 'ECOMM_PAYMENT'] },
-    status: { $in: ['PENDING', 'APPROVED'] },
-  });
-  if (already) {
-    throw new GraphQLError('This pod has already been submitted for completion', {
-      extensions: { code: 'CONFLICT' },
-    });
-  }
+async function assertNotSubmitted(pod: CompletingPod, session?: ClientSession) {
+  const already = await PaymentReleaseModel.findOne(
+    {
+      pod_id: pod._id,
+      kind: { $in: ['HOST_PAYMENT', 'VENUE_BILLING', 'CLUB_ADMIN', 'ECOMM_PAYMENT'] },
+      status: { $in: LIVE_STATUSES },
+    },
+    null,
+    { session }
+  );
+  if (already) throw alreadySubmitted();
+}
+
+/** A pod owes each party one payout, so a hand-raised request is refused while one still stands. */
+async function assertNotRequested(row: ReleaseRow, session: ClientSession | undefined) {
+  const { pod_id, kind, venue_id, host_user_id } = row;
+  const already = await PaymentReleaseModel.findOne(
+    { pod_id, kind, venue_id, host_user_id, status: { $in: LIVE_STATUSES } },
+    null,
+    { session }
+  );
+  if (already) throw conflict('This payment has already been requested for this pod');
 }
 
 /** What a release carries as evidence is the pod's OWN media — what the host
@@ -1070,15 +1108,14 @@ const freePodNoPayout = () =>
  * paid pod already submitted.
  */
 async function completeFreePod(pod: any, input: any, actor: { id: string; isAdmin: boolean }) {
-  if (pod.completed_at) {
-    throw new GraphQLError('This pod has already been submitted for completion', {
-      extensions: { code: 'CONFLICT' },
-    });
-  }
+  if (pod.completed_at) throw alreadySubmitted();
   const settlement = await computePodSettlement(String(pod._id), 0, input.host_user_id ?? null, null);
   assertSettlementCompletable(settlement, 0);
-  const releases = await ecommReleases(pod, actor.id, clean(input.notes), batchId());
-  await markPodSubmitted(pod, actor.id);
+  const rows = await ecommReleaseRows(pod, actor.id, clean(input.notes), batchId());
+  const releases = await submitPod(pod, rows, actor.id, async (session) => {
+    const completed = await PodModel.findOne({ _id: pod._id, completed_at: { $ne: null } }, null, { session });
+    if (completed) throw alreadySubmitted();
+  });
   await releaseOffersQuietly(pod._id, 'FREE_POD');
   const { leaderboardService } = await import('@modules/engagement/leaderboard/leaderboard.service');
   await leaderboardService.awardForCompletedPod(pod, input.host_user_id ?? null);
@@ -1153,7 +1190,7 @@ export const paymentReleaseService = {
     if (kind === 'HOST_PAYMENT' && evidence.length === 0) {
       throw new GraphQLError('Upload party photos or videos before requesting host payment', { extensions: { code: 'BAD_USER_INPUT' } });
     }
-    const doc = await PaymentReleaseModel.create({
+    const row: ReleaseRow = {
       release_id: releaseId(),
       kind,
       pod_id: pod._id,
@@ -1168,37 +1205,38 @@ export const paymentReleaseService = {
       notes: clean(input.notes),
       requested_by: actorId ? new Types.ObjectId(actorId) : null,
       requested_at: new Date(),
-    });
-    await markPodSubmitted(pod, actorId ?? null);
+    };
+    const [doc] = await submitPod(pod, [row], actorId ?? null, (session) => assertNotRequested(row, session));
     return toPub(doc);
   },
 
   async review(id: string, input: any, reviewerId?: string | null) {
     const doc = await PaymentReleaseModel.findById(id);
     if (!doc) throw new GraphQLError('Payment release request not found', { extensions: { code: 'NOT_FOUND' } });
-    if (doc.status !== 'PENDING') {
-      throw new GraphQLError('Only pending requests can be reviewed', { extensions: { code: 'BAD_USER_INPUT' } });
-    }
+    const notPending = () =>
+      new GraphQLError('Only pending requests can be reviewed', { extensions: { code: 'BAD_USER_INPUT' } });
+    if (doc.status !== 'PENDING') throw notPending();
     const { status, approvalType, amount, reason } = parseReviewInput(doc, input);
-    if (status === 'APPROVED') {
-      doc.shortfall_funding_note = shortfallFundingNote(
-        Number(doc.breakdown?.funding_shortfall) || 0,
-        input?.shortfall_funding_note
-      );
-    }
-    doc.status = status;
-    doc.approval_type = status === 'APPROVED' ? approvalType : null;
-    doc.approved_amount = status === 'APPROVED' ? amount : 0;
-    doc.approval_reason = reason;
-    doc.reviewed_by = reviewerId ? new Types.ObjectId(reviewerId) : null;
-    doc.reviewed_at = new Date();
-    await doc.save();
-    if (doc.status === 'APPROVED') {
-      await applyApproval(doc);
-    }
-    await notifyApproval(doc);
-    await notifyRejection(doc);
-    return toPub(doc);
+    const outcome =
+      status === 'APPROVED'
+        ? {
+            approval_type: approvalType,
+            approved_amount: amount,
+            shortfall_funding_note: shortfallFundingNote(
+              Number(doc.breakdown?.funding_shortfall) || 0,
+              input?.shortfall_funding_note
+            ),
+          }
+        : { approval_type: null, approved_amount: 0 };
+    const decided = await decideRelease(doc._id, {
+      ...outcome,
+      status,
+      approval_reason: reason,
+      reviewed_by: reviewerId ? new Types.ObjectId(reviewerId) : null,
+    });
+    // Somebody else decided it between the read and the write.
+    if (!decided) throw notPending();
+    return toPub(decided);
   },
 
   /** Host (or admin) completes a pod: optionally enter the venue's final bill
@@ -1244,58 +1282,54 @@ export const paymentReleaseService = {
       : '';
     const notes = [clean(input.notes), forfeitNote].filter(Boolean).join(' ');
 
-    const releases: IPaymentRelease[] = [];
+    const rows: ReleaseRow[] = [];
     // Every release this submission creates carries the same batch id — that is
     // the one row Finance opens.
     const batch = batchId();
     const paysVenue =
       settlement.has_venue && !!settlement.venue && settlement.venue.payout_amount > 0;
     const hostBeneficiary = await beneficiaryFor('HOST_PAYMENT', pod, input.host_user_id);
-    releases.push(
-      await PaymentReleaseModel.create({
-        release_id: releaseId(),
-        batch_id: batch,
-        kind: 'HOST_PAYMENT',
-        pod_id: pod._id,
-        pod_title: pod.pod_title,
-        venue_id: null,
-        host_user_id: hostBeneficiary.host_user_id,
-        beneficiary_name: hostBeneficiary.name,
-        beneficiary_email: hostBeneficiary.email,
-        amount_requested: hostPayout,
-        // The bill belongs on the venue's release; it rides here only when the
-        // venue is owed nothing and so has no release of its own.
-        bill_url: paysVenue ? '' : billUrl,
-        evidence_media: evidence,
-        notes,
-        requested_by: new Types.ObjectId(actor.id),
-        requested_at: new Date(),
-        breakdown: settlementToBreakdown(settlement, 'HOST'),
-      })
-    );
+    rows.push({
+      release_id: releaseId(),
+      batch_id: batch,
+      kind: 'HOST_PAYMENT',
+      pod_id: pod._id,
+      pod_title: pod.pod_title,
+      venue_id: null,
+      host_user_id: hostBeneficiary.host_user_id,
+      beneficiary_name: hostBeneficiary.name,
+      beneficiary_email: hostBeneficiary.email,
+      amount_requested: hostPayout,
+      // The bill belongs on the venue's release; it rides here only when the
+      // venue is owed nothing and so has no release of its own.
+      bill_url: paysVenue ? '' : billUrl,
+      evidence_media: evidence,
+      notes,
+      requested_by: new Types.ObjectId(actor.id),
+      requested_at: new Date(),
+      breakdown: settlementToBreakdown(settlement, 'HOST'),
+    });
 
     if (paysVenue && settlement.venue) {
       const venueBeneficiary = await beneficiaryFor('VENUE_BILLING', pod);
-      releases.push(
-        await PaymentReleaseModel.create({
-          release_id: releaseId(),
-          batch_id: batch,
-          kind: 'VENUE_BILLING',
-          pod_id: pod._id,
-          pod_title: pod.pod_title,
-          venue_id: venueBeneficiary.venue_id,
-          host_user_id: null,
-          beneficiary_name: venueBeneficiary.name,
-          beneficiary_email: venueBeneficiary.email,
-          amount_requested: settlement.venue.payout_amount,
-          bill_url: billUrl,
-          evidence_media: [],
-          notes: clean(input.notes),
-          requested_by: new Types.ObjectId(actor.id),
-          requested_at: new Date(),
-          breakdown: settlementToBreakdown(settlement, 'VENUE'),
-        })
-      );
+      rows.push({
+        release_id: releaseId(),
+        batch_id: batch,
+        kind: 'VENUE_BILLING',
+        pod_id: pod._id,
+        pod_title: pod.pod_title,
+        venue_id: venueBeneficiary.venue_id,
+        host_user_id: null,
+        beneficiary_name: venueBeneficiary.name,
+        beneficiary_email: venueBeneficiary.email,
+        amount_requested: settlement.venue.payout_amount,
+        bill_url: billUrl,
+        evidence_media: [],
+        notes: clean(input.notes),
+        requested_by: new Types.ObjectId(actor.id),
+        requested_at: new Date(),
+        breakdown: settlementToBreakdown(settlement, 'VENUE'),
+      });
     }
 
     // The club-admin cut is disbursed to the club's admin user — best-effort:
@@ -1303,38 +1337,36 @@ export const paymentReleaseService = {
     if (settlement.waterfall.club_admin_amount > 0) {
       const clubAdmin = await clubAdminBeneficiary(pod);
       if (clubAdmin) {
-        releases.push(
-          await PaymentReleaseModel.create({
-            release_id: releaseId(),
-            batch_id: batch,
-            kind: 'CLUB_ADMIN',
-            pod_id: pod._id,
-            pod_title: pod.pod_title,
-            venue_id: null,
-            host_user_id: clubAdmin.host_user_id,
-            beneficiary_name: clubAdmin.name,
-            beneficiary_email: clubAdmin.email,
-            amount_requested: settlement.waterfall.club_admin_amount,
-            bill_url: '',
-            evidence_media: [],
-            notes: clean(input.notes),
-            requested_by: new Types.ObjectId(actor.id),
-            requested_at: new Date(),
-            breakdown: settlementToBreakdown(settlement, 'CLUB_ADMIN'),
-          })
-        );
+        rows.push({
+          release_id: releaseId(),
+          batch_id: batch,
+          kind: 'CLUB_ADMIN',
+          pod_id: pod._id,
+          pod_title: pod.pod_title,
+          venue_id: null,
+          host_user_id: clubAdmin.host_user_id,
+          beneficiary_name: clubAdmin.name,
+          beneficiary_email: clubAdmin.email,
+          amount_requested: settlement.waterfall.club_admin_amount,
+          bill_url: '',
+          evidence_media: [],
+          notes: clean(input.notes),
+          requested_by: new Types.ObjectId(actor.id),
+          requested_at: new Date(),
+          breakdown: settlementToBreakdown(settlement, 'CLUB_ADMIN'),
+        });
       }
     }
 
     // Product sellers ride the same request, one release each for what they
     // actually sold on this pod.
-    releases.push(...(await ecommReleases(pod, actor.id, clean(input.notes), batch)));
+    rows.push(...(await ecommReleaseRows(pod, actor.id, clean(input.notes), batch)));
 
     // The pod is complete from here; its money is not. Every release above is
     // PENDING and no wallet is credited until Finance approves the request —
     // the venue's amount can now come from a bill somebody typed in, and that
     // is checked against the uploaded document before it is paid.
-    await markPodSubmitted(pod, actor.id);
+    const releases = await submitPod(pod, rows, actor.id, (session) => assertNotSubmitted(pod, session));
     await recordCommissionOffers(pod._id, settlement);
     await notifySubmitted(releases);
 
@@ -1351,13 +1383,10 @@ export const paymentReleaseService = {
 
   /**
    * Approve everything still pending on one pod's request, in full — the
-   * Finance "Approve" on the request page. Each release is CLAIMED atomically
-   * (PENDING → APPROVED in one write), so two reviewers pressing the button
-   * together cannot both pay it.
-   *
-   * A release whose wallet credit fails is put back to PENDING rather than left
-   * APPROVED with no money behind it; the credit is idempotent per release_id,
-   * so approving again is a safe retry. The others still go through.
+   * Finance "Approve" on the request page. Each release is decided on its own
+   * (see decideRelease), so two reviewers pressing the button together cannot
+   * both pay it, and one whose wallet credit fails simply stays PENDING:
+   * approving again is a safe retry. The others still go through.
    */
   async approveGroup(groupId: string, reviewerId: string, fundingNote?: string | null) {
     const pending = await PaymentReleaseModel.find({
@@ -1374,48 +1403,21 @@ export const paymentReleaseService = {
     const note = shortfallFundingNote(shortfall, fundingNote);
     const failed: string[] = [];
     for (const row of pending) {
-      const doc = await PaymentReleaseModel.findOneAndUpdate(
-        { _id: row._id, status: 'PENDING' },
-        {
-          $set: {
-            status: 'APPROVED',
-            approval_type: 'FULL',
-            approved_amount: row.amount_requested,
-            approval_reason: '',
-            shortfall_funding_note: note,
-            reviewed_by: new Types.ObjectId(reviewerId),
-            reviewed_at: new Date(),
-          },
-        },
-        { new: true }
-      );
-      // Somebody else reviewed it between the read and the claim.
-      if (!doc) continue;
       try {
-        await applyApproval(doc);
+        // Null when somebody else reviewed it meanwhile — then there is nothing to pay here.
+        await decideRelease(row._id, {
+          ...fullApproval(row, reviewerId),
+          approval_reason: '',
+          shortfall_funding_note: note,
+        });
       } catch (error) {
-        await PaymentReleaseModel.updateOne(
-          { _id: doc._id },
-          {
-            $set: {
-              status: 'PENDING',
-              approval_type: null,
-              approved_amount: null,
-              shortfall_funding_note: '',
-              reviewed_by: null,
-              reviewed_at: null,
-            },
-          }
-        );
         logs.server.error('paymentRelease', 'approveGroup', {
           error,
-          release_id: doc.release_id,
-          msg: 'payout credit failed — release returned to PENDING',
+          release_id: row.release_id,
+          msg: 'payout credit failed — the release is still PENDING',
         });
-        failed.push(doc.release_id);
-        continue;
+        failed.push(row.release_id);
       }
-      await notifyApproval(doc);
     }
     if (failed.length > 0) {
       throw new GraphQLError(

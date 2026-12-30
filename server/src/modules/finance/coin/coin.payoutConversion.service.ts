@@ -1,6 +1,7 @@
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { PaymentReleaseModel, type IPaymentRelease } from '@modules/finance/finance/paymentRelease.model';
 import { getFinanceSettings } from '@modules/finance/finance/finance.model';
+import { roundAmount as round2 } from '@utils/money';
 
 /**
  * Loyalty › Duncit Coin › Payout Conversions.
@@ -82,7 +83,6 @@ export const coinPayoutConversionService = {
       getFinanceSettings(),
     ]);
     const of = (status: string) => byStatus.find((row) => row._id === status);
-    const round2 = (n: number) => Math.round(n * 100) / 100;
     return {
       converted_paid: round2(of('APPROVED')?.coins ?? 0),
       converted_pending: round2(of('PENDING')?.coins ?? 0),

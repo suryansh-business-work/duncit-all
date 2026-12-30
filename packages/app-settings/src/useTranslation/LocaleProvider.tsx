@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useQuery } from '@apollo/client/react';
-import { createTranslator, resolveLocale, type FlatCatalogue, type Locale, type Translator } from '@duncit/i18n';
+import { createTranslator, noteReads, resolveLocale, type FlatCatalogue, type Locale } from '@duncit/i18n';
 import { LocaleContext } from './context';
-import { PUBLIC_LOCALES, PUBLIC_TRANSLATIONS } from './queries';
+import { PUBLIC_LOCALES } from './queries';
 import { persistLocale, storedLocale } from './storage';
+import { useServerCatalogue } from './useServerCatalogue';
 
 interface ProviderProps {
   /** The surface's bundled fallback catalogue — renders before/without the API. */
@@ -18,21 +19,6 @@ interface ProviderProps {
    */
   onKeyRead?: (key: string) => void;
   children: React.ReactNode;
-}
-
-/** The translator's lookups, each one reported to `onKeyRead` first. */
-function reportingLookups(translator: Translator, onKeyRead?: (key: string) => void): Pick<Translator, 't' | 'has'> {
-  if (!onKeyRead) return translator;
-  return {
-    t: (key, options) => {
-      onKeyRead(key);
-      return translator.t(key, options);
-    },
-    has: (key) => {
-      onKeyRead(key);
-      return translator.has(key);
-    },
-  };
 }
 
 /**
@@ -52,7 +38,7 @@ export function LocaleProvider({
 }: Readonly<ProviderProps>) {
   const [override, setOverride] = useState<string | null>(null);
   const { data: localeData } = useQuery<any>(PUBLIC_LOCALES, { fetchPolicy: 'cache-first' });
-  const locales: Locale[] = localeData?.publicLocales ?? [];
+  const locales: Locale[] = useMemo(() => localeData?.publicLocales ?? [], [localeData]);
 
   const deviceLocale =
     globalThis.navigator === undefined ? null : globalThis.navigator.language;
@@ -60,24 +46,21 @@ export function LocaleProvider({
   const active = resolveLocale(requested, locales);
   const code = active?.code ?? 'en-IN';
 
-  const { data: catalogueData } = useQuery<any>(PUBLIC_TRANSLATIONS, {
-    variables: { locale: code },
-    fetchPolicy: 'cache-first',
-    // Nothing to fetch until the platform has told us which locales exist.
-    skip: locales.length === 0,
-  });
-
-  const server: FlatCatalogue = useMemo(() => {
-    const entries: FlatCatalogue = {};
-    for (const row of catalogueData?.publicTranslations ?? []) entries[row.key] = row.value;
-    return entries;
-  }, [catalogueData]);
+  // Nothing to fetch until the platform has told us which locales exist.
+  const { server, noteKey } = useServerCatalogue(fallback, code, locales.length === 0);
 
   const translator = useMemo(
     () => createTranslator({ locale: code, isRtl: active?.is_rtl === true, fallback, server }),
     [code, active?.is_rtl, fallback, server],
   );
-  const lookups = useMemo(() => reportingLookups(translator, onKeyRead), [translator, onKeyRead]);
+  const lookups = useMemo(
+    () =>
+      noteReads(translator, (key) => {
+        noteKey(key);
+        onKeyRead?.(key);
+      }),
+    [translator, noteKey, onKeyRead],
+  );
 
   // Tell the DOCUMENT what language it is in. `dir` is what actually flips the
   // layout for a right-to-left locale — an admin can mark a locale RTL, and

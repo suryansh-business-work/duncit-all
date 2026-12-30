@@ -5,6 +5,8 @@ import { Autocomplete, CircularProgress, TextField } from '@mui/material';
 import { WA_USER_SEARCH, type WaUserOption } from '../queries';
 import type { WaCampaignValues } from './wa-campaign.types';
 import { useTranslation } from '@duncit/app-settings';
+import { useDebouncedValue } from '@duncit/ui';
+import { SEARCH_DEBOUNCE_MS } from '@duncit/utils';
 
 /**
  * Pick the exact people a send goes to. Search runs on the server against name,
@@ -27,7 +29,8 @@ const labelFor = (option: Picked) => option.name || option.id;
 
 export default function UserPickerField({ control }: Readonly<Props>) {
   const { t } = useTranslation();
-  const [search, setSearch] = useState('');
+  const [typed, setTyped] = useState('');
+  const search = useDebouncedValue(typed, SEARCH_DEBOUNCE_MS);
   // Two characters is where the server starts answering; below that the query
   // would be a round trip that can only come back empty.
   const { data, loading } = useQuery<SearchData>(WA_USER_SEARCH, {
@@ -61,7 +64,7 @@ export default function UserPickerField({ control }: Readonly<Props>) {
           noOptionsText={
             search.trim().length < 2 ? 'Type a name, email or number' : 'Nobody matches that'
           }
-          onInputChange={(_event, value) => setSearch(value)}
+          onInputChange={(_event, value) => setTyped(value)}
           onChange={(_event, value) => field.onChange(value)}
           renderInput={(params) => (
             <TextField

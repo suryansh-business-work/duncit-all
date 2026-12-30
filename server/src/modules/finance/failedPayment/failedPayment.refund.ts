@@ -104,19 +104,36 @@ async function targetPaymentId(kase: IFailedPaymentCase, payment: IPayment, book
   return captured[0].id;
 }
 
-async function sendOnce(kase: IFailedPaymentCase, payment: IPayment, razorpayPaymentId: string, amountPaise: number) {
+/**
+ * Close the payment to booking before its money leaves. The finalizer reads this
+ * mark, and this write is refused once a booking has landed, so of the two only
+ * one happens. A payment already booked with ANOTHER capture is left alone: the
+ * one refunded here is the duplicate, and the booking keeps working.
+ */
+async function closeToBooking(kase: IFailedPaymentCase, payment: IPayment, booking: BookingInfo) {
+  if (booking.exists) return;
+  const closed = await PaymentModel.updateOne(
+    { _id: payment._id, finalize_state: { $nin: ['CORE_DONE', 'COMPLETE'] } },
+    { $set: { 'metadata.failed_payment_refund_case': String(kase._id) } }
+  );
+  if (closed.matchedCount === 0) refuse('This payment has just been booked, so it cannot be refunded here.');
+}
+
+async function sendOnce(
+  kase: IFailedPaymentCase,
+  { payment, booking, razorpayPaymentId, amountPaise }: Awaited<ReturnType<typeof liveRefundCheck>>
+) {
   const account = accountOf(payment);
   const prefix = receiptPrefix(String(kase._id));
   const existing = (await listRazorpayRefunds(razorpayPaymentId, account)).find(
     (r) => r.receipt.startsWith(prefix) && r.status !== 'failed'
   );
   if (existing) return existing;
+  await closeToBooking(kase, payment, booking);
   await FailedPaymentCaseModel.updateOne(
     { _id: kase._id },
     { $set: { 'refund.attempted_at': new Date(), 'refund.amount_paise': amountPaise, 'refund.razorpay_payment_id': razorpayPaymentId } }
   );
-  // The reconciler must never book a capture whose money is on its way back.
-  await PaymentModel.updateOne({ _id: payment._id }, { $set: { 'metadata.failed_payment_refund_case': String(kase._id) } });
   return createRazorpayRefund({
     paymentId: razorpayPaymentId,
     amountPaise,
@@ -179,14 +196,14 @@ export async function liveRefundCheck(kase: IFailedPaymentCase) {
   const live = await fetchRazorpayPayment(razorpayPaymentId, accountOf(payment));
   const guard = refundGuard({ live, orderId: kase.razorpay_order_id, booking });
   if (!guard.ok) refuse(guard.reason);
-  return { payment, razorpayPaymentId, amountPaise: guard.amountPaise };
+  return { payment, booking, razorpayPaymentId, amountPaise: guard.amountPaise };
 }
 
 /** Steps 3–5 for a claimed case. */
 async function checkAndSend(kase: IFailedPaymentCase, actor: ActorSnapshot) {
-  const { payment, razorpayPaymentId, amountPaise } = await liveRefundCheck(kase);
-  const refund = await sendOnce(kase, payment, razorpayPaymentId, amountPaise);
-  return afterSend(kase, refund, razorpayPaymentId, amountPaise, actor);
+  const checked = await liveRefundCheck(kase);
+  const refund = await sendOnce(kase, checked);
+  return afterSend(kase, refund, checked.razorpayPaymentId, checked.amountPaise, actor);
 }
 
 async function send(kase: IFailedPaymentCase, actor: ActorSnapshot): Promise<IFailedPaymentCase | null> {

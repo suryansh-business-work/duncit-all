@@ -145,3 +145,12 @@ export const SearchCategoriesDocument = gql(`
     }
   }
 `);
+
+/** The clubs a term finds, other spellings included — see hooks/useNearClubIds. mWeb twin: useNearClubIds.ts. */
+export const NearClubsDocument = gql(`
+  query MobileNearClubs($search: String!) {
+    clubs(filter: { is_active: true, search: $search }) {
+      id
+    }
+  }
+`);

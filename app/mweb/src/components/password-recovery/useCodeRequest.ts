@@ -1,13 +1,14 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
+import { useOtpTimer } from '@duncit/app-settings';
 import {
   codeSendVerdict,
   emptyContactDraft,
   initialRecoveryState,
   recoveryAfterSend,
-  recoveryResendSeconds,
   recoveryStateFrom,
   recoveryWithChannel,
   type ContactDraft,
+  type OtpAnswer,
   type PasswordRecoveryChannel,
   type PasswordRecoveryState,
   type RecoveryHandoff,
@@ -23,15 +24,16 @@ export interface CodeRequestOutcome {
    * outcome the code box must not be shown for.
    */
   sent: boolean;
-  resendAfterSeconds: number;
   expiresInMinutes: number;
+  /** The server's own answer, which the expiry and resend clocks read. */
+  answer: OtpAnswer;
   /** Echoed back only while no medium could really carry the code. */
   testCode: string | null;
 }
 
 /**
  * The "send me a code" half every code flow shares: the channel choice, the
- * send, the not-found refusal, and the resend cooldown ticking down.
+ * send, the not-found refusal, and the clocks beside the code box.
  *
  * Password recovery and Continue with OTP differ only in WHICH mutation sends
  * and what a correct code does afterwards — so each passes its `send` in and
@@ -60,29 +62,11 @@ export function useCodeRequest(
    * opposite things about whether the person has an account at all.
    */
   const [notSent, setNotSent] = useState(false);
-  const [expiresInMinutes, setExpiresInMinutes] = useState(10);
+  const [expiresInMinutes, setExpiresInMinutes] = useState(5);
   const [testCode, setTestCode] = useState<string | null>(null);
-  const [resendIn, setResendIn] = useState(0);
+  const timer = useOtpTimer();
+  const { sent: codeSent, refused: sendRefused } = timer;
   const [requesting, setRequesting] = useState(false);
-
-  const { lastSentAt, resendAfterSeconds } = state;
-
-  /*
-    The cooldown ticks here rather than inside the step, so the step stays a
-    form and re-rendering it once a second does not remount the box somebody is
-    typing a code into. The interval only exists while there is something to
-    count down.
-  */
-  useEffect(() => {
-    if (lastSentAt === null) {
-      setResendIn(0);
-      return undefined;
-    }
-    const tick = () => setResendIn(recoveryResendSeconds({ lastSentAt, resendAfterSeconds }));
-    tick();
-    const timer = globalThis.setInterval(tick, 1000);
-    return () => globalThis.clearInterval(timer);
-  }, [lastSentAt, resendAfterSeconds]);
 
   const setChannel = useCallback((channel: PasswordRecoveryChannel) => {
     // The refusal belonged to the value that earned it — keeping it across a
@@ -121,14 +105,18 @@ export function useCodeRequest(
         }
         setExpiresInMinutes(result.expiresInMinutes);
         setTestCode(result.testCode);
-        setState((prev) => recoveryAfterSend(prev, draft, result.resendAfterSeconds));
+        codeSent(result.answer);
+        setState((prev) => recoveryAfterSend(prev, draft));
       } catch (e) {
+        // "Too soon" means a code already went out and still works: open the box
+        // for it rather than leave the person stuck on the step before.
+        if (sendRefused(e)) setState((prev) => recoveryAfterSend(prev, draft));
         setError(parseApiError(e));
       } finally {
         setRequesting(false);
       }
     },
-    [send, state.channel],
+    [send, state.channel, codeSent, sendRefused],
   );
 
   /** A verify step's way to move the flow on (clears any standing error). */
@@ -147,7 +135,7 @@ export function useCodeRequest(
     notSent,
     expiresInMinutes,
     testCode,
-    resendIn,
+    timer,
     requesting,
     setChannel,
     sendCode,

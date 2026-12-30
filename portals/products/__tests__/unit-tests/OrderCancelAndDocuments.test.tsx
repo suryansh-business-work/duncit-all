@@ -72,9 +72,14 @@ describe('OrderCancelRefundCard', () => {
     expect(screen.getByTestId('order-force-cancel')).toBeEnabled();
   });
 
-  it.each(['DELIVERED', 'PICKED_UP', 'CANCELLED', 'RTO_DELIVERED'])('disables cancel once the order is %s', (status) => {
+  it.each(['DELIVERED', 'PICKED_UP'])('disables cancel once the order is %s', (status) => {
     render(<OrderCancelRefundCard order={makeOrder({ fulfilment_status: status })} />);
     expect(screen.getByTestId('order-force-cancel')).toBeDisabled();
+  });
+
+  it.each(['CANCELLED', 'RTO_DELIVERED'])('still lets the buyer be refunded when only the courier is %s', (status) => {
+    render(<OrderCancelRefundCard order={makeOrder({ fulfilment_status: status })} />);
+    expect(screen.getByTestId('order-force-cancel')).toBeEnabled();
   });
 
   it('requires a reason, then cancels with the trimmed reason and closes', async () => {

@@ -11,6 +11,7 @@ import { notifyError } from '../notify';
 import { useTranslation } from '../../i18n/useTranslation';
 import { redirectPathFromLocation } from '../../utils/redirect';
 import CityLaunchLocationDialog from './CityLaunchLocationDialog';
+import AddContactPrompt from '../AddContactPrompt';
 import { LaunchGlass } from './LaunchGlass';
 import {
   LOCATION_LAUNCH_STATUS,
@@ -18,9 +19,6 @@ import {
   WHATSAPP_REQUIRED,
   type CityLaunchStatus,
 } from './queries';
-
-/** Where the WhatsApp number is edited — the account details dialog. */
-const PROFILE_EDIT_PATH = '/account';
 
 interface Props {
   locationId: string;
@@ -31,7 +29,8 @@ interface Props {
  * The call to action before a name is added. Signed out it sends the visitor
  * to sign in and back here; signed in it first asks whether they will share
  * their current location, then adds them with that answer. The server needs a
- * WhatsApp number to notify, so an account without one is sent to add it.
+ * WhatsApp number to notify, so an account without one adds it right here and
+ * is then asked the same question.
  * Native twin: components/city-launch/CityLaunchNotify.
  */
 export default function CityLaunchNotify({ locationId, city }: Readonly<Props>) {
@@ -91,15 +90,14 @@ export default function CityLaunchNotify({ locationId, city }: Readonly<Props>) 
           <Typography sx={{ fontSize: 15, lineHeight: 1.4 }}>
             {t('mweb.cityLaunch.needWhatsapp', { vars: { city } })}
           </Typography>
-          <DuncitButton
-            data-testid="city-launch-go-to-profile"
-            variant="contained"
-            onClick={() => navigate(PROFILE_EDIT_PATH)}
-            sx={{ alignSelf: 'flex-start' }}
-          >
-            {t('mweb.cityLaunch.goToProfile')}
-          </DuncitButton>
+          <AddContactPrompt
+            channel="WHATSAPP"
+            testId="city-launch-add-whatsapp"
+            label={t('whatsappPreference.addNumber')}
+            onAdded={() => setAsking(true)}
+          />
         </Stack>
+        <CityLaunchLocationDialog open={asking} onAnswer={onAnswer} />
       </LaunchGlass>
     );
   }

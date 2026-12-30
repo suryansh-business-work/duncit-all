@@ -3,6 +3,7 @@ import type { AuthUser } from '@context';
 import { ApprovalRequestModel } from '@modules/approval/approval.model';
 import { UserModel } from '@modules/access/user/user.model';
 import { effectiveRoleKeys } from '@modules/access/user/effective-roles';
+import { environmentUrl } from '@modules/platform/portalMode/portalMode.links';
 import { PORTAL_REGISTRY } from '@modules/platform/portalMode/portalMode.registry';
 import { PORTAL_GATE_EXEMPT_KEYS, PORTAL_ROLE_REQUIREMENTS } from './portal.constants';
 import { hasPortalAccess } from './portal.gate';
@@ -22,8 +23,9 @@ const NON_REQUESTABLE = new Set(['admin']);
 const badRequest = (message: string) =>
   new GraphQLError(message, { extensions: { code: 'BAD_USER_INPUT' } });
 
-/** The staff consoles only — the member app and websites are not "portals" to jump to. */
-const consoles = () => PORTAL_REGISTRY.filter((p) => p.kind === 'PORTAL');
+/** The staff consoles only, at this environment's addresses — the member app and websites are not "portals" to jump to. */
+const consoles = () =>
+  PORTAL_REGISTRY.filter((p) => p.kind === 'PORTAL').map((p) => ({ ...p, url: environmentUrl(p.url) }));
 
 /** The role an approved request for this portal hands out (its first required role). */
 const roleGrantedBy = (portalKey: string): string | null =>
@@ -151,7 +153,7 @@ export const portalAccessService = {
           to,
           name,
           portal_name: portalName,
-          portal_url: portal?.url ?? '',
+          portal_url: portal ? environmentUrl(portal.url) : '',
         }).catch((e) =>
           logs.server.error('portals', 'portalAccess.applyDecision', {
             error: e,

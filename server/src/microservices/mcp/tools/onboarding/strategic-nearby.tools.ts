@@ -2,12 +2,13 @@ import { parse } from 'graphql';
 import { z } from 'zod';
 import { STRATEGIC_SHORTLIST } from '@modules/crm/strategic/strategic.constants';
 import { MAP_LIMITS, NEARBY_TYPES } from '@modules/crm/strategicMap/strategicMap.constants';
+import { READINESS_LEVELS } from '@modules/crm/strategicMap/strategicMap.readiness';
 import { ToolInputError } from '../../execute/validate';
 import { DATA_RULE, defined, leadTypeSchema, runCrm } from '../crm/lead-tools.shared';
 import { defineTool } from '../define';
 import type { ToolContext } from '../tool.types';
 import { storeDownload } from '../uploads/download-file.store';
-import { idOf, pageFields, READERS, STAFF_ONLY, STRATEGIC_LISTING } from './strategic.shared';
+import { idOf, pageFields, READERS, STAFF_ONLY, STRATEGIC_LISTING, typeSchema } from './strategic.shared';
 
 /**
  * Strategic Nearby Mapping: who Duncit already has around one record. CRM,
@@ -20,7 +21,9 @@ const CENTRE = 'key group source label address city uses last_used_at source_url
 const FACTORS = 'breakdown { factor points max reason detail verified } rules_version';
 const ROUTES = 'driving { distance_km minutes } walking { distance_km minutes }';
 const MATCH = `record_id entity_type name category city area address lat lng location_precision directions_url distance_km distance_approximate ${ROUTES} quality_score compatibility_score ${FACTORS} onboarding_status crm_status assigned_to last_activity_at next_follow_up_at in_progress crm_lead_id crm_url partner_id partner_url other_leads has_contact`;
-const MAP = `anchor { ${RECORD} } status location_verified centre { ${CENTRE} } radius_km types category_ids total hosts venues creators communities in_progress crm_statuses categories truncated refreshed_at refreshed_by next_refresh_at`;
+const MAP = `anchor { ${RECORD} } status location_verified centre { ${CENTRE} } radius_km types category_ids total hosts venues creators communities in_progress crm_statuses categories truncated refreshed_at refreshed_by next_refresh_at area { level levels hosts venues host_leads venue_leads users booked_users selected_users city_only_users city_only_city target_hosts target_venues target_users counted_at }`;
+const AREA_USER = 'id name username city area booked selected bookings last_booked_at';
+const ANCHOR = `record { ${RECORD} } status location_verified centre_label radius_km total level users refreshed_at`;
 const PAGE = 'total page page_size';
 
 export const NEARBY_OF_LEAD = parse('query McpNearbyOfLead($lead_type: CrmEntityType!, $lead_id: ID!) { strategicNearbyForLead(lead_type: $lead_type, lead_id: $lead_id) { anchor { id } } }');
@@ -32,6 +35,8 @@ export const NEARBY_CENTRES = parse(
 export const NEARBY_SCORE = parse(
   `query McpNearbyScore($anchor_id: ID!, $record_id: ID!) { strategicNearbyScore(anchor_id: $anchor_id, record_id: $record_id) { anchor { ${RECORD} } record { ${RECORD} } distance_km distance_approximate inside_radius score ${FACTORS} } }`
 );
+export const NEARBY_ANCHORS = parse(`query McpNearbyAnchors($type: StrategicType!, $query: TableQueryInput) { strategicNearbyAnchorsTable(type: $type, query: $query) { ${PAGE} rows { ${ANCHOR} } } }`);
+export const NEARBY_AREA_USERS = parse(`query McpNearbyAreaUsers($anchor_id: ID!, $query: TableQueryInput) { strategicNearbyAreaUsersTable(anchor_id: $anchor_id, query: $query) { ${PAGE} rows { ${AREA_USER} } } }`);
 export const NEARBY_EXPORT = parse(
   'query McpNearbyExport($anchor_id: ID!, $query: TableQueryInput, $format: StrategicExportFormat!) { strategicNearbyExport(anchor_id: $anchor_id, query: $query, format: $format) { filename mime_type base64 count total } }'
 );
@@ -158,6 +163,7 @@ export const mappingResultsTool = defineTool({
   description: [
     '[Onboarding · Read-only] One nearby list as it stands: its centre, radius, counts and when it was made, and its rows with distance, CRM status as it is now, who is on the lead, whether somebody is working on it (in_progress), quality score, rule-based compatibility with its reasons, and the CRM link.',
     `status NEVER means nobody made it yet: use strategic_find_nearby_records. ${STRAIGHT}`,
+    'list.area is the zone readiness: level 1 to 12, decided by the weakest of onboarded hosts, onboarded venues and members against their targets; null until counted. The portal opens a venue on its hosts and a host on its venues: pass lead_type_filter the same way unless the user asks for everybody.',
     READERS,
     DATA_RULE,
   ].join(' '),
@@ -175,6 +181,46 @@ export const mappingResultsTool = defineTool({
       runCrm<Record<string, unknown>>(context, NEARBY_MATCHES, { anchor_id: id, query }, 'strategicNearbyMatchesTable'),
     ]);
     return { list, matches };
+  },
+});
+
+export const zoneReadinessTool = defineTool({
+  ...shared,
+  name: 'strategic_list_zone_readiness',
+  title: 'List zone readiness',
+  description: [
+    '[Onboarding · Read-only] Onboarded hosts, venues or communities with how ready the zone around each one is: level 1 to 12 and the members counted in it, best first unless sorted otherwise. 1 to 4 is short supply, 5 to 8 partly ready, 9 to 12 ready; 12 means hosts, venues and members all meet their targets.',
+    'level and users are null until a list made since the benchmark has counted the zone: say so, never guess one.',
+    READERS,
+    DATA_RULE,
+  ].join(' '),
+  schema: z.object({ type: typeSchema, ...pageFields, sort: z.enum(['READINESS', 'USERS', 'NAME']).default('READINESS'), min_level: z.number().int().min(1).max(READINESS_LEVELS).optional() }).strict(),
+  async run(context, { type, search, page, page_size, sort, min_level }) {
+    const order = { READINESS: { sort_by: 'level', sort_dir: 'desc' }, USERS: { sort_by: 'users', sort_dir: 'desc' }, NAME: { sort_by: 'name', sort_dir: 'asc' } }[sort];
+    const filters = min_level === undefined ? [] : [{ field: 'level', op: 'gte', value: String(min_level) }];
+    const query = defined({ search: search || undefined, page, page_size, ...order, filters });
+    return runCrm(context, NEARBY_ANCHORS, { type, query }, 'strategicNearbyAnchorsTable');
+  },
+});
+
+export const areaUsersTool = defineTool({
+  ...shared,
+  name: 'strategic_get_area_users',
+  title: 'Get the members of a zone',
+  description: [
+    '[Onboarding · Read-only] The members counted in the zone of a nearby list: who booked a pod held inside the radius (booked, bookings, last_booked_at) and who picked an area inside it in the app (selected). No phone or email is returned.',
+    'These are people: every call is written to the audit log, so open it only when the user asks who they are. The count alone is in area.users of strategic_get_mapping_results. Being on this list is never permission to message anybody.',
+    STAFF_ONLY,
+    DATA_RULE,
+  ].join(' '),
+  schema: z
+    .object({ ...around, ...pageFields, booked: z.boolean().optional().describe('true: only members who booked inside the radius.'), selected: z.boolean().optional().describe('true: only members who picked an area inside it.') })
+    .strict(),
+  async run(context, { anchor_id, lead_type, lead_id, search, page, page_size, ...only }) {
+    const id = await anchorOf(context, { anchor_id, lead_type, lead_id });
+    const filters = Object.entries(only).map(([field, value]) => ({ field, op: value ? 'is_true' : 'is_false' }));
+    const query = defined({ search: search || undefined, page, page_size, filters });
+    return runCrm(context, NEARBY_AREA_USERS, { anchor_id: id, query }, 'strategicNearbyAreaUsersTable');
   },
 });
 
@@ -272,6 +318,8 @@ export const STRATEGIC_NEARBY_TOOLS = [
   resolveCentreTool,
   findNearbyTool,
   mappingResultsTool,
+  zoneReadinessTool,
+  areaUsersTool,
   calculateDistanceTool,
   ruleCompatibilityTool,
   saveNearbyShortlistTool,

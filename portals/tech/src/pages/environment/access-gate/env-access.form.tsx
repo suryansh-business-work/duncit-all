@@ -1,42 +1,30 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack, TextField } from '@mui/material';
 import LockOpenIcon from '@mui/icons-material/LockOpen';
 import MarkEmailReadIcon from '@mui/icons-material/MarkEmailRead';
 import { DuncitButton } from '@duncit/buttons';
-import { formatTime, useTranslation } from '@duncit/app-settings';
+import { OtpExpiry, formatTime, useTranslation, type OtpTimerView } from '@duncit/app-settings';
 import { cleanCode, envAccessSchema, type EnvAccessValues, type PendingCode } from './env-access.types';
 
 interface Props {
   pending: PendingCode | null;
+  timer: OtpTimerView;
   sending: boolean;
   verifying: boolean;
   onSend: () => void;
   onVerify: (code: string) => void;
 }
 
-/** Seconds left until `at`, ticking once a second while there are any. */
-function useSecondsUntil(at: number | null): number {
-  const [now, setNow] = useState(() => Date.now());
-  const left = at ? Math.max(0, Math.ceil((at - now) / 1000)) : 0;
-  useEffect(() => {
-    if (left <= 0) return undefined;
-    const timer = globalThis.setTimeout(() => setNow(Date.now()), 1000);
-    return () => globalThis.clearTimeout(timer);
-  }, [left, now]);
-  return left;
-}
-
 /** Send the root admin a code, then type it. */
-export default function EnvAccessForm({ pending, sending, verifying, onSend, onVerify }: Readonly<Props>) {
+export default function EnvAccessForm({ pending, timer, sending, verifying, onSend, onVerify }: Readonly<Props>) {
   const { t } = useTranslation();
   const schema = useMemo(() => envAccessSchema(t('tech.environment.accessCodeInvalid')), [t]);
   const { control, handleSubmit, reset } = useForm<EnvAccessValues>({
     resolver: zodResolver(schema),
     defaultValues: { code: '' },
   });
-  const resendIn = useSecondsUntil(pending?.resendAt ?? null);
 
   // A new code makes the one typed for the old one meaningless.
   useEffect(() => reset({ code: '' }), [pending?.challengeId, reset]);
@@ -47,10 +35,11 @@ export default function EnvAccessForm({ pending, sending, verifying, onSend, onV
         variant="contained"
         startIcon={<MarkEmailReadIcon />}
         loading={sending}
+        disabled={timer.waiting}
         onClick={onSend}
         data-testid="env-access-send"
       >
-        {t('tech.environment.accessSend')}
+        {timer.resendText(t('tech.environment.accessSend'))}
       </DuncitButton>
     );
   }
@@ -79,11 +68,10 @@ export default function EnvAccessForm({ pending, sending, verifying, onSend, onV
             />
           )}
         />
+        <OtpExpiry clock={timer.clock} />
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ justifyContent: 'flex-end' }}>
-          <DuncitButton variant="text" disabled={resendIn > 0} loading={sending} onClick={onSend}>
-            {resendIn > 0
-              ? t('tech.environment.accessResendIn', { vars: { seconds: resendIn } })
-              : t('tech.environment.accessResend')}
+          <DuncitButton variant="text" disabled={timer.waiting} loading={sending} onClick={onSend}>
+            {timer.resendText(t('tech.environment.accessResend'))}
           </DuncitButton>
           <DuncitButton
             type="submit"

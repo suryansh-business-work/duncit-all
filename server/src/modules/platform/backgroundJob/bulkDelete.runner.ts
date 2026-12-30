@@ -31,9 +31,12 @@ export function scopeFilter(scope: TableScope, window: ScopeWindow): Record<stri
   return { $and: clauses };
 }
 
-/** A find over the scope that honours the table's soft-delete opt-in. */
+/**
+ * A find over the scope that honours the table's soft-delete opt-in. It decides
+ * what is deleted, so it reads MongoDB itself and never the search index.
+ */
 export function findInScope(scope: TableScope, filter: Record<string, unknown>) {
-  const query = scope.model.find(filter);
+  const query = scope.model.find(filter).setOptions({ searchInMongo: true });
   if (scope.includeDeleted) query.setOptions({ includeDeleted: true });
   return query;
 }

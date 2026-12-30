@@ -13,8 +13,8 @@ jest.mock('expo-auth-session', () => ({ exchangeCodeAsync: jest.fn() }));
 
 const mockedHook = jest.mocked(Google.useIdTokenAuthRequest);
 
-/** The G's kit tile is twice the G, so the G itself lands at `socialIconRatio` of the circle. */
-const ROUND_TILE = Math.round((BUTTON_SIZES.lg.height * auth.fit.socialIconRatio) / 0.5);
+/** The G's kit tile is twice the G, so the G itself lands at `socialIconRatio` of the button. */
+const ROUND_TILE = Math.round(BUTTON_SIZES.lg.height * auth.fit.socialIconRatio) * 2;
 
 const ariaLabel = (node: ReactTestInstance): unknown =>
   node.props['aria-label'] ?? node.props.accessibilityLabel;
@@ -29,8 +29,8 @@ beforeEach(() => {
   mockPrompt(jest.fn().mockResolvedValue({ type: 'dismiss' }));
 });
 
-describe('GoogleAuthButton — round variant', () => {
-  it('draws the G alone, sized to the circle, and names the button for a screen reader', () => {
+describe('GoogleAuthButton — icon-only variant', () => {
+  it('draws the G alone, sized to the button, and names the button for a screen reader', () => {
     renderWithProviders(
       <GoogleAuthButton variant="icon" label="Sign in with Google" onIdToken={jest.fn()} />,
     );

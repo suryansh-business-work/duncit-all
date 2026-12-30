@@ -27,6 +27,23 @@ export const UPDATE_DUNCIT_LOGIN_PAGE = gql`
   }
 `;
 
+/** The pictures behind the member app's first-visit intro, in slide order. */
+export const MEMBER_INTRO_SLIDES = gql`
+  query MemberIntroSlides {
+    memberIntroSlides
+  }
+`;
+
+export const UPDATE_MEMBER_INTRO_SLIDES = gql`
+  mutation UpdateMemberIntroSlides($image_urls: [String!]!) {
+    updateMemberIntroSlides(image_urls: $image_urls)
+  }
+`;
+
+export interface MemberIntroSlidesData {
+  memberIntroSlides: string[] | null;
+}
+
 export interface DuncitLoginPageData {
   branding: (DuncitLoginValues & { updated_at?: string | null }) | null;
 }

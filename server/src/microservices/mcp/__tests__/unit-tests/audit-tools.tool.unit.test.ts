@@ -57,10 +57,11 @@ describe('mcp_audit_tools — the catalog', () => {
     // + 24 AiSensy delivery tools: 19 reads, 4 writes (sync, reconcile, replay, retry) and delete_template.
     // + 18 External Lead Discovery tools: 10 reads, 7 writes and strategic_cancel_research.
     // + 8 nearby mapping tools: 3 reads and 5 writes.
+    // + 2 zone readiness tools (read-only): the list of zones and the members of one.
     expect(OPENWA.total).toBeGreaterThan(100);
-    expect(report.total_tools).toBe(107 + OPENWA.total);
-    expect(report.by_kind).toEqual({ CURATED: 94 + OPENWA.total, QUERY: 7, MUTATION: 6 });
-    expect(report.by_risk).toEqual({ READ: 73 + OPENWA.read, WRITE: 29 + OPENWA.write, DESTRUCTIVE: 5 + OPENWA.destructive });
+    expect(report.total_tools).toBe(109 + OPENWA.total);
+    expect(report.by_kind).toEqual({ CURATED: 96 + OPENWA.total, QUERY: 7, MUTATION: 6 });
+    expect(report.by_risk).toEqual({ READ: 75 + OPENWA.read, WRITE: 29 + OPENWA.write, DESTRUCTIVE: 5 + OPENWA.destructive });
   });
 
   it('counts the tools that need a yes and the ones that reach outside Duncit', async () => {
@@ -196,15 +197,15 @@ describe('mcp_audit_tools — scope "mine"', () => {
     // Pods staff cannot open the CRM or Marketing consoles, so the 13 CRM lead tools,
     // the 2 Move leads tools, the 3 Lead Quality V2 tools and the 3 social media tools are hidden too.
     // The OpenWA tools, the 2 Runtime Health tools and the 3 status page tools need the Tech console,
-    // the 24 AiSensy delivery tools need the Communications console and the 26 Strategic Onboarding tools the Onboarding console.
-    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 0, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 82 + OPENWA.total });
+    // the 24 AiSensy delivery tools need the Communications console and the 28 Strategic Onboarding tools the Onboarding console.
+    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 0, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 84 + OPENWA.total });
   });
 
   it('accounts for every tool on a read-only connection', async () => {
     const { mine } = await audit({}, { scopes: READ_ONLY });
     // A write is refused for the connection before its console is asked about (move_crm_leads included).
     const openwaWrites = OPENWA.write + OPENWA.destructive;
-    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 34 + openwaWrites, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 52 + OPENWA.read });
+    expect(mine?.hidden_tools).toEqual({ DISABLED: 0, READ_ONLY_CONNECTION: 34 + openwaWrites, WRITES_DISABLED: 0, NO_PORTAL_ACCESS: 54 + OPENWA.read });
     expect((mine?.usable_tools ?? 0) + Object.values(mine?.hidden_tools ?? {}).reduce((a, b) => a + b, 0)).toBe(catalog.tools.length);
   });
 

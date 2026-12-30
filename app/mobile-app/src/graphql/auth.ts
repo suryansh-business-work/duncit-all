@@ -191,6 +191,8 @@ export const RequestSignupWhatsAppOtpDocument = gql(`
     requestSignupWhatsAppOtp(phone_extension: $ext, phone_number: $num, email: $email) {
       ok
       dev_otp
+      expires_at
+      resend_after_seconds
     }
   }
 `);

@@ -156,6 +156,7 @@ const MEMBER_UPLOADS = [
 ];
 const REPORTING = [
   'reportChatMessage',
+  'reportGig',
   'reportPost',
   'reportProfile',
   'reportTutorial',

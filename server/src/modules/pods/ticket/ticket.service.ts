@@ -26,6 +26,8 @@ import { whatsappService } from '@modules/platform/whatsapp/whatsapp.service';
 import { podImageAssets } from '@modules/platform/whatsapp/whatsapp.assets';
 import type { StoredMedia } from '@utils/media';
 import { sendEmail } from '@services/email/email.service';
+import { enqueue, startWorker } from '@config/queue';
+import { currentEmailSource, withEmailSource } from '@modules/content/emailLog/emailLog.service';
 import { bookingLinkUrl, getUrlConfigs } from '@config/url-configs';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { phoneKey } from '@utils/phone';
@@ -489,9 +491,34 @@ async function pdfFor(t: ITicket): Promise<Buffer> {
  * private note the host keeps — the person it is about is told, and can say
  * something if it is wrong before completion freezes it. Best-effort: the scan
  * at the door is what counts, and a notification failure must never make a host
- * think the guest was not let in.
+ * think the guest was not let in. Queued, so whoever is scanning does not wait
+ * on push, SMTP and WhatsApp for each guest.
  */
 export async function notifyAttendanceMarked(ticket: ITicket): Promise<void> {
+  const job = { ticketId: String(ticket._id), source: currentEmailSource() };
+  if (await enqueue(ATTENDANCE_QUEUE, [{ name: 'marked', data: job }])) return;
+  await sendAttendanceNotice(ticket);
+}
+
+interface AttendanceJob {
+  ticketId: string;
+  source: ReturnType<typeof currentEmailSource>;
+}
+
+const ATTENDANCE_QUEUE = 'attendance-notice';
+
+async function runAttendanceJob({ ticketId, source }: AttendanceJob): Promise<void> {
+  const ticket = await TicketModel.findById(ticketId);
+  if (ticket) await withEmailSource(source, () => sendAttendanceNotice(ticket));
+}
+
+/** Consume the attendance queue in this process (a no-op without REDIS_QUEUE_URL). */
+export function startAttendanceNoticeWorker(): void {
+  startWorker<AttendanceJob>(ATTENDANCE_QUEUE, (job) => runAttendanceJob(job.data), { maxStalledCount: 0 });
+}
+
+/** The notice itself: in-app and push, email, WhatsApp. Never throws. */
+async function sendAttendanceNotice(ticket: ITicket): Promise<void> {
   try {
     const [{ notificationService }, { PodModel }] = await Promise.all([
       import('@modules/engagement/notification/notification.service'),

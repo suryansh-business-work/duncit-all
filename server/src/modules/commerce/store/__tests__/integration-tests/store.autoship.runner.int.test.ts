@@ -199,6 +199,52 @@ describe('storeAutoshipService.runDue — booking a COD cycle', () => {
   });
 });
 
+describe('storeAutoshipService.runDue — one order for one cycle', () => {
+  const ordersOf = (buyer: { _id: unknown }) => PaymentModel.find({ user_id: buyer._id }).lean();
+
+  it('books a due cycle once when two sweeps run at the same moment', async () => {
+    await openStore();
+    const buyer = await seedBuyer();
+    const sub = await seedSub(buyer._id, (await seedProduct())._id);
+
+    await Promise.all([storeAutoshipService.runDue(), storeAutoshipService.runDue()]);
+
+    expect(await ordersOf(buyer)).toHaveLength(1);
+    expect(await StoreSubscriptionModel.findById(sub._id).lean()).toMatchObject({ run_count: 1, run_hold_at: null });
+  });
+
+  it('takes up the order a stopped run had booked, finishes it, and orders again only next time', async () => {
+    await openStore();
+    const buyer = await seedBuyer();
+    const sub = await seedSub(buyer._id, (await seedProduct())._id);
+    await storeAutoshipService.runDue();
+    const [booked] = await ordersOf(buyer);
+    // As if the server had stopped right after booking: the cycle is still due and nobody has noted the order.
+    const due = { next_run_at: new Date(Date.now() - 60_000), run_count: 0, last_order_no: '', run_hold_at: new Date(Date.now() - 20 * 60_000) };
+    await StoreSubscriptionModel.updateOne({ _id: sub._id }, { $set: due });
+    mockSettle.mockClear();
+
+    await storeAutoshipService.runDue();
+
+    expect(await ordersOf(buyer)).toHaveLength(1);
+    expect(mockSettle).toHaveBeenCalledWith(String(booked._id), 'Cash on delivery', 'storeAutoship');
+    expect(await StoreSubscriptionModel.findById(sub._id).lean()).toMatchObject({ run_count: 1, last_order_no: booked.payment_id, run_hold_at: null });
+
+    await StoreSubscriptionModel.updateOne({ _id: sub._id }, { $set: { next_run_at: new Date(Date.now() - 60_000) } });
+    await storeAutoshipService.runDue();
+    expect(await ordersOf(buyer)).toHaveLength(2);
+  });
+
+  it('leaves a cycle alone while another run has it in hand', async () => {
+    await openStore();
+    const buyer = await seedBuyer();
+    const sub = await seedSub(buyer._id, (await seedProduct())._id, { run_hold_at: new Date(Date.now() - 60_000) });
+    await storeAutoshipService.runDue();
+    expect(await ordersOf(buyer)).toHaveLength(0);
+    expect(await StoreSubscriptionModel.findById(sub._id).lean()).toMatchObject({ run_count: 0, failures: 0 });
+  });
+});
+
 describe('storeAutoshipService.runDue — a cycle that cannot be booked', () => {
   const failureOf = async (subId: unknown) => {
     const sub = (await StoreSubscriptionModel.findById(subId).lean())!;

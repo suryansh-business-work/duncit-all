@@ -1,6 +1,7 @@
 import type { AuthUser } from '@context';
 import { effectiveRoleKeys } from '@modules/access/user/effective-roles';
 import { hasPortalAccess } from '@modules/portals/portal.gate';
+import { environmentUrl } from '@modules/platform/portalMode/portalMode.links';
 import { PORTAL_REGISTRY } from '@modules/platform/portalMode/portalMode.registry';
 import { logs } from '@observability/log';
 import type { UserCaller } from '@utils/execute-as-user';
@@ -63,7 +64,7 @@ export function providersFor(roleKeys: readonly string[], request: Pick<SearchRe
 function toGroup(outcome: Extract<ProviderOutcome, { kind: 'ok' }>): SearchGroup {
   const { provider, hits, total } = outcome;
   const portal = portalOf(provider.portal);
-  const base = portal ? trimSlash(portal.url) : '';
+  const base = portal ? trimSlash(environmentUrl(portal.url)) : '';
   return {
     provider: provider.key,
     portal: provider.portal,

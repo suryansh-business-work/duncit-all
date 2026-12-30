@@ -1,25 +1,24 @@
-import { Box, Stack, Typography } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
 import { auth } from '@duncit/auth-tokens';
 import AuthHero from './AuthHero';
-import AuthLogo from './AuthLogo';
 import AuthPodBanner from './AuthPodBanner';
-import TwoToneHeading from './TwoToneHeading';
+import AuthWordmark from './AuthWordmark';
 import { useAuthFit } from '../hooks/useAuthFit';
 
 const FIT = auth.fit;
 
 interface Props {
   title: string;
-  /** The second beat — "back!" in "Welcome back!" — on its own line, in the red text accent. */
+  /** The second half of a two-part title, drawn on the same line. */
   accent?: string;
   /** The line under the heading: what the screen is for, or what the person needs to know. */
   subtitle?: string;
 }
 
 /**
- * The logo-plus-heading block every auth screen opens with: the square logo
- * tile, then a large left-aligned two-line headline whose second beat is red,
- * on the darkened foot of the Branding hero (AuthHero) when there is one.
+ * The name-plus-heading block every auth screen opens with: the red wordmark,
+ * then one left-aligned headline, on the darkened foot of the Branding hero
+ * (AuthHero) when there is one.
  * Sized to the viewport (`useAuthFit`), so a short phone gets a smaller
  * headline instead of a scroll.
  *
@@ -34,19 +33,14 @@ export default function AuthHeading({ title, accent, subtitle }: Readonly<Props>
     <>
       <AuthHero room={size(FIT.heroRoom)} gap={gap}>
         <Stack data-testid="auth-heading" sx={{ alignItems: 'flex-start', gap: `${size(FIT.gap / 2)}px` }}>
-          <AuthLogo size={size(FIT.logoSize)} square />
-          {/* TwoToneHeading has no size prop; the hero size is set here, once. */}
-          <Box
-            sx={{
-              width: '100%',
-              '& .MuiTypography-root': {
-                fontSize: `${size(FIT.titleSize, FIT.titleMinSize)}px`,
-                fontWeight: 800,
-              },
-            }}
+          <AuthWordmark size={size(FIT.titleSize, FIT.titleMinSize)} />
+          <Typography
+            variant="h4"
+            component="h1"
+            sx={{ fontSize: `${size(FIT.titleSize, FIT.titleMinSize)}px`, fontWeight: 800 }}
           >
-            <TwoToneHeading lead={title} trail={accent} trailTone="accent" stacked align="left" />
-          </Box>
+            {accent ? `${title} ${accent}` : title}
+          </Typography>
           {subtitle && (
             <Typography
               data-testid="auth-heading-subtitle"

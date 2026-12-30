@@ -6,6 +6,7 @@ import { Stack, TextField, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { OTP_6, toDigits } from '@duncit/regex';
 import { errorText, fill, type BookingCopy } from '@duncit/earn-meeting';
+import type { ProofTimer } from '@duncit/earn-meeting/react';
 
 interface Props {
   copy: BookingCopy;
@@ -13,12 +14,13 @@ interface Props {
   destination: string;
   /** Echoed by a server with no sender configured (local and test runs only). */
   testCode: string | null;
+  timer: ProofTimer;
   onVerify: (code: string) => Promise<void>;
   onResend: () => void;
 }
 
 /** Type the 6-digit code that was just sent; a wrong one says so and keeps the field. */
-export function CodeEntry({ copy, destination, testCode, onVerify, onResend }: Readonly<Props>) {
+export function CodeEntry({ copy, destination, testCode, timer, onVerify, onResend }: Readonly<Props>) {
   const schema = useMemo(() => z.object({ code: z.string().trim().regex(OTP_6, copy.codeInvalid) }), [copy.codeInvalid]);
   const { control, handleSubmit, setError, formState } = useForm<{ code: string }>({ resolver: zodResolver(schema), defaultValues: { code: '' } });
   const busy = formState.isSubmitting;
@@ -54,12 +56,17 @@ export function CodeEntry({ copy, destination, testCode, onVerify, onResend }: R
           />
         )}
       />
+      {timer.expiryText ? (
+        <Typography variant="caption" role="timer" sx={{ color: 'text.secondary' }}>
+          {timer.expiryText}
+        </Typography>
+      ) : null}
       <Stack direction="row" spacing={1.5} useFlexGap sx={{ flexWrap: 'wrap' }}>
         <DuncitButton type="submit" variant="contained" disabled={busy}>
           {busy ? copy.verifying : copy.verify}
         </DuncitButton>
-        <DuncitButton variant="outlined" onClick={onResend} disabled={busy}>
-          {copy.resend}
+        <DuncitButton variant="outlined" onClick={onResend} disabled={busy || timer.waiting}>
+          {timer.resendText(copy.resend)}
         </DuncitButton>
       </Stack>
     </Stack>

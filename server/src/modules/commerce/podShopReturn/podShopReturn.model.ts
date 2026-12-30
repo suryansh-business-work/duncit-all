@@ -1,6 +1,7 @@
 import { Schema, model, type Document, type Types } from 'mongoose';
 import { orderRefundSchema, type IOrderRefund } from '@modules/commerce/productOrder/productOrder.model';
 import { returnPickupSchema, type IReturnPickup } from '@modules/commerce/shiprocket/returnPickup.schema';
+import { copiedInTransaction } from '@utils/copiedInTransaction';
 
 /**
  * A pod-shop buyer sending partner-brand goods back, inside the return window
@@ -121,6 +122,7 @@ const podShopReturnSchema = new Schema<IPodShopReturn>(
   },
   { collection: 'podshopreturns', timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
+podShopReturnSchema.plugin(copiedInTransaction);
 
 podShopReturnSchema.index({ created_at: -1 });
 podShopReturnSchema.index({ 'items.product_id': 1, status: 1 });

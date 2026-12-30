@@ -4,14 +4,15 @@ jest.mock('@services/email/email.service', () => {
   return Object.fromEntries(
     Object.entries(actual).map(([key, value]) => [
       key,
-      typeof value === 'function' ? jest.fn().mockResolvedValue(undefined) : value,
+      typeof value === 'function' ? jest.fn().mockResolvedValue({}) : value,
     ])
   );
 });
 
 import { Types } from 'mongoose';
 import { UserModel } from '@modules/access/user/user.model';
-import { EMAIL_OTP_MINUTES, hashOtp } from '@modules/access/user/email-otp';
+import { hashOtp } from '@modules/access/user/email-otp';
+import { OtpChallengeModel } from '@modules/platform/otp/otp.model';
 import { contactChangeService } from '../../contactChange.service';
 
 const NEXT = 'riya.new@duncit.com';
@@ -34,23 +35,10 @@ const codeFor = async (user: string, email = NEXT) => {
   return String(res.dev_otp);
 };
 
-/**
- * Push the live code's expiry back so the resend cooldown has elapsed.
- *
- * The cooldown is derived from how much of the code's own TTL is left, so
- * ageing the code IS ageing the send — there is no second timestamp to move.
- */
-const ageTheCode = (user: string, minutesAgo: number) =>
-  UserModel.updateOne(
-    { _id: user },
-    {
-      $set: {
-        'auth.email_change_otp_expires_at': new Date(
-          Date.now() + (EMAIL_OTP_MINUTES - minutesAgo) * 60_000
-        ),
-      },
-    }
-  );
+/** No Redis in this suite, so the live code is the database copy, found by the account. */
+const setOnCode = (user: string, fields: Record<string, Date>) =>
+  OtpChallengeModel.updateOne({ purpose: 'EMAIL_CHANGE', scope: user }, { $set: fields });
+const aMinuteAgo = () => new Date(Date.now() - 61_000);
 
 /**
  * Changing the address Duncit writes to.
@@ -97,10 +85,8 @@ describe('contactChangeService — email', () => {
       const res = await contactChangeService.requestEmailOtp(id(mine), ` ${NEXT.toUpperCase()} `);
 
       expect(res.ok).toBe(true);
-      const saved: any = await UserModel.findById(id(mine))
-        .select('+auth.email_change_pending')
-        .lean();
-      expect(saved.auth.email_change_pending).toBe(NEXT);
+      const saved = await OtpChallengeModel.findOne({ scope: id(mine) }).lean();
+      expect(saved).toMatchObject({ purpose: 'EMAIL_CHANGE', email: NEXT });
     });
 
     it('refuses a second code inside the cooldown', async () => {
@@ -115,7 +101,7 @@ describe('contactChangeService — email', () => {
     it('allows another code once the cooldown has passed', async () => {
       const mine = await account();
       await codeFor(id(mine));
-      await ageTheCode(id(mine), 2);
+      await setOnCode(id(mine), { last_sent_at: aMinuteAgo() });
 
       await expect(contactChangeService.requestEmailOtp(id(mine), NEXT)).resolves.toMatchObject({
         ok: true,
@@ -144,16 +130,16 @@ describe('contactChangeService — email', () => {
 
       await expect(
         contactChangeService.confirmEmailChange(id(mine), NEXT, '123456')
-      ).rejects.toThrow(/otp expired/i);
+      ).rejects.toThrow(/expired — send a new one/i);
     });
 
     it('refuses a code whose window has closed', async () => {
       const mine = await account();
       const otp = await codeFor(id(mine));
-      await ageTheCode(id(mine), EMAIL_OTP_MINUTES + 1);
+      await setOnCode(id(mine), { expires_at: aMinuteAgo() });
 
       await expect(contactChangeService.confirmEmailChange(id(mine), NEXT, otp)).rejects.toThrow(
-        /otp expired/i
+        /expired — send a new one/i
       );
     });
 
@@ -168,11 +154,11 @@ describe('contactChangeService — email', () => {
 
     it('refuses a wrong code', async () => {
       const mine = await account();
-      await codeFor(id(mine));
+      const wrong = (await codeFor(id(mine))) === '000000' ? '111111' : '000000';
 
-      await expect(
-        contactChangeService.confirmEmailChange(id(mine), NEXT, '000000')
-      ).rejects.toThrow(/invalid otp/i);
+      await expect(contactChangeService.confirmEmailChange(id(mine), NEXT, wrong)).rejects.toThrow(
+        /incorrect code/i
+      );
     });
 
     it('refuses an address claimed while the code was in flight', async () => {
@@ -255,7 +241,7 @@ describe('contactChangeService — email', () => {
           null as unknown as string,
           null as unknown as string
         )
-      ).rejects.toThrow(/otp expired/i);
+      ).rejects.toThrow(/expired — send a new one/i);
     });
   });
 
@@ -293,15 +279,16 @@ describe('contactChangeService — email', () => {
 
       await expect(
         contactChangeService.confirmEmailChange(String(legacy), NEXT, '123456')
-      ).rejects.toThrow(/otp expired/i);
+      ).rejects.toThrow(/expired — send a new one/i);
     });
 
-    it('refuses a live code that was never pinned to an address', async () => {
+    it('refuses a code from before the move that was pinned to another address', async () => {
       const mine = await account();
       await UserModel.updateOne(
         { _id: mine._id },
         {
           $set: {
+            'auth.email_change_pending': 'someone.else@duncit.com',
             'auth.email_change_otp_hash': hashOtp('123456'),
             'auth.email_change_otp_expires_at': new Date(Date.now() + 60_000),
           },
@@ -310,7 +297,31 @@ describe('contactChangeService — email', () => {
 
       await expect(
         contactChangeService.confirmEmailChange(id(mine), NEXT, '123456')
-      ).rejects.toThrow(/sent to a different address/i);
+      ).rejects.toThrow(/expired — send a new one/i);
+      expect((await UserModel.findById(mine._id).lean<any>()).auth.email).not.toBe(NEXT);
+    });
+
+    it('still takes a code mailed before the move, once', async () => {
+      const mine = await account();
+      await UserModel.updateOne(
+        { _id: mine._id },
+        {
+          $set: {
+            'auth.email_change_pending': NEXT,
+            'auth.email_change_otp_hash': hashOtp('123456'),
+            'auth.email_change_otp_expires_at': new Date(Date.now() + 60_000),
+          },
+        }
+      );
+
+      await contactChangeService.confirmEmailChange(id(mine), NEXT, '123456');
+
+      const saved: any = await UserModel.findById(mine._id)
+        .select('+auth.email_change_otp_hash +auth.email_change_pending')
+        .lean();
+      expect(saved.auth).toMatchObject({ email: NEXT, is_email_verified: true });
+      expect(saved.auth.email_change_otp_hash).toBeUndefined();
+      expect(saved.auth.email_change_pending).toBeUndefined();
     });
   });
 });

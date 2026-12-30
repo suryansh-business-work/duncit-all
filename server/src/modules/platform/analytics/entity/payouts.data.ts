@@ -10,9 +10,14 @@ import {
 import { WalletWithdrawalModel, type WithdrawalStatus } from '@modules/finance/wallet/wallet.model';
 import { perDay, type CountRow, type Keyed, type Tally } from './aggregates';
 import { inRange, type AnalyticsWindow } from './window';
+import * as sql from './payouts.sql';
+import { periodValues } from './reportSql';
+import { podRows } from './podRows';
+import { reportRows } from '@services/financeDb/financeDb.reports';
 
 /**
- * What the Payouts page reads: withdrawals, Send Money transfers, the payout
+ * What the Payouts page reads, from PostgreSQL while its reports are switched
+ * on (`payouts.sql`) and from MongoDB otherwise: withdrawals, Send Money transfers, the payout
  * audit trail and payment release requests, in stored rupees. Payroll is not
  * read here, and nor are the salaries Finance sends by hand: a transfer pays
  * one named person, so a single one of those is that person's pay.
@@ -55,53 +60,67 @@ export interface OutcomeDay extends CountRow {
 
 const withdrawalDays = (window: AnalyticsWindow) =>
   Promise.all([
-    WalletWithdrawalModel.aggregate<MoneyDay>([
-      { $match: { status: { $in: WITHDRAWAL_STATUSES } } },
-      ...perDay('created_at', window, { value: { $sum: 1 }, amount: { $sum: REQUESTED } }),
-    ]),
-    WalletWithdrawalModel.aggregate<PaidDay>([
-      { $match: { status: 'PAID' } },
-      ...perDay('paid_at', window, {
-        value: { $sum: 1 },
-        amount: { $sum: '$amount' },
-        wait_ms: { $sum: msBetween('created_at', 'paid_at') },
-      }),
-    ]),
-    WalletWithdrawalModel.aggregate<CountRow>([{ $match: { status: 'REJECTED' } }, ...perDay('reviewed_at', window)]),
+    reportRows(['walletwithdrawals'], sql.REQUESTED_DAYS, periodValues(window), () =>
+      WalletWithdrawalModel.aggregate<MoneyDay>([
+        { $match: { status: { $in: WITHDRAWAL_STATUSES } } },
+        ...perDay('created_at', window, { value: { $sum: 1 }, amount: { $sum: REQUESTED } }),
+      ])
+    ),
+    reportRows(['walletwithdrawals'], sql.PAID_DAYS, periodValues(window), () =>
+      WalletWithdrawalModel.aggregate<PaidDay>([
+        { $match: { status: 'PAID' } },
+        ...perDay('paid_at', window, {
+          value: { $sum: 1 },
+          amount: { $sum: '$amount' },
+          wait_ms: { $sum: msBetween('created_at', 'paid_at') },
+        }),
+      ])
+    ),
+    reportRows(['walletwithdrawals'], sql.REJECTED_DAYS, periodValues(window), () =>
+      WalletWithdrawalModel.aggregate<CountRow>([{ $match: { status: 'REJECTED' } }, ...perDay('reviewed_at', window)])
+    ),
   ]);
 
 const transferDays = (window: AnalyticsWindow) =>
-  SendMoneyTransferModel.aggregate<MoneyDay>([
-    { $match: { 'payout.status': 'PAID', ...NOT_SALARY } },
-    ...perDay('payout.completed_at', window, { value: { $sum: 1 }, amount: { $sum: '$amount' } }),
-  ]);
+  reportRows(['sendmoneytransfers'], sql.TRANSFER_DAYS, periodValues(window), () =>
+    SendMoneyTransferModel.aggregate<MoneyDay>([
+      { $match: { 'payout.status': 'PAID', ...NOT_SALARY } },
+      ...perDay('payout.completed_at', window, { value: { $sum: 1 }, amount: { $sum: '$amount' } }),
+    ])
+  );
 
 /** Payouts Razorpay finished, one way or the other: each attempt is one row of the append-only trail. */
 const outcomeDays = (window: AnalyticsWindow) =>
-  PayoutEventModel.aggregate<OutcomeDay>([
-    { $match: { subject_kind: { $in: PAYOUT_KINDS }, action: { $in: ['PAYOUT_PAID', 'PAYOUT_FAILED'] } } },
-    ...perDay('created_at', window, { value: { $sum: 1 }, failed: oneIf('$action', 'PAYOUT_FAILED') }),
-  ]);
+  reportRows(['payoutevents'], sql.OUTCOME_DAYS, periodValues(window), () =>
+    PayoutEventModel.aggregate<OutcomeDay>([
+      { $match: { subject_kind: { $in: PAYOUT_KINDS }, action: { $in: ['PAYOUT_PAID', 'PAYOUT_FAILED'] } } },
+      ...perDay('created_at', window, { value: { $sum: 1 }, failed: oneIf('$action', 'PAYOUT_FAILED') }),
+    ])
+  );
 
 /** Only a release somebody looked at has a review time. */
 const REVIEWED = { $ne: [{ $ifNull: ['$approval_reason', ''] }, AUTO_APPROVED] };
 
 const releaseDays = (window: AnalyticsWindow) =>
   Promise.all([
-    PaymentReleaseModel.aggregate<CountRow>([
-      { $match: { status: { $in: RELEASE_STATUSES } } },
-      ...perDay('created_at', window),
-    ]),
-    PaymentReleaseModel.aggregate<ReviewDay>([
-      { $match: { status: { $in: ['APPROVED', 'REJECTED'] } } },
-      ...perDay('reviewed_at', window, {
-        value: { $sum: 1 },
-        approved: oneIf('$status', 'APPROVED'),
-        rejected: oneIf('$status', 'REJECTED'),
-        reviewed: { $sum: { $cond: [REVIEWED, 1, 0] } },
-        wait_ms: { $sum: { $cond: [REVIEWED, msBetween('created_at', 'reviewed_at'), 0] } },
-      }),
-    ]),
+    reportRows(['paymentreleases'], sql.RAISED_DAYS, periodValues(window), () =>
+      PaymentReleaseModel.aggregate<CountRow>([
+        { $match: { status: { $in: RELEASE_STATUSES } } },
+        ...perDay('created_at', window),
+      ])
+    ),
+    reportRows(['paymentreleases'], sql.REVIEW_DAYS, periodValues(window), () =>
+      PaymentReleaseModel.aggregate<ReviewDay>([
+        { $match: { status: { $in: ['APPROVED', 'REJECTED'] } } },
+        ...perDay('reviewed_at', window, {
+          value: { $sum: 1 },
+          approved: oneIf('$status', 'APPROVED'),
+          rejected: oneIf('$status', 'REJECTED'),
+          reviewed: { $sum: { $cond: [REVIEWED, 1, 0] } },
+          wait_ms: { $sum: { $cond: [REVIEWED, msBetween('created_at', 'reviewed_at'), 0] } },
+        }),
+      ])
+    ),
   ]);
 
 /** Both periods' money-out, one row per day per stream. */
@@ -121,13 +140,20 @@ export interface KindRow extends Keyed {
 
 /** What is waiting right now, whatever the period. */
 export async function loadPayoutsWaiting(now: Date) {
-  const [waiting, due, releases] = await Promise.all([
-    WalletWithdrawalModel.countDocuments({ status: 'PENDING' }),
-    WalletWithdrawalModel.countDocuments({ status: 'PENDING', scheduled_for: { $lte: now } }),
-    PaymentReleaseModel.aggregate<KindRow & Tally>([
-      { $match: { status: 'PENDING' } },
-      { $group: { _id: '$kind', count: { $sum: 1 }, amount: { $sum: '$amount_requested' } } },
-    ]),
+  const [[{ waiting, due }], releases] = await Promise.all([
+    reportRows(['walletwithdrawals'], sql.WITHDRAWALS_WAITING, [now], async () => {
+      const [all, late] = await Promise.all([
+        WalletWithdrawalModel.countDocuments({ status: 'PENDING' }),
+        WalletWithdrawalModel.countDocuments({ status: 'PENDING', scheduled_for: { $lte: now } }),
+      ]);
+      return [{ waiting: all, due: late }];
+    }),
+    reportRows(['paymentreleases'], sql.RELEASES_WAITING, [], () =>
+      PaymentReleaseModel.aggregate<KindRow & Tally>([
+        { $match: { status: 'PENDING' } },
+        { $group: { _id: '$kind', count: { $sum: 1 }, amount: { $sum: '$amount_requested' } } },
+      ])
+    ),
   ]);
   return { waiting, due, releases };
 }
@@ -142,27 +168,35 @@ export interface StateCombo {
 export async function loadPayoutMix(from: Date, to: Date) {
   const range = inRange(from, to);
   const [states, roles, releases, categories] = await Promise.all([
-    WalletWithdrawalModel.aggregate<StateCombo>([
-      { $match: { status: { $in: WITHDRAWAL_STATUSES }, created_at: range } },
-      {
-        $group: {
-          _id: { status: '$status', approval: '$approval_status', payout: '$payout.status' },
-          count: { $sum: 1 },
+    reportRows(['walletwithdrawals'], sql.WITHDRAWAL_STATES, [from, to], () =>
+      WalletWithdrawalModel.aggregate<StateCombo>([
+        { $match: { status: { $in: WITHDRAWAL_STATUSES }, created_at: range } },
+        {
+          $group: {
+            _id: { status: '$status', approval: '$approval_status', payout: '$payout.status' },
+            count: { $sum: 1 },
+          },
         },
-      },
-    ]),
-    WalletWithdrawalModel.aggregate<KindRow>([
-      { $match: { status: 'PAID', paid_at: range } },
-      { $group: { _id: '$withdrawer_role', amount: { $sum: '$amount' } } },
-    ]),
-    PaymentReleaseModel.aggregate<Tally>([
-      { $match: { status: { $in: RELEASE_STATUSES }, created_at: range } },
-      { $group: { _id: '$status', count: { $sum: 1 } } },
-    ]),
-    SendMoneyTransferModel.aggregate<KindRow>([
-      { $match: { 'payout.status': 'PAID', 'payout.completed_at': range, ...NOT_SALARY } },
-      { $group: { _id: '$category', amount: { $sum: '$amount' } } },
-    ]),
+      ])
+    ),
+    reportRows(['walletwithdrawals'], sql.PAID_BY_ROLE, [from, to], () =>
+      WalletWithdrawalModel.aggregate<KindRow>([
+        { $match: { status: 'PAID', paid_at: range } },
+        { $group: { _id: '$withdrawer_role', amount: { $sum: '$amount' } } },
+      ])
+    ),
+    reportRows(['paymentreleases'], sql.RELEASE_STATES, [from, to], () =>
+      PaymentReleaseModel.aggregate<Tally>([
+        { $match: { status: { $in: RELEASE_STATUSES }, created_at: range } },
+        { $group: { _id: '$status', count: { $sum: 1 } } },
+      ])
+    ),
+    reportRows(['sendmoneytransfers'], sql.SENT_BY_CATEGORY, [from, to], () =>
+      SendMoneyTransferModel.aggregate<KindRow>([
+        { $match: { 'payout.status': 'PAID', 'payout.completed_at': range, ...NOT_SALARY } },
+        { $group: { _id: '$category', amount: { $sum: '$amount' } } },
+      ])
+    ),
   ]);
   return { states, roles, releases, categories };
 }
@@ -177,17 +211,19 @@ export interface PodPayoutRow {
 
 /** The ten pods whose approved payouts came to the most. A part-approved release pays what was approved. */
 export const topPaidOutPods = (from: Date, to: Date) =>
-  PaymentReleaseModel.aggregate<PodPayoutRow>([
-    { $match: { status: 'APPROVED', reviewed_at: inRange(from, to) } },
-    {
-      $group: {
-        _id: '$pod_id',
-        title: { $first: '$pod_title' },
-        payouts: { $sum: 1 },
-        requested: { $sum: '$amount_requested' },
-        released: { $sum: { $ifNull: ['$approved_amount', '$amount_requested'] } },
+  podRows('paymentreleases', sql.TOP_PODS, [from, to], () =>
+    PaymentReleaseModel.aggregate<PodPayoutRow>([
+      { $match: { status: 'APPROVED', reviewed_at: inRange(from, to) } },
+      {
+        $group: {
+          _id: '$pod_id',
+          title: { $first: '$pod_title' },
+          payouts: { $sum: 1 },
+          requested: { $sum: '$amount_requested' },
+          released: { $sum: { $ifNull: ['$approved_amount', '$amount_requested'] } },
+        },
       },
-    },
-    { $sort: { released: -1, _id: 1 } },
-    { $limit: 10 },
-  ]);
+      { $sort: { released: -1, _id: 1 } },
+      { $limit: 10 },
+    ])
+  );

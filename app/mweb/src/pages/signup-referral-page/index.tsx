@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { gql } from '@apollo/client';
 import { useMutation } from '@apollo/client/react';
 import { useLocation, useNavigate } from 'react-router';
 import { Alert, Stack, TextField } from '@mui/material';
@@ -10,26 +9,16 @@ import AuthHeading from '../../components/AuthHeading';
 import AuthScreenFrame from '../../components/AuthScreenFrame';
 import { notifySuccess } from '../../components/notify';
 import { useTranslation } from '../../i18n/useTranslation';
+import { APPLY_REFERRAL } from './queries';
 import { parseApiError } from '../../utils/parseApiError';
 import { useWithRedirect } from '../../utils/redirect';
 import { MY_COIN_BALANCE } from '../duncit-coin-page/queries';
 
-const APPLY_REFERRAL = gql`
-  mutation ApplyReferralOnSignup($code: String!) {
-    applyReferralCode(code: $code) {
-      code
-      coins_per_referral
-    }
-  }
-`;
-
 /**
- * The referral question for accounts Google finished on its own.
- *
- * An email signup asks it on the form, where it can be checked before the
- * account exists. Google hands back a finished account instead, so the question
- * gets its own step — skippable, because a signup must never be held hostage to
- * a code the user does not have.
+ * Where a Google or Apple signup lands when its referral code could not be
+ * applied. The account already exists by then (those doors take no code), so
+ * the code can be corrected here — or skipped, because a signup must never be
+ * held hostage to one.
  */
 export default function SignupReferralPage() {
   const { t } = useTranslation();
@@ -61,12 +50,10 @@ export default function SignupReferralPage() {
     <AuthBackground>
       <AuthScreenFrame>
         <Stack data-testid="signup-referral-page" spacing={2}>
-          <Stack sx={{ mb: 1 }}>
-            <AuthHeading
-              title={t('mweb.referral.promptTitle')}
-              subtitle={t('mweb.referral.promptBodyPlain')}
-            />
-          </Stack>
+          <AuthHeading
+            title={t('mweb.referral.promptTitle')}
+            subtitle={t('mweb.referral.promptBodyPlain')}
+          />
 
           <TextField
             data-testid="signup-referral-code"

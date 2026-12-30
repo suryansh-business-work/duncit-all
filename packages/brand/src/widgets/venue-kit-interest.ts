@@ -19,6 +19,8 @@
  */
 import { captchaFieldsFrom, reloadCaptcha, showCaptchaFailure } from '@duncit/captcha';
 import { EMAIL, OTP_6, PHONE_NUMBER_IN, toDigits } from '@duncit/regex';
+import type { OtpTimerCopy } from '@duncit/utils';
+import { mountCodeClock } from './venue-kit-code-clock';
 import { claimRoot, detach, readJson, showError } from './dom';
 import { VenueKitApiError, callVenueKit, type CodeRequest, type SubmitResult, type VENUE_KIT_OPS } from './venue-kit-interest-api';
 
@@ -35,6 +37,8 @@ export interface VenueKitFormCopy {
   emailInvalid: string;
   phoneInvalid: string;
   codeInvalid: string;
+  /** The clocks' sentences; the shipped ones stand in for a page stored without them. */
+  otpTimer?: Partial<OtpTimerCopy>;
 }
 
 /** The +91 the SMS code reaches; the form only takes Indian mobiles. */
@@ -97,6 +101,12 @@ export function mount(root: HTMLElement): void {
   const proofs: { email: string | null; phone: string | null } = { email: null, phone: null };
   const { inputs, panels, notes, captcha, submit: submitButton, error: errBox } = refs;
 
+  const sender = (action: string) => form.querySelector<HTMLButtonElement>(`button[data-vk-action="${action}"]`);
+  const clocks = {
+    email: mountCodeClock(notes.email, sender('send-email'), copy.otpTimer),
+    phone: mountCodeClock(notes.phone, sender('send-phone'), copy.otpTimer),
+  };
+
   const value = (name: (typeof INPUTS)[number]) => inputs[name].value.trim();
   const phone = () => toDigits(value('phone_number'));
   const show = (name: Panel, visible: boolean) => panels[name].toggleAttribute('hidden', !visible);
@@ -117,6 +127,8 @@ export function mount(root: HTMLElement): void {
       button.innerHTML = label;
       button.disabled = false;
       submitButton.disabled = proofs.email === null;
+      clocks.email.draw();
+      clocks.phone.draw();
     }
   }
 
@@ -134,14 +146,28 @@ export function mount(root: HTMLElement): void {
     return code;
   }
 
+  function openEmailCode(): void {
+    inputs.email.readOnly = true;
+    show('email-code', true);
+  }
+
+  function openPhoneCode(): void {
+    inputs.phone_number.readOnly = true;
+    show('phone-code', true);
+  }
+
   async function sendEmailCode(): Promise<void> {
     assertName();
     if (!EMAIL.test(value('email'))) throw new Error(copy.emailInvalid);
     try {
       const result = await call<CodeRequest>('requestEmail', { name: value('name'), email: value('email'), ...captchaFieldsFrom(form) });
-      inputs.email.readOnly = true;
-      show('email-code', true);
+      clocks.email.sent(result);
+      openEmailCode();
       notes.email.textContent = codeNote(copy, copy.emailCodeSent, result, { email: value('email') });
+    } catch (error) {
+      // "Too soon" means a code is already out, so its box opens with the reason beside it.
+      if (clocks.email.refused(error)) openEmailCode();
+      throw error;
     } finally {
       // A captcha code is spent whether the answer was right or wrong.
       reloadCaptcha(form);
@@ -159,9 +185,12 @@ export function mount(root: HTMLElement): void {
 
   async function sendPhoneCode(): Promise<void> {
     assertPhone();
-    const result = await call<CodeRequest>('requestPhone', { email_token: proofs.email, phone_extension: DIAL_CODE, phone_number: phone() });
-    inputs.phone_number.readOnly = true;
-    show('phone-code', true);
+    const result = await call<CodeRequest>('requestPhone', { email_token: proofs.email, phone_extension: DIAL_CODE, phone_number: phone() }).catch((error: unknown) => {
+      if (clocks.phone.refused(error)) openPhoneCode();
+      throw error;
+    });
+    clocks.phone.sent(result);
+    openPhoneCode();
     notes.phone.textContent = codeNote(copy, copy.phoneCodeSent, result, { phone: phone() });
   }
 
@@ -177,6 +206,8 @@ export function mount(root: HTMLElement): void {
   function changeEmail(): void {
     proofs.email = null;
     proofs.phone = null;
+    clocks.email.clear();
+    clocks.phone.clear();
     inputs.email.readOnly = false;
     inputs.phone_number.readOnly = false;
     inputs.verify_phone.checked = false;
@@ -228,6 +259,7 @@ export function mount(root: HTMLElement): void {
     if (!checked && proofs.phone === null) {
       show('phone-code', false);
       inputs.phone_number.readOnly = false;
+      clocks.phone.clear();
     }
   });
 

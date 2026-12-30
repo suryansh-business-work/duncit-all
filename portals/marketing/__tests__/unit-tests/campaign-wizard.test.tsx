@@ -116,7 +116,7 @@ describe('the wizard', () => {
     press('Next');
     expect(await shown('what')).toBeInTheDocument();
     expect(whereabouts()).toBe('/page?step=what');
-    expect(screen.getByRole('heading', { name: 'What', level: 2 })).toHaveFocus();
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'What', level: 2 })).toHaveFocus());
     expect(screen.getByRole('button', { name: 'Keep it' })).toBeInTheDocument();
     press('Back');
     expect(await shown('who')).toBeInTheDocument();

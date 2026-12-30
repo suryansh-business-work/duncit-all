@@ -1,11 +1,15 @@
 import {
+  defaultNearbyView,
   nearbyCentreSourceText,
   nearbyCentreText,
   nearbyCountText,
   nearbyCrmStatus,
+  nearbyLevelText,
   nearbyOwnerText,
   nearbyPdfPlaceText,
   nearbyPdfProblem,
+  nearbyShortText,
+  type NearbyAreaLike,
   type NearbyCentreLike,
 } from '@duncit/utils';
 import { strategicFallbackT as t } from '@duncit/strategic-network';
@@ -53,6 +57,13 @@ export const strategicNearbyDemos: PackageDemo[] = [
     note: 'Set in_progress to false, or clear crm_status for a partner who is not a CRM lead.',
     mock: { crm_status: 'Contacted', crm_tone: 'WARNING', in_progress: true, assigned_to: 'Asha' },
     compute: (mock) => ({ Status: nearbyCrmStatus(t, mock), Owner: nearbyOwnerText(t, mock) || 'nobody' }),
+  }),
+  defineDemo<NearbyAreaLike & { anchor: 'HOST' | 'VENUE' | 'COMMUNITY' }>({
+    id: 'nearby-readiness',
+    title: 'strategic-nearby — is this zone ready to run in',
+    note: 'Raise a count to its target, or change the anchor to VENUE to see what its list opens on.',
+    mock: { anchor: 'HOST', level: 7, levels: 12, hosts: 2, venues: 4, users: 60, target_hosts: 3, target_venues: 3, target_users: 100 },
+    compute: (mock) => ({ Level: nearbyLevelText(t, mock), 'Held back by': nearbyShortText(t, mock), 'List opens on': defaultNearbyView(mock.anchor) }),
   }),
   defineDemo<PdfMock>({
     id: 'nearby-pdf',

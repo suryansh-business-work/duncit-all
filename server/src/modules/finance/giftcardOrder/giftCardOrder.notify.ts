@@ -1,5 +1,5 @@
 import { UserModel } from '@modules/access/user/user.model';
-import { notifyEvent } from '@services/notify/notify.service';
+import { notifyLater } from '@services/notify/notify.service';
 import { getUrlConfigs } from '@config/url-configs';
 import { logs } from '@observability/log';
 import type { GiftCardFulfilmentStatus, IGiftCardOrder } from './giftCardOrder.model';
@@ -64,7 +64,7 @@ export async function notifyGiftCardOrder(order: IGiftCardOrder, event: GiftCard
       .lean();
     const name = user?.profile?.first_name || order.buyer_name || 'there';
     const link = await giftCardOrderUrl(order);
-    await notifyEvent({
+    await notifyLater({
       event,
       entityId: `${String(order._id)}:${event}`,
       user,

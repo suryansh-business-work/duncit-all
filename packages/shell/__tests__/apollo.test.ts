@@ -1,9 +1,10 @@
 import { describe, it, expect, vi } from 'vitest';
+import { gql, type DocumentNode } from '@apollo/client';
 
 // Apollo 4 hands the handler ONE error rather than a networkError/graphQLErrors pair.
 type ErrHandler = (arg: { error?: { message: string } | null }) => void;
 type AuthFn = (op: unknown, ctx: { headers?: Record<string, string> }) => { headers: Record<string, string> };
-type RetryIf = (error: unknown) => boolean;
+type RetryIf = (error: unknown, operation: { query: DocumentNode }) => boolean;
 
 const cap = vi.hoisted(() => ({
   onErrorCb: null as ErrHandler | null,
@@ -150,29 +151,38 @@ describe('createApolloClient', () => {
 
   describe('retryIf', () => {
     const retryIf = () => cap.retryOpts?.attempts.retryIf as RetryIf;
+    const query = { query: gql`query Me { me { user_id } }` };
 
     it('never retries a falsy error', () => {
       createApolloClient({ graphqlUrl: 'u', getToken: () => null });
-      expect(retryIf()(null)).toBe(false);
+      expect(retryIf()(null, query)).toBe(false);
     });
 
     it('retries 5xx and status-0 transport failures', () => {
       createApolloClient({ graphqlUrl: 'u', getToken: () => null });
       const fn = retryIf();
-      expect(fn({ statusCode: 500 })).toBe(true);
-      expect(fn({ statusCode: 0 })).toBe(true);
+      expect(fn({ statusCode: 500 }, query)).toBe(true);
+      expect(fn({ statusCode: 0 }, query)).toBe(true);
     });
 
     it('does not retry auth failures', () => {
       createApolloClient({ graphqlUrl: 'u', getToken: () => null });
       const fn = retryIf();
-      expect(fn({ response: { status: 401 } })).toBe(false);
-      expect(fn({ statusCode: 403 })).toBe(false);
+      expect(fn({ response: { status: 401 } }, query)).toBe(false);
+      expect(fn({ statusCode: 403 }, query)).toBe(false);
     });
 
     it('retries errors without an HTTP status', () => {
       createApolloClient({ graphqlUrl: 'u', getToken: () => null });
-      expect(retryIf()({})).toBe(true);
+      expect(retryIf()({}, query)).toBe(true);
+    });
+
+    it('never retries a mutation, since the write may already have happened', () => {
+      createApolloClient({ graphqlUrl: 'u', getToken: () => null });
+      const fn = retryIf();
+      const mutation = { query: gql`mutation Pay { pay }` };
+      expect(fn({ statusCode: 502 }, mutation)).toBe(false);
+      expect(fn({}, mutation)).toBe(false);
     });
   });
 });

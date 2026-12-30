@@ -18,14 +18,24 @@ const B = 'https://images.pexels.com/b.jpg';
 
 const renderForm = (initial = slides(), extra: Partial<Parameters<typeof StudioLoginForm>[0]> = {}) => {
   const onSubmit = vi.fn().mockResolvedValue(undefined);
-  render(<StudioLoginForm name="Venue Studio" initialValues={initial} saving={false} error={null} onSubmit={onSubmit} {...extra} />);
+  render(
+    <StudioLoginForm
+      intro="Pictures across the top of the Venue Studio sign-in screen."
+      emptyText="No pictures set: the app shows the pictures it ships with."
+      initialValues={initial}
+      saving={false}
+      error={null}
+      onSubmit={onSubmit}
+      {...extra}
+    />,
+  );
   return onSubmit;
 };
 
 const save = () => fireEvent.click(screen.getByTestId('save-studio-login'));
 
 describe('StudioLoginForm', () => {
-  it('names the app and says the shipped pictures show while none are set', () => {
+  it('says what the pictures are for and what shows while none are set', () => {
     renderForm();
     expect(screen.getByText(/top of the Venue Studio sign-in screen/)).toBeInTheDocument();
     expect(screen.getByText('No pictures set: the app shows the pictures it ships with.')).toBeInTheDocument();
@@ -84,6 +94,15 @@ describe('StudioLoginForm', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Move picture 1 down' }));
     save();
     expect(await screen.findByText('A slider takes at most 8 pictures.')).toBeInTheDocument();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it('holds a list to the limit and the test ids it is given', async () => {
+    const onSubmit = renderForm(slides(A, B, A, B), { max: 3, testId: 'member-intro' });
+    expect(screen.getByRole('button', { name: 'Add picture' })).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Move picture 1 down' }));
+    fireEvent.click(screen.getByTestId('save-member-intro'));
+    expect(await within(screen.getByTestId('member-intro-form')).findByText('A slider takes at most 3 pictures.')).toBeInTheDocument();
     expect(onSubmit).not.toHaveBeenCalled();
   });
 

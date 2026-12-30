@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
+import { otpRetryAfterSeconds } from '@duncit/utils';
 import { errorText } from '../api';
 import type { BookingCopy } from '../copy';
+import { useProofTimer } from './useProofTimer';
 import { requestWhatsAppCode, verifyWhatsAppCode } from '../verification';
 
 interface SendState {
@@ -18,12 +20,23 @@ interface SendState {
 export function useWhatsAppProof(graphqlUrl: string, phoneExtension: string, phoneNumber: string, email: string, copy: BookingCopy, onVerified: (whatsappToken: string) => void) {
   const [state, setState] = useState<SendState>({ sending: true, error: null, testCode: null });
 
+  const timer = useProofTimer(copy);
+  const { sent, refused } = timer;
+
   const send = useCallback(() => {
     setState({ sending: true, error: null, testCode: null });
     requestWhatsAppCode(graphqlUrl, { phone_extension: phoneExtension, phone_number: phoneNumber }, email, copy.genericError)
-      .then((testCode) => setState({ sending: false, error: null, testCode }))
-      .catch((error: unknown) => setState({ sending: false, error: errorText(error, copy.genericError), testCode: null }));
-  }, [graphqlUrl, phoneExtension, phoneNumber, email, copy.genericError]);
+      .then((answer) => {
+        sent(answer);
+        setState({ sending: false, error: null, testCode: answer.dev_otp });
+      })
+      .catch((error: unknown) => {
+        refused(error);
+        // "Too soon" means a code went to this number moments ago: show its box, not a dead end.
+        const alreadySent = otpRetryAfterSeconds(error) !== null;
+        setState({ sending: false, error: alreadySent ? null : errorText(error, copy.genericError), testCode: null });
+      });
+  }, [graphqlUrl, phoneExtension, phoneNumber, email, copy.genericError, sent, refused]);
 
   useEffect(send, [send]);
 
@@ -31,5 +44,5 @@ export function useWhatsAppProof(graphqlUrl: string, phoneExtension: string, pho
     onVerified(await verifyWhatsAppCode(graphqlUrl, { phone_extension: phoneExtension, phone_number: phoneNumber }, otp, copy.genericError));
   };
 
-  return { ...state, send, verify, destination: `${phoneExtension} ${phoneNumber}` };
+  return { ...state, timer, send, verify, destination: `${phoneExtension} ${phoneNumber}` };
 }

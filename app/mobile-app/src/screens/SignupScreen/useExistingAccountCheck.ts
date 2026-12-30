@@ -17,9 +17,8 @@ interface ExistingSocialAccount {
 
 /**
  * The signup screen's first question for a Google or Apple credential: is this
- * person already on Duncit? Asked before the policy sheet, so somebody who is
- * gets "log in instead?" rather than a signup that could only end in a refusal
- * after their WhatsApp code was spent.
+ * person already on Duncit? Asked before the consent step, so somebody who is
+ * gets "log in instead?" rather than a signup that could only end in a refusal.
  *
  * "Log me in" carries the credential, unspent, to the login screen — the one
  * place that handles every answer a provider login can get. Nothing is signed
@@ -33,15 +32,15 @@ export function useExistingAccountCheck(onError: (message: string | null) => voi
   // One check at a time: a ref holds within the tick, before the busy flag renders.
   const inFlight = useRef(false);
 
-  /** Runs `onNew` only for a credential nobody on Duncit answers to. */
-  const check = async (credential: SocialCredential, onNew: () => void) => {
+  /** Runs `onNew`, with the address it proved, only for a credential nobody answers to. */
+  const check = async (credential: SocialCredential, onNew: (email: string) => void) => {
     if (inFlight.current) return;
     inFlight.current = true;
     setChecking(true);
     try {
       const status = await socialSignupStatus(credential);
       if (status.exists) setExisting({ credential, email: status.email });
-      else onNew();
+      else onNew(status.email);
     } catch (e) {
       // Nothing is opened on a failed ask: the provider button can be pressed again.
       logs.mobileApp.error('useExistingAccountCheck', 'socialSignupStatus', {

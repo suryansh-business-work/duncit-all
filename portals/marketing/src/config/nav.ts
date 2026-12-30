@@ -1,6 +1,6 @@
 import type { AppNavItem } from '@duncit/shell';
 import { APPROVALS_PATH, COMMENTS_PATH, DM_AUTOMATION_PATH, DM_PATH, FOLLOWERS_PATH, INTEGRATIONS_PATH, SOCIAL_ACCOUNTS_PATH, VIDEO_GENERATION_PATH, dmPath } from '../lib/routes';
-import { CAMPAIGNS_PATH, CAMPAIGN_SETTINGS_PATH, CHANNEL_PATH, mayUseChannel, type SocialChannel } from '../pages/campaigns/channels';
+import { CAMPAIGNS_PATH, CAMPAIGN_SETTINGS_PATH, CHANNEL_PATH, CONSENT_PATH, mayUseChannel, type SocialChannel } from '../pages/campaigns/channels';
 import type { SocialCampaignDeleted } from '../pages/campaigns/social/queries';
 import { APP_OCCASIONS_PATH } from '../pages/occasions-page/paths';
 import { COMPETITORS_ANALYSIS_PATH, COMPETITORS_LIST_PATH, COMPETITORS_PATH, COMPETITORS_SETTINGS_PATH, COMPETITORS_SUGGESTIONS_PATH } from '../pages/competitors/paths';
@@ -113,6 +113,7 @@ const WEBSITE_CAMPAIGNS = leaf('shell.nav.websiteCampaigns', WEBSITE_CAMPAIGNS_P
 const CAMPAIGNS = group('shell.nav.campaigns', 'campaign', [
   leaf('shell.nav.dashboard', CAMPAIGNS_PATH, 'dashboard'),
   leaf('shell.nav.audiences', '/audience', 'personSearch'),
+  leaf('shell.nav.marketingConsent', CONSENT_PATH, 'rule'),
   leaf('shell.nav.emailsCampaign', CHANNEL_PATH.EMAIL, 'email'),
   leaf('shell.nav.whatsappCampaign', CHANNEL_PATH.WHATSAPP, 'whatsapp'),
   group('shell.nav.appCampaign', 'installMobile', [

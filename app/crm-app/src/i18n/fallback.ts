@@ -17,6 +17,7 @@ import {
   MARKETING_BUNDLE,
   MWEB_BUNDLE,
   NOTETAKER_BUNDLE,
+  OTP_TIMER_BUNDLE,
   SESSION_BUNDLE,
   SHELL_BUNDLE,
   SOCIAL_CHATS_BUNDLE,
@@ -62,6 +63,8 @@ export const CRM_FALLBACK: NestedCatalogue = {
   ...STRATEGIC_BUNDLE,
   // notetaker.*: CRM › Note Taker and a lead's Meetings tab, worded as the portal's page (@duncit/notetaker).
   ...NOTETAKER_BUNDLE,
+  // otpTimer.*: how long an emailed code still works, and when another may be asked for.
+  ...OTP_TIMER_BUNDLE,
   // shell.globalSearch.*: the header search's words, shared with the portals' search dialog.
   shell: {
     ...catalogueBranch(SHELL_BUNDLE, 'shell'),

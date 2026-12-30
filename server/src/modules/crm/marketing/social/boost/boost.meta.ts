@@ -10,8 +10,10 @@ import type { BoostCity, BoostFigures, BoostGoal, BoostSegment, SegmentKind } fr
 
 /** Currencies Meta counts in whole units; every other one is sent in hundredths. */
 const WHOLE_UNIT_CURRENCIES: ReadonlySet<string> = new Set(['CLP', 'COP', 'CRC', 'HUF', 'ISK', 'IDR', 'JPY', 'KRW', 'PYG', 'TWD', 'VND']);
-export const minorUnits = (amount: number, currency: string): number =>
-  Math.round(amount * (WHOLE_UNIT_CURRENCIES.has(currency) ? 1 : 100));
+const unitsPer = (currency: string): number => (WHOLE_UNIT_CURRENCIES.has(currency) ? 1 : 100);
+export const minorUnits = (amount: number, currency: string): number => Math.round(amount * unitsPer(currency));
+/** An amount as Meta answers it, back in whole units. */
+export const majorUnits = (amount: number, currency: string): number => amount / unitsPer(currency);
 
 const OBJECTIVES: Record<BoostGoal, { objective: string; optimization: string }> = {
   REACH: { objective: 'OUTCOME_AWARENESS', optimization: 'REACH' },

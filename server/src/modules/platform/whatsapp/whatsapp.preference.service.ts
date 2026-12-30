@@ -3,7 +3,7 @@ import { logs } from '@observability/log';
 import { UserModel } from '@modules/access/user/user.model';
 import { currentEmailSource } from '@modules/content/emailLog/emailLog.service';
 import { MARKETING_WORDING_KEYS, NO_WORDING, marketingWording, type MarketingWordingKey } from '@modules/content/marketingConsent/marketingWording';
-import { REASON_WINDOW_MS, wordingKeyOf, type OptOutReason, type PreferenceTrigger } from '@modules/content/mailPreference/preferenceChange';
+import { NO_PROOF, REASON_WINDOW_MS, wordingKeyOf, type ConsentProof, type OptOutReason, type PreferenceTrigger } from '@modules/content/mailPreference/preferenceChange';
 import { destinationFor } from '@modules/crm/marketing/waCampaign.recipients';
 import {
   WA_EVENTS,
@@ -80,7 +80,8 @@ async function apply(
   categories: readonly string[],
   enabled: boolean,
   trigger: PreferenceTrigger,
-  wordingKey?: MarketingWordingKey
+  wordingKey?: MarketingWordingKey,
+  record?: ConsentProof
 ): Promise<Sheet> {
   const update = enabled
     ? { $pullAll: { opted_out: [...categories] } }
@@ -108,6 +109,7 @@ async function apply(
       source: surface.source,
       source_detail: surface.detail,
       trigger,
+      ...(record ?? NO_PROOF),
       ...(category === 'marketing' ? shown : NO_WORDING),
     }))
   ).catch((error) => logs.server.warn('whatsapp', 'preferenceEvent', { error, destination }));
@@ -137,6 +139,11 @@ export const whatsappPreferenceService = {
     if (!destination || (!optingOut && !START_WORDS.has(word))) return false;
     await apply(destination, null, ['marketing'], !optingOut, 'REPLY_KEYWORD');
     return true;
+  },
+
+  /** A yes or no to marketing that somebody gave the team, kept with its proof. */
+  async record(destination: string, enabled: boolean, record: ConsentProof): Promise<void> {
+    await apply(destination, null, ['marketing'], enabled, 'TEAM_RECORDED', undefined, record);
   },
 
   async mine(userId: string): Promise<Sheet> {

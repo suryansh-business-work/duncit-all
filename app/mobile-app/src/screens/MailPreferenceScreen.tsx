@@ -3,12 +3,14 @@ import { Text, YStack } from 'tamagui';
 
 import { AuthMessagesCard, OptOutReasonCard } from '@/components/comm-preference';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
+import { AddContactButton } from '@/components/contact-change/AddContactButton';
 import { DetailSkeleton } from '@/components/Skeleton';
 import { StackScreen } from '@/components/StackScreen';
 import { MailPreferenceBulkButton, MailPreferenceSection } from '@/components/mail-preference';
 import { useMailPreferences } from '@/hooks/useMailPreferences';
 import { useTranslation } from '@/hooks/useTranslation';
 import { RefreshScrollView } from '@/components/PullToRefresh';
+import { useMeStore } from '@/stores/me.store';
 
 /**
  * Mail Preference — RN twin of mWeb's MailPreferencePage (rule 27): every kind
@@ -23,6 +25,9 @@ export function MailPreferenceScreen() {
   const { t } = useTranslation();
   const state = useMailPreferences();
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const me = useMeStore((s) => s.data?.me ?? null);
+  // A number-only account: there is nothing to prefer until it has an address.
+  const needsEmail = Boolean(me) && !me?.email;
 
   const preference = state.preference;
   const optional = preference?.categories.filter((item) => !item.required) ?? [];
@@ -56,7 +61,7 @@ export function MailPreferenceScreen() {
   );
 
   const failed = state.loadFailed || !preference;
-  const body = failed ? (
+  const loaded = failed ? (
     <YStack flex={1} alignItems="center" justifyContent="center" padding={24}>
       <Text testID="mail-preference-error" role="alert" color="$muted">
         {t('mailPreference.loadFailed')}
@@ -100,6 +105,21 @@ export function MailPreferenceScreen() {
       />
     </RefreshScrollView>
   );
+
+  const addEmail = (
+    <YStack testID="mail-preference-no-email" padding={16} gap={12}>
+      <Text fontSize={14} color="$muted">
+        {t('mweb.profile.addEmailHint')}
+      </Text>
+      <AddContactButton
+        testID="mail-preference-add-email"
+        channel="EMAIL"
+        label={t('mweb.profile.addEmail')}
+        onAdded={state.refetch}
+      />
+    </YStack>
+  );
+  const body = needsEmail ? addEmail : loaded;
 
   return (
     <StackScreen title={t('mailPreference.title')} testID="mail-preference-screen">

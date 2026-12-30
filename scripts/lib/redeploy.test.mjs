@@ -28,7 +28,7 @@ case "$1 $2" in
   "image inspect") [ -f "$(img "$3")" ] || exit 1 ;;
   "image prune"|"system df") ;;
   "inspect --format")
-    case "$3" in *Config.Image*) echo "me/duncit-\${4#duncit-staging-}:staging" ;; *) echo "sha-old" ;; esac
+    case "$3" in *State.Running*) [ -f "$FAKE/stopped" ] && echo false || echo true ;; *Config.Image*) echo "me/duncit-\${4#duncit-staging-}:staging" ;; *) echo "sha-old" ;; esac
     ;;
   "pull "*)
     left="$(cat "$FAKE/quota")"
@@ -78,7 +78,8 @@ function sandbox({ quota = 100 } = {}) {
     return existsSync(file) ? readFileSync(file, 'utf8').trim() : null;
   };
   const records = () => readdirSync(path.join(stack, '.pulled')).sort();
-  return { run, image, records, setQuota };
+  const stopContainers = () => writeFileSync(path.join(root, 'stopped'), '');
+  return { run, image, records, setQuota, stopContainers };
 }
 
 const release = (tag, services, runId = 'run-1') => ({ RELEASE_TAG: tag, SERVICES: services, DEPLOY_RUN_ID: runId });
@@ -113,6 +114,27 @@ describe('deploy/redeploy.sh', () => {
     assert.equal(again.status, 0, again.text);
     assert.deepEqual(again.pulls, ['pull me/duncit-hr:staging-a']);
     for (const s of ['tech', 'crm', 'hr']) assert.equal(box.image(`me/duncit-${s}:staging`), 'new');
+  });
+
+  it('leaves alone, on a retry of the same run, what that run already started', () => {
+    const box = sandbox({ quota: 1 });
+    assert.equal(box.run('redeploy.sh', release('staging-a', 'tech crm')).status, 1);
+    box.setQuota(1);
+    const retry = box.run('redeploy.sh', release('staging-a', 'tech crm'));
+    assert.equal(retry.status, 0, retry.text);
+    assert.match(retry.stdout, /tech: this run has already started it/);
+    assert.ok(!retry.calls.includes('compose up -d --no-deps tech'), retry.calls.join('\n'));
+    assert.ok(retry.calls.includes('compose up -d --no-deps crm'), retry.calls.join('\n'));
+  });
+
+  it('starts a service again when another run started it, or when it has stopped', () => {
+    const box = sandbox();
+    box.run('redeploy.sh', release('staging-a', 'tech', 'run-1'));
+    const next = box.run('redeploy.sh', release('staging-a', 'tech', 'run-2'));
+    assert.ok(next.calls.includes('compose up -d --no-deps tech'), next.calls.join('\n'));
+    box.stopContainers();
+    const retry = box.run('redeploy.sh', release('staging-a', 'tech', 'run-2'));
+    assert.ok(retry.calls.includes('compose up -d --no-deps tech'), retry.calls.join('\n'));
   });
 
   it('downloads an image two containers share only once', () => {

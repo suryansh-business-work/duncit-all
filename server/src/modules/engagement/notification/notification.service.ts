@@ -18,6 +18,7 @@ import { emitNotifyForUsers } from './notification.events';
 import { shownOn, writeInbox } from './notification.inbox';
 import { ensureVapid, pushToBrowsers, pushToPhones, tallyPushes, type PushMessage } from './notification.push';
 import { notificationTextProblem } from './notification.validator';
+import { queuePush } from './notification.push.queue';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 
 export { expoGrouping, type PushMessage } from './notification.push';
@@ -208,13 +209,14 @@ export const notificationService = {
 
     await writeInbox(doc._id, inboxUserIds);
 
-    // Push fan-out (background but we await to record counts).
     // Silent notifications skip web-push entirely — they appear in the
     // in-app inbox only, with no system alert.
+    if (doc.silent) return toPub(doc);
     const pushTargets = input.scope === 'GLOBAL' ? inboxUserIds : userIds;
-    const { delivered, failed } = doc.silent
-      ? { delivered: 0, failed: 0 }
-      : await this.fanOutPush(doc, pushTargets);
+    // A broadcast somebody sent (`sentBy`) answers with its delivery counts, so
+    // it pushes here; a notice the platform raises is queued and nobody waits.
+    if (!sentBy && (await queuePush(String(doc._id), pushTargets))) return toPub(doc);
+    const { delivered, failed } = await this.fanOutPush(doc, pushTargets);
     doc.delivered_count = delivered;
     doc.failed_count = failed;
     await doc.save();

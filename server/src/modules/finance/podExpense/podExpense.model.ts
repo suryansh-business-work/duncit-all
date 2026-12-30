@@ -1,5 +1,6 @@
 import { Schema, model, Types, type Document } from 'mongoose';
 import { EXPENSE_PAYMENT_METHODS, type ExpensePaymentMethod } from '@modules/finance/expense/expense.model';
+import { copiedInTransaction } from '@utils/copiedInTransaction';
 
 /**
  * What Duncit itself spends to put ONE pod on.
@@ -68,6 +69,7 @@ const podExpenseSchema = new Schema<IPodExpense>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
+podExpenseSchema.plugin(copiedInTransaction);
 
 // The drawer always reads one pod's spend newest-first.
 podExpenseSchema.index({ pod_id: 1, date: -1 });

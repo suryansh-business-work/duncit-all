@@ -13,7 +13,7 @@ import CoinRedeemField from './CoinRedeemField';
 import type { CoinRedemption } from './useCoinRedemption';
 import { useTranslation } from '../../i18n/useTranslation';
 import { formatMoney } from './checkoutMath';
-import { CheckoutRequirementsCard, useCheckoutEligibility } from '../../components/checkout-gate';
+import { CheckoutContactGate, useContactGate } from '../../components/checkout-gate';
 import type { DeliveryQuoteStatus } from '@duncit/utils';
 import DeliveryQuoteNotice, { DELIVERY_QUOTE_NOTICE_ID } from './DeliveryQuoteNotice';
 
@@ -49,6 +49,9 @@ interface Props {
   beforePay?: ReactNode;
   /** Whether the bill carries GST; without it the buyer's GSTIN is not asked for. */
   gstCharged?: boolean;
+  /** A pod booking sends a ticket and ships nothing; the shop checkout ships a
+   * parcel, so it asks for the courier's number instead. */
+  isPodBooking?: boolean;
 }
 
 export default function PaymentDetailsCard({
@@ -78,14 +81,14 @@ export default function PaymentDetailsCard({
   onRetryDelivery,
   beforePay = null,
   gstCharged = true,
+  isPodBooking = false,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const discounted = effectiveTotal < total;
-  // The server refuses a payment from an account with no phone or no verified
-  // email. Asking here means the buyer finds out before
+  // The server refuses a payment from an account with neither a verified email
+  // nor a verified WhatsApp number. Asking here means the buyer finds out before
   // filling in a card rather than after.
-  const eligibility = useCheckoutEligibility();
-  const blocked = eligibility.missing.length > 0;
+  const gate = useContactGate(isPodBooking);
   const fieldSx = CHECKOUT_FIELD_SX;
   const selectMenuProps = {
     PaperProps: {
@@ -112,6 +115,7 @@ export default function PaymentDetailsCard({
             contactLoading={contactLoading}
             addressRequired={addressRequired}
             gstCharged={gstCharged}
+            deliveryPhone={!isPodBooking}
           />
           <Divider />
           <CouponField
@@ -137,7 +141,7 @@ export default function PaymentDetailsCard({
               })}
             </Typography>
           )}
-          <CheckoutRequirementsCard missing={eligibility.missing} />
+          <CheckoutContactGate gate={gate} paying={submitting} />
           <DeliveryQuoteNotice status={deliveryStatus} onRetry={onRetryDelivery} />
           {beforePay}
           <DuncitButton
@@ -145,8 +149,8 @@ export default function PaymentDetailsCard({
             variant="contained"
             size="large"
             startIcon={submitting ? <CircularProgress size={18} color="inherit" /> : <LockIcon />}
-            onClick={onSubmit}
-            disabled={submitting || total <= 0 || blocked || deliveryStatus !== 'READY'}
+            onClick={() => gate.beforePay(onSubmit)}
+            disabled={submitting || total <= 0 || gate.blocked || deliveryStatus !== 'READY'}
             aria-describedby={deliveryStatus === 'READY' ? undefined : DELIVERY_QUOTE_NOTICE_ID}
             sx={{ minHeight: 52 }}
           >

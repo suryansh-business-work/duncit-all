@@ -16,7 +16,7 @@ import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@ut
 import { moderationService } from '@modules/moderation/moderation.service';
 import { notificationService } from '@modules/engagement/notification/notification.service';
 import { UserModel } from '@modules/access/user/user.model';
-import { notifyEvent } from '@services/notify/notify.service';
+import { notifyLater } from '@services/notify/notify.service';
 import { transitionEntityId } from '@modules/platform/whatsapp/whatsapp.entity';
 import { idText } from '@modules/commerce/store/store.shared';
 import { sendEmail } from '@services/email/email.service';
@@ -36,6 +36,7 @@ import { InventoryActivityLogModel } from './inventoryActivityLog.model';
 import { InventoryStockMovementModel } from './inventoryStockMovement.model';
 import { ADMIN_RW } from './inventory.roles';
 import { POD_VISIBLE_FILTER } from '@utils/hidden';
+import { roundAmount as round2 } from '@utils/money';
 
 const ECOMM_MANAGER_ROLE = 'ECOMM_MANAGER';
 const SKU_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -932,7 +933,7 @@ export async function notifyProductOwner(
   const brand = product.brand_id
     ? await EcommBrandModel.findById(product.brand_id).select('brand_name').lean()
     : null;
-  await notifyEvent({
+  await notifyLater({
     event,
     entityId,
     user: owner,
@@ -1340,7 +1341,6 @@ export const inventoryService = {
     }
 
     const commissionPct = Math.min(100, Math.max(0, Number(doc.commission_pct) || 0));
-    const round2 = (n: number) => Math.round(n * 100) / 100;
     const linkedPods = await PodModel.countDocuments({ 'product_requests.product_id': doc._id });
 
     return {

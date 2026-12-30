@@ -119,7 +119,7 @@ describe('create', () => {
     expect(defaulted.beneficiary_name).toBe('Asha Host');
   });
 
-  it('refuses a host who is not on the pod, who does not exist, or who has no email', async () => {
+  it('refuses a host who is not on the pod or does not exist', async () => {
     const assigned = await seedHost();
     const outsider = await seedHost();
     const pod = await seedPod({ pod_hosts_id: [assigned._id] });
@@ -130,10 +130,18 @@ describe('create', () => {
     const gone = new Types.ObjectId();
     const ghostPod = await seedPod({ pod_hosts_id: [gone] });
     await expect(svc.create({ ...input, pod_id: ghostPod._id })).rejects.toThrow('Host user not found');
+  });
 
-    const mailless = await UserModel.collection.insertOne({ profile: { first_name: 'No', last_name: 'Mail' } } as never);
-    const mailPod = await seedPod({ pod_hosts_id: [mailless.insertedId] });
-    await expect(svc.create({ ...input, pod_id: mailPod._id })).rejects.toThrow('Host email is missing');
+  it.each([
+    ['a named host', { first_name: 'No', last_name: 'Mail' }, 'No Mail'],
+    ['a host with no name either', {}, 'Host'],
+  ])('raises the payout of %s who joined with a number alone', async (_label, profile, name) => {
+    const { insertedId } = await UserModel.collection.insertOne({ profile } as never);
+    const pod = await seedPod({ pod_hosts_id: [insertedId] });
+
+    const out = await svc.create({ kind: 'HOST_PAYMENT', amount_requested: 250, pod_id: pod._id, evidence_media: media });
+
+    expect(out).toMatchObject({ beneficiary_name: name, beneficiary_email: '', status: 'PENDING' });
   });
 });
 
@@ -186,6 +194,19 @@ describe('review', () => {
     const out = await svc.review(rejected.id, { status: 'REJECTED', approval_reason: 'Duplicate' });
     expect(out).toMatchObject({ status: 'REJECTED', approval_type: null, approved_amount: 0, approval_reason: 'Duplicate', reviewed_by: null });
     expect(await WalletModel.findOne({ user_id: rejected.host._id })).toBeNull();
+  });
+
+  it.each(['APPROVED', 'REJECTED'])('mails nobody when an account with no address is %s', async (status) => {
+    const { insertedId } = await UserModel.collection.insertOne({ profile: { first_name: 'Phone' } } as never);
+    const pod = await seedPod({ pod_hosts_id: [insertedId] });
+    const { id } = await svc.create({ kind: 'HOST_PAYMENT', amount_requested: 200, pod_id: pod._id, evidence_media: media });
+    jest.mocked(sendEmail).mockClear();
+
+    const out = await svc.review(id, { status, approval_reason: 'Checked' });
+
+    expect(out.status).toBe(status);
+    expect(sendEmail).not.toHaveBeenCalled();
+    expect((await WalletModel.findOne({ user_id: insertedId }))?.balance ?? 0).toBe(status === 'APPROVED' ? 200 : 0);
   });
 
   it('still decides the request when the notification email fails, and logs why', async () => {

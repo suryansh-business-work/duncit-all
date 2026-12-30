@@ -16,19 +16,33 @@ export const PREFERENCE_TRIGGERS = [
   'UNSUBSCRIBE_LINK',
   'UNSUBSCRIBE_LINK_ALL',
   'REPLY_KEYWORD',
+  'TEAM_RECORDED',
 ] as const;
 export type PreferenceTrigger = (typeof PREFERENCE_TRIGGERS)[number];
 
 export const OPT_OUT_REASONS = ['TOO_MANY', 'NOT_RELEVANT', 'NEVER_ASKED', 'PRIVACY', 'OTHER'] as const;
 export type OptOutReason = (typeof OPT_OUT_REASONS)[number];
 
-/** The words a yes to marketing answered, by what the person did. A keyword reply answers no words of ours. */
+/** How a yes or no the team recorded was given. */
+export const CONSENT_PROOF_SOURCES = ['FORM', 'EVENT', 'IN_PERSON', 'PHONE_CALL', 'CHAT', 'EMAIL_REPLY', 'OTHER'] as const;
+export type ConsentProofSource = (typeof CONSENT_PROOF_SOURCES)[number];
+
+/** What the team keeps as proof of an answer somebody gave them. */
+export interface ConsentProof {
+  proof_source: ConsentProofSource;
+  proof: string;
+  recorded_by: string;
+}
+
+export const NO_PROOF = { proof_source: '', proof: '', recorded_by: '' } as const;
+
+/** The words a yes to marketing answered, by what the person did. A keyword reply and a team record answer no words of ours. */
 export function wordingKeyOf(
   { trigger, wordingKey }: Pick<PreferenceChange, 'trigger' | 'wordingKey'>,
   switchKey: MarketingWordingKey
 ): MarketingWordingKey | null {
   if (wordingKey) return wordingKey;
-  if (!trigger || trigger === 'REPLY_KEYWORD') return null;
+  if (!trigger || trigger === 'REPLY_KEYWORD' || trigger === 'TEAM_RECORDED') return null;
   return trigger === 'SIGNUP' ? MARKETING_WORDING_KEYS.SIGNUP : switchKey;
 }
 
@@ -41,6 +55,8 @@ export interface PreferenceChange {
   confirm?: boolean;
   /** The words they answered, when they are not the switch's own. */
   wordingKey?: MarketingWordingKey;
+  /** Set only on an answer the team recorded for somebody. */
+  record?: ConsentProof;
 }
 
 /** How long after an opt-out a reason still belongs to it. */
@@ -73,4 +89,5 @@ export function parsePreferenceRef(ref?: string | null): { kind: string; id: str
 export const changeFields = (change: PreferenceChange) => ({
   trigger: change.trigger ?? '',
   ref: cleanPreferenceRef(change.ref),
+  ...(change.record ?? NO_PROOF),
 });

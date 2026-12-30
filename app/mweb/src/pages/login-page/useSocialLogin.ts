@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { useMutation } from '@apollo/client/react';
 import { useNavigate } from 'react-router';
 import {
+  firstGraphQLError,
   openGoogleSignup,
   SOCIAL_AUTH_COPY,
   SOCIAL_NOT_FOUND_CODE,
@@ -73,8 +74,9 @@ export function useSocialLogin(finishLogin: FinishLogin) {
     try {
       const payload = await login(credential);
       if (payload?.token) await finishLogin(payload.token, payload.user);
-    } catch (e: any) {
-      const extensions = e.graphQLErrors?.[0]?.extensions;
+    } catch (e) {
+      // Read through the shared helper: Apollo 4 carries these on `errors`.
+      const extensions = firstGraphQLError(e)?.extensions;
       const email = (extensions?.email as string | undefined) ?? '';
       if (extensions?.code === SOCIAL_NOT_FOUND_CODE[credential.provider]) {
         setInvite((current) =>

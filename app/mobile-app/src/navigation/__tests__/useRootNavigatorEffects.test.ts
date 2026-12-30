@@ -6,6 +6,7 @@ import {
   rememberPendingVenueFeedback,
 } from '@/navigation/pendingVenueFeedback';
 import { useRootNavigatorEffects } from '@/navigation/RootNavigator/useRootNavigatorEffects';
+import { useIntroStore } from '@/stores/intro.store';
 
 const mockNavigate = jest.fn();
 const mockReady = jest.fn(() => true);
@@ -16,12 +17,29 @@ jest.mock('@/navigation/navigationRef', () => ({
   },
 }));
 jest.mock('@/services/short-link-attribution', () => ({ reportJourneyStep: jest.fn() }));
+jest.mock('@/services/secure-storage', () => ({
+  getItem: jest.fn(),
+  setItem: jest.fn(async () => undefined),
+}));
 
 beforeEach(() => {
   jest.clearAllMocks();
   mockReady.mockReturnValue(true);
   consumePendingBooking();
   consumePendingVenueFeedback();
+});
+
+describe('useRootNavigatorEffects — the first-visit slider', () => {
+  it('is over once somebody is signed in, and untouched while nobody is', () => {
+    useIntroStore.setState({ seen: false });
+    const { rerender } = renderHook(
+      ({ token }: { token: string | null }) => useRootNavigatorEffects(token, false),
+      { initialProps: { token: null as string | null } },
+    );
+    expect(useIntroStore.getState().seen).toBe(false);
+    rerender({ token: 'jwt' });
+    expect(useIntroStore.getState().seen).toBe(true);
+  });
 });
 
 describe('useRootNavigatorEffects — links that waited for sign-in', () => {

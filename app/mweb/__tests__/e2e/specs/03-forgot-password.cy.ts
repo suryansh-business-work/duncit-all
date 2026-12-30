@@ -1,17 +1,16 @@
 /// <reference types="cypress" />
 import {
+  continueWith,
   expectNoAccount,
   expectNoTestCode,
   expectPasswordRefused,
   fill,
-  openPasswordStep,
   openSignedOut,
   pressSendCode,
   sendAndReadCode,
   sendCode,
   sessionUser,
   signInWithPassword,
-  waitOutResendCooldown,
   wrongCode,
 } from '../support/account-steps';
 import { runAccount } from '../support/run-account';
@@ -45,7 +44,6 @@ describe('03 Forgot password', { testIsolation: false }, () => {
   const emailTarget = { email: account.email };
   let sessionBeforeReset = '';
   let resetCode = '';
-  let codeSentAt = 0;
 
   it('FP-01 Forgot password? opens the reset, and Send code waits for a valid email', () => {
     // A session opened before the reset, which FP-10 expects to be closed by it.
@@ -53,11 +51,13 @@ describe('03 Forgot password', { testIsolation: false }, () => {
       sessionBeforeReset = token;
     });
     openSignedOut('/login');
-    openPasswordStep();
+    continueWith(account.email);
     cy.byTestId('go-forgot-password').should('have.text', 'Forgot password?').click();
     cy.location('pathname').should('eq', '/forgot-password');
     screen().should('contain.text', 'Forgot password?');
-    cy.byTestId('field-email').type('riya@');
+    // The address typed on /login comes along.
+    cy.byTestId('field-email').should('have.value', account.email);
+    fill('field-email', 'riya@');
     sendButton().should('be.disabled');
     fill('field-email', `nobody-${account.stamp}@example.invalid`);
     sendButton().should('be.enabled');
@@ -72,7 +72,6 @@ describe('03 Forgot password', { testIsolation: false }, () => {
     fill('field-email', account.email);
     sendAndReadCode('PASSWORD_RESET', emailTarget, 'RequestPasswordResetCode', pressSendCode).then((code) => {
       resetCode = code;
-      codeSentAt = Date.now();
     });
     screen().should('contain.text', 'Enter your code');
     expectNoTestCode('recovery-test-code');
@@ -83,17 +82,21 @@ describe('03 Forgot password', { testIsolation: false }, () => {
     recoveryError().should('contain.text', 'Incorrect code — 4 attempts left');
   });
 
-  it('FP-05 Back, then Send code inside 30 seconds, is refused', () => {
+  it('FP-05 Back, then Send code inside 30 seconds, is refused and returns to the code', () => {
     cy.byTestId('recovery-back').should('contain.text', 'Back').click();
     cy.byTestId('field-email').should('have.value', account.email);
     sendCode('RequestPasswordResetCode', pressSendCode);
     recoveryError().invoke('text').should('match', /^Wait \d+s before asking for another code$/);
+    // The code already sent still works, so its box is open again.
+    cy.byTestId('recovery-verify-code').should('be.visible');
   });
 
   it('FP-06 the code opens Create a new password, which will not save a short or mismatched pair', () => {
     // A real clock: the server will not send another code until 30 s after the last.
-    waitOutResendCooldown(codeSentAt);
-    sendAndReadCode('PASSWORD_RESET', emailTarget, 'RequestPasswordResetCode', pressSendCode).then(verifyResetCode);
+    cy.byTestId('recovery-resend', { timeout: 45_000 }).should('have.text', 'Resend code').and('be.enabled');
+    sendAndReadCode('PASSWORD_RESET', emailTarget, 'RequestPasswordResetCode', () => {
+      cy.byTestId('recovery-resend').click();
+    }).then(verifyResetCode);
     screen().should('contain.text', 'Create a new password');
     savePassword().should('be.disabled');
     typeNewPassword('short');

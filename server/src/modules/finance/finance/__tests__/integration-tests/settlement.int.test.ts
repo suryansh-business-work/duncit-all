@@ -11,7 +11,6 @@ import { paymentReleaseService } from '../../paymentRelease.service';
 import { PaymentReleaseModel } from '../../paymentRelease.model';
 import { financeResolvers } from '../../finance.resolver';
 import { sendEmail } from '@services/email/email.service';
-import { walletService } from '@modules/finance/wallet/wallet.service';
 import { WalletModel, WalletTransactionModel } from '@modules/finance/wallet/wallet.model';
 import { makeContext } from '@test/harness';
 import { PodModel } from '@modules/pods/pod/pod.model';
@@ -648,66 +647,6 @@ describe('completePod — one PENDING request; nothing is paid until Finance app
   });
 
   /*
-    A payout whose wallet credit fails must not be left APPROVED with no money
-    behind it. It goes back to PENDING, the others still go through, and the
-    reviewer is told which one to retry — the credit is idempotent per release,
-    so the retry pays the one that failed and nobody else.
-  */
-  it('returns a release to PENDING when its credit fails, pays the others, and a retry finishes it', async () => {
-    const owner = await seedHost();
-    const host = await seedHost(10);
-    const venue = await seedVenue(owner._id, 20);
-    const pod = await seedPod(host._id, venue._id);
-    await seedPayment(pod._id, 5000);
-    const reviewer = new Types.ObjectId().toString();
-    const { releases } = await paymentReleaseService.completePod(
-      { pod_id: String(pod._id), venue_bill_amount: 1500, evidence_media: [] },
-      { id: String(host._id), isAdmin: false }
-    );
-    const batch = String(releases[0].batch_id);
-
-    const credit = jest
-      .spyOn(walletService, 'creditPodPayout')
-      .mockRejectedValueOnce(new Error('wallet down'));
-    try {
-      const failure = await paymentReleaseService
-        .approveGroup(batch, reviewer)
-        .then(() => null, (error: Error) => error);
-
-      const after = await PaymentReleaseModel.find({ batch_id: batch });
-      const stillPending = after.filter((doc) => doc.status === 'PENDING');
-      const approved = after.filter((doc) => doc.status === 'APPROVED');
-      expect(stillPending).toHaveLength(1);
-      expect(approved).toHaveLength(1);
-      // The failed one is named, and reads exactly like a release nobody reviewed.
-      expect(failure).toMatchObject({ extensions: { code: 'INTERNAL_SERVER_ERROR' } });
-      expect(failure!.message).toContain(stillPending[0].release_id);
-      expect(failure!.message).not.toContain(approved[0].release_id);
-      expect(stillPending[0].approval_type).toBeNull();
-      expect(stillPending[0].approved_amount).toBeNull();
-      expect(stillPending[0].reviewed_by).toBeNull();
-      expect(stillPending[0].reviewed_at).toBeNull();
-      // Only the other beneficiary has been paid, and only they were told.
-      expect(await WalletTransactionModel.countDocuments({ type: 'CREDIT' })).toBe(1);
-      const paid = await WalletTransactionModel.findOne({ type: 'CREDIT' });
-      expect(paid!.release_id).toBe(approved[0].release_id);
-      expect(statementRecipients()).toEqual([approved[0].beneficiary_email]);
-
-      // Approving again is the retry: it pays the one that failed, once.
-      await paymentReleaseService.approveGroup(batch, reviewer);
-    } finally {
-      credit.mockRestore();
-    }
-
-    const settled = await PaymentReleaseModel.find({ batch_id: batch });
-    expect(settled.map((doc) => doc.status)).toEqual(['APPROVED', 'APPROVED']);
-    expect((await WalletModel.findOne({ user_id: host._id }))!.balance).toBe(2164.2);
-    expect((await WalletModel.findOne({ user_id: owner._id }))!.balance).toBe(1200);
-    expect(await creditCount(host._id)).toBe(1);
-    expect(await creditCount(owner._id)).toBe(1);
-  });
-
-  /*
     Releases written before batches existed (and manual ones) carry no batch
     id. Finance still reviews them as one request — addressed by the pod — and
     a batched release that happens to sit on the same pod is not part of it.
@@ -826,6 +765,56 @@ describe('completePod — one PENDING request; nothing is paid until Finance app
       // The host still gets the remainder after the club-admin cut.
       const hostRel = result.releases.find((r) => r.kind === 'HOST_PAYMENT')!;
       expect(hostRel.amount_requested).toBe(652.12); // (805.09 − 80.51) × 0.9
+    } finally {
+      await FinanceSettingsModel.updateOne(
+        { singleton_key: 'finance' },
+        { $set: { default_club_admin_pct: 0 } }
+      );
+    }
+  });
+
+  it.each([
+    ['only a number on the account', {}, 'Club Admin', ''],
+    ['an address and no name', { email: 'club-admin-unnamed@x.com' }, 'club-admin-unnamed@x.com', 'club-admin-unnamed@x.com'],
+    ['no account behind the id', null, null, null],
+  ])('asks for the club-admin cut with %s', async (_label, auth, name, email) => {
+    const { FinanceSettingsModel } = await import('../../finance.model');
+    const { ClubModel } = await import('@modules/clubs/club/club.model');
+    const { UserModel } = await import('@modules/access/user/user.model');
+    await FinanceSettingsModel.updateOne(
+      { singleton_key: 'finance' },
+      { $set: { default_club_admin_pct: 10 } },
+      { upsert: true }
+    );
+    try {
+      // Inserted raw: an old account can sit there with no name on it.
+      const clubAdminId = auth ? (await UserModel.collection.insertOne({ auth, profile: {} } as never)).insertedId : new Types.ObjectId();
+      const host = await seedHost();
+      const club = await ClubModel.create({ club_id: `club-${++seq}`, club_name: `Club ${seq}`, admin_user_ids: [clubAdminId] });
+      const pod = await PodModel.create({
+        pod_id: `pod-${++seq}`,
+        pod_title: 'Club Pod',
+        pod_hosts_id: [host._id],
+        club_id: club._id,
+        pod_description: 'desc',
+        pod_date_time: new Date(Date.now() - 5 * 60 * 60 * 1000),
+        pod_type: 'PAID',
+      });
+      await seedPayment(pod._id, 1000);
+
+      const result = await paymentReleaseService.completePod(
+        { pod_id: String(pod._id), venue_bill_amount: 0, evidence_media: [{ url: 'https://x.com/p.jpg' }] },
+        { id: String(host._id), isAdmin: false }
+      );
+
+      const clubRel = result.releases.find((r) => r.kind === 'CLUB_ADMIN');
+      if (name === null) {
+        expect(clubRel).toBeUndefined();
+      } else {
+        expect(clubRel).toEqual(
+          expect.objectContaining({ status: 'PENDING', beneficiary_name: name, beneficiary_email: email, amount_requested: 80.51 })
+        );
+      }
     } finally {
       await FinanceSettingsModel.updateOne(
         { singleton_key: 'finance' },

@@ -156,42 +156,61 @@ function assertNotSealed(userId: IdLike): void {
   if (isAccountLocked(String(userId ?? ''))) throw invalidCredentials();
 }
 
-/** What signup writes besides the form: the password door hashes one; the
- * website's meeting booking proved the mailbox with a code and sets none. */
+/** Which door to send somebody to when their account never set a password. */
+function passwordlessMessage(user: any): string {
+  if (user.auth?.google_id) return 'This account uses Google sign-in. Continue with Google.';
+  if (user.auth?.apple_id) return 'This account uses Apple sign-in. Continue with Apple.';
+  return 'This account has no password. Sign in with a one-time code.';
+}
+
+/** What signup writes besides the form: the password door hashes one; a
+ * provider door links its id; the website's meeting booking proved the mailbox
+ * with a code and sets neither. */
 interface SignupCredentials {
   password?: string;
   emailVerified: boolean;
 }
 
-/** The one body every signup door that collects a WhatsApp proof runs. */
-async function createSignupAccount(
-  input: Omit<RegisterDTO, 'password'>,
-  acceptance: PolicyAcceptanceIntent | undefined,
-  credentials: SignupCredentials
-) {
-  if (isPlaceholderPhone(input.phone_number)) {
-    throw new GraphQLError('Invalid phone number', { extensions: { code: 'BAD_USER_INPUT' } });
-  }
-  const existing = await UserModel.findOne({ 'auth.email': input.email });
-  if (existing) {
-    throw new GraphQLError('Email already in use', { extensions: { code: 'CONFLICT' } });
-  }
-  /*
-    Signup always carries a number, so this always runs. It looks at BOTH
-    fields a number can live in: the tick box decides which one it is written
-    to, and a number that is somebody's WhatsApp number is just as taken as
-    one that is their mobile — `accountFor` matches either, so letting two
-    accounts share one would leave the phone doors picking between them.
+/** A number as the signup form proves it: the dial code, the digits and the proof. */
+interface SignupPhone {
+  extension: string;
+  number: string;
+  token: string;
+}
 
-    It is still a friendlier read of the rule the unique index enforces on
-    auth.phone; registerDuplicateError catches the race that gets past here.
-  */
+/** The number a signup sent, or null for an email-only one (the validator sends all three or none). */
+function signupPhoneOf(
+  input: Pick<RegisterDTO, 'phone_number' | 'phone_extension' | 'whatsapp_token'>
+): SignupPhone | null {
+  if (!input.phone_number) return null;
+  return {
+    extension: input.phone_extension ?? '',
+    number: input.phone_number,
+    token: input.whatsapp_token ?? '',
+  };
+}
+
+/**
+ * Refuse a taken number, then spend the proof that it answered.
+ *
+ * Looks at BOTH fields a number can live in: the tick box decides which one it
+ * is written to, and a number that is somebody's WhatsApp number is just as
+ * taken as one that is their mobile — `accountFor` matches either, so letting
+ * two accounts share one would leave the phone doors picking between them. It
+ * is a friendlier read of the rule the unique index enforces on auth.phone;
+ * registerDuplicateError catches the race that gets past here.
+ *
+ * The proof is redeemed here rather than on a later screen: an account created
+ * first and verified afterwards survives every way of leaving that screen.
+ * Spent immediately — single use is what stops one proof opening two accounts.
+ */
+async function claimSignupPhone({ extension, number, token }: SignupPhone) {
   const phoneExists = await UserModel.findOne({
     $or: [
-      { 'auth.phone.number': input.phone_number, 'auth.phone.extension': input.phone_extension },
+      { 'auth.phone.number': number, 'auth.phone.extension': extension },
       {
-        'communication.whatsapp.number': input.phone_number,
-        'communication.whatsapp.extension': input.phone_extension,
+        'communication.whatsapp.number': number,
+        'communication.whatsapp.extension': extension,
       },
     ],
   });
@@ -201,49 +220,71 @@ async function createSignupAccount(
       { extensions: { code: 'CONFLICT' } }
     );
   }
-  /*
-    The number has to have answered before any of this exists.
-
-    Redeemed here rather than checked on a later screen: an account created
-    first and verified afterwards is an account that survives every way of
-    leaving that screen, which is exactly what this door used to do. Spent
-    immediately after — single use is what stops one proof opening two
-    accounts, and it has to be true before anything is written.
-  */
-  const proof = await whatsappAuthService.redeemSignupProof(
-    input.whatsapp_token,
-    input.phone_extension,
-    input.phone_number
-  );
+  const proof = await whatsappAuthService.redeemSignupProof(token, extension, number);
   await whatsappAuthService.spendSignupProof(proof);
+}
+
+/**
+ * The stored account for a signup. The number the form collects is the WhatsApp
+ * one — that is what its label says and what the code just proved — so it is
+ * always recorded there, verified. Whether it is ALSO the mobile number is the
+ * tick box's answer, and the only thing that writes auth.phone: unticked, the
+ * profile phone stays blank rather than being guessed. An email-only signup
+ * records neither.
+ */
+function signupDoc(
+  input: { whatsapp_is_mobile?: boolean; [field: string]: unknown },
+  phone: SignupPhone | null,
+  credentials: SignupCredentials & {
+    passwordHash?: string;
+    googleId?: string;
+    appleId?: string;
+    username?: string;
+  }
+) {
+  const alsoMobile = input.whatsapp_is_mobile !== false;
+  const shaped = shapeUserDoc(
+    { ...input, phone_number: alsoMobile ? (phone?.number ?? '') : '' },
+    {
+      passwordHash: credentials.passwordHash,
+      googleId: credentials.googleId,
+      appleId: credentials.appleId,
+      emailVerified: credentials.emailVerified,
+      username: credentials.username,
+      phoneVerified: alsoMobile,
+    }
+  );
+  if (!phone) return shaped;
+  return {
+    ...shaped,
+    communication: {
+      whatsapp: { extension: phone.extension, number: phone.number, verified_at: new Date() },
+    },
+  };
+}
+
+/** The one body every signup door of the form runs. */
+async function createSignupAccount(
+  input: Omit<RegisterDTO, 'password'>,
+  acceptance: PolicyAcceptanceIntent | undefined,
+  credentials: SignupCredentials
+) {
+  const phone = signupPhoneOf(input);
+  if (phone && isPlaceholderPhone(phone.number)) {
+    throw new GraphQLError('Invalid phone number', { extensions: { code: 'BAD_USER_INPUT' } });
+  }
+  if (input.email && (await UserModel.findOne({ 'auth.email': input.email }))) {
+    throw new GraphQLError('Email already in use', { extensions: { code: 'CONFLICT' } });
+  }
+  if (phone) await claimSignupPhone(phone);
 
   const passwordHash = credentials.password ? await bcrypt.hash(credentials.password, 10) : undefined;
   let created: InstanceType<typeof UserModel>;
   try {
     const username = await nextFreeUsername(input.first_name, input.last_name);
-    /*
-      The number the form collects is the WhatsApp one — that is what its
-      label says and what the code just proved — so it is always recorded
-      there, verified. Whether it is ALSO the mobile number is the tick box's
-      answer, and the only thing that writes auth.phone: unticked, the profile
-      phone stays blank rather than being guessed from a number the person
-      said was different.
-    */
-    const alsoMobile = input.whatsapp_is_mobile !== false;
-    const doc = {
-      ...shapeUserDoc(
-        { ...input, phone_number: alsoMobile ? input.phone_number : '' },
-        { passwordHash, emailVerified: credentials.emailVerified, username, phoneVerified: alsoMobile }
-      ),
-      communication: {
-        whatsapp: {
-          extension: input.phone_extension,
-          number: input.phone_number,
-          verified_at: new Date(),
-        },
-      },
-    };
-    created = await UserModel.create(doc);
+    created = await UserModel.create(
+      signupDoc(input, phone, { ...credentials, passwordHash, username })
+    );
     await UserRoleModel.create({
       user_id: created._id,
       role: 'USER',
@@ -254,7 +295,8 @@ async function createSignupAccount(
     throw error;
   }
 
-  await welcomeNewAccount(created, 'register');
+  // A phone-only account has no mailbox, so there is no welcome mail to record as failed.
+  await welcomeNewAccount(created, 'register', { mail: !!input.email });
   await recordSignupAcceptance(created, 'SIGNUP_FORM', acceptance);
   await applySignupMarketingChoice(created, acceptance?.marketing_opt_in === true);
   await userAuditService.recordCreate(String(created._id), created);
@@ -297,9 +339,7 @@ export const userAuthMethods = {
     if (!user) throw invalidCredentials();
     const stored = (user as any).auth?.password as string | undefined;
     if (!stored) {
-      throw new GraphQLError('This account uses Google sign-in. Continue with Google.', {
-        extensions: { code: 'UNAUTHENTICATED' },
-      });
+      throw new GraphQLError(passwordlessMessage(user), { extensions: { code: 'UNAUTHENTICATED' } });
     }
     const ok = await bcrypt.compare(input.password, stored);
     if (!ok) throw invalidCredentials();
@@ -714,25 +754,19 @@ export const userAuthMethods = {
     const spec = SOCIAL_PROVIDERS[provider];
     const info = await spec.verify(input.id_token);
     const email = info.email;
-    if (isPlaceholderPhone(input.phone_number)) {
-      throw new GraphQLError('Invalid phone number', { extensions: { code: 'BAD_USER_INPUT' } });
+    const phone = signupPhoneOf(input);
+    if (phone) {
+      if (isPlaceholderPhone(phone.number)) {
+        throw new GraphQLError('Invalid phone number', { extensions: { code: 'BAD_USER_INPUT' } });
+      }
+      /*
+        A number sent is proved exactly as on the email door. Redeemed and spent
+        BEFORE the transaction: an account whose number is verified afterwards is
+        an account that can skip the step.
+      */
+      const proof = await whatsappAuthService.redeemSignupProof(phone.token, phone.extension, phone.number);
+      await whatsappAuthService.spendSignupProof(proof);
     }
-    /*
-      The same proof the email door spends, for the same reason: a provider
-      credential says which mailbox somebody holds and nothing about how to
-      reach them. Redeemed and spent BEFORE the transaction — an account whose
-      number is verified afterwards is an account that can skip the step.
-    */
-    const proof = await whatsappAuthService.redeemSignupProof(
-      input.whatsapp_token,
-      input.phone_extension,
-      input.phone_number
-    );
-    await whatsappAuthService.spendSignupProof(proof);
-    // Unticked, the profile phone stays blank on purpose — the person said
-    // their mobile number is a different one. The WhatsApp number is written
-    // either way, below.
-    const alsoMobile = input.whatsapp_is_mobile !== false;
     let created: any = null;
     const session = await UserModel.db.startSession();
     try {
@@ -751,18 +785,17 @@ export const userAuthMethods = {
         // Both fields a number can live in, exactly as the email door checks:
         // one number on two accounts leaves the three phone doors picking
         // between them.
-        const phoneExists = await UserModel.findOne({
-          $or: [
-            {
-              'auth.phone.number': input.phone_number,
-              'auth.phone.extension': input.phone_extension,
-            },
-            {
-              'communication.whatsapp.number': input.phone_number,
-              'communication.whatsapp.extension': input.phone_extension,
-            },
-          ],
-        }).session(session);
+        const phoneExists =
+          phone &&
+          (await UserModel.findOne({
+            $or: [
+              { 'auth.phone.number': phone.number, 'auth.phone.extension': phone.extension },
+              {
+                'communication.whatsapp.number': phone.number,
+                'communication.whatsapp.extension': phone.extension,
+              },
+            ],
+          }).session(session));
         if (phoneExists) {
           throw new GraphQLError(
             'This phone number is already registered. Please use a different number or login.',
@@ -773,34 +806,25 @@ export const userAuthMethods = {
         const username = await nextFreeUsername(first, last);
         const docs = await UserModel.create(
           [
-            {
-              ...shapeUserDoc(
-                {
-                  first_name: first,
-                  last_name: last,
-                  email,
-                  phone_number: alsoMobile ? input.phone_number : '',
-                  phone_extension: input.phone_extension,
-                  dob: input.dob,
-                  city: input.city ?? null,
-                  zone: input.zone ?? null,
-                  profile_photo: info.picture || undefined,
-                },
-                {
-                  ...(provider === 'GOOGLE' ? { googleId: info.sub } : { appleId: info.sub }),
-                  emailVerified: true,
-                  username,
-                  phoneVerified: alsoMobile,
-                }
-              ),
-              communication: {
-                whatsapp: {
-                  extension: input.phone_extension,
-                  number: input.phone_number,
-                  verified_at: new Date(),
-                },
+            signupDoc(
+              {
+                first_name: first,
+                last_name: last,
+                email,
+                phone_extension: input.phone_extension,
+                whatsapp_is_mobile: input.whatsapp_is_mobile,
+                dob: input.dob,
+                city: input.city ?? null,
+                zone: input.zone ?? null,
+                profile_photo: info.picture || undefined,
               },
-            },
+              phone,
+              {
+                ...(provider === 'GOOGLE' ? { googleId: info.sub } : { appleId: info.sub }),
+                emailVerified: true,
+                username,
+              }
+            ),
           ],
           { session }
         );

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import * as WebBrowser from 'expo-web-browser';
 import { Spinner, Text, XStack } from 'tamagui';
-import { auth } from '@duncit/auth-tokens';
+import { auth, radii } from '@duncit/auth-tokens';
 import { BUTTON_SIZES, PRESS_STYLE } from '@duncit/buttons-native';
 import type { SocialCredential } from '@duncit/utils';
 
@@ -15,8 +15,8 @@ import { appleRouteForPlatform, signInWithApple } from './appleSignIn';
 // hands its URL back to the page that opened it.
 WebBrowser.maybeCompleteAuthSession();
 
-/** The round button's logo: `socialIconRatio` of the circle, so it reads at a glance. */
-const ROUND_ICON = Math.round(BUTTON_SIZES.lg.height * auth.fit.socialIconRatio);
+/** The logo-only button's mark: `socialIconRatio` of its height, so it reads at a glance. */
+const ICON_ONLY_SIZE = Math.round(BUTTON_SIZES.lg.height * auth.fit.socialIconRatio);
 
 export interface AppleAuthButtonProps {
   /** Sign in on the login screen, sign up on signup. */
@@ -25,7 +25,7 @@ export interface AppleAuthButtonProps {
   loading?: boolean;
   onCredential: (credential: SocialCredential) => void;
   onError: (message: string) => void;
-  /** Apple's labelled pill (default), or a round logo-only button for a row of providers. */
+  /** Apple's labelled pill (default), or a logo-only button sharing a row of providers. */
   variant?: 'pill' | 'icon';
 }
 
@@ -64,7 +64,7 @@ export function AppleAuthButton({
   if (!configured) return null;
 
   const busy = prompting || loading === true;
-  const round = variant === 'icon';
+  const iconOnly = variant === 'icon';
   const text = busy ? t('mweb.auth.appleConnecting') : label;
 
   const press = () => {
@@ -84,17 +84,18 @@ export function AppleAuthButton({
       role="button"
       aria-disabled={busy}
       aria-busy={busy}
-      // The round button has no visible words, so it is named for a reader.
-      aria-label={round ? text : undefined}
+      // The logo-only button has no visible words, so it is named for a reader.
+      aria-label={iconOnly ? text : undefined}
       tabIndex={0}
       disabled={busy}
       onPress={press}
       alignItems="center"
       justifyContent="center"
       gap={12}
-      width={round ? BUTTON_SIZES.lg.height : '100%'}
+      flex={iconOnly ? 1 : undefined}
+      width={iconOnly ? undefined : '100%'}
       height={BUTTON_SIZES.lg.height}
-      borderRadius={BUTTON_SIZES.lg.borderRadius}
+      borderRadius={iconOnly ? radii.lg : BUTTON_SIZES.lg.borderRadius}
       // Apple's own contrast: the theme's ink as the fill, its ground as the
       // label — black on a light theme, white on a dark one.
       backgroundColor="$color"
@@ -106,11 +107,11 @@ export function AppleAuthButton({
       ) : (
         <Ionicons
           name="logo-apple"
-          size={round ? ROUND_ICON : BUTTON_SIZES.lg.iconSize}
+          size={iconOnly ? ICON_ONLY_SIZE : BUTTON_SIZES.lg.iconSize}
           color={colors.background}
         />
       )}
-      {round ? null : (
+      {iconOnly ? null : (
         <Text fontSize={16} fontWeight="600" color="$background">
           {text}
         </Text>

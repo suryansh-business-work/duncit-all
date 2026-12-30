@@ -32,6 +32,24 @@ const centreSchema = new Schema(
 
 const count = { type: Number, default: 0 } as const;
 
+/** Who is inside the radius, counted when the list was made. */
+const areaSchema = new Schema(
+  {
+    hosts: { type: Number, required: true },
+    venues: { type: Number, required: true },
+    host_leads: { type: Number, required: true },
+    venue_leads: { type: Number, required: true },
+    users: { type: Number, required: true },
+    booked_users: { type: Number, required: true },
+    selected_users: { type: Number, required: true },
+    city_only_users: { type: Number, required: true },
+    city_only_city: { type: String, default: '' },
+    level: { type: Number, required: true },
+    counted_at: { type: Date, required: true },
+  },
+  { _id: false }
+);
+
 const mapSchema = new Schema(
   {
     anchor_id: { type: String, required: true, unique: true },
@@ -40,6 +58,7 @@ const mapSchema = new Schema(
     radius_km: { type: Number, default: MAP_LIMITS.radiusKm.default },
     types: { type: [String], enum: NEARBY_TYPES, default: () => [...NEARBY_TYPES] },
     category_ids: { type: [String], default: [] },
+    area: { type: areaSchema, default: null },
     total: count,
     /** True when one type had more records in reach than a mapping keeps. */
     truncated: { type: Boolean, default: false },
@@ -110,6 +129,9 @@ const settingsSchema = new Schema(
     /** HH:mm in the time zone set in Admin. */
     run_time: { type: String, default: MAP_LIMITS.runTime },
     default_radius_km: { type: Number, default: MAP_LIMITS.radiusKm.default },
+    target_hosts: { type: Number, default: MAP_LIMITS.targets.hosts },
+    target_venues: { type: Number, default: MAP_LIMITS.targets.venues },
+    target_users: { type: Number, default: MAP_LIMITS.targets.users },
     next_run_at: { type: Date, default: null },
     /** The run in progress; null between runs. */
     run_id: { type: String, default: null },
@@ -133,6 +155,7 @@ type Lean<T> = T & { _id: unknown; created_at: Date; updated_at: Date };
 export type StoredFactor = InferSchemaType<typeof factorSchema>;
 export type MapCentre = InferSchemaType<typeof centreSchema>;
 export type MapRoute = InferSchemaType<typeof routeSchema>;
+export type MapArea = InferSchemaType<typeof areaSchema>;
 export type MapDoc = Lean<InferSchemaType<typeof mapSchema>>;
 export type MatchDoc = Lean<Omit<InferSchemaType<typeof matchSchema>, 'breakdown'> & { breakdown: StoredFactor[] }>;
 export type MapSettingsDoc = Lean<InferSchemaType<typeof settingsSchema>>;

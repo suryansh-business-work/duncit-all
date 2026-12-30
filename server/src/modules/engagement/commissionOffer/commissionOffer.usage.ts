@@ -4,12 +4,14 @@
  * with what it cost Duncit when the pod settles.
  *
  * `member.pods_used` is the counter the limit is enforced on. It only moves
- * through a conditional $inc beside a usage row, so two pods created in the
- * same second can never both take the last use.
+ * through a conditional $inc in one transaction with a usage row, so two pods
+ * created in the same second can never both take the last use, and a stop half
+ * way never leaves a use counted that no pod holds.
  */
-import { Types } from 'mongoose';
+import { Types, type ClientSession } from 'mongoose';
 import { GraphQLError } from 'graphql';
 import { logs } from '@observability/log';
+import { withTransaction } from '@utils/mongoTransaction';
 import { CommissionOfferMemberModel, CommissionOfferModel, CommissionOfferUsageModel, type ICommissionOfferUsage } from './commissionOffer.model';
 import { offersForNextPod, type LiveCommissionOffer, type OfferParties } from './commissionOffer.live';
 import {
@@ -44,26 +46,29 @@ export const toStoredOffer = (offer: PodCommissionOffer): StoredPodOffer => ({
 });
 
 /** Take one use off a member, only while one is left. */
-async function takeUse(memberId: unknown, podsLimit: number): Promise<boolean> {
+async function takeUse(memberId: unknown, podsLimit: number, session?: ClientSession): Promise<boolean> {
   const taken = await CommissionOfferMemberModel.updateOne(
     { _id: memberId, status: 'ACTIVE', pods_used: { $lt: podsLimit } },
-    { $inc: { pods_used: 1 } }
+    { $inc: { pods_used: 1 } },
+    { session }
   );
   return taken.modifiedCount === 1;
 }
 
-const giveUseBack = (memberId: unknown) =>
-  CommissionOfferMemberModel.updateOne({ _id: memberId, pods_used: { $gt: 0 } }, { $inc: { pods_used: -1 } });
+const giveUseBack = (memberId: unknown, session?: ClientSession) =>
+  CommissionOfferMemberModel.updateOne({ _id: memberId, pods_used: { $gt: 0 } }, { $inc: { pods_used: -1 } }, { session });
 
 /** One offer claimed for one pod, or false when its last use went elsewhere first. */
 async function claimOne(podId: Types.ObjectId, podTitle: string, offer: LiveCommissionOffer): Promise<boolean> {
-  if (!(await takeUse(offer.member_id, offer.pods_limit))) return false;
+  const { name: _name, ...stored } = toStoredOffer(offer);
   try {
-    const { name: _name, ...stored } = toStoredOffer(offer);
-    await CommissionOfferUsageModel.create({ ...stored, pod_id: podId, pod_title: podTitle, reserved_at: new Date() });
-    return true;
+    return await withTransaction(async (session) => {
+      if (!(await takeUse(offer.member_id, offer.pods_limit, session))) return false;
+      await CommissionOfferUsageModel.create([{ ...stored, pod_id: podId, pod_title: podTitle, reserved_at: new Date() }], { session });
+      return true;
+    });
   } catch (error) {
-    await giveUseBack(offer.member_id);
+    // The pod already holds this offer. The use taken a moment ago went back with the transaction.
     if (isDuplicate(error)) return false;
     throw error;
   }
@@ -71,11 +76,14 @@ async function claimOne(podId: Types.ObjectId, podTitle: string, offer: LiveComm
 
 /** Frees one usage row and hands its use back. The conditional write makes a repeat a no-op. */
 async function releaseOne(usage: Pick<ICommissionOfferUsage, '_id' | 'member_id'>, reason: string): Promise<void> {
-  const released = await CommissionOfferUsageModel.updateOne(
-    { _id: usage._id, status: 'RESERVED' },
-    { $set: { status: 'RELEASED', live: false, released_at: new Date(), release_reason: reason } }
-  );
-  if (released.modifiedCount === 1) await giveUseBack(usage.member_id);
+  await withTransaction(async (session) => {
+    const released = await CommissionOfferUsageModel.updateOne(
+      { _id: usage._id, status: 'RESERVED' },
+      { $set: { status: 'RELEASED', live: false, released_at: new Date(), release_reason: reason } },
+      { session }
+    );
+    if (released.modifiedCount === 1) await giveUseBack(usage.member_id, session);
+  });
 }
 
 /** Every claimed offer of a pod given back. Settled uses stay: that money moved. */
@@ -163,14 +171,18 @@ export async function syncOffersOfPod(pod: SyncedPod): Promise<StoredPodOffer[] 
 /** Takes one released use again; null when there is none left to take. */
 async function reclaimOne(podId: unknown, offer: PodCommissionOffer): Promise<StoredPodOffer | null> {
   const campaign = await CommissionOfferModel.findById(offer.offer_id).select('pods_per_member').lean();
-  if (!campaign || !(await takeUse(offer.member_id, campaign.pods_per_member))) return null;
-  const row = await CommissionOfferUsageModel.updateOne(
-    { pod_id: podId, member_id: offer.member_id, status: 'RELEASED' },
-    { $set: { status: 'RESERVED', live: true, released_at: null, release_reason: '' } }
-  );
-  if (row.modifiedCount === 1) return toStoredOffer(offer);
-  await giveUseBack(offer.member_id);
-  return null;
+  if (!campaign) return null;
+  return withTransaction(async (session) => {
+    if (!(await takeUse(offer.member_id, campaign.pods_per_member, session))) return null;
+    const row = await CommissionOfferUsageModel.updateOne(
+      { pod_id: podId, member_id: offer.member_id, status: 'RELEASED' },
+      { $set: { status: 'RESERVED', live: true, released_at: null, release_reason: '' } },
+      { session }
+    );
+    if (row.modifiedCount === 1) return toStoredOffer(offer);
+    await giveUseBack(offer.member_id, session);
+    return null;
+  });
 }
 
 /**

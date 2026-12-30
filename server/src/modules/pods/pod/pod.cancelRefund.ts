@@ -4,24 +4,19 @@
  */
 import { podSeatsTaken } from './pod.seats';
 import { trimTrailingSlash } from '@utils/url';
-import { PodModel } from './pod.model';
+import { PodModel, type IPodRefundsDue } from './pod.model';
 import { UserModel } from '@modules/access/user/user.model';
 import { VenueModel } from '@modules/venues/venue/venue.model';
 import { venueSlotService } from '@modules/venues/venueSlot/venueSlot.service';
-import { PaymentModel } from '@modules/finance/payment/payment.model';
 import { getFinanceSettings } from '@modules/finance/finance/finance.model';
 import { podImageAssets } from '@modules/platform/whatsapp/whatsapp.assets';
-import { sendHostPodAutoCancelledEmail, sendPodRefundEmail } from '@services/email/email.service';
-import { BackoutRequestModel } from '@modules/pods/podMember/backoutRequest.model';
+import { sendHostPodAutoCancelledEmail } from '@services/email/email.service';
 import { getUrlConfigs } from '@config/url-configs';
-import { holdRefundForPayment, refundHoldReleaseAt } from './pod.refundHold';
-import { returnCancellationMoney } from './pod.refundMoney';
-import { sendSoon } from '@modules/finance/payment/payment.gatewayRefund';
-import type { IPaymentGatewayRefund } from '@modules/finance/payment/payment.gatewayRefund.model';
+import { round2, settleCancelledPod } from './pod.cancelMoney';
 import { podAuditService } from '@modules/pods/podAudit/podAudit.service';
 import type { PodAuditSource } from '@modules/pods/podAudit/podAudit.model';
 import { logs } from '@observability/log';
-import { notifyEach, notifyEvent } from '@services/notify/notify.service';
+import { notifyEach, notifyLater } from '@services/notify/notify.service';
 import {
   loadClubSlugMap,
   notFound,
@@ -35,8 +30,6 @@ import { applyProductDeltas } from './pod.products';
 import { releaseOffersQuietly } from '@modules/engagement/commissionOffer/commissionOffer.usage';
 import { notifyPartnersOfCancellation } from './pod.cancelPartners';
 import { whatsappService } from '@modules/platform/whatsapp/whatsapp.service';
-import { addOnMoneyOf } from '@modules/venues/venueRental/rentalLines';
-import { rentalLifecycleService } from '@modules/venues/venueRental/rentalLifecycle.service';
 
 /** Who cancelled a pod — doubles as the refund metadata tag and the audit source.
  * SYSTEM is the auto-cancel sweep: no human pressed anything. */
@@ -62,13 +55,6 @@ const CANCEL_LOG_COMPONENT: Record<PodCancelInitiator, string> = {
   SYSTEM: 'systemCancelPod',
 };
 
-/** Every cancellation refund is the whole refundable amount. Stored on the refund
- * record, where cancellations made before this rule may hold less. */
-const FULL_REFUND_PCT = 100;
-
-/** Round to whole paise — refund figures are printed to people. */
-export const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
-
 /**
  * Soft-deletes a pod exactly once. The `deleted_at` flip is a CONDITIONAL write,
  * so when two cancels race only one caller gets `true` back — the loser must not
@@ -77,7 +63,9 @@ export const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
  */
 export async function softDeletePod(
   id: string,
-  audit?: { actorUserId?: string | null; source: PodAuditSource; note?: string | null }
+  audit?: { actorUserId?: string | null; source: PodAuditSource; note?: string | null },
+  /** What the cancellation owes its guests, saved by the same write so it cannot be forgotten. */
+  refundsDue?: IPodRefundsDue
 ): Promise<boolean> {
   const doc = await PodModel.findById(id).setOptions({ includeDeleted: true });
   if (!doc) notFound();
@@ -89,7 +77,7 @@ export async function softDeletePod(
   // crediting the pool twice.
   const claimed = await PodModel.findOneAndUpdate(
     { _id: doc!._id, deleted_at: null },
-    { $set: { deleted_at: new Date(), is_active: false } },
+    { $set: { deleted_at: new Date(), is_active: false, ...(refundsDue ? { cancel_refunds_due: refundsDue } : {}) } },
     { new: true }
   ).setOptions({ includeDeleted: true });
   if (!claimed) return false;
@@ -115,58 +103,6 @@ export async function softDeletePod(
     note: audit?.note,
   });
   return true;
-}
-
-/**
- * Take ownership of one payment's cancellation refund — paid now, or held.
- *
- * Both branches are the SAME conditional write, keyed on the payment still
- * being an unclaimed SUCCESS: a human cancel racing the auto-cancel sweep may
- * already have refunded this payment at ITS figure, and a plain save() from a
- * stale snapshot would overwrite it. False means the other cancel owns this
- * payment — it quotes and emails it, not this one.
- */
-async function claimCancellationRefund(input: {
-  payment: any;
-  refund: number;
-  alreadyRefunded: number;
-  reason: string;
-  initiatedBy: PodCancelInitiator;
-  actorUserId: string;
-  holdUntil: Date | null;
-  pct: number;
-}): Promise<boolean> {
-  const { payment, refund, alreadyRefunded, reason, initiatedBy, actorUserId } = input;
-  if (input.holdUntil) {
-    return holdRefundForPayment({
-      paymentId: payment._id,
-      amount: refund,
-      reason,
-      releaseAt: input.holdUntil,
-      initiatedBy,
-      initiatorId: actorUserId,
-      pct: input.pct,
-    });
-  }
-  const flipped = await PaymentModel.findOneAndUpdate(
-    { _id: payment._id, status: 'SUCCESS' },
-    {
-      $set: {
-        status: 'REFUNDED',
-        'metadata.refunded_amount': round2(alreadyRefunded + refund),
-        // THIS cancellation's own share, kept apart from the running
-        // refunded_amount because that total may already carry a Backout's
-        // partial refund — and the revoke console quotes the cancellation's
-        // figure as the loss, not the booking's whole refund history.
-        'metadata.cancel_refund_amount': refund,
-        'metadata.refund_reason': reason,
-        'metadata.refunded_at': new Date().toISOString(),
-        'metadata.refund_initiated_by': initiatedBy,
-        'metadata.refund_initiator_id': actorUserId,
-      },
-    }
-  );
-  return Boolean(flipped);
 }
 
 /**
@@ -196,7 +132,6 @@ export async function refundAndNotifyCancellation(
   // to the actor; the SYSTEM sweep has no actor but still mails the host itself.
   excludeUserId = actorUserId
 ): Promise<number | null> {
-  const podTitle = doc.pod_title;
   const logComponent = CANCEL_LOG_COMPONENT[initiatedBy];
 
   // The delete is claimed BEFORE any money moves, so of two cancels racing on
@@ -205,98 +140,25 @@ export async function refundAndNotifyCancellation(
   // while the other call won the delete, and then neither of them sent the
   // refund notes or quoted the refund. The audience is snapshotted from `doc`.
   const audience = await podAudience(doc, excludeUserId);
-  const won = await softDeletePod(String(doc._id), {
-    actorUserId,
-    source: initiatedBy,
-    note: reason,
-  });
+  const due: IPodRefundsDue = { at: new Date(), reason, initiated_by: initiatedBy, actor_user_id: actorUserId };
+  const won = await softDeletePod(String(doc._id), { actorUserId, source: initiatedBy, note: reason }, due);
   // Another cancel committed first and owns the refunds and the notices.
   if (!won) return null;
 
-  const payments = await PaymentModel.find({ pod_id: doc._id, status: 'SUCCESS' });
-  // Null pays now; a Date holds every refund until the pod's start, which is
-  // also the last moment the cancellation could still be revoked.
-  const holdUntil = await refundHoldReleaseAt(doc);
+  const refunds = await settleCancelledPod(doc, due);
   // Keyed by payer and SUMMED: one person can hold several payments for a pod
-  // (a second seat, a re-try), every one of them is actioned here, and keeping
+  // (a second seat, a re-try), every one of them is refunded, and keeping
   // only the last document quoted them a fraction of their refund.
   const refundedByUser = new Map<string, { total: number; currency_symbol: string }>();
-  const paymentRefunds = new Map<string, number>();
-  const gatewayRefunds: Array<IPaymentGatewayRefund | null> = [];
-  for (const payment of payments) {
-    const meta = (payment as any).metadata ?? {};
-    // A partial Backout refund may already sit in refunded_amount — ticket
-    // money, so it nets against the ticket share, never against the products.
-    const alreadyRefunded = Number(meta.refunded_amount ?? 0);
-    // Rented items and product add-ons ride on the same payment, so the ticket
-    // share leaves them out and each returns on its own line. Of the rentals only
-    // those still out return here: a line that sold out at capture, or a booking
-    // that already ended, is refunded on its own rental record and must not be
-    // paid back twice.
-    const ticketRefundable = Math.max(0, (payment.total ?? 0) - addOnMoneyOf(meta) - alreadyRefunded);
-    const products = Number(meta.product_cost_total) || 0;
-    const rentals = await rentalLifecycleService.cancellableMoney(payment._id);
-    const refund = round2(products + rentals + ticketRefundable);
-    const claimed = await claimCancellationRefund({
-      payment,
-      refund,
-      alreadyRefunded,
-      reason,
-      initiatedBy,
-      actorUserId,
-      holdUntil,
-      pct: FULL_REFUND_PCT,
-    });
-    if (!claimed) continue;
-    // Refunded now: queue the Razorpay refund and settle the coins. A held
-    // refund moves its money when the release sweep pays it.
-    if (!holdUntil) {
-      gatewayRefunds.push(
-        await returnCancellationMoney({ payment, refund, pct: FULL_REFUND_PCT, reason, initiatedBy, initiatorId: actorUserId })
-      );
-    }
-    if (rentals > 0) await rentalLifecycleService.cancelForPayment(payment._id);
-    paymentRefunds.set(String(payment._id), refund);
+  for (const { payment, refund } of refunds) {
     const payerId = String(payment.user_id);
     const soFar = refundedByUser.get(payerId);
-    refundedByUser.set(payerId, {
-      total: round2((soFar?.total ?? 0) + refund),
-      currency_symbol: payment.currency_symbol,
-    });
+    refundedByUser.set(payerId, { total: round2((soFar?.total ?? 0) + refund), currency_symbol: payment.currency_symbol });
   }
 
-  // The refunds are recorded (the outbox); send them without making the person
-  // who cancelled wait on Razorpay. Whatever does not go now, the sweep sends.
-  sendSoon(gatewayRefunds);
-
-  // A cancelled pod can never fill a released seat, and the payments behind any
-  // open Backout were just flipped to REFUNDED above — left IN_PROCESS, the
-  // Finance refund flow would CONFLICT on them forever. Close them the way a
-  // rejoin does: CANCELLED, with the transition on the immutable timeline.
-  try {
-    const openBackouts = await BackoutRequestModel.find({
-      pod_id: doc._id,
-      status: 'IN_PROCESS',
-    });
-    for (const request of openBackouts) {
-      request.status = 'CANCELLED';
-      request.events.push({
-        status: 'CANCELLED',
-        backout_count: request.attempt_no,
-        at: new Date(),
-      });
-      await request.save();
-    }
-  } catch (err) {
-    logs.server.error('pod', logComponent, {
-      error: err,
-      msg: 'closing open backouts failed',
-    });
-  }
-
-  // Same reasoning, same place: a cancelled pod must not leave a Request Change
-  // sitting in the admin queue for a pod that no longer exists — nor keep its
-  // "one live request per pod per role" index held.
+  // A cancelled pod must not leave a Request Change sitting in the admin queue
+  // for a pod that no longer exists — nor keep its "one live request per pod per
+  // role" index held.
   //
   // Wrapped INCLUDING the dynamic import: `closeAllForPod` swallows its own
   // errors, but a module that fails to resolve throws before it is ever called,
@@ -313,43 +175,10 @@ export async function refundAndNotifyCancellation(
     });
   }
 
-  // Best-effort after the delete commits: the payers' refund records.
-  //
-  // The CANCELLATION email is not here any more. It used to be one generic
-  // `pod-cancelled` to everybody; `notifyPodCancellation` below now sends
-  // `user-pod-cancelled-by-host` / `-venue` / `-duncit` instead — the same
-  // audience, but naming who cancelled, the refund and how long it takes, off
-  // the array the WhatsApp message was already built from. Sending both would
-  // put two cancellation emails in front of every attendee.
-  //
-  // A HELD refund sends nothing here. "Your refund has been initiated" would be
-  // untrue — no money has moved and, if the cancellation is revoked, none will.
-  // The release sweep sends each note at the moment it becomes true. The
-  // cancellation message above still quotes the figure, so the attendee is told
-  // what is coming; only the claim that it is on its way waits.
-  try {
-    await Promise.allSettled(
-      (holdUntil ? [] : payments)
-        // A payer with nothing left to refund gets no "refund initiated"
-        // note — the cancellation email still reaches them, quoting a dash.
-        .filter((payment) => (paymentRefunds.get(String(payment._id)) ?? 0) > 0)
-        .map((payment) =>
-          sendPodRefundEmail({
-            to: payment.user_email,
-            name: payment.user_name,
-            pod_title: podTitle,
-            amount: `${payment.currency_symbol}${paymentRefunds.get(String(payment._id)) ?? 0}`,
-            reason,
-          })
-        )
-    );
-  } catch (err) {
-    logs.server.error('pod', logComponent, {
-      error: err,
-      msg: 'delete emails failed',
-    });
-  }
-
+  // The payers' refund notes went out with their refunds. This is the one
+  // cancellation message, email and WhatsApp alike: who cancelled, the refund and
+  // how long it takes. A held refund is quoted here too: the guest is told what
+  // is coming, only not that it is on its way.
   await whatsappPodCancellation(doc, initiatedBy, audience, refundedByUser);
   // The club's WhatsApp group hears it once per pod, whoever cancelled it.
   await import('@modules/clubs/clubWhatsapp/clubWa.events')
@@ -357,7 +186,7 @@ export async function refundAndNotifyCancellation(
     .catch((error) => logs.server.warn('pod.cancelRefund', 'clubWhatsapp', { error }));
   await notifyPartnersOfCancellation(doc, initiatedBy, actorUserId);
 
-  return paymentRefunds.size;
+  return refunds.length;
 }
 
 /** The refund as an email prints it: with its currency, or as a dash. */
@@ -429,7 +258,7 @@ export async function whatsappHostCancellationRequested(doc: any, hostUserId: st
     ? await VenueModel.findById(doc.venue_id).select('venue_name').lean()
     : null;
   const hostName = `${host?.profile?.first_name ?? ''} ${host?.profile?.last_name ?? ''}`.trim() || 'there';
-  await notifyEvent({
+  await notifyLater({
     event: 'HOST_POD_CANCELLATION_REQUESTED',
     entityId: String(doc._id),
     user: host,

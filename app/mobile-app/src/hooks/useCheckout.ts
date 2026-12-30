@@ -159,6 +159,7 @@ export function buildCheckoutInitialValues(me: CheckoutMe): Partial<CheckoutForm
     email: me?.email ?? '',
     phone_extension: me?.phone_extension ?? '+91',
     phone_number: me?.phone_number ?? '',
+    delivery_phone: me?.phone_number ?? '',
     same_as_main: !!address?.line1,
     line1: address?.line1 ?? '',
     line2: address?.line2 ?? '',

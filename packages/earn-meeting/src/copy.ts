@@ -1,4 +1,5 @@
 import { interpolate } from '@duncit/i18n';
+import { otpTimerCopy } from '@duncit/utils';
 
 /**
  * The booking's words, resolved by the page at build time (server catalogue
@@ -86,6 +87,7 @@ export const bookingCopy = (t: Translate) => ({
   resend: t('earnRoles.booking.resend'),
   codeSentTo: t('earnRoles.booking.codeSentTo'),
   testCode: t('earnRoles.booking.testCode'),
+  otpTimer: otpTimerCopy(t),
   whatsappHeading: t('earnRoles.booking.whatsappHeading'),
   whatsappText: t('earnRoles.booking.whatsappText'),
   hasAccount: t('earnRoles.booking.hasAccount'),

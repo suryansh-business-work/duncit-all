@@ -1,8 +1,14 @@
 import type { StudioLoginSlidesValues } from '@duncit/forms/schemas';
 
 export interface StudioLoginFormProps {
-  /** The app's name, for the copy ("the Venue Studio sign-in screen"). */
-  name: string;
+  /** What these pictures are for, shown above them. */
+  intro: string;
+  /** What the app shows while none are set. */
+  emptyText: string;
+  /** How many it takes; a login slider's limit when left out. */
+  max?: number;
+  /** Prefix of the form's test ids. */
+  testId?: string;
   initialValues: StudioLoginSlidesValues;
   saving: boolean;
   /** The server's refusal of the last save, if any. */

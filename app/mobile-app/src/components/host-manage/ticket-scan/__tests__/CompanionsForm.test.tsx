@@ -10,6 +10,12 @@ const mockOtp = {
   sending: false,
   verifying: false,
   error: '',
+  failedIndex: null,
+  timer: {
+    clock: { resendIn: 0, expiresIn: null },
+    waiting: false,
+    resendText: (idle: string) => idle,
+  },
   start: jest.fn(),
   submit: jest.fn().mockResolvedValue(null),
   cancel: jest.fn(),

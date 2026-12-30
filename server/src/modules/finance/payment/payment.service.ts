@@ -18,7 +18,8 @@ import { roundOffOf, roundUpBill } from './payment.roundoff';
 import { RAZORPAY_ID_SEARCH_FIELDS, razorpayIdsOf } from './payment.gatewayIds';
 import { PAYMENT_SHOP_FILTER, type PaymentShop } from './payment.source';
 import { paymentSearchAlso } from './payment.podSearch';
-import { processGatewayRefund, publicRefundStatus, queueGatewayRefund } from './payment.gatewayRefund';
+import { processGatewayRefund, publicRefundStatus, queueGatewayRefund, rentalRefundsOf } from './payment.gatewayRefund';
+import { withTransaction } from '@utils/mongoTransaction';
 import { recordPaymentEvent } from '@modules/finance/failedPayment/paymentEvent.service';
 import {
   createRazorpayOrder,
@@ -54,8 +55,7 @@ import {
   isFeatureEnabled,
   PRODUCT_VISIBILITY_FLAG,
 } from '@modules/platform/settings/featureFlag.gate';
-
-const round2 = (n: number) => Math.round(n * 100) / 100;
+import { roundAmount as round2 } from '@utils/money';
 
 /**
  * The dummy gateway marks a payment paid without taking any money, so it may
@@ -1202,14 +1202,19 @@ export async function verifyRazorpayAndSettle(doc: IPayment, input: any, compone
 
   // Only the gateway's own facts are written here — the status, paid_at and
   // invoice number all belong to the finalizer, which is the single place a
-  // payment is ever promoted.
-  doc.gateway_ref = input.razorpay_payment_id;
-  (doc as any).metadata = {
-    ...(doc as any).metadata,
-    razorpay_order_id: input.razorpay_order_id,
-    razorpay_payment_id: input.razorpay_payment_id,
-  };
-  await doc.save();
+  // payment is ever promoted. Named fields, never the whole metadata: `doc` was
+  // read before Razorpay was asked, and saving that copy back erased whatever was
+  // stamped meanwhile — a refund already under way included.
+  await PaymentModel.updateOne(
+    { _id: doc._id },
+    {
+      $set: {
+        gateway_ref: input.razorpay_payment_id,
+        'metadata.razorpay_order_id': input.razorpay_order_id,
+        'metadata.razorpay_payment_id': input.razorpay_payment_id,
+      },
+    }
+  );
   await recordPaymentEvent({
     paymentDocId: doc._id,
     type: 'CAPTURED',
@@ -1951,6 +1956,9 @@ export const paymentService = {
    * retried by the sweep. A payment with no Razorpay money records the refund
    * only (NOT_APPLICABLE).
    *
+   * The mark and the queued refund are saved together: a payment marked refunded
+   * with nothing queued could not be refunded again, and its payer never paid.
+   *
    * The SUCCESS → REFUNDED move is ONE conditional write: it used to read the
    * status, decide, and save, so two submits of the same refund both passed
    * the check and the payer got two refund emails. Now only the request whose
@@ -1958,19 +1966,36 @@ export const paymentService = {
    * metadata stamps are dotted `$set`s so nothing else on the row is rewritten.
    */
   async refund(paymentDocId: string, reason?: string, actorId?: string) {
-    const doc = await PaymentModel.findOneAndUpdate(
-      { _id: paymentDocId, status: 'SUCCESS' },
-      {
-        $set: {
-          status: 'REFUNDED',
-          'metadata.refund_reason': reason || null,
-          'metadata.refunded_at': new Date().toISOString(),
-          'metadata.refunded_by': actorId ?? null,
+    const refunded = await withTransaction(async (session) => {
+      const doc = await PaymentModel.findOneAndUpdate(
+        { _id: paymentDocId, status: 'SUCCESS' },
+        {
+          $set: {
+            status: 'REFUNDED',
+            'metadata.refund_reason': reason || null,
+            'metadata.refunded_at': new Date().toISOString(),
+            'metadata.refunded_by': actorId ?? null,
+          },
         },
-      },
-      { new: true }
-    );
-    if (!doc) {
+        { new: true, session }
+      );
+      if (!doc) return null;
+      // What a Backout or a rented item already returned stays returned; the rest goes back now.
+      const returned = (Number(doc.metadata?.refunded_amount) || 0) + (await rentalRefundsOf(doc._id, session));
+      const owed = round2(Math.max(0, doc.total - returned));
+      const record = await queueGatewayRefund({
+        payment: doc,
+        amount: owed,
+        key: `finance_refund:${String(doc._id)}`,
+        source: 'FINANCE_REFUND',
+        reason: reason || 'Refunded by Finance',
+        initiatedBy: 'FINANCE',
+        initiatorId: actorId ?? null,
+        session,
+      });
+      return { doc, owed, record };
+    });
+    if (!refunded) {
       const current = await PaymentModel.findById(paymentDocId).select('status').lean();
       if (!current) throw new GraphQLError('Payment not found', { extensions: { code: 'NOT_FOUND' } });
       if (current.status === 'REFUNDED') {
@@ -1982,22 +2007,12 @@ export const paymentService = {
         extensions: { code: 'BAD_REQUEST' },
       });
     }
+    const { doc, owed, record } = refunded;
     logs.server.info('payment', 'refund', {
       payment_id: doc.payment_id,
       actor_id: actorId ?? null,
       total: doc.total,
       msg: 'payment marked refunded by Finance',
-    });
-    // What a Backout already returned stays returned; the rest goes back now.
-    const owed = round2(Math.max(0, doc.total - (Number(doc.metadata?.refunded_amount) || 0)));
-    const record = await queueGatewayRefund({
-      payment: doc,
-      amount: owed,
-      key: `finance_refund:${String(doc._id)}`,
-      source: 'FINANCE_REFUND',
-      reason: reason || 'Refunded by Finance',
-      initiatedBy: 'FINANCE',
-      initiatorId: actorId ?? null,
     });
     await recordPaymentReversal(doc, { amount: owed, reason, actorId });
     if (record?.status === 'QUEUED') await processGatewayRefund(record._id);

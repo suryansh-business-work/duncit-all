@@ -1,8 +1,10 @@
 import mongoose, { Schema, type Types } from 'mongoose';
 import { EMAIL_LOG_SOURCES, type EmailLogSource } from '@modules/content/emailLog/emailLog.model';
 import {
+  CONSENT_PROOF_SOURCES,
   OPT_OUT_REASONS,
   PREFERENCE_TRIGGERS,
+  type ConsentProofSource,
   type OptOutReason,
   type PreferenceTrigger,
 } from '@modules/content/mailPreference/preferenceChange';
@@ -73,6 +75,10 @@ export interface IWaPreferenceEvent {
   /** Marketing only: the words they said yes to, and their fingerprint. Empty on a no, and where none were shown. */
   wording: string;
   wording_version: string;
+  /** Only on an answer the team recorded: how it was given, the evidence, and who wrote it down. */
+  proof_source: ConsentProofSource | '';
+  proof: string;
+  recorded_by: string;
   created_at: Date;
 }
 
@@ -89,6 +95,9 @@ const waPreferenceEventSchema = new Schema<IWaPreferenceEvent>(
     reason_at: { type: Date, default: null },
     wording: { type: String, default: '' },
     wording_version: { type: String, default: '' },
+    proof_source: { type: String, enum: [...CONSENT_PROOF_SOURCES, ''], default: '' },
+    proof: { type: String, default: '' },
+    recorded_by: { type: String, default: '' },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: false } }
 );

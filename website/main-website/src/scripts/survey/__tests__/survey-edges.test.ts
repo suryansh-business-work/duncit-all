@@ -454,8 +454,19 @@ describe('the code step going wrong', () => {
     $<HTMLButtonElement>('[data-survey-code-resend]').click();
     await settle();
     expect(textOf('[data-survey-code-note]')).toBe('We could not send the code just now. Try sending a new one.');
-    expect($<HTMLButtonElement>('[data-survey-code-resend]').textContent).toBe('New code in 60s');
+    expect($<HTMLButtonElement>('[data-survey-code-resend]').textContent).toBe('Resend in 1:00');
+    expect(textOf('[data-survey-code-expiry]')).toBe('');
   });
+
+  it('counts a new code down until it no longer works', async () => {
+    await owed({ ResendExternalSurveyCode: () => ok({ resendExternalSurveyCode: { sent: true, expires_at: new Date(Date.now() + 300_000).toISOString(), resend_after_seconds: 30, expires_in_minutes: 5, test_code: null, error: null } }) });
+    $<HTMLButtonElement>('[data-survey-code-resend]').click();
+    await settle();
+    expect(textOf('[data-survey-code-expiry]')).toBe('Code expires in 5:00');
+    await vi.advanceTimersByTimeAsync(300_000);
+    expect(textOf('[data-survey-code-expiry]')).toBe('This code has expired. Ask for a new one.');
+  });
+
 
   it("shows the API's words when the code check is refused, and keeps the code screen", async () => {
     await owed({ VerifyExternalSurveyEmail: () => refused('BAD_USER_INPUT', 'That code has expired') });

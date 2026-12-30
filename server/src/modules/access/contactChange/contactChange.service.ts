@@ -3,13 +3,7 @@ import { Types } from 'mongoose';
 import { UserModel } from '@modules/access/user/user.model';
 import { numberHeldElsewhere } from '@modules/access/user/number-owner';
 import { userAuditService } from '@modules/access/userAudit/userAudit.service';
-import {
-  EMAIL_OTP_MINUTES,
-  devOtpEcho,
-  emailOtpCode,
-  emailOtpExpiry,
-  hashOtp,
-} from '@modules/access/user/email-otp';
+import { acceptAccountCode, sendAccountCode } from '@modules/access/user/account-code';
 import {
   anyDelivered,
   deliberatelyStubbed,
@@ -18,7 +12,6 @@ import {
 } from '@modules/platform/otp/otp.service';
 import { logs } from '@observability/log';
 import type { OtpMedium, OtpPurpose } from '@modules/platform/otp/otp.model';
-import { sendEmailVerificationOtpEmail } from '@services/email/email.service';
 import { isFeatureEnabled, PHONE_OTP_FLAG } from '@modules/platform/settings/featureFlag.gate';
 import { alertContactChanged } from './contactChange.alert';
 
@@ -57,16 +50,6 @@ const badInput = (message: string) =>
 const conflict = (message: string) =>
   new GraphQLError(message, { extensions: { code: 'CONFLICT' } });
 
-/**
- * Seconds between two email-change codes on one account.
- *
- * This mutation takes a session and sends mail to an address the CALLER names,
- * so without a cooldown one signed-in account is a way to fill somebody else's
- * inbox with Duncit mail. The phone side needs no equivalent: `otpService`
- * already enforces its own resend cooldown per challenge.
- */
-const EMAIL_RESEND_COOLDOWN_SEC = 60;
-
 const loadUser = async (user_id: string) => {
   const user = await UserModel.findById(user_id);
   if (!user) throw new GraphQLError('User not found', { extensions: { code: 'NOT_FOUND' } });
@@ -102,29 +85,6 @@ async function assertNumberFree(
 ) {
   if (await numberHeldElsewhere(extension, number, user_id)) {
     throw conflict(TAKEN_MESSAGE[field]);
-  }
-}
-
-/**
- * Throw unless the cooldown since this account's last email code has passed.
- *
- * Read off the live code's expiry rather than a separate timestamp: a code is
- * issued with a known TTL, so how long is left on it says exactly how long ago
- * it was sent, and there is no second field to keep in step.
- */
-async function assertEmailResendAllowed(user_id: string) {
-  const live = await UserModel.findById(user_id)
-    .select('+auth.email_change_otp_expires_at')
-    .lean();
-  const expiresAt = (live as any)?.auth?.email_change_otp_expires_at as Date | undefined;
-  if (!expiresAt) return;
-  const sentAgoMs = EMAIL_OTP_MINUTES * 60_000 - (expiresAt.getTime() - Date.now());
-  const waitMs = EMAIL_RESEND_COOLDOWN_SEC * 1000 - sentAgoMs;
-  if (waitMs > 0) {
-    throw new GraphQLError(
-      `Wait ${Math.ceil(waitMs / 1000)}s before asking for another code`,
-      { extensions: { code: 'TOO_MANY_REQUESTS' } }
-    );
   }
 }
 
@@ -179,10 +139,8 @@ async function applyNumber(
  * proved by an SMS code like the other two; off, it is saved as typed and
  * stored unverified. `setPhoneNumber` says why.
  *
- * The codes themselves are not implemented here. Phone codes are issued and
- * checked by the shared `otpService`, which owns expiry, the attempt limit and
- * single use; email codes use the same hash and window as every other emailed
- * code on the user document. This file only knows what a verified value MEANS
+ * The codes themselves are not implemented here: they are issued and checked by
+ * the shared `otpService`, which owns expiry, the attempt limit and single use. This file only knows what a verified value MEANS
  * — which field it lands in, and what else stops being true once it moves.
  */
 export const contactChangeService = {
@@ -287,59 +245,43 @@ export const contactChangeService = {
       'auth.email': next,
     });
     if (taken) throw conflict('That email address is already in use');
-    await assertEmailResendAllowed(user_id);
-
-    const otp = emailOtpCode();
-    await UserModel.updateOne(
-      { _id: user._id },
-      {
-        $set: {
-          'auth.email_change_otp_hash': hashOtp(otp),
-          'auth.email_change_otp_expires_at': emailOtpExpiry(),
-          // The address is pinned to the code. Without it, a code sent to one
-          // address could be typed in alongside a different one and move the
-          // account somewhere nothing was ever sent.
-          'auth.email_change_pending': next,
-        },
-      }
-    );
-    // Sent to the NEW address, which is the only thing this code can prove.
-    await sendEmailVerificationOtpEmail({
-      to: next,
-      name: user.profile?.first_name || 'there',
-      otp,
-      expiresMinutes: String(EMAIL_OTP_MINUTES),
+    // Sent to the NEW address, which is the only thing this code can prove. Found by
+    // the ACCOUNT, not the address: the waits then hold however many different
+    // addresses one account names, so it cannot fill other people's inboxes.
+    return sendAccountCode({
+      purpose: 'EMAIL_CHANGE',
+      user_id,
+      email: next,
+      first_name: user.profile?.first_name,
+      scope: user_id,
     });
-    return { ok: true, dev_otp: devOtpEcho(otp) };
   },
 
   /** Spend the emailed code and store the address it proved. */
   async confirmEmailChange(user_id: string, email: string, otp: string) {
     const next = String(email ?? '').trim().toLowerCase();
     const code = String(otp ?? '').trim();
-    const user = await UserModel.findById(user_id).select(
-      '+auth.email_change_otp_hash +auth.email_change_otp_expires_at +auth.email_change_pending'
-    );
-    if (!user) throw new GraphQLError('User not found', { extensions: { code: 'NOT_FOUND' } });
-
-    const auth = (user as any).auth ?? {};
-    const expiresAt = auth.email_change_otp_expires_at as Date | undefined;
-    const storedHash = auth.email_change_otp_hash as string | undefined;
-    if (!storedHash || !expiresAt || expiresAt.getTime() < Date.now()) {
-      throw badInput('OTP expired. Request a new OTP.');
-    }
-    if (String(auth.email_change_pending ?? '') !== next) {
-      throw badInput('That code was sent to a different address');
-    }
-    if (hashOtp(code) !== storedHash) throw badInput('Invalid OTP');
+    const user = await loadUser(user_id);
+    const accepted = await acceptAccountCode({
+      purpose: 'EMAIL_CHANGE',
+      user_id,
+      code,
+      target: { email: next, scope: user_id },
+      legacy: { 'auth.email_change_pending': next },
+    });
+    // The address is pinned to the code. Without this, a code sent to one address
+    // could be typed in alongside a different one and move the account there.
+    if (accepted.email !== next) throw badInput('That code was sent to a different address');
 
     // Re-checked after the code, not only before it: the address may have been
-    // claimed by somebody else during the ten minutes the code was in flight.
+    // claimed by somebody else while the code was in flight.
     const taken = await UserModel.exists({
       _id: { $ne: user._id },
       'auth.email': next,
     });
     if (taken) throw conflict('That email address is already in use');
+
+    await accepted.spend();
 
     const before = await UserModel.findById(user_id).lean();
     const after = await UserModel.findByIdAndUpdate(
@@ -347,11 +289,7 @@ export const contactChangeService = {
       {
         // Verified, because the code went to this address and came back.
         $set: { 'auth.email': next, 'auth.is_email_verified': true },
-        $unset: {
-          'auth.email_change_otp_hash': '',
-          'auth.email_change_otp_expires_at': '',
-          'auth.email_change_pending': '',
-        },
+        $unset: { 'auth.email_change_pending': '' },
       },
       { new: true }
     ).catch((e: any) => {

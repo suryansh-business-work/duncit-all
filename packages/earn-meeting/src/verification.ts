@@ -1,3 +1,4 @@
+import type { OtpAnswer } from '@duncit/utils';
 import { gqlRequest } from './api';
 import { REQUEST_WHATSAPP_OTP, VERIFY_EMAIL_OTP, VERIFY_WHATSAPP_OTP, type EmailProof } from './operations';
 
@@ -18,10 +19,13 @@ export async function verifyEmailCode(url: string, email: string, code: string, 
   return data.verifyEarnMeetingEmailOtp;
 }
 
-/** Sends the signup WhatsApp code; resolves the code itself only where the server runs in test mode. */
-export async function requestWhatsAppCode(url: string, phone: PhoneNumber, email: string, fallback: string): Promise<string | null> {
-  const data = await gqlRequest<{ requestSignupWhatsAppOtp: { dev_otp: string | null } }>(url, REQUEST_WHATSAPP_OTP, { ...phone, email }, fallback);
-  return data.requestSignupWhatsAppOtp.dev_otp;
+/** What a send answers: its clocks, and the code itself only where the server runs in test mode. */
+export type WhatsAppOtpSent = OtpAnswer & { dev_otp: string | null };
+
+/** Sends the signup WhatsApp code. */
+export async function requestWhatsAppCode(url: string, phone: PhoneNumber, email: string, fallback: string): Promise<WhatsAppOtpSent> {
+  const data = await gqlRequest<{ requestSignupWhatsAppOtp: WhatsAppOtpSent }>(url, REQUEST_WHATSAPP_OTP, { ...phone, email }, fallback);
+  return data.requestSignupWhatsAppOtp;
 }
 
 /** Checks the WhatsApp code and resolves the token that proves the number. */

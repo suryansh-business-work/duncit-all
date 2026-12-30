@@ -1481,10 +1481,10 @@ export const APP_SOCIAL_COMMERCE_FLOWS: readonly CatalogueFlow[] = [
         name: 'Checkout blocked until the account is ready',
         description: 'The server refuses payment without a phone number and a verified email, so the page says so before paying.',
         steps: [
-          ['Open checkout as a member with no phone number', '"Finish setting up your account" / "We need these before you can pay:" lists "A phone number on your profile"'],
+          ['Open checkout as a member with neither email nor WhatsApp verified', 'The card asks to verify any one of the two'],
           ['Look at the pay button', 'It is disabled'],
           ['Tap "Go to profile"', 'The profile/account page opens'],
-          ['Call the checkout mutation anyway', 'The server fails with "Add a phone number to your profile before checking out."'],
+          ['Call the checkout mutation anyway', 'The server fails with "Verify your email address or WhatsApp number before checking out."'],
         ],
       },
       {

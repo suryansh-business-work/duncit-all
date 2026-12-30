@@ -9,8 +9,8 @@ import { generateProductInvoicePdf, type ProductInvoiceLine } from '@services/pa
 import { nextInvoiceNumber } from './finance.model';
 import { logs } from '@observability/log';
 import { appDate } from '@utils/app-time';
+import { round2 } from '@utils/money';
 
-const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 const clampPct = (n: number) => Math.min(100, Math.max(0, Number(n) || 0));
 
 export interface SellerBucket {

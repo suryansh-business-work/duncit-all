@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react';
 import { Image } from 'react-native';
 import * as Google from 'expo-auth-session/providers/google';
 import * as WebBrowser from 'expo-web-browser';
-import { Spinner, Text, XStack } from 'tamagui';
+import { Spinner, Text, XStack, YStack } from 'tamagui';
 
 import { useTranslation } from '@/hooks/useTranslation';
 import { useConfigStore } from '@/stores/config.store';
 import { useEffectiveScheme } from '@/hooks/useEffectiveScheme';
-import { auth } from '@duncit/auth-tokens';
+import { auth, radii } from '@duncit/auth-tokens';
 import { BUTTON_SIZES, PRESS_STYLE } from '@duncit/buttons-native';
 
 import { readGoogleIdToken } from './googleIdToken';
@@ -17,13 +17,10 @@ import { readGoogleIdToken } from './googleIdToken';
 // our themed button surface — keeping the logo on-brand without altering it.
 const GOOGLE_G_LIGHT = require('../../assets/google-signin-assets/google-g-light.png');
 const GOOGLE_G_DARK = require('../../assets/google-signin-assets/google-g-dark.png');
-/** The coloured G spans half of its kit tile; the rest is the tile and its ring. */
-const G_SHARE_OF_TILE = 0.5;
-/** Round button: the tile drawn so the G itself is `socialIconRatio` of the circle; the
- * circle clips the tile's own ring and keeps ours. */
-const ROUND_TILE = Math.round(
-  (BUTTON_SIZES.lg.height * auth.fit.socialIconRatio) / G_SHARE_OF_TILE,
-);
+/** The G spans half its kit tile; icon-only shows just the G and clips the tile away. */
+const G_SIZE = Math.round(BUTTON_SIZES.lg.height * auth.fit.socialIconRatio);
+const G_WINDOW = G_SIZE + 2;
+const G_TILE = G_SIZE * 2;
 
 // Finishes the auth session if the app was opened via the OAuth redirect.
 WebBrowser.maybeCompleteAuthSession();
@@ -40,7 +37,7 @@ export interface GoogleAuthButtonProps {
   loading?: boolean;
   onIdToken: (idToken: string) => void;
   onError?: (message: string) => void;
-  /** The labelled pill (default), or a round G-only button for a row of providers. */
+  /** The labelled pill (default), or a G-only button sharing a row of providers. */
   variant?: 'pill' | 'icon';
 }
 
@@ -124,7 +121,7 @@ export function GoogleAuthButton({
   const busyLabel = busy
     ? t('mweb.auth.googleConnecting')
     : (label ?? t('mweb.auth.googleContinue'));
-  const round = variant === 'icon';
+  const iconOnly = variant === 'icon';
 
   return (
     <XStack
@@ -132,8 +129,8 @@ export function GoogleAuthButton({
       role="button"
       aria-disabled={isDisabled}
       aria-busy={busy}
-      // The round button has no visible words, so it is named for a reader.
-      aria-label={round ? busyLabel : undefined}
+      // The G-only button has no visible words, so it is named for a reader.
+      aria-label={iconOnly ? busyLabel : undefined}
       // One screen-reader element named by its visible words (native), and a
       // tab stop (web).
       tabIndex={0}
@@ -163,28 +160,37 @@ export function GoogleAuthButton({
       alignItems="center"
       justifyContent="center"
       gap={12}
-      width={round ? BUTTON_SIZES.lg.height : '100%'}
+      flex={iconOnly ? 1 : undefined}
+      width={iconOnly ? undefined : '100%'}
       height={BUTTON_SIZES.lg.height}
-      borderRadius={BUTTON_SIZES.lg.borderRadius}
+      borderRadius={iconOnly ? radii.lg : BUTTON_SIZES.lg.borderRadius}
       borderWidth={1}
       borderColor="$borderColor"
       backgroundColor="$surface"
       opacity={isDisabled ? 0.6 : 1}
-      overflow={round ? 'hidden' : undefined}
       pressStyle={PRESS_STYLE.control}
     >
       {busy ? (
         <Spinner testID="google-auth-spinner" color="$primary" />
       ) : (
-        <Image
-          testID="google-auth-icon"
-          source={scheme === 'dark' ? GOOGLE_G_DARK : GOOGLE_G_LIGHT}
-          style={round ? { width: ROUND_TILE, height: ROUND_TILE } : { width: 20, height: 20 }}
-          resizeMode="contain"
-          accessibilityIgnoresInvertColors
-        />
+        <YStack
+          width={iconOnly ? G_WINDOW : undefined}
+          height={iconOnly ? G_WINDOW : undefined}
+          alignItems="center"
+          justifyContent="center"
+          borderRadius={radii.pill}
+          overflow="hidden"
+        >
+          <Image
+            testID="google-auth-icon"
+            source={scheme === 'dark' ? GOOGLE_G_DARK : GOOGLE_G_LIGHT}
+            style={iconOnly ? { width: G_TILE, height: G_TILE } : { width: 20, height: 20 }}
+            resizeMode="contain"
+            accessibilityIgnoresInvertColors
+          />
+        </YStack>
       )}
-      {round ? null : (
+      {iconOnly ? null : (
         <Text fontSize={16} fontWeight="600" color="$color">
           {busyLabel}
         </Text>

@@ -16,6 +16,8 @@ export const REQUEST_PASSWORD_CHANGE_OTP = gql`
   mutation RequestPasswordChangeOtp($input: RequestPasswordChangeInput!) {
     requestPasswordChangeOtp(input: $input) {
       ok
+      expires_at
+      resend_after_seconds
     }
   }
 `;
@@ -30,6 +32,8 @@ export const REQUEST_ACCOUNT_DELETION_OTP = gql`
   mutation RequestAccountDeletionOtp {
     requestAccountDeletionOtp {
       ok
+      expires_at
+      resend_after_seconds
     }
   }
 `;

@@ -74,10 +74,20 @@ describe('campaign settings', () => {
     await change(/Count conversions for/, '14');
     await save();
     await waitFor(() => expect(toasts.notifySuccess).toHaveBeenCalledWith('Settings saved.'));
-    expect(onRequest).toHaveBeenCalledWith({ input: { quiet_enabled: true, quiet_from: '22:30', quiet_to: '09:00', attribution_days: 14, utm_enabled: true } });
+    expect(onRequest).toHaveBeenCalledWith({ input: { quiet_enabled: true, quiet_from: '22:30', quiet_to: '09:00', attribution_days: 14, utm_enabled: true, require_consent: false } });
     // What the server answered is what the form now starts from.
     await waitFor(() => expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled());
     expect(await field('From')).toHaveValue('22:30');
+  });
+
+  it('can hold email and WhatsApp to people who said yes', async () => {
+    const onRequest = vi.fn();
+    renderSettings([campaignSettingsMock(), updateCampaignSettingsMock(makeCampaignSettings({ require_consent: true }), { onRequest })]);
+    const only = await screen.findByRole('switch', { name: 'Send only to people who said yes' });
+    expect(only).not.toBeChecked();
+    fireEvent.click(only);
+    await save();
+    await waitFor(() => expect(onRequest).toHaveBeenCalledWith({ input: expect.objectContaining({ require_consent: true }) }));
   });
 
   it('take test addresses one to a line', async () => {

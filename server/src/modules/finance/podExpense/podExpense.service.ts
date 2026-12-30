@@ -15,7 +15,7 @@
  */
 import crypto from 'node:crypto';
 import { GraphQLError } from 'graphql';
-import { Types } from 'mongoose';
+import { Types, type PipelineStage } from 'mongoose';
 import { PodModel } from '@modules/pods/pod/pod.model';
 import { EXPENSE_PAYMENT_METHODS } from '@modules/finance/expense/expense.model';
 import { bucketForPod } from '@modules/finance/finance/breakdown.service';
@@ -34,9 +34,9 @@ import {
   type TableEntityConfig,
   type TableQueryInput,
 } from '@utils/table-query';
+import { round2 } from '@utils/money';
 
 const expenseId = () => `pex_${Date.now().toString(36)}${crypto.randomBytes(3).toString('hex')}`;
-const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 const clean = (value: string | number | null | undefined, max = 1000) =>
   String(value ?? '').trim().slice(0, max);
 
@@ -142,27 +142,33 @@ const POD_FIELDS_STAGE = {
   },
 };
 
-/** Rolls one pod's expenses onto the pod document, as `$lookup` + `$group`. */
-const ROLLUP_STAGES = [
+/** What was spent on every pod, or on one. */
+const spentByPod = (pod?: Types.ObjectId) =>
+  PodExpenseModel.aggregate([
+    ...(pod ? [{ $match: { pod_id: pod } }] : []),
+    {
+      $group: {
+        _id: '$pod_id',
+        total: { $sum: '$amount' },
+        count: { $sum: 1 },
+        // A bill that was never uploaded is stored as '', so counting the
+        // non-empty ones is what makes "3 of 5 bills" answerable.
+        bills: { $sum: { $cond: [{ $eq: ['$bill_url', ''] }, 0, 1] } },
+        last_at: { $max: '$date' },
+      },
+    },
+  ]);
+
+/**
+ * Rolls each pod's expenses onto the pod document. They are added up first and
+ * joined as they are, since expenses and pods may be kept in two databases.
+ */
+const rollupStages = async (pod?: Types.ObjectId) => [
   POD_FIELDS_STAGE,
   {
     $lookup: {
-      from: PodExpenseModel.collection.name,
       let: { pid: '$_id' },
-      pipeline: [
-        { $match: { $expr: { $eq: ['$pod_id', '$$pid'] } } },
-        {
-          $group: {
-            _id: null,
-            total: { $sum: '$amount' },
-            count: { $sum: 1 },
-            // A bill that was never uploaded is stored as '', so counting the
-            // non-empty ones is what makes "3 of 5 bills" answerable.
-            bills: { $sum: { $cond: [{ $eq: ['$bill_url', ''] }, 0, 1] } },
-            last_at: { $max: '$date' },
-          },
-        },
-      ],
+      pipeline: [{ $documents: await spentByPod(pod) }, { $match: { $expr: { $eq: ['$_id', '$$pid'] } } }],
       as: 'rollup',
     },
   },
@@ -225,7 +231,7 @@ export const podExpenseService = {
 
     const pipeline: any[] = [
       ...(Object.keys(podMatch).length > 0 ? [{ $match: podMatch }] : []),
-      ...ROLLUP_STAGES,
+      ...(await rollupStages()),
       ...(Object.keys(rollupMatch).length > 0 ? [{ $match: rollupMatch }] : []),
       { $sort: sort },
       {
@@ -248,8 +254,9 @@ export const podExpenseService = {
    * the table it was opened from rather than recomputed on the client. */
   async podSummary(podDocId: string) {
     if (!Types.ObjectId.isValid(podDocId)) return null;
+    const pod = new Types.ObjectId(podDocId);
     const rows = await PodModel.aggregate(
-      [{ $match: { _id: new Types.ObjectId(podDocId) } }, ...ROLLUP_STAGES],
+      [{ $match: { _id: pod } }, ...(await rollupStages(pod))] as PipelineStage[],
       INCLUDE_CANCELLED
     );
     return rows.length > 0 ? toPodRow(rows[0]) : null;

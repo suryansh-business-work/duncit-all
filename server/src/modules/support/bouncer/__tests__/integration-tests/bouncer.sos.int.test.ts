@@ -318,6 +318,18 @@ describe('bouncerService.requestCallback', () => {
     );
   });
 
+  it('calls back on the WhatsApp number when the account has no profile phone', async () => {
+    const user = await seedUser({
+      auth: { email: 'cb-whatsapp@example.test' },
+      communication: { whatsapp: { extension: '91', number: '9812345678' } },
+    });
+
+    await bouncerService.requestCallback(String(user), {});
+
+    const filed = await BouncerCallbackRequestModel.findOne({ user_id: user }).lean<any>();
+    expect(filed.contact_phone).toBe('+919812345678');
+  });
+
   it('refuses a typed reason the AI check rejects, and does not save it', async () => {
     const user = await seedUser();
     aiReason.mockResolvedValue(false);

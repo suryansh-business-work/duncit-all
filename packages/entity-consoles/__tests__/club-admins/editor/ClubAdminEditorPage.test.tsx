@@ -542,11 +542,39 @@ describe('ClubAdminEditorPage / assigning clubs', () => {
     ]);
     await screen.findByRole('heading', { name: 'Jane Doe' });
 
-    fireEvent.change(await screen.findByRole('combobox', { name: 'Clubs they run' }), {
-      target: { value: 'Bet' },
-    });
+    const box = await screen.findByRole('combobox', { name: 'Clubs they run' });
+    fireEvent.focus(box);
+    fireEvent.change(box, { target: { value: 'Be' } });
+    fireEvent.change(box, { target: { value: 'Bet' } });
 
     await waitFor(() => expect(searches).toContain('Bet'));
+    // One question per pause, not one per letter.
+    expect(searches).not.toContain('Be');
+  });
+
+  it('keeps the clubs already picked when one is added from a search that leaves them out', async () => {
+    const row = (id: string, club_name: string, assigned: boolean) => ({ __typename: 'ClubOption', id, club_name, assigned, matches_category: true });
+    const found = (rows: object[], when: (search: string) => boolean): MockedResponse => ({
+      request: { query: CLUB_ADMIN_MATCHING_CLUBS, variables: (v: { search: string }) => when(v.search) },
+      maxUsageCount: Number.POSITIVE_INFINITY,
+      result: { data: { clubAdminMatchingClubs: rows } },
+    });
+    renderEditor('/club-admins/ca1/edit', [
+      detailMock(),
+      found([row('c1', 'Alpha Club', true)], (search) => search === ''),
+      found([row('c9', 'Zeta Club', false)], (search) => search === 'zeta'),
+      writeMock('update', UPDATE_CLUB_ADMIN, { updateClubAdminProfile: { __typename: 'ClubAdminProfile', id: 'ca1' } }),
+      writeMock('assign', ASSIGN_CLUB_ADMIN_CLUBS, { assignClubAdminClubs: { __typename: 'ClubAdminProfile', id: 'ca1' } }),
+      writeMock('commission', SET_CLUB_ADMIN_COMMISSION, { setClubAdminCommission: { __typename: 'ClubAdminProfile', id: 'ca1' } }),
+    ]);
+    const box = await screen.findByRole('combobox', { name: 'Clubs they run' });
+    fireEvent.focus(box);
+    fireEvent.change(box, { target: { value: 'zeta' } });
+    fireEvent.click(await screen.findByRole('option', { name: /Zeta Club/ }));
+    expect(await screen.findByText('Alpha Club')).toBeInTheDocument();
+    fireEvent.click(saveButtons()[0]);
+    await waitFor(() => expect(writes()).toContain('assign'));
+    expect(calls.log.find((c) => c.op === 'assign')?.variables).toEqual({ id: 'ca1', club_ids: ['c1', 'c9'] });
   });
 
   it('lets the admin add a club from outside their category and sends the whole set', async () => {

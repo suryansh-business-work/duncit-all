@@ -91,6 +91,7 @@ export const LEGAL_COPY: PageCopy = {
       PRODUCT: 'analytics.slice.legProduct',
       MESSAGE: 'analytics.slice.legMessage',
       TUTORIAL: 'analytics.slice.legTutorial',
+      GIG: 'analytics.slice.legGig',
     },
   },
   leaderboards: {

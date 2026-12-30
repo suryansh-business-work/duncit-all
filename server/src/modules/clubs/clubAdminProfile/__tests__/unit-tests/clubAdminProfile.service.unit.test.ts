@@ -35,13 +35,13 @@ jest.mock('@modules/platform/whatsapp/whatsapp.service', () => ({
 }));
 // Activation goes out as an email as well as a WhatsApp now — the club admin
 // was the one partner kind that had no email for it. Left unmocked,
-// notifyEvent reaches for the database and the suite dies on a timeout
+// notifyLater reaches for the database and the suite dies on a timeout
 // rather than an assertion.
-jest.mock('@services/notify/notify.service', () => ({ notifyEvent: jest.fn() }));
+jest.mock('@services/notify/notify.service', () => ({ notifyLater: jest.fn() }));
 // Approval now sends the onboarding-approved message, whose CTA is the partner
 // portal's address. `getUrlConfigs` resolves the SMTP_* keys through EnvEntry,
 // so left unmocked it reaches for a database this suite does not have and dies
-// on a buffer timeout rather than an assertion — the same trap as notifyEvent.
+// on a buffer timeout rather than an assertion — the same trap as notifyLater.
 jest.mock('@config/url-configs', () => ({
   getUrlConfigs: jest.fn().mockResolvedValue({ partnersUrl: 'https://partners-app.duncit.com' }),
 }));
@@ -56,7 +56,7 @@ import { ClubModel } from '@modules/clubs/club/club.model';
 import { CategoryModel } from '@modules/pods/category/category.model';
 import { UserModel } from '@modules/access/user/user.model';
 import { whatsappService } from '@modules/platform/whatsapp/whatsapp.service';
-import { notifyEvent } from '@services/notify/notify.service';
+import { notifyLater } from '@services/notify/notify.service';
 import { runTableQuery } from '@utils/table-query';
 import { clubAdminProfileService } from '../../clubAdminProfile.service';
 
@@ -65,7 +65,7 @@ const clubs = ClubModel as unknown as Record<string, jest.Mock>;
 const categories = CategoryModel as unknown as Record<string, jest.Mock>;
 const users = UserModel as unknown as Record<string, jest.Mock>;
 const whatsapp = whatsappService as unknown as Record<string, jest.Mock>;
-const notify = notifyEvent as unknown as jest.Mock;
+const notify = notifyLater as unknown as jest.Mock;
 const tableQuery = runTableQuery as unknown as jest.Mock;
 
 const ID = '65b000000000000000000001';

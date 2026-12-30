@@ -51,10 +51,13 @@ const openRowMenu = async (name: string | RegExp, item: string) => {
 };
 
 beforeEach(() => {
+  // The leave asked for below is in December 2026; the form only offers days from a week ago on.
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-01T06:00:00Z') });
   vi.spyOn(crypto, 'randomUUID').mockReturnValue(REQUEST_ID);
 });
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.restoreAllMocks();
   vi.clearAllMocks();
 });

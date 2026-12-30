@@ -11,6 +11,7 @@ const base: CheckoutFormValues = {
   email: 'riya@duncit.com',
   phone_extension: '+91',
   phone_number: '9876543210',
+  delivery_phone: '9876543210',
   same_as_main: false,
   line1: '12 Main Street',
   city: 'Pune',
@@ -90,8 +91,13 @@ describe('productCheckoutSchema — delivery address', () => {
     ).toBe(true);
   });
 
-  it('still accepts a missing phone — the parcel contact comes from the address book', () => {
+  it('needs a courier number typed, whatever the account holds', () => {
+    expect(parseProduct({ delivery_phone: '' }).success).toBe(false);
+    expect(parseProduct({ delivery_phone: '12' }).success).toBe(false);
+    expect(parseProduct({ delivery_phone: '+91 98765 43210' }).success).toBe(true);
     expect(parseProduct({ phone_number: '' }).success).toBe(true);
+    // A pod ticket ships nothing.
+    expect(parse({ delivery_phone: '' }).success).toBe(true);
   });
 
   it('keeps the optional-field rules of the pod schema', () => {

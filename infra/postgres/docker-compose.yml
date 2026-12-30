@@ -1,0 +1,137 @@
+# Self-hosted PostgreSQL for Duncit's own financial records — installed at /opt/duncit-postgres (staging)
+# and /opt/duncit-postgres-production.
+#
+# One server per environment, each on its own environment's network alone, so neither can reach the other.
+# Which one this is comes from the file .env beside this one (production.env here); without it, it is staging.
+# MongoDB owns the records until `owns` is switched on (README.md, "PostgreSQL owns the records").
+#
+# Lives outside deploy/ for the same reason as infra/mongo: a change there rebuilds
+# every image, and no app deploy may recreate a database.
+name: ${PG_NAME:-duncit-postgres}
+
+services:
+  postgres: &database
+    image: postgres:19.0-trixie
+    container_name: ${PG_NAME:-duncit-postgres}
+    restart: unless-stopped
+    # setup.sh gives the data folder to this user, so the container needs no root at all.
+    user: "999:999"
+    env_file:
+      # POSTGRES_PASSWORD of the superuser, written by setup.sh (chmod 600).
+      - ${PG_ROOT:-/opt/duncit-postgres}/postgres.env
+    environment:
+      # Built-in collation: an OS upgrade of the image can never reorder a text index.
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale-provider=builtin --builtin-locale=C.UTF-8 --data-checksums --auth-host=scram-sha-256"
+    command:
+      - postgres
+      - -c
+      - max_connections=60
+      # What lets PostgreSQL own the records: a transaction it has promised to keep outlives a crash. The standby needs as many.
+      - -c
+      - max_prepared_transactions=60
+      - -c
+      - shared_buffers=256MB
+      - -c
+      - effective_cache_size=768MB
+      - -c
+      - maintenance_work_mem=128MB
+      - -c
+      - max_wal_size=2GB
+      - -c
+      - timezone=UTC
+      - -c
+      - idle_in_transaction_session_timeout=60s
+      - -c
+      - log_min_duration_statement=500ms
+      - -c
+      - log_lock_waits=on
+    # The VPS is shared by ~170 containers: a runaway query may never take the rest down.
+    mem_limit: 1536m
+    memswap_limit: 1536m
+    cpus: 2
+    pids_limit: 512
+    shm_size: 256m
+    stop_grace_period: 60s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      # Loopback only — people reach it through an SSH tunnel, never publicly.
+      - "127.0.0.1:${PG_PORT:-5432}:5432"
+    volumes:
+      # From version 18 the image keeps its files in a folder per major version under this path.
+      - ${PG_ROOT:-/opt/duncit-postgres}/data:/var/lib/postgresql
+      - ${PG_ROOT:-/opt/duncit-postgres}-backups:/backups
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "postgres"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    logging:
+      options:
+        max-size: "20m"
+        max-file: "3"
+    networks:
+      - app
+      - view
+
+  # A second one that follows the first all the time. TEMPORARY, on the same machine. standby.sh makes it and
+  # lets it take over; it is in a profile so that a plain `up` never starts it.
+  standby:
+    <<: *database
+    container_name: ${PG_NAME:-duncit-postgres}-standby
+    profiles: [standby]
+    ports:
+      - "127.0.0.1:${PG_STANDBY_PORT:-5433}:5432"
+    volumes:
+      - ${PG_ROOT:-/opt/duncit-postgres}/standby:/var/lib/postgresql
+      - ${PG_ROOT:-/opt/duncit-postgres}-backups:/backups
+    networks:
+      - app
+
+  # The web view: https://sql.duncit.com for production, https://staging.sql.duncit.com for staging (nginx/).
+  # It signs in as finance_<stack>_viewer, which can only read, whatever this program does.
+  view:
+    image: sosedoff/pgweb:0.17.0
+    container_name: ${PG_NAME:-duncit-postgres}-view-${PG_STACK:-staging}
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      # PGWEB_DATABASE_URL of the read-only role, written by setup.sh (chmod 600).
+      - ${PG_ROOT:-/opt/duncit-postgres}/view-${PG_STACK:-staging}.env
+    command:
+      - --prefix=${PG_STACK:-staging}
+      - --readonly
+      - --lock-session
+      - --no-ssh
+      - --query-timeout=15
+    user: "65534:65534"
+    read_only: true
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 0.5
+    pids_limit: 128
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:${PG_VIEW_PORT:-2062}:8081"
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - view
+
+networks:
+  # Created by the compose project of the app itself; start that first.
+  app:
+    external: true
+    name: ${PG_NETWORK:-duncit-staging_default}
+  # Only the database and its web view.
+  view:

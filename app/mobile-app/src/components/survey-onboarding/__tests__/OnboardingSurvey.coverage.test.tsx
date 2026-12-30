@@ -105,7 +105,7 @@ describe('OnboardingSurvey chrome', () => {
     await screen.findByTestId('cat-sup1'); // returned to the category step
   });
 
-  it('opens the profile from the meeting step when a phone is missing', async () => {
+  it('takes the number on the meeting step when the profile holds none', async () => {
     renderWithProviders(
       <OnboardingSurvey
         kind={'HOST' as never}
@@ -118,7 +118,8 @@ describe('OnboardingSurvey chrome', () => {
     fireEvent.press(screen.getByTestId('primary-action'));
     await screen.findByTestId('q-q1');
     fireEvent.press(screen.getByTestId('primary-action')); // submit survey → meeting
-    fireEvent.press(await screen.findByTestId('meeting-go-to-profile'));
-    expect(mockNavigate).toHaveBeenCalledWith('Account');
+    fireEvent.changeText(await screen.findByTestId('meeting-phone'), '9876500000');
+    expect(screen.getByTestId('meeting-phone').props.value).toBe('9876500000');
+    expect(mockNavigate).not.toHaveBeenCalled();
   });
 });

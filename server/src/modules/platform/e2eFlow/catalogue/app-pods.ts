@@ -428,10 +428,10 @@ export const APP_POD_FLOWS: readonly CatalogueFlow[] = [
         name: 'Account not ready to pay',
         description: 'Checkout refuses accounts without a phone or verified email before any card is entered.',
         steps: [
-          ['Sign in with an account that has no phone number and an unverified email; open checkout', 'Card "Finish setting up your account" / "We need these before you can pay:" lists "A phone number on your profile" and "A verified email address"'],
+          ['Sign in with an account whose email and WhatsApp number are both unverified; open checkout', 'The card asks to verify any one: email or WhatsApp'],
           ['Look at the pay button', 'It is disabled'],
           ['Tap "Go to profile"', 'Navigates to the profile to fix them'],
-          ['Call order creation via API anyway', 'Server refuses with "Add a phone number to your profile before checking out." / "Verify your email address before checking out."'],
+          ['Call order creation via API anyway', 'Server refuses with "Verify your email address or WhatsApp number before checking out."'],
         ],
       },
       {

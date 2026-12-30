@@ -61,6 +61,8 @@ export const REQUEST_OTP = gql(`
   mutation ConsoleRequestLoginOtp($input: PortalLoginOtpRequestInput!) {
     requestPortalLoginOtp(input: $input) {
       ok
+      expires_at
+      resend_after_seconds
     }
   }
 `);

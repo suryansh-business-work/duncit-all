@@ -8,9 +8,10 @@
  */
 import { captchaFieldsFrom, reloadCaptcha, showCaptchaFailure } from '@duncit/captcha';
 import { OTP_6 } from '@duncit/regex';
+import { createOtpTimer, otpCopyT, otpExpiryText, otpResendText, type OtpTimerCopy } from '@duncit/utils';
 import { SURVEY_TEXT_LIMITS, isEmailAddress, surveyProblems, toAnswerInputs } from '../../lib/survey/answers';
 import { SurveyApiError, type SurveyOtp } from '../../lib/survey/api';
-import { problemText, say, secondsUntil } from '../../lib/survey/copy';
+import { problemText, say } from '../../lib/survey/copy';
 import { firstStepOf, safeCta } from '../../lib/survey/flow';
 import { clearResume } from '../../lib/survey/session';
 import { celebrate } from './celebrate';
@@ -44,12 +45,15 @@ export class Endgame {
   private readonly finish = q<HTMLFormElement>(document, '#surveyFinish');
   private readonly code = q<HTMLFormElement>(document, '#surveyCode');
   private readonly thanks = q<HTMLElement>(document, '#surveyThanks');
-  private resendTimer: ReturnType<typeof setInterval> | undefined;
+  private readonly expiry = q<HTMLElement>(this.code, '[data-survey-code-expiry]');
+  private readonly timer = createOtpTimer();
+  private readonly timerT = otpCopyT(JSON.parse(String(this.expiry.dataset.copy)) as OtpTimerCopy);
 
   constructor(
     private readonly state: SurveyState,
     private readonly hooks: EndgameHooks
   ) {
+    this.timer.subscribe(() => this.drawClocks());
     this.finish.addEventListener('submit', (event) => {
       event.preventDefault();
       this.submit().catch(report('survey submit'));
@@ -173,7 +177,9 @@ export class Endgame {
     this.text('[data-survey-code-text]', this.code, say(copy, 'code.text', { email }));
     this.text('[data-survey-code-error]', this.code, '');
     this.codeNote(otp);
-    this.cooldown(otp?.resend_after_seconds ?? 0);
+    // No answer to read: the page was reloaded on this screen, so nothing is known to count.
+    if (otp) this.timer.sent(otp);
+    this.drawClocks();
     this.hooks.progress(100);
     this.hooks.showOnly(this.code);
     enter(this.code);
@@ -189,18 +195,13 @@ export class Endgame {
     this.text('[data-survey-code-note]', this.code, parts.filter(Boolean).join(' '));
   }
 
-  private cooldown(seconds: number): void {
+  /** The expiry line and the resend button, redrawn on every tick. */
+  private drawClocks(): void {
+    const clock = this.timer.getSnapshot();
     const resend = q<HTMLButtonElement>(this.code, '[data-survey-code-resend]');
-    const until = Date.now() + seconds * 1000;
-    globalThis.clearInterval(this.resendTimer);
-    const tick = (): void => {
-      const left = secondsUntil(until, Date.now());
-      resend.disabled = left > 0;
-      resend.textContent = left > 0 ? say(this.state.copy, 'code.resendIn', { seconds: left }) : say(this.state.copy, 'code.resend');
-      if (left === 0) globalThis.clearInterval(this.resendTimer);
-    };
-    tick();
-    if (seconds > 0) this.resendTimer = globalThis.setInterval(tick, 1000);
+    this.expiry.textContent = otpExpiryText(clock, this.timerT);
+    resend.disabled = clock.resendIn > 0;
+    resend.textContent = otpResendText(clock, say(this.state.copy, 'code.resend'), this.timerT);
   }
 
   private async resend(): Promise<void> {
@@ -210,8 +211,9 @@ export class Endgame {
     try {
       const otp = await state.api.resend(await state.ensureSession());
       this.codeNote(otp, otp.sent || otp.test_code ? say(state.copy, 'code.resent') : '');
-      this.cooldown(otp.resend_after_seconds);
+      this.timer.sent(otp);
     } catch (error) {
+      this.timer.refused(error);
       errorLine.textContent = error instanceof SurveyApiError ? error.message : say(state.copy, 'errors.generic');
     }
   }
@@ -243,7 +245,7 @@ export class Endgame {
 
   showThanks(verified: boolean): void {
     const { survey, copy } = this.state;
-    globalThis.clearInterval(this.resendTimer);
+    this.timer.clear();
     // Finished: a reload starts on the welcome again. Unverified, the code screen stays one reload away.
     if (verified || survey.mode !== 'AUTH') clearResume(this.state.store, survey.code);
     this.text('[data-survey-thanks-title]', this.thanks, survey.thank_you_title || say(copy, 'thanks.title'));

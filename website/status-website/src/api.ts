@@ -1,7 +1,8 @@
-import type { FlatCatalogue, Locale } from '@duncit/i18n';
+import { catalogueNamespaces, type FlatCatalogue, type Locale } from '@duncit/i18n';
 import type { GraphqlErrorLike } from '@duncit/captcha';
 import { clientIdentityHeaders } from '@duncit/user-core';
 import { SERVER_BASE } from './config/server';
+import { STATUS_FALLBACK } from './i18n/bundle';
 import type {
   Branding,
   HealthReport,
@@ -128,16 +129,34 @@ export async function fetchLocales(signal?: AbortSignal): Promise<Locale[]> {
 const TRANSLATIONS_QUERY =
   'query PublicTranslations($locale: String!) { publicTranslations(locale: $locale) { key value } }';
 
+const NAMESPACE_QUERY =
+  'query PublicNamespaceTranslations($locale: String!, $namespaces: [String!]) {' +
+  ' publicTranslations(locale: $locale, namespaces: $namespaces) { key value } }';
+
+interface TranslationRows {
+  publicTranslations?: Array<{ key: string; value: string }>;
+}
+
+/**
+ * The page's own namespaces. A server too old to narrow them refuses with a
+ * 400 (no data) or an error, and is then asked for everything.
+ */
+async function translationRows(locale: string, signal?: AbortSignal): Promise<TranslationRows | null> {
+  const namespaces = catalogueNamespaces(STATUS_FALLBACK);
+  const narrowed = await graphqlRequest<TranslationRows>(
+    NAMESPACE_QUERY,
+    { locale, namespaces },
+    signal,
+  ).catch(() => null);
+  return narrowed ?? graphqlRequest<TranslationRows>(TRANSLATIONS_QUERY, { locale }, signal);
+}
+
 /** The admin-managed catalogue for one locale, merged over the bundled fallback. */
 export async function fetchTranslations(
   locale: string,
   signal?: AbortSignal,
 ): Promise<FlatCatalogue> {
-  const data = await graphqlRequest<{ publicTranslations?: Array<{ key: string; value: string }> }>(
-    TRANSLATIONS_QUERY,
-    { locale },
-    signal,
-  );
+  const data = await translationRows(locale, signal);
   const entries: FlatCatalogue = {};
   for (const row of data?.publicTranslations ?? []) entries[row.key] = row.value;
   return entries;

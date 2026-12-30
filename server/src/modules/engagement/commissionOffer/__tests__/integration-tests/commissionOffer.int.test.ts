@@ -6,7 +6,13 @@
  */
 import { Types } from 'mongoose';
 
-jest.mock('@services/notify/notify.service', () => ({ notifyEvent: jest.fn(), notifyEach: jest.fn() }));
+jest.mock('@services/notify/notify.service', () => {
+  const mocked = {
+    notifyEvent: jest.fn(), notifyEach: jest.fn(),
+  };
+  // The fire-and-forget door sends the same event, so one mock records both.
+  return { ...mocked, notifyLater: mocked.notifyEvent };
+});
 jest.mock('@services/email/email.service', () => ({ sendEmail: jest.fn().mockResolvedValue(undefined) }));
 
 import { notifyEvent } from '@services/notify/notify.service';
@@ -22,6 +28,7 @@ import { UserModel } from '@modules/access/user/user.model';
 import { HostModel } from '@modules/venues/host/host.model';
 import { AudienceListModel } from '@modules/crm/marketing/audienceList.model';
 import { makeContext } from '@test/harness';
+import { useReplicaSet } from '@test/replica-set';
 import { commissionOfferAdminResolvers } from '../../commissionOffer.admin.resolver';
 import { commissionOfferResolvers } from '../../commissionOffer.resolver';
 import { commissionOfferService } from '../../commissionOffer.service';
@@ -34,9 +41,8 @@ import { claimOffersForPod, releaseOffersOfPod, releaseOffersQuietly } from '../
 import { CommissionOfferMemberModel, CommissionOfferModel, CommissionOfferUsageModel } from '../../commissionOffer.model';
 import { ACTOR, DAY, input, memberOf, next, podOnOffer, runningOffer, seedHost, seedPayment, seedPod, seedVenue } from './commissionOffer.seed';
 
-beforeAll(async () => {
-  await Promise.all([CommissionOfferMemberModel.createIndexes(), CommissionOfferUsageModel.createIndexes()]);
-});
+// A use and the pod that holds it are written in one transaction.
+useReplicaSet();
 
 beforeEach(() => {
   jest.spyOn(notificationService, 'create').mockResolvedValue({} as never);

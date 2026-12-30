@@ -17,9 +17,16 @@ jest.mock('@/hooks/useBranding', () => ({
   useBranding: () => ({ data: undefined, isLoading: false }),
 }));
 const mockNavigate = jest.fn();
+const mockSetParams = jest.fn();
+let mockParams: { recovery?: unknown } | undefined;
 jest.mock('@react-navigation/native', () => ({
-  useNavigation: () => ({ canGoBack: () => true, navigate: mockNavigate, goBack: jest.fn() }),
-  useRoute: () => ({ params: undefined }),
+  useNavigation: () => ({
+    canGoBack: () => true,
+    navigate: mockNavigate,
+    goBack: jest.fn(),
+    setParams: mockSetParams,
+  }),
+  useRoute: () => ({ params: mockParams }),
 }));
 
 const mockedRequest = requestPasswordResetCode as jest.Mock;
@@ -30,13 +37,14 @@ const SENT = {
   registered: true,
   // A medium actually carried the code — without it the screen stays on step one.
   sent: true,
-  resendAfterSeconds: 30,
-  expiresInMinutes: 10,
+  expiresInMinutes: 5,
+  answer: { expires_in_minutes: 5, resend_after_seconds: 0 },
   testCode: null,
 };
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockParams = undefined;
   mockedRequest.mockResolvedValue(SENT);
   mockedVerify.mockResolvedValue('challenge.secret');
   mockedComplete.mockResolvedValue(true);
@@ -138,6 +146,35 @@ describe('ForgotPasswordScreen', () => {
 
     fireEvent.press(screen.getByTestId('recovery-go-login'));
     expect(mockNavigate).toHaveBeenCalledWith('Login');
+  });
+
+  it('sends the code at once to the address the sign-in box held, and only fills in a bad one', async () => {
+    const draft = { email: 'riya@duncit.com', extension: '+91', number: '' };
+    mockParams = { recovery: { channel: 'EMAIL', draft } };
+    renderWithProviders(<ForgotPasswordScreen />);
+    await waitFor(() => expect(screen.getByTestId('recovery-verify-code')).toBeOnTheScreen());
+    expect(mockedRequest).toHaveBeenCalledTimes(1);
+    expect(mockSetParams).toHaveBeenCalledWith({ recovery: undefined });
+    screen.unmount();
+
+    mockParams = { recovery: { channel: 'EMAIL', draft: { ...draft, email: 'riya@' } } };
+    renderWithProviders(<ForgotPasswordScreen />);
+    expect(screen.getByTestId('field-email').props.value).toBe('riya@');
+    expect(mockedRequest).toHaveBeenCalledTimes(1);
+  });
+
+  it('sends another code, then waits as long as a refused one says', async () => {
+    renderWithProviders(<ForgotPasswordScreen />);
+    await sendCodeToEmail();
+    await waitFor(() => expect(screen.getByTestId('recovery-resend')).toBeOnTheScreen());
+    mockedRequest.mockRejectedValueOnce(
+      Object.assign(new Error('Please wait'), { extensions: { retry_after_seconds: 120 } }),
+    );
+    fireEvent.press(screen.getByTestId('recovery-resend'));
+    await waitFor(() =>
+      expect(screen.getByTestId('recovery-error')).toHaveTextContent('Please wait'),
+    );
+    expect(screen.getByTestId('recovery-resend')).toHaveTextContent(/^Resend in (2:00|1:5\d)$/);
   });
 
   it('goes back from the code step to the channel step', async () => {

@@ -15,6 +15,10 @@ import {
   sendVenueKitOtpEmail,
   sendEarnMeetingOtpEmail,
   sendSurveyOtpEmail,
+  sendAccountDeletionOtpEmail,
+  sendEmailVerificationOtpEmail,
+  sendPasswordChangeOtpEmail,
+  sendPortalLoginOtpEmail,
 } from '@services/email/email.service';
 import {
   msg91Identifier,
@@ -35,6 +39,8 @@ export interface OtpDeliveryInput {
   recipient_name: string;
   code: string;
   purpose: OtpPurpose;
+  /** The console a sign-in code opens, for the mail that names it. */
+  portal?: string;
 }
 
 /** AiSensy takes the country code and the number as one run of digits. */
@@ -115,6 +121,7 @@ async function deliverWhatsApp(input: Readonly<OtpDeliveryInput>): Promise<IOtpD
       user_name: nameOf(input),
       template_params: [input.code],
       buttons: [{ index: 0, value: input.code }],
+      secret_params: true,
     });
     // Filed in the same log every other WhatsApp message lands in, so "my code
     // never arrived" has an answer in Marketing > WhatsApp > Logs. The code
@@ -162,6 +169,7 @@ async function deliverEmail(input: Readonly<OtpDeliveryInput>): Promise<IOtpDeli
       name: nameOf(input),
       otp: input.code,
       expiresMinutes: String(OTP_TTL_MINUTES),
+      portal: input.portal || 'Duncit',
     });
     if (result.skipped) {
       return failed('EMAIL', result.reason || 'The mail was not sent');
@@ -177,13 +185,18 @@ async function deliverEmail(input: Readonly<OtpDeliveryInput>): Promise<IOtpDeli
  * for EMAIL — the copy in a code's mail says what typing it will DO, so a
  * generic one-size message would promise the wrong thing.
  */
-const EMAIL_SENDERS: Partial<Record<OtpPurpose, typeof sendPasswordResetOtpEmail>> = {
+const EMAIL_SENDERS: Partial<Record<OtpPurpose, typeof sendPortalLoginOtpEmail>> = {
   PASSWORD_RESET: sendPasswordResetOtpEmail,
   LOGIN: sendLoginOtpEmail,
   ENV_ACCESS: sendEnvAccessOtpEmail,
   VENUE_KIT_EMAIL: sendVenueKitOtpEmail,
   EARN_MEETING_EMAIL: sendEarnMeetingOtpEmail,
   EXTERNAL_SURVEY_EMAIL: sendSurveyOtpEmail,
+  EMAIL_VERIFICATION: sendEmailVerificationOtpEmail,
+  EMAIL_CHANGE: sendEmailVerificationOtpEmail,
+  PASSWORD_CHANGE: sendPasswordChangeOtpEmail,
+  ACCOUNT_DELETION: sendAccountDeletionOtpEmail,
+  PORTAL_LOGIN: sendPortalLoginOtpEmail,
 };
 
 /**

@@ -172,6 +172,11 @@ describe('executePayout', () => {
     expect((await executePayout(args())).outcome).toBe('UNKNOWN');
   });
 
+  it.each([408, 409, 425, 429])('reports UNKNOWN on a %i — a retry under a new key could pay twice', async (status) => {
+    gateway.createPayout.mockRejectedValue(rejection(status));
+    expect((await executePayout(args())).outcome).toBe('UNKNOWN');
+  });
+
   it('fails cleanly, before any payout request, when the contact cannot be created', async () => {
     gateway.createContact.mockRejectedValue(rejection(400));
     const result = await executePayout(args());

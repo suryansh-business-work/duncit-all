@@ -227,6 +227,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   bookingTermsTypeDefs: 'finance',
   failedPaymentTypeDefs: 'finance',
   paymentTraceTypeDefs: 'finance',
+  financeDatabaseTypeDefs: 'finance',
   couponTypeDefs: 'finance',
   expenseTypeDefs: 'finance',
   expenseOptionTypeDefs: 'finance',
@@ -436,6 +437,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   socialPostInsightsTypeDefs: 'marketing',
   // Social › Boosted Posts: an Instagram post run as a Meta ad; starting one spends money (risk.ts).
   socialBoostTypeDefs: 'marketing',
+  metaAdsTypeDefs: 'marketing',
   // Social › Inbox: triage, assign and answer comments where the network allows.
   socialInboxTypeDefs: 'marketing',
   // Direct Messages: the chats themselves, their scores, reviews, exports and tracked links.
@@ -496,6 +498,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   runtimeHealthTypeDefs: 'tech',
   // Scheduled jobs: every timer job's last runs (read-only).
   scheduledJobTypeDefs: 'tech',
+  searchEngineTypeDefs: 'tech',
   whisperTypeDefs: 'tech',
   simulatorTypeDefs: 'simulator',
   simulatorStudioTypeDefs: 'simulator',
@@ -507,6 +510,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   packageUpdatesTypeDefs: 'tech',
   dataCloneTypeDefs: 'tech',
   dbBackupTypeDefs: 'tech',
+  postgresAdminTypeDefs: 'tech',
   dnsTypeDefs: 'tech',
   sslTypeDefs: 'tech',
   // Tech > Security > Login verifications. Only the masked log tables reach an

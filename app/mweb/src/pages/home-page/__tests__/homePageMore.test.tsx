@@ -16,6 +16,8 @@ vi.mock('../../../hooks/useCategoryDarkIcons', () => ({ useCategoryDarkIcons: ()
 // The host card's picture is its own query too; useHostCtaImage has its own tests.
 vi.mock('../useHostCtaImage', () => ({ useHostCtaImage: () => 'https://ik.imagekit.io/d/host.png' }));
 vi.mock('../HomeSkeleton', () => ({ default: () => <div>skeleton</div> }));
+// The ask about offers and news is its own query; MarketingAskBanner has its own tests.
+vi.mock('../MarketingAskBanner', () => ({ default: ({ userId }: { userId?: string }) => <output data-testid="marketing-ask">{userId}</output> }));
 vi.mock('../HomeStatusRail', () => ({
   default: (p: Record<string, any>) => {
     h.rail = p;
@@ -99,6 +101,16 @@ describe('HomePage wiring', () => {
     expect(h.nearby).not.toHaveProperty('savedOf');
     expect(h.nearby).not.toHaveProperty('onToggleSave');
     expect(h.section[0]).not.toHaveProperty('onToggleSave');
+  });
+
+  it('asks about offers and news for the signed-in member only', () => {
+    h.home.mockReturnValue(feed());
+    const { unmount } = page();
+    expect(screen.getByTestId('marketing-ask')).toHaveTextContent('u1');
+    unmount();
+    h.home.mockReturnValue(feed({ me: null }));
+    page();
+    expect(screen.getByTestId('marketing-ask')).toBeEmptyDOMElement();
   });
 
   it('gives the status rail the member with their own stories attached, or no member when signed out', () => {

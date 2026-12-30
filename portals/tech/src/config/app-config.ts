@@ -79,6 +79,7 @@ export const appConfig = {
         // First: before anyone opens a terminal, the question is what is
         // breaking at runtime right now, and since which deploy.
         { label: 'Runtime Health', labelKey: 'shell.nav.runtimeHealth', to: '/runtime-health', icon: 'insights' },
+        { label: 'Search Engine', labelKey: 'shell.nav.searchEngine', to: '/search-engine', icon: 'speed' },
         { label: 'Notetaker', labelKey: 'shell.nav.notetaker', to: '/notetaker', icon: 'hearing' },
         {
           label: 'Server', labelKey: 'shell.nav.server',
@@ -99,6 +100,7 @@ export const appConfig = {
           children: [
             { label: 'Info', labelKey: 'shell.nav.info', to: '/database/info', icon: 'info' },
             { label: 'Backups', labelKey: 'shell.nav.backups', to: '/database/backups', icon: 'backup' },
+            { label: 'PostgreSQL', labelKey: 'shell.nav.postgresql', to: '/database/postgresql', icon: 'storage' },
             { label: 'Data Clone', labelKey: 'shell.nav.dataClone', to: '/database/data-clone', icon: 'warehouse' },
             // Moved to the Uploads console (uploads.duncit.com, /organizer); this
             // entry opens the page that says so and links there.

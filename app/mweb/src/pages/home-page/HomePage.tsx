@@ -8,6 +8,7 @@ import { useHostCtaImage } from './useHostCtaImage';
 import HomeSkeleton from './HomeSkeleton';
 import HomeStatusRail from './HomeStatusRail';
 import HomeEmptyState from './HomeEmptyState';
+import MarketingAskBanner from './MarketingAskBanner';
 import HomeNearbySection from './HomeNearbySection';
 import HomeVibeChips from './HomeVibeChips';
 import HomePromoCards from './HomePromoCards';
@@ -115,6 +116,7 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
         clubStories={clubStories}
         followedUsers={followedUsers}
       />
+      <MarketingAskBanner userId={me?.user_id} />
       <Box data-tour="home-categories">
         <HomeVibeChips
           categories={vibeCategories}

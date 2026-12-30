@@ -3,7 +3,8 @@ import express, { Router, type Request, type Response } from 'express';
 import { logs } from '@observability/log';
 import { razorpayWebhookSecrets, verifyRazorpayWebhookSignature } from '@modules/finance/payment/razorpay.gateway';
 import { RazorpayWebhookEventModel } from './razorpayWebhookEvent.model';
-import { applyRazorpayEvent, summarize } from './failedPayment.webhookEvents';
+import { summarize } from './failedPayment.webhookEvents';
+import { applyDelivery } from './failedPayment.webhookReplay';
 
 /**
  * Razorpay's webhook: `POST /webhooks/razorpay`.
@@ -21,7 +22,8 @@ import { applyRazorpayEvent, summarize } from './failedPayment.webhookEvents';
  *  - Otherwise the delivery is recorded under Razorpay's event id FIRST (a
  *    redelivery of a handled event is answered 200 and changes nothing), then
  *    applied, and always answered 200 — Razorpay retries anything else and
- *    disables a webhook that keeps failing; a failure is kept on the record.
+ *    disables a webhook that keeps failing; a failure is kept on the record and
+ *    applied again by our own sweep (failedPayment.webhookReplay).
  */
 export const RAZORPAY_WEBHOOK_PATH = '/razorpay';
 
@@ -69,16 +71,7 @@ async function handle(req: Request, res: Response) {
 
   const fresh = await recordDelivery(eventId, body);
   if (!fresh) return res.status(200).json({ ok: true, duplicate: true });
-  try {
-    const outcome = await applyRazorpayEvent(body, eventId);
-    await RazorpayWebhookEventModel.updateOne({ event_id: eventId }, { $set: { processed_at: new Date(), outcome, error: '' } });
-  } catch (error) {
-    logs.server.error('razorpay', 'webhook', { error, event_id: eventId, event: String(body.event ?? '') });
-    await RazorpayWebhookEventModel.updateOne(
-      { event_id: eventId },
-      { $set: { error: (error as Error).message?.slice(0, 1000) ?? 'failed' } }
-    ).catch((saveError: unknown) => logs.server.warn('razorpay', 'webhook', { error: saveError, event_id: eventId }));
-  }
+  await applyDelivery(body, eventId);
   return res.status(200).json({ ok: true });
 }
 

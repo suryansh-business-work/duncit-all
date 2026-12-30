@@ -3,7 +3,6 @@ import { Stack, Typography } from '@mui/material';
 import {
   applyContactDraft,
   buildContactChangeLabels,
-  contactDetailsComplete,
   type ContactChannel,
   type ContactSnapshot,
 } from '@duncit/utils';
@@ -36,11 +35,6 @@ export default function ContactSection({ snapshot, onChanged }: Readonly<Props>)
         {t('mweb.account.contactDetails')}
       </Typography>
       <ContactRows labels={labels} snapshot={snapshot} onChange={setChannel} />
-      {!contactDetailsComplete(snapshot) && (
-        <Typography variant="caption" sx={{ color: 'error.main' }} data-testid="contact-required">
-          {labels.allRequired}
-        </Typography>
-      )}
       <ChangeContactDialog
         channel={channel}
         snapshot={snapshot}

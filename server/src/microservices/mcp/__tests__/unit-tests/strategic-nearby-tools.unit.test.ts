@@ -33,6 +33,8 @@ const DOCUMENTS: Array<[string, DocumentNode]> = [
   ['REFRESH', nearby.NEARBY_REFRESH],
   ['MEASURE', nearby.NEARBY_MEASURE],
   ['SHORTLIST', nearby.NEARBY_SHORTLIST],
+  ['ANCHORS', nearby.NEARBY_ANCHORS],
+  ['AREA_USERS', nearby.NEARBY_AREA_USERS],
 ];
 
 const ANCHOR = '64b7f0c2a1e4c9d3f0a1c001';
@@ -53,7 +55,7 @@ beforeEach(() => {
   context = toolContext({ endpoint: 'onboarding' });
 });
 
-/** name → [risk, asks Google, the least it can be called with beside whose list it is] */
+/** The tools about one record: name → [risk, asks Google, the least it can be called with beside whose list it is] */
 const TOOLS: Record<string, [string, boolean, Record<string, unknown>]> = {
   strategic_resolve_mapping_centre: ['WRITE', true, {}],
   strategic_find_nearby_records: ['WRITE', true, {}],
@@ -63,14 +65,16 @@ const TOOLS: Record<string, [string, boolean, Record<string, unknown>]> = {
   strategic_save_shortlist: ['WRITE', false, { name: 'June', record_ids: [RECORD] }],
   strategic_refresh_mapping: ['WRITE', true, {}],
   strategic_export_mapping: ['READ', false, {}],
+  strategic_get_area_users: ['READ', false, {}],
 };
+const ZONES = 'strategic_list_zone_readiness';
 
 describe('the nearby mapping tools', () => {
-  it('are these eight', () => {
-    expect(nearby.STRATEGIC_NEARBY_TOOLS.map((tool) => tool.name).sort()).toEqual(Object.keys(TOOLS).sort());
+  it('are these ten', () => {
+    expect(nearby.STRATEGIC_NEARBY_TOOLS.map((tool) => tool.name).sort()).toEqual([...Object.keys(TOOLS), ZONES].sort());
   });
 
-  it.each(Object.entries(TOOLS))('%s has the right risk and connectors, and says when it asks Google', (name, [risk, outward]) => {
+  it.each([...Object.entries(TOOLS), [ZONES, ['READ', false, {}] as [string, boolean, Record<string, unknown>]] as const])('%s has the right risk and connectors, and says when it asks Google', (name, [risk, outward]) => {
     const tool = toolNamed(name);
     expect(tool).toMatchObject({ category: 'onboarding', risk, confirm: false, listedOn: [GATEWAY_ENDPOINT, 'onboarding', 'crm'] });
     expect(Boolean(tool?.outward)).toBe(outward);
@@ -220,6 +224,69 @@ describe('reading a list', () => {
     serve({ strategicNearbyMap: {}, strategicNearbyMatchesTable: {} });
     await run('strategic_get_mapping_results', { anchor_id: ANCHOR });
     expect(context.execute).toHaveBeenCalledWith(nearby.NEARBY_MATCHES, { anchor_id: ANCHOR, query: { page: 1, page_size: 25, sort_by: 'compatibility_score', sort_dir: 'desc', filters: [] } });
+  });
+});
+
+describe('how ready the zones are', () => {
+  it.each([
+    [undefined, 'level', 'desc'],
+    ['USERS', 'users', 'desc'],
+    ['NAME', 'name', 'asc'],
+  ])('lists the anchors sorted by %s, the readiest first unless asked otherwise', async (sort, sort_by, sort_dir) => {
+    serve({ strategicNearbyAnchorsTable: { total: 1, rows: [{ level: 9, users: 120 }] } });
+    await expect(run(ZONES, { type: 'VENUE', ...(sort ? { sort } : {}) })).resolves.toEqual({ total: 1, rows: [{ level: 9, users: 120 }] });
+    expect(context.execute).toHaveBeenCalledWith(nearby.NEARBY_ANCHORS, { type: 'VENUE', query: { page: 1, page_size: 25, sort_by, sort_dir, filters: [] } });
+  });
+
+  it('asks only for zones at least as ready as named, by the table’s own filter', async () => {
+    serve({ strategicNearbyAnchorsTable: { total: 0, rows: [] } });
+    await run(ZONES, { type: 'HOST', search: ' meera ', min_level: 9, page: 2, page_size: 10 });
+    expect(context.execute).toHaveBeenCalledWith(nearby.NEARBY_ANCHORS, {
+      type: 'HOST',
+      query: { search: 'meera', page: 2, page_size: 10, sort_by: 'level', sort_dir: 'desc', filters: [{ field: 'level', op: 'gte', value: '9' }] },
+    });
+  });
+
+  it.each([
+    ['no type', {}],
+    ['a type with no list', { type: 'BRAND' }],
+    ['a level below the scale', { type: 'VENUE', min_level: 0 }],
+    ['a level above the scale', { type: 'VENUE', min_level: 13 }],
+    ['an order there is none of', { type: 'VENUE', sort: 'DISTANCE' }],
+  ])('refuses %s before the API is asked', async (_case, args) => {
+    await expect(run(ZONES, args)).rejects.toMatchObject({ code: 'INVALID_ARGUMENTS' });
+    expect(context.execute).not.toHaveBeenCalled();
+  });
+});
+
+describe('the members of a zone', () => {
+  const NAME = 'strategic_get_area_users';
+
+  it('reads the first page of everybody counted', async () => {
+    serve({ strategicNearbyAreaUsersTable: { total: 1, rows: [{ name: 'Bina Shah', booked: true }] } });
+    await expect(run(NAME, { anchor_id: ANCHOR })).resolves.toEqual({ total: 1, rows: [{ name: 'Bina Shah', booked: true }] });
+    expect(context.execute).toHaveBeenCalledWith(nearby.NEARBY_AREA_USERS, { anchor_id: ANCHOR, query: { page: 1, page_size: 25, filters: [] } });
+  });
+
+  it('narrows to those who booked, or did not pick the area, around a CRM lead', async () => {
+    serve({ strategicNearbyForLead: { anchor: { id: ANCHOR } }, strategicNearbyAreaUsersTable: { total: 0, rows: [] } });
+    await run(NAME, { lead_type: 'VENUE_LEAD', lead_id: LEAD, search: ' bina ', booked: true, selected: false, page: 3 });
+    expect(context.execute).toHaveBeenLastCalledWith(nearby.NEARBY_AREA_USERS, {
+      anchor_id: ANCHOR,
+      query: { search: 'bina', page: 3, page_size: 25, filters: [{ field: 'booked', op: 'is_true' }, { field: 'selected', op: 'is_false' }] },
+    });
+  });
+
+  it('says it is for staff, is recorded, and is no permission to message', () => {
+    const { description } = toolNamed(NAME) as { description: string };
+    expect(description).toContain('audit log');
+    expect(description).toContain('never permission to message');
+    expect(description).toContain('For onboarding and CRM staff only');
+  });
+
+  it('passes on a refusal instead of an empty list', async () => {
+    context.execute.mockResolvedValue({ data: null, errors: [{ message: 'Access Denied', extensions: { code: 'FORBIDDEN' } }] });
+    await expect(run(NAME, { anchor_id: ANCHOR })).rejects.toMatchObject({ extensions: { code: 'FORBIDDEN' } });
   });
 });
 

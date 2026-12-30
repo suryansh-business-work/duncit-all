@@ -6,7 +6,7 @@ import { ClubModel } from '@modules/clubs/club/club.model';
 import { UserModel } from '@modules/access/user/user.model';
 import { getUrlConfigs } from '@config/url-configs';
 import { logs } from '@observability/log';
-import { notifyEvent } from '@services/notify/notify.service';
+import { notifyLater } from '@services/notify/notify.service';
 import { podImageAssets } from '@modules/platform/whatsapp/whatsapp.assets';
 import { appDate, appTime } from '@utils/app-time';
 
@@ -85,7 +85,7 @@ async function announcePodFilled(pod: any, gained: number): Promise<void> {
   ]);
   const hostName = fullName(host) || 'there';
   const clubSlug = (club as any)?.club_id ?? '';
-  await notifyEvent({
+  await notifyLater({
     event: 'HOST_POD_FULL',
     // The pod itself: one "your pod is full" per pod, however many times the
     // last spot changes hands.
@@ -188,7 +188,7 @@ export async function claimSeats(
  *
  * @throws POD_FULL when those seats have since been taken.
  */
-export async function claimExtraSeats(podId: PodRef, userId: PodRef, count: number) {
+export async function claimExtraSeats(podId: PodRef, userId: PodRef, count: number, session?: ClientSession) {
   const want = Math.max(0, Math.floor(Number(count) || 0));
   if (want === 0) return null;
   const pod = await PodModel.findOneAndUpdate(
@@ -213,7 +213,7 @@ export async function claimExtraSeats(podId: PodRef, userId: PodRef, count: numb
       },
     },
     { $inc: { extra_seats: want } },
-    { new: true }
+    { new: true, session }
   );
   if (!pod) {
     throw new GraphQLError('Those seats have already been taken', {
@@ -256,10 +256,10 @@ export async function releaseSeats(
  * coming, so their id must stay in the identity list (chat, permissions, their
  * own ticket) and only the counter moves.
  */
-export async function releaseExtraSeats(podId: PodRef, userId: PodRef, count: number) {
+export async function releaseExtraSeats(podId: PodRef, userId: PodRef, count: number, session?: ClientSession) {
   const give = Math.max(0, Math.floor(Number(count) || 0));
   if (give === 0) return null;
-  return giveBack(podId, give, null, userId.toString());
+  return giveBack(podId, give, null, userId.toString(), session);
 }
 
 /** The one write both releases share: drop the id (or not) and the seats. */

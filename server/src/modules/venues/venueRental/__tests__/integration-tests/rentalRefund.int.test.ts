@@ -2,9 +2,13 @@ jest.mock('@modules/finance/payment/razorpay.gateway', () => ({
   createRazorpayRefund: jest.fn(),
   listRazorpayRefunds: jest.fn(),
 }));
-jest.mock('@services/notify/notify.service', () => ({
-  notifyEvent: jest.fn().mockResolvedValue({ wa: { status: 'SENT', reason: '', message_id: 'm1' }, mail: null }),
-}));
+jest.mock('@services/notify/notify.service', () => {
+  const mocked = {
+    notifyEvent: jest.fn().mockResolvedValue({ wa: { status: 'SENT', reason: '', message_id: 'm1' }, mail: null }),
+  };
+  // The fire-and-forget door sends the same event, so one mock records both.
+  return { ...mocked, notifyLater: mocked.notifyEvent };
+});
 jest.mock('@services/notify/staffAlert', () => ({ alertStaff: jest.fn().mockResolvedValue(undefined) }));
 
 import { Types } from 'mongoose';

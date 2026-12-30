@@ -11,7 +11,10 @@ import type { Translate } from './translate';
  */
 export const STUDIO_LOGIN_SLIDES_MAX = 8;
 
-export function makeStudioLoginSlidesSchema(t: Translate) {
+/** The member app's first-visit intro has three slides, so three pictures. */
+export const MEMBER_INTRO_SLIDES_MAX = 3;
+
+export function makeStudioLoginSlidesSchema(t: Translate, max: number = STUDIO_LOGIN_SLIDES_MAX) {
   return z.object({
     slides: z
       .array(
@@ -19,7 +22,7 @@ export function makeStudioLoginSlidesSchema(t: Translate) {
           url: z.string().trim().min(1, t('admin.loginPages.slideRequired')).regex(HTTPS_URL, t('admin.loginPages.slideHttps')),
         }),
       )
-      .max(STUDIO_LOGIN_SLIDES_MAX, t('admin.loginPages.slidesMax', { vars: { max: STUDIO_LOGIN_SLIDES_MAX } })),
+      .max(max, t('admin.loginPages.slidesMax', { vars: { max } })),
   });
 }
 

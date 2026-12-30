@@ -111,6 +111,36 @@ describe('useContactChange', () => {
     expect(result.current.state.error).toContain('already belongs to another account');
   });
 
+  it('reopens the code box when the same address is asked for too soon, but not for another one', async () => {
+    const tooSoon = refusal('Please wait', { retry_after_seconds: 45 });
+    const other = { ...emailDraft, email: 'typo@example.test' };
+    const { result } = renderHook(() => useContactChange('EMAIL', vi.fn()), {
+      wrapper: wrap([
+        {
+          request: { query: REQUEST_EMAIL_CHANGE_OTP, variables: { email: emailDraft.email } },
+          result: { data: { requestEmailChangeOtp: { ok: true, dev_otp: null, expires_at: null, resend_after_seconds: 0 } } },
+        },
+        { request: { query: REQUEST_EMAIL_CHANGE_OTP, variables: { email: other.email } }, result: tooSoon },
+        { request: { query: REQUEST_EMAIL_CHANGE_OTP, variables: { email: emailDraft.email } }, result: tooSoon },
+      ]),
+    });
+    await act(async () => {
+      await result.current.sendCode(emailDraft);
+    });
+    act(() => result.current.editValue());
+
+    await act(async () => {
+      await result.current.sendCode(other);
+    });
+    expect(result.current.state).toMatchObject({ step: 'ENTER', sending: false, error: 'Please wait' });
+
+    await act(async () => {
+      await result.current.sendCode(emailDraft);
+    });
+    expect(result.current.state).toMatchObject({ step: 'CODE', sentTo: emailDraft.email, sending: false });
+    expect(result.current.timer.waiting).toBe(true);
+  });
+
   it('shows the refusal and does not save when the code is wrong or expired', async () => {
     const onSaved = vi.fn();
     const { result } = renderHook(() => useContactChange('PHONE', onSaved), {

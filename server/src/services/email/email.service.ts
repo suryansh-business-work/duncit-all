@@ -294,6 +294,11 @@ const recordEmailLog = (entry: Parameters<typeof emailLogService.record>[0]): vo
   });
 };
 
+/** What the email log keeps in place of a one-time code. */
+const HIDDEN_CODE = '••••••';
+const withoutCode = (code: string | undefined) => (text: string): string =>
+  code ? text.replaceAll(code, HIDDEN_CODE) : text;
+
 /**
  * Send a templated email. THE method for anything with a template.
  *
@@ -428,9 +433,10 @@ export async function sendEmail(opts: {
     });
 
     const outcome = deliveryOutcome(info);
+    const forLog = withoutCode(opts.vars?.otp);
     recordEmailLog({
       to: opts.to,
-      subject: rendered.subject || opts.subject,
+      subject: forLog(rendered.subject || opts.subject),
       template: opts.template,
       fragment_key: template.fragment_key ?? null,
       category,
@@ -441,8 +447,9 @@ export async function sendEmail(opts: {
       // What this person actually received, and what it was filled in with.
       // A template is edited; a row from two weeks ago has to keep showing the
       // email as it went out, not as the template reads today.
-      html,
-      vars: opts.vars,
+      // Except a one-time code: anybody who can read this log could use it.
+      html: forLog(html),
+      vars: opts.vars?.otp ? { ...opts.vars, otp: HIDDEN_CODE } : opts.vars,
       duration_ms: Date.now() - startedAt,
     });
     logs.server.info('email', 'send', {

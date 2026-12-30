@@ -206,6 +206,8 @@ export const makeAudienceCheck = (over: Partial<CampaignAudienceCheck> = {}): Ca
   no_account: 0,
   push: [],
   without_push: 0,
+  consented: 0,
+  without_consent: 0,
   named: 0,
   unnamed: 0,
   fallbacks: 0,
@@ -240,6 +242,7 @@ export const makeCampaignSettings = (over: Partial<CampaignSettings> = {}): Camp
   popup_days: 7,
   social_sync_hours: 6,
   social_insight_days: 60,
+  require_consent: false,
   ...over,
 });
 

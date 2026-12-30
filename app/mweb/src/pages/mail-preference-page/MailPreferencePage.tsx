@@ -8,6 +8,8 @@ import ConfirmDialog from '../../components/ConfirmDialog';
 import { OptOutReasonCard } from '../../components/opt-out-reason';
 import { AuthMessagesCard } from '../account-page/comm-preference';
 import MailPreferenceSection from './MailPreferenceSection';
+import MailPreferenceNoEmail from './MailPreferenceNoEmail';
+import { useUserInfo } from '../../user-info/useUserInfo';
 import { useMailPreferences, type MailPreferenceToken } from './useMailPreferences';
 
 interface Props {
@@ -39,6 +41,7 @@ export default function MailPreferencePage({ fromLink = false }: Readonly<Props>
   const [confirmOpen, setConfirmOpen] = useState(false);
   const ref = params.get('r');
   const state = useMailPreferences(token, ref);
+  const { me } = useUserInfo();
 
   // A link with no signature at all, or one the server would not accept.
   if (fromLink && (token === null || state.linkInvalid)) {
@@ -75,6 +78,9 @@ export default function MailPreferencePage({ fromLink = false }: Readonly<Props>
       </Stack>
     );
   }
+
+  // There are no email preferences without an address, so the way on is to add one.
+  if (!fromLink && me && !me.email) return <MailPreferenceNoEmail onAdded={state.reload} />;
 
   if (!state.preference) {
     return (

@@ -1,4 +1,5 @@
 import { Schema, model, Types, type Document } from 'mongoose';
+import { copiedInTransaction } from '@utils/copiedInTransaction';
 
 /**
  * The money-out records shared by withdrawals and Send Money: the payout state
@@ -27,6 +28,8 @@ export interface IPayoutState {
   razorpay_contact_id: string;
   razorpay_fund_account_id: string;
   razorpay_payout_id: string;
+  /** Razorpay ids of the attempts before this one. News about them never settles the current attempt. */
+  previous_payout_ids?: string[];
   /** Bank reference (UTR / RRN) — only once the bank has it. */
   utr: string;
   failure_reason: string;
@@ -44,6 +47,7 @@ export const payoutStateSchema = new Schema<IPayoutState>(
     razorpay_contact_id: { type: String, default: '' },
     razorpay_fund_account_id: { type: String, default: '' },
     razorpay_payout_id: { type: String, default: '', index: true },
+    previous_payout_ids: { type: [String], default: undefined },
     utr: { type: String, default: '' },
     failure_reason: { type: String, default: '', maxlength: 500 },
     attempt: { type: Number, default: 1, min: 1 },
@@ -115,6 +119,7 @@ const payoutEventSchema = new Schema<IPayoutEvent>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: false }, strict: true }
 );
+payoutEventSchema.plugin(copiedInTransaction);
 payoutEventSchema.index({ subject_kind: 1, created_at: -1 });
 
 // Append-only, enforced where the data lives rather than trusted to callers: a
@@ -210,6 +215,7 @@ const sendMoneySchema = new Schema<ISendMoneyTransfer>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
+sendMoneySchema.plugin(copiedInTransaction);
 sendMoneySchema.index({ created_at: -1 });
 sendMoneySchema.index({ 'payout.status': 1, created_at: -1 });
 

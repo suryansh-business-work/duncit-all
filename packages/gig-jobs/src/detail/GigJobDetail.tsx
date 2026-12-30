@@ -1,10 +1,11 @@
 import { useQuery } from '@apollo/client/react';
 import { Alert, Divider, Skeleton, Stack } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import OutlinedFlagIcon from '@mui/icons-material/OutlinedFlag';
 import { DuncitButton } from '@duncit/buttons';
 import { fireAndForget } from '@duncit/logs';
 import { useTranslation } from '@duncit/app-settings';
-import { GIG_JOBS_PATH, canRevealGigContact } from '@duncit/utils';
+import { GIG_JOBS_PATH, canReportGig, canRevealGigContact } from '@duncit/utils';
 import { GIG_JOB } from '../documents';
 import { useGigSurface } from '../GigSurfaceProvider';
 import { useGigContext } from '../useGigContext';
@@ -17,7 +18,7 @@ import GigViewerActions from './GigViewerActions';
 /** One gig: what it is, what this viewer can do, and the poster's contact — shown once shared, or on "View contact". */
 export default function GigJobDetail({ id }: Readonly<{ id: string }>) {
   const { t } = useTranslation();
-  const { go, logger } = useGigSurface();
+  const { go, logger, reportGig } = useGigSurface();
   const { viewer } = useGigContext();
   const { data, loading, error, refetch } = useQuery(GIG_JOB, { variables: { id }, fetchPolicy: 'cache-and-network' });
   const job = data?.gigJob ?? null;
@@ -74,6 +75,16 @@ export default function GigJobDetail({ id }: Readonly<{ id: string }>) {
           <Divider />
           <GigInterestsList jobId={job.id} />
         </>
+      )}
+      {reportGig && canReportGig(job) && (
+        <DuncitButton
+          startIcon={<OutlinedFlagIcon />}
+          onClick={() => reportGig(job.id)}
+          data-testid="gig-report"
+          sx={{ alignSelf: 'flex-start' }}
+        >
+          {t('contentReport.reportGig')}
+        </DuncitButton>
       )}
     </Stack>
   );

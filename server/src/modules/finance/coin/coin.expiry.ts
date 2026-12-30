@@ -19,10 +19,12 @@
  */
 import { type ClientSession, type Types } from 'mongoose';
 import { fromZonedTime, toZonedTime } from 'date-fns-tz';
-import { CoinBalanceModel, CoinTransactionModel } from './coin.model';
+import { CoinTransactionModel } from './coin.model';
 import { coinSettingsService } from './coin.settings.service';
+import { debitCoinsUpTo } from '@modules/finance/ledger/moneyLedger';
 import { appDate, getAppTimeZone } from '@utils/app-time';
 import { startClusterJob } from '@utils/clusterJob';
+import { withTransaction } from '@utils/mongoTransaction';
 import { logs } from '@observability/log';
 
 const SWEEP_INTERVAL_MS = 10 * 60_000; // every 10 minutes
@@ -122,34 +124,21 @@ export async function nextExpiry(
  * it held — is the whole idempotency guard: a second sweep, or a spend that got
  * there first, finds nothing left to claim. The balance only gives up what it
  * actually has, so a balance that drifted under its own lots never goes
- * negative.
+ * negative. The claim, the balance and the ledger row are one transaction, so a
+ * failure leaves the lot unclaimed for the next sweep.
  */
-async function expireLot(lotId: Types.ObjectId): Promise<number> {
-  const lot = await CoinTransactionModel.findOneAndUpdate(
-    { _id: lotId, remaining: { $gt: 0 } },
-    { $set: { remaining: 0 } },
-    { new: false, projection: { user_id: 1, remaining: 1, created_at: 1 } }
-  ).lean();
-  if (!lot || lot.remaining <= 0) return 0;
+function expireLot(lotId: Types.ObjectId): Promise<number> {
+  return withTransaction(async (session) => {
+    const lot = await CoinTransactionModel.findOneAndUpdate(
+      { _id: lotId, remaining: { $gt: 0 } },
+      { $set: { remaining: 0 } },
+      { new: false, projection: { user_id: 1, remaining: 1, created_at: 1 }, session }
+    ).lean();
+    if (!lot) return 0;
 
-  const before = await CoinBalanceModel.findOneAndUpdate(
-    { user_id: lot.user_id },
-    [{ $set: { balance: { $max: [0, { $subtract: ['$balance', lot.remaining] }] } } }],
-    { new: false, projection: { balance: 1 } }
-  ).lean();
-  const held = before?.balance ?? 0;
-  const taken = Math.min(lot.remaining, held);
-  if (taken <= 0) return 0;
-
-  await CoinTransactionModel.create({
-    user_id: lot.user_id,
-    type: 'DEBIT',
-    amount: taken,
-    balance_after: held - taken,
-    source: 'COIN_EXPIRY',
-    reason: `Unused coins from ${appDate(lot.created_at)} expired`,
+    const row = { source: 'COIN_EXPIRY', reason: `Unused coins from ${appDate(lot.created_at)} expired` } as const;
+    return debitCoinsUpTo({ userId: lot.user_id, amount: Number(lot.remaining), row, session });
   });
-  return taken;
 }
 
 /**

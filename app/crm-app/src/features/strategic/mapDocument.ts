@@ -12,6 +12,8 @@ export interface MapColors {
   anchor: string;
   ring: string;
   types: Record<NearbyType, string>;
+  /** The zone's readiness shade; the radius circle is filled with it when there is one. */
+  area?: string;
 }
 
 export interface MapDrawing {
@@ -124,7 +126,7 @@ function fit(ids) {
 function draw() {
   map = new google.maps.Map(document.getElementById('canvas'), { center: DATA.centre, zoom: 13, disableDefaultUI: true, zoomControl: true, clickableIcons: false, gestureHandling: 'cooperative' });
   info = new google.maps.InfoWindow({ disableAutoPan: true });
-  if (DATA.radiusKm) new google.maps.Circle({ map: map, center: DATA.centre, radius: DATA.radiusKm * 1000, strokeColor: DATA.colors.anchor, strokeOpacity: 0.8, strokeWeight: 1, fillColor: DATA.colors.anchor, fillOpacity: 0.06, clickable: false });
+  if (DATA.radiusKm) new google.maps.Circle({ map: map, center: DATA.centre, radius: DATA.radiusKm * 1000, strokeColor: DATA.colors.anchor, strokeOpacity: 0.8, strokeWeight: 1, fillColor: DATA.colors.area || DATA.colors.anchor, fillOpacity: DATA.colors.area ? 0.22 : 0.06, clickable: false });
   map.addListener('idle', paint);
   fit([]);
 }

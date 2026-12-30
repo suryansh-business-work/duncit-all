@@ -1,6 +1,9 @@
 import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Stack } from '@mui/material';
 import { tableQueryToGql, type TableQuerySnapshot } from '@duncit/table';
+import { defaultNearbyView, type NearbyView } from '@duncit/utils';
+import AreaUsersDrawer from '../readiness/AreaUsersDrawer';
+import ReadinessCard from '../readiness/ReadinessCard';
 import type { NearbyMap } from '../types';
 import FindNearby from './FindNearby';
 import { type NearbyContactActions } from './NearbyContactDrawer';
@@ -10,6 +13,7 @@ import NearbySummary from './NearbySummary';
 import NearbyTable from './NearbyTable';
 import NearbyToolbar from './NearbyToolbar';
 import { useNearbyActions } from './useNearbyActions';
+import ViewChips from './ViewChips';
 
 export interface NearbyOptions {
   /** Keeps this table's columns apart from another screen's. */
@@ -27,7 +31,7 @@ interface Props extends NearbyOptions {
   onMap: (map: NearbyMap) => void;
 }
 
-/** What the table is searching and filtering by, in the shape the map's pins are asked for. */
+/** What the table is searching and filtering by, the kind being shown included, in the shape the map's pins are asked for. */
 function queryOf(snapshot: TableQuerySnapshot | null) {
   if (!snapshot) return null;
   const { search, filters } = tableQueryToGql(snapshot.query).query;
@@ -47,9 +51,15 @@ export default function NearbyWorkspace({ map, onMap, tableId, contactActions, t
   const [snapshot, setSnapshot] = useState<TableQuerySnapshot | null>(null);
   // Counted up when the rows changed, so an open match is read again.
   const [version, setVersion] = useState(0);
+  const [view, setView] = useState<NearbyView>(() => defaultNearbyView(map.anchor.entity_type));
+  const [usersOpen, setUsersOpen] = useState(false);
   const reloadTable = useRef<(() => void) | null>(null);
 
   const query = useMemo(() => queryOf(snapshot), [snapshot]);
+  const show = useCallback((next: NearbyView) => {
+    setView(next);
+    setSelectedId(null);
+  }, []);
 
   const changed = useCallback(() => {
     reloadTable.current?.();
@@ -87,11 +97,14 @@ export default function NearbyWorkspace({ map, onMap, tableId, contactActions, t
         </NearbyToolbar>
       </NearbySummary>
       {finding && manage ? <FindNearby key={anchorId} map={map} onFound={take} onCancel={cancelFind} /> : null}
+      <ReadinessCard map={map} onUsers={() => setUsersOpen(true)} />
+      {made ? <ViewChips map={map} value={view} onChange={show} /> : null}
       <NearbyFocus map={map} query={query} mapShown={mapShown} selectedId={selectedId} version={version} measure={actions.measure} onSelect={setSelectedId} onContact={setContactId} />
       {made ? (
         <NearbyTable
           map={map}
           tableId={tableId}
+          view={view}
           selectedId={selectedId}
           reloadRef={reloadTable}
           onSelect={setSelectedId}
@@ -102,6 +115,7 @@ export default function NearbyWorkspace({ map, onMap, tableId, contactActions, t
           menu={actions.menu}
         />
       ) : null}
+      {usersOpen ? <AreaUsersDrawer anchorId={anchorId} onClose={() => setUsersOpen(false)} /> : null}
       <NearbyOverlays
         anchorId={anchorId}
         canManage={manage}

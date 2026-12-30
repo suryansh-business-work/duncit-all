@@ -28,6 +28,7 @@ const form: CheckoutForm = {
   email: 'JANE@Example.com',
   phone_extension: '+91',
   phone_number: '9876543210',
+  delivery_phone: ' 9123456780 ',
   same_as_main: false,
   line1: '221B Baker Street',
   line2: 'Flat 2',
@@ -79,7 +80,8 @@ describe('productCheckoutInput helpers', () => {
     expect(input.contact_phone_extension).toBe('+91');
     expect(input.shipping_address).toMatchObject({
       name: 'Jane Doe',
-      phone: '+91 9876543210',
+      // The number typed on this checkout, not the profile's.
+      phone: '9123456780',
       line1: '221B Baker Street',
       city: 'London',
       pincode: '123456',
@@ -99,21 +101,21 @@ describe('productCheckoutInput helpers', () => {
       mainAddress: null,
       couponCode: null,
       expectedTotal: 230,
-      pickedContact: { name: 'Ravi Kumar', phone: '+91 9000000000', email: 'ravi@example.com' },
+      pickedContact: { name: 'Ravi Kumar', email: 'ravi@example.com' },
     });
     expect(input.shipping_address).toMatchObject({
       name: 'Ravi Kumar',
-      phone: '+91 9000000000',
+      phone: '9123456780',
       email: 'ravi@example.com',
     });
   });
 
-  it('leaves the shipping phone empty when the buyer has none on file', () => {
+  it('gives the courier the number typed for delivery, with or without one on file', () => {
     const { input } = buildProductCheckoutInput(
-      { ...form, phone_number: '' },
+      { ...form, phone_number: '', delivery_phone: ' 9000000001 ' },
       { items: mapLinesToItems([line()]), mainAddress: null, couponCode: null, expectedTotal: 230 },
     );
-    expect(input.shipping_address.phone).toBe('');
+    expect(input.shipping_address.phone).toBe('9000000001');
   });
 
   it('passes a null coupon through unchanged', () => {

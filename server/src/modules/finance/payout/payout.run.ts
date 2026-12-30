@@ -15,7 +15,7 @@ import type { PayoutPurpose } from './razorpayX.gateway';
  * a PAID answer is handed to {@link settlePayout}, the single place that can.
  */
 
-interface PayoutRecord {
+export interface PayoutRecord {
   payout?: IPayoutState | null;
 }
 
@@ -24,7 +24,7 @@ interface PayoutRecord {
  * transfers are different collections that share only their `payout` block, so
  * the runner is typed by what it uses rather than by either model.
  */
-interface PayoutCollection {
+export interface PayoutCollection {
   findOne(filter: Record<string, unknown>): { select(fields: string): { lean(): PromiseLike<unknown> } };
   updateOne(filter: Record<string, unknown>, update: Record<string, unknown>): PromiseLike<unknown>;
 }

@@ -1,0 +1,91 @@
+# Self-hosted OpenSearch for Duncit search — installed at /opt/duncit-opensearch.
+#
+# STAGING ONLY for now: it joins staging's network alone, so production containers
+# cannot reach it. There is no published port on the node and nothing in nginx.
+#
+# Lives outside deploy/ for the same reason as infra/mongo: a change there rebuilds
+# every image, and no app deploy may recreate this.
+#
+# It holds no original data. MongoDB is the source of truth and every index can be
+# built again from it (README.md, "Rebuild").
+name: duncit-opensearch
+
+services:
+  opensearch:
+    build: .
+    image: duncit-opensearch:3.10.1-icu
+    container_name: duncit-opensearch
+    restart: unless-stopped
+    env_file:
+      # HEALTH_PASSWORD, written by setup.sh (chmod 600).
+      - /opt/duncit-opensearch/opensearch.env
+    environment:
+      OPENSEARCH_JAVA_OPTS: "-Xms1g -Xmx1g"
+      # Our own certificates and users (setup.sh), never the published demo ones.
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      # Plugins that would run background agents this search does not use.
+      DISABLE_PERFORMANCE_ANALYZER_AGENT_CLI: "true"
+    # The VPS is shared by ~170 containers: a runaway search may never take the rest down.
+    mem_limit: 2g
+    memswap_limit: 2g
+    cpus: 2
+    pids_limit: 2048
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    volumes:
+      - /opt/duncit-opensearch/data:/usr/share/opensearch/data
+      - /opt/duncit-opensearch-snapshots:/snapshots
+      - ./config/opensearch.yml:/usr/share/opensearch/config/opensearch.yml:ro
+      - /opt/duncit-opensearch/certs:/usr/share/opensearch/config/certs:ro
+      - /opt/duncit-opensearch/security:/usr/share/opensearch/config/opensearch-security:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - curl -fsS --cacert config/certs/ca.pem -u "health:$$HEALTH_PASSWORD" "https://localhost:9200/_cluster/health?local=true" | grep -qE '"status":"(green|yellow)"'
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+    logging:
+      options:
+        max-size: "20m"
+        max-file: "3"
+    networks:
+      - staging
+
+  # For a person looking into the cluster, started by hand and stopped afterwards:
+  #   docker compose --profile dashboards up -d dashboards
+  # Loopback only, reached through an SSH tunnel (README.md).
+  dashboards:
+    image: opensearchproject/opensearch-dashboards:3.10.0
+    container_name: duncit-opensearch-dashboards
+    profiles: [dashboards]
+    env_file:
+      - /opt/duncit-opensearch/dashboards.env
+    environment:
+      OPENSEARCH_HOSTS: '["https://opensearch:9200"]'
+      OPENSEARCH_SSL_CERTIFICATEAUTHORITIES: /certs/ca.pem
+      OPENSEARCH_SSL_VERIFICATIONMODE: full
+    mem_limit: 1g
+    cpus: 1
+    ports:
+      - "127.0.0.1:5601:5601"
+    volumes:
+      - /opt/duncit-opensearch/certs/ca.pem:/certs/ca.pem:ro
+    networks:
+      - staging
+
+networks:
+  # Created by the staging stack's own compose project; start that first.
+  staging:
+    external: true
+    name: duncit-staging_default

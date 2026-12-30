@@ -65,6 +65,7 @@ export function ProductCheckoutForm({ s, actions, breakup }: Readonly<ProductChe
           vars: { amount: formatMoney(breakup.currency, coins.effectiveTotal) },
         })}
         addressRequired
+        shipsParcel
         deliveryStatus={s.deliveryStatus}
         onRetryDelivery={s.retryDelivery}
         beforePay={

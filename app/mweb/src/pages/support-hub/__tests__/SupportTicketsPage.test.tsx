@@ -154,7 +154,7 @@ describe('SupportTicketsPage', () => {
     localStorage.removeItem('token');
     renderPage(['/support/tickets'], [emptyTicketsMock]);
     expect(screen.getByLabelText(/^Name/)).toHaveValue('');
-    expect(screen.getByLabelText(/^Email/)).toHaveValue('');
+    expect(screen.queryByLabelText(/^Email/)).not.toBeInTheDocument();
   });
 
   it('sends the mapped category and the attached pod, with a blank title when none was given', async () => {

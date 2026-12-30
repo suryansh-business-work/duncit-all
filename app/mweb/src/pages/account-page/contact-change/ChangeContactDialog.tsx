@@ -130,6 +130,9 @@ export default function ChangeContactDialog({
               sentTo={state.sentTo}
               testCode={state.testCode}
               busy={state.verifying}
+              timer={change.timer}
+              resending={state.sending}
+              onResend={() => draft && change.sendCode(draft)}
               onVerify={(otp) => draft && change.verify(draft, otp)}
               onEditValue={change.editValue}
             />

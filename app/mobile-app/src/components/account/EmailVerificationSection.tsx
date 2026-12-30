@@ -3,8 +3,10 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { isOtp } from '@duncit/regex';
 import { Input, Text, XStack } from 'tamagui';
 
+import { OtpExpiry } from '@/components/OtpExpiry';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
+import { useOtpTimer } from '@/hooks/useOtpTimer';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import {
@@ -13,6 +15,7 @@ import {
 } from '@/services/email-verification.service';
 import { useTranslation } from '@/hooks/useTranslation';
 
+import { AddEmailCard } from './AddEmailCard';
 import { EmailOtpSendButton } from './EmailOtpSendButton';
 import { OtpVerifiedDialog } from './OtpVerifiedDialog';
 
@@ -49,6 +52,7 @@ export function EmailVerificationSection({
   const [devOtp, setDevOtp] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const timer = useOtpTimer();
   const [showVerified, setShowVerified] = useState(false);
 
   const sendOtp = async () => {
@@ -58,9 +62,11 @@ export function EmailVerificationSection({
     try {
       const result = await requestEmailVerificationOtp();
       setRequested(true);
+      timer.sent(result.answer);
       setDevOtp(result.devOtp);
       setMessage(`OTP sent to ${email}`);
     } catch (e) {
+      timer.refused(e);
       setError(e instanceof Error ? e.message : t('mweb.account.couldNotSendTheOtp'));
     } finally {
       setSending(false);
@@ -102,9 +108,10 @@ export function EmailVerificationSection({
     <OtpVerifiedDialog open={showVerified} email={email} onClose={() => setShowVerified(false)} />
   );
   if (verified) return verifiedDialog;
+  if (!email) return <AddEmailCard onAdded={onVerified} />;
 
   const idleSendLabel = requested ? 'Resend OTP' : 'Send OTP';
-  const sendLabel = sending ? 'Sending…' : idleSendLabel;
+  const sendLabel = sending ? 'Sending…' : timer.resendText(idleSendLabel);
   // Same rule the mWeb twin's Zod schema enforces, from the shared package —
   // so a short code is caught here instead of costing a server round-trip.
   const otpValid = isOtp(otp.trim());
@@ -124,7 +131,7 @@ export function EmailVerificationSection({
           </Text>
         </XStack>
         <Text fontSize={14} color="$muted">
-          {email || 'Add an email address to verify your account.'}
+          {email}
         </Text>
 
         {message ? (
@@ -166,11 +173,12 @@ export function EmailVerificationSection({
             idleLabel={idleSendLabel}
             label={sendLabel}
             sending={sending}
-            disabled={sending || !email}
+            disabled={sending || timer.waiting}
             onPress={() => fireAndForget(sendOtp())}
           />
         </XStack>
 
+        <OtpExpiry clock={timer.clock} />
         {otpHint ? (
           <Text testID="email-verification-hint" role="alert" fontSize={12} color="$danger">
             Enter the OTP we sent

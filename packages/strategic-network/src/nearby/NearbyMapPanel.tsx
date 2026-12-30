@@ -1,6 +1,8 @@
 import { useMemo } from 'react';
 import { useQuery } from '@apollo/client/react';
+import { nearbyShade } from '@duncit/utils';
 import { useTranslation } from '../i18n';
+import { useBandColors } from '../readiness/useBandColors';
 import NetworkMap from '../map/NetworkMap';
 import type { MapNetwork, NearbyMap, NearbyPins } from '../types';
 import { NEARBY_MAP_PINS } from './nearbyQueries';
@@ -16,7 +18,8 @@ interface Props {
 /** The address searched around, its radius, and everybody the table lists, as pins. */
 export default function NearbyMapPanel({ map, query, selectedId, onSelect }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { anchor, centre, radius_km, types } = map;
+  const { anchor, centre, radius_km, types, area } = map;
+  const colors = useBandColors();
   const { data } = useQuery<{ strategicNearbyMapPins: NearbyPins }>(NEARBY_MAP_PINS, { variables: { anchor_id: anchor.id, query }, fetchPolicy: 'cache-and-network' });
   const found = data?.strategicNearbyMapPins;
   const network = useMemo<MapNetwork | undefined>(
@@ -34,6 +37,7 @@ export default function NearbyMapPanel({ map, query, selectedId, onSelect }: Rea
       anchor={{ name: anchor.name, lat: centre?.lat, lng: centre?.lng }}
       network={network}
       radiusKm={radius_km}
+      areaColor={area ? nearbyShade(area.level, colors) : undefined}
       selectedId={selectedId}
       onSelect={onSelect}
       types={types}

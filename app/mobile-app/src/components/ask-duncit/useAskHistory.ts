@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { logs } from '@duncit/logs';
+import { SEARCH_DEBOUNCE_MS } from '@duncit/utils';
 
 import {
   AskDuncitConversationsDocument,
@@ -8,6 +9,7 @@ import {
   ForgetAskDuncitFactDocument,
 } from '@/graphql/askDuncit';
 import type { MobileAskDuncitConversationsQuery } from '@/generated/graphql/graphql';
+import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { graphqlRequest } from '@/services/graphql.client';
 
 export type AskConversationItem =
@@ -20,28 +22,34 @@ export function useAskHistory(open: boolean, showMemory: boolean, search: string
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
   const [facts, setFacts] = useState<{ id: string; text: string }[]>([]);
+  const settled = useDebouncedValue(search.trim(), SEARCH_DEBOUNCE_MS);
+  // Only the newest request may fill the list: an older search can answer last.
+  const latest = useRef(0);
 
   const load = useCallback(
     async (before?: string) => {
+      latest.current += 1;
+      const request = latest.current;
       setLoading(true);
       setFailed(false);
       try {
         const data = await graphqlRequest(
           AskDuncitConversationsDocument,
-          { before, search: search.trim() || null },
+          { before, search: settled || null },
           { auth: true },
         );
+        if (request !== latest.current) return;
         const page = data.askDuncitConversations;
         setItems((prev) => (before ? [...prev, ...page.items] : page.items));
         setHasMore(page.has_more);
       } catch (error) {
         logs.mobileApp.warn('ask-duncit', 'history', { error });
-        setFailed(true);
+        if (request === latest.current) setFailed(true);
       } finally {
-        setLoading(false);
+        if (request === latest.current) setLoading(false);
       }
     },
-    [search],
+    [settled],
   );
 
   const loadFacts = useCallback(async () => {

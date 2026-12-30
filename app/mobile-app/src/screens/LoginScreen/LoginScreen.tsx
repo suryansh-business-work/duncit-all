@@ -12,17 +12,13 @@ import { AuthScaffold } from '@/components/AuthScaffold';
 import { GoogleLinkConsentModal } from '@/components/GoogleLinkConsentModal';
 import { GoogleSignupInviteModal } from '@/components/GoogleSignupInviteModal';
 import { LegalLinks } from '@/components/LegalLinks';
-import { type LoginSubmitValues } from '@/forms/login';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
-import { login as loginService } from '@/services/auth.service';
-import { useAuthStore } from '@/stores/auth.store';
-import { appVersion } from '@/utils/app-version';
-import { toErrorMessage } from '@/utils/errors';
-import { LoginMethodStep } from './LoginMethodStep';
-import { LoginOtpStep } from './LoginOtpStep';
-import { useOtpLogin } from './useOtpLogin';
-import { LoginPasswordStep } from './LoginPasswordStep';
+import type { ContactLookup } from '@/services/auth.service';
+import { useLoginDraftStore } from '@/stores/login-draft.store';
+import { CodeStep } from './CodeStep';
+import { IdentifierStep } from './IdentifierStep';
+import { PasswordStep } from './PasswordStep';
 import { useSocialLogin } from './useSocialLogin';
 
 /** Which part of the sign-in screen is showing. */
@@ -35,27 +31,36 @@ const CLAIMS = createGoogleSignupClaims();
 export function LoginScreen() {
   const { t } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const authenticate = useAuthStore((s) => s.authenticate);
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
   const route = useRoute<RouteProp<RootStackParamList, 'Login'>>();
-  // The chosen method is its own stack entry (/login/with-otp), so the back
-  // button returns to the options instead of offering to leave the app.
-  const step: LoginStep = route.params?.step ?? 'CHOOSE';
-  const setStep = (next: LoginStep) => {
+  const contact = useLoginDraftStore((s) => s.contact);
+  const setContact = useLoginDraftStore((s) => s.setContact);
+  /*
+    The chosen method is its own stack entry (/login/with-otp), so the back
+    button returns to the one box instead of offering to leave the app. A method
+    step with nothing typed behind it (a link) is the one box.
+  */
+  const step: LoginStep = (contact && route.params?.step) || 'CHOOSE';
+
+  const backToBox = () => {
     const routes = navigation.getState()?.routes ?? [];
-    if (next !== 'CHOOSE') {
-      navigation.push('Login', { step: next });
-    } else if (routes.at(-2)?.name === 'Login') {
-      navigation.goBack();
-    } else {
-      // Opened straight on a method (a link): nothing beneath it to return to.
-      navigation.replace('Login');
-    }
+    if (routes.at(-2)?.name === 'Login') navigation.goBack();
+    else navigation.replace('Login');
   };
-  // Continue with OTP: a correct code flips the same auth gate every other
-  // method flips.
-  const otp = useOtpLogin(authenticate, t('mweb.auth.somethingWentWrong'));
+  // Password and code are two answers to the same step, so swapping replaces it.
+  const swapTo = (next: 'PASSWORD' | 'OTP') => navigation.replace('Login', { step: next });
+  const openSignup = () => navigation.navigate('Signup');
+
+  const handleContact = (next: ContactLookup, isNew: boolean) => {
+    setError(null);
+    setContact(next);
+    if (isNew) {
+      openSignup();
+      return;
+    }
+    navigation.push('Login', { step: next.channel === 'EMAIL' ? 'PASSWORD' : 'OTP' });
+  };
+
   // Google and Apple: one door, the same consent step and signup invite.
   const social = useSocialLogin(setError);
 
@@ -69,73 +74,56 @@ export function LoginScreen() {
   useEffect(() => {
     const claimed = claimGoogleSignupHandoff(CLAIMS, carried);
     if (claimed) {
-      social
-        .start({ provider: claimed.provider ?? 'GOOGLE', idToken: claimed.idToken })
-        .catch(() => undefined);
+      social.start({ provider: claimed.provider ?? 'GOOGLE', idToken: claimed.idToken });
     }
     // Keyed by the credential itself; the claim guards the rest.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [carriedToken]);
 
-  // Setting the token + survey flag flips the navigation gate to the survey or
-  // app group automatically — no imperative navigation needed.
-  const handleSubmit = async (values: LoginSubmitValues) => {
-    setError(null);
-    setLoading(true);
-    try {
-      const result = await loginService(values);
-      authenticate(result.token, result.surveyCompleted);
-    } catch (e) {
-      setError(toErrorMessage(e, t('mweb.auth.somethingWentWrong')));
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const choosing = step === 'CHOOSE';
-  // Decided above the JSX (S3358): the chooser keeps the welcome, and each
-  // method names itself once its boxes are showing.
-  let headingTitle = t('mweb.login.title');
-  let headingAccent = t('mweb.login.titleAccent');
-  if (step === 'PASSWORD') {
-    headingTitle = t('mweb.login.passwordStepTitle');
-    headingAccent = t('mweb.login.passwordStepTitleAccent');
-  } else if (step === 'OTP') {
-    headingTitle = t('mweb.otpLogin.title');
-    headingAccent = t('mweb.otpLogin.titleAccent');
+  // Decided above the JSX (S3358): a code step names where the code went.
+  let title = t('mweb.quickAuth.welcomeTitle');
+  if (step === 'OTP') {
+    title =
+      contact?.channel === 'EMAIL'
+        ? t('mweb.quickAuth.emailCodeTitle')
+        : t('mweb.quickAuth.whatsappCodeTitle');
   }
 
   return (
     <AuthScaffold
       testID="login-screen"
-      title={headingTitle}
-      accentWord={headingAccent}
-      subtitle={choosing ? t('mweb.login.subtitle') : undefined}
+      title={title}
+      subtitle={step === 'CHOOSE' ? t('mweb.quickAuth.welcomeSubtitle') : undefined}
     >
-      {choosing ? (
-        <LoginMethodStep
+      {step === 'CHOOSE' ? (
+        <IdentifierStep
           socialLoading={social.busy}
           onSocialCredential={(credential) => {
-            social.start(credential).catch(() => undefined);
+            social.start(credential);
           }}
           onSocialError={setError}
-          onChoosePassword={() => setStep('PASSWORD')}
-          onChooseOtp={() => setStep('OTP')}
-          onSignup={() => navigation.navigate('Signup')}
+          onContact={handleContact}
+          onSignup={openSignup}
         />
       ) : null}
-      {step === 'PASSWORD' ? (
-        <LoginPasswordStep
-          loading={loading}
-          errorMessage={error}
-          onSubmit={handleSubmit}
+      {step === 'PASSWORD' && contact ? (
+        <PasswordStep
+          contact={contact}
+          onChange={backToBox}
+          onUseCode={() => swapTo('OTP')}
           onForgotPassword={(recovery) => navigation.navigate('ForgotPassword', { recovery })}
-          onBack={() => setStep('CHOOSE')}
         />
       ) : null}
-      {step === 'OTP' ? <LoginOtpStep otp={otp} onBack={() => setStep('CHOOSE')} /> : null}
+      {step === 'OTP' && contact ? (
+        <CodeStep
+          contact={contact}
+          onChange={backToBox}
+          onUsePassword={() => swapTo('PASSWORD')}
+          onSignup={openSignup}
+        />
+      ) : null}
 
-      {choosing && error ? (
+      {step === 'CHOOSE' && error ? (
         <Text
           testID="login-error"
           role="alert"
@@ -147,6 +135,7 @@ export function LoginScreen() {
           {error}
         </Text>
       ) : null}
+      {step === 'CHOOSE' ? <LegalLinks prefix={t('mweb.auth.legalSignIn')} /> : null}
 
       <GoogleLinkConsentModal
         open={!!social.consent}
@@ -155,7 +144,7 @@ export function LoginScreen() {
         busy={social.linking}
         error={social.consentError}
         onAllow={() => {
-          social.allowLink().catch(() => undefined);
+          social.allowLink();
         }}
         onDeny={social.denyLink}
       />
@@ -166,10 +155,6 @@ export function LoginScreen() {
         onAccept={social.acceptInvite}
         onDismiss={social.dismissInvite}
       />
-      {choosing ? null : <LegalLinks prefix={t('mweb.auth.legalSignIn')} />}
-      <Text testID="login-app-version" textAlign="center" fontSize={12} color="$muted">
-        {t('mweb.auth.appVersion', { vars: { version: appVersion() } })}
-      </Text>
     </AuthScaffold>
   );
 }

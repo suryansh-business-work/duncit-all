@@ -339,7 +339,7 @@ export const adminTypeDefs = gql`
 
   extend type Query {
     publicLocales: [PublicLocale!]!
-    publicTranslations(locale: String!): [PublicTranslation!]!
+    publicTranslations(locale: String!, namespaces: [String!]): [PublicTranslation!]!
     publicAppSettings: PublicAppSettings!
 
     liteAdminStats: LiteAdminStats!

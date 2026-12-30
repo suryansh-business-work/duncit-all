@@ -4,7 +4,8 @@ import { Controller, type Control } from 'react-hook-form';
 import { Autocomplete, TextField } from '@mui/material';
 import type { SocialBoostCity } from '@duncit/gql-types';
 import { useTranslation } from '@duncit/shell';
-import { parseApiError } from '@duncit/utils';
+import { useDebouncedValue } from '@duncit/ui';
+import { SEARCH_DEBOUNCE_MS, parseApiError } from '@duncit/utils';
 import { SOCIAL_BOOST_CITIES } from '../../pages/boosts-page/queries';
 import type { BoostFormValues } from './boost-post.types';
 
@@ -14,7 +15,7 @@ const cityLabel = (city: SocialBoostCity) => [city.name, city.region].filter(Boo
 export default function CityField({ control }: Readonly<{ control: Control<BoostFormValues> }>) {
   const { t } = useTranslation();
   const [typed, setTyped] = useState('');
-  const q = typed.trim();
+  const q = useDebouncedValue(typed.trim(), SEARCH_DEBOUNCE_MS);
   const { data, loading, error } = useQuery<{ socialBoostCities: SocialBoostCity[] }>(SOCIAL_BOOST_CITIES, {
     variables: { q },
     skip: q.length < 2,

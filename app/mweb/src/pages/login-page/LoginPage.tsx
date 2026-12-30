@@ -1,20 +1,26 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useMutation } from '@apollo/client/react';
-import { useLocation, useNavigate } from 'react-router';
+import { Navigate, useLocation, useNavigate } from 'react-router';
 import {
   claimGoogleSignupHandoff,
   createGoogleSignupClaims,
   readGoogleSignupHandoff,
+  readRecoveryHandoff,
+  type RecoveryHandoff,
 } from '@duncit/utils';
 import AuthBackground from '../../components/AuthBackground';
-import { type LoginSubmitValues } from '../../forms/login';
-import { parseApiError } from '../../utils/parseApiError';
+import { contactFromIdentifier } from '../../components/auth-ui/contact';
+import { identifierDefaults, type IdentifierValues } from '../../forms/identifier';
+import type { LoginPasswordValues } from '../../forms/login';
+import { useWithRedirect } from '../../utils/redirect';
 import { LOGIN } from './queries';
 import { useFinishLogin } from './useFinishLogin';
 import GoogleLinkConsentDialog from './GoogleLinkConsentDialog';
 import GoogleSignupInviteDialog from './GoogleSignupInviteDialog';
 import LoginCard, { type LoginStep } from './LoginCard';
-import { useOtpLogin } from './useOtpLogin';
+import LoginIdentifierStep from './LoginIdentifierStep';
+import LoginOtpStep from './LoginOtpStep';
+import LoginPasswordStep from './LoginPasswordStep';
 import { useSocialLogin } from './useSocialLogin';
 
 /** Which carried credential this tab has already logged in with — module scope
@@ -33,33 +39,38 @@ const stepOf = (pathname: string): LoginStep =>
   'CHOOSE';
 
 export default function LoginPage() {
-  // Which part of the sign-in screen is showing comes from the URL: choosing a
-  // method pushes its path, so the browser's Back returns to the options rather
-  // than leaving the app. A `?redirect` rides along on every step.
+  // Which part of the sign-in screen is showing comes from the URL: each step
+  // pushes its path, so the browser's Back returns to the one box rather than
+  // leaving the app. A `?redirect` rides along on every step.
   const location = useLocation();
   const navigate = useNavigate();
+  const authLink = useWithRedirect();
   const step = stepOf(location.pathname);
-  const setStep = (next: LoginStep) => {
-    if (next === step) return;
-    // Back to the options: pop the method we pushed, so history keeps one /login;
-    // a method opened straight from a link has nothing to pop, so it is replaced.
-    if (next === 'CHOOSE' && (location.state as { fromChooser?: boolean } | null)?.fromChooser) {
+  const state = location.state as { fromChooser?: boolean; contact?: unknown } | null;
+  // The number or address travels in history state, so a reload keeps the step.
+  const contact = readRecoveryHandoff(state?.contact);
+  const [typed, setTyped] = useState<IdentifierValues>(identifierDefaults);
+  const [loginMutation, { loading }] = useMutation<any>(LOGIN);
+  const { finishLogin, starting } = useFinishLogin();
+  // Google and Apple: one door, the same consent step and signup invite.
+  const social = useSocialLogin(finishLogin);
+
+  /** Open a method, or swap between the two without stacking history. */
+  const openStep = (next: Exclude<LoginStep, 'CHOOSE'>, who: RecoveryHandoff) => {
+    navigate(
+      { pathname: STEP_PATH[next], search: location.search },
+      { state: { ...state, fromChooser: true, contact: who }, replace: step !== 'CHOOSE' },
+    );
+  };
+  // Back to the box: pop the step we pushed, so history keeps one /login; a
+  // step opened any other way has nothing to pop, so it is replaced.
+  const toChooser = () => {
+    if (state?.fromChooser) {
       navigate(-1);
       return;
     }
-    navigate(
-      { pathname: STEP_PATH[next], search: location.search },
-      next === 'CHOOSE' ? { replace: true } : { state: { fromChooser: true } },
-    );
+    navigate({ pathname: STEP_PATH.CHOOSE, search: location.search }, { replace: true });
   };
-  const [loginMutation, { loading, error }] = useMutation<any>(LOGIN);
-  const { finishLogin, starting } = useFinishLogin();
-
-  // Continue with OTP shares the same landing: a correct code hands its token
-  // to the same finishLogin every other method spends.
-  const otp = useOtpLogin(finishLogin);
-  // Google and Apple: one door, the same consent step and signup invite.
-  const social = useSocialLogin(finishLogin);
 
   /*
     Arrived from signup's "you're already on Duncit — log in?", holding the
@@ -80,50 +91,74 @@ export default function LoginPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [carriedToken]);
 
-  const handleSubmit = async (values: LoginSubmitValues) => {
-    try {
-      /*
-        Only the chosen channel travels. Sending a blank email alongside a
-        phone number makes the server's per-channel validator argue with a
-        box nobody filled in — the same reason recoveryLookup exists.
-      */
-      const input =
-        values.channel === 'PHONE'
-          ? {
-              channel: 'PHONE' as const,
-              phone_extension: values.phoneExtension.trim(),
-              phone_number: values.phoneNumber.trim(),
-              password: values.password,
-            }
-          : {
-              channel: 'EMAIL' as const,
-              email: values.email.trim().toLowerCase(),
-              password: values.password,
-            };
-      const res = await loginMutation({ variables: { input } });
-      const token = res.data?.login?.token;
-      if (token) await finishLogin(token, res.data?.login?.user);
-    } catch (e) {
-      throw new Error(parseApiError(e));
-    }
+  // A step with nobody to sign in: an address typed straight into the bar.
+  if (step !== 'CHOOSE' && !contact) {
+    return <Navigate to={{ pathname: STEP_PATH.CHOOSE, search: location.search }} replace />;
+  }
+
+  const onIdentifier = (values: IdentifierValues) => {
+    setTyped(values);
+    const who = contactFromIdentifier(values.identifier, values.phoneExtension);
+    // A number proves itself with a WhatsApp code; an address has a password.
+    openStep(who.channel === 'PHONE' ? 'OTP' : 'PASSWORD', who);
+  };
+
+  const onPassword = async (who: RecoveryHandoff, { password }: LoginPasswordValues) => {
+    /*
+      Only the chosen channel travels. Sending a blank email alongside a phone
+      number makes the server's per-channel validator argue with a box nobody
+      filled in — the same reason recoveryLookup exists.
+    */
+    const input =
+      who.channel === 'PHONE'
+        ? {
+            channel: 'PHONE' as const,
+            phone_extension: who.draft.extension,
+            phone_number: who.draft.number,
+            password,
+          }
+        : { channel: 'EMAIL' as const, email: who.draft.email, password };
+    const res = await loginMutation({ variables: { input } });
+    const token = res.data?.login?.token;
+    if (token) await finishLogin(token, res.data?.login?.user);
   };
 
   return (
     <AuthBackground>
-      <LoginCard
-        otp={otp}
-        step={step}
-        onStep={setStep}
-        loading={loading || starting}
-        errorMessage={error ? parseApiError(error) : null}
-        onSubmit={handleSubmit}
-        socialLoading={social.busy || starting}
-        socialError={social.error}
-        onSocialCredential={(credential) => {
-          social.start(credential).catch(() => undefined);
-        }}
-        onSocialError={social.setError}
-      />
+      <LoginCard step={step} contact={contact}>
+        {step === 'CHOOSE' && (
+          <LoginIdentifierStep
+            initialValues={typed}
+            onSubmit={onIdentifier}
+            social={{
+              loading: social.busy || starting,
+              error: social.error,
+              onCredential: (credential) => {
+                social.start(credential).catch(() => undefined);
+              },
+              onError: social.setError,
+            }}
+          />
+        )}
+        {step === 'PASSWORD' && contact && (
+          <LoginPasswordStep
+            contact={contact}
+            loading={loading || starting}
+            onSubmit={(values) => onPassword(contact, values)}
+            onUseCode={() => openStep('OTP', contact)}
+            onForgotPassword={() => navigate(authLink('/forgot-password'), { state: { recovery: contact } })}
+            onChangeContact={toChooser}
+          />
+        )}
+        {step === 'OTP' && contact && (
+          <LoginOtpStep
+            contact={contact}
+            onAuthed={finishLogin}
+            onUsePassword={() => openStep('PASSWORD', contact)}
+            onChangeContact={toChooser}
+          />
+        )}
+      </LoginCard>
 
       <GoogleLinkConsentDialog
         open={!!social.consent}

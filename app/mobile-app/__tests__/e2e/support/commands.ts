@@ -30,6 +30,8 @@ export interface CodeTarget {
 /** What a spec may add to a boot: a stand-in for a browser API the page reaches for. */
 export interface VisitAppOptions {
   onBeforeLoad?: (win: Cypress.AUTWindow) => void;
+  /** Boot as a device that has never been past the intro slider. */
+  firstVisit?: boolean;
 }
 
 declare global {
@@ -57,8 +59,9 @@ declare global {
       /** Forget the token so the next `visitApp` boots signed out. */
       clearAuth(): Chainable<void>;
       /**
-       * `cy.visit` with the current token applied and the marketing popup already closed;
-       * `options.onBeforeLoad` then installs whatever stand-in the scenario needs.
+       * `cy.visit` with the current token applied, the marketing popup already closed and the
+       * intro slider already seen (unless `options.firstVisit`); `options.onBeforeLoad` then
+       * installs whatever stand-in the scenario needs.
        */
       visitApp(path: string, options?: VisitAppOptions): Chainable<AUTWindow>;
       /** Alias the next request carrying this operation so `cy.wait('@Name')` waits for the real answer. */
@@ -85,6 +88,8 @@ const TRAFFIC_KEY = '__trafficKey';
 const DUID = 'e2e-live-duid';
 /** `DUID_STORAGE_KEY` in @duncit/user-core, which the app reads through secure storage. */
 const DUID_KEY = 'duncit_duid';
+/** `KEY` in `src/stores/intro.store.ts` — set once the first-visit slider has been left. */
+export const INTRO_KEY = 'duncit.intro.seen';
 /** `KEY` in `src/stores/consent.store.ts` — the tracking choice the privacy sheet asks for. */
 const CONSENT_KEY = 'duncit.consent';
 const OTP_POLL_MS = 1000;
@@ -234,6 +239,11 @@ Cypress.Commands.add('visitApp', (path: string, options: VisitAppOptions = {}) =
         // on its own timer, so it never needs skipping.
         win.localStorage.setItem(DUID_KEY, DUID);
         win.localStorage.setItem(APP_POPUP_DISMISSED_KEY, JSON.stringify(popupIds));
+        if (options.firstVisit) {
+          win.localStorage.removeItem(INTRO_KEY);
+        } else {
+          win.localStorage.setItem(INTRO_KEY, '1');
+        }
         // Tracking declined up front: the privacy sheet covers the bottom of every
         // phone-sized form, Continue included, until it is answered.
         win.localStorage.setItem(

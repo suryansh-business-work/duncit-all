@@ -37,6 +37,104 @@ export const NEARBY_LEAD_KIND = {
   ECOMM: 'ECOMM_LEAD',
 } as const satisfies Record<NearbyAnchorType, string>;
 
+/* --------------------------------- views -------------------------------- */
+
+/** Which of a list's records a screen is showing. */
+export const NEARBY_VIEWS = ['HOST', 'VENUE', 'CREATOR', 'COMMUNITY', 'ALL'] as const;
+export type NearbyView = (typeof NEARBY_VIEWS)[number];
+
+/** A list opens on the other side of the match: hosts around a venue, venues around a host. */
+export function defaultNearbyView(anchor: NearbyAnchorType): NearbyView {
+  if (anchor === 'VENUE') return 'HOST';
+  return anchor === 'HOST' ? 'VENUE' : 'ALL';
+}
+
+/** The table filter a view stands for, which the map pins and a download follow too. */
+export const nearbyViewFilters = (view: NearbyView): Array<{ field: string; op: 'eq'; value: string }> => (view === 'ALL' ? [] : [{ field: 'entity_type', op: 'eq', value: view }]);
+
+/* ------------------------------- readiness ------------------------------ */
+
+export const NEARBY_READINESS_LEVELS = 12;
+/** Levels to a band, and so shades to a colour. */
+const SHADES = 4;
+
+export const NEARBY_BANDS = ['LOW', 'MEDIUM', 'HIGH'] as const;
+export type NearbyBand = (typeof NEARBY_BANDS)[number];
+
+export const NEARBY_BAND_KEY: Readonly<Record<NearbyBand, string>> = {
+  LOW: 'strategic.nearby.readiness.bands.LOW',
+  MEDIUM: 'strategic.nearby.readiness.bands.MEDIUM',
+  HIGH: 'strategic.nearby.readiness.bands.HIGH',
+};
+export const NEARBY_BAND_HINT_KEY: Readonly<Record<NearbyBand, string>> = {
+  LOW: 'strategic.nearby.readiness.bandHints.LOW',
+  MEDIUM: 'strategic.nearby.readiness.bandHints.MEDIUM',
+  HIGH: 'strategic.nearby.readiness.bandHints.HIGH',
+};
+
+const clampLevel = (level: number) => Math.min(Math.max(Math.round(level), 1), NEARBY_READINESS_LEVELS);
+
+export function nearbyBand(level: number): NearbyBand {
+  const at = clampLevel(level);
+  if (at <= SHADES) return 'LOW';
+  return at <= SHADES * 2 ? 'MEDIUM' : 'HIGH';
+}
+
+/** The palest of a band's four shades mixes in this much white, and each deeper one this much less, ending in black. */
+const PALEST = -0.6;
+const DEEPEN = 0.3;
+
+export const NEARBY_LEVELS: readonly number[] = Array.from({ length: NEARBY_READINESS_LEVELS }, (_, index) => index + 1);
+
+/** A theme colour written #rrggbb, lightened or deepened for one level. */
+export function nearbyShade(level: number, colors: Readonly<Record<NearbyBand, string>>): string {
+  const mix = PALEST + DEEPEN * ((clampLevel(level) - 1) % SHADES);
+  const towards = mix < 0 ? 255 : 0;
+  const base = colors[nearbyBand(level)].replace('#', '');
+  const channel = (at: number) => {
+    const from = Number.parseInt(base.slice(at, at + 2), 16);
+    return Math.round(from + (towards - from) * Math.abs(mix))
+      .toString(16)
+      .padStart(2, '0');
+  };
+  return `#${channel(0)}${channel(2)}${channel(4)}`;
+}
+
+export interface NearbyAreaLike {
+  level: number;
+  levels: number;
+  hosts: number;
+  venues: number;
+  users: number;
+  target_hosts: number;
+  target_venues: number;
+  target_users: number;
+}
+
+export const NEARBY_PILLARS = ['hosts', 'venues', 'users'] as const;
+export type NearbyPillar = (typeof NEARBY_PILLARS)[number];
+
+export const NEARBY_PILLAR_KEY: Readonly<Record<NearbyPillar, string>> = {
+  hosts: 'strategic.nearby.readiness.hosts',
+  venues: 'strategic.nearby.readiness.venues',
+  users: 'strategic.nearby.readiness.users',
+};
+const PILLAR_TARGET = { hosts: 'target_hosts', venues: 'target_venues', users: 'target_users' } as const satisfies Record<NearbyPillar, keyof NearbyAreaLike>;
+
+/** Each of the three with what it has and what it needs. */
+export const nearbyPillars = (area: NearbyAreaLike) => NEARBY_PILLARS.map((pillar) => ({ pillar, count: area[pillar], target: area[PILLAR_TARGET[pillar]] }));
+
+/** "Level 7 of 12, Partly ready". */
+export const nearbyLevelText = (t: StrategicTranslate, area: Pick<NearbyAreaLike, 'level' | 'levels'>): string =>
+  `${t('strategic.nearby.readiness.level', { vars: { level: area.level, levels: area.levels } })}, ${t(NEARBY_BAND_KEY[nearbyBand(area.level)])}`;
+
+/** What still holds the zone back, or that nothing does. */
+export function nearbyShortText(t: StrategicTranslate, area: NearbyAreaLike): string {
+  const short = nearbyPillars(area).filter(({ count, target }) => count < target);
+  if (short.length === 0) return t('strategic.nearby.readiness.allMet');
+  return t('strategic.nearby.readiness.shortOf', { vars: { list: short.map(({ pillar }) => t(NEARBY_PILLAR_KEY[pillar])).join(', ') } });
+}
+
 /* ------------------------------- addresses ------------------------------ */
 
 export const NEARBY_CENTRE_GROUPS = ['ONBOARDING', 'EVENT', 'CRM', 'INSTAGRAM'] as const;

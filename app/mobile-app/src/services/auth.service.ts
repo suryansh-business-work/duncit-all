@@ -1,4 +1,4 @@
-import type { PasswordRecoveryChannel, SocialCredential } from '@duncit/utils';
+import type { OtpAnswer, PasswordRecoveryChannel, SocialCredential } from '@duncit/utils';
 import {
   RegisterDocument,
   LoginDocument,
@@ -16,6 +16,7 @@ import {
   LinkAppleAccountDocument,
   LoginWithAppleDocument,
   SocialSignupStatusDocument,
+  SignupContactAvailabilityDocument,
 } from '@/graphql/auth';
 // The enum is not re-exported through the generated index, so it is imported
 // from the module codegen writes it into — the surface is a server value, and
@@ -92,19 +93,43 @@ export function ageInput({ dob, ageConfirmed }: SignupAge) {
   return { ...(dob ? { dob: dobToIso(dob) } : {}), age_confirmed: ageConfirmed };
 }
 
-export async function register(values: SignupValues, whatsappToken: string): Promise<AuthOutcome> {
+/**
+ * The number's proof, or nothing. The number fields travel together: an account
+ * made with an email address alone sends none of them.
+ */
+function numberInput(extension: string, number: string, alsoMobile: boolean, token: string | null) {
+  if (!token) return {};
+  return {
+    phone_number: number.trim(),
+    phone_extension: extension.trim(),
+    whatsapp_is_mobile: alsoMobile,
+    whatsapp_token: token,
+  };
+}
+
+/**
+ * Create the account. Joined with a number: the WhatsApp proof travels and no
+ * password is asked. Joined with an address: email and password, no number.
+ */
+export async function register(
+  values: SignupValues,
+  whatsappToken: string | null,
+): Promise<AuthOutcome> {
   const { first_name, last_name } = splitName(values.name);
+  const email = values.email.trim().toLowerCase();
   const referralCode = (values.referralCode ?? '').trim().toUpperCase();
   const data = await graphqlRequest(RegisterDocument, {
     input: {
       first_name,
       last_name,
-      email: values.email.trim().toLowerCase(),
-      phone_number: values.phoneNumber.trim(),
-      phone_extension: values.phoneExtension.trim(),
-      whatsapp_is_mobile: values.whatsappIsMobile,
-      whatsapp_token: whatsappToken,
-      password: values.password,
+      ...(email ? { email } : {}),
+      ...numberInput(
+        values.phoneExtension,
+        values.phoneNumber,
+        values.whatsappIsMobile,
+        whatsappToken,
+      ),
+      ...(values.password ? { password: values.password } : {}),
       ...ageInput(values),
       // Omitted rather than sent empty: the server treats a present-but-blank
       // code the same way, and an absent field says what happened more plainly.
@@ -187,8 +212,9 @@ export interface PasswordResetRequestOutcome {
    * outcome the code box must not be shown for.
    */
   sent: boolean;
-  resendAfterSeconds: number;
   expiresInMinutes: number;
+  /** The server's own answer, which the expiry and resend clocks read. */
+  answer: OtpAnswer;
   /** Echoed back only while no medium could really carry the code. */
   testCode: string | null;
 }
@@ -212,8 +238,8 @@ export async function requestPasswordResetCode(
     // Absent (an older server) reads as sent: a missing field must never be
     // what stops somebody signing in.
     sent: result.sent !== false,
-    resendAfterSeconds: result.resend_after_seconds,
     expiresInMinutes: result.expires_in_minutes,
+    answer: result,
     testCode: result.test_code ?? null,
   };
 }
@@ -255,8 +281,8 @@ export async function requestLoginOtp(
     // Absent (an older server) reads as sent: a missing field must never be
     // what stops somebody signing in.
     sent: result.sent !== false,
-    resendAfterSeconds: result.resend_after_seconds,
     expiresInMinutes: result.expires_in_minutes,
+    answer: result,
     testCode: result.test_code ?? null,
   };
 }
@@ -283,6 +309,12 @@ export interface ProvenNumber {
   whatsappToken: string;
 }
 
+/** A Google or Apple signup's number fields, when a number was proved. */
+const provenInput = (proven: ProvenNumber | null) =>
+  proven
+    ? numberInput(proven.extension, proven.number, proven.alsoMobile, proven.whatsappToken)
+    : {};
+
 /**
  * Google signup: account created server-side, land on survey.
  *
@@ -294,17 +326,15 @@ export interface ProvenNumber {
 export async function signupWithGoogle(
   idToken: string,
   acceptedPolicyIds: string[],
-  proven: ProvenNumber,
-  /** Asked on the same step as the number — Google carries no age. */
+  /** A number proved beside it, or null: Google already proved an address. */
+  proven: ProvenNumber | null,
+  /** The age tick — a Google credential carries no birthday. */
   age: SignupAge,
 ): Promise<AuthOutcome> {
   const data = await graphqlRequest(SignupWithGoogleDocument, {
     input: {
       id_token: idToken,
-      phone_number: proven.number.trim(),
-      phone_extension: proven.extension.trim(),
-      whatsapp_is_mobile: proven.alsoMobile,
-      whatsapp_token: proven.whatsappToken,
+      ...provenInput(proven),
       ...ageInput(age),
       accepted_policy_ids: acceptedPolicyIds,
       accepted_policy_surface: PolicyAcceptanceSurface.App,
@@ -371,18 +401,15 @@ export async function signupWithApple(
   idToken: string,
   name: string,
   acceptedPolicyIds: string[],
-  proven: ProvenNumber,
-  /** Asked on the same step as the number — Apple carries no age. */
+  proven: ProvenNumber | null,
+  /** The age tick — Apple carries no birthday. */
   age: SignupAge,
 ): Promise<AuthOutcome> {
   const data = await graphqlRequest(SignupWithAppleDocument, {
     input: {
       id_token: idToken,
       ...splitName(name),
-      phone_number: proven.number.trim(),
-      phone_extension: proven.extension.trim(),
-      whatsapp_is_mobile: proven.alsoMobile,
-      whatsapp_token: proven.whatsappToken,
+      ...provenInput(proven),
       ...ageInput(age),
       accepted_policy_ids: acceptedPolicyIds,
       accepted_policy_surface: PolicyAcceptanceSurface.App,
@@ -435,13 +462,14 @@ export async function requestSignupWhatsAppOtp(
   extension: string,
   number: string,
   email?: string,
-): Promise<{ testCode: string | null }> {
+): Promise<{ testCode: string | null; answer: OtpAnswer }> {
   const data = await graphqlRequest(RequestSignupWhatsAppOtpDocument, {
     ext: extension.trim(),
     num: number.trim(),
     email: email?.trim().toLowerCase() ?? null,
   });
-  return { testCode: data.requestSignupWhatsAppOtp.dev_otp ?? null };
+  const answer = data.requestSignupWhatsAppOtp;
+  return { testCode: answer.dev_otp ?? null, answer };
 }
 
 /**
@@ -461,4 +489,26 @@ export async function verifySignupWhatsAppOtp(
     otp: otp.trim(),
   });
   return data.verifySignupWhatsAppOtp.whatsapp_token;
+}
+
+/** The one box's value, read as an address or as a number with its dial code. */
+export interface ContactLookup {
+  channel: PasswordRecoveryChannel;
+  email: string;
+  phoneExtension: string;
+  phoneNumber: string;
+}
+
+/**
+ * Whether nobody on Duncit holds this address or number yet. Asked by the login
+ * box before it decides what comes next; public, and writes nothing.
+ */
+export async function isContactFree(contact: Readonly<ContactLookup>): Promise<boolean> {
+  const byEmail = contact.channel === 'EMAIL';
+  const data = await graphqlRequest(
+    SignupContactAvailabilityDocument,
+    byEmail ? { email: contact.email } : { ext: contact.phoneExtension, num: contact.phoneNumber },
+  );
+  const answer = data.signupContactAvailability;
+  return (byEmail ? answer.email_available : answer.phone_available) === true;
 }

@@ -37,8 +37,13 @@ function mount(initial: PodAttendanceRow | null = row) {
   });
 }
 
-const challenge = (test_code: string | null) => ({
-  requestPodAttendanceOtp: { challenge_id: 'ch-1', test_code },
+const challenge = (test_code: string | null, resend_after_seconds = 0) => ({
+  requestPodAttendanceOtp: {
+    challenge_id: 'ch-1',
+    expires_at: null,
+    resend_after_seconds,
+    test_code,
+  },
 });
 
 beforeEach(() => mockRequest.mockReset());
@@ -113,6 +118,29 @@ describe('useAttendanceOtp — sending', () => {
 
     await act(async () => resolve(challenge('1')));
     await waitFor(() => expect(result.current.sending).toBe(false));
+  });
+
+  it('puts the wait on the button, and drops it when the number is corrected', async () => {
+    mockRequest.mockResolvedValueOnce(challenge(null, 60));
+    const { result } = mount();
+    await act(async () => result.current.send());
+    await waitFor(() => expect(result.current.challengeId).toBe('ch-1'));
+    expect(result.current.timer.waiting).toBe(true);
+    expect(result.current.sendLabel).toMatch(/^Resend in (1:00|0:59)$/);
+
+    act(() => result.current.form.setValue('number', '9000000099'));
+    await waitFor(() => expect(result.current.timer.waiting).toBe(false));
+    expect(result.current.sendLabel).toBe('shell.attendance.otpResend');
+  });
+
+  it('holds the button for as long as a "too soon" refusal says', async () => {
+    mockRequest.mockRejectedValueOnce(
+      Object.assign(new Error('Please wait'), { extensions: { retry_after_seconds: 45 } }),
+    );
+    const { result } = mount();
+    await act(async () => result.current.send());
+    await waitFor(() => expect(result.current.error).toBe('Please wait'));
+    expect(result.current.timer.clock.resendIn).toBeGreaterThan(40);
   });
 
   it('refuses to send when the number fails validation', async () => {

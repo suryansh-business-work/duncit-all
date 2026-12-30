@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import type { SocialHandles } from '@duncit/onboarding';
+import { PHONE_INTL, toDigits } from '@duncit/regex';
 import { visibleBrandSocialLinks, type BrandSocialLink } from '@duncit/utils';
 import { graphqlRequest } from '@/services/graphql.client';
 import { useMe } from '@/hooks/useMe';
+import { useTranslation } from '@/hooks/useTranslation';
 import { toErrorMessage } from '@/utils/errors';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import { useOnboardingDraftStore } from '@/stores/onboarding-draft.store';
@@ -54,6 +56,7 @@ export function useOnboardingFlow(kind: SurveyKind) {
   // Seed from any saved draft so a Back navigation (which unmounts this hook)
   // returns to the same step with the category + survey answers intact. Read
   // once (no subscription) — the store is written to below.
+  const { t } = useTranslation();
   const savedDraft = useOnboardingDraftStore.getState().getDraft(kind);
   const setDraft = useOnboardingDraftStore((s) => s.setDraft);
   const clearDraft = useOnboardingDraftStore((s) => s.clearDraft);
@@ -84,16 +87,18 @@ export function useOnboardingFlow(kind: SurveyKind) {
   const [error, setError] = useState<string | null>(null);
 
   // Prefill the contact fields from the signed-in profile; locked in the UI
-  // when the profile already has them.
+  // when the profile already has them. A WhatsApp number only suggests: an
+  // account with no phone types (or changes) the number here.
   const me = useMe().data?.me;
-  const hasProfilePhone = !!me?.phone_number?.trim();
+  const lockPhone = !!me?.phone_number?.trim();
   useEffect(() => {
     if (!me) return;
     if (me.full_name) setName(me.full_name);
-    if (me.phone_number?.trim()) {
-      setPhone(me.phone_number);
-      if (me.phone_extension) setExt(me.phone_extension);
-    }
+    const [dial, number] = me.phone_number?.trim()
+      ? [me.phone_extension, me.phone_number]
+      : [me.whatsapp_extension, me.whatsapp_number];
+    if (number) setPhone(number);
+    if (number && dial) setExt(dial);
     // Prefill once when the profile lands.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [me?.user_id]);
@@ -252,6 +257,11 @@ export function useOnboardingFlow(kind: SurveyKind) {
       setError('Phone number is required so our team can reach you');
       return;
     }
+    // A number off the profile is taken as it is; a typed one is checked here.
+    if (!lockPhone && !PHONE_INTL.test(toDigits(phone))) {
+      setError(t('mweb.checkout.validation.phoneInvalid'));
+      return;
+    }
     setError(null);
     setBusy(true);
     try {
@@ -303,7 +313,7 @@ export function useOnboardingFlow(kind: SurveyKind) {
     setExt,
     phone,
     setPhone,
-    hasProfilePhone,
+    lockPhone,
     lockName: !!me?.full_name,
     notes,
     setNotes,

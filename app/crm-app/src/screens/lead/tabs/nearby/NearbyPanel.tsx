@@ -12,11 +12,13 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { gqlRequest } from '@/services/graphql.client';
 import { ActionNotice } from '../strategic/ActionNotice';
 import { TabSheet } from '../TabSheet';
+import { AreaUsersSheet } from './AreaUsersSheet';
 import { FindNearby } from './FindNearby';
 import { MatchesSection } from './MatchesSection';
 import { NearbySummary } from './NearbySummary';
 import { NearbyToolbar } from './NearbyToolbar';
 import { PdfSheet } from './PdfSheet';
+import { ReadinessSection } from './ReadinessSection';
 import { ShortlistsSheet } from './ShortlistsSheet';
 
 interface Picked {
@@ -43,6 +45,7 @@ export function NearbyPanel({ map, onMap }: Readonly<Props>) {
   const [finding, setFinding] = useState(!made);
   const [sheet, setSheet] = useState<'pdf' | 'shortlists' | null>(null);
   const [picked, setPicked] = useState<Picked | null>(null);
+  const [usersOpen, setUsersOpen] = useState(false);
 
   const take = (next: NearbyMap) => {
     onMap(next);
@@ -94,12 +97,16 @@ export function NearbyPanel({ map, onMap }: Readonly<Props>) {
           onCancel={made ? () => setFinding(false) : undefined}
         />
       ) : null}
+      <ReadinessSection map={map} onUsers={() => setUsersOpen(true)} />
       {made ? (
         <MatchesSection
           key={`matches-${anchor.id}`}
           map={map}
           onShortlist={(ids, done) => setPicked({ ids, done })}
         />
+      ) : null}
+      {usersOpen ? (
+        <AreaUsersSheet anchorId={anchor.id} onClose={() => setUsersOpen(false)} />
       ) : null}
       {sheet === 'shortlists' ? (
         <ShortlistsSheet anchorId={anchor.id} canManage={manage} onClose={() => setSheet(null)} />

@@ -6,8 +6,10 @@
  * record the refund on the payment as before; each now also QUEUES one
  * PaymentGatewayRefund here, inside the same request — the outbox — and this
  * module sends it:
- *  1. queue: one record per business event (unique idempotency key). A
- *     repeated cancellation finds the record that exists and adds nothing.
+ *  1. queue: one record per business event (unique idempotency key), saved in
+ *     the same transaction as the refund it carries (`session`), so a refund on
+ *     record always has its send. A repeated cancellation finds the record that
+ *     exists and adds nothing.
  *  2. claim: one conditional write moves it to SENDING, so two workers (the
  *     sweep and an immediate send) cannot both send it.
  *  3. adopt before send: Razorpay's refund call has no idempotency key, so the
@@ -21,10 +23,11 @@
  * A payment with no Razorpay money (test gateway, offline) is NOT_APPLICABLE:
  * recorded, never sent. Every step lands on the payment's own timeline.
  */
-import { Types } from 'mongoose';
+import { Types, type ClientSession } from 'mongoose';
 import { logs } from '@observability/log';
 import { startClusterJob } from '@utils/clusterJob';
 import { isDuplicateKeyError } from '@utils/mongo-error';
+import { withTransaction } from '@utils/mongoTransaction';
 import { PaymentModel, type IPayment } from './payment.model';
 import { razorpayPaymentIdOf } from './payment.gatewayIds';
 import { createRazorpayRefund, listRazorpayRefunds, type RazorpayRefund } from './razorpay.gateway';
@@ -65,7 +68,7 @@ function statusFromRazorpay(status: string): GatewayRefundStatus {
 }
 
 /** The payment shows its latest refund's progress, and the refund id searches it. */
-async function mirrorOnPayment(record: IPaymentGatewayRefund) {
+async function mirrorOnPayment(record: IPaymentGatewayRefund, session?: ClientSession) {
   const set = {
     'metadata.refund_gateway_status': record.status,
     'metadata.refund_gateway_updated_at': new Date().toISOString(),
@@ -74,7 +77,8 @@ async function mirrorOnPayment(record: IPaymentGatewayRefund) {
     { _id: record.payment_doc_id },
     record.razorpay_refund_id
       ? { $set: set, $addToSet: { 'metadata.razorpay_refund_ids': record.razorpay_refund_id } }
-      : { $set: set }
+      : { $set: set },
+    { session }
   );
 }
 
@@ -119,6 +123,15 @@ async function recordStep(record: IPaymentGatewayRefund, source: 'SERVER' | 'WEB
   });
 }
 
+/** Everyone who follows a refund hears where it stands: the payment, its timeline, a rental's booking, Finance. */
+async function announceStep(record: IPaymentGatewayRefund, source: 'SERVER' | 'WEBHOOK' | 'SYSTEM') {
+  await mirrorOnPayment(record);
+  await recordStep(record, source);
+  await followOnBooking(record);
+  // Rentals tell Finance through their own desk alert (followOnBooking), so they are not posted twice.
+  if (record.status === 'RECONCILIATION_REQUIRED' && record.source !== 'RENTAL') announceRefundStuck(record);
+}
+
 /**
  * Record one refund to send. Returns the record — the existing one when the
  * same business event already queued it — or null when there is nothing to
@@ -132,6 +145,7 @@ export async function queueGatewayRefund(input: {
   reason: string;
   initiatedBy: string;
   initiatorId?: string | null;
+  session?: ClientSession;
 }): Promise<IPaymentGatewayRefund | null> {
   const amountPaise = Math.round((Number(input.amount) || 0) * 100);
   if (amountPaise <= 0) return null;
@@ -159,20 +173,49 @@ export async function queueGatewayRefund(input: {
     initiated_by: input.initiatedBy,
     initiator_id: input.initiatorId ?? '',
   };
-  let record: IPaymentGatewayRefund | null;
   try {
-    record = await PaymentGatewayRefundModel.findOneAndUpdate(
-      { idempotency_key: input.key },
-      { $setOnInsert: fields },
-      { upsert: true, new: true }
-    );
+    return await withTransaction(async (session) => {
+      const record = await PaymentGatewayRefundModel.findOneAndUpdate(
+        { idempotency_key: input.key },
+        { $setOnInsert: fields },
+        { upsert: true, new: true, session }
+      );
+      await mirrorOnPayment(record, session);
+      return record;
+    }, input.session);
   } catch (error) {
-    // Two cancels racing on one payment: the loser reads the winner's record.
-    if (!isDuplicateKeyError(error)) throw error;
-    record = await PaymentGatewayRefundModel.findOne({ idempotency_key: input.key });
+    // Two cancels racing on one payment: the loser reads the winner's record. A
+    // caller's transaction has already ended on this error, so it must hear it.
+    if (input.session || !isDuplicateKeyError(error)) throw error;
+    const record = await PaymentGatewayRefundModel.findOne({ idempotency_key: input.key });
+    if (record) await mirrorOnPayment(record);
+    return record;
   }
-  if (record) await mirrorOnPayment(record);
-  return record;
+}
+
+/**
+ * What this payment's rented items already got back, or are about to, in rupees.
+ * Each goes through its own refund record and never touches the payment's
+ * refunded total, so a refund of "the rest" has to leave them out itself.
+ */
+export async function rentalRefundsOf(paymentDocId: unknown, session?: ClientSession): Promise<number> {
+  const records = await PaymentGatewayRefundModel.find(
+    { payment_doc_id: paymentDocId, source: 'RENTAL', status: { $ne: 'NOT_APPLICABLE' } },
+    { amount_paise: 1 },
+    { session }
+  ).lean();
+  return records.reduce((sum, record) => sum + record.amount_paise, 0) / 100;
+}
+
+/** What Razorpay marked failed after the last retry has nobody left to send it: Finance takes over. */
+async function handToFinanceIfSpent(record: IPaymentGatewayRefund): Promise<IPaymentGatewayRefund> {
+  if (record.status !== 'FAILED' || record.attempts < GATEWAY_REFUND_MAX_ATTEMPTS) return record;
+  const handed = await PaymentGatewayRefundModel.findOneAndUpdate(
+    { _id: record._id, status: 'FAILED' },
+    { $set: { status: 'RECONCILIATION_REQUIRED', next_attempt_at: null } },
+    { new: true }
+  );
+  return handed ?? record;
 }
 
 /** Record what Razorpay answered about one of our refunds. */
@@ -183,7 +226,7 @@ export async function applyRazorpayRefund(
 ): Promise<IPaymentGatewayRefund | null> {
   const status = statusFromRazorpay(refund.status);
   const now = new Date();
-  const record = await PaymentGatewayRefundModel.findOneAndUpdate(
+  const answered = await PaymentGatewayRefundModel.findOneAndUpdate(
     // A late report never undoes a refund already known to have reached the bank.
     { _id: recordId, status: { $ne: 'SUCCEEDED' } },
     {
@@ -199,10 +242,9 @@ export async function applyRazorpayRefund(
     },
     { new: true }
   );
-  if (!record) return PaymentGatewayRefundModel.findById(recordId);
-  await mirrorOnPayment(record);
-  await recordStep(record, source);
-  await followOnBooking(record);
+  if (!answered) return PaymentGatewayRefundModel.findById(recordId);
+  const record = await handToFinanceIfSpent(answered);
+  await announceStep(record, source);
   return record;
 }
 
@@ -228,13 +270,7 @@ async function failSend(record: IPaymentGatewayRefund, error: unknown) {
     attempt: record.attempts,
     msg: exhausted ? 'refund retries used up — reconciliation required' : 'refund send failed — will retry',
   });
-  if (failed) {
-    await mirrorOnPayment(failed);
-    await recordStep(failed, 'SERVER');
-    await followOnBooking(failed);
-    // Rentals tell Finance through their own desk alert (followOnBooking), so they are not posted twice.
-    if (failed.status === 'RECONCILIATION_REQUIRED' && failed.source !== 'RENTAL') announceRefundStuck(failed);
-  }
+  if (failed) await announceStep(failed, 'SERVER');
   return failed;
 }
 

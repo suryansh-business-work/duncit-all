@@ -84,7 +84,6 @@ export const SURVEY_COPY_KEYS = [
   'code.verify',
   'code.verifying',
   'code.resend',
-  'code.resendIn',
   'code.resent',
   'code.testCode',
   'code.invalid',
@@ -130,9 +129,6 @@ export function optionIndexForKey(key: string, count: number): number {
   const index = key.length === 1 ? ALPHABET.indexOf(key.toUpperCase()) : -1;
   return index < count ? index : -1;
 }
-
-/** Whole seconds until `until`, never below zero. */
-export const secondsUntil = (until: number, now: number): number => Math.max(0, Math.ceil((until - now) / 1000));
 
 /** The sentence for an answer problem, its numbers filled in from the question. */
 export function problemText(copy: SurveyCopy, problem: AnswerProblem, question: SurveyQuestion): string {

@@ -4,7 +4,7 @@
  * the transition only), the taxonomy pickers in both directions, and the boot
  * backfill that gives every existing CLUB_ADMIN role-holder a record.
  */
-jest.mock('@services/notify/notify.service', () => ({ notifyEvent: jest.fn().mockResolvedValue(undefined) }));
+jest.mock('@services/notify/notify.service', () => ({ notifyLater: jest.fn().mockResolvedValue(undefined) }));
 jest.mock('@config/url-configs', () => ({
   ...jest.requireActual('@config/url-configs'),
   getUrlConfigs: jest.fn().mockResolvedValue({ partnersUrl: 'https://partners.example.test' }),
@@ -24,10 +24,10 @@ import { CategoryModel } from '@modules/pods/category/category.model';
 import { UserModel } from '@modules/access/user/user.model';
 import { MeetingModel } from '@modules/survey/meeting.model';
 import { userService } from '@modules/access/user/user.service';
-import { notifyEvent } from '@services/notify/notify.service';
+import { notifyLater } from '@services/notify/notify.service';
 import { logs } from '@observability/log';
 
-const notify = notifyEvent as jest.Mock;
+const notify = notifyLater as jest.Mock;
 
 // Spies replace real methods; put them back after each test so one test's
 // stub never leaks into the next (clearMocks only clears call history).

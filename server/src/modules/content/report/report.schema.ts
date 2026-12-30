@@ -17,6 +17,8 @@ export const reportTypeDefs = /* GraphQL */ `
     MESSAGE
     "A Learnings video published by Support."
     TUTORIAL
+    "A gig posted on Gig Jobs."
+    GIG
   }
 
   "Where the Legal team has taken it."
@@ -210,6 +212,12 @@ export const reportTypeDefs = /* GraphQL */ `
     server-side. Same REPORT_ALREADY_PENDING rule as reportPost.
     """
     reportTutorial(tutorial_id: ID!, reason: String!, details: String): ContentReportReceipt!
+    """
+    Report a gig. Its title, poster name and description are snapshotted
+    server-side, never the poster's contact. Same REPORT_ALREADY_PENDING rule as
+    reportPost.
+    """
+    reportGig(gig_id: ID!, reason: String!, details: String): ContentReportReceipt!
     updateContentReportStatus(id: ID!, input: UpdateContentReportStatusInput!): ContentReport!
     """
     Remove the reported content for everyone and close every open report on it

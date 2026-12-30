@@ -1,6 +1,7 @@
 import mongoose, { Schema, type Types } from 'mongoose';
 import { makeAppendOnly } from '@utils/appendOnly';
 import { payoutStateSchema, type IPayoutState } from '@modules/finance/payout/payout.model';
+import { copiedInTransaction } from '@utils/copiedInTransaction';
 
 /**
  * A month's payroll: one run, one line per person paid in it.
@@ -127,6 +128,7 @@ const runSchema = new Schema<IPayrollRun>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' }, collection: 'hr_payroll_runs' }
 );
+runSchema.plugin(copiedInTransaction);
 // One live run per month: the scheduler and a person pressing Create at once cannot make two.
 runSchema.index({ month: 1 }, { unique: true, partialFilterExpression: { live: true } });
 runSchema.index({ live: 1, month: -1 });
@@ -292,6 +294,7 @@ const lineSchema = new Schema<IPayrollLine>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' }, collection: 'hr_payroll_lines' }
 );
+lineSchema.plugin(copiedInTransaction);
 lineSchema.index({ run_id: 1, employee_id: 1 }, { unique: true });
 lineSchema.index({ line_ref: 1 }, { unique: true });
 // The employee's payslips, newest first.
@@ -327,6 +330,7 @@ const claimSchema = new Schema<IPayrollVariableClaim>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: false }, collection: 'hr_payroll_variable_claims' }
 );
+claimSchema.plugin(copiedInTransaction);
 claimSchema.index({ target_id: 1 }, { unique: true });
 
 export const HrPayrollVariableClaimModel =
@@ -373,6 +377,7 @@ const eventSchema = new Schema<IPayrollEvent>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: false }, collection: 'hr_payroll_events' }
 );
+eventSchema.plugin(copiedInTransaction);
 eventSchema.index({ run_id: 1, created_at: -1 });
 
 makeAppendOnly(eventSchema, 'Payroll history is append-only and cannot be changed or removed.');

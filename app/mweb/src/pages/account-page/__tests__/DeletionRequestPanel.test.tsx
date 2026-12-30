@@ -12,7 +12,12 @@ import {
   REQUEST_ACCOUNT_DELETION_OTP,
 } from '../security-queries';
 
-const h = vi.hoisted(() => ({ logout: vi.fn(), release: vi.fn() }));
+const h = vi.hoisted(() => ({
+  logout: vi.fn(),
+  release: vi.fn(),
+  me: undefined as undefined | { email: string | null },
+}));
+vi.mock('../../../user-info/useUserInfo', () => ({ useUserInfo: () => ({ me: h.me }) }));
 
 vi.mock('@duncit/user-context', () => ({ useUserData: () => ({ logout: h.logout }) }));
 vi.mock('@duncit/user-core', async (importOriginal) => ({
@@ -26,9 +31,9 @@ vi.mock('../../../utils/dateFormat', async (importOriginal) => ({
 // The OTP step has its own form and mutations; here it only has to hand a filed
 // request back, which is the contract this panel depends on.
 vi.mock('../DeleteAccountDialog', () => ({
-  default: ({ open, onClose, onSubmitted }: any) =>
+  default: ({ open, onClose, onSubmitted, byWhatsapp }: any) =>
     open ? (
-      <div data-testid="otp-step">
+      <div data-testid="otp-step" data-whatsapp={String(byWhatsapp)}>
         <button type="button" onClick={onClose}>
           close-otp
         </button>
@@ -87,6 +92,24 @@ function renderPanel(mocks: MockedResponse[]) {
 beforeEach(() => {
   h.logout.mockReset();
   h.release.mockReset();
+  h.me = undefined;
+});
+
+describe('DeletionRequestPanel — an account with no email', () => {
+  it.each([
+    ['a configured window', 30],
+    ['no window', null],
+  ])('says the code comes on WhatsApp, with %s', async (_name, days) => {
+    h.me = { email: null };
+    renderPanel([requestMock(null), settingsMock(days)]);
+    fireEvent.click(await screen.findByTestId('open-delete-account'));
+    await waitFor(() =>
+      expect(screen.getByTestId('confirm-dialog')).toHaveTextContent('code on WhatsApp'),
+    );
+    if (days) {
+      await waitFor(() => expect(screen.getByTestId('confirm-dialog')).toHaveTextContent('deleted 30 days from now'));
+    }
+  });
 });
 
 describe('DeletionRequestPanel — no open request', () => {
@@ -155,6 +178,28 @@ describe('DeletionRequestPanel — no open request', () => {
     expect(screen.queryByTestId('otp-step')).not.toBeInTheDocument();
     expect(screen.queryByTestId('deletion-submitted')).not.toBeInTheDocument();
     expect(h.logout).not.toHaveBeenCalled();
+  });
+
+  it('reopens on the code already sent when the server says it is too soon for another', async () => {
+    renderPanel([
+      requestMock(null),
+      settingsMock(30),
+      {
+        request: { query: REQUEST_ACCOUNT_DELETION_OTP },
+        result: { data: { requestAccountDeletionOtp: { ok: true, expires_at: null, resend_after_seconds: 60 } } },
+      },
+      {
+        request: { query: REQUEST_ACCOUNT_DELETION_OTP },
+        result: { errors: [{ message: 'Please wait', extensions: { retry_after_seconds: 45 } }] },
+      },
+    ]);
+    for (let round = 0; round < 2; round += 1) {
+      fireEvent.click(await screen.findByTestId('open-delete-account'));
+      fireEvent.click(await screen.findByTestId('confirm-dialog-confirm'));
+      fireEvent.click(await screen.findByRole('button', { name: 'close-otp' }));
+      await waitFor(() => expect(screen.queryByTestId('confirm-dialog')).not.toBeInTheDocument());
+    }
+    expect(screen.queryByText('Please wait')).not.toBeInTheDocument();
   });
 
   it('shows the server error when the code cannot be sent, and the error can be dismissed', async () => {

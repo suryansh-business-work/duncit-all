@@ -4,7 +4,9 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Text, YStack, useTheme } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { OtpExpiry } from '@/components/OtpExpiry';
 import { TextField } from '@/components/TextField';
+import type { OtpTimerView } from '@/hooks/useOtpTimer';
 import { useTranslation } from '@/hooks/useTranslation';
 import { formResolver } from '@/utils/form-resolver';
 import {
@@ -15,6 +17,8 @@ import {
 } from './otp-login.types';
 
 interface Props {
+  /** How long the code still works, and how long until another may be asked for. */
+  timer: OtpTimerView;
   /** Ask the server to email a code; false when it could not (the screen shows why). */
   onRequestCode: (email: string) => Promise<boolean>;
   /** Trade the code for a session; the screen shows any refusal. */
@@ -26,7 +30,7 @@ interface Props {
  * that an account exists — the server answers the same for an unknown address,
  * so the screen must not say "sent" versus "no such user" (the portal's rule).
  */
-export function OtpLoginForm({ onRequestCode, onSubmitCode }: Readonly<Props>) {
+export function OtpLoginForm({ timer, onRequestCode, onSubmitCode }: Readonly<Props>) {
   const { t } = useTranslation();
   const theme = useTheme();
   const [sent, setSent] = useState(false);
@@ -98,12 +102,21 @@ export function OtpLoginForm({ onRequestCode, onSubmitCode }: Readonly<Props>) {
             autoComplete="one-time-code"
             testID="field-otp"
           />
+          <OtpExpiry clock={timer.clock} />
           <DuncitButton
             label={busy ? t('crmApp.otp.submitting') : t('crmApp.otp.submit')}
             onPress={verify}
             loading={busy}
             fullWidth
             testID="otp-verify-code"
+          />
+          <DuncitButton
+            label={timer.resendText(t('shell.profile.security.resendCode'))}
+            onPress={send}
+            variant="ghost"
+            disabled={busy || timer.waiting}
+            fullWidth
+            testID="otp-login-resend"
           />
           <Text
             role="button"
@@ -113,6 +126,7 @@ export function OtpLoginForm({ onRequestCode, onSubmitCode }: Readonly<Props>) {
             alignSelf="center"
             onPress={() => {
               setSent(false);
+              timer.clear();
               setValue('code', '');
             }}
             testID="otp-different-address"
@@ -122,9 +136,10 @@ export function OtpLoginForm({ onRequestCode, onSubmitCode }: Readonly<Props>) {
         </>
       ) : (
         <DuncitButton
-          label={busy ? t('crmApp.otp.sending') : t('crmApp.otp.send')}
+          label={busy ? t('crmApp.otp.sending') : timer.resendText(t('crmApp.otp.send'))}
           onPress={send}
           loading={busy}
+          disabled={timer.waiting}
           icon={mailIcon}
           fullWidth
           testID="otp-send-code"

@@ -10,6 +10,7 @@ import { ModalThemeScope } from '@/components/ModalThemeScope';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { matchesOption } from './select-match';
 import { SelectOptionRow } from './SelectOptionRow';
 import { SelectTrigger } from './SelectTrigger';
 
@@ -35,18 +36,10 @@ interface Props<Value extends string> {
   error?: string;
   /** Trigger affordance: 'left' shows a flag, 'right' an icon. */
   leading?: ReactNode;
+  /** Draws the opener in place of the labelled box (a dial chip inside another field). */
+  renderTrigger?: (open: () => void) => ReactNode;
   onPick: (value: Value) => void;
 }
-
-const matches = (option: SelectOption, query: string) => {
-  const q = query.trim().toLowerCase();
-  if (!q) return true;
-  return (
-    option.label.toLowerCase().includes(q) ||
-    option.value.toLowerCase().includes(q) ||
-    (option.hint ?? '').toLowerCase().includes(q)
-  );
-};
 
 /**
  * Reusable labelled select — a Tamagui trigger that opens a searchable Modal
@@ -63,13 +56,14 @@ export function SelectSheet<Value extends string = string>({
   disabled,
   error,
   leading,
+  renderTrigger,
   onPick,
 }: Readonly<Props<Value>>) {
   const { t } = useTranslation();
   const { muted } = useThemeColors();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const filtered = useMemo(() => options.filter((o) => matches(o, query)), [options, query]);
+  const filtered = useMemo(() => options.filter((o) => matchesOption(o, query)), [options, query]);
   const triggerText = display ?? value;
 
   const close = () => {
@@ -78,18 +72,24 @@ export function SelectSheet<Value extends string = string>({
   };
 
   return (
-    <YStack gap={8} flex={1}>
-      <FieldLabel label={label} />
-      <SelectTrigger
-        testID={testID}
-        label={label}
-        text={triggerText}
-        placeholder={placeholder}
-        disabled={disabled}
-        hasError={!!error}
-        leading={leading}
-        onOpen={() => setOpen(true)}
-      />
+    <YStack gap={8} flex={renderTrigger ? undefined : 1}>
+      {renderTrigger ? (
+        renderTrigger(() => setOpen(true))
+      ) : (
+        <>
+          <FieldLabel label={label} />
+          <SelectTrigger
+            testID={testID}
+            label={label}
+            text={triggerText}
+            placeholder={placeholder}
+            disabled={disabled}
+            hasError={!!error}
+            leading={leading}
+            onOpen={() => setOpen(true)}
+          />
+        </>
+      )}
       {error ? (
         <Text testID={`${testID}-error`} role="alert" fontSize={12} color="$danger">
           {error}

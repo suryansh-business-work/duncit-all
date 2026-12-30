@@ -32,10 +32,10 @@ import {
   type TableQueryInput,
 } from '@utils/table-query';
 import { announceExpenseClaim } from '@modules/finance/finance/finance.slack';
+import { round2 } from '@utils/money';
 
 /** `DUN-EXP-4F2A19` — the id shape the rest of the product already uses. */
 const claimId = () => `DUN-EXP-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
-const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 const clean = (value: string | number | null | undefined, max = 1000) =>
   String(value ?? '').trim().slice(0, max);
 
@@ -232,9 +232,9 @@ async function summaryOf(baseMatch: Record<string, unknown>) {
 /**
  * A claim the signed-in employee may still change.
  *
- * Ownership AND status in one read: once Finance has decided, the row is the
- * evidence behind that decision, so editing it would silently change what was
- * approved.
+ * Ownership AND status, answered as the filter the change is written with: once
+ * Finance has decided, the row is the evidence behind that decision, so editing
+ * it would silently change what was approved.
  */
 async function ownPendingClaim(id: string, employeeId: string) {
   if (!Types.ObjectId.isValid(id)) {
@@ -244,13 +244,13 @@ async function ownPendingClaim(id: string, employeeId: string) {
   if (!doc) {
     throw new GraphQLError('Expense claim not found', { extensions: { code: 'NOT_FOUND' } });
   }
-  if (doc.status !== 'PENDING') {
-    throw new GraphQLError('This claim has already been reviewed and can no longer be changed', {
-      extensions: { code: 'BAD_USER_INPUT' },
-    });
-  }
-  return doc;
+  if (doc.status !== 'PENDING') throw alreadyReviewed();
+  // The write names all three again: Finance may decide between this read and it.
+  return { _id: doc._id, employee_id: doc.employee_id, status: doc.status };
 }
+
+const alreadyReviewed = () =>
+  new GraphQLError('This claim has already been reviewed and can no longer be changed', { extensions: { code: 'BAD_USER_INPUT' } });
 
 export const employeeExpenseService = {
   /** The signed-in employee's own claims. */
@@ -307,15 +307,15 @@ export const employeeExpenseService = {
   },
 
   async update(id: string, employeeId: string, input: unknown) {
-    const doc = await ownPendingClaim(id, employeeId);
-    Object.assign(doc, normalizeFields(input));
-    await doc.save();
-    return publishOne(doc._id);
+    const claim = await ownPendingClaim(id, employeeId);
+    const saved = await EmployeeExpenseModel.updateOne(claim, { $set: normalizeFields(input) }, { runValidators: true });
+    if (saved.matchedCount === 0) throw alreadyReviewed();
+    return publishOne(claim._id);
   },
 
   async remove(id: string, employeeId: string) {
-    const doc = await ownPendingClaim(id, employeeId);
-    await doc.deleteOne();
+    const removed = await EmployeeExpenseModel.deleteOne(await ownPendingClaim(id, employeeId));
+    if (removed.deletedCount === 0) throw alreadyReviewed();
     return true;
   },
 

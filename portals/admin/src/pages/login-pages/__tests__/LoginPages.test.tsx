@@ -5,7 +5,12 @@ import { MockedProvider } from '@apollo/client/testing/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import LoginPagesPage from '../index';
 import { LOGIN_PAGE_APPS, loginPageApp } from '../apps';
-import { DUNCIT_LOGIN_PAGE, UPDATE_DUNCIT_LOGIN_PAGE } from '../duncit/queries';
+import {
+  DUNCIT_LOGIN_PAGE,
+  MEMBER_INTRO_SLIDES,
+  UPDATE_DUNCIT_LOGIN_PAGE,
+  UPDATE_MEMBER_INTRO_SLIDES,
+} from '../duncit/queries';
 import { STUDIO_LOGIN_SLIDES, UPDATE_STUDIO_LOGIN_SLIDES } from '../studio/queries';
 
 vi.setConfig({ testTimeout: 20_000 });
@@ -117,6 +122,54 @@ describe('Duncit app login page', () => {
     expect(await screen.findByText(/Branding service down/)).toBeInTheDocument();
     failed.unmount();
     renderAt('/login-pages/duncit', [{ request: { query: DUNCIT_LOGIN_PAGE }, result: { data: { branding: null } } }]);
+    expect(await screen.findByText('Could not load this login page.')).toBeInTheDocument();
+  });
+});
+
+describe('Duncit app intro slides', () => {
+  const backdrop = { request: { query: DUNCIT_LOGIN_PAGE }, result: { data: { branding: branding(false) } } };
+
+  it('loads the pictures, saves the new order and confirms', async () => {
+    let sent: Record<string, unknown> | undefined;
+    renderAt('/login-pages/duncit', [
+      backdrop,
+      { request: { query: MEMBER_INTRO_SLIDES }, result: { data: { memberIntroSlides: [PIC, PIC2] } }, maxUsageCount: 3 },
+      {
+        request: { query: UPDATE_MEMBER_INTRO_SLIDES, variables: () => true },
+        result: (variables) => {
+          sent = variables;
+          return { data: { updateMemberIntroSlides: [PIC2, PIC] } };
+        },
+      },
+    ]);
+    expect(await screen.findByRole('textbox', { name: 'Picture 1' })).toHaveValue(PIC);
+    fireEvent.click(screen.getByRole('button', { name: 'Move picture 2 up' }));
+    fireEvent.click(screen.getByTestId('save-member-intro'));
+    expect(await screen.findByText('Login page saved')).toBeInTheDocument();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByText('Login page saved')).toBeNull());
+    expect(sent).toEqual({ image_urls: [PIC2, PIC] });
+  });
+
+  it('shows the refusal when the save fails', async () => {
+    renderAt('/login-pages/duncit', [
+      backdrop,
+      { request: { query: MEMBER_INTRO_SLIDES }, result: { data: { memberIntroSlides: [PIC] } } },
+      { request: { query: UPDATE_MEMBER_INTRO_SLIDES, variables: () => true }, error: new Error('Only an admin can') },
+    ]);
+    fireEvent.click(await screen.findByRole('button', { name: 'Remove picture 1' }));
+    fireEvent.click(screen.getByTestId('save-member-intro'));
+    expect(await screen.findByText(/Only an admin can/)).toBeInTheDocument();
+  });
+
+  it('says so when the pictures cannot be read, or come back empty', async () => {
+    const failed = renderAt('/login-pages/duncit', [
+      backdrop,
+      { request: { query: MEMBER_INTRO_SLIDES }, error: new Error('Settings down') },
+    ]);
+    expect(await screen.findByText(/Settings down/)).toBeInTheDocument();
+    failed.unmount();
+    renderAt('/login-pages/duncit', [backdrop, { request: { query: MEMBER_INTRO_SLIDES }, result: { data: { memberIntroSlides: null } } }]);
     expect(await screen.findByText('Could not load this login page.')).toBeInTheDocument();
   });
 });

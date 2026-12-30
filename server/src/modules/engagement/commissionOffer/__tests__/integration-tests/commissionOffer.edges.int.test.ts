@@ -6,7 +6,13 @@
  */
 import { Types } from 'mongoose';
 
-jest.mock('@services/notify/notify.service', () => ({ notifyEvent: jest.fn(), notifyEach: jest.fn() }));
+jest.mock('@services/notify/notify.service', () => {
+  const mocked = {
+    notifyEvent: jest.fn(), notifyEach: jest.fn(),
+  };
+  // The fire-and-forget door sends the same event, so one mock records both.
+  return { ...mocked, notifyLater: mocked.notifyEvent };
+});
 jest.mock('@services/email/email.service', () => ({ sendEmail: jest.fn().mockResolvedValue(undefined) }));
 jest.mock('@utils/clusterJob', () => ({ startClusterJob: jest.fn(() => () => undefined) }));
 
@@ -21,6 +27,7 @@ import { UserModel } from '@modules/access/user/user.model';
 import { VenueModel } from '@modules/venues/venue/venue.model';
 import { AudienceListModel } from '@modules/crm/marketing/audienceList.model';
 import { makeContext } from '@test/harness';
+import { useReplicaSet } from '@test/replica-set';
 import { commissionOfferAdminResolvers } from '../../commissionOffer.admin.resolver';
 import { commissionOfferService } from '../../commissionOffer.service';
 import { commissionOfferStats } from '../../commissionOffer.stats';
@@ -28,9 +35,12 @@ import { offerGroups, searchHosts, searchVenues } from '../../commissionOffer.au
 import { offersForNextPod } from '../../commissionOffer.live';
 import { dispatchInBackground, dispatchOfferMessages, startCommissionOfferScheduler } from '../../commissionOffer.notify';
 import { reconcileSettledOffers } from '../../commissionOffer.reconcile';
-import { claimOffersForPod, releaseOffersOfPod, releaseOffersQuietly } from '../../commissionOffer.usage';
+import { claimOffersForPod, reclaimOffersOfPod, releaseOffersOfPod, releaseOffersQuietly } from '../../commissionOffer.usage';
 import { CommissionOfferMemberModel, CommissionOfferModel, CommissionOfferUsageModel } from '../../commissionOffer.model';
 import { ACTOR, DAY, input, memberOf, next, podOnOffer, runningOffer, seedHost, seedPod, seedVenue } from './commissionOffer.seed';
+
+// A use and its record are one transaction, which only a replica set has.
+useReplicaSet();
 
 const notify = notifyEvent as jest.Mock;
 const SENT = { wa: { status: 'SENT', reason: '', message_id: 'x' }, mail: { accepted: ['a@x.com'], skipped: false } };
@@ -180,6 +190,29 @@ describe('taking and giving back a use when a write fails', () => {
     expect((await memberOf(host))!.pods_used).toBe(0);
   });
 
+  it('keeps the record when the use cannot be handed back, so the release can be done again', async () => {
+    const host = await seedHost();
+    await runningOffer(host);
+    const pod = await podOnOffer(host);
+    jest.spyOn(CommissionOfferMemberModel, 'updateOne').mockRejectedValueOnce(new Error('db down') as never);
+    await expect(releaseOffersOfPod(pod._id, 'POD_CANCELLED')).rejects.toThrow('db down');
+    expect(await CommissionOfferUsageModel.countDocuments({ pod_id: pod._id, status: 'RESERVED' })).toBe(1);
+
+    await releaseOffersOfPod(pod._id, 'POD_CANCELLED');
+    expect((await memberOf(host))!.pods_used).toBe(0);
+  });
+
+  it('counts one use when the same pod claims its offer twice', async () => {
+    const host = await seedHost();
+    await runningOffer(host, { pods_per_member: 2 });
+    const offers = await offersForNextPod({ hostUserIds: [host] });
+    const podId = new Types.ObjectId();
+    await claimOffersForPod(podId, 'Pod', offers);
+    await expect(claimOffersForPod(podId, 'Pod', offers)).rejects.toMatchObject({ extensions: { reason: 'COMMISSION_OFFER_USED' } });
+    // The refused second claim frees the pod's offers, as it does for any create that is refused.
+    expect((await memberOf(host))!.pods_used).toBe(0);
+  });
+
   it('gives nothing back for a use another request released first', async () => {
     const host = await seedHost();
     await runningOffer(host);
@@ -295,6 +328,24 @@ describe('repairing usage records', () => {
     expect(await reconcileSettledOffers()).toBe(1);
     expect(await CommissionOfferUsageModel.findOne({ pod_id: pod._id })).toMatchObject({ status: 'RELEASED', release_reason: 'NOT_APPLIED' });
     expect((await memberOf(host))!.pods_used).toBe(0);
+  });
+
+  it('gives the use back for a pod that was never saved, but not while it may still be on its way', async () => {
+    const host = await seedHost();
+    await runningOffer(host, { pods_per_member: 3 });
+    const offers = await offersForNextPod({ hostUserIds: [host] });
+    const [stopped, onItsWay] = [new Types.ObjectId(), new Types.ObjectId()];
+    await claimOffersForPod(stopped, 'Stopped', offers);
+    await claimOffersForPod(onItsWay, 'On its way', offers);
+    const saved = await podOnOffer(host);
+    await CommissionOfferUsageModel.updateMany({ pod_id: { $ne: onItsWay } }, { $set: { reserved_at: new Date(Date.now() - 2 * 3_600_000) } });
+
+    expect(await reconcileSettledOffers()).toBe(0);
+
+    const statusOf = async (podId: unknown) => (await CommissionOfferUsageModel.findOne({ pod_id: podId }))?.status;
+    expect(await CommissionOfferUsageModel.findOne({ pod_id: stopped })).toMatchObject({ status: 'RELEASED', release_reason: 'CREATE_FAILED' });
+    expect([await statusOf(onItsWay), await statusOf(saved._id)]).toEqual(['RESERVED', 'RESERVED']);
+    expect((await memberOf(host))!.pods_used).toBe(2);
   });
 
   it('goes on to the next pod when one cannot be repaired', async () => {
@@ -436,6 +487,16 @@ describe('the messages', () => {
     expect(notify).toHaveBeenCalledTimes(1);
     expect(await CommissionOfferUsageModel.findOne({ pod_id: pod._id })).toMatchObject({ status: 'RELEASED', release_reason: 'POD_CANCELLED' });
   });
+});
+
+it('a cancelled pod that comes back gets nothing from an offer that is gone', async () => {
+  const host = await seedHost();
+  await runningOffer(host, { pods_per_member: 2 });
+  const { _id } = await podOnOffer(host);
+  const pod = await PodModel.findById(_id).orFail();
+  expect(pod.commission_offers).toHaveLength(1);
+  await CommissionOfferModel.deleteMany({});
+  expect(await reclaimOffersOfPod(pod as unknown as Parameters<typeof reclaimOffersOfPod>[0])).toEqual([]);
 });
 
 describe('Loyalty’s other operations through the resolvers', () => {

@@ -8,11 +8,14 @@ import { dayKeyExpr, inRange } from './window';
 import { CAPTURED } from './revenue.data';
 import type { Keyed } from './aggregates';
 import type { Band } from './shapes';
+import * as sql from './rewards.sql';
+import { reportRows } from '@services/financeDb/financeDb.reports';
 
 /**
  * Everything Analytics > Money > Coins, Referrals & Gift Cards reads. Coins
  * are counted in coins (one coin takes one rupee off a bill); gift cards and
- * checkout discounts in rupees, as stored.
+ * checkout discounts in rupees, as stored. PostgreSQL answers for the money while
+ * its reports are switched on (`rewards.sql`), MongoDB otherwise.
  */
 
 export interface ReferralRow {
@@ -46,21 +49,27 @@ const sumBy = (rows: ReadonlyArray<{ _id: string; value: number }>) =>
 export async function loadRewardsPeriod(from: Date, to: Date): Promise<RewardsPeriod> {
   const range = inRange(from, to);
   const [ledger, checkout, referrals, cards] = await Promise.all([
-    CoinTransactionModel.aggregate<{ _id: { type: string; source: string }; value: number }>([
-      { $match: { created_at: range } },
-      { $group: { _id: { type: '$type', source: '$source' }, value: { $sum: '$amount' } } },
-    ]),
-    PaymentModel.aggregate<{ coins: number }>([
-      { $match: { status: { $in: CAPTURED }, created_at: range, coins_redeemed: { $gt: 0 } } },
-      { $group: { _id: null, coins: { $sum: '$coins_redeemed' } } },
-    ]),
+    reportRows(['cointransactions'], sql.COINS_BY_SOURCE, [from, to], () =>
+      CoinTransactionModel.aggregate<{ _id: { type: string; source: string }; value: number }>([
+        { $match: { created_at: range } },
+        { $group: { _id: { type: '$type', source: '$source' }, value: { $sum: '$amount' } } },
+      ])
+    ),
+    reportRows(['payments'], sql.CHECKOUT_COINS, [from, to], () =>
+      PaymentModel.aggregate<{ coins: number }>([
+        { $match: { status: { $in: CAPTURED }, created_at: range, coins_redeemed: { $gt: 0 } } },
+        { $group: { _id: null, coins: { $sum: '$coins_redeemed' } } },
+      ])
+    ),
     ReferralModel.find({ created_at: range })
       .select('referrer_user_id referred_user_id created_at')
       .lean<ReferralRow[]>(),
-    GiftCardTransactionModel.aggregate<{ _id: string; value: number; count: number }>([
-      { $match: { created_at: range } },
-      { $group: { _id: '$type', value: { $sum: '$amount' }, count: { $sum: 1 } } },
-    ]),
+    reportRows(['giftcardtransactions'], sql.CARDS_BY_TYPE, [from, to], () =>
+      GiftCardTransactionModel.aggregate<{ _id: string; value: number; count: number }>([
+        { $match: { created_at: range } },
+        { $group: { _id: '$type', value: { $sum: '$amount' }, count: { $sum: 1 } } },
+      ])
+    ),
   ]);
   const ofType = (type: string) =>
     sumBy(ledger.filter((row) => row._id.type === type).map((row) => ({ _id: row._id.source, value: row.value })));
@@ -90,36 +99,42 @@ export async function loadRewardsLive(now: Date) {
   const lastBand = BALANCE_BANDS.at(-1)?.min ?? 0;
   const [ledger, holders, cards] = await Promise.all([
     // Outstanding is read from the insert-only ledger, as Loyalty > Duncit Coin does, so it can never drift from it.
-    CoinTransactionModel.aggregate<{ _id: string; value: number }>([
-      { $group: { _id: '$type', value: { $sum: '$amount' } } },
-    ]),
-    CoinBalanceModel.aggregate<{ _id: number; count: number }>([
-      { $match: { balance: { $gt: 0 } } },
-      {
-        $bucket: {
-          groupBy: '$balance',
-          boundaries: BALANCE_BANDS.map((band) => band.min),
-          default: lastBand,
-          output: { count: { $sum: 1 } },
-        },
-      },
-    ]),
-    // A card's EXPIRED status is never stored — it is an unredeemed card past its date.
-    GiftCardModel.aggregate<{ _id: string; value: number; count: number }>([
-      {
-        $group: {
-          _id: {
-            $cond: [
-              { $eq: ['$status', 'REDEEMED'] },
-              'REDEEMED',
-              { $cond: [{ $gt: ['$expires_at', now] }, 'ACTIVE', 'EXPIRED'] },
-            ],
+    reportRows(['cointransactions'], sql.COINS_EVER, [], () =>
+      CoinTransactionModel.aggregate<{ _id: string; value: number }>([
+        { $group: { _id: '$type', value: { $sum: '$amount' } } },
+      ])
+    ),
+    reportRows(['coinbalances'], sql.COIN_HOLDERS, [BALANCE_BANDS.map((band) => band.min)], () =>
+      CoinBalanceModel.aggregate<{ _id: number; count: number }>([
+        { $match: { balance: { $gt: 0 } } },
+        {
+          $bucket: {
+            groupBy: '$balance',
+            boundaries: BALANCE_BANDS.map((band) => band.min),
+            default: lastBand,
+            output: { count: { $sum: 1 } },
           },
-          value: { $sum: '$balance' },
-          count: { $sum: 1 },
         },
-      },
-    ]),
+      ])
+    ),
+    // A card's EXPIRED status is never stored — it is an unredeemed card past its date.
+    reportRows(['giftcards'], sql.CARDS_LIVE, [now], () =>
+      GiftCardModel.aggregate<{ _id: string; value: number; count: number }>([
+        {
+          $group: {
+            _id: {
+              $cond: [
+                { $eq: ['$status', 'REDEEMED'] },
+                'REDEEMED',
+                { $cond: [{ $gt: ['$expires_at', now] }, 'ACTIVE', 'EXPIRED'] },
+              ],
+            },
+            value: { $sum: '$balance' },
+            count: { $sum: 1 },
+          },
+        },
+      ])
+    ),
   ]);
   const coins = sumBy(ledger);
   return {
@@ -134,48 +149,54 @@ export async function loadRewardsDays(from: Date, to: Date, zone: string) {
   const range = inRange(from, to);
   const amountWhere = (field: string, value: string) => ({ $sum: { $cond: [{ $eq: [field, value] }, '$amount', 0] } });
   const [coins, codes, cards] = await Promise.all([
-    CoinTransactionModel.aggregate<Keyed & { credited: number; spent: number; expired: number }>([
-      { $match: { created_at: range } },
-      {
-        $group: {
-          _id: dayKeyExpr('created_at', zone),
-          credited: amountWhere('$type', 'CREDIT'),
-          spent: amountWhere('$source', 'PAYMENT_REDEEM'),
-          expired: amountWhere('$source', 'COIN_EXPIRY'),
+    reportRows(['cointransactions'], sql.COIN_DAYS, [from, to, zone], () =>
+      CoinTransactionModel.aggregate<Keyed & { credited: number; spent: number; expired: number }>([
+        { $match: { created_at: range } },
+        {
+          $group: {
+            _id: dayKeyExpr('created_at', zone),
+            credited: amountWhere('$type', 'CREDIT'),
+            spent: amountWhere('$source', 'PAYMENT_REDEEM'),
+            expired: amountWhere('$source', 'COIN_EXPIRY'),
+          },
         },
-      },
-    ]),
+      ])
+    ),
     // A member's code is made the first time they open their invite screen.
     ReferralCodeModel.aggregate<Keyed & { value: number }>([
       { $match: { created_at: range } },
       { $group: { _id: dayKeyExpr('created_at', zone), value: { $sum: 1 } } },
     ]),
-    GiftCardTransactionModel.aggregate<Keyed & { sold: number; redeemed: number }>([
-      { $match: { created_at: range } },
-      {
-        $group: {
-          _id: dayKeyExpr('created_at', zone),
-          sold: amountWhere('$type', 'ISSUE'),
-          redeemed: amountWhere('$type', 'REDEEM'),
+    reportRows(['giftcardtransactions'], sql.CARD_DAYS, [from, to, zone], () =>
+      GiftCardTransactionModel.aggregate<Keyed & { sold: number; redeemed: number }>([
+        { $match: { created_at: range } },
+        {
+          $group: {
+            _id: dayKeyExpr('created_at', zone),
+            sold: amountWhere('$type', 'ISSUE'),
+            redeemed: amountWhere('$type', 'REDEEM'),
+          },
         },
-      },
-    ]),
+      ])
+    ),
   ]);
   return { coins, codes, cards };
 }
 
 /** Gift cards sold in the period per theme; a Pod Shop card has no category and files under SHOP. */
 export const loadCardThemes = (from: Date, to: Date) =>
-  GiftCardModel.aggregate<{ _id: string; name: string; count: number }>([
-    { $match: { created_at: inRange(from, to) } },
-    {
-      $group: {
-        _id: { $toString: { $ifNull: ['$scope_category_id', 'SHOP'] } },
-        name: { $first: '$scope_name' },
-        count: { $sum: 1 },
+  reportRows(['giftcards'], sql.CARD_THEMES, [from, to], () =>
+    GiftCardModel.aggregate<{ _id: string; name: string; count: number }>([
+      { $match: { created_at: inRange(from, to) } },
+      {
+        $group: {
+          _id: { $toString: { $ifNull: ['$scope_category_id', 'SHOP'] } },
+          name: { $first: '$scope_name' },
+          count: { $sum: 1 },
+        },
       },
-    },
-  ]);
+    ])
+  );
 
 /** Referral coins each referrer earned in the period — for the ranking's few rows only. */
 export async function referrerCoins(ids: readonly Types.ObjectId[], from: Date, to: Date) {

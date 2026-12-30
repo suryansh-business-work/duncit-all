@@ -70,7 +70,7 @@ const range = (field: keyof typeof SETTING_RANGES, text: string): ArgDoc => {
 export const CAMPAIGN_DOCS: FieldDocs = {
   'QUERY:campaignAudienceCheck': {
     summary:
-      'Marketing: before anything is sent, how many of an audience one channel reaches (has an email, is on WhatsApp, has a Duncit account on the chosen devices), how many it leaves out and why. The send is made from the same plan. Show it to the user before launching.',
+      'Marketing: before anything is sent, how many of an audience one channel reaches (has an email, is on WhatsApp, has a Duncit account on the chosen devices), how many it leaves out and why. For email and WhatsApp also how many of those it reaches said yes to marketing (consented) and how many never answered (without_consent). The send is made from the same plan. Show it to the user before launching. A list whose name says Do Not Send is refused.',
     args: {
       channel: 'EMAIL, WHATSAPP, NOTIFICATION, POPUP or STATUS. A social post has no audience to check.',
       ...audienceArgs('audience', 'Who it would go to.'),
@@ -162,7 +162,7 @@ export const CAMPAIGN_DOCS: FieldDocs = {
     args: { input: 'What would be sent.', ...EMAIL_WORDS, to: `The addresses the user gave, at most ${LIMITS.testAddresses}; the ones in Campaign Settings when left out.` },
   },
   'MUTATION:launchCampaign': {
-    summary: 'Marketing: start a saved campaign now, or book it. It then writes to real people (or publishes as the brand): show the user the audience check, and for WhatsApp the estimate and the wallet, and wait for a yes.',
+    summary: 'Marketing: start a saved campaign now, or book it. It then writes to real people (or publishes as the brand): show the user the audience check, and for WhatsApp the estimate and the wallet, and wait for a yes. Refused for a list whose name says Do Not Send: never rename it or copy its people to get round that, unless the user says they have agreed to be contacted.',
     args: { channel: CHANNEL, id: CAMPAIGN_ID, ...scheduleArgs('schedule') },
   },
   'MUTATION:pauseCampaign': { summary: 'Marketing: stop a campaign that is going out, after the message on its way. It can be resumed.', args: { channel: CHANNEL, id: CAMPAIGN_ID } },
@@ -187,6 +187,7 @@ export const CAMPAIGN_DOCS: FieldDocs = {
       'input.quiet_enabled': 'Hold marketing messages between quiet_from and quiet_to.',
       'input.quiet_from': "When quiet hours start, as 21:00 in the admin's time zone.",
       'input.quiet_to': 'When they end, as 09:00.',
+      'input.require_consent': 'Send email and WhatsApp campaigns only to people with a yes to marketing on record; everyone else is left out.',
       'input.attribution_days': range('attribution_days', 'How many days after a click a booking, payment or sign-up still counts as the campaign’s.'),
       'input.utm_enabled': 'Tag links to Duncit pages with utm_source, utm_medium and utm_campaign.',
       'input.email_per_minute': range('email_per_minute', 'Emails a minute, over every email campaign together.'),

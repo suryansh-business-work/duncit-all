@@ -19,6 +19,8 @@ export type RootStackParamList = {
    * Optionally carrying the credential signup's "you're already on Duncit —
    * log in?" was answered with, spent on the provider login once (claimed).
    */
+  /** The first-visit slider, before sign-in. */
+  Intro: undefined;
   Login: { socialLogin?: GoogleSignupHandoff; step?: LoginMethod } | undefined;
   /**
    * Optionally carrying the credential the login screen's "no Duncit account

@@ -1,17 +1,13 @@
 /// <reference types="cypress" />
 import {
-  expectNoAccount,
+  continueWith,
   expectNoTestCode,
   expectPasswordRefused,
   fill,
-  openOtpStep,
-  openPasswordStep,
   openSignedOut,
-  pressSendCode,
   savedToken,
   sendAndReadCode,
   sendCode,
-  sendCodeToEmail,
   signInWithPassword,
   wrongCode,
 } from '../support/account-steps';
@@ -20,20 +16,25 @@ import { runAccount } from '../support/run-account';
 /**
  * 02 — Sign in, live (stage SIGNUP).
  *
- * Password, then one-time codes. A code for the same destination cannot be
- * re-sent inside 30 seconds, so the code scenarios alternate destinations:
- * a signed-in code is spent, and spending it frees its destination at once.
+ * One box, then a password (an address) or a WhatsApp code (a number). A code
+ * for the same destination cannot be re-sent inside 30 seconds, so the code
+ * scenarios alternate destinations: a signed-in code is spent, and spending it
+ * frees its destination at once.
  */
 
-const otpError = () => cy.byTestId('otp-login-error');
+const otpError = () => cy.byTestId('otp-error');
 const loginSubmit = () => cy.byTestId('login-submit');
 
-/** Type the code and press Verify & sign in, waiting for the server's answer. */
+/** Type the code — the sixth digit submits — and wait for the server's answer. */
 function verifyLoginCode(code: string): void {
-  fill('field-otp', code);
   sendCode('LoginWithOtp', () => {
-    cy.byTestId('recovery-verify-code').should('contain.text', 'Verify & sign in').and('be.enabled').click();
+    fill('field-otp', code);
   });
+}
+
+/** From the password step, ask for a code to the address instead. */
+function askForEmailCode(): void {
+  cy.byTestId('login-use-code').click();
 }
 
 describe('02 Sign in', () => {
@@ -44,29 +45,27 @@ describe('02 Sign in', () => {
   const nobody = `nobody-${account.stamp}@example.invalid`;
 
   describe('with a password', () => {
-    it('SI-01 signed out, Home redirects to the sign-in options', () => {
+    it('SI-01 signed out, Home redirects to the one sign-in box', () => {
       openSignedOut('/');
       cy.location('pathname').should('eq', '/login');
       cy.byTestId('login-screen').should('exist');
-      cy.byTestId('continue-with-password').should('contain.text', 'Continue with Password');
-      cy.byTestId('continue-with-otp').should('contain.text', 'Continue with OTP');
-      cy.byTestId('go-signup').should('have.text', 'Create an account').and('have.attr', 'href', '/register');
+      cy.byTestId('identifier-submit').should('contain.text', 'Continue');
+      cy.byTestId('go-signup').should('have.text', 'Create account').and('have.attr', 'href', '/register');
     });
 
-    it('SI-02 an empty Log me in asks for the email and the password', () => {
+    it('SI-02 an empty box, then an empty password, are each asked for', () => {
       openSignedOut('/login');
-      openPasswordStep();
-      loginSubmit().should('contain.text', 'Log me in').click();
-      cy.byTestId('email-error').should('have.text', 'Email is required');
+      cy.byTestId('identifier-submit').click();
+      cy.byTestId('identifier-error').should('have.text', 'Enter your mobile number or email');
+      continueWith(account.email);
+      loginSubmit().should('contain.text', 'Log in').click();
       cy.byTestId('password-error').should('have.text', 'Min 8 characters');
     });
 
-    it('SI-03 an address that is not an email is refused', () => {
+    it('SI-03 something that is neither an email nor a number is refused', () => {
       openSignedOut('/login');
-      openPasswordStep();
-      cy.byTestId('field-email').type('not-an-email');
-      loginSubmit().click();
-      cy.byTestId('email-error').should('have.text', 'Enter a valid email');
+      continueWith('not-an-email');
+      cy.byTestId('identifier-error').should('have.text', 'Enter a valid email or mobile number');
     });
 
     it('SI-04 a wrong password is refused', () => {
@@ -85,36 +84,11 @@ describe('02 Sign in', () => {
       savedToken().should('be.a', 'string').and('not.be.empty');
     });
 
-    it('SI-07 the Phone tab with +91 and the number signs in', () => {
+    it('SI-08 Change goes back to the box with what was typed', () => {
       openSignedOut('/login');
-      openPasswordStep();
-      cy.byTestId('login-channel-PHONE').click();
-      cy.byTestId('login-code-trigger').should('have.value', '+91');
-      cy.byTestId('field-phoneNumber').type(account.phone);
-      cy.byTestId('field-password').type(password, { log: false });
-      sendCode('Login', () => {
-        loginSubmit().click();
-      });
-      cy.location('pathname').should('eq', '/');
-    });
-
-    it('SI-08 switching Email and Phone clears what was typed', () => {
-      openSignedOut('/login');
-      openPasswordStep();
-      cy.byTestId('field-email').type(account.email);
-      cy.byTestId('field-password').type(password, { log: false });
-      cy.byTestId('login-channel-PHONE').click();
-      cy.byTestId('field-phoneNumber').should('have.value', '').type(account.phone);
-      cy.byTestId('field-password').should('have.value', '');
-      cy.byTestId('login-channel-EMAIL').click();
-      cy.byTestId('field-email').should('have.value', '');
-    });
-
-    it('SI-09 Back to sign-in options returns to the chooser', () => {
-      openSignedOut('/login');
-      openPasswordStep();
-      cy.byTestId('back-to-options').should('contain.text', 'Back to sign-in options').click();
-      cy.byTestId('continue-with-otp').should('be.visible');
+      continueWith(account.email);
+      cy.byTestId('identity-change').click();
+      cy.byTestId('field-identifier').should('have.value', account.email);
       loginSubmit().should('not.exist');
     });
 
@@ -125,69 +99,66 @@ describe('02 Sign in', () => {
   });
 
   describe('with a one-time code', () => {
-    it('SI-11 a code by email: Send code waits for a valid address, then the code signs in', () => {
+    it('SI-11 a code by email signs in as soon as it is typed', () => {
       openSignedOut('/login');
-      openOtpStep();
-      cy.byTestId('field-email').type('riya@');
-      cy.byTestId('recovery-send-code').should('be.disabled');
-      fill('field-email', account.email);
-      sendAndReadCode('LOGIN', emailTarget, 'RequestLoginOtp', pressSendCode).then((code) => {
+      continueWith(account.email);
+      sendAndReadCode('LOGIN', emailTarget, 'RequestLoginOtp', askForEmailCode).then((code) => {
         cy.byTestId('login-screen').should(
           'contain.text',
-          `We sent a 6-digit code to ${account.email.toLowerCase()}.`,
+          `We sent a 6 digit code to ${account.email.toLowerCase()}.`,
         );
-        expectNoTestCode('recovery-test-code');
+        expectNoTestCode('otp-test-code');
         verifyLoginCode(code);
       });
       cy.location('pathname').should('eq', '/');
     });
 
-    it('SI-12 a code by WhatsApp number signs in the same way', () => {
+    it('SI-12 a number is sent a WhatsApp code, and it signs in', () => {
       openSignedOut('/login');
-      openOtpStep();
-      cy.byTestId('recovery-channel-PHONE').click();
-      cy.byTestId('field-number').type(account.phone);
-      sendAndReadCode('LOGIN', phoneTarget, 'RequestLoginOtp', pressSendCode).then((code) => {
-        cy.byTestId('login-screen').should('contain.text', `We sent a 6-digit code to +91 ${account.phone}.`);
-        expectNoTestCode('recovery-test-code');
+      sendAndReadCode('LOGIN', phoneTarget, 'RequestLoginOtp', () => continueWith(account.phone)).then((code) => {
+        cy.byTestId('login-screen').should('contain.text', `We sent a 6 digit code to +91 ${account.phone}.`);
+        expectNoTestCode('otp-test-code');
         verifyLoginCode(code);
       });
       cy.location('pathname').should('eq', '/');
     });
 
-    it('SI-13 a wrong code is refused with the attempts left', () => {
+    it('SI-13 a wrong code is refused, and SI-07 Use password instead signs the number in', () => {
       openSignedOut('/login');
-      openOtpStep();
-      cy.byTestId('recovery-channel-PHONE').click();
-      cy.byTestId('field-number').type(account.phone);
-      sendAndReadCode('LOGIN', phoneTarget, 'RequestLoginOtp', pressSendCode).then((code) => {
+      sendAndReadCode('LOGIN', phoneTarget, 'RequestLoginOtp', () => continueWith(account.phone)).then((code) => {
         verifyLoginCode(wrongCode(code));
       });
       otpError().should('contain.text', 'Incorrect code — 4 attempts left');
-      cy.location('pathname').should('eq', '/login');
+      cy.location('pathname').should('eq', '/login/with-otp');
+      cy.byTestId('otp-use-password').click();
+      cy.byTestId('field-password').type(password, { log: false });
+      sendCode('Login', () => {
+        loginSubmit().click();
+      });
+      cy.location('pathname').should('eq', '/');
     });
 
-    it('SI-14 an unknown address is told there is no account, with Create Account', () => {
+    it('SI-14 an unknown address is told there is no account, with Create account', () => {
       openSignedOut('/login');
-      openOtpStep();
-      sendCodeToEmail(nobody, 'RequestLoginOtp');
-      expectNoAccount();
+      continueWith(nobody);
+      sendCode('RequestLoginOtp', askForEmailCode);
+      cy.byTestId('otp-login-error').should('contain.text', 'We couldn’t find an account with these details.');
+      cy.byTestId('otp-create-account').should('contain.text', 'Create account');
     });
 
     it('SI-15 Resend counts down; the newest code works and the older one is refused', () => {
       let olderCode = '';
       let newestCode = '';
       openSignedOut('/login');
-      openOtpStep();
-      cy.byTestId('field-email').type(account.email);
-      sendAndReadCode('LOGIN', emailTarget, 'RequestLoginOtp', pressSendCode).then((code) => {
+      continueWith(account.email);
+      sendAndReadCode('LOGIN', emailTarget, 'RequestLoginOtp', askForEmailCode).then((code) => {
         olderCode = code;
       });
-      cy.byTestId('recovery-resend').should('be.disabled').invoke('text').should('match', /^Resend in \d+s$/);
+      cy.byTestId('otp-resend').should('be.disabled').invoke('text').should('match', /^Resend in \d+s$/);
       // The cooldown is a real 30 seconds; the button says when it is over.
-      cy.byTestId('recovery-resend', { timeout: 45_000 }).should('have.text', 'Resend code').and('be.enabled');
+      cy.byTestId('otp-resend', { timeout: 45_000 }).should('have.text', 'Resend code').and('be.enabled');
       sendAndReadCode('LOGIN', emailTarget, 'RequestLoginOtp', () => {
-        cy.byTestId('recovery-resend').click();
+        cy.byTestId('otp-resend').click();
       }).then((code) => {
         newestCode = code;
       });
@@ -197,13 +168,13 @@ describe('02 Sign in', () => {
       cy.location('pathname').should('eq', '/');
     });
 
-    it('SI-16 Back from the code step keeps the typed address', () => {
+    it('SI-16 Change on the code step keeps the typed address', () => {
       openSignedOut('/login');
-      openOtpStep();
-      sendCodeToEmail(account.email, 'RequestLoginOtp');
-      cy.byTestId('field-otp').should('be.visible');
-      cy.byTestId('otp-back').click();
-      cy.byTestId('field-email').should('have.value', account.email);
+      continueWith(account.email);
+      sendCode('RequestLoginOtp', askForEmailCode);
+      cy.byTestId('field-otp').should('exist');
+      cy.byTestId('otp-change').click();
+      cy.byTestId('field-identifier').should('have.value', account.email);
     });
   });
 

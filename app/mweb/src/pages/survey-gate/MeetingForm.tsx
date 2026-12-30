@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router';
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { Alert, Box, CircularProgress, Stack, TextField } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
+import { DIAL_CODE, PHONE_INTL } from '@duncit/regex';
 import SlotPicker from './SlotPicker';
 import { MEETING_SLOTS, type MeetingSlot, type SurveyKind } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -40,7 +40,6 @@ interface Props {
  * user's own bookings in other onboarding flows — are disabled). */
 export default function MeetingForm({ kind, submitting, error: submitError, onSubmit }: Readonly<Props>) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const { data, loading, error } = useQuery<{ meetingSlots: MeetingSlot[] }>(MEETING_SLOTS, {
     variables: { kind },
     fetchPolicy: 'network-only',
@@ -50,15 +49,17 @@ export default function MeetingForm({ kind, submitting, error: submitError, onSu
   const [slot, setSlot] = useState('');
   const [name, setName] = useState('');
   const [notes, setNotes] = useState('');
+  const [typedExt, setTypedExt] = useState('+91');
+  const [typedPhone, setTypedPhone] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
 
-  // Contact phone is always sourced from the signed-in profile and shown
-  // read-only — the user cannot add/edit it. Name is prefilled but editable
-  // when the profile has none.
+  // The contact phone is the profile's, read-only — and typed here when the
+  // profile has none, since an account need not carry a number. Name is
+  // prefilled but editable when the profile has none.
   const me = meData?.me;
-  const contactExt = me?.phone_extension?.trim() || '';
-  const contactPhone = me?.phone_number?.trim() || '';
-  const phoneMissing = !!me && !contactPhone;
+  const profilePhone = me?.phone_number?.trim() || '';
+  const contactExt = profilePhone ? me?.phone_extension?.trim() || '' : typedExt.trim();
+  const contactPhone = profilePhone || typedPhone.trim();
   useEffect(() => {
     if (me?.full_name) setName(me.full_name);
     // Prefill the name once when the profile lands.
@@ -69,9 +70,11 @@ export default function MeetingForm({ kind, submitting, error: submitError, onSu
 
   const submit = () => {
     if (!slot) { setFormError('Pick an available slot.'); return; }
-    // Phone is required. The phone-missing notice below already shows the Go To
-    // Profile CTA, so just block the submission here.
-    if (!contactPhone) { setFormError(null); return; }
+    // The team calls this number, so a typed one has to be a real one.
+    if (!profilePhone && !(DIAL_CODE.test(contactExt) && PHONE_INTL.test(contactPhone))) {
+      setFormError(t('mweb.checkout.validation.phoneInvalid'));
+      return;
+    }
     setFormError(null);
     onSubmit({
       requested_at: slot,
@@ -113,26 +116,24 @@ export default function MeetingForm({ kind, submitting, error: submitError, onSu
           size="small"
           label="Ext."
           data-testid="meeting-ext-field"
-          value={contactExt}
-          disabled
+          value={profilePhone ? contactExt : typedExt}
+          onChange={(e) => setTypedExt(e.target.value)}
+          disabled={!!profilePhone}
           sx={{ width: 96 }}
-          slotProps={{
-            input: { readOnly: true },
-            htmlInput: { 'data-testid': 'meeting-ext' },
-          }}
+          slotProps={{ htmlInput: { 'data-testid': 'meeting-ext', readOnly: !!profilePhone } }}
         />
         <TextField
           size="small"
           label={t('mweb.common.phone')}
           data-testid="meeting-phone-field"
-          value={contactPhone}
-          disabled
-          helperText={t('mweb.surveyGate.fromYourProfile')}
+          type="tel"
+          autoComplete="tel-national"
+          value={profilePhone || typedPhone}
+          onChange={(e) => setTypedPhone(e.target.value)}
+          disabled={!!profilePhone}
+          helperText={profilePhone ? t('mweb.surveyGate.fromYourProfile') : undefined}
           fullWidth
-          slotProps={{
-            input: { readOnly: true },
-            htmlInput: { 'data-testid': 'meeting-phone' },
-          }}
+          slotProps={{ htmlInput: { 'data-testid': 'meeting-phone', readOnly: !!profilePhone } }}
         />
       </Stack>
       <TextField
@@ -146,25 +147,6 @@ export default function MeetingForm({ kind, submitting, error: submitError, onSu
         fullWidth
         slotProps={{ htmlInput: { 'data-testid': 'meeting-notes' } }}
       />
-      {phoneMissing && (
-        <Alert
-          data-testid="meeting-phone-missing"
-          severity="warning"
-          action={
-            <DuncitButton
-              data-testid="meeting-go-to-profile"
-              color="inherit"
-              size="small"
-              onClick={() => navigate('/account')}
-              sx={{ fontWeight: 600 }}
-            >
-              Go To Profile
-            </DuncitButton>
-          }
-        >
-          Phone number is required so our team can reach you. Please add your Phone number from Profile to proceed.
-        </Alert>
-      )}
       {(formError || submitError) && (
         <Alert data-testid="meeting-form-error" severity="warning">{formError ?? submitError}</Alert>
       )}

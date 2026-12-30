@@ -58,7 +58,12 @@ export interface PayoutEventInput {
 
 const isDuplicate = (error: unknown) => (error as { code?: number } | null)?.code === 11000;
 
-/** Append one audit row. A second call with the same dedupe key is a no-op. */
+/**
+ * Append one audit row. A second call with the same dedupe key is a no-op —
+ * except inside a transaction, where MongoDB has already aborted everything the
+ * caller wrote: hiding the duplicate there would hide a decision that was never
+ * saved, so it is thrown.
+ */
 export async function recordPayoutEvent(input: PayoutEventInput, session?: ClientSession): Promise<void> {
   try {
     await PayoutEventModel.create(
@@ -84,6 +89,6 @@ export async function recordPayoutEvent(input: PayoutEventInput, session?: Clien
       { session }
     );
   } catch (error) {
-    if (!isDuplicate(error)) throw error;
+    if (session || !isDuplicate(error)) throw error;
   }
 }

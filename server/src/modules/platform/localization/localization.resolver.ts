@@ -1,4 +1,5 @@
 import { localizationService } from "./localization.service";
+import { publicCatalogue } from "./translationCatalogue";
 import { aiTranslateService, type AiTranslationInput } from "./aiTranslate.service";
 import type { GraphQLContext } from "@context";
 import { requireRole } from "@middleware/rbac";
@@ -26,8 +27,8 @@ export const localizationResolvers = {
     // Unauthenticated on purpose: the language switcher and the first render of
     // every surface (including the login screen and the Astro sites) need it.
     publicLocales: async () => localizationService.listPublicLocales(),
-    publicTranslations: async (_p: unknown, args: { locale: string }) =>
-      localizationService.publicTranslations(args.locale),
+    publicTranslations: async (_p: unknown, args: { locale: string; namespaces?: string[] | null }) =>
+      publicCatalogue(args.locale, args.namespaces),
     translationsTable: async (
       _p: unknown,
       args: { query?: TableQueryInput | null },

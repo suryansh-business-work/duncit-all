@@ -10,6 +10,7 @@ export * from './useFocusOnMount';
 export * from './useGqlQuery';
 export * from './usePolicyConsent';
 export * from './usePolicyReader';
+export * from './useProofTimer';
 export * from './useSlotPicker';
 export * from './useSurveySections';
 export * from './useWhatsAppProof';

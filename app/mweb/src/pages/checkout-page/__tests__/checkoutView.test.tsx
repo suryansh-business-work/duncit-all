@@ -14,20 +14,29 @@ const h = vi.hoisted(() => ({
   summary: undefined as undefined | Record<string, any>,
   details: undefined as undefined | Record<string, any>,
   failure: undefined as undefined | Record<string, any>,
-  eligibility: { missing: [] as string[] },
+  gate: { blocked: false },
+  gatePod: undefined as undefined | boolean,
   podQuery: { data: undefined as unknown, loading: false, error: undefined as unknown },
   podQueryOpts: undefined as unknown,
   sessionArgs: undefined as unknown,
 }));
 
 vi.mock('../../../components/checkout-gate', () => ({
-  useCheckoutEligibility: () => h.eligibility,
-  CheckoutRequirementsCard: ({ missing }: { missing: string[] }) => <div data-testid="requirements" data-count={missing.length} />,
+  useContactGate: (pod: boolean) => {
+    h.gatePod = pod;
+    return { pod, blocked: h.gate.blocked, beforePay: (pay: () => void) => pay() };
+  },
+  CheckoutContactGate: ({ paying }: { paying: boolean }) => <div data-testid="contact-gate" data-paying={String(paying)} />,
 }));
 vi.mock('../checkout', async (orig) => ({
   ...(await orig<object>()),
-  CheckoutFields: (p: { dummyMode: boolean; addressRequired: boolean }) => (
-    <div data-testid="fields" data-dummy={String(p.dummyMode)} data-address-required={String(p.addressRequired)} />
+  CheckoutFields: (p: { dummyMode: boolean; addressRequired: boolean; deliveryPhone: boolean }) => (
+    <div
+      data-testid="fields"
+      data-dummy={String(p.dummyMode)}
+      data-address-required={String(p.addressRequired)}
+      data-delivery-phone={String(p.deliveryPhone)}
+    />
   ),
 }));
 vi.mock('../CouponField', () => ({ default: () => <div data-testid="coupon-field-stub" /> }));
@@ -101,7 +110,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   h.summary = undefined;
   h.details = undefined;
-  h.eligibility.missing = [];
+  h.gate.blocked = false;
 });
 
 describe('OrderSummaryCard totals', () => {
@@ -200,11 +209,24 @@ describe('PaymentDetailsCard', () => {
     expect(screen.getByTestId('checkout-submit')).toBeDisabled();
   });
 
-  it('shuts Pay while the account is missing a phone or verified email', () => {
-    h.eligibility.missing = ['phone'];
+  it('shuts Pay while the account has no proved contact', () => {
+    h.gate.blocked = true;
     card();
     expect(screen.getByTestId('checkout-submit')).toBeDisabled();
-    expect(screen.getByTestId('requirements')).toHaveAttribute('data-count', '1');
+    expect(screen.getByTestId('contact-gate')).toHaveAttribute('data-paying', 'false');
+  });
+
+  it('asks a shop order for a delivery phone, and tells the gate it is not a pod', () => {
+    card();
+    expect(screen.getByTestId('fields')).toHaveAttribute('data-delivery-phone', 'true');
+    expect(h.gatePod).toBe(false);
+  });
+
+  it('asks a pod booking for no delivery phone, and shows the gate the payment opening', () => {
+    card({ isPodBooking: true, submitting: true });
+    expect(screen.getByTestId('fields')).toHaveAttribute('data-delivery-phone', 'false');
+    expect(screen.getByTestId('contact-gate')).toHaveAttribute('data-paying', 'true');
+    expect(h.gatePod).toBe(true);
   });
 
   it('shuts Pay until the delivery charge is known and points it at the reason', () => {

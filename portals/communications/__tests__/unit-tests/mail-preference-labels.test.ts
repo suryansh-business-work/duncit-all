@@ -22,6 +22,7 @@ describe('triggerLabel', () => {
     ['UNSUBSCRIBE_LINK', 'The unsubscribe link in an email'],
     ['UNSUBSCRIBE_LINK_ALL', 'Unsubscribe from everything, from an email'],
     ['REPLY_KEYWORD', 'A STOP or START reply on WhatsApp'],
+    ['TEAM_RECORDED', 'Recorded by the Duncit team'],
   ])('says what %s was', (trigger, label) => {
     expect(triggerLabel(t, trigger)).toBe(label);
   });

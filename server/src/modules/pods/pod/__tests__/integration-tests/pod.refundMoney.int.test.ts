@@ -90,10 +90,10 @@ describe('returnCancellationMoney', () => {
     expect(refundCoins).toHaveBeenCalledWith(expect.objectContaining({ coins: 50 }));
   });
 
-  it('never lets a coin-ledger failure undo the recorded cash refund', async () => {
+  it('tells the caller when the coins could not be returned, so the whole refund is tried again', async () => {
     refundCoins.mockRejectedValue(new Error('ledger down'));
     const payment = await makePayment();
-    await expect(cancel(payment)).resolves.toMatchObject({ status: 'QUEUED' });
+    await expect(cancel(payment)).rejects.toThrow('ledger down');
   });
 
   it('queues nothing for a ₹0 refund (a policy that refunds nothing), returns no coins and revokes no reward', async () => {

@@ -7,6 +7,7 @@ import {
   type TableEntityConfig,
   type TableQueryInput,
 } from '@utils/table-query';
+import { round2 } from '@utils/money';
 
 /**
  * Payment Release, one row per pod request.
@@ -75,8 +76,6 @@ const GROUP_TABLE_CONFIG: TableEntityConfig = {
   },
   defaultSort: { created_at: -1 },
 };
-
-const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 
 /** One grouped row as GROUP_STAGES leaves it. */
 interface GroupDoc {

@@ -1206,6 +1206,10 @@ changeRequests: {
       studioIntro:
         'Pictures that slide across the top of the {app} sign-in screen, in this order. With none, the app shows the pictures it ships with.',
       usingDefaults: 'No pictures set: the app shows the pictures it ships with.',
+      introSlidesTitle: 'First-visit intro slides',
+      introSlidesHint:
+        'Up to 3 pictures behind the three intro slides someone sees the first time they open the member app (mWeb and app), in this order.',
+      introSlidesEmpty: 'No pictures set: the intro shows its own artwork on a plain background.',
       slide: 'Picture {n}',
       slideSize: 'Landscape JPG/PNG, ~1080×720px — it is cropped to fill the top of the screen.',
       addSlide: 'Add picture',

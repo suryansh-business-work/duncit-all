@@ -1,4 +1,5 @@
 import { Schema, model, type Document, type Types } from 'mongoose';
+import { copiedInTransaction } from '@utils/copiedInTransaction';
 
 /**
  * One refund of a pod payment sent back through Razorpay — a pod cancellation,
@@ -84,6 +85,7 @@ const paymentGatewayRefundSchema = new Schema<IPaymentGatewayRefund>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
+paymentGatewayRefundSchema.plugin(copiedInTransaction);
 // The sweep's two reads: what is due to send, and what is waiting on Razorpay.
 paymentGatewayRefundSchema.index({ status: 1, next_attempt_at: 1 });
 

@@ -5,19 +5,26 @@ import { logs } from '@observability/log';
 import { isEmailAddress } from '@utils/email';
 import { PHONE_EXTENSION_REGEX, PHONE_NUMBER_REGEX } from '@utils/phone';
 import { commPreferenceService } from '@modules/access/commPreference/commPreference.service';
-import { OTP_MAX_ATTEMPTS, OTP_RESEND_COOLDOWN_SEC, OTP_TTL_MS } from './otp.constants';
+import { devOtpEcho, hashOtp } from '@modules/access/user/email-otp';
+import {
+  OTP_MAX_ATTEMPTS,
+  OTP_PROOF_TTL_MS,
+  OTP_RESEND_COOLDOWN_SEC,
+  OTP_TTL_MS,
+  resendWaitSeconds,
+} from './otp.constants';
 import { E2E_HELD_REASON, holdRunAccountCode } from '@modules/platform/e2eRun/e2eRun.codes';
-import { deliverOtp, type OtpDeliveryOutcome } from './otp.delivery';
+import { deliverOtp, type OtpDeliveryInput, type OtpDeliveryOutcome } from './otp.delivery';
 import { msg91VerifyOtp, runtimeMsg91Credentials } from '@modules/platform/msg91/msg91.gateway';
 import {
   isPhoneMedium,
   OTP_MEDIUMS,
-  OtpChallengeModel,
   type IOtpChallenge,
   type IOtpDelivery,
   type OtpMedium,
   type OtpPurpose,
 } from './otp.model';
+import { otpStore } from './otp.store';
 
 const CODE_LENGTH = 6;
 
@@ -75,6 +82,8 @@ export interface OtpTarget {
   phone_extension?: string | null;
   phone_number?: string | null;
   email?: string | null;
+  /** Looked up by this instead of the destination — see `IOtpChallenge.scope`. */
+  scope?: string | null;
 }
 
 /** What a challenge is stored and found by. */
@@ -82,6 +91,7 @@ interface NormalizedTarget {
   phone_extension: string;
   phone_number: string;
   email: string;
+  scope: string;
 }
 
 /**
@@ -99,12 +109,8 @@ export function normalizeTarget(
     ? normalizePhone(target.phone_extension, target.phone_number)
     : { phone_extension: '', phone_number: '' };
   const email = mediums.includes('EMAIL') ? normalizeEmail(target.email) : '';
-  return { ...phone, email };
+  return { ...phone, email, scope: target.scope ?? '' };
 }
-
-/** The ONE field a challenge is looked up by: its mailbox, or its number. */
-const targetFilter = (target: Readonly<NormalizedTarget>) =>
-  target.email ? { email: target.email } : { phone_number: target.phone_number };
 
 /**
  * The same normalisation for a LOOKUP, where no mediums are being asked for.
@@ -113,8 +119,10 @@ const targetFilter = (target: Readonly<NormalizedTarget>) =>
  * code sent to a mailbox does not demand a country code that was never part of
  * the flow.
  */
-const normalizeLookup = (target: Readonly<OtpTarget>): NormalizedTarget =>
-  normalizeTarget(target, target.email ? ['EMAIL'] : ['WHATSAPP']);
+const normalizeLookup = (target: Readonly<OtpTarget>): NormalizedTarget => {
+  if (target.scope) return { phone_extension: '', phone_number: '', email: '', scope: target.scope };
+  return normalizeTarget(target, target.email ? ['EMAIL'] : ['WHATSAPP']);
+};
 
 /** Only the mediums this platform knows, de-duplicated, never empty. */
 function cleanMediums(requested: readonly unknown[] | null | undefined): OtpMedium[] {
@@ -136,6 +144,13 @@ export interface OtpRequestInput extends OtpTarget {
   /** Binds the proof to what asked for it (e.g. pod + membership). */
   context?: Record<string, unknown>;
   requested_by?: string | null;
+  /** The console a sign-in code opens, named in its mail. */
+  portal?: string;
+  /**
+   * False issues a code nobody is sent. For a door that must answer an unknown
+   * address exactly as it answers a known one, waits included.
+   */
+  deliver?: boolean;
 }
 
 export interface PhoneOtpRequestResult {
@@ -150,6 +165,8 @@ export interface PhoneOtpRequestResult {
    * moment a transport is wired — a client must not depend on reading it.
    */
   test_code: string | null;
+  /** The code outside production, for the screens that have always echoed it there. Null in production. */
+  dev_otp: string | null;
 }
 
 /**
@@ -210,29 +227,18 @@ async function allowedMediums(
   return mediums;
 }
 
-/** Throws unless the cooldown since the last send on this challenge has passed. */
-function assertResendAllowed(previous: IOtpChallenge | null) {
-  if (!previous) return;
-  const elapsed = Date.now() - previous.last_sent_at.getTime();
-  const waitMs = OTP_RESEND_COOLDOWN_SEC * 1000 - elapsed;
-  if (waitMs > 0) {
-    throw new GraphQLError(
-      `Wait ${Math.ceil(waitMs / 1000)}s before asking for another code`,
-      { extensions: { code: 'TOO_MANY_REQUESTS' } }
-    );
-  }
-}
-
-/** The newest challenge for this purpose + destination that is still usable. */
-function findLive(purpose: OtpPurpose, target: Readonly<NormalizedTarget>) {
-  return OtpChallengeModel.findOne({
-    purpose,
-    ...targetFilter(target),
-    consumed_at: null,
-    expires_at: { $gt: new Date() },
-  })
-    .select('+sms_request_id')
-    .sort({ created_at: -1 });
+/**
+ * Take the next send slot for this destination, or say how long is left to wait.
+ * The wait grows with every code asked for in a row (`OTP_RESEND_LADDER_SEC`).
+ */
+async function claimSend(purpose: OtpPurpose, target: Readonly<NormalizedTarget>): Promise<number> {
+  const claim = await otpStore.claimSend(purpose, target);
+  if ('sends' in claim) return claim.sends;
+  const seconds = Math.ceil(claim.wait_ms / 1000);
+  throw new GraphQLError(`Wait ${seconds}s before asking for another code`, {
+    // The number too, so a screen can show its timer without reading the sentence.
+    extensions: { code: 'TOO_MANY_REQUESTS', retry_after_seconds: seconds },
+  });
 }
 
 /** A delivery as it is stored and returned — MSG91's request id stays behind. */
@@ -241,6 +247,46 @@ const publicDelivery = ({ medium, status, reason }: OtpDeliveryOutcome): IOtpDel
   status,
   reason,
 });
+
+/** Every field a challenge starts from; the caller adds who it is for and its clock. */
+const blankChallenge = (purpose: OtpPurpose, now: Date): Omit<IOtpChallenge, '_id' | 'expires_at'> => ({
+  purpose,
+  mediums: [],
+  deliveries: [],
+  phone_extension: '',
+  phone_number: '',
+  email: '',
+  scope: '',
+  recipient_name: '',
+  code_hash: '',
+  sms_request_id: '',
+  grant_hash: '',
+  code_expires_at: null,
+  attempts: 0,
+  send_count: 0,
+  verified_at: null,
+  consumed_at: null,
+  last_sent_at: now,
+  context: {},
+  requested_by: null,
+  created_at: now,
+  updated_at: now,
+});
+
+/**
+ * Fan one code out over its mediums. A code for the e2e run account is recorded for
+ * the suite and not sent, and reported SENT so every screen reads exactly as it does
+ * in production.
+ */
+async function carry(
+  mediums: readonly OtpMedium[],
+  message: Readonly<Omit<OtpDeliveryInput, 'medium'>>
+): Promise<OtpDeliveryOutcome[]> {
+  if (await holdRunAccountCode(message)) {
+    return mediums.map((medium) => ({ medium, status: 'SENT', reason: E2E_HELD_REASON }));
+  }
+  return Promise.all(mediums.map((medium) => deliverOtp({ medium, ...message })));
+}
 
 /**
  * Whether `supplied` is this challenge's code.
@@ -251,7 +297,8 @@ const publicDelivery = ({ medium, status, reason }: OtpDeliveryOutcome): IOtpDel
  * from the gateway before an attempt is counted, so it never burns a guess.
  */
 async function codeMatches(doc: IOtpChallenge, supplied: string): Promise<boolean> {
-  if (sha(supplied) === doc.code_hash) return true;
+  // The bare sha256 is what codes issued before the salted hash were stored as.
+  if (doc.code_hash === hashOtp(supplied) || doc.code_hash === sha(supplied)) return true;
   if (!doc.sms_request_id) return false;
   const creds = await runtimeMsg91Credentials();
   if (!creds) return false;
@@ -270,17 +317,12 @@ async function codeMatches(doc: IOtpChallenge, supplied: string): Promise<boolea
 /**
  * The one way Duncit issues and checks a one-time code.
  *
- * Every flow that needs a phone proved — attendance at the door, the WhatsApp
- * number on signup, anything after them — goes through here and passes the
- * medium as an argument. There is deliberately no second phone `verifyOtp`
+ * Every flow that needs a phone or a mailbox proved goes through here and passes
+ * the medium as an argument. There is deliberately no second `verifyOtp`
  * anywhere: a duplicated one drifts on exactly the parts that matter (expiry,
  * attempt limit, single use) and each copy has to be fixed separately.
  *
- * Not folded in yet: the EMAIL codes in `user.service` still keep their own
- * hash/expiry pair per purpose on the user document. They are a different
- * medium family with a far wider blast radius (sign-in, password reset,
- * account deletion), so consolidating them is its own change — this is the
- * home they would move into.
+ * Codes are kept in Redis with the database behind it — see `otp.store`.
  */
 export const otpService = {
   OTP_MAX_ATTEMPTS,
@@ -292,65 +334,57 @@ export const otpService = {
     const target = normalizeTarget(input, asked);
     const mediums = await allowedMediums(target, asked);
 
+    const sends = await claimSend(input.purpose, target);
     // Re-asking replaces the previous code rather than stacking a second live
     // one, so "the last SMS" is always the only one that works.
-    const previous = await findLive(input.purpose, target);
-    assertResendAllowed(previous);
+    const previous = await otpStore.findLive(input.purpose, target);
 
     const recipient_name = String(input.recipient_name ?? '').trim();
     // Provisional: the real code depends on whether anything could carry it.
     const candidate = randomCode();
-    // A code for the e2e run account is recorded for the suite and not sent,
-    // and reported SENT so every screen reads exactly as it does in production.
-    const held = await holdRunAccountCode({ purpose: input.purpose, ...target, code: candidate });
-    const outcomes: OtpDeliveryOutcome[] = held
-      ? mediums.map((medium) => ({ medium, status: 'SENT', reason: E2E_HELD_REASON }))
-      : await Promise.all(
-          mediums.map((medium) =>
-            deliverOtp({ medium, ...target, recipient_name, code: candidate, purpose: input.purpose })
-          )
-        );
+    const outcomes =
+      input.deliver === false
+        ? []
+        : await carry(mediums, { ...target, recipient_name, code: candidate, purpose: input.purpose, portal: input.portal });
     const deliveries = outcomes.map(publicDelivery);
     // MSG91 made the SMS code; its request id is how that code is checked.
     const sms_request_id = outcomes.find((d) => d.request_id)?.request_id ?? '';
     const stubbed = deliberatelyStubbed(deliveries);
     const code = stubbed ? testCode() : candidate;
 
-    const expires_at = new Date(Date.now() + OTP_TTL_MS);
-    const doc = await OtpChallengeModel.findOneAndUpdate(
-      { _id: previous?._id ?? new Types.ObjectId() },
-      {
-        $set: {
-          purpose: input.purpose,
-          mediums,
-          deliveries,
-          ...target,
-          recipient_name,
-          code_hash: sha(code),
-          sms_request_id,
-          expires_at,
-          // A fresh code deserves a fresh allowance; otherwise a resend
-          // inherits the guesses already spent on the old one.
-          attempts: 0,
-          verified_at: null,
-          consumed_at: null,
-          // A resend revokes the grant a previous code earned: two live grants
-          // on one challenge is two chances to set a password from one proof.
-          grant_hash: '',
-          last_sent_at: new Date(),
-          context: input.context ?? {},
-          requested_by: input.requested_by ?? null,
-        },
-      },
-      { new: true, upsert: true }
-    );
+    // Nothing went out, so this try does not lengthen the wait for the next one.
+    const undelivered = outcomes.length > 0 && !stubbed && !anyDelivered(deliveries);
+    if (undelivered) await otpStore.releaseSend(input.purpose, target);
+
+    const now = new Date();
+    const expires_at = new Date(now.getTime() + OTP_TTL_MS);
+    // Everything starts fresh: a new code deserves its own guesses, and a resend
+    // revokes the grant the previous code earned — two live grants on one
+    // challenge is two chances to set a password from one proof.
+    const challenge: IOtpChallenge = {
+      ...blankChallenge(input.purpose, now),
+      _id: previous?._id ?? new Types.ObjectId(),
+      store: previous?.store,
+      mediums: outcomes.length > 0 ? mediums : [],
+      deliveries,
+      ...target,
+      recipient_name,
+      code_hash: hashOtp(code),
+      sms_request_id,
+      expires_at,
+      send_count: undelivered ? sends - 1 : sends,
+      context: input.context ?? {},
+      requested_by: input.requested_by ? new Types.ObjectId(input.requested_by) : null,
+    };
+    await otpStore.save(challenge);
 
     return {
-      challenge_id: String(doc._id),
+      challenge_id: String(challenge._id),
       expires_at: expires_at.toISOString(),
       deliveries,
-      resend_after_seconds: OTP_RESEND_COOLDOWN_SEC,
+      resend_after_seconds: undelivered ? OTP_RESEND_COOLDOWN_SEC : resendWaitSeconds(sends),
       test_code: stubbed ? code : null,
+      dev_otp: devOtpEcho(code),
     };
   },
 
@@ -362,9 +396,7 @@ export const otpService = {
    * available the moment somebody gets one right.
    */
   async verify(challengeId: string, code: string): Promise<IOtpChallenge> {
-    const doc = await OtpChallengeModel.findById(challengeId)
-      .select('+sms_request_id')
-      .catch(() => null);
+    const doc = await otpStore.findById(challengeId);
     if (!doc) throw badInput('That code request has expired — send a new one');
     return this.check(doc, code);
   },
@@ -375,7 +407,7 @@ export const otpService = {
     target: Readonly<OtpTarget>,
     code: string
   ): Promise<IOtpChallenge> {
-    const doc = await findLive(purpose, normalizeLookup(target));
+    const doc = await otpStore.findLive(purpose, normalizeLookup(target));
     if (!doc) throw badInput('That code request has expired — send a new one');
     return this.check(doc, code);
   },
@@ -383,23 +415,38 @@ export const otpService = {
   /** The shared gate both verify paths run. */
   async check(doc: IOtpChallenge, code: string): Promise<IOtpChallenge> {
     if (doc.consumed_at) throw badInput('That code has already been used');
-    if (doc.expires_at.getTime() <= Date.now()) {
+    // Accepting a code moves `expires_at` on for the proof; the code keeps its own end.
+    const codeEnds = doc.code_expires_at ?? doc.expires_at;
+    if (Math.min(codeEnds.getTime(), doc.expires_at.getTime()) <= Date.now()) {
       throw badInput('That code has expired — send a new one');
     }
-    if (doc.attempts >= OTP_MAX_ATTEMPTS) {
+    // Counted before it is checked and handed back when it was right, so guesses
+    // sent at the same moment can never share one attempt.
+    const attempts = await otpStore.takeAttempt(doc);
+    if (attempts > OTP_MAX_ATTEMPTS) {
       throw new GraphQLError('Too many wrong codes — send a new one', {
         extensions: { code: 'TOO_MANY_REQUESTS' },
       });
     }
     const supplied = String(code ?? '').trim();
-    if (!supplied || !(await codeMatches(doc, supplied))) {
-      doc.attempts += 1;
-      await doc.save();
-      const left = Math.max(OTP_MAX_ATTEMPTS - doc.attempts, 0);
+    let right: boolean;
+    try {
+      right = supplied !== '' && (await codeMatches(doc, supplied));
+    } catch (error) {
+      await otpStore.giveBackAttempt(doc);
+      throw error;
+    }
+    if (!right) {
+      const left = OTP_MAX_ATTEMPTS - attempts;
       throw badInput(left > 0 ? `Incorrect code — ${left} attempts left` : 'Incorrect code');
     }
-    doc.verified_at = new Date();
-    await doc.save();
+    await otpStore.giveBackAttempt(doc);
+    const now = new Date();
+    await otpStore.accept(doc, {
+      verified_at: now,
+      code_expires_at: codeEnds,
+      expires_at: new Date(now.getTime() + OTP_PROOF_TTL_MS),
+    });
     return doc;
   },
 
@@ -416,8 +463,7 @@ export const otpService = {
    */
   async grant(doc: IOtpChallenge): Promise<string> {
     const secret = crypto.randomBytes(32).toString('hex');
-    doc.grant_hash = sha(secret);
-    await doc.save();
+    await otpStore.setGrant(doc, sha(secret));
     return `${String(doc._id)}.${secret}`;
   },
 
@@ -439,17 +485,16 @@ export const otpService = {
     context: Readonly<Record<string, unknown>>
   ): Promise<{ challenge: IOtpChallenge; token: string }> {
     const now = new Date();
-    const challenge = await OtpChallengeModel.create({
-      purpose,
-      mediums: [],
-      deliveries: [],
+    const challenge: IOtpChallenge = {
+      ...blankChallenge(purpose, now),
+      _id: new Types.ObjectId(),
       ...target,
-      code_hash: sha(crypto.randomBytes(32).toString('hex')),
-      expires_at: new Date(now.getTime() + OTP_TTL_MS),
+      code_hash: hashOtp(crypto.randomBytes(32).toString('hex')),
+      expires_at: new Date(now.getTime() + OTP_PROOF_TTL_MS),
       verified_at: now,
-      last_sent_at: now,
-      context,
-    });
+      context: { ...context },
+    };
+    await otpStore.save(challenge);
     return { challenge, token: await this.grant(challenge) };
   },
 
@@ -464,7 +509,7 @@ export const otpService = {
     const invalid = () => badInput('That verification has expired — start again');
     const [id, secret] = String(token ?? '').split('.');
     if (!id || !secret) throw invalid();
-    const doc = await OtpChallengeModel.findById(id).select('+grant_hash').catch(() => null);
+    const doc = await otpStore.findById(id);
     if (doc?.purpose !== purpose || !doc.grant_hash) throw invalid();
     if (!doc.verified_at || doc.consumed_at) throw invalid();
     if (doc.expires_at.getTime() <= Date.now()) throw invalid();
@@ -489,7 +534,7 @@ export const otpService = {
     challengeId: string,
     expected: Readonly<{ purpose: OtpPurpose; match?: (c: IOtpChallenge) => boolean }>
   ): Promise<IOtpChallenge> {
-    const doc = await OtpChallengeModel.findById(challengeId).catch(() => null);
+    const doc = await otpStore.findById(challengeId);
     if (doc?.purpose !== expected.purpose) throw badInput('Verify the phone number first');
     if (!doc.verified_at) throw badInput('Verify the phone number first');
     if (doc.consumed_at) throw badInput('That verification has already been used');
@@ -508,19 +553,18 @@ export const otpService = {
       client that retried a response it never saw — both find `consumed_at`
       empty and both would go on to set it, and one code would have opened two
       doors. Making the flip itself the test closes that window. Whoever
-      matches `consumed_at: null` first is the one spend; everybody after gets
+      gets there first is the one spend; everybody after gets
       nothing back and is told the code is used, which is what they would have
       been told had they arrived a moment later.
 
       The account that gets created behind this is protected by its own unique
       index; this is what stops the collision ever being reached.
     */
-    const spent = await OtpChallengeModel.findOneAndUpdate(
-      { _id: doc._id, consumed_at: null },
-      { $set: { consumed_at: new Date() } },
-      { new: true }
-    );
-    if (!spent) throw badInput('That verification has already been used');
+    const consumed_at = new Date();
+    if (!(await otpStore.consume(doc, consumed_at))) {
+      throw badInput('That verification has already been used');
+    }
+    const spent: IOtpChallenge = { ...doc, consumed_at };
     logs.server.info('otp.service', 'consume', {
       msg: 'one-time code spent',
       purpose: spent.purpose,

@@ -6,10 +6,14 @@
  */
 jest.mock('@observability/log', () => ({ logs: { server: { debug: jest.fn(), info: jest.fn(), warn: jest.fn(), error: jest.fn() } } }));
 jest.mock('../../integration/onboardingEvents', () => ({ emitMeetingEvent: jest.fn().mockResolvedValue(undefined), emitEmailVerification: jest.fn() }));
-jest.mock('@services/notify/notify.service', () => ({
-  notifyEvent: jest.fn().mockResolvedValue({ wa: { ok: true }, mail: { ok: true } }),
-  notifyEach: jest.fn().mockResolvedValue([]),
-}));
+jest.mock('@services/notify/notify.service', () => {
+  const mocked = {
+    notifyEvent: jest.fn().mockResolvedValue({ wa: { ok: true }, mail: { ok: true } }),
+    notifyEach: jest.fn().mockResolvedValue([]),
+  };
+  // The fire-and-forget door sends the same event, so one mock records both.
+  return { ...mocked, notifyLater: mocked.notifyEvent };
+});
 jest.mock('@modules/platform/whatsapp/whatsapp.service', () => ({ whatsappService: { send: jest.fn().mockResolvedValue({ ok: true }) } }));
 jest.mock('@services/email/email.service', () => {
   const actual = jest.requireActual('@services/email/email.service');

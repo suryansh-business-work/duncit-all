@@ -5,6 +5,7 @@ import { postJson, type JsonResponse } from './aisensy.transport';
 import { aisensyCredentials, isDefaultAccount } from './aisensy.accounts';
 import { recordApiCall, type AisensyApiCall } from './aisensy.logs.service';
 import { CAMPAIGN_SEND } from './aisensy.logs.ops';
+import { REDACTED } from './aisensy.redact';
 
 /**
  * AiSensy — the WhatsApp provider, and the only file in the server that knows
@@ -112,6 +113,8 @@ export interface CampaignMessage {
   media?: CampaignMedia;
   /** Only for a template whose CTA link carries a {{n}}. */
   buttons?: CampaignButton[];
+  /** The parameters are a secret (a one-time code): no log may keep them. */
+  secret_params?: boolean;
   /** The AiSensy number to send from; absent is the Tech-portal number. */
   account?: string | null;
   /** The signed-in person who asked for the send, for the API log; absent for the server's own sends. */
@@ -247,6 +250,17 @@ export async function sendCampaign(message: CampaignMessage): Promise<string> {
   const key = await apiKey(message.account);
   const url = campaignEndpoint(await getRuntimeEnvValue('AISENSY_BASE_URL'));
   const payload = campaignPayload(message, key);
+  // What every log sees in place of the message when its parameters are a secret.
+  const logged = message.secret_params
+    ? campaignPayload(
+        {
+          ...message,
+          template_params: message.template_params.map(() => REDACTED),
+          buttons: message.buttons?.map((button) => ({ ...button, value: REDACTED })),
+        },
+        key
+      )
+    : payload;
   const startedAt = Date.now();
   const logCall = (outcome: Pick<AisensyApiCall, 'ok' | 'status_code' | 'error' | 'response' | 'message_id'>) =>
     recordApiCall({
@@ -254,7 +268,7 @@ export async function sendCampaign(message: CampaignMessage): Promise<string> {
       method: 'POST',
       url,
       duration_ms: Date.now() - startedAt,
-      request: payload,
+      request: logged,
       actor_id: message.actor_id,
       account: message.account,
       campaign_name: message.campaign_name,
@@ -263,7 +277,7 @@ export async function sendCampaign(message: CampaignMessage): Promise<string> {
 
   let res: JsonResponse;
   try {
-    res = await postJson(url, payload);
+    res = await postJson(url, payload, logged);
   } catch (error) {
     logCall({ ok: false, status_code: null, error: error instanceof Error ? error.message : String(error) });
     throw error;

@@ -69,19 +69,18 @@ afterAll(() => {
 });
 
 describe('AuthScaffold', () => {
-  it('lays the heading, content and mode switch out on the flat ground without a hero', () => {
+  it('lays the wordmark, headline and content out on the flat ground without a hero', () => {
     renderScaffold('You have been signed out everywhere');
 
     expect(screen.getByTestId('scaffold')).toBeOnTheScreen();
     expect(screen.queryByTestId('auth-hero')).toBeNull();
     const heading = screen.getByTestId('auth-heading');
-    expect(within(heading).getByTestId('auth-logo-tile')).toBeOnTheScreen();
+    expect(within(heading).getByTestId('auth-wordmark').props.accessibilityLabel).toBe('Duncit');
     expect(within(heading).getByText('back!')).toBeOnTheScreen();
     expect(within(heading).getByTestId('auth-heading-subtitle')).toHaveTextContent(
       'You have been signed out everywhere',
     );
     expect(screen.getByTestId('scaffold-child')).toBeOnTheScreen();
-    expect(screen.getByTestId('auth-mode-toggle')).toBeOnTheScreen();
   });
 
   it('puts the heading on the hero and keeps the content on the ground below it', () => {
@@ -92,7 +91,6 @@ describe('AuthScaffold', () => {
     expect(within(hero).getByTestId('auth-backdrop-image')).toBeOnTheScreen();
     expect(within(hero).getByTestId('auth-heading')).toBeOnTheScreen();
     expect(within(hero).queryByTestId('scaffold-child')).toBeNull();
-    expect(within(hero).queryByTestId('auth-mode-toggle')).toBeNull();
     expect(screen.getByTestId('scaffold-child')).toBeOnTheScreen();
   });
 });
@@ -104,16 +102,22 @@ describe('AuthHeading', () => {
     expect(screen.queryByTestId('auth-heading-subtitle')).toBeNull();
   });
 
-  it('draws the headline at full size on a tall window', () => {
+  it('draws the wordmark large and the headline under it on a tall window', () => {
     setWindowHeight(1200);
     renderWithProviders(<AuthHeading title="Welcome" accentWord="back!" />);
-    expect(screen.getByRole('heading')).toHaveStyle({ fontSize: FIT.titleSize });
+    expect(screen.getByTestId('auth-wordmark')).toHaveStyle({
+      width: Math.round(FIT.titleSize * 3.4),
+    });
+    expect(screen.getByRole('heading')).toHaveStyle({ fontSize: FIT.titleMinSize });
   });
 
-  it('shrinks the headline on a short window, never under its floor', () => {
+  it('shrinks both on a short window, never under their floors', () => {
     setWindowHeight(480);
     renderWithProviders(<AuthHeading title="Welcome" accentWord="back!" />);
-    expect(screen.getByRole('heading')).toHaveStyle({ fontSize: FIT.titleMinSize });
+    expect(screen.getByTestId('auth-wordmark')).toHaveStyle({
+      width: Math.round(FIT.titleMinSize * 3.4),
+    });
+    expect(screen.getByRole('heading')).toHaveStyle({ fontSize: FIT.subtitleSize });
   });
 });
 

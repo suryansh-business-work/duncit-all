@@ -10,7 +10,7 @@ import { assertSpotsWithinLimits, resolveSpotLimits, type PodSpotLimits } from '
 import { isFreePod, PodModel, type PodVenueApproval } from './pod.model';
 import { breakdownService } from '@modules/finance/finance/breakdown.service';
 import { assertPortalEditEconomics, editedPodView, minBusinessForBooking, venueCostForCreate } from './pod.economics';
-import { sendPodUpdatedEmail } from '@services/email/email.service';
+import { mailEach } from '@services/email/email.queue';
 import { notifyPodRescheduled, podWhenWhereChanged } from './pod.rescheduleNotify';
 import { offerScheduleChoice } from '@modules/pods/podMember/podMember.scheduleChange';
 import { moderationService } from '@modules/moderation/moderation.service';
@@ -679,10 +679,9 @@ export const podWriteMethods = {
     try {
       const audience = await podAudience(doc, userId);
       const when = podWhenLabel(doc);
-      await Promise.allSettled(
-        audience.map((user) =>
-          sendPodUpdatedEmail({ to: user.email, name: user.name, pod_title: doc.pod_title, when })
-        )
+      await mailEach(
+        'pod-updated',
+        audience.map((user) => ({ to: user.email, name: user.name, pod_title: doc.pod_title, when }))
       );
     } catch (err) {
       logs.server.error('pod', 'update', {

@@ -1,14 +1,11 @@
 import { type ComponentProps } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
-import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 
 import { AppBackground } from '@/components/AppBackground';
 import { KeyboardScreen } from '@/components/KeyboardScreen';
 import { useGoBack } from '@/hooks/useGoBack';
-import type { RootStackParamList } from '@/navigation/types';
 import { PlaceholderScreen } from '@/components/PlaceholderScreen';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import type { SurveyKind } from '@/graphql/onboarding-survey';
@@ -37,7 +34,6 @@ interface Props {
 export function OnboardingSurvey({ kind, title, subtitle, icon }: Readonly<Props>) {
   const { t } = useTranslation();
   const goBack = useGoBack();
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { accent } = useThemeColors();
   const flow = useOnboardingFlow(kind);
 
@@ -153,9 +149,10 @@ export function OnboardingSurvey({ kind, title, subtitle, icon }: Readonly<Props
               setName={flow.setName}
               lockName={flow.lockName}
               ext={flow.ext}
+              setExt={flow.setExt}
               phone={flow.phone}
-              hasProfilePhone={flow.hasProfilePhone}
-              onGoToProfile={() => navigation.navigate('Account')}
+              setPhone={flow.setPhone}
+              lockPhone={flow.lockPhone}
               notes={flow.notes}
               setNotes={flow.setNotes}
               busy={flow.busy}

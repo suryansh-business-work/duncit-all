@@ -89,7 +89,7 @@ describe('the offer', () => {
 describe('the email code', () => {
   it('mails a code addressed to the lower-cased mailbox and says it was sent', async () => {
     const result = await venueKitOtp.requestEmail({ name: ' Cafe Owner ', email: ' Owner@Cafe.IN ' }, null);
-    expect(result).toMatchObject({ sent: true, test_code: null, expires_in_minutes: 10 });
+    expect(result).toMatchObject({ sent: true, test_code: null, expires_in_minutes: 5 });
     expect(deliver).toHaveBeenCalledWith(expect.objectContaining({ medium: 'EMAIL', email: 'owner@cafe.in', recipient_name: 'Cafe Owner', purpose: 'VENUE_KIT_EMAIL' }));
   });
 

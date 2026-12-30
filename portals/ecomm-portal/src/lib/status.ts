@@ -110,10 +110,14 @@ export const codeLabel = (map: Readonly<Record<string, string>>, code: string, t
 export const codeOptions = (map: Readonly<Record<string, string>>, t: Translate): Option[] =>
   Object.keys(map).map((value) => ({ value, label: codeLabel(map, value, t) }));
 
-/** Statuses an order can still be called off from — once it is with the courier, it cannot. */
+/**
+ * Statuses an order can still be called off from. Once it is with the courier it cannot, until the
+ * courier itself cancels it: the shopper is refunded only when the order is called off here.
+ */
 export const CANCELLABLE_ORDER_STATUSES: ReadonlySet<string> = new Set([
   'PENDING',
   'AWAITING_SHIPMENT',
   'AWB_ASSIGNED',
   'PICKUP_SCHEDULED',
+  'CANCELLED',
 ]);

@@ -10,9 +10,6 @@ import { declineTracking } from './ui-apps-3';
  * twin's testIDs carry — and copy is asserted ON that element.
  */
 
-/** The server's resend cooldown (`OTP_RESEND_COOLDOWN_SEC`, 30 s) plus a second of margin. */
-const RESEND_COOLDOWN_MS = 31_000;
-
 const SESSION_USER_QUERY = `query E2eSessionUser {
   me { user_id email }
 }`;
@@ -29,7 +26,7 @@ export const sessionUser = (token: string) => cy.gql<SessionUser>(SESSION_USER_Q
 /** The token the app saved after a sign-in. */
 export const savedToken = () => cy.window().its('localStorage').invoke('getItem', 'token');
 
-/** A screen that sent a code must never print it (`recovery-test-code`, `signup-test-code`). */
+/** A screen that sent a code must never print it (`recovery-test-code`, `otp-test-code`). */
 export function expectNoTestCode(testId: string): void {
   cy.byTestId(testId).should('not.exist');
 }
@@ -57,21 +54,20 @@ export function sendAndReadCode(
   });
 }
 
-/** Wait out what is left of the resend cooldown since `sentAt` (a `Date.now()`). */
-export function waitOutResendCooldown(sentAt: number): void {
-  cy.then(() => {
-    cy.wait(Math.max(0, RESEND_COOLDOWN_MS - (Date.now() - sentAt)));
-  });
-}
-
 /** Replace what a box holds with `text`. */
 export function fill(testId: string, text: string, options: Partial<Cypress.TypeOptions> = {}): void {
   cy.byTestId(testId).clear();
   cy.byTestId(testId).type(text, options);
 }
 
-export const openPasswordStep = () => cy.byTestId('continue-with-password').click();
-export const openOtpStep = () => cy.byTestId('continue-with-otp').click();
+/**
+ * /login's one box: type the number or address and Continue. An address goes on
+ * to its password; a number is sent a WhatsApp code.
+ */
+export function continueWith(identifier: string): void {
+  fill('field-identifier', identifier);
+  cy.byTestId('identifier-submit').click();
+}
 
 /**
  * Signed out, on the page that holds the flow. The tracking question is answered
@@ -86,8 +82,7 @@ export function openSignedOut(path: string): void {
 /** Signed out, submit an email and password on the password step and wait for the server. */
 export function signInWithPassword(email: string, password: string, path = '/login'): void {
   openSignedOut(path);
-  openPasswordStep();
-  cy.byTestId('field-email').type(email);
+  continueWith(email);
   cy.byTestId('field-password').type(password, { log: false });
   cy.interceptOperation('Login');
   cy.byTestId('login-submit').click();
@@ -96,11 +91,11 @@ export function signInWithPassword(email: string, password: string, path = '/log
 
 /** The one refusal a wrong password, an unknown address and a sealed account share. */
 export function expectPasswordRefused(): void {
-  cy.byTestId('login-error').should('contain.text', 'Invalid email or password');
+  cy.byTestId('password-error').should('contain.text', 'That password does not match');
   cy.location('pathname').should('eq', '/login');
 }
 
-/** Both code flows refuse an address with no account with this, beside Create Account. */
+/** Password recovery refuses an address with no account with this, beside Create Account. */
 export function expectNoAccount(): void {
   cy.byTestId('recovery-not-found').should('have.text', 'We couldn’t find an account with these details.');
   cy.byTestId('recovery-create-account')

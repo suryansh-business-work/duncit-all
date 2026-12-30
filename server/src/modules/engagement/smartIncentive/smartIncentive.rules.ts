@@ -14,6 +14,7 @@
  * incentive module can all share it without an import cycle.
  */
 import { GraphQLError } from 'graphql';
+import { roundAmount as toRupees } from '@utils/money';
 
 /** Seconds on a pod page before the offer shows, until Loyalty saves its own. */
 export const DEFAULT_SMART_INCENTIVE_DELAY_SECONDS = 15;
@@ -24,8 +25,6 @@ export const SMART_INCENTIVE_DELAY_MAX_SECONDS = 300;
 export const DEFAULT_SMART_INCENTIVE_MAX_PCT = 20;
 /** The highest Loyalty may raise that ceiling — a ticket is never given away. */
 export const SMART_INCENTIVE_MAX_PCT_CEILING = 90;
-
-const toRupees = (value: number) => Math.round(value * 100) / 100;
 
 function badInput(message: string): never {
   throw new GraphQLError(message, { extensions: { code: 'BAD_USER_INPUT' } });

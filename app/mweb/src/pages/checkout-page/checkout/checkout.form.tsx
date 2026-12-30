@@ -16,6 +16,7 @@ interface Props {
   contactLoading: boolean;
   addressRequired: boolean;
   gstCharged?: boolean;
+  deliveryPhone?: boolean;
 }
 
 /**
@@ -33,6 +34,7 @@ export default function CheckoutFields({
   contactLoading,
   addressRequired,
   gstCharged,
+  deliveryPhone,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
@@ -46,6 +48,7 @@ export default function CheckoutFields({
         contactLoading={contactLoading}
         addressRequired={addressRequired}
         gstCharged={gstCharged}
+        deliveryPhone={deliveryPhone}
       />
       {dummyMode && (
         <Controller

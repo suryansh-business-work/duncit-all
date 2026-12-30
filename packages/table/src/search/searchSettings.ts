@@ -14,11 +14,11 @@ export interface TableSearchSettings {
   ai: boolean;
 }
 
-/** A second is long enough that a burst of typing is one search, short enough to still feel live. */
-export const SEARCH_DEBOUNCE_DEFAULT_MS = 800;
+/** Long enough that a burst of typing is one search, short enough to still feel live. */
+export const SEARCH_DEBOUNCE_DEFAULT_MS = 250;
 export const SEARCH_DEBOUNCE_MIN_MS = 200;
 export const SEARCH_DEBOUNCE_MAX_MS = 5000;
-export const SEARCH_DEBOUNCE_STEP_MS = 100;
+export const SEARCH_DEBOUNCE_STEP_MS = 50;
 
 export const DEFAULT_SEARCH_SETTINGS: TableSearchSettings = {
   debounceMs: SEARCH_DEBOUNCE_DEFAULT_MS,

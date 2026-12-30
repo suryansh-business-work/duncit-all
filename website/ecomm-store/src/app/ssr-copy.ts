@@ -1,11 +1,13 @@
 import type { ApolloClient } from '@apollo/client';
-import { PUBLIC_TRANSLATIONS } from '@duncit/app-settings';
 
 import { logFailure } from '../lib/log';
 import { SSR_FORCE_FETCH_DELAY_MS } from './apolloClient';
 
-/** The catalogue's `ROOT_QUERY` fields, one per locale: `publicTranslations({"locale":"en-us"})`. */
+/** The catalogue's `ROOT_QUERY` fields, one per locale: `publicTranslations({"locale":"en-us",…})`. */
 const CATALOGUE_FIELD = 'publicTranslations(';
+
+/** The narrowed catalogue query, and the whole one an older server is asked. */
+const CATALOGUE_QUERIES = new Set(['PublicNamespaceTranslations', 'PublicTranslations']);
 
 const rowKey = (row: unknown): string | null =>
   typeof row === 'object' && row !== null && 'key' in row && typeof row.key === 'string' ? row.key : null;
@@ -36,14 +38,16 @@ export function withPageCopyOnly(cache: Record<string, unknown>, read: ReadonlyS
 }
 
 /**
- * A server-rendered page arrives with only its own copy. Fetch the whole
- * catalogue for the pages and dialogs still to come, once the handed-over
+ * A server-rendered page arrives with only its own copy. Fetch the store's
+ * whole catalogue for the pages and dialogs still to come, once the handed-over
  * cache window has closed (until then Apollo answers a refetch from the
  * cache). Returns the cancel, for an effect's cleanup.
  */
 export function fetchFullCopyAfterHydration(client: ApolloClient): () => void {
   const timer = setTimeout(() => {
-    client.refetchQueries({ include: [PUBLIC_TRANSLATIONS] }).catch(logFailure('ssr', 'copy'));
+    client
+      .refetchQueries({ include: 'active', onQueryUpdated: (query) => CATALOGUE_QUERIES.has(query.queryName ?? '') })
+      .catch(logFailure('ssr', 'copy'));
   }, SSR_FORCE_FETCH_DELAY_MS);
   return () => clearTimeout(timer);
 }

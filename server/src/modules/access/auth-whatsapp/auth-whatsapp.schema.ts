@@ -4,6 +4,10 @@ export const whatsappTypeDefs = gql`
   type WhatsAppOtpRequestResult {
     ok: Boolean!
     dev_otp: String
+    "ISO instant the code stops working."
+    expires_at: String
+    "Seconds to wait before another code can be requested. Grows with each code asked for in a row."
+    resend_after_seconds: Int
   }
 
   """

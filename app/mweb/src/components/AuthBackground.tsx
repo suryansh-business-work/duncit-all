@@ -54,6 +54,9 @@ export default function AuthBackground({ children }: Readonly<Props>) {
           position: 'relative',
           zIndex: 1,
           width: '100%',
+          // With a hero the column is at least a screen tall: the photo fills what
+          // the form does not.
+          minHeight: hasHero ? '100%' : undefined,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',

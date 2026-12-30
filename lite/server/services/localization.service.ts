@@ -47,14 +47,17 @@ export const localizationService = {
     return docs.map((l) => ({ code: l.code, label: l.label, english_label: l.english_label, is_rtl: Boolean(l.is_rtl), is_default: Boolean(l.is_default), sort_order: l.sort_order ?? 0 }));
   },
 
-  /** The locale's entries merged over the default locale's, flat. */
-  async publicTranslations(locale: string) {
+  /** The locale's entries merged over the default locale's, flat; with namespaces, only the keys under those first segments. */
+  async publicTranslations(locale: string, namespaces?: string[] | null) {
     const fallback = await this.defaultCode();
     const codes = locale === fallback ? [fallback] : [fallback, locale];
     const docs = await LiteTranslationModel.find({ locale: { $in: codes } }).lean();
     const merged = new Map<string, string>();
     for (const code of codes) for (const row of docs) if (row.locale === code && row.value) merged.set(row.key, row.value);
-    return [...merged].map(([key, value]) => ({ key, value }));
+    const entries = [...merged].map(([key, value]) => ({ key, value }));
+    if (!namespaces?.length) return entries;
+    const wanted = new Set(namespaces);
+    return entries.filter(({ key }) => wanted.has(key.split('.', 1)[0]));
   },
 
   async locales() {

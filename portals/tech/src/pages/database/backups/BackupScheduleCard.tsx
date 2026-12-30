@@ -17,10 +17,10 @@ import { useTranslation } from '@duncit/shell';
 import { formatDateTime } from '../../server/format';
 import ScheduleFields from './ScheduleFields';
 import { backupSettingsSchema, type BackupSettingsForm } from './schema';
-import type { BackupSettings } from './queries';
+import type { BackupSchedule } from './queries';
 
 interface Props {
-  settings: BackupSettings;
+  settings: BackupSchedule;
   saving: boolean;
   error: string | null;
   onSave: (values: BackupSettingsForm) => void;

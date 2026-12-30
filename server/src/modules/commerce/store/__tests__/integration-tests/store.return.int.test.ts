@@ -237,7 +237,7 @@ describe('update', () => {
 
     expect(out).toMatchObject({ status: 'REFUNDED', refund_amount: 150.46, refund_mode: 'ORIGINAL' });
     expect(out.refunded_at).toEqual(expect.any(String));
-    expect(recordPaymentRefund).toHaveBeenCalledWith(expect.objectContaining({ _id: payment._id }), 150.46, expect.stringContaining(ret.return_no), 'STORE_RETURN');
+    expect(recordPaymentRefund).toHaveBeenCalledWith(expect.objectContaining({ _id: payment._id }), 150.46, expect.stringContaining(ret.return_no), 'STORE_RETURN', null, undefined);
     expect(creditCoinsBack).not.toHaveBeenCalled();
   });
 
@@ -245,7 +245,7 @@ describe('update', () => {
     const { ret } = await requested();
     await walk(ret.id, { status: 'APPROVED' }, { status: 'RECEIVED' });
     await svc.update(staff, ret.id, { status: 'REFUNDED', refund_mode: 'COINS' });
-    expect(creditCoinsBack).toHaveBeenCalledWith(expect.anything(), 180, `store-return:${ret.id}`, expect.any(String));
+    expect(creditCoinsBack).toHaveBeenCalledWith(expect.anything(), 180, `store-return:${ret.id}`, expect.any(String), undefined);
     expect(recordPaymentRefund).not.toHaveBeenCalled();
   });
 
@@ -277,7 +277,7 @@ describe('update', () => {
     expect(recordPaymentRefund).toHaveBeenCalledTimes(1);
 
     await svc.update(staff, second.id, { status: 'REFUNDED', refund_amount: 100, refund_mode: 'ORIGINAL' });
-    expect(recordPaymentRefund).toHaveBeenLastCalledWith(expect.anything(), 100, expect.any(String), 'STORE_RETURN');
+    expect(recordPaymentRefund).toHaveBeenLastCalledWith(expect.anything(), 100, expect.any(String), 'STORE_RETURN', null, undefined);
   });
 
   it('gives coins spent on the order back as coins, never as money', async () => {
@@ -292,7 +292,7 @@ describe('update', () => {
       'This order has ₹520.00 left to refund'
     );
     await svc.update(staff, ret.id, { status: 'REFUNDED', refund_amount: 520, refund_mode: 'COINS' });
-    expect(creditCoinsBack).toHaveBeenCalledWith(expect.anything(), 520, `store-return:${ret.id}`, expect.any(String));
+    expect(creditCoinsBack).toHaveBeenCalledWith(expect.anything(), 520, `store-return:${ret.id}`, expect.any(String), undefined);
     expect(recordPaymentRefund).not.toHaveBeenCalled();
   });
 
@@ -310,4 +310,18 @@ describe('update', () => {
     expect((await svc.get(ret.id)).next_statuses).toEqual([]);
     await expect(svc.update(staff, ret.id, { status: 'APPROVED' })).rejects.toThrow('A closed return cannot move to approved');
   });
+});
+
+it('refuses a step when a colleague moved the return between reading and saving it', async () => {
+  const { order } = await seedOrder();
+  const { id } = await svc.request(buyer, { order_no: order.order_no, items: [line(order, 0, 1)], reason: 'Too small' });
+  const move = StoreReturnModel.findOneAndUpdate.bind(StoreReturnModel);
+  const moved = jest.spyOn(StoreReturnModel, 'findOneAndUpdate').mockImplementationOnce(((...args: Parameters<typeof move>) => {
+    moved.mockRestore();
+    return StoreReturnModel.updateOne({ _id: id }, { $set: { status: 'REJECTED' } }).then(() => move(...args));
+  }) as never);
+
+  await expect(svc.update(staff, id, { status: 'APPROVED' })).rejects.toThrow('This return has just changed. Reload and try again.');
+  expect((await StoreReturnModel.findById(id))?.status).toBe('REJECTED');
+  expect(bookReturnPickup).not.toHaveBeenCalled();
 });

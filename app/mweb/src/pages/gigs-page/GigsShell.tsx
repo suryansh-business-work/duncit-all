@@ -1,12 +1,14 @@
-import { useMemo, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import { Stack } from '@mui/material';
 import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
 import { DuncitRoundButton } from '@duncit/buttons';
 import { GigSurfaceProvider, type GigSurfaceConfig } from '@duncit/gig-jobs';
 import { logs } from '@duncit/logs';
-import { FREELANCER_PROFILE_PATH } from '@duncit/utils';
+import { FREELANCER_PROFILE_PATH, GIG_REPORTS_FLAG } from '@duncit/utils';
 import { useAppLocation } from '../../app/AppLocationContext';
+import ReportContentDialog from '../../components/content-report/ReportContentDialog';
+import { useFeatureFlag } from '../../hooks/useFeatureFlag';
 import { useTranslation } from '../../i18n/useTranslation';
 
 /**
@@ -18,6 +20,8 @@ export default function GigsShell({ children, testId }: Readonly<{ children: Rea
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { locationId } = useAppLocation();
+  const canReport = useFeatureFlag(GIG_REPORTS_FLAG);
+  const [reportedId, setReportedId] = useState<string | null>(null);
   const surface = useMemo<GigSurfaceConfig>(
     () => ({
       go: (path) => navigate(path),
@@ -25,8 +29,9 @@ export default function GigsShell({ children, testId }: Readonly<{ children: Rea
       logger: logs.mWeb,
       // The board starts on the header's city, as the pods lists do.
       selectedLocationId: locationId,
+      reportGig: canReport ? setReportedId : undefined,
     }),
-    [navigate, locationId],
+    [navigate, locationId, canReport],
   );
 
   return (
@@ -39,6 +44,7 @@ export default function GigsShell({ children, testId }: Readonly<{ children: Rea
         <ArrowBackRoundedIcon />
       </DuncitRoundButton>
       <GigSurfaceProvider value={surface}>{children}</GigSurfaceProvider>
+      {canReport && <ReportContentDialog targetId={reportedId} kind="GIG" onClose={() => setReportedId(null)} />}
     </Stack>
   );
 }

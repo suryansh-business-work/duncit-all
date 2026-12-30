@@ -1,9 +1,9 @@
 /**
  * Finance refunds a Spot Filled backout one PART at a time: the gateway cash,
  * the Duncit Coins the booking was paid with, and the purchase-reward coins the
- * refunded share takes back. Each part is claimed before its money moves and
- * released again if the movement fails, and the request only closes — payment
- * flipped, member settled, member told — when its last part lands.
+ * refunded share takes back. Each part is stamped once, and the request only
+ * closes — payment flipped, member settled, member told — when its last part
+ * lands. What a failed part leaves behind is in podMember.transactions.
  *
  * The coin ledger is the seam here: its own suite covers the ledger writes, so
  * these assert what the refund flow asks of it and what it records back.
@@ -196,19 +196,6 @@ describe('processBackoutRefund — one part at a time', () => {
 
     expect((await stored(id)).coins_revoked).toBe(10);
     expect(warn).not.toHaveBeenCalledWith('podMember', 'revokeEarnForBackout', expect.anything());
-  });
-
-  it('releases the claim when the coin movement fails, so Finance can retry the part', async () => {
-    const { id } = await filledRequest();
-    refundCoins.mockRejectedValueOnce(new Error('ledger down'));
-
-    await expect(podMemberService.processBackoutRefund(id, 'COINS')).rejects.toThrow('ledger down');
-    expect((await stored(id)).coins_refund_processed_at).toBeNull();
-
-    const retried = await podMemberService.processBackoutRefund(id, 'COINS');
-    expect(refundCoins).toHaveBeenCalledTimes(2);
-    expect(retried.pending_refund_parts).toEqual(['CASH', 'EARN_REVOKE']);
-    expect((await stored(id)).coins_refund_processed_at).toBeInstanceOf(Date);
   });
 
   it('sends the cash part back through Razorpay once, keyed on the request', async () => {

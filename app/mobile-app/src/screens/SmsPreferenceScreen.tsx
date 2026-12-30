@@ -2,6 +2,7 @@ import { Text, YStack } from 'tamagui';
 import { findCommChannel } from '@duncit/utils';
 
 import { AuthMessagesCard } from '@/components/comm-preference';
+import { AddContactButton } from '@/components/contact-change/AddContactButton';
 import { DetailSkeleton } from '@/components/Skeleton';
 import { StackScreen } from '@/components/StackScreen';
 import { useCommPreference } from '@/hooks/useCommPreference';
@@ -42,6 +43,14 @@ export function SmsPreferenceScreen() {
         {subtitle}
       </Text>
 
+      {sms?.reachable ? null : (
+        <AddContactButton
+          testID="sms-preference-add-number"
+          channel="PHONE"
+          label={t('mweb.contactChange.addPhone')}
+          onAdded={state.refetch}
+        />
+      )}
       <AuthMessagesCard channel="SMS" />
 
       <Text fontSize={14} color="$muted" paddingHorizontal={8}>

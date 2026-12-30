@@ -10,6 +10,7 @@ export const BrandingDocument = gql(`
   query MobileBranding {
     branding {
       app_name
+      website_header_logo_url
       logo_url
       primary_color
       mobile_favicon_url

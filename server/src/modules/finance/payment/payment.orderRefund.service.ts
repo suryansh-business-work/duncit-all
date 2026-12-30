@@ -45,8 +45,7 @@ import {
   type TableEntityConfig,
   type TableQueryInput,
 } from '@utils/table-query';
-
-const round2 = (n: number) => Math.round(n * 100) / 100;
+import { roundAmount as round2 } from '@utils/money';
 
 /** A refund that was actually started — the empty status is "no refund". */
 const STARTED = ['PENDING', 'PROCESSED', 'RECORDED', 'FAILED'];

@@ -34,6 +34,9 @@ export class FakeComfy extends LoopbackServer {
   asked: string[] = [];
   /** Files that are no longer in the folder. */
   missing = new Set<string>();
+  /** Frames whose second half comes only after a while, and those that were then sent whole. */
+  slow = new Set<string>();
+  sentSlowly: string[] = [];
   private next = 0;
 
   /** ComfyUI starts again: everything it held in memory is gone, its files are not. */
@@ -160,7 +163,13 @@ export class FakeComfy extends LoopbackServer {
   private view(url: URL, response: ServerResponse): void {
     const name = `${url.searchParams.get('subfolder') ?? ''}/${url.searchParams.get('filename') ?? ''}`;
     const file = url.searchParams.get('filename') ?? '';
-    if (url.searchParams.get('type') === 'temp' && !this.missing.has(file)) response.writeHead(200, { 'Content-Type': 'image/png' }).end(file);
+    if (this.slow.has(file)) {
+      response.writeHead(200, { 'Content-Type': 'image/png' }).write(file);
+      setTimeout(() => {
+        this.sentSlowly.push(file);
+        response.end(file);
+      }, 100);
+    } else if (url.searchParams.get('type') === 'temp' && !this.missing.has(file)) response.writeHead(200, { 'Content-Type': 'image/png' }).end(file);
     else if (name.startsWith('duncit/') && url.searchParams.get('type') === 'output') response.writeHead(200, { 'Content-Type': 'video/mp4' }).end(this.clip);
     else response.writeHead(404).end();
   }

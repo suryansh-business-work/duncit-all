@@ -17,7 +17,7 @@ import { settingsService } from '@modules/platform/settings/settings.service';
 import { isRevokeWindowOpen } from './pod.refundHold';
 import { productShortfalls, type ProductShortfall } from './pod.products';
 import { cutoffDeadline } from './pod.bookingCutoff';
-import { round2 } from './pod.cancelRefund';
+import { round2 } from './pod.cancelMoney';
 import type { IPod } from './pod.model';
 
 /** The payment fields a cancellation refund is read from. */

@@ -4,10 +4,12 @@ import { Separator, Text, XStack, YStack, useTheme } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { OtpLoginForm } from '@/forms/otp-login';
+import type { OtpTimerView } from '@/hooks/useOtpTimer';
 import { useTranslation } from '@/hooks/useTranslation';
 import { AuthAlert } from './AuthAlert';
 
 interface Props {
+  timer: OtpTimerView;
   onRequestCode: (email: string) => Promise<boolean>;
   onSubmitCode: (email: string, code: string) => Promise<void>;
   /** The worded reason the last code step failed. */
@@ -31,7 +33,7 @@ function Divider({ label }: Readonly<{ label: string }>) {
  * asked for, as on the portal's login card, because the password is still the
  * usual way in and two open forms is a choice nobody wanted to make.
  */
-export function OtpLoginPanel({ onRequestCode, onSubmitCode, error }: Readonly<Props>) {
+export function OtpLoginPanel({ timer, onRequestCode, onSubmitCode, error }: Readonly<Props>) {
   const { t } = useTranslation();
   const theme = useTheme();
   const [open, setOpen] = useState(false);
@@ -55,14 +57,17 @@ export function OtpLoginPanel({ onRequestCode, onSubmitCode, error }: Readonly<P
     <YStack gap="$3">
       <Divider label={t('crmApp.otp.divider')} />
       {error ? <AuthAlert message={error} testID="otp-login-error" /> : null}
-      <OtpLoginForm onRequestCode={onRequestCode} onSubmitCode={onSubmitCode} />
+      <OtpLoginForm timer={timer} onRequestCode={onRequestCode} onSubmitCode={onSubmitCode} />
       <Text
         role="button"
         color="$muted"
         fontSize="$3"
         fontWeight="600"
         alignSelf="center"
-        onPress={() => setOpen(false)}
+        onPress={() => {
+          setOpen(false);
+          timer.clear();
+        }}
         testID="otp-login-use-password"
       >
         {t('shell.login.usePassword')}

@@ -3,7 +3,7 @@ import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-
 import { launchImageLibraryAsync } from 'expo-image-picker';
 
 import * as docs from '@/graphql/profile';
-import { CrmAppLocalesDocument, CrmAppTranslationsDocument } from '@/graphql/localization';
+import { CrmAppLocalesDocument, CrmAppNamespaceTranslationsDocument } from '@/graphql/localization';
 import { gqlRequest } from '@/services/graphql.client';
 import { uploadFile } from '@/services/upload';
 import { useAuthStore } from '@/stores/auth.store';
@@ -83,7 +83,7 @@ beforeEach(() => {
     [docs.CrmAppSetProfileVisibilityDocument, () => ({ updateMyProfileVisibility: {} })],
     [docs.CrmAppSetMyLocaleDocument, () => ({ setMyLocale: {} })],
     [CrmAppLocalesDocument, () => ({ publicLocales: LOCALES })],
-    [CrmAppTranslationsDocument, () => ({ publicTranslations: [] })],
+    [CrmAppNamespaceTranslationsDocument, () => ({ publicTranslations: [] })],
   ]);
   request.mockImplementation(async (doc: unknown, vars: Record<string, unknown>) => {
     const answer = answers.get(doc);
@@ -344,7 +344,7 @@ describe('language', () => {
 
   it('switches the app at once, then keeps the choice on the account', async () => {
     serve(docs.CrmAppFeatureFlagsDocument, flagOn);
-    serve(CrmAppTranslationsDocument, () => ({
+    serve(CrmAppNamespaceTranslationsDocument, () => ({
       publicTranslations: [{ key: 'mweb.common.language', value: 'भाषा' }],
     }));
     useLocaleStore.setState({ locales: LOCALES });

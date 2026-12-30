@@ -1,4 +1,5 @@
 import {
+  catalogueNamespaces,
   createTranslator,
   flattenCatalogue,
   MWEB_BUNDLE,
@@ -52,6 +53,15 @@ const TRANSLATIONS_QUERY = /* GraphQL */ `
   }
 `;
 
+const NAMESPACE_QUERY = /* GraphQL */ `
+  query MetaServerNamespaceTranslations($locale: String!, $namespaces: [String!]) {
+    publicTranslations(locale: $locale, namespaces: $namespaces) {
+      key
+      value
+    }
+  }
+`;
+
 let cached: { translator: Translator; expires: number } | null = null;
 
 async function serverCatalogue(): Promise<{ locale: string; entries: FlatCatalogue | null }> {
@@ -59,11 +69,14 @@ async function serverCatalogue(): Promise<{ locale: string; entries: FlatCatalog
   const active = (locales?.publicLocales ?? []).filter((l) => l.is_active);
   const defaultLocale = active.find((l) => l.is_default) ?? active[0];
   if (!defaultLocale) return { locale: 'en-IN', entries: null };
-  const translations = await cachedGql<TranslationsResult>(
-    TRANSLATIONS_QUERY,
-    { locale: defaultLocale.code },
-    TRANSLATOR_TTL_MS
-  );
+  // Only mWeb's own namespaces; an API too old to narrow them is asked for all.
+  const locale = defaultLocale.code;
+  const translations =
+    (await cachedGql<TranslationsResult>(
+      NAMESPACE_QUERY,
+      { locale, namespaces: catalogueNamespaces(FALLBACK_FLAT) },
+      TRANSLATOR_TTL_MS
+    )) ?? (await cachedGql<TranslationsResult>(TRANSLATIONS_QUERY, { locale }, TRANSLATOR_TTL_MS));
   if (!translations) return { locale: defaultLocale.code, entries: null };
   const entries: FlatCatalogue = {};
   for (const entry of translations.publicTranslations) entries[entry.key] = entry.value;

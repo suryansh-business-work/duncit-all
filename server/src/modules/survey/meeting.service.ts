@@ -17,7 +17,7 @@ import { leadSurveyService } from './leadSurvey.service';
 import type { SurveyKind } from './survey.model';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { aiValidateMeetingReason } from '@modules/moderation/moderation.ai';
-import { notifyEvent, type NotifyInput } from '@services/notify/notify.service';
+import { type NotifyInput, notifyLater } from '@services/notify/notify.service';
 import {
   sendMeetingCancelledEmail,
   sendMeetingScheduledAdminEmail,
@@ -423,7 +423,7 @@ async function notifyMeetingEvent(doc: any, event: MeetingEvent) {
   const waEvents = waEventsFor(doc.kind);
   // When OpenWA carries the event, its AiSensy leg stays quiet: one WhatsApp message, not two.
   const notify = async (waEvent: string, params: readonly string[], vars: Record<string, string> | undefined, carried: OnboardingEvent) =>
-    notifyEvent({
+    notifyLater({
       event: waEvent,
       entityId: String(doc._id),
       user: who?.user,
@@ -685,7 +685,7 @@ async function notifyApplicant(doc: any, event: 'booked' | 'rescheduled' | 'canc
     // per-party rescheduled template sent below instead: an applicant pushing
     // their interview back was being told, in writing, that it had just been
     // booked.
-    await notifyEvent({
+    await notifyLater({
       event: waEventsFor(doc.kind).booked,
       entityId: String(doc._id),
       user: who?.user,
@@ -731,7 +731,7 @@ async function notifyRejectedByStaff(doc: any, reason: string) {
   try {
     const who = await applicantOf(doc);
     const name = who?.name ?? 'there';
-    await notifyEvent({
+    await notifyLater({
       event: waEventsFor(doc.kind).rejected,
       entityId: String(doc._id),
       user: who?.user,

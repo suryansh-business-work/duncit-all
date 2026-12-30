@@ -4,7 +4,7 @@ import { NotificationModel } from '@modules/engagement/notification/notification
 import { notificationService } from '@modules/engagement/notification/notification.service';
 import { bad, flag, line, notFound } from '../campaign.input';
 import { CAMPAIGN_LIMITS } from '../campaign.limits';
-import { audienceSnapshot, cleanAudience, handPickedOf, type AudienceInput } from '../campaignAudience';
+import { assertListSendable, audienceSnapshot, cleanAudience, handPickedOf, type AudienceInput } from '../campaignAudience';
 import { INTERRUPTED, refreshCounts } from '../campaignEngine';
 import { removeMessages } from '../campaignMessages';
 import { campaignSettings } from '../campaignSettings.service';
@@ -143,6 +143,7 @@ export async function launchAppCampaign(campaignId: string, at: Date | null): Pr
 
 /** Try the people it failed to reach again. Whoever may already have it is left alone. */
 export async function retryNotification(campaignId: string): Promise<void> {
+  await assertListSendable((await appCampaignById(campaignId)).audience_list_id);
   const { modifiedCount } = await AppRecipientModel.updateMany(
     { campaign_id: campaignId, status: 'FAILED', reason: { $ne: INTERRUPTED } },
     { $set: { status: 'PENDING', reason: '', claimed_at: null, claim: '' } }

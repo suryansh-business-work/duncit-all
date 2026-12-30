@@ -14,6 +14,7 @@ export const OTP_DIALOG = `
     <p data-otp-sent></p>
     <input id="otpCode" type="text" />
     <p data-otp-error role="alert"></p>
+    <p data-otp-expiry role="timer"></p>
     <button type="submit">Verify</button>
     <button type="button" data-otp-change>Change</button>
     <button type="button" data-otp-resend>Resend</button>

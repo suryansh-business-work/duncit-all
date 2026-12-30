@@ -76,6 +76,16 @@ beforeEach(() => {
   jest.spyOn(AccessibilityInfo, 'addEventListener').mockImplementation(listenForMotion as never);
 });
 
+describe('AuthHero height', () => {
+  it('takes the height the form leaves over, never less than its room', () => {
+    withHero({ image: 'https://cdn.test/login.jpg' });
+    renderHero();
+
+    expect(screen.getByTestId('auth-hero')).toHaveStyle({ flexGrow: 1 });
+    expect(screen.getByTestId('auth-hero-room')).toHaveStyle({ minHeight: 120, flexGrow: 1 });
+  });
+});
+
 describe('AuthBackground', () => {
   it('draws its children on the flat ground', () => {
     renderWithProviders(

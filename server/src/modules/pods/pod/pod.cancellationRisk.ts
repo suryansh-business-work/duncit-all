@@ -51,12 +51,11 @@ import { getUrlConfigs } from '@config/url-configs';
 import { appDate, appDateTime, appTime } from '@utils/app-time';
 import { trimTrailingSlash } from '@utils/url';
 import { logs } from '@observability/log';
+import { round2 } from '@utils/money';
 
 const HOUR_MS = 60 * 60 * 1000;
 /** How many extra bookings an UNLIMITED pod is searched for before giving up. */
 const UNLIMITED_SEARCH_CAP = 200;
-
-const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 
 /* ------------------------------------------------------------------ *
  * The assessment

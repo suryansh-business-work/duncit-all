@@ -8,7 +8,7 @@
 import { fireAndForget, logs } from '@duncit/logs';
 import { interpolate } from '@duncit/i18n';
 import { OTP_6, PHONE_NUMBER_IN, toDigits } from '@duncit/regex';
-import { DEFAULT_DIAL_CODE } from '@duncit/utils';
+import { DEFAULT_DIAL_CODE, createOtpTimer, otpCopyT, otpExpiryText, otpResendText } from '@duncit/utils';
 import { askApi, isRateLimited } from './api';
 import type { OtpCopy } from '../../lib/apps-copy';
 import { LOGIN_OTP, REQUEST_OTP, type OtpRequest } from './queries';
@@ -44,7 +44,9 @@ export function createSignIn(dialog: HTMLDialogElement, url: string, copy: OtpCo
   const resend = pick<HTMLButtonElement>(codeForm, '[data-otp-resend]');
   let resolver: ((ok: boolean) => void) | null = null;
   let phone = '';
-  let timer: ReturnType<typeof setInterval> | undefined;
+  const expiry = pick<HTMLElement>(codeForm, '[data-otp-expiry]');
+  const timer = createOtpTimer();
+  const timerT = otpCopyT(copy.timer);
 
   const say = (target: HTMLElement, input: HTMLInputElement, text: string) => {
     target.textContent = text;
@@ -56,33 +58,28 @@ export function createSignIn(dialog: HTMLDialogElement, url: string, copy: OtpCo
     codeForm.hidden = which !== 'code';
     (which === 'phone' ? phoneInput : codeInput).focus();
   };
-  const countdown = (seconds: number) => {
-    clearInterval(timer);
-    let left = Math.max(0, Math.floor(seconds));
-    const draw = () => {
-      resend.disabled = left > 0;
-      resend.textContent = left > 0 ? interpolate(copy.resendIn, { seconds: left }) : copy.resend;
-    };
-    draw();
-    timer = setInterval(() => {
-      left -= 1;
-      draw();
-      if (left <= 0) clearInterval(timer);
-    }, 1000);
-  };
+  timer.subscribe(() => {
+    const clock = timer.getSnapshot();
+    expiry.textContent = otpExpiryText(clock, timerT);
+    resend.disabled = clock.resendIn > 0;
+    resend.textContent = otpResendText(clock, copy.resend, timerT);
+  });
   const finish = (ok: boolean) => {
-    clearInterval(timer);
+    if (ok) timer.clear();
     closeDialog(dialog);
     resolver?.(ok);
     resolver = null;
   };
   const contact = () => ({ channel: 'PHONE', phone_extension: DEFAULT_DIAL_CODE, phone_number: phone });
+  const openCode = () => {
+    sentTo.textContent = interpolate(copy.sentTo, { phone: `${DEFAULT_DIAL_CODE} ${phone}` });
+    step('code');
+  };
   const send = async (): Promise<boolean> => {
     const { requestLoginOtp } = await askApi<{ requestLoginOtp: OtpRequest }>(url, REQUEST_OTP, { input: contact() });
     unregistered.hidden = requestLoginOtp.registered;
     if (!requestLoginOtp.registered) return false;
-    sentTo.textContent = interpolate(copy.sentTo, { phone: `${DEFAULT_DIAL_CODE} ${phone}` });
-    countdown(requestLoginOtp.resend_after_seconds);
+    timer.sent(requestLoginOtp);
     return true;
   };
   const busy = (form: HTMLFormElement, work: () => Promise<void>): void => {
@@ -108,10 +105,12 @@ export function createSignIn(dialog: HTMLDialogElement, url: string, copy: OtpCo
     if (!PHONE_NUMBER_IN.test(phone)) return say(phoneError, phoneInput, copy.invalidPhone);
     busy(phoneForm, async () => {
       try {
-        if (await send()) step('code');
+        if (await send()) openCode();
       } catch (error) {
         console.warn('sign-in code not sent', error);
-        say(phoneError, phoneInput, failure(error, copy.failed));
+        // "Too soon" means a code is already out for this number, so its box opens.
+        if (timer.refused(error)) openCode();
+        else say(phoneError, phoneInput, failure(error, copy.failed));
       }
     });
   });
@@ -134,6 +133,7 @@ export function createSignIn(dialog: HTMLDialogElement, url: string, copy: OtpCo
   resend.addEventListener('click', () => {
     send().catch((error: unknown) => {
       console.warn('sign-in code not sent again', error);
+      timer.refused(error);
       say(codeError, codeInput, failure(error, copy.failed));
     });
   });

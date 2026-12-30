@@ -228,6 +228,83 @@ export type ActiveUserStats = {
   total_unique_users: Scalars['Int']['output'];
 };
 
+/** A campaign about the topic. A Meta campaign recruiting for several places has a row for each. */
+export type AdAcquisitionCampaign = {
+  __typename?: 'AdAcquisitionCampaign';
+  cost_is_estimate: Scalars['Boolean']['output'];
+  currency: Scalars['String']['output'];
+  evidence: Array<Scalars['String']['output']>;
+  group_acquisition: Scalars['Boolean']['output'];
+  id: Scalars['ID']['output'];
+  /** Null for a WhatsApp campaign. */
+  instagram_spend?: Maybe<Scalars['Float']['output']>;
+  link_clicks: Scalars['Float']['output'];
+  location: Scalars['String']['output'];
+  /** LINK: from where it sends people. NAME: from its names. MULTIPLE or NONE: could not be told. */
+  location_basis: Scalars['String']['output'];
+  messages_delivered?: Maybe<Scalars['Int']['output']>;
+  name: Scalars['String']['output'];
+  other_meta_spend?: Maybe<Scalars['Float']['output']>;
+  source: AdAcquisitionSource;
+  targeted_places: Array<Scalars['String']['output']>;
+  tracking_links: Array<Scalars['String']['output']>;
+  /** Null for a Meta campaign. */
+  whatsapp_spend?: Maybe<Scalars['Float']['output']>;
+};
+
+/** What one place cost. Null money means Meta has not been read yet, which is not the same as nothing. */
+export type AdAcquisitionLocation = {
+  __typename?: 'AdAcquisitionLocation';
+  instagram_spend?: Maybe<Scalars['Float']['output']>;
+  location: Scalars['String']['output'];
+  meta_campaigns: Scalars['Int']['output'];
+  meta_link_clicks: Scalars['Float']['output'];
+  other_meta_spend?: Maybe<Scalars['Float']['output']>;
+  total_spend?: Maybe<Scalars['Float']['output']>;
+  whatsapp_campaigns: Scalars['Int']['output'];
+  whatsapp_link_clicks: Scalars['Float']['output'];
+  whatsapp_messages_delivered: Scalars['Float']['output'];
+  whatsapp_spend: Scalars['Float']['output'];
+};
+
+export type AdAcquisitionReport = {
+  __typename?: 'AdAcquisitionReport';
+  campaigns: Array<AdAcquisitionCampaign>;
+  currency: Scalars['String']['output'];
+  /** Always null: nothing tells Duncit who joined a group from an ad or a message. */
+  group_joins?: Maybe<Scalars['Int']['output']>;
+  keyword: Scalars['String']['output'];
+  locations: Array<AdAcquisitionLocation>;
+  meta_available: Scalars['Boolean']['output'];
+  meta_error: Scalars['String']['output'];
+  meta_synced_at?: Maybe<Scalars['String']['output']>;
+  /** About the topic but not recruiting for a group: not in any total. */
+  other_campaigns: Array<AdAcquisitionCampaign>;
+  /** Charged in another currency than the report's, so not added into it. */
+  other_currency_campaigns: Array<Scalars['String']['output']>;
+  /** Over the group acquisition campaigns only. */
+  totals: AdAcquisitionLocation;
+  tracking_links: Array<AdAcquisitionTrackingLink>;
+  /** Meta's campaign total differs from the sum of its ads, so the rows here may be short. */
+  unreconciled_campaigns: Array<Scalars['String']['output']>;
+};
+
+export type AdAcquisitionSource =
+  | 'META'
+  | 'WHATSAPP';
+
+export type AdAcquisitionTrackingLink = {
+  __typename?: 'AdAcquisitionTrackingLink';
+  code: Scalars['String']['output'];
+  destination_url: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+  /** Opens of the link. Not joins. */
+  link_clicks: Scalars['Int']['output'];
+  location: Scalars['String']['output'];
+  medium: Scalars['String']['output'];
+  source: Scalars['String']['output'];
+};
+
 export type AdIdAnswer =
   | 'NONE'
   /** Nobody recorded the Advertising ID answer yet. */
@@ -411,6 +488,37 @@ export type Address = {
   line2?: Maybe<Scalars['String']['output']>;
   pincode?: Maybe<Scalars['String']['output']>;
   state?: Maybe<Scalars['String']['output']>;
+};
+
+/** Where one email address or WhatsApp number stands on marketing. */
+export type AddressConsent = {
+  __typename?: 'AddressConsent';
+  address: Scalars['String']['output'];
+  /** Their last answer is yes, and nothing since stops marketing to them. */
+  agreed: Scalars['Boolean']['output'];
+  channel: ConsentAddressChannel;
+  /** WhatsApp: the CRM flagged the number do not campaign. */
+  do_not_campaign: Scalars['Boolean']['output'];
+  /** Newest first. */
+  history: Array<AddressConsentEntry>;
+  /** They asked to stop. Only they can turn it back on. */
+  opted_out: Scalars['Boolean']['output'];
+};
+
+/** One yes or no on record. */
+export type AddressConsentEntry = {
+  __typename?: 'AddressConsentEntry';
+  agreed: Scalars['Boolean']['output'];
+  created_at: Scalars['String']['output'];
+  proof: Scalars['String']['output'];
+  /** Only on an answer the team recorded. */
+  proof_source?: Maybe<ConsentProofSource>;
+  recorded_by_name: Scalars['String']['output'];
+  source: Scalars['String']['output'];
+  /** What happened: SIGNUP, SETTINGS, REPLY_KEYWORD, TEAM_RECORDED and the like. Empty when not recorded. */
+  trigger: Scalars['String']['output'];
+  /** The words they were shown. Empty for a reply or a team record. */
+  wording: Scalars['String']['output'];
 };
 
 export type AdjustHealthInput = {
@@ -3633,10 +3741,11 @@ export type AppleSignupInput = {
   last_name?: InputMaybe<Scalars['String']['input']>;
   /** The signup form's marketing box. Marketing email and WhatsApp start OFF unless it is ticked (GDPR opt-in). */
   marketing_opt_in?: InputMaybe<Scalars['Boolean']['input']>;
-  phone_extension: Scalars['String']['input'];
-  phone_number: Scalars['String']['input'];
+  phone_extension?: InputMaybe<Scalars['String']['input']>;
+  /** Optional, with its code and proof, exactly as on the Google door. */
+  phone_number?: InputMaybe<Scalars['String']['input']>;
   whatsapp_is_mobile?: InputMaybe<Scalars['Boolean']['input']>;
-  whatsapp_token: Scalars['String']['input'];
+  whatsapp_token?: InputMaybe<Scalars['String']['input']>;
   zone?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -6953,6 +7062,8 @@ export type CampaignAudienceCheck = {
   /** App campaigns: how many different Duncit accounts are in the audience. */
   accounts: Scalars['Int']['output'];
   checked_at: Scalars['String']['output'];
+  /** Email and WhatsApp: of the people reached, how many have said yes to marketing. */
+  consented: Scalars['Int']['output'];
   /** WhatsApp: how many of them get a fallback for something they have nothing for. */
   fallbacks: Scalars['Int']['output'];
   /** Of them, how many were put back by hand. Nothing says that it gets to them. */
@@ -6978,6 +7089,8 @@ export type CampaignAudienceCheck = {
   unnamed: Scalars['Int']['output'];
   /** WhatsApp: how many have each variable, of the people reached and those only an empty variable leaves out. */
   variables: Array<CampaignVariableCount>;
+  /** Email and WhatsApp: how many of them have not. */
+  without_consent: Scalars['Int']['output'];
   /** App campaigns: reached without a push, when they open the app. */
   without_push: Scalars['Int']['output'];
 };
@@ -7400,6 +7513,8 @@ export type CampaignSettings = {
   quiet_enabled: Scalars['Boolean']['output'];
   quiet_from: Scalars['String']['output'];
   quiet_to: Scalars['String']['output'];
+  /** Email and WhatsApp campaigns go only to those who said yes. */
+  require_consent: Scalars['Boolean']['output'];
   /** How many days after publishing a post's figures keep being read. */
   social_insight_days: Scalars['Int']['output'];
   social_sync_hours: Scalars['Int']['output'];
@@ -7426,6 +7541,7 @@ export type CampaignSettingsInput = {
   quiet_enabled?: InputMaybe<Scalars['Boolean']['input']>;
   quiet_from?: InputMaybe<Scalars['String']['input']>;
   quiet_to?: InputMaybe<Scalars['String']['input']>;
+  require_consent?: InputMaybe<Scalars['Boolean']['input']>;
   social_insight_days?: InputMaybe<Scalars['Int']['input']>;
   social_sync_hours?: InputMaybe<Scalars['Int']['input']>;
   utm_enabled?: InputMaybe<Scalars['Boolean']['input']>;
@@ -7460,6 +7576,8 @@ export type CampaignSkipReason =
   | 'NOT_ON_WHATSAPP'
   /** Has no Duncit account, and an app campaign only reaches accounts. */
   | 'NO_ACCOUNT'
+  /** Has not said yes to marketing, while the campaign settings require it. */
+  | 'NO_CONSENT'
   /** Uses none of the chosen devices. */
   | 'NO_DEVICE'
   | 'NO_EMAIL'
@@ -12798,6 +12916,21 @@ export type ConnectedGoogleAccount = {
   /** ISO timestamp of when the link was granted. Null for Google-signup accounts linked before this was recorded. */
   linked_at?: Maybe<Scalars['String']['output']>;
 };
+
+/** The channels where a yes belongs to an address or a number, account or not. */
+export type ConsentAddressChannel =
+  | 'EMAIL'
+  | 'WHATSAPP';
+
+/** How somebody gave the team their answer. */
+export type ConsentProofSource =
+  | 'CHAT'
+  | 'EMAIL_REPLY'
+  | 'EVENT'
+  | 'FORM'
+  | 'IN_PERSON'
+  | 'OTHER'
+  | 'PHONE_CALL';
 
 export type ContactEntryInput = {
   /** The phone-book name, shown when the account's own name is blank. */
@@ -20850,6 +20983,59 @@ export type FinanceDashboardStats = {
   total_revenue: FinanceStat;
 };
 
+export type FinanceDatabase = {
+  __typename?: 'FinanceDatabase';
+  /** False where this environment has no PostgreSQL yet; everything else is then empty. */
+  available: Scalars['Boolean']['output'];
+  copies: Array<FinanceDatabaseCopy>;
+  tables: Array<FinanceDatabaseTable>;
+};
+
+export type FinanceDatabaseColumn = {
+  __typename?: 'FinanceDatabaseColumn';
+  name: Scalars['String']['output'];
+  /** PostgreSQL's type: text, bigint, numeric, timestamp with time zone… */
+  type: Scalars['String']['output'];
+};
+
+/** How far one kind of record has been copied from MongoDB. */
+export type FinanceDatabaseCopy = {
+  __typename?: 'FinanceDatabaseCopy';
+  collection: Scalars['String']['output'];
+  /** False until the first full copy is done, and again while it is copied afresh. */
+  complete: Scalars['Boolean']['output'];
+  /** Rows the last full check had to add or correct. 0 means it already matched. */
+  corrected_in_last_check: Scalars['Int']['output'];
+  last_change_at?: Maybe<Scalars['String']['output']>;
+  last_full_check_at?: Maybe<Scalars['String']['output']>;
+  /** Values that could not be copied as they were and nobody has corrected yet. */
+  open_problems: Scalars['Int']['output'];
+  records: Scalars['Int']['output'];
+};
+
+export type FinanceDatabasePage = {
+  __typename?: 'FinanceDatabasePage';
+  /** Names of the values of each row, in order. */
+  columns: Array<Scalars['String']['output']>;
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<Array<Maybe<Scalars['String']['output']>>>;
+  table: Scalars['String']['output'];
+  total: Scalars['Int']['output'];
+};
+
+export type FinanceDatabaseTable = {
+  __typename?: 'FinanceDatabaseTable';
+  /** What one row is. */
+  about?: Maybe<Scalars['String']['output']>;
+  columns: Array<FinanceDatabaseColumn>;
+  /** True for a ready-made reading of other tables, with amounts in rupees. */
+  is_view: Scalars['Boolean']['output'];
+  name: Scalars['String']['output'];
+  /** Null for a view. */
+  records?: Maybe<Scalars['Int']['output']>;
+};
+
 export type FinanceSettings = {
   __typename?: 'FinanceSettings';
   business_address: Scalars['String']['output'];
@@ -22538,20 +22724,18 @@ export type GoogleSignupInput = {
   id_token: Scalars['String']['input'];
   /** The signup form's marketing box. Marketing email and WhatsApp start OFF unless it is ticked (GDPR opt-in). */
   marketing_opt_in?: InputMaybe<Scalars['Boolean']['input']>;
-  phone_extension: Scalars['String']['input'];
+  /** The number's country code, e.g. +91. */
+  phone_extension?: InputMaybe<Scalars['String']['input']>;
   /**
-   * The WhatsApp number joining Duncit, and the proof it answered.
-   *
-   * Google proves an address and nothing else, so this door asks for the same
-   * number the email form asks for, on a step of its own after the credential
-   * comes back — and it is just as required. Which door somebody arrived
-   * through cannot decide whether their number was ever verified.
+   * A WhatsApp number, optional: Google already proved an address, so the
+   * account can be reached without one. When any of the three is sent, all
+   * three are required, and the proof is checked as on the email door.
    */
-  phone_number: Scalars['String']['input'];
+  phone_number?: InputMaybe<Scalars['String']['input']>;
   /** Whether that number is ALSO the account's mobile number. Same tick box. */
   whatsapp_is_mobile?: InputMaybe<Scalars['Boolean']['input']>;
   /** From verifySignupWhatsAppOtp. Spent here, once. */
-  whatsapp_token: Scalars['String']['input'];
+  whatsapp_token?: InputMaybe<Scalars['String']['input']>;
   zone?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -27309,7 +27493,7 @@ export type MailPreferenceLog = {
   source_detail: Scalars['String']['output'];
   /**
    * What the person did: SIGNUP, SETTINGS, SETTINGS_ALL, UNSUBSCRIBE_LINK,
-   * UNSUBSCRIBE_LINK_ALL or REPLY_KEYWORD. Empty on changes made before it was recorded.
+   * UNSUBSCRIBE_LINK_ALL, REPLY_KEYWORD or TEAM_RECORDED. Empty on changes made before it was recorded.
    */
   trigger: Scalars['String']['output'];
   user_id?: Maybe<Scalars['ID']['output']>;
@@ -29556,6 +29740,83 @@ export type MergeVenuePosOrdersInput = {
   target_order_id: Scalars['ID']['input'];
 };
 
+/** One Meta campaign over its whole life, made in Duncit or in Ads Manager. Money is in currency, in whole units, without tax. */
+export type MetaAdCampaign = {
+  __typename?: 'MetaAdCampaign';
+  ad_account_id: Scalars['String']['output'];
+  /** CAMPAIGN, or AD_SET when the budgets are its ad sets' added up. */
+  budget_level?: Maybe<Scalars['String']['output']>;
+  campaign_id: Scalars['String']['output'];
+  /** Every click on the ad, link clicks included. */
+  clicks: Scalars['Float']['output'];
+  cost_per_result?: Maybe<Scalars['Float']['output']>;
+  created_time?: Maybe<Scalars['String']['output']>;
+  currency: Scalars['String']['output'];
+  /** What may be spent, not what was. Null when no daily budget is set. */
+  daily_budget?: Maybe<Scalars['Float']['output']>;
+  facebook_spend: Scalars['Float']['output'];
+  id: Scalars['ID']['output'];
+  impressions: Scalars['Float']['output'];
+  instagram_spend: Scalars['Float']['output'];
+  lifetime_budget?: Maybe<Scalars['Float']['output']>;
+  /** Clicks through to the destination. Not joins. */
+  link_clicks: Scalars['Float']['output'];
+  name: Scalars['String']['output'];
+  objective: Scalars['String']['output'];
+  /** Audience Network, Messenger and any other platform. */
+  other_spend: Scalars['Float']['output'];
+  reach: Scalars['Float']['output'];
+  /** What a result is, as Meta names it, such as actions:link_click. */
+  result_type: Scalars['String']['output'];
+  /** Meta's count of the outcome the campaign was set to get; null when Meta names none. */
+  results?: Maybe<Scalars['Float']['output']>;
+  /** What was actually spent. */
+  spend: Scalars['Float']['output'];
+  start_time?: Maybe<Scalars['String']['output']>;
+  status: Scalars['String']['output'];
+  stop_time?: Maybe<Scalars['String']['output']>;
+  synced_at?: Maybe<Scalars['String']['output']>;
+  targeted_places: Array<Scalars['String']['output']>;
+};
+
+export type MetaAdCampaignTablePage = {
+  __typename?: 'MetaAdCampaignTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<MetaAdCampaign>;
+  total: Scalars['Int']['output'];
+};
+
+export type MetaAdsAccountSync = {
+  __typename?: 'MetaAdsAccountSync';
+  ad_account_id: Scalars['String']['output'];
+  campaigns: Scalars['Int']['output'];
+  /** False when its settings are no longer saved; its history stays. */
+  configured: Scalars['Boolean']['output'];
+  currency: Scalars['String']['output'];
+  /** Meta's reason the last read failed; empty otherwise. */
+  error: Scalars['String']['output'];
+  last_synced_at?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  syncing: Scalars['Boolean']['output'];
+};
+
+/** One Facebook app entry and which ads settings are saved on it. Never their values. */
+export type MetaAdsAppSettings = {
+  __typename?: 'MetaAdsAppSettings';
+  has_ad_account_id: Scalars['Boolean']['output'];
+  has_ads_token: Scalars['Boolean']['output'];
+  is_default: Scalars['Boolean']['output'];
+  name: Scalars['String']['output'];
+};
+
+export type MetaAdsStatus = {
+  __typename?: 'MetaAdsStatus';
+  accounts: Array<MetaAdsAccountSync>;
+  apps: Array<MetaAdsAppSettings>;
+  configured: Scalars['Boolean']['output'];
+};
+
 /** One of the two mobile applications. */
 export type MobileApp = {
   __typename?: 'MobileApp';
@@ -30527,6 +30788,8 @@ export type Mutation = {
    */
   clearStaffThread: Scalars['Int']['output'];
   cloneLegalDocument: LegalDocument;
+  /** Starts a whole copy and answers at once; postgresJob says when it is done. The live database is only read. */
+  clonePostgresDatabase: PostgresJob;
   closeBouncerCallback: BouncerCallbackRequest;
   /** Closes the browser. A running recording is finished first. */
   closeSimulatorSession: SimulatorSession;
@@ -31137,6 +31400,9 @@ export type Mutation = {
   deletePolicy: Scalars['Boolean']['output'];
   deletePost: Scalars['Boolean']['output'];
   deletePostComment: Post;
+  deletePostgresBackup: PostgresBackup;
+  /** Deletes a copy. The live database cannot be named here. */
+  deletePostgresCopy: PostgresCopy;
   deletePushSubscription: Scalars['Boolean']['output'];
   deleteRateLimitRule: Scalars['Boolean']['output'];
   /** Delete an export and its file on the server. Its download link stops working. */
@@ -32012,6 +32278,8 @@ export type Mutation = {
   readSocialFollowers: Array<SocialFollowerAccount>;
   /** Read a PDF and say which of the people in it Duncit already has. Nothing is saved. */
   readStrategicNearbyPdf: StrategicNearbyPdf;
+  /** Build these record types' indexes again; none given means all. Searches keep working meanwhile. */
+  rebuildSearchIndexes: Scalars['Int']['output'];
   /** Rescore one lead now. external: also run the checks that call Instagram, Google Maps and the website (reverify). deep: Deep Verification, reading Instagram afresh with more posts (implies external). */
   recalculateCrmLeadQuality: CrmLeadQualityScoreResponse;
   /** Rescore many leads in the background: the given ids, or every lead of the type when none are given. */
@@ -32031,6 +32299,8 @@ export type Mutation = {
   /** Re-read AiSensy and cache each template's category, which sets the rate. */
   reconcileWhatsappScenarios: WaScenarioBoard;
   recordActivePing: Scalars['Boolean']['output'];
+  /** Marketing team: write down a yes or no somebody gave, with the proof. A yes is refused for anybody who asked to stop. */
+  recordAddressConsent: AddressConsent;
   /** Record a portal interaction (a view, a copy, a script copy) for the prompt's analytics. */
   recordAiPromptEvent: Scalars['Boolean']['output'];
   /** Report what the signed-in member did with an app campaign they were sent. Writes only their own row; false when the campaign or the link is not theirs. */
@@ -32317,6 +32587,12 @@ export type Mutation = {
    */
   reportE2eScenarios: Scalars['Int']['output'];
   /**
+   * Report a gig. Its title, poster name and description are snapshotted
+   * server-side, never the poster's contact. Same REPORT_ALREADY_PENDING rule as
+   * reportPost.
+   */
+  reportGig: ContentReportReceipt;
+  /**
    * The player's heartbeat. Records which part of a video was really played, how
    * fast, with what skipped, and works out completion on the server (never taken
    * from the client). Safe to send twice. The video must be published and
@@ -32499,6 +32775,8 @@ export type Mutation = {
   requestPortalLoginOtp: OtpRequestResult;
   /** Declined or could not share a location: ask an administrator for another way. Recorded. */
   requestPortalSecurityException: PortalSecurityExceptionStatus;
+  /** A link for one backup that works for a few minutes. */
+  requestPostgresBackupDownload: PostgresBackupDownload;
   /**
    * Render the reel to an H.264 MP4 on a cloud runner (GitHub Actions) and keep the file on the server. This is how
    * to export without a browser, and what an AI chat uses. It answers at once with the QUEUED export; read it with
@@ -32676,6 +32954,8 @@ export type Mutation = {
   retryProductOrderRefund: ProductOrder;
   /** Send the networks that refused it again; the ones it reached are left alone. */
   retryScheduledSocialPost: SocialScheduledPost;
+  /** Try every refused record again, including the ones given up on. */
+  retrySearchFailures: Scalars['Int']['output'];
   retrySendMoneyTransfer: SendMoneyTransfer;
   retrySimulatorRender: SimulatorRender;
   /** Carry on a failed or cancelled research from where it stopped. */
@@ -32761,6 +33041,8 @@ export type Mutation = {
   revokeTeamStructureShare: Scalars['Boolean']['output'];
   /** Venue owner or a manager device: sign a device out for good. It must be paired again. */
   revokeVenueDevice: VenueDevice;
+  /** Put one record type's earlier index back, brought up to date first. */
+  rollBackSearchIndex: Scalars['Boolean']['output'];
   rollbackAskDuncitAction: AskDuncitAction;
   rollbackClickstreamConfig: ClickstreamConfig;
   /** Point every field a run rewrote back at the original file. */
@@ -32813,6 +33095,8 @@ export type Mutation = {
   runOnboardingSafeTests: Array<OnboardingApiTestResult>;
   /** Run every safe read against the live gateway and keep each result as that capability's last test. */
   runOpenwaLiveChecks: Array<OpenWaLiveCheckResult>;
+  /** Starts a backup and answers at once; postgresJob says when it is done. */
+  runPostgresBackup: PostgresJob;
   /** Runs up to 40 steps in order and stops at the first that fails. Never types passwords, codes or cards. */
   runSimulatorSteps: SimulatorStepsOutcome;
   /** Starts a workflow. Steps that change data follow its approval rules. */
@@ -32906,6 +33190,7 @@ export type Mutation = {
    * ObjectId is BAD_USER_INPUT.
    */
   savePodDraft: PodDraft;
+  savePostgresBackupSettings: PostgresBackupSettings;
   savePushSubscription: Scalars['Boolean']['output'];
   /**
    * Save an edit made by hand on the timeline. spec_json is the whole ReelSpec as
@@ -33291,6 +33576,10 @@ export type Mutation = {
   setRateLimitRuleEnabled: RateLimitRule;
   /** Pick the frame the cover is taken from, in milliseconds from the start. */
   setReelCover: ReelProject;
+  /** Choose what answers text searches. Reaches every server process within a few seconds. */
+  setSearchEngineMode: Scalars['Boolean']['output'];
+  /** Replace the synonym groups: up to 200 groups of 2 to 20 words. */
+  setSearchEngineSynonyms: Array<Array<Scalars['String']['output']>>;
   /** Retire or revive a link without deleting its click history. */
   setShortLinkActive: ShortLink;
   /** Who owns and may use it. Open sessions of anybody who no longer may are closed. */
@@ -33859,6 +34148,8 @@ export type Mutation = {
    * slice, and the replacing happens when the slice marked `last` arrives.
    */
   syncContacts: ContactsSyncResult;
+  /** Reads the ad accounts' history from Meta now. Changes nothing on Meta and spends nothing. */
+  syncMetaAds: MetaAdsStatus;
   /** Check an own brand's pickup addresses against its ShipRocket account; on its own account, take in pickups it has there. */
   syncMyBrandPickupLocations: BrandPickupSync;
   /** Mirror the signed-in member's device cart so the reminder email knows what is waiting. An empty list clears it. */
@@ -34195,6 +34486,12 @@ export type Mutation = {
   updateMediaFolder: MediaFolder;
   updateMeeting: OnboardingMeeting;
   updateMeetingAvailability: MeetingAvailability;
+  /**
+   * Replace the member app's intro slide pictures (Admin > Login Pages >
+   * Duncit), in slide order: at most 3, each an https:// address. An empty list
+   * removes them.
+   */
+  updateMemberIntroSlides: Array<Scalars['String']['output']>;
   updateMembershipBenefit: MembershipBenefit;
   updateMembershipPlan: MembershipPlan;
   /**
@@ -35815,6 +36112,11 @@ export type MutationClearStaffThreadArgs = {
 
 export type MutationCloneLegalDocumentArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationClonePostgresDatabaseArgs = {
+  input: PostgresCloneInput;
 };
 
 
@@ -37504,6 +37806,16 @@ export type MutationDeletePostArgs = {
 export type MutationDeletePostCommentArgs = {
   comment_id: Scalars['ID']['input'];
   post_doc_id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeletePostgresBackupArgs = {
+  name: Scalars['String']['input'];
+};
+
+
+export type MutationDeletePostgresCopyArgs = {
+  name: Scalars['String']['input'];
 };
 
 
@@ -39456,6 +39768,11 @@ export type MutationReadStrategicNearbyPdfArgs = {
 };
 
 
+export type MutationRebuildSearchIndexesArgs = {
+  entities?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+
 export type MutationRecalculateCrmLeadQualityArgs = {
   deep?: InputMaybe<Scalars['Boolean']['input']>;
   entity_type: CrmEntityType;
@@ -39501,6 +39818,11 @@ export type MutationReconcileCrmCallArgs = {
 
 export type MutationRecordActivePingArgs = {
   super_category_slug?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationRecordAddressConsentArgs = {
+  input: RecordConsentInput;
 };
 
 
@@ -40211,6 +40533,13 @@ export type MutationReportE2eScenariosArgs = {
 };
 
 
+export type MutationReportGigArgs = {
+  details?: InputMaybe<Scalars['String']['input']>;
+  gig_id: Scalars['ID']['input'];
+  reason: Scalars['String']['input'];
+};
+
+
 export type MutationReportLearningHeartbeatArgs = {
   input: LearningHeartbeatInput;
 };
@@ -40427,6 +40756,11 @@ export type MutationRequestPortalLoginOtpArgs = {
 
 export type MutationRequestPortalSecurityExceptionArgs = {
   input: PortalSecurityExceptionRequestInput;
+};
+
+
+export type MutationRequestPostgresBackupDownloadArgs = {
+  name: Scalars['String']['input'];
 };
 
 
@@ -41069,6 +41403,11 @@ export type MutationRevokeVenueDeviceArgs = {
 };
 
 
+export type MutationRollBackSearchIndexArgs = {
+  entity: Scalars['String']['input'];
+};
+
+
 export type MutationRollbackAskDuncitActionArgs = {
   id: Scalars['ID']['input'];
   surface?: InputMaybe<AskDuncitSurface>;
@@ -41390,6 +41729,11 @@ export type MutationSavePartnerIntegrationArgs = {
 export type MutationSavePodDraftArgs = {
   draft_id?: InputMaybe<Scalars['ID']['input']>;
   input: PodDraftInput;
+};
+
+
+export type MutationSavePostgresBackupSettingsArgs = {
+  input: PostgresBackupSettingsInput;
 };
 
 
@@ -42350,6 +42694,16 @@ export type MutationSetRateLimitRuleEnabledArgs = {
 export type MutationSetReelCoverArgs = {
   at_ms: Scalars['Int']['input'];
   project_id: Scalars['ID']['input'];
+};
+
+
+export type MutationSetSearchEngineModeArgs = {
+  mode: SearchEngineMode;
+};
+
+
+export type MutationSetSearchEngineSynonymsArgs = {
+  groups: Array<Array<Scalars['String']['input']>>;
 };
 
 
@@ -44971,6 +45325,11 @@ export type MutationUpdateMeetingArgs = {
 
 export type MutationUpdateMeetingAvailabilityArgs = {
   input: MeetingAvailabilityInput;
+};
+
+
+export type MutationUpdateMemberIntroSlidesArgs = {
+  image_urls: Array<Scalars['String']['input']>;
 };
 
 
@@ -48743,9 +49102,13 @@ export type OtpMedium =
 export type OtpRequestResult = {
   __typename?: 'OtpRequestResult';
   dev_otp?: Maybe<Scalars['String']['output']>;
+  /** ISO instant the code stops working. Null when no new code was issued. */
+  expires_at?: Maybe<Scalars['String']['output']>;
   ok: Scalars['Boolean']['output'];
   /** Password-reset only: false when the email is not a registered account (no OTP is sent). */
   registered?: Maybe<Scalars['Boolean']['output']>;
+  /** Seconds to wait before another code can be requested. Grows with each code asked for in a row. */
+  resend_after_seconds?: Maybe<Scalars['Int']['output']>;
 };
 
 export type OutreachDraft = {
@@ -54474,6 +54837,145 @@ export type PostalAddressInput = {
   state?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type PostgresBackup = {
+  __typename?: 'PostgresBackup';
+  database: Scalars['String']['output'];
+  /** The name of its file, by which the other operations know it. */
+  name: Scalars['String']['output'];
+  sizeBytes: Scalars['Float']['output'];
+  takenAt: Scalars['String']['output'];
+  trigger: PostgresBackupTrigger;
+};
+
+export type PostgresBackupDownload = {
+  __typename?: 'PostgresBackupDownload';
+  expiresInSeconds: Scalars['Int']['output'];
+  fileName: Scalars['String']['output'];
+  url: Scalars['String']['output'];
+};
+
+export type PostgresBackupFrequency =
+  | 'DAILY'
+  | 'WEEKLY';
+
+export type PostgresBackupPage = {
+  __typename?: 'PostgresBackupPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<PostgresBackup>;
+  total: Scalars['Int']['output'];
+};
+
+export type PostgresBackupSettings = {
+  __typename?: 'PostgresBackupSettings';
+  enabled: Scalars['Boolean']['output'];
+  frequency: PostgresBackupFrequency;
+  /** How many scheduled backups to keep. One taken by hand is never deleted by the schedule. */
+  keepLast: Scalars['Int']['output'];
+  lastRunAt?: Maybe<Scalars['String']['output']>;
+  /** Null when the schedule is off. */
+  nextRunAt?: Maybe<Scalars['String']['output']>;
+  /** 24-hour HH:mm in India's time. */
+  timeOfDay: Scalars['String']['output'];
+  /** 0 = Sunday. Only used when frequency is WEEKLY. */
+  weekday: Scalars['Int']['output'];
+};
+
+export type PostgresBackupSettingsInput = {
+  enabled: Scalars['Boolean']['input'];
+  frequency: PostgresBackupFrequency;
+  keepLast: Scalars['Int']['input'];
+  timeOfDay: Scalars['String']['input'];
+  weekday: Scalars['Int']['input'];
+};
+
+export type PostgresBackupTrigger =
+  | 'MANUAL'
+  | 'SCHEDULED';
+
+export type PostgresCloneInput = {
+  /** The name of a backup to make it from. Left out: from the live database as it is now. */
+  backup?: InputMaybe<Scalars['String']['input']>;
+  /** Small letters, numbers and _. The copy is called copy_ and this. */
+  name: Scalars['String']['input'];
+};
+
+/** A whole second database on the same server, to try things in. Nothing in the app reads it. */
+export type PostgresCopy = {
+  __typename?: 'PostgresCopy';
+  /** The database or backup it was made from, and when. */
+  madeFrom?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  sizeBytes: Scalars['Float']['output'];
+};
+
+export type PostgresCopyPage = {
+  __typename?: 'PostgresCopyPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<PostgresCopy>;
+  total: Scalars['Int']['output'];
+};
+
+/** A backup or a copy being made, or how the last one ended. */
+export type PostgresJob = {
+  __typename?: 'PostgresJob';
+  error?: Maybe<Scalars['String']['output']>;
+  finishedAt?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  kind: PostgresJobKind;
+  /** The backup a copy is made from. Null for the live database. */
+  source?: Maybe<Scalars['String']['output']>;
+  startedAt: Scalars['String']['output'];
+  /** Null when the schedule started it. */
+  startedBy?: Maybe<Scalars['String']['output']>;
+  status: PostgresJobStatus;
+  /** The backup or the copy it makes. */
+  target: Scalars['String']['output'];
+};
+
+export type PostgresJobKind =
+  | 'BACKUP'
+  | 'CLONE';
+
+export type PostgresJobStatus =
+  | 'FAILED'
+  | 'RUNNING'
+  | 'SUCCEEDED';
+
+export type PostgresStorage = {
+  __typename?: 'PostgresStorage';
+  /** False where this environment has no PostgreSQL yet; everything else is then empty. */
+  available: Scalars['Boolean']['output'];
+  /** All backups together. */
+  backupsBytes: Scalars['Float']['output'];
+  /** All copies together. */
+  copiesBytes: Scalars['Float']['output'];
+  database?: Maybe<Scalars['String']['output']>;
+  databaseBytes: Scalars['Float']['output'];
+  diskFreeBytes: Scalars['Float']['output'];
+  diskTotalBytes: Scalars['Float']['output'];
+  version?: Maybe<Scalars['String']['output']>;
+};
+
+export type PostgresTableSize = {
+  __typename?: 'PostgresTableSize';
+  /** Schema and table, such as finance.payment. */
+  name: Scalars['String']['output'];
+  /** PostgreSQL's own estimate. */
+  records: Scalars['Float']['output'];
+  /** With its indexes. */
+  sizeBytes: Scalars['Float']['output'];
+};
+
+export type PostgresTableSizePage = {
+  __typename?: 'PostgresTableSizePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<PostgresTableSize>;
+  total: Scalars['Int']['output'];
+};
+
 /** Why somebody stopped a kind of message, when they chose to say. */
 export type PreferenceOptOutReason =
   /** They never asked for these. */
@@ -55662,12 +56164,16 @@ export type Query = {
   /** Most-specific active survey for a chosen taxonomy slot — null when none. */
   activeSurveyFor?: Maybe<Survey>;
   activeUserStats: ActiveUserStats;
+  /** Acquisition spend by place for campaigns about a topic, such as a sport. */
+  adAcquisitionReport: AdAcquisitionReport;
   /** Current per-day prices — powers the cost estimate in the Ads portal and Marketing settings. */
   adPricing: AdPricing;
   /** One request — owner or Marketing. */
   adRequest: AdRequest;
   /** All requests, for the Marketing approval queue. */
   adRequestsTable: AdRequestTablePage;
+  /** Marketing team: where an address or number stands, and every answer on record. */
+  addressConsent: AddressConsent;
   /** Admin console table — every Auto Pod at every stage. */
   adminAutoPodsTable: AutoPodTablePage;
   /** Pods console: every free pod and free venue booking with the host's justification, newest first (filters: pod_type, reason, venue_approval_status, is_active, pod_date_time, created_at). */
@@ -56701,6 +57207,8 @@ export type Query = {
   featureFlags: Array<FeatureFlag>;
   featureFlagsTable: FeatureFlagTablePage;
   financeDashboardStats: FinanceDashboardStats;
+  financeDatabase: FinanceDatabase;
+  financeDatabaseRows: FinanceDatabasePage;
   financeSettings: FinanceSettings;
   /** People who follow the given user (their public profiles). */
   followersOf: Array<PublicProfile>;
@@ -57324,6 +57832,12 @@ export type Query = {
   meetingHolidays: Array<MeetingHoliday>;
   /** Bookable slots (others' bookings disabled). Public: signed out (the Earn with Duncit website) every booked slot is disabled. Signed in, pass kind so the user's own other-flow bookings show unavailable; staff pass exclude_meeting_id to keep the meeting being scheduled selectable. */
   meetingSlots: Array<MeetingSlot>;
+  /**
+   * The pictures behind the member app's intro slides (Admin > Login Pages >
+   * Duncit), in slide order: https:// addresses, at most 3. Public: the intro is
+   * shown before anyone signs in. An empty list means the slides have no picture.
+   */
+  memberIntroSlides: Array<Scalars['String']['output']>;
   /** Admin > Membership > Plans > Benefits. */
   membershipBenefits: Array<MembershipBenefit>;
   membershipBenefitsTable: MembershipBenefitTablePage;
@@ -57334,6 +57848,9 @@ export type Query = {
   membershipPlansTable: MembershipPlanTablePage;
   /** The membership pricing screen — mWeb and the native app render this. */
   membershipPricing: MembershipPricing;
+  metaAdCampaignsTable: MetaAdCampaignTablePage;
+  /** Whether Meta ads can be read, per ad account, and when they last were. */
+  metaAdsStatus: MetaAdsStatus;
   /** One mobile application, as mobileApps shows it. Tech/Super admin only. */
   mobileApp: MobileApp;
   /** One application's audit trail, newest first: builds, releases, rollouts, testing, listings, distribution, connections, signing and settings. Tech/Super admin only. */
@@ -58085,6 +58602,13 @@ export type Query = {
   /** The verification log (Tech > Security > Login verifications). SUPER_ADMIN and TECH_MANAGER only. */
   portalSecurityLogsTable: PortalSecurityLogPage;
   post?: Maybe<Post>;
+  postgresBackupSettings: PostgresBackupSettings;
+  postgresBackups: PostgresBackupPage;
+  postgresCopies: PostgresCopyPage;
+  /** The backup or copy that is being made, or the last one. */
+  postgresJob?: Maybe<PostgresJob>;
+  postgresStorage: PostgresStorage;
+  postgresTableSizes: PostgresTableSizePage;
   posts: Array<Post>;
   /**
    * Potential-earnings preview for Create-a-Pod, using the signed-in host's
@@ -58207,6 +58731,9 @@ export type Query = {
    * Flat key/value catalogue for one locale, merged over the default locale so a
    * partially translated locale still returns complete text. Clients merge this
    * over their bundled fallback, so a key missing here still renders.
+   *
+   * With namespaces, only the keys whose first segment is listed ("mweb",
+   * "shell"), so an app downloads its own copy rather than every app’s.
    */
   publicTranslations: Array<TranslationEntry>;
   /**
@@ -58377,6 +58904,10 @@ export type Query = {
   searchCrmLeads: CrmLeadSearchPage;
   /** Club-centric discovery search grouped by upcoming-pod availability. */
   searchDiscovery: SearchResults;
+  /** Check one record type's searches against MongoDB. Reads only. */
+  searchEngineCompare: SearchEngineComparison;
+  /** How the search engine and its indexes are doing. */
+  searchEngineOverview: SearchEngineOverview;
   /** Find something that was said on this line. */
   searchStaffMessages: Array<StaffMessage>;
   /** Type-ahead suggestions across clubs, categories, pods and activities. */
@@ -58951,6 +59482,8 @@ export type Query = {
   strategicMapNetwork: StrategicMapNetwork;
   /** Onboarded hosts, venues or communities with how their nearby list stands. */
   strategicNearbyAnchorsTable: StrategicNearbyAnchorPage;
+  /** The members counted in a list's zone. Managers only; every read is audited. Filters: city, area, booked, selected, bookings, last_booked_at. */
+  strategicNearbyAreaUsersTable: StrategicNearbyAreaUserPage;
   /** Every address the list can be measured from: onboarding, past event venues, CRM and Instagram. Every read is audited. */
   strategicNearbyCentres: StrategicNearbyCentres;
   /** Contact details of one listed record. Every read is audited. */
@@ -59761,6 +60294,11 @@ export type QueryActiveUserStatsArgs = {
 };
 
 
+export type QueryAdAcquisitionReportArgs = {
+  keyword: Scalars['String']['input'];
+};
+
+
 export type QueryAdRequestArgs = {
   id: Scalars['ID']['input'];
 };
@@ -59768,6 +60306,12 @@ export type QueryAdRequestArgs = {
 
 export type QueryAdRequestsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryAddressConsentArgs = {
+  address: Scalars['String']['input'];
+  channel: ConsentAddressChannel;
 };
 
 
@@ -61965,6 +62509,12 @@ export type QueryFeatureFlagsTableArgs = {
 };
 
 
+export type QueryFinanceDatabaseRowsArgs = {
+  query?: InputMaybe<TableQueryInput>;
+  table?: InputMaybe<Scalars['String']['input']>;
+};
+
+
 export type QueryFollowersOfArgs = {
   user_id: Scalars['ID']['input'];
 };
@@ -63416,6 +63966,11 @@ export type QueryMembershipPlansTableArgs = {
 };
 
 
+export type QueryMetaAdCampaignsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
 export type QueryMobileAppArgs = {
   app: AppBuildApp;
 };
@@ -64674,6 +65229,21 @@ export type QueryPostArgs = {
 };
 
 
+export type QueryPostgresBackupsArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryPostgresCopiesArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryPostgresTableSizesArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
 export type QueryPostsArgs = {
   author_id?: InputMaybe<Scalars['ID']['input']>;
 };
@@ -64932,6 +65502,7 @@ export type QueryPublicTeamStructureArgs = {
 
 export type QueryPublicTranslationsArgs = {
   locale: Scalars['String']['input'];
+  namespaces?: InputMaybe<Array<Scalars['String']['input']>>;
 };
 
 
@@ -65236,6 +65807,11 @@ export type QuerySearchCrmLeadsArgs = {
 
 export type QuerySearchDiscoveryArgs = {
   input?: InputMaybe<SearchDiscoveryInput>;
+};
+
+
+export type QuerySearchEngineCompareArgs = {
+  entity: Scalars['String']['input'];
 };
 
 
@@ -66300,6 +66876,12 @@ export type QueryStrategicMapNetworkArgs = {
 export type QueryStrategicNearbyAnchorsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
   type: StrategicType;
+};
+
+
+export type QueryStrategicNearbyAreaUsersTableArgs = {
+  anchor_id: Scalars['ID']['input'];
+  query?: InputMaybe<TableQueryInput>;
 };
 
 
@@ -68319,6 +68901,16 @@ export type RecordBankCheck = {
   status: Scalars['String']['output'];
 };
 
+export type RecordConsentInput = {
+  /** An email address, or a WhatsApp number with its country code. */
+  address: Scalars['String']['input'];
+  agreed: Scalars['Boolean']['input'];
+  channel: ConsentAddressChannel;
+  /** How you know: where, when and what they said. 10 to 500 characters. */
+  proof: Scalars['String']['input'];
+  proof_source: ConsentProofSource;
+};
+
 export type RecordUserContactActionInput = {
   duration_seconds?: InputMaybe<Scalars['Int']['input']>;
   notes?: InputMaybe<Scalars['String']['input']>;
@@ -69304,6 +69896,11 @@ export type RegionTreeNode = {
   sub_label: Scalars['String']['output'];
 };
 
+/**
+ * A signup names ONE way to reach the account: an email with a password, or a
+ * WhatsApp number that answered a code (phone_number, phone_extension and
+ * whatsapp_token together). Older builds send both, which is still accepted.
+ */
 export type RegisterInput = {
   /**
    * Every policy the person ticked in the acceptance dialog.
@@ -69325,23 +69922,24 @@ export type RegisterInput = {
   city?: InputMaybe<Scalars['String']['input']>;
   /** Date of birth. Optional — the age tick below is what signup needs; a birthday given here must clear the minimum age. */
   dob?: InputMaybe<Scalars['String']['input']>;
-  email: Scalars['String']['input'];
+  /** Required, with password, when no WhatsApp proof is sent. */
+  email?: InputMaybe<Scalars['String']['input']>;
   first_name: Scalars['String']['input'];
   last_name?: InputMaybe<Scalars['String']['input']>;
   /** The signup form's marketing box. Marketing email and WhatsApp start OFF unless it is ticked (GDPR opt-in). */
   marketing_opt_in?: InputMaybe<Scalars['Boolean']['input']>;
-  password: Scalars['String']['input'];
+  /** Required, with email, when no WhatsApp proof is sent. */
+  password?: InputMaybe<Scalars['String']['input']>;
   /** The dial code the number belongs to, such as +91. Chosen from a list. */
-  phone_extension: Scalars['String']['input'];
+  phone_extension?: InputMaybe<Scalars['String']['input']>;
   /**
    * The account's phone number — digits only, without the dial code.
    *
-   * Required and unique: it is the second way an account is identified, so a
-   * number already registered fails the signup instead of creating a second
-   * person behind the same phone. Google signup collects it later; this door
-   * asks for it up front.
+   * Unique: it is the second way an account is identified, so a number already
+   * registered fails the signup instead of creating a second person behind the
+   * same phone.
    */
-  phone_number: Scalars['String']['input'];
+  phone_number?: InputMaybe<Scalars['String']['input']>;
   /**
    * A friend's referral code. Optional, and checked before the account is
    * created: a code that does not exist fails the signup rather than quietly
@@ -69362,11 +69960,11 @@ export type RegisterInput = {
   /**
    * The proof that the number above answered, from verifySignupWhatsAppOtp.
    *
-   * Required. Signup does not create an account for a number nobody has replied
-   * on — that is the whole reason the code is asked for before this mutation
+   * Required whenever a number is sent. Signup does not record a number nobody
+   * has replied on — that is why the code is asked for before this mutation
    * rather than on a screen after it, which anything could leave.
    */
-  whatsapp_token: Scalars['String']['input'];
+  whatsapp_token?: InputMaybe<Scalars['String']['input']>;
   zone?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -70090,6 +70688,8 @@ export type ReportStressRunInput = {
  */
 export type ReportTargetType =
   | 'CLUB'
+  /** A gig posted on Gig Jobs. */
+  | 'GIG'
   /** A line in a pod's or club's chat. */
   | 'MESSAGE'
   | 'POD'
@@ -70619,6 +71219,134 @@ export type SearchClubResult = {
 export type SearchDiscoveryInput = {
   category_id?: InputMaybe<Scalars['ID']['input']>;
   query?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** The OpenSearch node this environment uses. */
+export type SearchEngineCluster = {
+  __typename?: 'SearchEngineCluster';
+  /** Whether it answered just now. */
+  available: Scalars['Boolean']['output'];
+  disk_free_bytes?: Maybe<Scalars['Float']['output']>;
+  disk_used_percent?: Maybe<Scalars['Int']['output']>;
+  heap_used_percent?: Maybe<Scalars['Int']['output']>;
+  /** green, yellow or red. */
+  status?: Maybe<Scalars['String']['output']>;
+  version?: Maybe<Scalars['String']['output']>;
+};
+
+/** The same searches asked of OpenSearch and of MongoDB, on pieces of real stored values. The text is never returned. */
+export type SearchEngineComparison = {
+  __typename?: 'SearchEngineComparison';
+  compared: Scalars['Int']['output'];
+  /** Searches where the two did not find the same records. */
+  different: Scalars['Int']['output'];
+  entity: Scalars['String']['output'];
+  extra: Scalars['Int']['output'];
+  missing: Scalars['Int']['output'];
+  mongo_ms: Scalars['Float']['output'];
+  /** Average time of one search. */
+  opensearch_ms: Scalars['Float']['output'];
+};
+
+/** A name with how often it was counted. */
+export type SearchEngineCount = {
+  __typename?: 'SearchEngineCount';
+  count: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+};
+
+/** Records OpenSearch refused, by record type. */
+export type SearchEngineFailure = {
+  __typename?: 'SearchEngineFailure';
+  entity: Scalars['String']['output'];
+  /** Records that are no longer retried by themselves. */
+  gave_up: Scalars['Int']['output'];
+  /** Why the latest one was refused. */
+  last_error: Scalars['String']['output'];
+  records: Scalars['Int']['output'];
+};
+
+/** The index of one record type. */
+export type SearchEngineIndex = {
+  __typename?: 'SearchEngineIndex';
+  built_at?: Maybe<Scalars['String']['output']>;
+  /** Whether an earlier index is kept that can be put back. */
+  can_roll_back: Scalars['Boolean']['output'];
+  checked_at?: Maybe<Scalars['String']['output']>;
+  documents: Scalars['Int']['output'];
+  /** The record type, e.g. Club. */
+  entity: Scalars['String']['output'];
+  last_error?: Maybe<Scalars['String']['output']>;
+  /** Whether searches of this record type are answered by OpenSearch now. */
+  live: Scalars['Boolean']['output'];
+  size_bytes: Scalars['Float']['output'];
+  state: SearchEngineIndexState;
+  /** Records MongoDB held when the two were last compared. */
+  stored: Scalars['Int']['output'];
+  /** A rebuild or a rollback was asked for and has not started. */
+  waiting: Scalars['Boolean']['output'];
+};
+
+export type SearchEngineIndexState =
+  | 'BUILDING'
+  | 'FAILED'
+  | 'READY';
+
+/** How search has done in the server process that answered, since it started. Counts and timings only. */
+export type SearchEngineMetrics = {
+  __typename?: 'SearchEngineMetrics';
+  /** Share of searches answered from the two-second cache, from 0 to 1. */
+  cache_hit_rate: Scalars['Float']['output'];
+  /** Searches that matched more records than one search may return. */
+  capped: Scalars['Int']['output'];
+  /** From 0 to 1. */
+  error_rate: Scalars['Float']['output'];
+  errors: Scalars['Int']['output'];
+  /** Searches nothing matched exactly, answered with near spellings. */
+  near_matches: Scalars['Int']['output'];
+  /** Text searches that ran in MongoDB because their field is not indexed, as Record.field. */
+  not_indexed: Array<SearchEngineCount>;
+  p50_ms: Scalars['Float']['output'];
+  p95_ms: Scalars['Float']['output'];
+  p99_ms: Scalars['Float']['output'];
+  per_minute: Scalars['Float']['output'];
+  searches: Scalars['Int']['output'];
+  since: Scalars['String']['output'];
+  /** The latest slow searches, newest first. */
+  slow: Array<SearchEngineSlowSearch>;
+  /** Searches that found nothing, by record type. */
+  zero_results: Array<SearchEngineCount>;
+};
+
+export type SearchEngineMode =
+  /** Text searches run in MongoDB as they did before OpenSearch: the rollback switch. */
+  | 'MONGO'
+  /** Text searches are answered by OpenSearch. */
+  | 'OPENSEARCH';
+
+export type SearchEngineOverview = {
+  __typename?: 'SearchEngineOverview';
+  cluster: SearchEngineCluster;
+  /** Whether this environment has an OpenSearch at all. False: every search runs in MongoDB. */
+  configured: Scalars['Boolean']['output'];
+  failures: Array<SearchEngineFailure>;
+  indexes: Array<SearchEngineIndex>;
+  metrics: SearchEngineMetrics;
+  mode: SearchEngineMode;
+  /** Seconds since synced_at; the sync reports at least every 10 seconds, so over a minute means it stopped. */
+  sync_age_seconds?: Maybe<Scalars['Int']['output']>;
+  /** When the last change was indexed or the sync last found nothing to do. */
+  synced_at?: Maybe<Scalars['String']['output']>;
+  /** Groups of words a search treats as the same. */
+  synonyms: Array<Array<Scalars['String']['output']>>;
+};
+
+/** One search that took 200 ms or longer. What was typed is never kept. */
+export type SearchEngineSlowSearch = {
+  __typename?: 'SearchEngineSlowSearch';
+  at: Scalars['String']['output'];
+  entity: Scalars['String']['output'];
+  ms: Scalars['Int']['output'];
 };
 
 export type SearchResults = {
@@ -81185,12 +81913,16 @@ export type StrategicNearbyAnchor = {
   __typename?: 'StrategicNearbyAnchor';
   centre_label: Scalars['String']['output'];
   centre_source?: Maybe<StrategicNearbyCentreSource>;
+  /** Zone readiness, 1 to 12; null until counted. */
+  level?: Maybe<Scalars['Int']['output']>;
   location_verified: Scalars['Boolean']['output'];
   radius_km?: Maybe<Scalars['Float']['output']>;
   record: StrategicNearbyRecord;
   refreshed_at?: Maybe<Scalars['String']['output']>;
   status: StrategicNearbyStatus;
   total: Scalars['Int']['output'];
+  /** Members in the zone; null until counted. */
+  users?: Maybe<Scalars['Int']['output']>;
 };
 
 export type StrategicNearbyAnchorPage = {
@@ -81208,6 +81940,56 @@ export type StrategicNearbyAnchorType =
   | 'ECOMM'
   | 'HOST'
   | 'VENUE';
+
+/** How ready the zone inside the radius is: level 1 to 12, decided by the weakest of onboarded hosts, onboarded venues and members against their targets. */
+export type StrategicNearbyArea = {
+  __typename?: 'StrategicNearbyArea';
+  booked_users: Scalars['Int']['output'];
+  city_only_city: Scalars['String']['output'];
+  /** Members who picked the city but no area, so they are not counted as nearby. */
+  city_only_users: Scalars['Int']['output'];
+  counted_at: Scalars['String']['output'];
+  /** Hosts inside the radius who are not onboarded yet. */
+  host_leads: Scalars['Int']['output'];
+  /** Onboarded hosts inside the radius, the record itself included when it is one. */
+  hosts: Scalars['Int']['output'];
+  level: Scalars['Int']['output'];
+  levels: Scalars['Int']['output'];
+  selected_users: Scalars['Int']['output'];
+  target_hosts: Scalars['Int']['output'];
+  target_users: Scalars['Int']['output'];
+  target_venues: Scalars['Int']['output'];
+  /** Members who booked inside the radius or picked an area inside it, each counted once. */
+  users: Scalars['Int']['output'];
+  venue_leads: Scalars['Int']['output'];
+  venues: Scalars['Int']['output'];
+};
+
+/** A member counted in a zone. No phone, email or birthday is returned. */
+export type StrategicNearbyAreaUser = {
+  __typename?: 'StrategicNearbyAreaUser';
+  /** The area picked in the app; empty when none was. */
+  area: Scalars['String']['output'];
+  /** Has booked a pod held inside the radius. */
+  booked: Scalars['Boolean']['output'];
+  /** Bookings of pods held inside the radius. */
+  bookings: Scalars['Int']['output'];
+  city: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  last_booked_at?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  /** Has picked an area inside the radius. */
+  selected: Scalars['Boolean']['output'];
+  username: Scalars['String']['output'];
+};
+
+export type StrategicNearbyAreaUserPage = {
+  __typename?: 'StrategicNearbyAreaUserPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<StrategicNearbyAreaUser>;
+  total: Scalars['Int']['output'];
+};
 
 /** An address a list can be measured from. */
 export type StrategicNearbyCentre = {
@@ -81303,6 +82085,8 @@ export type StrategicNearbyInstagramStatus =
 export type StrategicNearbyMap = {
   __typename?: 'StrategicNearbyMap';
   anchor: StrategicNearbyRecord;
+  /** Null until a list made since the benchmark has counted the zone. */
+  area?: Maybe<StrategicNearbyArea>;
   attempted_at?: Maybe<Scalars['String']['output']>;
   /** Whether the person asking may search, save, import, export and open contacts here. False: they may only read. */
   can_manage: Scalars['Boolean']['output'];
@@ -81493,6 +82277,10 @@ export type StrategicNearbySettings = {
   /** HH:mm in the time zone set in Admin. */
   run_time: Scalars['String']['output'];
   running: Scalars['Boolean']['output'];
+  /** What a zone needs to be fully ready. */
+  target_hosts: Scalars['Int']['output'];
+  target_users: Scalars['Int']['output'];
+  target_venues: Scalars['Int']['output'];
   updated_by: Scalars['String']['output'];
 };
 
@@ -81503,6 +82291,10 @@ export type StrategicNearbySettingsInput = {
   every_days: Scalars['Int']['input'];
   /** HH:mm, 24-hour. */
   run_time: Scalars['String']['input'];
+  /** 1 to 100000. Left out, the saved target stays. */
+  target_hosts?: InputMaybe<Scalars['Int']['input']>;
+  target_users?: InputMaybe<Scalars['Int']['input']>;
+  target_venues?: InputMaybe<Scalars['Int']['input']>;
 };
 
 export type StrategicNearbyShortlist = {
@@ -93141,7 +93933,7 @@ export type WaPreferenceLog = {
   /** The surface the change was made from. Empty on changes made before it was recorded. */
   source: Scalars['String']['output'];
   source_detail: Scalars['String']['output'];
-  /** What the person did: SIGNUP, SETTINGS, SETTINGS_ALL or REPLY_KEYWORD. Empty when not recorded. */
+  /** What the person did: SIGNUP, SETTINGS, SETTINGS_ALL, REPLY_KEYWORD or TEAM_RECORDED. Empty when not recorded. */
   trigger: Scalars['String']['output'];
   user_id?: Maybe<Scalars['ID']['output']>;
   /** The account behind the number, when there is one. */
@@ -95537,7 +96329,11 @@ export type WebsiteStripIcon =
 export type WhatsAppOtpRequestResult = {
   __typename?: 'WhatsAppOtpRequestResult';
   dev_otp?: Maybe<Scalars['String']['output']>;
+  /** ISO instant the code stops working. */
+  expires_at?: Maybe<Scalars['String']['output']>;
   ok: Scalars['Boolean']['output'];
+  /** Seconds to wait before another code can be requested. Grows with each code asked for in a row. */
+  resend_after_seconds?: Maybe<Scalars['Int']['output']>;
 };
 
 export type WhatsappActivity = {

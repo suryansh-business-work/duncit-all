@@ -2,7 +2,7 @@ jest.mock('@services/email/email.service', () => ({ sendEmail: jest.fn().mockRes
 
 import { Types } from 'mongoose';
 import { walletService, nextPayoutDate } from '../../wallet.service';
-import { WalletModel, WalletWithdrawalModel } from '../../wallet.model';
+import { WalletModel, WalletTransactionModel, WalletWithdrawalModel } from '../../wallet.model';
 import { paymentReleaseService } from '@modules/finance/finance/paymentRelease.service';
 import { FinanceSettingsModel } from '@modules/finance/finance/finance.model';
 import { PaymentReleaseModel } from '@modules/finance/finance/paymentRelease.model';
@@ -58,6 +58,16 @@ describe('nextPayoutDate', () => {
 });
 
 describe('wallet credit on pod-payout approval', () => {
+  it('credits a payout that names no release each time, with the usual reason', async () => {
+    const host = await seedHost();
+    await walletService.creditPodPayout(String(host._id), 250.5, {});
+    await walletService.creditPodPayout(String(host._id), 100, {});
+    expect(await WalletTransactionModel.find({ user_id: host._id }).sort({ _id: 1 }).lean()).toMatchObject([
+      { type: 'CREDIT', amount: 250.5, balance_after: 250.5, source: 'POD_COMPLETION', reason: 'Pod completion payout', pod_id: null, release_id: null },
+      { type: 'CREDIT', amount: 100, balance_after: 350.5 },
+    ]);
+  });
+
   it('credits the host wallet once when a HOST_PAYMENT release is approved', async () => {
     const host = await seedHost();
     const pod = await seedPod(host._id);

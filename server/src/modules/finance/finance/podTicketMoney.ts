@@ -3,8 +3,8 @@ import { PaymentModel } from '@modules/finance/payment/payment.model';
 import { roundOffOf } from '@modules/finance/payment/payment.roundoff';
 import { CoinTransactionModel } from '@modules/finance/coin/coin.model';
 import { addOnMoneyOf } from '@modules/venues/venueRental/rentalLines';
+import { round2 } from '@utils/money';
 
-const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 const positive = (n: unknown) => Math.max(0, Number(n) || 0);
 
 /** The fields of a payment the ticket-money rule reads. */

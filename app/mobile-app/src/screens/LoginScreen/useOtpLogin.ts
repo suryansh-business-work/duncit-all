@@ -1,5 +1,10 @@
 import { useCallback, useState } from 'react';
-import { recoveryLookup, type ContactDraft, type PasswordRecoveryChannel } from '@duncit/utils';
+import {
+  recoveryLookup,
+  type ContactDraft,
+  type PasswordRecoveryChannel,
+  type RecoveryHandoff,
+} from '@duncit/utils';
 
 import { useCodeRequest, type CodeRequestOutcome } from '@/hooks/useCodeRequest';
 import { loginWithOtp, requestLoginOtp } from '@/services/auth.service';
@@ -13,6 +18,8 @@ import { loginWithOtp, requestLoginOtp } from '@/services/auth.service';
 export function useOtpLogin(
   onAuthed: (token: string, surveyCompleted: boolean) => void,
   fallbackMessage: string,
+  /** The channel and boxes the step before this one already holds. */
+  initial: Readonly<RecoveryHandoff>,
 ) {
   const [verifying, setVerifying] = useState(false);
 
@@ -24,8 +31,8 @@ export function useOtpLogin(
     [],
   );
 
-  const flow = useCodeRequest(send, fallbackMessage);
-  const { state, advance, fail } = flow;
+  const flow = useCodeRequest(send, fallbackMessage, initial);
+  const { state, fail } = flow;
 
   const submitCode = useCallback(
     async (otp: string) => {
@@ -42,24 +49,15 @@ export function useOtpLogin(
     [fail, onAuthed, state.channel, state.draft],
   );
 
-  const goBack = useCallback(() => {
-    advance((prev) => ({ ...prev, step: 'CHANNEL' }));
-  }, [advance]);
-
   return {
     state,
     error: flow.error,
     notFound: flow.notFound,
     notSent: flow.notSent,
-    expiresInMinutes: flow.expiresInMinutes,
     testCode: flow.testCode,
-    resendIn: flow.resendIn,
+    timer: flow.timer,
     busy: { requesting: flow.requesting, verifying },
-    setChannel: flow.setChannel,
     sendCode: flow.sendCode,
     submitCode,
-    goBack,
   };
 }
-
-export type OtpLogin = ReturnType<typeof useOtpLogin>;

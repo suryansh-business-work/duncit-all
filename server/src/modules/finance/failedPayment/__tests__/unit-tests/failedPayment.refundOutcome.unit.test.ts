@@ -7,7 +7,9 @@ jest.mock('@observability/log', () => ({ logs: { server: { error: jest.fn(), inf
 jest.mock('../../failedPaymentCase.model', () => ({
   FailedPaymentCaseModel: { findById: jest.fn(), findOneAndUpdate: jest.fn(), updateOne: jest.fn() },
 }));
-jest.mock('@modules/finance/payment/payment.model', () => ({ PaymentModel: { findById: jest.fn() } }));
+jest.mock('@modules/finance/payment/payment.model', () => ({ PaymentModel: { findById: jest.fn(), updateOne: jest.fn() } }));
+jest.mock('@utils/mongoTransaction', () => ({ ...jest.requireActual('@utils/mongoTransaction'), withTransaction: (fn: (session: unknown) => unknown) => fn('session') }));
+jest.mock('../../failedPayment.booking', () => ({ bookingFor: jest.fn() }));
 jest.mock('@modules/finance/payment/payment.refundRecord', () => ({ recordPaymentRefund: jest.fn() }));
 jest.mock('@modules/finance/payment/payment.service', () => ({ mailRefund: jest.fn() }));
 jest.mock('@modules/finance/finance/finance.model', () => ({
@@ -23,6 +25,7 @@ import { recordPaymentRefund } from '@modules/finance/payment/payment.refundReco
 import { mailRefund } from '@modules/finance/payment/payment.service';
 import { alertStaff } from '@services/notify/staffAlert';
 import { ticketService } from '@modules/support/ticket/ticket.service';
+import { bookingFor } from '../../failedPayment.booking';
 import { completeRefund, failRefund } from '../../failedPayment.refundOutcome';
 
 const m = (fn: unknown) => fn as jest.Mock;
@@ -58,13 +61,14 @@ beforeEach(() => {
   m(FailedPaymentCaseModel.updateOne).mockResolvedValue({ modifiedCount: 1 });
   m(FailedPaymentCaseModel.findById).mockResolvedValue(processedCase());
   m(PaymentModel.findById).mockResolvedValue(payment);
+  m(bookingFor).mockResolvedValue({ exists: false, bookedRazorpayPaymentId: null });
 });
 
 describe('completeRefund', () => {
   it('records the ledger, resolves the ticket with the refund id and tells the buyer', async () => {
     await completeRefund(CASE_ID, 'rfnd_1', 'WEBHOOK');
 
-    expect(recordPaymentRefund).toHaveBeenCalledWith(payment, 499, expect.any(String), FINANCE_USER_ID, 'rfnd_1');
+    expect(recordPaymentRefund).toHaveBeenCalledWith(payment, 499, expect.any(String), FINANCE_USER_ID, 'rfnd_1', 'session');
     expect(ticketService.systemResolve).toHaveBeenCalledWith(
       TICKET_ID,
       FINANCE_USER_ID,
@@ -87,7 +91,7 @@ describe('completeRefund', () => {
 
     await completeRefund(CASE_ID, 'rfnd_1', 'SERVER');
 
-    expect(recordPaymentRefund).toHaveBeenCalledWith(payment, 499, expect.any(String), 'SYSTEM', 'rfnd_1');
+    expect(recordPaymentRefund).toHaveBeenCalledWith(payment, 499, expect.any(String), 'SYSTEM', 'rfnd_1', 'session');
     expect(ticketService.systemResolve).toHaveBeenCalledWith(TICKET_ID, BUYER_ID, expect.stringContaining('rfnd_1'));
     expect(mailRefund).toHaveBeenCalledWith(payment, expect.any(String));
   });
@@ -107,23 +111,24 @@ describe('completeRefund', () => {
     expect(mailRefund).not.toHaveBeenCalled();
   });
 
-  it('stamps the ledger only when it wins the finance_recorded flag', async () => {
-    m(FailedPaymentCaseModel.updateOne).mockImplementation(async (filter: Record<string, unknown>) =>
-      'refund.finance_recorded' in filter ? { modifiedCount: 0 } : { modifiedCount: 1 }
-    );
-    await completeRefund(CASE_ID, 'rfnd_1', 'SYSTEM');
-    expect(recordPaymentRefund).not.toHaveBeenCalled();
-    // The rest of the completion still happens.
-    expect(ticketService.systemResolve).toHaveBeenCalledTimes(1);
+  it('tells nobody when the payment could not be stamped: the case stays pending and is completed again', async () => {
+    m(recordPaymentRefund).mockRejectedValueOnce(new Error('db down'));
+    await expect(completeRefund(CASE_ID, 'rfnd_1', 'SYSTEM')).rejects.toThrow('db down');
+    expect(ticketService.systemResolve).not.toHaveBeenCalled();
+    expect(mailRefund).not.toHaveBeenCalled();
   });
 
-  it('releases the ledger flag when the stamp fails, so a later pass retries it', async () => {
-    m(recordPaymentRefund).mockRejectedValueOnce(new Error('db down'));
+  it('keeps only the refund id on a payment that was booked with another capture', async () => {
+    m(bookingFor).mockResolvedValue({ exists: true, bookedRazorpayPaymentId: 'pay_booked' });
     await completeRefund(CASE_ID, 'rfnd_1', 'SYSTEM');
-    expect(FailedPaymentCaseModel.updateOne).toHaveBeenCalledWith(
-      { _id: CASE_ID },
-      { $set: { 'refund.finance_recorded': false } }
+    expect(recordPaymentRefund).not.toHaveBeenCalled();
+    expect(PaymentModel.updateOne).toHaveBeenCalledWith(
+      { _id: 'pdoc' },
+      { $addToSet: { 'metadata.razorpay_refund_ids': 'rfnd_1' } },
+      { session: 'session' }
     );
+    // The buyer is still told their second payment came back.
+    expect(mailRefund).toHaveBeenCalledTimes(1);
   });
 
   it('still completes when the ticket cannot be updated', async () => {

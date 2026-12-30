@@ -244,6 +244,13 @@ export const HOSTNAME_LABEL = /^(?!-)[a-z\d-]{1,63}(?<!-)$/i;
 const MAX_HOSTNAME = 253;
 
 /**
+ * Only the characters a phone number is written with: digits, "+", spaces,
+ * brackets and dashes. It says what somebody is typing into a box that takes a
+ * number or an email, not whether the number is real (PHONE_INTL does that).
+ */
+export const PHONE_TYPING = /^[+\d\s()-]+$/;
+
+/**
  * Keep only the digits in a string.
  *
  * The rule behind every number-only box: a phone field is typed into, pasted
@@ -699,6 +706,14 @@ export const isSlackChannel = (v) => SLACK_CHANNEL.test(v);
 export const VENUE_TABLE_LABEL = /^[A-Za-z0-9][A-Za-z0-9 _-]*$/;
 /** Table-name shape check. */
 export const isVenueTableLabel = (v) => VENUE_TABLE_LABEL.test(v);
+
+/**
+ * The name a person gives a copy of a database: small letters, digits and `_`, 40 at
+ * most, starting with a letter or digit. One bounded class — linear.
+ */
+export const DATABASE_COPY_NAME = /^[a-z0-9][a-z0-9_]{0,39}$/;
+/** Copy-name shape check. Trim before calling it. */
+export const isDatabaseCopyName = (v) => DATABASE_COPY_NAME.test(v);
 
 /**
  * What separates one word from the next in any script: everything that is not a letter,

@@ -49,6 +49,8 @@ interface Props {
   selectedId: string | null;
   onSelect: (id: string) => void;
   onFailed: () => void;
+  /** Fills the radius circle instead of the centre's colour. */
+  areaColor?: string;
 }
 
 /** Google's map in a frame of its own. A press on a crowded pin asks which partner is meant. */
@@ -61,6 +63,7 @@ export function MapView({
   selectedId,
   onSelect,
   onFailed,
+  areaColor,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const page = useRef<WebView>(null);
@@ -97,9 +100,9 @@ export function MapView({
       radiusKm,
       bounds,
       pins,
-      colors: MAP_COLORS,
+      colors: { ...MAP_COLORS, area: areaColor },
     });
-  }, [apiKey, lat, lng, name, pins, radiusKm]);
+  }, [apiKey, lat, lng, name, pins, radiusKm, areaColor]);
 
   const run = (script: string) => page.current?.injectJavaScript(script);
   useEffect(() => {

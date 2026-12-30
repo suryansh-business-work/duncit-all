@@ -1,3 +1,4 @@
+import { roundAmount as round2 } from '@utils/money';
 /**
  * What a rental owes once its outcome is known — to the guest, to the venue and
  * to Duncit. Pure, so every path that closes a booking (a venue's mark, the
@@ -46,8 +47,6 @@ export interface OutcomeMoney {
   commission_amount: number;
   damage_claim: number;
 }
-
-const round2 = (n: number) => Math.round(n * 100) / 100;
 
 export function settleRentalOutcome(
   booking: OutcomeBooking,

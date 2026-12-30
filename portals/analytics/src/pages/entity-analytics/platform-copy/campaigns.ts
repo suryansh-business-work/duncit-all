@@ -94,6 +94,7 @@ export const CAMPAIGNS_COPY: PageCopy = {
       MISSING_VARIABLE: 'analytics.slice.cmpMissingVariable',
       DUPLICATE: 'analytics.slice.cmpDuplicate',
       OPTED_OUT: 'analytics.slice.cmpOptedOut',
+      NO_CONSENT: 'analytics.slice.cmpNoConsent',
       DO_NOT_CAMPAIGN: 'analytics.slice.cmpDoNotCampaign',
       WEEKLY_CAP: 'analytics.slice.cmpWeeklyCap',
       RECENTLY_MESSAGED: 'analytics.slice.cmpRecentlyMessaged',

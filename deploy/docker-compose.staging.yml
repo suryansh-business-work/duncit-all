@@ -19,6 +19,12 @@ services:
       - /opt/duncit-staging/whisper.env
       # MEETING_WORKER_SECRET, shared with the `meeting-worker` service below (written by the deploy).
       - /opt/duncit-staging/meeting-worker.env
+      # OPENSEARCH_*, made on this host by infra/opensearch/setup.sh. Without it every search stays in MongoDB.
+      - path: /opt/duncit-staging/opensearch.env
+        required: false
+      # POSTGRES_URL and POSTGRES_MIGRATE_URL, made on this host by infra/postgres/setup.sh. Without them nothing is copied.
+      - path: /opt/duncit-staging/postgres.env
+        required: false
     environment:
       # Ship backend logs to the shared SignOz collector, tagged as staging.
       OTEL_EXPORTER_OTLP_ENDPOINT: http://signoz-otel-collector:4318

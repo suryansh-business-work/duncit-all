@@ -83,7 +83,8 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
     // reached: pod challenges, a host's previews, message preferences, uploads,
     // the member's own bookings, onboarding meetings and lookups, and the
     // studio's banner kit, a brand's change log, Discover nearby's location and the
-    // studio apps' store links (Get the app), and a Learnings video's subtitles.
+    // studio apps' store links (Get the app), a Learnings video's subtitles and
+    // the slides a first visit sees before signing in.
     new Set([
       'QUERY:accountDeletionSettings',
       'QUERY:activeSurveyFor',
@@ -93,6 +94,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:location',
       'QUERY:locationLaunchStatus',
       'QUERY:meetingSlots',
+      'QUERY:memberIntroSlides',
       'QUERY:myHostPayouts',
       'QUERY:myMeeting',
       'QUERY:myMeetings',
@@ -273,6 +275,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'MUTATION:retryStrategicResearch',
       'MUTATION:syncStrategicCrm',
       // Every lead's Nearby tab (Onboarding › Strategic Onboarding), on the portal and in the CRM app.
+      'QUERY:strategicNearbyAreaUsersTable',
       'QUERY:strategicNearbyCentres',
       'QUERY:strategicNearbyContact',
       'QUERY:strategicNearbyForLead',
@@ -538,6 +541,11 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:podsTable',
       'QUERY:publicFinanceSettings',
     ]),
+  ],
+  [
+    'marketing',
+    // Campaigns › Consent looks up and records a yes to marketing, which Communications' module keeps.
+    new Set(['MUTATION:recordAddressConsent', 'QUERY:addressConsent']),
   ],
   [
     'mcp',

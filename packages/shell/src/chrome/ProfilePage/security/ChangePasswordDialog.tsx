@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { useMutation } from '@apollo/client/react';
 import { Alert, Dialog, DialogContent, DialogTitle, Link, Stack, Typography } from '@mui/material';
+import { OtpExpiry, useOtpTimer } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
-import { parseApiError } from '@duncit/utils';
+import { parseApiError, type OtpAnswer } from '@duncit/utils';
 import { useTranslation } from '../../../i18n/useTranslation';
 import { CHANGE_PASSWORD_WITH_OTP, REQUEST_PASSWORD_CHANGE_OTP } from '../queries';
 import {
@@ -31,7 +32,8 @@ export function ChangePasswordDialog({ open, hasPassword, onClose, onChanged }: 
   const [step, setStep] = useState<1 | 2>(1);
   const [currentPassword, setCurrentPassword] = useState('');
   const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
-  const [requestOtp, { loading: requesting }] = useMutation(REQUEST_PASSWORD_CHANGE_OTP);
+  const timer = useOtpTimer();
+  const [requestOtp, { loading: requesting }] = useMutation<{ requestPasswordChangeOtp: OtpAnswer }>(REQUEST_PASSWORD_CHANGE_OTP);
   const [changePassword, { loading: changing }] = useMutation(CHANGE_PASSWORD_WITH_OTP);
 
   const close = () => {
@@ -44,10 +46,18 @@ export function ChangePasswordDialog({ open, hasPassword, onClose, onChanged }: 
   // An empty password is the create path: the server reads "none sent" as an
   // account that has no password, never as a wrong one.
   const sendOtp = async (password: string) => {
-    await requestOtp({ variables: { input: password ? { current_password: password } : {} } });
+    let next = { ok: true, text: t('shell.profile.security.codeSent') };
+    try {
+      const res = await requestOtp({ variables: { input: password ? { current_password: password } : {} } });
+      timer.sent(res.data?.requestPasswordChangeOtp);
+    } catch (e) {
+      // "Too soon": the code already emailed still works, so its box opens all the same.
+      if (!timer.refused(e)) throw e;
+      next = { ok: false, text: parseApiError(e, t('shell.profile.genericError')) };
+    }
     setCurrentPassword(password);
     setStep(2);
-    setNotice({ ok: true, text: t('shell.profile.security.codeSent') });
+    setNotice(next);
   };
 
   const handleRequest = async (values: CurrentPasswordValues) => {
@@ -58,15 +68,11 @@ export function ChangePasswordDialog({ open, hasPassword, onClose, onChanged }: 
     }
   };
 
-  const handleCreateCode = () => {
+  const send = (password: string) => {
     setNotice(null);
-    sendOtp('').catch((e) => setNotice({ ok: false, text: parseApiError(e, t('shell.profile.genericError')) }));
-  };
-
-  const handleResend = () => {
-    sendOtp(currentPassword).catch((e) =>
-      setNotice({ ok: false, text: parseApiError(e, t('shell.profile.genericError')) }),
-    );
+    sendOtp(password).catch((e) => {
+      setNotice({ ok: false, text: parseApiError(e, t('shell.profile.genericError')) });
+    });
   };
 
   const handleChange = async (values: NewPasswordValues) => {
@@ -110,7 +116,7 @@ export function ChangePasswordDialog({ open, hasPassword, onClose, onChanged }: 
               <DuncitButton
                 variant="contained"
                 disabled={requesting}
-                onClick={handleCreateCode}
+                onClick={() => send('')}
                 data-testid="change-password-send-code"
               >
                 {requesting ? t('shell.profile.security.sendingCode') : t('shell.profile.security.sendCode')}
@@ -120,17 +126,18 @@ export function ChangePasswordDialog({ open, hasPassword, onClose, onChanged }: 
           {step === 2 && (
             <>
               <NewPasswordForm loading={changing} onSubmit={handleChange} />
+              <OtpExpiry clock={timer.clock} />
               <Typography variant="body2" sx={{ color: 'text.secondary', textAlign: 'center' }}>
                 {t('shell.profile.security.noCode')}{' '}
                 <Link
                   data-testid="change-password-resend"
                   component="button"
                   type="button"
-                  onClick={handleResend}
-                  disabled={requesting}
+                  onClick={() => send(currentPassword)}
+                  disabled={requesting || timer.waiting}
                   underline="hover"
                 >
-                  {t('shell.profile.security.resendCode')}
+                  {timer.resendText(t('shell.profile.security.resendCode'))}
                 </Link>
               </Typography>
             </>

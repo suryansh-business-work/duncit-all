@@ -1,6 +1,7 @@
 import { useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Alert, Stack, Typography } from '@mui/material';
+import { Alert, Link, Stack, Typography } from '@mui/material';
+import { OtpExpiry, type OtpTimerView } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 import type { ContactChangeLabels } from '@duncit/utils';
 import RhfTextField from '../../../forms/components/RhfTextField';
@@ -13,6 +14,10 @@ interface Props {
   /** Echoed back only while no transport is wired for this channel. */
   testCode: string | null;
   busy: boolean;
+  /** How long the code still works, and how long until another may be asked for. */
+  timer: OtpTimerView;
+  resending: boolean;
+  onResend: () => void;
   onVerify: (otp: string) => void;
   onEditValue: () => void;
 }
@@ -31,6 +36,9 @@ export default function ContactOtpStep({
   sentTo,
   testCode,
   busy,
+  timer,
+  resending,
+  onResend,
   onVerify,
   onEditValue,
 }: Readonly<Props>) {
@@ -64,6 +72,20 @@ export default function ContactOtpStep({
           autoFocus
           slotProps={{ inputLabel: { shrink: true }, htmlInput: otpInput }}
         />
+        <Stack direction="row" spacing={1} sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
+          <OtpExpiry clock={timer.clock} />
+          <Link
+            data-testid="contact-change-resend"
+            component="button"
+            type="button"
+            onClick={onResend}
+            disabled={resending || timer.waiting}
+            underline="hover"
+            variant="body2"
+          >
+            {resending ? labels.sending : timer.resendText(labels.resend)}
+          </Link>
+        </Stack>
         <Stack direction="row" spacing={1}>
           <DuncitButton
             data-testid="contact-change-edit"

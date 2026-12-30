@@ -1,3 +1,4 @@
+import { agreedAddresses } from '@modules/content/marketingConsent/agreedAddresses';
 import { mailPreferenceService } from '@modules/content/mailPreference/mailPreference.service';
 import { latestEmailChecks, type EmailCheck } from '../../crmAudience/crmAudience.lookups';
 import { EmailCampaignRecipientModel } from '../../emailCampaignRecipient.model';
@@ -10,7 +11,7 @@ import { askInChunks, heldBy, skipped, type Planned, type ReachPlan, type Skippe
 export interface EmailReachOptions {
   isExcluded: IsExcluded;
   byHand: ByHand;
-  settings: Pick<CampaignSettings, 'email_cap_count' | 'email_cap_days'>;
+  settings: Pick<CampaignSettings, 'email_cap_count' | 'email_cap_days'> & Partial<Pick<CampaignSettings, 'require_consent'>>;
   /** The campaign being sent: its own messages are not what the limit counts. */
   campaign_id?: string;
 }
@@ -68,14 +69,16 @@ export async function emailPlan(people: readonly CampaignPerson[], options: Emai
     else wanted.set(found.address, found);
   }
   const addresses = [...wanted.keys()];
-  const [out, capped] = await Promise.all([
+  const [out, capped, agreed] = await Promise.all([
     askInChunks(addresses, async (chunk) => (await mailPreferenceService.allowedRecipients(chunk, 'marketing')).suppressed),
     cappedAddresses(addresses, options),
+    options.settings.require_consent ? agreedAddresses('EMAIL', addresses) : null,
   ]);
   const optedOut = new Set(out);
   const send: Planned[] = [];
   for (const planned of wanted.values()) {
     if (optedOut.has(planned.address)) skip.push({ ...planned, reason: 'OPTED_OUT' });
+    else if (agreed && !agreed.has(planned.address)) skip.push({ ...planned, reason: 'NO_CONSENT' });
     else if (capped.has(planned.address) && !byHand.isForced(planned.person)) skip.push({ ...planned, reason: 'RECENTLY_MESSAGED' });
     else send.push(planned);
   }

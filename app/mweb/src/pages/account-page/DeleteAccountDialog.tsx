@@ -15,6 +15,7 @@ import {
   Typography,
 } from '@mui/material';
 import { DeleteAccountForm, type DeleteAccountValues } from '../../forms/delete-account';
+import { OtpExpiry, type OtpTimerView } from '@duncit/app-settings';
 import { parseApiError } from '../../utils/parseApiError';
 import {
   REQUEST_ACCOUNT_DELETION_OTP,
@@ -26,6 +27,10 @@ import { useTranslation } from '../../i18n/useTranslation';
 interface Props {
   open: boolean;
   onClose: () => void;
+  /** Started by the parent, which sent the first code. */
+  timer: OtpTimerView;
+  /** The account has no address: the code went to WhatsApp. */
+  byWhatsapp?: boolean;
   /** Hands the filed request up: the parent tells the member the date on it,
    * then signs them out. */
   onSubmitted: (request: PendingRequest) => void;
@@ -33,22 +38,37 @@ interface Props {
 
 /**
  * The code step of the deletion flow — the warning lives in the parent
- * ConfirmDialog, which emails the code before opening this.
+ * ConfirmDialog, which sends the code before opening this.
  *
  * Submitting FILES a request; it does not delete. The copy says so, because a
  * dialog that still said "permanently delete" would be describing something
  * that no longer happens here.
  */
-export default function DeleteAccountDialog({ open, onClose, onSubmitted }: Readonly<Props>) {
+export default function DeleteAccountDialog({
+  open,
+  onClose,
+  timer,
+  byWhatsapp = false,
+  onSubmitted,
+}: Readonly<Props>) {
   const { t } = useTranslation();
-  const [info, setInfo] = useState<string | null>(t('mweb.account.deletion.otpSent'));
+  const sentNote = byWhatsapp ? 'mweb.account.deletion.otpSentWhatsapp' : 'mweb.account.deletion.otpSent';
+  // What a resend answered; until then the note says where the first code went.
+  const [answer, setAnswer] = useState<string | null>(null);
+  const info = answer ?? t(sentNote);
   const [requestOtp, { loading: requesting }] = useMutation<any>(REQUEST_ACCOUNT_DELETION_OTP);
   const [submitRequest, { loading: submitting }] = useMutation<any>(SUBMIT_ACCOUNT_DELETION_REQUEST);
 
   const handleResend = () => {
     requestOtp()
-      .then(() => setInfo(t('mweb.account.deletion.otpSent')))
-      .catch((e) => setInfo(parseApiError(e)));
+      .then((res) => {
+        timer.sent(res.data?.requestAccountDeletionOtp);
+        setAnswer(t(sentNote));
+      })
+      .catch((e) => {
+        timer.refused(e);
+        setAnswer(parseApiError(e));
+      });
   };
 
   const handleSubmit = async (values: DeleteAccountValues) => {
@@ -72,13 +92,14 @@ export default function DeleteAccountDialog({ open, onClose, onSubmitted }: Read
       <DialogTitle data-testid="delete-account-dialog-title">{t('mweb.account.deletion.action')}</DialogTitle>
       <DialogContent dividers>
         <Stack spacing={1.5}>
-          {info && <Alert data-testid="delete-account-info" severity="info">{info}</Alert>}
+          <Alert data-testid="delete-account-info" severity="info">{info}</Alert>
           <Typography variant="body2" sx={{
             color: "text.secondary"
           }}>
             {t('mweb.account.deletion.otpIntro')}
           </Typography>
-          <DeleteAccountForm loading={submitting} onSubmit={handleSubmit} />
+          <DeleteAccountForm loading={submitting} byWhatsapp={byWhatsapp} onSubmit={handleSubmit} />
+          <OtpExpiry clock={timer.clock} />
           <Typography
             variant="body2"
             sx={{
@@ -91,12 +112,12 @@ export default function DeleteAccountDialog({ open, onClose, onSubmitted }: Read
               component="button"
               type="button"
               onClick={handleResend}
-              disabled={requesting}
+              disabled={requesting || timer.waiting}
               underline="hover"
             >
               {requesting
                 ? t('mweb.account.deletion.resending')
-                : t('mweb.account.deletion.resend')}
+                : timer.resendText(t('mweb.account.deletion.resend'))}
             </Link>
           </Typography>
         </Stack>

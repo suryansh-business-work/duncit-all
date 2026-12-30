@@ -1,11 +1,12 @@
 import crypto from 'node:crypto';
-import { Types } from 'mongoose';
+import { Types, type ClientSession } from 'mongoose';
 import { GraphQLError } from 'graphql';
 import { logs } from '@observability/log';
+import { withTransaction } from '@utils/mongoTransaction';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { razorpaySearchAlso } from '@modules/finance/payment/payment.razorpaySearch';
 import { ProductOrderModel, type IProductOrder } from '@modules/commerce/productOrder/productOrder.model';
-import { issueRefund, retryRefund } from '@modules/commerce/productOrder/productOrder.refund';
+import { claimRefund, retryRefund, sendRefund } from '@modules/commerce/productOrder/productOrder.refund';
 import { notifyReturnUpdate } from '@modules/commerce/productOrder/productOrder.notify';
 import { InventoryProductModel } from '@modules/venues/inventory/inventory.model';
 import { ownedBrandIds } from '@modules/venues/ecommBrand/ecommBrand.model';
@@ -18,6 +19,7 @@ import {
 } from './podShopReturn.model';
 import { RETURN_STATUS_WORDS, returnableLines, type ReturnableLine } from './podShopReturn.rules';
 import { bookPodShopReturnPickup } from './podShopReturn.pickup';
+import { roundAmount as round2 } from '@utils/money';
 
 /**
  * Pod-shop returns, end to end: the buyer asks (mWeb / app), the brand
@@ -49,7 +51,6 @@ function notFound(): never {
 }
 
 const newReturnNo = () => `RET-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
-const round2 = (n: number) => Math.round(n * 100) / 100;
 
 export const toReturnPub = (r: IPodShopReturn) => ({
   id: String(r._id),
@@ -171,6 +172,42 @@ function claimDecision(ret: IPodShopReturn, status: 'APPROVED' | 'REJECTED', not
   );
 }
 
+/** Everything a return gives back: its goods, at the prices the order recorded. */
+export const returnRefundRequest = (ret: IPodShopReturn) => ({
+  paymentId: ret.payment_id,
+  gross: ret.gross,
+  receipt: ret.return_no,
+  reason: `Return ${ret.return_no} on order ${ret.order_no}`,
+  initiatedBy: 'POD_SHOP_RETURN',
+});
+
+/** Units asked per line, summed: two entries for one line cannot slip past the limit together. */
+function unitsAsked(items: ReturnRequestInput['items']) {
+  const asked = new Map<string, number>();
+  for (const want of items) {
+    const key = `${want.product_id}|${want.variant_id ?? ''}`;
+    asked.set(key, (asked.get(key) ?? 0) + Math.floor(Number(want.qty) || 0));
+  }
+  return asked;
+}
+
+/** Refuse units that are not on the order, past their window, or on another return already. */
+async function assertReturnable(order: IProductOrder, asked: Map<string, number>, session?: ClientSession) {
+  const existing = await PodShopReturnModel.find({ order_id: order._id })
+    .select('items status')
+    .session(session ?? null)
+    .lean();
+  const lines = new Map(
+    returnableLines(order, existing).map((l): [string, ReturnableLine] => [`${l.product_id}|${l.variant_id}`, l])
+  );
+  for (const [key, qty] of asked) {
+    const line = lines.get(key);
+    if (!line || qty > line.returnable_qty) {
+      bad(line?.returnable_until ? 'The return window for this item has closed, or it is already being returned' : 'This item cannot be returned');
+    }
+  }
+}
+
 /** Group the requested units by brand — one return per brand, since each brand decides its own. */
 function splitByBrand(order: IProductOrder, asked: Map<string, number>) {
   const groups = new Map<string, IPodShopReturnItem[]>();
@@ -204,27 +241,14 @@ export const podShopReturnService = {
     if (!order || String(order.buyer_id) !== userId || order.channel !== 'POD_SHOP') {
       throw new GraphQLError('Order not found', { extensions: { code: 'NOT_FOUND' } });
     }
-    const existing = await PodShopReturnModel.find({ order_id: order._id }).select('items status').lean();
-    const lines = new Map(
-      returnableLines(order, existing).map((l): [string, ReturnableLine] => [`${l.product_id}|${l.variant_id}`, l])
-    );
-    // Units asked per line, summed: two entries for one line cannot slip past the limit together.
-    const asked = new Map<string, number>();
-    for (const want of input.items) {
-      const key = `${want.product_id}|${want.variant_id ?? ''}`;
-      asked.set(key, (asked.get(key) ?? 0) + Math.floor(Number(want.qty) || 0));
-    }
-    for (const [key, qty] of asked) {
-      const line = lines.get(key);
-      if (!line || qty > line.returnable_qty) {
-        bad(line?.returnable_until ? 'The return window for this item has closed, or it is already being returned' : 'This item cannot be returned');
-      }
-    }
+    const asked = unitsAsked(input.items);
     const groups = splitByBrand(order, asked);
-    if (groups.size === 0) bad('Pick at least one item to return');
-    const created: IPodShopReturn[] = [];
-    for (const [brand, items] of groups) {
-      const ret = await PodShopReturnModel.create({
+    const created = await withTransaction(async (session) => {
+      // Two requests for one order meet on this write: the second then counts the first one's units.
+      await ProductOrderModel.updateOne({ _id: order._id }, { $inc: { returns_rev: 1 } }, { session });
+      await assertReturnable(order, asked, session);
+      if (groups.size === 0) bad('Pick at least one item to return');
+      const rows = [...groups].map(([brand, items]) => ({
         return_no: newReturnNo(),
         order_id: order._id,
         order_no: order.order_no,
@@ -237,11 +261,17 @@ export const podShopReturnService = {
         reason: reason.slice(0, 200),
         comments: String(input.comments ?? '').trim().slice(0, 2000),
         gross: round2(items.reduce((s, i) => s + i.unit_cost * i.qty, 0)),
-        events: [{ status: 'REQUESTED', note: reason.slice(0, 1000), by: 'Buyer', at: new Date() }],
-      });
-      created.push(ret);
+        events: [{ status: 'REQUESTED' as const, note: reason.slice(0, 1000), by: 'Buyer', at: new Date() }],
+      }));
+      return PodShopReturnModel.create(rows, { session, ordered: true });
+    });
+    for (const ret of created) {
       await tellBuyer(ret);
-      logs.server.info('podShopReturn', 'request', { return_no: ret.return_no, order_no: order.order_no, brand });
+      logs.server.info('podShopReturn', 'request', {
+        return_no: ret.return_no,
+        order_no: order.order_no,
+        brand: ret.brand_ids.map(String).join(),
+      });
     }
     return created.map(toReturnPub);
   },
@@ -325,41 +355,31 @@ export const podShopReturnService = {
   async refund(actor: ReturnActor, id: string) {
     const ret = await loadFor(actor, id);
     if (ret.status !== 'RECEIVED') bad('Refund once the goods are back at the pickup address');
-    const claimed = await PodShopReturnModel.updateOne(
-      { _id: ret._id, status: 'RECEIVED', 'refund.status': '' },
-      { $set: { 'refund.status': 'PENDING' } }
-    );
-    if (claimed.modifiedCount === 0) bad('This refund is already on its way');
-    ret.refund.status = '';
-    for (const item of ret.items) {
-      await InventoryProductModel.updateOne({ _id: item.product_id }, { $inc: { inventory_count: item.qty } });
-    }
-    await issueRefund(ret, {
-      paymentId: ret.payment_id,
-      gross: ret.gross,
-      receipt: ret.return_no,
-      reason: `Return ${ret.return_no} on order ${ret.order_no}`,
-      initiatedBy: 'POD_SHOP_RETURN',
+    // The status, the shelf and the refund move together: a crash leaves the return as it was, or a refund the sweep can send.
+    const refunding = await withTransaction(async (session) => {
+      const moved = await PodShopReturnModel.findOneAndUpdate(
+        { _id: ret._id, status: 'RECEIVED', 'refund.status': '' },
+        {
+          $set: { status: 'REFUNDED' },
+          $push: { events: { status: 'REFUNDED', note: 'Refund started', by: actor.label, at: new Date() } },
+        },
+        { new: true, session }
+      );
+      if (!moved) return bad('This refund is already on its way');
+      for (const item of moved.items) {
+        await InventoryProductModel.updateOne({ _id: item.product_id }, { $inc: { inventory_count: item.qty } }, { session });
+      }
+      await claimRefund(moved, returnRefundRequest(moved), PodShopReturnModel, session);
+      return moved;
     });
-    move(ret, 'REFUNDED', `Refund ${ret.refund.status}`, actor.label);
-    await ret.save();
-    await tellBuyer(ret);
-    return toReturnPub(ret);
+    await sendRefund(refunding, returnRefundRequest(refunding), PodShopReturnModel);
+    await tellBuyer(refunding);
+    return toReturnPub(refunding);
   },
 
   async retryRefund(actor: ReturnActor, id: string) {
     const ret = await loadFor(actor, id);
-    await retryRefund(
-      ret,
-      {
-        paymentId: ret.payment_id,
-        gross: ret.gross,
-        receipt: ret.return_no,
-        reason: `Return ${ret.return_no} on order ${ret.order_no}`,
-        initiatedBy: 'POD_SHOP_RETURN',
-      },
-      PodShopReturnModel
-    );
+    await retryRefund(ret, returnRefundRequest(ret), PodShopReturnModel);
     return toReturnPub(ret);
   },
 

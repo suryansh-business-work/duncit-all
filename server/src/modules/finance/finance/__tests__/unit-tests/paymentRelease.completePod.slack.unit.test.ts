@@ -18,9 +18,11 @@ jest.mock('../../paymentRelease.model', () => ({
     findOne: (...a: unknown[]) => releaseFindOne(...a),
     // An ECOMM release already exists, so the seller step adds none.
     exists: async () => true,
-    create: (f: unknown) => releaseCreate(f),
+    insertMany: (rows: unknown[]) => Promise.all(rows.map((row) => releaseCreate(row))),
   },
 }));
+// The model mocks above and below need no database, so neither does the transaction around them.
+jest.mock('@utils/mongoTransaction', () => ({ ...jest.requireActual('@utils/mongoTransaction'), withTransaction: (work: (session: undefined) => unknown) => work(undefined) }));
 jest.mock('@modules/pods/pod/pod.model', () => ({
   isFreePod: () => false,
   PodModel: { findById: async () => pod, updateOne: async () => ({ modifiedCount: 0 }) },

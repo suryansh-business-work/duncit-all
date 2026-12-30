@@ -15,6 +15,7 @@ import {
 } from './payment.invoicePhotos';
 import type { IPayment } from './payment.model';
 import { chargedRoundOff } from './payment.roundoff';
+import { roundAmount as round2 } from '@utils/money';
 
 /**
  * One payment, as an invoice.
@@ -28,8 +29,6 @@ import { chargedRoundOff } from './payment.roundoff';
  * It imports nothing from payment.service, so ticket.service can reach it
  * without pulling the whole payment module in behind it.
  */
-
-const round2 = (n: number) => Math.round(n * 100) / 100;
 
 /** The bill-to address, as lines, from whichever billing block the payment has. */
 export function billingAddressLines(b?: IPayment['billing']): string[] {

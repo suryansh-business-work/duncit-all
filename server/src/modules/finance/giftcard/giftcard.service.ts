@@ -12,12 +12,14 @@ import {
 import { UserModel } from '@modules/access/user/user.model';
 import { settingsService } from '@modules/platform/settings/settings.service';
 import { coinService } from '@modules/finance/coin/coin.service';
+import { explainIssue, explainRedeem, issueGiftCard, redeemGiftCard } from '@modules/finance/ledger/moneyLedger';
 import { getFinanceSettings } from '@modules/finance/finance/finance.model';
 import { sendGiftCardReceivedEmail } from '@services/email/email.service';
 import { whatsappService } from '@modules/platform/whatsapp/whatsapp.service';
 import { emailTranslationVars, recipientLocale } from '@services/email/email-i18n';
 import { getUrlConfigs } from '@config/url-configs';
 import { appDate } from '@utils/app-time';
+import { withTransaction } from '@utils/mongoTransaction';
 
 /** Mongo's duplicate-key error — a unique index rejecting a repeat. */
 const DUPLICATE_KEY = 11000;
@@ -95,65 +97,35 @@ const lineFilter = (paymentId: string, lineIndex: number) => ({
 
 const isDuplicate = (e: unknown) => (e as { code?: number })?.code === DUPLICATE_KEY;
 
-/** The card's ISSUE ledger row. A replay finds it already written, which is fine. */
-async function writeIssueRow(card: IGiftCard, opts: IssueOptions): Promise<void> {
-  try {
-    await GiftCardTransactionModel.create(
-      [
-        {
-          gift_card_id: card._id,
-          code: card.code,
-          user_id: card.purchaser_user_id,
-          type: 'ISSUE',
-          amount: card.initial_amount,
-          balance_after: card.initial_amount,
-          source: 'PURCHASE',
-          payment_id: opts.paymentId,
-        },
-      ],
-      { session: opts.session }
-    );
-  } catch (e) {
-    if (!isDuplicate(e)) throw e;
-  }
-}
-
 /** Create the card at one position with a fresh code. */
-async function createLine(opts: IssueOptions, lineIndex: number, expiresAt: Date): Promise<IGiftCard> {
+function createLine(opts: IssueOptions, lineIndex: number, expiresAt: Date): Promise<IGiftCard> {
   const { facts, session } = opts;
   const purchaserId = new Types.ObjectId(opts.purchaserId);
-  const [card] = await GiftCardModel.create(
-    [
-      {
-        code: generateCode(),
-        purchaser_user_id: purchaserId,
-        recipient_email: facts.recipient_email,
-        recipient_name: facts.recipient_name,
-        message: facts.message,
-        scope_type: facts.scope_type,
-        scope_category_id: facts.scope_category_id
-          ? new Types.ObjectId(facts.scope_category_id)
-          : null,
-        scope_name: facts.scope_name,
-        scope_image_url: facts.scope_image_url,
-        // Older payments were frozen before artwork existed, so their
-        // facts carry none — the card then renders as it always did.
-        scope_image_front_url: facts.scope_image_front_url ?? '',
-        scope_image_back_url: facts.scope_image_back_url ?? '',
-        design_id: facts.design_id ? new Types.ObjectId(facts.design_id) : null,
-        design_name: facts.design_name ?? '',
-        order_id: opts.orderId ? new Types.ObjectId(opts.orderId) : null,
-        initial_amount: facts.amount,
-        balance: facts.amount,
-        status: 'ACTIVE',
-        payment_id: opts.paymentId,
-        line_index: lineIndex,
-        expires_at: expiresAt,
-      },
-    ],
-    { session }
+  return issueGiftCard(
+    {
+      code: generateCode(),
+      purchaser_user_id: purchaserId,
+      recipient_email: facts.recipient_email,
+      recipient_name: facts.recipient_name,
+      message: facts.message,
+      scope_type: facts.scope_type,
+      scope_category_id: facts.scope_category_id ? new Types.ObjectId(facts.scope_category_id) : null,
+      scope_name: facts.scope_name,
+      scope_image_url: facts.scope_image_url,
+      // Older payments were frozen before artwork existed, so their
+      // facts carry none — the card then renders as it always did.
+      scope_image_front_url: facts.scope_image_front_url ?? '',
+      scope_image_back_url: facts.scope_image_back_url ?? '',
+      design_id: facts.design_id ? new Types.ObjectId(facts.design_id) : null,
+      design_name: facts.design_name ?? '',
+      order_id: opts.orderId ? new Types.ObjectId(opts.orderId) : null,
+      initial_amount: facts.amount,
+      payment_id: opts.paymentId,
+      line_index: lineIndex,
+      expires_at: expiresAt,
+    },
+    session
   );
-  return card;
 }
 
 /**
@@ -163,20 +135,16 @@ async function createLine(opts: IssueOptions, lineIndex: number, expiresAt: Date
  */
 async function issueLine(opts: IssueOptions, lineIndex: number, expiresAt: Date): Promise<IGiftCard> {
   for (let attempt = 0; attempt < 3; attempt += 1) {
-    // Sequential by design: a retry must re-read before it writes again.
-    const existing = await GiftCardModel.findOne(lineFilter(opts.paymentId, lineIndex)).session(
-      opts.session ?? null
-    );
-    if (existing) {
-      // A run that died between the card and its ledger row left the row
-      // owed; the write is idempotent per card, so a replay simply settles it.
-      await writeIssueRow(existing, opts);
-      return existing;
-    }
     try {
-      const card = await createLine(opts, lineIndex, expiresAt);
-      await writeIssueRow(card, opts);
-      return card;
+      // Sequential by design: a retry must re-read before it writes again.
+      const existing = await GiftCardModel.findOne(lineFilter(opts.paymentId, lineIndex)).session(
+        opts.session ?? null
+      );
+      if (!existing) return await createLine(opts, lineIndex, expiresAt);
+      // A run that died between the card and its ledger row left the row
+      // owed; it is written once per card, so a replay simply settles it.
+      await explainIssue(existing, opts.session);
+      return existing;
     } catch (e) {
       // Either the code collided (regenerate and retry) or a concurrent
       // replay won this position (the loop re-reads and returns it).
@@ -186,6 +154,16 @@ async function issueLine(opts: IssueOptions, lineIndex: number, expiresAt: Date)
   throw new GraphQLError('The gift card could not be issued', {
     extensions: { code: 'INTERNAL_SERVER_ERROR' },
   });
+}
+
+/** The card this person emptied before, with the row it may still be owed; refuses everybody else. */
+async function redeemedBefore(code: string, uid: Types.ObjectId, session: ClientSession | undefined): Promise<IGiftCard> {
+  const card = await GiftCardModel.findOne({ code }).session(session ?? null);
+  if (!card) throw new GraphQLError('Gift card not found', { extensions: { code: 'NOT_FOUND' } });
+  if (card.status === 'ACTIVE' && isExpired(card)) badInput('This gift card has expired');
+  if (String(card.redeemed_by_user_id) !== String(uid)) badInput('This gift card has already been redeemed');
+  await explainRedeem(card, uid, session);
+  return card;
 }
 
 export const giftcardService = {
@@ -232,67 +210,28 @@ export const giftcardService = {
   /**
    * Convert a card's full value into Duncit Coins for the caller.
    *
-   * The winner is picked by ONE guarded update — two people racing the same
-   * shared code cannot both flip an ACTIVE card. The coin credit that follows
-   * is idempotent per card (the coin ledger's unique gift_card_id guard), and a
-   * retry after a crash between the two writes heals itself: the card already
-   * says "redeemed by me", so the credit is simply attempted again.
+   * The card, the coins and both ledger rows are written in one transaction: a
+   * crash leaves none of them. The winner is picked by one guarded update, so
+   * two people racing the same shared code cannot both empty an ACTIVE card. A
+   * card an older, interrupted redemption left half done still says "redeemed
+   * by me", and gets what it is owed when that person tries again.
    */
   async redeemToCoins(code: string, userId: string) {
     const normalized = normalizeGiftCardCode(code);
     if (!normalized) badInput('That gift card code is not valid');
     const uid = new Types.ObjectId(userId);
 
-    const won = await GiftCardModel.findOneAndUpdate(
-      { code: normalized, status: 'ACTIVE', expires_at: { $gt: new Date() } },
-      {
-        $set: {
-          status: 'REDEEMED',
-          balance: 0,
-          redeemed_by_user_id: uid,
-          redeemed_at: new Date(),
-        },
-      },
-      { new: true }
-    );
-
-    let card = won;
-    if (!card) {
-      const existing = await GiftCardModel.findOne({ code: normalized });
-      if (!existing) {
-        throw new GraphQLError('Gift card not found', { extensions: { code: 'NOT_FOUND' } });
-      }
-      if (existing.status === 'ACTIVE' && isExpired(existing)) {
-        badInput('This gift card has expired');
-      }
-      if (String(existing.redeemed_by_user_id) !== String(uid)) {
-        badInput('This gift card has already been redeemed');
-      }
-      // Redeemed by me before — fall through so an interrupted first attempt
-      // still lands its coin credit (both writes below are idempotent).
-      card = existing;
-    }
-
-    const credited = await coinService.creditForGiftCard({
-      userId,
-      giftCardId: String(card!._id),
-      coins: card!.initial_amount,
-      reason: `Gift card ${card!.code}`,
-    });
-    try {
-      await GiftCardTransactionModel.create({
-        gift_card_id: card!._id,
-        code: card!.code,
-        user_id: uid,
-        type: 'REDEEM',
-        amount: card!.initial_amount,
-        balance_after: 0,
-        source: 'REDEEM_TO_COINS',
-        payment_id: null,
+    const { card, credited } = await withTransaction(async (session) => {
+      const redeemed = (await redeemGiftCard(normalized, uid, session)) ?? (await redeemedBefore(normalized, uid, session));
+      const coins = await coinService.creditForGiftCard({
+        userId,
+        giftCardId: String(redeemed._id),
+        coins: redeemed.initial_amount,
+        reason: `Gift card ${redeemed.code}`,
+        session,
       });
-    } catch (e) {
-      if ((e as { code?: number })?.code !== DUPLICATE_KEY) throw e;
-    }
+      return { card: redeemed, credited: coins };
+    });
 
     return {
       coins_added: credited,

@@ -3,6 +3,7 @@ import { Text } from 'tamagui';
 import { fireAndForget, logs } from '@duncit/logs';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { OtpExpiry } from '@/components/OtpExpiry';
 import { StatusBox } from '@/components/settings-editors/StatusBox';
 import {
   CurrentPasswordForm,
@@ -13,6 +14,7 @@ import {
   CrmAppChangePasswordWithOtpDocument,
   CrmAppRequestPasswordChangeOtpDocument,
 } from '@/graphql/profile';
+import { useOtpTimer } from '@/hooks/useOtpTimer';
 import { useTranslation } from '@/hooks/useTranslation';
 import { TabSheet } from '@/screens/lead/tabs/TabSheet';
 import { gqlRequest } from '@/services/graphql.client';
@@ -37,6 +39,7 @@ export function ChangePasswordSheet({ hasPassword, onClose, onChanged }: Readonl
   const { t } = useTranslation();
   const [step, setStep] = useState<1 | 2>(1);
   const [current, setCurrent] = useState('');
+  const timer = useOtpTimer();
   const [sending, setSending] = useState(false);
   const [codeSent, setCodeSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -48,14 +51,20 @@ export function ChangePasswordSheet({ hasPassword, onClose, onChanged }: Readonl
     setCodeSent(false);
     setSending(true);
     try {
-      await gqlRequest(CrmAppRequestPasswordChangeOtpDocument, {
+      const res = await gqlRequest(CrmAppRequestPasswordChangeOtpDocument, {
         input: password ? { current_password: password } : {},
       });
+      timer.sent(res.requestPasswordChangeOtp);
       setCurrent(password);
       setStep(2);
       setCodeSent(true);
     } catch (err) {
       haptics.error();
+      // "Too soon": the code already emailed still works, so its box opens all the same.
+      if (timer.refused(err)) {
+        setCurrent(password);
+        setStep(2);
+      }
       setError(errorMessage(err, t('shell.profile.genericError')));
     } finally {
       setSending(false);
@@ -132,14 +141,16 @@ export function ChangePasswordSheet({ hasPassword, onClose, onChanged }: Readonl
       {step === 2 ? (
         <>
           <NewPasswordForm onSubmit={change} error={error} />
+          <OtpExpiry clock={timer.clock} />
           <Text color="$muted" textAlign="center">
             {t('shell.profile.security.noCode')}
           </Text>
           <DuncitButton
-            label={t('shell.profile.security.resendCode')}
+            label={timer.resendText(t('shell.profile.security.resendCode'))}
             onPress={() => send(current)}
             variant="ghost"
             loading={sending}
+            disabled={timer.waiting}
             fullWidth
             testID="change-password-resend"
           />

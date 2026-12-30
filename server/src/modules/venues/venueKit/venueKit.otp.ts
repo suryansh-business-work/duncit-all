@@ -1,6 +1,7 @@
 import { GraphQLError } from 'graphql';
 import { OTP_TTL_MINUTES } from '@modules/platform/otp/otp.constants';
-import { OtpChallengeModel, type IOtpChallenge } from '@modules/platform/otp/otp.model';
+import type { IOtpChallenge } from '@modules/platform/otp/otp.model';
+import { otpStore } from '@modules/platform/otp/otp.store';
 import { anyDelivered, otpService, type PhoneOtpRequestResult } from '@modules/platform/otp/otp.service';
 import { validate } from '@utils/validate';
 import {
@@ -48,7 +49,6 @@ function assertCarried(issued: PhoneOtpRequestResult, what: string): void {
 
 /** Different mobiles one proved mailbox may text in an hour — a venue corrects a typo, a script sprays numbers. */
 export const PHONES_PER_EMAIL_PER_HOUR = 3;
-const HOUR_MS = 60 * 60 * 1000;
 
 /**
  * One email proof must not become an open SMS relay: a resend to the SAME
@@ -56,11 +56,7 @@ const HOUR_MS = 60 * 60 * 1000;
  * against the mailbox's hourly allowance.
  */
 async function assertPhoneBudget(email: string, phoneNumber: string): Promise<void> {
-  const numbers: string[] = await OtpChallengeModel.distinct('phone_number', {
-    purpose: 'VENUE_KIT_PHONE',
-    'context.email': email,
-    created_at: { $gt: new Date(Date.now() - HOUR_MS) },
-  });
+  const numbers = await otpStore.numbersAsked('VENUE_KIT_PHONE', email);
   if (numbers.includes(phoneNumber) || numbers.length < PHONES_PER_EMAIL_PER_HOUR) return;
   throw new GraphQLError('Too many different numbers for this email — try again in an hour', {
     extensions: { code: 'TOO_MANY_REQUESTS' },

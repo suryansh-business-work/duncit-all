@@ -83,6 +83,19 @@ const ofList = (doc: IAudienceList): AudienceSnapshot => ({
   excluded: [],
 });
 
+/** A list is on hold while its name says "Do Not Send", however that is spaced or cased. */
+export const isOnHold = (name: string): boolean => name.toLowerCase().split(/[^a-z]+/).join(' ').includes('do not send');
+
+const assertNotOnHold = (name: string): void => {
+  if (isOnHold(name)) throw bad(`"${name}" says Do Not Send, so no campaign can go to it. Rename the list once these people have agreed to hear from you.`, 'audience');
+};
+
+/** Refuse a list on hold. Asked wherever a list turns into people to write to, so a renamed one stops the runs already booked too. */
+export async function assertListSendable(listId: unknown): Promise<void> {
+  const list = Types.ObjectId.isValid(String(listId)) ? await AudienceListModel.findById(listId).select('name').lean<Pick<IAudienceList, 'name'>>() : null;
+  if (list) assertNotOnHold(list.name);
+}
+
 /** An audience as it is now, kept with a campaign: the list may change or go, and the campaign still says who it was for. */
 export async function audienceSnapshot(audience: Pick<CleanAudience, 'list_id' | 'exclude_list_ids'>): Promise<AudienceSnapshot> {
   const ids = [...(audience.list_id ? [audience.list_id] : []), ...audience.exclude_list_ids];
@@ -90,6 +103,7 @@ export async function audienceSnapshot(audience: Pick<CleanAudience, 'list_id' |
   const byId = new Map(docs.map((doc) => [String(doc._id), doc]));
   const list = audience.list_id ? byId.get(audience.list_id) : undefined;
   if (audience.list_id && !list) throw new GraphQLError('Audience list not found', { extensions: { code: 'NOT_FOUND' } });
+  if (list) assertNotOnHold(list.name);
   const excluded = audience.exclude_list_ids.flatMap((id) => {
     const doc = byId.get(id);
     return doc ? [{ list_id: id, name: doc.name }] : [];

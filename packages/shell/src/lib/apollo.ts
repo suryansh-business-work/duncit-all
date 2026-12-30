@@ -8,6 +8,7 @@ import {
 import { setContext } from '@apollo/client/link/context';
 import { onError } from '@apollo/client/link/error';
 import { RetryLink } from '@apollo/client/link/retry';
+import { getMainDefinition } from '@apollo/client/utilities';
 import {
   APP_HEADER,
   NO_REDIS_HEADER,
@@ -96,13 +97,20 @@ export function createApolloClient(options: Readonly<CreateApolloClientOptions>)
   // responses (e.g. the brief 502 window while the API container restarts during
   // a deploy) — so session queries like `me` never surface a hard error.
   // GraphQL-level results (including `me: null`) are NOT network errors, so they
-  // are never retried here.
+  // are never retried here. Only queries are retried.
   const retryLink = new RetryLink({
     delay: { initial: 400, max: 4000, jitter: true },
     attempts: {
       max: 6,
-      retryIf: (error) => {
+      retryIf: (error, operation) => {
         if (!error) return false;
+        // A mutation is never retried: after a transport blip the write may
+        // already have happened, and a second send could repeat a payout or a
+        // notice (mWeb and the native app make the same call).
+        const definition = getMainDefinition(operation.query);
+        if (definition.kind === 'OperationDefinition' && definition.operation === 'mutation') {
+          return false;
+        }
         const status =
           (error as { statusCode?: number; response?: { status?: number } }).statusCode ??
           (error as { response?: { status?: number } }).response?.status;

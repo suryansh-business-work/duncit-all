@@ -196,6 +196,33 @@ describe('LoginScreen — sign in with an emailed code', () => {
     expect(screen.queryByTestId('field-otp')).toBeNull();
   });
 
+  it('opens the code box when a code is already out for that address', async () => {
+    requestLoginCode.mockRejectedValue(
+      Object.assign(new Error('Please wait'), { extensions: { retry_after_seconds: 45 } }),
+    );
+    openCodeForm();
+    fireEvent.changeText(screen.getByTestId('otp-login-email'), 'asha@duncit.com');
+    await act(async () => fireEvent.press(screen.getByTestId('otp-send-code')));
+    expect(screen.getByTestId('field-otp')).toBeOnTheScreen();
+    expect(screen.getByTestId('otp-login-error')).toHaveTextContent(/Please wait/);
+    expect(screen.getByText(/^Resend in 0:4\d$/)).toBeOnTheScreen();
+  });
+
+  it('says it is sending while the code is on its way', async () => {
+    let answer: (value: unknown) => void = () => undefined;
+    requestLoginCode.mockReturnValue(
+      new Promise((resolve) => {
+        answer = resolve;
+      }),
+    );
+    openCodeForm();
+    fireEvent.changeText(screen.getByTestId('otp-login-email'), 'asha@duncit.com');
+    await act(async () => fireEvent.press(screen.getByTestId('otp-send-code')));
+    expect(screen.getByTestId('otp-send-code').props['aria-label']).toMatch(/Sending/);
+    await act(async () => answer({ expires_at: null, resend_after_seconds: 0 }));
+    expect(screen.getByTestId('field-otp')).toBeOnTheScreen();
+  });
+
   it('shows a refused code, offers another address, and goes back to the password', async () => {
     requestLoginCode.mockResolvedValue(undefined);
     signInWithCode.mockRejectedValue(new NoCrmAccessError());

@@ -13,8 +13,7 @@
  */
 import { ExpenseModel } from './expense.model';
 import { buildExpenseFilter, type ExpenseFilter } from './expense.service';
-
-const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
+import { round2 } from '@utils/money';
 
 /** One bar of a breakdown. An empty key is "not attributed to anything". */
 interface Slice {

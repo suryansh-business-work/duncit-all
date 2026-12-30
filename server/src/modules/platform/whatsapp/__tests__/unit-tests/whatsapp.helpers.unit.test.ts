@@ -8,7 +8,7 @@ import { buttonsFor, cachedLinkButton, linkButtonFields, linkButtonOf } from '..
 import { transitionEntityId } from '../../whatsapp.entity';
 import { waEventArity, WA_EVENTS } from '../../whatsapp.events';
 import { mediaFilename } from '../../whatsapp.media';
-import { draftParamCount } from '../../whatsapp.drafts';
+import { draftParamCount, WA_TEMPLATE_DRAFTS } from '../../whatsapp.drafts';
 import { venueImageAssets } from '../../whatsapp.assets';
 
 const url = (over: Record<string, unknown> = {}) => ({ type: 'URL', text: 'Open', url: 'https://mweb.duncit.com/{{1}}', url_param: 1, ...over }) as never;
@@ -118,6 +118,24 @@ describe('draftParamCount', () => {
 
   it('is zero for a body with no placeholders', () => {
     expect(draftParamCount('No variables here')).toBe(0);
+  });
+});
+
+describe('the agreement drafts', () => {
+  it.each(['HOST_VENUE_AGREEMENT', 'VENUE_BOOKING_AGREEMENT'])('%s is a body Meta takes, and its sample is that body filled in', (key) => {
+    const { body, sample } = WA_TEMPLATE_DRAFTS[key];
+    const event = WA_EVENTS.find((one) => one.key === key);
+    // Every value once, in the registry's order, none at an edge and no two side by side.
+    expect([...body.matchAll(/\{\{(\d+)\}\}/g)].map((match) => Number(match[1]))).toEqual(event?.params.map((_, index) => index + 1));
+    const words = body.split(/\{\{\d+\}\}/);
+    expect(words.every((part) => part.trim() !== '')).toBe(true);
+
+    let rest = sample;
+    for (const part of words) {
+      expect(rest).toContain(part);
+      rest = rest.slice(rest.indexOf(part) + part.length);
+    }
+    expect(rest).toBe('');
   });
 });
 

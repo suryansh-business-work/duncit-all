@@ -11,7 +11,9 @@ import type { StudioMode } from '@/utils/studio-mode';
 
 /**
  * Keeps the Host, Venue and Club Admin studios shut until the account's email
- * is verified (@duncit/utils `studioNeedsVerifiedEmail`). `guard` opens a
+ * is verified (@duncit/utils `studioNeedsVerifiedEmail`). An account that joined
+ * with a number and holds no address is let in on its verified WhatsApp number:
+ * nothing may block a member for having no email. `guard` opens a
  * studio when it may be opened; otherwise it shows `dialog`, which explains
  * why and offers the way to verify, so the caller must render `dialog`. The
  * role switcher, already a modal, says it in place with `blocks` +
@@ -22,9 +24,11 @@ export function useStudioEmailGate() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { t } = useTranslation();
   const [explaining, setExplaining] = useState(false);
-  const isEmailVerified = data?.me?.is_email_verified;
+  const me = data?.me;
+  const numberOnly = !!me && !me.email && !!me.whatsapp_verified_at;
+  const cleared = numberOnly || me?.is_email_verified;
 
-  const blocks = (mode: StudioMode) => studioNeedsVerifiedEmail(mode, isEmailVerified);
+  const blocks = (mode: StudioMode) => studioNeedsVerifiedEmail(mode, cleared);
   // The profile, scrolled to its email verification card — the home banner's
   // destination too.
   const verifyEmail = () => navigation.navigate('Profile', { verifyEmail: true });
@@ -54,5 +58,5 @@ export function useStudioEmailGate() {
     />
   );
 
-  return { isEmailVerified, blocks, guard, verifyEmail, dialog };
+  return { cleared, blocks, guard, verifyEmail, dialog };
 }

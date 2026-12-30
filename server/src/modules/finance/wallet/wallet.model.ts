@@ -2,6 +2,7 @@ import { Schema, model, Types, type Document } from 'mongoose';
 import { WITHDRAWER_ROLES, type WithdrawerRole } from '@modules/finance/finance/finance.model';
 import type { PaymentReleaseKind } from '@modules/finance/finance/paymentRelease.model';
 import { APPROVAL_STATES, payoutStateSchema, type ApprovalState, type IPayoutState } from '@modules/finance/payout/payout.model';
+import { copiedInTransaction } from '@utils/copiedInTransaction';
 
 export type WalletTxnType = 'CREDIT' | 'DEBIT';
 export type WalletTxnSource = 'POD_COMPLETION' | 'WITHDRAWAL' | 'WITHDRAWAL_REVERSAL';
@@ -126,6 +127,11 @@ const txnSchema = new Schema<IWalletTransaction>(
   { timestamps: { createdAt: 'created_at', updatedAt: false } }
 );
 txnSchema.index({ user_id: 1, created_at: -1 });
+// One payout request credits a wallet once, whatever retries or races write it.
+txnSchema.index(
+  { release_id: 1, type: 1 },
+  { unique: true, name: 'one_credit_per_release', partialFilterExpression: { release_id: { $type: 'string' } } }
+);
 
 const allocationSchema = new Schema<IWithdrawalAllocation>(
   {
@@ -180,10 +186,14 @@ const withdrawalSchema = new Schema<IWalletWithdrawal>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
+withdrawalSchema.plugin(copiedInTransaction);
 withdrawalSchema.index({ status: 1, created_at: -1 });
 withdrawalSchema.index({ approval_status: 1, 'payout.status': 1 });
 // The Finance pod drill-down reads every withdrawal attributed to one pod.
 withdrawalSchema.index({ 'allocations.pod_id': 1, status: 1 });
+
+walletSchema.plugin(copiedInTransaction);
+txnSchema.plugin(copiedInTransaction);
 
 export const WalletModel = model<IWallet>('Wallet', walletSchema);
 export const WalletTransactionModel = model<IWalletTransaction>('WalletTransaction', txnSchema);

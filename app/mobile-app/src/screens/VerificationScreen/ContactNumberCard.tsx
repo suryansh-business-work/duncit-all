@@ -9,9 +9,12 @@ import {
   type ContactField,
   type OtpValues,
 } from '@duncit/verification';
+import type { OtpAnswer } from '@duncit/utils';
 import { Text, XStack, YStack } from 'tamagui';
 
+import { OtpExpiry } from '@/components/OtpExpiry';
 import type { Verification } from '@/hooks/useVerifications';
+import { useOtpTimer } from '@/hooks/useOtpTimer';
 import { useTranslation } from '@/hooks/useTranslation';
 import { formResolver } from '../../utils/form-resolver';
 
@@ -23,8 +26,8 @@ interface Props {
   item: Verification;
   field: ContactField;
   busy: boolean;
-  /** Throw with the reason when the code could not be sent; answers the test code, if any. */
-  onRequest: (field: ContactField) => Promise<string | null>;
+  /** Throw with the reason when the code could not be sent; answers the server's own answer. */
+  onRequest: (field: ContactField) => Promise<OtpAnswer & { test_code?: string | null }>;
   onConfirm: (field: ContactField, otp: string) => Promise<void>;
 }
 
@@ -38,6 +41,7 @@ export function ContactNumberCard({ item, field, busy, onRequest, onConfirm }: R
   const copy = CONTACT_NUMBER_COPY[field];
   const prefix = `verification-${field.toLowerCase()}`;
   const [sent, setSent] = useState<{ testCode: string | null } | null>(null);
+  const timer = useOtpTimer();
   const [error, setError] = useState<string | null>(null);
   const otpSchema = useMemo(() => makeOtpSchema(t), [t]);
   const otpForm = useForm<OtpValues, any, OtpValues>({
@@ -68,15 +72,18 @@ export function ContactNumberCard({ item, field, busy, onRequest, onConfirm }: R
     try {
       await work();
     } catch (e) {
+      // "Too soon" means a code is already out, so its box opens.
+      if (timer.refused(e)) setSent((prev) => prev ?? { testCode: null });
       setError(submissionErrorMessage(e, t('verification.numberFailed')));
     }
   };
 
   const send = () =>
     attempt(async () => {
-      const testCode = await onRequest(field);
+      const answer = await onRequest(field);
+      timer.sent(answer);
       otpForm.reset(blankOtpValues);
-      setSent({ testCode });
+      setSent({ testCode: answer.test_code ?? null });
     });
 
   const verify = otpForm.handleSubmit((values) =>
@@ -86,11 +93,16 @@ export function ContactNumberCard({ item, field, busy, onRequest, onConfirm }: R
     }),
   );
 
-  const testCode = sent?.testCode ? (
-    <Text testID={`${prefix}-test-code`} fontSize={12} color="$muted">
-      {t('verification.testCode', { vars: { code: sent.testCode } })}
-    </Text>
-  ) : null;
+  const note = (
+    <>
+      {sent?.testCode ? (
+        <Text testID={`${prefix}-test-code`} fontSize={12} color="$muted">
+          {t('verification.testCode', { vars: { code: sent.testCode } })}
+        </Text>
+      ) : null}
+      <OtpExpiry clock={timer.clock} />
+    </>
+  );
 
   return (
     <VerificationCard item={item}>
@@ -103,8 +115,11 @@ export function ContactNumberCard({ item, field, busy, onRequest, onConfirm }: R
           <XStack>
             <KycPill
               testID={`${prefix}-send-code`}
-              label={busy ? t('verification.sendingOtp') : t('verification.sendCode')}
+              label={
+                busy ? t('verification.sendingOtp') : timer.resendText(t('verification.sendCode'))
+              }
               busy={busy}
+              disabled={timer.waiting}
               onPress={send}
             />
           </XStack>
@@ -119,7 +134,7 @@ export function ContactNumberCard({ item, field, busy, onRequest, onConfirm }: R
           testIdPrefix={prefix}
           sentKey={copy.sentKey}
           backKey="verification.sendNewCode"
-          note={testCode}
+          note={note}
         />
       )}
       {error ? (

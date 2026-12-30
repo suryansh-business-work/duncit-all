@@ -13,11 +13,9 @@ import { e2eOverrides } from './e2eRun.mute';
  * the suite is testing the production screens. Any other address gets the
  * normal delivery; nothing here reveals a code for somebody else's account.
  *
- * Codes are issued in two places, and both call `holdRunAccountCode`:
- *  - `otpService.request` — signup WhatsApp, sign-in code, forgot password,
- *    WhatsApp number change;
- *  - `sendEmail` — the codes still kept on the user document: email change,
- *    password change, account deletion and portal sign-in.
+ * Every code is issued by `otpService.request`, which calls `holdRunAccountCode`
+ * before anything is sent. `sendEmail` calls it too, so a code mail that skipped the
+ * service would still never leave for a run account.
  */
 
 export const E2E_HELD_REASON = 'Held for the E2E run account (Tech > E2E Tests > Settings)';
@@ -33,7 +31,10 @@ const TEMPLATE_PURPOSES: Readonly<Record<string, string>> = {
   'env-access-otp': 'ENV_ACCESS',
 };
 
-/** Long enough for every code's own expiry (10 minutes); Mongo removes it after. */
+/** An address change mails the same "verify your email" code, and a suite asks for both by one name. */
+const HELD_AS: Readonly<Record<string, string>> = { EMAIL_CHANGE: 'EMAIL_VERIFICATION' };
+
+/** Longer than any code's own expiry; Mongo removes it after. */
 const KEEP_MS = 15 * 60 * 1000;
 
 interface IE2eOneTimeCode extends Document {
@@ -92,7 +93,8 @@ export async function holdRunAccountCode(input: {
   phone_number?: string | null;
   code: string | null | undefined;
 }): Promise<boolean> {
-  const purpose = input.purpose ?? TEMPLATE_PURPOSES[input.template ?? ''];
+  const asked = input.purpose ?? TEMPLATE_PURPOSES[input.template ?? ''];
+  const purpose = HELD_AS[asked] ?? asked;
   const code = String(input.code ?? '');
   if (!purpose || !code) return false;
   if (!(await isHeldTarget(input))) return false;

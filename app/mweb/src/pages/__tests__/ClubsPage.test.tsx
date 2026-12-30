@@ -16,6 +16,7 @@ vi.mock('react-router', async (importOriginal) => ({
 }));
 
 import ClubsPage, { ALL_CLUBS } from '../ClubsPage';
+import { NEAR_CLUBS } from '../clubs-page/useNearClubIds';
 import { ACTIVE_ADS } from '../../components/ads/useActiveAds';
 import { SEARCH_CATEGORIES } from '../search-page/queries';
 import { OPEN_LOCATION_PICKER_EVENT } from '../../components/app-header/queries';
@@ -159,6 +160,24 @@ describe('ClubsPage', () => {
       target: { value: 'zzz-no-match' },
     });
     expect(await screen.findByText('No clubs found.')).toBeInTheDocument();
+  });
+
+  it('adds the clubs the server finds under another spelling', async () => {
+    setup(
+      [
+        allClubsMock(noVars, [club('1', { club_name: 'Lucknow Badminton' }), club('2', { club_name: 'Chess' })]),
+        catMock,
+        adMock(),
+        { request: { query: NEAR_CLUBS, variables: { search: 'badmintan' } }, result: { data: { clubs: [{ id: '1' }] } } },
+      ],
+      <ClubsPage />,
+    );
+    const box = (await screen.findAllByPlaceholderText('Search clubs'))[0];
+    await screen.findByText('Chess');
+    fireEvent.change(box, { target: { value: 'badmintan' } });
+    expect(await screen.findByText('No clubs found.')).toBeInTheDocument();
+    expect(await screen.findByText('Lucknow Badminton')).toBeInTheDocument();
+    expect(screen.queryByText('Chess')).not.toBeInTheDocument();
   });
 
   it('navigates to the club detail on open', async () => {

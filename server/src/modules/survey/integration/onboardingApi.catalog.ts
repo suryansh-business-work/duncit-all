@@ -159,7 +159,7 @@ export const ONBOARDING_API_CATALOGUE: readonly ApiEndpoint[] = [
       { name: 'email', in: 'body', type: 'string', required: true, description: 'Applicant email.' },
     ],
     request_example: json({ name: 'Asha Verma', email: 'asha@example.com' }),
-    response_example: json({ expires_at: '2026-12-07T10:10:00.000Z', resend_after_seconds: 60, expires_in_minutes: 10, sent: true }),
+    response_example: json({ expires_at: '2026-12-07T10:05:00.000Z', resend_after_seconds: 30, expires_in_minutes: 5, sent: true }),
     testable: false,
   },
   {

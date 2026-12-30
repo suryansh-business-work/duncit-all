@@ -3,7 +3,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, XStack } from 'tamagui';
-import { auth } from '@duncit/auth-tokens';
+import { auth, radii } from '@duncit/auth-tokens';
 import { BUTTON_SIZES, PRESS_STYLE } from '@duncit/buttons-native';
 import { logs } from '@duncit/logs';
 import { TRUECALLER_COPY, TRUECALLER_SIGNUP_STATE_KEY } from '@duncit/utils';
@@ -20,7 +20,7 @@ import { useAuthStore } from '@/stores/auth.store';
 import { toErrorMessage } from '@/utils/errors';
 import { useTruecallerNative } from './useTruecallerNative';
 
-const ROUND_ICON = Math.round(BUTTON_SIZES.lg.height * auth.fit.socialIconRatio);
+const ICON_SIZE = Math.round(BUTTON_SIZES.lg.height * auth.fit.socialIconRatio);
 
 interface Props {
   ids: TruecallerIds;
@@ -32,7 +32,7 @@ interface Props {
 }
 
 /**
- * Continue with Truecaller — the round button. Both answers are handled here,
+ * Continue with Truecaller — a tile in the social row. Both answers are handled here,
  * so login and signup behave the same: a known number signs straight in; an
  * unknown one opens signup with the number already proven.
  * mWeb twin: app/mweb/src/components/truecaller/TruecallerCell.tsx.
@@ -103,9 +103,9 @@ export function TruecallerButton({ ids, intent, loading, onError }: Readonly<Pro
       onPress={press}
       alignItems="center"
       justifyContent="center"
-      width={BUTTON_SIZES.lg.height}
+      flex={1}
       height={BUTTON_SIZES.lg.height}
-      borderRadius={BUTTON_SIZES.lg.borderRadius}
+      borderRadius={radii.lg}
       backgroundColor="$accent"
       opacity={waiting ? 0.6 : 1}
       pressStyle={PRESS_STYLE.control}
@@ -113,7 +113,7 @@ export function TruecallerButton({ ids, intent, loading, onError }: Readonly<Pro
       {busy ? (
         <Spinner color="$background" />
       ) : (
-        <Ionicons name="call" size={ROUND_ICON} color={colors.background} />
+        <Ionicons name="call" size={ICON_SIZE} color={colors.background} />
       )}
     </XStack>
   );

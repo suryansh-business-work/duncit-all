@@ -17,6 +17,8 @@ import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
 import { notifyError, notifySuccess, useConfirm } from '@duncit/dialogs';
 import { ADMINS, GRANT_ADMIN, REVOKE_ADMIN, SEARCH_USERS } from './queries';
 import { useTranslation } from '@duncit/shell';
+import { useDebouncedValue } from '@duncit/ui';
+import { SEARCH_DEBOUNCE_MS } from '@duncit/utils';
 
 const ROOT_ADMIN_EMAIL = 'admin@duncit.com';
 const label = (u: any) => u.full_name || u.email || 'Unnamed user';
@@ -25,9 +27,10 @@ export default function SuperAdminsManager() {
   const { t } = useTranslation();
   const { data, loading, refetch } = useQuery<any>(ADMINS, { fetchPolicy: 'cache-and-network' });
   const [search, setSearch] = useState('');
+  const settled = useDebouncedValue(search, SEARCH_DEBOUNCE_MS);
   const { data: found, loading: searching } = useQuery<any>(SEARCH_USERS, {
-    variables: { search },
-    skip: search.trim().length < 2,
+    variables: { search: settled },
+    skip: settled.trim().length < 2,
   });
   const [grant] = useMutation<any>(GRANT_ADMIN);
   const [revoke] = useMutation<any>(REVOKE_ADMIN);

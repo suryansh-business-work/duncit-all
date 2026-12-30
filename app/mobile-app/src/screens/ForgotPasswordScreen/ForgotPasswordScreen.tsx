@@ -13,6 +13,7 @@ import {
   recoveryHandoffSendable,
   recoveryHeading,
 } from '@duncit/utils';
+import { radii } from '@duncit/auth-tokens';
 
 import { AuthScaffold } from '@/components/AuthScaffold';
 import { PrimaryButton } from '@/components/PrimaryButton';
@@ -55,7 +56,7 @@ export function ForgotPasswordScreen() {
     // Once per arrival; the handoff is fixed for this mount.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const { state, error, notFound, notSent, expiresInMinutes, testCode, resendIn, busy } = recovery;
+  const { state, error, notFound, notSent, expiresInMinutes, testCode, timer, busy } = recovery;
 
   if (state.step === 'DONE') {
     return (
@@ -68,6 +69,7 @@ export function ForgotPasswordScreen() {
         <YStack alignItems="center" gap={24}>
           <MaterialIcons name="check-circle" size={64} color={success} />
           <PrimaryButton
+            radius={radii.lg}
             testID="recovery-go-login"
             label={labels.continueToLogin}
             onPress={() => navigation.navigate('Login')}
@@ -108,7 +110,7 @@ export function ForgotPasswordScreen() {
           testCode={testCode}
           busy={busy.verifying}
           resending={busy.requesting}
-          resendIn={resendIn}
+          timer={timer}
           onVerify={(otp) => {
             recovery.submitCode(otp).catch(() => undefined);
           }}
@@ -140,6 +142,7 @@ export function ForgotPasswordScreen() {
             {labels.newToDuncit}
           </Text>
           <PrimaryButton
+            radius={radii.lg}
             testID="recovery-create-account"
             label={labels.createAccount}
             onPress={() => navigation.navigate('Signup')}

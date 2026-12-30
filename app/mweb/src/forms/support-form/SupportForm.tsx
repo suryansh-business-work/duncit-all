@@ -49,6 +49,8 @@ export default function SupportForm({
     if (initialValues?.pod_title !== undefined) setValue('pod_title', initialValues.pod_title);
   }, [initialValues?.name, initialValues?.email, initialValues?.pod_id, initialValues?.pod_title, setValue]);
 
+  const accountEmail = useWatch({ control, name: 'email' });
+
   const submit = handleSubmit(async (values) => {
     setStatus(undefined);
     try {
@@ -83,16 +85,18 @@ export default function SupportForm({
           hint="From your Duncit account"
           slotProps={{ input: { readOnly: true } }}
         />
-        <RhfTextField
-          control={control}
-          name="email"
-          data-testid="ticket-email"
-          label={t('mweb.common.email')}
-          type="email"
-          autoComplete="email"
-          hint="From your Duncit account"
-          slotProps={{ input: { readOnly: true } }}
-        />
+        {accountEmail && (
+          <RhfTextField
+            control={control}
+            name="email"
+            data-testid="ticket-email"
+            label={t('mweb.common.email')}
+            type="email"
+            autoComplete="email"
+            hint="From your Duncit account"
+            slotProps={{ input: { readOnly: true } }}
+          />
+        )}
         <Controller
           control={control}
           name="category"

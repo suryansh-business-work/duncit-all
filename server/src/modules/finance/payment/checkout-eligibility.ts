@@ -2,58 +2,41 @@ import { GraphQLError } from 'graphql';
 import { UserModel } from '@modules/access/user/user.model';
 
 /**
- * What an account must have before it can pay for anything.
+ * What an account must have before it can pay for anything: one proved way to
+ * reach the buyer, their email address or their WhatsApp number.
  *
- * A payment creates a booking, an invoice and a payout somebody has to be able
- * to chase. That needs a number to call and an email address the receipt will
- * actually reach — a receipt sent to an
- * unverified address is a receipt sent nowhere, and it is the only proof of
- * purchase the buyer gets.
- *
- * The phone is required to EXIST, not to be verified: the number is captured at
- * signup and the platform does not currently make anyone re-prove it, so
- * demanding a verified one here would lock out accounts with no way to comply.
- *
- * Billing is enforced separately by every payment input validator because the
- * invoice address may differ from the account's saved main address.
+ * A member may join with only one of the two, so asking for both, or for a
+ * profile phone number, would stop people from paying at all. The receipt
+ * address, the billing address and (for a delivery) the courier's phone number
+ * are typed on the checkout form itself and validated by each payment input.
  */
 
-/** Each thing that can be missing, so a client can send the buyer to fix it. */
-export type CheckoutRequirement = 'PHONE' | 'EMAIL_VERIFIED';
+/** What can be missing, so a client can send the buyer to fix it. */
+export type CheckoutRequirement = 'CONTACT_VERIFIED';
 
 const MESSAGES: Record<CheckoutRequirement, string> = {
-  PHONE: 'Add a phone number to your profile before checking out.',
-  EMAIL_VERIFIED: 'Verify your email address before checking out.',
+  CONTACT_VERIFIED: 'Verify your email address or WhatsApp number before checking out.',
 };
 
 /**
- * The requirements this account does not yet meet, in the order to fix them.
- * Every branch of the shape is optional AND nullable because that is what the
- * user document really is — an account that never filled any of this in has
- * `phone` missing outright, not empty.
+ * The requirements this account does not yet meet. Every branch of the shape is
+ * optional AND nullable because that is what the user document really is — an
+ * account that never filled any of this in has it missing outright.
  */
 export function missingCheckoutRequirements(user: {
-  auth?: {
-    email?: string | null;
-    is_email_verified?: boolean | null;
-    phone?: { number?: string | null } | null;
-  } | null;
+  auth?: { is_email_verified?: boolean | null } | null;
+  communication?: { whatsapp?: { verified_at?: Date | string | null } | null } | null;
 }): CheckoutRequirement[] {
-  const missing: CheckoutRequirement[] = [];
-  if (!user.auth?.phone?.number?.trim()) missing.push('PHONE');
-  if (!user.auth?.is_email_verified) missing.push('EMAIL_VERIFIED');
-  return missing;
+  const proved = user.auth?.is_email_verified || user.communication?.whatsapp?.verified_at;
+  return proved ? [] : ['CONTACT_VERIFIED'];
 }
 
-/**
- * Refuse the payment when the account is not ready, naming every missing piece
- * at once. Reporting them one at a time would send a buyer round the profile
- * twice to buy one ticket.
- */
+/** The fields the rule reads. */
+const ELIGIBILITY_FIELDS = 'auth.is_email_verified communication.whatsapp.verified_at';
+
+/** Refuse the payment when the account is not ready — every kind of checkout. */
 export async function assertCheckoutEligible(userId: string): Promise<void> {
-  const user = await UserModel.findById(userId).select(
-    'auth.email auth.is_email_verified auth.phone.number'
-  );
+  const user = await UserModel.findById(userId).select(ELIGIBILITY_FIELDS);
   if (!user) {
     throw new GraphQLError('Account not found', { extensions: { code: 'NOT_FOUND' } });
   }

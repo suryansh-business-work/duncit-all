@@ -7,6 +7,8 @@ on:
     branches: [main, master, develop, staging]
     paths:
       - 'server/**'
+      - 'infra/opensearch/**'
+      - 'scripts/verify-search-registry.mjs'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
@@ -59,6 +61,10 @@ jobs:
         working-directory: server
         run: node --max-old-space-size=6144 node_modules/typescript/bin/tsc --noEmit -p tsconfig.json
 
+      # A table search over a field OpenSearch does not hold would scan the whole collection.
+      - name: Table searches are all indexed
+        run: node scripts/verify-search-registry.mjs
+
       # Builds the executable schema exactly as the server does at boot, so a
       # duplicated or dangling field fails here instead of crash-looping the
       # deployed container (what took production down on 2026-09-08).
@@ -75,6 +81,44 @@ jobs:
       - name: Build (tsc + tsc-alias)
         working-directory: server
         run: pnpm run build
+
+  # Search asked of a real OpenSearch node and a replica-set MongoDB: the analysers, the
+  # near spellings, the change stream and the alias switch cannot be proven on a fake.
+  opensearch:
+    name: Search on a real OpenSearch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4.4.0
+        with:
+          run_install: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Start the node this repository ships
+        run: |
+          docker build -t duncit-opensearch:test infra/opensearch
+          docker run -d --name opensearch -p 127.0.0.1:9288:9200 \
+            -e discovery.type=single-node -e DISABLE_SECURITY_PLUGIN=true -e DISABLE_INSTALL_DEMO_CONFIG=true \
+            -e OPENSEARCH_JAVA_OPTS="-Xms512m -Xmx512m" duncit-opensearch:test
+          timeout 120 bash -c 'until curl -fsS http://127.0.0.1:9288/_cluster/health; do sleep 2; done' || { docker logs opensearch; exit 1; }
+
+      - name: Search tests
+        working-directory: server
+        env:
+          OPENSEARCH_TEST_URL: http://127.0.0.1:9288
+        run: pnpm run test:opensearch
 
   # The official MCP conformance suite (github.com/modelcontextprotocol/conformance)
   # against the production MCP handler on an in-memory database — see

@@ -318,6 +318,25 @@ describe('leaving lists out', () => {
   });
 });
 
+describe('consent among the people reached', () => {
+  it('says how many said yes and how many never answered', async () => {
+    const counted = makeAudienceCheck({ total: 5, reachable: 5, skips: [], consented: 2, without_consent: 3 });
+    renderStep([audienceCheckMock(counted)], { channel: 'EMAIL' });
+    await pick(audienceBox(), /Pune regulars/);
+    await sentence();
+    const consent = screen.getByTestId('consent-reach');
+    expect(consent).toHaveTextContent('Said yes to marketing2');
+    expect(consent).toHaveTextContent('Never answered about marketing3');
+  });
+
+  it('says nothing where nobody is counted', async () => {
+    renderStep([audienceCheckMock(makeAudienceCheck({ total: 1, reachable: 1, skips: [] }))], { channel: 'EMAIL' });
+    await pick(audienceBox(), /Pune regulars/);
+    await sentence();
+    expect(screen.queryByTestId('consent-reach')).not.toBeInTheDocument();
+  });
+});
+
 describe('an app campaign', () => {
   const appCheck = makeAudienceCheck({
     total: 100,

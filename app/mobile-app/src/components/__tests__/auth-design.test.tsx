@@ -316,7 +316,7 @@ describe('AuthLogo', () => {
 });
 
 describe('AuthScaffold', () => {
-  it('renders the heading, accent word, subtitle, logo and children', () => {
+  it('renders the heading, accent word, subtitle, wordmark and children', () => {
     renderWithProviders(
       <AuthScaffold
         title="Welcome"
@@ -330,7 +330,7 @@ describe('AuthScaffold', () => {
     expect(screen.getByTestId('scaffold')).toBeTruthy();
     expect(screen.getByText('back.')).toBeTruthy();
     expect(screen.getByText('Pick up where you left off')).toBeTruthy();
-    expect(screen.getByTestId('auth-logo-fallback')).toBeTruthy();
+    expect(screen.getByTestId('auth-wordmark').props.accessibilityLabel).toBe('Duncit');
     expect(screen.getByTestId('scaffold-child')).toBeTruthy();
   });
 });

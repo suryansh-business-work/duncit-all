@@ -68,6 +68,19 @@ describe('AccountPicker', () => {
     expect(onPicked).not.toHaveBeenCalled();
   });
 
+  it('asks the server once typing pauses, not on every letter', async () => {
+    const searches: string[] = [];
+    renderForm<Values>(
+      { user_id: '' },
+      ({ control }) => <AccountPicker<Values> control={control} name="user_id" label="Duncit account" hint="" onPicked={vi.fn()} />,
+      [{ ...accountsMock(), request: { query: ACCOUNT_CANDIDATES, variables: ({ query }) => { searches.push(query.search); return true; } } }],
+    );
+    fireEvent.focus(combobox());
+    for (const value of ['a', 'an', 'ana']) fireEvent.change(combobox(), { target: { value } });
+    await waitFor(() => expect(searches).toContain('ana'));
+    expect(new Set(searches)).toEqual(new Set(['', 'ana']));
+  });
+
   it('shows the form\'s validation message under the field', async () => {
     const { form } = mount();
     act(() => form().setError('user_id', { type: 'required', message: 'Choose a Duncit account.' }));

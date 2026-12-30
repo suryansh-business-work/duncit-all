@@ -14,6 +14,7 @@ import {
   isPayoutConfigured,
   payoutSetupGaps,
   fetchFundAccountValidation,
+  findPayoutsByReference,
   VALIDATION_AMOUNT_PAISE,
 } from '../../razorpayX.gateway';
 
@@ -23,6 +24,27 @@ const created = { id: 'fav_1', status: 'created', results: { account_status: nul
 beforeEach(() => {
   fetchMock.mockReset();
   envValue.mockResolvedValue('7878780080316316');
+});
+
+describe('findPayoutsByReference', () => {
+  it('asks for the payouts of our account under one reference, and trusts only those that carry it', async () => {
+    const mine = { id: 'pout_1', status: 'processed', utr: 'UTR1', reference_id: 'wd_1' };
+    fetchMock.mockResolvedValue(reply(200, { items: [mine, { ...mine, id: 'pout_2', reference_id: 'wd_2' }, { ...mine, id: '' }] }));
+    await expect(findPayoutsByReference('wd_1')).resolves.toEqual([{ id: 'pout_1', status: 'processed', utr: 'UTR1', failure_reason: '', reference_id: 'wd_1' }]);
+    const [, url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe('https://api.razorpay.com/v1/payouts?account_number=7878780080316316&reference_id=wd_1&count=100');
+    expect(init.method).toBe('GET');
+  });
+
+  it('answers none when Razorpay lists nothing', async () => {
+    fetchMock.mockResolvedValue(reply(200, {}));
+    await expect(findPayoutsByReference('wd_1')).resolves.toEqual([]);
+  });
+
+  it('never takes a refusal for "there is none"', async () => {
+    fetchMock.mockResolvedValue(reply(503, {}));
+    await expect(findPayoutsByReference('wd_1')).rejects.toMatchObject({ extensions: { code: 'BAD_GATEWAY' } });
+  });
 });
 
 describe('createFundAccountValidation', () => {

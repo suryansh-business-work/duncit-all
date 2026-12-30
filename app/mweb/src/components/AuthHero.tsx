@@ -29,8 +29,8 @@ interface Props {
  * The admin-configured login image or video (Branding > Login background),
  * drawn full-bleed across the top with the auth heading ON it.
  *
- * In flow, not pinned behind the page: the band is as tall as the photo room
- * plus whatever the heading needs, so the heading can never slide off the
+ * In flow, not pinned behind the page: the band is at least the photo room
+ * plus whatever the heading needs and takes the height the form leaves over, so the heading can never slide off the
  * darkened part. The photo shows clear across `room`, darkens to
  * `auth.hero.scrim`, and the heading sits on that scrim drawn in the DARK
  * theme in both modes — which is what keeps "Welcome back!" and its subtitle
@@ -63,6 +63,10 @@ export default function AuthHero({ room, gap, children }: Readonly<Props>) {
         width: '100vw',
         left: 'calc(50% - 50vw)',
         overflow: 'hidden',
+        // Takes the height the form leaves over, so the form sits at the foot.
+        flex: '1 0 auto',
+        display: 'flex',
+        flexDirection: 'column',
       }}
     >
       <Box aria-hidden sx={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
@@ -86,7 +90,8 @@ export default function AuthHero({ room, gap, children }: Readonly<Props>) {
         data-testid="auth-hero-fade"
         sx={{
           position: 'relative',
-          height: room,
+          minHeight: room,
+          flex: '1 0 auto',
           backgroundImage: `linear-gradient(180deg, ${scrim.clear} 0%, ${scrim.ground} 100%)`,
         }}
       />

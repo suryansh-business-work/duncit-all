@@ -10,6 +10,7 @@ import { recordPayoutEvent, type PayoutActor } from './payout.audit';
 import { matchVerified, verifiedAccountsFor, type VerifiedAccount } from './payout.accounts';
 import { notifyMoneyOut } from './payout.notify';
 import { approvalOf } from './withdrawal.state';
+import { round2 } from '@utils/money';
 
 /**
  * Finance's decision on a withdrawal: approve, partially approve, or reject.
@@ -38,7 +39,6 @@ export interface DecideInput {
   actor: PayoutActor;
 }
 
-const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 const clean = (value: unknown, max: number) => String(value ?? '').trim().slice(0, max);
 
 const badInput = (message: string, field: string, code = 'BAD_USER_INPUT') =>
@@ -111,6 +111,15 @@ export async function checkAccount(row: IWalletWithdrawal, acknowledge: boolean)
   }
   return verified;
 }
+
+/**
+ * One audit row per decision. Rejecting a withdrawal whose payout failed is a
+ * SECOND decision on it, so it gets a key of its own beside the approval's.
+ */
+const decisionKey = (row: IWalletWithdrawal, decision: WithdrawalDecision): string => {
+  const givingUp = decision === 'REJECT' && Boolean(row.payout);
+  return `wd:${row.withdrawal_id}:${givingUp ? 'given-up' : 'decision'}`;
+};
 
 export async function decideWithdrawal(input: DecideInput): Promise<IWalletWithdrawal> {
   const pending = await loadDecidable(input.id, input.decision);
@@ -205,7 +214,7 @@ export async function decideWithdrawal(input: DecideInput): Promise<IWalletWithd
         reason,
         actor: input.actor,
         paymentStatus: input.decision === 'REJECT' ? 'REJECTED' : 'PROCESSING',
-        dedupeKey: `wd:${doc.withdrawal_id}:decision`,
+        dedupeKey: decisionKey(doc, input.decision),
       },
       session
     );

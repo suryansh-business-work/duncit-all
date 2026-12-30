@@ -440,6 +440,8 @@ export interface IBranding extends Document {
    * entry, or an empty one, shows the pictures its build ships with.
    */
   studio_login_slides: Map<string, string[]>;
+  /** The pictures behind the member app's intro slides, in slide order. */
+  member_intro_slides: string[];
   /** Festive icon windows; the active one swaps the apps' icons by date. */
   occasional_icons: {
     slug: string;
@@ -597,6 +599,7 @@ const brandingSchema = new Schema<IBranding>(
     home_discover_card_image_url: { type: String, default: "" },
     pod_shop_slider: { type: [podShopSliderMediaSchema], default: [] },
     studio_login_slides: { type: Map, of: [String], default: () => new Map() },
+    member_intro_slides: { type: [String], default: [] },
     occasional_icons: { type: [occasionalIconSchema], default: [] },
   },
   { timestamps: { createdAt: "created_at", updatedAt: "updated_at" } },

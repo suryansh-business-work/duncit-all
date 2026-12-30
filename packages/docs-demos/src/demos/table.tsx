@@ -160,7 +160,7 @@ export default defineDemos('table', [
     id: 'search-settings',
     title: 'Search that waits, submits, or understands a sentence',
     note:
-      'The sliders button beside the search box opens three settings, saved per grid in this browser. Wait after typing sets how long the grid pauses before it searches (800 ms by default, 200 to 5000). Search only on Enter or the search icon stops the live search altogether. AI search turns a sentence into the grid’s own filters: try “pods in pune with more than 10 seats” and the City and Seats chips appear, each one removable. If the words cannot be understood the grid searches them as plain text and says so.',
+      'The sliders button beside the search box opens three settings, saved per grid in this browser. Wait after typing sets how long the grid pauses before it searches (250 ms by default, 200 to 5000). Search only on Enter or the search icon stops the live search altogether. AI search turns a sentence into the grid’s own filters: try “pods in pune with more than 10 seats” and the City and Seats chips appear, each one removable. If the words cannot be understood the grid searches them as plain text and says so.',
     mock: SEARCH_SETTINGS_MOCK,
     render: (mock) => <SearchSettingsDemo rows={mock.rows} understood={mock.understood} />,
   }),

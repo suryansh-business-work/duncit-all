@@ -28,9 +28,25 @@ exports:
   - 'LocaleProvider'
   - 'AppLocaleProvider'
   - 'useTranslation'
+  - 'useOtpTimer'
+  - 'OtpExpiry'
   - 'PUBLIC_LOCALES'
   - 'PUBLIC_TRANSLATIONS'
 ---
+
+## The clocks beside a one-time code
+
+`useOtpTimer()` + `<OtpExpiry clock={…}/>` are how every web screen that takes a code shows how
+long it still works and when another may be asked for. The rules live in `@duncit/utils`
+(`createOtpTimer`); this is the React and MUI face of them.
+
+```tsx
+const timer = useOtpTimer();
+const send = () => requestOtp().then((res) => timer.sent(res.data?.requestOtp)).catch(timer.refused);
+
+<OtpExpiry clock={timer.clock} />
+<Link component="button" disabled={timer.waiting} onClick={send}>{timer.resendText(t('…resend'))}</Link>
+```
 
 ## Why this exists
 
@@ -346,8 +362,13 @@ const used = new Set<string>();
 | `PUBLIC_FEATURE_FLAGS` | `query PublicFeatureFlags` | `key, enabled` |
 | `PUBLIC_LOCALES` | `query PublicLocales` | `code, label, english_label, is_rtl, is_default, sort_order` |
 | `PUBLIC_TRANSLATIONS` | `query PublicTranslations($locale: String!)` | `key, value` |
+| `PUBLIC_NAMESPACE_TRANSLATIONS` | `query PublicNamespaceTranslations($locale: String!, $namespaces: [String!])` | `key, value` |
 
-All four use `fetchPolicy: 'cache-first'`. Do **not** redeclare `PublicAppSettings` in a
+`LocaleProvider` downloads only what its surface draws: the namespaces (first key segment) of
+its `fallback`, and any other namespace the first time a screen reads a key from it.
+`PUBLIC_TRANSLATIONS`, the whole catalogue, is asked only when the server cannot narrow it.
+
+All of them use `fetchPolicy: 'cache-first'`. Do **not** redeclare `PublicAppSettings` in a
 surface selecting a different field set — same operation name, different selection, and
 Apollo's normalized cache thrashes between them. That is why the non-date fields live in
 this one document.

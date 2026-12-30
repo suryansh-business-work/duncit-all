@@ -48,6 +48,8 @@ export interface RequestIdentity {
    * call, the table API), whose HTTP request declares no Duncit client at all.
    */
   client?: CallerClient;
+  /** The request is a GraphQL query: it changes nothing, so its financial records may come from PostgreSQL. */
+  only_looks?: boolean;
 }
 
 const store = new AsyncLocalStorage<RequestIdentity>();

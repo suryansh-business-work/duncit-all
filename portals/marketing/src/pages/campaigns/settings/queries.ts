@@ -8,6 +8,7 @@ export interface CampaignSettings {
   quiet_to: string;
   attribution_days: number;
   utm_enabled: boolean;
+  require_consent: boolean;
   email_per_minute: number;
   email_cap_count: number;
   email_cap_days: number;
@@ -30,6 +31,7 @@ const SETTINGS_FIELDS = gql`
     quiet_to
     attribution_days
     utm_enabled
+    require_consent
     email_per_minute
     email_cap_count
     email_cap_days

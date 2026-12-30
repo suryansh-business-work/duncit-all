@@ -14,7 +14,7 @@ import {
   type VerifiedAccount,
 } from './payout.accounts';
 import { runClaimedPayout } from './payout.run';
-import { refreshPayoutStatus } from './payout.refresh';
+import { resumePayout } from './payout.refresh';
 import {
   SEND_MONEY_CATEGORIES,
   SendMoneyTransferModel,
@@ -22,6 +22,7 @@ import {
   type SendMoneyCategory,
 } from './payout.model';
 import type { PayoutPurpose } from './razorpayX.gateway';
+import { round2 } from '@utils/money';
 
 /**
  * Send Money — a one-off transfer from Finance to a person's VERIFIED account:
@@ -56,7 +57,6 @@ export interface SendMoneyInput {
   actor: PayoutActor;
 }
 
-const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 const clean = (value: unknown, max: number) => String(value ?? '').trim().slice(0, max);
 const transferId = () => `sm_${Date.now().toString(36)}${crypto.randomBytes(3).toString('hex')}`;
 const badInput = (message: string, field: string) =>
@@ -269,16 +269,13 @@ export async function retryTransfer(id: string, actor: PayoutActor): Promise<ISe
     throw new GraphQLError('This transfer is already paid.', { extensions: { code: 'BAD_USER_INPUT' } });
   }
   await assertPayoutsConfigured();
-  if (payout.status === 'PROCESSING' && payout.razorpay_payout_id) {
-    await refreshPayoutStatus('SEND_MONEY', id, actor);
-  } else if (payout.status === 'PROCESSING') {
-    await sendTransferPayout(id, actor);
+  if (payout.status === 'PROCESSING') {
+    await resumePayout('SEND_MONEY', id, actor, () => sendTransferPayout(id, actor));
   } else {
-    const attempt = payout.attempt + 1;
     const claimed = await SendMoneyTransferModel.findOneAndUpdate(
       { transfer_id: id, 'payout.status': 'FAILED', 'payout.attempt': payout.attempt },
       {
-        $set: retryAttemptPatch(id, attempt, actor.id ? new Types.ObjectId(actor.id) : null),
+        $set: retryAttemptPatch(id, payout, actor.id ? new Types.ObjectId(actor.id) : null),
       },
       { new: true }
     );

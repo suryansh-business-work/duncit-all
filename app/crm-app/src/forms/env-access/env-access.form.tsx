@@ -4,7 +4,9 @@ import { Text, YStack } from 'tamagui';
 import { fireAndForget, logs } from '@duncit/logs';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { OtpExpiry } from '@/components/OtpExpiry';
 import { TextField } from '@/components/TextField';
+import type { OtpTimerView } from '@/hooks/useOtpTimer';
 import { useTranslation } from '@/hooks/useTranslation';
 import { formResolver } from '@/utils/form-resolver';
 import { envAccessDefaults, makeEnvAccessSchema, type EnvAccessValues } from './env-access.types';
@@ -14,6 +16,8 @@ interface Props {
   sentTo: string;
   /** A code was sent in this visit, so the code field shows. */
   codeSent: boolean;
+  /** How long the code still works, and how long until another may be asked for. */
+  timer: OtpTimerView;
   onSendCode: () => Promise<void>;
   onSubmit: (values: EnvAccessValues) => Promise<void>;
   error?: string | null;
@@ -28,6 +32,7 @@ interface Props {
 export function EnvAccessForm({
   sentTo,
   codeSent,
+  timer,
   onSendCode,
   onSubmit,
   error,
@@ -55,6 +60,7 @@ export function EnvAccessForm({
             autoComplete="one-time-code"
             testID="env-access-code"
           />
+          <OtpExpiry clock={timer.clock} />
           <DuncitButton
             label={t('crmApp.twilio.unlock')}
             onPress={handleSubmit(onSubmit)}
@@ -65,7 +71,10 @@ export function EnvAccessForm({
         </>
       ) : null}
       <DuncitButton
-        label={codeSent ? t('crmApp.twilio.resendCode') : t('crmApp.twilio.sendCode')}
+        label={timer.resendText(
+          codeSent ? t('crmApp.twilio.resendCode') : t('crmApp.twilio.sendCode'),
+        )}
+        disabled={timer.waiting}
         onPress={() =>
           fireAndForget(onSendCode(), logs.crmApp, 'crm-app/EnvAccessForm', 'sendCode')
         }

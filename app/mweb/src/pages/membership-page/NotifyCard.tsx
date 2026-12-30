@@ -7,6 +7,7 @@ import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '../../i18n/useTranslation';
 import { SUBSCRIBE_MEMBERSHIP_NEWS } from './queries';
+import AddContactPrompt from '../../components/AddContactPrompt';
 
 interface Props {
   /** The signed-in account's address. Read-only: the server stamps the address
@@ -85,7 +86,6 @@ export default function NotifyCard({ email, subscribed }: Readonly<Props>) {
           label={t('mweb.membership.notifyEmailLabel')}
           value={email}
           helperText={email ? t('mweb.membership.notifyEmailHint') : t('mweb.membership.notifyNoEmail')}
-          error={!email}
           slotProps={{
             input: { readOnly: true },
             htmlInput: { 'data-testid': 'membership-notify-email-input' },
@@ -98,16 +98,21 @@ export default function NotifyCard({ email, subscribed }: Readonly<Props>) {
           </Alert>
         )}
 
-        <DuncitButton
-          variant="contained"
-          size="large"
-          fullWidth
-          data-testid="membership-notify-cta"
-          disabled={loading || !email}
-          onClick={onSubscribe}
-        >
-          {loading ? t('mweb.membership.notifySubmitting') : t('mweb.membership.notifyCta')}
-        </DuncitButton>
+        {email ? (
+          <DuncitButton
+            variant="contained"
+            size="large"
+            fullWidth
+            data-testid="membership-notify-cta"
+            disabled={loading}
+            onClick={onSubscribe}
+          >
+            {loading ? t('mweb.membership.notifySubmitting') : t('mweb.membership.notifyCta')}
+          </DuncitButton>
+        ) : (
+          // This list is an email list, so the way on is to add one.
+          <AddContactPrompt channel="EMAIL" testId="membership-notify-add-email" label={t('mweb.profile.addEmail')} />
+        )}
       </Stack>
     </Card>
   );

@@ -8,7 +8,7 @@
  * once on the payment, so a repeated press or a retry never pays twice.
  */
 import { GraphQLError } from 'graphql';
-import { Types } from 'mongoose';
+import { Types, type ClientSession } from 'mongoose';
 import { logs } from '@observability/log';
 import { withTransaction } from '@utils/mongoTransaction';
 import { PodModel, type IPod } from '@modules/pods/pod/pod.model';
@@ -22,6 +22,7 @@ import { paymentRentalLines } from '@modules/venues/venueRental/rentalLines';
 import { rentalLifecycleService } from '@modules/venues/venueRental/rentalLifecycle.service';
 import { PaymentModel, type IPayment } from '@modules/finance/payment/payment.model';
 import { sendSoon } from '@modules/finance/payment/payment.gatewayRefund';
+import { addRefunded } from '@modules/finance/payment/payment.refundRecord';
 import { cancelPodShopOrder, openPodShopOrderFilter } from '@modules/commerce/productOrder/productOrder.cancel';
 import { ProductOrderModel } from '@modules/commerce/productOrder/productOrder.model';
 import { refundShare } from '@modules/commerce/productOrder/productOrder.refund';
@@ -29,12 +30,11 @@ import { sendPodRefundEmail } from '@services/email/email.service';
 import { BackoutRequestModel } from './backoutRequest.model';
 import { PodMemberModel, type IPodMember, type IPodScheduleChange } from './podMember.model';
 import { CHECKED_IN_CANCEL_MESSAGE, podHasStarted } from './podMember.freeSpot';
+import { roundAmount as round2 } from '@utils/money';
 
 const REFUND_REASON = 'The pod moved to another time or venue and the guest gave up the spot';
 /** Written on the payment and the refund record: the guest chose this, nobody at Duncit did. */
 const INITIATED_BY = 'GUEST';
-
-const round2 = (value: number) => Math.round(value * 100) / 100;
 
 type Booking = IPodMember & { schedule_change: IPodScheduleChange };
 
@@ -173,29 +173,66 @@ async function cancelOpenOrders(payment: IPayment, userId: string): Promise<void
   }
 }
 
-/** The booking, its ticket, its seats and its payment, given up together or not at all. */
-async function giveUpBooking(booking: Booking, payment: IPayment, refund: number, userId: string): Promise<boolean> {
+/** Seats of the same booking still waiting to be refilled: their money is in the full refund, so the wait is over. */
+async function closeOpenBackouts(booking: Booking, session?: ClientSession): Promise<void> {
+  const open = await BackoutRequestModel.find({ member_id: booking._id, status: 'IN_PROCESS' }, null, { session });
+  for (const request of open) {
+    request.status = 'CANCELLED';
+    request.events.push({ status: 'CANCELLED', backout_count: request.attempt_no, at: new Date() });
+    await request.save({ session });
+  }
+}
+
+/**
+ * Move the money of a booking being given up, and end its rentals. Safe to run
+ * again: every write is keyed on the payment. The caller sends and announces
+ * what this answers once it is saved.
+ */
+async function moveRefund(payment: IPayment, refund: number, userId: string, session?: ClientSession) {
+  const kept = await ordersOf(payment, { cancelled_at: null });
+  const record = await returnCancellationMoney({
+    payment,
+    refund,
+    pct: 100,
+    // Coins spent on what the guest keeps stay spent; a cancelled order returned its own.
+    coinsKept: kept.reduce((sum, order) => sum + refundShare(payment, order.total).coins, 0),
+    reason: REFUND_REASON,
+    initiatedBy: INITIATED_BY,
+    initiatorId: userId,
+    session,
+  });
+  return { record, ended: await rentalLifecycleService.cancelForPayment(payment._id, session) };
+}
+
+type MovedRefund = Awaited<ReturnType<typeof moveRefund>>;
+
+async function sendRefund({ record, ended }: MovedRefund): Promise<void> {
+  sendSoon([record]);
+  await rentalLifecycleService.announceCancelled(ended);
+}
+
+/** The booking, its ticket, its seats, its payment and its refund, together or not at all. Null when the payment has just changed. */
+async function giveUpBooking(booking: Booking, payment: IPayment, refund: number, userId: string): Promise<MovedRefund | null> {
   const now = new Date();
   return withTransaction(async (session) => {
     // The payment first: whoever flips it owns this refund, and nothing else moves without it.
     const claimed = await PaymentModel.findOneAndUpdate(
       // Exactly as just read: another refund landing in between changes what is left to pay.
       { _id: payment._id, status: payment.status, 'metadata.refunded_amount': payment.metadata?.refunded_amount ?? null },
-      {
-        $set: {
+      [
+        addRefunded(refund, {
           status: 'REFUNDED',
-          'metadata.refunded_amount': round2(refundedSoFar(payment) + refund),
           // Its own figure, not `cancel_refund_amount`: the pod was not cancelled.
           'metadata.schedule_change_refund_amount': refund,
           'metadata.refund_reason': REFUND_REASON,
           'metadata.refunded_at': now.toISOString(),
           'metadata.refund_initiated_by': INITIATED_BY,
           'metadata.refund_initiator_id': userId,
-        },
-      },
+        }),
+      ],
       { session }
     );
-    if (!claimed) return false;
+    if (!claimed) return null;
     await TicketModel.updateOne({ membership_id: booking._id }, { $set: { status: 'CANCELLED' } }, { session });
     await PodMemberModel.updateOne(
       { _id: booking._id },
@@ -214,37 +251,9 @@ async function giveUpBooking(booking: Booking, payment: IPayment, refund: number
       { session }
     );
     await releaseSeats(booking.pod_id, userId, normalizeSeats(booking.seats), session);
-    return true;
+    await closeOpenBackouts(booking, session);
+    return moveRefund(claimed, refund, userId, session);
   });
-}
-
-/** Seats of the same booking still waiting to be refilled: their money is in the full refund, so the wait is over. */
-async function closeOpenBackouts(booking: Booking): Promise<void> {
-  const open = await BackoutRequestModel.find({ member_id: booking._id, status: 'IN_PROCESS' });
-  for (const request of open) {
-    request.status = 'CANCELLED';
-    request.events.push({ status: 'CANCELLED', backout_count: request.attempt_no, at: new Date() });
-    await request.save();
-  }
-}
-
-/** Move the money of a booking already given up. Safe to run again: every write is keyed on the payment. */
-async function settleRefund(payment: IPayment, userId: string): Promise<number> {
-  const refund = Number(payment.metadata?.schedule_change_refund_amount) || 0;
-  const orders = await ordersOf(payment, {});
-  const record = await returnCancellationMoney({
-    payment,
-    refund,
-    pct: 100,
-    // Coins spent on products went back with those orders, or stay spent on what the guest kept.
-    coinsSettled: orders.reduce((sum, order) => sum + refundShare(payment, order.total).coins, 0),
-    reason: REFUND_REASON,
-    initiatedBy: INITIATED_BY,
-    initiatorId: userId,
-  });
-  sendSoon([record]);
-  await rentalLifecycleService.cancelForPayment(payment._id);
-  return refund;
 }
 
 async function emailRefund(payment: IPayment, pod: IPod, refund: number): Promise<void> {
@@ -271,25 +280,26 @@ async function cancelBookings(pod: IPod, bookings: Booking[], userId: string): P
     // Read again: each cancelled order has just put its own refund on the payment.
     const current = await PaymentModel.findById(payment._id).orFail();
     const refund = await refundOf(current, totalOf(await ordersOf(current, { cancelled_at: null })));
-    if (!(await giveUpBooking(booking, current, refund, userId))) {
-      fail('CONFLICT', 'The payment of this booking has just changed. Please try again.');
-    }
-    await closeOpenBackouts(booking);
-    const settled = await PaymentModel.findById(payment._id).orFail();
-    await settleRefund(settled, userId);
-    await emailRefund(settled, pod, refund);
-    refunded += refundedSoFar(settled) - refundedSoFar(payment);
+    const moved = await giveUpBooking(booking, current, refund, userId);
+    if (!moved) fail('CONFLICT', 'The payment of this booking has just changed. Please try again.');
+    await sendRefund(moved);
+    await emailRefund(current, pod, refund);
+    refunded += refundedSoFar(current) + refund - refundedSoFar(payment);
     currency = payment.currency_symbol;
   }
   return { refunded: round2(refunded), currency };
 }
 
-/** The answer was given before. A cancellation is settled again, in case the first try stopped half way. */
+/** The answer was given before. A cancellation is settled again, for one that stopped half way before the two were saved together. */
 async function repeatAnswer(bookings: Booking[], accept: boolean, userId: string): Promise<Money> {
   if (accept) return NO_MONEY;
   const payments = await paymentsOf(bookings);
   let refunded = 0;
-  for (const payment of payments) refunded += await settleRefund(payment, userId);
+  for (const payment of payments) {
+    const refund = Number(payment.metadata?.schedule_change_refund_amount) || 0;
+    await sendRefund(await withTransaction((session) => moveRefund(payment, refund, userId, session)));
+    refunded += refund;
+  }
   return { refunded: round2(refunded), currency: currencyOf(payments) };
 }
 

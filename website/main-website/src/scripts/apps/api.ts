@@ -12,6 +12,8 @@ export class ApiError extends Error {
   constructor(
     message: string,
     readonly code: string | null,
+    /** The refusal's own details, such as how long to wait before asking again. */
+    readonly extensions?: Record<string, unknown>,
   ) {
     super(message);
     this.name = 'ApiError';
@@ -20,7 +22,7 @@ export class ApiError extends Error {
 
 interface Payload<T> {
   data?: T | null;
-  errors?: { message: string; extensions?: { code?: string } }[];
+  errors?: { message: string; extensions?: { code?: string } & Record<string, unknown> }[];
 }
 
 const RATE_LIMIT_CODES = new Set(['TOO_MANY_REQUESTS', 'RATE_LIMITED']);
@@ -38,7 +40,7 @@ export async function askApi<T>(url: string, query: string, variables: Record<st
   if (error || !payload.data) {
     const code = error?.extensions?.code ?? (response.status === 429 ? 'TOO_MANY_REQUESTS' : null);
     if (code === 'UNAUTHENTICATED' && token) clearSession();
-    throw new ApiError(error?.message ?? `HTTP ${response.status}`, code);
+    throw new ApiError(error?.message ?? `HTTP ${response.status}`, code, error?.extensions);
   }
   return payload.data;
 }

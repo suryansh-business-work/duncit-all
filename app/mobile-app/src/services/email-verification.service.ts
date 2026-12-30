@@ -2,6 +2,7 @@ import {
   MobileRequestEmailVerificationOtpDocument,
   MobileVerifyEmailVerificationOtpDocument,
 } from '@/graphql/account';
+import type { OtpAnswer } from '@duncit/utils';
 import { useMeStore } from '@/stores/me.store';
 import { graphqlRequest } from './graphql.client';
 
@@ -12,11 +13,15 @@ import { graphqlRequest } from './graphql.client';
  */
 
 /** Mails a fresh OTP. `devOtp` is only populated by non-production servers. */
-export async function requestEmailVerificationOtp(): Promise<{ devOtp: string | null }> {
+export async function requestEmailVerificationOtp(): Promise<{
+  devOtp: string | null;
+  answer: OtpAnswer;
+}> {
   const data = await graphqlRequest(MobileRequestEmailVerificationOtpDocument, undefined, {
     auth: true,
   });
-  return { devOtp: data.requestEmailVerificationOtp.dev_otp ?? null };
+  const answer = data.requestEmailVerificationOtp;
+  return { devOtp: answer.dev_otp ?? null, answer };
 }
 
 /**

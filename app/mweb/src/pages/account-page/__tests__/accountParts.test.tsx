@@ -12,6 +12,7 @@ import AccountInfoRow from '../AccountInfoRow';
 import PrivacyDataEntryCard from '../PrivacyDataEntryCard';
 import CommPreferenceEntryCard from '../comm-preference/CommPreferenceEntryCard';
 import ContactRows from '../contact-change/ContactRows';
+import type { OtpTimerView } from '@duncit/app-settings';
 import { fallbackT } from '../../../i18n/fallback';
 
 const h = vi.hoisted(() => ({
@@ -34,6 +35,9 @@ const h = vi.hoisted(() => ({
 vi.mock('@apollo/client/react', async (orig) => ({ ...(await orig<object>()), useQuery: h.useQuery, useMutation: h.useMutation }));
 vi.mock('@duncit/user-core', async (orig) => ({ ...(await orig<object>()), holdSessionRevoked: h.hold, releaseSessionRevoked: h.release }));
 vi.mock('../../../utils/share', () => ({ shareProfile: h.share }));
+vi.mock('../../../components/AddContactPrompt', () => ({
+  default: (p: { channel: string; testId: string }) => <div data-testid={p.testId} data-channel={p.channel} />,
+}));
 vi.mock('../ChangePasswordDialog', () => ({
   default: (p: { open: boolean; hasPassword: boolean; onClose: () => void; onChanged: () => void }) =>
     p.open ? (
@@ -82,6 +86,15 @@ beforeEach(() => {
 });
 
 describe('SecuritySection', () => {
+  it('offers to add an email, not a password button that fails, to an account with none', () => {
+    localStorage.setItem('token', 't');
+    section({ data: { me: { email: null }, myConnectedAccounts: { has_password: false } } });
+    expect(screen.queryByTestId('open-change-password')).not.toBeInTheDocument();
+    expect(screen.getByTestId('security-add-email')).toHaveAttribute('data-channel', 'EMAIL');
+    expect(screen.getByText(fallbackT('mweb.account.passwordNeedsEmail'))).toBeInTheDocument();
+    localStorage.removeItem('token');
+  });
+
   const section = (state: object) => {
     const refetch = vi.fn().mockResolvedValue(undefined);
     h.useQuery.mockReturnValue({ data: undefined, loading: false, refetch, ...state });
@@ -128,11 +141,27 @@ describe('SecuritySection', () => {
   });
 });
 
+/** A code step's clocks, standing still unless the test moves them. */
+const clocks = (over: Partial<OtpTimerView> = {}): OtpTimerView => ({
+  clock: { resendIn: 0, expiresIn: null },
+  waiting: false,
+  resendText: (idle) => idle,
+  sent: vi.fn(),
+  refused: vi.fn(),
+  clear: vi.fn(),
+  ...over,
+});
+
 describe('DeleteAccountDialog', () => {
-  const dialog = (requestOtp = vi.fn().mockResolvedValue({}), submit = vi.fn().mockResolvedValue({ data: { submitAccountDeletionRequest: { id: 'r1', scheduled_for: 'x' } } })) => {
+  const answer = { ok: true, expires_at: null, resend_after_seconds: 60 };
+  const dialog = (
+    requestOtp = vi.fn().mockResolvedValue({ data: { requestAccountDeletionOtp: answer } }),
+    submit = vi.fn().mockResolvedValue({ data: { submitAccountDeletionRequest: { id: 'r1', scheduled_for: 'x' } } }),
+    timer = clocks(),
+  ) => {
     let call = 0;
     h.useMutation.mockImplementation(() => (call++ % 2 === 0 ? [requestOtp, { loading: false }] : [submit, { loading: false }]));
-    const props = { open: true, onClose: vi.fn(), onSubmitted: vi.fn() };
+    const props = { open: true, onClose: vi.fn(), onSubmitted: vi.fn(), timer };
     render(<DeleteAccountDialog {...props} />);
     return { ...props, requestOtp, submit };
   };
@@ -173,21 +202,45 @@ describe('DeleteAccountDialog', () => {
   });
 
   it('resends the code and says so, or shows why it could not', async () => {
-    const { requestOtp } = dialog();
+    const { requestOtp, timer } = dialog();
     fireEvent.click(screen.getByTestId('delete-account-resend'));
     await waitFor(() => expect(requestOtp).toHaveBeenCalledTimes(1));
+    expect(timer.sent).toHaveBeenCalledWith(answer);
     expect(screen.getByTestId('delete-account-info')).toHaveTextContent(fallbackT('mweb.account.deletion.otpSent'));
   });
 
   it('shows why a resend failed', async () => {
-    dialog(vi.fn().mockRejectedValue(new Error('Too many requests')));
+    const refusal = new Error('Too many requests');
+    const { timer } = dialog(vi.fn().mockRejectedValue(refusal));
     fireEvent.click(screen.getByTestId('delete-account-resend'));
     await waitFor(() => expect(screen.getByTestId('delete-account-info')).toHaveTextContent('Too many requests'));
+    expect(timer.refused).toHaveBeenCalledWith(refusal);
+  });
+
+  it('counts the code down and holds the resend for its wait', () => {
+    const { requestOtp } = dialog(undefined, undefined, clocks({ clock: { resendIn: 45, expiresIn: 285 }, waiting: true, resendText: () => 'Resend in 0:45' }));
+    expect(screen.getByRole('timer')).toHaveTextContent('Code expires in 4:45');
+    const resend = screen.getByTestId('delete-account-resend');
+    expect(resend).toBeDisabled();
+    expect(resend).toHaveTextContent('Resend in 0:45');
+    fireEvent.click(resend);
+    expect(requestOtp).not.toHaveBeenCalled();
+  });
+
+  it('says the code is on WhatsApp for an account with no email, resends included', async () => {
+    const answer = { ok: true, expires_at: null, resend_after_seconds: 0 };
+    h.useMutation.mockImplementation(() => [vi.fn().mockResolvedValue({ data: { requestAccountDeletionOtp: answer } }), { loading: false }]);
+    render(<DeleteAccountDialog open byWhatsapp timer={clocks()} onClose={vi.fn()} onSubmitted={vi.fn()} />);
+    const note = fallbackT('mweb.account.deletion.otpSentWhatsapp');
+    expect(screen.getByTestId('delete-account-info')).toHaveTextContent(note);
+    expect(screen.getByTestId('delete-account-dialog')).toHaveTextContent(fallbackT('mweb.account.deletion.otpHintWhatsapp'));
+    fireEvent.click(screen.getByTestId('delete-account-resend'));
+    await waitFor(() => expect(screen.getByTestId('delete-account-info')).toHaveTextContent(note));
   });
 
   it('shows the resending label while the code is on its way', () => {
     h.useMutation.mockImplementation((_doc: unknown) => [vi.fn(), { loading: true }]);
-    render(<DeleteAccountDialog open onClose={vi.fn()} onSubmitted={vi.fn()} />);
+    render(<DeleteAccountDialog open timer={clocks()} onClose={vi.fn()} onSubmitted={vi.fn()} />);
     expect(screen.getByTestId('delete-account-resend')).toBeDisabled();
     expect(screen.getByTestId('delete-account-resend')).toHaveTextContent(fallbackT('mweb.account.deletion.resending'));
   });

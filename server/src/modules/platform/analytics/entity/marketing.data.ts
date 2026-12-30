@@ -8,6 +8,8 @@ import { LocationSubscriptionModel } from '@modules/platform/locationSubscriptio
 import { dayKeyExpr, inRange } from './window';
 import { pct, total } from './shapes';
 import type { DayRow } from './pods.data';
+import { COUPONS } from './pods.sql';
+import { reportRows } from '@services/financeDb/financeDb.reports';
 
 /**
  * Everything the Marketing analytics page reads. A click is counted on the day
@@ -69,16 +71,18 @@ const conversionDays = (from: Date, to: Date, zone: string) =>
   ]);
 
 const couponRows = (from: Date, to: Date, zone: string) =>
-  PaymentModel.aggregate<CouponRow>([
-    { $match: { status: { $in: REDEEMED }, created_at: inRange(from, to), coupon_code: { $nin: [null, ''] } } },
-    {
-      $group: {
-        _id: { day: dayKeyExpr('created_at', zone), code: '$coupon_code' },
-        count: { $sum: 1 },
-        discount: { $sum: '$coupon_discount' },
+  reportRows(['payments'], COUPONS, [from, to, zone], () =>
+    PaymentModel.aggregate<CouponRow>([
+      { $match: { status: { $in: REDEEMED }, created_at: inRange(from, to), coupon_code: { $nin: [null, ''] } } },
+      {
+        $group: {
+          _id: { day: dayKeyExpr('created_at', zone), code: '$coupon_code' },
+          count: { $sum: 1 },
+          discount: { $sum: '$coupon_discount' },
+        },
       },
-    },
-  ]);
+    ])
+  );
 
 const waitlistDays = (from: Date, to: Date, zone: string) =>
   LocationSubscriptionModel.aggregate<DayRow>([

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { marketingConsentNote, marketingConsentSentence, needsMarketingAnswer, type MarketingConsentState } from '../src';
+import { asksForMarketingAnswer, marketingConsentNote, marketingConsentSentence, needsMarketingAnswer, type MarketingConsentState } from '../src';
 
 const t = (key: string, options?: { vars?: Record<string, string | number> }) => (options?.vars ? `${key}:${options.vars.date}` : key);
 const row = (over: Partial<MarketingConsentState> = {}): MarketingConsentState => ({ channel: 'EMAIL', reachable: true, enabled: true, agreed: false, agreed_at: null, ...over });
@@ -19,6 +19,14 @@ describe('marketing consent', () => {
     expect(needsMarketingAnswer(row({ agreed: true }))).toBe(false);
     expect(needsMarketingAnswer(row({ enabled: false }))).toBe(false);
     expect(needsMarketingAnswer(row({ reachable: false }))).toBe(false);
+  });
+
+  it('asks while any one channel is unanswered, and not before the rows arrive', () => {
+    expect(asksForMarketingAnswer([row({ agreed: true }), row({ channel: 'PUSH' })])).toBe(true);
+    expect(asksForMarketingAnswer([row({ agreed: true }), row({ channel: 'PUSH', enabled: false })])).toBe(false);
+    expect(asksForMarketingAnswer([])).toBe(false);
+    expect(asksForMarketingAnswer(undefined)).toBe(false);
+    expect(asksForMarketingAnswer(null)).toBe(false);
   });
 
   it('never words an unasked channel as a yes', () => {

@@ -72,6 +72,10 @@ const submit = async (form: HTMLFormElement) => {
   await flush();
 };
 
+const sender = (form: HTMLFormElement, action: string) => $<HTMLButtonElement>(form, `[data-vk-action="${action}"]`);
+/** The expiry line under the email's note (0) or the phone's (1). */
+const expiry = (form: HTMLFormElement, index: number) => form.querySelectorAll('[data-vk-expiry]')[index].textContent;
+
 const CODE = { expires_in_minutes: 10, resend_after_seconds: 30, sent: true, test_code: null };
 
 /** Walks the form to a verified email. */
@@ -89,6 +93,7 @@ beforeEach(() => {
   captcha.showCaptchaFailure.mockReturnValue(false);
 });
 afterEach(() => {
+  vi.useRealTimers();
   vi.unstubAllGlobals();
   vi.clearAllMocks();
 });
@@ -104,7 +109,10 @@ describe('venue-kit-interest: email first', () => {
     expect(panel(form, 'email-code').hidden).toBe(false);
     expect($(form, '[data-vk-note="email"]').textContent).toBe('Code sent to owner@cafe.in, 10 min');
     expect(captcha.reloadCaptcha).toHaveBeenCalledWith(form);
-    expect($<HTMLButtonElement>(form, '[data-vk-action="send-email"]').textContent).toBe('Send email code');
+    // The clocks: how long the code works, and the wait on the button that sends another.
+    expect(expiry(form, 0)).toMatch(/^Code expires in (10:00|9:59)$/);
+    expect(sender(form, 'send-email').textContent).toMatch(/^Resend in 0:(30|29)$/);
+    expect(sender(form, 'send-email').disabled).toBe(true);
   });
 
   it('shows the test code while no mailer is set up', async () => {
@@ -146,6 +154,48 @@ describe('venue-kit-interest: email first', () => {
     expect($<HTMLButtonElement>(form, 'button[type="submit"]').disabled).toBe(true);
   });
 
+  it('hands the send button back once the wait is over, and says when the code has expired', async () => {
+    vi.useFakeTimers();
+    const form = build();
+    answer({ data: { requestVenueKitEmailOtp: { ...CODE, expires_in_minutes: 1 } } });
+    sender(form, 'send-email').click();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(sender(form, 'send-email').textContent).toBe('Resend in 0:30');
+    await vi.advanceTimersByTimeAsync(30_000);
+    expect(sender(form, 'send-email').textContent).toBe('Send email code');
+    expect(sender(form, 'send-email').disabled).toBe(false);
+    await vi.advanceTimersByTimeAsync(30_000);
+    expect(expiry(form, 0)).toBe('This code has expired. Ask for a new one.');
+  });
+
+  it('waits as long as a "too soon" refusal says, on whichever button was refused', async () => {
+    const soon = { errors: [{ message: 'Please wait', extensions: { retry_after_seconds: 60 } }] };
+    const form = build();
+    answer(soon);
+    await click(form, 'send-email');
+    expect(errorText(form)).toBe('Please wait');
+    // A code is already out, so the box for it opens.
+    expect(panel(form, 'email-code').hidden).toBe(false);
+    expect(sender(form, 'send-email').textContent).toMatch(/^Resend in (1:00|0:59)$/);
+    const other = build();
+    await verifiedEmail(other);
+    answer(soon);
+    await click(other, 'send-phone');
+    expect(sender(other, 'send-phone').disabled).toBe(true);
+    expect(panel(other, 'phone-code').hidden).toBe(false);
+    expect(errorText(other)).toBe('Please wait');
+  });
+
+  it('words the clocks as the page does, when it brings its own', async () => {
+    document.body.innerHTML = `<form data-graphql-url="https://api.test/gql" data-copy='${JSON.stringify({ ...copy, otpTimer: { expiresIn: '{time} baaki' } })}'>${MARKUP}</form>`;
+    const form = document.querySelector('form') as HTMLFormElement;
+    mount(form);
+    answer({ data: { requestVenueKitEmailOtp: CODE } });
+    await click(form, 'send-email');
+    expect(expiry(form, 0)).toMatch(/^(10:00|9:59) baaki$/);
+    expect(sender(form, 'send-email').textContent).toMatch(/^Resend in/);
+  });
+
   it('refuses a code that is not six digits without asking the server', async () => {
     const form = build();
     answer({ data: { requestVenueKitEmailOtp: CODE } });
@@ -173,6 +223,10 @@ describe('venue-kit-interest: email first', () => {
     input(form, 'phone_number').readOnly = true;
     await click(form, 'change-email');
     expect(input(form, 'email').readOnly).toBe(false);
+    // Another address owes no wait to the first one.
+    expect(sender(form, 'send-email').textContent).toBe('Send email code');
+    expect(sender(form, 'send-email').disabled).toBe(false);
+    expect(expiry(form, 0)).toBe('');
     expect(input(form, 'phone_number').readOnly).toBe(false);
     expect(input(form, 'verify_phone').checked).toBe(false);
     expect(panel(form, 'phone').hidden).toBe(true);
@@ -201,6 +255,8 @@ describe('venue-kit-interest: the optional phone', () => {
     expect(panel(form, 'phone-send').hidden).toBe(true);
     expect(panel(form, 'phone-code').hidden).toBe(true);
     expect(input(form, 'phone_number').readOnly).toBe(false);
+    expect(sender(form, 'send-phone').textContent).toBe('Send SMS');
+    expect(expiry(form, 1)).toBe('');
   });
 
   it('refuses a number that is not an Indian mobile', async () => {

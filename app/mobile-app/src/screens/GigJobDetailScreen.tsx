@@ -8,6 +8,7 @@ import { GigContactReveal } from '@/components/gigs/GigContactReveal';
 import { GigFacts } from '@/components/gigs/GigFacts';
 import { GigInterestsList } from '@/components/gigs/GigInterestsList';
 import { GigNote } from '@/components/gigs/GigNote';
+import { GigReportAction } from '@/components/gigs/GigReportAction';
 import { GigViewerActions } from '@/components/gigs/GigViewerActions';
 import { useGigContext } from '@/components/gigs/useGigContext';
 import { useGigJob } from '@/components/gigs/useGigJob';
@@ -53,6 +54,7 @@ export function GigJobDetailScreen() {
         {job.contact && !job.is_mine ? <GigContactCard contact={job.contact} /> : null}
         {canRevealGigContact(job) ? <GigContactReveal key={job.id} jobId={job.id} /> : null}
         {job.is_mine ? <GigInterestsList jobId={job.id} /> : null}
+        <GigReportAction job={job} />
       </>
     );
   } else {

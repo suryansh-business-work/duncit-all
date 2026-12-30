@@ -1,4 +1,5 @@
 import { Schema, model, type Types } from 'mongoose';
+import { copiedInTransaction } from '@utils/copiedInTransaction';
 
 /**
  * One ₹1 bank check — written BEFORE Razorpay is called, so every check that
@@ -69,6 +70,7 @@ const bankCheckAttemptSchema = new Schema<IBankCheckAttempt>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
+bankCheckAttemptSchema.plugin(copiedInTransaction);
 
 // The daily cap counts a user's attempts since a moment.
 bankCheckAttemptSchema.index({ user_id: 1, created_at: -1 });

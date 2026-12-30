@@ -111,7 +111,7 @@ describe('localization reads', () => {
       'status.report.heading': 'समस्या बताएं',
       'status.report.submit': 'भेजें',
     });
-    expect(postedBody().variables).toEqual({ locale: 'hi-IN' });
+    expect(postedBody().variables).toEqual({ locale: 'hi-IN', namespaces: ['captcha', 'status'] });
   });
 
   it('answers with nothing rather than throwing when the catalogue cannot be read', async () => {

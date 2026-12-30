@@ -343,12 +343,13 @@ describe('an email-verified survey, start to thanks', () => {
     expect(textOf('[data-survey-code-note]')).toBe('The code works for 10 minutes.');
     const resend = $<HTMLButtonElement>('[data-survey-code-resend]');
     expect(resend.disabled).toBe(true);
-    expect(resend.textContent).toBe('New code in 30s');
+    expect(resend.textContent).toBe('Resend in 0:30');
+    expect(textOf('[data-survey-code-expiry]')).toBe('');
     expect(document.activeElement).toBe($('input[name="code"]'));
     expect(resume()).toMatchObject({ submitted: { email: 'asha@example.com', needsCode: true } });
 
     await vi.advanceTimersByTimeAsync(29_000);
-    expect(resend.textContent).toBe('New code in 1s');
+    expect(resend.textContent).toBe('Resend in 0:01');
     await vi.advanceTimersByTimeAsync(1000);
     expect(resend.disabled).toBe(false);
     expect(resend.textContent).toBe('Send a new code');

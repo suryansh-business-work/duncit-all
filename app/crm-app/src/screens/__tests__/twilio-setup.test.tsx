@@ -109,6 +109,27 @@ describe('TwilioSetupScreen', () => {
     expect(await screen.findByTestId('twilio-account-sid', {}, WAIT)).toBeOnTheScreen();
   });
 
+  it('says why no code went out, and holds the button for the wait the server names', async () => {
+    serve(
+      new Map<unknown, Handler>([
+        [docs.CrmAppEnvAccessStatusDocument, () => status(false)],
+        [
+          docs.CrmAppRequestEnvAccessCodeDocument,
+          () => {
+            throw Object.assign(new ApiError('Please wait'), {
+              extensions: { retry_after_seconds: 45 },
+            });
+          },
+        ],
+      ]),
+    );
+    renderWithTheme(<TwilioSetupScreen />);
+    await screen.findByTestId('twilio-unlock', {}, WAIT);
+    await act(async () => fireEvent.press(screen.getByTestId('env-access-send')));
+    expect(await screen.findByTestId('env-access-error')).toHaveTextContent('Please wait');
+    expect(screen.getByText(/^Resend in 0:4\d$/)).toBeOnTheScreen();
+  });
+
   it('edits the saved entry: the token stays write-only, a blank one keeps it, then tests it', async () => {
     serve(
       new Map<unknown, Handler>([

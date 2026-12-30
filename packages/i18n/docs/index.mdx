@@ -167,6 +167,18 @@ missingKeys(flattenCatalogue(authored), server)
 admin's "untranslated" view needs, and the same reason `mergeCatalogues` refused it. An empty
 admin field can never blank the UI.
 
+### Downloading only your own namespaces
+
+`catalogueNamespaces(fallback)` lists the first segment of every key a surface ships, which is
+what it asks the server for. `createNamespaceNeeds` reports a namespace outside that list the
+first time it is read, `noteReads` feeds it from a translator, and `createCatalogueLoader` does
+the fetching for a surface that holds its own catalogue (the native apps).
+
+```ts
+const loader = createCatalogueLoader({ fallback, source: { some, whole }, onMore, onError });
+const t = noteReads(createTranslator({ locale, fallback, server }), loader.noteKey);
+```
+
 ### Translating
 
 ```ts

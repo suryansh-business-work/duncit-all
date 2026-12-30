@@ -29,15 +29,26 @@
   </head>
   <body>
     <!-- Static cold-start loader: shown instantly (no JS) and replaced by React
-         on mount, so the boot wait is never a blank white screen. -->
+         on mount, so the boot wait is never a blank white screen: the wordmark
+         breathing over the shape of the sheet that is coming. RN twin:
+         app/mobile-app/src/components/BootScreen. -->
     <div id="root">
-      <output id="boot-loader" style="position:fixed;inset:0;display:grid;place-items:center;background:#fff;font-family:Quicksand,system-ui,sans-serif">
-        <span style="display:flex;flex-direction:column;align-items:center;gap:16px">
-          <span aria-hidden="true" style="display:block;width:44px;height:44px;border:4px solid #f3d4d4;border-top-color:#F82C2E;border-radius:50%;animation:duncit-boot-spin .8s linear infinite"></span>
-          <span style="display:block;color:#6b7280;font-weight:600;font-size:14px">Loading Duncit…</span>
+      <output id="boot-loader" aria-label="Loading Duncit" style="position:fixed;inset:0;display:flex;flex-direction:column;background:#fff;font-family:Quicksand,system-ui,sans-serif">
+        <span aria-hidden="true" style="flex:1;display:grid;place-items:center">
+          <img class="duncit-boot-wordmark" src="/duncit-wordmark.png" alt="" width="150" height="66" />
+        </span>
+        <span aria-hidden="true" style="display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:420px;margin:0 auto;padding:20px;box-sizing:border-box">
+          <span class="duncit-boot-bar" style="height:52px;width:100%;border-radius:16px"></span>
+          <span class="duncit-boot-bar" style="height:52px;width:100%;border-radius:999px"></span>
+          <span class="duncit-boot-bar" style="height:16px;width:60%;border-radius:8px"></span>
         </span>
       </output>
-      <style>@keyframes duncit-boot-spin{to{transform:rotate(360deg)}}</style>
+      <style>
+        @keyframes duncit-boot-pulse{50%{opacity:.45}}
+        .duncit-boot-wordmark,.duncit-boot-bar{animation:duncit-boot-pulse 1.6s ease-in-out infinite}
+        .duncit-boot-bar{background:#f1f1f3}
+        @media (prefers-reduced-motion:reduce){.duncit-boot-wordmark,.duncit-boot-bar{animation:none}}
+      </style>
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

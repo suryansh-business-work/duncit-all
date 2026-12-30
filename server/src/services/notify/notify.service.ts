@@ -3,6 +3,7 @@ import { enqueue, startWorker } from '@config/queue';
 import { whatsappService, type WaSendInput, type WaSendOutcome } from '@modules/platform/whatsapp/whatsapp.service';
 import { applyVars } from '@modules/content/emailTemplate/emailTemplate.service';
 import { sendEmail, type SendResult } from '@services/email/email.service';
+import { currentEmailSource, withEmailSource } from '@modules/content/emailLog/emailLog.service';
 import { EMAIL_BY_WA_EVENT } from '@services/email/catalogue';
 import { EmailClaimModel } from '@modules/content/emailLog/emailClaim.model';
 
@@ -181,6 +182,12 @@ const WA_SWITCHED_OFF: WaSendOutcome = { status: 'SKIPPED', reason: 'Channel swi
 
 const NOTIFY_QUEUE = 'notify';
 
+/** BullMQ runs jobs with no priority first, so a fan-out waits behind a single message. */
+const BULK_PRIORITY = 10;
+
+/** A queued message keeps the surface that caused it, for the email log. */
+type NotifyJob = NotifyInput & { emailSource?: ReturnType<typeof currentEmailSource> };
+
 /**
  * The only parts of the account the two legs read: the id the WhatsApp log is
  * filed under, the two numbers `destinationFor` chooses between, and the email
@@ -211,9 +218,12 @@ function recipientOf(user: NotifyInput['user']): NotifyInput['user'] {
  * worker enforces that with a global concurrency of 1.
  */
 export async function notifyEach(inputs: readonly NotifyInput[]): Promise<void> {
+  const emailSource = currentEmailSource();
+  const opts = inputs.length > 1 ? { priority: BULK_PRIORITY } : undefined;
   const jobs = inputs.map((input) => ({
     name: input.event,
-    data: { ...input, user: recipientOf(input.user) },
+    data: { ...input, user: recipientOf(input.user), emailSource },
+    opts,
   }));
   if (await enqueue(NOTIFY_QUEUE, jobs)) return;
   for (const input of inputs) {
@@ -222,7 +232,20 @@ export async function notifyEach(inputs: readonly NotifyInput[]): Promise<void> 
   }
 }
 
+/**
+ * One message the caller does not need the outcome of: queued, so the request
+ * does not wait for AiSensy or SMTP, and sent inline when there is no queue.
+ * A caller that reads what happened uses {@link notifyEvent}.
+ */
+export async function notifyLater(input: NotifyInput): Promise<void> {
+  await notifyEach([input]);
+}
+
+function runNotifyJob({ emailSource, ...input }: NotifyJob): Promise<NotifyOutcome> {
+  return withEmailSource(emailSource ?? currentEmailSource(), () => notifyEvent(input));
+}
+
 /** Consume the fan-out queue in this process (a no-op without REDIS_QUEUE_URL). */
 export function startNotifyWorker(): void {
-  startWorker<NotifyInput>(NOTIFY_QUEUE, (job) => notifyEvent(job.data), { globalConcurrency: 1 });
+  startWorker<NotifyJob>(NOTIFY_QUEUE, (job) => runNotifyJob(job.data), { globalConcurrency: 1 });
 }

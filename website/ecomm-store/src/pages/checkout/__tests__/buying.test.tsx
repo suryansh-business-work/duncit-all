@@ -216,6 +216,43 @@ describe('/checkout', () => {
     expect((main().getByRole('button', { name: 'Review order' }) as HTMLButtonElement).disabled).toBe(true);
   });
 
+  it('proves the phone for Cash on Delivery with a code, holding the next one back', async () => {
+    const challenge = (over: object = {}) => ({ challenge_id: 'cod-1', expires_at: new Date(Date.now() + 300_000).toISOString(), resend_after_seconds: 0, test_code: null, __typename: 'StoreCodOtp', ...over });
+    const sends: (object | Error)[] = [new Error('SMS is down'), challenge({ test_code: '111111' }), Object.assign(new Error('Please wait'), { extensions: { retry_after_seconds: 45 } })];
+    const verdicts: (boolean | Error)[] = [false, new Error('Too many tries'), true];
+    const next = <T,>(queue: (T | Error)[]): T => {
+      const value = queue.shift() as T | Error;
+      if (value instanceof Error) throw value;
+      return value;
+    };
+    const store = await checkout({}, {
+      EcommStoreSettings: { storeSettings: { ...SETTINGS, cod_requires_otp: true } },
+      EcommStoreRequestCodOtp: () => ({ storeRequestCodOtp: next(sends) }),
+      EcommStoreVerifyCodOtp: () => ({ storeVerifyCodOtp: next(verdicts) }),
+    });
+    await giveContact(store);
+    await giveAddress(store);
+    await store.user.click(await main().findByRole('radio', { name: /Cash on Delivery/ }));
+    await store.user.click(main().getByRole('button', { name: 'Send code' }));
+    expect(await main().findByText('SMS is down')).toBeTruthy();
+    await store.user.click(main().getByRole('button', { name: 'Send code' }));
+    expect(await main().findByText(/111111/)).toBeTruthy();
+    expect(main().getByRole('timer').textContent).toMatch(/^Code expires in (5:00|4:5\d)$/);
+    await store.user.click(main().getByRole('button', { name: 'Send again' }));
+    expect(await main().findByText('Please wait')).toBeTruthy();
+    expect((main().getByRole('button', { name: /^Resend in 0:4\d$/ }) as HTMLButtonElement).disabled).toBe(true);
+
+    await store.user.type(within(main().getByRole('timer').closest('form') as HTMLElement).getByRole('textbox'), '123456');
+    const verify = () => store.user.click(main().getByRole('button', { name: 'Verify' }));
+    await verify();
+    expect(await main().findByText('That code did not match. Please try again.')).toBeTruthy();
+    await verify();
+    expect(await main().findByText('Too many tries')).toBeTruthy();
+    await verify();
+    expect(await main().findByText('9000000000 is verified for Cash on Delivery.')).toBeTruthy();
+    expect(store.asked('EcommStoreVerifyCodOtp').at(-1)).toEqual({ challenge_id: 'cod-1', code: '123456' });
+  });
+
   it('gives a signed-in shopper their coins and an address to keep', async () => {
     const store = await checkout({}, {
       ...signInAs(),

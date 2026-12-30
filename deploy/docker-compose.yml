@@ -11,6 +11,9 @@ services:
       - /opt/duncit/whisper.env
       # MEETING_WORKER_SECRET, shared with the `meeting-worker` service below (written by the deploy).
       - /opt/duncit/meeting-worker.env
+      # POSTGRES_URL and POSTGRES_MIGRATE_URL, made on this host by infra/postgres/setup.sh. Without them nothing is copied.
+      - path: /opt/duncit/postgres.env
+        required: false
     environment:
       # Ship backend logs (console.* + GraphQL errors) to SignOz over the shared
       # signoz-net. otel.ts is gated on this var; unset = telemetry off.

@@ -33,6 +33,12 @@ const h = vi.hoisted(() => ({
 
 vi.mock('@apollo/client/react', async (orig) => ({ ...(await orig<object>()), useQuery: h.useQuery, useMutation: h.useMutation }));
 vi.mock('../../notify', () => ({ notifySuccess: h.success, notifyError: h.error }));
+// The add-and-prove dialog has its own suite; here it only has to report back.
+vi.mock('../../AddContactPrompt', () => ({
+  default: (p: { channel: string; testId: string; onAdded: () => void }) => (
+    <button type="button" data-testid={p.testId} data-channel={p.channel} onClick={p.onAdded} />
+  ),
+}));
 vi.mock('@duncit/utils', async (orig) => ({ ...(await orig<object>()), copyToClipboard: h.copy }));
 vi.mock('../../../app/pageMeta', () => ({ useEntityPageMeta: h.meta }));
 vi.mock('../../PageHeader', () => ({
@@ -219,7 +225,7 @@ describe('CityLaunchNotify', () => {
     expect(writeQuery).toHaveBeenCalledTimes(1);
   });
 
-  it('sends an account with no WhatsApp number to add one', async () => {
+  it('lets an account with no WhatsApp number add one right there, then asks again', async () => {
     const failure = graphQlError(WHATSAPP_REQUIRED);
     subscribe.mockImplementation(async () => {
       throw failure;
@@ -228,8 +234,11 @@ describe('CityLaunchNotify', () => {
     fireEvent.click(screen.getByTestId('city-launch-notify'));
     fireEvent.click(await screen.findByTestId('city-launch-share-location-yes'));
     expect(await screen.findByTestId('city-launch-need-whatsapp')).toHaveTextContent(fallbackT('mweb.cityLaunch.needWhatsapp', { vars: { city: 'Agra' } }));
-    fireEvent.click(screen.getByTestId('city-launch-go-to-profile'));
-    expect(screen.getByTestId('where')).toHaveTextContent('/account');
+    expect(screen.getByTestId('city-launch-add-whatsapp')).toHaveAttribute('data-channel', 'WHATSAPP');
+    subscribe.mockClear();
+    fireEvent.click(screen.getByTestId('city-launch-add-whatsapp'));
+    fireEvent.click(await screen.findByTestId('city-launch-share-location-no'));
+    await waitFor(() => expect(subscribe).toHaveBeenCalledWith({ variables: { locationId: 'loc1', locationShared: false } }));
   });
 
   it('logs and tells the reader when subscribing fails for another reason', async () => {

@@ -94,6 +94,7 @@ describe('what somebody may be added over', () => {
       'MISSING_VARIABLE',
       'DUPLICATE',
       'OPTED_OUT',
+      'NO_CONSENT',
       'DO_NOT_CAMPAIGN',
       'EARLIER_RUN',
       'NO_ACCOUNT',

@@ -24,12 +24,15 @@ export const isPlaceholderPhone = (n: string) => /^0+$/.test(String(n || '').tri
  * quietly get the mail and miss the message. `origin` names the caller in the
  * log, exactly as the three separate sends used to.
  */
-export async function welcomeNewAccount(created: any, origin: string) {
-  // Unconditional: an account with no address records a FAILED welcome row
-  // rather than vanishing, which is the one place it can still be noticed.
-  sendWelcomeEmail(created.auth?.email ?? '', created.profile?.first_name).catch((e) =>
-    logs.server.error('user.service', origin, { error: e, msg: 'Email send failed' })
-  );
+export async function welcomeNewAccount(created: any, origin: string, { mail = true } = {}) {
+  // Sent even with no address unless the caller says none was expected: an
+  // admin-made account with no address records a FAILED welcome row rather than
+  // vanishing, which is the one place it can still be noticed.
+  if (mail) {
+    sendWelcomeEmail(created.auth?.email ?? '', created.profile?.first_name).catch((e) =>
+      logs.server.error('user.service', origin, { error: e, msg: 'Email send failed' })
+    );
+  }
   /*
     The ACCOUNT is what this message is about, so the account is what holds the
     one-message-per-recipient slot.

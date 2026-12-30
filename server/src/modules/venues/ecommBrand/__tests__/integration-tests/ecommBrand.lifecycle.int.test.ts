@@ -4,7 +4,13 @@ jest.mock('@modules/platform/envEntry/envEntry.connection', () => ({
   razorpayConnection: jest.fn(),
   shiprocketConnection: jest.fn(),
 }));
-jest.mock('@services/notify/notify.service', () => ({ notifyEvent: jest.fn(), notifyEach: jest.fn() }));
+jest.mock('@services/notify/notify.service', () => {
+  const mocked = {
+    notifyEvent: jest.fn(), notifyEach: jest.fn(),
+  };
+  // The fire-and-forget door sends the same event, so one mock records both.
+  return { ...mocked, notifyLater: mocked.notifyEvent };
+});
 jest.mock('@services/email/email.service', () => ({ sendEmail: jest.fn() }));
 jest.mock('@modules/platform/whatsapp/whatsapp.service', () => ({ whatsappService: { send: jest.fn() } }));
 jest.mock('@modules/venues/brandPickupLocation/brandPickupLocation.service', () => ({

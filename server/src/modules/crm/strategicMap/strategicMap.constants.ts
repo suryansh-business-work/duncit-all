@@ -58,6 +58,11 @@ export const MAP_LIMITS = {
   mapsPerTick: 10,
   /** Google allows a coordinate to be kept for 30 days. */
   geocodeDays: 30,
+  /** A city whose centre is this far beyond the radius can still have an area inside it. */
+  cityReachKm: 60,
+  /** What a zone needs to count as fully ready, until the settings say otherwise. */
+  targets: { hosts: 3, venues: 3, users: 100 },
+  target: { min: 1, max: 100_000 },
   routeMs: 30 * DAY_MS,
   readdressMs: 30 * DAY_MS,
   lockMs: 5 * 60 * 1000,

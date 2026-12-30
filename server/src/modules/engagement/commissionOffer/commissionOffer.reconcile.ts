@@ -8,10 +8,12 @@ import { logs } from '@observability/log';
 import { PodModel } from '@modules/pods/pod/pod.model';
 import { PaymentReleaseModel } from '@modules/finance/finance/paymentRelease.model';
 import { CommissionOfferUsageModel } from './commissionOffer.model';
-import { releaseOffersOfPod, settleOffersOfPod } from './commissionOffer.usage';
+import { releaseOffersOfPod, releaseOffersQuietly, settleOffersOfPod } from './commissionOffer.usage';
 import { NOTHING_WAIVED } from './commissionOffer.rules';
 
 const RUN_LIMIT = 200;
+/** A pod is saved seconds after its offers are claimed; past this it was never saved. */
+const NEVER_SAVED_AFTER_MS = 60 * 60_000;
 
 /** One completed pod's record, from its frozen releases. */
 async function settleFromReleases(podId: unknown): Promise<void> {
@@ -33,8 +35,19 @@ async function settleFromReleases(podId: unknown): Promise<void> {
   });
 }
 
-/** Reserved uses of pods that have since completed or been cancelled. */
+/** Uses held for a pod that was never saved: the server stopped between claiming its offers and creating it. */
+async function releaseUnsavedPods(): Promise<void> {
+  const claimedBefore = new Date(Date.now() - NEVER_SAVED_AFTER_MS);
+  const podIds: Types.ObjectId[] = await CommissionOfferUsageModel.distinct('pod_id', { status: 'RESERVED', reserved_at: { $lt: claimedBefore } });
+  const saved = await PodModel.find({ _id: { $in: podIds } }).select('_id').setOptions({ includeDeleted: true }).lean();
+  const known = new Set(saved.map((pod) => String(pod._id)));
+  // eslint-disable-next-line no-await-in-loop -- a repair job, one pod at a time
+  for (const podId of podIds) if (!known.has(String(podId))) await releaseOffersQuietly(podId, 'CREATE_FAILED');
+}
+
+/** Reserved uses of pods that have since completed or been cancelled, or that never came to be. */
 export async function reconcileSettledOffers(): Promise<number> {
+  await releaseUnsavedPods();
   const podIds: Types.ObjectId[] = await CommissionOfferUsageModel.distinct('pod_id', { status: 'RESERVED' });
   if (podIds.length === 0) return 0;
   const done = await PodModel.find({

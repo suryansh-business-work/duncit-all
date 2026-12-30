@@ -55,9 +55,8 @@ function VerifiedBadge({ channel, label }: Readonly<{ channel: ContactChannel; l
  * account until Save is pressed — each is the value the account actually holds,
  * with the one door that can change it beside it.
  *
- * All three are required: a missing one is marked with the same asterisk the
- * form's required boxes carry, and its empty line is coloured as the error it
- * is rather than greyed out like an optional blank.
+ * None is required: an account may be reached by email or WhatsApp alone, so a
+ * missing one reads as an ordinary blank that can be added.
  */
 function ContactRow({ channel, labels, value, verified, onChange }: Readonly<RowProps>) {
   const { t } = useTranslation();
@@ -67,10 +66,10 @@ function ContactRow({ channel, labels, value, verified, onChange }: Readonly<Row
     <XStack gap={12} alignItems="center" paddingVertical={10}>
       <YStack flex={1} gap={2}>
         <Text fontSize={12} color="$muted">
-          {copy.name} <Text color="$danger">*</Text>
+          {copy.name}
         </Text>
         <XStack alignItems="center" gap={6}>
-          <Text fontSize={15} color={value ? '$color' : '$danger'} numberOfLines={1} flexShrink={1}>
+          <Text fontSize={15} color={value ? '$color' : '$muted'} numberOfLines={1} flexShrink={1}>
             {value || copy.emptyValue}
           </Text>
           {verified ? <VerifiedBadge channel={channel} label={labels.verified} /> : null}

@@ -1,4 +1,5 @@
 import { Schema, model, Types, type Document } from 'mongoose';
+import { copiedInTransaction } from '@utils/copiedInTransaction';
 
 /**
  * One record per "Confirm Backout" — the unit the Finance portal's Backout
@@ -130,6 +131,7 @@ const backoutRequestSchema = new Schema<IBackoutRequest>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
+backoutRequestSchema.plugin(copiedInTransaction);
 
 // Attempt counting + "oldest in-process request for a pod" lookups.
 backoutRequestSchema.index({ pod_id: 1, user_id: 1, created_at: -1 });

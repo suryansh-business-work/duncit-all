@@ -52,6 +52,23 @@ export const CrmAppNearbyMapFragmentDocument = gql(`
     refreshed_by
     next_refresh_at
     can_manage
+    area {
+      level
+      levels
+      hosts
+      venues
+      host_leads
+      venue_leads
+      users
+      booked_users
+      selected_users
+      city_only_users
+      city_only_city
+      target_hosts
+      target_venues
+      target_users
+      counted_at
+    }
   }
 `);
 
@@ -116,6 +133,15 @@ export const CrmAppNearbyMapPinsDocument = gql(`
   query CrmAppNearbyMapPins($anchor_id: ID!, $query: TableQueryInput) {
     strategicNearbyMapPins(anchor_id: $anchor_id, query: $query) {
       pins { record_id entity_type name lat lng distance_km }
+      total
+    }
+  }
+`);
+
+export const CrmAppNearbyAreaUsersDocument = gql(`
+  query CrmAppNearbyAreaUsers($anchor_id: ID!, $query: TableQueryInput) {
+    strategicNearbyAreaUsersTable(anchor_id: $anchor_id, query: $query) {
+      rows { id name username city area booked selected bookings last_booked_at }
       total
     }
   }

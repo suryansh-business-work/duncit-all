@@ -1,5 +1,6 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useMutation } from '@apollo/client/react';
+import { useOtpTimer } from '@duncit/app-settings';
 import {
   contactDraftValue,
   isPhoneChannel,
@@ -49,6 +50,10 @@ const INITIAL: ContactChangeState = {
  */
 export function useContactChange(channel: ContactChannel, onSaved: () => void) {
   const [state, setState] = useState<ContactChangeState>(INITIAL);
+  const timer = useOtpTimer();
+  const { sent: codeSent, refused: sendRefused } = timer;
+  /** The channel and value the last code went to, kept after the box is left or closed. */
+  const lastSent = useRef('');
   const [requestPhone] = useMutation<any>(REQUEST_PHONE_CHANGE_OTP);
   const [confirmPhone] = useMutation<any>(CONFIRM_PHONE_CHANGE);
   const [requestEmail] = useMutation<any>(REQUEST_EMAIL_CHANGE_OTP);
@@ -73,33 +78,46 @@ export function useContactChange(channel: ContactChannel, onSaved: () => void) {
 
   const sendCode = useCallback(
     async (draft: ContactDraft) => {
+      const value = isPhoneChannel(channel)
+        ? `${draft.extension} ${draft.number}`.trim()
+        : contactDraftValue(draft, channel);
+      const target = `${channel}:${value}`;
       setState((p) => ({ ...p, sending: true, error: null }));
       try {
         if (isPhoneChannel(channel)) {
           const res = await requestPhone({
             variables: { field: channel, ext: draft.extension, num: draft.number },
           });
+          codeSent(res.data?.requestContactPhoneChangeOtp);
+          lastSent.current = target;
           setState({
             ...INITIAL,
             step: 'CODE',
-            sentTo: `${draft.extension} ${draft.number}`.trim(),
+            sentTo: value,
             testCode: res.data?.requestContactPhoneChangeOtp?.test_code ?? null,
           });
           return;
         }
-        const email = contactDraftValue(draft, channel);
-        const res = await requestEmail({ variables: { email } });
+        const res = await requestEmail({ variables: { email: value } });
+        codeSent(res.data?.requestEmailChangeOtp);
+        lastSent.current = target;
         setState({
           ...INITIAL,
           step: 'CODE',
-          sentTo: email,
+          sentTo: value,
           testCode: res.data?.requestEmailChangeOtp?.dev_otp ?? null,
         });
       } catch (e) {
-        setState((p) => ({ ...p, sending: false, error: parseApiError(e) }));
+        // "Too soon" for the value the last code went to: that code still works, so
+        // open its box. A different value gets no box, since no code went there.
+        const box: Partial<ContactChangeState> =
+          sendRefused(e) && lastSent.current === target
+            ? { step: 'CODE', sentTo: value }
+            : {};
+        setState((p) => ({ ...p, ...box, sending: false, error: parseApiError(e) }));
       }
     },
-    [channel, requestEmail, requestPhone],
+    [channel, codeSent, requestEmail, requestPhone, sendRefused],
   );
 
   /** The contact number's whole flow: stored on submit, no code. Answers
@@ -141,5 +159,5 @@ export function useContactChange(channel: ContactChannel, onSaved: () => void) {
     [channel, confirmEmail, confirmPhone, onSaved],
   );
 
-  return { state, sendCode, saveWithoutCode, verify, editValue, reset, setError, noteEdit };
+  return { state, timer, sendCode, saveWithoutCode, verify, editValue, reset, setError, noteEdit };
 }

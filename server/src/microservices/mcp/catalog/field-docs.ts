@@ -16,6 +16,9 @@ import { MOBILE_APP_DOCS } from './docs/mobile-apps.docs';
 import { OPENAI_MODEL_DOCS } from './docs/openai-models.docs';
 import { SIGNOZ_DOCS } from './docs/signoz.docs';
 import { SCHEDULED_JOB_DOCS } from './docs/scheduled-jobs.docs';
+import { SEARCH_ENGINE_DOCS } from './docs/search-engine.docs';
+import { FINANCE_DATABASE_DOCS } from './docs/finance-database.docs';
+import { POSTGRES_ADMIN_DOCS } from './docs/postgres-admin.docs';
 import { SOCIAL_CALENDAR_DOCS } from './docs/social-calendar.docs';
 import { SOCIAL_PROFILE_LINKS_DOCS } from './docs/social-profile-links.docs';
 import { SHORT_LINK_DOCS } from './docs/short-links.docs';
@@ -41,6 +44,7 @@ import { LEARNING_ASK_DOCS } from './docs/learning-ask.docs';
 import { LEARNING_DOCS } from './docs/learning.docs';
 import { MARKETING_CONSENT_DOCS } from './docs/marketing-consent.docs';
 import { LEGAL_REDRESS_DOCS } from './docs/legal-redress.docs';
+import { META_ADS_DOCS } from './docs/meta-ads.docs';
 import type { JsonSchema, ToolInputSchema } from './json-schema';
 import type { OperationKind } from './risk';
 
@@ -96,6 +100,9 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
     ...OPENAI_MODEL_DOCS,
     ...SIGNOZ_DOCS,
     ...SCHEDULED_JOB_DOCS,
+    ...SEARCH_ENGINE_DOCS,
+    ...FINANCE_DATABASE_DOCS,
+    ...POSTGRES_ADMIN_DOCS,
     ...SOCIAL_CALENDAR_DOCS,
     ...SOCIAL_PROFILE_LINKS_DOCS,
     ...SHORT_LINK_DOCS,
@@ -104,6 +111,7 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
     ...SOCIAL_COMMENT_DOCS,
     ...SOCIAL_POST_INSIGHTS_DOCS,
     ...SOCIAL_BOOST_DOCS,
+    ...META_ADS_DOCS,
     ...UPLOAD_PART_DOCS,
     ...WORKFLOW_DOCS,
     ...CLICKSTREAM_DOCS,

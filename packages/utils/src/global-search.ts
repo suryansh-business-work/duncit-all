@@ -15,7 +15,7 @@ export interface SearchablePage {
 /** The text must be at least this long before the server is asked (the server refuses less). */
 export const MIN_SEARCH_CHARS = 2;
 /** The box waits this long after the last key before it searches. */
-export const SEARCH_DEBOUNCE_MS = 300;
+export const SEARCH_DEBOUNCE_MS = 250;
 /** Records shown per kind of record. */
 export const RECORDS_PER_GROUP = 5;
 /** Pages of the console the person is in, and of the other consoles, shown at most. */

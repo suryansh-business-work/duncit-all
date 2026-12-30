@@ -2,6 +2,7 @@ import 'dotenv/config';
 // Before ANY model compiles — a global plugin only reaches models compiled after it.
 import './modules/platform/tableChangeLog/tableChangeLog.register';
 import './modules/platform/auditFields/auditFields.register';
+import './services/search/search.register';
 import './otel'; // OTLP log export to SignOz (gated on OTEL_EXPORTER_OTLP_ENDPOINT)
 import { logs, ingestRemoteLog } from './observability/log';
 import {
@@ -17,6 +18,7 @@ import { startAutoPodSweepScheduler } from '@modules/pods/autoPod/autoPod.recove
 import { startPodAutoCancelScheduler } from '@modules/pods/pod/pod.autoCancel';
 import { startMinPaidGuestsScheduler } from '@modules/pods/pod/pod.minPaidGuests';
 import { startHostPerformanceScheduler } from '@modules/clubs/clubAdmin/hosts/hostPerformance.job';
+import { startCancellationRefundScheduler } from '@modules/pods/pod/pod.cancelMoney';
 import { startRefundHoldReleaseScheduler } from '@modules/pods/pod/pod.refundHold';
 import { startBackoutRefundReminders } from '@modules/pods/podMember/backoutRefundDue';
 import { startSlotRequestExpiryScheduler } from '@modules/venues/venueSlot/venueSlot.expiry';
@@ -28,12 +30,14 @@ import { startRateLimitFlush } from '@modules/platform/rateLimit/rateLimit.enfor
 import { rateLimitMiddleware, rateLimitPlugin } from '@modules/platform/rateLimit/rateLimit.guard';
 import { aiLimitPlugin } from '@modules/ai/aiLimits/aiLimits.plugin';
 import { graphqlMonitorPlugin } from '@modules/platform/graphqlMonitor/graphqlMonitor.plugin';
+import { onlyLooksPlugin } from '@services/financeDb/financeDb.look';
 import { startGraphqlMonitorFlusher } from '@modules/platform/graphqlMonitor/graphqlMonitor.flusher';
 import { startMailAutomationScheduler } from '@modules/platform/mailAutomation/mailAutomation.poller';
 import { startEmailWarmupScheduler } from '@modules/platform/emailWarmup/warmup.engine';
 import { startSocialAccountsScheduler } from '@modules/crm/marketing/social/social.scheduler';
 import { startSocialAutomationScheduler } from '@modules/crm/marketing/social/social.automation.scheduler';
 import { startSocialFollowersScheduler } from '@modules/crm/marketing/social/followers/follower.scheduler';
+import { startMetaAdsScheduler } from '@modules/crm/marketing/social/metaAds/metaAds.sync';
 import { startMarketingAgentScheduler } from '@modules/crm/marketing/agents/agent.scheduler';
 import { startCompetitorScheduler } from '@modules/crm/marketing/competitors/competitor.scheduler';
 import { startPodPromoScheduler } from '@modules/crm/marketing/podPromo/podPromo.planner';
@@ -45,6 +49,7 @@ import { startUploadSessionSweeper } from '@modules/platform/uploadedFile/upload
 import { startMcpDownloadSweeper } from '@microservices/mcp/tools/uploads/download-file.store';
 import { startPaymentReconciler } from '@modules/finance/payment/payment.reconciler';
 import { startFailedPaymentRefundPoller } from '@modules/finance/failedPayment/failedPayment.refundPoller';
+import { startRazorpayWebhookReplay } from '@modules/finance/failedPayment/failedPayment.webhookReplay';
 import { startGatewayRefundSweep } from '@modules/finance/payment/payment.gatewayRefund';
 import { buildRazorpayWebhookRouter } from '@modules/finance/failedPayment/failedPayment.webhook';
 import { startVenueFoodReconciler } from '@modules/venues/venueFood/venueFoodOrder.payment';
@@ -56,6 +61,7 @@ import { startStoreScheduler } from '@modules/commerce/store/store.scheduler';
 import { startRedressScheduler } from '@services/redress/redress.scheduler';
 import { startProductCartReminderScheduler } from '@modules/commerce/productCart/productCart.scheduler';
 import { startCatalogDeletionScheduler } from '@modules/commerce/catalogDeletion/catalogDeletion.scheduler';
+import { startPodShopRefundScheduler } from '@modules/commerce/productOrder/productOrder.refundSweep';
 import { startShiprocketScheduler } from '@modules/commerce/shiprocket/shiprocket.scheduler';
 import { whatsappAdminService } from '@modules/platform/whatsapp/whatsapp.admin';
 import { startWhatsappScheduler } from '@modules/platform/whatsapp/whatsapp.scheduler';
@@ -67,8 +73,10 @@ import { startCommissionOfferScheduler } from '@modules/engagement/commissionOff
 import { startEmployeeTargetReminderScheduler } from '@modules/targets/employeeTarget/employeeTarget.reminder';
 import { startEngagementRefreshScheduler } from '@modules/engagement/partnerEngagement/partnerEngagement.refresh';
 import { startPayrollScheduler } from '@modules/hr/payroll/payroll.scheduler';
+import { startPayoutSweep } from '@modules/finance/payout/payout.sweep';
 import { startHrExitSweepScheduler } from '@modules/hr/employee/employee.exitSweep';
 import { startDbBackupScheduler } from '@modules/platform/dbBackup/dbBackup.scheduler';
+import { startPostgresBackupScheduler } from '@modules/platform/postgresAdmin/postgresAdmin.scheduler';
 import { startAppStoreReleaseScheduler } from '@modules/platform/appBuild/appStoreRelease.scheduler';
 import { startStoreReleaseScheduler } from '@modules/platform/appBuild/storeRelease.scheduler';
 import { startBuildRetentionScheduler } from '@modules/platform/appBuild/appBuild.retention.scheduler';
@@ -89,6 +97,7 @@ import { startAccountLockRefresh } from '@modules/access/accountDeletion/account
 import { startSessionSealRefresh } from '@modules/access/auth/session-seal';
 import { startPolicyVersionRefresh } from '@modules/portals/portalSecurity/portalSecurity.policy';
 import { buildDbBackupRouter } from '@modules/platform/dbBackup/dbBackup.router';
+import { POSTGRES_BACKUPS_PATH, buildPostgresBackupRouter } from '@modules/platform/postgresAdmin/postgresAdmin.router';
 import { buildTicketRouter } from '@modules/pods/ticket/ticket.router';
 import { buildAgreementRouter } from '@modules/venues/venueOffer/venueOffer.agreement.document';
 import { buildEmailAssetsRouter } from '@services/email/emailAssets.router';
@@ -124,13 +133,22 @@ import type { ApolloServerPlugin } from '@apollo/server';
 import { unwrapResolverError } from '@apollo/server/errors';
 import { depthLimitRule, MAX_QUERY_DEPTH } from '@utils/graphqlDepthLimit';
 import { startSchedulerLease } from '@utils/schedulerLeader';
+import { startSearch } from '@services/search/search.sync';
+import { startFinanceDbCopy } from '@services/financeDb/financeDb.follow';
+import { FINANCE_SHADOW_READS } from '@modules/finance/financeDatabase/financeDatabase.shadowReads';
 import { expressMiddleware } from '@as-integrations/express5';
 import { ApolloServerPluginDrainHttpServer } from '@apollo/server/plugin/drainHttpServer';
 import { describeFetchFailure, humanFetchMessage } from '@utils/outboundFetch';
 import { duplicateKeyMessage } from '@utils/mongo-error';
 import { connectDB } from './config/db';
+import { otpRedis } from './config/queue';
 import { initRedis } from './config/redis';
 import { startNotifyWorker } from '@services/notify/notify.service';
+import { drainOnShutdown } from '@utils/shutdown';
+import { startEmailWorker } from '@services/email/email.queue';
+import { startPushWorker } from '@modules/engagement/notification/notification.push.queue';
+import { startSlackAlertWorker } from '@modules/platform/slack/alerts/slackAlert.notify';
+import { startAttendanceNoticeWorker } from '@modules/pods/ticket/ticket.service';
 import { redisResponseCachePlugin } from './config/redisResponseCache';
 import { typeDefs, typeDefsByModule, resolvers } from './modules';
 import { buildContext, GraphQLContext } from './context';
@@ -215,6 +233,8 @@ async function bootstrap() {
   // dev and tests run cache-less). `?noRedis=true` on any portal/mWeb URL
   // bypasses it per request via the x-no-redis header.
   initRedis();
+  // Opened now, so the first one-time code after a deploy already finds it ready.
+  otpRedis();
   await safeSeed('rbac', () => rbacService.seedDefaults());
   await safeSeed('simulatorRegistry', () => seedSimulatorRegistry());
   // Sample leads on the review server only; a no-op on every other stack.
@@ -798,10 +818,25 @@ async function bootstrap() {
   // process by nature and do not take part.
   startSchedulerLease();
 
+  // OpenSearch: every process learns which searches it answers, and the leader
+  // builds the indexes and follows MongoDB's changes. A no-op without OPENSEARCH_URL.
+  startSearch();
+
+  // PostgreSQL: the leader copies the financial records there and keeps the copy in step.
+  // MongoDB still owns them. A no-op without POSTGRES_URL.
+  startFinanceDbCopy(FINANCE_SHADOW_READS);
+
   // Job queue consumers (gated on REDIS_QUEUE_URL — a no-op without it). Every
   // process consumes; BullMQ hands each job to one of them, and the notify
   // queue's global concurrency keeps AiSensy at one message in flight.
   startNotifyWorker();
+  // Notices to many mailboxes, pushes, Slack alerts and attendance notes: queued
+  // by the request that caused them, sent from here.
+  startEmailWorker();
+  startPushWorker();
+  startSlackAlertWorker();
+  startAttendanceNoticeWorker();
+  drainOnShutdown();
 
   // Status-page history: probe every monitored service every 5 minutes.
   if (process.env.NODE_ENV !== 'test' && process.env.STATUS_PROBES_DISABLED !== '1') {
@@ -836,6 +871,10 @@ async function bootstrap() {
   // unless an admin turned the hold on.
   startRefundHoldReleaseScheduler();
 
+  // Cancelled pods whose refunds stopped half way (a restart, a database
+  // hiccup): finish them, so no guest of a cancelled pod is left unpaid.
+  startCancellationRefundScheduler();
+
   // Back-out refunds: remind Finance once about each one still unpaid as its
   // due date comes up. Pays nothing itself.
   startBackoutRefundReminders();
@@ -847,6 +886,10 @@ async function bootstrap() {
   // Duncit Coin expiry: take back the unspent part of every grant whose date
   // (Loyalty > Duncit Coin > Coin Settings, 30 days by default) has passed.
   startCoinExpiryScheduler();
+
+  // Pod-shop cancellations and refunds cut off half way (a restart, a crash):
+  // finish them, so no buyer is left with a cancelled order and no money back.
+  startPodShopRefundScheduler();
 
   // Brand/product deletion requests: carry out the approved ones whose date has
   // come, once every order and return on them is settled (Products portal).
@@ -906,6 +949,7 @@ async function bootstrap() {
   startSocialAccountsScheduler();
   startSocialAutomationScheduler();
   startSocialFollowersScheduler();
+  startMetaAdsScheduler();
 
   // Marketing agents: every fifteen minutes, run the enabled agents whose
   // time has come as one orchestrator run with a child run per agent.
@@ -942,6 +986,8 @@ async function bootstrap() {
   startPaymentReconciler();
   // Failed-payment refunds whose end no webhook reported: finish them from Razorpay.
   startFailedPaymentRefundPoller();
+  // Razorpay deliveries we accepted and then failed to apply: apply them again.
+  startRazorpayWebhookReplay();
   // Pod payment refunds (cancellations, Finance refunds, Backouts): send what was
   // queued, retry what failed, and confirm what Razorpay has not reported yet.
   startGatewayRefundSweep();
@@ -969,6 +1015,7 @@ async function bootstrap() {
   // admin-configured window has passed (Tech > Database > Backups; off until
   // an operator turns it on) and prunes past the keep-last count.
   startDbBackupScheduler();
+  startPostgresBackupScheduler();
 
   // App Store pushes: an upload, then Apple's processing, then the listing and
   // the review submission — longer than any request, and longer than a deploy.
@@ -1049,6 +1096,7 @@ async function bootstrap() {
   startEngagementRefreshScheduler();
   // HR payroll: drafts runs when HR switched the scheduler on, pays released runs on their pay day.
   startPayrollScheduler();
+  startPayoutSweep();
   // HR: exits whose notice period has ended become EXITED and lose the
   // Employee console (HR > Employees > Exit).
   startHrExitSweepScheduler();
@@ -1178,6 +1226,8 @@ async function bootstrap() {
     plugins: [
       ApolloServerPluginDrainHttpServer({ httpServer }),
       graphqlErrorLogger,
+      // A query may read financial records from PostgreSQL; a mutation never does.
+      onlyLooksPlugin,
       // Ahead of the rate limiter and the cache, so its clock starts before
       // either runs — a refused or cached request is timed like any other.
       graphqlMonitorPlugin,
@@ -1357,6 +1407,7 @@ async function bootstrap() {
   // is this route, behind a signed link that names one backup and lives for
   // minutes. See dbBackup.router.ts.
   app.use('/db-backups', buildDbBackupRouter());
+  app.use(POSTGRES_BACKUPS_PATH, buildPostgresBackupRouter());
 
   // The ticket PDF for a WhatsApp booking confirmation. AiSensy fetches a
   // document header from a URL on its own servers, so the file has to be

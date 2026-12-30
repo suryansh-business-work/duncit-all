@@ -98,6 +98,7 @@ const REASON_KEYS = {
   MISSING_VARIABLE: 'campaignHistory.reason.missingVariable',
   DUPLICATE: 'campaignHistory.reason.duplicate',
   OPTED_OUT: 'campaignHistory.reason.optedOut',
+  NO_CONSENT: 'campaignHistory.reason.noConsent',
   DO_NOT_CAMPAIGN: 'campaignHistory.reason.doNotCampaign',
   WEEKLY_CAP: 'campaignHistory.reason.weeklyCap',
   RECENTLY_MESSAGED: 'campaignHistory.reason.recentlyMessaged',

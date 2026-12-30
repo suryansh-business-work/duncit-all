@@ -2,6 +2,7 @@ const gateway = {
   createContact: jest.fn(),
   createFundAccount: jest.fn(),
   createPayout: jest.fn(),
+  findPayoutsByReference: jest.fn().mockResolvedValue([]),
   isPayoutConfigured: jest.fn(),
 };
 const notify = jest.fn();
@@ -11,6 +12,7 @@ jest.mock('../../razorpayX.gateway', () => ({
   createContact: (...a: unknown[]) => gateway.createContact(...a),
   createFundAccount: (...a: unknown[]) => gateway.createFundAccount(...a),
   createPayout: (...a: unknown[]) => gateway.createPayout(...a),
+  findPayoutsByReference: (...a: unknown[]) => gateway.findPayoutsByReference(...a),
   isPayoutConfigured: () => gateway.isPayoutConfigured(),
 }));
 jest.mock('../../payout.notify', () => ({ notifyMoneyOut: (...a: unknown[]) => notify(...a) }));
@@ -254,6 +256,16 @@ describe('a Send Money payout settling and retrying', () => {
     await settlePayout({ kind: 'SEND_MONEY', recordId: failed.transfer_id, outcome: 'PAID', razorpayPayoutId: 'pout_2', dedupeKey: 'e2' });
     await expect(retryTransfer(failed.transfer_id, actor)).rejects.toThrow('already paid');
   });
+});
+
+it('retries a failed transfer for the system, which is nobody in particular', async () => {
+  gateway.createPayout.mockRejectedValueOnce(refusal);
+  const { user, accountId } = await seedRecipient();
+  const failed = await sendMoney(input(user, accountId));
+  gateway.createPayout.mockResolvedValue(queued('pout_3'));
+
+  const retried = await retryTransfer(failed.transfer_id, { ...actor, id: null });
+  expect(retried.payout).toMatchObject({ status: 'PROCESSING', attempt: 2, initiated_by: null });
 });
 
 describe('Send Money reads', () => {

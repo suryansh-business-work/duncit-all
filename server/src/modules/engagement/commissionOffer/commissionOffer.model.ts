@@ -8,6 +8,7 @@ import {
   type CommissionComponent,
   type CommissionOfferStatus,
 } from './commissionOffer.rules';
+import { copiedInTransaction } from '@utils/copiedInTransaction';
 
 /** A Loyalty campaign: what Duncit gives up, for how many pods, and when. */
 export interface ICommissionOffer extends Document {
@@ -183,6 +184,7 @@ const usageSchema = new Schema<ICommissionOfferUsage>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
+usageSchema.plugin(copiedInTransaction);
 // A pod carries at most one live HOST offer and one live VENUE offer.
 usageSchema.index(
   { pod_id: 1, kind: 1 },

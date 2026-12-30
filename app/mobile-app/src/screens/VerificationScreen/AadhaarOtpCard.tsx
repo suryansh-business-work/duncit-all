@@ -11,9 +11,12 @@ import {
   type DocumentNumberValues,
   type OtpValues,
 } from '@duncit/verification';
+import type { OtpAnswer } from '@duncit/utils';
 import { Text, XStack } from 'tamagui';
 
+import { OtpExpiry } from '@/components/OtpExpiry';
 import type { Verification } from '@/hooks/useVerifications';
+import { useOtpTimer } from '@/hooks/useOtpTimer';
 import { useTranslation } from '@/hooks/useTranslation';
 import { formResolver } from '../../utils/form-resolver';
 
@@ -31,8 +34,8 @@ interface Props {
   onPickPdf: CardProps['onPickPdf'];
   /** The card upload, for "Upload Aadhaar card instead". */
   onSubmitCard: (value: string, doc: Parameters<CardProps['onSubmit']>[1]) => Promise<void>;
-  /** Throw with the reason when the vendor refuses. */
-  onRequestOtp: (value: string) => Promise<void>;
+  /** Throw with the reason when the vendor refuses; answers how long its code works. */
+  onRequestOtp: (value: string) => Promise<OtpAnswer>;
   onVerifyOtp: (otp: string) => Promise<void>;
 }
 
@@ -55,6 +58,7 @@ export function AadhaarOtpCard({
   const { t } = useTranslation();
   const [useCard, setUseCard] = useState(false);
   const [sentTo, setSentTo] = useState<string | null>(null);
+  const timer = useOtpTimer();
   const [error, setError] = useState<string | null>(null);
   const numberSchema = useMemo(() => makeDocumentNumberSchema(AADHAAR, t), [t]);
   const otpSchema = useMemo(() => makeOtpSchema(t), [t]);
@@ -116,7 +120,7 @@ export function AadhaarOtpCard({
   const send = numberForm.handleSubmit((values) =>
     attempt(async () => {
       const digits = AADHAAR.toInput(values.value);
-      await onRequestOtp(digits);
+      timer.sent(await onRequestOtp(digits));
       otpForm.reset(blankOtpValues);
       setSentTo(`XXXX XXXX ${digits.slice(-4)}`);
     }),
@@ -146,6 +150,7 @@ export function AadhaarOtpCard({
           sentTo={sentTo}
           onSubmit={verify}
           onChangeNumber={() => setSentTo(null)}
+          note={<OtpExpiry clock={timer.clock} />}
         />
       )}
       {error ? (

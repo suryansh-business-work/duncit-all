@@ -3,6 +3,7 @@ jest.mock('@utils/clusterJob', () => ({ startClusterJob: jest.fn() }));
 import { startClusterJob } from '@utils/clusterJob';
 import { storeAdminCatalogService } from '../../store.admin.catalog.service';
 import { storeAutoshipService } from '../../store.autoship.service';
+import { storeOrderService } from '../../store.order.service';
 import { migrateStoreCatalogue } from '../../store.migration';
 import { startStoreScheduler } from '../../store.scheduler';
 import { StoreProductModel } from '../../storeProduct.model';
@@ -17,16 +18,18 @@ const sweep = async () => {
 afterEach(() => jest.restoreAllMocks());
 
 describe('the pet store sweep', () => {
-  it('warns buyers of coming orders before it books the due ones', async () => {
+  it('finishes what a restart cut off, then warns buyers of coming orders before it books the due ones', async () => {
     const order: string[] = [];
+    jest.spyOn(storeOrderService, 'resumeSettlements').mockImplementation(async () => order.push('settle'));
     jest.spyOn(storeAdminCatalogService, 'sendBackInStock').mockImplementation(async () => order.push('stock'));
     jest.spyOn(storeAutoshipService, 'remindUpcoming').mockImplementation(async () => order.push('notice'));
     jest.spyOn(storeAutoshipService, 'runDue').mockImplementation(async () => order.push('book'));
     await sweep();
-    expect(order).toEqual(['stock', 'notice', 'book']);
+    expect(order).toEqual(['settle', 'stock', 'notice', 'book']);
   });
 
-  it('still books the due orders when the other two passes fail, or find nothing', async () => {
+  it('still books the due orders when the other passes fail, or find nothing', async () => {
+    jest.spyOn(storeOrderService, 'resumeSettlements').mockRejectedValueOnce(new Error('db down')).mockResolvedValueOnce(0);
     jest.spyOn(storeAdminCatalogService, 'sendBackInStock').mockRejectedValueOnce(new Error('mail down')).mockResolvedValueOnce(0);
     jest.spyOn(storeAutoshipService, 'remindUpcoming').mockRejectedValueOnce(new Error('mail down')).mockResolvedValueOnce(0);
     const book = jest.spyOn(storeAutoshipService, 'runDue').mockResolvedValue(0);

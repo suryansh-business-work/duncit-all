@@ -9,6 +9,14 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { opLink, type OpHandler } from '../../../__tests__/op-link';
 import MailPreferencePage from '../MailPreferencePage';
 
+const account = vi.hoisted(() => ({ me: undefined as undefined | { email: string | null } }));
+vi.mock('../../../user-info/useUserInfo', () => ({ useUserInfo: () => ({ me: account.me }) }));
+vi.mock('../../../components/AddContactPrompt', () => ({
+  default: (p: { channel: string; testId: string; onAdded: () => void }) => (
+    <button type="button" data-testid={p.testId} data-channel={p.channel} onClick={p.onAdded} />
+  ),
+}));
+
 vi.mock('@duncit/logs', async (orig) => {
   const actual = await orig<typeof import('@duncit/logs')>();
   return { ...actual, logs: { ...actual.logs, mWeb: { ...actual.logs.mWeb, error: vi.fn() } } };
@@ -62,7 +70,30 @@ const stopEverything = async () => {
   fireEvent.click(await screen.findByTestId('mail-preference-confirm-confirm'));
 };
 
-beforeEach(() => vi.clearAllMocks());
+beforeEach(() => {
+  vi.clearAllMocks();
+  account.me = undefined;
+});
+
+describe('an account with no email address', () => {
+  it('is offered the add step instead of a load error, and re-reads after adding', async () => {
+    account.me = { email: null };
+    const ops = mount('/account/mail-preference', { MyMailPreferences: failing });
+    const add = await screen.findByTestId('mail-preference-add-email');
+    expect(add).toHaveAttribute('data-channel', 'EMAIL');
+    expect(screen.queryByTestId('mail-preference-page-load-error')).not.toBeInTheDocument();
+
+    fireEvent.click(add);
+    await waitFor(() => expect(ops.callsTo('MyMailPreferences')).toHaveLength(2));
+  });
+
+  it('leaves an unsubscribe link working for whoever is signed in', async () => {
+    account.me = { email: null };
+    mount(LINK);
+    expect(await screen.findByTestId('mail-preference-page')).toBeInTheDocument();
+    expect(screen.queryByTestId('mail-preference-add-email')).not.toBeInTheDocument();
+  });
+});
 
 describe('signed in', () => {
   it('asks why only after the switch is saved, and saves the answer', async () => {

@@ -16,6 +16,8 @@ export interface IRazorpayWebhookEvent extends Document {
   error: string;
   /** IGNORED for an event type or a payment this system does not act on. */
   outcome: string;
+  /** How often our own sweep applied it again after it failed (failedPayment.webhookReplay). */
+  replays: number;
 }
 
 const razorpayWebhookEventSchema = new Schema<IRazorpayWebhookEvent>({
@@ -26,6 +28,7 @@ const razorpayWebhookEventSchema = new Schema<IRazorpayWebhookEvent>({
   processed_at: { type: Date, default: null },
   error: { type: String, default: '', maxlength: 1000 },
   outcome: { type: String, default: '' },
+  replays: { type: Number, default: 0 },
 });
 
 // Finance › Payment Trace lists the deliveries that mention a payment's

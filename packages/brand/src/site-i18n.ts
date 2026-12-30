@@ -1,4 +1,5 @@
 import {
+  catalogueNamespaces,
   CAPTCHA_BUNDLE,
   createTranslator,
   flattenCatalogue,
@@ -8,6 +9,7 @@ import {
   VENUE_PLANS_BUNDLE,
   EARN_ROLES_BUNDLE,
   ONBOARDING_MEETING_BUNDLE,
+  OTP_TIMER_BUNDLE,
   SURVEY_PUBLIC_BUNDLE,
   UI_BUNDLE,
   WEBSITE_BUNDLE,
@@ -54,6 +56,8 @@ export const WEBSITE_FALLBACK: NestedCatalogue = {
   ...EARN_ROLES_BUNDLE,
   // The "Set an onboarding meeting with us" role cards every site draws.
   ...ONBOARDING_MEETING_BUNDLE,
+  // The two clocks beside every one-time code box.
+  ...OTP_TIMER_BUNDLE,
   // The duncit.com survey page: questions, steps, the email code and the thank-you.
   ...SURVEY_PUBLIC_BUNDLE,
   // The shared component words, among them the "Follow Duncit" row's network
@@ -62,6 +66,13 @@ export const WEBSITE_FALLBACK: NestedCatalogue = {
 };
 
 export const WEBSITE_FALLBACK_FLAT = flattenCatalogue(WEBSITE_FALLBACK);
+
+/** What a build asks the server for: the namespaces the sites ship. */
+const WEBSITE_NAMESPACES = catalogueNamespaces(WEBSITE_FALLBACK_FLAT);
+
+interface TranslationRows {
+  publicTranslations: { key: string; value: string }[];
+}
 
 async function gqlFetch<T>(
   graphqlUrl: string,
@@ -113,15 +124,26 @@ export async function getSiteTranslator(
   graphqlUrl: string,
   locale = 'en-IN',
 ): Promise<Translator> {
-  const data = await gqlFetch<{ publicTranslations: { key: string; value: string }[] }>(
-    graphqlUrl,
-    `
-      query PublicTranslations($locale: String!) {
-        publicTranslations(locale: $locale) { key value }
-      }
-    `,
-    { locale },
-  );
+  // A server too old to narrow the catalogue refuses the first; ask it for all of it.
+  const data =
+    (await gqlFetch<TranslationRows>(
+      graphqlUrl,
+      `
+        query PublicNamespaceTranslations($locale: String!, $namespaces: [String!]) {
+          publicTranslations(locale: $locale, namespaces: $namespaces) { key value }
+        }
+      `,
+      { locale, namespaces: WEBSITE_NAMESPACES },
+    )) ??
+    (await gqlFetch<TranslationRows>(
+      graphqlUrl,
+      `
+        query PublicTranslations($locale: String!) {
+          publicTranslations(locale: $locale) { key value }
+        }
+      `,
+      { locale },
+    ));
   const server: Record<string, string> = {};
   for (const row of data?.publicTranslations ?? []) server[row.key] = row.value;
   return createTranslator({ locale, fallback: WEBSITE_FALLBACK_FLAT, server });

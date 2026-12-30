@@ -24,6 +24,17 @@ export const CrmAppDateSettingsDocument = gql(`
   }
 `);
 
+/** The catalogue cut to the namespaces the app draws. A second document: a
+ * server without the argument refuses it, and the whole one answers instead. */
+export const CrmAppNamespaceTranslationsDocument = gql(`
+  query CrmAppNamespaceTranslations($locale: String!, $namespaces: [String!]) {
+    publicTranslations(locale: $locale, namespaces: $namespaces) {
+      key
+      value
+    }
+  }
+`);
+
 /** One locale's catalogue, already merged over the default locale server-side. */
 export const CrmAppTranslationsDocument = gql(`
   query CrmAppTranslations($locale: String!) {

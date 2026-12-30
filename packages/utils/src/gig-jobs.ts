@@ -244,6 +244,15 @@ export const canRevealGigContact = (job: Pick<GigJob, 'is_mine' | 'status' | 'co
   !job.is_mine && !job.contact && job.status === 'OPEN';
 
 /**
+ * The switch for Report on a gig's page in the member app and mWeb. The Gig
+ * Jobs app offers it whatever this says.
+ */
+export const GIG_REPORTS_FLAG = 'gig_reports';
+
+/** Anyone but its poster may report a gig, open or closed. */
+export const canReportGig = (job: Pick<GigJob, 'is_mine'>): boolean => !job.is_mine;
+
+/**
  * The filter the board queries: what the viewer picked, or — until they pick
  * anything — their selected city (the header's), as the pods lists do. An
  * empty id there means "every city".

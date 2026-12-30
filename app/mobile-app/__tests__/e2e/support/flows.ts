@@ -70,7 +70,7 @@ export function openMenu(options?: VisitAppOptions): void {
   cy.byTestId('sidebar-panel').should('exist');
 }
 
-/** Signed out, on the sign-in chooser. */
+/** Signed out, on the sign-in screen. */
 export function expectLogin(): void {
   cy.byTestId('login-screen').should('exist');
   cy.location('pathname').should('eq', '/login');
@@ -134,37 +134,58 @@ export function pickDob(year: number, day: number): void {
   cy.byTestId('dob-sheet').should('not.exist');
 }
 
-/** Open the password sign-in step from a signed-out boot. */
-export function openPasswordSignIn(): void {
+/** The one box on /login, filled from a signed-out boot and continued. */
+export function continueWith(identifier: string): void {
   cy.clearAuth();
   cy.visitApp('/login');
-  tap('continue-with-password');
+  fill('field-identifier', identifier);
+  cy.interceptOperation('MobileSignupContactAvailability');
+  tap('login-continue');
+  cy.wait('@MobileSignupContactAvailability');
+}
+
+/**
+ * The password step for an account that exists. An address opens on it; a
+ * number opens on its WhatsApp code (sent as the step opens) and is switched over.
+ */
+export function openPasswordSignIn(identifier: string): void {
+  continueWith(identifier);
+  if (!identifier.includes('@')) tap('login-use-password');
   cy.byTestId('login-submit').should('be.visible');
 }
 
-/** Sign in with an email and password, and wait for the server's answer. */
-export function passwordSignIn(email: string, password: string): void {
-  openPasswordSignIn();
-  fill('field-email', email);
+/** Sign in with an email or number and a password, and wait for the server's answer. */
+export function passwordSignIn(identifier: string, password: string): void {
+  openPasswordSignIn(identifier);
   fill('field-password', password);
   cy.interceptOperation('MobileLogin');
   tap('login-submit');
   cy.wait('@MobileLogin');
 }
 
-/** Open Continue with OTP from a signed-out boot. */
-export function openOtpSignIn(): void {
-  cy.clearAuth();
-  cy.visitApp('/login');
-  tap('continue-with-otp');
-  cy.byTestId('recovery-send-code').should('be.visible');
+/**
+ * The code step, once the server has answered the send it opens with. A number
+ * goes straight to it; an address goes through its password step. It may show
+ * the code boxes or the refusal (an account that cannot be found).
+ */
+export function openCodeSignIn(identifier: string): void {
+  cy.interceptOperation('MobileRequestLoginOtp');
+  continueWith(identifier);
+  if (identifier.includes('@')) tap('login-use-code');
+  cy.wait('@MobileRequestLoginOtp');
 }
 
-/** Press Send code on a recovery-style channel step and wait for the server's answer. */
+/** Press Send code on the recovery channel step and wait for the server's answer. */
 export function sendCode(operation: string): void {
   cy.interceptOperation(operation);
   tap('recovery-send-code');
   cy.wait(`@${operation}`);
+}
+
+/** Open one contact row's change sheet, from the Edit profile sheet. */
+export function openContact(channel: 'EMAIL' | 'PHONE' | 'WHATSAPP'): void {
+  tap(`contact-change-${channel}`);
+  cy.byTestId('change-contact-sheet').should('be.visible');
 }
 
 /** Profile Settings, signed in with the token `cy.apiLogin` kept. */

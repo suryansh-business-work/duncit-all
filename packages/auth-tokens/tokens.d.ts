@@ -182,6 +182,8 @@ export interface AuthVisuals {
   cardGradient: GradientPair;
   hero: AuthHero;
   fit: AuthFit;
+  /** One height for an auth input row and the button under it: nothing typed or said grows it. */
+  fieldHeight: number;
   legal: {
     termsUrl: string;
     privacyUrl: string;

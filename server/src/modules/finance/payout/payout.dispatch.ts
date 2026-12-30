@@ -11,6 +11,9 @@ import {
   type PayoutPurpose,
   type RazorpayPayoutSummary,
 } from './razorpayX.gateway';
+import { toPaise } from '@utils/money';
+
+export { toPaise };
 
 /**
  * One attempt at sending money, with no database in it.
@@ -28,8 +31,6 @@ import {
  *     Razorpay DID take it → UNKNOWN. The record stays PROCESSING and a resend
  *     with the SAME idempotency key returns the original payout, never a second.
  */
-
-export const toPaise = (rupees: number): number => Math.round((Number(rupees) || 0) * 100);
 
 export interface PayoutPayee {
   name: string;
@@ -107,10 +108,13 @@ export type ExecuteResult =
 const messageOf = (error: unknown): string =>
   (error instanceof Error ? error.message : 'The payout could not be sent.').slice(0, 500);
 
+/** 4xx answers that say "not now", not "no": the payout may exist, or may still be made under this key. */
+const INCONCLUSIVE_STATUSES = new Set([408, 409, 425, 429]);
+
 /** True when Razorpay answered with a definite refusal (nothing was created). */
 const isDefiniteRefusal = (error: unknown): boolean => {
   const status = (error as { extensions?: { razorpay_status?: number } } | null)?.extensions?.razorpay_status;
-  return typeof status === 'number' && status >= 400 && status < 500;
+  return typeof status === 'number' && status >= 400 && status < 500 && !INCONCLUSIVE_STATUSES.has(status);
 };
 
 export async function executePayout(args: ExecuteArgs): Promise<ExecuteResult> {

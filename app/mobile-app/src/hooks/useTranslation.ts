@@ -1,8 +1,8 @@
 import { useEffect, useMemo } from 'react';
-import { createTranslator, type Translator } from '@duncit/i18n';
+import { createTranslator, noteReads, type Translator } from '@duncit/i18n';
 
 import { NATIVE_FALLBACK_FLAT } from '@/i18n/fallback';
-import { useLocaleStore } from '@/stores/locale.store';
+import { noteTranslationKey, useLocaleStore } from '@/stores/locale.store';
 import { useMeStore } from '@/stores/me.store';
 
 interface SharedTranslator {
@@ -30,12 +30,10 @@ function sharedTranslator(
   if (shared?.locale === locale && shared.isRtl === isRtl && shared.catalogue === catalogue) {
     return shared.translator;
   }
-  const translator = createTranslator({
-    locale,
-    isRtl,
-    fallback: NATIVE_FALLBACK_FLAT,
-    server: catalogue,
-  });
+  const translator = noteReads(
+    createTranslator({ locale, isRtl, fallback: NATIVE_FALLBACK_FLAT, server: catalogue }),
+    noteTranslationKey,
+  );
   shared = { locale, isRtl, catalogue, translator };
   return translator;
 }

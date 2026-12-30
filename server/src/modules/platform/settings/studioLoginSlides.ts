@@ -29,13 +29,37 @@ function studioApp(app: AppBuildApp): AppBuildApp {
 }
 
 /** The pictures as stored: trimmed, blanks and repeats dropped, every one https, at most the limit. */
-function cleanUrls(urls: readonly string[]): string[] {
+function cleanUrls(urls: readonly string[], max = STUDIO_LOGIN_SLIDES_MAX, what = "A login slider"): string[] {
   const clean = [...new Set(urls.map((url) => url.trim()).filter(Boolean))];
-  if (clean.length > STUDIO_LOGIN_SLIDES_MAX) throw badInput(`A login slider takes at most ${STUDIO_LOGIN_SLIDES_MAX} pictures`);
+  if (clean.length > max) throw badInput(`${what} takes at most ${max} pictures`);
   const insecure = clean.find((url) => !HTTPS_URL.test(url));
   if (insecure) throw badInput("Every login picture must be an https:// address");
   return clean;
 }
+
+/** The member app's intro shows one picture on each of its three slides. */
+export const MEMBER_INTRO_SLIDES_MAX = 3;
+
+/**
+ * The pictures behind the member app's intro slides (Admin > Login Pages >
+ * Duncit). Read on their own query, like the studio slider, so a server without
+ * it costs the apps only the pictures.
+ */
+export const memberIntroSlidesService = {
+  async get(): Promise<string[]> {
+    const doc = await BrandingModel.findOne({ singleton_key: "branding" }, { member_intro_slides: 1 }).lean<{
+      member_intro_slides?: string[];
+    }>();
+    return [...(doc?.member_intro_slides ?? [])];
+  },
+
+  /** Replace the intro pictures, in slide order. An empty list leaves the slides without pictures. */
+  async update(imageUrls: readonly string[]): Promise<string[]> {
+    const urls = cleanUrls(imageUrls, MEMBER_INTRO_SLIDES_MAX, "The intro");
+    await BrandingModel.updateOne({ singleton_key: "branding" }, { $set: { member_intro_slides: urls } }, { upsert: true });
+    return urls;
+  },
+};
 
 export const studioLoginSlidesService = {
   /** One studio app's login pictures; none set = an empty list (the app then shows its own). */

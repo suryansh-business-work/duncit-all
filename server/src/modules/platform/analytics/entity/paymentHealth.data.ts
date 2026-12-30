@@ -12,13 +12,21 @@ import { BACKOUT_STATUSES, BackoutRequestModel } from '@modules/pods/podMember/b
 import { CAPTURED } from './revenue.data';
 import { perDay, tallyOf, whenTrue, type CountRow, type Tally } from './aggregates';
 import { inRange, type AnalyticsWindow } from './window';
+import * as sql from './paymentHealth.sql';
+import { periodValues } from './reportSql';
+import { podRows } from './podRows';
+import { reportRows } from '@services/financeDb/financeDb.reports';
 
 /**
- * What the Payment Health page reads: how checkouts end, the cases Finance
+ * What the Payment Health page reads, from PostgreSQL while its reports are
+ * switched on (`paymentHealth.sql`) and from MongoDB otherwise: how checkouts end, the cases Finance
  * works when they end badly, what Razorpay told us, and the refunds sent back.
  * Payments store rupees; a gateway refund stores paise, so it is the only
  * amount here that is converted.
  */
+
+/** The collection of the refunds sent through Razorpay. */
+const REFUNDS = [PaymentGatewayRefundModel.collection.name];
 
 /** A cash-on-delivery order stays PENDING until the courier is paid: no online payment happened. */
 const ONLINE = { gateway: { $ne: 'COD' } } as const;
@@ -60,31 +68,41 @@ export interface RefundDay extends CountRow {
 /** Both periods, one row per day per stream. */
 export async function loadHealthDays(window: AnalyticsWindow) {
   const [checkouts, cases, resolved, webhooks, refunds] = await Promise.all([
-    PaymentModel.aggregate<CheckoutDay>([
-      // Every status, named so the date range is served by the `{ status, created_at }` index.
-      { $match: { status: { $in: PAYMENT_STATUSES }, ...ONLINE } },
-      ...perDay('created_at', window, {
-        value: { $sum: 1 },
-        captured: whenTrue({ $in: ['$status', CAPTURED] }),
-        unfinished: whenTrue({ $eq: [OUTCOME, 'PENDING'] }),
-        unbooked: whenTrue(NO_BOOKING),
-      }),
-    ]),
-    FailedPaymentCaseModel.aggregate<CountRow>(perDay('created_at', window)),
-    FailedPaymentCaseModel.aggregate<ResolvedDay>([
-      { $match: { 'resolution.state': { $in: CLOSED } } },
-      ...perDay('resolution.at', window, {
-        value: { $sum: 1 },
-        wait_ms: { $sum: { $subtract: ['$resolution.at', '$created_at'] } },
-      }),
-    ]),
-    RazorpayWebhookEventModel.aggregate<WebhookDay>(
-      perDay('received_at', window, { value: { $sum: 1 }, errors: whenTrue(HAS_ERROR) })
+    reportRows(['payments'], sql.CHECKOUT_DAYS, periodValues(window), () =>
+      PaymentModel.aggregate<CheckoutDay>([
+        // Every status, named so the date range is served by the `{ status, created_at }` index.
+        { $match: { status: { $in: PAYMENT_STATUSES }, ...ONLINE } },
+        ...perDay('created_at', window, {
+          value: { $sum: 1 },
+          captured: whenTrue({ $in: ['$status', CAPTURED] }),
+          unfinished: whenTrue({ $eq: [OUTCOME, 'PENDING'] }),
+          unbooked: whenTrue(NO_BOOKING),
+        }),
+      ])
     ),
-    PaymentGatewayRefundModel.aggregate<RefundDay>([
-      { $match: { status: { $in: SENT_REFUNDS } } },
-      ...perDay('created_at', window, { value: { $sum: 1 }, amount_paise: { $sum: '$amount_paise' } }),
-    ]),
+    reportRows(['failedpaymentcases'], sql.CASE_DAYS, periodValues(window), () =>
+      FailedPaymentCaseModel.aggregate<CountRow>(perDay('created_at', window))
+    ),
+    reportRows(['failedpaymentcases'], sql.RESOLVED_DAYS, periodValues(window), () =>
+      FailedPaymentCaseModel.aggregate<ResolvedDay>([
+        { $match: { 'resolution.state': { $in: CLOSED } } },
+        ...perDay('resolution.at', window, {
+          value: { $sum: 1 },
+          wait_ms: { $sum: { $subtract: ['$resolution.at', '$created_at'] } },
+        }),
+      ])
+    ),
+    reportRows(['razorpaywebhookevents'], sql.WEBHOOK_DAYS, periodValues(window), () =>
+      RazorpayWebhookEventModel.aggregate<WebhookDay>(
+        perDay('received_at', window, { value: { $sum: 1 }, errors: whenTrue(HAS_ERROR) })
+      )
+    ),
+    reportRows(REFUNDS, sql.REFUND_DAYS, periodValues(window), () =>
+      PaymentGatewayRefundModel.aggregate<RefundDay>([
+        { $match: { status: { $in: SENT_REFUNDS } } },
+        ...perDay('created_at', window, { value: { $sum: 1 }, amount_paise: { $sum: '$amount_paise' } }),
+      ])
+    ),
   ]);
   return { checkouts, cases, resolved, webhooks, refunds };
 }
@@ -95,22 +113,24 @@ export async function loadHealthDays(window: AnalyticsWindow) {
  * Razorpay, so it ends up beside `processed_at`.
  */
 export async function refundWaits(from: Date, to: Date): Promise<number[]> {
-  const rows = await PaymentGatewayRefundModel.aggregate<{ ms: number }>([
-    { $match: { status: 'SUCCEEDED', processed_at: inRange(from, to) } },
-    { $project: { _id: 0, ms: { $subtract: ['$processed_at', '$created_at'] } } },
-  ]);
+  const rows = await reportRows(REFUNDS, sql.REFUND_WAITS, [from, to], () =>
+    PaymentGatewayRefundModel.aggregate<{ ms: number }>([
+      { $match: { status: 'SUCCEEDED', processed_at: inRange(from, to) } },
+      { $project: { _id: 0, ms: { $subtract: ['$processed_at', '$created_at'] } } },
+    ])
+  );
   return rows.map((row) => row.ms);
 }
 
 /** What is open right now, whatever the period. */
 export async function loadHealthOpen() {
-  const [cases, refunds, backouts] = await Promise.all([
-    FailedPaymentCaseModel.countDocuments({ 'resolution.state': 'OPEN' }),
-    PaymentGatewayRefundModel.countDocuments({ status: { $in: UNSETTLED_REFUNDS } }),
+  const [[cases], [refunds], backouts] = await Promise.all([
+    reportRows(['failedpaymentcases'], sql.OPEN_CASES, [], async () => [{ n: await FailedPaymentCaseModel.countDocuments({ 'resolution.state': 'OPEN' }) }]),
+    reportRows(REFUNDS, sql.OPEN_REFUNDS, [], async () => [{ n: await PaymentGatewayRefundModel.countDocuments({ status: { $in: UNSETTLED_REFUNDS } }) }]),
     // A seat somebody else took: its refund is Finance's to make, when the booking cost something.
     BackoutRequestModel.countDocuments({ status: 'SPOT_FILLED', refund_processed_at: null, payment_id: { $ne: null } }),
   ]);
-  return { cases, refunds, backouts };
+  return { cases: cases.n, refunds: refunds.n, backouts };
 }
 
 export interface RefundSource {
@@ -130,20 +150,30 @@ const FAILURE_REASON = {
 export async function loadHealthMix(from: Date, to: Date) {
   const range = inRange(from, to);
   const [outcomes, reasons, resolutions, refundStates, refundSources, backouts] = await Promise.all([
-    PaymentModel.aggregate<Tally>([
-      { $match: { status: { $in: PAYMENT_STATUSES }, created_at: range, ...ONLINE } },
-      tallyOf(OUTCOME),
-    ]),
-    FailedPaymentCaseModel.aggregate<Tally>([{ $match: { created_at: range } }, tallyOf(FAILURE_REASON)]),
-    FailedPaymentCaseModel.aggregate<Tally>([{ $match: { created_at: range } }, tallyOf('$resolution.state')]),
-    PaymentGatewayRefundModel.aggregate<Tally>([
-      { $match: { status: { $in: SENT_REFUNDS }, created_at: range } },
-      tallyOf('$status'),
-    ]),
-    PaymentGatewayRefundModel.aggregate<RefundSource>([
-      { $match: { status: { $in: SENT_REFUNDS }, created_at: range } },
-      { $group: { _id: '$source', amount_paise: { $sum: '$amount_paise' } } },
-    ]),
+    reportRows(['payments'], sql.OUTCOMES_MIX, [from, to], () =>
+      PaymentModel.aggregate<Tally>([
+        { $match: { status: { $in: PAYMENT_STATUSES }, created_at: range, ...ONLINE } },
+        tallyOf(OUTCOME),
+      ])
+    ),
+    reportRows(['failedpaymentcases'], sql.REASONS_MIX, [from, to], () =>
+      FailedPaymentCaseModel.aggregate<Tally>([{ $match: { created_at: range } }, tallyOf(FAILURE_REASON)])
+    ),
+    reportRows(['failedpaymentcases'], sql.RESOLUTIONS_MIX, [from, to], () =>
+      FailedPaymentCaseModel.aggregate<Tally>([{ $match: { created_at: range } }, tallyOf('$resolution.state')])
+    ),
+    reportRows(REFUNDS, sql.REFUND_STATES_MIX, [from, to], () =>
+      PaymentGatewayRefundModel.aggregate<Tally>([
+        { $match: { status: { $in: SENT_REFUNDS }, created_at: range } },
+        tallyOf('$status'),
+      ])
+    ),
+    reportRows(REFUNDS, sql.REFUND_SOURCES_MIX, [from, to], () =>
+      PaymentGatewayRefundModel.aggregate<RefundSource>([
+        { $match: { status: { $in: SENT_REFUNDS }, created_at: range } },
+        { $group: { _id: '$source', amount_paise: { $sum: '$amount_paise' } } },
+      ])
+    ),
     BackoutRequestModel.aggregate<Tally>([
       { $match: { status: { $in: BACKOUT_STATUSES }, created_at: range } },
       tallyOf('$status'),
@@ -163,18 +193,20 @@ export interface PodCases {
 
 /** The ten pods whose checkouts failed most. Shop and gift card cases have no pod, so they are not ranked. */
 export const podsWithMostCases = (from: Date, to: Date) =>
-  FailedPaymentCaseModel.aggregate<PodCases>([
-    { $match: { created_at: inRange(from, to), pod_id: { $ne: null } } },
-    {
-      $group: {
-        _id: '$pod_id',
-        title: { $first: '$pod_title' },
-        cases: { $sum: 1 },
-        open: whenTrue({ $eq: ['$resolution.state', 'OPEN'] }),
-        attempts: { $sum: '$attempts' },
-        amount: { $sum: '$amount' },
+  podRows('failedpaymentcases', sql.PODS_WITH_CASES, [from, to], () =>
+    FailedPaymentCaseModel.aggregate<PodCases>([
+      { $match: { created_at: inRange(from, to), pod_id: { $ne: null } } },
+      {
+        $group: {
+          _id: '$pod_id',
+          title: { $first: '$pod_title' },
+          cases: { $sum: 1 },
+          open: whenTrue({ $eq: ['$resolution.state', 'OPEN'] }),
+          attempts: { $sum: '$attempts' },
+          amount: { $sum: '$amount' },
+        },
       },
-    },
-    { $sort: { cases: -1, amount: -1, _id: 1 } },
-    { $limit: 10 },
-  ]);
+      { $sort: { cases: -1, amount: -1, _id: 1 } },
+      { $limit: 10 },
+    ])
+  );

@@ -39,6 +39,7 @@ import {
 import { settingsService } from '@modules/platform/settings/settings.service';
 import { logs } from '@observability/log';
 import { startClusterJob } from '@utils/clusterJob';
+import { round2 } from '@utils/money';
 
 const SWEEP_INTERVAL_MS = 10 * 60_000; // every 10 minutes
 const FIRST_SWEEP_DELAY_MS = 90_000; // ~1.5 min after boot
@@ -50,8 +51,6 @@ const AUTO_CANCEL_REASON =
 /** MINIMUM_SPOTS_NOT_MET: the bookings never brought the venue its minimum business. */
 const MINIMUM_NOT_MET_REASON =
   'Cancelled automatically — minimum bookings not met';
-
-const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
 
 /**
  * The share of its price the venue's refund ladder has the venue give back to

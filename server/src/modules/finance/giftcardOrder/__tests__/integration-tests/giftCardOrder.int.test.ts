@@ -1,12 +1,12 @@
 jest.mock('@services/notify/notify.service', () => ({
-  notifyEvent: jest.fn().mockResolvedValue({ wa: { status: 'SENT' }, mail: null }),
+  notifyLater: jest.fn().mockResolvedValue({ wa: { status: 'SENT' }, mail: null }),
 }));
 jest.mock('@config/url-configs', () => ({
   getUrlConfigs: jest.fn().mockResolvedValue({ appUrl: 'https://app.example.test' }),
 }));
 
 import { Types } from 'mongoose';
-import { notifyEvent } from '@services/notify/notify.service';
+import { notifyLater } from '@services/notify/notify.service';
 import { UserModel } from '@modules/access/user/user.model';
 import { settingsService } from '@modules/platform/settings/settings.service';
 import { PaymentModel, type IPayment } from '@modules/finance/payment/payment.model';
@@ -21,7 +21,7 @@ import {
 import { GiftCardDesignModel } from '../../giftCardDesign.model';
 import { GiftCardOrderModel } from '../../giftCardOrder.model';
 import { GiftCardActivityModel } from '../../giftCardActivity.model';
-import { giftCardOrderService } from '../../giftCardOrder.service';
+import { giftCardOrderService, syncPaymentStatuses } from '../../giftCardOrder.service';
 import { giftCardOrderAdminService } from '../../giftCardOrder.admin.service';
 
 /**
@@ -31,7 +31,7 @@ import { giftCardOrderAdminService } from '../../giftCardOrder.admin.service';
  * it takes, and who may read it afterwards.
  */
 
-const mockNotify = jest.mocked(notifyEvent);
+const mockNotify = jest.mocked(notifyLater);
 const ADDRESS = {
   name: 'Priya Nair',
   phone: '9876543210',
@@ -287,6 +287,21 @@ describe('giftCardOrderService — member reads', () => {
     expect(page.total).toBe(1);
     expect(page.rows[0]).toMatchObject({ payment_status: 'FAILED', quantity: 1, shipment: null });
     expect((await GiftCardOrderModel.findOne({ payment_id: mine.payment_id }))?.payment_status).toBe('FAILED');
+  });
+
+  it('never puts a failed try over an order that was paid while it was being read', async () => {
+    const me = await seedUser();
+    await seedDesign();
+    const facts = await giftcardService.purchaseFacts({ amount: 500 });
+    const payment = await seedPayment(me._id, facts, { status: 'FAILED' });
+    const { _id } = await giftCardOrderService.createForPayment(payment, facts);
+    const read = await GiftCardOrderModel.findById(_id).orFail();
+    await GiftCardOrderModel.updateOne({ _id }, { $set: { payment_status: 'PAID' } });
+
+    await syncPaymentStatuses([read]);
+
+    expect((await GiftCardOrderModel.findById(_id))?.payment_status).toBe('PAID');
+    expect(read.payment_status).toBe('PENDING');
   });
 
   it('answers NOT_FOUND for another member’s order number', async () => {

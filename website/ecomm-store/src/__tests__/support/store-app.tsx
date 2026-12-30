@@ -33,6 +33,7 @@ const BASE: Answers = {
   PublicAppSettings: { publicAppSettings: APP_SETTINGS },
   PublicLocales: { publicLocales: [] },
   PublicTranslations: { publicTranslations: [] },
+  PublicNamespaceTranslations: { publicTranslations: [] },
   EcommStoreWishlistIds: { storeWishlistIds: [] },
   EcommStoreCart: { storeCart: cartOf([]) },
   EcommStoreBanners: { storeBanners: [] },

@@ -1,5 +1,9 @@
-export { default as PolicyAcceptanceField } from './PolicyAcceptanceField';
-export { default as PolicyAcceptanceDialog } from './PolicyAcceptanceDialog';
-export { default as GoogleSignupPolicyGate } from './GoogleSignupPolicyGate';
+export { default as PolicyBodyDialog } from './PolicyBodyDialog';
 export { useSignupPolicies, type SignupPolicy } from './useSignupPolicies';
-export { ACCEPTANCE_SURFACE, isEveryPolicyAccepted, toggleAccepted } from './acceptance';
+
+/*
+  Which app the acceptance was given in. Both signup doors stamp the same value,
+  so an auditor reading the Legal log can tell a phone browser from the native
+  app without inferring it from a user agent nobody stored.
+*/
+export const ACCEPTANCE_SURFACE = 'MWEB';

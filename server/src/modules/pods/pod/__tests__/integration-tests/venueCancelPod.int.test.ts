@@ -27,10 +27,14 @@ const HOUR = 3_600_000;
   fan-out as the WhatsApp message — one entry per attendee, off one array.
   Sending both would have put two cancellation emails in front of everybody.
 */
-jest.mock('@services/notify/notify.service', () => ({
-  notifyEach: jest.fn().mockResolvedValue([]),
-  notifyEvent: jest.fn().mockResolvedValue({ wa: { ok: true }, mail: { ok: true } }),
-}));
+jest.mock('@services/notify/notify.service', () => {
+  const mocked = {
+    notifyEach: jest.fn().mockResolvedValue([]),
+    notifyEvent: jest.fn().mockResolvedValue({ wa: { ok: true }, mail: { ok: true } }),
+  };
+  // The fire-and-forget door sends the same event, so one mock records both.
+  return { ...mocked, notifyLater: mocked.notifyEvent };
+});
 
 beforeEach(() => {
   (notifyEach as jest.Mock).mockClear();
@@ -394,9 +398,8 @@ describe('podService.venueCancelPod — cancellation', () => {
 });
 
 describe('refundAndNotifyCancellation — shared email failure path', () => {
-  it('logs against venueCancelPod when the cancellation emails throw', async () => {
-    const errorSpy = jest.spyOn(logs.server, 'error').mockImplementation(() => {});
-    // The refund note is what that catch actually wraps now.
+  it('still refunds and cancels when a venue cancellation cannot mail the refund note', async () => {
+    const warnSpy = jest.spyOn(logs.server, 'warn').mockImplementation(() => {});
     jest.spyOn(emailService, 'sendPodRefundEmail').mockImplementation(() => {
       throw new Error('smtp down');
     });
@@ -406,21 +409,15 @@ describe('refundAndNotifyCancellation — shared email failure path', () => {
 
     expect(result.refunded_count).toBe(1);
     expect(await PodModel.findById(pod._id)).toBeNull();
-    expect(errorSpy).toHaveBeenCalledWith(
-      'pod',
-      'venueCancelPod',
-      expect.objectContaining({ msg: 'delete emails failed' })
-    );
+    expect(warnSpy).toHaveBeenCalledWith('pod', 'mailRefundNotes', expect.objectContaining({ pod_id: String(pod._id) }));
   });
 
-  it('logs against hostRemove when the host delete emails throw', async () => {
-    const errorSpy = jest.spyOn(logs.server, 'error').mockImplementation(() => {});
-    // The refund note is what that catch actually wraps now.
+  it('still refunds and cancels when a host cancellation cannot mail the refund note', async () => {
+    const warnSpy = jest.spyOn(logs.server, 'warn').mockImplementation(() => {});
     jest.spyOn(emailService, 'sendPodRefundEmail').mockImplementation(() => {
       throw new Error('smtp down');
     });
-    // A PAYER, because that catch wraps the refund notes: a pod nobody paid
-    // for raises none, so there would be nothing there to fail.
+    // A PAYER: a pod nobody paid for sends no refund note, so there would be nothing to fail.
     const { pod } = await seedBookedPod({ pod_attendees: [hostId] });
     await PodModel.updateOne({ _id: pod._id }, { $set: { pod_hosts_id: [hostId] } });
 
@@ -428,11 +425,7 @@ describe('refundAndNotifyCancellation — shared email failure path', () => {
 
     expect(ok).toBe(true);
     expect(await PodModel.findById(pod._id)).toBeNull();
-    expect(errorSpy).toHaveBeenCalledWith(
-      'pod',
-      'hostRemove',
-      expect.objectContaining({ msg: 'delete emails failed' })
-    );
+    expect(warnSpy).toHaveBeenCalledWith('pod', 'mailRefundNotes', expect.objectContaining({ pod_id: String(pod._id) }));
   });
 });
 

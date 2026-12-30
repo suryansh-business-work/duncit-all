@@ -96,20 +96,39 @@ function emit(event: string, payload: any, hostId?: string | null) {
   }
 }
 
+/** Where a member's number can be stored: the profile phone, or WhatsApp alone. */
+const PHONE_FIELDS =
+  'auth.phone.number auth.phone.extension communication.whatsapp.number communication.whatsapp.extension';
+
+interface StoredPhone {
+  number?: string | null;
+  extension?: string | null;
+}
+
+/** The parts of an account a number can be read from. */
+interface Reachable {
+  auth?: { phone?: StoredPhone | null } | null;
+  communication?: { whatsapp?: StoredPhone | null } | null;
+}
+
+/** The number to ring a member on, as `+<code><number>`; '' when there is none. */
+function reachablePhone(user: Reachable): string {
+  const reach = user.auth?.phone?.number ? user.auth.phone : user.communication?.whatsapp;
+  if (!reach?.number) return '';
+  const ext = reach.extension ? `+${String(reach.extension).replace(/^\+/, '')}` : '';
+  return `${ext}${reach.number}`;
+}
+
 async function buildActor(userId: Types.ObjectId | null | undefined) {
   if (!userId) return null;
   const u = await UserModel.findById(userId).select(
-    'profile.first_name profile.last_name profile.profile_photo auth.phone.number auth.phone.extension'
+    `profile.first_name profile.last_name profile.profile_photo ${PHONE_FIELDS}`
   );
   if (!u) return null;
-  const num = u.auth?.phone?.number || '';
-  const ext = u.auth?.phone?.extension
-    ? `+${String(u.auth.phone.extension).replace(/^\+/, '')}`
-    : '';
   return {
     id: String(u._id),
     name: `${u.profile?.first_name ?? ''} ${u.profile?.last_name ?? ''}`.trim() || 'User',
-    phone: num ? `${ext}${num}` : null,
+    phone: reachablePhone(u) || null,
     avatar_url: u.profile?.profile_photo ?? null,
   };
 }
@@ -275,15 +294,9 @@ export const bouncerService = {
 
   async raiseSos(userId: string, input: { pod_id: string; message?: string; location?: { lat: number; lng: number; accuracy?: number | null } | null }) {
     const pod = await loadPodOrFail(input.pod_id);
-    const user = await UserModel.findById(userId).select(
-      'profile.first_name auth.phone.number auth.phone.extension'
-    );
+    const user = await UserModel.findById(userId).select(`profile.first_name ${PHONE_FIELDS}`);
     if (!user) fail('UNAUTHENTICATED', 'User not found');
-    const num = user!.auth?.phone?.number || '';
-    const ext = user!.auth?.phone?.extension
-      ? `+${String(user!.auth.phone.extension).replace(/^\+/, '')}`
-      : '';
-    const phone = num ? `${ext}${num}` : '';
+    const phone = reachablePhone(user);
 
     const hostId = (pod.pod_hosts_id?.[0] as any) ?? null;
 
@@ -389,15 +402,9 @@ export const bouncerService = {
   },
 
   async requestCallback(userId: string, input: { pod_id?: string | null; reason?: string }) {
-    const user = await UserModel.findById(userId).select(
-      'profile.first_name auth.phone.number auth.phone.extension'
-    );
+    const user = await UserModel.findById(userId).select(`profile.first_name ${PHONE_FIELDS}`);
     if (!user) fail('UNAUTHENTICATED', 'User not found');
-    const num = user!.auth?.phone?.number || '';
-    const ext = user!.auth?.phone?.extension
-      ? `+${String(user!.auth.phone.extension).replace(/^\+/, '')}`
-      : '';
-    const phone = num ? `${ext}${num}` : '';
+    const phone = reachablePhone(user);
     if (!phone) fail('BAD_USER_INPUT', 'No phone number on profile');
 
     // AI Monitoring: the note is optional, but a typed one must be a genuine concern.

@@ -1002,6 +1002,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       appReleases: 'App Releases',
       approvals: 'Approvals',
       audiences: 'Audiences',
+      marketingConsent: 'Consent',
       newChat: 'New Chat',
       chats: 'Chats',
       mediaManager: 'Media Manager',
@@ -1322,6 +1323,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       // payment log and order-level refunds. Round Offs spans every checkout.
       roundOffs: 'Round Offs',
       podShop: 'Pod Shop',
+      postgresql: 'PostgreSQL',
       ecommPetStore: 'Ecomm (Pet Store)',
       orderRefunds: 'Order Refunds',
       paymentRelease: 'Payment Release',
@@ -1406,6 +1408,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       startupDashboard: 'Startup Dashboard',
       statusReports: 'Status Reports',
       runtimeHealth: 'Runtime Health',
+      searchEngine: 'Search Engine',
       storeListing: 'Store Listing',
       releases: 'Releases',
       stressTesting: 'Stress Testing',

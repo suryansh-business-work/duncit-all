@@ -1,4 +1,6 @@
 import type {
+  NearbyArea,
+  NearbyAreaUser,
   NearbyCentre,
   NearbyCentres,
   NearbyContact,
@@ -74,6 +76,7 @@ export const nearbyMap = (over: Partial<NearbyMap> = {}): NearbyMap => ({
   centre: centre(),
   radius_km: 5,
   types: ['HOST', 'VENUE', 'CREATOR', 'COMMUNITY'],
+  area: null,
   total: 2,
   hosts: 0,
   venues: 1,
@@ -87,6 +90,39 @@ export const nearbyMap = (over: Partial<NearbyMap> = {}): NearbyMap => ({
   refreshed_by: 'Ravi',
   next_refresh_at: '2026-12-20T00:30:00.000Z',
   can_manage: true,
+  ...over,
+});
+
+/** A zone partly ready: short of hosts and users, with venues to spare. */
+export const zone = (over: Partial<NearbyArea> = {}): NearbyArea => ({
+  level: 7,
+  levels: 12,
+  hosts: 2,
+  venues: 4,
+  host_leads: 5,
+  venue_leads: 1,
+  users: 60,
+  booked_users: 40,
+  selected_users: 30,
+  city_only_users: 12,
+  city_only_city: 'Mumbai',
+  target_hosts: 3,
+  target_venues: 3,
+  target_users: 100,
+  counted_at: '2026-12-18T10:00:00.000Z',
+  ...over,
+});
+
+export const areaUser = (over: Partial<NearbyAreaUser> = {}): NearbyAreaUser => ({
+  id: 'user-1',
+  name: 'Bina Test',
+  username: 'bina',
+  city: 'Mumbai',
+  area: 'Andheri West',
+  booked: true,
+  selected: true,
+  bookings: 2,
+  last_booked_at: '2026-12-05T10:00:00.000Z',
   ...over,
 });
 

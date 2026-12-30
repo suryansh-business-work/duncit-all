@@ -122,6 +122,15 @@ export interface IPodComment {
   created_at: Date;
 }
 
+/** Who cancelled a pod and why, kept while its guests' refunds are still being recorded. */
+export interface IPodRefundsDue {
+  /** Renewed with each refund recorded, so an old one means nobody is working on it. */
+  at: Date;
+  reason: string;
+  initiated_by: string;
+  actor_user_id: string;
+}
+
 /**
  * What the risk sweep last found for an upcoming pod inside the risk window.
  *
@@ -281,6 +290,8 @@ export interface IPod extends Document {
   // offline flag). Set instead of hard-deleting so bookings/payments/history
   // survive; excluded from every discovery/listing read.
   deleted_at?: Date | null;
+  /** Set by the cancelling write while the guests' refunds are still being recorded — see pod.cancelMoney.ts. */
+  cancel_refunds_due?: IPodRefundsDue | null;
   created_at: Date;
   updated_at: Date;
 }
@@ -337,6 +348,16 @@ const commentSchema = new Schema<IPodComment>(
     created_at: { type: Date, default: () => new Date() },
   },
   { _id: true }
+);
+
+const refundsDueSchema = new Schema<IPodRefundsDue>(
+  {
+    at: { type: Date, required: true },
+    reason: { type: String, default: '' },
+    initiated_by: { type: String, required: true },
+    actor_user_id: { type: String, default: '' },
+  },
+  { _id: false }
 );
 
 const cancellationRiskSchema = new Schema<IPodCancellationRisk>(
@@ -432,6 +453,7 @@ const podSchema = new Schema<IPod>(
     hidden_by_club: { type: Boolean, default: false },
     is_test: { type: Boolean, default: false },
     deleted_at: { type: Date, default: null, index: true },
+    cancel_refunds_due: { type: refundsDueSchema },
     venue_approval_status: {
       type: String,
       enum: ['NONE', 'PENDING', 'APPROVED', 'DECLINED'],
@@ -467,6 +489,8 @@ podSchema.index({ deleted_at: 1, is_active: 1, pod_date_time: -1 });
 // which ORs host and attendee membership — each side needs its own index.
 podSchema.index({ pod_hosts_id: 1, pod_date_time: -1 });
 podSchema.index({ pod_attendees: 1 });
+// Cancelled pods whose refunds stopped half way; sparse, because almost no pod is one.
+podSchema.index({ 'cancel_refunds_due.at': 1 }, { sparse: true });
 // Loyalty > Smart Incentive's dashboard reads only the opted-in pods. PARTIAL:
 // they are a slice of every pod, and the dashboard's filter is this predicate.
 podSchema.index(

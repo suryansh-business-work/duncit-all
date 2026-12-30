@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@apollo/client/react';
 import { Alert, Stack, Typography } from '@mui/material';
 import VerifiedRoundedIcon from '@mui/icons-material/VerifiedRounded';
+import { OtpExpiry, useOtpTimer } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 import { RhfTextField } from '@duncit/forms';
 import { parseApiError } from '@duncit/utils';
@@ -28,6 +29,13 @@ export function CodOtpForm({ phone, verified, onVerified }: Readonly<CodOtpFormP
   const { cartToken } = useCart();
   const [challenge, setChallenge] = useState<StoreCodOtp | null>(null);
   const [error, setError] = useState('');
+  const timer = useOtpTimer();
+  const { clear } = timer;
+  // The code and its wait belong to the number it went to: another number starts fresh.
+  useEffect(() => {
+    clear();
+    setChallenge(null);
+  }, [phone, clear]);
   const schema = useMemo(() => makeCodOtpSchema(t), [t]);
   const [requestOtp, requestState] = useMutation(REQUEST_COD_OTP);
   const [verifyOtp] = useMutation(VERIFY_COD_OTP);
@@ -45,8 +53,10 @@ export function CodOtpForm({ phone, verified, onVerified }: Readonly<CodOtpFormP
     setError('');
     try {
       const { data } = await requestOtp({ variables: { cart_token: cartToken, phone_extension: DIAL_CODE, phone_number: phone } });
+      timer.sent(data?.storeRequestCodOtp);
       setChallenge(data?.storeRequestCodOtp ?? null);
     } catch (err) {
+      timer.refused(err);
       setError(parseApiError(err, t('ecommStore.cod.sendFailed')));
     }
   };
@@ -76,16 +86,19 @@ export function CodOtpForm({ phone, verified, onVerified }: Readonly<CodOtpFormP
             label={t('ecommStore.auth.code')}
             slotProps={{ htmlInput: { inputMode: 'numeric', maxLength: 6 } }}
           />
+          <OtpExpiry clock={timer.clock} />
           <Stack direction="row" spacing={1}>
             <DuncitButton type="submit" variant="contained" loading={formState.isSubmitting}>
               {t('ecommStore.cod.verify')}
             </DuncitButton>
-            <DuncitButton onClick={send}>{t('ecommStore.cod.resend')}</DuncitButton>
+            <DuncitButton onClick={send} loading={requestState.loading} disabled={timer.waiting}>
+              {timer.resendText(t('ecommStore.cod.resend'))}
+            </DuncitButton>
           </Stack>
         </Stack>
       ) : (
-        <DuncitButton variant="outlined" onClick={send} loading={requestState.loading} disabled={phone.length !== 10}>
-          {t('ecommStore.cod.send')}
+        <DuncitButton variant="outlined" onClick={send} loading={requestState.loading} disabled={phone.length !== 10 || timer.waiting}>
+          {timer.resendText(t('ecommStore.cod.send'))}
         </DuncitButton>
       )}
       <Stack aria-live="assertive">{error ? <Alert severity="error">{error}</Alert> : null}</Stack>

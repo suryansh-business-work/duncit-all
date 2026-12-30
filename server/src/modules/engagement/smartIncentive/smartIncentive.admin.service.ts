@@ -4,6 +4,7 @@ import { PaymentModel } from '@modules/finance/payment/payment.model';
 import { loadUserMap, monthKeys } from '@utils/admin-ledger';
 import { SmartIncentiveOfferModel } from './smartIncentive.model';
 import { smartIncentiveSettingsService } from './smartIncentive.settings.service';
+import { roundAmount as round2 } from '@utils/money';
 
 /**
  * Loyalty > Smart Incentive > Dashboard: who opted in and at what discount,
@@ -38,7 +39,6 @@ const TOP_HOSTS = 10;
 const INCENTIVE_BOOKINGS = { status: 'SUCCESS', smart_incentive_amount: { $gt: 0 } } as const;
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
-const round2 = (n: number) => Math.round(n * 100) / 100;
 const percent = (part: number, whole: number) => (whole > 0 ? round1((part / whole) * 100) : 0);
 const average = (values: readonly number[]) =>
   values.length > 0 ? round1(values.reduce((sum, v) => sum + v, 0) / values.length) : 0;

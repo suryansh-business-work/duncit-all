@@ -1,3 +1,4 @@
+import type { OtpAnswer } from '@duncit/utils';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import { EmailVerificationSection } from '@/components/account/EmailVerificationSection';
@@ -35,6 +36,9 @@ function mount({ email = 'asha@example.com', verified = false, autoSend }: Mount
   return { ...view, onVerified };
 }
 
+/** A code that went out and may be asked for again at once. */
+const SENT: OtpAnswer = { expires_at: null, resend_after_seconds: 0 };
+
 const sendButton = () => screen.getByTestId('email-verification-send');
 const otpInput = () => screen.getByTestId('email-verification-otp');
 const submit = () => screen.getByTestId('email-verification-submit');
@@ -60,12 +64,14 @@ describe('EmailVerificationSection — rendering', () => {
     expect(screen.queryByTestId('email-verification-hint')).toBeNull();
   });
 
-  it('asks for an email and disables sending when there is none', () => {
+  it('offers to add an address, not a dead Send button, when there is none', () => {
     mount({ email: null });
-    expect(screen.getByText('Add an email address to verify your account.')).toBeOnTheScreen();
-    expect(isDisabled(sendButton())).toBe(true);
-    fireEvent.press(sendButton());
-    expect(mockRequestOtp).not.toHaveBeenCalled();
+    expect(
+      screen.getByText('Add your email to get receipts and updates there too.'),
+    ).toBeOnTheScreen();
+    expect(screen.queryByTestId('email-verification-send')).toBeNull();
+    fireEvent.press(screen.getByTestId('email-verification-add'));
+    expect(screen.getByTestId('change-contact-sheet')).toBeOnTheScreen();
   });
 
   it('hints at a short code and enables Verify for a full one', () => {
@@ -84,7 +90,7 @@ describe('EmailVerificationSection — rendering', () => {
 
 describe('EmailVerificationSection — sending', () => {
   it('mails the code, shows the dev code and offers a resend', async () => {
-    let resolve: (v: { devOtp: string | null }) => void = () => undefined;
+    let resolve: (v: { devOtp: string | null; answer: OtpAnswer }) => void = () => undefined;
     mockRequestOtp.mockReturnValueOnce(
       new Promise((r) => {
         resolve = r;
@@ -95,7 +101,7 @@ describe('EmailVerificationSection — sending', () => {
     await waitFor(() => expect(sendButton()).toHaveTextContent('Sending…'));
     expect(isDisabled(sendButton())).toBe(true);
 
-    await act(async () => resolve({ devOtp: '424242' }));
+    await act(async () => resolve({ devOtp: '424242', answer: SENT }));
     expect(screen.getByTestId('email-verification-message')).toHaveTextContent(
       'OTP sent to asha@example.com',
     );
@@ -103,8 +109,25 @@ describe('EmailVerificationSection — sending', () => {
     expect(sendButton()).toHaveTextContent('Resend OTP');
   });
 
+  it('counts the code down, and holds the resend for the wait the server names', async () => {
+    mockRequestOtp.mockResolvedValue({
+      devOtp: null,
+      answer: {
+        expires_at: new Date(Date.now() + 300_000).toISOString(),
+        resend_after_seconds: 60,
+      },
+    });
+    mount();
+    fireEvent.press(sendButton());
+    await waitFor(() => expect(sendButton()).toHaveTextContent(/^Resend in (1:00|0:5\d)$/));
+    expect(screen.getByTestId('otp-expiry')).toHaveTextContent(/^Code expires in (5:00|4:5\d)$/);
+    expect(isDisabled(sendButton())).toBe(true);
+    fireEvent.press(sendButton());
+    expect(mockRequestOtp).toHaveBeenCalledTimes(1);
+  });
+
   it('shows no dev code when the server sends none', async () => {
-    mockRequestOtp.mockResolvedValueOnce({ devOtp: null });
+    mockRequestOtp.mockResolvedValueOnce({ devOtp: null, answer: SENT });
     mount();
     fireEvent.press(sendButton());
     await waitFor(() => expect(screen.getByTestId('email-verification-message')).toBeOnTheScreen());
@@ -135,7 +158,7 @@ describe('EmailVerificationSection — sending', () => {
 
 describe('EmailVerificationSection — auto send', () => {
   it('mails the code once on arrival from the Home nudge', async () => {
-    mockRequestOtp.mockResolvedValue({ devOtp: null });
+    mockRequestOtp.mockResolvedValue({ devOtp: null, answer: SENT });
     const { rerender, onVerified } = mount({ autoSend: true });
     await waitFor(() => expect(screen.getByTestId('email-verification-message')).toBeOnTheScreen());
     rerender(

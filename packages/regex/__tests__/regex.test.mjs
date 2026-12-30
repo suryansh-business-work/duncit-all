@@ -63,6 +63,8 @@ import {
   isSlackChannel,
   VENUE_TABLE_LABEL,
   isVenueTableLabel,
+  DATABASE_COPY_NAME,
+  isDatabaseCopyName,
   HEX_COLOR,
   isHexColor,
   SVG_PATH_DATA,
@@ -1039,6 +1041,21 @@ describe('VENUE_TABLE_LABEL', () => {
   it('refuses blanks, a leading space or symbol, and anything but letters, digits, spaces, - and _', () => {
     for (const name of ['', ' ', ' T1', '-T1', '_1', '#1', 'T1!', 'T/1', 'टेबल', 'T1\n']) {
       expect(isVenueTableLabel(name)).toBe(false);
+    }
+  });
+});
+
+describe('DATABASE_COPY_NAME', () => {
+  it('accepts small letters, digits and _', () => {
+    for (const name of ['a', '1', 'before_diwali', 'try_2', 'a'.repeat(40)]) {
+      expect(isDatabaseCopyName(name)).toBe(true);
+      expect(DATABASE_COPY_NAME.test(name)).toBe(true);
+    }
+  });
+
+  it('refuses what could be more than a name in a statement, and what is too long', () => {
+    for (const name of ['', '_a', 'A', 'a b', 'a-b', 'a;drop', 'a"', 'कॉपी', 'a\n', 'a'.repeat(41)]) {
+      expect(isDatabaseCopyName(name)).toBe(false);
     }
   });
 });

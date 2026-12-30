@@ -19,9 +19,7 @@
  */
 import { payableSpots, type BreakdownRates } from './breakdown.math';
 import { waterfallForAmount, type SettlementWaterfall } from './settlement.service';
-
-const round2 = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
-const toPaise = (rupees: number) => Math.round((Number(rupees) || 0) * 100);
+import { round2, toPaise } from '@utils/money';
 
 /** The highest ticket price the minimum-price search will try (₹). */
 export const MAX_SEARCH_TICKET_PRICE = 99_999;

@@ -66,6 +66,7 @@ const CITY_WIDE = ['strategicNearbyAnchorsTable', 'strategicNearbySettings'];
 const MANAGERS_ONLY: Operation[] = [
   ['strategicNearbyCentres', around],
   ['strategicNearbyContact', pair],
+  ['strategicNearbyAreaUsersTable', around],
   ['strategicNearbyExport', (w) => ({ ...around(w), format: 'XLSX' })],
   ['findStrategicNearby', (w) => ({ input: { anchor_id: w.anchor_id, radius_km: 3 } })],
   ['refreshStrategicNearby', around],
@@ -150,6 +151,7 @@ describe('the audit log', () => {
     const expected = [
       ['strategicNearbyCentres', 'VIEW_ADDRESSES'],
       ['strategicNearbyContact', 'VIEW_CONTACT'],
+      ['strategicNearbyAreaUsersTable', 'VIEW_AREA_USERS'],
       ['strategicNearbyExport', 'EXPORT_NEARBY'],
       ['findStrategicNearby', 'FIND_NEARBY'],
       ['refreshStrategicNearby', 'REFRESH_NEARBY'],

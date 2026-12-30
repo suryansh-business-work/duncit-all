@@ -4,6 +4,7 @@ import {
   podCommissionOfferSchema,
 } from '@modules/engagement/commissionOffer/commissionOffer.snapshot.model';
 import type { CommissionWaived, PodCommissionOffer } from '@modules/engagement/commissionOffer/commissionOffer.rules';
+import { copiedInTransaction } from '@utils/copiedInTransaction';
 
 /** VENUE_RENTAL: a venue's rented-item money (rent less Duncit's rental
  * commission, plus deposits it kept) — raised by the rentals sweep, never by a
@@ -209,7 +210,9 @@ const paymentReleaseSchema = new Schema<IPaymentRelease>(
     venue_id: { type: Schema.Types.ObjectId, ref: 'Venue', default: null, index: true },
     host_user_id: { type: Schema.Types.ObjectId, ref: 'User', default: null, index: true },
     beneficiary_name: { type: String, required: true, trim: true },
-    beneficiary_email: { type: String, required: true, trim: true, lowercase: true },
+    // Where the statement is mailed, blank for an account that joined with a
+    // number alone. The money follows the user id, never this address.
+    beneficiary_email: { type: String, default: '', trim: true, lowercase: true },
     amount_requested: { type: Number, required: true, min: 0 },
     bill_url: { type: String, default: '', trim: true },
     evidence_media: { type: [releaseMediaSchema], default: [] },
@@ -226,8 +229,22 @@ const paymentReleaseSchema = new Schema<IPaymentRelease>(
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
+paymentReleaseSchema.plugin(copiedInTransaction);
 
 paymentReleaseSchema.index({ status: 1, created_at: -1 });
 paymentReleaseSchema.index({ pod_id: 1, kind: 1, status: 1 });
+// A pod owes each party one payout at a time; one Finance turned down can be asked for again. Rental
+// payouts are left out: a pod can owe its venue several, as damage claims arrive later.
+paymentReleaseSchema.index(
+  { pod_id: 1, kind: 1, venue_id: 1, host_user_id: 1 },
+  {
+    unique: true,
+    name: 'one_live_release_per_party',
+    partialFilterExpression: {
+      kind: { $in: ['VENUE_BILLING', 'HOST_PAYMENT', 'CLUB_ADMIN', 'ECOMM_PAYMENT'] },
+      status: { $in: ['PENDING', 'APPROVED'] },
+    },
+  }
+);
 
 export const PaymentReleaseModel = model<IPaymentRelease>('PaymentRelease', paymentReleaseSchema);

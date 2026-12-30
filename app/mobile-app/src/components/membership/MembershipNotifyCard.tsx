@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 
+import { AddContactButton } from '@/components/contact-change/AddContactButton';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { MobileSubscribeMembershipNewsDocument } from '@/graphql/membership';
@@ -11,7 +12,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 
 /** The notify-me card — RN twin of mWeb's <NotifyCard/>. The address is shown
  * read-only because the server stamps it from the profile; a typed one would
- * be ignored. */
+ * be ignored. An account with no address adds one right here. */
 export function MembershipNotifyCard({
   email,
   subscribed,
@@ -74,27 +75,33 @@ export function MembershipNotifyCard({
         </Text>
       </XStack>
 
-      <YStack gap={6}>
-        <Text fontSize={12} fontWeight="600" color="$muted">
-          {t('mweb.membership.notifyEmailLabel')}
-        </Text>
-        <YStack
-          paddingHorizontal={14}
-          height={48}
-          justifyContent="center"
-          borderRadius={14}
-          borderWidth={1}
-          borderColor={hasEmail ? '$borderColor' : '$danger'}
-          backgroundColor="$soft"
-        >
-          <Text fontSize={14} color="$color" numberOfLines={1}>
-            {email}
+      {hasEmail ? (
+        <YStack gap={6}>
+          <Text fontSize={12} fontWeight="600" color="$muted">
+            {t('mweb.membership.notifyEmailLabel')}
+          </Text>
+          <YStack
+            paddingHorizontal={14}
+            height={48}
+            justifyContent="center"
+            borderRadius={14}
+            borderWidth={1}
+            borderColor="$borderColor"
+            backgroundColor="$soft"
+          >
+            <Text fontSize={14} color="$color" numberOfLines={1}>
+              {email}
+            </Text>
+          </YStack>
+          <Text fontSize={12} color="$muted">
+            {t('mweb.membership.notifyEmailHint')}
           </Text>
         </YStack>
-        <Text fontSize={12} color={hasEmail ? '$muted' : '$danger'}>
-          {hasEmail ? t('mweb.membership.notifyEmailHint') : t('mweb.membership.notifyNoEmail')}
+      ) : (
+        <Text fontSize={13} color="$muted">
+          {t('mweb.membership.notifyNoEmail')}
         </Text>
-      </YStack>
+      )}
 
       {hasFailed ? (
         <Text testID="membership-notify-error" role="alert" fontSize={13} color="$danger">
@@ -102,15 +109,22 @@ export function MembershipNotifyCard({
         </Text>
       ) : null}
 
-      <PrimaryButton
-        testID="membership-notify-cta"
-        label={
-          isSubmitting ? t('mweb.membership.notifySubmitting') : t('mweb.membership.notifyCta')
-        }
-        loading={isSubmitting}
-        disabled={!hasEmail}
-        onPress={onSubscribe}
-      />
+      {hasEmail ? (
+        <PrimaryButton
+          testID="membership-notify-cta"
+          label={
+            isSubmitting ? t('mweb.membership.notifySubmitting') : t('mweb.membership.notifyCta')
+          }
+          loading={isSubmitting}
+          onPress={onSubscribe}
+        />
+      ) : (
+        <AddContactButton
+          testID="membership-notify-add-email"
+          channel="EMAIL"
+          label={t('mweb.profile.addEmail')}
+        />
+      )}
     </SurfaceCard>
   );
 }

@@ -76,7 +76,7 @@ describe('AppleAuthButton — variants', () => {
     expect(appleIconSize()).toBe(BUTTON_SIZES.lg.iconSize);
   });
 
-  it('draws the round logo-only button, named for a screen reader, with a larger logo', () => {
+  it('draws the logo-only button, named for a screen reader, with a larger logo', () => {
     renderButton({ variant: 'icon' });
     expect(screen.queryByText(LABEL)).toBeNull();
     expect(ariaLabel(screen.getByTestId('apple-auth-button'))).toBe(LABEL);

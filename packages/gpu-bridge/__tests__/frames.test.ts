@@ -276,6 +276,22 @@ describe('a clip of frames for the portal', () => {
     expect(encoded).toEqual([]);
   });
 
+  it('does not remove the folder of frames while one of them is still being written', async () => {
+    duncit.waiting = [toolCall('job1', RUN)];
+    start();
+    await submitted(1);
+    cannotSave();
+    await submitted(2);
+    comfy.begin(FRAMES);
+    comfy.slow.add('ComfyUI_temp_abcde_00001_.png').add('ComfyUI_temp_abcde_00003_.png');
+    comfy.missing.add('ComfyUI_temp_abcde_00002_.png');
+    comfy.finishFrames(FRAMES, pngs(3));
+    await until('failed', () => duncit.failed.length === 1);
+    expect(comfy.sentSlowly).toHaveLength(2);
+    expect(duncit.failed[0]?.body).toMatchObject({ code: 'NO_OUTPUT' });
+    expect(readdirSync(path.join(dir, 'clips'))).toEqual([]);
+  });
+
   it('is stopped in ComfyUI when it is cancelled, whichever run it is at', async () => {
     duncit.waiting = [toolCall('job1', RUN)];
     start();

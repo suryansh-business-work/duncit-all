@@ -4,11 +4,14 @@ import { Text, XStack, YStack } from 'tamagui';
 import type { ContactChangeLabels } from '@duncit/utils';
 
 import { FormTextField } from '@/components/FormTextField';
+import { OtpExpiry } from '@/components/OtpExpiry';
+import { OtpResendLink } from '@/components/OtpResendLink';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import {
   contactOtpSchema,
   type ContactOtpValues,
 } from '@/forms/contact-change/contact-change.types';
+import type { OtpTimerView } from '@/hooks/useOtpTimer';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 interface Props {
@@ -18,6 +21,10 @@ interface Props {
   /** Echoed back only while no transport is wired for this channel. */
   testCode: string | null;
   busy: boolean;
+  /** How long the code still works, and how long until another may be asked for. */
+  timer: OtpTimerView;
+  resending: boolean;
+  onResend: () => void;
   onVerify: (otp: string) => void;
   onEditValue: () => void;
 }
@@ -35,6 +42,9 @@ export function ContactOtpStep({
   sentTo,
   testCode,
   busy,
+  timer,
+  resending,
+  onResend,
   onVerify,
   onEditValue,
 }: Readonly<Props>) {
@@ -71,6 +81,17 @@ export function ContactOtpStep({
         maxLength={6}
         required
       />
+      <XStack justifyContent="space-between" alignItems="center">
+        <OtpExpiry clock={timer.clock} />
+        <OtpResendLink
+          testID="contact-change-resend"
+          timer={timer}
+          label={labels.resend}
+          busyLabel={labels.sending}
+          busy={resending}
+          onResend={onResend}
+        />
+      </XStack>
       <XStack gap={12}>
         <YStack flex={1}>
           <XStack

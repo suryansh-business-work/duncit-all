@@ -16,6 +16,7 @@ import {
 } from './contentReport.model';
 import { sendContentReportMessage, sendReportNotice, type ReportNotice } from './report.email';
 import { reportCategoryService } from './reportCategory.service';
+import { takeDownGig } from './report.gig';
 import { takeDownChatMessage } from './report.message';
 import { takeDownTutorial } from './report.tutorial';
 import { sendReportReceivedWhatsApp } from './report.whatsapp';
@@ -197,6 +198,7 @@ const toOid = (value: string | null | undefined) =>
 function takeDownOf(type: ReportTargetType): ((id: string) => Promise<unknown>) | null {
   if (POST_TARGETS.has(type)) return (id) => postService.takeDown(id);
   if (type === 'MESSAGE') return takeDownChatMessage;
+  if (type === 'GIG') return takeDownGig;
   return type === 'TUTORIAL' ? takeDownTutorial : null;
 }
 

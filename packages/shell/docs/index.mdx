@@ -1061,6 +1061,10 @@ for any post-login `?redirect=` handling — they reject absolute and off-origin
 hand-rolled version is an open redirect. `parseEnvRoles` turns a `VITE_*` roles string into the array
 `createSession` wants.
 
+That client retries a query that failed on the way (no network, or a 5xx while the API
+restarts), up to six tries. It never retries a mutation: the write may already have happened,
+so the screen shows the error and the person decides whether to send it again.
+
 ## Chat with a coworker
 
 Every portal's header carries it, so it lives here rather than in any one

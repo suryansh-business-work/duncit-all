@@ -16,6 +16,7 @@ import MediaOrganizerMovedPage from './pages/media-organizer';
 import AccountDeletionsPage from './pages/account-deletions';
 import DbBackupsPage from './pages/database/backups';
 import DbInfoPage from './pages/database/info';
+import PostgresPage from './pages/database/postgres';
 import RateLimitSystemsPage from './pages/rate-limiting/systems';
 import RateLimitRulesPage from './pages/rate-limiting/rules';
 import RateLimitBlockedPage from './pages/rate-limiting/blocked';
@@ -38,6 +39,7 @@ import GoogleAnalyticsMovedPage from './pages/moved/GoogleAnalyticsMovedPage';
 import Msg91MovedPage from './pages/moved/Msg91MovedPage';
 import StatusReportsPage from './pages/status-reports-page';
 import RuntimeHealthPage from './pages/runtime-health';
+import SearchEnginePage from './pages/search-engine';
 import SpeechOverviewPage from './pages/speech/OverviewPage';
 import SpeechStudioPage from './pages/speech/studio';
 import SpeechLivePage from './pages/speech/live';
@@ -94,6 +96,7 @@ export default function App() {
         <Route path="/database" element={<Navigate to="/database/info" replace />} />
         <Route path="/database/info" element={authed(<DbInfoPage />)} />
         <Route path="/database/backups" element={authed(<DbBackupsPage />)} />
+        <Route path="/database/postgresql" element={authed(<PostgresPage />)} />
         <Route path="/database/data-clone" element={authed(<DataClonePage />)} />
         {/* The Media Organizer moved to the Uploads console; the old address says so and links there. */}
         <Route path="/database/media-organizer" element={authed(<MediaOrganizerMovedPage />)} />
@@ -151,6 +154,7 @@ export default function App() {
         <Route path="/openwa/settings" element={authed(<OpenWaSettingsPage />)} />
         <Route path="/status-reports" element={authed(<StatusReportsPage />)} />
         <Route path="/runtime-health" element={authed(<RuntimeHealthPage />)} />
+        <Route path="/search-engine" element={authed(<SearchEnginePage />)} />
         <Route path="/account-deletions" element={authed(<AccountDeletionsPage />)} />
         {/* Mobile Applications: the two apps, each a workspace of its own — builds,
             testing, releases, store listing and settings, per platform. */}

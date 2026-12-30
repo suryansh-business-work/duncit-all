@@ -1,0 +1,5 @@
+_meta: { type: "rolesmapping", config_version: 2 }
+all_access: { reserved: true, backend_roles: ["admin"] }
+kibana_server: { reserved: true, users: ["kibanaserver"] }
+duncit_staging_search: { reserved: true, users: ["duncit-staging"] }
+duncit_health: { reserved: true, users: ["health"] }

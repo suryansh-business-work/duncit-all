@@ -104,7 +104,8 @@ export default function PortalLoginPage({
   const handleRequestCode = async (email: string) => {
     setOtpError(null);
     try {
-      await requestOtp({ variables: { input: { email, portal_key: appConfig.key } } });
+      const res = await requestOtp({ variables: { input: { email, portal_key: appConfig.key } } });
+      return res.data?.requestPortalLoginOtp;
     } catch (err) {
       setOtpError(resolveErrorMessage(err));
       throw err;

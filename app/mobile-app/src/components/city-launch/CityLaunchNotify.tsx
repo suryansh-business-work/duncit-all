@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, YStack } from 'tamagui';
 
+import { AddContactButton } from '@/components/contact-change/AddContactButton';
 import { DuncitButton } from '@/components/DuncitButton';
 import type { CityLaunchProblem } from '@/hooks/useCityLaunch';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -16,7 +17,6 @@ interface Props {
   problem: CityLaunchProblem | null;
   /** Adds the member with their answer to the share-your-location question. */
   onSubscribe: (locationShared: boolean) => void;
-  onGoToProfile: () => void;
   onSignIn: () => void;
 }
 
@@ -24,15 +24,14 @@ interface Props {
  * The call to action before a name is added. A session the server no longer
  * accepts is sent to sign in; signed in it first asks whether they will share
  * their current location, then adds the member with that answer. The server
- * needs a WhatsApp number to notify, so an account without one is sent to add
- * it. mWeb twin: components/city-launch/CityLaunchNotify.
+ * needs a WhatsApp number to notify, so an account without one adds it right
+ * here and is then asked the same question. mWeb twin: components/city-launch/CityLaunchNotify.
  */
 export function CityLaunchNotify({
   city,
   subscribing,
   problem,
   onSubscribe,
-  onGoToProfile,
   onSignIn,
 }: Readonly<Props>) {
   const { t } = useTranslation();
@@ -65,13 +64,13 @@ export function CityLaunchNotify({
         <Text role="alert" fontSize={15} lineHeight={21} color={LAUNCH_INK}>
           {t('mweb.cityLaunch.needWhatsapp', { vars: { city } })}
         </Text>
-        <YStack alignSelf="flex-start">
-          <DuncitButton
-            testID="city-launch-go-to-profile"
-            label={t('mweb.cityLaunch.goToProfile')}
-            onPress={onGoToProfile}
-          />
-        </YStack>
+        <AddContactButton
+          testID="city-launch-add-whatsapp"
+          channel="WHATSAPP"
+          label={t('whatsappPreference.addNumber')}
+          onAdded={() => setAsking(true)}
+        />
+        <CityLaunchLocationDialog open={asking} onAnswer={onAnswer} />
       </LaunchGlass>
     );
   }

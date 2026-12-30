@@ -12,6 +12,7 @@
  */
 import type { HydratedDocument } from 'mongoose';
 import { logs } from '@observability/log';
+import { withTransaction } from '@utils/mongoTransaction';
 import { PaymentModel, type IPayment } from './payment.model';
 import { findCapturedPaymentForOrder } from './razorpay.gateway';
 import { razorpayOrderIdOf } from './payment.gatewayIds';
@@ -53,23 +54,26 @@ export async function adoptRazorpayCapture(doc: HydratedDocument<IPayment>, sour
 
   // Exactly the facts a successful verify writes, and only onto a payment that
   // is still waiting for them (or already carries this very capture).
-  const claimed = await PaymentModel.updateOne(
-    {
-      _id: doc._id,
-      status: 'PENDING',
-      finalize_state: { $nin: SETTLED_STATES },
-      gateway_ref: { $in: [orderId, captured.id] },
-      'metadata.failed_payment_refund_case': { $exists: false },
-    },
-    {
-      $set: {
-        gateway_ref: captured.id,
-        'metadata.razorpay_order_id': orderId,
-        'metadata.razorpay_payment_id': captured.id,
-        'metadata.reconciled_at': new Date().toISOString(),
-        'metadata.adopted_by': source,
+  const claimed = await withTransaction((session) =>
+    PaymentModel.updateOne(
+      {
+        _id: doc._id,
+        status: 'PENDING',
+        finalize_state: { $nin: SETTLED_STATES },
+        gateway_ref: { $in: [orderId, captured.id] },
+        'metadata.failed_payment_refund_case': { $exists: false },
       },
-    }
+      {
+        $set: {
+          gateway_ref: captured.id,
+          'metadata.razorpay_order_id': orderId,
+          'metadata.razorpay_payment_id': captured.id,
+          'metadata.reconciled_at': new Date().toISOString(),
+          'metadata.adopted_by': source,
+        },
+      },
+      { session }
+    )
   );
   if (claimed.matchedCount === 0) return false;
 

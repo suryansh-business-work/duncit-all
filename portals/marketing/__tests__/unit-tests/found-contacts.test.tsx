@@ -84,7 +84,7 @@ describe('the panel of a list', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Check again' }));
     expect(await screen.findByText('12 emails found')).toBeInTheDocument();
     expect(screen.queryByText('No missing contact details have been found for this list yet.')).not.toBeInTheDocument();
-    expect(onChecked).toHaveBeenLastCalledWith('2026-12-01T06:00:00.000Z');
+    await waitFor(() => expect(onChecked).toHaveBeenLastCalledWith('2026-12-01T06:00:00.000Z'));
   });
 
   it('says why it could not check, keeps what it knew, and can be asked again', async () => {

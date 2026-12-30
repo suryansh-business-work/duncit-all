@@ -72,6 +72,7 @@ export function useCheckoutBillingForm(me: CheckoutBuyer | null | undefined, req
       email: prev.email || me.email || '',
       phone_extension: me.phone_extension || prev.phone_extension || '+91',
       phone_number: prev.phone_number || me.phone_number || '',
+      delivery_phone: prev.delivery_phone || me.phone_number || '',
       same_as_main: savedMainAddress,
       line1: prev.line1 || addr.line1 || '',
       line2: prev.line2 || addr.line2 || '',

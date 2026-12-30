@@ -19,6 +19,8 @@ import { accountsBehind, exclusionOf, peopleOf, type CampaignPerson } from '../.
 import { forgetCampaignSettings, updateCampaignSettings } from '../../campaignSettings.service';
 import { CAMPAIGN_AUDIENCE_KINDS, type CampaignDevice } from '../../campaign.types';
 import { setPromotionalPush } from '@modules/content/marketingConsent/pushPreference.service';
+import { mailPreferenceService } from '@modules/content/mailPreference/mailPreference.service';
+import { whatsappPreferenceService } from '@modules/platform/whatsapp/whatsapp.preference.service';
 import { appPlan } from '../../reach/app.reach';
 import { paramsFor, whatsappDetails, whatsappPlan } from '../../reach/whatsapp.reach';
 import type { ReachPlan } from '../../reach/reach.types';
@@ -352,6 +354,8 @@ describe('the audience check', () => {
       unnamed: 0,
       fallbacks: 0,
       variables: [],
+      consented: 0,
+      without_consent: 1,
       checked_at: expect.any(String),
     });
   });
@@ -411,6 +415,33 @@ describe('the audience check', () => {
   it('has nothing to say about a post, and refuses an audience that is not one', async () => {
     await expect(check({ channel: 'INSTAGRAM' })).rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT' } });
     await expect(check({ audience: { kind: 'LIST', list_id: 'nope' } })).rejects.toMatchObject({ message: 'Pick the audience list to send to' });
+  });
+});
+
+describe('marketing consent', () => {
+  const check = (channel: 'EMAIL' | 'WHATSAPP') => checkAudience({ channel, audience: { kind: 'ALL_USERS' } });
+  const bothAsked = async () => {
+    await member({ first_name: 'Ana', email: 'ana@x.com', phone: '9876500001' });
+    await member({ first_name: 'Bo', email: 'bo@x.com', phone: '9876500002' });
+    await mailPreferenceService.apply('ana@x.com', ['marketing'], true, { trigger: 'SETTINGS', confirm: false });
+    await whatsappPreferenceService.applyReplyKeyword('919876500001', 'START');
+  };
+
+  it.each(['EMAIL', 'WHATSAPP'] as const)('on %s counts who said yes and who never answered, and still sends to both', async (channel) => {
+    await bothAsked();
+    expect(await check(channel)).toMatchObject({ reachable: 2, consented: 1, without_consent: 1, skips: [] });
+  });
+
+  it.each(['EMAIL', 'WHATSAPP'] as const)('on %s leaves out whoever has no yes once the settings ask for one', async (channel) => {
+    await bothAsked();
+    await updateCampaignSettings({ require_consent: true });
+    expect(await check(channel)).toMatchObject({ reachable: 1, consented: 1, without_consent: 0, skips: [{ reason: 'NO_CONSENT', count: 1 }] });
+  });
+
+  it('counts nobody’s consent where the channel is inside the app', async () => {
+    await bothAsked();
+    await updateCampaignSettings({ require_consent: true });
+    expect(await checkAudience({ channel: 'NOTIFICATION', audience: { kind: 'ALL_USERS' } })).toMatchObject({ reachable: 2, consented: 0, without_consent: 0 });
   });
 });
 

@@ -92,6 +92,7 @@ export default function CheckoutView({
         <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
           <OrderSummaryCard pod={pod} stateTitle={stateTitle} breakup={payBreakup ?? breakup} grossTotal={breakup.total} discounts={discounts} seats={seats} unitAmount={unitAmount} coins={coinSummary} roundOff={payBreakup ? coins.roundOff : 0} rentals={rentals.totals.count > 0 ? { rows: <RentalBillRows rentals={rentals} />, total: rentals.totals.total } : null} />
           <PaymentDetailsCard
+            isPodBooking
             control={session.control}
             onSubmit={submit}
             error={session.error}

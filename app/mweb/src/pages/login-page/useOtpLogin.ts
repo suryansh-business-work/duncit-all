@@ -4,6 +4,7 @@ import {
   recoveryLookup,
   type ContactDraft,
   type PasswordRecoveryChannel,
+  type RecoveryHandoff,
 } from '@duncit/utils';
 import {
   useCodeRequest,
@@ -18,7 +19,11 @@ import { LOGIN_WITH_OTP, REQUEST_LOGIN_OTP } from './queries';
  * uses), so the flow ends at the code step. The native twin is
  * app/mobile-app/src/screens/LoginScreen/useOtpLogin.ts.
  */
-export function useOtpLogin(onAuthed: (token: string, user: any) => Promise<void>) {
+export function useOtpLogin(
+  onAuthed: (token: string, user: any) => Promise<void>,
+  /** The number or address the one box settled. */
+  contact: Readonly<RecoveryHandoff>,
+) {
   const [requestOtp] = useMutation<any>(REQUEST_LOGIN_OTP);
   const [loginWithOtp, { loading: verifying }] = useMutation<any>(LOGIN_WITH_OTP);
 
@@ -34,16 +39,16 @@ export function useOtpLogin(onAuthed: (token: string, user: any) => Promise<void
         // Absent (an older server) reads as sent: a missing field must never be
         // what stops somebody signing in.
         sent: result?.sent !== false,
-        resendAfterSeconds: result?.resend_after_seconds ?? 30,
-        expiresInMinutes: result?.expires_in_minutes ?? 10,
+        expiresInMinutes: result?.expires_in_minutes ?? 5,
+        answer: result,
         testCode: result?.test_code ?? null,
       };
     },
     [requestOtp],
   );
 
-  const flow = useCodeRequest(send);
-  const { state, advance, fail } = flow;
+  const flow = useCodeRequest(send, contact);
+  const { state, fail } = flow;
 
   const submitCode = useCallback(
     async (otp: string) => {
@@ -62,10 +67,6 @@ export function useOtpLogin(onAuthed: (token: string, user: any) => Promise<void
     [fail, loginWithOtp, onAuthed, state.channel, state.draft],
   );
 
-  const goBack = useCallback(() => {
-    advance((prev) => ({ ...prev, step: 'CHANNEL' }));
-  }, [advance]);
-
   return {
     state,
     error: flow.error,
@@ -73,13 +74,9 @@ export function useOtpLogin(onAuthed: (token: string, user: any) => Promise<void
     notSent: flow.notSent,
     expiresInMinutes: flow.expiresInMinutes,
     testCode: flow.testCode,
-    resendIn: flow.resendIn,
+    timer: flow.timer,
     busy: { requesting: flow.requesting, verifying },
-    setChannel: flow.setChannel,
     sendCode: flow.sendCode,
     submitCode,
-    goBack,
   };
 }
-
-export type OtpLogin = ReturnType<typeof useOtpLogin>;

@@ -1,7 +1,7 @@
 import { Text, YStack } from 'tamagui';
 import { auth } from '@duncit/auth-tokens';
 
-import { AuthLogo } from '@/components/AuthLogo';
+import { AuthWordmark } from '@/components/AuthWordmark';
 import { TwoToneHeading } from '@/components/TwoToneHeading';
 import { useAuthFit } from './useAuthFit';
 
@@ -14,8 +14,8 @@ interface Props {
 }
 
 /**
- * The square logo tile, the two-line headline (second beat in the red text
- * accent) and the subtitle — sized to the window by `useAuthFit`, so a short
+ * The plain wordmark, the headline (a second beat, when there is one, in the red
+ * text accent) and the subtitle — sized to the window by `useAuthFit`, so a short
  * phone gets a smaller headline instead of a scroll. Colours come from the
  * theme it is rendered in: the dark theme on the hero's scrim, the active one
  * on the flat ground. mWeb twin: components/AuthHeading.
@@ -25,15 +25,13 @@ export function AuthHeading({ title, accentWord, subtitle }: Readonly<Props>) {
   const gap = size(FIT.gap / 2);
   return (
     <YStack testID="auth-heading" alignItems="flex-start" gap={gap}>
-      <YStack marginBottom={gap / 2}>
-        <AuthLogo size={size(FIT.logoSize)} square />
-      </YStack>
+      <AuthWordmark size={size(FIT.titleSize, FIT.titleMinSize)} />
       <TwoToneHeading
         lead={title}
         trail={accentWord}
         trailTone="accent"
         stacked
-        fontSize={size(FIT.titleSize, FIT.titleMinSize)}
+        fontSize={size(FIT.titleMinSize, FIT.subtitleSize)}
         align="left"
       />
       {subtitle ? (

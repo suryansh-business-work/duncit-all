@@ -9,6 +9,15 @@ export {
   type NestedCatalogue,
 } from './catalogue';
 export {
+  catalogueNamespaces,
+  createCatalogueLoader,
+  createNamespaceNeeds,
+  keyNamespace,
+  noteReads,
+  type CatalogueLoader,
+  type CatalogueSource,
+} from './namespaces';
+export {
   ADMIN_BUNDLE,
   ADS_BUNDLE,
   ANALYTICS_BUNDLE,
@@ -38,6 +47,7 @@ export {
   EMPLOYEE_EXPENSE_BUNDLE,
   EMPLOYEE_TARGETS_BUNDLE,
   CHANGE_REQUEST_BUNDLE,
+  OTP_TIMER_BUNDLE,
   POD_TIMELINE_BUNDLE,
   allFallbackEntries,
   FINANCE_BUNDLE,

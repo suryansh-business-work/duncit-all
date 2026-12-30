@@ -9,6 +9,8 @@ export interface CampaignSettings {
   quiet_to: string;
   /** How long after a click a booking, payment or sign-up still counts as the campaign's. */
   attribution_days: number;
+  /** Send email and WhatsApp campaigns only to those who said yes. */
+  require_consent: boolean;
   /** Tag links to Duncit pages with utm_source, utm_medium and utm_campaign. */
   utm_enabled: boolean;
   email_per_minute: number;
@@ -37,6 +39,7 @@ export const SETTINGS_DEFAULTS: Readonly<CampaignSettings> = {
   quiet_from: '21:00',
   quiet_to: '09:00',
   attribution_days: 7,
+  require_consent: false,
   utm_enabled: true,
   email_per_minute: 120,
   email_cap_count: 0,
@@ -63,6 +66,7 @@ const schema = new Schema<CampaignSettingsDoc>(
     quiet_from: { type: String, default: D.quiet_from },
     quiet_to: { type: String, default: D.quiet_to },
     attribution_days: { type: Number, default: D.attribution_days },
+    require_consent: { type: Boolean, default: D.require_consent },
     utm_enabled: { type: Boolean, default: D.utm_enabled },
     email_per_minute: { type: Number, default: D.email_per_minute },
     email_cap_count: { type: Number, default: D.email_cap_count },

@@ -170,6 +170,7 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   // Console takes from a person; Play has no API to read them, so this is only the person's word.
   ['recordStoreDeclaration', 'only a person who made the declaration in the Play Console records it'],
   ['requestDbBackupDownload', 'returns a link to a full database archive'],
+  ['requestPostgresBackupDownload', 'returns a link to a full database archive'],
   ['startE2eRun', 'hands the E2E workflow its test credentials; CI only'],
   // The unit-test reporter's writes: a CI run records what it ran, not a person.
   ['claimUnitTestRun', 'called by CI, not a person'],

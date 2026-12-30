@@ -83,7 +83,7 @@ export function usePasswordRecovery(
     notSent: flow.notSent,
     expiresInMinutes: flow.expiresInMinutes,
     testCode: flow.testCode,
-    resendIn: flow.resendIn,
+    timer: flow.timer,
     busy: { requesting: flow.requesting, verifying: busy.verifying, saving: busy.saving },
     setChannel: flow.setChannel,
     sendCode: flow.sendCode,

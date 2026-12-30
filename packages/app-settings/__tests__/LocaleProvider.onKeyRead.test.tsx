@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
+import { memo } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen } from '@testing-library/react';
 import type { FlatCatalogue, Locale } from '@duncit/i18n';
 
 const { useQueryMock } = vi.hoisted(() => ({ useQueryMock: vi.fn() }));
@@ -13,7 +14,7 @@ vi.mock('@apollo/client/react', () => ({
 }));
 
 // Import AFTER the mock is registered.
-const { LocaleProvider, PUBLIC_LOCALES, PUBLIC_TRANSLATIONS, useTranslation } = await import(
+const { LocaleProvider, PUBLIC_LOCALES, PUBLIC_NAMESPACE_TRANSLATIONS, PUBLIC_TRANSLATIONS, useTranslation } = await import(
   '../src/useTranslation'
 );
 
@@ -45,7 +46,9 @@ beforeEach(() => {
   globalThis.localStorage.clear();
   useQueryMock.mockImplementation((document: unknown, options: Record<string, unknown>) => {
     if (document === PUBLIC_LOCALES) return { data: { publicLocales: [EN] } };
-    if (document !== PUBLIC_TRANSLATIONS) throw new Error('unexpected query');
+    // The whole catalogue is asked for only when the narrowed one fails.
+    if (document === PUBLIC_TRANSLATIONS) return { data: undefined };
+    if (document !== PUBLIC_NAMESPACE_TRANSLATIONS) throw new Error('unexpected query');
     if (options.skip === true) return { data: undefined };
     return { data: { publicTranslations: [{ key: 'app.hello', value: 'Server hello' }] } };
   });
@@ -88,5 +91,40 @@ describe('LocaleProvider — onKeyRead', () => {
       </LocaleProvider>,
     );
     expect(reporting.innerHTML).toBe(withoutListener);
+  });
+});
+
+describe('LocaleProvider — a key from a namespace the surface does not ship', () => {
+  const LOCALES = { data: { publicLocales: [EN] } };
+  const ROWS = { data: { publicTranslations: [{ key: 'app.hello', value: 'Server hello' }] } };
+
+  // A new context value re-renders every consumer on the page, which closes an
+  // open menu or rebuilds a table row under the user's pointer.
+  it.each([
+    ['the locale list never arrives', { data: undefined }],
+    ['the extra copy is still on its way', LOCALES],
+  ])('leaves consumers alone while %s', async (_case, localeAnswer) => {
+    useQueryMock.mockImplementation((document: unknown, options: { skip?: boolean; variables?: { namespaces?: string[] } }) => {
+      if (document === PUBLIC_LOCALES) return localeAnswer;
+      if (options.skip || !options.variables?.namespaces?.includes('app')) return { data: undefined };
+      return ROWS;
+    });
+    const rendered = vi.fn();
+    const Reader = memo(function Reader() {
+      const { t } = useTranslation();
+      rendered();
+      return <span data-testid="other">{t('other.title')}</span>;
+    });
+
+    await act(async () => {
+      render(
+        <LocaleProvider fallback={FALLBACK}>
+          <Reader />
+        </LocaleProvider>,
+      );
+    });
+
+    expect(text('other')).toBe('other.title');
+    expect(rendered).toHaveBeenCalledTimes(1);
   });
 });

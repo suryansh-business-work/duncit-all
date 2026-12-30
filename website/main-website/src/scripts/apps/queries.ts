@@ -63,6 +63,7 @@ export interface OtpRequest {
   ok: boolean;
   registered: boolean;
   sent: boolean;
+  expires_at: string | null;
   resend_after_seconds: number;
 }
 
@@ -222,6 +223,7 @@ export const REQUEST_OTP = /* GraphQL */ `
       ok
       registered
       sent
+      expires_at
       resend_after_seconds
     }
   }

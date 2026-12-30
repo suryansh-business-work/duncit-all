@@ -14,6 +14,7 @@ const valid: CheckoutForm = {
   email: ' jane@example.com ',
   phone_extension: '+91',
   phone_number: '9876543210',
+  delivery_phone: '9876543210',
   same_as_main: false,
   line1: '221B Baker Street',
   line2: 'Flat 4',
@@ -140,8 +141,26 @@ describe('productCheckoutSchema', () => {
     expect(result.success).toBe(true);
   });
 
-  it('still ships without a phone — the parcel contact comes from the address book', () => {
+  it('ships for an account with no profile number', () => {
     expect(productCheckoutSchema.safeParse({ ...valid, phone_number: '' }).success).toBe(true);
+  });
+
+  it.each([
+    ['nothing', ''],
+    ['too short a number', '98765'],
+    ['a number no courier can ring', '1234567890'],
+  ])('refuses to ship with %s as the delivery phone', (_name, delivery_phone) => {
+    const result = productCheckoutSchema.safeParse({ ...valid, delivery_phone });
+    expect(result.success ? [] : result.error.issues.map((i) => i.path[0])).toEqual(['delivery_phone']);
+    expect(firstProductError(result)).toBe('Enter a valid phone number');
+  });
+
+  it('reads the delivery phone past a dialling code and spaces', () => {
+    expect(productCheckoutSchema.safeParse({ ...valid, delivery_phone: '+91 98765 43210' }).success).toBe(true);
+  });
+
+  it('asks no delivery phone of a pod booking, which ships nothing', () => {
+    expect(checkoutSchema.safeParse({ ...valid, delivery_phone: '' }).success).toBe(true);
   });
 
   it('rejects a malformed phone when one was entered', () => {

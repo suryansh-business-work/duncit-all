@@ -15,11 +15,13 @@ import { useTranslation } from '../../i18n/useTranslation';
 interface Props {
   loading?: boolean;
   errorMessage?: string | null;
+  /** The account has no address: the code went to WhatsApp. */
+  byWhatsapp?: boolean;
   onSubmit: (values: DeleteAccountValues) => Promise<void> | void;
 }
 
-/** Confirms the emailed code and sends the deletion request. */
-export function DeleteAccountForm({ loading, errorMessage, onSubmit }: Readonly<Props>) {
+/** Confirms the sent code and sends the deletion request. */
+export function DeleteAccountForm({ loading, errorMessage, byWhatsapp = false, onSubmit }: Readonly<Props>) {
   const { t } = useTranslation();
   const [submitError, setSubmitError] = useState<string | null>(null);
   const schema = useMemo(() => makeDeleteAccountSchema(t), [t]);
@@ -47,7 +49,7 @@ export function DeleteAccountForm({ loading, errorMessage, onSubmit }: Readonly<
           label={t('mweb.account.deletion.otpLabel')}
           required
           autoComplete="one-time-code"
-          hint={t('mweb.account.deletion.otpHint')}
+          hint={t(byWhatsapp ? 'mweb.account.deletion.otpHintWhatsapp' : 'mweb.account.deletion.otpHint')}
           placeholder={t('mweb.account.deletion.otpPlaceholder')}
           digitsOnly
           slotProps={{ input: {

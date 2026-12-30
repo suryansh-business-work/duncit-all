@@ -14,13 +14,23 @@ import MediaPickerField from '../../../components/MediaPickerField';
 import type { StudioLoginFormProps } from './studio-login.types';
 
 /**
- * A studio app's login slider: its pictures in order, each picked from the
+ * A login screen's slider (a studio app's, or the member app's intro): its
+ * pictures in order, each picked from the
  * media library, moved up or down, or removed. No pictures is a valid answer —
  * the app then shows the ones it ships with.
  */
-export default function StudioLoginForm({ name, initialValues, saving, error, onSubmit }: Readonly<StudioLoginFormProps>) {
+export default function StudioLoginForm({
+  intro,
+  emptyText,
+  max = STUDIO_LOGIN_SLIDES_MAX,
+  testId = 'studio-login',
+  initialValues,
+  saving,
+  error,
+  onSubmit,
+}: Readonly<StudioLoginFormProps>) {
   const { t } = useTranslation();
-  const schema = useMemo(() => makeStudioLoginSlidesSchema(t), [t]);
+  const schema = useMemo(() => makeStudioLoginSlidesSchema(t, max), [t, max]);
   const { control, handleSubmit, reset, formState } = useForm<StudioLoginSlidesValues>({
     defaultValues: initialValues,
     resolver: zodResolver(schema),
@@ -33,15 +43,15 @@ export default function StudioLoginForm({ name, initialValues, saving, error, on
     reset(initialValues);
   }, [initialValues, reset]);
 
-  const full = fields.length >= STUDIO_LOGIN_SLIDES_MAX;
+  const full = fields.length >= max;
   const listError = formState.errors.slides?.root?.message ?? formState.errors.slides?.message;
 
   return (
-    <Stack component="form" noValidate spacing={2} onSubmit={handleSubmit((values) => onSubmit(values))} data-testid="studio-login-form">
+    <Stack component="form" noValidate spacing={2} onSubmit={handleSubmit((values) => onSubmit(values))} data-testid={`${testId}-form`}>
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-        {t('admin.loginPages.studioIntro', { vars: { app: name } })}
+        {intro}
       </Typography>
-      {fields.length === 0 && <Alert severity="info">{t('admin.loginPages.usingDefaults')}</Alert>}
+      {fields.length === 0 && <Alert severity="info">{emptyText}</Alert>}
       {fields.map((field, index) => {
         const n = index + 1;
         return (
@@ -94,7 +104,7 @@ export default function StudioLoginForm({ name, initialValues, saving, error, on
         <DuncitButton variant="outlined" startIcon={<AddPhotoAlternateIcon />} disabled={full} onClick={() => append({ url: '' })}>
           {t('admin.loginPages.addSlide')}
         </DuncitButton>
-        <DuncitButton type="submit" variant="contained" startIcon={<SaveIcon />} disabled={saving || !formState.isDirty} data-testid="save-studio-login">
+        <DuncitButton type="submit" variant="contained" startIcon={<SaveIcon />} disabled={saving || !formState.isDirty} data-testid={`save-${testId}`}>
           {saving ? t('admin.loginPages.saving') : t('admin.loginPages.save')}
         </DuncitButton>
       </Stack>

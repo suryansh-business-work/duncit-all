@@ -36,12 +36,11 @@ export function OwnerSection({ control, accountEmail }: Readonly<Props>) {
         control={control}
         name="owner_email"
         label={t('partners.registerVenuePage.ownerEmail')}
-        hint={t(
-          accountEmail
-            ? 'partners.registerVenuePage.hints.ownerEmail'
-            : 'partners.registerVenuePage.hints.ownerEmailLoading',
-        )}
-        editable={false}
+        hint={accountEmail ? t('partners.registerVenuePage.hints.ownerEmail') : undefined}
+        // An account that joined with a number holds no address: it is typed here.
+        editable={!accountEmail}
+        keyboardType="email-address"
+        autoCapitalize="none"
         required
       />
       <FormTextField

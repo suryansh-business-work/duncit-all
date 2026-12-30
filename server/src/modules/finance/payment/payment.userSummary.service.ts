@@ -15,14 +15,14 @@ import { PaymentModel } from './payment.model';
 import { REFUNDED_MONEY_EXPR } from './payment.refund.service';
 import type { PodScope } from '../financeScope';
 import { CoinBalanceModel, CoinTransactionModel } from '../coin/coin.model';
-
-const round2 = (n: number) => Math.round(n * 100) / 100;
+import { roundAmount as round2 } from '@utils/money';
+import { reportFromPostgres } from '@services/financeDb/financeDb.reports';
 
 const CAPTURED = { $in: ['$status', ['SUCCESS', 'REFUNDED']] };
 const IS_REFUNDED = { $ne: [{ $ifNull: ['$metadata.refunded_at', null] }, null] };
 const when = (test: unknown, value: unknown) => ({ $sum: { $cond: [test, value, 0] } });
 
-interface PaymentAgg {
+export interface PaymentAgg {
   payment_count: number;
   failed_count: number;
   paid_total: number;
@@ -32,7 +32,23 @@ interface PaymentAgg {
   last_paid_at: Date | null;
 }
 
-async function paymentFigures(userId: Types.ObjectId, scope: PodScope) {
+/** The same figures from PostgreSQL. `$1` is the member. */
+export const PAYMENT_FIGURES = `
+  SELECT count(*) FILTER (WHERE captured) AS payment_count, count(*) FILTER (WHERE status = 'FAILED') AS failed_count,
+         coalesce(sum(total_paise) FILTER (WHERE captured), 0) / 100.0::float8 AS paid_total,
+         count(refunded_at) AS refund_count, coalesce(sum(amount_paise), 0) / 100.0::float8 AS refunded_total,
+         coalesce(sum(coins_redeemed) FILTER (WHERE captured), 0)::float8 AS coins_redeemed, max(paid_at) AS last_paid_at
+  FROM (SELECT p.*, p.status IN ('SUCCESS', 'REFUNDED') AS captured, r.refunded_at, r.amount_paise
+        FROM finance.payment p LEFT JOIN finance.payment_refund r ON r.payment_id = p.id WHERE p.user_id = $1) paid
+  HAVING count(*) > 0`;
+
+async function paymentFigures(userId: Types.ObjectId, scope: PodScope): Promise<PaymentAgg | null> {
+  // A caller who may see only some cities is answered by MongoDB, which knows the pods.
+  const answer = scope ? null : await reportFromPostgres<PaymentAgg>(['payments'], PAYMENT_FIGURES, [String(userId)]);
+  return answer ? (answer[0] ?? null) : paymentFiguresInMongo(userId, scope);
+}
+
+export async function paymentFiguresInMongo(userId: Types.ObjectId, scope: PodScope): Promise<PaymentAgg | null> {
   const [row] = await PaymentModel.aggregate<PaymentAgg>([
     { $match: { ...scope, user_id: userId } },
     {

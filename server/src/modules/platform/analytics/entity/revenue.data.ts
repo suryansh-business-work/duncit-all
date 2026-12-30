@@ -8,10 +8,14 @@ import { ClubModel } from '@modules/clubs/club/club.model';
 import { refKey } from './lookups';
 import { dayKeyExpr, inRange } from './window';
 import type { Keyed } from './aggregates';
+import * as sql from './revenue.sql';
+import { reportRows } from '@services/financeDb/financeDb.reports';
+import { podRows } from './podRows';
 
 /**
  * Everything Analytics > Money > Revenue & Finance reads, straight from the
- * ledgers Finance works in. Payments, releases, wallets and withdrawals all
+ * ledgers Finance works in. PostgreSQL answers while its reports are switched
+ * on (`revenue.sql`), MongoDB otherwise. Payments, releases, wallets and withdrawals all
  * store rupees — the settlement engine works in paise only internally and
  * converts back before it writes — so no amount here needs converting.
  */
@@ -89,19 +93,28 @@ export interface RevenuePeriod extends Money, Released {
 /** Each tile's raw totals for one period — loaded identically for the period before. */
 export async function loadRevenuePeriod(from: Date, to: Date): Promise<RevenuePeriod> {
   const created = inRange(from, to);
+  const period = [from, to];
   const [money, payers, refunds, releases] = await Promise.all([
-    PaymentModel.aggregate<Money>([{ $match: { status: WITH_OUTCOME, created_at: created } }, moneyGroup(null)]),
+    reportRows(['payments'], sql.MONEY_TOTALS, period, () =>
+      PaymentModel.aggregate<Money>([{ $match: { status: WITH_OUTCOME, created_at: created } }, moneyGroup(null)])
+    ),
     // A pet-store guest has no account, so their email stands in for the payer.
-    PaymentModel.aggregate<{ n: number }>([
-      { $match: { status: { $in: CAPTURED }, created_at: created } },
-      { $group: { _id: { $ifNull: ['$user_id', '$user_email'] } } },
-      { $count: 'n' },
-    ]),
-    PaymentModel.aggregate<SumRow>([{ $match: refundedIn(from, to) }, refundGroup(null)]),
-    PaymentReleaseModel.aggregate<Keyed & Released>([
-      { $match: { status: 'APPROVED', reviewed_at: created } },
-      releaseGroup('$kind'),
-    ]),
+    reportRows(['payments'], sql.PAYERS, period, () =>
+      PaymentModel.aggregate<{ n: number }>([
+        { $match: { status: { $in: CAPTURED }, created_at: created } },
+        { $group: { _id: { $ifNull: ['$user_id', '$user_email'] } } },
+        { $count: 'n' },
+      ])
+    ),
+    reportRows(['payments'], sql.REFUND_TOTALS, period, () =>
+      PaymentModel.aggregate<SumRow>([{ $match: refundedIn(from, to) }, refundGroup(null)])
+    ),
+    reportRows(['paymentreleases'], sql.RELEASED_BY_KIND, [...period, SETTLEMENT_ENGINE_VERSION], () =>
+      PaymentReleaseModel.aggregate<Keyed & Released>([
+        { $match: { status: 'APPROVED', reviewed_at: created } },
+        releaseGroup('$kind'),
+      ])
+    ),
   ]);
   const totals = money[0] ?? { collected: 0, gst: 0, captured: 0, failed: 0 };
   const refund = firstSum(refunds);
@@ -124,9 +137,15 @@ export async function loadRevenuePeriod(from: Date, to: Date): Promise<RevenuePe
 export async function loadPayoutsOwed() {
   const owed = (sum: string) => ({ $group: { _id: null, amount: { $sum: sum }, count: { $sum: 1 } } });
   const [releases, wallets, withdrawals] = await Promise.all([
-    PaymentReleaseModel.aggregate<SumRow>([{ $match: { status: 'PENDING' } }, owed('$amount_requested')]),
-    WalletModel.aggregate<SumRow>([{ $match: { balance: { $gt: 0 } } }, owed('$balance')]),
-    WalletWithdrawalModel.aggregate<SumRow>([{ $match: { status: 'PENDING' } }, owed('$amount')]),
+    reportRows(['paymentreleases'], sql.RELEASES_OWED, [], () =>
+      PaymentReleaseModel.aggregate<SumRow>([{ $match: { status: 'PENDING' } }, owed('$amount_requested')])
+    ),
+    reportRows(['wallets'], sql.WALLETS_OWED, [], () =>
+      WalletModel.aggregate<SumRow>([{ $match: { balance: { $gt: 0 } } }, owed('$balance')])
+    ),
+    reportRows(['walletwithdrawals'], sql.WITHDRAWALS_OWED, [], () =>
+      WalletWithdrawalModel.aggregate<SumRow>([{ $match: { status: 'PENDING' } }, owed('$amount')])
+    ),
   ]);
   return {
     releases_pending: Math.round(firstSum(releases).amount),
@@ -138,23 +157,32 @@ export async function loadPayoutsOwed() {
 /** Per-day totals for the trends, in the admin's time zone. */
 export async function loadRevenueDays(from: Date, to: Date, zone: string) {
   const range = inRange(from, to);
+  const days = [from, to, zone];
   const refundDay = {
     $dateToString: { format: '%Y-%m-%d', date: { $toDate: '$metadata.refunded_at' }, timezone: zone },
   };
   const [payments, refunds, releases, withdrawals] = await Promise.all([
-    PaymentModel.aggregate<Keyed & Money>([
-      { $match: { status: WITH_OUTCOME, created_at: range } },
-      moneyGroup(dayKeyExpr('created_at', zone)),
-    ]),
-    PaymentModel.aggregate<Keyed & SumRow>([{ $match: refundedIn(from, to) }, refundGroup(refundDay)]),
-    PaymentReleaseModel.aggregate<Keyed & Released>([
-      { $match: { status: 'APPROVED', reviewed_at: range } },
-      releaseGroup(dayKeyExpr('reviewed_at', zone)),
-    ]),
-    WalletWithdrawalModel.aggregate<Keyed & { amount: number }>([
-      { $match: { status: 'PAID', paid_at: range } },
-      { $group: { _id: dayKeyExpr('paid_at', zone), amount: { $sum: '$amount' } } },
-    ]),
+    reportRows(['payments'], sql.MONEY_DAYS, days, () =>
+      PaymentModel.aggregate<Keyed & Money>([
+        { $match: { status: WITH_OUTCOME, created_at: range } },
+        moneyGroup(dayKeyExpr('created_at', zone)),
+      ])
+    ),
+    reportRows(['payments'], sql.REFUND_DAYS, days, () =>
+      PaymentModel.aggregate<Keyed & SumRow>([{ $match: refundedIn(from, to) }, refundGroup(refundDay)])
+    ),
+    reportRows(['paymentreleases'], sql.RELEASED_DAYS, [...days, SETTLEMENT_ENGINE_VERSION], () =>
+      PaymentReleaseModel.aggregate<Keyed & Released>([
+        { $match: { status: 'APPROVED', reviewed_at: range } },
+        releaseGroup(dayKeyExpr('reviewed_at', zone)),
+      ])
+    ),
+    reportRows(['walletwithdrawals'], sql.WITHDRAWN_DAYS, days, () =>
+      WalletWithdrawalModel.aggregate<Keyed & { amount: number }>([
+        { $match: { status: 'PAID', paid_at: range } },
+        { $group: { _id: dayKeyExpr('paid_at', zone), amount: { $sum: '$amount' } } },
+      ])
+    ),
   ]);
   return { payments, refunds, releases, withdrawals };
 }
@@ -167,16 +195,18 @@ interface PaymentMixRow {
 
 /** Captured payments per gateway, thing bought and shop — a handful of rows. */
 export const loadPaymentMix = (from: Date, to: Date) =>
-  PaymentModel.aggregate<PaymentMixRow>([
-    { $match: { status: { $in: CAPTURED }, created_at: inRange(from, to) } },
-    {
-      $group: {
-        _id: { gateway: '$gateway', target: '$target_type', shop: { $ifNull: ['$metadata.store.channel', null] } },
-        count: { $sum: 1 },
-        amount: { $sum: '$total' },
+  reportRows(['payments'], sql.PAYMENT_MIX, [from, to], () =>
+    PaymentModel.aggregate<PaymentMixRow>([
+      { $match: { status: { $in: CAPTURED }, created_at: inRange(from, to) } },
+      {
+        $group: {
+          _id: { gateway: '$gateway', target: '$target_type', shop: { $ifNull: ['$metadata.store.channel', null] } },
+          count: { $sum: 1 },
+          amount: { $sum: '$total' },
+        },
       },
-    },
-  ]);
+    ])
+  );
 
 export interface PodMoney { _id: Types.ObjectId; collected: number; payments: number; refunded: number }
 
@@ -186,17 +216,19 @@ export interface PodMoney { _id: Types.ObjectId; collected: number; payments: nu
  * none — so the city, category and pod views read tickets alone.
  */
 export const loadPodMoney = (from: Date, to: Date) =>
-  PaymentModel.aggregate<PodMoney>([
-    { $match: { status: { $in: CAPTURED }, created_at: inRange(from, to), target_type: 'POD', pod_id: { $ne: null } } },
-    {
-      $group: {
-        _id: '$pod_id',
-        collected: { $sum: '$total' },
-        payments: { $sum: 1 },
-        refunded: { $sum: { $cond: [IS_REFUNDED, REFUND_AMOUNT, 0] } },
+  podRows('payments', sql.POD_MONEY, [from, to], () =>
+    PaymentModel.aggregate<PodMoney>([
+      { $match: { status: { $in: CAPTURED }, created_at: inRange(from, to), target_type: 'POD', pod_id: { $ne: null } } },
+      {
+        $group: {
+          _id: '$pod_id',
+          collected: { $sum: '$total' },
+          payments: { $sum: 1 },
+          refunded: { $sum: { $cond: [IS_REFUNDED, REFUND_AMOUNT, 0] } },
+        },
       },
-    },
-  ]);
+    ])
+  );
 
 type Ref = Types.ObjectId | null;
 interface PodRef { _id: Types.ObjectId; pod_title?: string; club_id: Types.ObjectId; location_id?: Ref }

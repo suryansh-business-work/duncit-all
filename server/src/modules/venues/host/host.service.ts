@@ -16,7 +16,7 @@ import { isDuplicateKeyError } from '@utils/mongo-error';
 import { redactHostIdentity } from './host.redact';
 import { toIdDocumentsPub, validatedIdDocuments, type IdDocumentInput } from '@modules/access/verification/idDocument';
 import { logs } from '@observability/log';
-import { notifyEvent } from '@services/notify/notify.service';
+import { notifyLater } from '@services/notify/notify.service';
 import { alertBankAccountChanged, bankAccountChanged } from '@modules/finance/finance/bankAccount.notify';
 import { getUrlConfigs } from '@config/url-configs';
 import { userContactNumber } from '@utils/contact';
@@ -473,7 +473,7 @@ export const hostService = {
       // `host-onboarding-approved` email say the same thing about the same
       // approval, so neither can drift from the other (rule 34).
       const { partnersUrl } = await getUrlConfigs();
-      await notifyEvent({
+      await notifyLater({
         event: 'HOST_ONBOARDING_APPROVED',
         entityId: transitionEntityId(h.id, h.approved_at),
         user: await waRecipient(h.user_id),
@@ -517,7 +517,7 @@ export const hostService = {
     h.reviewer_notes = reason;
     await h.save();
     if (!wasRejected) {
-      await notifyEvent({
+      await notifyLater({
         event: 'HOST_ONBOARDING_REJECTED',
         entityId: `${String(h._id)}:${decidedAt.getTime()}`,
         user: await waRecipient(h.user_id),

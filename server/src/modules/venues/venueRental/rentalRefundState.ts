@@ -1,3 +1,4 @@
+import { roundAmount as round2 } from '@utils/money';
 /**
  * Where a rental's refund stands, from the facts on the booking and on its
  * Razorpay refund record. Pure, so the tables, the detail view, the apps and
@@ -47,8 +48,6 @@ export interface RentalRefundMoney {
   /** Why it waits for Finance; blank otherwise. */
   review_reason: string;
 }
-
-const round2 = (n: number) => Math.round(n * 100) / 100;
 
 /** The reason a pre-gateway, hand-marked refund is not trusted. */
 export const MANUAL_MARK_REASON =

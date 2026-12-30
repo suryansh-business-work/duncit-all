@@ -20,7 +20,7 @@ export function useCommPreference() {
   const [saveFailed, setSaveFailed] = useState(false);
   const [saved, setSaved] = useState(false);
 
-  const { data, loading, error } = useQuery<{ myCommunicationPreference: CommPreference }>(
+  const { data, loading, error, refetch } = useQuery<{ myCommunicationPreference: CommPreference }>(
     MY_COMM_PREFERENCE,
     { fetchPolicy: 'cache-and-network' },
   );
@@ -66,6 +66,8 @@ export function useCommPreference() {
     busyChannel,
     saveFailed,
     saved,
+    /** Re-read after a contact is added: a channel may have become reachable. */
+    refetch,
     dismissSaved: () => setSaved(false),
     setOtpChannel,
   };

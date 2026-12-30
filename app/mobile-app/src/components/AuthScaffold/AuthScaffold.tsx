@@ -5,7 +5,6 @@ import { YStack } from 'tamagui';
 import { auth, radii } from '@duncit/auth-tokens';
 
 import { AuthBackground, AuthHero, useAuthHeroMedia } from '@/components/AuthBackground';
-import { AuthModeToggle } from '@/components/AuthModeToggle';
 import { KeyboardScreen } from '@/components/KeyboardScreen';
 import { AuthHeading } from './AuthHeading';
 import { useAuthFit } from './useAuthFit';
@@ -30,8 +29,8 @@ export interface AuthScaffoldProps {
 }
 
 /**
- * Shared auth screen layout — the admin's hero across the top with the square
- * logo and a large left-aligned two-line headline on its darkened foot, then
+ * Shared auth screen layout — the admin's hero across the top with the plain
+ * wordmark and a large left-aligned headline on its darkened foot, then
  * the screen content on the ground, which rises over the photo with rounded
  * top corners. Without a hero, the same column on the flat ground, centred.
  *
@@ -88,14 +87,13 @@ export function AuthScaffold({
               paddingHorizontal={FIT.gap}
               paddingTop={hasHero ? gap : 0}
             >
-              <YStack width="100%" maxWidth={COLUMN_MAX_WIDTH} alignSelf="center">
-                <YStack gap={size(FIT.gap * (2 / 3))}>{children}</YStack>
-                {/* Last thing on the screen, on every auth screen: a signed-out
-                    person cannot reach the sidebar switch, and this is the
-                    choice that decides how the screen reads. */}
-                <YStack marginTop={gap}>
-                  <AuthModeToggle />
-                </YStack>
+              <YStack
+                width="100%"
+                maxWidth={COLUMN_MAX_WIDTH}
+                alignSelf="center"
+                gap={size(FIT.gap * (2 / 3))}
+              >
+                {children}
               </YStack>
             </YStack>
           </ScrollView>

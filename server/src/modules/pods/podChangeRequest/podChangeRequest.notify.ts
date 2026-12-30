@@ -5,7 +5,7 @@ import { trimTrailingSlash } from '@utils/url';
 import { UserModel } from '@modules/access/user/user.model';
 import { ClubModel } from '@modules/clubs/club/club.model';
 import { VenueModel } from '@modules/venues/venue/venue.model';
-import { notifyEvent } from '@services/notify/notify.service';
+import { notifyLater } from '@services/notify/notify.service';
 import { notificationService } from '@modules/engagement/notification/notification.service';
 import { podImageAssets } from '@modules/platform/whatsapp/whatsapp.assets';
 import { loadPodClubSlugMap, podNotificationLink } from '@modules/pods/pod/pod.shared';
@@ -117,7 +117,7 @@ export async function notifyChangeOffer(
       facts.venueName ||
       facts.podTitle;
 
-    await notifyEvent({
+    await notifyLater({
       event: OFFER_EVENT[request.role],
       entityId: String(request._id),
       user: candidate,

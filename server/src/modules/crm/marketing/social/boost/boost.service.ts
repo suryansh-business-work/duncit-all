@@ -34,7 +34,7 @@ async function load(id: string): Promise<SocialBoostDoc> {
   return doc;
 }
 
-const view = async (id: string) => boostView(await load(id));
+const view = async (id: string, now = new Date()) => boostView(await load(id), now);
 
 const idsOf = (doc: SocialBoostDoc): MadeAd => ({ campaign_id: doc.campaign_id, adset_id: doc.adset_id, ad_id: doc.ad_id });
 
@@ -175,14 +175,14 @@ export const socialBoostService = {
 
   async get(id: string, asked = false, now = new Date()) {
     await refreshed(await load(id), asked, now);
-    return view(id);
+    return view(id, now);
   },
 
   /** Build the ad on Meta, paused. Nothing is spent until `start`. */
   async create(raw: unknown, userId: string, now = new Date()) {
     const input = parsedBoost(raw);
     const made = await SocialBoostModel.findOne({ request_id: input.request_id }).lean<SocialBoostDoc>();
-    if (made) return boostView(made);
+    if (made) return boostView(made, now);
     const { account, post } = await postOf(input);
     const config = await requireAdsConfig(account.env_entry_id);
     if (input.daily_budget > config.dailyCap) badInput(`daily_budget: the daily limit is ${config.dailyCap}`);
@@ -206,7 +206,7 @@ export const socialBoostService = {
     }
     await assertSharedBudget(String(doc._id), input);
     await buildOnMeta(doc, input, account, config, now);
-    return view(String(doc._id));
+    return view(String(doc._id), now);
   },
 
   /** The step that spends money. */
@@ -222,7 +222,7 @@ export const socialBoostService = {
       throw shown(error);
     }
     logs.server.info('social-boost', 'start', { boost: id, by: userId, daily_budget: doc.daily_budget, days: doc.days });
-    return view(id);
+    return view(id, now);
   },
 
   async pause(id: string, userId: string) {

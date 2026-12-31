@@ -210,15 +210,13 @@ describe('AppHeader', () => {
     localStorage.setItem('token', 'header-test-token');
   });
 
-  it('draws Home as the photo header: the large tagline (no logo) over the city photo, the pill, tabs and the email alert', async () => {
+  it('draws Home with the place, the bell and the tagline (no logo), the tabs and the email alert', async () => {
     renderHeader();
     await screen.findByTestId('header-home-hero');
     expect(screen.queryByRole('img', { name: 'Duncit' })).toBeNull();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Find your people');
     expect(screen.queryByTestId('greeting')).toBeNull();
-    // The city pill sits under the brand, and the city's photo is behind it all.
     expect(await screen.findByTestId('header-location')).toHaveTextContent('Delhi · North');
-    expect(screen.getByTestId('city-photo-header-photo')).toBeInTheDocument();
     // Home's own search bar is just below, so the header's search button is left out here.
     expect(screen.queryByTestId('search')).toBeNull();
     expect(screen.getByTestId('bell')).toBeInTheDocument();

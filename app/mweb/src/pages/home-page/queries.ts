@@ -4,8 +4,8 @@ import { gql } from '@apollo/client';
  * The home feed is fetched as TWO documents, not one.
  *
  * The server's Redis response cache only serves a request when EVERY top-level
- * field it selects is on the public whitelist. `clubs`, `publicHosts` and
- * `categories` are all on it — but bundling them with `pods` and `stories`,
+ * field it selects is on the public whitelist. `clubs` and
+ * `categories` are both on it — but bundling them with `pods` and `stories`,
  * which are deliberately NOT (seats and stock go stale; a story carries
  * seen_by_me), made the whole document uncacheable. So the catalogue half was
  * re-fetched from Mongo on every single home load for nothing.
@@ -35,10 +35,6 @@ export const HOME_STATIC = gql`
       is_verified
       location_id
       locality
-    }
-    publicHosts {
-      user_id
-      full_name
     }
     categories {
       id

@@ -1,14 +1,19 @@
 import { fireEvent, screen, within } from '@testing-library/react-native';
 
 import { ClubSection } from '@/components/home/ClubSection';
+import { HomeClubRails } from '@/components/home/HomeClubRails';
 import { PodCard } from '@/components/home/PodCard';
-import { PodCardRowInfo } from '@/components/home/PodCardRowInfo';
+import { PreviousPodCard } from '@/components/home/PreviousPodCard';
 import type { HomeClub, HomePod } from '@/hooks/useHomeFeed';
+import { fallbackT } from '@/i18n/fallback';
+import { clubImageUrl, clubMetaText } from '@/utils/club-format';
+import { podCardText } from '@/utils/pod-card-text';
 import { podDateLabel } from '@/utils/pod-format';
 import { renderWithProviders } from '@/utils/test-utils';
 
 jest.mock('@/hooks/useClickstreamScroll', () => ({ useClickstreamScroll: () => jest.fn() }));
 
+const PHOTO = [{ url: 'https://ik.imagekit.io/d/latte.jpg', type: 'IMAGE' }];
 const pod = {
   id: 'pod1',
   pod_id: 'p1',
@@ -24,96 +29,148 @@ const pod = {
   host_names: ['Nayela Akbar'],
   place_label: '',
   place_detail: '',
+  locality: ' Gomti Nagar ',
 } as unknown as HomePod;
-const FULL_DATE = podDateLabel(pod);
+const podWith = (over: Record<string, unknown>) => ({ ...pod, ...over }) as unknown as HomePod;
 
-describe('PodCard on a list', () => {
-  it('carries no save button in either layout — saving is on the pod details screen', () => {
-    const { unmount } = renderWithProviders(<PodCard pod={pod} />);
+const club = {
+  id: 'c1',
+  club_id: 'aesthetic',
+  club_name: 'Aesthetic Club',
+  club_feature_images_and_videos: [
+    { url: 'https://ik.imagekit.io/d/club.mp4', type: 'VIDEO' },
+    { url: 'https://ik.imagekit.io/d/club.jpg', type: 'IMAGE' },
+  ],
+  locality: 'Gomti Nagar',
+  followers_count: 86,
+  is_verified: true,
+} as unknown as HomeClub;
+const bareClub = {
+  id: 'c2',
+  club_id: 'bare',
+  club_name: 'Bare Club',
+  club_feature_images_and_videos: [],
+  locality: null,
+} as unknown as HomeClub;
+const hidden = { includeHiddenElements: true };
+
+describe('PodCard, the ticket', () => {
+  it('carries no save button — saving is on the pod details screen', () => {
+    renderWithProviders(<PodCard pod={pod} />);
     expect(screen.queryByTestId('pod-card-save-p1')).toBeNull();
     expect(screen.queryByLabelText('Save pod')).toBeNull();
-    unmount();
-    renderWithProviders(<PodCard pod={pod} layout="row" width={340} />);
-    expect(screen.queryByTestId('pod-card-save-p1')).toBeNull();
   });
 
-  it('shows the whole date over a stacked card photo', () => {
-    renderWithProviders(<PodCard pod={pod} categoryLabel="Art" />);
-    const photo = within(screen.getByTestId('pod-card-p1-photo'));
-    expect(photo.getByText(FULL_DATE)).toBeOnTheScreen();
-    expect(photo.getByText('Art')).toBeOnTheScreen();
-  });
-
-  it('gives a row card the whole date as a line beside the photo, which carries only the category', () => {
+  it('puts the category on the photo, the day and month in the date block, the time and area beside it', () => {
     const onPress = jest.fn();
-    renderWithProviders(
-      <PodCard
-        pod={pod}
-        layout="row"
-        width={340}
-        categoryLabel="Art"
-        showPlace={false}
-        onPress={onPress}
-      />,
-    );
-    expect(screen.getByTestId('pod-card-p1-date')).toHaveTextContent(FULL_DATE);
-    const photo = within(screen.getByTestId('pod-card-p1-photo'));
-    expect(photo.getByText('Art')).toBeOnTheScreen();
-    expect(photo.queryByText(FULL_DATE)).toBeNull();
+    renderWithProviders(<PodCard pod={pod} categoryLabel="Art" onPress={onPress} />);
+    expect(within(screen.getByTestId('pod-card-p1-photo')).getByText('Art')).toBeOnTheScreen();
+    expect(screen.getByTestId('pod-card-p1-date', hidden)).toHaveTextContent('13Dec');
     expect(screen.getByTestId('pod-card-p1-title')).toHaveTextContent('Loops & Lattes');
+    expect(screen.getByTestId('pod-card-p1-when')).toHaveTextContent(/^06:00 PM · Gomti Nagar$/);
     expect(screen.getByTestId('pod-card-p1-price')).toHaveTextContent('₹499');
-    expect(screen.getByText('Hosted by Nayela Akbar')).toBeOnTheScreen();
-    expect(screen.getByTestId('pod-card-p1-photo')).toHaveStyle({
-      width: Math.round((340 - 16) * 0.42),
-    });
+    expect(screen.getByTestId('pod-card-p1-spots')).toHaveTextContent(
+      '1 joining now · 23 spots left',
+    );
+    // The whole date is still what a screen reader hears.
+    expect(screen.getByTestId('pod-card-p1').props.accessibilityLabel).toContain(podDateLabel(pod));
     fireEvent.press(screen.getByTestId('pod-card-p1'));
     expect(onPress).toHaveBeenCalledTimes(1);
   });
+});
 
-  it('leaves the host line out of a row card for a pod with no host names', () => {
-    renderWithProviders(
-      <PodCard
-        pod={{ ...pod, host_names: undefined } as unknown as HomePod}
-        layout="row"
-        width={340}
-      />,
-    );
-    expect(screen.queryByText(/Hosted by/)).toBeNull();
+describe('podCardText', () => {
+  it('flags the last few seats, but not on a pod that is over or has no limit', () => {
+    expect(podCardText(podWith({ seats_taken: 19 }), fallbackT).fewLeft).toBe(true);
+    expect(podCardText(podWith({ seats_taken: 18 }), fallbackT).fewLeft).toBe(false);
+    const over = podWith({ seats_taken: 23, pod_date_time: '2020-01-01T10:00:00.000Z' });
+    expect(podCardText(over, fallbackT).fewLeft).toBe(false);
+    const unlimited = podCardText(podWith({ no_of_spots: 0, seats_taken: 4 }), fallbackT);
+    expect(unlimited).toMatchObject({ fewLeft: false, spotsText: '4' });
+  });
+
+  it('counts a full pod as taken of total, and says one spot left in the singular', () => {
+    expect(podCardText(podWith({ seats_taken: 24 }), fallbackT).spotsText).toBe('24/24');
+    expect(podCardText(podWith({ seats_taken: 23 }), fallbackT).spotsText).toBe('1 spot left');
   });
 });
 
-describe('PodCardRowInfo', () => {
-  it('shows an over pod as Completed, with no joining line and no host line', () => {
-    renderWithProviders(
-      <PodCardRowInfo
-        title="Jam"
-        price="₹10"
-        dateText="4 Nov 2026 · 07:00 PM"
-        joiningText=""
-        spotsText="Completed"
-        expired
-        subText=""
-        testIDPrefix="row"
-      />,
-    );
-    expect(screen.getByTestId('row-date')).toHaveTextContent('4 Nov 2026 · 07:00 PM');
-    expect(screen.getByTestId('row-spots')).toHaveTextContent('Completed');
-    expect(screen.queryByText(/joining/)).toBeNull();
+describe('PreviousPodCard', () => {
+  const past = { pod_date_time: '2020-01-05T09:00:00.000Z', pod_images_and_videos: PHOTO };
+
+  it('says the day and who turned up, or that it is completed', () => {
+    const attended = podWith({ ...past, attendance: { attended_seats: 5 } });
+    const { unmount } = renderWithProviders(<PreviousPodCard pod={attended} onPress={jest.fn()} />);
+    expect(screen.getByText('05 Jan · 5 Attended')).toBeOnTheScreen();
+    unmount();
+    renderWithProviders(<PreviousPodCard pod={podWith(past)} onPress={jest.fn()} />);
+    expect(screen.getByText('05 Jan · Completed')).toBeOnTheScreen();
   });
 });
 
 describe('ClubSection', () => {
-  it('lays its pods out as row cards a screen across, with no save button', () => {
-    const club = {
-      id: 'c1',
-      club_id: 'aesthetic',
-      club_name: 'Aesthetic Club',
-      locality: null,
-    } as unknown as HomeClub;
+  const pods = [1, 2, 3].map((n) =>
+    podWith({ id: `i${n}`, pod_id: `p${n}`, pod_images_and_videos: n === 1 ? PHOTO : [] }),
+  );
+
+  it("shows the club's name, area and members over its photo, its next two pods, and a link to the rest", () => {
+    const onOpenPod = jest.fn();
+    const onOpenClub = jest.fn();
     renderWithProviders(
-      <ClubSection club={club} pods={[pod]} onOpenPod={jest.fn()} onOpenClub={jest.fn()} />,
+      <ClubSection
+        club={club}
+        pods={pods}
+        onOpenPod={onOpenPod}
+        onOpenClub={onOpenClub}
+        categoryLabelOf={() => 'Creative'}
+        categoryIconOf={() => 'https://cdn.duncit/creative.png'}
+      />,
     );
-    expect(screen.getByTestId('pod-card-p1-date')).toHaveTextContent(FULL_DATE);
-    expect(screen.queryByTestId('pod-card-save-p1')).toBeNull();
+    expect(screen.getByText('Gomti Nagar · 86 Members')).toBeOnTheScreen();
+    expect(screen.getByText('Creative')).toBeOnTheScreen();
+    expect(screen.getAllByText('06:00 PM · ₹499')).toHaveLength(2);
+    expect(screen.queryByTestId('pod-card-p3')).toBeNull();
+    fireEvent.press(screen.getByTestId('pod-card-p2'));
+    expect(onOpenPod).toHaveBeenCalledWith(pods[1]);
+    fireEvent.press(
+      screen.getByRole('button', { name: 'Aesthetic Club, Open club for more pods' }),
+    );
+    fireEvent.press(
+      screen.getByRole('button', { name: 'Aesthetic Club, Gomti Nagar · 86 Members' }),
+    );
+    expect(onOpenClub).toHaveBeenCalledTimes(2);
+    expect(onOpenClub).toHaveBeenCalledWith(club);
+  });
+
+  it('is just the name on the accent for a club with no photo, area, members or category', () => {
+    renderWithProviders(
+      <ClubSection club={bareClub} pods={[]} onOpenPod={jest.fn()} onOpenClub={jest.fn()} />,
+    );
+    expect(screen.getByRole('button', { name: 'Bare Club' })).toBeOnTheScreen();
+  });
+});
+
+describe('HomeClubRails', () => {
+  it('is nothing at all while the feed has pods but no club to show', () => {
+    renderWithProviders(
+      <HomeClubRails
+        clubsWithPods={[]}
+        isEmpty={false}
+        onOpenPod={jest.fn()}
+        onOpenClub={jest.fn()}
+        onSeeAll={jest.fn()}
+      />,
+    );
+    expect(screen.queryByTestId('home-club-rails')).toBeNull();
+    expect(screen.queryByTestId('home-empty')).toBeNull();
+  });
+});
+
+describe('club-format', () => {
+  it('takes the first picture that is not a video, and joins only what the club has', () => {
+    expect(clubImageUrl(club)).toBe('https://ik.imagekit.io/d/club.jpg');
+    expect(clubImageUrl(bareClub)).toBeNull();
+    expect(clubMetaText(bareClub, fallbackT)).toBe('');
+    expect(clubMetaText({ ...bareClub, followers_count: 1 }, fallbackT)).toBe('1 Member');
   });
 });

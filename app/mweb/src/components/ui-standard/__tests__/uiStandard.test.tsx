@@ -1,43 +1,35 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { CityPhotoHeader, FeatureCard, PillCta, SectionHeader, SquareTile, UI } from '..';
+import MapOutlinedIcon from '@mui/icons-material/MapOutlined';
+import { AIRY, DateBlock, PhotoTile, SectionHeader, SquareTile, TicketEdge } from '..';
 
-describe('UI layout', () => {
-  it('keeps the standard on the 16px gutter, 24px between sections and 12px inside', () => {
-    expect([UI.gutter, UI.sectionGap, UI.innerGap].map((step) => step * 8)).toEqual([16, 20, 12]);
+describe('AIRY spacing', () => {
+  it('is 24px at the sides, 40px between sections and 16px under a title', () => {
+    expect([AIRY.gutter, AIRY.section, AIRY.cluster, AIRY.title].map((step) => step * 8)).toEqual([24, 40, 24, 16]);
   });
 });
 
-describe('FeatureCard', () => {
-  it('lays its media on the right and narrows the text so it never runs under it', () => {
-    render(
-      <FeatureCard testId="card" media={<span data-testid="art" />} minHeight={140}>
-        <h2>Host your own pod</h2>
-      </FeatureCard>,
-    );
-    expect(screen.getByTestId('card-media')).toContainElement(screen.getByTestId('art'));
-    expect(screen.getByTestId('card-media')).toHaveAttribute('aria-hidden', 'true');
-    expect(screen.getByRole('heading', { name: 'Host your own pod' }).parentElement).toHaveStyle({ maxWidth: '64%' });
+describe('PhotoTile', () => {
+  it('is one button named by its label, its photo decoration', () => {
+    const onClick = vi.fn();
+    render(<PhotoTile testId="map" label="Pods on map" icon={MapOutlinedIcon} image="map.jpg" onClick={onClick} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Pods on map' }));
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('img')).toBeNull();
+    expect(screen.getByTestId('map').querySelector('img')).toHaveAttribute('src', 'map.jpg');
   });
+});
 
-  it('draws media without an id when the card has none', () => {
+describe("a ticket's parts", () => {
+  it('keeps the date block and the tear line out of the way of a screen reader', () => {
     const { container } = render(
-      <FeatureCard media={<span data-testid="art2" />}>
-        <p>No id</p>
-      </FeatureCard>,
+      <>
+        <DateBlock day="03" month="Jan" testId="date" />
+        <TicketEdge />
+      </>,
     );
-    expect(screen.getByTestId('art2').parentElement).not.toHaveAttribute('data-testid');
-    expect(container).toHaveTextContent('No id');
-  });
-
-  it('gives the text the whole width without media, and has no media box', () => {
-    render(
-      <FeatureCard testId="plain" tinted>
-        <p>Text only</p>
-      </FeatureCard>,
-    );
-    expect(screen.queryByTestId('plain-media')).toBeNull();
-    expect(screen.getByText('Text only').parentElement).toHaveStyle({ maxWidth: '100%' });
+    expect(screen.getByTestId('date')).toHaveTextContent('03Jan');
+    expect([...container.children].every((part) => part.getAttribute('aria-hidden') === 'true')).toBe(true);
   });
 });
 
@@ -52,39 +44,6 @@ describe('SquareTile', () => {
     expect(onClick).toHaveBeenCalledTimes(1);
     rerender(<SquareTile testId="tile" label="Creative" icon={<i />} selected onClick={onClick} />);
     expect(tile).toHaveAttribute('aria-pressed', 'true');
-  });
-});
-
-describe('PillCta', () => {
-  it('names its action and fires it, in the accent or the ink tone', () => {
-    const onClick = vi.fn();
-    const { rerender } = render(<PillCta testId="cta" label="Create Pod" onClick={onClick} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Create Pod' }));
-    expect(onClick).toHaveBeenCalledTimes(1);
-    rerender(<PillCta testId="cta" tone="ink" label="See on Map" onClick={onClick} />);
-    fireEvent.click(screen.getByRole('button', { name: 'See on Map' }));
-    expect(onClick).toHaveBeenCalledTimes(2);
-  });
-});
-
-describe('CityPhotoHeader', () => {
-  it('lays the city photo behind its content, hidden from screen readers', () => {
-    render(
-      <CityPhotoHeader photoUrl="https://ik.imagekit.io/d/lucknow.jpg">
-        <span>Duncit</span>
-      </CityPhotoHeader>,
-    );
-    expect(screen.getByTestId('city-photo-header-photo')).toHaveAttribute('aria-hidden', 'true');
-    expect(screen.getByTestId('city-photo-header')).toHaveTextContent('Duncit');
-  });
-
-  it('is the plain page ground without a photo', () => {
-    render(
-      <CityPhotoHeader testId="hdr" photoUrl="">
-        <span>Duncit</span>
-      </CityPhotoHeader>,
-    );
-    expect(screen.queryByTestId('hdr-photo')).toBeNull();
   });
 });
 

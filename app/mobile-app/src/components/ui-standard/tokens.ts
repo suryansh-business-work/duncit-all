@@ -21,6 +21,21 @@ export const UI_SPACE = {
   tight: 8,
 } as const;
 
+/**
+ * Home and the pod page: one more step of air than the rest of the app, all on
+ * the 8px grid.
+ *
+ * - `gutter` the page's left/right inset.
+ * - `section` between sections; `cluster` between rows of the top group.
+ * - `title` between a section's title and its content, and between cards.
+ */
+export const AIRY_SPACE = {
+  gutter: 24,
+  section: 40,
+  cluster: 24,
+  title: 16,
+} as const;
+
 /** Corner radii: tiles 16, cards 20, pills fully round. */
 export const UI_RADIUS = {
   tile: 16,
@@ -38,19 +53,17 @@ export const UI_MOTION = {
 
 /** Control sizes: every tap target is at least 44px. */
 export const UI_SIZE = {
-  /** The search field and the round filter button. */
-  control: 52,
+  /** The search field. */
+  control: 56,
   /** The super-category switch (For You / For Your Pet): compact, still a 44px tap. */
   segmented: 44,
   /** A pill call-to-action inside a card. */
   cta: 40,
   /** A round header action (bell, avatar). */
   iconButton: 44,
-  /** A square category tile. */
-  tileWidth: 64,
-  tileHeight: 72,
-  /** The glyph inside a tile. */
-  tileGlyph: 26,
-  /** The city photo behind the Home header. */
-  heroPhotoHeight: 164,
+  /** A category tile: its icon square, and the glyph inside it. */
+  tile: 64,
+  tileGlyph: 32,
+  /** A ticket's date block. */
+  dateBlock: 48,
 } as const;

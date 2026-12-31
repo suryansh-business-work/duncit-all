@@ -18,9 +18,10 @@ vi.mock('../MarketingAskBanner', () => ({ default: () => null }));
 vi.mock('../HomeFeaturedPods', () => ({
   // The nearby total rides into the featured rail (its See-all card owns the
   // count now), and so does whether a chip/filter has narrowed the rails.
-  default: ({ pods, totalCount, filtered }: any) => (
+  default: ({ pods, totalCount, filtered, categoryIconOf }: any) => (
     <div>
       featured:{pods.length}/{totalCount}:{filtered ? 'filtered' : 'all'}
+      <i data-testid="icons">{pods.map((pod: any) => String(categoryIconOf(pod))).join(',')}</i>
     </div>
   ),
 }));
@@ -40,7 +41,7 @@ vi.mock('../../../components/ads/AdSlot', () => ({ default: () => <div>ad-slot</
 vi.mock('../ClubRecommendationRow', () => ({ default: () => <div>club-recommendation</div> }));
 vi.mock('../SomethingForYouRail', () => ({ default: () => <div>something-for-you</div> }));
 // The dark-mode category icons are their own query; useCategoryDarkIcons has its own tests.
-vi.mock('../../../hooks/useCategoryDarkIcons', () => ({ useCategoryDarkIcons: () => ({ of: () => undefined, all: () => undefined }) }));
+vi.mock('../../../hooks/useCategoryDarkIcons', () => ({ useCategoryDarkIcons: () => ({ of: (id: string) => (id === 'dark' ? 'dark.png' : undefined), all: () => undefined }) }));
 // The host card's picture is its own query too; useHostCtaImage has its own tests.
 vi.mock('../useHostCtaImage', () => ({ useHostCtaImage: () => 'https://ik.imagekit.io/d/host.png' }));
 vi.mock('../useBrandingImage', () => ({ useDiscoverCardImage: () => undefined }));
@@ -86,8 +87,8 @@ const baseReturn = () => ({
   totalPods: 3,
   ongoingPods: [{ id: 'og1' }],
   previousPods: [{ id: 'pp1' }],
-  hostNameOf: () => 'Host',
-  locations: [{ id: 'loc1', location_name: 'Lucknow' }],
+  categoryLabelOf: () => 'Art',
+  categoryOf: ({ id }: any) => (id === 'p1' ? { id: 'art', icon: 'art.png' } : null),
 });
 
 function renderPage() {
@@ -125,7 +126,7 @@ describe('HomePage', () => {
     renderPage();
     expect(screen.getByText('Happening nearby')).toBeInTheDocument();
     expect(screen.getByText('club:c1')).toBeInTheDocument();
-    expect(screen.getByText('featured:2/3:all')).toBeInTheDocument();
+    expect(screen.getByText(/^featured:2\/3:all/)).toBeInTheDocument();
     expect(screen.getByText('club-recommendation')).toBeInTheDocument();
     expect(screen.getByText('something-for-you')).toBeInTheDocument();
     expect(screen.getByText('ongoing:1')).toBeInTheDocument();
@@ -134,10 +135,11 @@ describe('HomePage', () => {
     // content present => search + filter enabled
     expect(screen.getByText('search:on')).toBeInTheDocument();
     expect(screen.getByText('filter-menu:on')).toBeInTheDocument();
-    // The Discover card names the area and city the map opens on; the host card shows its picture.
-    expect(screen.getByTestId('discover-nearby-card-place')).toHaveTextContent('zoneA, Lucknow');
-    expect(screen.getByTestId('host-cta-banner-image')).toHaveAttribute('src', 'https://ik.imagekit.io/d/host.png');
-    // The two feature cards sit right above Previous pods, below the club sections.
+    // A pod's category brings its own icon; a pod without one brings none.
+    expect(screen.getByTestId('icons')).toHaveTextContent('art.png,null');
+    // What is live now comes first, above the pods still to come.
+    expect(screen.getByText('ongoing:1').compareDocumentPosition(screen.getByTestId('icons')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // The photo tiles sit right above Previous pods, below the clubs.
     const promo = screen.getByTestId('home-promo-cards');
     expect(screen.getByText('club:c1').compareDocumentPosition(promo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(promo.compareDocumentPosition(screen.getByText('previous:1')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -148,7 +150,7 @@ describe('HomePage', () => {
     useHomeDataMock.mockReturnValue(baseReturn());
     renderPage();
     fireEvent.click(screen.getByText('select-chip'));
-    expect(screen.getByText('featured:2/3:filtered')).toBeInTheDocument();
+    expect(screen.getByText(/^featured:2\/3:filtered/)).toBeInTheDocument();
     expect(useHomeDataMock).toHaveBeenLastCalledWith(expect.objectContaining({ categoryId: 'chip-1' }));
   });
 
@@ -173,15 +175,17 @@ describe('HomePage', () => {
     fireEvent.click(screen.getByText('Happening nearby'));
     expect(navigateMock).not.toHaveBeenCalled();
 
-    fireEvent.click(screen.getByRole('button', { name: 'See all' }));
+    fireEvent.click(screen.getByTestId('happening-nearby-see-all'));
     expect(navigateMock).toHaveBeenCalledWith('/happening-nearby');
+    fireEvent.click(screen.getByTestId('home-clubs-see-all'));
+    expect(navigateMock).toHaveBeenLastCalledWith('/clubs');
   });
 
   it('invites a non-host into the become-a-host flow, with no Create pod FAB', () => {
     useHomeDataMock.mockReturnValue(baseReturn());
     renderPage();
     expect(screen.queryByTestId('home-create-pod-fab')).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Get started' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Become a host' }));
     expect(navigateMock).toHaveBeenCalledWith('/earn');
   });
 
@@ -193,7 +197,7 @@ describe('HomePage', () => {
     expect(navigateMock).toHaveBeenCalledWith('/create-pod');
 
     navigateMock.mockClear();
-    fireEvent.click(screen.getByRole('button', { name: 'Create Pod' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Host your own pod' }));
     expect(navigateMock).toHaveBeenCalledWith('/create-pod');
   });
 
@@ -204,6 +208,12 @@ describe('HomePage', () => {
     expect(navigateMock).toHaveBeenCalledWith('/earn');
   });
 
+  it('uses the dark icon of a category that has one', () => {
+    useHomeDataMock.mockReturnValue({ ...baseReturn(), categoryOf: () => ({ id: 'dark', icon: 'light.png' }) });
+    renderPage();
+    expect(screen.getByTestId('icons')).toHaveTextContent('dark.png,dark.png');
+  });
+
   it('resets an out-of-range selected category during render', () => {
     useHomeDataMock.mockReturnValue(baseReturn());
     renderPage();
@@ -212,6 +222,6 @@ describe('HomePage', () => {
     fireEvent.click(screen.getByText('select-missing'));
     expect(screen.getByText('Happening nearby')).toBeInTheDocument();
     expect(useHomeDataMock).toHaveBeenLastCalledWith(expect.objectContaining({ categoryId: '' }));
-    expect(screen.getByText('featured:2/3:all')).toBeInTheDocument();
+    expect(screen.getByText(/^featured:2\/3:all/)).toBeInTheDocument();
   });
 });

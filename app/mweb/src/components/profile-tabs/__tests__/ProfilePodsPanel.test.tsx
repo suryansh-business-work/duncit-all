@@ -76,8 +76,8 @@ describe('ProfilePodsPanel — hosted pods on someone else’s profile', () => {
   it('keeps each card within its column so a narrow profile never scrolls sideways', async () => {
     renderPanel([hostedMock([pod('p1', 'Old Jam', -3 * DAY)])]);
     const card = await screen.findByTestId('pod-card-POD-p1');
-    expect(card).toHaveStyle({ width: '268px', maxWidth: '100%' });
-    expect(getComputedStyle(card).minWidth).not.toBe('268px');
+    expect(card).toHaveStyle({ width: '304px', maxWidth: '100%' });
+    expect(getComputedStyle(card).minWidth).not.toBe('304px');
   });
 
   it('does not offer it while the host has something coming up', async () => {

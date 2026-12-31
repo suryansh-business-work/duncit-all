@@ -1,13 +1,9 @@
-import { AccessibilityInfo } from 'react-native';
-import { act, fireEvent, renderHook, screen } from '@testing-library/react-native';
+import { act, fireEvent, renderHook, screen, within } from '@testing-library/react-native';
 
 import { HomeHero } from '@/components/AppHeader/HomeHero';
-import { DiscoverNearbyCard } from '@/components/home/DiscoverNearbyCard';
 import { HappeningNearbySection } from '@/components/home/HappeningNearbySection';
 import { HomeAccountRows } from '@/components/home/HomeAccountRows';
 import { HomePromoCards } from '@/components/home/HomePromoCards';
-import { HostCtaBanner } from '@/components/home/HostCtaBanner';
-import { NearbyRadarArt } from '@/components/home/NearbyRadarArt';
 import { SuperCategoryTabs } from '@/components/SuperCategoryTabs';
 import { useBranding } from '@/hooks/useBranding';
 import { useHomeScrollTop } from '@/hooks/useHomeScrollTop';
@@ -23,7 +19,7 @@ jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({ navigate: mockNavigate }),
 }));
 jest.mock('@/hooks/useBranding');
-// The Discover card's map comes from the separate colour-theme request; each test sets it.
+// The tiles' pictures come from the separate colour-theme request; each test sets it.
 const mockAppearance: { current?: { home_discover_card_image_url?: string | null } } = {};
 jest.mock('@/hooks/useBrandingAppearance', () => ({
   useBrandingAppearance: () => mockAppearance.current,
@@ -75,112 +71,54 @@ beforeEach(() => {
   brandingWith({});
   locationsWith({});
   me.mockReturnValue({ data: { me: null } } as unknown as ReturnType<typeof useMe>);
-  jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(false);
-});
-
-describe('HostCtaBanner', () => {
-  it('asks a host to create a pod, "pod" in the accent, with the admin picture', () => {
-    const onCreatePod = jest.fn();
-    renderWithProviders(
-      <HostCtaBanner
-        isHost
-        imageUrl=" https://ik.imagekit.io/d/host.png "
-        onCreatePod={onCreatePod}
-        onBecomeHost={jest.fn()}
-      />,
-    );
-    expect(screen.getByRole('heading')).toHaveTextContent(
-      `${t('mweb.home.hostCtaLead')} ${t('mweb.home.hostCtaAccent')}`,
-    );
-    expect(screen.getByText(t('mweb.home.hostCtaSubtitle'))).toBeOnTheScreen();
-    expect(screen.getByTestId('host-cta-image', { includeHiddenElements: true })).toBeOnTheScreen();
-    fireEvent.press(screen.getByRole('button', { name: t('mweb.home.hostCtaButton') }));
-    expect(onCreatePod).toHaveBeenCalledTimes(1);
-  });
-
-  it('invites everyone else to become a host, the text taking the card without a picture', () => {
-    const onBecomeHost = jest.fn();
-    renderWithProviders(
-      <HostCtaBanner
-        isHost={false}
-        imageUrl="  "
-        onCreatePod={jest.fn()}
-        onBecomeHost={onBecomeHost}
-      />,
-    );
-    expect(
-      screen.getByRole('heading', { name: t('mweb.home.becomeHostCtaTitle') }),
-    ).toBeOnTheScreen();
-    expect(screen.getByText(t('mweb.home.becomeHostCtaSubtitle'))).toBeOnTheScreen();
-    expect(screen.queryByTestId('host-cta-image', { includeHiddenElements: true })).toBeNull();
-    fireEvent.press(screen.getByRole('button', { name: t('mweb.home.becomeHostCtaButton') }));
-    expect(onBecomeHost).toHaveBeenCalledTimes(1);
-  });
-});
-
-describe('DiscoverNearbyCard', () => {
-  it('says where you are and opens the map from "See on Map"', () => {
-    locationsWith({ zoneName: 'Gomti Nagar', cityLabel: 'Lucknow' });
-    const onPress = jest.fn();
-    renderWithProviders(<DiscoverNearbyCard onPress={onPress} />);
-    expect(screen.getByRole('heading', { name: t('discoverNearby.entryTitle') })).toBeOnTheScreen();
-    expect(screen.getByTestId('discover-nearby-where')).toHaveTextContent('Gomti Nagar, Lucknow', {
-      exact: false,
-    });
-    expect(
-      screen.getByTestId('nearby-radar-art', { includeHiddenElements: true }),
-    ).toBeOnTheScreen();
-    fireEvent.press(screen.getByRole('button', { name: t('discoverNearby.seeOnMap') }));
-    expect(onPress).toHaveBeenCalledTimes(1);
-  });
-
-  it('leaves the place line out before a city is picked', () => {
-    renderWithProviders(<DiscoverNearbyCard onPress={jest.fn()} />);
-    expect(screen.queryByTestId('discover-nearby-where')).toBeNull();
-  });
-
-  it("draws the admin's map behind the radar, trimmed, and none when it is blank or not loaded", () => {
-    mockAppearance.current = {
-      home_discover_card_image_url: ' https://ik.imagekit.io/d/map.webp ',
-    };
-    const { unmount } = renderWithProviders(<DiscoverNearbyCard onPress={jest.fn()} />);
-    const map = screen.getByTestId('nearby-radar-map', { includeHiddenElements: true });
-    expect(map.props.source).toEqual({ uri: 'https://ik.imagekit.io/d/map.webp' });
-    // Inside the art (aria-hidden), so it is never announced; the card's words say what it is.
-    expect(
-      screen.getByTestId('nearby-radar-art', { includeHiddenElements: true }),
-    ).toContainElement(map);
-    unmount();
-    mockAppearance.current = { home_discover_card_image_url: '  ' };
-    const blank = renderWithProviders(<DiscoverNearbyCard onPress={jest.fn()} />);
-    expect(screen.queryByTestId('nearby-radar-map', { includeHiddenElements: true })).toBeNull();
-    blank.unmount();
-    mockAppearance.current = undefined;
-    renderWithProviders(<DiscoverNearbyCard onPress={jest.fn()} />);
-    expect(screen.queryByTestId('nearby-radar-map', { includeHiddenElements: true })).toBeNull();
-  });
-});
-
-describe('NearbyRadarArt', () => {
-  it('keeps the pulse still when the device asks for less motion', async () => {
-    jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(true);
-    renderWithProviders(<NearbyRadarArt />);
-    await act(async () => {});
-    expect(
-      screen.getByTestId('nearby-radar-pulse', { includeHiddenElements: true }),
-    ).toBeOnTheScreen();
-  });
 });
 
 describe('HomePromoCards', () => {
-  it('puts the host card and the Discover card together, the Discover pill opening the map', () => {
+  const sourceOf = (testID: string) =>
+    within(screen.getByTestId(testID))
+      .UNSAFE_getAllByProps({ accessibilityRole: 'image' })
+      .map((node) => node.props.source)
+      .find(Boolean);
+
+  it('leads to the map, to pod creation for a host, and to the Earn hub', () => {
     const onCreatePod = jest.fn();
+    const onOpenEarn = jest.fn();
     renderWithProviders(
-      <HomePromoCards isHost onCreatePod={onCreatePod} onBecomeHost={jest.fn()} />,
+      <HomePromoCards isHost onCreatePod={onCreatePod} onOpenEarn={onOpenEarn} />,
     );
-    expect(screen.getByTestId('host-cta-banner')).toBeOnTheScreen();
-    fireEvent.press(screen.getByRole('button', { name: t('discoverNearby.seeOnMap') }));
+    expect(screen.getByRole('heading', { name: t('mweb.home.doMore') })).toBeOnTheScreen();
+    fireEvent.press(screen.getByRole('button', { name: t('discoverNearby.entryTitle') }));
     expect(mockNavigate).toHaveBeenCalledWith('DiscoverNearby');
+    fireEvent.press(screen.getByRole('button', { name: t('mweb.home.hostCtaTitle') }));
+    expect(onCreatePod).toHaveBeenCalledTimes(1);
+    fireEvent.press(screen.getByRole('button', { name: t('mweb.meta.earn.title') }));
+    expect(onOpenEarn).toHaveBeenCalledTimes(1);
+  });
+
+  it('invites everyone else to become a host, through the Earn hub', () => {
+    const onOpenEarn = jest.fn();
+    renderWithProviders(
+      <HomePromoCards isHost={false} onCreatePod={jest.fn()} onOpenEarn={onOpenEarn} />,
+    );
+    fireEvent.press(screen.getByRole('button', { name: t('mweb.home.becomeHostCtaTitle') }));
+    expect(onOpenEarn).toHaveBeenCalledTimes(1);
+  });
+
+  it("draws the admin's picture, trimmed, and the app's own when it is blank or not loaded", () => {
+    mockAppearance.current = {
+      home_discover_card_image_url: ' https://ik.imagekit.io/d/map.webp ',
+    };
+    const props = { isHost: true, onCreatePod: jest.fn(), onOpenEarn: jest.fn() };
+    const { unmount } = renderWithProviders(<HomePromoCards {...props} />);
+    expect(sourceOf('discover-nearby-open')).toEqual({ uri: 'https://ik.imagekit.io/d/map.webp' });
+    unmount();
+    mockAppearance.current = { home_discover_card_image_url: '  ' };
+    const blank = renderWithProviders(<HomePromoCards {...props} />);
+    expect(sourceOf('discover-nearby-open')).not.toHaveProperty('uri', '');
+    blank.unmount();
+    mockAppearance.current = undefined;
+    renderWithProviders(<HomePromoCards {...props} />);
+    expect(sourceOf('host-cta-button')).toBeTruthy();
   });
 });
 
@@ -200,25 +138,19 @@ describe('HappeningNearbySection', () => {
 });
 
 describe('HomeHero', () => {
-  it('shows the tagline as a large headline, with no logo or name, over the selected city photo, with the bell, avatar and city pill', () => {
+  it('shows the place, the bell and the avatar in one row with the tagline under it, and no logo', () => {
     brandingWith({
       app_name: 'Duncit',
       home_header_tagline: 'Digitally Uniting Community In Town',
     });
-    locationsWith({
-      selectedId: 'lko',
-      cityLabel: 'Lucknow',
-      locations: [{ id: 'lko', location_image: 'https://ik.imagekit.io/d/lucknow.jpg' }] as never,
-    });
+    locationsWith({ selectedId: 'lko', cityLabel: 'Lucknow', zoneName: 'Gomti Nagar' });
     const onOpenLocation = jest.fn();
     renderWithProviders(<HomeHero onOpenLocation={onOpenLocation} />);
     expect(screen.getByRole('heading', { name: 'Digitally Uniting Community In Town' })).toBe(
       screen.getByTestId('home-hero-tagline'),
     );
     expect(screen.queryByText('Duncit')).toBeNull();
-    expect(
-      screen.getByTestId('home-hero-photo', { includeHiddenElements: true }),
-    ).toBeOnTheScreen();
+    expect(screen.getByText('Lucknow · Gomti Nagar')).toBeOnTheScreen();
     expect(screen.getByTestId('bell-stub')).toBeOnTheScreen();
     expect(screen.getByTestId('avatar-stub')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('header-location'));
@@ -230,7 +162,6 @@ describe('HomeHero', () => {
     renderWithProviders(<HomeHero onOpenLocation={jest.fn()} />);
     expect(screen.queryByTestId('home-hero-tagline')).toBeNull();
     expect(screen.queryByText('Duncit')).toBeNull();
-    expect(screen.queryByTestId('home-hero-photo', { includeHiddenElements: true })).toBeNull();
   });
 
   it('draws no headline before branding has loaded', () => {
@@ -261,6 +192,25 @@ describe('SuperCategoryTabs', () => {
       'pets',
     );
     expect(screen.queryByTestId('super-cat-kids-icon')).toBeNull();
+    fireEvent.press(screen.getByTestId('super-cat-for-your-pet'));
+    expect(select).toHaveBeenCalledWith('for-your-pet');
+  });
+
+  it('is the names alone on Home, saying which one you are in', () => {
+    const select = jest.fn();
+    superCats.mockReturnValue({
+      superCats: [
+        { id: '1', slug: 'for-you', name: 'For You', icon: '' },
+        { id: '2', slug: 'for-your-pet', name: 'For Your Pet', icon: '' },
+      ],
+      selectedSlug: 'for-you',
+      select,
+      isLoading: false,
+    } as unknown as ReturnType<typeof useSuperCategories>);
+    renderWithProviders(<SuperCategoryTabs large />);
+    expect(screen.getByRole('tab', { name: 'For You' }).props['aria-selected']).toBe(true);
+    expect(screen.getByRole('tab', { name: 'For Your Pet' }).props['aria-selected']).toBe(false);
+    expect(screen.UNSAFE_queryByProps({ testID: 'super-cat-for-you-icon' })).toBeNull();
     fireEvent.press(screen.getByTestId('super-cat-for-your-pet'));
     expect(select).toHaveBeenCalledWith('for-your-pet');
   });

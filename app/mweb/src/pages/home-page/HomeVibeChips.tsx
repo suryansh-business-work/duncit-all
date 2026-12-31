@@ -4,6 +4,7 @@ import AppsRoundedIcon from '@mui/icons-material/AppsRounded';
 import CategoryOutlinedIcon from '@mui/icons-material/CategoryOutlined';
 import { renderSuperCategoryMark } from '../../components/app-header/superCategoryIcon';
 import type { CategoryDarkIcons } from '../../hooks/useCategoryDarkIcons';
+import { AIRY } from '../../components/ui-standard';
 import { useTranslation } from '../../i18n/useTranslation';
 import HomeRail from './HomeRail';
 import VibeTab from './VibeTab';
@@ -36,8 +37,13 @@ interface HomeVibeChipsProps {
 
 const NO_DARK_ICONS: CategoryDarkIcons = { of: () => undefined, all: () => undefined };
 
-/** A tile's icon: the design standard's 26px mark. */
-const MARK_SIZE = 26;
+/** A category picture inside a tile: the admin's icons carry their own margin,
+ * so the picture nearly fills the tile. A glyph has none. */
+const PICTURE_SIZE = 56;
+const GLYPH_SIZE = 32;
+const isPicture = (icon?: string | null) => /^(https?:|data:|\/)/i.test(icon?.trim() ?? '');
+const tileMark = (icon?: string | null) =>
+  renderSuperCategoryMark(icon, isPicture(icon) ? PICTURE_SIZE : GLYPH_SIZE);
 /** A sub-category pill's icon circle — smaller, to sit inside the 32px pill. */
 const SUB_CIRCLE = 20;
 const SUB_MARK_SIZE = 14;
@@ -92,7 +98,7 @@ function VibeChip({ testId, label, icon, selected, onClick }: Readonly<VibeChipP
   );
 }
 
-/** The vibe row — top-level categories as icon pills (with a leading "All");
+/** The vibe row — top-level categories as icon tiles (with a leading "All");
  * the selected category's sub-categories appear as smaller pills directly
  * below. Native twin: HomeVibeChips. */
 export default function HomeVibeChips({
@@ -110,16 +116,16 @@ export default function HomeVibeChips({
   const activeCategory =
     categories.find((c) => c.id === selectedId || c.subs.some((s) => s.id === selectedId)) ?? null;
   const subs = activeCategory?.subs ?? [];
-  const allMark = renderSuperCategoryMark(darkIcons.all(selectedId === '') ?? allIcon, MARK_SIZE) ?? (
-    <AppsRoundedIcon sx={{ fontSize: MARK_SIZE }} />
+  const allMark = tileMark(darkIcons.all(selectedId === '') ?? allIcon) ?? (
+    <AppsRoundedIcon sx={{ fontSize: GLYPH_SIZE }} />
   );
 
   return (
-    <Stack spacing={1.25}>
+    <Stack spacing={AIRY.title}>
       {action && <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>{action}</Box>}
 
       {hasCategories && (
-        <HomeRail gap={1} arrows={false}>
+        <HomeRail arrows={false}>
           <VibeTab
             testId="vibe-chip-all"
             label={t('mweb.home.vibeAll')}
@@ -129,8 +135,8 @@ export default function HomeVibeChips({
           />
           {categories.map((category) => {
             const selected = category.id === selectedId || category.subs.some((s) => s.id === selectedId);
-            const mark = renderSuperCategoryMark(darkIcons.of(category.id, selected) ?? category.icon, MARK_SIZE) ?? (
-              <CategoryOutlinedIcon sx={{ fontSize: MARK_SIZE }} />
+            const mark = tileMark(darkIcons.of(category.id, selected) ?? category.icon) ?? (
+              <CategoryOutlinedIcon sx={{ fontSize: GLYPH_SIZE }} />
             );
             const chipTestId = `vibe-chip-${category.id}`;
             return (

@@ -8,11 +8,11 @@ import type { ReactNode } from 'react';
 import ClubSection from '../ClubSection';
 import HomeFeaturedPods from '../HomeFeaturedPods';
 import HomeNearbySection from '../HomeNearbySection';
+import HomeSkeleton from '../HomeSkeleton';
 import HomePromoCards from '../HomePromoCards';
 import HomeRoute from '../HomeRoute';
 import PodCard from '../PodCard';
-import PodCardInfo from '../PodCardInfo';
-import PodCardRowInfo from '../PodCardRowInfo';
+import PreviousPodCard from '../PreviousPodCard';
 import { fallbackT } from '../../../i18n/fallback';
 import { formatDateTime } from '../../../utils/dateFormat';
 
@@ -135,37 +135,43 @@ describe('PodCard', () => {
     expect(spots()).toBe('0');
   });
 
-  it('shows Free for a free pod, the host line, and a dash for a pod with no date', () => {
-    wrap(<PodCard pod={pod({ pod_type: 'FREE', pod_date_time: null })} hostName="Asha" onOpen={vi.fn()} />);
+  it('shows Free for a free pod, and a dash for a pod with no date', () => {
+    wrap(<PodCard pod={pod({ pod_type: 'FREE', pod_date_time: null })} onOpen={vi.fn()} />);
     expect(screen.getByTestId('pod-card-DUN-1-price')).toHaveTextContent(fallbackT('mweb.slots.free'));
-    expect(screen.getByTestId('pod-card-DUN-1')).toHaveTextContent('Asha');
     expect(screen.getByTestId('pod-card-DUN-1')).toHaveAttribute('aria-label', expect.stringContaining('—'));
   });
 
-  it('carries no save button in either layout — saving is on the pod details page', () => {
-    const { unmount } = wrap(<PodCard pod={pod()} onOpen={vi.fn()} />);
-    expect(screen.getAllByRole('button')).toEqual([screen.getByTestId('pod-card-DUN-1')]);
-    unmount();
-    wrap(<PodCard pod={pod()} layout="row" onOpen={vi.fn()} />);
+  it('carries no save button — saving is on the pod details page', () => {
+    wrap(<PodCard pod={pod()} onOpen={vi.fn()} />);
     expect(screen.getAllByRole('button')).toEqual([screen.getByTestId('pod-card-DUN-1')]);
   });
 
-  it('shows the whole date on a stacked card, over its photo', () => {
-    wrap(<PodCard pod={pod()} categoryLabel="Art" onOpen={vi.fn()} />);
+  it('puts the category and its icon on the photo, the date in its block, the time, place and area beside it', () => {
+    const at = { place_label: 'Studio 7', place_detail: 'MG Road', locality: ' Gomti Nagar ' };
+    const { unmount } = wrap(
+      <PodCard pod={pod(at)} categoryLabel="Art" categoryIcon="https://ik.imagekit.io/d/art.png" onOpen={vi.fn()} />,
+    );
     const photo = screen.getByTestId('pod-card-DUN-1-photo');
-    expect(photo).toHaveTextContent(formatDateTime('2099-08-23T09:00:00.000Z'));
-    expect(photo).toHaveTextContent('Art');
+    expect(photo).toHaveTextContent(/^Art$/);
+    expect(photo.querySelector('img')).toHaveAttribute('src', 'https://ik.imagekit.io/d/art.png');
+    expect(screen.getByTestId('pod-card-DUN-1-date')).toHaveTextContent('23Aug');
+    expect(screen.getByTestId('pod-card-DUN-1-when')).toHaveTextContent(/ · Studio 7 - MG Road · Gomti Nagar$/);
+    // The whole date is still what a screen reader hears.
+    expect(screen.getByTestId('pod-card-DUN-1')).toHaveAttribute(
+      'aria-label',
+      expect.stringContaining(formatDateTime('2099-08-23T09:00:00.000Z')),
+    );
+    unmount();
+    wrap(<PodCard pod={pod(at)} showPlace={false} onOpen={vi.fn()} />);
+    expect(screen.getByTestId('pod-card-DUN-1-when')).not.toHaveTextContent('Studio 7');
   });
 
-  it('gives a row card the whole date as a line beside the photo, which carries only the category', () => {
-    wrap(<PodCard pod={pod()} layout="row" categoryLabel="Art" hostName="Nayela" onOpen={vi.fn()} />);
-    const full = formatDateTime('2099-08-23T09:00:00.000Z');
-    expect(screen.getByTestId('pod-card-DUN-1-date')).toHaveTextContent(full);
-    expect(screen.getByTestId('pod-card-DUN-1-photo')).toHaveTextContent(/^Art$/);
-    expect(screen.getByTestId('pod-card-DUN-1-title')).toHaveTextContent('Sunday Badminton');
-    expect(screen.getByTestId('pod-card-DUN-1-price')).toHaveTextContent('250');
-    expect(screen.getByTestId('pod-card-DUN-1-spots')).toHaveTextContent(fallbackT('mweb.home.joiningNow', { count: 7 }));
-    expect(screen.getByTestId('pod-card-DUN-1')).toHaveTextContent('Nayela');
+  it('makes the last few seats stand out', () => {
+    const { unmount } = wrap(<PodCard pod={pod({ seats_taken: 3 })} onOpen={vi.fn()} />);
+    expect(screen.getByText(fallbackT('mweb.home.spotsLeftMany', { count: 5 }))).toHaveStyle({ fontWeight: 600 });
+    unmount();
+    wrap(<PodCard pod={pod({ seats_taken: 2 })} onOpen={vi.fn()} />);
+    expect(screen.getByText(fallbackT('mweb.home.spotsLeftMany', { count: 6 }))).not.toHaveStyle({ fontWeight: 600 });
   });
 
   it('opens with Enter or Space, and ignores other keys', () => {
@@ -180,65 +186,52 @@ describe('PodCard', () => {
   });
 });
 
-describe('PodCardInfo', () => {
-  it('addresses its parts by test id only when the card gave a prefix', () => {
-    const { container, unmount } = render(
-      <PodCardInfo title="Jam" price="₹10" joiningText="2 joining" spotsText="3 left" subText="Pune" locality={null} />
-    );
-    expect(container.querySelector('[data-testid$="-title"]')).toBeNull();
-    expect(screen.getByText('2 joining')).toBeInTheDocument();
-    expect(screen.getByText('Pune')).toBeInTheDocument();
+describe('PreviousPodCard', () => {
+  const past = { pod_date_time: '2020-01-05T09:00:00.000Z' };
+
+  it('says the day and who turned up, or that it is completed, and opens the pod', () => {
+    const onOpen = vi.fn();
+    const { unmount } = wrap(<PreviousPodCard pod={pod({ ...past, attendance: { attended_seats: 5 } })} onOpen={onOpen} />);
+    expect(screen.getByText(`05 Jan · ${fallbackT('mweb.home.attendedCount', { count: 5 })}`)).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('pod-card-DUN-1'));
+    expect(onOpen).toHaveBeenCalledTimes(1);
     unmount();
-    render(<PodCardInfo title="Jam" price="₹10" joiningText="" spotsText="3 left" subText="" locality={null} testIdPrefix="card" />);
-    expect(screen.getByTestId('card-title')).toHaveTextContent('Jam');
-    expect(screen.getByTestId('card-price')).toHaveTextContent('₹10');
-    expect(screen.getByTestId('card-spots')).toHaveTextContent('3 left');
+    wrap(<PreviousPodCard pod={pod(past)} onOpen={onOpen} />);
+    expect(screen.getByText(`05 Jan · ${fallbackT('mweb.home.podCompleted')}`)).toBeInTheDocument();
   });
 });
 
-describe('PodCardRowInfo', () => {
-  it('shows an over pod as Completed with the attended icon, and no host line without one', () => {
-    render(
-      <PodCardRowInfo
-        title="Jam"
-        price="₹10"
-        dateText="4 Nov 2026 · 07:00 PM"
-        joiningText=""
-        spotsText="Completed"
-        expired
-        subText=""
-        testIdPrefix="row"
-      />
+describe('ClubSection', () => {
+  const club = {
+    id: 'c1',
+    club_id: 'runners',
+    club_name: 'Runners',
+    locality: 'Gomti Nagar',
+    followers_count: 86,
+    is_verified: true,
+    club_feature_images_and_videos: [{ url: 'run.jpg', type: 'IMAGE' }],
+  };
+  const pods = [1, 2, 3].map((n) => pod({ id: `p${n}`, pod_id: `DUN-${n}` }));
+
+  it("shows the club's name, area and members over its photo, and only its next two pods", () => {
+    wrap(
+      <ClubSection club={club} clubPods={pods} categoryLabelOf={() => 'Sports'} categoryIconOf={() => 'https://d/s.png'} />,
     );
-    expect(screen.getByTestId('row-date')).toHaveTextContent('4 Nov 2026 · 07:00 PM');
-    expect(screen.getByTestId('row-spots')).toHaveTextContent(/^Completed$/);
-    expect(screen.getByTestId('EventAvailableOutlinedIcon')).toBeInTheDocument();
-    expect(screen.queryByTestId('GroupOutlinedIcon')).toBeNull();
-    expect(screen.getByTestId('row-title').parentElement?.childElementCount).toBe(3);
+    const cover = screen.getByTestId('club-section-runners-see-all');
+    expect(cover).toHaveTextContent(`Gomti Nagar · ${fallbackT('mweb.home.membersMany', { count: 86 })}`);
+    expect(cover).toHaveTextContent('Sports');
+    expect(cover.querySelector('img')).toHaveAttribute('src', 'run.jpg');
+    expect(screen.getByTitle(fallbackT('mweb.explore.verifiedClub'))).toBeInTheDocument();
+    expect(screen.getByTestId('pod-card-DUN-2')).toBeInTheDocument();
+    expect(screen.queryByTestId('pod-card-DUN-3')).toBeNull();
+    fireEvent.click(screen.getByTestId('pod-card-DUN-2'));
+    expect(h.openPod).toHaveBeenCalledWith(expect.any(Function), pods[1]);
   });
-});
 
-describe('ClubSection pills and see all', () => {
-  const club = { id: 'c1', club_id: 'runners', club_name: 'Runners', locality: null };
-
-  it('shows the category pill the page asks for on each card, and opens the club from See all', () => {
-    const categoryLabelOf = vi.fn(() => 'Sports');
-    wrap(<ClubSection club={club} clubPods={[pod()]} hostNameOf={() => null} categoryLabelOf={categoryLabelOf} />);
-    expect(categoryLabelOf).toHaveBeenCalled();
-    expect(screen.getByText('Sports')).toBeInTheDocument();
-    fireEvent.click(screen.getByTestId('club-section-runners-see-all'));
+  it.each(['see-all', 'more'])('opens the club from its %s', (part) => {
+    wrap(<ClubSection club={club} clubPods={pods.slice(0, 1)} />);
+    fireEvent.click(screen.getByTestId(`club-section-runners-${part}`));
     expect(screen.getByTestId('where').textContent).toContain('runners');
-  });
-
-  it('lays its pods out as row cards with no save button', () => {
-    wrap(<ClubSection club={club} clubPods={[pod()]} hostNameOf={() => null} />);
-    expect(screen.getByTestId('pod-card-DUN-1-date')).toBeInTheDocument();
-    expect(screen.queryByTestId('pod-card-save-DUN-1')).toBeNull();
-  });
-
-  it('shows the empty card for a club with no upcoming pods', () => {
-    wrap(<ClubSection club={club} clubPods={[]} hostNameOf={() => null} />);
-    expect(screen.getByTestId('club-section-runners-empty')).toBeInTheDocument();
   });
 });
 
@@ -247,8 +240,8 @@ describe('HomeFeaturedPods see all', () => {
     const { container, unmount } = wrap(<HomeFeaturedPods pods={[]} totalCount={0} filtered={false} />);
     expect(container.querySelector('[data-testid="home-featured-pods-rail"]')).toBeNull();
     unmount();
-    wrap(<HomeFeaturedPods pods={[pod()]} totalCount={1} filtered={false} categoryLabelOf={() => 'Sports'} />);
-    expect(screen.getByText('Sports')).toBeInTheDocument();
+    wrap(<HomeFeaturedPods pods={[pod()]} totalCount={1} filtered={false} categoryLabelOf={() => 'Sports'} categoryIconOf={() => 'https://d/s.png'} />);
+    expect(screen.getByText('Sports').parentElement?.querySelector('img')).toHaveAttribute('src', 'https://d/s.png');
     expect(screen.queryByTestId('pod-card-save-DUN-1')).toBeNull();
   });
 
@@ -268,7 +261,6 @@ describe('HomeNearbySection', () => {
     const { container } = wrap(<HomeNearbySection pods={[]} totalCount={0} filtered={false} />);
     expect(container.querySelector('[data-tour="home-pods"]')).toBeNull();
     expect(screen.queryByTestId('happening-nearby-header')).toBeNull();
-    expect(screen.queryByTestId('discover-nearby-card')).toBeNull();
   });
 
   it('shows the title over the rail, and the title opens the full list', () => {
@@ -280,19 +272,14 @@ describe('HomeNearbySection', () => {
 });
 
 describe('HomePromoCards', () => {
-  it('shows the host card, then the Discover card with its place line', () => {
-    wrap(<HomePromoCards isHost placeLabel="Gomti Nagar, Lucknow" />);
-    const host = screen.getByTestId('host-cta-banner');
-    const discover = screen.getByTestId('discover-nearby-card');
-    expect(host.compareDocumentPosition(discover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(discover).toHaveTextContent(fallbackT('discoverNearby.entryTitle'));
-    expect(screen.getByTestId('discover-nearby-card-place')).toHaveTextContent('Gomti Nagar, Lucknow');
-  });
-
-  it('opens Discover pods near you from its card', () => {
-    wrap(<HomePromoCards isHost={false} />);
-    fireEvent.click(screen.getByRole('button', { name: fallbackT('discoverNearby.seeOnMap') }));
+  it('opens the map, and the Earn hub', () => {
+    const { unmount } = wrap(<HomePromoCards isHost={false} />);
+    fireEvent.click(screen.getByRole('button', { name: fallbackT('discoverNearby.entryTitle') }));
     expect(screen.getByTestId('where')).toHaveTextContent(/^\/discover-nearby$/);
+    unmount();
+    wrap(<HomePromoCards isHost />);
+    fireEvent.click(screen.getByRole('button', { name: fallbackT('mweb.meta.earn.title') }));
+    expect(screen.getByTestId('where')).toHaveTextContent(/^\/earn$/);
   });
 
   it('sends a host to Create Pod', () => {
@@ -305,6 +292,13 @@ describe('HomePromoCards', () => {
     wrap(<HomePromoCards isHost={false} />);
     fireEvent.click(screen.getByTestId('host-cta-banner-button'));
     expect(screen.getByTestId('where')).toHaveTextContent(/^\/earn$/);
+  });
+});
+
+describe('HomeSkeleton', () => {
+  it('is one busy region with a name while the first load runs', () => {
+    render(<HomeSkeleton />);
+    expect(screen.getByRole('progressbar', { name: fallbackT('mweb.a11y.loading') })).toHaveAttribute('aria-busy', 'true');
   });
 });
 

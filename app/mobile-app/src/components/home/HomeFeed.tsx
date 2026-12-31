@@ -12,7 +12,6 @@ import { RefreshScrollView } from '@/components/PullToRefresh';
 
 import { useBottomNavSpace } from '@/hooks/useBottomNavSpace';
 import { useBranding } from '@/hooks/useBranding';
-import { useBrandingAppearance } from '@/hooks/useBrandingAppearance';
 import { useCategoryDarkIcons } from '@/hooks/useCategoryDarkIcons';
 import { useClickstreamScroll } from '@/hooks/useClickstreamScroll';
 import { useDetailNav } from '@/hooks/useDetailNav';
@@ -23,13 +22,12 @@ import { useMe } from '@/hooks/useMe';
 import { AdSlot } from '@/components/ads/AdSlot';
 import { ClubRecommendationRow } from '@/components/home/ClubRecommendationRow';
 import { CreatePodFab } from '@/components/home/CreatePodFab';
-import { EarnHomeCard } from '@/components/home/EarnHomeCard';
 import { HappeningNearbySection } from '@/components/home/HappeningNearbySection';
 import { HomeClubRails } from '@/components/home/HomeClubRails';
 import { HomeAccountRows } from '@/components/home/HomeAccountRows';
 import { HomeFilterSheet } from '@/components/home/HomeFilterSheet';
 import { HomePromoCards } from '@/components/home/HomePromoCards';
-import { UI_SPACE } from '@/components/ui-standard';
+import { AIRY_SPACE } from '@/components/ui-standard';
 import { HomeSearchRow } from '@/components/home/HomeSearchRow';
 import { HomeVibeChips } from '@/components/home/HomeVibeChips';
 import { OngoingPodsRail } from '@/components/home/OngoingPodsRail';
@@ -41,14 +39,13 @@ import {
 import { DEFAULT_HOME_FILTERS, activeFilterCount, type HomeFilters } from '@/utils/home-filters';
 
 /** Scrollable home body (mWeb's HomePage): the search row, stories and category
- * tiles as one cluster, then the pod sections, with the two feature cards
- * right above Previous pods. */
+ * tiles as one cluster, then what is live, nearby, the clubs, and the photo
+ * tiles right above Previous pods. */
 export function HomeFeed() {
   const [selectedCategoryId, setSelectedCategoryId] = useState('');
   const [filters, setFilters] = useState<HomeFilters>(DEFAULT_HOME_FILTERS);
   const [filterOpen, setFilterOpen] = useState(false);
   const { data: brandingData } = useBranding();
-  const appearance = useBrandingAppearance();
   const darkIcons = useCategoryDarkIcons();
   const showAllVibes = brandingData?.branding.home_show_all_vibe_categories ?? false;
   const {
@@ -63,7 +60,12 @@ export function HomeFeed() {
     previousPods,
     totalPods,
     categoryLabelOf,
+    categoryOf,
   } = useHomeFeed(selectedCategoryId, filters, showAllVibes);
+  const categoryIconOf = (pod: HomePod) => {
+    const category = categoryOf(pod);
+    return category ? (darkIcons.of(category.id) ?? category.icon) : null;
+  };
   // A chip/filter narrows the rails (the full lists are unfiltered: See-all drops its count).
   const railsFiltered =
     Boolean(selectedCategoryId) || filters.price !== 'ALL' || filters.date !== 'ALL';
@@ -93,10 +95,9 @@ export function HomeFeed() {
         onScroll={onFeedScroll}
         scrollEventThrottle={120}
       >
-        {/* The Home standard: 16px gutter (rows pad themselves), 12px in a cluster, 20px between sections; the
-            tabs above already end 12px over the search bar. */}
-        <YStack gap={UI_SPACE.section} paddingBottom={bottomSpace} testID="home-feed">
-          <YStack gap={UI_SPACE.cluster}>
+        {/* The airy spacing: 24 gutter (rows pad themselves), 24 in the top cluster, 40 between sections. */}
+        <YStack gap={AIRY_SPACE.section} paddingBottom={bottomSpace} testID="home-feed">
+          <YStack gap={AIRY_SPACE.cluster}>
             <Reveal index={0}>
               <HomeSearchRow
                 filterCount={activeFilterCount(filters, selectedCategoryId)}
@@ -118,6 +119,7 @@ export function HomeFeed() {
               </TourAnchor>
             </Reveal>
           </YStack>
+          <OngoingPodsRail pods={ongoingPods} onOpenPod={openFeedPod} />
           <HappeningNearbySection
             pods={featuredPods}
             totalCount={totalPods}
@@ -125,25 +127,25 @@ export function HomeFeed() {
             onSeeAll={openHappeningNearby}
             onOpenPod={openFeedPod}
             categoryLabelOf={categoryLabelOf}
-          />
-          <OngoingPodsRail pods={ongoingPods} onOpenPod={openFeedPod} />
-          <ClubRecommendationRow
-            clubs={clubsWithPods.map((entry) => entry.club)}
-            onOpenClub={(club) => openClub(club.club_id)}
+            categoryIconOf={categoryIconOf}
           />
           <HomeClubRails
             clubsWithPods={clubsWithPods}
             isEmpty={isEmpty}
             onOpenPod={openFeedPod}
             onOpenClub={(c) => openClub(c.club_id)}
+            onSeeAll={() => navigation.navigate('Home', { screen: 'Clubs' })}
             categoryLabelOf={categoryLabelOf}
+            categoryIconOf={categoryIconOf}
           />
-          <EarnHomeCard onOpen={() => navigation.navigate('Earn')} />
+          <ClubRecommendationRow
+            clubs={clubsWithPods.map((entry) => entry.club)}
+            onOpenClub={(club) => openClub(club.club_id)}
+          />
           <HomePromoCards
             isHost={isHost}
-            hostImageUrl={appearance?.home_host_cta_image_url}
             onCreatePod={() => navigation.navigate('CreatePod')}
-            onBecomeHost={() => navigation.navigate('Earn')}
+            onOpenEarn={() => navigation.navigate('Earn')}
           />
           <Reveal index={5}>
             <PreviousPodsRail
@@ -153,10 +155,10 @@ export function HomeFeed() {
               onOpenPod={openFeedPod}
             />
           </Reveal>
-          {/* No Reveal: an empty wrapper would still take a 24px gap. */}
+          {/* No Reveal: an empty wrapper would still take a section's gap. */}
           <SomethingForYouRail onOpen={openSomethingForYouTarget} />
           <Reveal index={7}>
-            <YStack paddingHorizontal={16}>
+            <YStack paddingHorizontal={AIRY_SPACE.gutter}>
               <AdSlot position="HOME_BOTTOM" variant="banner" />
             </YStack>
           </Reveal>

@@ -37,22 +37,23 @@ export default function HomeSearch({ disabled }: Readonly<Props>) {
       }}
       sx={{
         '& .MuiOutlinedInput-root': {
-          height: 52,
+          height: 56,
           borderRadius: 999,
-          pl: '18px',
+          pl: 2,
+          pr: 8,
           bgcolor: 'background.paper',
           cursor: disabled ? 'default' : 'pointer',
         },
         '& .MuiOutlinedInput-notchedOutline, & .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline':
           { borderColor: 'var(--duncit-card-border)' },
-        '& .MuiOutlinedInput-input': { cursor: 'inherit', fontSize: 14 },
+        '& .MuiOutlinedInput-input': { cursor: 'inherit', fontSize: 16, pl: 1 },
         '& .MuiOutlinedInput-input::placeholder': { color: 'text.secondary', opacity: 1 },
       }}
       slotProps={{
         input: {
           startAdornment: (
             <InputAdornment position="start">
-              <SearchIcon sx={{ fontSize: 22, color: 'text.secondary' }} />
+              <SearchIcon sx={{ fontSize: 24, color: 'text.secondary' }} />
             </InputAdornment>
           ),
         },

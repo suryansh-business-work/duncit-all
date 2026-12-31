@@ -116,7 +116,7 @@ describe('HappeningNearbyPage', () => {
     expect(screen.getByText('No live pods around you right now.')).toBeInTheDocument();
   });
 
-  it('renders a pod card per pod with its host name and navigates on open', () => {
+  it('renders a pod card per pod and navigates on open', () => {
     setHome({
       nearbyPods: [
         { id: '1', pod_id: 'P1', club_slug: 'club-a' },
@@ -126,7 +126,7 @@ describe('HappeningNearbyPage', () => {
     renderPage();
     const cards = screen.getAllByTestId('pod-card');
     expect(cards).toHaveLength(2);
-    expect(cards[0]).toHaveTextContent('P1 · host-of-P1');
+    expect(cards[0]).toHaveTextContent('P1');
     fireEvent.click(cards[0]);
     expect(navigate).toHaveBeenCalledWith('/club/club-a/pod/P1');
   });

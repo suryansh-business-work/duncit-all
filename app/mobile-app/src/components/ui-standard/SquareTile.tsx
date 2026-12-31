@@ -2,21 +2,21 @@ import type { ReactNode } from 'react';
 import { Text, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
-import { UI_RADIUS, UI_SIZE } from './tokens';
+import { UI_SIZE } from './tokens';
 
 interface Props {
   testID: string;
   label: string;
-  /** The glyph above the label; the caller tints it ($onPrimary when selected, else $color). */
+  /** The glyph on the tile; the caller tints it ($onPrimary when selected, else $accent). */
   icon: ReactNode;
   selected: boolean;
   onPress: () => void;
 }
 
 /**
- * The standard's square tile for a rail of choices (Home's categories): the
- * icon above a one-line label; selected = the accent fill. A toggle button for
- * screen readers. mWeb twin: the Home `.vibe` tile.
+ * The standard's tile for a rail of choices (Home's categories): the icon on a
+ * rounded square, its one-line label under it; selected = the accent fill. A
+ * toggle button for screen readers. mWeb twin: ui-standard/SquareTile.
  */
 export function SquareTile({ testID, label, icon, selected, onPress }: Readonly<Props>) {
   return (
@@ -28,23 +28,28 @@ export function SquareTile({ testID, label, icon, selected, onPress }: Readonly<
       accessibilityState={{ selected }}
       tabIndex={0}
       onPress={onPress}
-      minWidth={UI_SIZE.tileWidth}
-      height={UI_SIZE.tileHeight}
-      paddingHorizontal={8}
-      gap={6}
+      minWidth={UI_SIZE.tile}
+      maxWidth={UI_SIZE.tile + 24}
       alignItems="center"
-      justifyContent="center"
-      borderRadius={UI_RADIUS.tile}
-      borderWidth={1}
-      borderColor={selected ? '$primary' : '$cardBorder'}
-      backgroundColor={selected ? '$primary' : '$surface'}
+      gap={8}
       pressStyle={PRESS_STYLE.control}
     >
-      {icon}
+      <YStack
+        width={UI_SIZE.tile}
+        height={UI_SIZE.tile}
+        borderRadius={24}
+        overflow="hidden"
+        alignItems="center"
+        justifyContent="center"
+        backgroundColor={selected ? '$primary' : '$surface'}
+      >
+        {icon}
+      </YStack>
       <Text
         fontSize={12}
-        fontWeight="600"
-        color={selected ? '$onPrimary' : '$color'}
+        lineHeight={16}
+        fontWeight={selected ? '700' : '500'}
+        color="$color"
         numberOfLines={1}
       >
         {label}

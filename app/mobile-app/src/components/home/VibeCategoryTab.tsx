@@ -11,8 +11,9 @@ type IconName = ComponentProps<typeof MaterialIcons>['name'];
 /** The chip's icon circle, and the glyph inside it. */
 const CIRCLE = 24;
 const GLYPH = 16;
-/** A category picture inside a tile. */
-const TILE_PICTURE = 32;
+/** A category picture inside a tile: the admin's icons carry their own margin,
+ * so the picture nearly fills the tile. */
+const TILE_PICTURE = 56;
 
 interface ChipIconProps {
   testID: string;
@@ -101,7 +102,7 @@ interface VibeCategoryTabProps {
 /**
  * A top-level category as the Home standard's square tile: the category's
  * picture (light or dark, as the caller picked), its emoji, or a MaterialIcons
- * fallback above its name. Selected = the accent fill. mWeb twin: VibeTab.
+ * fallback, its name under it. Selected = the accent fill. mWeb twin: VibeTab.
  */
 export function VibeCategoryTab({
   testID,
@@ -111,7 +112,7 @@ export function VibeCategoryTab({
   selected,
   onPress,
 }: Readonly<VibeCategoryTabProps>) {
-  const { color, onPrimary } = useThemeColors();
+  const { accent, onPrimary } = useThemeColors();
   return (
     <SquareTile
       testID={testID}
@@ -123,7 +124,7 @@ export function VibeCategoryTab({
           testID={testID}
           icon={icon}
           fallback={fallback}
-          tint={selected ? onPrimary : color}
+          tint={selected ? onPrimary : accent}
           circle={TILE_PICTURE}
           glyph={UI_SIZE.tileGlyph}
         />

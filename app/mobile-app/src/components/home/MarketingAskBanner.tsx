@@ -5,6 +5,7 @@ import { PRESS_STYLE } from '@duncit/buttons-native';
 import { DuncitButton } from '@/components/DuncitButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useMarketingAsk } from '@/components/home/useMarketingAsk';
+import { AIRY_SPACE } from '@/components/ui-standard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -24,7 +25,7 @@ export function MarketingAskBanner({ userId, onChoose }: Readonly<Props>) {
   return (
     <SurfaceCard
       testID="marketing-ask-banner"
-      marginHorizontal={16}
+      marginHorizontal={AIRY_SPACE.gutter}
       flexDirection="row"
       alignItems="center"
       gap={12}

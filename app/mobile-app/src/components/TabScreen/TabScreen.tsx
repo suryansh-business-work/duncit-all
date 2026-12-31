@@ -29,7 +29,9 @@ export function TabScreen({ testID, children }: Readonly<{ testID: string; child
       <AppBackground />
       <SafeAreaView edges={['top']} style={{ flex: 1 }}>
         <AppHeader home={home} />
-        {(home && comingSoon) || route.name === CART_TAB ? null : <SuperCategoryTabs />}
+        {(home && comingSoon) || route.name === CART_TAB ? null : (
+          <SuperCategoryTabs large={home} />
+        )}
         <KeyboardScreen flush>{children}</KeyboardScreen>
       </SafeAreaView>
     </YStack>

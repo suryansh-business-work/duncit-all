@@ -1,109 +1,97 @@
-import type { ReactNode } from 'react';
-import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 
-import { LocalityChip } from '@/components/LocalityChip';
-import { useThemeColors } from '@/hooks/useThemeColors';
+import { AppImage } from '@/components/AppImage';
+import { DateBlock } from '@/components/ui-standard';
+import type { PodCardText } from '@/utils/pod-card-text';
 
 interface ImagePillProps {
-  children: ReactNode;
-  /** Top-left (the date, 26 tall) or, when omitted, bottom-left (the category, 24). */
-  top?: number;
+  label: string;
+  /** The category's own icon, in front of its name. */
+  icon?: string | null;
   maxWidth: number;
 }
 
-/** A small surface pill over the image — the date and the category. */
-export function ImagePill({ children, top, maxWidth }: Readonly<ImagePillProps>) {
-  const atTop = top !== undefined;
+/** A small surface pill at a photo's top-left — the category. */
+export function ImagePill({ label, icon, maxWidth }: Readonly<ImagePillProps>) {
+  const picture = icon?.startsWith('http') ? icon : null;
   return (
     <XStack
       position="absolute"
-      top={top}
-      bottom={atTop ? undefined : 8}
+      top={8}
       left={8}
       maxWidth={maxWidth}
       alignItems="center"
+      height={32}
       gap={4}
-      height={atTop ? 26 : 24}
-      paddingHorizontal={10}
+      paddingHorizontal={12}
       borderRadius={999}
       backgroundColor="$surface"
     >
-      {children}
+      {picture ? <AppImage source={{ uri: picture }} style={{ width: 20, height: 20 }} /> : null}
+      <Text fontSize={12} fontWeight="600" color="$color" numberOfLines={1} flexShrink={1}>
+        {label}
+      </Text>
     </XStack>
   );
 }
 
 interface PodCardInfoProps {
   title: string;
-  price: string;
-  /** "N joining now" ("N Attended" once over); empty hides it. */
-  joiningText: string;
-  spotsText: string;
-  /** The pod is over: a checked-calendar icon instead of the people icon. The
-   * caller passes the "N Attended" / "Completed" copy. */
-  expired?: boolean;
-  /** The place line; empty hides it. */
-  subText: string;
-  /** The pod's area chip — two clubs can share a name, so the area tells them apart. */
-  locality?: string | null;
+  text: PodCardText;
+  /** Stable per-pod prefix for the test ids (e.g. `pod-card-${pod.pod_id}`). */
+  testIDPrefix: string;
 }
 
-/** The text under the image: who is coming, the title (always two lines tall,
- * so every card in a rail keeps the same image height) with the price beside
- * it, then the place and the area chip. mWeb twin: home-page/PodCardInfo. */
-export function PodCardInfo({
-  title,
-  price,
-  joiningText,
-  spotsText,
-  expired = false,
-  subText,
-  locality,
-}: Readonly<PodCardInfoProps>) {
-  const { muted } = useThemeColors();
+/** The ticket's stub: the date block beside the title and the time and place,
+ * then the price with who is coming at the right. mWeb twin:
+ * home-page/PodCardInfo. */
+export function PodCardInfo({ title, text, testIDPrefix }: Readonly<PodCardInfoProps>) {
+  const spotsColor = text.fewLeft ? '$warning' : '$muted';
   return (
-    <YStack paddingTop={10} paddingHorizontal={4} paddingBottom={2} gap={4}>
-      <XStack alignItems="center" gap={4}>
-        <MaterialIcons name={expired ? 'event-available' : 'group'} size={14} color={muted} />
+    <YStack flex={1} gap={8} paddingTop={8} paddingHorizontal={16}>
+      <XStack alignItems="center" gap={16}>
+        <DateBlock day={text.day} month={text.month} testID={`${testIDPrefix}-date`} />
+        <YStack flex={1} minWidth={0}>
+          <Text
+            testID={`${testIDPrefix}-title`}
+            fontSize={16}
+            lineHeight={24}
+            fontWeight="600"
+            color="$color"
+            numberOfLines={1}
+          >
+            {title}
+          </Text>
+          <Text
+            testID={`${testIDPrefix}-when`}
+            fontSize={13}
+            lineHeight={20}
+            color="$muted"
+            numberOfLines={1}
+          >
+            {text.whenText}
+          </Text>
+        </YStack>
+      </XStack>
+      <XStack alignItems="center" justifyContent="space-between" gap={8} height={24}>
         <Text
-          flex={1}
-          fontSize={12}
-          lineHeight={16}
-          fontWeight="500"
-          color="$muted"
+          testID={`${testIDPrefix}-price`}
+          flexShrink={1}
+          fontSize={16}
+          lineHeight={24}
+          fontWeight="700"
+          color="$color"
           numberOfLines={1}
         >
-          {joiningText ? (
-            <Text color="$success" fontWeight="600">
-              {`${joiningText} · `}
-            </Text>
-          ) : null}
-          {spotsText}
+          {text.priceText}
+        </Text>
+        <Text testID={`${testIDPrefix}-spots`} fontSize={13} color="$muted" numberOfLines={1}>
+          {text.joiningText ? `${text.joiningText} · ` : null}
+          <Text color={spotsColor} fontWeight={text.fewLeft ? '600' : '400'}>
+            {text.spotsText}
+          </Text>
         </Text>
       </XStack>
-      <XStack alignItems="flex-start" gap={8}>
-        <Text
-          flex={1}
-          minHeight={40}
-          fontSize={16}
-          lineHeight={20}
-          fontWeight="600"
-          color="$color"
-          numberOfLines={2}
-        >
-          {title}
-        </Text>
-        <Text fontSize={18} lineHeight={22} fontWeight="700" color="$color">
-          {price}
-        </Text>
-      </XStack>
-      {subText ? (
-        <Text fontSize={12} lineHeight={16} fontWeight="500" color="$muted" numberOfLines={1}>
-          {subText}
-        </Text>
-      ) : null}
-      <LocalityChip locality={locality} testID="pod-card-locality" />
     </YStack>
   );
 }

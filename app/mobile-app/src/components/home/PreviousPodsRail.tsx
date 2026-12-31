@@ -1,11 +1,10 @@
-import { YStack } from 'tamagui';
-
-import type { HomePod } from '@/hooks/useHomeFeed';
 import { Reveal } from '@/animations/Reveal';
-import { POD_CARD_RAIL_WIDTH, PodCard } from '@/components/home/PodCard';
-import { ScrollRail } from '@/components/ScrollRail';
+import { HomeSection } from '@/components/home/HomeSection';
+import { PREVIOUS_CARD, PreviousPodCard } from '@/components/home/PreviousPodCard';
 import { SeeAllCard } from '@/components/home/SeeAllCard';
-import { SectionHeader } from '@/components/SectionHeader';
+import { ScrollRail } from '@/components/ScrollRail';
+import { AIRY_SPACE } from '@/components/ui-standard';
+import type { HomePod } from '@/hooks/useHomeFeed';
 import { useTranslation } from '@/hooks/useTranslation';
 
 /** Max entries shown on the home rail before the See-all card takes over. */
@@ -28,30 +27,32 @@ export function PreviousPodsRail({ pods, filtered, onSeeAll, onOpenPod }: Readon
   if (pods.length === 0) return null;
 
   return (
-    <YStack gap={12}>
-      <YStack paddingHorizontal={16}>
-        <SectionHeader
-          title={t('mweb.home.previousPodsTitle')}
-          actionLabel={t('mweb.home.seeAll')}
-          onAction={() => onSeeAll()}
-          actionTestID="previous-pods-see-all"
-          actionAriaLabel={t('mweb.home.seeAllPreviousPods')}
-        />
-      </YStack>
-      <ScrollRail testID="previous-pods-rail-scroll" gap={12} paddingHorizontal={16}>
+    <HomeSection
+      testID="previous-pods"
+      title={t('mweb.home.previousPodsTitle')}
+      onSeeAll={() => onSeeAll()}
+      seeAllLabel={t('mweb.home.seeAllPreviousPods')}
+    >
+      <ScrollRail
+        testID="previous-pods-rail-scroll"
+        gap={AIRY_SPACE.title}
+        paddingHorizontal={AIRY_SPACE.gutter}
+        arrows={false}
+      >
         {pods.slice(0, RAIL_CAP).map((pod, index) => (
           <Reveal key={pod.id} index={index} scale>
-            <PodCard pod={pod} width={POD_CARD_RAIL_WIDTH} onPress={() => onOpenPod(pod)} />
+            <PreviousPodCard pod={pod} onPress={() => onOpenPod(pod)} />
           </Reveal>
         ))}
         {pods.length > RAIL_CAP ? (
           <SeeAllCard
             testID="previous-pods-see-all-card"
+            {...PREVIOUS_CARD}
             count={filtered ? undefined : pods.length - RAIL_CAP}
             onPress={() => onSeeAll(filtered ? undefined : RAIL_CAP)}
           />
         ) : null}
       </ScrollRail>
-    </YStack>
+    </HomeSection>
   );
 }

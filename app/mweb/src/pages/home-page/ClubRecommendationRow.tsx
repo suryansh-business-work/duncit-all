@@ -1,21 +1,20 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Avatar, Box, ButtonBase, Card, Stack, Typography } from '@mui/material';
+import { Avatar, Box, ButtonBase, Stack, Typography } from '@mui/material';
 import VerifiedIcon from '@mui/icons-material/Verified';
 import { DuncitButton } from '@duncit/buttons';
 import { useFollowedClubs } from '../../hooks/useFollowedClubs';
 import { useTranslation } from '../../i18n/useTranslation';
+import { clubImageUrl, clubMetaText } from '../../utils/clubMeta';
 import { clubUrl } from '../../utils/seoUrls';
+import HomeSection from './HomeSection';
 
 /**
  * Random club recommendation (mock: "The Smashers United · Join Club"). One
  * club is picked at random per visit — preferring clubs the viewer doesn't
  * follow yet — and Join follows it in place. The row itself opens the club.
  */
-export default function ClubRecommendationRow({
-  clubs,
-  locations = [],
-}: Readonly<{ clubs: any[]; locations?: any[] }>) {
+export default function ClubRecommendationRow({ clubs }: Readonly<{ clubs: any[] }>) {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { isFollowing, follow, loading } = useFollowedClubs();
@@ -38,39 +37,34 @@ export default function ClubRecommendationRow({
 
   if (!club) return null;
 
-  const image = club.club_feature_images_and_videos?.find((m: any) => m.type !== 'VIDEO')?.url;
-  const members: number = club.followers_count ?? 0;
-  let membersLabel = '';
-  if (members === 1) membersLabel = t('mweb.home.membersOne');
-  else if (members > 1) membersLabel = t('mweb.home.membersMany', { count: members });
-  const cityName = locations.find((l: any) => l.id === club.location_id)?.location_name ?? '';
-  const meta = [cityName, membersLabel].filter(Boolean).join(' · ');
+  const image = clubImageUrl(club);
+  const meta = clubMetaText(club, t);
   const joined = isFollowing(club.id);
 
   return (
-    <Card data-testid="club-recommendation" sx={{ p: 1.5 }}>
+    <HomeSection testId="club-recommendation" title={t('mweb.home.clubYouMayLike')}>
       {/* The club link and Join sit side by side: a button nested in a
           clickable card is unreachable from the keyboard (2.1.1 / 4.1.2). */}
-      <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
+      <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
         <ButtonBase
           data-testid="club-recommendation-open"
           onClick={() => navigate(clubUrl(club.club_id ?? club.id))}
-          sx={{ flex: 1, minWidth: 0, gap: 1.5, justifyContent: 'flex-start', textAlign: 'left', borderRadius: '12px' }}
+          sx={{ flex: 1, minWidth: 0, gap: 2, justifyContent: 'flex-start', textAlign: 'left', borderRadius: '12px' }}
         >
-          <Avatar src={image} alt="" sx={{ width: 44, height: 44, bgcolor: 'action.hover', color: 'text.primary' }}>
+          <Avatar src={image} alt="" sx={{ width: 56, height: 56, bgcolor: 'action.hover', color: 'text.primary' }}>
             {club.club_name?.[0]?.toUpperCase()}
           </Avatar>
           <Box sx={{ minWidth: 0, flex: 1 }}>
             <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center', minWidth: 0 }}>
-              <Typography noWrap sx={{ fontSize: 14, fontWeight: 600 }}>
+              <Typography noWrap sx={{ fontSize: 16, fontWeight: 600, lineHeight: '24px' }}>
                 {club.club_name}
               </Typography>
               {club.is_verified && (
-                <VerifiedIcon titleAccess={t('mweb.explore.verifiedClub')} sx={{ fontSize: 15, color: 'secondary.main', flex: '0 0 auto' }} />
+                <VerifiedIcon titleAccess={t('mweb.explore.verifiedClub')} sx={{ fontSize: 16, color: 'secondary.main', flex: '0 0 auto' }} />
               )}
             </Stack>
             {meta && (
-              <Typography noWrap sx={{ fontSize: 12, fontWeight: 500, color: 'text.secondary' }}>
+              <Typography noWrap sx={{ fontSize: 13, lineHeight: '20px', color: 'text.secondary' }}>
                 {meta}
               </Typography>
             )}
@@ -78,18 +72,17 @@ export default function ClubRecommendationRow({
         </ButtonBase>
         <DuncitButton
           data-testid="club-recommendation-join"
-          variant="contained"
-          size="small"
+          variant="text"
           disabled={joined || loading}
           onClick={(event) => {
             event.stopPropagation();
             follow(club.id).catch(() => undefined);
           }}
-          sx={{ flex: '0 0 auto', minHeight: 36 }}
+          sx={{ flex: '0 0 auto', height: 40, px: 2, bgcolor: 'action.hover', color: 'accent.main' }}
         >
           {joined ? t('mweb.home.joinedClub') : t('mweb.home.joinClub')}
         </DuncitButton>
       </Stack>
-    </Card>
+    </HomeSection>
   );
 }

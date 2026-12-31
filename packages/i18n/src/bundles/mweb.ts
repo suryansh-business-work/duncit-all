@@ -1052,6 +1052,14 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       // inviting a booking.
       ongoingPodsTitle: 'Ongoing Pods',
       ongoingPodsSubtitle: 'Happening right now — you can still join',
+      // Home's slim ticket for a pod that is on right now, and its section titles.
+      liveNow: 'Live now',
+      endsAt: 'Ends {time}',
+      clubsNearYou: 'Clubs near you',
+      // Under a club card's two pods: opens the club, which has the rest.
+      clubMorePods: 'Open club for more pods',
+      clubYouMayLike: 'A club you may like',
+      doMore: 'Do more on Duncit',
       previousPodsTitle: 'Previous Pods',
       previousPodsSubtitle: 'Pods that have already taken place',
       previousPodsEmpty: 'No previous pods to show yet.',

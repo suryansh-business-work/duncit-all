@@ -46,6 +46,15 @@ describe('SuperCategoryTabs', () => {
     expect(track).toHaveStyle({ height: '44px' });
   });
 
+  it('is the names alone on Home, saying which one you are in', () => {
+    const onChange = tabs('/', { large: true });
+    expect(screen.getByRole('button', { name: 'For You' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'For Your Pet' })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByTestId('super-cat-tabs').querySelector('img, svg')).toBeNull();
+    fireEvent.click(screen.getByTestId('super-cat-pet'));
+    expect(onChange).toHaveBeenCalledWith('pet');
+  });
+
   it('renders nothing for no categories once loaded', () => {
     tabs('/', { superCats: [] });
     expect(screen.queryByTestId('super-cat-tabs')).not.toBeInTheDocument();

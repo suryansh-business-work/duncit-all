@@ -321,20 +321,17 @@ describe('useHomeData', () => {
     expect(on.current.vibeCategories.map((c: any) => c.id)).toContain('c2');
   });
 
-  it('resolves host names via host_names, publicHosts, and no-match', async () => {
+  it("finds a pod's category through its club, and none for a club it does not know", async () => {
     const { result } = renderHook(() => useHomeData(baseParams), {
       wrapper: wrapperWith([homeDataMock('loc1', 'zoneA'), homeStaticMock(), ...headerMock, followedUsersMock]),
     });
+    // Nothing is known while the feed is still on its way.
+    expect(result.current.categoryOf({ club_id: CLUBS[0].id })).toBeNull();
     await waitFor(() => expect(result.current.loading).toBe(false));
 
-    const { hostNameOf } = result.current;
-    // host_names array joined
-    expect(hostNameOf({ host_names: ['Alice', 'Bob'] })).toBe('Alice, Bob');
-    // resolved from publicHosts map via pod_hosts_id
-    expect(hostNameOf({ host_names: [], pod_hosts_id: ['h2'] })).toBe('Host Two');
-    // no host_names and no matching id -> null
-    expect(hostNameOf({ pod_hosts_id: ['missing'] })).toBeNull();
-    expect(hostNameOf({})).toBeNull();
+    const [club] = CLUBS;
+    expect(result.current.categoryOf({ club_id: club.id })?.id).toBe(club.category_id);
+    expect(result.current.categoryOf({ club_id: 'gone' })).toBeNull();
   });
 
   it('applies super-category, category, price and date filters', async () => {

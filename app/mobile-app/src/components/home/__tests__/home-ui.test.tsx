@@ -1,7 +1,6 @@
 import { fireEvent, screen } from '@testing-library/react-native';
 import { Text } from 'tamagui';
 
-import { HappeningNearbyHeader } from '@/components/home/HappeningNearbyHeader';
 import { HomeFilterButton } from '@/components/home/HomeFilterButton';
 import { HomeVibeChips } from '@/components/home/HomeVibeChips';
 import { OngoingPodsRail } from '@/components/home/OngoingPodsRail';
@@ -146,15 +145,15 @@ describe('HomeVibeChips', () => {
     renderWithProviders(
       <HomeVibeChips categories={categories} selectedId="" onSelect={jest.fn()} />,
     );
-    // c3's custom 60x30 layout no longer stretches the tile: the picture is the tile's 32px.
+    // c3's custom 60x30 layout no longer stretches the tile: the picture is the tile's 56px.
     expect(screen.getByTestId('vibe-chip-c3-image').props.style).toMatchObject({
-      width: 32,
-      height: 32,
+      width: 56,
+      height: 56,
     });
     // c2 has no layout → the same size.
     expect(screen.getByTestId('vibe-chip-c2-image').props.style).toMatchObject({
-      width: 32,
-      height: 32,
+      width: 56,
+      height: 56,
     });
   });
 });
@@ -164,7 +163,7 @@ describe('PodCard', () => {
     renderWithProviders(<PodCard pod={pod} />);
     expect(screen.getByTestId('pod-card-p1')).toBeOnTheScreen();
     expect(screen.getByText('Sunset Jam')).toBeOnTheScreen();
-    expect(screen.getByText('Cafe · MG Road')).toBeOnTheScreen();
+    expect(screen.getByText(/ · Cafe · MG Road$/)).toBeOnTheScreen();
     expect(screen.getByText('Free')).toBeOnTheScreen();
   });
 
@@ -217,34 +216,6 @@ describe('PodCard', () => {
     );
     expect(screen.getByText(/7 joining now/)).toBeOnTheScreen();
     expect(screen.queryByText(/Completed/)).toBeNull();
-  });
-});
-
-describe('HappeningNearbyHeader', () => {
-  // The live count moved onto the rail and its See-all card; the header is
-  // just the title, and See all only appears when it has somewhere to go.
-  it('shows the title without the pod count, and no See all without a handler', () => {
-    renderWithProviders(<HappeningNearbyHeader totalPods={7} />);
-    expect(screen.getByTestId('happening-nearby-header-title')).toHaveTextContent(
-      'Happening nearby',
-    );
-    expect(screen.queryByText('7 pods nearby')).toBeNull();
-    expect(screen.queryByTestId('happening-nearby-see-all')).toBeNull();
-  });
-
-  it('gives the See all chip a spoken name that says what it opens', () => {
-    renderWithProviders(<HappeningNearbyHeader totalPods={1} onPress={jest.fn()} />);
-    expect(screen.getByText('See all')).toBeOnTheScreen();
-    expect(screen.getByLabelText('See all live pods')).toBeOnTheScreen();
-    expect(screen.queryByText('1 pod nearby')).toBeNull();
-  });
-
-  it('opens the nearby page from the title row and the See all chip', () => {
-    const onPress = jest.fn();
-    renderWithProviders(<HappeningNearbyHeader totalPods={7} onPress={onPress} />);
-    fireEvent.press(screen.getByText('Happening nearby'));
-    fireEvent.press(screen.getByTestId('happening-nearby-see-all'));
-    expect(onPress).toHaveBeenCalledTimes(2);
   });
 });
 
@@ -305,8 +276,31 @@ describe('OngoingPodsRail', () => {
   it('lists running pods and opens one', () => {
     const onOpenPod = jest.fn();
     renderWithProviders(<OngoingPodsRail pods={[pod]} onOpenPod={onOpenPod} />);
-    expect(screen.getByText('Ongoing Pods')).toBeOnTheScreen();
+    expect(screen.getByText('Live now')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('pod-card-p1'));
     expect(onOpenPod).toHaveBeenCalledWith(pod);
+  });
+
+  const live = { ...pod, seats_taken: 3 } as unknown as HomePod;
+
+  it('says when it ends and who joined, with its photo; the spots when neither is known', () => {
+    const start = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+    renderWithProviders(
+      <OngoingPodsRail
+        pods={[
+          {
+            ...live,
+            pod_date_time: start,
+            pod_end_date_time: '2099-06-07T14:30:00.000Z',
+            pod_images_and_videos: [{ url: 'https://ik.imagekit.io/d/live.jpg', type: 'IMAGE' }],
+          } as unknown as HomePod,
+          { ...live, id: 'pod2', pod_id: 'p2', seats_taken: 0, pod_date_time: start },
+        ]}
+        onOpenPod={jest.fn()}
+      />,
+    );
+    expect(screen.getByText(/^Ends \d.* · 3 joining now$/)).toBeOnTheScreen();
+    expect(screen.getByText('8 spots left')).toBeOnTheScreen();
+    expect(screen.getByTestId('pod-card-p1').props.accessibilityLabel).toContain('Live now');
   });
 });

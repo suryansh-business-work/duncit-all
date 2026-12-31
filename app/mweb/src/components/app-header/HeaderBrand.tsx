@@ -13,8 +13,7 @@ function scrollToTop() {
 }
 
 /**
- * Home's headline (the design standard's header): the admin tagline, large,
- * with no logo over it; the words themselves name it for a screen reader.
+ * Home's line under the header row: the admin tagline, quiet, with no logo; the words themselves name it for a screen reader.
  * Tapping it goes home and refreshes the feed. Native
  * twin: the tagline in components/AppHeader/HomeHero.
  */
@@ -33,7 +32,7 @@ export default function HeaderBrand({ tagline }: Readonly<HeaderBrandProps>) {
   return (
     <Typography
       component="h1"
-      sx={{ typography: 'h5', fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.15, color: 'text.primary', minWidth: 0 }}
+      sx={{ mt: 1, fontSize: 14, fontWeight: 400, lineHeight: '20px', color: 'text.secondary', minWidth: 0 }}
     >
       <ButtonBase
         data-testid="header-brand-tagline"

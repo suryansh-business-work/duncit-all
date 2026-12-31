@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { ScrollView, Text, XStack, YStack } from 'tamagui';
 
 import { VibeCategoryTab, VibeChipMark } from '@/components/home/VibeCategoryTab';
+import { AIRY_SPACE } from '@/components/ui-standard';
 import type { VibeCategory } from '@/hooks/useHomeFeed';
 import type { CategoryDarkIcons } from '@/hooks/useCategoryDarkIcons';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -66,7 +67,7 @@ function VibeSubChip({ testID, label, icon, selected, onPress }: Readonly<VibeSu
   );
 }
 
-/** The vibe row — top-level categories as icon pills (with a leading "All");
+/** The vibe row — top-level categories as icon tiles (with a leading "All");
  * the selected category's sub-categories appear as smaller pills directly
  * below. mWeb twin: HomeVibeChips. */
 export function HomeVibeChips({
@@ -86,9 +87,9 @@ export function HomeVibeChips({
   const subs = activeCategory?.subs ?? [];
 
   return (
-    <YStack gap={10}>
+    <YStack gap={AIRY_SPACE.title}>
       {action ? (
-        <XStack justifyContent="flex-end" paddingHorizontal={16}>
+        <XStack justifyContent="flex-end" paddingHorizontal={AIRY_SPACE.gutter}>
           {action}
         </XStack>
       ) : null}
@@ -97,7 +98,7 @@ export function HomeVibeChips({
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }}
+          contentContainerStyle={{ gap: AIRY_SPACE.title, paddingHorizontal: AIRY_SPACE.gutter }}
         >
           <VibeCategoryTab
             testID="vibe-chip-all"
@@ -128,7 +129,7 @@ export function HomeVibeChips({
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }}
+          contentContainerStyle={{ gap: 8, paddingHorizontal: AIRY_SPACE.gutter }}
         >
           <VibeSubChip
             testID={`vibe-sub-all-${activeCategory.id}`}

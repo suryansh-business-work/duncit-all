@@ -1,62 +1,107 @@
+import { Box, ButtonBase, Card, Stack, Typography } from '@mui/material';
+import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
+import VerifiedIcon from '@mui/icons-material/Verified';
+import { DuncitButton } from '@duncit/buttons';
 import { useNavigate } from 'react-router';
-import { Card, Stack, Typography } from '@mui/material';
-import LocalityChip from '../../components/LocalityChip';
-import SectionHeader from '../../components/SectionHeader';
+import CategoryPill from '../../components/CategoryPill';
+import { AIRY } from '../../components/ui-standard';
 import { useTranslation } from '../../i18n/useTranslation';
-import { clubUrl } from '../../utils/seoUrls';
 import { openPod } from '../../lib/open-pod';
-import HomeRail from './HomeRail';
-import PodCard from './PodCard';
+import { clubImageUrl, clubMetaText } from '../../utils/clubMeta';
+import { clubUrl } from '../../utils/seoUrls';
+import ClubPodRow from './ClubPodRow';
 
 interface ClubSectionProps {
   club: any;
   clubPods: any[];
-  hostNameOf: (pod: any) => string | null;
-  /** The category pill over each card's image (mock: "Sports"). */
+  /** The category pill over the club's photo (mock: "Sports"), and its icon. */
   categoryLabelOf?: (pod: any) => string | null;
+  categoryIconOf?: (pod: any) => string | null | undefined;
 }
 
-/** One club's rail: the club's name with "See all" (opens the club) and its
- * locality chip — two clubs can share a name — above its upcoming pods.
- * Native twin: ClubSection. */
-export default function ClubSection({ club, clubPods, hostNameOf, categoryLabelOf }: Readonly<ClubSectionProps>) {
+/** The pods a card names; the club's own page has the rest. */
+const PODS_SHOWN = 2;
+const SHADE = 'linear-gradient(180deg, transparent, rgba(0,0,0,.8))';
+
+/** One club on Home: its photo with its name over it (opens the club), then its
+ * next pods and a link to the club for the rest. Native twin: ClubSection. */
+export default function ClubSection({ club, clubPods, categoryLabelOf, categoryIconOf }: Readonly<ClubSectionProps>) {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const sectionTestId = `club-section-${club.club_id}`;
-  return (
-    <Stack data-testid={sectionTestId} spacing={1} sx={{ minWidth: 0 }}>
-      <Stack spacing={0.5} sx={{ minWidth: 0 }}>
-        <SectionHeader
-          testId={`${sectionTestId}-header`}
-          actionTestId={`${sectionTestId}-see-all`}
-          title={club.club_name}
-          actionLabel={t('mweb.home.seeAll')}
-          onAction={() => navigate(clubUrl(club.club_id))}
-        />
-        <LocalityChip locality={club.locality} testId="club-section-locality" />
-      </Stack>
+  const testId = `club-section-${club.club_id}`;
+  const image = clubImageUrl(club);
+  const meta = clubMetaText(club, t);
+  const [firstPod] = clubPods;
+  const category = firstPod ? categoryLabelOf?.(firstPod) : null;
+  const open = () => navigate(clubUrl(club.club_id));
 
-      {clubPods.length === 0 ? (
-        <Card data-testid={`${sectionTestId}-empty`} sx={{ p: 3, textAlign: 'center' }}>
-          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            No upcoming pods in this club for the selected city.
-          </Typography>
-        </Card>
-      ) : (
-        <HomeRail testId={`${sectionTestId}-rail`}>
-          {clubPods.map((p) => (
-            <PodCard
-              key={p.id}
-              pod={p}
-              hostName={hostNameOf(p)}
-              categoryLabel={categoryLabelOf?.(p)}
-              showPlace={false}
-              layout="row"
-              onOpen={() => openPod(navigate, p)}
-            />
-          ))}
-        </HomeRail>
-      )}
-    </Stack>
+  return (
+    <Card
+      data-testid={testId}
+      sx={{ width: 'min(320px, calc(100vw - 64px))', flex: '0 0 auto', p: 0, pb: 1, border: 0, borderRadius: AIRY.radius, scrollSnapAlign: 'start' }}
+    >
+      <ButtonBase
+        data-testid={`${testId}-see-all`}
+        onClick={open}
+        sx={{
+          position: 'relative',
+          width: '100%',
+          height: 144,
+          p: 2,
+          alignItems: 'flex-end',
+          justifyContent: 'flex-start',
+          textAlign: 'left',
+          color: 'common.white',
+          bgcolor: 'primary.main',
+        }}
+      >
+        {image && (
+          <Box
+            component="img"
+            src={image}
+            alt=""
+            loading="lazy"
+            sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+          />
+        )}
+        <Box aria-hidden sx={{ position: 'absolute', inset: 0, background: SHADE }} />
+        {category && <CategoryPill label={category} icon={categoryIconOf?.(firstPod)} />}
+        <Box sx={{ position: 'relative', minWidth: 0 }}>
+          <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
+            <Typography
+              data-testid={`${testId}-header-title`}
+              noWrap
+              sx={{ fontSize: 16, fontWeight: 600, lineHeight: '24px' }}
+            >
+              {club.club_name}
+            </Typography>
+            {club.is_verified && (
+              <VerifiedIcon titleAccess={t('mweb.explore.verifiedClub')} sx={{ fontSize: 16, flex: '0 0 auto' }} />
+            )}
+          </Stack>
+          {meta && (
+            <Typography noWrap sx={{ fontSize: 13, lineHeight: '16px' }}>
+              {meta}
+            </Typography>
+          )}
+        </Box>
+      </ButtonBase>
+      <Box sx={{ pt: 1 }}>
+        {clubPods.slice(0, PODS_SHOWN).map((pod) => (
+          <ClubPodRow key={pod.id} pod={pod} onOpen={() => openPod(navigate, pod)} />
+        ))}
+        <DuncitButton
+          data-testid={`${testId}-more`}
+          fullWidth
+          variant="text"
+          aria-label={`${club.club_name}, ${t('mweb.home.clubMorePods')}`}
+          endIcon={<ChevronRightRoundedIcon />}
+          onClick={open}
+          sx={{ height: 48, px: 2, justifyContent: 'flex-start', color: 'accent.main', '& .MuiButton-endIcon': { ml: 0 } }}
+        >
+          {t('mweb.home.clubMorePods')}
+        </DuncitButton>
+      </Box>
+    </Card>
   );
 }

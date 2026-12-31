@@ -122,7 +122,6 @@ export default function AppHeader({
       {homeHero ? (
         <HeaderHomeHero
           tagline={branding?.home_header_tagline}
-          photoUrl={loc.selectedLocation?.location_image}
           location={{
             selectedLocationName: loc.selectedLocation?.location_name,
             selectedZoneName,
@@ -178,6 +177,7 @@ export default function AppHeader({
           superCats={superCats}
           value={superCategoryValue}
           onChange={onSuperCategoryChange}
+          large={homeHero}
         />
       )}
 

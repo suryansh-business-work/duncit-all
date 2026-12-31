@@ -71,6 +71,14 @@ describe('useHomeFeed', () => {
     expect(result.current.totalPods).toBe(2);
   });
 
+  it("names a pod's category from its club, and says when it has none", () => {
+    const { categoryOf, categoryLabelOf } = renderHook(() => useHomeFeed('')).result.current;
+    expect(categoryOf(pod('1', 'c1', future(2)))?.id).toBe('cat1');
+    expect(categoryLabelOf(pod('1', 'c1', future(2)))).toBe('Cat');
+    expect(categoryOf(pod('9', 'gone', future(2)))).toBeNull();
+    expect(categoryLabelOf(pod('9', 'gone', future(2)))).toBeNull();
+  });
+
   it('filters by the selected vibe category', () => {
     expect(renderHook(() => useHomeFeed('cat1')).result.current.totalPods).toBe(2);
     expect(renderHook(() => useHomeFeed('other')).result.current.clubsWithPods).toHaveLength(0);

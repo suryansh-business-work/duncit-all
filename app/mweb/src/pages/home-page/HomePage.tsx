@@ -4,23 +4,20 @@ import { Alert, Box, Fab, Stack } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import { PriceFilter, DateFilter, SortBy } from './queries';
 import HomeSearchRow from './HomeSearchRow';
-import { useHostCtaImage } from './useHostCtaImage';
 import HomeSkeleton from './HomeSkeleton';
 import HomeStatusRail from './HomeStatusRail';
-import HomeEmptyState from './HomeEmptyState';
 import MarketingAskBanner from './MarketingAskBanner';
 import HomeNearbySection from './HomeNearbySection';
+import HomeClubsSection from './HomeClubsSection';
 import HomeVibeChips from './HomeVibeChips';
 import HomePromoCards from './HomePromoCards';
 import OngoingPodsRail from './OngoingPodsRail';
 import ClubRecommendationRow from './ClubRecommendationRow';
-import ClubSection from './ClubSection';
-import EarnHomeCard from './EarnHomeCard';
 import PreviousPodsRail from './PreviousPodsRail';
 import SomethingForYouRail from './SomethingForYouRail';
 import AdSlot from '../../components/ads/AdSlot';
 import { useHomeData } from './useHomeData';
-import { UI } from '../../components/ui-standard';
+import { AIRY } from '../../components/ui-standard';
 import { useCategoryDarkIcons } from '../../hooks/useCategoryDarkIcons';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -45,7 +42,6 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
     error,
     branding,
     me,
-    locations,
     isHost,
     clubs,
     featuredPods,
@@ -60,8 +56,8 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
     followedUsers,
     totalPods,
     previousPods,
-    hostNameOf,
     categoryLabelOf,
+    categoryOf,
   } = useHomeData({
     superCategorySlug,
     locationId,
@@ -73,7 +69,10 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
   });
 
   const darkIcons = useCategoryDarkIcons();
-  const hostImage = useHostCtaImage();
+  const categoryIconOf = (pod: any) => {
+    const category = categoryOf(pod);
+    return category ? (darkIcons.of(category.id) ?? category.icon) : null;
+  };
 
   if (categoryId && !categoryChips.some((c: any) => c.id === categoryId)) {
     setCategoryId('');
@@ -88,20 +87,16 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
   // the See-all cards drop their count + jump-to-index while one is active.
   const railsFiltered = Boolean(categoryId) || priceFilter !== 'ALL' || dateFilter !== 'ALL';
 
-  // One 16px gutter for the whole page (native's paddingHorizontal: 16); the
-  // rails bleed out of it to the screen edges. The top group (search, stories,
-  // tiles) sits 12px apart; sections 20px apart — the design standard's grid,
-  // the same as native. The two feature cards sit right above Previous pods.
+  // One 24px gutter for the whole page; the rails bleed out of it to the screen
+  // edges. The top group (search, stories, tiles) sits 24px apart, sections
+  // 40px — all on the 8px grid, the same as native.
   return (
     <Stack
       data-testid="home-screen"
-      spacing={UI.sectionGap}
-      // The photo header ends at the tabs, so Home sits one inner gap (12px, the
-      // mockup's gap to the search bar) under them: the scroll area's own 16px
-      // top padding, less 4px.
-      sx={{ mt: UI.innerGap - UI.gutter, mx: { xs: -1.25, sm: -2 }, px: UI.gutter, minHeight: '100%' }}
+      spacing={AIRY.section}
+      sx={{ mt: -1, mx: -2, px: AIRY.gutter, minHeight: '100%' }}
     >
-      <Stack spacing={UI.innerGap}>
+      <Stack spacing={AIRY.cluster}>
       <HomeSearchRow
         locationId={locationId}
         zoneName={zoneName}
@@ -127,36 +122,23 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
         />
       </Box>
       </Stack>
+      <OngoingPodsRail pods={ongoingPods} />
       <HomeNearbySection
         pods={featuredPods}
         totalCount={totalPods}
         filtered={railsFiltered}
         categoryLabelOf={categoryLabelOf}
+        categoryIconOf={categoryIconOf}
       />
-      <OngoingPodsRail pods={ongoingPods} hostNameOf={hostNameOf} />
-      <ClubRecommendationRow clubs={clubs} locations={locations} />
-      {clubs.length === 0 ? (
-        <HomeEmptyState />
-      ) : (
-        <Stack spacing={UI.sectionGap} data-tour="home-clubs">
-          {clubs.map((club: any) => (
-            <ClubSection
-              key={club.id}
-              club={club}
-              clubPods={podsByClub.get(club.id) ?? []}
-              hostNameOf={hostNameOf}
-              categoryLabelOf={categoryLabelOf}
-            />
-          ))}
-        </Stack>
-      )}
-      <EarnHomeCard onOpen={() => navigate('/earn')} />
-      <HomePromoCards
-        isHost={isHost}
-        hostImageUrl={hostImage}
-        placeLabel={[zoneName, locations.find((l: { id: string; location_name?: string }) => l.id === locationId)?.location_name].filter(Boolean).join(', ')}
+      <HomeClubsSection
+        clubs={clubs}
+        podsByClub={podsByClub}
+        categoryLabelOf={categoryLabelOf}
+        categoryIconOf={categoryIconOf}
       />
-      <PreviousPodsRail pods={previousPods} hostNameOf={hostNameOf} filtered={railsFiltered} />
+      <ClubRecommendationRow clubs={clubs} />
+      <HomePromoCards isHost={isHost} />
+      <PreviousPodsRail pods={previousPods} filtered={railsFiltered} />
       <SomethingForYouRail />
       <AdSlot position="HOME_BOTTOM" variant="banner" />
       {isHost && (

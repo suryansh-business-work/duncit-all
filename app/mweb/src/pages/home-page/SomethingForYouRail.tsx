@@ -9,8 +9,8 @@ import {
   type SomethingForYouItem,
   type SomethingForYouTarget,
 } from '@duncit/utils';
-import SectionHeader from '../../components/SectionHeader';
 import HomeRail from './HomeRail';
+import HomeSection from './HomeSection';
 import { useTranslation } from '../../i18n/useTranslation';
 
 const SOMETHING_FOR_YOU = gql`
@@ -28,8 +28,8 @@ const SOMETHING_FOR_YOU = gql`
 `;
 
 /** One card's footprint. Fixed so the row scrolls in even steps. */
-const CARD_WIDTH = 168;
-const CARD_HEIGHT = 232;
+const CARD_WIDTH = 152;
+const CARD_HEIGHT = 200;
 
 /**
  * Written in px, not as a multiplier.
@@ -37,10 +37,11 @@ const CARD_HEIGHT = 232;
  * `borderRadius: 3` in an `sx` block is not three pixels — MUI multiplies it by
  * `theme.shape.borderRadius`, which is 16 here, so the cards were rendering at
  * 48px and looked like lozenges. A string with a unit means what it says, and
- * the native twin uses the same number so the two rails match. 18 is the calm
- * design's media corner.
+ * the native twin uses the same number so the two rails match.
  */
-const CARD_RADIUS = '18px';
+const CARD_RADIUS = '24px';
+/** Darkens the photo's foot, where the words are. */
+const SHADE = 'linear-gradient(180deg, transparent, rgba(0,0,0,.8))';
 
 /**
  * The row that scrolls sideways at the bottom of Home.
@@ -76,9 +77,7 @@ export default function SomethingForYouRail() {
   };
 
   return (
-    <Stack data-testid="something-for-you-rail" spacing={1.5}>
-      <SectionHeader testId="something-for-you-rail-header" title={t('mweb.home.somethingForYou')} />
-
+    <HomeSection testId="something-for-you-rail" title={t('mweb.home.somethingForYou')}>
       {/* Bleeds to the screen edge so the last card is visibly cut off — the
           only honest signal that a row scrolls when there is no scrollbar. */}
       <HomeRail testId="something-for-you-rail-list">
@@ -108,47 +107,28 @@ export default function SomethingForYouRail() {
                 sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
               />
 
-              <Typography
-                variant="subtitle2"
-                sx={{
-                  position: 'absolute',
-                  top: 12,
-                  left: 12,
-                  right: 12,
-                  color: 'common.white',
-                  fontWeight: 600,
-                  lineHeight: 1.25,
-                  textShadow: '0 1px 3px rgba(0,0,0,.45)',
-                  display: '-webkit-box',
-                  WebkitBoxOrient: 'vertical',
-                  WebkitLineClamp: SOMETHING_FOR_YOU_TITLE_LINES,
-                  overflow: 'hidden',
-                }}
-              >
-                {clampSomethingForYouTitle(item.title)}
-              </Typography>
-
-              {item.bottom_text && (
+              <Box aria-hidden sx={{ position: 'absolute', inset: 0, background: SHADE }} />
+              <Stack spacing={0.5} sx={{ position: 'absolute', left: 16, right: 16, bottom: 16, color: 'common.white' }}>
                 <Typography
-                  variant="caption"
+                  component="span"
                   sx={{
-                    position: 'absolute',
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                    px: 1.25,
-                    py: 1,
-                    textAlign: 'center',
+                    fontSize: 14,
                     fontWeight: 600,
-                    color: 'common.white',
-                    bgcolor: 'rgba(0,0,0,.42)',
-                    backdropFilter: 'blur(2px)',
+                    lineHeight: '20px',
+                    display: '-webkit-box',
+                    WebkitBoxOrient: 'vertical',
+                    WebkitLineClamp: SOMETHING_FOR_YOU_TITLE_LINES,
+                    overflow: 'hidden',
                   }}
-                  noWrap
                 >
-                  {item.bottom_text}
+                  {clampSomethingForYouTitle(item.title)}
                 </Typography>
-              )}
+                {item.bottom_text && (
+                  <Typography component="span" noWrap sx={{ fontSize: 12, lineHeight: '16px' }}>
+                    {item.bottom_text}
+                  </Typography>
+                )}
+              </Stack>
             </>
           );
           // A card with somewhere to go is a real button; one without is a picture.
@@ -166,6 +146,6 @@ export default function SomethingForYouRail() {
           );
         })}
       </HomeRail>
-    </Stack>
+    </HomeSection>
   );
 }

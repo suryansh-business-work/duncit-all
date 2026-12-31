@@ -14,6 +14,8 @@ interface HomeFeaturedPodsProps {
   filtered: boolean;
   /** The category pill over the image (mock: "Sports"). */
   categoryLabelOf?: (pod: any) => string | null;
+  /** That category's icon, inside the pill. */
+  categoryIconOf?: (pod: any) => string | null | undefined;
 }
 
 /** The "Happening nearby" rail — the same event card every other rail uses
@@ -23,6 +25,7 @@ export default function HomeFeaturedPods({
   totalCount,
   filtered,
   categoryLabelOf,
+  categoryIconOf,
 }: Readonly<HomeFeaturedPodsProps>) {
   const navigate = useNavigate();
   if (pods.length === 0) return null;
@@ -35,6 +38,7 @@ export default function HomeFeaturedPods({
           pod={pod}
           showPlace={false}
           categoryLabel={categoryLabelOf?.(pod)}
+          categoryIcon={categoryIconOf?.(pod)}
           onOpen={() => openPod(navigate, pod)}
         />
       ))}

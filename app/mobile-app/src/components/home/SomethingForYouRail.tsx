@@ -1,6 +1,7 @@
-import { Pressable } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import * as Linking from 'expo-linking';
-import { Text, XStack, YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 import {
   clampSomethingForYouTitle,
   resolveSomethingForYouTarget,
@@ -9,19 +10,21 @@ import {
 } from '@duncit/utils';
 
 import { AppImage } from '@/components/AppImage';
+import { HomeSection } from '@/components/home/HomeSection';
 import { ScrollRail } from '@/components/ScrollRail';
-import { SectionHeader } from '@/components/SectionHeader';
+import { AIRY_SPACE } from '@/components/ui-standard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useSomethingForYou, type SomethingForYouCard } from '@/hooks/useSomethingForYou';
 import { fireAndForget } from '@/utils/fire-and-forget';
 
 /** One card's footprint, and its corner. Matches mWeb so the two look like
- * one product — the radius is px on both sides, never a theme multiplier;
- * 18 is the calm design's media corner. */
-const CARD_WIDTH = 168;
-const CARD_HEIGHT = 232;
-const CARD_RADIUS = 18;
+ * one product — the radius is px on both sides, never a theme multiplier. */
+const CARD_WIDTH = 152;
+const CARD_HEIGHT = 200;
+const CARD_RADIUS = 24;
+/** Darkens the photo's foot, where the words are. */
+const SHADE = ['transparent', 'rgba(0,0,0,0.8)'] as const;
 
 /**
  * Carry out what a promo card was set to do — Home's `onOpen`. A ROUTE goes
@@ -61,22 +64,20 @@ export function SomethingForYouRail({ onOpen }: Readonly<Props>) {
   if (items.length === 0) return null;
 
   return (
-    <YStack testID="something-for-you-rail" gap={12}>
-      <YStack paddingHorizontal={16}>
-        <SectionHeader
-          testID="something-for-you-rail-header"
-          title={t('mweb.home.somethingForYou')}
-        />
-      </YStack>
-
+    <HomeSection testID="something-for-you-rail" title={t('mweb.home.somethingForYou')}>
       {/* The last card is deliberately cut off by the screen edge — with no
           scrollbar it is the only signal that the row moves. */}
-      <ScrollRail testID="something-for-you-rail-list" gap={12} paddingHorizontal={16}>
+      <ScrollRail
+        testID="something-for-you-rail-list"
+        gap={AIRY_SPACE.title}
+        paddingHorizontal={AIRY_SPACE.gutter}
+        arrows={false}
+      >
         {items.map((item) => (
           <SomethingForYouTile key={item.id} item={item} onOpen={onOpen} />
         ))}
       </ScrollRail>
-    </YStack>
+    </HomeSection>
   );
 }
 
@@ -111,36 +112,23 @@ function SomethingForYouTile({
         recyclingKey={item.id}
       />
 
-      <Text
-        position="absolute"
-        top={12}
-        left={12}
-        right={12}
-        fontSize={14}
-        fontWeight="600"
-        lineHeight={18}
-        color="white"
-        numberOfLines={SOMETHING_FOR_YOU_TITLE_LINES}
-      >
-        {clampSomethingForYouTitle(item.title)}
-      </Text>
-
-      {Boolean(item.bottom_text) && (
-        <XStack
-          position="absolute"
-          left={0}
-          right={0}
-          bottom={0}
-          paddingHorizontal={10}
-          paddingVertical={8}
-          justifyContent="center"
-          backgroundColor="rgba(0,0,0,0.42)"
+      <LinearGradient colors={SHADE} style={StyleSheet.absoluteFill} />
+      <YStack position="absolute" left={16} right={16} bottom={16} gap={4}>
+        <Text
+          fontSize={14}
+          lineHeight={20}
+          fontWeight="600"
+          color="white"
+          numberOfLines={SOMETHING_FOR_YOU_TITLE_LINES}
         >
-          <Text fontSize={12} fontWeight="600" color="white" numberOfLines={1}>
+          {clampSomethingForYouTitle(item.title)}
+        </Text>
+        {item.bottom_text ? (
+          <Text fontSize={12} lineHeight={16} color="white" numberOfLines={1}>
             {item.bottom_text}
           </Text>
-        </XStack>
-      )}
+        ) : null}
+      </YStack>
     </Pressable>
   );
 }

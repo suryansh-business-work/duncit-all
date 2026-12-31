@@ -64,8 +64,7 @@ describe('UI Pod discovery', () => {
       'happening-nearby-header',
       'home-featured-pods-rail',
       `club-section-${club?.club_id}`,
-      'host-cta-banner',
-      'discover-nearby-card',
+      'home-promo-cards',
     ]);
     cy.byTestId('happening-nearby-header-title').should('have.text', 'Happening nearby');
     cy.byTestId(`club-section-${club?.club_id}-header-title`).should('have.text', club?.club_name);
@@ -154,9 +153,8 @@ describe('UI Pod discovery', () => {
 
   it('PD-06 a member who is not a host is invited to become one, with no create-pod button', () => {
     openHome();
-    cy.byTestId('host-cta-banner').should('contain.text', 'Become a host');
     cy.byTestId('home-create-pod-fab').should('not.exist');
-    cy.byTestId('host-cta-banner-button').should('have.text', 'Get started').click();
+    cy.byTestId('host-cta-banner-button').should('have.text', 'Become a host').click();
     cy.location('pathname').should('eq', '/earn');
   });
 

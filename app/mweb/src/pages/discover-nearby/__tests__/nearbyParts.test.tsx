@@ -117,11 +117,11 @@ describe('NearbyPodDrawer', () => {
     expect(screen.queryByText(fallbackT('discoverNearby.drawerTitle'))).toBeNull();
   });
 
-  it('lists every pod at the place with its hosts and how far it is', () => {
+  it('lists every pod at the place and how far it is', () => {
     renderDrawer(true);
     expect(screen.getByText(fallbackT('discoverNearby.drawerTitle'))).toBeInTheDocument();
     expect(screen.getByText(fallbackT('discoverNearby.distance', { vars: { distance: '1.5' } }))).toBeInTheDocument();
-    expect(screen.getByTestId('card-p1')).toHaveTextContent('Sketch Night Riya, Kabir');
+    expect(screen.getByTestId('card-p1')).toHaveTextContent('Sketch Night');
     expect(screen.getByTestId('card-p2')).toHaveTextContent('Loops');
   });
 

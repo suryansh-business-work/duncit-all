@@ -25,34 +25,29 @@ interface Props {
   disabled?: boolean;
   /** Forwarded to FilterBar — off on the full pod lists, whose order is fixed. */
   showSort?: boolean;
-  /** Home's trigger: the 52px round green button beside the search bar
-   * (native twin: HomeFilterButton `round`). Off = the "Filter" pill. */
-  round?: boolean;
+  /** Home's trigger: the bare 48px icon inside the search bar (native twin:
+   * HomeFilterButton `inline`). Off = the "Filter" pill. */
+  inline?: boolean;
 }
 
 const DEFAULT_SORT: SortBy = 'DATE_ASC';
 
-/** The round trigger's own look — the filled primary circle, kept legible (just
- * dimmed) while disabled, as native draws it. */
-/**
- * The round trigger's count sits in the button's own top-right corner, not
- * half outside it: Home's search row is the first thing in the scroll area,
- * which clipped the part that stuck out. The hidden (zero) badge keeps MUI's
- * scale-out. Native twin: HomeFilterButton's FilterBadge.
- */
-const ROUND_BADGE_SX = {
+/** The inline trigger's count sits in the button's own top-right corner. The
+ * hidden (zero) badge keeps MUI's scale-out. Native twin: HomeFilterButton's
+ * FilterBadge. */
+const INLINE_BADGE_SX = {
   '& .MuiBadge-badge:not(.MuiBadge-invisible)': { top: 0, right: 0, transform: 'none' },
 } as const;
 
-const ROUND_SX = {
-  width: 52,
-  height: 52,
-  minWidth: 52,
-  minHeight: 52,
-  bgcolor: 'primary.main',
-  color: 'primary.contrastText',
-  '&:hover': { bgcolor: 'primary.dark' },
-  '&.Mui-disabled': { bgcolor: 'primary.main', color: 'primary.contrastText', opacity: 0.4 },
+/** The inline trigger: just the icon, dimmed while disabled. */
+const INLINE_SX = {
+  width: 48,
+  height: 48,
+  minWidth: 48,
+  minHeight: 48,
+  bgcolor: 'transparent',
+  color: 'text.primary',
+  '&.Mui-disabled': { bgcolor: 'transparent', color: 'text.primary', opacity: 0.4 },
 } as const;
 
 /** The "Filter" pill used on the full pod lists. */
@@ -102,14 +97,14 @@ export default function FilterMenu(props: Readonly<Props>) {
   const triggerLabel = activeCount
     ? t('mweb.a11y.openFiltersActive', { vars: { count: activeCount } })
     : t('mweb.explore.openFilters');
-  const trigger = props.round ? (
-    <Badge badgeContent={activeCount} color="secondary" overlap="circular" sx={ROUND_BADGE_SX}>
+  const trigger = props.inline ? (
+    <Badge badgeContent={activeCount} color="secondary" overlap="circular" sx={INLINE_BADGE_SX}>
       <DuncitRoundButton
         data-testid="home-filter-button"
         onClick={() => setOpen(true)}
         disabled={props.disabled}
         aria-label={triggerLabel}
-        sx={ROUND_SX}
+        sx={INLINE_SX}
       >
         <TuneRoundedIcon />
       </DuncitRoundButton>

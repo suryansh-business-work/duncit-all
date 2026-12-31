@@ -8,12 +8,12 @@ import AddIcon from '@mui/icons-material/Add';
 export const STORY_RING_GRADIENT = (theme: Theme) => theme.palette.secondary.main;
 
 /** Ring, then a 2px surface gap, around the avatar: accent when unseen, a
- * hairline once seen, a dashed outline on the "add" tile. Both rings are 2.5px
+ * hairline once seen, a dashed outline on the "add" tile. Both rings are 2px
  * deep in total so a tile never changes size when it is seen. */
 function ringSx(add: boolean, active: boolean) {
-  if (add) return { p: 1.5, border: '1.5px dashed', borderColor: 'divider' };
-  if (active) return { p: '2.5px', background: STORY_RING_GRADIENT };
-  return { p: '1.5px', border: '1px solid', borderColor: 'divider' };
+  if (add) return { p: 1, border: '1.5px dashed', borderColor: 'divider' };
+  if (active) return { p: '2px', background: STORY_RING_GRADIENT };
+  return { p: '1px', border: '1px solid', borderColor: 'divider' };
 }
 
 interface HomeStatusTileProps {
@@ -53,11 +53,10 @@ export default function HomeStatusTile({
       type="button"
       data-testid={testId}
       onClick={onClick}
-      spacing={0.6}
+      spacing={1}
       sx={{
         alignItems: "center",
-        width: 70,
-        minHeight: 90,
+        width: 72,
         flex: '0 0 auto',
         p: 0,
         border: 0,
@@ -70,8 +69,8 @@ export default function HomeStatusTile({
       }}>
       <Box
         sx={{
-          width: 62,
-          height: 62,
+          width: 64,
+          height: 64,
           borderRadius: '50%',
           ...ringSx(add, active),
           position: 'relative',
@@ -85,9 +84,9 @@ export default function HomeStatusTile({
             height: '100%',
             borderRadius: '50%',
             overflow: 'hidden',
-            bgcolor: add ? 'action.hover' : 'background.paper',
+            bgcolor: add ? 'action.hover' : 'background.default',
             border: add ? 0 : '2px solid',
-            borderColor: 'background.paper',
+            borderColor: 'background.default',
             display: 'grid',
             placeItems: 'center',
           }}
@@ -110,7 +109,7 @@ export default function HomeStatusTile({
               bgcolor: 'primary.main',
               color: 'primary.contrastText',
               border: 2,
-              borderColor: 'background.paper',
+              borderColor: 'background.default',
               display: 'grid',
               placeItems: 'center',
             }}
@@ -123,9 +122,8 @@ export default function HomeStatusTile({
         variant="caption"
         sx={{
           width: '100%',
-          minHeight: 17,
-          fontWeight: 600,
-          lineHeight: 1.15,
+          fontSize: 12,
+          lineHeight: '16px',
           textAlign: 'center',
           overflow: 'hidden',
           textOverflow: 'ellipsis',

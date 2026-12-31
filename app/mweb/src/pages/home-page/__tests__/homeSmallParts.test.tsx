@@ -213,23 +213,22 @@ describe('ClubRecommendationRow', () => {
     id,
     club_id: `slug-${id}`,
     club_name: `Club ${id}`,
-    location_id: 'loc1',
+    locality: 'Pune',
     followers_count: 5,
     is_verified: true,
     club_feature_images_and_videos: [{ url: 'v.mp4', type: 'VIDEO' }, { url: 'logo.png', type: 'IMAGE' }],
     ...over,
   });
-  const locations = [{ id: 'loc1', location_name: 'Pune' }];
 
   it('renders nothing without clubs', () => {
     const { container } = inRouter(<ClubRecommendationRow clubs={[]} />);
     expect(container.querySelector('[data-testid="club-recommendation"]')).toBeNull();
   });
 
-  it('recommends a club the viewer does not follow yet, with city, members, verified mark and logo', () => {
+  it('recommends a club the viewer does not follow yet, with its area, members, verified mark and logo', () => {
     h.isFollowing.mockImplementation((id: string) => id === 'a');
     vi.spyOn(Math, 'random').mockReturnValue(0);
-    inRouter(<ClubRecommendationRow clubs={[club('a'), club('b')]} locations={locations} />);
+    inRouter(<ClubRecommendationRow clubs={[club('a'), club('b')]} />);
     const row = screen.getByTestId('club-recommendation');
     expect(row).toHaveTextContent('Club b');
     expect(row).toHaveTextContent(`Pune · ${fallbackT('mweb.home.membersMany', { count: 5 })}`);
@@ -267,16 +266,16 @@ describe('ClubRecommendationRow', () => {
     [1, fallbackT('mweb.home.membersOne'), `Pune · ${fallbackT('mweb.home.membersOne')}`],
   ])('shows the meta line for %s members', (count, _label, expected) => {
     vi.spyOn(Math, 'random').mockReturnValue(0);
-    inRouter(<ClubRecommendationRow clubs={[club('a', { followers_count: count })]} locations={locations} />);
+    inRouter(<ClubRecommendationRow clubs={[club('a', { followers_count: count })]} />);
     expect(screen.getByTestId('club-recommendation')).toHaveTextContent(expected);
   });
 
-  it('shows no meta line when there is no city and no members, and uses the first letter when there is no logo', () => {
+  it('shows no meta line when there is no area and no members, and uses the first letter when there is no logo', () => {
     vi.spyOn(Math, 'random').mockReturnValue(0);
     inRouter(
       <ClubRecommendationRow
-        clubs={[club('a', { followers_count: undefined, location_id: 'other', is_verified: false, club_feature_images_and_videos: undefined })]}
-        locations={locations}
+        clubs={[club('a', { followers_count: undefined, locality: null, is_verified: false, club_feature_images_and_videos: undefined })]}
+       
       />
     );
     const row = screen.getByTestId('club-recommendation');

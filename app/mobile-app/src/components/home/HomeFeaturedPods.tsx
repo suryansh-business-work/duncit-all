@@ -3,6 +3,7 @@ import type { HomePod } from '@/hooks/useHomeFeed';
 import { POD_CARD_RAIL_WIDTH, PodCard } from '@/components/home/PodCard';
 import { SeeAllCard } from '@/components/home/SeeAllCard';
 import { ScrollRail } from '@/components/ScrollRail';
+import { AIRY_SPACE } from '@/components/ui-standard';
 import { TrackedView, podExposure } from '@/components/clickstream';
 import { useClickstreamScroll } from '@/hooks/useClickstreamScroll';
 
@@ -19,6 +20,8 @@ interface HomeFeaturedPodsProps {
   onSeeAll: (startIndex?: number) => void;
   /** The category pill over each card's image (mock: "Sports"). */
   categoryLabelOf?: (pod: HomePod) => string | null;
+  /** That category's icon, inside the chip. */
+  categoryIconOf?: (pod: HomePod) => string | null | undefined;
 }
 
 /** Horizontal strip of the soonest pods — RN port of mWeb's HomeFeaturedPods. */
@@ -29,6 +32,7 @@ export function HomeFeaturedPods({
   onOpenPod,
   onSeeAll,
   categoryLabelOf,
+  categoryIconOf,
 }: Readonly<HomeFeaturedPodsProps>) {
   const onRailScroll = useClickstreamScroll('home-featured-pods', true);
   if (pods.length === 0) return null;
@@ -36,8 +40,9 @@ export function HomeFeaturedPods({
   return (
     <ScrollRail
       testID="home-featured-pods-scroll"
-      gap={12}
-      paddingHorizontal={16}
+      gap={AIRY_SPACE.title}
+      paddingHorizontal={AIRY_SPACE.gutter}
+      arrows={false}
       onScrolled={onRailScroll}
     >
       {pods.map((pod, index) => (
@@ -49,6 +54,7 @@ export function HomeFeaturedPods({
               showPlace={false}
               onPress={() => onOpenPod(pod)}
               categoryLabel={categoryLabelOf?.(pod)}
+              categoryIcon={categoryIconOf?.(pod)}
             />
           </TrackedView>
         </Reveal>

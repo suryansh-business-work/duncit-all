@@ -77,7 +77,6 @@ export default function ProfilePodsPanel({ userId, kind, requestFromHost }: Read
           <PodCard
             key={pod.id}
             pod={pod}
-            hostName={pod.host_names?.[0] ?? null}
             onOpen={() => openPod(navigate, pod)}
           />
         ))}

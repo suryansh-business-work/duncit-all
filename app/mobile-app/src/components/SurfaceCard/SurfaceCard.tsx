@@ -2,7 +2,7 @@ import { YStack, type YStackProps } from 'tamagui';
 
 /**
  * The calm design's card: an opaque `$surface` block with 24px corners,
- * borderless on the light ground and a hairline in dark (`$cardBorder`).
+ * borderless in both modes (`$cardBorder` is transparent).
  * Every prop is forwarded, so padding/gap/press styles are the caller's.
  * mWeb twin: `SURFACE_SX` in src/theme.ts.
  *

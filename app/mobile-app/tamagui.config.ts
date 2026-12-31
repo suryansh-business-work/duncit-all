@@ -85,12 +85,13 @@ export const LOCAL_PALETTES: ThemePalettes<ModeColors> = { light, dark };
 // falls back cleanly to the platform font instead of an unknown family.
 const brandFamily = Platform.OS === 'web' ? typography.fontFamily : defaultConfig.fonts.body.family;
 
-/** Both modes' brand theme keys for a set of palettes. Light cards sit
- * borderless on the off-white ground; dark cards keep the hairline (same rule
- * as mWeb's --duncit-card-border). */
+/** Both modes' brand theme keys for a set of palettes. Cards are
+ * borderless in both: their fill against the ground is what separates them
+ * (same rule as mWeb's --duncit-card-border). `cardBorder` stays a key, so a
+ * card's box keeps its 1px and nothing shifts. */
 export const brandThemes = (palettes: ThemePalettes<ModeColors>) => ({
   light: brandTheme(palettes.light, 'transparent'),
-  dark: brandTheme(palettes.dark, palettes.dark.border),
+  dark: brandTheme(palettes.dark, 'transparent'),
 });
 
 // A field without `placeholderTextColor` drew its hint near-invisible on the

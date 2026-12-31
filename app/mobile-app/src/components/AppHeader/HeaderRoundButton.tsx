@@ -12,8 +12,7 @@ interface Props {
 
 /**
  * The header's round actions (search, bell, avatar): a 40px `$surface`
- * circle on the page ground — borderless in light, a hairline in dark
- * (`$cardBorder`). The name rides on `aria-label`; there is no caption under
+ * circle on the page ground, borderless (`$cardBorder` is transparent). The name rides on `aria-label`; there is no caption under
  * it. mWeb twin: `HEADER_ROUND_BUTTON_SX` in app-header/headerButtonSx.
  */
 export function HeaderRoundButton({ testID, label, onPress, children }: Readonly<Props>) {

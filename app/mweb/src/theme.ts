@@ -93,10 +93,9 @@ export const buildTheme = (mode: PaletteMode = 'light', palette?: ModeColors) =>
   const APP_BG = 'none';
   // Near-flat, like the native cards (which carry no shadow at all).
   const CARD_SHADOW = isDark ? 'none' : `0 1px 2px ${alpha(INK, 0.05)}`;
-  // Light cards sit borderless on the off-white page; dark cards need the
-  // hairline to separate from a ground that is close in tone. The border stays
-  // 1px in both so nothing shifts between modes.
-  const CARD_BORDER_COLOR = isDark ? BORDER : 'transparent';
+  // Cards are borderless in both modes: the fill against the page is what
+  // separates them. The border stays 1px (transparent) so no box changes size.
+  const CARD_BORDER_COLOR = 'transparent';
   const CARD_BORDER = `1px solid ${CARD_BORDER_COLOR}`;
   return createTheme({
   palette: {

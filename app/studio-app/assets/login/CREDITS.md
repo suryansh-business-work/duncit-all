@@ -21,3 +21,13 @@ Admin > Login Pages sets its own. Free to use under the Pexels license
 | gig-1.jpg | isingizwe Manzi | https://www.pexels.com/photo/35533009/ |
 | gig-2.jpg | Mozzapics | https://www.pexels.com/photo/37485594/ |
 | gig-3.jpg | Vitaly Gariev | https://www.pexels.com/photo/36766731/ |
+
+The `-bg.jpg` photos are behind the sign-in screens, cropped portrait:
+
+| File | Photographer | Source |
+| --- | --- | --- |
+| venue-bg.jpg | see source | https://www.pexels.com/photo/6205471/ |
+| host-bg.jpg | Pew Nguyen | https://www.pexels.com/photo/15089918/ |
+| club-bg.jpg | Jeff Vinluan | https://www.pexels.com/photo/7775776/ |
+| brand-bg.jpg | Kampus Production | https://www.pexels.com/photo/7289733/ |
+| gig-bg.jpg | Sanket Mishra | https://www.pexels.com/photo/39570857/ |

@@ -953,6 +953,9 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "admin.loginPages.studioIntro": [
     "Pictures that slide across the top of the {app} sign-in screen, in this order. With none, the app shows the pictures it ships with.",
   ],
+  "admin.loginPages.backgroundHint": [
+    "The image or video behind the {app} sign-in and sign-up screens. A video plays muted and looping, and wins if both are on. With both off, the app shows its first Getting started picture.",
+  ],
   "admin.loginPages.introSlidesTitle": ["First-visit intro slides"],
   "admin.loginPages.introSlidesHint": [
     "Up to 3 pictures behind the three intro slides someone sees the first time they open the member app (mWeb and app), in this order.",

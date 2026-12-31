@@ -84,7 +84,7 @@ export default function AuthHero({ room, gap, children }: Readonly<Props>) {
             sx={MEDIA_SX}
           />
         ) : (
-          <Box component="img" data-testid="auth-backdrop-image" src={imageUrl} alt="" sx={MEDIA_SX} />
+          <Box component="img" data-testid="auth-backdrop-image" src={imageUrl} alt="" sx={{ ...MEDIA_SX, objectPosition: 'top' }} />
         )}
       </Box>
       <Box

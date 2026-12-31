@@ -109,13 +109,13 @@ export function AuthScaffold({
               right={16}
               zIndex={2}
               gap={8}
-              flexDirection="row-reverse"
               flexWrap="wrap"
-              justifyContent="space-between"
               pointerEvents="box-none"
             >
-              {topAction}
               <AuthTopEntry />
+              <YStack marginLeft="auto" pointerEvents="box-none">
+                {topAction}
+              </YStack>
             </XStack>
           </ScrollView>
         </KeyboardScreen>

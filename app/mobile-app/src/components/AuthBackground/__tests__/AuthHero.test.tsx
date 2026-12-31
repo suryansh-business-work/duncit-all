@@ -113,9 +113,10 @@ describe('AuthHero — media', () => {
     withHero({ image: 'https://cdn/pic.jpg' });
     renderHero();
     const hero = screen.getByTestId('auth-hero');
-    expect(within(hero).getByTestId('auth-backdrop-image').props.source).toEqual({
-      uri: 'https://cdn/pic.jpg',
-    });
+    const image = within(hero).getByTestId('auth-backdrop-image');
+    expect(image.props.source).toEqual({ uri: 'https://cdn/pic.jpg' });
+    // Fills the hero, and a crop keeps the top, where the faces are.
+    expect(image.props).toMatchObject({ contentFit: 'cover', contentPosition: 'top' });
     expect(within(hero).getByTestId('hero-child')).toBeOnTheScreen();
     expect(screen.queryByTestId('auth-backdrop-video')).toBeNull();
   });

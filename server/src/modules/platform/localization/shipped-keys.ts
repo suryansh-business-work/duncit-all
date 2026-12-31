@@ -873,7 +873,7 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "admin.loginPages.apps.gig": "Gig Jobs",
   "admin.loginPages.apps.host": "Host Studio",
   "admin.loginPages.apps.venue": "Venue Studio",
-  "admin.loginPages.backgroundHint": "The image or video behind the {app} sign-in and sign-up screens. A video plays muted and looping, and wins if both are on. With both off, the app shows its first Getting started picture.",
+  "admin.loginPages.backgroundHint": "The image or video behind the {app} sign-in and sign-up screens. A video plays muted and looping, and wins if both are on. With both off, the app shows the photo it ships with.",
   "admin.loginPages.backgroundTitle": "Login background",
   "admin.loginPages.intro": "Each app’s login background and its Getting started pictures.",
   "admin.loginPages.introSlidesEmpty": "No pictures set: the slides show its own artwork on a plain background.",

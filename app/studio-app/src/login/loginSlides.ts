@@ -68,3 +68,12 @@ export const BUNDLED_SLIDES: Readonly<Record<StudioAppId, readonly AuthPicture[]
     require('../../assets/login/gig-3.jpg'),
   ],
 };
+
+/** The photo each app ships with behind its sign-in screens: portrait, faces high, so the heading's fade leaves them clear. */
+export const BUNDLED_BACKGROUND: Readonly<Record<StudioAppId, AuthPicture>> = {
+  venue: require('../../assets/login/venue-bg.jpg'),
+  host: require('../../assets/login/host-bg.jpg'),
+  club: require('../../assets/login/club-bg.jpg'),
+  brand: require('../../assets/login/brand-bg.jpg'),
+  gig: require('../../assets/login/gig-bg.jpg'),
+};

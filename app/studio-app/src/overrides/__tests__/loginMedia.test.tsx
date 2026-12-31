@@ -5,7 +5,7 @@ import { AuthTopEntry } from '@/components/AuthTopEntry';
 import { useAuthHeroMedia } from '@/components/AuthBackground/useAuthHeroMedia';
 import { useIntroSlides } from '@/screens/IntroScreen/useIntroSlides';
 import { renderWithProviders } from '@/utils/test-utils';
-import { BUNDLED_SLIDES, STUDIO_BUILD_APP } from '@studio/login/loginSlides';
+import { BUNDLED_BACKGROUND, BUNDLED_SLIDES, STUDIO_BUILD_APP } from '@studio/login/loginSlides';
 import { STUDIO_VARIANTS, type StudioVariant } from '@studio/variant/studioVariants';
 
 import { useLoginBackgroundStore } from '../useAuthHeroMedia';
@@ -111,11 +111,12 @@ describe('login background', () => {
     expect(mockRequest).toHaveBeenCalledWith(expect.anything(), { app: 'HOST' });
   });
 
-  it('is the first Getting started picture while Admin has switched neither on', async () => {
+  it('is the photo this app ships with while Admin has switched neither on', async () => {
+    mockStudio = STUDIO_VARIANTS.brand;
     serve(ADMIN, OFF);
     expect(await read(useAuthHeroMedia)).toEqual({
       videoUrl: '',
-      picture: { uri: ADMIN[0] },
+      picture: BUNDLED_BACKGROUND.brand,
       hasHero: true,
     });
   });
@@ -125,7 +126,7 @@ describe('login background', () => {
     serve([], error);
     expect(await read(useAuthHeroMedia)).toEqual({
       videoUrl: '',
-      picture: BUNDLED_SLIDES.venue[0],
+      picture: BUNDLED_BACKGROUND.venue,
       hasHero: true,
     });
     expect(warn).toHaveBeenCalledWith('studio-login', 'studioLoginBackground', { error });

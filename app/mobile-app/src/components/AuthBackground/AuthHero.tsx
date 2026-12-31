@@ -1,11 +1,12 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { AccessibilityInfo, Image, StyleSheet } from 'react-native';
+import { AccessibilityInfo, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { VideoView, useVideoPlayer } from 'expo-video';
 import { Theme, YStack } from 'tamagui';
 import { auth } from '@duncit/auth-tokens';
 import { logs } from '@duncit/logs';
 
+import { AppImage } from '@/components/AppImage';
 import { useAuthHeroMedia } from '@/components/AuthBackground/useAuthHeroMedia';
 
 /**
@@ -100,12 +101,13 @@ export function AuthHero({ room, children }: Readonly<AuthHeroProps>) {
     <YStack testID="auth-hero" overflow="hidden" flexGrow={1}>
       <YStack position="absolute" top={0} left={0} right={0} bottom={0} pointerEvents="none">
         {picture ? (
-          <Image
+          // Not react-native's Image: that draws a shipped picture at its own pixel
+          // size, so only a corner of it. The foot is faded, so a crop keeps the top.
+          <AppImage
             testID="auth-backdrop-image"
             source={picture}
             style={StyleSheet.absoluteFill}
-            resizeMode="cover"
-            accessibilityIgnoresInvertColors
+            cropFrom="top"
           />
         ) : null}
         {videoUrl ? <BackdropVideo url={videoUrl} overPicture={picture !== null} /> : null}

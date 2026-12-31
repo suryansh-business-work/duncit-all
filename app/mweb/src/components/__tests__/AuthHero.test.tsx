@@ -70,6 +70,8 @@ describe('AuthHero', () => {
     const image = screen.getByTestId('auth-backdrop-image');
     expect(image).toHaveAttribute('src', 'https://cdn.test/login.jpg');
     expect(image).toHaveAttribute('alt', '');
+    // The foot is faded, so a crop keeps the top, where the faces are.
+    expect(image).toHaveStyle({ objectFit: 'cover', objectPosition: 'top' });
     expect(image.parentElement).toHaveAttribute('aria-hidden', 'true');
     expect(screen.getByTestId('auth-hero-fade')).toHaveAttribute('aria-hidden', 'true');
     // The heading is IN the hero band — it can never slide off the photo.

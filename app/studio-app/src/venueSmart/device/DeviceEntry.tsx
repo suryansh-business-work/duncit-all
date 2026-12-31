@@ -37,7 +37,7 @@ export function DeviceEntry() {
         onPress={pair}
         minHeight={44}
         gap={8}
-        paddingHorizontal={16}
+        paddingHorizontal={12}
         borderRadius={radii.pill}
         alignItems="center"
         backgroundColor="$surface"
@@ -46,7 +46,7 @@ export function DeviceEntry() {
         pressStyle={PRESS_STYLE.surface}
       >
         <MaterialIcons name="point-of-sale" size={20} color={color} />
-        <Text fontSize={15} fontWeight="600" color="$color">
+        <Text fontSize={14} fontWeight="600" color="$color">
           {label}
         </Text>
       </XStack>

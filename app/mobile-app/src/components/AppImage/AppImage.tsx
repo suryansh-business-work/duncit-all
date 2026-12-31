@@ -10,6 +10,8 @@ export interface AppImageProps {
   /** Stable key for list recycling — clears the previous image on view reuse
    * so a recycled row never flashes the outgoing image. */
   recyclingKey?: string;
+  /** Which part a crop keeps: the middle, or the top (faces, over a faded foot). */
+  cropFrom?: 'center' | 'top';
   testID?: string;
   /** Softens the picture — a backdrop behind something else. */
   blurRadius?: number;
@@ -41,6 +43,7 @@ export function AppImage({
   style,
   resizeMode = 'cover',
   recyclingKey,
+  cropFrom = 'center',
   testID,
   blurRadius,
   accessibilityLabel,
@@ -61,6 +64,7 @@ export function AppImage({
       source={source}
       style={style}
       contentFit={resizeMode}
+      contentPosition={cropFrom}
       blurRadius={blurRadius}
       recyclingKey={recyclingKey}
       cachePolicy={CACHE_POLICY}

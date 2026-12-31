@@ -1204,7 +1204,7 @@ changeRequests: {
       intro: 'Each app’s login background and its Getting started pictures.',
       backgroundTitle: 'Login background',
       backgroundHint:
-        'The image or video behind the {app} sign-in and sign-up screens. A video plays muted and looping, and wins if both are on. With both off, the app shows its first Getting started picture.',
+        'The image or video behind the {app} sign-in and sign-up screens. A video plays muted and looping, and wins if both are on. With both off, the app shows the photo it ships with.',
       studioTitle: 'Getting started slides',
       studioIntro:
         'Up to 3 pictures behind the three Getting started slides someone sees the first time they open {app}, in this order.',

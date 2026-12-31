@@ -11,9 +11,8 @@ const drift = keyframes`
 export const REDUCED_MOTION = '@media (prefers-reduced-motion: reduce)';
 
 /**
- * The animated brand gradient the Earn with Duncit surfaces wear — the Home
- * card and the sidebar's Earn tile — from the theme's own palette. The motion
- * stops for people who ask for less (WCAG 2.2.2).
+ * The animated brand gradient of Home's Earn with Duncit card, from the theme's
+ * own palette. The motion stops for people who ask for less (WCAG 2.2.2).
  */
 export const ANIMATED_BRAND_GRADIENT_SX = {
   color: 'primary.contrastText',

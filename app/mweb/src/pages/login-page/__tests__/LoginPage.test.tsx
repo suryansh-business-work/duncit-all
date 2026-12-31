@@ -131,6 +131,13 @@ describe('LoginPage — the one box', () => {
     expect(screen.getByText(/9\.9\.9/)).toBeInTheDocument();
   });
 
+  it('offers the intro slides on the first step only, keeping the redirect', () => {
+    mount({}, '/login?redirect=%2Fpods%2F42');
+    fireEvent.click(screen.getByTestId('login-intro'));
+    expect(here()).toBe('/login?redirect=%2Fpods%2F42');
+    expect(screen.getByTestId('state')).toHaveTextContent('{"intro":true}');
+  });
+
   it('refuses an empty box, then an unusable address, without leaving', async () => {
     mount();
     fireEvent.click(screen.getByTestId('identifier-submit'));

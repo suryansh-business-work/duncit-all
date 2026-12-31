@@ -1251,6 +1251,15 @@ changeRequests: {
       assetVideo: 'Video',
       favicon: 'Favicon',
       splash: 'Splash screen',
+      splashImage: 'Splash image',
+      splashVideo: 'Splash video',
+      splashFold: 'Splash screen for fold phones and tablets',
+      splashFoldImage: 'Fold splash image',
+      splashFoldVideo: 'Fold splash video',
+      splashFoldImageHint:
+        'Optional. Almost square, 9:10 — 2160×2400 px JPG/PNG, ≤ 1 MB. Shown on an unfolded phone or a tablet. Left empty, the splash above is used there too. Keep the logo and text in the middle 80%.',
+      splashFoldVideoHint:
+        'Optional. Almost square, 9:10 — 2160×2400 px MP4 (H.264), 3–6 s, ≤ 10 MB, no audio. Shown on an unfolded phone or a tablet. Left empty, the splash above is used there too.',
       headerLogo: 'Header logo',
       footerLogo: 'Footer logo',
       websiteLogos: 'Website Logos (marketing sites)',

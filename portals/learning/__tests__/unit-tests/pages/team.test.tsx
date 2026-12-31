@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import ManagerOnly from '../../../src/components/ManagerOnly';
 import TeamPage from '../../../src/pages/team/TeamPage';
@@ -41,6 +41,11 @@ const mountTeam = (team: ScriptedAnswer, route = '/team', sent: SentOperation[] 
 beforeEach(() => {
   session.roles = ['LEARNING_MANAGER'];
   session.loading = false;
+  // The default range ends today: on 31 December its start was the very day a test picks.
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-24T06:00:00.000Z') });
+});
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 describe('ManagerOnly', () => {

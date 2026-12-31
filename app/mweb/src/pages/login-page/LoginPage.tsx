@@ -9,6 +9,7 @@ import {
   type RecoveryHandoff,
 } from '@duncit/utils';
 import AuthBackground from '../../components/AuthBackground';
+import IntroLink from '../../components/intro/IntroLink';
 import { contactFromIdentifier } from '../../components/auth-ui/contact';
 import { identifierDefaults, type IdentifierValues } from '../../forms/identifier';
 import type { LoginPasswordValues } from '../../forms/login';
@@ -125,6 +126,7 @@ export default function LoginPage() {
 
   return (
     <AuthBackground>
+      {step === 'CHOOSE' && <IntroLink />}
       <LoginCard step={step} contact={contact}>
         {step === 'CHOOSE' && (
           <LoginIdentifierStep

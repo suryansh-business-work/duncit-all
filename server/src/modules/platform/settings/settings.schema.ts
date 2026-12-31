@@ -514,10 +514,16 @@ export const settingsTypeDefs = gql`
     mweb_logo_url: String!
     mweb_splash_url: String!
     mweb_splash_type: String!
+    "The splash on a wide screen (an unfolded phone, a tablet); empty keeps mweb_splash_url."
+    mweb_splash_fold_url: String!
+    mweb_splash_fold_type: String!
     mobile_favicon_url: String!
     mobile_logo_url: String!
     mobile_splash_url: String!
     mobile_splash_type: String!
+    "The splash on a wide screen (an unfolded phone, a tablet); empty keeps mobile_splash_url."
+    mobile_splash_fold_url: String!
+    mobile_splash_fold_type: String!
     portals_favicon_url: String!
     portals_logo_url: String!
     portals_splash_url: String!
@@ -613,10 +619,14 @@ export const settingsTypeDefs = gql`
     mweb_logo_url: String
     mweb_splash_url: String
     mweb_splash_type: String
+    mweb_splash_fold_url: String
+    mweb_splash_fold_type: String
     mobile_favicon_url: String
     mobile_logo_url: String
     mobile_splash_url: String
     mobile_splash_type: String
+    mobile_splash_fold_url: String
+    mobile_splash_fold_type: String
     portals_favicon_url: String
     portals_logo_url: String
     portals_splash_url: String

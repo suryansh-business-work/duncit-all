@@ -9,8 +9,14 @@ import { useIntroStore } from '@/stores/intro.store';
 import { renderWithProviders } from '@/utils/test-utils';
 
 const mockReplace = jest.fn();
+const mockGoBack = jest.fn();
+const mockCanGoBack = jest.fn();
 jest.mock('@react-navigation/native', () => ({
-  useNavigation: () => ({ replace: mockReplace }),
+  useNavigation: () => ({
+    replace: mockReplace,
+    goBack: mockGoBack,
+    canGoBack: mockCanGoBack,
+  }),
 }));
 jest.mock('@/services/graphql.client', () => ({ graphqlRequest: jest.fn() }));
 jest.mock('@/services/secure-storage', () => ({
@@ -36,6 +42,7 @@ const { width } = jest.requireActual('react-native').Dimensions.get('window') as
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockCanGoBack.mockReturnValue(false);
   useIntroSlidesStore.getState().reset();
   useBrandingStore.getState().reset();
   useIntroStore.setState({ seen: false });
@@ -122,5 +129,23 @@ describe('IntroScreen', () => {
     fireEvent.press(screen.getByTestId(testID));
     expect(mockReplace).toHaveBeenCalledWith(route);
     expect(useIntroStore.getState().seen).toBe(true);
+  });
+
+  it('goes back to the login screen it was opened from', () => {
+    mockCanGoBack.mockReturnValue(true);
+    answerWith([]);
+    renderWithProviders(<IntroScreen />);
+    fireEvent.press(screen.getByTestId('intro-login'));
+    expect(mockGoBack).toHaveBeenCalledTimes(1);
+    expect(mockReplace).not.toHaveBeenCalled();
+  });
+
+  it('still opens sign-up when it was opened from the login screen', () => {
+    mockCanGoBack.mockReturnValue(true);
+    answerWith([]);
+    renderWithProviders(<IntroScreen />);
+    fireEvent.press(screen.getByTestId('intro-start'));
+    expect(mockReplace).toHaveBeenCalledWith('Signup');
+    expect(mockGoBack).not.toHaveBeenCalled();
   });
 });

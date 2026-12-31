@@ -5,6 +5,7 @@ import { MockedProvider } from '@apollo/client/testing/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 
 import IntroGate from '../IntroGate';
+import IntroLink from '../IntroLink';
 import { hasSeenIntro, INTRO_SEEN_KEY, markIntroSeen } from '../introSeen';
 import { opLink, type OpHandler } from '../../../__tests__/op-link';
 import { fallbackT } from '../../../i18n/fallback';
@@ -29,7 +30,7 @@ function visit(address = '/login', slides: OpHandler = pictures([]), more: Recor
     <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} link={ops.link}>
       <MemoryRouter initialEntries={[address]}>
         <Routes>
-          <Route path="/login" element={<IntroGate><div data-testid="login" /></IntroGate>} />
+          <Route path="/login" element={<IntroGate><div data-testid="login"><IntroLink /><Where /></div></IntroGate>} />
           <Route path="*" element={<Where />} />
         </Routes>
       </MemoryRouter>
@@ -84,6 +85,8 @@ describe('the intro pictures', () => {
           mweb_logo_url: '',
           mweb_splash_url: '',
           mweb_splash_type: 'IMAGE',
+          mweb_splash_fold_url: '',
+          mweb_splash_fold_type: 'IMAGE',
           venues_card_video_url: '',
           login_background_image_enabled: true,
           login_background_image_url: login,
@@ -111,6 +114,28 @@ describe('leaving the intro', () => {
     click('intro-start');
     expect(screen.getByTestId('where')).toHaveTextContent('/register?redirect=%2F');
     expect(localStorage.getItem(INTRO_SEEN_KEY)).toBe('1');
+  });
+});
+
+describe('reopening the intro from login', () => {
+  const shared = '/login?redirect=%2Fpod%2Fchess';
+
+  it.each(['/login', shared])('opens from %s for someone who has seen it, and “Log in” returns there', async (address) => {
+    localStorage.setItem(INTRO_SEEN_KEY, '1');
+    visit(address);
+    expect(screen.getByTestId('login-intro')).toHaveTextContent('Getting started');
+    click('login-intro');
+    expect(screen.getByTestId('intro-screen')).toBeInTheDocument();
+    click('intro-login');
+    expect(await screen.findByTestId('where')).toHaveTextContent(address);
+    expect(screen.queryByTestId('intro-screen')).not.toBeInTheDocument();
+  });
+
+  it('keeps the shared link on the way to sign-up', () => {
+    visit(shared);
+    click('login-intro');
+    click('intro-start');
+    expect(screen.getByTestId('where')).toHaveTextContent('/register?redirect=%2Fpod%2Fchess');
   });
 });
 

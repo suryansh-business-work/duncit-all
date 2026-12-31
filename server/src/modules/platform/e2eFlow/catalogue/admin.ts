@@ -1547,6 +1547,7 @@ export const ADMIN_FLOWS: readonly CatalogueFlow[] = [
         steps: [
           ['Open "mWeb (duncit.com)"', 'Favicon, Logo and Splash screen fields with size guides (e.g. square PNG 512×512 for favicons)'],
           ['Open "Mobile App (Android / iOS / native web)"', 'The same fields plus a note that the store icon and OS launch screen ship inside the binary'],
+          ['In the mWeb or Mobile App section, pick an image under "Splash screen for fold phones and tablets"', 'It is saved apart from the ordinary splash and fills an unfolded phone or a tablet; left empty, the ordinary splash fills those too'],
           ['In "Portals (admin / crm / tech / …)" switch Splash screen to Video and pick an MP4', 'The picker accepts video, shows the landscape size guide and a muted looping preview with controls'],
           ['Click "Save Branding"', 'Snackbar "Branding saved"'],
         ],

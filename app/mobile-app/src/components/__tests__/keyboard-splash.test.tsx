@@ -1,5 +1,5 @@
 import { act, screen } from '@testing-library/react-native';
-import { Platform } from 'react-native';
+import { Platform, useWindowDimensions } from 'react-native';
 import { Text } from 'tamagui';
 
 import { KeyboardScreen } from '@/components/KeyboardScreen';
@@ -8,6 +8,12 @@ import { useBranding } from '@/hooks/useBranding';
 import { renderWithProviders } from '@/utils/test-utils';
 
 jest.mock('@/hooks/useBranding');
+jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
+  __esModule: true,
+  default: jest.fn(),
+}));
+const screenIs = (width: number, height: number) =>
+  jest.mocked(useWindowDimensions).mockReturnValue({ width, height, scale: 1, fontScale: 1 });
 const mockedUseBranding = jest.mocked(useBranding);
 
 const brandingWith = (overrides: Record<string, unknown>) =>
@@ -25,6 +31,7 @@ const brandingWith = (overrides: Record<string, unknown>) =>
   }) as never;
 
 beforeEach(() => {
+  screenIs(360, 800);
   mockedUseBranding.mockReturnValue(brandingWith({}));
 });
 
@@ -95,17 +102,36 @@ describe('SplashOverlay', () => {
     expect(screen.getByTestId('splash-image')).toBeOnTheScreen();
   });
 
-  it('renders the admin-configured splash image contained (no crop) on brand red', () => {
+  it('fills the whole screen with the admin-configured splash image', () => {
     mockedUseBranding.mockReturnValue(
       brandingWith({ mobile_splash_url: 'https://cdn.duncit.com/splash.jpg' }),
     );
     renderWithProviders(<SplashOverlay />);
     const image = screen.getByTestId('splash-image');
     expect(image).toBeOnTheScreen();
-    // A wide wordmark-on-red asset must fit whole — AppImage maps resizeMode
-    // "contain" to expo-image's contentFit, never the cropping "cover".
-    expect(image.props.contentFit).toBe('contain');
+    // "contain" left red bands above and below on a tall phone.
+    expect(image.props.contentFit).toBe('cover');
     expect(screen.queryByTestId('auth-logo-fallback')).toBeNull();
+  });
+
+  it('shows the fold splash on an unfolded phone and the ordinary one on its cover screen', () => {
+    mockedUseBranding.mockReturnValue(
+      brandingWith({
+        mobile_splash_url: 'https://cdn.duncit.com/phone.jpg',
+        mobile_splash_fold_url: 'https://cdn.duncit.com/fold.jpg',
+        mobile_splash_fold_type: 'IMAGE',
+      }),
+    );
+    const { unmount } = renderWithProviders(<SplashOverlay />);
+    expect(screen.getByTestId('splash-image').props.source).toEqual({
+      uri: 'https://cdn.duncit.com/phone.jpg',
+    });
+    unmount();
+    screenIs(673, 841);
+    renderWithProviders(<SplashOverlay />);
+    expect(screen.getByTestId('splash-image').props.source).toEqual({
+      uri: 'https://cdn.duncit.com/fold.jpg',
+    });
   });
 
   it('plays the admin-configured splash video for a longer beat', () => {

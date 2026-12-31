@@ -16,6 +16,7 @@ import {
   isReelPreloaded,
   reelFeed,
   shouldExtendReelFeed,
+  splashMediaFor,
 } from '@duncit/utils';
 import { defineDemo, type PackageDemo } from '../../types';
 import type { PasswordRecoveryMock, HandleMock } from './mocks';
@@ -164,5 +165,21 @@ export const recoveryAndMediaDemos: PackageDemo[] = [
           .join(', '),
       };
     },
+  }),
+  defineDemo<{ width: number; height: number; phoneSplash: string; foldSplash: string }>({
+    id: 'splash-media',
+    title: 'Which boot splash a screen shows',
+    note:
+      'This is an unfolded phone. Set `width` to 360 and it is an ordinary one, so `Shown` becomes ' +
+      'the phone splash. Empty `foldSplash` and the phone splash fills the open fold too.',
+    mock: {
+      width: 673,
+      height: 841,
+      phoneSplash: 'https://ik.imagekit.io/esdata1/branding/splash-phone.jpg',
+      foldSplash: 'https://ik.imagekit.io/esdata1/branding/splash-fold.jpg',
+    },
+    compute: (mock) => ({
+      Shown: splashMediaFor(mock, { url: mock.phoneSplash }, { url: mock.foldSplash }).url,
+    }),
   }),
 ];

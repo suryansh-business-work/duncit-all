@@ -4194,3 +4194,5 @@ export {
   type NotetakerMeetingFacts,
 } from './notetaker-meeting';
 export { duplicateCategoryRows, EMPTY_CATEGORY, isCompleteCategory, type AdminCategoryValue } from './category-rows';
+// The boot splash that suits the screen (mWeb + native).
+export { splashMediaFor, WIDE_SPLASH_RATIO, type SplashAsset } from './splash-media';

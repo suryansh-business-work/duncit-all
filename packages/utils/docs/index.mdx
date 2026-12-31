@@ -16,6 +16,8 @@ consumers:
   - 'packages/media-picker'
   - 'packages/ad-request-form'
 exports:
+  - 'splashMediaFor'
+  - 'WIDE_SPLASH_RATIO'
   - 'isNotetakerInCall'
   - 'notetakerClockOf'
   - 'notetakerDeliveryActions'
@@ -6439,3 +6441,17 @@ toVenueFeedbackInput(venueId, { ...values, overall: 4 }); // unrated categories 
 
 The Duncit rating and a venue's Google rating are never added together: this module is only the
 Duncit side. The form's Zod schema is `makeVenueFeedbackSchema` in `@duncit/forms/schemas`.
+
+## Which boot splash a screen shows — `splash-media`
+
+Admin > Branding keeps two boot splashes for mWeb and for the app: the ordinary one and an optional one for
+unfolded phones and tablets. `splashMediaFor(screen, phone, fold)` picks by shape: from `WIDE_SPLASH_RATIO`
+(width ÷ height of 0.6) up, the fold splash when it is set, otherwise the ordinary one. Both apps draw the
+result over the whole screen, cropped to fill it. An empty `url` means none is set: draw the logo.
+
+```ts
+import { splashMediaFor } from '@duncit/utils';
+
+splashMediaFor({ width: 673, height: 841 }, { url: phoneUrl, type: 'IMAGE' }, { url: foldUrl, type: 'IMAGE' });
+// → { url: foldUrl, isVideo: false }
+```

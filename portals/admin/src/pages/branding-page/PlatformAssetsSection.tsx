@@ -1,5 +1,6 @@
-import { Box, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
 import MediaPickerField from '../../components/MediaPickerField';
+import SplashMediaField from './SplashMediaField';
 import type { BrandingFormState, PlatformPrefix } from './queries';
 import { useTranslation } from '@duncit/shell';
 
@@ -21,7 +22,8 @@ interface Props {
 /**
  * One platform's asset set (favicon · logo · splash) for the Branding
  * accordions — reused for mWeb (1A), Mobile App (1B) and Portals (1C). The
- * splash supports an image or a video; recommended sizes are spelled out per
+ * splash supports an image or a video, with a second one for unfolded phones
+ * and tablets on the two apps; recommended sizes are spelled out per
  * field so uploads are consistent.
  */
 export default function PlatformAssetsSection({ prefix, sizes, form, setForm }: Readonly<Props>) {
@@ -30,8 +32,6 @@ export default function PlatformAssetsSection({ prefix, sizes, form, setForm }: 
   const logoKey = `${prefix}_logo_url` as const;
   const splashKey = `${prefix}_splash_url` as const;
   const splashTypeKey = `${prefix}_splash_type` as const;
-  const splashType = form[splashTypeKey] || 'IMAGE';
-  const isVideo = splashType === 'VIDEO';
 
   const update = (key: keyof BrandingFormState, value: string) =>
     setForm({ ...form, [key]: value });
@@ -64,54 +64,32 @@ export default function PlatformAssetsSection({ prefix, sizes, form, setForm }: 
         helperText={sizes.logo}
       />
 
-      <Stack spacing={1}>
-        <Stack direction="row" spacing={2} sx={{
-          alignItems: "center"
-        }}>
-          <Typography variant="subtitle2">{t('admin.branding.splash')}</Typography>
-          <ToggleButtonGroup
-            size="small"
-            exclusive
-            value={splashType}
-            onChange={(_e, next) => {
-              if (next) update(splashTypeKey, next);
-            }}
-          >
-            <ToggleButton value="IMAGE">{t('admin.branding.assetImage')}</ToggleButton>
-            <ToggleButton value="VIDEO">{t('admin.branding.assetVideo')}</ToggleButton>
-          </ToggleButtonGroup>
-        </Stack>
-        <MediaPickerField
-          label={isVideo ? 'Splash video' : 'Splash image'}
-          value={form[splashKey]}
-          onChange={(url) => update(splashKey, url)}
+      <SplashMediaField
+        heading={t('admin.branding.splash')}
+        labels={{ image: t('admin.branding.splashImage'), video: t('admin.branding.splashVideo') }}
+        hints={{ image: sizes.splashImage, video: sizes.splashVideo }}
+        url={form[splashKey]}
+        type={form[splashTypeKey]}
+        folder={`/branding/${prefix}`}
+        previewRatio={9 / 16}
+        onUrl={(url) => update(splashKey, url)}
+        onType={(type) => update(splashTypeKey, type)}
+      />
+
+      {/* The consoles draw one landscape splash; only the two apps meet a fold. */}
+      {prefix !== 'portals' && (
+        <SplashMediaField
+          heading={t('admin.branding.splashFold')}
+          labels={{ image: t('admin.branding.splashFoldImage'), video: t('admin.branding.splashFoldVideo') }}
+          hints={{ image: t('admin.branding.splashFoldImageHint'), video: t('admin.branding.splashFoldVideoHint') }}
+          url={form[`${prefix}_splash_fold_url`]}
+          type={form[`${prefix}_splash_fold_type`]}
           folder={`/branding/${prefix}`}
-          accept={isVideo ? 'video/*' : 'image/*'}
-          showPreview={!isVideo}
-          helperText={isVideo ? sizes.splashVideo : sizes.splashImage}
+          previewRatio={9 / 10}
+          onUrl={(url) => update(`${prefix}_splash_fold_url`, url)}
+          onType={(type) => update(`${prefix}_splash_fold_type`, type)}
         />
-        {isVideo && form[splashKey] && (
-          <Box
-            component="video"
-            src={form[splashKey]}
-            muted
-            loop
-            autoPlay
-            playsInline
-            // A looping preview needs a way to pause it (WCAG 2.2.2).
-            controls
-            sx={{
-              width: 132,
-              height: 234,
-              objectFit: 'cover',
-              borderRadius: 1.5,
-              border: 1,
-              borderColor: 'divider',
-              bgcolor: 'action.hover',
-            }}
-          />
-        )}
-      </Stack>
+      )}
     </Stack>
   );
 }

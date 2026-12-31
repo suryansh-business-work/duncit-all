@@ -34,6 +34,9 @@ const revenue = async () => {
   const metrics = await computeMetrics(from, to, {});
   return MONEY.map((key) => [key, metrics[key]]);
 };
+/** The two databases add in a different order, so a sum can differ in its last binary digit. */
+const withoutFloatNoise = (answer: unknown): unknown =>
+  JSON.parse(JSON.stringify(answer, (_key, value: unknown) => (typeof value === 'number' ? Number(value.toFixed(6)) : value)));
 /** Whether MongoDB was asked for totals of payments while `work` ran. */
 const asksMongo = async (work: () => Promise<unknown>) => {
   const aggregate = jest.spyOn(PaymentModel, 'aggregate');
@@ -68,7 +71,7 @@ it('says the same from PostgreSQL as from MongoDB, without asking MongoDB', asyn
   expect(before[0]).toMatchObject({ payment_count: 4, failed_count: 1, paid_total: 1000.09, refund_count: 2, refunded_total: 350.05, coins_redeemed: 20, last_paid_at: '2026-12-01T10:00:00.000Z' });
   expect(Object.fromEntries(before[1] as [string, { value: number }][])).toMatchObject({ total_expenses: { value: 50 }, failed_payments: { value: 1 }, returning_customers: { value: 1 } });
   await turn(true);
-  expect([await summary(), await revenue()]).toEqual(before);
+  expect(withoutFloatNoise([await summary(), await revenue()])).toEqual(withoutFloatNoise(before));
   expect(await asksMongo(revenue)).toBe(false);
   expect(await asksMongo(summary)).toBe(false);
 });

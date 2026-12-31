@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { Text } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 import {
   claimGoogleSignupHandoff,
   createGoogleSignupClaims,
@@ -18,6 +18,7 @@ import type { ContactLookup } from '@/services/auth.service';
 import { useLoginDraftStore } from '@/stores/login-draft.store';
 import { CodeStep } from './CodeStep';
 import { IdentifierStep } from './IdentifierStep';
+import { IntroLink } from './IntroLink';
 import { PasswordStep } from './PasswordStep';
 import { useSocialLogin } from './useSocialLogin';
 
@@ -50,6 +51,8 @@ export function LoginScreen() {
   // Password and code are two answers to the same step, so swapping replaces it.
   const swapTo = (next: 'PASSWORD' | 'OTP') => navigation.replace('Login', { step: next });
   const openSignup = () => navigation.navigate('Signup');
+  // The studio apps share this screen but have no slider to open.
+  const hasIntro = navigation.getState()?.routeNames.includes('Intro');
 
   const handleContact = (next: ContactLookup, isNew: boolean) => {
     setError(null);
@@ -90,71 +93,76 @@ export function LoginScreen() {
   }
 
   return (
-    <AuthScaffold
-      testID="login-screen"
-      title={title}
-      subtitle={step === 'CHOOSE' ? t('mweb.quickAuth.welcomeSubtitle') : undefined}
-    >
-      {step === 'CHOOSE' ? (
-        <IdentifierStep
-          socialLoading={social.busy}
-          onSocialCredential={(credential) => {
-            social.start(credential);
+    <YStack flex={1}>
+      {step === 'CHOOSE' && hasIntro ? (
+        <IntroLink onPress={() => navigation.navigate('Intro')} />
+      ) : null}
+      <AuthScaffold
+        testID="login-screen"
+        title={title}
+        subtitle={step === 'CHOOSE' ? t('mweb.quickAuth.welcomeSubtitle') : undefined}
+      >
+        {step === 'CHOOSE' ? (
+          <IdentifierStep
+            socialLoading={social.busy}
+            onSocialCredential={(credential) => {
+              social.start(credential);
+            }}
+            onSocialError={setError}
+            onContact={handleContact}
+            onSignup={openSignup}
+          />
+        ) : null}
+        {step === 'PASSWORD' && contact ? (
+          <PasswordStep
+            contact={contact}
+            onChange={backToBox}
+            onUseCode={() => swapTo('OTP')}
+            onForgotPassword={(recovery) => navigation.navigate('ForgotPassword', { recovery })}
+          />
+        ) : null}
+        {step === 'OTP' && contact ? (
+          <CodeStep
+            contact={contact}
+            onChange={backToBox}
+            onUsePassword={() => swapTo('PASSWORD')}
+            onSignup={openSignup}
+          />
+        ) : null}
+
+        {step === 'CHOOSE' && error ? (
+          <Text
+            testID="login-error"
+            role="alert"
+            aria-live="polite"
+            fontSize={14}
+            color="$danger"
+            textAlign="center"
+          >
+            {error}
+          </Text>
+        ) : null}
+        {step === 'CHOOSE' ? <LegalLinks prefix={t('mweb.auth.legalSignIn')} /> : null}
+
+        <GoogleLinkConsentModal
+          open={!!social.consent}
+          provider={social.consent?.credential.provider ?? 'GOOGLE'}
+          email={social.consent?.email ?? ''}
+          busy={social.linking}
+          error={social.consentError}
+          onAllow={() => {
+            social.allowLink();
           }}
-          onSocialError={setError}
-          onContact={handleContact}
-          onSignup={openSignup}
+          onDeny={social.denyLink}
         />
-      ) : null}
-      {step === 'PASSWORD' && contact ? (
-        <PasswordStep
-          contact={contact}
-          onChange={backToBox}
-          onUseCode={() => swapTo('OTP')}
-          onForgotPassword={(recovery) => navigation.navigate('ForgotPassword', { recovery })}
+        <GoogleSignupInviteModal
+          open={!!social.invite}
+          provider={social.invite?.provider ?? 'GOOGLE'}
+          email={social.invite?.email ?? ''}
+          onAccept={social.acceptInvite}
+          onDismiss={social.dismissInvite}
         />
-      ) : null}
-      {step === 'OTP' && contact ? (
-        <CodeStep
-          contact={contact}
-          onChange={backToBox}
-          onUsePassword={() => swapTo('PASSWORD')}
-          onSignup={openSignup}
-        />
-      ) : null}
-
-      {step === 'CHOOSE' && error ? (
-        <Text
-          testID="login-error"
-          role="alert"
-          aria-live="polite"
-          fontSize={14}
-          color="$danger"
-          textAlign="center"
-        >
-          {error}
-        </Text>
-      ) : null}
-      {step === 'CHOOSE' ? <LegalLinks prefix={t('mweb.auth.legalSignIn')} /> : null}
-
-      <GoogleLinkConsentModal
-        open={!!social.consent}
-        provider={social.consent?.credential.provider ?? 'GOOGLE'}
-        email={social.consent?.email ?? ''}
-        busy={social.linking}
-        error={social.consentError}
-        onAllow={() => {
-          social.allowLink();
-        }}
-        onDeny={social.denyLink}
-      />
-      <GoogleSignupInviteModal
-        open={!!social.invite}
-        provider={social.invite?.provider ?? 'GOOGLE'}
-        email={social.invite?.email ?? ''}
-        onAccept={social.acceptInvite}
-        onDismiss={social.dismissInvite}
-      />
-    </AuthScaffold>
+      </AuthScaffold>
+    </YStack>
   );
 }

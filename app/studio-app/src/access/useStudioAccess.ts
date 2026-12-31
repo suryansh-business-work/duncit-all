@@ -80,9 +80,9 @@ export function useStudioAccess(
   const [attempt, setAttempt] = useState(0);
   const { venueCount, failed } = useVenueCount(token, variant.id === 'venue', attempt);
 
-  // A retry asks for both halves again: the account too, when it was that which failed.
+  // Asks for both halves again: an approval gives the account its role (and an owner their venue).
   const recheck = useCallback(() => {
-    if (useMeStore.getState().error) fireAndForget(useMeStore.getState().refetch());
+    fireAndForget(useMeStore.getState().refetch());
     setAttempt((n) => n + 1);
   }, []);
 

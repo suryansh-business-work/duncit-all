@@ -10,7 +10,7 @@ export const STUDIO_APP_IDS: readonly StudioAppId[] = ['venue', 'host', 'club', 
 type Icon = ComponentProps<typeof MaterialIcons>['name'];
 
 /** Member routes, with no params, that an app's gate or dashboard opens. */
-export type ApplyRoute = 'RegisterVenue' | 'BecomeHost' | 'BeClubAdmin' | 'Earn' | 'GigJobs';
+export type ApplyRoute = 'RegisterVenue' | 'BecomeHost' | 'BeClubAdmin' | 'ListProduct' | 'GigJobs';
 export type FullDashboardRoute =
   'VenueManage' | 'HostDashboard' | 'ClubAdminDashboard' | 'ProductsManage';
 
@@ -146,7 +146,7 @@ export const STUDIO_VARIANTS: Readonly<Record<StudioAppId, StudioVariant>> = {
     icon: 'storefront',
     fullDashboard: 'ProductsManage',
     quickActions: ['orders', 'brands', 'returns', 'warehouses', 'integrations'],
-    applyRoute: 'Earn',
+    applyRoute: 'ListProduct',
     copy: {
       name: 'studioApp.apps.brand.name',
       noAccessTitle: 'studioApp.apps.brand.noAccessTitle',

@@ -4,6 +4,7 @@ import { logs } from '@duncit/logs';
 import { AuthTopEntry } from '@/components/AuthTopEntry';
 import { useAuthHeroMedia } from '@/components/AuthBackground/useAuthHeroMedia';
 import { useIntroSlides } from '@/screens/IntroScreen/useIntroSlides';
+import { useAuthStore } from '@/stores/auth.store';
 import { renderWithProviders } from '@/utils/test-utils';
 import { BUNDLED_BACKGROUND, BUNDLED_SLIDES, STUDIO_BUILD_APP } from '@studio/login/loginSlides';
 import { STUDIO_VARIANTS, type StudioVariant } from '@studio/variant/studioVariants';
@@ -141,5 +142,12 @@ describe('across the top of the sign-in screens', () => {
     mockStudio = STUDIO_VARIANTS.host;
     renderWithProviders(<AuthTopEntry />);
     expect(screen.queryByText('device-entry')).toBeNull();
+  });
+
+  it('offers it to nobody signed in: their application page is no sign-in screen', () => {
+    useAuthStore.setState({ token: 'tok' });
+    renderWithProviders(<AuthTopEntry />);
+    expect(screen.queryByText('device-entry')).toBeNull();
+    useAuthStore.setState({ token: null });
   });
 });

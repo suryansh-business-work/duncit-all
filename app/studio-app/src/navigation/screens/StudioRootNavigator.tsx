@@ -12,8 +12,8 @@ import { useIntroStore } from '@/stores/intro.store';
 import {
   AccessErrorScreen,
   CheckingAccessScreen,
-  NoAccessScreen,
 } from '@studio/access/AccessStateScreens';
+import { NoAccessScreen } from '@studio/access/NoAccessScreen';
 import { StudioAccessContext } from '@studio/access/StudioAccessContext';
 import { useStudioAccess } from '@studio/access/useStudioAccess';
 import { OpenAccountTab, OpenStudioTab } from '@studio/navigation/openTab';
@@ -72,7 +72,7 @@ const studio = (
 /**
  * Signed in without access: who the app is for and the way to apply first,
  * then the member screens that way runs through (register a venue, the host
- * and club applications, Earn). "Home" and the studio routes come back here.
+ * and club applications, a brand's). "Home" and the studio routes come back here.
  */
 const noAccess = (
   <>

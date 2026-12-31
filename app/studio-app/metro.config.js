@@ -69,6 +69,8 @@ const OVERRIDES = {
     'overrides/useAuthHeroMedia.ts',
   ),
   '@/screens/IntroScreen/useIntroSlides': path.join(OWN_SRC, 'overrides/useIntroSlides.ts'),
+  // Signing up reads as applying to this studio.
+  '@/hooks/useSignupWords': path.join(OWN_SRC, 'overrides/useSignupWords.ts'),
   // Across the top of the sign-in screens: Venue Studio's "Use as a venue device".
   '@/components/AuthTopEntry': path.join(OWN_SRC, 'overrides/AuthTopEntry.tsx'),
   // The member client, plus a paired venue device's session on Venue Smart calls.

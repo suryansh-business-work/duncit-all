@@ -27,6 +27,20 @@ export const STUDIO_APP_BUNDLE: NestedCatalogue = {
     },
     gate: {
       signedInAs: 'Signed in as {name}',
+      // Applying to a studio: under the sign-up heading, then the page before and after.
+      signupNote: 'Create your account, then apply. Your studio opens once you are approved.',
+      stepAnswerTitle: 'Answer a few questions',
+      stepAnswerBody: 'It takes a few minutes.',
+      stepMeetTitle: 'Meet our team',
+      stepMeetBody: 'Pick a time that suits you for a short call.',
+      stepOpenTitle: 'Get started',
+      stepOpenBody: 'Your studio opens in this app once you are approved.',
+      start: 'Start',
+      meetingTitle: 'Your meeting is booked',
+      meetingBody: 'Our team will meet you on {when}. Your studio opens here once you are approved.',
+      reviewTitle: 'We are reviewing your application',
+      reviewBody: 'Your studio opens here once you are approved.',
+      checkAgain: 'Check again',
       signOut: 'Sign out',
       errorBody: 'Check your connection and try again.',
       retry: 'Try again',
@@ -154,9 +168,9 @@ export const STUDIO_APP_BUNDLE: NestedCatalogue = {
     apps: {
       venue: {
         name: 'Venue Studio',
-        noAccessTitle: 'No venue on this account',
-        noAccessBody: 'Venue Studio is for venue owners. Register your venue and, once it is approved, manage it here.',
-        cta: 'Register your venue',
+        noAccessTitle: 'List your venue on Duncit',
+        noAccessBody: 'Tell us about your place. Once it is approved, you run it from here.',
+        cta: 'List your venue',
         // Its sign-in screen: the line under "Welcome back!" and the three labels below it.
         loginSubtitle: 'Run your venue on Duncit: answer pod requests, fill your slots and see what you earn.',
         loginChipEvents: 'Pod requests',
@@ -172,8 +186,8 @@ export const STUDIO_APP_BUNDLE: NestedCatalogue = {
       },
       host: {
         name: 'Host Studio',
-        noAccessTitle: 'You’re not a host yet',
-        noAccessBody: 'Host Studio is for Duncit hosts. Apply to host and, once you are approved, run your pods here.',
+        noAccessTitle: 'Host pods on Duncit',
+        noAccessBody: 'Tell us what you would like to host. Once you are approved, you run your pods from here.',
         cta: 'Become a host',
         loginSubtitle: 'Host pods on Duncit: plan them, fill your seats and see what you earn.',
         loginChipEvents: 'Your pods',
@@ -188,8 +202,8 @@ export const STUDIO_APP_BUNDLE: NestedCatalogue = {
       },
       club: {
         name: 'Club Admin Studio',
-        noAccessTitle: 'You don’t run a club yet',
-        noAccessBody: 'Club Admin Studio is for club admins. Apply to run a club and, once you are approved, manage it here.',
+        noAccessTitle: 'Run a club on Duncit',
+        noAccessBody: 'Tell us about you and your club. Once you are approved, you run it from here.',
         cta: 'Become a club admin',
         loginSubtitle: 'Run your club on Duncit: plan its pods, look after members and see what you earn.',
         loginChipEvents: 'Club pods',
@@ -204,8 +218,8 @@ export const STUDIO_APP_BUNDLE: NestedCatalogue = {
       },
       brand: {
         name: 'Brand Studio',
-        noAccessTitle: 'No brand on this account',
-        noAccessBody: 'Brand Studio is for Duncit brand partners. See how to partner with Duncit and, once you are approved, manage your brand here.',
+        noAccessTitle: 'Sell on Duncit',
+        noAccessBody: 'Tell us about your brand. Once you are approved, you manage it from here.',
         cta: 'Partner with Duncit',
         loginSubtitle: 'Sell on Duncit: list your products, handle orders and see what you earn.',
         loginChipEvents: 'Orders',

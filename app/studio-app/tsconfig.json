@@ -13,6 +13,7 @@
       // Member modules a studio app answers with its own (metro.config.js OVERRIDES).
       "@/components/AuthBackground/useAuthHeroMedia": ["./src/overrides/useAuthHeroMedia.ts"],
       "@/screens/IntroScreen/useIntroSlides": ["./src/overrides/useIntroSlides.ts"],
+      "@/hooks/useSignupWords": ["./src/overrides/useSignupWords.ts"],
       "@/components/AuthTopEntry": ["./src/overrides/AuthTopEntry.tsx"],
       "@/components/AppHeader": ["./src/overrides/AppHeader.tsx"],
       "@/hooks/useTranslation": ["./src/overrides/useTranslation.ts"],

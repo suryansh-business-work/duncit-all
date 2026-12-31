@@ -87,7 +87,7 @@ describe('useStudioAccess — Venue Studio', () => {
     await waitFor(() => expect(result.current.access).toBe('error'));
   });
 
-  it('asks again on recheck, refetching the profile only when that failed', async () => {
+  it('asks for the venues and the profile again on recheck: an approval changes either', async () => {
     mockRequest.mockRejectedValueOnce(new Error('offline')).mockResolvedValue(venues(1));
     const { result } = renderHook(() => useStudioAccess('t1', VENUE));
     await waitFor(() => expect(result.current.access).toBe('error'));
@@ -95,10 +95,6 @@ describe('useStudioAccess — Venue Studio', () => {
     act(() => result.current.recheck());
     await waitFor(() => expect(result.current.access).toBe('owner'));
     expect(mockRequest).toHaveBeenCalledTimes(2);
-    expect(mockRefetch).not.toHaveBeenCalled();
-
-    mockStore.error = new Error('me failed');
-    act(() => result.current.recheck());
     expect(mockRefetch).toHaveBeenCalledTimes(1);
   });
 

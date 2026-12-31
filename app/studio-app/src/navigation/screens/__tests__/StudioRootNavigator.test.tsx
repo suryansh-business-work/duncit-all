@@ -97,6 +97,11 @@ jest.mock('@studio/access/AccessStateScreens', () => {
   return {
     CheckingAccessScreen: () => <Text>checking</Text>,
     AccessErrorScreen: () => <Text>error</Text>,
+  };
+});
+jest.mock('@studio/access/NoAccessScreen', () => {
+  const { Text } = jest.requireActual('react-native');
+  return {
     NoAccessScreen: () => {
       mockHeardRecheck = jest
         .requireActual('@studio/access/StudioAccessContext')

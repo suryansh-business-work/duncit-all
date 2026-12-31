@@ -961,4 +961,22 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
     "Up to 3 pictures behind the three intro slides someone sees the first time they open the member app (mWeb and app), in this order.",
   ],
   "admin.loginPages.introSlidesEmpty": ["No pictures set: the intro shows its own artwork on a plain background."],
+  // The studio apps' page without access became that studio's own application.
+  "studioApp.apps.venue.noAccessTitle": ["No venue on this account"],
+  "studioApp.apps.venue.noAccessBody": [
+    "Venue Studio is for venue owners. Register your venue and, once it is approved, manage it here.",
+  ],
+  "studioApp.apps.host.noAccessTitle": ["You’re not a host yet"],
+  "studioApp.apps.host.noAccessBody": [
+    "Host Studio is for Duncit hosts. Apply to host and, once you are approved, run your pods here.",
+  ],
+  "studioApp.apps.club.noAccessTitle": ["You don’t run a club yet"],
+  "studioApp.apps.club.noAccessBody": [
+    "Club Admin Studio is for club admins. Apply to run a club and, once you are approved, manage it here.",
+  ],
+  "studioApp.apps.brand.noAccessTitle": ["No brand on this account"],
+  "studioApp.apps.brand.noAccessBody": [
+    "Brand Studio is for Duncit brand partners. See how to partner with Duncit and, once you are approved, manage your brand here.",
+  ],
+  "studioApp.apps.venue.cta": ["Register your venue"],
 };

@@ -3,7 +3,7 @@ import { fireEvent, screen } from '@testing-library/react-native';
 import { renderWithProviders } from '@/utils/test-utils';
 
 import { ActivityCard } from '../earnings/ActivityCard';
-import type { EarningBar, StudioEarnings } from '../earnings/useStudioEarnings';
+import type { StudioEarningBar as EarningBar, StudioEarnings } from '@duncit/utils';
 
 const BARS: EarningBar[] = [
   { start: '2026-09-01', unit: 'MONTH', earning: 2000, pods: 4, orders: 0 },

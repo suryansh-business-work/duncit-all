@@ -3,6 +3,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { studioMoreRows, type StudioMoreRow } from '@duncit/utils';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -10,7 +11,6 @@ import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 import type { RootStackParamList } from '@/navigation/types';
 
 import { useVenueSmartFlags } from '@/venueSmart/shared/useVenueSmartFlags';
-import { moreRowsFor, type MoreRow } from '@/studio/tabs/moreRows';
 
 interface Props {
   /** Opens one of the tabs More holds (Studio, Account). */
@@ -29,9 +29,9 @@ export function MoreTab({ onTab, device = false }: Readonly<Props>) {
   const { t } = useStudioCopy();
   const { accent, muted } = useThemeColors();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const rows = moreRowsFor(useVenueSmartFlags(), device);
+  const rows = studioMoreRows(useVenueSmartFlags(), device);
 
-  const open = (row: MoreRow) => {
+  const open = (row: StudioMoreRow) => {
     if ('tab' in row.target) onTab(row.target.tab);
     else navigation.navigate(row.target.stack);
   };

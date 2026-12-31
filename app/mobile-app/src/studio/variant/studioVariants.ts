@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react';
 import type { MaterialIcons } from '@expo/vector-icons';
-import type { PartnerStudioMode } from '@duncit/utils';
+import { STUDIO_HOMES, type PartnerStudioMode } from '@duncit/utils';
 
 /** Which studio app a build is: app.config.js sets it from STUDIO_APP. */
 export type StudioAppId = 'venue' | 'host' | 'club' | 'brand' | 'gig';
@@ -67,7 +67,7 @@ export const STUDIO_VARIANTS: Readonly<Record<StudioAppId, StudioVariant>> = {
     linkPrefix: 'duncitvenue://',
     icon: 'store',
     fullDashboard: 'VenueManage',
-    quickActions: ['slot-requests', 'pods', 'calendar', 'food-orders', 'earnings', 'settings'],
+    quickActions: STUDIO_HOMES.VENUE.quickActions,
     applyRoute: 'RegisterVenue',
     copy: {
       name: 'studioApp.apps.venue.name',
@@ -93,7 +93,7 @@ export const STUDIO_VARIANTS: Readonly<Record<StudioAppId, StudioVariant>> = {
     linkPrefix: 'duncithost://',
     icon: 'mic-external-on',
     fullDashboard: 'HostDashboard',
-    quickActions: ['create', 'pods', 'pod-requests', 'event-requests', 'nearby', 'share'],
+    quickActions: STUDIO_HOMES.HOST.quickActions,
     applyRoute: 'BecomeHost',
     copy: {
       name: 'studioApp.apps.host.name',
@@ -119,7 +119,7 @@ export const STUDIO_VARIANTS: Readonly<Record<StudioAppId, StudioVariant>> = {
     linkPrefix: 'duncitclub://',
     icon: 'groups',
     fullDashboard: 'ClubAdminDashboard',
-    quickActions: ['clubs', 'monitoring', 'auto-pods', 'change-requests'],
+    quickActions: STUDIO_HOMES.CLUB.quickActions,
     applyRoute: 'BeClubAdmin',
     copy: {
       name: 'studioApp.apps.club.name',
@@ -145,7 +145,7 @@ export const STUDIO_VARIANTS: Readonly<Record<StudioAppId, StudioVariant>> = {
     linkPrefix: 'duncitbrand://',
     icon: 'storefront',
     fullDashboard: 'ProductsManage',
-    quickActions: ['orders', 'brands', 'returns', 'warehouses', 'integrations'],
+    quickActions: STUDIO_HOMES.ECOMM.quickActions,
     applyRoute: 'ListProduct',
     copy: {
       name: 'studioApp.apps.brand.name',
@@ -192,17 +192,9 @@ export const STUDIO_VARIANTS: Readonly<Record<StudioAppId, StudioVariant>> = {
   },
 };
 
-/**
- * Each studio's app. A Record on purpose: a studio added to the shared
- * catalogue does not compile until its app is registered here, and the Duncit
- * app then opens it with the same dashboard and tabs as the studio app.
- */
-export const STUDIO_APP_OF_MODE: Readonly<Record<PartnerStudioMode, StudioAppId>> = {
-  VENUE: 'venue',
-  HOST: 'host',
-  CLUB: 'club',
-  ECOMM: 'brand',
-};
+/** The app of a studio: its registration in the shared STUDIO_HOMES names it. */
+export const studioVariantOfMode = (mode: PartnerStudioMode): StudioVariant =>
+  STUDIO_VARIANTS[STUDIO_HOMES[mode].id];
 
 /** The variant a build names. Anything unknown is Venue Studio, the first studio app. */
 export function studioVariantOf(raw: unknown): StudioVariant {

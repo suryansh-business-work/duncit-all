@@ -1,10 +1,9 @@
 import type { ComponentType } from 'react';
 import { fireEvent, screen } from '@testing-library/react-native';
-import { VENUE_SMART_FLAGS } from '@duncit/utils';
+import { VENUE_SMART_FLAGS, studioMoreRows } from '@duncit/utils';
 
 import { renderWithProviders } from '@/utils/test-utils';
 
-import { moreRowsFor } from '../../tabs/moreRows';
 import { MoreTab } from '../MoreTab';
 import { OrdersTab, PosTab, TablesTab } from '../VenueSmartTabs';
 
@@ -71,7 +70,7 @@ describe('More', () => {
     screen.unmount();
     renderWithProviders(<MoreTab onTab={mockOnTab} device />);
     expect(screen.queryByTestId('venue-smart-more-plans')).toBeNull();
-    expect(moreRowsFor(() => true, true).map((row) => row.key)).toEqual([
+    expect(studioMoreRows(() => true, true).map((row) => row.key)).toEqual([
       'live-desk',
       'cameras',
       'devices',
@@ -90,7 +89,7 @@ describe('More', () => {
   });
 
   it('keeps the rows in one order: settings first, then studio and account', () => {
-    expect(moreRowsFor(() => true).map((row) => row.key)).toEqual([
+    expect(studioMoreRows(() => true).map((row) => row.key)).toEqual([
       'live-desk',
       'cameras',
       'devices',

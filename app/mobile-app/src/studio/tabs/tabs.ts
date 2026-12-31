@@ -1,6 +1,12 @@
 import type { ComponentProps } from 'react';
 import type { MaterialIcons } from '@expo/vector-icons';
-import { VENUE_SMART_FLAGS, type VenueDeviceRole, type VenueSmartFlagKey } from '@duncit/utils';
+import {
+  STUDIO_TABS,
+  venueSmartOn,
+  venueSmartTabsOn,
+  type VenueDeviceRole,
+  type VenueSmartFlagKey,
+} from '@duncit/utils';
 
 import type { StudioVariant } from '@/studio/variant/studioVariants';
 
@@ -27,46 +33,6 @@ export interface StudioTab {
   labelKey: string;
   icon: ComponentProps<typeof MaterialIcons>['name'];
 }
-
-export const STUDIO_TABS: readonly StudioTab[] = [
-  { name: 'HomeTab', labelKey: 'studioApp.tabs.dashboard', icon: 'space-dashboard' },
-  { name: 'StudioTab', labelKey: 'studioApp.tabs.studio', icon: 'apps' },
-  { name: 'AccountTab', labelKey: 'studioApp.tabs.account', icon: 'person-outline' },
-];
-
-/** Venue Smart's tabs, each shown only while its feature is on; Home and More always. */
-const VENUE_SMART_TABS: readonly (StudioTab & { flag: VenueSmartFlagKey | null })[] = [
-  { name: 'HomeTab', labelKey: 'studioApp.tabs.home', icon: 'home', flag: null },
-  {
-    name: 'OrdersTab',
-    labelKey: 'studioApp.tabs.orders',
-    icon: 'receipt-long',
-    flag: VENUE_SMART_FLAGS.KITCHEN_ORDERS,
-  },
-  {
-    name: 'PosTab',
-    labelKey: 'studioApp.tabs.pos',
-    icon: 'point-of-sale',
-    flag: VENUE_SMART_FLAGS.POS,
-  },
-  {
-    name: 'TablesTab',
-    labelKey: 'studioApp.tabs.tables',
-    icon: 'table-restaurant',
-    flag: VENUE_SMART_FLAGS.TABLES,
-  },
-  { name: 'MoreTab', labelKey: 'studioApp.tabs.more', icon: 'menu', flag: null },
-];
-
-/** Venue Smart's tabs whose feature is on (Home and More always), in order. */
-const venueSmartTabsOn = (isOn: (flag: VenueSmartFlagKey) => boolean): StudioTab[] =>
-  VENUE_SMART_TABS.filter((tab) => tab.flag === null || isOn(tab.flag)).map(
-    ({ flag: _flag, ...tab }) => tab,
-  );
-
-/** True when any Venue Smart feature is on, which turns Venue Studio's tabs into Venue Smart's. */
-export const venueSmartOn = (isOn: (flag: VenueSmartFlagKey) => boolean): boolean =>
-  Object.values(VENUE_SMART_FLAGS).some(isOn);
 
 /** The tabs one app shows, and the routes it keeps without a button (opened from More). */
 export interface TabLayout {

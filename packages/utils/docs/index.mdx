@@ -379,6 +379,32 @@ exports:
   - 'studioOptionFlagKey'
   - 'StudioFlagState'
   - 'studioOptionGroups'
+  - 'StudioHomeId'
+  - 'StudioHomeConfig'
+  - 'StudioTabName'
+  - 'StudioHomeTab'
+  - 'StudioMoreTarget'
+  - 'StudioMoreRow'
+  - 'StudioEarningBar'
+  - 'StudioEarnings'
+  - 'StudioTrendBar'
+  - 'STUDIO_HOMES'
+  - 'studioQuickActions'
+  - 'studioPathOfRoute'
+  - 'STUDIO_TABS'
+  - 'venueSmartTabsOn'
+  - 'venueSmartOn'
+  - 'studioHomeTabs'
+  - 'STUDIO_MORE_ROWS'
+  - 'studioMoreRows'
+  - 'STUDIO_EARNINGS_COPY'
+  - 'STUDIO_ACTIVITY_COPY'
+  - 'studioEarningsOfSection'
+  - 'studioEarningsOfBrand'
+  - 'studioActivityBars'
+  - 'STUDIO_BAR_PATTERN'
+  - 'studioBarHeight'
+  - 'STUDIO_PENDING_VALUE'
   - 'StudioOptionGroups'
   - 'STUDIO_GROUP_ORDER'
   - 'STUDIO_SHARED_SECTIONS'
@@ -6454,4 +6480,28 @@ import { splashMediaFor } from '@duncit/utils';
 
 splashMediaFor({ width: 673, height: 841 }, { url: phoneUrl, type: 'IMAGE' }, { url: foldUrl, type: 'IMAGE' });
 // → { url: foldUrl, isVideo: false }
+```
+
+## A studio's home, the same everywhere — `studio-home`
+
+What a studio app opens on, written once for the studio apps, the Duncit app's Studio and mWeb's Studio:
+its tabs, its dashboard's quick actions and the words and figures of its two charts. `STUDIO_HOMES` is keyed
+by `PartnerStudioMode`, so a studio added to the catalogue does not compile until it is registered here, and
+registering it puts the same home in all three.
+
+| Export | What it gives |
+| --- | --- |
+| `STUDIO_HOMES[mode]` | The studio's `id`, its app's name key and its quick actions, in order. |
+| `studioHomeTabs(id, isOn)` | Its tabs: Dashboard, Studio and Account, or Venue Smart's once any of its features is on. |
+| `studioMoreRows(isOn, device?)` | Venue Smart's More rows; a paired device gets the settings only. |
+| `studioQuickActions(items, keys)` | The quick actions still switched on, in the studio's order. |
+| `studioPathOfRoute(route)` | A Studio page's mWeb path from its native route, `undefined` when the catalogue has none. |
+| `studioEarningsOfSection`, `studioEarningsOfBrand` | The server's answer as one `StudioEarnings` shape. |
+| `studioActivityBars(id, bars)`, `studioBarHeight(value, max)` | The second chart's figures, and a bar's height in percent. |
+
+```ts
+import { STUDIO_HOMES, studioHomeTabs, venueSmartFlagReader } from '@duncit/utils';
+
+studioHomeTabs(STUDIO_HOMES.VENUE.id, venueSmartFlagReader(flags)).map((tab) => tab.name);
+// → ['HomeTab', 'PosTab', 'MoreTab'] with only the counter POS on
 ```

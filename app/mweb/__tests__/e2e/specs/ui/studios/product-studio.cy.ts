@@ -9,7 +9,7 @@ import { declineTracking, publicFlag, requireProductsOn, visitAndWait } from '..
  * The run account is granted ECOMM_MANAGER for this spec (revoked in after()).
  * /products/manage ("ecomm Studio") sums `availablePodProducts`: the number of
  * products, the units in stock and the rounded average price
- * (products-manage-page/index.tsx); /products/options lists the ECOMM studio's
+ * (products-manage-page/index.tsx); /products/options?view=studio lists the ECOMM studio's
  * options from the shared catalogue (`studioOptionsFor`), with no role switcher
  * for an account holding a single partner role. The figures are computed from
  * the same query the page runs.
@@ -60,7 +60,7 @@ describe('Product Studio', () => {
     publicFlag('auto_pods').then((autoPods) => {
       const options = studioOptionsFor('ECOMM', ['USER', ...ROLES], { autoPods });
       expect(options, 'the ECOMM studio has options for an ECOMM_MANAGER').not.to.be.empty;
-      cy.visitApp('/products/options');
+      cy.visitApp('/products/options?view=studio');
       cy.location('pathname').should('eq', '/products/options');
       cy.byTestId('studio-options-ecomm').should('be.visible');
       cy.byTestId('studio-role-switcher').should('not.exist');

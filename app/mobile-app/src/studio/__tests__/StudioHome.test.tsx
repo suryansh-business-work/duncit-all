@@ -22,6 +22,10 @@ jest.mock('@/hooks/useFeatureFlag', () => ({
   useFeatureFlag: () => true,
   usePublicFeatureFlags: () => mockFlags,
 }));
+let mockBlocked = false;
+jest.mock('@/hooks/useStudioEmailGate', () => ({
+  useStudioEmailGate: () => ({ blocks: () => mockBlocked }),
+}));
 jest.mock('@/components/notifications', () => {
   const { View } = jest.requireActual('react-native');
   return { NotificationsBell: () => <View testID="bell" /> };
@@ -64,6 +68,7 @@ const press = (id: string) => fireEvent.press(screen.getByTestId(id));
 beforeEach(() => {
   jest.clearAllMocks();
   mockParams = undefined;
+  mockBlocked = false;
   mockRoles = ['HOST', 'VENUE_OWNER', 'CLUB_ADMIN', 'ECOMM_MANAGER'];
   mockFlags = undefined;
 });
@@ -127,6 +132,14 @@ it('goes back to the Duncit app from its top row', () => {
 
 it('gives an account without the role the options alone, with no tab bar', () => {
   mockRoles = undefined;
+  show();
+  expect(screen.getByTestId('options')).toBeTruthy();
+  expect(screen.queryByTestId('studio-tab-bar')).toBeNull();
+  expect(screen.queryByText('home:host')).toBeNull();
+});
+
+it('keeps an unverified email out of the dashboard, on the options that say why', () => {
+  mockBlocked = true;
   show();
   expect(screen.getByTestId('options')).toBeTruthy();
   expect(screen.queryByTestId('studio-tab-bar')).toBeNull();

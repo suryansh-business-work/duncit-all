@@ -1,5 +1,5 @@
 import { Text, XStack } from 'tamagui';
-import { formatMoney } from '@duncit/utils';
+import { STUDIO_PENDING_VALUE, formatMoney } from '@duncit/utils';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { UpcomingBookingsCard } from '@/components/venue-pricing/UpcomingBookingsCard';
@@ -7,7 +7,7 @@ import { useVenueOwnerStats } from '@/hooks/useVenueOwnerStats';
 import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
 import { HighlightsSection, type HighlightsProps } from './HighlightsSection';
-import { InsightTile, PENDING_VALUE } from './InsightTile';
+import { InsightTile } from './InsightTile';
 import { useVenueEvents } from './useVenueEvents';
 
 /**
@@ -22,7 +22,7 @@ export function VenueHighlights({ earnings, venue }: Readonly<HighlightsProps>) 
   if (!venue) return null;
   const bookedValue = earnings
     ? formatMoney(stats.booked_earning, { symbol: earnings.currency, compact: true })
-    : PENDING_VALUE;
+    : STUDIO_PENDING_VALUE;
   return (
     <HighlightsSection>
       {venue.status === 'APPROVED' ? null : (
@@ -36,13 +36,13 @@ export function VenueHighlights({ earnings, venue }: Readonly<HighlightsProps>) 
         <InsightTile
           testID="venue-events-conducted"
           label={t('mweb.studioPods.eventsConducted')}
-          value={events?.events_conducted ?? PENDING_VALUE}
+          value={events?.events_conducted ?? STUDIO_PENDING_VALUE}
           hint={t('mweb.studioPods.eventsConductedHint')}
         />
         <InsightTile
           testID="venue-events-upcoming"
           label={t('mweb.studioPods.bucketUpcoming')}
-          value={events?.upcoming ?? PENDING_VALUE}
+          value={events?.upcoming ?? STUDIO_PENDING_VALUE}
           hint={t('mweb.studioPods.eventsUpcomingHint')}
         />
       </XStack>
@@ -50,7 +50,7 @@ export function VenueHighlights({ earnings, venue }: Readonly<HighlightsProps>) 
         <InsightTile
           testID="venue-events-live"
           label={t('mweb.studioPods.bucketLive')}
-          value={events?.ongoing ?? PENDING_VALUE}
+          value={events?.ongoing ?? STUDIO_PENDING_VALUE}
           hint={t('mweb.studioPods.eventsLiveHint')}
         />
         <InsightTile

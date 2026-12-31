@@ -2,9 +2,6 @@ import { Text } from 'tamagui';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
 
-/** What a tile shows while its figure is still on its way. */
-export const PENDING_VALUE = '–';
-
 interface Props {
   label: string;
   value: string | number;

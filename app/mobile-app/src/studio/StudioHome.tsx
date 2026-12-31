@@ -9,6 +9,7 @@ import { useGoBack } from '@/hooks/useGoBack';
 import { useMe } from '@/hooks/useMe';
 import { useFeatureFlag } from '@/hooks/useFeatureFlag';
 import { PRODUCT_VISIBILITY_FLAG } from '@/hooks/useProductVisibility';
+import { useStudioEmailGate } from '@/hooks/useStudioEmailGate';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
@@ -25,7 +26,7 @@ import { StudioOptionsTab } from './screens/StudioOptionsTab';
 import { OrdersTab, PosTab, TablesTab } from './screens/VenueSmartTabs';
 import { StudioTabBar } from './tabs/StudioTabBar';
 import { tabsFor, type StudioTab } from './tabs/tabs';
-import { STUDIO_APP_OF_MODE, STUDIO_VARIANTS, type StudioVariant } from './variant/studioVariants';
+import { studioVariantOfMode, type StudioVariant } from './variant/studioVariants';
 
 type TabName = StudioTab['name'];
 
@@ -84,29 +85,33 @@ function tabContent(
  * A studio inside the Duncit app: the same dashboard, tabs and tab bar as the
  * studio's own app, from the same modules, with a way back to the Duncit app.
  * A tab once opened stays mounted, so what was typed or scrolled is still
- * there. An account without the role gets the Studio tab alone, whose list is
- * then empty, as before.
+ * there. An account without the role, or with an unverified email, gets
+ * the Studio tab alone, which is then empty or says why, as before.
  */
 export function StudioHome({
   mode,
   testID,
 }: Readonly<{ mode: PartnerStudioMode; testID: string }>) {
-  const studio = STUDIO_VARIANTS[STUDIO_APP_OF_MODE[mode]];
+  const studio = studioVariantOfMode(mode);
   const params = useRoute<RouteProp<RootStackParamList, StudioOptionsRoute>>().params;
-  const roles = useMe().data?.me?.roles ?? [];
+  const me = useMe().data?.me;
+  const roles = me?.roles ?? [];
+  // An unverified email keeps the studio shut: its Studio tab then says why.
+  const emailGate = useStudioEmailGate();
+  const locked = !!me && emailGate.blocks(mode);
   const products = useFeatureFlag(PRODUCT_VISIBILITY_FLAG);
-  const holdsStudio = resolveMode(mode, roles, { products }) === mode;
+  const canOpen = !locked && resolveMode(mode, roles, { products }) === mode;
   const layout = tabsFor(studio, useVenueSmartFlags());
   const [picked, setPicked] = useState<TabName>(
     params?.search === '1' || params?.tab === 'studio' ? 'StudioTab' : 'HomeTab',
   );
   const [opened, setOpened] = useState<readonly TabName[]>([picked]);
 
-  const names: readonly TabName[] = holdsStudio
+  const names: readonly TabName[] = canOpen
     ? [...layout.tabs.map((tab) => tab.name), ...layout.hidden]
     : ['StudioTab'];
   // A tab whose feature was switched off while it was open gives way to the first one.
-  const first = holdsStudio ? 'HomeTab' : 'StudioTab';
+  const first = canOpen ? 'HomeTab' : 'StudioTab';
   const active = names.includes(picked) ? picked : first;
   const open = (next: TabName) => {
     setPicked(next);
@@ -129,7 +134,7 @@ export function StudioHome({
             </StudioFrame>
           </YStack>
         ))}
-      {holdsStudio ? <StudioTabBar tabs={layout.tabs} active={active} onPress={open} /> : null}
+      {canOpen ? <StudioTabBar tabs={layout.tabs} active={active} onPress={open} /> : null}
     </YStack>
   );
 }

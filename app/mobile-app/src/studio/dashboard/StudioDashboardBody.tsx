@@ -2,7 +2,12 @@ import { useMemo, useState } from 'react';
 import { fromZonedTime } from 'date-fns-tz';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import type { PartnerStudioMode, StudioOptionItem } from '@duncit/utils';
+import {
+  studioQuickActions,
+  type PartnerStudioMode,
+  type StudioHomeId,
+  type StudioOptionItem,
+} from '@duncit/utils';
 
 import { SectionHeader } from '@/components/SectionHeader';
 import { useDateFormat } from '@/hooks/useDateFormat';
@@ -16,16 +21,16 @@ import type { StudioVariant } from '@/studio/variant/studioVariants';
 import { AttentionCard, type AttentionItem } from './AttentionCard';
 import { ActivityCard } from './earnings/ActivityCard';
 import { EarningsCard } from './earnings/EarningsCard';
-import { useStudioEarnings, type EarningStudio } from './earnings/useStudioEarnings';
+import { useStudioEarnings } from './earnings/useStudioEarnings';
 import { HIGHLIGHTS } from './highlights';
 import { DEFAULT_PERIOD, dashboardWindow } from '@/components/dashboard-period/dashboardPeriod';
-import { QuickActions, quickActions } from './QuickActions';
+import { QuickActions } from './QuickActions';
 
 type Navigation = NativeStackNavigationProp<RootStackParamList>;
 
 interface Props {
   studio: StudioVariant;
-  studioId: EarningStudio;
+  studioId: StudioHomeId;
   mode: PartnerStudioMode;
   /** Venue Studio's picked venue: its figures are always that venue's. */
   venue?: DashboardVenue | null;
@@ -75,7 +80,7 @@ export function StudioDashboardBody({ studio, studioId, mode, venue = null }: Re
       />
       <ActivityCard studio={studioId} earnings={earnings.earnings} />
       <Highlights window={window} earnings={earnings.earnings} venue={venue} />
-      <QuickActions actions={quickActions(menu.items, studio.quickActions)} onOpen={open} />
+      <QuickActions actions={studioQuickActions(menu.items, studio.quickActions)} onOpen={open} />
       {fullDashboard ? (
         <SectionHeader
           title={t('studioApp.dashboard.details')}

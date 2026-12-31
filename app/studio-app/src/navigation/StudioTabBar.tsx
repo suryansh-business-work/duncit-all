@@ -1,7 +1,8 @@
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
+import { STUDIO_TABS } from '@duncit/utils';
 
 import { StudioTabBar as TabBar } from '@/studio/tabs/StudioTabBar';
-import { STUDIO_TABS, type StudioTab } from '@/studio/tabs/tabs';
+import type { StudioTab } from '@/studio/tabs/tabs';
 
 /**
  * The shared studio tab bar over this app's tab navigator: a press is announced

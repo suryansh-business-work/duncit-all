@@ -1,11 +1,11 @@
 import { XStack } from 'tamagui';
-import { formatMoney } from '@duncit/utils';
+import { STUDIO_PENDING_VALUE, formatMoney } from '@duncit/utils';
 
 import { useHostDashboard } from '@/hooks/useHostDashboard';
 import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
 import { HighlightsSection, type HighlightsProps } from './HighlightsSection';
-import { InsightTile, PENDING_VALUE } from './InsightTile';
+import { InsightTile } from './InsightTile';
 
 /**
  * The host's pods in the period and still ahead, the payouts Duncit is still
@@ -16,17 +16,17 @@ export function HostHighlights({ earnings }: Readonly<HighlightsProps>) {
   const { stats, wallet, earnings: summary } = useHostDashboard();
   const pending = summary
     ? formatMoney(summary.pending_amount, { symbol: summary.currency_symbol, compact: true })
-    : PENDING_VALUE;
+    : STUDIO_PENDING_VALUE;
   const balance = wallet
     ? formatMoney(wallet.balance, { symbol: wallet.currency_symbol, compact: true })
-    : PENDING_VALUE;
+    : STUDIO_PENDING_VALUE;
   return (
     <HighlightsSection>
       <XStack gap={10}>
         <InsightTile
           testID="host-pods"
           label={t('studioApp.dashboard.host.pods')}
-          value={earnings?.pods ?? PENDING_VALUE}
+          value={earnings?.pods ?? STUDIO_PENDING_VALUE}
           hint={t('studioApp.dashboard.host.podsHint')}
         />
         <InsightTile

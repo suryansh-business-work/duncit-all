@@ -2,19 +2,14 @@ import {
   VENUE_DEVICE_ROLES,
   VENUE_SMART_FLAGS,
   venueDeviceCan,
+  venueSmartOn,
   type VenueDevicePower,
   type VenueSmartFlagKey,
 } from '@duncit/utils';
 
 import { STUDIO_VARIANTS } from '@/studio/variant/studioVariants';
 
-import {
-  DEVICE_ROLE_TABS,
-  deviceTabsFor,
-  tabsFor,
-  venueSmartOn,
-  type StudioTabParamList,
-} from '../tabs';
+import { DEVICE_ROLE_TABS, deviceTabsFor, tabsFor, type StudioTabParamList } from '../tabs';
 
 const onlyOn =
   (...flags: VenueSmartFlagKey[]) =>

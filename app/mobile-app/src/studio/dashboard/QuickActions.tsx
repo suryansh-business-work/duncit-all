@@ -8,19 +8,6 @@ import { STUDIO_OPTION_ICON } from '@/components/studio-options/studioOptionTarg
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
-/**
- * Picks an app's quick actions out of its live options, by catalogue key, in
- * the app's order (StudioVariant.quickActions). Any one switched off in Admin
- * (or not in the partner's catalogue) simply drops out — the tiles are
- * filtered from the live Studio menu, never hardcoded in.
- */
-export function quickActions(
-  items: readonly StudioOptionItem[],
-  keys: readonly string[],
-): StudioOptionItem[] {
-  return keys.flatMap((key) => items.filter((item) => item.key === key));
-}
-
 /** A grid of the partner's everyday options, three to a row. */
 export function QuickActions({
   actions,

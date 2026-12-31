@@ -1,5 +1,11 @@
 import { Text, XStack, YStack } from 'tamagui';
-import { compactAmount, formatMoney } from '@duncit/utils';
+import {
+  STUDIO_EARNINGS_COPY,
+  compactAmount,
+  formatMoney,
+  type StudioEarnings,
+  type StudioHomeId,
+} from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { InfoTip } from '@/components/InfoTip';
@@ -12,27 +18,6 @@ import type {
   DashboardWindow,
 } from '@/components/dashboard-period/dashboardPeriod';
 import { TrendBars } from './TrendBars';
-import type { EarningStudio, StudioEarnings } from './useStudioEarnings';
-
-/** What each studio's figure counts, in a line under it and at length behind the ⓘ. Keys in full for the key check. */
-const COPY: Readonly<Record<EarningStudio, { caption: string; info: string }>> = {
-  venue: {
-    caption: 'studioApp.dashboard.earnings.captionVenue',
-    info: 'studioApp.dashboard.earnings.infoVenue',
-  },
-  host: {
-    caption: 'studioApp.dashboard.earnings.captionHost',
-    info: 'studioApp.dashboard.earnings.infoHost',
-  },
-  club: {
-    caption: 'studioApp.dashboard.earnings.captionClub',
-    info: 'studioApp.dashboard.earnings.infoClub',
-  },
-  brand: {
-    caption: 'studioApp.dashboard.earnings.captionBrand',
-    info: 'studioApp.dashboard.earnings.infoBrand',
-  },
-};
 
 export interface EarningsState {
   earnings: StudioEarnings | null;
@@ -41,7 +26,7 @@ export interface EarningsState {
 }
 
 interface Props {
-  studio: EarningStudio;
+  studio: StudioHomeId;
   choice: DashboardPeriodChoice;
   window: DashboardWindow;
   onPeriodChange: (next: DashboardPeriodChoice) => void;
@@ -113,12 +98,12 @@ export function EarningsCard({ studio, choice, window, onPeriodChange, state }: 
         <Text role="heading" fontSize={19} fontWeight="700" color="$color">
           {title}
         </Text>
-        <InfoTip testID="earnings-info" title={title} text={t(COPY[studio].info)} />
+        <InfoTip testID="earnings-info" title={title} text={t(STUDIO_EARNINGS_COPY[studio].info)} />
       </XStack>
       <PeriodPicker choice={choice} window={window} onChange={onPeriodChange} />
       <EarningsBody state={state} />
       <Text testID="earnings-caption" fontSize={12} color="$muted">
-        {t(COPY[studio].caption)}
+        {t(STUDIO_EARNINGS_COPY[studio].caption)}
       </Text>
     </SurfaceCard>
   );

@@ -1,7 +1,7 @@
 import { StackActions, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text, YStack } from 'tamagui';
-import type { StudioOptionItem } from '@duncit/utils';
+import { studioQuickActions, type StudioOptionItem } from '@duncit/utils';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { StudioOptionRow } from '@/components/studio-options/StudioOptionRow';
@@ -10,8 +10,6 @@ import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 import { linkOptionsOf } from '@studio/navigation/linking';
 import type { StudioStackParamList } from '@studio/navigation/StudioStackParamList';
 import type { StudioVariant } from '@/studio/variant/studioVariants';
-
-import { quickActions } from '@/studio/dashboard/QuickActions';
 
 /**
  * Gig Jobs' home, below the greeting: one line on what the app is for and its
@@ -31,7 +29,7 @@ export function GigDashboardBody({ studio }: Readonly<{ studio: StudioVariant }>
       </Text>
       <SurfaceCard padding={0} overflow="hidden">
         <YStack>
-          {quickActions(linkOptionsOf(studio), studio.quickActions).map((item) => (
+          {studioQuickActions(linkOptionsOf(studio), studio.quickActions).map((item) => (
             <StudioOptionRow
               key={item.key}
               testID={`quick-action-${item.key}`}

@@ -5,7 +5,7 @@ import { VenueStatus } from '@/generated/graphql/graphql';
 import { renderWithProviders } from '@/utils/test-utils';
 import { STUDIO_APP_IDS } from '@/studio/variant/studioVariants';
 
-import type { StudioEarnings } from '../earnings/useStudioEarnings';
+import type { StudioEarnings } from '@duncit/utils';
 import { HIGHLIGHTS } from '../highlights';
 import { BrandHighlights } from '../highlights/BrandHighlights';
 import { ClubHighlights } from '../highlights/ClubHighlights';

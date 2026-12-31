@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
 import { YStack } from 'tamagui';
+import type { StudioEarnings } from '@duncit/utils';
 
 import { SectionHeader } from '@/components/SectionHeader';
 import type { DashboardVenue } from '@/hooks/useStudioDashboards';
 import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
-import type { StudioEarnings } from '../earnings/useStudioEarnings';
 import type { DashboardWindow } from '@/components/dashboard-period/dashboardPeriod';
 
 /** What every studio's figures are drawn from: the dashboard's period and its earnings answer. */

@@ -75,6 +75,8 @@ export default function AuthHero({ room, gap, children }: Readonly<Props>) {
             component="video"
             data-testid="auth-backdrop-video"
             src={videoUrl}
+            // Shows until the video plays, and stays when it cannot.
+            poster={imageUrl || undefined}
             muted
             loop
             autoPlay={!reduceMotion}

@@ -1,4 +1,3 @@
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text, Theme, XStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { auth, radii } from '@duncit/auth-tokens';
@@ -14,7 +13,6 @@ const { scrim } = auth.hero;
  */
 export function IntroLink({ onPress }: Readonly<{ onPress: () => void }>) {
   const { t } = useTranslation();
-  const { top } = useSafeAreaInsets();
   return (
     <Theme name="dark">
       <XStack
@@ -22,10 +20,6 @@ export function IntroLink({ onPress }: Readonly<{ onPress: () => void }>) {
         role="button"
         tabIndex={0}
         onPress={onPress}
-        position="absolute"
-        top={top + 12}
-        right={16}
-        zIndex={2}
         minHeight={44}
         paddingHorizontal={16}
         alignItems="center"

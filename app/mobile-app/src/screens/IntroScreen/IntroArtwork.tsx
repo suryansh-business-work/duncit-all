@@ -4,6 +4,7 @@ import { Text, XStack, YStack } from 'tamagui';
 import { radii } from '@duncit/auth-tokens';
 
 import { AppImage } from '@/components/AppImage';
+import type { AuthPicture } from '@/components/AuthBackground/types';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -20,29 +21,32 @@ const BARS = [4, 2, 6, 2, 3, 5, 2, 4, 6, 2, 3, 2, 5, 4, 2, 6, 3, 2];
 
 interface Props {
   slide: IntroSlide;
-  pictures: readonly string[];
+  pictures: readonly AuthPicture[];
   width: number;
 }
 
 /** A picture, repeating the list when there are fewer than the artwork shows. */
-const pick = (pictures: readonly string[], index: number) => pictures[index % pictures.length];
+const pick = (pictures: readonly AuthPicture[], index: number) => pictures[index % pictures.length];
 
 function Picture({
-  uri,
+  source,
   width,
   height,
-}: Readonly<{ uri?: string; width: number; height: number }>) {
-  return <AppImage source={{ uri }} style={{ width, height, borderRadius: radii.lg }} />;
+}: Readonly<{ source?: AuthPicture; width: number; height: number }>) {
+  return <AppImage source={source} style={{ width, height, borderRadius: radii.lg }} />;
 }
 
 /** Three wide cards, stepped left and right. */
-function CardStack({ pictures, width }: Readonly<{ pictures: readonly string[]; width: number }>) {
+function CardStack({
+  pictures,
+  width,
+}: Readonly<{ pictures: readonly AuthPicture[]; width: number }>) {
   const cardWidth = Math.round(width * 0.66);
   return (
     <YStack width="100%" paddingHorizontal={24} gap={16}>
       {[0, 1, 2].map((index) => (
         <YStack key={index} alignSelf={index === 1 ? 'flex-end' : 'flex-start'}>
-          <Picture uri={pick(pictures, index)} width={cardWidth} height={88} />
+          <Picture source={pick(pictures, index)} width={cardWidth} height={88} />
         </YStack>
       ))}
     </YStack>
@@ -50,7 +54,7 @@ function CardStack({ pictures, width }: Readonly<{ pictures: readonly string[]; 
 }
 
 /** Three portraits held like a hand of cards. */
-function Fan({ pictures, width }: Readonly<{ pictures: readonly string[]; width: number }>) {
+function Fan({ pictures, width }: Readonly<{ pictures: readonly AuthPicture[]; width: number }>) {
   const cardWidth = Math.round(width * 0.48);
   return (
     <XStack justifyContent="center" alignItems="center">
@@ -63,7 +67,7 @@ function Fan({ pictures, width }: Readonly<{ pictures: readonly string[]; width:
             transform: [{ rotate: `${angle}deg` }],
           }}
         >
-          <Picture uri={pick(pictures, index)} width={cardWidth} height={cardWidth * 1.45} />
+          <Picture source={pick(pictures, index)} width={cardWidth} height={cardWidth * 1.45} />
         </View>
       ))}
     </XStack>
@@ -100,7 +104,10 @@ function Chip({
 }
 
 /** A ticket with the two places it can be sent. */
-function Ticket({ pictures, width }: Readonly<{ pictures: readonly string[]; width: number }>) {
+function Ticket({
+  pictures,
+  width,
+}: Readonly<{ pictures: readonly AuthPicture[]; width: number }>) {
   const { t } = useTranslation();
   const cardWidth = Math.round(width * 0.66);
   return (
@@ -109,7 +116,7 @@ function Ticket({ pictures, width }: Readonly<{ pictures: readonly string[]; wid
         <Chip icon="chat" label={t('mweb.podPending.whatsapp')} fill="$success" ink="onSuccess" />
       </YStack>
       <YStack borderRadius={radii.lg} backgroundColor="$surface" overflow="hidden">
-        <Picture uri={pick(pictures, 0)} width={cardWidth} height={132} />
+        <Picture source={pick(pictures, 0)} width={cardWidth} height={132} />
         <YStack padding={16} borderTopWidth={1} borderStyle="dashed" borderColor="$borderColor">
           <XStack height={48} gap={4} justifyContent="center" overflow="hidden">
             {BARS.map((bar, index) => (

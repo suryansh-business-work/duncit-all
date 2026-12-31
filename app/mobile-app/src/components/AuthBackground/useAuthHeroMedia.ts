@@ -1,19 +1,15 @@
+import { useMemo } from 'react';
+
 import { useBranding } from '@/hooks/useBranding';
+import { authHeroMediaOf, type AuthHeroMedia } from './types';
 
 /**
- * The admin's login image and video (Branding > Login background). A hero is
- * its switch AND its asset — an admin who turns one off keeps the URL they
- * picked, so the URL alone must not draw anything. Video wins when both are
- * on, the same precedence mWeb applies (rule 27).
+ * The Duncit app's login image and video (Admin > Login Pages, kept on
+ * Branding), by the rule mWeb applies too. A studio app answers this module with
+ * its own (its metro.config.js OVERRIDES), so import it by its `@/` name.
  */
-export function useAuthHeroMedia(): { videoUrl: string; imageUrl: string; hasHero: boolean } {
+export function useAuthHeroMedia(): AuthHeroMedia {
   const { data } = useBranding();
   const branding = data?.branding;
-  const videoUrl = branding?.login_background_video_enabled
-    ? (branding?.login_background_video_url ?? '')
-    : '';
-  const imageUrl = branding?.login_background_image_enabled
-    ? (branding?.login_background_image_url ?? '')
-    : '';
-  return { videoUrl, imageUrl, hasHero: Boolean(videoUrl || imageUrl) };
+  return useMemo(() => authHeroMediaOf(branding), [branding]);
 }

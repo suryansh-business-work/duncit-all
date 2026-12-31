@@ -18,10 +18,10 @@ import { AppImage } from '@/components/AppImage';
 import { AuthWordmark } from '@/components/AuthWordmark';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
+import { useIntroSlides } from '@/screens/IntroScreen/useIntroSlides';
 import { useIntroStore } from '@/stores/intro.store';
 import { IntroArtwork } from './IntroArtwork';
 import { IntroCard } from './IntroCard';
-import { useIntroSlides } from './useIntroSlides';
 
 const SLIDES = [
   { id: 'find', title: 'mweb.intro.findTitle', body: 'mweb.intro.findBody' },
@@ -79,7 +79,7 @@ export function IntroScreen() {
           {pictures.length > 0 ? (
             <AppImage
               testID="intro-backdrop"
-              source={{ uri: pictures[index % pictures.length] }}
+              source={pictures[index % pictures.length]}
               style={StyleSheet.absoluteFill}
               blurRadius={BACKDROP_BLUR}
             />

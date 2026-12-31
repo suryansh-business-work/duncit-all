@@ -120,7 +120,6 @@ describe('AuthBackground', () => {
       </AuthHero>,
     );
     expect(screen.getByTestId('auth-backdrop-video')).toBeTruthy();
-    expect(screen.queryByTestId('auth-backdrop-image')).toBeNull();
   });
 
   /* A switch on with no asset behind it is nothing to draw, not a blank box. */
@@ -332,5 +331,16 @@ describe('AuthScaffold', () => {
     expect(screen.getByText('Pick up where you left off')).toBeTruthy();
     expect(screen.getByTestId('auth-wordmark').props.accessibilityLabel).toBe('Duncit');
     expect(screen.getByTestId('scaffold-child')).toBeTruthy();
+  });
+});
+
+describe('AuthScaffold — over the top of the hero', () => {
+  it('draws the way out the screen hands it, in the row above the heading', () => {
+    renderWithProviders(
+      <AuthScaffold title="Welcome back!" topAction={<Text>Getting started</Text>}>
+        <Text>form</Text>
+      </AuthScaffold>,
+    );
+    expect(screen.getByTestId('auth-top-row')).toHaveTextContent('Getting started');
   });
 });

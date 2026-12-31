@@ -98,6 +98,8 @@ describe('AuthHero', () => {
     );
     const video = screen.getByTestId('auth-backdrop-video') as HTMLVideoElement;
     expect(video).toHaveAttribute('src', 'https://cdn.test/login.mp4');
+    // The picture stands in until the video plays.
+    expect(video).toHaveAttribute('poster', branding.image);
     expect(video.muted).toBe(true);
     expect(video).toHaveAttribute('loop');
     expect(video).toHaveAttribute('playsinline');

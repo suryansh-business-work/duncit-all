@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { Text, YStack } from 'tamagui';
+import { Text } from 'tamagui';
 import {
   claimGoogleSignupHandoff,
   createGoogleSignupClaims,
@@ -93,76 +93,76 @@ export function LoginScreen() {
   }
 
   return (
-    <YStack flex={1}>
-      {step === 'CHOOSE' && hasIntro ? (
-        <IntroLink onPress={() => navigation.navigate('Intro')} />
-      ) : null}
-      <AuthScaffold
-        testID="login-screen"
-        title={title}
-        subtitle={step === 'CHOOSE' ? t('mweb.quickAuth.welcomeSubtitle') : undefined}
-      >
-        {step === 'CHOOSE' ? (
-          <IdentifierStep
-            socialLoading={social.busy}
-            onSocialCredential={(credential) => {
-              social.start(credential);
-            }}
-            onSocialError={setError}
-            onContact={handleContact}
-            onSignup={openSignup}
-          />
-        ) : null}
-        {step === 'PASSWORD' && contact ? (
-          <PasswordStep
-            contact={contact}
-            onChange={backToBox}
-            onUseCode={() => swapTo('OTP')}
-            onForgotPassword={(recovery) => navigation.navigate('ForgotPassword', { recovery })}
-          />
-        ) : null}
-        {step === 'OTP' && contact ? (
-          <CodeStep
-            contact={contact}
-            onChange={backToBox}
-            onUsePassword={() => swapTo('PASSWORD')}
-            onSignup={openSignup}
-          />
-        ) : null}
-
-        {step === 'CHOOSE' && error ? (
-          <Text
-            testID="login-error"
-            role="alert"
-            aria-live="polite"
-            fontSize={14}
-            color="$danger"
-            textAlign="center"
-          >
-            {error}
-          </Text>
-        ) : null}
-        {step === 'CHOOSE' ? <LegalLinks prefix={t('mweb.auth.legalSignIn')} /> : null}
-
-        <GoogleLinkConsentModal
-          open={!!social.consent}
-          provider={social.consent?.credential.provider ?? 'GOOGLE'}
-          email={social.consent?.email ?? ''}
-          busy={social.linking}
-          error={social.consentError}
-          onAllow={() => {
-            social.allowLink();
+    <AuthScaffold
+      testID="login-screen"
+      title={title}
+      subtitle={step === 'CHOOSE' ? t('mweb.quickAuth.welcomeSubtitle') : undefined}
+      topAction={
+        step === 'CHOOSE' && hasIntro ? (
+          <IntroLink onPress={() => navigation.navigate('Intro')} />
+        ) : null
+      }
+    >
+      {step === 'CHOOSE' ? (
+        <IdentifierStep
+          socialLoading={social.busy}
+          onSocialCredential={(credential) => {
+            social.start(credential);
           }}
-          onDeny={social.denyLink}
+          onSocialError={setError}
+          onContact={handleContact}
+          onSignup={openSignup}
         />
-        <GoogleSignupInviteModal
-          open={!!social.invite}
-          provider={social.invite?.provider ?? 'GOOGLE'}
-          email={social.invite?.email ?? ''}
-          onAccept={social.acceptInvite}
-          onDismiss={social.dismissInvite}
+      ) : null}
+      {step === 'PASSWORD' && contact ? (
+        <PasswordStep
+          contact={contact}
+          onChange={backToBox}
+          onUseCode={() => swapTo('OTP')}
+          onForgotPassword={(recovery) => navigation.navigate('ForgotPassword', { recovery })}
         />
-      </AuthScaffold>
-    </YStack>
+      ) : null}
+      {step === 'OTP' && contact ? (
+        <CodeStep
+          contact={contact}
+          onChange={backToBox}
+          onUsePassword={() => swapTo('PASSWORD')}
+          onSignup={openSignup}
+        />
+      ) : null}
+
+      {step === 'CHOOSE' && error ? (
+        <Text
+          testID="login-error"
+          role="alert"
+          aria-live="polite"
+          fontSize={14}
+          color="$danger"
+          textAlign="center"
+        >
+          {error}
+        </Text>
+      ) : null}
+      {step === 'CHOOSE' ? <LegalLinks prefix={t('mweb.auth.legalSignIn')} /> : null}
+
+      <GoogleLinkConsentModal
+        open={!!social.consent}
+        provider={social.consent?.credential.provider ?? 'GOOGLE'}
+        email={social.consent?.email ?? ''}
+        busy={social.linking}
+        error={social.consentError}
+        onAllow={() => {
+          social.allowLink();
+        }}
+        onDeny={social.denyLink}
+      />
+      <GoogleSignupInviteModal
+        open={!!social.invite}
+        provider={social.invite?.provider ?? 'GOOGLE'}
+        email={social.invite?.email ?? ''}
+        onAccept={social.acceptInvite}
+        onDismiss={social.dismissInvite}
+      />
+    </AuthScaffold>
   );
 }

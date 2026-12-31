@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, Image, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { VideoView, useVideoPlayer } from 'expo-video';
@@ -6,10 +6,15 @@ import { Theme, YStack } from 'tamagui';
 import { auth } from '@duncit/auth-tokens';
 import { logs } from '@duncit/logs';
 
-import { useAuthHeroMedia } from './useAuthHeroMedia';
+import { useAuthHeroMedia } from '@/components/AuthBackground/useAuthHeroMedia';
 
-/** Muted looping background video (admin-managed Branding URL). */
-function BackdropVideo({ url }: Readonly<{ url: string }>) {
+/**
+ * Muted looping background video (admin-managed URL). Over a picture it stays
+ * unseen until its first frame is drawn, so a video that is slow, or cannot play
+ * on this phone, leaves the picture showing.
+ */
+function BackdropVideo({ url, overPicture }: Readonly<{ url: string; overPicture: boolean }>) {
+  const [drawn, setDrawn] = useState(false);
   const player = useVideoPlayer(url, (p) => {
     p.loop = true;
     p.muted = true;
@@ -50,7 +55,10 @@ function BackdropVideo({ url }: Readonly<{ url: string }>) {
     <VideoView
       testID="auth-backdrop-video"
       player={player}
-      style={StyleSheet.absoluteFill}
+      style={[StyleSheet.absoluteFill, { opacity: drawn || !overPicture ? 1 : 0 }]}
+      // Android's default surface ignores opacity and clipping.
+      surfaceType="textureView"
+      onFirstFrameRender={() => setDrawn(true)}
       contentFit="cover"
       nativeControls={false}
     />
@@ -81,27 +89,26 @@ interface AuthHeroProps {
  * are worked in the auth-tokens docs). mWeb twin: components/AuthHero.
  *
  * Video wins over image — the same precedence the server documents and mWeb
- * applies. With both switches off the heading renders on the flat ground in
+ * applies — with the image showing until the video plays. With both switches off the heading renders on the flat ground in
  * the active theme, exactly as before.
  */
 export function AuthHero({ room, children }: Readonly<AuthHeroProps>) {
-  const { videoUrl, imageUrl, hasHero } = useAuthHeroMedia();
+  const { videoUrl, picture, hasHero } = useAuthHeroMedia();
   if (!hasHero) return <>{children}</>;
 
   return (
     <YStack testID="auth-hero" overflow="hidden" flexGrow={1}>
       <YStack position="absolute" top={0} left={0} right={0} bottom={0} pointerEvents="none">
-        {videoUrl ? (
-          <BackdropVideo url={videoUrl} />
-        ) : (
+        {picture ? (
           <Image
             testID="auth-backdrop-image"
-            source={{ uri: imageUrl }}
+            source={picture}
             style={StyleSheet.absoluteFill}
             resizeMode="cover"
             accessibilityIgnoresInvertColors
           />
-        )}
+        ) : null}
+        {videoUrl ? <BackdropVideo url={videoUrl} overPicture={picture !== null} /> : null}
       </YStack>
       <YStack testID="auth-hero-room" minHeight={room} flexGrow={1} pointerEvents="none">
         <LinearGradient

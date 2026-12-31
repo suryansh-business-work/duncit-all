@@ -47,17 +47,20 @@ jest.mock('@/components/AuthScaffold', () => ({
     testID,
     title,
     subtitle,
+    topAction,
   }: {
     children: ReactNode;
     testID?: string;
     title: string;
     subtitle?: string;
+    topAction?: ReactNode;
   }) => {
     const { Text, View } = jest.requireActual('react-native');
     return (
       <View testID={testID}>
         <Text testID="title">{title}</Text>
         {subtitle ? <Text testID="subtitle">{subtitle}</Text> : null}
+        {topAction}
         {children}
       </View>
     );

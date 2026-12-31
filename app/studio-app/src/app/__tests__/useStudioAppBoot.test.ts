@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react-native';
 
 import { useStudioModeStore } from '@/stores/studio-mode.store';
-import { STUDIO_VARIANTS, type StudioVariant } from '@studio/variant/studioVariants';
+import { STUDIO_VARIANTS, type StudioVariant } from '@/studio/variant/studioVariants';
 import { useStudioAppBoot } from '../useStudioAppBoot';
 
 const mockCalls: string[] = [];

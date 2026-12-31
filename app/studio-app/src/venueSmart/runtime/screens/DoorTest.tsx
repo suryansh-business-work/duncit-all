@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Text, YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
-import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
 import type { PipelineView } from '../pipeline/useCountingPipeline';
 

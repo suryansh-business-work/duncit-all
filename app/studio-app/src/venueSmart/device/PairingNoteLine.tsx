@@ -1,6 +1,6 @@
 import { Text } from 'tamagui';
 
-import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
 import type { PairingNote } from './usePairing';
 

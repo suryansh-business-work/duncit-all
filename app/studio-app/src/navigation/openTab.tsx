@@ -4,7 +4,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import { currentStudio } from '@studio/variant/currentStudio';
 
-import { tabsFor, type StudioTabParamList } from './tabs';
+import { tabsFor, type StudioTabParamList } from '@/studio/tabs/tabs';
 import type { StudioStackParamList } from './StudioStackParamList';
 
 /**

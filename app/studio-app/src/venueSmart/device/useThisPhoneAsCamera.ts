@@ -3,7 +3,7 @@ import { fireAndForget } from '@/utils/fire-and-forget';
 import { cameraPairingCode } from '@/venueSmart/cameras/usePairCamera';
 import { loadCameras } from '@/venueSmart/cameras/useCameras';
 import { useVenueSmartAction } from '@/venueSmart/devices/useVenueSmartAction';
-import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
 import { useDeviceSessionStore } from './deviceSession.store';
 import { acceptPairing, previewPairing } from './pairing';

@@ -6,7 +6,7 @@ import { logs } from '@duncit/logs';
 import { MyMeetingsDocument, type MyMeetingsResult } from '@/graphql/onboarding-survey';
 import { graphqlRequest } from '@/services/graphql.client';
 import { fireAndForget } from '@/utils/fire-and-forget';
-import type { StudioVariant } from '@studio/variant/studioVariants';
+import type { StudioVariant } from '@/studio/variant/studioVariants';
 
 export type ApplicationStage = 'loading' | 'open' | 'meeting' | 'review';
 

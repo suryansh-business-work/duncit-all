@@ -7,15 +7,15 @@ are also sent to them, and to nobody else; they are never recorded.
 
 ## Model
 
-| | |
-| --- | --- |
-| File | `model/efficientdet_lite0.tflite` |
-| Source | TF Hub `tensorflow/efficientdet/lite0/detection/metadata/1` (TFLite, INT8 with `TFLite_Detection_PostProcess`) |
-| Licence | Apache-2.0 |
-| Size | 4,563,519 bytes |
-| sha256 | `2e04c53bfeac0ac2a30c057c7e2a777594ce39baaac35a92f74fb1e8c4fc4e0b` |
-| Input | `uint8 [1, 320, 320, 3]` RGB |
-| Outputs | four `float32` tensors: boxes, classes, scores, count (COCO, person = class 0) |
+|         |                                                                                                                |
+| ------- | -------------------------------------------------------------------------------------------------------------- |
+| File    | `model/efficientdet_lite0.tflite`                                                                              |
+| Source  | TF Hub `tensorflow/efficientdet/lite0/detection/metadata/1` (TFLite, INT8 with `TFLite_Detection_PostProcess`) |
+| Licence | Apache-2.0                                                                                                     |
+| Size    | 4,563,519 bytes                                                                                                |
+| sha256  | `2e04c53bfeac0ac2a30c057c7e2a777594ce39baaac35a92f74fb1e8c4fc4e0b`                                             |
+| Input   | `uint8 [1, 320, 320, 3]` RGB                                                                                   |
+| Outputs | four `float32` tensors: boxes, classes, scores, count (COCO, person = class 0)                                 |
 
 `model/modelSpec.ts` checks the loaded model against this shape before the first
 frame, so a different file fails with "model failed" instead of counting wrongly.

@@ -1,7 +1,7 @@
 import { gql } from '@/generated/graphql';
 import type { AuthPicture } from '@/components/AuthBackground/types';
 import { AppBuildApp } from '@/generated/graphql/graphql';
-import type { StudioAppId } from '@studio/variant/studioVariants';
+import type { StudioAppId } from '@/studio/variant/studioVariants';
 
 /**
  * The Getting started pictures Admin > Login Pages set for one studio app, in order. Public

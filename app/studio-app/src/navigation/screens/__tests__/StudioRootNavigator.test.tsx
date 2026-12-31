@@ -3,7 +3,7 @@ import { act, screen } from '@testing-library/react-native';
 
 import { useIntroStore } from '@/stores/intro.store';
 import { renderWithProviders } from '@/utils/test-utils';
-import { STUDIO_VARIANTS } from '@studio/variant/studioVariants';
+import { STUDIO_VARIANTS } from '@/studio/variant/studioVariants';
 
 import {
   StudioRootNavigator,

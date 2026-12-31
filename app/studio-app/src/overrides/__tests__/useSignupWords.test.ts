@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react-native';
 
 import { useSignupWords } from '@/hooks/useSignupWords';
-import { STUDIO_VARIANTS, type StudioVariant } from '@studio/variant/studioVariants';
+import { STUDIO_VARIANTS, type StudioVariant } from '@/studio/variant/studioVariants';
 
 let mockStudio: StudioVariant = STUDIO_VARIANTS.venue;
 jest.mock('@studio/variant/currentStudio', () => ({ currentStudio: () => mockStudio }));

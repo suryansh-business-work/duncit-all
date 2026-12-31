@@ -1,6 +1,6 @@
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 
-import { STUDIO_VARIANTS } from '@studio/variant/studioVariants';
+import { STUDIO_VARIANTS } from '@/studio/variant/studioVariants';
 
 import { resolveAccess, useStudioAccess } from '../useStudioAccess';
 

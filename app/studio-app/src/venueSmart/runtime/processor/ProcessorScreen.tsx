@@ -2,7 +2,7 @@ import { VENUE_SMART_FLAGS, venueCameraPurposes } from '@duncit/utils';
 
 import { EmptyState } from '@/components/EmptyState';
 import { LoadingIndicator } from '@/components/LoadingIndicator';
-import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
 import { useVenueSmartFlags } from '@/venueSmart/shared/useVenueSmartFlags';
 import { VenueSmartGate } from '@/venueSmart/shared/VenueSmartGate';

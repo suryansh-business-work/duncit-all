@@ -3,7 +3,7 @@ import { VENUE_SMART_FLAGS, venueDeviceCan } from '@duncit/utils';
 
 import { EmptyState } from '@/components/EmptyState';
 import { StackScreen } from '@/components/StackScreen';
-import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
 import { useVenueDevice } from '../../device/deviceSession.store';
 import type { DeviceSession } from '../../device/deviceSession';

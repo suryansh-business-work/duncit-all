@@ -4,7 +4,7 @@ import { Text, XStack, YStack } from 'tamagui';
 import { DuncitButton } from '@/components/DuncitButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
-import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
 import { canRetry } from '../pipeline/countingStatus';
 import type { RuntimeCamera } from '../pipeline/cameraConfig';

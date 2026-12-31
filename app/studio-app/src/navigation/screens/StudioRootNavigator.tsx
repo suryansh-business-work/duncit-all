@@ -18,7 +18,7 @@ import { stackGroup } from '@studio/navigation/stackGroup';
 import type { StudioStackParamList } from '@studio/navigation/StudioStackParamList';
 import { StudioTabs } from '@studio/navigation/StudioTabs';
 import { currentStudio } from '@studio/variant/currentStudio';
-import type { StudioVariant } from '@studio/variant/studioVariants';
+import type { StudioVariant } from '@/studio/variant/studioVariants';
 import { DeviceHome } from '@studio/venueSmart/device/DeviceHome';
 import { DEVICE_PAIRING_SCREENS } from '@studio/venueSmart/device/routes';
 import { useDeviceMode } from '@studio/venueSmart/device/useDeviceMode';

@@ -4,7 +4,7 @@ import type { RootStackParamList } from '@/navigation/types';
 import type { DeviceStackParamList } from '@studio/venueSmart/device/routes';
 import type { RuntimeStackParamList } from '@studio/venueSmart/runtime/routes';
 
-import type { StudioTabParamList } from './tabs';
+import type { StudioTabParamList } from '@/studio/tabs/tabs';
 
 /**
  * A studio app's stack: the member app's route names (its screens navigate by

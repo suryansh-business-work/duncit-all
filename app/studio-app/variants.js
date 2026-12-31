@@ -5,7 +5,7 @@
  * five ways by STUDIO_APP. app.config.js lays one of these over app.json, and
  * the studio build workflows read the same table, so the store identity of an
  * app is written once. What an app DOES (its studio, its role, its dashboard)
- * lives in src/variant/studioVariants.ts; a test keeps the two in step.
+ * lives in ../mobile-app/src/studio/variant/studioVariants.ts; a test keeps the two in step.
  *
  * Venue Studio keeps the identity it shipped with (app.json's own values and
  * the assets at the top of assets/); the others have their own folder.

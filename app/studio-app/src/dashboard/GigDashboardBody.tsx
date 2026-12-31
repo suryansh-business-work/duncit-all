@@ -6,12 +6,12 @@ import type { StudioOptionItem } from '@duncit/utils';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { StudioOptionRow } from '@/components/studio-options/StudioOptionRow';
 import { STUDIO_OPTION_ICON, studioRoute } from '@/components/studio-options/studioOptionTarget';
-import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 import { linkOptionsOf } from '@studio/navigation/linking';
 import type { StudioStackParamList } from '@studio/navigation/StudioStackParamList';
-import type { StudioVariant } from '@studio/variant/studioVariants';
+import type { StudioVariant } from '@/studio/variant/studioVariants';
 
-import { quickActions } from './QuickActions';
+import { quickActions } from '@/studio/dashboard/QuickActions';
 
 /**
  * Gig Jobs' home, below the greeting: one line on what the app is for and its

@@ -3,7 +3,7 @@ import { logs } from '@duncit/logs';
 
 import { formatDateTime } from '@/utils/date-format';
 import { renderWithProviders } from '@/utils/test-utils';
-import { STUDIO_VARIANTS, type StudioVariant } from '@studio/variant/studioVariants';
+import { STUDIO_VARIANTS, type StudioVariant } from '@/studio/variant/studioVariants';
 
 import { NoAccessScreen } from '../NoAccessScreen';
 import { StudioAccessContext } from '../StudioAccessContext';

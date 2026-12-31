@@ -7,7 +7,7 @@ import { useIntroSlides } from '@/screens/IntroScreen/useIntroSlides';
 import { useAuthStore } from '@/stores/auth.store';
 import { renderWithProviders } from '@/utils/test-utils';
 import { BUNDLED_BACKGROUND, BUNDLED_SLIDES, STUDIO_BUILD_APP } from '@studio/login/loginSlides';
-import { STUDIO_VARIANTS, type StudioVariant } from '@studio/variant/studioVariants';
+import { STUDIO_VARIANTS, type StudioVariant } from '@/studio/variant/studioVariants';
 
 import { useLoginBackgroundStore } from '../useAuthHeroMedia';
 import { useIntroSlidesStore } from '../useIntroSlides';

@@ -2,7 +2,7 @@ import { Text } from 'react-native';
 import { screen, within } from '@testing-library/react-native';
 
 import { renderWithProviders } from '@/utils/test-utils';
-import { STUDIO_VARIANTS, type StudioVariant } from '@studio/variant/studioVariants';
+import { STUDIO_VARIANTS, type StudioVariant } from '@/studio/variant/studioVariants';
 import { SESSION } from '@studio/venueSmart/device/__fixtures__/device';
 import { useDeviceSessionStore } from '@studio/venueSmart/device/deviceSession.store';
 import { StudioTabScreen } from '../StudioTabScreen';
@@ -10,7 +10,7 @@ import { StudioTabScreen } from '../StudioTabScreen';
 let mockStudio: StudioVariant = STUDIO_VARIANTS.venue;
 jest.mock('@studio/variant/currentStudio', () => ({ currentStudio: () => mockStudio }));
 
-jest.mock('../VenuePicker', () => {
+jest.mock('@/studio/components/VenuePicker', () => {
   const { View } = jest.requireActual('react-native');
   return { VenuePicker: () => <View testID="picker" /> };
 });

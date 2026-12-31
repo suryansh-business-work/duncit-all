@@ -11,7 +11,7 @@ import {
   type ForgetCameraSignIn,
   type RememberCameraSignIn,
 } from '@/venueSmart/cameras/cameraSignIn.types';
-import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 import {
   forgetCameraCredentials,
   saveCameraCredentials,

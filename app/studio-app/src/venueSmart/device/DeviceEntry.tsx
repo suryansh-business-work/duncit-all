@@ -7,7 +7,7 @@ import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { useThemeColors } from '@/hooks/useThemeColors';
-import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
 import { useDeviceSessionStore } from './deviceSession.store';
 import type { DeviceStackParamList } from './routes';

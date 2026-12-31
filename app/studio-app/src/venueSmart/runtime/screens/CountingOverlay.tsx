@@ -3,7 +3,7 @@ import { framePolygonBounds } from '@duncit/utils';
 import type { Track } from '@duncit/venue-vision';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
-import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
 import type { CanvasSize } from '@/venueSmart/cameras/FrameCanvas';
 import { LineDrawing } from '@/venueSmart/cameras/LineDrawing';

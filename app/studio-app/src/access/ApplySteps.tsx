@@ -3,7 +3,7 @@ import { radii } from '@duncit/auth-tokens';
 
 import { AppImage } from '@/components/AppImage';
 import { useIntroSlides } from '@/screens/IntroScreen/useIntroSlides';
-import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
 const STEPS = [
   { title: 'studioApp.gate.stepAnswerTitle', body: 'studioApp.gate.stepAnswerBody' },

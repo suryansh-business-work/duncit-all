@@ -1,5 +1,5 @@
 import { QrScanner } from '@/venueSmart/shared/QrScanner';
-import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
 /**
  * Scans the QR the owner's phone shows to pair this device

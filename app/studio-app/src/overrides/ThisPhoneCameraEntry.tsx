@@ -11,7 +11,7 @@ import type { ThisPhoneCameraEntryProps } from '../../../mobile-app/src/venueSma
 import { ChoiceRows } from '@/venueSmart/devices/ChoiceRows';
 import { ActionError } from '@/venueSmart/devices/LoadStates';
 import { useVenueSmartFlags } from '@/venueSmart/shared/useVenueSmartFlags';
-import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
 import { useThisPhoneAsCamera } from '../venueSmart/device/useThisPhoneAsCamera';
 

@@ -3,7 +3,7 @@ import { Spinner } from 'tamagui';
 import { DuncitButton } from '@/components/DuncitButton';
 import { useLogout } from '@/hooks/useLogout';
 import { fireAndForget } from '@/utils/fire-and-forget';
-import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 import { currentStudio } from '@studio/variant/currentStudio';
 
 import { AccessMessage } from './AccessMessage';

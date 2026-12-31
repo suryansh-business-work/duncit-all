@@ -9,7 +9,7 @@ import { DuncitButton } from '@/components/DuncitButton';
 import { EarnMeetingActions } from '@/components/earn/EarnMeetingActions';
 import { useMe } from '@/hooks/useMe';
 import { formatDateTime } from '@/utils/date-format';
-import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 import type { StudioStackParamList } from '@studio/navigation/StudioStackParamList';
 import { currentStudio } from '@studio/variant/currentStudio';
 

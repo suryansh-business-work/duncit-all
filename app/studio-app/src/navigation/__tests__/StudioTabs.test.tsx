@@ -2,7 +2,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { act, fireEvent, screen } from '@testing-library/react-native';
 
 import { renderWithProviders } from '@/utils/test-utils';
-import { STUDIO_VARIANTS, type StudioVariant } from '@studio/variant/studioVariants';
+import { STUDIO_VARIANTS, type StudioVariant } from '@/studio/variant/studioVariants';
 
 import { useDeviceSessionStore } from '@studio/venueSmart/device/deviceSession.store';
 import { SESSION } from '@studio/venueSmart/device/__fixtures__/device';

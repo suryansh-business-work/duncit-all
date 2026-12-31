@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 
 // The member hook itself, by path: `@/hooks/useTranslation` is this file in a studio app.
 import { useTranslation as useMemberTranslation } from '../../../mobile-app/src/hooks/useTranslation';
-import { studioFallback } from '@studio/i18n/studioFallback';
+import { studioFallback } from '@/studio/i18n/studioFallback';
 import { currentStudio } from '@studio/variant/currentStudio';
 
 type MemberTranslation = ReturnType<typeof useMemberTranslation>;

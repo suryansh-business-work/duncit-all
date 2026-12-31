@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
 import { fireAndForget } from '@/utils/fire-and-forget';
-import type { StudioVariant } from '@studio/variant/studioVariants';
+import type { StudioVariant } from '@/studio/variant/studioVariants';
 
 import { useDeviceSessionStore } from './deviceSession.store';
 

@@ -1,6 +1,6 @@
 import { renderHook, waitFor } from '@testing-library/react-native';
 
-import { STUDIO_VARIANTS } from '@studio/variant/studioVariants';
+import { STUDIO_VARIANTS } from '@/studio/variant/studioVariants';
 
 import { SESSION } from '../__fixtures__/device';
 import { useDeviceSessionStore } from '../deviceSession.store';

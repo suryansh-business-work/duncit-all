@@ -2,7 +2,7 @@ import { Text, XStack, YStack } from 'tamagui';
 import { VenueCameraPurpose } from '@/generated/graphql/graphql';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
-import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
 import type { RuntimeCamera } from '../pipeline/cameraConfig';
 import type { PipelineView } from '../pipeline/useCountingPipeline';

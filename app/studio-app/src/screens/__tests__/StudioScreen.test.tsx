@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { fireEvent, screen } from '@testing-library/react-native';
 
 import { renderWithProviders } from '@/utils/test-utils';
-import { STUDIO_VARIANTS, type StudioVariant } from '@studio/variant/studioVariants';
+import { STUDIO_VARIANTS, type StudioVariant } from '@/studio/variant/studioVariants';
 import { StudioScreen } from '../StudioScreen';
 
 let mockStudio: StudioVariant = STUDIO_VARIANTS.venue;
@@ -28,7 +28,7 @@ const mockMenu = {
 jest.mock('@studio/components/StudioTabScreen', () => ({
   StudioTabScreen: ({ children }: { children: ReactNode }) => children,
 }));
-jest.mock('@studio/studio/useStudioAppMenu', () => ({ useStudioAppMenu: () => mockMenu }));
+jest.mock('@/studio/menu/useStudioAppMenu', () => ({ useStudioAppMenu: () => mockMenu }));
 jest.mock('@/hooks/useMe', () => ({ useMe: () => ({ data: { me: mockMe } }) }));
 jest.mock('@/hooks/useStudioEmailGate', () => ({
   useStudioEmailGate: () => ({

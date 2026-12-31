@@ -3,7 +3,7 @@ import {
   useSignupWords as useMemberSignupWords,
   type SignupWords,
 } from '../../../mobile-app/src/hooks/useSignupWords';
-import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 import { currentStudio } from '@studio/variant/currentStudio';
 
 /**

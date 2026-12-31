@@ -4,7 +4,7 @@ import { STUDIO_APPS } from '../../../variants';
 import { currentStudio } from '../currentStudio';
 import { STUDIO_APP_BUNDLE, flattenCatalogue } from '@duncit/i18n';
 
-import { STUDIO_APP_IDS, STUDIO_VARIANTS, studioVariantOf } from '../studioVariants';
+import { STUDIO_APP_IDS, STUDIO_VARIANTS, studioVariantOf } from '@/studio/variant/studioVariants';
 
 let mockExpoConfig: { extra?: { studioApp?: string } } | null = null;
 jest.mock('expo-constants', () => ({

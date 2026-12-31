@@ -2,12 +2,17 @@ import { useMemo } from 'react';
 import GroupsRoundedIcon from '@mui/icons-material/GroupsRounded';
 import { podSeatsTaken } from '@duncit/utils';
 import PodQuickStats from '../../pages/pod-details-page/PodQuickStats';
-import PodAttendeesSection, { type SpotFill } from './PodAttendeesSection';
+import PodAttendeesSection, { type Attendee, type SpotFill } from './PodAttendeesSection';
 import PodMetaRow from './PodMetaRow';
 
 interface Props {
-  pod: any;
-  attendees: any[];
+  pod: {
+    pod_attendees?: string[] | null;
+    pod_hosts_id?: string[] | null;
+    seats_taken?: number | null;
+    no_of_spots?: number | null;
+  };
+  attendees: Attendee[];
   spotFills: SpotFill[];
   /** Seats per attendee id, from podAttendeeSeats. */
   seatsByUser?: Record<string, number>;

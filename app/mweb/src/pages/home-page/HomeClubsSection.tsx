@@ -5,12 +5,13 @@ import ClubSection from './ClubSection';
 import HomeEmptyState from './HomeEmptyState';
 import HomeRail from './HomeRail';
 import HomeSection from './HomeSection';
+import type { CardClub, CardPod } from '../../utils/cardTypes';
 
 interface Props {
-  clubs: any[];
-  podsByClub: Map<string, any[]>;
-  categoryLabelOf?: (pod: any) => string | null;
-  categoryIconOf?: (pod: any) => string | null | undefined;
+  clubs: CardClub[];
+  podsByClub: Map<string, CardPod[]>;
+  categoryLabelOf?: (pod: CardPod) => string | null;
+  categoryIconOf?: (pod: CardPod) => string | null | undefined;
 }
 
 /** "Clubs near you": one rail of the clubs with pods coming up, each card

@@ -2,13 +2,14 @@ import { ButtonBase, Typography } from '@mui/material';
 import { AIRY } from '../../components/ui-standard';
 import { usePodCardText } from '../../hooks/usePodCardText';
 import PodThumb from './PodThumb';
+import type { CardPod } from '../../utils/cardTypes';
 
 /** The small card's width — native's PREVIOUS_CARD. */
 export const PREVIOUS_CARD_WIDTH = 152;
 
 /** A pod that is over, small: its photo, its title, and the day with who turned
  * up. Native twin: PreviousPodCard. */
-export default function PreviousPodCard({ pod, onOpen }: Readonly<{ pod: any; onOpen: () => void }>) {
+export default function PreviousPodCard({ pod, onOpen }: Readonly<{ pod: CardPod; onOpen: () => void }>) {
   const text = usePodCardText(pod);
   return (
     <ButtonBase

@@ -2,6 +2,7 @@ import { ambientDateFormatter } from '@duncit/app-settings';
 import { podPhase, podSeatsTaken } from '@duncit/utils';
 import type { useTranslation } from '../i18n/useTranslation';
 import { podPriceLabel } from './podPrice';
+import type { CardPod } from './cardTypes';
 
 /** This many seats or fewer read as running out. */
 const FEW_LEFT = 5;
@@ -37,14 +38,14 @@ const seatsLeftText = (left: number, t: Translate) =>
  * Native twin: utils/pod-card-text.
  */
 export function podCardText(
-  pod: any,
+  pod: CardPod,
   format: (amount: number) => string,
   t: Translate,
   showPlace = false,
 ): PodCardText {
   const fmt = ambientDateFormatter();
   const taken = podSeatsTaken(pod);
-  const total = pod.no_of_spots;
+  const total = pod.no_of_spots ?? 0;
   const left = total > 0 ? Math.max(0, total - taken) : 0;
   const expired = podPhase(pod.pod_date_time, pod.pod_end_date_time) === 'PREVIOUS';
   const attended = pod.attendance?.attended_seats ?? 0;

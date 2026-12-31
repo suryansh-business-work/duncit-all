@@ -35,10 +35,10 @@ const pod = (over: Record<string, unknown> = {}) => ({
   pod_type: 'NATIVE_PAID',
   pod_amount: 250,
   no_of_spots: 8,
-  pod_attendees: [{ user_id: 'u-1', seats: 2 }],
-  pod_images_and_videos: ['https://ik.imagekit.io/duncit/court.jpg'],
+  pod_attendees: ['u-1', 'u-2'],
+  pod_images_and_videos: [{ url: 'https://ik.imagekit.io/duncit/court.jpg', type: 'IMAGE' }],
   club_slug: 'sunset-club',
-  start_date_time: '2026-08-23T09:00:00.000Z',
+  pod_date_time: '2026-08-23T09:00:00.000Z',
   ...over,
 });
 

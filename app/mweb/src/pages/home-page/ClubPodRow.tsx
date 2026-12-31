@@ -2,10 +2,11 @@ import { Box, ButtonBase, Typography } from '@mui/material';
 import { DateBlock } from '../../components/ui-standard';
 import { usePodCardText } from '../../hooks/usePodCardText';
 import PodThumb from './PodThumb';
+import type { CardPod } from '../../utils/cardTypes';
 
 /** One pod inside a club's card: the date block, the title over the time and
  * price, and its photo. Native twin: ClubPodRow. */
-export default function ClubPodRow({ pod, onOpen }: Readonly<{ pod: any; onOpen: () => void }>) {
+export default function ClubPodRow({ pod, onOpen }: Readonly<{ pod: CardPod; onOpen: () => void }>) {
   const text = usePodCardText(pod);
   return (
     <ButtonBase

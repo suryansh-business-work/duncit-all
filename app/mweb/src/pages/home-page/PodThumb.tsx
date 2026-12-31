@@ -1,9 +1,10 @@
 import { Box } from '@mui/material';
 import EventIcon from '@mui/icons-material/EventOutlined';
 import { imageSourceUrl, isVideoUrl } from '@duncit/utils';
+import type { CardPod } from '../../utils/cardTypes';
 
 interface Props {
-  pod: any;
+  pod: CardPod;
   /** The square's side, and its corner, in px. */
   size: number;
   radius: number;

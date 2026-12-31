@@ -5,9 +5,10 @@ import { usePodCardText } from '../../hooks/usePodCardText';
 import { useTranslation } from '../../i18n/useTranslation';
 import { formatTime } from '../../utils/dateFormat';
 import PodThumb from './PodThumb';
+import type { CardPod } from '../../utils/cardTypes';
 
 interface Props {
-  pod: any;
+  pod: CardPod;
   /** The only live pod takes the whole row; with more, the next one peeks in. */
   alone: boolean;
   onOpen: () => void;

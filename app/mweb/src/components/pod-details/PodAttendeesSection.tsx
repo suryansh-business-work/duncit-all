@@ -5,7 +5,7 @@ import PodAttendeesDialog, { type AttendeePerson, type SpotFillRow } from './Pod
 import { attendeeSeatCount } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 
-interface Attendee {
+export interface Attendee {
   user_id: string;
   full_name?: string | null;
   profile_photo?: string | null;

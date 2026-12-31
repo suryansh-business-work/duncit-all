@@ -3,9 +3,10 @@ import HomeRail from './HomeRail';
 import PodCard from './PodCard';
 import SeeAllCard from './SeeAllCard';
 import { openPod } from '../../lib/open-pod';
+import type { CardPod } from '../../utils/cardTypes';
 
 interface HomeFeaturedPodsProps {
-  pods: any[];
+  pods: CardPod[];
   /** Full "happening nearby" count — a trailing See-all card appears when the
    * rail is capped below it. */
   totalCount: number;
@@ -13,7 +14,9 @@ interface HomeFeaturedPodsProps {
    * unfiltered, so the card drops its count and its jump-to-index. */
   filtered: boolean;
   /** The category pill over the image (mock: "Sports"). */
-  categoryLabelOf?: (pod: any) => string | null;
+  categoryLabelOf?: (pod: CardPod) => string | null;
+  /** That category's icon, inside the pill. */
+  categoryIconOf?: (pod: CardPod) => string | null | undefined;
 }
 
 /** The "Happening nearby" rail — the same event card every other rail uses
@@ -23,6 +26,7 @@ export default function HomeFeaturedPods({
   totalCount,
   filtered,
   categoryLabelOf,
+  categoryIconOf,
 }: Readonly<HomeFeaturedPodsProps>) {
   const navigate = useNavigate();
   if (pods.length === 0) return null;
@@ -35,6 +39,7 @@ export default function HomeFeaturedPods({
           pod={pod}
           showPlace={false}
           categoryLabel={categoryLabelOf?.(pod)}
+          categoryIcon={categoryIconOf?.(pod)}
           onOpen={() => openPod(navigate, pod)}
         />
       ))}

@@ -46,6 +46,22 @@ async function reverseGeocode(
   };
 }
 
+/** Ask the browser where this device is, as an address. Throws when it is refused or not found. */
+export async function locateAddress(): Promise<GeocodedAddress> {
+  const apiKey = getGoogleMapsApiKey();
+  if (!apiKey) throw new Error('Map API key is not configured');
+  if (!('geolocation' in navigator)) throw new Error('Geolocation is not supported in this browser');
+
+  const position = await new Promise<GeolocationPosition>((resolve, reject) => {
+    navigator.geolocation.getCurrentPosition(resolve, reject, {
+      enableHighAccuracy: false,
+      timeout: 10_000,
+      maximumAge: 60_000,
+    });
+  });
+  return reverseGeocode(position.coords.latitude, position.coords.longitude, apiKey);
+}
+
 export interface UseGeoLocationResult {
   busy: boolean;
   error: string | null;
@@ -63,23 +79,7 @@ export function useGeoLocation(): UseGeoLocationResult {
     setBusy(true);
     setError(null);
     try {
-      const apiKey = getGoogleMapsApiKey();
-      if (!apiKey) throw new Error('Map API key is not configured');
-      if (!('geolocation' in navigator)) throw new Error('Geolocation is not supported in this browser');
-
-      const position = await new Promise<GeolocationPosition>((resolve, reject) => {
-        navigator.geolocation.getCurrentPosition(resolve, reject, {
-          enableHighAccuracy: false,
-          timeout: 10_000,
-          maximumAge: 60_000,
-        });
-      });
-      const addr = await reverseGeocode(
-        position.coords.latitude,
-        position.coords.longitude,
-        apiKey
-      );
-      setGeocoded(addr);
+      setGeocoded(await locateAddress());
     } catch (err: any) {
       if (err?.code === 1) setError('Location permission was denied');
       else if (err?.code === 2) setError('Could not determine your location');

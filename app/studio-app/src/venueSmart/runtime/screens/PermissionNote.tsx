@@ -2,7 +2,7 @@ import { Linking } from 'react-native';
 
 import { EmptyState } from '@/components/EmptyState';
 import { fireAndForget } from '@/utils/fire-and-forget';
-import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
 import type { PermissionView } from '../session/useCountingSession';
 

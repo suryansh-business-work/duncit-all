@@ -9,7 +9,7 @@
  *
  * Every card is a `<div role="button">` rather than a real one (a card holds
  * block content a <button> may not). That makes Enter and Space hand-wired, and therefore the exact thing that
- * stops working silently — so both are asserted, on both rails.
+ * stops working silently — so both are asserted.
  *
  * The merchandising row keeps the rule that a route stays in the app and an
  * address leaves it. `navigate` keeps mWeb's history and the visitor's place on
@@ -35,10 +35,10 @@ const pod = (over: Record<string, unknown> = {}) => ({
   pod_type: 'NATIVE_PAID',
   pod_amount: 250,
   no_of_spots: 8,
-  pod_attendees: [{ user_id: 'u-1', seats: 2 }],
-  pod_images_and_videos: ['https://ik.imagekit.io/duncit/court.jpg'],
+  pod_attendees: ['u-1'],
+  pod_images_and_videos: [{ url: 'https://ik.imagekit.io/duncit/court.jpg', type: 'IMAGE' }],
   club_slug: 'sunset-club',
-  start_date_time: '2026-08-23T09:00:00.000Z',
+  pod_date_time: '2099-08-23T09:00:00.000Z',
   ...over,
 });
 
@@ -81,8 +81,8 @@ describe('HomeFeaturedPods', () => {
   });
 
   it('says "1 spot left" as urgency, and counts the rest as room', () => {
-    const one = rail({ pods: [pod({ no_of_spots: 3, pod_attendees: [{ user_id: 'u', seats: 2 }] })] });
-    const many = rail({ pods: [pod({ no_of_spots: 8, pod_attendees: [{ user_id: 'u', seats: 2 }] })] });
+    const one = rail({ pods: [pod({ no_of_spots: 3, pod_attendees: ['u-1', 'u-2'] })] });
+    const many = rail({ pods: [pod({ no_of_spots: 8, pod_attendees: ['u-1', 'u-2'] })] });
 
     expect(one.container.textContent).not.toBe(many.container.textContent);
   });
@@ -150,21 +150,11 @@ describe('ClubSection', () => {
 
   const section = (over: Partial<Parameters<typeof ClubSection>[0]> = {}) =>
     wrap(
-      <ClubSection club={club} clubPods={[pod()]} hostNameOf={() => 'Meera N'} {...over} />
+      <ClubSection club={club} clubPods={[pod()]} {...over} />
     );
 
   it('names the club above its pods', () => {
     expect(section().container.textContent).toContain('Sunset Club');
-  });
-
-  it('names the host of each pod, which is who a member is turning up to meet', () => {
-    expect(section().container.textContent).toContain('Meera N');
-  });
-
-  it('renders a pod whose host is not known', () => {
-    const { container } = section({ hostNameOf: () => null });
-
-    expect(container.textContent).toContain('Sunday Badminton');
   });
 
   it('renders a club with no pods on it right now', () => {
@@ -172,19 +162,6 @@ describe('ClubSection', () => {
 
     expect(container.textContent).toContain('Sunset Club');
   });
-
-  it('opens a pod from the keyboard as well as a click', () => {
-    const { container } = section();
-
-    for (const card of cardsIn(container)) {
-      fireEvent.click(card);
-      fireEvent.keyDown(card, { key: 'Enter' });
-      fireEvent.keyDown(card, { key: ' ' });
-    }
-
-    expect(container.textContent).toContain('Sunday Badminton');
-  });
-
 });
 
 describe('SomethingForYouRail', () => {

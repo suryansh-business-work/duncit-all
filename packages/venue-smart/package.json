@@ -9,6 +9,7 @@
     "./tables": "./src/tables/index.ts",
     "./devices": "./src/devices/index.ts",
     "./cameras": "./src/cameras/index.ts",
+    "./home": "./src/home/index.ts",
     "./insights": "./src/insights/index.ts",
     "./reputation": "./src/reputation/index.ts",
     "./live-desk": "./src/live-desk/index.ts",

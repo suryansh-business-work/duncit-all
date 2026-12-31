@@ -14,11 +14,14 @@ jest.mock('@/hooks/useActiveAds', () => ({
   useActiveAds: () => ({ ads: mockAds, loading: false }),
 }));
 jest.mock('@/services/secure-storage', () => ({ getItem: jest.fn(), setItem: jest.fn() }));
-// The Studio card's email gate (useStudioEmailGate) navigates and reads the
-// user info; its behaviour is covered by SidebarStudioOptionsEntry.test.
-jest.mock('@react-navigation/native', () => ({ useNavigation: () => ({ navigate: jest.fn() }) }));
+// The studio rows' email gate (useStudioEmailGate) navigates and reads the user info.
+const mockNavigate = jest.fn();
+let mockEmailVerified = true;
+jest.mock('@react-navigation/native', () => ({
+  useNavigation: () => ({ navigate: mockNavigate }),
+}));
 jest.mock('@/hooks/useMe', () => ({
-  useMe: () => ({ data: { me: { is_email_verified: true } } }),
+  useMe: () => ({ data: { me: { is_email_verified: mockEmailVerified } } }),
 }));
 
 const mockGet = getItem as jest.Mock;
@@ -26,6 +29,8 @@ const mockSet = setItem as jest.Mock;
 
 beforeEach(() => {
   mockAds = [];
+  mockEmailVerified = true;
+  mockNavigate.mockReset();
   mockGet.mockReset().mockResolvedValue(null);
   mockSet.mockReset().mockResolvedValue(undefined);
   useQuickAccessStore.setState({ raw: null });
@@ -56,6 +61,7 @@ function renderContent(props: Props = {}) {
       mode="USER"
       flags={{}}
       onNavigate={onNavigate}
+      onSwitch={jest.fn()}
       {...props}
     />,
   );
@@ -217,14 +223,95 @@ describe('SidebarUserContent — cards', () => {
     expect(screen.getByText('Sponsored Venue')).toBeOnTheScreen();
   });
 
-  it('keeps the Duncit Coin card to User mode, and the Studio card to partners', () => {
+  it('keeps the Duncit Coin card to User mode, and the studios to partners', () => {
     renderContent();
     expect(screen.getByTestId('sidebar-duncit-coin')).toBeOnTheScreen();
-    expect(screen.queryByTestId('sidebar-studio-options')).toBeNull();
+    expect(screen.queryByTestId('sidebar-studios')).toBeNull();
 
     // `screen` reads the latest render only: Host mode drops the coin card.
     renderContent({ roles: ['HOST'], mode: 'HOST' });
     expect(screen.queryByTestId('sidebar-duncit-coin')).toBeNull();
-    expect(screen.getByTestId('sidebar-studio-options')).toBeOnTheScreen();
+    expect(screen.getByTestId('sidebar-studios')).toBeOnTheScreen();
+  });
+});
+
+describe('SidebarUserContent — studios under the profile', () => {
+  const ALL = ['HOST', 'VENUE_OWNER', 'CLUB_ADMIN', 'ECOMM_MANAGER'];
+  const ME = { full_name: 'Asha Roy', email: 'a@x.com' };
+  const HOST_ROW = 'sidebar-studio-HOST';
+  const rows = () =>
+    screen
+      .getAllByTestId(/^sidebar-studio-[A-Z]+$/)
+      .map((row) => String(row.props.testID).slice(15));
+
+  it('shows the last used studio and the rest on Show more, in the same order', () => {
+    renderContent({ me: ME, roles: ALL, lastStudio: 'CLUB', flags: { products: true } });
+    expect(rows()).toEqual(['CLUB']);
+    const toggle = screen.getByTestId('sidebar-studios-toggle');
+    expect(toggle).toBeCollapsed();
+    expect(toggle).toHaveTextContent(/Show more \(3\)/);
+    fireEvent.press(toggle);
+    expect(toggle).toBeExpanded();
+    expect(rows()).toEqual(['CLUB', 'HOST', 'VENUE', 'ECOMM']);
+    expect(screen.getByText('Requests, slots and earnings')).toBeOnTheScreen();
+    fireEvent.press(toggle);
+    expect(rows()).toEqual(['CLUB']);
+  });
+
+  it('has no Show more with one studio, and never lists the brand while products are off', () => {
+    renderContent({ me: ME, roles: ['HOST', 'ECOMM_MANAGER'], flags: { products: false } });
+    expect(rows()).toEqual(['HOST']);
+    expect(screen.queryByTestId('sidebar-studios-toggle')).toBeNull();
+  });
+
+  it('marks the studio in effect, and the profile row while in User mode', () => {
+    const onSwitch = jest.fn();
+    const onNavigate = renderContent({ me: ME, roles: ALL, mode: 'VENUE', onSwitch });
+    expect(rows()).toEqual(['VENUE']);
+    expect(screen.getByTestId('sidebar-studio-VENUE')).toBeSelected();
+    // Inside a studio the profile row is the way back to User mode.
+    fireEvent.press(screen.getByLabelText('Switch to User'));
+    expect(onSwitch).toHaveBeenCalledWith('USER');
+    expect(onNavigate).not.toHaveBeenCalled();
+
+    const openProfile = renderContent({ me: ME, roles: ALL });
+    expect(screen.getByTestId(HOST_ROW)).not.toBeSelected();
+    expect(within(screen.getByTestId('sidebar-identity')).getByText('User')).toBeOnTheScreen();
+    fireEvent.press(screen.getByLabelText('Open your profile'));
+    expect(openProfile).toHaveBeenCalledWith('Profile');
+  });
+
+  it('jumps into a studio on one tap', () => {
+    const onSwitch = jest.fn();
+    renderContent({ me: ME, roles: ['HOST'], onSwitch });
+    fireEvent.press(screen.getByTestId(HOST_ROW));
+    expect(onSwitch).toHaveBeenCalledWith('HOST');
+  });
+
+  it('counts the Auto Pods waiting on a role, capped at 9+', () => {
+    const autoPodCounts = { venue: 0, host: 12, club: 2 };
+    renderContent({ me: ME, roles: ALL, autoPodCounts });
+    fireEvent.press(screen.getByTestId('sidebar-studios-toggle'));
+    expect(screen.getByTestId('sidebar-studio-HOST-count')).toHaveTextContent('9+');
+    expect(screen.getByTestId('sidebar-studio-CLUB-count')).toHaveTextContent('2');
+    expect(screen.queryByTestId('sidebar-studio-VENUE-count')).toBeNull();
+  });
+
+  it('asks for a verified email instead of opening a gated studio; the brand is not gated', () => {
+    mockEmailVerified = false;
+    const onSwitch = jest.fn();
+    renderContent({
+      me: ME,
+      roles: ['HOST', 'ECOMM_MANAGER'],
+      flags: { products: true },
+      onSwitch,
+    });
+    fireEvent.press(screen.getByTestId('sidebar-studios-toggle'));
+    fireEvent.press(screen.getByTestId(HOST_ROW));
+    expect(onSwitch).not.toHaveBeenCalled();
+    fireEvent.press(screen.getByTestId('studio-email-gate-dialog-confirm'));
+    expect(mockNavigate).toHaveBeenCalledWith('Profile', { verifyEmail: true });
+    fireEvent.press(screen.getByTestId('sidebar-studio-ECOMM'));
+    expect(onSwitch).toHaveBeenCalledWith('ECOMM');
   });
 });

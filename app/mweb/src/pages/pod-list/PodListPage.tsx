@@ -14,9 +14,9 @@ import { openPod } from '../../lib/open-pod';
 import SearchPillField from './SearchPillField';
 import VirtualPodRows, { LIST_GAP } from './VirtualPodRows';
 
-const CARD_WIDTH = 264;
+const CARD_WIDTH = 304;
 const AD_EVERY = 4;
-const POD_ROW_ESTIMATE = 430;
+const POD_ROW_ESTIMATE = 304;
 /** Stable default so an ad-less list does not rebuild its rows every render. */
 const NO_ADS: PublicAd[] = [];
 /** Any of these means the user took over — stop re-anchoring the ?from jump. */
@@ -29,7 +29,6 @@ interface PodListPageProps {
   loading: boolean;
   error?: { message: string } | null;
   emptyText: string;
-  hostNameOf: (pod: any) => string | null;
   /** Filter trigger rendered beside the search box (category + price + date). */
   filterAction?: ReactNode;
 }
@@ -40,7 +39,7 @@ interface PodListPageProps {
  * and `?from=N` jumps to where the home rail stopped.
  */
 export default function PodListPage(props: Readonly<PodListPageProps>) {
-  const { title, pods, ads = NO_ADS, loading, error, emptyText, hostNameOf, filterAction } = props;
+  const { title, pods, ads = NO_ADS, loading, error, emptyText, filterAction } = props;
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { t } = useTranslation();
@@ -144,7 +143,6 @@ export default function PodListPage(props: Readonly<PodListPageProps>) {
         range={range}
         listRef={listRef}
         measureRow={measureRow}
-        hostNameOf={hostNameOf}
         onOpenPod={(pod) => openPod(navigate, pod)}
       />
     );

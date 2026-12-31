@@ -9,7 +9,7 @@ import { openPod } from '../../lib/open-pod';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { NearbyPodData } from './queries';
 
-/** Wide enough for the 268 px pod card with room either side; full width on a phone. */
+/** Wide enough for the 304 px pod card with room either side; full width on a phone. */
 const DRAWER_WIDTH = 360;
 
 interface Props {
@@ -53,7 +53,7 @@ export default function NearbyPodDrawer({ place, onClose }: Readonly<Props>) {
       <Stack spacing={2.5} sx={{ px: 2, pb: 3, alignItems: 'center', overflowY: 'auto' }}>
         {pods.map((pod) => (
           <Stack key={pod.id} spacing={1} sx={{ width: 'fit-content' }}>
-            <PodCard pod={pod} hostName={pod.host_names?.join(', ')} onOpen={() => openPod(navigate, pod)} />
+            <PodCard pod={pod} onOpen={() => openPod(navigate, pod)} />
             <DuncitButton
               variant="contained"
               size="medium"

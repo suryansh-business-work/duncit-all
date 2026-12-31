@@ -18,7 +18,7 @@ export default function PreviousPodsPage({ superCategorySlug, locationId, zoneNa
   // useHomeData already applies category/price/date, so this page narrows
   // through the same rules Home uses — no second implementation. Its order is
   // fixed (newest first), which is why the sort control is hidden below.
-  const { previousPods, loading, error, hostNameOf, categoryChips } = useHomeData({
+  const { previousPods, loading, error, categoryChips } = useHomeData({
     superCategorySlug,
     locationId,
     zoneName,
@@ -35,7 +35,6 @@ export default function PreviousPodsPage({ superCategorySlug, locationId, zoneNa
       loading={loading}
       error={error}
       emptyText={t('mweb.home.previousPodsEmpty')}
-      hostNameOf={hostNameOf}
       filterAction={
         <FilterMenu
           open={f.open}

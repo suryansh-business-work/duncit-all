@@ -27,6 +27,7 @@ export const POD_DETAILS = gql`
       }
       pod_hits
       pod_hosts_id
+      host_names
       pod_attendees
       pod_date_time
       pod_end_date_time

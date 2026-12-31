@@ -5,6 +5,7 @@ import { MockedProvider } from '@apollo/client/testing/react';
 import {
   addDays,
   addMonths,
+  differenceInCalendarMonths,
   endOfDay,
   endOfMonth,
   endOfWeek,
@@ -236,10 +237,10 @@ describe('VenueAvailabilityEditor calendar', () => {
       advanced += 1;
     }
 
-    // The window is 60 days, so at most the month after next is reachable.
+    // The last month is the one the 60th day falls in: usually two on, but three
+    // from 31 December, whose 60th day is 1 March.
     expect(next().disabled).toBe(true);
-    expect(advanced).toBeGreaterThanOrEqual(1);
-    expect(advanced).toBeLessThanOrEqual(2);
+    expect(advanced).toBe(differenceInCalendarMonths(addDays(NOW, 60), NOW));
     expect(screen.getByText(monthLabel(addMonths(NOW, advanced)))).toBeTruthy();
   });
 

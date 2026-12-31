@@ -1,11 +1,11 @@
 import type { LinkingOptions, PathConfigMap } from '@react-navigation/native';
 import { STUDIO_OPTION_LIST, STUDIO_SHARED_SECTIONS, type StudioOptionItem } from '@duncit/utils';
 
-import type { StudioVariant } from '@studio/variant/studioVariants';
+import type { StudioVariant } from '@/studio/variant/studioVariants';
 import { PAIR_DEVICE_PATH } from '@studio/venueSmart/device/routes';
 
 import type { StudioStackParamList } from './StudioStackParamList';
-import { tabsFor } from './tabs';
+import { tabsFor } from '@/studio/tabs/tabs';
 
 /** The options an app links to: its studio's catalogue, or Gig Jobs' own pages. */
 export function linkOptionsOf(variant: StudioVariant): readonly StudioOptionItem[] {

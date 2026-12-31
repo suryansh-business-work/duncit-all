@@ -6,7 +6,7 @@ import SkipLink from './app/SkipLink';
 import { useRouteFocus } from '@duncit/ui';
 import RouteMeta from './app/RouteMeta';
 import AppHeader from './components/AppHeader';
-import BottomNav from './components/BottomNav';
+import AppBottomBar from './components/AppBottomBar';
 import BrandFontLoader from './components/BrandFontLoader';
 import { useComingSoonPage } from './components/city-launch/useComingSoonPage';
 import OpenInAppBanner from './components/OpenInAppBanner';
@@ -181,7 +181,7 @@ export default function App() {
         </Box>
         </Suspense>
       </Container>
-      {showBottomNav && <BottomNav />}
+      {showBottomNav && <AppBottomBar />}
       {isAuthed && <PodFeedbackPrompt />}
       {isAuthed && <AppPopupDialog />}
       {isAuthed && <DeletionNoticeDialog />}

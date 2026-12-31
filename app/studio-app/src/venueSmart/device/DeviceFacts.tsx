@@ -2,7 +2,7 @@ import { YStack } from 'tamagui';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useDateFormat } from '@/hooks/useDateFormat';
-import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
 import type { DeviceSession } from './deviceSession';
 import { useDeviceSessionStore } from './deviceSession.store';

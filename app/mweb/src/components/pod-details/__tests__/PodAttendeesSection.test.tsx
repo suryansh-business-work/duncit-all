@@ -31,7 +31,6 @@ function setup(props: Partial<Parameters<typeof PodAttendeesSection>[0]> = {}) {
         attendees={attendees}
         attendeeIds={['g1', 'h1', 'g2']}
         hostIds={['h1']}
-        totalSpots={10}
         {...props}
       />
     </MemoryRouter>,
@@ -92,31 +91,20 @@ describe('buildSpotFillRows', () => {
 });
 
 describe('PodAttendeesSection', () => {
-  it('renders count / totalSpots with the "going" noun', () => {
+  it('opens on the faces, and leaves the counting to the line above it', () => {
     setup();
-    expect(screen.getByText('3 / 10 going')).toBeInTheDocument();
     expect(screen.getByText('View all')).toBeInTheDocument();
-  });
-
-  it('says "joined" once expired — booked seats are not check-ins — and omits a total of 0', () => {
-    const { unmount } = setup({ totalSpots: 0, expired: true });
-    expect(screen.getByText('3 joined')).toBeInTheDocument();
-    unmount();
-    setup({ expired: true });
-    expect(screen.getByText('3 / 10 joined')).toBeInTheDocument();
-    expect(screen.queryByText(/attended/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/going|joined/)).not.toBeInTheDocument();
   });
 
   it('never invites a reader to join an expired pod nobody joined', () => {
     setup({ attendeeIds: [], hostIds: [], attendees: [], expired: true });
-    expect(screen.getByText('0 / 10 joined')).toBeInTheDocument();
     expect(screen.getByText('Nobody joined this pod.')).toBeInTheDocument();
     expect(screen.queryByText('Be the first to join!')).not.toBeInTheDocument();
   });
 
   it('shows the empty prompt when there are no attendees', () => {
     setup({ attendeeIds: [], hostIds: [], attendees: [] });
-    expect(screen.getByText('0 / 10 going')).toBeInTheDocument();
     expect(screen.getByText('Be the first to join!')).toBeInTheDocument();
     expect(screen.queryByText('View all')).not.toBeInTheDocument();
   });

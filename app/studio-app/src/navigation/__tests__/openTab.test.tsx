@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react-native';
 
-import { STUDIO_VARIANTS, type StudioVariant } from '@studio/variant/studioVariants';
+import { STUDIO_VARIANTS, type StudioVariant } from '@/studio/variant/studioVariants';
 
 import { OpenAccountTab, OpenStudioTab, openTab } from '../openTab';
 

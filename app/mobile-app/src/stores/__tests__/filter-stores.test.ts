@@ -83,6 +83,30 @@ describe('location store', () => {
     expect(useLocationStore.getState().cityLabel).toBe('');
   });
 
+  it('shares one request between callers, and all of them wait for it', async () => {
+    useLocationStore.setState({ data: undefined, isLoading: false });
+    mockRequest.mockClear();
+    let answer: (value: unknown) => void = () => undefined;
+    mockRequest.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)) as never);
+    const first = useLocationStore.getState().fetch();
+    const second = useLocationStore.getState().fetch();
+    answer({ locations: [{ id: 'l1' }] });
+    await second;
+    expect(useLocationStore.getState().data?.locations).toHaveLength(1);
+    await first;
+    expect(mockRequest).toHaveBeenCalledTimes(1);
+  });
+
+  it('asks again after a failed load', async () => {
+    useLocationStore.setState({ data: undefined, isLoading: false });
+    mockRequest.mockRejectedValueOnce(new Error('offline'));
+    await useLocationStore.getState().fetch();
+    expect(useLocationStore.getState()).toMatchObject({ isLoading: false, data: undefined });
+    mockRequest.mockResolvedValueOnce({ locations: [] });
+    await useLocationStore.getState().fetch();
+    expect(useLocationStore.getState().data?.locations).toEqual([]);
+  });
+
   it('keeps the local selection even if persisting it fails', async () => {
     mockRequest.mockRejectedValueOnce(new Error('offline'));
     useLocationStore

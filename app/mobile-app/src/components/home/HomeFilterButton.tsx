@@ -11,10 +11,9 @@ interface HomeFilterButtonProps {
   /** Disabled when there are no clubs/pods to filter. */
   disabled?: boolean;
   onPress: () => void;
-  /** Home's trigger: the 52px round green button beside the search bar.
-   * Off = the "Filter" pill the full pod lists use. Twin of mWeb's FilterMenu
-   * `round`. */
-  round?: boolean;
+  /** Home's trigger: the bare 48px icon inside the search bar. Off = the
+   * "Filter" pill the full pod lists use. Twin of mWeb's FilterMenu `inline`. */
+  inline?: boolean;
 }
 
 /** The active-filter count, in an accent badge inside the trigger's top-right
@@ -41,15 +40,15 @@ function FilterBadge({ count }: Readonly<{ count: number }>) {
   );
 }
 
-/** The filter trigger — Home's round green button, or the "Filter" pill. Both
+/** The filter trigger — Home's icon inside the search bar, or the "Filter" pill. Both
  * open the same HomeFilterSheet through the caller's `onPress`. */
 export function HomeFilterButton({
   count = 0,
   disabled,
   onPress,
-  round = false,
+  inline = false,
 }: Readonly<HomeFilterButtonProps>) {
-  const { onPrimary, muted, color } = useThemeColors();
+  const { muted, color } = useThemeColors();
   const { t } = useTranslation();
   const showBadge = count > 0 && !disabled;
   const handlePress = () => {
@@ -68,19 +67,18 @@ export function HomeFilterButton({
     opacity: disabled ? 0.4 : 1,
   } as const;
 
-  if (round) {
+  if (inline) {
     return (
       <XStack
         {...a11y}
-        width={52}
-        height={52}
-        borderRadius={26}
+        width={48}
+        height={48}
+        borderRadius={24}
         alignItems="center"
         justifyContent="center"
-        backgroundColor="$primary"
-        pressStyle={disabled ? undefined : PRESS_STYLE.solid}
+        pressStyle={disabled ? undefined : PRESS_STYLE.control}
       >
-        <MaterialIcons name="tune" size={24} color={onPrimary} />
+        <MaterialIcons name="tune" size={24} color={color} />
         {showBadge ? <FilterBadge count={count} /> : null}
       </XStack>
     );

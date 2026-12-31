@@ -5,11 +5,13 @@ import { Box, Skeleton, Stack, Typography } from '@mui/material';
 import AppsIcon from '@mui/icons-material/Apps';
 import { PRODUCT_VISIBILITY_FLAG } from '@duncit/app-settings';
 import {
+  STUDIO_HOMES,
   STUDIO_OPTIONS_ENTRY,
   canSwitchVenues,
   heldStudioModes,
   studioOptionsFor,
   type PartnerStudioMode,
+  type SwitchableVenue,
 } from '@duncit/utils';
 import { useStudioMode } from '../../StudioModeContext';
 import StudioAppCard from '../../components/StudioAppCard';
@@ -18,6 +20,10 @@ import { useFeatureFlag, usePublicFeatureFlags } from '../../hooks/useFeatureFla
 import { useStudioEmailGate } from '../../hooks/useStudioEmailGate';
 import { useSelectedVenue } from '../../hooks/useSelectedVenue';
 import { useTranslation } from '../../i18n/useTranslation';
+import StudioDashboard from '../../studio/dashboard/StudioDashboard';
+import { StudioAccount, StudioMore } from '../../studio/StudioRows';
+import { studioTabPath, studioView, type StudioView } from '../../studio/studioPaths';
+import { useStudioCopy } from '../../studio/useStudioCopy';
 import { useUserInfo } from '../../user-info/useUserInfo';
 import VenueSwitcher from '../venue-manage-page/VenueSwitcher';
 import { MY_VENUES_SWITCHER } from '../venue-manage-page/queries';
@@ -32,11 +38,8 @@ import { useStudioMenu } from './useStudioMenu';
  * remembered, so the dashboard, availability, settings, requests and pods
  * pages all open on it.
  */
-function VenueOptionsPicker() {
+function VenueOptionsPicker({ venues, venueId, selectVenue }: Readonly<{ venues: SwitchableVenue[]; venueId: string | null; selectVenue: (id: string) => void }>) {
   const { t } = useTranslation();
-  const { data } = useQuery(MY_VENUES_SWITCHER, { fetchPolicy: 'cache-and-network' });
-  const venues = data?.myVenues ?? [];
-  const { venueId, selectVenue } = useSelectedVenue(venues);
   if (!canSwitchVenues(venues)) return null;
   return (
     <Stack spacing={0.75} sx={{ px: 2 }} data-testid="studio-options-venue">
@@ -48,8 +51,26 @@ function VenueOptionsPicker() {
   );
 }
 
+interface TabProps {
+  view: Exclude<StudioView, 'studio'>;
+  mode: PartnerStudioMode;
+  menu: ReturnType<typeof useStudioMenu>;
+  venue: SwitchableVenue | null;
+}
+
+/** The studio home's tab the address names, beside the options. */
+function StudioTab({ view, mode, menu, venue }: Readonly<TabProps>) {
+  if (view === 'account') return <StudioAccount />;
+  if (view === 'more') return <StudioMore />;
+  return <StudioDashboard mode={mode} menu={menu} venue={venue} />;
+}
+
 /**
- * The Studio — the page the drawer's one "Studio" entry, the header role chip
+ * The Studio's home (@duncit/utils STUDIO_HOMES): the studio app's own tabs,
+ * by the address — its dashboard first, then every option, the account and,
+ * with Venue Smart, More. The tab bar is the app shell's (StudioTabBar).
+ *
+ * The options: the page the drawer's one "Studio" entry, the header role chip
  * and a role switch all open: the role's options under the same groups, in the
  * same order, as the Partner app's sidebar (@duncit/utils studio-options), with
  * one search over every studio held. A partner with more than one role switches
@@ -57,7 +78,7 @@ function VenueOptionsPicker() {
  * the role, so a refresh, Back and a shared link all keep it.
  */
 export default function StudioOptionsPage({ mode }: Readonly<{ mode: PartnerStudioMode }>) {
-  const { t } = useTranslation();
+  const { t } = useStudioCopy();
   const navigate = useNavigate();
   // `?search=1`: opened from the header's search icon, so the search box takes the focus.
   const [params] = useSearchParams();
@@ -74,6 +95,13 @@ export default function StudioOptionsPage({ mode }: Readonly<{ mode: PartnerStud
   // The roles the switcher offers — the same list the role switch offers.
   const held = useMemo(() => heldStudioModes(roles, { products }), [roles, products]);
   const menu = useStudioMenu(mode, roles, held, autoPods);
+  // Reached by a link or a remembered role: the studio stays hidden behind
+  // the same "verify your email first" message the entries show.
+  const locked = !loading && emailGate.blocks(mode);
+  const view = studioView(params);
+  const { data: venueData } = useQuery(MY_VENUES_SWITCHER, { fetchPolicy: 'cache-and-network', skip: mode !== 'VENUE' || locked });
+  const venues = venueData?.myVenues ?? [];
+  const { venue, venueId, selectVenue } = useSelectedVenue(venues);
   // Switching here is a role switch like any other: the role is remembered,
   // and the path changes with it so a refresh, Back and a shared link keep it.
   // It REPLACES the entry — Back leaves the Studio instead of stepping back
@@ -83,15 +111,12 @@ export default function StudioOptionsPage({ mode }: Readonly<{ mode: PartnerStud
   const switchRole = (next: PartnerStudioMode) =>
     emailGate.guard(next, () => {
       setMode(next);
-      navigate(STUDIO_OPTIONS_ENTRY[next].path, { replace: true });
+      navigate(studioTabPath(next, 'StudioTab'), { replace: true });
     });
 
   // A studio the account does not hold has no options to list.
   if (!loading && items.length === 0) return <Navigate to="/" replace />;
 
-  // Reached by a link or a remembered role: the options stay hidden behind
-  // the same "verify your email first" message the entries show.
-  const locked = !loading && emailGate.blocks(mode);
   let body = (
     <StudioOptionsList
       mode={mode}
@@ -117,20 +142,23 @@ export default function StudioOptionsPage({ mode }: Readonly<{ mode: PartnerStud
     body = <StudioEmailGateNotice />;
   }
 
+  const showPicker = mode === 'VENUE' && !locked && !loading && view !== 'account' && view !== 'more' && !menu.searching;
+  const title = t(entry.labelKey);
+
   return (
     <Stack spacing={2} sx={{ py: 2, maxWidth: 760, mx: 'auto', width: '100%' }} data-testid={`studio-options-${mode.toLowerCase()}`}>
       <Box sx={{ px: 2 }}>
-        <StudioPageHeader icon={<AppsIcon fontSize="small" />} title={t(entry.labelKey)} />
+        <StudioPageHeader icon={<AppsIcon fontSize="small" />} title={view === 'studio' ? title : t(STUDIO_HOMES[mode].nameKey)} />
       </Box>
-      <StudioRoleSwitcher modes={held} value={mode} onChange={switchRole} />
-      {!locked && !loading && (
+      {view === 'studio' && <StudioRoleSwitcher modes={held} value={mode} onChange={switchRole} />}
+      {view === 'studio' && !locked && !loading && (
         <Box sx={{ px: 2 }}>
           <StudioSearchField value={menu.query} onChange={menu.setQuery} focusOnOpen={params.get('search') === '1'} />
         </Box>
       )}
-      {mode === 'VENUE' && !locked && !menu.searching && <VenueOptionsPicker />}
-      {body}
-      <StudioAppCard target={{ mode }} sx={{ mx: 2 }} />
+      {showPicker && <VenueOptionsPicker venues={venues} venueId={venueId} selectVenue={selectVenue} />}
+      {view === 'studio' || loading || locked ? body : <Box sx={{ px: 2 }}><StudioTab view={view} mode={mode} menu={menu} venue={venue} /></Box>}
+      {view === 'studio' && <StudioAppCard target={{ mode }} sx={{ mx: 2 }} />}
     </Stack>
   );
 }

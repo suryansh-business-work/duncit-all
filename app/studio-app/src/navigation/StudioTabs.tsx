@@ -19,7 +19,12 @@ import { DEVICE_CAMERA_SCREEN } from '@studio/venueSmart/device/cameraScreen';
 import { useVenueDevice } from '@studio/venueSmart/device/deviceSession.store';
 import { ThisDeviceScreen } from '@studio/venueSmart/device/ThisDeviceScreen';
 
-import { deviceTabsFor, tabsFor, type StudioTab, type StudioTabParamList } from './tabs';
+import {
+  deviceTabsFor,
+  tabsFor,
+  type StudioTab,
+  type StudioTabParamList,
+} from '@/studio/tabs/tabs';
 import { StudioTabBar } from './StudioTabBar';
 
 const Tab = createBottomTabNavigator<StudioTabParamList>();

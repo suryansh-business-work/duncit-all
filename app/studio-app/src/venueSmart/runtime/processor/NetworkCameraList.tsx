@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Text, YStack } from 'tamagui';
 
 import { EmptyState } from '@/components/EmptyState';
-import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
 import { LoadStates } from '@/venueSmart/devices/LoadStates';
 import type { RtspFramesModule } from '../../../../modules/venue-rtsp-frames';

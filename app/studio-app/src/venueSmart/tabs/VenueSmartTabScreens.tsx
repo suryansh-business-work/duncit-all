@@ -1,23 +1,11 @@
-import { VENUE_SMART_FLAGS } from '@duncit/utils';
-
-import { OrdersTabBody } from '@/venueSmart/orders/OrdersTabBody';
-import { PlanGate } from '@/venueSmart/plans/PlanGate';
-import { PosTabBody } from '@/venueSmart/pos/PosTabBody';
-import { TablesTabBody } from '@/venueSmart/tables/TablesTabBody';
+import { OrdersTab, PosTab, TablesTab } from '@/studio/screens/VenueSmartTabs';
 import { StudioTabScreen } from '@studio/components/StudioTabScreen';
 
-/**
- * Venue Smart's tabs: Venue Studio's tab frame (the venue picker, or a paired
- * device's venue, and the bell) around the content the Duncit app shows as its
- * VenueSmartPos / VenueSmartKitchen / VenueSmartFloor screens, each behind the
- * venue's plan.
- */
+/** Venue Smart's shared tabs in Venue Studio's frame (the venue picker, or a paired device's venue, and the bell). */
 export function PosTabScreen() {
   return (
     <StudioTabScreen testID="venue-smart-pos-screen">
-      <PlanGate flags={[VENUE_SMART_FLAGS.POS]}>
-        <PosTabBody />
-      </PlanGate>
+      <PosTab />
     </StudioTabScreen>
   );
 }
@@ -25,9 +13,7 @@ export function PosTabScreen() {
 export function OrdersTabScreen() {
   return (
     <StudioTabScreen testID="venue-smart-orders-screen">
-      <PlanGate flags={[VENUE_SMART_FLAGS.KITCHEN_ORDERS]}>
-        <OrdersTabBody />
-      </PlanGate>
+      <OrdersTab />
     </StudioTabScreen>
   );
 }
@@ -35,9 +21,7 @@ export function OrdersTabScreen() {
 export function TablesTabScreen() {
   return (
     <StudioTabScreen testID="venue-smart-tables-screen">
-      <PlanGate flags={[VENUE_SMART_FLAGS.TABLES]}>
-        <TablesTabBody />
-      </PlanGate>
+      <TablesTab />
     </StudioTabScreen>
   );
 }

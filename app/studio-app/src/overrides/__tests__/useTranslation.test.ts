@@ -53,6 +53,22 @@ describe('studio useTranslation', () => {
     expect(t('mweb.quickAuth.welcomeSubtitle')).toMatch(new RegExp(`^${line}`));
   });
 
+  it.each([
+    ['venue', 'Fill your empty slots', 'Guests come with a ticket'],
+    ['host', 'Plan your own pods', 'Tickets go out for you'],
+    ['club', 'Plan your club’s pods', 'Tickets go out for you'],
+    ['brand', 'List your products', 'Buyers stay updated'],
+    ['gig', 'Find paid gigs near you', 'Talk to them directly'],
+  ] as const)('%s: says its Getting started slides its own way', (studio, first, last) => {
+    mockExpoConfig = { extra: { studioApp: studio } };
+    const { t } = renderHook(() => useTranslation()).result.current;
+    expect(t('mweb.intro.findTitle')).toBe(first);
+    expect(t('mweb.intro.ticketTitle')).toBe(last);
+    for (const key of ['findBody', 'meetTitle', 'meetBody', 'ticketBody']) {
+      expect(t(`mweb.intro.${key}`)).not.toMatch(/mweb|studioApp/);
+    }
+  });
+
   it('lets the server’s words for the studio key win over the bundled ones', () => {
     mockServer['studioApp.apps.venue.loginSubtitle'] = 'Server venue line';
     const { result } = renderHook(() => useTranslation());

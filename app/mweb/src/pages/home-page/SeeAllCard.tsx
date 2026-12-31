@@ -26,7 +26,8 @@ export default function SeeAllCard({ count, width, onClick }: Readonly<Props>) {
       sx={{
         ...SURFACE_SX,
         width,
-        minHeight: 180,
+        minHeight: 152,
+        borderRadius: '24px',
         flex: '0 0 auto',
         alignSelf: 'stretch',
         p: 0,

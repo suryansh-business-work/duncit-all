@@ -95,8 +95,8 @@ vi.mock('../pod-details-page/PodHero', () => ({
   ),
 }));
 vi.mock('../pod-details-page/PodOverview', () => ({
-  default: ({ onAddStatus, isExpired }: any) => (
-    <button onClick={onAddStatus} data-expired={String(isExpired)}>
+  default: ({ pod, onAddStatus }: any) => (
+    <button onClick={onAddStatus} title={pod.host_names.join()}>
       add-status
     </button>
   ),
@@ -127,7 +127,7 @@ vi.mock('../pod-details-page/StickyPodActionPanel', () => ({
   ),
 }));
 vi.mock('../pod-details-page/PodDetailAccordions', () => ({
-  default: () => <div data-testid="accordions" />,
+  default: ({ children }: any) => <div data-testid="accordions">{children}</div>,
 }));
 vi.mock('../../components/chat-preview/ChatPreviewCard', () => ({
   default: ({ kind, id, isExpired }: { kind: string; id: string; isExpired?: boolean }) => (
@@ -152,7 +152,7 @@ vi.mock('../pod-details-page/CancelSpotDialog', () => ({
   default: ({ open }: any) => (open ? <div>cancel-spot-dialog</div> : null),
 }));
 vi.mock('../../components/pod-details/PodMapSection', () => ({
-  default: () => <div data-testid="map" />,
+  default: ({ children }: any) => <div data-testid="map">{children}</div>,
 }));
 vi.mock('../../components/ads/AdSlot', () => ({
   default: () => <div data-testid="ad" />,
@@ -179,6 +179,7 @@ const podData = {
     pod_hashtag: ['yoga', 'chill'],
     pod_images_and_videos: [{ url: 'u', type: 'image' }],
     pod_hosts_id: ['u1'],
+    host_names: ['Host A'],
     pod_attendees: ['u2'],
     pod_date_time: '2999-01-01T10:00:00.000Z',
     pod_type: 'FREE',
@@ -255,6 +256,8 @@ describe('PodDetailsPage', () => {
   it('renders the populated pod once all data resolves', async () => {
     setup([slugMock('pod1'), detailsMock, peopleMock]);
     expect(await screen.findByText('Sunset Yoga')).toBeInTheDocument();
+    // The title block names the host, as the app does.
+    expect(screen.getByText('add-status')).toHaveAttribute('title', 'Host A');
     expect(screen.getByTestId('accordions')).toBeInTheDocument();
     expect(screen.getByTestId('social')).toBeInTheDocument();
     expect(screen.getByTestId('map')).toBeInTheDocument();
@@ -294,7 +297,7 @@ describe('PodDetailsPage', () => {
     };
     setup([slugMock('pod1'), timed, peopleMock]);
     expect(await screen.findByText('Sunset Yoga')).toBeInTheDocument();
-    expect(screen.getByText('add-status')).toHaveAttribute('data-expired', expected);
+    expect(screen.getByTestId('pod-quick-stats')).toHaveTextContent(expected === 'true' ? 'Joined' : 'going');
     expect(screen.getByText('commerce')).toHaveAttribute('data-expired', expected);
     expect(screen.getByText('chat:POD:pod1')).toHaveAttribute('data-expired', expected);
   });

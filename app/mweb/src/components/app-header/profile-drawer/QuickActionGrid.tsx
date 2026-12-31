@@ -1,6 +1,5 @@
 import { Box, ButtonBase, Link, Typography } from '@mui/material';
 import { FEATURED_QUICK_ACCESS, type ProfileMenuKey } from '@duncit/utils';
-import { ANIMATED_BRAND_GRADIENT_SX } from '../../brandGradient';
 import { RADIUS, SURFACE_SX } from '../../../theme';
 import { useTranslation } from '../../../i18n/useTranslation';
 import { profileIcon } from './profileIcons';
@@ -14,6 +13,21 @@ const TOUR_ANCHORS: Readonly<Record<string, string>> = {
   earn: 'profile-earn',
 };
 
+const GLOW = { content: '""', position: 'absolute', borderRadius: '50%', zIndex: -1, bgcolor: 'primary.contrastText' } as const;
+
+/** Behind Earn with Duncit: the brand colour, flat and still, with two soft
+ * circles of light in its corners. Native twin: Sidebar/FeaturedTileBackdrop. */
+const FEATURED_TILE_SX = {
+  bgcolor: 'primary.main',
+  color: 'primary.contrastText',
+  borderColor: 'transparent',
+  overflow: 'hidden',
+  // Keeps the circles above the tile's colour and under its icon and label.
+  isolation: 'isolate',
+  '&::before': { ...GLOW, top: -28, right: -28, width: 84, height: 84, opacity: 0.12 },
+  '&::after': { ...GLOW, bottom: -36, left: -24, width: 76, height: 76, opacity: 0.08 },
+} as const;
+
 interface TileProps {
   tile: MenuEntry;
   /** A red count on the corner (the Chats unread count); none at 0 or unset. */
@@ -25,8 +39,8 @@ interface TileProps {
 export function QuickTile({ tile, badgeCount, onNavigate }: Readonly<TileProps>) {
   const { t } = useTranslation();
   const unread = badgeCount && badgeCount > 0 ? badgeCount : 0;
-  // Earn with Duncit stands out: the animated brand gradient, with its icon
-  // and label in the gradient's own contrast colour.
+  // Earn with Duncit stands out: the brand colour, with its icon and label in
+  // that colour's own contrast.
   const featured = tile.key === FEATURED_QUICK_ACCESS;
   return (
     <ButtonBase
@@ -50,7 +64,7 @@ export function QuickTile({ tile, badgeCount, onNavigate }: Readonly<TileProps>)
         transition: 'border-color 160ms ease',
         '&:hover': { borderColor: 'divider' },
         '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 2 },
-        ...(featured && { ...ANIMATED_BRAND_GRADIENT_SX, borderColor: 'transparent' }),
+        ...(featured && { ...FEATURED_TILE_SX }),
       }}
     >
       <Box

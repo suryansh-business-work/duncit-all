@@ -1,4 +1,5 @@
-import { MaterialIcons } from '@expo/vector-icons';
+import type { ReactNode } from 'react';
+import { FontAwesome, MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { radii } from '@duncit/auth-tokens';
@@ -52,20 +53,47 @@ function OneStep({ gate }: Readonly<{ gate: PodContactGate }>) {
   );
 }
 
-/** Where this ticket will be sent, or what has to happen first. */
-export function PodTicketCard({ gate, paying }: Readonly<Props>) {
+/** One place the ticket goes: its icon, the address or number, and that it is verified. */
+function Destination({
+  icon,
+  value,
+  testID,
+}: Readonly<{ icon: ReactNode; value: string; testID: string }>) {
   const { t } = useTranslation();
   const { success } = useThemeColors();
+  return (
+    <XStack testID={testID} alignItems="center" gap={12} minHeight={32}>
+      <YStack width={24} alignItems="center">
+        {icon}
+      </YStack>
+      <Text flex={1} fontSize={14} color="$color">
+        {value}
+      </Text>
+      <MaterialIcons
+        name="check-circle"
+        size={18}
+        color={success}
+        accessibilityLabel={t('mweb.contactChange.verified')}
+      />
+    </XStack>
+  );
+}
+
+/** Which words head the card: email, WhatsApp, or both. */
+const headingFor = (byEmail: boolean, byWhatsapp: boolean) => {
+  if (byEmail && byWhatsapp) return 'mweb.checkout.ticketOnBoth';
+  return byEmail ? 'mweb.checkout.ticketOnEmail' : 'mweb.checkout.ticketOnWhatsapp';
+};
+
+/** Where this ticket will be sent, every verified contact with its icon, or what has to happen first. */
+export function PodTicketCard({ gate, paying }: Readonly<Props>) {
+  const { t } = useTranslation();
+  const { accent, success } = useThemeColors();
   const { me, emailOnly } = gate;
   if (!me) return null;
-  const byEmail = me.is_email_verified;
+  const byEmail = Boolean(me.is_email_verified);
   const byWhatsapp = Boolean(me.whatsapp_verified_at);
   if (!byEmail && !byWhatsapp) return <OneStep gate={gate} />;
-
-  const destination = byEmail
-    ? (me.email ?? '')
-    : [me.whatsapp_extension, me.whatsapp_number].filter(Boolean).join(' ');
-  const note = byEmail ? 'mweb.checkout.emailVerifiedNote' : 'mweb.checkout.whatsappVerifiedNote';
 
   return (
     <YStack
@@ -75,17 +103,28 @@ export function PodTicketCard({ gate, paying }: Readonly<Props>) {
       borderRadius={radii.lg}
       backgroundColor="$surface"
     >
-      <XStack gap={12} alignItems="flex-start">
-        <MaterialIcons name="check-circle" size={20} color={success} />
-        <YStack flex={1} gap={4}>
-          <Text fontSize={14} fontWeight="700" color="$color">
-            {t('mweb.checkout.ticketGoesTo', { vars: { destination } })}
-          </Text>
-          <Text fontSize={13} color="$muted">
-            {t(emailOnly && !byWhatsapp ? 'mweb.checkout.emailOnlyNote' : note)}
-          </Text>
-        </YStack>
-      </XStack>
+      <Text fontSize={14} fontWeight="700" color="$color">
+        {t(headingFor(byEmail, byWhatsapp))}
+      </Text>
+      {byEmail ? (
+        <Destination
+          testID="pod-ticket-email"
+          icon={<MaterialIcons name="mail-outline" size={22} color={accent} />}
+          value={me.email ?? ''}
+        />
+      ) : null}
+      {byWhatsapp ? (
+        <Destination
+          testID="pod-ticket-whatsapp"
+          icon={<FontAwesome name="whatsapp" size={22} color={success} />}
+          value={[me.whatsapp_extension, me.whatsapp_number].filter(Boolean).join(' ')}
+        />
+      ) : null}
+      {emailOnly && !byWhatsapp ? (
+        <Text fontSize={13} color="$muted">
+          {t('mweb.checkout.emailOnlyNote')}
+        </Text>
+      ) : null}
       {byWhatsapp || emailOnly ? null : (
         <Text
           testID="pod-want-whatsapp"

@@ -18,14 +18,14 @@ interface Props {
   onPress: () => void;
   active?: boolean;
   loading?: boolean;
-  /** Sits over the hero photo (the full-bleed club hero) rather than the page. */
+  /** A dark scrim disc (the club hero); off, a surface disc (the pod hero). */
   overMedia?: boolean;
   testID?: string;
 }
 
-/** A 40px round button — the detail pages' top-bar control (back and the page
- * actions). A surface disc on the page, a dark scrim over a photo. An `active`
- * toggle wears the action green. */
+/** A round button — the detail pages' control over the photo (back and the page
+ * actions): a 48px surface disc, or a 40px dark scrim. An `active` toggle wears
+ * the accent. */
 export function HeroButton({
   icon,
   label,
@@ -37,6 +37,7 @@ export function HeroButton({
 }: Readonly<Props>) {
   const { color, primary, onPrimary } = useThemeColors();
   const idleColor = overMedia ? onPrimary : color;
+  const size = overMedia ? 40 : 48;
   return (
     <XStack
       testID={testID}
@@ -46,20 +47,22 @@ export function HeroButton({
       aria-busy={loading}
       hitSlop={2}
       onPress={onPress}
-      width={40}
-      height={40}
-      borderRadius={20}
+      width={size}
+      height={size}
+      borderRadius={size / 2}
       alignItems="center"
       justifyContent="center"
       backgroundColor={overMedia ? HERO_SCRIM : '$surface'}
-      borderWidth={overMedia ? 0 : 1}
-      borderColor="$cardBorder"
       pressStyle={PRESS_STYLE.row}
     >
       {loading ? (
         <Spinner color={idleColor} />
       ) : (
-        <MaterialIcons name={icon} size={20} color={active ? primary : idleColor} />
+        <MaterialIcons
+          name={icon}
+          size={overMedia ? 20 : 24}
+          color={active ? primary : idleColor}
+        />
       )}
     </XStack>
   );

@@ -14,35 +14,44 @@ interface Props {
   onShare: () => void;
 }
 
-/** A 40px round surface button — the detail pages' top-bar control. */
+/** A 48px round surface button over the photo. */
 const roundBtn = {
-  width: 40,
-  height: 40,
-  minHeight: 40,
+  width: 48,
+  height: 48,
+  minHeight: 48,
   bgcolor: 'background.paper',
   color: 'text.primary',
-  border: '1px solid var(--duncit-card-border)',
   '&:hover': { bgcolor: 'background.paper' },
 };
 
 /**
- * The pod page's top bar: Back on the left, Save and Share on the right, each a
- * round surface button above the hero rather than floating on the photo.
- * Native twin: the top bar of components/details/DetailHero.
+ * The pod page's controls over its cover: Back on the left, Save and Share on
+ * the right, each a round surface button so it reads on any picture. Native
+ * twin: components/details/DetailHero.
  */
 export default function HeroOverlayActions({ onBack, saved, saveLoading, onToggleSave, onShare }: Readonly<Props>) {
   const { t } = useTranslation();
   const savedIcon = saved ? (
-    <BookmarkIcon fontSize="small" sx={{ color: 'accent.main' }} />
+    <BookmarkIcon sx={{ color: 'accent.main' }} />
   ) : (
-    <BookmarkBorderIcon fontSize="small" />
+    <BookmarkBorderIcon />
   );
   const saveLabel = saved ? t('mweb.podDetails.saved') : t('mweb.podDetails.save');
   return (
     <Stack
       direction="row"
       data-testid="hero-overlay-actions"
-      sx={{ alignItems: 'center', justifyContent: 'space-between' }}
+      sx={{
+        position: 'absolute',
+        top: 16,
+        left: 16,
+        right: 16,
+        zIndex: 2,
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        pointerEvents: 'none',
+        '& button': { pointerEvents: 'auto' },
+      }}
     >
       <DuncitIconButton
         onClick={onBack}
@@ -50,7 +59,7 @@ export default function HeroOverlayActions({ onBack, saved, saveLoading, onToggl
         data-testid="detail-back"
         sx={roundBtn}
       >
-        <ArrowBackIcon fontSize="small" />
+        <ArrowBackIcon />
       </DuncitIconButton>
       <Stack direction="row" spacing={1}>
         <DuncitIconButton
@@ -68,7 +77,7 @@ export default function HeroOverlayActions({ onBack, saved, saveLoading, onToggl
           data-testid="pod-share"
           sx={roundBtn}
         >
-          <ShareIcon fontSize="small" />
+          <ShareIcon />
         </DuncitIconButton>
       </Stack>
     </Stack>

@@ -67,6 +67,8 @@ const PUBLIC_CACHEABLE_FIELDS = new Set([
   // A studio app's login pictures. Argument-keyed (app), no auth, no ctx: the
   // same list for everybody; an Admin > Login Pages save lands within the TTL.
   'studioLoginSlides',
+  // Its login image and video: the same kind of answer.
+  'studioLoginBackground',
   'publicFeatureFlags',
   'publicLocales',
   'publicTranslations',

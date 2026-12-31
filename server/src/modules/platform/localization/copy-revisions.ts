@@ -404,7 +404,6 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   // The profile menu redesign: the coin card speaks of pods in general, and the
   // Studio card hint was tightened.
   "mweb.coin.sidebarCaption": ["Earn {pct}% back when you join a pod"],
-  "mweb.studioOptions.studioEntryHint": ["Every option for your partner roles in one place"],
   // The website download band: Android is live ("Download for Android"), the
   // iPhone app is still coming, and the band gained a third, web door.
   "website.main.download.googlePlayEyebrow": ["Get it on"],
@@ -947,4 +946,36 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
     "No Razorpay account is linked yet — the owner connects one from the Partner console before ordering can be switched on.",
   ],
   "partners.venueSetup.weeklyOffHint": ["Days your venue is closed every week."],
+  // Every app's login page has the same two parts: a background and the Getting started pictures.
+  "admin.loginPages.intro": ["What each app shows across the top of its sign-in screen."],
+  "admin.loginPages.studioTitle": ["Login slider"],
+  "admin.loginPages.studioIntro": [
+    "Pictures that slide across the top of the {app} sign-in screen, in this order. With none, the app shows the pictures it ships with.",
+  ],
+  "admin.loginPages.backgroundHint": [
+    "The image or video behind the {app} sign-in and sign-up screens. A video plays muted and looping, and wins if both are on. With both off, the app shows its first Getting started picture.",
+  ],
+  "admin.loginPages.introSlidesTitle": ["First-visit intro slides"],
+  "admin.loginPages.introSlidesHint": [
+    "Up to 3 pictures behind the three intro slides someone sees the first time they open the member app (mWeb and app), in this order.",
+  ],
+  "admin.loginPages.introSlidesEmpty": ["No pictures set: the intro shows its own artwork on a plain background."],
+  // The studio apps' page without access became that studio's own application.
+  "studioApp.apps.venue.noAccessTitle": ["No venue on this account"],
+  "studioApp.apps.venue.noAccessBody": [
+    "Venue Studio is for venue owners. Register your venue and, once it is approved, manage it here.",
+  ],
+  "studioApp.apps.host.noAccessTitle": ["You’re not a host yet"],
+  "studioApp.apps.host.noAccessBody": [
+    "Host Studio is for Duncit hosts. Apply to host and, once you are approved, run your pods here.",
+  ],
+  "studioApp.apps.club.noAccessTitle": ["You don’t run a club yet"],
+  "studioApp.apps.club.noAccessBody": [
+    "Club Admin Studio is for club admins. Apply to run a club and, once you are approved, manage it here.",
+  ],
+  "studioApp.apps.brand.noAccessTitle": ["No brand on this account"],
+  "studioApp.apps.brand.noAccessBody": [
+    "Brand Studio is for Duncit brand partners. See how to partner with Duncit and, once you are approved, manage your brand here.",
+  ],
+  "studioApp.apps.venue.cta": ["Register your venue"],
 };

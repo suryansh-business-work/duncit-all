@@ -1,5 +1,5 @@
 import { AccessibilityInfo } from 'react-native';
-import { act, screen, within } from '@testing-library/react-native';
+import { act, fireEvent, screen, within } from '@testing-library/react-native';
 import { useVideoPlayer } from 'expo-video';
 import { Text } from 'tamagui';
 
@@ -113,9 +113,10 @@ describe('AuthHero — media', () => {
     withHero({ image: 'https://cdn/pic.jpg' });
     renderHero();
     const hero = screen.getByTestId('auth-hero');
-    expect(within(hero).getByTestId('auth-backdrop-image').props.source).toEqual({
-      uri: 'https://cdn/pic.jpg',
-    });
+    const image = within(hero).getByTestId('auth-backdrop-image');
+    expect(image.props.source).toEqual({ uri: 'https://cdn/pic.jpg' });
+    // Fills the hero, and a crop keeps the top, where the faces are.
+    expect(image.props).toMatchObject({ contentFit: 'cover', contentPosition: 'top' });
     expect(within(hero).getByTestId('hero-child')).toBeOnTheScreen();
     expect(screen.queryByTestId('auth-backdrop-video')).toBeNull();
   });
@@ -124,11 +125,30 @@ describe('AuthHero — media', () => {
     withHero({ image: 'https://cdn/pic.jpg', video: 'https://cdn/clip.mp4' });
     renderHero();
     expect(screen.getByTestId('auth-backdrop-video')).toBeOnTheScreen();
-    expect(screen.queryByTestId('auth-backdrop-image')).toBeNull();
     expect(mockedUseVideoPlayer).toHaveBeenCalledWith('https://cdn/clip.mp4', expect.any(Function));
     const player = lastPlayer() as MockPlayer & { loop: boolean; muted: boolean };
     expect(player.loop).toBe(true);
     expect(player.muted).toBe(true);
+  });
+});
+
+describe('AuthHero — a video that is slow or cannot play', () => {
+  it('leaves the picture showing until the video draws its first frame', () => {
+    withHero({ image: 'https://cdn/pic.jpg', video: 'https://cdn/clip.mp4' });
+    renderHero();
+    expect(screen.getByTestId('auth-backdrop-image').props.source).toEqual({
+      uri: 'https://cdn/pic.jpg',
+    });
+    expect(screen.getByTestId('auth-backdrop-video')).toHaveStyle({ opacity: 0 });
+    fireEvent(screen.getByTestId('auth-backdrop-video'), 'firstFrameRender');
+    expect(screen.getByTestId('auth-backdrop-video')).toHaveStyle({ opacity: 1 });
+  });
+
+  it('shows a video with no picture under it at once', () => {
+    withHero({ video: 'https://cdn/clip.mp4' });
+    renderHero();
+    expect(screen.queryByTestId('auth-backdrop-image')).toBeNull();
+    expect(screen.getByTestId('auth-backdrop-video')).toHaveStyle({ opacity: 1 });
   });
 });
 

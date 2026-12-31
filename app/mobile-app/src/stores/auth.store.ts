@@ -43,10 +43,14 @@ interface AuthState {
    * that can put one in front of a user who is already signed in.
    */
   referralPromptPending: boolean;
+  /** True from a login or signup until the device's location has been asked for;
+   * a launch with a stored token does not ask. */
+  locationPending: boolean;
   bootstrap: () => Promise<void>;
   authenticate: (token: string, surveyCompleted: boolean, referralPrompt?: boolean) => void;
   dismissReferralPrompt: () => void;
   completeSurvey: () => void;
+  locationAsked: () => void;
   signOut: () => Promise<void>;
 }
 
@@ -60,6 +64,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   token: null,
   surveyCompleted: true,
   referralPromptPending: false,
+  locationPending: false,
   bootstrap: async () => {
     try {
       const token = await readPersistedToken();
@@ -79,17 +84,23 @@ export const useAuthStore = create<AuthState>((set) => ({
     }
   },
   authenticate: (token, surveyCompleted, referralPrompt = false) => {
-    set({ token, surveyCompleted, referralPromptPending: referralPrompt });
+    set({ token, surveyCompleted, referralPromptPending: referralPrompt, locationPending: true });
     syncExpoPushToken().catch((error) =>
       logs.mobileApp.error('auth', 'push-token-sync', { error }),
     );
   },
   dismissReferralPrompt: () => set({ referralPromptPending: false }),
   completeSurvey: () => set({ surveyCompleted: true }),
+  locationAsked: () => set({ locationPending: false }),
   signOut: async () => {
     // Unbind the device push token before dropping the bearer token (BUG-C).
     await removeExpoPushToken();
     await clearAuthToken();
-    set({ token: null, surveyCompleted: true, referralPromptPending: false });
+    set({
+      token: null,
+      surveyCompleted: true,
+      referralPromptPending: false,
+      locationPending: false,
+    });
   },
 }));

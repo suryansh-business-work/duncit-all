@@ -2,9 +2,8 @@ import { Text } from 'react-native';
 import { fireEvent, screen } from '@testing-library/react-native';
 
 import {
-  CityPhotoHeader,
-  FeatureCard,
-  PillCta,
+  AIRY_SPACE,
+  PhotoTile,
   SquareTile,
   UI_RADIUS,
   UI_SIZE,
@@ -19,64 +18,17 @@ describe('the Home standard measurements', () => {
     expect(UI_RADIUS).toMatchObject({ tile: 16, card: 20, pill: 999 });
     expect(UI_SIZE.cta).toBeGreaterThanOrEqual(40);
     expect(UI_SIZE.iconButton).toBeGreaterThanOrEqual(44);
-    expect(UI_SIZE.control).toBe(52);
+    expect(UI_SIZE.control).toBe(56);
+  });
+
+  it('keeps every airy step on the 8px grid', () => {
+    for (const step of Object.values(AIRY_SPACE)) expect(step % 8).toBe(0);
   });
 
   it('keeps the Home header compact: a 44px super-category switch, never under the 44px tap floor', () => {
     expect(UI_SIZE.segmented).toBe(44);
     expect(UI_SIZE.segmented).toBeLessThan(UI_SIZE.control);
     expect(UI_SIZE.segmented).toBeGreaterThanOrEqual(UI_SIZE.iconButton);
-  });
-});
-
-describe('PillCta', () => {
-  it('is one labelled button with an arrow, filled with the accent by default', () => {
-    const onPress = jest.fn();
-    renderWithProviders(<PillCta testID="cta" label="Create Pod" onPress={onPress} />);
-    const cta = screen.getByRole('button', { name: 'Create Pod' });
-    expect(cta).toHaveTextContent('Create Pod', { exact: false });
-    fireEvent.press(cta);
-    expect(onPress).toHaveBeenCalledTimes(1);
-  });
-
-  it('takes the text colour as its fill for the quieter ink variant', () => {
-    renderWithProviders(
-      <PillCta testID="cta" variant="ink" label="See on Map" onPress={jest.fn()} />,
-    );
-    expect(screen.getByText('See on Map')).toBeOnTheScreen();
-  });
-});
-
-describe('FeatureCard', () => {
-  it('draws the art on the right when given, and the text beside it', () => {
-    renderWithProviders(
-      <FeatureCard testID="card" media={<Text testID="art">art</Text>}>
-        <Text>Host your own pod</Text>
-      </FeatureCard>,
-    );
-    expect(screen.getByTestId('card-media', { includeHiddenElements: true })).toBeOnTheScreen();
-    expect(screen.getByTestId('art', { includeHiddenElements: true })).toBeOnTheScreen();
-    expect(screen.getByText('Host your own pod')).toBeOnTheScreen();
-    expect(screen.queryByTestId('card-tint')).toBeNull();
-  });
-
-  it('gives the text the whole card without art, and lays the accent wash when tinted', () => {
-    renderWithProviders(
-      <FeatureCard testID="card" tinted>
-        <Text>Only words</Text>
-      </FeatureCard>,
-    );
-    expect(screen.queryByTestId('card-media', { includeHiddenElements: true })).toBeNull();
-    expect(screen.getByTestId('card-tint')).toBeOnTheScreen();
-  });
-
-  it('works without a test id', () => {
-    renderWithProviders(
-      <FeatureCard media={<Text>art</Text>} tinted>
-        <Text>Untagged</Text>
-      </FeatureCard>,
-    );
-    expect(screen.getByText('Untagged')).toBeOnTheScreen();
   });
 });
 
@@ -103,33 +55,20 @@ describe('SquareTile', () => {
   });
 });
 
-describe('CityPhotoHeader', () => {
-  it('lays the city photo behind the header content', () => {
+describe('PhotoTile', () => {
+  it('is one button named by its label', () => {
+    const onPress = jest.fn();
     renderWithProviders(
-      <CityPhotoHeader testID="hero" photo="https://ik.imagekit.io/d/lucknow.jpg">
-        <Text>Brand</Text>
-      </CityPhotoHeader>,
+      <PhotoTile
+        testID="tile"
+        label="Pods on map"
+        icon="map"
+        image={{ uri: 'https://ik.imagekit.io/d/map.jpg' }}
+        onPress={onPress}
+      />,
     );
-    expect(screen.getByTestId('hero-photo', { includeHiddenElements: true })).toBeOnTheScreen();
-    expect(screen.getByText('Brand')).toBeOnTheScreen();
-  });
-
-  it('is the plain ground with no photo', () => {
-    renderWithProviders(
-      <CityPhotoHeader testID="hero" photo={null}>
-        <Text>Brand</Text>
-      </CityPhotoHeader>,
-    );
-    expect(screen.queryByTestId('hero-photo', { includeHiddenElements: true })).toBeNull();
-  });
-
-  it('draws the photo without a test id too', () => {
-    renderWithProviders(
-      <CityPhotoHeader photo="https://ik.imagekit.io/d/lucknow.jpg">
-        <Text>Brand</Text>
-      </CityPhotoHeader>,
-    );
-    expect(screen.getByText('Brand')).toBeOnTheScreen();
+    fireEvent.press(screen.getByRole('button', { name: 'Pods on map' }));
+    expect(onPress).toHaveBeenCalledTimes(1);
   });
 });
 

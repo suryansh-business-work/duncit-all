@@ -21,6 +21,7 @@ vi.mock('../../../hooks/useFeatureFlag', () => ({
   usePublicFeatureFlags: () => appFlags(),
 }));
 const setMode = vi.fn();
+vi.mock('@duncit/user-context', () => ({ useUserData: () => ({ logout: vi.fn() }) }));
 vi.mock('../../../StudioModeContext', () => ({ useStudioMode: () => ({ mode: 'USER', setMode }) }));
 
 const venuesMock = {
@@ -45,7 +46,8 @@ function renderPage(
   roles: string[],
   verified = true,
   mocks: ComponentProps<typeof MockedProvider>['mocks'] = [venuesMock],
-  entry = '/options',
+  // The options are the Studio tab; the page itself opens on the dashboard.
+  entry = '/options?view=studio',
 ) {
   userInfo.mockReturnValue({ me: { roles, is_email_verified: verified }, loading: false });
   return render(
@@ -257,13 +259,13 @@ describe('StudioOptionsPage', () => {
   });
 
   it('shows no role switcher to a partner with a single role', () => {
-    renderStudio('/host/options', ['HOST']);
+    renderStudio('/host/options?view=studio', ['HOST']);
     expect(screen.getByTestId('studio-options-list')).toBeInTheDocument();
     expect(screen.queryByTestId('studio-role-switcher')).not.toBeInTheDocument();
   });
 
   it('lists only the roles the partner holds on the switcher, the open one selected', () => {
-    renderStudio('/host/options', ['HOST', 'VENUE_OWNER', 'CLUB_ADMIN']);
+    renderStudio('/host/options?view=studio', ['HOST', 'VENUE_OWNER', 'CLUB_ADMIN']);
     const switcher = screen.getByRole('tablist', { name: 'Choose a role' });
     expect(within(switcher).getAllByRole('tab').map((tab) => tab.textContent)).toEqual([
       'Host',
@@ -275,7 +277,7 @@ describe('StudioOptionsPage', () => {
   });
 
   it('swaps to the picked role’s options in place, remembers the role and moves the path', () => {
-    renderStudio('/host/options', ['HOST', 'VENUE_OWNER']);
+    renderStudio('/host/options?view=studio', ['HOST', 'VENUE_OWNER']);
     expect(screen.getByTestId('studio-option-create')).toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId('studio-role-venue'));
@@ -296,13 +298,13 @@ describe('StudioOptionsPage', () => {
 
   it('offers the Brand role only while products are switched on', () => {
     productsOn.mockReturnValue(false);
-    const { unmount } = renderStudio('/host/options', ['HOST', 'ECOMM_MANAGER']);
+    const { unmount } = renderStudio('/host/options?view=studio', ['HOST', 'ECOMM_MANAGER']);
     // Products off leaves the host one role to be in — nothing to switch to.
     expect(screen.queryByTestId('studio-role-switcher')).not.toBeInTheDocument();
     unmount();
 
     productsOn.mockReturnValue(true);
-    renderStudio('/host/options', ['HOST', 'ECOMM_MANAGER']);
+    renderStudio('/host/options?view=studio', ['HOST', 'ECOMM_MANAGER']);
     fireEvent.click(screen.getByRole('tab', { name: 'Brand' }));
     expect(setMode).toHaveBeenCalledWith('ECOMM');
     expect(screen.getByTestId('studio-options-ecomm')).toBeInTheDocument();
@@ -341,6 +343,13 @@ describe('StudioOptionsPage', () => {
     expect(screen.queryByTestId('studio-options-list')).not.toBeInTheDocument();
   });
 
+  it.each(['/options', '/options?view=account', '/options?view=more'])('keeps the whole studio behind the gate, its dashboard too (%s)', (entry) => {
+    renderPage('HOST', ['HOST'], false, [venuesMock], entry);
+    expect(screen.getByTestId('studio-email-gate')).toBeInTheDocument();
+    expect(screen.queryByTestId('studio-dashboard')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('studio-account')).not.toBeInTheDocument();
+  });
+
   it('does not mount the venue picker behind the gate — its venues are never asked for', async () => {
     const venuesAsked = vi.fn(() => venuesMock.result);
     renderPage('VENUE', ['VENUE_OWNER'], false, [{ ...venuesMock, result: venuesAsked }]);
@@ -370,7 +379,7 @@ describe('StudioOptionsPage', () => {
   });
 
   it('explains instead of switching to a gated role from the switcher, and remembers nothing', async () => {
-    renderStudio('/products/options', ['HOST', 'ECOMM_MANAGER'], false);
+    renderStudio('/products/options?view=studio', ['HOST', 'ECOMM_MANAGER'], false);
     fireEvent.click(screen.getByRole('tab', { name: 'Host' }));
     const dialog = await screen.findByRole('dialog', { name: 'Verify your email first' });
     expect(setMode).not.toHaveBeenCalled();
@@ -388,6 +397,28 @@ describe('StudioOptionsPage', () => {
     fireEvent.click(await screen.findByRole('option', { name: /Hall/ }));
     expect(localStorage.getItem(SELECTED_VENUE_KEY)).toBe('v-hall');
     expect(within(picker).getByRole('combobox')).toHaveTextContent('Hall');
+  });
+});
+
+describe('StudioOptionsPage — the studio’s tabs', () => {
+  it('opens on the studio’s dashboard under its app’s name, with no options or role switcher', async () => {
+    renderPage('VENUE', ['VENUE_OWNER', 'HOST'], true, [venuesMock], '/options');
+    expect(screen.getByTestId('studio-dashboard-greeting')).toHaveTextContent('Hello');
+    expect(screen.getByTestId('studio-page-header-title')).toHaveTextContent('Venue Studio');
+    expect(screen.queryByTestId('studio-options-list')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('studio-role-switcher')).not.toBeInTheDocument();
+    // Its figures are one venue's, so the venue is picked above them.
+    expect(await screen.findByTestId('venue-switcher')).toBeInTheDocument();
+  });
+
+  it.each([
+    ['account', 'studio-account'],
+    ['more', 'venue-smart-more'],
+  ])('shows the %s tab its address names, with no venue to pick', async (view, testId) => {
+    renderPage('VENUE', ['VENUE_OWNER'], true, [venuesMock], `/options?view=${view}`);
+    expect(screen.getByTestId(testId)).toBeInTheDocument();
+    await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
+    expect(screen.queryByTestId('venue-switcher')).not.toBeInTheDocument();
   });
 });
 

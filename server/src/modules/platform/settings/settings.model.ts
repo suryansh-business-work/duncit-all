@@ -440,11 +440,13 @@ export interface IBranding extends Document {
     cta_url: string;
   }[];
   /**
-   * Each studio app's login slider (Admin > Login Pages): its pictures in
+   * Each studio app's Getting started slides (Admin > Login Pages): its pictures in
    * order, keyed by the app (VENUE, HOST, CLUB, BRAND, GIG). An app with no
    * entry, or an empty one, shows the pictures its build ships with.
    */
   studio_login_slides: Map<string, string[]>;
+  /** Each studio app's own login image and video, keyed the same way; none = the picture its build ships with. */
+  studio_login_backgrounds: Map<string, LoginBackground>;
   /** The pictures behind the member app's intro slides, in slide order. */
   member_intro_slides: string[];
   /** Festive icon windows; the active one swaps the apps' icons by date. */
@@ -532,6 +534,24 @@ const themeTokensSchema = new Schema<ThemeTokens>(
 export const DEFAULT_TERMS_URL = "https://duncit.com/policy/terms-and-conditions";
 export const DEFAULT_PRIVACY_URL = "https://duncit.com/policy/privacy-policy";
 
+/** What a login screen draws behind its heading: two switches, each with its asset. A video wins. */
+export interface LoginBackground {
+  login_background_image_enabled: boolean;
+  login_background_image_url: string;
+  login_background_video_enabled: boolean;
+  login_background_video_url: string;
+}
+
+const loginBackgroundSchema = new Schema<LoginBackground>(
+  {
+    login_background_image_enabled: { type: Boolean, default: false },
+    login_background_image_url: { type: String, default: "" },
+    login_background_video_enabled: { type: Boolean, default: false },
+    login_background_video_url: { type: String, default: "" },
+  },
+  { _id: false },
+);
+
 const brandingSchema = new Schema<IBranding>(
   {
     singleton_key: {
@@ -608,6 +628,7 @@ const brandingSchema = new Schema<IBranding>(
     home_discover_card_image_url: { type: String, default: "" },
     pod_shop_slider: { type: [podShopSliderMediaSchema], default: [] },
     studio_login_slides: { type: Map, of: [String], default: () => new Map() },
+    studio_login_backgrounds: { type: Map, of: loginBackgroundSchema, default: () => new Map() },
     member_intro_slides: { type: [String], default: [] },
     occasional_icons: { type: [occasionalIconSchema], default: [] },
   },

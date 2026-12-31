@@ -10,7 +10,8 @@ import { renderWithProviders } from '@/utils/test-utils';
 
 const mockNavigate = jest.fn();
 jest.mock('@react-navigation/native', () => ({
-  useRoute: () => ({ params: undefined }),
+  // The options are the Studio tab; the page itself opens on the dashboard.
+  useRoute: () => ({ params: { tab: 'studio' } }),
   useNavigation: () => ({
     canGoBack: () => true,
     navigate: mockNavigate,

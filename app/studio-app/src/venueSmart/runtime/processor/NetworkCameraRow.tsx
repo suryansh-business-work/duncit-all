@@ -8,7 +8,7 @@ import { DuncitButton } from '@/components/DuncitButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import type { RootStackParamList } from '@/navigation/types';
-import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
 import type { RtspFramesModule } from '../../../../modules/venue-rtsp-frames';
 import type { LivePublisher } from '../../live/livePublisher';

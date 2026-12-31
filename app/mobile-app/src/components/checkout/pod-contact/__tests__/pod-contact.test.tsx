@@ -104,8 +104,9 @@ describe('pod checkout — the contact a ticket goes to', () => {
   it('says the verified address and asks about WhatsApp once, at Pay', async () => {
     renderPod();
     fillBilling();
-    expect(screen.getByText('Ticket goes to riya@duncit.com')).toBeTruthy();
-    expect(screen.getByText('Your email is verified.')).toBeTruthy();
+    expect(screen.getByText('Your ticket will come on email')).toBeTruthy();
+    expect(screen.getByTestId('pod-ticket-email')).toHaveTextContent(/riya@duncit\.com/);
+    expect(screen.queryByTestId('pod-ticket-whatsapp')).toBeNull();
 
     await pay();
     await waitFor(() => expect(screen.getByTestId('pod-whatsapp-yes')).toBeTruthy());
@@ -142,9 +143,12 @@ describe('pod checkout — the contact a ticket goes to', () => {
     expect(onSubmit).not.toHaveBeenCalled();
   });
 
-  it('pays without asking when WhatsApp is already verified', async () => {
+  it('lists both, and pays without asking, when WhatsApp is verified too', async () => {
     account({ whatsapp_verified_at: '2026-01-01T00:00:00Z' });
     renderPod();
+    expect(screen.getByText('Your ticket will come on email and WhatsApp')).toBeTruthy();
+    expect(screen.getByTestId('pod-ticket-email')).toHaveTextContent(/riya@duncit\.com/);
+    expect(screen.getByTestId('pod-ticket-whatsapp')).toHaveTextContent(/\+91 9876543210/);
     fillBilling();
     await pay();
     expect(onSubmit).toHaveBeenCalledTimes(1);
@@ -157,8 +161,9 @@ describe('pod checkout — the contact a ticket goes to', () => {
       initialValues: { full_name: 'Riya Sharma', email: '' },
       contact: { name: 'Riya Sharma', email: '', phone_extension: '+91', phone_number: '' },
     });
-    expect(screen.getByText('Ticket goes to +91 9876543210')).toBeTruthy();
-    expect(screen.getByText('Your WhatsApp number is verified.')).toBeTruthy();
+    expect(screen.getByText('Your ticket will come on WhatsApp')).toBeTruthy();
+    expect(screen.getByTestId('pod-ticket-whatsapp')).toHaveTextContent(/\+91 9876543210/);
+    expect(screen.queryByTestId('pod-ticket-email')).toBeNull();
     fillBilling();
     fireEvent.changeText(screen.getByTestId('field-email'), 'riya@duncit.com');
     await pay();
@@ -168,7 +173,7 @@ describe('pod checkout — the contact a ticket goes to', () => {
   it('blanks a missing address or number rather than printing it', () => {
     account({ email: null });
     const view = renderPod();
-    expect(screen.getByText('Ticket goes to')).toBeTruthy();
+    expect(screen.getByTestId('pod-ticket-email')).not.toHaveTextContent(/null|undefined/);
     view.unmount();
     account({
       is_email_verified: false,
@@ -177,7 +182,7 @@ describe('pod checkout — the contact a ticket goes to', () => {
       whatsapp_number: null,
     });
     renderPod();
-    expect(screen.getByText('Ticket goes to')).toBeTruthy();
+    expect(screen.getByTestId('pod-ticket-whatsapp')).not.toHaveTextContent(/null|undefined/);
   });
 
   it('claims nothing while the account is loading', async () => {

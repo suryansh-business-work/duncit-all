@@ -2,7 +2,7 @@ import { Text, YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
-import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
 import { DEVICE_ROLE_COPY } from '@/venueSmart/devices/deviceRoles';
 import { FactRow } from './FactRow';

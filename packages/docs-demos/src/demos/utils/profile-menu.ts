@@ -32,7 +32,7 @@ export const profileMenuDemos: PackageDemo[] = [
       return {
         grid,
         gridIsValid: isValidQuickAccess(grid, flags),
-        sections: profileMenuSections(flags, { extraRows: ['account'] }).map((section) => ({
+        sections: profileMenuSections(flags).map((section) => ({
           id: section.id,
           rows: section.items.map((item) => item.key),
           subtitleKeys: profileSectionSubtitleKeys(section.items),

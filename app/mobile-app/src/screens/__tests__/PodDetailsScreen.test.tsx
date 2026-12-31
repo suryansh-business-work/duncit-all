@@ -392,14 +392,13 @@ describe('PodDetailsScreen', () => {
     mockedPod.mockReturnValue({ ...podData, savedInitially: false, isLoading: false });
     renderWithProviders(<PodDetailsScreen />);
     expect(screen.getByText('Sunset Jam')).toBeOnTheScreen();
-    expect(screen.getByText('People in')).toBeOnTheScreen();
+    expect(screen.getByTestId('pod-info-attendees-stat')).toHaveTextContent('1 going · ');
     // No products listed → the Pod Shop section is not rendered at all (bug 12).
     expect(screen.queryByTestId('pod-shop')).toBeNull();
     // No agreement with a venue to show this reader.
     expect(screen.queryByTestId('venue-agreement-card')).toBeNull();
     expect(screen.getByTestId('pod-save')).toBeOnTheScreen();
     expect(screen.getByTestId('accordion-about')).toBeOnTheScreen();
-    fireEvent.press(screen.getByTestId('pod-expand-all'));
     fireEvent.press(screen.getByTestId('pod-view-club'));
     fireEvent.press(screen.getByTestId('detail-back'));
     expect(mockGoBack).toHaveBeenCalled();
@@ -449,7 +448,6 @@ describe('PodDetailsScreen', () => {
     renderWithProviders(<PodDetailsScreen />);
     expect(screen.getByTestId('pod-shop')).toBeOnTheScreen();
     // Club details card (with name) renders instead of just the View-club button.
-    fireEvent.press(screen.getByTestId('pod-expand-all'));
     expect(screen.getByText('Jazz Club')).toBeOnTheScreen();
   });
 
@@ -579,10 +577,36 @@ describe('PodDetailsScreen', () => {
   it('opens an attendee profile from the attendees avatar group', () => {
     mockedPod.mockReturnValue({ ...podData, savedInitially: false, isLoading: false });
     renderWithProviders(<PodDetailsScreen />);
-    fireEvent.press(screen.getByTestId('accordion-attendees-header'));
     fireEvent.press(screen.getByTestId('attendees-avatar-group'));
     fireEvent.press(screen.getByTestId('attendee-row-u1'));
     expect(mockNavigate).toHaveBeenCalledWith('PublicProfile', { userId: 'u1' });
+  });
+
+  it('asks the server for the meeting link of a virtual pod', async () => {
+    mockedPod.mockReturnValue({
+      ...podData,
+      pod: { ...podData.pod, pod_mode: 'VIRTUAL', meeting_url: 'https://meet/x' },
+      savedInitially: false,
+      isLoading: false,
+    });
+    mockGraphql.mockRejectedValue(new Error('The pod has not started yet'));
+    renderWithProviders(<PodDetailsScreen />);
+    fireEvent.press(screen.getByTestId('pod-join-meeting'));
+    expect(await screen.findByTestId('pod-join-meeting-error')).toHaveTextContent(
+      'The pod has not started yet',
+    );
+  });
+
+  it("opens the venue from the ticket's place row", () => {
+    mockedPod.mockReturnValue({
+      ...podData,
+      venue: { id: 'v1', venue_name: 'Hall', lat: 1.2, lng: 3.4 },
+      savedInitially: false,
+      isLoading: false,
+    });
+    renderWithProviders(<PodDetailsScreen />);
+    fireEvent.press(screen.getByTestId('pod-venue-details'));
+    expect(mockNavigate).toHaveBeenCalledWith('VenueDetails', { venueId: 'v1' });
   });
 
   it('joins a free pod outright from the footer CTA, without checkout', async () => {
@@ -624,7 +648,7 @@ describe('PodDetailsScreen', () => {
 
     show(-3, -1);
     renderWithProviders(<PodDetailsScreen />);
-    expect(screen.getByTestId('pod-info-joined-stat')).toHaveTextContent('Joined1 of 5');
+    expect(screen.getByTestId('pod-info-joined-stat')).toHaveTextContent('Joined 1 of 5');
     expect(screen.queryByTestId('pod-info-spots-left-stat')).toBeNull();
     expect(screen.getByTestId('chat-preview-stub-ended')).toBeOnTheScreen();
   });

@@ -15,6 +15,7 @@ import { AuthDivider } from '@/components/AuthDivider';
 import { AuthFieldCard, IdentifierField } from '@/components/AuthFields';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { SocialRoundButtons } from '@/components/SocialRoundButtons';
+import { useSignupWords } from '@/hooks/useSignupWords';
 import { useTranslation } from '@/hooks/useTranslation';
 import { isContactFree, type ContactLookup } from '@/services/auth.service';
 import { contactLookupFrom } from '@/utils/contact-lookup';
@@ -41,6 +42,7 @@ export function IdentifierStep({
   onSignup,
 }: Readonly<Props>) {
   const { t } = useTranslation();
+  const words = useSignupWords();
   const schema = useMemo(() => makeIdentifierSchema(t), [t]);
   const { control, handleSubmit } = useForm<IdentifierValues, unknown, IdentifierValues>({
     defaultValues: identifierDefaults,
@@ -101,7 +103,7 @@ export function IdentifierStep({
           color="$accent"
           onPress={onSignup}
         >
-          {t('mweb.quickAuth.createAccount')}
+          {words.link}
         </Text>
       </XStack>
     </YStack>

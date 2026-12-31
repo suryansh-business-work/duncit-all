@@ -18,7 +18,7 @@ import { renderWithProviders } from '@/utils/test-utils';
 
 const mockNavigate = jest.fn();
 const mockReplace = jest.fn();
-let mockRouteParams: { search?: string } | undefined;
+let mockRouteParams: { search?: string; tab?: 'studio' } | undefined;
 jest.mock('@react-navigation/native', () => ({
   useRoute: () => ({ params: mockRouteParams }),
   useNavigation: () => ({
@@ -77,7 +77,8 @@ const flagsOff = (...off: string[]) =>
 
 beforeEach(() => {
   jest.clearAllMocks();
-  mockRouteParams = undefined;
+  // These are about the Studio tab; opening on the dashboard is StudioHome's own test.
+  mockRouteParams = { tab: 'studio' };
   mockedFlag.mockReturnValue(true);
   mockedAppFlags.mockReturnValue(undefined);
   mockedVenues.mockReturnValue(venuesState());
@@ -139,10 +140,9 @@ describe('Studio Options screens', () => {
     signedIn(['VENUE_OWNER']);
     renderWithProviders(<VenueOptionsScreen />);
 
-    expect(screen.getByTestId('venue-options-screen-title')).toHaveTextContent('Venue Options');
-    // The page is about the venue picked at the top — several venues, so a switcher.
-    expect(screen.getByTestId('venue-switcher')).toBeOnTheScreen();
-    expect(screen.getByTestId('selected-venue-hint')).toBeOnTheScreen();
+    // The page is about the venue picked in the top row, with no second switcher below it.
+    expect(screen.getByTestId('venue-picker')).toHaveTextContent(/Hall/);
+    expect(screen.queryByTestId('venue-switcher')).toBeNull();
 
     const dashboard = screen.getByTestId('studio-option-dashboard');
     expect(dashboard).toHaveTextContent(/Dashboard/);
@@ -155,14 +155,11 @@ describe('Studio Options screens', () => {
     expect(mockNavigate).toHaveBeenCalledWith('VenuePublish');
   });
 
-  it('names the one venue instead of a switcher, and drops Auto Pods while its flag is off', () => {
+  it('drops Auto Pods while its flag is off', () => {
     signedIn(['VENUE_OWNER']);
     mockedFlag.mockReturnValue(false);
-    mockedVenues.mockReturnValue(venuesState({ venues: [HALL] }));
     renderWithProviders(<VenueOptionsScreen />);
 
-    expect(screen.queryByTestId('venue-switcher')).toBeNull();
-    expect(screen.getByTestId('selected-venue-single')).toHaveTextContent(/Hall/);
     expect(screen.queryByTestId('studio-option-auto-pods')).toBeNull();
   });
 
@@ -186,7 +183,7 @@ describe('Studio Options screens', () => {
     const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
     renderWithProviders(<BrandOptionsScreen />);
 
-    expect(screen.getByTestId('brand-options-screen-title')).toHaveTextContent('Brand Options');
+    expect(screen.getByTestId('studio-title')).toHaveTextContent(/Brand Studio/);
 
     fireEvent.press(screen.getByTestId('studio-option-brands'));
     expect(mockNavigate).toHaveBeenCalledWith('BrandList');
@@ -234,7 +231,7 @@ describe('Studio Options screens', () => {
 
     expect(useStudioModeStore.getState().mode).toBe('VENUE');
     // Replaced, not pushed — Back leaves the Studio.
-    expect(mockReplace).toHaveBeenCalledWith('VenueOptions');
+    expect(mockReplace).toHaveBeenCalledWith('VenueOptions', { tab: 'studio' });
     expect(mockNavigate).not.toHaveBeenCalled();
   });
 
@@ -250,7 +247,7 @@ describe('Studio Options screens', () => {
     renderWithProviders(<HostOptionsScreen />);
     fireEvent.press(screen.getByTestId('studio-role-ecomm'));
     expect(useStudioModeStore.getState().mode).toBe('ECOMM');
-    expect(mockReplace).toHaveBeenCalledWith('BrandOptions');
+    expect(mockReplace).toHaveBeenCalledWith('BrandOptions', { tab: 'studio' });
   });
 
   it('lists nothing once the studio role is gone', () => {

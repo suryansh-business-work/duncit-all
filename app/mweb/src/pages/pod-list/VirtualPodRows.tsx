@@ -5,14 +5,13 @@ import AdCard from '../../components/ads/AdCard';
 import type { PublicAd } from '../../components/ads/useActiveAds';
 import PodCard from '../home-page/PodCard';
 
-export const LIST_GAP = 12;
+export const LIST_GAP = 16;
 
 interface VirtualPodRowsProps {
   rows: FeedRow<any, PublicAd>[];
   range: VirtualRange;
   listRef: MutableRefObject<HTMLDivElement | null>;
   measureRow: (row: number) => (el: HTMLElement | null) => void;
-  hostNameOf: (pod: any) => string | null;
   onOpenPod: (pod: any) => void;
 }
 
@@ -23,7 +22,6 @@ export default function VirtualPodRows({
   range,
   listRef,
   measureRow,
-  hostNameOf,
   onOpenPod,
 }: Readonly<VirtualPodRowsProps>) {
   const visible = rows.slice(range.start, range.end + 1);
@@ -57,7 +55,7 @@ export default function VirtualPodRows({
             }}
           >
             {row.items.map((pod: any) => (
-              <PodCard key={pod.id} pod={pod} hostName={hostNameOf(pod)} onOpen={() => onOpenPod(pod)} />
+              <PodCard key={pod.id} pod={pod} onOpen={() => onOpenPod(pod)} />
             ))}
           </Box>
         );

@@ -1,6 +1,7 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, YStack } from 'tamagui';
 
+import { POD_CARD_HEIGHT } from '@/components/home/PodCard';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -20,7 +21,13 @@ interface Props {
 /** Trailing rail card that continues the rail on its full-list screen, landing
  * right after the last entry shown here (rule-27 twin of mWeb's SeeAllCard).
  * As tall as a pod card so it closes the rail flush. */
-export function SeeAllCard({ count, width = 200, height = 240, onPress, testID }: Readonly<Props>) {
+export function SeeAllCard({
+  count,
+  width = 200,
+  height = POD_CARD_HEIGHT,
+  onPress,
+  testID,
+}: Readonly<Props>) {
   const { accent } = useThemeColors();
   const { t } = useTranslation();
   return (

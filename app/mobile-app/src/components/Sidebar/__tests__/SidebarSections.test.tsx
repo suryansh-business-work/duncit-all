@@ -16,14 +16,11 @@ const ALL_ON: ProfileMenuFlags = {
 function renderSections(props: Partial<SidebarSectionsProps> = {}) {
   const handlers = {
     onNavigate: jest.fn(),
-    onSwitch: jest.fn(),
     onSelectPolicy: jest.fn(),
   };
   renderWithProviders(
     <SidebarSections
       flags={{}}
-      canSwitch={false}
-      modeLabel="User"
       policies={[{ id: '1', slug: 'terms', title: 'Terms' }]}
       policiesLoading={false}
       {...handlers}
@@ -110,19 +107,6 @@ describe('SidebarSections', () => {
     expect(onNavigate).toHaveBeenLastCalledWith('TourGuide');
     fireEvent.press(screen.getByTestId('sidebar-item-ai-usage'));
     expect(onNavigate).toHaveBeenLastCalledWith('AiUsage');
-  });
-
-  it('keeps Switch role in Account, and leaves the mode to Appearance', () => {
-    const { onSwitch } = renderSections({
-      canSwitch: true,
-      modeLabel: 'Host Studio',
-    });
-    expect(subtitle('account')).toHaveTextContent(/Switch role$/);
-    fireEvent.press(toggle('account'));
-    expect(screen.getByText('Host Studio')).toBeOnTheScreen();
-    fireEvent.press(screen.getByTestId('sidebar-switch-role'));
-    expect(onSwitch).toHaveBeenCalledTimes(1);
-    expect(screen.queryByTestId('sidebar-theme-switch')).toBeNull();
   });
 
   it('lists the policies under Support & Legal, and leaves them out when there are none', () => {

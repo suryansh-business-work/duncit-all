@@ -3,7 +3,7 @@ import { useRoute, type RouteProp } from '@react-navigation/native';
 import { venuePairingCode } from '@duncit/utils';
 
 import { StackScreen } from '@/components/StackScreen';
-import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
 import { PairCodeStep } from './PairCodeStep';
 import { PairReviewStep } from './PairReviewStep';

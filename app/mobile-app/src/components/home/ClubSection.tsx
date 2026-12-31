@@ -1,78 +1,125 @@
-import { useWindowDimensions } from 'react-native';
-import { YStack } from 'tamagui';
+import { StyleSheet, useWindowDimensions } from 'react-native';
+import { MaterialIcons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Text, XStack, YStack } from 'tamagui';
+import { PRESS_STYLE } from '@duncit/buttons-native';
 
-import type { ClubWithPods, HomeClub, HomePod } from '@/hooks/useHomeFeed';
-
-import { Reveal } from '@/animations/Reveal';
-import { LocalityChip } from '@/components/LocalityChip';
-import { PodCard } from '@/components/home/PodCard';
-import { ScrollRail } from '@/components/ScrollRail';
-import { SectionHeader } from '@/components/SectionHeader';
+import { AppImage } from '@/components/AppImage';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { TrackedView, podExposure } from '@/components/clickstream';
-import { useClickstreamScroll } from '@/hooks/useClickstreamScroll';
+import { ClubPodRow } from '@/components/home/ClubPodRow';
+import { ImagePill } from '@/components/home/PodCardParts';
+import type { ClubWithPods, HomeClub, HomePod } from '@/hooks/useHomeFeed';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
-import { UI_SPACE } from '@/components/ui-standard';
+import { clubImageUrl, clubMetaText } from '@/utils/club-format';
 
 interface ClubSectionProps extends ClubWithPods {
   onOpenPod: (pod: HomePod) => void;
-  /** The category pill over each card's image (mock: "Sports"). */
+  /** The category pill over the club's photo (mock: "Sports"). */
   categoryLabelOf?: (pod: HomePod) => string | null;
+  /** That category's icon, inside the pill. */
+  categoryIconOf?: (pod: HomePod) => string | null | undefined;
   onOpenClub: (club: HomeClub) => void;
 }
 
-/** The widest a club's row card gets — mWeb's ROW_WIDTH cap. */
-const ROW_CARD_MAX_WIDTH = 340;
+/** The widest a club's card gets — mWeb's CLUB_CARD_WIDTH. */
+const CARD_MAX_WIDTH = 320;
+/** The pods a card names; the club's own page has the rest. */
+const PODS_SHOWN = 2;
+const SHADE = ['transparent', 'rgba(0,0,0,0.8)'] as const;
 
-/** One club's rail: the club's name with "See all" (opens the club) above its
- * pods as row cards (the mockup's "Upcoming at" card) — RN port of mWeb's ClubSection. */
+/** One club on Home: its photo with its name over it (opens the club), then its
+ * next pods and a link to the club for the rest — RN port of mWeb's ClubSection. */
 export function ClubSection({
   club,
   pods,
   onOpenPod,
   onOpenClub,
   categoryLabelOf,
+  categoryIconOf,
 }: Readonly<ClubSectionProps>) {
   const { t } = useTranslation();
+  const { accent } = useThemeColors();
   const sectionTestID = `club-section-${club.club_id}`;
-  const onRailScroll = useClickstreamScroll(sectionTestID, true);
-  // A row card a screen across (mWeb's min(340px, 100vw - 48px)), so the next card peeks in.
-  const rowWidth = Math.min(ROW_CARD_MAX_WIDTH, useWindowDimensions().width - 3 * UI_SPACE.gutter);
+  // Leaves the next club's card peeking in on a small phone.
+  const width = Math.min(CARD_MAX_WIDTH, useWindowDimensions().width - 64);
+  const image = clubImageUrl(club);
+  const meta = clubMetaText(club, t);
+  const [firstPod] = pods;
+  const category = firstPod ? categoryLabelOf?.(firstPod) : null;
+  const categoryIcon = firstPod ? categoryIconOf?.(firstPod) : null;
+  const open = () => onOpenClub(club);
 
   return (
-    <YStack testID={sectionTestID} gap={12}>
-      <YStack paddingHorizontal={16} gap={6}>
-        <SectionHeader
-          testID={`${sectionTestID}-header`}
-          title={club.club_name}
-          actionLabel={t('mweb.home.seeAll')}
-          onAction={() => onOpenClub(club)}
-          actionTestID={`${sectionTestID}-see-all`}
-          actionAriaLabel={club.club_name}
-        />
-        {/* Two clubs can share a name; the area under it tells their rails apart. */}
-        <LocalityChip locality={club.locality} testID="club-section-locality" />
-      </YStack>
-      <ScrollRail
-        testID={`${sectionTestID}-pods`}
-        gap={12}
-        paddingHorizontal={16}
-        onScrolled={onRailScroll}
+    <SurfaceCard
+      testID={sectionTestID}
+      width={width}
+      padding={0}
+      borderWidth={0}
+      paddingBottom={8}
+      overflow="hidden"
+    >
+      <YStack
+        testID={`${sectionTestID}-see-all`}
+        role="button"
+        aria-label={[club.club_name, meta].filter(Boolean).join(', ')}
+        tabIndex={0}
+        onPress={open}
+        height={144}
+        justifyContent="flex-end"
+        backgroundColor="$primary"
+        pressStyle={PRESS_STYLE.surface}
       >
-        {pods.map((pod, index) => (
-          <Reveal key={pod.id} index={index} scale>
-            <TrackedView {...podExposure(sectionTestID, pod.id, index)}>
-              <PodCard
-                pod={pod}
-                width={rowWidth}
-                layout="row"
-                showPlace={false}
-                onPress={() => onOpenPod(pod)}
-                categoryLabel={categoryLabelOf?.(pod)}
-              />
-            </TrackedView>
-          </Reveal>
+        {image ? <AppImage source={{ uri: image }} style={StyleSheet.absoluteFill} /> : null}
+        <LinearGradient colors={SHADE} style={StyleSheet.absoluteFill} />
+        {category ? <ImagePill label={category} icon={categoryIcon} maxWidth={width - 16} /> : null}
+        <YStack padding={16} zIndex={1}>
+          <XStack alignItems="center" gap={4}>
+            <Text
+              testID={`${sectionTestID}-header-title`}
+              role="heading"
+              flexShrink={1}
+              fontSize={16}
+              lineHeight={24}
+              fontWeight="600"
+              color="white"
+              numberOfLines={1}
+            >
+              {club.club_name}
+            </Text>
+            {club.is_verified ? <MaterialIcons name="verified" size={16} color="white" /> : null}
+          </XStack>
+          {meta ? (
+            <Text fontSize={13} lineHeight={16} color="white" numberOfLines={1}>
+              {meta}
+            </Text>
+          ) : null}
+        </YStack>
+      </YStack>
+      <YStack paddingTop={8}>
+        {pods.slice(0, PODS_SHOWN).map((pod, index) => (
+          <TrackedView key={pod.id} {...podExposure(sectionTestID, pod.id, index)}>
+            <ClubPodRow pod={pod} onPress={() => onOpenPod(pod)} />
+          </TrackedView>
         ))}
-      </ScrollRail>
-    </YStack>
+        <XStack
+          testID={`${sectionTestID}-more`}
+          role="button"
+          aria-label={`${club.club_name}, ${t('mweb.home.clubMorePods')}`}
+          tabIndex={0}
+          onPress={open}
+          height={48}
+          alignItems="center"
+          paddingHorizontal={16}
+          pressStyle={PRESS_STYLE.row}
+        >
+          <Text fontSize={14} fontWeight="600" color="$accent">
+            {t('mweb.home.clubMorePods')}
+          </Text>
+          <MaterialIcons name="chevron-right" size={18} color={accent} />
+        </XStack>
+      </YStack>
+    </SurfaceCard>
   );
 }

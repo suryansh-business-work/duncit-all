@@ -23,7 +23,7 @@ const colorState = {
 };
 vi.mock('../../../../ColorModeContext', () => ({ useColorMode: () => colorState }));
 
-const studioState = { mode: 'USER', setMode: vi.fn() };
+const studioState = { mode: 'USER', lastStudio: null, setMode: vi.fn() };
 vi.mock('../../../../StudioModeContext', () => ({ useStudioMode: () => studioState }));
 
 let flagValue = false;
@@ -36,8 +36,8 @@ vi.mock('../../../../hooks/useFeatureFlag', () => ({
 
 // The menu fetches the Auto Pod counts as it mounts, and `useQuery` needs a
 // client in context even when it is skipped — so without this the panel throws
-// before it renders anything. The counts themselves belong to the role
-// switcher's own tests.
+// before it renders anything. The counts themselves are drawn by the studio
+// rows, in UserModeContent's tests.
 vi.mock('../../../../hooks/useAutoPodCounts', () => ({
   useAutoPodCounts: () => ({ counts: null, reload: vi.fn() }),
 }));
@@ -46,17 +46,14 @@ vi.mock('../../../../hooks/useAutoPodCounts', () => ({
 // owned by useChatUnreadTotal's own tests.
 vi.mock('../../../chat-state/useChatUnreadTotal', () => ({ useChatUnreadTotal: () => 0 }));
 
-// The role switcher reads whether the email is verified from the user info
-// cache (useStudioEmailGate).
-const userInfo = { me: { is_email_verified: true as boolean | null } };
-vi.mock('../../../../user-info/useUserInfo', () => ({ useUserInfo: () => userInfo }));
-
 // Stub the heavy consumer layout (fires ads/branding queries) — it is covered
 // by its own tests; here we only need a marker to assert it mounts.
 vi.mock('../UserModeContent', () => ({
-  default: ({ flags, mode }: { flags: { pod_plans_section?: boolean }; mode: string }) => (
+  default: ({ flags, mode, onSwitch }: { flags: { pod_plans_section?: boolean }; mode: string; onSwitch: (mode: string) => void }) => (
     <div data-testid="user-mode-content">
       pod-plans:{String(flags.pod_plans_section)} mode:{mode}
+      <button type="button" onClick={() => onSwitch('VENUE')}>to-venue</button>
+      <button type="button" onClick={() => onSwitch('USER')}>to-user</button>
     </div>
   ),
 }));
@@ -100,7 +97,6 @@ describe('MenuPanel', () => {
     colorState.locked = false;
     studioState.mode = 'USER';
     flagValue = false;
-    userInfo.me.is_email_verified = true;
   });
 
   it('shows the body skeleton instead of the user content while the account loads', () => {
@@ -118,9 +114,6 @@ describe('MenuPanel', () => {
     renderPanel();
     expect(screen.getByTestId('user-mode-content')).toHaveTextContent('pod-plans:false');
     expect(screen.getByTestId('user-mode-content')).toHaveTextContent('mode:USER');
-    // No switch-role affordance for a role-less user.
-    expand('account');
-    expect(screen.queryByText('Switch role')).not.toBeInTheDocument();
   });
 
   it('passes the pod_plans feature flag down to the content', () => {
@@ -135,79 +128,20 @@ describe('MenuPanel', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
-  it('renders the studio label as the title when in a non-USER effective mode', () => {
-    studioState.mode = 'HOST';
-    renderPanel({ me: { roles: ['HOST'] } });
-    // The switch row, inside Account, names the studio in effect under it.
-    expand('account');
-    expect(screen.getByTestId('sidebar-switch-role')).toHaveTextContent('Host Studio');
-  });
-
-  it('shows the switch-role button when more than one mode is available', () => {
-    studioState.mode = 'HOST';
+  it('jumps to the role’s Studio page, and to Home in User mode', () => {
     renderPanel({ me: { roles: ['HOST', 'VENUE_OWNER'] } });
-    // Named in the Account subtitle while collapsed, and a row once open.
-    expect(screen.getByTestId('sidebar-section-account-subtitle')).toHaveTextContent(/Switch role/);
-    expand('account');
-    expect(screen.getByText('Switch role')).toBeInTheDocument();
-    // secondary text shows the current effective mode label
-    expect(screen.getAllByText('Host Studio').length).toBeGreaterThan(0);
-  });
-
-  it('opens the switch dialog and selecting a mode sets mode and navigates', () => {
-    studioState.mode = 'HOST';
-    renderPanel({ me: { roles: ['HOST', 'VENUE_OWNER'] } });
-    expand('account');
-    fireEvent.click(screen.getByText('Switch role'));
-    // Dialog title appears
-    expect(screen.getByRole('heading', { name: 'Switch role' })).toBeInTheDocument();
-    // Picking the Venue Studio bubble only stages the choice.
-    fireEvent.click(screen.getByRole('button', { name: 'Venue Studio' }));
-    expect(studioState.setMode).not.toHaveBeenCalled();
-    // Confirming is what actually switches.
-    fireEvent.click(screen.getByRole('button', { name: 'Switch to Venue Studio' }));
-    expect(studioState.setMode).toHaveBeenCalledWith('VENUE');
-    // It lands on the role's Studio page — every Venue option, with the role
-    // switcher at its top. Leaving the menu pushes over it, so Back returns
-    // to the menu.
-    expect(mockNavigate).toHaveBeenCalledWith('/venues/options');
-  });
-
-  it('will not switch into Venue on an unverified email, and offers to verify it instead', () => {
-    userInfo.me.is_email_verified = false;
-    studioState.mode = 'USER';
-    renderPanel({ me: { roles: ['VENUE_OWNER'] } });
-    expand('account');
-    fireEvent.click(screen.getByText('Switch role'));
-    fireEvent.click(screen.getByRole('button', { name: 'Venue Studio' }));
-    expect(screen.getByTestId('studio-switch-email-gate')).toHaveTextContent('Verify your email first');
-    expect(screen.queryByRole('button', { name: 'Switch to Venue Studio' })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Verify email' }));
-    expect(studioState.setMode).not.toHaveBeenCalled();
-    expect(mockNavigate).toHaveBeenCalledWith('/profile?verifyEmail=1');
-    expect(mockNavigate).not.toHaveBeenCalledWith('/venues/options');
-  });
-
-  it('keeps User mode open on an unverified email: switching back to it is not gated', () => {
-    userInfo.me.is_email_verified = false;
-    studioState.mode = 'HOST';
-    renderPanel({ me: { roles: ['HOST'] } });
-    expand('account');
-    fireEvent.click(screen.getByText('Switch role'));
-    // The remembered Host mode is itself shut, so the dialog says so as it opens.
-    expect(screen.getByTestId('studio-switch-email-gate')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'User' }));
-    expect(screen.queryByTestId('studio-switch-email-gate')).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Switch to User' }));
-    expect(studioState.setMode).toHaveBeenCalledWith('USER');
+    fireEvent.click(screen.getByText('to-venue'));
+    expect(studioState.setMode).toHaveBeenLastCalledWith('VENUE');
+    expect(mockNavigate).toHaveBeenLastCalledWith('/venues/options');
+    fireEvent.click(screen.getByText('to-user'));
+    expect(studioState.setMode).toHaveBeenLastCalledWith('USER');
+    expect(mockNavigate).toHaveBeenLastCalledWith('/');
   });
 
   it('falls a persisted mode the user no longer qualifies for back to USER', () => {
     studioState.mode = 'VENUE';
     renderPanel({ me: { roles: [] } });
     expect(screen.getByTestId('user-mode-content')).toHaveTextContent('mode:USER');
-    expand('account');
-    expect(screen.queryByText('Switch role')).not.toBeInTheDocument();
   });
 
   it('keeps the mode out of Account and offers it in Appearance, above Log out', () => {

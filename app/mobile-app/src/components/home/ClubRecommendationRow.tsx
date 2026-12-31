@@ -2,12 +2,14 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Avatar, Text, XStack, YStack } from 'tamagui';
 
-import { SurfaceCard } from '@/components/SurfaceCard';
+import { HomeSection } from '@/components/home/HomeSection';
+import { AIRY_SPACE } from '@/components/ui-standard';
 import { FollowClubDocument } from '@/graphql/following';
 import { graphqlRequest } from '@/services/graphql.client';
 import { useFollowingStore } from '@/stores/following.store';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { clubImageUrl, clubMetaText } from '@/utils/club-format';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import type { HomeClub } from '@/hooks/useHomeFeed';
 import { PRESS_STYLE } from '@duncit/buttons-native';
@@ -68,86 +70,83 @@ export function ClubRecommendationRow({ clubs, onOpenClub }: Readonly<Props>) {
 
   if (!club) return null;
 
-  const image = club.club_feature_images_and_videos?.find((m) => m.type !== 'VIDEO')?.url;
-  const members = (club as { followers_count?: number }).followers_count ?? 0;
-  let membersLabel = '';
-  if (members === 1) membersLabel = t('mweb.home.membersOne');
-  else if (members > 1) membersLabel = t('mweb.home.membersMany', { count: members });
-  const city = (club as { locality?: string | null }).locality ?? '';
-  const meta = [city, membersLabel].filter(Boolean).join(' · ');
+  const image = clubImageUrl(club);
+  const meta = clubMetaText(club, t);
   const joined = isFollowing(club.id);
-  const verified = (club as { is_verified?: boolean }).is_verified === true;
+  const verified = club.is_verified === true;
   const verifiedWord = verified ? t('mweb.explore.verifiedClub') : '';
   const openLabel = [club.club_name, verifiedWord, meta].filter(Boolean).join(', ');
 
   return (
-    <SurfaceCard
-      testID="club-recommendation"
-      marginHorizontal={16}
-      flexDirection="row"
-      alignItems="center"
-      gap={12}
-      padding={12}
-    >
-      {/* The club link and Join sit side by side: an accessible card would hide
+    <HomeSection testID="club-recommendation" title={t('mweb.home.clubYouMayLike')}>
+      <XStack alignItems="center" gap={16} paddingHorizontal={AIRY_SPACE.gutter}>
+        {/* The club link and Join sit side by side: an accessible card would hide
           the nested Join button from VoiceOver (4.1.2). */}
-      <XStack
-        testID="club-recommendation-open"
-        role="button"
-        aria-label={openLabel}
-        tabIndex={0}
-        onPress={() => onOpenClub(club)}
-        flex={1}
-        minWidth={0}
-        alignItems="center"
-        gap={12}
-        pressStyle={PRESS_STYLE.surface}
-      >
-        <Avatar circular size={44}>
-          {image ? <Avatar.Image src={image} /> : null}
-          <Avatar.Fallback backgroundColor="$soft" alignItems="center" justifyContent="center">
-            <Text color="$color" fontSize={16} fontWeight="600">
-              {club.club_name?.[0]?.toUpperCase() ?? 'C'}
-            </Text>
-          </Avatar.Fallback>
-        </Avatar>
-        <YStack flex={1} minWidth={0}>
-          <XStack alignItems="center" gap={4} minWidth={0}>
-            <Text fontSize={14} fontWeight="600" color="$color" numberOfLines={1} flexShrink={1}>
-              {club.club_name}
-            </Text>
-            {verified ? <MaterialIcons name="verified" size={15} color={accent} /> : null}
-          </XStack>
-          {meta ? (
-            <Text fontSize={12} fontWeight="500" color="$muted" numberOfLines={1}>
-              {meta}
-            </Text>
-          ) : null}
-        </YStack>
+        <XStack
+          testID="club-recommendation-open"
+          role="button"
+          aria-label={openLabel}
+          tabIndex={0}
+          onPress={() => onOpenClub(club)}
+          flex={1}
+          minWidth={0}
+          alignItems="center"
+          gap={16}
+          pressStyle={PRESS_STYLE.surface}
+        >
+          <Avatar circular size={56}>
+            {image ? <Avatar.Image src={image} /> : null}
+            <Avatar.Fallback backgroundColor="$soft" alignItems="center" justifyContent="center">
+              <Text color="$color" fontSize={16} fontWeight="600">
+                {club.club_name?.[0]?.toUpperCase() ?? 'C'}
+              </Text>
+            </Avatar.Fallback>
+          </Avatar>
+          <YStack flex={1} minWidth={0}>
+            <XStack alignItems="center" gap={4} minWidth={0}>
+              <Text
+                fontSize={16}
+                lineHeight={24}
+                fontWeight="600"
+                color="$color"
+                numberOfLines={1}
+                flexShrink={1}
+              >
+                {club.club_name}
+              </Text>
+              {verified ? <MaterialIcons name="verified" size={16} color={accent} /> : null}
+            </XStack>
+            {meta ? (
+              <Text fontSize={13} lineHeight={20} color="$muted" numberOfLines={1}>
+                {meta}
+              </Text>
+            ) : null}
+          </YStack>
+        </XStack>
+        <XStack
+          testID="club-recommendation-join"
+          role="button"
+          aria-label={joined ? t('mweb.home.joinedClub') : t('mweb.home.joinClub')}
+          aria-disabled={joined || busy}
+          aria-busy={busy}
+          tabIndex={0}
+          hitSlop={4}
+          onPress={() => {
+            if (!joined && !busy) follow(club.id);
+          }}
+          height={40}
+          alignItems="center"
+          borderRadius={999}
+          paddingHorizontal={16}
+          backgroundColor="$soft"
+          opacity={busy ? 0.6 : 1}
+          pressStyle={PRESS_STYLE.control}
+        >
+          <Text fontSize={14} fontWeight="600" color={joined ? '$muted' : '$accent'}>
+            {joined ? t('mweb.home.joinedClub') : t('mweb.home.joinClub')}
+          </Text>
+        </XStack>
       </XStack>
-      <XStack
-        testID="club-recommendation-join"
-        role="button"
-        aria-label={joined ? t('mweb.home.joinedClub') : t('mweb.home.joinClub')}
-        aria-disabled={joined || busy}
-        aria-busy={busy}
-        tabIndex={0}
-        hitSlop={4}
-        onPress={() => {
-          if (!joined && !busy) follow(club.id);
-        }}
-        height={36}
-        alignItems="center"
-        borderRadius={999}
-        paddingHorizontal={14}
-        backgroundColor={joined ? '$soft' : '$primary'}
-        opacity={busy ? 0.6 : 1}
-        pressStyle={PRESS_STYLE.solid}
-      >
-        <Text fontSize={12.5} fontWeight="600" color={joined ? '$muted' : '$onPrimary'}>
-          {joined ? t('mweb.home.joinedClub') : t('mweb.home.joinClub')}
-        </Text>
-      </XStack>
-    </SurfaceCard>
+    </HomeSection>
   );
 }

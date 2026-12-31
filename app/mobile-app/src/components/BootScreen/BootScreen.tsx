@@ -22,7 +22,7 @@ const BACKDROP_OPACITY = 0.35;
  * the sheet that is coming.
  */
 export function BootScreen() {
-  const { imageUrl } = useAuthHeroMedia();
+  const { picture } = useAuthHeroMedia();
   const reduceMotion = useReduceMotion();
   const region = useLoadingRegion();
   const [pulse] = useState(() => new Animated.Value(1));
@@ -46,11 +46,11 @@ export function BootScreen() {
 
   return (
     <YStack flex={1} backgroundColor="$background" testID="boot-screen" {...region}>
-      {imageUrl ? (
+      {picture ? (
         <YStack style={StyleSheet.absoluteFill} opacity={BACKDROP_OPACITY} pointerEvents="none">
           <AppImage
             testID="boot-backdrop"
-            source={{ uri: imageUrl }}
+            source={picture}
             style={StyleSheet.absoluteFill}
             blurRadius={BACKDROP_BLUR}
           />

@@ -3,22 +3,26 @@
  * that adopts the standard reads these instead of its own numbers. Spacing is
  * `theme.spacing` steps (8px); radii are multiples of `shape.borderRadius`
  * (16px), so a theme change rescales them all together. Native twin: the same
- * numbers in px (16 / 20 / 12 / 20 / 16).
+ * numbers in px (ui-standard/tokens).
  */
 export const UI = {
-  /** The page gutter: 16px. */
-  gutter: 2,
-  /** Between sections: 20px — the mockup's space above every section title. */
-  sectionGap: 2.5,
-  /** Inside a card, between its rows: 12px. */
-  innerGap: 1.5,
-  /** Between tiles in a rail: 8px. */
-  tileGap: 1,
-  /** A feature card's corners: 20px. */
-  cardRadius: 1.25,
   /** A tile's corners: 16px. */
   tileRadius: 1,
-  /** A feature card's padding: 18px top/bottom, 20px sides. */
-  cardPadY: 2.25,
-  cardPadX: 2.5,
+} as const;
+
+/**
+ * Home and the pod page: one more step of air than the rest of the app, all on
+ * the 8px grid. Native twin: AIRY_SPACE.
+ */
+export const AIRY = {
+  /** The page's left/right inset: 24px. */
+  gutter: 3,
+  /** Between sections: 40px. */
+  section: 5,
+  /** Between the rows of the top group: 24px. */
+  cluster: 3,
+  /** Between a section's title and its content, and between cards: 16px. */
+  title: 2,
+  /** A card's corners: 24px. */
+  radius: 1.5,
 } as const;

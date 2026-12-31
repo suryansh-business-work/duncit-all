@@ -1,13 +1,17 @@
 import { useStudioModeStore } from '@/stores/studio-mode.store';
-import { getStudioMode, setStudioMode } from '@/services/studio-mode';
+import { getLastStudio, getStudioMode, setStudioMode } from '@/services/studio-mode';
 
-jest.mock('@/services/studio-mode', () => ({ getStudioMode: jest.fn(), setStudioMode: jest.fn() }));
+jest.mock('@/services/studio-mode', () => ({
+  getLastStudio: jest.fn(async () => null),
+  getStudioMode: jest.fn(),
+  setStudioMode: jest.fn(),
+}));
 const mockGet = getStudioMode as jest.Mock;
 const mockSet = setStudioMode as jest.Mock;
 
 beforeEach(() => {
   jest.clearAllMocks();
-  useStudioModeStore.setState({ mode: 'USER', hydrated: false });
+  useStudioModeStore.setState({ mode: 'USER', lastStudio: null, hydrated: false });
 });
 
 describe('studio-mode store', () => {
@@ -16,6 +20,17 @@ describe('studio-mode store', () => {
     await useStudioModeStore.getState().hydrate();
     expect(useStudioModeStore.getState().mode).toBe('HOST');
     expect(useStudioModeStore.getState().hydrated).toBe(true);
+  });
+
+  it('remembers the last studio across a return to User mode', async () => {
+    mockGet.mockResolvedValueOnce('USER');
+    (getLastStudio as jest.Mock).mockResolvedValueOnce('CLUB');
+    await useStudioModeStore.getState().hydrate();
+    expect(useStudioModeStore.getState()).toMatchObject({ mode: 'USER', lastStudio: 'CLUB' });
+    mockSet.mockResolvedValue(undefined);
+    useStudioModeStore.getState().setMode('VENUE');
+    useStudioModeStore.getState().setMode('USER');
+    expect(useStudioModeStore.getState()).toMatchObject({ mode: 'USER', lastStudio: 'VENUE' });
   });
 
   it('defaults to USER when nothing is persisted', async () => {

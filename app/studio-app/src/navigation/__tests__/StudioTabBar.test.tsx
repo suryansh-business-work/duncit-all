@@ -3,7 +3,7 @@ import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 
 import { renderWithProviders } from '@/utils/test-utils';
 import { StudioTabBar } from '../StudioTabBar';
-import type { StudioTab } from '../tabs';
+import type { StudioTab } from '@/studio/tabs/tabs';
 
 const routes = [
   { key: 'h', name: 'HomeTab' },

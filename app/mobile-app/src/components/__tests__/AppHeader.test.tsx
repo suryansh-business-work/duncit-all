@@ -73,13 +73,13 @@ beforeEach(() => {
 });
 
 describe('AppHeader', () => {
-  it('renders the account avatar and no studio badge or greeting in User mode off Home', () => {
+  it('renders the account avatar and no studio search or greeting in User mode off Home', () => {
     renderWithProviders(<AppHeader />);
     expect(screen.getByTestId('app-header')).toBeOnTheScreen();
     expect(screen.getByTestId('account-button')).toBeOnTheScreen();
     expect(screen.queryByTestId('header-greeting-title')).toBeNull();
     expect(screen.queryByTestId('logout-button')).toBeNull();
-    expect(screen.queryByTestId('header-studio-badge')).toBeNull();
+    expect(screen.queryByTestId('header-studio-search')).toBeNull();
   });
 
   it('leads Home with the brand hero: no greeting, no header search (Home has its own search bar), and the city pill opens the picker', () => {
@@ -106,19 +106,6 @@ describe('AppHeader', () => {
     fireEvent.press(screen.getByTestId('header-location'));
     fireEvent(screen.getByTestId('location-dialog'), 'touchEnd');
     expect(screen.queryByTestId('location-dialog')).toBeNull();
-  });
-
-  it('shows the studio badge in its own words, and it opens that Studio — the screen the menu’s Studio entry opens', () => {
-    useStudioModeStore.setState({ mode: 'HOST' });
-    renderWithProviders(<AppHeader />);
-    const badge = screen.getByTestId('header-studio-badge');
-    // The icon's glyph sits before the words, so the match is a part of the text.
-    expect(badge).toHaveTextContent('Host Studio', { exact: false });
-    fireEvent.press(badge);
-    expect(mockNavigate).toHaveBeenCalledWith('HostOptions');
-    // Roles are switched on the Studio screen or from the menu, not from the header.
-    expect(screen.queryByTestId('studio-switch-backdrop')).toBeNull();
-    expect(useStudioModeStore.getState().mode).toBe('HOST');
   });
 
   it('falls back to a plain logout button in minimal (survey) mode', () => {
@@ -171,7 +158,8 @@ describe('AppHeader', () => {
     renderWithProviders(<AppHeader />);
     expect(screen.queryByTestId('header-search')).toBeNull();
     expect(screen.getByTestId('header-studio-search')).toBeOnTheScreen();
-    expect(screen.getByTestId('header-studio-badge')).toBeOnTheScreen();
+    // The studio is named in the menu, not beside the location.
+    expect(screen.queryByText('Host Studio')).toBeNull();
     expect(screen.getByTestId('header-location')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('header-location'));
     expect(screen.getByTestId('location-dialog')).toBeOnTheScreen();
@@ -193,7 +181,7 @@ describe('AppHeader', () => {
     seedCart(2);
     useStudioModeStore.setState({ mode: 'HOST' });
     renderWithProviders(<AppHeader home />);
-    expect(screen.getByTestId('header-studio-badge')).toBeOnTheScreen();
+    expect(screen.getByTestId('header-studio-search')).toBeOnTheScreen();
     expect(screen.queryByTestId('header-cart')).toBeNull();
     expect(screen.queryByTestId('header-greeting-title')).toBeNull();
   });
@@ -208,6 +196,6 @@ describe('AppHeader', () => {
     mockUseMe.mockReturnValue({ data: undefined });
     useStudioModeStore.setState({ mode: 'HOST' });
     renderWithProviders(<AppHeader />);
-    expect(screen.queryByTestId('header-studio-badge')).toBeNull();
+    expect(screen.queryByTestId('header-studio-search')).toBeNull();
   });
 });

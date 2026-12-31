@@ -32,7 +32,7 @@ export default function PeriodPicker({ choice, window, DateField, onChange }: Re
   const isCustom = choice.preset === 'CUSTOM';
   return (
     <Stack spacing={1}>
-      <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', rowGap: 1 }} role="group" aria-label={t('venueSmartWebFloor.period.label')}>
+      <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: 'wrap' }} role="group" aria-label={t('venueSmartWebFloor.period.label')}>
         {REPORT_PERIODS.map((preset) => (
           <Chip
             key={preset}

@@ -2,6 +2,7 @@ import type { ComponentProps } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack } from 'tamagui';
 
+import { AIRY_SPACE } from '@/components/ui-standard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
@@ -39,15 +40,10 @@ function SocialButton({
       onPress={onPress}
       alignItems="center"
       gap={8}
-      paddingHorizontal={16}
-      height={42}
-      borderRadius={999}
-      borderWidth={1}
-      borderColor="$cardBorder"
-      backgroundColor="$surface"
+      height={48}
       pressStyle={PRESS_STYLE.control}
     >
-      <MaterialIcons name={icon} size={18} color={active ? accent : color} />
+      <MaterialIcons name={icon} size={24} color={active ? accent : color} />
       <Text fontSize={14} fontWeight="600" color="$color">
         {label}
       </Text>
@@ -55,8 +51,8 @@ function SocialButton({
   );
 }
 
-/** Like + Comment as surface pills on the page ground — RN port of mWeb's
- * PodSocialBar. Like toggles optimistically (the heart turns coral), Comment
+/** Like + Comment as two plain actions on the page ground — RN port of mWeb's
+ * PodSocialBar. Like toggles optimistically (the heart takes the accent), Comment
  * opens the comments sheet. */
 export function PodSocialBar({
   liked,
@@ -70,7 +66,7 @@ export function PodSocialBar({
     ? t('mweb.podDetails.likedCount', { vars: { count: likeCount } })
     : t('mweb.podDetails.likeCount', { vars: { count: likeCount } });
   return (
-    <XStack paddingHorizontal={16} gap={12} flexWrap="wrap">
+    <XStack paddingHorizontal={AIRY_SPACE.gutter} gap={24} flexWrap="wrap">
       <SocialButton
         testID="pod-like-btn"
         icon={liked ? 'favorite' : 'favorite-border'}

@@ -1,25 +1,27 @@
-import { MaterialIcons } from '@expo/vector-icons';
+import { useState, type ReactNode } from 'react';
 import { Text, XStack, YStack } from 'tamagui';
 
 import { JoinMeetingButton } from '@/components/details/JoinMeetingButton';
 import { PodMetaRow } from '@/components/details/PodMetaRow';
+import { RowLink } from '@/components/details/RowLink';
 import { MapEmbed } from '@/components/MapEmbed';
-import { SectionHeader } from '@/components/SectionHeader';
 import { SurfaceCard } from '@/components/SurfaceCard';
+import { AIRY_SPACE, DateBlock, TicketEdge } from '@/components/ui-standard';
+import { useDateFormat } from '@/hooks/useDateFormat';
 import type { PodDetail, PodLocation, PodVenue } from '@/hooks/useDetails';
-import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
-import { formatMeetingPlatform, podScheduleLabel } from '@/utils/pod-format';
-import { PRESS_STYLE } from '@duncit/buttons-native';
+import { formatMeetingPlatform } from '@/utils/pod-format';
 
 interface Props {
   pod: PodDetail;
   venue: PodVenue | null;
   location: PodLocation | null;
-  onOpenVenue?: (venueId: string) => void;
+  onOpenVenue: (venueId: string) => void;
   /** Fetches the meeting link through `joinPodMeeting` — the call that marks
    * the booking present — and resolves with the URL to open. */
   onJoinMeeting: () => Promise<string>;
+  /** The ticket's last row: who is going. */
+  children?: ReactNode;
 }
 
 function venueParts(v: PodVenue): string[] {
@@ -35,27 +37,35 @@ function venueParts(v: PodVenue): string[] {
   ].filter((p): p is string => !!p);
 }
 
-/** The meta rows' value line — ink, medium weight. */
+/** A row's main line. */
 function Value({ children }: Readonly<{ children: string }>) {
   return (
-    <Text fontSize={14} fontWeight="600" color="$color">
+    <Text fontSize={16} lineHeight={24} fontWeight="600" color="$color">
       {children}
     </Text>
   );
 }
 
-/** Time & Venue: when it runs, then where (or how to join, for a virtual pod),
- * each as an icon row, with the map under it. RN port of mWeb's PodMapSection —
- * handles both pod modes and degrades gracefully. */
-export function PodSchedule({ pod, venue, location, onOpenVenue, onJoinMeeting }: Readonly<Props>) {
-  const { primary } = useThemeColors();
+/** The pod's ticket: the date, the day and the times over the tear line, then
+ * where it is (or how to join, for a virtual pod) with its map one tap away,
+ * and who is going. RN port of mWeb's PodMapSection — handles both pod modes
+ * and degrades gracefully. */
+export function PodSchedule({
+  pod,
+  venue,
+  location,
+  onOpenVenue,
+  onJoinMeeting,
+  children,
+}: Readonly<Props>) {
   const { t } = useTranslation();
+  const { formatPattern, formatDate, formatTime } = useDateFormat();
+  const [mapOpen, setMapOpen] = useState(false);
   const isVirtual = pod.pod_mode === 'VIRTUAL';
   const zone = location?.location_zones.find((z) => z.zone_name === pod.zone_name);
   const pincode = zone?.pincode || location?.location_pincode || '';
-  const placeText = venue
-    ? venueParts(venue).join(', ')
-    : location?.location_name || pod.zone_name || '';
+  const placeName = venue ? venue.venue_name : location?.location_name || pod.zone_name || '';
+  const address = venue ? venueParts(venue).slice(1).join(', ') : '';
   let mapQuery: string;
   if (venue) {
     mapQuery =
@@ -67,61 +77,94 @@ export function PodSchedule({ pod, venue, location, onOpenVenue, onJoinMeeting }
       .filter(Boolean)
       .join(', ');
   }
+  const start = pod.pod_date_time;
+  const ends = pod.pod_end_date_time ? formatTime(pod.pod_end_date_time) : '';
 
   return (
-    <SurfaceCard testID="pod-schedule" marginHorizontal={16} marginTop={20} gap={16}>
-      <SectionHeader title={t('mweb.podDetails.timeAndVenue')} />
-      <PodMetaRow icon="event">
-        <Value>{podScheduleLabel(pod.pod_date_time, pod.pod_end_date_time, t)}</Value>
-      </PodMetaRow>
-
-      {isVirtual ? (
-        <YStack gap={12}>
-          <PodMetaRow icon="videocam">
-            <Value>{formatMeetingPlatform(pod.meeting_platform, t)}</Value>
-          </PodMetaRow>
-          {/* The link is only on the pod for joined members; opening it goes
-              through the mutation so the member is marked present. */}
-          {pod.meeting_url ? (
-            <JoinMeetingButton onJoinMeeting={onJoinMeeting} />
-          ) : (
-            <Text fontSize={13} color="$muted">
-              {t('mweb.podDetails.meetingLinkAfterJoin')}
-            </Text>
-          )}
-          {pod.meeting_notes ? (
-            <Text fontSize={13} color="$muted">
-              {pod.meeting_notes}
+    <SurfaceCard
+      testID="pod-schedule"
+      marginHorizontal={AIRY_SPACE.gutter}
+      padding={0}
+      paddingBottom={16}
+      borderWidth={0}
+      overflow="hidden"
+    >
+      <XStack alignItems="center" gap={16} padding={16} paddingBottom={8}>
+        <DateBlock
+          day={formatPattern(pod.pod_date_time, 'dd')}
+          month={formatPattern(pod.pod_date_time, 'MMM')}
+        />
+        <YStack flex={1} minWidth={0}>
+          <Value>
+            {start
+              ? `${formatPattern(start, 'EEEE')}, ${formatTime(start)}`
+              : t('mweb.podDetails.datePending')}
+          </Value>
+          {start ? (
+            <Text testID="pod-schedule-date" fontSize={13} lineHeight={20} color="$muted">
+              {[formatDate(start), ends ? t('mweb.home.endsAt', { vars: { time: ends } }) : '']
+                .filter(Boolean)
+                .join(' · ')}
             </Text>
           ) : null}
         </YStack>
-      ) : (
-        <YStack gap={12}>
-          <PodMetaRow icon="place">
-            <Value>{placeText || '—'}</Value>
-            {venue ? (
-              <XStack
-                testID="pod-venue-details"
-                role="button"
-                tabIndex={0}
-                aria-label={t('mweb.podDetails.venueDetails')}
-                onPress={() => onOpenVenue?.(venue.id)}
-                alignItems="center"
-                gap={6}
-                alignSelf="flex-start"
-                paddingVertical={4}
-                pressStyle={PRESS_STYLE.row}
-              >
-                <Text fontSize={13} fontWeight="600" color="$accent">
-                  {t('mweb.podDetails.venueDetails')}
-                </Text>
-                <MaterialIcons name="open-in-new" size={14} color={primary} />
-              </XStack>
+      </XStack>
+      <TicketEdge />
+      <YStack gap={16} paddingHorizontal={16} paddingTop={8}>
+        {isVirtual ? (
+          <PodMetaRow icon="videocam">
+            <Value>{formatMeetingPlatform(pod.meeting_platform, t)}</Value>
+            {/* The link is only on the pod for joined members; opening it goes
+                through the mutation so the member is marked present. */}
+            {pod.meeting_url ? (
+              <JoinMeetingButton onJoinMeeting={onJoinMeeting} />
+            ) : (
+              <Text fontSize={13} lineHeight={20} color="$muted">
+                {t('mweb.podDetails.meetingLinkAfterJoin')}
+              </Text>
+            )}
+            {pod.meeting_notes ? (
+              <Text fontSize={13} lineHeight={20} color="$muted">
+                {pod.meeting_notes}
+              </Text>
             ) : null}
           </PodMetaRow>
-          <MapEmbed query={mapQuery} />
-        </YStack>
-      )}
+        ) : (
+          <>
+            <PodMetaRow icon="place">
+              <YStack>
+                <Value>{placeName || '—'}</Value>
+                {address ? (
+                  <Text fontSize={13} lineHeight={20} color="$muted">
+                    {address}
+                  </Text>
+                ) : null}
+              </YStack>
+              <XStack gap={24}>
+                {placeName ? (
+                  <RowLink
+                    testID="pod-map-toggle"
+                    label={t('mweb.podDetails.map')}
+                    icon={mapOpen ? 'expand-less' : 'expand-more'}
+                    expanded={mapOpen}
+                    onPress={() => setMapOpen((open) => !open)}
+                  />
+                ) : null}
+                {venue ? (
+                  <RowLink
+                    testID="pod-venue-details"
+                    label={t('mweb.podDetails.venueDetails')}
+                    icon="chevron-right"
+                    onPress={() => onOpenVenue(venue.id)}
+                  />
+                ) : null}
+              </XStack>
+            </PodMetaRow>
+            {mapOpen ? <MapEmbed query={mapQuery} /> : null}
+          </>
+        )}
+        {children}
+      </YStack>
     </SurfaceCard>
   );
 }

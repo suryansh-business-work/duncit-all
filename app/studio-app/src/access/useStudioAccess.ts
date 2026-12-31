@@ -6,7 +6,7 @@ import { useMe } from '@/hooks/useMe';
 import { graphqlRequest } from '@/services/graphql.client';
 import { useMeStore } from '@/stores/me.store';
 import { fireAndForget } from '@/utils/fire-and-forget';
-import type { StudioVariant } from '@studio/variant/studioVariants';
+import type { StudioVariant } from '@/studio/variant/studioVariants';
 
 export type StudioAccess = 'checking' | 'owner' | 'no-access' | 'error';
 
@@ -80,9 +80,9 @@ export function useStudioAccess(
   const [attempt, setAttempt] = useState(0);
   const { venueCount, failed } = useVenueCount(token, variant.id === 'venue', attempt);
 
-  // A retry asks for both halves again: the account too, when it was that which failed.
+  // Asks for both halves again: an approval gives the account its role (and an owner their venue).
   const recheck = useCallback(() => {
-    if (useMeStore.getState().error) fireAndForget(useMeStore.getState().refetch());
+    fireAndForget(useMeStore.getState().refetch());
     setAttempt((n) => n + 1);
   }, []);
 

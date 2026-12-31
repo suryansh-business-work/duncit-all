@@ -23,7 +23,7 @@ interface StatusTileProps {
 }
 
 /** A circular story avatar with a label. The ring is the solid accent for an
- * unseen story and a hairline once seen (Bug 2) — 2.5px deep either way, so a
+ * unseen story and a hairline once seen (Bug 2) — 2px deep either way, so a
  * tile never changes size; an optional "+" badge marks the upload tile and a %
  * overlay shows upload progress (Bug 1). mWeb twin: HomeStatusTile. */
 export function StatusTile({
@@ -45,8 +45,8 @@ export function StatusTile({
 
   const avatar = (
     <YStack
-      width={58}
-      height={58}
+      width={56}
+      height={56}
       borderRadius={999}
       backgroundColor="$primary"
       alignItems="center"
@@ -85,7 +85,7 @@ export function StatusTile({
   );
 
   const ringInner = (
-    <YStack padding={2} borderRadius={999} backgroundColor="$surface">
+    <YStack padding={2} borderRadius={999} backgroundColor="$background">
       {avatar}
     </YStack>
   );
@@ -93,22 +93,22 @@ export function StatusTile({
   // The + badge is a SIBLING of the tile button, laid over its ring: an
   // accessible parent hides a nested button from VoiceOver (4.1.2).
   return (
-    <YStack width={70} position="relative">
+    <YStack width={72} position="relative">
       <YStack
         testID={testID}
         role="button"
         tabIndex={0}
         aria-label={label}
         onPress={onPress}
-        width={70}
+        width={72}
         alignItems="center"
-        gap={6}
+        gap={8}
         pressStyle={PRESS_STYLE.control}
       >
         {seen ? (
           <YStack
             testID={testID ? `${testID}-seen-ring` : undefined}
-            padding={1.5}
+            padding={1}
             borderRadius={999}
             borderWidth={1}
             borderColor="$borderColor"
@@ -116,11 +116,11 @@ export function StatusTile({
             {ringInner}
           </YStack>
         ) : (
-          <YStack padding={2.5} borderRadius={999} backgroundColor="$accent">
+          <YStack padding={2} borderRadius={999} backgroundColor="$accent">
             {ringInner}
           </YStack>
         )}
-        <Text fontSize={12} fontWeight="600" color="$color" numberOfLines={1}>
+        <Text fontSize={12} lineHeight={16} color="$color" numberOfLines={1}>
           {label}
         </Text>
       </YStack>
@@ -143,7 +143,7 @@ export function StatusTile({
           alignItems="center"
           justifyContent="center"
           borderWidth={2}
-          borderColor="$surface"
+          borderColor="$background"
         >
           <MaterialIcons name="add" size={13} color={onPrimary} />
         </YStack>

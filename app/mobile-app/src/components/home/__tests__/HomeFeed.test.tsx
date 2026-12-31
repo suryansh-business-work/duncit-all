@@ -64,6 +64,8 @@ const base = {
   ongoingPods: [],
   previousPods: [],
   totalPods: 1,
+  categoryLabelOf: () => 'Music',
+  categoryOf: () => ({ id: 'cat1', icon: 'https://cdn.duncit/music.png' }),
   refetch: jest.fn(),
 };
 
@@ -80,15 +82,17 @@ describe('HomeFeed', () => {
   it('renders the sections and opens a club + pod', () => {
     renderWithProviders(<HomeFeed />);
     expect(screen.getByTestId('home-feed')).toBeOnTheScreen();
-    // The club is named twice: on its own rail's header and on the recommendation card.
+    // The club is named twice: on its own card and on the recommendation row.
     expect(screen.getByTestId('club-section-cl-1-header-title')).toHaveTextContent('Runners');
     expect(
       within(screen.getByTestId('club-recommendation')).getByText('Runners'),
     ).toBeOnTheScreen();
 
-    // See all has its own id (same as the mWeb twin) and opens the club.
+    // The club's photo opens the club, the section's See all opens the Clubs tab.
     fireEvent.press(screen.getByTestId('club-section-cl-1-see-all'));
     expect(mockNavigate).toHaveBeenCalledWith('ClubDetails', { clubSlug: 'cl-1' });
+    fireEvent.press(screen.getByTestId('home-clubs-see-all'));
+    expect(mockNavigate).toHaveBeenLastCalledWith('Home', { screen: 'Clubs' });
 
     fireEvent.press(screen.getAllByTestId('pod-card-pod-1')[0]!);
     expect(mockNavigate).toHaveBeenCalledWith('PodDetails', { clubSlug: 's', podSlug: 'pod-1' });
@@ -98,14 +102,25 @@ describe('HomeFeed', () => {
     expect(mockNavigate).toHaveBeenCalledWith('PodDetails', { clubSlug: 's', podSlug: 'pod-1' });
   });
 
-  it('opens the Happening Nearby page from the header title and the See all chip', () => {
+  it('opens the Happening Nearby page from the See all link', () => {
     renderWithProviders(<HomeFeed />);
-    fireEvent.press(screen.getByTestId('happening-nearby-header'));
+    fireEvent.press(screen.getByTestId('happening-nearby-see-all'));
     // A press event is not a start index, so the page opens at its top.
     expect(mockNavigate).toHaveBeenCalledWith('HappeningNearby', undefined);
-    fireEvent.press(screen.getByTestId('happening-nearby-see-all'));
-    expect(mockNavigate).toHaveBeenCalledTimes(2);
-    expect(mockNavigate).toHaveBeenLastCalledWith('HappeningNearby', undefined);
+  });
+
+  it("puts the category's own icon on the pod's photo, and none when it has no category", () => {
+    const { unmount } = renderWithProviders(<HomeFeed />);
+    const icons = () =>
+      screen.UNSAFE_root.findAll(
+        (node) => node.props.source?.uri === 'https://cdn.duncit/music.png',
+      );
+    // The pod's ticket and its club's card.
+    expect(icons().length).toBeGreaterThanOrEqual(2);
+    unmount();
+    mockedFeed.mockReturnValue({ ...base, categoryOf: () => null });
+    renderWithProviders(<HomeFeed />);
+    expect(icons()).toHaveLength(0);
   });
 
   it('shows the Previous Pods rail and opens the page or a past pod', () => {
@@ -114,7 +129,7 @@ describe('HomeFeed', () => {
       previousPods: [{ ...pod, id: 'old', pod_id: 'pod-old', pod_title: 'Old Jam' }],
     });
     renderWithProviders(<HomeFeed />);
-    // The two feature cards sit right above Previous pods, below the club rails.
+    // The photo tiles sit right above Previous pods, below the clubs.
     const order = screen
       .getAllByTestId(/^(club-section-cl-1-header-title|home-promo-cards|previous-pods-see-all)$/)
       .map((node) => node.props.testID);
@@ -129,8 +144,7 @@ describe('HomeFeed', () => {
     expect(mockNavigate).toHaveBeenCalledWith('PodDetails', { clubSlug: 's', podSlug: 'pod-old' });
   });
 
-  // A pod that is RUNNING gets its own band between the feed and Previous Pods,
-  // and the only thing it offers is opening the pod — joining is already closed.
+  // A pod that is RUNNING comes first, above the pods still to come.
   it('shows the Ongoing Pods rail and opens a running pod', () => {
     mockedFeed.mockReturnValue({
       ...base,
@@ -163,7 +177,7 @@ describe('HomeFeed', () => {
     expect(mockNavigate).toHaveBeenCalledWith('CreatePod');
   });
 
-  it('the host card opens Create Pod for a host, Earn for everyone else', () => {
+  it('the host tile opens Create Pod for a host, Earn for everyone else', () => {
     mockRoles = ['HOST'];
     const { unmount } = renderWithProviders(<HomeFeed />);
     fireEvent.press(screen.getByTestId('host-cta-button'));
@@ -172,6 +186,9 @@ describe('HomeFeed', () => {
     mockRoles = [];
     renderWithProviders(<HomeFeed />);
     fireEvent.press(screen.getByTestId('host-cta-button'));
+    expect(mockNavigate).toHaveBeenLastCalledWith('Earn');
+    mockNavigate.mockClear();
+    fireEvent.press(screen.getByTestId('home-earn-card'));
     expect(mockNavigate).toHaveBeenLastCalledWith('Earn');
   });
 

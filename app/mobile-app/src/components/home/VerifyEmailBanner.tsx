@@ -2,6 +2,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Text } from 'tamagui';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
+import { AIRY_SPACE } from '@/components/ui-standard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
@@ -28,7 +29,7 @@ export function VerifyEmailBanner({ email, verified, onPress }: Readonly<Props>)
       tabIndex={0}
       aria-label={t('mweb.home.verifyYourEmail')}
       onPress={onPress}
-      marginHorizontal={16}
+      marginHorizontal={AIRY_SPACE.gutter}
       flexDirection="row"
       alignItems="center"
       gap={12}

@@ -182,7 +182,6 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       state: 'State',
       subject: 'Subject',
       superCategory: 'Super category',
-      switchRole: 'Switch role',
       tellUsYourCategorySoWe: 'Tell us your category so we can ask the right questions.',
       thisInProgressPodWillBe: 'This in-progress pod will be permanently removed.',
       thisMonth: 'This month',
@@ -1053,6 +1052,14 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       // inviting a booking.
       ongoingPodsTitle: 'Ongoing Pods',
       ongoingPodsSubtitle: 'Happening right now — you can still join',
+      // Home's slim ticket for a pod that is on right now, and its section titles.
+      liveNow: 'Live now',
+      endsAt: 'Ends {time}',
+      clubsNearYou: 'Clubs near you',
+      // Under a club card's two pods: opens the club, which has the rest.
+      clubMorePods: 'Open club for more pods',
+      clubYouMayLike: 'A club you may like',
+      doMore: 'Do more on Duncit',
       previousPodsTitle: 'Previous Pods',
       previousPodsSubtitle: 'Pods that have already taken place',
       previousPodsEmpty: 'No previous pods to show yet.',
@@ -1616,6 +1623,9 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       perksEmpty: 'No additional perks listed.',
       // mWeb only — it truncates a long description behind a Read more toggle
       // and gives the pod's extra info a heading of its own.
+      // A host's row, and the ticket's fold-out map.
+      view: 'View',
+      map: 'Map',
       readMore: 'Read more',
       showLess: 'Show less',
       whatToExpect: 'What to expect',
@@ -2342,9 +2352,10 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       needEmailVerified: 'A verified email address',
       needContactVerified: 'A verified email address or WhatsApp number',
       // Where a pod ticket goes, and the offer to add WhatsApp before paying.
-      ticketGoesTo: 'Ticket goes to {destination}',
-      emailVerifiedNote: 'Your email is verified.',
-      whatsappVerifiedNote: 'Your WhatsApp number is verified.',
+      // Every verified contact gets the ticket; each is listed under this with its icon.
+      ticketOnEmail: 'Your ticket will come on email',
+      ticketOnWhatsapp: 'Your ticket will come on WhatsApp',
+      ticketOnBoth: 'Your ticket will come on email and WhatsApp',
       wantWhatsapp: 'Want it on WhatsApp too? Verify your WhatsApp number.',
       whatsappAskTitle: 'Get tickets on WhatsApp too?',
       yesVerifyWhatsapp: 'Yes, verify WhatsApp',
@@ -6089,8 +6100,6 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       brandEntryHint: 'Everything for your brands in one place',
       // The ONE sidebar entry every partner gets, and the role switcher at the
       // top of the Studio page it opens (@duncit/utils studio-switcher).
-      studioEntry: 'Studio',
-      studioEntryHint: 'Everything for your partner roles in one place',
       roleSwitcherLabel: 'Choose a role',
       roleHost: 'Host',
       roleVenue: 'Venue',
@@ -6355,17 +6364,21 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       withdrawal: 'Withdrawal',
     },
     // The words beside each studio mode (mWeb studio-mode STUDIO_LABEL_KEY): the
-    // header badge, the switcher dialog and the drawer's mode row.
+    // sidebar's list of studios.
     studioMode: {
       user: 'User',
       host: 'Host Studio',
       venue: 'Venue Studio',
       ecomm: 'Brand Studio',
       club: 'Club Admin',
-      switch: 'Switch',
       switchTo: 'Switch to {mode}',
-      activeNow: 'Active right now',
-      pendingSwitch: 'Selected — press Switch to confirm',
+      // The sidebar's list of studios, under the profile.
+      hostHint: 'Your pods, guests and earnings',
+      venueHint: 'Requests, slots and earnings',
+      ecommHint: 'Products and orders',
+      clubHint: 'Your clubs and members',
+      showMore: 'Show more ({count})',
+      showLess: 'Show less',
     },
     venueMenu: {
       availability: 'Availability Calendar',

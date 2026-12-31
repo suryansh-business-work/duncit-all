@@ -1,7 +1,5 @@
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { ScrollRail } from '@/components/ScrollRail';
-import { SurfaceCard } from '@/components/SurfaceCard';
-import { useThemeColors } from '@/hooks/useThemeColors';
 import { AdCard } from '@/components/ads/AdCard';
 import { openOfficialLink } from '@/components/status/statusRailActions';
 import { StatusTile } from '@/components/status/StatusTile';
@@ -13,7 +11,6 @@ import { fireAndForget } from '@/utils/fire-and-forget';
 import { useTranslation } from '@/hooks/useTranslation';
 
 import { OfficialStatusTile } from './OfficialStatusTile';
-import { RailDoodle } from './RailDoodle';
 import { isGroupSeen } from './railOrder';
 import { useStatusRail } from './useStatusRail';
 
@@ -29,64 +26,59 @@ interface StatusRailProps {
  * (Bug 4) and delete (Bug 7). */
 export function StatusRail({ userPhoto }: Readonly<StatusRailProps>) {
   const { t } = useTranslation();
-  const { accent } = useThemeColors();
   const r = useStatusRail(t);
   const { mine, upload, ad, activeIsMine, standalone } = r;
 
   return (
     <>
-      {/* The mock frames the story rail in its own card, with a decorative
-       * paper-plane doodle trailing the tiles. */}
-      <SurfaceCard marginHorizontal={16} paddingHorizontal={0} paddingVertical={12}>
-        <ScrollRail
-          testID="status-rail-scroll"
-          gap={12}
-          paddingHorizontal={14}
-          alignItems="flex-start"
-        >
-          <OfficialStatusTile
-            story={r.officialStory}
-            seenIds={r.officialSeenIds}
-            onPress={() => r.setOfficialOpen(true)}
-          />
-          <StatusTile
-            testID="status-mine"
-            label={upload.uploading ? 'Posting…' : 'Your story'}
-            image={r.myCoverIsVideo ? userPhoto : (mine?.cover.imageUrl ?? userPhoto)}
-            badge
-            progress={upload.progress}
-            onPress={() => {
-              if (upload.uploading) return;
-              if (mine) r.openAt(0);
-              else fireAndForget(upload.pickAndUpload());
-            }}
-            onBadgePress={() => {
-              if (!upload.uploading) fireAndForget(upload.pickAndUpload());
-            }}
-          />
-          {/* The sponsored tile sits second, right after "Your story" (mock).
+      <ScrollRail
+        testID="status-rail-scroll"
+        gap={16}
+        paddingHorizontal={20}
+        arrows={false}
+        alignItems="flex-start"
+      >
+        <OfficialStatusTile
+          story={r.officialStory}
+          seenIds={r.officialSeenIds}
+          onPress={() => r.setOfficialOpen(true)}
+        />
+        <StatusTile
+          testID="status-mine"
+          label={upload.uploading ? 'Posting…' : 'Your story'}
+          image={r.myCoverIsVideo ? userPhoto : (mine?.cover.imageUrl ?? userPhoto)}
+          badge
+          progress={upload.progress}
+          onPress={() => {
+            if (upload.uploading) return;
+            if (mine) r.openAt(0);
+            else fireAndForget(upload.pickAndUpload());
+          }}
+          onBadgePress={() => {
+            if (!upload.uploading) fireAndForget(upload.pickAndUpload());
+          }}
+        />
+        {/* The sponsored tile sits second, right after "Your story" (mock).
               Tapping it opens the ad as a story, never the advertiser's page. */}
-          {ad ? (
-            <AdCard
-              ad={ad}
-              variant="tile"
-              testID="ad-slot-STATUS"
-              onPress={() => r.setAdOpen(true)}
-            />
-          ) : null}
-          {r.followed.map((item, itemIndex) => (
-            <StatusTile
-              key={item.key}
-              testID={`status-${item.key}`}
-              label={item.name}
-              image={item.photo ?? item.cover.imageUrl}
-              seen={isGroupSeen(item, r.seenIds)}
-              onPress={() => r.openAt(mine ? itemIndex + 1 : itemIndex)}
-            />
-          ))}
-          <RailDoodle accent={accent} />
-        </ScrollRail>
-      </SurfaceCard>
+        {ad ? (
+          <AdCard
+            ad={ad}
+            variant="tile"
+            testID="ad-slot-STATUS"
+            onPress={() => r.setAdOpen(true)}
+          />
+        ) : null}
+        {r.followed.map((item, itemIndex) => (
+          <StatusTile
+            key={item.key}
+            testID={`status-${item.key}`}
+            label={item.name}
+            image={item.photo ?? item.cover.imageUrl}
+            seen={isGroupSeen(item, r.seenIds)}
+            onPress={() => r.openAt(mine ? itemIndex + 1 : itemIndex)}
+          />
+        ))}
+      </ScrollRail>
       {/* A pinned story — sponsored or Duncit's own — has no siblings to walk
           to, so it gets no next/prev: running past its end closes the viewer
           (which falls back to onClose). */}

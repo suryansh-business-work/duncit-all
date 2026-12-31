@@ -3,7 +3,7 @@ import { Text, XStack, YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { useThemeColors } from '@/hooks/useThemeColors';
-import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
 import type { PowerReading } from '../pipeline/fpsPolicy';
 import type { OutboxSync } from '../sync/useOutboxSync';

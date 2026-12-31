@@ -22,7 +22,7 @@ export default function HappeningNearbyPage({
   const f = usePodListFilters();
   // useHomeData already applies category/price/date/sort, so this page narrows
   // through the same rules Home uses — no second implementation.
-  const { nearbyPods, loading, error, hostNameOf, categoryChips } = useHomeData({
+  const { nearbyPods, loading, error, categoryChips } = useHomeData({
     superCategorySlug,
     locationId,
     zoneName,
@@ -41,7 +41,6 @@ export default function HappeningNearbyPage({
       loading={loading}
       error={error}
       emptyText={t('mweb.home.happeningNearbyEmpty')}
-      hostNameOf={hostNameOf}
       filterAction={
         <FilterMenu
           open={f.open}

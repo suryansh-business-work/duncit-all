@@ -15,6 +15,7 @@ import { AuthScaffold } from '@/components/AuthScaffold';
 import { GoogleSignupInviteModal } from '@/components/GoogleSignupInviteModal';
 import { SocialRoundButtons } from '@/components/SocialRoundButtons';
 import { SignupForm, SocialSignupForm } from '@/forms/signup';
+import { useSignupWords } from '@/hooks/useSignupWords';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 import { SignupCodeStep } from './SignupCodeStep';
@@ -36,6 +37,7 @@ const CLAIMS = createGoogleSignupClaims();
 
 export function SignupScreen() {
   const { t } = useTranslation();
+  const words = useSignupWords();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const flow = useQuickSignup();
   const { view } = flow;
@@ -74,7 +76,8 @@ export function SignupScreen() {
   return (
     <AuthScaffold
       testID="signup-screen"
-      title={onForm ? t('mweb.quickAuth.signupTitle') : t('mweb.quickAuth.almostThereTitle')}
+      title={onForm ? words.title : t('mweb.quickAuth.almostThereTitle')}
+      subtitle={onForm ? words.note : undefined}
     >
       {view.kind === 'CODE' ? (
         <SignupCodeStep

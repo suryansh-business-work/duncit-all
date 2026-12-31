@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Box } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { DuncitRoundButton } from '@duncit/buttons';
@@ -6,10 +5,9 @@ import { useNavigate } from 'react-router';
 import { useStudioMode } from '../../../StudioModeContext';
 import { useAutoPodCounts } from '../../../hooks/useAutoPodCounts';
 import { useTranslation } from '../../../i18n/useTranslation';
-import { STUDIO_LABEL_KEY, availableModes, resolveMode, studioSwitchPath } from '../../../studio-mode';
+import { resolveMode, studioSwitchPath, type StudioMode } from '../../../studio-mode';
 import AppearanceCard from './AppearanceCard';
 import DrawerFooter from './DrawerFooter';
-import StudioSwitchDialog from './StudioSwitchDialog';
 import MenuRefreshBar from './MenuRefreshBar';
 import MenuSections from './MenuSections';
 import MenuSkeleton from './MenuSkeleton';
@@ -33,9 +31,9 @@ interface Props {
   onLogout: () => void;
 }
 
-/** Body of the account menu page (/menu): the profile card, Quick Access, the
- * Studio and Duncit Coin cards, the five collapsible section cards (role switch
- * in Account, policies in Support), Appearance and logout. It is a full page rather than a drawer so the
+/** Body of the account menu page (/menu): the profile card with the studios the
+ * account can jump into, Quick Access, the Duncit Coin card, the five collapsible
+ * section cards (policies in Support), Appearance and logout. It is a full page rather than a drawer so the
  * browser Back button and a refresh behave like any other route — the ✕ in the
  * header is what returns to where the user came from. */
 export default function MenuPanel({
@@ -51,24 +49,27 @@ export default function MenuPanel({
 }: Readonly<Props>) {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const { mode, setMode } = useStudioMode();
+  const { mode, lastStudio, setMode } = useStudioMode();
   const flags = useMenuFlags();
   // Unread lines across the member's pod and club rooms: the Chats tile's badge.
   const unreadChats = useChatUnreadTotal(Boolean(me));
   const showProducts = flags.products === true;
-  const [switchOpen, setSwitchOpen] = useState(false);
   const roles: string[] = me?.roles ?? [];
-  // Fetched with the menu, not with the dialog, so the switch below already
-  // knows whether an Auto Pod is waiting on the role being switched into.
+  // Fetched with the menu, so a jump already knows whether an Auto Pod is waiting on the role being switched into.
   const autoPods = useAutoPodCounts(roles);
   // Products off drops the E-commerce studio from the switcher AND from a
   // persisted mode, so nobody is left sitting in a studio whose pages are gated.
   const studioAccess = { products: showProducts };
   const effectiveMode = resolveMode(mode, roles, studioAccess);
-  const canSwitch = availableModes(roles, studioAccess).length > 1;
   // Leaving the menu PUSHES the destination over it, so Back from that page
   // returns to /menu, as on native; the ✕ is the way out of the menu itself.
   const go = (to: string) => navigate(to);
+  // Lands on the role's Studio page; an Auto Pod waiting on the role wins over
+  // it. User mode goes Home.
+  const switchTo = (next: StudioMode) => {
+    setMode(next);
+    go(studioSwitchPath(next, autoPods.counts));
+  };
 
   return (
     <Box
@@ -97,21 +98,18 @@ export default function MenuPanel({
             me={me}
             roles={roles}
             mode={effectiveMode}
+            lastStudio={lastStudio}
+            autoPodCounts={autoPods.counts}
             flags={flags}
             badgeCounts={{ chats: unreadChats }}
             onNavigate={go}
+            onSwitch={switchTo}
           />
         )}
 
         <MenuSections
           flags={flags}
           onNavigate={go}
-          canSwitch={canSwitch}
-          modeLabel={t(STUDIO_LABEL_KEY[effectiveMode])}
-          onSwitch={() => {
-            autoPods.reload();
-            setSwitchOpen(true);
-          }}
           publicPolicies={publicPolicies}
           policiesLoading={policiesLoading}
           policiesOpen={policiesOpen}
@@ -121,20 +119,6 @@ export default function MenuPanel({
 
       <AppearanceCard />
       <DrawerFooter onLogout={onLogout} />
-      <StudioSwitchDialog
-        open={switchOpen}
-        roles={roles}
-        showProducts={showProducts}
-        current={effectiveMode}
-        onClose={() => setSwitchOpen(false)}
-        onSelect={(next) => {
-          setMode(next);
-          setSwitchOpen(false);
-          // Lands on the new role's Studio page; an Auto Pod waiting on the
-          // role wins over it.
-          go(studioSwitchPath(next, autoPods.counts));
-        }}
-      />
     </Box>
   );
 }

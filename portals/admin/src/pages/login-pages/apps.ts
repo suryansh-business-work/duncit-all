@@ -2,7 +2,7 @@
  * The apps Admin > Login Pages configures, in sidebar order. `duncit` is the
  * member app (mWeb + native), whose login backdrop lives on Branding's fields;
  * every other entry is a studio app, keyed by its AppBuildApp on the server
- * (studioLoginSlides / updateStudioLoginSlides).
+ * (studioLoginBackground and studioLoginSlides).
  */
 export type StudioLoginApp = 'VENUE' | 'HOST' | 'CLUB' | 'BRAND' | 'GIG';
 

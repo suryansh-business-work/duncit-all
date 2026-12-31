@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import { useUserData } from '@duncit/user-context';
+import { askLocationNext } from './sign-in-location';
 
 /**
  * Sign-in and sign-up both end here: store the token, then load USER_INFO once
@@ -17,6 +18,8 @@ export function useStartSession() {
 
   const start = useCallback(
     async (token: string) => {
+      // Before the token: the header mounts on it and asks for the location then.
+      askLocationNext();
       localStorage.setItem('token', token);
       setStarting(true);
       try {

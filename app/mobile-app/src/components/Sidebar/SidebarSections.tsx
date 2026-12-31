@@ -21,11 +21,6 @@ interface PolicyLink {
 
 export interface SidebarSectionsProps {
   flags: ProfileMenuFlags;
-  /** More than one studio is open to this account — the switch row shows. */
-  canSwitch: boolean;
-  /** The studio in effect, named under the switch row. */
-  modeLabel: string;
-  onSwitch: () => void;
   policies: PolicyLink[];
   policiesLoading: boolean;
   onSelectPolicy: (slug: string) => void;
@@ -36,15 +31,11 @@ export interface SidebarSectionsProps {
  * The five collapsible section cards — Explore & Community, Work & Earnings,
  * Shopping & Orders, Account & Preferences, Support & Legal. What each lists
  * (and the flag that hides a row) is the shared `profileMenuSections`; the
- * Account card adds Switch role (the mode and colour theme live in
- * SidebarAppearance, above Log out), the Support card the Policies list. mWeb
- * twin: profile-drawer/MenuSections.
+ * Support card adds the Policies list (the mode and colour theme live in
+ * SidebarAppearance, above Log out). mWeb twin: profile-drawer/MenuSections.
  */
 export function SidebarSections({
   flags,
-  canSwitch,
-  modeLabel,
-  onSwitch,
   policies,
   policiesLoading,
   onSelectPolicy,
@@ -54,21 +45,6 @@ export function SidebarSections({
   const showPolicies = policiesLoading || policies.length > 0;
 
   const extras: Partial<Record<ProfileMenuSectionId, { labels: string[]; rows: ReactNode[] }>> = {
-    account: {
-      labels: canSwitch ? [t('mweb.common.switchRole')] : [],
-      rows: [
-        canSwitch ? (
-          <SidebarRow
-            key="switch"
-            testID="sidebar-switch-role"
-            icon="swap-horiz"
-            label={t('mweb.common.switchRole')}
-            secondary={modeLabel}
-            onPress={onSwitch}
-          />
-        ) : null,
-      ],
-    },
     support: {
       labels: showPolicies ? [t('mweb.common.policies')] : [],
       rows: [
@@ -84,7 +60,7 @@ export function SidebarSections({
     },
   };
 
-  const sections = profileMenuSections(flags, { extraRows: ['account'] }).map((section) => {
+  const sections = profileMenuSections(flags).map((section) => {
     const extra = extras[section.id];
     const subtitle = [
       ...profileSectionSubtitleKeys(section.items).map((key) => t(key)),

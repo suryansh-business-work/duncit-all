@@ -210,15 +210,13 @@ describe('AppHeader', () => {
     localStorage.setItem('token', 'header-test-token');
   });
 
-  it('draws Home as the photo header: the large tagline (no logo) over the city photo, the pill, tabs and the email alert', async () => {
+  it('draws Home with the place, the bell and the tagline (no logo), the tabs and the email alert', async () => {
     renderHeader();
     await screen.findByTestId('header-home-hero');
     expect(screen.queryByRole('img', { name: 'Duncit' })).toBeNull();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Find your people');
     expect(screen.queryByTestId('greeting')).toBeNull();
-    // The city pill sits under the brand, and the city's photo is behind it all.
     expect(await screen.findByTestId('header-location')).toHaveTextContent('Delhi · North');
-    expect(screen.getByTestId('city-photo-header-photo')).toBeInTheDocument();
     // Home's own search bar is just below, so the header's search button is left out here.
     expect(screen.queryByTestId('search')).toBeNull();
     expect(screen.getByTestId('bell')).toBeInTheDocument();
@@ -236,8 +234,8 @@ describe('AppHeader', () => {
   ])('offers no city switch where a pod is created (%s)', async (path) => {
     studioModeValue = 'HOST';
     renderHeader({}, undefined, path);
-    // The header has loaded: its studio badge and account button are up.
-    await screen.findByText('Host Studio');
+    // The header has loaded: the search points at the studio.
+    await waitFor(() => expect(screen.getByTestId('search')).toHaveTextContent('/host/options'));
     expect(screen.getByTestId('account-button')).toBeInTheDocument();
     expect(screen.queryByTestId('header-location')).toBeNull();
   });
@@ -321,26 +319,21 @@ describe('AppHeader', () => {
     expect(screen.getByTestId('toast')).toHaveTextContent('no-toast');
   });
 
-  it('renders the studio chip in a non-USER mode, and it opens that Studio — the page the menu’s Studio entry opens', async () => {
+  it('points the search at the studio in effect, and leaves its name to the menu', async () => {
     studioModeValue = 'HOST';
     renderHeader();
-    const chip = await screen.findByText('Host Studio');
-    // greeting not rendered in studio mode; the search searches the Host Studio
+    await waitFor(() => expect(screen.getByTestId('search').textContent?.endsWith('|/host/options')).toBe(true));
     expect(screen.queryByTestId('greeting')).toBeNull();
-    expect(screen.getByTestId('search').textContent?.endsWith('|/host/options')).toBe(true);
-    fireEvent.click(chip);
-    expect(mockNavigate).toHaveBeenCalledWith('/host/options');
-    // Roles are switched on the Studio page or from the menu, not from the header.
-    expect(screen.queryByTestId('studio-switch')).toBeNull();
+    expect(screen.queryByText('Host Studio')).toBeNull();
     expect(mockSetMode).not.toHaveBeenCalled();
   });
 
   it('falls back to USER when the persisted studio mode is not in the user roles', async () => {
     studioModeValue = 'VENUE'; // me.roles = ['HOST'] -> resolveMode -> USER
     renderHeader();
-    // USER mode -> greeting present, no chip
+    // USER mode -> the photo header
     await screen.findByTestId('header-home-hero');
-    expect(screen.queryByText('Venue Studio')).toBeNull();
+    expect(screen.queryByText(/venues\/options/)).toBeNull();
   });
 
   it('renders minimal mode with survey actions and no tabs/alert', async () => {
@@ -390,7 +383,7 @@ describe('AppHeader', () => {
     seedCart(2);
     studioModeValue = 'HOST';
     renderHeader();
-    await screen.findByText('Host Studio');
+    await waitFor(() => expect(screen.getByTestId('search')).toHaveTextContent('/host/options'));
     expect(screen.queryByRole('button', { name: /open cart/i })).toBeNull();
   });
 

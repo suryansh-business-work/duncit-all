@@ -9,8 +9,9 @@ import type { VenueSmartStackParamList } from '@/venueSmart/routes';
 /** A sign-in method chosen on the Login options — its own stack entry (/login/with-otp). */
 export type LoginMethod = 'OTP' | 'PASSWORD';
 
-/** A studio Options screen's params: `search: '1'` opens it with the Studio search focused. */
-export type StudioOptionsParams = { search?: string } | undefined;
+/** A studio's screen params: it opens on its dashboard; `tab: 'studio'` opens every option of
+ * the studio, `search: '1'` the same with the Studio search focused. */
+export type StudioOptionsParams = { search?: string; tab?: 'studio' } | undefined;
 
 /** The single React Navigation stack. Auth/Survey/App screens are gated by the
  * auth store, but they share one param list for typed navigation everywhere. */

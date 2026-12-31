@@ -1,19 +1,13 @@
 /**
  * The Studio — the ONE page (mWeb) / screen (native) that lists a partner
  * role's options, with the role switcher at its top. Which roles that switcher
- * offers, which role the Studio opens on, and what the single sidebar entry
- * points at are one rule, kept here so the two apps cannot disagree (rule 56).
+ * offers, which role the Studio opens on, and the sidebar's list of studios are
+ * one rule, kept here so the two apps cannot disagree (rule 56).
  *
- * Framework-free: every word is a translation KEY, and the destination is the
- * role's own Options entry from `studio-options` (an mWeb path, a native
- * route, a Partner console path).
+ * Framework-free: every word is a translation KEY.
  */
 import { availableModes, type StudioMode, type StudioModeAccess } from './studio-mode';
-import {
-  STUDIO_OPTIONS_ENTRY,
-  type PartnerStudioMode,
-  type StudioOptionsEntry,
-} from './studio-options';
+import type { PartnerStudioMode } from './studio-options';
 
 /** The short name of each role on the Studio's switcher. */
 export const STUDIO_ROLE_LABEL_KEY: Readonly<Record<PartnerStudioMode, string>> = {
@@ -69,25 +63,6 @@ export function studioNeedsVerifiedEmail(
   return EMAIL_GATED_STUDIO_MODES.some((gated) => gated === mode);
 }
 
-/** What the role switcher's confirm button does for the staged pick. */
-export interface StudioSwitchConfirm {
-  /** The pick is a gated studio on an unverified email: the button sends the
-   * person to verify it instead of switching. */
-  verifyEmail: boolean;
-  /** Nothing to confirm: the pick is the role already active, and it is open. */
-  disabled: boolean;
-}
-
-/** The role switcher's confirm button, the same in both apps. */
-export function studioSwitchConfirm(
-  pending: StudioMode,
-  current: StudioMode,
-  isEmailVerified: boolean | null | undefined,
-): StudioSwitchConfirm {
-  const verifyEmail = studioNeedsVerifiedEmail(pending, isEmailVerified);
-  return { verifyEmail, disabled: !verifyEmail && pending === current };
-}
-
 /** The words of the "verify your email first" message both apps show when a
  * gated studio is opened, as translation keys. */
 export const STUDIO_EMAIL_GATE_KEYS = {
@@ -97,21 +72,27 @@ export const STUDIO_EMAIL_GATE_KEYS = {
   dismiss: 'mweb.studioOptions.emailGateDismiss',
 } as const;
 
+/** The line under each studio's name in the sidebar's switcher. */
+export const STUDIO_HINT_KEY: Readonly<Record<PartnerStudioMode, string>> = {
+  HOST: 'mweb.studioMode.hostHint',
+  VENUE: 'mweb.studioMode.venueHint',
+  ECOMM: 'mweb.studioMode.ecommHint',
+  CLUB: 'mweb.studioMode.clubHint',
+};
+
 /**
- * The single "Studio" sidebar entry: one row for every partner, whichever role
- * is active, opening the Studio on `studioModeFor`. `null` without a partner
- * role, so a consumer's sidebar carries no Studio row at all.
+ * The studios the sidebar lists under the profile, in order: the one in effect,
+ * else the one used last, else the first held; then the others in switcher
+ * order. Closed, the list shows the first and "Show more". Empty without a
+ * partner role.
  */
-export function studioEntryFor(
+export function studioSwitchOrder(
   mode: StudioMode,
+  last: PartnerStudioMode | null,
   roles: readonly string[],
   access?: StudioModeAccess,
-): StudioOptionsEntry | null {
-  const target = studioModeFor(mode, roles, access);
-  if (target === null) return null;
-  return {
-    ...STUDIO_OPTIONS_ENTRY[target],
-    labelKey: 'mweb.studioOptions.studioEntry',
-    hintKey: 'mweb.studioOptions.studioEntryHint',
-  };
+): PartnerStudioMode[] {
+  const held = heldStudioModes(roles, access);
+  const first = held.find((entry) => entry === mode) ?? held.find((entry) => entry === last);
+  return first ? [first, ...held.filter((entry) => entry !== first)] : held;
 }

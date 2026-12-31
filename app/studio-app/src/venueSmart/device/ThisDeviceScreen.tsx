@@ -4,7 +4,7 @@ import { Text } from 'tamagui';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { DuncitButton } from '@/components/DuncitButton';
 import { fireAndForget } from '@/utils/fire-and-forget';
-import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
 import { useDeviceSessionStore } from './deviceSession.store';
 import { DeviceFacts } from './DeviceFacts';

@@ -6,8 +6,8 @@ import type { PublicAd } from './useActiveAds';
 import { useTranslation } from '../../i18n/useTranslation';
 
 /**
- * A sponsored tile shaped exactly like HomeStatusTile (70×90 with a 62px circle
- * in a 96px rail) so it sits in the status rail, plus a "Sponsored" badge over
+ * A sponsored tile shaped exactly like HomeStatusTile (72px wide with a 64px
+ * circle) so it sits in the status rail, plus a "Sponsored" badge over
  * the foot of the circle — outside its clip, so the whole word can be read.
  *
  * Tapping it opens the ad AS A STORY — it never leaves for the advertiser's
@@ -29,11 +29,10 @@ export default function AdTile({ ad, onOpen }: Readonly<{ ad: PublicAd; onOpen: 
           onOpen();
         }
       }}
-      spacing={0.6}
+      spacing={1}
       sx={{
         alignItems: "center",
-        width: 70,
-        minHeight: 90,
+        width: 72,
         flex: '0 0 auto',
         cursor: 'pointer',
         overflow: 'visible'
@@ -41,8 +40,8 @@ export default function AdTile({ ad, onOpen }: Readonly<{ ad: PublicAd; onOpen: 
       <Box sx={{ position: 'relative' }}>
         <Box
           sx={{
-            width: 62,
-            height: 62,
+            width: 64,
+            height: 64,
             borderRadius: '50%',
             overflow: 'hidden',
             position: 'relative',
@@ -77,9 +76,8 @@ export default function AdTile({ ad, onOpen }: Readonly<{ ad: PublicAd; onOpen: 
         variant="caption"
         sx={{
           width: '100%',
-          minHeight: 17,
-          fontWeight: 600,
-          lineHeight: 1.15,
+          fontSize: 12,
+          lineHeight: '16px',
           textAlign: 'center',
           overflow: 'hidden',
           textOverflow: 'ellipsis',

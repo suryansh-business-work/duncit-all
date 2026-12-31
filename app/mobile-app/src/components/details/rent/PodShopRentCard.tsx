@@ -5,6 +5,7 @@ import { PRESS_STYLE } from '@duncit/buttons-native';
 import { DuncitDialog } from '@/components/DuncitDialog/DuncitDialog';
 import { PillTabs, type PillTab } from '@/components/PillTabs';
 import { SectionHeader } from '@/components/SectionHeader';
+import { AIRY_SPACE } from '@/components/ui-standard';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import type { PodRentals } from '@/hooks/usePodRentals';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -61,7 +62,7 @@ export function PodShopRentCard({
     ? title
     : t('venueRentals.guest.sheetTitle', { vars: { pod: podTitle } });
   return (
-    <SurfaceCard marginHorizontal={16} marginTop={20} gap={14} testID="pod-shop-rent">
+    <SurfaceCard marginHorizontal={AIRY_SPACE.gutter} gap={14} testID="pod-shop-rent">
       <XStack alignItems="center" justifyContent="space-between" gap={12}>
         <YStack flex={1}>
           <SectionHeader title={title} />

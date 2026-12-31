@@ -334,31 +334,6 @@ export function useHomeData({
       .slice(0, 10);
   }, [nearbyPods]);
 
-  const hostNameById = useMemo(() => {
-    const map = new Map<string, string>();
-    (data?.publicHosts ?? []).forEach((h: any) => {
-      if (h?.user_id && h.full_name) map.set(h.user_id, h.full_name);
-    });
-    return map;
-  }, [data?.publicHosts]);
-
-  // Stable identity: the pod-list page keys memos on this (a fresh closure per
-  // render would cancel its jump-correction timer on every parent re-render).
-  const hostNameOf = useCallback(
-    (p: any): string | null => {
-      if (Array.isArray(p.host_names) && p.host_names.length > 0) {
-        return p.host_names.join(', ');
-      }
-      const ids: string[] = p.pod_hosts_id ?? [];
-      for (const id of ids) {
-        const n = hostNameById.get(id);
-        if (n) return n;
-      }
-      return null;
-    },
-    [hostNameById]
-  );
-
   // The pod card's category chip (mock: "Sports" over the image) — the pod's
   // club's CATEGORY name, resolved through the same catalogue the vibe chips use.
   const clubCategoryNameById = useMemo(() => {
@@ -371,6 +346,14 @@ export function useHomeData({
     });
     return m;
   }, [data]);
+  // The same category whole, for its icon beside that name.
+  const categoryOf = useCallback(
+    (pod: any) => {
+      const club = (data?.clubs ?? []).find((c: any) => c.id === pod.club_id);
+      return (data?.categories ?? []).find((c: any) => c.id === club?.category_id) ?? null;
+    },
+    [data],
+  );
   const categoryLabelOf = useCallback(
     (p: any): string | null => clubCategoryNameById.get(p.club_id) ?? null,
     [clubCategoryNameById]
@@ -546,7 +529,7 @@ export function useHomeData({
     nearbyPods,
     ongoingPods,
     previousPods,
-    hostNameOf,
     categoryLabelOf,
+    categoryOf,
   };
 }

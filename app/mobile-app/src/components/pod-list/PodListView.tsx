@@ -15,7 +15,7 @@ import {
 import { AdCard } from '@/components/ads/AdCard';
 import { EmptyState } from '@/components/EmptyState';
 import { useScreenRefreshControl } from '@/components/PullToRefresh';
-import { PodCard } from '@/components/home/PodCard';
+import { POD_CARD_HEIGHT, PodCard } from '@/components/home/PodCard';
 import { PodListSearchRow } from '@/components/pod-list/PodListSearchRow';
 import { PodOrderingLink } from '@/components/pod-ordering/PodOrderingLink';
 import type { ActiveAd } from '@/hooks/useActiveAds';
@@ -23,9 +23,9 @@ import { useDetailNav } from '@/hooks/useDetailNav';
 import type { HomePod } from '@/hooks/useHomeFeed';
 import { useTranslation } from '@/hooks/useTranslation';
 
-const POD_HEIGHT = 230;
+const POD_HEIGHT = POD_CARD_HEIGHT;
 const AD_HEIGHT = 120;
-const GAP = 12;
+const GAP = 16;
 const LEAD = 16;
 const AD_EVERY = 4;
 /** Stable default so an ad-less list does not rebuild its rows every render. */

@@ -85,7 +85,7 @@ export default function PodActionPanel({
   if (isHost) {
     const hostingCaption = isExpired ? t('mweb.podDetails.youHosted') : t('mweb.podDetails.youreHosting');
     return (
-      <Stack direction="row" spacing={1.5} data-testid="pod-action-panel-host" sx={{ alignItems: 'center', pl: 1 }}>
+      <Stack direction="row" spacing={1.5} data-testid="pod-action-panel-host" sx={{ alignItems: 'center' }}>
         <BarLabel caption={hostingCaption} value={t('mweb.podDetails.yourPod')} />
         <DuncitButton
           variant="contained"
@@ -156,7 +156,7 @@ export default function PodActionPanel({
   const busy = isFree && joining;
 
   return (
-    <Stack direction="row" spacing={1.5} data-testid="pod-action-panel" sx={{ alignItems: 'center', pl: 1 }}>
+    <Stack direction="row" spacing={1.5} data-testid="pod-action-panel" sx={{ alignItems: 'center' }}>
       <BookingPriceLabel pod={pod} isFree={isFree} seats={seats} priceFormat={priceFormat} offer={smartIncentive} />
       <SeatPicker
         value={seats}

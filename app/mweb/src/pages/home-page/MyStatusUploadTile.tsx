@@ -66,7 +66,7 @@ export default function MyStatusUploadTile({ me, onView }: Readonly<Props>) {
           sx={{
             position: 'absolute',
             right: 3,
-            bottom: 17,
+            bottom: 22,
             // 24px: the smallest target WCAG 2.5.8 allows.
             width: 24,
             height: 24,
@@ -74,7 +74,7 @@ export default function MyStatusUploadTile({ me, onView }: Readonly<Props>) {
             bgcolor: 'primary.main',
             color: 'primary.contrastText',
             border: 2,
-            borderColor: 'background.paper',
+            borderColor: 'background.default',
             display: 'grid',
             placeItems: 'center',
             cursor: 'pointer',
@@ -88,10 +88,10 @@ export default function MyStatusUploadTile({ me, onView }: Readonly<Props>) {
         <Box
           sx={{
             position: 'absolute',
-            top: 4,
+            top: 0,
             left: 4,
-            width: 62,
-            height: 62,
+            width: 64,
+            height: 64,
             display: 'grid',
             placeItems: 'center',
             pointerEvents: 'none',
@@ -103,7 +103,7 @@ export default function MyStatusUploadTile({ me, onView }: Readonly<Props>) {
           <CircularProgress
             variant={progress > 0 ? 'determinate' : 'indeterminate'}
             value={progress}
-            size={62}
+            size={64}
             thickness={3}
             sx={{ color: 'common.white' }}
           />

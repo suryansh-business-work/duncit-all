@@ -1,17 +1,16 @@
-import type { ComponentType } from 'react';
+import { useEffect, type ComponentType } from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import { screenLayout } from '@/navigation/screenLayout';
 import { AccountScreen } from '@/screens/AccountScreen';
 import { ForgotPasswordScreen } from '@/screens/ForgotPasswordScreen';
+import { IntroScreen } from '@/screens/IntroScreen';
 import { LoginScreen } from '@/screens/LoginScreen';
 import { SignupScreen } from '@/screens/SignupScreen';
 import { useAuthStore } from '@/stores/auth.store';
-import {
-  AccessErrorScreen,
-  CheckingAccessScreen,
-  NoAccessScreen,
-} from '@studio/access/AccessStateScreens';
+import { useIntroStore } from '@/stores/intro.store';
+import { AccessErrorScreen, CheckingAccessScreen } from '@studio/access/AccessStateScreens';
+import { NoAccessScreen } from '@studio/access/NoAccessScreen';
 import { StudioAccessContext } from '@studio/access/StudioAccessContext';
 import { useStudioAccess } from '@studio/access/useStudioAccess';
 import { OpenAccountTab, OpenStudioTab } from '@studio/navigation/openTab';
@@ -19,7 +18,7 @@ import { stackGroup } from '@studio/navigation/stackGroup';
 import type { StudioStackParamList } from '@studio/navigation/StudioStackParamList';
 import { StudioTabs } from '@studio/navigation/StudioTabs';
 import { currentStudio } from '@studio/variant/currentStudio';
-import type { StudioVariant } from '@studio/variant/studioVariants';
+import type { StudioVariant } from '@/studio/variant/studioVariants';
 import { DeviceHome } from '@studio/venueSmart/device/DeviceHome';
 import { DEVICE_PAIRING_SCREENS } from '@studio/venueSmart/device/routes';
 import { useDeviceMode } from '@studio/venueSmart/device/useDeviceMode';
@@ -70,7 +69,7 @@ const studio = (
 /**
  * Signed in without access: who the app is for and the way to apply first,
  * then the member screens that way runs through (register a venue, the host
- * and club applications, Earn). "Home" and the studio routes come back here.
+ * and club applications, a brand's). "Home" and the studio routes come back here.
  */
 const noAccess = (
   <>
@@ -84,6 +83,7 @@ const noAccess = (
 const signIn = (
   <>
     <Stack.Screen name="Login" component={LoginScreen} />
+    <Stack.Screen name="Intro" component={IntroScreen} />
     <Stack.Screen name="Signup" component={SignupScreen} />
     <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
     {pairingScreensFor(currentStudio())}
@@ -123,11 +123,20 @@ export function StudioRootNavigator() {
   const token = useAuthStore((s) => s.token);
   const { ready, paired } = useDeviceMode(currentStudio());
   const { access, recheck } = useStudioAccess(paired ? null : token, currentStudio());
+  const introSeen = useIntroStore((s) => s.seen);
+  const markIntroSeen = useIntroStore((s) => s.markSeen);
+  // Somebody signed in, or a paired device, is no first visitor: leaving that lands on sign-in.
+  const known = Boolean(token) || paired;
+  useEffect(() => {
+    if (known) markIntroSeen();
+  }, [known, markIntroSeen]);
   // Nothing until the saved device session is read, so a counter tablet never flashes the sign-in.
   if (!ready) return null;
   return (
     <StudioAccessContext.Provider value={recheck}>
       <Stack.Navigator
+        // Getting started first, once per install (useStudioAppBoot waits for the stored answer).
+        initialRouteName={!known && introSeen === false ? 'Intro' : undefined}
         screenLayout={screenLayout}
         screenOptions={{ headerShown: false, animation: 'none' }}
       >

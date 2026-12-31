@@ -6,7 +6,7 @@ import { StudioEmailGateNotice } from '@/components/studio-options/StudioEmailGa
 import { StudioOptionsList } from '@/components/studio-options/StudioOptionsList';
 import { StudioSearchField } from '@/components/studio-options/StudioSearchField';
 import { StudioTabScreen } from '@studio/components/StudioTabScreen';
-import { useStudioAppMenu } from '@studio/studio/useStudioAppMenu';
+import { useStudioAppMenu } from '@/studio/menu/useStudioAppMenu';
 import { currentStudio } from '@studio/variant/currentStudio';
 
 /** The studio's options, grouped and searchable, with its email lock. */

@@ -1,11 +1,14 @@
 import { ScrollView, XStack, YStack } from 'tamagui';
 
 import { Skeleton } from '@/components/Skeleton/Skeleton';
-import { SkeletonCard } from '@/components/Skeleton/SkeletonCard';
 import { useLoadingRegion } from '@/components/Skeleton/useLoadingRegion';
+import { AIRY_SPACE, UI_SIZE } from '@/components/ui-standard/tokens';
 import { useBottomNavSpace } from '@/hooks/useBottomNavSpace';
 
-/** Loading placeholder for the home feed (status rail · chips · featured · club). */
+/** The round status tiles, then the rounded category tiles. */
+const ROWS = [32, 24];
+
+/** Loading placeholder for the home feed (search · status · categories · pods). */
 export function HomeSkeleton() {
   // Same reservation the loaded feed makes: this renders on the Home tab, where
   // the floating bottom nav overlays the scroll on top of the Android
@@ -14,28 +17,29 @@ export function HomeSkeleton() {
   const region = useLoadingRegion();
   return (
     <ScrollView showsVerticalScrollIndicator={false} testID="home-skeleton">
-      <YStack gap={20} paddingTop={12} paddingBottom={bottomSpace} {...region}>
-        <XStack gap={12} paddingHorizontal={16}>
-          {Array.from({ length: 6 }, (_, i) => `status-${i}`).map((key) => (
-            <YStack key={key} gap={6} alignItems="center">
-              <Skeleton width={64} height={64} radius={32} />
-              <Skeleton width={48} height={10} />
-            </YStack>
+      <YStack gap={AIRY_SPACE.section} paddingTop={8} paddingBottom={bottomSpace} {...region}>
+        <YStack gap={AIRY_SPACE.cluster}>
+          <YStack paddingHorizontal={AIRY_SPACE.gutter}>
+            <Skeleton width="100%" height={UI_SIZE.control} radius={999} />
+          </YStack>
+          {ROWS.map((radius) => (
+            <XStack key={radius} gap={AIRY_SPACE.title} paddingHorizontal={AIRY_SPACE.gutter}>
+              {Array.from({ length: 5 }, (_, i) => `tile-${i}`).map((key) => (
+                <YStack key={key} gap={8} alignItems="center">
+                  <Skeleton width={64} height={64} radius={radius} />
+                  <Skeleton width={48} height={10} />
+                </YStack>
+              ))}
+            </XStack>
           ))}
-        </XStack>
-        <XStack gap={8} paddingHorizontal={16}>
-          {Array.from({ length: 4 }, (_, i) => `chip-${i}`).map((key) => (
-            <Skeleton key={key} width={84} height={38} radius={999} />
-          ))}
-        </XStack>
-        <XStack gap={12} paddingHorizontal={16}>
-          {Array.from({ length: 2 }, (_, i) => `featured-${i}`).map((key) => (
-            <Skeleton key={key} width={280} height={200} radius={24} />
-          ))}
-        </XStack>
-        <YStack gap={12} paddingHorizontal={16}>
-          <Skeleton width="50%" height={18} />
-          <SkeletonCard height={130} />
+        </YStack>
+        <YStack gap={AIRY_SPACE.title} paddingLeft={AIRY_SPACE.gutter}>
+          <Skeleton width="50%" height={24} />
+          <XStack gap={AIRY_SPACE.title}>
+            {Array.from({ length: 2 }, (_, i) => `featured-${i}`).map((key) => (
+              <Skeleton key={key} width={304} height={288} radius={24} />
+            ))}
+          </XStack>
         </YStack>
       </YStack>
     </ScrollView>

@@ -45,7 +45,7 @@ function TabBadge({ count }: Readonly<{ count: number }>) {
 /**
  * Edge-to-edge flat surface tab bar — full width, no border radius, the active
  * tab in the coral accent. Light: no top line, a faint lift; dark: the card
- * hairline (`$cardBorder` is transparent in light), the shadow sinks into the
+ * hairline (`$cardBorder` is transparent), the shadow sinks into the
  * ground. Identical to mWeb's BottomNav. Used as React Navigation's custom
  * `tabBar`.
  *

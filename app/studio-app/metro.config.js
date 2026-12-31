@@ -63,8 +63,16 @@ const OVERRIDES = {
   '@/components/AppHeader': path.join(OWN_SRC, 'overrides/AppHeader.tsx'),
   // The member translator, with the sign-in screen's words in this app's own voice.
   '@/hooks/useTranslation': path.join(OWN_SRC, 'overrides/useTranslation.ts'),
-  // The member sign-in screens' hero: this app's picture slider (src/login).
-  '@/components/AuthBackground': path.join(OWN_SRC, 'login/index.ts'),
+  // The sign-in screens' background and the Getting started pictures: this app's own (Admin > Login Pages).
+  '@/components/AuthBackground/useAuthHeroMedia': path.join(
+    OWN_SRC,
+    'overrides/useAuthHeroMedia.ts',
+  ),
+  '@/screens/IntroScreen/useIntroSlides': path.join(OWN_SRC, 'overrides/useIntroSlides.ts'),
+  // Signing up reads as applying to this studio.
+  '@/hooks/useSignupWords': path.join(OWN_SRC, 'overrides/useSignupWords.ts'),
+  // Across the top of the sign-in screens: Venue Studio's "Use as a venue device".
+  '@/components/AuthTopEntry': path.join(OWN_SRC, 'overrides/AuthTopEntry.tsx'),
   // The member client, plus a paired venue device's session on Venue Smart calls.
   '@/services/graphql.client': path.join(OWN_SRC, 'overrides/graphql.client.ts'),
   // The owner's venues, or a paired venue device's one venue.

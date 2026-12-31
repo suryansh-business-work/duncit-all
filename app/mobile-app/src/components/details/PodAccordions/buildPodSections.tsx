@@ -2,16 +2,13 @@ import type { ComponentProps, ReactNode } from 'react';
 import type { MaterialIcons } from '@expo/vector-icons';
 import { Text } from 'tamagui';
 
-import type { PodDetail, PodPerson, PodSpotFill } from '@/hooks/useDetails';
+import type { PodDetail, PodPerson } from '@/hooks/useDetails';
 import type { useTranslation } from '@/hooks/useTranslation';
-import { podPhase } from '@duncit/utils';
 import { PodClubCard } from '@/components/details/PodClubCard';
 import { ViewClubButton } from '@/components/details/ViewClubButton';
 import { PodClubAdminsSection } from '@/components/details/PodClubAdminsSection';
 import {
   AboutSection,
-  AttendeesSection,
-  buildAttendeePeople,
   buildHostPeople,
   ChargesSection,
   ChipList,
@@ -23,6 +20,8 @@ import { PaymentDetails } from './PaymentDetails';
 type IconName = ComponentProps<typeof MaterialIcons>['name'];
 export interface Section {
   id: string;
+  /** Always open under its title, or a row that opens. */
+  row?: boolean;
   title: string;
   icon: IconName;
   content: ReactNode;
@@ -31,8 +30,6 @@ export interface Section {
 export interface PodSectionsArgs {
   pod: PodDetail;
   people: PodPerson[];
-  spotFills: PodSpotFill[];
-  seatsByUser?: Record<string, number>;
   categoryCrumbs: readonly string[];
   isFree: boolean;
   gstPct: number;
@@ -44,13 +41,11 @@ export interface PodSectionsArgs {
   t: ReturnType<typeof useTranslation>['t'];
 }
 
-/** The accordion sections for one pod, in display order; the optional ones
- * (terms, charges) only when the pod carries them. */
+/** The sections of one pod, in display order; the optional ones (offers, perks,
+ * terms, charges) only when the pod carries them. */
 export function buildPodSections({
   pod,
   people,
-  spotFills,
-  seatsByUser,
   categoryCrumbs,
   isFree,
   gstPct,
@@ -63,12 +58,6 @@ export function buildPodSections({
 }: PodSectionsArgs): Section[] {
   const charges = pod.place_charges ?? [];
   const terms = pod.payment_terms?.trim();
-  const attendeePeople = buildAttendeePeople(
-    people,
-    pod.pod_attendees,
-    pod.pod_hosts_id,
-    seatsByUser,
-  );
   const hostPeople = buildHostPeople(people, pod.pod_hosts_id);
   const list: Section[] = [
     {
@@ -76,6 +65,30 @@ export function buildPodSections({
       title: t('mweb.podDetails.sectionAbout'),
       icon: 'info',
       content: <AboutSection pod={pod} />,
+    },
+  ];
+  if (pod.what_this_pod_offers.length > 0) {
+    list.push({
+      id: 'offers',
+      title: t('mweb.podDetails.sectionOffers'),
+      icon: 'star',
+      content: <ChipList items={pod.what_this_pod_offers} tint={primary} />,
+    });
+  }
+  if (pod.available_perks.length > 0) {
+    list.push({
+      id: 'perks',
+      title: t('mweb.podDetails.sectionPerks'),
+      icon: 'card-giftcard',
+      content: <ChipList items={pod.available_perks} tint={success} />,
+    });
+  }
+  list.push(
+    {
+      id: 'hosts',
+      title: t('mweb.podDetails.sectionHosts'),
+      icon: 'person',
+      content: <HostsSection hosts={hostPeople} onOpenProfile={onOpenProfile} />,
     },
     {
       id: 'club',
@@ -88,58 +101,8 @@ export function buildPodSections({
       ),
     },
     {
-      id: 'clubAdmins',
-      title: t('mweb.podDetails.sectionClubAdmins'),
-      icon: 'admin-panel-settings',
-      content: <PodClubAdminsSection admins={pod.club?.club_admins ?? []} />,
-    },
-    {
-      id: 'offers',
-      title: t('mweb.podDetails.sectionOffers'),
-      icon: 'star',
-      content: (
-        <ChipList
-          items={pod.what_this_pod_offers}
-          emptyText={t('mweb.podDetails.offersEmpty')}
-          tint={primary}
-        />
-      ),
-    },
-    {
-      id: 'hosts',
-      title: t('mweb.podDetails.sectionHosts'),
-      icon: 'person',
-      content: <HostsSection hosts={hostPeople} onOpenProfile={onOpenProfile} />,
-    },
-    {
-      id: 'attendees',
-      title: t('mweb.podDetails.sectionAttendees'),
-      icon: 'groups',
-      content: (
-        <AttendeesSection
-          people={attendeePeople}
-          spots={pod.no_of_spots}
-          expired={podPhase(pod.pod_date_time, pod.pod_end_date_time) === 'PREVIOUS'}
-          spotFills={spotFills}
-          seatsTaken={pod.seats_taken ?? undefined}
-          onOpenProfile={onOpenProfile}
-        />
-      ),
-    },
-    {
-      id: 'perks',
-      title: t('mweb.podDetails.sectionPerks'),
-      icon: 'card-giftcard',
-      content: (
-        <ChipList
-          items={pod.available_perks}
-          emptyText={t('mweb.podDetails.perksEmpty')}
-          tint={success}
-        />
-      ),
-    },
-    {
       id: 'payment',
+      row: true,
       title: t('mweb.podDetails.sectionPayment'),
       icon: 'payments',
       content: (
@@ -152,10 +115,18 @@ export function buildPodSections({
         />
       ),
     },
-  ];
+    {
+      id: 'clubAdmins',
+      row: true,
+      title: t('mweb.podDetails.sectionClubAdmins'),
+      icon: 'admin-panel-settings',
+      content: <PodClubAdminsSection admins={pod.club?.club_admins ?? []} />,
+    },
+  );
   if (terms) {
     list.push({
       id: 'terms',
+      row: true,
       title: t('mweb.podDetails.sectionTerms'),
       icon: 'payment',
       content: (
@@ -168,6 +139,7 @@ export function buildPodSections({
   if (charges.length > 0) {
     list.push({
       id: 'charges',
+      row: true,
       title: t('mweb.podDetails.sectionCharges'),
       icon: 'receipt-long',
       content: <ChargesSection charges={charges} />,

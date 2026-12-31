@@ -1,6 +1,6 @@
 import { backoutAttemptsLeft as attemptsLeftFor } from '@duncit/utils';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
-import { Alert, Stack } from '@mui/material';
+import { Alert, Box, Stack } from '@mui/material';
 import { usePricing } from '../../hooks/usePricing';
 import { useTranslation } from '../../i18n/useTranslation';
 import { categoryPath } from '../../utils/category-match';
@@ -8,10 +8,12 @@ import PodHero from '../pod-details-page/PodHero';
 import PodOverview from '../pod-details-page/PodOverview';
 import StickyPodActionPanel from '../pod-details-page/StickyPodActionPanel';
 import PodDetailAccordions from '../pod-details-page/PodDetailAccordions';
+import PodGoingRow from '../../components/pod-details/PodGoingRow';
 import PodMapSection from '../../components/pod-details/PodMapSection';
 import PodSocialBar from '../pod-details-page/PodSocialBar';
 import ChatPreviewCard from '../../components/chat-preview/ChatPreviewCard';
 import PodChallengesSection from '../../components/pod-challenge/PodChallengesSection';
+import { AIRY } from '../../components/ui-standard';
 import AdSlot from '../../components/ads/AdSlot';
 import { useFeatureFlag } from '../../hooks/useFeatureFlag';
 import { useStudioMode } from '../../StudioModeContext';
@@ -88,71 +90,65 @@ export default function PodDetailsPage() {
 
   return (
     <Stack
-      spacing={2.5}
+      spacing={AIRY.section}
       data-testid="pod-details-screen"
       sx={{
-        pt: 0,
+        // Out of the shell's own padding: the cover is edge to edge, the rest
+        // sits on the 24px gutter.
+        mt: -2,
+        mx: -2,
+        px: AIRY.gutter,
         // Kept on the page, unlike the other surfaces: the shell already
-        // reserves the bottom bar, but StickyPodActionPanel floats a second
+        // reserves the bottom bar, but StickyPodActionPanel puts a second
         // fixed bar above it that only this page has to clear.
-        pb: 'calc(var(--duncit-bottom-nav-height, 72px) + env(safe-area-inset-bottom) + 24px)',
+        pb: 'calc(var(--duncit-bottom-nav-height, 72px) + env(safe-area-inset-bottom) + 48px)',
       }}
     >
-      <PodHero
-        media={pod.pod_images_and_videos ?? []}
-        title={pod.pod_title}
-        saved={actions.displaySaved}
-        saveLoading={actions.savePending}
-        onBack={() => navigate(-1)}
-        onToggleSave={actions.onToggleSave}
-        onShare={actions.onShare}
-      />
-
-      <PodOverview pod={pod} isFree={isFree} isHost={isPodHost} priceFormat={priceFormat} onAddStatus={() => openPodPicker(pod.id)} categoryCrumbs={clubCategoryCrumbs} isExpired={isExpired} />
-
-      {data?.me && <ScheduleChangeCard podId={pod.id} onAnswered={refetch} />}
+      <Stack useFlexGap spacing={AIRY.cluster}>
+        <Box sx={{ mx: -AIRY.gutter }}>
+          <PodHero
+            media={pod.pod_images_and_videos ?? []}
+            title={pod.pod_title}
+            saved={actions.displaySaved}
+            saveLoading={actions.savePending}
+            onBack={() => navigate(-1)}
+            onToggleSave={actions.onToggleSave}
+            onShare={actions.onShare}
+          />
+        </Box>
+        <PodOverview pod={pod} isFree={isFree} isHost={isPodHost} priceFormat={priceFormat} onAddStatus={() => openPodPicker(pod.id)} categoryCrumbs={clubCategoryCrumbs} />
+        {data?.me && <ScheduleChangeCard podId={pod.id} onAnswered={refetch} />}
+        <PodMapSection pod={pod} location={location} venue={venue} onJoinMeeting={onJoinMeeting}>
+          <PodGoingRow pod={pod} attendees={allPeople} spotFills={spotFillData?.podSpotFills ?? []} seatsByUser={seatsByUser} isExpired={isExpired} />
+        </PodMapSection>
+        <PodSocialBar
+          podId={pod.id}
+          initialLiked={!!pod.liked_by_me}
+          initialLikeCount={pod.like_count ?? 0}
+          initialCommentCount={pod.comment_count ?? 0}
+          viewerId={data?.me?.user_id ?? null}
+        />
+      </Stack>
 
       <PodChallengesSection podId={pod.id} />
 
-      <PodMapSection pod={pod} location={location} venue={venue} onJoinMeeting={onJoinMeeting} />
+      <PodDetailAccordions pod={pod} club={club} hosts={podHosts} isFree={isFree} priceCompute={priceCompute} categoryCrumbs={clubCategoryCrumbs}>
+        <PodCommerceSection
+          pod={pod}
+          priceFormat={priceFormat}
+          productSelection={productSelection}
+          showProducts={showProducts}
+          seats={actions.seats}
+          picks={rentalPicks}
+          joined={joined}
+          isExpired={isExpired}
+        />
+        {!isFree && !isExpired && <BookingTermsCard podId={pod.id} spotPrice={Number(pod.pod_amount)} currency={priceCurrency} />}
+      </PodDetailAccordions>
 
-      <PodSocialBar
-        podId={pod.id}
-        initialLiked={!!pod.liked_by_me}
-        initialLikeCount={pod.like_count ?? 0}
-        initialCommentCount={pod.comment_count ?? 0}
-        viewerId={data?.me?.user_id ?? null}
-      />
-
-      <AdSlot position="POD_DETAILS" variant="banner" />
-
-      <PodCommerceSection
-        pod={pod}
-        priceFormat={priceFormat}
-        productSelection={productSelection}
-        showProducts={showProducts}
-        seats={actions.seats}
-        picks={rentalPicks}
-        joined={joined}
-        isExpired={isExpired}
-      />
-
-      {!isFree && !isExpired && <BookingTermsCard podId={pod.id} spotPrice={Number(pod.pod_amount)} currency={priceCurrency} />}
-
-      <PodDetailAccordions
-        pod={pod}
-        club={club}
-        hosts={podHosts}
-        attendees={allPeople}
-        spotFills={spotFillData?.podSpotFills ?? []}
-        seatsByUser={seatsByUser}
-        isFree={isFree}
-        priceCompute={priceCompute}
-        categoryCrumbs={clubCategoryCrumbs}
-      />
-
-      <PodHashtagsAndSupport pod={pod} />
       <ChatPreviewCard kind="POD" id={pod.id} isExpired={isExpired} />
+      <AdSlot position="POD_DETAILS" variant="banner" />
+      <PodHashtagsAndSupport pod={pod} />
 
       <StickyPodActionPanel
         pod={pod}

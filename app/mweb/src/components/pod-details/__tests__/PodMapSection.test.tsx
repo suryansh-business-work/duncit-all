@@ -14,6 +14,7 @@
  * pincode on a pod in a different zone is worse than none: it is confidently
  * wrong, and it is what a maps app would take.
  */
+import { MockedProvider } from '@apollo/client/testing/react';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { fireEvent, render, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
@@ -74,6 +75,7 @@ const joinsWithLink = () => Promise.resolve(JOIN_URL);
 
 const section = (over: Record<string, unknown> = {}) =>
   render(
+    <MockedProvider mocks={[]}>
     <ThemeProvider theme={testTheme}>
       <MemoryRouter>
         <PodMapSection
@@ -85,6 +87,7 @@ const section = (over: Record<string, unknown> = {}) =>
         />
       </MemoryRouter>
     </ThemeProvider>
+    </MockedProvider>
   );
 
 describe('PodMapSection', () => {
@@ -125,6 +128,35 @@ describe('PodMapSection', () => {
     expect(container.textContent).not.toContain(', ,');
   });
 
+  it('keeps the map folded behind its link, and folds it back', () => {
+    const { getByTestId, queryByTestId } = section({ venue: null });
+    const link = getByTestId('pod-map-toggle');
+    expect(queryByTestId('map')).toBeNull();
+    fireEvent.click(link);
+    expect(queryByTestId('map')).not.toBeNull();
+    expect(link.getAttribute('aria-expanded')).toBe('true');
+    fireEvent.click(link);
+    expect(queryByTestId('map')).toBeNull();
+  });
+
+  it("maps the venue itself when there is one, and links to its page", () => {
+    const { getByTestId, container } = section();
+    expect(getByTestId('pod-venue-details').getAttribute('href')).toContain('venue-1');
+    fireEvent.click(getByTestId('pod-map-toggle'));
+    expect(container.querySelector('iframe')?.getAttribute('src')).toContain('Church');
+  });
+
+  it('has no map to offer for a pod with no place yet', () => {
+    const { queryByTestId, getByTestId } = section({ venue: null, location: null });
+    expect(getByTestId('pod-schedule-place').textContent).toBe('—');
+    expect(queryByTestId('pod-map-toggle')).toBeNull();
+  });
+
+  it('ends with the row the page hands it', () => {
+    const { getByTestId } = section({ children: <i data-testid="going" /> });
+    expect(getByTestId('pod-schedule').contains(getByTestId('going'))).toBe(true);
+  });
+
   it('falls back to the city when the pod has no venue attached', () => {
     const { container } = section({ venue: null });
 
@@ -139,6 +171,7 @@ describe('PodMapSection', () => {
 
   it('takes the pincode from the pod ZONE before the city', () => {
     const { container } = section({ venue: null });
+    fireEvent.click(container.querySelector('[data-testid="pod-map-toggle"]')!);
 
     // A city pincode on a pod in another zone is confidently wrong, and it is
     // what a maps app would take.
@@ -149,6 +182,7 @@ describe('PodMapSection', () => {
 
   it('falls back to the city pincode for a pod in no zone', () => {
     const { container } = section({ venue: null, pod: pod({ zone_name: '' }) });
+    fireEvent.click(container.querySelector('[data-testid="pod-map-toggle"]')!);
 
     expect(container.querySelector('[data-testid="map"]')?.getAttribute('data-pincode')).toBe(
       '560000'
@@ -157,6 +191,7 @@ describe('PodMapSection', () => {
 
   it('falls back to the city pincode for a zone the city does not list', () => {
     const { container } = section({ venue: null, pod: pod({ zone_name: 'Atlantis' }) });
+    fireEvent.click(container.querySelector('[data-testid="pod-map-toggle"]')!);
 
     expect(container.querySelector('[data-testid="map"]')?.getAttribute('data-pincode')).toBe(
       '560000'

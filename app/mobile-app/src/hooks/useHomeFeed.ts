@@ -217,6 +217,10 @@ function deriveHome(
   });
   const categoryLabelOf = (p: HomePod): string | null =>
     clubCategoryNameById.get(p.club_id) ?? null;
+  // The same category's id and admin icon, for the picture beside that name.
+  const categoryIdByClub = new Map(clubs.map((club) => [club.id, club.category_id]));
+  const categoryOf = (p: HomePod) =>
+    data?.categories.find((c) => c.id === categoryIdByClub.get(p.club_id)) ?? null;
 
   return {
     categoryChips,
@@ -230,6 +234,7 @@ function deriveHome(
     nearbyPods,
     totalPods: nearbyPods.length,
     categoryLabelOf,
+    categoryOf,
   };
 }
 

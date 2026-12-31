@@ -64,7 +64,6 @@ export function ClubDetailsScreen() {
   const content = club ? (
     <RefreshScrollView flex={1} contentContainerStyle={{ paddingBottom: bottomInset + 16 }}>
       <DetailHero
-        fullBleed
         media={club.club_feature_images_and_videos}
         onBack={goBack}
         placeholder={<MaterialIcons name="groups" size={72} color={brand} />}

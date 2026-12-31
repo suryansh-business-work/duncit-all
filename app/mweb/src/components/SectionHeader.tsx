@@ -49,6 +49,7 @@ export default function SectionHeader({
             gap: 0.25,
             borderRadius: 1,
             color: 'accent.main',
+            fontFamily: 'inherit',
             fontSize: 14,
             fontWeight: 600,
             '&:focus-visible': { outline: `2px solid ${theme.palette.primary.main}`, outlineOffset: 2 },

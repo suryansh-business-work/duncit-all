@@ -44,7 +44,7 @@ export function QuickTile({
   const { t } = useTranslation();
   const { accent, onPrimary } = useThemeColors();
   const unread = badgeCount && badgeCount > 0 ? badgeCount : 0;
-  // Earn with Duncit stands out: the animated brand gradient behind it.
+  // Earn with Duncit stands out: the brand colour behind it.
   const featured = tile.key === FEATURED_QUICK_ACCESS;
   return (
     <YStack
@@ -75,6 +75,7 @@ export function QuickTile({
         fontSize={12}
         fontWeight="600"
         color={featured ? '$onPrimary' : '$color'}
+        zIndex={1}
       >
         {tile.label}
       </Text>

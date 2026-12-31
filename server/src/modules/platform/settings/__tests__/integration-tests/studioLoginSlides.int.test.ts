@@ -126,3 +126,58 @@ describe('Studio login slides', () => {
     await expect(read('VENUE')).resolves.toEqual({ app: 'VENUE', image_urls: ['https://cdn.duncit.com/t.jpg'] });
   });
 });
+
+describe('Studio login background', () => {
+  const background = (app: string) => settingsResolvers.Query.studioLoginBackground({}, { app } as never);
+  const put = (app: string, input: object, ctx: GraphQLContext = admin) =>
+    settingsResolvers.Mutation.updateStudioLoginBackground({}, { app, input } as never, ctx);
+  const OFF = {
+    login_background_image_enabled: false,
+    login_background_image_url: '',
+    login_background_video_enabled: false,
+    login_background_video_url: '',
+  };
+  const PICTURE = { ...OFF, login_background_image_enabled: true, login_background_image_url: 'https://cdn.duncit.com/venue.jpg' };
+
+  beforeEach(async () => {
+    await BrandingModel.deleteMany({});
+  });
+
+  it('is off and blank before anything is saved', async () => {
+    await expect(background('VENUE')).resolves.toEqual({ app: 'VENUE', ...OFF });
+  });
+
+  it('is saved per app, trimmed, apart from the member app’s and from the slides', async () => {
+    await BrandingModel.create({ singleton_key: 'branding', login_background_image_url: 'https://cdn.duncit.com/member.jpg' });
+    await save('VENUE', ['https://cdn.duncit.com/slide.jpg']);
+    await put('VENUE', { ...PICTURE, login_background_image_url: ' https://cdn.duncit.com/venue.jpg ' });
+    await expect(background('VENUE')).resolves.toEqual({ app: 'VENUE', ...PICTURE });
+    await expect(background('HOST')).resolves.toEqual({ app: 'HOST', ...OFF });
+    await expect(read('VENUE')).resolves.toHaveProperty('image_urls', ['https://cdn.duncit.com/slide.jpg']);
+    const doc = await BrandingModel.findOne({ singleton_key: 'branding' }).lean();
+    expect(doc?.login_background_image_url).toBe('https://cdn.duncit.com/member.jpg');
+  });
+
+  it('keeps an asset whose switch is turned off', async () => {
+    await put('GIG', PICTURE);
+    await put('GIG', { ...PICTURE, login_background_image_enabled: false });
+    await expect(background('GIG')).resolves.toMatchObject({
+      login_background_image_enabled: false,
+      login_background_image_url: 'https://cdn.duncit.com/venue.jpg',
+    });
+  });
+
+  it.each(['login_background_image_url', 'login_background_video_url'])('refuses an insecure %s', async (field) => {
+    const error = await rejection(() => put('CLUB', { ...OFF, [field]: 'http://cdn.duncit.com/a' }));
+    expect(error.extensions.code).toBe('BAD_USER_INPUT');
+    await expect(background('CLUB')).resolves.toEqual({ app: 'CLUB', ...OFF });
+  });
+
+  it('refuses an app that is no studio app, and anybody but a platform admin', async () => {
+    expect((await rejection(() => background('DUNCIT'))).extensions.code).toBe('BAD_USER_INPUT');
+    expect((await rejection(() => put('CRM', PICTURE))).extensions.code).toBe('BAD_USER_INPUT');
+    await rejection(() => put('BRAND', PICTURE, ctxAs('ECOMM_MANAGER')));
+    await rejection(() => put('BRAND', PICTURE, anonymous));
+    await expect(background('BRAND')).resolves.toEqual({ app: 'BRAND', ...OFF });
+  });
+});

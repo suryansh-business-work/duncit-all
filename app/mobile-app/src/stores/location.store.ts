@@ -42,6 +42,9 @@ interface LocationState {
   clear: () => void;
 }
 
+// Shared by callers that ask while a load is under way, so all of them wait for it.
+let inFlight: Promise<void> | null = null;
+
 /** Active locations + the user's selected city/zone (shared across the app). */
 export const useLocationStore = create<LocationState>((set, get) => ({
   isLoading: false,
@@ -69,13 +72,19 @@ export const useLocationStore = create<LocationState>((set, get) => ({
   clear: () =>
     set({ selectedId: '', zoneName: '', cityLabel: '', countryCode: '', countryName: '' }),
   fetch: async () => {
-    if (get().isLoading || get().data) return;
-    set({ isLoading: true, error: undefined });
-    try {
-      const data = await graphqlRequest(LocationsDocument, undefined, { auth: true });
-      set({ data, isLoading: false });
-    } catch (error) {
-      set({ error, isLoading: false });
-    }
+    if (get().data) return;
+    const load = async () => {
+      set({ isLoading: true, error: undefined });
+      try {
+        const data = await graphqlRequest(LocationsDocument, undefined, { auth: true });
+        set({ data, isLoading: false });
+      } catch (error) {
+        set({ error, isLoading: false });
+      }
+    };
+    inFlight ??= load().finally(() => {
+      inFlight = null;
+    });
+    await inFlight;
   },
 }));

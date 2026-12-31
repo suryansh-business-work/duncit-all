@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
 import { Alert, Card, CardContent, Skeleton, Snackbar, Typography } from '@mui/material';
-import { fromStudioLoginSlideUrls, toStudioLoginSlideUrls, type StudioLoginSlidesValues } from '@duncit/forms/schemas';
+import { MEMBER_INTRO_SLIDES_MAX, fromStudioLoginSlideUrls, toStudioLoginSlideUrls, type StudioLoginSlidesValues } from '@duncit/forms/schemas';
 import { createLogger } from '@duncit/logs';
 import { parseApiError } from '@duncit/utils';
 import { useTranslation } from '@duncit/shell';
@@ -11,7 +11,7 @@ import { STUDIO_LOGIN_SLIDES, UPDATE_STUDIO_LOGIN_SLIDES, type StudioLoginSlides
 
 const logger = createLogger('portal', 'admin');
 
-/** Admin > Login Pages > a studio app: the pictures sliding across the top of its sign-in screen. */
+/** Admin > Login Pages > a studio app: the pictures behind its three Getting started slides. */
 export default function StudioLoginPage({ app, name }: Readonly<{ app: StudioLoginApp; name: string }>) {
   const { t } = useTranslation();
   const variables = { app };
@@ -43,6 +43,7 @@ export default function StudioLoginPage({ app, name }: Readonly<{ app: StudioLog
         <StudioLoginForm
           intro={t('admin.loginPages.studioIntro', { vars: { app: name } })}
           emptyText={t('admin.loginPages.usingDefaults')}
+          max={MEMBER_INTRO_SLIDES_MAX}
           initialValues={initialValues}
           saving={saveState.loading}
           error={saveError}

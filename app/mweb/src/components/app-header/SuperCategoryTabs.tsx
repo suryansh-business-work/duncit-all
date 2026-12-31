@@ -3,6 +3,7 @@ import { useLocation } from 'react-router';
 import { APP_SHELL_MAX_WIDTH } from '../../app/appLayout';
 import GroupsRoundedIcon from '@mui/icons-material/GroupsRounded';
 import PetsRoundedIcon from '@mui/icons-material/PetsRounded';
+import SuperCategoryHeading from './SuperCategoryHeading';
 import { renderSuperCategoryMark } from './superCategoryIcon';
 
 /** The glyph when the admin set no icon: a paw for a pet category, people otherwise (native's fallbackGlyph). */
@@ -52,6 +53,8 @@ interface Props {
   superCats: ReadonlyArray<SuperCategoryTab>;
   value: string;
   onChange: (slug: string) => void;
+  /** Home: the names alone, big, as the page's heading. */
+  large?: boolean;
 }
 
 /**
@@ -60,7 +63,7 @@ interface Props {
  * filled green. Same value/onChange contract as before; names and icons stay
  * admin-managed. Native twin: components/SuperCategoryTabs.
  */
-export default function SuperCategoryTabs({ loading, superCats, value, onChange }: Readonly<Props>) {
+export default function SuperCategoryTabs({ loading, superCats, value, onChange, large = false }: Readonly<Props>) {
   const { pathname } = useLocation();
 
   if (!FILTER_PATHS.has(pathname)) return null;
@@ -73,6 +76,7 @@ export default function SuperCategoryTabs({ loading, superCats, value, onChange 
     );
   }
   if (superCats.length === 0) return null;
+  if (large) return <SuperCategoryHeading superCats={superCats} value={value} onChange={onChange} />;
 
   return (
     <Box data-testid="super-cat-tabs" sx={WRAP_SX}>

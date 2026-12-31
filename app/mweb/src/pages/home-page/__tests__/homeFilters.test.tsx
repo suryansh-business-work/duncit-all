@@ -12,9 +12,10 @@ import { fallbackT } from '../../../i18n/fallback';
 const h = vi.hoisted(() => ({ openPod: vi.fn() }));
 
 vi.mock('../../../lib/open-pod', () => ({ openPod: h.openPod }));
-vi.mock('../PodCard', () => ({
-  default: (p: { pod: { id: string }; hostName: string | null; onOpen: () => void }) => (
-    <button data-testid={`pod-${p.pod.id}`} data-host={p.hostName ?? ''} onClick={p.onOpen} />
+vi.mock('../PreviousPodCard', () => ({
+  PREVIOUS_CARD_WIDTH: 152,
+  default: (p: { pod: { id: string }; onOpen: () => void }) => (
+    <button data-testid={`pod-${p.pod.id}`} onClick={p.onOpen} />
   ),
 }));
 
@@ -117,7 +118,7 @@ describe('FilterMenu', () => {
 
   it('counts the active filters in the trigger name and resets them all', async () => {
     const props = barProps({ categoryId: 'cat1', priceFilter: 'PAID', dateFilter: 'TODAY', sortBy: 'PRICE_ASC' });
-    render(<FilterMenu {...props} round />);
+    render(<FilterMenu {...props} inline />);
     expect(screen.getByTestId('home-filter-button')).toHaveAccessibleName(fallbackT('mweb.a11y.openFiltersActive', { vars: { count: 4 } }));
     fireEvent.click(screen.getByTestId('home-filter-button'));
     fireEvent.click(await screen.findByTestId('home-filter-reset'));
@@ -148,7 +149,7 @@ describe('FilterMenu', () => {
     const { unmount } = render(<FilterMenu {...barProps()} disabled />);
     expect(screen.getByTestId('home-filter-button')).toBeDisabled();
     unmount();
-    render(<FilterMenu {...barProps()} disabled round />);
+    render(<FilterMenu {...barProps()} disabled inline />);
     expect(screen.getByTestId('home-filter-button')).toBeDisabled();
   });
 });
@@ -186,14 +187,13 @@ describe('PreviousPodsRail', () => {
   const pods = (n: number) => Array.from({ length: n }, (_, i) => ({ id: `p${i}`, pod_id: `s${i}`, club_slug: 'c' }));
 
   it('is hidden with no past pods', () => {
-    const { container } = inRouter(<PreviousPodsRail pods={[]} hostNameOf={() => null} filtered={false} />);
-    expect(container.querySelector('[data-testid="previous-pods-rail"]')).toBeNull();
+    const { container } = inRouter(<PreviousPodsRail pods={[]} filtered={false} />);
+    expect(container.querySelector('[data-testid="previous-pods"]')).toBeNull();
   });
 
-  it('lists the pods with their hosts, opens one, and links to the full page', () => {
-    inRouter(<PreviousPodsRail pods={pods(2)} hostNameOf={(p) => (p.id === 'p0' ? 'Asha' : null)} filtered={false} />);
-    expect(screen.getByTestId('pod-p0')).toHaveAttribute('data-host', 'Asha');
-    expect(screen.getByTestId('pod-p1')).toHaveAttribute('data-host', '');
+  it('lists the pods, opens one, and links to the full page', () => {
+    inRouter(<PreviousPodsRail pods={pods(2)} filtered={false} />);
+    expect(screen.getAllByTestId(/^pod-p/)).toHaveLength(2);
     fireEvent.click(screen.getByTestId('pod-p1'));
     expect(h.openPod).toHaveBeenCalledWith(expect.any(Function), expect.objectContaining({ id: 'p1' }));
     expect(screen.queryByTestId('see-all-card')).not.toBeInTheDocument();
@@ -202,7 +202,7 @@ describe('PreviousPodsRail', () => {
   });
 
   it('caps the rail at ten and continues on the full page right after the last pod', () => {
-    inRouter(<PreviousPodsRail pods={pods(13)} hostNameOf={() => null} filtered={false} />);
+    inRouter(<PreviousPodsRail pods={pods(13)} filtered={false} />);
     expect(screen.getAllByTestId(/^pod-p/)).toHaveLength(10);
     expect(screen.getByTestId('see-all-card')).toHaveTextContent('3');
     fireEvent.click(screen.getByTestId('see-all-card'));
@@ -210,7 +210,7 @@ describe('PreviousPodsRail', () => {
   });
 
   it('drops the count and the jump when a filter narrows the rail', () => {
-    inRouter(<PreviousPodsRail pods={pods(13)} hostNameOf={() => null} filtered />);
+    inRouter(<PreviousPodsRail pods={pods(13)} filtered />);
     fireEvent.click(screen.getByTestId('see-all-card'));
     expect(screen.getByTestId('where')).toHaveTextContent(/^\/previous-pods$/);
   });

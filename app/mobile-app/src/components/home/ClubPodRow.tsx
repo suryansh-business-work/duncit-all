@@ -1,0 +1,49 @@
+import { Text, XStack, YStack } from 'tamagui';
+import { PRESS_STYLE } from '@duncit/buttons-native';
+
+import { AppImage } from '@/components/AppImage';
+import { DateBlock } from '@/components/ui-standard';
+import type { HomePod } from '@/hooks/useHomeFeed';
+import { useTranslation } from '@/hooks/useTranslation';
+import { podCardText } from '@/utils/pod-card-text';
+import { podImageUrl } from '@/utils/pod-format';
+import { imageSourceUrl, isVideoUrl } from '@duncit/utils';
+
+/** A thumbnail's widest render in device pixels. */
+const THUMB_WIDTH = 160;
+
+/** One pod inside a club's card: the date block, the title over the time and
+ * price, and its photo. mWeb twin: home-page/ClubPodRow. */
+export function ClubPodRow({ pod, onPress }: Readonly<{ pod: HomePod; onPress: () => void }>) {
+  const { t } = useTranslation();
+  const text = podCardText(pod, t);
+  const stored = podImageUrl(pod);
+  const image = stored && !isVideoUrl(stored) ? imageSourceUrl(stored, THUMB_WIDTH) : null;
+  return (
+    <XStack
+      testID={`pod-card-${pod.pod_id}`}
+      role="button"
+      aria-label={text.label}
+      tabIndex={0}
+      onPress={onPress}
+      height={72}
+      alignItems="center"
+      gap={12}
+      paddingHorizontal={16}
+      pressStyle={PRESS_STYLE.row}
+    >
+      <DateBlock day={text.day} month={text.month} />
+      <YStack flex={1} minWidth={0}>
+        <Text fontSize={15} lineHeight={24} fontWeight="600" color="$color" numberOfLines={1}>
+          {pod.pod_title}
+        </Text>
+        <Text fontSize={13} lineHeight={20} color="$muted" numberOfLines={1}>
+          {[text.timeText, text.priceText].filter(Boolean).join(' · ')}
+        </Text>
+      </YStack>
+      {image ? (
+        <AppImage source={{ uri: image }} style={{ width: 48, height: 48, borderRadius: 12 }} />
+      ) : null}
+    </XStack>
+  );
+}

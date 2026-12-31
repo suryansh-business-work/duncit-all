@@ -3,7 +3,7 @@ import { fireEvent, screen } from '@testing-library/react-native';
 import { STUDIO_SHARED_SECTIONS, type StudioOptionItem } from '@duncit/utils';
 
 import { renderWithProviders } from '@/utils/test-utils';
-import { STUDIO_VARIANTS } from '@studio/variant/studioVariants';
+import { STUDIO_VARIANTS } from '@/studio/variant/studioVariants';
 import { GigDashboardBody } from '../GigDashboardBody';
 
 const mockDispatch = jest.fn();

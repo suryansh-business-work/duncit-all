@@ -4,6 +4,8 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react-nativ
 import { MapEmbed } from '@/components/MapEmbed';
 import { PodClubCard } from '@/components/details/PodClubCard';
 import { PodInfo } from '@/components/details/PodInfo';
+import { PodQuickStats } from '@/components/details/PodQuickStats';
+import { BarLabel } from '@/components/details/BarLabel';
 import { PodSchedule } from '@/components/details/PodSchedule';
 import { PodShop } from '@/components/details/PodShop';
 import { PodSocialBar } from '@/components/details/PodSocialBar';
@@ -36,7 +38,7 @@ const overviewPod = {
 };
 
 describe('PodInfo', () => {
-  it('renders the overview card with countdown + spots-left chip', () => {
+  it('renders the title, the host, the category and the fact chips', () => {
     renderWithProviders(
       <PodInfo pod={overviewPod as never} categoryCrumbs={['Sports', 'Racquet', 'Badminton']} />,
     );
@@ -52,33 +54,9 @@ describe('PodInfo', () => {
     expect(screen.getByTestId('pod-info-mode-chip')).toHaveTextContent('Physical');
     expect(screen.getByTestId('pod-info-time-chip')).toHaveTextContent('Pod expired');
     expect(screen.queryByText('8 views')).toBeNull();
-    // 2 of 4 spots taken → 2 people in, 2 spots left.
-    expect(screen.getByTestId('pod-info-attendees-stat')).toHaveTextContent('People in2');
-    expect(screen.getByTestId('pod-info-spots-left-stat')).toHaveTextContent(/2$/);
   });
 
-  it('says how many joined, out of the capacity, once the pod is over', () => {
-    const pod = { ...overviewPod, pod_attendees: ['u1'], no_of_spots: 15 } as never;
-    renderWithProviders(<PodInfo pod={pod} categoryCrumbs={[]} isExpired />);
-    expect(screen.getByTestId('pod-info-joined-stat')).toHaveTextContent('Joined1 of 15');
-    expect(screen.queryByTestId('pod-info-attendees-stat')).toBeNull();
-    expect(screen.queryByTestId('pod-info-spots-left-stat')).toBeNull();
-    // Nobody is checked in here, so the word is never "attended".
-    expect(screen.queryByText(/attended/i)).toBeNull();
-  });
-
-  it('never claims a capacity smaller than the seats taken, nor one the pod did not have', () => {
-    const crowded = { ...overviewPod, no_of_spots: 4, seats_taken: 6 } as never;
-    const { rerender } = renderWithProviders(
-      <PodInfo pod={crowded} categoryCrumbs={[]} isExpired />,
-    );
-    expect(screen.getByTestId('pod-info-joined-stat')).toHaveTextContent('Joined6 of 6');
-    const uncapped = { ...overviewPod, no_of_spots: 0 } as never;
-    rerender(<PodInfo pod={uncapped} categoryCrumbs={[]} isExpired />);
-    expect(screen.getByTestId('pod-info-joined-stat')).toHaveTextContent('Joined2');
-  });
-
-  it('handles free + host-less + spots-less pods with a future date', () => {
+  it('handles free + host-less pods with a future date', () => {
     const pod = {
       ...overviewPod,
       host_names: [],
@@ -90,7 +68,37 @@ describe('PodInfo', () => {
     expect(screen.getByText('Free')).toBeOnTheScreen();
     expect(screen.queryByText(/Hosted by/)).toBeNull();
     expect(screen.getByText('5 days remaining')).toBeOnTheScreen();
-    expect(screen.queryByText(/spots left/)).toBeNull();
+  });
+});
+
+describe('PodQuickStats', () => {
+  it('says who is going and the spots left, one of them in the singular', () => {
+    const { rerender } = renderWithProviders(<PodQuickStats spotsTaken={2} spotsTotal={6} />);
+    expect(screen.getByTestId('pod-info-attendees-stat')).toHaveTextContent('2 going · ');
+    expect(screen.getByTestId('pod-info-spots-left-stat')).toHaveTextContent('4 spots left');
+    rerender(<PodQuickStats spotsTaken={5} spotsTotal={6} />);
+    expect(screen.getByTestId('pod-info-spots-left-stat')).toHaveTextContent('1 spot left');
+  });
+
+  it('claims no spots for a pod with no limit', () => {
+    renderWithProviders(<PodQuickStats spotsTaken={3} spotsTotal={0} />);
+    expect(screen.getByTestId('pod-info-attendees-stat')).toHaveTextContent('3 going');
+    expect(screen.queryByTestId('pod-info-spots-left-stat')).toBeNull();
+  });
+
+  it('says how many joined, out of the capacity, once the pod is over', () => {
+    const { rerender } = renderWithProviders(
+      <PodQuickStats spotsTaken={1} spotsTotal={15} isExpired />,
+    );
+    expect(screen.getByTestId('pod-info-joined-stat')).toHaveTextContent('Joined 1 of 15');
+    expect(screen.queryByTestId('pod-info-spots-left-stat')).toBeNull();
+    // Nobody is checked in here, so the word is never "attended".
+    expect(screen.queryByText(/attended/i)).toBeNull();
+    // Never a capacity smaller than the seats taken, nor one the pod did not have.
+    rerender(<PodQuickStats spotsTaken={6} spotsTotal={4} isExpired />);
+    expect(screen.getByTestId('pod-info-joined-stat')).toHaveTextContent('Joined 6 of 6');
+    rerender(<PodQuickStats spotsTaken={2} spotsTotal={0} isExpired />);
+    expect(screen.getByTestId('pod-info-joined-stat')).toHaveTextContent('Joined 2');
   });
 });
 
@@ -114,11 +122,13 @@ describe('PodSchedule', () => {
         pod={pod}
         venue={null}
         location={null}
+        onOpenVenue={jest.fn()}
         onJoinMeeting={() => Promise.resolve('https://meet.example')}
       />,
     );
+    expect(screen.getByTestId('pod-schedule-date')).toHaveTextContent(/ · Ends 09:00 PM$/);
     // A virtual pod shows how to join instead of a place + map.
-    expect(screen.queryByTestId('pod-map')).toBeNull();
+    expect(screen.queryByTestId('pod-map-toggle')).toBeNull();
     expect(screen.queryByTestId('pod-venue-details')).toBeNull();
     expect(screen.getByText('Google Meet')).toBeOnTheScreen();
     expect(screen.getByText('Bring a mic')).toBeOnTheScreen();
@@ -138,7 +148,13 @@ describe('PodSchedule', () => {
       zone_name: null,
     } as never;
     renderWithProviders(
-      <PodSchedule pod={pod} venue={null} location={null} onJoinMeeting={neverJoined} />,
+      <PodSchedule
+        pod={pod}
+        venue={null}
+        location={null}
+        onOpenVenue={jest.fn()}
+        onJoinMeeting={neverJoined}
+      />,
     );
     expect(screen.getByText('Online')).toBeOnTheScreen();
     expect(
@@ -176,9 +192,18 @@ describe('PodSchedule', () => {
         onJoinMeeting={neverJoined}
       />,
     );
-    // The place row reads the venue's full address, empty parts skipped.
-    expect(screen.getByText('Hall, A1, Loc, City, ST, 12345, IN')).toBeOnTheScreen();
+    // The place row reads the venue's name, then its address, empty parts skipped.
+    expect(screen.getByText('Hall')).toBeOnTheScreen();
+    expect(screen.getByText('A1, Loc, City, ST, 12345, IN')).toBeOnTheScreen();
+    // The day, then the whole date; no end is claimed for a pod that names none.
+    expect(screen.getByText('Tuesday, 07:00 PM')).toBeOnTheScreen();
+    expect(screen.getByTestId('pod-schedule-date')).not.toHaveTextContent(/Ends/);
+    // The map folds out of the row, and folds back.
+    expect(screen.queryByTestId('pod-map')).toBeNull();
+    fireEvent.press(screen.getByTestId('pod-map-toggle'));
     expect(screen.getByTestId('pod-map')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('pod-map-toggle'));
+    expect(screen.queryByTestId('pod-map')).toBeNull();
     fireEvent.press(screen.getByTestId('pod-venue-details'));
     expect(onOpenVenue).toHaveBeenCalledWith('v1');
   });
@@ -192,12 +217,26 @@ describe('PodSchedule', () => {
     } as never;
     const withLoc = { pod_mode: 'PHYSICAL', pod_date_time: null, zone_name: 'Z' } as never;
     const { rerender } = renderWithProviders(
-      <PodSchedule pod={withLoc} venue={null} location={location} onJoinMeeting={neverJoined} />,
+      <PodSchedule
+        pod={withLoc}
+        venue={null}
+        location={location}
+        onOpenVenue={jest.fn()}
+        onJoinMeeting={neverJoined}
+      />,
     );
     expect(screen.getByText('Town')).toBeOnTheScreen();
 
     const bare = { pod_mode: 'PHYSICAL', pod_date_time: null, zone_name: null } as never;
-    rerender(<PodSchedule pod={bare} venue={null} location={null} onJoinMeeting={neverJoined} />);
+    rerender(
+      <PodSchedule
+        pod={bare}
+        venue={null}
+        location={null}
+        onOpenVenue={jest.fn()}
+        onJoinMeeting={neverJoined}
+      />,
+    );
     expect(screen.getByText('—')).toBeOnTheScreen();
   });
 });
@@ -394,6 +433,15 @@ describe('PodShop', () => {
     expect(screen.getByText('2 products selected')).toBeOnTheScreen();
   });
 
+  it('drops its own title and card inside the Pod Shop | Pod Rent card', () => {
+    renderWithProviders(
+      <PodShop pod={podWith()} selectedProducts={{}} onSelectionChange={jest.fn()} embedded />,
+    );
+    expect(screen.queryByText('Pod Shop')).toBeNull();
+    expect(screen.getByTestId('pod-shop')).toHaveStyle({ marginLeft: 0, paddingTop: 0 });
+    expect(screen.getByText('Tee')).toBeOnTheScreen();
+  });
+
   it('shows the empty state when there are no products', () => {
     const pod = { products_enabled: false, product_requests: [] } as never;
     renderWithProviders(<PodShop pod={pod} selectedProducts={{}} onSelectionChange={jest.fn()} />);
@@ -465,6 +513,41 @@ describe('PodShop', () => {
   });
 });
 
+describe('BarLabel', () => {
+  it('stands on its value alone when there is nothing to say above it', () => {
+    renderWithProviders(<BarLabel value="Your pod" valueTestID="bar-value" />);
+    expect(screen.getByTestId('bar-value')).toHaveTextContent('Your pod');
+    expect(screen.queryByText('Price')).toBeNull();
+  });
+
+  it('lets a price with venue charges wrap to a second line, a title never', () => {
+    renderWithProviders(
+      <>
+        <BarLabel caption="Price" value="₹499 + ₹100" emphasis="price" valueTestID="bar-price" />
+        <BarLabel value="Booked" valueTestID="bar-title" />
+      </>,
+    );
+    expect(screen.getByTestId('bar-price').props.numberOfLines).toBe(2);
+    expect(screen.getByTestId('bar-title').props.numberOfLines).toBe(1);
+  });
+});
+
+describe('PodSchedule without a map', () => {
+  it('offers no Map link when there is no place to look up', () => {
+    const pod = { pod_mode: 'PHYSICAL', pod_date_time: null, zone_name: null } as never;
+    renderWithProviders(
+      <PodSchedule
+        pod={pod}
+        venue={null}
+        location={null}
+        onOpenVenue={jest.fn()}
+        onJoinMeeting={neverJoined}
+      />,
+    );
+    expect(screen.queryByTestId('pod-map-toggle')).toBeNull();
+  });
+});
+
 describe('MapEmbed', () => {
   it('renders the embed and opens external maps', () => {
     const spy = jest.spyOn(Linking, 'openURL').mockResolvedValue(true as never);
@@ -482,7 +565,7 @@ describe('MapEmbed', () => {
 });
 
 describe('PodClubCard', () => {
-  it('shows the club logo, name, description and opens the club', () => {
+  it('shows the club cover, name, description and opens the club', () => {
     const onOpenClub = jest.fn();
     renderWithProviders(
       <PodClubCard
@@ -504,31 +587,12 @@ describe('PodClubCard', () => {
     expect(onOpenClub).toHaveBeenCalled();
   });
 
-  it('falls back to an initial and omits an absent description', () => {
+  it('is the name on the accent for a club with no cover and no description', () => {
     renderWithProviders(
       <PodClubCard
         club={{
           club_id: 'c2',
           club_name: 'beats',
-          club_description: null,
-          club_feature_images_and_videos: [],
-          category_id: null,
-          super_category_id: null,
-          club_admins: [],
-        }}
-        onOpenClub={jest.fn()}
-      />,
-    );
-    expect(screen.getByText('B')).toBeOnTheScreen();
-    expect(screen.queryByText('Live jazz every weekend')).toBeNull();
-  });
-
-  it('falls back to the initial when the first media has an empty url', () => {
-    renderWithProviders(
-      <PodClubCard
-        club={{
-          club_id: 'c3',
-          club_name: 'Vibe',
           club_description: null,
           club_feature_images_and_videos: [{ url: '' }],
           category_id: null,
@@ -538,24 +602,7 @@ describe('PodClubCard', () => {
         onOpenClub={jest.fn()}
       />,
     );
-    expect(screen.getByText('V')).toBeOnTheScreen();
-  });
-
-  it('uses a "C" placeholder initial when the club name is empty', () => {
-    renderWithProviders(
-      <PodClubCard
-        club={{
-          club_id: 'c4',
-          club_name: '',
-          club_description: null,
-          club_feature_images_and_videos: [],
-          category_id: null,
-          super_category_id: null,
-          club_admins: [],
-        }}
-        onOpenClub={jest.fn()}
-      />,
-    );
-    expect(screen.getByText('C')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'beats, View club' })).toBeOnTheScreen();
+    expect(screen.queryByText('Live jazz every weekend')).toBeNull();
   });
 });

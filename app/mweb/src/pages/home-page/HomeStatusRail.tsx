@@ -1,10 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Box, Stack } from '@mui/material';
-import NearMeIcon from '@mui/icons-material/NearMe';
 import { useMutation } from '@apollo/client/react';
 import { ScrollRail } from '@duncit/ui';
 import ConfirmDialog from '../../components/ConfirmDialog';
-import { SURFACE_SX } from '../../theme';
+import { AIRY } from '../../components/ui-standard';
 import AdTile from '../../components/ads/AdTile';
 import { useActiveAds } from '../../components/ads/useActiveAds';
 import HomeStatusTile from './HomeStatusTile';
@@ -115,14 +113,14 @@ export default function HomeStatusRail({
 
   return (
     <>
-      {/* The mock frames the story rail in its own card, with a decorative
-       * paper-plane doodle trailing the tiles. */}
+      {/* A tile is wider than its ring by 4px a side: 20px of inset puts the first
+          ring on the page's 24px gutter. */}
       <ScrollRail
         testId="home-status-rail"
-        gap={1.1}
+        gap={AIRY.title}
         alignItems="flex-start"
-        sx={{ ...SURFACE_SX, py: 1.5, minHeight: 96, overflowY: 'hidden', scrollPaddingInline: 12 }}
-        contentSx={{ px: 1.5 }}
+        arrows={false}
+        sx={{ mx: -AIRY.gutter, px: 2.5, pb: 0, overflowY: 'hidden', scrollPaddingInline: 20 }}
       >
         {/* Duncit's own status is pinned ahead of every other tile. */}
         {officialEntry && (
@@ -151,23 +149,6 @@ export default function HomeStatusRail({
             onClick={() => setActiveIndex(offset + entryIndex)}
           />
         ))}
-        {/* Decorative dotted-arrow doodle from the mock. */}
-        <Stack
-          direction="row"
-          spacing={0.6}
-          aria-hidden
-          sx={{
-            alignItems: "center",
-            pt: 3,
-            pl: 0.75,
-            opacity: 0.55,
-            flex: '0 0 auto'
-          }}>
-          <Box sx={{ width: 4, height: 4, borderRadius: '50%', bgcolor: 'secondary.main' }} />
-          <Box sx={{ width: 4, height: 4, borderRadius: '50%', bgcolor: 'secondary.main' }} />
-          <Box sx={{ width: 4, height: 4, borderRadius: '50%', bgcolor: 'secondary.main' }} />
-          <NearMeIcon sx={{ fontSize: 22, color: 'secondary.main', transform: 'rotate(45deg)' }} />
-        </Stack>
       </ScrollRail>
       {/* A pinned story has no siblings to walk to, so it gets no next/prev:
           running past its end closes the viewer (which falls back to onClose). */}

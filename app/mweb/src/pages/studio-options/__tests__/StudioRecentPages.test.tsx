@@ -18,7 +18,7 @@ vi.mock('../../../StudioModeContext', () => ({ useStudioMode: () => ({ mode: 'HO
 function renderHostStudio() {
   return render(
     <MockedProvider mocks={[]}>
-      <MemoryRouter initialEntries={['/host/options']}>
+      <MemoryRouter initialEntries={['/host/options?view=studio']}>
         <ConfirmProvider>
           <StudioOptionsPage mode="HOST" />
         </ConfirmProvider>

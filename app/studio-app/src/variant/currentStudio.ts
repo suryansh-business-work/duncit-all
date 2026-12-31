@@ -1,6 +1,6 @@
 import Constants from 'expo-constants';
 
-import { studioVariantOf, type StudioVariant } from './studioVariants';
+import { studioVariantOf, type StudioVariant } from '@/studio/variant/studioVariants';
 
 /**
  * The studio app this build is, from the app config's `extra.studioApp`

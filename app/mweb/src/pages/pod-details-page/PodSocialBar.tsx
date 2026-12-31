@@ -9,14 +9,14 @@ import { TOGGLE_POD_LIKE } from './queries';
 import PodCommentsSheet from '../../components/PodCommentsSheet';
 import { useTranslation } from '../../i18n/useTranslation';
 
-/** Like / Comment as surface pills on the page ground; a liked heart turns coral. */
-const socialPillSx = {
-  minHeight: 42,
-  px: 2,
-  bgcolor: 'background.paper',
+/** Like / Comment as two plain actions on the page ground; a liked heart takes the accent. */
+const socialSx = {
+  minHeight: 48,
+  px: 0,
   color: 'text.primary',
-  border: '1px solid var(--duncit-card-border)',
-  '&:hover': { bgcolor: 'background.paper' },
+  '& .MuiButton-startIcon': { ml: 0 },
+  '& .MuiButton-startIcon > svg': { fontSize: 24 },
+  '&:hover': { bgcolor: 'transparent' },
 };
 
 interface Props {
@@ -69,12 +69,12 @@ export default function PodSocialBar({
 
   return (
     <>
-      <Stack direction="row" data-testid="pod-social-bar" sx={{ flexWrap: 'wrap', gap: 1.5 }}>
+      <Stack direction="row" data-testid="pod-social-bar" sx={{ flexWrap: 'wrap', gap: 3 }}>
         <DuncitButton
           startIcon={liked ? <FavoriteIcon sx={{ color: 'secondary.main' }} /> : <FavoriteBorderIcon />}
           onClick={onLike}
           data-testid="pod-like-btn"
-          sx={socialPillSx}
+          sx={socialSx}
         >
           {likeLabel}
         </DuncitButton>
@@ -82,7 +82,7 @@ export default function PodSocialBar({
           startIcon={<CommentIcon />}
           onClick={() => setCommentsOpen(true)}
           data-testid="pod-comment-btn"
-          sx={socialPillSx}
+          sx={socialSx}
         >
           {t('mweb.podDetails.commentCount', { vars: { count: commentCount } })}
         </DuncitButton>

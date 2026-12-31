@@ -1,7 +1,7 @@
 import { getStateFromPath } from '@react-navigation/native';
 import { STUDIO_OPTION_LIST, type StudioOptionItem } from '@duncit/utils';
 
-import { STUDIO_APP_IDS, STUDIO_VARIANTS } from '@studio/variant/studioVariants';
+import { STUDIO_APP_IDS, STUDIO_VARIANTS } from '@/studio/variant/studioVariants';
 
 // The store identity table app.config.js builds from (CommonJS, beside app.json).
 import { studioAppOf } from '../../../variants';

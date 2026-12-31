@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react';
-import { Avatar, AvatarGroup, ButtonBase, LinearProgress, Stack, Typography } from '@mui/material';
+import { Avatar, AvatarGroup, ButtonBase, Stack, Typography } from '@mui/material';
 import type { Theme } from '@mui/material/styles';
 import PodAttendeesDialog, { type AttendeePerson, type SpotFillRow } from './PodAttendeesDialog';
 import { attendeeSeatCount } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 
-interface Attendee {
+export interface Attendee {
   user_id: string;
   full_name?: string | null;
   profile_photo?: string | null;
@@ -41,7 +41,6 @@ interface Props {
   attendees: Attendee[];
   attendeeIds: string[];
   hostIds: string[];
-  totalSpots: number;
   /** Past pods say "joined" instead of "going" — booked seats, not check-ins. */
   expired?: boolean;
   /** Filled Backout seats — old attendee struck through, filler named. */
@@ -85,12 +84,12 @@ export function buildAttendeePeople(
   return [...people.filter((p) => p.is_host), ...people.filter((p) => !p.is_host)];
 }
 
-/** Attendees — avatar group (hosts highlighted) that opens the full list dialog (3). */
+/** The pod's people: an avatar group (hosts highlighted) that opens the full
+ * list. How many there are is the line above it (PodQuickStats). */
 export default function PodAttendeesSection({
   attendees,
   attendeeIds,
   hostIds,
-  totalSpots,
   expired,
   spotFills = [],
   seatsByUser,
@@ -103,28 +102,11 @@ export default function PodAttendeesSection({
     [attendees, attendeeIds, hostIds, seatsByUser]
   );
   const fillRows = useMemo(() => buildSpotFillRows(spotFills, t), [spotFills, t]);
-  // Seats, not faces: one person can be bringing three more, and the number
-  // beside "of N spots" has to mean the same thing the capacity does.
+  // Seats, not faces: one person can be bringing three more.
   const count = seatsTaken ?? attendeeSeatCount(people);
-  const withTotal = expired ? 'mweb.podDetails.attendeesJoined' : 'mweb.podDetails.attendeesGoing';
-  const withoutTotal = expired
-    ? 'mweb.podDetails.attendeesJoinedNoTotal'
-    : 'mweb.podDetails.attendeesGoingNoTotal';
-  const countLine =
-    totalSpots > 0
-      ? t(withTotal, { vars: { count, total: totalSpots } })
-      : t(withoutTotal, { vars: { count } });
-
-  const pct = totalSpots > 0 ? Math.min(100, Math.round((count / totalSpots) * 100)) : 0;
 
   return (
-    <Stack data-testid="pod-attendees-section" spacing={1.5}>
-      <Typography data-testid="pod-attendees-count" variant="body2" sx={{ fontWeight: 600 }}>
-        {countLine}
-      </Typography>
-      {totalSpots > 0 && (
-        <LinearProgress variant="determinate" value={pct} aria-hidden sx={{ height: 8, bgcolor: 'action.hover' }} />
-      )}
+    <Stack data-testid="pod-attendees-section" spacing={1}>
       {count === 0 ? (
         <Typography variant="caption" sx={{ color: 'text.secondary' }}>
           {t(expired ? 'mweb.podDetails.nobodyJoined' : 'mweb.podDetails.beFirstToJoin')}
@@ -134,7 +116,7 @@ export default function PodAttendeesSection({
           data-testid="attendees-avatar-group"
           onClick={() => setOpen(true)}
           aria-label={t('mweb.podDetails.viewAllAttendees')}
-          sx={{ alignSelf: 'flex-start', borderRadius: 999, p: 0.5 }}
+          sx={{ alignSelf: 'flex-start', borderRadius: 999, py: 0.5 }}
         >
           <AvatarGroup
             max={MAX_PREVIEW}

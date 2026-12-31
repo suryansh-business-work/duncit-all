@@ -38,7 +38,7 @@ export default function DuncitLoginPage() {
   };
 
   const body = () => {
-    if (initialValues) return <DuncitLoginForm initialValues={initialValues} saving={saveState.loading} error={saveError} onSubmit={submit} />;
+    if (initialValues) return <DuncitLoginForm hint={t('admin.branding.loginBackgroundHint')} initialValues={initialValues} saving={saveState.loading} error={saveError} onSubmit={submit} />;
     if (loading) return <Skeleton variant="rounded" height={120} />;
     return <Alert severity="error">{error ? parseApiError(error) : t('admin.loginPages.loadFailed')}</Alert>;
   };

@@ -4,14 +4,13 @@ import { HTTPS_URL } from '@duncit/regex';
 import type { Translate } from './translate';
 
 /**
- * A studio app's login slider (Admin > Login Pages): the pictures across the
- * top of its login screen, in order. The server twin is
+ * An app's Getting started pictures (Admin > Login Pages), in order. The server twin is
  * `server/src/modules/platform/settings/studioLoginSlides.ts` — change both
  * together. No pictures is allowed: the app then shows the ones it ships with.
  */
 export const STUDIO_LOGIN_SLIDES_MAX = 8;
 
-/** The member app's first-visit intro has three slides, so three pictures. */
+/** Getting started has three slides in every app, so three pictures. */
 export const MEMBER_INTRO_SLIDES_MAX = 3;
 
 export function makeStudioLoginSlidesSchema(t: Translate, max: number = STUDIO_LOGIN_SLIDES_MAX) {

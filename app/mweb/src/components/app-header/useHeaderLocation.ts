@@ -6,6 +6,7 @@ import {
   SET_MY_SELECTED_LOCATION,
   type ApplyLocationDetail,
 } from './queries';
+import { useSignInLocation } from './useSignInLocation';
 import type { LocationLike } from '../../utils/location-tree';
 
 interface Options {
@@ -19,7 +20,8 @@ interface Options {
 }
 
 /**
- * The header's location half: the default city once `me` has answered, the
+ * The header's location half: the city the device is in right after a sign-in,
+ * the default city once `me` has answered, the
  * picker's draft, persisting a real pick, and the two window events other
  * screens use to open the picker or apply a city outright. Moved out of
  * AppHeader (over the line cap) unchanged — call it before the header's own
@@ -52,19 +54,45 @@ export function useHeaderLocation({
     [persistSelectedLocation, me?.selected_location_id, selectedZoneName]
   );
 
+  // The person's own city: the one they saved, or the one on their profile.
+  const ownLocationId = useMemo(() => {
+    const persisted = locations.find((l) => l.id === me?.selected_location_id);
+    const city = me?.city?.toLowerCase();
+    const cityMatch = city ? locations.find((l) => l.location_name?.toLowerCase() === city) : undefined;
+    return persisted?.id ?? cityMatch?.id ?? '';
+  }, [locations, me?.selected_location_id, me?.city]);
+
+  const commitLocation = useCallback(
+    (id: string, zone: string) => {
+      onLocationChange(id);
+      onZoneChange(zone);
+      persistLocation(id, zone);
+    },
+    [onLocationChange, onZoneChange, persistLocation]
+  );
+
+  // No place from the device and no city of their own: they pick one, starting blank.
+  const askForCity = useCallback(() => {
+    if (ownLocationId) return;
+    setDraftLocationId('');
+    setDraftZone('');
+    setDialogOpen(true);
+  }, [ownLocationId]);
+
+  const { asking, pickedByHand } = useSignInLocation({
+    ready: meSettled && locations.length > 0,
+    locations,
+    onFound: commitLocation,
+    onMissing: askForCity,
+  });
+
   // Both defaults wait for `me`, so they land in ONE commit: each re-keys the
   // page (App.tsx), and landing apart would remount Home twice.
   useEffect(() => {
-    if (meSettled && !selectedLocationId && locations.length > 0) {
-      // Prefer the user's persisted choice; then a city match; then the first.
-      const persisted = locations.find((l) => l.id === me?.selected_location_id);
-      const city = me?.city?.toLowerCase();
-      const cityMatch = city
-        ? locations.find((l) => l.location_name?.toLowerCase() === city)
-        : undefined;
-      onLocationChange(persisted?.id ?? cityMatch?.id ?? locations[0].id);
-    }
-  }, [meSettled, locations, selectedLocationId, me, onLocationChange]);
+    if (!meSettled || selectedLocationId || locations.length === 0) return;
+    // Their own city; else the first — but not while the device is still being asked.
+    if (ownLocationId || !asking) onLocationChange(ownLocationId || locations[0].id);
+  }, [meSettled, locations, selectedLocationId, ownLocationId, asking, onLocationChange]);
 
   const selectedLocation = useMemo(
     () => locations.find((l) => l.id === selectedLocationId),
@@ -89,13 +117,12 @@ export function useHeaderLocation({
   useEffect(() => {
     const applyLocation = (event: Event) => {
       const { locationId, zoneName } = (event as CustomEvent<ApplyLocationDetail>).detail;
-      onLocationChange(locationId);
-      onZoneChange(zoneName);
-      persistLocation(locationId, zoneName);
+      pickedByHand();
+      commitLocation(locationId, zoneName);
     };
     globalThis.addEventListener(APPLY_LOCATION_EVENT, applyLocation);
     return () => globalThis.removeEventListener(APPLY_LOCATION_EVENT, applyLocation);
-  }, [onLocationChange, onZoneChange, persistLocation]);
+  }, [commitLocation, pickedByHand]);
 
   /** The props the header's LocationDialog takes besides the location lists. */
   const dialog = {
@@ -107,18 +134,16 @@ export function useHeaderLocation({
     setDraftZone,
     // Apply: commit the draft, persist it, close.
     onApply: () => {
-      onLocationChange(draftLocationId);
-      onZoneChange(draftZone);
-      persistLocation(draftLocationId, draftZone);
+      pickedByHand();
+      commitLocation(draftLocationId, draftZone);
       setDialogOpen(false);
     },
     // A GPS match with live pods: commit it outright and close.
     onAutoApply: (locationId: string, zoneName: string) => {
       setDraftLocationId(locationId);
       setDraftZone(zoneName);
-      onLocationChange(locationId);
-      onZoneChange(zoneName);
-      persistLocation(locationId, zoneName);
+      pickedByHand();
+      commitLocation(locationId, zoneName);
       setDialogOpen(false);
     },
   };

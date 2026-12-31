@@ -4,7 +4,7 @@ import { STUDIO_APPS } from '../../../variants';
 import { currentStudio } from '../currentStudio';
 import { STUDIO_APP_BUNDLE, flattenCatalogue } from '@duncit/i18n';
 
-import { STUDIO_APP_IDS, STUDIO_VARIANTS, studioVariantOf } from '../studioVariants';
+import { STUDIO_APP_IDS, STUDIO_VARIANTS, studioVariantOf } from '@/studio/variant/studioVariants';
 
 let mockExpoConfig: { extra?: { studioApp?: string } } | null = null;
 jest.mock('expo-constants', () => ({
@@ -92,6 +92,12 @@ it.each(STUDIO_APP_IDS.map((id) => [id]))('ships every word the %s app names', (
       'loginChipEvents',
       'loginChipPeople',
       'loginChipPlace',
+      'introFindTitle',
+      'introFindBody',
+      'introMeetTitle',
+      'introMeetBody',
+      'introTicketTitle',
+      'introTicketBody',
     ].map((key) => `studioApp.apps.${id}.${key}`),
   );
   for (const key of Object.values(copy)) expect(shipped[key]).toEqual(expect.any(String));

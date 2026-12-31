@@ -16,7 +16,7 @@ exports: []
 # @duncit/venue-smart
 
 Venue Smart's web screens. Each area is its own subpath export so a page loads only what it shows:
-`/tables`, `/devices`, `/cameras`, `/insights`, `/live-desk`, `/pos`, `/kitchen`, `/pos-settings`, `/plans`, `/features`, `/reputation`, and `/common` for the frame they share.
+`/tables`, `/devices`, `/cameras`, `/insights`, `/live-desk`, `/pos`, `/kitchen`, `/pos-settings`, `/plans`, `/features`, `/reputation`, `/home`, and `/common` for the frame they share.
 The native twins (Tamagui) live in the Venue Studio app; both read the same server operations, flags (`VENUE_SMART_FLAGS`), rules (`@duncit/forms/schemas`, `@duncit/regex`) and copy keys.
 
 The floor plan counts its tables by status and says how long each has been so. A table's page shows its open bill; View order is the place `{ to: 'bill', id, venueId }`, which `venueSmartPath` maps to `/venues/smart/pos?venue=…&bill=…`. The counter's host reads it back with `venueSmartBillOf(params, venueId)` and passes it as `VenueSmartPos`'s `openBillId`.
@@ -25,6 +25,10 @@ The counter's paid and cancelled bills go back 30 days, with a search that asks 
 Before a till opens, the counter lists what is paired or set up for it (kitchen screen, counter device, printer, card machine) without blocking it; after it closes, the shift's summary can be printed. The menu shows dish photos and, on a register whose barcode scanner is on, a field a USB or Bluetooth scanner types into (`venuePosDishByBarcode` in `@duncit/utils` finds the dish). POS settings adds the shifts, today's sales, how bills are taxed and the counter's activity log.
 Reports opens with sales, paid orders and the average order, and Download report saves the figures on the page as a CSV without asking the server again.
 Live Desk (`VenueSmartLiveDesk`, `/live-desk`) is the venue right now on one screen: four tiles (people inside, visitors today, tables in use, sales today), the first running camera, the table occupancy grid with a Table QR button, today's sales by payment method, and the orders still waiting. Footfall, tables and sales are read again every 30 seconds and the orders every 10. Each part asks for its own data and follows its own flag (footfall, tables, reports, kitchen orders, cameras), a part whose flag is off is left out, and one failing read shows a Try again button on that part only. The page shows while any of those flags is on. The Partners console lists it first in Venue Smart; mWeb mounts the same page, and the native apps draw it themselves from the shared rules (`@duncit/utils` → `venue-live-desk`).
+
+`/home` holds `VenueSmartHome`, Venue Smart on a Venue Studio dashboard: today's sales against yesterday, what needs doing, who is inside now, the cameras online and quick links, each only while its feature is on and read again every minute. `onOpen(route)` gets the native route of the page to open, so the host keeps its own paths and email gate.
+
+`/insights` also exports the period picker on its own (`PeriodPicker`, `DEFAULT_INSIGHT_PERIOD`, `useInsightWindow`), for a dashboard that shows other figures over the same periods.
 
 `/plans` holds the venue's yearly plan. `VenuePlans` is the owner's page: the plan it has and until when, the four plans with their prices, the bill before paying (an upgrade takes off the unused days of the plan it replaces), past payments and the counter POS link. A plan starts only after the server confirms the Razorpay payment.
 

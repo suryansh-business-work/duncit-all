@@ -1787,11 +1787,12 @@ makeKitchenLoginSchema(t).safeParse({ email: ' tv@cafe.in ', new_password: 'tand
 // { success: true, data: { email: 'tv@cafe.in', new_password: 'tandoor-42', confirm_password: 'tandoor-42' } }
 ```
 
-### A studio app's login slider — `makeStudioLoginSlidesSchema`
+### An app's Getting started pictures — `makeStudioLoginSlidesSchema`
 
-The pictures across the top of a studio app's sign-in screen (Admin › Login Pages › Venue Studio,
-Host Studio, Club Admin Studio, Brand Studio, Gig Jobs), in order: at most
-`STUDIO_LOGIN_SLIDES_MAX` = 8 rows, each a picked `https://` address (`@duncit/regex` `HTTPS_URL`,
+The pictures of an app's Getting started slides (Admin › Login Pages: the Duncit app, Venue Studio,
+Host Studio, Club Admin Studio, Brand Studio, Gig Jobs), in order. The slides are three, so both
+forms pass `MEMBER_INTRO_SLIDES_MAX` = 3; without a `max` the server's own limit holds,
+`STUDIO_LOGIN_SLIDES_MAX` = 8. Each row is a picked `https://` address (`@duncit/regex` `HTTPS_URL`,
 `admin.loginPages.*` messages). An empty list is valid: the app then shows the pictures it ships
 with. `toStudioLoginSlideUrls` turns the rows into the `updateStudioLoginSlides(app, image_urls)`
 list and `fromStudioLoginSlideUrls` turns `studioLoginSlides(app).image_urls` back into rows. The

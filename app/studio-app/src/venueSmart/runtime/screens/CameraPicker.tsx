@@ -7,7 +7,7 @@ import { venueCameraPurposeLabelKey } from '@duncit/utils';
 import { EmptyState } from '@/components/EmptyState';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
-import { useStudioCopy } from '@studio/i18n/useStudioCopy';
+import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
 import { CameraStatus } from '@/venueSmart/cameras/CameraStatus';
 import { LoadStates } from '@/venueSmart/devices/LoadStates';

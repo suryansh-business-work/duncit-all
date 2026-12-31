@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
 import { ScrollView } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { YStack } from 'tamagui';
+import { XStack, YStack } from 'tamagui';
 import { auth, radii } from '@duncit/auth-tokens';
 
 import { AuthBackground, AuthHero, useAuthHeroMedia } from '@/components/AuthBackground';
+import { AuthTopEntry } from '@/components/AuthTopEntry';
 import { KeyboardScreen } from '@/components/KeyboardScreen';
 import { AuthHeading } from './AuthHeading';
 import { useAuthFit } from './useAuthFit';
@@ -24,6 +25,8 @@ export interface AuthScaffoldProps {
    * out everywhere", "you can only do this once") — never a tagline.
    */
   subtitle?: string;
+  /** A small way out over the top of the hero, like "Getting started". It scrolls with it. */
+  topAction?: ReactNode;
   children: ReactNode;
   testID?: string;
 }
@@ -43,6 +46,7 @@ export function AuthScaffold({
   title,
   accentWord,
   subtitle,
+  topAction,
   children,
   testID,
 }: Readonly<AuthScaffoldProps>) {
@@ -96,6 +100,23 @@ export function AuthScaffold({
                 {children}
               </YStack>
             </YStack>
+            {/* Side by side, or one under the other when the words do not fit. */}
+            <XStack
+              testID="auth-top-row"
+              position="absolute"
+              top={top + 12}
+              left={16}
+              right={16}
+              zIndex={2}
+              gap={8}
+              flexWrap="wrap"
+              pointerEvents="box-none"
+            >
+              <AuthTopEntry />
+              <YStack marginLeft="auto" pointerEvents="box-none">
+                {topAction}
+              </YStack>
+            </XStack>
           </ScrollView>
         </KeyboardScreen>
       </SafeAreaView>

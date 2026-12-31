@@ -196,11 +196,25 @@ describe('a pod booking with a proved email', () => {
   it('says where the ticket goes, and offers WhatsApp too', async () => {
     mount(account(), { paying: true });
     const card = await screen.findByTestId('pod-ticket-card');
-    expect(card).toHaveTextContent('Ticket goes to asha@example.test');
-    expect(card).toHaveTextContent('Your email is verified.');
+    expect(card).toHaveTextContent('Your ticket will come on email');
+    expect(screen.getByTestId('pod-ticket-email')).toHaveTextContent('asha@example.test');
+    expect(screen.queryByTestId('pod-ticket-whatsapp')).not.toBeInTheDocument();
     expect(screen.getByTestId('pod-opening-payment')).toHaveTextContent('Opening secure payment');
     click('pod-want-whatsapp');
     expect(await screen.findByTestId('otp-step')).toBeInTheDocument();
+  });
+
+  it('lists email and WhatsApp when both are verified, and offers nothing more', async () => {
+    mount(account({ whatsapp_verified_at: '2026-01-01' }));
+    expect(await screen.findByText('Your ticket will come on email and WhatsApp')).toBeInTheDocument();
+    expect(screen.getByTestId('pod-ticket-email')).toHaveTextContent('asha@example.test');
+    expect(screen.getByTestId('pod-ticket-whatsapp')).toHaveTextContent('+91 9876543210');
+    expect(screen.queryByTestId('pod-want-whatsapp')).not.toBeInTheDocument();
+  });
+
+  it('blanks a missing address rather than printing it', async () => {
+    mount(account({ email: null }));
+    expect(await screen.findByTestId('pod-ticket-email')).not.toHaveTextContent(/null|undefined/);
   });
 
   it('asks once at Pay, and pays on "email only"', async () => {
@@ -259,8 +273,9 @@ describe('other accounts', () => {
   it('shows a number-only account its WhatsApp number, with nothing to add', async () => {
     mount(account({ email: null, is_email_verified: false, whatsapp_verified_at: '2026-01-01T00:00:00.000Z' }));
     const card = await screen.findByTestId('pod-ticket-card');
-    expect(card).toHaveTextContent('Ticket goes to +91 9876543210');
-    expect(card).toHaveTextContent('Your WhatsApp number is verified.');
+    expect(card).toHaveTextContent('Your ticket will come on WhatsApp');
+    expect(screen.getByTestId('pod-ticket-whatsapp')).toHaveTextContent('+91 9876543210');
+    expect(screen.queryByTestId('pod-ticket-email')).not.toBeInTheDocument();
     expect(screen.queryByTestId('pod-want-whatsapp')).not.toBeInTheDocument();
     fireEvent.click(payButton());
     expect(pay).toHaveBeenCalledTimes(1);

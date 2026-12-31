@@ -2342,9 +2342,10 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       needEmailVerified: 'A verified email address',
       needContactVerified: 'A verified email address or WhatsApp number',
       // Where a pod ticket goes, and the offer to add WhatsApp before paying.
-      ticketGoesTo: 'Ticket goes to {destination}',
-      emailVerifiedNote: 'Your email is verified.',
-      whatsappVerifiedNote: 'Your WhatsApp number is verified.',
+      // Every verified contact gets the ticket; each is listed under this with its icon.
+      ticketOnEmail: 'Your ticket will come on email',
+      ticketOnWhatsapp: 'Your ticket will come on WhatsApp',
+      ticketOnBoth: 'Your ticket will come on email and WhatsApp',
       wantWhatsapp: 'Want it on WhatsApp too? Verify your WhatsApp number.',
       whatsappAskTitle: 'Get tickets on WhatsApp too?',
       yesVerifyWhatsapp: 'Yes, verify WhatsApp',

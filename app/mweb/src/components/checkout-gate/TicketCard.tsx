@@ -1,5 +1,8 @@
+import type { ReactNode } from 'react';
 import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
-import { Box, CircularProgress, Link, Stack, Typography } from '@mui/material';
+import MailOutlineIcon from '@mui/icons-material/MailOutlined';
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+import { CircularProgress, Link, Stack, Typography } from '@mui/material';
 import { radii } from '@duncit/auth-tokens';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { CheckoutEligibilityMe } from './queries';
@@ -12,29 +15,50 @@ interface Props {
   paying: boolean;
 }
 
-/** Where this pod ticket will be sent. Shown once one contact is proved. */
+/** One place the ticket goes: its icon, the address or number, and that it is verified. */
+function Destination({ icon, value, testId }: Readonly<{ icon: ReactNode; value: string; testId: string }>) {
+  const { t } = useTranslation();
+  return (
+    <Stack data-testid={testId} direction="row" spacing={1.5} sx={{ alignItems: 'center', minHeight: 32 }}>
+      {icon}
+      <Typography variant="body2" sx={{ flex: 1, minWidth: 0, wordBreak: 'break-word' }}>
+        {value}
+      </Typography>
+      <CheckCircleRoundedIcon titleAccess={t('mweb.contactChange.verified')} fontSize="small" color="success" />
+    </Stack>
+  );
+}
+
+/** Which words head the card: email, WhatsApp, or both. */
+const headingFor = (byEmail: boolean, byWhatsapp: boolean) => {
+  if (byEmail && byWhatsapp) return 'mweb.checkout.ticketOnBoth';
+  return byEmail ? 'mweb.checkout.ticketOnEmail' : 'mweb.checkout.ticketOnWhatsapp';
+};
+
+/** Where this pod ticket will be sent: every verified contact, with its icon. Shown once one contact is proved. */
 export default function TicketCard({ gate, me, paying }: Readonly<Props>) {
   const { t } = useTranslation();
   const byEmail = Boolean(me.is_email_verified);
   const byWhatsapp = Boolean(me.whatsapp_verified_at);
-  const destination =
-    (byEmail && me.email) || [me.whatsapp_extension, me.whatsapp_number].filter(Boolean).join(' ');
-  let note = byEmail ? 'mweb.checkout.emailVerifiedNote' : 'mweb.checkout.whatsappVerifiedNote';
-  if (gate.emailOnly && !byWhatsapp) note = 'mweb.checkout.emailOnlyNote';
 
   return (
     <Stack data-testid="pod-ticket-card" spacing={1} sx={{ p: 2, borderRadius: `${radii.lg}px`, bgcolor: 'action.hover' }}>
-      <Stack direction="row" spacing={1.5}>
-        <CheckCircleRoundedIcon aria-hidden fontSize="small" color="success" />
-        <Box sx={{ minWidth: 0 }}>
-          <Typography variant="body2" sx={{ fontWeight: 700, wordBreak: 'break-word' }}>
-            {t('mweb.checkout.ticketGoesTo', { vars: { destination } })}
-          </Typography>
-          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-            {t(note)}
-          </Typography>
-        </Box>
-      </Stack>
+      <Typography variant="body2" sx={{ fontWeight: 700 }}>
+        {t(headingFor(byEmail, byWhatsapp))}
+      </Typography>
+      {byEmail && <Destination testId="pod-ticket-email" icon={<MailOutlineIcon aria-hidden color="primary" />} value={me.email ?? ''} />}
+      {byWhatsapp && (
+        <Destination
+          testId="pod-ticket-whatsapp"
+          icon={<WhatsAppIcon aria-hidden color="success" />}
+          value={[me.whatsapp_extension, me.whatsapp_number].filter(Boolean).join(' ')}
+        />
+      )}
+      {gate.emailOnly && !byWhatsapp && (
+        <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+          {t('mweb.checkout.emailOnlyNote')}
+        </Typography>
+      )}
       {!byWhatsapp && !gate.emailOnly && (
         <Link
           component="button"

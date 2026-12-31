@@ -9,11 +9,19 @@ type MemberTranslation = ReturnType<typeof useMemberTranslation>;
 
 /**
  * Member sign-in words a studio app says its own way (member key → this app's
- * key): the line under "Welcome back".
+ * key): the line under "Welcome back" and the three Getting started slides.
  */
 function ownWords(): Readonly<Record<string, string>> {
   const { copy } = currentStudio();
-  return { 'mweb.quickAuth.welcomeSubtitle': copy.loginSubtitle };
+  return {
+    'mweb.quickAuth.welcomeSubtitle': copy.loginSubtitle,
+    'mweb.intro.findTitle': copy.introFindTitle,
+    'mweb.intro.findBody': copy.introFindBody,
+    'mweb.intro.meetTitle': copy.introMeetTitle,
+    'mweb.intro.meetBody': copy.introMeetBody,
+    'mweb.intro.ticketTitle': copy.introTicketTitle,
+    'mweb.intro.ticketBody': copy.introTicketBody,
+  };
 }
 
 /**

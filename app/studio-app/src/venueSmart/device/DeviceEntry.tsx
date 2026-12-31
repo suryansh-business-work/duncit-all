@@ -1,7 +1,6 @@
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text, XStack } from 'tamagui';
 import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
@@ -15,14 +14,13 @@ import type { DeviceStackParamList } from './routes';
 
 /**
  * Venue Studio's signed-out way into device mode: "Use as a venue device",
- * over the top of the sign-in hero (which runs under the status bar). After
+ * over the top of the sign-in hero (AuthScaffold places it). After
  * the owner unpaired this phone, or its session ended, it says so once, with a
  * way to pair it again.
  */
 export function DeviceEntry() {
   const { t } = useStudioCopy();
   const { color } = useThemeColors();
-  const { top } = useSafeAreaInsets();
   const navigation = useNavigation<NativeStackNavigationProp<DeviceStackParamList>>();
   const ended = useDeviceSessionStore((s) => s.ended);
   const dismiss = useDeviceSessionStore((s) => s.dismissEnded);
@@ -33,9 +31,6 @@ export function DeviceEntry() {
     <>
       <XStack
         testID="device-entry"
-        position="absolute"
-        top={top + 8}
-        left={16}
         role="button"
         aria-label={label}
         tabIndex={0}

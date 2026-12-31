@@ -1,12 +1,14 @@
-import type { ComponentType } from 'react';
+import { useEffect, type ComponentType } from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import { screenLayout } from '@/navigation/screenLayout';
 import { AccountScreen } from '@/screens/AccountScreen';
 import { ForgotPasswordScreen } from '@/screens/ForgotPasswordScreen';
+import { IntroScreen } from '@/screens/IntroScreen';
 import { LoginScreen } from '@/screens/LoginScreen';
 import { SignupScreen } from '@/screens/SignupScreen';
 import { useAuthStore } from '@/stores/auth.store';
+import { useIntroStore } from '@/stores/intro.store';
 import {
   AccessErrorScreen,
   CheckingAccessScreen,
@@ -84,6 +86,7 @@ const noAccess = (
 const signIn = (
   <>
     <Stack.Screen name="Login" component={LoginScreen} />
+    <Stack.Screen name="Intro" component={IntroScreen} />
     <Stack.Screen name="Signup" component={SignupScreen} />
     <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
     {pairingScreensFor(currentStudio())}
@@ -123,11 +126,20 @@ export function StudioRootNavigator() {
   const token = useAuthStore((s) => s.token);
   const { ready, paired } = useDeviceMode(currentStudio());
   const { access, recheck } = useStudioAccess(paired ? null : token, currentStudio());
+  const introSeen = useIntroStore((s) => s.seen);
+  const markIntroSeen = useIntroStore((s) => s.markSeen);
+  // Somebody signed in, or a paired device, is no first visitor: leaving that lands on sign-in.
+  const known = Boolean(token) || paired;
+  useEffect(() => {
+    if (known) markIntroSeen();
+  }, [known, markIntroSeen]);
   // Nothing until the saved device session is read, so a counter tablet never flashes the sign-in.
   if (!ready) return null;
   return (
     <StudioAccessContext.Provider value={recheck}>
       <Stack.Navigator
+        // Getting started first, once per install (useStudioAppBoot waits for the stored answer).
+        initialRouteName={!known && introSeen === false ? 'Intro' : undefined}
         screenLayout={screenLayout}
         screenOptions={{ headerShown: false, animation: 'none' }}
       >

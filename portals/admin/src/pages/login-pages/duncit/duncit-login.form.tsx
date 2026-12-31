@@ -63,12 +63,12 @@ function BackdropField({ control, kind }: Readonly<{ control: Control<DuncitLogi
 }
 
 /**
- * The backdrop behind the Duncit app's sign-in and sign-up screens on mWeb and
- * the native app (moved here from Branding). With both switches off the apps
- * draw their built-in gradient; a video wins when both are on, and the clients
+ * The backdrop behind one app's sign-in and sign-up screens: the Duncit app's
+ * (mWeb and native) or a studio app's. `hint` says what the app draws with both
+ * switches off; a video wins when both are on, and the clients
  * apply that same rule.
  */
-export default function DuncitLoginForm({ initialValues, saving, error, onSubmit }: Readonly<DuncitLoginFormProps>) {
+export default function DuncitLoginForm({ hint, initialValues, saving, error, onSubmit }: Readonly<DuncitLoginFormProps>) {
   const { t } = useTranslation();
   const { control, handleSubmit, reset, formState } = useForm<DuncitLoginValues>({
     defaultValues: initialValues,
@@ -83,7 +83,7 @@ export default function DuncitLoginForm({ initialValues, saving, error, onSubmit
   return (
     <Stack component="form" noValidate spacing={2.5} onSubmit={handleSubmit((values) => onSubmit(values))} data-testid="duncit-login-form">
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-        {t('admin.branding.loginBackgroundHint')}
+        {hint}
       </Typography>
       <BackdropField control={control} kind="image" />
       <BackdropField control={control} kind="video" />

@@ -1,6 +1,7 @@
 import { NavigationContainer, createNavigationContainerRef } from '@react-navigation/native';
 import { act, screen } from '@testing-library/react-native';
 
+import { useIntroStore } from '@/stores/intro.store';
 import { renderWithProviders } from '@/utils/test-utils';
 import { STUDIO_VARIANTS } from '@studio/variant/studioVariants';
 
@@ -35,6 +36,7 @@ function mockStub(label: string) {
   const { Text } = jest.requireActual('react-native');
   return { [label]: () => <Text>{label}</Text> };
 }
+jest.mock('@/screens/IntroScreen', () => mockStub('IntroScreen'));
 jest.mock('@/screens/LoginScreen', () => mockStub('LoginScreen'));
 jest.mock('@/screens/SignupScreen', () => mockStub('SignupScreen'));
 jest.mock('@/screens/ForgotPasswordScreen', () => mockStub('ForgotPasswordScreen'));
@@ -117,6 +119,40 @@ beforeEach(() => {
   mockHeardRecheck = undefined;
   mockUseStudioAccess.mockClear();
   mockDevice = { ready: true, paired: false };
+  useIntroStore.setState({ seen: true });
+});
+
+describe('Getting started', () => {
+  it('comes first on a phone that has not seen it, with the login screen a step away', () => {
+    mockToken = null;
+    useIntroStore.setState({ seen: false });
+    renderNavigator();
+    expect(screen.getByText('IntroScreen')).toBeTruthy();
+    expect(useIntroStore.getState().seen).toBe(false);
+    go('Login');
+    expect(screen.getByText('LoginScreen')).toBeTruthy();
+  });
+
+  it('can be opened again from the login screen', () => {
+    mockToken = null;
+    renderNavigator();
+    expect(screen.getByText('LoginScreen')).toBeTruthy();
+    go('Intro');
+    expect(screen.getByText('IntroScreen')).toBeTruthy();
+  });
+
+  it.each([
+    ['somebody signed in', 'tok', false],
+    ['a paired venue device', null, true],
+  ])('is not for %s, now or after they leave', (_who, token, paired) => {
+    mockToken = token;
+    mockAccess = 'owner';
+    mockDevice = { ready: true, paired };
+    useIntroStore.setState({ seen: false });
+    renderNavigator();
+    expect(screen.queryByText('IntroScreen')).toBeNull();
+    expect(useIntroStore.getState().seen).toBe(true);
+  });
 });
 
 it('shows the member sign-in while signed out', () => {

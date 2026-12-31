@@ -1050,7 +1050,7 @@ export {
   toSaveCrmLeadStagesInput,
   type CrmLeadStagesValues,
 } from './crm-lead-stages';
-// Admin › Login Pages: a studio app's login slider pictures (server twin: settings/studioLoginSlides.ts).
+// Admin › Login Pages: an app's Getting started pictures (server twin: settings/studioLoginSlides.ts).
 export {
   STUDIO_LOGIN_SLIDES_MAX,
   fromStudioLoginSlideUrls,

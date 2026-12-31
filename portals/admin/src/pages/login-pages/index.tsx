@@ -5,11 +5,12 @@ import { LOGIN_PAGE_APPS, loginPageApp } from './apps';
 import DuncitLoginPage from './duncit';
 import MemberIntroCard from './duncit/member-intro';
 import StudioLoginPage from './studio';
+import StudioLoginBackgroundCard from './studio/background';
 
 /**
  * Admin > Login Pages: one page per app (the sidebar lists them), each with
- * what that app shows across the top of its sign-in screen. The Duncit app's
- * backdrop moved here from Branding; the studio apps each get a slider.
+ * the same two things: the background of its sign-in screens and the pictures of
+ * its Getting started slides.
  */
 export default function LoginPagesPage() {
   const { t } = useTranslation();
@@ -28,7 +29,10 @@ export default function LoginPagesPage() {
         </Typography>
       </Stack>
       {entry.app ? (
-        <StudioLoginPage key={entry.app} app={entry.app} name={name} />
+        <Stack key={entry.app} spacing={3}>
+          <StudioLoginBackgroundCard app={entry.app} name={name} />
+          <StudioLoginPage app={entry.app} name={name} />
+        </Stack>
       ) : (
         <>
           <DuncitLoginPage />

@@ -947,4 +947,15 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
     "No Razorpay account is linked yet — the owner connects one from the Partner console before ordering can be switched on.",
   ],
   "partners.venueSetup.weeklyOffHint": ["Days your venue is closed every week."],
+  // Every app's login page has the same two parts: a background and the Getting started pictures.
+  "admin.loginPages.intro": ["What each app shows across the top of its sign-in screen."],
+  "admin.loginPages.studioTitle": ["Login slider"],
+  "admin.loginPages.studioIntro": [
+    "Pictures that slide across the top of the {app} sign-in screen, in this order. With none, the app shows the pictures it ships with.",
+  ],
+  "admin.loginPages.introSlidesTitle": ["First-visit intro slides"],
+  "admin.loginPages.introSlidesHint": [
+    "Up to 3 pictures behind the three intro slides someone sees the first time they open the member app (mWeb and app), in this order.",
+  ],
+  "admin.loginPages.introSlidesEmpty": ["No pictures set: the intro shows its own artwork on a plain background."],
 };

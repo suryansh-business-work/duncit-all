@@ -92,6 +92,12 @@ it.each(STUDIO_APP_IDS.map((id) => [id]))('ships every word the %s app names', (
       'loginChipEvents',
       'loginChipPeople',
       'loginChipPlace',
+      'introFindTitle',
+      'introFindBody',
+      'introMeetTitle',
+      'introMeetBody',
+      'introTicketTitle',
+      'introTicketBody',
     ].map((key) => `studioApp.apps.${id}.${key}`),
   );
   for (const key of Object.values(copy)) expect(shipped[key]).toEqual(expect.any(String));

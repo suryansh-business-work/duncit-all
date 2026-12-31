@@ -1,11 +1,11 @@
 import { GraphQLError } from "graphql";
 import type { AppBuildApp } from "@modules/platform/appBuild/appBuild.model";
 import { STUDIO_APP_LIST } from "@modules/platform/appBuild/appRegistry";
-import { BrandingModel } from "./settings.model";
+import { BrandingModel, type LoginBackground } from "./settings.model";
 
 /**
- * The pictures across the top of a studio app's login screen (Admin > Login
- * Pages). Kept on the Branding document beside the member app's own login
+ * The pictures of a studio app's Getting started slides (Admin > Login Pages);
+ * builds before those slides show them across the top of the login screen. Kept on the Branding document beside the member app's own login
  * backdrop; read by the studio apps on their own query, so a server without it
  * costs them only the slider (they then show the pictures they ship with),
  * never the branding query.
@@ -58,6 +58,48 @@ export const memberIntroSlidesService = {
     const urls = cleanUrls(imageUrls, MEMBER_INTRO_SLIDES_MAX, "The intro");
     await BrandingModel.updateOne({ singleton_key: "branding" }, { $set: { member_intro_slides: urls } }, { upsert: true });
     return urls;
+  },
+};
+
+/** An asset address as stored: trimmed, and https or blank. */
+function cleanUrl(url: string): string {
+  const clean = url.trim();
+  if (clean && !HTTPS_URL.test(clean)) throw badInput("A login image or video must be an https:// address");
+  return clean;
+}
+
+export interface StudioLoginBackground extends LoginBackground {
+  app: AppBuildApp;
+}
+
+/** One studio app's own login image and video, the way Branding keeps the member app's. */
+export const studioLoginBackgroundService = {
+  /** Nothing saved = both switches off (the app then shows the picture it ships with). */
+  async get(app: AppBuildApp): Promise<StudioLoginBackground> {
+    studioApp(app);
+    const doc = await BrandingModel.findOne({ singleton_key: "branding" }, { studio_login_backgrounds: 1 }).lean<{
+      studio_login_backgrounds?: Record<string, LoginBackground>;
+    }>();
+    const saved = doc?.studio_login_backgrounds?.[app];
+    return {
+      app,
+      login_background_image_enabled: saved?.login_background_image_enabled ?? false,
+      login_background_image_url: saved?.login_background_image_url ?? "",
+      login_background_video_enabled: saved?.login_background_video_enabled ?? false,
+      login_background_video_url: saved?.login_background_video_url ?? "",
+    };
+  },
+
+  async update(app: AppBuildApp, input: LoginBackground): Promise<StudioLoginBackground> {
+    studioApp(app);
+    const background: LoginBackground = {
+      login_background_image_enabled: input.login_background_image_enabled,
+      login_background_image_url: cleanUrl(input.login_background_image_url),
+      login_background_video_enabled: input.login_background_video_enabled,
+      login_background_video_url: cleanUrl(input.login_background_video_url),
+    };
+    await BrandingModel.updateOne({ singleton_key: "branding" }, { $set: { [`studio_login_backgrounds.${app}`]: background } }, { upsert: true });
+    return { app, ...background };
   },
 };
 

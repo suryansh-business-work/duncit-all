@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { type MockedResponse } from '@apollo/client/testing';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
@@ -11,7 +11,7 @@ import {
   UPDATE_DUNCIT_LOGIN_PAGE,
   UPDATE_MEMBER_INTRO_SLIDES,
 } from '../duncit/queries';
-import { STUDIO_LOGIN_SLIDES, UPDATE_STUDIO_LOGIN_SLIDES } from '../studio/queries';
+import { STUDIO_LOGIN_BACKGROUND, STUDIO_LOGIN_SLIDES, UPDATE_STUDIO_LOGIN_BACKGROUND, UPDATE_STUDIO_LOGIN_SLIDES } from '../studio/queries';
 
 vi.setConfig({ testTimeout: 20_000 });
 
@@ -217,5 +217,80 @@ describe('Studio app login page', () => {
   it('says so when the server answers with no slider at all', async () => {
     renderAt('/login-pages/brand', [{ request: { query: STUDIO_LOGIN_SLIDES, variables: { app: 'BRAND' } }, result: { data: { studioLoginSlides: null } } }]);
     expect(await screen.findByText('Could not load this login page.')).toBeInTheDocument();
+  });
+});
+
+describe('Studio app login background', () => {
+  const backgroundFor = (app: string, imageOn: boolean) => ({
+    __typename: 'StudioLoginBackground',
+    app,
+    login_background_image_enabled: imageOn,
+    login_background_image_url: imageOn ? PIC : '',
+    login_background_video_enabled: false,
+    login_background_video_url: '',
+  });
+  const slides = (app: string) => ({
+    request: { query: STUDIO_LOGIN_SLIDES, variables: { app } },
+    result: { data: { studioLoginSlides: slidesFor(app, []) } },
+  });
+  const read = (app: string, data: object | null) => ({
+    request: { query: STUDIO_LOGIN_BACKGROUND, variables: { app } },
+    result: { data: { studioLoginBackground: data } },
+    maxUsageCount: 3,
+  });
+  const card = () => within(screen.getByTestId('studio-login-background'));
+
+  it('saves this app’s own image, apart from the Duncit app’s, and confirms', async () => {
+    let sent: Record<string, unknown> | undefined;
+    renderAt('/login-pages/host', [
+      slides('HOST'),
+      read('HOST', backgroundFor('HOST', false)),
+      {
+        request: { query: UPDATE_STUDIO_LOGIN_BACKGROUND, variables: () => true },
+        result: (variables) => {
+          sent = variables;
+          return { data: { updateStudioLoginBackground: backgroundFor('HOST', true) } };
+        },
+      },
+    ]);
+    expect(await card().findByText(/behind the Host Studio sign-in/)).toBeInTheDocument();
+    fireEvent.click(card().getByRole('switch', { name: 'Background image' }));
+    fireEvent.change(card().getByRole('textbox', { name: 'Background image' }), { target: { value: PIC } });
+    fireEvent.click(card().getByTestId('save-duncit-login'));
+    expect(await screen.findByText('Login page saved')).toBeInTheDocument();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByText('Login page saved')).toBeNull());
+    expect(sent).toEqual({
+      app: 'HOST',
+      input: {
+        login_background_image_enabled: true,
+        login_background_image_url: PIC,
+        login_background_video_enabled: false,
+        login_background_video_url: '',
+      },
+    });
+  });
+
+  it('shows the refusal when the save fails', async () => {
+    renderAt('/login-pages/gig', [
+      slides('GIG'),
+      read('GIG', backgroundFor('GIG', false)),
+      { request: { query: UPDATE_STUDIO_LOGIN_BACKGROUND, variables: () => true }, error: new Error('Must be https') },
+    ]);
+    fireEvent.click(await card().findByRole('switch', { name: 'Background image' }));
+    fireEvent.click(card().getByTestId('save-duncit-login'));
+    expect(await card().findByText(/Must be https/)).toBeInTheDocument();
+  });
+
+  it('shows a placeholder while loading, then why it could not be read', async () => {
+    const failed = renderAt('/login-pages/club', [
+      slides('CLUB'),
+      { request: { query: STUDIO_LOGIN_BACKGROUND, variables: { app: 'CLUB' } }, error: new Error('Server down') },
+    ]);
+    expect(screen.getByTestId('studio-login-background').querySelector('.MuiSkeleton-root')).not.toBeNull();
+    expect(await card().findByText(/Server down/)).toBeInTheDocument();
+    failed.unmount();
+    renderAt('/login-pages/brand', [slides('BRAND'), read('BRAND', null)]);
+    expect(await card().findByText('Could not load this login page.')).toBeInTheDocument();
   });
 });

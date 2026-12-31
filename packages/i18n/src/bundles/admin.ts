@@ -1201,15 +1201,18 @@ changeRequests: {
 
     loginPages: {
       title: 'Login Pages',
-      intro: 'What each app shows across the top of its sign-in screen.',
-      studioTitle: 'Login slider',
+      intro: 'Each app’s login background and its Getting started pictures.',
+      backgroundTitle: 'Login background',
+      backgroundHint:
+        'The image or video behind the {app} sign-in and sign-up screens. A video plays muted and looping, and wins if both are on. With both off, the app shows its first Getting started picture.',
+      studioTitle: 'Getting started slides',
       studioIntro:
-        'Pictures that slide across the top of the {app} sign-in screen, in this order. With none, the app shows the pictures it ships with.',
+        'Up to 3 pictures behind the three Getting started slides someone sees the first time they open {app}, in this order.',
       usingDefaults: 'No pictures set: the app shows the pictures it ships with.',
-      introSlidesTitle: 'First-visit intro slides',
+      introSlidesTitle: 'Getting started slides',
       introSlidesHint:
-        'Up to 3 pictures behind the three intro slides someone sees the first time they open the member app (mWeb and app), in this order.',
-      introSlidesEmpty: 'No pictures set: the intro shows its own artwork on a plain background.',
+        'Up to 3 pictures behind the three Getting started slides someone sees the first time they open the member app (mWeb and app), in this order.',
+      introSlidesEmpty: 'No pictures set: the slides show its own artwork on a plain background.',
       slide: 'Picture {n}',
       slideSize: 'Landscape JPG/PNG, ~1080×720px — it is cropped to fill the top of the screen.',
       addSlide: 'Add picture',

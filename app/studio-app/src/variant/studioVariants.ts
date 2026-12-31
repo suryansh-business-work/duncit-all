@@ -50,6 +50,13 @@ export interface StudioAppCopy {
   loginChipEvents: string;
   loginChipPeople: string;
   loginChipPlace: string;
+  /** Getting started: the three slides' headings and lines. */
+  introFindTitle: string;
+  introFindBody: string;
+  introMeetTitle: string;
+  introMeetBody: string;
+  introTicketTitle: string;
+  introTicketBody: string;
 }
 
 export const STUDIO_VARIANTS: Readonly<Record<StudioAppId, StudioVariant>> = {
@@ -71,6 +78,12 @@ export const STUDIO_VARIANTS: Readonly<Record<StudioAppId, StudioVariant>> = {
       loginChipEvents: 'studioApp.apps.venue.loginChipEvents',
       loginChipPeople: 'studioApp.apps.venue.loginChipPeople',
       loginChipPlace: 'studioApp.apps.venue.loginChipPlace',
+      introFindTitle: 'studioApp.apps.venue.introFindTitle',
+      introFindBody: 'studioApp.apps.venue.introFindBody',
+      introMeetTitle: 'studioApp.apps.venue.introMeetTitle',
+      introMeetBody: 'studioApp.apps.venue.introMeetBody',
+      introTicketTitle: 'studioApp.apps.venue.introTicketTitle',
+      introTicketBody: 'studioApp.apps.venue.introTicketBody',
     },
   },
   host: {
@@ -91,6 +104,12 @@ export const STUDIO_VARIANTS: Readonly<Record<StudioAppId, StudioVariant>> = {
       loginChipEvents: 'studioApp.apps.host.loginChipEvents',
       loginChipPeople: 'studioApp.apps.host.loginChipPeople',
       loginChipPlace: 'studioApp.apps.host.loginChipPlace',
+      introFindTitle: 'studioApp.apps.host.introFindTitle',
+      introFindBody: 'studioApp.apps.host.introFindBody',
+      introMeetTitle: 'studioApp.apps.host.introMeetTitle',
+      introMeetBody: 'studioApp.apps.host.introMeetBody',
+      introTicketTitle: 'studioApp.apps.host.introTicketTitle',
+      introTicketBody: 'studioApp.apps.host.introTicketBody',
     },
   },
   club: {
@@ -111,6 +130,12 @@ export const STUDIO_VARIANTS: Readonly<Record<StudioAppId, StudioVariant>> = {
       loginChipEvents: 'studioApp.apps.club.loginChipEvents',
       loginChipPeople: 'studioApp.apps.club.loginChipPeople',
       loginChipPlace: 'studioApp.apps.club.loginChipPlace',
+      introFindTitle: 'studioApp.apps.club.introFindTitle',
+      introFindBody: 'studioApp.apps.club.introFindBody',
+      introMeetTitle: 'studioApp.apps.club.introMeetTitle',
+      introMeetBody: 'studioApp.apps.club.introMeetBody',
+      introTicketTitle: 'studioApp.apps.club.introTicketTitle',
+      introTicketBody: 'studioApp.apps.club.introTicketBody',
     },
   },
   brand: {
@@ -131,6 +156,12 @@ export const STUDIO_VARIANTS: Readonly<Record<StudioAppId, StudioVariant>> = {
       loginChipEvents: 'studioApp.apps.brand.loginChipEvents',
       loginChipPeople: 'studioApp.apps.brand.loginChipPeople',
       loginChipPlace: 'studioApp.apps.brand.loginChipPlace',
+      introFindTitle: 'studioApp.apps.brand.introFindTitle',
+      introFindBody: 'studioApp.apps.brand.introFindBody',
+      introMeetTitle: 'studioApp.apps.brand.introMeetTitle',
+      introMeetBody: 'studioApp.apps.brand.introMeetBody',
+      introTicketTitle: 'studioApp.apps.brand.introTicketTitle',
+      introTicketBody: 'studioApp.apps.brand.introTicketBody',
     },
   },
   gig: {
@@ -151,6 +182,12 @@ export const STUDIO_VARIANTS: Readonly<Record<StudioAppId, StudioVariant>> = {
       loginChipEvents: 'studioApp.apps.gig.loginChipEvents',
       loginChipPeople: 'studioApp.apps.gig.loginChipPeople',
       loginChipPlace: 'studioApp.apps.gig.loginChipPlace',
+      introFindTitle: 'studioApp.apps.gig.introFindTitle',
+      introFindBody: 'studioApp.apps.gig.introFindBody',
+      introMeetTitle: 'studioApp.apps.gig.introMeetTitle',
+      introMeetBody: 'studioApp.apps.gig.introMeetBody',
+      introTicketTitle: 'studioApp.apps.gig.introTicketTitle',
+      introTicketBody: 'studioApp.apps.gig.introTicketBody',
     },
   },
 };

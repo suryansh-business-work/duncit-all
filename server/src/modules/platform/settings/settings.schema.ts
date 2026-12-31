@@ -688,12 +688,19 @@ export const settingsTypeDefs = gql`
     studioOptionFlags(studio: StudioFlagStudio!): [FeatureFlag!]!
     branding: Branding!
     """
-    The pictures across the top of a studio app's login screen (Admin > Login
+    The pictures of a studio app's Getting started slides (Admin > Login
     Pages), in order. Public: the login screen asks before anyone signs in. An
     empty list means the app shows the pictures it ships with. Only the studio
     apps (VENUE, HOST, CLUB, BRAND, GIG) have one.
     """
     studioLoginSlides(app: AppBuildApp!): StudioLoginSlides!
+    """
+    A studio app's own login image and video (Admin > Login Pages). Public: the
+    login screen asks before anyone signs in. With both switches off the app
+    shows the picture it ships with; a video wins when both are on. Only the
+    studio apps (VENUE, HOST, CLUB, BRAND, GIG) have one.
+    """
+    studioLoginBackground(app: AppBuildApp!): StudioLoginBackground!
     """
     The pictures behind the member app's intro slides (Admin > Login Pages >
     Duncit), in slide order: https:// addresses, at most 3. Public: the intro is
@@ -703,7 +710,27 @@ export const settingsTypeDefs = gql`
     appVersionInfo: AppVersionInfo!
   }
 
-  "One studio app's login slider."
+  "One studio app's login image and video: two switches, each with its asset."
+  type StudioLoginBackground {
+    app: AppBuildApp!
+    login_background_image_enabled: Boolean!
+    "An https:// address, or empty."
+    login_background_image_url: String!
+    login_background_video_enabled: Boolean!
+    "An https:// address, or empty."
+    login_background_video_url: String!
+  }
+
+  input StudioLoginBackgroundInput {
+    login_background_image_enabled: Boolean!
+    "An https:// address, or empty."
+    login_background_image_url: String!
+    login_background_video_enabled: Boolean!
+    "An https:// address, or empty."
+    login_background_video_url: String!
+  }
+
+  "One studio app's Getting started pictures."
   type StudioLoginSlides {
     app: AppBuildApp!
     "https:// picture addresses, in slider order. Empty = the app's own pictures."
@@ -740,11 +767,13 @@ export const settingsTypeDefs = gql`
     "Replace the global Pod Shop slider media (managed from the products portal)."
     updatePodShopSlider(input: [PodShopSliderMediaInput!]!): [PodShopSliderMedia!]!
     """
-    Replace a studio app's login pictures (Admin > Login Pages), in the order
+    Replace a studio app's Getting started pictures (Admin > Login Pages), in the order
     given: at most 8, each an https:// address. An empty list puts back the
     pictures the app ships with.
     """
     updateStudioLoginSlides(app: AppBuildApp!, image_urls: [String!]!): StudioLoginSlides!
+    "Replace a studio app's login image and video (Admin > Login Pages)."
+    updateStudioLoginBackground(app: AppBuildApp!, input: StudioLoginBackgroundInput!): StudioLoginBackground!
     """
     Replace the member app's intro slide pictures (Admin > Login Pages >
     Duncit), in slide order: at most 3, each an https:// address. An empty list

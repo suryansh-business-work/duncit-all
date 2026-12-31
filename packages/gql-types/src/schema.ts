@@ -34613,8 +34613,10 @@ export type Mutation = {
   /** Compatibility weights. They must add up to 100 and apply to the next scoring. */
   updateStrategicSettings: StrategicWeights;
   updateStressSettings: StressSettings;
+  /** Replace a studio app's login image and video (Admin > Login Pages). */
+  updateStudioLoginBackground: StudioLoginBackground;
   /**
-   * Replace a studio app's login pictures (Admin > Login Pages), in the order
+   * Replace a studio app's Getting started pictures (Admin > Login Pages), in the order
    * given: at most 8, each an https:// address. An empty list puts back the
    * pictures the app ships with.
    */
@@ -45732,6 +45734,12 @@ export type MutationUpdateStrategicSettingsArgs = {
 
 export type MutationUpdateStressSettingsArgs = {
   input: UpdateStressSettingsInput;
+};
+
+
+export type MutationUpdateStudioLoginBackgroundArgs = {
+  app: AppBuildApp;
+  input: StudioLoginBackgroundInput;
 };
 
 
@@ -59538,7 +59546,14 @@ export type Query = {
   /** The five studio apps in the registry's order, each with its store pages once it is live there. Public: no sign-in needed. */
   studioApps: Array<StudioApp>;
   /**
-   * The pictures across the top of a studio app's login screen (Admin > Login
+   * A studio app's own login image and video (Admin > Login Pages). Public: the
+   * login screen asks before anyone signs in. With both switches off the app
+   * shows the picture it ships with; a video wins when both are on. Only the
+   * studio apps (VENUE, HOST, CLUB, BRAND, GIG) have one.
+   */
+  studioLoginBackground: StudioLoginBackground;
+  /**
+   * The pictures of a studio app's Getting started slides (Admin > Login
    * Pages), in order. Public: the login screen asks before anyone signs in. An
    * empty list means the app shows the pictures it ships with. Only the studio
    * apps (VENUE, HOST, CLUB, BRAND, GIG) have one.
@@ -66995,6 +67010,11 @@ export type QueryStressRunShardsArgs = {
 
 export type QueryStressRunsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryStudioLoginBackgroundArgs = {
+  app: AppBuildApp;
 };
 
 
@@ -82869,7 +82889,28 @@ export type StudioFlagStudio =
   | 'HOST'
   | 'VENUE';
 
-/** One studio app's login slider. */
+/** One studio app's login image and video: two switches, each with its asset. */
+export type StudioLoginBackground = {
+  __typename?: 'StudioLoginBackground';
+  app: AppBuildApp;
+  login_background_image_enabled: Scalars['Boolean']['output'];
+  /** An https:// address, or empty. */
+  login_background_image_url: Scalars['String']['output'];
+  login_background_video_enabled: Scalars['Boolean']['output'];
+  /** An https:// address, or empty. */
+  login_background_video_url: Scalars['String']['output'];
+};
+
+export type StudioLoginBackgroundInput = {
+  login_background_image_enabled: Scalars['Boolean']['input'];
+  /** An https:// address, or empty. */
+  login_background_image_url: Scalars['String']['input'];
+  login_background_video_enabled: Scalars['Boolean']['input'];
+  /** An https:// address, or empty. */
+  login_background_video_url: Scalars['String']['input'];
+};
+
+/** One studio app's Getting started pictures. */
 export type StudioLoginSlides = {
   __typename?: 'StudioLoginSlides';
   app: AppBuildApp;

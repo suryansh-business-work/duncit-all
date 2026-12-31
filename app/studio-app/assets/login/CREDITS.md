@@ -1,4 +1,4 @@
-# Login slider pictures
+# Login background and Getting started pictures
 
 The pictures each studio app shows across the top of its sign-in screen until
 Admin > Login Pages sets its own. Free to use under the Pexels license

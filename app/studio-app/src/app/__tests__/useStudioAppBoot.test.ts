@@ -9,6 +9,7 @@ const mockStop = jest.fn();
 let mockStudio: StudioVariant = STUDIO_VARIANTS.venue;
 jest.mock('@studio/variant/currentStudio', () => ({ currentStudio: () => mockStudio }));
 let mockReady = false;
+let mockIntroSeen: boolean | null = false;
 const store = (name: string, method: string) => ({
   getState: () => ({
     [method]: () => {
@@ -41,6 +42,17 @@ jest.mock('@/stores/consent.store', () => ({ useConsentStore: store('consent', '
 jest.mock('@/stores/selected-venue.store', () => ({
   useSelectedVenueStore: store('venue', 'hydrate'),
 }));
+jest.mock('@/stores/intro.store', () => {
+  const intro = (selector: (s: { seen: boolean | null }) => boolean) =>
+    selector({ seen: mockIntroSeen });
+  intro.getState = () => ({
+    hydrate: () => {
+      mockCalls.push('intro');
+      return Promise.resolve();
+    },
+  });
+  return { useIntroStore: intro };
+});
 jest.mock('@/stores/config.store', () => ({ useConfigStore: store('config', 'load') }));
 
 beforeEach(() => {
@@ -52,7 +64,7 @@ beforeEach(() => {
 it('reads every saved store once on launch and starts analytics', () => {
   const { rerender } = renderHook(() => useStudioAppBoot());
   rerender({});
-  for (const name of ['theme', 'consent', 'venue', 'auth', 'config', 'analytics']) {
+  for (const name of ['theme', 'consent', 'venue', 'auth', 'config', 'intro', 'analytics']) {
     expect(mockCalls.filter((c) => c === name)).toHaveLength(1);
   }
   expect(mockCalls).toContain('session');
@@ -87,6 +99,10 @@ it('reports whether the saved session has been read', () => {
   expect(renderHook(() => useStudioAppBoot()).result.current).toBe(false);
   mockReady = true;
   expect(renderHook(() => useStudioAppBoot()).result.current).toBe(true);
+  // Whether Getting started was seen decides the first screen, so it is waited for too.
+  mockIntroSeen = null;
+  expect(renderHook(() => useStudioAppBoot()).result.current).toBe(false);
+  mockIntroSeen = false;
 });
 
 it('stops analytics on unmount', () => {

@@ -16,7 +16,7 @@ const VIDEO = 'https://cdn.duncit.com/login/bg.mp4';
 
 const renderForm = (initial: DuncitLoginValues = OFF, extra: Partial<Parameters<typeof DuncitLoginForm>[0]> = {}) => {
   const onSubmit = vi.fn().mockResolvedValue(undefined);
-  const view = render(<DuncitLoginForm initialValues={initial} saving={false} error={null} onSubmit={onSubmit} {...extra} />);
+  const view = render(<DuncitLoginForm hint="With both off, the app keeps its own." initialValues={initial} saving={false} error={null} onSubmit={onSubmit} {...extra} />);
   return { onSubmit, ...view };
 };
 

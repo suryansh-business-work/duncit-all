@@ -18,7 +18,9 @@ module.exports = {
     // Member modules a studio app answers with its own (metro.config.js OVERRIDES).
     '^@/components/AppHeader$': '<rootDir>/src/overrides/AppHeader.tsx',
     '^@/hooks/useTranslation$': '<rootDir>/src/overrides/useTranslation.ts',
-    '^@/components/AuthBackground$': '<rootDir>/src/login/index.ts',
+    '^@/components/AuthBackground/useAuthHeroMedia$': '<rootDir>/src/overrides/useAuthHeroMedia.ts',
+    '^@/screens/IntroScreen/useIntroSlides$': '<rootDir>/src/overrides/useIntroSlides.ts',
+    '^@/components/AuthTopEntry$': '<rootDir>/src/overrides/AuthTopEntry.tsx',
     '^@/services/graphql\\.client$': '<rootDir>/src/overrides/graphql.client.ts',
     '^@/hooks/useMyVenues$': '<rootDir>/src/overrides/useMyVenues.ts',
     '^@/venueSmart/pos/useBackToPosHome$': '<rootDir>/src/overrides/useBackToPosHome.ts',

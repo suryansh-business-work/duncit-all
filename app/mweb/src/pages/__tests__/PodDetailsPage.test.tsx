@@ -95,7 +95,11 @@ vi.mock('../pod-details-page/PodHero', () => ({
   ),
 }));
 vi.mock('../pod-details-page/PodOverview', () => ({
-  default: ({ onAddStatus }: any) => <button onClick={onAddStatus}>add-status</button>,
+  default: ({ pod, onAddStatus }: any) => (
+    <button onClick={onAddStatus} title={pod.host_names.join()}>
+      add-status
+    </button>
+  ),
 }));
 vi.mock('../pod-details-page/PodCommercePreview', () => ({
   default: ({ onVariantQuantity, isExpired }: any) => (
@@ -175,6 +179,7 @@ const podData = {
     pod_hashtag: ['yoga', 'chill'],
     pod_images_and_videos: [{ url: 'u', type: 'image' }],
     pod_hosts_id: ['u1'],
+    host_names: ['Host A'],
     pod_attendees: ['u2'],
     pod_date_time: '2999-01-01T10:00:00.000Z',
     pod_type: 'FREE',
@@ -251,6 +256,8 @@ describe('PodDetailsPage', () => {
   it('renders the populated pod once all data resolves', async () => {
     setup([slugMock('pod1'), detailsMock, peopleMock]);
     expect(await screen.findByText('Sunset Yoga')).toBeInTheDocument();
+    // The title block names the host, as the app does.
+    expect(screen.getByText('add-status')).toHaveAttribute('title', 'Host A');
     expect(screen.getByTestId('accordions')).toBeInTheDocument();
     expect(screen.getByTestId('social')).toBeInTheDocument();
     expect(screen.getByTestId('map')).toBeInTheDocument();

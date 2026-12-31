@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import SwapHorizIcon from '@mui/icons-material/SwapHoriz';
 import {
   profileMenuSections,
   profileSectionSubtitleKeys,
@@ -15,11 +14,6 @@ import { SECTION_ICONS, menuEntry } from './profileSections';
 
 export interface MenuSectionsProps {
   flags: ProfileMenuFlags;
-  /** More than one studio is open to this account — the switch row shows. */
-  canSwitch: boolean;
-  /** The studio in effect, named under the switch row. */
-  modeLabel: string;
-  onSwitch: () => void;
   publicPolicies: { id: string; slug: string; title: string }[];
   policiesLoading: boolean;
   policiesOpen: boolean;
@@ -31,15 +25,11 @@ export interface MenuSectionsProps {
  * The five collapsible section cards — Explore & Community, Work & Earnings,
  * Shopping & Orders, Account & Preferences, Support & Legal. What each lists
  * (and the flag that hides a row) is the shared `profileMenuSections`; the
- * Account card adds Switch role (the mode and colour theme live in the
- * Appearance card above Log out), the Support card the Policies list. Native
- * twin: Sidebar/SidebarSections.
+ * Support card adds the Policies list (the mode and colour theme live in the
+ * Appearance card above Log out). Native twin: Sidebar/SidebarSections.
  */
 export default function MenuSections({
   flags,
-  canSwitch,
-  modeLabel,
-  onSwitch,
   publicPolicies,
   policiesLoading,
   policiesOpen,
@@ -50,21 +40,6 @@ export default function MenuSections({
   const showPolicies = policiesLoading || publicPolicies.length > 0;
 
   const extras: Partial<Record<ProfileMenuSectionId, { labels: string[]; rows: ReactNode[] }>> = {
-    account: {
-      labels: canSwitch ? [t('mweb.common.switchRole')] : [],
-      rows: [
-        canSwitch ? (
-          <MenuRow
-            key="switch"
-            testId="sidebar-switch-role"
-            icon={<SwapHorizIcon />}
-            label={t('mweb.common.switchRole')}
-            secondary={modeLabel}
-            onClick={onSwitch}
-          />
-        ) : null,
-      ],
-    },
     support: {
       labels: showPolicies ? [t('mweb.common.policies')] : [],
       rows: [
@@ -81,7 +56,7 @@ export default function MenuSections({
     },
   };
 
-  const sections = profileMenuSections(flags, { extraRows: ['account'] }).map((section) => {
+  const sections = profileMenuSections(flags).map((section) => {
     const extra = extras[section.id];
     const subtitle = [...profileSectionSubtitleKeys(section.items).map((key) => t(key)), ...(extra?.labels ?? [])];
     return (

@@ -136,12 +136,6 @@ export default function AppHeader({
       <Toolbar variant="dense" disableGutters sx={toolbarSx(showGreeting)}>
         <HeaderLeading
           minimal={minimal}
-          studio={effectiveStudio}
-          // The chip opens the Studio it names — the same page the menu's Studio
-          // entry opens; roles are switched there (its tabs) or from the menu.
-          onOpenStudio={() => {
-            if (effectiveStudio !== 'USER') navigate(STUDIO_OPTIONS_ENTRY[effectiveStudio].path);
-          }}
           selectedLocationName={loc.selectedLocation?.location_name}
           selectedZoneName={selectedZoneName}
           placeReady={placeReady}

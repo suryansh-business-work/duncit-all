@@ -115,31 +115,26 @@ describe('Sidebar branch coverage', () => {
 
   it('jumps to the venue Studio screen after switching modes, keeping the card layout', () => {
     renderWithProviders(<Sidebar onClose={jest.fn()} />);
-    fireEvent.press(screen.getByTestId('sidebar-section-account-toggle'));
-    fireEvent.press(screen.getByTestId('sidebar-switch-role'));
-    fireEvent.press(screen.getByTestId('studio-switch-VENUE'));
-    fireEvent.press(screen.getByTestId('studio-switch-confirm'));
+    fireEvent.press(screen.getByTestId('sidebar-studios-toggle'));
+    fireEvent.press(screen.getByTestId('sidebar-studio-VENUE'));
     // The unified card layout stays; switching jumps to the venue Studio screen.
     expect(screen.getByTestId('sidebar-grid-pod-history')).toBeOnTheScreen();
     expect(mockNavigate).toHaveBeenCalledWith(STUDIO_ROUTE.VENUE);
   });
 
-  it('copes with no signed-in user and no policies (no switch button)', () => {
+  it('copes with no signed-in user and no policies (no studios)', () => {
     mockMe.mockReturnValue({ data: {} });
     mockPolicies.mockReturnValue({ data: {} });
     renderWithProviders(<Sidebar onClose={jest.fn()} />);
     expect(screen.getByTestId('sidebar-panel')).toBeOnTheScreen();
     expect(screen.getByTestId('profile-completion')).toBeOnTheScreen();
-    // Support lists Help and FAQs but no Policies, and Account no Switch role.
+    // Support lists Help and FAQs but no Policies.
     expect(screen.getByTestId('sidebar-section-support-subtitle')).toHaveTextContent(
       'Help, FAQs, Learnings',
-    );
-    expect(screen.getByTestId('sidebar-section-account-subtitle')).not.toHaveTextContent(
-      /Switch role/,
     );
     fireEvent.press(screen.getByTestId('sidebar-section-support-toggle'));
     fireEvent.press(screen.getByTestId('sidebar-section-account-toggle'));
     expect(screen.queryByTestId('sidebar-policies')).toBeNull();
-    expect(screen.queryByTestId('sidebar-switch-role')).toBeNull();
+    expect(screen.queryByTestId('sidebar-studios')).toBeNull();
   });
 });

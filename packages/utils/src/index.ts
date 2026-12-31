@@ -2252,13 +2252,12 @@ export {
 export {
   EMAIL_GATED_STUDIO_MODES,
   STUDIO_EMAIL_GATE_KEYS,
+  STUDIO_HINT_KEY,
   STUDIO_ROLE_LABEL_KEY,
   heldStudioModes,
-  studioEntryFor,
   studioModeFor,
   studioNeedsVerifiedEmail,
-  studioSwitchConfirm,
-  type StudioSwitchConfirm,
+  studioSwitchOrder,
 } from './studio-switcher';
 export {
   buildDetailedOrderTimeline,

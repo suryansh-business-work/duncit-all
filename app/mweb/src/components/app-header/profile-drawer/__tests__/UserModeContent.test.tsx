@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { MockedProvider } from '@apollo/client/testing/react';
 import { MemoryRouter } from 'react-router';
 import { ConfirmProvider } from '@duncit/dialogs';
-import { QUICK_ACCESS_STORAGE_KEY, type ProfileMenuFlags } from '@duncit/utils';
+import { QUICK_ACCESS_STORAGE_KEY, type AutoPodActionCounts, type PartnerStudioMode, type ProfileMenuFlags } from '@duncit/utils';
 import UserModeContent from '../UserModeContent';
 import { ACTIVE_ADS } from '../../../ads/useActiveAds';
 import type { StudioMode } from '../../../../studio-mode';
@@ -35,7 +35,10 @@ interface RenderProps {
   mode?: StudioMode;
   flags?: ProfileMenuFlags;
   badgeCounts?: Record<string, number>;
+  lastStudio?: PartnerStudioMode | null;
+  autoPodCounts?: AutoPodActionCounts;
   onNavigate?: (to: string) => void;
+  onSwitch?: (mode: StudioMode) => void;
 }
 
 function content(props: RenderProps) {
@@ -49,7 +52,10 @@ function content(props: RenderProps) {
             mode={props.mode ?? 'USER'}
             flags={props.flags ?? {}}
             badgeCounts={props.badgeCounts}
+            lastStudio={props.lastStudio}
+            autoPodCounts={props.autoPodCounts}
             onNavigate={props.onNavigate ?? vi.fn()}
+            onSwitch={props.onSwitch ?? vi.fn()}
           />
         </ConfirmProvider>
       </MemoryRouter>
@@ -211,7 +217,7 @@ describe('UserModeContent — Quick Access', () => {
   });
 });
 
-describe('UserModeContent — Studio and Duncit Coin cards', () => {
+describe('UserModeContent — studios under the profile', () => {
   beforeEach(() => {
     mockBranding.mockReturnValue({ venuesCardVideoUrl: '' });
     localStorage.clear();
@@ -219,68 +225,90 @@ describe('UserModeContent — Studio and Duncit Coin cards', () => {
     userInfo.me.is_email_verified = true;
   });
 
-  it('explains instead of opening the Host studio while the email is unverified', async () => {
-    userInfo.me.is_email_verified = false;
+  const ALL = ['HOST', 'VENUE_OWNER', 'CLUB_ADMIN', 'ECOMM_MANAGER'];
+  const rows = () =>
+    Array.from(screen.getByTestId('sidebar-studios').querySelectorAll('button[data-testid^="sidebar-studio-"]')).map((row) =>
+      row.getAttribute('data-testid')?.replace('sidebar-studio-', '')
+    );
+
+  it('shows the last used studio and the rest on Show more, in the same order', () => {
+    renderContent({ me: FULL_ME, roles: ALL, lastStudio: 'CLUB', flags: { products: true } });
+    expect(rows()).toEqual(['CLUB']);
+    const toggle = screen.getByRole('button', { name: 'Show more (3)' });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(toggle);
+    expect(rows()).toEqual(['CLUB', 'HOST', 'VENUE', 'ECOMM']);
+    expect(screen.getByText('Requests, slots and earnings')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Show less', expanded: true }));
+    expect(rows()).toEqual(['CLUB']);
+  });
+
+  it('lists nothing for a consumer, no Show more with one studio, and no brand while products are off', () => {
+    const { rerender } = renderContent({ me: FULL_ME });
+    expect(screen.queryByTestId('sidebar-studios')).not.toBeInTheDocument();
+    expect(screen.getByText('jane@example.com')).toBeInTheDocument();
+    rerender(content({ me: FULL_ME, roles: ['HOST', 'ECOMM_MANAGER'], flags: { products: false } }));
+    expect(rows()).toEqual(['HOST']);
+    expect(screen.queryByTestId('sidebar-studios-toggle')).not.toBeInTheDocument();
+  });
+
+  it('marks the studio in effect, where the profile row goes back to User mode', () => {
+    const onSwitch = vi.fn();
     const onNavigate = vi.fn();
-    renderContent({ me: FULL_ME, roles: ['HOST'], onNavigate });
-    fireEvent.click(screen.getByRole('button', { name: 'Studio' }));
-    const dialog = await screen.findByRole('dialog', { name: 'Verify your email first' });
+    const { rerender } = renderContent({ me: FULL_ME, roles: ALL, mode: 'VENUE', onSwitch, onNavigate });
+    expect(rows()).toEqual(['VENUE']);
+    expect(screen.getByTestId('sidebar-studio-VENUE')).toHaveAttribute('aria-current', 'true');
+    // The coin card is a consumer reward — it stays out of a studio.
+    expect(screen.queryByTestId('sidebar-duncit-coin')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to User' }));
+    expect(onSwitch).toHaveBeenCalledWith('USER');
     expect(onNavigate).not.toHaveBeenCalled();
+
+    rerender(content({ me: FULL_ME, roles: ALL, onSwitch, onNavigate }));
+    expect(screen.getByTestId('sidebar-studio-HOST')).not.toHaveAttribute('aria-current');
+    expect(within(screen.getByTestId('sidebar-identity')).getByText('User')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Open your profile' }));
+    expect(onNavigate).toHaveBeenCalledWith('/profile');
+  });
+
+  it('counts the Auto Pods waiting on a role, capped at 9+', () => {
+    renderContent({ me: FULL_ME, roles: ALL, autoPodCounts: { venue: 0, host: 12, club: 2 } });
+    fireEvent.click(screen.getByTestId('sidebar-studios-toggle'));
+    expect(screen.getByTestId('sidebar-studio-HOST-count')).toHaveTextContent('9+');
+    expect(screen.getByTestId('sidebar-studio-CLUB-count')).toHaveTextContent('2');
+    expect(screen.queryByTestId('sidebar-studio-VENUE-count')).not.toBeInTheDocument();
+  });
+
+  it('asks for a verified email instead of opening the Host studio', async () => {
+    userInfo.me.is_email_verified = false;
+    const onSwitch = vi.fn();
+    renderContent({ me: FULL_ME, roles: ['HOST'], onSwitch });
+    fireEvent.click(screen.getByTestId('sidebar-studio-HOST'));
+    const dialog = await screen.findByRole('dialog', { name: 'Verify your email first' });
     fireEvent.click(within(dialog).getByRole('button', { name: 'Verify email' }));
     await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith('/profile?verifyEmail=1'));
-    expect(onNavigate).not.toHaveBeenCalled();
+    expect(onSwitch).not.toHaveBeenCalled();
   });
 
   it('leaves everything as it was when the unverified user picks "Not now"', async () => {
     userInfo.me.is_email_verified = false;
-    const onNavigate = vi.fn();
-    renderContent({ me: FULL_ME, roles: ['CLUB_ADMIN'], mode: 'CLUB', onNavigate });
-    fireEvent.click(screen.getByRole('button', { name: 'Studio' }));
+    const onSwitch = vi.fn();
+    renderContent({ me: FULL_ME, roles: ['CLUB_ADMIN'], onSwitch });
+    fireEvent.click(screen.getByTestId('sidebar-studio-CLUB'));
     const dialog = await screen.findByRole('dialog', { name: 'Verify your email first' });
     fireEvent.click(within(dialog).getByRole('button', { name: 'Not now' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
-    expect(onNavigate).not.toHaveBeenCalled();
+    expect(onSwitch).not.toHaveBeenCalled();
     expect(mockNavigate).not.toHaveBeenCalled();
   });
 
   it('still opens the Brand studio on an unverified email — it is not gated', () => {
     userInfo.me.is_email_verified = false;
-    const onNavigate = vi.fn();
-    renderContent({ me: FULL_ME, roles: ['ECOMM_MANAGER'], flags: { products: true }, onNavigate });
-    fireEvent.click(screen.getByRole('button', { name: 'Studio' }));
-    expect(onNavigate).toHaveBeenCalledWith('/products/options');
+    const onSwitch = vi.fn();
+    renderContent({ me: FULL_ME, roles: ['ECOMM_MANAGER'], flags: { products: true }, onSwitch });
+    fireEvent.click(screen.getByTestId('sidebar-studio-ECOMM'));
+    expect(onSwitch).toHaveBeenCalledWith('ECOMM');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-  });
-
-  it('gives a partner ONE "Studio" entry in any mode, and a consumer none', () => {
-    const onNavigate = vi.fn();
-    const { rerender } = renderContent({ me: FULL_ME, onNavigate });
-    expect(screen.queryByTestId('sidebar-studio-options')).not.toBeInTheDocument();
-
-    // A host still in User mode already has the entry: it opens the Studio on
-    // the first role they hold.
-    rerender(content({ me: FULL_ME, roles: ['HOST'], onNavigate }));
-    fireEvent.click(screen.getByRole('button', { name: 'Studio' }));
-    expect(onNavigate).toHaveBeenLastCalledWith('/host/options');
-
-    rerender(content({ me: FULL_ME, roles: ['HOST'], mode: 'HOST', onNavigate }));
-    const entry = screen.getByRole('button', { name: 'Studio' });
-    expect(entry).toHaveAccessibleDescription('Everything for your partner roles in one place');
-    fireEvent.keyDown(entry, { key: 'Enter' });
-    expect(onNavigate).toHaveBeenCalledTimes(2);
-    // The coin card is a consumer reward — it stays out of a studio.
-    expect(screen.queryByTestId('sidebar-duncit-coin')).not.toBeInTheDocument();
-  });
-
-  it('offers a brand manager the Studio only while products are on, and drops it once roles are gone', () => {
-    const onNavigate = vi.fn();
-    const { rerender } = renderContent({ me: FULL_ME, roles: ['ECOMM_MANAGER'], flags: { products: false }, onNavigate });
-    expect(screen.queryByTestId('sidebar-studio-options')).not.toBeInTheDocument();
-    rerender(content({ me: FULL_ME, roles: ['ECOMM_MANAGER'], flags: { products: true }, onNavigate }));
-    fireEvent.click(screen.getByRole('button', { name: 'Studio' }));
-    expect(onNavigate).toHaveBeenCalledWith('/products/options');
-    rerender(content({ me: FULL_ME, roles: [], flags: { products: true }, onNavigate }));
-    expect(screen.queryByTestId('sidebar-studio-options')).not.toBeInTheDocument();
   });
 
   it('shows the Duncit Coin card in User mode, opening the ledger', () => {

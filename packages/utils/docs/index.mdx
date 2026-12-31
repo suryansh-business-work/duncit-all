@@ -416,11 +416,11 @@ exports:
   - 'STUDIO_ROLE_LABEL_KEY'
   - 'heldStudioModes'
   - 'studioModeFor'
-  - 'studioEntryFor'
   - 'EMAIL_GATED_STUDIO_MODES'
   - 'studioNeedsVerifiedEmail'
   - 'STUDIO_EMAIL_GATE_KEYS'
-  - 'studioSwitchConfirm'
+  - 'studioSwitchOrder'
+  - 'STUDIO_HINT_KEY'
   - 'VENUE_POD_PHASES'
   - 'venuePodPhase'
   - 'podsByPhase'
@@ -1182,17 +1182,18 @@ matchPages(pages, 'leads', 5); // [Leads, Lead Stages] — the name that is the 
 matchPages(pages, 'settings', 5); // [Lead Stages] — found by its menu path
 ```
 
-The Studio role switcher (mWeb and native). The apps show ONE "Studio" sidebar entry for every partner and put the role switcher at the top of the Studio page itself; which roles it offers, which role the Studio opens on and where the entry points are one rule, here.
+The Studio role switcher (mWeb and native). The sidebar lists the account's studios under the profile, and the Studio page has the role switcher at its top; which roles they offer, in what order, and which role the Studio opens on are one rule, here.
 
 | Export | Signature | Meaning |
 | --- | --- | --- |
 | `heldStudioModes` | `(roles, access?) => PartnerStudioMode[]` | The partner roles the switcher offers, in switcher order (`HOST`, `VENUE`, `ECOMM`, `CLUB`) — only the ones held, and never `ECOMM` while `access.products` is off. One entry means no switcher is drawn. |
 | `studioModeFor` | `(mode, roles, access?) => PartnerStudioMode \| null` | The role the Studio opens on: the remembered mode while it is still held, otherwise the first held role. `null` without a partner role. |
-| `studioEntryFor` | `(mode, roles, access?) => StudioOptionsEntry \| null` | The single "Studio" sidebar entry — the `studioModeFor` role's Options `path` / `route` / `portal` under the `mweb.studioOptions.studioEntry` title and hint. `null` without a partner role. |
+| `studioSwitchOrder` | `(mode, last, roles, access?) => PartnerStudioMode[]` | The studios the sidebar lists under the profile: the one in effect first, else the last used, then the rest in switcher order. Empty without a partner role. |
+| `STUDIO_HINT_KEY` | `Record<PartnerStudioMode, string>` | The line under each studio's name in that list. |
 | `STUDIO_ROLE_LABEL_KEY` | `Record<PartnerStudioMode, string>` | The translation key of each role's short name on the switcher (Host, Venue, Brand, Club Admin). |
 
 ```ts
-import { heldStudioModes, studioEntryFor, studioModeFor } from '@duncit/utils';
+import { heldStudioModes, studioModeFor, studioSwitchOrder } from '@duncit/utils';
 
 const roles = ['VENUE_OWNER', 'ECOMM_MANAGER'];
 
@@ -1200,8 +1201,8 @@ heldStudioModes(roles);                       // ['VENUE', 'ECOMM']
 heldStudioModes(roles, { products: false });  // ['VENUE'] — one role, so no switcher
 studioModeFor('USER', roles);                 // 'VENUE' — first held role
 studioModeFor('ECOMM', roles);                // 'ECOMM' — the remembered role
-studioEntryFor('ECOMM', roles)?.path;         // '/products/options'
-studioEntryFor('USER', []);                   // null — a consumer has no Studio entry
+studioSwitchOrder('USER', 'ECOMM', roles);     // ['ECOMM', 'VENUE'] — the last used one leads
+studioSwitchOrder('USER', null, []);          // [] — a consumer has no studios
 ```
 
 The Host, Venue and Club Admin studios stay shut until the account's email is verified. Both apps check this when someone opens the Studio, switches role, or lands on an Options page, and show the "verify your email first" message instead.
@@ -1210,7 +1211,6 @@ The Host, Venue and Club Admin studios stay shut until the account's email is ve
 | --- | --- | --- |
 | `EMAIL_GATED_STUDIO_MODES` | `readonly PartnerStudioMode[]` | `['HOST', 'VENUE', 'CLUB']`. The Brand studio and User mode are not gated. |
 | `studioNeedsVerifiedEmail` | `(mode, isEmailVerified) => boolean` | `true` when `mode` is gated and the email is not verified. Only an explicit `true` counts as verified, so `null` / `undefined` keep the studio shut. |
-| `studioSwitchConfirm` | `(pending, current, isEmailVerified) => { verifyEmail, disabled }` | The role switcher's confirm button. `verifyEmail`: the pick is gated, so the button verifies the email instead of switching. `disabled`: the pick is the open role already active. |
 | `STUDIO_EMAIL_GATE_KEYS` | `{ title, body, action, dismiss }` | The translation keys of the message (`mweb.studioOptions.emailGate*`). |
 
 ```ts
@@ -5845,8 +5845,8 @@ Support hub reads them by.
 
 **Section cards** come from `profileMenuSections(flags)`: Explore & Community, Work & Earnings,
 Shopping & Orders, Account & Preferences and Support & Legal, each with only its visible rows. A
-section with no visible row is left out unless named in `extraRows` (the apps add Switch role and
-Dark mode to Account, and the Policies list to Support). `profileSectionSubtitleKeys` gives the
+section with no visible row is left out unless named in `extraRows` (for a section whose app adds rows
+of its own; the apps add the Policies list to Support, which always has rows). `profileSectionSubtitleKeys` gives the
 one-line subtitle — a row's short name (`subtitleKey`) when it has one, the gift-card pair once.
 
 ```ts

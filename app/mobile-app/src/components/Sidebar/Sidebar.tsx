@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackActions, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -14,13 +13,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useAutoPodCounts } from '@/hooks/useAutoPodCounts';
 import { useStudioModeStore } from '@/stores/studio-mode.store';
-import {
-  STUDIO_LABEL_KEY,
-  availableModes,
-  resolveMode,
-  studioSwitchRoute,
-} from '@/utils/studio-mode';
-import { StudioSwitchDialog } from '@/components/StudioSwitchDialog';
+import { resolveMode, studioSwitchRoute, type StudioMode } from '@/utils/studio-mode';
 import { isTabRoute } from '@/navigation/tabs';
 import type { MenuRoute, MenuStackRoute, RootStackParamList } from '@/navigation/types';
 import { SidebarAppearance } from './SidebarAppearance';
@@ -36,9 +29,9 @@ import { RefreshScrollView } from '@/components/PullToRefresh';
 
 /**
  * Body of the account menu screen (/menu) — the RN twin of mWeb's <MenuPanel/>.
- * Every role shares one card-based layout: the profile card, Quick Access,
- * the Studio and Duncit Coin cards, then five collapsible section cards (the
- * role switch and dark mode sit in Account, the policies in Support) and logout. It is a pushed screen rather than a drawer, so hardware Back and a
+ * Every role shares one card-based layout: the profile card with the studios
+ * the account can jump into, Quick Access, the Duncit Coin card, then five
+ * collapsible section cards (the policies sit in Support) and logout. It is a pushed screen rather than a drawer, so hardware Back and a
  * cold deep link behave like any other route; the ✕ returns to where the user
  * came from.
  */
@@ -65,22 +58,24 @@ export function Sidebar({ onClose }: Readonly<{ onClose: () => void }>) {
   const unreadChats = useChatUnreadTotal();
   const showProducts = flags.products === true;
   const studioMode = useStudioModeStore((s) => s.mode);
+  const lastStudio = useStudioModeStore((s) => s.lastStudio);
   const setStudioMode = useStudioModeStore((s) => s.setMode);
   // Products off drops the E-commerce studio from the switcher AND from a
   // persisted mode, so nobody is left sitting in a studio whose screens are gated.
   const studioAccess = { products: showProducts };
   const effectiveMode = resolveMode(studioMode, roles, studioAccess);
-  const canSwitch = availableModes(roles, studioAccess).length > 1;
   const logout = useLogout();
 
-  const [switchOpen, setSwitchOpen] = useState(false);
-  // Read once for a partner and re-read when the dialog opens, so the switch
-  // itself never waits on the network to decide where to land.
+  // Read once for a partner, so a jump never waits on the network to decide
+  // where to land.
   const autoPods = useAutoPodCounts(roles);
 
-  const openSwitch = () => {
-    autoPods.reload();
-    setSwitchOpen(true);
+  // Jump straight to the role's Studio screen, or to its Auto Pod queue when
+  // offers are waiting on that role. User mode goes Home.
+  const switchTo = (next: StudioMode) => {
+    setStudioMode(next);
+    onClose();
+    navigation.navigate(studioSwitchRoute(next, autoPods.counts));
   };
 
   // MenuStackRoute is a union of param-less screens; RN v7's distributive
@@ -142,18 +137,18 @@ export function Sidebar({ onClose }: Readonly<{ onClose: () => void }>) {
               account={me}
               roles={roles}
               mode={effectiveMode}
+              lastStudio={lastStudio}
+              autoPodCounts={autoPods.counts}
               flags={flags}
               badgeCounts={{ chats: unreadChats }}
               onNavigate={go}
+              onSwitch={switchTo}
             />
           )}
 
           <SidebarSections
             flags={flags}
             onNavigate={go}
-            canSwitch={canSwitch}
-            modeLabel={t(STUDIO_LABEL_KEY[effectiveMode])}
-            onSwitch={openSwitch}
             policies={policiesData?.publicPolicies ?? []}
             policiesLoading={policiesLoading}
             onSelectPolicy={(slug) => navigation.push('Policy', { slug })}
@@ -168,21 +163,6 @@ export function Sidebar({ onClose }: Readonly<{ onClose: () => void }>) {
           }}
         />
       </SafeAreaView>
-      <StudioSwitchDialog
-        open={switchOpen}
-        roles={roles}
-        showProducts={showProducts}
-        current={effectiveMode}
-        onClose={() => setSwitchOpen(false)}
-        onSelect={(next) => {
-          setStudioMode(next);
-          setSwitchOpen(false);
-          onClose();
-          // Jump straight to the selected role's Studio screen — or to its
-          // Auto Pod queue when offers are waiting on that role.
-          navigation.navigate(studioSwitchRoute(next, autoPods.counts));
-        }}
-      />
     </YStack>
   );
 }

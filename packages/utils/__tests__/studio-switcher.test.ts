@@ -3,12 +3,12 @@ import { STUDIO_OPTIONS_ENTRY } from '../src/studio-options';
 import {
   EMAIL_GATED_STUDIO_MODES,
   STUDIO_EMAIL_GATE_KEYS,
+  STUDIO_HINT_KEY,
   STUDIO_ROLE_LABEL_KEY,
   heldStudioModes,
-  studioEntryFor,
   studioModeFor,
   studioNeedsVerifiedEmail,
-  studioSwitchConfirm,
+  studioSwitchOrder,
 } from '../src/studio-switcher';
 
 const EVERY_ROLE = ['HOST', 'VENUE_OWNER', 'CLUB_ADMIN', 'ECOMM_MANAGER'];
@@ -65,43 +65,6 @@ describe('studioModeFor', () => {
   });
 });
 
-describe('studioEntryFor', () => {
-  it('is one "Studio" entry that opens the active role’s Options page', () => {
-    expect(studioEntryFor('VENUE', EVERY_ROLE)).toEqual({
-      labelKey: 'mweb.studioOptions.studioEntry',
-      hintKey: 'mweb.studioOptions.studioEntryHint',
-      path: STUDIO_OPTIONS_ENTRY.VENUE.path,
-      route: STUDIO_OPTIONS_ENTRY.VENUE.route,
-      portal: STUDIO_OPTIONS_ENTRY.VENUE.portal,
-    });
-  });
-
-  it('is offered in User mode too, opening the first role the user holds', () => {
-    expect(studioEntryFor('USER', ['CLUB_ADMIN'])).toMatchObject({
-      labelKey: 'mweb.studioOptions.studioEntry',
-      path: '/clubs/options',
-      route: 'ClubOptions',
-    });
-  });
-
-  it('carries the same name whichever role is active', () => {
-    const labels = (['HOST', 'VENUE', 'ECOMM', 'CLUB'] as const).map(
-      (mode) => studioEntryFor(mode, EVERY_ROLE)?.labelKey,
-    );
-    expect(new Set(labels)).toEqual(new Set(['mweb.studioOptions.studioEntry']));
-  });
-
-  it('is null for a user with no partner role, and for a brand-only user while products are off', () => {
-    expect(studioEntryFor('USER', [])).toBeNull();
-    expect(studioEntryFor('ECOMM', ['ECOMM_MANAGER'], { products: false })).toBeNull();
-  });
-
-  it('does not change the per-role Options entries it is built from', () => {
-    studioEntryFor('HOST', ['HOST']);
-    expect(STUDIO_OPTIONS_ENTRY.HOST.labelKey).toBe('mweb.studioOptions.hostEntry');
-  });
-});
-
 describe('studioNeedsVerifiedEmail', () => {
   it('gates exactly the Host, Venue and Club Admin studios', () => {
     expect(EMAIL_GATED_STUDIO_MODES).toEqual(['HOST', 'VENUE', 'CLUB']);
@@ -131,30 +94,23 @@ describe('studioNeedsVerifiedEmail', () => {
   });
 });
 
-describe('studioSwitchConfirm', () => {
-  it('switches to an open role that differs from the active one', () => {
-    expect(studioSwitchConfirm('VENUE', 'HOST', true)).toEqual({ verifyEmail: false, disabled: false });
-    expect(studioSwitchConfirm('ECOMM', 'HOST', false)).toEqual({ verifyEmail: false, disabled: false });
+describe('studioSwitchOrder', () => {
+  it('leads with the studio in effect, whichever was used last', () => {
+    expect(studioSwitchOrder('VENUE', 'CLUB', EVERY_ROLE)).toEqual(['VENUE', 'HOST', 'ECOMM', 'CLUB']);
   });
 
-  it('is disabled while the pick is the open role already active', () => {
-    expect(studioSwitchConfirm('HOST', 'HOST', true)).toEqual({ verifyEmail: false, disabled: true });
-    expect(studioSwitchConfirm('USER', 'USER', false)).toEqual({ verifyEmail: false, disabled: true });
+  it('leads with the last used one in User mode, else keeps the switcher order', () => {
+    expect(studioSwitchOrder('USER', 'CLUB', EVERY_ROLE)).toEqual(['CLUB', 'HOST', 'VENUE', 'ECOMM']);
+    expect(studioSwitchOrder('USER', null, EVERY_ROLE)).toEqual(['HOST', 'VENUE', 'ECOMM', 'CLUB']);
   });
 
-  it('offers to verify the email for a gated pick, even when it is the active role', () => {
-    expect(studioSwitchConfirm('CLUB', 'USER', false)).toEqual({ verifyEmail: true, disabled: false });
-    expect(studioSwitchConfirm('HOST', 'HOST', null)).toEqual({ verifyEmail: true, disabled: false });
+  it('never lists a studio the account does not hold, or a brand while products are off', () => {
+    expect(studioSwitchOrder('VENUE', 'ECOMM', ['HOST'])).toEqual(['HOST']);
+    expect(studioSwitchOrder('ECOMM', 'ECOMM', ['ECOMM_MANAGER'], { products: false })).toEqual([]);
+    expect(studioSwitchOrder('USER', null, [])).toEqual([]);
   });
-});
 
-describe('STUDIO_EMAIL_GATE_KEYS', () => {
-  it('names each part of the message with its own studioOptions key', () => {
-    expect(STUDIO_EMAIL_GATE_KEYS).toEqual({
-      title: 'mweb.studioOptions.emailGateTitle',
-      body: 'mweb.studioOptions.emailGateBody',
-      action: 'mweb.studioOptions.emailGateAction',
-      dismiss: 'mweb.studioOptions.emailGateDismiss',
-    });
+  it('has a line for every studio', () => {
+    expect(Object.keys(STUDIO_HINT_KEY).sort()).toEqual(['CLUB', 'ECOMM', 'HOST', 'VENUE']);
   });
 });

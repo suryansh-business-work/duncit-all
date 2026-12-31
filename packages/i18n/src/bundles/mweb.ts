@@ -182,7 +182,6 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       state: 'State',
       subject: 'Subject',
       superCategory: 'Super category',
-      switchRole: 'Switch role',
       tellUsYourCategorySoWe: 'Tell us your category so we can ask the right questions.',
       thisInProgressPodWillBe: 'This in-progress pod will be permanently removed.',
       thisMonth: 'This month',
@@ -6090,8 +6089,6 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       brandEntryHint: 'Everything for your brands in one place',
       // The ONE sidebar entry every partner gets, and the role switcher at the
       // top of the Studio page it opens (@duncit/utils studio-switcher).
-      studioEntry: 'Studio',
-      studioEntryHint: 'Everything for your partner roles in one place',
       roleSwitcherLabel: 'Choose a role',
       roleHost: 'Host',
       roleVenue: 'Venue',
@@ -6356,17 +6353,21 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       withdrawal: 'Withdrawal',
     },
     // The words beside each studio mode (mWeb studio-mode STUDIO_LABEL_KEY): the
-    // header badge, the switcher dialog and the drawer's mode row.
+    // sidebar's list of studios.
     studioMode: {
       user: 'User',
       host: 'Host Studio',
       venue: 'Venue Studio',
       ecomm: 'Brand Studio',
       club: 'Club Admin',
-      switch: 'Switch',
       switchTo: 'Switch to {mode}',
-      activeNow: 'Active right now',
-      pendingSwitch: 'Selected — press Switch to confirm',
+      // The sidebar's list of studios, under the profile.
+      hostHint: 'Your pods, guests and earnings',
+      venueHint: 'Requests, slots and earnings',
+      ecommHint: 'Products and orders',
+      clubHint: 'Your clubs and members',
+      showMore: 'Show more ({count})',
+      showLess: 'Show less',
     },
     venueMenu: {
       availability: 'Availability Calendar',

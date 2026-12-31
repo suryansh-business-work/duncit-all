@@ -30,9 +30,8 @@ interface Props {
 }
 
 /**
- * In-app header. Row one: the location pill on the left (led by the studio
- * pill in a Host/Venue/ecomm studio — the picker is never role-gated), and on
- * the right the round search, bell and account avatar (which
+ * In-app header. Row one: the location pill on the left (never role-gated), and
+ * on the right the round search, bell and account avatar (which
  * opens the account menu) — or, when `minimal`, i.e. the pre-onboarding
  * survey, a plain logout button. Row two, on Home and the survey only: the
  * two-tone greeting.
@@ -54,8 +53,6 @@ export function AppHeader({ minimal = false, home = false }: Readonly<Props>) {
   const comingSoon = useComingSoonCity();
   const showGreeting = minimal || (isUserStudio && home && !comingSoon);
   const openLocation = () => setLocationOpen(true);
-  // Read once for a partner and re-read when the dialog opens, so the switch
-  // itself never waits on the network to decide where to land.
 
   // On Home the tour's "home-search" step points at the page's own search
   // pill (HomeSearchRow), so the header button carries no anchor there.
@@ -69,11 +66,6 @@ export function AppHeader({ minimal = false, home = false }: Readonly<Props>) {
     </HeaderRoundButton>
   );
 
-  // The chip opens the Studio it names — the screen the menu's Studio entry opens;
-  // roles are switched there (its role chips) or from the menu's Switch role.
-  const openStudio = () => {
-    if (effectiveStudio !== 'USER') navigation.navigate(STUDIO_ROUTE[effectiveStudio]);
-  };
   // In a partner studio the search icon searches the Studio — every studio's
   // options, opened focused — as the Partner console's top-bar search does.
   const studioSearchButton =
@@ -106,12 +98,7 @@ export function AppHeader({ minimal = false, home = false }: Readonly<Props>) {
       paddingBottom={12}
     >
       <XStack alignItems="center" gap={8}>
-        <HeaderLeading
-          minimal={minimal}
-          studio={effectiveStudio}
-          onOpenStudio={openStudio}
-          onOpenLocation={openLocation}
-        />
+        <HeaderLeading minimal={minimal} onOpenLocation={openLocation} />
         {/* Round actions: Search · Alerts · avatar with online dot. A studio's search searches the Studio. The cart
          * is a bottom-bar destination now, not a header action. */}
         <XStack alignItems="center" gap={8}>

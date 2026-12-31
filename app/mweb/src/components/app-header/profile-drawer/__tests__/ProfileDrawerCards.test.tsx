@@ -3,7 +3,6 @@ import { fireEvent, render, renderHook, screen, act } from '@testing-library/rea
 
 import DuncitCoinCard from '../DuncitCoinCard';
 import ProfileIdentity from '../ProfileIdentity';
-import StudioOptionsCard from '../StudioOptionsCard';
 import { QuickTile } from '../QuickActionGrid';
 import { useQuickAccess } from '../useQuickAccess';
 import { COIN_DESTINATION } from '../profileSections';
@@ -88,20 +87,6 @@ describe('QuickTile badge', () => {
     expect(screen.queryByTestId('sidebar-grid-badge')).not.toBeInTheDocument();
     rerender(<QuickTile tile={tile} onNavigate={vi.fn()} />);
     expect(screen.queryByTestId('sidebar-grid-badge')).not.toBeInTheDocument();
-  });
-});
-
-describe('StudioOptionsCard', () => {
-  it('opens the studio page on press, Enter and Space only', () => {
-    const onNavigate = vi.fn();
-    render(<StudioOptionsCard entry={{ labelKey: 'mweb.common.pod', hintKey: 'mweb.common.pod', path: '/studio' } as never} onNavigate={onNavigate} />);
-    const card = screen.getByTestId('sidebar-studio-options');
-    fireEvent.click(card);
-    fireEvent.keyDown(card, { key: 'Enter' });
-    fireEvent.keyDown(card, { key: ' ' });
-    fireEvent.keyDown(card, { key: 'x' });
-    expect(onNavigate).toHaveBeenCalledTimes(3);
-    expect(onNavigate).toHaveBeenCalledWith('/studio');
   });
 });
 

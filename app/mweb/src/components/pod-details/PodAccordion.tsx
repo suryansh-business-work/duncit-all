@@ -18,11 +18,25 @@ interface Props {
   onChange: (open: boolean) => void;
   /** Colors the summary header/title in the theme error color (e.g. invalid section). */
   error?: boolean;
+  /** A bare row on the page ground: no card and no icon (the pod page). */
+  plain?: boolean;
   children: ReactNode;
 }
 
+const PLAIN_SX = { '&:before': { display: 'none' }, bgcolor: 'transparent' } as const;
+const CARD_SX = {
+  '&:before': { display: 'none' },
+  mb: 1.5,
+  border: '1px solid',
+  borderRadius: '24px',
+  overflow: 'hidden',
+  boxShadow: 'var(--duncit-card-shadow)',
+  bgcolor: 'background.paper',
+  '&.Mui-expanded': { mb: 1.5 },
+} as const;
+
 /** One collapsible section: a 24px surface card whose header is an icon disc and
- * a section title. Native twin: components/details/Accordion. */
+ * a section title, or a plain row. Native twin: components/details/Accordion. */
 export default function PodAccordion({
   id,
   title,
@@ -30,6 +44,7 @@ export default function PodAccordion({
   expanded,
   onChange,
   error = false,
+  plain = false,
   children,
 }: Readonly<Props>) {
   const tint = error ? 'error.main' : 'secondary.main';
@@ -40,22 +55,13 @@ export default function PodAccordion({
       onChange={(_, v) => onChange(v)}
       disableGutters
       square
-      sx={{
-        '&:before': { display: 'none' },
-        mb: 1.5,
-        border: '1px solid',
-        borderColor: error ? 'error.main' : 'var(--duncit-card-border)',
-        borderRadius: '24px',
-        overflow: 'hidden',
-        boxShadow: 'var(--duncit-card-shadow)',
-        bgcolor: 'background.paper',
-        '&.Mui-expanded': { mb: 1.5 },
-      }}
+      elevation={0}
+      sx={plain ? PLAIN_SX : { ...CARD_SX, borderColor: error ? 'error.main' : 'var(--duncit-card-border)' }}
     >
       <AccordionSummary
         data-testid={`${id}-header`}
         expandIcon={<ExpandMoreIcon sx={{ color: 'text.secondary' }} />}
-        sx={{ minHeight: 64, px: 2 }}
+        sx={{ minHeight: plain ? 56 : 64, px: plain ? 0 : 2 }}
         aria-controls={`${id}-content`}
         id={`${id}-header`}
       >
@@ -67,7 +73,7 @@ export default function PodAccordion({
             flex: 1,
             minWidth: 0
           }}>
-          {icon && (
+          {icon && !plain && (
             <Box
               sx={{
                 width: 36,
@@ -87,13 +93,13 @@ export default function PodAccordion({
           <Typography
             variant="subtitle1"
             color={error ? 'error.main' : undefined}
-            sx={{ fontSize: '1.05rem', fontWeight: 600 }}
+            sx={plain ? { fontSize: 16, fontWeight: 500 } : { fontSize: '1.05rem', fontWeight: 600 }}
           >
             {title}
           </Typography>
         </Stack>
       </AccordionSummary>
-      <AccordionDetails data-testid={`${id}-content`} sx={{ px: 2, pt: 0, pb: 2 }}>{children}</AccordionDetails>
+      <AccordionDetails data-testid={`${id}-content`} sx={{ px: plain ? 0 : 2, pt: 0, pb: 2 }}>{children}</AccordionDetails>
     </Accordion>
   );
 }

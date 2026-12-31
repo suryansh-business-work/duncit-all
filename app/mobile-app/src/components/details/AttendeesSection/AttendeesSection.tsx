@@ -12,24 +12,18 @@ import { buildSpotFillRows } from './attendeePeople';
 /** Attendees — avatar group (hosts highlighted) opening the full-list dialog (3). */
 export function AttendeesSection({
   people,
-  spots,
   expired,
   spotFills = [],
-  showCount = true,
   seatsTaken,
   onOpenProfile,
 }: Readonly<{
   people: AttendeePerson[];
-  spots: number;
   /** Occupancy from the server (people + the seats they bought beyond their own). */
   seatsTaken?: number;
   /** Past pods say "joined" instead of "going" — booked seats, not check-ins. */
   expired?: boolean;
   /** Filled Backout seats — old attendee struck through, filler named. */
   spotFills?: PodSpotFill[];
-  /** The "N going" line belongs to a pod, which people attend. A club's members
-   * are not going anywhere, so its section renders the avatars alone. */
-  showCount?: boolean;
   onOpenProfile: (userId: string) => void;
 }>) {
   const [open, setOpen] = useState(false);
@@ -37,29 +31,9 @@ export function AttendeesSection({
   // Seats, not faces: one person can be bringing three more, and the number
   // beside "of N spots" has to mean the same thing the capacity does.
   const going = seatsTaken ?? attendeeSeatCount(people);
-  const pct = spots > 0 ? Math.min(100, Math.round((going / spots) * 100)) : 0;
   const fillRows = buildSpotFillRows(spotFills, t);
-  const withTotal = expired ? 'mweb.podDetails.attendeesJoined' : 'mweb.podDetails.attendeesGoing';
-  const withoutTotal = expired
-    ? 'mweb.podDetails.attendeesJoinedNoTotal'
-    : 'mweb.podDetails.attendeesGoingNoTotal';
-  const countLine =
-    spots > 0
-      ? t(withTotal, { vars: { count: going, total: spots } })
-      : t(withoutTotal, { vars: { count: going } });
-
   return (
     <YStack gap={8}>
-      {showCount ? (
-        <Text fontSize={14} fontWeight="600" color="$color">
-          {countLine}
-        </Text>
-      ) : null}
-      {spots > 0 ? (
-        <YStack height={8} borderRadius={999} backgroundColor="$soft" overflow="hidden">
-          <YStack height={8} borderRadius={999} width={`${pct}%`} backgroundColor="$primary" />
-        </YStack>
-      ) : null}
       {going === 0 ? (
         <Text fontSize={12} color="$muted">
           {t(expired ? 'mweb.podDetails.nobodyJoined' : 'mweb.podDetails.beFirstToJoin')}

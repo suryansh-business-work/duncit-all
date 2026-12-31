@@ -95,11 +95,7 @@ vi.mock('../pod-details-page/PodHero', () => ({
   ),
 }));
 vi.mock('../pod-details-page/PodOverview', () => ({
-  default: ({ onAddStatus, isExpired }: any) => (
-    <button onClick={onAddStatus} data-expired={String(isExpired)}>
-      add-status
-    </button>
-  ),
+  default: ({ onAddStatus }: any) => <button onClick={onAddStatus}>add-status</button>,
 }));
 vi.mock('../pod-details-page/PodCommercePreview', () => ({
   default: ({ onVariantQuantity, isExpired }: any) => (
@@ -127,7 +123,7 @@ vi.mock('../pod-details-page/StickyPodActionPanel', () => ({
   ),
 }));
 vi.mock('../pod-details-page/PodDetailAccordions', () => ({
-  default: () => <div data-testid="accordions" />,
+  default: ({ children }: any) => <div data-testid="accordions">{children}</div>,
 }));
 vi.mock('../../components/chat-preview/ChatPreviewCard', () => ({
   default: ({ kind, id, isExpired }: { kind: string; id: string; isExpired?: boolean }) => (
@@ -152,7 +148,7 @@ vi.mock('../pod-details-page/CancelSpotDialog', () => ({
   default: ({ open }: any) => (open ? <div>cancel-spot-dialog</div> : null),
 }));
 vi.mock('../../components/pod-details/PodMapSection', () => ({
-  default: () => <div data-testid="map" />,
+  default: ({ children }: any) => <div data-testid="map">{children}</div>,
 }));
 vi.mock('../../components/ads/AdSlot', () => ({
   default: () => <div data-testid="ad" />,
@@ -294,7 +290,7 @@ describe('PodDetailsPage', () => {
     };
     setup([slugMock('pod1'), timed, peopleMock]);
     expect(await screen.findByText('Sunset Yoga')).toBeInTheDocument();
-    expect(screen.getByText('add-status')).toHaveAttribute('data-expired', expected);
+    expect(screen.getByTestId('pod-quick-stats')).toHaveTextContent(expected === 'true' ? 'Joined' : 'going');
     expect(screen.getByText('commerce')).toHaveAttribute('data-expired', expected);
     expect(screen.getByText('chat:POD:pod1')).toHaveAttribute('data-expired', expected);
   });

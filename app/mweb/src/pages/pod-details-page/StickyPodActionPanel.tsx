@@ -4,11 +4,12 @@ import { alpha } from '@mui/material/styles';
 import { podPhase } from '@duncit/utils';
 import { APP_SHELL_MAX_WIDTH } from '../../app/appLayout';
 import ConfirmDialog from '../../components/ConfirmDialog';
+import { AIRY } from '../../components/ui-standard';
 import { useTranslation } from '../../i18n/useTranslation';
 import PodActionPanel, { type PodActionPanelProps } from './PodActionPanel';
 
-/** The booking bar: a floating 24px surface card above the bottom nav, price
- * or state on the left and the one green action on the right. A pod that has
+/** The booking bar, edge to edge right above the bottom nav: price or state on
+ * the left and the one action on the right. A pod that has
  * already started asks "still want to join?" before Join / Book goes ahead.
  * Native twin: details/PodBookingBar (+ PodDetailsOverlays for the ask). */
 export default function StickyPodActionPanel(props: Readonly<PodActionPanelProps>) {
@@ -29,10 +30,8 @@ export default function StickyPodActionPanel(props: Readonly<PodActionPanelProps
         position: 'fixed',
         left: 0,
         right: 0,
-        bottom: 'calc(var(--duncit-bottom-nav-overlay-offset, 88px) + 8px)',
+        bottom: 'var(--duncit-bottom-nav-height, 72px)',
         zIndex: (theme) => theme.zIndex.appBar + 1,
-        px: 2,
-        pointerEvents: 'none',
       }}
     >
       {/* The whole bar, not just the Book button: which control sits here depends
@@ -43,13 +42,12 @@ export default function StickyPodActionPanel(props: Readonly<PodActionPanelProps
         sx={{
           maxWidth: APP_SHELL_MAX_WIDTH,
           mx: 'auto',
-          p: 1,
-          borderRadius: '24px',
-          border: 1,
-          borderColor: 'divider',
+          minHeight: 80,
+          boxSizing: 'border-box',
+          py: 2,
+          px: AIRY.gutter,
           bgcolor: 'background.paper',
-          boxShadow: (theme) => `0 8px 24px ${alpha(theme.palette.common.black, 0.12)}`,
-          pointerEvents: 'auto',
+          boxShadow: (theme) => `0 -4px 16px ${alpha(theme.palette.common.black, 0.06)}`,
         }}
       >
         <PodActionPanel

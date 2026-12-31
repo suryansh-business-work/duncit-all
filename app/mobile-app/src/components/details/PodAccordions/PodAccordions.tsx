@@ -1,43 +1,55 @@
-import { useMemo, useState } from 'react';
-import { Text, XStack, YStack } from 'tamagui';
+import { useMemo, useState, type ReactNode } from 'react';
+import { YStack } from 'tamagui';
 
-import type { PodDetail, PodPerson, PodSpotFill } from '@/hooks/useDetails';
+import type { PodDetail, PodPerson } from '@/hooks/useDetails';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { Accordion } from '@/components/details/Accordion';
-import { PRESS_STYLE } from '@duncit/buttons-native';
+import { SectionHeader } from '@/components/SectionHeader';
+import { AIRY_SPACE } from '@/components/ui-standard';
 
 import { buildPodSections, type Section } from './buildPodSections';
 
-/** The full pod-details accordion stack (about · club · offers · hosts ·
- * attendees · perks · payment · terms · charges) with expand/collapse-all —
- * RN port of mWeb's PodDetailAccordions. */
+/** One section, always open: its title over its content. */
+function OpenSection({ section }: Readonly<{ section: Section }>) {
+  return (
+    <YStack
+      testID={`accordion-${section.id}`}
+      gap={AIRY_SPACE.title}
+      paddingHorizontal={AIRY_SPACE.gutter}
+    >
+      <SectionHeader title={section.title} />
+      {section.content}
+    </YStack>
+  );
+}
+
+/** Everything under the pod's ticket: about, what it offers, its hosts, then the
+ * page's own cards (`children`: the shop, the booking terms), its club, and the
+ * details that open from a row (payment, club admins, terms, charges). RN port
+ * of mWeb's PodDetailAccordions. */
 export function PodAccordions({
   pod,
   people,
-  spotFills = [],
-  seatsByUser,
   categoryCrumbs,
   isFree,
   gstPct,
   currency,
   onOpenClub,
   onOpenProfile,
+  children,
 }: Readonly<{
   pod: PodDetail;
   people: PodPerson[];
-  /** Filled Backout seats — struck-through rows in the attendees section. */
-  spotFills?: PodSpotFill[];
-  /** Seats per attendee id, from podAttendeeSeats. */
-  seatsByUser?: Record<string, number>;
   categoryCrumbs: readonly string[];
   isFree: boolean;
   gstPct: number;
   currency: string;
   onOpenClub: () => void;
   onOpenProfile: (userId: string) => void;
+  children?: ReactNode;
 }>) {
-  const { primary, success } = useThemeColors();
+  const { accent, success } = useThemeColors();
   const { t } = useTranslation();
 
   const sections: Section[] = useMemo(
@@ -45,36 +57,32 @@ export function PodAccordions({
       buildPodSections({
         pod,
         people,
-        spotFills,
-        seatsByUser,
         categoryCrumbs,
         isFree,
         gstPct,
         currency,
         onOpenClub,
         onOpenProfile,
-        primary,
+        primary: accent,
         success,
         t,
       }),
     [
       pod,
       people,
-      spotFills,
-      seatsByUser,
       categoryCrumbs,
       isFree,
       gstPct,
       currency,
       onOpenClub,
       onOpenProfile,
-      primary,
+      accent,
       success,
       t,
     ],
   );
 
-  const [open, setOpen] = useState<Set<string>>(new Set(['about']));
+  const [open, setOpen] = useState<Set<string>>(new Set());
   const toggle = (id: string) =>
     setOpen((prev) => {
       const next = new Set(prev);
@@ -82,47 +90,38 @@ export function PodAccordions({
       else next.add(id);
       return next;
     });
+  const shown = sections.filter((s) => !s.row);
 
   return (
-    <YStack paddingHorizontal={16} paddingBottom={8} paddingTop={20}>
-      <XStack justifyContent="flex-end" gap={18} marginBottom={12}>
-        <Text
-          pressStyle={PRESS_STYLE.inline}
-          testID="pod-expand-all"
-          role="button"
-          aria-label={t('mweb.podDetails.expandAll')}
-          onPress={() => setOpen(new Set(sections.map((s) => s.id)))}
-          fontSize={13}
-          fontWeight="600"
-          color="$accent"
-        >
-          {t('mweb.podDetails.expandAll')}
-        </Text>
-        <Text
-          pressStyle={PRESS_STYLE.inline}
-          testID="pod-collapse-all"
-          role="button"
-          aria-label={t('mweb.podDetails.collapseAll')}
-          onPress={() => setOpen(new Set())}
-          fontSize={13}
-          fontWeight="600"
-          color="$muted"
-        >
-          {t('mweb.podDetails.collapseAll')}
-        </Text>
-      </XStack>
-      {sections.map((s) => (
-        <Accordion
-          key={s.id}
-          title={s.title}
-          icon={s.icon}
-          open={open.has(s.id)}
-          onToggle={() => toggle(s.id)}
-          testID={`accordion-${s.id}`}
-        >
-          {s.content}
-        </Accordion>
-      ))}
-    </YStack>
+    <>
+      {shown
+        .filter((s) => s.id !== 'club')
+        .map((s) => (
+          <OpenSection key={s.id} section={s} />
+        ))}
+      {children}
+      {shown
+        .filter((s) => s.id === 'club')
+        .map((s) => (
+          <OpenSection key={s.id} section={s} />
+        ))}
+      <YStack paddingHorizontal={AIRY_SPACE.gutter}>
+        {sections
+          .filter((s) => s.row)
+          .map((s) => (
+            <Accordion
+              key={s.id}
+              plain
+              title={s.title}
+              icon={s.icon}
+              open={open.has(s.id)}
+              onToggle={() => toggle(s.id)}
+              testID={`accordion-${s.id}`}
+            >
+              {s.content}
+            </Accordion>
+          ))}
+      </YStack>
+    </>
   );
 }

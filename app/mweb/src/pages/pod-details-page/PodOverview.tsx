@@ -5,18 +5,15 @@ import HourglassBottomIcon from '@mui/icons-material/HourglassBottom';
 import PlayCircleOutlineIcon from '@mui/icons-material/PlayCircleOutlined';
 import PlaceIcon from '@mui/icons-material/Place';
 import VideocamIcon from '@mui/icons-material/Videocam';
-import CategoryIcon from '@mui/icons-material/CategoryOutlined';
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutlineRounded';
 import { useNavigate } from 'react-router';
 import { DuncitButton } from '@duncit/buttons';
 import { VenueAgreementCard } from '@duncit/availability-calendar';
 import HostStatusAction from './HostStatusAction';
-import PodQuickStats from './PodQuickStats';
 import CategoryBreadcrumb from '../../components/CategoryBreadcrumb';
-import PodMetaRow from '../../components/pod-details/PodMetaRow';
 import { useTranslation } from '../../i18n/useTranslation';
 import { podPriceLabel } from '../../utils/podPrice';
-import { hasVenueChat, podPhase, podSeatsTaken, venueChatPath } from '@duncit/utils';
+import { hasVenueChat, podPhase, venueChatPath } from '@duncit/utils';
 
 interface Props {
   pod: any;
@@ -26,8 +23,6 @@ interface Props {
   onAddStatus: () => void;
   /** The pod's club category as Super › Category › Sub (root-first). */
   categoryCrumbs?: readonly string[];
-  /** The pod is over: its stats say how many joined, not what is left. */
-  isExpired?: boolean;
 }
 
 type Tone = 'error' | 'warning' | 'info' | 'success';
@@ -78,55 +73,20 @@ function TimeChip({ iso, endIso }: Readonly<{ iso?: string | null; endIso?: stri
 }
 
 /**
- * The pod's title block: the title, who hosts it, what kind of pod it is, the
- * facts the tour's first step names (price · mode · when) and how full it is.
+ * The pod's title block: the facts the tour's first step names (price · mode ·
+ * when), the title, who hosts it and what kind of pod it is.
  * Sits on the page ground rather than in a card. A host whose venue booking
  * was agreed also sees the agreed terms (their own payout only) and the contract.
  * Native twin: details/PodInfo.
  */
-export default function PodOverview({ pod, isFree, isHost, priceFormat, onAddStatus, categoryCrumbs = [], isExpired = false }: Readonly<Props>) {
+export default function PodOverview({ pod, isFree, isHost, priceFormat, onAddStatus, categoryCrumbs = [] }: Readonly<Props>) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const hostLine =(pod.host_names ?? []).filter(Boolean).join(', ');
+  const hostLine = (pod.host_names ?? []).filter(Boolean).join(', ');
   const modeLabel = pod.pod_mode === 'VIRTUAL' ? t('mweb.podDetails.virtual') : t('mweb.podDetails.physical');
-  const spotsTaken = podSeatsTaken(pod);
-  const spotsTotal = pod.no_of_spots ?? 0;
 
   return (
-    <Stack spacing={1.5} data-testid="pod-info">
-      <Stack direction="row" spacing={1.5} sx={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
-        <Box sx={{ minWidth: 0 }}>
-          <Typography component="h1" data-testid="pod-info-title" sx={{ fontSize: 24, fontWeight: 600, lineHeight: 1.2 }}>
-            {pod.pod_title}
-          </Typography>
-          {hostLine && (
-            <Typography variant="body2" data-testid="pod-info-host" sx={{ color: 'text.secondary', mt: 0.5 }} noWrap>
-              {t('mweb.podDetails.hostedBy', { vars: { names: hostLine } })}
-            </Typography>
-          )}
-        </Box>
-        {isHost && <HostStatusAction onAddStatus={onAddStatus} />}
-      </Stack>
-      {/* The host's private thread with the venue the pod is booked at. */}
-      {isHost && hasVenueChat(pod) && (
-        <Box>
-          <DuncitButton
-            size="small"
-            variant="outlined"
-            startIcon={<ChatBubbleOutlineIcon />}
-            onClick={() => navigate(venueChatPath(pod.id))}
-            data-testid="pod-overview-venue-chat"
-          >
-            {t('mweb.venueChat.chatWithVenue')}
-          </DuncitButton>
-        </Box>
-      )}
-      {isHost && pod.my_venue_agreement && <VenueAgreementCard agreement={pod.my_venue_agreement} />}
-      {categoryCrumbs.length > 0 && (
-        <PodMetaRow icon={<CategoryIcon />}>
-          <CategoryBreadcrumb crumbs={categoryCrumbs} />
-        </PodMetaRow>
-      )}
+    <Stack spacing={2} data-testid="pod-info">
       {/* The chip row carries all three facts the tour step names, in its order:
           price, Physical/Virtual, and when it runs. */}
       <Stack direction="row" data-tour="pod-summary" sx={{ flexWrap: 'wrap', gap: 1 }}>
@@ -147,7 +107,37 @@ export default function PodOverview({ pod, isFree, isHost, priceFormat, onAddSta
         />
         <TimeChip iso={pod.pod_date_time} endIso={pod.pod_end_date_time} />
       </Stack>
-      <PodQuickStats spotsTaken={spotsTaken} spotsTotal={spotsTotal} isExpired={isExpired} />
+      <Stack spacing={1}>
+        <Typography
+          component="h1"
+          data-testid="pod-info-title"
+          sx={{ fontSize: 28, fontWeight: 700, lineHeight: '32px', letterSpacing: '-0.02em', overflowWrap: 'anywhere' }}
+        >
+          {pod.pod_title}
+        </Typography>
+        {hostLine && (
+          <Typography data-testid="pod-info-host" sx={{ fontSize: 14, lineHeight: '20px', color: 'text.secondary' }}>
+            {t('mweb.podDetails.hostedBy', { vars: { names: hostLine } })}
+          </Typography>
+        )}
+        <CategoryBreadcrumb crumbs={categoryCrumbs} />
+      </Stack>
+      {isHost && <HostStatusAction onAddStatus={onAddStatus} />}
+      {/* The host's private thread with the venue the pod is booked at. */}
+      {isHost && hasVenueChat(pod) && (
+        <Box>
+          <DuncitButton
+            size="small"
+            variant="outlined"
+            startIcon={<ChatBubbleOutlineIcon />}
+            onClick={() => navigate(venueChatPath(pod.id))}
+            data-testid="pod-overview-venue-chat"
+          >
+            {t('mweb.venueChat.chatWithVenue')}
+          </DuncitButton>
+        </Box>
+      )}
+      {isHost && pod.my_venue_agreement && <VenueAgreementCard agreement={pod.my_venue_agreement} />}
     </Stack>
   );
 }

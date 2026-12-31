@@ -5,6 +5,7 @@ import { Text, YStack } from 'tamagui';
 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { DuncitButton } from '@/components/DuncitButton';
+import { AIRY_SPACE } from '@/components/ui-standard';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useDateFormat } from '@/hooks/useDateFormat';
 import { useScheduleChange } from '@/hooks/useScheduleChange';
@@ -34,7 +35,7 @@ export function ScheduleChangeCard({ podId, onAnswered }: Readonly<Props>) {
   // A pod that moved again after the answer asks again.
   if (answered && (!change || change.id === answered.id)) {
     return (
-      <YStack paddingHorizontal={16} paddingTop={16}>
+      <YStack paddingHorizontal={AIRY_SPACE.gutter}>
         <SurfaceCard testID="schedule-change-answered">
           <Text role="status" fontSize={14} fontWeight="600" color="$color">
             {scheduleChangeAnswered(t, answered.decision, refundOf(answered))}
@@ -67,7 +68,7 @@ export function ScheduleChangeCard({ podId, onAnswered }: Readonly<Props>) {
   };
 
   return (
-    <YStack paddingHorizontal={16} paddingTop={16}>
+    <YStack paddingHorizontal={AIRY_SPACE.gutter}>
       <SurfaceCard testID="schedule-change" gap={12}>
         <Text role="heading" fontSize={16} fontWeight="600" color="$color">
           {copy.title}

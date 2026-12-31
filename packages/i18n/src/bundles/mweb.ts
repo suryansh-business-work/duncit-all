@@ -1623,6 +1623,9 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       perksEmpty: 'No additional perks listed.',
       // mWeb only — it truncates a long description behind a Read more toggle
       // and gives the pod's extra info a heading of its own.
+      // A host's row, and the ticket's fold-out map.
+      view: 'View',
+      map: 'Map',
       readMore: 'Read more',
       showLess: 'Show less',
       whatToExpect: 'What to expect',

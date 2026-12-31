@@ -1,3 +1,4 @@
+import type { ComponentProps } from 'react';
 import { describe, expect, it } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
@@ -17,11 +18,10 @@ const basePod = {
   pod_date_time: new Date(Date.now() + 86400000).toISOString(),
 };
 
-const baseProps = {
+const baseProps: ComponentProps<typeof PodDetailAccordions> = {
   pod: basePod,
   club: { club_name: 'Club X', club_slug: 'club-x' },
-  hosts: [{ _id: 'h1', name: 'Host One' }],
-  attendees: [{ _id: 'a1', name: 'Attendee One' }],
+  hosts: [{ user_id: 'h1', full_name: 'Host One' }],
   isFree: false,
   priceCompute: (amt: number) => ({
     subtotal: amt,
@@ -43,21 +43,25 @@ const renderAccordions = (overrides: Partial<typeof baseProps> = {}) =>
   );
 
 describe('PodDetailAccordions', () => {
-  it('renders the core sections and expand/collapse controls', () => {
-    renderAccordions();
-    expect(screen.getByText('About this pod')).toBeInTheDocument();
-    expect(screen.getByText('Club details')).toBeInTheDocument();
-    expect(screen.getByText('What this pod offers')).toBeInTheDocument();
-    expect(screen.getByText('Hosts')).toBeInTheDocument();
-    expect(screen.getByText('Attendees')).toBeInTheDocument();
-    expect(screen.getByText('Available perks')).toBeInTheDocument();
-    expect(screen.getByText('Payment details')).toBeInTheDocument();
-
-    const expandAll = screen.getByRole('button', { name: /expand all sections/i });
-    const collapseAll = screen.getByRole('button', { name: /collapse all sections/i });
-    // Initial state: only "about" expanded -> expand-all enabled, collapse-all enabled
-    expect(expandAll).not.toBeDisabled();
-    expect(collapseAll).not.toBeDisabled();
+  it('keeps what a member decides on open, in reading order, with the page cards before the club', () => {
+    renderAccordions({ children: <div data-testid="page-cards" /> });
+    const order = [
+      ...screen
+        .getByTestId('pod-detail-accordions')
+        .querySelectorAll('[data-testid^="pod-section-"]:not([data-testid*="header"]), [data-testid="page-cards"]'),
+    ].map((node) => node.getAttribute('data-testid'));
+    expect(order).toEqual([
+      'pod-section-about',
+      'pod-section-offers',
+      'pod-section-perks',
+      'pod-section-hosts',
+      'page-cards',
+      'pod-section-club',
+    ]);
+    expect(screen.getByText('A great pod')).toBeVisible();
+    expect(screen.getByText('Snacks')).toBeVisible();
+    expect(screen.getByText('Free drink')).toBeVisible();
+    expect(screen.getByText('Club X')).toBeVisible();
   });
 
   it('does not render optional terms/charges sections when absent', () => {
@@ -79,31 +83,16 @@ describe('PodDetailAccordions', () => {
     expect(screen.getByText('Place charges')).toBeInTheDocument();
   });
 
-  it('expands all sections then disables the Expand all button', () => {
+  it('opens and closes a detail row on its own', () => {
     renderAccordions();
-    const expandAll = screen.getByRole('button', { name: /expand all sections/i });
-    fireEvent.click(expandAll);
-    expect(expandAll).toBeDisabled();
-  });
-
-  it('collapses all sections then disables the Collapse all button', () => {
-    renderAccordions();
-    const collapseAll = screen.getByRole('button', { name: /collapse all sections/i });
-    fireEvent.click(collapseAll);
-    expect(collapseAll).toBeDisabled();
-  });
-
-  it('toggles an individual section via its accordion header', () => {
-    renderAccordions();
-    const expandAll = screen.getByRole('button', { name: /expand all sections/i });
-    // Collapse everything first so nothing is expanded.
-    fireEvent.click(screen.getByRole('button', { name: /collapse all sections/i }));
-    // Click a section header to open it -> Expand all becomes enabled again.
-    fireEvent.click(screen.getByText('Hosts'));
-    expect(expandAll).not.toBeDisabled();
-    // Click again to close it.
-    fireEvent.click(screen.getByText('Hosts'));
-    expect(expandAll).not.toBeDisabled();
+    const payment = screen.getByRole('button', { name: 'Payment details' });
+    const admins = screen.getByRole('button', { name: 'Club Admin Details' });
+    expect(payment).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(payment);
+    expect(payment).toHaveAttribute('aria-expanded', 'true');
+    expect(admins).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(payment);
+    expect(payment).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('handles missing optional pod fields with defaults', () => {
@@ -117,6 +106,8 @@ describe('PodDetailAccordions', () => {
       isFree: true,
     });
     expect(screen.getByText('Payment details')).toBeInTheDocument();
-    expect(screen.getByText('What this pod offers')).toBeInTheDocument();
+    // No empty heading over nothing.
+    expect(screen.queryByText('What this pod offers')).not.toBeInTheDocument();
+    expect(screen.queryByText('Available perks')).not.toBeInTheDocument();
   });
 });

@@ -10,89 +10,61 @@ import { HeroButton } from './HeroButton';
 import { HeroCarousel } from './HeroCarousel';
 import { heroSlides, type HeroMedia } from './heroSlides';
 
-/** The page's side padding — the inset hero sits inside it. */
-const GUTTER = 16;
-
 interface Props {
   media: HeroMedia[];
   height?: number;
   onBack: () => void;
-  /** Edge to edge with 24px bottom corners and the controls over the photo —
-   * the club hero (mWeb twin: club-details-page/ClubHero). Off: inside the
-   * page padding under a top bar (mWeb twin: pod-details-page/PodHero). */
-  fullBleed?: boolean;
+  /** The controls' discs: a dark scrim (the club page), or the page's surface
+   * (the pod page). The caller draws its own buttons the same way. */
+  controls?: 'scrim' | 'surface';
   /** What the frame shows when there is no media (default: a muted calendar). */
   placeholder?: ReactNode;
   children?: ReactNode;
 }
 
-/** Shared details hero: a back button and an optional row of action buttons
- * (passed as children) with a media carousel — inset below the bar, or
- * full-bleed with the bar over it. */
+/** Shared details hero: the media carousel edge to edge, a back button and an
+ * optional row of action buttons (passed as children) over it. mWeb twins:
+ * club-details-page/ClubHero and pod-details-page/PodHero. */
 export function DetailHero({
   media,
   height = 280,
   onBack,
-  fullBleed = false,
+  controls = 'scrim',
   placeholder,
   children,
 }: Readonly<Props>) {
-  const { width: windowWidth } = useWindowDimensions();
+  const { width } = useWindowDimensions();
   const { muted } = useThemeColors();
   const { t } = useTranslation();
-  const width = fullBleed ? windowWidth : windowWidth - GUTTER * 2;
   const images = heroSlides(media)
     .filter((s) => !s.video)
     .map((s) => s.url);
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
 
-  const topBar = (
-    <XStack justifyContent="space-between" alignItems="center" pointerEvents="box-none">
-      <HeroButton
-        testID="detail-back"
-        icon="arrow-back"
-        label={t('mweb.common.back')}
-        onPress={onBack}
-        overMedia={fullBleed}
-      />
-      <XStack gap={8}>{children}</XStack>
-    </XStack>
-  );
-
-  const frame = (
-    <HeroCarousel
-      media={media}
-      width={width}
-      height={height}
-      topRadius={fullBleed ? 0 : undefined}
-      placeholder={placeholder ?? <MaterialIcons name="event" size={64} color={muted} />}
-      onOpen={setViewerIndex}
-    >
-      {fullBleed ? (
-        <YStack position="absolute" top={12} left={12} right={12} pointerEvents="box-none">
-          {topBar}
-        </YStack>
-      ) : null}
-    </HeroCarousel>
-  );
-
-  const viewer = (
-    <ImageViewerModal images={images} index={viewerIndex} onClose={() => setViewerIndex(null)} />
-  );
-
-  if (fullBleed) {
-    return (
-      <YStack>
-        {frame}
-        {viewer}
-      </YStack>
-    );
-  }
   return (
-    <YStack gap={16} paddingHorizontal={GUTTER} paddingTop={8}>
-      {topBar}
-      {frame}
-      {viewer}
+    <YStack>
+      <HeroCarousel
+        media={media}
+        width={width}
+        height={height}
+        topRadius={0}
+        placeholder={placeholder ?? <MaterialIcons name="event" size={64} color={muted} />}
+        onOpen={setViewerIndex}
+      >
+        <YStack position="absolute" top={16} left={16} right={16} pointerEvents="box-none">
+          <XStack justifyContent="space-between" alignItems="center" pointerEvents="box-none">
+            <HeroButton
+              testID="detail-back"
+              icon="arrow-back"
+              label={t('mweb.common.back')}
+              onPress={onBack}
+              overMedia={controls === 'scrim'}
+            />
+            <XStack gap={8}>{children}</XStack>
+          </XStack>
+        </YStack>
+      </HeroCarousel>
+      <ImageViewerModal images={images} index={viewerIndex} onClose={() => setViewerIndex(null)} />
     </YStack>
   );
 }

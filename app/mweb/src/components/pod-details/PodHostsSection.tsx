@@ -1,5 +1,4 @@
 import { Avatar, Box, ButtonBase, Stack, Typography } from '@mui/material';
-import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import { useNavigate } from 'react-router';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -27,7 +26,7 @@ export default function PodHostsSection({ hosts }: Readonly<Props>) {
     );
   }
   return (
-    <Stack data-testid="pod-hosts-section" spacing={0.5}>
+    <Stack data-testid="pod-hosts-section" spacing={2}>
       {hosts.map((h) => (
         <ButtonBase
           key={h.user_id}
@@ -37,28 +36,42 @@ export default function PodHostsSection({ hosts }: Readonly<Props>) {
             width: '100%',
             justifyContent: 'flex-start',
             textAlign: 'left',
-            gap: 1.5,
-            py: 0.75,
-            borderRadius: '14px',
-            '&:hover': { bgcolor: 'action.hover' },
+            gap: 2,
+            borderRadius: 1.5,
           }}
         >
           <Avatar
             src={h.profile_photo || h.passport_photo_url || undefined}
             alt=""
-            sx={{ width: 40, height: 40, bgcolor: 'action.hover', color: 'text.primary' }}
+            sx={{ width: 56, height: 56, bgcolor: 'action.hover', color: 'text.primary' }}
           >
             {h.full_name?.[0]?.toUpperCase() ?? 'H'}
           </Avatar>
           <Box sx={{ flex: 1, minWidth: 0 }}>
-            <Typography variant="body2" noWrap sx={{ fontWeight: 600 }}>
+            <Typography noWrap sx={{ fontSize: 16, fontWeight: 600, lineHeight: '24px' }}>
               {h.full_name || t('mweb.podDetails.host')}
             </Typography>
-            <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+            <Typography sx={{ fontSize: 13, lineHeight: '20px', color: 'text.secondary' }}>
               {t('mweb.podDetails.host')}
             </Typography>
           </Box>
-          <ChevronRightIcon sx={{ color: 'text.secondary' }} />
+          {/* Looks like a button; the whole row is the one that is pressed. */}
+          <Box
+            component="span"
+            sx={{
+              height: 40,
+              px: 2,
+              display: 'grid',
+              placeItems: 'center',
+              borderRadius: 999,
+              bgcolor: 'action.hover',
+              color: 'accent.main',
+              fontSize: 14,
+              fontWeight: 600,
+            }}
+          >
+            {t('mweb.podDetails.view')}
+          </Box>
         </ButtonBase>
       ))}
     </Stack>

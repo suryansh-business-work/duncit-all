@@ -126,8 +126,6 @@ export function ClubBody({
               members.map((member) => member.user_id),
               [],
             )}
-            spots={0}
-            showCount={false}
             onOpenProfile={onOpenMember}
           />
         </SurfaceCard>

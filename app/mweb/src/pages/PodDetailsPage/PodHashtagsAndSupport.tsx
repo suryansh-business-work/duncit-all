@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react';
 import { Chip, Stack } from '@mui/material';
-import ContactSupportIcon from '@mui/icons-material/ContactSupport';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import { DuncitButton } from '@duncit/buttons';
 import { useNavigate } from 'react-router';
 import { SUPPORT_FLAGS } from '@duncit/utils';
@@ -32,15 +32,24 @@ export default function PodHashtagsAndSupport({ pod }: Readonly<PodHashtagsAndSu
       {ticketOpenOn && (
         <DuncitButton
           variant="text"
-          size="small"
-          startIcon={<ContactSupportIcon />}
+          fullWidth
+          endIcon={<ChevronRightIcon />}
           data-testid="pod-details-contact-support"
           onClick={() =>
             navigate(
               `/support/tickets?category=BOOKING&podId=${pod.id}&podTitle=${encodeURIComponent(pod.pod_title)}&subject=${encodeURIComponent(supportSubject)}`
             )
           }
-          sx={{ alignSelf: 'flex-start', fontWeight: 600 }}
+          sx={{
+            minHeight: 56,
+            px: 0,
+            justifyContent: 'space-between',
+            color: 'text.primary',
+            fontSize: 16,
+            fontWeight: 500,
+            '& .MuiButton-endIcon': { mr: 0, color: 'text.secondary' },
+            '& .MuiButton-endIcon > svg': { fontSize: 24 },
+          }}
         >
           {t('mweb.podDetails.contactSupport')}
         </DuncitButton>

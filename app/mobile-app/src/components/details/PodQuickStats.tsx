@@ -1,49 +1,28 @@
 import { Text, YStack } from 'tamagui';
 
-import { SurfaceCard } from '@/components/SurfaceCard';
 import { useTranslation } from '@/hooks/useTranslation';
 import { TourAnchor } from '@/tours/TourAnchor';
 
 /** A spot count this low is worth a second look before booking. */
 const FEW_SPOTS = 3;
 
-interface StatProps {
-  label: string;
-  value: number | string;
-  warn?: boolean;
-  testID: string;
-}
-
-function Stat({ label, value, warn, testID }: Readonly<StatProps>) {
-  return (
-    <YStack flex={1} testID={testID}>
-      <Text fontSize={12} fontWeight="500" color="$muted">
-        {label}
-      </Text>
-      <Text fontSize={20} fontWeight="600" color={warn ? '$warning' : '$color'}>
-        {value}
-      </Text>
-    </YStack>
-  );
-}
-
 interface Props {
   spotsTaken: number;
   spotsTotal: number;
-  /** The pod is over: no spot can be booked, so one stat says how many joined. */
+  /** The pod is over: no spot can be booked, so it says how many joined. */
   isExpired?: boolean;
 }
 
 /**
- * How full the pod is, at a glance: people in beside spots left. Once the pod is
- * over the pair becomes one "Joined" stat out of the capacity — just the count
- * when the pod had no limit, where "1 of 1" would be a lie. RN twin of mWeb's
- * PodQuickStats.
+ * How full the pod is, in one line of its ticket: who is going and the spots
+ * left, which turn amber when only a few remain. Once the pod is over it says
+ * who joined out of the capacity — just the count when the pod had no limit,
+ * where "1 of 1" would be a lie. mWeb twin: PodQuickStats.
  */
 export function PodQuickStats({ spotsTaken, spotsTotal, isExpired = false }: Readonly<Props>) {
   const { t } = useTranslation();
   const hasSpots = spotsTotal > 0;
-  const remaining = hasSpots ? Math.max(spotsTotal - spotsTaken, 0) : 0;
+  const remaining = Math.max(spotsTotal - spotsTaken, 0);
 
   if (isExpired) {
     const joined = hasSpots
@@ -52,35 +31,49 @@ export function PodQuickStats({ spotsTaken, spotsTotal, isExpired = false }: Rea
         })
       : spotsTaken;
     return (
-      <SurfaceCard flexDirection="row" paddingVertical={12}>
-        <TourAnchor tour="pod-details" anchor="pod-spots" style={{ flex: 1 }}>
-          <Stat
-            testID="pod-info-joined-stat"
-            label={t('mweb.podDetails.joinedStat')}
-            value={joined}
-          />
-        </TourAnchor>
-      </SurfaceCard>
+      <TourAnchor tour="pod-details" anchor="pod-spots">
+        <Text
+          testID="pod-info-joined-stat"
+          fontSize={16}
+          lineHeight={24}
+          fontWeight="600"
+          color="$color"
+        >
+          {t('mweb.podDetails.joinedStat')} {joined}
+        </Text>
+      </TourAnchor>
     );
   }
 
+  const left =
+    remaining === 1
+      ? t('mweb.home.spotsLeftOne')
+      : t('mweb.home.spotsLeftMany', { count: remaining });
   return (
-    <SurfaceCard flexDirection="row" gap={16} paddingVertical={12}>
-      <Stat
-        testID="pod-info-attendees-stat"
-        label={t('mweb.podDetails.peopleIn')}
-        value={spotsTaken}
-      />
-      <YStack width={1} alignSelf="stretch" backgroundColor="$borderColor" />
-      {/* Half of a two-stat row, so the wrapper has to carry the flex on. */}
-      <TourAnchor tour="pod-details" anchor="pod-spots" style={{ flex: 1 }}>
-        <Stat
-          testID="pod-info-spots-left-stat"
-          label={t('mweb.podDetails.spotsLeft')}
-          value={remaining}
-          warn={hasSpots && remaining <= FEW_SPOTS}
-        />
-      </TourAnchor>
-    </SurfaceCard>
+    <TourAnchor tour="pod-details" anchor="pod-spots">
+      <YStack flexDirection="row" flexWrap="wrap">
+        <Text
+          testID="pod-info-attendees-stat"
+          fontSize={16}
+          lineHeight={24}
+          fontWeight="600"
+          color="$color"
+        >
+          {t('mweb.podDetails.attendeesGoingNoTotal', { vars: { count: spotsTaken } })}
+          {hasSpots ? ' · ' : null}
+        </Text>
+        {hasSpots ? (
+          <Text
+            testID="pod-info-spots-left-stat"
+            fontSize={16}
+            lineHeight={24}
+            fontWeight="600"
+            color={remaining <= FEW_SPOTS ? '$warning' : '$color'}
+          >
+            {left}
+          </Text>
+        ) : null}
+      </YStack>
+    </TourAnchor>
   );
 }

@@ -41,16 +41,18 @@ export function BarLabel({
       {icon ? <MaterialIcons name={icon} size={22} color={iconColor} /> : null}
       <YStack flex={1}>
         {caption ? (
-          <Text fontSize={11} color="$muted">
+          <Text fontSize={12} lineHeight={16} color="$muted">
             {caption}
           </Text>
         ) : null}
         <Text
           testID={valueTestID}
           fontSize={price ? 18 : 16}
+          lineHeight={24}
           fontWeight={price ? '700' : '600'}
           color="$color"
-          numberOfLines={1}
+          // The venue's own charges ride on the price: a second line, never cut off.
+          numberOfLines={price ? 2 : 1}
         >
           {value}
         </Text>

@@ -1,12 +1,11 @@
 import { useState } from 'react';
-import { Avatar, Box, Stack, Typography } from '@mui/material';
-import GroupsIcon from '@mui/icons-material/Groups';
-import { DuncitButton } from '@duncit/buttons';
+import { Box, ButtonBase, Stack, Typography } from '@mui/material';
 import { ScrollRail } from '@duncit/ui';
 import { coverImageUrl } from '@duncit/utils';
 import { useNavigate } from 'react-router';
 import MomentTile from '../moments/MomentTile';
 import MomentLightbox from '../moments/MomentLightbox';
+import { AIRY } from '../ui-standard';
 import CategoryBreadcrumb from '../CategoryBreadcrumb';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -16,6 +15,9 @@ interface Props {
   categoryCrumbs?: readonly string[];
 }
 
+/** The club on the pod page: its cover with its name over it, which opens the
+ * club, its category, what it is about and its moments. Native twin:
+ * PodClubCard. */
 export default function PodClubSection({ club, categoryCrumbs = [] }: Readonly<Props>) {
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -35,61 +37,61 @@ export default function PodClubSection({ club, categoryCrumbs = [] }: Readonly<P
 
   return (
     <Stack data-testid="pod-club-section" spacing={1.5}>
-      <Stack
-        direction={{ xs: 'column', sm: 'row' }}
-        spacing={1.5}
+      <ButtonBase
+        data-testid="pod-view-club"
+        onClick={() => club.club_id && navigate(`/club/${club.club_id}`)}
         sx={{
-          alignItems: { xs: 'flex-start', sm: 'center' }
+          position: 'relative',
+          width: '100%',
+          height: 144,
+          p: 2,
+          alignItems: 'flex-end',
+          justifyContent: 'flex-start',
+          textAlign: 'left',
+          borderRadius: AIRY.radius,
+          overflow: 'hidden',
+          color: 'common.white',
+          bgcolor: 'primary.main',
         }}
       >
-        <Stack
-          direction="row"
-          spacing={1.5}
+        {cover && (
+          <Box
+            component="img"
+            src={cover}
+            alt=""
+            loading="lazy"
+            sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+          />
+        )}
+        <Box
+          aria-hidden
+          sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent, rgba(0,0,0,.8))' }}
+        />
+        <Box component="span" sx={{ position: 'relative', minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+          <Typography component="span" noWrap data-testid="pod-club-name" sx={{ fontSize: 16, fontWeight: 600, lineHeight: '24px' }}>
+            {club.club_name}
+          </Typography>
+          <Typography component="span" sx={{ fontSize: 13, lineHeight: '16px' }}>
+            {t('mweb.podDetails.viewClub')}
+          </Typography>
+        </Box>
+      </ButtonBase>
+      <CategoryBreadcrumb crumbs={categoryCrumbs} />
+      {club.club_description && (
+        <Typography
           sx={{
-            alignItems: "center",
-            width: '100%',
-            flex: 1
-          }}>
-          <Avatar alt="" src={cover || undefined} sx={{ width: 48, height: 48, bgcolor: 'action.hover', color: 'text.primary' }}>
-            {club.club_name?.[0]?.toUpperCase() ?? 'C'}
-          </Avatar>
-          <Box sx={{ flex: 1, minWidth: 0 }}>
-            <Typography data-testid="pod-club-name" variant="subtitle1" noWrap sx={{
-              fontWeight: 600
-            }}>
-              {club.club_name}
-            </Typography>
-            {categoryCrumbs.length > 0 && (
-              <Box sx={{ my: 0.25 }}>
-                <CategoryBreadcrumb crumbs={categoryCrumbs} />
-              </Box>
-            )}
-            {club.club_description && (
-              <Typography
-                variant="caption"
-                sx={{
-                  color: "text.secondary",
-                  display: '-webkit-box',
-                  WebkitLineClamp: 2,
-                  WebkitBoxOrient: 'vertical',
-                  overflow: 'hidden'
-                }}>
-                {club.club_description}
-              </Typography>
-            )}
-          </Box>
-        </Stack>
-        <DuncitButton
-          data-testid="pod-view-club"
-          size="small"
-          variant="outlined"
-          startIcon={<GroupsIcon />}
-          onClick={() => club.club_id && navigate(`/club/${club.club_id}`)}
-          sx={{ minHeight: 36, alignSelf: { xs: 'flex-start', sm: 'center' } }}
+            fontSize: 14,
+            lineHeight: '20px',
+            color: 'text.secondary',
+            display: '-webkit-box',
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: 'vertical',
+            overflow: 'hidden',
+          }}
         >
-          {t('mweb.podDetails.viewClub')}
-        </DuncitButton>
-      </Stack>
+          {club.club_description}
+        </Typography>
+      )}
       {moments.length > 0 && (
         <ScrollRail testId="pod-club-moments" gap={1}>
           {moments.slice(0, 12).map((m: any, i: number) => (

@@ -3,6 +3,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { YStack } from 'tamagui';
 import { isChallengeFinished, isChallengeInPlay } from '@duncit/utils';
 
+import { AIRY_SPACE } from '@/components/ui-standard';
 import { usePodChallenges } from '@/hooks/usePodChallenges';
 import type { RootStackParamList } from '@/navigation/types';
 
@@ -33,7 +34,11 @@ export function PodChallengesSection({ podId, finishedOnly }: Readonly<Props>) {
   if (!live.length && !finished.length) return null;
 
   return (
-    <YStack gap={12} testID="pod-challenges">
+    <YStack
+      gap={12}
+      paddingHorizontal={finishedOnly ? 0 : AIRY_SPACE.gutter}
+      testID="pod-challenges"
+    >
       {live.map((c) => (
         <LiveChallengeCard key={c.id} challengeId={c.id} onOpen={open} />
       ))}

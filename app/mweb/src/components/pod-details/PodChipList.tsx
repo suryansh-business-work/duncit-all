@@ -1,38 +1,54 @@
-import { Chip, Stack, Typography } from '@mui/material';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import { Box, Typography } from '@mui/material';
+import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 
 interface Props {
   items: string[];
-  emptyText: string;
   /** Tints the check beside each item. */
-  color?: 'default' | 'primary' | 'secondary' | 'success' | 'warning';
+  tint: 'accent' | 'success';
 }
 
-/** A wrapped list of soft pills, each with a tinted check, or an empty hint.
- * Native twin: ChipList in components/details/PodSections. */
-export default function PodChipList({ items, emptyText, color = 'default' }: Readonly<Props>) {
-  if (!items || items.length === 0) {
-    return (
-      <Typography data-testid="pod-chip-list-empty" variant="body2" sx={{ color: 'text.secondary' }}>
-        {emptyText}
-      </Typography>
-    );
-  }
-  const tint = color === 'default' ? 'text.secondary' : `${color}.main`;
+/** What the pod offers (or its perks), two to a row: a check on a tile beside
+ * the words. Native twin: ChipList in components/details/PodSections. */
+export default function PodChipList({ items, tint }: Readonly<Props>) {
   return (
-    <Stack data-testid="pod-chip-list" direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
+    <Box
+      component="ul"
+      data-testid="pod-chip-list"
+      sx={{ m: 0, p: 0, listStyle: 'none', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2 }}
+    >
       {items.map((item, i) => {
         const chipKey = `${item}-${i}`;
         return (
-          <Chip
+          <Box
+            component="li"
             key={chipKey}
             data-testid={`pod-chip-${chipKey}`}
-            label={item}
-            icon={<CheckCircleIcon />}
-            sx={{ bgcolor: 'action.hover', '& .MuiChip-icon': { color: tint, fontSize: 16 } }}
-          />
+            sx={{ display: 'flex', alignItems: 'center', gap: 1.5, minWidth: 0 }}
+          >
+            <Box
+              aria-hidden
+              sx={{
+                width: 48,
+                height: 48,
+                flex: '0 0 auto',
+                display: 'grid',
+                placeItems: 'center',
+                borderRadius: 1,
+                bgcolor: 'background.paper',
+                color: `${tint}.main`,
+              }}
+            >
+              <CheckRoundedIcon />
+            </Box>
+            <Typography
+              component="span"
+              sx={{ minWidth: 0, fontSize: 14, fontWeight: 500, lineHeight: '20px', overflowWrap: 'anywhere' }}
+            >
+              {item}
+            </Typography>
+          </Box>
         );
       })}
-    </Stack>
+    </Box>
   );
 }

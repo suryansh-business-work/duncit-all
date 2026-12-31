@@ -19,13 +19,14 @@
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import { MemoryRouter } from 'react-router';
+import { MemoryRouter, useLocation } from 'react-router';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import PodHero from '../PodHero';
 import PodOverview from '../PodOverview';
 
 const testTheme = createTheme();
+const Where = () => <output data-testid="where">{useLocation().pathname}</output>;
 
 beforeAll(() => {
   globalThis.ResizeObserver ??= class {
@@ -81,6 +82,13 @@ describe('PodHero', () => {
     expect(container.querySelectorAll('button').length).toBeGreaterThan(0);
   });
 
+  it('keeps the actions over the empty cover too', () => {
+    const { spies } = hero({ media: [] });
+    expect(screen.getByTestId('pod-hero-placeholder')).toBeInTheDocument();
+    fireEvent.click(within(screen.getByTestId('pod-hero')).getAllByRole('button')[0]);
+    expect(spies.onBack).toHaveBeenCalledTimes(1);
+  });
+
   it('carries all three actions, on the media itself', () => {
     const { container, spies } = hero();
 
@@ -118,6 +126,18 @@ describe('PodHero', () => {
     });
 
     expect(container.innerHTML).not.toBe('');
+  });
+
+  it('stops and restarts a carousel that moves on its own', () => {
+    hero({
+      media: [
+        { url: 'https://ik.imagekit.io/duncit/one.png', type: 'IMAGE' },
+        { url: 'https://ik.imagekit.io/duncit/two.png', type: 'IMAGE' },
+      ],
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Pause slideshow' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Play slideshow' }));
+    expect(screen.getByRole('button', { name: 'Pause slideshow' })).toBeInTheDocument();
   });
 
   it('carries several covers as a carousel', () => {
@@ -172,6 +192,49 @@ describe('PodOverview', () => {
     // There is one currency setting and it does not live in this component.
     expect(container.textContent).toContain('Sunday Badminton');
     expect(container.textContent).toContain('₹250');
+  });
+
+  it('names who hosts it under the title, and nothing when nobody is named', () => {
+    const { unmount } = overview({ pod: pod({ host_names: ['Rohan', '', 'Bela'] }) });
+    expect(screen.getByTestId('pod-info-host')).toHaveTextContent('Rohan, Bela');
+    unmount();
+    overview({ pod: pod({ host_names: null, pod_mode: 'VIRTUAL' }) });
+    expect(screen.queryByTestId('pod-info-host')).toBeNull();
+    expect(screen.getByTestId('pod-info-mode-chip')).toHaveTextContent('Virtual');
+  });
+
+  it('gives the host, not a member, the chat with the venue they booked', () => {
+    const booked = pod({ venue_id: 'v1' });
+    const { unmount } = overview({ pod: booked });
+    expect(screen.queryByTestId('pod-overview-venue-chat')).toBeNull();
+    unmount();
+    render(
+      <ThemeProvider theme={testTheme}>
+        <MemoryRouter>
+          <PodOverview pod={booked} isFree isHost priceFormat={String} onAddStatus={vi.fn()} />
+          <Where />
+        </MemoryRouter>
+      </ThemeProvider>,
+    );
+    fireEvent.click(screen.getByTestId('pod-overview-venue-chat'));
+    expect(screen.getByTestId('where')).toHaveTextContent('pod-1');
+  });
+
+  it.each([
+    ['soon', 0.5, 'Starting soon'],
+    ['today', 5, '5'],
+    ['in days', 71, '3'],
+    ['running', -1, 'Ongoing'],
+    ['over', -9, 'Expired'],
+  ])('says when it runs: %s', (_label, hours, text) => {
+    const at = (h: number) => new Date(Date.now() + h * 3_600_000).toISOString();
+    overview({ pod: pod({ pod_date_time: at(hours), pod_end_date_time: at(hours + 3) }) });
+    expect(screen.getByTestId('pod-info-time-chip')).toHaveTextContent(new RegExp(text, 'i'));
+  });
+
+  it('leaves the time chip out for a date nobody can read', () => {
+    overview({ pod: pod({ pod_date_time: 'not a date' }) });
+    expect(screen.queryByTestId('pod-info-time-chip')).toBeNull();
   });
 
   it('says Free rather than a zero price', () => {
@@ -287,37 +350,5 @@ describe('PodOverview', () => {
     const { container } = overview({ pod: pod({ no_of_spots: 0 }) });
 
     expect(container.textContent).toContain('Sunday Badminton');
-  });
-
-  it('counts people in and spots left while the pod can still be booked', () => {
-    const { getByTestId, queryByTestId } = overview({ pod: pod({ no_of_spots: 15 }) });
-
-    expect(getByTestId('pod-info-attendees-stat')).toHaveTextContent(/^People in1$/);
-    expect(getByTestId('pod-info-spots-left-stat')).toHaveTextContent(/^Spots left14$/);
-    expect(queryByTestId('pod-info-joined-stat')).toBeNull();
-  });
-
-  it('says how many joined, out of the capacity, once the pod is over', () => {
-    const { getByTestId, queryByTestId, container } = overview({ pod: pod({ no_of_spots: 15 }), isExpired: true });
-
-    expect(getByTestId('pod-info-joined-stat')).toHaveTextContent(/^Joined1 of 15$/);
-    expect(queryByTestId('pod-info-attendees-stat')).toBeNull();
-    expect(queryByTestId('pod-info-spots-left-stat')).toBeNull();
-    // Nobody is checked in here, so the word is never "attended".
-    expect(container.textContent).not.toMatch(/attended/i);
-    // The tour's spots step still has something to point at.
-    expect(container.querySelector('[data-tour="pod-spots"]')).not.toBeNull();
-  });
-
-  it('never claims a capacity smaller than the seats that were taken', () => {
-    const { getByTestId } = overview({ pod: pod({ no_of_spots: 4, seats_taken: 6 }), isExpired: true });
-
-    expect(getByTestId('pod-info-joined-stat')).toHaveTextContent(/^Joined6 of 6$/);
-  });
-
-  it('gives just the count when an expired pod had no seat cap', () => {
-    const { getByTestId } = overview({ pod: pod({ no_of_spots: 0 }), isExpired: true });
-
-    expect(getByTestId('pod-info-joined-stat')).toHaveTextContent(/^Joined1$/);
   });
 });

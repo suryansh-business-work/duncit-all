@@ -47,7 +47,7 @@ describe('Accordion', () => {
 });
 
 describe('PodAccordions', () => {
-  it('expands all, shows the club + its category breadcrumb, opens it, then collapses all', () => {
+  it('opens the payment, terms and charges rows, shows the club + its category breadcrumb, and opens it', () => {
     const onOpenClub = jest.fn();
     const podWithClub = {
       ...pod,
@@ -64,19 +64,6 @@ describe('PodAccordions', () => {
       <PodAccordions
         pod={podWithClub as never}
         people={[]}
-        spotFills={
-          [
-            {
-              backout_no: 'DUN-BKO-000009',
-              backed_out_user_id: 'o1',
-              backed_out_user_name: 'Old Name',
-              backed_out_profile_photo: null,
-              replacement_user_id: 'n1',
-              replacement_user_name: 'New Name',
-              filled_at: '2026-07-01T00:00:00.000Z',
-            },
-          ] as never
-        }
         categoryCrumbs={['Sports', 'Racquet', 'Badminton']}
         isFree={false}
         gstPct={18}
@@ -86,9 +73,13 @@ describe('PodAccordions', () => {
       />,
     );
     expect(screen.getByTestId('accordion-about')).toBeOnTheScreen();
-    fireEvent.press(screen.getByTestId('pod-expand-all'));
-    // The attendees section strikes through the replaced member and names the filler.
-    expect(screen.getByText(/Spot filled by New Name/)).toBeOnTheScreen();
+    // What the pod offers, its perks and its host are on the page, not behind a row.
+    expect(screen.getByText('Music')).toBeOnTheScreen();
+    expect(screen.getByText('Snacks')).toBeOnTheScreen();
+    expect(screen.queryByText('GST (18%)')).toBeNull();
+    fireEvent.press(screen.getByTestId('accordion-payment-header'));
+    fireEvent.press(screen.getByTestId('accordion-charges-header'));
+    expect(screen.getByText('per head')).toBeOnTheScreen();
     expect(screen.getByText('Place charges')).toBeOnTheScreen();
     expect(screen.getByText('Payment terms')).toBeOnTheScreen();
     // Paid pod → customer sees GST + total only (no fee/host/venue internals).
@@ -104,7 +95,8 @@ describe('PodAccordions', () => {
     );
     fireEvent.press(screen.getByTestId('pod-view-club'));
     expect(onOpenClub).toHaveBeenCalled();
-    fireEvent.press(screen.getByTestId('pod-collapse-all'));
+    fireEvent.press(screen.getByTestId('accordion-charges-header'));
+    expect(screen.queryByText('per head')).toBeNull();
   });
 
   it('omits terms/charges, shows the free-pod payment note, and falls back with no club', () => {
@@ -123,9 +115,8 @@ describe('PodAccordions', () => {
     );
     expect(screen.queryByText('Place charges')).toBeNull();
     expect(screen.queryByText('Payment terms')).toBeNull();
-    fireEvent.press(screen.getByTestId('pod-expand-all'));
+    fireEvent.press(screen.getByTestId('accordion-payment-header'));
     expect(screen.getByText('This pod is free to join. No payment required.')).toBeOnTheScreen();
-    fireEvent.press(screen.getByTestId('accordion-about-header')); // collapse the default-open section
   });
 
   it('treats a non-free pod priced at 0 as free in the payment note', () => {
@@ -142,7 +133,7 @@ describe('PodAccordions', () => {
         onOpenProfile={jest.fn()}
       />,
     );
-    fireEvent.press(screen.getByTestId('pod-expand-all'));
+    fireEvent.press(screen.getByTestId('accordion-payment-header'));
     expect(screen.getByText('This pod is free to join. No payment required.')).toBeOnTheScreen();
   });
 });
@@ -151,8 +142,7 @@ describe('PodSections', () => {
   it('renders chip lists, hosts, attendees and charges (full + empty)', () => {
     renderWithProviders(
       <>
-        <ChipList items={['A']} emptyText="none" tint="#ffffff" />
-        <ChipList items={[]} emptyText="none-empty" tint="#ffffff" />
+        <ChipList items={['Clay']} tint="#ffffff" />
         <HostsSection
           hosts={[{ user_id: 'h1', full_name: 'Asha', profile_photo: null }]}
           onOpenProfile={jest.fn()}
@@ -163,14 +153,13 @@ describe('PodSections', () => {
             { user_id: 'u1', full_name: 'Asha H', profile_photo: null, is_host: true },
             { user_id: 'u2', full_name: null, profile_photo: 'https://cdn/p.jpg', is_host: false },
           ]}
-          spots={5}
           onOpenProfile={jest.fn()}
         />
-        <AttendeesSection people={[]} spots={0} onOpenProfile={jest.fn()} />
+        <AttendeesSection people={[]} onOpenProfile={jest.fn()} />
         <ChargesSection charges={[{ label: 'Entry', amount: 100, note: 'x' }]} />
       </>,
     );
-    expect(screen.getByText('none-empty')).toBeOnTheScreen();
+    expect(screen.getByText('Clay')).toBeOnTheScreen();
     expect(screen.getByText('Asha')).toBeOnTheScreen();
     expect(screen.getByText('Entry')).toBeOnTheScreen();
   });

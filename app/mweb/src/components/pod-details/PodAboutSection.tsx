@@ -8,7 +8,7 @@ interface Props {
   info?: string | null;
 }
 
-const TRUNCATE = 320;
+const TRUNCATE = 200;
 
 export default function PodAboutSection({ description, info }: Readonly<Props>) {
   const { t } = useTranslation();
@@ -23,8 +23,9 @@ export default function PodAboutSection({ description, info }: Readonly<Props>) 
         <Box>
           <Typography
             data-testid="pod-about-text"
-            variant="body2"
             sx={{
+              fontSize: 16,
+              lineHeight: '24px',
               color: "text.secondary",
               whiteSpace: 'pre-wrap'
             }}>
@@ -36,7 +37,7 @@ export default function PodAboutSection({ description, info }: Readonly<Props>) 
               size="small"
               aria-expanded={expanded}
               onClick={() => setExpanded((v) => !v)}
-              sx={{ mt: 0.5, p: 0 }}
+              sx={{ mt: 0.5, p: 0, minWidth: 0, color: 'accent.main' }}
             >
               {expanded ? t('mweb.podDetails.showLess') : t('mweb.podDetails.readMore')}
             </DuncitButton>

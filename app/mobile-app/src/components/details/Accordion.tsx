@@ -8,6 +8,15 @@ import { PRESS_STYLE } from '@duncit/buttons-native';
 
 type IconName = ComponentProps<typeof MaterialIcons>['name'];
 
+/** The card around a section. */
+const CARD = {
+  borderWidth: 1,
+  borderRadius: 24,
+  backgroundColor: '$surface',
+  marginBottom: 12,
+  overflow: 'hidden',
+} as const;
+
 interface AccordionProps {
   title: string;
   icon: IconName;
@@ -18,10 +27,12 @@ interface AccordionProps {
   /** When true, tints the header title + border in the theme danger colour
    * (used to flag a section that has validation errors). */
   error?: boolean;
+  /** A bare row on the page ground: no card and no icon (the pod page). */
+  plain?: boolean;
 }
 
 /** A single collapsible section: a 24px surface card whose header is an icon
- * disc and a section title — RN port of mWeb's PodAccordion. */
+ * disc and a section title, or a plain row — RN port of mWeb's PodAccordion. */
 export function Accordion({
   title,
   icon,
@@ -30,21 +41,14 @@ export function Accordion({
   children,
   testID,
   error = false,
+  plain = false,
 }: Readonly<AccordionProps>) {
   const { accent, danger, muted } = useThemeColors();
   const borderTint = error ? '$danger' : '$cardBorder';
   const titleTint = error ? '$danger' : '$color';
 
   return (
-    <YStack
-      testID={testID}
-      borderWidth={1}
-      borderColor={borderTint}
-      borderRadius={24}
-      backgroundColor="$surface"
-      marginBottom={12}
-      overflow="hidden"
-    >
+    <YStack testID={testID} {...(plain ? null : CARD)} borderColor={borderTint}>
       <XStack
         testID={testID ? `${testID}-header` : undefined}
         role="button"
@@ -54,21 +58,28 @@ export function Accordion({
         onPress={onToggle}
         alignItems="center"
         gap={12}
-        paddingHorizontal={16}
-        paddingVertical={14}
+        paddingHorizontal={plain ? 0 : 16}
+        minHeight={plain ? 56 : 64}
         pressStyle={PRESS_STYLE.control}
       >
-        <YStack
-          width={36}
-          height={36}
-          borderRadius={18}
-          backgroundColor="$soft"
-          alignItems="center"
-          justifyContent="center"
+        {plain ? null : (
+          <YStack
+            width={36}
+            height={36}
+            borderRadius={18}
+            backgroundColor="$soft"
+            alignItems="center"
+            justifyContent="center"
+          >
+            <MaterialIcons name={icon} size={20} color={error ? danger : accent} />
+          </YStack>
+        )}
+        <Text
+          flex={1}
+          fontSize={plain ? 16 : 17}
+          fontWeight={plain ? '500' : '600'}
+          color={titleTint}
         >
-          <MaterialIcons name={icon} size={20} color={error ? danger : accent} />
-        </YStack>
-        <Text flex={1} fontSize={17} fontWeight="600" color={titleTint}>
           {title}
         </Text>
         <MaterialIcons
@@ -80,7 +91,7 @@ export function Accordion({
       </XStack>
       {open ? (
         <Reveal>
-          <YStack paddingHorizontal={16} paddingBottom={16} gap={8}>
+          <YStack paddingHorizontal={plain ? 0 : 16} paddingBottom={16} gap={8}>
             {children}
           </YStack>
         </Reveal>

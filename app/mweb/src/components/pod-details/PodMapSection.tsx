@@ -1,20 +1,22 @@
-import { Stack, Typography } from '@mui/material';
-import OpenInNewIcon from '@mui/icons-material/OpenInNew';
-import EventIcon from '@mui/icons-material/EventOutlined';
-import PlaceIcon from '@mui/icons-material/PlaceOutlined';
-import VideocamIcon from '@mui/icons-material/VideocamOutlined';
+import { useState, type ReactNode } from 'react';
+import { Box, Stack, Typography } from '@mui/material';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import ExpandLessIcon from '@mui/icons-material/ExpandLess';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import PlaceIcon from '@mui/icons-material/Place';
+import VideocamIcon from '@mui/icons-material/Videocam';
 import { DuncitButton } from '@duncit/buttons';
 import { Link as RouterLink } from 'react-router';
 import PodLocationMap from '../../pages/pod-details-page/PodLocationMap';
 import VenueMapPreview from '../VenueMapPreview';
-import SectionHeader from '../SectionHeader';
+import { AIRY, DateBlock, TicketEdge } from '../ui-standard';
 import JoinMeetingButton from './JoinMeetingButton';
 import PodMetaRow from './PodMetaRow';
 import { SURFACE_SX } from '../../theme';
 import { venueUrl } from '../../utils/seoUrls';
 import { formatMeetingPlatform } from '../../utils/meetingPlatform';
 import { useTranslation } from '../../i18n/useTranslation';
-import { formatDateTime, formatTime } from '../../utils/dateFormat';
+import { useDateFormat } from '../../utils/dateFormat';
 
 interface Props {
   pod: any;
@@ -23,11 +25,9 @@ interface Props {
   /** Fetches the meeting link through `joinPodMeeting` — the call itself is
    * the attendance mark, so the button must never link to the pod field. */
   onJoinMeeting: () => Promise<string>;
+  /** The ticket's last row: who is going. */
+  children?: ReactNode;
 }
-
-const formatStart = (iso?: string | null) => formatDateTime(iso) || '—';
-
-const formatEnd = (iso?: string | null) => formatTime(iso);
 
 const venueParts = (venue: any) => [
   venue.venue_name,
@@ -40,77 +40,104 @@ const venueParts = (venue: any) => [
   venue.country,
 ];
 
-/** The meta rows' value line — ink, medium weight. */
-const valueSx = { fontWeight: 600, overflowWrap: 'anywhere' } as const;
+/** A row's main line, and the quiet one under it. */
+const mainSx = { fontSize: 16, fontWeight: 600, lineHeight: '24px', overflowWrap: 'anywhere' } as const;
+const quietSx = { fontSize: 13, lineHeight: '20px', color: 'text.secondary' } as const;
+const linkSx = { px: 0, minWidth: 0, minHeight: 32, color: 'accent.main', '&:hover': { bgcolor: 'transparent' } } as const;
 
-/** Time & Venue: when it runs, then where (or how to join, for a virtual pod),
- * each as an icon row, with the map under it. Native twin: details/PodSchedule. */
-export default function PodMapSection({ pod, location, venue, onJoinMeeting }: Readonly<Props>) {
+/** The pod's ticket: the date, the day and the times over the tear line, then
+ * where it is (or how to join, for a virtual pod) with its map one tap away,
+ * and who is going. Native twin: details/PodSchedule. */
+export default function PodMapSection({ pod, location, venue, onJoinMeeting, children }: Readonly<Props>) {
   const { t } = useTranslation();
+  const { formatPattern, formatDate, formatTime } = useDateFormat();
+  const [mapOpen, setMapOpen] = useState(false);
   const isVirtual = pod.pod_mode === 'VIRTUAL';
   const locationName = venue?.venue_name ?? location?.location_name ?? null;
   const zone = (location?.location_zones ?? []).find(
     (item: any) => item.zone_name === pod.zone_name
   );
   const pincode = zone?.pincode || location?.location_pincode || null;
-  const placeText = venue ? venueParts(venue).filter(Boolean).join(', ') : locationName;
-  const endText = pod.pod_end_date_time ? `  →  ${formatEnd(pod.pod_end_date_time)}` : '';
+  const address = venue ? venueParts(venue).slice(1).filter(Boolean).join(', ') : '';
+  const start = pod.pod_date_time;
+  const ends = pod.pod_end_date_time ? formatTime(pod.pod_end_date_time) : '';
 
   return (
-    <Stack data-testid="pod-schedule" spacing={2} sx={{ ...SURFACE_SX, p: 2 }}>
-      <SectionHeader testId="pod-schedule-header" title={t('mweb.podDetails.timeAndVenue')} />
-      <PodMetaRow testId="pod-schedule-time" icon={<EventIcon />}>
-        <Typography variant="body2" sx={valueSx}>
-          {formatStart(pod.pod_date_time)}
-          {endText}
-        </Typography>
-      </PodMetaRow>
-      {isVirtual ? (
-        <Stack spacing={1.5}>
+    <Box
+      data-testid="pod-schedule"
+      sx={{ ...SURFACE_SX, border: 0, borderRadius: AIRY.radius, pb: 2, overflow: 'hidden' }}
+    >
+      <Stack data-testid="pod-schedule-time" direction="row" spacing={2} sx={{ alignItems: 'center', p: 2, pb: 1 }}>
+        <DateBlock day={formatPattern(start, 'dd')} month={formatPattern(start, 'MMM')} />
+        <Box sx={{ minWidth: 0 }}>
+          <Typography sx={mainSx}>
+            {start ? `${formatPattern(start, 'EEEE')}, ${formatTime(start)}` : t('mweb.podDetails.datePending')}
+          </Typography>
+          {start && (
+            <Typography data-testid="pod-schedule-date" sx={quietSx}>
+              {[formatDate(start), ends ? t('mweb.home.endsAt', { vars: { time: ends } }) : '']
+                .filter(Boolean)
+                .join(' · ')}
+            </Typography>
+          )}
+        </Box>
+      </Stack>
+      <TicketEdge />
+      <Stack spacing={2} sx={{ px: 2, pt: 1 }}>
+        {isVirtual ? (
           <PodMetaRow testId="pod-schedule-platform" icon={<VideocamIcon />}>
-            <Typography variant="body2" sx={valueSx}>
-              {formatMeetingPlatform(pod.meeting_platform, t)}
-            </Typography>
+            <Stack spacing={1} sx={{ alignItems: 'flex-start' }}>
+              <Typography sx={mainSx}>{formatMeetingPlatform(pod.meeting_platform, t)}</Typography>
+              {pod.meeting_url ? (
+                <JoinMeetingButton onJoin={onJoinMeeting} />
+              ) : (
+                <Typography sx={quietSx}>{t('mweb.podDetails.meetingLinkAfterJoin')}</Typography>
+              )}
+              {pod.meeting_notes && (
+                <Typography sx={{ ...quietSx, whiteSpace: 'pre-wrap' }}>{pod.meeting_notes}</Typography>
+              )}
+            </Stack>
           </PodMetaRow>
-          {pod.meeting_url ? (
-            <JoinMeetingButton onJoin={onJoinMeeting} />
-          ) : (
-            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-              {t('mweb.podDetails.meetingLinkAfterJoin')}
-            </Typography>
-          )}
-          {pod.meeting_notes && (
-            <Typography variant="body2" sx={{ color: 'text.secondary', whiteSpace: 'pre-wrap' }}>
-              {pod.meeting_notes}
-            </Typography>
-          )}
-        </Stack>
-      ) : (
-        <Stack spacing={1.5}>
+        ) : (
           <PodMetaRow testId="pod-schedule-place" icon={<PlaceIcon />}>
-            <Typography variant="body2" sx={valueSx}>
-              {placeText ?? '—'}
-            </Typography>
-            {venue && (
-              <DuncitButton
-                data-testid="pod-venue-details"
-                component={RouterLink}
-                to={venueUrl(venue.id)}
-                size="small"
-                endIcon={<OpenInNewIcon fontSize="small" />}
-                sx={{ px: 0, minHeight: 32, '&:hover': { bgcolor: 'transparent' } }}
-              >
-                {t('mweb.podDetails.venueDetails')}
-              </DuncitButton>
-            )}
+            <Typography sx={mainSx}>{locationName ?? '—'}</Typography>
+            {address && <Typography sx={quietSx}>{address}</Typography>}
+            <Stack direction="row" spacing={3}>
+              {locationName && (
+                <DuncitButton
+                  data-testid="pod-map-toggle"
+                  size="small"
+                  aria-expanded={mapOpen}
+                  endIcon={mapOpen ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+                  onClick={() => setMapOpen((open) => !open)}
+                  sx={linkSx}
+                >
+                  {t('mweb.podDetails.map')}
+                </DuncitButton>
+              )}
+              {venue && (
+                <DuncitButton
+                  data-testid="pod-venue-details"
+                  component={RouterLink}
+                  to={venueUrl(venue.id)}
+                  size="small"
+                  endIcon={<ChevronRightIcon />}
+                  sx={linkSx}
+                >
+                  {t('mweb.podDetails.venueDetails')}
+                </DuncitButton>
+              )}
+            </Stack>
           </PodMetaRow>
-          {venue ? (
+        )}
+        {mapOpen &&
+          (venue ? (
             <VenueMapPreview title={venue.venue_name} parts={venueParts(venue)} lat={venue.lat} lng={venue.lng} />
           ) : (
             <PodLocationMap locationName={locationName} zoneName={pod.zone_name} pincode={pincode} />
-          )}
-        </Stack>
-      )}
-    </Stack>
+          ))}
+        {children}
+      </Stack>
+    </Box>
   );
 }

@@ -119,29 +119,13 @@ describe('buildSpotFillRows', () => {
 });
 
 describe('AttendeesSection', () => {
-  it('shows the empty hint with no attendees and no spots', () => {
-    renderWithProviders(<AttendeesSection people={[]} spots={0} onOpenProfile={jest.fn()} />);
+  it('shows the empty hint with no attendees', () => {
+    renderWithProviders(<AttendeesSection people={[]} onOpenProfile={jest.fn()} />);
     expect(screen.getByText('Be the first to join!')).toBeOnTheScreen();
-    expect(screen.getByText('0 going')).toBeOnTheScreen();
-  });
-
-  it('says "joined" for an expired pod — booked seats are not check-ins', () => {
-    const { rerender } = renderWithProviders(
-      <AttendeesSection people={[]} spots={0} seatsTaken={3} expired onOpenProfile={jest.fn()} />,
-    );
-    expect(screen.getByText('3 joined')).toBeOnTheScreen();
-    rerender(
-      <AttendeesSection people={[]} spots={10} seatsTaken={3} expired onOpenProfile={jest.fn()} />,
-    );
-    expect(screen.getByText('3 / 10 joined')).toBeOnTheScreen();
-    expect(screen.queryByText(/attended/i)).toBeNull();
   });
 
   it('never invites a reader to join an expired pod nobody joined', () => {
-    renderWithProviders(
-      <AttendeesSection people={[]} spots={10} expired onOpenProfile={jest.fn()} />,
-    );
-    expect(screen.getByText('0 / 10 joined')).toBeOnTheScreen();
+    renderWithProviders(<AttendeesSection people={[]} expired onOpenProfile={jest.fn()} />);
     expect(screen.getByText('Nobody joined this pod.')).toBeOnTheScreen();
     expect(screen.queryByText('Be the first to join!')).toBeNull();
   });
@@ -154,11 +138,9 @@ describe('AttendeesSection', () => {
           person('h1', { is_host: true, profile_photo: 'https://x/h.jpg' }),
           person('u1', { full_name: null }),
         ]}
-        spots={5}
         onOpenProfile={onOpenProfile}
       />,
     );
-    expect(screen.getByText('2 / 5 going')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('attendees-avatar-group'));
     expect(screen.getByTestId('attendees-dialog')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('attendee-row-h1'));
@@ -171,7 +153,7 @@ describe('AttendeesSection', () => {
 
   it('caps the preview at 8 bubbles and shows the +N overflow badge', () => {
     const many = Array.from({ length: 11 }, (_, i) => person(`u${i}`));
-    renderWithProviders(<AttendeesSection people={many} spots={0} onOpenProfile={jest.fn()} />);
+    renderWithProviders(<AttendeesSection people={many} onOpenProfile={jest.fn()} />);
     expect(screen.getByText('+3')).toBeOnTheScreen();
   });
 
@@ -180,7 +162,6 @@ describe('AttendeesSection', () => {
     renderWithProviders(
       <AttendeesSection
         people={[person('u1')]}
-        spots={5}
         spotFills={[spotFill()]}
         onOpenProfile={onOpenProfile}
       />,

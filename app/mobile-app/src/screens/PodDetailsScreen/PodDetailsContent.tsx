@@ -3,17 +3,16 @@ import { YStack } from 'tamagui';
 import { podPhase } from '@duncit/utils';
 
 import { Reveal } from '@/animations/Reveal';
-import { AdSlot } from '@/components/ads/AdSlot';
 import { DetailHero, HeroButton } from '@/components/details/DetailHero';
 import { BookingTermsCard } from '@/components/booking-terms/BookingTermsCard';
 import { ScheduleChangeCard } from '@/components/booking-terms/ScheduleChangeCard';
 import { PodAccordions } from '@/components/details/PodAccordions';
-import { PodContactSupportLink } from '@/components/details/PodContactSupportLink';
-import { ChatPreviewCard } from '@/components/chat-preview/ChatPreviewCard';
+import { PodGoingRow } from '@/components/details/PodGoingRow';
 import { PodInfo } from '@/components/details/PodInfo';
 import { PodSchedule } from '@/components/details/PodSchedule';
 import { PodSocialBar } from '@/components/details/PodSocialBar';
 import { RefreshScrollView } from '@/components/PullToRefresh';
+import { AIRY_SPACE } from '@/components/ui-standard';
 import { VenueAgreementCard } from '@/components/venue-offer/VenueAgreementCard';
 import type { PodDetail, usePodDetails } from '@/hooks/useDetails';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -23,8 +22,12 @@ import type { RootStackParamList } from '@/navigation/types';
 
 import { PodChallengesSection } from '@/components/challenge/PodChallengesSection';
 
+import { PodDetailsFooter } from './PodDetailsFooter';
 import { PodShopSection } from './PodShopSection';
 import type { PodDetailActions } from './usePodDetailActions';
+
+/** The cover's height; mWeb's PodHero uses the same. */
+const HERO_HEIGHT = 344;
 
 type PodDetailsData = ReturnType<typeof usePodDetails>;
 
@@ -64,20 +67,25 @@ interface PodDetailsContentProps extends Pick<
   openClub: (clubSlug?: string | null) => void;
 }
 
-/** The loaded pod — hero gallery, overview, schedule/map, the venue agreement
- * (its host and the venue's owner only), social bar, pod shop and the accordion
- * stack. */
+/** The loaded pod: the cover, the title, the ticket (when, where, who), then the
+ * sections, the shop, the club, the chat and the help row. */
 export function PodDetailsContent(props: Readonly<PodDetailsContentProps>) {
   const { pod, navigation, actions, saved } = props;
   const { t } = useTranslation();
   // Over, not merely started: an ongoing pod can still be booked, so it reads as a live one.
   const isExpired = podPhase(pod.pod_date_time, pod.pod_end_date_time) === 'PREVIOUS';
+  const openProfile = (userId: string) => navigation.navigate('PublicProfile', { userId });
   return (
     <RefreshScrollView
       flex={1}
-      contentContainerStyle={{ paddingBottom: props.bookingBarHeight + 16 }}
+      contentContainerStyle={{ paddingBottom: props.bookingBarHeight + AIRY_SPACE.section }}
     >
-      <DetailHero media={pod.pod_images_and_videos} onBack={props.goBack}>
+      <DetailHero
+        controls="surface"
+        height={HERO_HEIGHT}
+        media={pod.pod_images_and_videos}
+        onBack={props.goBack}
+      >
         <HeroButton
           testID="pod-save"
           icon={props.saveIcon}
@@ -93,103 +101,93 @@ export function PodDetailsContent(props: Readonly<PodDetailsContentProps>) {
           onPress={actions.onShare}
         />
       </DetailHero>
-      <Reveal index={0}>
-        <PodInfo
-          pod={pod}
-          categoryCrumbs={props.categoryCrumbs}
-          isHost={props.isPodHost}
-          onStatusAdded={props.refetch}
-          isExpired={isExpired}
-        />
-      </Reveal>
-      <Reveal index={1}>
-        <PodSchedule
-          pod={pod}
-          venue={props.venue}
-          location={props.location}
-          onOpenVenue={(venueId) => navigation.navigate('VenueDetails', { venueId })}
-          onJoinMeeting={() => actions.onJoinMeeting(pod.id)}
-        />
-      </Reveal>
-      <ScheduleChangeCard podId={pod.id} onAnswered={props.refetch} />
-      {/* The venue booking's agreement — only its host and the venue's owner get one. */}
-      {pod.my_venue_agreement ? (
-        <YStack paddingHorizontal={16} paddingTop={16}>
-          <VenueAgreementCard agreement={pod.my_venue_agreement} />
+      <YStack gap={AIRY_SPACE.section} paddingTop={AIRY_SPACE.gutter}>
+        <YStack gap={AIRY_SPACE.cluster}>
+          <Reveal index={0}>
+            <PodInfo
+              pod={pod}
+              categoryCrumbs={props.categoryCrumbs}
+              isHost={props.isPodHost}
+              onStatusAdded={props.refetch}
+            />
+          </Reveal>
+          <ScheduleChangeCard podId={pod.id} onAnswered={props.refetch} />
+          <Reveal index={1}>
+            <PodSchedule
+              pod={pod}
+              venue={props.venue}
+              location={props.location}
+              onOpenVenue={(venueId) => navigation.navigate('VenueDetails', { venueId })}
+              onJoinMeeting={() => actions.onJoinMeeting(pod.id)}
+            >
+              <PodGoingRow
+                pod={pod}
+                people={props.people}
+                spotFills={props.spotFills}
+                seatsByUser={props.seatsByUser}
+                isExpired={isExpired}
+                onOpenProfile={openProfile}
+              />
+            </PodSchedule>
+          </Reveal>
+          {/* The venue booking's agreement — only its host and the venue's owner get one. */}
+          {pod.my_venue_agreement ? (
+            <YStack paddingHorizontal={AIRY_SPACE.gutter}>
+              <VenueAgreementCard agreement={pod.my_venue_agreement} />
+            </YStack>
+          ) : null}
+          <Reveal index={2}>
+            <PodSocialBar
+              liked={props.liked}
+              likeCount={props.likeCount}
+              commentCount={props.commentCount}
+              onToggleLike={props.toggleLike}
+              onOpenComments={props.onOpenComments}
+            />
+          </Reveal>
         </YStack>
-      ) : null}
-      <YStack height={20} />
-      <Reveal index={2}>
-        <PodSocialBar
-          liked={props.liked}
-          likeCount={props.likeCount}
-          commentCount={props.commentCount}
-          onToggleLike={props.toggleLike}
-          onOpenComments={props.onOpenComments}
-        />
-      </Reveal>
-      <YStack height={16} />
-      <PodChallengesSection podId={pod.id} />
-      <PodShopSection
-        pod={pod}
-        showProducts={props.showProducts}
-        selectedProducts={props.selectedProducts}
-        onSelectionChange={props.onSelectionChange}
-        selectedTotal={props.selectedTotal}
-        onVariantQuantity={props.onVariantQuantity}
-        seats={actions.seats}
-        // The two statuses the server's ALREADY_BOOKED check refuses a second checkout for.
-        joined={Boolean(
-          props.membershipState?.is_member || props.membershipState?.backout_in_process,
-        )}
-        isExpired={isExpired}
-      />
-      {!props.isFree && !isExpired ? (
-        <YStack paddingHorizontal={16} paddingTop={16}>
-          <BookingTermsCard
-            podId={pod.id}
-            spotPrice={Number(pod.pod_amount)}
-            currency={props.finance.currency}
-          />
-        </YStack>
-      ) : null}
-      <Reveal index={4}>
+        <PodChallengesSection podId={pod.id} />
         <PodAccordions
           pod={pod}
           people={props.people}
-          spotFills={props.spotFills}
-          seatsByUser={props.seatsByUser}
           categoryCrumbs={props.categoryCrumbs}
           isFree={props.isFree}
           gstPct={props.finance.gstPct}
           currency={props.finance.currency}
           onOpenClub={() => props.openClub(pod.club_slug)}
-          onOpenProfile={(userId) => navigation.navigate('PublicProfile', { userId })}
+          onOpenProfile={openProfile}
+        >
+          <PodShopSection
+            pod={pod}
+            showProducts={props.showProducts}
+            selectedProducts={props.selectedProducts}
+            onSelectionChange={props.onSelectionChange}
+            selectedTotal={props.selectedTotal}
+            onVariantQuantity={props.onVariantQuantity}
+            seats={actions.seats}
+            // The two statuses the server's ALREADY_BOOKED check refuses a second checkout for.
+            joined={Boolean(
+              props.membershipState?.is_member || props.membershipState?.backout_in_process,
+            )}
+            isExpired={isExpired}
+          />
+          {!props.isFree && !isExpired ? (
+            <YStack paddingHorizontal={AIRY_SPACE.gutter}>
+              <BookingTermsCard
+                podId={pod.id}
+                spotPrice={Number(pod.pod_amount)}
+                currency={props.finance.currency}
+              />
+            </YStack>
+          ) : null}
+        </PodAccordions>
+        <PodDetailsFooter
+          pod={pod}
+          navigation={navigation}
+          membershipStatus={props.membershipState?.status ?? undefined}
+          isExpired={isExpired}
         />
-      </Reveal>
-      <Reveal index={5}>
-        <YStack paddingHorizontal={16}>
-          <AdSlot position="POD_DETAILS" variant="banner" />
-        </YStack>
-      </Reveal>
-      <YStack height={20} />
-      <ChatPreviewCard
-        kind="POD"
-        id={pod.id}
-        reloadKey={props.membershipState?.status ?? undefined}
-        isExpired={isExpired}
-        onOpen={() =>
-          navigation.navigate('ChatRoom', {
-            podId: pod.id,
-            title: pod.pod_title,
-          })
-        }
-      />
-      <PodContactSupportLink
-        onPress={() =>
-          navigation.navigate('SupportTickets', { podId: pod.id, podTitle: pod.pod_title })
-        }
-      />
+      </YStack>
     </RefreshScrollView>
   );
 }

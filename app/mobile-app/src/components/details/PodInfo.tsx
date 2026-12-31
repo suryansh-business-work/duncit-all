@@ -4,13 +4,11 @@ import { Text, XStack, YStack } from 'tamagui';
 
 import { CategoryBreadcrumb } from '@/components/CategoryBreadcrumb';
 import { PodHostStatus } from '@/components/details/PodHostStatus';
-import { PodMetaRow } from '@/components/details/PodMetaRow';
-import { PodQuickStats } from '@/components/details/PodQuickStats';
+import { AIRY_SPACE } from '@/components/ui-standard';
 import { TourAnchor } from '@/tours/TourAnchor';
 import type { PodDetail } from '@/hooks/useDetails';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
-import { podSeatsTaken } from '@duncit/utils';
 import { podModeLabel, podPriceLabel, podTimeChip, type TimeTone } from '@/utils/pod-format';
 
 type IconName = ComponentProps<typeof MaterialIcons>['name'];
@@ -60,24 +58,20 @@ function Chip({
   );
 }
 
-/** The pod's title block — title, who hosts it, what kind of pod it is, the
- * facts the tour's first step names (price · mode · when) and how full it is.
- * Sits on the page ground rather than in a card. RN twin of mWeb's PodOverview.
- * Detailed sections live in PodAccordions. */
+/** The pod's title block — the facts the tour's first step names (price · mode ·
+ * when), the title, who hosts it and what kind of pod it is. Sits on the page
+ * ground rather than in a card. RN twin of mWeb's PodOverview. */
 export function PodInfo({
   pod,
   categoryCrumbs,
   isHost = false,
   onStatusAdded,
-  isExpired = false,
 }: Readonly<{
   pod: PodDetail;
   categoryCrumbs: readonly string[];
   /** The viewer is one of this pod's hosts — only they get "Add status". */
   isHost?: boolean;
   onStatusAdded?: () => Promise<void>;
-  /** The pod is over: its stats say how many joined, not what is left. */
-  isExpired?: boolean;
 }>) {
   const { t } = useTranslation();
   const { color, danger, warning, info, success } = useThemeColors();
@@ -88,32 +82,7 @@ export function PodInfo({
   const timeTone = time ? tone[time.tone] : color;
 
   return (
-    <YStack testID="pod-info" paddingHorizontal={16} paddingTop={20} gap={12}>
-      <XStack gap={12} justifyContent="space-between" alignItems="flex-start">
-        <YStack gap={4} flex={1} minWidth={0}>
-          <Text
-            role="heading"
-            testID="pod-info-title"
-            fontSize={24}
-            lineHeight={29}
-            fontWeight="600"
-            color="$color"
-          >
-            {pod.pod_title}
-          </Text>
-          {host ? (
-            <Text testID="pod-info-host" fontSize={14} color="$muted" numberOfLines={1}>
-              {t('mweb.podDetails.hostedBy', { vars: { names: host } })}
-            </Text>
-          ) : null}
-        </YStack>
-        {isHost && onStatusAdded ? <PodHostStatus podId={pod.id} onAdded={onStatusAdded} /> : null}
-      </XStack>
-      {categoryCrumbs.length > 0 ? (
-        <PodMetaRow icon="category">
-          <CategoryBreadcrumb crumbs={categoryCrumbs} />
-        </PodMetaRow>
-      ) : null}
+    <YStack testID="pod-info" paddingHorizontal={AIRY_SPACE.gutter} gap={16}>
       {/* The chip row carries all three facts the tour step names, in its order:
           price, Physical/Virtual, and when it runs. */}
       <TourAnchor tour="pod-details" anchor="pod-summary">
@@ -141,11 +110,26 @@ export function PodInfo({
           ) : null}
         </XStack>
       </TourAnchor>
-      <PodQuickStats
-        spotsTaken={podSeatsTaken(pod)}
-        spotsTotal={pod.no_of_spots}
-        isExpired={isExpired}
-      />
+      <YStack gap={8}>
+        <Text
+          role="heading"
+          testID="pod-info-title"
+          fontSize={28}
+          lineHeight={32}
+          fontWeight="700"
+          letterSpacing={-0.4}
+          color="$color"
+        >
+          {pod.pod_title}
+        </Text>
+        {host ? (
+          <Text testID="pod-info-host" fontSize={14} lineHeight={20} color="$muted">
+            {t('mweb.podDetails.hostedBy', { vars: { names: host } })}
+          </Text>
+        ) : null}
+        <CategoryBreadcrumb crumbs={categoryCrumbs} />
+      </YStack>
+      {isHost && onStatusAdded ? <PodHostStatus podId={pod.id} onAdded={onStatusAdded} /> : null}
     </YStack>
   );
 }

@@ -3,6 +3,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { ScrollView, Text, XStack, YStack } from 'tamagui';
 
 import { SectionHeader } from '@/components/SectionHeader';
+import { AIRY_SPACE } from '@/components/ui-standard';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { NESTED_SCROLL_HEIGHT } from '@/constants/nested-scroll';
 import type { PodDetail } from '@/hooks/useDetails';
@@ -137,8 +138,7 @@ export function PodShop({
 
   return (
     <SurfaceCard
-      marginHorizontal={embedded ? 0 : 16}
-      marginTop={embedded ? 0 : 20}
+      marginHorizontal={embedded ? 0 : AIRY_SPACE.gutter}
       gap={14}
       testID="pod-shop"
       {...(embedded ? EMBEDDED_CARD : {})}

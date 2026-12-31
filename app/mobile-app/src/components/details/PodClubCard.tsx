@@ -1,84 +1,61 @@
-import { AppImage } from '@/components/AppImage';
-
-import { MaterialIcons } from '@expo/vector-icons';
-import { Text, XStack, YStack } from 'tamagui';
-
+import { StyleSheet } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Text, YStack } from 'tamagui';
 import { coverImageUrl } from '@duncit/utils';
+import { PRESS_STYLE } from '@duncit/buttons-native';
 
+import { AppImage } from '@/components/AppImage';
 import { CategoryBreadcrumb } from '@/components/CategoryBreadcrumb';
 import type { PodDetail } from '@/hooks/useDetails';
-import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
-import { PRESS_STYLE } from '@duncit/buttons-native';
 
 type PodClub = NonNullable<PodDetail['club']>;
 
-/** Club summary on the Pod Detail page — logo/initial + name + the club's
- * category breadcrumb + description and a "View club" action. Brings mobile to
- * parity with mWeb's PodClubSection. */
+const SHADE = ['transparent', 'rgba(0,0,0,0.8)'] as const;
+
+/** The club on the Pod Detail page: its cover with its name over it, which
+ * opens the club, then its category and what it is about. mWeb twin:
+ * PodClubSection. */
 export function PodClubCard({
   club,
   categoryCrumbs = [],
   onOpenClub,
 }: Readonly<{ club: PodClub; categoryCrumbs?: readonly string[]; onOpenClub: () => void }>) {
-  const { color } = useThemeColors();
   const { t } = useTranslation();
-  const logo = coverImageUrl(club.club_feature_images_and_videos) ?? '';
-  const initial = (club.club_name[0] ?? 'C').toUpperCase();
+  const cover = coverImageUrl(club.club_feature_images_and_videos);
 
   return (
     <YStack gap={12}>
-      <XStack gap={12} alignItems="center">
-        <YStack
-          width={48}
-          height={48}
-          borderRadius={24}
-          overflow="hidden"
-          alignItems="center"
-          justifyContent="center"
-          backgroundColor="$soft"
-        >
-          {logo ? (
-            <AppImage source={{ uri: logo }} style={{ width: 48, height: 48 }} resizeMode="cover" />
-          ) : (
-            <Text fontSize={18} fontWeight="600" color="$color">
-              {initial}
-            </Text>
-          )}
-        </YStack>
-        <YStack flex={1} gap={2}>
-          <Text fontSize={16} fontWeight="600" color="$color" numberOfLines={1}>
-            {club.club_name}
-          </Text>
-          <CategoryBreadcrumb crumbs={categoryCrumbs} />
-          {club.club_description ? (
-            <Text fontSize={12.5} color="$muted" numberOfLines={2}>
-              {club.club_description}
-            </Text>
-          ) : null}
-        </YStack>
-      </XStack>
-      <XStack
+      <YStack
         testID="pod-view-club"
         role="button"
         tabIndex={0}
-        aria-label={t('mweb.podDetails.viewClub')}
+        aria-label={[club.club_name, t('mweb.podDetails.viewClub')].filter(Boolean).join(', ')}
         onPress={onOpenClub}
-        alignItems="center"
-        gap={8}
-        alignSelf="flex-start"
-        height={36}
-        paddingHorizontal={14}
-        borderRadius={999}
-        borderWidth={1}
-        borderColor="$borderColor"
-        pressStyle={PRESS_STYLE.control}
+        height={144}
+        borderRadius={24}
+        overflow="hidden"
+        justifyContent="flex-end"
+        backgroundColor="$primary"
+        pressStyle={PRESS_STYLE.surface}
       >
-        <MaterialIcons name="groups" size={18} color={color} />
-        <Text fontSize={13} fontWeight="600" color="$color">
-          {t('mweb.podDetails.viewClub')}
+        {cover ? <AppImage source={{ uri: cover }} style={StyleSheet.absoluteFill} /> : null}
+        <LinearGradient colors={SHADE} style={StyleSheet.absoluteFill} />
+        <YStack padding={16} zIndex={1}>
+          <Text fontSize={16} lineHeight={24} fontWeight="600" color="white" numberOfLines={1}>
+            {club.club_name}
+          </Text>
+          <Text fontSize={13} lineHeight={16} color="white">
+            {t('mweb.podDetails.viewClub')}
+          </Text>
+        </YStack>
+      </YStack>
+      <CategoryBreadcrumb crumbs={categoryCrumbs} />
+      {club.club_description ? (
+        <Text fontSize={14} lineHeight={20} color="$muted" numberOfLines={2}>
+          {club.club_description}
         </Text>
-      </XStack>
+      ) : null}
     </YStack>
   );
 }

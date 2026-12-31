@@ -55,8 +55,15 @@ describe('PodSchedule venue without coordinates', () => {
     } as never;
     const pod = { pod_mode: 'PHYSICAL', pod_date_time: null, zone_name: 'Z' } as never;
     renderWithProviders(
-      <PodSchedule pod={pod} venue={venue} location={null} onJoinMeeting={neverJoined} />,
+      <PodSchedule
+        pod={pod}
+        venue={venue}
+        location={null}
+        onOpenVenue={jest.fn()}
+        onJoinMeeting={neverJoined}
+      />,
     );
+    fireEvent.press(screen.getByTestId('pod-map-toggle'));
     expect(screen.getByTestId('pod-map')).toBeOnTheScreen();
   });
 });
@@ -80,6 +87,18 @@ describe('PodSections', () => {
     expect(screen.getByText('No description provided.')).toBeOnTheScreen();
   });
 
+  it('AboutSection folds a long text, and opens and folds it again', () => {
+    const long = 'A long story. '.repeat(20).trim();
+    renderWithProviders(<AboutSection pod={{ pod_description: long, pod_info: '' } as never} />);
+    const text = screen.getByTestId('pod-about-text');
+    const toggle = screen.getByTestId('pod-about-toggle');
+    expect(text).toHaveProp('numberOfLines', 4);
+    expect(toggle).toHaveTextContent('Read more');
+    fireEvent.press(toggle);
+    expect(text).not.toHaveProp('numberOfLines', 4);
+    expect(toggle).toHaveTextContent('Show less');
+  });
+
   it('ChargesSection renders charges with and without a note', () => {
     renderWithProviders(
       <ChargesSection
@@ -100,7 +119,7 @@ describe('PodAccordions toggle', () => {
       ...basePod,
       pod_description: 'D',
       pod_info: '',
-      what_this_pod_offers: ['x'],
+      what_this_pod_offers: [],
       available_perks: [],
       place_charges: null,
       payment_terms: 'Pay upfront',
@@ -117,9 +136,14 @@ describe('PodAccordions toggle', () => {
         onOpenProfile={jest.fn()}
       />,
     );
-    fireEvent.press(screen.getByTestId('accordion-about-header')); // open → delete
-    fireEvent.press(screen.getByTestId('accordion-club-header')); // closed → add
-    expect(screen.getByText('Payment terms')).toBeOnTheScreen();
+    expect(screen.queryByTestId('accordion-charges')).toBeNull();
+    // Neither offers nor perks on this pod: no empty heading over nothing.
+    expect(screen.queryByTestId('accordion-offers')).toBeNull();
+    expect(screen.queryByTestId('accordion-perks')).toBeNull();
+    fireEvent.press(screen.getByTestId('accordion-terms-header')); // closed → add
+    expect(screen.getByText('Pay upfront')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('accordion-terms-header')); // open → delete
+    expect(screen.queryByText('Pay upfront')).toBeNull();
   });
 });
 

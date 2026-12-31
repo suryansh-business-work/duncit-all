@@ -8,12 +8,13 @@ import { BackoutInProcessBar } from '@/components/details/BackoutInProcessBar';
 import { BarCta, BarLabel } from '@/components/details/BarLabel';
 import { MemberBookedBar } from '@/components/details/MemberBookedBar';
 import { PodBookBar } from '@/components/details/PodBookBar';
+import { AIRY_SPACE } from '@/components/ui-standard';
 import { TourAnchor } from '@/tours/TourAnchor';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { PodDetail, PodMembershipState } from '@/hooks/useDetails';
 
-const SHADOW_OFFSET = { width: 0, height: 8 };
+const SHADOW_OFFSET = { width: 0, height: -4 };
 
 interface Props {
   pod: PodDetail;
@@ -39,8 +40,8 @@ interface Props {
 }
 
 /**
- * Floating booking bar — a 24px surface card above the bottom edge, the price
- * or booking state on the left and the one green action on the right. Reflects
+ * The booking bar, edge to edge along the bottom — the price or booking state
+ * on the left and the one green action on the right. Reflects
  * the viewer's membership so a pod that is already booked shows "Pod Booked"
  * (+ Backout) instead of offering to pay again — matching mWeb's
  * PodActionPanel. A booking in "Backout in process" offers "Keep My Spot" until
@@ -86,12 +87,14 @@ export function PodBookingBar({
       left={0}
       right={0}
       bottom={0}
-      paddingHorizontal={16}
-      pointerEvents="box-none"
+      backgroundColor="$surface"
+      shadowColor="#000000"
+      shadowOpacity={0.06}
+      shadowRadius={16}
+      shadowOffset={SHADOW_OFFSET}
       onLayout={onLayout}
     >
-      {/* Only the card takes touches — the gutters around it scroll the page. */}
-      <SafeAreaView edges={['bottom']} pointerEvents="box-none">
+      <SafeAreaView edges={['bottom']}>
         {/* The whole bar, not just the Book button: which control sits here
             depends on whether the viewer is the host, already in, backing out or
             still deciding, and the tour describes the bar's job either way. */}
@@ -99,18 +102,9 @@ export function PodBookingBar({
           <XStack
             alignItems="center"
             gap={12}
-            minHeight={64}
-            padding={8}
-            paddingLeft={16}
-            marginBottom={8}
-            borderRadius={24}
-            borderWidth={1}
-            borderColor="$borderColor"
-            backgroundColor="$surface"
-            shadowColor="#000000"
-            shadowOpacity={0.12}
-            shadowRadius={16}
-            shadowOffset={SHADOW_OFFSET}
+            minHeight={80}
+            paddingVertical={16}
+            paddingHorizontal={AIRY_SPACE.gutter}
           >
             {isHost ? <HostBar isExpired={isExpired} onGoToDashboard={onGoToDashboard} /> : null}
             {showClosedNotice ? <ClosedNotice /> : null}

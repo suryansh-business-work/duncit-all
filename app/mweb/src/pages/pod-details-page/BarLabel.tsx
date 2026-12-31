@@ -30,16 +30,17 @@ export function BarLabel({
 }: Readonly<LabelProps>) {
   const valueSx =
     emphasis === 'price'
-      ? { fontSize: 18, fontWeight: 700, lineHeight: 1.2 }
+      ? { fontSize: 18, fontWeight: 700, lineHeight: '24px' }
       : { fontSize: 16, fontWeight: 600, lineHeight: 1.2 };
   return (
     <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flex: 1, minWidth: 0 }}>
       {icon}
       <Box sx={{ minWidth: 0 }}>
         {caption && (
-          <Typography sx={{ fontSize: 11, color: 'text.secondary', lineHeight: 1.3 }}>{caption}</Typography>
+          <Typography sx={{ fontSize: 12, color: 'text.secondary', lineHeight: '16px' }}>{caption}</Typography>
         )}
-        <Typography noWrap data-testid={valueTestId} sx={valueSx}>
+        {/* The venue's own charges ride on the price: a second line, never cut off. */}
+        <Typography noWrap={emphasis === 'title'} data-testid={valueTestId} sx={valueSx}>
           {value}
         </Typography>
         {note && (

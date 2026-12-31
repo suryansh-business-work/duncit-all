@@ -9,10 +9,7 @@ import { LoginScreen } from '@/screens/LoginScreen';
 import { SignupScreen } from '@/screens/SignupScreen';
 import { useAuthStore } from '@/stores/auth.store';
 import { useIntroStore } from '@/stores/intro.store';
-import {
-  AccessErrorScreen,
-  CheckingAccessScreen,
-} from '@studio/access/AccessStateScreens';
+import { AccessErrorScreen, CheckingAccessScreen } from '@studio/access/AccessStateScreens';
 import { NoAccessScreen } from '@studio/access/NoAccessScreen';
 import { StudioAccessContext } from '@studio/access/StudioAccessContext';
 import { useStudioAccess } from '@studio/access/useStudioAccess';

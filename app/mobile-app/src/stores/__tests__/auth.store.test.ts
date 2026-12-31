@@ -14,7 +14,12 @@ const mockRemove = jest.mocked(removeExpoPushToken);
 
 beforeEach(() => {
   jest.clearAllMocks();
-  useAuthStore.setState({ ready: false, token: null, surveyCompleted: true });
+  useAuthStore.setState({
+    ready: false,
+    token: null,
+    surveyCompleted: true,
+    locationPending: false,
+  });
 });
 
 describe('auth.store', () => {
@@ -42,6 +47,16 @@ describe('auth.store', () => {
     expect(mockSync).toHaveBeenCalled();
     useAuthStore.getState().completeSurvey();
     expect(useAuthStore.getState().surveyCompleted).toBe(true);
+  });
+
+  it('owes the location question after a sign-in, once, and never on a launch', async () => {
+    mockGet.mockResolvedValue('tok');
+    await useAuthStore.getState().bootstrap();
+    expect(useAuthStore.getState().locationPending).toBe(false);
+    useAuthStore.getState().authenticate('jwt', true);
+    expect(useAuthStore.getState().locationPending).toBe(true);
+    useAuthStore.getState().locationAsked();
+    expect(useAuthStore.getState().locationPending).toBe(false);
   });
 
   it('signs out, unbinds the push token and clears the token', async () => {

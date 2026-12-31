@@ -22,6 +22,7 @@ import { NativeTourProvider } from '@/tours/NativeTourProvider';
 import { SplashOverlay } from '@/components/SplashOverlay';
 import { ForceUpdateGate } from '@/components/ForceUpdateGate';
 import { AppPopup } from '@/components/AppPopup';
+import { SignInLocation } from '@/components/SignInLocation';
 import { OccasionLayer } from '@/components/occasion';
 import { AiLimitGate } from '@/components/ai-usage';
 import { ConsentHost } from '@/components/consent';
@@ -158,6 +159,8 @@ export default function App() {
                 {/* Below the update gate on purpose: a blocked build must see
                     the store prompt, not a campaign image over it. */}
                 <AppPopup />
+                {/* Asks for the device's location right after a login or signup. */}
+                <SignInLocation />
                 {/* The first-launch tracking question, and the signed-in sync
                     that records the answer on the server. */}
                 <ConsentHost />

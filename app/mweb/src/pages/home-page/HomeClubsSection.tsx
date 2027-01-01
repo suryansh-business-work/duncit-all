@@ -1,6 +1,8 @@
 import { Box } from '@mui/material';
 import { useNavigate } from 'react-router';
 import { useTranslation } from '../../i18n/useTranslation';
+import DepthItem from '../../components/motion/DepthItem';
+import Entrance from '../../components/motion/Entrance';
 import ClubSection from './ClubSection';
 import HomeEmptyState from './HomeEmptyState';
 import HomeRail from './HomeRail';
@@ -25,8 +27,12 @@ export default function HomeClubsSection({ clubs, podsByClub, ...card }: Readonl
     <Box data-tour="home-clubs">
       <HomeSection testId="home-clubs" title={t('mweb.home.clubsNearYou')} onSeeAll={() => navigate('/clubs')}>
         <HomeRail testId="home-clubs-rail" alignItems="flex-start">
-          {clubs.map((club) => (
-            <ClubSection key={club.id} club={club} clubPods={podsByClub.get(club.id) ?? []} {...card} />
+          {clubs.map((club, index) => (
+            <DepthItem key={club.id}>
+              <Entrance enter={index + 2}>
+                <ClubSection club={club} clubPods={podsByClub.get(club.id) ?? []} {...card} />
+              </Entrance>
+            </DepthItem>
           ))}
         </HomeRail>
       </HomeSection>

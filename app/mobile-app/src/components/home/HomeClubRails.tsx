@@ -43,10 +43,11 @@ export function HomeClubRails({ clubsWithPods, isEmpty, onSeeAll, ...card }: Rea
             paddingHorizontal={AIRY_SPACE.gutter}
             alignItems="flex-start"
             arrows={false}
+            depth
             onScrolled={onRailScroll}
           >
             {clubsWithPods.map(({ club, pods }, index) => (
-              <Reveal key={club.id} index={index} scale>
+              <Reveal key={club.id} enter={index + 2}>
                 <ClubSection club={club} pods={pods} {...card} />
               </Reveal>
             ))}

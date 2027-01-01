@@ -15,7 +15,7 @@ export function HappeningNearbySection(props: Readonly<ComponentProps<typeof Hom
   const { t } = useTranslation();
   if (props.pods.length === 0) return null;
   return (
-    <Reveal index={2}>
+    <Reveal enter={2}>
       <HomeSection
         testID="happening-nearby"
         title={t('mweb.home.happeningNearbyTitle')}

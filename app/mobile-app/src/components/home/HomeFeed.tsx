@@ -99,7 +99,7 @@ export function HomeFeed() {
         {/* The airy spacing: 24 gutter (rows pad themselves), 24 in the top cluster, 40 between sections. */}
         <YStack gap={AIRY_SPACE.section} paddingBottom={bottomSpace} testID="home-feed">
           <YStack testID="home-top" gap={AIRY_SPACE.cluster} onLayout={sticky.onTopLayout}>
-            <Reveal index={0}>
+            <Reveal enter={0}>
               <HomeSearchRow
                 filterCount={activeFilterCount(filters, selectedCategoryId)}
                 filterDisabled={!hasContent}
@@ -108,7 +108,7 @@ export function HomeFeed() {
               />
             </Reveal>
             <HomeAccountRows />
-            <Reveal index={1}>
+            <Reveal enter={1}>
               <TourAnchor tour="home" anchor="home-categories">
                 <HomeVibeChips
                   categories={vibeCategories}

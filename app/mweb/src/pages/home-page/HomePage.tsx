@@ -7,6 +7,7 @@ import HomeSearchRow from './HomeSearchRow';
 import HomeSkeleton from './HomeSkeleton';
 import HomeStatusRail from './HomeStatusRail';
 import MarketingAskBanner from './MarketingAskBanner';
+import Entrance from '../../components/motion/Entrance';
 import HomeNearbySection from './HomeNearbySection';
 import HomeClubsSection from './HomeClubsSection';
 import HomeVibeChips from './HomeVibeChips';
@@ -99,12 +100,14 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
       sx={{ mt: -1, mx: -2, px: AIRY.gutter, minHeight: '100%' }}
     >
       <Stack spacing={AIRY.cluster}>
-      <HomeSearchRow
-        locationId={locationId}
-        zoneName={zoneName}
-        disabled={noContent}
-        filter={{ open: filtersOpen, onOpenChange: setFiltersOpen, categoryChips, categoryId, setCategoryId, priceFilter, setPriceFilter, dateFilter, setDateFilter, sortBy, setSortBy }}
-      />
+      <Entrance enter={0}>
+        <HomeSearchRow
+          locationId={locationId}
+          zoneName={zoneName}
+          disabled={noContent}
+          filter={{ open: filtersOpen, onOpenChange: setFiltersOpen, categoryChips, categoryId, setCategoryId, priceFilter, setPriceFilter, dateFilter, setDateFilter, sortBy, setSortBy }}
+        />
+      </Entrance>
       <HomeStatusRail
         me={me ? { ...me, my_stories: myStories } : me}
         branding={branding}
@@ -114,15 +117,17 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
         followedUsers={followedUsers}
       />
       <MarketingAskBanner userId={me?.user_id} />
-      <Box ref={tilesRef} data-tour="home-categories">
-        <HomeVibeChips
-          categories={vibeCategories}
-          selectedId={categoryId}
-          onSelect={setCategoryId}
-          allIcon={branding?.home_all_vibe_icon_url}
-          darkIcons={darkIcons}
-        />
-      </Box>
+      <Entrance enter={1}>
+        <Box ref={tilesRef} data-tour="home-categories">
+          <HomeVibeChips
+            categories={vibeCategories}
+            selectedId={categoryId}
+            onSelect={setCategoryId}
+            allIcon={branding?.home_all_vibe_icon_url}
+            darkIcons={darkIcons}
+          />
+        </Box>
+      </Entrance>
       </Stack>
       <StickyCategoryBar
         anchor={tilesRef}

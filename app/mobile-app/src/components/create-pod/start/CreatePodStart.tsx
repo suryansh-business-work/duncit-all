@@ -1,20 +1,21 @@
 import { MaterialIcons } from '@expo/vector-icons';
-import { Spinner, Text, XStack, YStack } from 'tamagui';
-import { categoryTileName, formatMoney, hostCategoryKeyOf } from '@duncit/utils';
-import { PRESS_STYLE } from '@duncit/buttons-native';
+import { Spinner, Text, YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
-import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
-import type { CreatePodHostCategory } from '../create-pod.types';
-import { useRecentHostPods, type RecentHostPod } from './useRecentHostPods';
+import type { CreatePodCategoryIcon, CreatePodHostCategory } from '../create-pod.types';
+import { StartCategoryGrid } from './StartCategoryGrid';
+import { StartRepeatList } from './StartRepeatList';
+import { useRecentHostPods } from './useRecentHostPods';
 
 /** The few host categories offered as quick starts; the rest are on What. */
 const CATEGORY_LIMIT = 6;
+const NO_ICONS: CreatePodCategoryIcon[] = [];
 
 interface Props {
   hostCategories: readonly CreatePodHostCategory[];
+  categoryIcons?: CreatePodCategoryIcon[];
   currencySymbol: string;
   /** Host Again on one of the host's own pods. */
   onRepeat: (podId: string) => void;
@@ -32,22 +33,16 @@ interface Props {
  */
 export function CreatePodStart({
   hostCategories,
+  categoryIcons = NO_ICONS,
   currencySymbol,
   onRepeat,
   onCategory,
   onScratch,
 }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { primary, muted } = useThemeColors();
+  const { onPrimary } = useThemeColors();
   const recent = useRecentHostPods();
   const categories = hostCategories.slice(0, CATEGORY_LIMIT);
-  const podLine = (pod: RecentHostPod) =>
-    [
-      t('mweb.createPod.start.spots', { count: pod.no_of_spots }),
-      pod.pod_type === 'FREE'
-        ? t('mweb.createPod.summaryFree')
-        : formatMoney(pod.pod_amount, { symbol: currencySymbol }),
-    ].join(' · ');
 
   return (
     <YStack gap={20} padding={16} testID="create-pod-start">
@@ -59,6 +54,14 @@ export function CreatePodStart({
           {t('mweb.createPod.start.subtitle')}
         </Text>
       </YStack>
+      <DuncitButton
+        testID="create-pod-start-scratch"
+        label={t('mweb.createPod.start.scratch')}
+        size="lg"
+        fullWidth
+        icon={<MaterialIcons name="add" size={20} color={onPrimary} />}
+        onPress={onScratch}
+      />
       {recent.loading ? <Spinner color="$primary" testID="create-pod-start-loading" /> : null}
       {recent.failed ? (
         <Text role="alert" fontSize={13} color="$danger" testID="create-pod-start-error">
@@ -67,71 +70,27 @@ export function CreatePodStart({
       ) : null}
       {recent.pods.length > 0 ? (
         <YStack gap={8} testID="create-pod-start-repeat">
-          <Text role="heading" fontSize={15} fontWeight="700" color="$color">
+          <Text role="heading" fontSize={17} fontWeight="700" color="$color">
             {t('mweb.createPod.start.repeatTitle')}
           </Text>
-          {recent.pods.map((pod) => (
-            <SurfaceCard key={pod.id}>
-              <XStack
-                testID={`create-pod-start-repeat-${pod.id}`}
-                role="button"
-                tabIndex={0}
-                aria-label={`${pod.pod_title}, ${podLine(pod)}`}
-                onPress={() => onRepeat(pod.id)}
-                alignItems="center"
-                gap={12}
-                minHeight={44}
-                pressStyle={PRESS_STYLE.control}
-              >
-                <MaterialIcons name="repeat" size={22} color={primary} aria-hidden />
-                <YStack flex={1} gap={2}>
-                  <Text fontSize={15} fontWeight="600" color="$color" numberOfLines={1}>
-                    {pod.pod_title}
-                  </Text>
-                  <Text fontSize={12} color="$muted" numberOfLines={1}>
-                    {podLine(pod)}
-                  </Text>
-                </YStack>
-                <MaterialIcons name="chevron-right" size={20} color={muted} aria-hidden />
-              </XStack>
-            </SurfaceCard>
-          ))}
           <Text fontSize={12} color="$muted">
             {t('mweb.createPod.start.repeatHint')}
           </Text>
+          <StartRepeatList pods={recent.pods} currencySymbol={currencySymbol} onRepeat={onRepeat} />
         </YStack>
       ) : null}
       {categories.length > 0 ? (
         <YStack gap={8} testID="create-pod-start-categories">
-          <Text role="heading" fontSize={15} fontWeight="700" color="$color">
+          <Text role="heading" fontSize={17} fontWeight="700" color="$color">
             {t('mweb.createPod.start.categoriesTitle')}
           </Text>
-          <XStack flexWrap="wrap" gap={8}>
-            {categories.map((category) => {
-              const key = hostCategoryKeyOf(category);
-              return (
-                <DuncitButton
-                  key={key}
-                  testID={`create-pod-start-category-${key}`}
-                  label={categoryTileName(category)}
-                  variant="outline"
-                  tone="neutral"
-                  size="sm"
-                  onPress={() => onCategory(key)}
-                />
-              );
-            })}
-          </XStack>
+          <StartCategoryGrid
+            categories={categories}
+            categoryIcons={categoryIcons}
+            onPick={onCategory}
+          />
         </YStack>
       ) : null}
-      <DuncitButton
-        testID="create-pod-start-scratch"
-        label={t('mweb.createPod.start.scratch')}
-        variant="outline"
-        size="lg"
-        fullWidth
-        onPress={onScratch}
-      />
     </YStack>
   );
 }

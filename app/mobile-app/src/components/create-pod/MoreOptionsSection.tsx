@@ -8,6 +8,8 @@ import { useTranslation } from '@/hooks/useTranslation';
 
 interface Props {
   testID: string;
+  /** The row's name; "More options" unless said otherwise. */
+  title?: string;
   /** What is folded inside, so the host knows whether to open it. */
   hint: string;
   /** Opens it on arrival — something inside is already filled. */
@@ -21,6 +23,7 @@ interface Props {
  * every pod needs. The form keeps a folded field's value. mWeb twin. */
 export function MoreOptionsSection({
   testID,
+  title,
   hint,
   defaultOpen = false,
   forceOpen = false,
@@ -51,7 +54,7 @@ export function MoreOptionsSection({
       >
         <YStack flex={1} gap={2}>
           <Text fontSize={15} fontWeight="600" color="$color">
-            {t('mweb.createPod.moreOptions')}
+            {title ?? t('mweb.createPod.moreOptions')}
           </Text>
           <Text fontSize={12} color="$muted">
             {hint}

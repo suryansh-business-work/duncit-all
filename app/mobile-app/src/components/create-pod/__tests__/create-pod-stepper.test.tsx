@@ -397,6 +397,9 @@ describe('CreatePodStepper', () => {
     expect(screen.queryByTestId('create-pod-offer-terms')).toBeNull();
     // A paid pod pays the venue through Duncit — no settle-it-yourself note.
     expect(screen.queryByTestId('create-pod-free-venue-note')).toBeNull();
+    // The contact waits folded behind its own row.
+    expect(screen.queryByTestId('create-pod-venue-contact')).toBeNull();
+    press('create-pod-venue-contact-fold-toggle');
     expect(screen.getByTestId('create-pod-venue-contact')).toBeOnTheScreen();
     expect(screen.getByTestId('pod-duration')).toBeOnTheScreen();
     // The guests are picked with the offer, so the pod's own spots card stays away.

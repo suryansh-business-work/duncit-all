@@ -4,13 +4,14 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import type { RootStackParamList } from '@/navigation/types';
-import type { CreatePodHostCategory } from '../create-pod.types';
+import type { CreatePodCategoryIcon, CreatePodHostCategory } from '../create-pod.types';
 import { CreatePodStart } from './CreatePodStart';
 
 interface Props {
   /** A new pod with nothing chosen for it yet: no draft, copy, request or picked venue. */
   fresh: boolean;
   hostCategories: readonly CreatePodHostCategory[];
+  categoryIcons?: CreatePodCategoryIcon[];
   currencySymbol: string;
   /** The stepper, given the category picked on the Start screen (null for none). */
   children: (categoryKey: string | null) => ReactNode;
@@ -26,6 +27,7 @@ interface Props {
 export function CreatePodStartGate({
   fresh,
   hostCategories,
+  categoryIcons,
   currencySymbol,
   children,
 }: Readonly<Props>) {
@@ -38,6 +40,7 @@ export function CreatePodStartGate({
     <ScrollView keyboardShouldPersistTaps="handled">
       <CreatePodStart
         hostCategories={hostCategories}
+        categoryIcons={categoryIcons}
         currencySymbol={currencySymbol}
         onRepeat={(podId) => navigation.replace('CreatePod', { hostAgainPodId: podId })}
         onCategory={(category) => setChoice({ category })}

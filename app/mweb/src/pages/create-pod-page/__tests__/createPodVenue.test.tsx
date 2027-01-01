@@ -146,6 +146,13 @@ describe('VenueSlotStep', () => {
     expect(screen.getByTestId('contact-card')).toBeInTheDocument();
     expect(screen.getByTestId('map')).toHaveAttribute('data-title', 'Court One');
     expect(screen.queryByTestId('offer-picker')).not.toBeInTheDocument();
+    // The contact and the map sit behind one row that says what is inside.
+    const fold = screen.getByTestId('create-pod-venue-contact-fold-toggle');
+    expect(fold).toHaveTextContent(fallbackT('mweb.createPod.venueContact'));
+    expect(fold).toHaveTextContent(fallbackT('mweb.createPod.callVenue'));
+    expect(fold).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(fold);
+    expect(fold).toHaveAttribute('aria-expanded', 'true');
   });
 
   it('shows the capacity alone for a venue with no type or capacity, naming the whole venue as its own space', () => {
@@ -157,10 +164,10 @@ describe('VenueSlotStep', () => {
   it('choosing a space sets the guests, clears the time and the pets, and opens the offer picker for it', async () => {
     const date = new Date('2030-01-01T10:00:00.000Z');
     step({ venue_id: 'v1', venue_slot_id: 'old', pod_date_time: date, pod_end_date_time: date, venue_booking_pets: true });
-    fireEvent.mouseDown(within(screen.getByTestId('venue_space_label')).getByRole('combobox'));
-    const options = await screen.findAllByRole('option');
-    fireEvent.click(options[0]);
+    const chips = within(screen.getByTestId('venue_space_label'));
+    fireEvent.click(chips.getAllByRole('radio')[0]);
     await waitFor(() => expect(state()[3]).toBe(40));
+    expect(chips.getAllByRole('radio')[0]).toBeChecked();
     const [, slot, space, , start, end, pets] = state();
     expect(slot).toBe('');
     expect(space).not.toBe('');
@@ -174,8 +181,7 @@ describe('VenueSlotStep', () => {
   it('keeps a pod-request window when the space changes, and books through the request picker', async () => {
     const date = new Date('2030-01-01T10:00:00.000Z');
     step({ venue_id: 'v1', partner_request_id: 'req1', venue_slot_id: 'slot', pod_date_time: date, pod_end_date_time: date });
-    fireEvent.mouseDown(within(screen.getByTestId('venue_space_label')).getByRole('combobox'));
-    fireEvent.click((await screen.findAllByRole('option'))[0]);
+    fireEvent.click(within(screen.getByTestId('venue_space_label')).getAllByRole('radio')[0]);
     await waitFor(() => expect(state()[1]).toBe(''));
     expect(state()[4]).toBe(date.toISOString());
     expect(await screen.findByTestId('request-picker')).toBeInTheDocument();
@@ -193,8 +199,7 @@ describe('VenueSlotStep', () => {
 
   it('names a capacity space exactly as the venue wrote it', async () => {
     step({ venue_id: 'v1' }, { venues: [venue({ capacity_items: [{ label: 'Studio room', capacity: 6 }] })] });
-    fireEvent.mouseDown(within(screen.getByTestId('venue_space_label')).getByRole('combobox'));
-    const options = await screen.findAllByRole('option');
+    const options = within(screen.getByTestId('venue_space_label')).getAllByRole('radio');
     expect(options.some((option) => option.textContent?.includes('Studio room'))).toBe(true);
     expect(options.some((option) => option.textContent?.includes(fallbackT('mweb.slots.wholeVenue')))).toBe(false);
   });

@@ -6,6 +6,8 @@ import { SURFACE_SX } from '../../../theme';
 
 interface Props {
   testId: string;
+  /** The row's name; "More options" unless said otherwise. */
+  title?: string;
   /** What is folded inside, so the host knows whether to open it. */
   hint: string;
   /** Opens it on arrival — something inside is already filled. */
@@ -18,7 +20,7 @@ interface Props {
 /** A step's optional extras folded under one row, so the step shows only what
  * every pod needs. The fields stay mounted while folded, so the form keeps
  * their values. Native twin: MoreOptionsSection. */
-export default function MoreOptionsSection({ testId, hint, defaultOpen = false, forceOpen = false, children }: Readonly<Props>) {
+export default function MoreOptionsSection({ testId, title, hint, defaultOpen = false, forceOpen = false, children }: Readonly<Props>) {
   const [open, setOpen] = useState(defaultOpen);
   const { t } = useTranslation();
   const regionId = useId();
@@ -33,7 +35,7 @@ export default function MoreOptionsSection({ testId, hint, defaultOpen = false, 
         sx={{ ...SURFACE_SX, width: '100%', minHeight: 56, px: 2, py: 1.25, gap: 1.5, justifyContent: 'flex-start', textAlign: 'left' }}
       >
         <Stack sx={{ flex: 1, minWidth: 0 }}>
-          <Typography sx={{ fontSize: '0.95rem', fontWeight: 600 }}>{t('mweb.createPod.moreOptions')}</Typography>
+          <Typography sx={{ fontSize: '0.95rem', fontWeight: 600 }}>{title ?? t('mweb.createPod.moreOptions')}</Typography>
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>{hint}</Typography>
         </Stack>
         <ExpandMoreIcon

@@ -34,8 +34,15 @@ const category = (id: string, name: string): CreatePodHostCategory => ({
 const CATEGORIES = ['Pottery', 'Painting', 'Knitting', 'Origami', 'Weaving', 'Sketching', 'Calligraphy'].map((name, i) => category(`sub-${i}`, name));
 
 const ROWS = [
-  { id: 'pod-1', pod_title: 'Sunday Pottery Jam', no_of_spots: 12, pod_amount: 799, pod_type: 'PAID' },
-  { id: 'pod-2', pod_title: 'Open Studio', no_of_spots: 1, pod_amount: 0, pod_type: 'FREE' },
+  {
+    id: 'pod-1',
+    pod_title: 'Sunday Pottery Jam',
+    no_of_spots: 12,
+    pod_amount: 799,
+    pod_type: 'PAID',
+    pod_images_and_videos: [{ __typename: 'PodMedia', url: 'https://img.example/pottery.jpg', type: 'IMAGE' }],
+  },
+  { id: 'pod-2', pod_title: 'Open Studio', no_of_spots: 1, pod_amount: 0, pod_type: 'FREE', pod_images_and_videos: [] },
 ];
 const recentMock = (rows: readonly object[]): MockedResponse => ({
   request: { query: CREATE_POD_RECENT_PODS },
@@ -61,6 +68,9 @@ describe('CreatePodStart', () => {
     expect(screen.getByTestId('create-pod-start-loading')).toBeInTheDocument();
     const paid = await screen.findByTestId('create-pod-start-repeat-pod-1');
     expect(paid).toHaveTextContent('Sunday Pottery Jam');
+    // Its cover beside it; a pod with none shows the event glyph.
+    expect(paid.querySelector('img')).toHaveAttribute('src', 'https://img.example/pottery.jpg');
+    expect(screen.getByTestId('create-pod-start-repeat-pod-2').querySelector('img')).toBeNull();
     expect(paid).toHaveTextContent('12 spots · ₹799.00');
     // A free pod reads Free, and one spot is singular.
     expect(screen.getByTestId('create-pod-start-repeat-pod-2')).toHaveTextContent('1 spot · Free');
@@ -76,6 +86,27 @@ describe('CreatePodStart', () => {
     expect(chips.map((chip) => chip.textContent)).toEqual(['Pottery', 'Painting', 'Knitting', 'Origami', 'Weaving', 'Sketching']);
     fireEvent.click(chips[1]);
     expect(handlers.onCategory).toHaveBeenCalledWith('super-1|sub-1');
+  });
+
+  it('draws the admin’s icon on a category tile that has one', async () => {
+    render(
+      <MockedProvider mocks={[recentMock([])]}>
+        <CreatePodStart
+          hostCategories={CATEGORIES.slice(0, 2)}
+          categoryIcons={[{ id: 'sub-0', icon: 'https://img.example/pottery-icon.png' }]}
+          onRepeat={vi.fn()}
+          onCategory={vi.fn()}
+          onScratch={vi.fn()}
+        />
+      </MockedProvider>,
+    );
+    const drawn = screen.getByTestId('create-pod-start-category-super-1|sub-0');
+    expect(drawn.querySelector('img')).toHaveAttribute('src', 'https://img.example/pottery-icon.png');
+    // Without one the tile keeps the generic mark.
+    const plain = screen.getByTestId('create-pod-start-category-super-1|sub-1');
+    expect(plain.querySelector('img')).toBeNull();
+    expect(within(plain).getByTestId('CategoryOutlinedIcon')).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByTestId('create-pod-start-loading')).not.toBeInTheDocument());
   });
 
   it('hides the repeat list for a host with no pods yet, and the categories for one with none granted', async () => {

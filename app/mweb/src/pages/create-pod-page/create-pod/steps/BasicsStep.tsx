@@ -29,7 +29,7 @@ interface Props {
   hostCategories: CreatePodHostCategory[];
 }
 
-/** Details' fields — title, description, cover media and the required "what
+/** Details' fields — cover media, title, description and the required "what
  * this pod offers" list. Hashtags, more info, perks and the optional Pod Reel
  * (it shows in Explore while the pod is live) wait under More options. */
 export default function BasicsStep({ form, hostCategories }: Readonly<Props>) {
@@ -62,6 +62,22 @@ export default function BasicsStep({ form, hostCategories }: Readonly<Props>) {
 
   return (
     <Stack data-testid="create-pod-basics-step" spacing={2}>
+      <Box sx={{ ...SURFACE_SX, p: 2 }}>
+        <Controller
+          control={control}
+          name="media_text"
+          render={({ field, fieldState }) => (
+            <MediaUrlsField
+              value={field.value}
+              onChange={field.onChange}
+              error={fieldState.error?.message}
+              subCategoryName={subCategoryName}
+              maxImages={MAX_COVER_IMAGES}
+              cropKey={POD_COVER_CROP_KEY}
+            />
+          )}
+        />
+      </Box>
       <Stack spacing={2} sx={{ ...SURFACE_SX, p: 2 }}>
         <TextField
           data-testid="pod_title"
@@ -97,22 +113,6 @@ export default function BasicsStep({ form, hostCategories }: Readonly<Props>) {
           slotProps={{ htmlInput: { 'data-testid': 'pod_description-input' } }}
         />
       </Stack>
-      <Box sx={{ ...SURFACE_SX, p: 2 }}>
-        <Controller
-          control={control}
-          name="media_text"
-          render={({ field, fieldState }) => (
-            <MediaUrlsField
-              value={field.value}
-              onChange={field.onChange}
-              error={fieldState.error?.message}
-              subCategoryName={subCategoryName}
-              maxImages={MAX_COVER_IMAGES}
-              cropKey={POD_COVER_CROP_KEY}
-            />
-          )}
-        />
-      </Box>
       <Box sx={{ ...SURFACE_SX, p: 2 }}>
         <Controller
           control={control}

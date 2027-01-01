@@ -29,8 +29,7 @@ interface CardProps {
 }
 
 function TypeCard({ testID, label, caption, icon, selected, onPress }: Readonly<CardProps>) {
-  const { onPrimary, color } = useThemeColors();
-  const ink = selected ? '$onPrimary' : '$color';
+  const { primary, color } = useThemeColors();
   return (
     <YStack
       testID={testID}
@@ -43,15 +42,17 @@ function TypeCard({ testID, label, caption, icon, selected, onPress }: Readonly<
       padding={16}
       gap={4}
       borderRadius={16}
-      backgroundColor={selected ? '$primary' : '$soft'}
+      borderWidth={2}
+      borderColor={selected ? '$primary' : '$cardBorder'}
+      backgroundColor={selected ? '$primarySoft' : '$surface'}
       alignItems="center"
       pressStyle={PRESS_STYLE.control}
     >
-      <MaterialIcons name={icon} size={24} color={selected ? onPrimary : color} />
-      <Text fontSize={16} fontWeight="600" color={ink}>
+      <MaterialIcons name={icon} size={24} color={selected ? primary : color} />
+      <Text fontSize={16} fontWeight="600" color="$color">
         {label}
       </Text>
-      <Text fontSize={12} color={selected ? '$onPrimary' : '$muted'} textAlign="center">
+      <Text fontSize={12} color="$muted" textAlign="center">
         {caption}
       </Text>
     </YStack>

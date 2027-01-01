@@ -2,7 +2,6 @@ import { Controller } from 'react-hook-form';
 import { format } from 'date-fns';
 import { Text, YStack } from 'tamagui';
 
-import { MapEmbed } from '@/components/MapEmbed';
 import { useDateFormat } from '@/hooks/useDateFormat';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useVenueSlots } from '@/hooks/useVenueSlots';
@@ -10,7 +9,6 @@ import { formatDurationBetween } from '@/utils/date-format';
 import { SlotPicker } from '../../SlotPicker';
 import { VirtualMeetingFields } from '../../VirtualMeetingFields';
 import { VenuePicker } from '../../VenuePicker';
-import { VenueContactCard } from '../../VenueContactCard';
 import { parseDateTimeText } from '../../create-pod.form';
 import type { CreatePodForm, CreatePodSlot, CreatePodVenue } from '../../create-pod.types';
 import { FreeVenueNote } from '../../FreeVenueNote';
@@ -18,8 +16,9 @@ import type { FreePodVenueNotice, SpotsBounds } from '@duncit/utils';
 import { MinAdvanceNote, usePodMinAdvanceRule } from '../../PodMinAdvance';
 
 import { VenueOfferPicker } from './VenueOfferPicker';
+import { VenueContactFold } from './VenueContactFold';
 import { VenueSpaceCard } from './VenueSpaceCard';
-import { spaceSlots, venueMapQuery, venueSpaces, type VenueSpace } from './venueSpaces';
+import { spaceSlots, venueSpaces, type VenueSpace } from './venueSpaces';
 
 interface Props {
   form: CreatePodForm;
@@ -128,8 +127,6 @@ export function VenueSlotStep({
     );
   }
 
-  const mapQuery = venueMapQuery(selectedVenue);
-
   return (
     <YStack gap={16}>
       <Controller
@@ -187,8 +184,7 @@ export function VenueSlotStep({
         />
       ) : null}
       <FreeVenueNote notice={venueNotice} forClubAdmin={forClubAdmin} />
-      {selectedVenue ? <VenueContactCard venue={selectedVenue} /> : null}
-      {mapQuery ? <MapEmbed query={mapQuery} height={200} /> : null}
+      {selectedVenue ? <VenueContactFold venue={selectedVenue} /> : null}
       {duration ? (
         <Text testID="pod-duration" fontSize={14} fontWeight="600" color="$muted">
           {t('mweb.createPod.podWindow', { vars: { duration } })}

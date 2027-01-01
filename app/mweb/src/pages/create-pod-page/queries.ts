@@ -143,7 +143,7 @@ export const CREATE_POD_CLUB_DETAILS = gql`
 export const CREATE_POD_RECENT_PODS = gql`
   query CreatePodRecentPods {
     myHostPodsTable(query: { page_size: 3 }) {
-      rows { id pod_title no_of_spots pod_amount pod_type }
+      rows { id pod_title no_of_spots pod_amount pod_type pod_images_and_videos { url type } }
     }
   }
 `;

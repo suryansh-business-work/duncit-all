@@ -11,7 +11,8 @@ const uploads: Record<string, unknown>[] = [];
 jest.mock('@/components/create-pod/MediaUploadField', () => ({
   MediaUploadField: (props: Record<string, unknown>) => {
     uploads.push(props);
-    return null;
+    const { View } = jest.requireActual<typeof import('react-native')>('react-native');
+    return <View testID="media-upload-marker" />;
   },
 }));
 
@@ -24,7 +25,8 @@ interface Values {
 function Harness({
   covers,
   title = 'Sunrise run',
-}: Readonly<{ covers?: string; title?: string | null }>) {
+  mediaFirst,
+}: Readonly<{ covers?: string; title?: string | null; mediaFirst?: boolean }>) {
   const { control } = useForm<Values>({
     // A saved Auto Pod may come back with no title at all.
     defaultValues: { title: title as string, about: 'Easy 5k', covers },
@@ -35,6 +37,7 @@ function Harness({
       names={{ title: 'title', description: 'about', media: 'covers' }}
       folder="/auto-pods"
       subCategoryName="Running"
+      mediaFirst={mediaFirst}
     />
   );
 }
@@ -49,6 +52,18 @@ describe('PodBasicsCards', () => {
 
     expect(screen.getByTestId('field-title')).toBeOnTheScreen();
     expect(screen.getByTestId('field-about')).toBeOnTheScreen();
+  });
+
+  it('puts the cover above the title only where asked to', () => {
+    const order = () => {
+      const tree = JSON.stringify(screen.toJSON());
+      return tree.indexOf('media-upload-marker') < tree.indexOf('field-title');
+    };
+    const { unmount } = renderWithProviders(<Harness />);
+    expect(order()).toBe(false);
+    unmount();
+    renderWithProviders(<Harness mediaFirst />);
+    expect(order()).toBe(true);
   });
 
   it('hands the picker the saved covers, the folder and the category to search', () => {

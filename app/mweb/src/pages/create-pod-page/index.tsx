@@ -162,7 +162,7 @@ export default function CreatePodPage() {
         {hostAgain.prefill && (
           <HostAgainNotice prefill={hostAgain.prefill} otherCityName={otherCity ? clubCityName(otherCity) : null} />
         )}
-        <CreatePodStartGate fresh={opensOnStart} hostCategories={picked.hostCategories}>
+        <CreatePodStartGate fresh={opensOnStart} hostCategories={picked.hostCategories} categoryIcons={categoryIcons}>
           {(category) => (
             <CreatePodStepper
               initialValues={category ? { ...seed.values, host_category_key: category } : seed.values}

@@ -10,8 +10,8 @@ const h = vi.hoisted(() => ({ ensure: vi.fn(), perm: vi.fn() }));
 vi.mock('../../../pwa', () => ({ ensurePushSubscription: h.ensure, notificationPermission: h.perm }));
 
 const CATS = [
-  { id: '1', slug: 'you', name: 'For You', icon: '' },
-  { id: '2', slug: 'pet', name: 'For Your Pet', icon: 'https://img/pet.png' },
+  { id: '1', slug: 'you', name: 'For You' },
+  { id: '2', slug: 'pet', name: 'For Your Pet' },
 ];
 
 const tabs = (path: string, props: Partial<Parameters<typeof SuperCategoryTabs>[0]> = {}) => {
@@ -40,14 +40,8 @@ describe('SuperCategoryTabs', () => {
     expect(screen.getByTestId('super-cat-tabs-skeleton')).toBeInTheDocument();
   });
 
-  it('draws the compact 44px switch', () => {
-    tabs('/');
-    const track = screen.getByTestId('super-cat-you').parentElement;
-    expect(track).toHaveStyle({ height: '44px' });
-  });
-
-  it('is the names alone on Home, saying which one you are in', () => {
-    const onChange = tabs('/', { large: true });
+  it('is the names alone on every filterable page, saying which one you are in', () => {
+    const onChange = tabs('/clubs');
     expect(screen.getByRole('button', { name: 'For You' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('button', { name: 'For Your Pet' })).toHaveAttribute('aria-pressed', 'false');
     expect(screen.getByTestId('super-cat-tabs').querySelector('img, svg')).toBeNull();
@@ -64,15 +58,8 @@ describe('SuperCategoryTabs', () => {
     const onChange = tabs('/', { loading: true });
     expect(screen.getByTestId('super-cat-you')).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByTestId('super-cat-pet')).toHaveAttribute('aria-pressed', 'false');
-    expect(screen.getByTestId('super-cat-pet').querySelector('img')).toHaveAttribute('src', 'https://img/pet.png');
     fireEvent.click(screen.getByTestId('super-cat-pet'));
     expect(onChange).toHaveBeenCalledWith('pet');
-  });
-
-  it('draws people for a category with no icon, and a paw for a pet one, as native does', () => {
-    tabs('/', { superCats: [CATS[0], { ...CATS[1], slug: 'for-your-pet', icon: '' }] });
-    expect(screen.getByTestId('super-cat-you').querySelector('[data-testid="GroupsRoundedIcon"]')).not.toBeNull();
-    expect(screen.getByTestId('super-cat-for-your-pet').querySelector('[data-testid="PetsRoundedIcon"]')).not.toBeNull();
   });
 });
 

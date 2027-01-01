@@ -172,45 +172,21 @@ describe('HomeHero', () => {
 });
 
 describe('SuperCategoryTabs', () => {
-  it('leads each segment with an icon: the paw for pets, people otherwise, or the admin icon', () => {
+  it('is the names alone, saying which one you are in', () => {
     const select = jest.fn();
     superCats.mockReturnValue({
       superCats: [
         { id: '1', slug: 'for-you', name: 'For You', icon: '' },
-        { id: '2', slug: 'for-your-pet', name: 'For Your Pet', icon: '' },
-        { id: '3', slug: 'kids', name: 'Kids', icon: 'K' },
+        { id: '2', slug: 'for-your-pet', name: 'For Your Pet', icon: 'K' },
       ],
       selectedSlug: 'for-you',
       select,
       isLoading: false,
     } as unknown as ReturnType<typeof useSuperCategories>);
     renderWithProviders(<SuperCategoryTabs />);
-    expect(screen.UNSAFE_getByProps({ testID: 'super-cat-for-you-icon' }).props.name).toBe(
-      'groups',
-    );
-    expect(screen.UNSAFE_getByProps({ testID: 'super-cat-for-your-pet-icon' }).props.name).toBe(
-      'pets',
-    );
-    expect(screen.queryByTestId('super-cat-kids-icon')).toBeNull();
-    fireEvent.press(screen.getByTestId('super-cat-for-your-pet'));
-    expect(select).toHaveBeenCalledWith('for-your-pet');
-  });
-
-  it('is the names alone on Home, saying which one you are in', () => {
-    const select = jest.fn();
-    superCats.mockReturnValue({
-      superCats: [
-        { id: '1', slug: 'for-you', name: 'For You', icon: '' },
-        { id: '2', slug: 'for-your-pet', name: 'For Your Pet', icon: '' },
-      ],
-      selectedSlug: 'for-you',
-      select,
-      isLoading: false,
-    } as unknown as ReturnType<typeof useSuperCategories>);
-    renderWithProviders(<SuperCategoryTabs large />);
     expect(screen.getByRole('tab', { name: 'For You' }).props['aria-selected']).toBe(true);
     expect(screen.getByRole('tab', { name: 'For Your Pet' }).props['aria-selected']).toBe(false);
-    expect(screen.UNSAFE_queryByProps({ testID: 'super-cat-for-you-icon' })).toBeNull();
+    expect(screen.queryByText('K')).toBeNull();
     fireEvent.press(screen.getByTestId('super-cat-for-your-pet'));
     expect(select).toHaveBeenCalledWith('for-your-pet');
   });
